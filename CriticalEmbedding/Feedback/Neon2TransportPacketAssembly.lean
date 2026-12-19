@@ -693,9 +693,9 @@ theorem single_letter_filter_card_le_one {«ι» Key : Type*} [Fintype «ι»] [
   classical
   refine Finset.card_le_one.mpr ?_
   intro a ha b hb
-  have ha' : key ∈ (Finsupp.single (keyOf a) 1).support := by
+  have ha' : key ∈ (Finsupp.single (keyOf a) (1 : ℤ)).support := by
     rw [← hLab a]; exact (Finset.mem_filter.mp ha).2
-  have hb' : key ∈ (Finsupp.single (keyOf b) 1).support := by
+  have hb' : key ∈ (Finsupp.single (keyOf b) (1 : ℤ)).support := by
     rw [← hLab b]; exact (Finset.mem_filter.mp hb).2
   have hka : key = keyOf a := by simpa [Finsupp.support_single] using ha'
   have hkb : key = keyOf b := by simpa [Finsupp.support_single] using hb'
