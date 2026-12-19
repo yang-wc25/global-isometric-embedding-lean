@@ -26,7 +26,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 80000
+set_option synthInstance.maxHeartbeats 240000
 
 open Set Function Filter Bundle Manifold Matrix MeasureTheory Module GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -48,6 +48,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -946,20 +947,17 @@ theorem MaterialHaarRoom.template_window {m:ℕ} (slots:Fin m≃Fin P.count)
       (N.primaryColumn y (P.sheetLaw j) (P.mark j y))‖≤_
     rw [←P.menu_column y P.atCenter j]
     exact ((nativeMeanGraphRead N P.graph P.coordinates y).le_opNorm _).trans
-      (mul_le_mul reader (columns j) (norm_nonneg _) ((norm_nonneg _).trans reader))
+      (mul_le_mul reader (columns j) (norm_nonneg _) ((ContinuousLinearMap.opNorm_nonneg _).trans reader))
   obtain ⟨O,op,center,sub,hO⟩ := P.uniform_hull_window γ (B*A) positive floor upper
   let M₀ := max A (max B 1)+1
-  let W := O∩(P.templateRaw slots) ⁻¹' Metric.ball 0 M₀
+  let W := O ∩ (fun z => ‖P.templateRaw slots z‖) ⁻¹' Set.Iio M₀
   have reg := P.templateRaw_smooth slots
-  have ow : IsOpen W := (reg.mono sub).continuousOn.isOpen_inter_preimage op Metric.isOpen_ball
-  have cy : y∈W := ⟨center,by
-    change dist (P.templateRaw slots y) 0<M₀
-    rw [dist_zero_right]
-    exact (P.templateRaw_bound slots y P.atCenter A B columns reader).trans_lt (by dsimp [M₀];linarith)⟩
+  have ow : IsOpen W := ((reg.mono sub).continuousOn.norm).isOpen_inter_preimage op isOpen_Iio
+  have cy : y∈W := ⟨center,
+    (P.templateRaw_bound slots y P.atCenter A B columns reader).trans_lt (by dsimp [M₀]; linarith)⟩
   refine ⟨W,ow,cy,inter_subset_left.trans sub,reg.mono (inter_subset_left.trans sub),?_⟩
   intro z hz
-  have zprice : ‖P.templateRaw slots z‖<M₀ := by
-    simpa only [Set.mem_preimage, Metric.mem_ball, dist_zero_right] using hz.2
+  have zprice : ‖P.templateRaw slots z‖<M₀ := hz.2
   refine ⟨zprice.le,?_,(hO z hz.1).2.2⟩
   intro a u hu
   obtain ⟨j,hj⟩ := (hO z hz.1).2.1 u hu
@@ -1044,7 +1042,7 @@ theorem MaterialHaarRoom.observer_compact_price
       col j (R z) (fderiv ℝ back z η Q)+fderiv ℝ (col j) (R z) (fderiv ℝ R z η) (back z Q) :=
     congrArg (fun «D» : Model→L[ℝ] StrongDual ℝ Vg => «D» η Q) raw.fderiv
   have cost : ‖col j (R z)‖*‖fderiv ℝ back z‖≤C := calc
-    _ ≤ fee z := Finset.single_le_sum (fun k _ => mul_nonneg (norm_nonneg (col k (R z))) (norm_nonneg _))
+    _ ≤ fee z := Finset.single_le_sum (fun k _ => mul_nonneg (ContinuousLinearMap.opNorm_nonneg (col k (R z))) (ContinuousLinearMap.opNorm_nonneg (fderiv ℝ back z)))
         (Finset.mem_univ j)
     _ ≤ top := cap ⟨z,hz,rfl⟩
     _ ≤ C := le_max_left _ _
@@ -1169,7 +1167,7 @@ theorem MaterialHaarRoom.prescribed_stress_margins (atCenter : (P.menu y P.atCen
   have peakC : ContinuousOn peak Z := ContinuousOn.finset_sup'_apply neF (fun j _ =>
     ((P.regular j).continuousOn.comp continuousOn_fst (fun _ hz => kWindow hz.1)).clm_apply continuousOn_snd)
   have ep (z : Model) (hz : z∈K) : point z∈ref.target := ref.map_source (charts z hz).2
-  have cp : ContinuousOn point K := ref.continuousOn.comp
+  have cp : ContinuousOn point K := (continuousOn_extChartAt (I := IM) c).comp
     (eₙ.continuousOn_symm.mono (fun z hz => (charts z hz).1)) (fun z hz => (charts z hz).2)
   have cE : ContinuousOn en Z := (nominalChartEnergy_continuousOn basis c N.stress g).comp
     ((cp.comp continuousOn_fst (fun _ hz => hz.1)).prodMk continuousOn_snd) (fun p hp => ⟨ep p.1 hp.1,mem_univ _⟩)
@@ -1182,13 +1180,13 @@ theorem MaterialHaarRoom.prescribed_stress_margins (atCenter : (P.menu y P.atCen
   have pkPos (p : Model×Vg) (hp : p∈Z) (ker₀ : p.2∈(N.row p.1).ker) : 0<peak p := by
     obtain ⟨hw,sn,_⟩ := selected p.1 (within hp.1)
     obtain ⟨j,hj⟩ := P.positive_original_column p.1 hw sn p.2 ker₀ (unitNz p hp)
-    exact hj.trans_le (Finset.le_sup' _ (Finset.mem_univ j))
+    exact hj.trans_le (Finset.le_sup' (fun j : Fin P.count => col j p.1 p.2) (Finset.mem_univ j))
   have pos (p : Model×Vg) (hp : p∈Z) : 0<margin p := by
     apply div_pos _ (Real.sqrt_pos.mpr (enPos p hp))
     by_cases hit : N.row p.1 p.2=0
     · exact add_pos_of_nonneg_of_pos (norm_nonneg _) ((pkPos p hp hit).trans_le (le_max_right _ _))
     · exact add_pos_of_pos_of_nonneg (norm_pos_iff.mpr hit) (le_max_left _ _)
-  have cm : ContinuousOn margin Z := (rowC.norm.add (continuousOn_const.max peakC)).div
+  have cm : ContinuousOn margin Z := (rowC.norm.add (ContinuousOn.max continuousOn_const peakC)).div
     (Real.continuous_sqrt.comp_continuousOn cE) (fun p hp => (Real.sqrt_pos.mpr (enPos p hp)).ne')
   obtain ⟨a,ha,floor⟩ : ∃ a>0,∀ p∈Z,a<margin p := by
     by_cases available : Z.Nonempty
@@ -1229,8 +1227,9 @@ theorem MaterialHaarRoom.prescribed_stress_margins (atCenter : (P.menu y P.atCen
   obtain ⟨j,hj⟩ := read (χ Q) χnz null
   obtain ⟨k,hk⟩ := read (-(χ Q)) (neg_ne_zero.mpr χnz) ((N.row z).ker.neg_mem null)
   have match₁ : en (z,χ Q)=stressMetricForm g (eₙ.symm z) Q Q := by
-    simpa only [χ.symm_apply_apply] using nominalChartEnergy_original basis c N.stress g
-      (eₙ.symm z) (charts z hz).2 (χ Q)
+    have hOrig := nominalChartEnergy_original basis c N.stress g (eₙ.symm z) (charts z hz).2 (χ Q)
+    change en (z, χ Q) = stressMetricForm g (eₙ.symm z) (χ.symm (χ Q)) (χ.symm (χ Q)) at hOrig
+    rwa [χ.symm_apply_apply] at hOrig
   have match₂ : en (z,-(χ Q))=en (z,χ Q) := by
     simpa only [neg_one_smul,neg_one_mul,neg_neg,one_mul] using
       (nominalChartEnergy_quadratic basis c N.stress g (ep z hz) (χ Q)).2 (-1)
@@ -1621,7 +1620,7 @@ theorem buffered_spatial_moment (a : L) (t : MeanIntensityField A₁)
     obtain ⟨b,hb,paid⟩ := gaussianTensorRead_price T A₀ (G.menu a).plateau (m+r+j)
     let b₀ := ‖widthCoefficientMap (P:=Θ) (n:=n) (B:=StrongDual ℝ Vg) j‖*b
     let b₁ := b₀*G.law₀.real univ
-    have hn : 0≤b₁ := mul_nonneg (mul_nonneg (norm_nonneg _) hb) measureReal_nonneg
+    have hn : 0≤b₁ := mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hb) measureReal_nonneg
     apply Nonempty.intro
     apply signedSpatialMoment_rows (G.transport a).toContinuousLinearMap m r H sh
       (show IsOpen W from isOpen_interior) (half_pos hc) hn _ ⟨1,one_pos⟩ le_rfl native (fun _ _ _=>rfl)
