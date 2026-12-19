@@ -99,6 +99,8 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
+set_option profiler true
+set_option profiler.threshold 50
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -128,7 +130,17 @@ local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordin
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
 
-attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag
+/-- Rank and linear-independence condition on a pair of elected Gaussian tables,
+defined outside `section Program` so Lean's `let-to-have` pass does not walk the
+program context when elaborating `ordinary_reserve_from_germ`. -/
+def GoodGaussianPair {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+    (pair : (Fin 2 → Matrix I J ℝ) × (Fin 2 → Matrix I J ℝ)) : Prop :=
+  let X := columnsOfRealImag (pair.1 0) (pair.1 1)
+  let V := columnsOfRealImag (pair.2 0) (pair.2 1)
+  9 ≤ ((phaseRowGram X V).map Complex.re).rank ∧
+    ∃ v : J → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X V i v)
+
+attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
 
 section Program
 
@@ -151,19 +163,16 @@ local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 private theorem winning_pair_transport {I J : Type*}
     [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
     {d d' : (Fin 2 → Matrix I J ℝ) × (Fin 2 → Matrix I J ℝ)}
-    (same : d = d')
-    (h : let X := columnsOfRealImag (d.1 0) (d.1 1)
-         let V := columnsOfRealImag (d.2 0) (d.2 1)
-         9 ≤ ((phaseRowGram X V).map Complex.re).rank ∧
-          ∃ v : J → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    (same : d = d') (h : GoodGaussianPair d) :
     let X := columnsOfRealImag (d'.1 0) (d'.1 1)
     let V := columnsOfRealImag (d'.2 0) (d'.2 1)
     9 ≤ ((phaseRowGram X V).map Complex.re).rank ∧
-      ∃ v : J → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v) := by
+      ∃ v : J → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms X V i v) := by
   subst d'
+  unfold GoodGaussianPair at h
   exact h
 
-set_option maxHeartbeats 250000 in
+set_option maxHeartbeats 60000 in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
@@ -174,10 +183,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
-    (good : let pair := L.gaussianMatrices b P names normal basis w j
-      let X := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9≤((phaseRowGram X V).map Complex.re).rank ∧ ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
+    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   let _ := hf
   have equal : L.gaussianMatrices b P names normal basis w j =
@@ -185,10 +191,11 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
         (L.u j w) (L.right j w) (L.left j w) := by
     unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
     exact dite_eq_left hx
-  exact P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    (L.u j w) (L.right j w) (L.left j w) names normal basis
-    (L.ordinary_opening_of_schur w hw hx j schur) test keep
-    (winning_pair_transport equal good)
+  have hOpen := L.ordinary_opening_of_schur w hw hx j schur
+  have hGood := winning_pair_transport equal good
+  have hRes := P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test keep hGood
+  exact hRes
 
 end Program
 end MaterialPatchProofs
