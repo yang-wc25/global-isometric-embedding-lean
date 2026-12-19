@@ -33,11 +33,13 @@ set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 800000
 
-open scoped BigOperators NNReal
+open Set Function Metric Manifold GlobalEmbedding.Offline GlobalEmbedding.Paper
+open scoped BigOperators NNReal Manifold
 
 namespace CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 
 open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
@@ -140,16 +142,16 @@ theorem twoTierSamplingPure_spectral_gap (n r m₀ dv : ℕ) (c : {s : ℝ // 0 
   intro par
   let K : ℝ := (twoTierTotalLossPure n r m₀ L_cnt : ℝ)
   have hK : 0 ≤ K := NNReal.coe_nonneg _
-  let D : ℝ := feedbackSamplingDenominator n K
-  have hbal : par.η = D * par.β := physicalSamplingParameters_balance n r K hK
+  let den : ℝ := feedbackSamplingDenominator n K
+  have hbal : par.η = den * par.β := physicalSamplingParameters_balance n r K hK
   have hden := feedbackSamplingDenominator_bounds n hK
   have hβ : 0 < par.β := par.beta_pos
   have hcalK : (spectralCalibration n dv c : ℝ) ≤ K :=
     NNReal.coe_le_coe.mpr (hcal.trans (lossCount_le_twoTierTotalLossPure n r m₀ L_cnt))
-  have hDgt : (36 * (n : ℝ) + 2 * (dv : ℝ)) / (c : ℝ) < D := by
+  have hDgt : (36 * (n : ℝ) + 2 * (dv : ℝ)) / (c : ℝ) < den := by
     rw [← spectralCalibration_spec n dv c]
     exact hcalK.trans_lt hden.2.2
-  have hcD : 36 * (n : ℝ) + 2 * (dv : ℝ) < (c : ℝ) * D := (div_lt_iff₀ c.property).mp hDgt
+  have hcD : 36 * (n : ℝ) + 2 * (dv : ℝ) < (c : ℝ) * den := (div_lt_iff₀ c.property).mp hDgt
   refine lt_min ?_ ?_
   · rw [hbal]
     nlinarith only [hden.2.1, hβ]
@@ -281,14 +283,17 @@ private lemma returnBook_losses_eq (K : NativeGridSeedCosts) (t : Fin 2) (extra 
     (fun _ => rfl) rfl rfl hm i
 
 /-- **Exact Stage-A / Stage-B Parameter Identification**:
-`twoTierSampling` for ANY `twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee` and ANY
+`twoTierSampling` for ANY base book `cost₁` with the standard loss profile
+`(L_cnt, L_cnt + quarticFeedbackOrder, 0, 8 * (quarticFeedbackBase 0 + 3))` and ANY
 `extra₀, extra₁, C_P` is **literally equal** to the pure Stage-A formula `twoTierSamplingPure n r m₀ L_cnt`! -/
 theorem twoTierSampling_eq_pure
-    (C_prim C_cnt L_cnt C_mean0 extra₀ extra₁ C_P : ℝ≥0) {fee : ℝ} (hfee : 1 ≤ fee) :
-    twoTierSampling (q := q) j β basis atlas win r m₀ rawRates
-      (twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee) extra₀ extra₁ C_P =
+    (cost₁ : NativeGridSeedCosts) (L_cnt extra₀ extra₁ C_P : ℝ≥0)
+    (hC1eq : cost₁.primaryCount.loss = L_cnt)
+    (hP1eq : cost₁.primary.loss = L_cnt + ((quarticFeedbackOrder m₀ (nativeGridFeedbackDepth n r) : ℕ) : ℝ≥0))
+    (hM0_1 : (cost₁.mean 0).loss = 0)
+    (hM1_1 : (cost₁.mean 1).loss = ((8 * (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) 0 + 3) : ℕ) : ℝ≥0)) :
+    twoTierSampling (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P =
     twoTierSamplingPure n r m₀ L_cnt := by
-  let cost₁ := twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee
   let K₂ := twoTierCost₂ (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   let depthₛ := nativeGridFeedbackDepth n r
   let ratesₛ := fun s : Fin 3 => (rawRates s).buffered
@@ -311,17 +316,12 @@ theorem twoTierSampling_eq_pure
     change max ((bookOf (historyFineReturnBook (historyFineReturnBook cost₁ 0 extra₀) 1 extra₁)).2 2).loss
       (cost₁.mean 1).loss = _
     rw [(hlast 2).2, (hmid 2).2]
-  have hinv := twoTierBaseCost_invariants n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee
   have htotNN : bookTotalLossNN (q := q) j β basis atlas win r m₀ rawRates K₂ =
       twoTierTotalLossPure n r m₀ L_cnt := by
     unfold bookTotalLossNN twoTierTotalLossPure
     dsimp only [K₂]
-    have hCeq : K₂.primaryCount.loss = L_cnt := rfl
-    have hPeq : K₂.primary.loss = L_cnt + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0) := rfl
-    have hP1eq : cost₁.primary.loss = L_cnt + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0) := rfl
-    have hC1eq : cost₁.primaryCount.loss = L_cnt := rfl
-    have hM0_1 : (cost₁.mean 0).loss = 0 := hinv.1
-    have hM1_1 : (cost₁.mean 1).loss = ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) := rfl
+    have hCeq : K₂.primaryCount.loss = L_cnt := hC1eq
+    have hPeq : K₂.primary.loss = L_cnt + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0) := hP1eq
     change (2 * K₂.primaryCount.loss + ((bookOf K₂).1 0).loss) +
       (3 * K₂.primaryCount.loss + ((bookOf K₂).1 1).loss) +
       (4 * K₂.primaryCount.loss + ((bookOf K₂).1 2).loss) = _
@@ -474,9 +474,9 @@ theorem roomPaletteBound_of_union
   obtain ⟨PU, PP, hPU, hPP, hsub⟩ := hbound x
   refine ⟨PU ∪ PP, ?_, hsub⟩
   have hpowU : site.amplitude ^ (-(LU : ℝ)) ≤ site.amplitude ^ (-(cover.loss : ℝ)) :=
-    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg hLU)
+    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg (NNReal.coe_le_coe.mpr hLU))
   have hpowP : site.amplitude ^ (-(LP : ℝ)) ≤ site.amplitude ^ (-(cover.loss : ℝ)) :=
-    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg hLP)
+    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg (NNReal.coe_le_coe.mpr hLP))
   have hcard : ((PU ∪ PP).card : ℝ) ≤ (PU.card : ℝ) + (PP.card : ℝ) := by
     exact_mod_cast Finset.card_union_le PU PP
   have hCsumR : (CU : ℝ) + (CP : ℝ) ≤ (cover.countRate : ℝ) := by exact_mod_cast hCsum
@@ -485,7 +485,8 @@ theorem roomPaletteBound_of_union
     _ ≤ (CU : ℝ) * site.amplitude ^ (-(LU : ℝ)) + (CP : ℝ) * site.amplitude ^ (-(LP : ℝ)) :=
         add_le_add hPU hPP
     _ ≤ (CU : ℝ) * site.amplitude ^ (-(cover.loss : ℝ)) + (CP : ℝ) * site.amplitude ^ (-(cover.loss : ℝ)) :=
-        add_le_add (mul_le_mul_of_nonneg_left hpowU CU.property) (mul_le_mul_of_nonneg_left hpowP CP.property)
+        add_le_add (mul_le_mul_of_nonneg_left hpowU (NNReal.coe_nonneg CU))
+          (mul_le_mul_of_nonneg_left hpowP (NNReal.coe_nonneg CP))
     _ = ((CU : ℝ) + (CP : ℝ)) * site.amplitude ^ (-(cover.loss : ℝ)) := by ring
     _ ≤ (cover.countRate : ℝ) * site.amplitude ^ (-(cover.loss : ℝ)) :=
         mul_le_mul_of_nonneg_right hCsumR (Real.rpow_nonneg site.positive.le _)
@@ -730,7 +731,7 @@ theorem oneHop_paletteWindow_ball
   have hySrc1 : y ∈ (site.chart o₁).source := (site.chart o₁).map_target hz.1
   have hyEqZ : site.chart o₁ y = z := (site.chart o₁).right_inv hz.1
   have hw₁Pal : site.chart o₁ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₁ m₁ :=
-    (nativeGridPaletteWindow_spec (L := site) (o := gridOrigin) (b := coarse) o₁ m₁).2.2 ⟨w, hw₁, rfl⟩
+    (nativeGridPaletteWindow_spec site gridOrigin coarse o₁ m₁).2.2 ⟨w, hw₁, rfl⟩
   have hdyw : dist (site.chart o₁ y) (site.chart o₁ w) ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) := by
     rw [hyEqZ]
     exact nativeGridPaletteWindow_dist_le site gridOrigin coarse o₁ m₁ hz hw₁Pal
@@ -741,9 +742,9 @@ theorem oneHop_paletteWindow_ball
   obtain ⟨hySrc0, hyMove0⟩ := hcmp site.center site.scale o₁ o₀ w w y
     hw₀Win hw₁Win hySrc1 hw₁G.1 hstep0 hstep1
   have hxPal : site.chart o₀ x ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ :=
-    (nativeGridPaletteWindow_spec (L := site) (o := gridOrigin) (b := coarse) o₀ m₀).2.2 ⟨x, hx, rfl⟩
+    (nativeGridPaletteWindow_spec site gridOrigin coarse o₀ m₀).2.2 ⟨x, hx, rfl⟩
   have hw₀Pal : site.chart o₀ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ :=
-    (nativeGridPaletteWindow_spec (L := site) (o := gridOrigin) (b := coarse) o₀ m₀).2.2 ⟨w, hw₀, rfl⟩
+    (nativeGridPaletteWindow_spec site gridOrigin coarse o₀ m₀).2.2 ⟨w, hw₀, rfl⟩
   have hwx : dist (site.chart o₀ w) (site.chart o₀ x) ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) :=
     nativeGridPaletteWindow_dist_le site gridOrigin coarse o₀ m₀ hw₀Pal hxPal
   refine ⟨hySrc0, ?_⟩
