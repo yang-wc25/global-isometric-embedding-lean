@@ -43,6 +43,7 @@ open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNRea
 namespace CriticalEmbedding.Feedback.Neon2TransportSubBallKernels
 
 open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Endpoint
+open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Installation
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Feedback.Neon2NeumannMeanRefinement
 open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
@@ -76,12 +77,13 @@ theorem subBall_average_perturbation_le {V W : Type*} [MeasurableSpace V]
     have hConst : ∫ _ in A, f θ₀ ∂μ = μ.real A • f θ₀ := by
       rw [setIntegral_const]
     have hIntConst : IntegrableOn (fun _ : V => f θ₀) A μ :=
-      integrableOn_const (hs := hAfin.lt_top)
+      integrableOn_const (hs := hAfin)
     have hDiffEq : (μ.real A)⁻¹ • (∫ θ in A, f θ ∂μ) - f θ₀ =
         (μ.real A)⁻¹ • (∫ θ in A, (f θ - f θ₀) ∂μ) := by
       rw [integral_sub hIntA hIntConst, hConst, smul_sub, inv_smul_smul₀ hμApos.ne']
     rw [hDiffEq, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hμApos.le)]
     have hNormInt : ‖∫ θ in A, (f θ - f θ₀) ∂μ‖ ≤ L * μ.real A := by
+      haveI : IsFiniteMeasure (μ.restrict A) := ⟨by rw [Measure.restrict_apply_univ]; exact hAfin.lt_top⟩
       have h1 : ∀ᵐ θ ∂(μ.restrict A), ‖f θ - f θ₀‖ ≤ L :=
         (ae_restrict_iff' hAmeas).mpr (ae_of_all _ fun θ hθ => hOsc θ (hAsub hθ) θ₀ hθ₀S)
       have h2 := norm_integral_le_of_norm_le_const h1
@@ -374,7 +376,9 @@ theorem continuum_transport_shift_jet_split (J : ℕ) {c : ℝ} (hc : 0 < c) :
       exact mul_le_mul ht0 hH0 (norm_nonneg _) hBt
     have hSh := shiftedBanachSource_original_volume (fun p : X × X => t p.1 • H 1 p.1 p.2) d.property u
     change ((d : ℝ) ^ n)⁻¹ • (∫ z : X, t z • H 1 z (siteOffset d u z)) - t u • ∫ y : X, H 1 u y = _
-    rw [← hSh, ← integral_smul, ← integral_sub hIntShift hInt1u]
+    rw [← hSh, ← integral_smul]
+    change (∫ y : X, t (u - (d : ℝ) • y) • H 1 (u - (d : ℝ) • y) y) - (∫ y : X, t u • H 1 u y) = _
+    rw [← integral_sub hIntShift hInt1u]
   have hEqTot : (fun x => Φ_1 x - Φ_0 x) = fun x => ∫ y : X, gTot y x := by
     funext x
     have hInt1 : Integrable (fun y : X => H 1 x y) volume :=
@@ -388,8 +392,8 @@ theorem continuum_transport_shift_jet_split (J : ℕ) {c : ℝ} (hc : 0 < c) :
           (hHsm.continuous.comp ((continuous_const.prodMk continuous_const).prodMk continuous_id))).aestronglyMeasurable
         (ae_of_all _ fun y => by
           simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hDiffPt y 0 (Nat.zero_le _) x)
-    have hInt0 : Integrable (fun y : X => H 0 x y) volume := by
-      simpa only [sub_sub_cancel] using hInt1.sub hIntD
+    have hInt0 : Integrable (fun y : X => H 0 x y) volume :=
+      (hInt1.sub hIntD).congr (ae_of_all _ fun y => by simp)
     have hIntShift : Integrable (fun y : X => t (x - (d : ℝ) • y) • H 1 (x - (d : ℝ) • y) y) volume := by
       have hShiftC : Continuous (fun y : X => x - (d : ℝ) • y) :=
         continuous_const.sub ((continuous_const : Continuous fun _ : X => (d : ℝ)).smul continuous_id)
@@ -408,7 +412,7 @@ theorem continuum_transport_shift_jet_split (J : ℕ) {c : ℝ} (hc : 0 < c) :
     have hIntd2 : Integrable (fun y : X => diff2 y x) volume := hIntD.smul (t x)
     have hAddInt : ∫ y : X, gTot y x = (∫ y : X, g1 y x) + ∫ y : X, diff2 y x :=
       integral_add hIntg1 hIntd2
-    have hSmInt : ∫ y : X, diff2 y x = t x • (∫ y : X, H 1 x y - ∫ y : X, H 0 x y) := by
+    have hSmInt : ∫ y : X, diff2 y x = t x • ((∫ y : X, H 1 x y) - ∫ y : X, H 0 x y) := by
       dsimp only [diff2]
       rw [integral_smul, integral_sub hInt1 hInt0]
     rw [hAddInt, ← congrFun hDiff1Eq x, hSmInt, smul_sub]
@@ -486,7 +490,7 @@ theorem univGrowingMenu_cutSlot_and_tail_price {n : ℕ} {J : Type*} [Fintype J]
   classical
   intro U eb
   choose C_s hCsPos hCsSpec using fun p : Fin n × Fin n =>
-    fullSlot_mixed_price U plateauχ (eb p.1) (eb p.2) N
+    CriticalEmbedding.Convergence.GrowingPrimaryMenu.fullSlot_mixed_price U plateauχ (eb p.1) (eb p.2) N
   choose C_t hCtPos _ _ _ hCtSpec using fun p : Fin n × Fin n =>
     finite_polynomial_growing_tail U.mark U.smoothMark χ compactχ smoothχ plateauχ
       coord grade powers (eb p.1) (eb p.2) U.parameters U.compactParameters hc_pd U.coercive N k_tail

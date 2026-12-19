@@ -33,6 +33,26 @@ open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
 
+private theorem exists_local_open_prod_nhds {Z Y : Type*} [TopologicalSpace Z] [TopologicalSpace Y]
+    {Ω : Set Z} {O : Set Y} (opΩ : IsOpen Ω) (opO : IsOpen O)
+    (fwd : Z → Y) (back : Z × Y → Y)
+    (p₀ : Z) (hp₀ : p₀ ∈ Ω)
+    (hFwd : ContinuousAt fwd p₀) (hBack : ContinuousAt back (p₀, fwd p₀))
+    (hMem : back (p₀, fwd p₀) ∈ O) :
+    ∃ U₀ : Set Z, ∃ V₁ : Set Y,
+      IsOpen U₀ ∧ IsOpen V₁ ∧ p₀ ∈ U₀ ∧ U₀ ⊆ Ω ∧
+      MapsTo fwd U₀ V₁ ∧ (∀ p ∈ U₀, ∀ y ∈ V₁, back (p, y) ∈ O) := by
+  have hPreO : back ⁻¹' O ∈ 𝓝 (p₀, fwd p₀) := hBack.preimage_mem_nhds (opO.mem_nhds hMem)
+  rw [nhds_prod_eq, Filter.mem_prod_iff] at hPreO
+  obtain ⟨U₁raw, hU₁raw, V₁raw, hV₁raw, hProdSub⟩ := hPreO
+  obtain ⟨U₁, hU₁sub, hU₁open, hp₀U₁⟩ := _root_.mem_nhds_iff.mp hU₁raw
+  obtain ⟨V₁, hV₁sub, hV₁open, hy₀V₁⟩ := _root_.mem_nhds_iff.mp hV₁raw
+  obtain ⟨U₂, hU₂sub, hU₂open, hp₀U₂⟩ :=
+    _root_.mem_nhds_iff.mp (hFwd.preimage_mem_nhds (hV₁open.mem_nhds hy₀V₁))
+  refine ⟨Ω ∩ (U₁ ∩ U₂), V₁, opΩ.inter (hU₁open.inter hU₂open), hV₁open,
+    ⟨hp₀, hp₀U₁, hp₀U₂⟩, inter_subset_left, fun p hp => hU₂sub hp.2.2, fun p hp y hy => ?_⟩
+  exact hProdSub (show (p, y) ∈ U₁raw ×ˢ V₁raw from ⟨hU₁sub hp.2.1, hV₁sub hy⟩)
+
 /-- **`V`-Free Pivot-Free Whitened Transport Smoothness**:
 Replaces the global `(V, opV, centered, inside)` hypotheses of `canonical_whitened_material_smooth`
 with `opO : IsOpen O` and `original : MapsTo center Ω O` by local `ContDiffAt` gluing! -/
@@ -79,27 +99,15 @@ theorem canonical_whitened_material_smooth_unconditional {n : ℕ} {Z κ ν : Ty
     have hBackAt : nativeBackPoint (H p₀) y₀ = center p₀ :=
       nativeBackPoint_forward (H p₀) (symm p₀ hp₀) (pos p₀ hp₀) (center p₀)
     have hy₀Mem : nativeBackPoint (H p₀) y₀ ∈ O := by rw [hBackAt]; exact original hp₀
-    have hContBack : ContinuousAt (fun q : Z × E n => nativeBackPoint (H q.1) q.2) (p₀, y₀) :=
-      (hBackSm.contDiffAt ((opΩ.prod isOpen_univ).mem_nhds ⟨hp₀, mem_univ y₀⟩)).continuousAt
-    have hPreO : (fun q : Z × E n => nativeBackPoint (H q.1) q.2) ⁻¹' O ∈ 𝓝 (p₀, y₀) :=
-      hContBack.preimage_mem_nhds (opO.mem_nhds hy₀Mem)
-    rw [nhds_prod_eq, Filter.mem_prod_iff] at hPreO
-    obtain ⟨U₁raw, hU₁raw, V₁raw, hV₁raw, hProdSub⟩ := hPreO
-    obtain ⟨U₁, hU₁sub, hU₁open, hp₀U₁⟩ := _root_.mem_nhds_iff.mp hU₁raw
-    obtain ⟨V₁, hV₁sub, hV₁open, hy₀V₁⟩ := _root_.mem_nhds_iff.mp hV₁raw
     have hContFwd : ContinuousAt (fun p => nativeForwardPoint (H p) (center p)) p₀ :=
       (hFwdSm.contDiffAt (opΩ.mem_nhds hp₀)).continuousAt
-    obtain ⟨U₂, hU₂sub, hU₂open, hp₀U₂⟩ :=
-      _root_.mem_nhds_iff.mp (hContFwd.preimage_mem_nhds (hV₁open.mem_nhds hy₀V₁))
-    let U₀ : Set Z := Ω ∩ (U₁ ∩ U₂)
-    have hU₀open : IsOpen U₀ := opΩ.inter (hU₁open.inter hU₂open)
-    have hp₀U₀ : p₀ ∈ U₀ := ⟨hp₀, hp₀U₁, hp₀U₂⟩
-    have hU₀Ω : U₀ ⊆ Ω := inter_subset_left
-    have hCentered : MapsTo (fun p => nativeForwardPoint (H p) (center p)) U₀ V₁ :=
-      fun p hp => hU₂sub hp.2.2
-    have hInside : ∀ p ∈ U₀, ∀ y ∈ V₁, nativeBackPoint (H p) y ∈ O := fun p hp y hy => by
-      have hmem : (p, y) ∈ U₁raw ×ˢ V₁raw := ⟨hU₁sub hp.2.1, hV₁sub hy⟩
-      exact hProdSub hmem
+    have hContBack : ContinuousAt (fun q : Z × E n => nativeBackPoint (H q.1) q.2) (p₀, y₀) :=
+      (hBackSm.contDiffAt ((opΩ.prod isOpen_univ).mem_nhds ⟨hp₀, mem_univ y₀⟩)).continuousAt
+    obtain ⟨U₀, V₁, hU₀open, hV₁open, hp₀U₀, hU₀Ω, hCentered, hInside⟩ :=
+      exists_local_open_prod_nhds opΩ opO
+        (fun p => nativeForwardPoint (H p) (center p))
+        (fun q => nativeBackPoint (H q.1) q.2)
+        p₀ hp₀ hContFwd hContBack hy₀Mem
     have hLoc : SmoothColumnOn U₀ (fun p => Q p j (f p)) :=
       nativeMaterialOperator_smoothOn U₀ V₁ hU₀open hV₁open 1
         (fun p => whitenedHessian (H p))
