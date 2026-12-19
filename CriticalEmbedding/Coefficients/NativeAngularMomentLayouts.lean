@@ -21,10 +21,14 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Endpoint GaussianPrimary Convergence Convergence.Smoothing Correction.Phase1
-  GlobalEmbedding.Offline GlobalEmbedding.Upgrade Installation
-  Installation.NativeAccelerationJets Installation.DonorGramJets
-  NewBatch01 NewBatch06 SignedPencils.P04
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary
+  _root_.CriticalEmbedding.Convergence _root_.CriticalEmbedding.Convergence.Smoothing
+  _root_.CriticalEmbedding.Correction.Phase1
+  GlobalEmbedding.Offline GlobalEmbedding.Upgrade _root_.CriticalEmbedding.Installation
+  _root_.CriticalEmbedding.Installation.NativeAccelerationJets
+  _root_.CriticalEmbedding.Installation.DonorGramJets
+  _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
+  _root_.CriticalEmbedding.SignedPencils.P04
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -41,7 +45,7 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 section NativeAngularMomentLayouts
 
-open MeasureTheory Endpoint Metric
+open MeasureTheory _root_.CriticalEmbedding.Endpoint Metric
 open scoped ENNReal
 
 /-- The finite labels for angular moments live on the product of the original
@@ -1033,7 +1037,7 @@ def MaterialHaarRoom.FrozenAngularJets {H₀:Type*}
     ∀θ:body (P.sheet j) (P.arity j),∀a∈Icc (0:ℝ) P.samplingRadius,
       a • θ.val∈U ∧ ∀k≤J,‖iteratedFDeriv ℝ k ((P.original j).gaussianParameters c) (a • θ.val)‖≤price
 
-open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
+open MeasureTheory _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Convergence GlobalEmbedding.Offline in
 /-- The extra radial variable is differentiated on the unscaled source, with
 the material center still fixed. The only differentiated coefficient other
 than the original field is the explicit positive radial dilation. -/
@@ -1150,7 +1154,7 @@ private theorem radialMomentSheet_body {k:ℕ} {arity:Fin k→ℕ} (j:Fin k)
   have h:=θ.property j (mem_univ _)
   exact ⟨fits h.1,h.2⟩
 
-open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
+open MeasureTheory _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Convergence GlobalEmbedding.Offline in
 /-- Each corrected node and its reference integral evaluate exactly the
 same nonlinear response of the actual radial sheet. The center, width,
 selected nodes and corrected weights stay fixed in all offset derivatives. -/

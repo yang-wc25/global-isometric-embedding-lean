@@ -34,10 +34,14 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open Endpoint GaussianPrimary Convergence Convergence.Smoothing Correction.Phase1
-  GlobalEmbedding.Offline GlobalEmbedding.Upgrade Installation
-  Installation.NativeAccelerationJets Installation.DonorGramJets
-  NewBatch01 NewBatch06 SignedPencils.P04
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary
+  _root_.CriticalEmbedding.Convergence _root_.CriticalEmbedding.Convergence.Smoothing
+  _root_.CriticalEmbedding.Correction.Phase1
+  GlobalEmbedding.Offline GlobalEmbedding.Upgrade _root_.CriticalEmbedding.Installation
+  _root_.CriticalEmbedding.Installation.NativeAccelerationJets
+  _root_.CriticalEmbedding.Installation.DonorGramJets
+  _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
+  _root_.CriticalEmbedding.SignedPencils.P04
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -1576,7 +1580,9 @@ theorem MaterialHaarRoom.unit_spatial_coefficients
 
 section BufferedTaylorCoefficients
 
-open GaussianPrimary Convergence.Smoothing Correction.Phase1
+open _root_.CriticalEmbedding.Endpoint.GaussianPrimary
+  _root_.CriticalEmbedding.Convergence.Smoothing
+  _root_.CriticalEmbedding.Correction.Phase1
 open scoped ENNReal
 
 variable {Θ L : Type*} [Fintype L] [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
