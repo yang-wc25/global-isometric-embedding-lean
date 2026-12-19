@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 import CriticalEmbedding.Endpoint.GaussianGrowingTail
+import CriticalEmbedding.Feedback.DivideNormalChart
 
 /-!
 # Weighted `c = c_pkt` Single-Letter Hermite Closure & Attenuated Band-0/Band-1 Receipts
@@ -2100,12 +2101,127 @@ structure WeightedRawDrivenOwnerSolve
         (posMode.imagField ∘ ((site.chart owner).symm : X → M))
         (speedRaw / ((u : ℝ) ^ 3 * (1 + dist z center / (d : ℝ)) ^ P_out))
 
+omit [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace X M]
+  [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+  [Fintype Cut] [DecidableEq Cut] in
+/-- General-vector Levi-Civita scale invariance: for any `a ≠ 0` and `F = a • G` on an open set `O`
+where `G` is a smooth immersion, `homogeneousStress j F C x = homogeneousStress j G C x` for every
+covector field `C : X → X` (not just constant directions!). -/
+private theorem homogeneousStress_const_smul_general
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (F G : X → Y) (a : ℝ) (ha : a ≠ 0) (same : F = a • G)
+    {O : Set X} (op : IsOpen O) (smooth : ContDiffOn ℝ ∞ G O)
+    (imm : ∀ x ∈ O, Injective (fderiv ℝ G x)) (C : X → X) {x : X} (hx : x ∈ O) :
+    homogeneousStress j F C x = homogeneousStress j G C x := by
+  have hconst := registered_offset_connection_scale j F G a ha same op smooth imm (C x) hx
+  have hform : packetLeviCivitaForm F C x - packetLeviCivitaForm G C x =
+      packetLeviCivitaForm F (fun _ ↦ C x) x - packetLeviCivitaForm G (fun _ ↦ C x) x := by
+    ext u w
+    change (inner ℝ (fderiv ℝ C x u) w + inner ℝ (fderiv ℝ C x w) u -
+        2 * inner ℝ (((fderiv ℝ F x).adjoint.comp (fderiv ℝ F x)).inverse
+          ((fderiv ℝ F x).adjoint (fderiv ℝ (fderiv ℝ F) x u w))) (C x)) -
+      (inner ℝ (fderiv ℝ C x u) w + inner ℝ (fderiv ℝ C x w) u -
+        2 * inner ℝ (((fderiv ℝ G x).adjoint.comp (fderiv ℝ G x)).inverse
+          ((fderiv ℝ G x).adjoint (fderiv ℝ (fderiv ℝ G) x u w))) (C x)) =
+      (inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x u) w + inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x w) u -
+        2 * inner ℝ (((fderiv ℝ F x).adjoint.comp (fderiv ℝ F x)).inverse
+          ((fderiv ℝ F x).adjoint (fderiv ℝ (fderiv ℝ F) x u w))) (C x)) -
+      (inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x u) w + inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x w) u -
+        2 * inner ℝ (((fderiv ℝ G x).adjoint.comp (fderiv ℝ G x)).inverse
+          ((fderiv ℝ G x).adjoint (fderiv ℝ (fderiv ℝ G) x u w))) (C x))
+    ring
+  apply sub_eq_zero.mp
+  calc
+    homogeneousStress j F C x - homogeneousStress j G C x
+      = (1 / 2 : ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm F C x - packetLeviCivitaForm G C x) := by
+          simp only [homogeneousStress, map_sub, smul_sub]
+    _ = (1 / 2 : ℝ) • integerFeedbackStressRead j
+          (packetLeviCivitaForm F (fun _ ↦ C x) x - packetLeviCivitaForm G (fun _ ↦ C x) x) := by
+          rw [hform]
+    _ = homogeneousStress j F (fun _ ↦ C x) x - homogeneousStress j G (fun _ ↦ C x) x := by
+          simp only [homogeneousStress, map_sub, smul_sub]
+    _ = 0 := sub_eq_zero.mpr hconst
+
+omit [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace X M]
+  [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+  [Fintype Cut] [DecidableEq Cut] in
+/-- If a covector field `C` vanishes on a neighborhood of `x`, then `homogeneousStress j G C x = 0`. -/
+private theorem homogeneousStress_zero_of_eventuallyEq
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X) (G : X → Y) (C : X → X) {x : X} (hC : C =ᶠ[𝓝 x] 0) :
+    homogeneousStress j G C x = 0 := by
+  have hCx : C x = 0 := hC.eq_of_nhds
+  have hfC : fderiv ℝ C x = 0 := hC.fderiv_eq.trans (fderiv_const_apply (0 : X))
+  have hform : packetLeviCivitaForm G C x = 0 := by
+    ext u w
+    change inner ℝ (fderiv ℝ C x u) w + inner ℝ (fderiv ℝ C x w) u -
+      2 * inner ℝ (((fderiv ℝ G x).adjoint.comp (fderiv ℝ G x)).inverse
+        ((fderiv ℝ G x).adjoint (fderiv ℝ (fderiv ℝ G) x u w))) (C x) = 0
+    rw [hCx, hfC]
+    simp
+  simp only [homogeneousStress, hform, map_zero, smul_zero]
+
+omit [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+  [Fintype Cut] [DecidableEq Cut] in
+/-- Rescale a `MaterialHaarRoom` from `(F, σ)` to `(G, τ)` via `divideNormalChart`, preserving
+every field (`domain, stress, metric, row, frame, window, basis, original`) definitionally. -/
+private def divideMaterialHaarRoom
+    {Host : Type*} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
+    {body : Host → ∀ l, Set (NativeMarkSource 96 l)} {yc : X}
+    {F G : M → Y} {e : OpenPartialHomeomorph M X} {σ τ : ℝ}
+    {N₁ : NormalMeanChart S₀ (criticalDim n - n) F e σ}
+    (P : MaterialHaarRoom law body N₁ yc) (a : ℝ) (ha : a ≠ 0)
+    (hplaced : F = a • G) (hslope : σ = a * τ) :
+    MaterialHaarRoom law body (divideNormalChart N₁ a ha hplaced hslope) yc where
+  count := P.count
+  positiveCount := P.positiveCount
+  sheet := P.sheet
+  arity := P.arity
+  mark := P.mark
+  graph := P.graph
+  coordinates := P.coordinates
+  window := P.window
+  openWindow := P.openWindow
+  atCenter := P.atCenter
+  basis := P.basis
+  samplingRadius := P.samplingRadius
+  radius_pos := P.radius_pos
+  original j :=
+    { anchor := (P.original j).anchor
+      frequency := (P.original j).frequency
+      angular :=
+        { guard := (P.original j).angular.guard
+          isOpen_guard := (P.original j).angular.isOpen_guard
+          anchor := (P.original j).angular.anchor
+          inDomain := (P.original j).angular.inDomain
+          right := (P.original j).angular.right
+          left := (P.original j).angular.left
+          hessian := (P.original j).angular.hessian
+          face := (P.original j).angular.face
+          smoothRight := (P.original j).angular.smoothRight
+          smoothLeft := (P.original j).angular.smoothLeft
+          smoothHessian := (P.original j).angular.smoothHessian
+          physical := (P.original j).angular.physical }
+      offset := (P.original j).offset
+      offsetSmooth := (P.original j).offsetSmooth
+      inside := (P.original j).inside
+      realizes := (P.original j).realizes }
+  inGraph := P.inGraph
+  inDomain := P.inDomain
+  mass := P.mass
+  integrable := P.integrable
+  regular := P.regular
+
 omit [DecidableEq Cut] in
-/-- **MASTER `c = c_pkt` WEIGHTED SINGLE-LETTER CLOSURE (`raw_driven_weighted_ownerSolve_of_room_and_folded_source`)**:
-Instantiates `Nonempty (WeightedRawDrivenOwnerSolve ...)` across ALL stages `i : Fin 3` AND BOTH
-bands (`Band-0` AND `Stage-2 Band-1` uniformly, ZERO `d₁`-subpartition!) directly from:
+/-- **MASTER SCALE-FREE `c = c_pkt` WEIGHTED SINGLE-LETTER CLOSURE
+(`raw_driven_weighted_ownerSolve_of_room_and_folded_source`)**:
+Instantiates `WeightedRawDrivenOwnerSolve` together with its 5 explicit metadata witnesses
+(`S.key, S.owner, S.center, S.d, S.room ⊆ ...`) across ALL stages `i : Fin 3` AND BOTH
+bands (`Band-0` AND `Stage-2 Band-1` uniformly, ZERO `d₁`-subpartition!) with **ZERO `s_scale`
+dependence** (so `(K_slow, C_err, entryCap)` are 100% Stage-B constants independent of `site.scale`),
+directly from:
 - `SlotInverseConditioning` at `c = c_pkt`,
-- `PurchasedNormalRowBounds` + `PhysicalSourceRowGeometry`,
+- `PurchasedNormalRowBounds` + `PhysicalSourceRowGeometry` (for `site.G` at `(cG, G₀)`),
 - Local `Set.EqOn` phase agreement on `e.symm '' closedBall c (w / 2)` (covering both `rim.affine`
   and `wideGaussianLocalPhase`),
 - Support containment `e '' tsupport (G.partition cell) ⊆ closedBall c (R_supp * √(h^e) * h^(-par.β))`,
@@ -2115,7 +2231,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
     (basis : Module.Basis (Fin n) ℝ X)
     (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
-    (s_scale : Pos) (r m₀ : ℕ) (i : Fin 3)
+    (r m₀ : ℕ) (i : Fin 3)
     (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
     (R_supp : ℝ) (hRsupp1 : 1 ≤ R_supp) (R_harm : ℝ≥0)
     (grade_hi P_out : ℕ) (hgrade_ge : quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) i ≤ grade_hi)
@@ -2147,7 +2263,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     ∃ (K_slow C_err : ℝ≥0) (entryCap : Pos),
       ∀ (site : MixedPhysicalSite Key idx n M)
         (hatlas : site.atlas = atlas) (hwin : site.window = win.window)
-        (hscale : site.scale = s_scale) (hexp16 : site.exponent ≤ 1 / 16)
+        (hexp16 : site.exponent ≤ 1 / 16)
         (henter : site.amplitude ≤ (entryCap : ℝ))
         (rim : MaterialPhaseCollar site.atlas site.window)
         (phase : Key → M → ℝ) (wave : Key → ℝ)
@@ -2230,13 +2346,11 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
   have hCχ0 : 0 ≤ Cχ := zero_le_one.trans hCχ1
   let C_ratio : ℝ := 128 * Real.sqrt 2 / 33
   have hCrat0 : 0 ≤ C_ratio := by positivity
-  have hcs_pos : 0 < (s_scale : ℝ) ^ 2 * cG := mul_pos (sq_pos_of_pos s_scale.property) hcG
-  have hGs_nn : 0 ≤ (s_scale : ℝ) * G₀ := mul_nonneg s_scale.property.le hG₀
   obtain ⟨cost_d, feed_d, C_prof_max, hnc, hnf, hCpmax0, hiter⟩ :=
     exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
       j r depth N_ord M_ann G_ord hdepth2 hN7 hMN hG1 floor cap_ang B_row I_row (freq : ℝ) Bβ
-      ((s_scale : ℝ) ^ 2 * cG) ((s_scale : ℝ) * G₀) Cχ B_gram B_comp B_left C_ratio
-      hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcs_pos hGs_nn hCχ0 hBg0 hBc0 hBl0 hCrat0
+      cG G₀ Cχ B_gram B_comp B_left C_ratio
+      hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀ hCχ0 hBg0 hBc0 hBl0 hCrat0
   let C_row_u : ℝ := (Real.sqrt 2) ^ L₂ * C_row
   have hCrow_u0 : 0 ≤ C_row_u := by positivity
   let feed_eff : Fin (depth + 1) → ℝ := fun m ↦ feed_d m * (C_prof_max * C_row_u)
@@ -2253,7 +2367,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
       (2 * unit_d (depth + 1) * C_row_u * (src.coefficient : ℝ)))).toNNReal
   let entryCap : Pos := prestateWeightedBallRoomEntry n R_supp hRsupp1 r grade₀ B_row I_row
   refine ⟨K_slow, C_err, entryCap, ?_⟩
-  intro site hatlas hwin hscale hexp16 henter rim phase wave U V Z G origin meshGrid cellIdx a
+  intro site hatlas hwin hexp16 henter rim phase wave U V Z G origin meshGrid cellIdx a
     o key k hk_pos hk_le horient x_exp hband hwave hdelta Host law body yc N₁ P metricEq stress
     j_slot c hc t cond hfreq hbeta ord t_row R₀ R_B F₀ E₀ hord paid w fitW scaleW registered
     geo hballP hballWin hballRim hpartSrc hpartBall hballGrid
@@ -2320,15 +2434,25 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
   have hrowsZero : ∀ y, ψ y = 0 → extended.1 y = 0 ∧ extended.2 y = 0 := fun y hy ↦ by
     change G.ownerMask (mixedGridCell G.labels a) o y = 0 at hy
     simp [extended, quarticFoldedSourceRows, hy]
-  -- 3. Reference Hermite geometry & `u`-scale pointwise attenuated jets
+  -- 3. Reference Hermite geometry, scale-free divided room `P_G`, & `u`-scale pointwise attenuated jets
   have hpaid_Ω : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord
       (P.window ∩ e.target) t_row B_row I_row := purchasedNormalRowBounds_mono_w paid inter_subset_left
   have hgeoRef_full :=
     reference_hermite_geometry site o N₁ (registeredStressCoordinateMetric n)
       (P.window ∩ e.target) (P.window ∩ e.target) (P.openWindow.inter e.open_target)
       Subset.rfl (inter_subset_left.trans P.inDomain) hpaid_Ω w fitW geo
-  have hgeoRef_cb2 := physicalSourceRowGeometry_mono_sample_order_w hgeoRef_full hcb2_P hord
-  rw [stress, hscale] at hgeoRef_cb2
+  have hplaced : site.reference = (site.scale : ℝ) • site.G := by
+    funext z; exact (smul_inv_smul₀ site.scale.property.ne' (site.reference z)).symm
+  let N₁_G := divideNormalChart N₁ (site.scale : ℝ) site.scale.property.ne' hplaced rfl
+  let P_G := divideMaterialHaarRoom P (site.scale : ℝ) site.scale.property.ne' hplaced rfl
+  have hcond_G : SlotInverseConditioning P_G j_slot c hc t (site.amplitude ^ par.η)
+      floor cap_ang B_gram B_comp B_left :=
+    ⟨cond.std, cond.hsep, cond.hgauss, cond.hcorank, cond.hgram,
+      cond.T_comp, cond.hT_spec, cond.hT_norm, cond.hleft⟩
+  have hpaid_G : PurchasedNormalRowBounds N₁_G (registeredStressCoordinateMetric n) ord
+      P_G.window t_row B_row I_row := ⟨paid.1, paid.2⟩
+  have hgeo_cb2 := physicalSourceRowGeometry_mono_sample_order_w geo hcb2_P hord
+  rw [stress] at hgeo_cb2
   have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
   have hsrc0 : 0 ≤ src_val := src.value_nonneg site.positive.le hδpos.le _ i.val
   have hM_w0 : 0 ≤ C_row_u * src_val := mul_nonneg hCrow_u0 hsrc0
@@ -2352,17 +2476,52 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
         = (Real.sqrt 2 ^ L₂ * C_row * src_val) / (1 + dist x c / (d : ℝ)) ^ P_req := by ring
       _ ≤ (Real.sqrt 2 ^ L₂ * C_row * src_val) / (1 + dist x c / (d : ℝ)) ^ P' :=
           div_le_div_of_nonneg_left (by positivity) (pow_pos (zero_lt_one.trans_le hw1) P') hpow
-  -- 4. Run weighted finite delayed Hermite iteration (`hiter`)!
+  -- 4. Run weighted finite delayed Hermite iteration (`hiter`) at scale-free `(cG, G₀)` on `P_G`!
   obtain ⟨seed, inc, balance, A_all, B_all, a_cov, b_cov, hseedSum, hbal0, hinc_t1, hinc_t2,
-      hseedEq, hprefZero, hbalSupp, hlink, hinject, hvisit, hprof⟩ :=
-    hiter par P metricEq stress j_slot c hc t site.positive site.small cond hord paid w bχ u d R_ann
-      fitW hw1 huw hubχ hu1 hd_le_s2u hu_over_w hu_over_Rann_pow hcb2_P hgeoRef_cb2 hfreq hbeta
+      hseedEq, hprefZero, hbalSupp, hlink_G, hinject, hvisit, hprof⟩ :=
+    hiter par P_G metricEq stress j_slot c hc t site.positive site.small hcond_G hord hpaid_G w bχ u d R_ann
+      fitW hw1 huw hubχ hu1 hd_le_s2u hu_over_w hu_over_Rann_pow hcb2_P hgeo_cb2 hfreq hbeta
       gate hgateReg hgateComp hgate_cb2 hgateNested hgateJet (fun m ↦ hgateAnn m.val)
       (O_dom := O_room) isOpen_ball hO_P ψ hψ_cb2 hψ_O hψ_flat extended.1 extended.2 hRsm hIsm hrowsZero
       hM_w0 (fun x hx ↦ hpt_to_u extended.1 hRjet_pt_d hPord_le_Preq x hx)
       (fun x hx ↦ hpt_to_u extended.2 hIjet_pt_d hPord_le_Preq x hx)
       () (2 : ℤ) (by norm_num) (fun _ : Unit ↦ fun y ↦ ξ (y - c)) (fun _ : Unit ↦ (u : ℝ) ^ 2) c
       (by norm_num) (fun _ _ ↦ Filter.EventuallyEq.rfl)
+  -- Transfer `hlink_G` (`site.G ∘ e.symm`) to `hlink` (`site.reference ∘ e.symm`) via Levi-Civita scale invariance!
+  have hsame_chart : (site.reference ∘ (e.symm : X → M)) = (site.scale : ℝ) • (site.G ∘ (e.symm : X → M)) := by
+    funext z; exact (smul_inv_smul₀ site.scale.property.ne' (site.reference (e.symm z))).symm
+  have hlink : ∀ m : Fin (depth + 1), ∀ y : X, ∀ q : (N₁.row c).ker,
+      let x := c + (u : ℝ) • y
+      let field := P.original j_slot
+      let pt := (c, field.offset c + P.samplingRadius • t.val)
+      let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier₀
+        (A_all m) (B_all m) (a_cov m) (b_cov m)
+      let kv := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+      (homogeneousStress N₁.stress (site.reference ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).1) x kv : ℂ) +
+        Complex.I * (homogeneousStress N₁.stress (site.reference ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).2) x kv : ℂ) =
+        carrier₀ x * (balance m.castSucc y q +
+          (registeredDelayedPrefix inc m.succ.val y q - registeredDelayedPrefix inc m.castSucc.val y q) -
+          balance m.succ y q) := by
+    intro m y q
+    dsimp only
+    set x := c + (u : ℝ) • y
+    set cov := ordinaryReturnCovectors c u ((P.original j_slot).angular.right
+      (c, (P.original j_slot).offset c + P.samplingRadius • t.val)) carrier₀
+      (A_all m) (B_all m) (a_cov m) (b_cov m)
+    have heq_hs (C : X → X) :
+        homogeneousStress N₁.stress (site.reference ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • C z) x =
+          homogeneousStress N₁.stress (site.G ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • C z) x := by
+      by_cases hxP : x ∈ P.window ∩ e.target
+      · exact homogeneousStress_const_smul_general N₁.stress _ _ (site.scale : ℝ)
+          site.scale.property.ne' hsame_chart (P.openWindow.inter e.open_target) geo.smooth geo.immersion _ hxP
+      · have hnot : x ∉ tsupport (gate m.val) := fun hm ↦ hxP (hgate_held m.val hm)
+        have hev : (fun z ↦ gate m.val z • C z) =ᶠ[𝓝 x] 0 := by
+          filter_upwards [(isClosed_tsupport (gate m.val)).isOpen_compl.mem_nhds hnot] with z hz
+          simp [image_eq_zero_of_notMem_tsupport hz]
+        rw [homogeneousStress_zero_of_eventuallyEq _ _ _ hev,
+          homogeneousStress_zero_of_eventuallyEq _ _ _ hev]
+    rw [heq_hs (fun z ↦ (cov z).1), heq_hs (fun z ↦ (cov z).2)]
+    exact hlink_G m y q
   -- 5. Run delayed placement to `ownerStrainError` on `O_room`!
   let field := P.original j_slot
   let pt_ang := (c, field.offset c + P.samplingRadius • t.val)
