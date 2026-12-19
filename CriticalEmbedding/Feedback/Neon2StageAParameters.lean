@@ -214,6 +214,19 @@ def mkTwoBandStageALadder (n stage : ℕ)
   let J_root := max (max (max grade_hi₀ grade_hi₁) grade₂ + 2)
     (max (max (max L₂_stage0 L₂_stage1) (max (max H_row0 H_row1) H_row2 + 1))
       (max (max N_U N_P) (max order₂ N_in1))) + 20
+  have hLeftRoot : max (max grade_hi₀ grade_hi₁) grade₂ + 2 ≤ J_root :=
+    (le_max_left _ _).trans (Nat.le_add_right _ 20)
+  have hRightRoot : max (max (max L₂_stage0 L₂_stage1) (max (max H_row0 H_row1) H_row2 + 1))
+      (max (max N_U N_P) (max order₂ N_in1)) ≤ J_root :=
+    (le_max_right _ _).trans (Nat.le_add_right _ 20)
+  have hNZRoot : N_Z ≤ J_root :=
+    (le_max_right _ _).trans (((le_max_right _ _).trans (le_max_left _ _)).trans ((Nat.le_add_right _ 2).trans hLeftRoot))
+  have hNURoot : N_U ≤ J_root :=
+    (le_max_left _ _).trans ((le_max_left _ _).trans ((le_max_right _ _).trans hRightRoot))
+  have hNPRoot : N_P ≤ J_root :=
+    (le_max_right _ _).trans ((le_max_left _ _).trans ((le_max_right _ _).trans hRightRoot))
+  have hHRoot : max (max H_row0 H_row1) H_row2 + 1 ≤ J_root :=
+    (le_max_right _ _).trans ((le_max_left _ _).trans hRightRoot)
   { m₀ := m₀
     depthₛ := depthₛ
     grade₀ := grade₀
@@ -257,35 +270,38 @@ def mkTwoBandStageALadder (n stage : ℕ)
     hNinR := rfl
     hNU := rfl
     hNP := rfl
-    hJroot_pos := by omega
-    hJ₂Z := by omega
-    hL₂Z := by omega
-    hNZY := by omega
-    hL₁Y := by omega
-    hPZY := by omega
-    hPYU := by omega
-    hgrade₀_le := by omega
-    hNY_le_grade₀ := by omega
-    hgrade₁_le := by omega
-    hNZ_le_grade₁ := by omega
-    hmax0_le_grade₀ := by omega
-    hmax1_le_grade₁ := by omega
-    hL₂_0_le_root := by omega
-    hL₂_1_le_root := by omega
-    hL₂_2_le_root := by omega
-    hJ₂_le_root := by omega
-    hNU_le_root := by omega
-    hNP_le_root := by omega
-    hmaxOrd0_le_root := by omega
-    hmaxOrd1_le_root := by omega
-    hmaxOrdR_le_root := by omega
-    hord2_le_root := by omega
-    hgrade0_le_root := by omega
-    hgrade1_le_root := by omega
-    hgrade2_le_root := by omega
-    hHrow0_le_root := by omega
-    hHrow1_le_root := by omega
-    hHrow2_le_root := by omega }
+    hJroot_pos := Nat.succ_le_of_lt (Nat.lt_of_lt_of_le (by decide : 0 < 20) (Nat.le_add_left 20 _))
+    hJ₂Z := le_max_right _ _
+    hL₂Z := le_max_left _ _
+    hNZY := le_max_left _ _
+    hL₁Y := le_max_right _ _
+    hPZY := le_max_left _ _
+    hPYU := le_max_left _ _
+    hgrade₀_le := le_max_left _ _
+    hNY_le_grade₀ := le_max_right _ _
+    hgrade₁_le := le_max_left _ _
+    hNZ_le_grade₁ := le_max_right _ _
+    hmax0_le_grade₀ := max_le (Nat.add_le_add_right (le_max_left _ _) 2)
+      ((le_max_right _ _).trans (Nat.le_add_right _ 2))
+    hmax1_le_grade₁ := max_le (Nat.add_le_add_right (le_max_left _ _) 2)
+      ((le_max_right _ _).trans (Nat.le_add_right _ 2))
+    hL₂_0_le_root := (le_max_left _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hRightRoot))
+    hL₂_1_le_root := (le_max_right _ _).trans ((le_max_left _ _).trans ((le_max_left _ _).trans hRightRoot))
+    hL₂_2_le_root := (le_max_left _ _).trans hNZRoot
+    hJ₂_le_root := (le_max_right _ _).trans hNZRoot
+    hNU_le_root := hNURoot
+    hNP_le_root := hNPRoot
+    hmaxOrd0_le_root := max_le ((le_max_left _ _).trans hNURoot) ((le_max_left _ _).trans ((le_max_right _ _).trans hNURoot))
+    hmaxOrd1_le_root := max_le ((le_max_left _ _).trans hNPRoot)
+      ((le_max_right _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans hRightRoot)))
+    hmaxOrdR_le_root := max_le ((le_max_left _ _).trans hNPRoot) ((le_max_right _ _).trans hNPRoot)
+    hord2_le_root := (le_max_left _ _).trans ((le_max_right _ _).trans ((le_max_right _ _).trans hRightRoot))
+    hgrade0_le_root := (Nat.add_le_add_right ((le_max_left _ _).trans (le_max_left _ _)) 2).trans hLeftRoot
+    hgrade1_le_root := (Nat.add_le_add_right ((le_max_right _ _).trans (le_max_left _ _)) 2).trans hLeftRoot
+    hgrade2_le_root := (Nat.add_le_add_right (le_max_right _ _) 2).trans hLeftRoot
+    hHrow0_le_root := (Nat.add_le_add_right ((le_max_left _ _).trans (le_max_left _ _)) 1).trans hHRoot
+    hHrow1_le_root := (Nat.add_le_add_right ((le_max_right _ _).trans (le_max_left _ _)) 1).trans hHRoot
+    hHrow2_le_root := (Nat.add_le_add_right (le_max_right _ _) 1).trans hHRoot }
 
 theorem mkTwoBandStageALadder_reqs (n stage : ℕ)
     (reqMoment : Fin 3 → ℕ → ℕ → ℕ)
@@ -316,6 +332,7 @@ variable {«ι» M : Type*} {n : ℕ} [Fintype «ι»]
 
 local notation "X" => E n
 
+omit [Fintype «ι»] in
 /-- Every lattice key center `c ∈ Metric.ball y₀ (t / 4)` inside a room window
 `P_win = Metric.ball y₀ t ⊆ site.obs o` (with `w = t / 128`) satisfies
 `closedBall c (w / 2) ⊆ P_win ∩ (site.chart o).target` AND
@@ -357,7 +374,7 @@ local notation "Target" => E (criticalDim n)
 for `w = (33 / 128) * h ^ (e / 2 - e / 640)` and `coarse = √(h ^ e)`. -/
 theorem exists_stage0_mean_width_cap (n stage : ℕ) (par : PhysicalFeedbackParameters n stage) :
     ∃ cap : Pos, (cap : ℝ) ≤ 1 ∧
-      ∀ (h : ℝ) (hh : 0 < h), h ≤ (cap : ℝ) →
+      ∀ (h : ℝ), 0 < h → h ≤ (cap : ℝ) →
         let e := blockExponent stage
         let w : ℝ := 33 * h ^ (e / 2 - e / 640) / 128
         Real.sqrt (h ^ e) ≤ w ∧
@@ -433,8 +450,6 @@ theorem stage0_mean_hi_jet_of_weightedJet
   · refine ⟨mul_nonneg B_mean.2 (inv_nonneg.mpr w.property.le), ?_⟩
     unfold meanRate₀_hi ForcingSeedRate.value
     simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one, Nat.cast_one]
-    have hexp : (-3 : ℝ) * 1 / 2 = -3 / 2 := by ring
-    rw [hexp]
     exact mul_le_mul_of_nonneg_left hwInvLe B_mean.2
   · intro k hk
     have hbd := hJet.2 (k + 1) (Nat.succ_le_succ hk) z hz
