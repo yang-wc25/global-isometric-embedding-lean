@@ -867,7 +867,9 @@ theorem finite_refined_physical_mask_jets {I : Type*} [Fintype I]
     intro k hk z hz
     cases k with
     | zero =>
-      rw [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs,abs_of_nonneg (Q.nonneg j (e.symm z))]
+      rw [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
+      change |(Q j) (e.symm z)| ≤ 1
+      rw [abs_of_nonneg (Q.nonneg j (e.symm z))]
       exact Q.le_one j (e.symm z)
     | succ l =>
       have power : (v:ℝ)^(l+1)≤(v:ℝ) := by
@@ -882,7 +884,7 @@ theorem finite_refined_physical_mask_jets {I : Type*} [Fintype I]
       simpa only [finsum_eq_sum_of_fintype] using Q.sum_eq_one (Set.mem_univ (e.symm z))
     rw [unity,mul_one]
   refine ⟨fun j => ⟨partFee j,?_⟩,totalMask,?_⟩
-  · simpa only [mul_one] using (ForcingJet.product op sub gridPrice (partFee j))
+  · simpa only [cellWeight,smul_eq_mul,mul_one] using (ForcingJet.product op sub gridPrice (partFee j))
   · intro k z hz
     have regs (j:I) (_:j∈(Finset.univ:Finset I)) : ContDiffAt ℝ k (cellWeight j) z :=
       ((grid.smooth.mul (regularPart j)).contDiffAt (op.mem_nhds hz)).of_le (by simp)
@@ -1049,6 +1051,7 @@ theorem finite_material_lattice_window {S₀ : Type} [NormedAddCommGroup S₀]
   exact (bound r d (hr.trans le) hd v hv q hq x).trans_lt (small (r:ℝ) r.property hr v hv hV' q hq)
 
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Pull back a complete error covector along an actual coordinate change. The
 compact price contains its derivatives through order J and the derivatives of
 the two-slot stress transformation, hence the derivatives of the Jacobian
@@ -1091,10 +1094,6 @@ theorem compact_material_observer_error_price {S₀ : Type*} [NormedAddCommGroup
       _ ≤ ∑ _i∈Finset.range (J+1),C₁ :=
         Finset.sum_le_sum fun i hi => base () i (Nat.le_of_lt_succ (Finset.mem_range.mp hi)) x hx
       _ = _ := by simp [nsmul_eq_mul]
-  letI : NormedAddCommGroup (S₀ →L[ℝ] S₀) := ContinuousLinearMap.toNormedAddCommGroup
-  letI : NormedAddCommGroup ((S₀ →L[ℝ] S₀) →L[ℝ] S₀ →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
-  letI : NormedAddCommGroup ((S₀ →L[ℝ] ℝ) →L[ℝ] (S₀ →L[ℝ] S₀) →L[ℝ] S₀ →L[ℝ] ℝ) :=
-    ContinuousLinearMap.toNormedAddCommGroup
   let lift := ContinuousLinearMap.compL ℝ S₀ S₀ ℝ
   let cost := fun q : ℕ => ∑ i∈Finset.range (q+1),(q.choose i:ℝ)*
     ((i.factorial:ℝ)*‖lift‖*T^i)*C₂

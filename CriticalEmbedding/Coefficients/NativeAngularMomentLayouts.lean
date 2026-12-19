@@ -958,7 +958,8 @@ private theorem registered_frozen_response
   have result:=registered_material_remainder K ck inBall μ mass rule (response∘g) read id z m 1 radius fee 1 one_pos small feeNN le_rfl
     isOpen_univ (reg.comp sg).contDiffOn (fun _ _ _=>mem_univ _) isOpen_univ (mem_univ z)
     contDiff_id.contDiffOn pay (fun j hp _ => by
-      simpa only [one_pow, one_mul] using native_contract_higher_jet ident ni z j hp)
+      simpa only [one_pow, one_mul, ident, ContinuousLinearMap.coe_id'] using
+        native_contract_higher_jet ident ni z j hp)
   have same (θ:K):(fun u:Space=>(response∘g) (radius • read θ.val,id u))=
       (fun u:Space=>response (raw (radius • read θ.val,fixed),u)):=by
     have eq:= (germ θ 1 (right_mem_Icc.mpr zero_le_one)).eq_of_nhds
@@ -969,8 +970,7 @@ private theorem registered_frozen_response
   rw [mul_assoc (μ.real univ) _ (radius^(degree+1))]
   apply result.trans
   gcongr
-  · exact native_moment_transform_bound _ read contract one backward
-  · exact forward
+  exact native_moment_transform_bound _ read contract one backward
 theorem NativeFixedMomentPacket.frozen_response
     {k degree slots:ℕ} {arity:Fin k→ℕ} (P:NativeFixedMomentPacket arity degree slots)
     {Space:Type} {Angle Host Param Out:Type*}
@@ -1287,7 +1287,7 @@ theorem MaterialHaarRoom.FrozenAngularJets.radial_moment_response
   have actual (θ:radialMomentBody arity):
       iteratedFDeriv ℝ m (fun u:Model=>response ((raw ∘ proj) (P.samplingRadius • read θ.val,(0:ℝ)),u)) Y=jets θ := by
     dsimp only [jets]
-    rw [P.sheetPolynomial_parameters] <;> rfl
+    rw [P.sheetPolynomial_parameters]
   simpa only [actual] using total
 
 
