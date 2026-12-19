@@ -1025,7 +1025,99 @@ structure NativeSiteForcing (T:Type*) [Fintype T] (y:Model) (mask:Model→ℝ) w
     (∀ x∈W,∀ t,1 < intensity C x t) ∧ ∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ P≥0,
       ∀ t k,k≤J → ∀ x∈K,‖iteratedFDeriv ℝ k (fun z=>intensity C z t) x‖≤P
 
-abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
+private theorem native_angular_menu_spatial {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
+    (y:Model) (hy:y∈O) {dim:ℕ} (frame:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
+    (d : T→ℕ) (body : ∀ t,Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t,Measure (NativeMarkSource 96 (d t))) [∀ t,(law t).IsAddHaarMeasure]
+    (compact : ∀ t,IsCompact (body t)) (positive : ∀ t,0<law t (body t))
+    {ξ : ∀ t,Model×NativeMarkSource 96 (d t)→StrongDual ℝ Model}
+    {anchor : ∀ t,Model×NativeMarkSource 96 (d t)}
+    (G : ∀ t,NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t,Model→NativeMarkSource 96 (d t)) (a:ℝ)
+    (reg : ∀ t,ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x∈O → MapsTo (fun θ=>(x,offset t x+a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker,(v:Fibre)≠0 → ∃ t,∀ θ∈body t,
+      let p := (y,offset t y+a • θ)
+      0<mixedStressCovector N.stress (ξ t p) (ξ t p) v) :
+    let H := fun (x:Model) (t:T) =>
+      ∫ θ:body t,(G t).unitColumn (x,offset t x+a • θ.val) ∂compactMaterialHaar (body t) (law t)
+    let book := PrimaryGaussianTransport.exists_native_kernel_graph N y (onD hy)
+    let c := book.choose
+    let model := (c.fiberEquiv y c.center_mem).trans frame
+    let moving := fun x (hx:x∈c.domain) => (c.fiberEquiv x hx).symm.trans model
+    let vector := fun (x:Model) (t:T) => nativeMeanGraphRead N c model x (H x t)
+    let U := O∩c.domain
+    let localMenu := fun x (hx:x∈U) (t:T) => (G t).fiberMenu (μ:=law t) (body t) (compact t)
+      x (onD hx.1) (offset t x) a (maps t x hx.1) (fun _=>(1:ℝ≥0)) continuous_const
+      (fun _=>(1:ℝ)) continuous_const (EuclideanSpace.equiv (Fin n) ℝ) (moving x hx.2) 1
+    let slot := fun x (hx:x∈U) (t:T) => (⟨0,one_pos⟩ : Fin (localMenu x hx t).count)
+    ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆U ∧ ∃ r>0,
+      (∀ t,ContDiffOn ℝ ∞ (fun x=>H x t) W ∧ ContDiffOn ℝ ∞ (fun x=>vector x t) W) ∧
+      (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r ≤ inner ℝ (vector x t) v) ∧
+      (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (vector x))) ∧
+      (∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
+        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ) ∧
+      ∀ x∈W,∃ hx:x∈U,
+        (∀ t,H x t=(localMenu x hx t).column (slot x hx t)) ∧
+        (∀ t,vector x t=moving x hx.2 (N.projectMean x (onD hx.1) (H x t))) ∧
+        NativeTaggedMeanMenu N (onD hx.1) (moving x hx.2) (localMenu x hx) (slot x hx) := by
+  intro H book c model moving vector U localMenu slot
+  have seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
+    (fun t=>offset t y) a (fun t=>maps t y hy) signed
+  have source (t:T) := native_fixed_body_spatial_column N (G t) (body t) (compact t) (law t)
+    O op onD (offset t) a (reg t) (maps t)
+  have smoothV := nativeMeanGraphColumns_smooth N c model O id contDiffOn_id onD H (fun t=>(source t).1)
+  have cy := c.center_mem
+  have center (t:T) : vector y t=frame (N.projectMean y (onD hy) (H y t)) := by
+    rw [show vector y t=nativeMeanGraphRead N c model y (H y t) from rfl,
+      nativeMeanGraphRead_same N c model y (onD hy) cy]
+    exact congrArg frame ((c.fiberEquiv y cy).apply_symm_apply _)
+  obtain ⟨ε,r₀,hε,hr₀,stable⟩ := seed.2.2.1
+  have unitMargin := (stable (vector y) (fun t=>by
+    dsimp only
+    have hyt : H y t = _ := (source t).2.1 y hy frame
+    rw [center t,hyt,sub_self,norm_zero]
+    exact hε.le)).1
+  have atCenter (v:CriticalEmbedding.E dim) (nv:v≠0) : ∃ t,0 < inner ℝ (vector y t) v := by
+    have normPos := norm_pos_iff.mpr nv
+    let u := ‖v‖⁻¹ • v
+    have unit : ‖u‖=1 := by
+      simp [u,norm_smul,normPos.ne']
+    obtain ⟨t,hit⟩ := unitMargin u unit
+    refine ⟨t,?_⟩
+    have pos : 0<‖v‖⁻¹*inner ℝ v (vector y t) := by
+      simpa only [u,real_inner_smul_left] using hr₀.trans_le hit
+    rw [real_inner_comm]
+    by_contra! no
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (norm_nonneg v)) no)) pos
+  obtain ⟨W,wOpen,here,sub,r,rpos,margin,hHull,sign⟩ := exists_nativeMean_signed_window
+    U (op.inter c.isOpen_domain) vector (fun t=>(smoothV t).mono inter_subset_left)
+    y ⟨hy,cy⟩ atCenter
+  have price (K:Set Model) (compactK:IsCompact K) (inK:K⊆W) (J:ℕ) :
+      ∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
+        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ := by
+    choose C nonneg bound using fun t:T=>(source t).2.2 K compactK (inK.trans (sub.trans inter_subset_left)) J
+    refine ⟨∑ t,C t,Finset.sum_nonneg (fun t _=>nonneg t),?_⟩
+    intro t k hk x hx
+    exact (bound t k hk x hx).trans (mul_le_mul_of_nonneg_right
+      (Finset.single_le_sum (fun i _=>nonneg i) (Finset.mem_univ t)) measureReal_nonneg)
+  refine ⟨W,wOpen,here,sub,r,rpos,fun t=>⟨(source t).1.mono (sub.trans inter_subset_left),
+    (smoothV t).mono (sub.trans inter_subset_left)⟩,margin,hHull,price,?_⟩
+  intro x hx
+  have innerU := sub hx
+  have same (t:T) : H x t = (localMenu x innerU t).column (slot x innerU t) := (source t).2.1 x innerU.1 (moving x innerU.2)
+  have read (t:T) : vector x t = moving x innerU.2 (N.projectMean x (onD innerU.1) (H x t)) :=
+    nativeMeanGraphRead_same N c model x (onD innerU.1) innerU.2 (H x t)
+  refine ⟨innerU,same,read,native_tagged_menu_of_signed_columns N (onD innerU.1)
+    (moving x innerU.2) (localMenu x innerU) (slot x innerU) ?_⟩
+  intro v nv
+  obtain ⟨t,hit⟩ := sign x hx v nv
+  refine ⟨t,?_⟩
+  rw [real_inner_comm,←same t,←read t]
+  exact hit
+
+theorem native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
     (y:Model) (hy:y∈O) {dim:ℕ} (frame:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
     (d : T→ℕ) (body : ∀ t,Set (NativeMarkSource 96 (d t)))
@@ -1040,24 +1132,39 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     (mask:Model→ℝ) (maskReg:ContDiffOn ℝ ∞ mask O)
     (signed : ∀ v : (N.row y).ker,(v:Fibre)≠0 → ∃ t,∀ θ∈body t,
       let p := (y,offset t y+a • θ)
-      0<mixedStressCovector N.stress (ξ t p) (ξ t p) v) :=
-  let seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
-    (fun t=>offset t y) a (fun t=>maps t y hy) signed
-  let H := fun (x:Model) (t:T) =>
-    ∫ θ:body t,(G t).unitColumn (x,offset t x+a • θ.val) ∂compactMaterialHaar (body t) (law t)
-  let source := fun t:T => native_fixed_body_spatial_column N (G t) (body t) (compact t) (law t)
-    O op onD (offset t) a (reg t) (maps t)
-  let book := PrimaryGaussianTransport.exists_native_kernel_graph N y (onD hy)
-  let c := book.choose
-  let model := (c.fiberEquiv y c.center_mem).trans frame
-  let moving := fun x (hx:x∈c.domain) => (c.fiberEquiv x hx).symm.trans model
-  let vector := fun (x:Model) (t:T) => nativeMeanGraphRead N c model x (H x t)
-  let U := O∩c.domain
-  let localMenu := fun x (hx:x∈U) (t:T) => (G t).fiberMenu (μ:=law t) (body t) (compact t)
-    x (onD hx.1) (offset t x) a (maps t x hx.1) (fun _=>(1:ℝ≥0)) continuous_const
-    (fun _=>(1:ℝ)) continuous_const (EuclideanSpace.equiv (Fin n) ℝ) (moving x hx.2) 1
-  let slot := fun x (hx:x∈U) (t:T) => (⟨0,one_pos⟩ : Fin (localMenu x hx t).count)
-  let spatial : ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆U ∧ ∃ r>0,
+      0<mixedStressCovector N.stress (ξ t p) (ξ t p) v) :
+    let menu := fun t => (G t).fiberMenu (μ:=law t) (body t) (compact t) y (onD hy) (offset t y) a
+      (maps t y hy) (fun _ => (1:ℝ≥0)) continuous_const (fun _ => (1:ℝ)) continuous_const
+      (EuclideanSpace.equiv (Fin n) ℝ) frame 1
+    let z := fun t => (⟨0,one_pos⟩ : Fin (menu t).count)
+    let column := fun t => frame (N.projectMean y (onD hy) ((menu t).column (z t)))
+    let H := fun (x:Model) (t:T) =>
+      ∫ θ:body t,(G t).unitColumn (x,offset t x+a • θ.val) ∂compactMaterialHaar (body t) (law t)
+    let book := PrimaryGaussianTransport.exists_native_kernel_graph N y (onD hy)
+    let c := book.choose
+    let model := (c.fiberEquiv y c.center_mem).trans frame
+    let moving := fun x (hx:x∈c.domain) => (c.fiberEquiv x hx).symm.trans model
+    let vector := fun (x:Model) (t:T) => nativeMeanGraphRead N c model x (H x t)
+    let U := O∩c.domain
+    let localMenu := fun x (hx:x∈U) (t:T) => (G t).fiberMenu (μ:=law t) (body t) (compact t)
+      x (onD hx.1) (offset t x) a (maps t x hx.1) (fun _=>(1:ℝ≥0)) continuous_const
+      (fun _=>(1:ℝ)) continuous_const (EuclideanSpace.equiv (Fin n) ℝ) (moving x hx.2) 1
+    let slot := fun x (hx:x∈U) (t:T) => (⟨0,one_pos⟩ : Fin (localMenu x hx t).count)
+    let spatial := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+    let patch := spatial.choose
+    let menus := spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2
+    let read := nativeMeanGraphRead N c model
+    let weight := nativeMeanOffset vector (fun _=>1)
+    let response := nativeMeanResponse vector mask read
+    let intensity := fun (C:ℝ) (x:Model) (t:T) => C*weight t x+response t x (N.forcing x)
+    ((∀ t,(menu t).law (z t)=compactMaterialHaar (body t) (law t)) ∧
+      (∀ t (θ : body t),let p := (y,offset t y+a • θ.val)
+        (menu t).mark (z t) θ=N.complexColumnMark y (ξ t p) ((G t).right p 0) ((G t).right p 1)
+          (nativeGaussianMass (markHessianForm ((G t).hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))) ∧
+      (∃ ε r : ℝ,0<ε ∧ 0<r ∧ ∀ V : T→CriticalEmbedding.E dim,(∀ t,‖V t-column t‖≤ε) →
+        (∀ x : CriticalEmbedding.E dim,‖x‖=1 → ∃ t,r ≤ inner ℝ x (V t)) ∧
+        closedBall 0 r⊆convexHull ℝ (range V)) ∧ NativeTaggedMeanMenu N (onD hy) frame menu z) ∧
+    (∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆U ∧ ∃ r>0,
       (∀ t,ContDiffOn ℝ ∞ (fun x=>H x t) W ∧ ContDiffOn ℝ ∞ (fun x=>vector x t) W) ∧
       (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r ≤ inner ℝ (vector x t) v) ∧
       (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (vector x))) ∧
@@ -1066,66 +1173,24 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       ∀ x∈W,∃ hx:x∈U,
         (∀ t,H x t=(localMenu x hx t).column (slot x hx t)) ∧
         (∀ t,vector x t=moving x hx.2 (N.projectMean x (onD hx.1) (H x t))) ∧
-        NativeTaggedMeanMenu N (onD hx.1) (moving x hx.2) (localMenu x hx) (slot x hx) := by
-    have smoothV := nativeMeanGraphColumns_smooth N c model O id contDiffOn_id onD H (fun t=>(source t).1)
-    have cy := c.center_mem
-    have center (t:T) : vector y t=frame (N.projectMean y (onD hy) (H y t)) := by
-      rw [show vector y t=nativeMeanGraphRead N c model y (H y t) from rfl,
-        nativeMeanGraphRead_same N c model y (onD hy) cy]
-      exact congrArg frame ((c.fiberEquiv y cy).apply_symm_apply _)
-    obtain ⟨ε,r₀,hε,hr₀,stable⟩ := seed.2.2.1
-    have unitMargin := (stable (vector y) (fun t=>by
-      dsimp only
-      have hyt : H y t = _ := (source t).2.1 y hy frame
-      rw [center t,hyt,sub_self,norm_zero]
-      exact hε.le)).1
-    have atCenter (v:CriticalEmbedding.E dim) (nv:v≠0) : ∃ t,0 < inner ℝ (vector y t) v := by
-      have normPos := norm_pos_iff.mpr nv
-      let u := ‖v‖⁻¹ • v
-      have unit : ‖u‖=1 := by
-        simp [u,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr normPos),normPos.ne']
-      obtain ⟨t,hit⟩ := unitMargin u unit
-      refine ⟨t,?_⟩
-      have pos : 0<‖v‖⁻¹*inner ℝ v (vector y t) := by
-        simpa only [u,real_inner_smul_left] using hr₀.trans_le hit
-      rw [real_inner_comm]
-      by_contra! no
-      exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (norm_nonneg v)) no)) pos
-    obtain ⟨W,wOpen,here,sub,r,rpos,margin,hHull,sign⟩ := exists_nativeMean_signed_window
-      U (op.inter c.isOpen_domain) vector (fun t=>(smoothV t).mono inter_subset_left)
-      y ⟨hy,cy⟩ atCenter
-    have price (K:Set Model) (compactK:IsCompact K) (inK:K⊆W) (J:ℕ) :
-        ∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
-          ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ := by
-      choose C nonneg bound using fun t:T=>(source t).2.2 K compactK (inK.trans (sub.trans inter_subset_left)) J
-      refine ⟨∑ t,C t,Finset.sum_nonneg (fun t _=>nonneg t),?_⟩
-      intro t k hk x hx
-      exact (bound t k hk x hx).trans (mul_le_mul_of_nonneg_right
-        (Finset.single_le_sum (fun i _=>nonneg i) (Finset.mem_univ t)) measureReal_nonneg)
-    refine ⟨W,wOpen,here,sub,r,rpos,fun t=>⟨(source t).1.mono (sub.trans inter_subset_left),
-      (smoothV t).mono (sub.trans inter_subset_left)⟩,margin,hHull,price,?_⟩
-    intro x hx
-    have innerU := sub hx
-    have same (t:T) : H x t = (localMenu x innerU t).column (slot x innerU t) := (source t).2.1 x innerU.1 (moving x innerU.2)
-    have read (t:T) : vector x t = moving x innerU.2 (N.projectMean x (onD innerU.1) (H x t)) :=
-      nativeMeanGraphRead_same N c model x (onD innerU.1) innerU.2 (H x t)
-    refine ⟨innerU,same,read,native_tagged_menu_of_signed_columns N (onD innerU.1)
-      (moving x innerU.2) (localMenu x innerU) (slot x innerU) ?_⟩
-    intro v nv
-    obtain ⟨t,hit⟩ := sign x hx v nv
-    refine ⟨t,?_⟩
-    rw [real_inner_comm,←same t,←read t]
-    exact hit
-  let patch := spatial.choose
+        NativeTaggedMeanMenu N (onD hx.1) (moving x hx.2) (localMenu x hx) (slot x hx)) ∧
+    ((∀ t,ContDiffOn ℝ ∞ (weight t) patch ∧ ContDiffOn ℝ ∞ (response t) patch ∧
+        ∀ C,ContDiffOn ℝ ∞ (fun x=>intensity C x t) patch) ∧
+      ∀ x (hx:x∈patch) (C:ℝ),
+        let ticket := menus x hx
+        let tagged := ticket.choose_spec.2.2
+        let Q := tagged.choose
+        let index := tagged.choose_spec.2.2.2.choose
+        (∀ j,Q.intensity C (mask x) (N.forcing x) j=intensity C x (index j)) ∧
+        ∀ v∈(N.row x).ker,(∑ t,intensity C x t • H x t) v=(mask x)^2*N.forcing x v) ∧
+    (∃ R:NativeSiteForcing N T y mask,R.window=patch ∧ R.column=H ∧ R.intensity=intensity) := by
+  intro menu z column H book c model moving vector U localMenu slot spatial patch menus read weight response intensity
+  have seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
+    (fun t=>offset t y) a (fun t=>maps t y hy) signed
   let subPatch := spatial.choose_spec.2.2.1
   let radius := spatial.choose_spec.2.2.2
   let covered := radius.choose_spec.2
-  let menus := covered.2.2.2.2
-  let read := nativeMeanGraphRead N c model
-  let weight := nativeMeanOffset vector (fun _=>1)
-  let response := nativeMeanResponse vector mask read
-  let intensity := fun (C:ℝ) (x:Model) (t:T) => C*weight t x+response t x (N.forcing x)
-  let forcing :
+  have forcing :
       (∀ t,ContDiffOn ℝ ∞ (weight t) patch ∧ ContDiffOn ℝ ∞ (response t) patch ∧
         ∀ C,ContDiffOn ℝ ∞ (fun x=>intensity C x t) patch) ∧
       ∀ x (hx:x∈patch) (C:ℝ),
@@ -1139,7 +1204,7 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     have sign (x:Model) (hx:x∈patch) (u:CriticalEmbedding.E dim) (nu:u≠0) : ∃ t,0 < inner ℝ (vector x t) u := by
       have hn := norm_pos_iff.mpr nu
       let v := ‖u‖⁻¹ • u
-      have unit : ‖v‖=1 := by simp [v,norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr hn),hn.ne']
+      have unit : ‖v‖=1 := by simp [v,norm_smul,hn.ne']
       obtain ⟨t,hit⟩ := covered.2.1 x hx v unit
       refine ⟨t,?_⟩
       have pos : 0<‖u‖⁻¹*inner ℝ (vector x t) u := by
@@ -1187,7 +1252,7 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       intro v hv
       rw [←sumRead]
       exact applied.2 v hv
-  let positiveAt := native_positive_spatial_intensity_near spatial.choose_spec.1 spatial.choose_spec.2.1
+  have positiveAt := native_positive_spatial_intensity_near spatial.choose_spec.1 spatial.choose_spec.2.1
     (fun t C => (forcing.1 t).2.2 C) (fun t z => by
       change 0 < (1:ℝ)^2*Real.exp _
       simp only [one_pow,one_mul,Real.exp_pos]) forcing.2
@@ -1203,9 +1268,7 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       positive := by
         obtain ⟨C₀,pc,W,wOpen,here,sub,paid⟩ := positiveAt
         exact ⟨C₀,pc,W,wOpen,here,sub,fun C hc=>⟨(paid C hc).1,(paid C hc).2.2⟩⟩ }
-  let original : ∃ R:NativeSiteForcing N T y mask,R.window=patch ∧ R.column=H ∧ R.intensity=intensity :=
-    ⟨rows,rfl,rfl,rfl⟩
-  And.intro seed (And.intro spatial (And.intro forcing original))
+  exact ⟨seed,spatial,forcing,⟨rows,rfl,rfl,rfl⟩⟩
 
 /-- The smooth position in the original normal frame realizes the part of the
 forcing left by the funded angular columns. All derivatives are taken on the
@@ -1279,6 +1342,9 @@ theorem native_spatial_remainder_normal_position
         simp only [coeff,ContinuousLinearMap.smul_apply,smul_eq_mul]
         ring
       _ = _ := recovered x hx q
+
+#print axioms native_angular_menu_on_room
+#print axioms native_spatial_remainder_normal_position
 
 end AngularEnergy
 
