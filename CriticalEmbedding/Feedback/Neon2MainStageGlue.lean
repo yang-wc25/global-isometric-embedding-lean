@@ -259,7 +259,6 @@ variable {«ι» Cut M : Type*} {n : ℕ} [Fintype «ι»] [Fintype Cut]
 
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
-omit [Fintype «ι»] in
 /-- Single-band (`Stage 0` / `Stage 1`) `roomPaletteBound` assembler from a cluster-neighbor
 inclusion `G.palette c ⊆ nb x` and cardinality bound `((nb x).card : ℝ) ≤ CU * h^(-LU)`. -/
 theorem roomPaletteBound_of_cluster_bound

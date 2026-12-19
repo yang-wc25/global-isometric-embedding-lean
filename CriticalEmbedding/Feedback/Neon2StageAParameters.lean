@@ -430,6 +430,7 @@ theorem exists_stage0_mean_width_cap (n stage : ℕ) (par : PhysicalFeedbackPara
     have hmul := mul_le_mul_of_nonneg_right hle33 (Real.rpow_nonneg hh.le (e / 2 - e / 640))
     dsimp only [w, e']; linarith only [hmul]
 
+omit [Fintype «ι»] in
 /-- Turns `WeightedJetBound (N_Y + 1) w (site.obs a) (mean ∘ (site.chart a).symm) B_mean`
 into the EXACT zero-loss `meanRate₀_hi.Pays site.amplitude site.δ τ 1 mf` jet bound consumed by
 `Neon2AttenuatedDrivenClosure.physicalQuarticPacketSolve_of_twoBand_attenuated_driven`! -/
