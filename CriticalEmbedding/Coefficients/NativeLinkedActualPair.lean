@@ -46,9 +46,6 @@ private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInst
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
 
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
-
 variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
@@ -78,7 +75,15 @@ local notation "inclP" => rectangleZeroInclusion (n := n) (M := M) (pos := pos) 
 namespace MatchedEnergyRoom
 
 set_option linter.unusedSectionVars false
+set_option profiler true
+set_option diagnostics true
+set_option diagnostics.threshold 200
 open NestedEvaluationVertices
+
+attribute [local irreducible]
+  exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
+  originalIntegerHeld originalMaskedOptional originalFourierResidual
+  angularPolynomialValue solvedScalarFamily
 
 local notation "pres" => (show MapsTo inclP smallGood trueGood from fun _ h => h)
 local notation "slicePair" => NestedEvaluationNaturality.ambientPair trueGood smallGood inclP pres
@@ -91,4 +96,5 @@ theorem actual_pair : slicePair=retainedSubsetPairArrow (n := n) (M := M) (pos :
     (TopCat.ext fun _ => rfl)
 
 end MatchedEnergyRoom
+#print axioms MatchedEnergyRoom.actual_pair
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
