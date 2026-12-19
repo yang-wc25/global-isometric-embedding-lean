@@ -433,8 +433,8 @@ theorem globalNativeTaylorMark_mem_compactMarkBox_weighted
       rw [hExt (E (criticalDim n)), norm_smul, Real.norm_eq_abs]
       exact hVec
   exact ⟨hBase.1, hBase.2.1,
-    ⟨by simpa only [mem_closedBall, dist_zero_right] using hCoeffPart false,
-     by simpa only [mem_closedBall, dist_zero_right] using hCoeffPart true⟩⟩
+    ⟨by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right, Bool.false_eq_true, ↓reduceIte] using hCoeffPart false,
+     by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right, ↓reduceIte] using hCoeffPart true⟩⟩
 
 end GradeMatchedHistory
 

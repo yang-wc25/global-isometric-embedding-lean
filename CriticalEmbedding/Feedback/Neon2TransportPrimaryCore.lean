@@ -213,17 +213,26 @@ theorem markParamToPolynomialMark_polynomialMarkToParam (m : PolynomialMark J n 
     matToBilin_bilinToMat]
 
 theorem markParamToPolynomialMark_smooth :
-    PolynomialMarkSmooth (markParamToPolynomialMark (J := J) (n := n)) where
-  width := contDiff_fst.comp contDiff_fst
-  weight := contDiff_fst.comp (contDiff_snd.comp contDiff_fst)
-  frequency := (InnerProductSpace.toDual ℝ (E n)).toContinuousLinearMap.contDiff.comp
-    (contDiff_snd.comp (contDiff_snd.comp contDiff_fst))
-  damping := (matToBilin n).contDiff.comp (contDiff_fst.comp (contDiff_fst.comp contDiff_snd))
-  chirp := (matToBilin n).contDiff.comp (contDiff_snd.comp (contDiff_fst.comp contDiff_snd))
-  realCoeff j := ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
-    (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
-  imagCoeff j := ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
-    (contDiff_snd.comp (contDiff_snd.comp contDiff_snd))
+    PolynomialMarkSmooth (markParamToPolynomialMark (J := J) (n := n)) := by
+  let M := EuclideanSpace ℝ (Fin n × Fin n)
+  let C := (J → E (criticalDim n)) × (J → E (criticalDim n))
+  let pMid : MarkParam J n →L[ℝ] M × M :=
+    (ContinuousLinearMap.fst ℝ (M × M) C).comp (ContinuousLinearMap.snd ℝ (ℝ × ℝ × E n) ((M × M) × C))
+  let fDamp : MarkParam J n →L[ℝ] (E n →L[ℝ] E n →L[ℝ] ℝ) :=
+    (matToBilin n).comp ((ContinuousLinearMap.fst ℝ M M).comp pMid)
+  let fChirp : MarkParam J n →L[ℝ] (E n →L[ℝ] E n →L[ℝ] ℝ) :=
+    (matToBilin n).comp ((ContinuousLinearMap.snd ℝ M M).comp pMid)
+  exact
+    { width := contDiff_fst.comp contDiff_fst
+      weight := contDiff_fst.comp (contDiff_snd.comp contDiff_fst)
+      frequency := (InnerProductSpace.toDual ℝ (E n)).toContinuousLinearMap.contDiff.comp
+        (contDiff_snd.comp (contDiff_snd.comp contDiff_fst))
+      damping := fDamp.contDiff
+      chirp := fChirp.contDiff
+      realCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
+        (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
+      imagCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
+        (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)) }
 
 /-- Pure Stage-A compact parameter box in `MarkParam J n`. -/
 def compactMarkBox (J : Type*) [Fintype J] (n : ℕ)
@@ -551,9 +560,12 @@ theorem primary_attenuated_observed_velocity_of_native_jets
       (fun j j1 jN => tr.2 site.center site.scale site.smallScale _ _ z hz physical j j1 (by omega))
       cLoc ⟨jr, ji⟩
     have payment : (returnedVelocityChartPrice T N : ℝ) * cLoc ≤ modeFee i := by
-      dsimp only [modeFee, oneFee, cLoc]
-      rw [hWval, ← mul_div_assoc]
-      exact mul_le_mul_of_nonneg_right (by exact_mod_cast chartBound) jr.budget.2.1
+      have hC : (returnedVelocityChartPrice T N : ℝ) ≤ (chart : ℝ) := by exact_mod_cast chartBound
+      have hMul : (returnedVelocityChartPrice T N : ℝ) * cLoc ≤ (chart : ℝ) * cLoc :=
+        mul_le_mul_of_nonneg_right hC jr.budget.2.1
+      have hEq : (chart : ℝ) * cLoc = modeFee i := by
+        dsimp only [modeFee, oneFee, cLoc]; rw [hWval, mul_div_assoc]
+      exact hMul.trans_eq hEq
     exact ⟨O, op, mem, re.increase payment, im.increase payment⟩
   have off (i : Fin W.weight.count) (outside : i ∉ active) :
       (Lₚ.chart b).symm z ∉ tsupport (W.weight.realField i) ∪ tsupport (W.weight.imagField i) := by
@@ -717,14 +729,14 @@ theorem globalNativeTaylorMark_mem_compactMarkBox
     have huNorm : ‖u‖ ^ 2 = ‖y‖ ^ 2 := by
       rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
       refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [u, WithLp.ofLp_toLp, Complex.norm_real]
+      simp only [u, Complex.norm_real]
     have hLow := hHX.2.2 u
     rw [huNorm, hessVecToSymMatrix_of_symm (H p) hSymm] at hLow
     have hEq : materialHessianPart H Complex.imCLM p y y =
         (star (fun i => u i) ⬝ᵥ phaseImaginaryWeight (H p) *ᵥ (fun i => u i)).re := by
       change (materialPhaseBilinear (H p) (WithLp.equiv 2 (Fin n → ℝ) y) (WithLp.equiv 2 (Fin n → ℝ) y)).im = _
       rw [materialPhaseBilinear_apply]
-      simp only [Matrix.mulVec, dotProduct, phaseImaginaryWeight, u, WithLp.ofLp_toLp, WithLp.equiv_apply,
+      simp only [Matrix.mulVec, dotProduct, phaseImaginaryWeight, u, WithLp.equiv_apply,
         Pi.star_apply, Complex.star_def, Complex.conj_ofReal, Finset.mul_sum,
         Complex.im_sum, Complex.re_sum, Complex.mul_im, Complex.mul_re,
         Complex.ofReal_re, Complex.ofReal_im, mul_zero, add_zero, sub_zero, zero_mul]
@@ -765,13 +777,13 @@ theorem globalNativeTaylorMark_mem_compactMarkBox
           E (criticalDim n))) p‖ ≤ _
       rw [hExt (E (criticalDim n)), norm_smul, Real.norm_eq_abs]
       exact (mul_le_mul hPow1 hVec (norm_nonneg _) zero_le_one).trans_eq (one_mul _)
-  refine ⟨⟨by simpa only [mem_closedBall, dist_zero_right] using hWidth,
-    by simpa only [mem_closedBall, dist_zero_right] using hWeight,
-    by simpa only [mem_closedBall, dist_zero_right] using hFreq⟩,
-    ⟨⟨by simpa only [mem_closedBall, dist_zero_right] using hDampNorm, hDampCoerc⟩,
-     by simpa only [mem_closedBall, dist_zero_right] using hChirpNorm⟩,
-    ⟨by simpa only [mem_closedBall, dist_zero_right] using hCoeffPart false,
-     by simpa only [mem_closedBall, dist_zero_right] using hCoeffPart true⟩⟩
+  refine ⟨⟨by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right] using hWidth,
+    by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right] using hWeight,
+    by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right] using hFreq⟩,
+    ⟨⟨by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right] using hDampNorm, hDampCoerc⟩,
+     by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right] using hChirpNorm⟩,
+    ⟨by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right, Bool.false_eq_true, ↓reduceIte] using hCoeffPart false,
+     by simpa only [polynomialMarkToParam, mem_closedBall, dist_zero_right, ↓reduceIte] using hCoeffPart true⟩⟩
 
 end UniversalMarkMembership
 
