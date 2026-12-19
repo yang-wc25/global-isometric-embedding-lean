@@ -53,13 +53,13 @@ attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS sq
     NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
   inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
 @[reducible] private local instance hermiteStepStrongDualNorm (E : Type*)
-    [SeminormedAddCommGroup E] [NormedSpace ℝ E] :
+    [NormedAddCommGroup E] [NormedSpace ℝ E] :
     NormedAddCommGroup (StrongDual ℝ E) :=
-  inferInstanceAs (NormedAddCommGroup (E →L[ℝ] ℝ))
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E) (F := ℝ)
 @[reducible] private local instance hermiteStepStrongDualSpace (E : Type*)
-    [SeminormedAddCommGroup E] [NormedSpace ℝ E] :
+    [NormedAddCommGroup E] [NormedSpace ℝ E] :
     NormedSpace ℝ (StrongDual ℝ E) :=
-  inferInstanceAs (NormedSpace ℝ (E →L[ℝ] ℝ))
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := E) (F := ℝ)
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 250000
@@ -156,7 +156,7 @@ private theorem opNorm_re_im_compL (V : Type*) [NormedAddCommGroup V] [InnerProd
         simp [hφe]
       rw [hval, he, mul_one, norm_one] at h3
       exact h3
-    exact h2.trans (h1.trans (mul_le_of_le_one_right (norm_nonneg _) hL))
+    exact h2.trans (h1.trans (mul_le_of_le_one_right (ContinuousLinearMap.opNorm_nonneg _) hL))
   · let L : V →L[ℝ] ℂ := (Complex.I • Complex.ofRealCLM).comp φ
     have hL : ‖L‖ ≤ 1 := by
       apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
@@ -172,7 +172,7 @@ private theorem opNorm_re_im_compL (V : Type*) [NormedAddCommGroup V] [InnerProd
         simp [hφe]
       rw [hval, he, mul_one, norm_one] at h3
       exact h3
-    exact h2.trans (h1.trans (mul_le_of_le_one_right (norm_nonneg _) hL))
+    exact h2.trans (h1.trans (mul_le_of_le_one_right (ContinuousLinearMap.opNorm_nonneg _) hL))
 
 private theorem opNorm_apply_eq {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] (v : V) :
@@ -228,11 +228,12 @@ private theorem schwartz_and_reading_of_kernel_eval
   let bK : OrthonormalBasis (Fin dK) ℝ K := stdOrthonormalBasis ℝ K
   let attach : Fin dK → ℂ →L[ℝ] (K →L[ℝ] ℂ) := fun i ↦
     let dual_i : StrongDual ℝ K := InnerProductSpace.toDual ℝ K (bK i)
-    { toLinearMap := {
-        toFun := fun c ↦ dual_i.smulRight c
-        map_add' := fun c₁ c₂ ↦ by ext q; simp [smul_add]
-        map_smul' := fun r c ↦ by ext q; simp [Complex.real_smul]; ring }
-      cont := LinearMap.continuous_of_finiteDimensional _ }
+    let lin : ℂ →ₗ[ℝ] (K →L[ℝ] ℂ) := {
+      toFun := fun c ↦ dual_i.smulRight c
+      map_add' := fun c₁ c₂ ↦ by ext q; simp [smul_add]
+      map_smul' := fun r c ↦ by ext q; simp [Complex.real_smul]; ring }
+    { toLinearMap := lin
+      cont := LinearMap.continuous_of_finiteDimensional lin }
   have hattach_norm (i : Fin dK) : ‖attach i‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro c; rw [one_mul]
@@ -466,11 +467,13 @@ private theorem ordinaryKernelAction_at_left_tests
         Complex.I • (Complex.ofRealCLM ∘ P.slotProjectedOrdinarySymbol c ξ (β 1) q_left) := by
       funext z; simp [pos, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, pt, ξ, β]
     rw [← hp1] at hval
-    simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply,
+    simp only [add_apply, smul_apply,
       ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply, h0, h1, smul_eq_mul] at hval
     rw [hval]
-    simp only [pair, nativePhysicalPair, fullShapeJetTable, fullShapeJetTableFor, columnsOfRealImag,
-      std, EuclideanSpace.basisFun_apply, q_left, ξ, β, field, pt]
+    simp only [pair, nativePhysicalPair, fullShapeJetTable, fullShapeJetTableFor,
+      openedRightTable, physicalRightColumns, columnsOfRealImag,
+      Fintype.linearCombination_apply, Fin.sum_univ_two, Pi.single_apply,
+      std, q_left, ξ, β, field, pt]
     apply Complex.ext <;> simp
   have hfder_neg (a : Fin n) : fderiv ℝ neg.1 c (axisₛ a) = -conj (pair.2 a i) := by
     have h := ((Complex.ofRealCLM.hasFDerivAt.comp c (hsym_reg 0).hasFDerivAt).sub
@@ -482,11 +485,13 @@ private theorem ordinaryKernelAction_at_left_tests
         Complex.I • (Complex.ofRealCLM ∘ P.slotProjectedOrdinarySymbol c ξ (β 1) q_left) := by
       funext z; simp [neg, MaterialHaarRoom.slotOrdinaryOffsetSymbols, field, pt, ξ, β, sub_eq_add_neg]
     rw [← hn1] at hval
-    simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
+    simp only [sub_apply, smul_apply,
       ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply, h0, h1, smul_eq_mul] at hval
     rw [hval]
-    simp only [pair, nativePhysicalPair, fullShapeJetTable, fullShapeJetTableFor, columnsOfRealImag,
-      std, EuclideanSpace.basisFun_apply, q_left, ξ, β, field, pt]
+    simp only [pair, nativePhysicalPair, fullShapeJetTable, fullShapeJetTableFor,
+      openedRightTable, physicalRightColumns, columnsOfRealImag,
+      Fintype.linearCombination_apply, Fin.sum_univ_two, Pi.single_apply,
+      std, q_left, ξ, β, field, pt]
     apply Complex.ext <;> simp
   have hexp_pos : fderiv ℝ pos.1 c y = -(∑ a : Fin n, pair.2 a i * (y a : ℂ)) := by
     have he := physical_coordinate_expand (fderiv ℝ pos.1 c) y
@@ -555,7 +560,7 @@ private theorem linear_mul_schwartz_seminorm_le
     · have h2 : iteratedFDeriv ℝ (m + 2) (L : X → ℂ) y = 0 := by
         rw [show m + 2 = (m + 1) + 1 by omega]
         have hf1 : fderiv ℝ (L : X → ℂ) = fun _ ↦ L := funext fun _ ↦ L.fderiv
-        have h1 := norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := (L : X → ℂ)) (x := y) (k := m + 1)
+        have h1 := norm_iteratedFDeriv_fderiv (𝕜 := ℝ) (f := (L : X → ℂ)) (x := y) (n := m + 1)
         have h0 : ‖iteratedFDeriv ℝ (m + 1) (fderiv ℝ (L : X → ℂ)) y‖ = 0 := by
           rw [hf1, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m), norm_zero]
         rw [h0] at h1
@@ -572,7 +577,7 @@ private theorem linear_mul_schwartz_seminorm_le
       rw [Finset.sum_range_succ', Finset.sum_range_succ']
       simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.cast_add, Nat.cast_one]
       have hrest : (∑ x ∈ Finset.range m,
-          if x + 1 + 1 = 0 then (1 : ℝ) else if x + 1 + 1 = 1 then (m : ℝ) + 1 else 0) = 0 :=
+          if x + 1 + 1 = 1 then (m : ℝ) + 1 else 0) = 0 :=
         Finset.sum_eq_zero fun x _ ↦ by simp
       rw [hrest]; linarith
   calc
@@ -743,18 +748,19 @@ private theorem ordinaryKernelAction_seminorm_le
     let L0 : X →L[ℝ] ℂ := (Complex.I * (2 : ℂ)) • fderiv ℝ sy.1 c
     have hL0n : ‖L0‖ ≤ 2 * (2 * freq * Bβ * C_mix * I_row * B_row * ‖q.val‖) := by
       calc
-        ‖L0‖ ≤ ‖Complex.I * (2 : ℂ)‖ * ‖fderiv ℝ sy.1 c‖ := by dsimp only [L0]; exact norm_smul_le _ _
+        ‖L0‖ ≤ ‖Complex.I * (2 : ℂ)‖ * ‖fderiv ℝ sy.1 c‖ := by
+          dsimp only [L0]; exact norm_smul_le (Complex.I * (2 : ℂ)) (fderiv ℝ sy.1 c)
         _ = 2 * ‖fderiv ℝ sy.1 c‖ := by rw [norm_mul, Complex.norm_I, one_mul, show ‖(2 : ℂ)‖ = 2 by norm_num]
         _ ≤ 2 * (2 * freq * Bβ * C_mix * I_row * B_row * ‖q.val‖) :=
             mul_le_mul_of_nonneg_left hLbd (by norm_num)
     let term0 := fun w : X ↦ L0 w * f w
     let term1 := fun w : X ↦ ∑ a : Fin n, sy.2.1 a c * fderiv ℝ (f : X → ℂ) w (axisₛ a)
-    have hsplit : ordinaryOffsetFirst 2 c sy.1 sy.2.1 f = fun w ↦ term0 w + term1 w := by
+    have hsplit : ordinaryOffsetFirst 2 c sy.1 sy.2.1 f = term0 + term1 := by
       funext w; simp [ordinaryOffsetFirst, term0, term1, L0, mul_assoc]
     have ht0_sm : ContDiff ℝ ∞ term0 := L0.contDiff.mul f.smooth'
     have ht1_sm : ContDiff ℝ ∞ term1 :=
       ContDiff.sum fun a _ ↦ contDiff_const.mul ((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply contDiff_const)
-    rw [hsplit, iteratedFDeriv_fun_add_apply (ht0_sm.contDiffAt.of_le (by simp)) (ht1_sm.contDiffAt.of_le (by simp))]
+    rw [hsplit, iteratedFDeriv_add_apply (ht0_sm.contDiffAt.of_le (by simp)) (ht1_sm.contDiffAt.of_le (by simp))]
     let Sf := ((Finset.Iic (J_in + 1, J_in + 2)).sup (schwartzSeminormFamily ℂ X ℂ)) f
     have hSf0 : 0 ≤ Sf := apply_nonneg _ _
     have hsub : Finset.Iic (z.1 + 1, z.2) ⊆ Finset.Iic (J_in + 1, J_in + 2) :=
@@ -814,11 +820,10 @@ private theorem ordinaryKernelAction_seminorm_le
             (n : ℝ) * (2 * Bβ * C_mix) * ‖q.val‖ * Sf := add_le_add hb0 hb1
       _ = C_act * ‖q.val‖ * Sf := by dsimp only [C_act]; ring
   have heq_fn : (fun w ↦ P.slotOrdinaryKernelAction j_slot c t 2 A B w q) =
-      fun w ↦
-        ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q 1).1
-          (P.slotOrdinaryOffsetSymbols j_slot c t q 1).2.1 A w +
-        ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).1
-          (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).2.1 B w :=
+      ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q 1).1
+        (P.slotOrdinaryOffsetSymbols j_slot c t q 1).2.1 A +
+      ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).1
+        (P.slotOrdinaryOffsetSymbols j_slot c t q (-1)).2.1 B :=
     funext fun w ↦ (P.slotOrdinaryKernelAction_first std j_slot c hc t 2 A B w q).1
   have hsm_of (s : ℝ) (f : SchwartzMap X ℂ) :
       ContDiff ℝ ∞ (ordinaryOffsetFirst 2 c (P.slotOrdinaryOffsetSymbols j_slot c t q s).1
@@ -826,7 +831,7 @@ private theorem ordinaryKernelAction_seminorm_le
     unfold ordinaryOffsetFirst
     exact ((contDiff_const.mul (fderiv ℝ _ c).contDiff).mul f.smooth').add
       (ContDiff.sum fun a _ ↦ contDiff_const.mul ((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply contDiff_const))
-  rw [heq_fn, iteratedFDeriv_fun_add_apply ((hsm_of 1 A).contDiffAt.of_le (by simp))
+  rw [heq_fn, iteratedFDeriv_add_apply ((hsm_of 1 A).contDiffAt.of_le (by simp))
     ((hsm_of (-1) B).contDiffAt.of_le (by simp))]
   calc
     ‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 _ y + iteratedFDeriv ℝ z.2 _ y‖
@@ -984,6 +989,7 @@ private theorem cut_column_eval_bound
     have hbil := ForcingJet.bilinear opΩ hball (ContinuousLinearMap.id ℝ (StrongDual ℝ Stress0))
       ContinuousLinearMap.norm_id_le hL hproj_q
     exact ForcingJet.congr opΩ hball hbil (fun _ _ ↦ rfl)
+  have hbχ_pos : 0 < (bχ : ℝ) := bχ.property
   have hcut_jet : ForcingJet J_in b_min Ω (closedBall c R) (fun x ↦ (u : ℂ) * cut x)
       (((u : ℝ) / (bχ : ℝ)) * ((2 : ℝ) ^ J_in * (2 * Bβ * C_mix * Cχ) * C_proj) * ‖q‖) := by
     have h0 := (ForcingJet.linear opΩ hball Complex.ofRealCLM (hpair 0)).increase
@@ -1002,7 +1008,9 @@ private theorem cut_column_eval_bound
       apply ContinuousLinearMap.opNorm_le_bound _ u.property.le
       intro z; change ‖(u : ℂ) * z‖ ≤ (u : ℝ) * ‖z‖
       rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg u.property.le]
-    refine ForcingJet.congr opΩ hball (hsc.increase ?_) (fun x _ ↦ by simp [cut])
+    refine ForcingJet.congr opΩ hball (hsc.increase ?_) (fun x _ ↦ by
+      simp only [cut, Function.comp_apply, Pi.add_apply, smul_apply, ContinuousLinearMap.id_apply,
+        Complex.ofRealCLM_apply, smul_eq_mul]; ring)
     calc
       ‖(u : ℂ) • ContinuousLinearMap.id ℝ ℂ‖ *
           ((2 : ℝ) ^ J_in * (Bβ * C_mix * (Cχ / (bχ : ℝ))) * (C_proj * ‖q‖) +
@@ -1017,13 +1025,13 @@ private theorem cut_column_eval_bound
     by_contra hout
     apply hx
     have hzero : χ =ᶠ[𝓝 x] 0 := notMem_tsupport_iff_eventuallyEq.mp fun h ↦ hout (hχ_supp h)
-    have hfd0 : fderiv ℝ χ x = 0 := by rw [hzero.fderiv_eq, fderiv_const]; rfl
+    have hfd0 : fderiv ℝ χ x = 0 := by rw [hzero.fderiv_eq]; exact fderiv_const_apply (0 : ℝ)
     simp [cut, hfd0]
   have hf_bd : ∀ r ≤ l, ∀ y : X, ‖y‖ ^ p * ‖iteratedFDeriv ℝ r (f : X → ℂ) y‖ ≤
       ((Finset.Iic (p, l)).sup (schwartzSeminormFamily ℂ X ℂ)) f := fun r hr y ↦
     (SchwartzMap.le_seminorm ℂ p r f y).trans
       (Seminorm.le_finset_sup_apply (p := schwartzSeminormFamily ℂ X ℂ) (x := f)
-        (Finset.mem_Iic.mpr ⟨le_rfl, hr⟩))
+        (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨le_rfl, hr⟩)))
   have hcomm : (fun z ↦ (u : ℂ) * (f z * cut (c + (u : ℝ) • z))) =
       fun z ↦ ((u : ℂ) * cut (c + (u : ℝ) • z)) * f z := funext fun z ↦ by ring
   rw [hcomm]
@@ -1089,10 +1097,9 @@ private theorem complement_drift_eval_bound
     have h1 : mixedStressCovector j_st ξ (h_cov z) (P (c + (u : ℝ) • z) q.val - q.val) =
         ∑ i : Fin n, L i (P (c + (u : ℝ) • z) q.val - q.val) * h_cov z (e i) := by
       have coords := congrArg (fun φ : StrongDual ℝ X ↦
-        ξ (contractionKernelCovectorOperator j_st.toLinearMap φ (P (c + (u : ℝ) • z) q.val - q.val)))
+        mixedStressCovector j_st ξ φ (P (c + (u : ℝ) • z) q.val - q.val))
         (primaryDerivative_coordinates (h_cov z))
-      simpa only [L, e, mixedStressCovector_apply, map_sum, map_smul, Finset.sum_apply,
-        ContinuousLinearMap.smul_apply, smul_eq_mul, mul_comm] using coords
+      simpa only [L, e, mixedStressCovector_apply, map_sum, map_smul, smul_eq_mul, mul_comm] using coords
     rw [h1, Finset.mul_sum]
   have hP_sm : ContDiffOn ℝ ∞ P Ω :=
     contDiffOn_metricKernelProjection (fun _ ↦ met) row contDiffOn_const hrow_sm (fun _ _ ↦ hmet_pos) hrow_onto
@@ -1108,6 +1115,7 @@ private theorem complement_drift_eval_bound
       have hzero := (notMem_tsupport_iff_eventuallyEq.mp hoff).comp_tendsto sx.continuous.continuousAt
       refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
       filter_upwards [hzero] with z hz
+      simp only [Function.comp_apply, Pi.zero_apply] at hz
       simp [term, hz]
   let realFun := fun z : X ↦
     χ (c + (u : ℝ) • z) * mixedStressCovector j_st ξ (h_cov z) (P (c + (u : ℝ) • z) q.val - q.val)
@@ -1123,7 +1131,7 @@ private theorem complement_drift_eval_bound
   have hcf_eq : (fun z ↦ (χ (c + (u : ℝ) • z) : ℂ) * (Complex.I * 2) *
       (mixedStressCovector j_st ξ (h_cov z) (P (c + (u : ℝ) • z) q.val - q.val) : ℂ)) =
       fun z ↦ cCLM (realFun z) := by
-    funext z; simp only [cCLM, realFun, ContinuousLinearMap.smul_apply, Complex.ofRealCLM_apply,
+    funext z; simp only [cCLM, realFun, smul_apply, Complex.ofRealCLM_apply,
       Complex.ofReal_mul, smul_eq_mul]; ring
   rw [hcf_eq]
   have hcomp := cCLM.norm_iteratedFDeriv_comp_left (hrf_sm.of_le (by simp)) (x := Y) (n := l) le_rfl
@@ -1140,9 +1148,9 @@ private theorem complement_drift_eval_bound
         ≤ ∑ _i ∈ Finset.range (J_in + 1), (S_cov + S_cov) := by
           refine Finset.sum_le_sum fun i hi ↦ add_le_add ?_ ?_
           · exact Seminorm.le_finset_sup_apply (p := schwartzSeminormFamily ℝ X (StrongDual ℝ X))
-              (x := h_cov) (Finset.mem_Iic.mpr ⟨by omega, by have := Finset.mem_range.mp hi; omega⟩)
+              (x := h_cov) (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨by omega, by have := Finset.mem_range.mp hi; omega⟩))
           · exact Seminorm.le_finset_sup_apply (p := schwartzSeminormFamily ℝ X (StrongDual ℝ X))
-              (x := h_cov) (Finset.mem_Iic.mpr ⟨hp, by have := Finset.mem_range.mp hi; omega⟩)
+              (x := h_cov) (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨hp, by have := Finset.mem_range.mp hi; omega⟩))
       _ = 2 * ((J_in + 1 : ℕ) : ℝ) * S_cov := by simp; ring
   have hL_norm (i : Fin n) : ‖L i‖ ≤ freq * C_mix := by
     apply ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hf0 hCmix0)
@@ -1175,9 +1183,15 @@ private theorem complement_drift_eval_bound
           have hei : ‖e i‖ = 1 := by simp [e, EuclideanSpace.basisFun_apply, EuclideanSpace.single, PiLp.norm_single]
           rw [hmax1, one_pow, one_mul, hei, mul_one] at hb_i
           refine hb_i.trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+          have hu_pos : 0 < (u : ℝ) := u.property
+          have hb_pos : 0 < (b : ℝ) := b.property
+          have hsum_nn : 0 ≤ ∑ i ∈ Finset.range (J_in + 1),
+              (SchwartzMap.seminorm ℝ p i h_cov + SchwartzMap.seminorm ℝ (p + 1) i h_cov) :=
+            Finset.sum_nonneg fun _ _ ↦ add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
           gcongr
-          exact hL_norm i
-      _ = _ := by simp [Finset.sum_const]
+          · exact hL_norm i
+          · exact hrect_le
+      _ = _ := by simp [Finset.sum_const]; ring
   calc
     ‖Y‖ ^ p * ‖iteratedFDeriv ℝ l (fun z ↦ cCLM (realFun z)) Y‖
       ≤ ‖Y‖ ^ p * (‖cCLM‖ * ‖iteratedFDeriv ℝ l realFun Y‖) :=
@@ -1266,7 +1280,7 @@ private theorem complement_stress_and_cut_eval_bound
     ext v
     have h1 := congrArg (fun L : StrongDual ℝ X ↦ L v) (primaryDerivative_coordinates (h_cov ((u : ℝ)⁻¹ • (x - c))))
     rw [h1]
-    simp only [coord_x, map_sum, map_smul, ContinuousLinearMap.sum_apply, ContinuousLinearMap.smul_apply,
+    simp only [coord_x, map_sum, map_smul, sum_apply, smul_apply,
       smul_eq_mul, EuclideanSpace.basisFun_apply]
   have hcoord_x_fd (i : Fin n) (z : X) :
       fderiv ℝ (fun x ↦ coord_x x i) (c + (u : ℝ) • z) =
@@ -1280,17 +1294,18 @@ private theorem complement_stress_and_cut_eval_bound
       rw [hrest]
       exact (((ContinuousLinearMap.apply ℝ ℝ (axisₛ i)).contDiff.comp h_cov.smooth').differentiable (by simp) z).hasFDerivAt
     have hcomp := h2.comp (c + (u : ℝ) • z) h1
+    change fderiv ℝ (coord i ∘ fun x : X ↦ (u : ℝ)⁻¹ • (x - c)) (c + (u : ℝ) • z) = _
     rw [hcomp.fderiv]
     ext v; simp [ContinuousLinearMap.comp_apply]
   let g1 : Fin n → X → ℂ := fun i x ↦
-    ((u : ℝ) ^ 2 : ℂ) * ((χ x : ℂ) * (homogeneousStress j_st G_map (fun _ ↦ axisₛ i) x (proj x q) : ℂ))
+    (u : ℂ) ^ 2 * ((χ x : ℂ) * (homogeneousStress j_st G_map (fun _ ↦ axisₛ i) x (proj x q) : ℂ))
   let f1 : Fin n → X → ℂ := fun i z ↦ (coord i z : ℂ)
   let g2 : Fin n → Fin n → X → ℂ := fun i r x ↦
     (u : ℂ) * ((χ x : ℂ) * (mixedStressCovector j_st
       (InnerProductSpace.toDual ℝ X (axisₛ r)) (InnerProductSpace.toDual ℝ X (axisₛ i)) (proj x q) : ℂ))
   let f2 : Fin n → Fin n → X → ℂ := fun i r z ↦ (fderiv ℝ (coord i) z (axisₛ r) : ℂ)
   let g3 : Fin n → X → ℂ := fun i x ↦
-    ((u : ℝ) ^ 2 : ℂ) * (mixedStressCovector j_st (fderiv ℝ χ x)
+    (u : ℂ) ^ 2 * (mixedStressCovector j_st (fderiv ℝ χ x)
       (InnerProductSpace.toDual ℝ X (axisₛ i)) (proj x q) : ℂ)
   have hfull_eq : (fun z ↦
       (u : ℂ) ^ 2 * ((χ (c + (u : ℝ) • z) : ℂ) *
@@ -1325,19 +1340,18 @@ private theorem complement_stress_and_cut_eval_bound
       simp [coord, EuclideanSpace.basisFun_apply]
     rw [hhom, hmix_cut]
     have huc : (u : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr u.property.ne'
-    simp only [g1, f1, g2, f2, g3, coord_x, hrest, hcoord_x_fd, ContinuousLinearMap.smul_apply,
+    simp only [g1, f1, g2, f2, g3, coord_x, coord, hrest, hcoord_x_fd, smul_apply,
       smul_eq_mul, EuclideanSpace.basisFun_apply, Complex.ofReal_sum, Complex.ofReal_add,
-      Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_pow, Finset.mul_sum, Finset.sum_add_distrib]
-    rw [mul_add, Finset.mul_sum, Finset.mul_sum]
+      Complex.ofReal_mul, Complex.ofReal_inv, Finset.sum_add_distrib]
+    simp only [mul_add, Finset.mul_sum]
     congr 1
     · congr 1
       · refine Finset.sum_congr rfl fun i _ ↦ by ring
-      · refine Finset.sum_congr rfl fun i _ ↦ ?_
-        rw [Finset.mul_sum, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun r _ ↦ ?_
+      · refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun r _ ↦ ?_
         field_simp [huc]; ring
     · refine Finset.sum_congr rfl fun i _ ↦ by ring
-  have hconn := geoRef.harmonic_connection opΩ hball hcG hG₀ (min_le_left _ _ : (b_min : ℝ) ≤ b)
+  have hbmin_le : (b_min : ℝ) ≤ b := min_le_left _ _
+  have hconn := geoRef.harmonic_connection opΩ hball hcG hG₀ hbmin_le
   have hax_norm (i : Fin n) : ‖axisₛ i‖ = 1 := by simp [EuclideanSpace.single, PiLp.norm_single]
   have hf1_sm (i : Fin n) : ContDiff ℝ ∞ (f1 i) :=
     Complex.ofRealCLM.contDiff.comp ((ContinuousLinearMap.apply ℝ ℝ (axisₛ i)).contDiff.comp h_cov.smooth')
@@ -1660,7 +1674,6 @@ theorem exists_single_step_hermite_solver
   intro dbl grid J_in hJ1
   let C_dbl : ℕ → ℕ → ℝ := dbl.choose_spec.choose
   have hCdbl0 : ∀ k l, 0 ≤ C_dbl k l := dbl.choose_spec.choose_spec.1
-  have hdbl_solve := dbl.choose_spec.choose_spec.2
   let met := registeredStressCoordinateMetric n
   have hmet_pos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_positive n
   obtain ⟨K_sym, hKsym0, hsym_price⟩ := exists_ordinary_offset_symbols_local_price (M := M)
@@ -1699,8 +1712,15 @@ theorem exists_single_step_hermite_solver
     ((2 : ℝ) ^ J_in * Cχ * (C_mix * C_proj)) * K_ab)
   let C_t3c : ℝ := 2 * ((2 : ℝ) ^ J_in *
     ((2 : ℝ) ^ J_in * (C_mix * Cχ) * C_proj) * ((n : ℝ) * K_ab))
+  have hCt10 : 0 ≤ C_t1 := by dsimp only [C_t1]; positivity
+  have hCt20 : 0 ≤ C_t2 := by dsimp only [C_t2]; positivity
+  have hCt3a0 : 0 ≤ C_t3a := by dsimp only [C_t3a]; positivity
+  have hCt3b10 : 0 ≤ C_t3b1 := by dsimp only [C_t3b1]; positivity
+  have hCt3b20 : 0 ≤ C_t3b2 := by dsimp only [C_t3b2]; positivity
+  have hCt3c0 : 0 ≤ C_t3c := by dsimp only [C_t3c]; positivity
   let C_step : ℝ := max 1 (n : ℝ) * (C_t1 + C_t2 + C_t3a + C_t3b1 + C_t3b2 + C_t3c)
-  refine ⟨C_prof, C_step, hCprof0, by positivity, ?_⟩
+  have hCstep0 : 0 ≤ C_step := by dsimp only [C_step]; positivity
+  refine ⟨C_prof, C_step, hCprof0, hCstep0, ?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P hmet hstress j_slot c hc t ε hε_pos hε1 cond ord t_row hord
     paid b bχ u hfit_b hb1 hub hubχ hu1 R Δ R₀ R_B F₀ E₀ hball geoRef hξ hβ χ hχ_sm hχ_comp
     hχ_supp hχ_jet κ _ l_key k_harm hk_pos φ wave center_ph hpulse haff src V hkept
@@ -1774,7 +1794,7 @@ theorem exists_single_step_hermite_solver
       (N₁.rowSmooth.mono hΩdom) hrow_pos hinv_row
   let g_rows : Fin 2 → SchwartzMap X ℂ := fun i ↦
     SchwartzMap.postcompCLM (ContinuousLinearMap.apply ℝ ℂ (tests i)) src
-  obtain ⟨A, B, heqn_AB, hcost_AB⟩ := hdbl_solve P j_slot c hc t hε_pos cond.hsep cond.hgauss g_rows
+  obtain ⟨A, B, heqn_AB, hcost_AB⟩ := dbl.choose_spec.choose_spec.2 P j_slot c hc t hε_pos cond.hsep cond.hgauss g_rows
   have hAB_box : ∀ z ∈ box_big,
       SchwartzMap.seminorm ℂ z.1 z.2 A + SchwartzMap.seminorm ℂ z.1 z.2 B ≤ K_AB * ε⁻¹ * V := by
     intro z hz
@@ -1903,7 +1923,7 @@ theorem exists_single_step_hermite_solver
       have h2 := hB_sup (Finset.Iic (J_in + 1, J_in + 2)) Finset.subset_union_right
       linarith
     have hbd_eval := ordinaryKernelAction_seminorm_le P cond.std j_st hstress hmet j_slot c hc t
-      hB0 hI0 hf0 hβ0 paid b hfit hξ hβ A B J_in
+      hB0 hI0 hf0 hβ0 paid b hfit_b hξ hβ A B J_in
     let bK : OrthonormalBasis (Fin (Module.finrank ℝ (N₁.row c).ker)) ℝ (N₁.row c).ker :=
       stdOrthonormalBasis ℝ (N₁.row c).ker
     have hG_op (y : X) :
@@ -1911,17 +1931,18 @@ theorem exists_single_step_hermite_solver
           max 1 (n : ℝ) * C_act * (2 * K_AB) * ε⁻¹ * V := by
       let attach_K : Fin (Module.finrank ℝ (N₁.row c).ker) → ℂ →L[ℝ] ((N₁.row c).ker →L[ℝ] ℂ) := fun i ↦
         let dual_i : StrongDual ℝ (N₁.row c).ker := InnerProductSpace.toDual ℝ (N₁.row c).ker (bK i)
-        { toLinearMap := {
-            toFun := fun w ↦ dual_i.smulRight w
-            map_add' := fun w₁ w₂ ↦ by ext q; simp [smul_add]
-            map_smul' := fun r w ↦ by ext q; simp [Complex.real_smul, smul_eq_mul]; ring }
-          cont := LinearMap.continuous_of_finiteDimensional _ }
+        let lin : ℂ →ₗ[ℝ] ((N₁.row c).ker →L[ℝ] ℂ) := {
+          toFun := fun w ↦ dual_i.smulRight w
+          map_add' := fun w₁ w₂ ↦ by ext q; simp [smul_add]
+          map_smul' := fun r w ↦ by ext q; simp [Complex.real_smul, smul_eq_mul]; ring }
+        { toLinearMap := lin
+          cont := LinearMap.continuous_of_finiteDimensional lin }
       have hG_exp : (G_act : X → (N₁.row c).ker →L[ℝ] ℂ) =
           fun w ↦ ∑ i, attach_K i (G_act w (bK i)) := by
         funext w; ext q
         have hq := (bK.sum_repr' q).symm
         conv_lhs => rw [hq, map_sum]
-        simp only [ContinuousLinearMap.sum_apply, attach_K, map_smul]
+        simp only [sum_apply, attach_K, map_smul]
         refine Finset.sum_congr rfl fun i _ ↦ rfl
       have hG_sm_i (i : Fin (Module.finrank ℝ (N₁.row c).ker)) : ContDiff ℝ ∞ (fun w ↦ G_act w (bK i)) :=
         (ContinuousLinearMap.apply ℝ ℂ (bK i)).contDiff.comp G_act.smooth'
@@ -2036,9 +2057,10 @@ theorem exists_single_step_hermite_solver
         (SchwartzMap.seminorm ℂ deg l A + SchwartzMap.seminorm ℂ deg l B) +
           (SchwartzMap.seminorm ℝ deg l a + SchwartzMap.seminorm ℝ deg l b_cov) ≤
           (K_AB + 2 * K_ab) * ε⁻¹ * V := by
-      have hmem_ab : (deg, l) ∈ Finset.Iic (J_in, J_in + 1) := Finset.mem_Iic.mpr ⟨hdeg, hl⟩
+      have hmem_ab : (deg, l) ∈ Finset.Iic (J_in, J_in + 1) :=
+        Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨hdeg, hl⟩)
       have hmem_big : (deg, l) ∈ box_big :=
-        Finset.mem_union_left _ (Finset.mem_Iic.mpr ⟨by omega, hl⟩)
+        Finset.mem_union_left _ (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨by omega, hl⟩))
       have h1 := hAB_box (deg, l) hmem_big
       have h2 := hab_box (deg, l) hmem_ab
       linarith
@@ -2099,7 +2121,7 @@ theorem exists_single_step_hermite_solver
           (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
             (L1.contDiff.comp_contDiffOn (hproj_sm.clm_apply contDiffOn_const))))
         exact (hsm'.contDiffAt (opΩ.mem_nhds (hball (mem_closedBall_self hR0)))).differentiableAt (by simp)
-      rw [hsum_fn, fderiv_fun_add (hd_of q₁) (hd_of q₂), ContinuousLinearMap.add_apply]
+      rw [hsum_fn, fderiv_fun_add (hd_of q₁) (hd_of q₂), add_apply]
     simp only [hfd_add 1, hfd_add (-1), Complex.real_smul, Finset.sum_add_distrib]
     have hsum1 :
         (∑ i : Fin n,
@@ -2211,7 +2233,7 @@ theorem exists_single_step_hermite_solver
           (contDiffOn_const.mul (Complex.ofRealCLM.contDiff.comp_contDiffOn
             (L1.contDiff.comp_contDiffOn (hproj_sm.clm_apply contDiffOn_const))))
         exact (hsm'.contDiffAt (opΩ.mem_nhds (hball (mem_closedBall_self hR0)))).differentiableAt (by simp)
-      rw [hsc_fn, fderiv_const_smul hd1, ContinuousLinearMap.smul_apply, smul_eq_mul]
+      rw [hsc_fn, fderiv_const_smul hd1, smul_apply, smul_eq_mul]
     simp only [hfd_smul 1, hfd_smul (-1), Complex.real_smul]
     have hsum1 :
         (∑ i : Fin n,
@@ -2261,25 +2283,25 @@ theorem exists_single_step_hermite_solver
     rw [hsum1, hsum2]; ring
   let S_comp : Set X := (fun y ↦ c + (u : ℝ) • y) ⁻¹' tsupport χ
   have hcompS : IsCompact S_comp := by
-    let heq : X ≃ₜ X := (Homeomorph.smulOfNeZero (u : ℝ) u.property.ne').trans (Homeomorph.addLeft c)
-    have hpre : S_comp = heq.symm '' tsupport χ := by
+    have hpre : S_comp = (fun x : X ↦ (u : ℝ)⁻¹ • (x - c)) '' tsupport χ := by
       ext y
-      simp only [S_comp, Set.mem_preimage, Set.mem_image, heq, Homeomorph.trans_symm,
-        Homeomorph.trans_apply, Homeomorph.addLeft_symm, Homeomorph.addLeft_apply,
-        Homeomorph.smulOfNeZero_symm, Homeomorph.smulOfNeZero_apply]
+      simp only [S_comp, Set.mem_preimage, Set.mem_image]
       constructor
-      · intro hy; exact ⟨c + (u : ℝ) • y, hy, by simp [smul_smul, u.property.ne']⟩
-      · rintro ⟨x, hx, rfl⟩; simpa [smul_smul, u.property.ne'] using hx
-    rw [hpre]; exact hχ_comp.image heq.symm.continuous
+      · intro hy
+        exact ⟨c + (u : ℝ) • y, hy, by rw [add_sub_cancel_left, smul_smul, inv_mul_cancel₀ u.property.ne', one_smul]⟩
+      · rintro ⟨x, hx, rfl⟩
+        simpa [smul_smul, mul_inv_cancel₀ u.property.ne'] using hx
+    rw [hpre]
+    exact hχ_comp.image ((continuous_id.sub continuous_const).const_smul (u : ℝ)⁻¹)
   have heval_zero_off (q : (N₁.row c).ker) (y : X) (hy : c + (u : ℝ) • y ∉ tsupport χ) :
       evalRem q =ᶠ[𝓝 y] 0 := by
     have hcont : ContinuousAt (fun z : X ↦ c + (u : ℝ) • z) y :=
       (continuous_const.add (continuous_id.const_smul (u : ℝ))).continuousAt
     have hχz' : ∀ᶠ z in 𝓝 y, χ (c + (u : ℝ) • z) = 0 ∧ fderiv ℝ χ (c + (u : ℝ) • z) = 0 := by
       have hop : IsOpen (tsupport χ)ᶜ := (isClosed_tsupport χ).isOpen_compl
-      filter_upwards [Filter.Tendsto.preimage_mem_nhds hcont (hop.mem_nhds hy)] with z hz
+      filter_upwards [hcont.preimage_mem_nhds (hop.mem_nhds hy)] with z hz
       have hloc : χ =ᶠ[𝓝 (c + (u : ℝ) • z)] 0 := notMem_tsupport_iff_eventuallyEq.mp hz
-      exact ⟨hloc.eq_of_nhds, by rw [hloc.fderiv_eq, fderiv_const]; rfl⟩
+      exact ⟨hloc.eq_of_nhds, by rw [hloc.fderiv_eq]; exact fderiv_const_apply (0 : ℝ)⟩
     filter_upwards [hχz'] with z ⟨h0, hd0⟩
     simp [evalRem, MaterialHaarRoom.slotOrdinaryDoubleKernelRemainder, h0, hd0]
   have heval_supp (q : (N₁.row c).ker) : tsupport (evalRem q) ⊆ S_comp := by
@@ -2570,10 +2592,10 @@ theorem exists_single_step_hermite_solver
     have hχ0_off (hnot : c + (u : ℝ) • Y ∉ tsupport χ) :
         ∀ᶠ w in 𝓝 Y, χ (c + (u : ℝ) • w) = 0 ∧ fderiv ℝ χ (c + (u : ℝ) • w) = 0 := by
       have hop : IsOpen (tsupport χ)ᶜ := (isClosed_tsupport χ).isOpen_compl
-      filter_upwards [Filter.Tendsto.preimage_mem_nhds
-        (continuous_const.add (continuous_id.const_smul (u : ℝ))).continuousAt (hop.mem_nhds hnot)] with w hw
+      filter_upwards [((continuous_const.add (continuous_id.const_smul (u : ℝ))).continuousAt).preimage_mem_nhds
+        (hop.mem_nhds hnot)] with w hw
       have hloc : χ =ᶠ[𝓝 (c + (u : ℝ) • w)] 0 := notMem_tsupport_iff_eventuallyEq.mp hw
-      exact ⟨hloc.eq_of_nhds, by rw [hloc.fderiv_eq, fderiv_const]; rfl⟩
+      exact ⟨hloc.eq_of_nhds, by rw [hloc.fderiv_eq]; exact fderiv_const_apply (0 : ℝ)⟩
     have haff_Y : ContDiffAt ℝ ∞ (fun w : X ↦ c + (u : ℝ) • w) Y :=
       contDiffAt_const.add (contDiffAt_id.const_smul (u : ℝ))
     have hχ_Y : ContDiffAt ℝ ∞ (fun w ↦ (χ (c + (u : ℝ) • w) : ℂ)) Y :=
@@ -2812,8 +2834,8 @@ theorem exists_seed_from_folded_rows
   have hzero_off (q : (N₁.row c).ker) (y : X) (hy : c + (u : ℝ) • y ∉ tsupport mask) :
       evalSeed q =ᶠ[𝓝 y] 0 := by
     have hop : IsOpen (tsupport mask)ᶜ := (isClosed_tsupport mask).isOpen_compl
-    filter_upwards [Filter.Tendsto.preimage_mem_nhds
-      (continuous_const.add (continuous_id.const_smul (u : ℝ))).continuousAt (hop.mem_nhds hy)] with z hz
+    filter_upwards [((continuous_const.add (continuous_id.const_smul (u : ℝ))).continuousAt).preimage_mem_nhds
+      (hop.mem_nhds hy)] with z hz
     have hm0 : mask (c + (u : ℝ) • z) = 0 := image_eq_zero_of_notMem_tsupport hz
     obtain ⟨h1, h2⟩ := hmaskZero _ hm0
     simp [evalSeed, h1, h2]
@@ -2828,16 +2850,13 @@ theorem exists_seed_from_folded_rows
     · exact contDiffAt_const.congr_of_eventuallyEq (hzero_off q y fun h ↦ hy (hball (hmask_supp h)))
   let S_comp : Set X := (fun y ↦ c + (u : ℝ) • y) ⁻¹' closedBall c R_ball
   have hcompS : IsCompact S_comp := by
-    let heq : X ≃ₜ X := (Homeomorph.smulOfNeZero (u : ℝ) u.property.ne').trans (Homeomorph.addLeft c)
-    have hpre : S_comp = heq.symm '' closedBall c R_ball := by
+    have hpre : S_comp = closedBall (0 : X) (R_ball / (u : ℝ)) := by
       ext y
-      simp only [S_comp, Set.mem_preimage, Set.mem_image, heq, Homeomorph.trans_symm,
-        Homeomorph.trans_apply, Homeomorph.addLeft_symm, Homeomorph.addLeft_apply,
-        Homeomorph.smulOfNeZero_symm, Homeomorph.smulOfNeZero_apply]
-      constructor
-      · intro hy; exact ⟨c + (u : ℝ) • y, hy, by simp [smul_smul, u.property.ne']⟩
-      · rintro ⟨x, hx, rfl⟩; simpa [smul_smul, u.property.ne'] using hx
-    rw [hpre]; exact (isCompact_closedBall c R_ball).image heq.symm.continuous
+      simp only [S_comp, Set.mem_preimage, mem_closedBall, dist_self_add_left, dist_zero_right,
+        norm_smul, Real.norm_of_nonneg u.property.le]
+      rw [le_div_iff₀ u.property, mul_comm]
+    rw [hpre]
+    exact isCompact_closedBall (0 : X) (R_ball / (u : ℝ))
   have hsupp_eval (q : (N₁.row c).ker) : tsupport (evalSeed q) ⊆ S_comp := by
     apply closure_minimal _ hcompS.isClosed
     intro y hy; by_contra hout
@@ -3056,7 +3075,7 @@ theorem exists_finite_delayed_hermite_iteration
     cG G₀ Cχ B_gram B_comp B_left hfloor hcap hB0 hI0 hf0 hβ0 hcG hG₀ hCχ0 hBg0 hBc0 hBl0
   choose C_prof_fn C_step_fn hCp_nn hCs_nn hsolve_step using fun m : Fin (depth + 1) ↦
     hstep_all (hgrade m.val) (hgrade_ge1 m)
-  obtain ⟨C_seed, hCseed0, hseed_make⟩ := exists_seed_from_folded_rows (M := M)
+  obtain ⟨C_seed, hCseed0, hseed_make⟩ := exists_seed_from_folded_rows (n := n) (M := M)
     B_row I_row H hB0 hH1 (rect ⟨2, by omega⟩)
   let cost_d : Fin (depth + 1) → ℝ := fun m ↦ C_step_fn m * C_ratio
   let feed_d : Fin (depth + 1) → ℝ := fun m ↦ if m.val = 2 then C_seed else 0

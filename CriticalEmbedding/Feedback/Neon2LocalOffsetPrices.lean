@@ -1169,7 +1169,7 @@ theorem exists_purchased_projection_fderiv_jet_price
     ((hsm.contDiffAt (opΩ.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
   exact (h1.comp x h2).fderiv
 
-omit [BoundarylessManifold IM M] [T2Space M] [CompactSpace M] in
+omit [ChartedSpace X M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [T2Space M] [CompactSpace M] in
 /-- **Pre-State Local Price for `MaterialHaarRoom.slotOrdinaryOffsetSymbols`**:
 Combines `exists_purchased_projection_fderiv_jet_price` + `exists_metricKernelProjection_field_jet_price` +
 `PhysicalSourceRowGeometry.harmonic_connection` to bound ALL THREE symbol components `(A, dir, Γ)`
