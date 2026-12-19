@@ -97,7 +97,6 @@ set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
 set_option maxHeartbeats 150000
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -158,6 +157,24 @@ theorem MaterialKernelPatch.ordinary_elected_tables
     physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
       (gaussianValueColumn (f := f) ord radius B k p) names (normal x)
       (P.gaussianNormalRead p x hx names (normal x) ξ v) (basis x i)
+  have entries : ∃ (X : Fin n → Cov →L[ℝ] Y →L[ℝ] ℝ) (V : Fin n → Cov →L[ℝ] Cov →L[ℝ] Y →L[ℝ] ℝ),
+      ∀ (i : Fin n) (ξ v : Cov) (l : Y),
+        X i v l = row i v (T l) ∧ V i ξ v l = speed i ξ v (T l) := by
+    obtain ⟨X₀, V₀, h₀⟩ := P.opening_gaussian_entries b hf p x hx imm names (normal x) (basis x)
+    have hf₀ : ∀ i v l, X₀ i v l = row i v (T l) := fun i v l => (h₀ i 0 v l).1
+    have hg₀ : ∀ i ξ v l, V₀ i ξ v l = speed i ξ v (T l) := fun i ξ v l => (h₀ i ξ v l).2
+    refine OrdinarySpectrumWindow.rebuild_bilinear_trilinear (fun i v l => row i v (T l))
+      (fun i ξ v l => speed i ξ v (T l)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    · intro i u₁ u₂ l; rw [← hf₀, ← hf₀, ← hf₀, (X₀ i).map_add]; rfl
+    · intro i c u l; rw [← hf₀, ← hf₀, (X₀ i).map_smul]; rfl
+    · intro i u l₁ l₂; rw [← hf₀, ← hf₀, ← hf₀, (X₀ i u).map_add]
+    · intro i c u l; rw [← hf₀, ← hf₀, (X₀ i u).map_smul]; rfl
+    · intro i ξ₁ ξ₂ v l; rw [← hg₀, ← hg₀, ← hg₀, (V₀ i).map_add]; rfl
+    · intro i c ξ v l; rw [← hg₀, ← hg₀, (V₀ i).map_smul]; rfl
+    · intro i ξ v₁ v₂ l; rw [← hg₀, ← hg₀, ← hg₀, (V₀ i ξ).map_add]; rfl
+    · intro i c ξ v l; rw [← hg₀, ← hg₀, (V₀ i ξ).map_smul]; rfl
+    · intro i ξ v l₁ l₂; rw [← hg₀, ← hg₀, ← hg₀, (V₀ i ξ v).map_add]
+    · intro i c ξ v l; rw [← hg₀, ← hg₀, (V₀ i ξ v).map_smul]; rfl
   exact OrdinarySpectrumWindow.common_tables_eq (I := Fin n) (K := Fin 96) (A := Cov)
     (Y := Y) (S := Old k.1.1) T row speed u right ref
     (fun t => P.gaussianLeftTensor b q a ha imm p x hx (left t))
@@ -165,7 +182,7 @@ theorem MaterialKernelPatch.ordinary_elected_tables
     (fun ξ r l => (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).1)
     (fun ξ r l => (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).2)
     (fun t => P.ordinary_original_tensor b q a ha p x hx imm (left t))
-    (P.opening_gaussian_entries b hf p x hx imm names (normal x) (basis x))
+    entries
     (fun ν => P.elected_pair_fst_eq b q a ha p x hx imm names normal basis u right left ν)
     (fun ν => P.elected_pair_snd_eq b q a ha p x hx imm names normal basis u right left ν)
     (fun ξ r l => P.elected_opened_fst_eq b p x hx imm names normal basis ξ r l)

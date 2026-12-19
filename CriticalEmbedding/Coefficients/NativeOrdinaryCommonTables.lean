@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Module.FiniteDimension
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumWindow
 
 /-!
@@ -13,6 +14,8 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OrdinarySpectru
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
 open scoped Classical Matrix Matrix.Norms.Elementwise
+
+section CommonTables
 
 variable {I K A Y S : Type*} [Fintype I] [DecidableEq I] [Fintype K] [DecidableEq K]
   [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
@@ -73,6 +76,55 @@ theorem common_tables_eq
   exact ⟨X, V, fun ν => ⟨(hHigh ν).1.trans (hp₁ ν), (hHigh ν).2.trans (hp₂ ν)⟩,
     fun ξ r l => ⟨(hOpen ξ r l).1.trans (ht₁ ξ r l), (hOpen ξ r l).2.trans (ht₂ ξ r l)⟩⟩
 
+end CommonTables
+
+/-- Rebuild bilinear/trilinear `ContinuousLinearMap` tables purely from their scalar
+evaluations, severing any `NormedAddCommGroup`/`TopologicalSpace` instance diamond
+between `ContinuousLinearMap` towers from upstream files. -/
+theorem rebuild_bilinear_trilinear {I A Y : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    (f : I → A → Y → ℝ) (g : I → A → A → Y → ℝ)
+    (hf_add₁ : ∀ i u₁ u₂ l, f i (u₁ + u₂) l = f i u₁ l + f i u₂ l)
+    (hf_smul₁ : ∀ i (c : ℝ) u l, f i (c • u) l = c * f i u l)
+    (hf_add₂ : ∀ i u l₁ l₂, f i u (l₁ + l₂) = f i u l₁ + f i u l₂)
+    (hf_smul₂ : ∀ i (c : ℝ) u l, f i u (c • l) = c * f i u l)
+    (hg_add₁ : ∀ i ξ₁ ξ₂ v l, g i (ξ₁ + ξ₂) v l = g i ξ₁ v l + g i ξ₂ v l)
+    (hg_smul₁ : ∀ i (c : ℝ) ξ v l, g i (c • ξ) v l = c * g i ξ v l)
+    (hg_add₂ : ∀ i ξ v₁ v₂ l, g i ξ (v₁ + v₂) l = g i ξ v₁ l + g i ξ v₂ l)
+    (hg_smul₂ : ∀ i (c : ℝ) ξ v l, g i ξ (c • v) l = c * g i ξ v l)
+    (hg_add₃ : ∀ i ξ v l₁ l₂, g i ξ v (l₁ + l₂) = g i ξ v l₁ + g i ξ v l₂)
+    (hg_smul₃ : ∀ i (c : ℝ) ξ v l, g i ξ v (c • l) = c * g i ξ v l) :
+    ∃ (X : I → A →L[ℝ] Y →L[ℝ] ℝ) (V : I → A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ),
+      ∀ i ξ v l, X i v l = f i v l ∧ V i ξ v l = g i ξ v l := by
+  let xInner (i : I) (v : A) : Y →L[ℝ] ℝ :=
+    ({ toFun := fun l => f i v l
+       map_add' := hf_add₂ i v
+       map_smul' := fun c l => hf_smul₂ i c v l } : Y →ₗ[ℝ] ℝ).toContinuousLinearMap
+  let X (i : I) : A →L[ℝ] Y →L[ℝ] ℝ :=
+    ({ toFun := xInner i
+       map_add' := fun u₁ u₂ => ContinuousLinearMap.ext fun l => hf_add₁ i u₁ u₂ l
+       map_smul' := fun c u => ContinuousLinearMap.ext fun l => hf_smul₁ i c u l } :
+      A →ₗ[ℝ] (Y →L[ℝ] ℝ)).toContinuousLinearMap
+  let vInner (i : I) (ξ v : A) : Y →L[ℝ] ℝ :=
+    ({ toFun := fun l => g i ξ v l
+       map_add' := hg_add₃ i ξ v
+       map_smul' := fun c l => hg_smul₃ i c ξ v l } : Y →ₗ[ℝ] ℝ).toContinuousLinearMap
+  let vMid (i : I) (ξ : A) : A →L[ℝ] Y →L[ℝ] ℝ :=
+    ({ toFun := vInner i ξ
+       map_add' := fun v₁ v₂ => ContinuousLinearMap.ext fun l => hg_add₂ i ξ v₁ v₂ l
+       map_smul' := fun c v => ContinuousLinearMap.ext fun l => hg_smul₂ i c ξ v l } :
+      A →ₗ[ℝ] (Y →L[ℝ] ℝ)).toContinuousLinearMap
+  let V (i : I) : A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ :=
+    ({ toFun := vMid i
+       map_add' := fun ξ₁ ξ₂ => ContinuousLinearMap.ext fun v =>
+         ContinuousLinearMap.ext fun l => hg_add₁ i ξ₁ ξ₂ v l
+       map_smul' := fun c ξ => ContinuousLinearMap.ext fun v =>
+         ContinuousLinearMap.ext fun l => hg_smul₁ i c ξ v l } :
+      A →ₗ[ℝ] (A →L[ℝ] Y →L[ℝ] ℝ)).toContinuousLinearMap
+  exact ⟨X, V, fun _ _ _ _ => ⟨rfl, rfl⟩⟩
+
 #print axioms common_tables
 #print axioms common_tables_eq
+#print axioms rebuild_bilinear_trilinear
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OrdinarySpectrumWindow
