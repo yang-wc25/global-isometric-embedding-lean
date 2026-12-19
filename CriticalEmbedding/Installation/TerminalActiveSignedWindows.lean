@@ -312,45 +312,46 @@ theorem native_physical_signed_parameter_window
     (onto:∀ y∈V,Surjective (test y))
     (undo:∀ y∈V,∃ u:CriticalEmbedding.E k≃L[ℝ]CriticalEmbedding.E k,
       (∀ v,upd.row y v=u (test y v)) ∧
-      ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v))
-    (obs:Set Model) (sub:obs⊆V)
-    (scan:MapsTo (fun y:Model=>(liftY y,(test y,fderiv ℝ test y))) obs
-      (native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L
-        i₀ l₀ compact cn cd ce epos resc bought).choose)
-    (y:Model) (hy:y∈obs)
-    (site:↥(nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
-      compact cn cd ce epos resc bought).sites)
-    (hs:(liftY y,(test y,fderiv ℝ test y))∈tsupport ((nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
-      compact cn cd ce epos resc bought).part site)) :
+      ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)) :
     let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
       compact cn cd ce epos resc bought
     let z := templates.anchor
     let labelAt := templates.labelAt
+    let sites := templates.sites
     let tags := templates.tags
     let region := templates.region
+    let part := templates.part
     let purchase := Classical.choice bought
     let centers := purchase.centers
     let cells := purchase.cell
     let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
-    (∀ (t:↥(tags site)) (bit:Bool),
-      let key := z t.val.val bit
-      let lab := labelAt t.val.val bit
-      let c := cells (addr bit) lab
-      let center := centers (addr bit) lab.val
-      let sign : ℝ := if bit then -1 else 1
-      let radius := purchase.r (addr bit)
-      NativePhysicalTemplateWindow upd jg gm coords center c
-        (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
-        key.val.2 sign radius (region site) V liftY test y) ∧
-    ∀ (v:S), v≠0 → v∈(upd.row y).ker →
-      ∃ t:↥(tags site), ∀ bit:Bool, ∀ a:ℝ, 0≤a → a≤purchase.r (addr bit) →
-        ∀ η∈L i₀ (if bit then (-1:ℝ) else 1) (labelAt t.val.val bit).val.val
-              (cells (addr bit) (labelAt t.val.val bit)).d,
-          0 < (cells (addr bit) (labelAt t.val.val bit)).sampledStress jg
-                (centers (addr bit) (labelAt t.val.val bit).val).chart
-                ((liftY y, (z t.val.val bit).val.2), (test y, fderiv ℝ test y))
-                v (if bit then -1 else 1) a η := by
-  intro templates z labelAt tags region purchase centers cells addr
+    let pad := (native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L
+      i₀ l₀ compact cn cd ce epos resc bought).choose
+    ∀ (obs:Set Model) (_sub:obs⊆V)
+      (_scan:MapsTo (fun y:Model=>(liftY y,(test y,fderiv ℝ test y))) obs pad)
+      (y:Model) (_hy:y∈obs)
+      (site:↥sites)
+      (_hs:(liftY y,(test y,fderiv ℝ test y))∈tsupport (part site)),
+      (∀ (t:↥(tags site)) (bit:Bool),
+        let key := z t.val.val bit
+        let lab := labelAt t.val.val bit
+        let c := cells (addr bit) lab
+        let center := centers (addr bit) lab.val
+        let sign : ℝ := if bit then -1 else 1
+        let radius := purchase.r (addr bit)
+        NativePhysicalTemplateWindow upd jg gm coords center c
+          (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
+          key.val.2 sign radius (region site) V liftY test y) ∧
+      ∀ (v:S), v≠0 → v∈(upd.row y).ker →
+        ∃ t:↥(tags site), ∀ bit:Bool, ∀ a:ℝ, 0≤a → a≤purchase.r (addr bit) →
+          ∀ η∈L i₀ (if bit then (-1:ℝ) else 1) (labelAt t.val.val bit).val.val
+                (cells (addr bit) (labelAt t.val.val bit)).d,
+            0 < (cells (addr bit) (labelAt t.val.val bit)).sampledStress jg
+                  (centers (addr bit) (labelAt t.val.val bit).val).chart
+                  ((liftY y, (z t.val.val bit).val.2), (test y, fderiv ℝ test y))
+                  v (if bit then -1 else 1) a η := by
+  intro templates z labelAt sites tags region part purchase centers cells addr pad
+  intro obs sub scan y hy site hs
   refine ⟨fun t bit =>
     native_active_template_physical_family Tile jg gm gmPos coords K C D₁ E₀ μ L
       i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
