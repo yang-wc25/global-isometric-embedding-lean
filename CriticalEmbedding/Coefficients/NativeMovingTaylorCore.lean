@@ -504,8 +504,8 @@ private theorem whole_pair_joint_jets (V : GlobalSamplingPrimary Θ n M)
       have st : DifferentiableAt ℝ w (key θ,z) := (sw.contDiffAt (ou.mem_nhds ⟨trivial,hz⟩)).differentiableAt (by simp)
       have ins : HasFDerivAt (fun x:Model=>(key θ,x)) (ContinuousLinearMap.inr ℝ P Model) z := hasFDerivAt_prodMk_right _ _
       have deriv := (st.hasFDerivAt.comp z ins).fderiv
-      rw [weightChartVelocity,actualVelocity,inverseChartTangent,
-        ←fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp)),
+      simp only [weightChartVelocity,actualVelocity,inverseChartTangent,ContinuousLinearMap.comp_apply]
+      rw [←fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp)),
         «near».fderiv_eq (𝕜:=ℝ),deriv]
       rfl
     apply chartForm_eq_of_slots
@@ -628,7 +628,7 @@ def finiteRoomObservations {T : Type*} [TopologicalSpace T] {jCount labelCount:�
     have same : ∀ᶠ t : (Fin labelCount × Model) × T in 𝓝 q, t.1.1=q.1.1 :=
       ((continuous_fst.comp continuous_fst).continuousAt.preimage_mem_nhds
         ((isOpen_discrete ({q.1.1}:Set (Fin labelCount))).mem_nhds rfl))
-    exact (localReg.congr_of_eventuallyEq (same.mono (fun t eq=>by rw [eq]))).continuousWithinAt
+    exact (localReg.congr_of_eventuallyEq (same.mono (fun t eq=>by rw [eq]; rfl))).continuousWithinAt
 
 private theorem centerWidthBuffer {X:Type*} [TopologicalSpace X]
     {K:Set X} (hK:IsCompact K) (U:Set (ℝ×X)) (op:IsOpen U)
