@@ -84,6 +84,7 @@ theorem addHaar_convex_diff_interior_eq_zero (μ : Measure A) [μ.IsAddHaarMeasu
           have hyK : y ∈ K := interior_subset hy
           have hEqComb : x + (1 - c) • y = c • (c⁻¹ • x) + (1 - c) • y := by
             rw [smul_inv_smul₀ hcpos.ne']
+          change x + (1 - c) • y ∈ K
           rw [hEqComb]
           exact hConv hcx hyK hcpos.le (by linarith) (by ring)
         have hxU : x ∈ U := ⟨0, hZero, by simp⟩
@@ -129,6 +130,7 @@ theorem convex_half_subBall_mapsTo {K : Set A} (hConv : Convex ℝ K) (hZero : (
       exact hConv hx hZero (by linarith) (by linarith) (by ring)
     have hComb : (1 / 2 : ℝ) • u + ρ • x = (1 / 2 : ℝ) • u + (1 / 2 : ℝ) • ((2 * ρ) • x) := by
       rw [smul_smul]; ring_nf
+    change (1 / 2 : ℝ) • u + ρ • x ∈ K
     rw [hComb]
     exact hConv huK h2ρ (by norm_num) (by norm_num) (by norm_num)
   refine ⟨hMapsK, ?_⟩
@@ -220,7 +222,7 @@ theorem convex_subBall_open_and_measure (μ : Measure A) [μ.IsAddHaarMeasure]
     exact measure_mono_null hSub (addHaar_convex_diff_interior_eq_zero μ hK hConv hZero)
   have hEqInt : μ (W ∩ interior K) = μ (W ∩ K) := by
     have hSub : W ∩ interior K ⊆ W ∩ K := fun y hy => ⟨hy.1, interior_subset hy.2⟩
-    have hUnion : (W ∩ interior K) ∪ ((W ∩ K) \ (W ∩ interior K)) = W ∩ K := union_diff_cancel hSub
+    have hUnion : (W ∩ interior K) ∪ ((W ∩ K) \ (W ∩ interior K)) = W ∩ K := union_sdiff_cancel hSub
     rw [← hUnion, measure_union disjoint_sdiff_self_right
       ((hWopen.measurableSet.inter hK.measurableSet).diff hIntOpen.measurableSet),
       hBoundaryZero, add_zero]
@@ -268,7 +270,8 @@ theorem convex_subBall_integral_eq {E_out : Type*}
     (continuous_const.add (continuous_const.smul continuous_subtype_val)).subtype_mk _
   have hφInj : Function.Injective φ := fun x₁ x₂ h =>
     Subtype.ext (H.injective (congrArg Subtype.val h))
-  have hKsubComp : IsCompact K_sub := isCompact_univ.image hφCont
+  have : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  have hKsubComp : IsCompact K_sub := isCompact_range hφCont
   have hKsubMeas : MeasurableSet K_sub := hKsubComp.isClosed.measurableSet
   have hMapInv : Measure.map H.symm μ = c • μ := by
     have hComp : (H.symm : A → A) = (fun x : A => ρ⁻¹ • x) ∘ (fun x : A => x + (-t₀)) := by
@@ -317,10 +320,8 @@ theorem convex_subBall_integral_eq {E_out : Type*}
   have hKsubFin : ν K_sub ≠ ⊤ := by rw [hKsubMass]; exact ENNReal.mul_ne_top hcFin hUnivFin
   refine ⟨hKsubPos, hKsubFin, hKsubMeas, hUnivPos, hUnivFin, ?_⟩
   have hIntEq : ∫ y in K_sub, f y ∂ν = c.toReal • ∫ x : K, f (φ x) ∂ν := by
-    haveI : CompactSpace K := isCompact_iff_compactSpace.mp hK
     have hEmbφ : MeasurableEmbedding φ := (hφCont.isClosedEmbedding hφInj).measurableEmbedding
     rw [← hMapφ, integral_smul_measure, hEmbφ.integral_map f]
-    rfl
   have hRealMass : ν.real K_sub = c.toReal * ν.real univ := by
     change (ν K_sub).toReal = c.toReal * (ν univ).toReal
     rw [hKsubMass, ENNReal.toReal_mul]
@@ -383,6 +384,7 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     have hHalfSub : (1 / 2 : ℝ) • K j ⊆ K j := by
       rintro _ ⟨u, hu, rfl⟩
       have hEq : (1 / 2 : ℝ) • u = (1 / 2 : ℝ) • u + (1 / 2 : ℝ) • (0 : W j) := by simp
+      change (1 / 2 : ℝ) • u ∈ K j
       rw [hEq]
       exact hKconv j hu (interior_subset (hKzero j)) (by norm_num) (by norm_num) (by norm_num)
     have hCompHalf : IsCompact ((1 / 2 : ℝ) • K j) :=
@@ -420,7 +422,7 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     have hLt : ν j (spectralFailure (fun θ : K j => ratio j (z₀, θ.val)) (c_sep * a)) < ν j (Hsub j) := by
       have hHalf : B_ord * c_sep = m_min / 2 := by dsimp only [c_sep]; field_simp [hBord.ne']
       have hFinH : ν j (Hsub j) ≠ ⊤ := by
-        haveI := (compactMaterialHaar_spec (K j) (μ j) (hKcomp j)).1
+        have : IsFiniteMeasure (ν j) := (compactMaterialHaar_spec (K j) (μ j) (hKcomp j)).1
         exact measure_ne_top _ _
       have hLtReal : B_ord * c_sep < (ν j).real (Hsub j) := by linarith only [hHalf, hmMinPos, hmMinLe j]
       have hOfReal : ENNReal.ofReal (B_ord * c_sep) < ν j (Hsub j) := by
@@ -482,10 +484,14 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
       congr 1
       push_cast
       field_simp [hDenPos.ne']
+      ring
     rw [div_le_iff₀ (pow_pos (show (0 : ℝ) < ((u₁ + 1 : ℕ) : ℝ) by positivity) 3)]
-    have hSq : ((u₁ + 1 : ℕ) : ℝ) ^ 3 = ((u₁ + 1 : ℕ) : ℝ) ^ 2 * ((u₁ + 1 : ℕ) : ℝ) := by ring
-    rw [hSq, mul_assoc, hMul]
-    exact (div_le_iff₀ (pow_pos (show (0 : ℝ) < ((u₁ + 1 : ℕ) : ℝ) by positivity) 2)).mp hOrig
+    calc
+      c_sep * a
+          ≤ |((u₁ + 1 : ℕ) : ℝ) * ratio j (z₀, t₀ j) - (((v₁ + 1 : ℕ) : ℤ) : ℝ)| * ((u₁ + 1 : ℕ) : ℝ) ^ 2 :=
+            (div_le_iff₀ (pow_pos (show (0 : ℝ) < ((u₁ + 1 : ℕ) : ℝ) by positivity) 2)).mp hOrig
+      _ = |ratio j (z₀, t₀ j) - ((v₁ : ℝ) + 1) / ((u₁ : ℝ) + 1)| * ((u₁ + 1 : ℕ) : ℝ) ^ 3 := by
+            rw [← hMul]; ring
   have hPowLe : ((u₁ + 1 : ℕ) : ℝ) ^ 3 ≤ ((B_res : ℝ) + 1) ^ 3 := by
     have hle : ((u₁ + 1 : ℕ) : ℝ) ≤ (B_res : ℝ) + 1 := by exact_mod_cast Nat.succ_le_succ hu₁
     exact pow_le_pow_left₀ (by positivity) hle 3
@@ -500,7 +506,8 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
       rw [hEq]
       exact (abs_add_le _ _).trans_eq (by rw [abs_neg])
     have hHalfEq : (c_sep * a) / ((B_res : ℝ) + 1) ^ 3 - (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) =
-        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by ring
+        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by
+      field_simp [(by positivity : (0 : ℝ) < ((B_res : ℝ) + 1) ^ 3).ne']; ring
     linarith only [hDivQ, hPowGe, hTri, hOsc, hHalfEq]
   have hMinusNeg : minus j (z, θ) < 0 := hMod.1
   have hAbsMin : |minus j (z, θ)| = -minus j (z, θ) := abs_of_neg hMinusNeg
@@ -509,7 +516,8 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     rw [hMod.2.2, div_mul_cancel₀ _ hAbsMinPos.ne']
   have hLinEq : ((u₁ : ℝ) + 1) * plus j (z, θ) + ((v₁ : ℝ) + 1) * minus j (z, θ) =
       ((u₁ : ℝ) + 1) * |minus j (z, θ)| * (ratio j (z, θ) - ((v₁ : ℝ) + 1) / ((u₁ : ℝ) + 1)) := by
-    rw [hPlusEq, show minus j (z, θ) = -|minus j (z, θ)| by linarith only [hAbsMin]]
+    have hSubM : minus j (z, θ) = -|minus j (z, θ)| := by linarith only [hAbsMin]
+    conv_lhs => rw [hPlusEq, hSubM]
     field_simp [hDenPos.ne']
     ring
   have hBound : c_gap * a ≤ |((u₁ : ℝ) + 1) * plus j (z, θ) + ((v₁ : ℝ) + 1) * minus j (z, θ)| := by
