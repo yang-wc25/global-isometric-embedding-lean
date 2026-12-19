@@ -385,9 +385,9 @@ theorem MaterialHaarRoom.fixed_sheet_frequency_variation
   have atPoint(x:Model)(hx:x∈K):(values (f x)).1=frequency x:=by
     change (raw (θ,(0,x))).frequency=_
     rw [(germ θ θIn x hx 0).self_of_nhds]
-    change (P.original j).frequency (x, (P.original j).offset x + P.samplingRadius • («π» θ)) = frequency x
-    have hpi : «π» θ = t.val := key
-    rw [hpi]
+    dsimp only [MaterialHaarRoom.sheetPolynomial, frequency]
+    rw [one_smul]
+    exact congrArg (fun a => (P.original j).frequency (x, (P.original j).offset x + P.samplingRadius • a)) key
   calc
     ‖frequency z-frequency c‖ = ‖(values (f z)-values (f c)).1‖:=by
       rw [←atPoint z hz,←atPoint c hc]
@@ -474,29 +474,33 @@ one on the inner material core used by the family. -/
 def MaterialHaarRoom.groundPacket (gate : Model→ℝ) (regGate : ContDiff ℝ ∞ gate)
     (inside : tsupport gate⊆P.window) (cut : Model→ℝ) (regCut : ContDiff ℝ ∞ cut)
     (supportCut : HasCompactSupport cut) (plateau : ∀ x : Model,‖x‖<1 → cut x=1) :
-    CenteredGaussianMenu P.commonBody n := by
-  let raw := fun (t : P.commonBody) (p : ℝ×Model) =>
+    CenteredGaussianMenu P.commonBody n where
+  size := 1
+  coordinate := fun k => (ContinuousLinearMap.proj k).comp (std).toContinuousLinearMap
+  grade := fun _ => 0
+  multi := fun _ _ => 0
+  cutoff := cut
+  regularCutoff := regCut
+  compactCutoff := supportCut
+  plateau := plateau
+  data := fun (t : P.commonBody) (p : ℝ×Model) =>
     let x := p.2
     let u := phasePoint x t
     (⟨p.1,1,gate x • (ang).frequency u,gate x • markHessianForm (Hess x t) std Complex.imCLM,
       gate x • markHessianForm (Hess x t) std Complex.reCLM,
       fun _ => gate x • (ang).angular.realGround 0 u,fun _ => gate x • (ang).angular.realGround 1 u⟩ :
         PolynomialMark (Fin 1) n (criticalDim n))
-  refine {
-    size := 1, coordinate := fun k => (ContinuousLinearMap.proj k).comp (std).toContinuousLinearMap,
-    grade := fun _ => 0, multi := fun _ _ => 0, cutoff := cut,
-    regularCutoff := regCut, compactCutoff := supportCut, plateau := plateau, data := raw, smooth := ?_
-  }
-  intro t
-  have pull {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
-      (φ : Model × NativeMarkSource 96 (P.arity j) → A) (sm : ContDiffOn ℝ ∞ φ (ang).angular.guard) :
-      ContDiff ℝ ∞ (fun p : ℝ×Model => gate p.2 • φ (phasePoint p.2 t)) :=
-    (ground_cut_extension P.window P.openWindow _ (sm.comp (P.phasePoint_smooth j t)
-      (fun z hz => P.phasePoint_mem j t z hz)) gate regGate inside).comp contDiff_snd
-  exact ⟨contDiff_fst,contDiff_const,pull _ (ang).angular.face,
-    pull _ ((ang).angular.hessianForm_smooth std Complex.imCLM),
-    pull _ ((ang).angular.hessianForm_smooth std Complex.reCLM),
-    fun _ => pull _ ((ang).angular.realGround_smooth 0),fun _ => pull _ ((ang).angular.realGround_smooth 1)⟩
+  smooth := by
+    intro t
+    have pull {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
+        (φ : Model × NativeMarkSource 96 (P.arity j) → A) (sm : ContDiffOn ℝ ∞ φ (ang).angular.guard) :
+        ContDiff ℝ ∞ (fun p : ℝ×Model => gate p.2 • φ (phasePoint p.2 t)) :=
+      (ground_cut_extension P.window P.openWindow _ (sm.comp (P.phasePoint_smooth j t)
+        (fun z hz => P.phasePoint_mem j t z hz)) gate regGate inside).comp contDiff_snd
+    exact ⟨contDiff_fst,contDiff_const,pull _ (ang).angular.face,
+      pull _ ((ang).angular.hessianForm_smooth std Complex.imCLM),
+      pull _ ((ang).angular.hessianForm_smooth std Complex.reCLM),
+      fun _ => pull _ ((ang).angular.realGround_smooth 0),fun _ => pull _ ((ang).angular.realGround_smooth 1)⟩
 
 variable {gate cut : (CriticalEmbedding.E n)→ℝ} (sg : ContDiff ℝ ∞ gate) (gs : tsupport gate⊆P.window)
   (sc : ContDiff ℝ ∞ cut) (cc : HasCompactSupport cut) (pc : ∀ x : (CriticalEmbedding.E n),‖x‖<1 → cut x=1)
@@ -507,15 +511,21 @@ theorem MaterialHaarRoom.ground_damping_measurable (z : Model) :
   by_cases hz : z∈P.window
   · have hc : Continuous (fun t : P.commonBody => markHessianForm (Hess z t) std Complex.imCLM) :=
       continuous_iff_continuousAt.mpr fun θ =>
-        (((ang).angular.hessianForm_smooth std Complex.imCLM).continuousOn.continuousAt
-          ((ang).angular.isOpen_guard.mem_nhds (P.phasePoint_mem j θ z hz))).comp
+        ContinuousAt.comp
+          (g := fun u => markHessianForm ((ang).angular.hessian u) std Complex.imCLM)
+          (f := fun t : P.commonBody => phasePoint z t)
+          (((ang).angular.hessianForm_smooth std Complex.imCLM).continuousOn.continuousAt
+            ((ang).angular.isOpen_guard.mem_nhds (P.phasePoint_mem j θ z hz)))
           (P.phasePoint_angle j z).continuousAt
-    exact ((((continuous_const.smul hc).comp continuous_snd).clm_apply continuous_fst).clm_apply continuous_fst).measurable
+    change Measurable (fun p : Model × P.commonBody =>
+      ((gate z • markHessianForm (Hess z p.2) std Complex.imCLM) p.1) p.1)
+    exact ((((continuous_const (y := gate z)).smul hc).comp continuous_snd).clm_apply continuous_fst).clm_apply
+      continuous_fst |>.measurable
   · have zero : gate z=0 := by
       by_contra nz
       exact hz (gs (subset_tsupport gate nz))
     change Measurable (fun p : Model × P.commonBody => (gate z • markHessianForm (Hess z p.2) std Complex.imCLM) p.1 p.1)
-    simp only [zero,zero_smul,ContinuousLinearMap.zero_apply]
+    simp only [zero,zero_smul,_root_.zero_apply]
     exact measurable_const
 
 theorem MaterialHaarRoom.ground_packet_at (z : Model) (hz : z∈P.window) (one : gate z=1)
@@ -540,7 +550,7 @@ theorem MaterialHaarRoom.ground_packet_at (z : Model) (hz : z∈P.window) (one :
     gate z • (ang).angular.realGround 1 u=N.groundVector z (gate z • (ang).frequency u) _ ∧
     (∀ v : Model,v≠0→0<(gate z • markHessianForm ((ang).angular.hessian u) std Complex.imCLM) v v) ∧
     P.mark j z (P.key j t)=N.complexColumnMark z (gate z • (ang).frequency u) _ _
-      (1*nativeGaussianMass (gate z • markHessianForm (ang.angular.hessian u) std Complex.imCLM)*1)
+      (1*nativeGaussianMass (gate z • markHessianForm ((ang).angular.hessian u) std Complex.imCLM)*1)
   rw [one]
   simp only [one_smul,one_mul,mul_one]
   repeat' first | assumption | rfl | constructor
@@ -646,21 +656,30 @@ local notation "plans" => (∀ j : sources,GaussianSourcePlan (T j) site i (clos
 private theorem positive_sqrt_shrinks : Tendsto Real.sqrt (𝓝[>] (0:ℝ)) (𝓝 0) := by
   simpa using (Real.continuous_sqrt.tendsto (0:ℝ)).mono_left nhdsWithin_le_nhds
 
-def MaterialHaarRoom.spatialFamily (order : ℕ) (plan : plans) : SpatialGaussianFamily As sources := by
-  letI (j : Fin P.count) : (laws j).IsAddHaarMeasure := haar j
-  exact {
-    labels:=P.sourceLabels (site:=site) (i:=i) haar compact V op sub part reg cc buffer signed
-    haar:=P.commonHaar,additiveHaar:=inferInstanceAs (Measure.pi laws).IsAddHaarMeasure
-    compactAngle:=materialProductBody_compact P.arity bodies compact
-    weights:=fun j _ _=>P.density j,weightsContinuous:=fun _ _=>continuous_const
-    law:=fun _ _=>rfl, jacobian:=fun _ _=>1,nonzeroJacobian:=fun _ _ _=>one_ne_zero
-    transport:=fun _=>ContinuousLinearEquiv.refl ℝ _
-    menu:=fun j=>T j, measurableDamping:=fun j=>P.ground_damping_measurable j gateReg gateSupport cutReg cutCompact cutOne
-    positiveDamping:=by
-      intro j z hz θ
-      exact (P.ground_packet_at j gateReg gateSupport cutReg cutCompact cutOne z (sub hz) (gateOne z hz) θ).2.2.2.2.2.2.1
-    centers:=fun _=>closure V, offsets:=fun _=>Metric.closedBall 0 1
-    radius:=fun _=>Real.sqrt,plan:=plan,shrink:=fun _=>positive_sqrt_shrinks,order:=order }
+def MaterialHaarRoom.spatialFamily (order : ℕ) (plan : plans) : SpatialGaussianFamily As sources where
+  labels := P.sourceLabels (site:=site) (i:=i) haar compact V op sub part reg cc buffer signed
+  haar := P.commonHaar
+  additiveHaar := by
+    letI (j : Fin P.count) : (laws j).IsAddHaarMeasure := haar j
+    exact inferInstanceAs (Measure.pi laws).IsAddHaarMeasure
+  compactAngle := materialProductBody_compact P.arity bodies compact
+  weights := fun j _ _ => P.density j
+  weightsContinuous := fun _ _ => continuous_const
+  law := fun _ _ => rfl
+  jacobian := fun _ _ => 1
+  nonzeroJacobian := fun _ _ _ => one_ne_zero
+  transport := fun _ => ContinuousLinearEquiv.refl ℝ _
+  menu := fun j => T j
+  measurableDamping := fun j => P.ground_damping_measurable j gateReg gateSupport cutReg cutCompact cutOne
+  positiveDamping := by
+    intro j z hz θ
+    exact (P.ground_packet_at j gateReg gateSupport cutReg cutCompact cutOne z (sub hz) (gateOne z hz) θ).2.2.2.2.2.2.1
+  centers := fun _ => closure V
+  offsets := fun _ => Metric.closedBall 0 1
+  radius := fun _ => Real.sqrt
+  plan := plan
+  shrink := fun _ => positive_sqrt_shrinks
+  order := order
 
 local notation "G₀" order:arg plan:arg => P.spatialFamily (site:=site) (i:=i) haar compact V op sub part reg cc buffer signed
   gate gateReg gateSupport gateOne cut cutReg cutCompact cutOne order plan
@@ -732,6 +751,7 @@ theorem MaterialHaarRoom.spatial_table_selected_field
       vec]
     dsimp only [z]
     rw [read]
+    rfl
   rw [P.selectedField_read scale ((Nr).readGlobalMeanTensor T₀) x (sub hx)]
   rw [NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hx]
   dsimp only
@@ -739,7 +759,7 @@ theorem MaterialHaarRoom.spatial_table_selected_field
     table.operator_zero]
   change (∑ _ : Fin 1,B₀.fullMean (B₀.intensity (if (0:ℕ)=0 then scale*(1:ℝ)^2 else 0) 1 H₀)) =
     B₁.fullMean (B₁.intensity scale 1 H₀)
-  simp only [if_true,one_pow,mul_one,Finset.sum_const,Finset.card_univ,Fintype.card_fin,one_nsmul]
+  simp only [ite_true,one_pow,mul_one,Finset.sum_const,Finset.card_univ,Fintype.card_fin,one_nsmul]
   unfold PhysicalMeanMenu.fullMean
   exact Finset.sum_congr rfl (fun j _ => congrArg₂ (fun (v:ℝ) (w:StrongDual ℝ S) => v • w)
     (weight j) (col j))
@@ -816,6 +836,9 @@ structure MaterialHaarRoom.GroundWindow (a : ℝ) where
   unitCut : ∀ v : Model,‖v‖<1 → cut v=1
   compactCenter : IsCompact (closure (Metric.ball y a))
 
+section GroundWindowMethods
+variable {P}
+
 def MaterialHaarRoom.GroundWindow.menu {a : ℝ} (W : P.GroundWindow a) (j : Fin P.count) :=
   P.groundPacket j W.gate W.smoothGate W.gateSupport W.cut W.smoothCut W.compactCut W.unitCut
 
@@ -862,34 +885,6 @@ private def MaterialHaarRoom.GroundWindow.ballPlan {a:ℝ} (W:P.GroundWindow a)
   rw [Real.div_sqrt,abs_of_nonneg (Real.sqrt_nonneg _)]
   exact (Real.sqrt_le_sqrt dsmall).trans_eq (Real.sqrt_sq hc.le)
 
-
-/-- Ground cutoffs on a prescribed paid ball. The plateau is larger
-than the eventual active quarter-ball. The signed columns are the
-columns of the original selected menu throughout the support. -/
-def MaterialHaarRoom.quarterGround {t:ℝ} (ht:0<t) (window:P.window=Metric.ball y t)
-    (signed:∀z,∀hz:z∈P.window,(P.menu z hz).Signed) : P.GroundWindow (t/4) := by
-  let gate:ContDiffBump y:=⟨t/3,t/2,by positivity,by linarith⟩
-  let cut:ContDiffBump (0:Model):=⟨1,2,one_pos,by norm_num⟩
-  have supp:tsupport (gate:Model→ℝ)⊆P.window:=by
-    rw [window,gate.tsupport_eq]
-    exact Metric.closedBall_subset_ball (by change t/2<t; linarith)
-  refine {
-    gate := gate, smoothGate := gate.contDiff, gateSupport := supp,
-    signedDomain := P.window, openSignedDomain := P.openWindow, gateInside := supp, domainInside := subset_rfl,
-    signed := signed, plateau := ?_, cut := cut, smoothCut := cut.contDiff, compactCut := cut.hasCompactSupport,
-    cutSupport := by rw [cut.tsupport_eq]; exact subset_rfl, unitCut := ?_, compactCenter := ?_
-  }
-  · intro z hz
-    apply gate.eventuallyEq_one_of_mem_ball
-    have bound:closure (Metric.ball y (t/4))⊆Metric.closedBall y (t/4):=
-      closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall
-    exact Metric.closedBall_subset_ball (by change t/4<t/3; linarith) (bound hz)
-  · intro z hz
-    apply cut.one_of_mem_closedBall
-    simpa only [Metric.mem_closedBall,dist_zero_right] using hz.le
-  · exact (isCompact_closedBall y (t/4)).of_isClosed_subset isClosed_closure
-      (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall)
-
 /-- The plan uses the same radius and two material positions for every
 subsequent partition function and all requested grades. -/
 def MaterialHaarRoom.GroundWindow.plan {a : ℝ} (W : P.GroundWindow a)
@@ -914,9 +909,39 @@ theorem MaterialHaarRoom.GroundWindow.plan_tube_cap {a:ℝ} (W:P.GroundWindow a)
   unfold GroundWindow.plan
   rw [dite_eq_left ⟨ha,doubled⟩]; rfl
 
+end GroundWindowMethods
+
+
+/-- Ground cutoffs on a prescribed paid ball. The plateau is larger
+than the eventual active quarter-ball. The signed columns are the
+columns of the original selected menu throughout the support. -/
+def MaterialHaarRoom.quarterGround {t:ℝ} (ht:0<t) (window:P.window=Metric.ball y t)
+    (signed:∀z,∀hz:z∈P.window,(P.menu z hz).Signed) : P.GroundWindow (t/4) := by
+  let gate:ContDiffBump y:=⟨t/3,t/2,by positivity,by linarith⟩
+  let cut:ContDiffBump (0:Model):=⟨1,2,one_pos,by norm_num⟩
+  have supp:tsupport (gate:Model→ℝ)⊆P.window:=by
+    rw [window,gate.tsupport_eq]
+    exact Metric.closedBall_subset_ball (by change t/2<t; linarith)
+  refine {
+    gate := gate, smoothGate := gate.contDiff, gateSupport := supp,
+    signedDomain := P.window, openSignedDomain := P.openWindow, gateInside := supp, domainInside := subset_rfl,
+    signed := signed, plateau := ?_, cut := cut, smoothCut := cut.contDiff, compactCut := cut.hasCompactSupport,
+    cutSupport := by rw [cut.tsupport_eq], unitCut := ?_, compactCenter := ?_
+  }
+  · intro z hz
+    apply gate.eventuallyEq_one_of_mem_ball
+    have bound:closure (Metric.ball y (t/4))⊆Metric.closedBall y (t/4):=
+      closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall
+    exact Metric.closedBall_subset_ball (by change t/4<t/3; linarith) (bound hz)
+  · intro z hz
+    apply cut.one_of_mem_closedBall
+    simpa only [Metric.mem_closedBall,dist_zero_right] using hz.le
+  · exact (isCompact_closedBall y (t/4)).of_isClosed_subset isClosed_closure
+      (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall)
+
 def MaterialHaarRoom.PreparedSpatialTables : Prop :=
   ∃ a>0,let V := Metric.ball y a
-    ∃ sub : V⊆P.window,∃ sign : ∀ z,∀ hz:z∈V,(P.menu z (sub hz)).Signed,
+    ∃ sub : V⊆P.window, (∀ z,∀ hz:z∈V,(P.menu z (sub hz)).Signed) ∧
       closure V⊆CenteredGaussianMenu.sourceInterior site i ∧ Nonempty (P.GroundWindow a)
 
 theorem MaterialHaarRoom.prepare_spatial_tables
@@ -954,7 +979,7 @@ theorem MaterialHaarRoom.prepare_spatial_tables
     gateInside := supp.trans inter_subset_left, domainInside := toWindow, signed := signedO,
     plateau := fun z hz => one z (vr hz),
     cut := cut, smoothCut := cut.contDiff, compactCut := cut.hasCompactSupport,
-    cutSupport := by rw [cut.tsupport_eq]; exact subset_rfl, unitCut := plateau,
+    cutSupport := by rw [cut.tsupport_eq], unitCut := plateau,
     compactCenter := compactCenter
   }⟩⟩
 
@@ -1119,7 +1144,7 @@ theorem source_interior_of_interior_window {L : Type*}
   have op : IsOpen V := e.symm.continuousOn.isOpen_inter_preimage e.open_target isOpen_interior
   have atY : y∈V := ⟨hy,inside⟩
   exact mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (op.mem_nhds atY)
-    (fun p hp => ⟨hp.1, interior_subset (Set.mem_preimage.mp hp.2)⟩))
+    (fun p hp => ⟨hp.1, Set.mem_preimage.mpr (interior_subset (Set.mem_preimage.mp hp.2))⟩))
 
 /-- Every point of the original observation set already lies inside the
 Gaussian source for this label. The native cutoff support pulls back to
