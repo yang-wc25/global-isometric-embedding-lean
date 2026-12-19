@@ -42,6 +42,11 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
 
+private local instance mtcFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ))
+    (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
@@ -100,8 +105,8 @@ private theorem parameterDerivation_commute (v w : ℝ × ℝ) :
   have second (a b : ℝ × ℝ) :
       fderiv ℝ (fun t => fderiv ℝ f.val t b) p a = fderiv ℝ (fderiv ℝ f.val) p a b := by
     simp only [fderiv_clm_apply (smooth.differentiable (by simp) p)
-      (differentiableAt_const (c:=b)),fderiv_fun_const,ContinuousLinearMap.comp_zero,zero_add,
-      ContinuousLinearMap.flip_apply]
+      (differentiableAt_const (c:=b)),fderiv_fun_const,Pi.zero_apply,ContinuousLinearMap.comp_zero,
+      zero_add,ContinuousLinearMap.flip_apply]
   change fderiv ℝ (fun t => fderiv ℝ f.val t w) p v =
     fderiv ℝ (fun t => fderiv ℝ f.val t v) p w
   rw [second,second]
@@ -156,7 +161,8 @@ theorem movingCenterTaylor_coefficient (g : ℝ × ℝ → ℝ) (reg : ContDiff 
   have count := congrArg read (commute.add_pow' k)
   rw [map_sum] at count
   simp_rw [map_nsmul, nsmul_eq_mul,split] at count
-  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ] at count
+  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j =>
+    (k.choose i : ℝ) * iteratedDeriv j (fun t => iteratedDeriv i (fun s => g (s, t)) 0) 0)] at count
   rw [←diag,count,Finset.mul_sum,←Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro j _
@@ -450,6 +456,7 @@ private theorem smooth_masked_chart_position
         ((isClosed_tsupport α).isOpen_compl.mem_nhds out)
     have zero : (fun t:P×Model=>b • (α (ob.symm t.2) • φ (t.1,e (ob.symm t.2)))) =ᶠ[𝓝 q] fun _=>0 :=
       Filter.eventually_of_mem (continuousAt_snd.preimage_mem_nhds «near») fun t ht=>by
+        dsimp only
         rw [image_eq_zero_of_notMem_tsupport ht,zero_smul,smul_zero]
     exact (contDiffAt_const.congr_of_eventuallyEq zero).contDiffWithinAt
 
@@ -497,7 +504,8 @@ private theorem whole_pair_joint_jets (V : GlobalSamplingPrimary Θ n M)
       have st : DifferentiableAt ℝ w (key θ,z) := (sw.contDiffAt (ou.mem_nhds ⟨trivial,hz⟩)).differentiableAt (by simp)
       have ins : HasFDerivAt (fun x:Model=>(key θ,x)) (ContinuousLinearMap.inr ℝ P Model) z := hasFDerivAt_prodMk_right _ _
       have deriv := (st.hasFDerivAt.comp z ins).fderiv
-      rw [weightChartVelocity,←fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp)),
+      rw [weightChartVelocity,actualVelocity,inverseChartTangent,
+        ←fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp)),
         «near».fderiv_eq (𝕜:=ℝ),deriv]
       rfl
     apply chartForm_eq_of_slots
@@ -579,8 +587,7 @@ theorem gaussian_amplitude_observer_jets {L:Type*} [Fintype L] {P:Type*}
       have same := rr.eq_of_nhds
       simp only [Function.comp_apply,e,OpenPartialHomeomorph.left_inv _ hit] at same
       change Real.sqrt density • (α (ob.symm z) • (plan.family d x).realPosition θ (ob.symm z)) = _
-      dsimp only [h,φ,markedPositionPair,Bool.false_eq_true,if_false]
-      rw [atMark θ,same]
+      simp only [h,φ,markedPositionPair,Bool.false_eq_true,if_false,atMark θ,same,e]
     · have zero:=image_eq_zero_of_notMem_tsupport (fun hα=>hit (supp hα))
       change Real.sqrt density • (α (ob.symm z) • (plan.family d x).realPosition θ (ob.symm z)) =
         Real.sqrt density • (α (ob.symm z) • φ false (θ.val,e (ob.symm z)))
@@ -591,8 +598,7 @@ theorem gaussian_amplitude_observer_jets {L:Type*} [Fintype L] {P:Type*}
       have same := ii.eq_of_nhds
       simp only [Function.comp_apply,e,OpenPartialHomeomorph.left_inv _ hit] at same
       change Real.sqrt density • (α (ob.symm z) • (plan.family d x).imagPosition θ (ob.symm z)) = _
-      dsimp only [h,φ,markedPositionPair,if_true]
-      rw [atMark θ,same]
+      simp only [h,φ,markedPositionPair,if_true,atMark θ,same,e]
     · have zero:=image_eq_zero_of_notMem_tsupport (fun hα=>hit (supp hα))
       change Real.sqrt density • (α (ob.symm z) • (plan.family d x).imagPosition θ (ob.symm z)) =
         Real.sqrt density • (α (ob.symm z) • φ true (θ.val,e (ob.symm z)))
@@ -604,9 +610,7 @@ def finiteRoomObservations {T : Type*} [TopologicalSpace T] {jCount labelCount:�
     (atlas:∀j,obs j∈maximalAtlas IM ∞ M) (windows:Fin jCount→Set Model)
     (comp:∀j,IsCompact (windows j)) (inside:∀j,windows j⊆(obs j).target) (m:ℕ)
     (paid:∀u j k,ContinuousOn (fun q:Model×T=>iteratedFDeriv ℝ k ((P₀ u).chartMean (obs j) q.2) q.1)
-      ((obs j).target ×ˢ univ)) :
-    @GlobalPrimaryObservations (Fin labelCount) (Fin jCount) T
-      PseudoMetricSpace.toUniformSpace.toTopologicalSpace _ n M _ _ _ m where
+      ((obs j).target ×ˢ univ)) : GlobalPrimaryObservations (Fin labelCount) (Fin jCount) T n M m where
   primary:=P₀
   chart:=obs
   maximal:=atlas
@@ -615,17 +619,15 @@ def finiteRoomObservations {T : Type*} [TopologicalSpace T] {jCount labelCount:�
   inside:=inside
   jets:=fun u j k _=>paid u j k
   joint:=by
-    letI : TopologicalSpace (Fin labelCount) := PseudoMetricSpace.toUniformSpace.toTopologicalSpace
     intro j k _ q hq
     have z : q.1.2∈(obs j).target := inside j hq.1.2
     have get : Continuous (fun t:(Fin labelCount × Model) × T => (t.1.2,t.2)) :=
       (continuous_snd.comp continuous_fst).prodMk continuous_snd
     have localReg := ((paid q.1.1 j k).continuousAt
       (((obs j).open_target.prod isOpen_univ).mem_nhds ⟨z,trivial⟩)).comp get.continuousAt
-    have hOpen : IsOpen ({q.1.1} : Set (Fin labelCount)) := by
-      simpa only [compl_compl] using (Set.toFinite ({q.1.1}ᶜ : Set (Fin labelCount))).isClosed.isOpen_compl
     have same : ∀ᶠ t : (Fin labelCount × Model) × T in 𝓝 q, t.1.1=q.1.1 :=
-      ((continuous_fst.comp continuous_fst).continuousAt.preimage_mem_nhds (hOpen.mem_nhds rfl))
+      ((continuous_fst.comp continuous_fst).continuousAt.preimage_mem_nhds
+        ((isOpen_discrete ({q.1.1}:Set (Fin labelCount))).mem_nhds rfl))
     exact (localReg.congr_of_eventuallyEq (same.mono (fun t eq=>by rw [eq]))).continuousWithinAt
 
 private theorem centerWidthBuffer {X:Type*} [TopologicalSpace X]
@@ -690,8 +692,7 @@ theorem ReachedGaussianPartition.sharedTargets_observations (order:ℕ) :
         ∀ (ob:Fin observers→OpenPartialHomeomorph M Model) (_:∀b,ob b∈maximalAtlas IM ∞ M)
           (W:Fin observers→Set Model) (_:∀b,IsCompact (W b)) (_:∀b,W b⊆(ob b).target),
         (∀l,0<value i (slot l) (x l) d * ((R i.val).packet.density (slot l):ℝ)) ∧
-        ∃A:@GlobalPrimaryObservations (Fin points) (Fin observers) (R i.val).packet.commonBody
-            PseudoMetricSpace.toUniformSpace.toTopologicalSpace _ n M _ _ _ m,
+        ∃A:GlobalPrimaryObservations (Fin points) (Fin observers) (R i.val).packet.commonBody n M m,
           A.primary=(fun l=>(materialAmplitudePrimary (((G i).plan (slot l)).family d (x l).val)
             (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1).reweight
               (fun _=>value i (slot l) (x l) d * ((R i.val).packet.density (slot l):ℝ))) ∧ A.chart=ob ∧ A.window=W ∧
