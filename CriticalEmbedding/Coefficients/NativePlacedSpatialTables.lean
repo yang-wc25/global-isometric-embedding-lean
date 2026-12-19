@@ -24,7 +24,6 @@ open Endpoint GaussianPrimary Convergence Convergence.Smoothing Correction.Phase
   GlobalEmbedding.Offline GlobalEmbedding.Upgrade Installation
   Installation.NativeAccelerationJets Installation.DonorGramJets
   NewBatch01 NewBatch06 SignedPencils.P04
-open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -35,7 +34,7 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
-  [CompactSpace M] {qFrame : ℕ}
+  [CompactSpace M] {«ι» : Type*} [Fintype «ι»] {qFrame : ℕ}
   {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
   {F : M → CriticalEmbedding.E (criticalDim n)} {eN : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σN : ℝ}
 local notation "Model" => CriticalEmbedding.E n

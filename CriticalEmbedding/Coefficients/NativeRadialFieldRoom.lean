@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeMaterialHaarJointPrice
+import CriticalEmbedding.Coefficients.NativeAngularSheetMeans
+import CriticalEmbedding.Coefficients.NativeUnitKernelTransport
 import CriticalEmbedding.Feedback.MeanStressExt
 import CriticalEmbedding.Feedback.NormalPriceRows
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
@@ -34,7 +36,6 @@ open Endpoint GaussianPrimary Convergence Convergence.Smoothing Correction.Phase
   GlobalEmbedding.Offline GlobalEmbedding.Upgrade Installation
   Installation.NativeAccelerationJets Installation.DonorGramJets
   NewBatch01 NewBatch06 SignedPencils.P04
-open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -48,6 +49,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [CompactSpace M]
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 section MeanObserverHelpers
@@ -94,7 +96,7 @@ end MeanObserverHelpers
 
 section FundedRadialRoom
 
-variable {qFrame : ℕ}
+variable {«ι» : Type*} [Fintype «ι»] {qFrame : ℕ}
   {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   {Fₙ : M → Target} {eₙ : OpenPartialHomeomorph M Model} {scaleₙ : ℝ}
 local notation "ObsOut" => CriticalEmbedding.E qFrame
@@ -310,8 +312,13 @@ private theorem radialHessianForm_smul (α:ℝ) (H:Matrix (Fin n) (Fin n) ℂ)
     markHessianForm (α • H) (EuclideanSpace.equiv (Fin n) ℝ) part =
       α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part := by
   ext u v
-  simp [markHessianForm,materialPhaseBilinear,Matrix.smul_apply,map_smul,Finset.mul_sum,
-    smul_eq_mul,mul_left_comm,mul_assoc,mul_comm]
+  simp only [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, ContinuousLinearMap.smul_apply,
+    smul_eq_mul, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun i _ => ?_
+  have hSm : (α • H x i) * ((v : Fin n → ℝ) i : ℂ) = α • (H x i * ((v : Fin n → ℝ) i : ℂ)) := by
+    rw [Complex.real_smul, Complex.real_smul]; ring
+  rw [hSm, map_smul, smul_eq_mul]
+  ring
 
 def nativeRadialAngularKey {k : ℕ} (K : Set (NativeMarkSource 96 k)) (t : nativeRadialBody K) : K :=
   ⟨(nativeRadialSourceSplit k t.val).1,t.property.1⟩
@@ -353,7 +360,11 @@ theorem nativeRadialLaw_angular {k : ℕ} (μ : Measure (NativeMarkSource 96 k))
   rw [Measure.map_map embed.measurable (nativeRadialAngularKey_continuous K).measurable,
     (compactMaterialHaar_spec K μ hK).2]
   change Measure.map (Prod.fst ∘ (fun t : nativeRadialBody K => nativeRadialSourceSplit k t.val)) _ = _
-  rw [←Measure.map_map measurable_fst ((nativeRadialSourceSplit k).continuous.measurable.comp measurable_subtype_coe),
+  rw [show (Prod.fst ∘ (fun t : nativeRadialBody K => nativeRadialSourceSplit k t.val)) =
+      Prod.fst ∘ ((nativeRadialSourceSplit k : _ → _) ∘ Subtype.val) from rfl,
+    ←Measure.map_map measurable_fst ((nativeRadialSourceSplit k).continuous.measurable.comp measurable_subtype_coe),
+    show ((nativeRadialSourceSplit k : _ → _) ∘ Subtype.val) =
+      (fun t : nativeRadialBody K => nativeRadialSourceSplit k t.val) from rfl,
     nativeRadialLaw_joint μ K hK,Measure.map_fst_prod,Measure.restrict_apply_univ,
     nativeRadialInterval_mass,one_smul]
 
@@ -580,7 +591,7 @@ theorem MaterialHaarRoom.signed_cover (atCenter : (P.menu y P.atCenter).Signed) 
             (∀ i,A.menu i=menu) ∧ ∀ (b : ℕ) (C : ℝ) (T : StrongDual ℝ Vg) (v : (N.row z).ker),
               A.leading (A.selected b C T) v=T v := by
   letI : Nonempty (Fin P.count) := ⟨⟨0,P.positiveCount⟩⟩
-  have atY : ∀ u : CriticalEmbedding.E n,u≠0 → ∃ j,0<inner ℝ (P.vector y j) u := by
+  have atY : ∀ u : CriticalEmbedding.E n,u≠0 → ∃ j, 0 < inner ℝ (P.vector y j) u := by
     intro u hu
     obtain ⟨j,hj⟩ := atCenter u hu
     exact ⟨j,(P.vector_eq y P.atCenter j).symm ▸ hj⟩
@@ -758,8 +769,7 @@ theorem MaterialHaarRoom.radial_purchase_with_parameters
   · intro m₀ slots I₀ _ site idx J v scalar price keep lawOld
     intro k equation stress sub angle _ _ _ _ _ K₁ covers family energy reads
     apply lawOld k equation stress sub angle K₁ covers family energy
-    refine {coordinate:=reads.coordinate,enumeration:=reads.enumeration,label:=reads.label,
-      column:=?_,read:=?_,mask:=?_,guard:=?_}
+    refine ⟨reads.coordinate, reads.enumeration, reads.label, ?_, ?_, ?_, ?_⟩
     · intro z a j
       have rec := congrFun (rawEq slots (sub z.property)) a
       exact (congrArg (fun u => u.1 j) rec).symm.trans (reads.column z a j)
@@ -865,11 +875,11 @@ theorem MaterialHaarRoom.templateRaw_weighted {m:ℕ} (slots:Fin m≃Fin P.count
 before the spatial neighborhood. Continuity of this actual finite family
 only decides the neighborhood on which half of the margin persists. -/
 theorem MaterialHaarRoom.uniform_hull_window (γ M₀:ℝ) (positive:0<γ)
-    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤inner ℝ (P.vector y j) u)
+    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j, γ ≤ inner ℝ (P.vector y j) u)
     (capped:∀ j,‖P.vector y j‖≤M₀) :
     ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆P.window ∧
       ∀ z∈W,(∀ j,‖P.vector z j‖≤M₀+γ/2) ∧
-        (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ/2≤inner ℝ (P.vector z j) u) ∧
+        (∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j, γ/2 ≤ inner ℝ (P.vector z j) u) ∧
         Metric.closedBall (0:CriticalEmbedding.E n) (γ/2)⊆convexHull ℝ (range (P.vector z)) := by
   classical
   letI : Nonempty (Fin P.count) := ⟨⟨0,P.positiveCount⟩⟩
@@ -883,7 +893,7 @@ theorem MaterialHaarRoom.uniform_hull_window (γ M₀:ℝ) (positive:0<γ)
     have h : ‖P.vector z-P.vector y‖<γ/2 := by
       simpa only [Metric.mem_ball,dist_zero_right] using hz.2
     exact (norm_le_pi_norm (P.vector z-P.vector y) j).trans h.le
-  have margin (u:CriticalEmbedding.E n) (hu:‖u‖=1) : ∃ j,γ/2≤inner ℝ (P.vector z j) u := by
+  have margin (u:CriticalEmbedding.E n) (hu:‖u‖=1) : ∃ j, γ/2 ≤ inner ℝ (P.vector z j) u := by
     obtain ⟨j,hj⟩ := floor u hu
     have err := real_inner_le_norm (P.vector y j-P.vector z j) u
     rw [inner_sub_left,hu,mul_one,norm_sub_rev] at err
@@ -904,14 +914,14 @@ both mask factors satisfy the zeroth order template price on one open
 neighborhood. The loss of one in the bound is chosen before the state. -/
 theorem MaterialHaarRoom.template_window {m:ℕ} (slots:Fin m≃Fin P.count)
     (γ A B:ℝ) (positive:0<γ)
-    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤inner ℝ (P.vector y j) u)
+    (floor:∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j, γ ≤ inner ℝ (P.vector y j) u)
     (columns:∀ j,‖(P.menu y P.atCenter).column j‖≤A)
     (reader:‖nativeMeanGraphRead N P.graph P.coordinates y‖≤B) :
     ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆P.window ∧
       ContDiffOn ℝ ∞ (P.templateRaw slots) W ∧
       ∀ z∈W,‖P.templateRaw slots z‖≤max A (max B 1)+1 ∧
         (∀ a:Fin m,∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,
-          γ/2≤inner ℝ ((P.templateRaw slots z a).2.1 ((P.templateRaw slots z a).1 j)) u) ∧
+          γ/2 ≤ inner ℝ ((P.templateRaw slots z a).2.1 ((P.templateRaw slots z a).1 j)) u) ∧
         Metric.closedBall (0:CriticalEmbedding.E n) (γ/2)⊆convexHull ℝ (range (P.vector z)) := by
   have upper (j:Fin P.count) : ‖P.vector y j‖≤B*A := by
     change ‖(nativeMeanGraphRead N P.graph P.coordinates y)
@@ -1096,7 +1106,7 @@ private theorem MaterialHaarRoom.positive_original_column (z : Model) (hz : z∈
     rw [zero,inner_zero_right] at eqn
     exact (N.positive z (P.inDomain hz) v nz).ne' eqn.symm
   obtain ⟨j,hj⟩ := signed u unz
-  change 0<inner ℝ (A.coordinates (N.projectMean z (P.inDomain hz) (A.column j))) u at hj
+  change 0 < inner ℝ (A.coordinates (N.projectMean z (P.inDomain hz) (A.column j))) u at hj
   rw [read] at hj
   have trueRead := projected_mean_kernel_read (N:=N) (y:=z) (hy:=P.inDomain hz) (A.column j) q
   have hcol : 0<A.column j v := hj.trans_eq trueRead
@@ -1245,7 +1255,7 @@ theorem MaterialHaarRoom.selectedField_smooth (C : ℝ) (H₀ : Model→StrongDu
   letI : Nonempty (Fin P.count) := ⟨⟨0,P.positiveCount⟩⟩
   have regular (j : Fin P.count) := (P.vector_smooth j).mono sub
   have positive (z : Model) (hz : z∈O) (u : CriticalEmbedding.E n) (hu : u≠0) :
-      ∃ j,0<inner ℝ (P.vector z j) u := by
+      ∃ j, 0 < inner ℝ (P.vector z j) u := by
     obtain ⟨j,h⟩ := signed z hz u hu
     exact ⟨j,(P.vector_eq z (sub hz) j).symm ▸ h⟩
   have graph := (nativeMeanGraphRead_smooth N P.graph P.coordinates).mono (sub.trans P.inDomain)
@@ -1393,10 +1403,10 @@ theorem MaterialHaarRoom.unit_spatial_coefficients_with_support_prices
       (∀ θ∈Kθ,∀ z∈E.compactCenters,∀ d:ℝ,
         E.raw =ᶠ[𝓝 (θ,(d,z))] fun w=>repeatGroundCoefficient (G.menu a).size (P.sheetPolynomial j 1
           (w.2.2,(P.original j).offset w.2.2+P.samplingRadius • project w.1) w.2.1)) ∧
-      ∀ λ value:ℝ,P.PolynomialGaussianBounds P.samplingRadius λ value →
+      ∀ «λ» value:ℝ,P.PolynomialGaussianBounds P.samplingRadius «λ» value →
         ∀ θ∈Kθ,∀ z∈E.compactCenters,∀ d:ℝ,
           let mark:=E.raw (θ,(d,z))
-          (∀ u:Model,λ*‖u‖^2≤mark.damping u u) ∧ ∀ l,
+          (∀ u:Model,«λ»*‖u‖^2≤mark.damping u u) ∧ ∀ l,
             ‖(mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff l,mark.imagCoeff l))))‖≤value := by
   obtain ⟨buffer⟩ := PrimaryGaussianTransport.exists_nativeMaterialBuffer
     (closure D₁.domain) P.window compact P.openWindow fits
@@ -1429,13 +1439,13 @@ theorem MaterialHaarRoom.unit_spatial_coefficients_with_support_prices
   · intro θ hθ z hz d
     filter_upwards [same θ hθ z hz d] with w hw
     exact congrArg (repeatGroundCoefficient (G.menu a).size) hw
-  · intro λ value paid θ hθ z hz d mark
+  · intro «λ» value paid θ hθ z hz d mark
     have bound:=paid z (buffer.supported hz) j P.samplingRadius
       ⟨P.radius_pos.le,le_rfl⟩ ⟨project θ,projects θ hθ⟩ d
     have center:raw (θ,(d,z))=P.sheetPolynomial j 1
         (z,(P.original j).offset z+P.samplingRadius • project θ) d:=
       (same θ hθ z hz d).self_of_nhds
-    change (∀ u:Model,λ*‖u‖^2≤(raw (θ,(d,z))).damping u u) ∧ ∀ _:Fin (G.menu a).size,
+    change (∀ u:Model,«λ»*‖u‖^2≤(raw (θ,(d,z))).damping u u) ∧ ∀ _:Fin (G.menu a).size,
       ‖((raw (θ,(d,z))).frequency,((raw (θ,(d,z))).damping,((raw (θ,(d,z))).chirp,
         ((raw (θ,(d,z))).realCoeff 0,(raw (θ,(d,z))).imagCoeff 0))))‖≤value
     rw [center]
@@ -1462,10 +1472,10 @@ theorem MaterialHaarRoom.unit_spatial_coefficients_with_prices
       (∀ θ∈Kθ,∀ z∈E.compactCenters,∀ d:ℝ,
         E.raw =ᶠ[𝓝 (θ,(d,z))] fun w=>repeatGroundCoefficient (G.menu a).size (P.sheetPolynomial j 1
           (w.2.2,(P.original j).offset w.2.2+P.samplingRadius • project w.1) w.2.1)) ∧
-      ∀ λ value:ℝ,P.PolynomialGaussianBounds P.samplingRadius λ value →
+      ∀ «λ» value:ℝ,P.PolynomialGaussianBounds P.samplingRadius «λ» value →
         ∀ θ∈Kθ,∀ z∈E.compactCenters,∀ d:ℝ,
           let mark:=E.raw (θ,(d,z))
-          (∀ u:Model,λ*‖u‖^2≤mark.damping u u) ∧ ∀ l,
+          (∀ u:Model,«λ»*‖u‖^2≤mark.damping u u) ∧ ∀ l,
             ‖(mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff l,mark.imagCoeff l))))‖≤value := by
   obtain ⟨E,thick,cylinder,densityEq,_inside,germ,bounds⟩:=
     P.unit_spatial_coefficients_with_support_prices G a j project projects compact fits
