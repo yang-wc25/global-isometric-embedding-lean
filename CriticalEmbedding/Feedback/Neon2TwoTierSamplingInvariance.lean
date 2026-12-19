@@ -29,6 +29,7 @@ open scoped BigOperators Classical ContDiff Topology NNReal
 namespace CriticalEmbedding.Feedback.Neon2TwoTierSamplingInvariance
 
 open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
@@ -123,18 +124,18 @@ private lemma prepaid_book_losses_eq_closed (rawRates : Fin 3 → MixedInverseRa
     change max (K.mean 0).loss ((0 + ((2 : ℕ) : ℝ≥0) * K.primaryCount.loss) + (0 + ((bk.1 0).loss + _))) = _
     dsimp only [c, closedBookLosses]
     rw [h10, hw0]
-    simp
+    simp [closedBookLosses]
   have h11 : (bk.1 1).loss = c.2.2.2.1 := by
     change (0 + 0) + max (max (0 + K.primary.loss + (bk.2 1).loss) (0 + (bk.2 1).loss + K.primary.loss))
       (max (0 + K.primary.loss + (bk.2 1).loss) (0 + (bk.2 1).loss + K.primary.loss)) = _
     dsimp only [c, closedBookLosses]
     rw [h21]
-    simp [add_comm _ K.primary.loss]
+    simp [closedBookLosses, add_comm _ K.primary.loss]
   have h22 : (bk.2 2).loss = c.2.2.2.2.1 := by
     change max (K.mean 1).loss ((0 + ((3 : ℕ) : ℝ≥0) * K.primaryCount.loss) + (0 + ((bk.1 1).loss + _))) = _
     dsimp only [c, closedBookLosses]
     rw [h11, hw1]
-    simp
+    simp [closedBookLosses]
   have h12 : (bk.1 2).loss = c.2.2.2.2.2 := by
     change (0 + 0) + max
       (max (max (0 + K.primary.loss + (bk.2 2).loss) (0 + (bk.2 2).loss + K.primary.loss))
@@ -143,7 +144,7 @@ private lemma prepaid_book_losses_eq_closed (rawRates : Fin 3 → MixedInverseRa
         (0 + (bk.2 1).loss + (bk.2 1).loss)) = _
     dsimp only [c, closedBookLosses]
     rw [h22, h21]
-    simp [add_comm _ K.primary.loss]
+    simp [closedBookLosses, add_comm _ K.primary.loss]
   exact ⟨h20, h10, h21, h11, h22, h12⟩
 
 omit [CompactSpace M] in
@@ -235,6 +236,7 @@ theorem twoTierSampling_eq_of_loss_eq
     have ha := prepaid_book_losses_eq_closed (q := q) j β basis atlas win r m₀ rawRates₁ K₂₁
     have hb := prepaid_book_losses_eq_closed (q := q) j β basis atlas win r m₀ rawRates₂ K₂₂
     unfold bookTotalLossNN
+    dsimp only
     rw [ha.2.1, ha.2.2.2.1, ha.2.2.2.2.2, hb.2.1, hb.2.2.2.1, hb.2.2.2.2.2,
       hK₂_p, hK₂_c, hK₂_m0, hK₂_m1]
   have hR :

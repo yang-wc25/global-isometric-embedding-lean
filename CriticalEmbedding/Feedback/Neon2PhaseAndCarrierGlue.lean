@@ -54,12 +54,13 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 section PhaseGermGlue
 
 variable {«ι» M : Type*} {n : ℕ} [Fintype «ι»]
-  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
 
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "IY" => 𝓘(ℝ, E (criticalDim n))
 
+omit [T2Space M] in
 /-- Any `ContMDiff IM 𝓘(ℝ, ℝ) ∞` global scalar on `M` pulls back to a `ContDiffOn ℝ ∞` map on
 any subset of `(site.chart o).target`. -/
 theorem contMDiff_comp_chart_symm_contDiffOn
@@ -68,9 +69,7 @@ theorem contMDiff_comp_chart_symm_contDiffOn
     ContDiffOn ℝ ∞ (f ∘ ((site.chart o).symm : X → M)) Ω := by
   have hchart : site.chart o ∈ maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
-  have hsymm : ContMDiffOn IM IM ∞ ((site.chart o).symm : X → M) (site.chart o).target :=
-    contMDiffOn_symm_of_mem_maximalAtlas hchart
-  exact (contDiffOn_iff_contMDiffOn (n := ∞)).mpr ((hf.comp_contMDiffOn hsymm).mono hΩ)
+  exact ((hf.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hchart)).contDiffOn).mono hΩ
 
 /-- `(rim.affine site.center site.scale a ξ offset).phase` pulls back smoothly (`ContDiffOn ℝ ∞`)
 in every observation chart `site.chart o`. -/
@@ -162,13 +161,15 @@ def materialGridCarrierSource_congr_germ
       filter_upwards [hsum] with y hy
       congr 3
       refine Finset.sum_congr rfl fun v hv ↦ ?_
-      change (label v : ℝ) * (φ₂ v ((site.chart i).symm y)) / w₂ v =
+      rw [hy v hv]
+      change (label v : ℝ) * (φ₁ v ((site.chart i).symm y)) / w₂ v =
         (label v : ℝ) * (φ₁ v ((site.chart i).symm y)) / w₁ v
-      rw [hy v hv, hw v hv]
+      rw [hw v hv]
     have hcarEq :
         materialGridCenterCarrier (site.withMaterialPhases φ₂ w₂) i label exp center =
         materialGridCenterCarrier (site.withMaterialPhases φ₁ w₁) i label exp center := by
       unfold materialGridCenterCarrier
+      dsimp only
       rw [haEq.eq_of_nhds, haEq.fderiv_eq]
     rw [hcarEq]
     exact S.centerCost
@@ -211,7 +212,8 @@ private lemma actualVelocity_eq_zero_of_notMem_tsupport
   have hzero : f =ᶠ[𝓝 p] (fun _ : M ↦ (0 : E (criticalDim n))) :=
     notMem_tsupport_iff_eventuallyEq.mp hp
   change mfderiv IM IY f p = 0
-  rw [hzero.mfderiv_eq, mfderiv_const]
+  rw [hzero.mfderiv_eq]
+  exact mfderiv_const (I := IM) (I' := IY) (c := (0 : E (criticalDim n))) (x := p)
 
 /-- **Local-Germ Transport of `LetterAttenuatedVelocityWindow`**:
 Replaces the site's phase/wavelength register `(φ₁, w₁)` by `(φ₂, w₂)` on any
@@ -250,7 +252,7 @@ theorem letterAttenuatedVelocityWindow_congr_phase_germ
           φ₂ l (e.symm y) = φ₁ l (e.symm y) :=
         (Filter.eventually_all_finset (W.label a).support).mpr
           fun l hl ↦ (hgerm a hact l hl).1
-      obtain ⟨U, hUsub, hUop, hzU⟩ := mem_nhds_iff.mp hEv
+      obtain ⟨U, hUsub, hUop, hzU⟩ := _root_.mem_nhds_iff.mp hEv
       refine ⟨O ∩ U, hO.inter hUop, ⟨hz, hzU⟩, inter_subset_left, fun y hy ↦ ?_⟩
       have hphaseEq : weightPhaseSlot T₂.phase (some a) y = weightPhaseSlot T₁.phase (some a) y := by
         change materialIntegerPhase (W.label a) (L₂.phase o) (L₂.wavelength o) y =
@@ -264,18 +266,16 @@ theorem letterAttenuatedVelocityWindow_congr_phase_germ
       rw [hphaseEq]
     · let S_c : Set M := (tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a))ᶜ
       have hSc_op : IsOpen S_c := ((isClosed_tsupport _).union (isClosed_tsupport _)).isOpen_compl
-      let U : Set X := O ∩ (e.symm ⁻¹' S_c)
-      have hUop : IsOpen U := by
-        have hcont : ContinuousOn (e.symm : X → M) O := e.continuousOn_symm.mono hsub
-        exact hcont.isOpen_inter_preimage hO hSc_op
-      refine ⟨U, hUop, ⟨hz, hact⟩, inter_subset_left, fun y hy ↦ ?_⟩
-      have hyNot : e.symm y ∉ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) := hy.2
+      let U : Set X := O ∩ (e.target ∩ (e.symm ⁻¹' S_c))
+      have hUop : IsOpen U := hO.inter (e.isOpen_inter_preimage_symm hSc_op)
+      refine ⟨U, hUop, ⟨hz, hsub hz, hact⟩, inter_subset_left, fun y hy ↦ ?_⟩
+      have hyNot : e.symm y ∉ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) := hy.2.2
       have hre0 : actualVelocity (I := IM) (weightRealSlot W.weight (some a)) (e.symm y) = 0 :=
         actualVelocity_eq_zero_of_notMem_tsupport (fun h ↦ hyNot (Or.inl h))
       have him0 : actualVelocity (I := IM) (weightImagSlot W.weight (some a)) (e.symm y) = 0 :=
         actualVelocity_eq_zero_of_notMem_tsupport (fun h ↦ hyNot (Or.inr h))
       unfold fullIntegerVelocityOperators
-      simp only [hre0, him0, ContinuousLinearMap.zero_comp, smul_zero, sub_zero]
+      simp only [hre0, him0, ContinuousLinearMap.zero_comp]
   choose U hUop hzU hUsub hUeq using hmodeNbhd
   let O' : Set X := O ∩ ⋂ a : Fin W.weight.count, U a
   have hO'op : IsOpen O' := hO.inter (isOpen_iInter_of_finite hUop)
@@ -301,12 +301,16 @@ theorem letterAttenuatedVelocityWindow_congr_phase_germ
   · refine ⟨h1.smooth.congr fun y hy ↦ congrArg Prod.fst (hEqOn i y hy),
       h1.budget.1.congr fun y hy ↦ congrArg Prod.fst (hEqOn i y hy),
       h1.budget.2.1, fun k hk x hx ↦ ?_⟩
-    rw [mem_singleton_iff.mp hx, (hEv1.iteratedFDeriv ℝ k).eq_of_nhds]
+    rw [mem_singleton_iff.mp hx]
+    change (ell : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun y ↦ (fullIntegerVelocityOperators T₂ e y i).1) z‖ ≤ fees i
+    rw [(hEv1.iteratedFDeriv ℝ k).eq_of_nhds]
     exact h1.budget.2.2 k hk z (mem_singleton z)
   · refine ⟨h2.smooth.congr fun y hy ↦ congrArg Prod.snd (hEqOn i y hy),
       h2.budget.1.congr fun y hy ↦ congrArg Prod.snd (hEqOn i y hy),
       h2.budget.2.1, fun k hk x hx ↦ ?_⟩
-    rw [mem_singleton_iff.mp hx, (hEv2.iteratedFDeriv ℝ k).eq_of_nhds]
+    rw [mem_singleton_iff.mp hx]
+    change (ell : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun y ↦ (fullIntegerVelocityOperators T₂ e y i).2) z‖ ≤ fees i
+    rw [(hEv2.iteratedFDeriv ℝ k).eq_of_nhds]
     exact h2.budget.2.2 k hk z (mem_singleton z)
 
 end VelocityWindowGermTransport
