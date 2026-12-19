@@ -78,7 +78,9 @@ set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 250000
 
-variable {n : ℕ} {M : Type*}
+universe uM uHost
+
+variable {n : ℕ} {M : Type uM}
   [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
@@ -3209,8 +3211,7 @@ private theorem single_step_hermite_empty
       funext z; rw [hχ0, zero_smul]
     dsimp only
     rw [h0, h1, hsrc0, homogeneousStress_zero, homogeneousStress_zero]
-    simp only [ContinuousLinearMap.zero_apply, Complex.ofReal_zero, mul_zero, add_zero,
-      SchwartzMap.zero_apply, sub_zero]
+    simp only [ContinuousLinearMap.zero_apply, Complex.ofReal_zero, mul_zero, add_zero, sub_self]
   · intro deg _
     have hbill0 : 0 ≤ C_prof * ε⁻¹ * V := mul_nonneg (mul_nonneg hCprof0 hεinv0) hV0
     refine ⟨?_, fun l _ ↦ ?_⟩
@@ -3223,8 +3224,8 @@ private theorem single_step_hermite_empty
       mul_nonneg (mul_nonneg (mul_nonneg hCstep0 hrat0) hεinv0) hV0
     refine ⟨hval0, fun j ↦ ?_, ?_, ?_⟩
     · rw [map_zero, map_zero]; exact mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hval0
-    · rw [map_zero, map_zero]; exact hval0
-    · rw [map_zero, map_zero]; exact hval0
+    · rw [map_zero, map_zero]; exact mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hval0
+    · rw [map_zero, map_zero]; exact mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hval0
 
 omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] [T2Space M] [BoundarylessManifold IM M] [CompactSpace M] in
 private theorem single_step_hermite_nonempty
@@ -3456,12 +3457,12 @@ theorem exists_single_step_hermite_solver
     (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hf0 : 0 ≤ freq) (hβ0 : 0 ≤ Bβ)
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hCχ0 : 0 ≤ Cχ)
     (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left) :
-    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
+    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
       floor cap hfloor hcap
     let grid : ℕ → ℕ → Finset (ℕ × ℕ) := dbl.choose
     ∀ (J_in : ℕ), 1 ≤ J_in →
     ∃ C_prof C_step : ℝ, 0 ≤ C_prof ∧ 0 ≤ C_step ∧
-      ∀ {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
+      ∀ {Host : Type uHost} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
         {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
         {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart Stress0 qDim F₁ chart σ₁}
         {yc : X} (P : MaterialHaarRoom law body N₁ yc),
@@ -3810,7 +3811,7 @@ theorem exists_finite_delayed_hermite_iteration
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hCχ0 : 0 ≤ Cχ)
     (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
     (hH1 : 1 ≤ H) (hCrat0 : 0 ≤ C_ratio) :
-    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
+    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
       floor cap hfloor hcap
     let grid : ℕ → ℕ → Finset (ℕ × ℕ) := dbl.choose
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
@@ -3818,7 +3819,7 @@ theorem exists_finite_delayed_hermite_iteration
     ∃ (cost_d feed_d : Fin (depth + 1) → ℝ) (C_prof_max : ℝ),
       (∀ m, 0 ≤ cost_d m) ∧ (∀ m, 0 ≤ feed_d m) ∧ 0 ≤ C_prof_max ∧
       ∀ (par : PhysicalFeedbackParameters n stage)
-        {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
+        {Host : Type uHost} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
         {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
         {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart Stress0 qDim F₁ chart σ₁}
         {yc : X} (P : MaterialHaarRoom law body N₁ yc),
@@ -3923,7 +3924,7 @@ theorem exists_finite_delayed_hermite_iteration
     have h0 := hmono (Nat.zero_le (depth + 1 - s))
     simpa [hgrade, registeredPrimaryOrder] using h0
   have hgrade_ge1 (m : Fin (depth + 1)) : 1 ≤ hgrade m.val := hG1.trans (hge_G m.val (by omega))
-  have hstep_all := exists_single_step_hermite_solver (M := M) j_st floor cap B_row I_row freq Bβ
+  have hstep_all := exists_single_step_hermite_solver.{uM, uHost, _} (M := M) j_st floor cap B_row I_row freq Bβ
     cG G₀ Cχ B_gram B_comp B_left hfloor hcap hB0 hI0 hf0 hβ0 hcG hG₀ hCχ0 hBg0 hBc0 hBl0
   choose C_prof_fn C_step_fn hCp_nn hCs_nn hsolve_step using fun m : Fin (depth + 1) ↦
     hstep_all (hgrade m.val) (hgrade_ge1 m)

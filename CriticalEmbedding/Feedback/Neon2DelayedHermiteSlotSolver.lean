@@ -119,7 +119,9 @@ set_option maxHeartbeats 1600000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 
-variable {n q : ℕ} {M idx Cut : Type*}
+universe uM uIdx uCut uHost
+
+variable {n q : ℕ} {M : Type uM} {idx : Type uIdx} {Cut : Type uCut}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -1813,7 +1815,7 @@ theorem raw_driven_subpiece_of_room_and_mask_source
     let depth := 2 * depthG + 1
     let grade₀ := quarticFeedbackBase m₀ depthG i
     let G_ord := grade_hi + 3
-    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M)
+    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
       (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
     let grid := dbl.choose
     let par := pricedGridParameters (κ := Key) (q := q) j dual basis atlas win r m₀ rawRates costBook
@@ -1842,7 +1844,7 @@ theorem raw_driven_subpiece_of_room_and_mask_source
         (hband : x_exp = blockExponent r ∨ x_exp = blockExponent r + 2 * par.β)
         (hwave : wave key = (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
         (hdelta : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
-        {Host : Type*} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
+        {Host : Type uHost} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
         {body : Host → ∀ l, Set (NativeMarkSource 96 l)} {yc : X}
         {N₁ : NormalMeanChart S₀ (criticalDim n - n) site.reference (site.chart o) site.σ}
         (P : MaterialHaarRoom law body N₁ yc)
@@ -1922,7 +1924,7 @@ theorem raw_driven_subpiece_of_room_and_mask_source
   have hcs_pos : 0 < (s_scale : ℝ) ^ 2 * cG := mul_pos (sq_pos_of_pos s_scale.property) hcG
   have hGs_nn : 0 ≤ (s_scale : ℝ) * G₀ := mul_nonneg s_scale.property.le hG₀
   obtain ⟨cost_d, feed_d, C_prof_max, hnc, hnf, hCpmax0, hiter⟩ :=
-    exists_finite_delayed_hermite_iteration (M := M)
+    exists_finite_delayed_hermite_iteration.{uM, uHost, 0} (M := M)
       j r depth N_ord M_ann G_ord hdepth2 hN7 hMN hG1 floor cap_ang B_row I_row (freq : ℝ) Bβ
       ((s_scale : ℝ) ^ 2 * cG) ((s_scale : ℝ) * G₀) Cχ B_gram B_comp B_left R_seed C_ratio
       hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcs_pos hGs_nn hCχ0 hBg0 hBc0 hBl0 hRseed1 hCrat0
@@ -2286,7 +2288,7 @@ theorem raw_driven_ownerSolve_of_room_and_folded_source
     let depthG := nativeGridFeedbackDepth n r
     let depth := 2 * depthG + 1
     let G_ord := grade_hi + 3
-    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M)
+    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
       (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
     let grid := dbl.choose
     let par := pricedGridParameters (κ := Key) (q := q) j dual basis atlas win r m₀ rawRates costBook
@@ -2320,7 +2322,7 @@ theorem raw_driven_ownerSolve_of_room_and_folded_source
         (hband : x_exp = blockExponent r ∨ x_exp = blockExponent r + 2 * par.β)
         (hwave : wave key = (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
         (hdelta : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
-        {Host : Type*} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
+        {Host : Type uHost} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
         {body : Host → ∀ l, Set (NativeMarkSource 96 l)} {yc : X}
         {N₁ : NormalMeanChart S₀ (criticalDim n - n) site.reference (site.chart o) site.σ}
         (P : MaterialHaarRoom law body N₁ yc)
@@ -2373,7 +2375,7 @@ theorem raw_driven_ownerSolve_of_room_and_folded_source
           origin meshGrid cellIdx R_harm grade_hi freq K_slow C_err γ_err a) := by
   intro depthG depth G_ord dbl grid par M_ann N_ord hgrade rect rates prices book src γ_err L₂
   obtain ⟨K_slow, C_err, entryCap, hsub⟩ :=
-    raw_driven_subpiece_of_room_and_mask_source (q := q) j dual basis atlas win s_scale r m₀ i
+    raw_driven_subpiece_of_room_and_mask_source.{uM, uIdx, uHost} (q := q) j dual basis atlas win s_scale r m₀ i
       rawRates costBook R_seed hRseed1 grade_hi hgrade_ge floor cap_ang B_row I_row freq Bβ cG G₀
       B_gram B_comp B_left C_row hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0 hCrow0
   refine ⟨K_slow, C_err, entryCap, ?_⟩

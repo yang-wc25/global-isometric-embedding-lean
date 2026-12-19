@@ -51,6 +51,8 @@ set_option quotPrecheck false
 open Set Function Metric Filter Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators ContDiff Topology NNReal Classical ComplexConjugate
 
+universe uM uHost
+
 namespace CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
 
 open CriticalEmbedding.Phase1
@@ -250,7 +252,7 @@ set_option maxHeartbeats 1600000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M]
+variable {n : ℕ} {M : Type uM} [TopologicalSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
 
@@ -507,7 +509,7 @@ theorem exists_finite_delayed_hermite_iteration_weighted
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hCχ0 : 0 ≤ Cχ)
     (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
     (hCrat0 : 0 ≤ C_ratio) :
-    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
+    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
       floor cap hfloor hcap
     let grid : ℕ → ℕ → Finset (ℕ × ℕ) := dbl.choose
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
@@ -517,7 +519,7 @@ theorem exists_finite_delayed_hermite_iteration_weighted
     ∃ (cost_d feed_d : Fin (depth + 1) → ℝ) (C_prof_max : ℝ),
       (∀ m, 0 ≤ cost_d m) ∧ (∀ m, 0 ≤ feed_d m) ∧ 0 ≤ C_prof_max ∧
       ∀ (par : PhysicalFeedbackParameters n stage)
-        {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
+        {Host : Type uHost} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
         {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
         {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart Stress0 qDim F₁ chart σ₁}
         {yc : X} (P : MaterialHaarRoom law body N₁ yc),
@@ -622,7 +624,7 @@ theorem exists_finite_delayed_hermite_iteration_weighted
     have h0 := hmono (Nat.zero_le (depth + 1 - s))
     simpa [hgrade, registeredPrimaryOrder] using h0
   have hgrade_ge1 (m : Fin (depth + 1)) : 1 ≤ hgrade m.val := hG1.trans (hge_G m.val (by omega))
-  have hstep_all := exists_single_step_hermite_solver (M := M) j_st floor cap B_row I_row freq Bβ
+  have hstep_all := exists_single_step_hermite_solver.{uM, uHost, _} (M := M) j_st floor cap B_row I_row freq Bβ
     cG G₀ Cχ B_gram B_comp B_left hfloor hcap hB0 hI0 hf0 hβ0 hcG hG₀ hCχ0 hBg0 hBc0 hBl0
   choose C_prof_fn C_step_fn hCp_nn hCs_nn hsolve_step using fun m : Fin (depth + 1) ↦
     hstep_all (hgrade m.val) (hgrade_ge1 m)
@@ -1605,7 +1607,9 @@ set_option maxHeartbeats 1600000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 
-variable {n q : ℕ} {M idx Cut : Type*}
+universe uIdx uCut
+
+variable {n q : ℕ} {M : Type uM} {idx : Type uIdx} {Cut : Type uCut}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -2087,7 +2091,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     let depthG := nativeGridFeedbackDepth n r
     let depth := 2 * depthG + 1
     let G_ord := max (grade_hi + 3) P_out
-    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M)
+    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
       (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
     let grid := dbl.choose
     let par := pricedGridParameters (κ := Key) (q := q) j dual basis atlas win r m₀ rawRates costBook
@@ -2122,7 +2126,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
         (hband : x_exp = blockExponent r ∨ x_exp = blockExponent r + 2 * par.β)
         (hwave : wave key = (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
         (hdelta : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
-        {Host : Type*} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
+        {Host : Type uHost} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
         {body : Host → ∀ l, Set (NativeMarkSource 96 l)} {yc : X}
         {N₁ : NormalMeanChart S₀ (criticalDim n - n) site.reference (site.chart o) site.σ}
         (P : MaterialHaarRoom law body N₁ yc)
@@ -2190,7 +2194,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
   have hcs_pos : 0 < (s_scale : ℝ) ^ 2 * cG := mul_pos (sq_pos_of_pos s_scale.property) hcG
   have hGs_nn : 0 ≤ (s_scale : ℝ) * G₀ := mul_nonneg s_scale.property.le hG₀
   obtain ⟨cost_d, feed_d, C_prof_max, hnc, hnf, hCpmax0, hiter⟩ :=
-    exists_finite_delayed_hermite_iteration_weighted (M := M)
+    exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
       j r depth N_ord M_ann G_ord hdepth2 hN7 hMN hG1 floor cap_ang B_row I_row (freq : ℝ) Bβ
       ((s_scale : ℝ) ^ 2 * cG) ((s_scale : ℝ) * G₀) Cχ B_gram B_comp B_left C_ratio
       hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcs_pos hGs_nn hCχ0 hBg0 hBc0 hBl0 hCrat0
