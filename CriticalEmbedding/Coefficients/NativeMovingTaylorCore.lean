@@ -56,24 +56,28 @@ open _root_.CriticalEmbedding.Endpoint GaussianPrimary CriticalEmbedding.Converg
 
 private def smoothParameterFunctions : Submodule ℝ ((ℝ × ℝ) → ℝ) where
   carrier := {g | ContDiff ℝ ∞ g}
-  zero_mem' := contDiff_const
-  add_mem' := fun ha hb => ha.add hb
-  smul_mem' := fun c _ ha => ha.const_smul c
+  zero_mem' := show ContDiff ℝ ∞ (fun _ : ℝ × ℝ => (0 : ℝ)) from contDiff_const
+  add_mem' := fun {a b} (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b) => ha.add hb
+  smul_mem' := fun c {a} (ha : ContDiff ℝ ∞ a) => ha.const_smul c
+
+private theorem smoothParameterFunctions_contDiff (f : smoothParameterFunctions) :
+    ContDiff ℝ ∞ f.val := f.property
 
 private def parameterDerivation (v : ℝ × ℝ) : Module.End ℝ smoothParameterFunctions where
   toFun f := ⟨fun p => fderiv ℝ f.val p v,
-    (f.property.fderiv_right (m:=∞) (by simp)).clm_apply contDiff_const⟩
+    ((smoothParameterFunctions_contDiff f).fderiv_right (m:=∞) (by simp)).clm_apply contDiff_const⟩
   map_add' f g := by
     apply Subtype.ext
     funext p
     change (fderiv ℝ (f.val+g.val) p) v = fderiv ℝ f.val p v + fderiv ℝ g.val p v
-    rw [fderiv_add (f.property.differentiable (by simp) p) (g.property.differentiable (by simp) p)]
+    rw [fderiv_add ((smoothParameterFunctions_contDiff f).differentiable (by simp) p)
+      ((smoothParameterFunctions_contDiff g).differentiable (by simp) p)]
     rfl
   map_smul' c f := by
     apply Subtype.ext
     funext p
     change fderiv ℝ (c • f.val) p v = c • fderiv ℝ f.val p v
-    rw [fderiv_const_smul (f.property.differentiable (by simp) p) c]
+    rw [fderiv_const_smul ((smoothParameterFunctions_contDiff f).differentiable (by simp) p) c]
     rfl
 
 private theorem parameterDerivation_add (v w : ℝ × ℝ) :
@@ -82,6 +86,7 @@ private theorem parameterDerivation_add (v w : ℝ × ℝ) :
   intro f
   apply Subtype.ext
   funext p
+  change fderiv ℝ f.val p (v + w) = fderiv ℝ f.val p v + fderiv ℝ f.val p w
   exact map_add (fderiv ℝ f.val p) v w
 
 private theorem parameterDerivation_commute (v w : ℝ × ℝ) :
@@ -90,7 +95,8 @@ private theorem parameterDerivation_commute (v w : ℝ × ℝ) :
   intro f
   apply Subtype.ext
   funext p
-  have smooth : ContDiff ℝ ∞ (fderiv ℝ f.val) := f.property.fderiv_right (by simp)
+  have smooth : ContDiff ℝ ∞ (fderiv ℝ f.val) :=
+    (smoothParameterFunctions_contDiff f).fderiv_right (by simp)
   have second (a b : ℝ × ℝ) :
       fderiv ℝ (fun t => fderiv ℝ f.val t b) p a = fderiv ℝ (fderiv ℝ f.val) p a b := by
     simp only [fderiv_clm_apply (smooth.differentiable (by simp) p)
@@ -99,7 +105,7 @@ private theorem parameterDerivation_commute (v w : ℝ × ℝ) :
   change fderiv ℝ (fun t => fderiv ℝ f.val t w) p v =
     fderiv ℝ (fun t => fderiv ℝ f.val t v) p w
   rw [second,second]
-  exact (f.property.contDiffAt.isSymmSndFDerivAt (by simp)).eq v w
+  exact ((smoothParameterFunctions_contDiff f).contDiffAt.isSymmSndFDerivAt (by simp)).eq v w
 
 private theorem parameterDerivation_line (v : ℝ × ℝ) (f : smoothParameterFunctions)
     (base : ℝ × ℝ) (j : ℕ) (s : ℝ) :
@@ -112,7 +118,7 @@ private theorem parameterDerivation_line (v : ℝ × ℝ) (f : smoothParameterFu
     have eq : (fun t : ℝ => h.val (base+t • v)) =
         iteratedDeriv j (fun t : ℝ => f.val (base+t • v)) := funext ih
     rw [pow_succ',Module.End.mul_apply,iteratedDeriv_succ,←eq]
-    exact ((h.property.differentiable (by simp) _).deriv_comp_add_smul
+    exact (((smoothParameterFunctions_contDiff h).differentiable (by simp) _).deriv_comp_add_smul
       (x:=base) (t:=s) (y:=v)).symm
 
 /-- The moving-center derivative contains every width/center split.
@@ -137,20 +143,20 @@ theorem movingCenterTaylor_coefficient (g : ℝ × ℝ → ℝ) (reg : ContDiff 
   have diag : read ((A+B)^k) = iteratedDeriv k (fun t : ℝ => g (t,t)) 0 := by
     change (((parameterDerivation a+parameterDerivation b)^k) f).val (0,0)=_
     rw [←parameterDerivation_add]
-    simpa [a,b,f,Prod.smul_mk] using parameterDerivation_line (a+b) f 0 k 0
+    simpa [a,b,f,Prod.smul_mk] using parameterDerivation_line (a+b) f (0,0) k 0
   have split (j r : ℕ) :
       read (A^j*B^r) = iteratedDeriv r (fun t : ℝ =>
         iteratedDeriv j (fun s : ℝ => g (s,t)) 0) 0 := by
     rw [(commute.pow_pow j r).eq]
     have width (t : ℝ) : ((A^j) f).val (0,t) = iteratedDeriv j (fun s : ℝ => g (s,t)) 0 := by
       simpa [A,a,f,Prod.smul_mk] using parameterDerivation_line a f (0,t) j 0
-    have center := parameterDerivation_line b ((A^j) f) 0 r 0
+    have center := parameterDerivation_line b ((A^j) f) (0,0) r 0
     change ((B ^ r) ((A ^ j) f)).val (0,0) = _
     simpa [B,b,Prod.smul_mk,width] using center
   have count := congrArg read (commute.add_pow' k)
   rw [map_sum] at count
   simp_rw [map_nsmul, nsmul_eq_mul,split] at count
-  rw [Nat.sum_antidiagonal_eq_sum_range_succ] at count
+  rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ] at count
   rw [←diag,count,Finset.mul_sum,←Fin.sum_univ_eq_sum_range]
   apply Finset.sum_congr rfl
   intro j _
@@ -195,7 +201,7 @@ theorem moving_native_coefficient {Z : Type*} [NormedAddCommGroup Z] [NormedSpac
       ∑ j : Fin (k+1), signedSpatialMoment (ContinuousLinearMap.id ℝ ℝ) (k-j.val)
         (fun p : Model × Model => materialWidthCoefficient j.val F ((θ,p.1),p.2)) (z,y) := by
   let g := fun w : ℝ × ℝ => F ((θ,(w.1,z-w.2•y)),y)
-  have smooth : ContDiff ℝ ∞ g := sf.comp (by dsimp; fun_prop)
+  have smooth : ContDiff ℝ ∞ g := sf.comp (by fun_prop)
   rw [movingCenterTaylor_coefficient g smooth k]
   apply Finset.sum_congr rfl
   intro j _
@@ -250,7 +256,9 @@ theorem compactAngle_deriv {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B
       field θ t:=f (key θ,t)
       regular θ:=(sf.comp (contDiff_const.prodMk contDiff_id)).contDiffOn
       joint k _:=by
-        let pull := ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k=>L)
+        let pull : ContinuousMultilinearMap ℝ (fun _ : Fin k => Ω × ℝ) B →L[ℝ]
+            ContinuousMultilinearMap ℝ (fun _ : Fin k => ℝ) B :=
+          ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k => L)
         have reg := (sf.iteratedFDeriv_right (m:=∞) (i:=k) (by simp)).continuous
         have c : Continuous (fun w : ℝ × θSpace => (key w.2,w.1)) :=
           (ck.comp continuous_snd).prodMk continuous_fst
@@ -276,7 +284,7 @@ theorem angular_moving_native_coefficient (μ : Measure θSpace) [IsFiniteMeasur
         (angularIntegral μ key (materialWidthCoefficient j.val F)) (z,y) := by
   let g := fun w : ℝ × ℝ => angularIntegral μ key F ((w.1,z-w.2•y),y)
   have sd : ContDiff ℝ ∞ g :=
-    (angularIntegral_smooth μ key ck F sf).comp (by dsimp; fun_prop)
+    (angularIntegral_smooth μ key ck F sf).comp (by fun_prop)
   change (k.factorial:ℝ)⁻¹ * iteratedDeriv k (fun d : ℝ=>g (d,d)) 0=_
   rw [movingCenterTaylor_coefficient g sd k]
   apply Finset.sum_congr rfl
@@ -289,7 +297,7 @@ theorem angular_moving_native_coefficient (μ : Measure θSpace) [IsFiniteMeasur
       fun t : ℝ => angularIntegral μ key V (z-t•y,y) := by
     funext t
     let a := fun p : Ω × ℝ => F ((p.1,(p.2,z-t•y)),y)
-    have ha : ContDiff ℝ ∞ a := sf.comp (by dsimp; fun_prop)
+    have ha : ContDiff ℝ ∞ a := sf.comp (by fun_prop)
     change (j.val.factorial:ℝ)⁻¹ * iteratedDeriv j.val (fun d:ℝ=>∫ θ,a (key θ,d) ∂μ) 0 =
       ∫ θ,V ((key θ,z-t•y),y) ∂μ
     rw [compactAngle_deriv μ key ck a ha,← integral_const_mul]
@@ -391,7 +399,9 @@ private theorem joint_spatial_derivative {X Y : Type*} [NormedAddCommGroup X] [N
   let U : Set (P×X):=univ ×ˢ O
   have ou : IsOpen U:=isOpen_univ.prod op
   let L:=ContinuousLinearMap.inr ℝ P X
-  let pull := ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k=>L)
+  let pull : ContinuousMultilinearMap ℝ (fun _ : Fin k => P × X) Y →L[ℝ]
+      ContinuousMultilinearMap ℝ (fun _ : Fin k => X) Y :=
+    ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k => L)
   have cont : ContinuousOn (iteratedFDeriv ℝ k H) U :=
     (smooth.continuousOn_iteratedFDerivWithin (m:=k) (by simp) ou.uniqueDiffOn).congr
       (fun x hx=>(iteratedFDerivWithin_of_isOpen k ou hx).symm)
@@ -439,8 +449,8 @@ private theorem smooth_masked_chart_position
       (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds target)).preimage_mem_nhds
         ((isClosed_tsupport α).isOpen_compl.mem_nhds out)
     have zero : (fun t:P×Model=>b • (α (ob.symm t.2) • φ (t.1,e (ob.symm t.2)))) =ᶠ[𝓝 q] fun _=>0 :=
-      (continuousAt_snd.preimage_mem_nhds «near»).mono fun t ht=>by rw [image_eq_zero_of_notMem_tsupport ht,
-        zero_smul,smul_zero]
+      Filter.eventually_of_mem (continuousAt_snd.preimage_mem_nhds «near») fun t ht=>by
+        rw [image_eq_zero_of_notMem_tsupport ht,zero_smul,smul_zero]
     exact (contDiffAt_const.congr_of_eventuallyEq zero).contDiffWithinAt
 
 theorem chartForm_eq_of_slots {F G : ChartForm Model}
@@ -483,11 +493,11 @@ private theorem whole_pair_joint_jets (V : GlobalSamplingPrimary Θ n M)
         (same:∀x∈ob.target,f (ob.symm x)=w (key θ,x)) (i:Fin n) :
         weightChartVelocity ob f z (nativeSlotBasis n i) = dir w i (key θ,z) := by
       have «near» : (f ∘ (ob.symm:Model→M)) =ᶠ[𝓝 z] (fun x=>w (key θ,x)) :=
-        (ob.open_target.mem_nhds hz).mono (fun x hx=>same x hx)
+        Filter.eventually_of_mem (ob.open_target.mem_nhds hz) (fun x hx=>same x hx)
       have st : DifferentiableAt ℝ w (key θ,z) := (sw.contDiffAt (ou.mem_nhds ⟨trivial,hz⟩)).differentiableAt (by simp)
       have ins : HasFDerivAt (fun x:Model=>(key θ,x)) (ContinuousLinearMap.inr ℝ P Model) z := hasFDerivAt_prodMk_right _ _
       have deriv := (st.hasFDerivAt.comp z ins).fderiv
-      rw [←fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp)),
+      rw [weightChartVelocity,←fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp)),
         «near».fderiv_eq (𝕜:=ℝ),deriv]
       rfl
     apply chartForm_eq_of_slots
@@ -567,23 +577,25 @@ theorem gaussian_amplitude_observer_jets {L:Type*} [Fintype L] {P:Type*}
     by_cases hit:ob.symm z∈e.source
     · obtain ⟨rr,_⟩ := plan.family_chart_germs hd hx θ (e.map_source hit)
       have same := rr.eq_of_nhds
-      simp only [Function.comp_apply,e.left_inv hit] at same
+      simp only [Function.comp_apply,e,OpenPartialHomeomorph.left_inv _ hit] at same
       change Real.sqrt density • (α (ob.symm z) • (plan.family d x).realPosition θ (ob.symm z)) = _
       dsimp only [h,φ,markedPositionPair,Bool.false_eq_true,if_false]
       rw [atMark θ,same]
     · have zero:=image_eq_zero_of_notMem_tsupport (fun hα=>hit (supp hα))
-      change Real.sqrt density • (α (ob.symm z) • _) = Real.sqrt density • (α (ob.symm z) • _)
+      change Real.sqrt density • (α (ob.symm z) • (plan.family d x).realPosition θ (ob.symm z)) =
+        Real.sqrt density • (α (ob.symm z) • φ false (θ.val,e (ob.symm z)))
       rw [zero,zero_smul,zero_smul]
   · intro θ z hz
     by_cases hit:ob.symm z∈e.source
     · obtain ⟨_,ii⟩ := plan.family_chart_germs hd hx θ (e.map_source hit)
       have same := ii.eq_of_nhds
-      simp only [Function.comp_apply,e.left_inv hit] at same
+      simp only [Function.comp_apply,e,OpenPartialHomeomorph.left_inv _ hit] at same
       change Real.sqrt density • (α (ob.symm z) • (plan.family d x).imagPosition θ (ob.symm z)) = _
       dsimp only [h,φ,markedPositionPair,if_true]
       rw [atMark θ,same]
     · have zero:=image_eq_zero_of_notMem_tsupport (fun hα=>hit (supp hα))
-      change Real.sqrt density • (α (ob.symm z) • _) = Real.sqrt density • (α (ob.symm z) • _)
+      change Real.sqrt density • (α (ob.symm z) • (plan.family d x).imagPosition θ (ob.symm z)) =
+        Real.sqrt density • (α (ob.symm z) • φ true (θ.val,e (ob.symm z)))
       rw [zero,zero_smul,zero_smul]
 
 
@@ -592,7 +604,9 @@ def finiteRoomObservations {T : Type*} [TopologicalSpace T] {jCount labelCount:�
     (atlas:∀j,obs j∈maximalAtlas IM ∞ M) (windows:Fin jCount→Set Model)
     (comp:∀j,IsCompact (windows j)) (inside:∀j,windows j⊆(obs j).target) (m:ℕ)
     (paid:∀u j k,ContinuousOn (fun q:Model×T=>iteratedFDeriv ℝ k ((P₀ u).chartMean (obs j) q.2) q.1)
-      ((obs j).target ×ˢ univ)) : GlobalPrimaryObservations (Fin labelCount) (Fin jCount) T n M m where
+      ((obs j).target ×ˢ univ)) :
+    @GlobalPrimaryObservations (Fin labelCount) (Fin jCount) T
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace _ n M _ _ _ m where
   primary:=P₀
   chart:=obs
   maximal:=atlas
@@ -601,15 +615,17 @@ def finiteRoomObservations {T : Type*} [TopologicalSpace T] {jCount labelCount:�
   inside:=inside
   jets:=fun u j k _=>paid u j k
   joint:=by
+    letI : TopologicalSpace (Fin labelCount) := PseudoMetricSpace.toUniformSpace.toTopologicalSpace
     intro j k _ q hq
     have z : q.1.2∈(obs j).target := inside j hq.1.2
     have get : Continuous (fun t:(Fin labelCount × Model) × T => (t.1.2,t.2)) :=
       (continuous_snd.comp continuous_fst).prodMk continuous_snd
     have localReg := ((paid q.1.1 j k).continuousAt
-      (((obs j).open_target.prod isOpen_univ).mem_nhds ⟨z,trivial⟩)).comp q get.continuousAt
+      (((obs j).open_target.prod isOpen_univ).mem_nhds ⟨z,trivial⟩)).comp get.continuousAt
+    have hOpen : IsOpen ({q.1.1} : Set (Fin labelCount)) := by
+      simpa only [compl_compl] using (Set.toFinite ({q.1.1}ᶜ : Set (Fin labelCount))).isClosed.isOpen_compl
     have same : ∀ᶠ t : (Fin labelCount × Model) × T in 𝓝 q, t.1.1=q.1.1 :=
-      ((continuous_fst.comp continuous_fst).continuousAt.preimage_mem_nhds
-        ((isOpen_discrete ({q.1.1}:Set (Fin labelCount))).mem_nhds rfl))
+      ((continuous_fst.comp continuous_fst).continuousAt.preimage_mem_nhds (hOpen.mem_nhds rfl))
     exact (localReg.congr_of_eventuallyEq (same.mono (fun t eq=>by rw [eq]))).continuousWithinAt
 
 private theorem centerWidthBuffer {X:Type*} [TopologicalSpace X]
@@ -654,6 +670,11 @@ centers and labels, the actual globally placed two-position family is
 a simultaneous observation of all its spatial jets in any finite
 list of maximal charts. Its positive density is the truncation of the
 single global recursion, with the original angular coordinates. -/
+private local instance roomCommonBody_compact (x : M) :
+    CompactSpace (R x).packet.commonBody :=
+  isCompact_iff_compactSpace.mp
+    (materialProductBody_compact (R x).packet.arity _ (R x).compact)
+
 theorem ReachedGaussianPartition.sharedTargets_observations (order:ℕ) :
     let N:=E₀.equation R
     let G:=E₀.gaussian R order
@@ -669,7 +690,8 @@ theorem ReachedGaussianPartition.sharedTargets_observations (order:ℕ) :
         ∀ (ob:Fin observers→OpenPartialHomeomorph M Model) (_:∀b,ob b∈maximalAtlas IM ∞ M)
           (W:Fin observers→Set Model) (_:∀b,IsCompact (W b)) (_:∀b,W b⊆(ob b).target),
         (∀l,0<value i (slot l) (x l) d * ((R i.val).packet.density (slot l):ℝ)) ∧
-        ∃A:GlobalPrimaryObservations (Fin points) (Fin observers) (R i.val).packet.commonBody n M m,
+        ∃A:@GlobalPrimaryObservations (Fin points) (Fin observers) (R i.val).packet.commonBody
+            PseudoMetricSpace.toUniformSpace.toTopologicalSpace _ n M _ _ _ m,
           A.primary=(fun l=>(materialAmplitudePrimary (((G i).plan (slot l)).family d (x l).val)
             (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1).reweight
               (fun _=>value i (slot l) (x l) d * ((R i.val).packet.density (slot l):ℝ))) ∧ A.chart=ob ∧ A.window=W ∧
