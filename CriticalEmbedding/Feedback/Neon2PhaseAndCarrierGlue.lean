@@ -60,7 +60,7 @@ local notation "X" => E n
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "IY" => 𝓘(ℝ, E (criticalDim n))
 
-omit [T2Space M] [CompactSpace M] in
+omit [Fintype «ι»] [T2Space M] [CompactSpace M] in
 /-- Any `ContMDiff IM 𝓘(ℝ, ℝ) ∞` global scalar on `M` pulls back to a `ContDiffOn ℝ ∞` map on
 any subset of `(site.chart o).target`. -/
 theorem contMDiff_comp_chart_symm_contDiffOn
@@ -107,7 +107,9 @@ theorem rim_affine_germ_eq_extendMaterialPhase
       (fun y : X ↦ P.phase (P.chart ((site.chart o).symm y))) := by
     funext y
     change ξ (site.chart a ((site.chart o).symm y)) + -ξ c₀ = P.phase (P.chart ((site.chart o).symm y))
-    rw [hchart, hphase, map_sub, sub_eq_add_neg]
+    rw [hchart, hphase]
+    dsimp only
+    rw [map_sub, sub_eq_add_neg]
   exact h1.trans (hmid ▸ h2)
 
 end PhaseGermGlue
@@ -277,8 +279,8 @@ theorem letterAttenuatedVelocityWindow_congr_phase_germ
         actualVelocity_eq_zero_of_notMem_tsupport (fun h ↦ hyNot (Or.inr h))
       unfold fullIntegerVelocityOperators
       dsimp only
-      rw [hre0, him0]
-      simp only [ContinuousLinearMap.zero_comp, smul_zero, sub_self]
+      rw [hre0, him0, ContinuousLinearMap.zero_comp]
+      apply Prod.ext <;> (ext v; simp)
   choose U hUop hzU hUsub hUeq using hmodeNbhd
   let O' : Set X := O ∩ ⋂ a : Fin W.weight.count, U a
   have hO'op : IsOpen O' := hO.inter (isOpen_iInter_of_finite hUop)
