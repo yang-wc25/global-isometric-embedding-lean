@@ -382,6 +382,7 @@ theorem canonical_transport_cancellations {n k : ℕ} {M S : Type*}
   rw [carrier, uEq] at solved
   exact ⟨solved.1, solved.2.1, solved.2.2.1⟩
 
+omit [DecidableEq ν] in
 /-- Drop-in pivot-free replacement for `native_whitened_material_smooth`:
 uses `canonicalCarrierRightInverse` with zero `probe`/`cols` hypotheses! -/
 theorem canonical_whitened_material_smooth {n : ℕ} {Z : Type*}
@@ -723,7 +724,8 @@ private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
           (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) *
             nativeRightColumn b i) : MvPolynomial (Fin n) ℂ) := by
       simp only [map_mul, map_sum]
-    rw [hIn, rebasePolynomial_eval (dDeg + 1) (normalizedPhysicalMatrix (H p)) _
+    rw [hIn]
+    rw [rebasePolynomial_eval (dDeg + 1) (normalizedPhysicalMatrix (H p)) _
       (by simp [totalDegree_C]) y, eval_C]
   rw [hEvalRow]
   -- Evaluate the sum `∑ i, physicalKernelSymbol ... a i * nativeRightColumn b i`
@@ -1130,9 +1132,10 @@ theorem exists_global_room_transport_menu
           (sourceCoordinates (physicalCoframe (H p) hSamp.2.2.1 hSamp.2.2.2.2.1) (con p))
           (directionCoordinates (physicalCoframe (H p) hSamp.2.2.1 hSamp.2.2.2.2.1) (nativeRoot (H p)) (dir p)))
         (Complex.I • car p p.1) (L p) (B p) 1 (U p) order (R p)) := hSame
-  rw [hUEq] at hSame'
-  simpa only [car, con, dir, R, B, hRowEq, hLeftEq, PrimaryStressArrays.inCoframe,
-    PrimaryStressArrays.operators, physicalStressArrays] using hSame'
+  dsimp only [car, con, dir, R, B] at hSame'
+  rw [hUEq, hRowEq, hLeftEq] at hSame'
+  simpa only [PrimaryStressArrays.inCoframe, PrimaryStressArrays.operators,
+    physicalStressArrays] using hSame'
 
 end GlobalRoomMenu
 
