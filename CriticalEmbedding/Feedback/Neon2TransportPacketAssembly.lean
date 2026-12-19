@@ -639,12 +639,12 @@ theorem gaussian_scaled_envelope_attenuated_jet (n P L : ℕ) :
       (fun y : E n => GaussianPrimary.envelope ((-(d : ℝ)⁻¹ • c) + (d : ℝ)⁻¹ • y)) := by
     funext y
     congr 1
-    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm]
+    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm, ← neg_smul]
   have hAffJet := affine_material_source_jet isOpen_univ k
     (GaussianPrimary.envelope_smooth.contDiffOn.of_le (by simp))
     (-(d : ℝ)⁻¹ • c) (d : ℝ)⁻¹ x (mem_univ _)
   have hArgEq : (-(d : ℝ)⁻¹ • c) + (d : ℝ)⁻¹ • x = GaussianPrimary.offset c (d : ℝ) x := by
-    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm]
+    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm, ← neg_smul]
   rw [hFunEq, hAffJet, hArgEq, norm_smul, Real.norm_of_nonneg (pow_nonneg (inv_nonneg.mpr hdPos.le) k)]
   have hCancel : (d : ℝ) ^ k * ((d : ℝ)⁻¹ ^ k *
       ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) (GaussianPrimary.offset c (d : ℝ) x)‖) =
@@ -851,7 +851,7 @@ theorem transport_neumann_and_quadrature_cap
       calc
         (C_R * C_S * ((d : ℝ) / (b : ℝ))) ^ K_neu
             ≤ (h ^ (e / 1280)) ^ K_neu :=
-              pow_le_pow_left₀ (by positivity) hThetaLe K_neu
+              pow_le_pow_left₀ (mul_nonneg (mul_nonneg hCR hCS) (div_nonneg d.property.le b.property.le)) hThetaLe K_neu
         _ = h ^ ((K_neu : ℝ) * (e / 1280)) := by
               rw [← Real.rpow_natCast (h ^ (e / 1280)), ← Real.rpow_mul hh.le, mul_comm]
         _ ≤ h ^ (α_tgt + e / 1280) := Real.rpow_le_rpow_of_exponent_ge hh hh1 hExpK
@@ -1024,7 +1024,7 @@ theorem transport_neumann_and_quadrature_cap_any_ratio
       calc
         (C_R * C_S * ((d : ℝ) / (b : ℝ))) ^ K_neu
             ≤ (h ^ (θ_exp / 2)) ^ K_neu :=
-              pow_le_pow_left₀ (by positivity) hThetaLe K_neu
+              pow_le_pow_left₀ (mul_nonneg (mul_nonneg hCR hCS) (div_nonneg d.property.le b.property.le)) hThetaLe K_neu
         _ = h ^ ((K_neu : ℝ) * (θ_exp / 2)) := by
               rw [← Real.rpow_natCast (h ^ (θ_exp / 2)), ← Real.rpow_mul hh.le, mul_comm]
         _ ≤ h ^ (α_tgt + θ_exp / 2) := Real.rpow_le_rpow_of_exponent_ge hh hh1 hExpK
