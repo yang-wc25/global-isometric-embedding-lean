@@ -535,8 +535,8 @@ theorem MaterialHaarRoom.ground_packet_at (z : Model) (hz : z∈P.window) (one :
     m.frequency=(ang).frequency u ∧ m.weight=1 ∧
       m.damping=markHessianForm ((ang).angular.hessian u) std Complex.imCLM ∧
       m.chirp=markHessianForm ((ang).angular.hessian u) std Complex.reCLM ∧
-      m.realCoeff 0=N.groundVector z m.frequency ((ang).angular.right u 0) ∧
-      m.imagCoeff 0=N.groundVector z m.frequency ((ang).angular.right u 1) ∧
+      m.realCoeff ⟨0, Nat.zero_lt_one⟩=N.groundVector z m.frequency ((ang).angular.right u 0) ∧
+      m.imagCoeff ⟨0, Nat.zero_lt_one⟩=N.groundVector z m.frequency ((ang).angular.right u 1) ∧
       (∀ v : Model,v≠0 → 0<m.damping v v) ∧
       P.mark j z (P.key j t)=N.complexColumnMark z m.frequency ((ang).angular.right u 0) ((ang).angular.right u 1)
         (1*nativeGaussianMass m.damping*m.weight) := by
@@ -690,7 +690,8 @@ theorem MaterialHaarRoom.spatialEnergy (order : ℕ) (plan : plans) (j : sources
   let data := P.original j
   let pt := fun (z : (Nr).domain) (t : P.commonBody) =>
     (z.val,data.offset z.val+P.samplingRadius • ((P.key j t).val))
-  apply G.energyOfNativeGround j (0 : Fin 1) rfl (fun a ne => (ne (Subsingleton.elim _ _)).elim)
+  apply G.energyOfNativeGround j ⟨0, Nat.zero_lt_one⟩ rfl
+    (fun a ne => (ne (Fin.ext (Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ a.isLt)))).elim)
     (fun _ => rfl) (fun z t => data.angular.right (pt z t) 0) (fun z t => data.angular.right (pt z t) 1)
     (fun z => (plan j).tube.centers (subset_closure z.property))
   · intro z t
