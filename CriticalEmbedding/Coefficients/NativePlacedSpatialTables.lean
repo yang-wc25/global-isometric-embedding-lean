@@ -1107,7 +1107,8 @@ theorem compact_material_observer_error_price {S₀ : Type*} [NormedAddCommGroup
   have hOp : WeightedJetBound q ⟨1, one_pos⟩ {x} (h ∘ R) ((J.factorial : ℝ) * T ^ J * b) := by
     refine ⟨by have : 0 ≤ T := zero_le_one.trans tGeOne; positivity, ?_⟩
     intro i hi y hy
-    obtain rfl := mem_singleton_iff.mp hy
+    have hyx : y = x := mem_singleton_iff.mp hy
+    subst hyx
     have bound := spatial_operator_comp_price R h oU isOpen_univ sr sh.contDiffOn x (KU hx)
       (mem_univ _) J i (hi.trans hq) b (fun j hj => jets j (hj.trans hi))
     have nonneg : 0 ≤ spatialRowJetScale R x J := zero_le_one.trans (le_max_left _ _)
@@ -1124,7 +1125,8 @@ theorem compact_material_observer_error_price {S₀ : Type*} [NormedAddCommGroup
   have hBack : WeightedJetBound q ⟨1, one_pos⟩ {x} back C₂ := by
     refine ⟨c₂.le, ?_⟩
     intro i hi y hy
-    obtain rfl := mem_singleton_iff.mp hy
+    have hyx : y = x := mem_singleton_iff.mp hy
+    subst hyx
     simp only [one_pow, one_mul]
     exact hback () i (hi.trans hq) x hx
   have hComp := weighted_jet_clm_composition (h ∘ R) back oU (sh.comp_contDiffOn sr) sb

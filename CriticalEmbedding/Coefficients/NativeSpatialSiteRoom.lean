@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
+import CriticalEmbedding.Coefficients.NativePlacedSpatialTables
+import CriticalEmbedding.Coefficients.NativePolarOperatorPrice
 import CriticalEmbedding.Feedback.GroundParameterMenu
 import CriticalEmbedding.Feedback.MeasuredMaterialGeometry
 import CriticalEmbedding.Endpoint.SpatialPrimaryQuadrature
@@ -22,6 +24,7 @@ set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
+set_option linter.style.haveILetI false
 
 open Set Function Filter Bundle Manifold Matrix MeasureTheory Module Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -224,9 +227,10 @@ theorem MaterialHaarRoom.common_column (z : Model) (hz : z∈P.window) (j : Fin 
 theorem MaterialHaarRoom.common_vector (z : Model) (hz : z∈P.window) (j : Fin P.count) :
     (P.commonMenu haar compact z hz).vector j=P.vector z j := by
   rw [P.vector_eq z hz]
-  change _ ((N.projectMean z (P.inDomain hz)) ((P.commonMenu haar compact z hz).column j))=
-    _ ((N.projectMean z (P.inDomain hz)) ((P.menu z hz).column j))
-  rw [P.common_column haar compact z hz j] <;> rfl
+  change (P.commonMenu haar compact z hz).coordinates
+      ((N.projectMean z (P.inDomain hz)) ((P.commonMenu haar compact z hz).column j)) =
+    (P.menu z hz).coordinates ((N.projectMean z (P.inDomain hz)) ((P.menu z hz).column j))
+  rw [P.common_column haar compact z hz j]; rfl
 
 theorem MaterialHaarRoom.common_signed (z : Model) (hz : z∈P.window)
     (sign : (P.menu z hz).Signed) : (P.commonMenu haar compact z hz).Signed := by
@@ -245,6 +249,7 @@ theorem MaterialHaarRoom.product_masses :
     ∀j,(P.density j:ℝ) = ∏k∈Finset.univ.erase j,((laws k).real (bodies k))⁻¹ := by
   classical
   letI (j:Fin P.count) : (laws j).IsAddHaarMeasure := haar j
+  haveI : P.commonHaar.IsAddHaarMeasure := by unfold MaterialHaarRoom.commonHaar; infer_instance
   have push:=congrArg (fun m:Measure ((j:Fin P.count)→NativeMarkSource 96 (P.arity j))=>m univ)
     (compactMaterialHaar_spec P.commonBody P.commonHaar (materialProductBody_compact P.arity bodies compact)).2
   have eq:(compactMaterialHaar P.commonBody P.commonHaar) univ=Measure.pi laws P.commonBody:=by
@@ -252,7 +257,7 @@ theorem MaterialHaarRoom.product_masses :
       Measure.restrict_apply_univ,MaterialHaarRoom.commonHaar] using push
   constructor
   · change ((compactMaterialHaar P.commonBody P.commonHaar) univ).toReal=_
-    rw [eq,show Measure.pi laws P.commonBody = ∏j,laws j (bodies j) from Measure.pi_pi _ bodies,ENNReal.toReal_prod] <;> rfl
+    rw [eq,show Measure.pi laws P.commonBody = ∏j,laws j (bodies j) from Measure.pi_pi _ bodies,ENNReal.toReal_prod]; rfl
   · intro j
     change ((materialOtherMass P.arity laws bodies j)⁻¹).toReal=_
     simp only [materialOtherMass,ENNReal.toReal_inv,ENNReal.toReal_prod,Measure.real,Finset.prod_inv_distrib]
@@ -291,7 +296,7 @@ theorem MaterialHaarRoom.radial_product_masses
       simp [nativeRadialBody,T]
     change (((laws j).prod (volume:Measure ℝ)).map T.symm (nativeRadialBody (bodies j))).toReal=_
     rw [Measure.map_apply T.symm.continuous.measurable (nativeRadialBody_compact (compact j)).measurableSet,
-      pre,Measure.prod_prod,nativeRadialInterval_mass,mul_one] <;> rfl
+      pre,Measure.prod_prod,nativeRadialInterval_mass,mul_one]; rfl
   obtain ⟨oldMass,oldDensity⟩:=P.product_masses haar compact
   obtain ⟨newMass,newDensity⟩:=P'.product_masses newHaar newCompact
   constructor
@@ -380,8 +385,9 @@ theorem MaterialHaarRoom.fixed_sheet_frequency_variation
   have atPoint(x:Model)(hx:x∈K):(values (f x)).1=frequency x:=by
     change (raw (θ,(0,x))).frequency=_
     rw [(germ θ θIn x hx 0).self_of_nhds]
-    simp only [MaterialHaarRoom.sheetPolynomial,«π»,ContinuousLinearMap.proj_apply,
-      key,one_smul,frequency]
+    change (P.original j).frequency (x, (P.original j).offset x + P.samplingRadius • («π» θ)) = frequency x
+    have hpi : «π» θ = t.val := key
+    rw [hpi]
   calc
     ‖frequency z-frequency c‖ = ‖(values (f z)-values (f c)).1‖:=by
       rw [←atPoint z hz,←atPoint c hc]
@@ -434,7 +440,8 @@ theorem MaterialHaarRoom.radial_frequency_reference_price
       simpa only [map_smul,Prod.smul_fst,Prod.smul_snd,smul_eq_mul] using
         formula x (P.samplingRadius • θ.val) gate
     dsimp only [drawn,bare]
-    rw [radius]
+    have hsmul : P'.samplingRadius • θ.val = P.samplingRadius • θ.val := by rw [radius]
+    rw [hsmul]
     exact congrArg (fun a:RadialGaussianTuple n=>a.1) tuple
   refine ⟨identity,?_⟩
   intro c z hc hz transition
@@ -451,10 +458,10 @@ theorem MaterialHaarRoom.radial_frequency_reference_price
 
 theorem MaterialHaarRoom.phasePoint_smooth (t : P.commonBody) :
     ContDiffOn ℝ ∞ (fun z => phasePoint z t) P.window :=
-  contDiffOn_id.prodMk (ang.offsetSmooth.add contDiffOn_const)
+  contDiffOn_id.prodMk ((ang).offsetSmooth.add contDiffOn_const)
 
 theorem MaterialHaarRoom.phasePoint_mem (t : P.commonBody) (z : Model) (hz : z∈P.window) :
-    phasePoint z t∈ang.angular.guard := ang.inside z hz (P.key j t)
+    phasePoint z t∈(ang).angular.guard := (ang).inside z hz (P.key j t)
 
 theorem MaterialHaarRoom.phasePoint_angle (z : Model) :
     Continuous (fun t : P.commonBody => phasePoint z t) :=
@@ -471,37 +478,37 @@ def MaterialHaarRoom.groundPacket (gate : Model→ℝ) (regGate : ContDiff ℝ �
   let raw := fun (t : P.commonBody) (p : ℝ×Model) =>
     let x := p.2
     let u := phasePoint x t
-    (⟨p.1,1,gate x • ang.frequency u,gate x • markHessianForm (Hess x t) std Complex.imCLM,
+    (⟨p.1,1,gate x • (ang).frequency u,gate x • markHessianForm (Hess x t) std Complex.imCLM,
       gate x • markHessianForm (Hess x t) std Complex.reCLM,
-      fun _ => gate x • ang.angular.realGround 0 u,fun _ => gate x • ang.angular.realGround 1 u⟩ :
+      fun _ => gate x • (ang).angular.realGround 0 u,fun _ => gate x • (ang).angular.realGround 1 u⟩ :
         PolynomialMark (Fin 1) n (criticalDim n))
   refine {
-    size := 1, coordinate := fun k => (ContinuousLinearMap.proj k).comp std.toContinuousLinearMap,
+    size := 1, coordinate := fun k => (ContinuousLinearMap.proj k).comp (std).toContinuousLinearMap,
     grade := fun _ => 0, multi := fun _ _ => 0, cutoff := cut,
     regularCutoff := regCut, compactCutoff := supportCut, plateau := plateau, data := raw, smooth := ?_
   }
   intro t
   have pull {A : Type} [NormedAddCommGroup A] [NormedSpace ℝ A]
-      (φ : Model × NativeMarkSource 96 (P.arity j) → A) (sm : ContDiffOn ℝ ∞ φ ang.angular.guard) :
+      (φ : Model × NativeMarkSource 96 (P.arity j) → A) (sm : ContDiffOn ℝ ∞ φ (ang).angular.guard) :
       ContDiff ℝ ∞ (fun p : ℝ×Model => gate p.2 • φ (phasePoint p.2 t)) :=
     (ground_cut_extension P.window P.openWindow _ (sm.comp (P.phasePoint_smooth j t)
       (fun z hz => P.phasePoint_mem j t z hz)) gate regGate inside).comp contDiff_snd
-  exact ⟨contDiff_fst,contDiff_const,pull _ ang.angular.face,
-    pull _ (ang.angular.hessianForm_smooth std Complex.imCLM),
-    pull _ (ang.angular.hessianForm_smooth std Complex.reCLM),
-    fun _ => pull _ (ang.angular.realGround_smooth 0),fun _ => pull _ (ang.angular.realGround_smooth 1)⟩
+  exact ⟨contDiff_fst,contDiff_const,pull _ (ang).angular.face,
+    pull _ ((ang).angular.hessianForm_smooth std Complex.imCLM),
+    pull _ ((ang).angular.hessianForm_smooth std Complex.reCLM),
+    fun _ => pull _ ((ang).angular.realGround_smooth 0),fun _ => pull _ ((ang).angular.realGround_smooth 1)⟩
 
 variable {gate cut : (CriticalEmbedding.E n)→ℝ} (sg : ContDiff ℝ ∞ gate) (gs : tsupport gate⊆P.window)
   (sc : ContDiff ℝ ∞ cut) (cc : HasCompactSupport cut) (pc : ∀ x : (CriticalEmbedding.E n),‖x‖<1 → cut x=1)
 local notation "packet" => P.groundPacket j gate sg gs cut sc cc pc
 
 theorem MaterialHaarRoom.ground_damping_measurable (z : Model) :
-    Measurable (fun p : Model × P.commonBody => (packet.mark p.2 (0,z)).damping p.1 p.1) := by
+    Measurable (fun p : Model × P.commonBody => ((packet).mark p.2 (0,z)).damping p.1 p.1) := by
   by_cases hz : z∈P.window
   · have hc : Continuous (fun t : P.commonBody => markHessianForm (Hess z t) std Complex.imCLM) :=
       continuous_iff_continuousAt.mpr fun θ =>
-        ((ang.angular.hessianForm_smooth std Complex.imCLM).continuousOn.continuousAt
-          (ang.angular.isOpen_guard.mem_nhds (P.phasePoint_mem j θ z hz))).comp
+        (((ang).angular.hessianForm_smooth std Complex.imCLM).continuousOn.continuousAt
+          ((ang).angular.isOpen_guard.mem_nhds (P.phasePoint_mem j θ z hz))).comp
           (P.phasePoint_angle j z).continuousAt
     exact ((((continuous_const.smul hc).comp continuous_snd).clm_apply continuous_fst).clm_apply continuous_fst).measurable
   · have zero : gate z=0 := by
@@ -514,25 +521,25 @@ theorem MaterialHaarRoom.ground_damping_measurable (z : Model) :
 theorem MaterialHaarRoom.ground_packet_at (z : Model) (hz : z∈P.window) (one : gate z=1)
     (t : P.commonBody) :
     let u := phasePoint z t
-    let m := packet.mark t (0,z)
-    m.frequency=ang.frequency u ∧ m.weight=1 ∧
-      m.damping=markHessianForm (ang.angular.hessian u) std Complex.imCLM ∧
-      m.chirp=markHessianForm (ang.angular.hessian u) std Complex.reCLM ∧
-      m.realCoeff 0=N.groundVector z m.frequency (ang.angular.right u 0) ∧
-      m.imagCoeff 0=N.groundVector z m.frequency (ang.angular.right u 1) ∧
+    let m := (packet).mark t (0,z)
+    m.frequency=(ang).frequency u ∧ m.weight=1 ∧
+      m.damping=markHessianForm ((ang).angular.hessian u) std Complex.imCLM ∧
+      m.chirp=markHessianForm ((ang).angular.hessian u) std Complex.reCLM ∧
+      m.realCoeff 0=N.groundVector z m.frequency ((ang).angular.right u 0) ∧
+      m.imagCoeff 0=N.groundVector z m.frequency ((ang).angular.right u 1) ∧
       (∀ v : Model,v≠0 → 0<m.damping v v) ∧
-      P.mark j z (P.key j t)=N.complexColumnMark z m.frequency (ang.angular.right u 0) (ang.angular.right u 1)
+      P.mark j z (P.key j t)=N.complexColumnMark z m.frequency ((ang).angular.right u 0) ((ang).angular.right u 1)
         (1*nativeGaussianMass m.damping*m.weight) := by
   intro u m
-  have read := ang.realizes z hz (P.key j t)
-  have definite := ang.angular.damping_definite std (P.phasePoint_mem j t z hz)
-  change gate z • ang.frequency u=ang.frequency u ∧ (1:ℝ)=1 ∧
-    gate z • markHessianForm (ang.angular.hessian u) std Complex.imCLM=_ ∧
-    gate z • markHessianForm (ang.angular.hessian u) std Complex.reCLM=_ ∧
-    gate z • ang.angular.realGround 0 u=N.groundVector z (gate z • ang.frequency u) _ ∧
-    gate z • ang.angular.realGround 1 u=N.groundVector z (gate z • ang.frequency u) _ ∧
-    (∀ v : Model,v≠0→0<(gate z • markHessianForm (ang.angular.hessian u) std Complex.imCLM) v v) ∧
-    P.mark j z (P.key j t)=N.complexColumnMark z (gate z • ang.frequency u) _ _
+  have read := (ang).realizes z hz (P.key j t)
+  have definite := (ang).angular.damping_definite std (P.phasePoint_mem j t z hz)
+  change gate z • (ang).frequency u=(ang).frequency u ∧ (1:ℝ)=1 ∧
+    gate z • markHessianForm ((ang).angular.hessian u) std Complex.imCLM=_ ∧
+    gate z • markHessianForm ((ang).angular.hessian u) std Complex.reCLM=_ ∧
+    gate z • (ang).angular.realGround 0 u=N.groundVector z (gate z • (ang).frequency u) _ ∧
+    gate z • (ang).angular.realGround 1 u=N.groundVector z (gate z • (ang).frequency u) _ ∧
+    (∀ v : Model,v≠0→0<(gate z • markHessianForm ((ang).angular.hessian u) std Complex.imCLM) v v) ∧
+    P.mark j z (P.key j t)=N.complexColumnMark z (gate z • (ang).frequency u) _ _
       (1*nativeGaussianMass (gate z • markHessianForm (ang.angular.hessian u) std Complex.imCLM)*1)
   rw [one]
   simp only [one_smul,one_mul,mul_one]
@@ -589,7 +596,7 @@ open _root_.CriticalEmbedding.Endpoint GaussianPrimary MeasureTheory Metric
 open scoped NNReal ENNReal
 
 variable {h : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  {I : Type*} [Fintype I] (site : MixedPhysicalSite (ℕ⊕ℕ) I n M) (i : I)
+  {I : Type*} [Fintype I] {site : MixedPhysicalSite (ℕ⊕ℕ) I n M} {i : I}
   {F : M→CriticalEmbedding.E (criticalDim n)} {σ : ℝ} {N : NormalMeanChart S h F (site.chart i) σ}
   {H : Type*} {y : (CriticalEmbedding.E n)}
   {μ : H→∀ k,Measure (NativeMarkSource 96 k)} {body : H→∀ k,Set (NativeMarkSource 96 k)}
@@ -619,12 +626,12 @@ local notation "sources" => (Fin P.count)
 menu is the fixed partition of unity on this already assigned patch. -/
 def MaterialHaarRoom.sourceLabels (z : (Nr).domain) :
     sources ≃ ((b : Fin (As z).count) × Fin ((As z).menu b).count) where
-  toFun j:=⟨0,j⟩
-  invFun j:=j.2
-  left_inv _:=rfl
-  right_inv p:=by
-    rcases p with ⟨b,j⟩
-    have zero : b=(0 : Fin 1) := Subsingleton.elim _ _
+  toFun j := ⟨⟨0, Nat.zero_lt_one⟩, j⟩
+  invFun j := j.2
+  left_inv _ := rfl
+  right_inv p := by
+    rcases p with ⟨b, j⟩
+    have zero : b = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.eq_zero_of_le_zero (Nat.le_of_lt_succ b.isLt))
     subst b
     rfl
 
@@ -722,10 +729,13 @@ theorem MaterialHaarRoom.spatial_table_selected_field
       B₁.coordinates (N.projectMean x (P.inDomain (sub hx)) H₀) := rfl
   have weight (j : Fin P.count) : B₀.intensity scale 1 H₀ j = B₁.intensity scale 1 H₀ j := by
     simp only [PhysicalMeanMenu.intensity,PhysicalMeanMenu.positiveWeight,PhysicalMeanMenu.gramCoefficient,
-      vec,read]
+      vec]
+    dsimp only [z]
+    rw [read]
   rw [P.selectedField_read scale ((Nr).readGlobalMeanTensor T₀) x (sub hx)]
-  rw [NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hx,
-    (constructedMeanGrade_initial As (fun v => (Nr).readGlobalMeanTensor T₀ v.val) scale table.operator).2,
+  rw [NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hx]
+  dsimp only
+  rw [(constructedMeanGrade_initial As (fun v => (Nr).readGlobalMeanTensor T₀ v.val) scale table.operator).2,
     table.operator_zero]
   change (∑ _ : Fin 1,B₀.fullMean (B₀.intensity (if (0:ℕ)=0 then scale*(1:ℝ)^2 else 0) 1 H₀)) =
     B₁.fullMean (B₁.intensity scale 1 H₀)
@@ -779,7 +789,7 @@ section SelectedSourceBall
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary MeasureTheory Metric
 open scoped NNReal ENNReal
 variable {h : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  {I : Type*} [Fintype I] (site : MixedPhysicalSite (ℕ⊕ℕ) I n M) (i : I)
+  {I : Type*} [Fintype I] {site : MixedPhysicalSite (ℕ⊕ℕ) I n M} {i : I}
   {F : M→CriticalEmbedding.E (criticalDim n)} {σ : ℝ} {N : NormalMeanChart S h F (site.chart i) σ}
   {H : Type*} {y : (CriticalEmbedding.E n)}
   {μ : H→∀ k,Measure (NativeMarkSource 96 k)} {body : H→∀ k,Set (NativeMarkSource 96 k)}
@@ -867,7 +877,7 @@ def MaterialHaarRoom.quarterGround {t:ℝ} (ht:0<t) (window:P.window=Metric.ball
     gate := gate, smoothGate := gate.contDiff, gateSupport := supp,
     signedDomain := P.window, openSignedDomain := P.openWindow, gateInside := supp, domainInside := subset_rfl,
     signed := signed, plateau := ?_, cut := cut, smoothCut := cut.contDiff, compactCut := cut.hasCompactSupport,
-    cutSupport := by rw [cut.tsupport_eq] <;> exact subset_rfl, unitCut := ?_, compactCenter := ?_
+    cutSupport := by rw [cut.tsupport_eq]; exact subset_rfl, unitCut := ?_, compactCenter := ?_
   }
   · intro z hz
     apply gate.eventuallyEq_one_of_mem_ball
@@ -902,7 +912,7 @@ theorem MaterialHaarRoom.GroundWindow.plan_tube_cap {a:ℝ} (W:P.GroundWindow a)
     ((W.plan (site:=site) (i:=i) fits j).tube.cap)=a/8 := by
   classical
   unfold GroundWindow.plan
-  rw [dite_eq_left ⟨ha,doubled⟩] <;> rfl
+  rw [dite_eq_left ⟨ha,doubled⟩]; rfl
 
 def MaterialHaarRoom.PreparedSpatialTables : Prop :=
   ∃ a>0,let V := Metric.ball y a
@@ -944,7 +954,7 @@ theorem MaterialHaarRoom.prepare_spatial_tables
     gateInside := supp.trans inter_subset_left, domainInside := toWindow, signed := signedO,
     plateau := fun z hz => one z (vr hz),
     cut := cut, smoothCut := cut.contDiff, compactCut := cut.hasCompactSupport,
-    cutSupport := by rw [cut.tsupport_eq] <;> exact subset_rfl, unitCut := plateau,
+    cutSupport := by rw [cut.tsupport_eq]; exact subset_rfl, unitCut := plateau,
     compactCenter := compactCenter
   }⟩⟩
 
@@ -1109,7 +1119,7 @@ theorem source_interior_of_interior_window {L : Type*}
   have op : IsOpen V := e.symm.continuousOn.isOpen_inter_preimage e.open_target isOpen_interior
   have atY : y∈V := ⟨hy,inside⟩
   exact mem_interior_iff_mem_nhds.mpr (Filter.mem_of_superset (op.mem_nhds atY)
-    (fun p hp => ⟨hp.1,interior_subset hp.2⟩))
+    (fun p hp => ⟨hp.1, interior_subset (Set.mem_preimage.mp hp.2)⟩))
 
 /-- Every point of the original observation set already lies inside the
 Gaussian source for this label. The native cutoff support pulls back to
