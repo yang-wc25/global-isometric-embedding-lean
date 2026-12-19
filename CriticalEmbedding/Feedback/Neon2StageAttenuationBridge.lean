@@ -718,7 +718,7 @@ theorem stage_band0_attenuated_return_window
     (tsupport (A.spectrum.partition c)).Nonempty ∧
     site.chart (A.spectrum.origin c) p ∈ closedBall
       (nativeGridCenter (origin (A.spectrum.origin c)) mesh (idx c)) rad)
-  have bill := enlarged_history_fine_return_cells (q := q) (t := t) site phase wave cover rooms
+  have bill := enlarged_history_fine_return_cells (t := t) site phase wave cover rooms
     parsₛ.β tauₛ parsₛ.beta_pos.le (le_add_of_nonneg_right parsₛ.eta_pos.le) R_harm
     pricesₛ.primaryCount charged loss origin mesh idx unique p
   -- Per-mode data with BOTH standard and attenuated fees at `p`

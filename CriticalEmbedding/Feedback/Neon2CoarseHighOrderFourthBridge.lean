@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 import CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
+import CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 
 /-!
 # Arbitrary-order coarse `E_40` jet bridge and Stage-2 Band-1 closure (`Neon2CoarseHighOrderFourthBridge`)
@@ -79,6 +80,9 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
+open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
+
+export CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn (ModeVelocityWindow)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -281,17 +285,7 @@ local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
 
-/-- Mode-only velocity window at `(i, z)`: pays ONLY the oscillatory modes `Fin W.weight.count`
-(requiring NO bound on `W.weight.mean`), directly matching `quarticFourth_zero_mode_jet` for Stage-1 `Z`. -/
-def ModeVelocityWindow (L : MixedPhysicalSite κ «ι» n M) (W : MixedPhysicalWeight κ n M)
-    (i : «ι») (N : ℕ) (ell : Pos) (rate : ForcingSeedRate) (τ : ℝ) (prior : ℕ) (z : X) : Prop :=
-  ∃ O : Set X, ∃ fees : Fin W.weight.count → ℝ,
-    IsOpen O ∧ z ∈ O ∧ O ⊆ (L.chart i).target ∧
-    (∀ j : Fin W.weight.count,
-      let tab := WeightCarrierTable.integer W.weight W.label (L.phase i) (L.wavelength i)
-      ForcingJet N ell O {z} (fun y => (fullIntegerVelocityOperators tab (L.chart i) y (some j)).1) (fees j) ∧
-      ForcingJet N ell O {z} (fun y => (fullIntegerVelocityOperators tab (L.chart i) y (some j)).2) (fees j)) ∧
-    rate.Pays L.amplitude L.δ τ prior (∑ j, fees j)
+/-! `ModeVelocityWindow` is imported and re-exported from `Neon2Band0HighOrderReturn`. -/
 
 theorem modeVelocityWindow_of_observedVelocityWindow
     (L : MixedPhysicalSite κ «ι» n M) (W : MixedPhysicalWeight κ n M)

@@ -324,7 +324,7 @@ theorem enlarged_band0_coarse_return_read
     (tsupport (A.spectrum.partition c)).Nonempty ∧
     site.chart (A.spectrum.origin c) p ∈ closedBall
       (nativeGridCenter (origin (A.spectrum.origin c)) mesh (idx c)) rad)
-  have bill := enlarged_history_fine_return_cells (q := q) (t := t) site phase wave cover rooms
+  have bill := enlarged_history_fine_return_cells (t := t) site phase wave cover rooms
     parsₛ.β tauₛ parsₛ.beta_pos.le (le_add_of_nonneg_right parsₛ.eta_pos.le) R_harm
     pricesₛ.primaryCount charged loss origin mesh idx unique p
   have below : N ≤ grade₀ + 2 := quarticFeedback_earlier_order m₀ depthₛ t.castSucc k later
@@ -563,7 +563,7 @@ theorem enlarged_zeroMean_stage1_return_window
     (tsupport (A₁.spectrum.partition c)).Nonempty ∧
     site.chart (A₁.spectrum.origin c) p ∈ closedBall
       (nativeGridCenter (origin (A₁.spectrum.origin c)) mesh (idx c)) rad)
-  have hbill := enlarged_history_fine_return_cells (q := q) (t := (1 : Fin 2)) site phase wave cover rooms
+  have hbill := enlarged_history_fine_return_cells (t := (1 : Fin 2)) site phase wave cover rooms
     samp.β (samp.β + samp.η) samp.beta_pos.le (le_add_of_nonneg_right samp.eta_pos.le) R_harm
     (pricesOf K_unpad).primaryCount charged loss origin mesh idx unique p
   have hd₀SqPos : 0 < site.amplitude ^ blockExponent r := Real.rpow_pos_of_pos site.positive _
