@@ -27,15 +27,6 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
-  [CompactSpace M] {pos : 0<n}
-
-local notation "E₀" => CriticalEmbedding.E n
-local notation "I₀" => 𝓘(ℝ,E₀)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
-
-section StressFiberNorms
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
@@ -43,17 +34,18 @@ private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [Inner
 private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
     [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
   Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+
+local notation "E₀" => CriticalEmbedding.E n
+local notation "I₀" => 𝓘(ℝ,E₀)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
-private abbrev linkedOperatorModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
-  squareNorm (U := E₀)
-private abbrev linkedOperatorModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
-private abbrev linkedOperatorModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
-end StressFiberNorms
 
-attribute [local instance] linkedOperatorModelNorm linkedOperatorModelSpace linkedOperatorModelFinite
-attribute [local instance] oldNorm oldSpace oldFinite
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -92,9 +84,11 @@ local notation "pres" => (show MapsTo inclP smallGood trueGood from fun _ h => h
 local notation "slicePair" => NestedEvaluationNaturality.ambientPair trueGood smallGood inclP pres
 
 theorem actual_pair : slicePair=retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R := by
-  refine evaluationPairEq _ _ ?_
-  exact TopCat.ext fun _ => rfl
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R :=
+  evaluationPairEq slicePair
+    (retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+      (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)
+    (TopCat.ext fun _ => rfl)
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
