@@ -130,15 +130,18 @@ def rescaleNormalMeanChartToSiteG
     have hfdEq : EqOn (fderiv ℝ (fun y => (site.scale : ℝ)⁻¹ • (site.reference ∘ ((site.chart o).symm : X → M)) y))
         (fun y => (site.scale : ℝ)⁻¹ • fderiv ℝ (site.reference ∘ ((site.chart o).symm : X → M)) y) N₁.domain := by
       intro y hy
-      exact (((hf.contDiffAt (N₁.openDomain.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt.const_smul _).fderiv
+      exact (((hf.contDiffAt (N₁.openDomain.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt.const_smul (site.scale : ℝ)⁻¹).fderiv
     have hfdSmooth : ContDiffOn ℝ ∞ (fderiv ℝ (site.reference ∘ ((site.chart o).symm : X → M))) N₁.domain :=
       hf.fderiv_of_isOpen N₁.openDomain (m := ∞) (by simp)
+    have hprojEq : ∀ {S₁ S₂ : Submodule ℝ Y} [S₁.HasOrthogonalProjection] [S₂.HasOrthogonalProjection],
+        S₁ = S₂ → ∀ u, S₁.starProjection u = S₂.starProjection u := by
+      intro S₁ S₂ _ _ h; subst h; intro u; rfl
     intro z hz v w
     change N₁.row z (N₁.stress.symm (symmetricSquareProduct X v w)) =
       site.slope⁻¹ • (N₁.frame z).adjoint
         ((LinearMap.range (fderiv ℝ (site.G ∘ ((site.chart o).symm : X → M)) z).toLinearMap)ᗮ.starProjection
           (fderiv ℝ (fderiv ℝ (site.G ∘ ((site.chart o).symm : X → M))) z v w))
-    rw [hcomp, normal_range_const_smul N₁.openDomain hf hs hz]
+    rw [hcomp, hprojEq (congrArg Submodule.orthogonal (normal_range_const_smul N₁.openDomain hf hs hz))]
     have h2 : fderiv ℝ (fderiv ℝ (fun y => (site.scale : ℝ)⁻¹ • (site.reference ∘ ((site.chart o).symm : X → M)) y)) z =
         (site.scale : ℝ)⁻¹ • fderiv ℝ (fderiv ℝ (site.reference ∘ ((site.chart o).symm : X → M))) z := by
       have h1 := (hfdEq.eventuallyEq_of_mem (N₁.openDomain.mem_nhds hz)).fderiv_eq
@@ -199,9 +202,14 @@ theorem physicalSourceRowGeometry_of_normalMeanChart
     intro k hk z hz
     have hle1 : k = 0 ∨ k = 1 := by omega
     rcases hle1 with rfl | rfl
-    · simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hRowW.2 0 (Nat.zero_le _) z hz
+    · have h0 := hRowW.2 0 (Nat.zero_le _) z hz
+      rw [pow_zero, one_mul, norm_iteratedFDeriv_zero] at h0
+      rw [pow_zero, one_mul, norm_iteratedFDeriv_zero]
+      exact h0
     · have hd0 := hDerW.2 0 (Nat.zero_le _) z hz
-      simpa only [pow_one, pow_zero, one_mul, norm_iteratedFDeriv_one, norm_iteratedFDeriv_zero] using hd0
+      rw [pow_zero, one_mul, norm_iteratedFDeriv_zero] at hd0
+      rw [pow_one, norm_iteratedFDeriv_one]
+      exact hd0
   have hInv : ∀ z ∈ Ω, ∃ R : CriticalEmbedding.E qFrame →L[ℝ] S,
       Function.RightInverse R (N_G.row z) ∧ ‖R‖ ≤ I_row := fun z hz =>
     ⟨_, (paid.1 z (hSubRoom hz)).2.1, (paid.1 z (hSubRoom hz)).2.2.1⟩

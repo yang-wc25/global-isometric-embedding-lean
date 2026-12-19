@@ -1,6 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2SplitFourthTensorBridge
 import CriticalEmbedding.Feedback.Neon2TwoScaleCrossResponse
-import CriticalEmbedding.Feedback.Neon2TwoScale
+import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 
 /-!
 # Lightweight Left/Right Phase-Register & Box Helpers (`Neon2LeftRightPhases`)

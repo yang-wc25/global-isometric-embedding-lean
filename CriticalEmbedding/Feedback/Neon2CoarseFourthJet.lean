@@ -124,7 +124,9 @@ theorem coarseFourthTightScale_inv_mul_rate_le
     have hmul : A * (δ ^ (3 : ℝ) * h ^ (((L_std : ℝ) + 2) * τ)) = 1 := by
       dsimp only [A, coarseFourthTightScale]
       rw [show -2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * τ = -((L_std : ℝ) + 2) * τ by
-        nlinarith only [htwo]]
+        calc -2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * τ
+            = -(2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ)) * τ := by ring
+          _ = -((L_std : ℝ) + 2) * τ := by rw [htwo]]
       calc
         δ ^ (-3 : ℝ) * h ^ (-((L_std : ℝ) + 2) * τ) * (δ ^ (3 : ℝ) * h ^ (((L_std : ℝ) + 2) * τ))
             = (δ ^ (-3 : ℝ) * δ ^ (3 : ℝ)) * (h ^ (-((L_std : ℝ) + 2) * τ) * h ^ (((L_std : ℝ) + 2) * τ)) := by
@@ -189,7 +191,9 @@ theorem coarseFourthTightScale_stage2_bounds
   have hAeq : A = h ^ (-loss_A) * δ ^ (-3 : ℝ) := by
     dsimp only [A, coarseFourthTightScale, loss_A]
     rw [mul_comm, show -2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * τ = -(((L_std : ℝ) + 2) * τ) by
-      nlinarith only [htwo]]
+      calc -2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * τ
+          = -(2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ)) * τ := by ring
+        _ = -(((L_std : ℝ) + 2) * τ) := by rw [htwo]; ring]
   have hMulLe : h * A ≤ 1 := by
     rw [hAeq]
     dsimp only [δ]
@@ -213,7 +217,10 @@ theorem coarseFourthTightScale_stage2_bounds
     exact Real.sqrt_le_sqrt hMulLe
   · dsimp only [loss_c, τ]
     have hhalf : ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * (β + η) =
-        (((L_std : ℝ) + 2) * (β + η)) / 2 := by nlinarith only [htwo]
+        (((L_std : ℝ) + 2) * (β + η)) / 2 := by
+      calc ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * (β + η)
+          = (2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ)) * (β + η) / 2 := by ring
+        _ = (((L_std : ℝ) + 2) * (β + η)) / 2 := by rw [htwo]
     linarith only [hhalf, heLe, hLossRes]
 
 /-- Pure pre-state amplitude cap absorbing any constant `C : ℝ` against any positive power `h ^ α`. -/
@@ -524,7 +531,7 @@ theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
   have hSmooth : ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T_unit.val) (site.chart o).target := by
     rw [chartTensorField_smulSymTensor]
     exact hSmoothRaw
-  refine ⟨hSmooth, hSmooth, zero_le_one, ?_⟩
+  refine ⟨hSmooth, hSmooth.of_le (by simp), zero_le_one, ?_⟩
   intro k hk z hz
   obtain ⟨O, _, _, hj⟩ := hLocal o z hz
   rw [chartTensorField_smulSymTensor]
