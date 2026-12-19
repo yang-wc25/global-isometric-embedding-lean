@@ -428,7 +428,7 @@ private theorem radialSlotRoom_of_address_box
   obtain ⟨R_ang, hframes_rad, hguard_rad, hhess_rad, _, hcol_rad⟩ :=
     exists_balanced_radial_field_with_frames N field_ang.angular
   let anchor_rad := (field_ang.anchor.1, L_sp.symm (field_ang.anchor.2, 0))
-  let freq_rad := fun p ↦ radialFactor (ptMap p) • field_ang.frequency (radialBasePoint (ptMap p))
+  let freq_rad := fun p ↦ (1 + (ptMap p).2.2) • field_ang.frequency ((ptMap p).1, (ptMap p).2.1)
   have hatAnchor : ptMap anchor_rad = (field_ang.anchor.1, (field_ang.anchor.2, 0)) := by
     simp [ptMap, anchor_rad]
   let ang_rad : NativeAngularField N eb (fderiv ℝ N.row) freq_rad anchor_rad :=
@@ -450,16 +450,16 @@ private theorem radialSlotRoom_of_address_box
     (z, field_ang.offset z + a • (nativeRadialAngularKey Bdy t).val)
   let α_of := fun (t : nativeRadialBody Bdy) ↦ 1 + a * ((L_sp t.val).2 + 1 / 2)
   have hbase_rad (z : CriticalEmbedding.E n) (t : nativeRadialBody Bdy) :
-      radialBasePoint (ptMap (eval_rad z t)) = val_ang z t := by
-    simp [radialBasePoint, ptMap, eval_rad, val_ang, off_rad, nativeRadialAngularKey, L_sp]
+      ((ptMap (eval_rad z t)).1, (ptMap (eval_rad z t)).2.1) = val_ang z t := by
+    simp [ptMap, eval_rad, val_ang, off_rad, nativeRadialAngularKey, L_sp]
   have hfac_rad (z : CriticalEmbedding.E n) (t : nativeRadialBody Bdy) :
-      radialFactor (ptMap (eval_rad z t)) = α_of t := by
-    simp [radialFactor, ptMap, eval_rad, off_rad, α_of]; ring
+      1 + (ptMap (eval_rad z t)).2.2 = α_of t := by
+    simp [ptMap, eval_rad, off_rad, α_of]; ring
   have hinside_rad (z : CriticalEmbedding.E n) (hz : z ∈ P_window) (t : nativeRadialBody Bdy) :
       ptMap (eval_rad z t) ∈ R_ang.guard := by
     rw [hguard_rad]
     refine ⟨hbase_rad z t ▸ field_ang.inside z hz _, ?_⟩
-    change 0 < radialFactor (ptMap (eval_rad z t))
+    change 0 < 1 + (ptMap (eval_rad z t)).2.2
     rw [hfac_rad]
     have hlow : -(1 / 2 : ℝ) ≤ (L_sp t.val).2 := t.property.2.1
     exact add_pos_of_pos_of_nonneg one_pos (mul_nonneg ha_pos.le (by linarith))
@@ -484,11 +484,10 @@ private theorem radialSlotRoom_of_address_box
     rw [N.complexColumnMark_value, N.complexColumnMark_value]
     change R_ang.unitColumn (ptMap (eval_rad z t)) = field_ang.angular.unitColumn (val_ang z t)
     rw [(hcol_rad _ (hinside_rad z hz t)).1, hbase_rad]
-  let _ : (laws baseₗ cell.d).IsAddHaarMeasure := hHaar
   let ν_ang := compactMaterialHaar Bdy (laws baseₗ cell.d)
   let ν_rad := compactMaterialHaar (nativeRadialBody Bdy) (nativeRadialLaw (laws baseₗ cell.d))
   have hproj_law : ν_rad.map (nativeRadialAngularKey Bdy) = ν_ang :=
-    nativeRadialLaw_angular (laws baseₗ cell.d) Bdy hComp
+    @nativeRadialLaw_angular _ (laws baseₗ cell.d) hHaar Bdy hComp
   have hmass_rad : 0 < ν_rad univ := by
     have h1 := congrArg (fun ν : Measure Bdy ↦ ν univ) hproj_law
     rw [Measure.map_apply (nativeRadialAngularKey_continuous Bdy).measurable MeasurableSet.univ,
@@ -545,8 +544,9 @@ private theorem radialSlotRoom_of_address_box
   have hfreq_slot_eq :
       (P_slot.original 0).frequency (c, (P_slot.original 0).offset c + P_slot.samplingRadius • t_0.val) =
         α • src.chart (1, cell.angle pt_cell) := by
-    change radialFactor (ptMap (eval_rad c t_0)) •
-      src.chart (1, cell.angle (frozen_mean_point (N := N) cell stem (radialBasePoint (ptMap (eval_rad c t_0))))) = _
+    change (1 + (ptMap (eval_rad c t_0)).2.2) •
+      src.chart (1, cell.angle (frozen_mean_point (N := N) cell stem
+        ((ptMap (eval_rad c t_0)).1, (ptMap (eval_rad c t_0)).2.1))) = _
     rw [hfac_rad, hbase_rad, hpt_rad_base, hα_eq]
   have hratio_slot_eq : P_slot.fieldRatio 0 c t_0 =
       nativePhysicalRatio N.stress met eb (N.row c) (fderiv ℝ N.row c)
@@ -556,7 +556,10 @@ private theorem radialSlotRoom_of_address_box
         nativePhysicalRatio N.stress (N.metric c) eb (N.row c) (fderiv ℝ N.row c)
           (field_ang.frequency (val_ang c t_0)) (field_ang.angular.right (val_ang c t_0))
           (field_ang.angular.left (val_ang c t_0)) (field_ang.angular.hessian (val_ang c t_0)) := by
-      simpa only [MaterialHaarRoom.fieldRatio, P_slot, field_rad, eval_rad, hbase_rad] using hcol_at
+      have h2 := hcol_at
+      change P_slot.fieldRatio 0 c t_0 = _ at h2
+      rw [hbase_rad] at h2
+      exact h2
     rw [h1, hmet_c]
     simp only [field_ang, G_ang, frozen_purchased_angular_field, hpt_rad_base]
   have hright_eq :
@@ -664,7 +667,7 @@ private theorem radialSlotRoom_of_address_box
           (nativePhysicalPair N.stress met eb (N.row c) (fderiv ℝ N.row c)
             (src.chart (1, cell.angle pt_cell)) (cell.right pt_cell) (cell.left pt_cell)).2 := by
       unfold phaseRowGram
-      simp only [Matrix.conjTranspose_smul, star_trivial, Matrix.mul_smul, Matrix.smul_mul,
+      rw [Matrix.conjTranspose_smul, star_trivial, Matrix.mul_smul, Matrix.smul_mul,
         ← smul_sub, smul_comm]
     rw [hsc]
     exact hbd_slot.2.2.2.2.2.2.1
@@ -800,7 +803,7 @@ theorem slotInverseConditioning_of_halfRadius_radial_room_trace
   let baseₗ := fz.haarSheet (registry := book)
   let Bdy := bodies i baseₗ cell.d
   let box := hrec_ne.box j
-  have hP_sub_ball : P.window ⊆ Metric.ball y (hrec_ne.radius j) :=
+  have hP_sub_ball : P.window ⊆ Metric.ball R.center (hrec_ne.radius j) :=
     ((hrec_ne.contains_iff bank hx stamp kernel frames P.window).mp Subset.rfl).2.2 j
   obtain ⟨_, _, hpaidScale, _, hop_guard, hsm_guard, _⟩ := T_tmpl.paid fz.center
   have ha_pos : 0 < P.samplingRadius := P.radius_pos
@@ -824,7 +827,7 @@ theorem slotInverseConditioning_of_halfRadius_radial_room_trace
   obtain ⟨hmass_ang, _, hreg_ang_ball, hint_ang_ball⟩ :=
     fz.haar_gaussian_field_with_pair_at_scale (registry := book) (N := R.normal)
       hmet_pos hstressEq (isHaar i) (compact i) (massPos i)
-      y (hrec_ne.direction j) (hrec_ne.radius j) box P.samplingRadius ha_pos ha_le_half
+      R.center (hrec_ne.direction j) (hrec_ne.radius j) box P.samplingRadius ha_pos ha_le_half
   -- Map the draw `θ` into `(u_ang, s_rad)`
   let draw := read.symm θ
   let key := nativeRadialAngularKey _ draw
@@ -862,7 +865,7 @@ theorem slotInverseConditioning_of_halfRadius_radial_room_trace
     rfl
   obtain ⟨P_slot, t_0, hwin_P, hbasis_eq, hrad_P, hfreq_slot_eq, hratio_slot_eq, ⟨hcond_P⟩, hfreq_bd, hright_bd⟩ :=
     radialSlotRoom_of_address_box R.normal hstressEq cell src stem (laws i) (bodies i) baseₗ
-      (isHaar i baseₗ cell.d) (compact i baseₗ cell.d) y (hrec_ne.radius j) box.1 box.2.1
+      (isHaar i baseₗ cell.d) (compact i baseₗ cell.d) R.center (hrec_ne.radius j) box.1 box.2.1
       hop_guard hsm_guard (fun z hz ↦ (box.2.2 z hz).1)
       P.window P.openWindow P.atCenter P.graph P.coordinates P.inGraph P.inDomain hP_sub_ball
       P.samplingRadius ha_pos ha_scale mark_ang hmark_ang hmass_ang hreg_ang_ball
