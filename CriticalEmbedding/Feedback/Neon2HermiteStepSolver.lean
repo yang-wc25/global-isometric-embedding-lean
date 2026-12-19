@@ -60,24 +60,6 @@ private lemma registeredFineReading_evalRowAt {n : ℕ} {V : Type*}
 section Section3DelayedHermiteStepSolver
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private abbrev stepMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-private abbrev stepMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-private abbrev stepMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-attribute [local instance 2300] stepMapNorm stepMapSeminorm stepMapSpace
-private abbrev stepMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-private abbrev stepMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := stepMapNorm A B
-  infer_instance
-attribute [local instance 2300] stepMapOpNorm stepMapTopology
 @[reducible] private local instance hermiteStepChartFormNorm (n : ℕ) :
     NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
   inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
@@ -3212,10 +3194,12 @@ private theorem single_step_hermite_empty
   have hsrc0 : src = 0 := by
     ext y q
     have hq := congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) (hkept y)
-    rw [hχ0, zero_smul] at hq
-    exact hq.symm
-  refine ⟨0, 0, 0, 0, 0, by rw [show ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → _) = 0 from rfl,
-    tsupport_zero]; exact empty_subset _, ?_, ?_, ?_⟩
+    simpa only [hχ0, zero_smul, ContinuousLinearMap.zero_apply, SchwartzMap.zero_apply] using hq.symm
+  have hsupp0 : tsupport ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆
+      (fun y ↦ c + (u : ℝ) • y) ⁻¹' tsupport χ := by
+    rw [show ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → _) = 0 from rfl, tsupport_zero]
+    exact empty_subset _
+  refine ⟨0, 0, 0, 0, 0, hsupp0, ?_, ?_, ?_⟩
   · intro y q
     have h0 : (fun z ↦ χ z • (ordinaryReturnCovectors c u (field.angular.right pt)
         (materialIntegerPhase (Finsupp.single l_key k_harm) φ wave) 0 0 0 0 z).1) = fun _ ↦ 0 := by
