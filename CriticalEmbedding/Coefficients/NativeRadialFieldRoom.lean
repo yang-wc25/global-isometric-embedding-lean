@@ -157,8 +157,6 @@ private abbrev radialBasePoint (p : Model × (Z₀ × ℝ)) : Model × Z₀ := (
 
 private abbrev radialFactor (p : Model × (Z₀ × ℝ)) : ℝ := 1+p.2.2
 
-set_option diagnostics true in
-set_option maxHeartbeats 400000 in
 /-- The native physical pencil on the product of its angular chart and
 one independent positive radial coordinate. The Hessian dilates with
 the phase. A reciprocal change of the two real kernel frames keeps the
@@ -187,7 +185,7 @@ def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
     { guard := O
       isOpen_guard := (G.isOpen_guard.preimage bs.continuous).inter (isOpen_lt continuous_const asmo.continuous)
       anchor := ⟨G.anchor, by show (0 : ℝ) < 1 + 0; norm_num⟩
-      inDomain := fun _ hp => G.inDomain _ hp.1
+      inDomain := fun p hp => G.inDomain (base p) hp.1
       right := fun p l => coeff p • G.right (base p) l
       left := fun p l => (coeff p)⁻¹ • G.left (base p) l
       hessian := fun p => a p • G.hessian (base p)
@@ -196,7 +194,8 @@ def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
       smoothLeft := hLeft
       smoothHessian := hHess
       physical := fun p hp => (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1)
-        (dRow p.1) _ _ _ _ (G.physical _ hp.1) (a p) (coeff p) hp.2 (nz p hp)).1 }
+        (dRow p.1) (ξ₀ (base p)) (G.right (base p)) (G.left (base p)) (G.hessian (base p))
+        (G.physical (base p) hp.1) (a p) (coeff p) hp.2 (nz p hp)).1 }
 
 /-- Joint angular-radial source with the original full covector as its
 pointwise unit mean. The rescaling uses the two actual Gaussian masses,
@@ -266,8 +265,8 @@ theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀
     ring
   have balance : m' p * ((a p)^2 * c p)^2 = m p := by
     let H₀:=G.hessian (base p)
-    have mass := nativeHessian_standard_mass H₀ (G.physical _ hpO.1).2.2.1
-      (G.physical _ hpO.1).2.2.2.2.1
+    have mass := nativeHessian_standard_mass H₀ (G.physical (base p) hpO.1).2.2.1
+      (G.physical (base p) hpO.1).2.2.2.2.1
     have mass' := nativeHessian_standard_mass (plain.hessian p) (plain.physical p hp).2.2.1
       (plain.physical p hp).2.2.2.2.1
     change m p = _ at mass
@@ -278,8 +277,8 @@ theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀
       simp [Complex.real_smul]
     have scaled : m' p * Real.sqrt ((a p)^n)=m p := by
       rw [mass,mass',matrix,Matrix.det_smul,Fintype.card_fin,Real.sqrt_mul (pow_nonneg ht.le n)]
-      have hdet := (realDampingMatrix_pos H₀ (G.physical _ hpO.1).2.2.1
-        (G.physical _ hpO.1).2.2.2.2.1).det_pos
+      have hdet := (realDampingMatrix_pos H₀ (G.physical (base p) hpO.1).2.2.1
+        (G.physical (base p) hpO.1).2.2.2.2.1).det_pos
       field_simp [(Real.sqrt_pos.mpr (pow_pos ht n)).ne',(Real.sqrt_pos.mpr hdet).ne']
     have gain : (a p)^2*c p=Real.sqrt (Real.sqrt ((a p)^n)) := by
       dsimp [c,radialGroundGain]
@@ -293,7 +292,8 @@ theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀
     congr 1
     ring
   · exact (native_sample_radial N.stress (N.metric p.1) eb₀ (N.row p.1) (dRow p.1)
-      _ _ _ _ (G.physical _ hpO.1) (a p) (c p) ht hc.ne').2
+      (ξ₀ (base p)) (G.right (base p)) (G.left (base p)) (G.hessian (base p))
+      (G.physical (base p) hpO.1) (a p) (c p) ht hc.ne').2
 
 theorem exists_balanced_radial_field_with_ground (G : NativeAngularField N eb₀ dRow ξ₀ o₀) :
     ∃ R : NativeAngularField N eb₀ dRow (fun p => radialFactor p • ξ₀ (radialBasePoint p))
@@ -394,8 +394,6 @@ theorem nativeRadialLaw_angular {k : ℕ} (μ : Measure (NativeMarkSource 96 k))
     nativeRadialLaw_joint μ K hK,Measure.map_fst_prod,Measure.restrict_apply_univ,
     nativeRadialInterval_mass,one_smul]
 
-set_option diagnostics true in
-set_option maxHeartbeats 400000 in
 /-- Elect the joint sheet before the spatial Gaussian plans are selected.
 Its column descends pointwise to the old angular mark, while its phase
 runs over an actual interval of length `r` on every directional fiber. -/
@@ -438,7 +436,7 @@ theorem MaterialHaarField.radial_parameters_with_pair {eb : Basis (Fin n) ℝ Mo
     { guard := point ⁻¹' R.guard
       isOpen_guard := R.isOpen_guard.preimage sPoint.continuous
       anchor := by show point anchor ∈ R.guard; rw [atAnchor]; exact R.anchor
-      inDomain := fun _ hp => R.inDomain _ hp
+      inDomain := fun p hp => R.inDomain (point p) hp
       right := fun p => R.right (point p)
       left := fun p => R.left (point p)
       hessian := fun p => R.hessian (point p)
@@ -446,7 +444,7 @@ theorem MaterialHaarField.radial_parameters_with_pair {eb : Basis (Fin n) ℝ Mo
       smoothRight := fun j => (R.smoothRight j).comp sPoint.contDiffOn (fun _ hp => hp)
       smoothLeft := fun j => (R.smoothLeft j).comp sPoint.contDiffOn (fun _ hp => hp)
       smoothHessian := R.smoothHessian.comp sPoint.contDiffOn (fun _ hp => hp)
-      physical := fun _ hp => R.physical _ hp }
+      physical := fun p hp => R.physical (point p) hp }
   let off := fun z => L.symm (shader.offset z,r/2)
   let eval := fun z (t:nativeRadialBody K) => (z,off z+r • t.val)
   let val := fun z (t:nativeRadialBody K) => (z,shader.offset z+r • (nativeRadialAngularKey K t).val)
