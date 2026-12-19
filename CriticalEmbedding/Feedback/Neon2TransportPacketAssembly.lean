@@ -688,7 +688,7 @@ the filter `{a | key ∈ (label a).support}` has cardinality at most `1` — ZER
 overlap blowup! -/
 theorem single_letter_filter_card_le_one {«ι» Key : Type*} [Fintype «ι»] [DecidableEq Key]
     (keyOf : «ι» → Key) (hInj : Function.Injective keyOf)
-    (label : «ι» → Key →₀ ℕ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1) (key : Key) :
+    (label : «ι» → Key →₀ ℤ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1) (key : Key) :
     (Finset.univ.filter (fun a : «ι» => key ∈ (label a).support)).card ≤ 1 := by
   classical
   refine Finset.card_le_one.mpr ?_
@@ -707,7 +707,7 @@ For any injective single-letter primary label, the attenuated sum over
 with factor `1` (ZERO overlap penalty!). -/
 theorem single_letter_attenuated_sum_le {«ι» Key : Type*} [Fintype «ι»] [DecidableEq Key]
     (keyOf : «ι» → Key) (hInj : Function.Injective keyOf)
-    (label : «ι» → Key →₀ ℕ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1)
+    (label : «ι» → Key →₀ ℤ) (hLab : ∀ a, label a = Finsupp.single (keyOf a) 1)
     (key : Key) (w B : ℝ) (hB : 0 ≤ B) (fee : «ι» → ℝ)
     (hEach : ∀ a : «ι», key ∈ (label a).support → w * fee a ≤ B) :
     w * (∑ a ∈ Finset.univ.filter (fun a : «ι» => key ∈ (label a).support), fee a) ≤ B := by
@@ -935,7 +935,7 @@ Identical to `transport_neumann_and_quadrature_cap` for ANY wavelength-to-width 
 theorem transport_neumann_and_quadrature_cap_any_ratio
     (n stage D_max : ℕ) (par : PhysicalFeedbackParameters n stage)
     (C_rat θ_exp α_tgt c_sub C_R C_S B₀ M_quad A_q E_q : ℝ)
-    (hCrat : 0 < C_rat) (hθ : 0 < θ_exp)
+    (_hCrat : 0 < C_rat) (hθ : 0 < θ_exp)
     (hα : 0 < α_tgt) (hcPos : 0 < c_sub) (hcHalf : c_sub ≤ 1 / 2)
     (hCR : 0 ≤ C_R) (hCS : 0 ≤ C_S) (hB₀ : 0 ≤ B₀) (hMq : 0 ≤ M_quad)
     (hAq : 0 ≤ A_q) (hEq : 0 ≤ E_q) :

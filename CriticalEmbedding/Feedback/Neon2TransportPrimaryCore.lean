@@ -117,11 +117,11 @@ def matToBilin (n : ℕ) : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] (E n �
         map_add' := fun u₁ u₂ => by
           apply ContinuousLinearMap.ext; intro v
           simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-            ContinuousLinearMap.add_apply, PiLp.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
+            _root_.add_apply, PiLp.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
         map_smul' := fun c u => by
           apply ContinuousLinearMap.ext; intro v
           simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-            ContinuousLinearMap.smul_apply, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply,
+            _root_.smul_apply, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply,
             Finset.mul_sum]
           exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring }
   LinearMap.toContinuousLinearMap
@@ -129,11 +129,11 @@ def matToBilin (n : ℕ) : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] (E n �
       map_add' := fun M₁ M₂ => by
         apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
         simp only [toForm, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-          ContinuousLinearMap.add_apply, PiLp.add_apply, add_mul, Finset.sum_add_distrib]
+          _root_.add_apply, PiLp.add_apply, add_mul, Finset.sum_add_distrib]
       map_smul' := fun c M => by
         apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
         simp only [toForm, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-          ContinuousLinearMap.smul_apply, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply,
+          _root_.smul_apply, PiLp.smul_apply, smul_eq_mul, RingHom.id_apply,
           Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring }
 
@@ -157,9 +157,10 @@ theorem matToBilin_bilinToMat (B : E n →L[ℝ] E n →L[ℝ] ℝ) :
     simpa only [EuclideanSpace.basisFun_repr] using
       ((EuclideanSpace.basisFun (Fin n) ℝ).sum_repr v).symm
   conv_rhs => rw [hu, hv]
-  simp only [map_sum, map_smul, ContinuousLinearMap.coe_sum', ContinuousLinearMap.coe_smul',
-    Finset.sum_apply, Pi.smul_apply, smul_eq_mul, bilinToMat, WithLp.ofLp_toLp]
-  refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+  simp only [map_sum, map_smul, FunLike.coe_sum, FunLike.coe_smul,
+    Finset.sum_apply, Pi.smul_apply, smul_eq_mul, bilinToMat, WithLp.ofLp_toLp, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
 
 theorem norm_bilinToMat_le (B : E n →L[ℝ] E n →L[ℝ] ℝ) :
     ‖bilinToMat B‖ ≤ (n : ℝ) * ‖B‖ := by
@@ -204,6 +205,7 @@ def polynomialMarkToParam (m : PolynomialMark J n (criticalDim n)) : MarkParam J
    (bilinToMat m.damping, bilinToMat m.chirp),
    (m.realCoeff, m.imagCoeff))
 
+omit [Fintype J] in
 theorem markParamToPolynomialMark_polynomialMarkToParam (m : PolynomialMark J n (criticalDim n)) :
     markParamToPolynomialMark (polynomialMarkToParam m) = m := by
   cases m
@@ -218,9 +220,9 @@ theorem markParamToPolynomialMark_smooth :
     (contDiff_snd.comp (contDiff_snd.comp contDiff_fst))
   damping := (matToBilin n).contDiff.comp (contDiff_fst.comp (contDiff_fst.comp contDiff_snd))
   chirp := (matToBilin n).contDiff.comp (contDiff_snd.comp (contDiff_fst.comp contDiff_snd))
-  realCoeff j := (contDiff_apply ℝ (E (criticalDim n)) j).comp
+  realCoeff j := ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
     (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
-  imagCoeff j := (contDiff_apply ℝ (E (criticalDim n)) j).comp
+  imagCoeff j := ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
     (contDiff_snd.comp (contDiff_snd.comp contDiff_snd))
 
 /-- Pure Stage-A compact parameter box in `MarkParam J n`. -/
@@ -244,7 +246,7 @@ theorem isCompact_compactMarkBox (J : Type*) [Fintype J] (n : ℕ)
     refine isClosed_iInter fun y => isClosed_le continuous_const ?_
     have hCont : Continuous (fun M : EuclideanSpace ℝ (Fin n × Fin n) =>
         ∑ i : Fin n, ∑ j : Fin n, M (i, j) * y i * y j) := by
-      refine continuous_finset_sum _ fun i _ => continuous_finset_sum _ fun j _ => ?_
+      refine continuous_finsetSum _ fun i _ => continuous_finsetSum _ fun j _ => ?_
       exact (((EuclideanSpace.proj (i, j)).continuous).mul continuous_const).mul continuous_const
     exact hCont
   have hCompDamp : IsCompact
@@ -275,7 +277,7 @@ def univGrowingMenu (J : Type*) [Fintype J] (n : ℕ)
   compactParameters := isCompact_compactMarkBox J n M_w M_wt M_ξ M_d c_pd M_ch M_c
   dampingFloor := c_pd
   positive := hc_pd
-  coercive := fun p hp y => hp.2.1.1.2 y
+  coercive := fun _p hp y => hp.2.1.1.2 y
 
 /-- Exact material equality: `univGrowingMenu.material` at `polynomialMarkToParam (A.mark p)` is
 **literally equal** to `A.material` at `p`! -/
@@ -326,38 +328,38 @@ theorem univGrowingMenu_attenuated_profile_jet
   refine ⟨hSm.contDiffOn, hSm.contDiffOn.of_le (by simp),
     div_nonneg hCattPos.le hDenPos.le, fun k hk x hx => ?_⟩
   rcases mem_singleton_iff.mp hx with rfl
-  change (1 : ℝ) ^ k * ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) y‖ ≤
-    C_att / (1 + ‖y‖) ^ P_mom
+  change (1 : ℝ) ^ k * ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) x‖ ≤
+    C_att / (1 + ‖x‖) ^ P_mom
   rw [one_pow, one_mul, le_div_iff₀ hDenPos, mul_comm]
-  have hExp1 : Real.exp (-(c_pd / 4) * ‖y‖ ^ 2) ≤ 1 :=
+  have hExp1 : Real.exp (-(c_pd / 4) * ‖x‖ ^ 2) ≤ 1 :=
     Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by linarith) (sq_nonneg _))
-  have h0 : ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) y‖ ≤ C₀ := by
-    have := hMom0 cut im ρ hρ m hm y k hk
+  have h0 : ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) x‖ ≤ C₀ := by
+    have := hMom0 cut im ρ hρ m hm x k hk
     rw [pow_zero, one_mul] at this
     exact this.trans (mul_le_of_le_one_right hC₀.le hExp1)
-  have hP : ‖y‖ ^ P_mom *
-      ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) y‖ ≤ C_P :=
-    (hMomP cut im ρ hρ m hm y k hk).trans (mul_le_of_le_one_right hCP.le hExp1)
-  have h1p : (1 + ‖y‖) ^ P_mom ≤ (2 : ℝ) ^ P_mom * (1 + ‖y‖ ^ P_mom) := by
-    by_cases hy : ‖y‖ ≤ 1
+  have hP : ‖x‖ ^ P_mom *
+      ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) x‖ ≤ C_P :=
+    (hMomP cut im ρ hρ m hm x k hk).trans (mul_le_of_le_one_right hCP.le hExp1)
+  have h1p : (1 + ‖x‖) ^ P_mom ≤ (2 : ℝ) ^ P_mom * (1 + ‖x‖ ^ P_mom) := by
+    by_cases hy : ‖x‖ ≤ 1
     · calc
-        (1 + ‖y‖) ^ P_mom ≤ (2 : ℝ) ^ P_mom := pow_le_pow_left₀ (by positivity) (by linarith) P_mom
+        (1 + ‖x‖) ^ P_mom ≤ (2 : ℝ) ^ P_mom := pow_le_pow_left₀ (by positivity) (by linarith) P_mom
         _ = (2 : ℝ) ^ P_mom * 1 := (mul_one _).symm
-        _ ≤ (2 : ℝ) ^ P_mom * (1 + ‖y‖ ^ P_mom) :=
+        _ ≤ (2 : ℝ) ^ P_mom * (1 + ‖x‖ ^ P_mom) :=
             mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (pow_nonneg (norm_nonneg _) P_mom)) (by positivity)
-    · push_neg at hy
+    · push Not at hy
       calc
-        (1 + ‖y‖) ^ P_mom ≤ (2 * ‖y‖) ^ P_mom := pow_le_pow_left₀ (by positivity) (by linarith) P_mom
-        _ = (2 : ℝ) ^ P_mom * ‖y‖ ^ P_mom := mul_pow 2 ‖y‖ P_mom
-        _ ≤ (2 : ℝ) ^ P_mom * (1 + ‖y‖ ^ P_mom) :=
+        (1 + ‖x‖) ^ P_mom ≤ (2 * ‖x‖) ^ P_mom := pow_le_pow_left₀ (by positivity) (by linarith) P_mom
+        _ = (2 : ℝ) ^ P_mom * ‖x‖ ^ P_mom := mul_pow 2 ‖x‖ P_mom
+        _ ≤ (2 : ℝ) ^ P_mom * (1 + ‖x‖ ^ P_mom) :=
             mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) (by positivity)
   calc
-    (1 + ‖y‖) ^ P_mom * ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) y‖
-        ≤ ((2 : ℝ) ^ P_mom * (1 + ‖y‖ ^ P_mom)) *
-            ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) y‖ :=
+    (1 + ‖x‖) ^ P_mom * ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) x‖
+        ≤ ((2 : ℝ) ^ P_mom * (1 + ‖x‖ ^ P_mom)) *
+            ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) x‖ :=
           mul_le_mul_of_nonneg_right h1p (norm_nonneg _)
-    _ = (2 : ℝ) ^ P_mom * (‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) y‖ +
-          ‖y‖ ^ P_mom * ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) y‖) := by ring
+    _ = (2 : ℝ) ^ P_mom * (‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) x‖ +
+          ‖x‖ ^ P_mom * ‖iteratedFDeriv ℝ k (growingPrimaryProfile (U.mark m) χ coord grade powers cut im ρ) x‖) := by ring
     _ ≤ (2 : ℝ) ^ P_mom * (C₀ + C_P) := mul_le_mul_of_nonneg_left (add_le_add h0 hP) (by positivity)
 
 end UniversalGrowingMenu
@@ -407,8 +409,9 @@ theorem univGrowingMenu_attenuated_native_velocity {J : Type*} [Fintype J]
   intro U
   obtain ⟨C_att, hCpos, hProf⟩ := univGrowingMenu_attenuated_profile_jet χ compactχ smoothχ
     coord grade powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd N P_mom
-  refine ⟨C_att, hCpos, fun site s m hm center d ρ_cut hd1 hρ1 target window B W i key tab φ «λ₀»
-    hPhase hImag hWave hLetter ρ_mass hRe hIm x hx => ?_⟩
+  refine ⟨C_att, hCpos, ?_⟩
+  intro site s m hm center d ρ_cut hd1 hρ1 target window B W i key tab φ «λ₀»
+    hPhase hImag hWave hLetter ρ_mass hRe hIm x hx
   have hFields := growingPrimary_material_fields (U.mark m) χ compactχ smoothχ coord grade powers
     site s center d ρ_cut target window
   have hOffZ : GaussianPrimary.offset center (d : ℝ) '' {x} = {GaussianPrimary.offset center (d : ℝ) x} :=
@@ -536,7 +539,10 @@ theorem primary_attenuated_observed_velocity_of_native_jets
     have tr := site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N
     have hWval : weightOf (keyOf i) = 1 + dist p (keyCenter (keyOf i)) / (keyScale (keyOf i) : ℝ) := by
       dsimp only [weightOf]
-      rw [hOwn i, if_pos hit, atP]
+      rw [hOwn i]
+      dsimp only [e] at hit atP
+      simp only [hit, ↓reduceIte]
+      rw [atP]
     let cLoc : ℝ := baseC / (1 + dist p (keyCenter (keyOf i)) / (keyScale (keyOf i) : ℝ)) ^ P_mom
     obtain ⟨O, op, mem, re, im⟩ := returnedVelocity_at_observer W site phase «λ₀» (cover.source i) b (some i)
       N v vSmall O_loc {p} opLoc z target hit T (by exact_mod_cast tr.1)
@@ -546,7 +552,7 @@ theorem primary_attenuated_observed_velocity_of_native_jets
       cLoc ⟨jr, ji⟩
     have payment : (returnedVelocityChartPrice T N : ℝ) * cLoc ≤ modeFee i := by
       dsimp only [modeFee, oneFee, cLoc]
-      rw [hWval, mul_div_assoc]
+      rw [hWval, ← mul_div_assoc]
       exact mul_le_mul_of_nonneg_right (by exact_mod_cast chartBound) jr.budget.2.1
     exact ⟨O, op, mem, re.increase payment, im.increase payment⟩
   have off (i : Fin W.weight.count) (outside : i ∉ active) :
@@ -577,7 +583,7 @@ theorem primary_attenuated_observed_velocity_of_native_jets
       refine ⟨hOneFeeNN, ?_⟩
       dsimp [word, oneFee, baseC, ForcingSeedRate.value]
       push_cast
-      simp only [Nat.cast_zero, mul_zero, zero_div, Real.rpow_zero, mul_one]
+      simp only [mul_zero, zero_div, Real.rpow_zero, mul_one]
       exact le_of_eq (by ring)
     have totLe : (∑ i, list i) ≤ (active.card : ℝ) * oneFee := by
       rw [Fintype.sum_option]
@@ -645,7 +651,7 @@ theorem globalNativeTaylorMark_mem_compactMarkBox
         1 M_wt M_ξ M_H c_pd M_H (Real.sqrt (criticalDim n : ℝ) * M_coeff) := by
   intro m
   have hpBody : p ∈ T.body := T.includes hp
-  have hExt (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) :
+  have hExt (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V] (f : P → V) :
       T.extend f p = f p := (T.extend_germ f hpBody).self_of_nhds
   have hWidth : ‖m.width‖ ≤ 1 := by
     change ‖h * T.extend buf p‖ ≤ 1
@@ -757,7 +763,7 @@ theorem globalNativeTaylorMark_mem_compactMarkBox
     · change ‖h ^ (grade v.1.1) • T.extend (fun m' => (WithLp.toLp 2
         (fun a : Fin (criticalDim n) => channelRead _ (nativeTaylorCoefficient q dDeg rows z m' v a)) :
           E (criticalDim n))) p‖ ≤ _
-      rw [hExt, norm_smul, Real.norm_eq_abs]
+      rw [hExt (E (criticalDim n)), norm_smul, Real.norm_eq_abs]
       exact (mul_le_mul hPow1 hVec (norm_nonneg _) zero_le_one).trans_eq (one_mul _)
   refine ⟨⟨by simpa only [mem_closedBall, dist_zero_right] using hWidth,
     by simpa only [mem_closedBall, dist_zero_right] using hWeight,
