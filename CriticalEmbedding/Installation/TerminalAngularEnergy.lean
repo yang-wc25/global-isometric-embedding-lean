@@ -1,4 +1,36 @@
 import CriticalEmbedding.Installation.TerminalActiveSignedWindows
+import CriticalEmbedding.Installation.TerminalSignedTemplates
+import CriticalEmbedding.Installation.TerminalPhysicalOwnerWindows
+import CriticalEmbedding.Installation.TerminalPairedParameters
+import CriticalEmbedding.Installation.TerminalFrameTransport
+import CriticalEmbedding.Installation.TerminalPerturbedShell
+import CriticalEmbedding.Installation.TerminalParameterMasks
+import CriticalEmbedding.Installation.TerminalSignedCells
+import CriticalEmbedding.Installation.TerminalChartExtensions
+import CriticalEmbedding.Installation.TerminalStressMetric
+import CriticalEmbedding.Installation.TerminalFundedDomains
+import CriticalEmbedding.Installation.TerminalPlacedStrain
+import CriticalEmbedding.Installation.TerminalNormalRoomJets
+import CriticalEmbedding.Installation.TerminalNominalMeanCharts
+import CriticalEmbedding.Installation.TerminalSynthesisJetBudget
+import CriticalEmbedding.Installation.TerminalNominalTensorFloor
+import CriticalEmbedding.Installation.TerminalNormalShapeRecovery
+import CriticalEmbedding.Installation.TerminalAppliedMeanChart
+import CriticalEmbedding.Installation.TerminalPerformedReference
+import CriticalEmbedding.Installation.TerminalPhysicalSampling
+import CriticalEmbedding.Installation.TerminalShapeSamplingEstimates
+import CriticalEmbedding.Installation.TerminalSampleGauge
+import CriticalEmbedding.Coefficients.NativeBufferedGaussianData
+import CriticalEmbedding.Coefficients.NativeEmbeddedInitialMetric
+import CriticalEmbedding.Coefficients.NativeInstalledEndpointData
+import CriticalEmbedding.Coefficients.NativeGaussianFullShapeGroup
+import CriticalEmbedding.Installation.GroupedTerminalMarkAtlas
+import CriticalEmbedding.Coefficients.NativeSmoothedMaterialRows
+import CriticalEmbedding.Coefficients.NativeMeasuredShapeInputs
+import CriticalEmbedding.Coefficients.NativeFundedLowShapeColumns
+import CriticalEmbedding.Coefficients.NativeFourPartStressModel
+import CriticalEmbedding.Convergence.PhysicalTerminalSourceBuffers
+import CriticalEmbedding.Convergence.PhysicalInstalledJetBalance
 import CriticalEmbedding.Endpoint.MeanModeAssembly
 import CriticalEmbedding.Endpoint.NativeAngularGround
 import CriticalEmbedding.Endpoint.NativeMeanGraphSelection
@@ -696,7 +728,7 @@ abbrev native_selected_ground_velocity {m:ℕ} (G:GlobalSamplingPrimary (Fin m) 
   let table := fun e:OpenPartialHomeomorph M Model=>WeightCarrierTable.integer W sampledPrimaryLabel
     (fun k y=>register k (e.symm y)) wavelengths
   let scalar := fun i:Fin m=>Real.sqrt (cells.weight law i)*Real.sqrt (intensity i)
-  let fee := fun i:Fin m=>|scalar i|*((raw i).profile:ℝ)*(1+(2:ℝ)^J*‖(raw i).frequency‖)
+  let fee := fun i:Fin m=>|scalar i| * ((raw i).profile:ℝ)*(1+(2:ℝ)^J*‖(raw i).frequency‖)
   let receipts := fun i:Fin m=>
     let B := raw i
     let S := sites i
