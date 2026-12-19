@@ -717,16 +717,20 @@ private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
           nativeRightColumn b i := by
     dsimp only [row, markedReceiverRow, nativeReceiverPolynomial, receiverPolynomial, physicalStressArrays]
     simp only [Matrix.cons_val_zero, hf]
+    let val : ℂ := Complex.I * ∑ i : Fin n,
+      (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) *
+        nativeRightColumn b i
     have hIn : ((C Complex.I : MvPolynomial (Fin n) ℂ) * ∑ i : Fin n,
         (C (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) : MvPolynomial (Fin n) ℂ) *
-          (C (nativeRightColumn b i) : MvPolynomial (Fin n) ℂ)) =
-        (C (Complex.I * ∑ i : Fin n,
-          (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) *
-            nativeRightColumn b i) : MvPolynomial (Fin n) ℂ) := by
-      simp only [map_mul, map_sum]
-    rw [hIn]
-    rw [rebasePolynomial_eval (dDeg + 1) (normalizedPhysicalMatrix (H p)) _
-      (by simp [totalDegree_C]) y, eval_C]
+          (C (nativeRightColumn b i) : MvPolynomial (Fin n) ℂ)) = (C val : MvPolynomial (Fin n) ℂ) := by
+      simp only [val, map_mul, map_sum]
+    have hDegC : (C val : MvPolynomial (Fin n) ℂ).totalDegree ≤ dDeg + 1 := by
+      rw [totalDegree_C]; exact Nat.zero_le _
+    change eval (fun l => (y l : ℂ)) (rebasePolynomial (dDeg + 1) (normalizedPhysicalMatrix (H p))
+      ((C Complex.I : MvPolynomial (Fin n) ℂ) * ∑ i : Fin n,
+        (C (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) : MvPolynomial (Fin n) ℂ) *
+          (C (nativeRightColumn b i) : MvPolynomial (Fin n) ℂ))) = val
+    rw [hIn, rebasePolynomial_eval (dDeg + 1) (normalizedPhysicalMatrix (H p)) (C val) hDegC y, eval_C]
   rw [hEvalRow]
   -- Evaluate the sum `∑ i, physicalKernelSymbol ... a i * nativeRightColumn b i`
   let Nsyn := normalSynthesisMap «D».stress μ «G» «D».frame idStr z
@@ -892,10 +896,10 @@ theorem exists_global_room_transport_menu
     (hShape : PhysicalShapeRowSource μ α (F ∘ (e.symm : E n → M)) «D».frame
       (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
     (hImm : ∀ y ∈ «D».domain, Function.Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) y))
-    (Ω_ang : Set Θ) (opAng : IsOpen Ω_ang)
+    (Ω_ang : Set Θ) (_opAng : IsOpen Ω_ang)
     (K_room : Set (E n)) (K_ang : Set Θ)
     (ckRoom : IsCompact K_room) (ckAng : IsCompact K_ang)
-    (hKRoom : K_room ⊆ O) (hKAng : K_ang ⊆ Ω_ang)
+    (_hKRoom : K_room ⊆ O) (_hKAng : K_ang ⊆ Ω_ang)
     (H : E n × Θ → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Θ → StrongDual ℝ (E n))
     (bRight : E n × Θ → Fin 2 → StrongDual ℝ (E n)) (lLeft : E n × Θ → Fin 2 → S)
     (sH : ∀ i j, ContDiffOn ℝ ∞ (fun p => H p i j) (O ×ˢ Ω_ang))
