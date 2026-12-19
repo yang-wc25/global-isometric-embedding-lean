@@ -187,30 +187,41 @@ theorem markParamToPolynomialMark_polynomialMarkToParam (m : PolynomialMark J n 
   simp only [markParamToPolynomialMark, polynomialMarkToParam, LinearIsometryEquiv.apply_symm_apply,
     matToBilin_bilinToMat]
 
-theorem markParamToPolynomialMark_smooth :
-    PolynomialMarkSmooth (markParamToPolynomialMark (J := J) (n := n)) := by
+private theorem matToBilin_smooth (n : ℕ) :
+    ContDiff ℝ ∞ (fun M : EuclideanSpace ℝ (Fin n × Fin n) => matToBilin n M) := by
+  let H : EuclideanSpace ℝ (Fin n × Fin n) → Matrix (Fin n) (Fin n) ℂ :=
+    fun M i j => (M (i, j) : ℂ)
   have hMatEq : (fun M : EuclideanSpace ℝ (Fin n × Fin n) => matToBilin n M) =
-      materialHessianPart (fun M i j => (M (i, j) : ℂ)) Complex.reCLM := by
+      materialHessianPart H Complex.reCLM := by
     funext M; apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
     rw [matToBilin_apply, materialHessianPart, markHessianForm_apply, materialPhaseBilinear_apply]
-    simp only [dotProduct, Matrix.mulVec, EuclideanSpace.equiv_apply, Finset.mul_sum,
+    simp only [H, dotProduct, Matrix.mulVec, Finset.mul_sum,
       map_sum, Complex.reCLM_apply, ← Complex.ofReal_mul, Complex.ofReal_re]
-    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
-  have hMatSmooth : ContDiff ℝ ∞ (fun M : EuclideanSpace ℝ (Fin n × Fin n) => matToBilin n M) := by
-    rw [hMatEq, ← contDiffOn_univ]
-    exact materialHessianPart_smooth (fun M i j => (M (i, j) : ℂ)) Complex.reCLM univ fun i j =>
-      (Complex.ofRealCLM.contDiff.comp (EuclideanSpace.proj (i, j)).contDiff).contDiffOn
-  exact
-    { width := contDiff_fst.comp contDiff_fst
-      weight := contDiff_fst.comp (contDiff_snd.comp contDiff_fst)
-      frequency := (InnerProductSpace.toDual ℝ (E n)).toContinuousLinearMap.contDiff.comp
-        (contDiff_snd.comp (contDiff_snd.comp contDiff_fst))
-      damping := hMatSmooth.comp (contDiff_fst.comp (contDiff_fst.comp contDiff_snd))
-      chirp := hMatSmooth.comp (contDiff_snd.comp (contDiff_fst.comp contDiff_snd))
-      realCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
-        (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
-      imagCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
-        (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)) }
+    exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by
+      change M (i, j) * u i * v j = u i * (M (i, j) * v j)
+      ring
+  rw [hMatEq, ← contDiffOn_univ]
+  refine materialHessianPart_smooth H Complex.reCLM univ fun i j => ?_
+  let eCoord : EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] ℝ :=
+    (ContinuousLinearMap.proj (i, j) : (Fin n × Fin n → ℝ) →L[ℝ] ℝ).comp
+      (EuclideanSpace.equiv (Fin n × Fin n) ℝ).toContinuousLinearMap
+  have hEqIJ : (fun M : EuclideanSpace ℝ (Fin n × Fin n) => H M i j) =
+      fun M => Complex.ofRealCLM (eCoord M) := rfl
+  rw [hEqIJ]
+  exact (Complex.ofRealCLM.contDiff.comp eCoord.contDiff).contDiffOn
+
+theorem markParamToPolynomialMark_smooth :
+    PolynomialMarkSmooth (markParamToPolynomialMark (J := J) (n := n)) :=
+  { width := contDiff_fst.comp contDiff_fst
+    weight := contDiff_fst.comp (contDiff_snd.comp contDiff_fst)
+    frequency := (InnerProductSpace.toDual ℝ (E n)).toContinuousLinearMap.contDiff.comp
+      (contDiff_snd.comp (contDiff_snd.comp contDiff_fst))
+    damping := (matToBilin_smooth n).comp (contDiff_fst.comp (contDiff_fst.comp contDiff_snd))
+    chirp := (matToBilin_smooth n).comp (contDiff_snd.comp (contDiff_fst.comp contDiff_snd))
+    realCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
+      (contDiff_fst.comp (contDiff_snd.comp contDiff_snd))
+    imagCoeff := fun j => ((ContinuousLinearMap.proj j : (J → E (criticalDim n)) →L[ℝ] E (criticalDim n)).contDiff).comp
+      (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)) }
 
 /-- Pure Stage-A compact parameter box in `MarkParam J n`. -/
 def compactMarkBox (J : Type*) [Fintype J] (n : ℕ)
