@@ -498,7 +498,7 @@ private theorem continuous_norm_markHessianForm {n : ℕ} (part : ℂ →L[ℝ] 
       simpa only [sub_add_cancel] using ContinuousLinearMap.opNorm_add_le (A - B) B
     have h2 : ‖B‖ ≤ ‖A - B‖ + ‖A‖ := by
       have hB : B = -(A - B) + A := by abel
-      rw [hB]
+      conv_lhs => rw [hB]
       exact (ContinuousLinearMap.opNorm_add_le (-(A - B)) A).trans_eq
         (by rw [ContinuousLinearMap.opNorm_neg])
     exact abs_le.mpr ⟨by linarith, by linarith⟩
@@ -941,7 +941,7 @@ theorem cell_halfRadius_conditioning_bounds
             (continuousOn_finsetSum Finset.univ fun m _ ↦
               (hent (α := Fin 2) (β := Fin n) A_m hA i m).mul
                 (hent (α := Fin n) (β := Fin 2) B_m hB m l)).congr fun p _ ↦ by
-                  simp only [Matrix.mul_apply, dotProduct]
+                  simp only [Matrix.mul_apply]; rfl
         have hdiff := (hmul (hconj h1) h2).sub (hmul (hconj h2) h1)
         exact continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
           ((continuousOn_const (c := (2 * Complex.I)⁻¹)).mul
