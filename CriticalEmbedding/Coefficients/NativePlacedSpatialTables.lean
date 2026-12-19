@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
+import CriticalEmbedding.Coefficients.NativeMaterialTensorPullback
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
 import CriticalEmbedding.Coefficients.NativeActiveMaterialPartition
 import CriticalEmbedding.Coefficients.NativeSquaredMaterialPartition
@@ -1051,7 +1052,6 @@ theorem finite_material_lattice_window {S₀ : Type} [NormedAddCommGroup S₀]
   exact (bound r d (hr.trans le) hd v hv q hq x).trans_lt (small (r:ℝ) r.property hr v hv hV' q hq)
 
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Pull back a complete error covector along an actual coordinate change. The
 compact price contains its derivatives through order J and the derivatives of
 the two-slot stress transformation, hence the derivatives of the Jacobian
@@ -1094,53 +1094,57 @@ theorem compact_material_observer_error_price {S₀ : Type*} [NormedAddCommGroup
       _ ≤ ∑ _i∈Finset.range (J+1),C₁ :=
         Finset.sum_le_sum fun i hi => base () i (Nat.le_of_lt_succ (Finset.mem_range.mp hi)) x hx
       _ = _ := by simp [nsmul_eq_mul]
-  let lift := ContinuousLinearMap.compL ℝ S₀ S₀ ℝ
-  let cost := fun q : ℕ => ∑ i∈Finset.range (q+1),(q.choose i:ℝ)*
-    ((i.factorial:ℝ)*‖lift‖*T^i)*C₂
-  have nn (q : ℕ) : 0≤cost q := by
-    have tnn : 0≤T := zero_le_one.trans (le_max_left _ _)
-    exact Finset.sum_nonneg fun i _ => by dsimp only; positivity
-  let C := (∑ i∈Finset.range (J+1),cost i)+1
-  have cpos : 0<C := add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun i _=>nn i) zero_lt_one
-  refine ⟨C,cpos,?_⟩
+  let C : ℝ := (2 : ℝ) ^ J * ((J.factorial : ℝ) * T ^ J) * C₂ + 1
+  have tGeOne : (1 : ℝ) ≤ T := le_max_left _ _
+  have cpos : 0 < C := by
+    have hnn : 0 ≤ (2 : ℝ) ^ J * ((J.factorial : ℝ) * T ^ J) * C₂ := by
+      have : 0 ≤ T := zero_le_one.trans tGeOne
+      have : 0 ≤ C₂ := c₂.le
+      positivity
+    linarith
+  refine ⟨C, cpos, ?_⟩
   intro h sh q hq x hx b hb jets
-  let H := lift ∘ h
-  have sH : ContDiff ℝ ∞ H := lift.contDiff.comp sh
-  have fixed (i : ℕ) (hi : i≤q) : ‖iteratedFDeriv ℝ i H (R x)‖≤‖lift‖*b :=
-    (lift.norm_iteratedFDeriv_comp_left (sh.contDiffAt (x:=R x)) (by simp : (i:ℕ∞ω)≤∞)).trans
-      (mul_le_mul_of_nonneg_left (jets i hi) (norm_nonneg _))
-  have composed (i : ℕ) (hi : i≤q) :
-      ‖iteratedFDeriv ℝ i (H ∘ R) x‖≤((i.factorial:ℝ)*‖lift‖*T^i)*b := by
-    have bound := spatial_operator_comp_price R H oU isOpen_univ sr sH.contDiffOn x (KU hx)
-      (mem_univ _) J i (hi.trans hq) (‖lift‖*b) (fun j hj => fixed j (hj.trans hi))
-    apply bound.trans
-    have nonneg : 0≤spatialRowJetScale R x J := zero_le_one.trans (le_max_left _ _)
+  have hOp : WeightedJetBound q ⟨1, one_pos⟩ {x} (h ∘ R) ((J.factorial : ℝ) * T ^ J * b) := by
+    refine ⟨by have : 0 ≤ T := zero_le_one.trans tGeOne; positivity, ?_⟩
+    intro i hi y hy
+    obtain rfl := mem_singleton_iff.mp hy
+    have bound := spatial_operator_comp_price R h oU isOpen_univ sr sh.contDiffOn x (KU hx)
+      (mem_univ _) J i (hi.trans hq) b (fun j hj => jets j (hj.trans hi))
+    have nonneg : 0 ≤ spatialRowJetScale R x J := zero_le_one.trans (le_max_left _ _)
+    have hfac : (i.factorial : ℝ) ≤ (J.factorial : ℝ) := by
+      exact_mod_cast Nat.factorial_le (hi.trans hq)
+    have hpow : spatialRowJetScale R x J ^ i ≤ T ^ J :=
+      (pow_le_pow_left₀ nonneg (scale x hx) i).trans (pow_le_pow_right₀ tGeOne (hi.trans hq))
+    simp only [one_pow, one_mul]
     calc
-      _ ≤ (i.factorial:ℝ)*(‖lift‖*b)*T^i := mul_le_mul_of_nonneg_left
-        (pow_le_pow_left₀ nonneg (scale x hx) _) (by positivity)
-      _ = _ := by ring
-  have prod := norm_iteratedFDerivWithin_clm_apply (sH.comp_contDiffOn sr) sb oU.uniqueDiffOn (KU hx)
-    (by simp : (q:ℕ∞ω)≤∞)
-  rw [iteratedFDerivWithin_of_isOpen q oU (KU hx)] at prod
-  change ‖iteratedFDeriv ℝ q (fun z => (H (R z)) (back z)) x‖≤C*b
-  apply prod.trans
+      ‖iteratedFDeriv ℝ i (h ∘ R) x‖ ≤ (i.factorial : ℝ) * b * spatialRowJetScale R x J ^ i := bound
+      _ ≤ (J.factorial : ℝ) * b * T ^ J :=
+        mul_le_mul (mul_le_mul_of_nonneg_right hfac hb) hpow (pow_nonneg nonneg _) (by positivity)
+      _ = (J.factorial : ℝ) * T ^ J * b := by ring
+  have hBack : WeightedJetBound q ⟨1, one_pos⟩ {x} back C₂ := by
+    refine ⟨c₂.le, ?_⟩
+    intro i hi y hy
+    obtain rfl := mem_singleton_iff.mp hy
+    simp only [one_pow, one_mul]
+    exact hback () i (hi.trans hq) x hx
+  have hComp := weighted_jet_clm_composition (h ∘ R) back oU (sh.comp_contDiffOn sr) sb
+    (singleton_subset_iff.mpr (KU hx)) ⟨1, one_pos⟩ q hOp hBack
+  have hAt := hComp.2 q le_rfl x (mem_singleton x)
+  simp only [one_pow, one_mul] at hAt
+  have h2pow : (2 : ℝ) ^ q ≤ (2 : ℝ) ^ J := pow_le_pow_right₀ (by norm_num) hq
   calc
-    _ ≤ ∑ i∈Finset.range (q+1),((q.choose i:ℝ)*((i.factorial:ℝ)*‖lift‖*T^i)*C₂)*b := by
-      apply Finset.sum_le_sum
-      intro i hi
-      have iq := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
-      rw [iteratedFDerivWithin_of_isOpen i oU (KU hx),
-        iteratedFDerivWithin_of_isOpen (q-i) oU (KU hx)]
-      calc
-        _ ≤ ((q.choose i:ℝ)*(((i.factorial:ℝ)*‖lift‖*T^i)*b))*C₂ :=
-          mul_le_mul (mul_le_mul_of_nonneg_left (composed i iq) (by positivity))
-            (hback () (q-i) ((Nat.sub_le q i).trans hq) x hx) (norm_nonneg _)
-            (mul_nonneg (by positivity) ((norm_nonneg _).trans (composed i iq)))
-        _ = _ := by ring
-    _ = cost q*b := by dsimp only [cost]; rw [Finset.sum_mul]
-    _ ≤ C*b := mul_le_mul_of_nonneg_right
-      ((Finset.single_le_sum (fun i (_:i∈Finset.range (J+1))=>nn i)
-        (Finset.mem_range.mpr (Nat.lt_succ_of_le hq))).trans (le_add_of_nonneg_right zero_le_one)) hb
+    ‖iteratedFDeriv ℝ q (fun z => (h (R z)).comp (back z)) x‖
+        ≤ (2 : ℝ) ^ q * ((J.factorial : ℝ) * T ^ J * b) * C₂ := hAt
+    _ = ((2 : ℝ) ^ q * ((J.factorial : ℝ) * T ^ J) * C₂) * b := by ring
+    _ ≤ ((2 : ℝ) ^ J * ((J.factorial : ℝ) * T ^ J) * C₂) * b := by
+      apply mul_le_mul_of_nonneg_right _ hb
+      have : 0 ≤ T := zero_le_one.trans tGeOne
+      have : 0 ≤ C₂ := c₂.le
+      gcongr
+    _ ≤ C * b := by
+      apply mul_le_mul_of_nonneg_right _ hb
+      dsimp only [C]
+      linarith
 
 private theorem weighted_material_sum_jet {L Y : Type*} [Fintype L]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]

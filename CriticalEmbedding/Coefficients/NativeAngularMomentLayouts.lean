@@ -1287,7 +1287,7 @@ theorem MaterialHaarRoom.FrozenAngularJets.radial_moment_response
   have actual (θ:radialMomentBody arity):
       iteratedFDeriv ℝ m (fun u:Model=>response ((raw ∘ proj) (P.samplingRadius • read θ.val,(0:ℝ)),u)) Y=jets θ := by
     dsimp only [jets]
-    rw [P.sheetPolynomial_parameters]
+    rw [P.sheetPolynomial_parameters]; rfl
   simpa only [actual] using total
 
 
