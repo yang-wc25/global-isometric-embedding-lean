@@ -54,13 +54,13 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 section PhaseGermGlue
 
 variable {«ι» M : Type*} {n : ℕ} [Fintype «ι»]
-  [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
 
 local notation "X" => E n
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "IY" => 𝓘(ℝ, E (criticalDim n))
 
-omit [T2Space M] in
+omit [T2Space M] [CompactSpace M] in
 /-- Any `ContMDiff IM 𝓘(ℝ, ℝ) ∞` global scalar on `M` pulls back to a `ContDiffOn ℝ ∞` map on
 any subset of `(site.chart o).target`. -/
 theorem contMDiff_comp_chart_symm_contDiffOn
@@ -171,6 +171,7 @@ def materialGridCarrierSource_congr_germ
       unfold materialGridCenterCarrier
       dsimp only
       rw [haEq.eq_of_nhds, haEq.fderiv_eq]
+      rfl
     rw [hcarEq]
     exact S.centerCost
   spectrum := S.spectrum
@@ -275,7 +276,9 @@ theorem letterAttenuatedVelocityWindow_congr_phase_germ
       have him0 : actualVelocity (I := IM) (weightImagSlot W.weight (some a)) (e.symm y) = 0 :=
         actualVelocity_eq_zero_of_notMem_tsupport (fun h ↦ hyNot (Or.inr h))
       unfold fullIntegerVelocityOperators
-      simp only [hre0, him0, ContinuousLinearMap.zero_comp]
+      dsimp only
+      rw [hre0, him0]
+      simp only [ContinuousLinearMap.zero_comp, smul_zero, sub_self]
   choose U hUop hzU hUsub hUeq using hmodeNbhd
   let O' : Set X := O ∩ ⋂ a : Fin W.weight.count, U a
   have hO'op : IsOpen O' := hO.inter (isOpen_iInter_of_finite hUop)

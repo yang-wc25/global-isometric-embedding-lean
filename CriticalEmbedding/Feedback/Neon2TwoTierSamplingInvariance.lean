@@ -122,29 +122,31 @@ private lemma prepaid_book_losses_eq_closed (rawRates : Fin 3 → MixedInverseRa
     simp
   have h21 : (bk.2 1).loss = c.2.2.1 := by
     change max (K.mean 0).loss ((0 + ((2 : ℕ) : ℝ≥0) * K.primaryCount.loss) + (0 + ((bk.1 0).loss + _))) = _
-    dsimp only [c, closedBookLosses]
+    dsimp only
     rw [h10, hw0]
-    simp [closedBookLosses]
+    dsimp only [c, closedBookLosses]
+    simp
   have h11 : (bk.1 1).loss = c.2.2.2.1 := by
     change (0 + 0) + max (max (0 + K.primary.loss + (bk.2 1).loss) (0 + (bk.2 1).loss + K.primary.loss))
       (max (0 + K.primary.loss + (bk.2 1).loss) (0 + (bk.2 1).loss + K.primary.loss)) = _
-    dsimp only [c, closedBookLosses]
     rw [h21]
-    simp [closedBookLosses, add_comm _ K.primary.loss]
+    dsimp only [c, closedBookLosses]
+    simp [add_comm _ K.primary.loss]
   have h22 : (bk.2 2).loss = c.2.2.2.2.1 := by
     change max (K.mean 1).loss ((0 + ((3 : ℕ) : ℝ≥0) * K.primaryCount.loss) + (0 + ((bk.1 1).loss + _))) = _
-    dsimp only [c, closedBookLosses]
+    dsimp only
     rw [h11, hw1]
-    simp [closedBookLosses]
+    dsimp only [c, closedBookLosses]
+    simp
   have h12 : (bk.1 2).loss = c.2.2.2.2.2 := by
     change (0 + 0) + max
       (max (max (0 + K.primary.loss + (bk.2 2).loss) (0 + (bk.2 2).loss + K.primary.loss))
         (0 + (bk.2 1).loss + (bk.2 1).loss))
       (max (max (0 + K.primary.loss + (bk.2 2).loss) (0 + (bk.2 2).loss + K.primary.loss))
         (0 + (bk.2 1).loss + (bk.2 1).loss)) = _
-    dsimp only [c, closedBookLosses]
     rw [h22, h21]
-    simp [closedBookLosses, add_comm _ K.primary.loss]
+    dsimp only [c, closedBookLosses]
+    simp [add_comm _ K.primary.loss]
   exact ⟨h20, h10, h21, h11, h22, h12⟩
 
 omit [CompactSpace M] in
