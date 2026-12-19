@@ -711,7 +711,11 @@ theorem twoPartition_closed_ball_phase_jets
 
 /-- Band classification & coefficient floor for ANY word `m` supported in `pal₀ ∪ pal₁` under
 `twoPartitionWaveRegister` with `d₀ = √(h^e)` (Band 0 on `Sum.inl`) and `d₁ = √(h^(e + 2*par.β))`
-(Band 1 on `Sum.inr`). -/
+(Band 1 on `Sum.inr`):
+1. At the **common fine exponent `x = exp₀ + 2 * par.β`**, EVERY letter `l ∈ m.support` (left OR right!)
+   satisfies `h ^ (exp₀ + 2 * par.β) ≤ waves l` and `h ^ (2 * par.β) ≤ |(m l : ℝ) * (h ^ (exp₀ + 2 * par.β) / waves l)|`.
+2. At the **Band-0 coarse exponent `x = exp₀`**, if `m` is purely left (`∀ l ∈ m.support, ∃ j < k₀, l = .inl j`),
+   every letter satisfies `h ^ exp₀ ≤ waves l` and `1 ≤ |(m l : ℝ) * (h ^ exp₀ / waves l)|`. -/
 theorem twoPartition_word_band_and_coeff {n stage k₀ k₁ : ℕ}
     (par : PhysicalFeedbackParameters n stage) {h : ℝ} (hp : 0 < h) (h1 : h ≤ 1)
     (later : (ℕ ⊕ ℕ) → ℝ) (m : (ℕ ⊕ ℕ) →₀ ℤ)
@@ -720,18 +724,17 @@ theorem twoPartition_word_band_and_coeff {n stage k₀ k₁ : ℕ}
     let d₀ := Real.sqrt (h ^ exp₀)
     let d₁ := Real.sqrt (h ^ (exp₀ + 2 * par.β))
     let waves := twoPartitionWaveRegister k₀ k₁ d₀ d₁ later
-    let x := if ∃ l ∈ m.support, l.isRight then exp₀ + 2 * par.β else exp₀
-    (x = exp₀ ∨ x = exp₀ + 2 * par.β) ∧
-    ∀ l ∈ m.support,
-      h ^ x ≤ waves l ∧ h ^ (2 * par.β) ≤ |(m l : ℝ) * (h ^ x / waves l)| := by
+    (∀ l ∈ m.support,
+      h ^ (exp₀ + 2 * par.β) ≤ waves l ∧
+      h ^ (2 * par.β) ≤ |(m l : ℝ) * (h ^ (exp₀ + 2 * par.β) / waves l)|) ∧
+    ((∀ l ∈ m.support, l.isLeft) →
+      ∀ l ∈ m.support,
+        h ^ exp₀ ≤ waves l ∧ (1 : ℝ) ≤ |(m l : ℝ) * (h ^ exp₀ / waves l)|) := by
   classical
-  intro exp₀ d₀ d₁ waves x
+  intro exp₀ d₀ d₁ waves
   have hd₀ : d₀ ^ 2 = h ^ exp₀ := Real.sq_sqrt (Real.rpow_nonneg hp.le _)
   have hd₁ : d₁ ^ 2 = h ^ (exp₀ + 2 * par.β) := Real.sq_sqrt (Real.rpow_nonneg hp.le _)
-  have hBand : x = exp₀ ∨ x = exp₀ + 2 * par.β := by
-    dsimp only [x]; split_ifs <;> simp
-  refine ⟨hBand, fun l hl => ?_⟩
-  have hml : (1 : ℝ) ≤ |(m l : ℝ)| := by
+  have hmlOf (l : ℕ ⊕ ℕ) (hl : l ∈ m.support) : (1 : ℝ) ≤ |(m l : ℝ)| := by
     have hne : m l ≠ 0 := Finsupp.mem_support_iff.mp hl
     have habs : (1 : ℤ) ≤ |m l| := Int.one_le_abs hne
     exact_mod_cast habs
@@ -739,37 +742,38 @@ theorem twoPartition_word_band_and_coeff {n stage k₀ k₁ : ℕ}
     Real.rpow_le_rpow_of_exponent_ge hp h1 (by linarith only [par.beta_pos])
   have hβ1 : h ^ (2 * par.β) ≤ 1 :=
     Real.rpow_le_one hp.le h1 (by linarith only [par.beta_pos])
-  cases l with
-  | inl j =>
-    have hj : j < k₀ := hSupp (.inl j) hl
-    have hw : waves (.inl j) = h ^ exp₀ := by
-      simp only [waves, twoPartitionWaveRegister, if_pos hj, hd₀]
-    rw [hw]
-    have hle : h ^ x ≤ h ^ exp₀ := by
-      rcases hBand with hx | hx <;> rw [hx]
-      · exact le_rfl
-      · exact hSmall
-    refine ⟨hle, ?_⟩
-    have hRatio : h ^ (2 * par.β) ≤ h ^ x / h ^ exp₀ := by
-      rcases hBand with hx | hx <;> rw [hx]
-      · rw [div_self (Real.rpow_pos_of_pos hp _).ne']; exact hβ1
-      · rw [← Real.rpow_sub hp]
-        have hsub : exp₀ + 2 * par.β - exp₀ = 2 * par.β := by ring
-        rw [hsub]
-    have hPos : 0 ≤ h ^ x / h ^ exp₀ := div_nonneg (Real.rpow_nonneg hp.le _) (Real.rpow_nonneg hp.le _)
-    rw [abs_mul, abs_of_nonneg hPos]
-    exact hRatio.trans (le_mul_of_one_le_left hPos hml)
-  | inr k =>
-    have hk : k < k₁ := hSupp (.inr k) hl
-    have hw : waves (.inr k) = h ^ (exp₀ + 2 * par.β) := by
-      simp only [waves, twoPartitionWaveRegister, if_pos hk, hd₁]
-    have hx : x = exp₀ + 2 * par.β := by
-      dsimp only [x]
-      exact if_pos ⟨.inr k, hl, rfl⟩
-    rw [hw, hx]
-    refine ⟨le_rfl, ?_⟩
-    rw [div_self (Real.rpow_pos_of_pos hp _).ne', mul_one]
-    exact hβ1.trans hml
+  refine ⟨fun l hl => ?_, fun hLeft l hl => ?_⟩
+  · cases l with
+    | inl j =>
+      have hj : j < k₀ := hSupp (.inl j) hl
+      have hw : waves (.inl j) = h ^ exp₀ := by
+        simp only [waves, twoPartitionWaveRegister, if_pos hj, hd₀]
+      rw [hw]
+      have hdiv : h ^ (exp₀ + 2 * par.β) / h ^ exp₀ = h ^ (2 * par.β) := by
+        rw [← Real.rpow_sub hp]; congr 1; ring
+      refine ⟨hSmall, ?_⟩
+      rw [hdiv, abs_mul, abs_of_nonneg (Real.rpow_nonneg hp.le _)]
+      exact le_mul_of_one_le_left (Real.rpow_nonneg hp.le _) (hmlOf (.inl j) hl)
+    | inr k =>
+      have hk : k < k₁ := hSupp (.inr k) hl
+      have hw : waves (.inr k) = h ^ (exp₀ + 2 * par.β) := by
+        simp only [waves, twoPartitionWaveRegister, if_pos hk, hd₁]
+      rw [hw]
+      refine ⟨le_rfl, ?_⟩
+      rw [div_self (Real.rpow_pos_of_pos hp _).ne', mul_one]
+      exact hβ1.trans (hmlOf (.inr k) hl)
+  · cases l with
+    | inl j =>
+      have hj : j < k₀ := hSupp (.inl j) hl
+      have hw : waves (.inl j) = h ^ exp₀ := by
+        simp only [waves, twoPartitionWaveRegister, if_pos hj, hd₀]
+      rw [hw]
+      refine ⟨le_rfl, ?_⟩
+      rw [div_self (Real.rpow_pos_of_pos hp _).ne', mul_one]
+      exact hmlOf (.inl j) hl
+    | inr k =>
+      have hfalse := hLeft (.inr k) hl
+      simp at hfalse
 
 /-- **Two-Partition Union-Palette `MaterialGridCarrierSource`**:
 Generalizes `ReachedGaussianPartition.charged_material_grid_source_with_wavelengths` to ANY word
@@ -1039,14 +1043,14 @@ theorem twoPartition_grid_carrier_from_paid_rows
           let pal₁ := fourierCellPrimaryPalette installed P cover₁ o (nativeGridPaletteWindow site origins b o idx)
           ∀ t, 0 < t → (w₀ : ℝ) ≤ 2 * t → PurchasedNormalRowBounds N metric J winAnchor t Rrow K →
           ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ (degree : ℝ) →
-            let x := if ∃ l ∈ m.support, l.isRight then exp₀ + 2 * par.β else exp₀
+            ∀ (x : ℝ), (x = exp₀ ∨ x = exp₀ + 2 * par.β) →
+            (∀ l ∈ m.support, state.amplitude ^ x ≤ waves l) →
             ∀ Δ : ℝ, state.amplitude ^ par.detLoss ≤ (C : ℝ) * Δ →
             let ξ := twoPartitionObservedFrequency site.chart geom₀ geom₁ other obs center
             let nominal := ∑ l ∈ m.support, ((m l : ℝ) * (state.amplitude ^ x / waves l)) • ξ l
             ∀ (reference : StrongDual ℝ (E n)), ‖reference‖ ≤ (degree : ℝ) * (value * T) →
               ‖nominal - reference‖ ≤ (budget.spectralFraction tensor dual basis rates : ℝ) * Δ →
             ∀ e : row.ker ≃ₗᵢ[ℝ] F₁, 2 * Δ ≤ |(materialGridCenterMatrix tensor dual basis row e reference).det| →
-              (∀ l ∈ m.support, state.amplitude ^ (2 * par.β) ≤ |(m l : ℝ) * (state.amplitude ^ x / waves l)|) ∧
               (materialGridCenterCarrier installed o m x center = Complex.ofRealCLM.comp nominal) ∧
                 ∃ data : MaterialGridCarrierSource installed tensor dual basis rates budget J o m center
                   (materialGridRadius n b) x Δ,
@@ -1061,18 +1065,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
     w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other later exp₀ d₀ d₁ waves phase₁ installed
     cover₀ layout₀ named₀ cover₁ layout₁ named₁ bounded₀ bounded₁ δ B hB compare carried
     origins b o idx collar mesh occupied seen anchor hit ownIdx N winAnchor obs back frame ident center
-    row pal₀ pal₁ t ht fit prices m hSupp hMass x Δ reserve ξ nominal ref refCap close e det
-  have hSuppBound : ∀ l ∈ m.support, match l with | .inl j => j < U₀.weight.count | .inr k => k < P.weight.count := by
-    intro l hl
-    rcases Finset.mem_union.mp (hSupp hl) with hl₀ | hl₁
-    · obtain ⟨a, _, eqn⟩ := Finset.mem_image.mp hl₀
-      rw [cover_primary_eq_inl cover₀ named₀ a] at eqn
-      subst l; exact a.isLt
-    · obtain ⟨k, _, eqn⟩ := Finset.mem_image.mp hl₁
-      rw [cover_primary_eq_inr cover₁ named₁ k] at eqn
-      subst l; exact k.isLt
-  obtain ⟨band, coeff⟩ := twoPartition_word_band_and_coeff par state.positive state.small.le later m hSuppBound
-  have widthBand (l : ℕ ⊕ ℕ) (hl : l ∈ m.support) : state.amplitude ^ x ≤ waves l := (coeff l hl).1
+    row pal₀ pal₁ t ht fit prices m hSupp hMass x band widthBand Δ reserve ξ nominal ref refCap close e det
   let ell := Real.sqrt (state.amplitude ^ x)
   have windows₀ := std.feedback_windows exp par C.property reserve band
   have hpΔ := windows₀.1
@@ -1146,7 +1139,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
     bounded₀ bounded₁ dual basis rates budget orderPos x Δ O frame ident hSupp hMass op entry hOtarget
     (limits.2.2.1.trans limits.2.1) leΔ widthBand p₁ p₂ pN pθ
   obtain ⟨same, data, nom, frm, str, _, basisRead⟩ := actual.2 ref refCap close e det pr physical
-  exact ⟨fun l hl => (coeff l hl).2, same, data, nom, frm, str, basisRead⟩
+  exact ⟨same, data, nom, frm, str, basisRead⟩
 
 end TwoPartitionCarrierSource
 
@@ -1941,6 +1934,25 @@ private theorem det_eq_of_room_eq
       (twoPartitionActualKernelCoords (R p₂).packet y₂ hv₂) ξ).det := by
   subst hp; subst hy; rfl
 
+private theorem materialGridCenterMatrix_smul_det
+    {n q : ℕ} {S : Type} {Idx F : Type*} [Fintype Idx] [DecidableEq Idx]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (dual : Basis Idx ℝ (StrongDual ℝ (E n))) (basis : Basis Idx ℝ F)
+    (B : S →L[ℝ] CriticalEmbedding.E q) (frame : B.ker ≃ₗᵢ[ℝ] F)
+    (c : ℝ) (ξ : StrongDual ℝ (E n)) :
+    (materialGridCenterMatrix j₀ dual basis B frame (c • ξ)).det =
+      c ^ Fintype.card Idx * (materialGridCenterMatrix j₀ dual basis B frame ξ).det := by
+  rw [materialGridCenterMatrix_registered, materialGridCenterMatrix_registered]
+  have hMat : nativeRegisteredPencilMatrix j₀ dual (fun i => (frame.symm (basis i) : S)) (c • ξ) =
+      c • nativeRegisteredPencilMatrix j₀ dual (fun i => (frame.symm (basis i) : S)) ξ := by
+    ext i l
+    simp only [nativeRegisteredPencilMatrix, Matrix.smul_apply, smul_eq_mul,
+      coordinatePencilOperator_apply, mixedStressCovector, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.id_apply, ContinuousLinearMap.smul_apply]
+  rw [hMat, Matrix.det_smul, smul_eq_mul]
+
 /-- **End-to-End Two-Partition Carrier Oracle from Joint-LLL Packets**:
 Given ONE pre-state `(rates, budget)` and ONE joint Band-0 ⊕ Band-1 draw `(packets₀, packets₁)`
 avoiding all `registeredClusterTests zone` determinant failures (as elected by
@@ -2110,12 +2122,11 @@ theorem twoPartition_carrier_from_joint_packets
             (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
               (some sg, letters) ∈ registeredClusterTests zone →
               let word := quarticOccurrenceWord sg letters
-              let fast := decide (∃ l ∈ word.support, fine l = true)
               ∃ a ∈ word.support, ∃ visible : ref a a ∈ (roomOf a).packet.window,
                 let frame := twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible
                 gain * state.amplitude ^ par.detLoss <
                   |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
-                    (∑ k ∈ word.support, ((word k : ℝ) * (waveB fast / waveB (fine k))) • rf a k (draw k))).det|) →
+                    (∑ k ∈ word.support, ((word k : ℝ) * (waveB true / waveB (fine k))) • rf a k (draw k))).det|) →
             ∀ (other : (ℕ ⊕ ℕ) → M → ℝ) (later : (ℕ ⊕ ℕ) → ℝ),
               let d₀ : {u : ℝ // 0 < u} := ⟨Real.sqrt (state.amplitude ^ blockExponent stage),
                 Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
@@ -2142,10 +2153,12 @@ theorem twoPartition_carrier_from_joint_packets
                     let center := nativeGridCenter (origins o) d₀ idx
                     ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
                       (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-                      let x := if ∃ l ∈ m.support, l.isRight then blockExponent stage + 2 * par.β else blockExponent stage
                       let Δ := state.amplitude ^ par.detLoss / (Cdet : ℝ)
                       Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
-                        (materialGridRadius n d₀) x Δ) := by
+                        (materialGridRadius n d₀) (blockExponent stage + 2 * par.β) Δ) ∧
+                      (m.support ⊆ pal₀ →
+                        Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
+                          (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
   classical
   intro T Btrans
   obtain ⟨A, hA, P₀, hP, carrierFromPaid⟩ := twoPartition_grid_carrier_from_paid_rows
@@ -2214,7 +2227,7 @@ theorem twoPartition_carrier_from_joint_packets
   let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
   let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ coarseWin₁ hSrc₁
   refine ⟨twoPartitionPhaseRegister src₀ phase₁ other, cover₀, cover₁, ?_⟩
-  intro origins o idx occupied seen pal₀ pal₁ center m hSupp hMass hTwo x Δ
+  intro origins o idx occupied seen pal₀ pal₁ center m hSupp hMass hTwo Δ
   obtain ⟨mNode, hMapEq, hNodeMem, hHitNode, hZoneNode, hReg⟩ :=
     hWords origins o idx occupied seen m hSupp hMass
   obtain ⟨sg, ℓ, hTested, hWordEq, _⟩ := hReg hTwo
@@ -2302,40 +2315,39 @@ theorem twoPartition_carrier_from_joint_packets
   let ξ := twoPartitionObservedFrequency site.chart
     (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀)
     (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) other obs center
-  let nominal := ∑ l ∈ m.support, ((m l : ℝ) * (state.amplitude ^ x / waves l)) • ξ l
-  have hNomNorm : ‖nominal‖ ≤ (4 : ℝ) * (value * T) := by
-    have hSuppBound : ∀ l ∈ m.support, match l with | .inl j => j < U₀.weight.count | .inr k => k < P₀.weight.count := by
-      intro l hl
-      rcases Finset.mem_union.mp (hSupp hl) with hl₀ | hl₁
-      · obtain ⟨u, _, eqn⟩ := Finset.mem_image.mp hl₀
-        rw [cover_primary_eq_inl cover₀ (fun _ => rfl) u] at eqn
-        subst l; exact u.isLt
-      · obtain ⟨k, _, eqn⟩ := Finset.mem_image.mp hl₁
-        rw [cover_primary_eq_inr cover₁ (fun _ => rfl) k] at eqn
-        subst l; exact k.isLt
-    obtain ⟨_, hCoeff⟩ := twoPartition_word_band_and_coeff par state.positive state.small.le later m hSuppBound
-    have hJets := twoPartition_closed_ball_phase_jets R₀ E₀ R₁ E₁ src₀
-      (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ src₁
-      (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁
-      w₀ w₁ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other waves cover₀ layout₀ (fun _ => rfl)
-      cover₁ layout₁ (fun _ => rfl) δc Ac hAc hCmp carried origins d₀ o idx hCollar hMesh occupied seen
-      J value hBoundGeom₀ hBoundGeom₁ m hSupp
+  have hSuppBound : ∀ l ∈ m.support, match l with | .inl j => j < U₀.weight.count | .inr k => k < P₀.weight.count := by
+    intro l hl
+    rcases Finset.mem_union.mp (hSupp hl) with hl₀ | hl₁
+    · obtain ⟨u, _, eqn⟩ := Finset.mem_image.mp hl₀
+      rw [cover_primary_eq_inl cover₀ (fun _ => rfl) u] at eqn
+      subst l; exact u.isLt
+    · obtain ⟨k, _, eqn⟩ := Finset.mem_image.mp hl₁
+      rw [cover_primary_eq_inr cover₁ (fun _ => rfl) k] at eqn
+      subst l; exact k.isLt
+  have hJetsAll := twoPartition_closed_ball_phase_jets R₀ E₀ R₁ E₁ src₀
+    (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ src₁
+    (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁
+    w₀ w₁ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other waves cover₀ layout₀ (fun _ => rfl)
+    cover₁ layout₁ (fun _ => rfl) δc Ac hAc hCmp carried origins d₀ o idx hCollar hMesh occupied seen
+    J value hBoundGeom₀ hBoundGeom₁ m hSupp
+  have hNomNormOf (xVal : ℝ) (hFastX : ∀ l ∈ m.support, state.amplitude ^ xVal ≤ waves l) :
+      ‖∑ l ∈ m.support, ((m l : ℝ) * (state.amplitude ^ xVal / waves l)) • ξ l‖ ≤ (4 : ℝ) * (value * T) := by
     have hCtrIn : center ∈ Metric.closedBall center (materialGridRadius n d₀) :=
       Metric.mem_closedBall_self (materialGridRadius_pos n d₀).le
     have hTnn : 0 ≤ T := zero_le_one.trans (atlas.integerPacketTransitionCost_spec windows.window windows.closed windows.inside J).1
-    have hPosW : 0 < state.amplitude ^ x := Real.rpow_pos_of_pos state.positive _
+    have hPosW : 0 < state.amplitude ^ xVal := Real.rpow_pos_of_pos state.positive _
     apply (norm_sum_le _ _).trans
     calc
-      ∑ l ∈ m.support, ‖((m l : ℝ) * (state.amplitude ^ x / waves l)) • ξ l‖
+      ∑ l ∈ m.support, ‖((m l : ℝ) * (state.amplitude ^ xVal / waves l)) • ξ l‖
           ≤ ∑ l ∈ m.support, |(m l : ℝ)| * (value * T) := by
         apply Finset.sum_le_sum
         intro l hl
-        have hfl := (hCoeff l hl).1
+        have hfl := hFastX l hl
         have hpos := hPosW.trans_le hfl
         have hrat := (div_le_one hpos).mpr hfl
         have hξl : ‖ξ l‖ ≤ value * T := by
-          rw [← ((hJets l hl).2 center hCtrIn).1]
-          have hb := ((hJets l hl).2 center hCtrIn).2 1 le_rfl (by omega)
+          rw [← ((hJetsAll l hl).2 center hCtrIn).1]
+          have hb := ((hJetsAll l hl).2 center hCtrIn).2 1 le_rfl (by omega)
           simpa only [norm_iteratedFDeriv_one, pow_one] using hb
         rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg (div_nonneg hPosW.le hpos.le)]
         exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) hrat) hξl (norm_nonneg _) (abs_nonneg _)
@@ -2484,55 +2496,7 @@ theorem twoPartition_carrier_from_joint_packets
     omega
   let gridBasis : row.ker ≃ₗᵢ[ℝ] E n :=
     ((stdOrthonormalBasis ℝ row.ker).reindex (finCongr hDimKer)).repr
-  -- Compare the tested donor covector `ξ_donor` (in `owner a`'s chart) with `nominal` (in `o`'s chart)
-  -- Let `ξ_tested := ∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB fast / waveB (fine k))) • rf a k (draw k)`
-  -- and `ξ_pulled := ξ_tested.comp (fderiv ℝ back center)`.
-  let fastB := decide (∃ l ∈ mNode.support, fine l = true)
-  let ξ_tested : StrongDual ℝ (E n) :=
-    ∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB fastB / waveB (fine k))) • rf a k (draw k)
-  let ξ_pulled : StrongDual ℝ (E n) := ξ_tested.comp (fderiv ℝ back center)
-  -- Check `fastB` matches `x`
-  have hFastEq : waveB fastB = state.amplitude ^ x := by
-    have hExIff : (∃ l ∈ mNode.support, fine l = true) ↔ (∃ l ∈ m.support, l.isRight) := by
-      constructor
-      · rintro ⟨k, hk, hfk⟩
-        cases k with
-        | inl _ => simp [fine] at hfk
-        | inr k₁ => exact ⟨encode (.inr k₁), (hNodeMem (.inr k₁) hk).1, rfl⟩
-      · rintro ⟨l, hl, hR⟩
-        have hSuppBound : l ∈ pal₀ ∪ pal₁ := hSupp hl
-        cases l with
-        | inl _ => simp at hR
-        | inr k =>
-          rcases Finset.mem_union.mp hSuppBound with hl₀ | hl₁
-          · obtain ⟨u, _, eqn⟩ := Finset.mem_image.mp hl₀
-            rw [cover_primary_eq_inl cover₀ (fun _ => rfl) u] at eqn
-            cases eqn
-          · obtain ⟨u, _, eqn⟩ := Finset.mem_image.mp hl₁
-            rw [cover_primary_eq_inr cover₁ (fun _ => rfl) u] at eqn
-            have hkEq : k = u.val := Sum.inr.inj eqn.symm
-            subst hkEq
-            have hIn : (Sum.inr (ticket₁.symm u) : Node) ∈ mNode.support := by
-              have : encode (.inr (ticket₁.symm u)) = .inr u.val := by
-                simp only [encode, Sum.elim_inr, Equiv.apply_symm_apply]
-              by_contra hnot
-              have h0 : m (.inr u.val) = 0 := by
-                rw [← hMapEq, ← this, Finsupp.mapDomain_apply (by
-                  rintro (a' | a') (b' | b') heq
-                  · exact congrArg Sum.inl (ticket₀.injective (Fin.ext (Sum.inl.inj heq)))
-                  · cases heq
-                  · cases heq
-                  · exact congrArg Sum.inr (ticket₁.injective (Fin.ext (Sum.inr.inj heq))))]
-                exact Finsupp.notMem_support_iff.mp hnot
-              exact (Finsupp.mem_support_iff.mp hl) h0
-            exact ⟨.inr (ticket₁.symm u), hIn, rfl⟩
-    dsimp only [waveB, fastB, x]
-    by_cases hR : ∃ l ∈ m.support, l.isRight
-    · have hL : ∃ l ∈ mNode.support, fine l = true := hExIff.mpr hR
-      simp [hR, hL]
-    · have hL : ¬ ∃ l ∈ mNode.support, fine l = true := fun h => hR (hExIff.mp h)
-      simp [hR, hL]
-  -- Bound `‖nominal - ξ_pulled‖` and `‖ξ_tested‖`
+  -- Bound pairwise frequency drift between `ξ (encode k)` and `(rf a k (draw k)).comp (fderiv ℝ back center)`
   let cutA : ℝ := match a with
     | .inl _ => Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / state.amplitude ^ par.β))
     | .inr _ => Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / state.amplitude ^ par.β))
@@ -2882,37 +2846,12 @@ theorem twoPartition_carrier_from_joint_packets
     | inr k₁ =>
       simp only [waves, twoPartitionWaveRegister, encode, Sum.elim_inr, if_pos (ticket₁ k₁).isLt,
         waveB, fine, Sum.elim_inr, ↓reduceIte, d₁, Real.sq_sqrt (Real.rpow_nonneg state.positive.le _)]
-  have hNomEqNode : nominal =
-      ∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB fastB / waveB (fine k))) • ξ (encode k) := by
-    dsimp only [nominal]
-    rw [← hSupportImg, Finset.sum_image (fun x _ y _ h => hEncInj h)]
-    refine Finset.sum_congr rfl fun k hk => ?_
-    rw [(hNodeMem k hk).2, hFastEq, hWaveMatch k]
-  have hPulledEqNode : ξ_pulled =
-      ∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB fastB / waveB (fine k))) •
-        (rf a k (draw k)).comp (fderiv ℝ back center) := by
-    dsimp only [ξ_pulled, ξ_tested]
-    ext v
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_sum', Finset.sum_apply,
-      ContinuousLinearMap.coe_smul', Pi.smul_apply]
   have hMassNode : (∑ k ∈ mNode.support, |(mNode k : ℝ)|) ≤ 4 := by
     have hSumEq : (∑ k ∈ mNode.support, |(mNode k : ℝ)|) = ∑ l ∈ m.support, |(m l : ℝ)| := by
       rw [← hSupportImg, Finset.sum_image (fun x _ y _ h => hEncInj h)]
       exact Finset.sum_congr rfl fun k hk => by rw [(hNodeMem k hk).2]
     rw [hSumEq]; exact hMass
-  have hFastestNode (k : Node) (hk : k ∈ mNode.support) : waveB fastB ≤ waveB (fine k) := by
-    cases k with
-    | inl k₀ =>
-      dsimp only [waveB, fine, Sum.elim_inl]
-      split_ifs
-      · exact Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [par.beta_pos])
-      · exact le_rfl
-    | inr k₁ =>
-      have hEx : ∃ l ∈ mNode.support, fine l = true := ⟨.inr k₁, hk, rfl⟩
-      simp only [waveB, fastB, fine, Sum.elim_inr, decide_eq_true hEx, ↓reduceIte, le_rfl]
-  have hWavePos : 0 < waveB fastB := by
-    dsimp only [waveB]; split_ifs <;> exact Real.rpow_pos_of_pos state.positive _
-  -- Check the smallness of `driftFee * (halo / w₀)` from `exists_charged_lattice_reference_entry_with_span`
+  -- Check the smallness of `driftFee * (halo / w₀)` from `exists_registered_cluster_transfer_entry`
   have hDetPow : (state.amplitude ^ (2 * par.β)) ^ n * state.amplitude ^ par.η =
       state.amplitude ^ par.detLoss := by
     rw [← Real.rpow_mul_natCast state.positive.le, ← Real.rpow_add state.positive]
@@ -2942,13 +2881,6 @@ theorem twoPartition_carrier_from_joint_packets
         mul_le_mul_of_nonneg_right hTolFrac (Real.rpow_nonneg state.positive.le _)
       _ = frac * Δ := by dsimp only [Δ]; ring
   have hHaloRatioNN : 0 ≤ halo / (w₀ : ℝ) := by dsimp only [halo]; positivity
-  -- Bound `‖nominal - ξ_pulled‖ ≤ frac * Δ` and `‖nominal - ξ_pulled‖ ≤ 1`
-  have hNomSubPulled : ‖nominal - ξ_pulled‖ ≤ 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by
-    rw [hNomEqNode, hPulledEqNode]
-    exact material_word_reference_difference mNode 4 (waveB fastB) (fun k => waveB (fine k))
-      (fun k => ξ (encode k)) (fun k => (rf a k (draw k)).comp (fderiv ℝ back center))
-      ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)))
-      hWavePos hFastestNode hMassNode (by positivity) (fun k hk => (hPairDrift k hk).1)
   have hCoeffPartLe : 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) ≤ driftFee * (halo / (w₀ : ℝ)) := by
     have hle : 4 * (freqFee * Btrans + value * Btrans ^ 3) ≤ driftFee := by
       dsimp only [driftFee]; nlinarith only [hKrow, hRrow]
@@ -2956,43 +2888,7 @@ theorem twoPartition_carrier_from_joint_packets
       4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)))
           = (4 * (freqFee * Btrans + value * Btrans ^ 3)) * (halo / (w₀ : ℝ)) := by ring
       _ ≤ driftFee * (halo / (w₀ : ℝ)) := mul_le_mul_of_nonneg_right hle hHaloRatioNN
-  have hCloseFrac : ‖nominal - ξ_pulled‖ ≤ frac * Δ :=
-    hNomSubPulled.trans (hCoeffPartLe.trans hDriftLeFracDelta)
-  have hCloseOne : ‖nominal - ξ_pulled‖ ≤ 1 :=
-    hNomSubPulled.trans (hCoeffPartLe.trans hDriftLe1)
-  -- Bound `‖ξ_pulled‖ ≤ 4 * ((value + 1) * T)`
   have hTge1 : 1 ≤ T := (atlas.integerPacketTransitionCost_spec windows.window windows.closed windows.inside J).1
-  have hPulledCap : ‖ξ_pulled‖ ≤ (4 : ℝ) * ((value + 1) * T) := by
-    have htri : ‖ξ_pulled‖ ≤ ‖nominal‖ + ‖nominal - ξ_pulled‖ := by
-      have h1 := norm_sub_le nominal (nominal - ξ_pulled)
-      simpa only [sub_sub_cancel] using h1
-    nlinarith only [htri, hNomNorm, hCloseOne, hTge1]
-  -- Bound `‖ξ_tested‖ ≤ capDet`
-  have hTestedCap : ‖ξ_tested‖ ≤ capDet := by
-    dsimp only [ξ_tested]
-    apply (norm_sum_le _ _).trans
-    calc
-      ∑ k ∈ mNode.support, ‖((mNode k : ℝ) * (waveB fastB / waveB (fine k))) • rf a k (draw k)‖
-          ≤ ∑ k ∈ mNode.support, |(mNode k : ℝ)| *
-              (value * Btrans + (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by
-        apply Finset.sum_le_sum
-        intro k hk
-        have hfl := hFastestNode k hk
-        have hpos := hWavePos.trans_le hfl
-        have hrat : waveB fastB / waveB (fine k) ≤ 1 := (div_le_one hpos).mpr hfl
-        rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg (div_nonneg hWavePos.le hpos.le)]
-        exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) hrat) (hPairDrift k hk).2
-          (norm_nonneg _) (abs_nonneg _)
-      _ = (∑ k ∈ mNode.support, |(mNode k : ℝ)|) *
-            (value * Btrans + (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) :=
-        (Finset.sum_mul ..).symm
-      _ ≤ 4 * (value * Btrans + (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) :=
-        mul_le_mul_of_nonneg_right hMassNode (by positivity)
-      _ = 4 * (value * Btrans) + 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by ring
-      _ ≤ capDet := by
-        dsimp only [capDet]
-        linarith only [hCoeffPartLe, hDriftLe1]
-  -- Transfer the donor determinant lower bound `gain * h^detLoss < |det|` to `2 * Δ ≤ |det(row, gridBasis, ξ_pulled)|`
   let legA : ℝ := Ac * ((2 * ((n : ℝ) + 1)) * (d₀ : ℝ))
   have hLegCutLeHalo : legA + cutA ≤ halo := by
     have hG := hPaidSpan (if a.isRight then blockExponent stage + 2 * par.β else blockExponent stage)
@@ -3047,69 +2943,201 @@ theorem twoPartition_carrier_from_joint_packets
           simpa only [anchor, hr] using hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1
         exact (R₁ a₁.1.val).normal.inside ((R₁ a₁.1.val).packet.inDomain hWinA)
     exact (site.chart (owner a)).right_inv hTgtA
-  have hDonorDet : rowFee * (chartFee * (2 * Δ) + Krow * (Rrow * (legA + cutA)) + ‖ξ_tested - ξ_tested‖) ≤
-      |(materialGridCenterMatrix j₀ dual basis (N_anc.row (centers a))
-        (twoPartitionActualKernelCoords
-          (match anchor with | .inl u => (R₀ (room₀ u).val).packet | .inr k => (R₁ (room₁ k).val).packet)
-          (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1)) ξ_tested).det| := by
-    have hLHS : rowFee * (chartFee * (2 * Δ) + Krow * (Rrow * (legA + cutA)) + ‖ξ_tested - ξ_tested‖) ≤
-        gain * state.amplitude ^ par.detLoss := by
-      rw [sub_self, norm_zero, add_zero]
-      have hΔpos : 0 ≤ Δ := div_nonneg (Real.rpow_nonneg state.positive.le _) Cdet.property.le
-      have hGainEq : gain * state.amplitude ^ par.detLoss = rowFee * (chartFee * (2 * Δ) + 2 * Δ) := by
-        dsimp only [gain, Δ]; ring
-      rw [hGainEq]
-      apply mul_le_mul_of_nonneg_left _ (zero_le_one.trans hRowFee)
-      linarith only [hMotionLeDelta, hΔpos]
-    have hStrictEq : gain * state.amplitude ^ par.detLoss <
+  -- Shared carrier builder parameterized by `useFine : Bool` (`true` = fine `e + 2β`, `false` = Band-0 coarse `e`)
+  have hMakeCarrier (useFine : Bool)
+      (hFastestNode : ∀ k ∈ mNode.support, waveB useFine ≤ waveB (fine k))
+      (hFastestWord : ∀ l ∈ m.support, state.amplitude ^ (if useFine then blockExponent stage + 2 * par.β else blockExponent stage) ≤ waves l)
+      (hStrictUse : gain * state.amplitude ^ par.detLoss <
+        |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a))
+          (twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visibleA)
+          (∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB useFine / waveB (fine k))) • rf a k (draw k))).det|) :
+      Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
+        (materialGridRadius n d₀) (if useFine then blockExponent stage + 2 * par.β else blockExponent stage) Δ) := by
+    let xUse := if useFine then blockExponent stage + 2 * par.β else blockExponent stage
+    have hxBand : xUse = blockExponent stage ∨ xUse = blockExponent stage + 2 * par.β := by
+      cases useFine <;> simp [xUse]
+    have hWaveEqX : waveB useFine = state.amplitude ^ xUse := by
+      cases useFine <;> rfl
+    have hWavePos : 0 < waveB useFine := by
+      rw [hWaveEqX]; exact Real.rpow_pos_of_pos state.positive _
+    let nomUse : StrongDual ℝ (E n) :=
+      ∑ l ∈ m.support, ((m l : ℝ) * (state.amplitude ^ xUse / waves l)) • ξ l
+    let ξ_tested : StrongDual ℝ (E n) :=
+      ∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB useFine / waveB (fine k))) • rf a k (draw k)
+    let ξ_pulled : StrongDual ℝ (E n) := ξ_tested.comp (fderiv ℝ back center)
+    have hNomEqNode : nomUse =
+        ∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB useFine / waveB (fine k))) • ξ (encode k) := by
+      dsimp only [nomUse]
+      rw [← hSupportImg, Finset.sum_image (fun x _ y _ h => hEncInj h)]
+      refine Finset.sum_congr rfl fun k hk => ?_
+      rw [(hNodeMem k hk).2, hWaveEqX, hWaveMatch k]
+    have hPulledEqNode : ξ_pulled =
+        ∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB useFine / waveB (fine k))) •
+          (rf a k (draw k)).comp (fderiv ℝ back center) := by
+      dsimp only [ξ_pulled, ξ_tested]
+      ext v
+      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_sum', Finset.sum_apply,
+        ContinuousLinearMap.coe_smul', Pi.smul_apply]
+    have hNomSubPulled : ‖nomUse - ξ_pulled‖ ≤ 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by
+      rw [hNomEqNode, hPulledEqNode]
+      exact material_word_reference_difference mNode 4 (waveB useFine) (fun k => waveB (fine k))
+        (fun k => ξ (encode k)) (fun k => (rf a k (draw k)).comp (fderiv ℝ back center))
+        ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)))
+        hWavePos hFastestNode hMassNode (by positivity) (fun k hk => (hPairDrift k hk).1)
+    have hCloseFrac : ‖nomUse - ξ_pulled‖ ≤ frac * Δ :=
+      hNomSubPulled.trans (hCoeffPartLe.trans hDriftLeFracDelta)
+    have hCloseOne : ‖nomUse - ξ_pulled‖ ≤ 1 :=
+      hNomSubPulled.trans (hCoeffPartLe.trans hDriftLe1)
+    have hNomNorm : ‖nomUse‖ ≤ (4 : ℝ) * (value * T) := hNomNormOf xUse hFastestWord
+    have hPulledCap : ‖ξ_pulled‖ ≤ (4 : ℝ) * ((value + 1) * T) := by
+      have htri : ‖ξ_pulled‖ ≤ ‖nomUse‖ + ‖nomUse - ξ_pulled‖ := by
+        have h1 := norm_sub_le nomUse (nomUse - ξ_pulled)
+        simpa only [sub_sub_cancel] using h1
+      nlinarith only [htri, hNomNorm, hCloseOne, hTge1]
+    have hTestedCap : ‖ξ_tested‖ ≤ capDet := by
+      dsimp only [ξ_tested]
+      apply (norm_sum_le _ _).trans
+      calc
+        ∑ k ∈ mNode.support, ‖((mNode k : ℝ) * (waveB useFine / waveB (fine k))) • rf a k (draw k)‖
+            ≤ ∑ k ∈ mNode.support, |(mNode k : ℝ)| *
+                (value * Btrans + (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by
+          apply Finset.sum_le_sum
+          intro k hk
+          have hfl := hFastestNode k hk
+          have hpos := hWavePos.trans_le hfl
+          have hrat : waveB useFine / waveB (fine k) ≤ 1 := (div_le_one hpos).mpr hfl
+          rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg (div_nonneg hWavePos.le hpos.le)]
+          exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) hrat) (hPairDrift k hk).2
+            (norm_nonneg _) (abs_nonneg _)
+        _ = (∑ k ∈ mNode.support, |(mNode k : ℝ)|) *
+              (value * Btrans + (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) :=
+          (Finset.sum_mul ..).symm
+        _ ≤ 4 * (value * Btrans + (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) :=
+          mul_le_mul_of_nonneg_right hMassNode (by positivity)
+        _ = 4 * (value * Btrans) + 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by ring
+        _ ≤ capDet := by
+          dsimp only [capDet]
+          linarith only [hCoeffPartLe, hDriftLe1]
+    have hDonorDet : rowFee * (chartFee * (2 * Δ) + Krow * (Rrow * (legA + cutA)) + ‖ξ_tested - ξ_tested‖) ≤
         |(materialGridCenterMatrix j₀ dual basis (N_anc.row (centers a))
           (twoPartitionActualKernelCoords
             (match anchor with | .inl u => (R₀ (room₀ u).val).packet | .inr k => (R₁ (room₁ k).val).packet)
             (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1)) ξ_tested).det| := by
-      cases a with
-      | inl a₀ =>
-        have hr : room₀ (ticket₀ a₀) = a₀.1 := by simp [room₀, ticket₀, lay₀]
-        have hDetEq := det_eq_of_room_eq (R := R₀) dual basis (congrArg Subtype.val hr.symm) hRefAA
-          visibleA (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1) ξ_tested
-        simpa only [hDetEq] using hDetStrict
-      | inr a₁ =>
-        have hr : room₁ (ticket₁ a₁) = a₁.1 := by simp [room₁, ticket₁, lay₁]
-        have hDetEq := det_eq_of_room_eq (R := R₁) dual basis (congrArg Subtype.val hr.symm) hRefAA
-          visibleA (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1) ξ_tested
-        simpa only [hDetEq] using hDetStrict
-    exact hLHS.trans hStrictEq.le
-  have hDetAtCenter : 2 * Δ ≤ |(materialGridCenterMatrix j₀ dual basis row gridBasis ξ_pulled).det| := by
-    exact detTransfer site rfl rfl o ownIdx N_anc
-      (match anchor with | .inl u => (R₀ (room₀ u).val).center | .inr k => (R₁ (room₁ k).val).center)
-      (centers a) center (w₀ : ℝ) (legA + cutA)
-      (match anchor with | .inl u => (R₀ (room₀ u).val).packet.window | .inr k => (R₁ (room₁ k).val).packet.window)
-      hNStress hSeenCenter hRowInfo.1 hRowInfo.2.2.2.2.1 hWinDom hRowInfo.2.2.2.1 hRowInfo.2.1
-      hRowInfo.2.2.2.2.2 w₀ Rrow Krow J w₀.property hRowAnchor hMotionLe1
-      (twoPartitionActualKernelCoords
-        (match anchor with | .inl u => (R₀ (room₀ u).val).packet | .inr k => (R₁ (room₁ k).val).packet)
-        (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1))
-      gridBasis ξ_tested ξ_tested hTestedCap hTestedCap Δ hDonorDet
-  -- Invoke `carrierFromPaid` with `reference := ξ_pulled`
-  have hPaid := carrierFromPaid c s small blocks g₁ F regular μ low hμ one state source std exp hAmpRow
-    ph wv own₀ own₁ _ _ _ _ _ _ _ _ R₀ E₀ R₁ E₁ U₀ P₀ src₀
-    (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ src₁
-    (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ w₀ w₁ width₀ hwLe
-    bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other later cover₀ layout₀ (fun _ => rfl)
-    cover₁ layout₁ (fun _ => rfl) (fun u => (hBoundGeom₀ u).trans (by linarith))
-    (fun k => (hBoundGeom₁ k).trans (by linarith)) δc Ac hAc hCmp carried origins d₀ o idx
-    hCollar hMesh occupied seen anchor hHitAnchor w₀ w₀.property (by linarith [w₀.property])
-    hRowAnchor m hSupp hMass Δ hΔReserve ξ_pulled hPulledCap hCloseFrac gridBasis hDetAtCenter
-  obtain ⟨_, _, data, _, _, _, _⟩ := hPaid
-  exact ⟨data⟩
+      have hLHS : rowFee * (chartFee * (2 * Δ) + Krow * (Rrow * (legA + cutA)) + ‖ξ_tested - ξ_tested‖) ≤
+          gain * state.amplitude ^ par.detLoss := by
+        rw [sub_self, norm_zero, add_zero]
+        have hΔpos : 0 ≤ Δ := div_nonneg (Real.rpow_nonneg state.positive.le _) Cdet.property.le
+        have hGainEq : gain * state.amplitude ^ par.detLoss = rowFee * (chartFee * (2 * Δ) + 2 * Δ) := by
+          dsimp only [gain, Δ]; ring
+        rw [hGainEq]
+        apply mul_le_mul_of_nonneg_left _ (zero_le_one.trans hRowFee)
+        linarith only [hMotionLeDelta, hΔpos]
+      have hStrictEq : gain * state.amplitude ^ par.detLoss <
+          |(materialGridCenterMatrix j₀ dual basis (N_anc.row (centers a))
+            (twoPartitionActualKernelCoords
+              (match anchor with | .inl u => (R₀ (room₀ u).val).packet | .inr k => (R₁ (room₁ k).val).packet)
+              (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1)) ξ_tested).det| := by
+        cases a with
+        | inl a₀ =>
+          have hr : room₀ (ticket₀ a₀) = a₀.1 := by simp [room₀, ticket₀, lay₀]
+          have hDetEq := det_eq_of_room_eq (R := R₀) dual basis (congrArg Subtype.val hr.symm) hRefAA
+            visibleA (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1) ξ_tested
+          simpa only [hDetEq] using hStrictUse
+        | inr a₁ =>
+          have hr : room₁ (ticket₁ a₁) = a₁.1 := by simp [room₁, ticket₁, lay₁]
+          have hDetEq := det_eq_of_room_eq (R := R₁) dual basis (congrArg Subtype.val hr.symm) hRefAA
+            visibleA (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1) ξ_tested
+          simpa only [hDetEq] using hStrictUse
+      exact hLHS.trans hStrictEq.le
+    have hDetAtCenter : 2 * Δ ≤ |(materialGridCenterMatrix j₀ dual basis row gridBasis ξ_pulled).det| := by
+      exact detTransfer site rfl rfl o ownIdx N_anc
+        (match anchor with | .inl u => (R₀ (room₀ u).val).center | .inr k => (R₁ (room₁ k).val).center)
+        (centers a) center (w₀ : ℝ) (legA + cutA)
+        (match anchor with | .inl u => (R₀ (room₀ u).val).packet.window | .inr k => (R₁ (room₁ k).val).packet.window)
+        hNStress hSeenCenter hRowInfo.1 hRowInfo.2.2.2.2.1 hWinDom hRowInfo.2.2.2.1 hRowInfo.2.1
+        hRowInfo.2.2.2.2.2 w₀ Rrow Krow J w₀.property hRowAnchor hMotionLe1
+        (twoPartitionActualKernelCoords
+          (match anchor with | .inl u => (R₀ (room₀ u).val).packet | .inr k => (R₁ (room₁ k).val).packet)
+          (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1))
+        gridBasis ξ_tested ξ_tested hTestedCap hTestedCap Δ hDonorDet
+    have hPaid := carrierFromPaid c s small blocks g₁ F regular μ low hμ one state source std exp hAmpRow
+      ph wv own₀ own₁ _ _ _ _ _ _ _ _ R₀ E₀ R₁ E₁ U₀ P₀ src₀
+      (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ src₁
+      (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ w₀ w₁ width₀ hwLe
+      bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other later cover₀ layout₀ (fun _ => rfl)
+      cover₁ layout₁ (fun _ => rfl) (fun u => (hBoundGeom₀ u).trans (by linarith))
+      (fun k => (hBoundGeom₁ k).trans (by linarith)) δc Ac hAc hCmp carried origins d₀ o idx
+      hCollar hMesh occupied seen anchor hHitAnchor w₀ w₀.property (by linarith [w₀.property])
+      hRowAnchor m hSupp hMass xUse hxBand hFastestWord Δ hΔReserve ξ_pulled hPulledCap hCloseFrac
+      gridBasis hDetAtCenter
+    obtain ⟨_, data, _, _, _, _⟩ := hPaid
+    exact ⟨data⟩
+  -- Instantiate (1) Uniform Fine (`x = blockExponent stage + 2 * par.β`) AND (2) Band-0 Coarse (`x = blockExponent stage`)
+  obtain ⟨hWordFine, hWordCoarse⟩ := twoPartition_word_band_and_coeff par state.positive state.small.le later m hSuppBound
+  refine ⟨?_, ?_⟩
+  · refine hMakeCarrier true ?_ (fun l hl => (hWordFine l hl).1) hDetStrict
+    intro k _
+    cases k with
+    | inl _ =>
+      exact Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [par.beta_pos])
+    | inr _ => exact le_rfl
+  · intro hSuppLeft
+    have hAllLeftWord : ∀ l ∈ m.support, l.isLeft := by
+      intro l hl
+      obtain ⟨u, _, eqn⟩ := Finset.mem_image.mp (hSuppLeft hl)
+      rw [cover_primary_eq_inl cover₀ (fun _ => rfl) u] at eqn
+      subst l; rfl
+    have hAllLeftNode : ∀ k ∈ mNode.support, fine k = false := by
+      intro k hk
+      cases k with
+      | inl _ => rfl
+      | inr k₁ =>
+        have hBad := hAllLeftWord (encode (.inr k₁)) (hNodeMem (.inr k₁) hk).1
+        simp [encode] at hBad
+    have hStrictCoarse : gain * state.amplitude ^ par.detLoss <
+        |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a))
+          (twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visibleA)
+          (∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB false / waveB (fine k))) • rf a k (draw k))).det| := by
+      let cPow : ℝ := state.amplitude ^ (2 * par.β)
+      have hcPos : 0 < cPow := Real.rpow_pos_of_pos state.positive _
+      have hcLe1 : cPow ≤ 1 := Real.rpow_le_one state.positive.le state.small.le (by linarith only [par.beta_pos])
+      have hVecEq :
+          (∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB true / waveB (fine k))) • rf a k (draw k)) =
+          cPow • (∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB false / waveB (fine k))) • rf a k (draw k)) := by
+        rw [Finset.smul_sum]
+        refine Finset.sum_congr rfl fun k hk => ?_
+        rw [hAllLeftNode k hk, smul_smul]
+        congr 1
+        dsimp only [waveB, cPow]
+        simp only [Bool.false_eq_true, ↓reduceIte, div_self (Real.rpow_pos_of_pos state.positive _).ne', mul_one]
+        have hdiv : state.amplitude ^ (blockExponent stage + 2 * par.β) / state.amplitude ^ blockExponent stage =
+            state.amplitude ^ (2 * par.β) := by
+          rw [← Real.rpow_sub state.positive]; congr 1; ring
+        rw [hdiv, mul_comm]
+      have hDetScale :
+          |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a))
+            (twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visibleA)
+            (∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB true / waveB (fine k))) • rf a k (draw k))).det| ≤
+          |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a))
+            (twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visibleA)
+            (∑ k ∈ mNode.support, ((mNode k : ℝ) * (waveB false / waveB (fine k))) • rf a k (draw k))).det| := by
+        rw [hVecEq, materialGridCenterMatrix_smul_det, abs_mul, abs_pow, abs_of_pos hcPos]
+        exact mul_le_of_le_one_left (abs_nonneg _) (pow_le_one₀ hcPos.le hcLe1)
+      exact hDetStrict.trans_le hDetScale
+    refine hMakeCarrier false ?_ (fun l hl => (hWordCoarse hAllLeftWord l hl).1) hStrictCoarse
+    intro k hk
+    rw [hAllLeftNode k hk]
 
 /-- **Simultaneous Four-Stage Carrier Corollary**:
-Any multi-letter word `m` from ANY of the four two-scale quartic return sets
-- Stage `0` (`selectedReturnWordSet pal₀ 2 mask f₀`),
-- Stage `1` (`selectedReturnWordSet pal₀ 3 mask f₁`),
-- Cross-stage `R` (`selectedReturnWordSet (pal₀ ∪ pal₁) 2 mask fR`),
-- Stage `2` `U_4` (`selectedReturnWordSet (pal₀ ∪ pal₁) 4 mask f₂`),
-satisfies `m.support ⊆ pal₀ ∪ pal₁` and `(∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4`, hence immediately
-receives a `MaterialGridCarrierSource` from ONE call to `twoPartition_carrier_from_joint_packets`! -/
+Given a coarse Band-0 carrier oracle (`exp₀` at arbitrary high order `J₀`, e.g. `max order_t (J₂ + 3 + depth)`)
+and a uniform fine carrier oracle (`exp₀ + 2 * β` at order `J₁`, covering ALL words in `pal₀ ∪ pal₁`
+including pure-left words in Stage 2!), simultaneously supplies `MaterialGridCarrierSource` for ALL FOUR
+two-scale quartic stages:
+- Stage `0` (`selectedReturnWordSet pal₀ 2 mask f₀`) at **`exp₀`**,
+- Stage `1` (`selectedReturnWordSet pal₀ 3 mask f₁`) at **`exp₀`**,
+- Cross-stage `R` (`selectedReturnWordSet (pal₀ ∪ pal₁) 2 mask fR`) at **`exp₀ + 2 * β`**,
+- Stage `2` `U_4` (`selectedReturnWordSet (pal₀ ∪ pal₁) 4 mask f₂`) at **`exp₀ + 2 * β`**!
+Polymorphic in `pal₀, pal₁` so it supports both standard `nativeGridPaletteWindow` and enlarged halo palettes. -/
 theorem twoPartition_all_four_stages_carrier_sources
     {n q : ℕ} {L M : Type*} {S : Type} {BIdx F₁ : Type*}
     [Fintype L] [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
@@ -3119,39 +3147,37 @@ theorem twoPartition_all_four_stages_carrier_sources
     (installed : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
     (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (dual : Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Basis BIdx ℝ F₁)
-    (rates : MixedInverseRates) (budget : MaterialGridKernelCosts) (J : ℕ)
-    (o : L) (center : E n) (rad exp₀ β Δ : ℝ)
+    (rates₀ rates₁ : MixedInverseRates) (budget₀ budget₁ : MaterialGridKernelCosts) (J₀ J₁ : ℕ)
+    (o : L) (center : E n) (rad exp₀ β Δ₀ Δ₁ : ℝ)
     (pal₀ pal₁ : Finset (ℕ ⊕ ℕ)) (mask : Set (E n))
-    (oracle : ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
+    (oracleCoarse : ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ →
       (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-      let x := if ∃ l ∈ m.support, l.isRight then exp₀ + 2 * β else exp₀
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J o m center rad x Δ))
+      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₀ budget₀ J₀ o m center rad exp₀ Δ₀))
+    (oracleFine : ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
+      (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
+      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₁ budget₁ J₁ o m center rad (exp₀ + 2 * β) Δ₁))
     (f₀ f₁ fR f₂ : E n → E n → E n → ((ℕ ⊕ ℕ) →₀ ℤ) →₀ ℂ) :
     (∀ m ∈ selectedReturnWordSet pal₀ 2 mask f₀, 2 ≤ m.support.card →
-      let x := if ∃ l ∈ m.support, l.isRight then exp₀ + 2 * β else exp₀
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J o m center rad x Δ)) ∧
+      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₀ budget₀ J₀ o m center rad exp₀ Δ₀)) ∧
     (∀ m ∈ selectedReturnWordSet pal₀ 3 mask f₁, 2 ≤ m.support.card →
-      let x := if ∃ l ∈ m.support, l.isRight then exp₀ + 2 * β else exp₀
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J o m center rad x Δ)) ∧
+      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₀ budget₀ J₀ o m center rad exp₀ Δ₀)) ∧
     (∀ m ∈ selectedReturnWordSet (pal₀ ∪ pal₁) 2 mask fR, 2 ≤ m.support.card →
-      let x := if ∃ l ∈ m.support, l.isRight then exp₀ + 2 * β else exp₀
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J o m center rad x Δ)) ∧
+      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₁ budget₁ J₁ o m center rad (exp₀ + 2 * β) Δ₁)) ∧
     (∀ m ∈ selectedReturnWordSet (pal₀ ∪ pal₁) 4 mask f₂, 2 ≤ m.support.card →
-      let x := if ∃ l ∈ m.support, l.isRight then exp₀ + 2 * β else exp₀
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J o m center rad x Δ)) := by
+      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₁ budget₁ J₁ o m center rad (exp₀ + 2 * β) Δ₁)) := by
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro m hm h2
     obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracle m (hS.trans Finset.subset_union_left) (hM.trans (by norm_num)) h2
+    exact oracleCoarse m hS (hM.trans (by norm_num)) h2
   · intro m hm h2
     obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracle m (hS.trans Finset.subset_union_left) (hM.trans (by norm_num)) h2
+    exact oracleCoarse m hS (hM.trans (by norm_num)) h2
   · intro m hm h2
     obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracle m hS (hM.trans (by norm_num)) h2
+    exact oracleFine m hS (hM.trans (by norm_num)) h2
   · intro m hm h2
     obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracle m hS (hM.trans (by norm_num)) h2
+    exact oracleFine m hS (hM.trans (by norm_num)) h2
 
 end FourStageCarrierOracle
 

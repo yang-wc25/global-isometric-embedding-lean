@@ -1124,9 +1124,8 @@ theorem twoPartition_registered_material_moment_word_cost
         (shape₂ : R₂.packet.arity = fun j => arity₂ j + 1),
       ∀ {Letter : Type*} [DecidableEq Letter] (word : Letter →₀ ℤ) (fine : Letter → Bool),
         (∑ l ∈ word.support, |(word l : ℝ)|) ≤ 4 → ∀ a ∈ word.support, ∀ b ∈ word.support, a ≠ b →
-        let fast := decide (∃ l ∈ word.support, fine l = true)
         let wave := fun t : Bool => if t then h ^ (blockExponent stage + 2 * par.β) else h ^ (blockExponent stage)
-        let coeff := fun l => (word l : ℝ) * (wave fast / wave (fine l))
+        let coeff := fun l => (word l : ℝ) * (wave true / wave (fine l))
         let raw₁ := frozen_mean_jet R₁.normal (A.frozen.mark, A.frozen.action) z₁
         let raw₂ := frozen_mean_jet R₂.normal (B₂.frozen.mark, B₂.frozen.action) z₂
         let angle₁ := radialMomentCommonRead R₁.packet.sheet R₁.packet.arity arity₁ shape₁
@@ -1146,9 +1145,12 @@ theorem twoPartition_registered_material_moment_word_cost
   classical
   intro Idx templ
   obtain ⟨ε₀, openThreshold, order, dimension, po, pd, positive, registeredDual, rows, charged⟩ :=
-    bank.registered_moment_word_cost
+    OriginalTerminalTemplates.registered_room_pair_cost
+      (book := twoPartitionHalfRadius cbk rp) (anchors := bank)
       (fun i side room => (cbk.template i side room).quadraticWindows_smaller (windows i side room)
-        (r / 2) (half_pos rp) (half_le_self rp.le)) (half_pos rp) spatial
+        (r / 2) (half_pos rp) (half_le_self rp.le))
+      (fun _ _ _ => inferInstance) (fun _ _ _ => nativeSamplingUnitBall_compact _)
+      (half_pos rp) spatial
   have convertCell (u : Idx) :
       ∃ fee : ℝ, 1 ≤ fee ∧ ∀ w ∈ (templ u).window u.2.2.2,
         ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
@@ -1182,11 +1184,61 @@ theorem twoPartition_registered_material_moment_word_cost
   obtain ⟨fee, hfee, paid⟩ := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
   refine ⟨fee, hfee, ?_⟩
   intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
-    transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine mass a ha b hb distinct
-    fast wave coeff raw₁ raw₂ angle₁ angle₂ f₁ f₂ frame shift
+    transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine _mass a ha b hb _distinct
+    wave coeff raw₁ raw₂ angle₁ angle₂ f₁ f₂ frame shift
   let idx : Idx := ⟨i₁, true, A.live.room, A.live.center⟩
-  have original := paid stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
-    arity₁ arity₂ shape₁ shape₂ word fine mass a ha b hb distinct shift
+  let ρ₀ := h ^ (2 * par.β)
+  have hCoeffFloor (l : Letter) (hl : l ∈ word.support) : ρ₀ ≤ |coeff l| := by
+    have hml : (1 : ℝ) ≤ |(word l : ℝ)| := by exact_mod_cast Int.one_le_abs (Finsupp.mem_support_iff.mp hl)
+    dsimp only [coeff, wave, ρ₀]
+    cases fine l
+    · have hdiv : h ^ (blockExponent stage + 2 * par.β) / h ^ (blockExponent stage) = h ^ (2 * par.β) := by
+        rw [← Real.rpow_sub hp]; congr 1; ring
+      simp only [Bool.false_eq_true, ↓reduceIte, hdiv, abs_mul, abs_of_nonneg (Real.rpow_nonneg hp.le _)]
+      exact le_mul_of_one_le_left (Real.rpow_nonneg hp.le _) hml
+    · simp only [↓reduceIte, div_self (Real.rpow_pos_of_pos hp _).ne', mul_one]
+      exact (Real.rpow_le_one hp.le hs (by linarith only [par.beta_pos])).trans hml
+  have paidPair := paid stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
+    shift (coeff a) (coeff b) ρ₀ (Real.rpow_pos_of_pos hp _) (hCoeffFloor a ha) (hCoeffFloor b hb)
+  let event : Set ((nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₁) j₀ g
+      (originalCutoffBody atlas chart i₁)) a => nativeSamplingUnitBall a) (R₁.packet.sheet j) (R₁.packet.arity j)) ×
+    (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+      weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₂) j₀ g
+      (originalCutoffBody atlas chart i₂)) a => nativeSamplingUnitBall a) (R₂.packet.sheet k) (R₂.packet.arity k))) :=
+    {u |
+      let u₁ := nativeRadialSourceSplit _ (A.take u.1).val
+      let u₂ := nativeRadialSourceSplit _ (B₂.take u.2).val
+      |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (shift + ((1 + radius * (u₁.2 + 1 / 2)) * coeff a) • A.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₁ radius u₁.1 +
+          ((1 + radius * (u₂.2 + 1 / 2)) * coeff b) • transport (B₂.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₂ radius u₂.1))).det| ≤
+        (conversion * gain) * ρ₀ ^ n * h ^ par.η}
+  have proj := material_radial_moment_pair_price R₁.packet.sheet R₂.packet.sheet
+    R₁.packet.arity arity₁ R₂.packet.arity arity₂ shape₁ shape₂ j k event
+  have hPowEq : (conversion * gain) * ρ₀ ^ n * h ^ par.η = (conversion * gain) * h ^ par.detLoss := by
+    dsimp only [ρ₀, PhysicalFeedbackParameters.detLoss]
+    rw [← Real.rpow_mul_natCast hp.le, mul_assoc, ← Real.rpow_add hp]
+    congr 2 <;> ring
+  let key₁ := R₁.packet.key j ∘ angle₁
+  let key₂ := R₂.packet.key k ∘ angle₂
+  have sameEv : {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
+      |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} =
+      Prod.map key₁ key₂ ⁻¹' event := by
+    ext x
+    simp only [event, Set.mem_preimage, Set.mem_setOf_eq, Prod.map_apply, f₁, f₂, smul_smul,
+      mul_comm (coeff a), mul_comm (coeff b), hPowEq, key₁, key₂, Function.comp_apply]
+  have original : ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
+      {x | |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} ≤
+      ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
+        (fee * h ^ (min (1 / (2 * (order : ℝ))) (1 / (4 * (n : ℝ))) * par.η - 2 * (dimension : ℝ) * par.β)) := by
+    rw [sameEv]
+    exact proj.trans (mul_le_mul_of_nonneg_left paidPair
+      (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg))
   let stem : A.live.room.val.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
     ⟨(A.live.mark, A.live.action), A.live.inCore, A.live.orthogonal⟩
   have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
@@ -1284,9 +1336,8 @@ theorem twoPartition_charged_mixed_test_price
         else fun _ => 0
       ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Letter), (some sg, letters) ∈ registeredClusterTests zone →
         let word := quarticOccurrenceWord sg letters
-        let fast := decide (∃ l ∈ word.support, fine l = true)
         let wave := fun t : Bool => if t then h₀ ^ (blockExponent stage + 2 * par.β) else h₀ ^ (blockExponent stage)
-        let coeff := fun l => (word l : ℝ) * (wave fast / wave (fine l))
+        let coeff := fun l => (word l : ℝ) * (wave true / wave (fine l))
         ∃ a ∈ word.support, ∃ b ∈ word.support, a ≠ b ∧
           ∃ visible : ref a a ∈ (R a).packet.window,
           let frame := twoPartitionActualKernelCoords (R a).packet (ref a a) visible
@@ -1306,7 +1357,7 @@ theorem twoPartition_charged_mixed_test_price
   obtain ⟨fee, costPos, paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
   refine ⟨fee, costPos, ?_⟩
   intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape fine
-    centers halo coord zone ref idv chartRead freq sg letters tested word fast wave coeff
+    centers halo coord zone ref idv chartRead freq sg letters tested word wave coeff
   have multiple : 1 < word.support.card := (Finset.mem_filter.mp tested).2.2
   obtain ⟨a, ha, b, hb, distinct⟩ := Finset.one_lt_card.mp multiple
   have visible (l k : Letter) (hl : l ∈ word.support) (hk : k ∈ word.support) :
@@ -1505,12 +1556,11 @@ theorem exists_twoPartition_charged_mixed_grid_packets
           ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
             (some sg, letters) ∈ registeredClusterTests zone →
             let word := quarticOccurrenceWord sg letters
-            let fast := decide (∃ l ∈ word.support, fine l = true)
             ∃ a ∈ word.support, ∃ visible : ref a a ∈ (roomOf a).packet.window,
               let frame := twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible
               gain * h₀ ^ par.detLoss <
                 |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
-                  (∑ k ∈ word.support, ((word k : ℝ) * (wave fast / wave (fine k))) • rf a k (draw k))).det| := by
+                  (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (draw k))).det| := by
   classical
   obtain ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, price⟩ :=
     twoPartition_charged_mixed_test_price rp bank dual basis windows smoothShape spatial
@@ -1552,9 +1602,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     if ok : ref (first e) (first e) ∈ (roomOf (first e)).packet.window then
       ((twoPartitionActualKernelCoords (roomOf (first e)).packet (ref (first e) (first e)) ok).symm (basis j) : S)
     else 0
-  let fastest := fun e : QuarticStratumTest Node => match e.1 with
-    | none => wave false
-    | some sg => wave (decide (∃ k ∈ (quarticOccurrenceWord sg e.2).support, fine k = true))
+  let fastest := fun _ : QuarticStratumTest Node => wave true
   have measures (e : QuarticStratumTest Node) (k : Node) : Measurable (rf (first e) k) := by
     by_cases vis : ref (first e) k ∈ (roomOf k).packet.window
     · simpa only [rf, vis, ↓reduceIte] using (chartRead (first e) k).continuous.measurable.comp
@@ -1678,7 +1726,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     cases a with
     | inl a => exact ordinaryPassed (.inl a) ha
     | inr b => exact ordinaryPassed (.inr b) ha
-  · intro sg letters tested word fast
+  · intro sg letters tested word
     let a := (original sg letters tested).choose
     have ha := (original sg letters tested).choose_spec
     obtain ⟨b, _, _, visible, _, _⟩ := ha.2
@@ -1709,7 +1757,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     have hSumEq :
         (∑ k ∈ word.support, ((word k : ℝ) * (fastest (some sg, letters) / wave (fine k))) •
           freqMatch (some sg, letters) k (drawMatch k)) =
-        (∑ k ∈ word.support, ((word k : ℝ) * (wave fast / wave (fine k))) •
+        (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) •
           rf a k (drawGoal k)) :=
       Finset.sum_congr rfl fun k _ => by
         rw [hTermEq k]
