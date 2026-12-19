@@ -410,7 +410,7 @@ theorem band0HighOrderModeRate_loss_le
     let sourceₛ := (bookₛ.1 t.castSucc).positiveRate
     mixedRate.loss ≤ (sourceₛ.times offerₛ.2).loss →
     (band0HighOrderModeRate (q := q) (t := t) j β basis site r m₀ rawRates cost J₂ fixed growth mixedRate).loss ≤
-      (bookₛ.2 (t.val + 1)).loss := by
+      (bookₛ.2 t.succ).loss := by
   intro depthₛ grade₀ ratesₛ pricesₛ countₛ bookₛ offerₛ sourceₛ hmixed
   let windowsₛ : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
   let singleCount := historyFineCellRate «ι» n pricesₛ.primaryCount
@@ -432,10 +432,10 @@ theorem band0HighOrderModeRate_loss_le
       (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤
       (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ)
         (sourceₛ.times offerₛ.2)).loss := by
-    change ((0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + (0 + mixedRate.loss)) ≤
-      ((0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + (0 + (sourceₛ.times offerₛ.2).loss))
-    exact add_le_add le_rfl (add_le_add le_rfl hmixed)
-  have hBookSlot : (bookₛ.2 (t.val + 1)).loss =
+    change (0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + mixedRate.loss ≤
+      (0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + (sourceₛ.times offerₛ.2).loss
+    exact add_le_add le_rfl hmixed
+  have hBookSlot : (bookₛ.2 t.succ).loss =
       max (cost.mean t).loss
         (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ)
           (sourceₛ.times offerₛ.2)).loss := by
@@ -784,6 +784,7 @@ theorem twoBand_return_slots
       ⟨sourceₛ.value_nonneg site.positive.le dp.le _ _, le_rfl⟩
     have proportional : f ≤ sourceₛ.value site.amplitude site.δ tauₛ t.val *
         offerₛ.2.value site.amplitude site.δ 0 1 := by
+      dsimp only [sourceₛ, bookₛ]
       rw [prepaidGridBook_stage (κ := Reg) («ι» := «ι») (q := q) (M := M)
         j β basis m₀ depthₛ ratesₛ pricesₛ (nativeGridCountRate «ι» n) t.castSucc]
       exact bound
@@ -1139,8 +1140,8 @@ theorem enlarged_history_fine_return_loss
       j β basis (ratesₛ t.castSucc) grade₀ depthₛ (pricesₛ.det t.castSucc)).2
   apply le_trans _ (le_max_right _ _)
   change ((n : ℝ≥0) + cost.primaryCount.loss) + (sourceₛ.loss + growth) ≤
-    (0 + ((t.val + 2 : ℕ) : ℝ≥0) * cost.primaryCount.loss) + (0 + (sourceₛ.loss + offerₛ.2.loss))
-  rw [zero_add, zero_add, hword]
+    (0 + ((t.val + 2 : ℕ) : ℝ≥0) * cost.primaryCount.loss) + (sourceₛ.loss + offerₛ.2.loss)
+  rw [zero_add, hword]
   have hCntR : (n : ℝ) + (depthₛ : ℝ) ≤ (cost.primaryCount.loss : ℝ) := by exact_mod_cast hCnt
   have hGrR : (growth : ℝ) ≤ 2 * (depthₛ : ℝ) + 3 := by
     have := NNReal.coe_le_coe.mpr hgrowth
@@ -1188,7 +1189,7 @@ theorem enlargedBand0HighOrderModeRate_loss_le
     mixedRate.loss ≤ (sourceₛ.times offerₛ.2).loss →
     (enlargedBand0HighOrderModeRate (q := q) (t := t) j β basis site r m₀ rawRates cost
       R_harm J₂ fixed growth mixedRate).loss ≤
-      (bookₛ.2 (t.val + 1)).loss := by
+      (bookₛ.2 t.succ).loss := by
   intro depthₛ grade₀ ratesₛ pricesₛ countₛ bookₛ offerₛ sourceₛ hmixed
   have hSingle := enlarged_history_fine_return_loss (q := q) (t := t) j β basis site r m₀ rawRates cost
     hCnt R_harm hgrowth
@@ -1196,10 +1197,10 @@ theorem enlargedBand0HighOrderModeRate_loss_le
       (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤
       (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ)
         (sourceₛ.times offerₛ.2)).loss := by
-    change ((0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + (0 + mixedRate.loss)) ≤
-      ((0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + (0 + (sourceₛ.times offerₛ.2).loss))
-    exact add_le_add le_rfl (add_le_add le_rfl hmixed)
-  have hBookSlot : (bookₛ.2 (t.val + 1)).loss =
+    change (0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + mixedRate.loss ≤
+      (0 + ((t.val + 2 : ℕ) : ℝ≥0) * pricesₛ.primaryCount.loss) + (sourceₛ.times offerₛ.2).loss
+    exact add_le_add le_rfl hmixed
+  have hBookSlot : (bookₛ.2 t.succ).loss =
       max (cost.mean t).loss
         (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ)
           (sourceₛ.times offerₛ.2)).loss := by
