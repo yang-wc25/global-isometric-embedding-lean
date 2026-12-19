@@ -5581,11 +5581,12 @@ private abbrev native_prepaid_template_columns
         simp only [amps,div_pow,Real.sq_sqrt hd.le,Finset.sum_div]
       _ = 1 := div_self hd.ne'
   let perSite := fun (site:↥sites) (atSite:par y∈tsupport (part site)) =>
-    let obs := par ⁻¹' pad ∩ V
-    let hyObs : y∈obs := ⟨interior_subset (ray.choose_spec.2.1 base),hy⟩
-    let family := native_physical_signed_parameter_window Tile jg gm gmPos coords K C D₁ E₀ μ L
-      i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
-      obs inter_subset_right (fun _ h=>h.1) y hyObs site atSite
+    let activeFamily := fun (t:↥(tags site)) (bit:Bool) =>
+      native_active_template_physical_family Tile jg gm gmPos coords K C D₁ E₀ μ L
+        i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
+        site t bit y hy atSite
+    let siteMargin := native_prepaid_signed_kernel_margin Tile jg gm coords K C D₁ E₀ μ L
+      i₀ l₀ compact cn cd ce epos resc bought site
     let T := ↥(tags site)
     letI : Nonempty T := by
       obtain ⟨t,ht⟩ := (info.2.2 site).2.2.1
@@ -5606,7 +5607,7 @@ private abbrev native_prepaid_template_columns
     let law := fun t:T => μ i₀ 1 (lab t).val.val (deg t)
     let body := fun t:T => L i₀ 1 (lab t).val.val (deg t)
     let G (t:T) : NativeAngularField upd coords (fderiv ℝ upd.row) (ξ t) (y,offset t) := by
-      let source := family.1 t false
+      let source := activeFamily t false
       have rawReg : ContDiffOn ℝ ∞ (rawAt t) V :=
         (rawOn.fst.prodMk contDiffOn_const).prodMk rawOn.snd
       have track : ContDiffOn ℝ ∞ (inc t) (guard t) :=
@@ -5630,11 +5631,14 @@ private abbrev native_prepaid_template_columns
     let signed (v:(upd.row y).ker) (nv:(v:S)≠0) := show ∃ t:T,∀ θ∈body t,
         let p := (y,offset t+a • θ)
         0<mixedStressCovector upd.stress (ξ t p) (ξ t p) v from by
-      obtain ⟨t,hit⟩ := family.2 v.val nv v.property
+      obtain ⟨u,hu,_⟩ := undo y hy
+      obtain ⟨t,hit⟩ := siteMargin.choose_spec.2 (par y) (interior_subset (ray.choose_spec.2.1 base))
+        atSite (upd.row y) ⟨u,hu⟩ v.val nv v.property
       refine ⟨t,?_⟩
       intro θ hθ
       let p := (y,offset t+a • θ)
-      have good := hit false a ha.le har θ hθ
+      have good := (mul_nonneg siteMargin.choose_spec.1.le (norm_nonneg v.val)).trans_lt
+        (hit false a ha.le har θ hθ)
       change 0<(1:ℝ)*mixedStressCovector jg (ξ t p) (ξ t p) v at good
       rw [sameStress]
       simpa only [one_mul] using good
@@ -5660,11 +5664,11 @@ private abbrev native_prepaid_template_columns
         (Real.sqrt_pos.mpr hd).ne').contDiffWithinAt
     let shift := fun (t:T) (x:Model) => (cell t).sectionPoint (rawAt t x)
     let smooth (t:T) : ContDiffOn ℝ ∞ (shift t) active := by
-      obtain ⟨_,_,_,_,_,_,_,regular,_,_⟩ := family.1 t false
+      obtain ⟨_,_,_,_,_,_,_,regular,_,_⟩ := activeFamily t false
       exact regular.mono inter_subset_left
     let maps (t:T) (x:Model) (hx:x∈active) :
         MapsTo (fun θ => (x,shift t x+a • θ)) (body t) (G t).guard := by
-      obtain ⟨_,_,_,_,_,_,_,_,window,_⟩ := family.1 t false
+      obtain ⟨_,_,_,_,_,_,_,_,window,_⟩ := activeFamily t false
       exact window x hx.1 a ha har
     let count : Fintype.card T ≤ ∑ q : ↥sites,(tags q).card := by
       simpa only [Fintype.card_coe] using Finset.single_le_sum
@@ -5809,16 +5813,15 @@ private abbrev native_prepaid_template_columns
       And.intro receipt inverse
     let pointSigns := fun (x:Model) (hx:x∈rows.window) (inPad:par x∈pad)
         (onPart:par x∈tsupport (part site)) (v:(upd.row x).ker) (nv:(v:S)≠0) =>
-      let located := native_physical_signed_parameter_window Tile jg gm gmPos coords K C D₁ E₀ μ L
-        i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
-        obs inter_subset_right (fun _ h=>h.1) x ⟨inPad,(inActive hx).1.1⟩ site onPart
       show ∃ t:T,∀ θ:body t,0<(G t).unitColumn (x,shift t x+a • θ.val) v from by
-        obtain ⟨t,found⟩ := located.2 v.val nv v.property
+        obtain ⟨u,hu,_⟩ := undo x (inActive hx).1.1
+        obtain ⟨t,found⟩ := siteMargin.choose_spec.2 (par x) inPad onPart (upd.row x) ⟨u,hu⟩ v.val nv v.property
         refine ⟨t,?_⟩
         intro θ
         let p := (x,shift t x+a • θ.val)
         have inside := maps t x (inActive hx) θ.property
-        have sight := found false a ha.le har θ.val θ.property
+        have sight := (mul_nonneg siteMargin.choose_spec.1.le (norm_nonneg v.val)).trans_lt
+          (found false a ha.le har θ.val θ.property)
         change 0<(1:ℝ)*mixedStressCovector jg (ξ t p) (ξ t p) v at sight
         have seen : 0<mixedStressCovector upd.stress (ξ t p) (ξ t p) v := by
           rw [sameStress]
