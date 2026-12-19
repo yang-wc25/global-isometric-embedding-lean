@@ -1,0 +1,76 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50506099386",
+  "timestamp_utc": "2026-12-19T15:47:39Z",
+  "commit_sha": "1340283400070c9687b5610d69f94c6bbbed6f7c",
+  "worker_session": "gh-actions-50506099386",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 38,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore.isCompact_compactMarkBox",
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore.univGrowingMenu_attenuated_native_velocity",
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore.primary_attenuated_observed_velocity_of_native_jets",
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore.globalNativeTaylorMark_mem_compactMarkBox",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.exists_normalizedCoefficients_gradeMatched_jet_bound",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.exists_normalizeHistory_gradeMatched_bound",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.globalNativeTaylorMark_mem_compactMarkBox_weighted",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_gap_absorption_cap",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.exists_multiSheet_resonanceFree_subBall",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.subBall_openStrata_reserve_and_pullback",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_stage0_materialGridMeanData_of_neumann_and_quadrature",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.univGrowingMenu_observed_native_bound",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_quarticWeightPrices_stage0",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_stage0MarginPrices"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2TransportPrimaryCore.lean": {
+      "bytes": 48556,
+      "git_blob_sha": "0ebfcad7cf031ef0dec565cd9692dd5e5a7bc905"
+    },
+    "CriticalEmbedding/Feedback/Neon2TransportRoomSolver.lean": {
+      "bytes": 88105,
+      "git_blob_sha": "71e835bbcfd089083bcd398e9a85b95d194188d3"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 283.69,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2TransportPrimaryCore CriticalEmbedding.Feedback.Neon2TransportRoomSolver",
+      "exit_code": 1,
+      "duration_sec": 281.59,
+      "output_bytes": 2431626
+    }
+  ]
+}
