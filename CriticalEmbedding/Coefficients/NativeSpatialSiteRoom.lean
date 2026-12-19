@@ -19,6 +19,7 @@ preserving exact namespaces and signatures.
 noncomputable section
 
 set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
@@ -48,7 +49,6 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -1123,17 +1123,27 @@ def OriginalSpatialSiteRoom.ofFirstBall {L Hh:Type*} [Fintype L] {h:ℕ}
     (t:ℝ) (ht:0<t) (window:P.window=Metric.ball y t)
     (source:Metric.closedBall y (t/2)⊆CenteredGaussianMenu.sourceInterior site i)
     (signed:∀z,∀hz:z∈P.window,(P.menu z hz).Signed) :
-    OriginalSpatialSiteRoom (h:=h) site i tensor met laws bodies r xm := by
-  have sub:Metric.ball y (t/4)⊆P.window:=by
+    OriginalSpatialSiteRoom (h:=h) site i tensor met laws bodies r xm where
+  center := y
+  normal := N
+  material := back
+  inside := P.inDomain P.atCenter
+  tensor_eq := stress
+  metric_eq := metric
+  packet := P
+  sample_eq := sample
+  forcing := agree
+  radius := t / 4
+  positive := by positivity
+  subset := by
     rw [window]
     exact Metric.ball_subset_ball (by linarith)
-  exact {
-    center := y, normal := N, material := back, inside := P.inDomain P.atCenter, tensor_eq := stress, metric_eq := metric,
-    packet := P, sample_eq := sample, forcing := agree, radius := t/4, positive := by positivity, subset := sub,
-    signed := fun z hz => signed z (sub hz), haar := haar, compact := compact, ground := P.quarterGround ht window signed,
-    source := (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall).trans
-      ((Metric.closedBall_subset_closedBall (by linarith : t/4≤t/2)).trans source)
-  }
+  signed := fun z hz => signed z (by rw [window]; exact Metric.ball_subset_ball (by linarith) hz)
+  haar := haar
+  compact := compact
+  ground := P.quarterGround ht window signed
+  source := (closure_minimal Metric.ball_subset_closedBall Metric.isClosed_closedBall).trans
+    ((Metric.closedBall_subset_closedBall (by linarith : t / 4 ≤ t / 2)).trans source)
 
 
 theorem source_interior_of_interior_window {L : Type*}

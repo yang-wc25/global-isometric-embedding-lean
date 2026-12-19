@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeSpatialSiteRoom
 import CriticalEmbedding.Coefficients.NativePlacedSpatialTables
+import CriticalEmbedding.Installation.PolarGap
 import CriticalEmbedding.Convergence.PhysicalMixedBlockPrices
 import CriticalEmbedding.Convergence.PhysicalPrimaryGridCounts
 import CriticalEmbedding.Convergence.ReferenceCoefficientThresholds
@@ -15,6 +16,7 @@ preserving exact namespaces and signatures.
 noncomputable section
 
 set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
@@ -32,6 +34,7 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.Convergence _root_.CriticalEmbedding.Convergence.Smoothing
   _root_.CriticalEmbedding.Correction.Phase1
   GlobalEmbedding.Offline GlobalEmbedding.Upgrade _root_.CriticalEmbedding.Installation
+  _root_.CriticalEmbedding.Installation.PolarGap
   _root_.CriticalEmbedding.Installation.NativeAccelerationJets
   _root_.CriticalEmbedding.Installation.DonorGramJets
   _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
@@ -44,7 +47,6 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -146,6 +148,7 @@ theorem materialPatchTensor_regular (e:OpenPartialHomeomorph M Model) (he:e∈ma
       filter_upwards [«near»,ob.open_target.mem_nhds hy] with z hz zt
       by_cases src:ob.symm z∈e.source
       · rw [show F z=_ from materialPatchTensor_observed e ob he ho B symm zt src]
+        change ContinuousLinearMap.bilinearComp (B (e (ob.symm z))) _ _ = 0
         rw [off _ (e.map_source src) (by simpa only [e.left_inv src] using hz)]
         ext u v; rfl
       · ext u v
@@ -212,9 +215,10 @@ def materialSlotForm (f:Fin n×Fin n→ℝ) : ChartForm Model :=
 theorem materialSlotForm_read (f:Fin n×Fin n→ℝ) (i j:Fin n) :
     materialSlotForm f (nativeSlotBasis n i) (nativeSlotBasis n j)=f (i,j) := by
   classical
-  simp [materialSlotForm,ContinuousLinearMap.smulRight_apply,Module.Basis.coord_apply]
+  simp [materialSlotForm,ContinuousLinearMap.smulRight_apply,Module.Basis.coord_apply,
+    Pi.single_apply,mul_ite,ite_mul]
 
-theorem materialSlotForm_symmetric (f:Fin n×Fin n→ℝ) (symm:∀ i j,f(i,j)=f(j,i))
+theorem materialSlotForm_symmetric (f:Fin n×Fin n→ℝ) (symm:∀ i j,f (i,j)=f (j,i))
     (u v:Model) : materialSlotForm f u v=materialSlotForm f v u := by
   classical
   rw [materialSlotForm]
@@ -391,7 +395,10 @@ theorem OriginalSpatialSiteRoom.gaussian_unit_with_prices (order : ℕ) (j : Fin
         rw [(R.ground.plateau z (subset_closure hz)).eq_of_nhds] <;> rfl)
   refine ⟨E,thick,cylinder,density,support,fun θ z hz d=>germ θ.val θ.property z hz d,?_⟩
   intro rate value early θ z hz d
-  exact prices rate value (by simpa only [R.sample_eq] using early) θ.val θ.property z hz d
+  exact prices rate value (by
+    change R.packet.PolynomialGaussianBounds R.packet.samplingRadius rate value
+    rw [R.sample_eq]
+    exact early) θ.val θ.property z hz d
 
 theorem OriginalSpatialSiteRoom.gaussian_unit_with_cylinder (order : ℕ) (j : Fin R.packet.count) :
     let G := R.gaussian part₀ regular cc inside order
@@ -576,8 +583,8 @@ theorem OriginalSpatialSiteRoom.Table.smooth_difference {order : ℕ}
   intro z hz
   have id₀ : (Nₚ).primaryMeanLeadingOnChart Aₚ Tₚ site.demand C₀ z-
       (Nₚ).materialMeanDifference Aₚ Tₚ site.demand C₀ 0 z=target z := by
-    simpa only [NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hz,target] using
-      ((Nₚ).materialMeanDifference_coefficients Aₚ Tₚ site.demand C₀ ⟨z,hz⟩).1
+    rw [NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hz]
+    exact ((Nₚ).materialMeanDifference_coefficients Aₚ Tₚ site.demand C₀ ⟨z,hz⟩).1
   change (Nₚ).materialMeanDifference Aₚ Tₚ site.demand C₀ 0 z=field z-target z
   change _-(Nₚ).materialMeanDifference Aₚ Tₚ site.demand C₀ 0 z=target z at id₀
   rw [←show (Nₚ).primaryMeanLeadingOnChart Aₚ Tₚ site.demand C₀ z=field z from named hz,←id₀]
@@ -688,7 +695,8 @@ private theorem mixed_chart_divided_jets :
   have second : fderiv ℝ (fderiv ℝ B) z=(site.scale:ℝ)⁻¹ • fderiv ℝ (fderiv ℝ F) z :=
     ((first.eventuallyEq_of_mem (e.open_target.mem_nhds hz)).fderiv_eq).trans
       (hd.const_smul ((site.scale:ℝ)⁻¹)).fderiv
-  refine ⟨?_,fun u v=>congrArg (fun L => (L : Model→L[ℝ] Model→L[ℝ] Target) u v) second⟩
+  refine ⟨?_, fun u v => by
+    rw [second, ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]⟩
   unfold firstJetNormal
   congr 1
   rw [first hz]
@@ -726,7 +734,9 @@ theorem mixed_divided_strain_observer (site : MixedPhysicalSite (ℕ⊕ℕ) L n 
   change site.slope⁻¹ * chartBilinCoefficient obs (metricCrossTerm (I:=IM) site.G field.field) u v z=
     site.σ⁻¹ * chartBilinCoefficient obs (metricCrossTerm (I:=IM) site.reference field.field) u v z
   rw [metricCrossTerm_chart_eqOn obs atlas site.G field.field regB field.smooth u v hz,
-    metricCrossTerm_chart_eqOn obs atlas site.reference field.field site.smooth field.smooth u v hz,first]
+    metricCrossTerm_chart_eqOn obs atlas site.reference field.field site.smooth field.smooth u v hz]
+  dsimp only
+  rw [first]
   simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right,
     MixedPhysicalSite.σ,mul_inv_rev] <;> ring
 
@@ -980,7 +990,7 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall {y : Model}
     have old : z∈P.window := win ▸ hz
     intro u hu
     obtain ⟨j,hj⟩ := signed z old u hu
-    exact ⟨labels j,by rwa [←P'.vector_eq z hz,(columns z old j).2,P.vector_eq z old]⟩
+    exact ⟨labels j,by rw [←P'.vector_eq z hz (labels j),(columns z old j).2,P.vector_eq z old j]; exact hj⟩
   let R := OriginalSpatialSiteRoom.ofFirstBall (site:=site) (i:=idx) N P' back stress metric
     (radii.trans sample) (win.symm ▸ agree) (fun j=>newHaar _ _) (fun j=>newCompact _ _)
     t ht (win.trans window) source signed'
@@ -1098,7 +1108,7 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference {y : Model}
     have nonnegative:0≤(nativeRadialSourceSplit (P.arity j) draw.val).2+1/2:=by linarith [interval.1]
     have small:(nativeRadialSourceSplit (P.arity j) draw.val).2+1/2≤1:=by linarith [interval.2]
     exact ⟨le_add_of_nonneg_right (mul_nonneg P.radius_pos.le nonnegative),
-      add_le_add_left (mul_le_of_le_one_right P.radius_pos.le small) 1⟩
+      add_le_add le_rfl (mul_le_of_le_one_right P.radius_pos.le small)⟩
   refine ⟨original.1,original.2.1,original.2.2,range,?_⟩
   intro K kc kv inWindow v J first fee paid zref href atSite transition target
   let bare:=fun a:Model=>old.frequency (a,old.offset a+P.samplingRadius • key.val)
