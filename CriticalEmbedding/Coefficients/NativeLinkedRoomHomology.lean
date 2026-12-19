@@ -112,8 +112,8 @@ private theorem generators_from_calibration (reads : d₀.readA) (i : d₀.label
   fun σ => primitiveOfReading (reads i σ) (point (CostalkFlagProducts.vertexPoint σ))
 
 private theorem linkedRoomIso_of_reading (reads : d₀.readA) (i : d₀.labels)
-    {V Y : Type} {hV₁ : NormedAddCommGroup V} {hV₂ : NormedSpace ℝ V} {hV₃ : FiniteDimensional ℝ V}
-    {hY₁ : NormedAddCommGroup Y} {hY₂ : NormedSpace ℝ Y} {hY₃ : FiniteDimensional ℝ Y} {F : V → Y} {a : V} {O : Set V}
+    {V Y : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] {F : V → Y} {a : V} {O : Set V}
     {H : ResidualCoordinates F a O} {G : Set V} {rad : RadiusPair H}
     (R : originalPair H G rad.s rad.r ≅ region d₀.τ d₀.G (nodes₀ i))
     (good : ∀ p ∈ H.chart.source, p ∈ G ↔ (H.chart p).2 ≠ 0)
@@ -122,10 +122,8 @@ private theorem linkedRoomIso_of_reading (reads : d₀.readA) (i : d₀.labels)
     (de : ∀ x, e (SignedSubspaceChains.deck d₀.τ (nodes₀ i).val.1 (nodes₀ i).property x) =
       ((e x).1, IntegralOrientationCover.flip (e x).2))
     (prim : Generates (smallEntryFromRead reads i)) (k : ℕ) :
-    ProductIso (smallEntryFromRead reads i) k := by
-  letI := hV₁; letI := hV₂; letI := hV₃
-  letI := hY₁; letI := hY₂; letI := hY₃
-  exact linkedRoomIso H G good rad R (SignedSubspaceChains.deck d₀.τ (nodes₀ i).val.1 (nodes₀ i).property)
+    ProductIso (smallEntryFromRead reads i) k :=
+  linkedRoomIso H G good rad R (SignedSubspaceChains.deck d₀.τ (nodes₀ i).val.1 (nodes₀ i).property)
     d₀.k pos dim e de (smallEntryFromRead reads i) prim k
 
 end CalibratedRoom
