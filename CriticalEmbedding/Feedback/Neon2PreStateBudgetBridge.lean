@@ -329,6 +329,7 @@ theorem twoTierSampling_eq_pure
     rw [hb2.2.1, hb2.2.2.2.1, hb2.2.2.2.2.2, hb2.2.2.2.2.1, hb2.2.2.1,
       hmean0_K2, hmean1_K2, hb1.2.2.2.2.2, hb1.2.2.2.2.1, hb1.2.2.2.1, hb1.2.2.1,
       hCeq, hPeq, hP1eq, hC1eq, hM0_1, hM1_1]
+    simp only [depthₛ]
   have htotR : feedbackLossTotal Finset.univ
       (nativeGridParameterLoss (κ := Reg) («ι» := «ι») (q := q) (M := M)
         j β basis r m₀ ratesₛ (pricesOf K₂) cutsₛ) =
@@ -370,7 +371,7 @@ theorem atlas_part_subset_window_of_cutoff {«ι» M : Type*} {n : ℕ}
   have hval : atlas.cutoff i (atlas.chart i x) = 1 :=
     atlas.plateau i x hx (Metric.mem_ball_self atlas.radius_pos)
   have hcut : atlas.chart i x ∈ tsupport (atlas.cutoff i) :=
-    subset_tsupport (atlas.cutoff i) (by rw [hval]; exact one_ne_zero)
+    subset_tsupport (atlas.cutoff i) (by change atlas.cutoff i (atlas.chart i x) ≠ 0; rw [hval]; exact one_ne_zero)
   have hmem : x ∈ (extChartAt 𝓘(ℝ, E n) (c i)).symm '' tsupport (atlas.cutoff i) := by
     refine ⟨atlas.chart i x, hcut, ?_⟩
     have hpe := hcharts i
@@ -651,16 +652,14 @@ theorem twoHop_returnSourceRegion_ball
   rcases hy with hy1 | ⟨c₂, hy2, y₁, hy1_mem, hy1_win2⟩
   · obtain ⟨hsrc, hdist⟩ := oneHop_returnSourceRegion_ball site hA hcmp orig room win hR
       hroomWin hroomAtlas hwinSrc hwinDiam h2Rδ c₀ hx hy1
-    refine ⟨hsrc, ?_⟩
-    nlinarith only [hdist, hA, hR]
+    exact ⟨hsrc, hdist.trans (mul_le_mul_of_nonneg_right (by nlinarith only [hA]) hR)⟩
   · rcases hy1_mem with hy1_room0 | ⟨c₁, hy1_room1, w₁, hw1_room0, hw1_win1⟩
     · -- `y₁ ∈ room c₀`: single hop from `c₂` directly into `orig c₀`!
       have hy1_1hop : y ∈ returnSourceRegion room win (room c₀) :=
         Or.inr ⟨c₂, hy2, y₁, hy1_room0, hy1_win2⟩
       obtain ⟨hsrc, hdist⟩ := oneHop_returnSourceRegion_ball site hA hcmp orig room win hR
         hroomWin hroomAtlas hwinSrc hwinDiam h2Rδ c₀ hx hy1_1hop
-      refine ⟨hsrc, ?_⟩
-      nlinarith only [hdist, hA, hR]
+      exact ⟨hsrc, hdist.trans (mul_le_mul_of_nonneg_right (by nlinarith only [hA]) hR)⟩
     · -- Genuine 2-hop: `c₂ → c₁ → c₀` via 2 calls to `ChargedAtlasComparisonNear`.
       have hdyy1 : dist (site.chart (orig c₂) y) (site.chart (orig c₂) y₁) ≤ 2 * R :=
         hwinDiam c₂ y (hroomWin c₂ hy2) y₁ hy1_win2
@@ -731,8 +730,11 @@ theorem oneHop_paletteWindow_ball
   have hw₁G := physicalGridMask_window site.atlas site.center site.scale gridOrigin coarse o₁ m₁ hw₁
   have hySrc1 : y ∈ (site.chart o₁).source := (site.chart o₁).map_target hz.1
   have hyEqZ : site.chart o₁ y = z := (site.chart o₁).right_inv hz.1
-  have hw₁Pal : site.chart o₁ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₁ m₁ :=
-    (nativeGridPaletteWindow_spec site gridOrigin coarse o₁ m₁).2.2 ⟨w, hw₁, rfl⟩
+  have hw₁Pal : site.chart o₁ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₁ m₁ := by
+    refine ⟨(site.chart o₁).map_source hw₁G.1, ?_⟩
+    change (site.chart o₁).symm (site.chart o₁ w) ∈
+      nativeGridWindow (site.chart o₁) (site.chart o₁).source (gridOrigin o₁) coarse m₁
+    rwa [(site.chart o₁).left_inv hw₁G.1]
   have hdyw : dist (site.chart o₁ y) (site.chart o₁ w) ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) := by
     rw [hyEqZ]
     exact nativeGridPaletteWindow_dist_le site gridOrigin coarse o₁ m₁ hz hw₁Pal
@@ -742,10 +744,18 @@ theorem oneHop_paletteWindow_ball
     (mul_le_of_le_one_left dist_nonneg site.smallScale).trans (hdyw.trans hδ)
   obtain ⟨hySrc0, hyMove0⟩ := hcmp site.center site.scale o₁ o₀ w w y
     hw₀Win hw₁Win hySrc1 hw₁G.1 hstep0 hstep1
-  have hxPal : site.chart o₀ x ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ :=
-    (nativeGridPaletteWindow_spec site gridOrigin coarse o₀ m₀).2.2 ⟨x, hx, rfl⟩
-  have hw₀Pal : site.chart o₀ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ :=
-    (nativeGridPaletteWindow_spec site gridOrigin coarse o₀ m₀).2.2 ⟨w, hw₀, rfl⟩
+  have hxG := physicalGridMask_window site.atlas site.center site.scale gridOrigin coarse o₀ m₀ hx
+  have hw₀G := physicalGridMask_window site.atlas site.center site.scale gridOrigin coarse o₀ m₀ hw₀
+  have hxPal : site.chart o₀ x ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ := by
+    refine ⟨(site.chart o₀).map_source hxG.1, ?_⟩
+    change (site.chart o₀).symm (site.chart o₀ x) ∈
+      nativeGridWindow (site.chart o₀) (site.chart o₀).source (gridOrigin o₀) coarse m₀
+    rwa [(site.chart o₀).left_inv hxG.1]
+  have hw₀Pal : site.chart o₀ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ := by
+    refine ⟨(site.chart o₀).map_source hw₀G.1, ?_⟩
+    change (site.chart o₀).symm (site.chart o₀ w) ∈
+      nativeGridWindow (site.chart o₀) (site.chart o₀).source (gridOrigin o₀) coarse m₀
+    rwa [(site.chart o₀).left_inv hw₀G.1]
   have hwx : dist (site.chart o₀ w) (site.chart o₀ x) ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) :=
     nativeGridPaletteWindow_dist_le site gridOrigin coarse o₀ m₀ hw₀Pal hxPal
   refine ⟨hySrc0, ?_⟩
