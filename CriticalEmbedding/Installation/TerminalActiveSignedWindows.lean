@@ -9,10 +9,10 @@ signs at every allowed scale on the full corresponding Haar body.
 -/
 
 noncomputable section
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -32,8 +32,44 @@ private theorem rescale_signed_read {S : Type*} [NormedAddCommGroup S] [NormedSp
     sg*row (m • v) = m*(sg*row v) := by
   rw [map_smul,smul_eq_mul,mul_left_comm]
 
+private theorem signed_margin_of_collar
+    {Tag S : Type*} {k : ℕ} [Fintype Tag]
+    [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (row test : S →L[ℝ] CriticalEmbedding.E k)
+    (undo : ∃ u : CriticalEmbedding.E k ≃L[ℝ] CriticalEmbedding.E k, ∀ v, row v = u (test v))
+    (proto : Tag → Bool → S) (rad : Bool → ℝ) (hrad : ∀ b, 0 < rad b)
+    (Body : Tag → Bool → Type*) (inBody : ∀ t b, Set (Body t b))
+    (sight : ∀ t b, S → ℝ → ℝ → Body t b → ℝ)
+    (hscale : ∀ t b v m a η,
+      sight t b (m • v) (if b then (-1 : ℝ) else 1) a η =
+        m * sight t b v (if b then (-1 : ℝ) else 1) a η)
+    (hkeep : ∀ v : S, v ≠ 0 → test v = 0 →
+      ∃ (t : Tag) (m : ℝ), 0 < m ∧ ∀ b, m • v ∈ Metric.ball (proto t b) (rad b))
+    (hreceipt : ∀ t b w, w ∈ Metric.ball (proto t b) (rad b) →
+      ∀ a : ℝ, 0 ≤ a → a ≤ rad b → ∀ η ∈ inBody t b,
+        rad b < sight t b w (if b then (-1 : ℝ) else 1) a η)
+    (v : S) (nv : v ≠ 0) (kv : v ∈ row.ker) :
+    ∃ t : Tag, ∀ bit : Bool, ∀ a : ℝ, 0 ≤ a → a ≤ rad bit → ∀ η ∈ inBody t bit,
+      (native_paired_owner_stress_floor proto rad hrad).choose * ‖v‖ <
+        sight t bit v (if bit then (-1 : ℝ) else 1) a η := by
+  have kt : test v = 0 := by
+    obtain ⟨U₀, read⟩ := undo
+    apply U₀.injective
+    rw [← read v, map_zero]
+    exact kv
+  obtain ⟨t, m, hm, marks⟩ := hkeep v nv kt
+  refine ⟨t, ?_⟩
+  intro bit a ha ha_le η hη
+  have receiptAt := hreceipt t bit (m • v) (marks bit) a ha ha_le η hη
+  rw [hscale t bit v m a η] at receiptAt
+  exact (native_paired_owner_stress_floor proto rad hrad).choose_spec.2 t v nv m hm
+    (fun b => by
+      have hb := Metric.mem_ball.mp (marks b)
+      rw [dist_eq_norm] at hb
+      exact hb) bit _ receiptAt
+
 /-- Specialize one active tag without changing its law or section. -/
-abbrev native_active_template_physical_family
+theorem native_active_template_physical_family
     {Idx X S : Type*} {k : ℕ} (Tile : Idx→Type*)
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -58,41 +94,72 @@ abbrev native_active_template_physical_family
     (onto:∀ y∈V,Surjective (test y))
     (undo:∀ y∈V,∃ u:CriticalEmbedding.E k≃L[ℝ]CriticalEmbedding.E k,
       (∀ v,upd.row y v=u (test y v)) ∧
-      ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)) :=
-  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
-    compact cn cd ce epos resc bought
-  let z := templates.anchor
-  let labelAt := templates.labelAt
-  let sites := templates.sites
-  let tags := templates.tags
-  let region := templates.region
-  let part := templates.part
-  let info := templates.info
-  let centers := (Classical.choice bought).centers
-  let cells := (Classical.choice bought).cell
-  let purchase := Classical.choice bought
-  let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
-  fun (site:↥sites) (t:↥(tags site)) (bit:Bool) (x:Model) (hx:x∈V)
-      (inSupport:(liftY x,(test x,fderiv ℝ test x))∈tsupport (part site)) =>
-    let key := z t.val.val bit
-    let lab := labelAt t.val.val bit
-    let c := cells (addr bit) lab
-    let center := centers (addr bit) lab.val
-    let sign : ℝ := if bit then -1 else 1
-    let radius := purchase.r (addr bit)
-    let tests := Metric.ball key.val.2 radius
-    let room := info.2.2 site
-    native_original_physical_window_on_template (n:=n) upd jg gm gmPos coords center c
-      (purchase.guards (addr bit) lab).1 (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
-      key.val.2 sign radius (purchase.windows (addr bit) lab).2.2.1 tests
-      (region site) room.1 (room.2.2.2.2 t bit)
-      V openV onD liftY test rawOn onto undo x hx (info.1 site inSupport)
+      ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)) :
+    let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+      compact cn cd ce epos resc bought
+    let z := templates.anchor
+    let labelAt := templates.labelAt
+    let sites := templates.sites
+    let tags := templates.tags
+    let region := templates.region
+    let part := templates.part
+    let purchase := Classical.choice bought
+    let centers := purchase.centers
+    let cells := purchase.cell
+    let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
+    ∀ (site:↥sites) (t:↥(tags site)) (bit:Bool) (x:Model) (_hx:x∈V)
+        (_inSupport:(liftY x,(test x,fderiv ℝ test x))∈tsupport (part site)),
+      let key := z t.val.val bit
+      let lab := labelAt t.val.val bit
+      let c := cells (addr bit) lab
+      let center := centers (addr bit) lab.val
+      let sign : ℝ := if bit then -1 else 1
+      let radius := purchase.r (addr bit)
+      let tests := Metric.ball key.val.2 radius
+      let par := fun y:Model=>(liftY y,(test y,fderiv ℝ test y))
+      let O := V∩par ⁻¹' region site
+      let rawAt := fun y:Model=>((liftY y,key.val.2),(test y,fderiv ℝ test y))
+      let inc := fun p:Model×NativeMarkSource 96 c.d=>(rawAt p.1,p.2)
+      let guard := (Prod.fst ⁻¹' O)∩(inc ⁻¹' c.guard)
+      let ξ := fun p=>center.chart (1,c.angle (inc p))
+      let offset := fun y=>c.sectionPoint (rawAt y)
+      IsOpen O ∧ x∈O ∧ O⊆V ∧
+      IsOpen guard ∧ (x,offset x)∈guard ∧
+      (∀ p∈guard,nativePhysicalPair jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+          (ξ p) (c.right (inc p)) (c.left (inc p)) =
+        nativePhysicalPair jg (upd.metric p.1) coords (test p.1) (fderiv ℝ test p.1)
+          (ξ p) (c.right (inc p)) (c.left (inc p)) ∧
+        NativePhysicalSampleAt jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+          (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p))) ∧
+      NativeFiberSampling (μ i₀ sign lab.val.val c.d)
+        (fun p=>nativePhysicalRatio jg (upd.metric p.1) coords (upd.row p.1)
+          (fderiv ℝ upd.row p.1) (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p)))
+        x (offset x) guard (L i₀ sign lab.val.val c.d) c.scale c.constant c.cutoff ∧
+        ContDiffOn ℝ ∞ offset O ∧
+        (∀ y∈O,∀ a:ℝ,0<a → a≤radius → MapsTo (fun p=>(y,offset y+a • p)) (L i₀ sign lab.val.val c.d) guard) ∧
+        ∀ y∈O,∀ v∈tests,∀ a:ℝ,0≤a → a≤radius → ∀ p∈L i₀ sign lab.val.val c.d,
+          radius<c.sampledStress jg center.chart (rawAt y) v sign a p := by
+  intro templates z labelAt sites tags region part purchase centers cells addr
+  intro site t bit x hx inSupport
+  let key := z t.val.val bit
+  let lab := labelAt t.val.val bit
+  let c := cells (addr bit) lab
+  let center := centers (addr bit) lab.val
+  let sign : ℝ := if bit then -1 else 1
+  let radius := purchase.r (addr bit)
+  let tests := Metric.ball key.val.2 radius
+  let room := templates.info.2.2 site
+  exact native_original_physical_window_on_template (n:=n) upd jg gm gmPos coords center c
+    (purchase.guards (addr bit) lab).1 (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
+    key.val.2 sign radius (purchase.windows (addr bit) lab).2.2.1 tests
+    (region site) room.1 (room.2.2.2.2 t bit)
+    V openV onD liftY test rawOn onto undo x hx (templates.info.1 site inSupport)
 
 #print axioms native_active_template_physical_family
 
 /-- The strictly positive coefficient is fixed for each site before
 the updated chart is supplied. -/
-abbrev native_prepaid_physical_signed_parameter_window
+theorem native_prepaid_physical_signed_parameter_window
     {Idx X S : Type*} {k : ℕ} (Tile : Idx→Type*)
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -109,86 +176,114 @@ abbrev native_prepaid_physical_signed_parameter_window
     (bought : NativeSignedUnitCellBook jg gm coords
       (fun p:(Σ i:Idx,Tile i×Bool) =>K p.1 p.2.1) (fun p=>C p.1) (fun p=>D₁ p.1) (fun p=>E₀ p.1 p.2.1)
       (fun p=>if p.2.2 then (-1:ℝ) else 1)
-      (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :=
-  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
-    compact cn cd ce epos resc bought
-  let z := templates.anchor
-  let labelAt := templates.labelAt
-  let sites := templates.sites
-  let tags := templates.tags
-  let region := templates.region
-  let part := templates.part
-  let info := templates.info
-  let centers := (Classical.choice bought).centers
-  let cells := (Classical.choice bought).cell
-  let purchase := Classical.choice bought
-  let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
-  let ray := native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L
-    i₀ l₀ compact cn cd ce epos resc bought
-  let pad := ray.choose
-  let keep := ray.choose_spec.2.2
-  let paid := fun site:↥sites => native_paired_owner_stress_floor
-    (fun (t:↥(tags site)) (bit:Bool)=>(z t.val.val bit).val.2)
-    (fun bit:Bool=>purchase.r (addr bit))
-    (fun bit=>(purchase.radii (addr bit)).1)
-  And.intro (fun site:↥sites=>(paid site).choose_spec.1)
-  (fun {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {F₀:M→CriticalEmbedding.E (criticalDim n)}
-    {amp:ℝ} (upd : NormalMeanChart (n:=n) S k F₀ ep amp) (V:Set Model) (openV:IsOpen V) (onD:V⊆upd.domain)
-    (liftY:Model→X) (test:Model→S→L[ℝ]CriticalEmbedding.E k)
-    (rawOn:ContDiffOn ℝ ∞ (fun y:Model=>(liftY y,(test y,fderiv ℝ test y))) V)
-    (onto:∀ y∈V,Surjective (test y))
-    (undo:∀ y∈V,∃ u:CriticalEmbedding.E k≃L[ℝ]CriticalEmbedding.E k,
-      (∀ v,upd.row y v=u (test y v)) ∧
-      ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)) =>
-    let par := fun y:Model=>(liftY y,(test y,fderiv ℝ test y))
-    let physical := native_active_template_physical_family Tile jg gm gmPos coords K C D₁ E₀ μ L
+      (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1))) :
+    let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+      compact cn cd ce epos resc bought
+    let z := templates.anchor
+    let labelAt := templates.labelAt
+    let sites := templates.sites
+    let tags := templates.tags
+    let region := templates.region
+    let part := templates.part
+    let purchase := Classical.choice bought
+    let centers := purchase.centers
+    let cells := purchase.cell
+    let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
+    let ray := native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L
+      i₀ l₀ compact cn cd ce epos resc bought
+    let pad := ray.choose
+    let paid := fun site:↥sites => native_paired_owner_stress_floor
+      (fun (t:↥(tags site)) (bit:Bool)=>(z t.val.val bit).val.2)
+      (fun bit:Bool=>purchase.r (addr bit))
+      (fun bit=>(purchase.radii (addr bit)).1)
+    (∀ site:↥sites, 0 < (paid site).choose) ∧
+    ∀ {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {F₀:M→CriticalEmbedding.E (criticalDim n)}
+      {amp:ℝ} (upd : NormalMeanChart (n:=n) S k F₀ ep amp) (V:Set Model) (_openV:IsOpen V) (_onD:V⊆upd.domain)
+      (liftY:Model→X) (test:Model→S→L[ℝ]CriticalEmbedding.E k)
+      (_rawOn:ContDiffOn ℝ ∞ (fun y:Model=>(liftY y,(test y,fderiv ℝ test y))) V)
+      (_onto:∀ y∈V,Surjective (test y))
+      (_undo:∀ y∈V,∃ u:CriticalEmbedding.E k≃L[ℝ]CriticalEmbedding.E k,
+        (∀ v,upd.row y v=u (test y v)) ∧
+        ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)),
+      let par := fun y:Model=>(liftY y,(test y,fderiv ℝ test y))
+      ∀ (obs:Set Model) (_sub:obs⊆V) (_scan:MapsTo par obs pad) (y:Model) (_hy:y∈obs)
+        (site:↥sites) (_hs:par y∈tsupport (part site)),
+        (∀ (t:↥(tags site)) (bit:Bool),
+          let key := z t.val.val bit
+          let lab := labelAt t.val.val bit
+          let c := cells (addr bit) lab
+          let center := centers (addr bit) lab.val
+          let sign : ℝ := if bit then -1 else 1
+          let radius := purchase.r (addr bit)
+          let tests := Metric.ball key.val.2 radius
+          let O := V∩par ⁻¹' region site
+          let rawAt := fun y:Model=>((liftY y,key.val.2),(test y,fderiv ℝ test y))
+          let inc := fun p:Model×NativeMarkSource 96 c.d=>(rawAt p.1,p.2)
+          let guard := (Prod.fst ⁻¹' O)∩(inc ⁻¹' c.guard)
+          let ξ := fun p=>center.chart (1,c.angle (inc p))
+          let offset := fun y=>c.sectionPoint (rawAt y)
+          IsOpen O ∧ y∈O ∧ O⊆V ∧
+          IsOpen guard ∧ (y,offset y)∈guard ∧
+          (∀ p∈guard,nativePhysicalPair jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+              (ξ p) (c.right (inc p)) (c.left (inc p)) =
+            nativePhysicalPair jg (upd.metric p.1) coords (test p.1) (fderiv ℝ test p.1)
+              (ξ p) (c.right (inc p)) (c.left (inc p)) ∧
+            NativePhysicalSampleAt jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+              (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p))) ∧
+          NativeFiberSampling (μ i₀ sign lab.val.val c.d)
+            (fun p=>nativePhysicalRatio jg (upd.metric p.1) coords (upd.row p.1)
+              (fderiv ℝ upd.row p.1) (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p)))
+            y (offset y) guard (L i₀ sign lab.val.val c.d) c.scale c.constant c.cutoff ∧
+            ContDiffOn ℝ ∞ offset O ∧
+            (∀ x∈O,∀ a:ℝ,0<a → a≤radius → MapsTo (fun p=>(x,offset x+a • p)) (L i₀ sign lab.val.val c.d) guard) ∧
+            ∀ x∈O,∀ v∈tests,∀ a:ℝ,0≤a → a≤radius → ∀ p∈L i₀ sign lab.val.val c.d,
+              radius<c.sampledStress jg center.chart (rawAt x) v sign a p) ∧
+        ∀ (v:S), v≠0 → v∈(upd.row y).ker →
+          ∃ t:↥(tags site), ∀ bit:Bool, ∀ a:ℝ, 0≤a → a≤purchase.r (addr bit) →
+            ∀ η∈L i₀ (if bit then (-1:ℝ) else 1) (labelAt t.val.val bit).val.val
+                  (cells (addr bit) (labelAt t.val.val bit)).d,
+              (paid site).choose * ‖v‖ <
+                (cells (addr bit) (labelAt t.val.val bit)).sampledStress jg
+                  (centers (addr bit) (labelAt t.val.val bit).val).chart
+                  (((par y).1, (z t.val.val bit).val.2), (par y).2)
+                  v (if bit then -1 else 1) a η := by
+  intro templates z labelAt sites tags region part purchase centers cells addr ray pad paid
+  refine ⟨fun site => (paid site).choose_spec.1, ?_⟩
+  intro ep F₀ amp upd V openV onD liftY test rawOn onto undo par obs sub scan y hy site hs
+  refine ⟨fun t bit =>
+    native_active_template_physical_family Tile jg gm gmPos coords K C D₁ E₀ μ L
       i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
-    fun (obs:Set Model) (sub:obs⊆V) (scan:MapsTo par obs pad) (y:Model) (hy:y∈obs)
-        (site:↥sites) (hs:par y∈tsupport (part site)) =>
-    let hyV := sub hy
-    let base := par y
-    let sight := fun (t:↥(tags site)) (bit:Bool) =>
-      let lab := labelAt t.val.val bit
-      let c := cells (addr bit) lab
-      let center := centers (addr bit) lab.val
-      let proto := (z t.val.val bit).val.2
-      c.sampledStress jg center.chart ((base.1,proto),base.2)
-    let bodyAt := fun (t:↥(tags site)) (bit:Bool) =>
-      let lab := labelAt t.val.val bit
-      let c := cells (addr bit) lab
-      L i₀ (if bit then (-1:ℝ) else 1) lab.val.val c.d
-    let signedAt := fun (v:S) (nv:v≠0) (kv:v∈(upd.row y).ker) =>
-      show ∃ t:↥(tags site),∀ bit:Bool,∀ a:ℝ,0≤a → a≤purchase.r (addr bit) →
-          ∀ η∈bodyAt t bit,(paid site).choose*‖v‖<sight t bit v (if bit then -1 else 1) a η from by
-        have kt : test y v=0 := by
-          obtain ⟨U₀,read,_⟩ := undo y hyV
-          apply U₀.injective
-          rw [←read v,map_zero]
-          exact kv
-        obtain ⟨t,m,hm,marks⟩ := keep base (scan hy) site hs v nv kt
-        refine ⟨t,?_⟩
-        intro bit a ha hrad η hη
-        let room := info.2.2 site
-        have receiptAt := (room.2.2.2.2 t bit base (info.1 site hs)).2 (m • v) (marks bit) a ha hrad η hη
-        have read : sight t bit (m • v) (if bit then -1 else 1) a η =
-            m*sight t bit v (if bit then -1 else 1) a η := by
-          dsimp only [sight,CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.sampledStress]
-          exact rescale_signed_read _ _ _ _
-        change purchase.r (addr bit)<sight t bit (m • v) (if bit then -1 else 1) a η at receiptAt
-        rw [read] at receiptAt
-        exact (paid site).choose_spec.2 t v nv m hm
-          (fun b => by
-            have hb := Metric.mem_ball.mp (marks b)
-            rw [dist_eq_norm] at hb
-            exact hb) bit _ receiptAt
-    And.intro (fun (t:↥(tags site)) (bit:Bool) => physical site t bit y hyV hs) signedAt
-  )
+      site t bit y (sub hy) hs, ?_⟩
+  intro v nv kv
+  have hundo : ∃ u : CriticalEmbedding.E k ≃L[ℝ] CriticalEmbedding.E k,
+      ∀ w, upd.row y w = u (test y w) := by
+    obtain ⟨u, hu, _⟩ := undo y (sub hy)
+    exact ⟨u, hu⟩
+  exact signed_margin_of_collar (upd.row y) (test y) hundo
+    (fun (t:↥(tags site)) (bit:Bool) => (z t.val.val bit).val.2)
+    (fun bit:Bool => purchase.r (addr bit))
+    (fun bit => (purchase.radii (addr bit)).1)
+    (fun t bit => NativeMarkSource 96 (cells (addr bit) (labelAt t.val.val bit)).d)
+    (fun t bit => L i₀ (if bit then (-1:ℝ) else 1) (labelAt t.val.val bit).val.val
+      (cells (addr bit) (labelAt t.val.val bit)).d)
+    (fun t bit =>
+      (cells (addr bit) (labelAt t.val.val bit)).sampledStress jg
+        (centers (addr bit) (labelAt t.val.val bit).val).chart
+        (((par y).1, (z t.val.val bit).val.2), (par y).2))
+    (fun t bit w m a η => by
+      dsimp only [CriticalEmbedding.SignedPencils.P04.NativeMarkedCell.sampledStress]
+      exact rescale_signed_read _ _ _ _)
+    (fun w nw kw => ray.choose_spec.2.2 (par y) (scan hy) site hs w nw kw)
+    (fun t bit w hw a ha ha_le η hη =>
+      ((templates.info.2.2 site).2.2.2.2 t bit (par y) (templates.info.1 site hs)).2
+        w hw a ha ha_le η hη)
+    v nv kv
 
 #print axioms native_prepaid_physical_signed_parameter_window
 
 /-- Forget the quantitative coefficient while keeping the same
 site, parameter set, and simultaneous sign pair. -/
-abbrev native_physical_signed_parameter_window
+theorem native_physical_signed_parameter_window
     {Idx X S : Type*} {k : ℕ} (Tile : Idx→Type*)
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -207,21 +302,77 @@ abbrev native_physical_signed_parameter_window
       (fun p=>if p.2.2 then (-1:ℝ) else 1)
       (fun p=>μ p.1 (if p.2.2 then (-1:ℝ) else 1)) (fun p=>L p.1 (if p.2.2 then (-1:ℝ) else 1)))
     {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {F₀:M→CriticalEmbedding.E (criticalDim n)}
-    {amp:ℝ} (upd : NormalMeanChart (n:=n) S k F₀ ep amp) (V:Set Model) (openV:IsOpen V) (onD:V⊆upd.domain)
+    {amp:ℝ} (upd : NormalMeanChart (n:=n) S k F₀ ep amp) (V:Set Model) (_openV:IsOpen V) (_onD:V⊆upd.domain)
     (liftY:Model→X) (test:Model→S→L[ℝ]CriticalEmbedding.E k)
-    (rawOn:ContDiffOn ℝ ∞ (fun y:Model=>(liftY y,(test y,fderiv ℝ test y))) V)
-    (onto:∀ y∈V,Surjective (test y))
-    (undo:∀ y∈V,∃ u:CriticalEmbedding.E k≃L[ℝ]CriticalEmbedding.E k,
+    (_rawOn:ContDiffOn ℝ ∞ (fun y:Model=>(liftY y,(test y,fderiv ℝ test y))) V)
+    (_onto:∀ y∈V,Surjective (test y))
+    (_undo:∀ y∈V,∃ u:CriticalEmbedding.E k≃L[ℝ]CriticalEmbedding.E k,
       (∀ v,upd.row y v=u (test y v)) ∧
-      ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)) :=
-  let paid := native_prepaid_physical_signed_parameter_window (M:=M) Tile jg gm gmPos coords K C D₁ E₀ μ L
+      ∀ h v,v∈(test y).ker → fderiv ℝ upd.row y h v=u (fderiv ℝ test y h v)) :
+    let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
+      compact cn cd ce epos resc bought
+    let z := templates.anchor
+    let labelAt := templates.labelAt
+    let sites := templates.sites
+    let tags := templates.tags
+    let region := templates.region
+    let part := templates.part
+    let purchase := Classical.choice bought
+    let centers := purchase.centers
+    let cells := purchase.cell
+    let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
+    let ray := native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L
+      i₀ l₀ compact cn cd ce epos resc bought
+    let pad := ray.choose
+    let par := fun y:Model=>(liftY y,(test y,fderiv ℝ test y))
+    ∀ (obs:Set Model) (_sub:obs⊆V) (_scan:MapsTo par obs pad) (y:Model) (_hy:y∈obs)
+      (site:↥sites) (_hs:par y∈tsupport (part site)),
+      (∀ (t:↥(tags site)) (bit:Bool),
+        let key := z t.val.val bit
+        let lab := labelAt t.val.val bit
+        let c := cells (addr bit) lab
+        let center := centers (addr bit) lab.val
+        let sign : ℝ := if bit then -1 else 1
+        let radius := purchase.r (addr bit)
+        let tests := Metric.ball key.val.2 radius
+        let O := V∩par ⁻¹' region site
+        let rawAt := fun y:Model=>((liftY y,key.val.2),(test y,fderiv ℝ test y))
+        let inc := fun p:Model×NativeMarkSource 96 c.d=>(rawAt p.1,p.2)
+        let guard := (Prod.fst ⁻¹' O)∩(inc ⁻¹' c.guard)
+        let ξ := fun p=>center.chart (1,c.angle (inc p))
+        let offset := fun y=>c.sectionPoint (rawAt y)
+        IsOpen O ∧ y∈O ∧ O⊆V ∧
+        IsOpen guard ∧ (y,offset y)∈guard ∧
+        (∀ p∈guard,nativePhysicalPair jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+            (ξ p) (c.right (inc p)) (c.left (inc p)) =
+          nativePhysicalPair jg (upd.metric p.1) coords (test p.1) (fderiv ℝ test p.1)
+            (ξ p) (c.right (inc p)) (c.left (inc p)) ∧
+          NativePhysicalSampleAt jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+            (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p))) ∧
+        NativeFiberSampling (μ i₀ sign lab.val.val c.d)
+          (fun p=>nativePhysicalRatio jg (upd.metric p.1) coords (upd.row p.1)
+            (fderiv ℝ upd.row p.1) (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p)))
+          y (offset y) guard (L i₀ sign lab.val.val c.d) c.scale c.constant c.cutoff ∧
+          ContDiffOn ℝ ∞ offset O ∧
+          (∀ x∈O,∀ a:ℝ,0<a → a≤radius → MapsTo (fun p=>(x,offset x+a • p)) (L i₀ sign lab.val.val c.d) guard) ∧
+          ∀ x∈O,∀ v∈tests,∀ a:ℝ,0≤a → a≤radius → ∀ p∈L i₀ sign lab.val.val c.d,
+            radius<c.sampledStress jg center.chart (rawAt x) v sign a p) ∧
+      ∀ (v:S), v≠0 → v∈(upd.row y).ker →
+        ∃ t:↥(tags site), ∀ bit:Bool, ∀ a:ℝ, 0≤a → a≤purchase.r (addr bit) →
+          ∀ η∈L i₀ (if bit then (-1:ℝ) else 1) (labelAt t.val.val bit).val.val
+                (cells (addr bit) (labelAt t.val.val bit)).d,
+            0 < (cells (addr bit) (labelAt t.val.val bit)).sampledStress jg
+                  (centers (addr bit) (labelAt t.val.val bit).val).chart
+                  (((par y).1, (z t.val.val bit).val.2), (par y).2)
+                  v (if bit then -1 else 1) a η := by
+  intro templates z labelAt sites tags region part purchase centers cells addr ray pad par
+  intro obs sub scan y hy site hs
+  have paid := native_prepaid_physical_signed_parameter_window (M:=M) Tile jg gm gmPos coords K C D₁ E₀ μ L
     i₀ l₀ compact cn cd ce epos resc bought
-  let useAt := paid.2 upd V openV onD liftY test rawOn onto undo
-  fun obs sub scan y hy site hs =>
-    let receipt := useAt obs sub scan y hy site hs
-    And.intro receipt.1 (fun v nv kv =>
-      (receipt.2 v nv kv).imp (fun t ht bit a ha hrad η hη =>
-        (mul_nonneg (paid.1 site).le (norm_nonneg v)).trans_lt (ht bit a ha hrad η hη)))
+  have receipt := paid.2 upd V _openV _onD liftY test _rawOn _onto _undo obs sub scan y hy site hs
+  exact ⟨receipt.1, fun v nv kv =>
+    (receipt.2 v nv kv).imp fun t ht bit a ha hrad η hη =>
+      (mul_nonneg (paid.1 site).le (norm_nonneg v)).trans_lt (ht bit a ha hrad η hη)⟩
 
 #print axioms native_physical_signed_parameter_window
 
