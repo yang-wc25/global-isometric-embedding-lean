@@ -1,6 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeOrdinaryTensorTransport
-import CriticalEmbedding.Coefficients.NativeOrdinaryCommonTables
-import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
+import CriticalEmbedding.Coefficients.NativeOrdinaryElectedSnd
 
 /-! The two elected Gaussian tables on the physical high-group kernel.
 This leaf computes both contraction tables on the original physical mark,
@@ -86,7 +84,6 @@ local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
-local notation "OrdinaryPatch" => MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 
 open CriticalEmbedding.SignedPencils
 open CriticalEmbedding.SignedPencils.P03
@@ -96,12 +93,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
 
--- Reuse the canonical norm and keep the original tensor equivalence opaque.
--- The physical equalities below are supplied by the native reading lemmas.
 set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
-set_option maxHeartbeats 120000
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.intrinsicStressAtMark
@@ -121,103 +116,8 @@ local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 
-
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
-
--- No regular group or Schur witness enters the computation of these
--- two tables. The actual program is applied only after choosing the mark.
-
-/-- Transport the elected left coordinates to the original stress fiber.
-Both sides are read at the same point of the moving graph. -/
-theorem MaterialKernelPatch.ordinary_original_tensor
-    (q : Parameter) (a : ChartSpace) (ha : (q,a) ∈ P.rawSource)
-    (p : Parameter) (x : ChartSpace) (hx : (p,x) ∈ P.rawSource)
-    (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
-    (v : CubicKernelCoordinates (AtCompression q a ha imm).ker) :
-    let vec := P.varyingStressEquiv b q a ha p x hx imm
-      ((cubicKernelCoordinatesEquiv (AtCompression q a ha imm).ker).symm v)
-    let R := originalOpeningRiesz (Forms b P (MarkAt p x)) (AtCompression p x hx imm)
-    (P.intrinsicStressAtMark b p x hx imm (R.symm (R vec))).val =
-      P.gaussianLeftTensor b q a ha imm p x hx v := by
-  intro vec R
-  have go := congrArg (fun z => (P.intrinsicStressAtMark b p x hx imm z).val)
-    (R.symm_apply_apply vec)
-  exact go.trans (P.ordinary_stress_transport b q a ha p x hx imm v)
-
-private theorem MaterialKernelPatch.elected_pair_fst_eq
-    (q : Parameter) (a : ChartSpace) (ha : (q,a) ∈ P.rawSource)
-    (p : Parameter) (x : ChartSpace) (hx : (p,x) ∈ P.rawSource)
-    (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
-    {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (y : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ y).1.1)
-    (basis : (y : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ y).1.1))
-    (u : Cov) (right : Fin 2 → Cov)
-    (left : Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker) (ν : Fin 2) :
-    let k := μ x
-    let cot := P.cotangentReindex (MarkAt p x)
-      (P.within_support (materialRawDecode (n := n) p,x) hx)
-    Matrix.of (fun (i : Fin n) (t : Fin 96) =>
-      (basis x).coord i (gaussianPolarTangent (n := n) (M := M) k.1.1
-        (P.gaussianLeftTensor b q a ha imm p x hx (left t)) (cot (right ν)))) =
-      (P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right left).1 ν := by
-  ext i t
-  rfl
-
-private theorem MaterialKernelPatch.elected_pair_snd_eq
-    (q : Parameter) (a : ChartSpace) (ha : (q,a) ∈ P.rawSource)
-    (p : Parameter) (x : ChartSpace) (hx : (p,x) ∈ P.rawSource)
-    (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
-    {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (y : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ y).1.1)
-    (basis : (y : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ y).1.1))
-    (u : Cov) (right : Fin 2 → Cov)
-    (left : Fin 96 → CubicKernelCoordinates (AtCompression q a ha imm).ker) (ν : Fin 2) :
-    let k := μ x
-    Matrix.of (fun (i : Fin n) (t : Fin 96) =>
-      physicalFastCovector «D» raw z sf d ds δ C code k.1.1
-        (P.gaussianLeftTensor b q a ha imm p x hx (left t)) k.2
-        (gaussianValueColumn (f := f) ord radius B k p) names (normal x)
-        (P.gaussianNormalRead p x hx names (normal x) u (right ν)) (basis x i)) =
-      (P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right left).2 ν := by
-  ext i t
-  rfl
-
-private theorem MaterialKernelPatch.elected_opened_fst_eq
-    (p : Parameter) (x : ChartSpace) (hx : (p,x) ∈ P.rawSource)
-    (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
-    {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (y : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ y).1.1)
-    (basis : (y : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ y).1.1))
-    (ξ : Cov) (r : Fin 2 → Cov)
-    (l : Fin 2 → CubicKernelCoordinates (Module.Dual ℝ (AtCompression p x hx imm).ker)) :
-    let k := μ x
-    let cot := P.cotangentReindex (MarkAt p x)
-      (P.within_support (materialRawDecode (n := n) p,x) hx)
-    let R := originalOpeningRiesz (Forms b P (MarkAt p x)) (AtCompression p x hx imm)
-    (Pi.basisFun ℝ (Fin 2)).constr ℝ (fun ν => Matrix.of (fun (i : Fin n) (t : Fin 2) =>
-      (basis x).coord i (gaussianPolarTangent (n := n) (M := M) k.1.1
-        (P.intrinsicStressAtMark b p x hx imm (R.symm (l t))).val (cot (r ν))))) =
-      (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).1 :=
-  congrArg ((Pi.basisFun ℝ (Fin 2)).constr ℝ) (funext fun _ => Matrix.ext fun _ _ => rfl)
-
-private theorem MaterialKernelPatch.elected_opened_snd_eq
-    (p : Parameter) (x : ChartSpace) (hx : (p,x) ∈ P.rawSource)
-    (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
-    {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (y : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ y).1.1)
-    (basis : (y : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ y).1.1))
-    (ξ : Cov) (r : Fin 2 → Cov)
-    (l : Fin 2 → CubicKernelCoordinates (Module.Dual ℝ (AtCompression p x hx imm).ker)) :
-    let k := μ x
-    let R := originalOpeningRiesz (Forms b P (MarkAt p x)) (AtCompression p x hx imm)
-    (Pi.basisFun ℝ (Fin 2)).constr ℝ (fun ν => Matrix.of (fun (i : Fin n) (t : Fin 2) =>
-      physicalFastCovector «D» raw z sf d ds δ C code k.1.1
-        (P.intrinsicStressAtMark b p x hx imm (R.symm (l t))).val k.2
-        (gaussianValueColumn (f := f) ord radius B k p) names (normal x)
-        (P.gaussianNormalRead p x hx names (normal x) ξ (r ν)) (basis x i))) =
-      (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).2 :=
-  congrArg ((Pi.basisFun ℝ (Fin 2)).constr ℝ) (funext fun _ => Matrix.ext fun _ _ => rfl)
 
 /-- One pair of multilinear maps simultaneously represents the 96 original
 high-group columns and every two-column reading along the opening.
@@ -267,7 +167,6 @@ theorem MaterialKernelPatch.ordinary_elected_tables
 
 end MaterialPatchProofs
 
-#print axioms MaterialKernelPatch.ordinary_original_tensor
 #print axioms MaterialKernelPatch.ordinary_elected_tables
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
