@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+import CriticalEmbedding.Feedback.ChargedAtlasComparison
 import CriticalEmbedding.Endpoint.InstalledQuarticEndpoint
 
 /-!
@@ -32,16 +33,18 @@ set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 800000
 
-open scoped NNReal
+open scoped BigOperators NNReal
 
 namespace CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 
 open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2TwoScale
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -489,6 +492,273 @@ theorem roomPaletteBound_of_union
 
 end PalettePullback
 
+/-! ## Section 4: 1-Hop & 2-Hop Enlarged-Room Metric Ball Pullback -/
+
+section TwoHopMetricBridge
+
+variable {κ «ι» Cut M : Type*} {n : ℕ} [Fintype «ι»]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+/-- Every point in `nativeGridWindow e W o s m` lies within `√n * s` of `nativeGridCenter o s m`. -/
+theorem nativeGridWindow_dist_center_le
+    (e : OpenPartialHomeomorph M (E n)) (W : Set M)
+    (o : E n) (s : {a : ℝ // 0 < a}) (m : Fin n → ℤ) {x : M}
+    (hx : x ∈ nativeGridWindow e W o s m) :
+    dist (e x) (nativeGridCenter o s m) ≤ Real.sqrt (n : ℝ) * (s : ℝ) := by
+  have hcoord : ∀ j : Fin n, ‖(e x - nativeGridCenter o s m) j‖ ≤ (s : ℝ) := by
+    intro j
+    have hlt : |(s : ℝ)⁻¹ * (e x - nativeGridCenter o s m) j| < 1 := by
+      simpa only [nativeChart_apply, PiLp.smul_apply, smul_eq_mul] using hx.2 j
+    rw [abs_mul, abs_of_pos (inv_pos.mpr s.property)] at hlt
+    have hmul := mul_lt_mul_of_pos_left hlt s.property
+    rw [← mul_assoc, mul_inv_cancel₀ s.property.ne', one_mul, mul_one] at hmul
+    simpa only [Real.norm_eq_abs] using hmul.le
+  rw [dist_eq_norm, EuclideanSpace.norm_eq]
+  calc
+    Real.sqrt (∑ j : Fin n, ‖(e x - nativeGridCenter o s m) j‖ ^ 2)
+        ≤ Real.sqrt (∑ _ : Fin n, (s : ℝ) ^ 2) :=
+          Real.sqrt_le_sqrt (Finset.sum_le_sum fun j _ => pow_le_pow_left₀ (norm_nonneg _) (hcoord j) 2)
+    _ = Real.sqrt ((n : ℝ) * (s : ℝ) ^ 2) := by
+          rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    _ = Real.sqrt (n : ℝ) * (s : ℝ) := by
+          rw [Real.sqrt_mul (Nat.cast_nonneg n), Real.sqrt_sq s.property.le]
+
+/-- Discharges `tsupport (part c) ⊆ win₀ c` whenever `√n ≤ R_harm` (and `0 < h ≤ 1`, `0 ≤ β`). -/
+theorem physicalGridMask_subset_enlarged_win
+    (site : MixedPhysicalSite κ «ι» n M) (gridOrigin : «ι» → E n) (coarse : {a : ℝ // 0 < a})
+    (R_harm β : ℝ) (hR : Real.sqrt (n : ℝ) ≤ R_harm) (hβ : 0 ≤ β)
+    (i : «ι») (m : Fin n → ℤ) :
+    tsupport (physicalGridMask site.atlas site.center site.scale gridOrigin coarse i m) ⊆
+      { y : M | y ∈ (site.chart i).source ∧
+        site.chart i y ∈ Metric.closedBall (nativeGridCenter (gridOrigin i) coarse m)
+          (R_harm * (coarse : ℝ) * site.amplitude ^ (-β)) } := by
+  intro x hx
+  have hwin := physicalGridMask_window site.atlas site.center site.scale gridOrigin coarse i m hx
+  refine ⟨hwin.1, Metric.mem_closedBall.mpr ?_⟩
+  have hdist := nativeGridWindow_dist_center_le (site.chart i) (site.chart i).source
+    (gridOrigin i) coarse m hwin
+  have hpow : (1 : ℝ) ≤ site.amplitude ^ (-β) := by
+    have hle := Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_nonpos.mpr hβ)
+    simpa only [Real.rpow_zero] using hle
+  have hRnn : 0 ≤ R_harm := (Real.sqrt_nonneg _).trans hR
+  calc
+    dist (site.chart i x) (nativeGridCenter (gridOrigin i) coarse m)
+        ≤ Real.sqrt (n : ℝ) * (coarse : ℝ) := hdist
+    _ ≤ R_harm * (coarse : ℝ) := mul_le_mul_of_nonneg_right hR coarse.property.le
+    _ = (R_harm * (coarse : ℝ)) * 1 := (mul_one _).symm
+    _ ≤ (R_harm * (coarse : ℝ)) * site.amplitude ^ (-β) :=
+        mul_le_mul_of_nonneg_left hpow (mul_nonneg hRnn coarse.property.le)
+
+/-- Diameter `2 * √n * coarse` of `nativeGridPaletteWindow` in its own chart (zero heavy imports). -/
+theorem nativeGridPaletteWindow_dist_le
+    (site : MixedPhysicalSite κ «ι» n M) (gridOrigin : «ι» → E n) (coarse : {a : ℝ // 0 < a})
+    (i : «ι») (m : Fin n → ℤ) {z₁ z₂ : E n}
+    (hz₁ : z₁ ∈ nativeGridPaletteWindow site gridOrigin coarse i m)
+    (hz₂ : z₂ ∈ nativeGridPaletteWindow site gridOrigin coarse i m) :
+    dist z₁ z₂ ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) := by
+  have h1 := nativeGridWindow_dist_center_le (site.chart i) (site.chart i).source
+    (gridOrigin i) coarse m hz₁.2
+  have h2 := nativeGridWindow_dist_center_le (site.chart i) (site.chart i).source
+    (gridOrigin i) coarse m hz₂.2
+  rw [(site.chart i).right_inv hz₁.1] at h1
+  rw [(site.chart i).right_inv hz₂.1] at h2
+  calc
+    dist z₁ z₂ ≤ dist z₁ (nativeGridCenter (gridOrigin i) coarse m) +
+        dist (nativeGridCenter (gridOrigin i) coarse m) z₂ := dist_triangle _ _ _
+    _ = dist z₁ (nativeGridCenter (gridOrigin i) coarse m) +
+        dist z₂ (nativeGridCenter (gridOrigin i) coarse m) := by rw [dist_comm _ z₂]
+    _ ≤ Real.sqrt (n : ℝ) * (coarse : ℝ) + Real.sqrt (n : ℝ) * (coarse : ℝ) := add_le_add h1 h2
+    _ = 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) := by ring
+
+/-- Diameter `2 * R` of any chart-ball enlarged window `{ y ∈ (site.chart o).source | e y ∈ closedBall ctr R }`. -/
+theorem enlarged_window_diam_le
+    (site : MixedPhysicalSite κ «ι» n M) (orig : Cut → «ι») (ctr : Cut → E n) (R : ℝ) :
+    let win : Cut → Set M := fun c =>
+      { y : M | y ∈ (site.chart (orig c)).source ∧ site.chart (orig c) y ∈ Metric.closedBall (ctr c) R }
+    ∀ c, ∀ u ∈ win c, ∀ v ∈ win c, dist (site.chart (orig c) u) (site.chart (orig c) v) ≤ 2 * R := by
+  intro win c u hu v hv
+  have h1 : dist (site.chart (orig c) u) (ctr c) ≤ R := Metric.mem_closedBall.mp hu.2
+  have h2 : dist (site.chart (orig c) v) (ctr c) ≤ R := Metric.mem_closedBall.mp hv.2
+  calc
+    dist (site.chart (orig c) u) (site.chart (orig c) v)
+        ≤ dist (site.chart (orig c) u) (ctr c) + dist (ctr c) (site.chart (orig c) v) := dist_triangle _ _ _
+    _ = dist (site.chart (orig c) u) (ctr c) + dist (site.chart (orig c) v) (ctr c) := by rw [dist_comm (ctr c)]
+    _ ≤ R + R := add_le_add h1 h2
+    _ = 2 * R := by ring
+
+/-- **1-Hop Enlarged-Room Metric Ball Pullback**:
+Every point in `returnSourceRegion room win (room c₀)` lies inside `(site.chart (orig c₀)).source`
+within chart distance `(2 * A + 2) * R` of any anchor `x ∈ room c₀`. -/
+theorem oneHop_returnSourceRegion_ball
+    (site : MixedPhysicalSite κ «ι» n M)
+    {δ A : ℝ} (hA : 1 ≤ A)
+    (hcmp : ChargedAtlasComparisonNear site.atlas ⟨site.window, site.closed, site.inside⟩ δ A)
+    (orig : Cut → «ι») (room win : Cut → Set M) {R : ℝ} (hR : 0 ≤ R)
+    (hroomWin : ∀ c, room c ⊆ win c)
+    (hroomAtlas : ∀ c, room c ⊆ site.window (orig c))
+    (hwinSrc : ∀ c, win c ⊆ (site.chart (orig c)).source)
+    (hwinDiam : ∀ c, ∀ u ∈ win c, ∀ v ∈ win c, dist (site.chart (orig c) u) (site.chart (orig c) v) ≤ 2 * R)
+    (hRδ : 2 * R ≤ δ)
+    (c₀ : Cut) {x y : M} (hx : x ∈ room c₀) (hy : y ∈ returnSourceRegion room win (room c₀)) :
+    y ∈ (site.chart (orig c₀)).source ∧
+      dist (site.chart (orig c₀) y) (site.chart (orig c₀) x) ≤ (2 * A + 2) * R := by
+  have hAnn : 0 ≤ A := zero_le_one.trans hA
+  rcases hy with hy0 | ⟨c₁, hy1, w, hw0, hw1⟩
+  · refine ⟨hwinSrc c₀ (hroomWin c₀ hy0), ?_⟩
+    have h0 := hwinDiam c₀ y (hroomWin c₀ hy0) x (hroomWin c₀ hx)
+    nlinarith only [h0, hAnn, hR]
+  · have hdyw : dist (site.chart (orig c₁) y) (site.chart (orig c₁) w) ≤ 2 * R :=
+      hwinDiam c₁ y (hroomWin c₁ hy1) w hw1
+    have hstep : (site.scale : ℝ) * dist (site.chart (orig c₁) y) (site.chart (orig c₁) w) ≤ δ :=
+      (mul_le_of_le_one_left dist_nonneg site.smallScale).trans (hdyw.trans hRδ)
+    obtain ⟨hySrc, hyMove⟩ := hcmp site.center site.scale (orig c₁) (orig c₀)
+      w y y (hroomAtlas c₀ hw0) (hroomAtlas c₁ hy1) (hwinSrc c₁ (hroomWin c₁ hy1)) (hwinSrc c₁ hw1)
+      hstep hstep
+    have hwx : dist (site.chart (orig c₀) w) (site.chart (orig c₀) x) ≤ 2 * R :=
+      hwinDiam c₀ w (hroomWin c₀ hw0) x (hroomWin c₀ hx)
+    refine ⟨hySrc, ?_⟩
+    calc
+      dist (site.chart (orig c₀) y) (site.chart (orig c₀) x)
+          ≤ dist (site.chart (orig c₀) y) (site.chart (orig c₀) w) +
+            dist (site.chart (orig c₀) w) (site.chart (orig c₀) x) := dist_triangle _ _ _
+      _ ≤ A * dist (site.chart (orig c₁) y) (site.chart (orig c₁) w) + 2 * R :=
+            add_le_add hyMove hwx
+      _ ≤ A * (2 * R) + 2 * R := add_le_add (mul_le_mul_of_nonneg_left hdyw hAnn) le_rfl
+      _ = (2 * A + 2) * R := by ring
+
+/-- **2-Hop Enlarged-Room Metric Ball Pullback**:
+Every point in `returnSourceRegion room win (returnSourceRegion room win (room c₀))` lies inside
+`(site.chart (orig c₀)).source` within chart distance `(2 * A * (A + 1) + 2) * R` of any anchor
+`x ∈ room c₀`, using strictly 3 applications of `ChargedAtlasComparisonNear` under `2 * (A + 1) * R ≤ δ`. -/
+theorem twoHop_returnSourceRegion_ball
+    (site : MixedPhysicalSite κ «ι» n M)
+    {δ A : ℝ} (hA : 1 ≤ A)
+    (hcmp : ChargedAtlasComparisonNear site.atlas ⟨site.window, site.closed, site.inside⟩ δ A)
+    (orig : Cut → «ι») (room win : Cut → Set M) {R : ℝ} (hR : 0 ≤ R)
+    (hroomWin : ∀ c, room c ⊆ win c)
+    (hroomAtlas : ∀ c, room c ⊆ site.window (orig c))
+    (hwinSrc : ∀ c, win c ⊆ (site.chart (orig c)).source)
+    (hwinDiam : ∀ c, ∀ u ∈ win c, ∀ v ∈ win c, dist (site.chart (orig c) u) (site.chart (orig c) v) ≤ 2 * R)
+    (hRδ : 2 * (A + 1) * R ≤ δ)
+    (c₀ : Cut) {x y : M} (hx : x ∈ room c₀)
+    (hy : y ∈ returnSourceRegion room win (returnSourceRegion room win (room c₀))) :
+    y ∈ (site.chart (orig c₀)).source ∧
+      dist (site.chart (orig c₀) y) (site.chart (orig c₀) x) ≤ (2 * A * (A + 1) + 2) * R := by
+  have hAnn : 0 ≤ A := zero_le_one.trans hA
+  have h2Rδ : 2 * R ≤ δ := by nlinarith only [hRδ, hA, hR]
+  rcases hy with hy1 | ⟨c₂, hy2, y₁, hy1_mem, hy1_win2⟩
+  · obtain ⟨hsrc, hdist⟩ := oneHop_returnSourceRegion_ball site hA hcmp orig room win hR
+      hroomWin hroomAtlas hwinSrc hwinDiam h2Rδ c₀ hx hy1
+    refine ⟨hsrc, ?_⟩
+    nlinarith only [hdist, hA, hR]
+  · rcases hy1_mem with hy1_room0 | ⟨c₁, hy1_room1, w₁, hw1_room0, hw1_win1⟩
+    · -- `y₁ ∈ room c₀`: single hop from `c₂` directly into `orig c₀`!
+      have hy1_1hop : y ∈ returnSourceRegion room win (room c₀) :=
+        Or.inr ⟨c₂, hy2, y₁, hy1_room0, hy1_win2⟩
+      obtain ⟨hsrc, hdist⟩ := oneHop_returnSourceRegion_ball site hA hcmp orig room win hR
+        hroomWin hroomAtlas hwinSrc hwinDiam h2Rδ c₀ hx hy1_1hop
+      refine ⟨hsrc, ?_⟩
+      nlinarith only [hdist, hA, hR]
+    · -- Genuine 2-hop: `c₂ → c₁ → c₀` via 2 calls to `ChargedAtlasComparisonNear`.
+      have hdyy1 : dist (site.chart (orig c₂) y) (site.chart (orig c₂) y₁) ≤ 2 * R :=
+        hwinDiam c₂ y (hroomWin c₂ hy2) y₁ hy1_win2
+      have hstep2a : (site.scale : ℝ) * dist (site.chart (orig c₂) y) (site.chart (orig c₂) y₁) ≤ δ :=
+        (mul_le_of_le_one_left dist_nonneg site.smallScale).trans (hdyy1.trans h2Rδ)
+      obtain ⟨hySrc1, hyMove1⟩ := hcmp site.center site.scale (orig c₂) (orig c₁)
+        y₁ y y (hroomAtlas c₁ hy1_room1) (hroomAtlas c₂ hy2)
+        (hwinSrc c₂ (hroomWin c₂ hy2)) (hwinSrc c₂ hy1_win2) hstep2a hstep2a
+      have hdy1w1 : dist (site.chart (orig c₁) y₁) (site.chart (orig c₁) w₁) ≤ 2 * R :=
+        hwinDiam c₁ y₁ (hroomWin c₁ hy1_room1) w₁ hw1_win1
+      have hdyw1 : dist (site.chart (orig c₁) y) (site.chart (orig c₁) w₁) ≤ 2 * (A + 1) * R := by
+        calc
+          dist (site.chart (orig c₁) y) (site.chart (orig c₁) w₁)
+              ≤ dist (site.chart (orig c₁) y) (site.chart (orig c₁) y₁) +
+                dist (site.chart (orig c₁) y₁) (site.chart (orig c₁) w₁) := dist_triangle _ _ _
+          _ ≤ A * dist (site.chart (orig c₂) y) (site.chart (orig c₂) y₁) + 2 * R :=
+                add_le_add hyMove1 hdy1w1
+          _ ≤ A * (2 * R) + 2 * R := add_le_add (mul_le_mul_of_nonneg_left hdyy1 hAnn) le_rfl
+          _ = 2 * (A + 1) * R := by ring
+      have hstep2b1 : (site.scale : ℝ) * dist (site.chart (orig c₁) y₁) (site.chart (orig c₁) w₁) ≤ δ :=
+        (mul_le_of_le_one_left dist_nonneg site.smallScale).trans (hdy1w1.trans h2Rδ)
+      have hstep2b2 : (site.scale : ℝ) * dist (site.chart (orig c₁) y) (site.chart (orig c₁) w₁) ≤ δ :=
+        (mul_le_of_le_one_left dist_nonneg site.smallScale).trans (hdyw1.trans hRδ)
+      obtain ⟨hySrc0, hyMove0⟩ := hcmp site.center site.scale (orig c₁) (orig c₀)
+        w₁ y₁ y (hroomAtlas c₀ hw1_room0) (hroomAtlas c₁ hy1_room1) hySrc1 (hwinSrc c₁ hw1_win1)
+        hstep2b1 hstep2b2
+      have hw1x : dist (site.chart (orig c₀) w₁) (site.chart (orig c₀) x) ≤ 2 * R :=
+        hwinDiam c₀ w₁ (hroomWin c₀ hw1_room0) x (hroomWin c₀ hx)
+      refine ⟨hySrc0, ?_⟩
+      calc
+        dist (site.chart (orig c₀) y) (site.chart (orig c₀) x)
+            ≤ dist (site.chart (orig c₀) y) (site.chart (orig c₀) w₁) +
+              dist (site.chart (orig c₀) w₁) (site.chart (orig c₀) x) := dist_triangle _ _ _
+        _ ≤ A * dist (site.chart (orig c₁) y) (site.chart (orig c₁) w₁) + 2 * R :=
+              add_le_add hyMove0 hw1x
+        _ ≤ A * (2 * (A + 1) * R) + 2 * R := add_le_add (mul_le_mul_of_nonneg_left hdyw1 hAnn) le_rfl
+        _ = (2 * A * (A + 1) + 2) * R := by ring
+
+/-- **1-Hop `nativeGridPaletteWindow` Metric Ball Pullback (for Cross-Response `R = A_R.output`)**:
+If cell `c` meets `room c₀` at some `w ∈ tsupport (part c₀) ∩ tsupport (part c)` and `x ∈ tsupport (part c₀)`,
+then every `z ∈ nativeGridPaletteWindow site gridOrigin coarse c.val.1 c.val.2` lifts to
+`y := (site.chart c.val.1).symm z ∈ (site.chart c₀.val.1).source` within `(2 * A + 2) * √n * coarse`
+of `site.chart c₀.val.1 x` — keeping Band-1's halo strictly `O(coarse)` (`= O(w₁)`)! -/
+theorem oneHop_paletteWindow_ball
+    (site : MixedPhysicalSite κ «ι» n M)
+    {δ A : ℝ} (hA : 1 ≤ A)
+    (hcmp : ChargedAtlasComparisonNear site.atlas ⟨site.window, site.closed, site.inside⟩ δ A)
+    (hcarry : ∀ o : «ι», tsupport (site.atlas.part o) ⊆ site.window o)
+    (gridOrigin : «ι» → E n) (coarse : {a : ℝ // 0 < a})
+    (hδ : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) ≤ δ)
+    (o₀ o₁ : «ι») (m₀ m₁ : Fin n → ℤ) {x w : M} {z : E n}
+    (hx : x ∈ tsupport (physicalGridMask site.atlas site.center site.scale gridOrigin coarse o₀ m₀))
+    (hw₀ : w ∈ tsupport (physicalGridMask site.atlas site.center site.scale gridOrigin coarse o₀ m₀))
+    (hw₁ : w ∈ tsupport (physicalGridMask site.atlas site.center site.scale gridOrigin coarse o₁ m₁))
+    (hz : z ∈ nativeGridPaletteWindow site gridOrigin coarse o₁ m₁) :
+    let y := (site.chart o₁).symm z
+    y ∈ (site.chart o₀).source ∧
+      dist (site.chart o₀ y) (site.chart o₀ x) ≤ (2 * A + 2) * Real.sqrt (n : ℝ) * (coarse : ℝ) := by
+  intro y
+  have hAnn : 0 ≤ A := zero_le_one.trans hA
+  have h2Rnn : 0 ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) :=
+    mul_nonneg (mul_nonneg (by norm_num) (Real.sqrt_nonneg _)) coarse.property.le
+  have hδnn : 0 ≤ δ := h2Rnn.trans hδ
+  have hw₀Win : w ∈ site.window o₀ :=
+    hcarry o₀ (physicalGridMask_tsupport site.atlas site.center site.scale gridOrigin coarse o₀ m₀ hw₀)
+  have hw₁Win : w ∈ site.window o₁ :=
+    hcarry o₁ (physicalGridMask_tsupport site.atlas site.center site.scale gridOrigin coarse o₁ m₁ hw₁)
+  have hw₁G := physicalGridMask_window site.atlas site.center site.scale gridOrigin coarse o₁ m₁ hw₁
+  have hySrc1 : y ∈ (site.chart o₁).source := (site.chart o₁).map_target hz.1
+  have hyEqZ : site.chart o₁ y = z := (site.chart o₁).right_inv hz.1
+  have hw₁Pal : site.chart o₁ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₁ m₁ :=
+    (nativeGridPaletteWindow_spec (L := site) (o := gridOrigin) (b := coarse) o₁ m₁).2.2 ⟨w, hw₁, rfl⟩
+  have hdyw : dist (site.chart o₁ y) (site.chart o₁ w) ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) := by
+    rw [hyEqZ]
+    exact nativeGridPaletteWindow_dist_le site gridOrigin coarse o₁ m₁ hz hw₁Pal
+  have hstep0 : (site.scale : ℝ) * dist (site.chart o₁ w) (site.chart o₁ w) ≤ δ := by
+    simpa only [dist_self, mul_zero] using hδnn
+  have hstep1 : (site.scale : ℝ) * dist (site.chart o₁ y) (site.chart o₁ w) ≤ δ :=
+    (mul_le_of_le_one_left dist_nonneg site.smallScale).trans (hdyw.trans hδ)
+  obtain ⟨hySrc0, hyMove0⟩ := hcmp site.center site.scale o₁ o₀ w w y
+    hw₀Win hw₁Win hySrc1 hw₁G.1 hstep0 hstep1
+  have hxPal : site.chart o₀ x ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ :=
+    (nativeGridPaletteWindow_spec (L := site) (o := gridOrigin) (b := coarse) o₀ m₀).2.2 ⟨x, hx, rfl⟩
+  have hw₀Pal : site.chart o₀ w ∈ nativeGridPaletteWindow site gridOrigin coarse o₀ m₀ :=
+    (nativeGridPaletteWindow_spec (L := site) (o := gridOrigin) (b := coarse) o₀ m₀).2.2 ⟨w, hw₀, rfl⟩
+  have hwx : dist (site.chart o₀ w) (site.chart o₀ x) ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) :=
+    nativeGridPaletteWindow_dist_le site gridOrigin coarse o₀ m₀ hw₀Pal hxPal
+  refine ⟨hySrc0, ?_⟩
+  calc
+    dist (site.chart o₀ y) (site.chart o₀ x)
+        ≤ dist (site.chart o₀ y) (site.chart o₀ w) +
+          dist (site.chart o₀ w) (site.chart o₀ x) := dist_triangle _ _ _
+    _ ≤ A * dist (site.chart o₁ y) (site.chart o₁ w) + 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) :=
+          add_le_add hyMove0 hwx
+    _ ≤ A * (2 * Real.sqrt (n : ℝ) * (coarse : ℝ)) + 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) :=
+          add_le_add (mul_le_mul_of_nonneg_left hdyw hAnn) le_rfl
+    _ = (2 * A + 2) * Real.sqrt (n : ℝ) * (coarse : ℝ) := by ring
+
+end TwoHopMetricBridge
+
 #print axioms two_mul_n_le_twoBandPureLossCount
 #print axioms n_add_depth_le_twoBandPureLossCount
 #print axioms two_mul_n_le_twoBandCalibratedLossCount
@@ -504,5 +774,12 @@ end PalettePullback
 #print axioms occupiedLetters_append
 #print axioms twoScale_stage2_palette_pullback
 #print axioms roomPaletteBound_of_union
+#print axioms nativeGridWindow_dist_center_le
+#print axioms physicalGridMask_subset_enlarged_win
+#print axioms nativeGridPaletteWindow_dist_le
+#print axioms enlarged_window_diam_le
+#print axioms oneHop_returnSourceRegion_ball
+#print axioms twoHop_returnSourceRegion_ball
+#print axioms oneHop_paletteWindow_ball
 
 end CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge

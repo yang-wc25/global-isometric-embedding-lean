@@ -1967,6 +1967,8 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
           ∀ (Y_w : Weight) (hYord : Y_w.hasLetterOrder 2),
             Neon2TwoScale.HasOnlyLeftLabels Y_w →
             Y_w.carriedByRooms win₀ G₀.palette →
+            (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow Y_w a order₁ coarse ((bookOf middle₁).2 1) τ 1 z) →
+            (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow Y_w a J₂₁ coarse P₂_J₂₁ τ 1 z) →
             let G₁ := thirdPriceGrid live_L U Y_w coverU hYord (fun c : Cuts => c.val.1) part
               (physicalGridPartition_in_chart live_L origin coarse box enough)
             let coverXP_L := enlargePrimaryCover live_L coverU C L' ‹coverU.countRate ≤ C› ‹coverU.loss ≤ L'›
@@ -1999,6 +2001,9 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
             let G₁ := thirdPriceGrid live_L U Y_w coverU hYord (fun c : Cuts => c.val.1) part
               (physicalGridPartition_in_chart live_L origin coarse box enough)
             Z_w.carriedByRooms win₀ G₁.palette →
+            (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow Y_w a order₂ meshFine ((bookOf middle₁).2 1) τ 1 z) →
+            (∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow Z_w a order₂ meshFine
+              ((bookOf (historyFineReturnBook middle₁ 1 extra₁)).2 2) τ 2 z) →
             let T := mixedFourthZeroTensor live_L U Y_w Z_w
             let T_unit := smulSymTensor A_tight⁻¹ T
             (∀ o : «ι», ForcingJet J₂ coarse (site.chart o).target (site.obs o)
@@ -2052,6 +2057,16 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
                       (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
                   -- Stage-2 (`G₂ = fourthPriceGrid`, uniform `x = fine`) carrier + single-letter oracle
                   ∀ (R : Weight) (hRord : R.hasLetterOrder 3),
+                    R.weight.mean = 0 →
+                    Neon2TwoScale.HasSomeRightLabel R →
+                    R.carriedByRooms (fun c : Cuts => tsupport (part c))
+                      (fun c : Cuts =>
+                        fourierCellPrimaryPalette live_both U coverU_both c.val.1
+                          (nativeGridPaletteWindow live_both origin coarse c.val.1 c.val.2) ∪
+                        fourierCellPrimaryPalette live_both P coverP c.val.1
+                          (nativeGridPaletteWindow live_both origin coarse c.val.1 c.val.2)) →
+                    (∀ a z, z ∈ site.obs a → live_both.observedVelocityWindow R a order₂ meshFine
+                      ((bookOf (twoTierCost₂ (q := q) j β basis A win r m₀ rawRates cost₁ extra₀ extra₁ C_P)).2 2) τ 2 z) →
                     let V₂ := appendMixedWeight Y_w P
                     let Z₂ := appendMixedWeight Z_w R
                     let hV₂ord : V₂.hasLetterOrder 2 :=
@@ -2153,7 +2168,8 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
   have hG₁spec := RegisteredGridSpectrum.on_rooms_spec live_L U A₀.output U 1 coverU.hasLetterOrder
     (fun _ => hA₀ord) (fun h => absurd h (by decide))
     (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
-  obtain ⟨hrooms₁, hcarrier1, ⟨pkg₁⟩⟩ := hStage1Oracles box enough A₀.output hA₀ord hleftY hA₀car
+  obtain ⟨hrooms₁, hcarrier1, ⟨pkg₁⟩⟩ :=
+    hStage1Oracles box enough A₀.output hA₀ord hleftY hA₀car hvelY₁_d0 hvelY_J₂₁_d0
   obtain ⟨A₁, _, hA₁ord, hA₁car, hleftZ, hvelZ₂_fine, hmodeZ_J₂, hP₃Loss⟩ :=
     tb_stage1_split_and_velocities (q := q) j β basis site φ_L tune_L r m₀ rawRates kernels (hstable 1)
       cost₁ hLcnt (le_of_eq (hinv.2.2.2.1 1)) (le_of_eq (hinv.2.2.2.2.1 1)) hfee (hinv.2.2.2.2.2 1)
@@ -2178,7 +2194,8 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
   obtain ⟨φ_R, tune_R, P₀, V₀, Z₀, coverP₀, K_P0, L_P0, ε₀,
     hKP0, hKP0_11, hLP0, hLP0_11, hε₀, hP₀mean, hP₀imag, hP₀right, hrightP₀, hroomU_both, hroomP₀,
     hMarginP₀, hvelP₀_1, mean₀_R, hval₀, hcarrierR, hstage2Oracles⟩ :=
-    hStage2Producer box enough A₀.output A₁.output hA₀ord hA₁ord hleftY hleftZ hA₀car hA₁car hTunitJet
+    hStage2Producer box enough A₀.output A₁.output hA₀ord hA₁ord hleftY hleftZ hA₀car hA₁car
+      hvelY₂_fine hvelZ₂_fine hTunitJet
   let φ_both := Neon2RoomToPrimary.mergeLeftRightPhases φ_L φ_R
   let tune_both := Neon2RoomToPrimary.mergeLeftRightWaves tune_L tune_R
   let live_both := site.withMaterialPhases φ_both tune_both
@@ -2219,7 +2236,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
     (twoTier_rescaled_P_and_YP_velocity (q := q) j β basis site φ_both tune_both r m₀ rawRates
       cost₁ extra₀ extra₁ C_P rfl A₀.output P₀ hP₀mean hP₀imag order₂ hvelY₂_both hvelP₀_2).2
   -- 7. Cross-response `A_R` on `live_both` (`K₂`) + `Z + R` velocity window on `K₂f`
-  obtain ⟨A_R, _, hRmean, hRright, _, hRord, _, _, hvelR_2⟩ :=
+  obtain ⟨A_R, hRspec, hRmean, hRright, hRge2, hRord, _, hRreceipts, hvelR_2⟩ :=
     exists_twoScale_cross_response_stage (q := q) j β basis site φ_both tune_both r m₀ rawRates K₂
       (kernels 1) (hstable 1) (le_of_eq (hinv.2.2.2.1 1)) (le_of_eq (hinv.2.2.2.2.1 1))
       origin coarse box enough U P coverU_both coverP
@@ -2227,6 +2244,34 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
       hmany fraction (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hcarry hmeshSize hcollar hfee (hinv.2.2.2.2.2 1) le_rfl
       hloss hAK2 (hsiteFull.trans hEK2) rfl hfitsFine hdetCross hcarrierR hvelU₁_both hvelP_1
+  have hRcar : A_R.output.carriedByRooms (fun c : Cuts => tsupport (part c))
+      (fun c : Cuts =>
+        fourierCellPrimaryPalette live_both U coverU_both c.val.1
+          (nativeGridPaletteWindow live_both origin coarse c.val.1 c.val.2) ∪
+        fourierCellPrimaryPalette live_both P coverP c.val.1
+          (nativeGridPaletteWindow live_both origin coarse c.val.1 c.val.2)) := by
+    have hslots := history_fine_return_slots (q := q) j β basis site φ_both tune_both r m₀ rawRates K₂
+      A_R hRreceipts 2 (by decide)
+    have hplaced : ∀ a : Fin A_R.spectrum.count,
+        tsupport (A_R.modes a).realField ∪ tsupport (A_R.modes a).imagField ⊆
+          tsupport (part (mixedGridCell A_R.spectrum.labels a)) := by
+      intro a
+      obtain ⟨_, _, _, _, _, _, hsub1, hsub2, _⟩ := hslots a (hRge2 a)
+      have hpartEq : (A_R.spectrum.partition (mixedGridCell A_R.spectrum.labels a) : M → ℝ) =
+          (part (mixedGridCell A_R.spectrum.labels a) : M → ℝ) := by
+        rw [hRspec]; rfl
+      exact hsub1.trans (hsub2.trans (by rw [hpartEq]; exact Set.Subset.rfl))
+    have hpalSub : ∀ c : Cuts, A_R.spectrum.palette c ⊆
+        fourierCellPrimaryPalette live_both U coverU_both c.val.1
+          (nativeGridPaletteWindow live_both origin coarse c.val.1 c.val.2) ∪
+        fourierCellPrimaryPalette live_both P coverP c.val.1
+          (nativeGridPaletteWindow live_both origin coarse c.val.1 c.val.2) := by
+      intro c
+      rw [hRspec]
+      exact Finset.Subset.rfl
+    exact A_R.spectrum.output_carried A_R.data.wavelength
+      (finiteNormalMean Finset.univ A_R.mean.summands) A_R.modes
+      (fun c : Cuts => tsupport (part c)) _ hpalSub hplaced
   have hvelZR_2 : ∀ a z, z ∈ site.obs a →
       live_both.observedVelocityWindow (appendMixedWeight A₁.output A_R.output) a order₂
         meshFine ((bookOf K₂f).2 2) τ 2 z := by
@@ -2270,7 +2315,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
   let G₂ := fourthPriceGrid live_both U V₂ Z₂ coverU_both hV₂ord hZ₂ord
     (fun c : Cuts => c.val.1) part
     (physicalGridPartition_in_chart live_both origin coarse box enough)
-  obtain ⟨hrooms₂, hcarrier2, ⟨pkg₂⟩⟩ := hstage2Oracles A_R.output hRord
+  obtain ⟨hrooms₂, hcarrier2, ⟨pkg₂⟩⟩ := hstage2Oracles A_R.output hRord hRmean hRright hRcar hvelR_2
   obtain ⟨A_U4⟩ := tb_stage2_split_enlarged (q := q) j β basis site φ_both tune_both r m₀ rawRates
     kernels (hstable 2) K₂f samp hparEq.2.2.2.2
     (le_of_eq (hinv.2.2.2.1 2)) (le_of_eq (hinv.2.2.2.2.1 2)) hfee (hinv.2.2.2.2.2 2)
