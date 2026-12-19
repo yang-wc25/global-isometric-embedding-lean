@@ -163,29 +163,29 @@ theorem gaussian_primary_envelope_decay (n P L : ℕ) :
     _ ≤ C := by dsimp only [C]; linarith
 
 /-- Pointwise `(1 + ‖y‖) ^ (-P)` attenuated `ForcingJet` at `{y}` for `GaussianPrimary.envelope • f`
-when `f` has polynomial derivative growth `(1 + ‖y‖) ^ D`. -/
-theorem gaussian_envelope_poly_smul_forcingJet_at_point (n P D L : ℕ) :
+when `f` has polynomial derivative growth `(1 + ‖y‖) ^ D_deg`. -/
+theorem gaussian_envelope_poly_smul_forcingJet_at_point (n P D_deg L : ℕ) :
     ∃ C_dec : ℝ, 0 < C_dec ∧
       ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
         {U : Set (CriticalEmbedding.E n)} (opU : IsOpen U) {y : CriticalEmbedding.E n} (hy : y ∈ U)
         {f : CriticalEmbedding.E n → V} (hf_sm : ContDiffOn ℝ ∞ f U)
         {C_f : ℝ} (hCf0 : 0 ≤ C_f)
-        (hf : ∀ k ≤ L, ‖iteratedFDeriv ℝ k f y‖ ≤ C_f * (1 + ‖y‖) ^ D),
+        (hf : ∀ k ≤ L, ‖iteratedFDeriv ℝ k f y‖ ≤ C_f * (1 + ‖y‖) ^ D_deg),
         ForcingJet L ⟨1, one_pos⟩ U {y} (fun t ↦ GaussianPrimary.envelope t • f t)
           (C_dec * C_f / (1 + ‖y‖) ^ P) := by
-  obtain ⟨C_e, hCe_pos, hCe⟩ := gaussian_primary_envelope_decay n (P + D) L
+  obtain ⟨C_e, hCe_pos, hCe⟩ := gaussian_primary_envelope_decay n (P + D_deg) L
   refine ⟨(2 : ℝ) ^ L * C_e, by positivity, ?_⟩
   intro V _ _ U opU y hy f hf_sm C_f hCf0 hf
   have h1y_pos : 0 < 1 + ‖y‖ := by positivity
   have hEnv : ForcingJet L ⟨1, one_pos⟩ U {y} (GaussianPrimary.envelope (n := n))
-      (C_e / (1 + ‖y‖) ^ (P + D)) := by
+      (C_e / (1 + ‖y‖) ^ (P + D_deg)) := by
     refine ⟨GaussianPrimary.envelope_smooth.contDiffOn,
       GaussianPrimary.envelope_smooth.contDiffOn.of_le (by simp), by positivity, ?_⟩
     intro k hk x hx
     rw [mem_singleton_iff.mp hx, one_pow, one_mul]
-    exact (le_div_iff₀ (pow_pos h1y_pos (P + D))).mpr
+    exact (le_div_iff₀ (pow_pos h1y_pos (P + D_deg))).mpr
       ((mul_comm _ _).trans_le (hCe k hk y))
-  have hfJet : ForcingJet L ⟨1, one_pos⟩ U {y} f (C_f * (1 + ‖y‖) ^ D) := by
+  have hfJet : ForcingJet L ⟨1, one_pos⟩ U {y} f (C_f * (1 + ‖y‖) ^ D_deg) := by
     refine ⟨hf_sm, hf_sm.of_le (by simp), by positivity, ?_⟩
     intro k hk x hx
     rw [mem_singleton_iff.mp hx, one_pow, one_mul]
@@ -194,12 +194,12 @@ theorem gaussian_envelope_poly_smul_forcingJet_at_point (n P D L : ℕ) :
   refine hprod.increase (le_of_eq ?_)
   rw [pow_add]
   have h1 : (1 + ‖y‖) ^ P ≠ 0 := (pow_pos h1y_pos P).ne'
-  have h2 : (1 + ‖y‖) ^ D ≠ 0 := (pow_pos h1y_pos D).ne'
+  have h2 : (1 + ‖y‖) ^ D_deg ≠ 0 := (pow_pos h1y_pos D_deg).ne'
   field_simp [h1, h2]
 
 /-- Physical-scale (`offset c d x = d⁻¹ • (x - c)`) pointwise `(1 + dist z c / d) ^ (-P)`
 attenuated `ForcingJet` at `{z}` for `x ↦ GaussianPrimary.envelope (offset c d x) • f (offset c d x)`. -/
-theorem gaussian_envelope_offset_poly_smul_forcingJet_at_point (n P D L : ℕ) :
+theorem gaussian_envelope_offset_poly_smul_forcingJet_at_point (n P D_deg L : ℕ) :
     ∃ C_dec : ℝ, 0 < C_dec ∧
       ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
         (c : CriticalEmbedding.E n) (d : Pos)
@@ -208,12 +208,12 @@ theorem gaussian_envelope_offset_poly_smul_forcingJet_at_point (n P D L : ℕ) :
         {C_f : ℝ} (hCf0 : 0 ≤ C_f)
         (hf : ∀ k ≤ L,
           ‖iteratedFDeriv ℝ k f (GaussianPrimary.offset c (d : ℝ) z)‖ ≤
-            C_f * (1 + ‖GaussianPrimary.offset c (d : ℝ) z‖) ^ D),
+            C_f * (1 + ‖GaussianPrimary.offset c (d : ℝ) z‖) ^ D_deg),
         ForcingJet L d O {z}
           (fun x ↦ GaussianPrimary.envelope (GaussianPrimary.offset c (d : ℝ) x) •
             f (GaussianPrimary.offset c (d : ℝ) x))
           (C_dec * C_f / (1 + dist z c / (d : ℝ)) ^ P) := by
-  obtain ⟨C_dec, hCdec_pos, hunit⟩ := gaussian_envelope_poly_smul_forcingJet_at_point n P D L
+  obtain ⟨C_dec, hCdec_pos, hunit⟩ := gaussian_envelope_poly_smul_forcingJet_at_point n P D_deg L
   refine ⟨C_dec, hCdec_pos, ?_⟩
   intro V _ _ c d O opO z hz f hf_sm C_f hCf0 hf
   let y₀ : CriticalEmbedding.E n := GaussianPrimary.offset c (d : ℝ) z
@@ -1079,7 +1079,7 @@ private theorem registered_fine_slow_lift_local
   have row := normalChart_physical_shape N₁ x (dom hx) (sf.contDiffAt (op.mem_nhds hx))
   have first : fderiv ℝ F x = a • fderiv ℝ G x := by
     rw [same]
-    exact fderiv_const_smul_field a
+    exact fderiv_const_smul ((geom.smooth.contDiffAt (op.mem_nhds hx)).differentiableAt (by simp)) a
   have scaledLift : freeGramRightInverse (fderiv ℝ F x) (site.σ • v x) =
       freeGramRightInverse (fderiv ℝ G x) (site.slope • v x) := by
     change freeGramRightInverse (fderiv ℝ F x) ((a * site.slope) • v x) = _
@@ -1141,7 +1141,8 @@ theorem homogeneous_edge_slowPair_attenuated_at_point
     exact (apply_nonneg _ _).trans ((profiles 0 (Nat.zero_le _) |>.2 0 (Nat.zero_le _)).2.1)
   have hprice0 : 0 ≤ registeredFineSlowLiftPrice j dim (J + 1) cG G₀ Cχ freq Bβ B₁ invoice := by
     unfold registeredFineSlowLiftPrice; exact abs_nonneg _
-  have hw_pos : 0 < 1 + dist z c / (u : ℝ) := by positivity
+  have hw_pos : 0 < 1 + dist z c / (u : ℝ) :=
+    add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg u.property.le)
   by_cases hnear : dist z c ≤ (u : ℝ)
   · have hsp0 := homogeneous_edge_slowPair_of_arbitrary_bill N₁ j met c hc tensor metric geo
       op_z (hUz_sub.trans inside) (hUz_sub.trans sample) (hUz_sub.trans dom) (hUz_sub.trans room)
@@ -1161,7 +1162,7 @@ theorem homogeneous_edge_slowPair_attenuated_at_point
       _ = (4 : ℝ) ^ P_out * registeredFineSlowLiftPrice j dim (J + 1) cG G₀ Cχ freq Bβ B₁ invoice * bill := by ring
   · push Not at hnear
     let R : ℝ := dist z c / (2 * (u : ℝ))
-    have hR_pos : 0 < R := div_pos (u.property.trans hnear) (by positivity)
+    have hR_pos : 0 < R := div_pos (u.property.trans hnear) (mul_pos two_pos u.property)
     have hfar : ∀ x ∈ U_z, R ≤ ‖(u : ℝ)⁻¹ • (x - c)‖ := by
       intro x hx
       have hxz : dist x z < (u : ℝ) / 2 := mem_ball.mp (hUz_ball hx)
@@ -1170,7 +1171,7 @@ theorem homogeneous_edge_slowPair_attenuated_at_point
       have hxc : dist z c / 2 ≤ dist x c := by linarith
       rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr u.property.le), ← dist_eq_norm, ← div_eq_inv_mul]
       dsimp only [R]
-      rw [div_le_div_iff₀ (by positivity) u.property]
+      rw [div_le_div_iff₀ (mul_pos two_pos u.property) u.property]
       nlinarith [u.property]
     let ob := site.chart o
     let carrier := doubleVisitPhase u c ξ
@@ -1292,14 +1293,18 @@ theorem forced_normal_zero_covector_slowPair_attenuated_at_point
   have hmk (T : X → StrongDual ℝ S) (hTsm : ContDiffOn ℝ ∞ T O)
       (hT_pt : ∀ x ∈ O, ForcingJet (J + 1) u O {x} T (M_w / (1 + dist x c / (d_key : ℝ)) ^ P_out)) :
       ForcingJet (J + 1) u U_z U_z T ((2 : ℝ) ^ P_out * M_w / (1 + dist z c / (d_key : ℝ)) ^ P_out) := by
-    have hwz_pos : 0 < 1 + dist z c / (d_key : ℝ) := by positivity
-    refine ⟨hTsm.mono hUz_O, (hTsm.mono hUz_O).of_le (by simp), by positivity, ?_⟩
+    have hwz_pos : 0 < 1 + dist z c / (d_key : ℝ) :=
+      add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg d_key.property.le)
+    refine ⟨hTsm.mono hUz_O, (hTsm.mono hUz_O).of_le (by simp),
+      div_nonneg (mul_nonneg (pow_nonneg (by norm_num) _) hMw0) (pow_nonneg hwz_pos.le _), ?_⟩
     intro k hk x hx
     have hxz : dist x z < (d_key : ℝ) / 2 := mem_ball.mp (hUz_ball hx)
     have htri : dist z c ≤ dist z x + dist x c := dist_triangle z x c
     rw [dist_comm z x] at htri
-    have hwx_pos : 0 < 1 + dist x c / (d_key : ℝ) := by positivity
+    have hwx_pos : 0 < 1 + dist x c / (d_key : ℝ) :=
+      add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg d_key.property.le)
     have hcomp : 1 + dist z c / (d_key : ℝ) ≤ 2 * (1 + dist x c / (d_key : ℝ)) := by
+      have hx_nn : 0 ≤ dist x c / (d_key : ℝ) := div_nonneg dist_nonneg d_key.property.le
       have hdiv : dist z c / (d_key : ℝ) ≤ 1 / 2 + dist x c / (d_key : ℝ) := by
         rw [div_le_iff₀ d_key.property]
         have h1 : (1 / 2 + dist x c / (d_key : ℝ)) * (d_key : ℝ) = (d_key : ℝ) / 2 + dist x c := by
@@ -1413,9 +1418,10 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
   have hrep0_raw : RegisteredSlotRepresentatives j met site.σ (site.reference ∘ (e.symm : X → M))
       N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q_dim)) e Ω (gate 0)
       (ordinaryReturnCovectors c u β carrier (A 0) (B 0) (a 0) (b 0)) carrier R I (U 0) (V 0) := by
-    simpa only [↓reduceIte] using hreps 0
+    dsimp only [e]
+    simpa only [↓reduceIte, Fin.val_zero] using hreps 0
   obtain ⟨u₀, v₀, w₀, z₀, hU0_eq, hV0_eq, _, _, _, _, _, _, _, _, hrep_hom0, hrep_norm0⟩ :=
-    registered_terminal_first_split site.reference site.referenceSmooth e he_atl j met hpos_met hσ_ne
+    registered_terminal_first_split site.reference site.smooth e he_atl j met hpos_met hσ_ne
       c (u : ℝ) β carrier N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q_dim))
       (gate 0) (ordinaryReturnCovectors c u β carrier (A 0) (B 0) (a 0) (b 0))
       R I 0 0 R I opΩ insideΩ hcomp0 hheld0 (fun _ _ ↦ ⟨(zero_add _).symm, (zero_add _).symm⟩)
@@ -1423,6 +1429,23 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
   have hgeo' : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ (e.symm : X → M))
       N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q_dim))
       Ω Z_geo ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ := by rw [stress]; exact geo
+  have hgeo'_O : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ (e.symm : X → M))
+      N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q_dim))
+      O O ℓ Δ ord cG G₀ R₀ R_B F₀ E₀ :=
+    { smooth := hgeo'.smooth.mono hOΩ
+      immersion := fun x hx ↦ hgeo'.immersion x (hOΩ hx)
+      gram := fun x hx ↦ hgeo'.gram x (hOZ hx)
+      position := fun k hk x hx ↦ hgeo'.position k hk x (hOZ hx)
+      rowSmooth := hgeo'.rowSmooth.mono hOΩ
+      onto := fun x hx ↦ hgeo'.onto x (hOΩ hx)
+      reading := fun x hx ↦ hgeo'.reading x (hOΩ hx)
+      normal := fun x hx ↦ hgeo'.normal x (hOΩ hx)
+      components := fun x hx ↦ hgeo'.components x (hOΩ hx)
+      rows := fun d hd1 hd x hx ↦ hgeo'.rows d hd1 hd x (hOZ hx)
+      frameSmooth := hgeo'.frameSmooth.mono hOΩ
+      strengthSmooth := hgeo'.strengthSmooth.mono hOΩ
+      inverse := fun x hx ↦ hgeo'.inverse x (hOZ hx)
+      frameJets := fun k hk x hx ↦ hgeo'.frameJets k hk x (hOZ hx) }
   have hrep_hom_N1 : ∀ m : Fin (depth + 1),
       RegisteredSlotRepresentatives N₁.stress (N₁.metric c) site.σ (site.reference ∘ (e.symm : X → M))
         N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E q_dim)) e O (gate m.val)
@@ -1460,8 +1483,10 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
   have hunit_nn : ∀ s, 0 ≤ unit s := (registered_terminal_driven_balance par cost feed nc nf).1
   have hPhom0 : 0 ≤ P_hom := by unfold P_hom registeredFineSlowLiftPrice; exact abs_nonneg _
   have hPnorm0 : 0 ≤ P_norm := forcedNormalLiftPrice_nonneg q_dim (J + 1) B_row I_row
-  have hwu_pos : 0 < 1 + dist z c / (u : ℝ) := by positivity
-  have hwd_pos : 0 < 1 + dist z c / (d_key : ℝ) := by positivity
+  have hwu_pos : 0 < 1 + dist z c / (u : ℝ) :=
+    add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg u.property.le)
+  have hwd_pos : 0 < 1 + dist z c / (d_key : ℝ) :=
+    add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg d_key.property.le)
   have h46_ratio :
       (4 : ℝ) ^ P_out / (1 + dist z c / (u : ℝ)) ^ P_out ≤
       (6 : ℝ) ^ P_out / (1 + dist z c / (d_key : ℝ)) ^ P_out := by
@@ -1502,7 +1527,7 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
       rw [mul_div_cancel₀ _ hu3_pos.ne']
       exact hprof m deg hdeg
     have hsp := homogeneous_edge_slowPair_attenuated_at_point (P_out := P_out) N₁ j met c hc stress hmet
-      hgeo' op_z hUz_O hUz_bu hOΩ hOZ hOdom hOZ order fits narrow hu1 hfitEll hcg hhg paid β ξ
+      hgeo'_O op_z hUz_O hUz_bu Subset.rfl Subset.rfl hOdom hOZ order fits narrow hu1 hfitEll hcg hhg paid β ξ
       hright hfreq (A m) (B m) (a m) (b m) (gate m.val) (hgradeGe m) (hPgrade m) (hcut m) hprof_div
       (U_hom m) (V_hom m) (hrep_hom_N1 m)
     refine hsp.increase ?_
@@ -1521,7 +1546,10 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
           ((6 : ℝ) ^ P_out / (1 + dist z c / (d_key : ℝ)) ^ P_out) :=
           mul_le_mul
             (mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right hed_le hu3_pos.le) hPhom0)
-            h46_ratio (by positivity) (by positivity)
+            h46_ratio
+            (div_nonneg (by positivity) (pow_nonneg hwu_pos.le _))
+            (mul_nonneg hPhom0 (div_nonneg (mul_nonneg (add_nonneg (hunit_nn m.val) (nf m))
+              (mul_nonneg (Real.rpow_nonneg site.positive.le _) hsrc0)) hu3_pos.le))
       _ = _ := by ring
   have hsum_hom := slowPair_finset_sum op_z Finset.univ
     (fun m ↦ U_hom m ∘ (e.symm : X → M)) (fun m ↦ V_hom m ∘ (e.symm : X → M)) _
@@ -1530,7 +1558,8 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
   have hnorm_sp := forced_normal_zero_covector_slowPair_attenuated_at_point (P_out := P_out)
     N₁ met c hc hmet op_z hUz_O hUz_bd Subset.rfl hOdom hOZ (narrow.trans hfitEll)
     (by omega) paid (geo_ref.smooth.mono hOΩ) β ξ (gate 0) R I w₀ z₀
-    (hRsm.mono hOΩ) (hIsm.mono hOΩ) (by positivity) hR_pt hI_pt hrep_norm_N1
+    (hRsm.mono hOΩ) (hIsm.mono hOΩ)
+    (mul_nonneg hCrow0 (mul_nonneg (Real.rpow_nonneg site.positive.le _) hsrc0)) hR_pt hI_pt hrep_norm_N1
   have hnorm_le :
       P_norm * ((2 : ℝ) ^ P_out * (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * src_val)) /
           (1 + dist z c / (d_key : ℝ)) ^ P_out) / (u : ℝ) ^ 2 ≤
@@ -1542,7 +1571,10 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
       nlinarith [sq_nonneg (u : ℝ), u.property, hu1]
     have hfac1 : (2 : ℝ) ^ P_out * (site.amplitude ^ (-(3 : ℝ) * par.η) * src_val) ≤
         (6 : ℝ) ^ P_out * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val) :=
-      mul_le_mul h26 (mul_le_mul_of_nonneg_right hpow_η_le hsrc0) (by positivity) (by positivity)
+      mul_le_mul h26 (mul_le_mul_of_nonneg_right hpow_η_le hsrc0)
+        (mul_nonneg (Real.rpow_nonneg site.positive.le _) hsrc0) (by positivity)
+    have hbase_nn : 0 ≤ P_norm * C_row / (1 + dist z c / (d_key : ℝ)) ^ P_out :=
+      div_nonneg (mul_nonneg hPnorm0 hCrow0) (pow_nonneg hwd_pos.le _)
     calc
       P_norm * ((2 : ℝ) ^ P_out * (C_row * (site.amplitude ^ (-(3 : ℝ) * par.η) * src_val)) /
           (1 + dist z c / (d_key : ℝ)) ^ P_out) / (u : ℝ) ^ 2
@@ -1551,13 +1583,15 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
             rw [div_eq_mul_inv]; ring
       _ ≤ (P_norm * C_row / (1 + dist z c / (d_key : ℝ)) ^ P_out) *
             ((6 : ℝ) ^ P_out * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val)) * ((u : ℝ) ^ 3)⁻¹ :=
-          mul_le_mul (mul_le_mul_of_nonneg_left hfac1 (by positivity)) hu23 (by positivity) (by positivity)
+          mul_le_mul (mul_le_mul_of_nonneg_left hfac1 hbase_nn) hu23
+            (inv_nonneg.mpr (sq_nonneg _))
+            (mul_nonneg hbase_nn (mul_nonneg (by positivity) (mul_nonneg (Real.rpow_nonneg site.positive.le _) hsrc0)))
       _ = _ := by rw [div_eq_mul_inv, div_eq_mul_inv]; ring
   have hcomb := slowPair_add op_z hsum_hom (hnorm_sp.increase hnorm_le)
   have hU_eq : ((∑ m, U_hom m ∘ (e.symm : X → M)) + w₀ ∘ (e.symm : X → M)) =
       ((∑ m, U m) ∘ (e.symm : X → M)) := by
     funext x
-    change (∑ m : Fin (depth + 1), U_hom m (e.symm x)) + w₀ (e.symm x) = ∑ m : Fin (depth + 1), U m (e.symm x)
+    simp only [Pi.add_apply, Function.comp_apply, Finset.sum_apply]
     have hsplit_hom : (∑ m : Fin (depth + 1), U_hom m (e.symm x)) =
         u₀ (e.symm x) + ∑ m ∈ Finset.univ.erase 0, U m (e.symm x) := by
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : Fin (depth + 1)))]
@@ -1575,7 +1609,7 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
   have hV_eq : ((∑ m, V_hom m ∘ (e.symm : X → M)) + z₀ ∘ (e.symm : X → M)) =
       ((∑ m, V m) ∘ (e.symm : X → M)) := by
     funext x
-    change (∑ m : Fin (depth + 1), V_hom m (e.symm x)) + z₀ (e.symm x) = ∑ m : Fin (depth + 1), V m (e.symm x)
+    simp only [Pi.add_apply, Function.comp_apply, Finset.sum_apply]
     have hsplit_hom : (∑ m : Fin (depth + 1), V_hom m (e.symm x)) =
         v₀ (e.symm x) + ∑ m ∈ Finset.univ.erase 0, V m (e.symm x) := by
       rw [← Finset.add_sum_erase _ _ (Finset.mem_univ (0 : Fin (depth + 1)))]
@@ -1671,7 +1705,7 @@ private theorem physicalSourceRowGeometry_mono_sample_order_w
   inverse := fun x hx ↦ geo.inverse x (hZ hx)
   frameJets := fun j hj x hx ↦ geo.frameJets j (hj.trans hord) x (hZ hx)
 
-omit [TopologicalSpace M] [T2Space M] [CompactSpace M]
+omit [T2Space M] [CompactSpace M] [ChartedSpace X M]
   [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 private theorem purchasedNormalRowBounds_mono_w
@@ -1683,7 +1717,7 @@ private theorem purchasedNormalRowBounds_mono_w
     PurchasedNormalRowBounds N₁ met ord Z' t B I :=
   ⟨fun x hx ↦ paid.1 x (hZ hx), fun v hv U hU ↦ paid.2 v hv U (hU.trans hZ)⟩
 
-omit [Fintype Cut] [DecidableEq Cut] in
+omit [BoundarylessManifold IM M] [DecidableEq idx] [Fintype Cut] [DecidableEq Cut] in
 private theorem local_phase_eq_of_eqOn_collar_w
     (site : MixedPhysicalSite Key idx n M) (rim : MaterialPhaseCollar site.atlas site.window)
     (phase : Key → M → ℝ) (wave : Key → ℝ) (o : idx) (key : Key)
@@ -1965,7 +1999,8 @@ theorem slot_nested_gates_and_clock_weighted
       change ρ * (d₀ : ℝ)⁻¹ = ((d₀ : ℝ) / ρ)⁻¹; field_simp [d₀.property.ne', hρ_pos.ne']
     rw [hinv] at hnorm
     exact mem_closedBall.mpr (by
-      rw [dist_eq_norm]; exact ((inv_mul_lt_iff₀ bχ.property).mp (by simpa only [mul_one] using hnorm)).le)
+      rw [dist_eq_norm]
+      simpa only [mul_one] using ((inv_mul_lt_iff₀ bχ.property).mp hnorm).le)
   have hgate_comp (m : ℕ) : HasCompactSupport (gate m) :=
     (isCompact_closedBall c (bχ : ℝ)).of_isClosed_subset (isClosed_tsupport _) (hgate_supp m)
   have hgate_nested (m : ℕ) (x : X) (hx : x ∈ tsupport (gate m)) : gate (m + 1) x = 1 :=
@@ -2179,8 +2214,11 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
         (∀ x ∈ tsupport (G.ownerMask (mixedGridCell G.labels a) o),
           ForcingJet L₂ d (P.window ∩ e.target) {x} extended.2
             (C_row * src_val / (1 + dist x c / (d : ℝ)) ^ P_req)) →
-        Nonempty (WeightedRawDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates costBook
-          origin meshGrid cellIdx R_harm grade_hi P_out freq K_slow C_err γ_err a) := by
+        ∃ S : WeightedRawDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates costBook
+          origin meshGrid cellIdx R_harm grade_hi P_out freq K_slow C_err γ_err a,
+          S.key = key ∧ S.owner = o ∧ S.center = c ∧ S.d = d ∧
+          S.room ⊆ (site.chart o).symm '' closedBall c
+            (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)) := by
   intro depthG depth G_ord dbl grid par M_ann N_ord hgrade rect rates prices book src γ_err P_req L₂
   have hdepthG1 : 1 ≤ depthG := nativeGridFeedbackDepth_ge_one n r
   have hdepth2 : 2 ≤ depth := by dsimp only [depth]; omega
@@ -2279,6 +2317,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     (materialIntegerPhase_single_orientations key k hk_pos (L.phase o) (L.wavelength o) u c ξ
       (by rw [show L.wavelength o key = wave key from rfl, hwave]; exact hpulse) haff_O).1 hy
   have hrowsZero : ∀ y, ψ y = 0 → extended.1 y = 0 ∧ extended.2 y = 0 := fun y hy ↦ by
+    change G.ownerMask (mixedGridCell G.labels a) o y = 0 at hy
     simp [extended, quarticFoldedSourceRows, hy]
   -- 3. Reference Hermite geometry & `u`-scale pointwise attenuated jets
   have hpaid_Ω : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord
@@ -2572,7 +2611,8 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     refine ⟨_, hopz, hzz, hsubz, hspz.increase ?_⟩
     exact div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_right hK6_le (mul_nonneg (Real.rpow_nonneg site.positive.le _) hsrc0))
-      (by positivity)
+      (mul_nonneg (pow_pos u.property 3).le
+        (pow_nonneg (add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg d.property.le)).le _))
   have hpartRoom : tsupport (G.partition (mixedGridCell G.labels a)) ⊆ room := by
     intro pt hpt
     have h1 : e.symm (e pt) ∈ room :=
@@ -2613,9 +2653,9 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     slowEnvelope := by dsimp only; rw [hpar_eq, hbook_eq]; exact hslow_global,
     ownerStrainError := ⟨err, hdef_part, herrJet.increase herr_le⟩,
     pointwiseSlowEnvelope := by dsimp only; rw [hpar_eq, hbook_eq]; exact hslow_pt
-  }⟩
+  }, rfl, rfl, rfl, rfl, hroom_sub_8⟩
 
-omit [BoundarylessManifold IM M] in
+omit [BoundarylessManifold IM M] [DecidableEq Cut] in
 /-- **UNIFIED END-TO-END CONSUMER 1 (`weighted_driven_harmonic_complete_split_package`)**:
 Handles ALL stages `i : Fin 3` AND BOTH bands (including Stage-2 Band-1!) uniformly with
 `C_sub = 1, sub_exp = 0` (ZERO `d₁`-subpartition needed!). -/
@@ -2825,11 +2865,13 @@ theorem weighted_driven_enlarged_band0_attenuated_receipts
     have hw_eq : w_key = 1 + dist z S₁.center / (S₁.d : ℝ) := by
       dsimp only [w_key, e]
       rw [hkey_eq, hkeyOwn b hb, hkeyCtr b hb, hkeyScl b hb]
-      simp only [(site.chart S₁.owner).map_target hz_tgt, ↓reduceIte,
-        (site.chart S₁.owner).right_inv hz_tgt]
+      split_ifs with h
+      · rw [(site.chart S₁.owner).right_inv hz_tgt]
+      · exact absurd ((site.chart S₁.owner).map_target hz_tgt) h
     obtain ⟨U_z, opUz, hzUz, hUzSub, hspUz⟩ := W₁.pointwiseSlowEnvelope z hz
-    have hsp0_z : 0 ≤ speedRaw / ((S₁.u : ℝ) ^ 3 * (1 + dist z S₁.center / (S₁.d : ℝ)) ^ P_out) := by
-      positivity
+    have hsp0_z : 0 ≤ speedRaw / ((S₁.u : ℝ) ^ 3 * (1 + dist z S₁.center / (S₁.d : ℝ)) ^ P_out) :=
+      div_nonneg hspeedRaw0 (mul_nonneg (pow_pos S₁.u.property 3).le
+        (pow_nonneg (add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg S₁.d.property.le)).le _))
     have hvel_z := slowPair_to_historyModeVelocity_jets site phase wave S₁.owner (grade := grade_hi)
       S₁.key S₁.k S₁.hk_pos (mixedGridLabel G.labels b) S₁.orient S₁.u S₁.hu1 S₁.center S₁.ξ S₁.hfreq
       opUz (hUzSub.trans S₁.targetSub) (by rw [S₁.hwave]; exact S₁.hpulse)
@@ -2869,7 +2911,7 @@ theorem weighted_driven_enlarged_band0_attenuated_receipts
     have h3 : (prestateDrivenGrowth : ℝ) = 3 := rfl
     rw [h3]
     dsimp only [fee, speed, speedRaw, prestateHarmonicFixedOfOrder]
-    push_cast; field_simp [hu0]; ring
+    push_cast; field_simp [hu0]
   refine ⟨S₁.owner, S₁.domain, S₁.sample, S₁.u, fee,
     S₁.openDomain, S₁.sampleSub, S₁.targetSub,
     (Set.image_mono S₁.sampleSub).trans S₁.domainInWindow, ?_, hsuppA.trans S₁.roomInSample,
