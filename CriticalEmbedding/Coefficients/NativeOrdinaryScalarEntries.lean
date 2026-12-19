@@ -153,6 +153,39 @@ private theorem gaussianPolarTangent_coord_eq (x : M) (Q : Old x)
     A.toLinearMap
   exact DFunLike.congr_fun ((Module.evalEquiv ℝ (TangentSpace IM x)).apply_symm_apply L) (basis.coord i)
 
+private theorem gaussianPolarTangent_coord_add_right (x : M) (Q : Old x)
+    (η₁ η₂ : TangentSpace IM x →L[ℝ] ℝ)
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace IM x)) (i : Fin n) :
+    basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q (η₁ + η₂)) =
+      basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q η₁) +
+      basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q η₂) := by
+  rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq,
+    map_add]
+
+private theorem gaussianPolarTangent_coord_smul_right (x : M) (Q : Old x)
+    (c : ℝ) (η : TangentSpace IM x →L[ℝ] ℝ)
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace IM x)) (i : Fin n) :
+    basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q (c • η)) =
+      c * basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q η) := by
+  rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, map_smul, smul_eq_mul]
+
+private theorem gaussianPolarTangent_coord_add_Q (x : M) (Q₁ Q₂ : Old x)
+    (η : TangentSpace IM x →L[ℝ] ℝ)
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace IM x)) (i : Fin n) :
+    basis.coord i (gaussianPolarTangent (n := n) (M := M) x (Q₁ + Q₂) η) =
+      basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q₁ η) +
+      basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q₂ η) := by
+  rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq,
+    map_add, LinearMap.add_apply, LinearMap.add_apply]
+
+private theorem gaussianPolarTangent_coord_smul_Q (x : M) (c : ℝ) (Q : Old x)
+    (η : TangentSpace IM x →L[ℝ] ℝ)
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace IM x)) (i : Fin n) :
+    basis.coord i (gaussianPolarTangent (n := n) (M := M) x (c • Q) η) =
+      c * basis.coord i (gaussianPolarTangent (n := n) (M := M) x Q η) := by
+  rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, map_smul,
+    LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
+
 private theorem sourceSquare_add (x : M) (φ : M → ℝ) (Q₁ Q₂ : Old x) :
     sourceSquare (n := n) (M := M) x φ (Q₁ + Q₂) =
       sourceSquare (n := n) (M := M) x φ Q₁ + sourceSquare (n := n) (M := M) x φ Q₂ := by
@@ -481,45 +514,61 @@ theorem MaterialKernelPatch.opening_entries_scalar_linear
     (∀ i ξ v l₁ l₂, speed i ξ v (l₁ + l₂) = speed i ξ v l₁ + speed i ξ v l₂) ∧
     (∀ i (c : ℝ) ξ v l, speed i ξ v (c • l) = c * speed i ξ v l) := by
   intro Y R k cot T row speed
-  have hT_add : ∀ l₁ l₂ : Y, T (l₁ + l₂) = T l₁ + T l₂ := fun l₁ l₂ => by
-    simp only [T, map_add, Submodule.coe_add]
-  have hT_smul : ∀ (c : ℝ) (l : Y), T (c • l) = c • T l := fun c l => by
-    simp only [T, map_smul, Submodule.coe_smul]
+  let native := P.intrinsicStressAtMark b p x hx imm
+  let col := gaussianValueColumn (f := f) ord radius B k p
+  have hT_add : ∀ l₁ l₂ : Y, T (l₁ + l₂) = T l₁ + T l₂ := fun l₁ l₂ =>
+    (congrArg Subtype.val ((congrArg native (R.symm.map_add l₁ l₂)).trans (native.map_add _ _))).trans
+      (Submodule.coe_add _ _)
+  have hT_smul : ∀ (c : ℝ) (l : Y), T (c • l) = c • T l := fun c l =>
+    (congrArg Subtype.val ((congrArg native (R.symm.map_smul c l)).trans (native.map_smul c _))).trans
+      (Submodule.coe_smul _ _)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i u₁ u₂ l
-    dsimp only [row]
-    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq,
-      map_add, map_add]
+    exact (congrArg (fun η => basis.coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 (T l) η))
+      (cot.map_add u₁ u₂)).trans
+      (gaussianPolarTangent_coord_add_right k.1.1 (T l) (cot u₁) (cot u₂) basis i)
   · intro i c u l
-    dsimp only [row]
-    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, map_smul, map_smul,
-      smul_eq_mul]
+    exact (congrArg (fun η => basis.coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 (T l) η))
+      (cot.map_smul c u)).trans
+      (gaussianPolarTangent_coord_smul_right k.1.1 (T l) c (cot u) basis i)
   · intro i u l₁ l₂
-    dsimp only [row]
-    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq,
-      hT_add, map_add, LinearMap.add_apply, LinearMap.add_apply]
+    exact (congrArg (fun Q => basis.coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 Q (cot u)))
+      (hT_add l₁ l₂)).trans
+      (gaussianPolarTangent_coord_add_Q k.1.1 (T l₁) (T l₂) (cot u) basis i)
   · intro i c u l
-    dsimp only [row]
-    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, hT_smul, map_smul,
-      LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
+    exact (congrArg (fun Q => basis.coord i (gaussianPolarTangent (n := n) (M := M) k.1.1 Q (cot u)))
+      (hT_smul c l)).trans
+      (gaussianPolarTangent_coord_smul_Q k.1.1 c (T l) (cot u) basis i)
   · intro i ξ₁ ξ₂ v l
-    simp only [speed, gaussianNormalRead_add_left]
-    exact physicalFastCovector_add_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 _ names normal _ _ (basis i)
+    exact (congrArg (fun e => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 (T l) k.2
+        col names normal e (basis i))
+      (gaussianNormalRead_add_left P p x hx names normal ξ₁ ξ₂ v)).trans
+      (physicalFastCovector_add_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 col names normal _ _ (basis i))
   · intro i c ξ v l
-    simp only [speed, gaussianNormalRead_smul_left]
-    exact physicalFastCovector_smul_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 _ names normal c _ (basis i)
+    exact (congrArg (fun e => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 (T l) k.2
+        col names normal e (basis i))
+      (gaussianNormalRead_smul_left P p x hx names normal c ξ v)).trans
+      (physicalFastCovector_smul_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 col names normal c _ (basis i))
   · intro i ξ v₁ v₂ l
-    simp only [speed, gaussianNormalRead_add_right]
-    exact physicalFastCovector_add_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 _ names normal _ _ (basis i)
+    exact (congrArg (fun e => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 (T l) k.2
+        col names normal e (basis i))
+      (gaussianNormalRead_add_right P p x hx names normal ξ v₁ v₂)).trans
+      (physicalFastCovector_add_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 col names normal _ _ (basis i))
   · intro i c ξ v l
-    simp only [speed, gaussianNormalRead_smul_right]
-    exact physicalFastCovector_smul_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 _ names normal c _ (basis i)
+    exact (congrArg (fun e => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 (T l) k.2
+        col names normal e (basis i))
+      (gaussianNormalRead_smul_right P p x hx names normal c ξ v)).trans
+      (physicalFastCovector_smul_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 col names normal c _ (basis i))
   · intro i ξ v l₁ l₂
-    simp only [speed, hT_add]
-    exact physicalFastCovector_add_Q «D» raw z sf d ds δ C code k.1.1 (T l₁) (T l₂) k.2 _ names normal _ (basis i)
+    exact (congrArg (fun Q => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
+        col names normal (P.gaussianNormalRead p x hx names normal ξ v) (basis i))
+      (hT_add l₁ l₂)).trans
+      (physicalFastCovector_add_Q «D» raw z sf d ds δ C code k.1.1 (T l₁) (T l₂) k.2 col names normal _ (basis i))
   · intro i c ξ v l
-    simp only [speed, hT_smul]
-    exact physicalFastCovector_smul_Q «D» raw z sf d ds δ C code k.1.1 c (T l) k.2 _ names normal _ (basis i)
+    exact (congrArg (fun Q => physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
+        col names normal (P.gaussianNormalRead p x hx names normal ξ v) (basis i))
+      (hT_smul c l)).trans
+      (physicalFastCovector_smul_Q «D» raw z sf d ds δ C code k.1.1 c (T l) k.2 col names normal _ (basis i))
 
 end MaterialPatchProofs
 
