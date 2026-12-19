@@ -46,6 +46,7 @@ private theorem transfer_reserve {P V P' V' : ℝ × ℝ → Rows}
     OriginalOpeningReserve P' V' b g r :=
   hp ▸ hv ▸ h
 
+omit [DecidableEq I] in
 /-- Identify the two complete tables first. Substitution then transports
 the Gram rank and the independent test rows together. -/
 private theorem rank_of_column_pair {J : Type*} [Fintype J] [DecidableEq J]

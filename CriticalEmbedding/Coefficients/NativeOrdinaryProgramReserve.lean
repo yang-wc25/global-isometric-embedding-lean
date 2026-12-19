@@ -109,16 +109,16 @@ section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
-set_option diagnostics true
-set_option diagnostics.threshold 40
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.nativeStressAtMark
   intrinsicTerminalSchur MaterialKernelPatch.gaussianLeftTensor
   MaterialKernelPatch.gaussianNormalRead MaterialKernelPatch.movingGaussianMatrices
   MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
-  physicalFastCovector OriginalOpeningReserve
+  physicalFastCovector OriginalOpeningReserve materialAmbientKernel originalIntegerHeld
+  retainedPlaneExponent originalSquare materialSpray
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -198,25 +198,28 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   intro u τnow native cot k K
+  let _ := hf
   let km := μ w.1.2
   let enc := cubicKernelCoordinatesEquiv (C₀).ker
   let frame := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
   let selected := fun i => frame (enc.symm (L.left j w i))
   let polar := fun (v v' : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
-    HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v v'
+    packetPolarRow (n := n) (M := M) k.1 v v' t.val
   let sq := fun (v : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
     originalSquare (I := IM) k.1 v t.val
   let pair := P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
     u (L.right j w) (L.left j w)
   let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
-  let read := fun (y : Y_at w hx) => (native ((RieszAt w hx).symm y)).val
-  let row := fun (i : Fin n) (v : Cov) (s : Old km.1.1) =>
+  let read : Y_at w hx → Old km.1.1 := fun y =>
+    (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((RieszAt w hx).symm y)).val
+  let row (i : Fin n) (v : Cov) (s : Old km.1.1) : ℝ :=
     (basis w.1.2).coord i (gaussianPolarTangent (n := n) (M := M) km.1.1 s (cot v))
-  let speed := fun (i : Fin n) (ξ v : Cov) (s : Old km.1.1) =>
+  let speed (i : Fin n) (ξ v : Cov) (s : Old km.1.1) : ℝ :=
     physicalFastCovector «D» raw z sf d ds δ C code km.1.1 s km.2
       (gaussianValueColumn (f := f) ord radius B km w.1.1) names (normal w.1.2)
       (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) ξ v) (basis w.1.2 i)
-  let original := fun t => P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w t)
+  let original (t : Fin 96) : Old km.1.1 :=
+    P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w t)
   have equal : L.gaussianMatrices b P names normal basis w j = pair := by
     unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
     exact dite_eq_left hx
@@ -224,22 +227,20 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
       (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) (W_at w) (C_at w hx) cot native polar sq
       plane pivot.read u τnow sign (L.right j w) selected :=
     L.ordinary_opening_of_schur w hw hx j schur
-  let _ := hf
-  obtain ⟨ψ, r, l, d₂, hd₂, hcenter, a₀, c₀, c₁, rad, gain, hind, hrad, hgain, hlow, ⟨haxis, hball⟩, hres⟩ :=
-    reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
-      (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
-      (W_at w) (C_at w hx) cot native polar sq plane pivot.read
-      u τnow sign (L.right j w) selected
-      native.injective opening pair tab
-      read row speed original
-      (fun t => P.ordinary_original_tensor b q a ha w.1.1 w.1.2 hx imm (L.left j w t))
-      (P.opening_entries_scalar_linear b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2))
-      (P.elected_pair_fst_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w))
-      (P.elected_pair_snd_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w))
-      (P.elected_opened_fst_eq b w.1.1 w.1.2 hx imm names normal basis)
-      (P.elected_opened_snd_eq b w.1.1 w.1.2 hx imm names normal basis)
-      test keep (winning_pair_transport equal good)
-  exact ⟨ψ, r, l, d₂, hd₂, hcenter, a₀, c₀, c₁, rad, gain, hind, hrad, hgain, hlow, ⟨haxis, hball⟩, hres⟩
+  have hSame : ∀ t, read ((RieszAt w hx) (selected t)) = original t := fun t =>
+    P.ordinary_original_tensor b q a ha w.1.1 w.1.2 hx imm (L.left j w t)
+  have hLin := P.opening_entries_scalar_linear b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  have hPair1 := P.elected_pair_fst_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w)
+  have hPair2 := P.elected_pair_snd_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w)
+  have hTab1 := P.elected_opened_fst_eq b w.1.1 w.1.2 hx imm names normal basis
+  have hTab2 := P.elected_opened_snd_eq b w.1.1 w.1.2 hx imm names normal basis
+  have hGood := winning_pair_transport equal good
+  exact reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
+    (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
+    (W_at w) (C_at w hx) cot native polar sq plane pivot.read
+    u τnow sign (L.right j w) selected
+    native.injective opening pair tab
+    read row speed original hSame hLin hPair1 hPair2 hTab1 hTab2 test keep hGood
 
 end Program
 end MaterialPatchProofs
