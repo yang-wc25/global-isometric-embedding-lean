@@ -167,10 +167,10 @@ when `f` has polynomial derivative growth `(1 + ‖y‖) ^ D_deg`. -/
 theorem gaussian_envelope_poly_smul_forcingJet_at_point (n P D_deg L : ℕ) :
     ∃ C_dec : ℝ, 0 < C_dec ∧
       ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-        {U : Set (CriticalEmbedding.E n)} (opU : IsOpen U) {y : CriticalEmbedding.E n} (hy : y ∈ U)
-        {f : CriticalEmbedding.E n → V} (hf_sm : ContDiffOn ℝ ∞ f U)
-        {C_f : ℝ} (hCf0 : 0 ≤ C_f)
-        (hf : ∀ k ≤ L, ‖iteratedFDeriv ℝ k f y‖ ≤ C_f * (1 + ‖y‖) ^ D_deg),
+        {U : Set (CriticalEmbedding.E n)} (_opU : IsOpen U) {y : CriticalEmbedding.E n} (_hy : y ∈ U)
+        {f : CriticalEmbedding.E n → V} (_hf_sm : ContDiffOn ℝ ∞ f U)
+        {C_f : ℝ} (_hCf0 : 0 ≤ C_f)
+        (_hf : ∀ k ≤ L, ‖iteratedFDeriv ℝ k f y‖ ≤ C_f * (1 + ‖y‖) ^ D_deg),
         ForcingJet L ⟨1, one_pos⟩ U {y} (fun t ↦ GaussianPrimary.envelope t • f t)
           (C_dec * C_f / (1 + ‖y‖) ^ P) := by
   obtain ⟨C_e, hCe_pos, hCe⟩ := gaussian_primary_envelope_decay n (P + D_deg) L
@@ -203,10 +203,10 @@ theorem gaussian_envelope_offset_poly_smul_forcingJet_at_point (n P D_deg L : �
     ∃ C_dec : ℝ, 0 < C_dec ∧
       ∀ {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
         (c : CriticalEmbedding.E n) (d : Pos)
-        {O : Set (CriticalEmbedding.E n)} (opO : IsOpen O) {z : CriticalEmbedding.E n} (hz : z ∈ O)
-        {f : CriticalEmbedding.E n → V} (hf_sm : ContDiff ℝ ∞ f)
-        {C_f : ℝ} (hCf0 : 0 ≤ C_f)
-        (hf : ∀ k ≤ L,
+        {O : Set (CriticalEmbedding.E n)} (_opO : IsOpen O) {z : CriticalEmbedding.E n} (_hz : z ∈ O)
+        {f : CriticalEmbedding.E n → V} (_hf_sm : ContDiff ℝ ∞ f)
+        {C_f : ℝ} (_hCf0 : 0 ≤ C_f)
+        (_hf : ∀ k ≤ L,
           ‖iteratedFDeriv ℝ k f (GaussianPrimary.offset c (d : ℝ) z)‖ ≤
             C_f * (1 + ‖GaussianPrimary.offset c (d : ℝ) z‖) ^ D_deg),
         ForcingJet L d O {z}
@@ -992,7 +992,7 @@ local notation "Y" => CriticalEmbedding.E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, CriticalEmbedding.E n)
 local notation "IY" => 𝓘(ℝ, CriticalEmbedding.E (criticalDim n))
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq idx] in
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx] in
 /-- Local public copy of `SlowSynthesis.registered_fine_slow_lift` for arbitrary `bill ≥ 0`. -/
 private theorem registered_fine_slow_lift_local
     {dim J ord : ℕ} {κ : Type*} [DecidableEq κ] {site : MixedPhysicalSite κ idx n M} {o : idx}
@@ -1258,7 +1258,7 @@ theorem homogeneous_edge_slowPair_attenuated_at_point
     rw [metric] at hpair
     exact hpair
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq idx] in
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx] in
 /-- **Pointwise Attenuated Forced Edge-0 Normal `SlowPair`**:
 On any open `U_z ⊆ O ∩ ball z ((d_key : ℝ) / 2)`, upgrades pointwise `{x}` attenuated forced rows
 to a uniform `U_z` `ForcingJet` (`2 ^ P_out / (1 + dist z c / d_key) ^ P_out`) and applies
@@ -1440,7 +1440,7 @@ theorem driven_terminal_sum_slowPair_raw_attenuated
       onto := fun x hx ↦ hgeo'.onto x (hOΩ hx)
       reading := fun x hx ↦ hgeo'.reading x (hOΩ hx)
       normal := fun x hx ↦ hgeo'.normal x (hOΩ hx)
-      components := fun x hx ↦ hgeo'.components x (hOΩ hx)
+      components := fun x ↦ (hgeo'.components x).mono hOΩ
       rows := fun d hd1 hd x hx ↦ hgeo'.rows d hd1 hd x (hOZ hx)
       frameSmooth := hgeo'.frameSmooth.mono hOΩ
       strengthSmooth := hgeo'.strengthSmooth.mono hOΩ
@@ -1766,7 +1766,8 @@ def prestateWeightedBallRoomEntry (n : ℕ) (R_supp : ℝ) (hR : 1 ≤ R_supp)
         (fixedSourceThreshold_spec (by positivity) he5 zero_lt_one).1
         (fixedSourceThreshold_spec (by positivity) he5 (by norm_num)).1)⟩
 
-omit [Fintype Cut] [DecidableEq Cut] in
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+  [Fintype Cut] [DecidableEq Cut] in
 /-- **Unified `c = c_pkt` Weighted Nested Gates & Clock (`slot_nested_gates_and_clock_weighted`)**:
 Uses `w_g := 4 * R_supp * d₀` (`d₀ := √(h ^ blockExponent stage)`) and `ρ := h ^ par.β`, yielding:
 - `bχ = 4 * √2 * R_supp * d₀ * h ^ (-par.β) ≤ 8 * R_supp * d₀ * h ^ (-par.β)`,
