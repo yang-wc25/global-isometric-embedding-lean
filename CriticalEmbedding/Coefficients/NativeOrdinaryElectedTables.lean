@@ -96,12 +96,15 @@ section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
+set_option maxHeartbeats 150000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
-  MaterialKernelPatch.varyingStressEquiv
-  MaterialKernelPatch.gaussianLeftTensor originalOpeningRiesz cubicKernelCoordinatesEquiv
-  physicalFastCovector
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.gaussianLeftTensor MaterialKernelPatch.gaussianNormalRead
+  MaterialKernelPatch.movingGaussianMatrices MaterialKernelPatch.openedReadTables
+  originalOpeningRiesz cubicKernelCoordinatesEquiv physicalFastCovector
+  openingReadTable
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -155,15 +158,18 @@ theorem MaterialKernelPatch.ordinary_elected_tables
     physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
       (gaussianValueColumn (f := f) ord radius B k p) names (normal x)
       (P.gaussianNormalRead p x hx names (normal x) ξ v) (basis x i)
-  obtain ⟨X, V, hHigh, hOpen⟩ := OrdinarySpectrumWindow.common_tables (I := Fin n) (K := Fin 96) (A := Cov)
+  exact OrdinarySpectrumWindow.common_tables_eq (I := Fin n) (K := Fin 96) (A := Cov)
     (Y := Y) (S := Old k.1.1) T row speed u right ref
     (fun t => P.gaussianLeftTensor b q a ha imm p x hx (left t))
+    pair.1 pair.2
+    (fun ξ r l => (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).1)
+    (fun ξ r l => (P.openedReadTables b p x hx imm names (normal x) (basis x) ξ r l).2)
     (fun t => P.ordinary_original_tensor b q a ha p x hx imm (left t))
     (P.opening_gaussian_entries b hf p x hx imm names (normal x) (basis x))
-  refine ⟨X, V, fun ν => ⟨(hHigh ν).1.trans (P.elected_pair_fst_eq b q a ha p x hx imm names normal basis u right left ν),
-    (hHigh ν).2.trans (P.elected_pair_snd_eq b q a ha p x hx imm names normal basis u right left ν)⟩,
-    fun ξ r l => ⟨(hOpen ξ r l).1.trans (P.elected_opened_fst_eq b p x hx imm names normal basis ξ r l),
-      (hOpen ξ r l).2.trans (P.elected_opened_snd_eq b p x hx imm names normal basis ξ r l)⟩⟩
+    (fun ν => P.elected_pair_fst_eq b q a ha p x hx imm names normal basis u right left ν)
+    (fun ν => P.elected_pair_snd_eq b q a ha p x hx imm names normal basis u right left ν)
+    (fun ξ r l => P.elected_opened_fst_eq b p x hx imm names normal basis ξ r l)
+    (fun ξ r l => P.elected_opened_snd_eq b p x hx imm names normal basis ξ r l)
 
 end MaterialPatchProofs
 
