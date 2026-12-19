@@ -1178,24 +1178,24 @@ of `P.slotOrdinaryOffsetSymbols j_slot c t q s` on `closedBall c R ⊆ P.window 
 theorem exists_ordinary_offset_symbols_local_price
     (j_st : Stress0 ≃ₗ[ℝ] SymmetricSquare X)
     (J : ℕ) (B_row I_row freq Bβ cG G₀ : ℝ)
-    (hB : 0 ≤ B_row) (hfreq0 : 0 ≤ freq) (hBβ0 : 0 ≤ Bβ) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) :
+    (hB : 0 ≤ B_row) (_hfreq0 : 0 ≤ freq) (hBβ0 : 0 ≤ Bβ) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) :
     ∃ K_sym : ℝ, 0 ≤ K_sym ∧
       ∀ {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
         {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
         {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart Stress0 qDim F₁ chart σ₁}
         {yc : X} (P : MaterialHaarRoom law body N₁ yc) (j_slot : Fin P.count)
-        (c : X) (t : body (P.sheet j_slot) (P.arity j_slot))
-        (hmet : N₁.metric = fun _ ↦ registeredStressCoordinateMetric n) (hstress : N₁.stress = j_st)
-        {ord : ℕ} {t_row : ℝ} (hord : J + 1 ≤ ord)
-        (paid : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
-        (b : Pos) (hfit : (b : ℝ) ≤ 2 * t_row) (hb1 : (b : ℝ) ≤ 1)
-        {R Δ R₀ R_B F₀ E₀ : ℝ} (hball : closedBall c R ⊆ P.window ∩ chart.target)
-        (geoRef : PhysicalSourceRowGeometry j_st σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+        (c : X) (t : body (P.sheet j_slot) (P.arity j_slot)),
+        (N₁.metric = fun _ ↦ registeredStressCoordinateMetric n) → N₁.stress = j_st →
+        ∀ {ord : ℕ} {t_row : ℝ}, J + 1 ≤ ord →
+        PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row →
+        ∀ (b : Pos), (b : ℝ) ≤ 2 * t_row → (b : ℝ) ≤ 1 →
+        ∀ {R Δ R₀ R_B F₀ E₀ : ℝ}, closedBall c R ⊆ P.window ∩ chart.target →
+        PhysicalSourceRowGeometry j_st σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
           (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E qDim))
-          (P.window ∩ chart.target) (closedBall c R) b Δ (J + 1) cG G₀ R₀ R_B F₀ E₀)
-        (hξ : ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq)
-        (hβ : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
-        (q : (N₁.row c).ker) (s : ℝ) (hs : |s| ≤ 1),
+          (P.window ∩ chart.target) (closedBall c R) b Δ (J + 1) cG G₀ R₀ R_B F₀ E₀ →
+        ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq →
+        ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ →
+        ∀ (q : (N₁.row c).ker) (s : ℝ), |s| ≤ 1 →
         let sym := P.slotOrdinaryOffsetSymbols j_slot c t q s
         ContDiffOn ℝ ∞ sym.1 (P.window ∩ chart.target) ∧
         (∀ i, ContDiffOn ℝ ∞ (sym.2.1 i) (P.window ∩ chart.target)) ∧
