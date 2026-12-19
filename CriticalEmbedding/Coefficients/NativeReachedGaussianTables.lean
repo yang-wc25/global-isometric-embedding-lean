@@ -1,5 +1,7 @@
 import CriticalEmbedding.Coefficients.NativePlacedFiniteMaterialTables
 import CriticalEmbedding.Coefficients.NativePlacedSpatialTables
+import CriticalEmbedding.Coefficients.NativeQuantitativePhysicalBumps
+import CriticalEmbedding.Convergence.Smoothing.CompactNativeTransitions
 import CriticalEmbedding.Convergence.PhysicalMixedBlockPrices
 import CriticalEmbedding.Convergence.PhysicalPrimaryGridCounts
 import CriticalEmbedding.Convergence.ReferenceCoefficientThresholds
@@ -133,7 +135,9 @@ theorem exists_reached_gaussian_partition_with_width :
       rw [same]
       exact Metric.mem_ball_self (half_pos (buffer x).1)
   obtain ⟨I,chosen⟩:=isCompact_univ.elim_finite_subcover B bo all
-  have cover (z:M):∃x∈I,z∈B x:=mem_iUnion₂.mp (chosen (mem_univ z))
+  have cover (z:M):∃x∈I,z∈B x:=by
+    obtain ⟨x,hx,hzx⟩:=mem_iUnion₂.mp (chosen (mem_univ z))
+    exact ⟨x,hx,hzx⟩
   let rad:=insert 1 (I.image (fun x=>width x/2))
   have present:rad.Nonempty:=⟨1,Finset.mem_insert_self _ _⟩
   let gap:=rad.min' present
@@ -334,7 +338,8 @@ theorem ReachedGaussianPartition.amplitude_data :
   · intro i
     obtain ⟨reg,cc,image,square⟩ := each i
     refine ⟨reg,cc,?_,?_⟩
-    · rw [image,←same i]
+    · dsimp only [ReachedGaussianPartition.amplitude]
+      rw [image,←same i]
       rintro _ ⟨x,hx,rfl⟩
       have half := (E₀.subordinate i hx).2
       have full := Metric.mem_closedBall.mpr
@@ -668,7 +673,9 @@ theorem ReachedGaussianPartition.place_common_tensor_with_germs (order grade : �
       apply (actual hy).trans
       apply Finset.sum_congr rfl
       intro i _
-      rw [(amp i).2.2.2,stage i]
+      rw [(amp i).2.2.2]
+      dsimp only
+      rw [stage i]
     exact ⟨equal,fun k=>equal.iteratedFDerivWithin (𝕜:=ℝ) k⟩
 
 theorem ReachedGaussianPartition.place_common_tensor (order grade : ℕ) (C₀ : ℝ)
@@ -734,6 +741,7 @@ def ReachedGaussianPartition.readTarget (T:SymmetricTensorSection (I:=IM) (M:=M)
     exact ground_cut_extension R₁.packet.window R₁.packet.openWindow _ read
       R₁.ground.gate R₁.ground.smoothGate R₁.ground.gateSupport
   same i z hz := by
+    dsimp only
     rw [((R i.val).ground.plateau z (subset_closure hz)).eq_of_nhds,one_smul]
 
 variable (H₁:ReachedGaussianTarget R E₀)
@@ -741,7 +749,7 @@ variable (H₁:ReachedGaussianTarget R E₀)
 private theorem ReachedGaussianTarget.chart_regular (i:↥E₀.labels) :
     ContDiffOn ℝ ∞ (chartTensorField (chartOf i.val) H₁.tensorField.val) (E₀.equation R i).domain := by
   let N := E₀.equation R i
-  have smooth := ((covectorChartForm N.stress).contDiff.comp (H₁.smooth i)).contDiffOn
+  have smooth := ((covectorChartForm N.stress).contDiff.comp (H₁.smooth i)).contDiffOn (s := N.domain)
   apply smooth.congr
   intro z hz
   ext u v
@@ -920,7 +928,9 @@ theorem ReachedGaussianTarget.contribution_slot (order k grade:ℕ) (C:ℝ) (i:�
   have germ : (e:M→Model) ∘ (e.symm:Model→M) =ᶠ[𝓝 z.val] id :=
     eventuallyEq_of_mem (e.open_target.mem_nhds target) (fun y hy=>e.right_inv hy)
   change chartTensorField e (materialPatchTensor e _ _).val z.val u v=_
-  rw [chart,germ.fderiv_eq (𝕜:=ℝ),fderiv_id,e.right_inv target]
+  rw [chart,germ.fderiv_eq (𝕜:=ℝ),fderiv_id]
+  dsimp only [Function.comp_apply]
+  rw [e.right_inv target]
   change (α z.val)^2 * covectorChartForm (E₀.equation R i).stress
     (H₁.nativeExtension R E₀ order k grade C i z.val) u v + materialSlotForm _ u v=_
   rw [covectorChartForm_apply,(H₁.nativeExtension_read R E₀ order k grade C i).2 z,materialSlotForm_read]
@@ -952,7 +962,7 @@ def ReachedGaussianPartition.sharedTargets (order:ℕ) (C:ℝ) (k:ℕ) : Reached
 theorem ReachedGaussianPartition.sharedTargets_zero (order:ℕ) (C:ℝ) :
     (E₀.sharedTargets R order C 0).tensorField = site.demand := by
   rw [ReachedGaussianPartition.sharedTargets,Nat.strongRecOn_eq]
-  simp only [materialResidualStep,dite_eq_left rfl,ReachedGaussianPartition.initialTarget]
+  simp only [materialResidualStep,dif_pos rfl,ReachedGaussianPartition.initialTarget]
 
 theorem ReachedGaussianPartition.sharedTargets_succ (order k:ℕ) (C:ℝ) :
     let stages := E₀.sharedTargets R order C
@@ -960,9 +970,10 @@ theorem ReachedGaussianPartition.sharedTargets_succ (order k:ℕ) (C:ℝ) :
       let lower := (k+1)-(j.val+1)
       (stages lower).totalCoefficient R E₀ order lower (j.val+1) C) := by
   intro stages
-  change (Nat.strongRecOn (k+1) (materialResidualStep R E₀ order C)).tensorField=_
-  rw [Nat.strongRecOn_eq]
-  simp only [materialResidualStep,Nat.succ_ne_zero,dif_neg,ReachedGaussianPartition.readTarget] <;> rfl
+  change (E₀.sharedTargets R order C (k+1)).tensorField = _
+  rw [ReachedGaussianPartition.sharedTargets,Nat.strongRecOn_eq]
+  simp only [materialResidualStep,Nat.succ_ne_zero,dif_neg,ReachedGaussianPartition.readTarget]
+  rfl
 
 /-- At every global stage one actual, compactly supported normal field
 per old room pays the new tensor, and the power-series density on that
@@ -1146,7 +1157,7 @@ theorem ReachedGaussianPartition.sharedTargets_positive (order:ℕ) :
   have zero : 0≤∑ i,need i := Finset.sum_nonneg (fun i _=>(plus i).le)
   have compare (i:↥E₀.labels) : need i≤minimum :=
     (Finset.single_le_sum (fun j _=>(plus j).le) (Finset.mem_univ i)).trans (by dsimp [minimum]; linarith)
-  refine ⟨minimum,by dsimp [minimum]; linarith,?_⟩
+  refine ⟨minimum,by dsimp only [minimum]; exact add_pos_of_pos_of_nonneg one_pos zero,?_⟩
   intro C enough
   refine E₀.sharedTargets_positive_of_initial R order C ?_
   intro i a point hx
