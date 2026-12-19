@@ -28,6 +28,38 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
+section AbstractLinkedCalibration
+open CategoryTheory CategoryTheory.Limits NestedNormalFlags NormalChains LocalRelativeHomology
+  SignedSubspaceChains SignedNormalChainComparison OriginalNormalProductComparison
+  NormalThomCoverCone CostalkFlagProducts MatchedNormalCarriers MatchedRoomEntryTransport
+  NestedEvaluationVertices
+
+private def linkedCalibrationOf {d₀ : ReadingSquare}
+    (hSmall : d₀.readA)
+    {L W : Type} [Preorder L] [Preorder W]
+    {B : W →o Carrier d₀.υ d₀.Q}
+    {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (d₀.q y.val)}
+    {right : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w))}
+    (rightReads : Calibrated d₀.υ d₀.H d₀.q d₀.k d₀.v B nb right)
+    (r : L →o d₀.labels) (s : L →o W)
+    (sends : ∀ l, MapsTo d₀.φ (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.1 (B (s l)).val.1)
+    (lands : ∀ l, MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.2 (B (s l)).val.2)
+    (changeRoom : ∀ j (V : Set d₀.Q) (h : MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 V)
+        (x : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.1) (hx : V ∈ 𝓝 (d₀.q (d₀.φ x.val))),
+      (integral d₀.k).map (NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
+          (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := V) d₀.f.hom d₀.pres h)
+          (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+            (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
+        CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) V hx)
+    (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region d₀.υ d₀.H (B w)) j)) :
+    LinkedCalibration L d₀.labels W :=
+  LinkedCalibration.mk d₀.X d₀.Y d₀.P d₀.Q d₀.τ d₀.υ d₀.G d₀.H
+    (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms) B r s d₀.φ d₀.f d₀.pres d₀.equiv
+    sends lands d₀.involA d₀.freeA d₀.k d₀.p d₀.q d₀.u d₀.v d₀.nearA nb
+    d₀.packetA.val right hSmall rightReads changeRoom off
+
+end AbstractLinkedCalibration
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -123,7 +155,6 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
-set_option backward.isDefEq.respectTransparency true
 set_option linter.unusedSectionVars false
 open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
@@ -177,42 +208,16 @@ local notation "JM" => MatchedNormalCarriers.Index τ υ φ inclP F
 local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
-set_option backward.isDefEq.respectTransparency false in
-private theorem linkedSends (l : L) :
-    MapsTo φ (smallN (getM l)).val.1 (fullN (getF l)).val.1 :=
-  send₂ l
-
-set_option backward.isDefEq.respectTransparency false in
-private theorem linkedLands (l : L) :
-    MapsTo inclP (smallN (getM l)).val.2 (fullN (getF l)).val.2 :=
-  land₁ l
-
-private theorem calibratedSmall_reads :
-    Calibrated τ smallGood π₁ cDim prim₁ smallN ne₁ ent₁ := by
-  unfold calibratedSmall
-  exact small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-
 include S in
 /-- Specialize the calibrated pair once. The target label of a link can be
 strictly larger than the original matched room. -/
 def linkedCalibration : LinkedCalibration L JM JJ :=
-  LinkedCalibration.mk (TopCat.of X₁) (TopCat.of X₂) (TopCat.of ↥retainedZeroSet) (TopCat.of remaining)
-    τ υ smallGood trueGood smallN fullN getM getF φ inclP pres comm₂
-    (linkedSends (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-    (linkedLands (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-    (fullFlip_squared full ν) (fullFlip_free full ν) cDim π₁ π₂ prim₁ prim₂ ne₁
-    (fun j w => normalRoomNear (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ j
-      w.val.val.1 w.property)
-    ent₁ ent₂
-    (calibratedSmall_reads (f := f) (lo := lo) (hi := hi) (code := code)
+  linkedCalibrationOf
+    (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    getM getF send₂ land₁
     (value_square_into (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)

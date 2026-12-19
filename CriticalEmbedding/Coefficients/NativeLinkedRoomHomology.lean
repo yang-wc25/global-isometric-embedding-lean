@@ -114,11 +114,11 @@ private theorem generators_from_calibration (reads : d₀.readA) (i : d₀.label
 private theorem linkedRoomIso_of_reading (reads : d₀.readA) (i : d₀.labels)
     {V Y : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] {F : V → Y} {a : V} {O : Set V}
-    (H : ResidualCoordinates F a O) (G : Set V) (good : ∀ p∈H.chart.source,p∈G ↔ (H.chart p).2≠0)
-    (rad : RadiusPair H)
+    {H : ResidualCoordinates F a O} {G : Set V} {rad : RadiusPair H}
     (R : originalPair H G rad.s rad.r ≅ region d₀.τ d₀.G (nodes₀ i))
+    (good : ∀ p ∈ H.chart.source, p ∈ G ↔ (H.chart p).2 ≠ 0)
     (pos : 0 < d₀.k) (dim : Module.finrank ℝ Y = d₀.k)
-    (e : TopCat.of ↥((nodes₀ i).val.1) ≃ₜ Base (F := F) (a := a) rad.s × Sheet)
+    {e : TopCat.of ↥((nodes₀ i).val.1) ≃ₜ Base (F := F) (a := a) rad.s × Sheet}
     (de : ∀ x, e (SignedSubspaceChains.deck d₀.τ (nodes₀ i).val.1 (nodes₀ i).property x) =
       ((e x).1, IntegralOrientationCover.flip (e x).2))
     (prim : Generates (smallEntryFromRead reads i)) (k : ℕ) :
@@ -234,12 +234,10 @@ namespace MatchedEnergyRoom
 
 -- Reuse the chart-space instances used by the rectangle and its
 -- primitive generator, including the full tangent product.
-set_option backward.isDefEq.respectTransparency true
 set_option linter.unusedSectionVars false
 
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
-attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
@@ -252,7 +250,6 @@ open NestedCarrierResolution
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
   (l : FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-set_option backward.isDefEq.respectTransparency false in
 include l in
 private abbrev homologyRoomOfLink : MatchedEnergyRoom (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code)
@@ -261,32 +258,7 @@ private abbrev homologyRoomOfLink : MatchedEnergyRoom (M := M) (n := n) (pos := 
 
 local notation "T" => homologyRoomOfLink (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
-local notation "p₀" => MatchedEnergyRoom.center T
 local notation "H₀" => MatchedEnergyRoom.physical T
-local notation "a" => Subtype.val (Subtype.val p₀)
-local notation "j₀" => EnergySliceProductCharts.Realization.target (MatchedEnergyRoom.boxes T)
-local notation "N₀" => EnergySliceProductCharts.Realization.sourceBound (MatchedEnergyRoom.boxes T)
-local notation "f₀" => EnergySliceProductCharts.inclusionGerm (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R p₀
-
-private abbrev homologyRadius : RadiusPair (EnergySliceProductCharts.small H₀) :=
-  carrier (EnergySliceProductCharts.small H₀) (EnergySliceProductCharts.big H₀) f₀ j₀ N₀
-
-local notation "src" => homologyRadius (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
-local notation "g₀" => ({v : EnergyTangentProduct (Subtype.val a) |
-  ∀ α : Angles,Surjective (compression (energyHemisphereFamily R (Subtype.val a) v) 0 α)} :
-  Set (EnergyTangentProduct (Subtype.val a)))
-
--- The carrier projects to a set of actual lifts. Give the projection
--- this type before using its subtype as an object of TopCat.
-private abbrev linkedHomologySupport : Set (Atlas.PullbackTotal full ν) :=
-  (smallN (getM l)).val.1
-
-local notation "support₁" => linkedHomologySupport (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
-local notation "Xloc" => TopCat.of ↥(support₁)
-local notation "d₁" => SignedSubspaceChains.deck τ support₁ (smallN (getM l)).property
-local notation "chart" => smallTangentSheet (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l
 local notation "linkReading" => small_reads (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "entry" => smallEntryFromRead linkReading (getM l)
@@ -302,10 +274,10 @@ theorem linked_small_vertex_primitive : Generates entry :=
 
 /-- The actual rectangle of the matched label and its tangent-sheet
 coordinates give the integral homology isomorphism in every degree. -/
-theorem linked_small_room_homology (k : ℕ) : ProductIso entry k := by
-  exact linkedRoomIso_of_reading linkReading (getM l)
-    (H₀).small g₀ (H₀).source_good src actualIso
-    (linkedPositiveDegree n) (H₀).dimension chart
+theorem linked_small_room_homology (k : ℕ) : ProductIso entry k :=
+  linkedRoomIso_of_reading linkReading (getM l)
+    actualIso (H₀).source_good
+    (linkedPositiveDegree n) (H₀).dimension
     (smallTangentSheet_flip (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ l)
     (linked_small_vertex_primitive (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S l) k

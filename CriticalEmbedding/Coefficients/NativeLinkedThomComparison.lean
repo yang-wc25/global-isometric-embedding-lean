@@ -123,7 +123,6 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
-set_option backward.isDefEq.respectTransparency true
 set_option linter.unusedSectionVars false
 open NestedEvaluationVertices RetainedThomHomology
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
@@ -174,7 +173,6 @@ local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) 
 local notation "wire" => linkedCalibration (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
-set_option backward.isDefEq.respectTransparency false in
 theorem linked_small_room_off_below (l : L) (k : ℕ) (below : k<cDim) :
     IsZero (NormalChains.Group (region τ smallGood (ls l)) k) :=
   IsZero.of_iso (NormalHomologyDegrees.original_off (show Z from getM l).physical.germ.read.toLinearMap.ker cDim
@@ -186,7 +184,6 @@ def smallCutIso (k : ℕ) := RelativeCarrierResolution.cutHomologyIso (M := TopC
   (RelativeCarrierResolution.fillsBelow_of_localGroups (M := TopCat.of ↥retainedZeroSet) smallGood roomS cDim
     (linked_small_room_off_below (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)) k
 
-set_option backward.isDefEq.respectTransparency false in
 def linkedSmallEdges (i j : L) (ij : i≤j) :
     Comparison (upperEdge τ smallGood ls entryS ij) (lowerEdge τ smallGood ls entryS ij) :=
   (wire).smallEdges offS i j ij
@@ -208,7 +205,6 @@ local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := 
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "pushP" => NormalCycleTruncation.pairMap (c := cDim) slicePair
 
-set_option backward.isDefEq.respectTransparency false in
 def saturated_chain_homotopy : _root_.Homotopy (tS ≫ smMap ≫ pushP) (tL ≫ lgMap) :=
   (wire).thomComparison offS (fullFlip_squared full μ) (fullFlip_free full μ) rs₂ slicePair
     (actual_pair (f := f) (lo := lo) (hi := hi) (code := code)

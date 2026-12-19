@@ -128,7 +128,6 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
-set_option backward.isDefEq.respectTransparency true
 set_option linter.unusedSectionVars false
 open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
@@ -150,13 +149,10 @@ local notation "wire" => linkedCalibration (f:=f) (lo:=lo) (hi:=hi) (code:=code)
 include S in
 /-- The paired filtrations use the two previously calibrated entries at
 each vertex, with the full parameter neighborhood of the chosen link. -/
-def linkedEvaluations : LinkedCalibration.Evaluations (wire) := by
-  unfold linkedCalibration
-  exact ⟨sys₁, sys₂,
-    fun k v => by
-      unfold calibratedSmallSystem calibratedSmall
-      exact smallSystem_first (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) k v,
+def linkedEvaluations : LinkedCalibration.Evaluations (wire) :=
+  ⟨sys₁, sys₂,
+    smallSystem_first (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S),
     linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S⟩
 
@@ -170,13 +166,11 @@ def linked_chain_homotopy := (both).comparison
 
 theorem linked_homology_square (k : ℕ) : (both).agrees k := (both).homology k
 
-set_option backward.isDefEq.respectTransparency false in
 theorem actual_pair : slicePair=retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R := by
   refine evaluationPairEq _ _ ?_
   exact TopCat.ext fun _ => rfl
 
-set_option backward.isDefEq.respectTransparency false in
 /-- The resulting equality uses the original retained-pair arrow. -/
 theorem original_linked_square (k : ℕ) :
     (both).agreesOn (retainedSubsetPairArrow (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
