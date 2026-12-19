@@ -1070,19 +1070,25 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
     let h2 := gaussian_derivative_mem D₀ 1 ((mat2OfVec u).col 1) (cutSpaceEquiv n (D₀ + 1) p.1).property
     (cutSpaceEquiv n D₀).symm ⟨gaussianPolynomialDerivative 1 ((mat2OfVec u).col 0) g₂ -
       gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) g₁, Submodule.sub_mem _ h1 h2⟩
+  have hDerOpEval (u : Mat2Vec n) (p : CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)) :
+      (cutSpaceEquiv n D₀ (derOp u p)).val =
+        gaussianPolynomialDerivative 1 ((mat2OfVec u).col 0) (cutSpaceEquiv n (D₀ + 1) p.2).val -
+        gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) (cutSpaceEquiv n (D₀ + 1) p.1).val := by
+    simp only [derOp, LinearEquiv.apply_symm_apply]
   let derCLM (u : Mat2Vec n) : (CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)) →L[ℝ] CutSpace n D₀ :=
     LinearMap.toContinuousLinearMap
       { toFun := derOp u
         map_add' := fun p q => by
           apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-          simp only [derOp, Prod.fst_add, Prod.snd_add, map_add, Submodule.coe_add,
-            LinearEquiv.apply_symm_apply]
+          rw [map_add, Submodule.coe_add, hDerOpEval, hDerOpEval, hDerOpEval,
+            Prod.fst_add, Prod.snd_add, map_add, map_add, Submodule.coe_add, Submodule.coe_add,
+            map_add, map_add]
           abel
         map_smul' := fun c p => by
           apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-          dsimp only [derOp, Prod.smul_fst, Prod.smul_snd, RingHom.id_apply]
-          rw [cutSpaceEquiv_real_smul, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
-            cutSpaceEquiv_real_smul, cutSpaceEquiv_real_smul, map_smul, map_smul, smul_sub] }
+          rw [RingHom.id_apply, cutSpaceEquiv_real_smul c (derOp u p), hDerOpEval, hDerOpEval,
+            Prod.smul_fst, Prod.smul_snd, cutSpaceEquiv_real_smul, cutSpaceEquiv_real_smul,
+            map_smul, map_smul, smul_sub] }
   have hDerApply (u : Mat2Vec n) (p : CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)) :
       (cutSpaceEquiv n D₀ (derCLM u p)).val =
         gaussianPolynomialDerivative 1 ((mat2OfVec u).col 0) (cutSpaceEquiv n (D₀ + 1) p.2).val -
@@ -1113,25 +1119,33 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
         gaussian_adjoint_mem D₀ 1 _ (cutSpaceEquiv n D₀ y).property⟩,
       (cutSpaceEquiv n (D₀ + 1)).symm ⟨gaussianPolynomialAdjoint 1 ((mat2OfVec u).col 1) (cutSpaceEquiv n D₀ y).val,
         gaussian_adjoint_mem D₀ 1 _ (cutSpaceEquiv n D₀ y).property⟩ )
+  have hAdjOpEval1 (u : Mat2Vec n) (y : CutSpace n D₀) :
+      (cutSpaceEquiv n (D₀ + 1) (adjOp u y).1).val =
+        gaussianPolynomialAdjoint 1 ((mat2OfVec u).col 0) (cutSpaceEquiv n D₀ y).val := by
+    simp only [adjOp, LinearEquiv.apply_symm_apply]
+  have hAdjOpEval2 (u : Mat2Vec n) (y : CutSpace n D₀) :
+      (cutSpaceEquiv n (D₀ + 1) (adjOp u y).2).val =
+        gaussianPolynomialAdjoint 1 ((mat2OfVec u).col 1) (cutSpaceEquiv n D₀ y).val := by
+    simp only [adjOp, LinearEquiv.apply_symm_apply]
   let adjCLM (u : Mat2Vec n) : CutSpace n D₀ →L[ℝ] (CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)) :=
     LinearMap.toContinuousLinearMap
       { toFun := adjOp u
         map_add' := fun y₁ y₂ => by
           apply Prod.ext
           · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
-            simp only [adjOp, Prod.fst_add, map_add, Submodule.coe_add, LinearEquiv.apply_symm_apply]
+            rw [Prod.fst_add, map_add, Submodule.coe_add, hAdjOpEval1, hAdjOpEval1, hAdjOpEval1,
+              map_add, Submodule.coe_add, map_add]
           · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
-            simp only [adjOp, Prod.snd_add, map_add, Submodule.coe_add, LinearEquiv.apply_symm_apply]
+            rw [Prod.snd_add, map_add, Submodule.coe_add, hAdjOpEval2, hAdjOpEval2, hAdjOpEval2,
+              map_add, Submodule.coe_add, map_add]
         map_smul' := fun c y => by
           apply Prod.ext
           · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
-            dsimp only [adjOp, Prod.smul_fst, RingHom.id_apply]
-            rw [cutSpaceEquiv_real_smul, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
-              cutSpaceEquiv_real_smul, map_smul]
+            rw [RingHom.id_apply, Prod.smul_fst, cutSpaceEquiv_real_smul c (adjOp u y).1,
+              hAdjOpEval1, hAdjOpEval1, cutSpaceEquiv_real_smul, map_smul]
           · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
-            dsimp only [adjOp, Prod.smul_snd, RingHom.id_apply]
-            rw [cutSpaceEquiv_real_smul, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply,
-              cutSpaceEquiv_real_smul, map_smul] }
+            rw [RingHom.id_apply, Prod.smul_snd, cutSpaceEquiv_real_smul c (adjOp u y).2,
+              hAdjOpEval2, hAdjOpEval2, cutSpaceEquiv_real_smul, map_smul] }
   have hAdjApply1 (u : Mat2Vec n) (y : CutSpace n D₀) :
       (cutSpaceEquiv n (D₀ + 1) (adjCLM u y).1).val =
         gaussianPolynomialAdjoint 1 ((mat2OfVec u).col 0) (cutSpaceEquiv n D₀ y).val := by
@@ -1563,10 +1577,18 @@ theorem room_kernel_dual_forcingJet
         ((‖A.symm.toContinuousLinearMap‖ + 1) * M_row) :=
       (ForcingJet.linear opO hZO postAsymm hTrJet).increase
         (mul_le_mul_of_nonneg_right hPostNorm hMrow)
-    have hCompL : ‖ContinuousLinearMap.compL ℝ (StrongDual ℝ (E k)) S (E k)‖ ≤ 1 := by
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun B => ?_
-      rw [one_mul]
-      refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B) fun L => ContinuousLinearMap.opNorm_comp_le B L
+    let : NormedAddCommGroup (StrongDual ℝ (E k) →L[ℝ] E k) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ (StrongDual ℝ (E k) →L[ℝ] E k) := inferInstance
+    let : NormedAddCommGroup ((StrongDual ℝ (E k) →L[ℝ] S) →L[ℝ] (StrongDual ℝ (E k) →L[ℝ] E k)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ ((StrongDual ℝ (E k) →L[ℝ] S) →L[ℝ] (StrongDual ℝ (E k) →L[ℝ] E k)) :=
+      inferInstance
+    let : NormedAddCommGroup
+        ((S →L[ℝ] E k) →L[ℝ] (StrongDual ℝ (E k) →L[ℝ] S) →L[ℝ] (StrongDual ℝ (E k) →L[ℝ] E k)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    have hCompL : ‖ContinuousLinearMap.compL ℝ (StrongDual ℝ (E k)) S (E k)‖ ≤ 1 :=
+      ContinuousLinearMap.norm_compL_le ℝ (StrongDual ℝ (E k)) S (E k)
     have hGramJet : ForcingJet J w O Z (fun y => metricRowGram A («D».row y)) (gramBound A) := by
       have hBil := JetBudget.bilinear opO hZO (ContinuousLinearMap.compL ℝ (StrongDual ℝ (E k)) S (E k))
         hCompL ⟨hRowJet.smooth.of_le (by simp), hRowJet.budget.2⟩
@@ -1578,10 +1600,22 @@ theorem room_kernel_dual_forcingJet
         (fun y hy => (norm_metricRowGram_inverse_le A hApos («D».row y) («D».onto y (hOsub (hZO hy)))).trans
           (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) (hRcap y hy) 2)
             (ContinuousLinearMap.opNorm_nonneg _)))
-    have hCompL2 : ‖ContinuousLinearMap.compL ℝ (E k) (StrongDual ℝ (E k)) (StrongDual ℝ S)‖ ≤ 1 := by
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun B => ?_
-      rw [one_mul]
-      refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B) fun L => ContinuousLinearMap.opNorm_comp_le B L
+    let : NormedAddCommGroup (E k →L[ℝ] StrongDual ℝ (E k)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ (E k →L[ℝ] StrongDual ℝ (E k)) := inferInstance
+    let : NormedAddCommGroup (E k →L[ℝ] StrongDual ℝ S) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ (E k →L[ℝ] StrongDual ℝ S) := inferInstance
+    let : NormedAddCommGroup ((E k →L[ℝ] StrongDual ℝ (E k)) →L[ℝ] (E k →L[ℝ] StrongDual ℝ S)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ ((E k →L[ℝ] StrongDual ℝ (E k)) →L[ℝ] (E k →L[ℝ] StrongDual ℝ S)) :=
+      inferInstance
+    let : NormedAddCommGroup
+        ((StrongDual ℝ (E k) →L[ℝ] StrongDual ℝ S) →L[ℝ]
+          (E k →L[ℝ] StrongDual ℝ (E k)) →L[ℝ] (E k →L[ℝ] StrongDual ℝ S)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    have hCompL2 : ‖ContinuousLinearMap.compL ℝ (E k) (StrongDual ℝ (E k)) (StrongDual ℝ S)‖ ≤ 1 :=
+      ContinuousLinearMap.norm_compL_le ℝ (E k) (StrongDual ℝ (E k)) (StrongDual ℝ S)
     have hTrInv : ForcingJet J w O Z
         (fun y => (metricRowTranspose («D».row y)).comp (metricRowGram A («D».row y)).inverse)
         ((2 : ℝ) ^ J * M_row * K_G) := by
@@ -1590,6 +1624,10 @@ theorem room_kernel_dual_forcingJet
         ⟨hTrJet.smooth.of_le (by simp), hTrJet.budget.2⟩
         ⟨hGramInv.smooth.of_le (by simp), hGramInv.budget.2⟩
       exact ⟨hTrJet.smooth.clm_comp hGramInv.smooth, hBil.1, hBil.2⟩
+    let : NormedAddCommGroup (E k →L[ℝ] S) := ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ (E k →L[ℝ] S) := inferInstance
+    let : NormedAddCommGroup ((E k →L[ℝ] StrongDual ℝ S) →L[ℝ] (E k →L[ℝ] S)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
     let postAsymm2 : (E k →L[ℝ] StrongDual ℝ S) →L[ℝ] (E k →L[ℝ] S) :=
       ContinuousLinearMap.compL ℝ (E k) (StrongDual ℝ S) S A.symm.toContinuousLinearMap
     have hPostNorm2 : ‖postAsymm2‖ ≤ ‖A.symm.toContinuousLinearMap‖ + 1 := by
@@ -1601,10 +1639,15 @@ theorem room_kernel_dual_forcingJet
     have hRjet : ForcingJet J w O Z (fun y => metricRowRightInverse A («D».row y)) (R_jet A K_G) :=
       (ForcingJet.linear opO hZO postAsymm2 hTrInv).increase
         (mul_le_mul_of_nonneg_right hPostNorm2 hTrInv.budget.2.1)
-    have hCompL3 : ‖ContinuousLinearMap.compL ℝ S (E k) S‖ ≤ 1 := by
-      refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun B => ?_
-      rw [one_mul]
-      refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg B) fun L => ContinuousLinearMap.opNorm_comp_le B L
+    let : NormedAddCommGroup (S →L[ℝ] S) := ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ (S →L[ℝ] S) := inferInstance
+    let : NormedAddCommGroup ((S →L[ℝ] E k) →L[ℝ] (S →L[ℝ] S)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    let : NormedSpace ℝ ((S →L[ℝ] E k) →L[ℝ] (S →L[ℝ] S)) := inferInstance
+    let : NormedAddCommGroup ((E k →L[ℝ] S) →L[ℝ] (S →L[ℝ] E k) →L[ℝ] (S →L[ℝ] S)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
+    have hCompL3 : ‖ContinuousLinearMap.compL ℝ S (E k) S‖ ≤ 1 :=
+      ContinuousLinearMap.norm_compL_le ℝ S (E k) S
     have hRBJet : ForcingJet J w O Z (fun y => (metricRowRightInverse A («D».row y)).comp («D».row y))
         ((2 : ℝ) ^ J * R_jet A K_G * M_row) := by
       have hBil := JetBudget.bilinear opO hZO (ContinuousLinearMap.compL ℝ S (E k) S) hCompL3
@@ -1869,10 +1912,11 @@ theorem isOpen_omegaHess (n : ℕ) : IsOpen (omegaHess n) := by
     have hPosUnit : 0 < qReal w uUnit := hUV hMemProd
     have hScale : x ⬝ᵥ ((fun i j => (hessVecToSymMatrix w i j).im : Matrix (Fin n) (Fin n) ℝ) *ᵥ x) =
         ‖u‖ ^ 2 * qReal w uUnit := by
+      have hNormNe : ‖WithLp.toLp 2 x‖ ≠ 0 := huNormPos.ne'
       simp only [qReal, realDampingMatrix, uUnit, u, PiLp.smul_apply, smul_eq_mul, dotProduct,
         Matrix.mulVec, Finset.mul_sum]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      field_simp [huNormPos.ne']
+      field_simp [hNormNe]
     rw [hScale]
     positivity
 
@@ -2377,11 +2421,11 @@ theorem universal_cut_stress_and_column_price
     · have hSc1 := ForcingJet.scale isOpen_univ (subset_univ {y₀}) M_fs hPairU.1
       rw [abs_of_pos hMfsPos, ← mul_assoc] at hSc1
       exact ForcingJet.congr isOpen_univ (subset_univ {y₀}) hSc1 fun y _ => by
-        rw [hScaleCol, map_mul, eval_C, Complex.real_smul]
+        rw [hScaleCol, map_mul, eval_C, Pi.smul_apply, Complex.real_smul]
     · have hSc2 := ForcingJet.scale isOpen_univ (subset_univ {y₀}) M_fs (hPairU.2 l)
       rw [abs_of_pos hMfsPos, ← mul_assoc] at hSc2
       exact ForcingJet.congr isOpen_univ (subset_univ {y₀}) hSc2 fun y _ => by
-        rw [hHpu, hScaleCol, envelopeRow_smul_C, map_mul, eval_C, Complex.real_smul]
+        rw [hHpu, hScaleCol, envelopeRow_smul_C, map_mul, eval_C, Pi.smul_apply, Complex.real_smul]
   · have hCutJetU := hCutU p_u hPuMem z x v d b hd1 hdb hvd ρ hρ vs_u hNormEq hVsUDeg
     have hSc := ForcingJet.scale isOpen_univ (subset_univ {x}) M_fs hCutJetU
     rw [abs_of_pos hMfsPos] at hSc
