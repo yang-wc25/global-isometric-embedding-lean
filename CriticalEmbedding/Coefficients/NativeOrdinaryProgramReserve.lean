@@ -224,6 +224,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
       (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) (W_at w) (C_at w hx) cot native polar sq
       plane pivot.read u τnow sign (L.right j w) selected :=
     L.ordinary_opening_of_schur w hw hx j schur
+  let _ := hf
   obtain ⟨ψ, r, l, d₂, hd₂, hcenter, a₀, c₀, c₁, rad, gain, hind, hrad, hgain, hlow, ⟨haxis, hball⟩, hres⟩ :=
     reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
       (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
@@ -232,7 +233,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
       native.injective opening pair tab
       read row speed original
       (fun t => P.ordinary_original_tensor b q a ha w.1.1 w.1.2 hx imm (L.left j w t))
-      (P.opening_entries_scalar_linear b w.1.1 w.1.2 hx imm hf names (normal w.1.2) (basis w.1.2))
+      (P.opening_entries_scalar_linear b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2))
       (P.elected_pair_fst_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w))
       (P.elected_pair_snd_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w))
       (P.elected_opened_fst_eq b w.1.1 w.1.2 hx imm names normal basis)
