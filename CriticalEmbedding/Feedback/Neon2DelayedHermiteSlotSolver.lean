@@ -556,7 +556,7 @@ private theorem quarticPacketComponent_linearStrain_finset_sum
   simp only [sum_apply, inner_sum, sum_inner, ← Finset.sum_add_distrib, Finset.mul_sum]
   refine Finset.sum_congr rfl fun a ha ↦ (hcr (U a) (hU a ha)).symm
 
-omit [T2Space M] [CompactSpace M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- Linearity of `integerReturnPrincipal j (quarticFoldedSourceRows ...)` in a `Finset` sum of masks. -/
 private theorem integerReturnPrincipal_mask_finset_sum
@@ -834,7 +834,7 @@ def prestateOptionBBallRoomEntry (n : ℕ) (R_seed : ℝ) (hR : 1 ≤ R_seed)
         (fixedSourceThreshold_spec (by positivity) he5 zero_lt_one).1
         (fixedSourceThreshold_spec (by positivity) he5 (by norm_num)).1)⟩
 
-omit [T2Space M] [CompactSpace M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- **Deliverable 2A (Option B — `slot_nested_gates_and_clock`)**:
 Centers the nested smooth gate family `gate m := historyVisitMask c w_g (h ^ par.β) m` directly at
@@ -1532,7 +1532,7 @@ theorem delayed_placement_to_ownerStrainError_on_ball
   exact ⟨U_edge, V_edge, hUsm, hVsm, hUsupp, hVsupp, hreps, hUsumSupp, hVsumSupp,
     hUsumSm, hVsumSm, err, hdef, herrRoom⟩
 
-omit [T2Space M] [CompactSpace M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- **Zero Extension of Ball Strain Error to `e.target`**:
 Since BOTH `U` and `ψ` vanish outside `room = e.symm '' closedBall c bχ ⊂ O_room = ball c (2 * bχ)`,
@@ -3405,7 +3405,7 @@ theorem enlarged_driven_stage_of_slot_solves
     fun a ha ↦ ⟨(hsingle_and_imag a ha).1, (hsingle_and_imag a ha).2.1⟩,
     hbill, hwinSupp, fun a ha ↦ (hsingle_and_imag a ha).2.2⟩
 
-omit [BoundarylessManifold IM M] in
+omit [BoundarylessManifold IM M] [DecidableEq Cut] in
 /-- **ENLARGED-ROOM END-TO-END CONSUMER 2 (Band-0 `RawDrivenOwnerSolve` → `EnlargedDrivenStage`)**:
 Specializes `enlarged_driven_stage_of_slot_solves` to Band-0 `RawDrivenOwnerSolve` (`C_sub = 1, sub_exp = 0`). -/
 theorem raw_driven_harmonic_complete_split_package
@@ -3725,6 +3725,7 @@ theorem raw_driven_enlarged_band0_highOrder_receipts
   rw [horig, hcell]
   exact S₁.roomInBall y (hsuppA hy)
 
+omit [CompactSpace M] [BoundarylessManifold IM M] in
 /-- **ONE-CAP PRE-STATE MASTER CLOSURE (`exists_prestate_enlarged_harmonic_cap`)**:
 Given pre-state `(R_harm, C_sub, sub_exp ≤ n, K_slow, C_err, entryCap)` from Option B,
 constructs ONE SINGLE strictly pre-state `masterCap : Pos` such that for ANY `site` with
