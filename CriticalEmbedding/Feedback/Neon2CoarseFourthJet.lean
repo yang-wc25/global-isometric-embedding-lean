@@ -124,7 +124,7 @@ theorem coarseFourthTightScale_inv_mul_rate_le
     have hmul : A * (δ ^ (3 : ℝ) * h ^ (((L_std : ℝ) + 2) * τ)) = 1 := by
       dsimp only [A, coarseFourthTightScale]
       rw [show -2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * τ = -((L_std : ℝ) + 2) * τ by
-        linarith only [htwo]]
+        nlinarith only [htwo]]
       calc
         δ ^ (-3 : ℝ) * h ^ (-((L_std : ℝ) + 2) * τ) * (δ ^ (3 : ℝ) * h ^ (((L_std : ℝ) + 2) * τ))
             = (δ ^ (-3 : ℝ) * δ ^ (3 : ℝ)) * (h ^ (-((L_std : ℝ) + 2) * τ) * h ^ (((L_std : ℝ) + 2) * τ)) := by
@@ -189,7 +189,7 @@ theorem coarseFourthTightScale_stage2_bounds
   have hAeq : A = h ^ (-loss_A) * δ ^ (-3 : ℝ) := by
     dsimp only [A, coarseFourthTightScale, loss_A]
     rw [mul_comm, show -2 * ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * τ = -(((L_std : ℝ) + 2) * τ) by
-      linarith only [htwo]]
+      nlinarith only [htwo]]
   have hMulLe : h * A ≤ 1 := by
     rw [hAeq]
     dsimp only [δ]
@@ -213,7 +213,7 @@ theorem coarseFourthTightScale_stage2_bounds
     exact Real.sqrt_le_sqrt hMulLe
   · dsimp only [loss_c, τ]
     have hhalf : ((coarseFourthTightLoss L_std : ℝ≥0) : ℝ) * (β + η) =
-        (((L_std : ℝ) + 2) * (β + η)) / 2 := by linarith only [htwo]
+        (((L_std : ℝ) + 2) * (β + η)) / 2 := by nlinarith only [htwo]
     linarith only [hhalf, heLe, hLossRes]
 
 /-- Pure pre-state amplitude cap absorbing any constant `C : ℝ` against any positive power `h ^ α`. -/
@@ -364,6 +364,7 @@ theorem modeVelocityWindow_append
       dsimp only [fees]
       rw [finSumFinEquiv.symm.sum_comp (Sum.elim f₁ f₂)]
       simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr]
+    change (r₁.plus r₂).Pays L.amplitude L.δ τ prior (∑ j : Fin (W₁.weight.count + W₂.weight.count), fees j)
     rw [hsum]
     exact p₁.add L.positive L.small (Real.rpow_pos_of_pos L.positive _) hτ p₂
 
@@ -388,9 +389,8 @@ theorem modeVelocityWindow_phase_wave_congr_left
       (WeightCarrierTable.integer W.weight W.label
         ((site.withMaterialPhases phase₂ wave₂).phase i)
         ((site.withMaterialPhases phase₂ wave₂).wavelength i)).phase j y := by
-    simp only [WeightCarrierTable.integer, materialIntegerPhase, materialIntegerAngle]
-    congr 1; congr 1; congr 1
-    refine Finset.sum_congr rfl fun k hk => ?_
+    unfold WeightCarrierTable.integer materialIntegerPhase
+    refine Finset.prod_congr rfl fun k hk => ?_
     cases k with
     | inl m =>
       simp only [MixedPhysicalSite.withMaterialPhases, hPhaseL m, hWaveL m]
@@ -428,7 +428,7 @@ satisfies global smoothness and unit `ForcingJet J₂ ell (site.chart o).target 
 on EVERY observing chart `o : «ι»`! -/
 theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
     (site : MixedPhysicalSite κ «ι» n M) (phase : κ → M → ℝ) (wave : κ → ℝ)
-    (U Y Z : MixedPhysicalWeight κ n M)
+    (U Y_w Z : MixedPhysicalWeight κ n M)
     (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
     (hUmean : U.weight.mean = 0)
     (J₂ : ℕ) (ell : Pos) (P₁ P₂ P₃ : ForcingSeedRate) {τ : ℝ} (hτ : 0 ≤ τ)
@@ -436,14 +436,14 @@ theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
     (hU : ∀ o : «ι», ∀ z ∈ site.obs o,
       (site.withMaterialPhases phase wave).observedVelocityWindow U o J₂ ell P₁ τ 0 z)
     (hY : ∀ o : «ι», ∀ z ∈ site.obs o,
-      (site.withMaterialPhases phase wave).observedVelocityWindow Y o J₂ ell P₂ τ 1 z)
+      (site.withMaterialPhases phase wave).observedVelocityWindow Y_w o J₂ ell P₂ τ 1 z)
     (hZ : ∀ o : «ι», ∀ z ∈ site.obs o,
       ModeVelocityWindow (site.withMaterialPhases phase wave) Z o J₂ ell P₃ τ 2 z)
     (hLoss : (quarticGramSeedRate J₂ P₁ P₂ P₃ 2).loss ≤ L_std)
     (hCap : ((quarticGramSeedRate J₂ P₁ P₂ P₃ 2).coefficient : ℝ) * site.amplitude ^ (2 * τ) ≤ 1) :
     let live := site.withMaterialPhases phase wave
     let A_tight := coarseFourthTightScale site.amplitude site.δ τ L_std
-    let T_unit := smulSymTensor A_tight⁻¹ (mixedFourthZeroTensor live U Y Z)
+    let T_unit := smulSymTensor A_tight⁻¹ (mixedFourthZeroTensor live U Y_w Z)
     ∀ o : «ι», ForcingJet J₂ ell (site.chart o).target (site.obs o)
       (chartTensorField (site.chart o) T_unit.val) 1 := by
   intro live A_tight T_unit
@@ -456,7 +456,7 @@ theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
     · simpa [hminus] using hread
   have hLocal (o : «ι») (z : X) (hz : z ∈ site.obs o) :
       ∃ O : Set X, IsOpen O ∧ z ∈ O ∧
-        ForcingJet J₂ ell O {z} (A_tight⁻¹ • chartTensorField (live.chart o) (mixedFourthZeroTensor live U Y Z).val) 1 := by
+        ForcingJet J₂ ell O {z} (A_tight⁻¹ • chartTensorField (live.chart o) (mixedFourthZeroTensor live U Y_w Z).val) 1 := by
     obtain ⟨O₁, a, op₁, mem₁, sub₁, tab₁, pays₁⟩ := hU o z hz
     obtain ⟨O₂, b, op₂, mem₂, sub₂, tab₂, pays₂⟩ := hY o z hz
     obtain ⟨O₃, c, op₃, mem₃, sub₃, modes₃, pays₃⟩ := hZ o z hz
@@ -473,7 +473,7 @@ theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
         (live.chart o) J₂ ell O {z} a := fun p =>
       ⟨hres (inter_subset_left.trans inter_subset_left) (tab₁ p).1,
        hres (inter_subset_left.trans inter_subset_left) (tab₁ p).2⟩
-    have htab₂ : FullVelocityJetTable (WeightCarrierTable.integer Y.weight Y.label (live.phase o) (live.wavelength o))
+    have htab₂ : FullVelocityJetTable (WeightCarrierTable.integer Y_w.weight Y_w.label (live.phase o) (live.wavelength o))
         (live.chart o) J₂ ell O {z} b := fun p =>
       ⟨hres (inter_subset_left.trans inter_subset_right) (tab₂ p).1,
        hres (inter_subset_left.trans inter_subset_right) (tab₂ p).2⟩
@@ -484,13 +484,13 @@ theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
           (WeightCarrierTable.integer Z.weight Z.label (live.phase o) (live.wavelength o)) (live.chart o) y (some i)).2) (c i) :=
       fun i => ⟨hres inter_subset_right (modes₃ i).1, hres inter_subset_right (modes₃ i).2⟩
     have he := nativeChart_mem_maximalAtlas (live.atlas.smoothChart o) (live.center o) live.scale
-    have hjetRaw := quarticFourth_zero_mode_jet (kW U) (kW Y) (kW Z) (live.chart o) he J₂ ell O {z}
+    have hjetRaw := quarticFourth_zero_mode_jet (kW U) (kW Y_w) (kW Z) (live.chart o) he J₂ ell O {z}
       opO hsubz subO hUmean hUnonzero a b c htab₁ htab₂ hmodes₃
     have hjetChart : ForcingJet J₂ ell O {z}
-        (chartTensorField (live.chart o) (mixedFourthZeroTensor live U Y Z).val)
-        (quarticSourcePrice (kW U) (kW Y) (kW Z) J₂ a b (Option.elim' 0 c) 0 2) :=
+        (chartTensorField (live.chart o) (mixedFourthZeroTensor live U Y_w Z).val)
+        (quarticSourcePrice (kW U) (kW Y_w) (kW Z) J₂ a b (Option.elim' 0 c) 0 2) :=
       ForcingJet.congr opO hsubz hjetRaw (fun y hy =>
-        mixed_fourth_zero_tensor_chart site phase wave U Y Z o y (subO hy))
+        mixed_fourth_zero_tensor_chart site phase wave U Y_w Z o y (subO hy))
     let cOpt : Option (Fin Z.weight.count) → ℝ := Option.elim' 0 c
     have hcOptNN : ∀ i, 0 ≤ cOpt i := fun i => by
       cases i with
@@ -498,15 +498,15 @@ theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
       | some j => exact (hmodes₃ j).1.budget.2.1
     have hcOptPays : P₃.Pays live.amplitude live.δ τ 2 (∑ l, cOpt l) := by
       simpa only [Fintype.sum_option, cOpt, Option.elim', zero_add] using pays₃
-    have hPricePaid := quarticSourcePrice_pays (kW U) (kW Y) (kW Z) J₂ 2 0 a b cOpt
+    have hPricePaid := quarticSourcePrice_pays (kW U) (kW Y_w) (kW Z) J₂ 2 0 a b cOpt
       live.positive live.small hδpos hτ
       ⟨fun i => (htab₁ i).1.budget.2.1, pays₁⟩
       (fun _ => ⟨fun i => (htab₂ i).1.budget.2.1, pays₂⟩)
       (fun _ => ⟨hcOptNN, hcOptPays⟩)
     have hScaled := ForcingJet.scale opO hsubz A_tight⁻¹ hjetChart
-    have hBound : |A_tight⁻¹| * quarticSourcePrice (kW U) (kW Y) (kW Z) J₂ a b cOpt 0 2 ≤ 1 := by
+    have hBound : |A_tight⁻¹| * quarticSourcePrice (kW U) (kW Y_w) (kW Z) J₂ a b cOpt 0 2 ≤ 1 := by
       calc
-        |A_tight⁻¹| * quarticSourcePrice (kW U) (kW Y) (kW Z) J₂ a b cOpt 0 2
+        |A_tight⁻¹| * quarticSourcePrice (kW U) (kW Y_w) (kW Z) J₂ a b cOpt 0 2
             ≤ |A_tight⁻¹| * (quarticGramSeedRate J₂ P₁ P₂ P₃ 2).value live.amplitude live.δ τ 2 :=
               mul_le_mul_of_nonneg_left hPricePaid.bound (abs_nonneg _)
         _ ≤ ((quarticGramSeedRate J₂ P₁ P₂ P₃ 2).coefficient : ℝ) * site.amplitude ^ (2 * τ) :=
@@ -516,9 +516,9 @@ theorem smul_mixedFourthZeroTensor_forcingJet_at_coarse
   intro o
   have he := nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
   have hSmoothRaw : ContDiffOn ℝ ∞
-      (A_tight⁻¹ • chartTensorField (site.chart o) (mixedFourthZeroTensor live U Y Z).val)
+      (A_tight⁻¹ • chartTensorField (site.chart o) (mixedFourthZeroTensor live U Y_w Z).val)
       (site.chart o).target :=
-    mixed_fourth_zero_tensor_regular live U Y Z A_tight⁻¹ (fun b z hz => by
+    mixed_fourth_zero_tensor_regular live U Y_w Z A_tight⁻¹ (fun b z hz => by
       obtain ⟨O, opO, memO, hj⟩ := hLocal b z hz
       exact ⟨O, opO, memO, hj.smooth⟩) (site.chart o) he
   have hSmooth : ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T_unit.val) (site.chart o).target := by

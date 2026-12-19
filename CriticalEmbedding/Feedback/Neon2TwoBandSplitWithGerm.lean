@@ -337,13 +337,12 @@ private theorem transfer_bill_local {N : ℕ} {L : MixedPhysicalSite Reg «ι» 
     refine le_trans (le_of_eq (congrArg (fun s : ℝ => (Real.sqrt L.amplitude) ^ (k.val + 1) * s) ?_)) ((bill b z hz).2 d hd)
     exact Finset.sum_congr rfl fun a ha => errors b z d a (Finset.mem_filter.mp ha).2
 
-variable (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
-  (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
-  (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
-  {U V Z : Weight} {i : Fin 3} (site : MixedPhysicalSite Reg «ι» n M)
-  (phase : Reg → M → ℝ) (wave : Reg → ℝ)
-
 theorem exists_twoBand_split_stage_with_germ
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    {U V Z : MixedPhysicalWeight Reg n M} {i : Fin 3} (site : MixedPhysicalSite Reg «ι» n M)
+    (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V Z i Cut)
     (geometry : Cut → (Reg →₀ ℤ) → Word)
     (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
@@ -661,8 +660,8 @@ theorem exists_twoBand_split_stage_with_germ
         D₀.exponent 0 0 D₀.exponent L.slope_le L.positive L.small (Real.rpow_pos_of_pos L.positive _)
         le_rfl le_rfl (Or.inl rfl) (Or.inl rfl) (bandW a ha).1 (bandW a ha).2.1 (bandW a ha).2.2.1
         (bandW a ha).2.2.2.1 hgain (geom a ha) fees.1 fees.2 (hplaced a ha)
-        A.output.weight T a (by change (A.modes a).realField = _; rw [hModeEq])
-        (by change (A.modes a).imagField = _; rw [hModeEq]) rfl
+        A.output.weight T a (by change (A.modes a).realField = _; rw [hModeEq]; rfl)
+        (by change (A.modes a).imagField = _; rw [hModeEq]; rfl) rfl
       rw [add_zero] at le
       refine ⟨f, fr.budget.2.1, le, fun N hN v =>
         ⟨fr.change_width hN Subset.rfl Subset.rfl, fi.change_width hN Subset.rfl Subset.rfl⟩⟩
@@ -790,11 +789,11 @@ theorem band0_highOrder_multiReceipts_of_germ
     (contMDiff_const_rescale site.reference site.smooth (site.scale : ℝ)⁻¹)
     site.slope site.amplitude site.δ site.slope_le site.positive hdp hdw hw1 hdetFloor hsmall hraw
   have hsamePhase : T.phase a = materialIntegerPhase D₀.label D₀.phase D₀.wavelength := rfl
-  obtain ⟨hRe2, hIm2⟩ := hread A.output.weight T a hsamePhase (fun y hy coord => by
-    simpa only [hsamePhase] using hgerm y hy coord)
+  obtain ⟨hRe2, hIm2⟩ := hread A.output.weight T a hsamePhase (fun y hy coord => hgerm y hy coord)
   have hellEq : (⟨Real.sqrt (site.amplitude ^ D₀.exponent),
       Real.sqrt_pos.2 (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = d₀ :=
-    Subtype.ext (by simp only [d₀, D₀, MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSource, hexp])
+    Subtype.ext (show Real.sqrt (site.amplitude ^ base.exponent) = Real.sqrt (site.amplitude ^ blockExponent r) by
+      rw [hexp])
   have hReJ₂ : ForcingJet J₂ d₀ D₀.domain D₀.samples
       (fun x => (fullIntegerVelocityOperators T e x (some a)).1) fee := by
     have h1 := (hellEq ▸ hRe2).change_width (v := d₀) (k := J₂) (Nat.le_add_right J₂ 2) Subset.rfl Subset.rfl
