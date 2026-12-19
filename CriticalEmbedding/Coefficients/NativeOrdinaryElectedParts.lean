@@ -101,9 +101,9 @@ set_option profiler.threshold 50
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
-  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.intrinsicStressAtMark
+  MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.gaussianLeftTensor originalOpeningRiesz cubicKernelCoordinatesEquiv
-  gaussianPolarTangent physicalFastCovector gaussianValueColumn
+  physicalFastCovector
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
