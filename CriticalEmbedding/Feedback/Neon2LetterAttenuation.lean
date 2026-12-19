@@ -795,10 +795,12 @@ theorem quarticFoldedSourceRows_attenuated_seed
                 hh hδ τ 0 i.val
       _ = Cst * cut.value h δ τ 0 *
             ((quarticGramSeedRate N R₁ R₂ R₃ i).plus (quarticGramSeedRate N R₁ R₂ R₃ i)).value h δ τ i.val := by
-            rw [← hfixed]
-            congr 1
-            simpa only [zero_add] using
-              ForcingSeedRate.value_times (ForcingSeedRate.fixed Cst.toNNReal) cut hh hδ τ 0 0
+            have htimes :
+                ((ForcingSeedRate.fixed Cst.toNNReal).times cut).value h δ τ 0 =
+                  (ForcingSeedRate.fixed Cst.toNNReal).value h δ τ 0 * cut.value h δ τ 0 := by
+              simpa only [zero_add] using
+                ForcingSeedRate.value_times (ForcingSeedRate.fixed Cst.toNNReal) cut hh hδ τ 0 0
+            rw [htimes, hfixed]
   have hCallNN : 0 ≤ Call := by dsimp only [Call]; positivity
   have hcutNN : 0 ≤ cut.value h δ τ 0 := cut.value_nonneg hh.le hδ.le τ 0
   have hQsumNN : 0 ≤ w * Q m i + w * Q (-m) i :=

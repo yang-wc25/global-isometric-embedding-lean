@@ -67,7 +67,7 @@ theorem weightedJetBound_mono {X V : Type*}
     _ ≤ B' := hB
 
 theorem fullMetricRowJetPrice_mono {S₁ N₁ : Type*}
-    [NormedAddCommGroup S₁] [NormedSpace ℝ S₁] [NormedAddCommGroup N₁] [NormedSpace ℝ N₁]
+    [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [NormedAddCommGroup N₁] [InnerProductSpace ℝ N₁]
     {metric : S₁ ≃L[ℝ] StrongDual ℝ S₁} {J J' : ℕ} {price price' : ℝ} {F : S₁ →L[ℝ] N₁}
     (h : FullMetricRowJetPrice metric J price F)
     (hJ : J' ≤ J) (hp : price ≤ price') :
@@ -507,7 +507,7 @@ theorem enlarged_stage2_palette_subset_neighbors
         2 * Real.sqrt (n : ℝ) * (coarse : ℝ) = 2 * (Real.sqrt (n : ℝ) * (coarse : ℝ)) := by ring
         _ ≤ (2 * A_cmp + 2) * (Real.sqrt (n : ℝ) * (coarse : ℝ)) := mul_le_mul_of_nonneg_right h1 hsqnn
         _ = (2 * A_cmp + 2) * Real.sqrt (n : ℝ) * (coarse : ℝ) := by ring
-    exact hdb.trans (add_le_add_left (mul_le_mul_of_nonneg_left h2le hAnn) _)
+    exact hdb.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left h2le hAnn))
   · -- 3. `R.occupiedLetters (room c₀)` via 1-hop `pal₀ ∪ pal₁` → `PU ∪ PP`
     refine carriedByRooms_occupiedLetters_subset hRcar (room c₀) (PU ∪ PP) ?_
     intro c₁ ⟨w, hw0, hw1⟩
