@@ -1551,7 +1551,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε
       (solvedScalarFamily (nativeMeasuring «D») ds
         (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
@@ -1703,7 +1703,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
             ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2 ≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
             ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
             ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
-            ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+            ∃ τ : ℝ,τ∈Ioc (0:ℝ) 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
             ∃ maxA : ℝ,0<maxA ∧ ∃ price : ℝ,0<price ∧
             NativeFundedRoomJetPurchase (I:=↥RG.centers) saveNormal fun fullPrice =>
             ∀ A : ℝ,A∈Ioo 0 maxA → ∃ η : ℝ,η∈Ioc 0 (1/4) ∧ ∃ u : M→Amb,
@@ -1863,7 +1863,7 @@ abbrev native_grouped_cell_book_and_funded_history_for_quartic
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε
       (solvedScalarFamily (nativeMeasuring «D») ds
         (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
@@ -1929,7 +1929,7 @@ theorem native_grouped_cell_book_and_funded_history
     (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i)) (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (outer : ∀ i,tsupport (d i)⊆interior {x | ds i x=1})
     (layer : ∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
-    (firsts : WholePaymentFirsts «D» z m raw sf d ds C code ψ ε
+    (firsts : WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε
       (solvedScalarFamily (nativeMeasuring «D») ds
         (fun x i => restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
     (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
@@ -2078,7 +2078,7 @@ theorem native_grouped_cell_book_and_funded_history
             ∃ ax : ℝ,0<ax ∧ ∃ initialPrice : ℝ,2 ≤ initialPrice ∧ ∃ B₀ low : ℝ,∃ hl : 0<low,
             ∃ stages : ℝ,0<stages ∧ ∃ col : ℝ,0<col ∧ ∃ fund : ℝ,0<fund ∧
             ∃ hist : Tg.ids→HistoryPrices,∃ fees : Tg.ids→FundedShapeCaps,∃ bill : ℝ,0≤bill ∧
-            ∃ τ : ℝ,τ∈Ioc 0 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+            ∃ τ : ℝ,τ∈Ioc (0:ℝ) 1 ∧ τ≤limitTau ∧ ∃ t : Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
             ∃ maxA : ℝ,0<maxA ∧ ∃ price : ℝ,0<price ∧
             ∀ A : ℝ,A∈Ioo 0 maxA → ∃ η : ℝ,η∈Ioc 0 (1/4) ∧ ∃ u : M→Amb,
             let rat := fun k : Fin bCount => prefixRatio t k.castSucc
