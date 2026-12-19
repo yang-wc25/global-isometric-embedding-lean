@@ -380,6 +380,14 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
                 (fun _ _ => (1 : ℝ)) B' p (fun a x => (fields.2.1 a x).2)
                 (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)))
+          (_hsmoothJet : ∀ i : indices,
+            ContinuousOn
+              (fun q => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+                (fun _ _ => (1 : ℝ)) B' (spray := live) p (fun a x => (fields.2.1 a x).2)
+                (i : M) j₀ (Prod.fst q))
+              (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+                (fun _ _ => (1 : ℝ)) B' p (fun a x => (fields.2.1 a x).2)
+                (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)))
           (cbk : OriginalTerminalTemplates (names := inventoryMeasuredRowNames «D»)
             (atlas := atlas) (g := g) (spray := live) (q := p) (fields := fields)
             j₀ basis₀ (fun i : indices => (i : M)) met eb
@@ -449,6 +457,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (_hslow0 : slow 0 = quote.initialSlowFee)
               (_hjoint0 : jointCost 0 = quote.initialJointFee)
               (_hRrow₂0 : R_row₂ 0 = tolerance + quote.Kfast + quote.η)
+              (_hRrow₂NN : ∀ k, 0 ≤ R_row₂ k)
               (_hslow₂0Eq : slowFee₂ 0 = slowFee₂_0)
               (_hjoint₂0Eq : jointFee₂ 0 = jointFee₂_0)
               (_hslow₂Ge1 : ∀ k, 1 ≤ slowFee₂ k)
@@ -612,6 +621,16 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)) :=
     fun i => continuousOn_nominalPacketShape_on_unitChartCore fields p basis₀ j₀ g atlas
       (fun l : indices => (l : M)) charts rawSmooth hdSmooth hsfSmooth hdsSmooth hsolveAt i
+  have hsmoothJet : ∀ i : indices,
+      ContinuousOn
+        (fun q => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+          (fun _ _ => (1 : ℝ)) B' (spray := live) p (fun a x => (fields.2.1 a x).2)
+          (i : M) j₀ (Prod.fst q))
+        (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+          (fun _ _ => (1 : ℝ)) B' p (fun a x => (fields.2.1 a x).2)
+          (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)) :=
+    fun i => continuousOn_nominalPacketDerivative_on_unitChartCore fields p basis₀ j₀ g atlas
+      (fun l : indices => (l : M)) charts rawSmooth hdSmooth hsfSmooth hdsSmooth hsolveAt i
   -- 2. Construct mixed price geometry & two-column smoothing directly on `(book, bank)` (NO existential hiding!).
   obtain ⟨geometry, hcover⟩ :=
     exists_original_mixed_price_geometry (atlas := atlas) (fun i : indices => (i : M)) charts
@@ -642,7 +661,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     exact interior_subset (hcover a hmem)
   -- 4. Stage A: Ask the caller for `(comparison, velocity, parAt, degrees, J₂)` BEFORE `shapeOrder`!
   obtain ⟨comparison, velocity, parAt, degrees, J₂, hJ₂, hAfterStageA⟩ :=
-    hsolve hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit hsmoothShape
+    hsolve hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit hsmoothShape hsmoothJet
       cbk hquadFull bank htolLe cash hphys hγ hscalar geometry hcover hpartCarry hcap₂ hcap₂One hsmooth₂
   let shapeOrder : ℕ := max 1 (J₂ 0 + 513) + 1
   let fullOrder : ℕ := max shapeOrder (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0) + 1)
@@ -914,6 +933,10 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   let jointFee₂ : ℕ → ℝ := fun k =>
     twoBandJointFee n (radius / 2) bank.stemBudget (J₂ k) (R_row₂ k) quote.gaussianValue (gaussJetCost₂ k)
   have hRrow₂0Eq : R_row₂ 0 = tolerance + quote.Kfast + quote.η := rfl
+  have hRrow₂NN : ∀ k, 0 ≤ R_row₂ k := fun k => by
+    by_cases hk : k = 0
+    · simp only [R_row₂, if_pos hk]; linarith only [htol, hKfastPos, hηPos]
+    · simp only [R_row₂, if_neg hk]; linarith only [htol, hKfast₂Pos, hηPos]
   have hSlow₂0Eq : slowFee₂ 0 = slowFee₂_0 := rfl
   have hJoint₂0Eq : jointFee₂ 0 = jointFee₂_0 := rfl
   have hSlow₂Ge1 : ∀ k, 1 ≤ slowFee₂ k := fun k =>
@@ -922,7 +945,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   -- 13. Stage C: Receive caller's post-`Fout` `extraCap` for `stage ≥ 1`.
   obtain ⟨extraCap, hExtraPos, hSolveFail⟩ :=
     hAfterStageB installedHeight.1 hHeightAndClosed.2 hHeightAndClosed.1 hellipFout
-      hsmallE μpos μone hinitPos hRow0Eq hInv0Eq hSlow0Eq hJoint0Eq hRrow₂0Eq hSlow₂0Eq hJoint₂0Eq hSlow₂Ge1
+      hsmallE μpos μone hinitPos hRow0Eq hInv0Eq hSlow0Eq hJoint0Eq hRrow₂0Eq hRrow₂NN hSlow₂0Eq hJoint₂0Eq hSlow₂Ge1
   -- Build Band-0 later-stage caps (`pdeEntry`, `angleCap`, `rowCap`, `chargeCap`) and fold everything into `caps' (k + 1)`!
   let ordersBand0 : ℕ → ℕ := fun k =>
     quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k (chosen.block (k + 1)).grade)

@@ -209,6 +209,7 @@ local notation "X" => E n
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "IY" => 𝓘(ℝ, E (criticalDim n))
 
+omit [IsManifold 𝓘(ℝ, X) ∞ M] in
 private lemma actualVelocity_eq_zero_of_notMem_tsupport
     {f : M → E (criticalDim n)} {p : M} (hp : p ∉ tsupport f) :
     actualVelocity (I := IM) f p = 0 := by
@@ -223,6 +224,7 @@ Replaces the site's phase/wavelength register `(φ₁, w₁)` by `(φ₂, w₂)`
 `LetterAttenuatedVelocityWindow` whenever `(φ₂, w₂)` agrees with `(φ₁, w₁)` locally (`=ᶠ[𝓝 z]`)
 on every active mode at `(site.chart o).symm z`. Inactive modes vanish on an open neighborhood of
 `z` and require zero phase comparison! -/
+omit [Fintype «ι»] in
 theorem letterAttenuatedVelocityWindow_congr_phase_germ
     (site : MixedPhysicalSite Reg «ι» n M)
     (φ₁ φ₂ : Reg → M → ℝ) (w₁ w₂ : Reg → ℝ)

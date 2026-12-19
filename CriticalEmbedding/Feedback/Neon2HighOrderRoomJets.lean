@@ -252,6 +252,57 @@ theorem continuousOn_nominalPacketShape_on_unitChartCore
   rw [← hEq]
   exact ⟨(extChartAt 𝓘(ℝ, E n) (chart i)).map_source (hSrc hFoot), mem_univ _⟩
 
+/-- **Exact Continuity Hypothesis (`ca`) for W3's `Neon2SlotConditioningClosure`**:
+Proves `ContinuousOn (fun p => nominalPacketDerivative ... (Prod.fst p)) (nominalUnitChartCore ... (originalCutoffBody atlas chart i))`
+directly from `(nominalPacket_smooth ...).2` and `originalCutoffBody_source`. -/
+theorem continuousOn_nominalPacketDerivative_on_unitChartCore
+    {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    {hpos : 0 < n} {«D» : NativeInventory 𝓘(ℝ, E n) M n hpos}
+    {raw : «D».Inputs → M → ℝ} {z : NativeInteger n hpos (fun _ => 0)}
+    {m : Incidence.MasterGroup.MasterChoices n}
+    {ρ sf : Incidence.OldRows.OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
+    {d ds : Incidence.FundedInventory.RetainedSite n («D».beforePulse + 1) → M → ℝ}
+    {ε δ : ℝ}
+    {C : Matrix (Fin (Incidence.FundedInventory.count n)) (Fin (Incidence.FundedInventory.colors n)) ℝ}
+    {code : Fin ((«D».beforePulse + 1) * Incidence.FundedInventory.colors n) → ℝ}
+    {refF : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ} {weak : Fin 4 → M → ReferenceAmbient n}
+    (fields : ReferencePulseFields (f := refF) weight weak)
+    {B : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
+    {spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := refF)
+      (materialPulseInterval 4).2.1.le (fun _ _ => (1 : ℝ)) B}
+    (parameter : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+    (basis₀ : Module.Basis (Fin n) ℝ (E n))
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (g : Reference.Draft.Metric n M)
+    (atlas : BufferedScalarAtlas L n M) (chart : L → M)
+    (hcharts : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt 𝓘(ℝ, E n) (chart i))
+    (hraw : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (raw j))
+    (hd : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (d j))
+    (hsf : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (sf j))
+    (hds : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (ds j))
+    (hsolved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (i : L) :
+    ContinuousOn
+      (fun p => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => (1 : ℝ)) B (spray := spray) parameter (fun a x => (fields.2.1 a x).2)
+        (chart i) j₀ (Prod.fst p))
+      (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => (1 : ℝ)) B parameter (fun a x => (fields.2.1 a x).2)
+        (chart i) j₀ g (originalCutoffBody atlas chart i)) := by
+  have hSmooth :=
+    (nominalPacket_smooth basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => (1 : ℝ))
+      B (spray := spray) parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀
+      fields.1 hraw hd hsf hds hsolved.2.1).2
+  have hCut : tsupport (atlas.cutoff i) ⊆ (extChartAt 𝓘(ℝ, E n) (chart i)).target := by
+    simpa only [← hcharts i] using atlas.supportCutoff i
+  have hSrc : originalCutoffBody atlas chart i ⊆ (extChartAt 𝓘(ℝ, E n) (chart i)).source :=
+    originalCutoffBody_source atlas chart i hCut
+  refine hSmooth.continuousOn.comp continuous_fst.continuousOn ?_
+  rintro p ⟨y, _, _, hFoot, a, t, _, _, _, _, hEq⟩
+  rw [← hEq]
+  exact ⟨(extChartAt 𝓘(ℝ, E n) (chart i)).map_source (hSrc hFoot), mem_univ _⟩
+
 end Band1Geometry
 
 /-! ## Section 2: First-Array-Only Arbitrary-Order Row & Frame Jet Bounds -/
