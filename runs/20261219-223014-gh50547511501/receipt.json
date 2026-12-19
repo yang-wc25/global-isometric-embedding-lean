@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50547511501",
+  "timestamp_utc": "2026-12-19T22:34:20Z",
+  "commit_sha": "685286dad15f52868715b572234d26539e0c0946",
+  "worker_session": "gh-actions-50547511501",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 23,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeSpatialJetReading",
+    "CriticalEmbedding.Coefficients.NativeIntegratedGramReadings"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.smooth_width_exchange",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.integrated_gram_reading_price"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeSpatialJetReading.lean": {
+      "bytes": 78261,
+      "git_blob_sha": "af6084eb978970884b6730174eb4fdc226aa4308"
+    },
+    "CriticalEmbedding/Coefficients/NativeIntegratedGramReadings.lean": {
+      "bytes": 23047,
+      "git_blob_sha": "852eb2f7340a8e34e25c5a6a8e2485cac33b6b2b"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 245.58,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeSpatialJetReading CriticalEmbedding.Coefficients.NativeIntegratedGramReadings",
+      "exit_code": 1,
+      "duration_sec": 234.32,
+      "output_bytes": 4622806
+    }
+  ]
+}
