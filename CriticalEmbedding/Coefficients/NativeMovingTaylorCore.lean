@@ -504,9 +504,11 @@ private theorem whole_pair_joint_jets (V : GlobalSamplingPrimary Θ n M)
       have st : DifferentiableAt ℝ w (key θ,z) := (sw.contDiffAt (ou.mem_nhds ⟨trivial,hz⟩)).differentiableAt (by simp)
       have ins : HasFDerivAt (fun x:Model=>(key θ,x)) (ContinuousLinearMap.inr ℝ P Model) z := hasFDerivAt_prodMk_right _ _
       have deriv := (st.hasFDerivAt.comp z ins).fderiv
-      simp only [weightChartVelocity,actualVelocity,inverseChartTangent,ContinuousLinearMap.comp_apply]
-      rw [←fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp)),
-        «near».fderiv_eq (𝕜:=ℝ),deriv]
+      have hrepr : weightChartVelocity ob f z (nativeSlotBasis n i) =
+          fderiv ℝ (f ∘ (ob.symm : Model → M)) z (nativeSlotBasis n i) :=
+        (fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp))
+          (nativeSlotBasis n i)).symm
+      rw [hrepr,«near».fderiv_eq (𝕜:=ℝ),deriv]
       rfl
     apply chartForm_eq_of_slots
     intro i j
