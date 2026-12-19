@@ -2114,33 +2114,30 @@ private theorem homogeneousStress_const_smul_general
     (imm : ∀ x ∈ O, Injective (fderiv ℝ G x)) (C : X → X) {x : X} (hx : x ∈ O) :
     homogeneousStress j F C x = homogeneousStress j G C x := by
   have hconst := registered_offset_connection_scale j F G a ha same op smooth imm (C x) hx
-  have hform : packetLeviCivitaForm F C x - packetLeviCivitaForm G C x =
-      packetLeviCivitaForm F (fun _ ↦ C x) x - packetLeviCivitaForm G (fun _ ↦ C x) x := by
+  have hform : packetLeviCivitaForm F C x + packetLeviCivitaForm G (fun _ ↦ C x) x =
+      packetLeviCivitaForm G C x + packetLeviCivitaForm F (fun _ ↦ C x) x := by
     ext u w
     change (inner ℝ (fderiv ℝ C x u) w + inner ℝ (fderiv ℝ C x w) u -
         2 * inner ℝ (((fderiv ℝ F x).adjoint.comp (fderiv ℝ F x)).inverse
-          ((fderiv ℝ F x).adjoint (fderiv ℝ (fderiv ℝ F) x u w))) (C x)) -
-      (inner ℝ (fderiv ℝ C x u) w + inner ℝ (fderiv ℝ C x w) u -
+          ((fderiv ℝ F x).adjoint (fderiv ℝ (fderiv ℝ F) x u w))) (C x)) +
+      (inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x u) w + inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x w) u -
         2 * inner ℝ (((fderiv ℝ G x).adjoint.comp (fderiv ℝ G x)).inverse
           ((fderiv ℝ G x).adjoint (fderiv ℝ (fderiv ℝ G) x u w))) (C x)) =
+      (inner ℝ (fderiv ℝ C x u) w + inner ℝ (fderiv ℝ C x w) u -
+        2 * inner ℝ (((fderiv ℝ G x).adjoint.comp (fderiv ℝ G x)).inverse
+          ((fderiv ℝ G x).adjoint (fderiv ℝ (fderiv ℝ G) x u w))) (C x)) +
       (inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x u) w + inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x w) u -
         2 * inner ℝ (((fderiv ℝ F x).adjoint.comp (fderiv ℝ F x)).inverse
-          ((fderiv ℝ F x).adjoint (fderiv ℝ (fderiv ℝ F) x u w))) (C x)) -
-      (inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x u) w + inner ℝ (fderiv ℝ (fun _ : X ↦ C x) x w) u -
-        2 * inner ℝ (((fderiv ℝ G x).adjoint.comp (fderiv ℝ G x)).inverse
-          ((fderiv ℝ G x).adjoint (fderiv ℝ (fderiv ℝ G) x u w))) (C x))
+          ((fderiv ℝ F x).adjoint (fderiv ℝ (fderiv ℝ F) x u w))) (C x))
     ring
-  apply sub_eq_zero.mp
-  calc
-    homogeneousStress j F C x - homogeneousStress j G C x
-      = (1 / 2 : ℝ) • integerFeedbackStressRead j (packetLeviCivitaForm F C x - packetLeviCivitaForm G C x) := by
-          simp only [homogeneousStress, map_sub, smul_sub]
-    _ = (1 / 2 : ℝ) • integerFeedbackStressRead j
-          (packetLeviCivitaForm F (fun _ ↦ C x) x - packetLeviCivitaForm G (fun _ ↦ C x) x) := by
-          rw [hform]
-    _ = homogeneousStress j F (fun _ ↦ C x) x - homogeneousStress j G (fun _ ↦ C x) x := by
-          simp only [homogeneousStress, map_sub, smul_sub]
-    _ = 0 := sub_eq_zero.mpr hconst
+  have hadd := congrArg (fun B ↦ (1 / 2 : ℝ) • integerFeedbackStressRead j B) hform
+  dsimp only at hadd
+  rw [(integerFeedbackStressRead j).map_add, (integerFeedbackStressRead j).map_add,
+    smul_add, smul_add] at hadd
+  change homogeneousStress j F C x + homogeneousStress j G (fun _ ↦ C x) x =
+    homogeneousStress j G C x + homogeneousStress j F (fun _ ↦ C x) x at hadd
+  rw [hconst] at hadd
+  exact add_right_cancel hadd
 
 omit [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace X M]
   [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
@@ -2211,6 +2208,80 @@ private def divideMaterialHaarRoom
   mass := P.mass
   integrable := P.integrable
   regular := P.regular
+
+omit [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+  [Fintype Cut] [DecidableEq Cut] in
+/-- Transfer the delayed Hermite link identity from `(G, τ)` back to `(F = a • G, σ = a * τ)`
+via Levi-Civita scale invariance (`homogeneousStress_const_smul_general`) inside `P.window ∩ e.target`
+and gate-support vanishing outside. -/
+private theorem transfer_hlink_const_smul
+    {depth : ℕ} {Host : Type*}
+    {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
+    {body : Host → ∀ l, Set (NativeMarkSource 96 l)} {yc : X}
+    {F G : M → Y} {e : OpenPartialHomeomorph M X} {σ τ : ℝ}
+    {N₁ : NormalMeanChart S₀ (criticalDim n - n) F e σ}
+    (P : MaterialHaarRoom law body N₁ yc)
+    (a : ℝ) (ha : a ≠ 0) (hplaced : F = a • G) (hslope : σ = a * τ)
+    (j_slot : Fin P.count) (c : X) (u : Pos) (t : body (P.sheet j_slot) (P.arity j_slot))
+    (carrier₀ : X → ℂ)
+    (gate : ℕ → X → ℝ) (hgate_held : ∀ m, tsupport (gate m) ⊆ P.window ∩ e.target)
+    (hGsm : ContDiffOn ℝ ∞ (G ∘ (e.symm : X → M)) (P.window ∩ e.target))
+    (hGimm : ∀ x ∈ P.window ∩ e.target, Injective (fderiv ℝ (G ∘ (e.symm : X → M)) x))
+    (inc : ℕ → SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+    (balance : Fin (depth + 2) → SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
+    (A_all B_all : Fin (depth + 1) → Fin 2 → SchwartzMap X ℂ)
+    (a_cov b_cov : Fin (depth + 1) → SchwartzMap X (StrongDual ℝ X))
+    (hlink_G :
+      let N₁_G := divideNormalChart N₁ a ha hplaced hslope
+      let P_G := divideMaterialHaarRoom P a ha hplaced hslope
+      ∀ m : Fin (depth + 1), ∀ y : X, ∀ q : (N₁_G.row c).ker,
+        let x := c + (u : ℝ) • y
+        let field := P_G.original j_slot
+        let pt := (c, field.offset c + P_G.samplingRadius • t.val)
+        let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier₀
+          (A_all m) (B_all m) (a_cov m) (b_cov m)
+        let kv := metricKernelProjection (N₁_G.metric x) (N₁_G.row x) q.val
+        (homogeneousStress N₁_G.stress (G ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).1) x kv : ℂ) +
+          Complex.I * (homogeneousStress N₁_G.stress (G ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).2) x kv : ℂ) =
+          carrier₀ x * (balance m.castSucc y q +
+            (registeredDelayedPrefix inc m.succ.val y q - registeredDelayedPrefix inc m.castSucc.val y q) -
+            balance m.succ y q)) :
+    ∀ m : Fin (depth + 1), ∀ y : X, ∀ q : (N₁.row c).ker,
+      let x := c + (u : ℝ) • y
+      let field := P.original j_slot
+      let pt := (c, field.offset c + P.samplingRadius • t.val)
+      let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier₀
+        (A_all m) (B_all m) (a_cov m) (b_cov m)
+      let kv := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+      (homogeneousStress N₁.stress (F ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).1) x kv : ℂ) +
+        Complex.I * (homogeneousStress N₁.stress (F ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).2) x kv : ℂ) =
+        carrier₀ x * (balance m.castSucc y q +
+          (registeredDelayedPrefix inc m.succ.val y q - registeredDelayedPrefix inc m.castSucc.val y q) -
+          balance m.succ y q) := by
+  have hsame_chart : (F ∘ (e.symm : X → M)) = a • (G ∘ (e.symm : X → M)) := by
+    funext z; exact congrFun hplaced (e.symm z)
+  intro m y q
+  dsimp only
+  let x := c + (u : ℝ) • y
+  let cov := ordinaryReturnCovectors c u ((P.original j_slot).angular.right
+    (c, (P.original j_slot).offset c + P.samplingRadius • t.val)) carrier₀
+    (A_all m) (B_all m) (a_cov m) (b_cov m)
+  have heq_hs (C : X → X) :
+      homogeneousStress N₁.stress (F ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • C z) x =
+        homogeneousStress N₁.stress (G ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • C z) x := by
+    by_cases hxP : x ∈ P.window ∩ e.target
+    · exact homogeneousStress_const_smul_general N₁.stress _ _ a ha hsame_chart
+        (P.openWindow.inter e.open_target) hGsm hGimm _ hxP
+    · have hnot : x ∉ tsupport (gate m.val) := fun hm ↦ hxP (hgate_held m.val hm)
+      have hev : (fun z ↦ gate m.val z • C z) =ᶠ[𝓝 x] 0 := by
+        filter_upwards [(isClosed_tsupport (gate m.val)).isOpen_compl.mem_nhds hnot] with z hz
+        simp [image_eq_zero_of_notMem_tsupport hz]
+      rw [homogeneousStress_zero_of_eventuallyEq _ _ _ hev,
+        homogeneousStress_zero_of_eventuallyEq _ _ _ hev]
+  change (homogeneousStress N₁.stress (F ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).1) x _ : ℂ) +
+      Complex.I * (homogeneousStress N₁.stress (F ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).2) x _ : ℂ) = _
+  rw [heq_hs (fun z ↦ (cov z).1), heq_hs (fun z ↦ (cov z).2)]
+  exact hlink_G m y q
 
 omit [DecidableEq Cut] in
 /-- **MASTER SCALE-FREE `c = c_pkt` WEIGHTED SINGLE-LETTER CLOSURE
@@ -2488,40 +2559,8 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
       () (2 : ℤ) (by norm_num) (fun _ : Unit ↦ fun y ↦ ξ (y - c)) (fun _ : Unit ↦ (u : ℝ) ^ 2) c
       (by norm_num) (fun _ _ ↦ Filter.EventuallyEq.rfl)
   -- Transfer `hlink_G` (`site.G ∘ e.symm`) to `hlink` (`site.reference ∘ e.symm`) via Levi-Civita scale invariance!
-  have hsame_chart : (site.reference ∘ (e.symm : X → M)) = (site.scale : ℝ) • (site.G ∘ (e.symm : X → M)) := by
-    funext z; exact (smul_inv_smul₀ site.scale.property.ne' (site.reference (e.symm z))).symm
-  have hlink : ∀ m : Fin (depth + 1), ∀ y : X, ∀ q : (N₁.row c).ker,
-      let x := c + (u : ℝ) • y
-      let field := P.original j_slot
-      let pt := (c, field.offset c + P.samplingRadius • t.val)
-      let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier₀
-        (A_all m) (B_all m) (a_cov m) (b_cov m)
-      let kv := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
-      (homogeneousStress N₁.stress (site.reference ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).1) x kv : ℂ) +
-        Complex.I * (homogeneousStress N₁.stress (site.reference ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • (cov z).2) x kv : ℂ) =
-        carrier₀ x * (balance m.castSucc y q +
-          (registeredDelayedPrefix inc m.succ.val y q - registeredDelayedPrefix inc m.castSucc.val y q) -
-          balance m.succ y q) := by
-    intro m y q
-    dsimp only
-    set x := c + (u : ℝ) • y
-    set cov := ordinaryReturnCovectors c u ((P.original j_slot).angular.right
-      (c, (P.original j_slot).offset c + P.samplingRadius • t.val)) carrier₀
-      (A_all m) (B_all m) (a_cov m) (b_cov m)
-    have heq_hs (C : X → X) :
-        homogeneousStress N₁.stress (site.reference ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • C z) x =
-          homogeneousStress N₁.stress (site.G ∘ (e.symm : X → M)) (fun z ↦ gate m.val z • C z) x := by
-      by_cases hxP : x ∈ P.window ∩ e.target
-      · exact homogeneousStress_const_smul_general N₁.stress _ _ (site.scale : ℝ)
-          site.scale.property.ne' hsame_chart (P.openWindow.inter e.open_target) geo.smooth geo.immersion _ hxP
-      · have hnot : x ∉ tsupport (gate m.val) := fun hm ↦ hxP (hgate_held m.val hm)
-        have hev : (fun z ↦ gate m.val z • C z) =ᶠ[𝓝 x] 0 := by
-          filter_upwards [(isClosed_tsupport (gate m.val)).isOpen_compl.mem_nhds hnot] with z hz
-          simp [image_eq_zero_of_notMem_tsupport hz]
-        rw [homogeneousStress_zero_of_eventuallyEq _ _ _ hev,
-          homogeneousStress_zero_of_eventuallyEq _ _ _ hev]
-    rw [heq_hs (fun z ↦ (cov z).1), heq_hs (fun z ↦ (cov z).2)]
-    exact hlink_G m y q
+  have hlink := transfer_hlink_const_smul P (site.scale : ℝ) site.scale.property.ne' hplaced rfl
+    j_slot c u t carrier₀ gate hgate_held geo.smooth geo.immersion inc balance A_all B_all a_cov b_cov hlink_G
   -- 5. Run delayed placement to `ownerStrainError` on `O_room`!
   let field := P.original j_slot
   let pt_ang := (c, field.offset c + P.samplingRadius • t.val)
