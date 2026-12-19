@@ -14,8 +14,10 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
+set_option profiler true
+set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -209,14 +211,14 @@ local notation "tL" => NestedResolutionMaps.totalMap τ υ N fullN getF φ send�
 local notation "smMap" => NestedThomEvaluation.chainMap τ smallGood ls roundS freeS entryS edges offS
 local notation "lgMap" => NestedThomEvaluation.chainMap υ trueGood fullN (fullFlip_squared full μ) (fullFlip_free full μ)
   ent₂ rs₂ off₂
+local notation "pres" => (show MapsTo inclP smallGood trueGood from fun _ h => h)
+local notation "rectPair" => NestedEvaluationNaturality.ambientPair trueGood smallGood inclP pres
+local notation "pushRect" => NormalCycleTruncation.pairMap (c := cDim) rectPair
 local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "pushP" => NormalCycleTruncation.pairMap (c := cDim) slicePair
 
-def saturated_chain_homotopy : _root_.Homotopy (tS ≫ smMap ≫ pushP) (tL ≫ lgMap) :=
-  (wire).thomComparison offS (fullFlip_squared full μ) (fullFlip_free full μ) rs₂ slicePair
-    (actual_pair (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c R)
+def saturated_chain_homotopy : _root_.Homotopy (tS ≫ smMap ≫ pushRect) (tL ≫ lgMap) :=
+  (wire).thomComparison offS (fullFlip_squared full μ) (fullFlip_free full μ) rs₂ rectPair rfl
 
 attribute [local irreducible] saturated_chain_homotopy
 
@@ -246,9 +248,11 @@ theorem retained_from_total_evaluations (k : ℕ) (bound : k≤n/20+1)
     IsIso ((LocalRelativeHomology.integral (cDim+k)).map slicePair) := by
   have hsMap := small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
   have hlMap := large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound
-  exact retainedOfHomotopy slicePair cDim k tS smMap tL lgMap hsMap smallIso hlMap largeIso
-    (saturated_chain_homotopy (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+  exact integral_map_retained_of_slice (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c R (cDim+k)
+    (retainedOfHomotopy rectPair cDim k tS smMap tL lgMap hsMap smallIso hlMap largeIso
+      (saturated_chain_homotopy (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S))
 
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.saturated_chain_homotopy

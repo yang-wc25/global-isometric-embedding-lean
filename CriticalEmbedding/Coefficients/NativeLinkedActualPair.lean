@@ -93,6 +93,19 @@ theorem actual_pair : slicePair=retainedSubsetPairArrow (n := n) (M := M) (pos :
       (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)
     (TopCat.ext fun _ => rfl)
 
+/-- Transfer relative homology isomorphisms from the matched-rectangle pair
+map to the original retained subset-pair arrow without re-unifying the two
+good-space presentations downstream. -/
+theorem integral_map_retained_of_slice (k : ℕ)
+    (h : IsIso ((LocalRelativeHomology.integral k).map slicePair)) :
+    IsIso ((LocalRelativeHomology.integral k).map
+      (retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+        (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)) := by
+  rw [← actual_pair (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R]
+  exact h
+
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.actual_pair
+#print axioms MatchedEnergyRoom.integral_map_retained_of_slice
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
