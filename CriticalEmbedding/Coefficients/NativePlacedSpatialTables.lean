@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
+import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+import CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis
 
 /-!
 # Placed Spatial Material Tables & Collar Difference Charts
@@ -29,7 +31,10 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.Installation.NativeAccelerationJets
   _root_.CriticalEmbedding.Installation.DonorGramJets
   _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
+  _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
+  Continuation
+open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -59,10 +64,6 @@ theorem native_weight_image_support (N : NormalMeanChart Fibre qFrame F eN σN)
     filter_upwards [atz.tendsto.eventually (notMem_tsupport_iff_eventuallyEq.mp off)] with t ht
     exact ht
   exact (notMem_tsupport_iff_eventuallyEq.mpr vanish) hz.2
-
-/-- Place the row-projected displacement on the manifold for a prescribed
-smooth physical mask. Its support is in the same physical mask and its
-strain reads the projected part with the actual observing normalization. -/
 
 /-- Use the paid coordinate collar for the computed angular difference.
 The material mask can have support away from the original forcing bump. -/
@@ -124,7 +125,7 @@ theorem materialCollarDifferenceChart_zero_price {S₀ : Type} [NormedAddCommGro
     (covered : ∀ z∈N.domain,mask (eN.symm z)≠0→z∈K)
     (W : ℝ) (paidMask : ForcingJet J v N.domain Z (mask ∘ (eN.symm:Model→M)) W) :
     let uncut := N.materialMeanDifference A table T C 0
-    let fee := |C|*B₀+(2:ℝ)^J*B₁*(‖integerFeedbackStressRead N.stress‖*Bₜ)
+    let fee := |C| * B₀+(2:ℝ)^J*B₁*(‖integerFeedbackStressRead N.stress‖*Bₜ)
     ∃ data : ForcingJet J v N.domain Z uncut fee,
       ForcingJet J v N.domain Z (materialCollarDifferenceChart N K compact inside mask regular maximal
         covered uncut data.smooth).forcing ((2:ℝ)^J*W*fee) := by
@@ -167,14 +168,17 @@ theorem placed_material_table_difference {S₀ : Type} [NormedAddCommGroup S₀]
       have kernel : chart.kernelPart z Q ∈ (N.row z).ker := chart.kernelPart_mem hz Q
       have zero := N.materialMeanDifference_kills_kernel A table T C grade z hz _ kernel
       have h := chart.strain (P:=P) maximal smoothF scale hz (germ z hz) u v
-      change _ = -(mask (eN.symm z)*delta z Q) - -(mask (eN.symm z)*delta z (chart.kernelPart z Q)) at h
+      change chartTensorField eN (linearStrain (I:=IM) σN F P.field) z u v =
+        -(mask (eN.symm z)*delta z Q) - -(mask (eN.symm z)*delta z (chart.kernelPart z Q)) at h
       change delta z (chart.kernelPart z Q)=0 at zero
       simpa only [zero,mul_zero,neg_zero,sub_zero] using h
     change integerFeedbackStressRead N.stress (chartTensorField eN (linearStrain (I:=IM) σN F P.field) z) = _
     apply mean_stress_read_ext N.stress
     intro u v
     rw [integerFeedbackStressRead_product,slot u v,slot v u,symmetricSquareProduct_comm Model v u]
-    change (-(mask (eN.symm z)*_)+ -(mask (eN.symm z)*_))/2= -(mask (eN.symm z)*_)
+    change (-(mask (eN.symm z)*delta z (N.stress.symm (symmetricSquareProduct Model u v)))+
+      -(mask (eN.symm z)*delta z (N.stress.symm (symmetricSquareProduct Model u v))))/2 =
+      -(mask (eN.symm z)*delta z (N.stress.symm (symmetricSquareProduct Model u v)))
     ring
 
 /-- Transport the local full leading field to every observer. Outside
@@ -222,7 +226,7 @@ theorem placed_material_observer
         mask p*(leading (R y) (B Q)) = mask p*integerFeedbackStressRead j (chartTensorField obs T.val y) Q
       rw [←s,←t]
       have h := DFunLike.congr_fun (localEq (R y) hU) (B Q)
-      simpa only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,back] using h
+      simpa only [_root_.add_apply,_root_.smul_apply,smul_eq_mul,back] using h
     · have zero : mask p=0 := by
         by_contra nz
         exact active (subset_tsupport mask nz)
@@ -286,7 +290,7 @@ theorem placed_material_table_zero {S₀ : Type} [NormedAddCommGroup S₀]
   have coefficient : leading z-delta z=integerFeedbackStressRead N.stress (chartTensorField e T.val z) := by
     rw [← show N.readGlobalMeanTensor T z=integerFeedbackStressRead N.stress (chartTensorField e T.val z) from
       congrFun (N.readGlobalMeanTensor_eq_fixedStressRead T) z]
-    simpa only [leading,NormalMeanChart.primaryMeanLeadingOnChart,dif_pos hz] using
+    simpa only [leading,NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hz] using
       (N.materialMeanDifference_coefficients A table T C ⟨z,hz⟩).1
   have strain : integerFeedbackStressRead N.stress (chartTensorField e
       (linearStrain (I:=IM) σN F P.field) z)= -(cut z • delta z) := read hz
@@ -316,7 +320,7 @@ theorem materialPositiveTableRow_eq {S₀ : Type} [NormedAddCommGroup S₀]
     (table : MaterialPrimaryTable A) (T : SymmetricTensorSection (I:=IM) (M:=M))
     (C : ℝ) (a : ℕ) (z : Model) (hz : z∈N.domain) :
     materialPositiveTableRow N A table T C a z=N.materialMeanDifference A table T C (a+1) z := by
-  simpa only [materialPositiveTableRow,dif_pos hz] using
+  simpa only [materialPositiveTableRow,dite_eq_left hz] using
     (sub_eq_zero.mp ((N.materialMeanDifference_coefficients A table T C ⟨z,hz⟩).2 a))
 
 /-- A single placement cancels the entire signed positive-grade coefficient,
@@ -397,7 +401,7 @@ theorem finite_placed_tensor_read {I : Type*} [Fintype I]
     intro v
     apply ContinuousLinearMap.ext
     intro w
-    simp only [ContinuousLinearMap.sum_apply]
+    simp only [_root_.sum_apply]
     exact (finite_normal_mean_strain Finset.univ P F σ).2 (e.symm y)
       (inverseChartTangent e y v) (inverseChartTangent e y w)
   rw [forms,map_sum]
@@ -422,6 +426,7 @@ theorem finite_placed_material_table_zero {S₀ : Type} [NormedAddCommGroup S₀
     let lead := fun i => (N i).primaryMeanLeadingOnChart (A i) (table i) T C
     let covered : ∀ i,∀ z∈(N i).domain,part i ((e i).symm z)≠0→z∈K i := fun i z hz nz => by
       have h := (buffers i (subset_tsupport (part i) nz)).2
+      change (e i) ((e i).symm z) ∈ K i at h
       simpa only [(e i).right_inv ((N i).inside hz)] using h
     ∃ P : I→QuarticMeanField n M,(∀ i,tsupport (P i).field⊆tsupport (part i)) ∧
       (∀ i z, z∈(N i).domain → (P i).field ∘ ((e i).symm : Model→M) =ᶠ[𝓝 z]
@@ -452,7 +457,7 @@ theorem finite_placed_material_table_zero {S₀ : Type} [NormedAddCommGroup S₀
     have localRead (i : I) : strain i+primary i=(part i (obs.symm y)) • tar :=
       (observed i j obs obsChart).1 hy
     have masks : ∑ i,part i (obs.symm y)=1 := by
-      simpa only [finsum_fintype] using part.sum_eq_one (mem_univ (obs.symm y))
+      simpa only [finsum_eq_sum_of_fintype] using part.sum_eq_one (mem_univ (obs.symm y))
     have all : (∑ i,strain i)+(∑ i,primary i)=tar := by
       rw [←Finset.sum_add_distrib,Finset.sum_congr rfl (fun i _=>localRead i),←Finset.sum_smul,masks,one_smul]
     change tar-integerFeedbackStressRead j (chartTensorField obs
@@ -534,7 +539,7 @@ theorem spatial_table_positive_cut_price {S₀ : Type} [NormedAddCommGroup S₀]
       ((constructedMeanGrade A (fun z=>N.readGlobalMeanTensor T z.val) C (G.table pol).operator
         ((grade+1)-b.val)).2)) :
     let w := N.materialMeanDifference A (G.table pol) T C (grade+1)
-    ∃ fee≥0,∀ v : {x:ℝ // 0<x},(v:ℝ)≤1→∀ (Z : Set Model) (sub : Z⊆N.domain),
+    ∃ fee≥0,∀ v : {x:ℝ // 0<x},(v:ℝ)≤1→∀ (Z : Set Model), Z⊆N.domain →
       ∃ data : ForcingJet J v N.domain Z w fee,
         ∀ (K : Set Model) (compact : IsCompact K) (inside : K⊆N.domain)
           (mask : M→ℝ) (regular : ContMDiff IM 𝓘(ℝ,ℝ) ∞ mask)
@@ -642,7 +647,7 @@ in a neighborhood, so derivatives of the uncut table are needed only inside. -/
 theorem material_grid_part_forcing_price (J : ℕ) (v : {s:ℝ // 0<s})
     (small : (gridWidth:ℝ)≤1) (fit : (v:ℝ)≤gridWidth)
     (w : Model→StrongDual ℝ S₀) (Qprice B : ℝ)
-    (paidPart : ForcingJet J v N.domain areaₚ (part ∘ (chartₚ.symm:Model→M)) Qprice)
+    (paidPart : ForcingJet J v N.domain areaₚ (part ∘ ((chartₚ).symm:Model→M)) Qprice)
     (uncut : ForcingJet J v N.domain areaₚ w B) :
     let W : ℝ := carrierObservationCutoffPrice site.atlas J
     let corrected := paidChartₚ w uncut.smooth
@@ -652,9 +657,9 @@ theorem material_grid_part_forcing_price (J : ℕ) (v : {s:ℝ // 0<s})
   have grid := normalMean_physical_mask_jets site offset gridWidth idx cell J v small fit
     N.domain N.openDomain N.inside
   have localGrid : ForcingJet J v N.domain areaₚ
-      (gridMaskₚ ∘ (chartₚ.symm:Model→M)) W :=
+      (gridMaskₚ ∘ ((chartₚ).symm:Model→M)) W :=
     ⟨grid.smooth,grid.budget.1,grid.budget.2.1,fun k hk z hz => grid.budget.2.2 k hk z (sub hz)⟩
-  have both : ForcingJet J v N.domain areaₚ (bothₚ ∘ (chartₚ.symm:Model→M))
+  have both : ForcingJet J v N.domain areaₚ (bothₚ ∘ ((chartₚ).symm:Model→M))
       ((2:ℝ)^J*W*Qprice) := ForcingJet.product N.openDomain sub localGrid paidPart
   have restricted : ForcingJet J v N.domain areaₚ corrected.forcing
       ((2:ℝ)^J*((2:ℝ)^J*W*Qprice)*B) :=
@@ -667,15 +672,15 @@ theorem material_grid_part_forcing_price (J : ℕ) (v : {s:ℝ // 0<s})
     by_cases physical : z∈gridBodyₚ
     · have out : z∉K := fun h => present ⟨⟨hz,physical⟩,h⟩
       filter_upwards [N.openDomain.mem_nhds hz,compact.isClosed.isOpen_compl.mem_nhds out] with a ha hK
-      have zero : part (chartₚ.symm a)=0 := by
+      have zero : part ((chartₚ).symm a)=0 := by
         by_contra ne
         exact hK (covered a ha ne)
-      change -((gridMaskₚ (chartₚ.symm a)*part (chartₚ.symm a)) • w a)=0
+      change -((gridMaskₚ ((chartₚ).symm a)*part ((chartₚ).symm a)) • w a)=0
       rw [zero,mul_zero,zero_smul,neg_zero]
     · filter_upwards [physicalGridMask_native_germ_off site offset gridWidth idx cell
         (N.inside hz) physical] with a zero
-      change gridMaskₚ (chartₚ.symm a)=0 at zero
-      change -((gridMaskₚ (chartₚ.symm a)*part (chartₚ.symm a)) • w a)=0
+      change gridMaskₚ ((chartₚ).symm a)=0 at zero
+      change -((gridMaskₚ ((chartₚ).symm a)*part ((chartₚ).symm a)) • w a)=0
       rw [zero,zero_mul,zero_smul,neg_zero]
   rw [(vanish.iteratedFDeriv ℝ k).eq_of_nhds]
   exact ((ForcingJet.zero (n:=n) (V:=StrongDual ℝ S₀) (N:=J) (ell:=v)
@@ -692,15 +697,15 @@ theorem placed_grid_part_material_table {Θ₀ : Type*} [MeasurableSpace Θ₀]
     let w := N.materialMeanDifference A table T scalar grade
     let corrected := paidChartₚ w smooth
     let cols := fun (j:Fin qFrame) (z:Model) => N.frame z (EuclideanSpace.single j 1)
-    let Fc := F ∘ (chartₚ.symm:Model→M)
+    let Fc := F ∘ ((chartₚ).symm:Model→M)
     ∃ P : QuarticMeanField n M, tsupport P.field⊆tsupport gridMaskₚ∩tsupport part ∧
-      (∀ z∈N.domain,P.field ∘ (chartₚ.symm:Model→M) =ᶠ[𝓝 z] corrected.position) ∧
+      (∀ z∈N.domain,P.field ∘ ((chartₚ).symm:Model→M) =ᶠ[𝓝 z] corrected.position) ∧
       EqOn (integerFeedbackStressRead N.stress ∘ chartTensorField chartₚ
         (linearStrain (I:=IM) σN F P.field))
-        (fun z=>-((gridMaskₚ (chartₚ.symm z)*part (chartₚ.symm z)) • w z)) N.domain ∧
+        (fun z=>-((gridMaskₚ ((chartₚ).symm z)*part ((chartₚ).symm z)) • w z)) N.domain ∧
       ∀ (J:ℕ) (v:{s:ℝ // 0<s}), (gridWidth:ℝ)≤1 → (v:ℝ)≤gridWidth →
       ∀ Qprice B upper lower frame : ℝ,∀ row:Fin qFrame→ℝ,0<lower →
-      ForcingJet (J+1) v N.domain areaₚ (part ∘ (chartₚ.symm:Model→M)) Qprice →
+      ForcingJet (J+1) v N.domain areaₚ (part ∘ ((chartₚ).symm:Model→M)) Qprice →
       ForcingJet (J+1) v N.domain areaₚ w B →
       (∀ j, ContDiffOn ℝ ∞ (normalizedNormalShapeRow σN Fc (cols j)) N.domain) →
       (∀ z∈N.domain, normalRowEntryMap σN Fc cols z ∈ FirstJetClass.firstJets upper lower) →
@@ -711,12 +716,12 @@ theorem placed_grid_part_material_table {Θ₀ : Type*} [MeasurableSpace Θ₀]
       ∃ cost : RealizedNormalMean.SourcePrices corrected J v,
         cost.upper=upper ∧ cost.lower=lower ∧ cost.frame=frame ∧ cost.row=row ∧
         cost.forcing=‖normalMeanStressReader N.stress‖*rawFee ∧
-        ForcingJet J v N.domain N.domain (fderiv ℝ (P.field ∘ (chartₚ.symm:Model→M)))
+        ForcingJet J v N.domain N.domain (fderiv ℝ (P.field ∘ ((chartₚ).symm:Model→M)))
           (cost.positionPrice corrected/(v:ℝ)) := by
   intro w corrected cols Fc
   have bothReg : ContMDiff IM 𝓘(ℝ,ℝ) ∞ bothₚ := (physicalGridMask_smooth site.atlas site.center site.scale offset gridWidth idx cell).mul regular
   have maxChart := nativeChart_mem_maximalAtlas (site.atlas.smoothChart idx) (site.center idx) site.scale
-  have bothCovered (z:Model) (hz:z∈N.domain) (non:bothₚ (chartₚ.symm z)≠0) : z∈K :=
+  have bothCovered (z:Model) (hz:z∈N.domain) (non:bothₚ ((chartₚ).symm z)≠0) : z∈K :=
     covered z hz (fun null => non (by simp only [null,mul_zero]))
   obtain ⟨P,support,germ,strain⟩ := placed_material_table_difference N A table T scalar grade K compact
     inner bothₚ bothReg maxChart bothCovered smoothF nonzero smooth
@@ -740,7 +745,7 @@ theorem placed_grid_part_material_table {Θ₀ : Type*} [MeasurableSpace Θ₀]
     frameJets:=frameJet }
   have kills (z:Model) (hz:z∈corrected.domain) (a:S₀) (ha:a∈(corrected.row z).ker) :
       corrected.forcing z a=0 := by
-    change -((gridMaskₚ (chartₚ.symm z)*part (chartₚ.symm z))*w z a)=0
+    change -((gridMaskₚ ((chartₚ).symm z)*part ((chartₚ).symm z))*w z a)=0
     rw [show w z a=0 from N.materialMeanDifference_kills_kernel A table T scalar grade z hz a ha,mul_zero,neg_zero]
   exact ⟨cost,rfl,rfl,rfl,rfl,rfl,RealizedNormalMean.placed_native_velocity corrected cost P kills germ⟩
 
@@ -760,17 +765,17 @@ theorem spatial_grid_part_zero_velocity
     let table := G.table pol
     let w := N.materialMeanDifference A table T scalar 0
     let cols := fun (j:Fin qFrame) (z:Model) => N.frame z (EuclideanSpace.single j 1)
-    let Fc := F ∘ (chartₚ.symm:Model→M)
+    let Fc := F ∘ ((chartₚ).symm:Model→M)
     ∃ smooth : ContDiffOn ℝ ∞ w N.domain,let corrected := paidChartₚ w smooth
     ∃ P : QuarticMeanField n M, tsupport P.field⊆tsupport gridMaskₚ∩tsupport part ∧
-      (∀ z∈N.domain,P.field ∘ (chartₚ.symm:Model→M) =ᶠ[𝓝 z] corrected.position) ∧
+      (∀ z∈N.domain,P.field ∘ ((chartₚ).symm:Model→M) =ᶠ[𝓝 z] corrected.position) ∧
       EqOn (integerFeedbackStressRead N.stress ∘ chartTensorField chartₚ
         (linearStrain (I:=IM) σN F P.field))
-        (fun z=>-((gridMaskₚ (chartₚ.symm z)*part (chartₚ.symm z)) • w z)) N.domain ∧
+        (fun z=>-((gridMaskₚ ((chartₚ).symm z)*part ((chartₚ).symm z)) • w z)) N.domain ∧
       ∀ J:ℕ,∃ diagonalFee≥0,∀ v:{s:ℝ // 0<s},(gridWidth:ℝ)≤1 → (v:ℝ)≤gridWidth →
         ∃ rows : MaterialIntegralRows (J+1) v N.domain volume (table.diagonalIntegrand T scalar 0),
           rows.price=diagonalFee ∧ ∀ Qprice tensorFee upper lower frame : ℝ,∀ row:Fin qFrame→ℝ,0<lower →
-          ForcingJet (J+1) v N.domain areaₚ (part ∘ (chartₚ.symm:Model→M)) Qprice →
+          ForcingJet (J+1) v N.domain areaₚ (part ∘ ((chartₚ).symm:Model→M)) Qprice →
           ForcingJet (J+1) v N.domain areaₚ (chartTensorField chartₚ T.val) tensorFee →
           (∀ j,ContDiffOn ℝ ∞ (normalizedNormalShapeRow σN Fc (cols j)) N.domain) →
           (∀ z∈N.domain,normalRowEntryMap σN Fc cols z ∈ FirstJetClass.firstJets upper lower) →
@@ -782,7 +787,7 @@ theorem spatial_grid_part_zero_velocity
           ∃ cost : RealizedNormalMean.SourcePrices corrected J v,
             cost.upper=upper ∧ cost.lower=lower ∧ cost.frame=frame ∧ cost.row=row ∧
             cost.forcing=‖normalMeanStressReader N.stress‖*charge ∧
-            ForcingJet J v N.domain N.domain (fderiv ℝ (P.field ∘ (chartₚ.symm:Model→M)))
+            ForcingJet J v N.domain N.domain (fderiv ℝ (P.field ∘ ((chartₚ).symm:Model→M)))
               (cost.positionPrice corrected/(v:ℝ)) := by
   intro table w cols Fc
   have smooth := (G.exists_zero_difference_price_of_chartTensor pol T scalar coeff 0 smoothTensor).1
@@ -817,8 +822,8 @@ theorem finite_refined_physical_mask_jets {I : Type*} [Fintype I]
       (v:{s:ℝ // 0<s}),(b₁:ℝ)≤1 → (v:ℝ)≤b₁ → (v:ℝ)≤late →
       ∀ (O Z:Set Model),IsOpen O → O⊆(site.chart i).target → Z⊆O∩tested i →
       let e := site.chart i
-      let π := physicalGridMask site.atlas site.center site.scale o b₁ i m₁
-      let cut := π ∘ (e.symm:Model→M)
+      let maskGrid := physicalGridMask site.atlas site.center site.scale o b₁ i m₁
+      let cut := maskGrid ∘ (e.symm:Model→M)
       let part := fun j => (Q j:M→ℝ) ∘ (e.symm:Model→M)
       let cellWeight := fun j z => cut z * part j z
       let W : ℝ := carrierObservationCutoffPrice site.atlas J
@@ -842,7 +847,7 @@ theorem finite_refined_physical_mask_jets {I : Type*} [Fintype I]
   have positive : 0<total := add_pos_of_pos_of_nonneg zero_lt_one
     (Finset.sum_nonneg fun i _ => (Bpos i).le)
   refine ⟨min 1 (1/total),lt_min zero_lt_one (one_div_pos.mpr positive),?_⟩
-  intro i o b₁ m₁ v small fit width O Z op inside testedZ e π cut part cellWeight W
+  intro i o b₁ m₁ v small fit width O Z op inside testedZ e maskGrid cut part cellWeight W
   have grid := normalMean_physical_mask_jets site o b₁ i m₁ J v small fit O op inside
   have sub : Z⊆O := fun _ hz => (testedZ hz).1
   have gridPrice : ForcingJet J v O Z cut W :=
@@ -871,7 +876,7 @@ theorem finite_refined_physical_mask_jets {I : Type*} [Fintype I]
     change ∑ j,cut z * Q j (e.symm z)=cut z
     rw [←Finset.mul_sum]
     have unity : ∑ j,Q j (e.symm z)=1 := by
-      simpa only [finsum_fintype] using Q.sum_eq_one (Set.mem_univ (e.symm z))
+      simpa only [finsum_eq_sum_of_fintype] using Q.sum_eq_one (Set.mem_univ (e.symm z))
     rw [unity,mul_one]
   refine ⟨fun j => ⟨partFee j,?_⟩,totalMask,?_⟩
   · simpa only [mul_one] using (ForcingJet.product op sub gridPrice (partFee j))
@@ -893,7 +898,8 @@ def finiteMaterialLatticeSites {L : Type*} [Fintype L] (χ : L→Model→ℝ)
     (compact : ∀ l,HasCompactSupport (χ l)) (r : {s:ℝ // 0<s}) (m : Fin n→ℤ) :
     m∈finiteMaterialLatticeSites χ compact r ↔ ∃ l,physicalLatticeSite (r:ℝ) m∈tsupport (χ l) := by
   classical
-  simp [finiteMaterialLatticeSites,mem_physicalLatticeSites]
+  simp only [finiteMaterialLatticeSites, Finset.mem_biUnion, Finset.mem_univ, true_and]
+  exact exists_congr fun l => mem_physicalLatticeSites (tsupport (χ l)) (compact l) r m
 
 private theorem lattice_error_on_material_union {L Y : Type*} [Fintype L]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
@@ -918,7 +924,7 @@ private theorem lattice_error_on_material_union {L Y : Type*} [Fintype L]
 
 private theorem material_mesh_limit (g J : ℕ) {B d V ε : ℝ}
     (hB : 0<B) (hd : 0<d) (hV : 0≤V) (he : 0<ε) :
-    ∃ limit>0,limit≤d ∧ ∀ r,0<r→r≤limit→∀ v,0≤v→v≤V→∀ q≤J,
+    ∃ limit > 0, limit ≤ d ∧ ∀ r, 0 < r → r ≤ limit → ∀ v, 0 ≤ v → v ≤ V → ∀ q ≤ J,
       (v/d)^q*(r/d)^(g+1)*B<ε := by
   let H := (1+V/d)^J*B
   have one : (1:ℝ)≤1+V/d := le_add_of_nonneg_right (div_nonneg hV hd.le)
@@ -986,9 +992,9 @@ theorem finite_material_lattice_window {S₀ : Type} [NormedAddCommGroup S₀]
     let err := fun (r d : {s:ℝ // 0<s}) l =>
       physicalLatticeError (finiteMaterialLatticeSites χ compact r) (r:ℝ) (d:ℝ) (row l)
     let read := fun r d (v:ℝ) (q:ℕ) (x:Model) => ∑ l:L,v^q*‖iteratedFDeriv ℝ q (err r d l) x‖
-    ∃ B>0,(∀ r d,(r:ℝ)≤(d:ℝ)→(d:ℝ)≤1→∀ v:ℝ,0≤v→∀ q≤J,∀ x,
+    ∃ B>0,(∀ r d : {s:ℝ // 0<s},(r:ℝ)≤(d:ℝ)→(d:ℝ)≤1→∀ v:ℝ,0≤v→∀ q≤J,∀ x,
       read r d v q x≤(v/(d:ℝ))^q*((r:ℝ)/(d:ℝ))^(g+1)*B) ∧
-      (∀ r d,∀ v:ℝ,0≤v→∀ q x,
+      (∀ r d : {s:ℝ // 0<s},∀ v:ℝ,0≤v→∀ q x,
         v^q*‖iteratedFDeriv ℝ q (fun z => ∑ l:L,err r d l z) x‖≤read r d v q x) ∧
       ∀ d : {s:ℝ // 0<s},(d:ℝ)≤1→∀ V:ℝ,0≤V→∀ ε>0,∃ limit>0,limit≤(d:ℝ) ∧
         ∀ r : {s:ℝ // 0<s},(r:ℝ)≤limit→∀ v:ℝ,0≤v→v≤V→∀ q≤J,∀ x,read r d v q x<ε := by
@@ -1172,7 +1178,7 @@ theorem finite_material_weighted_observer_lattice_window {S₀ : Type} [NormedAd
     ∃ B>0,(∀ gain r d z (u w : Model),
       actual gain r d z (jObs.symm (symmetricSquareProduct Model u w)) =
         own gain r d (R z) (N.stress.symm (symmetricSquareProduct Model (fderiv ℝ R z u) (fderiv ℝ R z w)))) ∧
-      (∀ gain:L→ℝ,(∀ l,‖gain l‖≤1) → ∀ r d,(r:ℝ)≤(d:ℝ)→(d:ℝ)≤1→∀ v:ℝ,0≤v→∀ q≤J,∀ x∈K,
+      (∀ gain:L→ℝ,(∀ l,‖gain l‖≤1) → ∀ r d : {s:ℝ // 0<s},(r:ℝ)≤(d:ℝ)→(d:ℝ)≤1→∀ v:ℝ,0≤v→∀ q≤J,∀ x∈K,
       v^q*‖iteratedFDeriv ℝ q (actual gain r d) x‖≤(v/(d:ℝ))^q*((r:ℝ)/(d:ℝ))^(g+1)*B) ∧
       ∀ d : {s:ℝ // 0<s},(d:ℝ)≤1→∀ V:ℝ,0≤V→∀ ε>0,∃ limit>0,limit≤(d:ℝ) ∧
         ∀ r : {s:ℝ // 0<s},(r:ℝ)≤limit→∀ gain:L→ℝ,(∀ l,‖gain l‖≤1) → ∀ v:ℝ,0≤v→v≤V→∀ q≤J,∀ x∈K,
@@ -1246,7 +1252,7 @@ theorem finite_material_observer_lattice_window {S₀ : Type} [NormedAddCommGrou
     ∃ B>0,(∀ r d z (u w : Model),
       actual r d z (jObs.symm (symmetricSquareProduct Model u w)) =
         own r d (R z) (N.stress.symm (symmetricSquareProduct Model (fderiv ℝ R z u) (fderiv ℝ R z w)))) ∧
-      (∀ r d,(r:ℝ)≤(d:ℝ)→(d:ℝ)≤1→∀ v:ℝ,0≤v→∀ q≤J,∀ x∈K,
+      (∀ r d : {s:ℝ // 0<s},(r:ℝ)≤(d:ℝ)→(d:ℝ)≤1→∀ v:ℝ,0≤v→∀ q≤J,∀ x∈K,
       v^q*‖iteratedFDeriv ℝ q (actual r d) x‖≤(v/(d:ℝ))^q*((r:ℝ)/(d:ℝ))^(g+1)*B) ∧
       ∀ d : {s:ℝ // 0<s},(d:ℝ)≤1→∀ V:ℝ,0≤V→∀ ε>0,∃ limit>0,limit≤(d:ℝ) ∧
         ∀ r : {s:ℝ // 0<s},(r:ℝ)≤limit→∀ v:ℝ,0≤v→v≤V→∀ q≤J,∀ x∈K,
@@ -1277,5 +1283,13 @@ end PlacedSpatialTable
 #print axioms placed_material_table_succ
 #print axioms finite_placed_tensor_read
 #print axioms finite_placed_material_table_zero
+#print axioms material_grid_part_forcing_price
+#print axioms placed_grid_part_material_table
+#print axioms spatial_grid_part_zero_velocity
+#print axioms finite_refined_physical_mask_jets
+#print axioms finite_material_lattice_window
+#print axioms compact_material_observer_error_price
+#print axioms finite_material_weighted_observer_lattice_window
+#print axioms finite_material_observer_lattice_window
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
