@@ -1,0 +1,61 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50485001443",
+  "timestamp_utc": "2026-12-19T12:09:55Z",
+  "commit_sha": "b81206274b0be81bf58c894904963b7bacb6f902",
+  "worker_session": "gh-actions-50485001443",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 38,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge.ownerMask_forcingJet_at_any_owner",
+    "CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge.quarticFoldedSourceRows_attenuated_for_weighted_hermite",
+    "CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge.stage_band0_highOrder_attenuated_return_window",
+    "CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge.stage_cross_highOrder_attenuated_return_window"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2HighOrderAttenuationBridge.lean": {
+      "bytes": 121690,
+      "git_blob_sha": "45bbdf9a94991dfd1c64c66b62fec52f4abed8b6"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 152.9,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge",
+      "exit_code": 1,
+      "duration_sec": 144.24,
+      "output_bytes": 2432578
+    }
+  ]
+}
