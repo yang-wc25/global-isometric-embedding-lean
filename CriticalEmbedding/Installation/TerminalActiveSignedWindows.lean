@@ -27,6 +27,52 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {n : ℕ}
 local notation "Model" => CriticalEmbedding.E n
 
+/-- Transparent specification of the physical sampling window produced by
+`native_original_physical_window_on_template`, shared by both public theorems below to keep
+defeq comparisons O(1). -/
+abbrev NativePhysicalTemplateWindow
+    {M X P₀ S : Type*} {k : ℕ} [TopologicalSpace M]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup P₀] [NormedSpace ℝ P₀]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)}
+    {F₀ : M → CriticalEmbedding.E (criticalDim n)} {amp : ℝ}
+    (upd : NormalMeanChart (n := n) S k F₀ ep amp)
+    (jg : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S)
+    (coords : Module.Basis (Fin n) ℝ Model)
+    {C₀ : S →L[ℝ] CriticalEmbedding.E k} {D₀ : Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k}
+    (center : NativeCubicCenter 96 jg gm coords C₀ D₀ P₀ P₀ (Fin 96))
+    (c : NativeMarkedCell 96 (X × S) P₀ Model S (CriticalEmbedding.E k) (Fin n))
+    (μc : Measure (NativeMarkSource 96 c.d)) (body : Set (NativeMarkSource 96 c.d))
+    (prototype : S) (sign radius : ℝ)
+    (W : Set (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))))
+    (V : Set Model) (liftY : Model → X) (test : Model → S →L[ℝ] CriticalEmbedding.E k)
+    (x : Model) : Prop :=
+  let par := fun y : Model => (liftY y, (test y, fderiv ℝ test y))
+  let O := V ∩ par ⁻¹' W
+  let rawAt := fun y : Model => ((liftY y, prototype), (test y, fderiv ℝ test y))
+  let inc := fun p : Model × NativeMarkSource 96 c.d => (rawAt p.1, p.2)
+  let guard := (Prod.fst ⁻¹' O) ∩ (inc ⁻¹' c.guard)
+  let ξ := fun p => center.chart (1, c.angle (inc p))
+  let offset := fun y => c.sectionPoint (rawAt y)
+  IsOpen O ∧ x ∈ O ∧ O ⊆ V ∧
+  IsOpen guard ∧ (x, offset x) ∈ guard ∧
+  (∀ p ∈ guard,
+    nativePhysicalPair jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+        (ξ p) (c.right (inc p)) (c.left (inc p)) =
+      nativePhysicalPair jg (upd.metric p.1) coords (test p.1) (fderiv ℝ test p.1)
+        (ξ p) (c.right (inc p)) (c.left (inc p)) ∧
+    NativePhysicalSampleAt jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
+      (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p))) ∧
+  NativeFiberSampling μc
+    (fun p => nativePhysicalRatio jg (upd.metric p.1) coords (upd.row p.1)
+      (fderiv ℝ upd.row p.1) (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p)))
+    x (offset x) guard body c.scale c.constant c.cutoff ∧
+    ContDiffOn ℝ ∞ offset O ∧
+    (∀ y ∈ O, ∀ a : ℝ, 0 < a → a ≤ radius → MapsTo (fun p => (y, offset y + a • p)) body guard) ∧
+    ∀ y ∈ O, ∀ v ∈ Metric.ball prototype radius, ∀ a : ℝ, 0 ≤ a → a ≤ radius → ∀ p ∈ body,
+      radius < c.sampledStress jg center.chart (rawAt y) v sign a p
+
 private theorem rescale_signed_read {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     (row : StrongDual ℝ S) (v : S) (m sg : ℝ) :
     sg*row (m • v) = m*(sg*row v) := by
@@ -131,30 +177,9 @@ theorem native_active_template_physical_family
       let center := centers (addr bit) lab.val
       let sign : ℝ := if bit then -1 else 1
       let radius := purchase.r (addr bit)
-      let tests := Metric.ball key.val.2 radius
-      let par := fun y:Model=>(liftY y,(test y,fderiv ℝ test y))
-      let O := V∩par ⁻¹' region site
-      let rawAt := fun y:Model=>((liftY y,key.val.2),(test y,fderiv ℝ test y))
-      let inc := fun p:Model×NativeMarkSource 96 c.d=>(rawAt p.1,p.2)
-      let guard := (Prod.fst ⁻¹' O)∩(inc ⁻¹' c.guard)
-      let ξ := fun p=>center.chart (1,c.angle (inc p))
-      let offset := fun y=>c.sectionPoint (rawAt y)
-      IsOpen O ∧ x∈O ∧ O⊆V ∧
-      IsOpen guard ∧ (x,offset x)∈guard ∧
-      (∀ p∈guard,nativePhysicalPair jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
-          (ξ p) (c.right (inc p)) (c.left (inc p)) =
-        nativePhysicalPair jg (upd.metric p.1) coords (test p.1) (fderiv ℝ test p.1)
-          (ξ p) (c.right (inc p)) (c.left (inc p)) ∧
-        NativePhysicalSampleAt jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
-          (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p))) ∧
-      NativeFiberSampling (μ i₀ sign lab.val.val c.d)
-        (fun p=>nativePhysicalRatio jg (upd.metric p.1) coords (upd.row p.1)
-          (fderiv ℝ upd.row p.1) (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p)))
-        x (offset x) guard (L i₀ sign lab.val.val c.d) c.scale c.constant c.cutoff ∧
-        ContDiffOn ℝ ∞ offset O ∧
-        (∀ y∈O,∀ a:ℝ,0<a → a≤radius → MapsTo (fun p=>(y,offset y+a • p)) (L i₀ sign lab.val.val c.d) guard) ∧
-        ∀ y∈O,∀ v∈tests,∀ a:ℝ,0≤a → a≤radius → ∀ p∈L i₀ sign lab.val.val c.d,
-          radius<c.sampledStress jg center.chart (rawAt y) v sign a p :=
+      NativePhysicalTemplateWindow upd jg gm coords center c
+        (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
+        key.val.2 sign radius (region site) V liftY test x :=
   fun site t bit x hx inSupport =>
     let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀
       compact cn cd ce epos resc bought
@@ -307,7 +332,6 @@ theorem native_physical_signed_parameter_window
     let centers := purchase.centers
     let cells := purchase.cell
     let addr := fun b:Bool=>(⟨i₀,l₀,b⟩:Σ i:Idx,Tile i×Bool)
-    let par := fun y:Model=>(liftY y,(test y,fderiv ℝ test y))
     (∀ (t:↥(tags site)) (bit:Bool),
       let key := z t.val.val bit
       let lab := labelAt t.val.val bit
@@ -315,37 +339,18 @@ theorem native_physical_signed_parameter_window
       let center := centers (addr bit) lab.val
       let sign : ℝ := if bit then -1 else 1
       let radius := purchase.r (addr bit)
-      let tests := Metric.ball key.val.2 radius
-      let O := V∩par ⁻¹' region site
-      let rawAt := fun y:Model=>((liftY y,key.val.2),(test y,fderiv ℝ test y))
-      let inc := fun p:Model×NativeMarkSource 96 c.d=>(rawAt p.1,p.2)
-      let guard := (Prod.fst ⁻¹' O)∩(inc ⁻¹' c.guard)
-      let ξ := fun p=>center.chart (1,c.angle (inc p))
-      let offset := fun y=>c.sectionPoint (rawAt y)
-      IsOpen O ∧ y∈O ∧ O⊆V ∧
-      IsOpen guard ∧ (y,offset y)∈guard ∧
-      (∀ p∈guard,nativePhysicalPair jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
-          (ξ p) (c.right (inc p)) (c.left (inc p)) =
-        nativePhysicalPair jg (upd.metric p.1) coords (test p.1) (fderiv ℝ test p.1)
-          (ξ p) (c.right (inc p)) (c.left (inc p)) ∧
-        NativePhysicalSampleAt jg (upd.metric p.1) coords (upd.row p.1) (fderiv ℝ upd.row p.1)
-          (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p))) ∧
-      NativeFiberSampling (μ i₀ sign lab.val.val c.d)
-        (fun p=>nativePhysicalRatio jg (upd.metric p.1) coords (upd.row p.1)
-          (fderiv ℝ upd.row p.1) (ξ p) (c.right (inc p)) (c.left (inc p)) (c.hessian (inc p)))
-        y (offset y) guard (L i₀ sign lab.val.val c.d) c.scale c.constant c.cutoff ∧
-        ContDiffOn ℝ ∞ offset O ∧
-        (∀ x∈O,∀ a:ℝ,0<a → a≤radius → MapsTo (fun p=>(x,offset x+a • p)) (L i₀ sign lab.val.val c.d) guard) ∧
-        ∀ x∈O,∀ v∈tests,∀ a:ℝ,0≤a → a≤radius → ∀ p∈L i₀ sign lab.val.val c.d,
-          radius<c.sampledStress jg center.chart (rawAt x) v sign a p) ∧
+      NativePhysicalTemplateWindow upd jg gm coords center c
+        (μ i₀ sign lab.val.val c.d) (L i₀ sign lab.val.val c.d)
+        key.val.2 sign radius (region site) V liftY test y) ∧
     ∀ (v:S), v≠0 → v∈(upd.row y).ker →
       ∃ t:↥(tags site), ∀ bit:Bool, ∀ a:ℝ, 0≤a → a≤purchase.r (addr bit) →
         ∀ η∈L i₀ (if bit then (-1:ℝ) else 1) (labelAt t.val.val bit).val.val
               (cells (addr bit) (labelAt t.val.val bit)).d,
           0 < (cells (addr bit) (labelAt t.val.val bit)).sampledStress jg
                 (centers (addr bit) (labelAt t.val.val bit).val).chart
-                (((par y).1, (z t.val.val bit).val.2), (par y).2)
+                ((liftY y, (z t.val.val bit).val.2), (test y, fderiv ℝ test y))
                 v (if bit then -1 else 1) a η := by
+  intro templates z labelAt tags region purchase centers cells addr
   refine ⟨fun t bit =>
     native_active_template_physical_family Tile jg gm gmPos coords K C D₁ E₀ μ L
       i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
