@@ -497,8 +497,10 @@ private theorem continuous_norm_markHessianForm {n : ℕ} (part : ℂ →L[ℝ] 
     have h1 : ‖A‖ ≤ ‖A - B‖ + ‖B‖ := by
       simpa only [sub_add_cancel] using ContinuousLinearMap.opNorm_add_le (A - B) B
     have h2 : ‖B‖ ≤ ‖A - B‖ + ‖A‖ := by
-      have := ContinuousLinearMap.opNorm_add_le (-(A - B)) A
-      simpa only [neg_sub, sub_add_cancel, ContinuousLinearMap.opNorm_neg] using this
+      have hB : B = -(A - B) + A := by abel
+      rw [hB]
+      exact (ContinuousLinearMap.opNorm_add_le (-(A - B)) A).trans_eq
+        (by rw [ContinuousLinearMap.opNorm_neg])
     exact abs_le.mpr ⟨by linarith, by linarith⟩
   exact htri.trans_lt ((norm_markHessianForm_sub_le H H₀ part).trans_lt hH)
 
@@ -878,13 +880,12 @@ theorem cell_halfRadius_conditioning_bounds
               (cell.right (ptOf p) i) (cell.left (ptOf p))).2) domI := by
           have hrinv_cont : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
               metricRowRightInverse met p.1.2.1) domI := by
-            have hproj : Continuous (fun q : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ q.1.2.1) :=
+            let projC : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → (S →L[ℝ] Out) := fun q ↦ q.1.2.1
+            have hproj : Continuous projC :=
               continuous_fst.comp (continuous_snd.comp continuous_fst)
             exact fun p hp ↦
-              (ContinuousAt.comp (f := metricRowRightInverse met)
-                (g := fun q : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ q.1.2.1)
-                (metricRowRightInverse_smooth met hmet_pos p.1.2.1 (htube_onto p.1 hp.1)).continuousAt
-                hproj.continuousAt).continuousWithinAt
+              (((metricRowRightInverse_smooth met hmet_pos (projC p) (htube_onto p.1 hp.1)).continuousAt).comp
+                (hproj.continuousAt (x := p))).continuousWithinAt
           apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
           change ContinuousOn (fun p ↦ (mixedStressCovector j (src.chart (1, cell.angle (ptOf p)))
             (cell.right (ptOf p) i)) (metricRowRightInverse met p.1.2.1 (p.1.2.2 (eb a) (cell.left (ptOf p) l)))) domI
@@ -914,7 +915,7 @@ theorem cell_halfRadius_conditioning_bounds
                 simp [openedRightTable, physicalRightColumns, columnsOfRealImag,
                   Fintype.linearCombination_apply_single]
         exact (hopen Prod.fst continuous_fst).prodMk (hopen Prod.snd continuous_snd)
-      have hent {α β : Type*} (M_mat : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix α β ℂ)
+      have hent {α β : Type} (M_mat : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix α β ℂ)
           (hM : ContinuousOn M_mat domI) (i : α) (l : β) :
           ContinuousOn (fun p ↦ M_mat p i l) domI :=
         ((continuous_apply l).comp
