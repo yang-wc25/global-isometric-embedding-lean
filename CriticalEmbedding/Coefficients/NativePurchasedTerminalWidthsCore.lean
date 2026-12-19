@@ -417,8 +417,12 @@ theorem OriginalMeasuredShapeHistoryFor.select_terminal_widths {keepNormals : Bo
       hist fees held τ t A fee η u pl := by
   intro valid outputPrice early ratioSmall
   obtain ⟨seeds,chooseBase⟩ := history
-  obtain ⟨_,last,lastPos,allCenters⟩ := seeds.original_terminal_width
+  obtain ⟨_,last,lastPos,allCenters⟩ := OriginalPolarSeeds.original_terminal_width
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ)
+    (C:=C) (code:=code) (σ:=χ) (strength:=held) (weight:=weight) (u:=u) (h₀:=s)
+    (hu:=pl.smooth) (hi:=pl.immersive) (door:=pl.door) (weak:=weak) (fields:=fields) (names:=names)
     (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (materialHeight:=height) (heightSmooth:=hh) (h₇:=h₇) (rooms:=rooms) (seeds:=seeds)
     tensor basis₀ href imm rawSmooth hd hflag hsite solve.2.1 smoothWeight chart charts
     outputPrice (packetRadius/4) (completePacketOutputBound_pos _ _).le (div_pos positive (by norm_num))
   refine ⟨seeds,last,lastPos,?_⟩
@@ -503,6 +507,8 @@ theorem MeasuredShapePurchaseFor.purchase_terminal_widths_observed {keepNormals 
     (tolerance : ℝ) (shapeOrder : ℕ)
     (purchase : MeasuredShapePurchaseFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
       tensor tolerance shapeOrder) :
     let valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
       simpa only [←charts i] using atlas.supportCutoff i
@@ -697,8 +703,12 @@ theorem OriginalTightFeedbackHistory.spend_terminal
       hist fees held τ t A fee η u pl := by
   intro valid outputPrice early ratioSmall costs chartRoom columnFit ratioSize actualFees
   obtain ⟨seeds,chooseBase⟩ := history
-  obtain ⟨_,last,lastPos,allCenters⟩ := seeds.original_terminal_width
+  obtain ⟨_,last,lastPos,allCenters⟩ := OriginalPolarSeeds.original_terminal_width
+    («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ)
+    (C:=C) (code:=code) (σ:=χ) (strength:=held) (weight:=weight) (u:=u) (h₀:=s)
+    (hu:=pl.smooth) (hi:=pl.immersive) (door:=pl.door) (weak:=weak) (fields:=fields) (names:=names)
     (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
+    (materialHeight:=height) (heightSmooth:=hh) (h₇:=h₇) (rooms:=rooms) (seeds:=seeds)
     tensor basis₀ href imm rawSmooth hd hflag hsite solve.2.1 smoothWeight chart charts
     outputPrice (packetRadius/4) (completePacketOutputBound_pos _ _).le (div_pos positive (by norm_num))
   refine ⟨seeds,last,lastPos,?_⟩
@@ -912,6 +922,8 @@ theorem MeasuredShapePurchase.purchase_terminal_widths_observed
     (tolerance : ℝ) (shapeOrder : ℕ)
     (purchase : MeasuredShapePurchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
       tensor tolerance shapeOrder) :
     let valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
       simpa only [←charts i] using atlas.supportCutoff i
@@ -966,6 +978,8 @@ theorem MeasuredShapePurchase.purchase_terminal_widths
     (tolerance : ℝ) (shapeOrder : ℕ)
     (purchase : MeasuredShapePurchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
       tensor tolerance shapeOrder) :
     let valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
       simpa only [←charts i] using atlas.supportCutoff i
@@ -1003,6 +1017,8 @@ theorem MeasuredShapePurchase.purchase_terminal_widths
   obtain ⟨ratio,cap,pCap,uCap,smooth,L,α,r,hL,hα,hr,one,guarded,elect⟩ :=
     MeasuredShapePurchase.purchase_terminal_widths_observed (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
       tensor basis₀ href imm solve hd hflag hsite smoothWeight chart charts packetRadius positive
       tolerance shapeOrder purchase
   refine ⟨ratio,cap,pCap,uCap,smooth,L,α,r,hL,hα,hr,one,guarded,?_⟩
@@ -1144,6 +1160,8 @@ theorem physical_first_curvature_grade {comparison velocity:ℕ→ℝ≥0}
   exact (show J+513+1≤fullOrder+1 by omega).trans (le_max_left _ _)
 
 end PurchasedTerminalWidths
+
+open SignedPencils SignedPencils.P03 SignedPencils.P04
 
 
 /-- Apply the grouped election to the buffered material on the prescribed
@@ -1341,7 +1359,7 @@ end CanonicalMeasuredMaterial
 
 section CriticalReadingMatrices
 
-open Module SignedPencils.P04
+open Module SignedPencils.P03 SignedPencils.P04
 
 /-- One absolute threshold pays for the original four-frame and grouped
 elections, the strictly subcritical complex radical fee, and the signed
