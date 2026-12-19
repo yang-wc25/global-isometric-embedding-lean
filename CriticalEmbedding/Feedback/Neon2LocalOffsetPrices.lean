@@ -91,8 +91,8 @@ theorem raw_movement_bill_of_margin
     rw [zpow_neg, show -(3 : ℝ) / 2 = -(3 / 2 : ℝ) by ring, Real.rpow_neg hδ.le, hδ32]
     have hu3pos : 0 < u ^ 3 := pow_pos hu 3
     have hd3pos : 0 < (Real.sqrt δ) ^ 3 := pow_pos (Real.sqrt_pos.mpr hδ) 3
-    rw [← div_eq_mul_inv, ← one_div, div_le_div_iff₀ hu3pos hd3pos]
-    simpa only [one_mul, mul_comm] using hcube
+    rw [← div_eq_mul_inv, ← one_div]
+    exact (div_le_div_iff₀ hu3pos hd3pos).mpr (by simpa only [one_mul, mul_comm] using hcube)
   have hδpow :
       δ ^ (-(3 : ℝ) * (i.val : ℝ) / 2) * (u ^ 3)⁻¹ ≤
         3 * δ ^ (-(3 : ℝ) * (i.succ.val : ℝ) / 2) := by
@@ -365,6 +365,12 @@ end Section1RawSlowAndExponents
 section Section2GeneralKStrainAndLocalPrices
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+@[reducible] private local instance localOffsetChartFormNorm (n : ℕ) :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
+@[reducible] private local instance localOffsetChartFormSpace (n : ℕ) :
+    NormedSpace ℝ (ChartForm (CriticalEmbedding.E n)) :=
+  inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)))
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 250000
@@ -953,7 +959,7 @@ theorem local_ordinaryOffsetRemainder_cut_bound
         have h1 := norm_iteratedFDeriv_clm_apply_const (𝕜 := ℝ) (c := axisₛ idx) (n := s) (x := Y)
           hf' (by simp)
         rw [norm_iteratedFDeriv_fderiv] at h1
-        have hax : ‖axisₛ idx‖ ≤ 1 := by simp [EuclideanSpace.norm_single]
+        have hax : ‖axisₛ idx‖ ≤ 1 := by simp [EuclideanSpace.single, PiLp.norm_single]
         exact (mul_le_mul_of_nonneg_left
           (h1.trans (mul_le_of_le_one_left (norm_nonneg _) hax)) (pow_nonneg wn _)).trans
           (hbase (s + 1) (by omega))
@@ -1093,10 +1099,10 @@ theorem exists_purchased_projection_fderiv_jet_price
     (met : S ≃L[ℝ] StrongDual ℝ S) (positive : ∀ v : S, v ≠ 0 → 0 < met v v)
     (B_row I_row : ℝ) (hB : 0 ≤ B_row) (J : ℕ) :
     ∃ C_dproj : ℝ, 0 ≤ C_dproj ∧
-      ∀ {Ω Z : Set X} (opΩ : IsOpen Ω) (hZΩ : Z ⊆ Ω) (b : Pos) (hb1 : (b : ℝ) ≤ 1)
-        (row : X → S →L[ℝ] W) (hsm : ContDiffOn ℝ ∞ row Ω) (honto : ∀ x ∈ Ω, Surjective (row x))
-        (hder : WeightedJetBound (J + 1) b Z (fderiv ℝ row) B_row)
-        (hinv : ∀ x ∈ Z, ∃ R : W →L[ℝ] S, Function.RightInverse R (row x) ∧ ‖R‖ ≤ I_row),
+      ∀ {Ω Z : Set X}, IsOpen Ω → Z ⊆ Ω → ∀ (b : Pos), (b : ℝ) ≤ 1 →
+        ∀ (row : X → S →L[ℝ] W), ContDiffOn ℝ ∞ row Ω → (∀ x ∈ Ω, Surjective (row x)) →
+        WeightedJetBound (J + 1) b Z (fderiv ℝ row) B_row →
+        (∀ x ∈ Z, ∃ R : W →L[ℝ] S, Function.RightInverse R (row x) ∧ ‖R‖ ≤ I_row) →
         ForcingJet (J + 1) b Ω Z (fderiv ℝ (fun x ↦ metricKernelProjection met (row x))) C_dproj := by
   classical
   obtain ⟨A, hA, houter⟩ := exists_metricKernelProjection_derivative_price_of_rightInverse
