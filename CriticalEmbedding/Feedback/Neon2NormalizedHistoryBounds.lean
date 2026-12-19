@@ -431,7 +431,7 @@ variable {n : ℕ} {κ : Type*} [Fintype κ]
 
 private lemma polyCutNorm_scaled_matrixTaylor_le {n : ℕ} {κ : Type*}
     {S r m : ℕ} {b Cbox M_tay Mq : ℝ}
-    (hb : 0 < b) (hm : m ≤ S + 2) (hMq : 0 ≤ Mq)
+    (hb : 0 < b) (hm : m ≤ S + 2) (_hMq : 0 ≤ Mq)
     (hCardM : (Fintype.card (CutExp n m) : ℝ) ≤ Cbox)
     (hMtay : M_tay = Cbox * ((n : ℝ) + 1) ^ (S + 2))
     (M : E n → Matrix κ (Fin n) ℂ) (z : E n) (a : κ) (l : Fin n)
@@ -635,7 +635,8 @@ private lemma normalizedHigherStress_le {n : ℕ} {κ : Type*} [Fintype κ]
           mul_le_mul hC0 (mul_le_mul_of_nonneg_right
             (mul_le_mul (mul_le_mul hC1 hC2 (by positivity) hCboxNN) hT
               (polyCutNorm_nonneg _ _) (by positivity)) (polyCutNorm_nonneg d (f l)))
-            (by positivity) hCboxNN
+            (mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _))
+              (polyCutNorm_nonneg _ _)) (polyCutNorm_nonneg _ _)) hCboxNN
       _ = Cbox ^ 3 * M_tay * M_con * polyCutNorm d (f l) := by ring
   have hTot := (polyCutNorm_add_le (r + 2 + d) _ _).trans
     (add_le_add ((polyCutNorm_add_le (r + 2 + d) _ _).trans (add_le_add hTerm1 hTerm2)) hTerm3)
@@ -879,8 +880,9 @@ theorem exists_normalizedStress_opNorm_bound (n : ℕ) (κ : Type*) [Fintype κ]
       have hrS : r ≤ S := by omega
       have hQhi : Q (r + 2) f a = ((b : ℂ) ^ (r + 1)) • higherStress 1 H z car con dir r f a := rfl
       rw [hQhi]
+      have hc1Le : (Fintype.card (CutExp n 1) : ℝ) ≤ c1 := by dsimp only [c1]; linarith
       have hHi := normalizedHigherStress_le hrS hd hMH hMcar hMdir hMcon hH hb hb1 hCarSm hCar hDir hCon hf
-        rfl hCardLe (by dsimp only [c1]; linarith) rfl rfl rfl a
+        rfl hCardLe hc1Le rfl rfl rfl a
       have hMle : M_Qhi ≤ M_Q := (le_max_right _ _).trans (by dsimp only [M_Q]; linarith)
       exact hHi.trans (mul_le_mul_of_nonneg_right hMle hSumNN)
 
@@ -1370,7 +1372,7 @@ theorem exists_normalizeHistory_transportCoefficients_bound (n : ℕ) (κ : Type
     hR hL hB hBnorm hUnorm hGram hLow hgap hFloor S le_rfl
   refine ⟨by simp [normH, vs], ?_⟩
   intro t a
-  have hListGet : ∀ {α : Type*} {l₁ l₂ : List α} (h : l₁ = l₂) (i : Fin l₁.length),
+  have hListGet : ∀ {α : Type} {l₁ l₂ : List α} (h : l₁ = l₂) (i : Fin l₁.length),
       l₁.get i = l₂.get (Fin.cast (congrArg List.length h) i) := by
     intro _ _ _ h i; subst h; rfl
   let t' : Fin (normalizedCoefficients (normalizedOperator (b : ℂ) P) R L B 1 U (b : ℂ) S).length :=
