@@ -83,7 +83,7 @@ theorem subBall_average_perturbation_le {V W : Type*} [MeasurableSpace V]
       rw [integral_sub hIntA hIntConst, hConst, smul_sub, inv_smul_smul₀ hμApos.ne']
     rw [hDiffEq, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hμApos.le)]
     have hNormInt : ‖∫ θ in A, (f θ - f θ₀) ∂μ‖ ≤ L * μ.real A := by
-      haveI : IsFiniteMeasure (μ.restrict A) := ⟨by rw [Measure.restrict_apply_univ]; exact hAfin.lt_top⟩
+      have : IsFiniteMeasure (μ.restrict A) := ⟨by rw [Measure.restrict_apply_univ]; exact hAfin.lt_top⟩
       have h1 : ∀ᵐ θ ∂(μ.restrict A), ‖f θ - f θ₀‖ ≤ L :=
         (ae_restrict_iff' hAmeas).mpr (ae_of_all _ fun θ hθ => hOsc θ (hAsub hθ) θ₀ hθ₀S)
       have h2 := norm_integral_le_of_norm_le_const h1
@@ -299,10 +299,13 @@ theorem continuum_transport_shift_jet_split (J : ℕ) {c : ℝ} (hc : 0 < c) :
     have hSub : iteratedFDeriv ℝ j (g1 y) u =
         iteratedFDeriv ℝ j (fun v => t v • H 1 v y) (u - (d : ℝ) • y) -
           iteratedFDeriv ℝ j (fun v => t v • H 1 v y) u := by
+      have hSm1 : ContDiffAt ℝ ∞ (fun v : X => t (v - (d : ℝ) • y) • H 1 (v - (d : ℝ) • y) y) u :=
+        ((htSm.smul (hHslice 1 y)).comp (contDiff_id.sub contDiff_const)).contDiffAt
+      have hSm2 : ContDiffAt ℝ ∞ (fun v : X => t v • H 1 v y) u :=
+        (htSm.smul (hHslice 1 y)).contDiffAt
       change iteratedFDeriv ℝ j ((fun v => t (v - (d : ℝ) • y) • H 1 (v - (d : ℝ) • y) y) -
         (fun v => t v • H 1 v y)) u = _
-      rw [iteratedFDeriv_sub_apply (((htSm.smul (hHslice 1 y)).comp (contDiff_id.sub contDiff_const)).contDiffAt.of_le (by simp))
-        ((htSm.smul (hHslice 1 y)).contDiffAt.of_le (by simp))]
+      rw [iteratedFDeriv_sub_apply (hSm1.of_le (by simp)) (hSm2.of_le (by simp))]
       exact congrArg (· - _) (iteratedFDeriv_comp_sub (f := fun v => t v • H 1 v y) j ((d : ℝ) • y) u)
     rw [hSub]
     have hA := hBase.2 j (by omega) (u - (d : ℝ) • y) (mem_univ _)
@@ -355,9 +358,10 @@ theorem continuum_transport_shift_jet_split (J : ℕ) {c : ℝ} (hc : 0 < c) :
           _ ≤ env1 y + env2 y := add_le_add (hEnv1Bd y j hj u) (hDiff2Bound y j hj u) }
   have hDiff1Eq : (fun u => Φ_1 u - t u • ∫ y : X, H 1 u y) = fun u => ∫ y : X, g1 y u := by
     funext u
+    have hCont1u : Continuous (fun y : X => H 1 u y) :=
+      hHsm.continuous.comp ((continuous_const.prodMk continuous_const).prodMk continuous_id)
     have hInt1u : Integrable (fun y : X => t u • H 1 u y) volume :=
-      (((integrable_floor_gaussian n hc).const_mul M_F).mono'
-        (hHsm.continuous.comp ((continuous_const.prodMk continuous_const).prodMk continuous_id)).aestronglyMeasurable
+      (((integrable_floor_gaussian n hc).const_mul M_F).mono' hCont1u.aestronglyMeasurable
         (ae_of_all _ fun y => by
           simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hH1 y 0 (Nat.zero_le _) u)).smul _
     have hIntShift : Integrable (fun y : X => t (u - (d : ℝ) • y) • H 1 (u - (d : ℝ) • y) y) volume := by
@@ -417,6 +421,7 @@ theorem continuum_transport_shift_jet_split (J : ℕ) {c : ℝ} (hc : 0 < c) :
       rw [integral_smul, integral_sub hInt1 hInt0]
     rw [hAddInt, ← congrFun hDiff1Eq x, hSmInt, smul_sub]
     abel
+  have hdwNN : 0 ≤ (d : ℝ) / (w : ℝ) := div_nonneg d.property.le w.property.le
   refine ⟨by positivity, fun k hk x hx => ?_⟩
   have hAddD : iteratedFDeriv ℝ k (fun u => Φ_1 u - Φ_0 u) x =
       iteratedFDeriv ℝ k (fun u => Φ_1 u - t u • ∫ y : X, H 1 u y) x +
