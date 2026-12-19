@@ -1,3 +1,7 @@
+import CriticalEmbedding.Coefficients.NativeElectedFourierDebit
+import CriticalEmbedding.Coefficients.NativeInvoiceGluing
+import CriticalEmbedding.Coefficients.RewrittenInitialKernelWindow
+import CriticalEmbedding.Coefficients.RewrittenPrefixElection
 import CriticalEmbedding.Coefficients.NativeWeightedMaterialHost
 import CriticalEmbedding.Coefficients.NativeAngularSheetMeans
 import CriticalEmbedding.Coefficients.NativeJointMarkedMean
@@ -97,7 +101,7 @@ set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -274,11 +278,11 @@ local notation "receipt" i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:
 
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
-local notation "ord" t:arg => (fun i : Fin bCount => prefixRatio t i.castSucc)
+local notation "ordRatio" t:arg => (fun i : Fin bCount => prefixRatio t i.castSucc)
 local notation "pulseR" t:arg => prefixRatio t (Fin.last bCount)
 local notation "termR" τ:arg t:arg => totalRatio τ t
 
-local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
+local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ordRatio t) (pulseR t) (termR τ t) held
 local notation "recipe" held:arg => innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
 local notation "col" held:arg u:arg p:arg => actualGraphColumns (recipe held) f u physicalHeight s (p).immersive (p).door weak member₄
 local notation "criticalF" u:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
@@ -319,30 +323,30 @@ same graph, positive terminal scale and family of funded starts. -/
 def OriginalMeasuredShapeHistoryFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u) : Prop :=
-  ∃ seeds : seedBank held u pl,∀ bound>(0:ℝ),∃ base : Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
+  ∃ seeds : seedBank held u pl,∀ bound>(0:ℝ),∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤bound ∧ (base:ℝ)≤1 ∧
     RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
-    ∃ (width : Fin bCount → Scale) (p e : Scale),
+    ∃ (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale),
       let paid := criticalHistoryColumns «D» h₇ (col held u pl)
       let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
         (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
       NativePrefixPayment U (recipe held) paid (criticalF u) grade t τ (entry/4) A base width p e ∧
       ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
         OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
           (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
         OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
         OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (blocks.block 1).grade (blocks.block 0).ε entry ∧
         OriginalMeasuredAnalyticAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
           (analytic:=analytic) (guard:=guard) (hg:=hg) L₀ α₀ ∧
@@ -356,7 +360,7 @@ def OriginalMeasuredShapeHistoryFor {keepNormals : Bool} (radius : ℝ) (L₀ α
           ∃ starts : «ι» → Model → Window (Register n) (physicalTerminalLabels (debit held τ t))
             (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),(∀ i center,
             FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+              (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -366,17 +370,17 @@ def OriginalMeasuredShapeHistoryFor {keepNormals : Bool} (radius : ℝ) (L₀ α
             let win := starts i center
             purchasedPolarColumns keepNormals
               (OriginalPolarInitialNormalsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+              (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win)
               (OriginalPolarColumnsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+              (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win) ∧
             OriginalPolarShapeJetAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-              (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+              (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) material i a center win radius
@@ -872,7 +876,7 @@ open SignedPencils.P03 SignedPencils.P04
 pulse parameter. The sectors cover the whole angle and pulse fibre over
 each member of a finite material cover. -/
 def MeasuredGroupedFrames (floor : ℝ) : Prop :=
-  nativeTerminalScoreFloor «D» raw z m ρ sf θ d ds b g δ C code ε floor ∧
+  nativeTerminalScoreFloor (lo:=lowerₚ) (hi:=upperₚ) «D» raw z m ρ sf θ d ds b g δ C code ε floor ∧
   ∃ (base : Finset M) (center : M → «D».atlas.centers) (groups : M → Set M)
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
     (H : NativeHeldNormalAtlas (V:=CriticalEmbedding.E (n-1)) «D» raw z b m ρ θ d ds δ C code
@@ -951,7 +955,7 @@ theorem measured_terminal_grouped_mark
   classical
   intro point mark
   have affine : Continuous (fun v : Model => center+(terminalWidth:ℝ) • v) :=
-    continuous_const.add (continuous_const.smul continuous_id)
+    continuous_const.add (continuous_id.const_smul (terminalWidth:ℝ))
   have pointAt : ContinuousAt point y := ((atlas.chart i).symm.continuousAt inside).comp y affine.continuousAt
   have phasePaid := (contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)
   have pulseSmooth := incomingPulseMark_smooth innerData graphCols initialRef prior graphColsValid carry fields.1 phasePaid pulseWidth
@@ -1524,7 +1528,7 @@ theorem purchased_polar_grouped_germ
   have nearby : ∀ᶠ v in 𝓝 y,t v∈T.U j ∧ t v∈T.smoothDomain j ∧ T.decode j (t v)=mark v := by
     simpa only [point,mark,invEq] using «near»
   have inTarget : ∀ᶠ v in 𝓝 y,center+(terminalWidth:ℝ) • v∈(extChartAt IM c).target :=
-    (continuous_const.add (continuous_const.smul continuous_id)).continuousAt
+    (continuous_const.add (continuous_id.const_smul (terminalWidth:ℝ))).continuousAt
       ((isOpen_extChartAt_target (I:=IM) c).mem_nhds hy)
   have same : model=ᶠ[𝓝 y] nominal ∘ t := by
     filter_upwards [nearby,inTarget] with v hv hTarget

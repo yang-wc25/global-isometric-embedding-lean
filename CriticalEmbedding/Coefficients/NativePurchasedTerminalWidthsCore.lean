@@ -14,7 +14,7 @@ set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -191,11 +191,11 @@ local notation "receipt" i:arg U:arg charge:arg hist:arg c₀:arg c₁:arg held:
 
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
-local notation "ord" t:arg => (fun i : Fin bCount => prefixRatio t i.castSucc)
+local notation "ordRatio" t:arg => (fun i : Fin bCount => prefixRatio t i.castSucc)
 local notation "pulseR" t:arg => prefixRatio t (Fin.last bCount)
 local notation "termR" τ:arg t:arg => totalRatio τ t
 
-local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
+local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ordRatio t) (pulseR t) (termR τ t) held
 local notation "recipe" held:arg => innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
 local notation "col" held:arg u:arg p:arg => actualGraphColumns (recipe held) f u physicalHeight s (p).immersive (p).door weak member₄
 local notation "criticalF" u:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
@@ -234,28 +234,28 @@ widths, for the original seed and the same projection doors. -/
 def MeasuredTerminalRunFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) : Prop :=
+    (seeds : seedBank held u pl) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) : Prop :=
     let paid := criticalHistoryColumns «D» h₇ (col held u pl)
     let run := realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s) width
       (fun i => A*prefixRatio t i.castSucc) p (A*(pulseR t))
     NativePrefixPayment U (recipe held) paid (criticalF u) grade t τ (entry/4) A base width p e ∧
     ∃ doors : ∀ j≤bCount,ProjectionDoor (n:=n) (run j).F (run (j+1)).F,
       OriginalInstalledCorrectionAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+        (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
         (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (analytic:=analytic) (hα:=hα) (guard:=guard) (hg:=hg) ∧
       OriginalInstalledHeight (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+        (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
         (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) ∧
       OriginalInstalledFirstTable (atlas:=atlas) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-          (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+          (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
           (blocks.block 1).grade (blocks.block 0).ε entry ∧
       OriginalMeasuredAnalyticAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-        (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+        (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
         (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (analytic:=analytic) (guard:=guard) (hg:=hg) L₀ α₀ ∧
@@ -269,7 +269,7 @@ def MeasuredTerminalRunFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisP
         ∃ starts : «ι» → Model → Window (Register n) (physicalTerminalLabels (debit held τ t))
           (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),(∀ i center,
           FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+            (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
@@ -279,17 +279,17 @@ def MeasuredTerminalRunFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisP
           let win := starts i center
           purchasedPolarColumns keepNormals
             (OriginalPolarInitialNormalsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+            (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win)
             (OriginalPolarColumnsAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+            (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) i a center win) ∧
           OriginalPolarShapeJetAt (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-            (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
+            (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
             (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
             (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) material i a center win radius
@@ -297,7 +297,7 @@ def MeasuredTerminalRunFor {keepNormals : Bool} (radius : ℝ) (L₀ α₀ axisP
 def MeasuredTerminalRun (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) : Prop :=
+    (seeds : seedBank held u pl) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) : Prop :=
   MeasuredTerminalRunFor (keepNormals:=false) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
@@ -309,7 +309,7 @@ and all initial windows are the witnesses in the supplied strong run. -/
 theorem MeasuredTerminalRunFor.forget_initial_normals (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) :
+    (seeds : seedBank held u pl) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) :
     MeasuredTerminalRunFor (keepNormals:=true) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
@@ -353,9 +353,9 @@ def PricedMeasuredTerminalHistoryFor {keepNormals : Bool}
       (originalCutoffBody_compact atlas chart i (valid i)) (originalCutoffBody_source atlas chart i (valid i))
     let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
     ∃ seeds : seedBank held u pl,∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
-      ∃ base : Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
+      ∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
         RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
-        ∃ (width : Fin bCount→Scale) (p e : Scale), (∀ l,(width l:ℝ)≤base) ∧
+        ∃ (width : Fin bCount→Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale), (∀ l,(width l:ℝ)≤base) ∧
           (p:ℝ)≤base ∧ (e:ℝ)≤p ∧ (e:ℝ)/(p:ℝ)=τ ∧ (e:ℝ)<last ∧
           (∀ a∈rooms.centers,outputPrice*((rates (rooms.chart a)).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
             (e:ℝ)*seeds.framePrice href imm chart charts a*(rates (rooms.chart a)).2)<packetRadius/4) ∧
@@ -577,7 +577,7 @@ theorem MeasuredShapePurchaseFor.purchase_terminal_widths_observed {keepNormals 
 def MeasuredQuarticTerminalRun (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale) : Prop :=
+    (seeds : seedBank held u pl) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale) : Prop :=
   MeasuredTerminalRunFor (keepNormals:=true) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
@@ -589,7 +589,7 @@ def MeasuredQuarticTerminalRun (radius : ℝ) (L₀ α₀ axisPrice initialPrice
       ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
         width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) (j+1)).F,
     OriginalMeasuredFeedbackAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-      (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+      (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
       (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (analytic:=analytic) (guard:=guard) (hg:=hg) G L₀ α₀
@@ -598,7 +598,7 @@ def MeasuredQuarticTerminalRun (radius : ℝ) (L₀ α₀ axisPrice initialPrice
 theorem MeasuredQuarticTerminalRun.feedback_for_doors (radius : ℝ) (L₀ α₀ axisPrice initialPrice : ℝ) (shapeOrder G : ℕ) (charge fund upper lower stages column bill : ℝ)
     (hist : «ι» → HistoryPrices) (fees : «ι» → FundedShapeCaps) (held τ : ℝ) (t : Fin (bCount+1) → ℝ) (A fee η : ℝ) (u : M → Amb)
     (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u)
-    (seeds : seedBank held u pl) (base : Scale) (width : Fin bCount → Scale) (p e : Scale)
+    (seeds : seedBank held u pl) (base : Installation.FiniteInstallationFamily.Scale) (width : Fin bCount → Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale)
     (paid : MeasuredQuarticTerminalRun (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=analytic)
       (hα:=hα) (guard:=guard) (hg:=hg) (U:=U) (names:=names) (rooms:=rooms)
@@ -610,7 +610,7 @@ theorem MeasuredQuarticTerminalRun.feedback_for_doors (radius : ℝ) (L₀ α₀
       ((realize (n:=n) (recipe held) (col held u pl) (referenceGraph u physicalHeight s)
         width (fun i=>A*prefixRatio t i.castSucc) p (A*(pulseR t))) (j+1)).F) :
     OriginalMeasuredFeedbackAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
-      (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
+      (ratios:=ordRatio t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held)
       (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
       (analytic:=analytic) (guard:=guard) (hg:=hg) G L₀ α₀ := by
@@ -639,9 +639,9 @@ def PricedQuarticTerminalHistory
       (originalCutoffBody_compact atlas chart i (valid i)) (originalCutoffBody_source atlas chart i (valid i))
     let outputPrice := completePacketOutputBound bCount ((2*n-1)-n)
     ∃ seeds : seedBank held u pl,∃ last>(0:ℝ),∀ desiredBound>(0:ℝ),
-      ∃ base : Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
+      ∃ base : Installation.FiniteInstallationFamily.Scale,(base:ℝ)≤desiredBound ∧ (base:ℝ)≤1 ∧ (base:ℝ)≤last/2 ∧
         RawHorizontalNativeTables atlas g₀ ((debit held τ t).family A) u (A*(termR τ t)) entry grade base ∧
-        ∃ (width : Fin bCount→Scale) (p e : Scale), (∀ l,(width l:ℝ)≤base) ∧
+        ∃ (width : Fin bCount→Installation.FiniteInstallationFamily.Scale) (p e : Installation.FiniteInstallationFamily.Scale), (∀ l,(width l:ℝ)≤base) ∧
           (p:ℝ)≤base ∧ (e:ℝ)≤p ∧ (e:ℝ)/(p:ℝ)=τ ∧ (e:ℝ)<last ∧
           (∀ a∈rooms.centers,outputPrice*((rates (rooms.chart a)).1*((e:ℝ)+(e:ℝ)/(p:ℝ))+
             (e:ℝ)*seeds.framePrice href imm chart charts a*(rates (rooms.chart a)).2)<packetRadius/4) ∧
