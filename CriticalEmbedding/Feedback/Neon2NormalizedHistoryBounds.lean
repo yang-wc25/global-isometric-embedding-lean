@@ -387,7 +387,7 @@ theorem polyCutNorm_entryTaylor_le (a : E n → ℂ) (z : E n) (k : ℕ) {M : �
           | insert a s ha ih =>
             rw [Finset.prod_insert ha, Finset.sum_insert ha, ih,
               show (X (word a) : MvPolynomial (Fin n) ℂ) = monomial (Finsupp.single (word a) 1) 1 from rfl,
-              monomial_mul, one_mul]
+              monomial_mul_monomial, one_mul]
         exact hGen Finset.univ
       have hProdNorm : polyCutNorm k (∏ l : Fin k, (X (word l) : MvPolynomial (Fin n) ℂ)) ≤
           (Fintype.card (CutExp n k) : ℝ) := by
@@ -428,6 +428,219 @@ end PolyCutAlgebra
 section NormalizedStressBound
 
 variable {n : ℕ} {κ : Type*} [Fintype κ]
+
+private lemma polyCutNorm_scaled_matrixTaylor_le {n : ℕ} {κ : Type*}
+    {S r m : ℕ} {b Cbox M_tay Mq : ℝ}
+    (hb : 0 < b) (hm : m ≤ S + 2) (hMq : 0 ≤ Mq)
+    (hCardM : (Fintype.card (CutExp n m) : ℝ) ≤ Cbox)
+    (hMtay : M_tay = Cbox * ((n : ℝ) + 1) ^ (S + 2))
+    (M : E n → Matrix κ (Fin n) ℂ) (z : E n) (a : κ) (l : Fin n)
+    (hq : b ^ (r + 1) * ‖iteratedFDeriv ℝ m (fun y => M y a l) z‖ ≤ Mq) :
+    polyCutNorm m (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 M z m a l) ≤ M_tay * Mq := by
+  have hCboxNN : 0 ≤ Cbox := (Nat.cast_nonneg _).trans hCardM
+  unfold matrixTaylor
+  have hEq : C ((b : ℂ) ^ (r + 1)) * (C ((Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m) * entryTaylor (fun y => M y a l) z m) =
+      C ((Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m) * (C ((b : ℂ) ^ (r + 1)) * entryTaylor (fun y => M y a l) z m) := by ring
+  rw [hEq, polyCutNorm_C_mul, polyCutNorm_C_mul]
+  have hSqInv : ‖(Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m‖ ≤ 1 := by
+    rw [norm_pow, norm_inv, mul_one, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2)]
+    have hGe1 : (1 : ℝ) ≤ Real.sqrt 2 := Real.le_sqrt_of_sq_le (by norm_num)
+    exact pow_le_one₀ (inv_nonneg.mpr (Real.sqrt_nonneg 2)) (inv_le_one_of_one_le₀ hGe1)
+  have hBnorm : ‖(b : ℂ) ^ (r + 1)‖ = b ^ (r + 1) := by
+    rw [norm_pow, Complex.norm_real, Real.norm_of_nonneg hb.le]
+  rw [hBnorm]
+  have hEnt := polyCutNorm_entryTaylor_le (fun y => M y a l) z m (norm_nonneg _) le_rfl
+  have hFacGe1 : (1 : ℝ) ≤ (m.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos m
+  have hPowLe : (n : ℝ) ^ m / (m.factorial : ℝ) ≤ ((n : ℝ) + 1) ^ (S + 2) := by
+    have h1 : (n : ℝ) ^ m / (m.factorial : ℝ) ≤ (n : ℝ) ^ m := div_le_self (by positivity) hFacGe1
+    have h2 : (n : ℝ) ^ m ≤ ((n : ℝ) + 1) ^ m := pow_le_pow_left₀ (Nat.cast_nonneg n) (by linarith) m
+    have h3 : ((n : ℝ) + 1) ^ m ≤ ((n : ℝ) + 1) ^ (S + 2) :=
+      pow_le_pow_right₀ (by linarith [Nat.cast_nonneg (α := ℝ) n]) hm
+    exact h1.trans (h2.trans h3)
+  calc
+    ‖(Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m‖ * (b ^ (r + 1) * polyCutNorm m (entryTaylor (fun y => M y a l) z m))
+      ≤ 1 * (b ^ (r + 1) * ((Fintype.card (CutExp n m) : ℝ) * ((n : ℝ) ^ m / (m.factorial : ℝ)) *
+          ‖iteratedFDeriv ℝ m (fun y => M y a l) z‖)) :=
+        mul_le_mul hSqInv (mul_le_mul_of_nonneg_left hEnt (pow_nonneg hb.le _))
+          (mul_nonneg (pow_nonneg hb.le _) (polyCutNorm_nonneg _ _)) zero_le_one
+    _ = ((Fintype.card (CutExp n m) : ℝ) * ((n : ℝ) ^ m / (m.factorial : ℝ))) *
+          (b ^ (r + 1) * ‖iteratedFDeriv ℝ m (fun y => M y a l) z‖) := by ring
+    _ ≤ M_tay * Mq := by
+        rw [hMtay]
+        exact mul_le_mul (mul_le_mul hCardM hPowLe (by positivity) hCboxNN) hq
+          (by positivity) (by positivity)
+
+private lemma norm_iteratedFDeriv_I_mul_le {n : ℕ} (m : ℕ) (g : E n → ℂ) (z : E n)
+    (hg : ContDiffAt ℝ ∞ g z) :
+    ‖iteratedFDeriv ℝ m (fun y => Complex.I * g y) z‖ ≤ ‖iteratedFDeriv ℝ m g z‖ := by
+  let L_I : ℂ →L[ℝ] ℂ := (Complex.I • ContinuousLinearMap.id ℂ ℂ).restrictScalars ℝ
+  have hLnorm : ‖L_I‖ ≤ 1 := by
+    refine ContinuousLinearMap.opNorm_le_bound L_I zero_le_one fun w => ?_
+    change ‖Complex.I * w‖ ≤ 1 * ‖w‖
+    rw [norm_mul, Complex.norm_I]
+  have hFun : (fun y => Complex.I * g y) = L_I ∘ g := rfl
+  rw [hFun]
+  exact (L_I.norm_iteratedFDeriv_comp_left hg (by simp : (m : WithTop ℕ∞) ≤ ∞)).trans
+    ((mul_le_mul_of_nonneg_right hLnorm (norm_nonneg _)).trans_eq (one_mul _))
+
+private lemma normalizedHigherStress_le {n : ℕ} {κ : Type*} [Fintype κ]
+    {S r d : ℕ} (hrS : r ≤ S) (hd : d ≤ 3 * S)
+    {M_H M_car M_dir M_con : ℝ} (hMH : 0 ≤ M_H) (hMcar : 0 ≤ M_car) (hMdir : 0 ≤ M_dir) (hMcon : 0 ≤ M_con)
+    {H : Matrix (Fin n) (Fin n) ℂ} (hH : ∀ i j, ‖H i j‖ ≤ M_H)
+    {z : E n} {b : ℝ} (hb : 0 < b) (hb1 : b ≤ 1)
+    {car con : E n → Matrix κ (Fin n) ℂ} {dir : Fin n → E n → Matrix κ (Fin n) ℂ}
+    (hCarSm : ∀ a l, ContDiffAt ℝ ∞ (fun y => car y a l) z)
+    (hCar : ∀ a l, ∀ j ≤ S + 1, b ^ j * ‖iteratedFDeriv ℝ (j + 1) (fun y => car y a l) z‖ ≤ M_car)
+    (hDir : ∀ i a l, ∀ j ≤ S + 1, b ^ j * ‖iteratedFDeriv ℝ j (fun y => dir i y a l) z‖ ≤ M_dir)
+    (hCon : ∀ a l, ∀ j ≤ S, b ^ j * ‖iteratedFDeriv ℝ j (fun y => con y a l) z‖ ≤ M_con)
+    {f : Fin n → MvPolynomial (Fin n) ℂ} (hf : RowDegree d f)
+    {Dmax : ℕ} (hDmax : Dmax = 4 * S + 3)
+    {Cbox c1 M_env M_tay M_Qhi : ℝ}
+    (hCardLe : ∀ dDeg ≤ Dmax, (Fintype.card (CutExp n dDeg) : ℝ) ≤ Cbox)
+    (hc1 : (Fintype.card (CutExp n 1) : ℝ) ≤ c1)
+    (hMenv : M_env = Real.sqrt 2 * Cbox * Cbox * ((Dmax : ℝ) + 1) +
+      (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * Cbox * c1 ^ 2)
+    (hMtay : M_tay = Cbox * ((n : ℝ) + 1) ^ (S + 2))
+    (hMQhi : M_Qhi = Cbox ^ 2 * M_tay * M_car + (n : ℝ) * Cbox ^ 2 * M_tay * M_dir * M_env +
+      Cbox ^ 3 * M_tay * M_con)
+    (a : κ) :
+    polyCutNorm (r + 2 + d) (((b : ℂ) ^ (r + 1)) • higherStress 1 H z car con dir r f a) ≤
+      M_Qhi * ∑ l : Fin n, polyCutNorm d (f l) := by
+  have hCboxNN : 0 ≤ Cbox := (Nat.cast_nonneg _).trans (hCardLe 0 (Nat.zero_le _))
+  have hc1NN : 0 ≤ c1 := (Nat.cast_nonneg _).trans hc1
+  have hMtayNN : 0 ≤ M_tay := by rw [hMtay]; positivity
+  have hMenvNN : 0 ≤ M_env := by rw [hMenv]; positivity
+  unfold higherStress
+  simp only [Pi.add_apply, smul_add]
+  -- Term 1: `b^(r+1) • polyApply (matrixTaylor 1 (I • car) z (r+2)) f a`
+  have hTerm1 : polyCutNorm (r + 2 + d)
+      (((b : ℂ) ^ (r + 1)) • polyApply (matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2)) f a) ≤
+      Cbox ^ 2 * M_tay * M_car * ∑ l : Fin n, polyCutNorm d (f l) := by
+    rw [smul_eq_C_mul]
+    simp only [polyApply, Matrix.mulVec, dotProduct, Finset.mul_sum]
+    refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
+    refine Finset.sum_le_sum fun l _ => ?_
+    rw [← mul_assoc]
+    have hDegT : (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2) a l).totalDegree ≤ r + 2 :=
+      (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact matrixTaylor_degree 1 _ z (r + 2) a l)
+    have hMul := polyCutNorm_mul_le (r + 2) d hDegT (hf l)
+    have hCarI : b ^ (r + 1) * ‖iteratedFDeriv ℝ (r + 2) (fun y => (Complex.I • car y) a l) z‖ ≤ M_car := by
+      have hNorm := norm_iteratedFDeriv_I_mul_le (r + 2) (fun y => car y a l) z (hCarSm a l)
+      exact (mul_le_mul_of_nonneg_left hNorm (pow_nonneg hb.le _)).trans (hCar a l (r + 1) (by omega))
+    have hT := polyCutNorm_scaled_matrixTaylor_le (S := S) (r := r) (m := r + 2)
+      hb (by omega) hMcar (hCardLe (r + 2) (by omega)) hMtay (fun y => Complex.I • car y) z a l hCarI
+    have hC1 : (Fintype.card (CutExp n (r + 2 + d)) : ℝ) ≤ Cbox := hCardLe (r + 2 + d) (by omega)
+    have hC2 : (Fintype.card (CutExp n (r + 2)) : ℝ) ≤ Cbox := hCardLe (r + 2) (by omega)
+    calc
+      polyCutNorm (r + 2 + d)
+          ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2) a l) * f l)
+        ≤ (Fintype.card (CutExp n (r + 2 + d)) : ℝ) * (Fintype.card (CutExp n (r + 2)) : ℝ) *
+            polyCutNorm (r + 2) (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2) a l) *
+            polyCutNorm d (f l) := hMul
+      _ ≤ Cbox * Cbox * (M_tay * M_car) * polyCutNorm d (f l) := by
+          refine mul_le_mul_of_nonneg_right ?_ (polyCutNorm_nonneg d (f l))
+          exact mul_le_mul (mul_le_mul hC1 hC2 (by positivity) hCboxNN) hT (polyCutNorm_nonneg _ _) (by positivity)
+      _ = Cbox ^ 2 * M_tay * M_car * polyCutNorm d (f l) := by ring
+  -- Term 2: `b^(r+1) • (∑ i, polyApply (matrixTaylor 1 (dir i) z (r+1)) (fun l => envelopeRow 1 H i (f l))) a`
+  have hTerm2 : polyCutNorm (r + 2 + d)
+      (((b : ℂ) ^ (r + 1)) • (∑ i : Fin n, polyApply (matrixTaylor 1 (dir i) z (r + 1))
+        (fun l => envelopeRow 1 H i (f l))) a) ≤
+      (n : ℝ) * Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) := by
+    simp only [Finset.sum_apply, Finset.smul_sum]
+    refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
+    have hEachI (i : Fin n) :
+        polyCutNorm (r + 2 + d) (((b : ℂ) ^ (r + 1)) •
+          polyApply (matrixTaylor 1 (dir i) z (r + 1)) (fun l => envelopeRow 1 H i (f l)) a) ≤
+        Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) := by
+      rw [smul_eq_C_mul]
+      simp only [polyApply, Matrix.mulVec, dotProduct, Finset.mul_sum]
+      refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
+      refine Finset.sum_le_sum fun l _ => ?_
+      rw [← mul_assoc]
+      have hDegT : (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (dir i) z (r + 1) a l).totalDegree ≤ r + 1 :=
+        (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact matrixTaylor_degree 1 _ z (r + 1) a l)
+      have hDegE : (envelopeRow 1 H i (f l)).totalDegree ≤ d + 1 := envelopeRow_degree 1 H i (hf l)
+      have hArith : r + 2 + d = (r + 1) + (d + 1) := by omega
+      rw [hArith]
+      have hMul := polyCutNorm_mul_le (r + 1) (d + 1) hDegT hDegE
+      have hT := polyCutNorm_scaled_matrixTaylor_le (S := S) (r := r) (m := r + 1)
+        hb (by omega) hMdir (hCardLe (r + 1) (by omega)) hMtay (dir i) z a l (hDir i a l (r + 1) (by omega))
+      have hEnvRaw := polyCutNorm_envelopeRow_le H hMH hH d i (hf l)
+      have hEnv : polyCutNorm (d + 1) (envelopeRow 1 H i (f l)) ≤ M_env * polyCutNorm d (f l) := by
+        have hCd1 : (Fintype.card (CutExp n (d + 1)) : ℝ) ≤ Cbox := hCardLe (d + 1) (by omega)
+        have hCd : (Fintype.card (CutExp n d) : ℝ) ≤ Cbox := hCardLe d (by omega)
+        have hDle : (d : ℝ) + 1 ≤ (Dmax : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right (by omega : d ≤ Dmax) 1
+        have hCoeffLe :
+            Real.sqrt 2 * (Fintype.card (CutExp n (d + 1)) : ℝ) * (Fintype.card (CutExp n d) : ℝ) * ((d : ℝ) + 1) +
+              (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * (Fintype.card (CutExp n (d + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) ^ 2 ≤ M_env := by
+          rw [hMenv]
+          refine add_le_add ?_ ?_
+          · exact mul_le_mul (mul_le_mul (mul_le_mul_of_nonneg_left hCd1 (Real.sqrt_nonneg 2)) hCd
+              (by positivity) (by positivity)) hDle (by positivity) (by positivity)
+          · exact mul_le_mul (mul_le_mul_of_nonneg_left hCd1 (by positivity))
+              (pow_le_pow_left₀ (by positivity) hc1 2) (by positivity) (by positivity)
+        exact hEnvRaw.trans (mul_le_mul_of_nonneg_right hCoeffLe (polyCutNorm_nonneg d (f l)))
+      have hC1 : (Fintype.card (CutExp n ((r + 1) + (d + 1))) : ℝ) ≤ Cbox := hCardLe _ (by omega)
+      have hC2 : (Fintype.card (CutExp n (r + 1)) : ℝ) ≤ Cbox := hCardLe (r + 1) (by omega)
+      calc
+        polyCutNorm ((r + 1) + (d + 1))
+            ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (dir i) z (r + 1) a l) * envelopeRow 1 H i (f l))
+          ≤ (Fintype.card (CutExp n ((r + 1) + (d + 1))) : ℝ) * (Fintype.card (CutExp n (r + 1)) : ℝ) *
+              polyCutNorm (r + 1) (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (dir i) z (r + 1) a l) *
+              polyCutNorm (d + 1) (envelopeRow 1 H i (f l)) := hMul
+        _ ≤ Cbox * Cbox * (M_tay * M_dir) * (M_env * polyCutNorm d (f l)) :=
+            mul_le_mul (mul_le_mul (mul_le_mul hC1 hC2 (by positivity) hCboxNN) hT
+              (polyCutNorm_nonneg _ _) (by positivity)) hEnv (polyCutNorm_nonneg _ _) (by positivity)
+        _ = Cbox ^ 2 * M_tay * M_dir * M_env * polyCutNorm d (f l) := by ring
+    calc
+      ∑ i : Fin n, polyCutNorm (r + 2 + d) _
+        ≤ ∑ _i : Fin n, Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) :=
+          Finset.sum_le_sum fun i _ => hEachI i
+      _ = (n : ℝ) * Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) := by simp; ring
+  -- Term 3: `b^(r+1) • polyApply (matrixTaylor 1 con z r) f a`
+  have hTerm3 : polyCutNorm (r + 2 + d)
+      (((b : ℂ) ^ (r + 1)) • polyApply (matrixTaylor 1 con z r) f a) ≤
+      Cbox ^ 3 * M_tay * M_con * ∑ l : Fin n, polyCutNorm d (f l) := by
+    rw [smul_eq_C_mul]
+    simp only [polyApply, Matrix.mulVec, dotProduct, Finset.mul_sum]
+    refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
+    refine Finset.sum_le_sum fun l _ => ?_
+    rw [← mul_assoc]
+    have hDegT : (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l).totalDegree ≤ r :=
+      (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact matrixTaylor_degree 1 _ z r a l)
+    have hDegProd : ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l) * f l).totalDegree ≤ r + d :=
+      (totalDegree_mul _ _).trans (Nat.add_le_add hDegT (hf l))
+    have hMono := polyCutNorm_mono_le (by omega : r + d ≤ r + 2 + d) hDegProd
+    have hMul := polyCutNorm_mul_le r d hDegT (hf l)
+    have hConB : b ^ (r + 1) * ‖iteratedFDeriv ℝ r (fun y => con y a l) z‖ ≤ M_con := by
+      have hStep := hCon a l r hrS
+      rw [pow_succ']
+      calc
+        b * b ^ r * ‖iteratedFDeriv ℝ r (fun y => con y a l) z‖
+          = b * (b ^ r * ‖iteratedFDeriv ℝ r (fun y => con y a l) z‖) := by ring
+        _ ≤ 1 * M_con := mul_le_mul hb1 hStep (by positivity) zero_le_one
+        _ = M_con := one_mul _
+    have hT := polyCutNorm_scaled_matrixTaylor_le (S := S) (r := r) (m := r)
+      hb (by omega) hMcon (hCardLe r (by omega)) hMtay con z a l hConB
+    have hC0 : (Fintype.card (CutExp n (r + 2 + d)) : ℝ) ≤ Cbox := hCardLe (r + 2 + d) (by omega)
+    have hC1 : (Fintype.card (CutExp n (r + d)) : ℝ) ≤ Cbox := hCardLe (r + d) (by omega)
+    have hC2 : (Fintype.card (CutExp n r) : ℝ) ≤ Cbox := hCardLe r (by omega)
+    calc
+      polyCutNorm (r + 2 + d) ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l) * f l)
+        ≤ (Fintype.card (CutExp n (r + 2 + d)) : ℝ) *
+            ((Fintype.card (CutExp n (r + d)) : ℝ) * (Fintype.card (CutExp n r) : ℝ) *
+              polyCutNorm r (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l) * polyCutNorm d (f l)) :=
+          hMono.trans (mul_le_mul_of_nonneg_left hMul (by positivity))
+      _ ≤ Cbox * (Cbox * Cbox * (M_tay * M_con) * polyCutNorm d (f l)) :=
+          mul_le_mul hC0 (mul_le_mul_of_nonneg_right
+            (mul_le_mul (mul_le_mul hC1 hC2 (by positivity) hCboxNN) hT
+              (polyCutNorm_nonneg _ _) (by positivity)) (polyCutNorm_nonneg d (f l)))
+            (by positivity) hCboxNN
+      _ = Cbox ^ 3 * M_tay * M_con * polyCutNorm d (f l) := by ring
+  have hTot := (polyCutNorm_add_le (r + 2 + d) _ _).trans
+    (add_le_add ((polyCutNorm_add_le (r + 2 + d) _ _).trans (add_le_add hTerm1 hTerm2)) hTerm3)
+  refine hTot.trans_eq ?_
+  rw [hMQhi]; ring
 
 /-- **Uniform `O(1)` Stage-A Operator Norm for `normalizedOperator b (stressOperators 1 ...)`**:
 Whenever `fderiv ℝ carrier`, `direction`, and `connection` satisfy weighted derivative bounds at
@@ -666,182 +879,10 @@ theorem exists_normalizedStress_opNorm_bound (n : ℕ) (κ : Type*) [Fintype κ]
       have hrS : r ≤ S := by omega
       have hQhi : Q (r + 2) f a = ((b : ℂ) ^ (r + 1)) • higherStress 1 H z car con dir r f a := rfl
       rw [hQhi]
-      unfold higherStress
-      simp only [Pi.add_apply, smul_add]
-      -- Helper for `b^(r+1) * matrixTaylor 1 q z m a l`
-      have hTayBound (m : ℕ) (hm : m ≤ S + 2) (q : E n → ℂ) (Mq : ℝ) (hMq : 0 ≤ Mq)
-          (hq : b ^ (r + 1) * ‖iteratedFDeriv ℝ m q z‖ ≤ Mq) :
-          polyCutNorm m (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (fun y (_ : Unit) (_ : Unit) => q y) z m () ()) ≤
-            M_tay * Mq := by
-        unfold matrixTaylor
-        have hEq : C ((b : ℂ) ^ (r + 1)) * (C ((Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m) * entryTaylor q z m) =
-            C ((Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m) * (C ((b : ℂ) ^ (r + 1)) * entryTaylor q z m) := by ring
-        rw [hEq, polyCutNorm_C_mul, polyCutNorm_C_mul]
-        have hSqInv : ‖(Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m‖ ≤ 1 := by
-          rw [norm_pow, norm_inv, mul_one, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2)]
-          have hGe1 : (1 : ℝ) ≤ Real.sqrt 2 := by
-            have : (1 : ℝ) ^ 2 ≤ 2 := by norm_num
-            exact (Real.le_sqrt_of_sq_le this)
-          exact pow_le_one₀ (inv_nonneg.mpr (Real.sqrt_nonneg 2)) (inv_le_one_of_one_le₀ hGe1)
-        have hBnorm : ‖(b : ℂ) ^ (r + 1)‖ = b ^ (r + 1) := by
-          rw [norm_pow, Complex.norm_real, Real.norm_of_nonneg hb.le]
-        rw [hBnorm]
-        have hEnt := polyCutNorm_entryTaylor_le q z m (norm_nonneg _) le_rfl
-        have hCardM : (Fintype.card (CutExp n m) : ℝ) ≤ Cbox := hCardLe m (by omega)
-        have hFacGe1 : (1 : ℝ) ≤ (m.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos m
-        have hPowLe : (n : ℝ) ^ m / (m.factorial : ℝ) ≤ ((n : ℝ) + 1) ^ (S + 2) := by
-          have h1 : (n : ℝ) ^ m / (m.factorial : ℝ) ≤ (n : ℝ) ^ m := div_le_self (by positivity) hFacGe1
-          have h2 : (n : ℝ) ^ m ≤ ((n : ℝ) + 1) ^ m := pow_le_pow_left₀ (Nat.cast_nonneg n) (by linarith) m
-          have h3 : ((n : ℝ) + 1) ^ m ≤ ((n : ℝ) + 1) ^ (S + 2) := pow_le_pow_right₀ (by linarith [Nat.cast_nonneg (α := ℝ) n]) hm
-          exact h1.trans (h2.trans h3)
-        calc
-          ‖(Real.sqrt (2 * 1) : ℂ)⁻¹ ^ m‖ * (b ^ (r + 1) * polyCutNorm m (entryTaylor q z m))
-            ≤ 1 * (b ^ (r + 1) * ((Fintype.card (CutExp n m) : ℝ) * ((n : ℝ) ^ m / (m.factorial : ℝ)) *
-                ‖iteratedFDeriv ℝ m q z‖)) :=
-              mul_le_mul hSqInv (mul_le_mul_of_nonneg_left hEnt (pow_nonneg hb.le _))
-                (mul_nonneg (pow_nonneg hb.le _) (polyCutNorm_nonneg _ _)) zero_le_one
-          _ = ((Fintype.card (CutExp n m) : ℝ) * ((n : ℝ) ^ m / (m.factorial : ℝ))) *
-                (b ^ (r + 1) * ‖iteratedFDeriv ℝ m q z‖) := by ring
-          _ ≤ M_tay * Mq := mul_le_mul (mul_le_mul hCardM hPowLe (by positivity) (by positivity)) hq
-                (by positivity) (by dsimp only [M_tay]; positivity)
-      -- Term 1: `b^(r+1) • polyApply (matrixTaylor 1 (I • car) z (r+2)) f a`
-      have hTerm1 : polyCutNorm (r + 2 + d)
-          (((b : ℂ) ^ (r + 1)) • polyApply (matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2)) f a) ≤
-          Cbox ^ 2 * M_tay * M_car * ∑ l : Fin n, polyCutNorm d (f l) := by
-        rw [smul_eq_C_mul]
-        simp only [polyApply, Matrix.mulVec, dotProduct, Finset.mul_sum]
-        refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
-        refine Finset.sum_le_sum fun l _ => ?_
-        rw [← mul_assoc]
-        have hDegT : (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2) a l).totalDegree ≤ r + 2 :=
-          (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact matrixTaylor_degree 1 _ z (r + 2) a l)
-        have hMul := polyCutNorm_mul_le (r + 2) d hDegT (hf l)
-        have hCarI : b ^ (r + 1) * ‖iteratedFDeriv ℝ (r + 2) (fun y => Complex.I * car y a l) z‖ ≤ M_car := by
-          have hC : iteratedFDeriv ℝ (r + 2) (fun y => Complex.I • car y a l) z =
-              Complex.I • iteratedFDeriv ℝ (r + 2) (fun y => car y a l) z :=
-            iteratedFDeriv_const_smul_apply ((hCarSm a l).of_le (by simp))
-          have hNormI : ‖iteratedFDeriv ℝ (r + 2) (fun y => Complex.I * car y a l) z‖ =
-              ‖iteratedFDeriv ℝ (r + 2) (fun y => car y a l) z‖ := by
-            change ‖iteratedFDeriv ℝ (r + 2) (fun y => Complex.I • car y a l) z‖ = _
-            rw [hC, norm_smul, Complex.norm_I, one_mul]
-          rw [hNormI]
-          exact hCar a l (r + 1) (by omega)
-        have hT := hTayBound (r + 2) (by omega) (fun y => Complex.I * car y a l) M_car hMcar hCarI
-        have hC1 : (Fintype.card (CutExp n (r + 2 + d)) : ℝ) ≤ Cbox := hCardLe (r + 2 + d) (by omega)
-        have hC2 : (Fintype.card (CutExp n (r + 2)) : ℝ) ≤ Cbox := hCardLe (r + 2) (by omega)
-        calc
-          polyCutNorm (r + 2 + d)
-              ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2) a l) * f l)
-            ≤ (Fintype.card (CutExp n (r + 2 + d)) : ℝ) * (Fintype.card (CutExp n (r + 2)) : ℝ) *
-                polyCutNorm (r + 2) (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (fun y => Complex.I • car y) z (r + 2) a l) *
-                polyCutNorm d (f l) := hMul
-          _ ≤ Cbox * Cbox * (M_tay * M_car) * polyCutNorm d (f l) := by
-              refine mul_le_mul_of_nonneg_right ?_ (polyCutNorm_nonneg d (f l))
-              exact mul_le_mul (mul_le_mul hC1 hC2 (by positivity) (by positivity)) hT (polyCutNorm_nonneg _ _) (by positivity)
-          _ = Cbox ^ 2 * M_tay * M_car * polyCutNorm d (f l) := by ring
-      -- Term 2: `b^(r+1) • (∑ i, polyApply (matrixTaylor 1 (dir i) z (r+1)) (fun l => envelopeRow 1 H i (f l))) a`
-      have hTerm2 : polyCutNorm (r + 2 + d)
-          (((b : ℂ) ^ (r + 1)) • (∑ i : Fin n, polyApply (matrixTaylor 1 (dir i) z (r + 1))
-            (fun l => envelopeRow 1 H i (f l))) a) ≤
-          (n : ℝ) * Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) := by
-        simp only [Finset.sum_apply, Finset.smul_sum]
-        refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
-        have hEachI (i : Fin n) :
-            polyCutNorm (r + 2 + d) (((b : ℂ) ^ (r + 1)) •
-              polyApply (matrixTaylor 1 (dir i) z (r + 1)) (fun l => envelopeRow 1 H i (f l)) a) ≤
-            Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) := by
-          rw [smul_eq_C_mul]
-          simp only [polyApply, Matrix.mulVec, dotProduct, Finset.mul_sum]
-          refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
-          refine Finset.sum_le_sum fun l _ => ?_
-          rw [← mul_assoc]
-          have hDegT : (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (dir i) z (r + 1) a l).totalDegree ≤ r + 1 :=
-            (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact matrixTaylor_degree 1 _ z (r + 1) a l)
-          have hDegE : (envelopeRow 1 H i (f l)).totalDegree ≤ d + 1 := envelopeRow_degree 1 H i (hf l)
-          have hArith : r + 2 + d = (r + 1) + (d + 1) := by omega
-          rw [hArith]
-          have hMul := polyCutNorm_mul_le (r + 1) (d + 1) hDegT hDegE
-          have hT := hTayBound (r + 1) (by omega) (fun y => dir i y a l) M_dir hMdir (hDir i a l (r + 1) (by omega))
-          have hEnvRaw := polyCutNorm_envelopeRow_le H hMH hH d i (hf l)
-          have hEnv : polyCutNorm (d + 1) (envelopeRow 1 H i (f l)) ≤ M_env * polyCutNorm d (f l) := by
-            have hCd1 : (Fintype.card (CutExp n (d + 1)) : ℝ) ≤ Cbox := hCardLe (d + 1) (by omega)
-            have hCd : (Fintype.card (CutExp n d) : ℝ) ≤ Cbox := hCardLe d (by omega)
-            have hC1 : (Fintype.card (CutExp n 1) : ℝ) ≤ c1 := by dsimp only [c1]; linarith
-            have hDle : (d : ℝ) + 1 ≤ (Dmax : ℝ) + 1 := by exact_mod_cast Nat.add_le_add_right (by omega : d ≤ Dmax) 1
-            have hCoeffLe :
-                Real.sqrt 2 * (Fintype.card (CutExp n (d + 1)) : ℝ) * (Fintype.card (CutExp n d) : ℝ) * ((d : ℝ) + 1) +
-                  (Real.sqrt 2)⁻¹ * (n : ℝ) * M_H * (Fintype.card (CutExp n (d + 1)) : ℝ) * (Fintype.card (CutExp n 1) : ℝ) ^ 2 ≤ M_env := by
-              dsimp only [M_env]
-              refine add_le_add ?_ ?_
-              · exact mul_le_mul (mul_le_mul (mul_le_mul_of_nonneg_left hCd1 (Real.sqrt_nonneg 2)) hCd
-                  (by positivity) (by positivity)) hDle (by positivity) (by positivity)
-              · exact mul_le_mul (mul_le_mul_of_nonneg_left hCd1 (by positivity))
-                  (pow_le_pow_left₀ (by positivity) hC1 2) (by positivity) (by positivity)
-            exact hEnvRaw.trans (mul_le_mul_of_nonneg_right hCoeffLe (polyCutNorm_nonneg d (f l)))
-          have hC1 : (Fintype.card (CutExp n ((r + 1) + (d + 1))) : ℝ) ≤ Cbox := hCardLe _ (by omega)
-          have hC2 : (Fintype.card (CutExp n (r + 1)) : ℝ) ≤ Cbox := hCardLe (r + 1) (by omega)
-          calc
-            polyCutNorm ((r + 1) + (d + 1))
-                ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (dir i) z (r + 1) a l) * envelopeRow 1 H i (f l))
-              ≤ (Fintype.card (CutExp n ((r + 1) + (d + 1))) : ℝ) * (Fintype.card (CutExp n (r + 1)) : ℝ) *
-                  polyCutNorm (r + 1) (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 (dir i) z (r + 1) a l) *
-                  polyCutNorm (d + 1) (envelopeRow 1 H i (f l)) := hMul
-            _ ≤ Cbox * Cbox * (M_tay * M_dir) * (M_env * polyCutNorm d (f l)) :=
-                mul_le_mul (mul_le_mul (mul_le_mul hC1 hC2 (by positivity) (by positivity)) hT
-                  (polyCutNorm_nonneg _ _) (by positivity)) hEnv (polyCutNorm_nonneg _ _) (by positivity)
-            _ = Cbox ^ 2 * M_tay * M_dir * M_env * polyCutNorm d (f l) := by ring
-        calc
-          ∑ i : Fin n, polyCutNorm (r + 2 + d) _
-            ≤ ∑ _i : Fin n, Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) :=
-              Finset.sum_le_sum fun i _ => hEachI i
-          _ = (n : ℝ) * Cbox ^ 2 * M_tay * M_dir * M_env * ∑ l : Fin n, polyCutNorm d (f l) := by simp; ring
-      -- Term 3: `b^(r+1) • polyApply (matrixTaylor 1 con z r) f a`
-      have hTerm3 : polyCutNorm (r + 2 + d)
-          (((b : ℂ) ^ (r + 1)) • polyApply (matrixTaylor 1 con z r) f a) ≤
-          Cbox ^ 3 * M_tay * M_con * ∑ l : Fin n, polyCutNorm d (f l) := by
-        rw [smul_eq_C_mul]
-        simp only [polyApply, Matrix.mulVec, dotProduct, Finset.mul_sum]
-        refine (polyCutNorm_sum_le Finset.univ (r + 2 + d) _).trans ?_
-        refine Finset.sum_le_sum fun l _ => ?_
-        rw [← mul_assoc]
-        have hDegT : (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l).totalDegree ≤ r :=
-          (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact matrixTaylor_degree 1 _ z r a l)
-        have hDegProd : ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l) * f l).totalDegree ≤ r + d :=
-          (totalDegree_mul _ _).trans (Nat.add_le_add hDegT (hf l))
-        have hMono := polyCutNorm_mono_le (by omega : r + d ≤ r + 2 + d) hDegProd
-        have hMul := polyCutNorm_mul_le r d hDegT (hf l)
-        have hConB : b ^ (r + 1) * ‖iteratedFDeriv ℝ r (fun y => con y a l) z‖ ≤ M_con := by
-          have hStep := hCon a l r hrS
-          rw [pow_succ']
-          calc
-            b * b ^ r * ‖iteratedFDeriv ℝ r (fun y => con y a l) z‖
-              = b * (b ^ r * ‖iteratedFDeriv ℝ r (fun y => con y a l) z‖) := by ring
-            _ ≤ 1 * M_con := mul_le_mul hb1 hStep (by positivity) zero_le_one
-            _ = M_con := one_mul _
-        have hT := hTayBound r (by omega) (fun y => con y a l) M_con hMcon hConB
-        have hC0 : (Fintype.card (CutExp n (r + 2 + d)) : ℝ) ≤ Cbox := hCardLe (r + 2 + d) (by omega)
-        have hC1 : (Fintype.card (CutExp n (r + d)) : ℝ) ≤ Cbox := hCardLe (r + d) (by omega)
-        have hC2 : (Fintype.card (CutExp n r) : ℝ) ≤ Cbox := hCardLe r (by omega)
-        calc
-          polyCutNorm (r + 2 + d) ((C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l) * f l)
-            ≤ (Fintype.card (CutExp n (r + 2 + d)) : ℝ) *
-                ((Fintype.card (CutExp n (r + d)) : ℝ) * (Fintype.card (CutExp n r) : ℝ) *
-                  polyCutNorm r (C ((b : ℂ) ^ (r + 1)) * matrixTaylor 1 con z r a l) * polyCutNorm d (f l)) :=
-              hMono.trans (mul_le_mul_of_nonneg_left hMul (by positivity))
-          _ ≤ Cbox * (Cbox * Cbox * (M_tay * M_con) * polyCutNorm d (f l)) :=
-              mul_le_mul hC0 (mul_le_mul_of_nonneg_right
-                (mul_le_mul (mul_le_mul hC1 hC2 (by positivity) (by positivity)) hT
-                  (polyCutNorm_nonneg _ _) (by positivity)) (polyCutNorm_nonneg d (f l)))
-                (by positivity) (by positivity)
-          _ = Cbox ^ 3 * M_tay * M_con * polyCutNorm d (f l) := by ring
-      have hTot := (polyCutNorm_add_le (r + 2 + d) _ _).trans
-        (add_le_add ((polyCutNorm_add_le (r + 2 + d) _ _).trans (add_le_add hTerm1 hTerm2)) hTerm3)
+      have hHi := normalizedHigherStress_le hrS hd hMH hMcar hMdir hMcon hH hb hb1 hCarSm hCar hDir hCon hf
+        rfl hCardLe (by dsimp only [c1]; linarith) rfl rfl rfl a
       have hMle : M_Qhi ≤ M_Q := (le_max_right _ _).trans (by dsimp only [M_Q]; linarith)
-      calc
-        polyCutNorm (r + 2 + d) _
-          ≤ M_Qhi * ∑ l : Fin n, polyCutNorm d (f l) := by
-            refine hTot.trans_eq ?_; dsimp only [M_Qhi]; ring
-        _ ≤ M_Q * ∑ l : Fin n, polyCutNorm d (f l) := mul_le_mul_of_nonneg_right hMle hSumNN
+      exact hHi.trans (mul_le_mul_of_nonneg_right hMle hSumNN)
 
 end NormalizedStressBound
 
@@ -937,12 +978,10 @@ theorem exists_normalizedCoefficients_opNorm_bound (n : ℕ) (κ : Type*) [Finty
     | zero =>
       intro _
       refine ⟨⟨rowDegree_mono (rankOne_degree B 1) (by simp), trivial⟩, fun t => ?_⟩
-      have ht0 : t.val = 0 := by
-        have hLt := t.isLt
-        rw [normalizedCoefficients_length] at hLt
-        omega
-      have hDeg0 : 3 * ((normalizedCoefficients Q R L B 1 U b 0).length - 1 - t.val) = 0 := by
-        rw [normalizedCoefficients_length, ht0]
+      have hLen0 : (normalizedCoefficients Q R L B 1 U b 0).length = 1 :=
+        normalizedCoefficients_length Q R L B 1 U b 0
+      have ht0 : t.val = 0 := by have := t.isLt; omega
+      have hDeg0 : 3 * ((normalizedCoefficients Q R L B 1 U b 0).length - 1 - t.val) = 0 := by omega
       rw [hDeg0]
       refine ⟨?_, fun a => ?_⟩
       · intro a
@@ -1085,23 +1124,25 @@ theorem exists_normalizedCoefficients_opNorm_bound (n : ℕ) (κ : Type*) [Finty
         refine (polyCutNorm_sum_le Finset.univ (2 + 3 * j) _).trans ?_
         have hIn (l : κ) : polyCutNorm (2 + 3 * j) (b • Q 1 image l + coefficientRow Q 2 vs l) ≤
             (Cbox * M_Q * (n : ℝ) * K_im + K_row) * prevC := by
-          refine ((polyCutNorm_add_le (2 + 3 * j) _ _).trans (add_le_add ?_ (hRow2.2 l))).trans_eq (by ring)
-          rw [polyCutNorm_smul]
-          have hSumImg : ∑ q : Fin n, polyCutNorm D₀ (image q) ≤ (n : ℝ) * (K_im * prevC) :=
-            (Finset.sum_le_sum fun q _ => hImgNorm q).trans (by simp)
-          have hQ1Le : polyCutNorm (2 + 3 * j) (Q 1 image l) ≤ Cbox * M_Q * (n : ℝ) * K_im * prevC := by
-            rw [← hD0succ]
-            have h1 := (hQ1Img.2 l).trans (mul_le_mul_of_nonneg_left hSumImg hMQ)
-            have hC1 : 1 ≤ Cbox := by dsimp only [Cbox]; linarith [Nat.cast_nonneg (α := ℝ) (Fintype.card (CutExp n Dmax))]
+          have hFirst : polyCutNorm (2 + 3 * j) (b • Q 1 image l) ≤
+              Cbox * M_Q * (n : ℝ) * K_im * prevC := by
+            rw [polyCutNorm_smul]
+            have hSumImg : ∑ q : Fin n, polyCutNorm D₀ (image q) ≤ (n : ℝ) * (K_im * prevC) :=
+              (Finset.sum_le_sum fun q _ => hImgNorm q).trans (by simp)
+            have hQ1Le : polyCutNorm (2 + 3 * j) (Q 1 image l) ≤ Cbox * M_Q * (n : ℝ) * K_im * prevC := by
+              rw [← hD0succ]
+              have h1 := (hQ1Img.2 l).trans (mul_le_mul_of_nonneg_left hSumImg hMQ)
+              have hC1 : 1 ≤ Cbox := by dsimp only [Cbox]; linarith [Nat.cast_nonneg (α := ℝ) (Fintype.card (CutExp n Dmax))]
+              calc
+                polyCutNorm (1 + D₀) (Q 1 image l) ≤ M_Q * ((n : ℝ) * (K_im * prevC)) := h1
+                _ ≤ Cbox * (M_Q * ((n : ℝ) * (K_im * prevC))) := le_mul_of_one_le_left (by positivity) hC1
+                _ = Cbox * M_Q * (n : ℝ) * K_im * prevC := by ring
             calc
-              polyCutNorm (1 + D₀) (Q 1 image l) ≤ M_Q * ((n : ℝ) * (K_im * prevC)) := h1
-              _ ≤ Cbox * (M_Q * ((n : ℝ) * (K_im * prevC))) := le_mul_of_one_le_left (by positivity) hC1
-              _ = Cbox * M_Q * (n : ℝ) * K_im * prevC := by ring
-          calc
-            ‖b‖ * polyCutNorm (2 + 3 * j) (Q 1 image l)
-              ≤ 1 * (Cbox * M_Q * (n : ℝ) * K_im * prevC) :=
-                mul_le_mul hb1 hQ1Le (polyCutNorm_nonneg _ _) zero_le_one
-            _ = Cbox * M_Q * (n : ℝ) * K_im * prevC := one_mul _
+              ‖b‖ * polyCutNorm (2 + 3 * j) (Q 1 image l)
+                ≤ 1 * (Cbox * M_Q * (n : ℝ) * K_im * prevC) :=
+                  mul_le_mul hb1 hQ1Le (polyCutNorm_nonneg _ _) zero_le_one
+              _ = Cbox * M_Q * (n : ℝ) * K_im * prevC := one_mul _
+          exact ((polyCutNorm_add_le (2 + 3 * j) _ _).trans (add_le_add hFirst (hRow2.2 l))).trans_eq (by ring)
         calc
           ∑ l : κ, polyCutNorm (2 + 3 * j) (C (L i l) * (b • Q 1 image l + coefficientRow Q 2 vs l))
             ≤ ∑ _l : κ, M_L * ((Cbox * M_Q * (n : ℝ) * K_im + K_row) * prevC) := Finset.sum_le_sum fun l _ => by
@@ -1155,7 +1196,6 @@ theorem exists_normalizedCoefficients_opNorm_bound (n : ℕ) (κ : Type*) [Finty
                 (le_trans (polyCutNorm_nonneg _ _) (le_max_left _ _)) (by positivity)
       have hNewColEq (a : Fin n) : newCol a = b • image a + (C (B a) * sol.1 + C (conj (B a)) * sol.2) := by
         dsimp only [newCol, normalizedParts, Pi.add_apply, Pi.smul_apply, rankOne]
-        rw [smul_eq_C_mul, smul_eq_C_mul]
       have hNewNorm (a : Fin n) : polyCutNorm (3 * vs.length) (newCol a) ≤ C_step (j + 1) * (1 + gap⁻¹) ^ (j + 1) := by
         rw [hDnew, hNewColEq a]
         have hCbox1 : 1 ≤ Cbox := by dsimp only [Cbox]; linarith [Nat.cast_nonneg (α := ℝ) (Fintype.card (CutExp n Dmax))]
@@ -1212,9 +1252,7 @@ theorem exists_normalizedCoefficients_opNorm_bound (n : ℕ) (κ : Type*) [Finty
         have hGet : (newCol :: vs).get t = vs.get t' := by
           have hT : t = ⟨k' + 1, by simp [hkLt]⟩ := Fin.ext ht
           subst hT; rfl
-        change RowDegree (3 * ((newCol :: vs).length - 1 - t.val)) ((newCol :: vs).get t) ∧
-          ∀ a : Fin n, polyCutNorm (3 * ((newCol :: vs).length - 1 - t.val)) ((newCol :: vs).get t a) ≤ _
-        rw [ht, hEqDeg, hGet]
+        rw [hEqDeg, hGet]
         refine ⟨hOld.1, fun a => (hOld.2 a).trans ?_⟩
         have hStepGrow : C_step j ≤ C_step (j + 1) := by
           dsimp only [C_step]
@@ -1227,8 +1265,7 @@ theorem exists_normalizedCoefficients_opNorm_bound (n : ℕ) (κ : Type*) [Finty
   have hT := hJ.2 t
   have hLenJ : (normalizedCoefficients Q R L B 1 U b j).length = j + 1 :=
     normalizedCoefficients_length Q R L B 1 U b j
-  have hDegLe : 3 * ((normalizedCoefficients Q R L B 1 U b j).length - 1 - t.val) ≤ 3 * S := by
-    rw [hLenJ]; omega
+  have hDegLe : 3 * ((normalizedCoefficients Q R L B 1 U b j).length - 1 - t.val) ≤ 3 * S := by omega
   refine ⟨(hT.1 a).trans hDegLe, ?_⟩
   have hMono := polyCutNorm_mono_le hDegLe (hT.1 a)
   have hCb : (Fintype.card (CutExp n (3 * S)) : ℝ) ≤ Cbox := hCardLe (3 * S) (by dsimp only [Dmax]; omega)
@@ -1333,13 +1370,14 @@ theorem exists_normalizeHistory_transportCoefficients_bound (n : ℕ) (κ : Type
     hR hL hB hBnorm hUnorm hGram hLow hgap hFloor S le_rfl
   refine ⟨by simp [normH, vs], ?_⟩
   intro t a
+  have hListGet : ∀ {α : Type*} {l₁ l₂ : List α} (h : l₁ = l₂) (i : Fin l₁.length),
+      l₁.get i = l₂.get (Fin.cast (congrArg List.length h) i) := by
+    intro _ _ _ h i; subst h; rfl
   let t' : Fin (normalizedCoefficients (normalizedOperator (b : ℂ) P) R L B 1 U (b : ℂ) S).length :=
     Fin.cast (congrArg List.length hEqRaw.symm) t
   have hGet : normH.get t =
-      (normalizedCoefficients (normalizedOperator (b : ℂ) P) R L B 1 U (b : ℂ) S).get t' := by
-    dsimp only [t']
-    cases hEqRaw
-    rfl
+      (normalizedCoefficients (normalizedOperator (b : ℂ) P) R L B 1 U (b : ℂ) S).get t' :=
+    hListGet hEqRaw.symm t
   rw [hGet]
   exact hPaid.2 t' a
 
