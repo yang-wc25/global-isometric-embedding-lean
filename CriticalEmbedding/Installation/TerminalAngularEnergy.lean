@@ -1025,6 +1025,13 @@ structure NativeSiteForcing (T:Type*) [Fintype T] (y:Model) (mask:Model→ℝ) w
     (∀ x∈W,∀ t,1 < intensity C x t) ∧ ∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ P≥0,
       ∀ t k,k≤J → ∀ x∈K,‖iteratedFDeriv ℝ k (fun z=>intensity C z t) x‖≤P
 
+private theorem sum_reindex_smul {V : Type*} [AddCommMonoid V] [Module ℝ V]
+    {T : Type*} [Fintype T] {k : ℕ} (e : Fin k ≃ T)
+    (g : Fin k → ℝ) (f : T → ℝ) (u : Fin k → V) (v : T → V)
+    (hg : ∀ j, g j = f (e j)) (hu : ∀ j, u j = v (e j)) :
+    (∑ j : Fin k, g j • u j) = ∑ t : T, f t • v t :=
+  (Finset.sum_congr rfl fun j _ => by rw [hg j, hu j]).trans (e.sum_comp fun t => f t • v t)
+
 private theorem native_angular_menu_point_reading {T : Type*} [Fintype T] [Nonempty T]
     {O : Set Model} (onD : O ⊆ N.domain) {y : Model} {dim : ℕ}
     (c : KernelAtlasChart N.row (N.row y).ker y)
@@ -1062,7 +1069,7 @@ private theorem native_angular_menu_point_reading {T : Type*} [Fintype T] [Nonem
   have target : movingX (N.projectMean x (onD hit.1) (N.forcing x)) =
       nativeMeanGraphRead N c model x (N.forcing x) :=
     (nativeMeanGraphRead_same N c model x (onD hit.1) hit.2 (N.forcing x)).symm
-  let applied := NativeTaggedMeanMenu.intensity_and_reading N tagged C (mask x) (N.forcing x)
+  have applied := NativeTaggedMeanMenu.intensity_and_reading N tagged C (mask x) (N.forcing x)
   have eq (j : Fin Q.count) : Q.intensity C (mask x) (N.forcing x) j = intensity C x (index j) := by
     have value := applied.1 j
     change _ = C * Real.exp (inner ℝ (original (index j)) (matrixExponentialMomentInverse original 0)) +
@@ -1071,14 +1078,10 @@ private theorem native_angular_menu_point_reading {T : Type*} [Fintype T] [Nonem
     rw [values, target] at value
     simpa only [intensity, weight, response, nativeMeanOffset, nativeMeanResponse_apply, one_pow, one_mul] using value
   refine ⟨eq, ?_⟩
-  have sumRead : Q.fullMean (Q.intensity C (mask x) (N.forcing x)) = ∑ t, intensity C x t • H x t := by
-    change (∑ j, Q.intensity C (mask x) (N.forcing x) j • Q.column j) = _
-    calc
-      _ = ∑ j, intensity C x (index j) • H x (index j) := by
-        apply Finset.sum_congr rfl
-        intro j _
-        rw [eq j, tagged.choose_spec.2.2.2.choose_spec.2.2.2.1 j, ← ticket.choose_spec.1 (index j)]
-      _ = _ := index.sum_comp (fun t => intensity C x t • H x t)
+  have hcol (j : Fin Q.count) : Q.column j = H x (index j) :=
+    (tagged.choose_spec.2.2.2.choose_spec.2.2.2.1 j).trans (ticket.choose_spec.1 (index j)).symm
+  have sumRead : Q.fullMean (Q.intensity C (mask x) (N.forcing x)) = ∑ t : T, intensity C x t • H x t :=
+    sum_reindex_smul index (Q.intensity C (mask x) (N.forcing x)) (intensity C x) Q.column (H x) eq hcol
   intro v hv
   rw [← sumRead]
   exact applied.2 v hv
