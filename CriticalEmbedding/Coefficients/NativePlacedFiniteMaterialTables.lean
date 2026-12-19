@@ -1224,6 +1224,7 @@ private theorem OriginalSpatialSiteRoom.divided_operator_eq (order:ℕ) :
       by_cases hx : x ∈ (Nd).domain
       · have hx' : x ∈ (Nₚ).domain := hx
         simp only [spatialMaterialName, dif_pos hx, dif_pos hx']
+        rfl
       · have hx' : x ∉ (Nₚ).domain := hx
         simp only [spatialMaterialName, dif_neg hx, dif_neg hx']
     · funext x
