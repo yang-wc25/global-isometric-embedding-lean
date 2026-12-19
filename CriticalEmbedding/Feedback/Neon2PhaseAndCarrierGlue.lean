@@ -219,12 +219,12 @@ private lemma actualVelocity_eq_zero_of_notMem_tsupport
   rw [hzero.mfderiv_eq]
   exact mfderiv_const (I := IM) (I' := IY) (c := (0 : E (criticalDim n))) (x := p)
 
+omit [Fintype «ι»] in
 /-- **Local-Germ Transport of `LetterAttenuatedVelocityWindow`**:
 Replaces the site's phase/wavelength register `(φ₁, w₁)` by `(φ₂, w₂)` on any
 `LetterAttenuatedVelocityWindow` whenever `(φ₂, w₂)` agrees with `(φ₁, w₁)` locally (`=ᶠ[𝓝 z]`)
 on every active mode at `(site.chart o).symm z`. Inactive modes vanish on an open neighborhood of
 `z` and require zero phase comparison! -/
-omit [Fintype «ι»] in
 theorem letterAttenuatedVelocityWindow_congr_phase_germ
     (site : MixedPhysicalSite Reg «ι» n M)
     (φ₁ φ₂ : Reg → M → ℝ) (w₁ w₂ : Reg → ℝ)
@@ -324,7 +324,6 @@ theorem letterAttenuatedVelocityWindow_congr_phase_germ
 whose active letters are supported in `(L.chart (keyOwner key)).symm '' (closedBall (keyCenter key)
 (R_rad * keyScale key) ∩ target)` to a `LetterAttenuatedVelocityWindow` of arbitrary moment `P : ℕ`
 with pure constant `C_att = (1 + R_rad) ^ P` and ZERO extra loss. -/
-omit [Fintype «ι»] in
 theorem letterAttenuatedVelocityWindow_of_observed_and_keySupport
     (L : MixedPhysicalSite Reg «ι» n M)
     (W : MixedPhysicalWeight Reg n M)
@@ -401,23 +400,29 @@ theorem letterAttenuatedVelocityWindow_of_observed_and_keySupport
     | none => exact ⟨h1, h2⟩
     | some a =>
       by_cases hact : active a
-      · simpa only [fees', if_pos hact] using And.intro h1 h2
+      · simpa only [fees', hact, ite_true] using And.intro h1 h2
       · have hZeroOn : ∀ y ∈ O', fullIntegerVelocityOperators T e y (some a) = (0, 0) :=
           fun y hy ↦ hUzero a hact y (Set.mem_iInter.mp hy.2 a)
         have hEv1 : (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).1) =ᶠ[𝓝 z] (fun _ ↦ 0) :=
           Filter.eventually_of_mem (hO'op.mem_nhds hzO') fun y hy ↦ congrArg Prod.fst (hZeroOn y hy)
         have hEv2 : (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).2) =ᶠ[𝓝 z] (fun _ ↦ 0) :=
           Filter.eventually_of_mem (hO'op.mem_nhds hzO') fun y hy ↦ congrArg Prod.snd (hZeroOn y hy)
-        simp only [fees', if_neg hact]
+        simp only [fees', hact, ite_false]
         constructor
         · refine ⟨h1.smooth, h1.budget.1, le_rfl, fun k _ x hx ↦ ?_⟩
           rw [mem_singleton_iff.mp hx]
           change (ell : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).1) z‖ ≤ 0
-          rw [(hEv1.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_zero_fun, norm_zero, mul_zero]
+          rw [(hEv1.iteratedFDeriv ℝ k).eq_of_nhds]
+          cases k with
+          | zero => simp [iteratedFDeriv_zero_apply]
+          | succ m => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m)]
         · refine ⟨h2.smooth, h2.budget.1, le_rfl, fun k _ x hx ↦ ?_⟩
           rw [mem_singleton_iff.mp hx]
           change (ell : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun y ↦ (fullIntegerVelocityOperators T e y (some a)).2) z‖ ≤ 0
-          rw [(hEv2.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_zero_fun, norm_zero, mul_zero]
+          rw [(hEv2.iteratedFDeriv ℝ k).eq_of_nhds]
+          cases k with
+          | zero => simp [iteratedFDeriv_zero_apply]
+          | succ m => simp [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m)]
   · let w := keyAttenWeight L keyOwner keyCenter keyScale key (e.symm z)
     have hterm : ∀ a ∈ Finset.univ.filter (fun a : Fin W.weight.count ↦ key ∈ (W.label a).support),
         w ^ P * fees' (some a) ≤ (1 + R_rad) ^ P * fees' (some a) := by
@@ -435,7 +440,7 @@ theorem letterAttenuatedVelocityWindow_of_observed_and_keySupport
         have hpowLe : w ^ P ≤ (1 + R_rad) ^ P :=
           pow_le_pow_left₀ (keyAttenWeight_pos L keyOwner keyCenter keyScale key _).le hwLe P
         exact mul_le_mul_of_nonneg_right hpowLe (hfees'NN (some a))
-      · simp only [fees', if_neg hact, mul_zero, le_rfl]
+      · simp only [fees', hact, ite_false, mul_zero, le_rfl]
     calc
       w ^ P * (∑ a ∈ Finset.univ.filter (fun a : Fin W.weight.count ↦ key ∈ (W.label a).support),
           fees' (some a))
