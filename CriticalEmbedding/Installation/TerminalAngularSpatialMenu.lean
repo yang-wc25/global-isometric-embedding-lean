@@ -1,0 +1,143 @@
+import CriticalEmbedding.Installation.TerminalAngularPointReading
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 250000
+set_option synthInstance.maxHeartbeats 80000
+set_option synthInstance.maxSize 4096
+set_option profiler true
+set_option profiler.threshold 500
+set_option linter.unusedSectionVars false
+
+open Set Function Filter Bundle Manifold IsManifold Matrix Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms MeasureTheory
+open scoped Classical BigOperators ContDiff Topology Matrix.Norms.Elementwise InnerProductSpace TensorProduct Bundle MeasureTheory NNReal ENNReal Manifold
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation _root_.CriticalEmbedding.Endpoint
+  CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+  Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
+  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
+  Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
+  CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+  CriticalEmbedding.SignedPencils SignedPencilScratch Module GlobalEmbedding.Upgrade
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M]
+variable {Fibre : Type} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
+  [FiniteDimensional ℝ Fibre]
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
+
+section AngularSpatialMenu
+
+open CriticalEmbedding.NewBatch06
+open scoped ComplexOrder MatrixOrder
+
+variable {k : ℕ} {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {Fbar : M→CriticalEmbedding.E (criticalDim n)}
+  {scale : ℝ} (N : NormalMeanChart Fibre k Fbar ep scale)
+
+theorem native_angular_menu_spatial {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
+    (y:Model) (hy:y∈O) {dim:ℕ} (frame:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
+    (d : T→ℕ) (body : ∀ t,Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t,Measure (NativeMarkSource 96 (d t))) [∀ t,(law t).IsAddHaarMeasure]
+    (compact : ∀ t,IsCompact (body t)) (positive : ∀ t,0<law t (body t))
+    {ξ : ∀ t,Model×NativeMarkSource 96 (d t)→StrongDual ℝ Model}
+    {anchor : ∀ t,Model×NativeMarkSource 96 (d t)}
+    (G : ∀ t,NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t,Model→NativeMarkSource 96 (d t)) (a:ℝ)
+    (reg : ∀ t,ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x∈O → MapsTo (fun θ=>(x,offset t x+a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker,(v:Fibre)≠0 → ∃ t,∀ θ∈body t,
+      let p := (y,offset t y+a • θ)
+      0<mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    let H := fun (x:Model) (t:T) =>
+      ∫ θ:body t,(G t).unitColumn (x,offset t x+a • θ.val) ∂compactMaterialHaar (body t) (law t)
+    let model := (c.fiberEquiv y c.center_mem).trans frame
+    let moving := fun x (hx:x∈c.domain) => (c.fiberEquiv x hx).symm.trans model
+    let vector := fun (x:Model) (t:T) => nativeMeanGraphRead N c model x (H x t)
+    let U := O∩c.domain
+    let localMenu := fun x (hx:x∈U) (t:T) => (G t).fiberMenu (μ:=law t) (body t) (compact t)
+      x (onD hx.1) (offset t x) a (maps t x hx.1) (fun _=>(1:ℝ≥0)) continuous_const
+      (fun _=>(1:ℝ)) continuous_const (EuclideanSpace.equiv (Fin n) ℝ) (moving x hx.2) 1
+    let slot := fun x (hx:x∈U) (t:T) => (⟨0,one_pos⟩ : Fin (localMenu x hx t).count)
+    ∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆U ∧ ∃ r>0,
+      (∀ t,ContDiffOn ℝ ∞ (fun x=>H x t) W ∧ ContDiffOn ℝ ∞ (fun x=>vector x t) W) ∧
+      (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r ≤ inner ℝ (vector x t) v) ∧
+      (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (vector x))) ∧
+      (∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
+        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ) ∧
+      ∀ x∈W,∃ hx:x∈U,
+        (∀ t,H x t=(localMenu x hx t).column (slot x hx t)) ∧
+        (∀ t,vector x t=moving x hx.2 (N.projectMean x (onD hx.1) (H x t))) ∧
+        NativeTaggedMeanMenu N (onD hx.1) (moving x hx.2) (localMenu x hx) (slot x hx) := by
+  intro H model moving vector U localMenu slot
+  have seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
+    (fun t=>offset t y) a (fun t=>maps t y hy) signed
+  have source (t:T) := native_fixed_body_spatial_column N (G t) (body t) (compact t) (law t)
+    O op onD (offset t) a (reg t) (maps t)
+  have smoothV := nativeMeanGraphColumns_smooth N c model O id contDiffOn_id onD H (fun t=>(source t).1)
+  have cy := c.center_mem
+  have center (t:T) : vector y t=frame (N.projectMean y (onD hy) (H y t)) := by
+    rw [show vector y t=nativeMeanGraphRead N c model y (H y t) from rfl,
+      nativeMeanGraphRead_same N c model y (onD hy) cy]
+    exact congrArg frame ((c.fiberEquiv y cy).apply_symm_apply _)
+  obtain ⟨ε,r₀,hε,hr₀,stable⟩ := seed.2.2.1
+  have unitMargin := (stable (vector y) (fun t=>by
+    dsimp only
+    rw [center t,(source t).2.1 y hy frame,sub_self,norm_zero]
+    exact hε.le)).1
+  have atCenter (v:CriticalEmbedding.E dim) (nv:v≠0) : ∃ t,0 < inner ℝ (vector y t) v := by
+    have normPos := norm_pos_iff.mpr nv
+    let u := ‖v‖⁻¹ • v
+    have unit : ‖u‖=1 := by
+      simp [u,norm_smul,normPos.ne']
+    obtain ⟨t,hit⟩ := unitMargin u unit
+    refine ⟨t,?_⟩
+    have pos : 0<‖v‖⁻¹*inner ℝ v (vector y t) := by
+      simpa only [u,real_inner_smul_left] using hr₀.trans_le hit
+    rw [real_inner_comm]
+    by_contra! no
+    exact (not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.mpr (norm_nonneg v)) no)) pos
+  obtain ⟨W,wOpen,here,sub,r,rpos,margin,hHull,sign⟩ := exists_nativeMean_signed_window
+    U (op.inter c.isOpen_domain) vector (fun t=>(smoothV t).mono inter_subset_left)
+    y ⟨hy,cy⟩ atCenter
+  have price (K:Set Model) (compactK:IsCompact K) (inK:K⊆W) (J:ℕ) :
+      ∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
+        ‖iteratedFDeriv ℝ k (fun p=>H p t) x‖≤C*(compactMaterialHaar (body t) (law t)).real univ := by
+    choose C nonneg bound using fun t:T=>(source t).2.2 K compactK (inK.trans (sub.trans inter_subset_left)) J
+    refine ⟨∑ t,C t,Finset.sum_nonneg (fun t _=>nonneg t),?_⟩
+    intro t k hk x hx
+    exact (bound t k hk x hx).trans (mul_le_mul_of_nonneg_right
+      (Finset.single_le_sum (fun i _=>nonneg i) (Finset.mem_univ t)) measureReal_nonneg)
+  refine ⟨W,wOpen,here,sub,r,rpos,fun t=>⟨(source t).1.mono (sub.trans inter_subset_left),
+    (smoothV t).mono (sub.trans inter_subset_left)⟩,margin,hHull,price,?_⟩
+  intro x hx
+  have innerU := sub hx
+  have same (t:T) : H x t = (localMenu x innerU t).column (slot x innerU t) := (source t).2.1 x innerU.1 (moving x innerU.2)
+  have read (t:T) : vector x t = moving x innerU.2 (N.projectMean x (onD innerU.1) (H x t)) :=
+    nativeMeanGraphRead_same N c model x (onD innerU.1) innerU.2 (H x t)
+  refine ⟨innerU,same,read,native_tagged_menu_of_signed_columns N (onD innerU.1)
+    (moving x innerU.2) (localMenu x innerU) (slot x innerU) ?_⟩
+  intro v nv
+  obtain ⟨t,hit⟩ := sign x hx v nv
+  refine ⟨t,?_⟩
+  rw [real_inner_comm,←same t,←read t]
+  exact hit
+
+#print axioms native_angular_menu_spatial
+
+end AngularSpatialMenu
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
