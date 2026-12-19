@@ -78,6 +78,7 @@ theorem common_tables_eq
 
 end CommonTables
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Rebuild bilinear/trilinear `ContinuousLinearMap` tables purely from their scalar
 evaluations, severing any `NormedAddCommGroup`/`TopologicalSpace` instance diamond
 between `ContinuousLinearMap` towers from upstream files. -/
@@ -98,30 +99,32 @@ theorem rebuild_bilinear_trilinear {I A Y : Type*}
     ∃ (X : I → A →L[ℝ] Y →L[ℝ] ℝ) (V : I → A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ),
       ∀ i ξ v l, X i v l = f i v l ∧ V i ξ v l = g i ξ v l := by
   let xInner (i : I) (v : A) : Y →L[ℝ] ℝ :=
-    ({ toFun := fun l => f i v l
-       map_add' := hf_add₂ i v
-       map_smul' := fun c l => hf_smul₂ i c v l } : Y →ₗ[ℝ] ℝ).toContinuousLinearMap
+    LinearMap.toContinuousLinearMap
+      { toFun := fun l => f i v l
+        map_add' := hf_add₂ i v
+        map_smul' := fun c l => hf_smul₂ i c v l }
   let X (i : I) : A →L[ℝ] Y →L[ℝ] ℝ :=
-    ({ toFun := xInner i
-       map_add' := fun u₁ u₂ => ContinuousLinearMap.ext fun l => hf_add₁ i u₁ u₂ l
-       map_smul' := fun c u => ContinuousLinearMap.ext fun l => hf_smul₁ i c u l } :
-      A →ₗ[ℝ] (Y →L[ℝ] ℝ)).toContinuousLinearMap
+    LinearMap.toContinuousLinearMap
+      { toFun := xInner i
+        map_add' := fun u₁ u₂ => ContinuousLinearMap.ext fun l => hf_add₁ i u₁ u₂ l
+        map_smul' := fun c u => ContinuousLinearMap.ext fun l => hf_smul₁ i c u l }
   let vInner (i : I) (ξ v : A) : Y →L[ℝ] ℝ :=
-    ({ toFun := fun l => g i ξ v l
-       map_add' := hg_add₃ i ξ v
-       map_smul' := fun c l => hg_smul₃ i c ξ v l } : Y →ₗ[ℝ] ℝ).toContinuousLinearMap
+    LinearMap.toContinuousLinearMap
+      { toFun := fun l => g i ξ v l
+        map_add' := hg_add₃ i ξ v
+        map_smul' := fun c l => hg_smul₃ i c ξ v l }
   let vMid (i : I) (ξ : A) : A →L[ℝ] Y →L[ℝ] ℝ :=
-    ({ toFun := vInner i ξ
-       map_add' := fun v₁ v₂ => ContinuousLinearMap.ext fun l => hg_add₂ i ξ v₁ v₂ l
-       map_smul' := fun c v => ContinuousLinearMap.ext fun l => hg_smul₂ i c ξ v l } :
-      A →ₗ[ℝ] (Y →L[ℝ] ℝ)).toContinuousLinearMap
+    LinearMap.toContinuousLinearMap
+      { toFun := vInner i ξ
+        map_add' := fun v₁ v₂ => ContinuousLinearMap.ext fun l => hg_add₂ i ξ v₁ v₂ l
+        map_smul' := fun c v => ContinuousLinearMap.ext fun l => hg_smul₂ i c ξ v l }
   let V (i : I) : A →L[ℝ] A →L[ℝ] Y →L[ℝ] ℝ :=
-    ({ toFun := vMid i
-       map_add' := fun ξ₁ ξ₂ => ContinuousLinearMap.ext fun v =>
-         ContinuousLinearMap.ext fun l => hg_add₁ i ξ₁ ξ₂ v l
-       map_smul' := fun c ξ => ContinuousLinearMap.ext fun v =>
-         ContinuousLinearMap.ext fun l => hg_smul₁ i c ξ v l } :
-      A →ₗ[ℝ] (A →L[ℝ] Y →L[ℝ] ℝ)).toContinuousLinearMap
+    LinearMap.toContinuousLinearMap
+      { toFun := vMid i
+        map_add' := fun ξ₁ ξ₂ => ContinuousLinearMap.ext fun v =>
+          ContinuousLinearMap.ext fun l => hg_add₁ i ξ₁ ξ₂ v l
+        map_smul' := fun c ξ => ContinuousLinearMap.ext fun v =>
+          ContinuousLinearMap.ext fun l => hg_smul₁ i c ξ v l }
   exact ⟨X, V, fun _ _ _ _ => ⟨rfl, rfl⟩⟩
 
 #print axioms common_tables
