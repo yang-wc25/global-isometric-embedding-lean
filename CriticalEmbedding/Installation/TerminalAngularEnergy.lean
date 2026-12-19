@@ -56,7 +56,7 @@ set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
-open Set Function Filter Bundle Manifold Matrix Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open Set Function Filter Bundle Manifold IsManifold Matrix Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms MeasureTheory
 open scoped Classical BigOperators ContDiff Topology Matrix.Norms.Elementwise InnerProductSpace TensorProduct Bundle MeasureTheory NNReal ENNReal Manifold
 
@@ -75,8 +75,6 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
   CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
   CriticalEmbedding.SignedPencils SignedPencilScratch Module GlobalEmbedding.Upgrade
-
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -183,7 +181,7 @@ theorem native_kernel_metric_test {y : Model} (hy : y∈N.domain)
   have inj : Injective T := by
     change Injective T.toLinearMap
     apply LinearMap.ker_eq_bot.mp
-    apply Submodule.eq_bot_iff.2
+    apply (Submodule.eq_bot_iff _).2
     intro v hv
     by_contra nz
     have nv : (v:Fibre)≠0 := fun h => nz (Subtype.ext h)
@@ -333,6 +331,7 @@ theorem native_supported_mean_cover {Site:Type*} [Fintype Site] {B:Site→Type*}
     intro U
     change (Measure.map (Sigma.mk s) _) (Sigma.mk s '' U)=_
     rw [(native_tagged_source_embedding s).map_apply,sigma_mk_injective.preimage_image]
+    rfl
   · intro order C target
     let b := fun s=>if order=0 then C*(gate s)^2 else 0
     refine ⟨?_,A.selected_reading order C target⟩
@@ -344,6 +343,7 @@ theorem native_supported_mean_cover {Site:Type*} [Fintype Site] {B:Site→Type*}
           intro i _
           change (∑ j,(lifted (index i)).intensity _ _ target j • (lifted (index i)).column j)=_
           simp only [intensity,column,PhysicalMeanMenu.fullMean]
+          rfl
       _ = _ := index.sum_comp (fun s=>(Q s).fullMean ((Q s).intensity (b s) (mask s) target))
 
 private theorem native_named_intensity {T : Type*} [Fintype T] [Nonempty T] {Θ : Type*}
@@ -436,7 +436,7 @@ private theorem native_angular_columns_positive_span {T : Type*} [Fintype T] [No
     (maps t) (fun _ => (1:ℝ≥0)) continuous_const (fun _ => (1:ℝ)) continuous_const
     (EuclideanSpace.equiv (Fin n) ℝ) coords 1
   have sameLaw (t:T) : (menu t).law (z t)=compactMaterialHaar (body t) (law t) := by
-    simpa using (reading t).1
+    simpa [menu,z] using (reading t).1
   have sameMark (t:T) (θ:body t) := (reading t).2.1 θ
   simp only [one_mul,mul_one] at sameMark
   refine ⟨sameLaw,sameMark,?_⟩
@@ -583,7 +583,7 @@ theorem native_radial_column_quadrature {X Z B:Type*}
       _ ≤ (1+max 0 D₁)*(a*(1+max 0 R)) := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left length ha.1) dpos.le
       _ = L*a := by dsimp [L]; ring)
   have marking : Continuous q := continuous_const.prodMk (continuous_const.add (continuous_const.smul continuous_subtype_val))
-  have all : Continuous mark := continuous_iff_continuousOn_univ.mpr <|
+  have all : Continuous mark := continuousOn_univ.mp <|
     regular.continuousOn.comp marking.continuousOn (fun η _=>maps x hx a ha η.val η.property)
   have integrable : Integrable mark ν := by
     simpa only [integrableOn_univ] using all.continuousOn.integrableOn_compact (μ:=ν) isCompact_univ
@@ -752,14 +752,18 @@ abbrev native_selected_ground_velocity {m:ℕ} (G:GlobalSamplingPrimary (Fin m) 
         (GaussianPrimary.imagPosition B.frequency B.realShape B.imagShape B.center B.spatial) B.native from by
       rw [(same i).2]
       exact B.imagPosition
-    let placed := sampledPrimary_positions_on_material cells law id G intensity wave i S.chart B.native _ _ re im
+    let placed := sampledPrimary_positions_on_material cells law id G intensity wave i S.chart B.native
+      (GaussianPrimary.realPosition B.frequency B.realShape B.imagShape B.center B.spatial)
+      (GaussianPrimary.imagPosition B.frequency B.realShape B.imagShape B.center B.spatial) re im
     let key : ℕ⊕ℕ := .inl i.val
     let letter := fun (k:ℕ⊕ℕ) (u:Model)=>register k (S.chart.symm u)
     let unit : wavelengths key=(B.spatial:ℝ)^2 := by simpa only [wavelengths,key,Sum.elim_inl,dif_pos i.isLt] using B.width
     let phase : EqOn (letter key) (GaussianPrimary.phase B.frequency B.center) B.native := by
       simpa only [letter,register,key,Sum.elim_inl,dif_pos i.isLt,Function.comp_def] using B.phase
-    let jets := sampled_gaussian_native_velocity i key (table S.chart) letter wavelengths rfl S.chart S.maximal
-      ((cells.positions law id (G.reweight intensity)).imagSmooth i) J B.spatial (small i) unit
+    let sm : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (criticalDim n)) ∞ (W.imagField i) :=
+      (cells.positions law id (G.reweight intensity)).imagSmooth i
+    let jets := sampled_gaussian_native_velocity (W:=W) i key (table S.chart) letter wavelengths rfl S.chart S.maximal
+      sm J B.spatial (small i) unit
       B.native B.normalized S.footprint B.openNative B.openNormalized B.marked B.target B.center B.frequency
       B.realShape B.imagShape (scalar i) B.profile B.maps phase placed.1 placed.2 B.realJets B.imagJets
     And.intro (weight i) (And.intro atoms jets)
@@ -928,7 +932,7 @@ theorem native_compact_affine_ground_menu {Z:Type*} [NormedAddCommGroup Z]
     (⟨t.1,B.extend (fun _=>1) t.2,B.extend ξ t.2,B.extend damp t.2,B.extend chirp t.2,
       fun _=>B.extend (G.realGround 0) t.2,fun _=>B.extend (G.realGround 1) t.2⟩ :
       PolynomialMark (Fin 1) n (criticalDim n))
-  have extension {V:Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (f:Model×Z→V)
+  have extension {V:Type} [NormedAddCommGroup V] [NormedSpace ℝ V] (f:Model×Z→V)
       (sf:ContDiffOn ℝ ∞ f G.guard) : ContDiff ℝ ∞ (fun t:ℝ×(Model×Z)=>B.extend f t.2) :=
     (B.extend_smooth G.isOpen_guard f sf).comp contDiff_snd
   have sm : PolynomialMarkSmooth raw := ⟨contDiff_fst,extension _ contDiffOn_const,extension _ G.face,
@@ -1071,7 +1075,9 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       exact congrArg frame ((c.fiberEquiv y cy).apply_symm_apply _)
     obtain ⟨ε,r₀,hε,hr₀,stable⟩ := seed.2.2.1
     have unitMargin := (stable (vector y) (fun t=>by
-      rw [center t,(source t).2.1 y hy frame,sub_self,norm_zero]
+      dsimp only
+      have hyt : H y t = _ := (source t).2.1 y hy frame
+      rw [center t,hyt,sub_self,norm_zero]
       exact hε.le)).1
     have atCenter (v:CriticalEmbedding.E dim) (nv:v≠0) : ∃ t,0 < inner ℝ (vector y t) v := by
       have normPos := norm_pos_iff.mpr nv
@@ -1100,8 +1106,9 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
       (smoothV t).mono (sub.trans inter_subset_left)⟩,margin,hHull,price,?_⟩
     intro x hx
     have innerU := sub hx
-    have same (t:T) := (source t).2.1 x innerU.1 (moving x innerU.2)
-    have read (t:T) := nativeMeanGraphRead_same N c model x (onD innerU.1) innerU.2 (H x t)
+    have same (t:T) : H x t = (localMenu x innerU t).column (slot x innerU t) := (source t).2.1 x innerU.1 (moving x innerU.2)
+    have read (t:T) : vector x t = moving x innerU.2 (N.projectMean x (onD innerU.1) (H x t)) :=
+      nativeMeanGraphRead_same N c model x (onD innerU.1) innerU.2 (H x t)
     refine ⟨innerU,same,read,native_tagged_menu_of_signed_columns N (onD innerU.1)
       (moving x innerU.2) (localMenu x innerU) (slot x innerU) ?_⟩
     intro v nv
@@ -1157,7 +1164,9 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
         change moving x hit.2 (N.projectMean x (onD hit.1) _) = _
         rw [←ticket.choose_spec.1 t]
         exact (ticket.choose_spec.2.1 t).symm
-      have target := (nativeMeanGraphRead_same N c model x (onD hit.1) hit.2 (N.forcing x)).symm
+      have target : moving x hit.2 (N.projectMean x (onD hit.1) (N.forcing x)) =
+          nativeMeanGraphRead N c model x (N.forcing x) :=
+        (nativeMeanGraphRead_same N c model x (onD hit.1) hit.2 (N.forcing x)).symm
       let applied := NativeTaggedMeanMenu.intensity_and_reading N tagged C (mask x) (N.forcing x)
       have eq (j:Fin Q.count) : Q.intensity C (mask x) (N.forcing x) j=intensity C x (index j) := by
         have value := applied.1 j
