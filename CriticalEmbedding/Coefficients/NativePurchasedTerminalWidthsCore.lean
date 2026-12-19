@@ -749,7 +749,7 @@ theorem OriginalTightFeedbackHistory.spend_terminal
   have preg := original_prefix_smooth_immersions (hh:=hh) (place:=pl)
     (width:=width) (pulseWidth:=p) (doors:=doors) href imm regular ranged heldPos solve
     (bCount+1) le_rfl
-  have past := prior bCount le_rfl
+  have past := priorWidth bCount le_rfl
   have amounts := actualFees cap oldBound k
   obtain ⟨post,cuts⟩ := axisAt a ha
   have acquired := funded_measured_columns_and_jet_with_normals (hh:=hh) (place:=pl)
