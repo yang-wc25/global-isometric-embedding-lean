@@ -85,8 +85,9 @@ private lemma transport_cross_mean_zero
   subst heq
   refine ⟨hcount0, ?_⟩
   change (∑ l ∈ (Finset.univ : Finset (Fin M'.count)), (M'.summands l).field) = 0
-  exact Finset.sum_eq_zero fun i _ => False.elim (Nat.not_lt_zero _ (hcount0 ▸ i.isLt))
+  exact Finset.sum_eq_zero fun i _ => False.elim (Nat.not_lt_zero i.val (lt_of_lt_of_eq i.isLt hcount0))
 
+omit [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»] in
 private lemma cross_spectrum_all_ge_two {Cut : Type*} [Fintype Cut]
     (live : MixedPhysicalSite Reg «ι» n M) (U P : Weight)
     (coverU : MixedPrimaryCover live U) (coverP : MixedPrimaryCover live P)

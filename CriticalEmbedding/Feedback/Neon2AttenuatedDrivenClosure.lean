@@ -1,6 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 import CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge
-import CriticalEmbedding.Feedback.Neon2CrossStageGerm
 
 /-!
 # End-to-End Attenuated Two-Band Driven Closure (`Neon2AttenuatedDrivenClosure`)
@@ -88,6 +87,18 @@ local notation "X" => E n
 local notation "IM" => 𝓘(ℝ, E n)
 local notation "IY" => 𝓘(ℝ, E (criticalDim n))
 local notation "Weight" => MixedPhysicalWeight Reg n M
+
+/-- Opaque parameter transport for `LetterAttenuatedVelocityWindow`, avoiding `whnf` unfolding
+of `ForcingSeedRate` / `NativeGridSeedCosts` `let` bindings. -/
+theorem letterAttenuatedVelocityWindow_congr_params
+    {L : MixedPhysicalSite Reg «ι» n M} {W : Weight}
+    {o : «ι»} {N P : ℕ} {ell₁ ell₂ : Pos} {r₁ r₂ : ForcingSeedRate} {τ₁ τ₂ : ℝ} {prior : ℕ}
+    {keyOwner : Reg → «ι»} {keyCenter : Reg → X} {keyScale : Reg → Pos}
+    {key : Reg} {C_att : ℝ} {z : X}
+    (hv : ell₁ = ell₂) (hr : r₁ = r₂) (hτ : τ₁ = τ₂)
+    (h : LetterAttenuatedVelocityWindow L W o N P ell₁ r₁ τ₁ prior keyOwner keyCenter keyScale key C_att z) :
+    LetterAttenuatedVelocityWindow L W o N P ell₂ r₂ τ₂ prior keyOwner keyCenter keyScale key C_att z := by
+  subst hv; subst hr; subst hτ; exact h
 
 /-- Scaling a `MixedPhysicalWeight` by `c ≥ 0` preserves `LetterAttenuatedVelocityWindow` across
 distinct prior degrees `prior₁ → prior₂` (e.g., `0 → 1` for `P = √A_tight • P₀`). -/
@@ -877,7 +888,8 @@ private theorem tb_attenuated_stage0
       refine ⟨A₀, hspec, hmeanEq, hord, hcar win₀ hpartWin₀ pkg₀.hwin, hret,
         Or.inr ⟨geom₀, fun a ha => ?_⟩⟩
       have hs := hslots a ha
-      exact ⟨htransAll A₀.spectrum hspec a ha, hs.1, hs.2.1, by have h22 := hs.2.2; rw [hparK1p] at h22; exact h22⟩
+      exact ⟨htransAll A₀.spectrum hspec a ha, hs.1, hs.2.1,
+        prepaid_slot_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparK1p) hs.2.2⟩
   obtain ⟨A₀, hA₀spec, hA₀mean, hA₀ord, hA₀car, hret₀, hactual₀⟩ := hA₀pack
   have hleftY : HasOnlyLeftLabels A₀.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₀.spectrum ?_ A₀.output rfl (fun _ => rfl)
@@ -954,18 +966,22 @@ private theorem tb_attenuated_stage0
       r m₀ rawRates K₁p A₀ (by dsimp only; rw [hparK1p]; exact hactualStd) coverXP_L hroomsA₀ hovA₀ hmany
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
       (by rw [hparK1p]; exact hwidth) R_harm fixed₀_hi twoBandDrivenGrowth hrecStd₀ k hk a z hz
-    dsimp only at hraw
-    rw [hparK1p, hcoarsePos] at hraw
-    change live_L.observedVelocityWindow A₀.output a (quarticFeedbackSourceOrder m₀ depthₛ k) coarse
-      ((K₁p.mean 0).plus ((ForcingSeedRate.fixed ((pricesOf K₁p).chart 0)).times
-        ((cellCount₀.times rate₀).plus
-          (mixedActiveSeedRate 2 (pricesOf K₁p).primaryCount (ForcingSeedRate.fixed cutsₛ)
-            (((bookOf K₁p).1 0).positiveRate.times
-              (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
-                (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ ((pricesOf K₁p).det 0)).2)))))
-      τ 1 z at hraw
-    rw [hfeeEq₀] at hraw
-    exact hraw
+    have hfeeMatch :
+        (K₁p.mean 0).plus ((ForcingSeedRate.fixed ((pricesOf K₁p).chart 0)).times
+          (((enlargedHistoryCellRate «ι» n R_harm (pricesOf K₁p).primaryCount).times
+            (historyFineSingleRate (((bookOf K₁p).1 0).positiveRate) (quarticFeedbackBase m₀ depthₛ 0)
+              fixed₀_hi twoBandDrivenGrowth)).plus
+            (mixedActiveSeedRate 2 (pricesOf K₁p).primaryCount (ForcingSeedRate.fixed cutsₛ)
+              (((bookOf K₁p).1 0).positiveRate.times
+                (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
+                  (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ ((pricesOf K₁p).det 0)).2)))) =
+        (bookOf middle₁).2 1 := by
+      have hcellEq : enlargedHistoryCellRate «ι» n R_harm (pricesOf K₁p).primaryCount = cellCount₀ := rfl
+      have hrateEq : historyFineSingleRate (((bookOf K₁p).1 0).positiveRate) (quarticFeedbackBase m₀ depthₛ 0)
+          fixed₀_hi twoBandDrivenGrowth = rate₀ := by
+        dsimp only [rate₀, src₀]; rw [hearly.2.1]
+      rw [hcellEq, hrateEq]; exact hfeeEq₀
+    exact observedVelocityWindow_congr_params hcoarsePos hfeeMatch (congrArg (fun p => p.β + p.η) hparK1p) hraw
   have hvelY₁_d0 := hvelY_k 1 (by decide)
   have hvelY₂_fine : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₀.output a order₂ meshFine ((bookOf middle₁).2 1) τ 1 z :=
@@ -1016,11 +1032,13 @@ private theorem tb_attenuated_stage0
       hinjA₀ hsrcBodyA₀ (by rw [hparK1p]; exact hwidth) R_harm fixed₀_hi twoBandDrivenGrowth
       keyOwner_L keyCenter_L keyScale_L P_mom hrecNY hCU0 le_rfl meanRate₀_hi hgain0Cap
       (by dsimp only; rw [hMeanEq, hparK1p, hcoarsePos]; exact hMean0_hi)
-      (by dsimp only; rw [hparK1p, hcoarsePos]; exact hUatt)
+      (fun k' o' z' hz' => letterAttenuatedVelocityWindow_congr_params hcoarsePos.symm rfl
+        (congrArg (fun p => p.β + p.η) hparK1p).symm (hUatt k' o' z' hz'))
       (fun h => absurd h (by decide)) key a z hz
-    dsimp only at hraw
-    rw [hparK1p, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] at hraw
-    exact hraw
+    exact letterAttenuatedVelocityWindow_congr_params hcoarsePos
+      (congrArg (meanRate₀_hi.plus) (enlargedBand0HighOrderModeRate_eq_pre (q := q) (t := (0 : Fin 2))
+        j β basis site r m₀ rawRates K₁p R_harm N_Y fixed₀_hi twoBandDrivenGrowth _))
+      (congrArg (fun p => p.β + p.η) hparK1p) hraw
   have hPYLoss : P_Y_hi.loss ≤ ((bookOf cost₁).2 1).loss := by
     have h1 := band0HighOrderAttenuatedRate_loss_le (q := q) (t := (0 : Fin 2)) j β basis site r m₀ rawRates
       K₁p hCnt R_harm N_Y fixed₀_hi twoBandDrivenGrowth hgrowth meanRate₀_hi P₁_hi (ForcingSeedRate.fixed 0)
@@ -1267,7 +1285,8 @@ private theorem tb_attenuated_stage1
       refine ⟨A₁, hspec, hcnt, hord, hcar win₀ hpartWin₁ pkg₁.hwin, hret,
         Or.inr ⟨geom₁, fun a ha => ?_⟩⟩
       have hs := hslots a ha
-      exact ⟨htransAll A₁.spectrum hspec a ha, hs.1, hs.2.1, by have h22 := hs.2.2; rw [hparMid] at h22; exact h22⟩
+      exact ⟨htransAll A₁.spectrum hspec a ha, hs.1, hs.2.1,
+        prepaid_slot_bound_congr_tau j β basis (congrArg (fun p => p.β + p.η) hparMid) hs.2.2⟩
   obtain ⟨A₁, hA₁spec, hA₁cnt, hA₁ord, hA₁car, hret₁, hactual₁⟩ := hA₁pack
   have hleftZ : HasOnlyLeftLabels A₁.output := by
     refine hasOnlyLeftLabels_of_stage_palette A₁.spectrum ?_ A₁.output rfl (fun _ => rfl)
@@ -1327,9 +1346,7 @@ private theorem tb_attenuated_stage1
       mid₁p middle₁ samp hparMid hearly.2.2.2.2.2.2.1 rfl rfl rfl hCnt R_harm fixed₁_hi twoBandDrivenGrowth
       hgrowth A₁ hA₁cnt hactualStd coverXP_L hroomsA₁ hovA₁ hmany hloss origin coarse idx hinjA₁ hsrcBodyA₁
       hwidth hrecStd₁ a z hz
-    dsimp only at hraw
-    rw [hcoarsePos] at hraw
-    exact hraw
+    exact observedVelocityWindow_congr_params hcoarsePos rfl rfl hraw
   have hvelZ₂_fine : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₁.output a order₂ meshFine ((bookOf last₁).2 2) τ 2 z :=
     fun a z hz => observedVelocityWindow_mono_width live_L A₁.output a order₂ hfitsFine _ τ 2 z (hvelZ₂_d0 a z hz)
@@ -1366,7 +1383,7 @@ private theorem tb_attenuated_stage1
       exact ⟨⟨MixedIntegerWord.Raw.forcingOrder hw (le_max_right order₁ N_in1), h1, h2, h3, h4, h5⟩, h6, h7⟩
   have hMean1Zero : A₁.output.weight.mean = 0 := by
     change (∑ l ∈ (Finset.univ : Finset (Fin A₁.mean.count)), (A₁.mean.summands l).field) = 0
-    exact Finset.sum_eq_zero fun i _ => False.elim (Nat.not_lt_zero _ (hA₁cnt ▸ i.isLt))
+    exact Finset.sum_eq_zero fun i _ => False.elim (Nat.not_lt_zero i.val (lt_of_lt_of_eq i.isLt hA₁cnt))
   have hZatt : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
       LetterAttenuatedVelocityWindow live_L A₁.output a N_Z P_mom coarse P_Z_hi τ 2
         keyOwner_L keyCenter_L keyScale_L key C_Z z := by
@@ -1384,11 +1401,14 @@ private theorem tb_attenuated_stage1
           have hcomp : A₁.output.weight.mean ∘ ((site.chart b).symm : X → M) = fun _ => (0 : Target) := by
             funext y; simp [hMean1Zero]
           rw [hcomp, iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l), Pi.zero_apply, norm_zero, mul_zero]⟩)
-      (by dsimp only; rw [hparMid, hcoarsePos]; exact hUatt)
-      (fun _ => by dsimp only; rw [hparMid, hcoarsePos]; exact hYatt) key a z hz
-    dsimp only at hraw
-    rw [hparMid, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] at hraw
-    exact hraw
+      (fun k' o' z' hz' => letterAttenuatedVelocityWindow_congr_params hcoarsePos.symm rfl
+        (congrArg (fun p => p.β + p.η) hparMid).symm (hUatt k' o' z' hz'))
+      (fun _ k' o' z' hz' => letterAttenuatedVelocityWindow_congr_params hcoarsePos.symm rfl
+        (congrArg (fun p => p.β + p.η) hparMid).symm (hYatt k' o' z' hz')) key a z hz
+    exact letterAttenuatedVelocityWindow_congr_params hcoarsePos
+      (congrArg ((middle₁.mean 1).plus) (enlargedBand0HighOrderModeRate_eq_pre (q := q) (t := (1 : Fin 2))
+        j β basis site r m₀ rawRates mid₁p R_harm N_Z fixed₁_hi twoBandDrivenGrowth _))
+      (congrArg (fun p => p.β + p.η) hparMid) hraw
   -- Loss bound via UNPADDED `middle₁` (ZERO padding contamination!)
   have hPZLoss : P_Z_hi.loss ≤ ((bookOf cost₁).2 2).loss := by
     have hPZEq : P_Z_hi =
@@ -1593,7 +1613,7 @@ private theorem tb_attenuated_cross
     have hcnt : A.mean.count = 0 := by rw [hEq]; rfl
     refine ⟨hcnt, ?_⟩
     change (∑ l ∈ (Finset.univ : Finset (Fin A.mean.count)), (A.mean.summands l).field) = 0
-    exact Finset.sum_eq_zero fun i _ => False.elim (Nat.not_lt_zero _ (hcnt ▸ i.isLt))
+    exact Finset.sum_eq_zero fun i _ => False.elim (Nat.not_lt_zero i.val (lt_of_lt_of_eq i.isLt hcnt))
   have hPRLoss : P_R_hi.loss ≤ (book.2 2).loss :=
     crossHighOrderAttenuatedRate_loss_le (q := q) j β basis site r m₀ rawRates K₂ N_R R_U R_P hRULoss hRPLoss
   rcases hwords with hpure | ⟨geom, hshape⟩
