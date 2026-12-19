@@ -1,6 +1,7 @@
 import CriticalEmbedding.Feedback.Neon2TwoBandSplitWithGerm
 import CriticalEmbedding.Feedback.Neon2CoarseFourthJet
-import CriticalEmbedding.Feedback.Neon2DrivenPhaseClosure
+import CriticalEmbedding.Feedback.Neon2UnifiedFourthClosure
+import CriticalEmbedding.Feedback.Neon2LeftRightPhases
 
 /-!
 # Enlarged-Room, Germ-Aware Two-Band Driven Closure (`Neon2TwoBandDrivenClosure`)
@@ -57,9 +58,7 @@ open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2TwoScaleCrossResponse
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2UnifiedFourthClosure
-open CriticalEmbedding.Feedback.Neon2RootAnalyticEntrance
-open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
-open CriticalEmbedding.Feedback.Neon2DrivenPhaseClosure
+open CriticalEmbedding.Feedback.Neon2LeftRightPhases
 open CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth
 open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 open CriticalEmbedding.Feedback.Neon2TwoBandSplitWithGerm
@@ -933,12 +932,12 @@ theorem exists_twoBand_enlarged_entry_limit
       prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ (pricesOf K) cutsₛ
     let cellCount₀ := enlargedHistoryCellRate «ι» n R_harm (pricesOf cost₁).primaryCount
     let src₀ := ((bookOf cost₁).1 0).positiveRate
-    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ prestateDrivenGrowth
+    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ twoBandDrivenGrowth
     let extra₀ := (pricesOf cost₁).chart 0 * (cellCount₀.times rate₀).coefficient
     let middle₁ := historyFineReturnBook cost₁ 0 extra₀
     let cellCount₁ := enlargedHistoryCellRate «ι» n R_harm (pricesOf middle₁).primaryCount
     let src₁ := ((bookOf middle₁).1 1).positiveRate
-    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ prestateDrivenGrowth
+    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ twoBandDrivenGrowth
     let extra₁ := (pricesOf middle₁).chart 1 * (cellCount₁.times rate₁).coefficient
     let samp := twoTierSampling (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
     let τ := samp.β + samp.η
@@ -1144,12 +1143,12 @@ private theorem tb_stage0_split_and_velocities
       prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ (pricesOf K) cutsₛ
     let cellCount₀ := enlargedHistoryCellRate «ι» n R_harm (pricesOf cost₁).primaryCount
     let src₀ := ((bookOf cost₁).1 0).positiveRate
-    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ prestateDrivenGrowth
+    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ twoBandDrivenGrowth
     let extra₀ := (pricesOf cost₁).chart 0 * (cellCount₀.times rate₀).coefficient
     let middle₁ := historyFineReturnBook cost₁ 0 extra₀
     let cellCount₁ := enlargedHistoryCellRate «ι» n R_harm (pricesOf middle₁).primaryCount
     let src₁ := ((bookOf middle₁).1 1).positiveRate
-    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ prestateDrivenGrowth
+    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ twoBandDrivenGrowth
     let extra₁ := (pricesOf middle₁).chart 1 * (cellCount₁.times rate₁).coefficient
     let K₁p := twoTierCost₁Padded (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
     let samp := twoTierSampling (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
@@ -1165,14 +1164,14 @@ private theorem tb_stage0_split_and_velocities
       j β basis (ratesₛ 0) J₂₁ depthₛ ((pricesOf cost₁).det 0)).choose_spec.choose.coefficient
     let mixedRate₀_J₂₁ := seedRate₀.times (ForcingSeedRate.fixed slotCoeff₀)
     let modeRate₀_J₂₁ := enlargedBand0HighOrderModeRatePre (q := q) j β basis site.atlas win r m₀ rawRates
-      K₁p 0 R_harm J₂₁ fixed₀_J₂₁ prestateDrivenGrowth mixedRate₀_J₂₁
+      K₁p 0 R_harm J₂₁ fixed₀_J₂₁ twoBandDrivenGrowth mixedRate₀_J₂₁
     let P₂_J₂₁ := meanRate₀_J₂₁.plus modeRate₀_J₂₁
     let gain₀ := (exists_rawWord_native_velocity_price_of_germ (κ := Reg) («ι» := «ι») (q := q) (M := M)
       j β basis (ratesₛ 0) J₂₁ depthₛ ((pricesOf cost₁).det 0)).choose
     ∀ (G₀ : RegisteredGridSpectrum live_L U U U 0 Cut) (win₀ : Cut → Set M)
       (mean₀ : MaterialGridMeanData (q := q) j β basis site φ_L tune_L r m₀ rawRates K₁p U U U 0)
       (pkg₀ : EnlargedBand0ReceiptStage (q := q) (t := 0) j β basis site φ_L tune_L r m₀
-        rawRates K₁p origin coarse idx R_harm J₂₁ fixed₀ fixed₀_J₂₁ prestateDrivenGrowth G₀ win₀),
+        rawRates K₁p origin coarse idx R_harm J₂₁ fixed₀ fixed₀_J₂₁ twoBandDrivenGrowth G₀ win₀),
       (L' : ℝ) ≤ (cost₁.primaryCount.loss : ℝ) * τ →
       site.exponent = fine →
       (coarse : ℝ) = Real.sqrt (site.amplitude ^ e) →
@@ -1225,7 +1224,7 @@ private theorem tb_stage0_split_and_velocities
     hgain0Cap hinj₀ hov₀ hbody₀ hmask₀ hsrcBody₀ hpal₀ hpartWin₀ hrooms₀ hcarrier0 hvelU₀ hvelU_J₂₀ hMean0_J₂₁
   have hparEq := twoTier_same_sampling_eq (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hearly := twoTier_padded_preserves_early_stages (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
-  have hgrowth : prestateDrivenGrowth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0) := prestateDrivenGrowth_le_budget n r
+  have hgrowth : twoBandDrivenGrowth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0) := twoBandDrivenGrowth_le_budget n r
   have hτnn : 0 ≤ τ := add_nonneg samp.beta_pos.le samp.eta_pos.le
   let coverXP_L := enlargePrimaryCover live_L coverU C L' hCU hLU
   have hblanks₀ := tb_blanks_of_carrier (q := q) j β basis site φ_L tune_L r rawRates
@@ -1367,7 +1366,7 @@ private theorem tb_stage0_split_and_velocities
     have hraw := enlarged_band0_coarse_return_read (q := q) (t := (0 : Fin 2)) j β basis site φ_L tune_L
       r m₀ rawRates K₁p A₀ (by simpa only [hparK1p] using hactual₀) coverXP_L hroomsA₀ hovA₀ hmany
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
-      (by rw [hparK1p]; exact hwidth) R_harm fixed₀ prestateDrivenGrowth hrecStd₀ k hk a z hz
+      (by rw [hparK1p]; exact hwidth) R_harm fixed₀ twoBandDrivenGrowth hrecStd₀ k hk a z hz
     simpa only [hparK1p, hcoarsePos, hfeeEq₀] using hraw
   have hvelY₁_d0 := hvelY_k 1 (by decide)
   have hvelY₂_fine : ∀ a z, z ∈ site.obs a →
@@ -1381,7 +1380,7 @@ private theorem tb_stage0_split_and_velocities
     have hraw := enlarged_band0_highOrder_return_modeVelocityWindow (q := q) (t := (0 : Fin 2)) j β basis
       site φ_L tune_L r m₀ rawRates K₁p A₀ coverXP_L hroomsA₀ hovA₀ hmany
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
-      (by rw [hparK1p]; exact hwidth) R_harm J₂₁ fixed₀_J₂₁ prestateDrivenGrowth mixedRate₀_J₂₁
+      (by rw [hparK1p]; exact hwidth) R_harm J₂₁ fixed₀_J₂₁ twoBandDrivenGrowth mixedRate₀_J₂₁
       hrecJ₂₁ hmultiJ₂₁ a z hz
     simpa only [hparK1p, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] using hraw
   have hvelY_J₂₁_d0 : ∀ a z, z ∈ site.obs a →
@@ -1413,7 +1412,7 @@ private theorem tb_stage0_split_and_velocities
       rw [hsrc0Loss]
       exact (add_le_add hP1Loss hP1Loss).trans (le_add_of_nonneg_right bot_le)
     have hmodeLoss := enlargedBand0HighOrderModeRate_loss_le (q := q) (t := (0 : Fin 2)) j β basis
-      site r m₀ rawRates K₁p hCnt R_harm J₂₁ fixed₀_J₂₁ prestateDrivenGrowth mixedRate₀_J₂₁
+      site r m₀ rawRates K₁p hCnt R_harm J₂₁ fixed₀_J₂₁ twoBandDrivenGrowth mixedRate₀_J₂₁
       hgrowth hmixedLoss
     rw [enlargedBand0HighOrderModeRate_eq_pre] at hmodeLoss
     have hslot1Eq : ((bookOf K₁p).2 1).loss = ((bookOf cost₁).2 1).loss := congrArg ForcingSeedRate.loss hearly.2.2.1
@@ -1455,12 +1454,12 @@ private theorem tb_stage1_split_and_velocities
       prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ (pricesOf K) cutsₛ
     let cellCount₀ := enlargedHistoryCellRate «ι» n R_harm (pricesOf cost₁).primaryCount
     let src₀ := ((bookOf cost₁).1 0).positiveRate
-    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ prestateDrivenGrowth
+    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ twoBandDrivenGrowth
     let extra₀ := (pricesOf cost₁).chart 0 * (cellCount₀.times rate₀).coefficient
     let middle₁ := historyFineReturnBook cost₁ 0 extra₀
     let cellCount₁ := enlargedHistoryCellRate «ι» n R_harm (pricesOf middle₁).primaryCount
     let src₁ := ((bookOf middle₁).1 1).positiveRate
-    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ prestateDrivenGrowth
+    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ twoBandDrivenGrowth
     let extra₁ := (pricesOf middle₁).chart 1 * (cellCount₁.times rate₁).coefficient
     let last₁ := historyFineReturnBook middle₁ 1 extra₁
     let K₁p := twoTierCost₁Padded (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
@@ -1478,7 +1477,7 @@ private theorem tb_stage1_split_and_velocities
       j β basis (ratesₛ 1) J₂ depthₛ ((pricesOf middle₁).det 1)).choose_spec.choose.coefficient
     let mixedRate₁_J₂ := seedRate₁.times (ForcingSeedRate.fixed slotCoeff₁)
     let P₃_J₂ := enlargedBand0HighOrderModeRatePre (q := q) j β basis site.atlas win r m₀ rawRates
-      mid₁p 1 R_harm J₂ fixed₁_J₂ prestateDrivenGrowth mixedRate₁_J₂
+      mid₁p 1 R_harm J₂ fixed₁_J₂ twoBandDrivenGrowth mixedRate₁_J₂
     let gain₁ := (exists_rawWord_native_velocity_price_of_germ (κ := Reg) («ι» := «ι») (q := q) (M := M)
       j β basis (ratesₛ 1) J₂ depthₛ ((pricesOf middle₁).det 1)).choose
     P₂_J₂₁.loss ≤ ((bookOf cost₁).2 1).loss →
@@ -1486,7 +1485,7 @@ private theorem tb_stage1_split_and_velocities
       (hleftY : Neon2TwoScale.HasOnlyLeftLabels A₀.output)
       (G₁ : RegisteredGridSpectrum live_L U A₀.output U 1 Cut) (win₀ : Cut → Set M)
       (pkg₁ : EnlargedBand0ReceiptStage (q := q) (t := 1) j β basis site φ_L tune_L r m₀
-        rawRates mid₁p origin coarse idx R_harm J₂ fixed₁ fixed₁_J₂ prestateDrivenGrowth G₁ win₀),
+        rawRates mid₁p origin coarse idx R_harm J₂ fixed₁ fixed₁_J₂ twoBandDrivenGrowth G₁ win₀),
       (L' : ℝ) ≤ (cost₁.primaryCount.loss : ℝ) * τ →
       site.exponent = fine →
       (coarse : ℝ) = Real.sqrt (site.amplitude ^ e) →
@@ -1536,7 +1535,7 @@ private theorem tb_stage1_split_and_velocities
     hgain1Cap hinj₁ hov₁ hbody₁ hmask₁ hsrcBody₁ hpal₁ hpartWin₁ hrooms₁ hcarrier1 hvelU₁ hvelY₁ hvelU_J₂₁ hvelY_J₂₁
   have hparEq := twoTier_same_sampling_eq (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hearly := twoTier_padded_preserves_early_stages (q := q) j β basis site.atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
-  have hgrowth : prestateDrivenGrowth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0) := prestateDrivenGrowth_le_budget n r
+  have hgrowth : twoBandDrivenGrowth ≤ ((2 * depthₛ + 3 : ℕ) : ℝ≥0) := twoBandDrivenGrowth_le_budget n r
   let coverXP_L := enlargePrimaryCover live_L coverU C L' hCU hLU
   have hselA₀ : ∀ a, ∃ (b : «ι») (alphabet : Finset Reg) (O : Set X),
       A₀.output.label a ∈ selectedReturnWordSet alphabet 2 O (live_L.forcing U U U 0 b) := by
@@ -1686,7 +1685,7 @@ private theorem tb_stage1_split_and_velocities
     intro a z hz
     have hraw := enlarged_zeroMean_stage1_return_window (q := q) j β basis site φ_L tune_L r m₀ rawRates
       mid₁p middle₁ samp hparMid
-      hearly.2.2.2.2.2.2.1 rfl rfl rfl hCnt R_harm fixed₁ prestateDrivenGrowth hgrowth A₁ hA₁cnt hactual₁
+      hearly.2.2.2.2.2.2.1 rfl rfl rfl hCnt R_harm fixed₁ twoBandDrivenGrowth hgrowth A₁ hA₁cnt hactual₁
       coverXP_L hroomsA₁ hovA₁ hmany hloss origin coarse idx hinjA₁ hsrcBodyA₁ hwidth hrecStd₁ a z hz
     simpa only [hcoarsePos] using hraw
   have hvelZ₂_fine : ∀ a z, z ∈ site.obs a →
@@ -1700,13 +1699,13 @@ private theorem tb_stage1_split_and_velocities
     have hraw := enlarged_band0_highOrder_return_modeVelocityWindow (q := q) (t := (1 : Fin 2)) j β basis
       site φ_L tune_L r m₀ rawRates mid₁p A₁ coverXP_L hroomsA₁ hovA₁ hmany
       (by rw [hparMid]; exact hloss) origin coarse idx hinjA₁ hsrcBodyA₁
-      (by rw [hparMid]; exact hwidth) R_harm J₂ fixed₁_J₂ prestateDrivenGrowth mixedRate₁_J₂
+      (by rw [hparMid]; exact hwidth) R_harm J₂ fixed₁_J₂ twoBandDrivenGrowth mixedRate₁_J₂
       hrecJ₂ hmultiJ₂ a z hz
     simpa only [hparMid, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] using hraw
   -- Exact loss bound via UNPADDED `middle₁` (ZERO padding contamination!)
   have hP₃Loss : P₃_J₂.loss ≤ ((bookOf cost₁).2 2).loss := by
     have hP3Eq : P₃_J₂ = enlargedBand0HighOrderModeRatePre (q := q) j β basis site.atlas win r m₀ rawRates
-        middle₁ 1 R_harm J₂ fixed₁_J₂ prestateDrivenGrowth mixedRate₁_J₂ := by
+        middle₁ 1 R_harm J₂ fixed₁_J₂ twoBandDrivenGrowth mixedRate₁_J₂ := by
       unfold P₃_J₂ enlargedBand0HighOrderModeRatePre
       dsimp only [Fin.castSucc_one]
       rw [hearly.2.2.2.2.2.2.1]
@@ -1733,7 +1732,7 @@ private theorem tb_stage1_split_and_velocities
       rw [hsrc1Eq, hsrc1Form]
       exact (add_le_add hP1Loss hP2Loss).trans (le_add_of_nonneg_right bot_le)
     have hmodeLoss := enlargedBand0HighOrderModeRate_loss_le (q := q) (t := (1 : Fin 2)) j β basis
-      site r m₀ rawRates middle₁ hCnt R_harm J₂ fixed₁_J₂ prestateDrivenGrowth mixedRate₁_J₂
+      site r m₀ rawRates middle₁ hCnt R_harm J₂ fixed₁_J₂ twoBandDrivenGrowth mixedRate₁_J₂
       hgrowth hmixed1Loss
     rw [enlargedBand0HighOrderModeRate_eq_pre] at hmodeLoss
     rw [hP3Eq]
@@ -1869,12 +1868,12 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
       prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ (pricesOf K) cutsₛ
     let cellCount₀ := enlargedHistoryCellRate «ι» n R_harm (pricesOf cost₁).primaryCount
     let src₀ := ((bookOf cost₁).1 0).positiveRate
-    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ prestateDrivenGrowth
+    let rate₀ := historyFineSingleRate src₀ (quarticFeedbackBase m₀ depthₛ 0) fixed₀ twoBandDrivenGrowth
     let extra₀ := (pricesOf cost₁).chart 0 * (cellCount₀.times rate₀).coefficient
     let middle₁ := historyFineReturnBook cost₁ 0 extra₀
     let cellCount₁ := enlargedHistoryCellRate «ι» n R_harm (pricesOf middle₁).primaryCount
     let src₁ := ((bookOf middle₁).1 1).positiveRate
-    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ prestateDrivenGrowth
+    let rate₁ := historyFineSingleRate src₁ (quarticFeedbackBase m₀ depthₛ 1) fixed₁ twoBandDrivenGrowth
     let extra₁ := (pricesOf middle₁).chart 1 * (cellCount₁.times rate₁).coefficient
     let K₁p := twoTierCost₁Padded (q := q) j β basis A win r m₀ rawRates cost₁ extra₀ extra₁ C_P
     let mid₁p := twoTierMiddle₁Padded (q := q) j β basis A win r m₀ rawRates cost₁ extra₀ extra₁ C_P
@@ -1888,7 +1887,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
       j β basis (ratesₛ 0) J₂₁ depthₛ ((pricesOf cost₁).det 0)).choose_spec.choose.coefficient
     let mixedRate₀_J₂₁ := seedRate₀.times (ForcingSeedRate.fixed slotCoeff₀)
     let modeRate₀_J₂₁ := enlargedBand0HighOrderModeRatePre (q := q) j β basis A win r m₀ rawRates
-      K₁p 0 R_harm J₂₁ fixed₀_J₂₁ prestateDrivenGrowth mixedRate₀_J₂₁
+      K₁p 0 R_harm J₂₁ fixed₀_J₂₁ twoBandDrivenGrowth mixedRate₀_J₂₁
     let P₂_J₂₁ := meanRate₀_J₂₁.plus modeRate₀_J₂₁
     let mask₁ := ForcingSeedRate.fixed (carrierObservationCutoffPrice A J₂₁)
     let seedRate₁ := (foldedPhysicalSeedRate j J₂₁ 1 mask₁ P₁_J₂₀ P₂_J₂₁ ((bookOf mid₁p).2 2) 1).positiveRate
@@ -1896,7 +1895,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
       j β basis (ratesₛ 1) J₂ depthₛ ((pricesOf middle₁).det 1)).choose_spec.choose.coefficient
     let mixedRate₁_J₂ := seedRate₁.times (ForcingSeedRate.fixed slotCoeff₁)
     let P₃_J₂ := enlargedBand0HighOrderModeRatePre (q := q) j β basis A win r m₀ rawRates
-      mid₁p 1 R_harm J₂ fixed₁_J₂ prestateDrivenGrowth mixedRate₁_J₂
+      mid₁p 1 R_harm J₂ fixed₁_J₂ twoBandDrivenGrowth mixedRate₁_J₂
     let limit : Pos := (exists_twoBand_enlarged_entry_limit (q := q) j β basis A win r m₀ rawRates
       kernels cost₁ R_harm fixed₀ fixed₁ C_P C_M (rawCost₀.meanError 0) fraction J₂ P₁_J₂₀ P₂_J₂₁ P₃_J₂).choose
     let site := reachedMixedPhysicalSite A B centers s hs g Fstar smooth μ hμ hμ₁ r samp p windows
@@ -1952,7 +1951,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
               (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
           Nonempty (EnlargedBand0ReceiptStage (q := q) (t := 0) j β basis site φ_L tune_L r m₀
             rawRates K₁p origin coarse (fun c : Cuts => c.val.2) R_harm J₂₁ fixed₀ fixed₀_J₂₁
-            prestateDrivenGrowth G₀ win₀)) →
+            twoBandDrivenGrowth G₀ win₀)) →
         -- Stage 1 (`G₁ = thirdPriceGrid`) oracles (ZERO `live_L.uses`!)
         (∀ (box : Finset (Fin n → ℤ))
             (enough : ∀ a x, x ∈ tsupport (A.part a) →
@@ -1983,7 +1982,7 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
                 (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
             Nonempty (EnlargedBand0ReceiptStage (q := q) (t := 1) j β basis site φ_L tune_L r m₀
               rawRates mid₁p origin coarse (fun c : Cuts => c.val.2) R_harm J₂ fixed₁ fixed₁_J₂
-              prestateDrivenGrowth G₁ win₀)) →
+              twoBandDrivenGrowth G₁ win₀)) →
         -- Stage-2 Band-1 producer consuming global unit `ForcingJet J₂ d₀` on `A_tight⁻¹ • E_40`!
         (∀ (box : Finset (Fin n → ℤ))
             (enough : ∀ a x, x ∈ tsupport (A.part a) →
@@ -2010,8 +2009,8 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
             (∀ o : «ι», ForcingJet J₂ coarse (site.chart o).target (site.obs o)
               (chartTensorField (site.chart o) T_unit.val) 1) →
             ∃ (φ_R : Reg → M → ℝ) (tune_R : Reg → ℝ),
-              let φ_both := Neon2RoomToPrimary.mergeLeftRightPhases φ_L φ_R
-              let tune_both := Neon2RoomToPrimary.mergeLeftRightWaves tune_L tune_R
+              let φ_both := mergeLeftRightPhases φ_L φ_R
+              let tune_both := mergeLeftRightWaves tune_L tune_R
               let live_both := site.withMaterialPhases φ_both tune_both
               let coverU_both := cover_withMaterialPhases_transport site φ_L φ_both tune_L tune_both coverU
               ∃ (P₀ V₀ Z₀ : Weight) (coverP₀ : MixedPrimaryCover live_both P₀) (K_P0 L_P0 ε₀ : ℝ),
@@ -2197,8 +2196,8 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
     hMarginP₀, hvelP₀_1, mean₀_R, hval₀, hcarrierR, hstage2Oracles⟩ :=
     hStage2Producer box enough A₀.output A₁.output hA₀ord hA₁ord hleftY hleftZ hA₀car hA₁car
       hvelY₂_fine hvelZ₂_fine hTunitJet
-  let φ_both := Neon2RoomToPrimary.mergeLeftRightPhases φ_L φ_R
-  let tune_both := Neon2RoomToPrimary.mergeLeftRightWaves tune_L tune_R
+  let φ_both := mergeLeftRightPhases φ_L φ_R
+  let tune_both := mergeLeftRightWaves tune_L tune_R
   let live_both := site.withMaterialPhases φ_both tune_both
   let coverU_both := cover_withMaterialPhases_transport site φ_L φ_both tune_L tune_both coverU
   let coverXP_both := enlargePrimaryCover live_both coverU_both C L' hCU hLU
@@ -2209,20 +2208,20 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
   have hvelU₁_both : ∀ a z, z ∈ site.obs a →
       live_both.observedVelocityWindow U a order₁ meshFine ((bookOf K₂).2 0) τ 0 z := by
     intro a z hz; rw [hdom.1]
-    exact (Neon2RoomToPrimary.observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
+    exact (observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
       U hleftLabelsU a order₁ meshFine ((bookOf cost₁).2 0) τ 0 z).2 (hvelU₁_fine a z hz)
   have hvelU₂_both : ∀ a z, z ∈ site.obs a →
       live_both.observedVelocityWindow U a order₂ meshFine ((bookOf K₂f).2 0) τ 0 z := by
     intro a z hz; rw [hdom.2.1]
-    exact (Neon2RoomToPrimary.observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
+    exact (observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
       U hleftLabelsU a order₂ meshFine ((bookOf cost₁).2 0) τ 0 z).2 (hvelU₂_fine a z hz)
   have hvelY₂_both : ∀ a z, z ∈ site.obs a →
       live_both.observedVelocityWindow A₀.output a order₂ meshFine ((bookOf middle₁).2 1) τ 1 z := fun a z hz =>
-    (Neon2RoomToPrimary.observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
+    (observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
       A₀.output hleftY a order₂ meshFine ((bookOf middle₁).2 1) τ 1 z).2 (hvelY₂_fine a z hz)
   have hvelZ₂_both : ∀ a z, z ∈ site.obs a →
       live_both.observedVelocityWindow A₁.output a order₂ meshFine ((bookOf last₁).2 2) τ 2 z := fun a z hz =>
-    (Neon2RoomToPrimary.observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
+    (observedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R
       A₁.output hleftZ a order₂ meshFine ((bookOf last₁).2 2) τ 2 z).2 (hvelZ₂_fine a z hz)
   have hvelP₀_2 : ∀ a z, z ∈ site.obs a →
       live_both.observedVelocityWindow P₀ a order₂ meshFine ⟨C_P, cost₁.primary.loss⟩ τ 0 z :=
