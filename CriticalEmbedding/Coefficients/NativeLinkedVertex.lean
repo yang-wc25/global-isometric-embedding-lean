@@ -1,6 +1,8 @@
 import CriticalEmbedding.Coefficients.NestedLinkedVertices
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
-import CriticalEmbedding.Coefficients.NativeLinkedFullSystem
+import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
+import CriticalEmbedding.Coefficients.NativeRetainedResolutionNodes
+import CriticalEmbedding.Coefficients.FullEnergyNormalOperators
 
 /-! Compare the two signed normal operators on the actual linked cover.
 The small component supplies the domain on the orientation sheet. The full
@@ -36,7 +38,7 @@ open CategoryTheory CategoryTheory.Limits NestedNormalFlags NormalChains LocalRe
 
 private def linkedCalibrationOf {d₀ : ReadingSquare}
     (hSmall : d₀.readA)
-    {L W : Type} [Preorder L] [Preorder W]
+    {L W : Type} {hL : Preorder L} {hW : Preorder W}
     {B : W →o Carrier d₀.υ d₀.Q}
     {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (d₀.q y.val)}
     {right : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w))}
@@ -52,8 +54,10 @@ private def linkedCalibrationOf {d₀ : ReadingSquare}
             (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
         CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) V hx)
     (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region d₀.υ d₀.H (B w)) j)) :
-    LinkedCalibration L d₀.labels W :=
-  LinkedCalibration.mk d₀.X d₀.Y d₀.P d₀.Q d₀.τ d₀.υ d₀.G d₀.H
+    @LinkedCalibration L d₀.labels W hL _ hW := by
+  letI := hL
+  letI := hW
+  exact LinkedCalibration.mk d₀.X d₀.Y d₀.P d₀.Q d₀.τ d₀.υ d₀.G d₀.H
     (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms) B r s d₀.φ d₀.f d₀.pres d₀.equiv
     sends lands d₀.involA d₀.freeA d₀.k d₀.p d₀.q d₀.u d₀.v d₀.nearA nb
     d₀.packetA.val right hSmall rightReads changeRoom off
@@ -191,8 +195,6 @@ local notation "prim₂" => fullEnergyPrimitive (f := f) (lo := lo) (hi := hi) (
   hR hf hs metric hn inj η frames P₀ S
 local notation "ent₁" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
-local notation "ent₂" => linkedFullOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 
 local notation "comm₂" => (show τ ≫ φ=φ ≫ υ from TopCat.ext fun _ => rfl)
@@ -222,6 +224,10 @@ def linkedCalibration : LinkedCalibration L JM JJ :=
       (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
     off₂
+
+attribute [local irreducible] linkedCalibration
+  MatchedRoomEntryTransport.ReadingSquare.packetA
+  MatchedRoomEntryTransport.ReadingSquare.systemA
 
 local notation "coupled" => linkedCalibration (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S

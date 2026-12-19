@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeRetainedResolutionComparison
-import CriticalEmbedding.Coefficients.NativeLinkedEvaluation
-import CriticalEmbedding.Coefficients.NativeLinkedRoomHomology
+import CriticalEmbedding.Coefficients.NativeLinkedActualPair
+import CriticalEmbedding.Coefficients.NativeLinkedVertex
+import CriticalEmbedding.Coefficients.NestedLinkedHomology
 import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
 import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
 import CriticalEmbedding.Coefficients.RetainedThomHomology
@@ -212,6 +213,8 @@ def saturated_chain_homotopy : _root_.Homotopy (tS ≫ smMap ≫ pushP) (tL ≫ 
   (wire).thomComparison offS (fullFlip_squared full μ) (fullFlip_free full μ) rs₂ slicePair
     (actual_pair (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c R)
+
+attribute [local irreducible] saturated_chain_homotopy
 
 theorem mixed_resolution_augmentation (k : ℕ) : IsIso (HomologicalComplex.homologyMap (augmentation τ N) k) := by
   exact RetainedResolution.mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code)

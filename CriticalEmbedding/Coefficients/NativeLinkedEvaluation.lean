@@ -1,7 +1,8 @@
 import CriticalEmbedding.Coefficients.NativeLinkedVertex
+import CriticalEmbedding.Coefficients.NativeLinkedFullSystem
 import CriticalEmbedding.Coefficients.NestedLinkedEvaluation
 import CriticalEmbedding.Coefficients.NestedLinkedHomology
-import CriticalEmbedding.Coefficients.NativeRetainedPairPresentation
+import CriticalEmbedding.Coefficients.NativeLinkedActualPair
 
 /-! Compare the two global evaluations on the zero-polynomial resolution.
 The pair map on the small side is the actual inclusion of the retained
@@ -172,11 +173,6 @@ full parameter pair. -/
 def linked_chain_homotopy := (both).comparison
 
 theorem linked_homology_square (k : ℕ) : (both).agrees k := (both).homology k
-
-theorem actual_pair : slicePair=retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-    (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R := by
-  refine evaluationPairEq _ _ ?_
-  exact TopCat.ext fun _ => rfl
 
 /-- The resulting equality uses the original retained-pair arrow. -/
 theorem original_linked_square (k : ℕ) :

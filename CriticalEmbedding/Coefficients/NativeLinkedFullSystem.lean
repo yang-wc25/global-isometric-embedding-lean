@@ -1,6 +1,4 @@
 import CriticalEmbedding.Coefficients.FullEnergyNormalOperators
-import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
-import CriticalEmbedding.Coefficients.NativeRetainedResolutionNodes
 import CriticalEmbedding.Coefficients.NestedEvaluationNaturality
 import CriticalEmbedding.Coefficients.NestedEvaluationVertices
 
@@ -95,12 +93,11 @@ open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation Marked
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => rectangleAmbientGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' ambientGood)
+local notation "remaining" => remainingEnergyParameters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+local notation "ambientGood" => normalRoomAmbientGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
+local notation "trueGood" => (normalRoomRestriction (X := Sphere × Pol) remaining ambientGood)
 
 open IntegralOrientationCover
 local notation "cDim" => (n+1-n/20)
@@ -117,30 +114,20 @@ variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞
   (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
     (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
 
-local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
-  (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
-  x «D» raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
-
 open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
   ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
 open CategoryTheory MarkedSliceProduct
-local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
-local notation "retainedZeroSet" => ((smallBad)ᶜ : Set Sphere)
-local notation "smallG" => rectangleZeroGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "smallGood" => ((Subtype.val : ↥retainedZeroSet → Sphere) ⁻¹' smallG)
-open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
+open MarkedRectangleRestrictions NormalSlicePatches
   CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
-local notation "inclP" => rectangleZeroInclusion (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
+local notation "full" => normalRoomAtlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s b hf hs metric hn inj η frames
+local notation "μ" => normalRoomChosenMark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
-local notation "ν" => ContinuousMap.comp μ inclD
-local notation "φ" => TopCat.ofHom (globalLift full ν μ inclD (fun _ => rfl))
-local notation "τ" => fullFlip full ν
-local notation "υ" => fullFlip full μ
+local notation "υ" => normalRoomDeck (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 namespace MatchedEnergyRoom
 
@@ -150,13 +137,13 @@ attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTang
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
 
-local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
 
-local notation "X₂" => (Atlas.PullbackTotal full μ)
-variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+local notation "X₂" => normalRoomLift (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+variable (P₀ : normalRoomPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
 open NestedCarrierResolution
 local notation "JJ" => FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code)
