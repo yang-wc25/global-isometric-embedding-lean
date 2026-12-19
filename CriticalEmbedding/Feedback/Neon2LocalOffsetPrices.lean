@@ -91,7 +91,7 @@ theorem raw_movement_bill_of_margin
     rw [zpow_neg, show -(3 : ℝ) / 2 = -(3 / 2 : ℝ) by ring, Real.rpow_neg hδ.le, hδ32]
     have hu3pos : 0 < u ^ 3 := pow_pos hu 3
     have hd3pos : 0 < (Real.sqrt δ) ^ 3 := pow_pos (Real.sqrt_pos.mpr hδ) 3
-    rw [← div_eq_mul_inv, inv_le_div_iff₀ hu3pos hd3pos]
+    rw [← div_eq_mul_inv, ← one_div, div_le_div_iff₀ hu3pos hd3pos]
     simpa only [one_mul, mul_comm] using hcube
   have hδpow :
       δ ^ (-(3 : ℝ) * (i.val : ℝ) / 2) * (u ^ 3)⁻¹ ≤
@@ -364,6 +364,7 @@ end Section1RawSlowAndExponents
 
 section Section2GeneralKStrainAndLocalPrices
 
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 250000
@@ -506,9 +507,11 @@ private theorem varying_complement_strain_of_speed
   have uc : (u : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hu
   change _ = carrier x * ((χ x : ℂ) * (Complex.I * 2) * ((ξ v : ℂ) - (L t : ℂ)) +
     (u : ℂ) ^ 2 * ((χ x : ℂ) * (homogeneousStress j G e x k : ℂ) + (fderiv ℝ χ x v : ℂ)))
-  field_simp [uc, L] <;> ring
+  field_simp [uc, L]
+  ring
 
-omit [BoundarylessManifold IM M] [T2Space M] [CompactSpace M] in
+omit [BoundarylessManifold IM M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] in
 /-- **General-`k` (`0 < k`) Exact Strain Error Identity**:
 Extends `MaterialHaarRoom.ordinary_double_kernel_strain_error` to ANY harmonic `k : ℤ` (`0 < k`)
 satisfying `(k : ℝ) * u^2 = 2 * wave l`. -/
@@ -654,6 +657,7 @@ theorem local_dilatedJet {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
       have hcomp := ((regular.contDiffAt (opΩ.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.comp z haff
       have hsc : (fderiv ℝ g (c + d • z)).comp sc = d • fderiv ℝ g (c + d • z) := by
         ext v; simp [sc]
+      change fderiv ℝ (g ∘ fun w : X ↦ c + d • w) z = _
       rw [hcomp.fderiv, hsc]
     have hdg_comp : ContDiffAt ℝ ∞ (fun y ↦ fderiv ℝ g (c + d • y)) Y :=
       (hdg.contDiffAt (opΩ.mem_nhds hmem)).comp Y (contDiffAt_const.add (contDiffAt_id.const_smul d))
@@ -682,12 +686,12 @@ private theorem local_difference_fderiv {F : Type*} [NormedAddCommGroup F] [Norm
     simp [smul_smul, hd.ne']
   · have he := ((((deriv.sub_const (g c)).sub
       ((fderiv ℝ g c).hasFDerivAt.const_smul d)).const_smul ((d⁻¹) ^ 2)).fderiv)
-    have scaled : (d⁻¹) ^ 2 * d = d⁻¹ := by field_simp
+    have scaled : (d ^ 2)⁻¹ * d = d⁻¹ := by field_simp
     have hf2 : materialSecondDifference d c g =
         (d⁻¹) ^ 2 • ((fun x ↦ g (c + d • x) - g c) - d • (fderiv ℝ g c : X → F)) := by
       funext x; simp [materialSecondDifference]
     rw [hf2, he]
-    simp [materialFirstDifference, smul_sub, smul_smul, scaled]
+    simp only [materialFirstDifference, smul_sub, smul_smul, inv_pow, scaled]
 
 private theorem local_mean_lipschitz {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (g : X → F) (Y : X) (atZero : g 0 = 0)
@@ -945,7 +949,7 @@ theorem local_ordinaryOffsetRemainder_cut_bound
       rcases a with _ | (idx | _)
       · exact hbase s (by omega)
       · have hf' : ContDiffAt ℝ ∞ (fderiv ℝ (f : X → ℂ)) Y :=
-          (f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) ≠ 0)).contDiffAt
+          (f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).contDiffAt
         have h1 := norm_iteratedFDeriv_clm_apply_const (𝕜 := ℝ) (c := axisₛ idx) (n := s) (x := Y)
           hf' (by simp)
         rw [norm_iteratedFDeriv_fderiv] at h1
@@ -963,7 +967,8 @@ theorem local_ordinaryOffsetRemainder_cut_bound
       have heq : ordinaryOffsetRemainder u 2 c A dir Γ f = fun y ↦ u • total y := by
         funext y
         simp only [ordinaryOffsetRemainder, total, Index, Fintype.sum_sum_type, Finset.univ_unique,
-          Finset.sum_singleton, Sum.elim_inl, Sum.elim_inr, g_idx, h_idx, Complex.real_smul]
+          Finset.sum_singleton, Sum.elim_inl, Sum.elim_inr, g_idx, h_idx, Complex.real_smul,
+          Complex.ofReal_ofNat]
         ring
       rw [heq, iteratedFDeriv_const_smul_apply' (htot_sm.of_le (by simp)), norm_smul,
         Real.norm_of_nonneg hu.le]
@@ -999,7 +1004,8 @@ theorem local_ordinaryOffsetRemainder_cut_bound
           fun y ↦ u • ∑ a : Index, g_idx a y * h_idx a y := by
         funext y
         simp only [ordinaryOffsetRemainder, Index, Fintype.sum_sum_type, Finset.univ_unique,
-          Finset.sum_singleton, Sum.elim_inl, Sum.elim_inr, g_idx, h_idx, Complex.real_smul]
+          Finset.sum_singleton, Sum.elim_inl, Sum.elim_inr, g_idx, h_idx, Complex.real_smul,
+          Complex.ofReal_ofNat]
         ring
       rw [heq]
       exact (ContDiffOn.sum fun a _ ↦ (hprod_smOn a).1.mul (hprod_smOn a).2).const_smul u
@@ -1155,7 +1161,7 @@ theorem exists_purchased_projection_fderiv_jet_price
     ((hproj_at x hx).differentiableAt (by simp)).hasFDerivAt
   have h2 : HasFDerivAt row (fderiv ℝ row x) x :=
     ((hsm.contDiffAt (opΩ.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
-  exact (h1.comp x h2).fderiv.symm
+  exact (h1.comp x h2).fderiv
 
 omit [BoundarylessManifold IM M] [T2Space M] [CompactSpace M] in
 /-- **Pre-State Local Price for `MaterialHaarRoom.slotOrdinaryOffsetSymbols`**:
@@ -1219,7 +1225,7 @@ theorem exists_ordinary_offset_symbols_local_price
   let β := field.angular.right pt
   let proj := fun x ↦ metricKernelProjection met (N₁.row x)
   have hproj_eq : ∀ x, metricKernelProjection (N₁.metric x) (N₁.row x) = proj x := fun x ↦ by
-    simp only [proj, hmet]
+    simp only [proj, met, hmet]
   have hproj_sm : ContDiffOn ℝ ∞ proj Ω :=
     contDiffOn_metricKernelProjection (fun _ ↦ met) N₁.row contDiffOn_const
       (N₁.rowSmooth.mono hΩdom) (fun _ _ ↦ hpos) (fun x hx ↦ N₁.onto x (hΩdom hx))
@@ -1244,12 +1250,12 @@ theorem exists_ordinary_offset_symbols_local_price
       calc
         (b : ℝ) ^ (m + 1) * ‖iteratedFDeriv ℝ (m + 1) N₁.row x‖
           = (b : ℝ) * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ (m + 1) N₁.row x‖) := by rw [pow_succ]; ring
-        _ ≤ 1 * B_row := mul_le_mul hb1 hd (by positivity) zero_le_one
+        _ ≤ 1 * B_row := mul_le_mul hb1 hd (mul_nonneg (pow_nonneg b.property.le m) (norm_nonneg _)) zero_le_one
         _ = B_row := one_mul _
   have hproj_jet : ForcingJet J b Ω (closedBall c R) proj C_proj :=
     hproj_fee b Ω (closedBall c R) N₁.row opΩ hball (fun x hx ↦ N₁.onto x (hΩdom hx))
       (N₁.rowSmooth.mono hΩdom) hrow_pos
-      (fun x hx ↦ let ⟨R_inv, hr, hn⟩ := hinv x hx; ⟨R_inv, by ext w; exact hr w, hn⟩)
+      (fun x hx ↦ let ⟨R_inv, hr, hn⟩ := hinv x hx; ⟨R_inv, ContinuousLinearMap.ext fun w ↦ hr w, hn⟩)
   have hβi (u : Fin 2) : ‖β u‖ ≤ Bβ := (norm_le_pi_norm β u).trans hβ
   have hmix_le (ζ η_v : StrongDual ℝ X) : ‖mixedStressCovector j_st ζ η_v‖ ≤ ‖ζ‖ * ‖η_v‖ * C_mix := by
     apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
@@ -1291,19 +1297,28 @@ theorem exists_ordinary_offset_symbols_local_price
               (mul_le_mul_of_nonneg_right (mul_le_mul hζ (hβi u) (norm_nonneg _) hBζ0) hCmix0) (by positivity)
         _ = Bζ * Bβ * C_mix * ‖q.val‖ * ‖T‖ := by ring
     refine ⟨?_, fun x ↦ ?_⟩
-    · calc
-        ‖L_read‖ ≤ ‖Complex.ofRealCLM.comp ((mixedStressCovector j_st ζ (β 0)).comp
-              (ContinuousLinearMap.apply ℝ Stress0 q.val))‖ +
-            ‖Complex.I * (s : ℂ)‖ * ‖Complex.ofRealCLM.comp ((mixedStressCovector j_st ζ (β 1)).comp
-              (ContinuousLinearMap.apply ℝ Stress0 q.val))‖ :=
-          (norm_add_le _ _).trans (add_le_add le_rfl (norm_smul_le _ _))
-        _ ≤ Bζ * Bβ * C_mix * ‖q.val‖ + 1 * (Bζ * Bβ * C_mix * ‖q.val‖) := by
-          have hIs : ‖Complex.I * (s : ℂ)‖ ≤ 1 := by
-            rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]; exact hs
-          exact add_le_add (hterm_norm 0) (mul_le_mul hIs (hterm_norm 1) (norm_nonneg _) zero_le_one)
-        _ = 2 * Bζ * Bβ * C_mix * ‖q.val‖ := by ring
+    · apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
+      intro T
+      let T0 := Complex.ofRealCLM.comp ((mixedStressCovector j_st ζ (β 0)).comp
+        (ContinuousLinearMap.apply ℝ Stress0 q.val))
+      let T1 := Complex.ofRealCLM.comp ((mixedStressCovector j_st ζ (β 1)).comp
+        (ContinuousLinearMap.apply ℝ Stress0 q.val))
+      have hIs : ‖Complex.I * (s : ℂ)‖ ≤ 1 := by
+        rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]; exact hs
+      change ‖T0 T + (Complex.I * (s : ℂ)) * T1 T‖ ≤ _
+      calc
+        ‖T0 T + (Complex.I * (s : ℂ)) * T1 T‖
+          ≤ ‖T0 T‖ + ‖(Complex.I * (s : ℂ)) * T1 T‖ := norm_add_le _ _
+        _ = ‖T0 T‖ + ‖Complex.I * (s : ℂ)‖ * ‖T1 T‖ := by rw [norm_mul]
+        _ ≤ ‖T0‖ * ‖T‖ + 1 * (‖T1‖ * ‖T‖) :=
+            add_le_add (T0.le_opNorm T)
+              (mul_le_mul hIs (T1.le_opNorm T) (norm_nonneg _) zero_le_one)
+        _ ≤ (Bζ * Bβ * C_mix * ‖q.val‖) * ‖T‖ + 1 * ((Bζ * Bβ * C_mix * ‖q.val‖) * ‖T‖) :=
+            add_le_add (mul_le_mul_of_nonneg_right (hterm_norm 0) (norm_nonneg _))
+              (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (hterm_norm 1) (norm_nonneg _)) zero_le_one)
+        _ = 2 * Bζ * Bβ * C_mix * ‖q.val‖ * ‖T‖ := by ring
     · simp only [MaterialHaarRoom.slotProjectedOrdinarySymbol, hproj_eq, hstress, L_read,
-        ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+        add_apply, smul_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply, smul_eq_mul]
   -- Smoothness and derivative bounds for `sym.1` and `sym.2.1`
   have hL_deriv (ζ : StrongDual ℝ X) (Bζ : ℝ) (hBζ0 : 0 ≤ Bζ) (hζ : ‖ζ‖ ≤ Bζ)
@@ -1330,7 +1345,7 @@ theorem exists_ordinary_offset_symbols_local_price
           mul_le_mul_of_nonneg_left hcomp (pow_nonneg b.property.le m)
       _ = ‖L_read‖ * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ (m + 1) proj x‖) := by ring
       _ ≤ (2 * Bζ * Bβ * C_mix * ‖q.val‖) * C_dproj :=
-          mul_le_mul hLn hdp (by positivity) (by positivity)
+          mul_le_mul hLn hdp (mul_nonneg (pow_nonneg b.property.le m) (norm_nonneg _)) (by positivity)
       _ = 2 * Bζ * Bβ * C_mix * C_dproj * ‖q.val‖ := by ring
   -- Smoothness and jet bound for `sym.2.2` via `PhysicalSourceRowGeometry.harmonic_connection`
   have hconn := geoRef.harmonic_connection opΩ hball hcG hG₀ le_rfl
@@ -1362,11 +1377,14 @@ theorem exists_ordinary_offset_symbols_local_price
       (ContinuousLinearMap.id ℝ (StrongDual ℝ Stress0)) ContinuousLinearMap.norm_id_le h1' h2
   have hγ_jet : ForcingJet J b Ω (closedBall c R) sym.2.2
       (2 * (2 : ℝ) ^ J * (C_conn / (b : ℝ)) * Bβ * C_proj * ‖q.val‖) := by
+    have hγ_nn : 0 ≤ (2 : ℝ) ^ J * (C_conn / (b : ℝ) * Bβ) * (C_proj * ‖q.val‖) :=
+      mul_nonneg (mul_nonneg (pow_nonneg zero_le_two J) (mul_nonneg (div_nonneg hCconn0 b.property.le) hBβ0))
+        (mul_nonneg hCp0 (norm_nonneg _))
     have h0 := (ForcingJet.linear opΩ hball Complex.ofRealCLM (hγ_term 0)).increase
-      (mul_le_of_le_one_left (by positivity) (by
+      (mul_le_of_le_one_left hγ_nn (by
         apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one; intro t; simp))
     have h1 := (ForcingJet.linear opΩ hball ((Complex.I * (s : ℂ)) • Complex.ofRealCLM) (hγ_term 1)).increase
-      (mul_le_of_le_one_left (by positivity) (by
+      (mul_le_of_le_one_left hγ_nn (by
         apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one; intro t
         change ‖Complex.I * (s : ℂ) * (t : ℂ)‖ ≤ 1 * ‖t‖
         rw [norm_mul, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Complex.norm_real,
@@ -1376,7 +1394,7 @@ theorem exists_ordinary_offset_symbols_local_price
     refine ForcingJet.congr opΩ hball (hsum.increase (le_of_eq (by ring))) ?_
     intro x _
     simp only [sym, MaterialHaarRoom.slotOrdinaryOffsetSymbols, hproj_eq, hstress, sharp,
-      ContinuousLinearMap.smul_apply, Complex.ofRealCLM_apply, smul_eq_mul, field, pt, β]
+      Pi.add_apply, Function.comp_apply, smul_apply, Complex.ofRealCLM_apply, smul_eq_mul, field, pt, β]
   -- Assemble smoothness and all 3 `OrdinaryOffsetCoefficientPriceOn` inequalities
   have hK1 : 2 * max 1 freq * Bβ * C_mix * C_dproj ≤ K_sym :=
     le_add_of_nonneg_right (by positivity)
