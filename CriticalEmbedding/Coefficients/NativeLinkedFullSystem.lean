@@ -144,10 +144,12 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
+set_option backward.isDefEq.respectTransparency true
+set_option linter.unusedSectionVars false
 open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
-attribute [local irreducible] normalEnergyProduct
+attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 

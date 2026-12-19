@@ -123,6 +123,8 @@ local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
+set_option backward.isDefEq.respectTransparency true
+set_option linter.unusedSectionVars false
 open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
@@ -175,19 +177,39 @@ local notation "JM" => MatchedNormalCarriers.Index τ υ φ inclP F
 local notation "ne₁" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
+set_option backward.isDefEq.respectTransparency false in
+private theorem linkedSends (l : L) :
+    MapsTo φ (smallN (getM l)).val.1 (fullN (getF l)).val.1 :=
+  send₂ l
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem linkedLands (l : L) :
+    MapsTo inclP (smallN (getM l)).val.2 (fullN (getF l)).val.2 :=
+  land₁ l
+
+private theorem calibratedSmall_reads :
+    Calibrated τ smallGood π₁ cDim prim₁ smallN ne₁ ent₁ := by
+  unfold calibratedSmall
+  exact small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
 include S in
 /-- Specialize the calibrated pair once. The target label of a link can be
 strictly larger than the original matched room. -/
-abbrev linkedCalibration : LinkedCalibration L JM JJ :=
+def linkedCalibration : LinkedCalibration L JM JJ :=
   LinkedCalibration.mk (TopCat.of X₁) (TopCat.of X₂) (TopCat.of ↥retainedZeroSet) (TopCat.of remaining)
-    τ υ smallGood trueGood smallN fullN getM getF φ inclP pres comm₂ send₂ land₁
+    τ υ smallGood trueGood smallN fullN getM getF φ inclP pres comm₂
+    (linkedSends (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    (linkedLands (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
     (fullFlip_squared full ν) (fullFlip_free full ν) cDim π₁ π₂ prim₁ prim₂ ne₁
     (fun j w => normalRoomNear (M := M) (n := n) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ j
       w.val.val.1 w.property)
     ent₁ ent₂
-    (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+    (calibratedSmall_reads (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
@@ -200,9 +222,9 @@ local notation "coupled" => linkedCalibration (f := f) (lo := lo) (hi := hi) (co
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 include S in
-abbrev linkedSmallPull := (coupled).smallPull
+def linkedSmallPull := (coupled).smallPull
 include S in
-abbrev linkedLargePull := (coupled).fullPull
+def linkedLargePull := (coupled).fullPull
 
 section LinkedStatements
 

@@ -154,6 +154,8 @@ local notation "τ" => fullFlip full ν
 local notation "υ" => fullFlip full μ
 
 namespace GlobalThom
+set_option linter.unusedSectionVars false
+attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
 open MatchedEnergyRoom
 
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone

@@ -234,11 +234,12 @@ namespace MatchedEnergyRoom
 
 -- Reuse the chart-space instances used by the rectangle and its
 -- primitive generator, including the full tangent product.
+set_option backward.isDefEq.respectTransparency true
 set_option linter.unusedSectionVars false
 
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
-attribute [local irreducible] normalEnergyProduct
+attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
@@ -251,6 +252,7 @@ open NestedCarrierResolution
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
   (l : FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+set_option backward.isDefEq.respectTransparency false in
 include l in
 private abbrev homologyRoomOfLink : MatchedEnergyRoom (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code)
