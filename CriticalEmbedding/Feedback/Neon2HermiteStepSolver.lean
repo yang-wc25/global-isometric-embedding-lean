@@ -2240,7 +2240,7 @@ private theorem slotOrdinaryDoubleKernelRemainder_contraction
     {K_sym C_proj M_drift B_row I_row freq Bβ cG G₀ Cχ M_AB M_ab : ℝ}
     (hKsym0 : 0 ≤ K_sym) (hCp0 : 0 ≤ C_proj) (hMdrift0 : 0 ≤ M_drift)
     (hf0 : 0 ≤ freq) (hβ0 : 0 ≤ Bβ) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hCχ0 : 0 ≤ Cχ)
-    (hMAB0 : 0 ≤ M_AB) (hMab0 : 0 ≤ M_ab)
+    (_hMAB0 : 0 ≤ M_AB) (_hMab0 : 0 ≤ M_ab)
     (b bχ u : Pos) (hb1 : (b : ℝ) ≤ 1) (hub : (u : ℝ) ≤ b) (hubχ : (u : ℝ) ≤ bχ) (hu1 : (u : ℝ) ≤ 1)
     {R Δ R₀ R_B F₀ E₀ : ℝ} (hR0 : 0 ≤ R) (hball : closedBall c R ⊆ P.window ∩ chart.target)
     (geoRef : PhysicalSourceRowGeometry j_st σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
@@ -2849,9 +2849,11 @@ private lemma AB_seminorm_box_bounds
       calc
         ∑ i : Fin 2, ((grid z.1 z.2).sup (schwartzSeminormFamily ℂ X ℂ)) (g_rows i)
           ≤ ∑ i : Fin 2, ((rect_in.sup (schwartzSeminormFamily ℂ X ℂ)) (g_rows i)) :=
-            Finset.sum_le_sum fun i _ ↦ Finset.sup_mono hgrid_sub (g_rows i)
+            Finset.sum_le_sum fun i _ ↦
+              Seminorm.finset_sup_apply_le (apply_nonneg _ _) fun p hp ↦
+                Seminorm.le_finset_sup_apply (hgrid_sub hp)
         _ ≤ ∑ _i : Fin 2, B_left * V := Finset.sum_le_sum fun i _ ↦ hg_le i
-        _ = 2 * B_left * V := by simp [Fin.sum_univ_two]; ring
+        _ = 2 * B_left * V := by simp; ring
     have hCdbl_le : C_dbl z.1 z.2 ≤ C_dbl_max :=
       Finset.single_le_sum (fun p _ ↦ hCdbl0 p.1 p.2) hz
     refine (hcost_AB z.1 z.2).trans ?_
@@ -2872,7 +2874,7 @@ private lemma AB_seminorm_box_bounds
     exact Seminorm.finset_sup_apply_le (by positivity) fun z hz ↦
       (le_add_of_nonneg_left (apply_nonneg (SchwartzMap.seminorm ℂ z.1 z.2) A)).trans (hAB_box z (hsub hz))
 
-omit [BoundarylessManifold IM M] [CompactSpace M] in
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] [T2Space M] [BoundarylessManifold IM M] [CompactSpace M] in
 private theorem single_step_AB_bounds
     (grid : ℕ → ℕ → Finset (ℕ × ℕ)) (C_dbl : ℕ → ℕ → ℝ) (hCdbl0 : ∀ k l, 0 ≤ C_dbl k l)
     (floor cap B_gram B_left : ℝ) (hBg0 : 0 ≤ B_gram) (hBl0 : 0 ≤ B_left) (J_in : ℕ)
@@ -2947,8 +2949,8 @@ private theorem single_step_AB_bounds
 omit [BoundarylessManifold IM M] [CompactSpace M] in
 private theorem single_step_solve_AB_ab
     (j_st : Stress0 ≃ₗ[ℝ] SymmetricSquare X)
+    (grid : ℕ → ℕ → Finset (ℕ × ℕ)) (C_dbl : ℕ → ℕ → ℝ) (hCdbl0 : ∀ k l, 0 ≤ C_dbl k l)
     (floor cap B_row I_row freq Bβ B_gram B_comp B_left : ℝ)
-    (hfloor : 0 < floor) (hcap : 0 ≤ cap)
     (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hf0 : 0 ≤ freq) (hβ0 : 0 ≤ Bβ)
     (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
     (J_in : ℕ)
@@ -2968,18 +2970,27 @@ private theorem single_step_solve_AB_ab
     (hβ : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
     (src : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) (V : ℝ)
     (hread :
-      let dbl := exists_slot_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
-        floor cap hfloor hcap
-      let grid : ℕ → ℕ → Finset (ℕ × ℕ) := dbl.choose
       let field := P.original j_slot
       let pt := (c, field.offset c + P.samplingRadius • t.val)
       let phys := field.angular.physical pt (field.inside c hc t)
       let tests : Fin 2 → (N₁.row c).ker := fun i ↦ ⟨field.angular.left pt i, (phys.2.1 i).1⟩
       let rect_in := registeredPrimaryRequest grid (registeredPrimarySectionSlots grid) J_in
-      RegisteredFineReading rect_in tests src V) :
-    let dbl := exists_slot_double_rows_rectangle (n := n) (M := M) (qFrame := qDim) (Vg := Stress0)
-      floor cap hfloor hcap
-    let C_dbl : ℕ → ℕ → ℝ := dbl.choose_spec.choose
+      RegisteredFineReading rect_in tests src V)
+    (hsolve_dbl :
+      let field := P.original j_slot
+      let pt := (c, field.offset c + P.samplingRadius • t.val)
+      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+        (field.frequency pt) (field.angular.right pt) (field.angular.left pt)
+      let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
+      let gap := 2 * (|spectralMinus (gramCross U) (gramDet U)| * ε)
+      ∀ g : Fin 2 → SchwartzMap X ℂ, ∃ A B : SchwartzMap X ℂ,
+        (∀ i : Fin 2, ∀ y : X,
+          physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y +
+            physicalOrdinaryStressRow 2 (fun a ↦ (starRingEnd ℂ) (pair.1 a i))
+              (fun a ↦ (starRingEnd ℂ) (pair.2 a i)) B y = g i y) ∧
+        ∀ k l : ℕ, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+          C_dbl k l * (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + ordinaryPhysicalRowPrice 2 U) ^ 2 *
+            (1 + gap⁻¹) * ∑ i : Fin 2, ((grid k l).sup (schwartzSeminormFamily ℂ X ℂ)) (g i)) :
     let C_mix : ℝ := ‖contractionKernelCovectorOperator j_st.toLinearMap‖
     let C_act : ℝ := 4 * ((J_in + 2 : ℕ) : ℝ) * (2 * freq * Bβ * C_mix * I_row * B_row) +
       (n : ℝ) * (2 * Bβ * C_mix)
@@ -3002,8 +3013,7 @@ private theorem single_step_solve_AB_ab
       (((Finset.Iic (J_in, J_in + 1)).sup (schwartzSeminormFamily ℝ X (StrongDual ℝ X))) b_cov ≤ K_ab * ε⁻¹ * V) ∧
       (∀ deg ≤ J_in, RegisteredProfileCosts J_in deg A B a b_cov (C_prof * ε⁻¹ * V)) := by
   classical
-  intro dbl C_dbl C_mix C_act box_big C_dbl_max K_AB K_ab C_prof field pt ξ
-  have hCdbl0 : ∀ k l, 0 ≤ C_dbl k l := dbl.choose_spec.choose_spec.1
+  intro C_mix C_act box_big C_dbl_max K_AB K_ab C_prof field pt ξ
   have hCmix0 : 0 ≤ C_mix := norm_nonneg (contractionKernelCovectorOperator j_st.toLinearMap)
   have hCact0 : 0 ≤ C_act := by positivity
   have hCdbl_max0 : 0 ≤ C_dbl_max := Finset.sum_nonneg fun z _ ↦ hCdbl0 z.1 z.2
@@ -3016,8 +3026,8 @@ private theorem single_step_solve_AB_ab
     have h2 : Module.finrank ℝ X = n := finrank_euclideanSpace_fin
     linarith
   obtain ⟨A, B, hG_at_tests, hAB_box, hA_sup, hB_sup⟩ :=
-    single_step_AB_bounds dbl.choose C_dbl hCdbl0 floor cap B_gram B_left hBg0 hBl0 J_in P j_slot c hc t
-      hε_pos hε1 cond src V hread (dbl.choose_spec.choose_spec.2 P j_slot c hc t hε_pos cond.hsep cond.hgauss)
+    single_step_AB_bounds grid C_dbl hCdbl0 floor cap B_gram B_left hBg0 hBl0 J_in P j_slot c hc t
+      hε_pos hε1 cond src V hread hsolve_dbl
   have hAB_sum :
       ((Finset.Iic (J_in + 1, J_in + 2)).sup (schwartzSeminormFamily ℂ X ℂ)) A +
       ((Finset.Iic (J_in + 1, J_in + 2)).sup (schwartzSeminormFamily ℂ X ℂ)) B ≤
@@ -3338,9 +3348,10 @@ theorem exists_single_step_hermite_solver
     hproj_fee b Ω (closedBall c R) N₁.row opΩ hball (fun x hx ↦ N₁.onto x (hΩdom hx))
       (N₁.rowSmooth.mono hΩdom) hrow_pos hinv_row
   obtain ⟨A, B, a, b_cov, hall_solved, hA_sup, hB_sup, ha_sup, hb_sup, hprof_out⟩ :=
-    single_step_solve_AB_ab j_st floor cap B_row I_row freq Bβ B_gram B_comp B_left
-      hfloor hcap hB0 hI0 hf0 hβ0 hBg0 hBc0 hBl0 J_in
+    single_step_solve_AB_ab j_st grid C_dbl hCdbl0 floor cap B_row I_row freq Bβ B_gram B_comp B_left
+      hB0 hI0 hf0 hβ0 hBg0 hBc0 hBl0 J_in
       P hmet hstress j_slot c hc t hε_pos hε1 cond paid b hfit_b hξ hβ src V hread
+      (dbl.choose_spec.choose_spec.2 P j_slot c hc t hε_pos cond.hsep cond.hgauss)
   have hsym_info := hsym_price P j_slot c t hmet hstress hord paid b hfit_b hb1 hball geoRef hξ hβ
   obtain ⟨nextBal, hnextEq, hnextSupp, heval_zero_off, hnextRead⟩ :=
     slotOrdinaryDoubleKernelRemainder_schwartz j_st P hmet hstress j_slot c t u hR0 hball geoRef
