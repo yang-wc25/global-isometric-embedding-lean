@@ -1,5 +1,5 @@
-import CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+import CriticalEmbedding.Feedback.HistoryFineReturnRead
 import CriticalEmbedding.Convergence.PhysicalReturnedVelocityTables
 
 /-!
@@ -50,7 +50,6 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
-open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 open CriticalEmbedding.Feedback.Neon2TwoScale
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -1050,26 +1049,6 @@ def EnlargedBand0AttenuatedHarmonicReceipts
       (u : ℝ) ^ 3 * f ≤ sourceₛ.value site.amplitude site.δ tauₛ t.val *
         site.amplitude ^ (-(growth : ℝ) * tauₛ) * (fixed : ℝ)
 
-theorem EnlargedBand0AttenuatedHarmonicReceipts.to_highOrder
-    {j : S ≃ₗ[ℝ] SymmetricSquare X}
-    {β : Module.Basis (Fin n) ℝ (StrongDual ℝ X)}
-    {basis : Module.Basis (Fin n) ℝ X}
-    {U V Z : Weight} {t : Fin 2}
-    {site : MixedPhysicalSite Reg «ι» n M} {phase : Reg → M → ℝ} {wave : Reg → ℝ}
-    {r m₀ : ℕ} {rawRates : Fin 3 → MixedInverseRates} {cost : NativeGridSeedCosts}
-    {A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates cost U V Z t.castSucc Cut}
-    {origin : «ι» → X} {mesh : Pos} {cellIdx : Cut → Fin n → ℤ}
-    {R_harm : ℝ≥0}
-    {keyOwner : Reg → «ι»} {keyCenter : Reg → E n} {keyScale : Reg → Pos} {P_mom : ℕ}
-    {J₂ : ℕ} {fixed growth : ℝ≥0}
-    (h : EnlargedBand0AttenuatedHarmonicReceipts (q := q) j β basis site phase wave r m₀ rawRates cost
-      A origin mesh cellIdx R_harm keyOwner keyCenter keyScale P_mom J₂ fixed growth) :
-    EnlargedBand0HighOrderHarmonicReceipts (q := q) j β basis site phase wave r m₀ rawRates cost
-      A origin mesh cellIdx R_harm J₂ fixed growth := by
-  intro a ha
-  obtain ⟨owner, domain, sample, u, f, h1, h2, h3, h4, h5, h6, h7, h8, h9, _, h11⟩ := h a ha
-  exact ⟨owner, domain, sample, u, f, h1, h2, h3, h4, h5, h6, h7, h8, h9, h11⟩
-
 /-- **Pointwise Attenuated Mode Window Transport**:
 Upgrades `MixedPhysicalWeight.returned_velocity_mode_window` to allow point-dependent native fees
 `fee a` at `(b, z)` and propagate `w_att * ∑_{key ∈ W.label a} fee a ≤ C_att * modeRate.value`
@@ -1268,7 +1247,6 @@ end AttenuatedReceiptsAndModeWindow
 #print axioms quarticSourcePrice_attenuated_le
 #print axioms quarticFoldedSourceRows_attenuated_seed
 #print axioms exists_rawWord_native_velocity_price_of_germ_on_subset
-#print axioms EnlargedBand0AttenuatedHarmonicReceipts.to_highOrder
 #print axioms returned_velocity_attenuated_mode_window
 #print axioms letterAttenuatedVelocityWindow_of_mean_and_modes
 

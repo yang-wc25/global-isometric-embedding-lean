@@ -466,6 +466,28 @@ local notation "X" => E n
 local notation "Word" => MixedIntegerWord Reg «ι» S (E n) n q
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
+/-- Forgetting pointwise attenuation from `EnlargedBand0AttenuatedHarmonicReceipts` recovers
+`EnlargedBand0HighOrderHarmonicReceipts`. -/
+theorem enlargedBand0AttenuatedHarmonicReceipts_to_highOrder
+    {j : S ≃ₗ[ℝ] SymmetricSquare X}
+    {β : Module.Basis (Fin n) ℝ (StrongDual ℝ X)}
+    {basis : Module.Basis (Fin n) ℝ X}
+    {U V Z : Weight} {t : Fin 2}
+    {site : MixedPhysicalSite Reg «ι» n M} {phase : Reg → M → ℝ} {wave : Reg → ℝ}
+    {r m₀ : ℕ} {rawRates : Fin 3 → MixedInverseRates} {cost : NativeGridSeedCosts}
+    {A : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates cost U V Z t.castSucc Cut}
+    {origin : «ι» → X} {mesh : Pos} {cellIdx : Cut → Fin n → ℤ}
+    {R_harm : ℝ≥0}
+    {keyOwner : Reg → «ι»} {keyCenter : Reg → E n} {keyScale : Reg → Pos} {P_mom : ℕ}
+    {J₂ : ℕ} {fixed growth : ℝ≥0}
+    (h : EnlargedBand0AttenuatedHarmonicReceipts (q := q) j β basis site phase wave r m₀ rawRates cost
+      A origin mesh cellIdx R_harm keyOwner keyCenter keyScale P_mom J₂ fixed growth) :
+    EnlargedBand0HighOrderHarmonicReceipts (q := q) j β basis site phase wave r m₀ rawRates cost
+      A origin mesh cellIdx R_harm J₂ fixed growth := by
+  intro a ha
+  obtain ⟨owner, domain, sample, u, f, h1, h2, h3, h4, h5, h6, h7, h8, h9, _, h11⟩ := h a ha
+  exact ⟨owner, domain, sample, u, f, h1, h2, h3, h4, h5, h6, h7, h8, h9, h11⟩
+
 /-- Pre-state stage attenuation multiplier absorbing `2 * max C_U (max C_V C_Z)` and the
 pre-state slot ratio `slot_sub.coefficient / offerₛ.2.coefficient` (`≥ 1`). -/
 def stageAttenuationFactor (C_U C_V C_Z : ℝ) (slotCoeff offerCoeff : ℝ≥0) : ℝ :=
@@ -656,12 +678,14 @@ theorem stage_band0_attenuated_return_window
     (1 ≤ t.val → ∀ key : Reg, ∀ o z, z ∈ site.obs o →
       LetterAttenuatedVelocityWindow live V o orderₛ P_mom d₀ (bookₛ.2 1) tauₛ 1
         keyOwner keyCenter keyScale key C_V z) →
-    ∀ k : Fin 3, t.castSucc < k → ∀ key : Reg, ∀ b z, z ∈ site.obs b →
+    ∀ k : Fin 3, t.castSucc < k → ∀ meanRate : ForcingSeedRate, (meanRate = cost.mean t ∨ A.mean.count = 0) →
+      ∀ key : Reg, ∀ b z, z ∈ site.obs b →
       LetterAttenuatedVelocityWindow live A.output b (quarticFeedbackSourceOrder m₀ depthₛ k)
-        P_mom d₀ fee tauₛ (t.val + 1) keyOwner keyCenter keyScale key C_stage z := by
+        P_mom d₀ (meanRate.plus ((ForcingSeedRate.fixed (pricesₛ.chart t)).times combined)) tauₛ (t.val + 1)
+        keyOwner keyCenter keyScale key C_stage z := by
   classical
   intro live depthₛ grade₀ orderₛ ratesₛ windowsₛ pricesₛ parsₛ tauₛ bookₛ offerₛ ret sourceₛ d₀
-    cellCount rate manyₛ combined fee C_stage hgainSubCap hUatt hVatt k later key b z hz
+    cellCount rate manyₛ combined fee C_stage hgainSubCap hUatt hVatt k later meanRate hmeanChoice key b z hz
   let N := quarticFeedbackSourceOrder m₀ depthₛ k
   let p := (site.chart b).symm z
   let w_att : ℝ := (keyAttenWeight site keyOwner keyCenter keyScale key p) ^ P_mom
@@ -995,27 +1019,55 @@ theorem stage_band0_attenuated_return_window
       owner domain samples body (fun a => (rows a).1.1) (fun a => (rows a).1.2)
       (pricesₛ.chart t) htrans combined tauₛ (t.val + 1) b z hz key feeA
       (fun a ha => (rows a).2.1 (occupied a ha)) spent hAttSum
-  obtain ⟨meanFee, paidMean, derivatives⟩ := A.mean.jets t rfl b z hz
-  have hmeanObs := finiteNormalMean_observed_jet live A.mean.summands b z hz
-  have hmeanJet :
-      ForcingJet N d₀ (site.chart b).target {z} (fun x => (fullIntegerVelocityOperators
-        (WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b))
-        (site.chart b) x none).1) (∑ u, meanFee u) ∧
-      ForcingJet N d₀ (site.chart b).target {z} (fun x => (fullIntegerVelocityOperators
-        (WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b))
-        (site.chart b) x none).2) (∑ u, meanFee u) := by
-    have htabM := WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b)
-    exact fullIntegerVelocityOperators_mean htabM (site.chart b)
-      (nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _) N d₀ (site.chart b).target {z}
-      (site.chart b).open_target
-      (Set.singleton_subset_iff.mpr (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz))
-      Subset.rfl (∑ u, meanFee u) paidMean.nonneg
-      (fun l hl y hy => by
-        rw [Set.mem_singleton_iff.mp hy]
-        exact hmeanObs l (∑ u, meanFee u) d₀ d₀.property.le le_rfl meanFee
-          (fun u => derivatives u l (hl.trans hbelow)))
-  exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le (∑ u, meanFee u)
-    hmeanJet paidMean hO hit hsub hmodes hmodesPays hmodesAtt
+  rcases hmeanChoice with rfl | hcnt0
+  · obtain ⟨meanFee, paidMean, derivatives⟩ := A.mean.jets t rfl b z hz
+    have hmeanObs := finiteNormalMean_observed_jet live A.mean.summands b z hz
+    have hmeanJet :
+        ForcingJet N d₀ (site.chart b).target {z} (fun x => (fullIntegerVelocityOperators
+          (WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b))
+          (site.chart b) x none).1) (∑ u, meanFee u) ∧
+        ForcingJet N d₀ (site.chart b).target {z} (fun x => (fullIntegerVelocityOperators
+          (WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b))
+          (site.chart b) x none).2) (∑ u, meanFee u) := by
+      let htabM := WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b)
+      exact fullIntegerVelocityOperators_mean htabM (site.chart b)
+        (nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _) N d₀ (site.chart b).target {z}
+        (site.chart b).open_target
+        (Set.singleton_subset_iff.mpr (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz))
+        Subset.rfl (∑ u, meanFee u) paidMean.nonneg
+        (fun l hl y hy => by
+          rw [Set.mem_singleton_iff.mp hy]
+          exact hmeanObs l (∑ u, meanFee u) d₀ d₀.property.le le_rfl meanFee
+            (fun u => derivatives u l (hl.trans hbelow)))
+    exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le (∑ u, meanFee u)
+      hmeanJet paidMean hO hit hsub hmodes hmodesPays hmodesAtt
+  · have hmeanZero : A.output.weight.mean = 0 := by
+      change (finiteNormalMean Finset.univ A.mean.summands).field = 0
+      ext y
+      simp only [finiteNormalMean, Pi.zero_apply]
+      have hE : IsEmpty (Fin A.mean.count) := by rw [hcnt0]; infer_instance
+      exact Finset.sum_eq_zero fun i _ => IsEmpty.elim hE i
+    have hmeanJet :
+        ForcingJet N d₀ (site.chart b).target {z} (fun x => (fullIntegerVelocityOperators
+          (WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b))
+          (site.chart b) x none).1) 0 ∧
+        ForcingJet N d₀ (site.chart b).target {z} (fun x => (fullIntegerVelocityOperators
+          (WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b))
+          (site.chart b) x none).2) 0 := by
+      let htabM := WeightCarrierTable.integer A.output.weight A.output.label (live.phase b) (live.wavelength b)
+      exact fullIntegerVelocityOperators_mean htabM (site.chart b)
+        (nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _) N d₀ (site.chart b).target {z}
+        (site.chart b).open_target
+        (Set.singleton_subset_iff.mpr (nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) _ _ hz))
+        Subset.rfl 0 le_rfl (fun l _ y _ => by
+          change (d₀ : ℝ) ^ l * ‖iteratedFDeriv ℝ (l + 1) (A.output.weight.mean ∘ (site.chart b).symm) y‖ ≤ 0
+          rw [hmeanZero]
+          change (d₀ : ℝ) ^ l * ‖iteratedFDeriv ℝ (l + 1) (fun _ : X => (0 : E (criticalDim n))) y‖ ≤ 0
+          rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0 : E (criticalDim n)), Pi.zero_apply, norm_zero, mul_zero])
+    have hmeanPays : meanRate.Pays site.amplitude site.δ tauₛ (t.val + 1) 0 :=
+      ⟨le_rfl, meanRate.value_nonneg site.positive.le hδPos.le tauₛ (t.val + 1)⟩
+    exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le 0
+      hmeanJet hmeanPays hO hit hsub hmodes hmodesPays hmodesAtt
 
 /-- **Cross-Stage (`A_R`, Band 1 `meshFine`, zero mean, all labels `2 ≤ card`) Attenuated Return Window**:
 Consumes `LetterAttenuatedVelocityWindow` for `U` and `P` on `live_both` at `(order₁, P_mom, meshFine)`
@@ -1390,7 +1442,7 @@ theorem stage_cross_attenuated_return_window
       ForcingJet order₂ meshFine (site.chart b).target {z} (fun x => (fullIntegerVelocityOperators
         (WeightCarrierTable.integer A_R.output.weight A_R.output.label (live.phase b) (live.wavelength b))
         (site.chart b) x none).2) 0 := by
-    have htabM := WeightCarrierTable.integer A_R.output.weight A_R.output.label (live.phase b) (live.wavelength b)
+    let htabM := WeightCarrierTable.integer A_R.output.weight A_R.output.label (live.phase b) (live.wavelength b)
     exact fullIntegerVelocityOperators_mean htabM (site.chart b)
       (nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _) order₂ meshFine (site.chart b).target {z}
       (site.chart b).open_target
@@ -1402,7 +1454,11 @@ theorem stage_cross_attenuated_return_window
         rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero l) (0 : E (criticalDim n)), Pi.zero_apply, norm_zero, mul_zero])
   have hmeanPays : (cost.mean 1).Pays site.amplitude site.δ tauₛ 2 0 :=
     ⟨le_rfl, (cost.mean 1).value_nonneg site.positive.le hδPos.le tauₛ 2⟩
-  have hbookEq : (cost.mean 1).plus ((ForcingSeedRate.fixed (pricesₛ.chart 1)).times manyₛ) = bookₛ.2 2 := rfl
+  have hbookEq : (cost.mean 1).plus ((ForcingSeedRate.fixed (pricesₛ.chart 1)).times manyₛ) = bookₛ.2 2 := by
+    dsimp only [bookₛ, prepaidGridBook, quarticSuccessiveSeedRates, manyₛ, sourceₛ, offer₁,
+      NativeGridSeedCosts.physicalAtlasPrices]
+    ext <;> simp [ForcingSeedRate.plus, ForcingSeedRate.times, ForcingSeedRate.fixed,
+      mixedActiveSeedRate] <;> ring
   rw [← hbookEq]
   exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le 0
     hmeanJet hmeanPays hO hit hsub hmodes hmodesPays hmodesAtt
