@@ -466,6 +466,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                   (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
                 let detPrice := commonMaterialDeterminantPrice (costs stage).determinant
                 let t := (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)
+                let t_big := (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 512)
                 let fee := quote.radialStageSourceFees geometry stage J (slow stage) (jointCost stage)
                 let d₀ : {v : ℝ // 0 < v} := ⟨Real.sqrt (state.amplitude ^ blockExponent stage),
                   Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
@@ -504,12 +505,12 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                   (∀ xm : M, (R xm).packet.window = Metric.ball (R xm).center t ∧
                     PurchasedNormalRowBounds (R xm).normal met (J₂ stage) (R xm).packet.window t
                       (R_row₂ stage) (K_reader stage) ∧
-                    ∃ h2t : 0 < 2 * t,
-                      WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
+                    ∃ h2t_big : 0 < 2 * t_big,
+                      WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
                         (R xm).normal.row (R_row₂ stage) ∧
-                      WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
+                      WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
                         (fderiv ℝ (R xm).normal.row) (R_row₂ stage) ∧
-                      WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
+                      WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
                         (R xm).normal.frame 2) ∧
                   -- Band-0 partition & full Band-0 certificates
                   (∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
@@ -1084,6 +1085,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         let par := parAt stage
         let J := ordersBand0 stage
         let t := (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)
+        let t_big := (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 512)
         let fee := feesBand0 stage
         let d₀ : {v : ℝ // 0 < v} := ⟨Real.sqrt (state.amplitude ^ blockExponent stage),
           Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
@@ -1102,12 +1104,12 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         (∀ xm : M, (R xm).packet.window = Metric.ball (R xm).center t ∧
           PurchasedNormalRowBounds (R xm).normal met (J₂ stage) (R xm).packet.window t
             (R_row₂ stage) (K_reader stage) ∧
-          ∃ h2t : 0 < 2 * t,
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
+          ∃ h2t_big : 0 < 2 * t_big,
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
               (R xm).normal.row (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
               (fderiv ℝ (R xm).normal.row) (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall (R xm).center (2 * t))
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
               (R xm).normal.frame 2) ∧
         (∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
           E₀.PhysicalBumps R (t / 128) ∧
@@ -1160,16 +1162,32 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             ∃ qIdx, γ / 2 ≤ inner ℝ (pRaw.2.1 (pRaw.1 qIdx)) u) ∧
           WeightedJetBound (J₂ stage) w (R xm).packet.window ((R xm).packet.templateRaw slots₂) (slowFee₂ stage) ∧
           ∀ K_set ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice (J₂ stage) w K_set (jointFee₂ stage)) := by
-    intro phase wave par J t fee d₀ M₀_raw site
+    intro phase wave par J t t_big fee d₀ M₀_raw site
     have hGradeSt : (chosen.block stage).grade = Checks.outputGrade (blockExponent stage) := hGradeStOuter
     have hExpSt : (chosen.block stage).ε = blockExponent stage / 2048 := hExpStOuter
     let lossSt : ℝ := blockExponent stage / 640 - par.β
     have hWideLoss : par.η ≤ lossSt := (physical_fixed_flight_loss par).1
     have hSampledLoss : materialWindowLoss true par (blockExponent stage) lossSt :=
       (physical_fixed_flight_loss par).2.1
-    have hEnrolled : sampledFeedbackBand true par (blockExponent stage - 2 * par.β - 2 * lossSt) :=
-      materialWindowLoss.band par (Or.inl rfl) hSampledLoss
+    let z_big : ℝ := blockExponent stage - blockExponent stage / 256
+    have hEnrolledBig : sampledFeedbackBand true par z_big := by
+      simp only [sampledFeedbackBand, ↓reduceIte, z_big]
+      exact le_rfl
     have htPos : 0 < t := mul_pos (by norm_num) (Real.rpow_pos_of_pos state.positive _)
+    have htBigPos : 0 < t_big := mul_pos (by norm_num) (Real.rpow_pos_of_pos state.positive _)
+    have hSizeBigEq : (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ z_big) = t_big := by
+      rw [Real.sqrt_eq_rpow, ← Real.rpow_mul state.positive.le]
+      change (1 + 32 : ℝ) * state.amplitude ^ (z_big * (1 / 2)) =
+        (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 512)
+      congr 2
+      dsimp only [z_big]
+      ring
+    have htLeBig : t ≤ t_big := by
+      have hpow := Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
+        (show blockExponent stage / 2 - blockExponent stage / 512 ≤
+          blockExponent stage / 2 - blockExponent stage / 640 by
+          have hb := blockExponent_pos stage; linarith only [hb])
+      exact mul_le_mul_of_nonneg_left hpow (by norm_num)
     let w : {s : ℝ // 0 < s} := ⟨t / 128, by positivity⟩
     have hWidthArms := hWidthArmsOuter
     have hHexEq : blockExponent stage / 2 - par.β - lossSt =
@@ -1207,10 +1225,10 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage (J₂ stage + 514) state ∧
         (R.packet.window = Metric.ball R.center t ∧
           PurchasedNormalRowBounds R.normal met (J₂ stage) R.packet.window t (R_row₂ stage) (K_reader stage) ∧
-          ∃ h2t : 0 < 2 * t,
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall R.center (2 * t)) R.normal.row (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall R.center (2 * t)) (fderiv ℝ R.normal.row) (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall R.center (2 * t)) R.normal.frame 2) ∧
+          ∃ h2t_big : 0 < 2 * t_big,
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall R.center (2 * t_big)) R.normal.row (R_row₂ stage) ∧
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall R.center (2 * t_big)) (fderiv ℝ R.normal.row) (R_row₂ stage) ∧
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall R.center (2 * t_big)) R.normal.frame 2) ∧
         ∃ mIdx : ℕ, ∃ f : Fin mIdx ≃ Fin R.packet.count, mIdx ≤ count ∧
           (∀ z ∈ R.active, ‖R.packet.templateRaw f z‖ ≤ M₀_raw) ∧
           (∀ z ∈ R.active, ∀ a : Fin mIdx, ∀ u : E n, ‖u‖ = 1 →
@@ -1309,12 +1327,12 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           exact (le_max_left _ _).trans hNearZ.le
         have hFull := (hCenterReader (N.row z) hDistZ).2
         exact ⟨hFull.1, hFull.2.1, hFull.2.2.1, fun k hk => hFull.2.2.2 k (by omega)⟩
-      -- Arbitrary-order `J₂ stage` first-array, row, derivative, and frame bounds on `Metric.closedBall (y xm) (2 * t)`!
+      -- Arbitrary-order `J₂ stage` first-array, row, derivative, and frame bounds on `Metric.closedBall (y xm) (2 * t_big)`!
       have hFAAndRowDerivFrame :
           FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage (J₂ stage + 514) state ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) N.row (R_row₂ stage) ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) (fderiv ℝ N.row) (R_row₂ stage) ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) N.frame 2 := by
+          WeightedJetBound (J₂ stage) ⟨2 * t_big, by positivity⟩ (Metric.closedBall (y xm) (2 * t_big)) N.row (R_row₂ stage) ∧
+          WeightedJetBound (J₂ stage) ⟨2 * t_big, by positivity⟩ (Metric.closedBall (y xm) (2 * t_big)) (fderiv ℝ N.row) (R_row₂ stage) ∧
+          WeightedJetBound (J₂ stage) ⟨2 * t_big, by positivity⟩ (Metric.closedBall (y xm) (2 * t_big)) N.frame 2 := by
         have hAtFieldReader := hCenterReader _ (by
           rw [← dist_eq_norm]
           have h1 := (le_max_left _ _).trans info.2.2.1.le
@@ -1374,9 +1392,9 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             hStd hExpSt (hAmpInit.trans hh₀LeStage0Entry₂) a member (y xm) innerY
             (fun z hz k hk => hCurv₂ i (centers i) z hz k hk) _ N
             (frameEq ▸ frameUpper) frameUpper aff met hAtOne hVBound hDBound par
-            (blockExponent 0 - 2 * par.β - 2 * lossSt) hEnrolled
-          have hScaleEq0 : 2 * ((1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ (blockExponent 0 - 2 * par.β - 2 * lossSt))) = 2 * t := by
-            rw [hSizeEq]
+            z_big hEnrolledBig
+          have hScaleEq0 : 2 * ((1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ z_big)) = 2 * t_big := by
+            rw [hSizeBigEq]
           have hMotLe : min quote.η (min (radius / 2) ((1 / 8) / (1 + |K_reader 0|))) ≤ quote.η := min_le_left _ _
           have hFrLe : 1 + min 1 quote.η ≤ (2 : ℝ) := by linarith only [min_le_left (1 : ℝ) quote.η]
           have hR0' := weightedJetBound_mono_bound (by dsimp only [R_row₂]; rw [if_pos rfl]; linarith only [hMotLe]) hR0
@@ -1399,12 +1417,25 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             state guard (J₂ (k + 1) + 514) hStd hFAk hExpSt le_rfl hAmpEntryK
             (validAndCols a member (centers i)).2 (validAndCols a member (centers i)).1
             (y xm) innerY N hYDom aff val der met hAtFieldReader.1 info.2.2.1 par
-            (blockExponent (k + 1) - 2 * par.β - 2 * lossSt) hEnrolled
-          have hScaleEqK : 2 * (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ (blockExponent (k + 1) - 2 * par.β - 2 * lossSt)) = 2 * t := by
-            rw [mul_assoc, hSizeEq]
+            z_big hEnrolledBig
+          have hScaleEqK : 2 * (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ z_big) = 2 * t_big := by
+            rw [mul_assoc, hSizeBigEq]
           exact ⟨hFAk, by simpa only [R_row₂, if_neg (Nat.succ_ne_zero k), hScaleEqK] using And.intro hRk (And.intro hDk hFk)⟩
       have hFAStage := hFAAndRowDerivFrame.1
-      have hRowDerivFrame := hFAAndRowDerivFrame.2
+      have hRowDerivFrameBig := hFAAndRowDerivFrame.2
+      have h2tLe : 2 * t ≤ 2 * t_big := by linarith only [htLeBig]
+      have hBallSub : Metric.closedBall (y xm) (2 * t) ⊆ Metric.closedBall (y xm) (2 * t_big) :=
+        Metric.closedBall_subset_closedBall h2tLe
+      have hRowDerivFrame :
+          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) N.row (R_row₂ stage) ∧
+          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) (fderiv ℝ N.row) (R_row₂ stage) ∧
+          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) N.frame 2 := by
+        have hR := weightedJetBound_mono_scale (r := ⟨2 * t, by positivity⟩) h2tLe hRowDerivFrameBig.1
+        have hD := weightedJetBound_mono_scale (r := ⟨2 * t, by positivity⟩) h2tLe hRowDerivFrameBig.2.1
+        have hF := weightedJetBound_mono_scale (r := ⟨2 * t, by positivity⟩) h2tLe hRowDerivFrameBig.2.2
+        exact ⟨⟨hR.1, fun k hk z hz => hR.2 k hk z (hBallSub hz)⟩,
+          ⟨hD.1, fun k hk z hz => hD.2 k hk z (hBallSub hz)⟩,
+          ⟨hF.1, fun k hk z hz => hF.2 k hk z (hBallSub hz)⟩⟩
       -- Apply `highOrder_room_template_and_gaussian_jets` at width `w = ⟨t / 128, _⟩` on the EXACT SAME `room` & `f.trans labels`!
       have hHighOrderRoom := highOrder_room_template_and_gaussian_jets hmetPos book bank menu W hCommon
         equals ht window stress metN room labels same win sameRadius rawF (J₂ stage) w hShort hwOne
@@ -1434,13 +1465,13 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             ⟨hD.1, fun k hk z hz => hD.2 k hk z (hZsub hz)⟩,
             ⟨hF.1, fun k hk z hz => hF.2 k hk z (hZsub hz)⟩⟩
       have hRowAtRoom :
-          ∃ h2t : 0 < 2 * t,
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall room.center (2 * t)) room.normal.row (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall room.center (2 * t)) (fderiv ℝ room.normal.row) (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t, h2t⟩ (Metric.closedBall room.center (2 * t)) room.normal.frame 2 := by
+          ∃ h2t_big : 0 < 2 * t_big,
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall room.center (2 * t_big)) room.normal.row (R_row₂ stage) ∧
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall room.center (2 * t_big)) (fderiv ℝ room.normal.row) (R_row₂ stage) ∧
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall room.center (2 * t_big)) room.normal.frame 2 := by
         refine ⟨by positivity, ?_⟩
         rw [center, sameN]
-        exact hRowDerivFrame
+        exact hRowDerivFrameBig
       refine ⟨room, radEq, collarBall, cut, obs, hFAStage, ⟨hWinBallEq, hRowBounds₂, hRowAtRoom⟩, _, f.trans labels,
         card.le.trans (menu.count_uniform bank (hx xm) _ _ _),
         ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hHighOrderRoom.1, hHighOrderRoom.2.1,
