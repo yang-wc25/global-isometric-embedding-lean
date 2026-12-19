@@ -151,14 +151,14 @@ theorem linearIndependent_left_of_nativePhysicalSampleAt
       exact hlin 1
   have hT2v : T.2 *ᵥ v = 0 := by
     have hHT : H * T.1 = T.2 := phys.2.2.2.1
-    rw [← hHT, Matrix.mulVec_mulVec, hT1v, Matrix.mulVec_zero]
+    rw [← hHT, ← Matrix.mulVec_mulVec, hT1v, Matrix.mulVec_zero]
   have hG0 : star v ⬝ᵥ (phaseRowGram T.1 T.2 *ᵥ v) = 0 := by
-    simp only [phaseRowGram, Matrix.smul_mulVec, Matrix.sub_mulVec, Matrix.mulVec_mulVec,
+    simp only [phaseRowGram, Matrix.smul_mulVec, Matrix.sub_mulVec, ← Matrix.mulVec_mulVec,
       hT1v, hT2v, Matrix.mulVec_zero, sub_self, smul_zero, dotProduct_zero]
   have hgram : (phaseRowGram T.1 T.2).PosDef := phys.2.2.2.2.2.2.1
   have hv0 : v = 0 := by
     by_contra hne
-    have hpos := hgram.2 v hne
+    have hpos := hgram.2 hne
     rw [hG0] at hpos
     exact lt_irrefl (0 : ℂ) hpos
   intro i
@@ -199,7 +199,7 @@ theorem mixedStressRangeSection_spec_of_nativePhysicalSampleAt
       ext i
       exact (phys.2.1 i).2 v
     have hli : LinearIndependent ℝ q_left :=
-      linearIndependent_left_of_nativePhysicalSampleAt j met eb C D ξ β Q H phys
+      linearIndependent_left_of_nativePhysicalSampleAt j met eb C dRow ξ β Q H phys
     have hev_surj : Function.Surjective ev := by
       intro y
       let Vmap := Fintype.linearCombination ℝ q_left
@@ -417,31 +417,53 @@ private theorem markHessianForm_smul_real {n : ℕ} (α : ℝ) (H : Matrix (Fin 
     (part : ℂ →L[ℝ] ℝ) :
     markHessianForm (α • H) (EuclideanSpace.equiv (Fin n) ℝ) part =
       α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part := by
+  have hbil : materialPhaseBilinear (α • H) = α • materialPhaseBilinear H := by
+    ext u v
+    simp only [materialPhaseBilinear, Matrix.smul_apply, ContinuousLinearMap.sum_apply,
+      ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply, _root_.smul_apply,
+      Finset.smul_sum]
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [smul_comm, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun l _ ↦ ?_
+    rw [smul_comm]
   ext u v
-  simp only [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, ContinuousLinearMap.smul_apply,
-    ContinuousLinearMap.mk₂_apply, smul_eq_mul, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
-  have h1 : (α • H i l) * (v.ofLp l : ℂ) = α • (H i l * (v.ofLp l : ℂ)) := smul_mul_assoc α (H i l) _
-  rw [h1, map_smul, smul_eq_mul]
-  ring
+  rw [markHessianForm_apply, _root_.smul_apply, _root_.smul_apply, markHessianForm_apply,
+    hbil, _root_.smul_apply, _root_.smul_apply, map_smul]
 
 private theorem markHessianForm_continuous {n : ℕ} (part : ℂ →L[ℝ] ℝ) :
     Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦
       markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part) := by
-  let L : (Fin n → Fin n → ℂ) →ₗ[ℝ]
-      (CriticalEmbedding.E n →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)) :=
-    { toFun := fun H ↦ markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part
-      map_add' := fun H₁ H₂ ↦ by
-        ext u v
-        simp [markHessianForm, materialPhaseBilinear, Pi.add_apply, map_add, mul_add,
-          Finset.sum_add_distrib]
-      map_smul' := fun α H ↦ markHessianForm_smul_real α H part }
-  exact LinearMap.continuous_of_finiteDimensional L
+  have hbil : Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦ materialPhaseBilinear H) := by
+    unfold materialPhaseBilinear
+    refine continuous_finsetSum _ fun i _ ↦ ?_
+    refine (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) ((Fin n → ℝ) →L[ℝ] ℂ)
+      (ContinuousLinearMap.proj i)).continuous.comp ?_
+    refine continuous_finsetSum _ fun l _ ↦ ?_
+    exact (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) ℂ
+      (ContinuousLinearMap.proj l)).continuous.comp
+      ((continuous_apply l).comp (continuous_apply i))
+  let coord : CriticalEmbedding.E n →L[ℝ] (Fin n → ℝ) :=
+    (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap
+  have h1 : Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦ (materialPhaseBilinear H).comp coord) :=
+    ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (Fin n → ℝ)
+      ((Fin n → ℝ) →L[ℝ] ℂ)).flip coord).continuous.comp hbil
+  have h2 : Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦
+      ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (Fin n → ℝ) ℂ).flip coord).comp
+        ((materialPhaseBilinear H).comp coord)) :=
+    ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) ((Fin n → ℝ) →L[ℝ] ℂ)
+      (CriticalEmbedding.E n →L[ℝ] ℂ))
+      ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (Fin n → ℝ) ℂ).flip coord)).continuous.comp h1
+  exact ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (CriticalEmbedding.E n →L[ℝ] ℂ)
+      (StrongDual ℝ (CriticalEmbedding.E n)))
+    ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) ℂ ℝ) part)).continuous.comp h2
 
 /-- Compact half-radius conditioning bounds for ONE template cell `k : T.centers` of a
-`ReferenceOutputRoom.SamplingTemplate` at full radius `r > 0`, valid for every perturbed raw jet
-`w` within `r / 2` of `T.window k` whose row admits a right inverse of norm `≤ I_row`, every
-angular shift `scale ∈ [0, r/2]`, `t ∈ L_k`, and radial dilation `α ∈ [1, 1 + r/2]`. -/
+`ReferenceOutputRoom.SamplingTemplate` at full radius `r > 0`:
+- **Stage-A (`I_row`-independent)** positive `(floor, cap_ang, freq, Bβ, B_left)` holding on the
+  ENTIRE half-radius tube (`dist w (nominal z) ≤ r / 2`, no right-inverse bound needed!), so
+  `dbl`, `hgrade`, `P_req`, and `L₂` are 100% Stage-A with zero circularity!
+- **Stage-B/C (`∀ I_row ≥ 0`)** positive `(B_gram, B_comp)` holding on every `I_row`-bounded
+  right-inverse sub-tube (`w.2.1.comp R_inv = id ∧ ‖R_inv‖ ≤ I_row`). -/
 theorem cell_halfRadius_conditioning_bounds
     {n m h N : ℕ} {M A : Type*}
     [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -463,7 +485,6 @@ theorem cell_halfRadius_conditioning_bounds
     (hmet_pos : ∀ w : S, w ≠ 0 → 0 < met w w)
     (cp : ContinuousOn packet B) (ca : ContinuousOn angular B)
     (compact : ∀ x d, IsCompact (body x d))
-    (I_row : ℝ) (_hI0 : 0 ≤ I_row)
     (k : T.centers) :
     let Out := CriticalEmbedding.E h
     let Stem := A × (Out →L[ℝ] Out)
@@ -474,39 +495,48 @@ theorem cell_halfRadius_conditioning_bounds
     let cell := T.cell k
     let src := T.source k.val
     let L_k := body ⟨k.val.val.1, room.subset k.val.property.1⟩ cell.d
-    ∃ floor cap_ang freq Bβ B_left B_gram B_comp : ℝ,
-      0 < floor ∧ 0 < cap_ang ∧ 0 < freq ∧ 0 < Bβ ∧ 0 < B_left ∧ 0 < B_gram ∧ 0 < B_comp ∧
-      ∀ z : anchors, z ∈ T.window k →
+    ∃ floor cap_ang freq Bβ B_left : ℝ,
+      0 < floor ∧ 0 < cap_ang ∧ 0 < freq ∧ 0 < Bβ ∧ 0 < B_left ∧
+      (∀ z : anchors, z ∈ T.window k →
         ∀ w : Raw, dist w (nominal z.val) ≤ r / 2 →
-          (∃ R_inv : Out →L[ℝ] S, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
           ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_k, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
             let pt := (w, cell.sectionPoint w + scale • t)
             let ξ := src.chart (1, cell.angle pt)
             let gain := radialGainFactor n α / α
-            let pair := nativePhysicalPair j met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt)
             (∀ u : CriticalEmbedding.E n,
               floor * ‖u‖ ^ 2 ≤ markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u) ∧
             ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang ∧
             ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang ∧
             ‖α • ξ‖ ≤ freq ∧
             ‖(fun i : Fin 2 ↦ gain • cell.right pt i)‖ ≤ Bβ ∧
-            (∀ i : Fin 2, ‖gain⁻¹ • cell.left pt i‖ ≤ B_left) ∧
-            gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram ∧
-            ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ (CriticalEmbedding.E n))
-              (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j w.2.1 (α • ξ)) ≤ B_comp := by
+            (∀ i : Fin 2, ‖gain⁻¹ • cell.left pt i‖ ≤ B_left)) ∧
+      ∀ (I_row : ℝ), 0 ≤ I_row →
+        ∃ B_gram B_comp : ℝ, 0 < B_gram ∧ 0 < B_comp ∧
+          ∀ z : anchors, z ∈ T.window k →
+            ∀ w : Raw, dist w (nominal z.val) ≤ r / 2 →
+              (∃ R_inv : Out →L[ℝ] S, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
+              ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_k, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+                let pt := (w, cell.sectionPoint w + scale • t)
+                let ξ := src.chart (1, cell.angle pt)
+                let pair := nativePhysicalPair j met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt)
+                gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram ∧
+                ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ (CriticalEmbedding.E n))
+                  (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j w.2.1 (α • ξ)) ≤ B_comp := by
   classical
   intro Out Stem Raw anchors nominal cell src L_k
-  letI : NormedAddCommGroup (Out →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
-  letI : NormedAddCommGroup (S →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
-  letI : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+  let _ : NormedAddCommGroup (Out →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (S →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
     ContinuousLinearMap.toNormedAddCommGroup
-  letI : ProperSpace (Out →L[ℝ] Out) := FiniteDimensional.proper ℝ (Out →L[ℝ] Out)
-  letI : ProperSpace Stem := prod_properSpace
-  letI : ProperSpace (S →L[ℝ] Out) := FiniteDimensional.proper ℝ (S →L[ℝ] Out)
-  letI : ProperSpace (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+  let _ : ProperSpace (Out →L[ℝ] Out) := FiniteDimensional.proper ℝ (Out →L[ℝ] Out)
+  let _ : ProperSpace Stem := prod_properSpace
+  let _ : ProperSpace (S →L[ℝ] Out) := FiniteDimensional.proper ℝ (S →L[ℝ] Out)
+  let _ : ProperSpace (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
     FiniteDimensional.proper ℝ (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)
-  letI : ProperSpace ((S →L[ℝ] Out) × (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)) := prod_properSpace
-  letI : ProperSpace Raw := prod_properSpace
+  let _ : ProperSpace ((S →L[ℝ] Out) × (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)) := prod_properSpace
+  let _ : ProperSpace Raw := prod_properSpace
+  have hdist_raw (a b : Raw) : dist a b = ‖a - b‖ := by
+    simp only [Prod.dist_eq, Prod.norm_def, Prod.fst_sub, Prod.snd_sub, dist_eq_norm]
   have hr : 0 < r := T.positive
   have ck : ContinuousOn (room.shape packet) room.core :=
     room.continuousCarrier.clm_comp (cp.mono room.subset)
@@ -539,117 +569,104 @@ theorem cell_halfRadius_conditioning_bounds
     exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (σ z.val.1)
       (by simpa only [sub_self, norm_zero] using hr.le) (sg z.val.1)
       (by simpa only [sub_self, abs_zero] using hr.le)).1
-  -- Build compact half-radius tube with bounded right inverse!
+  -- Build Stage-A (`I_row`-free) compact half-radius tube!
   let sumTube : Set Raw :=
     (fun p : Raw × Raw ↦ p.1 + p.2) '' ((closure family) ×ˢ Metric.closedBall (0 : Raw) (r / 2))
-  let invSet : Set Raw :=
-    {w : Raw | ∃ R_inv : Out →L[ℝ] S, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row}
-  let tube : Set Raw := sumTube ∩ invSet
   have hcl_comp : IsCompact (closure family) :=
     kb.of_isClosed_subset isClosed_closure (closure_minimal hincl kb.isClosed)
   have hsum_comp : IsCompact sumTube :=
     (hcl_comp.prod (isCompact_closedBall (0 : Raw) (r / 2))).image (continuous_fst.add continuous_snd)
-  have hinv_closed : IsClosed invSet :=
-    (isClosed_hasBoundedRightInverse (S := S) (Out := Out) I_row).preimage
-      (continuous_fst.comp continuous_snd)
-  have htube_comp : IsCompact tube := hsum_comp.inter_right hinv_closed
-  have htube_works : ∀ w ∈ tube, cell.works j met eb src (law x_k cell.d) L_k w := by
-    rintro w ⟨⟨⟨x, u⟩, ⟨hx, hu⟩, rfl⟩, _⟩
-    have hu_le : ‖u‖ ≤ r / 2 := by simpa only [Metric.mem_closedBall, dist_zero_right] using hu
-    have hdx : dist (x + u) x ≤ r / 2 := by simpa only [dist_eq_norm, add_sub_cancel_left] using hu_le
+  have hsum_works : ∀ w ∈ sumTube, cell.works j met eb src (law x_k cell.d) L_k w := by
+    rintro w ⟨⟨x, u⟩, ⟨hx, hu⟩, rfl⟩
+    have hu_le : ‖u‖ ≤ r / 2 := by
+      have h1 : dist u 0 ≤ r / 2 := Metric.mem_closedBall.mp hu
+      rwa [hdist_raw, sub_zero] at h1
+    have hdx : dist (x + u) x ≤ r / 2 := by
+      rw [hdist_raw, add_sub_cancel_left]
+      exact hu_le
     obtain ⟨v, hv, hxv⟩ := Metric.mem_closure_iff.mp hx (r / 2) (half_pos hr)
     exact hwf v hv (x + u) ((dist_triangle _ x _).trans (by linarith))
-  have htube_onto : ∀ w ∈ tube, Function.Surjective w.2.1 := by
-    rintro w ⟨_, R_inv, hcomp, _⟩ y
-    refine ⟨R_inv y, ?_⟩
-    simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
-      congrArg (fun L : Out →L[ℝ] Out ↦ L y) hcomp
-  have htube_mem (z : anchors) (hz : z ∈ T.window k) (w : Raw) (hw : dist w (nominal z.val) ≤ r / 2)
-      (hinv : ∃ R_inv : Out →L[ℝ] S, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) :
-      w ∈ tube := by
-    refine ⟨⟨(nominal z.val, w - nominal z.val), ⟨subset_closure ⟨z, hz, rfl⟩, ?_⟩, ?_⟩, hinv⟩
-    · simpa only [Metric.mem_closedBall, dist_zero_right, dist_eq_norm, sub_zero] using hw
+  have hsum_mem (z : anchors) (hz : z ∈ T.window k) (w : Raw) (hw : dist w (nominal z.val) ≤ r / 2) :
+      w ∈ sumTube := by
+    refine ⟨(nominal z.val, w - nominal z.val), ⟨subset_closure ⟨z, hz, rfl⟩, ?_⟩, ?_⟩
+    · rw [Metric.mem_closedBall, hdist_raw, sub_zero, ← hdist_raw]
+      exact hw
     · change nominal z.val + (w - nominal z.val) = w; abel
-  -- 1. Uniform complementary section bound directly from `CompactNativeJetSampling`!
+  -- Stage-A compact product domain `domFull := sumTube ×ˢ (Icc 0 (r/2) ×ˢ L_k) ×ˢ Icc 1 (1 + r/2)`
   have hL_comp : IsCompact L_k := compact x_k cell.d
-  obtain ⟨B_comp, hBcomp_pos, hBcomp_bd⟩ :=
-    cell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube j met eb src
-      htube_comp hL_comp htube_works hsm_guard htube_onto (ρ := r / 2)
-      ⟨(half_pos hr).le, (half_le_self hr.le).trans hscale_r⟩
-  -- 2. Compact product domain `D := tube ×ˢ (Icc 0 (r/2) ×ˢ L_k) ×ˢ Icc 1 (1 + r/2)`
-  let D := tube ×ˢ ((Icc (0 : ℝ) (r / 2) ×ˢ L_k) ×ˢ Icc (1 : ℝ) (1 + r / 2))
-  have hD_comp : IsCompact D :=
-    htube_comp.prod ((isCompact_Icc.prod hL_comp).prod isCompact_Icc)
+  let dom := sumTube ×ˢ ((Icc (0 : ℝ) (r / 2) ×ˢ L_k) ×ˢ Icc (1 : ℝ) (1 + r / 2))
+  have hdom_comp : IsCompact dom :=
+    hsum_comp.prod ((isCompact_Icc.prod hL_comp).prod isCompact_Icc)
   let ptOf : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Raw × NativeMarkSource 96 cell.d :=
     fun p ↦ (p.1, cell.sectionPoint p.1 + p.2.1.1 • p.2.1.2)
-  have hpt_cont : ContinuousOn ptOf D := by
-    have hsec : ContinuousOn cell.sectionPoint tube :=
-      fun w hw ↦ (htube_works w hw).2.1.continuousAt.continuousWithinAt
-    have hsecD : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ cell.sectionPoint p.1) D :=
+  have hpt_cont : ContinuousOn ptOf dom := by
+    have hsec : ContinuousOn cell.sectionPoint sumTube :=
+      fun w hw ↦ (hsum_works w hw).2.1.continuousAt.continuousWithinAt
+    have hsecdom : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ cell.sectionPoint p.1) dom :=
       hsec.comp continuous_fst.continuousOn (fun _ hp ↦ hp.1)
     exact continuous_fst.continuousOn.prodMk
-      (hsecD.add (((continuous_fst.comp (continuous_fst.comp continuous_snd)).smul
+      (hsecdom.add (((continuous_fst.comp (continuous_fst.comp continuous_snd)).smul
         (continuous_snd.comp (continuous_fst.comp continuous_snd))).continuousOn))
-  have hpt_guard : MapsTo ptOf D cell.guard := by
+  have hpt_guard : MapsTo ptOf dom cell.guard := by
     rintro ⟨w, ⟨scale, t⟩, α⟩ ⟨hw, ⟨hscale, ht⟩, _⟩
     rcases eq_or_lt_of_le hscale.1 with rfl | hpos
-    · simpa only [ptOf, zero_smul, add_zero] using (htube_works w hw).1
-    · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hfiber⟩ := htube_works w hw
+    · simpa only [ptOf, zero_smul, add_zero] using (hsum_works w hw).1
+    · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hfiber⟩ := hsum_works w hw
       exact (hfiber scale hpos (hscale.2.trans ((half_le_self hr.le).trans hscale_r))).1 ht
-  have hpt_phys : ∀ p ∈ D,
+  have hpt_phys : ∀ p ∈ dom,
       NativePhysicalSampleAt j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
         (cell.right (ptOf p)) (cell.left (ptOf p)) (cell.hessian (ptOf p)) := fun p hp ↦ by
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hphys, _, _⟩ := htube_works p.1 hp.1
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hphys, _, _⟩ := hsum_works p.1 hp.1
     exact (hphys (ptOf p) (hpt_guard hp)).1
-  -- Continuity of every cell field on `D`
-  have hang_cont : ContinuousOn (fun p ↦ cell.angle (ptOf p)) D :=
+  -- Continuity of every cell field on `dom`
+  have hang_cont : ContinuousOn (fun p ↦ cell.angle (ptOf p)) dom :=
     hsm_guard.2.2.2.continuousOn.comp hpt_cont hpt_guard
-  have hξ_cont : ContinuousOn (fun p ↦ src.chart (1, cell.angle (ptOf p))) D :=
+  have hξ_cont : ContinuousOn (fun p ↦ src.chart (1, cell.angle (ptOf p))) dom :=
     src.chart.continuous.comp_continuousOn (continuousOn_const.prodMk hang_cont)
-  have hright_cont (i : Fin 2) : ContinuousOn (fun p ↦ cell.right (ptOf p) i) D :=
+  have hright_cont (i : Fin 2) : ContinuousOn (fun p ↦ cell.right (ptOf p) i) dom :=
     (hsm_guard.1 i).continuousOn.comp hpt_cont hpt_guard
-  have hleft_cont (i : Fin 2) : ContinuousOn (fun p ↦ cell.left (ptOf p) i) D :=
+  have hleft_cont (i : Fin 2) : ContinuousOn (fun p ↦ cell.left (ptOf p) i) dom :=
     (hsm_guard.2.1 i).continuousOn.comp hpt_cont hpt_guard
-  have hhess_cont : ContinuousOn (fun p ↦ cell.hessian (ptOf p)) D :=
+  have hhess_cont : ContinuousOn (fun p ↦ cell.hessian (ptOf p)) dom :=
     hsm_guard.2.2.1.continuousOn.comp hpt_cont hpt_guard
-  have hα_cont : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ p.2.2) D :=
+  have hα_cont : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ p.2.2) dom :=
     (continuous_snd.comp continuous_snd).continuousOn
-  have hα_pos : ∀ p ∈ D, 0 < p.2.2 := fun p hp ↦ zero_lt_one.trans_le hp.2.2.1
+  have hα_pos : ∀ p ∈ dom, 0 < p.2.2 := fun p hp ↦ zero_lt_one.trans_le hp.2.2.1
   have hgain_cont : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
-      radialGainFactor n p.2.2 / p.2.2) D :=
+      radialGainFactor n p.2.2 / p.2.2) dom :=
     (((radialGainFactor_continuousOn n).comp hα_cont hα_pos).div hα_cont
       fun p hp ↦ (hα_pos p hp).ne')
-  have hgain_ne : ∀ p ∈ D, radialGainFactor n p.2.2 / p.2.2 ≠ 0 := fun p hp ↦
+  have hgain_ne : ∀ p ∈ dom, radialGainFactor n p.2.2 / p.2.2 ≠ 0 := fun p hp ↦
     (div_pos (radialGainFactor_pos n (hα_pos p hp)) (hα_pos p hp)).ne'
-  have bound_on_D (g : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → ℝ) (hg : ContinuousOn g D) :
-      ∃ M : ℝ, 0 < M ∧ ∀ p ∈ D, g p ≤ M := by
-    by_cases hne : D.Nonempty
-    · obtain ⟨p₀, _, hp₀⟩ := hD_comp.exists_isMaxOn hne hg
+  have bound_on_dom (g : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → ℝ) (hg : ContinuousOn g dom) :
+      ∃ M : ℝ, 0 < M ∧ ∀ p ∈ dom, g p ≤ M := by
+    by_cases hne : dom.Nonempty
+    · obtain ⟨p₀, _, hp₀⟩ := hdom_comp.exists_isMaxOn hne hg
       exact ⟨max 1 (g p₀), lt_of_lt_of_le zero_lt_one (le_max_left _ _),
         fun p hp ↦ (hp₀ hp).trans (le_max_right _ _)⟩
     · exact ⟨1, zero_lt_one, fun p hp ↦ (hne ⟨p, hp⟩).elim⟩
-  have hαH_cont : ContinuousOn (fun p ↦ p.2.2 • cell.hessian (ptOf p)) D :=
+  have hαH_cont : ContinuousOn (fun p ↦ p.2.2 • cell.hessian (ptOf p)) dom :=
     continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
       hα_cont.smul (((continuous_apply l).comp (continuous_apply i)).comp_continuousOn hhess_cont)
-  -- 2a. Positive damping floor via `D ×ˢ sphere 0 1`
-  have hfloor_ex : ∃ floor : ℝ, 0 < floor ∧ ∀ p ∈ D, ∀ u : CriticalEmbedding.E n,
+  -- 2a. Positive damping floor via `dom ×ˢ sphere 0 1`
+  have hfloor_ex : ∃ floor : ℝ, 0 < floor ∧ ∀ p ∈ dom, ∀ u : CriticalEmbedding.E n,
       floor * ‖u‖ ^ 2 ≤
         markHessianForm (p.2.2 • cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u := by
     let Sph : Set (CriticalEmbedding.E n) := Metric.sphere (0 : CriticalEmbedding.E n) 1
-    let DS := D ×ˢ Sph
-    have hDS_comp : IsCompact DS := hD_comp.prod (isCompact_sphere 0 1)
+    let domS := dom ×ˢ Sph
+    have hdomS_comp : IsCompact domS := hdom_comp.prod (isCompact_sphere 0 1)
     let qForm : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n → ℝ :=
       fun x ↦ markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM x.2 x.2
-    have hqForm_cont : ContinuousOn qForm DS := by
+    have hqForm_cont : ContinuousOn qForm domS := by
       have hH : ContinuousOn (fun x : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n ↦
-          markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM) DS :=
+          markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM) domS :=
         (markHessianForm_continuous Complex.imCLM).comp_continuousOn
           (hαH_cont.comp continuous_fst.continuousOn fun _ hx ↦ hx.1)
       have h1 : ContinuousOn (fun x : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n ↦
-          markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM x.2) DS :=
+          markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM x.2) domS :=
         hH.clm_apply continuous_snd.continuousOn
       exact h1.clm_apply continuous_snd.continuousOn
-    have hqForm_pos (p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) (hp : p ∈ D)
+    have hqForm_pos (p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) (hp : p ∈ dom)
         (u : CriticalEmbedding.E n) (hu : u ≠ 0) : 0 < qForm (p, u) := by
       have him : (phaseImaginaryWeight (cell.hessian (ptOf p))).PosDef := (hpt_phys p hp).2.2.2.2.1
       have hu_vec : (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)) ≠ 0 := by
@@ -658,15 +675,18 @@ theorem cell_halfRadius_conditioning_bounds
       have hpos_c : 0 < (star (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)) ⬝ᵥ
           ((phaseImaginaryWeight (cell.hessian (ptOf p))) *ᵥ
             (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)))).re :=
-        (Complex.pos_iff.mp (him.2 _ hu_vec)).1
+        (Complex.pos_iff.mp (him.2 hu_vec)).1
       have heq_base : markHessianForm (cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u =
           (star (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)) ⬝ᵥ
             ((phaseImaginaryWeight (cell.hessian (ptOf p))) *ᵥ
               (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)))).re := by
-        simp only [markHessianForm, materialPhaseBilinear, phaseImaginaryWeight, dotProduct,
-          Matrix.mulVec, Complex.re_sum, Finset.mul_sum, Pi.star_apply, Complex.star_def, Complex.conj_ofReal,
-          Complex.ofReal_mul_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero,
-          Complex.imCLM_apply]
+        rw [markHessianForm_apply]
+        simp only [materialPhaseBilinear, phaseImaginaryWeight, dotProduct, Matrix.mulVec,
+          ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
+          ContinuousLinearMap.proj_apply, map_sum, map_smul, smul_eq_mul,
+          Complex.re_sum, Finset.mul_sum, Pi.star_apply, Complex.star_def, Complex.conj_ofReal,
+          Complex.ofReal_mul_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero,
+          sub_zero, Complex.imCLM_apply]
         refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ by ring
       have hsm : qForm (p, u) = p.2.2 *
           markHessianForm (cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u := by
@@ -674,8 +694,8 @@ theorem cell_halfRadius_conditioning_bounds
         rw [markHessianForm_smul_real]; rfl
       rw [hsm, heq_base]
       exact mul_pos (hα_pos p hp) hpos_c
-    by_cases hne : DS.Nonempty
-    · obtain ⟨x₀, hx₀, hmin⟩ := hDS_comp.exists_isMinOn hne hqForm_cont
+    by_cases hne : domS.Nonempty
+    · obtain ⟨x₀, hx₀, hmin⟩ := hdomS_comp.exists_isMinOn hne hqForm_cont
       have hx₀_ne : x₀.2 ≠ 0 := by
         intro h0; have hm := mem_sphere_zero_iff_norm.mp hx₀.2; rw [h0, norm_zero] at hm; norm_num at hm
       refine ⟨qForm x₀, hqForm_pos x₀.1 hx₀.1 x₀.2 hx₀_ne, fun p hp u ↦ ?_⟩
@@ -685,12 +705,12 @@ theorem cell_halfRadius_conditioning_bounds
         let u₁ : CriticalEmbedding.E n := ‖u‖⁻¹ • u
         have hu₁_mem : u₁ ∈ Sph := by
           simp only [Sph, mem_sphere_zero_iff_norm, u₁, norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hnu.ne']
-        have hle := hmin (show (p, u₁) ∈ DS from ⟨hp, hu₁_mem⟩)
+        have hle := hmin (show (p, u₁) ∈ domS from ⟨hp, hu₁_mem⟩)
         have hscale_q : qForm (p, u) = ‖u‖ ^ 2 * qForm (p, u₁) := by
           have hu_eq : u = ‖u‖ • u₁ := by simp only [u₁, smul_inv_smul₀ hnu.ne']
           conv_lhs => rw [hu_eq]
           dsimp only [qForm]
-          simp only [map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]; ring
+          simp only [map_smul, _root_.smul_apply, smul_eq_mul]; ring
         rw [hscale_q]
         nlinarith [sq_nonneg ‖u‖]
     · refine ⟨1, zero_lt_one, fun p hp u ↦ ?_⟩
@@ -702,151 +722,192 @@ theorem cell_halfRadius_conditioning_bounds
         exact (hne ⟨(p, ‖u‖⁻¹ • u), hp, hu₁_mem⟩).elim
   obtain ⟨floor, hfloor_pos, hfloor_bd⟩ := hfloor_ex
   -- 2b. Hessian norm cap
-  obtain ⟨cap_ang, hcap_pos, hcap_bd⟩ := bound_on_D
+  obtain ⟨cap_ang, hcap_pos, hcap_bd⟩ := bound_on_dom
     (fun p ↦ max
       ‖markHessianForm (p.2.2 • cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖
       ‖markHessianForm (p.2.2 • cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖)
     (((markHessianForm_continuous Complex.imCLM).comp_continuousOn hαH_cont).norm.max
      ((markHessianForm_continuous Complex.reCLM).comp_continuousOn hαH_cont).norm)
   -- 2c. Frequency norm bound
-  obtain ⟨freq, hfreq_pos, hfreq_bd⟩ := bound_on_D
+  obtain ⟨freq, hfreq_pos, hfreq_bd⟩ := bound_on_dom
     (fun p ↦ ‖p.2.2 • src.chart (1, cell.angle (ptOf p))‖)
     (hα_cont.smul hξ_cont).norm
   -- 2d. Right-column norm bound
-  obtain ⟨Bβ, hBβ_pos, hBβ_bd⟩ := bound_on_D
+  obtain ⟨Bβ, hBβ_pos, hBβ_bd⟩ := bound_on_dom
     (fun p ↦ ‖(fun i : Fin 2 ↦ (radialGainFactor n p.2.2 / p.2.2) • cell.right (ptOf p) i)‖)
     (continuousOn_pi.mpr fun i ↦ hgain_cont.smul (hright_cont i)).norm
   -- 2e. Left-column norm bound
-  obtain ⟨B_left, hBleft_pos, hBleft_bd⟩ := bound_on_D
+  obtain ⟨B_left, hBleft_pos, hBleft_bd⟩ := bound_on_dom
     (fun p ↦ max
       ‖(radialGainFactor n p.2.2 / p.2.2)⁻¹ • cell.left (ptOf p) 0‖
       ‖(radialGainFactor n p.2.2 / p.2.2)⁻¹ • cell.left (ptOf p) 1‖)
     (((hgain_cont.inv₀ hgain_ne).smul (hleft_cont 0)).norm.max
      ((hgain_cont.inv₀ hgain_ne).smul (hleft_cont 1)).norm)
-  -- 2f. Gram majorant bound via `gramPriceMajorant_continuousOn`
-  let G_map : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin 2) (Fin 2) ℂ :=
-    fun p ↦
-      let pair := nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
-        (cell.right (ptOf p)) (cell.left (ptOf p))
-      p.2.2 • phaseRowGram pair.1 pair.2
-  have hG_cont : ContinuousOn G_map D := by
-    have htab_cont (i : Fin 2) :
-        ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
-          fullShapeJetTable j met eb (p.1.2.1, p.1.2.2) (src.chart (1, cell.angle (ptOf p)))
-            (cell.right (ptOf p) i) (cell.left (ptOf p))) D := by
-      have h1 : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
-          (fullShapeJetTable j met eb (p.1.2.1, p.1.2.2) (src.chart (1, cell.angle (ptOf p)))
-            (cell.right (ptOf p) i) (cell.left (ptOf p))).1) D := by
-        apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
-        change ContinuousOn (fun p ↦ (eb.coord a) (contractionKernelCovectorOperator j.toLinearMap
-          (cell.right (ptOf p) i) (cell.left (ptOf p) l))) D
-        exact (eb.coord a).toContinuousLinearMap.continuous.comp_continuousOn
-          (((contractionKernelCovectorOperator j.toLinearMap).continuous.comp_continuousOn (hright_cont i)).clm_apply
-            (hleft_cont l))
-      have h2 : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
-          (fullShapeJetTable j met eb (p.1.2.1, p.1.2.2) (src.chart (1, cell.angle (ptOf p)))
-            (cell.right (ptOf p) i) (cell.left (ptOf p))).2) D := by
-        have hrinv_cont : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
-            metricRowRightInverse met p.1.2.1) D := fun p hp ↦
-          ((metricRowRightInverse_smooth met hmet_pos p.1.2.1 (htube_onto p.1 hp.1)).continuousAt.comp
-            (continuous_fst.comp (continuous_snd.comp continuous_fst)).continuousAt).continuousWithinAt
-        apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
-        change ContinuousOn (fun p ↦ (mixedStressCovector j (src.chart (1, cell.angle (ptOf p)))
-          (cell.right (ptOf p) i)) (metricRowRightInverse met p.1.2.1 (p.1.2.2 (eb a) (cell.left (ptOf p) l)))) D
-        have hmix : ContinuousOn (fun p ↦ mixedStressCovector j (src.chart (1, cell.angle (ptOf p)))
-            (cell.right (ptOf p) i)) D :=
-          hξ_cont.clm_comp ((contractionKernelCovectorOperator j.toLinearMap).continuous.comp_continuousOn (hright_cont i))
-        have hD_app : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
-            p.1.2.2 (eb a) (cell.left (ptOf p) l)) D :=
-          ((continuous_snd.comp (continuous_snd.comp continuous_fst)).continuousOn.clm_apply
-            continuousOn_const).clm_apply (hleft_cont l)
-        exact hmix.clm_apply (hrinv_cont.clm_apply hD_app)
-      exact h1.prodMk h2
-    have hpair_cont : ContinuousOn (fun p ↦
-        nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
-          (cell.right (ptOf p)) (cell.left (ptOf p))) D := by
-      have hopen (sel : (Matrix (Fin n) (Fin 2) ℝ × Matrix (Fin n) (Fin 2) ℝ) → Matrix (Fin n) (Fin 2) ℝ)
-          (hsel : Continuous sel) :
-          ContinuousOn (fun p ↦ openedRightTable (fun i ↦ sel (fullShapeJetTable j met eb (p.1.2.1, p.1.2.2)
-            (src.chart (1, cell.angle (ptOf p))) (cell.right (ptOf p) i) (cell.left (ptOf p))))) D := by
-        apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
-        have h0 := (((continuous_apply l).comp (continuous_apply a)).comp hsel).comp_continuousOn (htab_cont 0)
-        have h1 := (((continuous_apply l).comp (continuous_apply a)).comp hsel).comp_continuousOn (htab_cont 1)
-        exact ((Complex.continuous_ofReal.comp_continuousOn h0).add
-          (continuousOn_const.mul (Complex.continuous_ofReal.comp_continuousOn h1))).congr fun p _ ↦ by
-            apply Complex.ext <;>
-              simp [openedRightTable, physicalRightColumns, columnsOfRealImag,
-                Fintype.linearCombination_apply_single]
-      exact (hopen Prod.fst continuous_fst).prodMk (hopen Prod.snd continuous_snd)
-    have hgram_cont : ContinuousOn (fun p ↦
-        phaseRowGram
+  -- Stage-A outputs are complete! Now refine Stage-A and solve Stage-B/C (`B_gram, B_comp`) for each `I_row ≥ 0`.
+  refine ⟨floor, cap_ang, freq, Bβ, B_left, hfloor_pos, hcap_pos, hfreq_pos, hBβ_pos, hBleft_pos, ?_, ?_⟩
+  · intro z hz w hw scale hscale t ht α hα
+    let p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) := (w, (scale, t), α)
+    have hpdom : p ∈ dom := ⟨hsum_mem z hz w hw, ⟨hscale, ht⟩, hα⟩
+    refine ⟨hfloor_bd p hpdom,
+      (le_max_left _ _).trans (hcap_bd p hpdom),
+      (le_max_right _ _).trans (hcap_bd p hpdom),
+      hfreq_bd p hpdom,
+      hBβ_bd p hpdom,
+      fun i ↦ by fin_cases i; · exact (le_max_left _ _).trans (hBleft_bd p hpdom); · exact (le_max_right _ _).trans (hBleft_bd p hpdom)⟩
+  · intro I_row _hI0
+    let invSet : Set Raw :=
+      {w : Raw | ∃ R_inv : Out →L[ℝ] S, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row}
+    let tube : Set Raw := sumTube ∩ invSet
+    have hinv_closed : IsClosed invSet :=
+      (isClosed_hasBoundedRightInverse (S := S) (Out := Out) I_row).preimage
+        (continuous_fst.comp continuous_snd)
+    have htube_comp : IsCompact tube := hsum_comp.inter_right hinv_closed
+    have htube_sub : tube ⊆ sumTube := inter_subset_left
+    have htube_works : ∀ w ∈ tube, cell.works j met eb src (law x_k cell.d) L_k w :=
+      fun w hw ↦ hsum_works w (htube_sub hw)
+    have htube_onto : ∀ w ∈ tube, Function.Surjective w.2.1 := by
+      rintro w ⟨_, R_inv, hcomp, _⟩ y
+      refine ⟨R_inv y, ?_⟩
+      simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
+        congrArg (fun L : Out →L[ℝ] Out ↦ L y) hcomp
+    obtain ⟨B_comp, hBcomp_pos, hBcomp_bd⟩ :=
+      cell.exists_uniform_radial_mixedStressRangeSection_bound_on_tube j met eb src
+        htube_comp hL_comp htube_works hsm_guard htube_onto (ρ := r / 2)
+        ⟨(half_pos hr).le, (half_le_self hr.le).trans hscale_r⟩
+    let domI := tube ×ˢ ((Icc (0 : ℝ) (r / 2) ×ˢ L_k) ×ˢ Icc (1 : ℝ) (1 + r / 2))
+    have hdomI_comp : IsCompact domI :=
+      htube_comp.prod ((isCompact_Icc.prod hL_comp).prod isCompact_Icc)
+    have hdomI_sub : domI ⊆ dom := fun _ hp ↦ ⟨htube_sub hp.1, hp.2⟩
+    let G_map : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin 2) (Fin 2) ℂ :=
+      fun p ↦
+        let pair := nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
+          (cell.right (ptOf p)) (cell.left (ptOf p))
+        p.2.2 • phaseRowGram pair.1 pair.2
+    have hG_cont : ContinuousOn G_map domI := by
+      have hright_I (i : Fin 2) : ContinuousOn (fun p ↦ cell.right (ptOf p) i) domI :=
+        (hright_cont i).mono hdomI_sub
+      have hleft_I (i : Fin 2) : ContinuousOn (fun p ↦ cell.left (ptOf p) i) domI :=
+        (hleft_cont i).mono hdomI_sub
+      have hξ_I : ContinuousOn (fun p ↦ src.chart (1, cell.angle (ptOf p))) domI :=
+        hξ_cont.mono hdomI_sub
+      have hα_I : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦ p.2.2) domI :=
+        hα_cont.mono hdomI_sub
+      have htab_cont (i : Fin 2) :
+          ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
+            fullShapeJetTable j met eb (p.1.2.1, p.1.2.2) (src.chart (1, cell.angle (ptOf p)))
+              (cell.right (ptOf p) i) (cell.left (ptOf p))) domI := by
+        have h1 : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
+            (fullShapeJetTable j met eb (p.1.2.1, p.1.2.2) (src.chart (1, cell.angle (ptOf p)))
+              (cell.right (ptOf p) i) (cell.left (ptOf p))).1) domI := by
+          apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
+          change ContinuousOn (fun p ↦ (eb.coord a) (contractionKernelCovectorOperator j.toLinearMap
+            (cell.right (ptOf p) i) (cell.left (ptOf p) l))) domI
+          exact (eb.coord a).toContinuousLinearMap.continuous.comp_continuousOn
+            (((contractionKernelCovectorOperator j.toLinearMap).continuous.comp_continuousOn (hright_I i)).clm_apply
+              (hleft_I l))
+        have h2 : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
+            (fullShapeJetTable j met eb (p.1.2.1, p.1.2.2) (src.chart (1, cell.angle (ptOf p)))
+              (cell.right (ptOf p) i) (cell.left (ptOf p))).2) domI := by
+          have hrinv_cont : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
+              metricRowRightInverse met p.1.2.1) domI := fun p hp ↦
+            ((metricRowRightInverse_smooth met hmet_pos p.1.2.1 (htube_onto p.1 hp.1)).continuousAt.comp
+              (continuous_fst.comp (continuous_snd.comp continuous_fst)).continuousAt).continuousWithinAt
+          apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
+          change ContinuousOn (fun p ↦ (mixedStressCovector j (src.chart (1, cell.angle (ptOf p)))
+            (cell.right (ptOf p) i)) (metricRowRightInverse met p.1.2.1 (p.1.2.2 (eb a) (cell.left (ptOf p) l)))) domI
+          have hmix : ContinuousOn (fun p ↦ mixedStressCovector j (src.chart (1, cell.angle (ptOf p)))
+              (cell.right (ptOf p) i)) domI :=
+            hξ_I.clm_comp ((contractionKernelCovectorOperator j.toLinearMap).continuous.comp_continuousOn (hright_I i))
+          have hjet_app : ContinuousOn (fun p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) ↦
+              p.1.2.2 (eb a) (cell.left (ptOf p) l)) domI :=
+            ((continuous_snd.comp (continuous_snd.comp continuous_fst)).continuousOn.clm_apply
+              continuousOn_const).clm_apply (hleft_I l)
+          exact hmix.clm_apply (hrinv_cont.clm_apply hjet_app)
+        exact h1.prodMk h2
+      have hpair_cont : ContinuousOn (fun p ↦
+          nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
+            (cell.right (ptOf p)) (cell.left (ptOf p))) domI := by
+        have hopen (sel : (Matrix (Fin n) (Fin 2) ℝ × Matrix (Fin n) (Fin 2) ℝ) → Matrix (Fin n) (Fin 2) ℝ)
+            (hsel : Continuous sel) :
+            ContinuousOn (fun p ↦ openedRightTable (fun i ↦ sel (fullShapeJetTable j met eb (p.1.2.1, p.1.2.2)
+              (src.chart (1, cell.angle (ptOf p))) (cell.right (ptOf p) i) (cell.left (ptOf p))))) domI := by
+          apply continuousOn_pi.mpr; intro a; apply continuousOn_pi.mpr; intro l
+          have h0 := (((continuous_apply l).comp (continuous_apply a)).comp hsel).comp_continuousOn (htab_cont 0)
+          have h1 := (((continuous_apply l).comp (continuous_apply a)).comp hsel).comp_continuousOn (htab_cont 1)
+          exact ((Complex.continuous_ofReal.comp_continuousOn h0).add
+            (continuousOn_const.mul (Complex.continuous_ofReal.comp_continuousOn h1))).congr fun p _ ↦ by
+              apply Complex.ext <;>
+                simp [openedRightTable, physicalRightColumns, columnsOfRealImag,
+                  Fintype.linearCombination_apply_single]
+        exact (hopen Prod.fst continuous_fst).prodMk (hopen Prod.snd continuous_snd)
+      have hgram_cont : ContinuousOn (fun p ↦
+          phaseRowGram
+            (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
+              (cell.right (ptOf p)) (cell.left (ptOf p))).1
+            (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
+              (cell.right (ptOf p)) (cell.left (ptOf p))).2) domI := by
+        have h1 := continuous_fst.comp_continuousOn hpair_cont
+        have h2 := continuous_snd.comp_continuousOn hpair_cont
+        have hconj {M_mat : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin n) (Fin 2) ℂ}
+            (hM : ContinuousOn M_mat domI) : ContinuousOn (fun p ↦ (M_mat p)ᴴ) domI :=
+          continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
+            Complex.continuous_conj.comp_continuousOn (((continuous_apply i).comp (continuous_apply l)).comp_continuousOn hM)
+        have hmul {A_m : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin 2) (Fin n) ℂ}
+            {B_m : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin n) (Fin 2) ℂ}
+            (hA : ContinuousOn A_m domI) (hB : ContinuousOn B_m domI) :
+            ContinuousOn (fun p ↦ A_m p * B_m p) domI :=
+          continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
+            continuousOn_finsetSum _ fun m _ ↦
+              (((continuous_apply m).comp (continuous_apply i)).comp_continuousOn hA).mul
+                (((continuous_apply l).comp (continuous_apply m)).comp_continuousOn hB)
+        have hdiff := (hmul (hconj h1) h2).sub (hmul (hconj h2) h1)
+        exact continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
+          continuousOn_const.mul (((continuous_apply l).comp (continuous_apply i)).comp_continuousOn hdiff)
+      exact continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
+        hα_I.smul (((continuous_apply l).comp (continuous_apply i)).comp_continuousOn hgram_cont)
+    have hG_pos : MapsTo G_map domI {G : Matrix (Fin 2) (Fin 2) ℂ | G.PosDef} := fun p hp ↦ by
+      have hp' : p ∈ dom := hdomI_sub hp
+      have hpd : (phaseRowGram
           (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
             (cell.right (ptOf p)) (cell.left (ptOf p))).1
           (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
-            (cell.right (ptOf p)) (cell.left (ptOf p))).2) D := by
-      have h1 := continuous_fst.comp_continuousOn hpair_cont
-      have h2 := continuous_snd.comp_continuousOn hpair_cont
-      have hconj {M_mat : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin n) (Fin 2) ℂ}
-          (hM : ContinuousOn M_mat D) : ContinuousOn (fun p ↦ (M_mat p)ᴴ) D :=
-        continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-          Complex.continuous_conj.comp_continuousOn (((continuous_apply i).comp (continuous_apply l)).comp_continuousOn hM)
-      have hmul {A_m : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin 2) (Fin n) ℂ}
-          {B_m : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) → Matrix (Fin n) (Fin 2) ℂ}
-          (hA : ContinuousOn A_m D) (hB : ContinuousOn B_m D) :
-          ContinuousOn (fun p ↦ A_m p * B_m p) D :=
-        continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-          continuousOn_finsetSum _ fun m _ ↦
-            (((continuous_apply m).comp (continuous_apply i)).comp_continuousOn hA).mul
-              (((continuous_apply l).comp (continuous_apply m)).comp_continuousOn hB)
-      have hdiff := (hmul (hconj h1) h2).sub (hmul (hconj h2) h1)
-      exact continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-        continuousOn_const.mul (((continuous_apply l).comp (continuous_apply i)).comp_continuousOn hdiff)
-    exact continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-      hα_cont.smul (((continuous_apply l).comp (continuous_apply i)).comp_continuousOn hgram_cont)
-  have hG_pos : MapsTo G_map D {G : Matrix (Fin 2) (Fin 2) ℂ | G.PosDef} := fun p hp ↦ by
-    have hpd : (phaseRowGram
+            (cell.right (ptOf p)) (cell.left (ptOf p))).2).PosDef := (hpt_phys p hp').2.2.2.2.2.2.1
+      set G₀ := phaseRowGram
         (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
           (cell.right (ptOf p)) (cell.left (ptOf p))).1
         (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
-          (cell.right (ptOf p)) (cell.left (ptOf p))).2).PosDef := (hpt_phys p hp).2.2.2.2.2.2.1
-    set G₀ := phaseRowGram
-      (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
-        (cell.right (ptOf p)) (cell.left (ptOf p))).1
-      (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
-        (cell.right (ptOf p)) (cell.left (ptOf p))).2
-    change (p.2.2 • G₀).PosDef
-    refine ⟨?_, fun v hv ↦ ?_⟩
-    · ext a b
-      simp only [Matrix.conjTranspose_apply, Matrix.smul_apply, Complex.real_smul, star_mul',
-        Complex.star_def, Complex.conj_ofReal]
-      rw [show (starRingEnd ℂ) (G₀ b a) = G₀ a b from hpd.1.apply b a]
-      ring
-    · have hvp := Complex.pos_iff.mp (hpd.2 v hv)
-      have hmul : star v ⬝ᵥ ((p.2.2 • G₀) *ᵥ v) = (p.2.2 : ℂ) * (star v ⬝ᵥ (G₀ *ᵥ v)) := by
-        simp only [Matrix.smul_mulVec, dotProduct_smul, Complex.real_smul]
-      rw [hmul, Complex.pos_iff]
-      refine ⟨?_, ?_⟩
-      · simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-        exact mul_pos (hα_pos p hp) hvp.1
-      · simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, hvp.2, mul_zero]
-  obtain ⟨B_gram, hBgram_pos, hBgram_bd⟩ := bound_on_D (fun p ↦ gramPriceMajorant n (G_map p))
-    ((gramPriceMajorant_continuousOn n).comp hG_cont hG_pos)
-  refine ⟨floor, cap_ang, freq, Bβ, B_left, B_gram, B_comp,
-    hfloor_pos, hcap_pos, hfreq_pos, hBβ_pos, hBleft_pos, hBgram_pos, hBcomp_pos, ?_⟩
-  intro z hz w hw hinv scale hscale t ht α hα
-  have hw_tube : w ∈ tube := htube_mem z hz w hw hinv
-  let p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) := (w, (scale, t), α)
-  have hpD : p ∈ D := ⟨hw_tube, ⟨hscale, ht⟩, hα⟩
-  refine ⟨hfloor_bd p hpD,
-    (le_max_left _ _).trans (hcap_bd p hpD),
-    (le_max_right _ _).trans (hcap_bd p hpD),
-    hfreq_bd p hpD,
-    hBβ_bd p hpD,
-    fun i ↦ by fin_cases i; · exact (le_max_left _ _).trans (hBleft_bd p hpD); · exact (le_max_right _ _).trans (hBleft_bd p hpD),
-    hBgram_bd p hpD, ?_⟩
-  have h1 := hBcomp_bd w hw_tube scale hscale t ht α hα.1
-  have hinv_le1 : α⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hα.1
-  exact h1.trans (mul_le_of_le_one_left hBcomp_pos.le hinv_le1)
+          (cell.right (ptOf p)) (cell.left (ptOf p))).2
+      change (p.2.2 • G₀).PosDef
+      refine ⟨?_, fun {v} hv ↦ ?_⟩
+      · ext a b
+        simp only [Matrix.conjTranspose_apply, Matrix.smul_apply, Complex.real_smul, star_mul',
+          Complex.star_def, Complex.conj_ofReal]
+        rw [← Complex.star_def, hpd.1.apply b a]
+        ring
+      · have hvp := Complex.pos_iff.mp (hpd.2 hv)
+        have hmul : star v ⬝ᵥ ((p.2.2 • G₀) *ᵥ v) = (p.2.2 : ℂ) * (star v ⬝ᵥ (G₀ *ᵥ v)) := by
+          simp only [Matrix.smul_mulVec, dotProduct_smul, Complex.real_smul]
+        rw [hmul, Complex.pos_iff]
+        refine ⟨?_, ?_⟩
+        · simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
+          exact mul_pos (hα_pos p hp') hvp.1
+        · simp only [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, hvp.2, mul_zero]
+    have hBgram_ex : ∃ B_gram : ℝ, 0 < B_gram ∧ ∀ p ∈ domI, gramPriceMajorant n (G_map p) ≤ B_gram := by
+      by_cases hne : domI.Nonempty
+      · obtain ⟨p₀, _, hp₀⟩ := hdomI_comp.exists_isMaxOn hne ((gramPriceMajorant_continuousOn n).comp hG_cont hG_pos)
+        exact ⟨max 1 (gramPriceMajorant n (G_map p₀)), lt_of_lt_of_le zero_lt_one (le_max_left _ _),
+          fun p hp ↦ (hp₀ hp).trans (le_max_right _ _)⟩
+      · exact ⟨1, zero_lt_one, fun p hp ↦ (hne ⟨p, hp⟩).elim⟩
+    obtain ⟨B_gram, hBgram_pos, hBgram_bd⟩ := hBgram_ex
+    refine ⟨B_gram, B_comp, hBgram_pos, hBcomp_pos, ?_⟩
+    intro z hz w hw hinv scale hscale t ht α hα
+    have hw_tube : w ∈ tube := ⟨hsum_mem z hz w hw, hinv⟩
+    let p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ) := (w, (scale, t), α)
+    have hpdomI : p ∈ domI := ⟨hw_tube, ⟨hscale, ht⟩, hα⟩
+    refine ⟨hBgram_bd p hpdomI, ?_⟩
+    have h1 := hBcomp_bd w hw_tube scale hscale t ht α hα.1
+    have hinv_le1 : α⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hα.1
+    exact h1.trans (mul_le_of_le_one_left hBcomp_pos.le hinv_le1)
 
 end PreStateTemplateConditioning
 

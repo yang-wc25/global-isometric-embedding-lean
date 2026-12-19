@@ -3195,12 +3195,11 @@ private theorem single_step_hermite_empty
     have := mem_closedBall.mp (hχ_supp hx); linarith [dist_nonneg (x := x) (y := c)]
   have hsrc0 : src = 0 := by
     ext y q
-    have h1 : (0 : (N₁.row c).ker →L[ℝ] ℂ) = src y := by
-      have hy := hkept y
-      rw [hχ0, zero_smul] at hy
-      exact hy
-    rw [← h1]
-    rfl
+    have hy := congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) (hkept y)
+    rw [hχ0] at hy
+    change (0 : ℝ) • (src y q) = src y q at hy
+    rw [Complex.real_smul, Complex.ofReal_zero, zero_mul] at hy
+    exact hy.symm
   have hsupp0 : tsupport ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆
       (fun y ↦ c + (u : ℝ) • y) ⁻¹' tsupport χ := by
     rw [show ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → _) = 0 from rfl, tsupport_zero]
