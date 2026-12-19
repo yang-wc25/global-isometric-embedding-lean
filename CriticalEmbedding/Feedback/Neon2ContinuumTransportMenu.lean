@@ -84,6 +84,7 @@ def carrierCokernelGram (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) : Mat
 def canonicalCarrierRightInverse (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) : Matrix ν κ ℂ :=
   M.conjTranspose * (carrierCokernelGram M L)⁻¹
 
+omit [Fintype κ] [DecidableEq κ] [DecidableEq ν] in
 theorem carrierCokernelGram_isHermitian (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) :
     (carrierCokernelGram M L).IsHermitian := by
   unfold carrierCokernelGram Matrix.IsHermitian
@@ -103,7 +104,7 @@ private lemma star_dotProduct_mulVec_conjTranspose {a b : Type*} [Fintype a] [Fi
 private lemma star_dotProduct_self_re {a : Type*} [Fintype a] (v : a → ℂ) :
     (dotProduct (star v) v).re = ∑ i : a, ‖v i‖ ^ 2 := by
   simp only [dotProduct, Pi.star_apply, Complex.re_sum, Complex.star_def,
-    Complex.conj_mul', Complex.ofReal_re, Complex.normSq_eq_norm_sq]
+    Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_re]
 
 private lemma star_dotProduct_self_nonneg {a : Type*} [Fintype a] (v : a → ℂ) :
     0 ≤ (dotProduct (star v) v).re := by
@@ -121,8 +122,9 @@ private lemma star_dotProduct_self_eq_zero {a : Type*} [Fintype a] (v : a → �
 private lemma star_dotProduct_self_im {a : Type*} [Fintype a] (v : a → ℂ) :
     (dotProduct (star v) v).im = 0 := by
   simp only [dotProduct, Pi.star_apply, Complex.im_sum, Complex.star_def,
-    Complex.conj_mul', Complex.ofReal_im, Finset.sum_const_zero]
+    Complex.conj_mul', ← Complex.ofReal_pow, Complex.ofReal_im, Finset.sum_const_zero]
 
+omit [DecidableEq κ] [DecidableEq ν] in
 private lemma carrierCokernelGram_quad (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ) (v : κ → ℂ) :
     dotProduct (star v) (carrierCokernelGram M L *ᵥ v) =
       dotProduct (star (M.conjTranspose *ᵥ v)) (M.conjTranspose *ᵥ v) +
@@ -216,9 +218,8 @@ theorem canonicalCarrierRightInverse_section (M : Matrix κ ν ℂ) (L : Matrix 
   have hzz : dotProduct (star z) z = 0 := by
     calc
       dotProduct (star z) z = dotProduct (star (L.conjTranspose *ᵥ (L *ᵥ u))) z := rfl
-      _ = dotProduct (star (L *ᵥ u)) (L *ᵥ z) := by
-        have := star_dotProduct_mulVec_conjTranspose L.conjTranspose (L *ᵥ u) z
-        simpa only [Matrix.conjTranspose_conjTranspose] using this
+      _ = dotProduct (star (L *ᵥ u)) (L *ᵥ z) :=
+        star_dotProduct_mulVec_conjTranspose L (L *ᵥ u) z
       _ = 0 := by rw [hLz, dotProduct_zero]
   have hz0 : z = 0 := star_dotProduct_self_eq_zero z (by rw [hzz]; rfl)
   have hMain : M *ᵥ (M.conjTranspose *ᵥ u) = y := by
@@ -450,7 +451,8 @@ private lemma clm_isInvertible_of_sub_id_norm_lt_one {V : Type*}
     have hxPos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
     have h1 : ‖x‖ = ‖(T - ContinuousLinearMap.id ℝ V) x‖ := by
       change ‖x‖ = ‖T x - x‖
-      rw [hx, zero_sub, norm_neg]
+      have hx' : T x = 0 := hx
+      rw [hx', zero_sub, norm_neg]
     have h2 : ‖(T - ContinuousLinearMap.id ℝ V) x‖ < ‖x‖ :=
       ((T - ContinuousLinearMap.id ℝ V).le_opNorm x).trans_lt (by nlinarith)
     linarith
@@ -474,7 +476,9 @@ def purchasedGlobalKernelGraph («D» : NormalMeanChart S k F e σ)
     metricRowRightInverse_rightInverse («D».metric x₀) («D».positive x₀ (hsub hx₀))
       («D».row x₀) («D».onto x₀ (hsub hx₀))
   have hT0 : T x₀ = ContinuousLinearMap.id ℝ (E k) := by
-    ext w; exact hRight0 w
+    apply ContinuousLinearMap.ext
+    intro w
+    exact hRight0 w
   have hTInv (z : E n) (hz : z ∈ O) : (T z).IsInvertible := by
     apply clm_isInvertible_of_sub_id_norm_lt_one (T z)
     have hdiff : T z - ContinuousLinearMap.id ℝ (E k) = («D».row z - «D».row x₀).comp R₀ := by
@@ -537,6 +541,7 @@ def purchasedGlobalKernelGraph («D» : NormalMeanChart S k F e σ)
       inclusion_eq := fun _ _ _ => rfl
       coordinates_eq := fun _ _ _ => rfl }
 
+omit [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] in
 @[simp] theorem purchasedGlobalKernelGraph_domain («D» : NormalMeanChart S k F e σ)
     (x₀ : E n) (O : Set (E n)) (opO : IsOpen O) (hx₀ : x₀ ∈ O) (hsub : O ⊆ «D».domain)
     (hSmall : ∀ z ∈ O,
@@ -623,18 +628,6 @@ variable {n k : ℕ} {M S τ : Type*}
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
   {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {μ : ℝ}
 
-private lemma metricRowCoefficient_eq_of_vanish_ker
-    (met₁ met₂ : S ≃L[ℝ] StrongDual ℝ S)
-    (hpos₁ : ∀ v, v ≠ 0 → 0 < met₁ v v) (hpos₂ : ∀ v, v ≠ 0 → 0 < met₂ v v)
-    (B : S →L[ℝ] E k) (hB : Function.Surjective B)
-    (φ : StrongDual ℝ S) (hker : ∀ s ∈ B.ker, φ s = 0) :
-    metricRowCoefficient met₁ B φ = metricRowCoefficient met₂ B φ := by
-  have h1 := metricRowCoefficient_comp met₁ hpos₁ B hB φ hker
-  have h2 := metricRowCoefficient_comp met₂ hpos₂ B hB φ hker
-  ext w
-  obtain ⟨s, rfl⟩ := hB w
-  exact (congrFun (congrArg DFunLike.coe (h1.trans h2.symm)) s)
-
 private lemma normalSynthesisMap_mixedStressCovector_eq_groundVector
     («D» : NormalMeanChart S k F e μ)
     {z : E n} (hz : z ∈ «D».domain) (hG : ContDiffAt ℝ ∞ (F ∘ (e.symm : E n → M)) z)
@@ -649,50 +642,66 @@ private lemma normalSynthesisMap_mixedStressCovector_eq_groundVector
     intro s hs
     have hmem : b ∈ (normedMixedStressPencil «D».stress («D».row z) ξ).ker := hb
     exact (mem_normedMixedStressPencil_ker_iff _ _ _ _).mp hmem s hs
-  have hCoeffEq := metricRowCoefficient_eq_of_vanish_ker
-    (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».metric z)
-    (fun v hv => real_inner_self_pos.mpr hv) («D».positive z hz)
-    («D».row z) («D».onto z hz) (mixedStressCovector «D».stress ξ b) hKer
+  have hCompEq : (mixedStressCovector «D».stress ξ b).comp
+      (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row z)) =
+      metricRowCoefficient («D».metric z) («D».row z) (mixedStressCovector «D».stress ξ b) := by
+    have h2 := metricRowCoefficient_comp («D».metric z) («D».positive z hz) («D».row z) («D».onto z hz)
+      (mixedStressCovector «D».stress ξ b) hKer
+    have hR := metricRowRightInverse_rightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
+      (fun v hv => real_inner_self_pos.mpr hv) («D».row z) («D».onto z hz)
+    apply ContinuousLinearMap.ext
+    intro w
+    calc
+      (mixedStressCovector «D».stress ξ b)
+          (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row z) w)
+        = (metricRowCoefficient («D».metric z) («D».row z) (mixedStressCovector «D».stress ξ b))
+            («D».row z (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row z) w)) :=
+          (congrFun (congrArg DFunLike.coe h2) _).symm
+      _ = metricRowCoefficient («D».metric z) («D».row z) (mixedStressCovector «D».stress ξ b) w := by
+          rw [hR w]
   unfold normalSynthesisMap NormalMeanChart.groundVector
-  rw [hRowEq, hCoeffEq]
-  simp only [ContinuousLinearMap.comp_id]
+  rw [hRowEq]
+  change «D».frame z ((InnerProductSpace.toDual ℝ (E k)).symm
+    ((mixedStressCovector «D».stress ξ b).comp
+      (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row z)))) = _
+  rw [hCompEq]
 
 private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (basis : Module.Basis τ ℝ S) («D» : NormalMeanChart S k F e μ)
     (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ (E n))
-    (f : Z → (Fin n → MvPolynomial (Fin n) ℂ)) («D»deg : ℕ)
+    (f : Z → (Fin n → MvPolynomial (Fin n) ℂ)) (dDeg : ℕ)
     (p : Z) (z : E n) (hz : z ∈ «D».domain)
     (hG : ContDiffAt ℝ ∞ (F ∘ (e.symm : E n → M)) z)
     (b : Fin 2 → StrongDual ℝ (E n))
     (hb : ∀ j, mixedStressPencil «D».stress («D».row z) (ξ p) (b j) = 0)
     (hf : f p = fun i => C (nativeRightColumn b i))
     (q : ℕ) (y : E n) (a : Fin (criticalDim n)) :
-    frozenRead q (n * («D»deg + 1))
+    frozenRead q (n * (dDeg + 1))
       (fun x => markedReceiverRow basis «D».stress μ (F ∘ (e.symm : E n → M)) «D».frame
-        (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ f «D»deg a (0 : Fin 3) (p, x)) z y 0 =
+        (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ f dDeg a (0 : Fin 3) (p, x)) z y 0 =
       (-(«D».groundVector z (ξ p) (b 1) a : ℂ) + Complex.I * («D».groundVector z (ξ p) (b 0) a : ℂ)) := by
   let «G» := F ∘ (e.symm : E n → M)
   let idStr := fun _ : E n => ContinuousLinearMap.id ℝ (E k)
-  let row := fun x => markedReceiverRow basis «D».stress μ «G» «D».frame idStr H ξ f «D»deg a (0 : Fin 3) (p, x)
-  have hRead0 : frozenRead q (n * («D»deg + 1)) row z y 0 =
+  let row := fun x => markedReceiverRow basis «D».stress μ «G» «D».frame idStr H ξ f dDeg a (0 : Fin 3) (p, x)
+  have hRead0 : frozenRead q (n * (dDeg + 1)) row z y 0 =
       eval (fun l => (y l : ℂ)) (row z) := by
     rw [frozenRead_eq_taylor]
-    have hZ (b' : Fin n → Fin (n * («D»deg + 1) + 1)) :
-        frechetTaylor (fun x => (row x).coeff (boundedMomentExponent (n * («D»deg + 1)) b')) q z ((0 : ℝ) • y) =
-          (row z).coeff (boundedMomentExponent (n * («D»deg + 1)) b') := by
+    have hZ (b' : Fin n → Fin (n * (dDeg + 1) + 1)) :
+        frechetTaylor (fun x => (row x).coeff (boundedMomentExponent (n * (dDeg + 1)) b')) q z ((0 : ℝ) • y) =
+          (row z).coeff (boundedMomentExponent (n * (dDeg + 1)) b') := by
       rw [zero_smul]
       unfold frechetTaylor
       rw [Finset.sum_range_succ']
       simp only [Nat.factorial_zero, Nat.cast_one, inv_one, one_smul, iteratedFDeriv_zero_apply,
         Finset.sum_eq_zero (fun k _ => by
           have h0 : (iteratedFDeriv ℝ (k + 1)
-              (fun x => (row x).coeff (boundedMomentExponent (n * («D»deg + 1)) b')) z) (fun _ => 0) = 0 :=
+              (fun x => (row x).coeff (boundedMomentExponent (n * (dDeg + 1)) b')) z) (fun _ => 0) = 0 :=
             ContinuousMultilinearMap.map_coord_zero _ (0 : Fin (k + 1)) rfl
           simp [h0]), zero_add]
     simp_rw [hZ]
-    have hDegRow : (row z).totalDegree ≤ n * («D»deg + 1) := rebasePolynomial_degree ..
-    rw [eval_physical_box (n * («D»deg + 1)) (row z) hDegRow]
+    have hDegRow : (row z).totalDegree ≤ n * (dDeg + 1) := rebasePolynomial_degree ..
+    rw [eval_physical_box (n * (dDeg + 1)) (row z) hDegRow]
     exact Finset.sum_congr rfl fun _ _ => mul_comm _ _
   rw [hRead0]
   have hEvalRow : eval (fun l => (y l : ℂ)) (row z) =
@@ -708,8 +717,8 @@ private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
           (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) *
             nativeRightColumn b i) := by
       simp only [map_mul, map_sum]
-    rw [hIn, rebasePolynomial_eval («D»deg + 1) (normalizedPhysicalMatrix (H p)) _
-      (by simp [totalDegree_C]), eval_C]
+    rw [hIn, rebasePolynomial_eval (dDeg + 1) (normalizedPhysicalMatrix (H p)) _
+      (by simp [totalDegree_C]) y, eval_C]
   rw [hEvalRow]
   -- Evaluate the sum `∑ i, physicalKernelSymbol ... a i * nativeRightColumn b i`
   let Nsyn := normalSynthesisMap «D».stress μ «G» «D».frame idStr z
@@ -783,7 +792,7 @@ theorem globalNativeTaylorMark_zero_ground {Z : Type*}
     {K Ω : Set Z} (T : NativeMaterialBuffer K Ω)
     (H : Z → Matrix (Fin n) (Fin n) ℂ) (ξ : Z → StrongDual ℝ (E n))
     (fs : List (Z → Fin n → MvPolynomial (Fin n) ℂ)) (hNonempty : 0 < fs.length)
-    (z : Z → E n) (buf weight : Z → ℝ) (q «D»deg : ℕ)
+    (z : Z → E n) (buf weight : Z → ℝ) (q dDeg : ℕ)
     (p : Z) (hp : p ∈ T.body) (hz : z p ∈ «D».domain)
     (hG : ContDiffAt ℝ ∞ (F ∘ (e.symm : E n → M)) (z p))
     (b : Fin 2 → StrongDual ℝ (E n))
@@ -794,9 +803,9 @@ theorem globalNativeTaylorMark_zero_ground {Z : Type*}
     let «G» := F ∘ (e.symm : E n → M)
     let idStr := fun _ : E n => ContinuousLinearMap.id ℝ (E k)
     let Uidx := Fin fs.length × Fin 3
-    let cap := n * («D»deg + 1)
+    let cap := n * (dDeg + 1)
     let rows := fun (u : Uidx) a =>
-      markedReceiverRow basis «D».stress μ «G» «D».frame idStr H ξ (fs.get u.1) «D»deg a u.2
+      markedReceiverRow basis «D».stress μ «G» «D».frame idStr H ξ (fs.get u.1) dDeg a u.2
     let grade := fun u : Uidx => positiveGrade fs u.1
     let shift := fun u : Uidx => u.2.val
     let M₀ := globalNativeTaylorMark q cap T rows z grade buf weight ξ H (0, p)
@@ -824,7 +833,7 @@ theorem globalNativeTaylorMark_zero_ground {Z : Type*}
       have hs0 : shift (lastIdx, (0 : Fin 3)) = 0 := rfl
       rw [hg0, hs0]
       simp only [pow_zero, one_mul, zero_mul]
-      exact markedReceiverRow_leading_eval_zero basis «D» H ξ (fs.get lastIdx) «D»deg p (z p)
+      exact markedReceiverRow_leading_eval_zero basis «D» H ξ (fs.get lastIdx) dDeg p (z p)
         hz hG b hb hLast q y a
     · intro u _ hu
       by_cases h1 : u.1 = lastIdx
@@ -930,8 +939,8 @@ theorem exists_global_room_transport_menu
           (realMatrixC (nativeRoot (H p)) * pair.1) order (canonicalCarrierRightInverse M₀ L)
         fs.map (fun f => f p) = normalizeHistory (buf p : ℂ) vs ∧
         vs.length = order + 1 ∧ GradedCoefficients vs ∧ CoefficientsVanish Op vs) ∧
-      (∀ p (hp : p ∈ Ω_core),
-        fs.get ⟨fs.length - 1, by omega⟩ p = fun i => C (nativeRightColumn (bRight p) i)) ∧
+      (∀ (hpos : 0 < fs.length) (p : Z₀), p ∈ Ω_core →
+        fs.get ⟨fs.length - 1, Nat.sub_lt hpos zero_lt_one⟩ p = fun i => C (nativeRightColumn (bRight p) i)) ∧
       let J₀ := Fin fs.length × Fin 3
       let cap := n * (3 * order + 1)
       let row := fun (u : J₀) a =>
@@ -1015,12 +1024,12 @@ theorem exists_global_room_transport_menu
         have hG' := hGram p hp
         simpa only [U, hG'.2.2.1, hG'.2.2.2] using hReserve p (hCoreSub hp) u hu v hv)
       order le_rfl
-  have hLastEq : ∀ p ∈ Ω_core,
-      fs.get ⟨fs.length - 1, by omega⟩ p = fun i => C (nativeRightColumn (bRight p) i) := by
-    intro p hp
+  have hLastEq : ∀ (hpos : 0 < fs.length) (p : Z₀), p ∈ Ω_core →
+      fs.get ⟨fs.length - 1, Nat.sub_lt hpos zero_lt_one⟩ p = fun i => C (nativeRightColumn (bRight p) i) := by
+    intro hpos p hp
     have hSamp := hSample p (hCoreSub hp)
     have hIdx : fs.length - 1 < (fs.map (fun f => f p)).length := by rw [List.length_map]; omega
-    have hGet : fs.get ⟨fs.length - 1, by omega⟩ p = (fs.map (fun f => f p))[fs.length - 1]'hIdx := by
+    have hGet : fs.get ⟨fs.length - 1, Nat.sub_lt hpos zero_lt_one⟩ p = (fs.map (fun f => f p))[fs.length - 1]'hIdx := by
       simp [List.getElem_map]
     rw [hGet]
     have hSame := native_whitened_same_physical_list H Prod.fst car con dir R L B
@@ -1197,18 +1206,18 @@ theorem canonical_transport_outer_metric_jet
     physicalStressArrays_regular «D».stress «G» rows ξ O opO hGsm (fun y hy => hImm y (hOsub hy)) hRowsSm
   have hWopen : IsOpen (W.symm ⁻¹' O) := opO.preimage W.symm.continuous
   have hTwReg : Tw.Regular (W.symm ⁻¹' O) :=
-    hTreg.inCoframe W (nativeRoot H)
+    PrimaryStressArrays.inCoframe_regular T W (nativeRoot H) O hTreg
   have hTrackW : ∀ s ∈ Icc (0 : ℝ) 1,
       W z + (s * (d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • y₀ ∈ W.symm ⁻¹' O := by
     intro s hs
-    change W.symm (W z + (s * (d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • primaryNormalized 1 (W z) d (W x)) ∈ O
-    have hNorm : ((d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • primaryNormalized 1 (W z) d (W x) = W x - W z := by
-      unfold primaryNormalized
-      rw [smul_smul, mul_assoc, mul_inv_cancel₀ (Real.sqrt_pos.mpr (by norm_num)).ne', mul_one,
-        mul_inv_cancel₀ d.property.ne', one_smul]
-    have hEq : W z + (s * (d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • primaryNormalized 1 (W z) d (W x) =
+    have hIdent : ((d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • y₀ = W x - W z := by
+      have h := primaryObserver_normalized 1 (W z) d zero_lt_one d.property (W x)
+      change W z + ((d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • y₀ = W x at h
+      exact eq_sub_of_add_eq' h
+    change W.symm (W z + (s * (d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • y₀) ∈ O
+    have hEq : W z + (s * (d : ℝ) * (Real.sqrt (2 * (1 : ℝ)))⁻¹) • y₀ =
         W (z + s • (x - z)) := by
-      rw [mul_assoc s, mul_smul, hNorm]
+      rw [mul_assoc s, mul_smul, hIdent]
       simp only [map_add, map_smul, map_sub]
     rw [hEq, W.symm_apply_apply]
     exact hTrack s hs
@@ -1227,9 +1236,21 @@ theorem canonical_transport_outer_metric_jet
         (fun y => Tw.modulated 1 H' ξ' (W z) d vs a (W y)) O := by
       intro y _
       have h1 := finite_whitened_original_trace «D».stress «G» rows H symm pd ξ z y d d.property vs a
-      simpa only [pulledPrimary, PrimaryStressArrays.modulated, Tw, T, H', ξ', W] using h1
+      change complexCovectorStress «D».stress «G» (pulledPrimary H symm pd ξ z d vs) y (rows y a) =
+        ((d : ℝ) : ℂ) ^ 2 * primaryCarrier H ξ z d y *
+          waveValue ((d : ℝ) : ℂ) (fun f => observedStress 1 d H' (W z)
+            (primaryNormalized 1 (W z) d (W y)) Tw.carrier Tw.connection Tw.direction f a) vs at h1
+      refine h1.trans ?_
+      let wave := waveValue ((d : ℝ) : ℂ) (fun f => observedStress 1 d H' (W z)
+        (primaryNormalized 1 (W z) d (W y)) Tw.carrier Tw.connection Tw.direction f a) vs
+      change ((d : ℝ) : ℂ) ^ 2 * primaryCarrier H ξ z d y * wave =
+        primaryCarrier H' ξ' (W z) d (W y) * ((((d : ℝ) ^ 2 : ℝ) : ℂ) * wave)
+      have ph : primaryCarrier H' ξ' (W z) d (W y) = primaryCarrier H ξ z d y :=
+        primaryCarrier_whitened H symm pd ξ z y d
+      rw [ph, Complex.ofReal_pow]
+      ring
     exact physicalStressRowJets_of_complex «D».stress «G» _ _ J v O x opO hx cost
-      (ForcingJet.congr opO (singleton_subset_iff.mpr hx) hPull (fun y hy => (hEqMod hy).symm))
+      (ForcingJet.congr opO (singleton_subset_iff.mpr hx) hPull (fun y hy => hEqMod hy))
   have hv1 : (v : ℝ) ≤ 1 := hvd.trans (pow_le_one₀ d.property.le hd1)
   have hRealPart := (original_primary_metric_projection «D».stress μ α hm.ne' «G»
     (primaryRealPart (pulledPrimary H symm pd ξ z d vs)) «D».frame str
@@ -1275,7 +1296,7 @@ theorem global_transport_sourceProjection_jet
     (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι»)
     (hm : 0 < site.slope) (b d obs cut : {r : ℝ // 0 < r})
     (hb1 : (b : ℝ) ≤ 1) (hdb : (d : ℝ) ≤ b) (hobs : (obs : ℝ) ≤ (d : ℝ) ^ 2) (hcut1 : (cut : ℝ) ≤ 1)
-    (m Q steps «D»deg : ℕ) (hmQ : m + 1 ≤ Q)
+    (m Q steps dDeg : ℕ) (hmQ : m + 1 ≤ Q)
     (hReserve : ((d : ℝ) / b) ^ (Q + 1) ≤ ((d : ℝ) / b) ^ steps * (d : ℝ) ^ 2)
     (K Ω : Set P₀) (ck : IsCompact K) (opΩ : IsOpen Ω) (ko : K ⊆ Ω)
     (H : P₀ → Matrix (Fin n) (Fin n) ℂ) (ξ : P₀ → StrongDual ℝ (E n))
@@ -1289,7 +1310,7 @@ theorem global_transport_sourceProjection_jet
     (O : Set (E n)) (opO : IsOpen O) (hOtarget : O ⊆ (site.chart i).target)
     (α cG G₀ H₀ R₀ R_B F₀ E₀ : ℝ) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hH₀ : 0 ≤ H₀)
     (hR₀ : 0 ≤ R₀) (hRB : 0 ≤ R_B) (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) :
-    let «G» := site.G ∘ ((site.chart i).symm : E n → M)
+    let «G» := (site.scale : ℝ)⁻¹ • (site.reference ∘ ((site.chart i).symm : E n → M))
     PhysicalShapeRowSource site.slope α «G» frame str O →
     PhysicalSourceRowGeometry j site.slope «G» frame str O O b b (Q + 1) cG G₀ R₀ R_B F₀ E₀ →
     ForcingJet (Q + 1) b O O (site.slope⁻¹ • ShapeResponse.rawHessian «G») H₀ →
@@ -1298,11 +1319,11 @@ theorem global_transport_sourceProjection_jet
         (p : P₀) (hp : p ∈ K), z p ∈ O → buf p = (b : ℝ) →
         ∀ vs : List (Fin n → MvPolynomial (Fin n) ℂ),
           fs.map (fun f => f p) = normalizeHistory (buf p : ℂ) vs →
-          (∀ u : Fin vs.length, ∀ a, (vs.get u a).totalDegree ≤ «D»deg) →
+          (∀ u : Fin vs.length, ∀ a, (vs.get u a).totalDegree ≤ dDeg) →
         let U := Fin fs.length × Fin 3
-        let capD := n * («D»deg + 1)
+        let capD := n * (dDeg + 1)
         let rows := fun (u : U) a =>
-          markedReceiverRow basis j site.slope «G» frame str H ξ (fs.get u.1) «D»deg a u.2
+          markedReceiverRow basis j site.slope «G» frame str H ξ (fs.get u.1) dDeg a u.2
         let grade₁ := fun u : U => positiveGrade fs u.1
         let shift₁ := fun u : U => u.2.val
         ∀ A : GrowingPrimaryMenu (Fin (Fintype.card (NativeFrozenSlot U n capD Q))) (ℝ × P₀) n,
@@ -1335,7 +1356,7 @@ theorem global_transport_sourceProjection_jet
   obtain ⟨S₀, hS₀, hPayS⟩ := PhysicalSourceRowGeometry.normalSynthesisMap_jet_of_divided_hessian
     (k := k) j (Q + 1) H₀ R₀ R_B F₀ E₀ hH₀ hR₀ hRB hF₀ hE₀
   obtain ⟨F₁, hF₁, hPay⟩ := exists_nativeTaylor_material_lowered_price (k := k) (M := M) («ι» := «ι»)
-    basis j «D»deg Q (m + 1) hmQ K Ω ck opΩ ko H ξ fs sH sξ sc symm pd χ compactχ smoothχ
+    basis j dDeg Q (m + 1) hmQ K Ω ck opΩ ko H ξ fs sH sξ sc symm pd χ compactχ smoothχ
     cG G₀ H₀ S₀ hcG hG₀ hH₀ hS₀
   let added := (2 * (2 ^ (Q + 1) + 2 ^ Q) + (2 : ℝ) ^ (m + 1)) * H₀ * F₁
   refine ⟨added, by dsimp only [added]; positivity, ?_⟩
