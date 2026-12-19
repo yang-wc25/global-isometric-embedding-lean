@@ -1540,7 +1540,7 @@ private theorem complement_stress_and_cut_eval_bound
   have hf2_bd (i r : Fin n) (s : ℕ) (hs : s ≤ l) (y : X) :
       ‖y‖ ^ p * ‖iteratedFDeriv ℝ s (f2 i r) y‖ ≤ S_cov := by
     have h1 := Complex.ofRealCLM.norm_iteratedFDeriv_comp_left
-      (((((ContinuousLinearMap.apply ℝ ℝ (axisₛ i)).contDiff.comp h_cov.smooth').fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply contDiff_const).contDiffAt.of_le (by simp))
+      (((((ContinuousLinearMap.apply ℝ ℝ (axisₛ i)).contDiff.comp h_cov.smooth').fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply (contDiff_const (c := axisₛ r))).contDiffAt.of_le (by simp))
       (x := y) (n := s) le_rfl
     have hn1 : ‖Complex.ofRealCLM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun t ↦ by simp
     have hclm := norm_iteratedFDeriv_clm_apply_const (𝕜 := ℝ) (c := axisₛ r) (n := s) (x := y)
@@ -1706,13 +1706,14 @@ private theorem complement_stress_and_cut_eval_bound
       hterm_sm (g2 i r) (f2 i r) (hg2_jet i r).smooth (hsupp_g2 i r) (hf2_sm i r)
   have hs3 : ContDiffAt ℝ ∞ S3 Y :=
     ContDiffAt.sum fun i _ ↦ hterm_sm (g3 i) (f1 i) (hg3_jet i).smooth (hsupp_g3 i) (hf1_sm i)
+  have hs12 : ContDiffAt ℝ ∞ (S1 + S2) Y := hs1.add hs2
   have hfull_eq' : (fun z ↦
       (u : ℂ) ^ 2 * ((χ (c + (u : ℝ) • z) : ℂ) *
         (homogeneousStress j_st G_map e_h (c + (u : ℝ) • z) (proj (c + (u : ℝ) • z) q) : ℂ) +
         (mixedStressCovector j_st (fderiv ℝ χ (c + (u : ℝ) • z)) (h_cov z)
           (proj (c + (u : ℝ) • z) q) : ℂ))) = S1 + S2 + S3 := hfull_eq
   rw [hfull_eq',
-    iteratedFDeriv_add_apply ((hs1.add hs2).of_le (by simp)) (hs3.of_le (by simp)),
+    iteratedFDeriv_add_apply (hs12.of_le (by simp)) (hs3.of_le (by simp)),
     iteratedFDeriv_add_apply (hs1.of_le (by simp)) (hs2.of_le (by simp))]
   have hb1_sum : ‖Y‖ ^ p * ‖iteratedFDeriv ℝ l S1 Y‖ ≤
       ((u : ℝ) / (b : ℝ)) * ((n : ℝ) * ((2 : ℝ) ^ l * ((2 : ℝ) ^ J_in * Cχ * ((2 : ℝ) ^ J_in * C_conn * C_proj)))) *
@@ -2536,8 +2537,9 @@ theorem exists_single_step_hermite_solver
         Complex.ofRealCLM.contDiff.contDiffAt.comp y (hχ_sm.contDiffAt.comp y haff_y)
       have hdχ_y : ContDiffAt ℝ ∞ (fun z ↦ fderiv ℝ χ (c + (u : ℝ) • z)) y :=
         (hχ_sm.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).contDiffAt.comp y haff_y
-      have hproj_y : ContDiffAt ℝ ∞ (fun z ↦ proj (c + (u : ℝ) • z) q.val) y :=
-        ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const).comp y haff_y
+      have hproj_y : ContDiffAt ℝ ∞ (fun z : X ↦ proj (c + (u : ℝ) • z) q.val) y :=
+        ContDiffAt.comp (f := fun x : X ↦ proj x q.val) (g := fun z : X ↦ c + (u : ℝ) • z) y
+          ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply (contDiffAt_const (c := q.val))) haff_y
       have hrem_y (s : ℝ) (hs : |s| ≤ 1) (f : SchwartzMap X ℂ) :
           ContDiffAt ℝ ∞ (fun z ↦ ordinaryOffsetRemainder u 2 c
             (P.slotOrdinaryOffsetSymbols j_slot c t q s).1
@@ -2545,13 +2547,13 @@ theorem exists_single_step_hermite_solver
             (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2 f z) y := by
         obtain ⟨hs1, hs2, hs3, _⟩ := hsym_info q s hs
         unfold ordinaryOffsetRemainder materialFirstDifference materialSecondDifference
-        have hA' := (hs1.contDiffAt (opΩ.mem_nhds hy)).comp y haff_y
-        have hD' (i : Fin n) := ((hs2 i).contDiffAt (opΩ.mem_nhds hy)).comp y haff_y
-        have hG' := (hs3.contDiffAt (opΩ.mem_nhds hy)).comp y haff_y
+        have hA' := (hs1.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun z : X ↦ c + (u : ℝ) • z) y haff_y
+        have hD' (i : Fin n) := ((hs2 i).contDiffAt (opΩ.mem_nhds hy)).comp (g := fun z : X ↦ c + (u : ℝ) • z) y haff_y
+        have hG' := (hs3.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun z : X ↦ c + (u : ℝ) • z) y haff_y
         refine contDiffAt_const.mul ((((contDiffAt_const.mul (((hA'.sub contDiffAt_const).sub
-          ((fderiv ℝ _ c).contDiff.contDiffAt.const_smul (u : ℝ))).const_smul _)).mul f.smooth'.contDiffAt).add
+          ((fderiv ℝ (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 c).contDiff.contDiffAt.const_smul (u : ℝ))).const_smul _)).mul f.smooth'.contDiffAt).add
           (ContDiffAt.sum fun i _ ↦ (((hD' i).sub contDiffAt_const).const_smul _).mul
-            (((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply contDiff_const).contDiffAt))).add
+            (((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply (contDiff_const (c := axisₛ i))).contDiffAt))).add
           (hG'.mul f.smooth'.contDiffAt))
       have hcut_y (s : ℝ) : ContDiffAt ℝ ∞ (fun z ↦
           (mixedStressCovector N₁.stress (fderiv ℝ χ (c + (u : ℝ) • z)) (β 0) (proj (c + (u : ℝ) • z) q.val) : ℂ) +
@@ -2583,7 +2585,7 @@ theorem exists_single_step_hermite_solver
         have hterm2 : ContDiffAt ℝ ∞ (fun z ↦
             (homogeneousStress N₁.stress (F₁ ∘ (chart.symm : X → M)) e_h (c + (u : ℝ) • z) (proj (c + (u : ℝ) • z) q.val) : ℂ)) y :=
           Complex.ofRealCLM.contDiff.contDiffAt.comp y
-            (((hhs.contDiffAt (opΩ.mem_nhds hy)).comp y haff_y).clm_apply hproj_y)
+            (((hhs.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun z : X ↦ c + (u : ℝ) • z) y haff_y).clm_apply hproj_y)
         have hterm3 : ContDiffAt ℝ ∞ (fun z ↦
             (mixedStressCovector N₁.stress (fderiv ℝ χ (c + (u : ℝ) • z)) (h_cov z) (proj (c + (u : ℝ) • z) q.val) : ℂ)) y := by
           have hop := (contractionKernelCovectorOperator N₁.stress.toLinearMap).contDiff.contDiffAt.comp y h_cov.smooth'.contDiffAt
@@ -2833,20 +2835,21 @@ theorem exists_single_step_hermite_solver
       hsm_piece _ (fun hy ↦ by
         obtain ⟨hs1, hs2, hs3, _⟩ := hsym_info q s hs
         unfold ordinaryOffsetRemainder materialFirstDifference materialSecondDifference
-        have hA' := (hs1.contDiffAt (opΩ.mem_nhds hy)).comp Y haff_Y
-        have hD' (i : Fin n) := ((hs2 i).contDiffAt (opΩ.mem_nhds hy)).comp Y haff_Y
-        have hG' := (hs3.contDiffAt (opΩ.mem_nhds hy)).comp Y haff_Y
+        have hA' := (hs1.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun w : X ↦ c + (u : ℝ) • w) Y haff_Y
+        have hD' (i : Fin n) := ((hs2 i).contDiffAt (opΩ.mem_nhds hy)).comp (g := fun w : X ↦ c + (u : ℝ) • w) Y haff_Y
+        have hG' := (hs3.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun w : X ↦ c + (u : ℝ) • w) Y haff_Y
         exact hχ_Y.mul (contDiffAt_const.mul ((((contDiffAt_const.mul (((hA'.sub contDiffAt_const).sub
-          ((fderiv ℝ _ c).contDiff.contDiffAt.const_smul (u : ℝ))).const_smul _)).mul f.smooth'.contDiffAt).add
+          ((fderiv ℝ (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 c).contDiff.contDiffAt.const_smul (u : ℝ))).const_smul _)).mul f.smooth'.contDiffAt).add
           (ContDiffAt.sum fun i _ ↦ (((hD' i).sub contDiffAt_const).const_smul _).mul
-            (((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply contDiff_const).contDiffAt))).add
+            (((f.smooth'.fderiv_right (by simp : (∞ : WithTop ℕ∞) + 1 ≤ ∞)).clm_apply (contDiff_const (c := axisₛ i))).contDiffAt))).add
           (hG'.mul f.smooth'.contDiffAt))))
         (fun hnot ↦ by filter_upwards [hχ0_off hnot] with w hw; simp [hw.1])
     have hsm_T2 (s : ℝ) (f : SchwartzMap X ℂ) :
         ContDiffAt ℝ ∞ (fun w ↦ (u : ℂ) * (f w * cutFn s (c + (u : ℝ) • w))) Y :=
       hsm_piece _ (fun hy ↦ by
-        have hproj_Y : ContDiffAt ℝ ∞ (fun w ↦ proj (c + (u : ℝ) • w) q.val) Y :=
-          ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const).comp Y haff_Y
+        have hproj_Y : ContDiffAt ℝ ∞ (fun w : X ↦ proj (c + (u : ℝ) • w) q.val) Y :=
+          ContDiffAt.comp (f := fun x : X ↦ proj x q.val) (g := fun w : X ↦ c + (u : ℝ) • w) Y
+            ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply (contDiffAt_const (c := q.val))) haff_Y
         have h1 (i : Fin 2) : ContDiffAt ℝ ∞ (fun w ↦
             (mixedStressCovector j_st (fderiv ℝ χ (c + (u : ℝ) • w)) (β i) (proj (c + (u : ℝ) • w) q.val) : ℂ)) Y :=
           Complex.ofRealCLM.contDiff.contDiffAt.comp Y
@@ -2855,8 +2858,9 @@ theorem exists_single_step_hermite_solver
         (fun hnot ↦ by filter_upwards [hχ0_off hnot] with w hw; simp [cutFn, hw.2])
     have hsm_T3d (h_c : SchwartzMap X (StrongDual ℝ X)) : ContDiffAt ℝ ∞ (T3_drift h_c) Y :=
       hsm_piece _ (fun hy ↦ by
-        have hproj_Y : ContDiffAt ℝ ∞ (fun w ↦ proj (c + (u : ℝ) • w) q.val) Y :=
-          ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const).comp Y haff_Y
+        have hproj_Y : ContDiffAt ℝ ∞ (fun w : X ↦ proj (c + (u : ℝ) • w) q.val) Y :=
+          ContDiffAt.comp (f := fun x : X ↦ proj x q.val) (g := fun w : X ↦ c + (u : ℝ) • w) Y
+            ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply (contDiffAt_const (c := q.val))) haff_Y
         have hop := (contractionKernelCovectorOperator j_st.toLinearMap).contDiff.contDiffAt.comp Y h_c.smooth'.contDiffAt
         exact (hχ_Y.mul contDiffAt_const).mul
           (Complex.ofRealCLM.contDiff.contDiffAt.comp Y
@@ -2864,8 +2868,9 @@ theorem exists_single_step_hermite_solver
         (fun hnot ↦ by filter_upwards [hχ0_off hnot] with w hw; simp [T3_drift, hw.1])
     have hsm_T3r (h_c : SchwartzMap X (StrongDual ℝ X)) : ContDiffAt ℝ ∞ (T3_rest h_c) Y :=
       hsm_piece _ (fun hy ↦ by
-        have hproj_Y : ContDiffAt ℝ ∞ (fun w ↦ proj (c + (u : ℝ) • w) q.val) Y :=
-          ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const).comp Y haff_Y
+        have hproj_Y : ContDiffAt ℝ ∞ (fun w : X ↦ proj (c + (u : ℝ) • w) q.val) Y :=
+          ContDiffAt.comp (f := fun x : X ↦ proj x q.val) (g := fun w : X ↦ c + (u : ℝ) • w) Y
+            ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply (contDiffAt_const (c := q.val))) haff_Y
         let e_h := fun w : X ↦ (InnerProductSpace.toDual ℝ X).symm (h_c ((u : ℝ)⁻¹ • (w - c)))
         have he_sm : ContDiff ℝ ∞ e_h :=
           (InnerProductSpace.toDual ℝ X).symm.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.comp
@@ -2875,7 +2880,7 @@ theorem exists_single_step_hermite_solver
         have hop := (contractionKernelCovectorOperator j_st.toLinearMap).contDiff.contDiffAt.comp Y h_c.smooth'.contDiffAt
         exact contDiffAt_const.mul
           ((hχ_Y.mul (Complex.ofRealCLM.contDiff.contDiffAt.comp Y
-            (((hhs.contDiffAt (opΩ.mem_nhds hy)).comp Y haff_Y).clm_apply hproj_Y))).add
+            (((hhs.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun w : X ↦ c + (u : ℝ) • w) Y haff_Y).clm_apply hproj_Y))).add
           (Complex.ofRealCLM.contDiff.contDiffAt.comp Y (hdχ_Y.clm_apply (hop.clm_apply hproj_Y)))))
         (fun hnot ↦ by filter_upwards [hχ0_off hnot] with w hw; simp [T3_rest, hw.1, hw.2])
     have hs1A := (hsm_T1 1 (by norm_num) A).of_le (by simp)
@@ -2890,12 +2895,23 @@ theorem exists_single_step_hermite_solver
       contDiffAt_const.mul hs3db
     have hsI3rb : ContDiffAt ℝ (z.2 : ℕ) (fun w ↦ Complex.I * T3_rest b_cov w) Y :=
       contDiffAt_const.mul hs3rb
+    have hT1 : ContDiffAt ℝ (z.2 : ℕ) (T1A + T1B) Y := hs1A.add hs1B
+    have hT2 : ContDiffAt ℝ (z.2 : ℕ) (T2A + T2B) Y := hs2A.add hs2B
+    have hT12 : ContDiffAt ℝ (z.2 : ℕ) ((T1A + T1B) + (T2A + T2B)) Y := hT1.add hT2
+    have hT3a : ContDiffAt ℝ (z.2 : ℕ) (T3_drift a + T3_rest a) Y := hs3da.add hs3ra
+    have hT3b : ContDiffAt ℝ (z.2 : ℕ)
+        ((fun w ↦ Complex.I * T3_drift b_cov w) + (fun w ↦ Complex.I * T3_rest b_cov w)) Y :=
+      hsI3db.add hsI3rb
+    have hT3 : ContDiffAt ℝ (z.2 : ℕ)
+        ((T3_drift a + T3_rest a) +
+          ((fun w ↦ Complex.I * T3_drift b_cov w) + (fun w ↦ Complex.I * T3_rest b_cov w))) Y :=
+      hT3a.add hT3b
     rw [hsplit, iteratedFDeriv_neg_apply, norm_neg,
-      iteratedFDeriv_add_apply ((hs1A.add hs1B).add (hs2A.add hs2B)) ((hs3da.add hs3ra).add (hsI3db.add hsI3rb)),
-      iteratedFDeriv_add_apply (hs1A.add hs1B) (hs2A.add hs2B),
+      iteratedFDeriv_add_apply hT12 hT3,
+      iteratedFDeriv_add_apply hT1 hT2,
       iteratedFDeriv_add_apply hs1A hs1B,
       iteratedFDeriv_add_apply hs2A hs2B,
-      iteratedFDeriv_add_apply (hs3da.add hs3ra) (hsI3db.add hsI3rb),
+      iteratedFDeriv_add_apply hT3a hT3b,
       iteratedFDeriv_add_apply hs3da hs3ra,
       iteratedFDeriv_add_apply hsI3db hsI3rb]
     have hI_d : ‖iteratedFDeriv ℝ z.2 (fun w ↦ Complex.I * T3_drift b_cov w) Y‖ =
@@ -3068,11 +3084,11 @@ theorem exists_seed_from_folded_rows
     · have haff : ContDiffAt ℝ ∞ (fun z : X ↦ c + (u : ℝ) • z) y :=
         contDiffAt_const.add (contDiffAt_id.const_smul (u : ℝ))
       have hpr0 : ContDiffAt ℝ ∞ (fun x : X ↦ proj x q.val) (c + (u : ℝ) • y) :=
-        (hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const
+        (hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply (contDiffAt_const (c := q.val))
       have hpr : ContDiffAt ℝ ∞ (fun z : X ↦ proj (c + (u : ℝ) • z) q.val) y :=
-        hpr0.comp y haff
-      have hR' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hRsm.contDiffAt (opΩ.mem_nhds hy)).comp y haff).clm_apply hpr)
-      have hI' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hIsm.contDiffAt (opΩ.mem_nhds hy)).comp y haff).clm_apply hpr)
+        ContDiffAt.comp (f := fun x : X ↦ proj x q.val) (g := fun z : X ↦ c + (u : ℝ) • z) y hpr0 haff
+      have hR' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hRsm.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun z : X ↦ c + (u : ℝ) • z) y haff).clm_apply hpr)
+      have hI' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hIsm.contDiffAt (opΩ.mem_nhds hy)).comp (g := fun z : X ↦ c + (u : ℝ) • z) y haff).clm_apply hpr)
       exact (hR'.add (contDiffAt_const.mul hI')).div_const 2
     · exact contDiffAt_const.congr_of_eventuallyEq (hzero_off q y fun h ↦ hy (hball (hmask_supp h)))
   let S_comp : Set X := (fun y ↦ c + (u : ℝ) • y) ⁻¹' closedBall c R_ball
