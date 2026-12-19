@@ -525,11 +525,11 @@ private lemma gram2CutOp_inv_entry {u : Mat2Vec n} {c_U : ℝ} (hcU : 0 < c_U)
   let R_inv : EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2) :=
     eLin.symm.toLinearMap.toContinuousLinearMap
   have hTR : (gram2CutOp u).comp R_inv = ContinuousLinearMap.id ℝ (EuclideanSpace ℂ (Fin 2)) := by
-    ext w
+    apply ContinuousLinearMap.ext; intro w
     change eLin (eLin.symm w) = w
     exact eLin.apply_symm_apply w
   have hRT : R_inv.comp (gram2CutOp u) = ContinuousLinearMap.id ℝ (EuclideanSpace ℂ (Fin 2)) := by
-    ext w
+    apply ContinuousLinearMap.ext; intro w
     change eLin.symm (eLin w) = w
     exact eLin.symm_apply_apply w
   have hInv : (gram2CutOp u).IsInvertible :=
@@ -577,16 +577,16 @@ theorem exists_dualMat_jet_bound {E_dom : Type*}
           c_U * ‖v‖ ^ 2 ≤ (star (fun j => v j) ⬝ᵥ twoColumnGram (mat2OfVec (U x)) *ᵥ (fun j => v j)).re) →
         ∀ (i : Fin 2) (j : Fin n),
           JetBudget K w Ω Z (fun x => ((twoColumnGram (mat2OfVec (U x)))⁻¹ * (mat2OfVec (U x))ᴴ) i j) C_dual := by
-  letI : NormedAddCommGroup (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2)) :=
+  let : NormedAddCommGroup (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2)) :=
     ContinuousLinearMap.toNormedAddCommGroup
-  letI : NormedSpace ℝ (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2)) := inferInstance
-  letI : NormedAddCommGroup (Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
+  let : NormedSpace ℝ (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2)) := inferInstance
+  let : NormedAddCommGroup (Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
     ContinuousLinearMap.toNormedAddCommGroup
-  letI : NormedSpace ℝ (Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
+  let : NormedSpace ℝ (Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
     inferInstance
-  letI : NormedAddCommGroup (Mat2Vec n →L[ℝ] Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
+  let : NormedAddCommGroup (Mat2Vec n →L[ℝ] Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
     ContinuousLinearMap.toNormedAddCommGroup
-  letI : NormedSpace ℝ (Mat2Vec n →L[ℝ] Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
+  let : NormedSpace ℝ (Mat2Vec n →L[ℝ] Mat2Vec n →L[ℝ] (EuclideanSpace ℂ (Fin 2) →L[ℝ] EuclideanSpace ℂ (Fin 2))) :=
     inferInstance
   let B := gram2CutBilin n
   let M_G : ℝ := (‖B‖ + 1) * ((2 : ℝ) ^ K * M_U * M_U)
@@ -1048,7 +1048,8 @@ private lemma tmj_gDer_smul_col {n : ℕ} (c : ℝ) (u : Mat2Vec n) (j : Fin 2) 
       ((c : ℝ) : ℂ) • gaussianPolynomialDerivative 1 ((mat2OfVec u).col j) f := by
   change ((Real.sqrt (2 * 1) : ℝ) : ℂ) • ∑ i : Fin n, C ((c : ℂ) * u (i, j)) * pderiv i f =
     (c : ℂ) • (((Real.sqrt (2 * 1) : ℝ) : ℂ) • ∑ i : Fin n, C (u (i, j)) * pderiv i f)
-  simp only [map_mul, mul_assoc, ← smul_eq_C_mul, ← Finset.smul_sum]
+  simp only [map_mul, mul_assoc]
+  simp only [← smul_eq_C_mul, ← Finset.smul_sum]
   rw [smul_comm]
 
 private lemma tmj_gAdj_add_col {n : ℕ} (u₁ u₂ : Mat2Vec n) (j : Fin 2) (f : MvPolynomial (Fin n) ℂ) :
@@ -1065,7 +1066,8 @@ private lemma tmj_gAdj_smul_col {n : ℕ} (c : ℝ) (u : Mat2Vec n) (j : Fin 2) 
       ((c : ℝ) : ℂ) • gaussianPolynomialAdjoint 1 ((mat2OfVec u).col j) f := by
   change ((Real.sqrt (2 * 1) : ℝ) : ℂ) • ∑ i : Fin n, C (conj ((c : ℂ) * u (i, j))) * polynomialCreation i f =
     (c : ℂ) • (((Real.sqrt (2 * 1) : ℝ) : ℂ) • ∑ i : Fin n, C (conj (u (i, j))) * polynomialCreation i f)
-  simp only [map_mul, Complex.conj_ofReal, mul_assoc, ← smul_eq_C_mul, ← Finset.smul_sum]
+  simp only [map_mul, Complex.conj_ofReal, mul_assoc]
+  simp only [← smul_eq_C_mul, ← Finset.smul_sum]
   rw [smul_comm]
 
 /-- Bilinear derivative-curl RHS operator `(u, (g₁, g₂)) ↦ gD(col 0) g₂ - gD(col 1) g₁` on `CutSpace`. -/
