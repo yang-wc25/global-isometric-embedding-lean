@@ -216,7 +216,7 @@ theorem materialSlotForm_read (f:Fin n×Fin n→ℝ) (i j:Fin n) :
     materialSlotForm f (nativeSlotBasis n i) (nativeSlotBasis n j)=f (i,j) := by
   classical
   simp [materialSlotForm,ContinuousLinearMap.smulRight_apply,Module.Basis.coord_apply,
-    Pi.single_apply,mul_ite,ite_mul]
+    Finsupp.single_apply,mul_ite,ite_mul]
 
 theorem materialSlotForm_symmetric (f:Fin n×Fin n→ℝ) (symm:∀ i j,f (i,j)=f (j,i))
     (u v:Model) : materialSlotForm f u v=materialSlotForm f v u := by
@@ -583,8 +583,9 @@ theorem OriginalSpatialSiteRoom.Table.smooth_difference {order : ℕ}
   intro z hz
   have id₀ : (Nₚ).primaryMeanLeadingOnChart Aₚ Tₚ site.demand C₀ z-
       (Nₚ).materialMeanDifference Aₚ Tₚ site.demand C₀ 0 z=target z := by
-    rw [NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hz]
-    exact ((Nₚ).materialMeanDifference_coefficients Aₚ Tₚ site.demand C₀ ⟨z,hz⟩).1
+    have hz' : z ∈ (Nₚ).domain := hz
+    rw [NormalMeanChart.primaryMeanLeadingOnChart,dite_eq_left hz']
+    exact ((Nₚ).materialMeanDifference_coefficients Aₚ Tₚ site.demand C₀ ⟨z,hz'⟩).1
   change (Nₚ).materialMeanDifference Aₚ Tₚ site.demand C₀ 0 z=field z-target z
   change _-(Nₚ).materialMeanDifference Aₚ Tₚ site.demand C₀ 0 z=target z at id₀
   rw [←show (Nₚ).primaryMeanLeadingOnChart Aₚ Tₚ site.demand C₀ z=field z from named hz,←id₀]
@@ -707,7 +708,7 @@ private theorem mixed_chart_divided_jets :
   · rintro ⟨v,rfl⟩
     refine ⟨(site.scale:ℝ) • v,?_⟩
     change (site.scale:ℝ)⁻¹ • (fderiv ℝ F z) ((site.scale:ℝ) • v)=_
-    rw [map_smul,smul_smul,inv_mul_cancel₀ site.scale.property.ne',one_smul]
+    rw [map_smul,smul_smul,inv_mul_cancel₀ site.scale.property.ne',one_smul]; rfl
 
 /-- The divided strain of any actual placed field agrees throughout the observing
 chart in both normalizations. -/
@@ -737,8 +738,8 @@ theorem mixed_divided_strain_observer (site : MixedPhysicalSite (ℕ⊕ℕ) L n 
     metricCrossTerm_chart_eqOn obs atlas site.reference field.field site.smooth field.smooth u v hz]
   dsimp only
   rw [first]
-  simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right,
-    MixedPhysicalSite.σ,mul_inv_rev] <;> ring
+  simp only [_root_.smul_apply,real_inner_smul_left,real_inner_smul_right,
+    MixedPhysicalSite.σ,_root_.mul_inv_rev] <;> ring
 
 /-- The allocated equation in the normalization used by
 `NormalGridMeanMaterial`. Only its two differential certificates need
@@ -773,12 +774,15 @@ def OriginalSpatialSiteRoom.dividedEquation : NormalMeanChart S₀ h site.G (sit
     let B := site.G ∘ (e.symm:Model→M)
     let F := site.reference ∘ (e.symm:Model→M)
     have jets := mixed_chart_divided_jets (site:=site) (idx:=idx) z ((Nₚ).inside hz)
+    have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+        K₁ = K₂ → ∀ w : Target, K₁.starProjection w = K₂.starProjection w := by
+      rintro K _ _ _ rfl w; rfl
     change (Nₚ).row z ((Nₚ).stress.symm (symmetricSquareProduct Model u v))=
       site.slope⁻¹ • ((Nₚ).frame z).adjoint
         ((firstJetNormal (fderiv ℝ B z)).starProjection (fderiv ℝ (fderiv ℝ B) z u v))
-    rw [(Nₚ).shape z hz u v,jets.1,jets.2 u v]
+    rw [(Nₚ).shape z hz u v,hproj _ _ jets.1,jets.2 u v]
     change ((site.scale:ℝ)*site.slope)⁻¹ • _=_
-    simp only [map_smul,smul_smul,mul_inv_rev]
+    simp only [map_smul,smul_smul,_root_.mul_inv_rev]
 
 local notation "Nd" => R.dividedEquation part₀ regular cc inside
 
@@ -801,13 +805,26 @@ def OriginalSpatialSiteRoom.dividedCover (z : (Nd).domain) :
 local notation "Ad" => R.dividedCover part₀ regular cc inside
 
 def OriginalSpatialSiteRoom.dividedGaussian (order:ℕ) :
-    SpatialGaussianFamily (site:=site) (i:=idx) Ad (Fin R.packet.count) :=
-  let G := R.gaussian part₀ regular cc inside order
-  { labels:=G.labels,haar:=G.haar,additiveHaar:=G.additiveHaar,compactAngle:=G.compactAngle,
-    weights:=G.weights,weightsContinuous:=G.weightsContinuous,law:=G.law,jacobian:=G.jacobian,
-    nonzeroJacobian:=G.nonzeroJacobian,transport:=G.transport,menu:=G.menu,
-    measurableDamping:=G.measurableDamping,positiveDamping:=G.positiveDamping,centers:=G.centers,
-    offsets:=G.offsets,radius:=G.radius,plan:=G.plan,shrink:=G.shrink,order:=G.order }
+    SpatialGaussianFamily (site:=site) (i:=idx) Ad (Fin R.packet.count) where
+  labels := (R.gaussian part₀ regular cc inside order).labels
+  haar := (R.gaussian part₀ regular cc inside order).haar
+  additiveHaar := (R.gaussian part₀ regular cc inside order).additiveHaar
+  compactAngle := (R.gaussian part₀ regular cc inside order).compactAngle
+  weights := (R.gaussian part₀ regular cc inside order).weights
+  weightsContinuous := (R.gaussian part₀ regular cc inside order).weightsContinuous
+  law := (R.gaussian part₀ regular cc inside order).law
+  jacobian := (R.gaussian part₀ regular cc inside order).jacobian
+  nonzeroJacobian := (R.gaussian part₀ regular cc inside order).nonzeroJacobian
+  transport := (R.gaussian part₀ regular cc inside order).transport
+  menu := (R.gaussian part₀ regular cc inside order).menu
+  measurableDamping := (R.gaussian part₀ regular cc inside order).measurableDamping
+  positiveDamping := (R.gaussian part₀ regular cc inside order).positiveDamping
+  centers := (R.gaussian part₀ regular cc inside order).centers
+  offsets := (R.gaussian part₀ regular cc inside order).offsets
+  radius := (R.gaussian part₀ regular cc inside order).radius
+  plan := (R.gaussian part₀ regular cc inside order).plan
+  shrink := (R.gaussian part₀ regular cc inside order).shrink
+  order := (R.gaussian part₀ regular cc inside order).order
 
 
 /-- The two frequencies are evaluated on the same mark of the same divided
@@ -1003,6 +1020,7 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall {y : Model}
     have back : MeasurePreserving read.symm (R.packet.sheetLaw (labels j))
         (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ₀)) := by
       refine ⟨read.symm.measurable,?_⟩
+      change Measure.map (⇑read.symm) (P'.sheetLaw (labels j)) = _
       rw [←pres.map_eq,Measure.map_map read.symm.measurable read.measurable,
         show (read.symm : _→_) ∘ read=id from funext read.symm_apply_apply,Measure.map_id]
     have angular : MeasurePreserving (nativeRadialAngularKey K)
@@ -1012,18 +1030,20 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall {y : Model}
   · apply MaterialEstimateWithRows.of_pair
     · intro z hz θ
       have same:=(atDraw z hz (read.symm θ)).2.2.2
-      simpa only [read.apply_symm_apply] using same
+      change P'.fieldRatio (labels j) z θ = _
+      simpa only [MaterialHaarRoom.fieldRatio,read.apply_symm_apply] using same
     · refine ⟨originalBasis,?_⟩
       intro z hz θ
       have same:=(atDraw z hz (read.symm θ)).1
+      change (P'.original (labels j)).frequency (z,(P'.original (labels j)).offset z+P'.samplingRadius • θ.val) = _
       simpa only [read.apply_symm_apply] using same
   intro part reg cc inside order z θ d mark draw key old p α coords
   have hz : z.val∈P.window := win ▸ R.subset z.property
   have h := atDraw z.val hz draw
   dsimp only at h
   rw [show read draw=R.packet.key (labels j) θ from read.apply_symm_apply _] at h
-  let fresh := P'.original (labels j)
-  let pt := (z.val,fresh.offset z.val+P'.samplingRadius • (R.packet.key (labels j) θ).val)
+  let fresh := R.packet.original (labels j)
+  let pt := (z.val,fresh.offset z.val+R.packet.samplingRadius • (R.packet.key (labels j) θ).val)
   have gate := (R.ground.plateau z.val (subset_closure z.property)).eq_of_nhds
   change R.ground.gate z.val • fresh.frequency pt=_ ∧
     R.ground.gate z.val • markHessianForm (fresh.angular.hessian pt) coords Complex.imCLM=_ ∧
@@ -1159,6 +1179,68 @@ theorem OriginalSpatialSiteRoom.divided_material_price_with_floor {m₀:ℕ} (sl
   exact paid h Nd rfl R.subset _ R.packet.commonBody Ad G pol
     (R.divided_template_readings part₀ regular cc inside slots order)
 
+private theorem OriginalSpatialSiteRoom.divided_selected_eq (order:ℕ) (C₀:ℝ) :
+    ∀ z:(Nd).domain,∀ k B,(Ad z).selected k C₀ B=(Aₚ z).selected k C₀ B := by
+  intro z k B
+  rfl
+
+private theorem OriginalSpatialSiteRoom.divided_operator_eq (order:ℕ) :
+    let G := R.dividedGaussian part₀ regular cc inside order
+    let pol := R.dividedEnergy part₀ regular cc inside order
+    let T := G.table pol
+    let old := R.table part₀ regular cc inside order
+    ∀ k (t:MeanIntensityField Ad),T.operator k t=old.operator k t := by
+  intro G pol T old k t
+  funext z
+  unfold MaterialPrimaryTable.operator
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro j _
+  rfl
+
+private theorem OriginalSpatialSiteRoom.divided_constructedMeanGrade_eq (order:ℕ) (C₀:ℝ) :
+    let G := R.dividedGaussian part₀ regular cc inside order
+    let pol := R.dividedEnergy part₀ regular cc inside order
+    let T := G.table pol
+    let old := R.table part₀ regular cc inside order
+    let target := fun z:(Nd).domain=>(Nd).readGlobalMeanTensor site.demand z.val
+    let base := fun z:(Nₚ).domain=>(Nₚ).readGlobalMeanTensor site.demand z.val
+    ∀ k, constructedMeanGrade Ad target C₀ T.operator k =
+      constructedMeanGrade Aₚ base C₀ old.operator k := by
+  intro G pol T old target base k
+  have hSel := R.divided_selected_eq part₀ regular cc inside order C₀
+  have hOp := R.divided_operator_eq part₀ regular cc inside order
+  have hTarget : target = base := rfl
+  induction k using Nat.strong_induction_on with
+  | h k ih =>
+    cases k with
+    | zero =>
+      apply Prod.ext
+      · rw [(constructedMeanGrade_initial Ad target C₀ T.operator).1,
+            (constructedMeanGrade_initial Aₚ base C₀ old.operator).1]
+        exact hTarget
+      · rw [(constructedMeanGrade_initial Ad target C₀ T.operator).2,
+            (constructedMeanGrade_initial Aₚ base C₀ old.operator).2]
+        funext z
+        exact hSel z 0 (target z)
+    | succ d₀ =>
+      have h1 : (constructedMeanGrade Ad target C₀ T.operator (d₀ + 1)).1 =
+          (constructedMeanGrade Aₚ base C₀ old.operator (d₀ + 1)).1 := by
+        funext z
+        rw [constructedMeanGrade_higher Ad target C₀ T.operator d₀ z,
+            constructedMeanGrade_higher Aₚ base C₀ old.operator d₀ z]
+        congr 1
+        apply Finset.sum_congr rfl
+        intro j _
+        have hlt : d₀ + 1 - (j.val + 1) < d₀ + 1 := by omega
+        rw [hOp (j.val + 1), ih _ hlt]
+      apply Prod.ext h1
+      rw [constructedMeanGrade_intensity Ad target C₀ T.operator (d₀ + 1),
+          constructedMeanGrade_intensity Aₚ base C₀ old.operator (d₀ + 1), h1]
+      funext z
+      exact hSel z (d₀ + 1) _
+
 /-- For every intensity and every degree the transformed table reads
 the very same operator. This identifies the full triangular recurrence
 and the selected stress difference in the normalization used for the
@@ -1173,9 +1255,19 @@ theorem OriginalSpatialSiteRoom.divided_table_reads (order:ℕ) (C₀:ℝ) :
     ∀ k,(Nd).materialMeanDifference Ad T site.demand C₀ k =
       (Nₚ).materialMeanDifference Aₚ old site.demand C₀ k := by
   intro G pol T old
-  refine ⟨fun _ _ _=>rfl,fun _ _=>rfl,?_⟩
+  have hSel := R.divided_selected_eq part₀ regular cc inside order C₀
+  have hOp := R.divided_operator_eq part₀ regular cc inside order
+  have hGrade := R.divided_constructedMeanGrade_eq part₀ regular cc inside order C₀
+  refine ⟨hSel, hOp, ?_⟩
   intro k
-  rfl
+  funext z
+  unfold NormalMeanChart.materialMeanDifference
+  by_cases hz : z ∈ (Nd).domain
+  · have hz' : z ∈ (Nₚ).domain := hz
+    simp only [dif_pos hz, dif_pos hz']
+    rw [hOp 0, hGrade k]
+  · have hz' : z ∉ (Nₚ).domain := hz
+    simp only [dif_neg hz, dif_neg hz']
 
 /-- The same jointly smooth polynomial mark, signed density, and compact
 center buffer certify the coefficient of the divided family. -/
@@ -1206,6 +1298,7 @@ theorem OriginalSpatialSiteRoom.divided_stage_coefficients (order:ℕ) (C₀:ℝ
     ∀ k,∃ E₁:∀ j,G.Coefficients j (constructedMeanGrade Ad target C₀ T.operator k).2,
       ∀ j,closure (Nd).domain⊆interior (E₁ j).compactCenters := by
   intro G pol T target k
+  rw [R.divided_constructedMeanGrade_eq part₀ regular cc inside order C₀ k]
   obtain ⟨E,thick⟩ := (R.recursive_intensities part₀ regular cc inside order C₀ k).2
   exact ⟨fun j=>R.dividedCoefficient part₀ regular cc inside order j _ (E j),thick⟩
 
