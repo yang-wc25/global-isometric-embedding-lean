@@ -176,6 +176,7 @@ theorem carrierCokernelGram_posDef (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ
       (dotProduct (star (L *ᵥ v)) (L *ᵥ v)).im = 0
     rw [star_dotProduct_self_im, star_dotProduct_self_im, add_zero]
 
+omit [DecidableEq ν] in
 theorem carrierCokernelGram_det_ne_zero (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ)
     (hRange : M.mulVecLin.range = L.mulVecLin.ker) :
     (carrierCokernelGram M L).det ≠ 0 := by
@@ -667,7 +668,6 @@ private lemma normalSynthesisMap_mixedStressCovector_eq_groundVector
       (metricRowRightInverse (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv («D».row z)))) = _
   rw [hCompEq]
 
-omit [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] in
 private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (basis : Module.Basis τ ℝ S) («D» : NormalMeanChart S k F e μ)
@@ -714,12 +714,12 @@ private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
           nativeRightColumn b i := by
     dsimp only [row, markedReceiverRow, nativeReceiverPolynomial, receiverPolynomial]
     simp only [Matrix.cons_val_zero, hf]
-    have hIn : (C Complex.I * ∑ i : Fin n,
-        C (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) *
-          C (nativeRightColumn b i)) =
-        C (Complex.I * ∑ i : Fin n,
+    have hIn : ((C Complex.I : MvPolynomial (Fin n) ℂ) * ∑ i : Fin n,
+        (C (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) : MvPolynomial (Fin n) ℂ) *
+          (C (nativeRightColumn b i) : MvPolynomial (Fin n) ℂ)) =
+        (C (Complex.I * ∑ i : Fin n,
           (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) *
-            nativeRightColumn b i) := by
+            nativeRightColumn b i) : MvPolynomial (Fin n) ℂ) := by
       simp only [map_mul, map_sum]
     rw [hIn, rebasePolynomial_eval (dDeg + 1) (normalizedPhysicalMatrix (H p)) _
       (by simp [totalDegree_C]) y, eval_C]
@@ -739,7 +739,8 @@ private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
       have hdecomp : b j = ∑ i : Fin n, (b j (e₀ i)) • InnerProductSpace.toDual ℝ (E n) (e₀ i) := by
         ext v
         have hv : v = ∑ i : Fin n, (v i) • e₀ i := by
-          simpa only [EuclideanSpace.basisFun_repr] using (e₀.sum_repr v).symm
+          simpa only [e₀, EuclideanSpace.basisFun_repr] using
+            ((EuclideanSpace.basisFun (Fin n) ℝ).sum_repr v).symm
         conv_lhs => rw [hv]
         simp only [map_sum, map_smul, _root_.sum_apply, _root_.smul_apply,
           smul_eq_mul, InnerProductSpace.toDual_apply_apply]
@@ -750,7 +751,8 @@ private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
       conv_lhs => rw [hdecomp]
       unfold mixedStressCovector
       rw [ContinuousLinearMap.comp_apply, map_sum]
-      simp only [map_smul, _root_.sum_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul]
+      simp only [_root_.sum_apply, _root_.smul_apply, map_sum, map_smul, smul_eq_mul,
+        ContinuousLinearMap.comp_apply]
       refine Finset.sum_congr rfl fun i _ => mul_comm _ _
     rw [← hcov]
     have hRead := ambientStressRow_read basis Nsyn a (mixedStressCovector «D».stress (ξ p) (b j))
@@ -884,8 +886,8 @@ theorem exists_global_room_transport_menu
     (hBalance : Module.finrank ℝ S = Module.finrank ℝ (E k) + n)
     (α : ℝ)
     (hShape : PhysicalShapeRowSource μ α (F ∘ (e.symm : E n → M)) «D».frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) O)
-    (hImm : ∀ y ∈ O, Function.Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) y))
+      (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain)
+    (hImm : ∀ y ∈ «D».domain, Function.Injective (fderiv ℝ (F ∘ (e.symm : E n → M)) y))
     (Ω_ang : Set Θ) (opAng : IsOpen Ω_ang)
     (K_room : Set (E n)) (K_ang : Set Θ)
     (ckRoom : IsCompact K_room) (ckAng : IsCompact K_ang)
@@ -983,7 +985,7 @@ theorem exists_global_room_transport_menu
   have hConn : ∀ a i, ContDiffOn ℝ ∞ (fun p : Z₀ × E n => con p.1 p.2 a i) (Ω_core ×ˢ O) := fun a i =>
     (nativeGraphConnection_joint «D» graph basis Ω_core Prod.fst contDiffOn_fst hCentO «G»
       (fun y hy => (hShape.regular y hy).contDiffWithinAt) hImm a i).mono
-        (prod_mono Subset.rfl Subset.rfl)
+        (prod_mono Subset.rfl hsub)
   have hDir (l : Fin n) : ∀ a i, ContDiffOn ℝ ∞ (fun p : Z₀ × E n => dir p.1 l p.2 a i) (Ω_core ×ˢ O) := fun a i =>
     (nativeGraphSymbol_joint «D» graph basis Ω_core Prod.fst (fun _ => InnerProductSpace.toDual ℝ (E n) (e₀ l))
       contDiffOn_fst hCentO contDiffOn_const a i).mono (prod_mono Subset.rfl hsub)
@@ -1072,9 +1074,11 @@ theorem exists_global_room_transport_menu
     markedReceiverRow full «D».stress μ «G» «D».frame idStr H ξ (fs.get u.1) (3 * order) a u.2
   let grade := fun u : J₀ => positiveGrade fs u.1
   let shift := fun u : J₀ => u.2.val
+  have hShapeO : PhysicalShapeRowSource μ α «G» «D».frame idStr O :=
+    ⟨hShape.positive, fun y hy => hShape.regular y (hsub hy), fun y hy z => hShape.floor y (hsub hy) z⟩
   have hRowSmooth : ∀ u a, SmoothCoefficientsOn (Ω_core ×ˢ O) (row u a) := fun u a =>
     markedReceiverRow_regular full «D».stress μ α «G» «D».frame idStr H ξ (fs.get u.1) (3 * order)
-      Ω_core O opO hShape hImm («D».frameSmooth.mono hsub) contDiffOn_const
+      Ω_core O opO hShapeO (fun y hy => hImm y (hsub hy)) («D».frameSmooth.mono hsub) contDiffOn_const
       (fun x hx v => «D».normal x (hsub hx) v)
       (fun i l => (sH i l).mono hCoreSub) (fun p hp => (hSample p (hCoreSub hp)).2.2.1)
       (fun p hp => (hSample p (hCoreSub hp)).2.2.2.2.1)
@@ -1425,6 +1429,7 @@ theorem global_transport_sourceProjection_jet
       (F₁ * ((d : ℝ) ^ 2 * ((d : ℝ) / b) ^ (Q + 1))) := by
     have h1 := hPos.1
     dsimp only at h1
+    simp only [Bool.false_eq_true, ↓reduceIte, hBuf] at h1
     rw [hBeq] at h1
     exact ⟨h1.smooth.mono inter_subset_left, h1.budget.1.mono inter_subset_left,
       h1.budget.2.1, fun k hk y hy => h1.budget.2.2 k hk y hy⟩
@@ -1433,6 +1438,7 @@ theorem global_transport_sourceProjection_jet
       (site.slope * ((2 ^ (Q + 1) + 2 ^ Q) * H₀ * (F₁ * ((d : ℝ) ^ 2 * ((d : ℝ) / b) ^ (Q + 1))))) := by
     have h2 := hPos.2
     dsimp only at h2
+    simp only [Bool.false_eq_true, ↓reduceIte, hBuf] at h2
     rw [hBeq] at h2
     exact ⟨h2.smooth.mono inter_subset_left, h2.budget.1.mono inter_subset_left,
       h2.budget.2.1, fun k hk y hy => h2.budget.2.2 k hk y hy⟩
