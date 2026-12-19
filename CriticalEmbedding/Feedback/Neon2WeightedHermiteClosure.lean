@@ -2131,7 +2131,6 @@ private theorem homogeneousStress_const_smul_general
           ((fderiv ℝ F x).adjoint (fderiv ℝ (fderiv ℝ F) x u w))) (C x))
     ring
   have hadd := congrArg (fun B ↦ (1 / 2 : ℝ) • integerFeedbackStressRead j B) hform
-  dsimp only at hadd
   rw [(integerFeedbackStressRead j).map_add, (integerFeedbackStressRead j).map_add,
     smul_add, smul_add] at hadd
   change homogeneousStress j F C x + homogeneousStress j G (fun _ ↦ C x) x =
@@ -2229,15 +2228,16 @@ private theorem transfer_hlink_const_smul
     (hGimm : ∀ x ∈ P.window ∩ e.target, Injective (fderiv ℝ (G ∘ (e.symm : X → M)) x))
     (inc : ℕ → SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
     (balance : Fin (depth + 2) → SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ))
-    (A_all B_all : Fin (depth + 1) → Fin 2 → SchwartzMap X ℂ)
+    (A_all B_all : Fin (depth + 1) → SchwartzMap X ℂ)
     (a_cov b_cov : Fin (depth + 1) → SchwartzMap X (StrongDual ℝ X))
     (hlink_G :
       let N₁_G := divideNormalChart N₁ a ha hplaced hslope
       let P_G := divideMaterialHaarRoom P a ha hplaced hslope
+      let t_G : body (P_G.sheet j_slot) (P_G.arity j_slot) := t
       ∀ m : Fin (depth + 1), ∀ y : X, ∀ q : (N₁_G.row c).ker,
         let x := c + (u : ℝ) • y
         let field := P_G.original j_slot
-        let pt := (c, field.offset c + P_G.samplingRadius • t.val)
+        let pt := (c, field.offset c + P_G.samplingRadius • t_G.val)
         let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier₀
           (A_all m) (B_all m) (a_cov m) (b_cov m)
         let kv := metricKernelProjection (N₁_G.metric x) (N₁_G.row x) q.val
@@ -2572,17 +2572,13 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
   have htail1 : ForcingJet grade₀ u univ univ (fun y ↦ inc (depth - 1) ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
     rw [hinc_t1, zero_mul]
-    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) =
-        (0 : X → (N₁.row c).ker →L[ℝ] ℂ) := rfl
-    rw [h0]
+    change ForcingJet grade₀ u univ univ (0 : X → (N₁.row c).ker →L[ℝ] ℂ) 0
     exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
       rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
   have htail2 : ForcingJet grade₀ u univ univ (fun y ↦ inc depth ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
     rw [hinc_t2, zero_mul]
-    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) =
-        (0 : X → (N₁.row c).ker →L[ℝ] ℂ) := rfl
-    rw [h0]
+    change ForcingJet grade₀ u univ univ (0 : X → (N₁.row c).ker →L[ℝ] ℂ) 0
     exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
       rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
   have hgradeGeG : ∀ m : Fin (depth + 1), G_ord ≤ hgrade m.val := by
