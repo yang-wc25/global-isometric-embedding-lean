@@ -1886,7 +1886,7 @@ private theorem norm_iteratedFDeriv_neg_eight_sum_le
   linarith
 
 set_option maxHeartbeats 1200000 in
-omit [BoundarylessManifold IM M] [CompactSpace M] in
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] [T2Space M] [BoundarylessManifold IM M] [CompactSpace M] in
 private theorem slotOrdinaryDoubleKernelRemainder_schwartz
     (j_st : Stress0 ≃ₗ[ℝ] SymmetricSquare X)
     {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
@@ -2195,8 +2195,39 @@ private theorem slotOrdinaryDoubleKernelRemainder_schwartz
     schwartz_and_reading_of_kernel_eval evalRem heval_lin_add heval_lin_smul heval_sm hcompS heval_supp
   exact ⟨nextBal, hnextEq, hnextSupp, heval_zero_off, hnextRead⟩
 
+private def stepRemainderBound (n J_in : ℕ)
+    (K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn M_AB M_ab : ℝ) : ℝ :=
+  let C_t1 : ℝ := (2 : ℝ) ^ J_in * Cχ * ((n + 2 : ℕ) : ℝ) * 3 * (2 : ℝ) ^ J_in * K_sym *
+    (2 ^ (J_in + 2) * (2 * M_AB))
+  let C_t2 : ℝ := 2 * (2 : ℝ) ^ J_in * ((2 : ℝ) ^ J_in * (2 * Bβ * C_mix * Cχ) * C_proj) * M_AB
+  let C_t3a : ℝ := 4 * (n : ℝ) * ((2 : ℝ) ^ J_in * Cχ * ((freq * C_mix) *
+    ((2 : ℝ) ^ J_in * M_drift * (2 * ((J_in + 1 : ℕ) : ℝ) * M_ab))))
+  let C_t3b1 : ℝ := 2 * (n : ℝ) * ((2 : ℝ) ^ J_in *
+    ((2 : ℝ) ^ J_in * Cχ * ((2 : ℝ) ^ J_in * C_conn * C_proj)) * M_ab)
+  let C_t3b2 : ℝ := 2 * (n : ℝ) * (n : ℝ) * ((2 : ℝ) ^ J_in *
+    ((2 : ℝ) ^ J_in * Cχ * (C_mix * C_proj)) * M_ab)
+  let C_t3c : ℝ := 2 * ((2 : ℝ) ^ J_in *
+    ((2 : ℝ) ^ J_in * (C_mix * Cχ) * C_proj) * ((n : ℝ) * M_ab))
+  C_t1 + C_t2 + C_t3a + C_t3b1 + C_t3b2 + C_t3c
+
+private theorem stepRemainderBound_nonneg (n J_in : ℕ)
+    {K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn M_AB M_ab : ℝ}
+    (hKsym0 : 0 ≤ K_sym) (hCp0 : 0 ≤ C_proj) (hMdrift0 : 0 ≤ M_drift)
+    (hf0 : 0 ≤ freq) (hβ0 : 0 ≤ Bβ) (hCχ0 : 0 ≤ Cχ)
+    (hCmix0 : 0 ≤ C_mix) (hCconn0 : 0 ≤ C_conn) (hMAB0 : 0 ≤ M_AB) (hMab0 : 0 ≤ M_ab) :
+    0 ≤ stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn M_AB M_ab := by
+  unfold stepRemainderBound
+  positivity
+
+private theorem stepRemainderBound_scale (n J_in : ℕ)
+    (K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn K_AB K_ab s : ℝ) :
+    stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn (K_AB * s) (K_ab * s) =
+      stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn K_AB K_ab * s := by
+  unfold stepRemainderBound
+  ring
+
 set_option maxHeartbeats 1200000 in
-omit [BoundarylessManifold IM M] [CompactSpace M] in
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] [T2Space M] [BoundarylessManifold IM M] [CompactSpace M] in
 private theorem slotOrdinaryDoubleKernelRemainder_contraction
     (j_st : Stress0 ≃ₗ[ℝ] SymmetricSquare X)
     {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
@@ -2243,10 +2274,10 @@ private theorem slotOrdinaryDoubleKernelRemainder_contraction
       ContDiffOn ℝ ∞ (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 (P.window ∩ chart.target) ∧
       (∀ i, ContDiffOn ℝ ∞ ((P.slotOrdinaryOffsetSymbols j_slot c t q s).2.1 i) (P.window ∩ chart.target)) ∧
       ContDiffOn ℝ ∞ (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2 (P.window ∩ chart.target) ∧
-      OrdinaryOffsetSymbolPrices b (P.window ∩ chart.target) (closedBall c R) J_in
+      OrdinaryOffsetCoefficientPriceOn (closedBall c R) (b : ℝ) J_in (K_sym * ‖q.val‖)
         (P.slotOrdinaryOffsetSymbols j_slot c t q s).1
         (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.1
-        (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2 (K_sym * ‖q.val‖))
+        (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2)
     (χ : X → ℝ) (hχ_sm : ContDiff ℝ ∞ χ) (hχ_supp : tsupport χ ⊆ closedBall c R)
     (hχ_jet : ForcingJet (J_in + 1) bχ univ univ χ Cχ)
     (A B : SchwartzMap X ℂ) (a b_cov : SchwartzMap X (StrongDual ℝ X))
@@ -2262,23 +2293,23 @@ private theorem slotOrdinaryDoubleKernelRemainder_contraction
     let C_mix : ℝ := ‖contractionKernelCovectorOperator j_st.toLinearMap‖
     let R_conn : ℝ := (2 : ℝ) ^ J_in * G₀ * slowInverseMajorant cG⁻¹ ((2 : ℝ) ^ J_in * G₀ ^ 2) J_in
     let C_conn : ℝ := ‖integerFeedbackStressRead j_st‖ * ((2 : ℝ) ^ J_in * R_conn * G₀)
-    let C_t1 : ℝ := (2 : ℝ) ^ J_in * Cχ * ((n + 2 : ℕ) : ℝ) * 3 * (2 : ℝ) ^ J_in * K_sym *
-      (2 ^ (J_in + 2) * (2 * M_AB))
-    let C_t2 : ℝ := 2 * (2 : ℝ) ^ J_in * ((2 : ℝ) ^ J_in * (2 * Bβ * C_mix * Cχ) * C_proj) * M_AB
-    let C_t3a : ℝ := 4 * (n : ℝ) * ((2 : ℝ) ^ J_in * Cχ * ((freq * C_mix) *
-      ((2 : ℝ) ^ J_in * M_drift * (2 * ((J_in + 1 : ℕ) : ℝ) * M_ab))))
-    let C_t3b1 : ℝ := 2 * (n : ℝ) * ((2 : ℝ) ^ J_in *
-      ((2 : ℝ) ^ J_in * Cχ * ((2 : ℝ) ^ J_in * C_conn * C_proj)) * M_ab)
-    let C_t3b2 : ℝ := 2 * (n : ℝ) * (n : ℝ) * ((2 : ℝ) ^ J_in *
-      ((2 : ℝ) ^ J_in * Cχ * (C_mix * C_proj)) * M_ab)
-    let C_t3c : ℝ := 2 * ((2 : ℝ) ^ J_in *
-      ((2 : ℝ) ^ J_in * (C_mix * Cχ) * C_proj) * ((n : ℝ) * M_ab))
     let ratio : ℝ := max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann)
     ∀ (q : (N₁.row c).ker), ∀ z ∈ rect_out, ∀ Y : X,
       ‖Y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2
         (fun y ↦ -P.slotOrdinaryDoubleKernelRemainder j_slot c y t q u A B a b_cov χ) Y‖ ≤
-        ((C_t1 + C_t2 + C_t3a + C_t3b1 + C_t3b2 + C_t3c) * ratio) * ‖q.val‖ := by
-  intro C_mix R_conn C_conn C_t1 C_t2 C_t3a C_t3b1 C_t3b2 C_t3c ratio q z hz Y
+        (stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn M_AB M_ab * ratio) * ‖q.val‖ := by
+  intro C_mix R_conn C_conn ratio q z hz Y
+  let C_t1 : ℝ := (2 : ℝ) ^ J_in * Cχ * ((n + 2 : ℕ) : ℝ) * 3 * (2 : ℝ) ^ J_in * K_sym *
+    (2 ^ (J_in + 2) * (2 * M_AB))
+  let C_t2 : ℝ := 2 * (2 : ℝ) ^ J_in * ((2 : ℝ) ^ J_in * (2 * Bβ * C_mix * Cχ) * C_proj) * M_AB
+  let C_t3a : ℝ := 4 * (n : ℝ) * ((2 : ℝ) ^ J_in * Cχ * ((freq * C_mix) *
+    ((2 : ℝ) ^ J_in * M_drift * (2 * ((J_in + 1 : ℕ) : ℝ) * M_ab))))
+  let C_t3b1 : ℝ := 2 * (n : ℝ) * ((2 : ℝ) ^ J_in *
+    ((2 : ℝ) ^ J_in * Cχ * ((2 : ℝ) ^ J_in * C_conn * C_proj)) * M_ab)
+  let C_t3b2 : ℝ := 2 * (n : ℝ) * (n : ℝ) * ((2 : ℝ) ^ J_in *
+    ((2 : ℝ) ^ J_in * Cχ * (C_mix * C_proj)) * M_ab)
+  let C_t3c : ℝ := 2 * ((2 : ℝ) ^ J_in *
+    ((2 : ℝ) ^ J_in * (C_mix * Cχ) * C_proj) * ((n : ℝ) * M_ab))
   let met := registeredStressCoordinateMetric n
   have hmet_pos : ∀ v : Stress0, v ≠ 0 → 0 < met v v := registeredStressCoordinateMetric_positive n
   let Ω := P.window ∩ chart.target
@@ -2359,6 +2390,10 @@ private theorem slotOrdinaryDoubleKernelRemainder_contraction
       (local_ordinaryOffsetRemainder_cut_bound opΩ c hball u b u.property hub hb1 J_in
         (K_sym * ‖q.val‖) (by positivity) _ _ _ hs1n hs2n hs3n hprn χ bχ Cχ hχ_J hχ_supp B hp hl Y)
     rw [hmax1, one_pow, one_mul] at h1 h2
+    have hrecA0 : 0 ≤ ordinarySchwartzRectangle n J_in A :=
+      mul_nonneg (by positivity) (apply_nonneg _ _)
+    have hrecB0 : 0 ≤ ordinarySchwartzRectangle n J_in B :=
+      mul_nonneg (by positivity) (apply_nonneg _ _)
     have hrecA : ordinarySchwartzRectangle n J_in A ≤ 2 ^ (J_in + 2) * M_AB :=
       mul_le_mul_of_nonneg_left (hA_sup (Finset.Iic (J_in + 2, J_in + 1)) Finset.subset_union_left) (by positivity)
     have hrecB : ordinarySchwartzRectangle n J_in B ≤ 2 ^ (J_in + 2) * M_AB :=
@@ -2532,9 +2567,10 @@ private theorem slotOrdinaryDoubleKernelRemainder_contraction
   have h3db := hb_T3a b_cov hb_sup
   have h3ra := hb_T3bc a ha_sup
   have h3rb := hb_T3bc b_cov hb_sup
+  change _ ≤ ((C_t1 + C_t2 + C_t3a + C_t3b1 + C_t3b2 + C_t3c) * ratio) * ‖q.val‖
   linarith
 
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 2000000 in
 omit [BoundarylessManifold IM M] [CompactSpace M] in
 /-- **Deliverable 1A (`exists_single_step_hermite_solver`)**:
 Fixes pre-state `(grid, C_prof, C_step)` depending ONLY on `(n, floor, cap, B_row, I_row, freq, Bβ,
@@ -2644,25 +2680,11 @@ theorem exists_single_step_hermite_solver
   have hKab0 : 0 ≤ K_ab := by positivity
   let C_prof : ℝ := ((J_in + 2 : ℕ) : ℝ) * (K_AB + 2 * K_ab)
   have hCprof0 : 0 ≤ C_prof := by positivity
-  let C_t1 : ℝ := (2 : ℝ) ^ J_in * Cχ * ((n + 2 : ℕ) : ℝ) * 3 * (2 : ℝ) ^ J_in * K_sym *
-    (2 ^ (J_in + 2) * (2 * K_AB))
-  let C_t2 : ℝ := 2 * (2 : ℝ) ^ J_in * ((2 : ℝ) ^ J_in * (2 * Bβ * C_mix * Cχ) * C_proj) * K_AB
-  let C_t3a : ℝ := 4 * (n : ℝ) * ((2 : ℝ) ^ J_in * Cχ * ((freq * C_mix) *
-    ((2 : ℝ) ^ J_in * M_drift * (2 * ((J_in + 1 : ℕ) : ℝ) * K_ab))))
-  let C_t3b1 : ℝ := 2 * (n : ℝ) * ((2 : ℝ) ^ J_in *
-    ((2 : ℝ) ^ J_in * Cχ * ((2 : ℝ) ^ J_in * C_conn * C_proj)) * K_ab)
-  let C_t3b2 : ℝ := 2 * (n : ℝ) * (n : ℝ) * ((2 : ℝ) ^ J_in *
-    ((2 : ℝ) ^ J_in * Cχ * (C_mix * C_proj)) * K_ab)
-  let C_t3c : ℝ := 2 * ((2 : ℝ) ^ J_in *
-    ((2 : ℝ) ^ J_in * (C_mix * Cχ) * C_proj) * ((n : ℝ) * K_ab))
-  have hCt10 : 0 ≤ C_t1 := by dsimp only [C_t1]; positivity
-  have hCt20 : 0 ≤ C_t2 := by dsimp only [C_t2]; positivity
-  have hCt3a0 : 0 ≤ C_t3a := by dsimp only [C_t3a]; positivity
-  have hCt3b10 : 0 ≤ C_t3b1 := by dsimp only [C_t3b1]; positivity
-  have hCt3b20 : 0 ≤ C_t3b2 := by dsimp only [C_t3b2]; positivity
-  have hCt3c0 : 0 ≤ C_t3c := by dsimp only [C_t3c]; positivity
-  let C_step : ℝ := max 1 (n : ℝ) * (C_t1 + C_t2 + C_t3a + C_t3b1 + C_t3b2 + C_t3c)
-  have hCstep0 : 0 ≤ C_step := by dsimp only [C_step]; positivity
+  let C_rem : ℝ := stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn K_AB K_ab
+  have hCrem0 : 0 ≤ C_rem :=
+    stepRemainderBound_nonneg n J_in hKsym0 hCp0 hMdrift0 hf0 hβ0 hCχ0 hCmix0 hCconn0 hKAB0 hKab0
+  let C_step : ℝ := max 1 (n : ℝ) * C_rem
+  have hCstep0 : 0 ≤ C_step := mul_nonneg (zero_le_one.trans (le_max_left _ _)) hCrem0
   refine ⟨C_prof, C_step, hCprof0, hCstep0, ?_⟩
   intro Host law body F₁ chart σ₁ N₁ yc P hmet hstress j_slot c hc t ε hε_pos hε1 cond ord t_row hord
     paid b bχ u hfit_b hb1 hub hubχ hu1 R Δ R₀ R_B F₀ E₀ hball geoRef hξ hβ χ hχ_sm hχ_comp
@@ -3084,17 +3106,23 @@ theorem exists_single_step_hermite_solver
   intro M_ann R_ann hann rect_out hfst hsnd
   let ratio : ℝ := max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann)
   have hrat0 : 0 ≤ ratio := le_trans (div_nonneg u.property.le b.property.le) (le_max_left _ _)
-  let M_eval : ℝ := (C_t1 + C_t2 + C_t3a + C_t3b1 + C_t3b2 + C_t3c) * ratio * ε⁻¹ * V
+  let M_eval : ℝ := C_rem * ratio * ε⁻¹ * V
   have hMeval0 : 0 ≤ M_eval := by positivity
   have hcontr := slotOrdinaryDoubleKernelRemainder_contraction j_st P hmet hstress j_slot c t J_in
-    hKsym0 hCp0 hMdrift0 hf0 hβ0 hcG hG₀ hCχ0 (by positivity : 0 ≤ K_AB * ε⁻¹ * V)
-    (by positivity : 0 ≤ K_ab * ε⁻¹ * V) b bχ u hb1 hub hubχ hu1 hR0 hball geoRef hξ hβ
+    hKsym0 hCp0 hMdrift0 hf0 hβ0 hcG hG₀ hCχ0 (by positivity : 0 ≤ K_AB * (ε⁻¹ * V))
+    (by positivity : 0 ≤ K_ab * (ε⁻¹ * V)) b bχ u hb1 hub hubχ hu1 hR0 hball geoRef hξ hβ
     hrow_pos hinv_row hproj_jet hdrift_buy hsym_info χ hχ_sm hχ_supp hχ_jet A B a b_cov
-    hA_sup hB_sup ha_sup hb_sup M_ann R_ann hann rect_out hfst hsnd
+    (fun S hS ↦ (hA_sup S hS).trans_eq (mul_assoc _ _ _))
+    (fun S hS ↦ (hB_sup S hS).trans_eq (mul_assoc _ _ _))
+    (ha_sup.trans_eq (mul_assoc _ _ _)) (hb_sup.trans_eq (mul_assoc _ _ _))
+    M_ann R_ann hann rect_out hfst hsnd
+  have hsc := stepRemainderBound_scale n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn K_AB K_ab (ε⁻¹ * V)
   have hread_fin := hnextRead rect_out tests M_eval hMeval0 (fun q z hz Y ↦
     (hcontr q z hz Y).trans_eq (by
-      change _ * ‖q.val‖ = M_eval * ‖q.val‖
-      dsimp only [M_eval, C_t1, C_t2, C_t3a, C_t3b1, C_t3b2, C_t3c, ratio, C_mix, C_conn, R_conn]
+      change (stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn
+        (K_AB * (ε⁻¹ * V)) (K_ab * (ε⁻¹ * V)) * ratio) * ‖q.val‖ = M_eval * ‖q.val‖
+      rw [hsc]
+      dsimp only [M_eval, C_rem]
       ring))
   rw [hfinrank_K] at hread_fin
   refine hread_fin.increase (le_of_eq ?_)
