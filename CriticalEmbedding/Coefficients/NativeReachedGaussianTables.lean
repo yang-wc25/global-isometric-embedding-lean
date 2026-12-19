@@ -52,7 +52,9 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+universe uM
+
+variable {n : ℕ} {M : Type uM} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
 local notation "Model" => CriticalEmbedding.E n
@@ -268,7 +270,7 @@ def materialNativeAmplitudePrice {L₀:Type*} [Fintype L₀] (base:BufferedScala
     (geometry:MixedPriceGeometry base) (J:ℕ) : ℝ :=
   let transitions:=compact_material_native_transition_price base.chart base.smoothChart geometry.window
     (fun j=>(geometry.closed j).isCompact) geometry.inside J
-  (quantitative_material_amplitude_observer_prices (n:=n) (M:=M) J
+  (quantitative_material_amplitude_observer_prices.{uM, uM} (n:=n) (M:=M) J
     (physicalMaterialOverlap (n:=n) M L₀) transitions.choose transitions.choose_spec.1).choose
 
 /-- An observer pays only the actual overlap: its material point and
@@ -287,7 +289,7 @@ theorem ReachedGaussianPartition.physical_amplitude_observer (w:ℝ)
     (fun l=>(site.closed l).isCompact) site.inside J
   let A:=trans.choose
   have one:1≤A:=trans.choose_spec.1
-  let cost:=quantitative_material_amplitude_observer_prices (n:=n) (M:=M) J
+  let cost:=quantitative_material_amplitude_observer_prices.{uM, uM} (n:=n) (M:=M) J
     (physicalMaterialOverlap (n:=n) M L) A one
   refine ⟨hw,?_⟩
   apply cost.choose_spec.2 (fun i:↥E₀.labels=>chartOf i.val)
@@ -962,7 +964,7 @@ def ReachedGaussianPartition.sharedTargets (order:ℕ) (C:ℝ) (k:ℕ) : Reached
 theorem ReachedGaussianPartition.sharedTargets_zero (order:ℕ) (C:ℝ) :
     (E₀.sharedTargets R order C 0).tensorField = site.demand := by
   rw [ReachedGaussianPartition.sharedTargets,Nat.strongRecOn_eq]
-  simp only [materialResidualStep,dif_pos rfl,ReachedGaussianPartition.initialTarget]
+  simp only [materialResidualStep,dite_true,ReachedGaussianPartition.initialTarget]
 
 theorem ReachedGaussianPartition.sharedTargets_succ (order k:ℕ) (C:ℝ) :
     let stages := E₀.sharedTargets R order C
@@ -972,7 +974,7 @@ theorem ReachedGaussianPartition.sharedTargets_succ (order k:ℕ) (C:ℝ) :
   intro stages
   change (E₀.sharedTargets R order C (k+1)).tensorField = _
   rw [ReachedGaussianPartition.sharedTargets,Nat.strongRecOn_eq]
-  simp only [materialResidualStep,Nat.succ_ne_zero,dif_neg,ReachedGaussianPartition.readTarget]
+  simp only [materialResidualStep,Nat.succ_ne_zero,dite_false,ReachedGaussianPartition.readTarget]
   rfl
 
 /-- At every global stage one actual, compactly supported normal field
@@ -1208,6 +1210,8 @@ theorem ReachedGaussianPartition.sharedTargets_primaries (order:ℕ) :
   refine ⟨positive,?_⟩
   intro θ y u v e z m c hit
   refine ⟨rfl,rfl,?_⟩
+  letI : CompactSpace (R i.val).packet.commonBody :=
+    isCompact_iff_compactSpace.mp (E₀.gaussian R order i).compactAngle
   let masked:=materialAmplitudePrimary V α ((E₀.amplitude_data R).1 i).1
   have weight:=masked.chartMean_reweight (fun _=>density) (fun _=>positive.le) e θ z
   change pair.chartMean e θ z u v=density*_
