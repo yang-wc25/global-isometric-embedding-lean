@@ -123,7 +123,7 @@ theorem normalizedCoefficients_get_eq_head {«ι» ν κ : Type*} [Fintype «ι�
             (normalizedCoefficients Q R L B m U b S).get
               ⟨k, by rw [normalizedCoefficients_length]; exact hkLt⟩ := by
         simp only [normalizedCoefficients, List.get_eq_getElem, hk, List.getElem_cons_succ]
-      exact hStep.trans ((ih ⟨k, hkLt⟩).trans (hHeadCongr (by omega)))
+      exact hStep.trans ((ih ⟨k, hkLt⟩).trans (hHeadCongr (by simp only [Fin.val_mk]; omega)))
 
 /-- **Grade-Matched Parameter-Space Jet Bound for `normalizedCoefficients`**:
 Upgrades `exists_normalizedCoefficients_jet_bound` so entry `t : Fin (S + 1)` carries exact factor
@@ -212,8 +212,8 @@ theorem exists_normalizedCoefficients_gradeMatched_jet_bound {E_dom : Type*}
       rw [hImg, Finset.sum_image (fun a _ b _ h => hInj h)]
       refine le_of_eq (Finset.sum_congr rfl fun β _ => ?_)
       have hProp : ∑ i : Fin n, ((emb β).val i).val ≤ 3 * j.val := β.property
-      change ‖(if h : ∑ i : Fin n, ((emb β).val i).val ≤ 3 * j.val then
-        v ⟨fun i => ⟨((emb β).val i).val, _⟩, h⟩ else 0)‖ ^ 2 = ‖v β‖ ^ 2
+      dsimp only [liftCut, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
+      rw [WithLp.ofLp_toLp]
       simp only [hProp, ↓reduceDIte]
       have hβEq : (⟨fun i => ⟨((emb β).val i).val,
           Nat.lt_succ_of_le ((Finset.single_le_sum (fun l _ => Nat.zero_le ((emb β).val l).val)
@@ -228,11 +228,12 @@ theorem exists_normalizedCoefficients_gradeMatched_jet_bound {E_dom : Type*}
       p.coeff (cutExpToFinsupp (D₀ := 3 * j.val) ⟨fun i => ⟨(α.val i).val, _⟩, h⟩) else 0) =
       p.coeff (cutExpToFinsupp α)
     split_ifs with h
-    · congr 1; ext i; rfl
+    · congr 1
     · symm
       by_contra hne
       have hMem : cutExpToFinsupp α ∈ p.support := Finsupp.mem_support_iff.mpr hne
-      have hLe : (cutExpToFinsupp α).sum (fun _ k => k) ≤ p.totalDegree := Finset.le_sup hMem
+      have hLe : (cutExpToFinsupp α).sum (fun _ k => k) ≤ p.totalDegree :=
+        Finset.le_sup (f := fun s : Fin n →₀ ℕ => s.sum fun _ k => k) hMem
       have hSumEq : (cutExpToFinsupp α).sum (fun _ k => k) = ∑ i : Fin n, (α.val i).val := by
         rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]; rfl
       rw [hSumEq] at hLe
@@ -262,16 +263,18 @@ theorem exists_normalizedCoefficients_gradeMatched_jet_bound {E_dom : Type*}
     have hGr := hSub.1 x hx
     have hDeg : (((normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val).get
         ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩) a).totalDegree ≤ 3 * jIdx.val := by
-      have hLen : (normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val).length =
-          jIdx.val + 1 := normalizedCoefficients_length _ _ _ _ _ _ _ _
-      generalize hList : normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val = l at hGr hLen ⊢
-      cases l with
-      | nil => simp at hLen
-      | cons hd tl =>
-        have hTl : tl.length = jIdx.val := by simp at hLen; exact hLen
-        have hRow : RowDegree (3 * tl.length) hd := hGr.1
-        rw [hTl] at hRow
-        exact hRow a
+      have hHeadDeg : ∀ (l : List (Fin n → MvPolynomial (Fin n) ℂ)) (m : ℕ),
+          GradedCoefficients l → l.length = m + 1 → ∀ (h0 : 0 < l.length),
+            (l.get ⟨0, h0⟩ a).totalDegree ≤ 3 * m := by
+        intro l m hG hL0 h0
+        cases l with
+        | nil => simp at hL0
+        | cons hd tl =>
+          have hTl : tl.length = m := by simp at hL0; exact hL0
+          have hRow : RowDegree (3 * tl.length) hd := hG.1
+          rw [hTl] at hRow
+          exact hRow a
+      exact hHeadDeg _ jIdx.val hGr (normalizedCoefficients_length _ _ _ _ _ _ _ _) _
     change (liftCut jIdx) (polyCutVec (3 * jIdx.val)
       (((normalizedCoefficients (Q x) (R x) (L x) (B x) 1 (mat2OfVec (U x)) b jIdx.val).get
         ⟨0, by rw [normalizedCoefficients_length]; exact Nat.succ_pos _⟩) a)) = _
@@ -360,7 +363,10 @@ theorem exists_normalizeHistory_gradeMatched_bound (n : ℕ) (κ : Type*) [Finty
           funext j; simp only [Pi.smul_apply, smul_eq_C_mul, pderiv_C_mul]
         dsimp only [P, stressOperators, firstStress]
         simp_rw [hPd]
-        simp_rw [hPA]
+        have hSumEq : (∑ i : Fin n, (Real.sqrt 2 : ℂ) • polyApply (constMatrix (dir i z)) (c • fun j => pderiv i (f j))) =
+            ∑ i : Fin n, (Real.sqrt 2 : ℂ) • (c • polyApply (constMatrix (dir i z)) (fun j => pderiv i (f j))) :=
+          Finset.sum_congr rfl fun i _ => congrArg ((Real.sqrt 2 : ℂ) • ·) (hPA _)
+        rw [hPA, hSumEq]
         funext r
         simp only [Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_C_mul, smul_eq_mul,
           Finset.mul_sum, mul_add]
@@ -376,8 +382,12 @@ theorem exists_normalizeHistory_gradeMatched_bound (n : ℕ) (κ : Type*) [Finty
           ring
         dsimp only [P, stressOperators, higherStress]
         simp_rw [hEnv]
-        simp_rw [hPA]
-        rw [← Finset.smul_sum, ← smul_add, ← smul_add]
+        have hSumEq : (∑ x : Fin n, polyApply (matrixTaylor 1 (dir x) z (r + 1))
+              (c • fun j => PrimaryGaussianTransport.envelopeRow 1 H x (f j))) =
+            ∑ x : Fin n, c • polyApply (matrixTaylor 1 (dir x) z (r + 1))
+              (fun j => PrimaryGaussianTransport.envelopeRow 1 H x (f j)) :=
+          Finset.sum_congr rfl fun x _ => hPA _
+        rw [hPA, hPA, hSumEq, ← Finset.smul_sum, ← smul_add, ← smul_add]
   have htLt : t.val < S + 1 := hLenS ▸ t.isLt
   let gIdx : Fin (S + 1) := ⟨S - t.val, by omega⟩
   have hGradeEq : positiveGrade normH t = gIdx.val := by
@@ -873,7 +883,8 @@ theorem exists_multiSheet_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
               mul_le_mul_of_nonneg_right hDiv (by positivity)
         _ = (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) := one_mul _
     have hHalfSum : (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) + (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) =
-        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by ring
+        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by
+      field_simp [(by positivity : (0 : ℝ) < ((B_res : ℝ) + 1) ^ 3).ne']; ring
     linarith only [hLz, hAng, hHalfSum]
   have hRes := resonanceFree_subBall_uniform_floor z₀ t (θ₀ j) ρ_sub (ratio j) (plus j) (minus j)
     (M_minus := M_minus) (ε := c_sep * a) (L_z := L_z) (L_θ := L_θ * a) B_res
@@ -882,7 +893,7 @@ theorem exists_multiSheet_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     (fun z hz θ hθ => by
       have hθSub : θ ∈ closedBall (θ₀ j) c_sub := closedBall_subset_closedBall hρLe hθ
       exact (hLip j z hz (θ₀ j) (hθ₀Mem j) θ hθSub).trans
-        (add_le_add_left (mul_le_mul_of_nonneg_left (mem_closedBall.mp hθ) (mul_nonneg hLθ ha.le)) (L_z * t)))
+        (add_le_add le_rfl (mul_le_mul_of_nonneg_left (mem_closedBall.mp hθ) (mul_nonneg hLθ ha.le))))
     hSmall
   intro p hp u hu v hv
   have hEq : M_minus * (c_sep * a / (2 * ((B_res : ℝ) + 1) ^ 2)) = c_gap * a := by
@@ -1038,7 +1049,8 @@ def transport_stage0_materialGridMeanData_of_neumann_and_quadrature
       (Real.rpow_pos_of_pos site.positive _).le
     have hMax : max 1 (w : ℝ)⁻¹ = (w : ℝ)⁻¹ :=
       max_eq_right ((one_le_inv₀ w.property).mpr hw1)
-    dsimp only [MixedPhysicalSite.withMaterialPhases]
+    change meanObservationPrice ((finiteNormalMean Finset.univ summands).field ∘ ((site.chart a).symm : X → M)) z
+      (quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0) (site.withMaterialPhases phase wave).δ ≤ _
     simpa only [hMax] using weightedJetBound_to_meanObservationPrice (hTotJet a) hδ0 hδw hz
   remaining := hRem
   paidPosition := fun a z _ => by
@@ -1138,7 +1150,10 @@ def transport_stage0_materialGridMeanData_of_neumann_and_quadrature
         have hZeroC : ((summands u).field ∘ ((site.chart a).symm : X → M)) =ᶠ[𝓝 z] (fun _ : X => (0 : Y)) :=
           ((site.chart a).continuousAt_symm hzTgt).eventually hZeroM
         have hDerivZero : iteratedFDeriv ℝ (t + 1) ((summands u).field ∘ ((site.chart a).symm : X → M)) z = 0 := by
-          rw [hZeroC.iteratedFDeriv_eq (t + 1), iteratedFDeriv_const_of_ne (Nat.succ_ne_zero t) (0 : Y), Pi.zero_apply]
+          rw [(hZeroC.iteratedFDeriv ℝ (t + 1)).eq_of_nhds,
+            iteratedFDeriv_const_of_ne (Nat.succ_ne_zero t) (0 : Y), Pi.zero_apply]
+        change Real.sqrt (site.amplitude ^ blockExponent r) ^ t *
+            ‖iteratedFDeriv ℝ (t + 1) ((summands u).field ∘ ((site.chart a).symm : X → M)) z‖ ≤ 0
         rw [hDerivZero, norm_zero, mul_zero]
 
 end TransportMeanAssembly

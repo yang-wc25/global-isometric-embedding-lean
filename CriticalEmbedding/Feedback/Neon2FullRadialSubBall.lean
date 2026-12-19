@@ -463,7 +463,8 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
     have h2 : L_t * a * dist θ (t₀ j) ≤ L_t * a * (ρ_sub * M_K) :=
       mul_le_mul_of_nonneg_left hDist (by positivity)
     have hHalfSum : (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) + (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) =
-        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by ring
+        (c_sep * a) / (2 * ((B_res : ℝ) + 1) ^ 3) := by
+      field_simp [(by positivity : (0 : ℝ) < ((B_res : ℝ) + 1) ^ 3).ne']; ring
     linarith only [h1, h2, hLz, hAngSmall, hHalfSum]
   have hMod := hModel j (z, θ) ⟨hz, hθK⟩
   have hDenPos : 0 < (u₁ : ℝ) + 1 := by positivity

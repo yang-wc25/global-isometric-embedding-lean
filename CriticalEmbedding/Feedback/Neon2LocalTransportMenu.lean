@@ -30,7 +30,7 @@ namespace CriticalEmbedding.Feedback.Neon2LocalTransportMenu
 open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
-open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
 
 /-- **`V`-Free Pivot-Free Whitened Transport Smoothness**:
@@ -75,12 +75,12 @@ theorem canonical_whitened_material_smooth_unconditional {n : ℕ} {Z κ ν : Ty
     hContBack.preimage_mem_nhds (opO.mem_nhds (hBackAt ▸ original hp₀))
   rw [nhds_prod_eq, Filter.mem_prod_iff] at hPreO
   obtain ⟨U₁raw, hU₁raw, V₁raw, hV₁raw, hProdSub⟩ := hPreO
-  obtain ⟨U₁, hU₁sub, hU₁open, hp₀U₁⟩ := mem_nhds_iff.mp hU₁raw
-  obtain ⟨V₁, hV₁sub, hV₁open, hy₀V₁⟩ := mem_nhds_iff.mp hV₁raw
+  obtain ⟨U₁, hU₁sub, hU₁open, hp₀U₁⟩ := _root_.mem_nhds_iff.mp hU₁raw
+  obtain ⟨V₁, hV₁sub, hV₁open, hy₀V₁⟩ := _root_.mem_nhds_iff.mp hV₁raw
   have hContFwd : ContinuousAt (fun p => nativeForwardPoint (H p) (center p)) p₀ :=
     (hFwdSm.contDiffAt (opΩ.mem_nhds hp₀)).continuousAt
   obtain ⟨U₂, hU₂sub, hU₂open, hp₀U₂⟩ :=
-    mem_nhds_iff.mp (hContFwd.preimage_mem_nhds (hV₁open.mem_nhds hy₀V₁))
+    _root_.mem_nhds_iff.mp (hContFwd.preimage_mem_nhds (hV₁open.mem_nhds hy₀V₁))
   let U₀ : Set Z := Ω ∩ (U₁ ∩ U₂)
   have hU₀open : IsOpen U₀ := opΩ.inter (hU₁open.inter hU₂open)
   have hp₀U₀ : p₀ ∈ U₀ := ⟨hp₀, hp₀U₁, hp₀U₂⟩
