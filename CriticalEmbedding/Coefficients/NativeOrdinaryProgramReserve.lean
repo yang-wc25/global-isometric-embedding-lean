@@ -115,7 +115,8 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   intrinsicTerminalSchur MaterialKernelPatch.gaussianLeftTensor
   MaterialKernelPatch.gaussianNormalRead MaterialKernelPatch.movingGaussianMatrices
   MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
-  physicalFastCovector OriginalOpeningReserve materialAmbientKernel originalIntegerHeld
+  physicalFastCovector OriginalOpeningReserve
+attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
@@ -178,7 +179,7 @@ private theorem winning_pair_transport {I J : Type*}
   subst d'
   exact h
 
-set_option maxHeartbeats 30000 in
+set_option maxHeartbeats 200000 in
 private theorem step_opening
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hw : w ∈ L.region) (hx : w.1 ∈ P.rawSource) (j : G)
@@ -202,7 +203,7 @@ private theorem step_opening
       plane pivot.read u τnow sign (L.right j w) selected :=
   L.ordinary_opening_of_schur w hw hx j schur
 
-set_option maxHeartbeats 30000 in
+set_option maxHeartbeats 200000 in
 private theorem step_apply_reserve
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hw : w ∈ L.region) (hx : w.1 ∈ P.rawSource) (j : G)
@@ -290,7 +291,7 @@ private theorem step_apply_reserve
     native.injective opening pair tab
     read row speed original hSame hLin hPair1 hPair2 hTab1 hTab2 test keep hGood
 
-set_option maxHeartbeats 30000 in
+set_option maxHeartbeats 200000 in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
