@@ -30,27 +30,27 @@ open scoped AtlasParameterInstances
 
 section PureAlgebra
 
-private theorem sum_mul_add_right {ι : Type*} [Fintype ι] (a b c d : ι → ℝ) :
+private theorem sum_mul_add_right {κ : Type*} [Fintype κ] (a b c d : κ → ℝ) :
     (∑ j, (a j * (b j + c j)) * d j) =
       (∑ j, (a j * b j) * d j) + (∑ j, (a j * c j) * d j) := by
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
-private theorem sum_mul_smul_right {ι : Type*} [Fintype ι] (c : ℝ) (a b d : ι → ℝ) :
+private theorem sum_mul_smul_right {κ : Type*} [Fintype κ] (c : ℝ) (a b d : κ → ℝ) :
     (∑ j, (a j * (c * b j)) * d j) = c * (∑ j, (a j * b j) * d j) := by
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
-private theorem sum_add_mul_right {ι : Type*} [Fintype ι] (a b c d e : ι → ℝ) :
+private theorem sum_add_mul_right {κ : Type*} [Fintype κ] (a b c d e : κ → ℝ) :
     (∑ j, (a j * (b j + c j) * d j) * e j) =
       (∑ j, (a j * b j * d j) * e j) + (∑ j, (a j * c j * d j) * e j) := by
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun j _ => ?_
   ring
 
-private theorem sum_smul_mul_right {ι : Type*} [Fintype ι] (c : ℝ) (a b d e : ι → ℝ) :
+private theorem sum_smul_mul_right {κ : Type*} [Fintype κ] (c : ℝ) (a b d e : κ → ℝ) :
     (∑ j, (a j * (c * b j) * d j) * e j) = c * (∑ j, (a j * b j * d j) * e j) := by
   rw [Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -139,6 +139,7 @@ attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFibe
 set_option quotPrecheck false
 
 section FiberLinearity
+set_option linter.unusedSectionVars false
 
 private theorem gaussianPolarTangent_coord_eq (x : M) (Q : Old x)
     (η : TangentSpace IM x →L[ℝ] ℝ)
@@ -155,12 +156,12 @@ private theorem gaussianPolarTangent_coord_eq (x : M) (Q : Old x)
 private theorem sourceSquare_add (x : M) (φ : M → ℝ) (Q₁ Q₂ : Old x) :
     sourceSquare (n := n) (M := M) x φ (Q₁ + Q₂) =
       sourceSquare (n := n) (M := M) x φ Q₁ + sourceSquare (n := n) (M := M) x φ Q₂ := by
-  simp only [sourceSquare, map_add, QuadraticMap.add_apply]
+  simp only [sourceSquare, map_add, _root_.add_apply]
 
 private theorem sourceSquare_smul (x : M) (φ : M → ℝ) (c : ℝ) (Q : Old x) :
     sourceSquare (n := n) (M := M) x φ (c • Q) =
       c * sourceSquare (n := n) (M := M) x φ Q := by
-  simp only [sourceSquare, map_smul, QuadraticMap.smul_apply, smul_eq_mul]
+  simp only [sourceSquare, map_smul, _root_.smul_apply, smul_eq_mul]
 
 private theorem physicalModeCovector_add («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
     (raw : «D».Inputs → M → ℝ) (x : M) (Q₁ Q₂ : Old x) (a : Angles) (r : Fin (n / 20) → ℤ)
@@ -356,18 +357,24 @@ private theorem gaussianNormalRead_add_left
     P.gaussianNormalRead p x hx names normal (u₁ + u₂) v =
       P.gaussianNormalRead p x hx names normal u₁ v +
       P.gaussianNormalRead p x hx names normal u₂ v := by
-  unfold MaterialKernelPatch.gaussianNormalRead
   let hs := P.within_support (materialRawDecode (n := n) p, x) hx
   let cot := fun ξ : Cov => ξ.comp (chart_tangent_equiv (P.material_source x hs)).choose.toContinuousLinearMap
+  let R := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names normal p
   have hrow : (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot (u₁ + u₂)) (cot v)).toContinuousLinearMap =
       (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u₁) (cot v)).toContinuousLinearMap +
       (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u₂) (cot v)).toContinuousLinearMap := by
     ext Q
-    simp only [ContinuousLinearMap.add_apply, LinearMap.coe_toContinuousLinearMap',
+    simp only [_root_.add_apply, LinearMap.coe_toContinuousLinearMap',
       packetPolarRow, LinearMap.flip_apply]
     have hcot : cot (u₁ + u₂) = cot u₁ + cot u₂ := ContinuousLinearMap.ext fun t => by
-      simp only [cot, ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply]
+      simp only [cot, ContinuousLinearMap.comp_apply, _root_.add_apply]
     rw [hcot, map_add, LinearMap.add_apply]
+  change NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot (u₁ + u₂)) (cot v)).toContinuousLinearMap =
+    NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u₁) (cot v)).toContinuousLinearMap +
+    NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u₂) (cot v)).toContinuousLinearMap
   rw [hrow, map_add]
 
 private theorem gaussianNormalRead_smul_left
@@ -376,17 +383,21 @@ private theorem gaussianNormalRead_smul_left
     (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1) (c : ℝ) (u v : Cov) :
     P.gaussianNormalRead p x hx names normal (c • u) v =
       c • P.gaussianNormalRead p x hx names normal u v := by
-  unfold MaterialKernelPatch.gaussianNormalRead
   let hs := P.within_support (materialRawDecode (n := n) p, x) hx
   let cot := fun ξ : Cov => ξ.comp (chart_tangent_equiv (P.material_source x hs)).choose.toContinuousLinearMap
+  let R := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names normal p
   have hrow : (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot (c • u)) (cot v)).toContinuousLinearMap =
       c • (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v)).toContinuousLinearMap := by
     ext Q
-    simp only [ContinuousLinearMap.smul_apply, LinearMap.coe_toContinuousLinearMap',
+    simp only [_root_.smul_apply, LinearMap.coe_toContinuousLinearMap',
       packetPolarRow, LinearMap.flip_apply, smul_eq_mul]
     have hcot : cot (c • u) = c • cot u := ContinuousLinearMap.ext fun t => by
-      simp only [cot, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply]
+      simp only [cot, ContinuousLinearMap.comp_apply, _root_.smul_apply]
     rw [hcot, map_smul, LinearMap.smul_apply, smul_eq_mul]
+  change NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot (c • u)) (cot v)).toContinuousLinearMap =
+    c • NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v)).toContinuousLinearMap
   rw [hrow, map_smul]
 
 private theorem gaussianNormalRead_add_right
@@ -396,18 +407,24 @@ private theorem gaussianNormalRead_add_right
     P.gaussianNormalRead p x hx names normal u (v₁ + v₂) =
       P.gaussianNormalRead p x hx names normal u v₁ +
       P.gaussianNormalRead p x hx names normal u v₂ := by
-  unfold MaterialKernelPatch.gaussianNormalRead
   let hs := P.within_support (materialRawDecode (n := n) p, x) hx
   let cot := fun ξ : Cov => ξ.comp (chart_tangent_equiv (P.material_source x hs)).choose.toContinuousLinearMap
+  let R := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names normal p
   have hrow : (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot (v₁ + v₂))).toContinuousLinearMap =
       (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v₁)).toContinuousLinearMap +
       (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v₂)).toContinuousLinearMap := by
     ext Q
-    simp only [ContinuousLinearMap.add_apply, LinearMap.coe_toContinuousLinearMap',
+    simp only [_root_.add_apply, LinearMap.coe_toContinuousLinearMap',
       packetPolarRow, LinearMap.flip_apply]
     have hcot : cot (v₁ + v₂) = cot v₁ + cot v₂ := ContinuousLinearMap.ext fun t => by
-      simp only [cot, ContinuousLinearMap.comp_apply, ContinuousLinearMap.add_apply]
+      simp only [cot, ContinuousLinearMap.comp_apply, _root_.add_apply]
     rw [hcot, map_add]
+  change NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot (v₁ + v₂))).toContinuousLinearMap =
+    NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v₁)).toContinuousLinearMap +
+    NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v₂)).toContinuousLinearMap
   rw [hrow, map_add]
 
 private theorem gaussianNormalRead_smul_right
@@ -416,17 +433,21 @@ private theorem gaussianNormalRead_smul_right
     (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1) (c : ℝ) (u v : Cov) :
     P.gaussianNormalRead p x hx names normal u (c • v) =
       c • P.gaussianNormalRead p x hx names normal u v := by
-  unfold MaterialKernelPatch.gaussianNormalRead
   let hs := P.within_support (materialRawDecode (n := n) p, x) hx
   let cot := fun ξ : Cov => ξ.comp (chart_tangent_equiv (P.material_source x hs)).choose.toContinuousLinearMap
+  let R := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord) radius B (μ x) names normal p
   have hrow : (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot (c • v))).toContinuousLinearMap =
       c • (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v)).toContinuousLinearMap := by
     ext Q
-    simp only [ContinuousLinearMap.smul_apply, LinearMap.coe_toContinuousLinearMap',
+    simp only [_root_.smul_apply, LinearMap.coe_toContinuousLinearMap',
       packetPolarRow, LinearMap.flip_apply, smul_eq_mul]
     have hcot : cot (c • v) = c • cot v := ContinuousLinearMap.ext fun t => by
-      simp only [cot, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply]
+      simp only [cot, ContinuousLinearMap.comp_apply, _root_.smul_apply]
     rw [hcot, map_smul, smul_eq_mul]
+  change NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot (c • v))).toContinuousLinearMap =
+    c • NativeNormalCoefficients.coefficients R
+      (packetPolarRow (n := n) (M := M) (μ x).1.1 (cot u) (cot v)).toContinuousLinearMap
   rw [hrow, map_smul]
 
 /-- Direct scalar bilinear/trilinear laws of the physical position and velocity
@@ -466,14 +487,21 @@ theorem MaterialKernelPatch.opening_entries_scalar_linear
     simp only [T, map_smul, Submodule.coe_smul]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro i u₁ u₂ l
-    simp only [row, gaussianPolarTangent_coord_eq, map_add]
+    dsimp only [row]
+    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq,
+      map_add, map_add]
   · intro i c u l
-    simp only [row, gaussianPolarTangent_coord_eq, map_smul, smul_eq_mul]
-  · intro i u l₁ l₂
-    simp only [row, gaussianPolarTangent_coord_eq, hT_add, map_add, LinearMap.add_apply]
-  · intro i c u l
-    simp only [row, gaussianPolarTangent_coord_eq, hT_smul, map_smul, LinearMap.smul_apply,
+    dsimp only [row]
+    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, map_smul, map_smul,
       smul_eq_mul]
+  · intro i u l₁ l₂
+    dsimp only [row]
+    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq,
+      hT_add, map_add, LinearMap.add_apply, LinearMap.add_apply]
+  · intro i c u l
+    dsimp only [row]
+    rw [gaussianPolarTangent_coord_eq, gaussianPolarTangent_coord_eq, hT_smul, map_smul,
+      LinearMap.smul_apply, LinearMap.smul_apply, smul_eq_mul]
   · intro i ξ₁ ξ₂ v l
     simp only [speed, gaussianNormalRead_add_left]
     exact physicalFastCovector_add_e «D» raw z sf d ds δ C code k.1.1 (T l) k.2 _ names normal _ _ (basis i)
