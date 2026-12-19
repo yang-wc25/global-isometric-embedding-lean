@@ -33,7 +33,7 @@ set_option quotPrecheck false
 set_option maxHeartbeats 800000
 
 open Set Function Metric Manifold GlobalEmbedding.Offline GlobalEmbedding.Paper
-open scoped BigOperators NNReal Manifold
+open scoped BigOperators Classical ContDiff Topology NNReal Manifold
 
 namespace CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
 

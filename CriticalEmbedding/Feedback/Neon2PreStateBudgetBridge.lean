@@ -34,7 +34,7 @@ set_option quotPrecheck false
 set_option maxHeartbeats 800000
 
 open Set Function Metric Manifold GlobalEmbedding.Offline GlobalEmbedding.Paper
-open scoped BigOperators NNReal Manifold
+open scoped BigOperators Classical ContDiff Topology NNReal Manifold
 
 namespace CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 
@@ -151,7 +151,8 @@ theorem twoTierSamplingPure_spectral_gap (n r m₀ dv : ℕ) (c : {s : ℝ // 0 
   have hDgt : (36 * (n : ℝ) + 2 * (dv : ℝ)) / (c : ℝ) < den := by
     rw [← spectralCalibration_spec n dv c]
     exact hcalK.trans_lt hden.2.2
-  have hcD : 36 * (n : ℝ) + 2 * (dv : ℝ) < (c : ℝ) * den := (div_lt_iff₀ c.property).mp hDgt
+  have hcD : 36 * (n : ℝ) + 2 * (dv : ℝ) < (c : ℝ) * den := by
+    simpa only [mul_comm] using (div_lt_iff₀ c.property).mp hDgt
   refine lt_min ?_ ?_
   · rw [hbal]
     nlinarith only [hden.2.1, hβ]
