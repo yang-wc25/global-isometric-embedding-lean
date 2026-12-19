@@ -1,0 +1,62 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50496868515",
+  "timestamp_utc": "2026-12-19T14:21:41Z",
+  "commit_sha": "b7d85d0d3da15b729b6385be2c42c971e615a4ec",
+  "worker_session": "gh-actions-50496868515",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 10,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure.exists_seed_from_weighted_folded_rows",
+    "CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure.exists_finite_delayed_hermite_iteration_weighted",
+    "CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure.raw_driven_weighted_ownerSolve_of_room_and_folded_source",
+    "CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure.weighted_driven_harmonic_complete_split_package",
+    "CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure.weighted_driven_enlarged_band0_attenuated_receipts"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2WeightedHermiteClosure.lean": {
+      "bytes": 190633,
+      "git_blob_sha": "23342b642088ef7ea72d9c6c1a2b534d740f60e8"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 562.85,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure",
+      "exit_code": 1,
+      "duration_sec": 560.63,
+      "output_bytes": 3025539
+    }
+  ]
+}
