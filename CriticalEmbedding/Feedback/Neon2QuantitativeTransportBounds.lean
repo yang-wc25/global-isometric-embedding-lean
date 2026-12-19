@@ -46,9 +46,10 @@ set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 
-open Set Function Filter Metric MeasureTheory MvPolynomial Matrix
+open Set Function Filter Metric MeasureTheory MvPolynomial Matrix Manifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace ComplexConjugate
+open scoped ComplexOrder MatrixOrder Manifold
 
 namespace CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 
@@ -57,9 +58,11 @@ open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.SignedPencils.P04
-open CriticalEmbedding.Installation.NativeAccelerationJets
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 /-! ## Section 1: Abstract Resolvent Derivative Bound (Strictly Linear in `M_R`) -/
 
@@ -171,25 +174,19 @@ theorem iteratedFDeriv_resolvent_bound {E_dom V : Type*}
       ((hT.contDiffAt (opΩ.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
     have hRdAt : HasFDerivAt R (fderiv ℝ R x) x :=
       ((hRsmooth.contDiffAt (opΩ.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
-    have hCompAt : HasFDerivAt (fun y => (T y).comp (R y))
-        ((ContinuousLinearMap.compL ℝ V V V (T x)).comp (fderiv ℝ R x) +
-          ((ContinuousLinearMap.compL ℝ V V V).flip (R x)).comp (fderiv ℝ T x)) x := by
-      have hBil := (ContinuousLinearMap.compL ℝ V V V).isBoundedBilinearMap.hasFDerivAt (T x, R x)
-      have hC := hBil.comp x (hTdAt.prodMk hRdAt)
-      convert hC using 1
-      ext v w
-      simp [add_comm]
+    have hC := ((ContinuousLinearMap.compL ℝ V V V).isBoundedBilinearMap.hasFDerivAt (T x, R x)).comp x
+      (hTdAt.prodMk hRdAt)
     have hZero : fderiv ℝ (fun y => (T y).comp (R y)) x = 0 := by
       have hEv : (fun y => (T y).comp (R y)) =ᶠ[𝓝 x] (fun _ => ContinuousLinearMap.id ℝ V) :=
         Filter.eventually_of_mem (opΩ.mem_nhds hx) hTR
-      rw [hEv.fderiv_eq, fderiv_const]
-      rfl
-    have hEq0 := hZero.symm.trans hCompAt.fderiv
+      rw [hEv.fderiv_eq]
+      exact fderiv_const_apply _
+    have hEq0 := hZero.symm.trans hC.fderiv
     ext v u
     have hApply := congrArg (fun L : E_dom →L[ℝ] (V →L[ℝ] V) => (R x) (L v u)) hEq0
-    simp only [ContinuousLinearMap.zero_apply, ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
-      ContinuousLinearMap.flip_apply, map_zero, map_add] at hApply
+    simp only [_root_.zero_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.prod_apply,
+      IsBoundedBilinearMap.deriv_apply, ContinuousLinearMap.compL_apply, _root_.add_apply,
+      map_zero, map_add] at hApply
     have hRTu : R x (T x (fderiv ℝ R x v u)) = fderiv ℝ R x v u := by
       have := congrArg (fun L : V →L[ℝ] V => L (fderiv ℝ R x v u)) (hRT x hx)
       simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using this
@@ -213,8 +210,7 @@ theorem iteratedFDeriv_resolvent_bound {E_dom V : Type*}
       have hRJet : JetBudget m w Ω Z R (resolventJetCoeff M_T m * M_R) :=
         ⟨hRsmooth.of_le (by simp : (m : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)), hPrev⟩
       have hFTJet : JetBudget m w Ω Z (fderiv ℝ T) ((w : ℝ)⁻¹ * (M_T / M_R)) := by
-        refine ⟨(hT.fderiv_of_isOpen opΩ (by simp : ((m + 1 : ℕ) : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))).of_le
-          (by simp), by positivity, ?_⟩
+        refine ⟨hT.fderiv_of_isOpen opΩ (m := (m : WithTop ℕ∞)) (by simp), by positivity, ?_⟩
         intro j hj x hx
         have hShift : ‖iteratedFDeriv ℝ j (fderiv ℝ T) x‖ = ‖iteratedFDeriv ℝ (j + 1) T x‖ := by
           rw [norm_iteratedFDeriv_fderiv]
@@ -312,7 +308,7 @@ def cutSpaceEquiv (n D₀ : ℕ) : CutSpace n D₀ ≃ₗ[ℂ] restrictTotalDegr
       rw [mem_restrictTotalDegree]
       calc
         (monomial (cutExpToFinsupp e) (1 : ℂ)).totalDegree
-          ≤ (cutExpToFinsupp e).sum (fun _ k => k) := totalDegree_monomial_le _
+          ≤ (cutExpToFinsupp e).sum (fun _ k => k) := totalDegree_monomial_le _ (1 : ℂ)
         _ = ∑ i : Fin n, (e.val i).val := by
             rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]; rfl
         _ ≤ D₀ := e.property⟩
@@ -326,7 +322,7 @@ def cutSpaceEquiv (n D₀ : ℕ) : CutSpace n D₀ ≃ₗ[ℂ] restrictTotalDegr
   invFun p := WithLp.toLp 2 (fun e : CutExp n D₀ => p.val.coeff (cutExpToFinsupp e))
   left_inv v := by
     ext e
-    simp only [WithLp.ofLp_toLp, coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul]
+    simp only [coeff_sum, coeff_smul, coeff_monomial, smul_eq_mul]
     rw [Finset.sum_eq_single e]
     · simp
     · intro e' _ hne
@@ -372,6 +368,14 @@ def curlCutOp {n : ℕ} (D₀ : ℕ) (m₀ : ℝ) (hm₀ : 0 ≤ m₀) (U : Matr
       ((physicalRowCurl m₀ U).restrict (physicalRowCurl_cut m₀ hm₀ U D₀))).comp
     (cutSpaceEquiv n D₀).toLinearMap).restrictScalars ℝ).toContinuousLinearMap
 
+private lemma curlCutOp_apply {n : ℕ} (D₀ : ℕ) (m₀ : ℝ) (hm₀ : 0 ≤ m₀)
+    (U : Matrix (Fin n) (Fin 2) ℂ) (v : CutSpace n D₀) :
+    (cutSpaceEquiv n D₀ (curlCutOp D₀ m₀ hm₀ U v)).val =
+      physicalRowCurl m₀ U (cutSpaceEquiv n D₀ v).val := by
+  simp only [curlCutOp, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_restrictScalars,
+    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+    LinearMap.restrict_apply]
+
 /-- `originalCurlInverse` restricted to `CutSpace n D₀` as a real continuous linear map. -/
 def curlCutInvOp {n : ℕ} (D₀ : ℕ) (m₀ : ℝ) (hm₀ : 0 ≤ m₀) (U : Matrix (Fin n) (Fin 2) ℂ) :
     CutSpace n D₀ →L[ℝ] CutSpace n D₀ :=
@@ -380,6 +384,14 @@ def curlCutInvOp {n : ℕ} (D₀ : ℕ) (m₀ : ℝ) (hm₀ : 0 ≤ m₀) (U : M
         inverseAtPoles_preserves (physicalRowCurl m₀ U) (restrictTotalDegree (Fin n) ℂ D₀)
           (physicalRowCurl_cut m₀ hm₀ U D₀) _ hf))).comp
     (cutSpaceEquiv n D₀).toLinearMap).restrictScalars ℝ).toContinuousLinearMap
+
+private lemma curlCutInvOp_apply {n : ℕ} (D₀ : ℕ) (m₀ : ℝ) (hm₀ : 0 ≤ m₀)
+    (U : Matrix (Fin n) (Fin 2) ℂ) (v : CutSpace n D₀) :
+    (cutSpaceEquiv n D₀ (curlCutInvOp D₀ m₀ hm₀ U v)).val =
+      originalCurlInverse D₀ m₀ U (cutSpaceEquiv n D₀ v).val := by
+  simp only [curlCutInvOp, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_restrictScalars,
+    LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+    LinearMap.restrict_apply]
 
 /-- **Pure Stage-A Operator Norm Bound for `originalCurlInverse`**:
 From `PhysicalHermiteCurl.physical_hermite_original_curl_gap`, there exists a constant `C_L2 > 0`
@@ -412,7 +424,7 @@ theorem exists_originalCurlInverse_opNorm_bound (n D₀ : ℕ) :
     apply hInj
     rw [← hSequal, ← hSequal]
     exact huv
-  obtain ⟨K_anti, hAnti⟩ := emb.toLinearMap.exists_antilipschitzWith hEmbInj
+  obtain ⟨K_anti, _, hAnti⟩ := emb.toLinearMap.injective_iff_antilipschitz.mp hEmbInj
   have hKpos : (0 : ℝ) < (K_anti : ℝ) + 1 := by positivity
   let C_L2 : ℝ := ((K_anti : ℝ) + 1) * (‖emb‖ + 1)
   have hCL2pos : 0 < C_L2 := by dsimp only [C_L2]; positivity
@@ -429,14 +441,10 @@ theorem exists_originalCurlInverse_opNorm_bound (n D₀ : ℕ) :
       ContinuousLinearMap.id ℝ _ := by
     apply ContinuousLinearMap.ext
     intro v
-    change (cutSpaceEquiv n D₀).symm ⟨physicalRowCurl m₀ U
-      (originalCurlInverse D₀ m₀ U ((cutSpaceEquiv n D₀ v).val)), _⟩ = v
-    have hEq := (hSpec (cutSpaceEquiv n D₀ v).val (cutSpaceEquiv n D₀ v).property).2
-    have hSub : (⟨physicalRowCurl m₀ U (originalCurlInverse D₀ m₀ U (cutSpaceEquiv n D₀ v).val),
-        physicalRowCurl_cut m₀ hm₀.le U D₀ _
-          (inverseAtPoles_preserves _ _ (physicalRowCurl_cut m₀ hm₀.le U D₀) _ (cutSpaceEquiv n D₀ v).property)⟩ :
-        restrictTotalDegree (Fin n) ℂ D₀) = cutSpaceEquiv n D₀ v := Subtype.ext hEq
-    rw [hSub, LinearEquiv.symm_apply_apply]
+    apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
+    rw [ContinuousLinearMap.comp_apply, curlCutOp_apply, curlCutInvOp_apply,
+      ContinuousLinearMap.id_apply]
+    exact (hSpec (cutSpaceEquiv n D₀ v).val (cutSpaceEquiv n D₀ v).property).2
   have hLeft : (curlCutInvOp D₀ m₀ hm₀.le U).comp (curlCutOp D₀ m₀ hm₀.le U) =
       ContinuousLinearMap.id ℝ _ := by
     have hLinR : (curlCutOp D₀ m₀ hm₀.le U).toLinearMap.comp (curlCutInvOp D₀ m₀ hm₀.le U).toLinearMap =
@@ -456,8 +464,8 @@ theorem exists_originalCurlInverse_opNorm_bound (n D₀ : ℕ) :
     have h1 : ‖w‖ ≤ (K_anti : ℝ) * ‖emb w‖ := hD
     nlinarith [norm_nonneg (emb w)]
   have hEmbW : emb w = S (originalCurlInverse D₀ m₀ U (cutSpaceEquiv n D₀ v).val) := by
-    change S ((cutSpaceEquiv n D₀ ((cutSpaceEquiv n D₀).symm ⟨originalCurlInverse D₀ m₀ U (cutSpaceEquiv n D₀ v).val, _⟩)).val) = _
-    rw [LinearEquiv.apply_symm_apply]
+    simp only [emb, w, LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply,
+      LinearEquiv.coe_coe, Submodule.coe_subtype, curlCutInvOp_apply]
   have hGapW : m₀ * gap * ‖emb w‖ ≤ ‖emb v‖ := by
     rw [hEmbW]
     exact hSgap D₀ m₀ hm₀ U hGram gap hgap hFloor (cutSpaceEquiv n D₀ v).val (cutSpaceEquiv n D₀ v).property
@@ -473,81 +481,99 @@ theorem exists_originalCurlInverse_opNorm_bound (n D₀ : ℕ) :
         mul_le_mul_of_nonneg_left hEmbBound hKpos.le
     _ = C_L2 / (m₀ * gap) * ‖v‖ := by dsimp only [C_L2]; ring
 
+/-- Auxiliary polynomial bilinear row operator underlying `curlCutBilin`. -/
+private def curlRowOp {n : ℕ} (u₁ u₂ : Mat2Vec n) : Module.End ℂ (MvPolynomial (Fin n) ℂ) :=
+  let gD (a : Fin n → ℂ) : Module.End ℂ (MvPolynomial (Fin n) ℂ) :=
+    ∑ i : Fin n, a i • (pderiv i).toLinearMap
+  let gA (a : Fin n → ℂ) : Module.End ℂ (MvPolynomial (Fin n) ℂ) :=
+    ∑ i : Fin n, conj (a i) • cartesianCreator i
+  (gD (fun i => u₁ (i, 1))).comp (gA (fun i => u₂ (i, 0))) -
+    (gD (fun i => u₁ (i, 0))).comp (gA (fun i => u₂ (i, 1)))
+
+private lemma curlRowOp_cut {n : ℕ} (D₀ : ℕ) (u₁ u₂ : Mat2Vec n) (f : MvPolynomial (Fin n) ℂ)
+    (hf : f ∈ restrictTotalDegree (Fin n) ℂ D₀) :
+    curlRowOp u₁ u₂ f ∈ restrictTotalDegree (Fin n) ℂ D₀ := by
+  have hTerm (a b : Fin n → ℂ) :
+      (∑ i : Fin n, a i • (pderiv i).toLinearMap) ((∑ j : Fin n, conj (b j) • cartesianCreator j) f) ∈
+        restrictTotalDegree (Fin n) ℂ D₀ := by
+    have hDeg : (∑ j : Fin n, conj (b j) • cartesianCreator j) f ∈ restrictTotalDegree (Fin n) ℂ (D₀ + 1) := by
+      simp only [LinearMap.sum_apply, LinearMap.smul_apply]
+      exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (cartesian_mem_higher_degree D₀ j hf)
+    have hGD := gaussian_derivative_mem D₀ (1 / 2) a hDeg
+    have hEq : gaussianPolynomialDerivative (1 / 2) a ((∑ j : Fin n, conj (b j) • cartesianCreator j) f) =
+        (∑ i : Fin n, a i • (pderiv i).toLinearMap) ((∑ j : Fin n, conj (b j) • cartesianCreator j) f) := by
+      have hTwo : (2 : ℝ) * (1 / 2 : ℝ) = 1 := by norm_num
+      simp only [gaussianPolynomialDerivative, LinearMap.coe_mk, AddHom.coe_mk, hTwo,
+        Real.sqrt_one, Complex.ofReal_one, one_smul, LinearMap.sum_apply, LinearMap.smul_apply,
+        smul_eq_C_mul]
+      rfl
+    rwa [← hEq]
+  exact Submodule.sub_mem _ (hTerm _ _) (hTerm _ _)
+
 /-- Bilinear structure of `curlCutOp D₀ m₀ hm₀ (mat2OfVec u)` as `(2 * m₀) • B_curl u u`. -/
 private def curlCutBilin {n : ℕ} (D₀ : ℕ) :
     Mat2Vec n →L[ℝ] Mat2Vec n →L[ℝ] (CutSpace n D₀ →L[ℝ] CutSpace n D₀) :=
-  let rowOp (u₁ u₂ : Mat2Vec n) : Module.End ℂ (MvPolynomial (Fin n) ℂ) :=
-    let gD (a : Fin n → ℂ) : Module.End ℂ (MvPolynomial (Fin n) ℂ) :=
-      ∑ i : Fin n, a i • (pderiv i).toLinearMap
-    let gA (a : Fin n → ℂ) : Module.End ℂ (MvPolynomial (Fin n) ℂ) :=
-      ∑ i : Fin n, conj (a i) • cartesianCreator i
-    (gD (fun i => u₁ (i, 1))).comp (gA (fun i => u₂ (i, 0))) -
-      (gD (fun i => u₁ (i, 0))).comp (gA (fun i => u₂ (i, 1)))
-  have hCut (u₁ u₂ : Mat2Vec n) (f : MvPolynomial (Fin n) ℂ)
-      (hf : f ∈ restrictTotalDegree (Fin n) ℂ D₀) :
-      rowOp u₁ u₂ f ∈ restrictTotalDegree (Fin n) ℂ D₀ := by
-    have hTerm (a b : Fin n → ℂ) :
-        (∑ i : Fin n, a i • (pderiv i).toLinearMap) ((∑ j : Fin n, conj (b j) • cartesianCreator j) f) ∈
-          restrictTotalDegree (Fin n) ℂ D₀ := by
-      have hDeg : (∑ j : Fin n, conj (b j) • cartesianCreator j) f ∈ restrictTotalDegree (Fin n) ℂ (D₀ + 1) := by
-        simp only [LinearMap.sum_apply, LinearMap.smul_apply]
-        exact Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (cartesian_mem_higher_degree D₀ j hf)
-      have hGD := gaussian_derivative_mem D₀ (1 / 2) a hDeg
-      have hEq : gaussianPolynomialDerivative (1 / 2) a ((∑ j : Fin n, conj (b j) • cartesianCreator j) f) =
-          (∑ i : Fin n, a i • (pderiv i).toLinearMap) ((∑ j : Fin n, conj (b j) • cartesianCreator j) f) := by
-        change (Real.sqrt (2 * (1 / 2)) : ℂ) • (∑ i : Fin n, C (a i) * pderiv i _) = _
-        simp only [mul_one_div_cancel (two_ne_zero), Real.sqrt_one, Complex.ofReal_one, one_smul,
-          LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_C_mul]
-        rfl
-      rwa [← hEq]
-    exact Submodule.sub_mem _ (hTerm _ _) (hTerm _ _)
   let toCLM (u₁ u₂ : Mat2Vec n) : CutSpace n D₀ →L[ℝ] CutSpace n D₀ :=
-    ((((cutSpaceEquiv n D₀).symm.toLinearMap.comp ((rowOp u₁ u₂).restrict (hCut u₁ u₂))).comp
+    ((((cutSpaceEquiv n D₀).symm.toLinearMap.comp ((curlRowOp u₁ u₂).restrict (curlRowOp_cut D₀ u₁ u₂))).comp
       (cutSpaceEquiv n D₀).toLinearMap).restrictScalars ℝ).toContinuousLinearMap
+  have hToCLM (u₁ u₂ : Mat2Vec n) (p : CutSpace n D₀) :
+      (cutSpaceEquiv n D₀ (toCLM u₁ u₂ p)).val = curlRowOp u₁ u₂ (cutSpaceEquiv n D₀ p).val := by
+    simp only [toCLM, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_restrictScalars,
+      LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+      LinearMap.restrict_apply]
   let linRight (u₁ : Mat2Vec n) : Mat2Vec n →L[ℝ] (CutSpace n D₀ →L[ℝ] CutSpace n D₀) :=
     LinearMap.toContinuousLinearMap
       { toFun := toCLM u₁
         map_add' := fun v₁ v₂ => by
           apply ContinuousLinearMap.ext; intro p
           apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-          change rowOp u₁ (v₁ + v₂) _ = rowOp u₁ v₁ _ + rowOp u₁ v₂ _
-          simp only [rowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
+          simp only [_root_.add_apply, map_add, Submodule.coe_add, hToCLM]
+          simp only [curlRowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
             LinearMap.smul_apply, PiLp.add_apply, map_add, add_smul, Finset.sum_add_distrib]
           abel
         map_smul' := fun c v => by
           apply ContinuousLinearMap.ext; intro p
           apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-          change rowOp u₁ (c • v) _ = c • rowOp u₁ v _
-          simp only [rowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
+          simp only [RingHom.id_apply, _root_.smul_apply, Complex.coe_smul, map_smul,
+            Submodule.coe_smul_of_tower, hToCLM]
+          simp only [curlRowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
             LinearMap.smul_apply, PiLp.smul_apply, Complex.real_smul, map_mul, Complex.conj_ofReal,
-            ← smul_eq_mul, smul_assoc, ← Finset.smul_sum, map_smul, ← smul_sub]
-          rfl }
+            ← smul_eq_mul, smul_assoc, ← Finset.smul_sum, map_smul, ← smul_sub] }
   LinearMap.toContinuousLinearMap
     { toFun := linRight
       map_add' := fun u₁ u₂ => by
         apply ContinuousLinearMap.ext; intro v
         apply ContinuousLinearMap.ext; intro p
         apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-        change rowOp (u₁ + u₂) v _ = rowOp u₁ v _ + rowOp u₂ v _
-        simp only [rowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
+        simp only [linRight, _root_.add_apply, LinearMap.coe_toContinuousLinearMap',
+          LinearMap.coe_mk, AddHom.coe_mk, map_add, Submodule.coe_add, hToCLM]
+        simp only [curlRowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
           LinearMap.smul_apply, PiLp.add_apply, add_smul, Finset.sum_add_distrib]
         abel
       map_smul' := fun c u => by
         apply ContinuousLinearMap.ext; intro v
         apply ContinuousLinearMap.ext; intro p
         apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-        change rowOp (c • u) v _ = c • rowOp u v _
-        simp only [rowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
+        simp only [linRight, RingHom.id_apply, _root_.smul_apply,
+          LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+          Complex.coe_smul, map_smul, Submodule.coe_smul_of_tower, hToCLM]
+        simp only [curlRowOp, LinearMap.sub_apply, LinearMap.comp_apply, LinearMap.sum_apply,
           LinearMap.smul_apply, PiLp.smul_apply, Complex.real_smul, ← smul_eq_mul,
-          smul_assoc, ← Finset.smul_sum, ← smul_sub]
-        rfl }
+          smul_assoc, ← Finset.smul_sum, ← smul_sub] }
+
+private lemma curlCutBilin_apply {n : ℕ} (D₀ : ℕ) (u₁ u₂ : Mat2Vec n) (p : CutSpace n D₀) :
+    (cutSpaceEquiv n D₀ (curlCutBilin D₀ u₁ u₂ p)).val =
+      curlRowOp u₁ u₂ (cutSpaceEquiv n D₀ p).val := by
+  simp only [curlCutBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+    LinearMap.coe_restrictScalars, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    LinearEquiv.apply_symm_apply, LinearMap.restrict_apply]
 
 private lemma curlCutOp_eq_smul_bilin {n : ℕ} (D₀ : ℕ) (m₀ : ℝ) (hm₀ : 0 ≤ m₀) (u : Mat2Vec n) :
     curlCutOp D₀ m₀ hm₀ (mat2OfVec u) = (2 * m₀) • curlCutBilin D₀ u u := by
   apply ContinuousLinearMap.ext; intro p
   apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-  change physicalRowCurl m₀ (mat2OfVec u) (cutSpaceEquiv n D₀ p).val =
-    (2 * m₀) • ((curlCutBilin D₀ u u) p |> fun q => (cutSpaceEquiv n D₀ q).val)
+  rw [curlCutOp_apply, _root_.smul_apply, Complex.coe_smul, map_smul, Submodule.coe_smul_of_tower,
+    curlCutBilin_apply]
   have hSq : (Real.sqrt (2 * m₀) : ℂ) * (Real.sqrt (2 * m₀) : ℂ) = ((2 * m₀ : ℝ) : ℂ) := by
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by linarith)]
   have hPair (a b : Fin n → ℂ) (f : MvPolynomial (Fin n) ℂ) :
@@ -564,8 +590,6 @@ private lemma curlCutOp_eq_smul_bilin {n : ℕ} (D₀ : ℕ) (m₀ : ℝ) (hm₀
     gaussianPolynomialDerivative m₀ ((mat2OfVec u).col 0)
       (gaussianPolynomialAdjoint m₀ ((mat2OfVec u).col 1) (cutSpaceEquiv n D₀ p).val) = _
   rw [hPair, hPair, ← smul_sub]
-  change (((2 * m₀ : ℝ) : ℂ) • _) = (2 * m₀ : ℝ) • _
-  rw [Complex.coe_smul]
   rfl
 
 /-- **Quantitative Resolvent Derivative Bound for `originalCurlInverse`**:
@@ -622,14 +646,16 @@ theorem originalCurlInverse_resolvent_jet {E_dom : Type*}
     simp_rw [iteratedFDerivWithin_of_isOpen _ opΩ (hZΩ hx)] at hBil
     have hScaleEq : T = fun y => (2 * m₀ * B_norm) • ((B_norm⁻¹ • B) (U y) (U y)) := by
       rw [hTeq]; funext y
-      simp only [ContinuousLinearMap.smul_apply, smul_smul]
+      simp only [_root_.smul_apply, smul_smul]
       congr 1; field_simp [hBnormPos.ne']
     have hNormT : ‖iteratedFDeriv ℝ j T x‖ =
         (2 * m₀ * B_norm) * ‖iteratedFDeriv ℝ j (fun y => (B_norm⁻¹ • B) (U y) (U y)) x‖ := by
-      rw [hScaleEq, iteratedFDeriv_const_smul_apply
+      rw [hScaleEq]
+      have hSM := iteratedFDeriv_const_smul_apply (n := j) (a := 2 * m₀ * B_norm)
+        (f := fun y => (B_norm⁻¹ • B) (U y) (U y)) (x := x)
         ((((B_norm⁻¹ • B).contDiff.comp_contDiffOn hUsmooth).clm_apply hUsmooth).contDiffAt
-          (opΩ.mem_nhds (hZΩ hx)) |>.of_le (by simp)),
-        norm_smul, Real.norm_of_nonneg (by positivity)]
+          (opΩ.mem_nhds (hZΩ hx)) |>.of_le (by simp))
+      rw [hSM, norm_smul, Real.norm_of_nonneg (by positivity)]
     rw [hNormT]
     have hTerm (i : ℕ) (hi : i ∈ Finset.range (j + 1)) :
         (w : ℝ) ^ j * ((j.choose i : ℝ) * ‖iteratedFDeriv ℝ i U x‖ * ‖iteratedFDeriv ℝ (j - i) U x‖) ≤
@@ -756,7 +782,8 @@ private lemma gram2CLM_invertible_and_norm {n : ℕ} (u : Mat2Vec n) {c_U : ℝ}
     have hN0 : ‖v₁ - v₂‖ = 0 := le_antisymm (by nlinarith) (norm_nonneg _)
     exact sub_eq_zero.mp (norm_eq_zero.mp hN0)
   have hEquiv := (gram2CLM u).toLinearMap.linearEquivOfInjective hInj rfl
-  have hInv : (gram2CLM u).IsInvertible := ⟨hEquiv.toContinuousLinearEquiv, rfl⟩
+  have hInv : (gram2CLM u).IsInvertible :=
+    ⟨hEquiv.toContinuousLinearEquiv, ContinuousLinearMap.ext fun _ => rfl⟩
   refine ⟨hInv, ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.mpr hcU.le) fun w => ?_⟩
   have h1 := hCoerc ((gram2CLM u).inverse w)
   rw [hInv.self_apply_inverse] at h1
@@ -781,10 +808,11 @@ private def gram2Bilin (n : ℕ) :
       { toFun := form u₁
         map_add' := fun v₁ v₂ => by
           apply ContinuousLinearMap.ext; intro w; ext i
-          simp [form, mul_add, add_mul, Finset.sum_add_distrib]
+          simp only [_root_.add_apply, form, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
+            AddHom.coe_mk, WithLp.ofLp_toLp, PiLp.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
         map_smul' := fun c v => by
           apply ContinuousLinearMap.ext; intro w; ext i
-          simp only [form, ContinuousLinearMap.smul_apply, LinearMap.coe_toContinuousLinearMap',
+          simp only [form, RingHom.id_apply, _root_.smul_apply, LinearMap.coe_toContinuousLinearMap',
             LinearMap.coe_mk, AddHom.coe_mk, WithLp.ofLp_toLp, PiLp.smul_apply, Complex.real_smul,
             Finset.mul_sum]
           refine Finset.sum_congr rfl fun j _ => by
@@ -795,11 +823,12 @@ private def gram2Bilin (n : ℕ) :
       map_add' := fun u₁ u₂ => by
         apply ContinuousLinearMap.ext; intro v
         apply ContinuousLinearMap.ext; intro w; ext i
-        simp [linR, form, map_add, add_mul, Finset.sum_add_distrib]
+        simp only [linR, form, _root_.add_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
+          AddHom.coe_mk, WithLp.ofLp_toLp, PiLp.add_apply, map_add, add_mul, Finset.sum_add_distrib]
       map_smul' := fun c u => by
         apply ContinuousLinearMap.ext; intro v
         apply ContinuousLinearMap.ext; intro w; ext i
-        simp only [linR, form, ContinuousLinearMap.smul_apply, LinearMap.coe_toContinuousLinearMap',
+        simp only [linR, form, RingHom.id_apply, _root_.smul_apply, LinearMap.coe_toContinuousLinearMap',
           LinearMap.coe_mk, AddHom.coe_mk, WithLp.ofLp_toLp, PiLp.smul_apply, Complex.real_smul,
           map_mul, Complex.conj_ofReal, Finset.mul_sum]
         refine Finset.sum_congr rfl fun j _ => by
@@ -810,7 +839,7 @@ private lemma gram2CLM_eq_bilin {n : ℕ} (u : Mat2Vec n) :
     gram2CLM u = gram2Bilin n u u := by
   apply ContinuousLinearMap.ext; intro v; ext i
   simp only [gram2CLM, gram2Bilin, twoColumnGram, mat2OfVec, Matrix.mulVec, dotProduct,
-    Matrix.mul_apply, Matrix.conjTranspose_apply, star_def, LinearMap.coe_toContinuousLinearMap',
+    Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.star_def, LinearMap.coe_toContinuousLinearMap',
     LinearMap.coe_mk, AddHom.coe_mk, WithLp.ofLp_toLp]
 
 /-- Entrywise coefficient norm on `MvPolynomial (Fin n) ℂ` cut at total degree `D₀`. -/
@@ -906,39 +935,35 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
         map_smul' := fun c p => by
           apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
           simp only [derOp, Prod.smul_fst, Prod.smul_snd, RingHom.id_apply, Complex.coe_smul,
-            map_smul, Submodule.coe_smul_of_tower, LinearEquiv.apply_symm_apply, ← smul_sub] }
+            map_smul, Submodule.coe_smul_of_tower, LinearEquiv.apply_symm_apply, smul_sub] }
+  have hDerApply (u : Mat2Vec n) (p : CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)) :
+      (cutSpaceEquiv n D₀ (derCLM u p)).val =
+        gaussianPolynomialDerivative 1 ((mat2OfVec u).col 0) (cutSpaceEquiv n (D₀ + 1) p.2).val -
+        gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) (cutSpaceEquiv n (D₀ + 1) p.1).val := by
+    simp only [derCLM, derOp, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+      LinearEquiv.apply_symm_apply]
   have hDerCont : Continuous (fun u : Mat2Vec n => ‖derCLM u‖) := by
     refine continuous_norm.comp ?_
-    have hLin : Continuous (fun u : Mat2Vec n => derCLM u) := by
-      let L : Mat2Vec n →L[ℝ] ((CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)) →L[ℝ] CutSpace n D₀) :=
-        LinearMap.toContinuousLinearMap
-          { toFun := derCLM
-            map_add' := fun u₁ u₂ => by
-              apply ContinuousLinearMap.ext; intro p
-              apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-              change gaussianPolynomialDerivative 1 ((mat2OfVec (u₁ + u₂)).col 0) _ -
-                gaussianPolynomialDerivative 1 ((mat2OfVec (u₁ + u₂)).col 1) _ =
-                (gaussianPolynomialDerivative 1 ((mat2OfVec u₁).col 0) _ -
-                  gaussianPolynomialDerivative 1 ((mat2OfVec u₁).col 1) _) +
-                (gaussianPolynomialDerivative 1 ((mat2OfVec u₂).col 0) _ -
-                  gaussianPolynomialDerivative 1 ((mat2OfVec u₂).col 1) _)
-              simp only [gaussianPolynomialDerivative, LinearMap.coe_mk, AddHom.coe_mk,
-                mat2OfVec, Matrix.col_apply, PiLp.add_apply, map_add, add_mul, Finset.sum_add_distrib,
-                smul_add]
-              abel
-            map_smul' := fun c u => by
-              apply ContinuousLinearMap.ext; intro p
-              apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
-              change gaussianPolynomialDerivative 1 ((mat2OfVec (c • u)).col 0) _ -
-                gaussianPolynomialDerivative 1 ((mat2OfVec (c • u)).col 1) _ =
-                (c : ℝ) • (gaussianPolynomialDerivative 1 ((mat2OfVec u).col 0) _ -
-                  gaussianPolynomialDerivative 1 ((mat2OfVec u).col 1) _)
-              simp only [gaussianPolynomialDerivative, LinearMap.coe_mk, AddHom.coe_mk,
-                mat2OfVec, Matrix.col_apply, PiLp.smul_apply, Complex.real_smul, map_mul,
-                mul_assoc, ← Finset.mul_sum, ← smul_eq_C_mul, smul_comm ((c : ℂ)), ← smul_sub]
-              rw [Complex.coe_smul] }
-      exact L.continuous
-    exact hLin
+    let L : Mat2Vec n →L[ℝ] ((CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)) →L[ℝ] CutSpace n D₀) :=
+      LinearMap.toContinuousLinearMap
+        { toFun := derCLM
+          map_add' := fun u₁ u₂ => by
+            apply ContinuousLinearMap.ext; intro p
+            apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
+            simp only [_root_.add_apply, map_add, Submodule.coe_add, hDerApply]
+            simp only [gaussianPolynomialDerivative, LinearMap.coe_mk, AddHom.coe_mk,
+              mat2OfVec, Matrix.col_apply, PiLp.add_apply, map_add, add_mul, Finset.sum_add_distrib,
+              smul_add]
+            abel
+          map_smul' := fun c u => by
+            apply ContinuousLinearMap.ext; intro p
+            apply (cutSpaceEquiv n D₀).injective; apply Subtype.ext
+            simp only [RingHom.id_apply, _root_.smul_apply, Complex.coe_smul, map_smul,
+              Submodule.coe_smul_of_tower, hDerApply]
+            simp only [gaussianPolynomialDerivative, LinearMap.coe_mk, AddHom.coe_mk,
+              mat2OfVec, Matrix.col_apply, PiLp.smul_apply, Complex.real_smul, map_mul,
+              mul_assoc, ← Finset.mul_sum, ← smul_eq_C_mul, smul_comm ((c : ℂ)), smul_sub] }
+    exact L.continuous
   obtain ⟨M_der, hMder⟩ := hKUcomp.bddAbove_image hDerCont.continuousOn
   -- Adjoint operator `(u, y) ↦ (gA(r) y, gA(s) y)`
   let adjOp (u : Mat2Vec n) (y : CutSpace n D₀) : CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1) :=
@@ -950,11 +975,29 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
     LinearMap.toContinuousLinearMap
       { toFun := adjOp u
         map_add' := fun y₁ y₂ => by
-          apply Prod.ext <;> (apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext;
-            simp [adjOp, map_add])
+          apply Prod.ext
+          · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+            simp only [adjOp, Prod.fst_add, map_add, Submodule.coe_add, LinearEquiv.apply_symm_apply]
+          · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+            simp only [adjOp, Prod.snd_add, map_add, Submodule.coe_add, LinearEquiv.apply_symm_apply]
         map_smul' := fun c y => by
-          apply Prod.ext <;> (apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext;
-            simp [adjOp, Complex.coe_smul, map_smul]) }
+          apply Prod.ext
+          · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+            simp only [adjOp, Prod.smul_fst, RingHom.id_apply, Complex.coe_smul, map_smul,
+              Submodule.coe_smul_of_tower, LinearEquiv.apply_symm_apply]
+          · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+            simp only [adjOp, Prod.smul_snd, RingHom.id_apply, Complex.coe_smul, map_smul,
+              Submodule.coe_smul_of_tower, LinearEquiv.apply_symm_apply] }
+  have hAdjApply1 (u : Mat2Vec n) (y : CutSpace n D₀) :
+      (cutSpaceEquiv n (D₀ + 1) (adjCLM u y).1).val =
+        gaussianPolynomialAdjoint 1 ((mat2OfVec u).col 0) (cutSpaceEquiv n D₀ y).val := by
+    simp only [adjCLM, adjOp, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+      LinearEquiv.apply_symm_apply]
+  have hAdjApply2 (u : Mat2Vec n) (y : CutSpace n D₀) :
+      (cutSpaceEquiv n (D₀ + 1) (adjCLM u y).2).val =
+        gaussianPolynomialAdjoint 1 ((mat2OfVec u).col 1) (cutSpaceEquiv n D₀ y).val := by
+    simp only [adjCLM, adjOp, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
+      LinearEquiv.apply_symm_apply]
   have hAdjCont : Continuous (fun u : Mat2Vec n => ‖adjCLM u‖) := by
     refine continuous_norm.comp ?_
     let L : Mat2Vec n →L[ℝ] (CutSpace n D₀ →L[ℝ] (CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1))) :=
@@ -962,25 +1005,34 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
         { toFun := adjCLM
           map_add' := fun u₁ u₂ => by
             apply ContinuousLinearMap.ext; intro y
-            apply Prod.ext <;>
-            ( apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
-              change gaussianPolynomialAdjoint 1 ((mat2OfVec (u₁ + u₂)).col _) _ =
-                gaussianPolynomialAdjoint 1 ((mat2OfVec u₁).col _) _ +
-                gaussianPolynomialAdjoint 1 ((mat2OfVec u₂).col _) _
+            apply Prod.ext
+            · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+              simp only [_root_.add_apply, Prod.fst_add, map_add, Submodule.coe_add, hAdjApply1]
               simp only [gaussianPolynomialAdjoint, LinearMap.coe_mk, AddHom.coe_mk,
                 mat2OfVec, Matrix.col_apply, PiLp.add_apply, map_add, add_mul,
-                Finset.sum_add_distrib, smul_add] )
+                Finset.sum_add_distrib, smul_add]
+            · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+              simp only [_root_.add_apply, Prod.snd_add, map_add, Submodule.coe_add, hAdjApply2]
+              simp only [gaussianPolynomialAdjoint, LinearMap.coe_mk, AddHom.coe_mk,
+                mat2OfVec, Matrix.col_apply, PiLp.add_apply, map_add, add_mul,
+                Finset.sum_add_distrib, smul_add]
           map_smul' := fun c u => by
             apply ContinuousLinearMap.ext; intro y
-            apply Prod.ext <;>
-            ( apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
-              change gaussianPolynomialAdjoint 1 ((mat2OfVec (c • u)).col _) _ =
-                (c : ℝ) • gaussianPolynomialAdjoint 1 ((mat2OfVec u).col _) _
+            apply Prod.ext
+            · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+              simp only [RingHom.id_apply, _root_.smul_apply, Prod.smul_fst, Complex.coe_smul,
+                map_smul, Submodule.coe_smul_of_tower, hAdjApply1]
               simp only [gaussianPolynomialAdjoint, LinearMap.coe_mk, AddHom.coe_mk,
                 mat2OfVec, Matrix.col_apply, PiLp.smul_apply, Complex.real_smul, map_mul,
                 Complex.conj_ofReal, mul_assoc, ← Finset.mul_sum, ← smul_eq_C_mul,
                 smul_comm ((c : ℂ))]
-              rw [Complex.coe_smul] ) }
+            · apply (cutSpaceEquiv n (D₀ + 1)).injective; apply Subtype.ext
+              simp only [RingHom.id_apply, _root_.smul_apply, Prod.smul_snd, Complex.coe_smul,
+                map_smul, Submodule.coe_smul_of_tower, hAdjApply2]
+              simp only [gaussianPolynomialAdjoint, LinearMap.coe_mk, AddHom.coe_mk,
+                mat2OfVec, Matrix.col_apply, PiLp.smul_apply, Complex.real_smul, map_mul,
+                Complex.conj_ofReal, mul_assoc, ← Finset.mul_sum, ← smul_eq_C_mul,
+                smul_comm ((c : ℂ))] }
     exact L.continuous
   obtain ⟨M_adj, hMadj⟩ := hKUcomp.bddAbove_image hAdjCont.continuousOn
   -- Cartesian primitive operator on `K_U`: continuous in `u ∈ K_U` because `(twoColumnGram u)⁻¹` is continuous!
@@ -1047,15 +1099,15 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
         exact hvNe (funext fun i => congrArg (fun z : EuclideanSpace ℂ (Fin 2) => z i) hEq0)
       have hGramCont : Continuous (fun u : Mat2Vec n => twoColumnGram (mat2OfVec u)) := by
         apply continuous_pi; intro i; apply continuous_pi; intro j
-        simp only [twoColumnGram, mat2OfVec, Matrix.mul_apply, Matrix.conjTranspose_apply, star_def]
-        exact continuous_finset_sum _ fun k _ =>
+        simp only [twoColumnGram, mat2OfVec, Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.star_def]
+        exact continuous_finsetSum _ fun k _ =>
           (Complex.continuous_conj.comp (PiLp.continuous_apply 2 _ (k, i))).mul
             (PiLp.continuous_apply 2 _ (k, j))
       intro u hu
       exact (ContinuousAt.matrix_inv (hGramCont.continuousAt) (isUnit_iff_ne_zero.mpr (hDetNe u hu))).continuousWithinAt
     have hDualCont (i : Fin 2) (j : Fin n) : ContinuousOn (fun u : Mat2Vec n => dualMat u i j) K_U := by
-      simp only [dualMat, Matrix.mul_apply, Matrix.conjTranspose_apply, star_def, mat2OfVec]
-      exact ContinuousOn.sum fun k _ =>
+      simp only [dualMat, Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.star_def, mat2OfVec]
+      exact continuousOn_finsetSum _ fun k _ =>
         ((continuous_apply k).comp (continuous_apply i)).continuousOn.comp hInvCont (mapsTo_image _ _) |>.mul
           (Complex.continuous_conj.comp (PiLp.continuous_apply 2 _ (j, k))).continuousOn
     -- On finite-dimensional `CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1)`, entrywise continuity gives CLM continuity!
@@ -1077,17 +1129,17 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
             | succ r ihr =>
               intro t
               simp only [pow_succ, coeff_mul]
-              exact ContinuousOn.sum fun x _ => (ihr x.1).mul (hc x.2)
+              exact continuousOn_finsetSum _ fun x _ => (ihr x.1).mul (hc x.2)
           have hMul : ∀ t, ContinuousOn (fun u => ((coord u) ^ (k + 1) * f u).coeff t) K_U := by
             intro t
             simp only [coeff_mul]
-            exact ContinuousOn.sum fun x _ => (hPow (k + 1) x.1).mul (hf x.2)
+            exact continuousOn_finsetSum _ fun x _ => (hPow (k + 1) x.1).mul (hf x.2)
           have hDer : ∀ t, ContinuousOn (fun u => (gaussianPolynomialDerivative 1 (a u) (f u)).coeff t) K_U := by
             intro t
             change ContinuousOn (fun u => (((Real.sqrt (2 * 1) : ℂ) •
               ∑ i : Fin n, C (a u i) * pderiv i (f u)).coeff t)) K_U
             simp only [coeff_smul, coeff_sum, coeff_C_mul, coeff_pderiv, smul_eq_mul]
-            exact continuousOn_const.mul (ContinuousOn.sum fun i _ =>
+            exact continuousOn_const.mul (continuousOn_finsetSum _ fun i _ =>
               (ha i).mul ((hf (t + Finsupp.single i 1)).mul continuousOn_const))
           have hRec := ih (k + 1) a coord (fun u => gaussianPolynomialDerivative 1 (a u) (f u)) ha hc hDer s
           simp only [slicePrimitive, coeff_smul, coeff_sub, smul_eq_mul]
@@ -1097,7 +1149,7 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
         change ContinuousOn (fun u => (((Real.sqrt (2 * 1) : ℂ)⁻¹ •
           ∑ i : Fin n, C (dualMat u j i) * X i).coeff s)) K_U
         simp only [coeff_smul, coeff_sum, coeff_C_mul, coeff_X, smul_eq_mul]
-        exact continuousOn_const.mul (ContinuousOn.sum fun i _ => (hDualCont j i).mul continuousOn_const)
+        exact continuousOn_const.mul (continuousOn_finsetSum _ fun i _ => (hDualCont j i).mul continuousOn_const)
       have hColCont (j : Fin 2) (i : Fin n) : ContinuousOn (fun u : Mat2Vec n => (mat2OfVec u).col j i) K_U :=
         (PiLp.continuous_apply 2 _ (i, j)).continuousOn
       have hA := hSliceCont (D₀ + 2) 0 (fun u => (mat2OfVec u).col 0)
@@ -1113,7 +1165,7 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
         change ContinuousOn (fun u => (((Real.sqrt (2 * 1) : ℂ) •
           ∑ i : Fin n, C ((mat2OfVec u).col 1 i) * pderiv i _).coeff s)) K_U
         simp only [coeff_smul, coeff_sum, coeff_C_mul, coeff_pderiv, smul_eq_mul]
-        exact continuousOn_const.mul (ContinuousOn.sum fun i _ =>
+        exact continuousOn_const.mul (continuousOn_finsetSum _ fun i _ =>
           (hColCont 1 i).mul ((hA (s + Finsupp.single i 1)).mul continuousOn_const))
       have hB := hSliceCont (D₀ + 2) 0 (fun u => (mat2OfVec u).col 1)
         (fun u => sliceCoordinate 1 (dualMat u) 1) _ (hColCont 1) (hCoordCont 1) hSub
@@ -1162,13 +1214,14 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
   have hCurl := (hCurlNorm 1 zero_lt_one U hGram gap hgap hFloor).2.2
   rw [one_mul] at hCurl
   let yVec : CutSpace n D₀ := curlCutInvOp D₀ 1 zero_le_one U (derCLM (vecOfMat2 U) (p₁, p₂))
+  have hySub : (cutSpaceEquiv n D₀ yVec).val = sol.2 := by
+    rw [show yVec = curlCutInvOp D₀ 1 zero_le_one U (derCLM (vecOfMat2 U) (p₁, p₂)) from rfl,
+      curlCutInvOp_apply, hDerApply]
+    simp only [p₁, p₂, LinearEquiv.apply_symm_apply, mat2OfVec_vecOfMat2]
+    rfl
   have hyEq : polyCutNorm D₀ sol.2 = ‖yVec‖ := by
-    have hSub : (cutSpaceEquiv n D₀ yVec).val = sol.2 := by
-      change originalCurlInverse D₀ 1 U
-        (gaussianPolynomialDerivative 1 (U.col 0) g₂ - gaussianPolynomialDerivative 1 (U.col 1) g₁) = sol.2
-      rfl
     have hBack : yVec = WithLp.toLp 2 (fun e : CutExp n D₀ => sol.2.coeff (cutExpToFinsupp e)) := by
-      rw [← hSub]; exact ((cutSpaceEquiv n D₀).symm_apply_apply yVec).symm
+      rw [← hySub]; exact ((cutSpaceEquiv n D₀).symm_apply_apply yVec).symm
     rw [hBack]; rfl
   have hyBound : ‖yVec‖ ≤ C_L2 * mDer * gap⁻¹ * M_g := by
     calc
@@ -1182,15 +1235,11 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (hMU : 
   let rhsVec : CutSpace n (D₀ + 1) × CutSpace n (D₀ + 1) := (p₁, p₂) + adjCLM (vecOfMat2 U) yVec
   have hSol1Eq : polyCutNorm (D₀ + 2) sol.1 = ‖primCLM (vecOfMat2 U) rhsVec‖ := by
     have hFst : (cutSpaceEquiv n (D₀ + 1) rhsVec.1).val = g₁ + gaussianPolynomialAdjoint 1 (U.col 0) sol.2 := by
-      have hSub : (cutSpaceEquiv n D₀ yVec).val = sol.2 := rfl
-      simp only [rhsVec, Prod.fst_add, map_add, Submodule.coe_add, p₁, adjCLM, adjOp,
-        LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-        LinearEquiv.apply_symm_apply, mat2OfVec_vecOfMat2, hSub]
+      simp only [rhsVec, Prod.fst_add, map_add, Submodule.coe_add, hAdjApply1, p₁,
+        LinearEquiv.apply_symm_apply, mat2OfVec_vecOfMat2, hySub]
     have hSnd : (cutSpaceEquiv n (D₀ + 1) rhsVec.2).val = g₂ + gaussianPolynomialAdjoint 1 (U.col 1) sol.2 := by
-      have hSub : (cutSpaceEquiv n D₀ yVec).val = sol.2 := rfl
-      simp only [rhsVec, Prod.snd_add, map_add, Submodule.coe_add, p₂, adjCLM, adjOp,
-        LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
-        LinearEquiv.apply_symm_apply, mat2OfVec_vecOfMat2, hSub]
+      simp only [rhsVec, Prod.snd_add, map_add, Submodule.coe_add, hAdjApply2, p₂,
+        LinearEquiv.apply_symm_apply, mat2OfVec_vecOfMat2, hySub]
     change polyCutNorm (D₀ + 2) sol.1 = ‖WithLp.toLp 2 (fun e : CutExp n (D₀ + 2) =>
       (cartesianPrimitive (D₀ + 1) 1 U ((twoColumnGram U)⁻¹ * Uᴴ)
         (cutSpaceEquiv n (D₀ + 1) rhsVec.1).val (cutSpaceEquiv n (D₀ + 1) rhsVec.2).val).coeff (cutExpToFinsupp e))‖
@@ -1254,7 +1303,7 @@ theorem norm_metricRowGram_inverse_le {V W : Type*}
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun u => ?_
   have hRight : B (R u) = u := metricRowRightInverse_rightInverse A hpos B hs u
   have hEval : ((metricRowGram A B).inverse w) u = A (R w) (R u) := by
-    rw [← hRight]
+    conv_lhs => rw [← hRight]
     have hAR : A (R w) = metricRowTranspose B ((metricRowGram A B).inverse w) := by
       change A (A.symm (metricRowTranspose B ((metricRowGram A B).inverse w))) = _
       exact A.apply_symm_apply _
@@ -1433,7 +1482,8 @@ theorem room_kernel_dual_forcingJet
       (metricRowRightInverse met («D».row y)).comp («D».row y)) P_met_cap :=
     hProjJet met hMetPos R_B K_Gmet hRbound (fun L => hInvGmet w O Z L opO hZO)
   have hRstdBound : ∀ y ∈ Z, ‖metricRowRightInverse stdMet («D».row y)‖ ≤ R_std := fun y hy =>
-    (hTrans met hMetPos («D».row y) («D».onto y (hOsub (hZO hy)))).trans
+    (hTrans («D».row y) (metricRowRightInverse met («D».row y))
+      (metricRowRightInverse_rightInverse met hMetPos («D».row y) («D».onto y (hOsub (hZO hy))))).2.2.trans
       (mul_le_mul_of_nonneg_left (hRbound y hy) (by linarith))
   have hQjet : ForcingJet J w O Z (fun y => ContinuousLinearMap.id ℝ S -
       (metricRowRightInverse stdMet («D».row y)).comp («D».row y)) Q_std_cap :=
@@ -1603,17 +1653,17 @@ theorem isOpen_omegaHess (n : ℕ) : IsOpen (omegaHess n) := by
   have hqCont : Continuous (fun p : HessVec n × EuclideanSpace ℂ (Fin n) => qForm p.1 p.2) := by
     refine Complex.continuous_re.comp ?_
     simp only [dotProduct, Matrix.mulVec, Pi.star_apply, phaseImaginaryWeight, hessVecToSymMatrix]
-    refine continuous_finset_sum _ fun i _ =>
+    refine continuous_finsetSum _ fun i _ =>
       (Complex.continuous_conj.comp ((PiLp.continuous_apply 2 _ i).comp continuous_snd)).mul
-        (continuous_finset_sum _ fun j _ =>
+        (continuous_finsetSum _ fun j _ =>
           (Complex.continuous_ofReal.comp (Complex.continuous_im.comp
             ((((PiLp.continuous_apply 2 _ (i, j)).comp continuous_fst).add
               ((PiLp.continuous_apply 2 _ (j, i)).comp continuous_fst)).div_const 2))).mul
             ((PiLp.continuous_apply 2 _ j).comp continuous_snd))
   have hSymm (w : HessVec n) : (phaseImaginaryWeight (hessVecToSymMatrix w)).IsHermitian := by
     ext i j
-    simp only [Matrix.conjTranspose_apply, phaseImaginaryWeight, hessVecToSymMatrix, star_def,
-      Complex.conj_ofReal, add_comm]
+    simp only [Matrix.conjTranspose_apply, phaseImaginaryWeight, hessVecToSymMatrix, Complex.star_def,
+      add_comm]
   by_cases hn : n = 0
   · refine ⟨1, zero_lt_one, fun w _ => ?_⟩
     refine ⟨hSymm w, fun u hu => ?_⟩
@@ -1637,6 +1687,7 @@ theorem isOpen_omegaHess (n : ℕ) : IsOpen (omegaHess n) := by
       isOpen_lt continuous_const hqCont
     have hSlice : ({v} : Set (HessVec n)) ×ˢ S_sph ⊆ {p | 0 < qForm p.1 p.2} := by
       rintro ⟨w, u⟩ ⟨hw, hu⟩
+      dsimp only [mem_setOf_eq]
       rw [mem_singleton_iff.mp hw]
       exact hMinPos.trans_le (hMin hu)
     obtain ⟨U, V, opU, _, hvU, hSV, hUV⟩ := generalized_tube_lemma isCompact_singleton hCompS hOpenProd hSlice
@@ -1659,7 +1710,7 @@ theorem isOpen_omegaHess (n : ℕ) : IsOpen (omegaHess n) := by
           ((‖u‖ ^ 2 : ℝ) : ℂ) *
             (star (fun i => uUnit i) ⬝ᵥ phaseImaginaryWeight (hessVecToSymMatrix w) *ᵥ (fun i => uUnit i)) := by
         simp only [uUnit, u, PiLp.smul_apply, Complex.real_smul, dotProduct, Matrix.mulVec,
-          Pi.star_apply, star_def, map_mul, Complex.conj_ofReal, WithLp.ofLp_toLp, Finset.mul_sum]
+          Pi.star_apply, Complex.star_def, map_mul, Complex.conj_ofReal, WithLp.ofLp_toLp, Finset.mul_sum]
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [Finset.mul_sum, Finset.mul_sum]
         refine Finset.sum_congr rfl fun j _ => ?_
@@ -1685,7 +1736,7 @@ theorem isCompact_compactHessXi (n : ℕ) (M_H c_pd M_ξ : ℝ) :
   refine isClosed_iInter fun u => isClosed_le continuous_const ?_
   refine Complex.continuous_re.comp ?_
   simp only [dotProduct, Matrix.mulVec, Pi.star_apply, phaseImaginaryWeight, hessVecToSymMatrix]
-  refine continuous_finset_sum _ fun i _ => continuous_const.mul (continuous_finset_sum _ fun j _ =>
+  refine continuous_finsetSum _ fun i _ => continuous_const.mul (continuous_finsetSum _ fun j _ =>
     (Complex.continuous_ofReal.comp (Complex.continuous_im.comp
       ((((PiLp.continuous_apply 2 _ (i, j)).comp continuous_fst).add
         ((PiLp.continuous_apply 2 _ (j, i)).comp continuous_fst)).div_const 2))).mul continuous_const)
@@ -1695,8 +1746,8 @@ theorem compactHessXi_subset_omegaHess (n : ℕ) {M_H c_pd M_ξ : ℝ} (hc : 0 <
   rintro ⟨v, ξ⟩ ⟨_, _, hLow⟩
   refine ⟨⟨?_, fun x hx => ?_⟩, mem_univ _⟩
   · ext i j
-    simp only [Matrix.conjTranspose_apply, phaseImaginaryWeight, hessVecToSymMatrix, star_def,
-      Complex.conj_ofReal, add_comm]
+    simp only [Matrix.conjTranspose_apply, phaseImaginaryWeight, hessVecToSymMatrix, Complex.star_def,
+      add_comm]
   · let u : EuclideanSpace ℂ (Fin n) := WithLp.toLp 2 x
     have huNe : u ≠ 0 := fun h => hx (funext fun i => congrArg (fun z : EuclideanSpace ℂ (Fin n) => z i) h)
     have hRePos : 0 < (star x ⬝ᵥ phaseImaginaryWeight (hessVecToSymMatrix v) *ᵥ x).re :=
@@ -1754,14 +1805,14 @@ private lemma univPolyCol_smooth {n S D₀ : ℕ} (u : Fin (S + 1)) (Ω : Set (U
   rw [hCoeff]
   split_ifs with he
   · exact (EuclideanSpace.proj _).contDiff.comp_contDiffOn
-      (((continuousLinearMap_apply_contDiffOn_of_pi (i := i)).comp
-        ((continuousLinearMap_apply_contDiffOn_of_pi (i := u)).comp contDiffOn_snd (mapsTo_univ _ _))
+      (((continuousLinearMap_apply_contDiffOn_of_pi i).comp
+        ((continuousLinearMap_apply_contDiffOn_of_pi u).comp contDiffOn_snd (mapsTo_univ _ _))
         (mapsTo_univ _ _)))
   · exact contDiffOn_const
 where
-  continuousLinearMap_apply_contDiffOn_of_pi {ι : Type*} {F : ι → Type*}
-      [∀ j, NormedAddCommGroup (F j)] [∀ j, NormedSpace ℝ (F j)] [Fintype ι]
-      {s : Set (∀ j, F j)} {i : ι} :
+  continuousLinearMap_apply_contDiffOn_of_pi {I : Type*} {F : I → Type*}
+      [∀ j, NormedAddCommGroup (F j)] [∀ j, NormedSpace ℝ (F j)] [Fintype I]
+      {s : Set (∀ j, F j)} (i : I) :
       ContDiffOn ℝ ∞ (fun f : ∀ j, F j => f i) s :=
     (ContinuousLinearMap.proj (R := ℝ) i).contDiff.contDiffOn
 
@@ -2144,35 +2195,14 @@ theorem universal_cut_stress_and_column_price
         rw [← Complex.ofReal_mul, mul_inv_cancel₀ hMfsPos.ne', Complex.ofReal_one]
       rw [hInv, map_one, one_mul]
     refine ⟨?_, fun l => ?_⟩
-    · have hEqF : (fun y : E n => eval (fun i => (y i : ℂ)) (normH.get t a)) =
-          fun y : E n => (M_fs : ℝ) • eval (fun i => (y i : ℂ)) (f_u p_u a) := by
-        funext y; rw [hScaleCol, map_mul, eval_C, Complex.real_smul]
-      rw [hEqF]
-      intro k hk
-      rw [iteratedFDeriv_const_smul_apply (by
-        have : ContDiff ℝ ∞ (fun y : E n => eval (fun i => (y i : ℂ)) (f_u p_u a)) :=
-          eval_real_contDiff _
-        exact this.contDiffAt.of_le (by simp)),
-        norm_smul, Real.norm_of_nonneg hMfsPos.le]
-      calc
-        M_fs * ‖iteratedFDeriv ℝ k (fun y : E n => eval (fun i => (y i : ℂ)) (f_u p_u a)) y₀‖
-          ≤ M_fs * (amp_u * (1 + ‖y₀‖) ^ (D₀ + 1)) := mul_le_mul_of_nonneg_left (hPairU.1 k hk) hMfsPos.le
-        _ = M_fs * amp_u * (1 + ‖y₀‖) ^ (D₀ + 1) := by ring
-    · have hEqE : (fun y : E n => eval (fun i => (y i : ℂ)) (envelopeRow 1 H l (normH.get t a))) =
-          fun y : E n => (M_fs : ℝ) • eval (fun i => (y i : ℂ)) (envelopeRow 1 (H_u p_u) l (f_u p_u a)) := by
-        funext y; rw [hHpu, hScaleCol, envelopeRow_smul_C, map_mul, eval_C, Complex.real_smul]
-      rw [hEqE]
-      intro k hk
-      rw [iteratedFDeriv_const_smul_apply (by
-        have : ContDiff ℝ ∞ (fun y : E n => eval (fun i => (y i : ℂ)) (envelopeRow 1 (H_u p_u) l (f_u p_u a))) :=
-          eval_real_contDiff _
-        exact this.contDiffAt.of_le (by simp)),
-        norm_smul, Real.norm_of_nonneg hMfsPos.le]
-      calc
-        M_fs * ‖iteratedFDeriv ℝ k (fun y : E n => eval (fun i => (y i : ℂ))
-            (envelopeRow 1 (H_u p_u) l (f_u p_u a))) y₀‖
-          ≤ M_fs * (amp_u * (1 + ‖y₀‖) ^ (D₀ + 1)) := mul_le_mul_of_nonneg_left (hPairU.2 l k hk) hMfsPos.le
-        _ = M_fs * amp_u * (1 + ‖y₀‖) ^ (D₀ + 1) := by ring
+    · have hSc1 := ForcingJet.scale isOpen_univ (subset_univ {y₀}) M_fs hPairU.1
+      rw [abs_of_pos hMfsPos, ← mul_assoc] at hSc1
+      exact ForcingJet.congr isOpen_univ (subset_univ {y₀}) hSc1 fun y _ => by
+        rw [hScaleCol, map_mul, eval_C, Complex.real_smul]
+    · have hSc2 := ForcingJet.scale isOpen_univ (subset_univ {y₀}) M_fs (hPairU.2 l)
+      rw [abs_of_pos hMfsPos, ← mul_assoc] at hSc2
+      exact ForcingJet.congr isOpen_univ (subset_univ {y₀}) hSc2 fun y _ => by
+        rw [hHpu, hScaleCol, envelopeRow_smul_C, map_mul, eval_C, Complex.real_smul]
   · have hCutJetU := hCutU p_u hPuMem z x v d b hd1 hdb hvd ρ hρ vs_u hNormEq hVsUDeg
     have hSc := ForcingJet.scale isOpen_univ (subset_univ {x}) M_fs hCutJetU
     rw [abs_of_pos hMfsPos] at hSc
@@ -2203,22 +2233,16 @@ theorem universal_cut_stress_and_column_price
         (cutoffStress j (observationCut χ z d ρ) (covectorChannel false (pulledPrimary H hSymm hPos ξ z d vs)))
         Set.univ := by
       intro y _
-      ext s
-      simp only [cutoffStress, covectorChannel, ContinuousLinearMap.smul_apply, smul_eq_mul]
       have hCov (i : Fin n) :
           (pulledPrimary H hSymm hPos ξ z d vs y i).re =
             M_fs * (pulledPrimary (H_u p_u) (hSymm_u p_u (hKuSub hPuMem))
               (hPos_u p_u (hKuSub hPuMem)) (ξ_u p_u) z d vs_u y i).re := by
         rw [hPullScale y i, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]
-      have hCovFun : (fun i => (pulledPrimary H hSymm hPos ξ z d vs y i).re) =
-          M_fs • (fun i => (pulledPrimary (H_u p_u) (hSymm_u p_u (hKuSub hPuMem))
-            (hPos_u p_u (hKuSub hPuMem)) (ξ_u p_u) z d vs_u y i).re) := funext hCov
       have hDual : (WithLp.toLp 2 (fun i => (pulledPrimary H hSymm hPos ξ z d vs y i).re) : E n) =
           M_fs • (WithLp.toLp 2 (fun i => (pulledPrimary (H_u p_u) (hSymm_u p_u (hKuSub hPuMem))
             (hPos_u p_u (hKuSub hPuMem)) (ξ_u p_u) z d vs_u y i).re) : E n) := by
         ext i; simp [hCov i]
-      simp only [covectorChannel, primaryRealPart, hDual, map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
-      ring
+      simp only [cutoffStress, covectorChannel_false, primaryRealPart, primaryRealCovector_eq, hDual, map_smul]
     refine (ForcingJet.congr isOpen_univ (subset_univ {x}) hSc hCutEq).increase (le_of_eq ?_)
     ring
 
