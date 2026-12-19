@@ -112,9 +112,8 @@ section MaterialPatchProofs
 
 -- Reuse the canonical norm and keep the original tensor equivalence opaque.
 -- The physical equalities below are supplied by the native reading lemmas.
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}

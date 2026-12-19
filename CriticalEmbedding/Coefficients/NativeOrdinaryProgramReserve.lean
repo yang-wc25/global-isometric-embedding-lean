@@ -105,9 +105,8 @@ section MaterialPatchProofs
 
 -- Reuse the canonical norm and keep the original tensor equivalence opaque.
 -- The physical equalities below are supplied by the native reading lemmas.
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -171,7 +170,7 @@ private theorem winning_pair_transport {I J : Type*}
   subst d'
   exact h
 
-set_option maxHeartbeats 1600000 in
+set_option maxHeartbeats 800000 in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
@@ -193,24 +192,29 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   let frame := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
   let selected := fun i => frame (enc.symm (L.left j w i))
   let polar := fun (v v' : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
-    packetPolarRow (n := n) (M := M) k.1 v v' t.val
+    HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v v'
   let sq := fun (v : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
     originalSquare (I := IM) k.1 v t.val
   let pair := P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
-    (L.u j w) (L.right j w) (L.left j w)
+    u (L.right j w) (L.left j w)
   let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
   have equal : L.gaussianMatrices b P names normal basis w j = pair := by
     unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
     exact dite_eq_left hx
   have tables := P.ordinary_elected_tables b q a ha w.1.1 w.1.2 hx imm hf
-    names normal basis (L.u j w) (L.right j w) (L.left j w)
-  have opening := L.ordinary_opening_of_schur w hw hx j schur
-  exact reserve_of_physical_opening (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
-    (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
-    (W_at w) (C_at w hx) cot native polar sq plane pivot.read
-    u τnow sign (L.right j w) selected
-    native.injective opening pair tab tables test keep
-    (winning_pair_transport equal good)
+    names normal basis u (L.right j w) (L.left j w)
+  have opening : physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
+      (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) (W_at w) (C_at w hx) cot native polar sq
+      plane pivot.read u τnow sign (L.right j w) selected :=
+    L.ordinary_opening_of_schur w hw hx j schur
+  obtain ⟨ψ, r, l, d₂, hd₂, hcenter, a₀, c₀, c₁, rad, gain, hind, hrad, hgain, hlow, ⟨haxis, hball⟩, hres⟩ :=
+    reserve_of_physical_opening (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
+      (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
+      (W_at w) (C_at w hx) cot native polar sq plane pivot.read
+      u τnow sign (L.right j w) selected
+      native.injective opening pair tab tables test keep
+      (winning_pair_transport equal good)
+  exact ⟨ψ, r, l, d₂, hd₂, hcenter, a₀, c₀, c₁, rad, gain, hind, hrad, hgain, hlow, ⟨haxis, hball⟩, hres⟩
 
 end Program
 end MaterialPatchProofs

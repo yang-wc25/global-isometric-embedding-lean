@@ -30,7 +30,7 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -61,8 +61,6 @@ end
 attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 set_option quotPrecheck false
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -100,9 +98,8 @@ section MaterialPatchProofs
 
 -- Reuse the canonical norm and keep the original tensor equivalence opaque.
 -- The physical equalities below are supplied by the native reading lemmas.
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -179,11 +176,20 @@ theorem MaterialKernelPatch.ordinary_elected_tables
     physicalFastCovector «D» raw z sf d ds δ C code k.1.1 Q k.2
       (gaussianValueColumn (f := f) ord radius B k p) names (normal x)
       (P.gaussianNormalRead p x hx names (normal x) ξ v) (basis x i)
-  exact OrdinarySpectrumWindow.common_tables (I := Fin n) (K := Fin 96) (A := Cov)
+  obtain ⟨X, V, hHigh, hOpen⟩ := OrdinarySpectrumWindow.common_tables (I := Fin n) (K := Fin 96) (A := Cov)
     (Y := Y) (S := Old k.1.1) T row speed u right ref
     (fun t => P.gaussianLeftTensor b q a ha imm p x hx (left t))
     (fun t => P.ordinary_original_tensor b q a ha p x hx imm (left t))
     (P.opening_gaussian_entries b hf p x hx imm names (normal x) (basis x))
+  refine ⟨X, V, ?_, ?_⟩
+  · intro ν
+    refine ⟨(hHigh ν).1.trans ?_, (hHigh ν).2.trans ?_⟩
+    · ext i t; rfl
+    · ext i t; rfl
+  · intro ξ r l
+    refine ⟨(hOpen ξ r l).1.trans ?_, (hOpen ξ r l).2.trans ?_⟩
+    · exact congrArg ((Pi.basisFun ℝ (Fin 2)).constr ℝ) (funext fun ν => Matrix.ext fun i t => rfl)
+    · exact congrArg ((Pi.basisFun ℝ (Fin 2)).constr ℝ) (funext fun ν => Matrix.ext fun i t => rfl)
 
 end MaterialPatchProofs
 
