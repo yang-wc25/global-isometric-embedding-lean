@@ -1,0 +1,74 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50512029802",
+  "timestamp_utc": "2026-12-19T16:46:35Z",
+  "commit_sha": "738284b89c2a2e96067e3a7bb19b154c8100b3cf",
+  "worker_session": "gh-actions-50512029802",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 40,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore",
+    "CriticalEmbedding.Feedback.Neon2FullRadialSubBall"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore.univGrowingMenu_attenuated_native_velocity",
+    "CriticalEmbedding.Feedback.Neon2TransportPrimaryCore.primary_attenuated_observed_velocity_of_native_jets",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_gap_absorption_cap",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_stage0_materialGridMeanData_of_neumann_and_quadrature",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_quarticWeightPrices_stage0",
+    "CriticalEmbedding.Feedback.Neon2TransportRoomSolver.transport_stage0MarginPrices",
+    "CriticalEmbedding.Feedback.Neon2TransportSubBallKernels.subBall_average_perturbation_le",
+    "CriticalEmbedding.Feedback.Neon2TransportSubBallKernels.continuum_transport_shift_jet_split",
+    "CriticalEmbedding.Feedback.Neon2TransportSubBallKernels.univGrowingMenu_cutSlot_and_tail_price",
+    "CriticalEmbedding.Feedback.Neon2FullRadialSubBall.convex_subBall_open_and_measure",
+    "CriticalEmbedding.Feedback.Neon2FullRadialSubBall.convex_subBall_integral_eq",
+    "CriticalEmbedding.Feedback.Neon2FullRadialSubBall.exists_fullRadial_resonanceFree_subBall"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2TransportPrimaryCore.lean": {
+      "bytes": 48992,
+      "git_blob_sha": "f39ba4857a818dbbef8619aad84ff777dbfe35b2"
+    },
+    "CriticalEmbedding/Feedback/Neon2FullRadialSubBall.lean": {
+      "bytes": 32569,
+      "git_blob_sha": "0342619acf9641d2f372572649ef584dd10de64d"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 381.91,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2TransportPrimaryCore CriticalEmbedding.Feedback.Neon2FullRadialSubBall",
+      "exit_code": 1,
+      "duration_sec": 379.98,
+      "output_bytes": 2496479
+    }
+  ]
+}
