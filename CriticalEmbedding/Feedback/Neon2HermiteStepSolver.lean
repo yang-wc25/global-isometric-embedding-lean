@@ -2946,7 +2946,7 @@ private theorem single_step_AB_bounds
     hBg0 hBl0 hε_pos hε1 hread.1 hp1 hp2 (abs_nonneg _) cond.hgram g_rows A B hg_le hcost_AB
   exact ⟨A, B, hG_at_tests, hAB_box, hA_sup, hB_sup⟩
 
-omit [BoundarylessManifold IM M] [CompactSpace M] in
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] [T2Space M] [BoundarylessManifold IM M] [CompactSpace M] in
 private theorem single_step_solve_AB_ab
     (j_st : Stress0 ≃ₗ[ℝ] SymmetricSquare X)
     (grid : ℕ → ℕ → Finset (ℕ × ℕ)) (C_dbl : ℕ → ℕ → ℝ) (hCdbl0 : ∀ k l, 0 ≤ C_dbl k l)
@@ -3165,6 +3165,294 @@ private theorem single_step_hom_link
       rw [homogeneousStress_congr_germ N₁.stress G_map hcov2, homogeneousStress_zero]; rfl
     rw [hh1, hh2, hsrc0, hnext0]; simp
 
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] [T2Space M] [BoundarylessManifold IM M] [CompactSpace M] in
+private theorem single_step_hermite_empty
+    (C_prof C_step : ℝ) (hCprof0 : 0 ≤ C_prof) (hCstep0 : 0 ≤ C_step)
+    (J_in : ℕ)
+    {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart Stress0 qDim F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (j_slot : Fin P.count) (c : X) (hc : c ∈ P.window)
+    (t : body (P.sheet j_slot) (P.arity j_slot))
+    {ε : ℝ} (hε_pos : 0 < ε) (b u : Pos)
+    {R : ℝ} (hRneg : ¬ 0 ≤ R)
+    (χ : X → ℝ) (hχ_supp : tsupport χ ⊆ closedBall c R)
+    {κ : Type*} [DecidableEq κ] (l_key : κ) (k_harm : ℤ)
+    (φ : κ → X → ℝ) (wave : κ → ℝ)
+    (src : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) (V : ℝ) (hV0 : 0 ≤ V)
+    (hkept : ∀ y, χ (c + (u : ℝ) • y) • src y = src y) :
+    let field := P.original j_slot
+    let pt := (c, field.offset c + P.samplingRadius • t.val)
+    let phys := field.angular.physical pt (field.inside c hc t)
+    let tests : Fin 2 → (N₁.row c).ker := fun i ↦ ⟨field.angular.left pt i, (phys.2.1 i).1⟩
+    ∃ (A B : SchwartzMap X ℂ) (a b_cov : SchwartzMap X (StrongDual ℝ X))
+      (nextBal : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)),
+      (tsupport (nextBal : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆ (fun y ↦ c + (u : ℝ) • y) ⁻¹' tsupport χ) ∧
+      (∀ y (q : (N₁.row c).ker),
+        let x := c + (u : ℝ) • y
+        let G_map := F₁ ∘ (chart.symm : X → M)
+        let carrier := materialIntegerPhase (Finsupp.single l_key k_harm) φ wave
+        let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier A B a b_cov
+        let kv := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+        (homogeneousStress N₁.stress G_map (fun z ↦ χ z • (cov z).1) x kv : ℂ) +
+          Complex.I * (homogeneousStress N₁.stress G_map (fun z ↦ χ z • (cov z).2) x kv : ℂ) =
+          carrier x * (src y q - nextBal y q)) ∧
+      (∀ deg ≤ J_in, RegisteredProfileCosts J_in deg A B a b_cov (C_prof * ε⁻¹ * V)) ∧
+      ∀ (M_ann : ℕ) (R_ann : Pos),
+        (∀ x ∈ tsupport (fderiv ℝ χ), (R_ann : ℝ) ≤ dist x c) →
+        ∀ (rect_out : Finset (ℕ × ℕ)),
+          rect_out.sup Prod.fst + max 1 M_ann ≤ J_in → rect_out.sup Prod.snd ≤ J_in →
+          RegisteredFineReading rect_out tests nextBal
+            (C_step * max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann) * ε⁻¹ * V) := by
+  intro field pt phys tests
+  have hεinv0 : 0 ≤ ε⁻¹ := inv_nonneg.mpr hε_pos.le
+  have hχ0 : ∀ x, χ x = 0 := fun x ↦ image_eq_zero_of_notMem_tsupport fun hx ↦ by
+    have := mem_closedBall.mp (hχ_supp hx); linarith [dist_nonneg (x := x) (y := c)]
+  have hsrc0 : src = 0 := by
+    ext y q
+    have hq := congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) (hkept y)
+    rw [hχ0, zero_smul] at hq
+    exact hq.symm
+  refine ⟨0, 0, 0, 0, 0, by rw [show ((0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) : X → _) = 0 from rfl,
+    tsupport_zero]; exact empty_subset _, ?_, ?_, ?_⟩
+  · intro y q
+    have h0 : (fun z ↦ χ z • (ordinaryReturnCovectors c u (field.angular.right pt)
+        (materialIntegerPhase (Finsupp.single l_key k_harm) φ wave) 0 0 0 0 z).1) = fun _ ↦ 0 := by
+      funext z; rw [hχ0, zero_smul]
+    have h1 : (fun z ↦ χ z • (ordinaryReturnCovectors c u (field.angular.right pt)
+        (materialIntegerPhase (Finsupp.single l_key k_harm) φ wave) 0 0 0 0 z).2) = fun _ ↦ 0 := by
+      funext z; rw [hχ0, zero_smul]
+    dsimp only
+    rw [h0, h1, hsrc0, homogeneousStress_zero, homogeneousStress_zero]
+    simp only [ContinuousLinearMap.zero_apply, Complex.ofReal_zero, mul_zero, add_zero,
+      SchwartzMap.zero_apply, sub_zero]
+  · intro deg _
+    have hbill0 : 0 ≤ C_prof * ε⁻¹ * V := mul_nonneg (mul_nonneg hCprof0 hεinv0) hV0
+    refine ⟨?_, fun l _ ↦ ?_⟩
+    · simp only [map_zero, add_zero, Finset.sum_const_zero]; exact hbill0
+    · simp only [map_zero, add_zero]; exact ⟨hbill0, hbill0, hbill0, hbill0, hbill0⟩
+  · intro M_ann R_ann _ rect_out _ _
+    have hrat0 : 0 ≤ max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann) :=
+      le_trans (div_nonneg u.property.le b.property.le) (le_max_left _ _)
+    have hval0 : 0 ≤ C_step * max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann) * ε⁻¹ * V :=
+      mul_nonneg (mul_nonneg (mul_nonneg hCstep0 hrat0) hεinv0) hV0
+    refine ⟨hval0, fun j ↦ ?_, ?_, ?_⟩
+    · rw [map_zero, map_zero]; exact mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hval0
+    · rw [map_zero, map_zero]; exact hval0
+    · rw [map_zero, map_zero]; exact hval0
+
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] [T2Space M] [BoundarylessManifold IM M] [CompactSpace M] in
+private theorem single_step_hermite_nonempty
+    (j_st : Stress0 ≃ₗ[ℝ] SymmetricSquare X)
+    (grid : ℕ → ℕ → Finset (ℕ × ℕ)) (C_dbl : ℕ → ℕ → ℝ) (hCdbl0 : ∀ k l, 0 ≤ C_dbl k l)
+    (floor cap B_row I_row freq Bβ cG G₀ Cχ B_gram B_comp B_left : ℝ)
+    (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hf0 : 0 ≤ freq) (hβ0 : 0 ≤ Bβ)
+    (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hCχ0 : 0 ≤ Cχ)
+    (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
+    (J_in : ℕ)
+    (K_sym C_proj M_drift : ℝ) (hKsym0 : 0 ≤ K_sym) (hCp0 : 0 ≤ C_proj) (hMdrift0 : 0 ≤ M_drift)
+    (hproj_fee : ∀ (b : Pos) (Ω K : Set X) (B : X → Stress0 →L[ℝ] CriticalEmbedding.E qDim),
+      IsOpen Ω → K ⊆ Ω → (∀ x ∈ Ω, Surjective (B x)) → ContDiffOn ℝ ∞ B Ω →
+      (∀ i, 1 ≤ i → i ≤ J_in → ∀ z ∈ K, (b : ℝ) ^ i * ‖iteratedFDeriv ℝ i B z‖ ≤ B_row) →
+      (∀ z ∈ K, ∃ R_inv : CriticalEmbedding.E qDim →L[ℝ] Stress0,
+        (B z).comp R_inv = ContinuousLinearMap.id ℝ (CriticalEmbedding.E qDim) ∧ ‖R_inv‖ ≤ I_row) →
+      ForcingJet J_in b Ω K (fun x ↦ metricKernelProjection (registeredStressCoordinateMetric n) (B x)) C_proj)
+    (hdrift_buy : ∀ (b' : Pos) (Ω' K' : Set X) (B' : X → Stress0 →L[ℝ] CriticalEmbedding.E qDim),
+      IsOpen Ω' → Convex ℝ K' → K' ⊆ Ω' → (∀ x ∈ Ω', Surjective (B' x)) →
+      ContDiffOn ℝ ∞ B' Ω' →
+      (∀ i, 1 ≤ i → i ≤ J_in → ∀ z ∈ K', (b' : ℝ) ^ i * ‖iteratedFDeriv ℝ i B' z‖ ≤ B_row) →
+      (∀ z ∈ K', ∃ R_inv : CriticalEmbedding.E qDim →L[ℝ] Stress0,
+        (B' z).comp R_inv = ContinuousLinearMap.id ℝ (CriticalEmbedding.E qDim) ∧ ‖R_inv‖ ≤ I_row) →
+      ∀ (c' : X), c' ∈ K' → ∀ (d : ℝ), 0 < d → d ≤ (b' : ℝ) →
+      ∀ (χ' : X → ℝ) (bχ' : Pos) (Cχ' : ℝ), ForcingJet J_in bχ' univ univ χ' Cχ' → tsupport χ' ⊆ K' →
+      ∀ (L : StrongDual ℝ Stress0) (e : X) (a : SchwartzMap X (StrongDual ℝ X)) (w : ℕ),
+        let x := fun Y : X ↦ c' + d • Y
+        let P := fun z ↦ metricKernelProjection (registeredStressCoordinateMetric n) (B' z)
+        let cost := (2 : ℝ) ^ J_in * ((max 1 (d / (bχ' : ℝ))) ^ J_in * Cχ') *
+          (‖L‖ * ((2 : ℝ) ^ J_in * M_drift * (d / (b' : ℝ)) * ‖e‖ * ∑ i ∈ Finset.range (J_in + 1),
+            (SchwartzMap.seminorm ℝ w i a + SchwartzMap.seminorm ℝ (w + 1) i a)))
+        ∀ (q : (B' c').ker) (Y : X) (k : ℕ), k ≤ J_in →
+          ‖Y‖ ^ w * ‖iteratedFDeriv ℝ k
+            (fun Z ↦ χ' (x Z) * (L (P (x Z) q.val - q.val) * (a Z e))) Y‖ ≤ cost * ‖q.val‖)
+    {Host : Type*} {law : Host → ∀ i, MeasureTheory.Measure (NativeMarkSource 96 i)}
+    {body : Host → ∀ i, Set (NativeMarkSource 96 i)} {F₁ : M → Target}
+    {chart : OpenPartialHomeomorph M X} {σ₁ : ℝ} {N₁ : NormalMeanChart Stress0 qDim F₁ chart σ₁}
+    {yc : X} (P : MaterialHaarRoom law body N₁ yc)
+    (hmet : N₁.metric = (fun _ ↦ registeredStressCoordinateMetric n)) (hstress : N₁.stress = j_st)
+    (j_slot : Fin P.count) (c : X) (hc : c ∈ P.window)
+    (t : body (P.sheet j_slot) (P.arity j_slot))
+    {ε : ℝ} (hε_pos : 0 < ε) (hε1 : ε ≤ 1)
+    (cond : SlotInverseConditioning P j_slot c hc t ε floor cap B_gram B_comp B_left)
+    {ord : ℕ} {t_row : ℝ} (hord : J_in + 1 ≤ ord)
+    (paid : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
+    (b bχ u : Pos) (hfit_b : (b : ℝ) ≤ 2 * t_row) (hb1 : (b : ℝ) ≤ 1)
+    (hub : (u : ℝ) ≤ b) (hubχ : (u : ℝ) ≤ bχ) (hu1 : (u : ℝ) ≤ 1)
+    {R Δ R₀ R_B F₀ E₀ : ℝ} (hR0 : 0 ≤ R) (hball : closedBall c R ⊆ P.window ∩ chart.target)
+    (geoRef : PhysicalSourceRowGeometry j_st σ₁ (F₁ ∘ (chart.symm : X → M)) N₁.frame
+      (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E qDim))
+      (P.window ∩ chart.target) (closedBall c R) b Δ (J_in + 1) cG G₀ R₀ R_B F₀ E₀)
+    (hξ : ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq)
+    (hβ : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
+    (hsym_info : ∀ (q : (N₁.row c).ker) (s : ℝ), |s| ≤ 1 →
+      ContDiffOn ℝ ∞ (P.slotOrdinaryOffsetSymbols j_slot c t q s).1 (P.window ∩ chart.target) ∧
+      (∀ i, ContDiffOn ℝ ∞ ((P.slotOrdinaryOffsetSymbols j_slot c t q s).2.1 i) (P.window ∩ chart.target)) ∧
+      ContDiffOn ℝ ∞ (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2 (P.window ∩ chart.target) ∧
+      OrdinaryOffsetCoefficientPriceOn (closedBall c R) (b : ℝ) J_in (K_sym * ‖q.val‖)
+        (P.slotOrdinaryOffsetSymbols j_slot c t q s).1
+        (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.1
+        (P.slotOrdinaryOffsetSymbols j_slot c t q s).2.2)
+    (χ : X → ℝ) (hχ_sm : ContDiff ℝ ∞ χ) (hχ_comp : HasCompactSupport χ)
+    (hχ_supp : tsupport χ ⊆ closedBall c R)
+    (hχ_jet : ForcingJet (J_in + 1) bχ univ univ χ Cχ)
+    {κ : Type*} [DecidableEq κ] (l_key : κ) (k_harm : ℤ) (hk_pos : 0 < k_harm)
+    (φ : κ → X → ℝ) (wave : κ → ℝ) (center_ph : X)
+    (hpulse : (k_harm : ℝ) * (u : ℝ) ^ 2 = 2 * wave l_key)
+    (haff : ∀ x ∈ closedBall c R, φ l_key =ᶠ[𝓝 x] fun z ↦
+      (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val) (z - center_ph))
+    (src : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) (V : ℝ)
+    (hkept : ∀ y, χ (c + (u : ℝ) • y) • src y = src y)
+    (hread :
+      let field := P.original j_slot
+      let pt := (c, field.offset c + P.samplingRadius • t.val)
+      let phys := field.angular.physical pt (field.inside c hc t)
+      let tests : Fin 2 → (N₁.row c).ker := fun i ↦ ⟨field.angular.left pt i, (phys.2.1 i).1⟩
+      let rect_in := registeredPrimaryRequest grid (registeredPrimarySectionSlots grid) J_in
+      RegisteredFineReading rect_in tests src V)
+    (hsolve_dbl :
+      let field := P.original j_slot
+      let pt := (c, field.offset c + P.samplingRadius • t.val)
+      let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+        (field.frequency pt) (field.angular.right pt) (field.angular.left pt)
+      let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
+      let gap := 2 * (|spectralMinus (gramCross U) (gramDet U)| * ε)
+      ∀ g : Fin 2 → SchwartzMap X ℂ, ∃ A B : SchwartzMap X ℂ,
+        (∀ i : Fin 2, ∀ y : X,
+          physicalOrdinaryStressRow 2 (pair.1.col i) (pair.2.col i) A y +
+            physicalOrdinaryStressRow 2 (fun a ↦ (starRingEnd ℂ) (pair.1 a i))
+              (fun a ↦ (starRingEnd ℂ) (pair.2 a i)) B y = g i y) ∧
+        ∀ k l : ℕ, SchwartzMap.seminorm ℂ k l A + SchwartzMap.seminorm ℂ k l B ≤
+          C_dbl k l * (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + ordinaryPhysicalRowPrice 2 U) ^ 2 *
+            (1 + gap⁻¹) * ∑ i : Fin 2, ((grid k l).sup (schwartzSeminormFamily ℂ X ℂ)) (g i)) :
+    let C_mix : ℝ := ‖contractionKernelCovectorOperator j_st.toLinearMap‖
+    let R_conn : ℝ := (2 : ℝ) ^ J_in * G₀ * slowInverseMajorant cG⁻¹ ((2 : ℝ) ^ J_in * G₀ ^ 2) J_in
+    let C_conn : ℝ := ‖integerFeedbackStressRead j_st‖ * ((2 : ℝ) ^ J_in * R_conn * G₀)
+    let C_act : ℝ := 4 * ((J_in + 2 : ℕ) : ℝ) * (2 * freq * Bβ * C_mix * I_row * B_row) +
+      (n : ℝ) * (2 * Bβ * C_mix)
+    let box_big : Finset (ℕ × ℕ) := Finset.Iic (J_in + 2, J_in + 1) ∪ Finset.Iic (J_in + 1, J_in + 2)
+    let C_dbl_max : ℝ := ∑ z ∈ box_big, C_dbl z.1 z.2
+    let K_AB : ℝ := C_dbl_max * B_gram * (2 * B_left)
+    let K_ab : ℝ := (1 / 2 : ℝ) * B_comp * (1 + max 1 (n : ℝ) * C_act * (2 * K_AB))
+    let C_prof : ℝ := ((J_in + 2 : ℕ) : ℝ) * (K_AB + 2 * K_ab)
+    let C_rem : ℝ := stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn K_AB K_ab
+    let C_step : ℝ := max 1 (n : ℝ) * C_rem
+    let field := P.original j_slot
+    let pt := (c, field.offset c + P.samplingRadius • t.val)
+    let phys := field.angular.physical pt (field.inside c hc t)
+    let tests : Fin 2 → (N₁.row c).ker := fun i ↦ ⟨field.angular.left pt i, (phys.2.1 i).1⟩
+    ∃ (A B : SchwartzMap X ℂ) (a b_cov : SchwartzMap X (StrongDual ℝ X))
+      (nextBal : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)),
+      (tsupport (nextBal : X → (N₁.row c).ker →L[ℝ] ℂ) ⊆ (fun y ↦ c + (u : ℝ) • y) ⁻¹' tsupport χ) ∧
+      (∀ y (q : (N₁.row c).ker),
+        let x := c + (u : ℝ) • y
+        let G_map := F₁ ∘ (chart.symm : X → M)
+        let carrier := materialIntegerPhase (Finsupp.single l_key k_harm) φ wave
+        let cov := ordinaryReturnCovectors c u (field.angular.right pt) carrier A B a b_cov
+        let kv := metricKernelProjection (N₁.metric x) (N₁.row x) q.val
+        (homogeneousStress N₁.stress G_map (fun z ↦ χ z • (cov z).1) x kv : ℂ) +
+          Complex.I * (homogeneousStress N₁.stress G_map (fun z ↦ χ z • (cov z).2) x kv : ℂ) =
+          carrier x * (src y q - nextBal y q)) ∧
+      (∀ deg ≤ J_in, RegisteredProfileCosts J_in deg A B a b_cov (C_prof * ε⁻¹ * V)) ∧
+      ∀ (M_ann : ℕ) (R_ann : Pos),
+        (∀ x ∈ tsupport (fderiv ℝ χ), (R_ann : ℝ) ≤ dist x c) →
+        ∀ (rect_out : Finset (ℕ × ℕ)),
+          rect_out.sup Prod.fst + max 1 M_ann ≤ J_in → rect_out.sup Prod.snd ≤ J_in →
+          RegisteredFineReading rect_out tests nextBal
+            (C_step * max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann) * ε⁻¹ * V) := by
+  classical
+  intro C_mix R_conn C_conn C_act box_big C_dbl_max K_AB K_ab C_prof C_rem C_step field pt phys tests
+  let met := registeredStressCoordinateMetric n
+  have hCmix0 : 0 ≤ C_mix := norm_nonneg (contractionKernelCovectorOperator j_st.toLinearMap)
+  have hRconn0 : 0 ≤ R_conn := mul_nonneg (mul_nonneg (by positivity) hG₀)
+    (slowInverseMajorant_nonneg (inv_nonneg.mpr hcG.le) (by positivity) _)
+  have hCconn0 : 0 ≤ C_conn := by positivity
+  have hCact0 : 0 ≤ C_act := by positivity
+  have hCdbl_max0 : 0 ≤ C_dbl_max := Finset.sum_nonneg fun z _ ↦ hCdbl0 z.1 z.2
+  have hKAB0 : 0 ≤ K_AB := by positivity
+  have hKab0 : 0 ≤ K_ab := by positivity
+  have hCrem0 : 0 ≤ C_rem :=
+    stepRemainderBound_nonneg n J_in hKsym0 hCp0 hMdrift0 hf0 hβ0 hCχ0 hCmix0 hCconn0 hKAB0 hKab0
+  have hV0 : 0 ≤ V := hread.1
+  have hεinv0 : 0 ≤ ε⁻¹ := inv_nonneg.mpr hε_pos.le
+  let Ω := P.window ∩ chart.target
+  have opΩ : IsOpen Ω := P.openWindow.inter chart.open_target
+  have hΩdom : Ω ⊆ N₁.domain := inter_subset_left.trans P.inDomain
+  have hKwin : closedBall c R ⊆ P.window := hball.trans inter_subset_left
+  let proj := fun x ↦ metricKernelProjection met (N₁.row x)
+  have hfinrank_K : Module.finrank ℝ (N₁.row c).ker = n := by
+    have h1 := (P.slotKerEquiv c hc).toLinearEquiv.finrank_eq
+    have h2 : Module.finrank ℝ X = n := finrank_euclideanSpace_fin
+    linarith
+  obtain ⟨_, hder_w, _⟩ := paid.2 b hfit_b (closedBall c R) hKwin
+  have hb_pos : 0 < (b : ℝ) := b.property
+  have hrow_pos : ∀ i, 1 ≤ i → i ≤ J_in → ∀ z ∈ closedBall c R,
+      (b : ℝ) ^ i * ‖iteratedFDeriv ℝ i N₁.row z‖ ≤ B_row := by
+    intro i hi1 hiJ z hz
+    cases i with
+    | zero => omega
+    | succ m =>
+      have hm : m ≤ ord := by omega
+      have hd := hder_w.2 m hm z hz
+      rw [norm_iteratedFDeriv_fderiv] at hd
+      calc
+        (b : ℝ) ^ (m + 1) * ‖iteratedFDeriv ℝ (m + 1) N₁.row z‖
+          = (b : ℝ) * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ (m + 1) N₁.row z‖) := by rw [pow_succ]; ring
+        _ ≤ 1 * B_row := mul_le_mul hb1 hd (by positivity) zero_le_one
+        _ = B_row := one_mul _
+  have hinv_row : ∀ z ∈ closedBall c R, ∃ R_inv : CriticalEmbedding.E qDim →L[ℝ] Stress0,
+      (N₁.row z).comp R_inv = ContinuousLinearMap.id ℝ (CriticalEmbedding.E qDim) ∧ ‖R_inv‖ ≤ I_row := by
+    intro z hz
+    refine ⟨metricRowRightInverse met (N₁.row z), ?_, (paid.1 z (hKwin hz)).2.2.1⟩
+    exact ContinuousLinearMap.ext fun w ↦ (paid.1 z (hKwin hz)).2.1 w
+  have hproj_jet : ForcingJet J_in b Ω (closedBall c R) proj C_proj :=
+    hproj_fee b Ω (closedBall c R) N₁.row opΩ hball (fun x hx ↦ N₁.onto x (hΩdom hx))
+      (N₁.rowSmooth.mono hΩdom) hrow_pos hinv_row
+  obtain ⟨A, B, a, b_cov, hall_solved, hA_sup, hB_sup, ha_sup, hb_sup, hprof_out⟩ :=
+    single_step_solve_AB_ab j_st grid C_dbl hCdbl0 floor cap B_row I_row freq Bβ B_gram B_comp B_left
+      hB0 hI0 hf0 hβ0 hBg0 hBc0 hBl0 J_in
+      P hmet hstress j_slot c hc t hε_pos hε1 cond paid b hfit_b hξ hβ src V hread hsolve_dbl
+  obtain ⟨nextBal, hnextEq, hnextSupp, heval_zero_off, hnextRead⟩ :=
+    slotOrdinaryDoubleKernelRemainder_schwartz j_st P hmet hstress j_slot c t u hR0 hball geoRef
+      (fun q s hs ↦ let h := hsym_info q s hs; ⟨h.1, h.2.1, h.2.2.1⟩) χ hχ_sm hχ_comp hχ_supp A B a b_cov
+  have hlink := single_step_hom_link P cond.std j_slot c hc t u χ hχ_sm hχ_supp l_key k_harm hk_pos
+    φ wave center_ph hpulse haff src hkept A B a b_cov nextBal hall_solved hnextEq heval_zero_off
+  refine ⟨A, B, a, b_cov, nextBal, hnextSupp, hlink, hprof_out, ?_⟩
+  intro M_ann R_ann hann rect_out hfst hsnd
+  let ratio : ℝ := max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann)
+  have hrat0 : 0 ≤ ratio := le_trans (div_nonneg u.property.le b.property.le) (le_max_left _ _)
+  let M_eval : ℝ := C_rem * ratio * ε⁻¹ * V
+  have hMeval0 : 0 ≤ M_eval := mul_nonneg (mul_nonneg (mul_nonneg hCrem0 hrat0) hεinv0) hV0
+  have hcontr := slotOrdinaryDoubleKernelRemainder_contraction j_st P hmet hstress j_slot c t J_in
+    hKsym0 hCp0 hMdrift0 hf0 hβ0 hcG hG₀ hCχ0 (mul_nonneg hKAB0 (mul_nonneg hεinv0 hV0))
+    (mul_nonneg hKab0 (mul_nonneg hεinv0 hV0)) b bχ u hb1 hub hubχ hu1 hR0 hball geoRef hξ hβ
+    hrow_pos hinv_row hproj_jet hdrift_buy hsym_info χ hχ_sm hχ_supp hχ_jet A B a b_cov
+    (fun S hS ↦ (hA_sup S hS).trans_eq (mul_assoc _ _ _))
+    (fun S hS ↦ (hB_sup S hS).trans_eq (mul_assoc _ _ _))
+    (ha_sup.trans_eq (mul_assoc _ _ _)) (hb_sup.trans_eq (mul_assoc _ _ _))
+    M_ann R_ann hann rect_out hfst hsnd
+  have hsc := stepRemainderBound_scale n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn K_AB K_ab (ε⁻¹ * V)
+  have hread_fin := hnextRead rect_out tests M_eval hMeval0 (fun q z hz Y ↦
+    (hcontr q z hz Y).trans_eq (by
+      change (stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn
+        (K_AB * (ε⁻¹ * V)) (K_ab * (ε⁻¹ * V)) * ratio) * ‖q.val‖ = M_eval * ‖q.val‖
+      rw [hsc]
+      dsimp only [M_eval, C_rem]
+      ring))
+  rw [hfinrank_K] at hread_fin
+  refine hread_fin.increase (le_of_eq ?_)
+  dsimp only [M_eval, C_step, ratio]
+  ring
+
 omit [BoundarylessManifold IM M] [CompactSpace M] in
 /-- **Deliverable 1A (`exists_single_step_hermite_solver`)**:
 Fixes pre-state `(grid, C_prof, C_step)` depending ONLY on `(n, floor, cap, B_row, I_row, freq, Bβ,
@@ -3284,106 +3572,16 @@ theorem exists_single_step_hermite_solver
     paid b bχ u hfit_b hb1 hub hubχ hu1 R Δ R₀ R_B F₀ E₀ hball geoRef hξ hβ χ hχ_sm hχ_comp
     hχ_supp hχ_jet κ _ l_key k_harm hk_pos φ wave center_ph hpulse haff src V hkept
     field pt phys tests rect_in hread
-  have hV0 : 0 ≤ V := hread.1
-  have hεinv0 : 0 ≤ ε⁻¹ := inv_nonneg.mpr hε_pos.le
   by_cases hR0 : 0 ≤ R
-  swap
-  · have hχ0 : ∀ x, χ x = 0 := fun x ↦ image_eq_zero_of_notMem_tsupport fun hx ↦ by
-      have := mem_closedBall.mp (hχ_supp hx); linarith [dist_nonneg (x := x) (y := c)]
-    have hsrc0 : src = 0 := by
-      ext y q
-      have hq := congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) (hkept y)
-      have hq0 : (0 : ℂ) = src y q := by simpa [hχ0] using hq
-      exact hq0.symm
-    refine ⟨0, 0, 0, 0, 0, by simp [tsupport_zero], ?_, ?_, ?_⟩
-    · intro y q
-      have h0 : (fun z ↦ χ z • (ordinaryReturnCovectors c u (field.angular.right pt)
-          (materialIntegerPhase (Finsupp.single l_key k_harm) φ wave) 0 0 0 0 z).1) = fun _ ↦ 0 := by
-        funext z; simp [hχ0]
-      have h1 : (fun z ↦ χ z • (ordinaryReturnCovectors c u (field.angular.right pt)
-          (materialIntegerPhase (Finsupp.single l_key k_harm) φ wave) 0 0 0 0 z).2) = fun _ ↦ 0 := by
-        funext z; simp [hχ0]
-      simp [h0, h1, hsrc0]
-    · intro deg _
-      have hbill0 : 0 ≤ C_prof * ε⁻¹ * V := by positivity
-      refine ⟨by simp [hbill0], fun l _ ↦ by simp [hbill0]⟩
-    · intro M_ann R_ann _ rect_out _ _
-      have hval0 : 0 ≤ C_step * max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann) * ε⁻¹ * V := by
-        have : 0 ≤ max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann) :=
-          le_trans (div_nonneg u.property.le b.property.le) (le_max_left _ _)
-        positivity
-      refine ⟨hval0, fun j ↦ ?_, ?_, ?_⟩ <;>
-        · rw [map_zero, map_zero]; positivity
-  let Ω := P.window ∩ chart.target
-  have opΩ : IsOpen Ω := P.openWindow.inter chart.open_target
-  have hΩdom : Ω ⊆ N₁.domain := inter_subset_left.trans P.inDomain
-  have hKwin : closedBall c R ⊆ P.window := hball.trans inter_subset_left
-  let proj := fun x ↦ metricKernelProjection met (N₁.row x)
-  have hfinrank_K : Module.finrank ℝ (N₁.row c).ker = n := by
-    have h1 := (P.slotKerEquiv c hc).toLinearEquiv.finrank_eq
-    have h2 : Module.finrank ℝ X = n := finrank_euclideanSpace_fin
-    linarith
-  obtain ⟨_, hder_w, _⟩ := paid.2 b hfit_b (closedBall c R) hKwin
-  have hb_pos : 0 < (b : ℝ) := b.property
-  have hrow_pos : ∀ i, 1 ≤ i → i ≤ J_in → ∀ z ∈ closedBall c R,
-      (b : ℝ) ^ i * ‖iteratedFDeriv ℝ i N₁.row z‖ ≤ B_row := by
-    intro i hi1 hiJ z hz
-    cases i with
-    | zero => omega
-    | succ m =>
-      have hm : m ≤ ord := by omega
-      have hd := hder_w.2 m hm z hz
-      rw [norm_iteratedFDeriv_fderiv] at hd
-      calc
-        (b : ℝ) ^ (m + 1) * ‖iteratedFDeriv ℝ (m + 1) N₁.row z‖
-          = (b : ℝ) * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ (m + 1) N₁.row z‖) := by rw [pow_succ]; ring
-        _ ≤ 1 * B_row := mul_le_mul hb1 hd (by positivity) zero_le_one
-        _ = B_row := one_mul _
-  have hinv_row : ∀ z ∈ closedBall c R, ∃ R_inv : CriticalEmbedding.E qDim →L[ℝ] Stress0,
-      (N₁.row z).comp R_inv = ContinuousLinearMap.id ℝ (CriticalEmbedding.E qDim) ∧ ‖R_inv‖ ≤ I_row := by
-    intro z hz
-    refine ⟨metricRowRightInverse met (N₁.row z), ?_, (paid.1 z (hKwin hz)).2.2.1⟩
-    exact ContinuousLinearMap.ext fun w ↦ (paid.1 z (hKwin hz)).2.1 w
-  have hproj_jet : ForcingJet J_in b Ω (closedBall c R) proj C_proj :=
-    hproj_fee b Ω (closedBall c R) N₁.row opΩ hball (fun x hx ↦ N₁.onto x (hΩdom hx))
-      (N₁.rowSmooth.mono hΩdom) hrow_pos hinv_row
-  obtain ⟨A, B, a, b_cov, hall_solved, hA_sup, hB_sup, ha_sup, hb_sup, hprof_out⟩ :=
-    single_step_solve_AB_ab j_st grid C_dbl hCdbl0 floor cap B_row I_row freq Bβ B_gram B_comp B_left
-      hB0 hI0 hf0 hβ0 hBg0 hBc0 hBl0 J_in
-      P hmet hstress j_slot c hc t hε_pos hε1 cond paid b hfit_b hξ hβ src V hread
-      (dbl.choose_spec.choose_spec.2 P j_slot c hc t hε_pos cond.hsep cond.hgauss)
-  have hsym_info := hsym_price P j_slot c t hmet hstress hord paid b hfit_b hb1 hball geoRef hξ hβ
-  obtain ⟨nextBal, hnextEq, hnextSupp, heval_zero_off, hnextRead⟩ :=
-    slotOrdinaryDoubleKernelRemainder_schwartz j_st P hmet hstress j_slot c t u hR0 hball geoRef
-      (fun q s hs ↦ let h := hsym_info q s hs; ⟨h.1, h.2.1, h.2.2.1⟩) χ hχ_sm hχ_comp hχ_supp A B a b_cov
-  have hlink := single_step_hom_link P cond.std j_slot c hc t u χ hχ_sm hχ_supp l_key k_harm hk_pos
-    φ wave center_ph hpulse haff src hkept A B a b_cov nextBal hall_solved hnextEq heval_zero_off
-  refine ⟨A, B, a, b_cov, nextBal, hnextSupp, hlink, hprof_out, ?_⟩
-  intro M_ann R_ann hann rect_out hfst hsnd
-  let ratio : ℝ := max ((u : ℝ) / (b : ℝ)) (((u : ℝ) / (R_ann : ℝ)) ^ M_ann)
-  have hrat0 : 0 ≤ ratio := le_trans (div_nonneg u.property.le b.property.le) (le_max_left _ _)
-  let M_eval : ℝ := C_rem * ratio * ε⁻¹ * V
-  have hMeval0 : 0 ≤ M_eval := by positivity
-  have hcontr := slotOrdinaryDoubleKernelRemainder_contraction j_st P hmet hstress j_slot c t J_in
-    hKsym0 hCp0 hMdrift0 hf0 hβ0 hcG hG₀ hCχ0 (by positivity : 0 ≤ K_AB * (ε⁻¹ * V))
-    (by positivity : 0 ≤ K_ab * (ε⁻¹ * V)) b bχ u hb1 hub hubχ hu1 hR0 hball geoRef hξ hβ
-    hrow_pos hinv_row hproj_jet hdrift_buy hsym_info χ hχ_sm hχ_supp hχ_jet A B a b_cov
-    (fun S hS ↦ (hA_sup S hS).trans_eq (mul_assoc _ _ _))
-    (fun S hS ↦ (hB_sup S hS).trans_eq (mul_assoc _ _ _))
-    (ha_sup.trans_eq (mul_assoc _ _ _)) (hb_sup.trans_eq (mul_assoc _ _ _))
-    M_ann R_ann hann rect_out hfst hsnd
-  have hsc := stepRemainderBound_scale n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn K_AB K_ab (ε⁻¹ * V)
-  have hread_fin := hnextRead rect_out tests M_eval hMeval0 (fun q z hz Y ↦
-    (hcontr q z hz Y).trans_eq (by
-      change (stepRemainderBound n J_in K_sym C_proj M_drift freq Bβ Cχ C_mix C_conn
-        (K_AB * (ε⁻¹ * V)) (K_ab * (ε⁻¹ * V)) * ratio) * ‖q.val‖ = M_eval * ‖q.val‖
-      rw [hsc]
-      dsimp only [M_eval, C_rem]
-      ring))
-  rw [hfinrank_K] at hread_fin
-  refine hread_fin.increase (le_of_eq ?_)
-  dsimp only [M_eval, C_step, ratio]
-  ring
+  · exact single_step_hermite_nonempty j_st grid C_dbl hCdbl0 floor cap B_row I_row freq Bβ cG G₀ Cχ
+      B_gram B_comp B_left hB0 hI0 hf0 hβ0 hcG hG₀ hCχ0 hBg0 hBc0 hBl0 J_in K_sym C_proj M_drift
+      hKsym0 hCp0 hMdrift0 hproj_fee hdrift_buy P hmet hstress j_slot c hc t hε_pos hε1 cond hord
+      paid b bχ u hfit_b hb1 hub hubχ hu1 hR0 hball geoRef hξ hβ
+      (hsym_price P j_slot c t hmet hstress hord paid b hfit_b hb1 hball geoRef hξ hβ)
+      χ hχ_sm hχ_comp hχ_supp hχ_jet l_key k_harm hk_pos φ wave center_ph hpulse haff src V hkept
+      hread (dbl.choose_spec.choose_spec.2 P j_slot c hc t hε_pos cond.hsep cond.hgauss)
+  · exact single_step_hermite_empty C_prof C_step hCprof0 hCstep0 J_in P j_slot c hc t hε_pos b u
+      hR0 χ hχ_supp l_key k_harm φ wave src V hread.1 hkept
 
 /-! ### Deliverable 1B: Seed Construction from Raw Folded Rows & Finite Delayed Hermite Iteration -/
 
