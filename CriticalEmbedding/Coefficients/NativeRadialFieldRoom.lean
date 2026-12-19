@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMaterialHaarJointPrice
+import CriticalEmbedding.Coefficients.NativeNominalStressCoordinates
 import CriticalEmbedding.Coefficients.NativeAngularSheetMeans
 import CriticalEmbedding.Coefficients.NativeUnitKernelTransport
 import CriticalEmbedding.Feedback.MeanStressExt
@@ -24,7 +25,8 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 80000
 
 open Set Function Filter Bundle Manifold Matrix MeasureTheory Module GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -42,7 +44,6 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -163,13 +164,13 @@ def radialAngularField (G : NativeAngularField N eb₀ dRow ξ₀ o₀)
   let base := fun p : Model × (Z₀ × ℝ) => radialBasePoint p
   let a := fun p : Model × (Z₀ × ℝ) => radialFactor p
   let O := base ⁻¹' G.guard ∩ {p | 0 < a p}
-  have bs : ContDiff ℝ ∞ base := by dsimp [base,radialBasePoint]; fun_prop
-  have asmo : ContDiff ℝ ∞ a := by dsimp [a,radialFactor]; fun_prop
+  have bs : ContDiff ℝ ∞ base := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
+  have asmo : ContDiff ℝ ∞ a := contDiff_const.add (contDiff_snd.comp contDiff_snd)
   have maps : MapsTo base O G.guard := fun _ hp => hp.1
   refine
     { guard := O
       isOpen_guard := (G.isOpen_guard.preimage bs.continuous).inter (isOpen_lt continuous_const asmo.continuous)
-      anchor := ⟨G.anchor,by simp [a,radialFactor]⟩
+      anchor := ⟨G.anchor, by show (0 : ℝ) < 1 + 0; norm_num⟩
       inDomain := fun _ hp => G.inDomain _ hp.1
       right := fun p l => coeff p • G.right (base p) l
       left := fun p l => (coeff p)⁻¹ • G.left (base p) l
@@ -204,8 +205,8 @@ theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀
   let base := fun p : Model × (Z₀ × ℝ) => radialBasePoint p
   let a := fun p : Model × (Z₀ × ℝ) => radialFactor p
   let O := base ⁻¹' G.guard ∩ {p | 0 < a p}
-  have bs : ContDiff ℝ ∞ base := by dsimp [base,radialBasePoint]; fun_prop
-  have asmo : ContDiff ℝ ∞ a := by dsimp [a,radialFactor]; fun_prop
+  have bs : ContDiff ℝ ∞ base := contDiff_fst.prodMk (contDiff_fst.comp contDiff_snd)
+  have asmo : ContDiff ℝ ∞ a := contDiff_const.add (contDiff_snd.comp contDiff_snd)
   have maps : MapsTo base O G.guard := fun _ hp => hp.1
   let plain := radialAngularField N G (fun _ => 1) contDiffOn_const (fun _ _ => one_ne_zero)
   have op : plain.guard = O := rfl
@@ -316,12 +317,14 @@ private theorem radialHessianForm_smul (α : ℝ) (H : Matrix (Fin n) (Fin n) �
     markHessianForm (α • H) (EuclideanSpace.equiv (Fin n) ℝ) part =
       α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part := by
   ext u v
-  change part (materialPhaseBilinear (α • H) _ _) = α * part (materialPhaseBilinear H _ _)
+  let coord : Model → (Fin n → ℝ) := fun x => (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap x
+  change part (materialPhaseBilinear (α • H) (coord u) (coord v)) =
+    α * part (materialPhaseBilinear H (coord u) (coord v))
   rw [materialPhaseBilinear_apply, materialPhaseBilinear_apply]
-  have hSm : (fun i => ((EuclideanSpace.equiv (Fin n) ℝ u) i : ℂ)) ⬝ᵥ
-      ((α • H) *ᵥ fun j => ((EuclideanSpace.equiv (Fin n) ℝ v) j : ℂ)) =
-      α • ((fun i => ((EuclideanSpace.equiv (Fin n) ℝ u) i : ℂ)) ⬝ᵥ
-        (H *ᵥ fun j => ((EuclideanSpace.equiv (Fin n) ℝ v) j : ℂ))) := by
+  have hSm : (fun i => (coord u i : ℂ)) ⬝ᵥ
+      ((α • H) *ᵥ fun j => (coord v j : ℂ)) =
+      α • ((fun i => (coord u i : ℂ)) ⬝ᵥ
+        (H *ᵥ fun j => (coord v j : ℂ))) := by
     simp only [dotProduct, Matrix.mulVec, Matrix.smul_apply, Complex.real_smul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     ring
@@ -416,7 +419,7 @@ theorem MaterialHaarField.radial_parameters_with_pair {eb : Basis (Fin n) ℝ Mo
   let field : NativeAngularField N eb (fderiv ℝ N.row) frequency anchor :=
     { guard := point ⁻¹' R.guard
       isOpen_guard := R.isOpen_guard.preimage sPoint.continuous
-      anchor := atAnchor.symm ▸ R.anchor
+      anchor := by show point anchor ∈ R.guard; rw [atAnchor]; exact R.anchor
       inDomain := fun _ hp => R.inDomain _ hp
       right := fun p => R.right (point p)
       left := fun p => R.left (point p)
@@ -437,7 +440,7 @@ theorem MaterialHaarField.radial_parameters_with_pair {eb : Basis (Fin n) ℝ Mo
     ring
   have inside z (hz:z∈O) (t:nativeRadialBody K) : point (eval z t)∈R.guard := by
     rw [guard]
-    refine ⟨base z t ▸ shader.inside z hz _,?_⟩
+    refine ⟨by show radialBasePoint (point (eval z t)) ∈ shader.angular.guard; rw [base z t]; exact shader.inside z hz _, ?_⟩
     change 0<radialFactor (point (eval z t))
     rw [factor]
     have low : -(1/2:ℝ)≤(L t.val).2 := t.property.2.1
@@ -613,7 +616,7 @@ theorem MaterialHaarRoom.signed_cover (atCenter : (P.menu y P.atCenter).Signed) 
     intro u hu
     obtain ⟨j,hj⟩ := signed z hz u hu
     exact ⟨j,(P.vector_eq z hz' j) ▸ hj⟩
-  refine ⟨hz',h,_,?_⟩
+  refine ⟨hz',h,?_,?_⟩
   · exact (P.menu z hz').positiveWeight_moment h
   · obtain ⟨_,_,_,A,same,select⟩ := signed_physical_cover (P.menu z hz') h
     exact ⟨A,same,select⟩
@@ -764,8 +767,8 @@ theorem MaterialHaarRoom.radial_purchase_with_parameters
       EqOn (P'.templateRaw slots) (P.templateRaw slots) P.window := by
     intro z hz
     funext a
-    apply Prod.ext _ rfl
-    exact funext (fun j => column z hz (slots j))
+    unfold MaterialHaarRoom.templateRaw
+    exact Prod.ext (funext fun j => column z hz (slots j)) rfl
   refine ⟨P',Equiv.refl _,?_,rfl,rfl,rfl,rfl,rfl,fun _ => ⟨rfl,rfl⟩,?_,fun _ slots => rawEq slots,?_,?_⟩
   · intro j
     exact ⟨LinearIsometryEquiv.refl ℝ _,fun θ=>θ.property,parameters j⟩
@@ -876,6 +879,9 @@ theorem MaterialHaarRoom.templateRaw_weighted {m:ℕ} (slots:Fin m≃Fin P.count
     (fun _=>contDiffOn_const) (fun _=>contDiffOn_const) v J C R 1 1
     (col ⟨0,P.positiveCount⟩).1 read.1 zero_le_one zero_le_one
     (fun _ j=>col (slots j)) (fun _=>read) (fun _=>unitFee) (fun _=>unitFee)
+  have hEq : nativeMaterialRaw (fun _:Fin m=>m) (fun _:Fin m=>n) column reader one one =
+      P.templateRaw slots := rfl
+  rw [← hEq]
   simpa only [max_self] using paid
 
 
@@ -899,7 +905,7 @@ theorem MaterialHaarRoom.uniform_hull_window (γ M₀:ℝ) (positive:0<γ)
   intro z hz
   have move (j:Fin P.count) : ‖P.vector z j-P.vector y j‖≤γ/2 := by
     have h : ‖P.vector z-P.vector y‖<γ/2 := by
-      simpa only [Metric.mem_ball,dist_zero_right] using hz.2
+      simpa only [Set.mem_preimage, Metric.mem_ball, dist_zero_right] using hz.2
     exact (norm_le_pi_norm (P.vector z-P.vector y) j).trans h.le
   have margin (u:CriticalEmbedding.E n) (hu:‖u‖=1) : ∃ j, γ/2 ≤ inner ℝ (P.vector z j) u := by
     obtain ⟨j,hj⟩ := floor u hu
@@ -914,7 +920,7 @@ theorem MaterialHaarRoom.uniform_hull_window (γ M₀:ℝ) (positive:0<γ)
       _ ≤ M₀+γ/2 := by linarith [move j,capped j]
   · intro u hu
     obtain ⟨j,hj⟩ := margin u hu
-    exact ⟨j,by rw [real_inner_comm u (P.vector z j)]; exact hj⟩
+    exact ⟨j, by rw [real_inner_comm]; exact hj⟩
 
 
 /-- The full array of physical covectors, the projection reader and
@@ -943,12 +949,13 @@ theorem MaterialHaarRoom.template_window {m:ℕ} (slots:Fin m≃Fin P.count)
   have reg := P.templateRaw_smooth slots
   have ow : IsOpen W := (reg.mono sub).continuousOn.isOpen_inter_preimage op Metric.isOpen_ball
   have cy : y∈W := ⟨center,by
-    change _root_.dist (P.templateRaw slots y) 0<M₀
+    change dist (P.templateRaw slots y) 0<M₀
     rw [dist_zero_right]
     exact (P.templateRaw_bound slots y P.atCenter A B columns reader).trans_lt (by dsimp [M₀];linarith)⟩
   refine ⟨W,ow,cy,inter_subset_left.trans sub,reg.mono (inter_subset_left.trans sub),?_⟩
   intro z hz
-  have zprice : ‖P.templateRaw slots z‖<M₀ := by simpa only [Metric.mem_ball,dist_zero_right] using hz.2
+  have zprice : ‖P.templateRaw slots z‖<M₀ := by
+    simpa only [Set.mem_preimage, Metric.mem_ball, dist_zero_right] using hz.2
   refine ⟨zprice.le,?_,(hO z hz.1).2.2⟩
   intro a u hu
   obtain ⟨j,hj⟩ := (hO z hz.1).2.1 u hu
@@ -1042,6 +1049,7 @@ theorem MaterialHaarRoom.observer_compact_price
     exact DFunLike.congr_fun (P.menu_column (R z) rw₀ j).symm (back z Q)
   · intro Q
     change N.primaryColumn (R z) (P.sheetLaw j) (P.mark j (R z)) (back z Q)=_
+    dsimp only [MaterialHaarRoom.sheetLaw]
     rw [NormalMeanChart.primaryColumn,ContinuousLinearMap.integral_apply (P.integrable (R z) rw₀ j)]
   · intro η Q
     simpa only [add_comm] using changeRead η Q
@@ -1071,7 +1079,7 @@ theorem MaterialHaarRoom.purchasing_chart_jets (j : Fin P.count) (z : Model) (hz
   intro H L
   let R := (eₙ:M→Model) ∘ (eₙ.symm:Model→M)
   have align (w : Model) (hw : w∈eₙ.target) : R=ᶠ[𝓝 w] id :=
-    (eₙ.open_target.mem_nhds hw).mono (fun u h => eₙ.right_inv h)
+    Filter.Eventually.mono (eₙ.open_target.mem_nhds hw) (fun u h => eₙ.right_inv h)
   have eqn : H=ᶠ[𝓝 z] L := by
     filter_upwards [eₙ.open_target.mem_nhds hz] with p hp
     have dr : fderiv ℝ R p=ContinuousLinearMap.id ℝ Model :=
@@ -1254,6 +1262,7 @@ theorem MaterialHaarRoom.selectedField_read (C : ℝ) (H₀ : Model→StrongDual
   rw [vec,read]
   simp only [PhysicalMeanMenu.intensity,PhysicalMeanMenu.positiveWeight,PhysicalMeanMenu.gramCoefficient,
     one_pow,one_mul]
+  rfl
 
 theorem MaterialHaarRoom.selectedField_smooth (C : ℝ) (H₀ : Model→StrongDual ℝ Vg)
     (O : Set Model) (openO : IsOpen O) (sub : O⊆P.window)
@@ -1340,7 +1349,7 @@ theorem MaterialHaarRoom.joint_polynomial_mark
   let lift := fun p : Θ×Model => (p.2,off p.2 + P.samplingRadius • project p.1)
   have smLift : ContDiff ℝ ∞ lift :=
     contDiff_snd.prodMk ((smOff.comp contDiff_snd).add
-      (contDiff_const.smul (project.contDiff.comp contDiff_fst)))
+      ((contDiff_const (c := P.samplingRadius)).smul (project.contDiff.comp contDiff_fst)))
   let guard := lift ⁻¹' sheet.angular.guard
   have op : IsOpen guard := sheet.angular.isOpen_guard.preimage smLift.continuous
   have represents (θ : Θ) (ht : θ∈Kθ) (z : Model) (hz : z∈K) :
@@ -1424,7 +1433,7 @@ theorem MaterialHaarRoom.unit_spatial_coefficients_with_support_prices
     apply interior_maximal _ buffer.openBody
     intro z hz
     apply subset_tsupport
-    rw [buffer.plateau hz]
+    rw [Function.mem_support, buffer.plateau hz]
     exact one_ne_zero
   obtain ⟨raw,smooth,same,definite⟩ :=
     P.joint_polynomial_mark j project Kθ G.compactAngle projects large buffer.compact buffer.supported
@@ -1432,21 +1441,23 @@ theorem MaterialHaarRoom.unit_spatial_coefficients_with_support_prices
   have sm : PolynomialMarkSmooth lifted :=
     ⟨smooth.width,smooth.weight,smooth.frequency,smooth.damping,smooth.chirp,
       fun _=>smooth.realCoeff 0,fun _=>smooth.imagCoeff 0⟩
-  refine ⟨{ buffer := (Prod.snd : ℝ × Model → Model) ⁻¹' D₁.domain,
-    openBuffer := D₁.openDomain.preimage continuous_snd,
-    centers := fun _ hz => hz,
-    inside := fun _ hz => hz,
-    placed := fun _ hz => (G.plan a).tube.centers (placed hz),
-    raw := lifted,
-    smooth := sm,
-    marks := ?_,
-    density := fun _ => density,
-    smoothDensity := contDiff_const,
-    certified := ?_,
-    compactCenters := large,
-    compact := buffer.compact,
-    contains := subset_closure.trans (broad.trans interior_subset),
-    definite := ?_ }, broad, rfl, rfl, buffer.supported, ?_, ?_⟩
+  refine ⟨{
+    buffer := (Prod.snd : ℝ × Model → Model) ⁻¹' D₁.domain
+    openBuffer := D₁.openDomain.preimage continuous_snd
+    centers := fun _ hz => hz
+    inside := fun _ hz => hz
+    placed := fun _ hz => (G.plan a).tube.centers (placed hz)
+    raw := lifted
+    smooth := sm
+    marks := ?_
+    density := fun _ => density
+    smoothDensity := contDiff_const
+    certified := ?_
+    compactCenters := large
+    compact := buffer.compact
+    contains := subset_closure.trans (broad.trans interior_subset)
+    definite := ?_
+  }, broad, rfl, rfl, buffer.supported, ?_, ?_⟩
   · rintro ⟨d,z⟩ hz θ
     change repeatGroundCoefficient (G.menu a).size (raw (θ.val,(d,z)))=_
     rw [(same θ.val θ.property z (interior_subset (broad (subset_closure hz))) d).self_of_nhds,read θ z hz d]
@@ -1630,7 +1641,7 @@ theorem buffered_spatial_moment (a : L) (t : MeanIntensityField A₁)
     GaussianSourcePlan.material_centerAmplitude_eq E₀.smooth E₀.smoothDensity K ck c hc lower E₀.openBuffer
       (E₀.realization (pol:=pol)) j x y (E₀.centers x hx) (Or.inl MeasurableEmbedding.id)
   have «near» : src.toTaylor.centerAmplitude t j y =ᶠ[𝓝 z] fun x=>H (x,y) :=
-    (D₁.openDomain.mem_nhds hz).mono fun x hx=>center x hx
+    Filter.Eventually.mono (D₁.openDomain.mem_nhds hz) fun x hx=>center x hx
   symm
   change (G.transport a) (((r.factorial:ℝ)⁻¹) • iteratedFDeriv ℝ r (src.toTaylor.centerAmplitude t j y) z
       (fun _=>-y)) = _
