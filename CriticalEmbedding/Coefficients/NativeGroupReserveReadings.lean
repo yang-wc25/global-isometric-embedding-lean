@@ -184,7 +184,9 @@ def MaterialKernelPatch.groupReserveAt
             (∀ i η, packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η (left y i).val = 0) ∧
             Surjective (intrinsicTerminalSchur W' Tang C' (ξ y)))) (min α gainRadius)
 
-set_option maxHeartbeats 200000 in
+set_option maxHeartbeats 40000 in
+set_option diagnostics true in
+set_option diagnostics.threshold 300 in
 /-- Buy the ordinary opening reserve at one marked group using pure scalar
 entry linearity and the pre-proved elected matrix identifications. -/
 theorem MaterialKernelPatch.groupReserveAt_of_opening
@@ -228,19 +230,23 @@ theorem MaterialKernelPatch.groupReserveAt_of_opening
       (P.gaussianNormalRead p x hx names (normal x) ξ w) (basis x i)
   let original (t : Fin 96) : Old km.1.1 :=
     P.gaussianLeftTensor b q a ha imm p x hx (left₀ t)
-  exact reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
+  have hSame : ∀ t, read (R (selected t)) = original t := fun t =>
+    P.ordinary_original_tensor b q a ha p x hx imm (left₀ t)
+  have hLin := P.opening_entries_scalar_linear b p x hx imm names (normal x) (basis x)
+  have hPair1 := P.elected_pair_fst_eq b q a ha p x hx imm names normal basis u right₀ left₀
+  have hPair2 := P.elected_pair_snd_eq b q a ha p x hx imm names normal basis u right₀ left₀
+  have hTab1 := P.elected_opened_fst_eq b p x hx imm names normal basis
+  have hTab2 := P.elected_opened_snd_eq b p x hx imm names normal basis
+  have hOpen : physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
+      (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) W' C' cot nat polar sq
+      plane pivot.read u τ' sign right₀ selected := opening
+  have hRes := reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
     (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
     W' C' cot nat polar sq plane pivot.read
     u τ' sign right₀ selected
-    nat.injective opening pair tab
-    read row speed original
-    (fun t => P.ordinary_original_tensor b q a ha p x hx imm (left₀ t))
-    (P.opening_entries_scalar_linear b p x hx imm names (normal x) (basis x))
-    (P.elected_pair_fst_eq b q a ha p x hx imm names normal basis u right₀ left₀)
-    (P.elected_pair_snd_eq b q a ha p x hx imm names normal basis u right₀ left₀)
-    (P.elected_opened_fst_eq b p x hx imm names normal basis)
-    (P.elected_opened_snd_eq b p x hx imm names normal basis)
-    test keep good
+    nat.injective hOpen pair tab
+    read row speed original hSame hLin hPair1 hPair2 hTab1 hTab2 test keep good
+  exact hRes
 
 end MaterialPatchProofs
 
