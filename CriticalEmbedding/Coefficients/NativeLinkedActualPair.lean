@@ -10,7 +10,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
 set_option synthInstance.maxSize 4096
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
@@ -77,15 +77,14 @@ namespace MatchedEnergyRoom
 set_option linter.unusedSectionVars false
 set_option profiler true
 set_option diagnostics true
-set_option diagnostics.threshold 200
+set_option diagnostics.threshold 500
 open NestedEvaluationVertices
 
 attribute [local irreducible]
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
-  Module.finrank LinearMap.range Function.Surjective
-  LinearEquiv.symm Submodule.addCommGroup Submodule.module
+  Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 
 private theorem retainedZero_def :
     retainedZeroSet = (({a : Sphere | (Subtype.val a,(0:Pol))∈except})ᶜ : Set Sphere) := rfl
