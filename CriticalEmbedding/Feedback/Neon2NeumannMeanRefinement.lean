@@ -435,6 +435,7 @@ theorem physicalShapeRowSource_of_normalChart_inverse_bound
         dsimp only [α]
         field_simp [hDenPos.ne']
 
+omit [ChartedSpace X M] [IsManifold 𝓘(ℝ, X) ∞ M] in
 /-- Assembles all 14 fields of `PhysicalSourceRowGeometry` on an open room `O ⊆ D.domain`
 directly from `FirstArrayOrderAt` position jets and `WeightedJetBound` on `fderiv ℝ D.row`,
 `D.frame`, and right-inverse norm `≤ R_B`. -/

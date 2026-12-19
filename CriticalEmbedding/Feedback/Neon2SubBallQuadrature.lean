@@ -521,7 +521,7 @@ theorem subBallProdAffine_pi_measure_image {m : ℕ} {V : Fin m → Type*}
         have h1 := congrArg (fun ν : Measure (V j) => ν s) hMapV
         rw [Measure.map_apply hφMeas hs, Measure.smul_apply, smul_eq_mul] at h1
         exact h1
-      rw [hV, ← mul_assoc, ENNReal.inv_mul_cancel hcj0 hcjTop, one_mul]
+      rw [hV, ← mul_assoc, ← mul_assoc cj⁻¹ cj, ENNReal.inv_mul_cancel hcj0 hcjTop, one_mul]
     have hMul := congrArg (cj • ·) hInvEq
     rw [smul_smul, ENNReal.mul_inv_cancel hcj0 hcjTop, one_smul] at hMul
     exact hMul.symm
@@ -925,12 +925,17 @@ theorem exists_rescaled_joint_angular_spatial_price
       rw [Finset.smul_sum, Finset.smul_sum]
       refine Finset.sum_congr rfl fun l _ => ?_
       rw [hOffsetEq u (physicalLatticeSite (r_u : ℝ) m'), hLatEqAdd m']
-      rw [smul_comm (η (physicalLatticeSite (r_u : ℝ) m')) ((R ⟨m' + m₀, hmS⟩).weight l),
-        smul_smul, smul_comm ((R ⟨m' + m₀, hmS⟩).weight l)]
       have hMul : η (physicalLatticeSite (r_u : ℝ) m') * χ (physicalLatticeSite (r : ℝ) (m' + m₀)) =
           χ (physicalLatticeSite (r : ℝ) (m' + m₀)) := by
         rw [← hLatEqAdd m']; exact hEtaZeroMul _
-      rw [← smul_assoc, smul_eq_mul, hMul]
+      rw [smul_smul, smul_smul, smul_smul]
+      congr 1
+      calc
+        η (physicalLatticeSite (r_u : ℝ) m') * (R ⟨m' + m₀, hmS⟩).weight l *
+            χ (physicalLatticeSite (r : ℝ) (m' + m₀))
+          = (η (physicalLatticeSite (r_u : ℝ) m') * χ (physicalLatticeSite (r : ℝ) (m' + m₀))) *
+              (R ⟨m' + m₀, hmS⟩).weight l := by ring
+        _ = χ (physicalLatticeSite (r : ℝ) (m' + m₀)) * (R ⟨m' + m₀, hmS⟩).weight l := by rw [hMul]
   -- Step 2: Identify rescaled `angularSiteContinuum` with original `angularSiteContinuum` at `c₀ + w • u`
   have hContEq (u : X) :
       angularSiteContinuum μ key (η : X → ℝ) F_unit (d_u : ℝ) u =
