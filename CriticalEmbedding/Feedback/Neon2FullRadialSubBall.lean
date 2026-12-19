@@ -486,7 +486,6 @@ theorem exists_fullRadial_resonanceFree_subBall {k : ℕ} {X : Type*} [PseudoMet
       congr 1
       push_cast
       field_simp [hDenPos.ne']
-      ring
     rw [div_le_iff₀ (pow_pos (show (0 : ℝ) < ((u₁ + 1 : ℕ) : ℝ) by positivity) 3)]
     calc
       c_sep * a
