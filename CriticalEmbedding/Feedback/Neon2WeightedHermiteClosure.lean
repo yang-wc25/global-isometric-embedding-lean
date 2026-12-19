@@ -134,7 +134,7 @@ theorem gaussian_primary_envelope_decay (n P L : ℕ) :
         _ = (2 : ℝ) ^ P * 1 := (mul_one _).symm
         _ ≤ (2 : ℝ) ^ P * (1 + ‖y‖ ^ P) :=
             mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (pow_nonneg (norm_nonneg _) P)) (by positivity)
-    · push_neg at hy
+    · push Not at hy
       calc
         (1 + ‖y‖) ^ P ≤ (2 * ‖y‖) ^ P := pow_le_pow_left₀ (by positivity) (by linarith) P
         _ = (2 : ℝ) ^ P * ‖y‖ ^ P := mul_pow 2 ‖y‖ P
@@ -658,7 +658,7 @@ theorem exists_finite_delayed_hermite_iteration_weighted
     hM0 hRjet_pt hIjet_pt tests
   have h2η_ge1 : (1 : ℝ) ≤ h ^ (-(2 : ℝ) * par.η) := by
     rw [neg_mul, Real.rpow_neg hh.le]
-    exact one_le_inv₀ (Real.rpow_pos_of_pos hh _)
+    exact (one_le_inv₀ (Real.rpow_pos_of_pos hh _)).mpr
       (Real.rpow_le_one hh.le hh1 (mul_nonneg (by norm_num) par.eta_pos.le))
   have hseedRead : RegisteredFineReading (rect ⟨2, by omega⟩) tests seed
       (C_seed_w * M_w * h ^ (-(2 : ℝ) * par.η)) :=
@@ -1159,7 +1159,7 @@ theorem homogeneous_edge_slowPair_attenuated_at_point
         ≤ registeredFineSlowLiftPrice j dim (J + 1) cG G₀ Cχ freq Bβ B₁ invoice * bill * (4 : ℝ) ^ P_out :=
           mul_le_mul_of_nonneg_left hpow (mul_nonneg hprice0 hbill0)
       _ = (4 : ℝ) ^ P_out * registeredFineSlowLiftPrice j dim (J + 1) cG G₀ Cχ freq Bβ B₁ invoice * bill := by ring
-  · push_neg at hnear
+  · push Not at hnear
     let R : ℝ := dist z c / (2 * (u : ℝ))
     have hR_pos : 0 < R := div_pos (u.property.trans hnear) (by positivity)
     have hfar : ∀ x ∈ U_z, R ≤ ‖(u : ℝ)⁻¹ • (x - c)‖ := by
@@ -1853,7 +1853,7 @@ theorem slot_nested_gates_and_clock_weighted
     nlinarith [Real.sqrt_nonneg 2]
   have hubχ : (u : ℝ) ≤ (bχ : ℝ) := by
     have hβ1 : 1 ≤ h ^ (-par.β) := by
-      rw [Real.rpow_neg hh.le]; exact one_le_inv₀ hρ_pos hρ_le1
+      rw [Real.rpow_neg hh.le]; exact (one_le_inv₀ hρ_pos).mpr hρ_le1
     calc
       (u : ℝ) ≤ Real.sqrt 2 * (meshPos : ℝ) := hu_le_s2mesh
       _ ≤ 4 * Real.sqrt 2 * R_supp * (meshPos : ℝ) * h ^ (-par.β) := by
@@ -1876,7 +1876,7 @@ theorem slot_nested_gates_and_clock_weighted
       have h1 : (bχ : ℝ) ≤ 8 * R_supp * h ^ (e / 2 - par.β) := by
         refine hbχ_le_mesh.trans_eq ?_
         change 8 * R_supp * (meshPos : ℝ) * h ^ (-par.β) = _
-        rw [hmesh_rpow, mul_assoc, ← Real.rpow_add hh]; congr 2; ring
+        rw [hmesh_rpow, mul_assoc, ← Real.rpow_add hh]; congr 2
       exact h1.trans (mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith)) (by positivity))
     have hrpow_split : h ^ (e / 2 - e / 640 + e / 5120) =
@@ -1887,7 +1887,7 @@ theorem slot_nested_gates_and_clock_weighted
       _ = (8 * 128 / 33 : ℝ) * R_supp * h ^ (e / 5120) := by
         rw [hrpow_split, hscaleW']
         have hpos' : h ^ (e / 2 - e / 640) ≠ 0 := (Real.rpow_pos_of_pos hh _).ne'
-        field_simp [hpos']; ring
+        field_simp [hpos']
   have h2bχ_lt_w2 : 2 * (bχ : ℝ) < (w : ℝ) / 2 := by
     have h8 : 8 * ((bχ : ℝ) / (w : ℝ)) ≤ 1 := by
       have hsp := (fixedSourceThreshold_spec (K := (64 * 128 / 33 : ℝ) * R_supp) (ε := e / 5120)
@@ -1975,7 +1975,7 @@ theorem slot_nested_gates_and_clock_weighted
     | zero => simp [historyVisitRadius]
     | succ l ih => exact ih.trans (history_visit_radius l).2.2.le
   have hgate_ann (m : ℕ) (x : X) (hx : x ∈ tsupport (fderiv ℝ (gate m))) : (R_ann : ℝ) ≤ dist x c := by
-    by_contra hlt; push_neg at hlt
+    by_contra hlt; push Not at hlt
     have hnorm_lt : ‖ρ • siteOffset d₀ x c‖ < 1 / 4 := by
       rw [siteOffset, norm_smul, norm_smul, Real.norm_of_nonneg hρ_pos.le,
         Real.norm_of_nonneg (inv_nonneg.mpr d₀.property.le), ← mul_assoc, ← dist_eq_norm]
@@ -2287,14 +2287,8 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     reference_hermite_geometry site o N₁ (registeredStressCoordinateMetric n)
       (P.window ∩ e.target) (P.window ∩ e.target) (P.openWindow.inter e.open_target)
       Subset.rfl (inter_subset_left.trans P.inDomain) hpaid_Ω w fitW geo
-  have hgeoRef_cb2 : PhysicalSourceRowGeometry j site.σ (site.reference ∘ (e.symm : X → M))
-      N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n - n)))
-      (P.window ∩ e.target) (closedBall c (2 * (bχ : ℝ))) w 1 (hgrade 0 + 1)
-      ((s_scale : ℝ) ^ 2 * cG) ((s_scale : ℝ) * G₀)
-      ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead N₁.stress l‖) * B_row)
-      (1 + I_row) 2 1 := by
-    rw [← stress, ← hscale]
-    exact physicalSourceRowGeometry_mono_sample_order_w hgeoRef_full hcb2_P hord
+  have hgeoRef_cb2 := physicalSourceRowGeometry_mono_sample_order_w hgeoRef_full hcb2_P hord
+  rw [stress, hscale] at hgeoRef_cb2
   have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
   have hsrc0 : 0 ≤ src_val := src.value_nonneg site.positive.le hδpos.le _ i.val
   have hM_w0 : 0 ≤ C_row_u * src_val := mul_nonneg hCrow_u0 hsrc0
@@ -2324,7 +2318,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     hiter par P metricEq stress j_slot c hc t site.positive site.small cond hord paid w bχ u d R_ann
       fitW hw1 huw hubχ hu1 hd_le_s2u hu_over_w hu_over_Rann_pow hcb2_P hgeoRef_cb2 hfreq hbeta
       gate hgateReg hgateComp hgate_cb2 hgateNested hgateJet (fun m ↦ hgateAnn m.val)
-      O_room isOpen_ball hO_P ψ hψ_cb2 hψ_O hψ_flat extended.1 extended.2 hRsm hIsm hrowsZero
+      (O_dom := O_room) isOpen_ball hO_P ψ hψ_cb2 hψ_O hψ_flat extended.1 extended.2 hRsm hIsm hrowsZero
       hM_w0 (fun x hx ↦ hpt_to_u extended.1 hRjet_pt_d hPord_le_Preq x hx)
       (fun x hx ↦ hpt_to_u extended.2 hIjet_pt_d hPord_le_Preq x hx)
       () (2 : ℤ) (by norm_num) (fun _ : Unit ↦ fun y ↦ ξ (y - c)) (fun _ : Unit ↦ (u : ℝ) ^ 2) c
@@ -2339,10 +2333,16 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
   have hnf_M : ∀ m, 0 ≤ feed_M m := fun m ↦ mul_nonneg (hnf m) hM_w0
   have htail1 : ForcingJet grade₀ u univ univ (fun y ↦ inc (depth - 1) ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
-    rw [hinc_t1, zero_mul]; exact (ForcingJet.const _).increase (by simp)
+    rw [hinc_t1, zero_mul]
+    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
+    rw [h0]
+    exact (ForcingJet.const (0 : (N₁.row c).ker →L[ℝ] ℂ)).increase (by rw [norm_zero])
   have htail2 : ForcingJet grade₀ u univ univ (fun y ↦ inc depth ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
-    rw [hinc_t2, zero_mul]; exact (ForcingJet.const _).increase (by simp)
+    rw [hinc_t2, zero_mul]
+    have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
+    rw [h0]
+    exact (ForcingJet.const (0 : (N₁.row c).ker →L[ℝ] ℂ)).increase (by rw [norm_zero])
   have hgradeGeG : ∀ m : Fin (depth + 1), G_ord ≤ hgrade m.val := by
     intro m
     have hmono : Monotone (registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord) := by
@@ -2351,13 +2351,15 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
       have h1 : registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord l + 1 ≤
           registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (l + 1) := by simpa using hst.2.2.2
       omega
-    simpa [hgrade, registeredPrimaryOrder] using hmono (Nat.zero_le (depth + 1 - m.val))
+    exact hmono (Nat.zero_le (depth + 1 - m.val))
   have hgradeGe : ∀ m : Fin (depth + 1), grade_hi + 2 + 1 ≤ hgrade m.val := fun m ↦
     (le_max_left (grade_hi + 3) P_out).trans (hgradeGeG m)
   have hPgrade : ∀ m : Fin (depth + 1), P_out ≤ hgrade m.val := fun m ↦
     (le_max_right (grade_hi + 3) P_out).trans (hgradeGeG m)
-  have hord_grade₀ : grade₀ + 1 ≤ ord := by have h0 := hgradeGe 0; omega
-  have hG_ge_grade₀ : grade₀ ≤ G_ord := by dsimp only [G_ord, grade₀]; omega
+  have hg0_le_hi : grade₀ ≤ grade_hi := hgrade_ge
+  have h0_le : grade_hi + 3 ≤ hgrade 0 := hgradeGe 0
+  have hord_grade₀ : grade₀ + 1 ≤ ord := by omega
+  have hG_ge_grade₀ : grade₀ ≤ G_ord := by dsimp only [G_ord]; omega
   obtain ⟨U_edge, V_edge, hUsm, hVsm, hUsupp, hVsupp, hreps, hUsumSupp, hVsumSupp,
       hUsumSm, hVsumSm, err, hdef, herrJet⟩ :=
     delayed_placement_to_ownerStrainError_on_ball (depth := depth) j site par (by omega) o P
@@ -2421,8 +2423,8 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
   -- 6. Both global `SlowPair` on `O_room` AND pointwise attenuated `SlowPair` on `U_z`!
   have hL2_ge : grade_hi + 3 ≤ L₂ := (le_max_left (grade_hi + 3) P_out).trans (grade_le_rect2_snd_w grid hdepth2)
   have hpow3_ge1 : (1 : ℝ) ≤ site.amplitude ^ (-(3 : ℝ) * par.η) := by
-    rw [Real.rpow_neg site.positive.le]
-    exact one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)
+    rw [neg_mul, Real.rpow_neg site.positive.le]
+    exact (one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)).mpr
       (Real.rpow_le_one site.positive.le site.small (by linarith [par.eta_pos]))
   have hmk_pt_O (T_row : X → StrongDual ℝ S₀) (hTsm : ContDiffOn ℝ ∞ T_row (P.window ∩ e.target))
       (hTvan : ∀ y, ψ y = 0 → T_row y = 0)
@@ -2510,12 +2512,9 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
       (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n - n)))
       (P.window ∩ e.target) (P.window ∩ e.target) w 1 ord cG G₀ R₀ R_B F₀ E₀ := by
     rw [← stress]; exact geo
-  have hgeoRef_j : PhysicalSourceRowGeometry j site.σ (site.reference ∘ (e.symm : X → M)) N₁.frame
-      (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n - n)))
-      (P.window ∩ e.target) (P.window ∩ e.target) w 1 ord ((site.scale : ℝ) ^ 2 * cG) ((site.scale : ℝ) * G₀)
-      ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead N₁.stress l‖) * B_row) (1 + I_row) 2 1 := by
-    rw [← stress]; exact hgeoRef_full
-  have hord_slow : grade_hi + 2 + 2 ≤ ord := by have h0 := hgradeGe 0; omega
+  have hgeoRef_j := hgeoRef_full
+  rw [stress] at hgeoRef_j
+  have hord_slow : grade_hi + 2 + 2 ≤ ord := by omega
   have hK6_le : (6 : ℝ) ^ P_out * K_slow_raw ≤ (K_slow : ℝ) := by
     dsimp only [K_slow]; rw [Real.coe_toNNReal _ (le_max_left 0 _)]; exact le_max_right _ _
   have hK1_le : K_slow_raw ≤ (K_slow : ℝ) := by
@@ -2535,7 +2534,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     par N₁ j (registeredStressCoordinateMetric n) c (P.inDomain hc) stress hmet_c
     hgeo_j hgeoRef_j (P.openWindow.inter e.open_target) inter_subset_right isOpen_ball hO_P hO_P
     (hO_P.trans (inter_subset_left.trans P.inDomain)) hO_P hord_slow hubχ huw hu1 fitW hcG hG₀
-    hpaid_Ω β ξ hbeta hfreq carrier₀ hcar₀Sm (EqOn.refl _) extended.1 extended.2 hRsm hIsm
+    hpaid_Ω β ξ hbeta hfreq carrier₀ hcar₀Sm (fun _ _ ↦ rfl) extended.1 extended.2 hRsm hIsm
     gate (hgateComp 0) (hgate_held 0) (hgateReg 0).contDiffOn hoff0 hgrade hgradeGe hcut_O
     A_all B_all a_cov b_cov cost_d feed_eff hnc hnf_eff hsrc0 hCrow_u0 hR_O hI_O
     edgeBill (fun _ ↦ le_rfl) hprof_eff U_edge V_edge hUsm hVsm (hUsupp 0) (hVsupp 0) hreps_j
@@ -2557,7 +2556,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
         par N₁ j (registeredStressCoordinateMetric n) c (P.inDomain hc) stress hmet_c
         hgeo_j hgeoRef_j (P.openWindow.inter e.open_target) inter_subset_right isOpen_ball hO_P hO_P
         (hO_P.trans (inter_subset_left.trans P.inDomain)) hord_slow hubχ huw hu1 fitW hu_le_s2d hcG hG₀
-        hpaid_Ω β ξ hbeta hfreq carrier₀ hcar₀Sm (EqOn.refl _) extended.1 extended.2 hRsm hIsm
+        hpaid_Ω β ξ hbeta hfreq carrier₀ hcar₀Sm (fun _ _ ↦ rfl) extended.1 extended.2 hRsm hIsm
         gate (hgateComp 0) (hgate_held 0) (hgateReg 0).contDiffOn hoff0 hgrade hgradeGe hPgrade hcut_O
         A_all B_all a_cov b_cov cost_d feed_eff hnc hnf_eff hsrc0 hCrow_u0 hR_pt_O hI_pt_O
         edgeBill (fun _ ↦ le_rfl) hprof_eff U_edge V_edge hUsm hVsm (hUsupp 0) (hVsupp 0) hreps_j
