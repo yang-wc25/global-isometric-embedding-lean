@@ -247,14 +247,17 @@ private lemma atten_fullIntegerVelocityOperators_scale
     | none =>
       change actualVelocity (I := 𝓘(ℝ, E n)) (0 : M → E (criticalDim n)) (e.symm z) =
         c • actualVelocity (I := 𝓘(ℝ, E n)) (0 : M → E (criticalDim n)) (e.symm z)
-      rw [atten_actualVelocity_zero, smul_zero]
+      rw [atten_actualVelocity_zero]
+      ext v
+      simp
     | some j => exact ambientDerivative_const_rescale (W.weight.imagField j) (hImag j) c (e.symm z)
   unfold fullIntegerVelocityOperators
   dsimp only [scaleMixedWeight]
   rw [hvelR, hvelI]
   constructor <;>
-    (ext u; simp only [WeightCarrierTable.integer, ContinuousLinearMap.sub_apply, ContinuousLinearMap.smul_apply,
-      ContinuousLinearMap.comp_apply, smul_sub, smul_comm _ c]; rfl)
+    (ext u; simp only [WeightCarrierTable.integer, ContinuousLinearMap.coe_sub', Pi.sub_apply,
+      ContinuousLinearMap.coe_smul', Pi.smul_apply, ContinuousLinearMap.comp_apply,
+      smul_sub, smul_comm _ c]; rfl)
 
 /-- Scaling a `MixedPhysicalWeight` by `c ≥ 0` preserves `LetterAttenuatedVelocityWindow` with
 any rate dominating `c * rate.value`. -/
@@ -705,7 +708,7 @@ theorem sum_filter_option_slotLabel_eq
   rw [Finset.sum_filter, Finset.sum_filter, Fintype.sum_option]
   have hnone : key ∉ ((W.carriers φ «λ₀»).slotLabel none).support := by
     simp [LiftedWeightCarriers.slotLabel]
-  simp only [if_neg hnone, zero_add]
+  simp only [hnone, ↓reduceIte, zero_add]
   rfl
 
 /-- **Attenuated Folded-Source Seed at Singleton `{z}`**:
@@ -781,11 +784,21 @@ theorem quarticFoldedSourceRows_attenuated_seed
   have hrateVal : rate.value h δ τ i.val =
       Cst * cut.value h δ τ 0 *
         ((quarticGramSeedRate N R₁ R₂ R₃ i).plus (quarticGramSeedRate N R₁ R₂ R₃ i)).value h δ τ i.val := by
-    dsimp only [rate, foldedPhysicalSeedRate]
-    rw [show i.val = 0 + i.val from (zero_add _).symm,
-      ForcingSeedRate.value_times _ _ hh hδ τ 0 i.val,
-      show (0 : ℕ) = 0 + 0 from rfl,
-      ForcingSeedRate.value_times _ cut hh hδ τ 0 0, hfixed]
+    calc
+      rate.value h δ τ i.val
+          = ((ForcingSeedRate.fixed Cst.toNNReal).times cut).value h δ τ 0 *
+              ((quarticGramSeedRate N R₁ R₂ R₃ i).plus (quarticGramSeedRate N R₁ R₂ R₃ i)).value h δ τ i.val := by
+            dsimp only [rate, foldedPhysicalSeedRate]
+            simpa only [zero_add] using
+              ForcingSeedRate.value_times ((ForcingSeedRate.fixed Cst.toNNReal).times cut)
+                ((quarticGramSeedRate N R₁ R₂ R₃ i).plus (quarticGramSeedRate N R₁ R₂ R₃ i))
+                hh hδ τ 0 i.val
+      _ = Cst * cut.value h δ τ 0 *
+            ((quarticGramSeedRate N R₁ R₂ R₃ i).plus (quarticGramSeedRate N R₁ R₂ R₃ i)).value h δ τ i.val := by
+            rw [← hfixed]
+            congr 1
+            simpa only [zero_add] using
+              ForcingSeedRate.value_times (ForcingSeedRate.fixed Cst.toNNReal) cut hh hδ τ 0 0
   have hCallNN : 0 ≤ Call := by dsimp only [Call]; positivity
   have hcutNN : 0 ≤ cut.value h δ τ 0 := cut.value_nonneg hh.le hδ.le τ 0
   have hQsumNN : 0 ≤ w * Q m i + w * Q (-m) i :=
