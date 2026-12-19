@@ -100,6 +100,20 @@ theorem observedVelocityWindow_mono_width
   rw [hrat, one_pow, one_mul] at h1 h2
   exact ⟨h1, h2⟩
 
+/-- Lower the derivative order `N₁ ≤ N₂` of an `observedVelocityWindow` with ZERO change in rate. -/
+theorem observedVelocityWindow_lower_order
+    {κ : Type*} [DecidableEq κ]
+    {L : MixedPhysicalSite κ «ι» n M} {W : MixedPhysicalWeight κ n M}
+    {a : «ι»} {N₁ N₂ : ℕ} {v : Pos} {rate : ForcingSeedRate} {τ : ℝ} {prior : ℕ} {z : X}
+    (hle : N₁ ≤ N₂) (hobs : L.observedVelocityWindow W a N₂ v rate τ prior z) :
+    L.observedVelocityWindow W a N₁ v rate τ prior z := by
+  obtain ⟨O, fees, opO, memO, subO, htab, hpays⟩ := hobs
+  refine ⟨O, fees, opO, memO, subO, fun p => ?_, hpays⟩
+  have h1 := (htab p).1.change_width (v := v) hle Subset.rfl Subset.rfl
+  have h2 := (htab p).2.change_width (v := v) hle Subset.rfl Subset.rfl
+  rw [div_self v.property.ne', max_self, one_pow, one_mul] at h1 h2
+  exact ⟨h1, h2⟩
+
 /-- Band-0 coarse (`v = d₀ = √(h ^ blockExponent r)`) multi-letter slot return when every
 multi-letter word sits on Band 0 (`base.exponent = blockExponent r`). -/
 theorem band0_coarse_return_slots
@@ -617,6 +631,7 @@ theorem enlarged_zeroMean_stage1_return_window
         exact ⟨x, ⟨hx, hy⟩, rfl⟩
       have hamount : (u : ℝ) ^ 3 * f ≤ src₁.value site.amplitude site.δ (samp.β + samp.η) 1 *
           site.amplitude ^ (-(growth₁ : ℝ) * (samp.β + samp.η)) * (fixed₁ : ℝ) := by
+        dsimp only [Fin.castSucc_one] at amount
         rw [hparEq, hsrcPos] at amount
         exact amount
       obtain ⟨pay, first, second, spent⟩ :=
@@ -647,6 +662,7 @@ theorem enlarged_zeroMean_stage1_return_window
       exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, active, hball'⟩, spent⟩
     · obtain ⟨o, D₀, S₀, B₀, f, geo, supp, mask, paid, rows⟩ := hmixed a (Nat.lt_of_not_ge hs)
       have hpaid' : (src₁.times offer₁.2).Pays site.amplitude site.δ (samp.β + samp.η) 2 f := by
+        dsimp only [Fin.castSucc_one] at paid
         rw [hparEq, hsrcPos, hofferEq] at paid
         exact paid
       exact ⟨o, D₀, S₀, B₀, f, ⟨geo, supp⟩, rows,
@@ -666,9 +682,7 @@ theorem enlarged_zeroMean_stage1_return_window
       owner domain samples body (fun a => (rows a).1.1) (fun a => (rows a).1.2)
       feeA (fun a => (rows a).2.1) ((pricesOf K_unpad).chart 1) transition combined₁ (samp.β + samp.η) 2 b z hz spent
   have hzeroMean : A₁.output.weight.mean = 0 := by
-    change (finiteNormalMean Finset.univ A₁.mean.summands).field = 0
-    ext x
-    change (∑ u ∈ (Finset.univ : Finset (Fin A₁.mean.count)), (A₁.mean.summands u).field x) = 0
+    change (∑ u ∈ (Finset.univ : Finset (Fin A₁.mean.count)), (A₁.mean.summands u).field) = 0
     exact Finset.sum_eq_zero (fun u _ => False.elim (Nat.not_lt_zero _ (hcount ▸ u.isLt)))
   have hzeroPays : (K_unpad.mean 1).Pays site.amplitude site.δ (samp.β + samp.η) 2 0 :=
     ⟨le_rfl, (K_unpad.mean 1).value_nonneg site.positive.le hδPos.le _ _⟩
@@ -731,20 +745,22 @@ theorem hasLetterOrder_mono {κ : Type*} [DecidableEq κ] {W : MixedPhysicalWeig
 
 theorem hasLetterOrder_append_mono {κ : Type*} [DecidableEq κ] {W₁ W₂ : MixedPhysicalWeight κ n M}
     {k₁ k₂ k : ℕ} (h₁ : W₁.hasLetterOrder k₁) (h₂ : W₂.hasLetterOrder k₂)
-    (hle₁ : k₁ ≤ k) (hle₂ : k₂ ≤ k) : (appendMixedWeight W₁ W₂).hasLetterOrder k :=
-  (MixedPhysicalWeight.order_and_letters_of_sum W₁ W₂ (appendMixedWeight W₁ W₂)
-    (hasLetterOrder_mono h₁ hle₁) (hasLetterOrder_mono h₂ hle₂)
-    finSumFinEquiv.symm (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)).1
+    (hle₁ : k₁ ≤ k) (hle₂ : k₂ ≤ k) : (appendMixedWeight W₁ W₂).hasLetterOrder k := by
+  intro a
+  dsimp only [appendMixedWeight]
+  cases finSumFinEquiv.symm a with
+  | inl a₁ => exact hasLetterOrder_mono h₁ hle₁ a₁
+  | inr a₂ => exact hasLetterOrder_mono h₂ hle₂ a₂
 
 theorem hasOnlyLeftLabels_of_stage_palette
     {L : MixedPhysicalSite Reg «ι» n M} {U V Z : Weight} {i : Fin 3}
     (G : RegisteredGridSpectrum L U V Z i Cut)
     (hpalLeft : ∀ c, ∀ l ∈ G.palette c, ∃ k, l = Sum.inl k)
     (W : Weight) (hcnt : W.weight.count = G.count)
-    (hlab : ∀ a : Fin W.weight.count, W.label a = mixedGridLabel G.labels ⟨a.val, hcnt ▸ a.isLt⟩) :
+    (hlab : ∀ a : Fin W.weight.count, W.label a = mixedGridLabel G.labels ⟨a.val, lt_of_lt_of_eq a.isLt hcnt⟩) :
     Neon2TwoScale.HasOnlyLeftLabels W := by
   intro a k
-  let a' : Fin G.count := ⟨a.val, hcnt ▸ a.isLt⟩
+  let a' : Fin G.count := ⟨a.val, lt_of_lt_of_eq a.isLt hcnt⟩
   have hsel : mixedGridLabel G.labels a' ∈
       selectedReturnWordSet (G.palette (mixedGridCell G.labels a')) (i.val + 2)
         (G.body (mixedGridCell G.labels a')) (L.forcing U V Z i (G.origin (mixedGridCell G.labels a'))) :=
@@ -1291,7 +1307,7 @@ private theorem tb_stage0_split_and_velocities
     · have hlow₀ : ∀ a, 2 ≤ (mixedGridLabel G₀.labels a).support.card →
           (ratesₛ 0).words j β basis ({(mixedGridWord live_L G₀.labels G₀.origin geom₀ a).blank with seed := 1})
             (site.chart (mixedGridWord live_L G₀.labels G₀.origin geom₀ a).source) site.G site.slope site.amplitude order₀ :=
-        fun a ha => MixedInverseRates.words_lower (ratesₛ 0) (le_max_left order₀ J₂₀) (hmixed₀ a ha).1
+        fun a ha => MixedIntegerWord.Raw.forcingOrder (hmixed₀ a ha).1 (le_max_left order₀ J₂₀)
       have hpts₀ := twoBand_tables_of_words (q := q) j β basis G₀ origin coarse idx
         hbody₀ hmask₀ e hmeshSize hfitsCoarse geom₀ (ratesₛ 0) order₀
         hlow₀ (fun a ha => (hmixed₀ a ha).2.2.2.2.1) (fun a ha => (hmixed₀ a ha).2.2.2.2.2.2)
@@ -1317,7 +1333,7 @@ private theorem tb_stage0_split_and_velocities
         refine tb_band0_multiReceipts_of_split_germ (q := q) (t := (0 : Fin 2)) j β basis A₀ G₀ hspec
           geom₀ origin coarse idx hbody₀ hmask₀ hmeshSize J₂₁ P₁_J₂₀ ((bookOf K₁p).2 1) ((bookOf K₁p).2 2)
           (by rw [hparK1p]; exact hwidth) hgain0Cap hcoarseEq
-          (fun a ha => ⟨MixedInverseRates.words_lower (ratesₛ 0) (le_max_right order₀ J₂₀) (hmixed₀ a ha).1, (hmixed₀ a ha).2.1,
+          (fun a ha => ⟨MixedIntegerWord.Raw.forcingOrder (hmixed₀ a ha).1 (le_max_right order₀ J₂₀), (hmixed₀ a ha).2.1,
             (hmixed₀ a ha).2.2.2.1, (hmixed₀ a ha).2.2.2.2.1,
             by rw [hparK1p]; exact (hmixed₀ a ha).2.2.2.2.2.1, (hmixed₀ a ha).2.2.2.2.2.2⟩)
           (by rw [hparK1p]; exact hvelU_J₂₀) (fun h => by omega)
@@ -1371,7 +1387,7 @@ private theorem tb_stage0_split_and_velocities
       dsimp only [extra₀]; rw [hchartEq]
     rw [hextraEq] at h1
     exact h1.trans hearly.2.2.2.2.2.1
-  have hcoarsePos : (⟨Real.sqrt (site.amplitude ^ e),
+  have hcoarsePos : (⟨Real.sqrt (site.amplitude ^ blockExponent r),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
     Subtype.ext hcoarseEq.symm
   have hvelY_k (k : Fin 3) (hk : (0 : Fin 3) < k) :
@@ -1380,11 +1396,20 @@ private theorem tb_stage0_split_and_velocities
           ((bookOf middle₁).2 1) τ 1 z := by
     intro a z hz
     have hraw := enlarged_band0_coarse_return_read (q := q) (t := (0 : Fin 2)) j β basis site φ_L tune_L
-      r m₀ rawRates K₁p A₀ (by rw [hparK1p]; exact hactual₀) coverXP_L hroomsA₀ hovA₀ hmany
+      r m₀ rawRates K₁p A₀ (by dsimp only; rw [hparK1p]; exact hactual₀) coverXP_L hroomsA₀ hovA₀ hmany
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
       (by rw [hparK1p]; exact hwidth) R_harm fixed₀ twoBandDrivenGrowth hrecStd₀ k hk a z hz
     dsimp only at hraw
-    rw [hparK1p, hcoarsePos, hfeeEq₀] at hraw
+    rw [hparK1p, hcoarsePos] at hraw
+    change live_L.observedVelocityWindow A₀.output a (quarticFeedbackSourceOrder m₀ depthₛ k) coarse
+      ((K₁p.mean 0).plus ((ForcingSeedRate.fixed ((pricesOf K₁p).chart 0)).times
+        ((cellCount₀.times rate₀).plus
+          (mixedActiveSeedRate 2 (pricesOf K₁p).primaryCount (ForcingSeedRate.fixed cutsₛ)
+            (((bookOf K₁p).1 0).positiveRate.times
+              (prepaidGridReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis
+                (ratesₛ 0) (quarticFeedbackBase m₀ depthₛ 0) depthₛ ((pricesOf K₁p).det 0)).2)))))
+      τ 1 z at hraw
+    rw [hfeeEq₀] at hraw
     exact hraw
   have hvelY₁_d0 := hvelY_k 1 (by decide)
   have hvelY₂_fine : ∀ a z, z ∈ site.obs a →
@@ -1400,7 +1425,9 @@ private theorem tb_stage0_split_and_velocities
       (by rw [hparK1p]; exact hloss) origin coarse idx hinjA₀ hsrcBodyA₀
       (by rw [hparK1p]; exact hwidth) R_harm J₂₁ fixed₀_J₂₁ twoBandDrivenGrowth mixedRate₀_J₂₁
       hrecJ₂₁ hmultiJ₂₁ a z hz
-    simpa only [hparK1p, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] using hraw
+    dsimp only at hraw
+    rw [hparK1p, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] at hraw
+    exact hraw
   have hvelY_J₂₁_d0 : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₀.output a J₂₁ coarse P₂_J₂₁ τ 1 z := by
     intro a z hz
@@ -1435,7 +1462,7 @@ private theorem tb_stage0_split_and_velocities
     rw [enlargedBand0HighOrderModeRate_eq_pre] at hmodeLoss
     have hslot1Eq : ((bookOf K₁p).2 1).loss = ((bookOf cost₁).2 1).loss := congrArg ForcingSeedRate.loss hearly.2.2.1
     change max meanRate₀_J₂₁.loss modeRate₀_J₂₁.loss ≤ _
-    rw [hMean0Loss, max_eq_right bot_le, ← hslot1Eq]
+    rw [hMean0Loss, max_eq_right (zero_le _), ← hslot1Eq]
     exact hmodeLoss
   exact ⟨A₀, hA₀spec, hA₀ord, hA₀car, hleftY, hvelY₁_d0, hvelY₂_fine, hvelY_J₂₁_d0, hP₂Loss⟩
 
@@ -1626,7 +1653,7 @@ private theorem tb_stage1_split_and_velocities
     · have hlow₁ : ∀ a, 2 ≤ (mixedGridLabel G₁.labels a).support.card →
           (ratesₛ 1).words j β basis ({(mixedGridWord live_L G₁.labels G₁.origin geom₁ a).blank with seed := 1})
             (site.chart (mixedGridWord live_L G₁.labels G₁.origin geom₁ a).source) site.G site.slope site.amplitude order₁ :=
-        fun a ha => MixedInverseRates.words_lower (ratesₛ 1) (le_max_left order₁ J₂₁) (hmixed₁ a ha).1
+        fun a ha => MixedIntegerWord.Raw.forcingOrder (hmixed₁ a ha).1 (le_max_left order₁ J₂₁)
       have hpts₁ := twoBand_tables_of_words (q := q) j β basis G₁ origin coarse idx
         hbody₁ hmask₁ e hmeshSize hfitsCoarse geom₁ (ratesₛ 1) order₁
         hlow₁ (fun a ha => (hmixed₁ a ha).2.2.2.2.1) (fun a ha => (hmixed₁ a ha).2.2.2.2.2.2)
@@ -1657,7 +1684,7 @@ private theorem tb_stage1_split_and_velocities
         refine tb_band0_multiReceipts_of_split_germ (q := q) (t := (1 : Fin 2)) j β basis A₁ G₁ hspec
           geom₁ origin coarse idx hbody₁ hmask₁ hmeshSize J₂ P₁_J₂₀ P₂_J₂₁ ((bookOf mid₁p).2 2)
           (by rw [hparMid]; exact hwidth) hgain1Cap hcoarseEq
-          (fun a ha => ⟨MixedInverseRates.words_lower (ratesₛ 1) (le_max_right order₁ J₂₁) (hmixed₁ a ha).1, (hmixed₁ a ha).2.1,
+          (fun a ha => ⟨MixedIntegerWord.Raw.forcingOrder (hmixed₁ a ha).1 (le_max_right order₁ J₂₁), (hmixed₁ a ha).2.1,
             (hmixed₁ a ha).2.2.2.1, (hmixed₁ a ha).2.2.2.2.1,
             by rw [hparMid]; exact (hmixed₁ a ha).2.2.2.2.2.1, (hmixed₁ a ha).2.2.2.2.2.2⟩)
           (by rw [hparMid]; exact hvelU_J₂₁) (fun _ => by rw [hparMid]; exact hvelY_J₂₁)
@@ -1694,7 +1721,7 @@ private theorem tb_stage1_split_and_velocities
     rw [hA₁spec]; exact hsrcBody₁
   have hrecStd₁ := pkg₁.hreceiptStd A₁ hA₁spec hret₁
   have hrecJ₂ := pkg₁.hreceiptJ₂ A₁ hA₁spec hret₁
-  have hcoarsePos : (⟨Real.sqrt (site.amplitude ^ e),
+  have hcoarsePos : (⟨Real.sqrt (site.amplitude ^ blockExponent r),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = coarse :=
     Subtype.ext hcoarseEq.symm
   -- Unpadded Stage-1 fine-width velocity window (`A₁.mean.count = 0`)!
@@ -1705,7 +1732,9 @@ private theorem tb_stage1_split_and_velocities
       mid₁p middle₁ samp hparMid
       hearly.2.2.2.2.2.2.1 rfl rfl rfl hCnt R_harm fixed₁ twoBandDrivenGrowth hgrowth A₁ hA₁cnt hactual₁
       coverXP_L hroomsA₁ hovA₁ hmany hloss origin coarse idx hinjA₁ hsrcBodyA₁ hwidth hrecStd₁ a z hz
-    simpa only [hcoarsePos] using hraw
+    dsimp only at hraw
+    rw [hcoarsePos] at hraw
+    exact hraw
   have hvelZ₂_fine : ∀ a z, z ∈ site.obs a →
       live_L.observedVelocityWindow A₁.output a order₂ meshFine ((bookOf last₁).2 2) τ 2 z :=
     fun a z hz => observedVelocityWindow_mono_width live_L A₁.output a order₂ hfitsFine _ τ 2 z
@@ -1719,7 +1748,9 @@ private theorem tb_stage1_split_and_velocities
       (by rw [hparMid]; exact hloss) origin coarse idx hinjA₁ hsrcBodyA₁
       (by rw [hparMid]; exact hwidth) R_harm J₂ fixed₁_J₂ twoBandDrivenGrowth mixedRate₁_J₂
       hrecJ₂ hmultiJ₂ a z hz
-    simpa only [hparMid, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] using hraw
+    dsimp only at hraw
+    rw [hparMid, hcoarsePos, enlargedBand0HighOrderModeRate_eq_pre] at hraw
+    exact hraw
   -- Exact loss bound via UNPADDED `middle₁` (ZERO padding contamination!)
   have hP₃Loss : P₃_J₂.loss ≤ ((bookOf cost₁).2 2).loss := by
     have hP3Eq : P₃_J₂ = enlargedBand0HighOrderModeRatePre (q := q) j β basis site.atlas win r m₀ rawRates
@@ -1870,10 +1901,30 @@ theorem twoTierBaseCost_invariants (n r m₀ : ℕ) (C_prim C_cnt L_cnt C_mean0 
   intro K depthₛ
   refine ⟨rfl, rfl, ?_, fun _ => by norm_num [K, twoTierBaseCost],
     fun _ => by norm_num [K, twoTierBaseCost], fun _ => le_rfl⟩
-  change ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤
-    ((if (1 : Fin 2) = 0 then _ else _ : ForcingSeedRate)).loss
-  simp only [show (1 : Fin 2) ≠ 0 by decide, ite_false]
-  exact le_rfl
+  unfold K twoTierBaseCost
+  simp only [show (1 : Fin 2) ≠ 0 by decide, ↓reduceIte, le_rfl]
+
+/-- Opaque dependent transport of `MaterialGridMeanData` along a demand tensor equality,
+avoiding `isDefEq` unfolding of large local `let` contexts. -/
+theorem transport_demand_meanData_value
+    {Reg' «ι» M : Type*} {S : Type} {n q : ℕ} [DecidableEq Reg']
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (site : MixedPhysicalSite Reg' «ι» n M)
+    (phase : Reg' → M → ℝ) (wave : Reg' → ℝ)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (cost : NativeGridSeedCosts)
+    (U V Z : MixedPhysicalWeight Reg' n M) (i : Fin 3)
+    {T₁ T₂ : Reference.Draft.SymTensor n M} (hEq : T₁ = T₂)
+    (m : MaterialGridMeanData (q := q) j β basis ({ site with demand := T₁ }) phase wave r m₀ rawRates cost U V Z i) :
+    ∃ m' : MaterialGridMeanData (q := q) j β basis ({ site with demand := T₂ }) phase wave r m₀ rawRates cost U V Z i,
+      ∀ a z, m'.value a z = m.value a z := by
+  subst hEq
+  exact ⟨m, fun _ _ => rfl⟩
 
 /-- **Complete Enlarged-Room Two-Band Driven Closure**:
 Takes Band-0 `U` (Stage 0) + Band-0 `x = e` carriers (high order `max order_i J₂_i`)
@@ -2180,9 +2231,11 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
   have hdetAll := hmeshPack.2.2.2.1
   have hdetCross := hmeshPack.2.2.2.2
   have hord10 : order₁ ≤ order₀ := by
-    dsimp only [order₀, order₁, quarticFeedbackSourceOrder, quarticFeedbackBase]; omega
+    dsimp only [order₀, order₁, quarticFeedbackSourceOrder, quarticFeedbackBase]
+    simp only [Fin.val_zero, Fin.val_one]; omega
   have hord21 : order₂ ≤ order₁ := by
-    dsimp only [order₁, order₂, quarticFeedbackSourceOrder, quarticFeedbackBase]; omega
+    dsimp only [order₁, order₂, quarticFeedbackSourceOrder, quarticFeedbackBase]
+    simp only [Fin.val_one, Fin.val_two]; omega
   have hτnn : 0 ≤ τ := add_nonneg samp.beta_pos.le samp.eta_pos.le
   have hvelU₁_d0 : ∀ a z, z ∈ site.obs a → live_L.observedVelocityWindow U a order₁ coarse ((bookOf cost₁).2 0) τ 0 z :=
     fun a z hz => observedVelocityWindow_lower_order hord10 (hvelU₀_d0 a z hz)
@@ -2212,7 +2265,9 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
       (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hAK1p (hsiteFull.trans hEK1p) hgain0Cap hinjCuts hpartSpec.2.2.1
       (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-      (fun c => by simpa [occupiedFeedbackPalette] using (hG₀spec.2.2 c).2)
+      (fun c => by
+        change G₀.palette c = U.occupiedLetters (tsupport (part c))
+        simpa [occupiedFeedbackPalette] using (hG₀spec.2.2 c).2)
       hpartWin₀ hrooms₀ hcarrier0 hvelU₀_d0 hvelU_J₂₀_d0 hMean0_J₂₁
   -- 3. Stage 1 (`G₁ = thirdPriceGrid`, `x = e`, zero-mean) + UNPADDED & `J₂` returns
   let G₁ := thirdPriceGrid live_L U A₀.output coverU hA₀ord (fun c : Cuts => c.val.1) part
@@ -2231,7 +2286,9 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
       (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hAmid1p (hsiteFull.trans hEmid1p) hgain1Cap hinjCuts hpartSpec.2.2.1
       (fun _ => rfl) (fun _ => rfl) (fun _ => rfl)
-      (fun c => by simpa [occupiedFeedbackPalette] using (hG₁spec.2.2 c).2)
+      (fun c => by
+        change G₁.palette c = U.occupiedLetters (tsupport (part c)) ∪ A₀.output.occupiedLetters (tsupport (part c))
+        simpa [occupiedFeedbackPalette] using (hG₁spec.2.2 c).2)
       hpartWin₀ hrooms₁ hcarrier1 hvelU₁_d0 hvelY₁_d0 hvelU_J₂₁_d0 hvelY_J₂₁_d0
   -- 4. Global unit `ForcingJet J₂ coarse` on `A_tight⁻¹ • E_40`!
   have hgramLoss : (quarticGramSeedRate J₂ P₁_J₂₀ P₂_J₂₁ P₃_J₂ 2).loss ≤ L_std :=
@@ -2309,10 +2366,13 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
           tsupport (part (mixedGridCell A_R.spectrum.labels a)) := by
       intro a
       obtain ⟨_, _, _, _, _, _, hsub1, hsub2, _⟩ := hslots a (hRge2 a)
-      have hpartEq : (A_R.spectrum.partition (mixedGridCell A_R.spectrum.labels a) : M → ℝ) =
-          (part (mixedGridCell A_R.spectrum.labels a) : M → ℝ) := by
-        rw [hRspec]; rfl
-      exact hsub1.trans (hsub2.trans (by rw [hpartEq]; exact Set.Subset.rfl))
+      have hpartEq : ∀ (G' : RegisteredGridSpectrum live_both U P U 1 Cuts),
+          G' = twoScaleCrossSpectrum live_both U P coverU_both coverP
+            (fun c : Cuts => c.val.1) part
+            (physicalGridPartition_in_chart live_both origin coarse box enough) →
+          ∀ c : Cuts, (G'.partition c : M → ℝ) = (part c : M → ℝ) := by
+        rintro _ rfl c; rfl
+      exact hsub1.trans (hsub2.trans (by rw [hpartEq A_R.spectrum hRspec]; exact Set.Subset.rfl))
     have hpalSub : ∀ c : Cuts, A_R.spectrum.palette c ⊆
         fourierCellPrimaryPalette live_both U coverU_both c.val.1
           (nativeGridPaletteWindow live_both origin coarse c.val.1 c.val.2) ∪
@@ -2333,21 +2393,18 @@ theorem physicalQuarticPacketSolve_of_twoBand_enlarged_driven
       (hvelZ₂_both a z hz) (hvelR_2 a z hz)
     exact observedVelocityWindow_mono_rate hdom.2.2.2.2.2.2.2.2.2.2.2.1 hdom.2.2.2.2.2.2.2.2.2.2.2.2 hτnn happ
   -- 8. Stage-2 `mean₂` and enlarged-room `A_{U_4}` on `live_both` (`K₂f`)
-  have hT_eq : mixedFourthZeroTensor live_both U A₀.output A₁.output =
-      mixedFourthZeroTensor live_L U A₀.output A₁.output :=
-    mixedFourthZeroTensor_mergeLeftRight site φ_L φ_R tune_L tune_R U A₀.output A₁.output
-      hleftLabelsU hleftY hleftZ
-  have mean₀_both : MaterialGridMeanData (q := q) j β basis
-      ({ site with demand := (smulSymTensor A_tight⁻¹ (mixedFourthZeroTensor live_both U A₀.output A₁.output)) })
-      φ_both tune_both r m₀ rawRates rawCost₀ P₀ V₀ Z₀ 0 := by
-    rw [hT_eq]; exact mean₀_R
+  have hT_eq : smulSymTensor A_tight⁻¹ (mixedFourthZeroTensor live_L U A₀.output A₁.output) =
+      smulSymTensor A_tight⁻¹ (mixedFourthZeroTensor live_both U A₀.output A₁.output) :=
+    congrArg (smulSymTensor A_tight⁻¹)
+      (mixedFourthZeroTensor_mergeLeftRight site φ_L φ_R tune_L tune_R U A₀.output A₁.output
+        hleftLabelsU hleftY hleftZ).symm
+  obtain ⟨mean₀_both, hveq₀⟩ := transport_demand_meanData_value (q := q) j β basis site φ_both tune_both
+    r m₀ rawRates rawCost₀ P₀ V₀ Z₀ 0 hT_eq mean₀_R
   have hval₀_both : ∀ a z, z ∈ live_both.obs a →
       site.amplitude * mean₀_both.value a z ≤
         (C_M : ℝ) * (site.amplitude ^ (1 - (0 : ℝ)) * site.δ ^ (-3 / 2 : ℝ)) := by
     intro a z hz
-    have hveq : mean₀_both.value a z = mean₀_R.value a z := by
-      dsimp only [mean₀_both]; cases hT_eq; rfl
-    rw [hveq]; exact hval₀ a z hz
+    rw [hveq₀ a z]; exact hval₀ a z hz
   let mean₂ : MaterialGridMeanData (q := q) j β basis site φ_both tune_both r m₀ rawRates K₂f
       U (appendMixedWeight A₀.output P) (appendMixedWeight A₁.output A_R.output) 2 :=
     twoTier_stage2_meanData_of_aux (q := q) j β basis site φ_both tune_both r m₀ rawRates
