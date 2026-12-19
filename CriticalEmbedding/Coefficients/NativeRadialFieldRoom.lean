@@ -157,6 +157,8 @@ private abbrev radialBasePoint (p : Model × (Z₀ × ℝ)) : Model × Z₀ := (
 
 private abbrev radialFactor (p : Model × (Z₀ × ℝ)) : ℝ := 1+p.2.2
 
+set_option diagnostics true in
+set_option maxHeartbeats 400000 in
 /-- The native physical pencil on the product of its angular chart and
 one independent positive radial coordinate. The Hessian dilates with
 the phase. A reciprocal change of the two real kernel frames keeps the
@@ -392,6 +394,8 @@ theorem nativeRadialLaw_angular {k : ℕ} (μ : Measure (NativeMarkSource 96 k))
     nativeRadialLaw_joint μ K hK,Measure.map_fst_prod,Measure.restrict_apply_univ,
     nativeRadialInterval_mass,one_smul]
 
+set_option diagnostics true in
+set_option maxHeartbeats 400000 in
 /-- Elect the joint sheet before the spatial Gaussian plans are selected.
 Its column descends pointwise to the old angular mark, while its phase
 runs over an actual interval of length `r` on every directional fiber. -/
