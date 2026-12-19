@@ -43,7 +43,7 @@ set_option maxHeartbeats 1600000
 
 open Set Function Filter Metric MeasureTheory MvPolynomial Matrix Manifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal Manifold
+open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal Manifold ComplexOrder MatrixOrder
 
 namespace CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
 
@@ -608,7 +608,7 @@ theorem primary_attenuated_observed_velocity_of_native_jets
     intro a ha
     have hKeyEq : key = keyOf a := by
       rw [hLab a] at ha
-      simpa [Finsupp.support_single_ne_zero] using ha
+      simpa [Finsupp.support_single] using ha
     dsimp only [list, Option.elim']
     split_ifs
     · dsimp only [modeFee]

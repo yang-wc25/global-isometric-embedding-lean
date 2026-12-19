@@ -733,6 +733,7 @@ theorem dist_nearest_physicalLatticeSite_le (c : X) (r : Pos) :
     _ = Real.sqrt (n : ℝ) * (r : ℝ) := by
         rw [Real.sqrt_mul (Nat.cast_nonneg n), Real.sqrt_sq hr.le]
 
+omit [DecidableEq σ] in
 /-- Rescaling `PhysicalAngularSpatialQuadrature.exists_joint_angular_spatial_price` to an
 arbitrary room center `c`, room scale `w > 0`, and room-scale bump `χ_room(z) = χ_unit((z - c)/w)`.
 The early constants `A, E ≥ 0` depend ONLY on `(μ, coords, a, cap, R_cut, c_gauss, P, N, J)`
@@ -755,8 +756,8 @@ theorem exists_rescaled_joint_angular_spatial_price
         ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ M * Real.exp (-c_gauss * ‖y‖ ^ 2)) →
       let sites := physicalLatticeSites (tsupport χ) cχ r
       ∀ L : ℕ,
-      ∀ R : ∀ i : ↥sites, PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L,
-      ∀ R_def : PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L,
+      ∀ R : ∀ _i : ↥sites, PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L,
+      ∀ _R_def : PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L,
       ∀ ρ ∈ Icc (0 : ℝ) cap,
       let key := fun θ => a + ρ • angularVector coords θ
       ∀ x : X, ∀ k ≤ J,

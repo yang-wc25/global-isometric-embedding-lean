@@ -47,7 +47,7 @@ set_option maxHeartbeats 1600000
 
 open Set Function Filter Metric MeasureTheory MvPolynomial Matrix Manifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal Manifold
+open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal Manifold ComplexOrder MatrixOrder
 
 namespace CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
 
@@ -567,7 +567,7 @@ theorem transport_gaussian_envelope_decay (n P L : ℕ) :
         _ = (2 : ℝ) ^ P * 1 := (mul_one _).symm
         _ ≤ (2 : ℝ) ^ P * (1 + ‖y‖ ^ P) :=
             mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (pow_nonneg (norm_nonneg _) P)) (by positivity)
-    · push_neg at hy
+    · push Not at hy
       calc
         (1 + ‖y‖) ^ P ≤ (2 * ‖y‖) ^ P := pow_le_pow_left₀ (by positivity) (by linarith) P
         _ = (2 : ℝ) ^ P * ‖y‖ ^ P := mul_pow 2 ‖y‖ P
@@ -608,10 +608,10 @@ theorem gaussian_envelope_forcingJet_at_offset (n P L : ℕ) :
     GaussianPrimary.envelope_smooth.contDiffOn.of_le (by simp),
     div_nonneg hCpos.le hDenPos.le, fun k hk x hx => ?_⟩
   rcases mem_singleton_iff.mp hx with rfl
-  change (1 : ℝ) ^ k * ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) y‖ ≤
-    C_env / (1 + ‖y‖) ^ P
+  change (1 : ℝ) ^ k * ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) x‖ ≤
+    C_env / (1 + ‖x‖) ^ P
   rw [one_pow, one_mul, le_div_iff₀ hDenPos, mul_comm]
-  exact hDec k hk y
+  exact hDec k hk x
 
 /-- Pointwise attenuated `ForcingJet` for the scaled Gaussian envelope
 `x ↦ GaussianPrimary.envelope (GaussianPrimary.offset c d x)` at physical scale `d` on singleton
@@ -639,20 +639,19 @@ theorem gaussian_scaled_envelope_attenuated_jet (n P L : ℕ) :
       (fun y : E n => GaussianPrimary.envelope ((-(d : ℝ)⁻¹ • c) + (d : ℝ)⁻¹ • y)) := by
     funext y
     congr 1
-    simp only [GaussianPrimary.offset, smul_sub, sub_eq_neg_add, neg_smul]
-    abel
+    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm]
   have hAffJet := affine_material_source_jet isOpen_univ k
     (GaussianPrimary.envelope_smooth.contDiffOn.of_le (by simp))
-    (-(d : ℝ)⁻¹ • c) (d : ℝ)⁻¹ z (mem_univ _)
-  have hArgEq : (-(d : ℝ)⁻¹ • c) + (d : ℝ)⁻¹ • z = GaussianPrimary.offset c (d : ℝ) z := by
-    simp only [GaussianPrimary.offset, smul_sub, sub_eq_neg_add, neg_smul]; abel
+    (-(d : ℝ)⁻¹ • c) (d : ℝ)⁻¹ x (mem_univ _)
+  have hArgEq : (-(d : ℝ)⁻¹ • c) + (d : ℝ)⁻¹ • x = GaussianPrimary.offset c (d : ℝ) x := by
+    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm]
   rw [hFunEq, hAffJet, hArgEq, norm_smul, Real.norm_of_nonneg (pow_nonneg (inv_nonneg.mpr hdPos.le) k)]
   have hCancel : (d : ℝ) ^ k * ((d : ℝ)⁻¹ ^ k *
-      ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) (GaussianPrimary.offset c (d : ℝ) z)‖) =
-      ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) (GaussianPrimary.offset c (d : ℝ) z)‖ := by
+      ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) (GaussianPrimary.offset c (d : ℝ) x)‖) =
+      ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) (GaussianPrimary.offset c (d : ℝ) x)‖ := by
     rw [← mul_assoc, ← mul_pow, mul_inv_cancel₀ hdPos.ne', one_pow, one_mul]
   rw [hCancel, le_div_iff₀ hDenPos, mul_comm, ← hNormOff]
-  exact hDec k hk (GaussianPrimary.offset c (d : ℝ) z)
+  exact hDec k hk (GaussianPrimary.offset c (d : ℝ) x)
 
 /-- Pointwise attenuated `ForcingJet` for `GaussianPrimary.positionAmplitude a c d` on `{z}`:
 combines `gaussian_envelope_forcingJet_at_offset`, `ForcingJet.product`, and
@@ -698,8 +697,8 @@ theorem single_letter_filter_card_le_one {«ι» Key : Type*} [Fintype «ι»] [
     rw [← hLab a]; exact (Finset.mem_filter.mp ha).2
   have hb' : key ∈ (Finsupp.single (keyOf b) 1).support := by
     rw [← hLab b]; exact (Finset.mem_filter.mp hb).2
-  have hka : key = keyOf a := by simpa [Finsupp.support_single_ne_zero] using ha'
-  have hkb : key = keyOf b := by simpa [Finsupp.support_single_ne_zero] using hb'
+  have hka : key = keyOf a := by simpa [Finsupp.support_single] using ha'
+  have hkb : key = keyOf b := by simpa [Finsupp.support_single] using hb'
   exact hInj (hka.symm.trans hkb)
 
 /-- **Zero-Overlap Single-Letter Attenuated Sum Bound**:
@@ -717,10 +716,12 @@ theorem single_letter_attenuated_sum_le {«ι» Key : Type*} [Fintype «ι»] [D
   have hCard : S.card ≤ 1 := single_letter_filter_card_le_one keyOf hInj label hLab key
   rcases Nat.le_one_iff_eq_zero_or_eq_one.mp hCard with h0 | h1
   · have hEmpty : S = ∅ := Finset.card_eq_zero.mp h0
+    change w * ∑ a ∈ S, fee a ≤ B
     rw [hEmpty, Finset.sum_empty, mul_zero]
     exact hB
   · obtain ⟨a, haEq⟩ := Finset.card_eq_one.mp h1
     have haMem : a ∈ S := haEq ▸ Finset.mem_singleton_self a
+    change w * ∑ a ∈ S, fee a ≤ B
     rw [haEq, Finset.sum_singleton]
     exact hEach a (Finset.mem_filter.mp haMem).2
 
@@ -797,7 +798,8 @@ theorem transport_neumann_and_quadrature_cap
     exact lt_min (lt_min (lt_min (lt_min c1.property c2.property) c3.property) c4.property) c5.property
   have hCapLe1 : capV ≤ 1 :=
     ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _)).trans hc1
-  refine ⟨hK1, ⟨capV, hCapPos⟩, hCapLe1, fun h hh hle d hdHi b hb ρ_sub => ?_⟩
+  refine ⟨hK1, ⟨capV, hCapPos⟩, hCapLe1, ?_⟩
+  intro h hh hle d hdHi b hb ρ_sub
   have hle1 : h ≤ (c1 : ℝ) := hle.trans ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _))
   have hle2 : h ≤ (c2 : ℝ) := hle.trans ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_right _ _))
   have hle3 : h ≤ (c3 : ℝ) := hle.trans (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _))
@@ -984,7 +986,8 @@ theorem transport_neumann_and_quadrature_cap_any_ratio
     exact lt_min (lt_min (lt_min (lt_min c1.property c2.property) c3.property) c4.property) c5.property
   have hCapLe1 : capV ≤ 1 :=
     ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _)).trans hc1
-  refine ⟨hK1, ⟨capV, hCapPos⟩, hCapLe1, fun h hh hle d b hFrac ρ_sub => ?_⟩
+  refine ⟨hK1, ⟨capV, hCapPos⟩, hCapLe1, ?_⟩
+  intro h hh hle d b hFrac ρ_sub
   have hle1 : h ≤ (c1 : ℝ) := hle.trans ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_left _ _))
   have hle2 : h ≤ (c2 : ℝ) := hle.trans ((((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_left _ _)).trans (min_le_right _ _))
   have hle3 : h ≤ (c3 : ℝ) := hle.trans (((min_le_left _ _).trans (min_le_left _ _)).trans (min_le_right _ _))
