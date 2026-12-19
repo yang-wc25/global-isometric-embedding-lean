@@ -97,8 +97,9 @@ theorem canonical_whitened_material_smooth_unconditional {n : ℕ} {Z κ ν : Ty
     have hU₀Ω : U₀ ⊆ Ω := inter_subset_left
     have hCentered : MapsTo (fun p => nativeForwardPoint (H p) (center p)) U₀ V₁ :=
       fun p hp => hU₂sub hp.2.2
-    have hInside : ∀ p ∈ U₀, ∀ y ∈ V₁, nativeBackPoint (H p) y ∈ O :=
-      fun p hp y hy => hProdSub ⟨hU₁sub hp.2.1, hV₁sub hy⟩
+    have hInside : ∀ p ∈ U₀, ∀ y ∈ V₁, nativeBackPoint (H p) y ∈ O := fun p hp y hy => by
+      have hmem : (p, y) ∈ U₁raw ×ˢ V₁raw := ⟨hU₁sub hp.2.1, hV₁sub hy⟩
+      exact hProdSub hmem
     have hLoc : SmoothColumnOn U₀ (fun p => Q p j (f p)) :=
       nativeMaterialOperator_smoothOn U₀ V₁ hU₀open hV₁open 1
         (fun p => whitenedHessian (H p))

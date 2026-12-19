@@ -123,7 +123,7 @@ theorem normalizedCoefficients_get_eq_head {«ι» ν κ : Type*} [Fintype «ι�
             (normalizedCoefficients Q R L B m U b S).get
               ⟨k, by rw [normalizedCoefficients_length]; exact hkLt⟩ := by
         simp only [normalizedCoefficients, List.get_eq_getElem, hk, List.getElem_cons_succ]
-      exact hStep.trans ((ih ⟨k, hkLt⟩).trans (hHeadCongr (by omega)))
+      exact hStep.trans ((ih ⟨k, hkLt⟩).trans (hHeadCongr (by dsimp only; omega)))
 
 /-- **Grade-Matched Parameter-Space Jet Bound for `normalizedCoefficients`**:
 Upgrades `exists_normalizedCoefficients_jet_bound` so entry `t : Fin (S + 1)` carries exact factor
