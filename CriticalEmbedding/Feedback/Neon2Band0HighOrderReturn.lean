@@ -439,7 +439,9 @@ theorem band0HighOrderModeRate_loss_le
       max (cost.mean t).loss
         (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ)
           (sourceₛ.times offerₛ.2)).loss := by
-    fin_cases t <;> rfl
+    fin_cases t <;>
+      (change max (cost.mean _).loss (0 + _ * _ + (0 + _)) =
+        max (cost.mean _).loss (0 + _ * _ + _); simp only [zero_add])
   rw [hBookSlot]
   change 0 + max (singleCount.times (band0HighOrderSingleRate sourceₛ J₂ fixed growth)).loss
     (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤ _
@@ -1148,15 +1150,13 @@ theorem enlarged_history_fine_return_loss
     push_cast at this
     exact this
   fin_cases t
-  · have hg0 : quarticFeedbackBase m₀ depthₛ 0 = m₀ + 2 * (depthₛ + 1) :=
-      (quarticFeedbackBase_values m₀ depthₛ).1
+  · have hg0 : grade₀ = m₀ + 2 * (depthₛ + 1) := (quarticFeedbackBase_values m₀ depthₛ).1
     apply NNReal.coe_le_coe.mp
     dsimp only [Fin.val_zero, zero_add]
     rw [hg0]
     push_cast
     linarith only [hCntR, hGrR, Nat.cast_nonneg (α := ℝ) m₀, Nat.cast_nonneg (α := ℝ) depthₛ]
-  · have hg1 : quarticFeedbackBase m₀ depthₛ 1 = m₀ + (depthₛ + 1) :=
-      (quarticFeedbackBase_values m₀ depthₛ).2.1
+  · have hg1 : grade₀ = m₀ + (depthₛ + 1) := (quarticFeedbackBase_values m₀ depthₛ).2.1
     apply NNReal.coe_le_coe.mp
     dsimp only [Fin.val_one]
     rw [hg1]
@@ -1204,7 +1204,9 @@ theorem enlargedBand0HighOrderModeRate_loss_le
       max (cost.mean t).loss
         (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ)
           (sourceₛ.times offerₛ.2)).loss := by
-    fin_cases t <;> rfl
+    fin_cases t <;>
+      (change max (cost.mean _).loss (0 + _ * _ + (0 + _)) =
+        max (cost.mean _).loss (0 + _ * _ + _); simp only [zero_add])
   rw [hBookSlot]
   change 0 + max ((enlargedHistoryCellRate «ι» n R_harm pricesₛ.primaryCount).loss + (sourceₛ.loss + growth))
     (mixedActiveSeedRate (t.val + 2) pricesₛ.primaryCount (ForcingSeedRate.fixed countₛ) mixedRate).loss ≤ _
