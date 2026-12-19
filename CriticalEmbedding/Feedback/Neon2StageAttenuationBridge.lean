@@ -1456,7 +1456,7 @@ theorem stage_cross_attenuated_return_window
       cases r with
       | mk c l =>
         change (⟨(0 : ℝ≥0) * 0 + c, max ((0 : ℝ≥0) + 0) l⟩ : ForcingSeedRate) = ⟨c, l⟩
-        simp only [mul_zero, zero_add, max_eq_right (zero_le l)]
+        simp only [mul_zero, zero_add, max_eq_right (zero_le : (0 : ℝ≥0) ≤ l)]
     exact hzero manyₛ
   have spent : manyₛ.Pays site.amplitude site.δ tauₛ 2 (∑ a ∈ active, feeA a) := by
     rw [← hcombEq]
