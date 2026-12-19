@@ -158,7 +158,7 @@ theorem linearIndependent_left_of_nativePhysicalSampleAt
   have hgram : (phaseRowGram T.1 T.2).PosDef := phys.2.2.2.2.2.2.1
   have hv0 : v = 0 := by
     by_contra hne
-    have hpos := hgram.2 hne
+    have hpos := hgram.dotProduct_mulVec_pos hne
     rw [hG0] at hpos
     exact lt_irrefl (0 : ℂ) hpos
   intro i
@@ -419,43 +419,74 @@ private theorem markHessianForm_smul_real {n : ℕ} (α : ℝ) (H : Matrix (Fin 
       α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part := by
   have hbil : materialPhaseBilinear (α • H) = α • materialPhaseBilinear H := by
     ext u v
-    simp only [materialPhaseBilinear, Matrix.smul_apply, ContinuousLinearMap.sum_apply,
+    simp only [materialPhaseBilinear, Matrix.smul_apply, _root_.sum_apply,
       ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply, _root_.smul_apply,
       Finset.smul_sum]
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [smul_comm, Finset.smul_sum]
-    refine Finset.sum_congr rfl fun l _ ↦ ?_
-    rw [smul_comm]
+    refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun l _ ↦ ?_
+    rw [smul_comm (v l) α, smul_comm (u i) α]
   ext u v
   rw [markHessianForm_apply, _root_.smul_apply, _root_.smul_apply, markHessianForm_apply,
     hbil, _root_.smul_apply, _root_.smul_apply, map_smul]
 
-private theorem markHessianForm_continuous {n : ℕ} (part : ℂ →L[ℝ] ℝ) :
+private theorem norm_markHessianForm_sub_le {n : ℕ} (H₁ H₂ : Matrix (Fin n) (Fin n) ℂ)
+    (part : ℂ →L[ℝ] ℝ) :
+    ‖markHessianForm H₁ (EuclideanSpace.equiv (Fin n) ℝ) part -
+      markHessianForm H₂ (EuclideanSpace.equiv (Fin n) ℝ) part‖ ≤
+      ‖part‖ * ∑ i : Fin n, ∑ l : Fin n, ‖H₁ i l - H₂ i l‖ := by
+  have hsum_nn : 0 ≤ ‖part‖ * ∑ i : Fin n, ∑ l : Fin n, ‖H₁ i l - H₂ i l‖ := by positivity
+  refine ContinuousLinearMap.opNorm_le_bound _ hsum_nn fun u ↦ ?_
+  refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hsum_nn (norm_nonneg u)) fun v ↦ ?_
+  have hsub : ((markHessianForm H₁ (EuclideanSpace.equiv (Fin n) ℝ) part -
+      markHessianForm H₂ (EuclideanSpace.equiv (Fin n) ℝ) part) u) v =
+      ∑ i : Fin n, ∑ l : Fin n,
+        (EuclideanSpace.equiv (Fin n) ℝ u i) *
+        ((EuclideanSpace.equiv (Fin n) ℝ v l) * part (H₁ i l - H₂ i l)) := by
+    simp only [_root_.sub_apply, markHessianForm_apply, materialPhaseBilinear,
+      _root_.sum_apply, ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.proj_apply,
+      map_sum, map_smul, smul_eq_mul, Finset.mul_sum, ← Finset.sum_sub_distrib, ← mul_sub, ← map_sub]
+  rw [hsub]
+  have hcoord (w : CriticalEmbedding.E n) (k : Fin n) : |EuclideanSpace.equiv (Fin n) ℝ w k| ≤ ‖w‖ := by
+    simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le w k
+  calc
+    ‖∑ i : Fin n, ∑ l : Fin n,
+        (EuclideanSpace.equiv (Fin n) ℝ u i) *
+        ((EuclideanSpace.equiv (Fin n) ℝ v l) * part (H₁ i l - H₂ i l))‖
+      ≤ ∑ i : Fin n, ∑ l : Fin n,
+          ‖(EuclideanSpace.equiv (Fin n) ℝ u i) *
+          ((EuclideanSpace.equiv (Fin n) ℝ v l) * part (H₁ i l - H₂ i l))‖ :=
+        (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ ↦ norm_sum_le _ _)
+    _ ≤ ∑ i : Fin n, ∑ l : Fin n, ‖u‖ * (‖v‖ * (‖part‖ * ‖H₁ i l - H₂ i l‖)) := by
+        refine Finset.sum_le_sum fun i _ ↦ Finset.sum_le_sum fun l _ ↦ ?_
+        rw [norm_mul, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs]
+        have hp : ‖part (H₁ i l - H₂ i l)‖ ≤ ‖part‖ * ‖H₁ i l - H₂ i l‖ := part.le_opNorm _
+        have h1 : |EuclideanSpace.equiv (Fin n) ℝ v l| * ‖part (H₁ i l - H₂ i l)‖ ≤
+            ‖v‖ * (‖part‖ * ‖H₁ i l - H₂ i l‖) :=
+          mul_le_mul (hcoord v l) hp (norm_nonneg _) (norm_nonneg v)
+        exact mul_le_mul (hcoord u i) h1 (mul_nonneg (abs_nonneg _) (norm_nonneg _)) (norm_nonneg u)
+    _ = ‖part‖ * (∑ i : Fin n, ∑ l : Fin n, ‖H₁ i l - H₂ i l‖) * ‖u‖ * ‖v‖ := by
+        simp only [← Finset.mul_sum]; ring
+
+private theorem continuous_norm_markHessianForm {n : ℕ} (part : ℂ →L[ℝ] ℝ) :
     Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦
-      markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part) := by
-  have hbil : Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦ materialPhaseBilinear H) := by
-    unfold materialPhaseBilinear
-    refine continuous_finsetSum _ fun i _ ↦ ?_
-    refine (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) ((Fin n → ℝ) →L[ℝ] ℂ)
-      (ContinuousLinearMap.proj i)).continuous.comp ?_
-    refine continuous_finsetSum _ fun l _ ↦ ?_
-    exact (ContinuousLinearMap.smulRightL ℝ (Fin n → ℝ) ℂ
-      (ContinuousLinearMap.proj l)).continuous.comp
-      ((continuous_apply l).comp (continuous_apply i))
-  let coord : CriticalEmbedding.E n →L[ℝ] (Fin n → ℝ) :=
-    (EuclideanSpace.equiv (Fin n) ℝ).toContinuousLinearMap
-  have h1 : Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦ (materialPhaseBilinear H).comp coord) :=
-    ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (Fin n → ℝ)
-      ((Fin n → ℝ) →L[ℝ] ℂ)).flip coord).continuous.comp hbil
-  have h2 : Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦
-      ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (Fin n → ℝ) ℂ).flip coord).comp
-        ((materialPhaseBilinear H).comp coord)) :=
-    ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) ((Fin n → ℝ) →L[ℝ] ℂ)
-      (CriticalEmbedding.E n →L[ℝ] ℂ))
-      ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (Fin n → ℝ) ℂ).flip coord)).continuous.comp h1
-  exact ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) (CriticalEmbedding.E n →L[ℝ] ℂ)
-      (StrongDual ℝ (CriticalEmbedding.E n)))
-    ((ContinuousLinearMap.compL ℝ (CriticalEmbedding.E n) ℂ ℝ) part)).continuous.comp h2
+      ‖markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part‖) := by
+  rw [continuous_iff_continuousAt]
+  intro H₀
+  have hbound : Continuous (fun H : Matrix (Fin n) (Fin n) ℂ ↦
+      ‖part‖ * ∑ i : Fin n, ∑ l : Fin n, ‖H i l - H₀ i l‖) :=
+    continuous_const.mul (continuous_finsetSum _ fun i _ ↦ continuous_finsetSum _ fun l _ ↦
+      (((continuous_apply l).comp (continuous_apply i : Continuous fun M : Matrix (Fin n) (Fin n) ℂ ↦ M i)).sub
+        continuous_const).norm)
+  have hzero : Tendsto (fun H : Matrix (Fin n) (Fin n) ℂ ↦
+      ‖part‖ * ∑ i : Fin n, ∑ l : Fin n, ‖H i l - H₀ i l‖) (𝓝 H₀) (𝓝 0) := by
+    simpa only [sub_self, norm_zero, Finset.sum_const_zero, mul_zero] using hbound.continuousAt.tendsto
+  change Tendsto (fun H ↦ ‖markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) part‖) (𝓝 H₀)
+    (𝓝 ‖markHessianForm H₀ (EuclideanSpace.equiv (Fin n) ℝ) part‖)
+  rw [Metric.tendsto_nhds] at hzero ⊢
+  intro ε hε
+  filter_upwards [hzero ε hε] with H hH
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)] at hH
+  rw [Real.dist_eq]
+  exact (abs_norm_sub_norm_le _ _).trans_lt ((norm_markHessianForm_sub_le H H₀ part).trans_lt hH)
 
 /-- Compact half-radius conditioning bounds for ONE template cell `k : T.centers` of a
 `ReferenceOutputRoom.SamplingTemplate` at full radius `r > 0`:
@@ -536,7 +567,9 @@ theorem cell_halfRadius_conditioning_bounds
   let _ : ProperSpace ((S →L[ℝ] Out) × (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)) := prod_properSpace
   let _ : ProperSpace Raw := prod_properSpace
   have hdist_raw (a b : Raw) : dist a b = ‖a - b‖ := by
-    simp only [Prod.dist_eq, Prod.norm_def, Prod.fst_sub, Prod.snd_sub, dist_eq_norm]
+    rcases a with ⟨⟨a1, a2⟩, a3, a4⟩
+    rcases b with ⟨⟨b1, b2⟩, b3, b4⟩
+    simp only [Prod.dist_eq, Prod.norm_def, Prod.mk_sub_mk, dist_eq_norm]
   have hr : 0 < r := T.positive
   have ck : ContinuousOn (room.shape packet) room.core :=
     room.continuousCarrier.clm_comp (cp.mono room.subset)
@@ -647,7 +680,8 @@ theorem cell_halfRadius_conditioning_bounds
     · exact ⟨1, zero_lt_one, fun p hp ↦ (hne ⟨p, hp⟩).elim⟩
   have hαH_cont : ContinuousOn (fun p ↦ p.2.2 • cell.hessian (ptOf p)) dom :=
     continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun l ↦
-      hα_cont.smul (((continuous_apply l).comp (continuous_apply i)).comp_continuousOn hhess_cont)
+      hα_cont.smul (((continuous_apply l).comp
+        (continuous_apply i : Continuous fun M : Matrix (Fin n) (Fin n) ℂ ↦ M i)).comp_continuousOn hhess_cont)
   -- 2a. Positive damping floor via `dom ×ˢ sphere 0 1`
   have hfloor_ex : ∃ floor : ℝ, 0 < floor ∧ ∀ p ∈ dom, ∀ u : CriticalEmbedding.E n,
       floor * ‖u‖ ^ 2 ≤
@@ -658,14 +692,26 @@ theorem cell_halfRadius_conditioning_bounds
     let qForm : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n → ℝ :=
       fun x ↦ markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM x.2 x.2
     have hqForm_cont : ContinuousOn qForm domS := by
-      have hH : ContinuousOn (fun x : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n ↦
-          markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM) domS :=
-        (markHessianForm_continuous Complex.imCLM).comp_continuousOn
-          (hαH_cont.comp continuous_fst.continuousOn fun _ hx ↦ hx.1)
-      have h1 : ContinuousOn (fun x : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n ↦
-          markHessianForm (x.1.2.2 • cell.hessian (ptOf x.1)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM x.2) domS :=
-        hH.clm_apply continuous_snd.continuousOn
-      exact h1.clm_apply continuous_snd.continuousOn
+      have heq : EqOn qForm (fun x ↦ ∑ i : Fin n, ∑ l : Fin n,
+          (EuclideanSpace.equiv (Fin n) ℝ x.2 i) *
+            ((EuclideanSpace.equiv (Fin n) ℝ x.2 l) *
+              Complex.imCLM ((x.1.2.2 • cell.hessian (ptOf x.1)) i l))) domS := fun x _ ↦ by
+        dsimp only [qForm]
+        rw [markHessianForm_apply]
+        simp only [materialPhaseBilinear, _root_.sum_apply, ContinuousLinearMap.smulRight_apply,
+          ContinuousLinearMap.proj_apply, map_sum, map_smul, smul_eq_mul, Finset.mul_sum]
+      refine ContinuousOn.congr ?_ heq
+      have hcoord (k : Fin n) : ContinuousOn (fun x : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n ↦
+          EuclideanSpace.equiv (Fin n) ℝ x.2 k) domS :=
+        ((continuous_apply k).comp ((EuclideanSpace.equiv (Fin n) ℝ).continuous.comp continuous_snd)).continuousOn
+      have hH_ent (i l : Fin n) : ContinuousOn (fun x : (Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) × CriticalEmbedding.E n ↦
+          Complex.imCLM ((x.1.2.2 • cell.hessian (ptOf x.1)) i l)) domS :=
+        Complex.imCLM.continuous.comp_continuousOn
+          ((((continuous_apply l).comp
+            (continuous_apply i : Continuous fun M : Matrix (Fin n) (Fin n) ℂ ↦ M i)).comp_continuousOn
+            hαH_cont).comp continuous_fst.continuousOn fun _ hx ↦ hx.1)
+      exact continuousOn_finsetSum _ fun i _ ↦ continuousOn_finsetSum _ fun l _ ↦
+        (hcoord i).mul ((hcoord l).mul (hH_ent i l))
     have hqForm_pos (p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) (hp : p ∈ dom)
         (u : CriticalEmbedding.E n) (hu : u ≠ 0) : 0 < qForm (p, u) := by
       have him : (phaseImaginaryWeight (cell.hessian (ptOf p))).PosDef := (hpt_phys p hp).2.2.2.2.1
@@ -675,14 +721,14 @@ theorem cell_halfRadius_conditioning_bounds
       have hpos_c : 0 < (star (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)) ⬝ᵥ
           ((phaseImaginaryWeight (cell.hessian (ptOf p))) *ᵥ
             (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)))).re :=
-        (Complex.pos_iff.mp (him.2 hu_vec)).1
+        (Complex.pos_iff.mp (him.dotProduct_mulVec_pos hu_vec)).1
       have heq_base : markHessianForm (cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u =
           (star (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)) ⬝ᵥ
             ((phaseImaginaryWeight (cell.hessian (ptOf p))) *ᵥ
               (fun i : Fin n ↦ ((EuclideanSpace.equiv (Fin n) ℝ u i : ℝ) : ℂ)))).re := by
         rw [markHessianForm_apply]
         simp only [materialPhaseBilinear, phaseImaginaryWeight, dotProduct, Matrix.mulVec,
-          ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
+          _root_.sum_apply, ContinuousLinearMap.smulRight_apply,
           ContinuousLinearMap.proj_apply, map_sum, map_smul, smul_eq_mul,
           Complex.re_sum, Finset.mul_sum, Pi.star_apply, Complex.star_def, Complex.conj_ofReal,
           Complex.ofReal_mul_re, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero,
@@ -711,6 +757,7 @@ theorem cell_halfRadius_conditioning_bounds
           conv_lhs => rw [hu_eq]
           dsimp only [qForm]
           simp only [map_smul, _root_.smul_apply, smul_eq_mul]; ring
+        change qForm x₀ * ‖u‖ ^ 2 ≤ qForm (p, u)
         rw [hscale_q]
         nlinarith [sq_nonneg ‖u‖]
     · refine ⟨1, zero_lt_one, fun p hp u ↦ ?_⟩
@@ -726,8 +773,9 @@ theorem cell_halfRadius_conditioning_bounds
     (fun p ↦ max
       ‖markHessianForm (p.2.2 • cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖
       ‖markHessianForm (p.2.2 • cell.hessian (ptOf p)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖)
-    (((markHessianForm_continuous Complex.imCLM).comp_continuousOn hαH_cont).norm.max
-     ((markHessianForm_continuous Complex.reCLM).comp_continuousOn hαH_cont).norm)
+    (continuous_max.comp_continuousOn
+      (((continuous_norm_markHessianForm Complex.imCLM).comp_continuousOn hαH_cont).prodMk
+       ((continuous_norm_markHessianForm Complex.reCLM).comp_continuousOn hαH_cont)))
   -- 2c. Frequency norm bound
   obtain ⟨freq, hfreq_pos, hfreq_bd⟩ := bound_on_dom
     (fun p ↦ ‖p.2.2 • src.chart (1, cell.angle (ptOf p))‖)
@@ -741,8 +789,9 @@ theorem cell_halfRadius_conditioning_bounds
     (fun p ↦ max
       ‖(radialGainFactor n p.2.2 / p.2.2)⁻¹ • cell.left (ptOf p) 0‖
       ‖(radialGainFactor n p.2.2 / p.2.2)⁻¹ • cell.left (ptOf p) 1‖)
-    (((hgain_cont.inv₀ hgain_ne).smul (hleft_cont 0)).norm.max
-     ((hgain_cont.inv₀ hgain_ne).smul (hleft_cont 1)).norm)
+    (continuous_max.comp_continuousOn
+      ((((hgain_cont.inv₀ hgain_ne).smul (hleft_cont 0)).norm).prodMk
+       (((hgain_cont.inv₀ hgain_ne).smul (hleft_cont 1)).norm)))
   -- Stage-A outputs are complete! Now refine Stage-A and solve Stage-B/C (`B_gram, B_comp`) for each `I_row ≥ 0`.
   refine ⟨floor, cap_ang, freq, Bβ, B_left, hfloor_pos, hcap_pos, hfreq_pos, hBβ_pos, hBleft_pos, ?_, ?_⟩
   · intro z hz w hw scale hscale t ht α hα
@@ -878,13 +927,14 @@ theorem cell_halfRadius_conditioning_bounds
         (nativePhysicalPair j met eb p.1.2.1 p.1.2.2 (src.chart (1, cell.angle (ptOf p)))
           (cell.right (ptOf p)) (cell.left (ptOf p))).2
       change (p.2.2 • G₀).PosDef
-      refine ⟨?_, fun {v} hv ↦ ?_⟩
+      apply Matrix.PosDef.of_dotProduct_mulVec_pos
       · ext a b
         simp only [Matrix.conjTranspose_apply, Matrix.smul_apply, Complex.real_smul, star_mul',
           Complex.star_def, Complex.conj_ofReal]
         rw [← Complex.star_def, hpd.1.apply b a]
         ring
-      · have hvp := Complex.pos_iff.mp (hpd.2 hv)
+      · intro v hv
+        have hvp := Complex.pos_iff.mp (hpd.dotProduct_mulVec_pos hv)
         have hmul : star v ⬝ᵥ ((p.2.2 • G₀) *ᵥ v) = (p.2.2 : ℂ) * (star v ⬝ᵥ (G₀ *ᵥ v)) := by
           simp only [Matrix.smul_mulVec, dotProduct_smul, Complex.real_smul]
         rw [hmul, Complex.pos_iff]
