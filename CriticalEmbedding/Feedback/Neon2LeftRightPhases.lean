@@ -163,12 +163,24 @@ theorem mixedFourthZeroForm_mergeLeftRight {idx : Type*} [Fintype idx]
           (L_both.phase o) (L_both.wavelength o)) (site.chart o) z w j =
         realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label
           (L_left.phase o) (L_left.wavelength o)) (site.chart o) z w j := by
-      intro j w; rw [hPtab]
+      intro j w
+      change realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label
+          (fun k z => mergeLeftRightPhases φ_L φ_R k ((site.chart o).symm z))
+          (mergeLeftRightWaves tune_L tune_R)) (site.chart o) z w j =
+        realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label
+          (fun k z => φ_L k ((site.chart o).symm z)) tune_L) (site.chart o) z w j
+      rw [hPtab]
     have hQvel : ∀ j w, realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label
           (L_both.phase o) (L_both.wavelength o)) (site.chart o) z w j =
         realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label
           (L_left.phase o) (L_left.wavelength o)) (site.chart o) z w j := by
-      intro j w; rw [hQtab]
+      intro j w
+      change realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label
+          (fun k z => mergeLeftRightPhases φ_L φ_R k ((site.chart o).symm z))
+          (mergeLeftRightWaves tune_L tune_R)) (site.chart o) z w j =
+        realVelocityCoefficients (WeightCarrierTable.integer Q.weight Q.label
+          (fun k z => φ_L k ((site.chart o).symm z)) tune_L) (site.chart o) z w j
+      rw [hQtab]
     have hL : jointLeftVelocity (B := Q.weight) (WeightCarrierTable.integer P.weight P.label
           (L_both.phase o) (L_both.wavelength o)) (site.chart o) z u =
         jointLeftVelocity (B := Q.weight) (WeightCarrierTable.integer P.weight P.label

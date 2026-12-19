@@ -324,10 +324,10 @@ variable {κ «ι» M : Type*} {n : ℕ}
 
 local notation "X" => E n
 
+omit [Fintype «ι»] in
 /-- Discharges all three ball containment hypotheses (`hballP`, `hballWin`, `hballRim`) of W3's
 `raw_driven_weighted_ownerSolve_of_room_and_folded_source` from observation-set inclusion
 `P_win ⊆ site.obs o`, `site.obs o ⊆ sourceInterior` (i.e. `hObsWin`), and `closedBall c (w / 2) ⊆ P_win`. -/
-omit [Fintype «ι»] in
 theorem hermite_room_balls_of_observed
     (site : MixedPhysicalSite κ «ι» n M)
     (rim : MaterialPhaseCollar site.atlas site.window)
