@@ -1028,14 +1028,14 @@ theorem OriginalSpatialSiteRoom.purchaseRadialFirstBall {y : Model}
       ⟨(nativeRadialAngularKey_continuous _).measurable,nativeRadialLaw_angular μ₀ K (compact _ _)⟩
     exact angular.comp back
   · apply MaterialEstimateWithRows.of_pair
-    · intro z hz θ
+    · dsimp only [R,OriginalSpatialSiteRoom.ofFirstBall]
+      intro z hz θ
       have same:=(atDraw z hz (read.symm θ)).2.2.2
-      change P'.fieldRatio (labels j) z θ = _
       simpa only [MaterialHaarRoom.fieldRatio,read.apply_symm_apply] using same
-    · refine ⟨originalBasis,?_⟩
+    · dsimp only [R,OriginalSpatialSiteRoom.ofFirstBall]
+      refine ⟨originalBasis,?_⟩
       intro z hz θ
       have same:=(atDraw z hz (read.symm θ)).1
-      change (P'.original (labels j)).frequency (z,(P'.original (labels j)).offset z+P'.samplingRadius • θ.val) = _
       simpa only [read.apply_symm_apply] using same
   intro part reg cc inside order z θ d mark draw key old p α coords
   have hz : z.val∈P.window := win ▸ R.subset z.property
@@ -1184,6 +1184,12 @@ private theorem OriginalSpatialSiteRoom.divided_selected_eq (order:ℕ) (C₀:�
   intro z k B
   rfl
 
+private theorem OriginalSpatialSiteRoom.divided_ofNativeSlots_eq :
+    (Nd).ofNativeSlots = (Nₚ).ofNativeSlots := by
+  have hmap : (Nd).nativeSlotMap = (Nₚ).nativeSlotMap := LinearMap.ext fun _ => rfl
+  exact congrArg (fun f : StrongDual ℝ S₀ →ₗ[ℝ] (Fin n × Fin n → ℝ) =>
+    f.leftInverse.toContinuousLinearMap) hmap
+
 private theorem OriginalSpatialSiteRoom.divided_operator_eq (order:ℕ) :
     let G := R.dividedGaussian part₀ regular cc inside order
     let pol := R.dividedEnergy part₀ regular cc inside order
@@ -1191,13 +1197,65 @@ private theorem OriginalSpatialSiteRoom.divided_operator_eq (order:ℕ) :
     let old := R.table part₀ regular cc inside order
     ∀ k (t:MeanIntensityField Ad),T.operator k t=old.operator k t := by
   intro G pol T old k t
+  let G₀ := R.gaussian part₀ regular cc inside order
+  have hOfSlots := R.divided_ofNativeSlots_eq part₀ regular cc inside
+  have mk_eq : ∀ {n₁ n₂ : Model} {i₁ i₂ : MeanIntensityField Ad → Model → ℝ}
+      {j₁ j₂ : Model → ℝ} {m₁ m₂ : Measure Model} {a₁ a₂ : Model → Measure R.packet.commonBody}
+      {k₁ k₂ : ℕ → Model → Model → R.packet.commonBody → StrongDual ℝ S₀}
+      {o₁ o₂ : StrongDual ℝ S₀ →L[ℝ] StrongDual ℝ S₀},
+      n₁ = n₂ → i₁ = i₂ → j₁ = j₂ → m₁ = m₂ → a₁ = a₂ → k₁ = k₂ → o₁ = o₂ →
+      (⟨n₁, i₁, j₁, m₁, a₁, k₁, o₁⟩ : PrimaryTaylorSource (MeanIntensityField Ad) R.packet.commonBody S₀ Model) =
+      ⟨n₂, i₂, j₂, m₂, a₂, k₂, o₂⟩ := by
+    rintro _ _ _ _ _ _ _ _ _ _ _ _ _ _ rfl rfl rfl rfl rfl rfl rfl; rfl
   funext z
   unfold MaterialPrimaryTable.operator
   apply Finset.sum_congr rfl
   intro i _
   apply Finset.sum_congr rfl
   intro j _
-  rfl
+  let a := (G₀.labels z).symm ⟨i, j⟩
+  have hTaylor : (T.source z i j).toTaylor = (old.source z i j).toTaylor := by
+    apply mk_eq rfl _ rfl rfl _ _ rfl
+    · funext t' x
+      unfold MaterialPrimarySource.siteIntensity
+      change (match spatialMaterialName (A := Ad) G₀.labels a x with
+        | none => 0 | some p => t' p.1 p.2.1 p.2.2) =
+        (match spatialMaterialName (A := Aₚ) G₀.labels a x with
+        | none => 0 | some p => t' p.1 p.2.1 p.2.2)
+      by_cases hx : x ∈ (Nd).domain
+      · have hx' : x ∈ (Nₚ).domain := hx
+        simp only [spatialMaterialName, dif_pos hx, dif_pos hx']
+      · have hx' : x ∉ (Nₚ).domain := hx
+        simp only [spatialMaterialName, dif_neg hx, dif_neg hx']
+    · funext x
+      unfold MaterialPrimarySource.siteLaw
+      change (match spatialMaterialName (A := Ad) G₀.labels a x with
+        | none => 0 | some p => ((Ad p.1).menu p.2.1).law p.2.2) =
+        (match spatialMaterialName (A := Aₚ) G₀.labels a x with
+        | none => 0 | some p => ((Aₚ p.1).menu p.2.1).law p.2.2)
+      by_cases hx : x ∈ (Nd).domain
+      · have hx' : x ∈ (Nₚ).domain := hx
+        simp only [spatialMaterialName, dif_pos hx, dif_pos hx']
+        rfl
+      · have hx' : x ∉ (Nₚ).domain := hx
+        simp only [spatialMaterialName, dif_neg hx, dif_neg hx']
+    · funext q x y θ
+      unfold MaterialPrimarySource.kernelCoefficient
+      apply congrArg ((q.factorial : ℝ)⁻¹ • ·)
+      apply congrArg (fun f : ℝ → StrongDual ℝ S₀ => iteratedDeriv q f 0)
+      funext d
+      change (if x ∈ (G₀.plan a).tube.centerWindow then
+          (G₀.transport a).symm (GaussianSourcePlan.extended («D» := Nd) (G := G₀.menu a) y θ (d, x)) else 0) =
+        (if x ∈ (G₀.plan a).tube.centerWindow then
+          (G₀.transport a).symm (GaussianSourcePlan.extended («D» := Nₚ) (G := G₀.menu a) y θ (d, x)) else 0)
+      by_cases hx : x ∈ (G₀.plan a).tube.centerWindow
+      · simp only [if_pos hx]
+        apply congrArg (G₀.transport a).symm
+        unfold GaussianSourcePlan.extended
+        rw [hOfSlots]
+      · simp only [if_neg hx]
+  exact congrArg (fun L : PrimaryTaylorSource (MeanIntensityField Ad) R.packet.commonBody S₀ Model =>
+    L.coefficient t k) hTaylor
 
 private theorem OriginalSpatialSiteRoom.divided_constructedMeanGrade_eq (order:ℕ) (C₀:ℝ) :
     let G := R.dividedGaussian part₀ regular cc inside order
@@ -1230,16 +1288,16 @@ private theorem OriginalSpatialSiteRoom.divided_constructedMeanGrade_eq (order:�
         funext z
         rw [constructedMeanGrade_higher Ad target C₀ T.operator d₀ z,
             constructedMeanGrade_higher Aₚ base C₀ old.operator d₀ z]
-        congr 1
-        apply Finset.sum_congr rfl
-        intro j _
-        have hlt : d₀ + 1 - (j.val + 1) < d₀ + 1 := by omega
-        rw [hOp (j.val + 1), ih _ hlt]
+        exact congrArg Neg.neg (Finset.sum_congr rfl fun j _ => by
+          have hlt : d₀ + 1 - (j.val + 1) < d₀ + 1 := by omega
+          exact (congrFun (hOp (j.val + 1) _) z).trans
+            (congrArg (fun p : ((Nₚ).domain → StrongDual ℝ S₀) × MeanIntensityField Aₚ =>
+              old.operator (j.val + 1) p.2 z) (ih _ hlt)))
       apply Prod.ext h1
       rw [constructedMeanGrade_intensity Ad target C₀ T.operator (d₀ + 1),
-          constructedMeanGrade_intensity Aₚ base C₀ old.operator (d₀ + 1), h1]
+          constructedMeanGrade_intensity Aₚ base C₀ old.operator (d₀ + 1)]
       funext z
-      exact hSel z (d₀ + 1) _
+      exact (hSel z (d₀ + 1) _).trans (congrArg ((Aₚ z).selected (d₀ + 1) C₀) (congrFun h1 z))
 
 /-- For every intensity and every degree the transformed table reads
 the very same operator. This identifies the full triangular recurrence
@@ -1265,7 +1323,12 @@ theorem OriginalSpatialSiteRoom.divided_table_reads (order:ℕ) (C₀:ℝ) :
   by_cases hz : z ∈ (Nd).domain
   · have hz' : z ∈ (Nₚ).domain := hz
     simp only [dif_pos hz, dif_pos hz']
-    rw [hOp 0, hGrade k]
+    exact congrArg₂ Sub.sub
+      ((congrFun (hOp 0 _) ⟨z, hz⟩).trans
+        (congrArg (fun p : ((Nₚ).domain → StrongDual ℝ S₀) × MeanIntensityField Aₚ =>
+          old.operator 0 p.2 ⟨z, hz'⟩) (hGrade k)))
+      (congrArg (fun p : ((Nₚ).domain → StrongDual ℝ S₀) × MeanIntensityField Aₚ =>
+        p.1 ⟨z, hz'⟩) (hGrade k))
   · have hz' : z ∉ (Nₚ).domain := hz
     simp only [dif_neg hz, dif_neg hz']
 
