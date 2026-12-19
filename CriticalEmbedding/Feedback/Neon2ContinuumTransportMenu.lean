@@ -192,6 +192,7 @@ theorem carrierCokernelGram_det_ne_zero (M : Matrix κ ν ℂ) (L : Matrix (Fin 
     exact lt_irrefl 0 hpos
   exact (Matrix.isUnit_iff_isUnit_det _).mp ((Matrix.mulVec_injective_iff_isUnit).mp hinj) |>.ne_zero
 
+omit [DecidableEq ν] in
 /-- The canonical global right-inverse satisfies `M *ᵥ (R *ᵥ y) = y` for every `y ∈ range M`. -/
 theorem canonicalCarrierRightInverse_section (M : Matrix κ ν ℂ) (L : Matrix (Fin 2) κ ℂ)
     (hRange : M.mulVecLin.range = L.mulVecLin.ker) :
@@ -270,6 +271,7 @@ private theorem matrix_inv_smooth {Z τ : Type*}
   simp only [Matrix.inv_def, Ring.inverse_eq_inv', Matrix.smul_apply, smul_eq_mul]
   exact ((matrix_det_smooth ha).inv hdet).mul hadj
 
+omit [DecidableEq ν] in
 /-- The canonical global right-inverse is `C^∞` on any set `Ω` where `M, L` are smooth and
 `range (M p) = ker (L p)`. -/
 theorem canonicalCarrierRightInverse_smoothOn {Z : Type*}
@@ -712,7 +714,7 @@ private lemma markedReceiverRow_leading_eval_zero {Z : Type*}
       Complex.I * ∑ i : Fin n,
         (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) *
           nativeRightColumn b i := by
-    dsimp only [row, markedReceiverRow, nativeReceiverPolynomial, receiverPolynomial]
+    dsimp only [row, markedReceiverRow, nativeReceiverPolynomial, receiverPolynomial, physicalStressArrays]
     simp only [Matrix.cons_val_zero, hf]
     have hIn : ((C Complex.I : MvPolynomial (Fin n) ℂ) * ∑ i : Fin n,
         (C (physicalKernelSymbol «D».stress (nativeAmbientRows basis «D».stress μ «G» «D».frame idStr) (ξ p) z a i) : MvPolynomial (Fin n) ℂ) *
@@ -970,7 +972,7 @@ theorem exists_global_room_transport_menu
   let car := fun p : Z₀ => physicalKernelSymbol «D».stress (rows p) (ξ p)
   let con := fun p : Z₀ => physicalConnectionMatrix «D».stress «G» (rows p)
   let dir := fun (p : Z₀) i => physicalKernelSymbol «D».stress (rows p) (InnerProductSpace.toDual ℝ (E n) (e₀ i))
-  let L := fun (p : Z₀) i a => (nativeGraphLeft «D» graph basis (lLeft p) i a : ℂ)
+  let L : Z₀ → Matrix (Fin 2) (Fin n) ℂ := fun p i a => (nativeGraphLeft «D» graph basis (lLeft p) i a : ℂ)
   let B := fun p : Z₀ => nativeRightColumn (bRight p)
   let U := fun p : Z₀ => nativeProjectedColumn (H p) p.1 (dir p) (L p) (B p)
   let R := fun p : Z₀ => canonicalCarrierRightInverse (Complex.I • car p p.1) (L p)
@@ -1027,7 +1029,10 @@ theorem exists_global_room_transport_menu
       hRange (fun p hp => (hGram p hp).2.1)
       (fun p hp u hu v hv => by
         have hG' := hGram p hp
-        simpa only [U, hG'.2.2.1, hG'.2.2.2] using hReserve p (hCoreSub hp) u hu v hv)
+        change ((u : ℝ) + 1) * spectralPlus (gramCross (U p)) (gramDet (U p)) +
+          ((v : ℝ) + 1) * spectralMinus (gramCross (U p)) (gramDet (U p)) ≠ 0
+        rw [hG'.2.2.1, hG'.2.2.2]
+        exact hReserve p (hCoreSub hp) u hu v hv)
       order le_rfl
   have hLastEq : ∀ (hpos : 0 < fs.length) (p : Z₀), p ∈ Ω_core →
       fs.get ⟨fs.length - 1, Nat.sub_lt hpos zero_lt_one⟩ p = fun i => C (nativeRightColumn (bRight p) i) := by
@@ -1057,9 +1062,10 @@ theorem exists_global_room_transport_menu
         ⟨rest.length, by rw [normalizeHistory_length]; simp⟩ = v₀ := by
       have h1 := normalizeHistory_get (buf p : ℂ) (rest ++ [v₀]) ⟨rest.length, by simp⟩
       have hlen : (rest ++ [v₀]).length = rest.length + 1 := by simp
-      have hpow : (rest ++ [v₀]).length - 1 - rest.length = 0 := by omega
+      have hpg : positiveGrade (rest ++ [v₀]) ⟨rest.length, by simp⟩ = 0 := by
+        dsimp only [positiveGrade]; omega
       have hval : (rest ++ [v₀]).get ⟨rest.length, by simp⟩ = v₀ := by simp
-      simpa only [hpow, pow_zero, one_smul, hval] using h1
+      simpa only [hpg, pow_zero, one_smul, hval] using h1
     have hIdxEq : fs.length - 1 = rest.length := by
       have hlen : (rest ++ [v₀]).length = rest.length + 1 := by simp
       omega
@@ -1117,8 +1123,16 @@ theorem exists_global_room_transport_menu
       (nativePhysicalPair «D».stress («D».metric p.1) e₀.toBasis
         («D».row p.1) (fderiv ℝ «D».row p.1) (ξ p) (bRight p) (lLeft p)).1 := hG'.1
   refine ⟨?_, hCanc.1, hCanc.2.1, hCanc.2.2⟩
-  simpa only [car, con, dir, R, hRowEq, hLeftEq, hUEq, PrimaryStressArrays.inCoframe,
-    PrimaryStressArrays.operators, physicalStressArrays] using hSame
+  have hSame' : fs.map (fun f => f p) = normalizeHistory (buf p : ℂ)
+      (transportCoefficients
+        (stressOperators 1 (whitenedHessian (H p)) ((physicalCoframe (H p) hSamp.2.2.1 hSamp.2.2.2.2.1) p.1)
+          (sourceCoordinates (physicalCoframe (H p) hSamp.2.2.1 hSamp.2.2.2.2.1) (car p))
+          (sourceCoordinates (physicalCoframe (H p) hSamp.2.2.1 hSamp.2.2.2.2.1) (con p))
+          (directionCoordinates (physicalCoframe (H p) hSamp.2.2.1 hSamp.2.2.2.2.1) (nativeRoot (H p)) (dir p)))
+        (Complex.I • car p p.1) (L p) (B p) 1 (U p) order (R p)) := hSame
+  rw [hUEq] at hSame'
+  simpa only [car, con, dir, R, B, hRowEq, hLeftEq, PrimaryStressArrays.inCoframe,
+    PrimaryStressArrays.operators, physicalStressArrays] using hSame'
 
 end GlobalRoomMenu
 
@@ -1344,8 +1358,8 @@ theorem global_transport_sourceProjection_jet
         let h := (d : ℝ) / buf p
         let B := (A.material site i (h, p) (z p) d cut target window).spatialSite
         let gain := (d : ℝ) ^ 2 * h ^ steps
-        ∀ forward : PositiveForwardMaterial site i j site.slope «G» frame str
-          (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) vs χ η (cut : ℝ) (z p) d,
+        PositiveForwardMaterial site i j site.slope «G» frame str
+          (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) vs χ η (cut : ℝ) (z p) d →
         ∀ x ∈ O, ((cut : ℝ) • primaryOffset (z p) d x ∈ tsupport A.cutoff → segment ℝ (z p) x ⊆ O) →
         ∀ u v : E n, ∀ previous : ℝ,
           let cov := covectorChannel false (pulledPrimary (H p) (symm p (ko hp)) (pd p (ko hp)) (ξ p) (z p) d vs)
