@@ -870,7 +870,7 @@ private theorem ordinaryKernelAction_seminorm_le
             have hsem : ‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ (z.2 + 1) (f : X → ℂ) y‖ ≤ Sf :=
               (SchwartzMap.le_seminorm ℂ z.1 (z.2 + 1) f y).trans
                 (Seminorm.le_finset_sup_apply (p := schwartzSeminormFamily ℂ X ℂ) (x := f)
-                  (Finset.mem_Iic.mpr ⟨hkJ.trans (Nat.le_succ _), Nat.succ_le_succ hlJ⟩))
+                  (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨hkJ.trans (Nat.le_succ _), Nat.succ_le_succ hlJ⟩)))
             calc
               ‖y‖ ^ z.1 * (‖sy.2.1 a c‖ * ‖iteratedFDeriv ℝ z.2 (fun w ↦ fderiv ℝ (f : X → ℂ) w (axisₛ a)) y‖)
                 = ‖sy.2.1 a c‖ * (‖y‖ ^ z.1 * ‖iteratedFDeriv ℝ z.2 (fun w ↦ fderiv ℝ (f : X → ℂ) w (axisₛ a)) y‖) := by ring
@@ -1536,7 +1536,7 @@ private theorem complement_stress_and_cut_eval_bound
     exact (mul_le_mul_of_nonneg_left hle (pow_nonneg (norm_nonneg _) _)).trans
       ((SchwartzMap.le_seminorm ℝ (p + M_ann) s h_cov y).trans
         (Seminorm.le_finset_sup_apply (p := schwartzSeminormFamily ℝ X (StrongDual ℝ X))
-          (x := h_cov) (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨hpM, (hs.trans hl).trans (Nat.le_succ _)⟩)))))
+          (x := h_cov) (Finset.mem_Iic.mpr (Prod.mk_le_mk.mpr ⟨hpM, (hs.trans hl).trans (Nat.le_succ _)⟩))))
   have hf2_bd (i r : Fin n) (s : ℕ) (hs : s ≤ l) (y : X) :
       ‖y‖ ^ p * ‖iteratedFDeriv ℝ s (f2 i r) y‖ ≤ S_cov := by
     have h1 := Complex.ofRealCLM.norm_iteratedFDeriv_comp_left
@@ -1806,6 +1806,7 @@ private theorem complement_stress_and_cut_eval_bound
 
 /-! ### Single-Step Delayed Hermite Inverse & Remainder Contraction -/
 
+set_option maxHeartbeats 3200000 in
 omit [BoundarylessManifold IM M] [CompactSpace M] in
 /-- **Deliverable 1A (`exists_single_step_hermite_solver`)**:
 Fixes pre-state `(grid, C_prof, C_step)` depending ONLY on `(n, floor, cap, B_row, I_row, freq, Bβ,
@@ -1949,7 +1950,8 @@ theorem exists_single_step_hermite_solver
     have hsrc0 : src = 0 := by
       ext y q
       have hq := congrArg (fun L : (N₁.row c).ker →L[ℝ] ℂ ↦ L q) (hkept y)
-      exact (by simpa [hχ0] using hq).symm
+      have hq0 : (0 : ℂ) = src y q := by simpa [hχ0] using hq
+      exact hq0.symm
     refine ⟨0, 0, 0, 0, 0, by simp [tsupport_zero], ?_, ?_, ?_⟩
     · intro y q
       have h0 : (fun z ↦ χ z • (ordinaryReturnCovectors c u (field.angular.right pt)
@@ -3065,8 +3067,10 @@ theorem exists_seed_from_folded_rows
     by_cases hy : c + (u : ℝ) • y ∈ Ω
     · have haff : ContDiffAt ℝ ∞ (fun z : X ↦ c + (u : ℝ) • z) y :=
         contDiffAt_const.add (contDiffAt_id.const_smul (u : ℝ))
+      have hpr0 : ContDiffAt ℝ ∞ (fun x : X ↦ proj x q.val) (c + (u : ℝ) • y) :=
+        (hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply contDiffAt_const
       have hpr : ContDiffAt ℝ ∞ (fun z : X ↦ proj (c + (u : ℝ) • z) q.val) y :=
-        ((hproj_sm.contDiffAt (opΩ.mem_nhds hy)).clm_apply (contDiffAt_const (c := q.val))).comp y haff
+        hpr0.comp y haff
       have hR' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hRsm.contDiffAt (opΩ.mem_nhds hy)).comp y haff).clm_apply hpr)
       have hI' := Complex.ofRealCLM.contDiff.contDiffAt.comp y (((hIsm.contDiffAt (opΩ.mem_nhds hy)).comp y haff).clm_apply hpr)
       exact (hR'.add (contDiffAt_const.mul hI')).div_const 2
@@ -3451,8 +3455,12 @@ theorem exists_finite_delayed_hermite_iteration
             · rw [hgateNested k' _ hit, one_smul]
             · have hnot : y ∉ tsupport (bal (Fin.last k').succ : X → (N₁.row c).ker →L[ℝ] ℂ) :=
                 fun hm ↦ hit (hsupp_k (Fin.last k') hm)
-              have hz0 : bal (Fin.last k').succ y = 0 := image_eq_zero_of_notMem_tsupport hnot
-              ext q; simp [hz0]
+              have hz0 : (bal (Fin.last k').succ : X → (N₁.row c).ker →L[ℝ] ℂ) y = 0 :=
+                image_eq_zero_of_notMem_tsupport hnot
+              ext q
+              change (gate (k' + 1) (c + (u : ℝ) • y) • (bal (Fin.last k').succ : X → (N₁.row c).ker →L[ℝ] ℂ) y) q =
+                ((bal (Fin.last k').succ : X → (N₁.row c).ker →L[ℝ] ℂ) y) q
+              rw [hz0]; simp
         have hpref_kept (i_p : Fin (depth + 1 + 1)) : gate k (c + (u : ℝ) • y) • pref i_p y = pref i_p y := by
           by_cases hit : c + (u : ℝ) • y ∈ tsupport mask
           · rw [hgateFlat k _ hit, one_smul]
