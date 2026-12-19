@@ -326,7 +326,7 @@ theorem twoTierSampling_eq_pure
     change (2 * K₂.primaryCount.loss + ((bookOf K₂).1 0).loss) +
       (3 * K₂.primaryCount.loss + ((bookOf K₂).1 1).loss) +
       (4 * K₂.primaryCount.loss + ((bookOf K₂).1 2).loss) = _
-    rw [hb2.2.1, hb2.2.2.2.1, hb2.2.2.2.2.2, hb2.2.2.2.2.1, hb2.2.2.1,
+    rw [hb2.2.2.2.2.2, hb2.2.2.2.2.1, hb2.2.2.2.1, hb2.2.2.1, hb2.2.1,
       hmean0_K2, hmean1_K2, hb1.2.2.2.2.2, hb1.2.2.2.2.1, hb1.2.2.2.1, hb1.2.2.1,
       hCeq, hPeq, hP1eq, hC1eq, hM0_1, hM1_1]
     simp only [depthₛ]
