@@ -994,8 +994,12 @@ theorem stage_band0_attenuated_return_window
         refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f_min, hgeom, ?_,
           fun h => False.elim (hs h), ?_⟩
         · intro _
-          rw [hepEq]
-          exact ⟨forcingJet_min_bound hstdSing1 hreAttN, forcingJet_min_bound hstdSing2 himAttN⟩
+          have hsubZ : {(site.chart D₀.source) p} ⊆ ({z_a} : Set X) := fun x hx =>
+            Set.mem_singleton_iff.mpr ((Set.mem_singleton_iff.mp hx).trans hepEq)
+          have h1 := (forcingJet_min_bound hstdSing1 hreAttN).change_width (v := d₀) le_rfl Subset.rfl hsubZ
+          have h2 := (forcingJet_min_bound hstdSing2 himAttN).change_width (v := d₀) le_rfl Subset.rfl hsubZ
+          rw [div_self d₀.property.ne', max_self, one_pow, one_mul] at h1 h2
+          exact ⟨h1, h2⟩
         · intro _ touched
           exact ⟨hmaskSupp touched, hminPays, fun _ => hminAttPays⟩
       · refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f_std, hgeom, ?_,
@@ -1420,8 +1424,12 @@ theorem stage_cross_attenuated_return_window
         hCU hCP le_rfl hf0 hf_att0 sourceₛ offer₁.2 ret.2.coefficient 1 hstdPays hattBound
       refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f_min, hgeom, ?_, ?_⟩
       · intro _
-        rw [hepEq]
-        exact ⟨forcingJet_min_bound hstdSing1 hreAttN, forcingJet_min_bound hstdSing2 himAttN⟩
+        have hsubZ : {(site.chart D₀.source) p} ⊆ ({z_a} : Set X) := fun x hx =>
+          Set.mem_singleton_iff.mpr ((Set.mem_singleton_iff.mp hx).trans hepEq)
+        have h1 := (forcingJet_min_bound hstdSing1 hreAttN).change_width (v := meshFine) le_rfl Subset.rfl hsubZ
+        have h2 := (forcingJet_min_bound hstdSing2 himAttN).change_width (v := meshFine) le_rfl Subset.rfl hsubZ
+        rw [div_self meshFine.property.ne', max_self, one_pow, one_mul] at h1 h2
+        exact ⟨h1, h2⟩
       · intro touched
         exact ⟨hmaskSupp touched, hminPays, fun _ => hminAttPays⟩
     · refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f_std, hgeom, ?_, ?_⟩
@@ -1448,7 +1456,7 @@ theorem stage_cross_attenuated_return_window
       cases r with
       | mk c l =>
         change (⟨(0 : ℝ≥0) * 0 + c, max ((0 : ℝ≥0) + 0) l⟩ : ForcingSeedRate) = ⟨c, l⟩
-        simp only [mul_zero, zero_add, max_eq_right bot_le]
+        simp only [mul_zero, zero_add, max_eq_right (zero_le l)]
     exact hzero manyₛ
   have spent : manyₛ.Pays site.amplitude site.δ tauₛ 2 (∑ a ∈ active, feeA a) := by
     rw [← hcombEq]
@@ -1502,17 +1510,19 @@ theorem stage_cross_attenuated_return_window
   have hmeanPays : (cost.mean 1).Pays site.amplitude site.δ tauₛ 2 0 :=
     ⟨le_rfl, (cost.mean 1).value_nonneg site.positive.le hδPos.le tauₛ 2⟩
   have hbookEq : (cost.mean 1).plus ((ForcingSeedRate.fixed (pricesₛ.chart 1)).times manyₛ) = bookₛ.2 2 := by
-    have hmk : ∀ {a b : ForcingSeedRate}, a.coefficient = b.coefficient → a.loss = b.loss → a = b := by
-      rintro ⟨_, _⟩ ⟨_, _⟩ rfl rfl; rfl
-    apply hmk
-    · dsimp only [bookₛ, prepaidGridBook, quarticSuccessiveSeedRates, manyₛ, sourceₛ, offer₁,
-        NativeGridSeedCosts.physicalAtlasPrices, ForcingSeedRate.plus, ForcingSeedRate.times,
-        ForcingSeedRate.fixed, mixedActiveSeedRate]
-      ring
-    · dsimp only [bookₛ, prepaidGridBook, quarticSuccessiveSeedRates, manyₛ, sourceₛ, offer₁,
-        NativeGridSeedCosts.physicalAtlasPrices, ForcingSeedRate.plus, ForcingSeedRate.times,
-        ForcingSeedRate.fixed, mixedActiveSeedRate]
-      simp only [zero_add]
+    have hcomm (c : ℝ≥0) (k : ℕ) (p cnt r : ForcingSeedRate) :
+        (ForcingSeedRate.fixed c).times (mixedActiveSeedRate k p cnt r) =
+          mixedActiveSeedRate k p cnt ((ForcingSeedRate.fixed c).times r) := by
+      cases p; cases cnt; cases r
+      dsimp only [ForcingSeedRate.fixed, ForcingSeedRate.times, mixedActiveSeedRate]
+      congr 1 <;> ring
+    change (cost.mean 1).plus ((ForcingSeedRate.fixed (pricesₛ.chart 1)).times
+        (mixedActiveSeedRate 3 pricesₛ.primaryCount (ForcingSeedRate.fixed (nativeGridCountRate «ι» n))
+          (sourceₛ.times offer₁.2))) =
+      (cost.mean 1).plus (mixedActiveSeedRate 3 pricesₛ.primaryCount
+        (ForcingSeedRate.fixed (nativeGridCountRate «ι» n))
+        ((ForcingSeedRate.fixed (pricesₛ.chart 1)).times (sourceₛ.times offer₁.2)))
+    rw [hcomm]
   rw [← hbookEq]
   exact letterAttenuatedVelocityWindow_of_mean_and_modes htauNN hCPos.le 0
     hmeanJet hmeanPays hO hit hsub hmodes hmodesPays hmodesAtt
