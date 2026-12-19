@@ -17,6 +17,7 @@ set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
+set_option linter.style.haveILetI false
 
 open Set Function Filter Bundle Manifold Matrix MeasureTheory Module Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -59,6 +60,10 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
 private local instance nativeMark_haar (k : ℕ) :
     (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
   nativeMark_volume_haar k
+
+private local instance nativeRadialLaw_volume_haar (k : ℕ) :
+    (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
+  nativeRadialLaw_haar _
 
 /-- The finite labels for angular moments live on the product of the original
 unit bodies. The product includes the one-point source of an empty layout. -/
@@ -341,7 +346,8 @@ private theorem radial_moment_strata_eventually {k : ℕ} (arity : Fin k→ℕ) 
   · exact (ENNReal.ofReal_le_ofReal (small j (Finset.mem_univ _))).trans_eq (ENNReal.ofReal_toReal (measure_ne_top _ _))
   · intro node member
     obtain ⟨R,eqn,rank⟩ := read node member
-    refine ⟨⟨R,rank,?_,ENNReal.toReal_pos nz (measure_ne_top μ _)⟩,eqn⟩
+    subst node
+    refine ⟨⟨R,rank,?_,ENNReal.toReal_pos nz (measure_ne_top μ _)⟩,rfl⟩
     intro p deg
     calc
       (∑i,(μ.real univ*R.weight i)*MvPolynomial.eval (coords (R.node i)) p) =
@@ -521,7 +527,7 @@ theorem NativeFixedMomentPacket.physical_velocity {k degree slots:ℕ} {arity:Fi
     rw [show actualVelocity (I:=IM) (Real.sqrt (P.atoms.weight i) • V) x =
       Real.sqrt (P.atoms.weight i) • actualVelocity (I:=IM) V x from
         ambientDerivative_const_rescale V smooth (Real.sqrt (P.atoms.weight i)) x]
-    simp only [ContinuousLinearMap.smul_apply,norm_smul,Real.norm_eq_abs,
+    simp only [_root_.smul_apply,norm_smul,Real.norm_eq_abs,
       abs_of_nonneg (Real.sqrt_nonneg _)]
   calc
     _=∑ i:Fin slots,Real.sqrt (P.atoms.weight i)*cost i:=by
@@ -554,7 +560,7 @@ private theorem native_compact_smooth_germs {X Y:Type*}
     (compact:IsCompact K) (inside:K⊆Ω) :
     ∃ g:X→Y,ContDiff ℝ ∞ g ∧ ∀ x∈K,g=ᶠ[𝓝 x] f := by
   obtain ⟨cut,off,hOn,_⟩:=exists_contMDiffMap_zero_one_nhds_of_isClosed
-    𝓘(ℝ,X) (n:=∞) opened.isClosed_compl compact.isClosed
+    𝓘(ℝ,X) (n:=(⊤ : ℕ∞)) opened.isClosed_compl compact.isClosed
       (Set.disjoint_left.mpr (fun _ hx hk=>hx (inside hk)))
   let g:=fun x=>cut x • f x
   have sc:ContDiff ℝ ∞ (fun x:X=>cut x):=contMDiff_iff_contDiff.mp cut.contMDiff
@@ -599,7 +605,10 @@ private theorem native_moment_transform_bound {k:ℕ} {arity:Fin k→ℕ} (Host:
       _≤‖e.symm u.2‖:=by simpa using mul_le_mul_of_nonneg_right contract (norm_nonneg _)
       _≤‖e.symm.toContinuousLinearMap‖*‖u.2‖:=e.symm.toContinuousLinearMap.le_opNorm _
       _≤B*‖u‖:=mul_le_mul coordinate (le_max_right _ _) (norm_nonneg _) (zero_le_one.trans one)
-  · exact (le_max_left ‖u.1‖ ‖u.2‖).trans (by simpa only [one_mul] using mul_le_mul_of_nonneg_right one (norm_nonneg u))
+  · change ‖u.1‖ ≤ B * ‖u‖
+    exact (le_max_left ‖u.1‖ ‖u.2‖).trans (by
+      change ‖u‖ ≤ B * ‖u‖
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right one (norm_nonneg u))
 
 theorem finite_native_moment_coordinate_price (countCap arityCap:ℕ) :
     ∃ B:ℝ,1≤B ∧ ∀ k≤countCap,∀ arity:Fin k→ℕ,(∀ j,arity j≤arityCap) →
@@ -756,9 +765,9 @@ private theorem registered_material_remainder
     apply Finset.sum_congr rfl
     intro i _
     exact (smul_smul (μ.real univ) (rule.weight i) (jets (rule.node i))).symm
-  rw [identity,norm_smul,Real.norm_eq_abs,abs_of_nonneg ENNReal.toReal_nonneg,←mul_assoc,
+  rw [identity,norm_smul,Real.norm_eq_abs,abs_of_nonneg MeasureTheory.measureReal_nonneg,←mul_assoc,
     mul_comm (scale^m) (μ.real univ),mul_assoc]
-  exact mul_le_mul_of_nonneg_left bound ENNReal.toReal_nonneg
+  exact mul_le_mul_of_nonneg_left bound MeasureTheory.measureReal_nonneg
 
 theorem NativeFixedMomentPacket.material_remainder
     {k degree slots:ℕ} {arity:Fin k→ℕ} (P:NativeFixedMomentPacket arity degree slots)
@@ -916,6 +925,7 @@ private theorem registered_frozen_response
       funext q; simp [L]
     rw [eqn]
     apply (native_linear_pullback_jet_bound L _ (regular.comp (contDiff_const.add contDiff_id)) p j).trans
+    change ‖iteratedFDeriv ℝ j (fun z => raw₀ (((0 : Angle), fixed) + z)) (L p)‖ * ‖L‖ ^ j ≤ _
     rw [iteratedFDeriv_comp_add_left]
     simpa [L] using mul_le_of_le_one_right (norm_nonneg (iteratedFDeriv ℝ j raw₀ (p.1,fixed)))
       (show ‖L‖^j≤1 from pow_le_one₀ (norm_nonneg L) nl)
@@ -947,8 +957,8 @@ private theorem registered_frozen_response
   have ni:‖ident‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by simp [ident])
   have result:=registered_material_remainder K ck inBall μ mass rule (response∘g) read id z m 1 radius fee 1 one_pos small feeNN le_rfl
     isOpen_univ (reg.comp sg).contDiffOn (fun _ _ _=>mem_univ _) isOpen_univ (mem_univ z)
-    contDiff_id.contDiffOn pay (fun j hp _=>by simpa only [one_pow,one_mul] using
-      native_contract_higher_jet ident ni z j hp)
+    contDiff_id.contDiffOn pay (fun j hp _ => by
+      simpa only [one_pow, one_mul] using native_contract_higher_jet ident ni z j hp)
   have same (θ:K):(fun u:Space=>(response∘g) (radius • read θ.val,id u))=
       (fun u:Space=>response (raw (radius • read θ.val,fixed),u)):=by
     have eq:= (germ θ 1 (right_mem_Icc.mpr zero_le_one)).eq_of_nhds
@@ -1231,7 +1241,9 @@ theorem MaterialHaarRoom.FrozenAngularJets.radial_moment_response
   let raw:=(P.original j).gaussianParameters c
   let proj:=ContinuousLinearMap.fst ℝ X ℝ
   have rc:‖read‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t=>by
-    simpa only [read,radialMomentSheetProjection,ContinuousLinearMap.comp_apply,LinearIsometryEquiv.norm_map,one_mul]
+    simpa only [read, radialMomentSheetProjection, ContinuousLinearMap.comp_apply,
+      ContinuousLinearEquiv.coe_coe, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+      LinearIsometryEquiv.norm_map, ContinuousLinearMap.proj_apply, one_mul]
       using norm_le_pi_norm t j)
   have projBound:‖proj‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
     change ‖p.1‖ ≤ 1 * max ‖p.1‖ ‖p.2‖
@@ -1251,14 +1263,16 @@ theorem MaterialHaarRoom.FrozenAngularJets.radial_moment_response
       ‖iteratedFDeriv ℝ k (raw ∘ proj) (t • (P.samplingRadius • read θ.val),(0:ℝ))‖≤cost:=by
     let x:=(t • (P.samplingRadius • read θ.val),(0:ℝ))
     have bound:=native_shifted_pullback_jet proj projBound 0 raw opened regular x
-      (by simpa only [zero_add] using path θ t ht) k
+      (by simpa only [zero_add, Set.mem_preimage] using path θ t ht) k
     have hEq : (fun u => raw (0 + proj u)) = raw ∘ proj := funext fun u => by simp
     rw [hEq] at bound
     have hval : ‖iteratedFDeriv ℝ k raw (proj x)‖ ≤ cost := by
       change ‖iteratedFDeriv ℝ k raw (t • P.samplingRadius • read θ.val)‖ ≤ cost
       rw [smul_smul]
       exact (values (dir θ) _ (mult t ht)).2 k hk
-    exact (by simpa only [zero_add] using bound).trans hval
+    have bound' : ‖iteratedFDeriv ℝ k (raw ∘ proj) x‖ ≤ ‖iteratedFDeriv ℝ k raw (proj x)‖ := by
+      simpa only [zero_add] using bound
+    exact bound'.trans hval
   have prof (θ:radialMomentBody arity)(t:ℝ)(ht:t∈Icc (0:ℝ) 1)(k:ℕ)(hk:k≤J):
       ‖iteratedFDeriv ℝ k response ((raw ∘ proj) (t • (P.samplingRadius • read θ.val),(0:ℝ)),Y)‖≤fee:=by
     have q:=profile θ _ (mult t ht) k hk

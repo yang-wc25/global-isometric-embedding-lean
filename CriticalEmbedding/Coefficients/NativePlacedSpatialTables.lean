@@ -1,5 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
 import CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+import CriticalEmbedding.Coefficients.NativeActiveMaterialPartition
+import CriticalEmbedding.Coefficients.NativeSquaredMaterialPartition
 import CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis
 
 /-!
@@ -15,6 +17,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 
@@ -948,7 +951,7 @@ private theorem material_mesh_limit (g J : ℕ) {B d V ε : ℝ}
     _ ≤ (r/d)*H := mul_le_mul power (mul_le_mul_of_nonneg_right vp hB.le)
       (mul_nonneg (pow_nonneg (div_nonneg hv hd.le) _) hB.le) rn
     _ ≤ (ε/(2*H))*H := mul_le_mul_of_nonneg_right (rle.trans (min_le_right _ _)) hH.le
-    _ = ε/2 := by field_simp [hH.ne'] <;> ring
+    _ = ε/2 := by field_simp [hH.ne']
     _ < ε := by linarith
 
 /-- The whole covector error is smooth for the specified finite set of physical sites.
@@ -1088,6 +1091,10 @@ theorem compact_material_observer_error_price {S₀ : Type*} [NormedAddCommGroup
       _ ≤ ∑ _i∈Finset.range (J+1),C₁ :=
         Finset.sum_le_sum fun i hi => base () i (Nat.le_of_lt_succ (Finset.mem_range.mp hi)) x hx
       _ = _ := by simp [nsmul_eq_mul]
+  letI : NormedAddCommGroup (S₀ →L[ℝ] S₀) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedAddCommGroup ((S₀ →L[ℝ] S₀) →L[ℝ] S₀ →L[ℝ] ℝ) := ContinuousLinearMap.toNormedAddCommGroup
+  letI : NormedAddCommGroup ((S₀ →L[ℝ] ℝ) →L[ℝ] (S₀ →L[ℝ] S₀) →L[ℝ] S₀ →L[ℝ] ℝ) :=
+    ContinuousLinearMap.toNormedAddCommGroup
   let lift := ContinuousLinearMap.compL ℝ S₀ S₀ ℝ
   let cost := fun q : ℕ => ∑ i∈Finset.range (q+1),(q.choose i:ℝ)*
     ((i.factorial:ℝ)*‖lift‖*T^i)*C₂
