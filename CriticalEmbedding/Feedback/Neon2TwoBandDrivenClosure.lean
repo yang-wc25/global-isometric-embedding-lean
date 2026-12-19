@@ -1566,8 +1566,8 @@ private theorem tb_stage0_split_and_velocities
     rw [enlargedBand0HighOrderModeRate_eq_pre] at hmodeLoss
     have hslot1Eq : ((bookOf K₁p).2 1).loss = ((bookOf cost₁).2 1).loss := congrArg ForcingSeedRate.loss hearly.2.2.1
     change max meanRate₀_J₂₁.loss modeRate₀_J₂₁.loss ≤ _
-    rw [hMean0Loss, max_eq_right bot_le, ← hslot1Eq]
-    exact hmodeLoss
+    rw [hMean0Loss]
+    exact max_le zero_le (hmodeLoss.trans_eq hslot1Eq)
   exact ⟨A₀, hA₀spec, hA₀ord, hA₀car, hleftY, hvelY₁_d0, hvelY₂_fine, hvelY_J₂₁_d0, hP₂Loss⟩
 
 /-- Stage-1 zero-mean split + BOTH Stage-1 velocity returns (`order₂` fine via UNPADDED `last₁`,
