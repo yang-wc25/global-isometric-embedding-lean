@@ -1207,7 +1207,7 @@ theorem exists_transportPair_opNorm_bound (n D₀ : ℕ) (M_U c_U : ℝ) (_hMU :
           have hSub (x y z w : MvPolynomial (Fin n) ℂ) : (x + y) - (z + w) = (x - z) + (y - w) := by
             abel
           rw [hSub, hSliceAdd]
-          simp only [AddMonoidAlgebra.coeff_add]
+          simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
           ring
         map_smul' := fun c p => by
           ext e
