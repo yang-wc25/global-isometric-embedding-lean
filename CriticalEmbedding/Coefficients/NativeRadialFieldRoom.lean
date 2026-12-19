@@ -240,13 +240,14 @@ theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀
   refine ⟨R,fun _=>⟨rfl,rfl⟩,rfl,fun _ => rfl,?_,?_⟩
   · intro p pos l
     change N.groundVector p.1 (a p • ξ₀ (base p)) (c p • G.right (base p) l)=_
-    have gain : a p*c p=radialGroundGain n (a p) := by dsimp only [c]; field_simp [pos.ne']
+    have gain : a p*c p=radialGroundGain n (a p) := by dsimp only [c]; exact mul_div_cancel₀ _ pos.ne'
     rw [←gain]
-    simp [NativeAngularField.realGround,NormalMeanChart.groundVector,NormalMeanChart.primaryVector,
+    simp [NativeAngularField.realGround,NormalMeanChart.groundVector,
       metricRowCoefficient,mixedStressCovector,ContinuousLinearMap.smul_comp,smul_smul,mul_comm]
+    rfl
   intro p hp
   have hpO : p ∈ O := hp
-  have ht := hpO.2
+  have ht : 0 < a p := hpO.2
   have hc := cpos p hpO
   let orig := ξ₀ (base p)
   let b := G.right (base p)
@@ -254,9 +255,10 @@ theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀
       mixedStressCovector N.stress (t • ξ) (s • β) = (t*s) • mixedStressCovector N.stress ξ β := by
     ext q
     simp [mixedStressCovector,ContinuousLinearMap.comp_apply,mul_assoc]
+    ring
   have ground (l : Fin 2) : N.groundVector p.1 (a p • orig) (c p • b l) =
       (a p*c p) • N.groundVector p.1 orig (b l) := by
-    simp only [NormalMeanChart.groundVector,NormalMeanChart.primaryVector,mixed,metricRowCoefficient,
+    simp only [NormalMeanChart.groundVector,mixed,metricRowCoefficient,
       ContinuousLinearMap.smul_comp,map_smul]
   have energy : N.groundEnergy p.1 (a p • orig) (c p • b 0) (c p • b 1) =
       (a p*c p)^2 * N.groundEnergy p.1 orig (b 0) (b 1) := by
@@ -281,8 +283,8 @@ theorem exists_balanced_radial_field_with_frames (G : NativeAngularField N eb₀
         (G.physical (base p) hpO.1).2.2.2.2.1).det_pos
       field_simp [(Real.sqrt_pos.mpr (pow_pos ht n)).ne',(Real.sqrt_pos.mpr hdet).ne']
     have gain : (a p)^2*c p=Real.sqrt (Real.sqrt ((a p)^n)) := by
-      dsimp [c,radialGroundGain]
-      field_simp [ht.ne']
+      dsimp only [c,radialGroundGain]
+      rw [div_div, ← sq, mul_div_cancel₀ _ (pow_ne_zero 2 ht.ne')]
     rw [gain,Real.sq_sqrt (Real.sqrt_nonneg _),scaled]
   constructor
   · change (m' p*(1/2:ℝ)*N.groundEnergy p.1 (a p • orig) (c p • b 0) (c p • b 1)) •
@@ -512,7 +514,13 @@ theorem MaterialHaarField.radial_parameters_with_pair {eb : Basis (Fin n) ℝ Mo
     rw [N.complexColumnMark_value,N.complexColumnMark_value]
     change R.unitColumn (point (eval z t))=shader.angular.unitColumn (val z t)
     rw [hit.1,base]
-  · simpa only [base] using hit.2
+  · change nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+        (radialFactor (point (eval z t)) • shader.frequency (radialBasePoint (point (eval z t))))
+        (R.right (point (eval z t))) (R.left (point (eval z t))) (R.hessian (point (eval z t))) =
+      nativePhysicalRatio N.stress (N.metric z) eb (N.row z) (fderiv ℝ N.row z)
+        (shader.frequency (val z t)) (shader.angular.right (val z t))
+        (shader.angular.left (val z t)) (shader.angular.hessian (val z t))
+    simpa only [base] using hit.2
 
 theorem MaterialHaarField.radial_parameters {eb : Basis (Fin n) ℝ Model} {k : ℕ}
     {K : Set (NativeMarkSource 96 k)} {O : Set Model} {r : ℝ} (hr : 0<r)
