@@ -44,6 +44,9 @@ that generated its measured jet tables. -/
 
 noncomputable section
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
@@ -1247,7 +1250,7 @@ theorem materialProduct_marginal
   let K := materialProductBody dim body
   let σ := compactMaterialHaar K (Measure.pi law)
   let pr := materialSheetKey dim body j
-  let h := MeasurableEmbedding.subtypeVal (compact j).measurableSet
+  let h := MeasurableEmbedding.subtype_coe (compact j).measurableSet
   have product := (compactMaterialHaar_spec K (Measure.pi law) (materialProductBody_compact dim body compact)).2
   have single := (compactMaterialHaar_spec (body j) (law j) (compact j)).2
   let c := materialOtherMass dim law body j

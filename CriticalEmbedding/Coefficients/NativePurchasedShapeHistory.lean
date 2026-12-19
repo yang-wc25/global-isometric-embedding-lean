@@ -48,6 +48,9 @@ columns and the terminal jet comparison at their original polar charts. -/
 
 noncomputable section
 
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
