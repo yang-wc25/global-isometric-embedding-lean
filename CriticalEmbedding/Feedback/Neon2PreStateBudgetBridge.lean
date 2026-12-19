@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
+import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 import CriticalEmbedding.Endpoint.InstalledQuarticEndpoint
 
 /-!
@@ -40,6 +41,7 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
+open CriticalEmbedding.Feedback.Neon2TwoScale
 
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -65,6 +67,27 @@ theorem n_add_depth_le_twoBandPureLossCount (n r : ℕ) :
   have h1 : (n : ℝ≥0) ≤ 2 * (n : ℝ≥0) := by
     rw [two_mul]; exact le_add_of_nonneg_right bot_le
   exact add_le_add h1 le_rfl
+
+/-- Deterministic Stage-A primary-count loss budget including W2's Joint-LLL spectral
+calibration `spectralCalibration n dv c`: simultaneously funds:
+1. W1's `2 * n * β` room palette count (`2 * n ≤ L_cnt`),
+2. Coordinator's `n + depthₛ` enlarged harmonic cell count (`n + depthₛ ≤ L_cnt`), AND
+3. W2's `exists_twoPartition_sampling_entry` strict spectral gap
+   `12 * n * (3 * β) < min (η - β) (c * η - 2 * dv * β)`! -/
+def twoBandCalibratedLossCount (n r dv : ℕ) (c : {s : ℝ // 0 < s}) : ℝ≥0 :=
+  twoBandPureLossCount n r + spectralCalibration n dv c
+
+theorem two_mul_n_le_twoBandCalibratedLossCount (n r dv : ℕ) (c : {s : ℝ // 0 < s}) :
+    2 * (n : ℝ≥0) ≤ twoBandCalibratedLossCount n r dv c :=
+  (two_mul_n_le_twoBandPureLossCount n r).trans (le_add_of_nonneg_right bot_le)
+
+theorem n_add_depth_le_twoBandCalibratedLossCount (n r dv : ℕ) (c : {s : ℝ // 0 < s}) :
+    (n : ℝ≥0) + (nativeGridFeedbackDepth n r : ℝ≥0) ≤ twoBandCalibratedLossCount n r dv c :=
+  (n_add_depth_le_twoBandPureLossCount n r).trans (le_add_of_nonneg_right bot_le)
+
+theorem spectralCalibration_le_twoBandCalibratedLossCount (n r dv : ℕ) (c : {s : ℝ // 0 < s}) :
+    spectralCalibration n dv c ≤ twoBandCalibratedLossCount n r dv c :=
+  le_add_of_nonneg_left bot_le
 
 /-- Closed-form `ℝ≥0` total parameter-loss inventory of `twoTierCost₂` for any
 `cost₁ = twoTierBaseCost n r m₀ C_prim C_cnt L_cnt C_mean0 fee hfee`, completely
@@ -92,6 +115,43 @@ def twoTierTotalLossPure (n r m₀ : ℕ) (L_cnt : ℝ≥0) : ℝ≥0 :=
 /-- Pure Stage-A unified sampling parameters depending ONLY on `(n, r, m₀, L_cnt)`. -/
 def twoTierSamplingPure (n r m₀ : ℕ) (L_cnt : ℝ≥0) : PhysicalFeedbackParameters n r :=
   physicalSamplingParameters n r (twoTierTotalLossPure n r m₀ L_cnt : ℝ) (NNReal.coe_nonneg _)
+
+/-- Every `L_cnt` is bounded by `twoTierTotalLossPure n r m₀ L_cnt`. -/
+theorem lossCount_le_twoTierTotalLossPure (n r m₀ : ℕ) (L_cnt : ℝ≥0) :
+    L_cnt ≤ twoTierTotalLossPure n r m₀ L_cnt := by
+  unfold twoTierTotalLossPure
+  dsimp only
+  have h2 : L_cnt ≤ 2 * L_cnt := by rw [two_mul]; exact le_add_of_nonneg_right bot_le
+  exact h2.trans ((le_add_of_nonneg_right bot_le).trans
+    ((le_add_of_nonneg_right bot_le).trans (le_add_of_nonneg_right bot_le)))
+
+/-- **Exact Joint-LLL Spectral Gap for `twoTierSamplingPure`**:
+Whenever `spectralCalibration n dv c ≤ L_cnt` (in particular for `twoBandCalibratedLossCount`),
+`par := twoTierSamplingPure n r m₀ L_cnt` directly satisfies W2's `exists_twoPartition_sampling_entry`
+`gap` inequality `12 * n * (β + β + β) < min (η - β) (c * η - 2 * dv * β)`! -/
+theorem twoTierSamplingPure_spectral_gap (n r m₀ dv : ℕ) (c : {s : ℝ // 0 < s}) (L_cnt : ℝ≥0)
+    (hcal : spectralCalibration n dv c ≤ L_cnt) :
+    let par := twoTierSamplingPure n r m₀ L_cnt
+    12 * (n : ℝ) * (par.β + par.β + par.β) <
+      min (par.η - par.β) ((c : ℝ) * par.η - 2 * (dv : ℝ) * par.β) := by
+  intro par
+  let K : ℝ := (twoTierTotalLossPure n r m₀ L_cnt : ℝ)
+  have hK : 0 ≤ K := NNReal.coe_nonneg _
+  let D : ℝ := feedbackSamplingDenominator n K
+  have hbal : par.η = D * par.β := physicalSamplingParameters_balance n r K hK
+  have hden := feedbackSamplingDenominator_bounds n hK
+  have hβ : 0 < par.β := par.beta_pos
+  have hcalK : (spectralCalibration n dv c : ℝ) ≤ K :=
+    NNReal.coe_le_coe.mpr (hcal.trans (lossCount_le_twoTierTotalLossPure n r m₀ L_cnt))
+  have hDgt : (36 * (n : ℝ) + 2 * (dv : ℝ)) / (c : ℝ) < D := by
+    rw [← spectralCalibration_spec n dv c]
+    exact hcalK.trans_lt hden.2.2
+  have hcD : 36 * (n : ℝ) + 2 * (dv : ℝ) < (c : ℝ) * D := (div_lt_iff₀ c.property).mp hDgt
+  refine lt_min ?_ ?_
+  · rw [hbal]
+    nlinarith only [hden.2.1, hβ]
+  · rw [hbal]
+    nlinarith only [hcD, hβ]
 
 /-- Stage-A velocity price matching `4 * 16 ≤ (B.block r).velocityPrice`. -/
 def stageBook16Velocity (_ : ℕ) : ℝ≥0 := 64
@@ -292,10 +352,157 @@ theorem twoTierSampling_eq_pure
 
 end SamplingEquality
 
+/-- Discharges `hcarry : ∀ i, tsupport (atlas.part i) ⊆ geometry.window i` directly from
+`BufferedScalarAtlas.plateau` and `originalCutoffBody ⊆ interior (geometry.window i)`. -/
+theorem atlas_part_subset_window_of_cutoff {«ι» M : Type*} {n : ℕ}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (atlas : BufferedScalarAtlas «ι» n M) (c : «ι» → M)
+    (hcharts : ∀ i, (atlas.chart i).toPartialEquiv = extChartAt 𝓘(ℝ, E n) (c i))
+    (geometry : MixedPriceGeometry atlas)
+    (hcover : ∀ i, (extChartAt 𝓘(ℝ, E n) (c i)).symm '' tsupport (atlas.cutoff i) ⊆ interior (geometry.window i)) :
+    ∀ i, tsupport (atlas.part i) ⊆ geometry.window i := by
+  intro i x hx
+  have hsrc : x ∈ (atlas.chart i).source := atlas.subordinate i hx
+  have hval : atlas.cutoff i (atlas.chart i x) = 1 :=
+    atlas.plateau i x hx (Metric.mem_ball_self atlas.radius_pos)
+  have hcut : atlas.chart i x ∈ tsupport (atlas.cutoff i) :=
+    subset_tsupport (atlas.cutoff i) (by rw [hval]; exact one_ne_zero)
+  have hmem : x ∈ (extChartAt 𝓘(ℝ, E n) (c i)).symm '' tsupport (atlas.cutoff i) := by
+    refine ⟨atlas.chart i x, hcut, ?_⟩
+    have hpe := hcharts i
+    have hsymm : (extChartAt 𝓘(ℝ, E n) (c i)).symm (atlas.chart i x) = (atlas.chart i).symm (atlas.chart i x) := by
+      rw [← hpe]; rfl
+    rw [hsymm, (atlas.chart i).left_inv hsrc]
+  exact interior_subset (hcover i hmem)
+
+/-! ## Section 3: Two-Scale Enlarged-Room Palette Pullback & `roomPaletteBound` Combinators -/
+
+section PalettePullback
+
+variable {κ «ι» Cut M : Type*} {n : ℕ} [DecidableEq κ] [Fintype Cut] [Fintype «ι»]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+/-- Pulling occupied letters back through `carriedByRooms` onto any palette bound `P`. -/
+theorem carriedByRooms_occupiedLetters_subset {W : MixedPhysicalWeight κ n M}
+    {window : Cut → Set M} {palette : Cut → Finset κ}
+    (hcar : W.carriedByRooms window palette) (B : Set M) (P : Finset κ)
+    (hpay : ∀ c, (∃ x ∈ B, x ∈ window c) → palette c ⊆ P) :
+    W.occupiedLetters B ⊆ P := by
+  classical
+  intro l hl
+  obtain ⟨a, ha, hmem⟩ := Finset.mem_biUnion.mp hl
+  obtain ⟨_, x, hx, hact⟩ := Finset.mem_filter.mp ha
+  obtain ⟨c, hpal, hwin⟩ := hcar a
+  exact hpay c ⟨x, hx, hwin hact⟩ (hpal hmem)
+
+/-- `occupiedLetters` distributes cleanly over `appendMixedWeight`. -/
+theorem occupiedLetters_append (W₁ W₂ : MixedPhysicalWeight κ n M) (B : Set M) :
+    (appendMixedWeight W₁ W₂).occupiedLetters B ⊆ W₁.occupiedLetters B ∪ W₂.occupiedLetters B := by
+  classical
+  intro l hl
+  obtain ⟨a, ha, hmem⟩ := Finset.mem_biUnion.mp hl
+  obtain ⟨_, x, hx, hact⟩ := Finset.mem_filter.mp ha
+  dsimp only [appendMixedWeight, appendQuarticWeight] at hmem hact
+  cases he : finSumFinEquiv.symm a with
+  | inl a₁ =>
+    rw [he, Sum.elim_inl] at hmem hact
+    refine Finset.mem_union_left _ (Finset.mem_biUnion.mpr ⟨a₁, ?_, hmem⟩)
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, x, hx, hact⟩
+  | inr a₂ =>
+    rw [he, Sum.elim_inr] at hmem hact
+    refine Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨a₂, ?_, hmem⟩)
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, x, hx, hact⟩
+
+/-- **Two-Scale Enlarged-Room Stage-2 Palette Pullback**:
+Pulls `occupiedFeedbackPalette U (Y + P) (Z + R) 2 B` back through TWO hops of `win₀`
+for Band-0 `(Y, Z)` (`returnSourceRegion room win₀ (returnSourceRegion room win₀ B)`),
+leaving ONLY `U.occupiedLetters` on the 2-hop region, `P.occupiedLetters B`, and `R.occupiedLetters B`! -/
+theorem twoScale_stage2_palette_pullback (U Y P Z R : MixedPhysicalWeight κ n M)
+    (room win₀ : Cut → Set M)
+    (hYcar : Y.carriedByRooms win₀ (fun c => U.occupiedLetters (room c)))
+    (hZcar : Z.carriedByRooms win₀ (fun c => U.occupiedLetters (room c) ∪ Y.occupiedLetters (room c)))
+    (B : Set M) :
+    occupiedFeedbackPalette U (appendMixedWeight Y P) (appendMixedWeight Z R) 2 B ⊆
+      U.occupiedLetters (returnSourceRegion room win₀ (returnSourceRegion room win₀ B)) ∪
+        P.occupiedLetters B ∪ R.occupiedLetters B := by
+  classical
+  have hBase := occupiedFeedbackPalette_pullback U Y Z room win₀ win₀ hYcar hZcar B 2
+  intro l hl
+  change l ∈ (U.occupiedLetters B ∪ (if 1 ≤ (2 : ℕ) then (appendMixedWeight Y P).occupiedLetters B else ∅)) ∪
+    (if 2 ≤ (2 : ℕ) then (appendMixedWeight Z R).occupiedLetters B else ∅) at hl
+  rw [if_pos (by decide : 1 ≤ (2 : ℕ)), if_pos le_rfl] at hl
+  rcases Finset.mem_union.mp hl with hUV | hZR
+  · rcases Finset.mem_union.mp hUV with hU | hYP
+    · have h0 : l ∈ occupiedFeedbackPalette U Y Z 2 B := by
+        change l ∈ (U.occupiedLetters B ∪ _) ∪ _
+        exact Finset.mem_union_left _ (Finset.mem_union_left _ hU)
+      exact Finset.mem_union_left _ (Finset.mem_union_left _ (hBase h0))
+    · rcases Finset.mem_union.mp (occupiedLetters_append Y P B hYP) with hY | hP
+      · have h0 : l ∈ occupiedFeedbackPalette U Y Z 2 B := by
+          change l ∈ (U.occupiedLetters B ∪ (if 1 ≤ (2 : ℕ) then Y.occupiedLetters B else ∅)) ∪ _
+          rw [if_pos (by decide : 1 ≤ (2 : ℕ))]
+          exact Finset.mem_union_left _ (Finset.mem_union_right _ hY)
+        exact Finset.mem_union_left _ (Finset.mem_union_left _ (hBase h0))
+      · exact Finset.mem_union_left _ (Finset.mem_union_right _ hP)
+  · rcases Finset.mem_union.mp (occupiedLetters_append Z R B hZR) with hZ | hR
+    · have h0 : l ∈ occupiedFeedbackPalette U Y Z 2 B := by
+        change l ∈ _ ∪ (if 2 ≤ (2 : ℕ) then Z.occupiedLetters B else ∅)
+        rw [if_pos le_rfl]
+        exact Finset.mem_union_right _ hZ
+      exact Finset.mem_union_left _ (Finset.mem_union_left _ (hBase h0))
+    · exact Finset.mem_union_right _ hR
+
+/-- Combine separate Band-0 (`PU`) and Band-1 (`PP`) palette bounds into `roomPaletteBound`
+for any `RegisteredGridSpectrum` under the unified enlarged cover `(C, L')`. -/
+theorem roomPaletteBound_of_union
+    {site : MixedPhysicalSite κ «ι» n M} {φ : κ → M → ℝ} {tune : κ → ℝ}
+    {U V Z : MixedPhysicalWeight κ n M} {i : Fin 3}
+    (G : RegisteredGridSpectrum (site.withMaterialPhases φ tune) U V Z i Cut)
+    (cover : MixedPrimaryCover (site.withMaterialPhases φ tune) U)
+    (CU CP LU LP : ℝ≥0)
+    (hCsum : CU + CP ≤ cover.countRate) (hLU : LU ≤ cover.loss) (hLP : LP ≤ cover.loss)
+    (hbound : ∀ x : M, ∃ PU PP : Finset κ,
+      (PU.card : ℝ) ≤ (CU : ℝ) * site.amplitude ^ (-(LU : ℝ)) ∧
+      (PP.card : ℝ) ≤ (CP : ℝ) * site.amplitude ^ (-(LP : ℝ)) ∧
+      ∀ t, x ∈ tsupport (G.partition t) → G.palette t ⊆ PU ∪ PP) :
+    roomPaletteBound site φ tune G cover := by
+  classical
+  intro x
+  obtain ⟨PU, PP, hPU, hPP, hsub⟩ := hbound x
+  refine ⟨PU ∪ PP, ?_, hsub⟩
+  have hpowU : site.amplitude ^ (-(LU : ℝ)) ≤ site.amplitude ^ (-(cover.loss : ℝ)) :=
+    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg hLU)
+  have hpowP : site.amplitude ^ (-(LP : ℝ)) ≤ site.amplitude ^ (-(cover.loss : ℝ)) :=
+    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg hLP)
+  have hcard : ((PU ∪ PP).card : ℝ) ≤ (PU.card : ℝ) + (PP.card : ℝ) := by
+    exact_mod_cast Finset.card_union_le PU PP
+  have hCsumR : (CU : ℝ) + (CP : ℝ) ≤ (cover.countRate : ℝ) := by exact_mod_cast hCsum
+  calc
+    ((PU ∪ PP).card : ℝ) ≤ (PU.card : ℝ) + (PP.card : ℝ) := hcard
+    _ ≤ (CU : ℝ) * site.amplitude ^ (-(LU : ℝ)) + (CP : ℝ) * site.amplitude ^ (-(LP : ℝ)) :=
+        add_le_add hPU hPP
+    _ ≤ (CU : ℝ) * site.amplitude ^ (-(cover.loss : ℝ)) + (CP : ℝ) * site.amplitude ^ (-(cover.loss : ℝ)) :=
+        add_le_add (mul_le_mul_of_nonneg_left hpowU CU.property) (mul_le_mul_of_nonneg_left hpowP CP.property)
+    _ = ((CU : ℝ) + (CP : ℝ)) * site.amplitude ^ (-(cover.loss : ℝ)) := by ring
+    _ ≤ (cover.countRate : ℝ) * site.amplitude ^ (-(cover.loss : ℝ)) :=
+        mul_le_mul_of_nonneg_right hCsumR (Real.rpow_nonneg site.positive.le _)
+
+end PalettePullback
+
 #print axioms two_mul_n_le_twoBandPureLossCount
 #print axioms n_add_depth_le_twoBandPureLossCount
+#print axioms two_mul_n_le_twoBandCalibratedLossCount
+#print axioms n_add_depth_le_twoBandCalibratedLossCount
+#print axioms spectralCalibration_le_twoBandCalibratedLossCount
+#print axioms lossCount_le_twoTierTotalLossPure
+#print axioms twoTierSamplingPure_spectral_gap
 #print axioms stageBook16_satisfied
 #print axioms stageDegreesPure_spec
 #print axioms twoTierSampling_eq_pure
+#print axioms atlas_part_subset_window_of_cutoff
+#print axioms carriedByRooms_occupiedLetters_subset
+#print axioms occupiedLetters_append
+#print axioms twoScale_stage2_palette_pullback
+#print axioms roomPaletteBound_of_union
 
 end CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
