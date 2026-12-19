@@ -1,13 +1,14 @@
-import CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
+import CriticalEmbedding.Coefficients.PhysicalHermitePrimitive
 import CriticalEmbedding.Coefficients.NativeShapeStressCoordinates
 import CriticalEmbedding.Coefficients.NativeAngularSheetMeans
 
 /-!
 # Fast Pre-State Linear-Algebraic, Gram, and Compact-Tube Slot Conditioning (`Neon2SlotConditioningAlgebra`)
 
-Depends **strictly on pre-cached modules** (`Neon2OrdinaryHermiteRows`,
-`NativeShapeStressCoordinates`, `NativeAngularSheetMeans` — zero `NativeSmoothedShapeElection`
-or `NativeMeasuredSmoothedShape` imports, zero duplicate `MaterialHaarRoom` collision!), proving:
+Depends **strictly on pre-cached `Coefficients/` modules** (`PhysicalHermitePrimitive`,
+`NativeShapeStressCoordinates`, `NativeAngularSheetMeans` — ZERO `Feedback/MaterialHaarRoom`
+import, so `Neon2SlotConditioningClosure` imports both `NativeSmoothedShapeElection` and
+`Neon2SlotConditioningAlgebra` with ZERO duplicate `MaterialHaarRoom` collision!), proving:
 
 1. **Section 1 — Pure Linear-Algebraic & Algebraic Gram Majorants (ZERO `CFC.sqrt` continuity!)**:
    - `isClosed_hasBoundedRightInverse`: closedness of `{C | ∃ R_inv, C.comp R_inv = id ∧ ‖R_inv‖ ≤ I_row}`.
@@ -49,7 +50,6 @@ open CriticalEmbedding.NewBatch01
 open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -325,6 +325,12 @@ theorem gramPriceMajorant_continuousOn (n : ℕ) :
   exact ((continuousOn_const.add hinvBd).mul ((continuousOn_const.add hrow).pow 2)).mul
     (continuousOn_const.add (hspec_cont.inv₀ hspec_ne))
 
+/-- Size of the two original creation and annihilation rows in Cartesian coordinates
+(definitionally identical to `Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice` and
+`SmallPaths.ordinaryPhysicalRowPrice`). -/
+def ordinaryPhysicalRowPrice {n : ℕ} (m : ℝ) (U : Matrix (Fin n) (Fin 2) ℂ) : ℝ :=
+  Real.sqrt (2 * m) * ∑ j : Fin 2, ∑ i : Fin n, ‖U i j‖
+
 /-- Bounds the exact `SlotInverseConditioning.hgram` expression by `gramPriceMajorant n (phaseRowGram X F)`
 with zero reference to `CFC.sqrt`. -/
 theorem ordinaryGramPrice_le_gramPriceMajorant {n : ℕ}
@@ -332,7 +338,7 @@ theorem ordinaryGramPrice_le_gramPriceMajorant {n : ℕ}
     (hH : H.transpose = H) (hF : H * X = F)
     (hB : (phaseImaginaryWeight H).PosDef) :
     let U := sqrtWeightedColumns (phaseImaginaryWeight H) X
-    (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice 2 U) ^ 2 *
+    (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + ordinaryPhysicalRowPrice 2 U) ^ 2 *
       (1 + (2 * |spectralMinus (gramCross U) (gramDet U)|)⁻¹) ≤
       gramPriceMajorant n (phaseRowGram X F) := by
   intro U
@@ -351,9 +357,9 @@ theorem ordinaryGramPrice_le_gramPriceMajorant {n : ℕ}
     exact Real.le_sqrt_of_sq_le hsq
   have hsq4 : Real.sqrt (2 * (2 : ℝ)) = 2 := by
     rw [show (2 : ℝ) * 2 = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-  have hrow_le : Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice 2 U ≤
+  have hrow_le : ordinaryPhysicalRowPrice 2 U ≤
       2 * (n : ℝ) * (Real.sqrt ((G 0 0).re) + Real.sqrt ((G 1 1).re)) := by
-    unfold Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice
+    unfold ordinaryPhysicalRowPrice
     rw [hsq4]
     have hsum : ∑ j : Fin 2, ∑ i : Fin n, ‖U i j‖ ≤
         (n : ℝ) * (Real.sqrt ((G 0 0).re) + Real.sqrt ((G 1 1).re)) := by
@@ -383,8 +389,8 @@ theorem ordinaryGramPrice_le_gramPriceMajorant {n : ℕ}
   have hcross : gramCross U = (G 0 1).im := by unfold gramCross; rw [hG_eq]
   have hdet : gramDet U = G.det.re := by unfold gramDet; rw [hG_eq]
   have hnn_inv : 0 ≤ ordinaryPrimitiveGramPrice 2 U := by unfold ordinaryPrimitiveGramPrice; positivity
-  have hnn_row : 0 ≤ Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice 2 U := by
-    unfold Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice; positivity
+  have hnn_row : 0 ≤ ordinaryPhysicalRowPrice 2 U := by
+    unfold ordinaryPhysicalRowPrice; positivity
   have hnn_spec : 0 ≤ (2 * |spectralMinus ((G 0 1).im) G.det.re|)⁻¹ := by positivity
   dsimp only [gramPriceMajorant]
   rw [hcross, hdet]

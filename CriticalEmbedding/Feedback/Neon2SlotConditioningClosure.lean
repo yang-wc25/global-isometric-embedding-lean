@@ -244,6 +244,7 @@ set_option synthInstance.maxHeartbeats 250000
 
 /-- Exact 9-field linear-algebraic slot conditioning package on `MaterialHaarRoom`, matching
 `Neon2HermiteStepSolver.SlotInverseConditioning` verbatim (using `P.fieldRatio` and
+`Neon2SlotConditioningAlgebra.ordinaryPhysicalRowPrice`, which is definitionally identical to
 `Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice`). -/
 structure RadialSlotConditioningData
     {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -276,7 +277,7 @@ structure RadialSlotConditioningData
     let pair := nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
       (field.frequency pt) (field.angular.right pt) (field.angular.left pt)
     let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
-    (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice 2 U) ^ 2 *
+    (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + Neon2SlotConditioningAlgebra.ordinaryPhysicalRowPrice 2 U) ^ 2 *
       (1 + (2 * |spectralMinus (gramCross U) (gramDet U)|)⁻¹) ≤ B_gram
   T_comp : StrongDual ℝ (N₁.row c).ker →L[ℝ] StrongDual ℝ (CriticalEmbedding.E n)
   hT_spec :
@@ -637,7 +638,7 @@ private theorem radialSlotRoom_of_address_box
       let pair := nativePhysicalPair N.stress (N.metric c) P_slot.basis (N.row c)
         (fderiv ℝ N.row c) (field.frequency pt) (field.angular.right pt) (field.angular.left pt)
       let U := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian pt)) pair.1
-      (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + Neon2OrdinaryHermiteRows.ordinaryPhysicalRowPrice 2 U) ^ 2 *
+      (1 + ordinaryPrimitiveGramPrice 2 U) * (1 + Neon2SlotConditioningAlgebra.ordinaryPhysicalRowPrice 2 U) ^ 2 *
         (1 + (2 * |spectralMinus (gramCross U) (gramDet U)|)⁻¹) ≤ B_gram := by
     have h1 := ordinaryGramPrice_le_gramPriceMajorant
       ((P_slot.original 0).angular.hessian (c, (P_slot.original 0).offset c + P_slot.samplingRadius • t_0.val))
