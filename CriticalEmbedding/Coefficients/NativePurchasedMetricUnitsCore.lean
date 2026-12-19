@@ -604,8 +604,8 @@ open MeasureTheory Metric NewBatch06 GlobalEmbedding.Upgrade Correction.Phase1 G
 open scoped MeasureTheory ComplexOrder MatrixOrder
 
 variable {Fibre : Type} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
-  {F : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M Model} {σ : ℝ} {h : ℕ}
-  {N : NormalMeanChart Fibre h F e σ} {y : Model} {hy : y ∈ N.domain}
+  {F : M → CriticalEmbedding.E (criticalDim n)} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ} {h : ℕ}
+  {N : NormalMeanChart Fibre h F e σ} {y : CriticalEmbedding.E n} {hy : y ∈ N.domain}
   {Ω : Type*} [MeasurableSpace Ω]
 
 -- Check the transferred operator, Gaussian, and Haar declarations at their public names.

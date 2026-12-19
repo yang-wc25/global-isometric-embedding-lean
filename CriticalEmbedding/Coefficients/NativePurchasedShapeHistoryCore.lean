@@ -98,7 +98,8 @@ set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Coefficients.RewrittenPrefix
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal
 
@@ -295,11 +296,11 @@ open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCa
 variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
   (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
-local notation "shapeRoom" rooms:arg a:arg order:arg charge:arg radius:arg held:arg h:arg η:arg late:arg => ElectedShapeChartRoom
+local notation "shapeRoom" rm:arg a:arg order:arg charge:arg radius:arg held:arg histVal:arg η:arg late:arg => ElectedShapeChartRoom
   («D»:=«D») (seed:=seed) (spray:=spray) (q:=materialRawDecode q) (σ:=χ) (weight:=weight)
-  (weak:=weak) (fields:=fields) (h:=qFrame) material (atlas.chart ((rooms).chart a)) rawSmooth order
-  (Metric.closedBall (atlas.chart ((rooms).chart a) a) ((rooms).radius a/8))
-  (Metric.ball (atlas.chart ((rooms).chart a) a) ((rooms).radius a/4)) charge radius held h η late
+  (weak:=weak) (fields:=fields) (h:=qFrame) material (atlas.chart ((rm).chart a)) rawSmooth order
+  (Metric.closedBall (atlas.chart ((rm).chart a) a) ((rm).radius a/8))
+  (Metric.ball (atlas.chart ((rm).chart a) a) ((rm).radius a/4)) charge radius held histVal η late
 
 local notation "fullMenu" => physicalTerminalLabels (Hdebit ε (fun _ => 1) 1 1 1)
 local notation "columnRoom" h:arg η:arg cost:arg => TwoColumnRoom (n:=n) (d:=criticalDim n) (p:=criticalDim n)
@@ -341,7 +342,7 @@ def OriginalMeasuredShapeHistoryFor {keepNormals : Bool} (radius : ℝ) (L₀ α
           (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
           (analytic:=analytic) (guard:=guard) (hg:=hg) L₀ α₀ ∧
-        OriginalPolarAxisRows (hh:=hh) (fields:=fields) (rooms:=rooms) (names:=names)
+        OriginalPolarAxisRows (hh:=hh) (fields:=fields) (U:=U) (rooms:=rooms) (names:=names)
           G held τ t A fee η u pl seeds base width p axisPrice ∧
         ∃ err : ℝ,PrefixInitialData U (recipe held) paid (criticalF u) G A base upper lower initialPrice err ∧
           FixedPrefixChartPrices U (recipe held) paid (criticalF u) G t τ (entry/4) A
@@ -522,7 +523,7 @@ theorem elect_original_measured_shape_history_observed_for {keepNormals : Bool} 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -586,7 +587,7 @@ theorem elect_original_measured_shape_history_observed (tolerance : ℝ) (hToler
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -626,7 +627,7 @@ theorem elect_original_measured_shape_history (tolerance : ℝ) (hTolerance : 0<
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistory (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -660,7 +661,7 @@ def MeasuredShapePurchaseFor {keepNormals : Bool} (tolerance : ℝ) (shapeOrder 
           ∃ stages>0,∃ column : ℝ,∃ cp : 0<column,∃ fund>0,∃ hist : «ι» → HistoryPrices,
           ∃ fees : «ι» → FundedShapeCaps,∃ bill : ℝ,∃ bp : 0≤bill,
           ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc 0 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
+          ∃ t : Fin (bCount+1) → ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧ ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             OriginalMeasuredShapeHistoryFor (keepNormals:=keepNormals) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
@@ -922,17 +923,17 @@ theorem measured_terminal_grouped_mark
   intro point mark
   have affine : Continuous (fun v : Model => center+(terminalWidth:ℝ) • v) :=
     continuous_const.add (continuous_id.const_smul (terminalWidth:ℝ))
-  have pointAt : ContinuousAt point y := ((atlas.chart i).symm.continuousAt inside).comp y affine.continuousAt
+  have pointAt : ContinuousAt point y := ((atlas.chart i).symm.continuousAt inside).comp affine.continuousAt
   have phasePaid := (contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)
   have pulseSmooth := incomingPulseMark_smooth innerData graphCols initialRef prior graphColsValid carry fields.1 phasePaid pulseWidth
   have speedContinuous : Continuous speed := continuous_subtype_rng.mpr pulseSmooth.continuous
   have pulseAt : ContinuousAt (fun v => speed (point v)) y :=
-    speedContinuous.continuousAt.comp y pointAt
+    speedContinuous.continuousAt.comp pointAt
   have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (masterSlowMap (fundedTorusAxis n) raw) :=
     masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
   have each k : ContinuousAt (fun v => masterSlowMap (fundedTorusAxis n) raw (point v) k /
       (terminalWidth:ℝ)) y :=
-    (((continuous_apply k).comp slow.continuous).div_const _).continuousAt.comp y pointAt
+    (((continuous_apply k).comp slow.continuous).div_const _).continuousAt.comp pointAt
   obtain ⟨seed₀,rep⟩ := nativeClosedAngleMark_onto (mark y)
   obtain ⟨j,sector⟩ := T.covering seed₀
   have inCore : seed₀∈T.core j := interior_subset sector
@@ -1261,7 +1262,7 @@ theorem smooth_terminal_grouped_coordinates
     congrArg (fun p : PaidMark n M lowerₚ upperₚ => p.2.1 l) rep
   have inChart : point y∈(extChartAt IM c).source := foot ▸ T.source j s₀ core
   have affine : ContDiff ℝ ∞ (fun v : Model => center+(terminalWidth:ℝ) • v) :=
-    contDiff_const.add (contDiff_const.smul contDiff_id)
+    contDiff_const.add (contDiff_id.const_smul (terminalWidth:ℝ))
   have pointReg : ContMDiffAt IM IM ∞ point y :=
     (contMDiffAt_symm_of_mem_maximalAtlas (atlas.smoothChart i) hy).comp y affine.contDiffAt.contMDiffAt
   have econ : ContMDiffAt IM IM ∞ (extChartAt IM c) (point y) := by

@@ -14,7 +14,8 @@ set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
 
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Coefficients.RewrittenPrefix
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal
 
@@ -168,7 +169,7 @@ local notation "fullMenu" => physicalTerminalLabels (Hdebit ε (fun _ => 1) 1 1 
 
 section ChainADependentFromCore
 open SignedPencils SignedPencils.P03 SignedPencils.P04
-variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((Hdebit ε ratios rp rt strength).family (n := n) A) A price η u)
+variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1) ratios rp rt strength).family (n := n) A) A price η u)
   (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale)
   (pulseWidth terminalWidth : Installation.FiniteInstallationFamily.Scale)
 local notation "H₁" => Hdebit ε ratios rp rt strength
@@ -180,7 +181,7 @@ local notation "alphaRatios" => (fun i : Fin «D».beforePulse => A*ratios i)
 local notation "αp" => (A*rp)
 local notation "αt" => (A*rt)
 local notation "stRun" => realize (n := n) innerData graphCols initialRef width alphaRatios pulseWidth αp
-variable (doors : ∀ j≤bCount, ProjectionDoor (n := n) (stRun j).F (stRun (j+1)).F)
+variable (doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n := n) (realize (n := n) (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) (actualGraphColumns (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) f u (inventoryHeight «D» height) s place.immersive place.door weak (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)) (referenceGraph u (inventoryHeight «D» height) s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) j).F (realize (n := n) (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) (actualGraphColumns (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) f u (inventoryHeight «D» height) s place.immersive place.door weak (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)) (referenceGraph u (inventoryHeight «D» height) s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) (j + 1)).F)
 local notation "carry" => realize_carries innerData graphCols initialRef width alphaRatios pulseWidth αp graphColsValid doors bCount
 local notation "prior" => stRun bCount
 local notation "speed" => incomingPulseMark innerData graphCols initialRef prior graphColsValid carry pulseWidth
@@ -430,8 +431,8 @@ theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (c
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
       ∀ (held upper lower initPrice stages:ℝ),0<lower → 0 ≤ initPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
       ∃ bmax>0,∀ (seeds:seedBank held u pl) (base:Installation.FiniteInstallationFamily.Scale) (width:Fin bCount→Installation.FiniteInstallationFamily.Scale)
         (p e:Installation.FiniteInstallationFamily.Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
@@ -493,8 +494,8 @@ theorem original_measured_reference_curvature_purchase (J:ℕ) (charge:ℝ) (cos
     (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (solved:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε) :
     ∃ early>0,∀ (held upper lower initPrice stages:ℝ),0<lower → 0 ≤ initPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
       ∃ bmax>0,∀ (seeds:seedBank held u pl) (base:Installation.FiniteInstallationFamily.Scale) (width:Fin bCount→Installation.FiniteInstallationFamily.Scale)
         (p e:Installation.FiniteInstallationFamily.Scale), (base:ℝ)≤bmax → (base:ℝ)≤1 →
@@ -632,8 +633,8 @@ theorem original_measured_reference_curvature_history_before_request
       (hα₁:∀ j,0<analytic₁ j) (guard₁:ℝ) (hg₁:0<guard₁),
       ∀ (held upper lower initialPrice stages:ℝ),0<lower → 0 ≤ initialPrice → 0≤stages →
       ∀ hist:«ι»→HistoryPrices,∃ H>0,∃ rmax>0,∃ amax>0,
-      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc 0 1 → τ≤rmax → (∀ j,t j∈Ioc 0 1) →
-      ∀ (A fee η:ℝ),A∈Ioc 0 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
+      ∀ (τ:ℝ) (t:Fin (bCount+1)→ℝ),τ∈Ioc (0:ℝ) 1 → τ≤rmax → (∀ j,t j∈Ioc (0:ℝ) 1) →
+      ∀ (A fee η:ℝ),A∈Ioc (0:ℝ) 1 → A*termR τ t≤amax → ∀ (u:M→Amb)
         (pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u),
       ∀ (radius L₀ α₀ axisPrice:ℝ) (shapeOrder G:ℕ) (fund column bill:ℝ)
         (fees:«ι»→FundedShapeCaps),J+1≤G →
@@ -701,7 +702,7 @@ theorem original_fixed_collar_terminal_purchase
       ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
       (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -712,7 +713,7 @@ theorem original_fixed_collar_terminal_purchase
           hist fees held τ t A fee η u pl) →
       ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -818,7 +819,7 @@ theorem original_fixed_collar_curvature_purchase
       ∀ (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps),
       (∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -830,7 +831,7 @@ theorem original_fixed_collar_curvature_purchase
       ∃ H>0,
       ∀ ratioCap>(0:ℝ),∀ amplitudeCap>(0:ℝ),
         ∃ τ∈Ioc (0:ℝ) 1,τ≤ratioCap ∧
-        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc 0 1) ∧
+        ∃ t:Fin (bCount+1)→ℝ,(∀ i,t i∈Ioc (0:ℝ) 1) ∧
         ∃ maxA>(0:ℝ),maxA≤amplitudeCap ∧
         ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u:M→Amb,
           ∃ pl:OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
@@ -1249,7 +1250,7 @@ section CriticalReadingMatrices
 open Module SignedPencils.P04
 
 local notation "matrixNames" => inventoryMeasuredRowNames «D»
-local notation "criticalMark" x angle pulse => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
+local notation "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
 local notation "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
   radius₁ B spray (materialRawDecode q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
 
