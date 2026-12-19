@@ -462,7 +462,7 @@ private theorem nativePacketBound_zero
   have h0 : ((0 : M → Y) ∘ (e.symm : X → M)) = (0 : X → Y) := rfl
   rw [h0, iteratedFDerivWithin_zero]; simp
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+omit [T2Space M] [CompactSpace M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- Finite sum of `NativePacketBound` for smooth fields on a chart `e`. -/
 private theorem nativePacketBound_finset_sum
@@ -556,7 +556,7 @@ private theorem quarticPacketComponent_linearStrain_finset_sum
   simp only [sum_apply, inner_sum, sum_inner, ← Finset.sum_add_distrib, Finset.mul_sum]
   refine Finset.sum_congr rfl fun a ha ↦ (hcr (U a) (hU a ha)).symm
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+omit [T2Space M] [CompactSpace M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- Linearity of `integerReturnPrincipal j (quarticFoldedSourceRows ...)` in a `Finset` sum of masks. -/
 private theorem integerReturnPrincipal_mask_finset_sum
@@ -834,7 +834,7 @@ def prestateOptionBBallRoomEntry (n : ℕ) (R_seed : ℝ) (hR : 1 ≤ R_seed)
         (fixedSourceThreshold_spec (by positivity) he5 zero_lt_one).1
         (fixedSourceThreshold_spec (by positivity) he5 (by norm_num)).1)⟩
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+omit [T2Space M] [CompactSpace M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- **Deliverable 2A (Option B — `slot_nested_gates_and_clock`)**:
 Centers the nested smooth gate family `gate m := historyVisitMask c w_g (h ^ par.β) m` directly at
@@ -1336,7 +1336,7 @@ theorem owner_retuned_strain_on_ball
         exact hread q hq)
   exact ⟨htot0, err, herrSm, herrDef, herrJet⟩
 
-omit [Fintype Cut] [DecidableEq Cut] in
+omit [DecidableEq idx] [Fintype Cut] [DecidableEq Cut] in
 /-- **Delayed Placement + Ball Retune (`delayed_placement_to_ownerStrainError_on_ball`)**:
 Combines `P.registered_actual_delayed_terminal_placement` + `delayed_terminal_last_remainder_jet` +
 `owner_retuned_strain_on_ball` on `O_room := ball c (2 * bχ)` and `room := e.symm '' closedBall c bχ`
@@ -1532,7 +1532,7 @@ theorem delayed_placement_to_ownerStrainError_on_ball
   exact ⟨U_edge, V_edge, hUsm, hVsm, hUsupp, hVsupp, hreps, hUsumSupp, hVsumSupp,
     hUsumSm, hVsumSm, err, hdef, herrRoom⟩
 
-omit [T2Space M] [CompactSpace M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
+omit [T2Space M] [CompactSpace M] [IsManifold IM ∞ M] [BoundarylessManifold IM M] [Fintype idx] [DecidableEq idx]
   [Fintype Cut] [DecidableEq Cut] in
 /-- **Zero Extension of Ball Strain Error to `e.target`**:
 Since BOTH `U` and `ψ` vanish outside `room = e.symm '' closedBall c bχ ⊂ O_room = ball c (2 * bχ)`,
@@ -1633,7 +1633,7 @@ private theorem extend_ball_strain_error_to_target
     by_cases hmem : y ∈ O_room
     · have hev : err_ext =ᶠ[𝓝 y] err := by
         filter_upwards [isOpen_ball.mem_nhds hmem] with z hz
-        simp only [err_ext, hz, ↓reduceIte]
+        simp only [err_ext, O_room, hz, ↓reduceIte]
       exact ((hjet.smooth.contDiffAt (isOpen_ball.mem_nhds hmem)).congr_of_eventuallyEq hev).contDiffWithinAt
     · have hout : y ∉ K_ball := fun hk ↦
         hmem (mem_ball.mpr ((mem_closedBall.mp hk).trans_lt (by linarith [bχ.property])))
@@ -1648,7 +1648,7 @@ private theorem extend_ball_strain_error_to_target
     · have hmem : y ∈ O_room := mem_ball.mpr ((mem_closedBall.mp hk).trans_lt (by linarith [bχ.property]))
       have hev : err_ext =ᶠ[𝓝 y] err := by
         filter_upwards [isOpen_ball.mem_nhds hmem] with z hz
-        simp only [err_ext, hz, ↓reduceIte]
+        simp only [err_ext, O_room, hz, ↓reduceIte]
       rw [(hev.iteratedFDeriv ℝ l).eq_of_nhds]
       exact hjet.budget.2.2 l hl y (himg_eq.symm ▸ hk)
     · have hev : err_ext =ᶠ[𝓝 y] (0 : X → ChartForm X) := by
@@ -2076,13 +2076,15 @@ theorem raw_driven_subpiece_of_room_and_mask_source
     rw [hinc_t1, zero_mul]
     have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
     rw [h0]
-    exact (ForcingJet.const (0 : (N₁.row c).ker →L[ℝ] ℂ)).increase (by rw [norm_zero])
+    exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
+      rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
   have htail2 : ForcingJet grade₀ u univ univ (fun y ↦ inc depth ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
     rw [hinc_t2, zero_mul]
     have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
     rw [h0]
-    exact (ForcingJet.const (0 : (N₁.row c).ker →L[ℝ] ℂ)).increase (by rw [norm_zero])
+    exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
+      rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
   have hgradeGe : ∀ m : Fin (depth + 1), grade_hi + 2 + 1 ≤ hgrade m.val := by
     intro m
     have hmono : Monotone (registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord) := by
@@ -2248,7 +2250,14 @@ theorem raw_driven_subpiece_of_room_and_mask_source
     gate (hgateComp 0) (hgate_held 0) (hgateReg 0).contDiffOn hoff0 hgrade hgradeGe hcut_O
     A_all B_all a_cov b_cov cost_d feed_eff hnc hnf_eff hsrc0 hCrow_u0 hRrot_O hIrot_O
     edgeBill (fun _ ↦ le_rfl) hprof_eff U_edge V_edge hUsm hVsm (hUsupp 0) (hVsupp 0) hreps_j
-  have hslow_cph_raw := slowPair_shift_center isOpen_ball hslow_c
+  have hslow_c' : SlowPair (grade_hi + 2) u c ξ O_room
+      ((∑ m, U_edge m) ∘ (e.symm : X → M)) ((∑ m, V_edge m) ∘ (e.symm : X → M))
+      (K_slow_raw * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val) / (u : ℝ) ^ 3) :=
+    hslow_c
+  have hslow_cph_raw : SlowPair (grade_hi + 2) u c_ph ξ O_room
+      ((∑ m, U_edge m) ∘ (e.symm : X → M)) ((∑ m, V_edge m) ∘ (e.symm : X → M))
+      (2 * (K_slow_raw * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val) / (u : ℝ) ^ 3)) :=
+    slowPair_shift_center (c₂ := c_ph) isOpen_ball hslow_c'
   have h2K_le : 2 * K_slow_raw ≤ (K_slow : ℝ) := by
     dsimp only [K_slow]
     rw [Real.coe_toNNReal _ (le_max_left 0 _)]
@@ -2326,37 +2335,37 @@ theorem raw_driven_ownerSolve_of_room_and_folded_source
         (x_exp : ℝ)
         (hband : x_exp = blockExponent r ∨ x_exp = blockExponent r + 2 * par.β)
         (hwave : wave key = (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
-        (hdelta : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
+        (_hdelta : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
         {Host : Type uHost} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
         {body : Host → ∀ l, Set (NativeMarkSource 96 l)} {yc : X}
         {N₁ : NormalMeanChart S₀ (criticalDim n - n) site.reference (site.chart o) site.σ}
         (P : MaterialHaarRoom law body N₁ yc)
-        (metricEq : N₁.metric = fun _ ↦ registeredStressCoordinateMetric n) (stress : N₁.stress = j)
+        (_metricEq : N₁.metric = fun _ ↦ registeredStressCoordinateMetric n) (_stress : N₁.stress = j)
         (j_slot : Fin P.count) (c c_ph : X) (hc : c ∈ P.window)
         (t : body (P.sheet j_slot) (P.arity j_slot))
-        (cond : SlotInverseConditioning P j_slot c hc t (site.amplitude ^ par.η) floor cap_ang B_gram B_comp B_left)
-        (hfreq : ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ (freq : ℝ))
-        (hbeta : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
+        (_cond : SlotInverseConditioning P j_slot c hc t (site.amplitude ^ par.η) floor cap_ang B_gram B_comp B_left)
+        (_hfreq : ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ (freq : ℝ))
+        (_hbeta : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
         {ord : ℕ} {t_row R₀ R_B F₀ E₀ : ℝ}
-        (hord : hgrade 0 + 1 ≤ ord)
-        (paid : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
-        (w : Pos) (fitW : (w : ℝ) ≤ 2 * t_row)
-        (scaleW : (w : ℝ) = 33 * site.amplitude ^ (blockExponent r / 2 - blockExponent r / 640) / 128)
-        (registered : Set.EqOn (phase key)
+        (_hord : hgrade 0 + 1 ≤ ord)
+        (_paid : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
+        (w : Pos) (_fitW : (w : ℝ) ≤ 2 * t_row)
+        (_scaleW : (w : ℝ) = 33 * site.amplitude ^ (blockExponent r / 2 - blockExponent r / 640) / 128)
+        (_registered : Set.EqOn (phase key)
           (rim.affine site.center site.scale o
             ((P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val))
             (-((P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val) c_ph))).phase
           ((site.chart o).symm '' closedBall c ((w : ℝ) / 2)))
-        (geo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ ((site.chart o).symm : X → M))
+        (_geo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ ((site.chart o).symm : X → M))
           N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n - n)))
           (P.window ∩ (site.chart o).target) (P.window ∩ (site.chart o).target) w 1 ord cG G₀ R₀ R_B F₀ E₀)
-        (hballP : closedBall c ((w : ℝ) / 2) ⊆ P.window ∩ (site.chart o).target)
-        (hballWin : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ site.window o)
-        (hballRim : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ rim.body o)
-        (hpartSrc : tsupport (G.partition (mixedGridCell G.labels a)) ⊆ (site.chart o).source)
-        (hpartBall : (site.chart o) '' tsupport (G.partition (mixedGridCell G.labels a)) ⊆
+        (_hballP : closedBall c ((w : ℝ) / 2) ⊆ P.window ∩ (site.chart o).target)
+        (_hballWin : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ site.window o)
+        (_hballRim : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ rim.body o)
+        (_hpartSrc : tsupport (G.partition (mixedGridCell G.labels a)) ⊆ (site.chart o).source)
+        (_hpartBall : (site.chart o) '' tsupport (G.partition (mixedGridCell G.labels a)) ⊆
           closedBall c (R_seed * Real.sqrt (site.amplitude ^ x_exp)))
-        (hballGrid : ∀ y ∈ (site.chart o).symm '' closedBall c
+        (_hballGrid : ∀ y ∈ (site.chart o).symm '' closedBall c
             (16 * R_seed * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)),
           y ∈ (site.chart (G.origin (mixedGridCell G.labels a))).source ∧
           site.chart (G.origin (mixedGridCell G.labels a)) y ∈
@@ -2702,7 +2711,7 @@ def rawDrivenOwnerSolve_to_enlargedDrivenSlotSolve
         (Real.rpow_nonneg site.positive.le _)) hCsub_ge1
   }
 
-omit [BoundarylessManifold IM M] [DecidableEq Cut] in
+omit [CompactSpace M] [BoundarylessManifold IM M] [DecidableEq Cut] in
 /-- **Constructor B (Stage-2 Band-1 `d₁`-Sub-Partitioned Single-Letter Slot Solver)**:
 Given a finite smooth `d₁`-sub-partition `{ψ_m}_{m ∈ S_sub}` of `G.partition cell ∘ e.symm` on
 `e.target` (`S_sub.card ≤ C_sub * h ^ (-sub_exp * par.β)`, typically `sub_exp = n`) where each
@@ -2966,7 +2975,7 @@ def enlargedCellCountCoeff (idx : Type*) [Fintype idx] (n : ℕ) (R_harm : ℝ�
 def prestateHarmonicFixedOfOrder (J : ℕ) (freq K_slow : ℝ≥0) : ℝ≥0 :=
   harmonicVelocityFactor J freq * K_slow
 
-omit [BoundarylessManifold IM M] in
+omit [BoundarylessManifold IM M] [DecidableEq Cut] in
 /-- **ENLARGED-ROOM END-TO-END CONSUMER 1 (`enlarged_driven_stage_of_slot_solves`)**:
 Discharges ALL obligations of Coordinator's `Neon2TwoBandDrivenClosure.EnlargedDrivenStage`
 (`harm, p, hsingle, hbill, hwin` — ZERO `localSourceSet` / `hloc`!) for BOTH Band-0 stages
@@ -3780,12 +3789,12 @@ theorem exists_prestate_enlarged_harmonic_cap
     have hsl : (src.loss : ℝ) = ((book.1 i).loss : ℝ) := rfl
     have h1le : (1 : ℝ) ≤ ((i.val + 2 : ℕ) : ℝ) := by exact_mod_cast (show 1 ≤ i.val + 2 by omega)
     rw [hsl]; nlinarith only [h1le, prices.primaryCount.loss.property]
-  have hLfee : ((prices.primaryCount.loss : ℝ) + (src.loss : ℝ)) * (par.β + par.η) ≤ blockExponent r / 160 :=
+  have hLfee : ((prices.primaryCount.loss : ℝ) + (src.loss : ℝ)) * (par.β + par.η) ≤ 1 / 160 :=
     (mul_le_mul_of_nonneg_right hLsum_le (add_nonneg par.beta_pos.le par.eta_pos.le)).trans
       (physicalSamplingParameters_total_fee n r Ktot hK0)
-  have hgap := raw_late_exponent_beats_error_bill par (rfl : depth = 2 * depthG + 1) (i := i)
-    (NNReal.coe_nonneg prices.primaryCount.loss)
-    (NNReal.coe_nonneg src.loss) hLfee (le_rfl : (1 / 16 : ℝ) ≤ 1 / 16)
+  rw [add_mul] at hLfee
+  have hγ := late_exponent_unconditional_lower par (rfl : depth = 2 * depthG + 1)
+  have hi_le : (i.val : ℝ) ≤ 2 := by exact_mod_cast (show i.val ≤ 2 by omega)
   have hdet := par.determinant_loss
   unfold physicalFeedbackMargin at hdet
   have hhe : blockExponent r ≤ 1 / 32768 := blockExponent_le r
@@ -3796,7 +3805,8 @@ theorem exists_prestate_enlarged_harmonic_cap
     linarith
   have hε_err : 0 < γ_err - 9 / 8 - (prices.primaryCount.loss : ℝ) * (par.β + par.η) -
       ((n : ℝ) + sub_exp) * par.β := by
-    dsimp only [γ_err, depth, depthG]; linarith
+    dsimp only [γ_err]
+    linarith
   let movCap : Pos := ⟨fixedSourceThreshold K_mov (1 / 80 : ℝ) 1,
     (fixedSourceThreshold_spec hKmov0 (by norm_num) zero_lt_one).1⟩
   let errCap : Pos := ⟨fixedSourceThreshold K_err
@@ -3818,11 +3828,13 @@ theorem exists_prestate_enlarged_harmonic_cap
   · rw [hT_eq]
     have hsp := (fixedSourceThreshold_spec hKmov0 (by norm_num : (0 : ℝ) < 1 / 80) zero_lt_one).2.2
       site.amplitude 1 site.positive hmov_cap zero_lt_one le_rfl 1 le_rfl K_mov hKmov0 le_rfl
-    simpa only [one_mul, pow_one, mul_comm K_mov] using hsp
+    rw [mul_comm]
+    simpa only [one_mul, pow_one] using hsp
   · rw [hT_eq]
     have hsp := (fixedSourceThreshold_spec hKerr0 hε_err zero_lt_one).2.2
       site.amplitude 1 site.positive herr_cap zero_lt_one le_rfl 1 le_rfl K_err hKerr0 le_rfl
-    simpa only [one_mul, pow_one, mul_comm K_err] using hsp
+    rw [mul_comm]
+    simpa only [one_mul, pow_one] using hsp
 
 end Section4GateWiringAndEndToEndConsumers
 

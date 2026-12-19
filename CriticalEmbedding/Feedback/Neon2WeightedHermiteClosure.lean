@@ -2125,37 +2125,37 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
         (x_exp : ℝ)
         (hband : x_exp = blockExponent r ∨ x_exp = blockExponent r + 2 * par.β)
         (hwave : wave key = (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
-        (hdelta : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
+        (_hdelta : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2)
         {Host : Type uHost} {law : Host → ∀ l, MeasureTheory.Measure (NativeMarkSource 96 l)}
         {body : Host → ∀ l, Set (NativeMarkSource 96 l)} {yc : X}
         {N₁ : NormalMeanChart S₀ (criticalDim n - n) site.reference (site.chart o) site.σ}
         (P : MaterialHaarRoom law body N₁ yc)
-        (metricEq : N₁.metric = fun _ ↦ registeredStressCoordinateMetric n) (stress : N₁.stress = j)
+        (_metricEq : N₁.metric = fun _ ↦ registeredStressCoordinateMetric n) (_stress : N₁.stress = j)
         (j_slot : Fin P.count) (c : X) (hc : c ∈ P.window)
         (t : body (P.sheet j_slot) (P.arity j_slot))
-        (cond : SlotInverseConditioning P j_slot c hc t (site.amplitude ^ par.η) floor cap_ang B_gram B_comp B_left)
-        (hfreq : ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ (freq : ℝ))
-        (hbeta : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
+        (_cond : SlotInverseConditioning P j_slot c hc t (site.amplitude ^ par.η) floor cap_ang B_gram B_comp B_left)
+        (_hfreq : ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ (freq : ℝ))
+        (_hbeta : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
         {ord : ℕ} {t_row R₀ R_B F₀ E₀ : ℝ}
-        (hord : hgrade 0 + 1 ≤ ord)
-        (paid : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
-        (w : Pos) (fitW : (w : ℝ) ≤ 2 * t_row)
-        (scaleW : (w : ℝ) = 33 * site.amplitude ^ (blockExponent r / 2 - blockExponent r / 640) / 128)
-        (registered : Set.EqOn (phase key)
+        (_hord : hgrade 0 + 1 ≤ ord)
+        (_paid : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
+        (w : Pos) (_fitW : (w : ℝ) ≤ 2 * t_row)
+        (_scaleW : (w : ℝ) = 33 * site.amplitude ^ (blockExponent r / 2 - blockExponent r / 640) / 128)
+        (_registered : Set.EqOn (phase key)
           (rim.affine site.center site.scale o
             ((P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val))
             (-((P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val) c))).phase
           ((site.chart o).symm '' closedBall c ((w : ℝ) / 2)))
-        (geo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ ((site.chart o).symm : X → M))
+        (_geo : PhysicalSourceRowGeometry N₁.stress site.slope (site.G ∘ ((site.chart o).symm : X → M))
           N₁.frame (fun _ ↦ ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n - n)))
           (P.window ∩ (site.chart o).target) (P.window ∩ (site.chart o).target) w 1 ord cG G₀ R₀ R_B F₀ E₀)
-        (hballP : closedBall c ((w : ℝ) / 2) ⊆ P.window ∩ (site.chart o).target)
-        (hballWin : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ site.window o)
-        (hballRim : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ rim.body o)
-        (hpartSrc : tsupport (G.partition (mixedGridCell G.labels a)) ⊆ (site.chart o).source)
-        (hpartBall : (site.chart o) '' tsupport (G.partition (mixedGridCell G.labels a)) ⊆
+        (_hballP : closedBall c ((w : ℝ) / 2) ⊆ P.window ∩ (site.chart o).target)
+        (_hballWin : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ site.window o)
+        (_hballRim : (site.chart o).symm '' closedBall c ((w : ℝ) / 2) ⊆ rim.body o)
+        (_hpartSrc : tsupport (G.partition (mixedGridCell G.labels a)) ⊆ (site.chart o).source)
+        (_hpartBall : (site.chart o) '' tsupport (G.partition (mixedGridCell G.labels a)) ⊆
           closedBall c (R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)))
-        (hballGrid : ∀ y ∈ (site.chart o).symm '' closedBall c
+        (_hballGrid : ∀ y ∈ (site.chart o).symm '' closedBall c
             (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)),
           y ∈ (site.chart (G.origin (mixedGridCell G.labels a))).source ∧
           site.chart (G.origin (mixedGridCell G.labels a)) y ∈
@@ -2336,13 +2336,15 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     rw [hinc_t1, zero_mul]
     have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
     rw [h0]
-    exact (ForcingJet.const (0 : (N₁.row c).ker →L[ℝ] ℂ)).increase (by rw [norm_zero])
+    exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
+      rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
   have htail2 : ForcingJet grade₀ u univ univ (fun y ↦ inc depth ((u : ℝ)⁻¹ • (y - c)))
       (0 * site.amplitude ^ registeredTerminalLateExponent par depth) := by
     rw [hinc_t2, zero_mul]
     have h0 : (fun y ↦ (0 : SchwartzMap X ((N₁.row c).ker →L[ℝ] ℂ)) ((u : ℝ)⁻¹ • (y - c))) = fun _ ↦ 0 := rfl
     rw [h0]
-    exact (ForcingJet.const (0 : (N₁.row c).ker →L[ℝ] ℂ)).increase (by rw [norm_zero])
+    exact ⟨contDiffOn_const, contDiffOn_const, le_rfl, fun l _ y _ ↦ by
+      rw [norm_iteratedFDeriv_zero_fun, mul_zero]⟩
   have hgradeGeG : ∀ m : Fin (depth + 1), G_ord ≤ hgrade m.val := by
     intro m
     have hmono : Monotone (registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord) := by
@@ -2538,10 +2540,14 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     gate (hgateComp 0) (hgate_held 0) (hgateReg 0).contDiffOn hoff0 hgrade hgradeGe hcut_O
     A_all B_all a_cov b_cov cost_d feed_eff hnc hnf_eff hsrc0 hCrow_u0 hR_O hI_O
     edgeBill (fun _ ↦ le_rfl) hprof_eff U_edge V_edge hUsm hVsm (hUsupp 0) (hVsupp 0) hreps_j
+  have hslow_global' : SlowPair (grade_hi + 2) u c ξ O_room
+      ((∑ m, U_edge m) ∘ (e.symm : X → M)) ((∑ m, V_edge m) ∘ (e.symm : X → M))
+      (K_slow_raw * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val) / (u : ℝ) ^ 3) :=
+    hslow_global_raw
   have hslow_global : SlowPair (grade_hi + 2) u c ξ O_room
       ((∑ m, U_edge m) ∘ (e.symm : X → M)) ((∑ m, V_edge m) ∘ (e.symm : X → M))
       ((K_slow : ℝ) * (site.amplitude ^ (-(3 : ℝ) * (par.β + par.η)) * src_val) / (u : ℝ) ^ 3) :=
-    hslow_global_raw.increase (div_le_div_of_nonneg_right
+    hslow_global'.increase (div_le_div_of_nonneg_right
       (mul_le_mul_of_nonneg_right hK1_le (mul_nonneg (Real.rpow_nonneg site.positive.le _) hsrc0))
       (pow_nonneg u.property.le 3))
   -- Pointwise attenuated `SlowPair` at every `z ∈ sample`
