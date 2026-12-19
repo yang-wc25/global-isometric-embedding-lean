@@ -46,8 +46,8 @@ open scoped ComplexOrder MatrixOrder
 variable {k : ℕ} {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {Fbar : M→CriticalEmbedding.E (criticalDim n)}
   {scale : ℝ} (N : NormalMeanChart Fibre k Fbar ep scale)
 
-attribute [local irreducible] compactMaterialHaar NativeAngularField.unitColumn NativeAngularField.fiberMenu
-  nativeMeanGraphRead nativeMeanResponse NativeTaggedMeanMenu PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
+attribute [local irreducible] compactMaterialHaar NativeAngularField.unitColumn
+  nativeMeanGraphRead nativeMeanResponse PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
 
 private theorem native_angular_menu_forcing_of_spatial {T : Type*} [Fintype T] [Nonempty T]
     {O : Set Model} (onD : O ⊆ N.domain) (y : Model) {dim : ℕ}
