@@ -104,7 +104,7 @@ structure ReachedGaussianPartition where
   amplitudeBase : SmoothPartitionOfUnity ↥labels IM M (univ:Set M)
   squares : part=materialSquarePartition amplitudeBase
 
-private theorem original_mixed_chart_maximal (i : L) :
+theorem original_mixed_chart_maximal (i : L) :
     site.chart i∈IsManifold.maximalAtlas IM ∞ M :=
   nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
 
@@ -770,13 +770,13 @@ theorem ReachedGaussianTarget.thick (order k:ℕ) (C:ℝ) (i:↥E₀.labels) (a:
   ((R i.val).gaussian_unit_with_prices (materialChartPart (chartOf i.val) (E₀.part i))
     (E₀.charts i).1 (E₀.charts i).2.1 (E₀.charts i).2.2.1 order a).choose_spec.1
 
-private def ReachedGaussianTarget.nativeExtension (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) :
+def ReachedGaussianTarget.nativeExtension (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) :
     Model→StrongDual ℝ S :=
   (buffered_spatial_operator (E₀.gaussian R order i) (E₀.energy R order i)
     (H₁.intensities R E₀ k C i) grade (R i.val).ground.compactCenter
     (H₁.coefficient R E₀ order k C i) (H₁.thick R E₀ order k C i)).choose
 
-private theorem ReachedGaussianTarget.nativeExtension_read (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) :
+theorem ReachedGaussianTarget.nativeExtension_read (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) :
     ContDiff ℝ ∞ (H₁.nativeExtension R E₀ order k grade C i) ∧
       ∀ z:(E₀.equation R i).domain,H₁.nativeExtension R E₀ order k grade C i z.val =
         (E₀.table R order i).operator grade (H₁.intensities R E₀ k C i) z :=
@@ -784,14 +784,14 @@ private theorem ReachedGaussianTarget.nativeExtension_read (order k grade:ℕ) (
     (H₁.intensities R E₀ k C i) grade (R i.val).ground.compactCenter
     (H₁.coefficient R E₀ order k C i) (H₁.thick R E₀ order k C i)).choose_spec
 
-private def ReachedGaussianTarget.localPrimary (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) (z:Model) :
+def ReachedGaussianTarget.localPrimary (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) (z:Model) :
     ChartForm Model :=
   let α := materialChartPart (chartOf i.val) (E₀.amplitude R i)
   α z ^ 2 • covectorChartForm (E₀.equation R i).stress (H₁.nativeExtension R E₀ order k grade C i z) +
     materialSlotForm (materialAmplitudeCorrectionSlots (E₀.gaussian R order i)
       (H₁.coefficient R E₀ order k C i) α grade z)
 
-private theorem ReachedGaussianTarget.localPrimary_symmetric (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.localPrimary_symmetric (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
     (z u v:Model) :
     H₁.localPrimary R E₀ order k grade C i z u v=H₁.localPrimary R E₀ order k grade C i z v u := by
   dsimp only [ReachedGaussianTarget.localPrimary]
@@ -812,7 +812,7 @@ private theorem amplitudeCorrection_zero {Θ L' I : Type*} [Fintype L'] [Fintype
     simp [materialAmplitudeCorrectionSlots,der,vanish.eq_of_nhds]
   simp [materialSlotForm,zero]
 
-private theorem ReachedGaussianTarget.localPrimary_regular (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) :
+theorem ReachedGaussianTarget.localPrimary_regular (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels) :
     ContDiff ℝ ∞ (H₁.localPrimary R E₀ order k grade C i) := by
   let α := materialChartPart (chartOf i.val) (E₀.amplitude R i)
   let G := E₀.gaussian R order i
@@ -834,7 +834,7 @@ private theorem ReachedGaussianTarget.localPrimary_regular (order k grade:ℕ) (
       simp
     exact contDiffAt_const.congr_of_eventuallyEq dead
 
-private theorem ReachedGaussianTarget.localPrimary_off (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.localPrimary_off (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
     (z:Model) (hz:z∈(chartOf i.val).target) (off:(chartOf i.val).symm z∉tsupport (E₀.amplitude R i)) :
     H₁.localPrimary R E₀ order k grade C i z=0 := by
   let e := chartOf i.val
@@ -865,7 +865,7 @@ def materialTensorSum {I : Type*} [Fintype I] (c:ℝ)
   simp only [LinearMap.smul_apply, LinearMap.sum_apply, smul_eq_mul]
   exact congrArg (c*·) (Finset.sum_congr rfl (fun i _=>(fields i).property x |>.eq u v))
 
-private theorem materialTensorSum_chart {I : Type*} [Fintype I] (c:ℝ)
+theorem materialTensorSum_chart {I : Type*} [Fintype I] (c:ℝ)
     (fields:I→SymmetricTensorSection (I:=IM) (M:=M)) (ob:OpenPartialHomeomorph M Model) (y:Model) :
     chartTensorField ob (materialTensorSum c fields).val y = c • ∑ i,chartTensorField ob (fields i).val y := by
   classical
@@ -889,7 +889,7 @@ def ReachedGaussianTarget.contribution (order k grade:ℕ) (C:ℝ) (i:↥E₀.la
   materialPatchTensor (chartOf i.val) (H₁.localPrimary R E₀ order k grade C i)
     (H₁.localPrimary_symmetric R E₀ order k grade C i)
 
-private theorem ReachedGaussianTarget.contribution_regular (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
+theorem ReachedGaussianTarget.contribution_regular (order k grade:ℕ) (C:ℝ) (i:↥E₀.labels)
     (obs:OpenPartialHomeomorph M Model) (atlas:obs∈IsManifold.maximalAtlas IM ∞ M) :
     ContDiffOn ℝ ∞ (chartTensorField obs (H₁.contribution R E₀ order k grade C i).val) obs.target := by
   apply materialPatchTensor_regular (chartOf i.val) (original_mixed_chart_maximal (site:=site) _) _ _

@@ -64,13 +64,13 @@ section MaterialPatchTensors
 open CriticalEmbedding.Endpoint CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
 open GaussianPrimary IsManifold
 
-private def forgetScalarForm {X : Type*} [AddCommGroup X] [Module ℝ X] [TopologicalSpace X]
+def forgetScalarForm {X : Type*} [AddCommGroup X] [Module ℝ X] [TopologicalSpace X]
     (b : X→L[ℝ]X→L[ℝ]ℝ) : LinearMap.BilinForm ℝ X where
   toFun v := (b v).toLinearMap
   map_add' v w := by ext u; simp
   map_smul' t v := by ext u; simp
 
-private def covectorChartForm {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+def covectorChartForm {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     [FiniteDimensional ℝ S] (tensor:S≃ₗ[ℝ]SymmetricSquare Model) :
     StrongDual ℝ S →L[ℝ] ChartForm Model :=
   LinearMap.toContinuousLinearMap {
@@ -79,7 +79,7 @@ private def covectorChartForm {S : Type*} [NormedAddCommGroup S] [NormedSpace �
     map_add' := by intro c b; ext u v; rfl
     map_smul' := by intro t c; ext u v; rfl }
 
-private theorem covectorChartForm_apply {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+theorem covectorChartForm_apply {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
     [FiniteDimensional ℝ S] (tensor:S≃ₗ[ℝ]SymmetricSquare Model) (c:StrongDual ℝ S) (u v : Model) :
     covectorChartForm tensor c u v = c (tensor.symm (symmetricSquareProduct Model u v)) := rfl
 
@@ -171,7 +171,7 @@ variable {Θ L I : Type*} [Fintype L] [Fintype I]
   {A:(z:N.domain)→PhysicalMeanCover N z.val z.property Kθ}
   (G:SpatialGaussianFamily (site:=site) (i:=index) A I) {t:MeanIntensityField A}
 
-private def originalPositionMenu (a:I) (c:G.Coefficients a t) :
+def originalPositionMenu (a:I) (c:G.Coefficients a t) :
     GrowingPrimaryMenu (Fin (G.menu a).size) (Θ×(ℝ×Model)) n :=
   GaussianSourcePlan.angularMenu (G.menu a) c.raw c.smooth c.density c.smoothDensity
     (Kθ×ˢ({(0:ℝ)}×ˢc.compactCenters)) (G.compactAngle.prod (isCompact_singleton.prod c.compact))
@@ -205,16 +205,16 @@ theorem nativePositionCoefficient_regular (coeff:∀a,G.Coefficients a t) (direc
 
 /-- Place real slot data in the fixed native basis, with both covariant
 slots retaining their actual coefficients. -/
-private def materialSlotForm (f:Fin n×Fin n→ℝ) : ChartForm Model :=
+def materialSlotForm (f:Fin n×Fin n→ℝ) : ChartForm Model :=
   ∑ i:Fin n,∑ j:Fin n,f (i,j) •
     (((nativeSlotBasis n).coord i).toContinuousLinearMap.smulRight ((nativeSlotBasis n).coord j).toContinuousLinearMap)
 
-private theorem materialSlotForm_read (f:Fin n×Fin n→ℝ) (i j:Fin n) :
+theorem materialSlotForm_read (f:Fin n×Fin n→ℝ) (i j:Fin n) :
     materialSlotForm f (nativeSlotBasis n i) (nativeSlotBasis n j)=f (i,j) := by
   classical
   simp [materialSlotForm,ContinuousLinearMap.smulRight_apply,Module.Basis.coord_apply]
 
-private theorem materialSlotForm_symmetric (f:Fin n×Fin n→ℝ) (symm:∀ i j,f(i,j)=f(j,i))
+theorem materialSlotForm_symmetric (f:Fin n×Fin n→ℝ) (symm:∀ i j,f(i,j)=f(j,i))
     (u v:Model) : materialSlotForm f u v=materialSlotForm f v u := by
   classical
   rw [materialSlotForm]
@@ -228,7 +228,7 @@ private theorem materialSlotForm_symmetric (f:Fin n×Fin n→ℝ) (symm:∀ i j,
   rw [symm j i]
   ring
 
-private theorem materialSlotForm_smooth {O:Set Model} (f:Model→Fin n×Fin n→ℝ)
+theorem materialSlotForm_smooth {O:Set Model} (f:Model→Fin n×Fin n→ℝ)
     (regular:∀ i j,ContDiffOn ℝ ∞ (fun z=>f z (i,j)) O) :
     ContDiffOn ℝ ∞ (fun z=>materialSlotForm (f z)) O := by
   classical
@@ -251,7 +251,7 @@ def materialAmplitudeCorrectionSlots (coeff:∀a,G.Coefficients a t) (α:Model�
     dα v * nativePositionCoefficient G coeff (some u) (grade-3) z) else 0) +
     (if 4≤grade then dα u*dα v*nativePositionCoefficient G coeff none (grade-4) z else 0)
 
-private theorem materialAmplitudeCorrectionSlots_symmetric (coeff:∀a,G.Coefficients a t) (α:Model→ℝ)
+theorem materialAmplitudeCorrectionSlots_symmetric (coeff:∀a,G.Coefficients a t) (α:Model→ℝ)
     (grade:ℕ) (z:Model) (i j:Fin n) :
     materialAmplitudeCorrectionSlots G coeff α grade z (i,j) =
       materialAmplitudeCorrectionSlots G coeff α grade z (j,i) := by

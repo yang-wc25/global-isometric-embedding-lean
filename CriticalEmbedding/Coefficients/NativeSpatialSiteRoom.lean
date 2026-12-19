@@ -181,7 +181,7 @@ theorem MaterialHaarRoom.law_projection (j : Fin P.count) :
   exact materialProductLaw_project P.arity laws bodies compact positive j
 
 include haar compact in
-private theorem MaterialHaarRoom.density_strict (j:Fin P.count) : 0<(P.density j:ℝ) := by
+theorem MaterialHaarRoom.density_strict (j:Fin P.count) : 0<(P.density j:ℝ) := by
   have h : P.density j≠0 := by
     intro z
     have erased : P.commonLaw j=0 := by
