@@ -245,9 +245,25 @@ abbrev native_prepaid_template_columns
     let count : Fintype.card T ≤ ∑ q : ↥sites,(tags q).card := by
       simpa only [Fintype.card_coe] using Finset.single_le_sum
         (s:=Finset.univ) (f:=fun q:↥sites=>(tags q).card) (fun q _ => Nat.zero_le _) (Finset.mem_univ site)
-    let reached := native_angular_menu_on_room upd active openActive (fun _ hx=>onD hx.1.1) y atActive
+    let cRoom := nativeAngularRoomChart upd y (onD atActive.1.1)
+    let modelRoom := (cRoom.fiberEquiv y cRoom.center_mem).trans frame
+    let hSeed := native_angular_columns_positive_span upd (onD atActive.1.1) frame deg body law
+      (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G (fun t => shift t y) a
+      (fun t => maps t y atActive) signed
+    let hSpatial := native_angular_menu_spatial upd active openActive (fun _ hx => onD hx.1.1) y atActive
       frame deg body law (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G shift a smooth maps
-      (amps site) maskReg signed
+      signed cRoom
+    let hForcing := native_angular_menu_forcing_of_patch upd (fun _ hx => onD hx.1.1) y cRoom modelRoom
+      (nativeAngularColumn upd deg body law G shift a) (amps site) maskReg
+      (nativeAngularLocalMenu upd active (fun _ hx => onD hx.1.1) y deg body law
+        (fun _ => compactBody _ _ _ _) G shift a maps cRoom modelRoom)
+      (nativeAngularSlot upd active (fun _ hx => onD hx.1.1) y deg body law
+        (fun _ => compactBody _ _ _ _) G shift a maps cRoom modelRoom)
+      hSpatial.choose hSpatial.choose_spec.1 hSpatial.choose_spec.2.1 hSpatial.choose_spec.2.2.1
+      hSpatial.choose_spec.2.2.2.choose hSpatial.choose_spec.2.2.2.choose_spec.1
+      hSpatial.choose_spec.2.2.2.choose_spec.2.1 hSpatial.choose_spec.2.2.2.choose_spec.2.2.1
+      hSpatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2
+    let reached := And.intro hSeed (And.intro hSpatial hForcing)
     let rows := reached.2.2.2.choose
     let inActive : rows.window⊆active := fun _ hx=>
       (reached.2.1.choose_spec.2.2.1 (reached.2.2.2.choose_spec.1 ▸ hx)).1
