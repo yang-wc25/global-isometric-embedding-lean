@@ -249,7 +249,9 @@ theorem elect_first_table_block_starts
   obtain ⟨η,hη,u,pl,history⟩ := buy A hA
   refine ⟨hp,?_⟩
   intro bound hb
-  obtain ⟨F,r,inBound,installed,refs⟩ := history.embedded_first_table bound hb hdist
+  obtain ⟨F,r,inBound,installed,refs⟩ := OriginalCorrectionFirstTableHistory.embedded_first_table
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=allow)
+    (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) history bound hb hdist
   exact ⟨F,r,A*(termR τ t),inBound,μpos,μunit,installed,refs⟩
 
 include hh rawSmooth in

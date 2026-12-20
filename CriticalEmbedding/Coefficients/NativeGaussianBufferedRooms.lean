@@ -11,7 +11,7 @@ import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -39,6 +39,53 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+section PaidRoomCore
+
+private theorem paid_room_metric_core {Z T Y W : Type*}
+    [PseudoMetricSpace Z] [ProperSpace Z] [PseudoMetricSpace T]
+    [TopologicalSpace Y] [TopologicalSpace W]
+    (strip : W → Z) (hstrip : Continuous strip) (w0 : W)
+    (proj : W → Y) (y : Y) (hit : proj w0 = y)
+    (hopen : ∀ s ∈ 𝓝 w0, proj '' s ∈ 𝓝 (proj w0))
+    (R : Z → T) (hR : ContinuousAt R (strip w0))
+    (V reg : Set Z) (opV : IsOpen V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg)
+    {r : ℝ} (hr : 0 < r) :
+    ∃ (O : Set Y) (K : Set Z), IsOpen O ∧ y ∈ O ∧ IsCompact K ∧ K ⊆ reg ∧
+      (∀ w ∈ K, w ∈ V ∧ dist (R w) (R (strip w0)) < r / 2) ∧
+      (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') := by
+  let c := strip w0
+  have hnear : V ∩ R ⁻¹' Metric.ball (R c) (r / 2) ∈ 𝓝 c :=
+    Filter.inter_mem (opV.mem_nhds atV) (hR (Metric.ball_mem_nhds _ (half_pos hr)))
+  obtain ⟨rad, hRad, ball⟩ := Metric.mem_nhds_iff.mp hnear
+  let K := Metric.closedBall c (rad / 2)
+  have kc : IsCompact K := isCompact_closedBall _ _
+  have inside : K ⊆ V ∩ R ⁻¹' Metric.ball (R c) (r / 2) :=
+    (Metric.closedBall_subset_ball (half_lt_self hRad)).trans ball
+  have ks : K ⊆ reg := fun w hw => inReg (inside hw).1
+  have hnb : proj '' (strip ⁻¹' Metric.ball c (rad / 2)) ∈ 𝓝 y := by
+    have h0 := hopen (strip ⁻¹' Metric.ball c (rad / 2))
+      ((Metric.isOpen_ball.preimage hstrip).mem_nhds
+        (show strip w0 ∈ Metric.ball c (rad / 2) from Metric.mem_ball_self (half_pos hRad)))
+    rwa [hit] at h0
+  obtain ⟨O, sub, op, member⟩ := mem_nhds_iff.mp hnb
+  refine ⟨O, K, op, member, kc, ks, fun w hw => inside hw, fun y' hy' => ?_⟩
+  obtain ⟨w, mem, atY⟩ := sub hy'
+  exact ⟨w, Metric.ball_subset_closedBall mem, atY⟩
+
+private theorem paid_room_ball_transfer {T : Type*} [PseudoMetricSpace T]
+    {Good : T → Prop} {c w : T} {r a₀ : ℝ}
+    (all : ∀ u ∈ Metric.closedBall c r, Good u)
+    (hw : dist w c < r / 2) :
+    ∀ u ∈ Metric.closedBall w (min a₀ (r / 2)), Good u := by
+  intro u hu
+  apply all
+  exact (dist_triangle u w c).trans (by
+    have h1 : dist u w ≤ min a₀ (r / 2) := hu
+    have h2 : min a₀ (r / 2) ≤ r / 2 := min_le_right _ _
+    linarith only [h1, h2, hw])
+
+end PaidRoomCore
 
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -190,46 +237,30 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
   let X := columnsOfRealImag (table.1 0) (table.1 1)
   let A := columnsOfRealImag (table.2 0) (table.2 1)
   have eq : R c=physicalCubicTarget X A := by
-    simp only [R,X,A,table,c,strip,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
-      MaterialKernelPatch.continuedGaussianTarget,dif_pos w0.1.property,pairStructuredReading]
+    dsimp only [R,X,A,table,c,strip,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
+      MaterialKernelPatch.continuedGaussianTarget,pairStructuredReading]
+    rw [dif_pos w0.1.property]
   obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball X A rank ind
   rw [←eq] at all
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
   have cr : ContinuousAt R c := ((continuous_apply j).continuousAt.comp (smooth.continuousOn.continuousAt (L.opened.mem_nhds h0)))
-  have «near» : V∩R ⁻¹' Metric.ball (R c) (r/2) ∈𝓝 c :=
-    Filter.inter_mem (opV.mem_nhds atV) (cr (Metric.ball_mem_nhds _ (half_pos hr)))
-  obtain ⟨rad,hRad,ball⟩ := Metric.mem_nhds_iff.mp «near»
-  let K := Metric.closedBall c (rad/2)
-  have kc : IsCompact K := isCompact_closedBall _ _
-  have inside : K⊆V∩R ⁻¹' Metric.ball (R c) (r/2) := (Metric.closedBall_subset_ball (half_lt_self hRad)).trans ball
-  have ks : K⊆L.region := fun w hw => inReg (inside hw).1
+  have cs : Continuous strip := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+  obtain ⟨O,K,op,member,kc,ks,inside,cover⟩ := paid_room_metric_core strip cs w0
+    (P.movingStressMarkMap b q a ha imm) y hit
+    (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
+    R cr V L.region opV atV inReg hr
   obtain ⟨a₀,ha₀,bounds⟩ := L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks
   obtain ⟨price,hprice,paid⟩ := L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol
     gonto order K kc ks
   let κ := min a₀ (r/2)
   have hk : 0<κ := lt_min ha₀ (half_pos hr)
-  let proj := P.movingStressMarkMap b q a ha imm
-  have cs : Continuous strip := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
-  have nb := (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds
-    ((Metric.isOpen_ball.preimage cs).mem_nhds (show strip w0∈Metric.ball c (rad/2) from Metric.mem_ball_self (half_pos hRad)))
-  change proj '' (strip ⁻¹' Metric.ball c (rad/2))∈𝓝 (proj w0) at nb
-  rw [show proj w0=y from hit] at nb
-  obtain ⟨O,sub,op,member⟩ := mem_nhds_iff.mp nb
-  refine ⟨O,κ,price,op,member,hk,hprice,μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,?_,paid,?_⟩
-  · intro w hw
-    obtain ⟨hx,floor,energy,sur,right,weak⟩ := bounds w hw
-    obtain ⟨_,two⟩ := schur w (inside hw).1
-    have le : κ≤a₀ := min_le_left _ _
-    refine ⟨hx,?_,two.1,two.2,L.floorAt_mono le floor,fun t ht => le.trans (energy t ht),
-      sur,right,fun t ht => le.trans (weak t ht)⟩
-    intro u hu
-    apply all
-    have d0 : dist (R w) (R c)<r/2 := (inside hw).2
-    have d1 : dist u (R w)≤κ := hu
-    exact (dist_triangle u (R w) (R c)).trans (by dsimp [κ] at d1; linarith only [d1,d0,(min_le_right a₀ (r/2))])
-  · intro y' hy'
-    obtain ⟨w,mem,atY⟩ := sub hy'
-    exact ⟨w,Metric.ball_subset_closedBall mem,atY⟩
+  refine ⟨O,κ,price,op,member,hk,hprice,μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,?_,paid,cover⟩
+  intro w hw
+  obtain ⟨hx,floor,energy,sur,right,weak⟩ := bounds w hw
+  obtain ⟨_,two⟩ := schur w (inside w hw).1
+  have le : κ≤a₀ := min_le_left _ _
+  exact ⟨hx,paid_room_ball_transfer all (inside w hw).2,two.1,two.2,L.floorAt_mono le floor,
+    fun t ht => le.trans (energy t ht),sur,right,fun t ht => le.trans (weak t ht)⟩
 
 local notation:max "Atlas" ord:arg radius:arg B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg low:arg high:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q p sign order r low high

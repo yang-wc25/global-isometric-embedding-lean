@@ -243,7 +243,9 @@ theorem elect_referenced_block_starts (gradePaid : 2≤grade)
   obtain ⟨η,hη,u,pl,history⟩ := buy A hA
   refine ⟨hp,?_⟩
   intro bound hb
-  obtain ⟨F,r,inBound,installed,refs⟩ := history.embedded_reference_start gradePaid bound hb hdist
+  obtain ⟨F,r,inBound,installed,refs⟩ := OriginalCorrectionReferenceHistory.embedded_reference_start
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (analytic:=allow)
+    (hα:=hp) (guard:=room) (hg:=positive) (U:=collar) history gradePaid bound hb hdist
   exact ⟨F,r,A*(termR τ t),inBound,μpos,μunit,installed,refs⟩
 
 include hh rawSmooth in
