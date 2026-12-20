@@ -5,8 +5,8 @@ import CriticalEmbedding.Coefficients.NativeLinkedRectangles
 import CriticalEmbedding.Coefficients.RelativeCarrierResolution
 
 /-! Local vanishing below the codimension and the linked small edge
-comparisons, built directly from the cached matched calibration without
-importing the full linked-vertex or retained-pair stacks. -/
+comparisons, factored through abstract `ReadingSquare` helpers so the
+kernel never unfolds `ReadingSquare.packetA` or `installedReadingSquare`. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -31,13 +31,30 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+section AbstractSmallEdges
+open CategoryTheory CategoryTheory.Limits NestedNormalFlags MatchedNormalCarriers
+  MatchedRoomEntryTransport CostalkFlagProducts SignedNormalChainComparison
+
+private def smallEdgesOf {d₀ : ReadingSquare} (reads : d₀.readA)
+    {L : Type} {hL : Preorder L} (r : @OrderHom L d₀.labels hL _)
+    (off : ∀ l (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k))
+    (i j : L) (ij : @LE.le L hL.toLE i j) :
+    letI := hL
+    Comparison
+      (upperEdge d₀.τ d₀.G ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+        (fun l => d₀.packetA.val (r l)) ij)
+      (lowerEdge d₀.τ d₀.G ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+        (fun l => d₀.packetA.val (r l)) ij) := by
+  letI := hL
+  exact CostalkFlagProducts.edge d₀.τ d₀.G d₀.p d₀.k d₀.u
+    ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+    (fun l => d₀.nearA (r l))
+    (fun l => d₀.packetA.val (r l))
+    (fun l => reads (r l))
+    d₀.involA d₀.freeA off i j ij
+
+end AbstractSmallEdges
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -46,9 +63,26 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+private abbrev smallEdgeModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
+  squareNorm (U := E₀)
+private abbrev smallEdgeModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
+private abbrev smallEdgeModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
+end StressFiberNorms
+
+attribute [local instance] smallEdgeModelNorm smallEdgeModelSpace smallEdgeModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -129,25 +163,14 @@ local notation "Z" => MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := 
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
 
-local notation "π₁" => calibrationSmallFoot (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
 open NestedCarrierResolution
 local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-local notation "prim₁" => smallEnergyPrimitive (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-  hR hf hs metric hn inj η frames P₀ S
-local notation "ent₁" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "ls" => linkNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "roomS" => smallParameterRooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "neS" => small_sheet_near (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-local notation "footS" => (fun l : L => neS (getM l))
-local notation "entryS" => (fun l : L => ent₁ (getM l))
-local notation "roundS" => fullFlip_squared full ν
-local notation "freeS" => fullFlip_free full ν
 local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames (getM l))
 open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
@@ -162,11 +185,11 @@ def smallCutIso (k : ℕ) := RelativeCarrierResolution.cutHomologyIso (M := TopC
   (RelativeCarrierResolution.fillsBelow_of_localGroups (M := TopCat.of ↥retainedZeroSet) smallGood roomS cDim
     (linked_small_room_off_below (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)) k
 
-def linkedSmallEdges (i j : L) (ij : i≤j) :
-    Comparison (upperEdge τ smallGood ls entryS ij) (lowerEdge τ smallGood ls entryS ij) :=
-  CostalkFlagProducts.edge τ smallGood π₁ cDim prim₁ ls footS entryS
-    (fun l => small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S (getM l))
-    roundS freeS offS i j ij
+include S in
+def linkedSmallEdges (i j : L) (ij : i≤j) :=
+  smallEdgesOf
+    (small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    getM offS i j ij
 
 end MatchedEnergyRoom
 #print axioms MatchedEnergyRoom.linked_small_room_off_below
