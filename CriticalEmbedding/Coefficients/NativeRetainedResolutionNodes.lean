@@ -10,11 +10,9 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
-set_option profiler true
-set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -28,6 +26,14 @@ open Incidence Incidence.OldRows Incidence.FundedGraph Incidence.PhysicalRegiste
   Incidence.SharpBaseline Incidence.DetectorElection DenseFundedCharacters DenseRewrittenFunding FundedInertia Continuation
 open Installation Installation.ElectedHarmonics Installation.MasterSeparationWindow
 open scoped AtlasParameterInstances
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 
 open CategoryTheory NestedNormalFlags
 
@@ -46,25 +52,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
-
-section StressFiberNorms
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
-private abbrev retNodesModelNorm : NormedAddCommGroup (SymmetricSquare E₀) := squareNorm (U := E₀)
-private abbrev retNodesModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
-private abbrev retNodesModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
-end StressFiberNorms
-
-attribute [local instance] retNodesModelNorm retNodesModelSpace retNodesModelFinite
-attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -124,17 +114,6 @@ local notation "τ" => fullFlip full ν
 local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
-set_option linter.unusedSectionVars false
-attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
-attribute [local instance 2300] operatorColumnInner
-attribute [local irreducible]
-  discriminantMark
-  NativeOptionalFramesOn.mark_orientation_atlas
-  exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
-  originalIntegerHeld originalMaskedOptional originalFourierResidual
-  angularPolynomialValue solvedScalarFamily
-  Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
-  normalRoomCarrier
 
 local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
@@ -167,4 +146,7 @@ theorem evaluationLands (l : L) :
   fun _ h => l.property.1 ((F (getM l)).parameter_maps h)
 
 end MatchedEnergyRoom
+#print axioms MatchedEnergyRoom.comparisonNodes
+#print axioms MatchedEnergyRoom.evaluationSends
+#print axioms MatchedEnergyRoom.evaluationLands
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
