@@ -179,7 +179,7 @@ theorem bisect3_only_cent
         (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
       l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i]) → True := fun _ => trivial
   have _ : True := by
-    run_tac do
+    run_tac Lean.Elab.Tactic.withMainContext do
       let lctx ← Lean.MonadLCtx.getLCtx
       let some d1 := lctx.findFromUserName? `hl | throwError "no hl"
       let some d2 := lctx.findFromUserName? `htest_hl | throwError "no htest_hl"
