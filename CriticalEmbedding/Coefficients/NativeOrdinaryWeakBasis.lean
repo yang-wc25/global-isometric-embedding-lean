@@ -42,6 +42,11 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+private theorem contDiffAt_add_submodule_val {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) (u : X) (ψ : ℝ × ℝ → ↥S) (hψ : ContDiffAt ℝ ∞ ψ (0, 0)) :
+    ContDiffAt ℝ ∞ (fun y => u + (ψ y : X)) (0, 0) :=
+  (contDiffAt_const (c := u)).add (S.subtypeL.contDiff.contDiffAt.comp (0, 0) hψ)
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -217,9 +222,8 @@ theorem MaterialKernelPatch.RawSignedProgram.opened_weak_basis_germ_of_contDiffA
     ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ), LinearIndependent ℝ
       (fun i : Fin 2 => P.weakBasisValues b w.1.1 w.1.2 (L.u j w + (ψ y : Cov)) (r y i)) := by
   let ξ (y : ℝ×ℝ) : Cov := L.u j w + (ψ y : Cov)
-  let sub : ↥Tang →L[ℝ] Cov := Submodule.subtypeL Tang
   have sξ : ContDiffAt ℝ ∞ ξ (0,0) :=
-    (contDiffAt_const (c := L.u j w)).add (sub.contDiff.contDiffAt.comp (0,0) sψ)
+    contDiffAt_add_submodule_val Tang (L.u j w) ψ sψ
   let read := fun (y : ℝ×ℝ) (i : Fin 2) => P.weakBasisValues b w.1.1 w.1.2 (ξ y) (r y i)
   have reg : ContinuousAt read (0,0) := by
     apply continuousAt_pi.mpr
