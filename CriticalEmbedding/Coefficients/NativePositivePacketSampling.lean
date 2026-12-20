@@ -1197,9 +1197,14 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       _ = _ := by dsimp only [B]; ring
   have grid := (exists_original_physical_gaussian_lattice_mass n (rate / 2) (half_pos positive)).choose_spec.2
     K compact step d z hd fine
+  have hsum : (∑ m : ↥sites, phi (siteOffset d z (center m))) =
+      ∑ m₁ ∈ sites, phi (siteOffset d z (physicalLatticeSite (step : ℝ) m₁)) :=
+    Finset.sum_bij (fun m _ => m.val) (fun m _ => m.property)
+      (fun _ _ _ _ h => Subtype.ext h)
+      (fun m₁ hm₁ => ⟨⟨m₁, hm₁⟩, Finset.mem_univ _, rfl⟩)
+      (fun _ _ => rfl)
   have summed : jac * (∑ m : ↥sites, phi (siteOffset d z (center m))) ≤ gridFee := by
-    change jac * (∑ m : ↥sites, (fun m₁ => phi (siteOffset d z (physicalLatticeSite (step : ℝ) m₁))) m) ≤ gridFee
-    rw [Finset.sum_coe_sort]
+    rw [hsum]
     exact grid
   have nn : 0 ≤ m₁ * B := mul_nonneg ENNReal.toReal_nonneg
     (mul_nonneg (mul_nonneg (pow_nonneg hd.le _) paid.2.2.1.1) (abs_nonneg _))
