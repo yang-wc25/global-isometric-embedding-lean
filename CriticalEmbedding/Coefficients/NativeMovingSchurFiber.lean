@@ -14,8 +14,9 @@ The angular correction fixes the full central slice.
 -/
 
 noncomputable section
+set_option cleanup.letToHave false
 set_option synthInstance.maxHeartbeats 280000
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -40,7 +41,7 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -107,7 +108,6 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
   MaterialKernelPatch.varyingStressEquiv intrinsicTerminalSchur

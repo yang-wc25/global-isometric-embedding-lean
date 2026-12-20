@@ -4,9 +4,10 @@ import CriticalEmbedding.Coefficients.NativeOriginalMovingRows
 /-! Apply the ordinary frame identities to the moving germ chosen at the reference mark. -/
 
 noncomputable section
+set_option cleanup.letToHave false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2800000
-set_option synthInstance.maxHeartbeats 340000
+set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option quotPrecheck false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -21,10 +22,11 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
-  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.PhysicalRegister Incidence.FundedInventory
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -33,7 +35,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -215,8 +217,9 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
   obtain ⟨hp,eq,dim,vr,left,_,_,_,st⟩ := h
   exact ⟨hp,eq,dim,vr,left,st⟩
 
-end Patch
+end ReadCoordinates
 
+#print axioms MaterialKernelPatch.ordinary_moving_read_germ_with_frames
 #print axioms MaterialKernelPatch.ordinary_moving_read_germ
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
