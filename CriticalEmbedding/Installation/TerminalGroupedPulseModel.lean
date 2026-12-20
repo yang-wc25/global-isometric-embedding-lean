@@ -328,8 +328,10 @@ theorem funded_room_old_frame_strength_smooth
     rw [frameId]
     have op := congrArg (fun T : Target →L[ℝ] Target => T (axis r (w.point y)))
       (chart.operator_eq (H.valid.material hy))
-    dsimp only [axis] at op
-    rw [EuclideanSpace.basisFun_apply] at op
+    change (traj (bCount + 1)).G (e.symm (w.point y))
+        (seeds.critical a (e.symm (w.point y)) (EuclideanSpace.single r (1 : ℝ))).val =
+      post.G (w.point y) (axis r (w.point y))
+    rw [← EuclideanSpace.basisFun_apply (Fin qFrame) ℝ r]
     exact op
   have cutEq (r : Fin qFrame) (ordinary : fr.kind r = .ordinary) :
       ∃ k : Fin bCount, fr.cutoff r = (fraction k ∘ (pull i)) ∘ w.point := by
@@ -587,8 +589,8 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
   have anchored : Endpoint.TerminalWaveformAnchor w path fullSl (bCount+1) e 0 := by
     apply Endpoint.terminalWaveformAnchor_of_applied_position slopeAt y hy
     rw [before,after]
-    have moved : Fout (e.symm (w.point y))-pre (e.symm (w.point y)) = (w.scale:ℝ) • w.Z y :=
-      rec.2.2.2.2.2.1 y (domain hy)
+    have moved := rec.2.2.2.2.2.1 y (domain hy)
+    rw [Pi.sub_apply] at moved
     exact eq_add_of_sub_eq' moved
   let app : Endpoint.AppliedLastWaveform (Donor:=Fin bCount) (Copy:=Fin 2)
       T0 (bg.install base rt) S hist cost j qFrame (bCount+1) strength A 0 cap (pulseWidth:ℝ)
@@ -926,8 +928,14 @@ theorem native_zero_slice_supplies_grouped_seed
         referenceNormalSprayGlobalFamily f Prod.fst (fun _ _ => 1) (fun _ _ => 1)
           (fun i y => energyColumnOperator (B (y.1, (sprayPulse lowerₚ upperₚ orderₚ y.2 : ℝ)) ((sprayLabel n) i))) 0
           ys ((sprayLabel n).symm l) u := rfl
-    exact lhsEq.trans (z0.trans (congrArg (fun p : Icc lowerₚ upperₚ => energyColumnOperator (B (x, (p : ℝ)) l) u)
-      (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 pul)))
+    have h1 : energyColumnOperator (B (x, (sprayPulse lowerₚ upperₚ orderₚ (tm x) : ℝ)) ((sprayLabel n) ((sprayLabel n).symm l))) u =
+        energyColumnOperator (B (x, (sprayPulse lowerₚ upperₚ orderₚ (tm x) : ℝ)) l) u :=
+      congrArg (fun l' : OldLine n => energyColumnOperator (B (x, (sprayPulse lowerₚ upperₚ orderₚ (tm x) : ℝ)) l') u)
+        ((sprayLabel n).apply_symm_apply l)
+    have h2 : energyColumnOperator (B (x, (sprayPulse lowerₚ upperₚ orderₚ (tm x) : ℝ)) l) u = A l u :=
+      congrArg (fun p : Icc lowerₚ upperₚ => energyColumnOperator (B (x, (p : ℝ)) l) u)
+        (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 pul)
+    exact lhsEq.trans (z0.trans (h1.trans h2))
   have hn (l : OldLine n) (u : FourEnergy) : A l u ∈ Nrm x := by
     rw [←rawRead l]
     exact (Ek l u).property
