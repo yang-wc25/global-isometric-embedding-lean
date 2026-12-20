@@ -1,9 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeRetainedPairPresentation
 import CriticalEmbedding.Coefficients.NativeSubcriticalThom
 import CriticalEmbedding.Coefficients.NativeLinkedRetainedComparison
-import CriticalEmbedding.Coefficients.NativeLinkedSmallEdges
-import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
-import CriticalEmbedding.Coefficients.NativeLinkedRoomHomology
+import CriticalEmbedding.Coefficients.NativeLinkedSmallTotal
 import CriticalEmbedding.Coefficients.NativeGoodPathHurewicz
 
 /-! The same geometric normal classes give the two total Thom
@@ -15,11 +13,10 @@ needed for the path-space contraction. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
-set_option linter.style.haveILetI false
 set_option profiler true
 set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
@@ -37,58 +34,6 @@ open Installation Installation.ElectedHarmonics Installation.MasterSeparationWin
 open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
-
-section
-open CategoryTheory CategoryTheory.Limits HomologicalComplex NestedCarrierResolution NestedNormalFlags
-open SignedNormalChainComparison NormalProductHomology SignedSubspaceChains IntegralHomologyComparison
-open MatchedNormalCarriers MatchedRoomEntryTransport NestedEvaluationVertices
-open scoped Classical BigOperators
-
-/-- Local groups and the actual lower room basis give the small total isomorphism. -/
-private theorem smallEvaluationOfLocalGroups {X M : TopCat.{0}} [T2Space M]
-    (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M) {c : ℕ}
-    (sq : ∀ x,τ (τ x)=x) (fr : ∀ x,τ x≠x)
-    (entry : ∀ i : I,Operator (deck τ (N i).val.1 (N i).property) c (region τ G (N i)))
-    (edge : ∀ (i j : I) (ij : i≤j),Comparison (upperEdge τ G N entry ij) (lowerEdge τ G N entry ij))
-    (off : ∀ i : I, ∀ k : ℕ,c<k → IsZero (NormalChains.Group (region τ G (N i)) k))
-    (iso : ∀ i : I, ∀ k : ℕ,IsIso (homologyMap (NormalCycleTruncation.chainMap (entry i)) k))
-    (closed : IsClosed Gᶜ) (lower : RelativeCarrierResolution.BadLower (M := M) G (NestedThomTargetLifts.rooms τ N))
-    (below : ∀ i : I, ∀ k : ℕ,k<c → IsZero (NormalChains.Group (region τ G (N i)) k)) (n : ℕ) :
-    IsIso (homologyMap (NestedThomEvaluation.chainMap τ G N sq fr entry edge off) n) :=
-  NestedThomTargetLifts.elected_evaluation_isIso (M := M) (c := c) τ G N sq fr entry edge off iso
-    (by simpa only [compl_compl] using closed.isOpen_compl) lower
-    (RelativeCarrierResolution.fillsBelow_of_localGroups (M := M) G (NestedThomTargetLifts.rooms τ N) c below) n
-
-/-- Specialize the small total Thom isomorphism directly from a
-`ReadingSquare` so `packetA` and `linkNodes` are never unfolded. -/
-private theorem smallTotalOfReadingSquare {d₀ : ReadingSquare} [T2Space d₀.P]
-    (readsA : d₀.readA) {L : Type} {hL : Preorder L}
-    (r : @OrderHom L d₀.labels hL _)
-    (A : @OrderHom L (Carrier d₀.τ d₀.P) hL _)
-    (hA : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r = A)
-    (R_rooms : @OrderHom L (Set d₀.P) hL _)
-    (hR_rooms : letI := hL; NestedThomTargetLifts.rooms d₀.τ A = R_rooms)
-    (offA : ∀ l (k : ℕ), d₀.k < k →
-      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k))
-    (iso : ∀ l j, IsIso (homologyMap (NormalCycleTruncation.chainMap (d₀.packetA.val (r l))) j))
-    (closed : IsClosed d₀.Gᶜ)
-    (lower : letI := hL; RelativeCarrierResolution.BadLower (M := d₀.P) d₀.G R_rooms)
-    (below : ∀ l j, j < d₀.k →
-      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) j))
-    (k : ℕ) :
-    IsIso (homologyMap (smallThomMapOfReadingSquare readsA r offA) k) := by
-  letI := hL
-  subst hR_rooms
-  subst hA
-  exact smallEvaluationOfLocalGroups d₀.τ d₀.G ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
-    d₀.involA d₀.freeA (fun l => d₀.packetA.val (r l))
-    (CostalkFlagProducts.edge d₀.τ d₀.G d₀.p d₀.k d₀.u
-      ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
-      (fun l => d₀.nearA (r l)) (fun l => d₀.packetA.val (r l))
-      (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
-    offA iso closed lower below k
-
-end
 
 /-- Join the subcritical degrees to the shifted range without rewriting geometric data. -/
 private theorem combineShiftedThom {n : ℕ} {P Q : ℕ → Prop}
@@ -135,8 +80,7 @@ variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J]
-  (c : J → Frequency (n/20) →₀ ℂ)
+  (ε : ℝ) {lo hi : ℝ} {f : M → ReferenceAmbient n} (x : M) (s : Icc lo hi) {J : Type} [Fintype J] (c : J → Frequency (n/20) →₀ ℂ)
 
 local notation "Nrm" => normalSpace (I := I₀) f
 local notation "Pol" => (J → VectorBundleCore.Fiber (stressBundleCore I₀ M) x →L[ℝ] normalSpace (I := I₀) f x)
@@ -149,55 +93,22 @@ local notation "Sols" => solvedScalarFamily layout ds base ε
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
-variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
+variable (R : OldLine n → ℝ)
 local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
 open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-local notation "ambientGood" => prescribedEnergyGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "linkedGood" => rectangleAmbientGood (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+local notation "ambientGood" => rectangleAmbientGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "trueGood" => ((Subtype.val : remaining → Sphere×Pol) ⁻¹' linkedGood)
-open IntegralOrientationCover ResidualOrientationCover
-local notation "Disc" => ((trueGood)ᶜ : Set remaining)
+
+open IntegralOrientationCover
 local notation "cDim" => (n+1-n/20)
-variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
-  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
-    (solvedScalarFamily (CoupledQuint.measuring pos «D».name
-      (upperSiteLabel (p := «D».beforePulse+1) (d := siteColorBound (oldDegree n)))
-      (paidSiteColor (n := n))) ds (fun (point : M) (i : Fin («D».beforePulse+1)) =>
-        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i point) ε))
-  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
-    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
-  (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
-  (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
-    (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
 
-local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
-  (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
-  x «D» raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
+open CategoryTheory
 
-open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
-  ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
-open CategoryTheory MarkedSliceProduct
-local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
-local notation "retainedZeroSet" => ((smallBad)ᶜ : Set Sphere)
-local notation "smallG" => rectangleZeroGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "smallGood" => ((Subtype.val : ↥retainedZeroSet → Sphere) ⁻¹' smallG)
-open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
-  CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
-local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
-local notation "ν" => ContinuousMap.comp μ inclD
-local notation "τ" => fullFlip full ν
-local notation "υ" => fullFlip full μ
-
+attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
+attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible]
+  MatchedEnergyRoom.linkedSmallPackage MatchedEnergyRoom.linkedLargePackage
+  NestedEvaluationVertices.SmallSidePackage.thomMap NestedEvaluationVertices.LargeSidePackage.thomMap
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
@@ -205,53 +116,28 @@ attribute [local irreducible]
 
 namespace GlobalThom
 set_option linter.unusedSectionVars false
-attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
-  MatchedRoomEntryTransport.ReadingSquare.packetA
-  MatchedRoomEntryTransport.ReadingSquare.systemA
-  discriminantMark
-  NativeOptionalFramesOn.mark_orientation_atlas
-  fullEnergyPrimitive
-  linkedLargePackage LargeSidePackage.thomMap
-open MatchedEnergyRoom NestedEvaluationVertices
+open MatchedEnergyRoom
 
-open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
-  SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
-variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+variable (hR : ∀ i,0<R i)
+  (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
+  (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sols)
+  (metric : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+  (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
+  (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
+    (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
+  (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
-open NestedCarrierResolution
-local notation "JJ" => FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "fullN" => normalRoomCarrier (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-local notation "ent₂" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "rs₂" => fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "ls" => linkNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames (getM l))
-local notation "readsS" => small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
+  (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
 
 local notation "smPkg" => linkedSmallPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "lgPkg" => linkedLargePackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 /-- The small total map uses the same calibrated entries on every linked
 rectangle and the original open good subset of the retained sphere. -/
-theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap (smPkg).thomMap k) := by
-  letI : T2Space Sphere := inferInstance
-  letI : T2Space ↥retainedZeroSet := inferInstance
-  letI : T2Space (TopCat.of ↥retainedZeroSet) := inferInstanceAs (T2Space ↥retainedZeroSet)
-  exact smallTotalOfReadingSquare readsS getM ls (DFunLike.ext _ _ fun _ => rfl)
-    (smallParameterRooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-    (DFunLike.ext _ _ fun _ => rfl) offS
-    (fun l j => linked_small_room_chain_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      hR hf hs metric hn inj η frames P₀ S l j)
-    (retained_discriminants_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      metric inj η frames hR hf hs).1
-    (linked_target_lower (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-    (linked_small_room_off_below (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀) k
+theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap (smPkg).thomMap k) :=
+  linkedSmallPackage_thomMap_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+    hR hf hs metric hn inj η frames P₀ S k
 
 /-- The large total map includes every retained polynomial center. Its
 local normal product is the very operator used by the linked square. -/
