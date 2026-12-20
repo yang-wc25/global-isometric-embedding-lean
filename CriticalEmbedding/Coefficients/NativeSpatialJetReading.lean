@@ -53,10 +53,6 @@ open _root_.CriticalEmbedding.Endpoint GaussianPrimary CriticalEmbedding.Converg
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Currying a derivative preserves the operator norm also when
-higher derivatives are subsequently taken. -/
-
-
 variable {Ω : Type*} [NormedAddCommGroup Ω] [NormedSpace ℝ Ω] [FiniteDimensional ℝ Ω]
   [MeasurableSpace Ω] [BorelSpace Ω] {Kθ:Set Ω}
 local notation "PacketSpace" => ((Ω×(ℝ×Model))×Model)
@@ -86,14 +82,14 @@ def packetCenterJet (r:ℕ) (F:PacketSpace→ℝ) : PacketSpace→Model [×r]→
 
 theorem packetCenterJet_smooth (r:ℕ) {F:PacketSpace→ℝ} (smooth:ContDiff ℝ ∞ F) :
     ContDiff ℝ ∞ (packetCenterJet r F) :=
-  (spatialJetProjection r).contDiff.comp (smooth.iteratedFDeriv_right (m:=∞) (i:=r) (by simp))
+  (spatialJetProjection (n:=n) (Ω:=Ω) r).contDiff.comp (smooth.iteratedFDeriv_right (m:=∞) (i:=r) (by simp))
 
 theorem packetCenterJet_mixed_bound (r k:ℕ) (F:PacketSpace→ℝ) (smooth:ContDiff ℝ ∞ F) (x:PacketSpace) :
     ‖iteratedFDeriv ℝ k (packetCenterJet r F) x‖ ≤ ‖iteratedFDeriv ℝ (r+k) F x‖ := by
   let P:=spatialJetProjection (n:=n) (Ω:=Ω) r
   have sf:=smooth.iteratedFDeriv_right (m:=∞) (i:=r) (by simp)
   change ‖iteratedFDeriv ℝ k (P ∘ iteratedFDeriv ℝ r F) x‖≤_
-  rw [P.iteratedFDeriv_comp_left sf.contDiffAt (by simp : (k:ℕ∞ω)≤∞)]
+  rw [P.iteratedFDeriv_comp_left sf.contDiffAt (by simp : (k:ℕ∞ω)≤(∞:ℕ∞ω))]
   apply (P.norm_compContinuousMultilinearMap_le _).trans
   rw [spatial_nested_derivative_norm]
   exact mul_le_of_le_one_left (norm_nonneg _) (spatialJetProjection_norm _)
@@ -123,14 +119,14 @@ def packetFrozenJet (r:ℕ) (F:PacketSpace→ℝ) : PacketSpace→Model [×r]→
 
 theorem packetFrozenJet_smooth (r:ℕ) {F:PacketSpace→ℝ} (smooth:ContDiff ℝ ∞ F) :
     ContDiff ℝ ∞ (packetFrozenJet r F) :=
-  (frozenOffsetProjection r).contDiff.comp (smooth.iteratedFDeriv_right (m:=∞) (i:=r) (by simp))
+  (frozenOffsetProjection (n:=n) (Ω:=Ω) r).contDiff.comp (smooth.iteratedFDeriv_right (m:=∞) (i:=r) (by simp))
 
 private theorem packetFrozenJet_mixed_bound (r k:ℕ) (F:PacketSpace→ℝ) (smooth:ContDiff ℝ ∞ F) (x:PacketSpace) :
     ‖iteratedFDeriv ℝ k (packetFrozenJet r F) x‖ ≤ ‖iteratedFDeriv ℝ (r+k) F x‖ := by
   let P:=frozenOffsetProjection (n:=n) (Ω:=Ω) r
   have sf:=smooth.iteratedFDeriv_right (m:=∞) (i:=r) (by simp)
   change ‖iteratedFDeriv ℝ k (P ∘ iteratedFDeriv ℝ r F) x‖≤_
-  rw [P.iteratedFDeriv_comp_left sf.contDiffAt (by simp : (k:ℕ∞ω)≤∞)]
+  rw [P.iteratedFDeriv_comp_left sf.contDiffAt (by simp : (k:ℕ∞ω)≤(∞:ℕ∞ω))]
   apply (P.norm_compContinuousMultilinearMap_le _).trans
   rw [spatial_nested_derivative_norm]
   exact mul_le_of_le_one_left (norm_nonneg _) (frozenOffsetProjection_norm _)
@@ -140,6 +136,7 @@ private theorem packetFrozenJet_read (k:ℕ) (F:PacketSpace→ℝ) (reg:ContDiff
     iteratedFDeriv ℝ k (fun v:Model=>F (p,v)) y=packetFrozenJet k F (p,y) := by
   let L:=frozenOffsetInclusion (n:=n) (Ω:=Ω)
   have add_inr (v:Model): (p,(0:Model))+L v=(p,v):=by simp [L,frozenOffsetInclusion]
+  change _=(iteratedFDeriv ℝ k F (p,y)).compContinuousLinearMap (fun _=>L)
   simpa only [add_inr] using material_affine_slice_jet F reg (p,0) L y k
 
 /-- The offset derivative at a named physical center is taken before the
@@ -166,7 +163,7 @@ theorem frozenSlotTrack_eq (μ:Measure ↥Kθ) [IsFiniteMeasure μ] (compact:IsC
         intro w _
         exact packetFrozenJet_read j F reg (key w.2) w.1 }
   simpa only [frozenSlotTrack,NativeMeanObservation.mean,NativeMeanObservation.jet,obs,key,
-    packetFrozenJet_read _ _ reg] using (obs.mean_jet μ k le_rfl (mem_univ y)).symm
+    packetFrozenJet_read _ _ reg] using (obs.mean_jet μ k (Nat.le_succ k) (mem_univ y)).symm
 
 private theorem frozen_material_segment {Z:Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {K:Set Z} (convex:Convex ℝ K) {z y:Z} {d s:ℝ} (pos:0<d)
@@ -195,6 +192,7 @@ private theorem frozenSlotTrack_cut_difference (μ:Measure ↥Kθ) [IsFiniteMeas
   have c₂:=((packetFrozenJet_smooth k sh).continuous.comp cr).integrable_of_hasCompactSupport
     (μ:=μ) (isClosed_tsupport _).isCompact
   unfold frozenSlotTrack
+  change ‖∫ θ:Kθ, (packetFrozenJet k F ∘ read) θ ∂μ - ∫ θ:Kθ, (packetFrozenJet k H ∘ read) θ ∂μ‖ ≤ _
   rw [←integral_sub c₁ c₂]
   apply norm_integral_le_of_norm_le_const (ae_of_all _ ?_)
   intro θ
@@ -214,6 +212,7 @@ private theorem packetCenterJet_read (r:ℕ) (F:PacketSpace→ℝ) (smooth:ContD
   have shift (u:Model) : base+L u=((θ,(s,u-s•y)),y) := by
     change ((θ+0,(s+0,-(s•y)+u)),y+0)=_
     rw [add_zero,add_zero,add_zero,show -(s•y)+u=u-s•y by abel]
+  change _=(iteratedFDeriv ℝ r F ((θ,(s,z-s•y)),y)).compContinuousLinearMap (fun _=>L)
   simpa only [shift] using material_affine_slice_jet F smooth base L z r
 
 /-- Reading the spatial derivative of the angular integral keeps the
@@ -235,7 +234,17 @@ theorem angular_packetCenterJet (μ:Measure ↥Kθ) [IsFiniteMeasure μ] (compac
         intro x _
         exact packetCenterJet_read k F smooth x.2.val s x.1 y }
   simpa only [NativeMeanObservation.mean,NativeMeanObservation.jet,obs,packetCenterJet_read _ _ smooth] using
-    obs.mean_jet μ r le_rfl (mem_univ z)
+    obs.mean_jet μ r (Nat.le_succ r) (mem_univ z)
+
+private theorem spatialJet_cut_difference (k:ℕ) (F H:PacketSpace→ℝ) (sf:ContDiff ℝ ∞ F)
+    (sh:ContDiff ℝ ∞ H) (x:PacketSpace) :
+    ‖packetCenterJet k F x-packetCenterJet k H x‖≤‖iteratedFDeriv ℝ k (F-H) x‖ := by
+  let «π» := spatialJetProjection (n:=n) (Ω:=Ω) k
+  rw [iteratedFDeriv_sub_apply (sf.contDiffAt.of_le (by simp)) (sh.contDiffAt.of_le (by simp))]
+  change ‖«π» _-«π» _‖≤_
+  rw [←map_sub]
+  exact («π».le_opNorm _).trans
+    (mul_le_of_le_one_left (norm_nonneg _) (spatialJetProjection_norm (n:=n) (Ω:=Ω) k))
 
 
 variable {L I : Type*} [Fintype I] [Fintype L] {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {index : L}
@@ -253,15 +262,6 @@ def movingSlotSpatialJet (a:I) (E₁:G.Coefficients a t) (slot:(Model×Model)⊕
 def movingCutSlotSpatialJet (a:I) (E₁:G.Coefficients a t) (slot:(Model×Model)⊕Option Model)
     (k:ℕ) (d ρ:ℝ) (z y:Model) : Model [×k]→L[ℝ] ℝ :=
   iteratedFDeriv ℝ k (fun x=>movingCutAngularSlot G a E₁ slot d ρ x y) z
-
-private theorem spatialJet_cut_difference (k:ℕ) (F H:PacketSpace→ℝ) (sf:ContDiff ℝ ∞ F)
-    (sh:ContDiff ℝ ∞ H) (x:PacketSpace) :
-    ‖packetCenterJet k F x-packetCenterJet k H x‖≤‖iteratedFDeriv ℝ k (F-H) x‖ := by
-  rw [iteratedFDeriv_sub_apply (sf.contDiffAt.of_le (by simp)) (sh.contDiffAt.of_le (by simp))]
-  change ‖(spatialJetProjection k) _-(spatialJetProjection k) _‖≤_
-  rw [←map_sub]
-  exact ((spatialJetProjection k).le_opNorm _).trans
-    (mul_le_of_le_one_left (norm_nonneg _) (spatialJetProjection_norm _))
 
 
 /-- The physical cutoff support fixes a single offset bound for all derivative
@@ -409,7 +409,10 @@ private theorem angular_power_cut_jet_fixed (ν:ℝ) (a:I) (E₁:G.Coefficients 
     (isClosed_tsupport _).isCompact : Integrable _ G.law₀)
   unfold movingCutSlotSpatialJet movingSlotSpatialJet movingCutAngularSlot movingAngularSlot
   rw [angular_packetCenterJet G.law₀ G.compactAngle k realCut sc,
-    angular_packetCenterJet G.law₀ G.compactAngle k full reg,←integral_sub h1 h2]
+    angular_packetCenterJet G.law₀ G.compactAngle k full reg]
+  change ‖∫ θ:Kθ, (packetCenterJet k realCut ∘ get) θ ∂G.law₀ -
+    ∫ θ:Kθ, (packetCenterJet k (translatedPacketSlot menu slot) ∘ get) θ ∂G.law₀‖ ≤ _
+  rw [←integral_sub h1 h2]
   have point (θ:Kθ) := (spatialJet_cut_difference k realCut full sc reg (get θ)).trans
     (bd d hd θ.val θ.property x hx y)
   have b:=norm_integral_le_of_norm_le_const (μ:=G.law₀) (ae_of_all _ point)
@@ -458,7 +461,10 @@ private theorem angular_power_cut_jet_difference (ν:ℝ) (hν:0<ν) (a:I) (E₁
     (isClosed_tsupport _).isCompact : Integrable _ G.law₀)
   unfold movingCutSlotSpatialJet movingSlotSpatialJet movingCutAngularSlot movingAngularSlot
   rw [cut,old,angular_packetCenterJet G.law₀ G.compactAngle k realCut sc,
-    angular_packetCenterJet G.law₀ G.compactAngle k full reg,←integral_sub h1 h2]
+    angular_packetCenterJet G.law₀ G.compactAngle k full reg]
+  change ‖∫ θ:Kθ, (packetCenterJet k realCut ∘ get) θ ∂G.law₀ -
+    ∫ θ:Kθ, (packetCenterJet k (translatedPacketSlot menu slot) ∘ get) θ ∂G.law₀‖ ≤ _
+  rw [←integral_sub h1 h2]
   have point (θ:Kθ) := (spatialJet_cut_difference k realCut full sc reg (get θ)).trans
     (bd d ⟨hd.1,hd.2.trans one⟩ (θ.val,(d,x))
       ⟨θ.property,⟨by linarith [hd.1],hd.2⟩,hx⟩ y k le_rfl)
@@ -744,9 +750,11 @@ theorem frozen_slot_taylor_on_centers (ν:ℝ) (hν:0<ν) (small:ν<1)
   have cutBound:=diff.trans (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left decay up.le) (pow_nonneg hd.1.le _))
     hn)
+  have hd0 : 0 < d := hd.1
   have enlarged:=cutBound.trans (mul_le_mul_of_nonneg_left
     (show G.law₀.real univ≤1+G.law₀.real univ by linarith) (by dsimp [Φ];positivity))
-  have result:=(norm_sub_le (frozenSlotTrack G.law₀ Fcut k z y d) (frozenSlotTrack G.law₀ F k z y d)
+  have result:=(norm_sub_le_norm_sub_add_norm_sub (frozenSlotTrack G.law₀ Fcut k z y d)
+    (frozenSlotTrack G.law₀ F k z y d)
     (materialTaylorPolynomial q (frozenSlotTrack G.law₀ F k z y) d)).trans (add_le_add enlarged tail)
   apply (mul_le_mul_of_nonneg_left result (pow_nonneg v.property.le _)).trans_eq
   dsimp only [Fcut,fee,P₁,H,unit,m,Φ]
@@ -783,12 +791,6 @@ end SpatialJetReading
 section SmoothWidthExchange
 
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary CriticalEmbedding.Convergence MeasureTheory Metric
-
-/-- Spatial and width derivatives commute as complete multilinear maps on
-the actual smooth material extension. Directional words are interchanged
-using symmetry of the second derivative. -/
-
-
 
 /-- Keep width directions and offset parameters jointly smooth, including
 after specialization to width zero. -/
@@ -928,7 +930,8 @@ private theorem frozenDirectionPolynomial_price (q b:ℕ) :
   let L:=a⁻¹ • e
   have nL:‖L‖≤1:=by
     rw [show L=a⁻¹ • e from rfl,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr hp.le)]
-    exact (mul_le_mul_of_nonneg_right (by rw [inv_eq_one_div]; exact (div_le_one hp).mpr ha) (norm_nonneg _)).trans (by simpa using ne)
+    exact (mul_le_mul_of_nonneg_right (inv_le_one_of_one_le₀ ha) (norm_nonneg e)).trans
+      (by simpa only [one_mul] using ne)
   have nc:c∈K:=by
     rw [Metric.mem_closedBall,dist_zero_right,norm_smul,Real.norm_of_nonneg (inv_nonneg.mpr hp.le)]
     change a⁻¹*max ‖(1:ℝ)‖ ‖-y‖≤1
@@ -944,7 +947,9 @@ private theorem frozenDirectionPolynomial_price (q b:ℕ) :
       dsimp only [c,L]
       rw [smul_add,smul_smul,mul_inv_cancel₀ hp.ne',one_smul,
         ContinuousLinearMap.smul_apply,smul_smul,mul_inv_cancel₀ hp.ne',one_smul]
-      ext <;> simp [e,p,add_comm]
+      apply Prod.ext
+      · simp [e,p]
+      · simp [e,p]; abel
     rw [←pe,homo,smul_eq_mul]
   have regP:=frozenDirectionPolynomial_smooth q i
   have reg:ContDiff ℝ ∞ (fun v:Model=>P (c+L v)):=regP.comp (contDiff_const.add L.contDiff)
@@ -978,7 +983,7 @@ private theorem frozen_constant_material_row_smooth {Z X B:Type*}
   let ev:=ContinuousMultilinearMap.apply ℝ (fun _:Fin q=>Z×X) B (fun j=>L (dirs j))
   have row (y:X):iteratedFDeriv ℝ q (fun u:Z=>g (u,y)) p dirs=ev (iteratedFDeriv ℝ q g (p,y)):=by
     have pair (u:Z):((0:Z),y)+L u=(u,y):=by simp [L]
-    simpa only [pair,ContinuousMultilinearMap.compContinuousLinearMap_apply] using
+    simpa only [pair,ev,ContinuousMultilinearMap.apply_apply,ContinuousMultilinearMap.compContinuousLinearMap_apply] using
       congrArg (fun T:Z [×q]→L[ℝ] B=>T dirs) (material_affine_slice_jet g sg ((0:Z),y) L p q)
   simp_rw [row]
   exact ev.contDiff.comp ((sg.iteratedFDeriv_right (m:=∞) (i:=q) (by simp)).comp
@@ -1139,10 +1144,10 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
     | inl uv=>exact (groundParameterMenu n rate cap positive).fullSlot_smooth _ _
     | inr u=>exact (positionMassRead_price _ (groundParameterMenu_plateau _ _ _) test u 0).1
   have ident (p:Ω×(ℝ×Model)) (y:Model):src (p,y)=gain • F (par p,y):=by
-    simpa only [cut_slot_at_zero A test slot,cut_slot_at_zero _ test slot] using
+    simpa only [cut_slot_at_zero A test slot,cut_slot_at_zero _ test slot,smul_eq_mul] using
       ground_parameter_cut_slot A rate cap positive gain hg cut coords grades powers test slot 0 p y
   have ssrc:ContDiff ℝ ∞ src:=by
-    have all:src=gain • (fun w:(Ω×(ℝ×Model))×Model=>F (par w.1,w.2)):=funext (fun w=>ident w.1 w.2)
+    have all:src=fun w:(Ω×(ℝ×Model))×Model=>gain • F (par w.1,w.2):=funext (fun w=>ident w.1 w.2)
     rw [all]
     exact (sF.comp ((sp.comp contDiff_fst).prodMk contDiff_snd)).const_smul _
   let off:=originalOffsetDifferential F k
@@ -1150,14 +1155,15 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
   let frozen:=fun p:Ω×Model=>iteratedDeriv q (field p) 0
   have sf:ContDiff ℝ ∞ (fun w:ℝ×(Ω×Model)=>field w.2 w.1):=by
     apply (originalOffsetDifferential_regular F sF k).comp
-    dsimp only [field]
     exact (sp.comp (show ContDiff ℝ ∞ (fun w:ℝ×(Ω×Model)=>(w.2.1,(w.1,z-w.1•w.2.2))) by fun_prop)).prodMk
       (contDiff_snd.comp contDiff_snd)
   have sr:ContDiff ℝ ∞ frozen:=zero_width_derivative_smooth _ sf q
   have fiber (θ:Ω) (s:ℝ) (y:Model):packetFrozenJet k src ((θ,(s,z-s•y)),y)=gain • field (θ,y) s:=by
+    have sf0 : ContDiff ℝ ∞ (fun u:Model=>F (par (θ,(s,z-s•y)),u)) :=
+      sF.comp (contDiff_const.prodMk contDiff_id)
     rw [←packetFrozenJet_read k src ssrc,show (fun u:Model=>src ((θ,(s,z-s•y)),u))=
       (fun u:Model=>gain • F (par (θ,(s,z-s•y)),u)) from funext (ident _),
-      iteratedFDeriv_const_smul_apply' ((sF.comp (contDiff_const.prodMk contDiff_id)).contDiffAt.of_le (by simp))]
+      iteratedFDeriv_const_smul_apply' (sf0.contDiffAt.of_le (by simp))]
     rfl
   have transfer:coeff=fun y:Model=>gain • (∫θ:Kθ,frozen (θ.val,y) ∂μ):=by
     funext y
@@ -1168,16 +1174,16 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
     have sj:ContDiff ℝ ∞ jF:=sf.comp (contDiff_snd.prodMk (contDiff_fst.prodMk contDiff_const))
     change iteratedDeriv q (frozenSlotTrack μ src k z y) 0=_
     let mean:=fun s:ℝ=>∫θ:Kθ,jF (θ.val,s) ∂μ
-    have sm:ContDiff ℝ ∞ mean:=angularIntegral_smooth _ _ continuous_subtype_val _ sj
+    have sm:ContDiff ℝ ∞ mean:=angularIntegral_smooth μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj
     rw [trk]
     change iteratedDeriv q (fun s=>gain • mean s) 0=_
     rw [iteratedDeriv_eq_iteratedFDeriv,iteratedFDeriv_const_smul_apply' (sm.contDiffAt.of_le (by simp)),
       ContinuousMultilinearMap.smul_apply]
     exact congrArg (gain • ·) (by simpa only [iteratedDeriv_eq_iteratedFDeriv] using
-      compactAngle_deriv μ ((↑):Kθ→Ω) continuous_subtype_val jF sj q 0)
+      compactAngle_deriv μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj q 0)
   rw [transfer]
   have sm:ContDiff ℝ ∞ (fun y:Model=>∫θ:Kθ,frozen (θ.val,y) ∂μ):=
-    angularIntegral_smooth _ _ continuous_subtype_val _ sr
+    angularIntegral_smooth μ (Subtype.val : Kθ→Ω) continuous_subtype_val frozen sr
   refine ⟨sm.const_smul _,?_⟩
   intro b hb y
   rw [iteratedFDeriv_const_smul_apply' (sm.contDiffAt.of_le (by simp)),norm_smul,Real.norm_of_nonneg hg.le]
@@ -1191,7 +1197,7 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
           intro l _
           exact (((originalOffsetDifferential_regular frozen sr l).continuous.comp
             ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)).continuousOn) }
-    exact obs.mean_jet μ b le_rfl (mem_univ y)
+    exact obs.mean_jet μ b (Nat.le_succ b) (mem_univ y)
   rw [averaged]
   let bound:=C₁*L^q*Real.exp (-(rate/4)*‖y‖^2)
   have pos:0<(v:ℝ)^q:=pow_pos v.property _
@@ -1249,6 +1255,7 @@ theorem frozen_gaussian_grid {B:Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
     simpa only [integral_const_mul] using integral_mono first integrable (paid l)
   apply actual.trans
   rw [mul_assoc (C₁*mesh^N),Finset.sum_mul]
+  change C₁ * mesh ^ N * ∑ l ∈ Finset.range (N + n + 1 + 1), ∫ y : Model, ‖iteratedFDeriv ℝ l f y‖ ≤ _
   apply mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun l _=>ints l))
     (mul_nonneg ((exists_translated_lattice_quadrature_bound_banach n N).choose_spec.1.le) (pow_nonneg hmesh.le _))
 

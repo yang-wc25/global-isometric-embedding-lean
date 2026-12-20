@@ -134,15 +134,21 @@ private theorem ordinary_complementary_section
     bRng.ext (fun i => by
       simp only [LinearMap.comp_apply, LinearMap.id_apply, select, Module.Basis.constr_basis]
       exact Subtype.ext (bRng i).property.choose_spec)
-  let backRng : StrongDual ℝ K →ₗ[ℝ] ↥symbol.range := LinearMap.leftInverse (f := symbol.range.subtype)
+  let eD : K ≃ₗ[ℝ] StrongDual ℝ K := (InnerProductSpace.toDual ℝ K).toLinearEquiv
+  let subK : ↥symbol.range →ₗ[ℝ] K := eD.symm.toLinearMap.comp symbol.range.subtype
+  have hsubK : LinearMap.ker subK = ⊥ := by
+    rw [LinearMap.ker_comp, LinearEquiv.ker, Submodule.comap_bot, symbol.range.ker_subtype]
+  let backRng : StrongDual ℝ K →ₗ[ℝ] ↥symbol.range := subK.leftInverse.comp eD.symm.toLinearMap
   let T : StrongDual ℝ K →L[ℝ] V := (select.comp backRng).toContinuousLinearMap
   refine ⟨T,fun f↦⟨fun h↦?_,fun h i↦?_⟩⟩
   · have hf:f∈symbol.range:=by rw [eq]; exact LinearMap.mem_ker.mpr (funext h)
     let u:symbol.range:=⟨f,hf⟩
-    have back:=LinearMap.leftInverse_apply_of_inj symbol.range.ker_subtype u
+    have back : backRng f = u := by
+      change subK.leftInverse (subK u) = u
+      exact LinearMap.leftInverse_apply_of_inj hsubK u
     have choice:symbol.rangeRestrict (select u)=u:=DFunLike.congr_fun hr u
     change symbol (select (backRng f))=f
-    rw [show backRng f=u from back]
+    rw [back]
     exact congrArg Subtype.val choice
   · rw [←h]
     exact left (T f) i
@@ -226,7 +232,7 @@ theorem MaterialHaarRoom.pure_draw_complementary_section
   refine ⟨m⁻¹ • postcompLinear T.toLinearMap s,(-m⁻¹) • postcompLinear T.toLinearMap r,?_,rfl,rfl⟩
   intro y
   constructor <;> simp [postcompLinear_apply,map_smul,smul_smul,hm,
-    (ht _).mp (hr y),(ht _).mp (hs y)]
+    (ht _).mp (hr y),(ht _).mp (hs y),neg_smul,one_smul,neg_neg]
 
 end PureOrdinaryComplement
 
@@ -308,8 +314,9 @@ theorem MaterialHaarRoom.quartic_full_kernel_source
       (fun x↦(σ x).comp (sections x)) (regular.clm_comp sectionsSmooth) χ smooth compact support
     refine ⟨f,fun y q↦?_⟩
     have hq:=congrArg (fun L:StrongDual ℝ (N₁.row c).ker↦L q) (hf y)
-    simpa only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,smul_eq_mul] using
-      hq.trans (by ring)
+    rw [hq]
+    simp only [_root_.smul_apply,ContinuousLinearMap.comp_apply,smul_eq_mul]
+    ring
   obtain ⟨r,hr⟩:=make re reSmooth
   obtain ⟨s,hs⟩:=make im imSmooth
   refine ⟨r,s,?_⟩
@@ -447,14 +454,36 @@ theorem MaterialHaarRoom.pure_quartic_complete_rows
       ξ (field.angular.right p) (field.angular.left p) (fun l↦(physical.2.1 l).1)
     have h:=left i y
     have data:=actual y (q i)
-    simp only [G,MaterialHaarRoom.ordinaryKernelAction,SchwartzMap.add_apply,ContinuousLinearMap.add_apply,
-      ordinaryFullRow_read,ContinuousLinearMap.comp_apply,(show ∀v:ℂ,Complex.conjCLE v=conj v from fun _↦rfl),fun k↦(col k i).1,fun k↦(col k i).2]
+    have hcol1 (k:Fin n) :
+        ((ordinaryColumnsOnKernel N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+          ((P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • ↑t))
+          ((P.original j).angular.right (c,(P.original j).offset c+P.samplingRadius • ↑t))).1 k) (q i) =
+        (nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+          ((P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • ↑t))
+          ((P.original j).angular.right (c,(P.original j).offset c+P.samplingRadius • ↑t))
+          ((P.original j).angular.left (c,(P.original j).offset c+P.samplingRadius • ↑t))).1 k i := (col k i).1
+    have hcol2 (k:Fin n) :
+        ((ordinaryColumnsOnKernel N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+          ((P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • ↑t))
+          ((P.original j).angular.right (c,(P.original j).offset c+P.samplingRadius • ↑t))).2 k) (q i) =
+        (nativePhysicalPair N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
+          ((P.original j).frequency (c,(P.original j).offset c+P.samplingRadius • ↑t))
+          ((P.original j).angular.right (c,(P.original j).offset c+P.samplingRadius • ↑t))
+          ((P.original j).angular.left (c,(P.original j).offset c+P.samplingRadius • ↑t))).2 k i := (col k i).2
+    simp only [G,MaterialHaarRoom.ordinaryKernelAction,_root_.add_apply,
+      ordinaryFullRow_read,ContinuousLinearMap.comp_apply,Complex.conjCLE_apply,hcol1,hcol2]
+    dsimp only [m]
+    change physicalOrdinaryStressRow (harmonic:ℝ)
+        ((nativePhysicalPair _ _ _ _ _ _ _ _).1.col i) ((nativePhysicalPair _ _ _ _ _ _ _ _).2.col i) A y +
+      physicalOrdinaryStressRow (harmonic:ℝ)
+        (fun a => conj ((nativePhysicalPair _ _ _ _ _ _ _ _).1 a i))
+        (fun a => conj ((nativePhysicalPair _ _ _ _ _ _ _ _).2 a i)) B y = _
     rw [h,data.1,data.2];push_cast;ring
   obtain ⟨_,_,right⟩:=P.pure_draw_complementary_section j c hc t corank
   have her (y:Model) (test:K) : er y test = r y test - (G y test).re := by
-    simp [er, postcompLinear_apply, re]
+    simp [er, postcompLinear_apply, re]; rfl
   have hei (y:Model) (test:K) : ei y test = s y test - (G y test).im := by
-    simp [ei, postcompLinear_apply, im]
+    simp [ei, postcompLinear_apply, im]; rfl
   have eR (y:Model) (i:Fin 2):er y (q i)=0:=by
     rw [her]; simp [readings]
   have eI (y:Model) (i:Fin 2):ei y (q i)=0:=by
@@ -798,9 +827,10 @@ theorem ordinaryOffsetOperator_cut_column
   rw [value,der]
   have read (i : Fin n) : dir i x = (v i : ℂ) := rfl
   have atx : d⁻¹ • (x-c) = y := restored
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,
+  have hfcoe : f.toFun = (f : Model → ℂ) := rfl
+  simp only [_root_.add_apply,_root_.smul_apply,smul_eq_mul,
     ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply,Complex.ofRealCLM_apply,
-    id_eq,atx,map_smul,Complex.real_smul,Complex.ofReal_inv,Function.comp_apply]
+    id_eq,Pi.smul_apply,Pi.mul_apply,atx,hfcoe,map_smul,Complex.real_smul,Complex.ofReal_inv,Function.comp_apply]
   rw [speed v,physical_coordinate_expand (fderiv ℝ (f : Model → ℂ) y) v]
   change _ = carrier x * ((χ x : ℂ) * (Complex.I * (m : ℂ) / (d : ℂ) * (ξ v : ℂ) * f y +
     (∑ i, dir i x * fderiv ℝ (f : Model → ℂ) y (axisₛ i)) +
@@ -1180,8 +1210,8 @@ theorem exists_ordinary_cut_complement_drift_price
           contractionKernelCovectorEval (j v) l := rfl
     have coords := congrArg (fun l : StrongDual ℝ Model ↦
       ξ (contractionKernelCovectorOperator j.toLinearMap l v)) (primaryDerivative_coordinates (a z))
-    simpa only [L,e,mixedStressCovector_apply,map_sum,map_smul,LinearMap.sum_apply,
-      LinearMap.smul_apply,heval,smul_eq_mul,mul_comm] using coords
+    simpa only [L,e,mixedStressCovector_apply,map_sum,map_smul,ContinuousLinearMap.coe_sum',
+      ContinuousLinearMap.coe_smul',Finset.sum_apply,Pi.smul_apply,heval,smul_eq_mul,mul_comm] using coords
   have eq : (fun z ↦ χ (x z) * mixedStressCovector j ξ (a z) (P (x z) q.val-q.val)) =
       fun z ↦ ∑ i, term i z := by
     funext z
@@ -1324,7 +1354,7 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ rows.1 rows.2 N₁.frame str
     op inter_subset_right compactχ insideχ Subset.rfl outside frequency regularχ.contDiffOn smoothR smoothI geo
   refine ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,?_,?_⟩
-  · simpa only [sym,rows,label,Int.cast_ofNat] using solve
+  · simpa only [sym,rows,label,ξ,Int.cast_ofNat] using solve
   · intro z hz u w v k cov strain
     have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
       (geo.smooth.contDiffAt (op.mem_nhds hz))
