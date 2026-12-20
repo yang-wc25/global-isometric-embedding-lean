@@ -53,6 +53,9 @@ quadrature lemmas live in `TerminalAngularEnergy`.
 
 noncomputable section
 set_option quotPrecheck false
+set_option cleanup.letToHave false
+set_option profiler true
+set_option profiler.threshold 500
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000

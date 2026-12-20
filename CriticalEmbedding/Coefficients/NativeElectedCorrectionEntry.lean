@@ -13,10 +13,13 @@ and the terminal-window residuals. -/
 
 noncomputable section
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 160000
 set_option backward.isDefEq.respectTransparency false
+set_option profiler true
+set_option profiler.threshold 500
 set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -34,6 +37,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
