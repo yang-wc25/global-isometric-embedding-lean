@@ -159,23 +159,40 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
     P.originalMovingRows b c hc imm time (fun t => u+(ψ t:Cov)) r l := by
   let C₀ := MarkCmp c hc imm
   let riesz := MarkRiesz c hc imm
-  let ξ (t : T) := u+(ψ t:Cov)
-  obtain ⟨A,sA,center,read,_⟩ := P.fixed_value_direction_field_eval b width spray c.1 c.2 hc imm hf hflag hsite
-  have normal : Surjective ((rankQNormalBlock (A c (ξ time))).comp ((A c).comp K.subtypeL)) :=
-    center K (ξ time) onto
-  have eval (p : ChartParam) (h : p∈P.rawSource) (χ v : Cov) (z : LeftSpace c hc imm) :
-      ⟪z,A p χ v⟫_ℝ = originalPolarRow (sprayMark ord (μ p.2)).1 ((MarkCot p h) χ) ((MarkCot p h) v)
-        ((MarkTensor p h imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 h imm (riesz.symm z))).val := by
-    rw [ordinaryOpeningRiesz_pair_eval (MarkForms c) C₀ z (A p χ v), (read p.1 p.2 h χ).2]
-    exact (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) h imm).choose_spec.1 _ χ v
-  refine transport_original_presented_rows_of_eval A P.rawSource P.raw_submersion.1 c hc sA
-    K u time ψ r l normal
-    (fun p h χ => rightAt (MarkForms p) (MarkCmp p h imm) χ)
+  let β := normedFinBasis Cov
+  let γ := normedKerFinBasis (MarkForms c) C₀
+  obtain ⟨F, hF_sm, hF_read, _⟩ :=
+    P.fixed_value_direction_eval_scalar b width spray c.1 c.2 hc imm hf hflag hsite
+      (fun i => β i) (fun r => γ r)
+  have hbar := fun (w : ChartParam) (hw : w ∈ P.rawSource) =>
+    P.varyingStressEquiv_eval_linear_barrier b c.1 c.2 hc w.1 w.2 hw imm
+  have he_repr : ∀ (w : ChartParam) (hw : w ∈ P.rawSource) u' v' (Q : C₀.ker),
+      (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q).val.val u' v' =
+        ∑ r', γ.coord r' Q * (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm (γ r')).val.val u' v' := by
+    intro w hw u' v' Q
+    obtain ⟨_, h0, hadd, hsmul⟩ := hbar w hw
+    exact eval_repr_of_linear_barrier γ
+      (fun t => (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm t).val.val u' v')
+      (h0 0 (fun _ _ => rfl) u' v')
+      (fun a₁ a₂ => hadd a₁ a₂ (a₁ + a₂) (fun _ _ => rfl) u' v')
+      (fun r₀ a₁ => hsmul r₀ a₁ (r₀ • a₁) (fun _ _ => rfl) u' v') Q
+  refine transport_rows_of_scalar (Z := ChartParam) (T := T) (X := Cov) (E := Fin (n - 1) → ℝ)
+    (Y := fun p => TangentSpace IM (sprayMark ord (μ p.2)).1 →L[ℝ] ℝ)
+    P.rawSource P.raw_submersion.1 c hc
+    (fun w => MarkForms w) (fun w hw => MarkCmp w hw imm)
+    β γ
+    (fun w hw Q => P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q)
+    (P.varyingStressEquiv_self b c.1 c.2 hc imm)
+    (fun w hw => (hbar w hw).1)
+    he_repr F hF_sm (fun w hw i j r' => hF_read w.1 w.2 hw i j r')
+    K u time ψ r l onto
     (fun p h => MarkCot p h)
     (fun p h χ η z => originalPolarRow (sprayMark ord (μ p.2)).1 ((MarkCot p h) χ) η
       ((MarkTensor p h imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 h imm (riesz.symm z))).val)
-    (fun p h χ => (read p.1 p.2 h χ).1)
-    eval ?_
+    (fun p h χ v z =>
+      (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) h imm).choose_spec.1
+        (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 h imm (riesz.symm z)) χ v)
+    ?_
   filter_upwards [ref] with t h
   refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, fun i η => ?_⟩
   rw [P.varyingStressEquiv_self]

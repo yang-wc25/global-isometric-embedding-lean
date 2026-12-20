@@ -224,10 +224,8 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
     L.ordinary_reserve_inside w hw hx j hf names normal basis schur U hU good
   let ξ := fun v : ℝ×ℝ => L.u j w+(w₀.ψ v:Cov)
   have at₀ := w₀.hball (0,0) (Metric.mem_ball_self w₀.hgr)
-  have su : ContinuousAt ξ (0,0) :=
-    continuousAt_const.add ((Tang).subtypeL.continuous.continuousAt.comp at₀.1.continuousAt)
-  have germ := L.opened_weak_basis_germ w hw j ξ w₀.r (w₀.center 0).1 (w₀.center 0).2 su
-    (fun i => (at₀.2.1 i).continuousAt)
+  have germ := L.opened_weak_basis_germ_of_contDiffAt w hw j w₀.ψ w₀.r
+    (w₀.center 0).1 (w₀.center 0).2 at₀.1 at₀.2.1
   obtain ⟨ε',hε',weakOn⟩ := Metric.mem_nhds_iff.mp germ
   obtain ⟨sur,_,_⟩ := (L.physical w hw).choose_spec.2.2.2.2
   refine ⟨w₀.shrink_map_test hε' fun y inBall geom => ?_⟩

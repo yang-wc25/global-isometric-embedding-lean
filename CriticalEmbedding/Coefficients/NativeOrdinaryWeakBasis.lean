@@ -207,11 +207,45 @@ theorem MaterialKernelPatch.RawSignedProgram.opened_weak_basis_germ
     (congrArg (fun v => LinearIndependent ℝ v) eq) picked
   exact reg.tendsto.eventually (isOpen_setOfPred_linearIndependent.mem_nhds independent)
 
+/-- ContDiffAt version of `opened_weak_basis_germ` that avoids crossing
+`ContinuousLinearMap.topologicalSpace` vs `PseudoMetricSpace` at callers. -/
+theorem MaterialKernelPatch.RawSignedProgram.opened_weak_basis_germ_of_contDiffAt
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (j : G)
+    (ψ : ℝ×ℝ → ↥Tang) (r : ℝ×ℝ → Fin 2 → Cov)
+    (u₀ : L.u j w + (ψ (0,0) : Cov) = L.u j w) (r₀ : r (0,0) = L.right j w)
+    (sψ : ContDiffAt ℝ ∞ ψ (0,0)) (sr : ∀ i, ContDiffAt ℝ ∞ (fun y => r y i) (0,0)) :
+    ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ), LinearIndependent ℝ
+      (fun i : Fin 2 => P.weakBasisValues b w.1.1 w.1.2 (L.u j w + (ψ y : Cov)) (r y i)) := by
+  let ξ (y : ℝ×ℝ) : Cov := L.u j w + (ψ y : Cov)
+  have sξ : ContDiffAt ℝ ∞ ξ (0,0) :=
+    contDiffAt_const.add ((Tang).subtypeL.contDiff.contDiffAt.comp (0,0) sψ)
+  let read := fun (y : ℝ×ℝ) (i : Fin 2) => P.weakBasisValues b w.1.1 w.1.2 (ξ y) (r y i)
+  have reg : ContinuousAt read (0,0) := by
+    apply continuousAt_pi.mpr
+    intro i
+    apply continuousAt_pi.mpr
+    intro h
+    have hcd : ContDiffAt ℝ ∞ (fun y => P.cubicOperator b (mark₀ w) (finBasis ℝ P.domain h) (ξ y) (r y i)) (0,0) :=
+      ((P.cubicOperator b (mark₀ w) (finBasis ℝ P.domain h)).contDiff.contDiffAt.comp (0,0) sξ).clm_apply (sr i)
+    exact hcd.continuousAt
+  have rows := (L.physical w hw).choose_spec
+  have eq : read (0,0) = fun i : Fin 2 => L.weakValues w (j,i) := by
+    funext i
+    change P.weakBasisValues b w.1.1 w.1.2 (ξ (0,0)) (r (0,0) i) = _
+    have read₀ := (rows.2.2.1 (j,i)).symm
+    exact (congrArg₂ (P.weakBasisValues b w.1.1 w.1.2) u₀ (congrFun r₀ i)).trans read₀
+  have picked : LinearIndependent ℝ (fun i : Fin 2 => L.weakValues w (j,i)) :=
+    rows.2.1.comp (fun i : Fin 2 => (j,i)) (fun _ _ h => congrArg Prod.snd h)
+  have independent : LinearIndependent ℝ (read (0,0)) := Eq.mpr
+    (congrArg (fun v => LinearIndependent ℝ v) eq) picked
+  exact reg.tendsto.eventually (isOpen_setOfPred_linearIndependent.mem_nhds independent)
+
 end Program
 end MaterialPatchProofs
 
 #print axioms MaterialKernelPatch.weakRightSeparated
 #print axioms MaterialKernelPatch.weakRightSeparated_of_basis
 #print axioms MaterialKernelPatch.RawSignedProgram.opened_weak_basis_germ
+#print axioms MaterialKernelPatch.RawSignedProgram.opened_weak_basis_germ_of_contDiffAt
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

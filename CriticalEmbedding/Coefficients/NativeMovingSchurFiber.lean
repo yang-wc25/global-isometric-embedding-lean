@@ -156,48 +156,59 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
   let C₀ := MarkCompression c hc imm
   let S₀ := CubicKernelCoordinates C₀.ker
   let σ₀ : S₀ := cubicKernelCoordinatesEquiv C₀.ker σ
-  obtain ⟨A,smooth,center,restore,_⟩ := P.fixed_value_direction_field_eval b width spray c.1 c.2 hc imm hf hflag hsite
-  have narrow : Surjective ((rankQNormalBlock (A c ξ)).comp ((A c).comp R.subtypeL)) :=
-    center R ξ onto
-  have exactSign (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (s : S₀) :
-      (0<sign*coefficientPair C₀.ker (A p v v) s) ↔
-      0<sign*originalSquare (I := IM) (sprayMark ord (μ p.2)).1 ((MarkCotangent p hp) v)
-        ((MarkTensor p hp imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm
-          ((cubicKernelCoordinatesEquiv _).symm s))).val := by
-    let Q := P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((cubicKernelCoordinatesEquiv _).symm s)
+  let β := normedFinBasis Cov
+  let γ := normedKerFinBasis (CmpForms c) C₀
+  obtain ⟨F, hF_sm, hF_read, _⟩ :=
+    P.fixed_value_direction_eval_scalar b width spray c.1 c.2 hc imm hf hflag hsite
+      (fun i => β i) (fun r => γ r)
+  have hbar := fun (w : ChartParam) (hw : w ∈ P.rawSource) =>
+    P.varyingStressEquiv_eval_linear_barrier b c.1 c.2 hc w.1 w.2 hw imm
+  have he_repr : ∀ (w : ChartParam) (hw : w ∈ P.rawSource) u v (Q : C₀.ker),
+      (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q).val.val u v =
+        ∑ r, γ.coord r Q * (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm (γ r)).val.val u v := by
+    intro w hw u v Q
+    obtain ⟨_, h0, hadd, hsmul⟩ := hbar w hw
+    exact eval_repr_of_linear_barrier γ
+      (fun t => (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm t).val.val u v)
+      (h0 0 (fun _ _ => rfl) u v)
+      (fun a₁ a₂ => hadd a₁ a₂ (a₁ + a₂) (fun _ _ => rfl) u v)
+      (fun r₀ a₁ => hsmul r₀ a₁ (r₀ • a₁) (fun _ _ => rfl) u v) Q
+  have signRead (p : ChartParam) (hp : p ∈ P.rawSource) (v : Cov) (Q : (MarkCompression p hp imm).ker) :
+      0 < sign * Q.val.val v v ↔
+        0 < sign * originalSquare (I := IM) (sprayMark ord (μ p.2)).1 ((MarkCotangent p hp) v)
+          ((MarkTensor p hp imm) Q).val := by
     let actual := MarkTensor p hp imm
-    have signedRead := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2
+    have h1 := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2
       (actual Q) v sign
     have hval : (actual.symm (actual Q)).val.val v v = Q.val.val v v :=
       congrArg (fun t => t.val.val v v) (actual.symm_apply_apply Q)
-    have hsame : coefficientPair C₀.ker (A p v v) s = (actual.symm (actual Q)).val.val v v :=
-      ((coefficientPair_apply C₀.ker (A p v v) s).trans
-        ((restore p.1 p.2 hp v).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm s))).trans hval.symm
-    rw [hsame]
-    exact signedRead
-  have start : 0<sign*coefficientPair C₀.ker (A c ξ ξ) σ₀ := by
-    apply (exactSign c hc ξ σ₀).mpr
-    have back : P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 hc imm
-        ((cubicKernelCoordinatesEquiv C₀.ker).symm σ₀) = σ := by
-      rw [show (cubicKernelCoordinatesEquiv C₀.ker).symm σ₀=σ from
-        (cubicKernelCoordinatesEquiv C₀.ker).symm_apply_apply σ]
-      exact P.varyingStressEquiv_self b c.1 c.2 hc imm σ
-    rw [back]
-    exact positive
-  obtain ⟨angle,fixed,vary⟩ := original_signed_moving_schur_chart_of_eval A P.rawSource P.raw_submersion.1
-    c hc smooth ξ K R inside narrow (coefficientPair C₀.ker) σ₀ sign start
-  refine ⟨angle,fixed,?_⟩
-  filter_upwards [vary] with t ht
-  obtain ⟨hp,ha,hInv,hDim,hPos⟩ := ht
-  let v := ξ+(angle t.1:Cov)
-  let w := ξ+(t.1.2:Cov)
-  refine ⟨hp,ha,hInv,?_,?_,(exactSign _ hp v t.2).mp hPos⟩
-  · change piv.read (ξ+(angle t.1:Cov))=1
-    rw [map_add,show piv.read (angle t.1:Cov)=0 from (angle t.1).property,add_zero,gauge]
-  · change finrank ℝ (rightAt (CmpForms t.1.1) (MarkCompression t.1.1 hp imm) v)=
-      finrank ℝ (rightAt (CmpForms c) (MarkCompression c hc imm) w)
-    rw [←(restore t.1.1.1 t.1.1.2 hp v).1,←(restore c.1 c.2 hc w).1]
-    exact hDim
+    rw [hval] at h1
+    exact h1
+  have hpos : 0 < sign * σ.val.val ξ ξ := (signRead c hc ξ σ).mpr positive
+  obtain ⟨angle, ⟨r₁, hr₁, hfix⟩, ⟨r₂, hr₂, hvary⟩⟩ :=
+    moving_schur_chart_of_scalar (Z := ChartParam) (X := Cov) (E := Fin (n - 1) → ℝ)
+      P.rawSource P.raw_submersion.1 c hc
+      (fun w => CmpForms w) (fun w hw => MarkCompression w hw imm)
+      β γ
+      (fun w hw Q => P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q)
+      (P.varyingStressEquiv_self b c.1 c.2 hc imm)
+      (fun w hw => (hbar w hw).1)
+      he_repr F hF_sm (fun w hw i j r => hF_read w.1 w.2 hw i j r)
+      ξ K R inside onto σ sign hpos
+  refine ⟨angle, ?_, ?_⟩
+  · refine Metric.mem_nhds_iff.mpr ⟨r₁, hr₁, fun a ha => hfix a ?_⟩
+    rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at ha
+    exact ha
+  · refine Metric.mem_nhds_iff.mpr ⟨r₂, hr₂, fun t ht => ?_⟩
+    rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff] at ht
+    have h2 : ‖(t.1.2 : Cov)‖ < r₂ := by
+      have h' := ht.1.2
+      rw [Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at h'
+      exact h'
+    obtain ⟨hp, hcd, hinv, hdim, hpos'⟩ := hvary t ht.1.1 h2 ht.2
+    refine ⟨hp, hcd, hinv, ?_, hdim, (signRead t.1.1 hp _ _).mp hpos'⟩
+    change piv.read (ξ + (angle t.1 : Cov)) = 1
+    rw [map_add, show piv.read (angle t.1 : Cov) = 0 from (angle t.1).property, add_zero, gauge]
 
 /-- The original interface for callers with a square pencil. -/
 theorem MaterialKernelPatch.original_moving_ordinary_at
