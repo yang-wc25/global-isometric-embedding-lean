@@ -458,7 +458,7 @@ theorem native_funded_grouped_point_germ
     (terminalWidth:=terminalWidth) (names:=names) (doors:=doors) (core:=core)
     (copies:=copies) (fund:=fund) (cap:=cap) (τ:=τ)
     material a c center start invEq solved strong ranged marked
-  refine ⟨j,key,liftY,sameBase,hchart,inK,paidCols,atCenter,hLift,?_⟩
+  refine ⟨j,key,liftY,sameBase,hchart,inK,hPaidMark,atCenter,hLift,?_⟩
   intro gathered
   have translated : ∃ offset : HeldChartMark Model (n/20),
       liftY=(fun _ : Model => offset)+(roomLiftBase i w) := by

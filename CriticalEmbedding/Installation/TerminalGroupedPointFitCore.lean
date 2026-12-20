@@ -438,7 +438,7 @@ theorem native_funded_grouped_point_fit
   have same := transport paid' (Tg.K_point j key inK).1 ((extChartAt IM c).map_target hyC)
   have hit : Uout.toContinuousLinearEquiv.toContinuousLinearMap.comp actual=nominal j key :=
     actualRead.trans (same.symm.trans (full j key inK).symm)
-  refine ⟨j,key,Uout,sameBase,inK,paidCols,hit,?_⟩
+  refine ⟨j,key,Uout,sameBase,inK,hPaidMark,hit,?_⟩
   rw [hit,sub_self,norm_zero]
   exact hbound
 
