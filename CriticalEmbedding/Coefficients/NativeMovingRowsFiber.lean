@@ -19,6 +19,8 @@ set_option synthInstance.maxHeartbeats 280000
 set_option maxHeartbeats 400000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
+set_option profiler true
+set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Function Filter Module GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -53,12 +55,12 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-attribute [local instance] schurFiberOldNorm schurFiberOldSpace schurFiberOldFinite
-  schurFiberStressNorm schurFiberStressSpace schurFiberStressFinite
-  schurFiberSprayTorusChart ordinaryFormAddGroup
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+  ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -93,7 +95,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
-  MaterialKernelPatch.varyingStressEquiv intrinsicTerminalSchur originalOpeningRiesz
+  intrinsicTerminalSchur
 
 section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}

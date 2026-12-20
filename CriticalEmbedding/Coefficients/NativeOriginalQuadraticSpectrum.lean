@@ -11,6 +11,8 @@ set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
+set_option profiler true
+set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -255,25 +257,26 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
     exact origin
   have small : includeOrdinaryAngle plane pivot ⁻¹' U ∈ 𝓝 (0:Tang) :=
     (openU.preimage (includeOrdinaryAngle plane pivot).continuous).mem_nhds atZero
-  obtain ⟨w₀⟩ :=
-    L.ordinary_reserve_inside w hw hx j hf names normal basis schur
-      (includeOrdinaryAngle plane pivot ⁻¹' U) small good
   have signs' : ∀ x∈U,0<sign*originalSquare (I := IM) (k₀ w).1
       (((originalAngularChart pivot (L.u j w) gauge).trans (Cot w hx).toContinuousLinearEquiv) (1,x))
       ((Native w hx) ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))).val := by
     intro x hxU
     rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm]
     exact signs x hxU
-  refine ⟨gauge,U,openU,origin,acc,dim,signs',single,mixed,⟨w₀.map_test fun y inside => ?_⟩⟩
-  obtain ⟨sub,physical⟩ := inside
-  have onSheet : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈ U := sub
-  have rank : finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).map (Cot w hx).toLinearMap) = 2 :=
-    physical.2.2.2.1
-  have ord : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈
-      {x : pivot.read.ker | finrank ℝ (rightAt (W_at w) (C_at w hx) (L.u j w + (x : Cov))) = 2} :=
-    ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).equivMapOfInjective
-      (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans rank
-  exact ⟨⟨⟨onSheet,ord⟩,(hosts (includeOrdinaryAngle plane pivot (w₀.ψ y)) ⟨onSheet,ord⟩).2.2⟩,physical⟩
+  refine ⟨gauge,U,openU,origin,acc,dim,signs',single,mixed,?_⟩
+  exact Nonempty.elim
+    (L.ordinary_reserve_inside w hw hx j hf names normal basis schur
+      (includeOrdinaryAngle plane pivot ⁻¹' U) small good) fun w₀ =>
+    ⟨w₀.map_test fun y inside => by
+      obtain ⟨sub,physical⟩ := inside
+      have onSheet : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈ U := sub
+      have rank : finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).map (Cot w hx).toLinearMap) = 2 :=
+        physical.2.2.2.1
+      have ord : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈
+          {x : pivot.read.ker | finrank ℝ (rightAt (W_at w) (C_at w hx) (L.u j w + (x : Cov))) = 2} :=
+        ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).equivMapOfInjective
+          (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans rank
+      exact ⟨⟨⟨onSheet,ord⟩,(hosts (includeOrdinaryAngle plane pivot (w₀.ψ y)) ⟨onSheet,ord⟩).2.2⟩,physical⟩⟩
 
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
@@ -295,7 +298,7 @@ end MaterialPatchProofs
 section PhysicalMarks
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv

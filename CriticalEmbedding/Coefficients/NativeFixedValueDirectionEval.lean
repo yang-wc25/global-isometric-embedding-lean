@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
-import CriticalEmbedding.Coefficients.NativeOrdinaryFormGroup
+import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 import CriticalEmbedding.Coefficients.NativeOrdinarySchurNormal
 import CriticalEmbedding.Coefficients.NativeOrdinarySchurTransport
 import CriticalEmbedding.Coefficients.NativeSignedMarkNeighborhood
@@ -61,38 +61,10 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 
-section SharedSchurInstances
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-
-@[instance_reducible] def schurFiberOldNorm (x : M) : NormedAddCommGroup (Old x) :=
-  inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-attribute [local instance] schurFiberOldNorm
-@[instance_reducible] def schurFiberOldSpace (x : M) : NormedSpace ℝ (Old x) :=
-  inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-attribute [local instance] schurFiberOldSpace
-@[instance_reducible] def schurFiberOldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
-  inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-@[instance_reducible] def schurFiberStressNorm (k : ℕ) :
-    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-attribute [local instance] schurFiberStressNorm
-@[instance_reducible] def schurFiberStressSpace (k : ℕ) :
-    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-attribute [local instance] schurFiberStressSpace
-@[instance_reducible] def schurFiberStressFinite (k : ℕ) :
-    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-end SharedSchurInstances
-
 attribute [local instance] NewBatch05.realAngleChartedSpace
-@[instance_reducible] def schurFiberSprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-attribute [local instance] schurFiberOldNorm schurFiberOldSpace schurFiberOldFinite
-  schurFiberStressNorm schurFiberStressSpace schurFiberStressFinite
-  schurFiberSprayTorusChart
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+  ordinarySpectrumSprayTorusChart
 
 section ScalarBarrier
 set_option synthInstance.maxSize 4096
@@ -470,6 +442,34 @@ private local instance evalOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedS
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 240000 in
 set_option maxHeartbeats 600000 in
+private theorem MaterialKernelPatch.fixed_value_direction_eval_smooth
+    (hf : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
+    (u v : Cov)
+    (q_vec : LinearMap.ker (ContinuousLinearMap.toLinearMap
+      (MaterialKernelPatch.compression P (MaterialKernelPatch.center P)))) :
+    let split := (supportedRankKernelCoordinates
+      (MaterialKernelPatch.compression P (MaterialKernelPatch.center P))).toContinuousLinearMap
+    ContDiffOn ℝ ∞ (fun w : Parameter × ChartSpace =>
+      P.cubicOperator b (MarkAt w.1 w.2) (split (q_vec, (P.rawRead w).1 q_vec)) u v) P.rawSource := by
+  let split := (supportedRankKernelCoordinates
+    (MaterialKernelPatch.compression P (MaterialKernelPatch.center P))).toContinuousLinearMap
+  let s (w : Parameter × ChartSpace) := MarkAt w.1 w.2
+  have rawSm := P.raw_submersion.2.1
+  have ms : ContDiffOn ℝ ∞ s P.rawSource := contDiffOn_snd.prodMk rawSm.snd
+  have ci := P.cubic_inputs b hf hflag hsite
+  have hOp : ContDiffOn ℝ ∞ (fun w => P.cubicOperator b (s w)) P.rawSource :=
+    ci.2.1.comp ms (fun w hw => ci.2.2.2.2 w hw)
+  exact scalar_smooth_of_cubic split (fun w => P.cubicOperator b (s w))
+    (fun w => (P.rawRead w).1) hOp rawSm.fst q_vec u v
+
+end With2100
+
+section PublicNo2100
+set_option backward.isDefEq.respectTransparency false
+attribute [local instance] ordinaryFormAddGroup
+
+set_option maxHeartbeats 400000 in
 theorem MaterialKernelPatch.fixed_value_direction_eval_scalar
     (width : lo < hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
@@ -490,19 +490,12 @@ theorem MaterialKernelPatch.fixed_value_direction_eval_scalar
   let q_vec (r : Fin k) := (P.graphFrameEquiv b q a ha imm).symm (γ r)
   let F (w : Parameter × ChartSpace) (i j : Fin d) (r : Fin k) : ℝ :=
     P.cubicOperator b (s w) (split (q_vec r, (P.rawRead w).1 (q_vec r))) (β i) (β j)
-  have rawSm := P.raw_submersion.2.1
-  have ms : ContDiffOn ℝ ∞ s P.rawSource := contDiffOn_snd.prodMk rawSm.snd
-  have ci := P.cubic_inputs b hf hflag hsite
-  have hOp : ContDiffOn ℝ ∞ (fun w => P.cubicOperator b (s w)) P.rawSource :=
-    ci.2.1.comp ms (fun w hw => ci.2.2.2.2 w hw)
   refine ⟨F, ?_, fun p x hx i j r => rfl, ?_⟩
   · intro i j r
-    exact scalar_smooth_of_cubic split (fun w => P.cubicOperator b (s w))
-      (fun w => (P.rawRead w).1) hOp rawSm.fst (q_vec r) (β i) (β j)
+    exact P.fixed_value_direction_eval_smooth b hf hflag hsite (β i) (β j) (q_vec r)
   · intro p p' x hp hp' same i j r
     exact P.fixed_value_stress_read b width spray q a ha p p' x hp hp' imm same (γ r) (β i) (β j)
 
-set_option backward.isDefEq.respectTransparency true in
 set_option maxHeartbeats 400000 in
 theorem MaterialKernelPatch.varyingStressEquiv_eval_linear_barrier
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
@@ -535,7 +528,7 @@ theorem MaterialKernelPatch.varyingStressEquiv_eval_linear_barrier
     have hQ : Q₂ = c • Q₁ := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => hsmul x₁ x₂))
     exact congrArg (fun t => t.val.val u v) ((congrArg e hQ).trans (e.map_smul c Q₁))
 
-end With2100
+end PublicNo2100
 
 end Patch
 

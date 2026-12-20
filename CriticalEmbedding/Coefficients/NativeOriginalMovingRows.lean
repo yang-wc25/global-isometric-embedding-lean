@@ -170,23 +170,22 @@ theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_gro
   intro u ordinary
   obtain ⟨gauge,U,openU,origin,_,_,_,_,_,branch⟩ :=
     L.moving_quadratic_reserve_of_winning_group w hw hx j width spray hflag hsite hf names normal basis schur good
-  obtain ⟨w₀⟩ := branch
-  refine ⟨gauge,U,openU,origin,w₀.ψ,w₀.r,w₀.l,w₀.d₂,w₀.hd₂,?_⟩
-  intro α hα
-  refine OriginalOpeningReserve.mono_radius (β := α) ?_ (min_le_left α w₀.gainRadius)
-  apply OriginalOpeningReserve.map_in_ball (w₀.hres α hα)
-  intro y small field
-  have loc : Metric.ball ((0,0):ℝ×ℝ) w₀.gainRadius∈𝓝 y :=
-    Metric.isOpen_ball.mem_nhds (Metric.ball_subset_ball (min_le_right α w₀.gainRadius) small)
-  have ref := loc.mono fun t ht => by
-    obtain ⟨h1, h2, h3, h4, h5⟩ := w₀.hball t ht
-    refine ⟨h1, h2, h3, h4, fun i η => ?_⟩
-    rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm ((RieszAt w hx).symm (w₀.l t i))]
-    exact h5 i η
-  obtain ⟨angular,physical⟩ := field.1
-  obtain ⟨_,_,_,_,_,_,_,regular⟩ := physical
-  exact ⟨angular.1,angular.2,field.2,
-    P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y w₀.ψ w₀.r w₀.l regular ref⟩
+  exact Nonempty.elim branch fun w₀ =>
+    ⟨gauge,U,openU,origin,w₀.ψ,w₀.r,w₀.l,w₀.d₂,w₀.hd₂,fun α hα => by
+      refine OriginalOpeningReserve.mono_radius (β := α) ?_ (min_le_left α w₀.gainRadius)
+      apply OriginalOpeningReserve.map_in_ball (w₀.hres α hα)
+      intro y small field
+      have loc : Metric.ball ((0,0):ℝ×ℝ) w₀.gainRadius∈𝓝 y :=
+        Metric.isOpen_ball.mem_nhds (Metric.ball_subset_ball (min_le_right α w₀.gainRadius) small)
+      have ref := loc.mono fun t ht => by
+        obtain ⟨h1, h2, h3, h4, h5⟩ := w₀.hball t ht
+        refine ⟨h1, h2, h3, h4, fun i η => ?_⟩
+        rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm ((RieszAt w hx).symm (w₀.l t i))]
+        exact h5 i η
+      obtain ⟨angular,physical⟩ := field.1
+      obtain ⟨_,_,_,_,_,_,_,regular⟩ := physical
+      exact ⟨angular.1,angular.2,field.2,
+        P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y w₀.ψ w₀.r w₀.l regular ref⟩⟩
 
 end Program
 end MaterialPatchProofs

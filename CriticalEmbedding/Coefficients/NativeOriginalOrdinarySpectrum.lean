@@ -3,7 +3,6 @@ import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 import CriticalEmbedding.Coefficients.NativeGaussianCenterDerivative
 import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
 import CriticalEmbedding.Coefficients.NativeGaussianUnitWitness
-import CriticalEmbedding.Coefficients.NativeOriginalOrdinaryOpening
 import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
 import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
 import CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve
@@ -21,6 +20,8 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 260000
+set_option profiler true
+set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter
@@ -220,25 +221,26 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g =>
       v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) := by
   classical
-  obtain ⟨w₀⟩ :=
-    L.ordinary_reserve_inside w hw hx j hf names normal basis schur U hU good
-  let ξ := fun v : ℝ×ℝ => L.u j w+(w₀.ψ v:Cov)
-  have at₀ := w₀.hball (0,0) (Metric.mem_ball_self w₀.hgr)
-  have germ := L.opened_weak_basis_germ_of_contDiffAt w hw j w₀.ψ w₀.r
-    (w₀.center 0).1 (w₀.center 0).2 at₀.1 at₀.2.1
-  obtain ⟨ε',hε',weakOn⟩ := Metric.mem_nhds_iff.mp germ
-  obtain ⟨sur,_,_⟩ := (L.physical w hw).choose_spec.2.2.2.2
-  refine ⟨w₀.shrink_map_test hε' fun y inBall geom => ?_⟩
-  have separated := weakOn inBall
-  have rank : finrank ℝ (rightAt (W_at w) (C_at w hx) (ξ y)) = 2 :=
-    ((rightAt (W_at w) (C_at w hx) (ξ y)).equivMapOfInjective
-      (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans geom.2.2.2.2.1
-  have right (i : Fin 2) : w₀.r y i ∈ rightAt (W_at w) (C_at w hx) (ξ y) := by
-    obtain ⟨v,hv,eq⟩ := geom.2.2.2.2.2.1 i
-    have he : v = w₀.r y i := (Cot w hx).injective eq
-    exact he ▸ hv
-  exact ⟨geom.1,geom.2,P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
-    (ξ y) (w₀.r y) rank right separated⟩
+  exact Nonempty.elim
+    (L.ordinary_reserve_inside w hw hx j hf names normal basis schur U hU good) fun w₀ =>
+    ⟨by
+      let ξ := fun v : ℝ×ℝ => L.u j w+(w₀.ψ v:Cov)
+      have at₀ := w₀.hball (0,0) (Metric.mem_ball_self w₀.hgr)
+      have germ := L.opened_weak_basis_germ_of_contDiffAt w hw j w₀.ψ w₀.r
+        (w₀.center 0).1 (w₀.center 0).2 at₀.1 at₀.2.1
+      obtain ⟨ε',hε',weakOn⟩ := Metric.mem_nhds_iff.mp germ
+      obtain ⟨sur,_,_⟩ := (L.physical w hw).choose_spec.2.2.2.2
+      refine w₀.shrink_map_test hε' fun y inBall geom => ?_
+      have separated := weakOn inBall
+      have rank : finrank ℝ (rightAt (W_at w) (C_at w hx) (ξ y)) = 2 :=
+        ((rightAt (W_at w) (C_at w hx) (ξ y)).equivMapOfInjective
+          (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans geom.2.2.2.2.1
+      have right (i : Fin 2) : w₀.r y i ∈ rightAt (W_at w) (C_at w hx) (ξ y) := by
+        obtain ⟨v,hv,eq⟩ := geom.2.2.2.2.2.1 i
+        have he : v = w₀.r y i := (Cot w hx).injective eq
+        exact he ▸ hv
+      exact ⟨geom.1,geom.2,P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
+        (ξ y) (w₀.r y) rank right separated⟩⟩
 
 end Program
 end MaterialPatchProofs
@@ -246,8 +248,7 @@ end MaterialPatchProofs
 section PhysicalMarks
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
-set_option backward.isDefEq.respectTransparency true
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option backward.isDefEq.respectTransparency false
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv

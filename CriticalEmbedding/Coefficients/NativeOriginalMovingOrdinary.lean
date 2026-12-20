@@ -181,16 +181,17 @@ theorem MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning
     L.movingOrdinaryQuadraticReserveAt w hx j names (normal w.1.2) (basis w.1.2) := by
   obtain ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,branch⟩ :=
     L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
-  obtain ⟨w₀⟩ := branch
   let σ := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
-  refine ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,⟨w₀.map_test fun y paid => ?_⟩⟩
-  obtain ⟨_,normalized,positive,_,_,_,_,regular⟩ := paid.2
-  have positive' : 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
-      ((AtCot w hx) (L.u j w + (w₀.ψ y : Cov))) ((AtNative w hx) σ).val := by
-    rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ]
-    exact positive
-  exact ⟨paid, P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
-    (L.u j w + (w₀.ψ y : Cov)) σ sign normalized Tang inf_le_right regular positive'⟩
+  refine ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,?_⟩
+  exact Nonempty.elim branch fun w₀ =>
+    ⟨w₀.map_test fun y paid => by
+      obtain ⟨_,normalized,positive,_,_,_,_,regular⟩ := paid.2
+      have positive' : 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
+          ((AtCot w hx) (L.u j w + (w₀.ψ y : Cov))) ((AtNative w hx) σ).val := by
+        rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ]
+        exact positive
+      exact ⟨paid, P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
+        (L.u j w + (w₀.ψ y : Cov)) σ sign normalized Tang inf_le_right regular positive'⟩⟩
 
 end Program
 end MaterialPatchProofs
@@ -198,6 +199,7 @@ end MaterialPatchProofs
 section PhysicalMarks
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
+set_option backward.isDefEq.respectTransparency false
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
