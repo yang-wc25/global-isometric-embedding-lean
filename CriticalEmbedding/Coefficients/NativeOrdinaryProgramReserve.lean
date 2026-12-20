@@ -101,7 +101,8 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option profiler true
+set_option profiler.threshold 50
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -134,7 +135,7 @@ attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealIma
 
 section Program
 
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 150000
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
@@ -161,7 +162,20 @@ private theorem MaterialKernelPatch.RawSignedProgram.gaussianMatrices_eq_moving
     L.gaussianMatrices b P names normal basis w j =
       P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
         (L.u j w) (L.right j w) (L.left j w) := by
-  simp only [MaterialKernelPatch.RawSignedProgram.gaussianMatrices, dite_eq_left hx]
+  unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
+  exact dite_eq_left hx
+
+private theorem MaterialKernelPatch.RawSignedProgram.groupReserveAt_to_ordinaryReserveWhere
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
+    (w : Z) (hx : w.1 ∈ P.rawSource) (j : G) {h e : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
+    (basis : Module.Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1))
+    (test : ↥Tang → Prop → Prop)
+    (paid : P.groupReserveAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+      (L.u j w) (L.right j w) (L.left j w) names normal basis test) :
+    L.ordinaryReserveWhere w hx j names normal basis test :=
+  paid
 
 set_option linter.unusedVariables false in
 /-- Apply the physical opening and the two table identifications to
@@ -176,11 +190,12 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test :=
-  P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    (L.u j w) (L.right j w) (L.left j w) names normal basis
-    (L.ordinary_opening_of_schur w hw hx j schur) test keep
-    (Eq.mp (congrArg GoodGaussianPair
-      (L.gaussianMatrices_eq_moving w hx j names normal basis)) good)
+  L.groupReserveAt_to_ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test
+    (P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+      (L.u j w) (L.right j w) (L.left j w) names normal basis
+      (L.ordinary_opening_of_schur w hw hx j schur) test keep
+      (Eq.mp (congrArg GoodGaussianPair
+        (L.gaussianMatrices_eq_moving w hx j names normal basis)) good))
 
 end Program
 end MaterialPatchProofs
