@@ -11,10 +11,11 @@ same material point and integer characters. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 1200000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -203,7 +204,56 @@ local notation "pay" ε':arg R:arg B':arg proof:arg => ElectedFourierMeanAt «D�
 
 attribute [local irreducible] nativeGoodPairArrow NativePhysicalSprayAt
   NativeMovingKernelAtlas NativeCurrentKernelGraph NativeExactHeldWindow
-  UniformEndpoint ElectedFourierMeanAt
+  ElectedFourierMeanAt
+
+private theorem elect_debit_at_radius
+    {ε' : ℝ} (E : endpoint ε') (R : OldLine n → M×ℝ → ℝ)
+    (hn' : 100 ≤ n) (sep : z.normalized (fundedTorusAxis n) ∈ separatedPublicNumbers hn')
+    (h : ∃ (V : Set (M×ℝ)) (B' : M×ℝ → Arr) (L : ℝ), IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+      0 < L ∧ ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
+      (∀ y ∈ V, ∀ i, (∀ t, energyColumnOperator (B' y i) t ∈ Nrm y.1) ∧ ‖B' y i‖ = R i y) ∧
+      (∀ y : Slo, allFourRankThree (B' (y.1, y.2.val))) ∧
+      (∀ (k : Marks) (v : Nrm k.1), ∃ t : G, ‖t‖ ≤ L * ‖v‖ ∧
+        ∃ Q : (originalIntegerHeld (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (code := code) «D» actual z m ρ θ d ds δ C ε' k).ker,
+        (Q : VectorBundleCore.Fiber (stressBundleCore IM M) k.1) =
+          heldProjection (I := IM) (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+            (lo := lo) (hi := hi) (code := code) «D» actual z m ρ θ d ds δ C ε' g k
+            (ProbeRetraction.original «D» k.1 t) ∧
+        SmallEndpoint.weak «D» actual z m ρ sf θ d ds ε' δ C code f (B' (k.1, k.2.2.val)) k Q = v) ∧
+      (∀ (y : Slo) k, 2 ≤ k → k ≤ n + 2 → IsIso ((LocalRelativeHomology.integral k).map
+        (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (f := f) (code := code) «D» actual z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier
+          (fun i => R i (y.1, y.2.val))))) ∧
+      NativePhysicalSprayAt «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
+      NativeMovingKernelAtlas «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
+      ∃ a : ℝ, 0 < a ∧ ∀ q ∈ Metric.ball (0 : Raw) a, ∀ v : UnitMark,
+        (∀ i, seedColumnEnergy ((Ωat B' R ord) q v.1 i) = ((Rads R ord) i v.1) ^ 2) ∧
+        (∀ i, 3 ≤ Module.finrank ℝ ((Ωat B' R ord) q v.1 i).toLinearMap.range) ∧
+        Surjective (SmallEndpoint.weak «D» actual z m ρ sf θ d ds ε' δ C code f
+          (fun i => columnCoordinates ((Ωat B' R ord) q v.1 ((sprayLabel n).symm i))) (sprayMark ord v)) ∧
+        NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v) :
+    ∃ (V : Set (M×ℝ)) (B' : M×ℝ → Arr), IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
+      ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
+      (∀ y ∈ V, ∀ i, (∀ u, energyColumnOperator (B' y i) u ∈ Nrm y.1) ∧ ‖B' y i‖ = R i y) ∧
+      (∀ (y : Slo) k, 2 ≤ k → k ≤ n + 2 → IsIso ((LocalRelativeHomology.integral k).map
+        (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lo) (hi := hi) (f := f) (code := code) «D» actual z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier
+          (fun i => R i (y.1, y.2.val))))) ∧
+      ∃ spray' : NativePhysicalSprayAt «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B',
+        (pay ε' R B' spray') ∧
+        NativeMovingKernelAtlas «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
+        ∃ a : ℝ, 0 < a ∧ ∀ q ∈ Metric.ball (0 : Raw) a, ∀ v : UnitMark,
+          NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v :=
+  Exists.elim h fun V hV =>
+  Exists.elim hV fun B' hB =>
+  Exists.elim hB fun _ ⟨op, slab, _, sm, norm, _, _, comp, sp, atlas, ha⟩ =>
+  Exists.elim ha fun a ⟨ha₀, current⟩ =>
+  ⟨V, B', op, slab, sm, norm, comp, sp,
+    fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
+      electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
+        ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse,
+    atlas, a, ha₀, fun q hq v => (current q hq v).2.2.2⟩
 
 /-- An original Fourier candidate and its actual held window elect the
 base field and graph ball together with the four-part mean of each
@@ -238,14 +288,7 @@ theorem elect_graphs_with_elected_debit
   ⟨η, hη, fun ε' he =>
     Exists.elim (choose ε' he) fun E elect =>
     ⟨E, fun R smooth posR =>
-      Exists.elim (elect R smooth posR) fun V hV =>
-      Exists.elim hV fun B' hB =>
-      Exists.elim hB fun _ ⟨op, slab, _, sm, norm, _, _, comp, sp, atlas, ha⟩ =>
-      Exists.elim ha fun a ⟨ha₀, current⟩ =>
-      ⟨V, B', op, slab, sm, norm, comp, sp,
-        fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
-          electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
-            ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse,
-        atlas, a, ha₀, fun q hq v => (current q hq v).2.2.2⟩⟩⟩
+      elect_debit_at_radius b «D» z m ρ sf θ d ds δ C code seed g ord f₀ t₀ E R hn' sep
+        (elect R smooth posR)⟩⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

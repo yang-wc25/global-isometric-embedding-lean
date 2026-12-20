@@ -38,39 +38,29 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 section PaidRoomCore
 
 theorem paid_room_contDiff_core
-    {k₁ k₂ k₃ k₄ : ℕ} {M₁ S Y : Type*}
-    [NormedAddCommGroup M₁] [NormedSpace ℝ M₁] [LocallyCompactSpace M₁]
-    [NormedAddCommGroup S] [NormedSpace ℝ S]
+    {A B S Y ι : Type*}
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [LocallyCompactSpace A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] [LocallyCompactSpace B]
+    [Fintype ι] [NormedAddCommGroup S] [NormedSpace ℝ S]
     [TopologicalSpace Y]
-    (s : Set ((Fin k₁ → ℝ) × (M₁ × (ℝ × (Fin k₂ → EuclideanSpace ℝ (Fin 1))))))
-    (w0 : s × EuclideanSpace ℝ (Fin k₃))
-    (proj : s × EuclideanSpace ℝ (Fin k₃) → Y) (y : Y) (hit : proj w0 = y)
+    (s : Set A) (w0 : s × B)
+    (proj : s × B → Y) (y : Y) (hit : proj w0 = y)
     (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
-    (F : (((Fin k₁ → ℝ) × (M₁ × (ℝ × (Fin k₂ → EuclideanSpace ℝ (Fin 1))))) ×
-      EuclideanSpace ℝ (Fin k₃)) → Fin k₄ → S)
-    (reg : Set (((Fin k₁ → ℝ) × (M₁ × (ℝ × (Fin k₂ → EuclideanSpace ℝ (Fin 1))))) ×
-      EuclideanSpace ℝ (Fin k₃)))
+    (F : A × B → ι → S) (reg : Set (A × B))
     (opReg : IsOpen reg) (h0 : (w0.1.val, w0.2) ∈ reg)
-    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : Fin k₄)
-    (V : Set (((Fin k₁ → ℝ) × (M₁ × (ℝ × (Fin k₂ → EuclideanSpace ℝ (Fin 1))))) ×
-      EuclideanSpace ℝ (Fin k₃)))
-    (opV : IsOpen V) (atV : (w0.1.val, w0.2) ∈ V) (inReg : V ⊆ reg)
+    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : ι)
+    (V : Set (A × B)) (opV : IsOpen V) (atV : (w0.1.val, w0.2) ∈ V) (inReg : V ⊆ reg)
     {r : ℝ} (hr : 0 < r) :
-    ∃ (O : Set Y)
-      (K : Set (((Fin k₁ → ℝ) × (M₁ × (ℝ × (Fin k₂ → EuclideanSpace ℝ (Fin 1))))) ×
-        EuclideanSpace ℝ (Fin k₃))),
+    ∃ (O : Set Y) (K : Set (A × B)),
       IsOpen O ∧ y ∈ O ∧ IsCompact K ∧ K ⊆ reg ∧
       (∀ w ∈ K, w ∈ V ∧ dist (F w j) (F (w0.1.val, w0.2) j) < r / 2) ∧
-      (∀ y' ∈ O, ∃ w : s × EuclideanSpace ℝ (Fin k₃), (w.1.val, w.2) ∈ K ∧ proj w = y') := by
-  let strip : s × EuclideanSpace ℝ (Fin k₃) →
-      (((Fin k₁ → ℝ) × (M₁ × (ℝ × (Fin k₂ → EuclideanSpace ℝ (Fin 1))))) ×
-        EuclideanSpace ℝ (Fin k₃)) :=
-    fun w => (w.1.val, w.2)
+      (∀ y' ∈ O, ∃ w : s × B, (w.1.val, w.2) ∈ K ∧ proj w = y') := by
+  let strip : s × B → A × B := fun w => (w.1.val, w.2)
   have hstrip : Continuous strip :=
     (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
   let c := strip w0
   have hR : ContinuousAt (fun w => F w j) c :=
-    (continuous_apply j).continuousAt.comp (hsmooth.continuousOn.continuousAt (opReg.mem_nhds h0))
+    (contDiffOn_pi.mp hsmooth j).continuousOn.continuousAt (opReg.mem_nhds h0)
   have hnear : V ∩ (fun w => F w j) ⁻¹' Metric.ball (F c j) (r / 2) ∈ 𝓝 c :=
     Filter.inter_mem (opV.mem_nhds atV) (hR (Metric.ball_mem_nhds _ (half_pos hr)))
   obtain ⟨K, hK, inside, kc⟩ := local_compact_nhds hnear
