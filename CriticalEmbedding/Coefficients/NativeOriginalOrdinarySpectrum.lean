@@ -1,13 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumWindow
-import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
-import CriticalEmbedding.Coefficients.NativeGaussianCenterDerivative
-import CriticalEmbedding.Coefficients.NativeOrdinaryGaussianReadings
+import CriticalEmbedding.Coefficients.NativeOrdinaryWeakReserve
 import CriticalEmbedding.Coefficients.NativeGaussianUnitWitness
-import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
-import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
-import CriticalEmbedding.Coefficients.NativeOriginalOpenedReserve
-import CriticalEmbedding.Coefficients.NativeOrdinaryWeakBasis
-import CriticalEmbedding.Coefficients.NativeOrdinaryProgramReserve
 
 /-! Ordinary Gaussian spectra at an elected physical high group. The two
 position and velocity matrices are evaluated in the original tangent
@@ -94,166 +86,19 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section MaterialPatchProofs
-
--- Reuse the canonical norm and keep the original tensor equivalence opaque.
--- The physical equalities below are supplied by the native reading lemmas.
-set_option backward.isDefEq.respectTransparency true
-attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
-  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
-  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
-  intrinsicTerminalSchur MaterialKernelPatch.gaussianLeftTensor
-  MaterialKernelPatch.gaussianNormalRead MaterialKernelPatch.movingGaussianMatrices
-  MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
-  physicalFastCovector OriginalOpeningReserve openingReadTable
-attribute [local irreducible] materialCompression originalIntegerHeld
-  retainedPlaneExponent originalSquare materialSpray materialCubicForm
-  MaterialKernelPatch.RawSignedProgram.gaussianMatrices
-
-variable {«D» raw z m ρ sf θ d ds ε δ C code}
-variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
-variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
-  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
-
-local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
-local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
-  P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
-local notation "G" => Fin (n/(17*96))
-
-local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
-
-open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
-open scoped ComplexOrder Matrix.Norms.Elementwise
-
-attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
-
-section Program
-
-variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
-  {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
-  {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)} {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm).ker}
-  {sign : ℝ} {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)} {pivot : CubicWitnessPivot (CriticalEmbedding.E n →L[ℝ] ℝ) ℝ}
-  {F : RegularSignedGroupFamily (X := CriticalEmbedding.E n →L[ℝ] ℝ) (E := Fin (n-1) → ℝ) (J := Fin (4*n)) (materialCubicHeld (P.cubicOperator b (a,(P.rawRead (q,a)).2))) (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm) onto τ sign plane
-    (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
-
-local notation "C₀" => AtCompression q a ha imm
-local notation "Z" => Zraw C₀
-local notation:max "mark₀" w:arg => MarkAt (w).1.1 (w).1.2
-local notation:max "W_at" w:arg => Forms b P (mark₀ w)
-local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
-variable {b P}
-
-local notation:max "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (C_at w h).ker)
-local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
-local notation:max "Native" w:arg hx:arg => P.intrinsicStressAtMark b (w).1.1 (w).1.2 hx imm
-local notation:max "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
-local notation:max "Cot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) (w).1.1,(w).1.2) hx)
-
-local notation "Two" => (Fin 2 → ℝ)
-
-private theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_from_germ
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
-    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
-    (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
-    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinarySpectrumWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  exact L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) test
-    (L.ordinary_reserve_from_germ w hw hx j hf names normal basis schur test keep good)
-
-theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
-    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
-    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinarySpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
-  exact L.ordinary_spectrum_from_germ w hw hx j hf names normal basis schur (fun _ g => g)
-    (.of_forall fun _ _ h => h) good
-
-/-- The same physical branch can be opened inside any specified neighborhood
-of zero in its true angular slice. -/
-theorem MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_inside
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
-    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
-    (U : Set ↥Tang) (hU : U ∈ 𝓝 (0:Tang))
-    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinarySpectrumWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g => v∈U ∧ g) := by
-  exact L.ordinary_spectrum_from_germ w hw hx j hf names normal basis schur (fun v g => v∈U ∧ g)
-    (by filter_upwards [hU] with v hv; exact fun _ hg => ⟨hv,hg⟩) good
-
-theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_inside
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
-    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
-    (U : Set ↥Tang) (hU : U ∈ 𝓝 (0:Tang))
-    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g => v∈U ∧ g) := by
-  exact L.ordinary_reserve_from_germ w hw hx j hf names normal basis schur (fun v g => v∈U ∧ g)
-    (by filter_upwards [hU] with v hv; exact fun _ hg => ⟨hv,hg⟩) good
-
-/-- At the first choice of ordinary centers the two weak readings of the
-winning group separate the complete physical right space all along the
-closed spectral interval. The mark, angular slice, and opened tensors
-are those of the selected group. -/
-theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
-    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
-    (U : Set ↥Tang) (hU : U ∈ 𝓝 (0:Tang))
-    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) (fun v g =>
-      v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) := by
-  classical
-  exact Nonempty.elim
-    (L.ordinary_reserve_inside w hw hx j hf names normal basis schur U hU good) fun w₀ =>
-    ⟨by
-      let ξ := fun v : ℝ×ℝ => L.u j w+(w₀.ψ v:Cov)
-      have at₀ := w₀.hball (0,0) (Metric.mem_ball_self w₀.hgr)
-      have germ := L.opened_weak_basis_germ_of_contDiffAt w hw j w₀.ψ w₀.r
-        (w₀.center 0).1 (w₀.center 0).2 at₀.1 at₀.2.1
-      obtain ⟨ε',hε',weakOn⟩ := Metric.mem_nhds_iff.mp germ
-      obtain ⟨sur,_,_⟩ := (L.physical w hw).choose_spec.2.2.2.2
-      refine w₀.shrink_map_test hε' fun y inBall geom => ?_
-      have separated := weakOn inBall
-      have rank : finrank ℝ (rightAt (W_at w) (C_at w hx) (ξ y)) = 2 :=
-        ((rightAt (W_at w) (C_at w hx) (ξ y)).equivMapOfInjective
-          (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans geom.2.2.2.2.1
-      have right (i : Fin 2) : w₀.r y i ∈ rightAt (W_at w) (C_at w hx) (ξ y) := by
-        obtain ⟨v,hv,eq⟩ := geom.2.2.2.2.2.1 i
-        have he : v = w₀.r y i := (Cot w hx).injective eq
-        exact he ▸ hv
-      exact ⟨geom.1,geom.2,P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
-        (ξ y) (w₀.r y) rank right separated⟩⟩
-
-end Program
-end MaterialPatchProofs
-
 section PhysicalMarks
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.cotangentReindex intrinsicTerminalSchur
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
+  MaterialKernelPatch.RawSignedProgram.ordinarySpectrumAt
+  MaterialKernelPatch.RawSignedProgram.ordinarySpectrumWhere
+  MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   phaseRowGram physicalReadingForms columnsOfRealImag
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
