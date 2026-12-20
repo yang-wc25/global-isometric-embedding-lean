@@ -160,13 +160,8 @@ private theorem paid_room_compact_neighborhood
              (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j) < r / 2) ∧
       (∀ y' ∈ O, ∃ w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker,
         (w.1.val, w.2) ∈ K ∧ P.movingStressMarkMap b q a ha imm w = y') :=
-  paid_room_contDiff_core_eq
+  paid_room_contDiff_core
     (E := (Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
-    (tE := inferInstance) inferInstance
-    (prod_top_eq_normed
-      (prod_top_eq_normed (pi_top_eq_normed rfl)
-        (prod_top_eq_normed rfl (prod_top_eq_normed rfl (pi_top_eq_normed rfl))))
-      rfl)
     (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
     ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
     w0

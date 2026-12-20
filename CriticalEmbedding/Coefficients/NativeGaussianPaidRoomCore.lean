@@ -37,42 +37,22 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 
 section PaidRoomCore
 
-theorem prod_top_eq_normed {A B : Type*}
-    [nA : NormedAddCommGroup A] [nB : NormedAddCommGroup B]
-    {tA : TopologicalSpace A} {tB : TopologicalSpace B}
-    (hA : tA = nA.toUniformSpace.toTopologicalSpace)
-    (hB : tB = nB.toUniformSpace.toTopologicalSpace) :
-    @Prod.instTopologicalSpace A B tA tB =
-      (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace := by
-  subst hA; subst hB; rfl
-
-theorem pi_top_eq_normed {ι : Type*} [Fintype ι] {A : Type*}
-    [nA : NormedAddCommGroup A] {tA : TopologicalSpace A}
-    (hA : tA = nA.toUniformSpace.toTopologicalSpace) :
-    @Pi.topologicalSpace ι (fun _ => A) (fun _ => tA) =
-      (@Pi.normedAddCommGroup ι (fun _ => A) _ (fun _ => nA)).toUniformSpace.toTopologicalSpace := by
-  subst hA; rfl
-
-theorem paid_room_contDiff_core_eq
-    {E S Y W ι : Type*}
-    {tE : TopologicalSpace E} (hLC : @LocallyCompactSpace E tE)
-    [nE : NormedAddCommGroup E] [NormedSpace ℝ E]
-    (ht : tE = nE.toUniformSpace.toTopologicalSpace)
-    [Fintype ι] [NormedAddCommGroup S] [NormedSpace ℝ S]
+theorem paid_room_contDiff_core
+    {E S Y W I : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactSpace E]
+    [Fintype I] [NormedAddCommGroup S] [NormedSpace ℝ S]
     [TopologicalSpace Y] [TopologicalSpace W]
-    (strip : W → E) (hstrip : @Continuous W E _ tE strip) (w0 : W)
+    (strip : W → E) (hstrip : Continuous strip) (w0 : W)
     (proj : W → Y) (y : Y) (hit : proj w0 = y)
     (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
-    (F : E → ι → S) (reg : Set E) (opReg : @IsOpen E tE reg) (h0 : strip w0 ∈ reg)
-    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : ι)
-    (V : Set E) (opV : @IsOpen E tE V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg)
+    (F : E → I → S) (reg : Set E) (opReg : IsOpen reg) (h0 : strip w0 ∈ reg)
+    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : I)
+    (V : Set E) (opV : IsOpen V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg)
     {r : ℝ} (hr : 0 < r) :
     ∃ (O : Set Y) (K : Set E),
-      IsOpen O ∧ y ∈ O ∧ @IsCompact E tE K ∧ K ⊆ reg ∧
+      IsOpen O ∧ y ∈ O ∧ IsCompact K ∧ K ⊆ reg ∧
       (∀ w ∈ K, w ∈ V ∧ dist (F w j) (F (strip w0) j) < r / 2) ∧
       (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') := by
-  subst ht
-  letI : LocallyCompactSpace E := hLC
   let c := strip w0
   have hR : ContinuousAt (fun w => F w j) c :=
     (contDiffOn_pi.mp hsmooth j).continuousOn.continuousAt (opReg.mem_nhds h0)
@@ -91,7 +71,7 @@ theorem paid_room_contDiff_core_eq
 theorem dite_apply_eq {p : Prop} [Decidable p] {α β : Type*}
     (f : α → β) (g : p → α) (a₀ : α) (b₀ : β) (hp : p) :
     (if h : p then f (g h) else b₀) = f (if h : p then g h else a₀) := by
-  rw [dif_pos hp, dif_pos hp]
+  rw [dite_eq_left hp, dite_eq_left hp]
 
 theorem paid_room_ball_transfer {T : Type*} [PseudoMetricSpace T]
     {Good : T → Prop} {c w : T} {r a₀ : ℝ}
