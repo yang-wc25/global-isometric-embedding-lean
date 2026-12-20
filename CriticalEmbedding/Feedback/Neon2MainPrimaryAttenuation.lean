@@ -1,6 +1,7 @@
 import CriticalEmbedding.Feedback.Neon2LetterAttenuation
 import CriticalEmbedding.Endpoint.GaussianGrowingTail
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
+import CriticalEmbedding.Convergence.PhysicalPrimaryGrowingProfiles
 
 /-!
 # Primary Gaussian Leaf Attenuation (`Neon2MainPrimaryAttenuation`)
@@ -750,6 +751,80 @@ theorem gaussianSlowPair_comp_offset_attenuated (n P D N : ℕ) :
 
 end GaussianSlowPairAttenuation
 
+section GrowingMenuAttenuation
+
+/-- **Arbitrary-`(N, P)` Pointwise Attenuated `ForcingJet` for `GrowingPrimaryMenu`**:
+Combines `growingPrimary_position_moments` at moments `0` and `P` with
+`(1 + ‖y‖) ^ P ≤ 2 ^ P * (1 + ‖y‖ ^ P)` to yield a uniform pre-state constant `C > 0`
+such that EVERY `(ρ ∈ [0, 1], p ∈ A.parameters, cut, im, y : E n)` satisfies
+`ForcingJet N oneWidth univ {y} (growingPrimaryProfile ...) (C / (1 + ‖y‖) ^ P)`.
+Plugs directly into `ForcingJet.product` (with `frozen`) + `sampled_gaussian_native_velocity` at
+singleton `{z}` → `letterAttenuatedVelocityWindow_of_cover_and_nativeSlow` for BOTH Band 0 & Band 1! -/
+theorem growingPrimaryMenu_attenuated_forcingJet {n : ℕ} {J P_param : Type*}
+    [Fintype J] [NormedAddCommGroup P_param] [NormedSpace ℝ P_param]
+    [FiniteDimensional ℝ P_param]
+    (A : GrowingPrimaryMenu J P_param n) (N P : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ ρ ∈ Set.Icc (0 : ℝ) 1, ∀ p ∈ A.parameters, ∀ cut im : Bool, ∀ y : E n,
+        ForcingJet N oneWidth Set.univ {y}
+          (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ)
+          (C / (1 + ‖y‖) ^ P) := by
+  obtain ⟨C₀, hC₀, h0⟩ := growingPrimary_position_moments A.mark A.smoothMark A.cutoff
+    A.compactCutoff A.smoothCutoff A.coordinate A.grade A.powers A.parameters
+    A.compactParameters A.dampingFloor A.positive A.coercive N 0
+  obtain ⟨CP, hCP, hP⟩ := growingPrimary_position_moments A.mark A.smoothMark A.cutoff
+    A.compactCutoff A.smoothCutoff A.coordinate A.grade A.powers A.parameters
+    A.compactParameters A.dampingFloor A.positive A.coercive N P
+  let C : ℝ := (2 : ℝ) ^ P * (C₀ + CP)
+  have hCpos : 0 < C := by dsimp only [C]; positivity
+  refine ⟨C, hCpos, fun ρ hρ p hp cut im y => ?_⟩
+  have hDenPos : 0 < (1 + ‖y‖) ^ P := pow_pos (by positivity) P
+  have hReg := growingPrimaryProfile_smooth (A.mark p) A.cutoff A.smoothCutoff
+    A.coordinate A.grade A.powers cut im ρ
+  refine ⟨hReg.contDiffOn, hReg.contDiffOn.of_le (by simp),
+    div_nonneg hCpos.le hDenPos.le, fun k hk x hx => ?_⟩
+  rcases Set.mem_singleton_iff.mp hx with rfl
+  change (1 : ℝ) ^ k * ‖iteratedFDeriv ℝ k
+      (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ) x‖ ≤
+    C / (1 + ‖x‖) ^ P
+  rw [one_pow, one_mul, le_div_iff₀ hDenPos, mul_comm]
+  have hexp : Real.exp (-(A.dampingFloor / 4) * ‖x‖ ^ 2) ≤ 1 :=
+    Real.exp_le_one_iff.mpr (by have := sq_nonneg ‖x‖; have := A.positive; nlinarith)
+  have h1p : (1 + ‖x‖) ^ P ≤ (2 : ℝ) ^ P * (1 + ‖x‖ ^ P) := by
+    by_cases hy : ‖x‖ ≤ 1
+    · calc
+        (1 + ‖x‖) ^ P ≤ (2 : ℝ) ^ P := pow_le_pow_left₀ (by positivity) (by linarith) P
+        _ = (2 : ℝ) ^ P * 1 := (mul_one _).symm
+        _ ≤ (2 : ℝ) ^ P * (1 + ‖x‖ ^ P) :=
+            mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (pow_nonneg (norm_nonneg _) P)) (by positivity)
+    · have hy1 : 1 < ‖x‖ := not_le.mp hy
+      calc
+        (1 + ‖x‖) ^ P ≤ (2 * ‖x‖) ^ P := pow_le_pow_left₀ (by positivity) (by linarith) P
+        _ = (2 : ℝ) ^ P * ‖x‖ ^ P := mul_pow 2 ‖x‖ P
+        _ ≤ (2 : ℝ) ^ P * (1 + ‖x‖ ^ P) :=
+            mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) (by positivity)
+  have hb0 : ‖iteratedFDeriv ℝ k
+      (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ) x‖ ≤ C₀ := by
+    simpa only [pow_zero, one_mul] using (h0 cut im ρ hρ p hp x k hk).trans (mul_le_of_le_one_right hC₀.le hexp)
+  have hbP : ‖x‖ ^ P * ‖iteratedFDeriv ℝ k
+      (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ) x‖ ≤ CP :=
+    (hP cut im ρ hρ p hp x k hk).trans (mul_le_of_le_one_right hCP.le hexp)
+  calc
+    (1 + ‖x‖) ^ P * ‖iteratedFDeriv ℝ k
+        (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ) x‖
+        ≤ ((2 : ℝ) ^ P * (1 + ‖x‖ ^ P)) * ‖iteratedFDeriv ℝ k
+            (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ) x‖ :=
+          mul_le_mul_of_nonneg_right h1p (norm_nonneg _)
+    _ = (2 : ℝ) ^ P * (‖iteratedFDeriv ℝ k
+          (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ) x‖ +
+          ‖x‖ ^ P * ‖iteratedFDeriv ℝ k
+            (growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers cut im ρ) x‖) := by ring
+    _ ≤ (2 : ℝ) ^ P * (C₀ + CP) :=
+          mul_le_mul_of_nonneg_left (add_le_add hb0 hbP) (by positivity)
+    _ = C := rfl
+
+end GrowingMenuAttenuation
+
 #print axioms letterAttenuatedVelocityWindow_of_observed_and_singleMode
 #print axioms letterAttenuatedVelocityWindow_of_observed_and_nativeSlow
 #print axioms fullIntegerVelocityOperators_zero_mean
@@ -758,5 +833,6 @@ end GaussianSlowPairAttenuation
 #print axioms gaussianSlowPair_attenuated_at_offset
 #print axioms forcingJet_comp_offset_at_width
 #print axioms gaussianSlowPair_comp_offset_attenuated
+#print axioms growingPrimaryMenu_attenuated_forcingJet
 
 end CriticalEmbedding.Feedback.Neon2MainPrimaryAttenuation
