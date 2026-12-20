@@ -209,8 +209,7 @@ private theorem MaterialKernelPatch.RawSignedProgram.gaussianMatrices_eq_plain
   unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   exact dite_eq_left hx
 
-set_option maxHeartbeats 180000
-set_option diagnostics true
+set_option maxHeartbeats 250000
 set_option linter.unusedVariables false in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
@@ -229,11 +228,15 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
       (P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
         (L.u j w) (L.right j w) (L.left j w)) :=
     Eq.mp (congrArg GoodGaussianPair (L.gaussianMatrices_eq_plain w hx j names normal basis)) good
-  obtain ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, ⟨hl, hball⟩, hres⟩ :=
-    P.group_reserve_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-      (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test
-      (norm_ball_of_nhds_zero_clm Tang test keep) hGood
-  exact ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, ⟨hl, hball⟩, hres⟩
+  have hBall := norm_ball_of_nhds_zero_clm Tang test keep
+  revert hOpen hGood
+  unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
+  generalize L.u j w = u0
+  generalize L.right j w = r0
+  generalize L.left j w = l0
+  intro hOpen hGood
+  exact P.group_reserve_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    u0 r0 l0 names normal basis hOpen test hBall hGood
 
 end Program
 end MaterialPatchProofs
