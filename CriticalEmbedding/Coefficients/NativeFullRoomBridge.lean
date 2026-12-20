@@ -33,6 +33,7 @@ open scoped AtlasParameterInstances
 
 section AbstractBridgeHelpers
 open CategoryTheory NestedNormalFlags NormalHomologyCostalk CostalkFlagProducts
+  SignedNormalChainComparison MarkedRectangleRestrictions
   MatchedRoomEntryTransport NestedEvaluationVertices
 
 private theorem topCat_of_subtype_eq {α : Type} [TopologicalSpace α] {S₁ S₂ : Set α} (hS : S₁ = S₂) :
@@ -58,13 +59,13 @@ private theorem heq_continuousMap_on_sets {α β : Type} [TopologicalSpace α] [
   exact heq_of_eq (ContinuousMap.ext fun x => hfun x x rfl)
 
 private theorem heq_pullback_and_flip {α X I : Type} [TopologicalSpace α] [TopologicalSpace X]
-    {L : I → Type} {gL : ∀ i, AddCommGroup (L i)}
+    {L : X → Type} {gL : ∀ x, AddCommGroup (L x)}
     (atl : @IntegralOrientationCover.Atlas X I _ L gL)
     {S₁ S₂ : Set α} (hS : S₁ = S₂) {T₁ : Set ↥S₁} {T₂ : Set ↥S₂} (hT : HEq T₁ T₂)
     (m₁ : C(↥T₁, X)) (m₂ : C(↥T₂, X)) (hm : HEq m₁ m₂) :
     TopCat.of (IntegralOrientationCover.Atlas.PullbackTotal atl m₁) =
       TopCat.of (IntegralOrientationCover.Atlas.PullbackTotal atl m₂) ∧
-    HEq (IntegralOrientationCover.fullFlip atl m₁) (IntegralOrientationCover.fullFlip atl m₂) := by
+    HEq (fullFlip atl m₁) (fullFlip atl m₂) := by
   subst hS; cases hT; cases hm
   exact ⟨rfl, HEq.rfl⟩
 
@@ -191,9 +192,9 @@ attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
   MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
-  discriminantMark mark_continuous energyMarkGraph_closed
+  discriminantMark
   NativeOptionalFramesOn.mark_orientation_atlas
-  fullEnergyCarrierFoot fullEnergyPrimitive
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
