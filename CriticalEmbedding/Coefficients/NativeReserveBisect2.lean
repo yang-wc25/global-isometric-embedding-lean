@@ -86,6 +86,14 @@ section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  intrinsicTerminalSchur MaterialKernelPatch.openedReadTables originalOpeningRiesz
+  cubicKernelCoordinatesEquiv OriginalOpeningReserve
+attribute [local irreducible] materialCompression originalIntegerHeld
+  retainedPlaneExponent originalSquare materialSpray materialCubicForm
+
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
@@ -113,10 +121,13 @@ variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] Refer
 
 local notation "C₀" => AtCompression q a ha imm
 local notation "Z" => Zraw C₀
+local notation:max "mark₀" w:arg => MarkAt (w).1.1 (w).1.2
+local notation:max "W_at" w:arg => Forms b P (mark₀ w)
+local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
-theorem bisect2_unfold_roundtrip
+theorem bisect2_retype_hl_hball
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G)
     {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
@@ -125,10 +136,21 @@ theorem bisect2_unfold_roundtrip
     (test : ↥Tang → Prop → Prop)
     (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
-  intro u τ' nat cot k K
-  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩ := paid
-  exact ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩
+  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩ := paid
+  have hl' : ∀ t : ℝ,
+      let ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
+        (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
+      l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i] := hl
+  have hball' : ∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) radius,
+      ContDiffAt ℝ ∞ ψ y ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+        (∀ i, P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (r y i) ∈
+          (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
+            (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) ∧
+        ∀ i η, packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
+          (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η
+          (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((originalOpeningRiesz (W_at w) (C_at w hx)).symm (l y i))).val = 0 := hball
+  exact ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl',hball'⟩,buy⟩
 
 end Program
 end MaterialPatchProofs
