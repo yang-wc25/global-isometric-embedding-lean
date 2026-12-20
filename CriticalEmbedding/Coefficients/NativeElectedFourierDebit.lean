@@ -203,6 +203,7 @@ local notation "pay" ε':arg R:arg B':arg proof:arg => ElectedFourierMeanAt «D�
 
 attribute [local irreducible] nativeGoodPairArrow NativePhysicalSprayAt
   NativeMovingKernelAtlas NativeCurrentKernelGraph NativeExactHeldWindow
+  UniformEndpoint ElectedFourierMeanAt
 
 /-- An original Fourier candidate and its actual held window elect the
 base field and graph ball together with the four-part mean of each
@@ -229,26 +230,22 @@ theorem elect_graphs_with_elected_debit
             NativeMovingKernelAtlas «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
             ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
               NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v :=
-  let sep : z.normalized (fundedTorusAxis n) ∈ separatedPublicNumbers hn :=
-    candidate.2.2.2.2.2.choose_spec
-  let h0 := elect_original_kernel_graphs (b := b) («D» := «D»)
+  Exists.elim candidate.2.2.2.2.2 fun hn' sep =>
+  Exists.elim (elect_original_kernel_graphs (b := b) («D» := «D»)
     (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
     (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
-    ord hn href imm hf hflag hsite hinner win
-  ⟨h0.choose, h0.choose_spec.1, fun ε' he =>
-    let h1 := h0.choose_spec.2 ε' he
-    ⟨h1.choose, fun R smooth posR =>
-      let h2 := h1.choose_spec R smooth posR
-      let h3 := h2.choose_spec
-      let h4 := h3.choose_spec
-      let s := h4.choose_spec
-      let ha := s.2.2.2.2.2.2.2.2.2.2
-      ⟨h2.choose, h3.choose, s.1, s.2.1, s.2.2.2.1, s.2.2.2.2.1,
-        s.2.2.2.2.2.2.2.1, s.2.2.2.2.2.2.2.2.1,
+    ord hn href imm hf hflag hsite hinner win) fun η ⟨hη, choose⟩ =>
+  ⟨η, hη, fun ε' he =>
+    Exists.elim (choose ε' he) fun E elect =>
+    ⟨E, fun R smooth posR =>
+      Exists.elim (elect R smooth posR) fun V hV =>
+      Exists.elim hV fun B' hB =>
+      Exists.elim hB fun _ ⟨op, slab, _, sm, norm, _, _, comp, sp, atlas, ha⟩ =>
+      Exists.elim ha fun a ⟨ha₀, current⟩ =>
+      ⟨V, B', op, slab, sm, norm, comp, sp,
         fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
-          electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R h3.choose
-            s.2.2.2.2.2.2.2.2.1 ordRatio pRatio tRatio strength pAmp pEnergy hn sep q pulse,
-        s.2.2.2.2.2.2.2.2.2.1,
-        ha.choose, ha.choose_spec.1, fun q hq v => (ha.choose_spec.2 q hq v).2.2.2⟩⟩⟩
+          electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
+            ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse,
+        atlas, a, ha₀, fun q hq v => (current q hq v).2.2.2⟩⟩⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
