@@ -1,10 +1,9 @@
 import CriticalEmbedding.Coefficients.NativeRetainedPairPresentation
 import CriticalEmbedding.Coefficients.NativeSubcriticalThom
 import CriticalEmbedding.Coefficients.NativeLinkedRetainedComparison
+import CriticalEmbedding.Coefficients.NativeLinkedSmallEdges
 import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
 import CriticalEmbedding.Coefficients.NativeLinkedRoomHomology
-import CriticalEmbedding.Coefficients.FullEnergyRelativeAugmentation
-import CriticalEmbedding.Coefficients.ElectedThomTotalComparison
 import CriticalEmbedding.Coefficients.NativeGoodPathHurewicz
 
 /-! The same geometric normal classes give the two total Thom
@@ -88,33 +87,6 @@ private theorem smallTotalOfReadingSquare {d₀ : ReadingSquare} [T2Space d₀.P
       (fun l => d₀.nearA (r l)) (fun l => d₀.packetA.val (r l))
       (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
     offA iso closed lower below k
-
-/-- Specialize the large total Thom isomorphism directly from the
-calibrated large family without touching any `ReadingSquare`. -/
-private theorem largeTotalOfCalibrated {Y₂ Q₂ : TopCat.{0}} [T2Space Q₂]
-    {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂} {q₂ : Y₂ ⟶ Q₂} {c : ℕ} {v₂ : (y : Y₂) → NormalHomologyCostalk.costalk H₂ (q₂ y) c}
-    {W : Type} {hW : Preorder W}
-    {B : @OrderHom W (Carrier υ₂ Q₂) hW _}
-    {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (q₂ y.val)}
-    {Eb : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B w).val.1 (B w).property) c (region υ₂ H₂ (B w))}
-    (rightReads : Calibrated υ₂ H₂ q₂ c v₂ B nb Eb)
-    (involB : ∀ y, υ₂ (υ₂ y) = y) (freeB : ∀ y, υ₂ y ≠ y)
-    (edgeB : ∀ i j (h : @LE.le W hW.toLE i j),
-      Comparison (upperEdge υ₂ H₂ B Eb h) (lowerEdge υ₂ H₂ B Eb h))
-    (offB : ∀ w (k : ℕ), c < k →
-      IsZero (NormalChains.Group (region υ₂ H₂ (B w)) k))
-    (E_alt : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B w).val.1 (B w).property) c (region υ₂ H₂ (B w)))
-    (hE : Eb = E_alt)
-    (iso : ∀ w j, IsIso (homologyMap (NormalCycleTruncation.chainMap (E_alt w)) j))
-    (openGood : IsOpen H₂)
-    (lower : letI := hW; RelativeCarrierResolution.BadLower (M := Q₂) H₂ (NestedThomTargetLifts.rooms υ₂ B))
-    (fills : letI := hW; RelativeCarrierResolution.FillsBelow (M := Q₂) H₂ (NestedThomTargetLifts.rooms υ₂ B) c)
-    (k : ℕ) :
-    IsIso (homologyMap (largeThomMapOfCalibrated rightReads involB freeB edgeB offB) k) := by
-  letI := hW
-  subst hE
-  exact NestedThomTargetLifts.elected_evaluation_isIso (M := Q₂) (c := c) υ₂ H₂ B
-    involB freeB Eb edgeB offB iso openGood lower fills k
 
 end
 
@@ -258,19 +230,12 @@ local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) 
 local notation "readsS" => small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
-local notation "cal₂" => fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "μ₂" => normalRoomChosenMark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
-local notation "full₂" => normalRoomAtlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-  (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s b hf hs metric hn inj η frames
-local notation "smMap" => smallThomMapOfReadingSquare readsS getM offS
-local notation "lgMap" => largeThomMapOfCalibrated cal₂ (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂) rs₂ off₂
+local notation "smPkg" => linkedSmallPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "lgPkg" => linkedLargePackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 /-- The small total map uses the same calibrated entries on every linked
 rectangle and the original open good subset of the retained sphere. -/
-theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap smMap k) := by
+theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap (smPkg).thomMap k) := by
   letI : T2Space Sphere := inferInstance
   letI : T2Space ↥retainedZeroSet := inferInstance
   letI : T2Space (TopCat.of ↥retainedZeroSet) := inferInstanceAs (T2Space ↥retainedZeroSet)
@@ -286,18 +251,9 @@ theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap smMa
 
 /-- The large total map includes every retained polynomial center. Its
 local normal product is the very operator used by the linked square. -/
-theorem large_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap lgMap k) := by
-  letI : T2Space (TopCat.of (remainingEnergyParameters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-    (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R)) :=
-    inferInstanceAs (T2Space ↥(remainingEnergyParameters (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R))
-  exact largeTotalOfCalibrated cal₂ (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂)
-    rs₂ off₂ ent₂ (funext fun _ => rfl)
-    (fun i j => fullRoomOperator_chain_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      hR hf hs metric hn inj η frames P₀ S i j)
-    (fullEnergyRelative_open (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames)
-    (fullEnergyRelative_lower (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-    (fullRoom_fills_below (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀) k
+theorem large_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap (lgPkg).thomMap k) :=
+  linkedLargePackage_thomMap_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
+    hR hf hs metric hn inj η frames P₀ S k
 
 end GlobalThom
 

@@ -419,4 +419,140 @@ theorem retainedOfBridgedReadingSquare {d₀ : ReadingSquare}
         (fun l => readsA (r l)) rightReads sameArea
         (fun i => changeRoom (r i)))
 
+/-- Bundled small-side inputs for the linked Thom comparison, keeping
+all `ReadingSquare` data behind one opaque package constant. -/
+structure SmallSidePackage where
+  d₀ : ReadingSquare
+  readsA : d₀.readA
+  L : Type
+  hL : Preorder L
+  r : @OrderHom L d₀.labels hL _
+  N : @OrderHom L (Carrier d₀.τ d₀.Q) hL _
+  A : @OrderHom L (Carrier d₀.τ d₀.P) hL _
+  hA : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r = A
+  srcA : ∀ i, MapsTo (𝟙 d₀.X) (N i).val.1 (A i).val.1
+  comm₁ : d₀.τ ≫ 𝟙 d₀.X = 𝟙 d₀.X ≫ d₀.τ
+  sm : ∀ i, MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r i)).val.2 (N i).val.2
+  offA : ∀ l (k : ℕ), d₀.k < k →
+    IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k)
+  changeRoom : ∀ j (W' : Set d₀.Q)
+      (hW' : MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 W')
+      (x : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.1) (nW : W' ∈ 𝓝 (d₀.q (d₀.φ x.val))),
+    (integral d₀.k).map (NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
+      (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := W') d₀.f.hom d₀.pres hW')
+      (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+        (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
+    CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) W' nW
+
+def SmallSidePackage.ofReadingSquare {d₀ : ReadingSquare} (readsA : d₀.readA)
+    {L : Type} {hL : Preorder L} (r : @OrderHom L d₀.labels hL _)
+    (N : @OrderHom L (Carrier d₀.τ d₀.Q) hL _)
+    (A : @OrderHom L (Carrier d₀.τ d₀.P) hL _)
+    (hA : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r = A)
+    (srcA : ∀ i, MapsTo (𝟙 d₀.X) (N i).val.1 (A i).val.1)
+    (comm₁ : d₀.τ ≫ 𝟙 d₀.X = 𝟙 d₀.X ≫ d₀.τ)
+    (sm : ∀ i, MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r i)).val.2 (N i).val.2)
+    (offA : ∀ l (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k))
+    (changeRoom : ∀ j (W' : Set d₀.Q)
+        (hW' : MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 W')
+        (x : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.1) (nW : W' ∈ 𝓝 (d₀.q (d₀.φ x.val))),
+      (integral d₀.k).map (NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
+        (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := W') d₀.f.hom d₀.pres hW')
+        (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+          (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
+      CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) W' nW) : SmallSidePackage :=
+  ⟨d₀, readsA, L, hL, r, N, A, hA, srcA, comm₁, sm, offA, changeRoom⟩
+
+def SmallSidePackage.thomMap (P : SmallSidePackage) :=
+  smallThomMapOfReadingSquare P.readsA P.r P.offA
+
+def SmallSidePackage.resMap (P : SmallSidePackage) :=
+  letI := P.hL
+  NestedResolutionMaps.totalMap P.d₀.τ P.d₀.τ P.N P.A OrderHom.id (𝟙 P.d₀.X) P.srcA P.comm₁
+
+def SmallSidePackage.ambientPair (P : SmallSidePackage) :=
+  NestedEvaluationNaturality.ambientPair P.d₀.H P.d₀.G P.d₀.f P.d₀.pres
+
+/-- Bundled large-side inputs for the linked Thom comparison, completely
+independent of any `ReadingSquare`. -/
+structure LargeSidePackage where
+  Y₂ : TopCat.{0}
+  Q₂ : TopCat.{0}
+  υ₂ : Y₂ ⟶ Y₂
+  H₂ : Set Q₂
+  q₂ : Y₂ ⟶ Q₂
+  c : ℕ
+  v₂ : (y : Y₂) → costalk H₂ (q₂ y) c
+  W : Type
+  hW : Preorder W
+  B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _
+  nb : ∀ w (y : (B₂ w).val.1), (B₂ w).val.2 ∈ 𝓝 (q₂ y.val)
+  Eb : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B₂ w).val.1 (B₂ w).property) c (region υ₂ H₂ (B₂ w))
+  rightReads : Calibrated υ₂ H₂ q₂ c v₂ B₂ nb Eb
+  involB : ∀ y, υ₂ (υ₂ y) = y
+  freeB : ∀ y, υ₂ y ≠ y
+  edgeB : ∀ i j (h : @LE.le W hW.toLE i j),
+    Comparison (upperEdge υ₂ H₂ B₂ Eb h) (lowerEdge υ₂ H₂ B₂ Eb h)
+  offB : ∀ w (k : ℕ), c < k → IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) k)
+
+def LargeSidePackage.ofCalibrated {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
+    {q₂ : Y₂ ⟶ Q₂} {c : ℕ} {v₂ : (y : Y₂) → costalk H₂ (q₂ y) c}
+    {W : Type} {hW : Preorder W}
+    {B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _}
+    {nb : ∀ w (y : (B₂ w).val.1), (B₂ w).val.2 ∈ 𝓝 (q₂ y.val)}
+    {Eb : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B₂ w).val.1 (B₂ w).property) c (region υ₂ H₂ (B₂ w))}
+    (rightReads : Calibrated υ₂ H₂ q₂ c v₂ B₂ nb Eb)
+    (involB : ∀ y, υ₂ (υ₂ y) = y) (freeB : ∀ y, υ₂ y ≠ y)
+    (edgeB : ∀ i j (h : @LE.le W hW.toLE i j),
+      Comparison (upperEdge υ₂ H₂ B₂ Eb h) (lowerEdge υ₂ H₂ B₂ Eb h))
+    (offB : ∀ w (k : ℕ), c < k → IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) k)) :
+    LargeSidePackage :=
+  ⟨Y₂, Q₂, υ₂, H₂, q₂, c, v₂, W, hW, B₂, nb, Eb, rightReads, involB, freeB, edgeB, offB⟩
+
+def LargeSidePackage.thomMap (Q : LargeSidePackage) :=
+  largeThomMapOfCalibrated Q.rightReads Q.involB Q.freeB Q.edgeB Q.offB
+
+/-- Opaque link connecting a `SmallSidePackage` to a `LargeSidePackage`. -/
+structure PackageLink (P : SmallSidePackage) (Q : LargeSidePackage) where
+  hc : P.d₀.k = Q.c
+  hY : P.d₀.Y = Q.Y₂
+  hQ : P.d₀.Q = Q.Q₂
+  hυ : HEq P.d₀.υ Q.υ₂
+  hH : HEq P.d₀.H Q.H₂
+  hq : HEq P.d₀.q Q.q₂
+  hv : HEq P.d₀.v Q.v₂
+  s : @OrderHom P.L Q.W P.hL Q.hW
+  B₁ : @OrderHom Q.W (Carrier P.d₀.υ P.d₀.Q) Q.hW _
+  hB : HEq B₁ Q.B₂
+  dst : ∀ i, MapsTo P.d₀.φ (P.N i).val.1 (B₁ (s i)).val.1
+  comm₂ : P.d₀.τ ≫ P.d₀.φ = P.d₀.φ ≫ P.d₀.υ
+  big : ∀ i, MapsTo (𝟙 P.d₀.Q) (B₁ (s i)).val.2 (P.N i).val.2
+  sameArea : ∀ i, (B₁ (s i)).val.2 = (P.N i).val.2
+
+def PackageLink.resMap {P : SmallSidePackage} {Q : LargeSidePackage} (K : PackageLink P Q) :=
+  letI := P.hL
+  letI := Q.hW
+  NestedResolutionMaps.totalMap P.d₀.τ P.d₀.υ P.N K.B₁ K.s P.d₀.φ K.dst K.comm₂
+
+/-- Low-parameter Thom comparison: 8 arguments total, zero `ReadingSquare`
+unfolding at the call site. -/
+theorem retained_of_packages (P : SmallSidePackage) (Q : LargeSidePackage)
+    (K : PackageLink P Q) (k : ℕ)
+    (hsMap : IsIso (HomologicalComplex.homologyMap P.resMap k))
+    (smallIso : IsIso (HomologicalComplex.homologyMap P.thomMap k))
+    (hlMap : IsIso (HomologicalComplex.homologyMap K.resMap k))
+    (largeIso : IsIso (HomologicalComplex.homologyMap Q.thomMap k)) :
+    IsIso ((LocalRelativeHomology.integral (P.d₀.k + k)).map P.ambientPair) := by
+  cases P with
+  | mk d₀ readsA L hL r N A hA srcA comm₁ sm offA changeRoom =>
+    cases Q with
+    | mk Y₂ Q₂ υ₂ H₂ q₂ c v₂ W hW B₂ nb Eb rightReads involB freeB edgeB offB =>
+      cases K with
+      | mk hc hY hQ hυ hH hq hv s B₁ hB dst comm₂ big sameArea =>
+        subst hc
+        exact retainedOfBridgedReadingSquare readsA ⟨hY, hQ, hυ, hH, hq, hv⟩
+          r s hB rightReads involB freeB N A hA srcA comm₁ dst comm₂ sm big sameArea
+          edgeB offA offB changeRoom k hsMap smallIso hlMap largeIso
+
 end CriticalEmbedding.Coefficients.NestedEvaluationVertices
