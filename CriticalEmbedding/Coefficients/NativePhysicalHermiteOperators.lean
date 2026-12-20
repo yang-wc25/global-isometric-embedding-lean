@@ -180,7 +180,7 @@ theorem MaterialHaarRoom.pure_draw_curl_l2
     (fun i hi l hl ↦ abs_pos.mp (gapPos.trans_le (reserve i (by simpa using hi) l (by simpa using hl))))
     f ((mem_restrictTotalDegree _ _ _).mpr hf)
   refine ⟨exactSolution.2,?_⟩
-  have divBound:= (le_div_iff₀ (mul_pos hm gapPos)).mpr (by simpa only [mul_comm] using paid)
+  have divBound := (le_div_iff₀ (mul_pos hm gapPos)).mpr ((mul_comm _ _).trans_le paid)
   calc
     ‖S solution‖ ≤ ‖S f‖/(m₀*gap) := divBound
     _=H/(m₀*(|minus| *ε₀))*‖S f‖ := by dsimp only [gap]; field_simp [hm.ne',strict.ne',hH.ne'] <;> ring
@@ -237,7 +237,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
     physical_source_weighted_l1 B f (fun l↦by obtain ⟨g,h,_⟩:=weighted f l;exact ⟨g,h⟩) Q
   have grad (a:Fin n→ℕ):tensorHermiteMode a∈restrictTotalDegree (Fin n) ℂ (∑i,a i) := by
     rw [←tensorHermiteMode_span_totalDegree]
-    exact Submodule.subset_span ⟨a,le_rfl,rfl⟩
+    exact Submodule.subset_span ⟨a, show ∑ i, a i ≤ ∑ i, a i from le_rfl, rfl⟩
   let inverse:=fun a:Fin n→ℕ↦originalCurlInverse (∑i,a i) m U (tensorHermiteMode a)
   have degree (a:Fin n→ℕ):inverse a∈restrictTotalDegree (Fin n) ℂ (∑i,a i) :=
     inverseAtPoles_preserves _ _ (physicalRowCurl_cut m hm.le U _) _ (grad a)
@@ -248,7 +248,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
     rw [same,B.orthonormal.norm_eq_one,mul_one] at cost
     have den:(((∑i,a i)+n:ℕ):ℝ)+1≤((n:ℝ)+1)*physicalOccupationHeight a := by
       dsimp [physicalOccupationHeight];push_cast
-      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Nat.cast_nonneg (α:=ℝ) (∑i,a i))]
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Finset.sum_nonneg fun i _ => Nat.cast_nonneg (α:=ℝ) (a i))]
     calc
       _≤_:=cost
       _≤(((n:ℝ)+1)*physicalOccupationHeight a)^2/(m*(|minus| *ε₀)):=
@@ -278,6 +278,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
   have basis (a:Fin n→ℕ):project (Z₀ • physicalCartesianMode a)=B a := by
     apply Lp.ext
     filter_upwards [(Z₀ • physicalCartesianMode a).coeFn_toLp 2 volume,original a] with x hx h
+    change ((Z₀ • physicalCartesianMode a).toLp 2 volume : Model → ℂ) x = (B a : Model → ℂ) x
     rw [hx,h]
     simp [Z₀,physicalCartesianMode,physicalGaussianMode_apply,physicalPolynomialValue,mul_assoc]
   have each (a:Fin n→ℕ) : project (physicalSchwartzRowCurl m U (piece a))=
@@ -334,7 +335,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_pair
   let h:=fun i:Fin 2↦g i+a i Y
   have closed:d 0 (h 1)=d 1 (h 0) := by
     dsimp only [h];rw [map_add,map_add]
-    simpa only [add_comm,add_left_comm,add_assoc] using (sub_eq_sub_iff_add_eq_add.mp eqn).symm
+    exact (sub_eq_sub_iff_add_eq_add.mp eqn).symm.trans (add_comm _ _)
   have data:=field.angular.physical point (field.inside z hz t)
   have gram:twoColumnGram U=phaseRowGram pair.1 pair.2:=
     sqrtWeightedColumns_gram_eq_phaseRowGram (field.angular.hessian point) pair.1 pair.2
@@ -668,14 +669,14 @@ private theorem physical_chirp_direction (m:ℝ) (B:Model→L[ℝ]Model→L[ℝ]
       Complex.ofRealCLM.hasFDerivAt.comp x half
     convert (hh.const_smul (Complex.I*(m:ℂ))).cexp using 1
     · funext y
-      simp only [physicalSchwartzChirp,physicalRealPhase,ContinuousLinearMap.zero_apply,zero_add,smul_eq_mul]
+      simp only [physicalSchwartzChirp,physicalRealPhase,_root_.zero_apply,zero_add,Pi.smul_apply,smul_eq_mul]
       congr 1; push_cast; ring
     · congr 1
-      simp only [phase,physicalSchwartzChirp,physicalRealPhase,ContinuousLinearMap.zero_apply,zero_add,smul_eq_mul]
+      simp only [phase,physicalSchwartzChirp,physicalRealPhase,_root_.zero_apply,zero_add,Pi.smul_apply,smul_eq_mul]
       congr 1; push_cast; ring
   have composed:HasFDerivAt (fun y:Model↦f (e y))
       ((fderiv ℝ (f:Model→ℂ) (e x)).comp e.toContinuousLinearMap) x :=
-    (((f.smooth 1).differentiable le_rfl).differentiableAt.hasFDerivAt).comp x e.toContinuousLinearMap.hasFDerivAt
+    (((f.smooth 1).differentiable (by simp)).differentiableAt.hasFDerivAt).comp x e.toContinuousLinearMap.hasFDerivAt
   have eq:(T f:Model→ℂ)=physicalSchwartzChirp m 0 B * fun y↦f (e y):=by
     funext y;simp only [T,physicalSchwartzTransport_apply,sub_zero,Pi.mul_apply]
   rw [eq,(hφ.mul composed).fderiv]
@@ -698,7 +699,8 @@ private theorem physical_weighted_dot (S:Matrix (Fin n) (Fin n) ℝ) (v:Fin n→
     simp [Matrix.mulVec,dotProduct,Pi.single_apply]
   simp_rw [physical_coordinate_expand L (e (axisₛ _)),basis,Complex.ofReal_mul,Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp only [Matrix.mulVec,dotProduct,Matrix.map_apply,Complex.coe_ofRealHom,Finset.sum_mul,
+  have hof (t : ℝ) : Complex.ofRealHom t = (t : ℂ) := rfl
+  simp only [Matrix.mulVec,dotProduct,Matrix.map_apply,hof,Finset.sum_mul,
     Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
@@ -843,12 +845,10 @@ theorem physical_ordinary_whitened_rows
     simpa only [map_add,map_mul,Complex.conj_I,y₀,qr,qi,starReal,neg_mul,sub_eq_add_neg] using v
   have mb:(S.map Complex.ofRealHom)*ᵥa=b:=rfl
   have mc:(S.map Complex.ofRealHom)*ᵥ(starVec a)=starVec b := by
+    have hof (t : ℝ) : Complex.ofRealHom t = (t : ℂ) := rfl
     ext i
-    simp only [starVec,a,b,U,Matrix.col,Matrix.mulVec,Matrix.mul_apply,dotProduct,map_sum,map_mul,
-      Matrix.map_apply,Complex.coe_ofRealHom,Complex.conj_ofReal]
-    apply Finset.sum_congr rfl
-    intro k _
-    ring
+    simp only [starVec,a,b,U,Matrix.mulVec,dotProduct,Matrix.col_apply,Matrix.mul_apply,
+      Matrix.map_apply,map_sum,map_mul,hof,Complex.conj_ofReal]
   have s₀:=transform a
   have s₁:=transform (starVec a)
   have m₀:=mulY a
@@ -907,7 +907,7 @@ theorem MaterialHaarRoom.pure_draw_physical_rows
   change (physicalSchwartzTransport m 0 mark.chirp e (0:Model)
        (physicalSchwartzRow m _ false (physicalSchwartzUntransport m 0 mark.chirp e (0:Model) X)-
         physicalSchwartzRow m _ true (physicalSchwartzUntransport m 0 mark.chirp e (0:Model) Y))) y=g i y at actual
-  rw [hb,columns,map_sub,SchwartzMap.sub_apply,(first i (inverse X) y).1,
+  rw [hb,columns,map_sub,_root_.sub_apply,(first i (inverse X) y).1,
     (first i (inverse Y) y).2,physicalSchwartzTransport_untransport,
     physicalSchwartzTransport_untransport,sub_neg_eq_add] at actual
   exact actual

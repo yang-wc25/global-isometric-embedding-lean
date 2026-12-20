@@ -49,7 +49,7 @@ section PhysicalPureSymbolExpansion
 open Module Matrix GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.Convergence
 open CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.PrimaryGaussianTransport
-open scoped LineDeriv ComplexConjugate
+open scoped LineDeriv ComplexConjugate ComplexOrder
 
 local notation "axisₛ" => (fun i:Fin n↦EuclideanSpace.single i (1:ℝ))
 
@@ -399,7 +399,7 @@ theorem exists_selected_ordinary_pair_rectangle :
   let h := fun i : Fin 2 ↦ g i + up i Y
   have closed : down 0 (h 1) = down 1 (h 0) := by
     dsimp only [h]; rw [map_add,map_add]
-    simpa only [add_comm,add_left_comm,add_assoc] using (sub_eq_sub_iff_add_eq_add.mp hY).symm
+    exact (sub_eq_sub_iff_add_eq_add.mp hY).symm.trans (add_comm _ _)
   have data := field.angular.physical point (field.inside z hz t)
   have gram : twoColumnGram U = phaseRowGram pair.1 pair.2 :=
     sqrtWeightedColumns_gram_eq_phaseRowGram (field.angular.hessian point) pair.1 pair.2
