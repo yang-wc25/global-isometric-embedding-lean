@@ -11,12 +11,13 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 80000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 set_option linter.unusedSectionVars false
+set_option linter.defProp false
 
 open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms MeasureTheory
@@ -38,6 +39,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
   CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
   GlobalEmbedding.Upgrade SignedPencilScratch CriticalEmbedding.ThirdBatch06 Module
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 namespace PrepaidContext
 
