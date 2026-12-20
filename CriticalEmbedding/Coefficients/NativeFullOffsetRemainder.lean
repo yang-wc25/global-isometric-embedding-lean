@@ -476,7 +476,9 @@ theorem escaping_power_gaussian (ν:ℝ) (pos:0<ν) (k:ℕ) {lam₀:ℝ} (hlam:0
   have hp : ‖y‖^m≤(1+‖y‖)^m:=pow_le_pow_left₀ (norm_nonneg _) (by linarith) _
   calc
     _ ≤ (d^k*‖y‖^m)*Real.exp (-lam₀*‖y‖^2):=le_mul_of_one_le_left (Real.exp_pos _).le hon
-    _ ≤ d^k*((1+‖y‖)^m*Real.exp (-lam₀*‖y‖^2)):=by rw [mul_assoc]; gcongr
+    _ ≤ d^k*((1+‖y‖)^m*Real.exp (-lam₀*‖y‖^2)):=by
+      rw [mul_assoc]
+      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hp (Real.exp_pos _).le) (pow_nonneg hd.1.le _)
     _ ≤ _ := mul_le_mul_of_nonneg_left (absorb_gaussian_power _ hlam _ (norm_nonneg _)) (pow_nonneg hd.1.le _)
 
 theorem original_taylor_polynomial_bound {Y:Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f:ℝ→Y) (q:ℕ) {d B:ℝ} (hd:d∈Icc (0:ℝ) 1) (hb:0≤B)
@@ -755,7 +757,7 @@ theorem power_integrated_spatial_remainder (ν:ℝ) (hν:0<ν) (small:ν<1) (a:I
     rw [integral_finsetSum _ terms]
     apply Finset.sum_congr rfl
     intro j _
-    simp [integral_smul,mul_assoc]
+    rw [integral_smul, smul_eq_mul, mul_assoc]
   refine ⟨icut,coefInt,?_⟩
   change ‖(∫y,slotAt y)-_‖≤_
   rw [←integralPoly,←integral_sub icut ip]
