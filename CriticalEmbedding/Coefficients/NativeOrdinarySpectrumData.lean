@@ -5,6 +5,7 @@ import CriticalEmbedding.Coefficients.NativeGaussianUnitWitness
 import CriticalEmbedding.Coefficients.NativePencilOpening
 import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
 import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
+import CriticalEmbedding.Coefficients.NativeOrdinaryFormGroup
 
 /-! Ordinary Gaussian spectra at an elected physical high group. The two
 position and velocity matrices are evaluated in the original tangent
@@ -12,10 +13,13 @@ basis at this mark. Their ordinary rows are transported along a single
 angular chart of the original compression. -/
 
 noncomputable section
-set_option maxHeartbeats 3400000
-set_option synthInstance.maxHeartbeats 120000
+set_option cleanup.letToHave false
+set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
+set_option profiler true
+set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter
@@ -41,7 +45,7 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -59,20 +63,21 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-private local instance stressFiberNorm (k : ℕ) :
+def ordinarySpectrumOldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+def ordinarySpectrumOldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+def ordinarySpectrumOldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+def ordinarySpectrumStressNorm (k : ℕ) :
     NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberSpace (k : ℕ) :
+def ordinarySpectrumStressSpace (k : ℕ) :
     NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberFinite (k : ℕ) :
+def ordinarySpectrumStressFinite (k : ℕ) :
     FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end
-attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -93,8 +98,9 @@ local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+def ordinarySpectrumSprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+attribute [local instance] ordinarySpectrumSprayTorusChart
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
@@ -115,8 +121,7 @@ variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f :=
 local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
 
-private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+attribute [local instance] ordinaryFormAddGroup
 
 local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
@@ -128,6 +133,13 @@ local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordin
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
+
+attribute [local irreducible] MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  intrinsicTerminalSchur originalOpeningRiesz cubicKernelCoordinatesEquiv
+  OriginalOpeningReserve OriginalOpeningSpectrum physicalFastCovector
+  materialCompression originalIntegerHeld retainedPlaneExponent originalSquare
+  materialSpray materialCubicForm
 
 section Program
 
@@ -174,6 +186,8 @@ def MaterialKernelPatch.openedReadTables (P : OrdinaryPatch ord radius B μ) (b 
   (physicalPairMap fun ν => positionColumns basis (fun i => gaussianPolarTangent (n := n) (M := M) k.1.1 (T i) (co (r ν))),
    physicalPairMap fun ν => covectorColumns basis (fun i => physicalFastCovector «D» raw z sf d ds δ C code
      k.1.1 (T i) k.2 col names normal (P.gaussianNormalRead p x hx names normal u (r ν))))
+
+attribute [local irreducible] MaterialKernelPatch.openedReadTables
 
 /-- The sign and all the kinetic quantities refer to the original
 covectors and the actual material stress at the nominated mark. -/

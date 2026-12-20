@@ -1,6 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeGroupOpeningReadings
 import CriticalEmbedding.Coefficients.NativeOrdinaryCommonTables
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumWindow
+import CriticalEmbedding.Coefficients.NativeOrdinaryFormGroup
 
 /-!
 # The ordinary spectral interval on a fixed compressed pencil
@@ -12,6 +13,7 @@ can be imposed on any sufficiently small neighborhood of zero.
 -/
 
 noncomputable section
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -37,7 +39,7 @@ variable {X E₀ V K I : Type*}
   [AddCommGroup V] [Module ℝ V] [Fintype I] [DecidableEq I]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 
-private local instance reserveFormsGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+attribute [local instance] ordinaryFormAddGroup
 
 variable (C : W →ₗ[ℝ] E₀) (cot : X ≃ₗ[ℝ] V) (nat : C.ker → K)
   (polar : V → V → K → ℝ) (squareRead : V → K → ℝ)
