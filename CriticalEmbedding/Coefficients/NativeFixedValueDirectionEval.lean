@@ -95,7 +95,27 @@ attribute [local instance] schurFiberOldNorm schurFiberOldSpace schurFiberOldFin
   schurFiberSprayTorusChart
 
 section ScalarBarrier
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 120000
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance scalarFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance scalarFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance scalarOpGroup {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] :
+    NormedAddCommGroup (W →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := W) (F := X →L[ℝ] X →L[ℝ] ℝ)
+
+private local instance scalarOpSpace {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] :
+    NormedSpace ℝ (W →L[ℝ] X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := W) (F := X →L[ℝ] X →L[ℝ] ℝ)
 
 private theorem scalar_smooth_of_cubic
     {Z V W G X : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
@@ -189,8 +209,8 @@ private theorem assemble_direction_field_of_scalar
       A w u v = ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • G w i j := by
     change (∑ i, (β.coord i).toContinuousLinearMap.smulRight
         (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))) u v = _
-    simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
-      LinearMap.coe_toContinuousLinearMap', ContinuousLinearMap.smul_apply]
+    simp only [_root_.sum_apply, ContinuousLinearMap.smulRight_apply,
+      LinearMap.coe_toContinuousLinearMap', _root_.smul_apply]
   have hG_smooth (i j : Fin d) : ContDiffOn ℝ ∞ (fun w => G w i j) U := by
     refine ContDiffOn.sum fun r _ => ?_
     let sc : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (eDual r)
@@ -319,14 +339,17 @@ theorem moving_schur_chart_of_scalar
     obtain ⟨hz, hcd, hinv, hdim, hpos'⟩ := hball₂ hy
     let v : X := ξ + (θ y.1 : X)
     let ref : X := ξ + (y.1.2 : X)
-    rw [(hA_read y.1.1 hz v).1, (hA_read z₀ hz₀ ref).1] at hdim
+    have hdim' :
+        finrank ℝ (rightAt (W y.1.1) (D₁ y.1.1 hz) v) =
+          finrank ℝ (rightAt (W z₀) C₀ ref) :=
+      (congrArg (fun S : Submodule ℝ X => finrank ℝ S) (hA_read y.1.1 hz v).1).symm.trans
+        (hdim.trans (congrArg (fun S : Submodule ℝ X => finrank ℝ S) (hA_read z₀ hz₀ ref).1))
     have hpair' :
         coefficientPair C₀.ker (A y.1.1 v v) y.2 =
           (e y.1.1 hz ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2)).val.val v v :=
       (coefficientPair_apply C₀.ker (A y.1.1 v v) y.2).trans
         ((hA_read y.1.1 hz v).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2))
-    rw [hpair'] at hpos'
-    exact ⟨hz, hcd, hinv, hdim, hpos'⟩
+    exact ⟨hz, hcd, hinv, hdim', hpair' ▸ hpos'⟩
 
 /-- Transport the moving ordinary right and left rows directly from the scalar
 direction table `F`, keeping `A : Z → X →L[ℝ] X →L[ℝ] Y` purely internal to this
