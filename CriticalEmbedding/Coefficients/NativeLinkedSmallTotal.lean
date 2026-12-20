@@ -45,12 +45,7 @@ private theorem smallTotalOfPackage {d₀ : ReadingSquare} [T2Space d₀.P]
       IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k))
     (R_rooms : @OrderHom L (Set d₀.P) hL _)
     (hR_rooms : ∀ l, (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.2 = R_rooms l)
-    (E_alt : ∀ l : L, Operator (SignedSubspaceChains.deck d₀.τ
-      (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.1
-      (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).property)
-      d₀.k (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))))
-    (hE : (fun l => d₀.packetA.val (r l)) = E_alt)
-    (iso : ∀ l j, IsIso (homologyMap (NormalCycleTruncation.chainMap (E_alt l)) j))
+    (iso : ∀ l j, IsIso (homologyMap (NormalCycleTruncation.chainMap (d₀.packetA.val (r l))) j))
     (closed : IsClosed d₀.Gᶜ)
     (lower : letI := hL; RelativeCarrierResolution.BadLower (M := d₀.P) d₀.G R_rooms)
     (below : ∀ l j, j < d₀.k →
@@ -61,11 +56,6 @@ private theorem smallTotalOfPackage {d₀ : ReadingSquare} [T2Space d₀.P]
   have hR_eq : NestedThomTargetLifts.rooms d₀.τ ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r) = R_rooms :=
     DFunLike.ext _ _ hR_rooms
   subst hR_eq
-  have iso' : ∀ l j, IsIso (homologyMap (NormalCycleTruncation.chainMap (d₀.packetA.val (r l))) j) := by
-    intro l j
-    have hEl : d₀.packetA.val (r l) = E_alt l := congrFun hE l
-    rw [hEl]
-    exact iso l j
   exact NestedThomTargetLifts.elected_evaluation_isIso (M := d₀.P) (c := d₀.k)
     d₀.τ d₀.G ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
     d₀.involA d₀.freeA (fun l => d₀.packetA.val (r l))
@@ -73,7 +63,7 @@ private theorem smallTotalOfPackage {d₀ : ReadingSquare} [T2Space d₀.P]
       ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
       (fun l => d₀.nearA (r l)) (fun l => d₀.packetA.val (r l))
       (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
-    offA iso'
+    offA iso
     (by simpa only [compl_compl] using closed.isOpen_compl) lower
     (RelativeCarrierResolution.fillsBelow_of_localGroups (M := d₀.P) d₀.G
       (NestedThomTargetLifts.rooms d₀.τ ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)) d₀.k below) k
@@ -181,9 +171,6 @@ theorem linkedSmallPackage_thomMap_isIso (k : ℕ) :
   exact smallTotalOfPackage readsS getM offS
     (smallParameterRooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
     (fun _ => rfl)
-    (fun l => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-      hR hf hs metric hn inj η frames P₀ S (getM l))
-    (funext fun _ => rfl)
     (fun l j => linked_small_room_chain_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hs metric hn inj η frames P₀ S l j)
     (retained_discriminants_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
