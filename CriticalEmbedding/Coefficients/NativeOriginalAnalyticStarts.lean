@@ -12,13 +12,15 @@ embedded graph. -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
+set_option profiler true
+set_option profiler.threshold 500
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
 open scoped Classical BigOperators ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open CriticalEmbedding.Reference Endpoint Convergence Convergence.Smoothing Installation Correction.Phase1 GlobalEmbedding.Offline
+open CriticalEmbedding.Reference _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing Installation Correction.Phase1 GlobalEmbedding.Offline
 attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]

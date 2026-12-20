@@ -12,9 +12,11 @@ noncomputable section
  set_option quotPrecheck false
  set_option synthInstance.maxSize 4096
  set_option maxRecDepth 8192
- set_option maxHeartbeats 1800000
+ set_option maxHeartbeats 600000
  set_option synthInstance.maxHeartbeats 200000
  set_option backward.isDefEq.respectTransparency false
+ set_option profiler true
+ set_option profiler.threshold 500
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -31,13 +33,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -50,9 +47,23 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private abbrev bufHistModelNorm : NormedAddCommGroup (SymmetricSquare Model) := sqNorm (V := Model)
+private abbrev bufHistModelSpace : NormedSpace ℝ (SymmetricSquare Model) := inferInstance
+private abbrev bufHistModelFinite : FiniteDimensional ℝ (SymmetricSquare Model) := inferInstance
+end StressFiberNorms
+
+attribute [local instance] bufHistModelNorm bufHistModelSpace bufHistModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -139,6 +150,11 @@ local notation:max "Signed" B:arg imm:arg q:arg sign:arg y:arg => SignedGaussian
   (B := B) (q := q) (sign := sign) (ord := orderₚ) y
 local notation:max "Rooms" B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg κ:arg cap:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g orderₚ radius₁ B imm q p sign order r κ cap
+
+attribute [local irreducible]
+  OriginalFourRotation OriginalRegularSignedGroupRotation MaterialPairRegular
+  OriginalGaussianNeighborhoodAt FiniteGaussianRooms movingUnitStressMarks
+  originalIntegerHeld NativePhysicalSprayAt
 
 theorem RotatedRegularOriginalMean.buffered_gaussian_program
     (hn : 16320≤n) (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
