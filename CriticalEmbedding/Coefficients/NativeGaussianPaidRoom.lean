@@ -243,8 +243,9 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
       Room width.le radius B imm q sign order O κ price := by
   classical
   obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,⟨V,opV,atV,inReg,schur⟩,_⟩ := stable
-  have eq := paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L w0 j
+  have eq := paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j
   obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball _ _ rank ind
+  change Metric.closedBall (pairStructuredReading (L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j)) r ⊆ gaussianSuccessWindow v at all
   rw [←eq] at all
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
   obtain ⟨O,K,op,member,kc,ks,inside,cover⟩ := paid_room_compact_neighborhood b «D» raw z m ρ sf θ d ds ε δ C code

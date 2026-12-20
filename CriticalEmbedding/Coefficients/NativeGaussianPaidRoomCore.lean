@@ -88,6 +88,11 @@ theorem paid_room_contDiff_core_eq
   obtain ⟨w, mem, atY⟩ := sub hy'
   exact ⟨w, mem, atY⟩
 
+theorem dite_apply_eq {p : Prop} [Decidable p] {α β : Type*}
+    (f : α → β) (g : p → α) (a₀ : α) (b₀ : β) (hp : p) :
+    (if h : p then f (g h) else b₀) = f (if h : p then g h else a₀) := by
+  rw [dif_pos hp, dif_pos hp]
+
 theorem paid_room_ball_transfer {T : Type*} [PseudoMetricSpace T]
     {Good : T → Prop} {c w : T} {r a₀ : ℝ}
     (all : ∀ u ∈ Metric.closedBall c r, Good u)
@@ -164,6 +169,21 @@ local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation:max "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local irreducible]
+  MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.movingStressMarkMap
+  MaterialKernelPatch.originalStressMarkMap
+  MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.movingGaussianMatrices
+  materialPencilRead
+  SmallEndpoint.weak
+  NativePhysicalSprayAt
+  originalIntegerHeld terminalSolvedScalars
+
 theorem paid_room_target_eq
     {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
     {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
@@ -180,16 +200,16 @@ theorem paid_room_target_eq
       (Submodule.span ℝ (Set.range (P.cubicBeta (SiteAt P q a)))) piv (P.cubicBeta (SiteAt P q a))
       (P.cubicMask (SiteAt P q a)) n}
     (L : P.RawSignedProgram b q a ha imm F)
+    {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] normalSpace (I := IM) f (μ x).1.1)
+    (coords : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (w0 : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker)
     (j : Fin (n / (17 * 96))) :
-    P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j =
-      physicalCubicTarget
-        (columnsOfRealImag ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).1 0)
-                           ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).1 1))
-        (columnsOfRealImag ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).2 0)
-                           ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).2 1)) := by
-  unfold MaterialKernelPatch.continuedGaussianTarget MaterialKernelPatch.RawSignedProgram.gaussianMatrices
-    pairStructuredReading
-  rw [dif_pos w0.1.property]
+    P.continuedGaussianTarget b q a ha imm names basis coords L.u L.right L.left (w0.1.val, w0.2) j =
+      pairStructuredReading (L.gaussianMatrices b P names basis coords (w0.1.val, w0.2) j) :=
+  dite_apply_eq pairStructuredReading
+    (fun hx => P.movingGaussianMatrices b q a ha imm names basis coords
+      w0.1.val.1 w0.1.val.2 hx (L.u j (w0.1.val, w0.2)) (L.right j (w0.1.val, w0.2)) (L.left j (w0.1.val, w0.2)))
+    0 0 w0.1.property
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
