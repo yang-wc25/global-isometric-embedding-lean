@@ -69,6 +69,11 @@ variable {L : Type*} [Fintype L] {h : ℕ}
 
 variable (H₁ : ReachedGaussianTarget R E₀)
 
+private local instance roomCommonBody_compact (x : M) :
+    CompactSpace (R x).packet.commonBody :=
+  isCompact_iff_compactSpace.mp
+    (materialProductBody_compact (R x).packet.arity _ (R x).compact)
+
 theorem ReachedGaussianPartition.triangleMean_observation_from_paid_sources
     (order p J depth:ℕ) (enough:J+1+p≤depth) (C:ℝ)
     (w:{s:ℝ//0<s}) (one:(w:ℝ)≤1) (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)

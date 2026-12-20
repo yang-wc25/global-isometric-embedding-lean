@@ -73,6 +73,11 @@ variable {L : Type*} [Fintype L] {h : ℕ}
 
 variable (H₁ : ReachedGaussianTarget R E₀)
 
+private local instance roomCommonBody_compact (x : M) :
+    CompactSpace (R x).packet.commonBody :=
+  isCompact_iff_compactSpace.mp
+    (materialProductBody_compact (R x).packet.arity _ (R x).compact)
+
 section ReachedPositivePacketSampling
 
 open Correction.Phase1

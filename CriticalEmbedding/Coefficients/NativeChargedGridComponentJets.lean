@@ -68,6 +68,11 @@ variable {L : Type*} [Fintype L] {h : ℕ}
 
 variable (H₁ : ReachedGaussianTarget R E₀)
 
+private local instance roomCommonBody_compact (x : M) :
+    CompactSpace (R x).packet.commonBody :=
+  isCompact_iff_compactSpace.mp
+    (materialProductBody_compact (R x).packet.arity _ (R x).compact)
+
 /-- The continuous half of the broad physical component test at the prescribed
 time scale. Its scalar price includes both operator arguments and the
 same linear strain used by the MTJ mean constructor. -/
