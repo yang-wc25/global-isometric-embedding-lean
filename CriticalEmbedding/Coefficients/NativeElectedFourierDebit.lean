@@ -47,9 +47,19 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -247,9 +257,9 @@ private theorem elect_debit_at_radius
           NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v :=
   Exists.elim h fun V hV =>
   Exists.elim hV fun B' hB =>
-  Exists.elim hB fun _ ⟨op, slab, _, sm, norm, _, _, comp, sp, atlas, ha⟩ =>
+  Exists.elim hB fun _ ⟨op, slab, _, sm, norm, _, _, hcomp, sp, atlas, ha⟩ =>
   Exists.elim ha fun a ⟨ha₀, current⟩ =>
-  ⟨V, B', op, slab, sm, norm, comp, sp,
+  ⟨V, B', op, slab, sm, norm, hcomp, sp,
     fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
       electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
         ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse,

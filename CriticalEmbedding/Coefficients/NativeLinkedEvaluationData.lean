@@ -127,7 +127,7 @@ local notation "wire" => linkedCalibration (f:=f) (lo:=lo) (hi:=hi) (code:=code)
 include S in
 /-- The paired filtrations use the two previously calibrated entries at
 each vertex, with the full parameter neighborhood of the chosen link. -/
-def linkedEvaluations : LinkedCalibration.Evaluations (wire) :=
+def linkedEvaluations :=
   linkedCalibrationEvaluations (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
     sys₂

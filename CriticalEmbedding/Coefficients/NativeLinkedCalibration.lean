@@ -384,13 +384,7 @@ open NestedFlagTransport SignedNormalTotalHomotopy
 local notation "JM" => MatchedNormalCarriers.Index τ υ φ inclP F
 
 include S in
-private def linkedCalibrationPack :
-    Σ' (cal : LinkedCalibration L JM JJ),
-      ∀ (large : calLargeSystem (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)),
-      calLargeVertex (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) large →
-      cal.Evaluations :=
+private def linkedCalibrationPack :=
   linkedCalibrationWithEval
     (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
@@ -402,22 +396,16 @@ private def linkedCalibrationPack :
 include S in
 /-- Specialize the calibrated pair once. The target label of a link can be
 strictly larger than the original matched room. -/
-def linkedCalibration : LinkedCalibration L JM JJ :=
+def linkedCalibration :=
   (linkedCalibrationPack (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S).1
 
 include S in
 /-- Attach a calibrated full flag system directly to `linkedCalibration`
 in the same instance context, avoiding cross-module bridge unfolding. -/
-def linkedCalibrationEvaluations
-    (large : calLargeSystem (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S))
-    (vb : calLargeVertex (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) large) :
-    LinkedCalibration.Evaluations (linkedCalibration (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) :=
+def linkedCalibrationEvaluations :=
   (linkedCalibrationPack (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S).2 large vb
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S).2
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
