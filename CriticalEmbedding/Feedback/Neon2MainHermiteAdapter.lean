@@ -355,8 +355,8 @@ theorem enlargedBand0AttenuatedStage_of_weighted_hermite
     weighted_driven_harmonic_complete_split_package (q := q) j dual basis site phase wave G r m₀
       rawRates cost cover rooms origin mesh cellIdx uniqueCell sourceBody charged lossBound R_harm
       grade_hi P_out hgrade_ge freq K_slow C_err γ_err hmovGate herrGate solves
-  have hJle : max (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) t.castSucc + 2) N_out ≤ grade_hi + 2 :=
-    max_le (Nat.add_le_add_right hgrade_ge 2) hNle
+  have hJle : max (quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) t.castSucc + 2) N_out ≤ grade_hi + 2 := by
+    omega
   refine ⟨⟨⟨harm, p, hsingle, hbill, hwin⟩, ?_, ?_⟩⟩
   · intro a ha key hmem
     have hkeyEq : key = (solves a ha).key := by
