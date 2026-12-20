@@ -8,9 +8,11 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
+set_option profiler true
+set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -136,6 +138,13 @@ namespace MatchedEnergyRoom
 set_option backward.isDefEq.respectTransparency true
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
+attribute [local irreducible]
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
+  originalIntegerHeld originalMaskedOptional originalFourierResidual
+  angularPolynomialValue solvedScalarFamily
+  Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 -- Skip the expensive unused-section diagnostic on these dependent physical types.
 set_option linter.unusedSectionVars false
 
@@ -174,7 +183,5 @@ theorem fullPrimitive_flip (w : X₂) : prim₂ (υ w)= -prim₂ w :=
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S w
 
 end MatchedEnergyRoom
-
-#print axioms MatchedEnergyRoom.fullPrimitive_flip
 
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

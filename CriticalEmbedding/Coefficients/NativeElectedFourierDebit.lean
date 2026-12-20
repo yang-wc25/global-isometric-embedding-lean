@@ -11,7 +11,7 @@ same material point and integer characters. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 set_option backward.isDefEq.respectTransparency false
@@ -40,6 +40,43 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+section DebitPack
+
+private theorem elect_debit_lift
+    {Endp : ℝ → Type*} {Rad : Type*} {PRad1 PRad2 : Rad → Prop}
+    {VTy BTy QTy WTy : Type*}
+    {P1 P2 P4 P5 P6 : ℝ → Rad → VTy → BTy → Prop}
+    {P3 P7 : ℝ → Rad → VTy → BTy → ℝ → Prop}
+    {P8 : ∀ ε', Endp ε' → Rad → VTy → BTy → Prop}
+    {S : ℝ → Rad → VTy → BTy → Prop}
+    {Pay : ∀ ε' R V B, S ε' R V B → Prop}
+    {A : ℝ → Rad → VTy → BTy → Prop}
+    {Ball : ℝ → QTy → Prop}
+    {C1 C2 C3 C4 : ℝ → Rad → VTy → BTy → QTy → WTy → Prop}
+    (h : ∃ η : ℝ, 0 < η ∧ ∀ ε' ∈ Ioc 0 η, ∃ E : Endp ε',
+      ∀ R : Rad, PRad1 R → PRad2 R →
+        ∃ (V : VTy) (B : BTy) (L : ℝ),
+          P1 ε' R V B ∧ P2 ε' R V B ∧ P3 ε' R V B L ∧ P4 ε' R V B ∧ P5 ε' R V B ∧
+          P6 ε' R V B ∧ P7 ε' R V B L ∧ P8 ε' E R V B ∧ S ε' R V B ∧ A ε' R V B ∧
+          ∃ a : ℝ, 0 < a ∧ ∀ q, Ball a q → ∀ v,
+            C1 ε' R V B q v ∧ C2 ε' R V B q v ∧ C3 ε' R V B q v ∧ C4 ε' R V B q v)
+    (hPay : ∀ ε' R V B (sp : S ε' R V B), Pay ε' R V B sp) :
+    ∃ η : ℝ, 0 < η ∧ ∀ ε' ∈ Ioc 0 η, ∃ E : Endp ε',
+      ∀ R : Rad, PRad1 R → PRad2 R →
+        ∃ (V : VTy) (B : BTy),
+          P1 ε' R V B ∧ P2 ε' R V B ∧ P4 ε' R V B ∧ P5 ε' R V B ∧
+          P8 ε' E R V B ∧
+          ∃ sp : S ε' R V B, Pay ε' R V B sp ∧ A ε' R V B ∧
+          ∃ a : ℝ, 0 < a ∧ ∀ q, Ball a q → ∀ v, C4 ε' R V B q v := by
+  obtain ⟨η, hη, choose⟩ := h
+  refine ⟨η, hη, fun ε' he => ?_⟩
+  obtain ⟨E, elect⟩ := choose ε' he
+  refine ⟨E, fun R hR1 hR2 => ?_⟩
+  obtain ⟨V, B, _, h1, h2, _, h4, h5, _, _, h8, sp, hA, a, ha, hC⟩ := elect R hR1 hR2
+  exact ⟨V, B, h1, h2, h4, h5, h8, sp, hPay ε' R V B sp, hA, a, ha, fun q hq v => (hC q hq v).2.2.2⟩
+
+end DebitPack
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -212,48 +249,6 @@ def ElectedFourierMeanAt : Prop :=
     T.RowSeparation H ∧ T.install H=H ∧
       ∀ «λ₀» x (u v : TangentSpace IM x),H.family «λ₀» x u v=T.meanValue H «λ₀» x u v
 
-attribute [local irreducible] nativeGoodPairArrow NativePhysicalSprayAt
-  NativeMovingKernelAtlas NativeCurrentKernelGraph NativeExactHeldWindow
-  SmallEndpoint.weak originalIntegerHeld heldProjection allFourRankThree
-
-private theorem elect_graphs_with_elected_debit_raw
-    (hn : 100≤n) (sep : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
-    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j)) (hinner : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d j))
-    (win : NativeExactHeldWindow «D» raw z m ρ sf θ d ds b g lo hi δ C code) :
-    ∃ η : ℝ,0<η ∧ ∀ ε'∈Ioc 0 η,∃ E : Endp ε',
-      ∀ R : OldLine n → M×ℝ → ℝ,(∀ i,ContMDiff IS 𝓘(ℝ,ℝ) ∞ (R i)) →
-        (∀ i (y : Slo),0<R i (y.1,y.2.val)) →
-        ∃ (V : Set (M×ℝ)) (B' : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lo hi ⊆ V ∧
-          ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
-          (∀ y∈V,∀ i,(∀ u,energyColumnOperator (B' y i) u∈Nrm y.1) ∧ ‖B' y i‖=R i y) ∧
-          (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
-              (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier
-              (fun i => R i (y.1,y.2.val))))) ∧
-          ∃ spray' : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord R B',
-            (ElectedFourierMeanAt «D» raw z m ρ sf θ d ds ε' δ C code seed ord R B' spray') ∧
-            NativeMovingKernelAtlas «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
-            ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
-              NativeCurrentKernelGraph «D» raw z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v :=
-  let ⟨η, hη, choose⟩ := elect_original_kernel_graphs (b := b) («D» := «D»)
-    (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
-    (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
-    ord hn href imm hf hflag hsite hinner win
-  ⟨η, hη, fun ε' he =>
-    let ⟨E, elect⟩ := choose ε' he
-    ⟨E, fun R smooth posR =>
-      let ⟨V, B', _, h1, h2, _, h4, h5, _, _, h8, sp, hA, a, ha, hC⟩ := elect R smooth posR
-      ⟨V, B', h1, h2, h4, h5, h8, sp,
-        fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
-          electedFourierTable_mean «D» raw z m ρ sf θ d ds ε' δ C code seed ord R B' sp
-            ordRatio pRatio tRatio strength pAmp pEnergy hn sep q pulse,
-        hA, a, ha, fun q hq v => (hC q hq v).2.2.2⟩⟩⟩
-
-attribute [local irreducible] ElectedFourierMeanAt
-
 variable (drop : ℕ) (f₀ : «D».Inputs → M → ℝ)
   (t₀ : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
   (sw : Fin 2 → M → ℝ)
@@ -287,7 +282,13 @@ theorem elect_graphs_with_elected_debit
             ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
               NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v :=
   let ⟨hn', sep⟩ := candidate.2.2.2.2.2
-  elect_graphs_with_elected_debit_raw b «D» actual z m ρ sf θ d ds δ C code seed g ord
-    hn' sep href imm hf hflag hsite hinner win
+  elect_debit_lift
+    (elect_original_kernel_graphs (b := b) («D» := «D»)
+      (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
+      (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
+      ord hn href imm hf hflag hsite hinner win)
+    (fun ε' R _ B' sp q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
+      electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
+        ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse)
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
