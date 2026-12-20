@@ -978,7 +978,7 @@ theorem ReachedGaussianTarget.paid_masked_position (order j:ℕ) (C:ℝ) (i:↥E
   have cpos:0≤cost s:=physicalGroundTaylorFee_nonneg _ _ _ _ _ _ mpos positive _ _ _ _ _
   refine ⟨regular,mul_nonneg (pow_nonneg (div_nonneg dd.le v.property.le) _) cpos,?_⟩
   intro l enough z hz
-  simpa only [cost,physicalGroundTaylorFee,diff,k,d,ν,mul_assoc] using bound z hz l enough
+  simpa only [cost,physicalGroundTaylorFee,diff,k,d,ν,integratedSlotError,G,row,mul_assoc] using bound z hz l enough
 
 /-- Both physical bands carry the originally purchased normalized
 amplitude, including its two differential terms. All four mask prices
@@ -1141,14 +1141,17 @@ theorem ReachedGaussianTarget.padded_physical_position (order p j:ℕ) (hj:j≤p
   apply (mul_le_mul_of_nonneg_left (paid.2 l hl z hz) (pow_nonneg hd _)).trans
   rw [Finset.mul_sum]
   change _≤(d/(w:ℝ))^(p+5)*((1+mass*density)*∑s:Fin 4,K s)
-  rw [←mul_assoc,Finset.mul_sum]
+  rw [show (d/(w:ℝ))^(p+5)*((1+mass*density)*∑s:Fin 4,K s) =
+      ∑s:Fin 4, ((d/(w:ℝ))^(p+5)*(1+mass*density))*K s by
+    rw [←mul_assoc, Finset.mul_sum]]
   apply Finset.sum_le_sum
   intro s _
+  dsimp only
   rw [compare s]
   calc
     _ = (d^j*d^(maskedMomentDegree s-maskedCutDerivativeCount s)*(d/(w:ℝ))^(maskedCutDerivativeCount s)*
       (d/(w:ℝ))^(q+4-maskedMomentDegree s+1)*max 1 (mass*(density/scale)))*K s:=by
-        dsimp only [K]
+        dsimp only [K,d,mask]
         ring
     _ ≤ _ := mul_le_mul_of_nonneg_right (factor s) (Knn s)
 
