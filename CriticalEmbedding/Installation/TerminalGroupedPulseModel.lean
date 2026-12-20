@@ -250,6 +250,8 @@ local notation "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
   (carriedTerminalWindow (terminalFourierChartData table (pull i)) (terminalDebitChartData H₁ (pull i))
     (fun y => lastLift ((pull i) y)) id id (fun j => paidPhase j ∘ (pull i)) (fun j => paidStrength j ∘ (pull i))
     (pre ∘ (pull i)) (startAt i win fund rad))
+local notation "Pheight" => criticalHeightReadout n h₇
+local notation "path" => nativeInstalledHistory innerData paidCols physicalGraph width alphaRatios pulseWidth αp Fout
 
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
@@ -504,8 +506,8 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
   have domain : V ⊆ w₀.domain := fun _ hy => sub (H.valid.material hy)
   have toTarget : MapsTo w.point w.domain e.target :=
     fun y hy => U.patch_target i (sub (H.valid.material hy))
-  have before : path (bCount+1)=pre := by exact if_pos le_rfl
-  have after : path (bCount+1+1)=Fout := by exact if_neg (by omega)
+  have before : path (bCount+1)=pre := if_pos le_rfl
+  have after : path (bCount+1+1)=Fout := if_neg (Nat.not_succ_le_self _)
   have slopeAt : fullSl (bCount+1)=w.μ := if_pos rfl
   have previous : (HS.previousWidth:ℝ)=(pulseWidth:ℝ) := by
     have sameRatio : (terminalWidth:ℝ)/(HS.previousWidth:ℝ) =
@@ -919,7 +921,6 @@ theorem native_zero_slice_supplies_grouped_seed
     apply ContinuousLinearMap.ext
     intro u
     have z0 := congrArg (fun K : FourEnergy →L[ℝ] Amb => K u) (zeroAt ys ((sprayLabel n).symm l))
-    rw [Equiv.apply_symm_apply] at z0
     change (referenceNormalSprayGlobalFamily f Prod.fst (fun _ _ => 1) (fun _ _ => 1)
       (fun i y => energyColumnOperator (B (y.1, (sprayPulse lowerₚ upperₚ orderₚ y.2 : ℝ)) ((sprayLabel n) i))) 0
       ys ((sprayLabel n).symm l)) u = A l u
@@ -1075,12 +1076,32 @@ theorem native_funded_model_on_material_mark
   have firstRead : actual = fullMarkRead mk names (seeds.basis a x) hx := by
     dsimp only [actual]
     rw [exactModel]
+    have hInv : originalModel i a center y =
+        (let inv := ((extChartAt IM c).symm : Model → M)
+         let point := fun y : Model => center+(terminalWidth:ℝ) • y
+         let frame := recipeTerminalFrame names innerData fraction inv point
+           (fun y => recipeCarriedAxes initialRef (seeds.original a) (realSt (bCount+1)) originalCarry (inv (point y)))
+           originalPulse
+         let packet := fundedCarriedMainPacket (terminalFourierChartData table inv)
+           (terminalDebitChartData H₁ inv) (fun v => originalSplit (inv v)) id
+         terminalTensorStressRead material
+           (frame.model strength point y+readTensor (frame.reader strength y)
+             (packetAcceleration packet center terminalWidth y))) :=
+      congrArg (fun (inv : Model → M) =>
+        let point := fun y : Model => center+(terminalWidth:ℝ) • y
+        let frame := recipeTerminalFrame names innerData fraction inv point
+          (fun y => recipeCarriedAxes initialRef (seeds.original a) (realSt (bCount+1)) originalCarry (inv (point y)))
+          originalPulse
+        let packet := fundedCarriedMainPacket (terminalFourierChartData table inv)
+          (terminalDebitChartData H₁ inv) (fun v => originalSplit (inv v)) id
+        terminalTensorStressRead material
+          (frame.model strength point y+readTensor (frame.reader strength y)
+            (packetAcceleration packet center terminalWidth y))) invEq
+    rw [hInv]
     apply ContinuousLinearMap.ext
     intro σ₀
     apply (EuclideanSpace.equiv (Fin qFrame) ℝ).injective
     funext k
-    dsimp only [i, nativeRoomOriginalModel, native_room_marked_operator]
-    rw [invEq]
     exact packetStressValues σ₀ k
   refine ⟨firstRead,?_⟩
   intro ord bas
