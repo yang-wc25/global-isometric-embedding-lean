@@ -69,7 +69,7 @@ def quarticComponentJet_of_eventuallyEq {f₁ f₂ : X → ℝ} {z : X} {k : ℕ
     QuarticComponentJet f₂ z k δ fee := by
   classical
   have hmem : {x | f₁ x = f₂ x} ∈ 𝓝 z := heq
-  obtain ⟨U, hUsub, hUopen, hzU⟩ := mem_nhds_iff.mp hmem
+  obtain ⟨U, hUsub, hUopen, hzU⟩ := _root_.mem_nhds_iff.mp hmem
   let W := jet.window ∩ U
   have hWopen : IsOpen W := jet.isOpen.inter hUopen
   have hzW : z ∈ W := ⟨jet.mem, hzU⟩
@@ -178,7 +178,7 @@ theorem observedVelocityWindow_of_local_phase_congr
         (site.chart o) y i := by
     rw [Filter.eventually_all]
     exact fun i => fullIntegerVelocityOperators_eventuallyEq_of_local_phase site φ₁ φ₂ wave P o z hzTgt hLocal i
-  obtain ⟨U, hUsub, hUopen, hzU⟩ := mem_nhds_iff.mp hAll
+  obtain ⟨U, hUsub, hUopen, hzU⟩ := _root_.mem_nhds_iff.mp hAll
   let O' := O ∩ U
   have hO'open : IsOpen O' := hOopen.inter hUopen
   have hzO' : z ∈ O' := ⟨hzO, hzU⟩
@@ -217,7 +217,7 @@ theorem letterAttenuatedVelocityWindow_of_local_phase_congr
         (site.chart o) y i := by
     rw [Filter.eventually_all]
     exact fun i => fullIntegerVelocityOperators_eventuallyEq_of_local_phase site φ₁ φ₂ wave P o z hzTgt hLocal i
-  obtain ⟨U, hUsub, hUopen, hzU⟩ := mem_nhds_iff.mp hAll
+  obtain ⟨U, hUsub, hUopen, hzU⟩ := _root_.mem_nhds_iff.mp hAll
   let O' := O ∩ U
   have hO'open : IsOpen O' := hOopen.inter hUopen
   have hzO' : z ∈ O' := ⟨hzO, hzU⟩
