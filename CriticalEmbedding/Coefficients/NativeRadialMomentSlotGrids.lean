@@ -135,7 +135,7 @@ theorem ReachedGaussianPartition.unit_radial_moment_slot
   obtain ⟨smooth,pricePos,charged⟩:=groundFixedWidthSlot_prices rate value positive
     ν (physical_band_radius par band).1 test slot J d legal density gain gp
   let tail:=Real.exp (-(rate/2)*‖Y‖^2)
-  have densityBound:|density|≤gain:=by rw [abs_of_nonneg (P.density a).property];exact le_max_right _ _
+  have densityBound:|density|≤gain:=by dsimp only [density]; rw [abs_of_nonneg (NNReal.coe_nonneg _)]; exact le_max_right _ _
   have price (θ:radialMomentBody arity) (t:ℝ) (ht:t∈Icc (0:ℝ) P.samplingRadius) (k:ℕ) (hk:k≤J):
       let mark:=P.sheetPolynomial a 1 (c,(P.original a).offset c+t • (read θ).val a) d
       ‖iteratedFDeriv ℝ k response ((mark.frequency,(mark.damping,(mark.chirp,
@@ -174,9 +174,11 @@ theorem ReachedGaussianPartition.unit_radial_moment_slot
     have wt:name.weight=density:=by
       change (Eᵣ.unitPacket Rᵣ order i a).density p*(unit.raw p).weight=density
       rw [(Eᵣ.unitPacket_cylinder Rᵣ order i a).2,wt₀,mul_one]
-    have tuple:(name.frequency,(name.damping,(name.chirp,(name.realCoeff 0,name.imagCoeff 0))))=
+    have tuple:(name.frequency,(name.damping,(name.chirp,(name.realCoeff (0:Fin 1),name.imagCoeff (0:Fin 1)))))=
         ((marked θ).frequency,((marked θ).damping,((marked θ).chirp,
           ((marked θ).realCoeff 0,(marked θ).imagCoeff 0)))):=by
+      change ((unit.raw p).frequency,((unit.raw p).damping,((unit.raw p).chirp,
+        ((unit.raw p).realCoeff (0:Fin 1),(unit.raw p).imagCoeff (0:Fin 1))))) = _
       exact congrArg (fun g:PolynomialMark (Fin 1) n (criticalDim n)=>
         (g.frequency,(g.damping,(g.chirp,(g.realCoeff 0,g.imagCoeff 0))))) raw
     have parEq:normalizedGroundParameter gain name=

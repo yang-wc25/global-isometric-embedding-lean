@@ -823,7 +823,7 @@ theorem ReachedGaussianPartition.unit_fixed_moment_slot
   obtain ⟨smooth,pricePos,charged⟩:=groundFixedWidthSlot_prices rate value positive
     ν (physical_band_radius par band).1 test slot J d legal density gain gp
   let tail:=Real.exp (-(rate/2)*‖Y‖^2)
-  have densityBound:|density|≤gain:=by dsimp only [density]; rw [abs_of_nonneg (P.density a).property]; exact le_max_right _ _
+  have densityBound:|density|≤gain:=by dsimp only [density]; rw [abs_of_nonneg (NNReal.coe_nonneg _)]; exact le_max_right _ _
   have price (θ:nativeMomentBody P.arity) (t:ℝ) (ht:t∈Icc (0:ℝ) P.samplingRadius) (k:ℕ) (hk:k≤J):
       let mark:=P.sheetPolynomial a 1 (c,(P.original a).offset c+t • θ.val a) d
       ‖iteratedFDeriv ℝ k response ((mark.frequency,(mark.damping,(mark.chirp,
@@ -937,7 +937,7 @@ theorem ReachedGaussianPartition.unit_powered_offset_price
     change |(E₀.unitPacket R order i a).density p*(unit.raw p).weight|≤_
     rw [(E₀.unitPacket_cylinder R order i a).2,wt,mul_one]
     dsimp only
-    rw [abs_of_nonneg ((R i.val).packet.density a).property]
+    rw [abs_of_nonneg (NNReal.coe_nonneg _)]
     exact le_max_right _ _
   have rad:d^ν=h^par.β:=((physical_band_radius par band).2.2 h hp).1
   have bound:=fixed_center_gaussian_observer_price menu rate value positive cut rfl rfl rfl
