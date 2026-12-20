@@ -132,6 +132,11 @@ attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealIma
 
 section Program
 
+set_option maxHeartbeats 30000
+set_option profiler true
+set_option profiler.threshold 50
+set_option diagnostics true
+
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
   {onto : Surjective (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm)} {τ : (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode (n := n) q,a) ha) imm).ker}
@@ -160,7 +165,7 @@ private theorem MaterialKernelPatch.RawSignedProgram.gaussianMatrices_eq_moving
   unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   exact dite_eq_left hx
 
-set_option maxHeartbeats 200000 in
+set_option maxHeartbeats 30000 in
 set_option linter.unusedVariables false in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
