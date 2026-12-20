@@ -61,7 +61,7 @@ def nativeAngularColumn {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
 def nativeAngularLocalMenu {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
     (O : Set Model) (onD : O ⊆ N.domain) (y : Model) {dim : ℕ}
     (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
-    (law : ∀ t, Measure (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
     (compact : ∀ t, IsCompact (body t))
     {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
     {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
@@ -79,7 +79,7 @@ def nativeAngularLocalMenu {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
 def nativeAngularSlot {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
     (O : Set Model) (onD : O ⊆ N.domain) (y : Model) {dim : ℕ}
     (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
-    (law : ∀ t, Measure (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
     (compact : ∀ t, IsCompact (body t))
     {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
     {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
