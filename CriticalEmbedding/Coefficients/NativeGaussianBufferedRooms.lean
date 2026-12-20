@@ -35,21 +35,6 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-section BufferedRoomsLift
-
-private theorem lift_and {P Q₁ Q₂ : Prop} (h : P ∧ Q₁) (f : Q₁ → Q₂) : P ∧ Q₂ :=
-  ⟨h.1, f h.2⟩
-
-private theorem lift_exists_and {α : Type*} {P Q₁ Q₂ : α → Prop}
-    (h : ∃ x, P x ∧ Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, P x ∧ Q₂ x :=
-  let ⟨x, hp, hq⟩ := h; ⟨x, hp, f x hq⟩
-
-private theorem lift_exists {α : Type*} {Q₁ Q₂ : α → Prop}
-    (h : ∃ x, Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, Q₂ x :=
-  let ⟨x, hq⟩ := h; ⟨x, f x hq⟩
-
-end BufferedRoomsLift
-
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -258,16 +243,22 @@ theorem elect_original_buffered_gaussian_rooms
                 OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds e δ C code width.le radius B imm q sign y) ∧
               ∀ order : ℕ, ∃ r κ price : ℝ, 0<r ∧ 0<κ ∧ 0<price ∧ ∀ sign : ℝ, sign=1 ∨ sign= -1 →
                 FiniteGaussianRooms b «D» raw z m ρ sf θ d ds e δ C code g width.le radius B imm q p
-                  sign order r κ price := by
-  refine lift_and (elect_original_signed_regular_directions b «D» raw z m ρ sf θ d ds δ C code seed g hn width.le
-      href imm hf hflag hsite hinner full numeric sw K O η installed upper hu) fun h => ?_
-  refine lift_exists_and h fun e h => ?_
-  refine lift_exists h fun κ h => ?_
-  refine lift_exists h fun E ⟨hκ, geom, hs, held, fields⟩ =>
-    ⟨hκ, geom, hs, held, fun radius rad hr => ?_⟩
-  rcases fields radius rad hr with ⟨V, B, op, slab, sm, norm, compare, spray, draw⟩
-  exact ⟨V, B, op, slab, sm, norm, compare, spray,
-    buffered_rooms_inner b «D» raw z m ρ sf θ d ds δ C code g ((le_max_right _ _).trans hn)
-      width imm hf hflag hsite hinner e hs held radius B spray draw⟩
+                  sign order r κ price :=
+  let h0 := elect_original_signed_regular_directions b «D» raw z m ρ sf θ d ds δ C code seed g hn width.le
+    href imm hf hflag hsite hinner full numeric sw K O η installed upper hu
+  let h1 := h0.2
+  let h2 := h1.choose_spec.2
+  let h3 := h2.choose_spec
+  let s := h3.choose_spec
+  ⟨h0.1, h1.choose, h1.choose_spec.1, h2.choose, h3.choose,
+    s.1, s.2.1, s.2.2.1, s.2.2.2.1,
+    fun radius rad hr =>
+      let f1 := s.2.2.2.2 radius rad hr
+      let f2 := f1.choose_spec
+      let t := f2.choose_spec
+      ⟨f1.choose, f2.choose, t.1, t.2.1, t.2.2.1, t.2.2.2.1, t.2.2.2.2.1, t.2.2.2.2.2.1,
+        buffered_rooms_inner b «D» raw z m ρ sf θ d ds δ C code g ((le_max_right _ _).trans hn)
+          width imm hf hflag hsite hinner h1.choose s.2.2.1 s.2.2.2.1 radius f2.choose t.2.2.2.2.2.1
+          t.2.2.2.2.2.2⟩⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -41,44 +41,14 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-section DebitPack
-
-private theorem lift_exists_and {α : Type*} {P Q₁ Q₂ : α → Prop}
-    (h : ∃ x, P x ∧ Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, P x ∧ Q₂ x :=
-  let ⟨x, hp, hq⟩ := h; ⟨x, hp, f x hq⟩
-
-private theorem lift_exists {α : Type*} {Q₁ Q₂ : α → Prop}
-    (h : ∃ x, Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, Q₂ x :=
-  let ⟨x, hq⟩ := h; ⟨x, f x hq⟩
-
-end DebitPack
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
-
-section StressFiberNorms
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-private abbrev debitModelNorm : NormedAddCommGroup (SymmetricSquare Model) := sqNorm (V := Model)
-private abbrev debitModelSpace : NormedSpace ℝ (SymmetricSquare Model) := inferInstance
-private abbrev debitModelFinite : FiniteDimensional ℝ (SymmetricSquare Model) := inferInstance
-end StressFiberNorms
-
-attribute [local instance] debitModelNorm debitModelSpace debitModelFinite
-attribute [local instance] oldNorm oldSpace oldFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -258,18 +228,27 @@ theorem elect_graphs_with_elected_debit
             (pay ε' R B' spray') ∧
             NativeMovingKernelAtlas «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
             ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
-              NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v := by
-  have ⟨hn', sep⟩ := candidate.2.2.2.2.2
-  refine lift_exists_and (elect_original_kernel_graphs (b := b) («D» := «D»)
-      (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
-      (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
-      ord hn href imm hf hflag hsite hinner win) fun η choose ε' he => ?_
-  refine lift_exists (choose ε' he) fun E elect R smooth posR => ?_
-  rcases elect R smooth posR with ⟨V, B', _, h1, h2, _, h4, h5, _, _, h8, sp, hA, a, ha, hC⟩
-  exact ⟨V, B', h1, h2, h4, h5, h8, sp,
-    fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
-      electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
-        ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse,
-    hA, a, ha, fun q hq v => (hC q hq v).2.2.2⟩
+              NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v :=
+  let sep : z.normalized (fundedTorusAxis n) ∈ separatedPublicNumbers hn :=
+    candidate.2.2.2.2.2.choose_spec
+  let h0 := elect_original_kernel_graphs (b := b) («D» := «D»)
+    (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
+    (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
+    ord hn href imm hf hflag hsite hinner win
+  ⟨h0.choose, h0.choose_spec.1, fun ε' he =>
+    let h1 := h0.choose_spec.2 ε' he
+    ⟨h1.choose, fun R smooth posR =>
+      let h2 := h1.choose_spec R smooth posR
+      let h3 := h2.choose_spec
+      let h4 := h3.choose_spec
+      let s := h4.choose_spec
+      let ha := s.2.2.2.2.2.2.2.2.2.2
+      ⟨h2.choose, h3.choose, s.1, s.2.1, s.2.2.2.1, s.2.2.2.2.1,
+        s.2.2.2.2.2.2.2.1, s.2.2.2.2.2.2.2.2.1,
+        fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
+          electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R h3.choose
+            s.2.2.2.2.2.2.2.2.1 ordRatio pRatio tRatio strength pAmp pEnergy hn sep q pulse,
+        s.2.2.2.2.2.2.2.2.2.1,
+        ha.choose, ha.choose_spec.1, fun q hq v => (ha.choose_spec.2 q hq v).2.2.2⟩⟩⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
