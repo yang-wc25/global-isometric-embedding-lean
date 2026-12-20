@@ -11,6 +11,7 @@ coordinates.
 
 noncomputable section
 set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 240000
 set_option maxRecDepth 8192
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -99,6 +100,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
+-- Match the `ContinuousLinearMap.toNormedAddCommGroup` instance baked into
+-- cached `RawSignedProgram` definitions (`NativeGaussianChartElection`,
+-- `NativeOriginalOrdinaryOpening`, `NativeGaussianUnitWitness`).
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -132,10 +137,7 @@ attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealIma
 
 section Program
 
-set_option maxHeartbeats 30000
-set_option profiler true
-set_option profiler.threshold 50
-set_option diagnostics true
+set_option maxHeartbeats 150000
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
@@ -165,7 +167,7 @@ private theorem MaterialKernelPatch.RawSignedProgram.gaussianMatrices_eq_moving
   unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   exact dite_eq_left hx
 
-set_option maxHeartbeats 30000 in
+set_option maxHeartbeats 150000 in
 set_option linter.unusedVariables false in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/

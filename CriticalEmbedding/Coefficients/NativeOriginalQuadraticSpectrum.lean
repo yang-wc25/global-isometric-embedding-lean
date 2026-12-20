@@ -6,7 +6,7 @@ with the prescribed spectral ratio. The compact analytic quadratic chart
 is centered at that same ordinary point. -/
 
 noncomputable section
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 250000
 set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -130,6 +130,7 @@ end Spectrum
 
 section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -317,6 +318,7 @@ section PhysicalMarks
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 set_option backward.isDefEq.respectTransparency true
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
