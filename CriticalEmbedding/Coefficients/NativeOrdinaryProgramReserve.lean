@@ -229,14 +229,11 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
         (L.u j w) (L.right j w) (L.left j w)) :=
     Eq.mp (congrArg GoodGaussianPair (L.gaussianMatrices_eq_plain w hx j names normal basis)) good
   have hBall := norm_ball_of_nhds_zero_clm Tang test keep
-  revert hOpen hGood
   unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
-  generalize L.u j w = u0
-  generalize L.right j w = r0
-  generalize L.left j w = l0
-  intro hOpen hGood
-  exact P.group_reserve_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    u0 r0 l0 names normal basis hOpen test hBall hGood
+  intro u τ' nat cot k K
+  have hRes := P.group_reserve_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    u (L.right j w) (L.left j w) names normal basis hOpen test hBall hGood
+  exact hRes
 
 end Program
 end MaterialPatchProofs
