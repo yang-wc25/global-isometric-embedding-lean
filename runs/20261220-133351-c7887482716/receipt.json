@@ -1,0 +1,61 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "neon2-cpu-1-1797773631821",
+  "timestamp_utc": "2026-12-20T13:39:21Z",
+  "commit_sha": "9d38af362a49e29bf9c73fdd40b4afa71f0dc655",
+  "worker_session": "neon2-cpu-1",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "Google Colab High-RAM (cpus=2 ram=12Gi)",
+  "sync_stats": {
+    "mode": "diff",
+    "written": 81,
+    "removed": 19
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2MainDrivenStages",
+    "CriticalEmbedding.Feedback.Neon2MainStageCSetup"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2MainDrivenStages.lean": {
+      "bytes": 39465,
+      "git_blob_sha": "0ec2c777c32ea371f9f0e1b7da585dc744a79fc9"
+    },
+    "CriticalEmbedding/Feedback/Neon2MainStageCSetup.lean": {
+      "bytes": 59346,
+      "git_blob_sha": "616a1a97948055724c64c88dedd869fc1577090c"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2MainDrivenStages CriticalEmbedding.Feedback.Neon2MainStageCSetup",
+      "exit_code": 1,
+      "duration_sec": 312.03,
+      "output_bytes": 3099509
+    }
+  ],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 353.63
+}
