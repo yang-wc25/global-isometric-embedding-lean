@@ -16,7 +16,7 @@ namespace CriticalEmbedding.Coefficients.NestedEvaluationVertices
 
 open CategoryTheory CategoryTheory.Limits Set Function Filter
 open NestedNormalFlags NestedFlagTransport NormalChains LocalRelativeHomology
-  SignedSubspaceChains SignedSingular SignedNormalChainComparison
+  NormalHomologyCostalk SignedSubspaceChains SignedSingular SignedNormalChainComparison
   OriginalNormalProductComparison NormalThomCoverCone CostalkFlagProducts
   SingularSubdivision.Realization SignedNormalTotalHomotopy
   MatchedNormalCarriers MatchedRoomEntryTransport RetainedThomHomology
@@ -309,8 +309,8 @@ theorem retainedOfReadingSquare {d₀ : ReadingSquare}
       (NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB) k)) :
     IsIso ((LocalRelativeHomology.integral (d₀.k + k)).map
       (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres)) := by
-  letI := hL
-  letI := hW
+  haveI := hL
+  haveI := hW
   subst hA
   exact retainedOfHomotopy
     (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres) d₀.k k

@@ -16,8 +16,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
-set_option profiler true
-set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -39,7 +37,7 @@ open CategoryTheory CategoryTheory.Limits NestedNormalFlags MatchedNormalCarrier
 private theorem offBelowOf {A : SingularChainComparison.IntMod}
     {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {c k : ℕ} (pos : 0 < c) (dim : Module.finrank ℝ V = c) (below : k < c)
-    (iso : A ≅ (LocalRelativeHomology.integral k).obj (NormalHomologyDegrees.normalPair V)) :
+    (iso : A ≅ (LocalRelativeHomology.integral k).obj (LocalRelativeHomology.normalPair V)) :
     IsZero A :=
   IsZero.of_iso (NormalHomologyDegrees.original_off V c pos dim k below.ne) iso
 
