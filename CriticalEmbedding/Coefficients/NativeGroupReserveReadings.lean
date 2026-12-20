@@ -144,8 +144,9 @@ private theorem nhds_zero_of_norm_ball {X : Type*} [NormedAddCommGroup X] [Norme
     (hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : X)‖ < r → ∀ g : Prop, g → test z g) :
     ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g := by
   obtain ⟨r, hr, h⟩ := hball
-  exact Metric.mem_nhds_iff.mpr ⟨r, hr, fun z hz => h z (by
-    simpa only [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] using hz)⟩
+  refine Metric.mem_nhds_iff.mpr ⟨r, hr, fun z hz => h z ?_⟩
+  rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at hz
+  exact hz
 
 /-- Program-independent statement of the ordinary reserve at one marked group,
 matching `RawSignedProgram.ordinaryReserveWhere` definitionally when specialized. -/

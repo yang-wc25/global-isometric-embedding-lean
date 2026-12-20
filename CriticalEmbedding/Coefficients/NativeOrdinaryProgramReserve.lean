@@ -45,8 +45,9 @@ private theorem norm_ball_of_nhds_zero {X : Type*} [NormedAddCommGroup X] [Norme
     (keep : ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g) :
     ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : X)‖ < r → ∀ g : Prop, g → test z g := by
   obtain ⟨r, hr, h⟩ := Metric.mem_nhds_iff.mp keep
-  exact ⟨r, hr, fun z hz => h (by
-    simpa only [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] using hz)⟩
+  refine ⟨r, hr, fun z hz => h ?_⟩
+  rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right]
+  exact hz
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
