@@ -86,6 +86,13 @@ def transportRightOperator {d₀ : ReadingSquare}
   cases hυ; cases hH; cases hq; cases hv; cases hB
   exact right w
 
+theorem transportRightOperator_rfl {d₀ : ReadingSquare}
+    {W : Type} {hW : Preorder W} {B₁ : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    (right : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B₁ w).val.1 (B₁ w).property) d₀.k (region d₀.υ d₀.H (B₁ w))) :
+    transportRightOperator (⟨rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl⟩ :
+      ReadingSquareBridge d₀ d₀.Y d₀.Q d₀.υ d₀.H d₀.q d₀.v) (HEq.rfl : HEq B₁ B₁) right = right :=
+  funext fun _ => rfl
+
 def linkedCalibrationOfBridged {d₀ : ReadingSquare}
     (hSmall : d₀.readA)
     {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
@@ -141,7 +148,8 @@ def linkedCalibrationOfBridged {d₀ : ReadingSquare}
     rightReads := by
       rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
       cases hυ; cases hH; cases hq; cases hv; cases hB
-      simpa only [transportRightOperator] using rightReads
+      rw [transportRightOperator_rfl]
+      exact rightReads
     changeRoom := fun l x hx =>
       linkedCal_changeRoom d₀ (r l) (B₁ (s l)).val.2 (largeInB l)
         (fun _ hy => largeInB l ((d₀.rooms (r l)).parameter_maps hy)) x hx

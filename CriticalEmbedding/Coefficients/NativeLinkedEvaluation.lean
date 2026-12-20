@@ -84,7 +84,10 @@ private def evaluationsOfBridged {d₀ : ReadingSquare}
   refine ⟨small, transportLargeSystem br hB large, va, ?_⟩
   rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
   cases hυ; cases hH; cases hq; cases hv; cases hB
-  simpa only [transportLargeSystem, transportRightOperator] using vb
+  have hL_eq : transportLargeSystem (⟨rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl⟩ :
+      ReadingSquareBridge d₀ d₀.Y d₀.Q d₀.υ d₀.H d₀.q d₀.v) (HEq.rfl : HEq B₁ B₁) large = large := rfl
+  rw [hL_eq, transportRightOperator_rfl]
+  exact vb
 
 end AbstractLinkedEvaluations
 
