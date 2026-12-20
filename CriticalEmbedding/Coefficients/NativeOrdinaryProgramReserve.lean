@@ -1,10 +1,13 @@
 import CriticalEmbedding.Coefficients.NativeGroupReserveReadings
+import CriticalEmbedding.Coefficients.NativeOrdinaryProgramOpening
 
 /-!
-# Non-2100 specialization of `groupReserveAt_of_opening` to `ordinaryReserveWhere`
+# An ordinary interval on the original winning group
 
-Matches `NativeGroupReserveReadings` and `NativeOrdinarySpectrumData` with zero
-`2100` `ContinuousLinearMap` override.
+Combines the non-2100 `groupReserveAt_of_opening` (`NativeGroupReserveReadings`)
+with the 2100 `RawSignedProgram` opening and Gaussian matrix bridges
+(`NativeOrdinaryProgramOpening`), passing the angular neighborhood across the
+boundary via a norm ball so no `TopologicalSpace (Model →L[ℝ] ℝ)` diamond occurs.
 -/
 
 noncomputable section
@@ -36,6 +39,14 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+private theorem norm_ball_of_nhds_zero {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) (test : ↥S → Prop → Prop)
+    (keep : ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : X)‖ < r → ∀ g : Prop, g → test z g := by
+  obtain ⟨r, hr, h⟩ := Metric.mem_nhds_iff.mp keep
+  exact ⟨r, hr, fun z hz => h (by
+    simpa only [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] using hz)⟩
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -99,8 +110,6 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
-set_option profiler true
-set_option profiler.threshold 50
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -133,7 +142,7 @@ attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealIma
 
 section Program
 
-set_option maxHeartbeats 150000
+set_option maxHeartbeats 250000
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
@@ -151,19 +160,7 @@ variable {b P}
 
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
-theorem MaterialKernelPatch.RawSignedProgram.groupReserveAt_to_ordinaryReserveWhere
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
-    (w : Z) (hx : w.1 ∈ P.rawSource) (j : G) {h e : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
-    (basis : Module.Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1))
-    (test : ↥Tang → Prop → Prop)
-    (paid : P.groupReserveAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-      (L.u j w) (L.right j w) (L.left j w) names normal basis test) :
-    L.ordinaryReserveWhere w hx j names normal basis test :=
-  paid
-
-theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_of_moving
+private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_of_moving
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1 ∈ P.rawSource) (j : G) {h e : ℕ}
     (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
@@ -177,14 +174,35 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_of_moving
       (P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
         (L.u j w) (L.right j w) (L.left j w))) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test :=
-  L.groupReserveAt_to_ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test
-    (P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-      (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test hball good)
+  P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test hball good
 
+section With2100
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+set_option linter.unusedVariables false in
+/-- Apply the physical opening and the two table identifications to
+this mark before restricting the angular neighborhood. -/
+theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource) (j : G)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) {h e : ℕ}
+    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
+    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
+    (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
+    (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
+    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test :=
+  L.ordinary_reserve_of_moving w hx j names normal basis
+    (L.program_groupOpening w hw hx j schur) test
+    (norm_ball_of_nhds_zero Tang test keep)
+    (Eq.mp (congrArg GoodGaussianPair
+      (L.gaussianMatrices_eq_moving w hx j names normal basis)) good)
+
+end With2100
 end Program
 end MaterialPatchProofs
 
-#print axioms MaterialKernelPatch.RawSignedProgram.groupReserveAt_to_ordinaryReserveWhere
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_reserve_of_moving
+#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

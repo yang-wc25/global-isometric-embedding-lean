@@ -10,7 +10,6 @@ into `reserve_of_physical_opening_from_scalar`. -/
 noncomputable section
 set_option cleanup.letToHave false
 set_option synthInstance.maxSize 4096
-set_option synthInstance.maxHeartbeats 240000
 set_option maxRecDepth 8192
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -140,6 +139,14 @@ def GoodGaussianPair {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J] [Deci
 
 attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag
 
+private theorem nhds_zero_of_norm_ball {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) (test : ↥S → Prop → Prop)
+    (hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : X)‖ < r → ∀ g : Prop, g → test z g) :
+    ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g := by
+  obtain ⟨r, hr, h⟩ := hball
+  exact Metric.mem_nhds_iff.mpr ⟨r, hr, fun z hz => h z (by
+    simpa only [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] using hz)⟩
+
 /-- Program-independent statement of the ordinary reserve at one marked group,
 matching `RawSignedProgram.ordinaryReserveWhere` definitionally when specialized. -/
 def MaterialKernelPatch.groupReserveAt
@@ -218,10 +225,8 @@ theorem MaterialKernelPatch.groupReserveAt_of_opening
       names (normal x) (basis x) test := by
   unfold MaterialKernelPatch.groupReserveAt
   intro s C' W' Y R Tang frame enc τ' nat cot k K
-  have keep : ∀ᶠ z in 𝓝 (0 : ↥Tang), ∀ g : Prop, g → test z g := by
-    obtain ⟨r, hr, h⟩ := hball
-    exact Metric.mem_nhds_iff.mpr ⟨r, hr, fun z hz => h z (by
-      simpa only [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] using hz)⟩
+  have keep : ∀ᶠ z in 𝓝 (0 : ↥Tang), ∀ g : Prop, g → test z g :=
+    nhds_zero_of_norm_ball (plane ⊓ pivot.read.ker) test hball
   let km := μ x
   let polar := fun (v₁ v₂ : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
     HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v₁ v₂
