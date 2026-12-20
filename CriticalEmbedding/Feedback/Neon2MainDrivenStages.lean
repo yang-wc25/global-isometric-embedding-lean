@@ -228,6 +228,32 @@ private lemma band_scale_le_coarse {n r : ℕ} {h : ℝ} (hh : 0 < h) (hh1 : h �
   have hpow1 : h ^ blockExponent r ≤ 1 := Real.rpow_le_one hh.le hh1 hePos.le
   exact ⟨Real.sqrt_le_sqrt hpowLe, (Real.sqrt_le_sqrt (hpowLe.trans hpow1)).trans_eq Real.sqrt_one⟩
 
+private lemma site_atlas_win_congr
+    {n q : ℕ} {M : Type uM} {«ι» : Type uI}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [Fintype «ι»] [DecidableEq «ι»]
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis (Fin n) ℝ (E n))
+    (r m₀ L₂ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
+    (P_U P_V P_Z : ForcingSeedRate) (i : Fin 3) (C_U C_V C_Z : ℝ)
+    {A₁ A₂ : BufferedScalarAtlas «ι» n M}
+    (w₁ : MixedPriceGeometry A₁) (w₂ : MixedPriceGeometry A₂)
+    (hA : A₁ = A₂) (hw : w₁.window = w₂.window) :
+    pricedGridParameters (κ := Reg) (q := q) j dual basis A₁ w₁ r m₀ rawRates costBook =
+      pricedGridParameters (κ := Reg) (q := q) j dual basis A₂ w₂ r m₀ rawRates costBook ∧
+    costBook.physicalAtlasPrices A₁ w₁.window w₁.closed w₁.inside r m₀ =
+      costBook.physicalAtlasPrices A₂ w₂.window w₂.closed w₂.inside r m₀ ∧
+    weightedHermiteFoldedSourceCoeff j A₁ w₁ L₂ P_U P_V P_Z i C_U C_V C_Z =
+      weightedHermiteFoldedSourceCoeff j A₂ w₂ L₂ P_U P_V P_Z i C_U C_V C_Z := by
+  subst hA
+  cases w₁
+  cases w₂
+  dsimp only at hw
+  subst hw
+  exact ⟨rfl, rfl, rfl⟩
+
 /-- **Unified Pre-State Weighted Hermite Stage Constructor (`exists_weighted_stage_solves_of_keyWitness`)**:
 Computes ONE book-independent `(K_slow, entryCap)` and, for ANY `(rawRates, costBook)` matching
 `par`, ONE `(C_err, stageCap)` simultaneously discharging `hmovGate`, `herrGate`, AND every single-letter
@@ -401,16 +427,19 @@ theorem exists_weighted_stage_solves_of_keyWitness
     hAcmp hCmp hcarry par.beta_pos.le hLadder1 hLadder2 hRinLeOut hSuppLeOut
     hOutLeW hCollarCell hCollarOut (mixedGridCell G.labels a) o c P.window
     hballs.1 hballs.2.1 hWinObs (hPalHit (mixedGridCell G.labels a) key hkeyPal)
+  have hcongr := site_atlas_win_congr (q := q) j dual basis r m₀ L₂ rawRates costBook
+    P_U P_V P_Z i C_U C_V C_Z ⟨site.window, site.closed, site.inside⟩ win hatlas hwin
   have hparSite : pricedGridParameters (κ := Reg) (q := q) j dual basis site.atlas
-      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; exact hparBook
+      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par :=
+    hcongr.1.trans hparBook
   have hbookSite : prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j dual basis m₀ depthG
       rates (costBook.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀)
       (nativeGridCountRate «ι» n) = book := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; rfl
+    dsimp only [book, prices]
+    rw [hcongr.2.1]
   have hCrowSite : weightedHermiteFoldedSourceCoeff j site.atlas
-      ⟨site.window, site.closed, site.inside⟩ L₂ P_U P_V P_Z i C_U C_V C_Z = C_row := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; rfl
+      ⟨site.window, site.closed, site.inside⟩ L₂ P_U P_V P_Z i C_U C_V C_Z = C_row :=
+    hcongr.2.2
   have hFold := quarticFoldedSourceRows_attenuated_for_weighted_hermite (q := q)
     j dual basis site phase wave G r m₀ rawRates costBook origin coarse hcoarse1 cellIdx hmask hcarry
     (mixedGridCell G.labels a) o hGeo5.1 key k hk_pos L₂ P_req d hd1 hdMesh
