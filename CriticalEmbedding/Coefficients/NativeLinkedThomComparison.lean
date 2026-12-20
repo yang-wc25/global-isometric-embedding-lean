@@ -1,8 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeRetainedResolutionComparison
 import CriticalEmbedding.Coefficients.NativeLinkedActualPair
 import CriticalEmbedding.Coefficients.NativeLinkedSmallEdges
-import CriticalEmbedding.Coefficients.FullEnergyNormalOperators
-import CriticalEmbedding.Coefficients.NestedDirectThomSquare
+import CriticalEmbedding.Coefficients.NativeFullRoomBridge
 import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
 import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
 import CriticalEmbedding.Coefficients.RetainedThomHomology
@@ -178,15 +177,24 @@ local notation "land₁" => evaluationLands (f := f) (lo := lo) (hi := hi) (code
 local notation "tS" => NestedResolutionMaps.totalMap τ τ N ls idL id₁ send₁ comm₁
 local notation "tL" => NestedResolutionMaps.totalMap τ υ N fullN getF φ send₂ comm₂
 local notation "cal₂" => fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "br" => fullRoomBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "hB" => fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "μ₂" => normalRoomChosenMark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
+local notation "full₂" => normalRoomAtlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s b hf hs metric hn inj η frames
 local notation "smMap" => smallThomMapOfReadingSquare readsS getM offS
-local notation "lgMap" => largeThomMapOfReadingSquare readsS cal₂ rs₂ off₂
+local notation "lgMap" => largeThomMapOfCalibrated cal₂ (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂) rs₂ off₂
 local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 include S in
 def saturated_chain_homotopy :=
-  directElectedThomSquareOfReadingSquare readsS getM getF cal₂
-    N send₁ send₂ land₁ (fun _ _ h => h) (fun _ => rfl) rs₂ offS off₂ (fun l => off₂ (getF l))
+  directElectedThomSquareOfBridged readsS br getM getF hB cal₂
+    (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂)
+    N send₁ send₂ land₁ (fun _ _ h => h) (fun _ => rfl) rs₂ offS off₂
     (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
 
@@ -216,9 +224,10 @@ theorem retained_from_total_evaluations (k : ℕ) (bound : k≤n/20+1)
     IsIso ((LocalRelativeHomology.integral (cDim+k)).map slicePair) :=
   integral_map_retained_of_slice (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c R (cDim+k)
-    (retainedOfReadingSquare readsS getM getF cal₂
+    (retainedOfBridgedReadingSquare readsS br getM getF hB cal₂
+      (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂)
       N ls (OrderHom.ext fun _ => rfl) send₁ comm₁ send₂ comm₂ land₁ (fun _ _ h => h) (fun _ => rfl)
-      rs₂ offS off₂ (fun l => off₂ (getF l))
+      rs₂ offS off₂
       (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
         (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
       k
