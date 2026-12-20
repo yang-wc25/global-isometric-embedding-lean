@@ -1,0 +1,70 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50589934463",
+  "timestamp_utc": "2026-12-20T06:27:17Z",
+  "commit_sha": "e74c9edcd30e6f939ea8fa0b1dc6eaa315f477a6",
+  "worker_session": "gh-actions-50589934463",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 46,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeReachedBandAdmission",
+    "CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.powered_lattice_primary_atoms",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.positive_band_observation_remainder"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeReachedBandAdmission.lean": {
+      "bytes": 61123,
+      "git_blob_sha": "28d5e4b1d5fd031fd0f1a6d3df369d5554db6495"
+    },
+    "CriticalEmbedding/Coefficients/NativeAdmittedPositiveBandRemainder.lean": {
+      "bytes": 25869,
+      "git_blob_sha": "fcbe6a6964671399764d83af05cb83947913530d"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 549.82,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeReachedBandAdmission CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder",
+      "exit_code": 0,
+      "duration_sec": 536.5,
+      "output_bytes": 4669086
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.15,
+      "output_bytes": 6747
+    }
+  ]
+}
