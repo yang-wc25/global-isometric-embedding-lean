@@ -92,7 +92,7 @@ local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc (materialPulseLower 4) (materialPulseUpper 4))
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open SliceCoordinates _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 
@@ -155,7 +155,7 @@ local notation "speed" => incomingPulseMark innerData columns initialRef prior v
 local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
 local notation "table" => Th time
 local notation "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
-  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
+  ∑ i∈(H₁).axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (realSt j).F)
 
 local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
@@ -221,12 +221,12 @@ local notation "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) 
 local notation "roomBase" a:arg => (atlas.chart (rooms.chart a)).symm '' roomAt a
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
 local notation "actualFrame" a:arg i:arg w:arg => realizedRecipeFrame names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-  fraction strength physicalGraph (seeds.critical a) paidCols.weak width alphaRatios pulseWidth αp (pull i) (w).point
-  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak).Valid (n:=n) innerData physicalGraph
+  fraction strength physicalGraph (seeds.critical a) (paidCols).weak width alphaRatios pulseWidth αp (pull i) (w).point
+  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak).Valid (n:=n) innerData physicalGraph
       rw [seeds.critical_columns a]; exact (critical_history_valid «D» h₇ innerData columns u height s).mpr valid)
   (by change ∀ k≤bCount,ProjectionDoor (n:=n) (realize (n:=n) innerData
-        (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak) physicalGraph width alphaRatios pulseWidth αp k).F
-        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak)
+        (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak) physicalGraph width alphaRatios pulseWidth αp k).F
+        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak)
           physicalGraph width alphaRatios pulseWidth αp (k+1)).F
       rw [seeds.critical_columns a]; exact (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors)
 
@@ -242,7 +242,7 @@ local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHe
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
   (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors
 local notation "originalPulse" => fun x : M =>
-  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
+  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
 
 section FundedGroupedPoint
 
@@ -272,7 +272,7 @@ local notation "roomNamedAction" oo:arg ff:arg a:arg i:arg w:arg gidx:arg =>
 include b rawSmooth hh in
 /-- The same elected packet and prepaid shape readings supply every actual
 funded room, with one common nominal floor and one radius for all room fibers. -/
-private theorem native_funded_grouped_mean_rooms
+theorem native_funded_grouped_mean_rooms
     (chartDesc : ∀ j : Tg.ids, ag.chart j = (chartAt Model (Tg.center j:M)).restr
       (nativePhysicalFrameWindow (I:=IM) f j.val.1))
     (sectors : ∀ (i : Tg.ids) x, x∈ag.observationBody i →
@@ -327,8 +327,8 @@ private theorem native_funded_grouped_mean_rooms
       let Ω := Metric.ball (e l.val) (rg.radius l.val/4)
       let axis := fun (k : Fin qFrame) x => (sg.critical l.val (e.symm x)
         (EuclideanSpace.basisFun (Fin qFrame) ℝ k)).val
-      let cd := innerData.inChart e
-      let cb := paidCols.inChart e
+      let cd := (innerData).inChart e
+      let cb := (paidCols).inChart e
       let past := ordinaryPrefix (n:=n) cd cb (physicalGraph ∘ (e.symm : Model→M)) width alphaRatios bCount
       let post := pulseStep (n:=n) cd cb past pulseWidth αp
       (∀ k,ContDiffOn ℝ ∞ (post.read (axis k)) Ω ∧ WeightedJetBound J pulseWidth Ω (post.read (axis k)) axes) ∧
@@ -336,7 +336,7 @@ private theorem native_funded_grouped_mean_rooms
     let nomTicket := native_grouped_nominal_derivative_price (Tg:=Tg) nom regOpen
     let Kname := nomTicket.choose
     let radialTicket := native_grouped_incoming_radial_price_through (Tg:=Tg) (ag:=ag) (max 1 j)
-      padM compactPad inChartPad seenPad innerData.pulsePhase
+      padM compactPad inChartPad seenPad (innerData).pulsePhase
       ((contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)) weight fields.1
       (fun k x => (fields.2.1 k x).2)
     let qRad := radialTicket.choose
@@ -556,7 +556,7 @@ private theorem native_funded_grouped_mean_rooms
         (contMDiff_pi_module_iff.mp solved.2.1) k.castSucc
       simpa only [recipeRowPhase,tag] using chartPhase smooth
     · rcases u₀ with unit | spare
-      · have smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ innerData.pulsePhase :=
+      · have smooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (innerData).pulsePhase :=
           (contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)
         simpa only [recipeRowPhase,tag] using chartPhase smooth
       · simp only [recipeRowPhase,tag]
@@ -770,7 +770,7 @@ abbrev NativeFundedRoomJetPurchase {I : Type*} (save : Bool) (P : Option (I → 
   | true => ∃ price : I → ℝ, P (some price)
   | false => P none
 
-private theorem native_buy_full_normal_room_price {I : Type*} (save : Bool) (price : I → ℝ)
+theorem native_buy_full_normal_room_price {I : Type*} (save : Bool) (price : I → ℝ)
     {P : Option (I → ℝ) → Prop} (paid : P (if save then some price else none)) :
     NativeFundedRoomJetPurchase save P := by
   cases save with

@@ -92,7 +92,7 @@ local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc (materialPulseLower 4) (materialPulseUpper 4))
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open SliceCoordinates _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 
@@ -155,7 +155,7 @@ local notation "speed" => incomingPulseMark innerData columns initialRef prior v
 local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
 local notation "table" => Th time
 local notation "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
-  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
+  ∑ i∈(H₁).axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (realSt j).F)
 
 local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
@@ -221,12 +221,12 @@ local notation "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) 
 local notation "roomBase" a:arg => (atlas.chart (rooms.chart a)).symm '' roomAt a
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
 local notation "actualFrame" a:arg i:arg w:arg => realizedRecipeFrame names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-  fraction strength physicalGraph (seeds.critical a) paidCols.weak width alphaRatios pulseWidth αp (pull i) (w).point
-  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak).Valid (n:=n) innerData physicalGraph
+  fraction strength physicalGraph (seeds.critical a) (paidCols).weak width alphaRatios pulseWidth αp (pull i) (w).point
+  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak).Valid (n:=n) innerData physicalGraph
       rw [seeds.critical_columns a]; exact (critical_history_valid «D» h₇ innerData columns u height s).mpr valid)
   (by change ∀ k≤bCount,ProjectionDoor (n:=n) (realize (n:=n) innerData
-        (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak) physicalGraph width alphaRatios pulseWidth αp k).F
-        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak)
+        (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak) physicalGraph width alphaRatios pulseWidth αp k).F
+        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak)
           physicalGraph width alphaRatios pulseWidth αp (k+1)).F
       rw [seeds.critical_columns a]; exact (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors)
 
@@ -242,7 +242,7 @@ local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHe
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
   (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors
 local notation "originalPulse" => fun x : M =>
-  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
+  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
 
 section GroupedPacketCoreFamily
 
@@ -259,7 +259,7 @@ variable {GReg GLab GDon GCopy GS GF : Type*} [Fintype GLab] [Fintype GDon] [Fin
 
 include rawSmooth in
 /-- The same smooth open chart field represents the entire selected material operator. -/
-private theorem native_room_nominal_packet_family
+theorem native_room_nominal_packet_family
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
     (H₀ : NativeHeldNormalAtlas (V:=CriticalEmbedding.E ((2*n-1)-n))
       «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε f T)
@@ -550,7 +550,7 @@ theorem BufferedGaussianProgram.exists_grouped_nominal
 #print axioms BufferedGaussianProgram.exists_grouped_nominal_open
 
 include rawSmooth in
-private theorem native_grouped_frozen_covector
+theorem native_grouped_frozen_covector
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ) (i : T.ids)
     (nm : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
     (bs : ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
@@ -632,7 +632,7 @@ variable {onto : Surjective (P.cubicCompression b q₀ (a₀,(P.rawRead (q₀,a�
   {F : RegularSignedGroupFamily (materialCubicHeld (P.cubicOperator b (a₀,(P.rawRead (q₀,a₀)).2))) (P.cubicCompression b q₀ (a₀,(P.rawRead (q₀,a₀)).2) (P.within_support (materialRawDecode q₀,a₀) ha₀) imm) onto τg sign plane
     (Submodule.span ℝ (Set.range (P.cubicBeta (a₀,(P.rawRead (q₀,a₀)).2)))) (originalMaterialPivot pivot) (P.cubicBeta (a₀,(P.rawRead (q₀,a₀)).2))
     (P.cubicMask (a₀,(P.rawRead (q₀,a₀)).2)) n}
-local notation "Z" => ((Parameter×LocalChart)×CubicKernelCoordinates cmp₀.ker)
+local notation "Z" => ((Parameter×LocalChart)×CubicKernelCoordinates (cmp₀).ker)
 local notation "Groups" => Fin (n/(17*96))
 local notation "Mark" w:arg => sprayMark orderₚ (μg (w).1.2)
 local notation "At" w:arg => siteG (w).1.1 (w).1.2
@@ -644,7 +644,7 @@ local notation "earlyTarget" L:arg =>
   P.continuedGaussianTarget b q₀ a₀ ha₀ imm Names NB TC (L).u (L).right (L).left
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
 
-private theorem native_structured_by_contractions {I : Type*} [Fintype I]
+theorem native_structured_by_contractions {I : Type*} [Fintype I]
     (X Fv : Fin 2 → Matrix I (Fin 96) ℝ) :
     physicalCubicTarget (columnsOfRealImag (X 0) (X 1)) (columnsOfRealImag (Fv 0) (Fv 1)) =
       cubicStructuredReading (fun ν σ => (X ν).transpose * Fv σ) := by
@@ -655,7 +655,7 @@ private theorem native_structured_by_contractions {I : Type*} [Fintype I]
   funext ν σ
   fin_cases ν <;> fin_cases σ <;> rfl
 
-private theorem native_gaussian_target_of_frozen_reads
+theorem native_gaussian_target_of_frozen_reads
     (L : P.RawSignedProgram b q₀ a₀ ha₀ imm F)
     (width : lowerₚ<upperₚ) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code
       (f:=f) orderₚ radius₁ B) (smoothRaw : ∀ k,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw k))
@@ -740,7 +740,7 @@ private theorem native_gaussian_target_of_frozen_reads
     _ = _ := sameReader ν σ i k
 end EarlyStructuredTarget
 
-private theorem native_grouped_signed_unit_guards
+theorem native_grouped_signed_unit_guards
     {S₀ : Type*} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
     (jg : S₀ ≃ₗ[ℝ] SymmetricSquare Model) (gm : S₀ ≃L[ℝ] StrongDual ℝ S₀)
     (gmPos : ∀ v:S₀,v≠0 → 0<gm v v) (e : Module.Basis (Fin n) ℝ Model)
@@ -817,7 +817,7 @@ local notation "readG" mk:arg nm:arg bs:arg hx:arg => native_room_marked_operato
   (B:=B) (spray:=spray) (q:=q) jg mk nm bs hx
 
 include rawSmooth in
-private theorem native_grouped_gaussian_key_read
+theorem native_grouped_gaussian_key_read
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ) (i : T.ids)
     (nm : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
     (bs : ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
@@ -870,7 +870,7 @@ private theorem native_grouped_gaussian_key_read
         e (originalChartTensorEquiv jg hx t) v)
 
 include rawSmooth in
-private theorem native_frozen_success_at_grouped_key
+theorem native_frozen_success_at_grouped_key
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ) (i : T.ids)
     (nm : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
     (bs : ∀ x : M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
@@ -987,7 +987,7 @@ private theorem native_frozen_success_at_grouped_key
   rwa [←valueEq,stress] at success
 
 include rawSmooth in
-private theorem native_grouped_frozen_continuous
+theorem native_grouped_frozen_continuous
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ) (i : T.ids)
     {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     (nom : CoreMark → E') (sm : ContDiffOn ℝ ∞ nom (T.smoothDomain i)) :

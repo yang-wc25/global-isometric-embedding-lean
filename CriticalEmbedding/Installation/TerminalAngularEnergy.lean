@@ -52,7 +52,7 @@ def nativeAngularRoomChart (y : Model) (hy : y ∈ N.domain) :
   (PrimaryGaussianTransport.exists_native_kernel_graph N y hy).choose
 
 /-- Named spatial intensity formula avoiding repeated `nativeMeanOffset`/`nativeMeanResponse` DAG copies. -/
-def nativeAngularIntensity {T : Type*} {y : Model} {dim : ℕ}
+def nativeAngularIntensity {T : Type*} [Fintype T] {y : Model} {dim : ℕ}
     (c : KernelAtlasChart N.row (N.row y).ker y)
     (model : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
     (H : Model → T → StrongDual ℝ Fibre) (mask : Model → ℝ)

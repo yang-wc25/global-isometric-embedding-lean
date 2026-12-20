@@ -93,7 +93,7 @@ local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc (materialPulseLower 4) (materialPulseUpper 4))
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open SliceCoordinates _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 
@@ -156,7 +156,7 @@ local notation "speed" => incomingPulseMark innerData columns initialRef prior v
 local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
 local notation "table" => Th time
 local notation "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
-  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
+  ∑ i∈(H₁).axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (realSt j).F)
 
 local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
@@ -222,12 +222,12 @@ local notation "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) 
 local notation "roomBase" a:arg => (atlas.chart (rooms.chart a)).symm '' roomAt a
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
 local notation "actualFrame" a:arg i:arg w:arg => realizedRecipeFrame names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-  fraction strength physicalGraph (seeds.critical a) paidCols.weak width alphaRatios pulseWidth αp (pull i) (w).point
-  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak).Valid (n:=n) innerData physicalGraph
+  fraction strength physicalGraph (seeds.critical a) (paidCols).weak width alphaRatios pulseWidth αp (pull i) (w).point
+  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak).Valid (n:=n) innerData physicalGraph
       rw [seeds.critical_columns a]; exact (critical_history_valid «D» h₇ innerData columns u height s).mpr valid)
   (by change ∀ k≤bCount,ProjectionDoor (n:=n) (realize (n:=n) innerData
-        (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak) physicalGraph width alphaRatios pulseWidth αp k).F
-        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak)
+        (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak) physicalGraph width alphaRatios pulseWidth αp k).F
+        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak)
           physicalGraph width alphaRatios pulseWidth αp (k+1)).F
       rw [seeds.critical_columns a]; exact (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors)
 
@@ -243,7 +243,7 @@ local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHe
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
   (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors
 local notation "originalPulse" => fun x : M =>
-  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
+  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
 
 section FundedGroupedPoint
 
@@ -331,7 +331,7 @@ variable {roomJetPrice : Option (↥rg.centers → ℝ)}
 local notation "RoomResult" => RoomResultAt roomJetPrice
 
 /-- Price the canonical root of the saved partition before choosing the native origins and scales. -/
-private theorem native_funded_history_root_observer_price (history : RoomResult) (J : ℕ) :
+theorem native_funded_history_root_observer_price (history : RoomResult) (J : ℕ) :
     ∃ P : ℝ, 0≤P ∧ ∀ (c : Tg.ids→Model) (s₀ : Installation.FiniteInstallationFamily.Scale), (s₀:ℝ)≤1 →
       ∀ (bw : Installation.FiniteInstallationFamily.Scale), (bw:ℝ)≤1 → ∀ (l : ↥rg.centers) (o : Tg.ids),
       WeightedJetBound J bw (ag.observationSet c s₀ o)
@@ -371,7 +371,7 @@ private theorem native_funded_history_root_observer_price (history : RoomResult)
 
 /-- Physical amplitudes from the saved funded partition and a specified
 local partition on each of its original compact chart supports. -/
-private theorem native_funded_history_room_amplitudes
+theorem native_funded_history_room_amplitudes
     (history : RoomResult) (centers : Tg.ids → Model) :
     let part := history.choose
     let owner := fun l : ↥rg.centers => ag.nativeCharts centers terminalWidth (rg.chart l.val)
@@ -483,7 +483,7 @@ private theorem native_funded_history_room_amplitudes
 
 #print axioms native_funded_history_room_amplitudes
 
-private abbrev native_funded_room_history_spent (bought : RoomBook)
+abbrev native_funded_room_history_spent (bought : RoomBook)
     (fullPrice : Option (↥rg.centers → ℝ) := none) : Prop :=
   let prices := (Classical.choice bought)
   ∃ joint : 4*ηRow+Kname*((terminalWidth:ℝ)+τ*qRad)≤(min prices.ρ prices.δ)/2,
@@ -549,7 +549,7 @@ local notation "SpentRoomAt" => native_funded_room_history_spent
   (ηRow:=ηRow) (r:=r) (tol:=tol) (Kname:=Kname) (qRad:=qRad) (high:=high)
 local notation "SpentRoom" receipt:arg => SpentRoomAt receipt roomJetPrice
 
-private theorem native_funded_room_history_spent_iff
+theorem native_funded_room_history_spent_iff
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (covered : ∀ i k,k∈Tg.K i → ∃ a,k∈W i a)
     (gmPos : ∀ v:Fibre,v≠0 → 0<gm v v) (one : 1≤j)
@@ -641,7 +641,7 @@ theorem native_funded_room_full_normal_jets (price : ↥rg.centers → ℝ)
 
 #print axioms native_funded_room_full_normal_jets
 
-private theorem native_spent_room_raw_parameters
+theorem native_spent_room_raw_parameters
     (shared : ∀ i k:Tg.ids,i.val.1=k.val.1 → (Tg.center i:M)=(Tg.center k:M))
     (one : 1≤j) (bought : RoomBook) (spent : SpentRoom bought) :
     let prices:=(Classical.choice bought)
@@ -1891,7 +1891,7 @@ abbrev native_grouped_cell_book_and_funded_history_for_quartic
 
 
 /-- Transport a pointwise projection through the original order of purchases. -/
-private theorem native_project_funded_forall {α : Sort*} {P Q : α→Prop}
+theorem native_project_funded_forall {α : Sort*} {P Q : α→Prop}
     (project : ∀ a, P a→Q a) : (∀ a, P a)→∀ a, Q a := fun old a => project a (old a)
 
 include b rawSmooth hh in

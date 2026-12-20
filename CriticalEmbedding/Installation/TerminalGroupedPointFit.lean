@@ -92,7 +92,7 @@ local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc (materialPulseLower 4) (materialPulseUpper 4))
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open SliceCoordinates _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 
@@ -155,7 +155,7 @@ local notation "speed" => incomingPulseMark innerData columns initialRef prior v
 local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
 local notation "table" => Th time
 local notation "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
-  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
+  ∑ i∈(H₁).axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (realSt j).F)
 
 local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
@@ -221,12 +221,12 @@ local notation "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) 
 local notation "roomBase" a:arg => (atlas.chart (rooms.chart a)).symm '' roomAt a
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
 local notation "actualFrame" a:arg i:arg w:arg => realizedRecipeFrame names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-  fraction strength physicalGraph (seeds.critical a) paidCols.weak width alphaRatios pulseWidth αp (pull i) (w).point
-  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak).Valid (n:=n) innerData physicalGraph
+  fraction strength physicalGraph (seeds.critical a) (paidCols).weak width alphaRatios pulseWidth αp (pull i) (w).point
+  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak).Valid (n:=n) innerData physicalGraph
       rw [seeds.critical_columns a]; exact (critical_history_valid «D» h₇ innerData columns u height s).mpr valid)
   (by change ∀ k≤bCount,ProjectionDoor (n:=n) (realize (n:=n) innerData
-        (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak) physicalGraph width alphaRatios pulseWidth αp k).F
-        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak)
+        (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak) physicalGraph width alphaRatios pulseWidth αp k).F
+        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak)
           physicalGraph width alphaRatios pulseWidth αp (k+1)).F
       rw [seeds.critical_columns a]; exact (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors)
 
@@ -242,7 +242,7 @@ local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHe
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
   (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors
 local notation "originalPulse" => fun x : M =>
-  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
+  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
 
 /-- Name the existing funded window and its actual measured frame. -/
 abbrev native_funded_window_frame (a : M) (center : Model) (start : Local) :=
@@ -325,7 +325,7 @@ theorem native_grouped_incoming_radial_price_through (Jrad : ℕ)
   exact ⟨full.1.of_le (by exact_mod_cast hh),full.2.1,
     fun k hk y hy => full.2.2 k (hk.trans hh) y hy⟩
 
-private theorem native_grouped_incoming_radial_price
+theorem native_grouped_incoming_radial_price
     (pad : M → Set Model)
     (compact : ∀ i:Tg.ids, IsCompact (pad i.val.1))
     (inChart : ∀ i:Tg.ids, pad i.val.1 ⊆ (ag.chart i).target)
@@ -443,7 +443,7 @@ open GlobalEmbedding.NormalPolar CriticalEmbedding.Reference CriticalEmbedding.S
 
 /-- The two retained normal bases have smooth mutual coefficients on
 their common physical room, read through the same registered graph. -/
-private theorem native_room_weak_change_entry_smooth
+theorem native_room_weak_change_entry_smooth
     (a : M) (W : Set M) (next : ∀ x : M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
     (nextReg : ∀ k,ContMDiffOn IM 𝓘(ℝ,Amb) ∞
       (fun x => (next x (EuclideanSpace.basisFun Rnormal ℝ k)).val) W)
@@ -488,7 +488,7 @@ private theorem native_room_weak_change_entry_smooth
   rw [placedAt,oldAt,J₀.inner_map_map]
   exact ((rr x).inner_map_map _ _).symm
 
-private theorem native_room_weak_change_smooth
+theorem native_room_weak_change_smooth
     (a : M) (W : Set M) (next : ∀ x : M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
     (nextReg : ∀ k,ContMDiffOn IM 𝓘(ℝ,Amb) ∞
       (fun x => (next x (EuclideanSpace.basisFun Rnormal ℝ k)).val) W)
@@ -529,7 +529,7 @@ private theorem native_room_weak_change_smooth
   have eq := congrArg (fun w => ak x w) (eh.sum_repr v)
   simpa only [eh,EuclideanSpace.basisFun_repr,map_sum,map_smul] using eq.symm
 
-private theorem native_room_named_output_smooth
+theorem native_room_named_output_smooth
     (a : M) (ord' : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
     (W : Set M) (next : ∀ x : M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
     (nextReg : ∀ k,ContMDiffOn IM 𝓘(ℝ,Amb) ∞
@@ -633,7 +633,7 @@ open scoped Topology
 
 include b rawSmooth in
 /-- An observed model has a smooth original angular lift in one fixed sector. -/
-private theorem native_funded_grouped_point_germ
+theorem native_funded_grouped_point_germ
     (chartDesc : ∀ j : Tg.ids, ag.chart j = (chartAt Model (Tg.center j:M)).restr
       (nativePhysicalFrameWindow (I:=IM) f j.val.1))
     (sectors : ∀ (i : Tg.ids) x, x∈ag.observationBody i →
@@ -728,7 +728,7 @@ private theorem native_funded_grouped_point_germ
     exact ((((slowReg k).comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas
       (ag.smoothChart i))).contDiffOn.contDiffAt ((ag.chart i).open_target.mem_nhds ht)).comp t affine.contDiffAt).div_const _
   have phaseReg := phaseAt y (targetOfObs y hy)
-  have phaseSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ innerData.pulsePhase :=
+  have phaseSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (innerData).pulsePhase :=
     (contMDiff_pi_module_iff.mp solved.2.1) (Fin.last bCount)
   have speedSmooth : ContMDiff IM 𝓘(ℝ,ℝ) ∞ (fun x : M => (speed x).val) :=
     CriticalEmbedding.Coefficients.NativeStress.incomingPulseMark_smooth
@@ -845,7 +845,7 @@ private theorem native_funded_grouped_point_germ
 include b rawSmooth in
 /-- The actual observed model and its smooth same-sector reading have the
 same derivative on the true row kernel, through the same output isometry. -/
-private theorem native_funded_grouped_kernel_jet
+theorem native_funded_grouped_kernel_jet
     (chartDesc : ∀ j : Tg.ids, ag.chart j = (chartAt Model (Tg.center j:M)).restr
       (nativePhysicalFrameWindow (I:=IM) f j.val.1))
     (sectors : ∀ (i : Tg.ids) x, x∈ag.observationBody i →

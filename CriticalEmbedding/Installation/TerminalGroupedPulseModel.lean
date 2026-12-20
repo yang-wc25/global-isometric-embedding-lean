@@ -142,7 +142,7 @@ local notation "radius₁" => (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ))
 local notation "PhysicalSlow" => (M × Icc (materialPulseLower 4) (materialPulseUpper 4))
 local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open SliceCoordinates _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 
@@ -205,7 +205,7 @@ local notation "speed" => incomingPulseMark innerData columns initialRef prior v
 local notation "time" => (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 (speed x))
 local notation "table" => Th time
 local notation "zeroValue" x:arg v:arg w:arg => (formalTrigMean ((table).residualGram H₁ A x v w) +
-  ∑ i∈H₁.axes,formalTrigMean ((table).masterGram H₁ A i x v w))
+  ∑ i∈(H₁).axes,formalTrigMean ((table).masterGram H₁ A i x v w))
 local notation "moves" => (fun j : ℕ => inventoryGraphCoordinates «D» h₇ ∘ (realSt j).F)
 
 local notation "lastLift" => (fun x : M => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
@@ -271,22 +271,22 @@ local notation "coreAt" a:arg => Metric.closedBall (atlas.chart (rooms.chart a) 
 local notation "roomBase" a:arg => (atlas.chart (rooms.chart a)).symm '' roomAt a
 local notation "fraction" => fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc
 local notation "actualFrame" a:arg i:arg w:arg => realizedRecipeFrame names (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-  fraction strength physicalGraph (seeds.critical a) paidCols.weak width alphaRatios pulseWidth αp (pull i) (w).point
-  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak).Valid (n:=n) innerData physicalGraph
+  fraction strength physicalGraph (seeds.critical a) (paidCols).weak width alphaRatios pulseWidth αp (pull i) (w).point
+  (by change (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak).Valid (n:=n) innerData physicalGraph
       rw [seeds.critical_columns a]; exact (critical_history_valid «D» h₇ innerData columns u height s).mpr valid)
   (by change ∀ k≤bCount,ProjectionDoor (n:=n) (realize (n:=n) innerData
-        (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak) physicalGraph width alphaRatios pulseWidth αp k).F
-        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) paidCols.weak)
+        (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak) physicalGraph width alphaRatios pulseWidth αp k).F
+        (realize (n:=n) innerData (recipeInitialColumns names physicalGraph (seeds.critical a) (paidCols).weak)
           physicalGraph width alphaRatios pulseWidth αp (k+1)).F
       rw [seeds.critical_columns a]; exact (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors)
 
-private theorem funded_room_old_frame_strength_smooth
+theorem funded_room_old_frame_strength_smooth
     (a : M) (center : Model) (start : Local) (j : ℕ) (cost : ShapePrices)
     (regular : ∀ s, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ s)) :
     let i := rooms.chart a
     let e := atlas.chart i
-    let cd := innerData.inChart e
-    let cb := paidCols.inChart e
+    let cd := (innerData).inChart e
+    let cb := (paidCols).inChart e
     let Ω := roomAt a
     let K := coreAt a
     let w₀ := funded i center start
@@ -317,7 +317,7 @@ private theorem funded_room_old_frame_strength_smooth
     width alphaRatios pulseWidth αp).mpr doors
   have frameId := realizedRecipeFrame_withColumns names
     (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight)
-    fraction strength physicalGraph (seeds.critical a) paidCols.weak paidCols (seeds.critical_columns a)
+    fraction strength physicalGraph (seeds.critical a) (paidCols).weak paidCols (seeds.critical_columns a)
     width alphaRatios pulseWidth αp (pull i) w.point carriedValid carriedDoors
   change fr = _ at frameId
   have axisEq (r : Fin qFrame) : EqOn
@@ -413,8 +413,8 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
     (oneP : (pulseWidth:ℝ)≤1) (posCharge : 0 < charge) :
     let i := rooms.chart a
     let e := atlas.chart i
-    let cd := innerData.inChart e
-    let cb := paidCols.inChart e
+    let cd := (innerData).inChart e
+    let cb := (paidCols).inChart e
     let Ω := roomAt a
     let K := coreAt a
     let w₀ := funded i center start
@@ -622,14 +622,14 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
   have cv := (critical_history_valid «D» h₇ innerData columns u height s).mpr valid
   have cdor := (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors
   let carried := realize_carries innerData paidCols physicalGraph width alphaRatios pulseWidth αp cv cdor (bCount+1)
-  let wave := fun x => pulseK innerData paidCols (traj bCount) (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
+  let wave := fun x => pulseK innerData paidCols (traj bCount) (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
   have oldCols := funded_recipe_old_columns w names innerData fraction wave physicalGraph (seeds.critical a)
     (traj (bCount+1)) carried post e Ω (cut_prefix_chart reads.after sub) pulseWidth ratio
     H.valid.C_ge Metric.isOpen_ball H.valid.material H.valid.openDomain H.valid.observed axes 2 (by norm_num)
     ax₁ cut₁ limit
   have frameId := realizedRecipeFrame_withColumns names
     (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction strength physicalGraph
-    (seeds.critical a) paidCols.weak paidCols (seeds.critical_columns a) width alphaRatios pulseWidth αp (pull i) w.point cv cdor
+    (seeds.critical a) (paidCols).weak paidCols (seeds.critical_columns a) width alphaRatios pulseWidth αp (pull i) w.point cv cdor
   change actualFrame a i w=_ at frameId
   have old : ∀ k z,z∈w.observations →
       DifferentiableAt ℝ (gainedOldColumn (actualFrame a i w) w.C k) z ∧
@@ -657,11 +657,11 @@ local notation "originalSplit" => realizedTerminalSplit innerData f u physicalHe
   (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
   (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors
 local notation "originalPulse" => fun x : M =>
-  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*innerData.pulsePhase x)
+  pulseK innerData columns prior (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
 
 /-- The original-coordinate full model uses the same seed, installed
 ordinary stages, incoming pulse, Fourier table and material parameter. -/
-private def nativeRoomOriginalModel (i : «ι») (a : M) (center : Model) : Model→Shape :=
+def nativeRoomOriginalModel (i : «ι») (a : M) (center : Model) : Model→Shape :=
   let inv := pull i
   let point := fun y : Model => center+(terminalWidth:ℝ) • y
   let frame := recipeTerminalFrame names innerData fraction inv point
@@ -680,7 +680,7 @@ local notation "originalModel" i:arg a:arg center:arg =>
 include hh in
 /-- The paid critical-coordinate model is exactly the original full model.
 No restriction to the kernel, individual rows or a single base point is used. -/
-private theorem native_room_full_model (i : «ι») (a : M) (center : Model) (start : Local)
+theorem native_room_full_model (i : «ι») (a : M) (center : Model) (start : Local)
     (V K : Set Model) :
     let w := workingShapeWindow (funded i center start) V K
     terminalModelShape material w (actualFrame a i w)=originalModel i a center := by
@@ -758,7 +758,7 @@ theorem native_grouped_raw_mark_test :
 end GroupedRawMarkTest
 
 /-- A smooth pulse map fixes a neighborhood of the closed physical interval. -/
-private theorem grouped_smooth_pulse_clock {lo hi : ℝ} (hband : lo ≤ hi)
+theorem grouped_smooth_pulse_clock {lo hi : ℝ} (hband : lo ≤ hi)
     (J : Set ℝ) (openJ : IsOpen J) (band : Set.Icc lo hi ⊆ J) :
     ∃ θ : ℝ → ℝ, ContDiff ℝ ∞ θ ∧ (∀ t, θ t ∈ J) ∧
       ∃ I : Set ℝ, IsOpen I ∧ Set.Icc lo hi ⊆ I ∧ Set.EqOn θ id I := by
@@ -816,7 +816,7 @@ private theorem grouped_smooth_pulse_clock {lo hi : ℝ} (hband : lo ≤ hi)
 #print axioms grouped_smooth_pulse_clock
 
 /-- Extend the selected field while preserving a neighborhood of its physical pulses. -/
-private theorem funded_global_pulse_material (B₀ : M × ℝ → Arr) {V : Set (M × ℝ)}
+theorem funded_global_pulse_material (B₀ : M × ℝ → Arr) {V : Set (M × ℝ)}
     (opened : IsOpen V) (slab : (Set.univ : Set M) ×ˢ Set.Icc lowerₚ upperₚ ⊆ V)
     (smoothB : ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B₀ V)
     (normal : ∀ y∈V, ∀ l, (∀ v,energyColumnOperator (B₀ y l) v ∈ Nrm y.1) ∧ ‖B₀ y l‖=1) :
@@ -900,7 +900,7 @@ theorem native_room_reindexed_spray_column
 
 include spray in
 /-- The original sphere field itself supplies the zero-parameter election seed. -/
-private theorem native_zero_slice_supplies_grouped_seed
+theorem native_zero_slice_supplies_grouped_seed
     (p : PaidMark n M lowerₚ upperₚ) :
     let A := fun l : OldLine n => energyColumnOperator (B (p.1,(p.2.2:ℝ)) l)
     ∃ hB : ∀ l v, A l v ∈ Nrm p.1,
