@@ -142,7 +142,7 @@ theorem bisect3_only_cent
     let test_ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
       (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
     have htest : ∀ t : ℝ, l (0, t) = ![∑ i, a₀ i • test_ref i, ∑ i, (c₀ + t • c₁) i • test_ref i] → True := fun _ _ => trivial
-    clear paid ψ r d₂ dir cent radius gain ind pr pg low hball buy cent'
+    clear ψ r d₂ dir cent radius gain ind pr pg low hball buy cent'
     set_option pp.explicit true in
     set_option pp.proofs false in
     trace_state

@@ -2,7 +2,7 @@ import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
 
 noncomputable section
-set_option cleanup.letToHave false
+set_option cleanup.letToHave true
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 set_option maxRecDepth 8192
