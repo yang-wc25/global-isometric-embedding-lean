@@ -62,6 +62,7 @@ attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordi
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
+set_option warn.classDefReducibility false in
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -96,7 +97,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
-  MaterialKernelPatch.rawSource materialRawDecode
+  materialRawDecode
   intrinsicTerminalSchur materialAmbientKernel
 
 section MaterialPatchProofs

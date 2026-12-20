@@ -42,6 +42,18 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
+private theorem ball_zero_norm {B : Type*} [NormedAddCommGroup B] {r : ℝ} {a : B}
+    (ha : a ∈ Metric.ball (0 : B) r) : ‖a‖ < r := by
+  rwa [Metric.mem_ball, dist_zero_right] at ha
+
+private theorem ball_triple_extract {A B C : Type*}
+    [PseudoMetricSpace A] [NormedAddCommGroup B] [PseudoMetricSpace C]
+    {a₀ : A} {c₀ : C} {r : ℝ} {t : (A × B) × C}
+    (ht : t ∈ Metric.ball ((a₀, (0 : B)), c₀) r) :
+    dist t.1.1 a₀ < r ∧ ‖t.1.2‖ < r ∧ dist t.2 c₀ < r := by
+  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff, dist_zero_right] at ht
+  exact ⟨ht.1.1, ht.1.2, ht.2⟩
+
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -61,6 +73,7 @@ attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordi
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
+set_option warn.classDefReducibility false in
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -96,7 +109,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
-  MaterialKernelPatch.rawSource materialRawDecode
+  materialRawDecode
   intrinsicTerminalSchur materialAmbientKernel
 
 section MaterialPatchProofs
@@ -191,19 +204,14 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
       F hF_sm (fun w hw i j r => hF_read w.1 w.2 hw i j r)
       ξ K R inside onto σ sign hpos
   refine ⟨angle, ?_, ?_⟩
-  · refine Metric.mem_nhds_iff.mpr ⟨r₁, hr₁, fun a ha => hfix a ?_⟩
-    rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at ha
-    exact ha
+  · exact Metric.mem_nhds_iff.mpr ⟨r₁, hr₁, fun a ha => hfix a (ball_zero_norm ha)⟩
   · refine Metric.mem_nhds_iff.mpr ⟨r₂, hr₂, fun t ht => ?_⟩
-    rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff] at ht
-    have h2 : ‖(t.1.2 : Cov)‖ < r₂ := by
-      have h' := ht.1.2
-      rw [Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at h'
-      exact h'
-    obtain ⟨hp, hcd, hinv, hdim, hpos'⟩ := hvary t ht.1.1 h2 ht.2
+    obtain ⟨h1, h2, h3⟩ := ball_triple_extract (A := ChartParam) (B := K) (C := S₀) ht
+    obtain ⟨hp, hcd, hinv, hdim, hpos'⟩ := hvary t h1 h2 h3
     refine ⟨hp, hcd, hinv, ?_, hdim, (signRead t.1.1 hp _ _).mp hpos'⟩
-    change piv.read (ξ + (angle t.1 : Cov)) = 1
-    rw [map_add, show piv.read (angle t.1 : Cov) = 0 from (angle t.1).property, add_zero, gauge]
+    exact (piv.read.map_add ξ (angle t.1 : Cov)).trans
+      ((congrArg (fun x => piv.read ξ + x) (angle t.1).property).trans
+        ((add_zero (piv.read ξ)).trans gauge))
 
 /-- The original interface for callers with a square pencil. -/
 theorem MaterialKernelPatch.original_moving_ordinary_at
