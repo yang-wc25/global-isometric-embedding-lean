@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2LetterAttenuation
-import CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
+import CriticalEmbedding.Endpoint.GaussianGrowingTail
 import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
 
 /-!
@@ -46,7 +46,6 @@ open CriticalEmbedding.Endpoint.GaussianPrimary
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
-open CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -461,9 +460,93 @@ theorem forcingJet_innerSL_at_point (N : ℕ) (y : X) :
     rw [hzero, norm_zero]
     positivity
 
+private def primaryGaussianEnvelopeSchwartz (n : ℕ) : SchwartzMap (E n) ℝ :=
+  GaussianPrimary.polynomialGaussian
+    (fun _ : E n => (1 : ℝ))
+    (fun y : E n => (1 / 2 : ℝ) * inner ℝ y y)
+    (Function.HasTemperateGrowth.const (1 : ℝ))
+    ((Function.HasTemperateGrowth.const (1 / 2 : ℝ)).mul
+      ((innerSL ℝ).bilinear_hasTemperateGrowth
+        (ContinuousLinearMap.id ℝ (E n)).hasTemperateGrowth
+        (ContinuousLinearMap.id ℝ (E n)).hasTemperateGrowth))
+    (by norm_num : (0 : ℝ) < 1 / 2)
+    (fun y => by rw [real_inner_self_eq_norm_sq])
+
+private theorem primaryGaussianEnvelopeSchwartz_apply (n : ℕ) (y : E n) :
+    primaryGaussianEnvelopeSchwartz n y = GaussianPrimary.envelope y := by
+  change (1 : ℝ) * Real.exp (-((1 / 2 : ℝ) * inner ℝ y y)) = Real.exp ((-(1 / 2 : ℝ)) * ‖y‖ ^ 2)
+  rw [one_mul, real_inner_self_eq_norm_sq]
+  congr 1
+  ring
+
+private theorem primary_gaussian_envelope_decay (n P L : ℕ) :
+    ∃ C : ℝ, 0 < C ∧
+      ∀ l ≤ L, ∀ y : E n,
+        (1 + ‖y‖) ^ P * ‖iteratedFDeriv ℝ l (GaussianPrimary.envelope (n := n)) y‖ ≤ C := by
+  let g : SchwartzMap (E n) ℝ := primaryGaussianEnvelopeSchwartz n
+  have hg_eq : (g : E n → ℝ) = GaussianPrimary.envelope :=
+    funext (primaryGaussianEnvelopeSchwartz_apply n)
+  let C : ℝ := 1 + (2 : ℝ) ^ P *
+    ∑ l ∈ Finset.range (L + 1), (SchwartzMap.seminorm ℝ 0 l g + SchwartzMap.seminorm ℝ P l g)
+  have hsum_nn : 0 ≤ ∑ l ∈ Finset.range (L + 1),
+      (SchwartzMap.seminorm ℝ 0 l g + SchwartzMap.seminorm ℝ P l g) :=
+    Finset.sum_nonneg fun l _ => add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)
+  have hC_pos : 0 < C := by dsimp only [C]; positivity
+  refine ⟨C, hC_pos, fun l hl y => ?_⟩
+  have h1p : (1 + ‖y‖) ^ P ≤ (2 : ℝ) ^ P * (1 + ‖y‖ ^ P) := by
+    by_cases hy : ‖y‖ ≤ 1
+    · calc
+        (1 + ‖y‖) ^ P ≤ (2 : ℝ) ^ P := pow_le_pow_left₀ (by positivity) (by linarith) P
+        _ = (2 : ℝ) ^ P * 1 := (mul_one _).symm
+        _ ≤ (2 : ℝ) ^ P * (1 + ‖y‖ ^ P) :=
+            mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (pow_nonneg (norm_nonneg _) P)) (by positivity)
+    · have hy1 : 1 < ‖y‖ := not_le.mp hy
+      calc
+        (1 + ‖y‖) ^ P ≤ (2 * ‖y‖) ^ P := pow_le_pow_left₀ (by positivity) (by linarith) P
+        _ = (2 : ℝ) ^ P * ‖y‖ ^ P := mul_pow 2 ‖y‖ P
+        _ ≤ (2 : ℝ) ^ P * (1 + ‖y‖ ^ P) :=
+            mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) (by positivity)
+  have h0 : ‖iteratedFDeriv ℝ l (g : E n → ℝ) y‖ ≤ SchwartzMap.seminorm ℝ 0 l g := by
+    simpa only [pow_zero, one_mul] using SchwartzMap.le_seminorm ℝ 0 l g y
+  have hP : ‖y‖ ^ P * ‖iteratedFDeriv ℝ l (g : E n → ℝ) y‖ ≤ SchwartzMap.seminorm ℝ P l g :=
+    SchwartzMap.le_seminorm ℝ P l g y
+  have hmem : l ∈ Finset.range (L + 1) := Finset.mem_range.mpr (Nat.lt_succ_of_le hl)
+  have hle_sum : SchwartzMap.seminorm ℝ 0 l g + SchwartzMap.seminorm ℝ P l g ≤
+      ∑ j ∈ Finset.range (L + 1), (SchwartzMap.seminorm ℝ 0 j g + SchwartzMap.seminorm ℝ P j g) :=
+    Finset.single_le_sum (fun j _ => add_nonneg (apply_nonneg _ _) (apply_nonneg _ _)) hmem
+  rw [← hg_eq]
+  calc
+    (1 + ‖y‖) ^ P * ‖iteratedFDeriv ℝ l (g : E n → ℝ) y‖
+        ≤ ((2 : ℝ) ^ P * (1 + ‖y‖ ^ P)) * ‖iteratedFDeriv ℝ l (g : E n → ℝ) y‖ :=
+          mul_le_mul_of_nonneg_right h1p (norm_nonneg _)
+    _ = (2 : ℝ) ^ P * (‖iteratedFDeriv ℝ l (g : E n → ℝ) y‖ +
+          ‖y‖ ^ P * ‖iteratedFDeriv ℝ l (g : E n → ℝ) y‖) := by ring
+    _ ≤ (2 : ℝ) ^ P * (SchwartzMap.seminorm ℝ 0 l g + SchwartzMap.seminorm ℝ P l g) :=
+          mul_le_mul_of_nonneg_left (add_le_add h0 hP) (by positivity)
+    _ ≤ (2 : ℝ) ^ P * ∑ j ∈ Finset.range (L + 1),
+          (SchwartzMap.seminorm ℝ 0 j g + SchwartzMap.seminorm ℝ P j g) :=
+          mul_le_mul_of_nonneg_left hle_sum (by positivity)
+    _ ≤ C := by dsimp only [C]; linarith
+
+private theorem primary_gaussian_envelope_forcingJet_at_offset (n P L : ℕ) :
+    ∃ C_env : ℝ, 0 < C_env ∧
+      ∀ y : E n, ForcingJet L oneWidth Set.univ {y} (GaussianPrimary.envelope (n := n))
+        (C_env / (1 + ‖y‖) ^ P) := by
+  obtain ⟨C_env, hCpos, hDec⟩ := primary_gaussian_envelope_decay n P L
+  refine ⟨C_env, hCpos, fun y => ?_⟩
+  have hDenPos : 0 < (1 + ‖y‖) ^ P := pow_pos (by positivity) P
+  refine ⟨GaussianPrimary.envelope_smooth.contDiffOn,
+    GaussianPrimary.envelope_smooth.contDiffOn.of_le (by simp),
+    div_nonneg hCpos.le hDenPos.le, fun k hk x hx => ?_⟩
+  rcases Set.mem_singleton_iff.mp hx with rfl
+  change (1 : ℝ) ^ k * ‖iteratedFDeriv ℝ k (GaussianPrimary.envelope (n := n)) x‖ ≤
+    C_env / (1 + ‖x‖) ^ P
+  rw [one_pow, one_mul, le_div_iff₀ hDenPos, mul_comm]
+  exact hDec k hk x
+
 /-- Pointwise attenuated `ForcingJet N oneWidth univ {y}` for `gaussianSlowPair ξ a b d` at any
 offset `y : E n`, given polynomial-growth `(1 + ‖y‖) ^ D * M_shape` jet bounds on `a, b`!
-Uses `gaussian_envelope_forcingJet_at_offset n (P + D + 1) N` to absorb both `(1 + ‖y‖) ^ D`
+Uses `primary_gaussian_envelope_forcingJet_at_offset n (P + D + 1) N` to absorb both `(1 + ‖y‖) ^ D`
 and the linear `innerSL ℝ y` factor simultaneously. -/
 theorem gaussianSlowPair_attenuated_at_offset (n P D N : ℕ) :
     ∃ C_env : ℝ, 0 < C_env ∧
@@ -476,7 +559,7 @@ theorem gaussianSlowPair_attenuated_at_offset (n P D N : ℕ) :
           (C_slow / (1 + ‖y‖) ^ P) ∧
         ForcingJet N oneWidth Set.univ {y} (fun u => (gaussianSlowPair ξ a b d u).2)
           (C_slow / (1 + ‖y‖) ^ P) := by
-  obtain ⟨C_env, hCpos, hEnv⟩ := gaussian_envelope_forcingJet_at_offset n (P + D + 1) N
+  obtain ⟨C_env, hCpos, hEnv⟩ := primary_gaussian_envelope_forcingJet_at_offset n (P + D + 1) N
   refine ⟨C_env, hCpos, ?_⟩
   intro ξ a b d y B_freq M_shape hd0 hd1 hξ hBf0 hMs0 ha hb C_slow
   have h1y : (1 : ℝ) ≤ 1 + ‖y‖ := le_add_of_nonneg_right (norm_nonneg y)
