@@ -3,39 +3,40 @@ import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
 import Lean
 
 open Lean Meta in
-partial def bisectFindExprDiffs (e1 e2 : Expr) (fuel : Nat := 15) (path : String := "") : MetaM (List String) := do
-  if fuel == 0 || e1 == e2 then return []
-  if (← isProof e1) && (← isProof e2) then return []
+private partial def walkUnique (e1 e2 : Expr) :
+    StateRefT (Std.HashSet (UInt64 × UInt64) × Std.HashSet String) MetaM Unit := do
+  if e1 == e2 then return
+  let key := (hash e1, hash e2)
+  let (vis, _) ← get
+  if vis.contains key then return
+  modify fun (v, d) => (v.insert key, d)
+  if (← isProof e1) && (← isProof e2) then return
   match e1, e2 with
-  | .mdata _ x1, x2 => bisectFindExprDiffs x1 x2 fuel path
-  | x1, .mdata _ x2 => bisectFindExprDiffs x1 x2 fuel path
+  | .mdata _ x1, x2 => walkUnique x1 x2
+  | x1, .mdata _ x2 => walkUnique x1 x2
   | .app f1 a1, .app f2 a2 =>
-    let d1 ← bisectFindExprDiffs f1 f2 fuel (path ++ ".f")
-    if d1.length >= fuel then return d1
-    let d2 ← bisectFindExprDiffs a1 a2 (fuel - d1.length) (path ++ ".a")
-    return d1 ++ d2
+    walkUnique f1 f2
+    walkUnique a1 a2
   | .lam n t1 b1 bi, .lam _ t2 b2 _ =>
-    let d1 ← bisectFindExprDiffs t1 t2 fuel (path ++ ".lt")
-    if d1.length >= fuel then return d1
-    withLocalDecl n bi t1 fun x => do
-      let d2 ← bisectFindExprDiffs (b1.instantiate1 x) (b2.instantiate1 x) (fuel - d1.length) (path ++ ".lb")
-      return d1 ++ d2
+    walkUnique t1 t2
+    withLocalDecl n bi t1 fun x => walkUnique (b1.instantiate1 x) (b2.instantiate1 x)
   | .forallE n t1 b1 bi, .forallE _ t2 b2 _ =>
-    let d1 ← bisectFindExprDiffs t1 t2 fuel (path ++ ".ft")
-    if d1.length >= fuel then return d1
-    withLocalDecl n bi t1 fun x => do
-      let d2 ← bisectFindExprDiffs (b1.instantiate1 x) (b2.instantiate1 x) (fuel - d1.length) (path ++ ".fb")
-      return d1 ++ d2
+    walkUnique t1 t2
+    withLocalDecl n bi t1 fun x => walkUnique (b1.instantiate1 x) (b2.instantiate1 x)
   | .letE n t1 v1 b1 nd1, .letE _ t2 v2 b2 nd2 =>
-    let d0 := if nd1 != nd2 then [s!"DIFF nondep at {path}: {nd1} vs {nd2}"] else []
-    let d1 ← bisectFindExprDiffs t1 t2 (fuel - d0.length) (path ++ ".zt")
-    let d2 ← if d0.length + d1.length >= fuel then pure [] else bisectFindExprDiffs v1 v2 (fuel - d0.length - d1.length) (path ++ ".zv")
-    if d0.length + d1.length + d2.length >= fuel then return d0 ++ d1 ++ d2
-    withLetDecl n t1 v1 fun x => do
-      let d3 ← bisectFindExprDiffs (b1.instantiate1 x) (b2.instantiate1 x) (fuel - d0.length - d1.length - d2.length) (path ++ ".zb")
-      return d0 ++ d1 ++ d2 ++ d3
+    if nd1 != nd2 then
+      modify fun (v, d) => (v, d.insert s!"LET_NONDEP: {n} {nd1} vs {nd2}")
+    walkUnique t1 t2
+    walkUnique v1 v2
+    withLetDecl n t1 v1 fun x => walkUnique (b1.instantiate1 x) (b2.instantiate1 x)
   | _, _ =>
-    return [s!"DIFF at {path}: ({e1.ctorName}) {e1.getAppFn}  VS  ({e2.ctorName}) {e2.getAppFn}"]
+    let msg := s!"DIFF: ({e1.ctorName}) {e1.getAppFn}  VS  ({e2.ctorName}) {e2.getAppFn}"
+    modify fun (v, d) => (v, d.insert msg)
+
+open Lean Meta in
+def bisectCollectUniqueDiffs (e1 e2 : Expr) : MetaM (List String) := do
+  let (_, (_, diffs)) ← (walkUnique e1 e2).run ({}, {})
+  return diffs.toList
 
 noncomputable section
 set_option cleanup.letToHave false
@@ -178,14 +179,49 @@ theorem bisect3_only_cent
       let ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
         (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
       l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i]) → True := fun _ => trivial
+  have htest_hball : (∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) radius,
+      ContDiffAt ℝ ∞ ψ y ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+        (∀ i, P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (r y i) ∈
+          (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
+            (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) ∧
+        ∀ i η, packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
+          (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η
+          (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((originalOpeningRiesz (W_at w) (C_at w hx)).symm (l y i))).val = 0) → True := fun _ => trivial
+  have htest_buy : (∀ α : ℝ, 0 < α →
+      OriginalOpeningReserve
+        (fun y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (L.u j w + (ψ y : Cov)) (r y) (l y)).1)
+        (fun y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (L.u j w + (ψ y : Cov)) (r y) (l y)).2)
+        ![Pi.single 0 (1 : ℝ), d₂]
+        (fun y => test (ψ y)
+          (L.u j w + (ψ y : Cov) ∈ plane ∧ pivot.read (L.u j w + (ψ y : Cov)) = 1 ∧
+            0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
+              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov)))
+              (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))).val ∧
+            finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
+              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) = 2 ∧
+            (∀ i, P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (r y i) ∈
+              (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
+                (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) ∧
+            (∀ η, η ∈ (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
+                (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap ↔
+              ∀ Q : chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B
+                (materialRawDecode (n := n) w.1.1) (sprayMark ord (μ w.1.2)),
+                packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
+                  (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η Q.val = 0) ∧
+            (∀ i η, packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
+              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η
+              (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((originalOpeningRiesz (W_at w) (C_at w hx)).symm (l y i))).val = 0) ∧
+            Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w + (ψ y : Cov)))))
+        (min α radius)) → True := fun _ => trivial
   have _ : True := by
     run_tac Lean.Elab.Tactic.withMainContext do
       let lctx ← Lean.MonadLCtx.getLCtx
-      let some d1 := lctx.findFromUserName? `hl | throwError "no hl"
-      let some d2 := lctx.findFromUserName? `htest_hl | throwError "no htest_hl"
-      let t2 := d2.type.bindingDomain!
-      let diffs ← _root_.bisectFindExprDiffs d1.type t2 20 ""
-      Lean.logInfo m!"FOUND {diffs.length} DIFFS:\n{String.intercalate "\n" diffs}"
+      for (n1, n2) in [(`hl, `htest_hl), (`hball, `htest_hball), (`buy, `htest_buy)] do
+        let some d1 := lctx.findFromUserName? n1 | throwError "no {n1}"
+        let some d2 := lctx.findFromUserName? n2 | throwError "no {n2}"
+        let diffs ← _root_.bisectCollectUniqueDiffs d1.type d2.type.bindingDomain!
+        Lean.logInfo m!"UNIQUE_DIFFS {n1} ({diffs.length}):\n{String.intercalate "\n" diffs}"
     trivial
   exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
 

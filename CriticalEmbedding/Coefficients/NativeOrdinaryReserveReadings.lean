@@ -1,7 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeGroupOpeningReadings
 import CriticalEmbedding.Coefficients.NativeOrdinaryCommonTables
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumWindow
-import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 
 /-!
 # The ordinary spectral interval on a fixed compressed pencil
@@ -38,7 +37,7 @@ variable {X E₀ V K I : Type*}
   [AddCommGroup V] [Module ℝ V] [Fintype I] [DecidableEq I]
   (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 
-attribute [local instance] ordinarySpectrumAtlasTableFormGroup
+private local instance reserveFormsGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 variable (C : W →ₗ[ℝ] E₀) (cot : X ≃ₗ[ℝ] V) (nat : C.ker → K)
   (polar : V → V → K → ℝ) (squareRead : V → K → ℝ)
