@@ -101,22 +101,37 @@ private abbrev evalFamilySpace {X Y : Type*}
 
 attribute [local instance 2300] evalFamilyGroup evalFamilySpace
 
-private theorem scalar_eval_of_clm
+private theorem scalar_barrier_of_field
     {Z X K : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
-    {U : Set Z}
+    {U : Set Z} {d k : ℕ} (β : Fin d → X) (γ : Fin k → K)
     (A : Z → X →L[ℝ] X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ K))
-    (sa : ContDiffOn ℝ ∞ A U) (u v : X) (Q : K) :
-    ContDiffOn ℝ ∞ (fun w => (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (A w u v) Q) U := by
-  let evalQ : Module.Dual ℝ K →ₗ[ℝ] ℝ :=
-    { toFun := fun φ => φ Q
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-  let ev : CubicKernelCoordinates (Module.Dual ℝ K) →L[ℝ] ℝ :=
-    (evalQ.comp (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm.toLinearMap).toContinuousLinearMap
-  exact ev.contDiff.comp_contDiffOn
-    ((sa.clm_apply (contDiffOn_const (c := u))).clm_apply (contDiffOn_const (c := v)))
+    (sa : ContDiffOn ℝ ∞ A U)
+    (val : ∀ z, z ∈ U → X → X → K → ℝ)
+    (hread : ∀ z (hz : z ∈ U) u v Q,
+      (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (A z u v) Q = val z hz u v Q)
+    (R : Z → Z → Prop)
+    (hfiber : ∀ z z', R z z' → A z = A z') :
+    ∃ F : Z → Fin d → Fin d → Fin k → ℝ,
+      (∀ i j r, ContDiffOn ℝ ∞ (fun w => F w i j r) U) ∧
+      (∀ z (hz : z ∈ U) i j r, F z i j r = val z hz (β i) (β j) (γ r)) ∧
+      (∀ z z', R z z' → ∀ i j r, F z i j r = F z' i j r) := by
+  let enc := cubicKernelCoordinatesEquiv (Module.Dual ℝ K)
+  refine ⟨fun w i j r => enc.symm (A w (β i) (β j)) (γ r), ?_, ?_, ?_⟩
+  · intro i j r
+    let evalQ : Module.Dual ℝ K →ₗ[ℝ] ℝ :=
+      { toFun := fun φ => φ (γ r)
+        map_add' := fun _ _ => rfl
+        map_smul' := fun _ _ => rfl }
+    let ev : CubicKernelCoordinates (Module.Dual ℝ K) →L[ℝ] ℝ :=
+      (evalQ.comp enc.symm.toLinearMap).toContinuousLinearMap
+    exact ev.contDiff.comp_contDiffOn
+      ((sa.clm_apply (contDiffOn_const (c := β i))).clm_apply (contDiffOn_const (c := β j)))
+  · intro z hz i j r
+    exact hread z hz (β i) (β j) (γ r)
+  · intro z z' hR i j r
+    exact congrArg (fun T => enc.symm (T (β i) (β j)) (γ r)) (hfiber z z' hR)
 
 end ScalarBarrier
 
@@ -301,14 +316,18 @@ private theorem fixed_value_direction_eval_scalar
         ∀ i j r, F (p, x) i j r = F (p', x) i j r) := by
   obtain ⟨A, sa, _, hread, hfiber⟩ :=
     P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite
-  refine ⟨fun w i j r => (cubicKernelCoordinatesEquiv _).symm (A w (β i) (β j)) (γ r), ?_, ?_, ?_⟩
-  · intro i j r
-    exact scalar_eval_of_clm A sa (β i) (β j) (γ r)
-  · intro p x hx i j r
-    exact (hread p x hx (β i)).2 (β j) (γ r)
-  · intro p p' x hp hp' same i j r
-    exact congrArg (fun T => (cubicKernelCoordinatesEquiv _).symm (T (β i) (β j)) (γ r))
-      (hfiber p p' x hp hp' same)
+  obtain ⟨F, hF_sm, hF_read, hF_fib⟩ :=
+    scalar_barrier_of_field β γ A sa
+      (fun w hw u v Q => (P.varyingStressEquiv b q a ha w.1 w.2 hw imm Q).val.val u v)
+      (fun w hw u v Q => (hread w.1 w.2 hw u).2 v Q)
+      (fun w w' => w ∈ P.rawSource ∧ w' ∈ P.rawSource ∧ w.2 = w'.2 ∧
+        ∀ i, materialPairRead z (f := f) ord radius B (μ w.2) w.1 i 0 =
+          materialPairRead z (f := f) ord radius B (μ w.2) w'.1 i 0)
+      (fun w w' ⟨hw, hw', hx, hsame⟩ => by
+        rcases w with ⟨p, x⟩; rcases w' with ⟨p', x'⟩; dsimp only at hx hw hw' hsame; subst hx
+        exact hfiber p p' x hw hw' hsame)
+  exact ⟨F, hF_sm, fun p x hx => hF_read (p, x) hx,
+    fun p p' x hp hp' same => hF_fib (p, x) (p', x) ⟨hp, hp', rfl, same⟩⟩
 
 end With2100
 

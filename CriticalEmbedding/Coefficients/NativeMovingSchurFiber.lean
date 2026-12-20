@@ -168,12 +168,12 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
     let actual := MarkTensor p hp imm
     have signedRead := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2
       (actual Q) v sign
-    change (0<sign*kernelForm (CmpForms p) (MarkCompression p hp imm)
-      (actual.symm (actual Q)) v v) ↔ _ at signedRead
-    rw [actual.symm_apply_apply] at signedRead
-    have same := (coefficientPair_apply C₀.ker (A p v v) s).trans
-      ((restore p.1 p.2 hp v).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm s))
-    rw [same]
+    have hval : (actual.symm (actual Q)).val.val v v = Q.val.val v v :=
+      congrArg (fun t => t.val.val v v) (actual.symm_apply_apply Q)
+    have hsame : coefficientPair C₀.ker (A p v v) s = (actual.symm (actual Q)).val.val v v :=
+      ((coefficientPair_apply C₀.ker (A p v v) s).trans
+        ((restore p.1 p.2 hp v).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm s))).trans hval.symm
+    rw [hsame]
     exact signedRead
   have start : 0<sign*coefficientPair C₀.ker (A c ξ ξ) σ₀ := by
     apply (exactSign c hc ξ σ₀).mpr
