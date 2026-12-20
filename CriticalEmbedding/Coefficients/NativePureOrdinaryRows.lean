@@ -26,7 +26,6 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
   _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
-open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -45,6 +44,8 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 section PureOrdinaryComplement
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open Module Matrix GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.SignedPencils.P04
@@ -116,11 +117,15 @@ private theorem ordinary_complementary_section
     let f:K→L[ℝ]ℝ:=∑i:Fin 2,v i • (ContinuousLinearMap.proj i).comp extract.toContinuousLinearMap
     refine ⟨f,funext fun i↦?_⟩
     change f (q i)=v i
-    simp [f,ContinuousLinearMap.sum_apply,recover,Pi.single_apply]
+    simp only [f,_root_.sum_apply,_root_.smul_apply,ContinuousLinearMap.comp_apply,
+      LinearMap.coe_toContinuousLinearMap',ContinuousLinearMap.proj_apply,recover,
+      Pi.single_apply,smul_eq_mul,Fin.sum_univ_two]
+    fin_cases i <;> simp
   have included:symbol.range≤read.ker:=by
     rintro _ ⟨v,rfl⟩
     exact LinearMap.mem_ker.mpr (funext fun i↦left v i)
-  have rangeRead:finrank ℝ read.range=2:=by simp [LinearMap.range_eq_top.mpr onto]
+  have rangeRead:finrank ℝ read.range=2:=by
+    rw [LinearMap.range_eq_top.mpr onto,finrank_top,Module.finrank_fin_fun]
   have dualDim:finrank ℝ K=finrank ℝ (StrongDual ℝ K):=
     (InnerProductSpace.toDual ℝ K).toContinuousLinearEquiv.toLinearEquiv.finrank_eq
   have eq:symbol.range=read.ker:=by
@@ -128,8 +133,12 @@ private theorem ordinary_complementary_section
     have h₁:=symbol.finrank_range_add_finrank_ker
     have h₂:=read.finrank_range_add_finrank_ker
     omega
-  obtain ⟨select,hr⟩:=symbol.rangeRestrict.exists_rightInverse_of_surjective
-    (LinearMap.range_eq_top.mpr (fun y↦by rcases y.property with ⟨x,hx⟩; exact ⟨x,Subtype.ext hx⟩))
+  let bRng := Module.Basis.ofVectorSpace ℝ ↥symbol.range
+  let select : ↥symbol.range →ₗ[ℝ] V := bRng.constr ℝ (fun i => (i.val.property).choose)
+  have hr : symbol.rangeRestrict.comp select = LinearMap.id :=
+    bRng.ext (fun i => by
+      simp only [LinearMap.comp_apply, LinearMap.id_apply, select, Module.Basis.constr_basis]
+      exact Subtype.ext (i.val.property).choose_spec)
   let T:StrongDual ℝ K→L[ℝ]V:=(select.comp symbol.range.subtype.leftInverse).toContinuousLinearMap
   refine ⟨T,fun f↦⟨fun h↦?_,fun h i↦?_⟩⟩
   · have hf:f∈symbol.range:=by rw [eq]; exact LinearMap.mem_ker.mpr (funext h)
@@ -188,6 +197,8 @@ end PureOrdinaryComplement
 #print axioms MaterialHaarRoom.pure_draw_complementary_section
 
 section PureOrdinaryAllRows
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open Module Matrix Manifold IsManifold GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.Convergence
@@ -249,7 +260,7 @@ theorem MaterialHaarRoom.quartic_full_kernel_source
       continuous_invFun:=by fun_prop }
   let R:Model→Model:=(chart:M→Model) ∘ (chart.symm:Model→M)
   have localId {x:Model} (hx:x∈chart.target):R=ᶠ[𝓝 x] id:=
-    (chart.open_target.mem_nhds hx).mono (fun z hz↦chart.right_inv hz)
+    Filter.eventually_of_mem (chart.open_target.mem_nhds hx) (fun z hz↦chart.right_inv hz)
   have same {x:Model} (hx:x∈chart.target):
       rows.1 x=χ x • re x ∧ rows.2 x=χ x • im x := by
     have der:fderiv ℝ R x=ContinuousLinearMap.id ℝ Model:=by rw [(localId hx).fderiv_eq,fderiv_id]
@@ -392,7 +403,7 @@ theorem MaterialHaarRoom.pure_quartic_complete_rows
   intro field p ξ M₀ w rows corank
   let K:=(N₁.row c).ker
   let m:ℝ:=harmonic
-  have hm':0<m:=by exact_mod_cast hm
+  have hm':0<m:=Int.cast_pos.mpr hm
   let physical:=field.angular.physical p (field.inside c hc t)
   let q:Fin 2→K:=fun i↦⟨field.angular.left p i,(physical.2.1 i).1⟩
   obtain ⟨A,B,left⟩:=P.pure_quartic_physical_rows j c hc t positive selected lower upper paid he
@@ -468,10 +479,10 @@ theorem MaterialHaarRoom.projectedOrdinarySymbol_jet
     fderiv ℝ (P.projectedOrdinarySymbol c ξ β q) c v =
       -metricRowCoefficient (N₁.metric c) (N₁.row c) (mixedStressCovector N₁.stress ξ β)
         (fderiv ℝ N₁.row c v q.val) := by
-  let Πc:=fun x↦metricKernelProjection (N₁.metric x) (N₁.row x)
+  let projC:=fun x↦metricKernelProjection (N₁.metric x) (N₁.row x)
   let read:=mixedStressCovector N₁.stress ξ β
   let eval:((Vg→L[ℝ]Vg)→L[ℝ]ℝ):=read.comp (ContinuousLinearMap.apply ℝ Vg q.val)
-  have smooth:ContDiffAt ℝ ∞ Πc c:=(contDiffOn_metricKernelProjection N₁.metric N₁.row
+  have smooth:ContDiffAt ℝ ∞ projC c:=(contDiffOn_metricKernelProjection N₁.metric N₁.row
     N₁.metricSmooth N₁.rowSmooth N₁.positive N₁.onto).contDiffAt (N₁.openDomain.mem_nhds (P.inDomain hc))
   have hder:=eval.hasFDerivAt.comp c ((smooth.differentiableAt (by simp)).hasFDerivAt)
   have exactProjection:=fderiv_metricKernelProjection_apply_of_mem N₁.openDomain N₁.metric N₁.row
@@ -480,9 +491,9 @@ theorem MaterialHaarRoom.projectedOrdinarySymbol_jet
   constructor
   · simp only [MaterialHaarRoom.projectedOrdinarySymbol,metricKernelProjection_of_mem _ _ _ q.property]
     rfl
-  · change fderiv ℝ (eval ∘ Πc) c v = _
+  · change fderiv ℝ (eval ∘ projC) c v = _
     rw [hder.fderiv]
-    change read (fderiv ℝ Πc c v q.val)=_
+    change read (fderiv ℝ projC c v q.val)=_
     rw [exactProjection,map_neg]
     rfl
 
@@ -591,23 +602,30 @@ theorem MaterialHaarRoom.ordinaryKernelAction_first
   have rowD (i:Fin n):cols.1 i q=pos.2.1 i c ∧ conj (cols.1 i q)=neg.2.1 i c:=by
     have h0:=(P.projectedOrdinarySymbol_jet c hc (EuclideanSpace.proj i) (β 0) q 0).1
     have h1:=(P.projectedOrdinarySymbol_jet c hc (EuclideanSpace.proj i) (β 1) q 0).1
+    have heval (a : StrongDual ℝ Model) :
+        contractionKernelCovectorOperator N₁.stress.toLinearMap a q.val =
+          contractionKernelCovectorEval (N₁.stress q.val) a := rfl
     dsimp only [pos,neg,MaterialHaarRoom.ordinaryOffsetSymbols]
     rw [h0,h1]
     simp [cols,ordinaryColumnsOnKernel,std,EuclideanSpace.basisFun_repr,mixedStressPencil_apply,
-      field,p,β,ξ]
+      field,p,β,ξ,heval]
   let F:Model→L[ℝ]ℂ:=Complex.ofRealCLM.comp (form 0)+Complex.I • Complex.ofRealCLM.comp (form 1)
   have readF (i:Fin n):cols.2 i q=F (axisₛ i):=by
     simp [cols,F,form,ordinaryColumnsOnKernel,std,EuclideanSpace.basisFun_apply]
   have plus:fderiv ℝ pos.1 c Y= -F Y:=by
     have h:=((Complex.ofRealCLM.hasFDerivAt.comp c (regular 0).hasFDerivAt).add
       ((Complex.ofRealCLM.hasFDerivAt.comp c (regular 1).hasFDerivAt).const_smul Complex.I)).fderiv
-    simpa [pos,MaterialHaarRoom.ordinaryOffsetSymbols,field,p,ξ,β,sym,F,der,Complex.real_smul] using
-      congrArg (fun L:Model→L[ℝ]ℂ↦L Y) h
+    have heq : pos.1 = (Complex.ofRealCLM ∘ sym ξ 0) + Complex.I • (Complex.ofRealCLM ∘ sym ξ 1) := by
+      funext x; simp [pos,MaterialHaarRoom.ordinaryOffsetSymbols,field,p,ξ,β,sym]
+    rw [heq,h]
+    simp [F,der,Complex.real_smul]; ring
   have minus:fderiv ℝ neg.1 c Y= -conj (F Y):=by
     have h:=((Complex.ofRealCLM.hasFDerivAt.comp c (regular 0).hasFDerivAt).sub
       ((Complex.ofRealCLM.hasFDerivAt.comp c (regular 1).hasFDerivAt).const_smul Complex.I)).fderiv
-    simpa [neg,MaterialHaarRoom.ordinaryOffsetSymbols,field,p,ξ,β,sym,F,der,Complex.real_smul,
-      sub_eq_add_neg] using congrArg (fun L:Model→L[ℝ]ℂ↦L Y) h
+    have heq : neg.1 = (Complex.ofRealCLM ∘ sym ξ 0) - Complex.I • (Complex.ofRealCLM ∘ sym ξ 1) := by
+      funext x; simp [neg,MaterialHaarRoom.ordinaryOffsetSymbols,field,p,ξ,β,sym,sub_eq_add_neg]
+    rw [heq,h]
+    simp [F,der,Complex.real_smul]; ring
   have vanish (u:Fin 2):sym ξ u c=0:=((P.projectedOrdinarySymbol_jet c hc ξ (β u) q 0).1).trans
     (DFunLike.congr_fun ((field.angular.physical p (field.inside c hc t)).1 u) q)
   refine ⟨?_,by simp [pos,MaterialHaarRoom.ordinaryOffsetSymbols,field,p,ξ,β,sym,vanish],
@@ -629,7 +647,7 @@ theorem MaterialHaarRoom.ordinaryKernelAction_first
   have x2:(∑i,(Complex.conjCLE.toContinuousLinearMap.comp (cols.2 i)) q*(Y i:ℂ))=conj (F Y):=by
     change (∑i,conj (cols.2 i q)*(Y i:ℂ))=Fbar Y
     rw [expandedBar]
-    exact Finset.sum_congr rfl (fun i _↦by rw [readF,mul_comm])
+    exact Finset.sum_congr rfl (fun i _↦by rw [readF,mul_comm]; rfl)
   simp only [physicalOrdinaryStressRow,ordinaryOffsetFirst,plus,minus,x1,x2]
   ring
 
@@ -673,10 +691,10 @@ private theorem ordinaryReturnCovectors_smooth (c : Model) (d : ℝ)
   constructor
   · exact ((((Complex.reCLM.contDiff.comp_contDiffOn plus).smul contDiffOn_const).add
       ((Complex.reCLM.contDiff.comp_contDiffOn minus).smul contDiffOn_const)).const_smul d |>.add
-      ((sharp.contDiff.comp_contDiffOn ((re.smul sa).sub (im.smul sb))).const_smul (d^2))
+      ((sharp.contDiff.comp_contDiffOn ((re.smul sa).sub (im.smul sb))).const_smul (d^2)))
   · exact ((((Complex.imCLM.contDiff.comp_contDiffOn plus).smul contDiffOn_const).add
       ((Complex.imCLM.contDiff.comp_contDiffOn minus).smul contDiffOn_const)).const_smul d |>.add
-      ((sharp.contDiff.comp_contDiffOn ((re.smul sb).add (im.smul sa))).const_smul (d^2))
+      ((sharp.contDiff.comp_contDiffOn ((re.smul sb).add (im.smul sa))).const_smul (d^2)))
 
 /-- Read one complex scalar times a fixed real right covector through the
 two real Levi-Civita stresses of the original map. -/
@@ -699,8 +717,8 @@ private theorem ordinaryColumnStrain_read
   let im := fun y ↦ (f y).im
   have dr := Complex.reCLM.hasFDerivAt.comp x hf.hasFDerivAt
   have di := Complex.imCLM.hasFDerivAt.comp x hf.hasFDerivAt
-  have r := homogeneousStress_cutoff j G re (fun _ ↦ e) dr.differentiableAt differentiableAt_const
-  have h := homogeneousStress_cutoff j G im (fun _ ↦ e) di.differentiableAt differentiableAt_const
+  have r := homogeneousStress_cutoff j G re (fun _ ↦ e) dr.differentiableAt (differentiableAt_const e)
+  have h := homogeneousStress_cutoff j G im (fun _ ↦ e) di.differentiableAt (differentiableAt_const e)
   change (homogeneousStress j G (fun y ↦ re y • e) x t : ℂ) +
     Complex.I * (homogeneousStress j G (fun y ↦ im y • e) x t : ℂ) = _
   rw [r,h,cutoffStress_eq_mixed,cutoffStress_eq_mixed]
@@ -708,10 +726,11 @@ private theorem ordinaryColumnStrain_read
   have imagD : fderiv ℝ im x = Complex.imCLM.comp (fderiv ℝ f x) := di.fderiv
   have sharp : InnerProductSpace.toDual ℝ Model e = β :=
     (InnerProductSpace.toDual ℝ Model).apply_symm_apply β
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,
-    mixedStressCovector_apply,sharp,realD,imagD,ContinuousLinearMap.comp_apply,
+  have hv : contractionKernelCovectorEval (j t) β = v := rfl
+  simp only [_root_.add_apply,_root_.smul_apply,smul_eq_mul,
+    mixedStressCovector_apply,sharp,hv,realD,imagD,ContinuousLinearMap.comp_apply,
     Complex.reCLM_apply,Complex.imCLM_apply]
-  apply Complex.ext <;> simp [re,im,v,Complex.mul_re,Complex.mul_im] <;> ring
+  apply Complex.ext <;> simp [re,im,Complex.mul_re,Complex.mul_im] <;> ring
 
 /-- The carrier and the spatially rescaled profile are both differentiated.
 The scalar cutoff contributes its own conormal term at the same physical
@@ -734,7 +753,7 @@ theorem ordinaryOffsetOperator_cut_column
         (d : ℂ) * f y * (mixedStressCovector j (fderiv ℝ χ x) β (k x) : ℂ)) := by
   intro x z packet symbol dir Γ phase cut speed
   let v := contractionKernelCovectorOperator j.toLinearMap β (k x)
-  have hdz := ((hasFDerivAt_id x).sub_const c).const_smul d⁻¹
+  have hdz := ((hasFDerivAt_id x).sub_const c).const_smul (d⁻¹ : ℝ)
   have restored : z x = y := by simp [z,x,smul_smul,hd]
   have hprofile := (f.smooth'.differentiable (by simp)).differentiableAt.hasFDerivAt.comp x hdz
   have hcut := Complex.ofRealCLM.hasFDerivAt.comp x cut.hasFDerivAt
@@ -931,10 +950,11 @@ private theorem varyingOrdinaryColumn_read
   rw [r,h,cutoffStress_eq_mixed,cutoffStress_eq_mixed]
   have realD : fderiv ℝ re x = Complex.reCLM.comp (fderiv ℝ f x) := dr.fderiv
   have imagD : fderiv ℝ im x = Complex.imCLM.comp (fderiv ℝ f x) := di.fderiv
-  simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,
-    mixedStressCovector_apply,realD,imagD,ContinuousLinearMap.comp_apply,
+  have hv : contractionKernelCovectorEval (j t) (InnerProductSpace.toDual ℝ Model (e x)) = v := rfl
+  simp only [_root_.add_apply,_root_.smul_apply,smul_eq_mul,
+    mixedStressCovector_apply,hv,realD,imagD,ContinuousLinearMap.comp_apply,
     Complex.reCLM_apply,Complex.imCLM_apply]
-  apply Complex.ext <;> simp [re,im,v,Complex.mul_re,Complex.mul_im] <;> ring
+  apply Complex.ext <;> simp [re,im,Complex.mul_re,Complex.mul_im] <;> ring
 
 /-- The d² complementary displacement has the same frozen symbol as the
 ordinary inverse. Its additional mixed symbol is exactly the projection
@@ -1030,7 +1050,7 @@ theorem ordinaryReturnCovectors_stress_columns
     sharp.toContinuousLinearEquiv.toContinuousLinearMap.differentiableAt.comp x
       ((P.smooth'.comp regularY).differentiable (by simp) x)
   have hv (i : Fin 6) : DifferentiableAt ℝ (dir i) x := by
-    fin_cases i <;> first | exact differentiableAt_const | exact he a | exact he b
+    fin_cases i <;> first | exact differentiableAt_const _ | exact he a | exact he b
   have quadrature (op : ℂ →L[ℝ] ℝ) (i : Fin 6) :
       DifferentiableAt ℝ (fun u ↦ op (scalar i u) • dir i u) x :=
     (op.differentiableAt.comp x (hs i)).smul (hv i)
@@ -1039,12 +1059,14 @@ theorem ordinaryReturnCovectors_stress_columns
   have realEq : (fun u ↦ χ u • (cov u).1) = fun u ↦ ∑ i, sr i u := by
     funext u
     simp [cov,ordinaryReturnCovectors,sr,scalar,dir,E,f,g,y,sharp,Fin.sum_univ_succ,
+      ← Complex.ofReal_pow,Complex.ofReal_re,Complex.ofReal_im,
       Complex.add_re,Complex.sub_re,Complex.mul_re,Complex.mul_im,Complex.add_im,Complex.sub_im,
       map_sub,map_add,map_smul,smul_add,smul_sub,smul_smul]
     <;> module
   have imagEq : (fun u ↦ χ u • (cov u).2) = fun u ↦ ∑ i, si i u := by
     funext u
     simp [cov,ordinaryReturnCovectors,si,scalar,dir,E,f,g,y,sharp,Fin.sum_univ_succ,
+      ← Complex.ofReal_pow,Complex.ofReal_re,Complex.ofReal_im,
       Complex.add_re,Complex.sub_re,Complex.mul_re,Complex.mul_im,Complex.add_im,Complex.sub_im,
       map_sub,map_add,map_smul,smul_add,smul_sub,smul_smul]
     <;> module
@@ -1066,11 +1088,11 @@ theorem ordinaryReturnCovectors_stress_columns
       homogeneousStress j G (fun u ↦ -(s u).re • e u) x t =
           -homogeneousStress j G (fun u ↦ (s u).re • e u) x t := by
     constructor
-    · simpa only [neg_smul] using neg _ ((Complex.imCLM.differentiableAt.comp x ss).smul se)
-    · simpa only [neg_smul] using neg _ ((Complex.reCLM.differentiableAt.comp x ss).smul se)
+    · simpa only [neg_smul] using neg (fun u => (s u).im • e u) ((Complex.imCLM.differentiableAt.comp x ss).smul se)
+    · simpa only [neg_smul] using neg (fun u => (s u).re • e u) ((Complex.reCLM.differentiableAt.comp x ss).smul se)
   let e₁ := fun _ : Model ↦ sharp (β 1)
-  have nA := (sign (f A) e₁ (hf A) differentiableAt_const).1
-  have nB := (sign (f B) e₁ (hf B) differentiableAt_const).2
+  have nA := (sign (f A) e₁ (hf A) (differentiableAt_const _)).1
+  have nB := (sign (f B) e₁ (hf B) (differentiableAt_const _)).2
   have nb := (sign g (E b) hg (he b)).1
   change homogeneousStress j G (fun u ↦ -((f A u).im) • sharp (β 1)) x t = _ at nA
   change homogeneousStress j G (fun u ↦ -((f B u).re) • sharp (β 1)) x t = _ at nB
@@ -1123,10 +1145,13 @@ theorem exists_ordinary_cut_complement_drift_price
     pay (L i) (e i) a p q y k hk
   have expand (z : Model) (v : Vg) :
       mixedStressCovector j ξ (a z) v = ∑ i, L i v * a z (e i) := by
+    have heval (l : StrongDual ℝ Model) :
+        contractionKernelCovectorOperator j.toLinearMap l v =
+          contractionKernelCovectorEval (j v) l := rfl
     have coords := congrArg (fun l : StrongDual ℝ Model ↦
       ξ (contractionKernelCovectorOperator j.toLinearMap l v)) (primaryDerivative_coordinates (a z))
-    simpa only [L,e,mixedStressCovector_apply,map_sum,map_smul,Finset.sum_apply,
-      ContinuousLinearMap.smul_apply,smul_eq_mul,mul_comm] using coords
+    simpa only [L,e,mixedStressCovector_apply,heval,map_sum,map_smul,Finset.sum_apply,
+      _root_.smul_apply,smul_eq_mul,mul_comm] using coords
   have eq : (fun z ↦ χ (x z) * mixedStressCovector j ξ (a z) (P (x z) q.val-q.val)) =
       fun z ↦ ∑ i, term i z := by
     funext z
@@ -1224,12 +1249,12 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     ka kb kc ia ib ic sa sb sc source ss cs sub l 2 (by decide) grade d hd rank
   obtain ⟨χ,Eχ,regularχ,compactχ,insideχ,_,openχ,includeχ,oneχ⟩ :=
     CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff cs op sub
-  have near (z : Model) (hz : z ∈ tsupport source) : χ =ᶠ[𝓝 z] fun _ ↦ 1 :=
+  have hnear (z : Model) (hz : z ∈ tsupport source) : χ =ᶠ[𝓝 z] fun _ ↦ 1 :=
     oneχ.eventuallyEq_of_mem (openχ.mem_nhds (includeχ hz))
   have outside : ∀ z ∈ Ω, z ∉ tsupport χ → rows.1 z = 0 ∧ rows.2 z = 0 := by
     intro z _ off
     have inactive : z ∉ tsupport source := fun hit ↦ off (subset_tsupport χ
-      (show χ z ≠ 0 by rw [(near z hit).eq_of_nhds]; exact one_ne_zero))
+      (show χ z ≠ 0 by rw [(hnear z hit).eq_of_nhds]; exact one_ne_zero))
     simp [rows,quarticFoldedSourceRows,image_eq_zero_of_notMem_tsupport inactive]
   let H := fun w z ↦ quarticIntegerBinary ka kb kc chart z w grade
   let re := fun z ↦ integerFeedbackStressRead N₁.stress ((H label z).1+(H (-label) z).1)
@@ -1242,7 +1267,7 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     ((binary (-label)).snd.sub (binary label).snd)
   let path := (chart : M → Model) ∘ (chart.symm : Model → M)
   have same (z : Model) (hz : z ∈ Ω) : rows.1 z = source z • re z ∧ rows.2 z = source z • im z := by
-    have eq : path =ᶠ[𝓝 z] id := (chart.open_target.mem_nhds hz.2).mono fun y hy ↦ chart.right_inv hy
+    have eq : path =ᶠ[𝓝 z] id := Filter.eventually_of_mem (chart.open_target.mem_nhds hz.2) fun y hy ↦ chart.right_inv hy
     have df : fderiv ℝ path z = ContinuousLinearMap.id ℝ Model := eq.fderiv_eq.trans fderiv_id
     change source z • integerFeedbackStressRead _ (((H label (path z)).1 + (H (-label) (path z)).1).bilinearComp
       (fderiv ℝ path z) (fderiv ℝ path z)) = _ ∧
@@ -1263,7 +1288,7 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
   obtain ⟨U,V,su,sv,ku,kv,read⟩ := ordinaryReturnCovectors_placed F₁ sF chart he
     N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ rows.1 rows.2 N₁.frame str
     op inter_subset_right compactχ insideχ Subset.rfl outside frequency regularχ.contDiffOn smoothR smoothI geo
-  refine ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,near,su,sv,ku,kv,?_,?_⟩
+  refine ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,?_,?_⟩
   · simpa only [Int.cast_ofNat] using solve
   · intro z hz u w v k cov strain
     have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
