@@ -36,6 +36,7 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
 open IsManifold
+open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -179,7 +180,7 @@ theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C in
         (fun z=>(v:ℝ)^k • (stages k).densityRead R E₀ order k C i a z)
         (sheet (depth-k)*max ‖C‖ (price k)) := by
   classical
-  intro O stages A ampFee sheet tensorFee reader price angular masses full hull ordinary gaussian initialJet
+  intro O stages A ampFee sheet tensorFee reader price angular masses full hhull ordinary gaussian initialJet
   have size (i:↥E₀.labels):(R i.val).packet.count≤count:=by
     have eq:=Fintype.card_congr (slots i)
     rw [Fintype.card_fin,Fintype.card_fin] at eq
@@ -199,7 +200,7 @@ theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C in
     have raw:WeightedJetBound (depth-k) v (O i) ((R i.val).packet.templateRaw (slots i)) slow:=
       ⟨(ordinary i).1,fun l hl=>(ordinary i).2 l (hl.trans (Nat.sub_le _ _))⟩
     exact (stages k).normalized_sheet_price R E₀ order k C i (slots i) count (number i) M₀ γ hγ
-      (depth-k) v one slow (price k) oneSlow (full i) (hull i) raw source
+      (depth-k) v one slow (price k) oneSlow (full i) (hhull i) raw source
   intro k
   induction k using Nat.strong_induction_on with
   | h k ih =>
@@ -502,7 +503,8 @@ theorem ReachedGaussianPartition.fixed_positive_density_on_larger_scale (order p
         dsimp only [ratio]
         rw [div_pow]
         field_simp [pow_ne_zero _ v.property.ne']
-      _≤ratio*|price s|:=mul_le_mul pow (norm.trans (le_abs_self _)) (by positivity) nonneg
+      _≤ratio*|price s|:=mul_le_mul pow (norm.trans (le_abs_self _))
+        (mul_nonneg (pow_nonneg v.property.le _) (abs_nonneg _)) nonneg
   have total:|∑s:Fin p,d^(s.val+1)*q (s.val+1)|≤floor/2:=by
     rw [←Real.norm_eq_abs]
     apply (norm_sum_le _ _).trans
@@ -657,7 +659,7 @@ private theorem paid_half_density_sqrt (N:ℕ) (R:ℝ) :
     ∃ B>0,∀ x∈Icc (1/2:ℝ) R,∀ k≤N,‖iteratedFDeriv ℝ k Real.sqrt x‖≤B := by
   have smooth:ContDiffOn ℝ ∞ Real.sqrt (Ioi (0:ℝ)):=fun x hx=>
     (Real.contDiffAt_sqrt (ne_of_gt hx)).contDiffWithinAt
-  obtain ⟨B,hB,pay⟩:=compactChartFiniteOrders N (fun _:Unit=>Real.sqrt)
+  obtain ⟨B,hB,pay⟩:=Continuation.compactChartFiniteOrders N (fun _:Unit=>Real.sqrt)
     (fun _=>Icc (1/2:ℝ) R) (fun _=>Ioi (0:ℝ)) (fun _=>isCompact_Icc)
     (fun _=>isOpen_Ioi) (fun _ _ hx=>lt_of_lt_of_le (by norm_num) hx.1)
     (fun _=>smooth.of_le (by simp))
@@ -692,7 +694,7 @@ private theorem normalized_material_width_jets (w:{x:ℝ//0<x}) (K:Set (ℝ×Mod
   · rw [pow_one,norm_iteratedFDeriv_one,P.fderiv]
     simpa only [mul_inv_cancel₀ w.property.ne'] using mul_le_mul_of_nonneg_left size w.property.le
   · have derivative:fderiv ℝ (P:ℝ×Model→ℝ)=(fun _=>P):=funext fun x=>P.fderiv
-    rw [←norm_iteratedFDeriv_fderiv,derivative,iteratedFDeriv_succ_const,norm_zero,mul_zero]
+    rw [←norm_iteratedFDeriv_fderiv,derivative,iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero,mul_zero]
     exact zero_le_one
 
 private theorem normalized_width_power_jets (w:{x:ℝ//0<x}) (K:Set (ℝ×Model))
@@ -705,7 +707,7 @@ private theorem normalized_width_power_jets (w:{x:ℝ//0<x}) (K:Set (ℝ×Model)
     have product:=weighted_jet_scalar_product (fun u:ℝ×Model=>u.1/(w:ℝ))
       (fun u:ℝ×Model=>(u.1/(w:ℝ))^k) isOpen_univ smooth.contDiffOn (smooth.pow k).contDiffOn
       (subset_univ K) w N (normalized_material_width_jets w K fit N) ih
-    simpa only [smul_eq_mul,pow_succ,mul_one,mul_comm] using product
+    simpa only [smul_eq_mul,pow_succ,mul_one,one_mul,mul_comm] using product
 
 /-- Uniform joint width and space prices of the positive square root
 on the two actual bands. The price depends on the paid finite source
@@ -744,7 +746,7 @@ theorem ReachedGaussianPartition.actualStrength_sqrt_jet (order p N J:ℕ) (orde
     rw [eqn]
     exact ContDiff.sum (s:=Finset.univ) (fun k _=>smoothTerm k)
   have pnorm:‖proj‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-    (fun u=>by simpa only [one_mul] using le_max_right ‖u.1‖ ‖u.2‖)
+    (fun u=>by rw [one_mul,Prod.norm_def]; change ‖u.2‖ ≤ _; exact le_max_right _ _)
   have paid (k:Fin (p+1)):
       WeightedJetBound N w K (term k) (((2:ℝ)^N)^(k.val+1)*|(fee k.val).2|) := by
     have hk:k.val≤p:=Nat.le_of_lt_succ k.isLt
@@ -799,7 +801,8 @@ private theorem weighted_second_projection {X Y Z:Type*}
     WeightedJetBound N v K (fun x=>(f x).2) fee := by
   let P:=ContinuousLinearMap.snd ℝ Y Z
   have pn:‖P‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x=>by
-    simpa only [one_mul] using le_max_right ‖x.1‖ ‖x.2‖)
+    rw [one_mul,Prod.norm_def]; change ‖x.2‖ ≤ _; exact le_max_right _ _)
+  change WeightedJetBound N v K (⇑P ∘ f) fee
   simpa only [one_mul] using weighted_jet_linear_image P f isOpen_univ smooth.contDiffOn
     (subset_univ K) v N pn paid
 
@@ -888,7 +891,7 @@ theorem ReachedGaussianPartition.paid_positive_position_coefficients
     have rootReg:ContDiffOn ℝ ∞ (Real.sqrt ∘ strength) V:=fun u hu=>
       ((Real.contDiffAt_sqrt (ne_of_gt hu)).comp u sr.contDiffAt).contDiffWithinAt
     have projNorm:‖proj‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-      (fun u=>by simpa only [one_mul] using le_max_right ‖u.1‖ ‖u.2‖)
+      (fun u=>by rw [one_mul,Prod.norm_def]; change ‖u.2‖ ≤ _; exact le_max_right _ _)
     have rprice:=weighted_jet_precompose_contraction proj projNorm (Real.sqrt ∘ strength)
       openV rootReg inside (show MapsTo proj K (Iset ×ˢ O) from fun _ hz=>hz.2)
       w N sqrtPaid
@@ -975,7 +978,7 @@ theorem ReachedGaussianTarget.paid_masked_position (order j:ℕ) (C:ℝ) (i:↥E
   have cpos:0≤cost s:=physicalGroundTaylorFee_nonneg _ _ _ _ _ _ mpos positive _ _ _ _ _
   refine ⟨regular,mul_nonneg (pow_nonneg (div_nonneg dd.le v.property.le) _) cpos,?_⟩
   intro l enough z hz
-  simpa only [cost,physicalGroundTaylorFee,mul_assoc] using bound z hz l enough
+  simpa only [cost,physicalGroundTaylorFee,diff,k,d,ν,mul_assoc] using bound z hz l enough
 
 /-- Both physical bands carry the originally purchased normalized
 amplitude, including its two differential terms. All four mask prices
@@ -1106,7 +1109,7 @@ theorem ReachedGaussianTarget.padded_physical_position (order p j:ℕ) (hj:j≤p
       (H₁.densityRead R E₀ order j C i a) (density/scale):=
     ⟨unscaled.1,fun m hm z hz=>unscaled.2 m hm z ((E₀.buffer i.val).2 hz).1⟩
   obtain ⟨regular,paid⟩:=H₁.paid_physical_position R E₀ order j C i a cut P band rate value positive
-    early test u v J q w w le_rfl one bumps siteSmall mass (density/scale) joint mpos
+    early test u v J q w w one le_rfl bumps siteSmall mass (density/scale) joint mpos
     lawMass sheetMass localPrice gaussian h hh admitted
   let part:=fun s:Fin 4=>physicalGroundTaylorFee mass 0 joint rate value ν positive
     (physical_band_radius P band).1 test (maskedMomentSlot u v s) J (q+4-maskedMomentDegree s)

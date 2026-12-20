@@ -36,6 +36,7 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
 open IsManifold
+open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
