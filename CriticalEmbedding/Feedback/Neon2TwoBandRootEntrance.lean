@@ -136,7 +136,7 @@ private theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
           (∀ i, Set.range (χ i) ⊆ Icc 0 1) ∧
           (∀ i, tsupport (d i) ⊆ interior {x | ds i x = 1}) ∧
           (∀ i, tsupport (d i) ⊆ interior {x | χ i x = 1} ∧ tsupport (χ i) ⊆ interior {x | ds i x = 1}) ∧
-          WholePaymentFirsts «D» z m raw sf d ds C code (originalPaidCopyWeight K copies) ε
+          WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight K copies) ε
             (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
               restoredScalarList hpos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε) ∧
           (∃ hn100 : 100 ≤ n, z.normalized (fundedTorusAxis n) ∈ separatedPublicNumbers hn100) ∧
@@ -412,8 +412,11 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           (_hcover : ∀ i, originalCutoffBody atlas (fun i : indices => (i : M)) i ⊆ interior (geometry.window i))
           (_hpartCarry : ∀ a, tsupport (atlas.part a) ⊆ geometry.window a)
           {cap₂ : ℝ} (_hcap₂ : 0 < cap₂) (_hcap₂One : cap₂ ≤ 1)
-          (_hsmooth₂ : OriginalTwoColumnSmoothing (q := criticalDim n - n) g atlas j₀ tolerance cap₂),
-          -- Stage A: Pre-`shapeOrder` choices (ZERO circularity!).
+          (_hsmooth₂ : OriginalTwoColumnSmoothing (q := criticalDim n - n) g atlas j₀ tolerance cap₂)
+          (quote₀ : bank.WeakMaterialQuote tolerance physical γ scalar
+            ((PaidMaterialGrades.fixedFlight n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1))))
+          (_hangLaw₀ : quote₀.AngularStageLaw (anchors := bank) true),
+          -- Stage A: Pre-`shapeOrder` choices (ZERO circularity; `quote₀.λ` & `quote₀.gaussianValue` ALREADY known!).
           ∃ (comparison velocity : ℕ → ℝ≥0)
             (parAt : ∀ k, PhysicalFeedbackParameters n k)
             (degrees : ℕ → ℕ)
@@ -426,6 +429,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             (quote : bank.WeakMaterialQuote tolerance physical γ scalar
               ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade))
             (_hangLaw : quote.AngularStageLaw (anchors := bank) true)
+            (_hquoteEq : quote.λ = quote₀.λ ∧ quote.gaussianValue = quote₀.gaussianValue)
             {slots : ℕ → ℕ} {reserveSlot velocitySlot : ℕ → ℝ}
             (_hstrata : ∀ k, 0 < slots k ∧ 0 < reserveSlot k ∧ 0 < velocitySlot k ∧
               ∀ c ≤ ∑ i : indices, Fintype.card (bank.Label i true),
@@ -659,10 +663,13 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       rw [← charts a]
       exact (atlas.chart a).left_inv (atlas.subordinate a hx)
     exact interior_subset (hcover a hmem)
-  -- 4. Stage A: Ask the caller for `(comparison, velocity, parAt, degrees, J₂)` BEFORE `shapeOrder`!
+  -- 4. Stage A: Extract `quote₀` at deterministic `outputGrade (blockExponent 1)` BEFORE Stage A!
+  obtain ⟨quote₀, allStages₀⟩ :=
+    hQuotes ((PaidMaterialGrades.fixedFlight n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1)))
   obtain ⟨comparison, velocity, parAt, degrees, J₂, hJ₂, hAfterStageA⟩ :=
     hsolve hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit hsmoothShape hsmoothJet
       cbk hquadFull bank htolLe cash hphys hγ hscalar geometry hcover hpartCarry hcap₂ hcap₂One hsmooth₂
+      quote₀ allStages₀
   let shapeOrder : ℕ := max 1 (J₂ 0 + 513) + 1
   let fullOrder : ℕ := max shapeOrder (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0) + 1)
   have hfullPos : 1 ≤ fullOrder := (show 1 ≤ shapeOrder by omega).trans (le_max_left _ _)
@@ -681,7 +688,21 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   have hguardLeRoom : guard ≤ roomCap := min_le_right _ _
   obtain ⟨chosen, hobs, hsrc, hgradeEq, collar, rooms, charge, hcharge, purchase⟩ :=
     installRaw guard hguard (hguardLeRoom.trans (min_le_left _ _)) comparison velocity
-  obtain ⟨quote, allStages⟩ := hQuotes ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade)
+  have hGrade1Eq : (chosen.block 1).grade = Convergence.Checks.outputGrade (blockExponent 1) :=
+    (hobs.prices 1).1
+  let quote : bank.WeakMaterialQuote tolerance physical γ scalar
+      ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) :=
+    hGrade1Eq.symm ▸ quote₀
+  have allStages : quote.AngularStageLaw (anchors := bank) true := by
+    dsimp only [quote]
+    generalize hGrade1Eq.symm = hEq
+    cases hEq
+    exact allStages₀
+  have hQuoteEq : quote.λ = quote₀.λ ∧ quote.gaussianValue = quote₀.gaussianValue := by
+    dsimp only [quote]
+    generalize hGrade1Eq.symm = hEq
+    cases hEq
+    exact ⟨rfl, rfl⟩
   -- 5. Build radial moment strata and angular inventory for `parAt, degrees`.
   choose slots hslots reserveSlot hresSlot velocitySlot hvelSlot hlayoutStrata using fun k : ℕ =>
     finite_radial_moment_layouts (∑ i : indices, Fintype.card (bank.Label i true)) bank.momentArityBound (degrees k)
@@ -712,7 +733,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       (max 1 (J₂ 0 + 513)) charge hcharge.le hsfSmooth hdsSmooth hdSmooth hsolveAt
   -- 7. Stage B: Ask the caller for `(K, epsAt, costs, charges, upperBound, request, centers)`.
   obtain ⟨K, hK, epsAt, heps, costs, charges, upperBound, hupper, request, hreq, centers, hAfterStageB⟩ :=
-    hAfterStageA hguard hL hα chosen hobs hsrc quote allStages
+    hAfterStageA hguard hL hα chosen hobs hsrc quote allStages hQuoteEq
       (fun k => ⟨hslots k, hresSlot k, hvelSlot k, hlayoutStrata k⟩) hangInv hK_readerPos hEarly₂ hslow₂_0
   -- 8. Pre-request curvature purchase (Band-0 at `max 1 (J₀ + 513)`)
   --    plus Stage-0 Band-1 row/frame entry, Stage-0 FirstArray perturbation cap, and Stage-0 wide cap!
