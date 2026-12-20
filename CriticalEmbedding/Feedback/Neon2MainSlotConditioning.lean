@@ -69,7 +69,7 @@ theorem fullMetricRowJetPrice_rightInverse {S₁ N₁ : Type*}
 
 /-- Scaling the covector `ξ` by a nonzero scalar `α ≠ 0` preserves `(mixedStressPencil j C ξ).ker`. -/
 theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
-    [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup Out] [NormedSpace ℝ Out]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [NormedAddCommGroup Out] [InnerProductSpace ℝ Out]
     (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (C : S →L[ℝ] Out) (ξ : StrongDual ℝ (E n))
     {α : ℝ} (hα : α ≠ 0) :
     (mixedStressPencil j C (α • ξ)).ker = (mixedStressPencil j C ξ).ker := by
@@ -81,7 +81,7 @@ theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
     have hq : mixedStressPencil j C (α • ξ) v q = 0 := congrArg (fun f : StrongDual ℝ C.ker => f q) hv
     have hmul : α * mixedStressPencil j C ξ v q = 0 := by
       simpa only [mixedStressPencil, mixedStressCovector, ContinuousLinearMap.coe_mk',
-        LinearMap.coe_mk, AddHom.coe_mk, ContinuousLinearMap.smul_apply, smul_eq_mul,
+        LinearMap.coe_mk, AddHom.coe_mk, _root_.smul_apply, smul_eq_mul,
         mul_assoc] using hq
     exact (mul_eq_zero.mp hmul).resolve_left hα
   · intro hv
@@ -89,7 +89,7 @@ theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
     have hq : mixedStressPencil j C ξ v q = 0 := congrArg (fun f : StrongDual ℝ C.ker => f q) hv
     change mixedStressCovector j (α • ξ) v q.val = 0
     have hsm : mixedStressCovector j (α • ξ) v q.val = α * mixedStressCovector j ξ v q.val := by
-      simp only [mixedStressCovector, ContinuousLinearMap.smul_apply, smul_eq_mul, mul_assoc]
+      simp only [mixedStressCovector, _root_.smul_apply, smul_eq_mul, mul_assoc]
     rw [hsm, hq, mul_zero]
 
 /-- Extract `finrank ℝ (mixedStressPencil j v.2.1 (s.chart (1, c.angle pt))).ker = 2` directly
@@ -141,9 +141,9 @@ def scaleNativeAngularField {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
   right := fun p i => (radialGainFactor n α / α) • A.right p i
   left := fun p i => (radialGainFactor n α / α)⁻¹ • A.left p i
   hessian := fun p => α • A.hessian p
-  face := contDiffOn_const.smul A.face
-  smoothRight := fun l => contDiffOn_const.smul (A.smoothRight l)
-  smoothLeft := fun l => contDiffOn_const.smul (A.smoothLeft l)
+  face := A.face.const_smul α
+  smoothRight := fun l => (A.smoothRight l).const_smul (radialGainFactor n α / α)
+  smoothLeft := fun l => (A.smoothLeft l).const_smul (radialGainFactor n α / α)⁻¹
   smoothHessian := A.smoothHessian.const_smul α
   physical := fun p hp => by
     have hc : 0 < radialGainFactor n α / α := div_pos (radialGainFactor_pos n hα) hα
@@ -161,7 +161,7 @@ private theorem scaleNativeAngularField_unitColumn_eq {Z : Type*} [NormedAddComm
   have hmixed (t s : ℝ) (u v : StrongDual ℝ (E n)) :
       mixedStressCovector N.stress (t • u) (s • v) = (t * s) • mixedStressCovector N.stress u v := by
     ext q
-    simp only [mixedStressCovector, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
+    simp only [mixedStressCovector, ContinuousLinearMap.comp_apply, _root_.smul_apply,
       smul_eq_mul, map_smul]
     ring
   have hground (l : Fin 2) :
@@ -239,14 +239,14 @@ def scaleMaterialHaarRoom {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSour
   mass := P.mass
   integrable := fun z hz j => by
     refine (P.integrable z hz j).congr (ae_of_all _ fun t => ?_)
-    rw [(P.original j).realizes z hz t]
     dsimp only
+    rw [(P.original j).realizes z hz t]
     rw [N.complexColumnMark_value, N.complexColumnMark_value]
     exact (scaleNativeAngularField_unitColumn_eq (P.original j).angular α hα ((P.original j).inside z hz t)).symm
   regular := fun j => (P.regular j).congr fun z hz => by
     refine integral_congr_ae (ae_of_all _ fun t => ?_)
-    rw [(P.original j).realizes z hz t]
     dsimp only
+    rw [(P.original j).realizes z hz t]
     rw [N.complexColumnMark_value, N.complexColumnMark_value]
     exact scaleNativeAngularField_unitColumn_eq (P.original j).angular α hα ((P.original j).inside z hz t)
 
@@ -414,7 +414,7 @@ theorem finite_halfRadius_conditioning_bounds {Idx : Type*} [Fintype Idx]
     have hfl_le : floor' ≤ fl i := by
       have hne : (Finset.univ : Finset Idx).Nonempty := ⟨i, Finset.mem_univ i⟩
       dsimp only [floor']
-      rw [dif_pos hne]
+      simp only [hne, ↓reduceDIte]
       exact Finset.inf'_le fl (Finset.mem_univ i)
     exact hPmono i (fl i) floor' (ca i) cap_ang (fr i) freq (bβ i) Bβ (bl i) B_left
       hfl_le (hle_sum ca hca i) (hle_sum fr hfr i) (hle_sum bβ hbβ i) (hle_sum bl hbl i) (hP i)
