@@ -116,6 +116,7 @@ theorem twoBandStageACountLoss_ge_n_add_depth (n stage dv : ℕ) (c : {s : ℝ /
         exact (le_div_iff₀ c.property).mpr (mul_le_of_le_one_right (Nat.cast_nonneg _) hc)
       exact hdiv.trans (div_le_div_of_nonneg_right hnum c.property.le)
     exact hcal.trans (spectralCalibration_le_finite n _ _ ())
+  unfold twoBandStageACountLoss
   exact add_le_add h1 h2
 
 /-- Stage-A deterministic `PhysicalFeedbackParameters n stage` computed purely from `(n, stage, dv, c)`
@@ -262,6 +263,7 @@ def twoBandStageAComparison (r : ℕ) : ℝ≥0 :=
   64 + 2 ^ (stageNextGrade r) * 2560
 
 /-- Stage-A `QuarticBlockPrices` immediately discharges `Neon2AttenuatedDrivenClosure.hbook16`. -/
+omit [T2Space M] [CompactSpace M] [DecidableEq «ι»] in
 theorem twoBandStageA_hbook16 {atlas : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks atlas}
     (hprices : QuarticBlockPrices B twoBandStageAComparison twoBandStageAVelocity) (r : ℕ) :
     4 * (16 : ℝ) ≤ ((B.block r).velocityPrice : ℝ) ∧
