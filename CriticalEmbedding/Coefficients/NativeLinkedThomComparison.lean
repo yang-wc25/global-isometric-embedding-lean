@@ -10,7 +10,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 300000
+set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -132,6 +132,9 @@ attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
   MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
   NestedFlagTransport.elected
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily

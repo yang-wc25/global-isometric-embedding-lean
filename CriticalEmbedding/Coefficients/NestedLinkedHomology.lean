@@ -107,7 +107,7 @@ def reindexed : LinkedCalibration I I W where
   right := d.right
   leftReads := fun i => d.leftReads (d.r i)
   rightReads := d.rightReads
-  changeRoom := fun i => d.changeRoom (d.r i)
+  changeRoom := d.changeRoom
   off := d.off
 
 theorem reindexed_nodes : d.reindexed.nodes = d.nodes := rfl
@@ -144,12 +144,5 @@ def thomComparison (i : TopPair.ofSubset (X:=d.P) d.U ⟶ TopPair.ofSubset (X:=d
     (NestedFlagTransport.elected_vertex d.τ d.U d.reindexed.A d.invol d.free
       d.reindexed.left (d.smallEdges offSmall) offSmall)
     (NestedFlagTransport.elected_vertex d.υ d.G d.B involLarge freeLarge d.right edgesLarge d.off)
-
-#print axioms Evaluations.comparison
-#print axioms Evaluations.homology
-#print axioms Evaluations.homology_at
-#print axioms reindexed_nodes
-#print axioms smallEdges
-#print axioms thomComparison
 
 end CriticalEmbedding.Coefficients.NestedEvaluationVertices.LinkedCalibration

@@ -84,7 +84,4 @@ theorem linkedEvaluationHomology
   subst j
   simpa only [HomologicalComplex.homologyMap_comp] using row
 
-#print axioms linkedEvaluationSquare
-#print axioms linkedEvaluationHomology
-
 end CriticalEmbedding.Coefficients.NestedEvaluationVertices

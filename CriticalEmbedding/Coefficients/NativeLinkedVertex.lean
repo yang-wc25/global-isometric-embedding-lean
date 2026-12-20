@@ -123,6 +123,9 @@ namespace MatchedEnergyRoom
 
 set_option linter.unusedSectionVars false
 attribute [local irreducible]
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
@@ -224,8 +227,4 @@ vanishing on the actual full room. -/
 def linkedVertex := (coupled).vertex
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.linkedCalibration
-#print axioms MatchedEnergyRoom.linked_value_square
-#print axioms MatchedEnergyRoom.linked_vertex_read
-#print axioms MatchedEnergyRoom.linkedVertex
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

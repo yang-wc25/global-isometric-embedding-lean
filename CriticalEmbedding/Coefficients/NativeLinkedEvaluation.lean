@@ -34,13 +34,59 @@ private theorem smallSystem_first {d₀ : MatchedRoomEntryTransport.ReadingSquar
     d₀.systemA.value 0 k (d₀.k + k) rfl v = ModuleCat.ofHom ((d₀.packetA.val (v 0)).value k) :=
   rfl
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
+section AbstractLinkedEvaluations
+open NestedNormalFlags NormalChains LocalRelativeHomology
+  SignedSubspaceChains SignedNormalChainComparison OriginalNormalProductComparison
+  NormalThomCoverCone CostalkFlagProducts MatchedNormalCarriers MatchedRoomEntryTransport
+  NestedEvaluationVertices
+
+private def transportLargeSystem {d₀ : ReadingSquare}
+    {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
+    {q₂ : Y₂ ⟶ Q₂} {v₂ : (y : Y₂) → NormalHomologyCostalk.costalk H₂ (q₂ y) d₀.k}
+    (br : ReadingSquareBridge d₀ Y₂ Q₂ υ₂ H₂ q₂ v₂)
+    {W : Type} {hW : Preorder W}
+    {B₁ : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _}
+    (hB : HEq B₁ B₂)
+    (large : NestedFlagHomotopies.System υ₂ H₂ B₂ d₀.k) :
+    letI := hW
+    NestedFlagHomotopies.System d₀.υ d₀.H B₁ d₀.k := by
+  letI := hW
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  exact large
+
+private def evaluationsOfBridged {d₀ : ReadingSquare}
+    (hSmall : d₀.readA)
+    {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
+    {q₂ : Y₂ ⟶ Q₂} {v₂ : (y : Y₂) → NormalHomologyCostalk.costalk H₂ (q₂ y) d₀.k}
+    (br : ReadingSquareBridge d₀ Y₂ Q₂ υ₂ H₂ q₂ v₂)
+    {L W : Type} {hL : Preorder L} {hW : Preorder W}
+    {B₁ : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _}
+    (hB : HEq B₁ B₂)
+    {nb : ∀ w (y : (B₂ w).val.1), (B₂ w).val.2 ∈ 𝓝 (q₂ y.val)}
+    {right : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B₂ w).val.1 (B₂ w).property) d₀.k (region υ₂ H₂ (B₂ w))}
+    (rightReads : Calibrated υ₂ H₂ q₂ d₀.k v₂ B₂ nb right)
+    (r : @OrderHom L d₀.labels hL _) (s : @OrderHom L W hL hW)
+    (sends : ∀ l, MapsTo d₀.φ (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.1 (B₁ (s l)).val.1)
+    (largeInB : ∀ l, (largeNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.2 ⊆ (B₁ (s l)).val.2)
+    (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) j))
+    (small : NestedFlagHomotopies.System d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms) d₀.k)
+    (large : NestedFlagHomotopies.System υ₂ H₂ B₂ d₀.k)
+    (va : ∀ k (v : Flag d₀.labels 0), small.value 0 k (d₀.k + k) rfl v = ModuleCat.ofHom ((d₀.packetA.val (v 0)).value k))
+    (vb : ∀ k (v : Flag W 0), large.value 0 k (d₀.k + k) rfl v = ModuleCat.ofHom ((right (v 0)).value k)) :
+    letI := hL
+    letI := hW
+    (linkedCalibrationOfBridged hSmall br hB rightReads r s sends largeInB off).Evaluations := by
+  letI := hL
+  letI := hW
+  refine ⟨small, transportLargeSystem br hB large, va, ?_⟩
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  simpa only [transportLargeSystem, transportRightOperator] using vb
+
+end AbstractLinkedEvaluations
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -49,9 +95,26 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
 local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+private abbrev linkedEvalModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
+  squareNorm (U := E₀)
+private abbrev linkedEvalModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
+private abbrev linkedEvalModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
+end StressFiberNorms
+
+attribute [local instance] linkedEvalModelNorm linkedEvalModelSpace linkedEvalModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
 
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
@@ -128,6 +191,9 @@ attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
   MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
   NestedFlagTransport.elected linkedFullSystem
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
@@ -148,14 +214,32 @@ local notation "wire" => linkedCalibration (f:=f) (lo:=lo) (hi:=hi) (code:=code)
 include S in
 /-- The paired filtrations use the two previously calibrated entries at
 each vertex, with the full parameter neighborhood of the chosen link. -/
-def linkedEvaluations : LinkedCalibration.Evaluations (wire) := by
-  refine ⟨sys₁, sys₂, ?_, ?_⟩
-  · intro k v
-    unfold calibratedSmallSystem
-    exact smallSystem_first (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) k v
-  · exact linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+def linkedEvaluations : LinkedCalibration.Evaluations (wire) :=
+  evaluationsOfBridged
+    (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    (fullRoomBridge (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    (fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    (toMatched (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    (toFullRoom (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    (evaluationSends (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    (fun l => l.property.1)
+    (fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    sys₁ sys₂
+    (fun k v => by
+      unfold calibratedSmallSystem
+      exact smallSystem_first (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) k v)
+    (linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
 
 attribute [local irreducible] linkedEvaluations
 
@@ -180,9 +264,4 @@ theorem original_linked_square (k : ℕ) :
       (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R) k
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.linkedEvaluations
-#print axioms MatchedEnergyRoom.linked_chain_homotopy
-#print axioms MatchedEnergyRoom.linked_homology_square
-#print axioms MatchedEnergyRoom.actual_pair
-#print axioms MatchedEnergyRoom.original_linked_square
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

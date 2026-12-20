@@ -56,12 +56,11 @@ structure LinkedCalibration (I J W : Type) [Preorder I] [Preorder J] [Preorder W
   right : ∀ j, Operator (SignedSubspaceChains.deck υ (B j).val.1 (B j).property) c (region υ G (B j))
   leftReads : Calibrated τ U p c a A na left
   rightReads : Calibrated υ G q c b B nb right
-  changeRoom : ∀ j (V : Set M) (h : MapsTo inc (A j).val.2 V) (x : (A j).val.1)
-      (hx : V ∈ 𝓝 (q (φ x.val))),
+  changeRoom : ∀ (i : I) (x : (A (r i)).val.1) (hx : (B (s i)).val.2 ∈ 𝓝 (q (φ x.val))),
     (integral c).map (NormalSlicePatches.onPatch
-      (X:=P) (Y:=M) (G:=U) (H:=G) (U:=(A j).val.2) (V:=V) inc.hom good h)
-        (CostalkFlagProducts.value U p c a x.val (A j).val.2 (na j x)) =
-      CostalkFlagProducts.value G q c b (φ x.val) V hx
+      (X:=P) (Y:=M) (G:=U) (H:=G) (U:=(A (r i)).val.2) (V:=(B (s i)).val.2) inc.hom good (lands i))
+        (CostalkFlagProducts.value U p c a x.val (A (r i)).val.2 (na (r i) x)) =
+      CostalkFlagProducts.value G q c b (φ x.val) (B (s i)).val.2 hx
   off : ∀ j (k : ℕ), c<k → IsZero (NormalChains.Group (region υ G (B j)) k)
 
 namespace LinkedCalibration
@@ -103,7 +102,7 @@ abbrev readFull (i : I) (y : (d.B (d.s i)).val.1) :=
 /-- The full label determines the neighborhood where the image is read. -/
 theorem value_square (i : I) (x : (d.nodes i).val.1) :
     (integral d.c).map (p₁ i) (d.readSmall i (v₁ i x)) = d.readFull i (v₂ i x) :=
-  d.changeRoom (d.r i) (d.B (d.s i)).val.2 (d.lands i) (v₁ i x) (d.nb (d.s i) (v₂ i x))
+  d.changeRoom i (v₁ i x) (d.nb (d.s i) (v₂ i x))
 
 theorem vertex_read (i : I) (σ : Simplex (TopCat.of (d.nodes i).val.1) 0) :
     classOf _ d.c (atVertex (d.smallPull i) σ) = classOf _ d.c (atVertex (d.fullPull i) σ) :=
@@ -132,11 +131,6 @@ def chainSquare
   linkedEvaluationSquare (c:=d.c) d.τ d.υ d.G d.U d.nodes d.A d.B d.r d.s d.φ d.firstId
     d.commute d.inc d.good d.preserves d.sourceAt d.sends d.lands d.targetAt d.invol d.free
     (fun i => d.off (d.s i)) small large d.left d.right va vb d.vertex
-
-#print axioms value_square
-#print axioms vertex_read
-#print axioms vertex
-#print axioms chainSquare
 
 end LinkedCalibration
 end CriticalEmbedding.Coefficients.NestedEvaluationVertices

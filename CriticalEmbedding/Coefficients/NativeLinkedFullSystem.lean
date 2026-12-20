@@ -136,6 +136,9 @@ open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
@@ -180,5 +183,4 @@ theorem linked_full_vertex (k : ℕ) (v : Flag JJ 0) :
     (I:=JJ) (c:=cDim) υ trueGood fullN (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂ k v
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.linked_full_vertex
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

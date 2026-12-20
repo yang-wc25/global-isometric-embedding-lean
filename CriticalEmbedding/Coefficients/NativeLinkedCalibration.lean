@@ -1,8 +1,6 @@
 import CriticalEmbedding.Coefficients.NestedLinkedVertices
-import CriticalEmbedding.Coefficients.NativeMatchedCalibration
-import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
+import CriticalEmbedding.Coefficients.NativeFullRoomBridge
 import CriticalEmbedding.Coefficients.NativeRetainedResolutionNodes
-import CriticalEmbedding.Coefficients.FullEnergyNormalOperators
 
 /-! Specialize the abstract `LinkedCalibration` bundle once on the
 actual matched-room and full-room calibrated families so downstream
@@ -33,35 +31,124 @@ open scoped AtlasParameterInstances
 
 section AbstractLinkedCalibration
 open CategoryTheory CategoryTheory.Limits NestedNormalFlags NormalChains LocalRelativeHomology
-  SignedSubspaceChains SignedNormalChainComparison OriginalNormalProductComparison
+  NormalHomologyCostalk SignedSubspaceChains SignedNormalChainComparison OriginalNormalProductComparison
   NormalThomCoverCone CostalkFlagProducts MatchedNormalCarriers MatchedRoomEntryTransport
   NestedEvaluationVertices
 
-private def linkedCalibrationOf {d₀ : ReadingSquare}
+private theorem linkedCal_changeRoom (d₀ : ReadingSquare)
+    (j : d₀.labels) (W' : Set d₀.Q)
+    (hLarge : (largeNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 ⊆ W')
+    (hW' : MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 W')
+    (x : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.1)
+    (nW : W' ∈ 𝓝 (d₀.q (d₀.φ x.val))) :
+    (integral d₀.k).map (NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
+      (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := W') d₀.f.hom d₀.pres hW')
+      (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+        (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
+    CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) W' nW := by
+  have hcomp :
+      NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
+        (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := W') d₀.f.hom d₀.pres hW' =
+      enterSmall d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms d₀.G d₀.H d₀.pres j ≫
+        NormalHomologyCostalk.includePair (P := d₀.Q) d₀.H hLarge :=
+    evaluationPairEq _ _ (TopCat.ext fun _ => rfl)
+  have hstep :
+      (integral d₀.k).map (enterSmall d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms d₀.G d₀.H d₀.pres j ≫
+          NormalHomologyCostalk.includePair (P := d₀.Q) d₀.H hLarge)
+        (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+          (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
+      NormalHomologyCostalk.inclusionMap (P := d₀.Q) d₀.H hLarge d₀.k
+        ((integral d₀.k).map (enterSmall d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms d₀.G d₀.H d₀.pres j)
+          (roomValue d₀.τ d₀.G d₀.p d₀.k d₀.u (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms) d₀.nearA j x)) := by
+    rw [(integral d₀.k).map_comp]
+    rfl
+  exact (congrArg (fun m => (integral d₀.k).map m
+      (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+        (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x))) hcomp).trans
+    (hstep.trans ((congrArg (NormalHomologyCostalk.inclusionMap (P := d₀.Q) d₀.H hLarge d₀.k)
+      (d₀.square j x)).trans
+      (CostalkFlagProducts.include_value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val)
+        (d₀.nearB j (enterLarge d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j x)) nW hLarge)))
+
+def transportRightOperator {d₀ : ReadingSquare}
+    {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
+    {q₂ : Y₂ ⟶ Q₂} {v₂ : (y : Y₂) → costalk H₂ (q₂ y) d₀.k}
+    (br : ReadingSquareBridge d₀ Y₂ Q₂ υ₂ H₂ q₂ v₂)
+    {W : Type} {hW : Preorder W}
+    {B₁ : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _}
+    (hB : HEq B₁ B₂)
+    (right : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B₂ w).val.1 (B₂ w).property) d₀.k (region υ₂ H₂ (B₂ w)))
+    (w : W) :
+    Operator (SignedSubspaceChains.deck d₀.υ (B₁ w).val.1 (B₁ w).property) d₀.k (region d₀.υ d₀.H (B₁ w)) := by
+  letI := hW
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  exact right w
+
+def linkedCalibrationOfBridged {d₀ : ReadingSquare}
     (hSmall : d₀.readA)
+    {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
+    {q₂ : Y₂ ⟶ Q₂} {v₂ : (y : Y₂) → costalk H₂ (q₂ y) d₀.k}
+    (br : ReadingSquareBridge d₀ Y₂ Q₂ υ₂ H₂ q₂ v₂)
     {L W : Type} {hL : Preorder L} {hW : Preorder W}
-    {B : W →o Carrier d₀.υ d₀.Q}
-    {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (d₀.q y.val)}
-    {right : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w))}
-    (rightReads : Calibrated d₀.υ d₀.H d₀.q d₀.k d₀.v B nb right)
-    (r : L →o d₀.labels) (s : L →o W)
-    (sends : ∀ l, MapsTo d₀.φ (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.1 (B (s l)).val.1)
-    (lands : ∀ l, MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.2 (B (s l)).val.2)
-    (changeRoom : ∀ j (V : Set d₀.Q) (h : MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 V)
-        (x : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.1) (hx : V ∈ 𝓝 (d₀.q (d₀.φ x.val))),
-      (integral d₀.k).map (NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
-          (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := V) d₀.f.hom d₀.pres h)
-          (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
-            (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
-        CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) V hx)
-    (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region d₀.υ d₀.H (B w)) j)) :
-    @LinkedCalibration L d₀.labels W hL _ hW := by
+    {B₁ : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _}
+    (hB : HEq B₁ B₂)
+    {nb : ∀ w (y : (B₂ w).val.1), (B₂ w).val.2 ∈ 𝓝 (q₂ y.val)}
+    {right : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B₂ w).val.1 (B₂ w).property) d₀.k (region υ₂ H₂ (B₂ w))}
+    (rightReads : Calibrated υ₂ H₂ q₂ d₀.k v₂ B₂ nb right)
+    (r : @OrderHom L d₀.labels hL _) (s : @OrderHom L W hL hW)
+    (sends : ∀ l, MapsTo d₀.φ (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.1 (B₁ (s l)).val.1)
+    (largeInB : ∀ l, (largeNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.2 ⊆ (B₁ (s l)).val.2)
+    (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) j)) :
+    @LinkedCalibration L d₀.labels W hL _ hW :=
   letI := hL
   letI := hW
-  exact LinkedCalibration.mk d₀.X d₀.Y d₀.P d₀.Q d₀.τ d₀.υ d₀.G d₀.H
-    (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms) B r s d₀.φ d₀.f d₀.pres d₀.equiv
-    sends lands d₀.involA d₀.freeA d₀.k d₀.p d₀.q d₀.u d₀.v d₀.nearA nb
-    d₀.packetA.val right hSmall rightReads changeRoom off
+  { X := d₀.X
+    Y := d₀.Y
+    P := d₀.P
+    M := d₀.Q
+    τ := d₀.τ
+    υ := d₀.υ
+    U := d₀.G
+    G := d₀.H
+    A := smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms
+    B := B₁
+    r := r
+    s := s
+    φ := d₀.φ
+    inc := d₀.f
+    good := d₀.pres
+    commute := d₀.equiv
+    sends := sends
+    lands := fun l _ hx => largeInB l ((d₀.rooms (r l)).parameter_maps hx)
+    invol := d₀.involA
+    free := d₀.freeA
+    c := d₀.k
+    p := d₀.p
+    q := d₀.q
+    a := d₀.u
+    b := d₀.v
+    na := d₀.nearA
+    nb := by
+      rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+      cases hυ; cases hH; cases hq; cases hv; cases hB
+      exact nb
+    left := d₀.packetA.val
+    right := transportRightOperator br hB right
+    leftReads := hSmall
+    rightReads := by
+      rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+      cases hυ; cases hH; cases hq; cases hv; cases hB
+      simpa only [transportRightOperator] using rightReads
+    changeRoom := fun l x hx =>
+      linkedCal_changeRoom d₀ (r l) (B₁ (s l)).val.2 (largeInB l)
+        (fun _ hy => largeInB l ((d₀.rooms (r l)).parameter_maps hy)) x hx
+    off := by
+      rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+      cases hυ; cases hH; cases hq; cases hv; cases hB
+      exact off }
 
 end AbstractLinkedCalibration
 
@@ -162,6 +249,9 @@ namespace MatchedEnergyRoom
 
 set_option linter.unusedSectionVars false
 attribute [local irreducible]
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
@@ -188,8 +278,10 @@ variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) 
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "send₂" => evaluationSends (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "land₁" => evaluationLands (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
+local notation "br" => fullRoomBridge (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "carBr" => fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (code := code)
+    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 open NestedFlagTransport SignedNormalTotalHomotopy
 local notation "JM" => MatchedNormalCarriers.Index τ υ φ inclP F
 
@@ -197,17 +289,13 @@ include S in
 /-- Specialize the calibrated pair once. The target label of a link can be
 strictly larger than the original matched room. -/
 def linkedCalibration : LinkedCalibration L JM JJ :=
-  linkedCalibrationOf
+  linkedCalibrationOfBridged
     (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    br carBr
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
-    getM getF send₂ land₁
-    (value_square_into (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
-    off₂
+    getM getF send₂ (fun l => l.property.1) off₂
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.linkedCalibration
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
