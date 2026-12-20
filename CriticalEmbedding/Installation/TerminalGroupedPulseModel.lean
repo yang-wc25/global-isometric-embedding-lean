@@ -328,7 +328,9 @@ theorem funded_room_old_frame_strength_smooth
     rw [frameId]
     have op := congrArg (fun T : Target →L[ℝ] Target => T (axis r (w.point y)))
       (chart.operator_eq (H.valid.material hy))
-    simpa only [axis,EuclideanSpace.basisFun_apply,Function.comp_apply,recipeTerminalFrame,recipeCarriedAxes,innerPulseRecipe] using op
+    dsimp only [axis] at op
+    rw [EuclideanSpace.basisFun_apply] at op
+    exact op
   have cutEq (r : Fin qFrame) (ordinary : fr.kind r = .ordinary) :
       ∃ k : Fin bCount, fr.cutoff r = (fraction k ∘ (pull i)) ∘ w.point := by
     rw [frameId] at ordinary ⊢
@@ -587,8 +589,7 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
     rw [before,after]
     have moved : Fout (e.symm (w.point y))-pre (e.symm (w.point y)) = (w.scale:ℝ) • w.Z y :=
       rec.2.2.2.2.2.1 y (domain hy)
-    rw [← moved]
-    abel
+    exact eq_add_of_sub_eq' moved
   let app : Endpoint.AppliedLastWaveform (Donor:=Fin bCount) (Copy:=Fin 2)
       T0 (bg.install base rt) S hist cost j qFrame (bCount+1) strength A 0 cap (pulseWidth:ℝ)
       path fullD fullSl e center y terminalWidth := {
@@ -921,12 +922,12 @@ theorem native_zero_slice_supplies_grouped_seed
     apply ContinuousLinearMap.ext
     intro u
     have z0 := congrArg (fun K : FourEnergy →L[ℝ] Amb => K u) (zeroAt ys ((sprayLabel n).symm l))
-    change (referenceNormalSprayGlobalFamily f Prod.fst (fun _ _ => 1) (fun _ _ => 1)
-      (fun i y => energyColumnOperator (B (y.1, (sprayPulse lowerₚ upperₚ orderₚ y.2 : ℝ)) ((sprayLabel n) i))) 0
-      ys ((sprayLabel n).symm l)) u = A l u
-    rw [z0]
-    exact congrArg (fun p : Icc lowerₚ upperₚ => energyColumnOperator (B (x, (p : ℝ)) l) u)
-      (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 pul)
+    have lhsEq : ((Nrm x).subtypeL.comp (Ek l)) u =
+        referenceNormalSprayGlobalFamily f Prod.fst (fun _ _ => 1) (fun _ _ => 1)
+          (fun i y => energyColumnOperator (B (y.1, (sprayPulse lowerₚ upperₚ orderₚ y.2 : ℝ)) ((sprayLabel n) i))) 0
+          ys ((sprayLabel n).symm l) u := rfl
+    exact lhsEq.trans (z0.trans (congrArg (fun p : Icc lowerₚ upperₚ => energyColumnOperator (B (x, (p : ℝ)) l) u)
+      (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 pul)))
   have hn (l : OldLine n) (u : FourEnergy) : A l u ∈ Nrm x := by
     rw [←rawRead l]
     exact (Ek l u).property
@@ -1076,7 +1077,7 @@ theorem native_funded_model_on_material_mark
   have firstRead : actual = fullMarkRead mk names (seeds.basis a x) hx := by
     dsimp only [actual]
     rw [exactModel]
-    have hInv : originalModel i a center y =
+    have hInv : (originalModel i a center) y =
         (let inv := ((extChartAt IM c).symm : Model → M)
          let point := fun y : Model => center+(terminalWidth:ℝ) • y
          let frame := recipeTerminalFrame names innerData fraction inv point
