@@ -220,7 +220,9 @@ private def evaluationsOfBridged {d₀ : ReadingSquare}
   cases hυ; cases hH; cases hq; cases hv; cases hB
   have hL_eq : transportLargeSystem (⟨rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl⟩ :
       ReadingSquareBridge d₀ d₀.Y d₀.Q d₀.υ d₀.H d₀.q d₀.v) (HEq.rfl : HEq B₁ B₁) large = large := rfl
-  rw [hL_eq, transportRightOperator_rfl]
+  rw [hL_eq]
+  dsimp only [linkedCalibrationOfBridged]
+  rw [transportRightOperator_rfl]
   exact vb
 
 private def linkedCalibrationWithEval {d₀ : ReadingSquare}

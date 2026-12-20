@@ -37,27 +37,42 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 
 section PaidRoomCore
 
-theorem paid_room_contDiff_core
-    {A B S Y ι : Type*}
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [LocallyCompactSpace A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] [LocallyCompactSpace B]
+theorem prod_top_eq_normed {A B : Type*}
+    [nA : NormedAddCommGroup A] [nB : NormedAddCommGroup B]
+    {tA : TopologicalSpace A} {tB : TopologicalSpace B}
+    (hA : tA = nA.toUniformSpace.toTopologicalSpace)
+    (hB : tB = nB.toUniformSpace.toTopologicalSpace) :
+    @Prod.instTopologicalSpace A B tA tB =
+      (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace := by
+  subst hA; subst hB; rfl
+
+theorem pi_top_eq_normed {ι : Type*} [Fintype ι] {A : Type*}
+    [nA : NormedAddCommGroup A] {tA : TopologicalSpace A}
+    (hA : tA = nA.toUniformSpace.toTopologicalSpace) :
+    @Pi.topologicalSpace ι (fun _ => A) (fun _ => tA) =
+      (@Pi.normedAddCommGroup ι (fun _ => A) _ (fun _ => nA)).toUniformSpace.toTopologicalSpace := by
+  subst hA; rfl
+
+theorem paid_room_contDiff_core_eq
+    {E S Y W ι : Type*}
+    {tE : TopologicalSpace E} (hLC : @LocallyCompactSpace E tE)
+    [nE : NormedAddCommGroup E] [NormedSpace ℝ E]
+    (ht : tE = nE.toUniformSpace.toTopologicalSpace)
     [Fintype ι] [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [TopologicalSpace Y]
-    (s : Set A) (w0 : s × B)
-    (proj : s × B → Y) (y : Y) (hit : proj w0 = y)
+    [TopologicalSpace Y] [TopologicalSpace W]
+    (strip : W → E) (hstrip : @Continuous W E _ tE strip) (w0 : W)
+    (proj : W → Y) (y : Y) (hit : proj w0 = y)
     (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
-    (F : A × B → ι → S) (reg : Set (A × B))
-    (opReg : IsOpen reg) (h0 : (w0.1.val, w0.2) ∈ reg)
+    (F : E → ι → S) (reg : Set E) (opReg : @IsOpen E tE reg) (h0 : strip w0 ∈ reg)
     (hsmooth : ContDiffOn ℝ ∞ F reg) (j : ι)
-    (V : Set (A × B)) (opV : IsOpen V) (atV : (w0.1.val, w0.2) ∈ V) (inReg : V ⊆ reg)
+    (V : Set E) (opV : @IsOpen E tE V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg)
     {r : ℝ} (hr : 0 < r) :
-    ∃ (O : Set Y) (K : Set (A × B)),
-      IsOpen O ∧ y ∈ O ∧ IsCompact K ∧ K ⊆ reg ∧
-      (∀ w ∈ K, w ∈ V ∧ dist (F w j) (F (w0.1.val, w0.2) j) < r / 2) ∧
-      (∀ y' ∈ O, ∃ w : s × B, (w.1.val, w.2) ∈ K ∧ proj w = y') := by
-  let strip : s × B → A × B := fun w => (w.1.val, w.2)
-  have hstrip : Continuous strip :=
-    (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+    ∃ (O : Set Y) (K : Set E),
+      IsOpen O ∧ y ∈ O ∧ @IsCompact E tE K ∧ K ⊆ reg ∧
+      (∀ w ∈ K, w ∈ V ∧ dist (F w j) (F (strip w0) j) < r / 2) ∧
+      (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') := by
+  subst ht
+  letI : LocallyCompactSpace E := hLC
   let c := strip w0
   have hR : ContinuousAt (fun w => F w j) c :=
     (contDiffOn_pi.mp hsmooth j).continuousOn.continuousAt (opReg.mem_nhds h0)
@@ -229,7 +244,16 @@ theorem paid_room_compact_neighborhood
              (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j) < r / 2) ∧
       (∀ y' ∈ O, ∃ w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker,
         (w.1.val, w.2) ∈ K ∧ P.movingStressMarkMap b q a ha imm w = y') :=
-  paid_room_contDiff_core P.rawSource w0
+  paid_room_contDiff_core_eq
+    (E := (Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
+    (tE := inferInstance) inferInstance
+    (prod_top_eq_normed
+      (prod_top_eq_normed (pi_top_eq_normed rfl)
+        (prod_top_eq_normed rfl (prod_top_eq_normed rfl (pi_top_eq_normed rfl))))
+      rfl)
+    (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
+    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    w0
     (P.movingStressMarkMap b q a ha imm) y hit
     (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
     (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left)
