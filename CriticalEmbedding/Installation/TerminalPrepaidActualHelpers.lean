@@ -56,7 +56,7 @@ theorem prepaid_actual_column_step
     {d_dim : ℕ} {srcBody : Set (NativeMarkSource 96 d_dim)}
     {sourceLaw : Measure (NativeMarkSource 96 d_dim)}
     (P : CenteredGaussianMenu srcBody n) (hSize : P.size = 1)
-    (T₀ : CompactGroundParameterMenu (Model × NativeMarkSource 96 d_dim) n)
+    (T₀ : GrowingPrimaryMenu (Fin 1) (ℝ × (Model × NativeMarkSource 96 d_dim)) n)
     (track : srcBody → Model × NativeMarkSource 96 d_dim)
     (x : Model) (d : ℝ) (sites : srcBody → FixedGaussianSource n M)
     (rowsCol : StrongDual ℝ S)
@@ -95,7 +95,7 @@ theorem prepaid_actual_family_step
 /-- Direct envelope jet transport for `native_sampled_fixed_source` without `SampledFixedGaussianSource` wrapper drift. -/
 theorem prepaid_actual_sampled_jets
     {d_dim : ℕ} {srcBody : Set (NativeMarkSource 96 d_dim)}
-    (P : CenteredGaussianMenu srcBody n) (T₀ : CompactGroundParameterMenu (Model × NativeMarkSource 96 d_dim) n)
+    (P : CenteredGaussianMenu srcBody n) (T₀ : GrowingPrimaryMenu (Fin 1) (ℝ × (Model × NativeMarkSource 96 d_dim)) n)
     (hSize : P.size = 1) (hCut : P.cutoff = T₀.cutoff)
     (hGradP : ∀ j, P.grade j = 0 ∧ ∀ l, P.multi j l = 0)
     (hGradT : ∀ j, T₀.grade j = 0 ∧ ∀ l, T₀.powers j l = 0)

@@ -68,16 +68,6 @@ theorem prepaid_site_materials_step
     (χ : Model → ℝ) (sc : ContDiff ℝ ∞ χ) (cc : HasCompactSupport χ) :
     let made := native_compact_affine_ground_menu upd G body cb law active shift a smooth maps K ck inK χ sc cc
     let T₀ := made.choose_spec.choose
-    (∃ (buf : NativeMaterialBuffer ((fun p : Model × NativeMarkSource 96 d => (p.1, shift p.1 + a • p.2)) '' (K ×ˢ body)) G.guard)
-      (T₁ : CompactGroundParameterMenu (Model × NativeMarkSource 96 d) n),
-      buf.compact ∧ T₁.cutoff = χ ∧ (∀ j, T₁.grade j = 0 ∧ ∀ l, T₁.powers j l = 0) ∧
-      (∀ p ∈ buf.body, ∀ d' : ℝ, T₁.mark (d', p) = { G.groundMark p with width := d' }) ∧
-      (∀ x ∈ K, ∀ θ ∈ body, ∀ d' ∈ Icc (0 : ℝ) 1, (d', (x, shift x + a • θ)) ∈ T₁.parameters) ∧
-      ∀ x ∈ K, ∀ d' : ℝ,
-        (∫ θ : body, let m := T₁.mark (d', (x, shift x + a • θ.val))
-          (nativeGaussianMass m.damping * (1 / 2 : ℝ) * (‖m.realCoeff 0‖ ^ 2 + ‖m.imagCoeff 0‖ ^ 2)) •
-            mixedStressCovector upd.stress m.frequency m.frequency ∂compactMaterialHaar body law) =
-          ∫ θ : body, G.unitColumn (x, shift x + a • θ.val) ∂compactMaterialHaar body law) ∧
     (∀ x ∈ K, ∀ d' : ℝ,
       (∫ θ : body, let m := T₀.mark (d', (x, shift x + a • θ.val))
         (nativeGaussianMass m.damping * (1 / 2 : ℝ) * (‖m.realCoeff 0‖ ^ 2 + ‖m.imagCoeff 0‖ ^ 2)) •
@@ -87,21 +77,21 @@ theorem prepaid_site_materials_step
         markHessianForm (G.hessian (x, shift x + a • θ)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM v v) ∧
     (∀ x ∈ K, ∀ θ ∈ body, ∀ d' ∈ Icc (0 : ℝ) 1, ∀ (J : ℕ) (ρ : ℝ) (small : ρ ∈ Icc (0 : ℝ) 1) (Y : Set Model),
       let track := (x, shift x + a • θ)
-      ForcingJet J oneWidth univ Y (growingPrimaryProfile (T₀.mark (d', track)) T₀.cutoff T₀.coordinate
-        T₀.grade T₀.powers false false ρ) (T₀.positionPrice J) ∧
+      ForcingJet J oneWidth univ Y (fun y => T₀.cutoff (ρ • y)) (T₀.cutoffPrice J) ∧
       ∀ cut im : Bool,
         ForcingJet J oneWidth univ Y (growingPrimaryProfile (T₀.mark (d', track)) T₀.cutoff T₀.coordinate
           T₀.grade T₀.powers cut im ρ) (T₀.positionPrice J)) := by
   intro made T₀
   have paid := made.choose_spec.choose_spec
-  refine ⟨made, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_⟩
   · intro x hx d'
     rw [hColEq x]
     exact paid.2.2.2.2.2 x hx d'
   · intro x hx θ ht d' hd v
     have coercive := T₀.coercive (d', (x, shift x + a • θ)) (paid.2.2.2.2.1 x hx θ ht d' hd) v
     have onBody := made.choose.includes (show (x, shift x + a • θ) ∈ _ from ⟨(x, θ), ⟨hx, ht⟩, rfl⟩)
-    simpa only [paid.2.2.2.1 _ onBody d'] using coercive
+    rw [paid.2.2.2.1 _ onBody d'] at coercive
+    exact coercive
   · intro x hx θ ht d' hd J ρ small Y
     exact T₀.paid J small (paid.2.2.2.2.1 x hx θ ht d' hd) Y
 

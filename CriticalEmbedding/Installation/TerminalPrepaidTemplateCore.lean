@@ -266,8 +266,11 @@ def prepaidPerSite
     rw [reached.2.2.2.choose_spec.2.1]; rfl
   let materials := fun (K : Set Model) (ck : IsCompact K) (inK : K ⊆ rows.window)
       (χ : Model → ℝ) (sc : ContDiff ℝ ∞ χ) (cc : HasCompactSupport χ) (t : T) =>
-    prepaid_site_materials_step upd (G t) (body t) (compactBody _ _ _ _) (law t) active (shift t) a
-      (smooth t) (maps t) (fun x => rows.column x t) (hColEq t) K ck (inK.trans inActive) χ sc cc
+    And.intro
+      (native_compact_affine_ground_menu upd (G t) (body t) (compactBody _ _ _ _) (law t) active (shift t) a
+        (smooth t) (maps t) K ck (inK.trans inActive) χ sc cc)
+      (prepaid_site_materials_step upd (G t) (body t) (compactBody _ _ _ _) (law t) active (shift t) a
+        (smooth t) (maps t) (fun x => rows.column x t) (hColEq t) K ck (inK.trans inActive) χ sc cc)
   let centered := fun (K : Set Model) (ck : IsCompact K) (inK : K ⊆ rows.window)
       (χ : Model → ℝ) (sc : ContDiff ℝ ∞ χ) (cc : HasCompactSupport χ) (one : ∀ u : Model, ‖u‖ < 1 → χ u = 1) (t : T) =>
     let menu := prepaid_site_centered_menu_step upd (G t) (body t) (compactBody _ _ _ _) (law t)

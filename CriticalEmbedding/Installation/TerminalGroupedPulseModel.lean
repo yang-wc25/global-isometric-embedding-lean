@@ -1,4 +1,5 @@
 import CriticalEmbedding.Installation.TerminalActiveSignedWindows
+import CriticalEmbedding.Coefficients.NativeElectedCorrectionEntry
 import CriticalEmbedding.Installation.TerminalSignedTemplates
 import CriticalEmbedding.Installation.TerminalPhysicalOwnerWindows
 import CriticalEmbedding.Installation.TerminalPairedParameters
@@ -321,7 +322,7 @@ theorem funded_room_old_frame_strength_smooth
     rw [frameId]
     have op := congrArg (fun T : Target →L[ℝ] Target => T (axis r (w.point y)))
       (chart.operator_eq (H.valid.material hy))
-    simpa only [axis,EuclideanSpace.basisFun_apply,Function.comp_apply] using op
+    simpa only [axis,EuclideanSpace.basisFun_apply,Function.comp_apply,recipeTerminalFrame,recipeCarriedAxes,innerPulseRecipe] using op
   have cutEq (r : Fin qFrame) (ordinary : fr.kind r = .ordinary) :
       ∃ k : Fin bCount, fr.cutoff r = (fraction k ∘ (pull i)) ∘ w.point := by
     rw [frameId] at ordinary ⊢
@@ -499,8 +500,9 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
   have domain : V ⊆ w₀.domain := fun _ hy => sub (H.valid.material hy)
   have toTarget : MapsTo w.point w.domain e.target :=
     fun y hy => U.patch_target i (sub (H.valid.material hy))
-  have before : path (bCount+1)=pre := if_pos le_rfl
-  have after : path (bCount+1+1)=Fout := if_neg (by omega)
+  have before : path (bCount+1)=pre := by simp only [nativeInstalledHistory, le_refl, ↓reduceIte]
+  have after : path (bCount+1+1)=Fout := by
+    simp only [nativeInstalledHistory, show ¬(bCount + 1 + 1 ≤ bCount + 1) by omega, ↓reduceIte]
   have slopeAt : fullSl (bCount+1)=w.μ := if_pos rfl
   have previous : (HS.previousWidth:ℝ)=(pulseWidth:ℝ) := by
     have sameRatio : (terminalWidth:ℝ)/(HS.previousWidth:ℝ) =
@@ -703,7 +705,7 @@ theorem native_room_full_model (i : «ι») (a : M) (center : Model) (start : Lo
     (fun v => originalSplit ((pull i) v)) strength center terminalWidth
   have exact_read := congrArg
     (fun F : Model→HeldShapeTensor n qFrame => fun y => terminalTensorStressRead material (F y)) exact_tensor
-  simpa only [nativeRoomOriginalModel,inventoryGraphCoordinates_index «D» h₇] using exact_read
+  simpa only [nativeRoomOriginalModel,inventoryGraphCoordinates_index «D» h₇,innerPulseRecipe] using exact_read
 
 section GroupedRawMarkTest
 
@@ -741,9 +743,9 @@ theorem native_grouped_raw_mark_test :
       ⟨e.continuous.measurable, Measure.absolutelyContinuous_isAddHaarMeasure _ _⟩
     exact nonsing.ae hGood
   · intro r hr U hU h0
-    refine ⟨U ∩ e ⁻¹' Metric.ball 0 r, hU.inter (Metric.isOpen_ball.preimage e.continuous),
+    refine ⟨U ∩ e ⁻¹' Metric.ball (0 : GroupedRawChart) r, hU.inter (Metric.isOpen_ball.preimage e.continuous),
       ⟨h0, ?_⟩, fun _ hp => hp⟩
-    change e 0 ∈ Metric.ball 0 r
+    change e (0 : Parameter) ∈ Metric.ball (0 : GroupedRawChart) r
     rw [map_zero]
     exact Metric.mem_ball_self hr
 
@@ -914,6 +916,8 @@ theorem native_zero_slice_supplies_grouped_seed
     apply ContinuousLinearMap.ext
     intro u
     have z0 := congrArg (fun K : FourEnergy →L[ℝ] Amb => K u) (zeroAt ys ((sprayLabel n).symm l))
+    dsimp only [Ek, SliceCoordinates.electedSliceColumn, ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.codRestrict_apply, ContinuousLinearMap.coe_subtypeL', Subtype.coe_mk]
     simpa only [ys,tm,A,Equiv.apply_symm_apply,sprayPulse_physicalPulseCoordinate] using z0
   have hn (l : OldLine n) (u : FourEnergy) : A l u ∈ Nrm x := by
     rw [←rawRead l]
@@ -1068,7 +1072,7 @@ theorem native_funded_model_on_material_mark
     intro σ₀
     apply (EuclideanSpace.equiv (Fin qFrame) ℝ).injective
     funext k
-    simpa only [nativeRoomOriginalModel,native_room_marked_operator,invEq] using packetStressValues σ₀ k
+    simpa only [nativeRoomOriginalModel,native_room_marked_operator,invEq,innerPulseRecipe] using packetStressValues σ₀ k
   refine ⟨firstRead,?_⟩
   intro ord bas
   obtain ⟨Uout,hU,hName⟩ := CriticalEmbedding.Installation.TerminalSampledShape.native_complete_packet_output_isometry
