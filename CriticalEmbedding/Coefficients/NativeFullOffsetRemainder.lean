@@ -101,7 +101,7 @@ theorem angular_translated_line_price_fixed
   refine ⟨hP,(integrable_floor_gaussian n (half_pos hlam)).const_mul P,?_⟩
   intro z y s hs hx j hj
   let g := fun q : Ω × ℝ => read ((q.1,(q.2,z-q.2•y)),y)
-  have sg : ContDiff ℝ ∞ g := smooth.comp (by dsimp; fun_prop)
+  have sg : ContDiff ℝ ∞ g := smooth.comp (by fun_prop)
   rw [show (fun d:ℝ=>∫θ:Kθ,read ((θ.val,(d,z-d•y)),y) ∂μ)=
     (fun d:ℝ=>∫θ:Kθ,g (θ.val,d) ∂μ) from rfl,
     compactAngle_deriv μ ((↑):Kθ→Ω) continuous_subtype_val g sg]
@@ -252,7 +252,6 @@ theorem gram_cut_mass (menu:GrowingPrimaryMenu J P n) (test:Fin n) (ρ:ℝ) :
   rw [positionMassMark_amplitude,positionMassMark_amplitude]
   unfold packetCutMass
   dsimp only [m]
-  ring
 
 theorem packetCutGram_regular (menu:GrowingPrimaryMenu J P n) (u v:Model) (ρ:ℝ) :
     ContDiff ℝ ∞ (packetCutGram menu u v ρ) :=
@@ -473,10 +472,10 @@ theorem escaping_power_gaussian (ν:ℝ) (pos:0<ν) (k:ℕ) {lam₀:ℝ} (hlam:0
   have p:=one_le_pow₀ (n:=m) hs
   rw [mul_pow,←Real.rpow_natCast (d^ν) m,←Real.rpow_mul hd.1.le,mul_comm ν (m:ℝ)] at p
   have gain:=radius_power_gain pos hd k
-  have on : 1≤d^k*‖y‖^m:=p.trans (mul_le_mul_of_nonneg_right gain (by positivity))
+  have hon : 1≤d^k*‖y‖^m:=p.trans (mul_le_mul_of_nonneg_right gain (by positivity))
   have hp : ‖y‖^m≤(1+‖y‖)^m:=pow_le_pow_left₀ (norm_nonneg _) (by linarith) _
   calc
-    _ ≤ (d^k*‖y‖^m)*Real.exp (-lam₀*‖y‖^2):=le_mul_of_one_le_left (Real.exp_pos _).le on
+    _ ≤ (d^k*‖y‖^m)*Real.exp (-lam₀*‖y‖^2):=le_mul_of_one_le_left (Real.exp_pos _).le hon
     _ ≤ d^k*((1+‖y‖)^m*Real.exp (-lam₀*‖y‖^2)):=by rw [mul_assoc]; gcongr
     _ ≤ _ := mul_le_mul_of_nonneg_left (absorb_gaussian_power _ hlam _ (norm_nonneg _)) (pow_nonneg hd.1.le _)
 
@@ -558,6 +557,7 @@ private theorem angular_power_cut_difference (ν:ℝ) (hν:0<ν) (a:I) (E₁:G.C
   rw [e] at b
   apply b.trans
   change _*mass≤_
+  have hd0 : 0 < d := hd.1
   have nonneg : 0≤ d^(q+1)*B*Real.exp (-(E₁.floor.choose/4)*‖y‖^2) := by positivity
   nlinarith only [nonneg]
 
@@ -736,7 +736,7 @@ theorem power_integrated_spatial_remainder (ν:ℝ) (hν:0<ν) (small:ν<1) (a:I
       (.of_forall fun y=>jets z hz y j (by omega))
   have terms (j) (hj:j∈Finset.range (q+1)) :
       Integrable (fun y=> (d^j*(j.factorial:ℝ)⁻¹) • coeff j y) :=
-    (coefInt j (by have := Finset.mem_range.mp hj; omega)).smul _
+    (coefInt j (by have := Finset.mem_range.mp hj; omega)).smul (d^j*(j.factorial:ℝ)⁻¹)
   have ip : Integrable poly := integrable_finsetSum _ terms
   let cut:=cutTranslatedPacketSlot (originalPositionMenu G a E₁) slot ((d^ν))
   have cts : Continuous slotAt :=
