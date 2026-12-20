@@ -65,7 +65,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -80,7 +80,7 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-local notation "IS" => (IM).prod 𝓘(ℝ,ℝ)
+local notation "IS" => ModelWithCorners.prod IM 𝓘(ℝ,ℝ)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ℓ" => sprayLabel n
@@ -101,7 +101,7 @@ local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
 local notation:max "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 
 
-open Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 local notation "Site" => RetainedSite n («D».beforePulse+1)
 local notation "Time" => Icc (0:ℝ) 1
 local notation "Q" => ((n-2)*(n-1)/2)

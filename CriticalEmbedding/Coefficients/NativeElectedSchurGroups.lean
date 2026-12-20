@@ -97,7 +97,7 @@ local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+local notation "Endp" ε':arg => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 
@@ -248,7 +248,5 @@ theorem elect_original_signed_regular_directions
     (NativeStress.native_original_products «D» raw hf z m ρ θ d ds δ C code e k) (paid.1.1.2 k)
 
 end Elected
-
-#print axioms elect_original_signed_regular_directions
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

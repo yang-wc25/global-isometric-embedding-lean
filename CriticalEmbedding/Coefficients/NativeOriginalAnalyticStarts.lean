@@ -12,7 +12,7 @@ embedded graph. -/
 noncomputable section
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
-open scoped Classical BigOperators ContDiff Topology
+open scoped Classical BigOperators ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -179,9 +179,6 @@ theorem original_metric_analytic_starts_of_horizontalStart
     menus room positive inside comparison velocity
   exact ⟨blocks,prices,cap,cap_pos,allowance,serve f gram approximation⟩
 
-#print axioms original_metric_analytic_starts_preferred
-#print axioms original_metric_analytic_starts_of_horizontalStart
-
 
 /-- Preserve the actual smooth reference and the buffered Gaussian
 program before any physical atlas or terminal width is requested.
@@ -321,9 +318,5 @@ theorem original_metric_preferred_buffered_starts_of_horizontalStart
   obtain ⟨f,realizes,approximation⟩ := Reference.exists_c1_reference hn₃ g₀
   exact ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,f,realizes,approximation,buy f realizes approximation⟩
-
-#print axioms original_metric_buffered_reference_starts
-#print axioms original_metric_preferred_buffered_starts
-#print axioms original_metric_preferred_buffered_starts_of_horizontalStart
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

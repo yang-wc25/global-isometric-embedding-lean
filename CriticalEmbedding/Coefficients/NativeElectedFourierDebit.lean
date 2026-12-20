@@ -63,7 +63,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε' => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "Endp" ε':arg => UniformEndpoint b «D» raw z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 
 
 open CategoryTheory
@@ -196,7 +196,7 @@ variable (drop : ℕ) (f₀ : «D».Inputs → M → ℝ)
   (t₀ : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
   (sw : Fin 2 → M → ℝ)
 local notation "actual" => affineGlobalField «D».atlas f₀ («D».jetCoordinates t₀)
-local notation "endpoint" ε' => UniformEndpoint b «D» actual z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
+local notation "endpoint" ε':arg => UniformEndpoint b «D» actual z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 local notation "pay" ε':arg R:arg B':arg proof:arg => ElectedFourierMeanAt «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' proof
 
 /-- An original Fourier candidate and its actual held window elect the
@@ -240,9 +240,5 @@ theorem elect_graphs_with_elected_debit
       ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse
   · intro q hq v
     exact (current q hq v).2.2.2
-
-#print axioms electedSliceColumn_energy
-#print axioms electedFourierTable_mean
-#print axioms elect_graphs_with_elected_debit
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

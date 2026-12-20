@@ -70,7 +70,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+local notation "Endp" ε':arg => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 
@@ -263,7 +263,4 @@ theorem elect_original_regular_cubic_sheets (hn : nativeComplexDirectionThreshol
     hn ord href imm hf hflag hsite hinner comparison full numeric sw K O η installed upper hu
 
 end RegularRotation
-#print axioms elect_original_regular_cubic_sheets
-#print axioms elect_original_four_rotations_with_spray
-#print axioms elect_original_four_rotations
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

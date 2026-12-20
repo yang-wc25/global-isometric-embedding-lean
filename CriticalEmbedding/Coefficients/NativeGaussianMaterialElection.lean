@@ -46,7 +46,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Amb" => ReferenceAmbient n
 
-open Endpoint
+open _root_.CriticalEmbedding.Endpoint
 open scoped Manifold
 open CriticalEmbedding.Reference Topology
 theorem elected_gaussian_graphs_for_original_metric (hn : max originalFourThreshold physicalSchurThreshold≤n) (g : Draft.Metric n M)
@@ -77,7 +77,5 @@ theorem elected_gaussian_graphs_for_original_metric (hn : max originalFourThresh
   obtain ⟨P,a,positive,small,sP,imm,close,diff,program⟩ := elect lim exactGram contract
   exact ⟨P,a,positive,small,sP,imm,close,diff,RespondingMaterialData.gaussian_material (g := g) (g₀ := g₀)
     (h₇ := h₇) (height := _) (s := s) (dist := _) (cb := cb) (db := db) (lim := lim) schur sP program⟩
-
-#print axioms elected_gaussian_graphs_for_original_metric
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
