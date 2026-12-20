@@ -2467,7 +2467,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     j_slot c hc t cond hfreq hbeta ord t_row R₀ R_B F₀ E₀ hord paid w fitW scaleW registered
     geo hballP hballWin hballRim hpartSrc hpartBall hballGrid
     e L d row kU kV kZ extended src_val hRsm hIsm hRjet_pt_d hIjet_pt_d
-  have hcongr := pricedGridParameters_and_prices_congr (Key := Key) (q := q) j dual basis r m₀
+  have hcongr := pricedGridParameters_and_prices_congr (q := q) j dual basis r m₀
     rawRates costBook ⟨site.window, site.closed, site.inside⟩ win hatlas hwin
   have hpar_eq : pricedGridParameters (κ := Key) (q := q) j dual basis site.atlas
       ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par :=
