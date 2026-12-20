@@ -131,7 +131,9 @@ theorem ReachedGaussianPartition.chargedBandPrimary_row (order p:ℕ) (C:ℝ) {s
   let b:=space*(P.density a:ℝ)*max 0 (strength c)
   have nonneg:0≤b:=mul_nonneg (mul_nonneg nn (P.density a).property) (le_max_left _ _)
   have scaled:=V.chartMean_reweight (fun _=>b) (fun _=>nonneg) e θ z
-  rw [reachedPositiveHermitianRead_scale,materialPlanHermitianRead,offset_original_site hd.ne',den,native,mul_one]
+  rw [reachedPositiveHermitianRead_scale,materialPlanHermitianRead,offset_original_site hd.ne']
+  dsimp only
+  rw [den,native,mul_one]
   change (U.chartMean e θ z) u v=space*(max 0 (strength c)*((P.density a:ℝ)*(V.chartMean e θ z u v)))
   rw [show U.chartMean e θ z=b • V.chartMean e θ z from scaled]
   change b*(V.chartMean e θ z u v)=_
@@ -139,7 +141,7 @@ theorem ReachedGaussianPartition.chargedBandPrimary_row (order p:ℕ) (C:ℝ) {s
   ring
 
 private theorem fixed_angular_error_jets {A X T:Type*}
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [MetricSpace T] [CompactSpace T] [MeasurableSpace T] [BorelSpace T]
     {μ:Measure T} [IsFiniteMeasure μ] (Q:OriginalAngularAtoms μ)
     (key:T→A) (ck:Continuous key) (f:A×X→ℝ) (regular:ContDiff ℝ ∞ f) :
@@ -160,7 +162,7 @@ private theorem fixed_angular_error_jets {A X T:Type*}
     compact_fixed_parameter_jet μ key ck f regular m z]
   congr 1
   change iteratedFDeriv ℝ m (fun u:X=>∑i,Q.weight i • f (key (Q.point i),u)) z=_
-  rw [iteratedFDeriv_sum_apply (fun i _=>((node (Q.point i)).const_smul _).contDiffAt.of_le (by simp))]
+  rw [iteratedFDeriv_fun_sum_apply (fun i _=>((node (Q.point i)).const_smul _).contDiffAt.of_le (by simp))]
   apply Finset.sum_congr rfl
   intro i _
   exact iteratedFDeriv_const_smul_apply' ((node (Q.point i)).contDiffAt.of_le (by simp))
@@ -295,7 +297,7 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
   have center(q:Model):q-d • (d⁻¹ • (q-c))=c:=by
     rw [smul_smul,mul_inv_cancel₀ dd.ne',one_smul];abel
   have chartBase:z∈e.target:=point
-  have same:error=ᶠ[𝓝 z] jac • (fun q=>∑s:Fin 4,term s q):=by
+  have same:error=ᶠ[𝓝 z] fun q=>jac • ∑s:Fin 4,term s q:=by
     filter_upwards [e.open_target.mem_nhds chartBase] with q hq
     let wgt:=fun s:Fin 4=>scalar s*mult s q
     have named(θ:Θ):
@@ -363,7 +365,7 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
   intro k hk
   have sreg:ContDiff ℝ ∞ (fun q=>∑s:Fin 4,term s q):=ContDiff.sum (s:=Finset.univ) (fun s _=>ts s)
   have total:d^k*‖iteratedFDeriv ℝ k (fun q=>∑s:Fin 4,term s q) z‖≤B*tail:=by
-    rw [iteratedFDeriv_sum_apply (fun s _=>(ts s).contDiffAt.of_le (by simp))]
+    rw [iteratedFDeriv_fun_sum_apply (fun s _=>(ts s).contDiffAt.of_le (by simp))]
     apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg dd.le k)).trans
     rw [Finset.mul_sum]
     change _≤(∑s:Fin 4,2^N*mask*slotFee s)*tail
