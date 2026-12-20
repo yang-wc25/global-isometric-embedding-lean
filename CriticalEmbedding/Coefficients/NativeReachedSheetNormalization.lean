@@ -978,7 +978,11 @@ theorem ReachedGaussianTarget.paid_masked_position (order j:ℕ) (C:ℝ) (i:↥E
   have cpos:0≤cost s:=physicalGroundTaylorFee_nonneg _ _ _ _ _ _ mpos positive _ _ _ _ _
   refine ⟨regular,mul_nonneg (pow_nonneg (div_nonneg dd.le v.property.le) _) cpos,?_⟩
   intro l enough z hz
-  simpa only [cost,physicalGroundTaylorFee,diff,k,d,ν,integratedSlotError,G,row,mul_assoc] using bound z hz l enough
+  have hdiff : integratedSlotError G a row (maskedMomentSlot u₀ u₁ s) k d (h₀ ^ P.β) =
+      fun z => (∫ y : Model, movingCutAngularSlot G a row (maskedMomentSlot u₀ u₁ s) d (h₀ ^ P.β) z y) -
+        ∑ l ∈ Finset.range (k + 1), d ^ l * ((l.factorial : ℝ)⁻¹ *
+          ∫ y : Model, iteratedDeriv l (movingAngularSlot G a row (maskedMomentSlot u₀ u₁ s) z y) 0) := rfl
+  simpa only [cost,physicalGroundTaylorFee,diff,hdiff,k,d,ν,G,row,mul_assoc] using bound z hz l enough
 
 /-- Both physical bands carry the originally purchased normalized
 amplitude, including its two differential terms. All four mask prices
