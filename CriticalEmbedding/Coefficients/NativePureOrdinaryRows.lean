@@ -1357,7 +1357,7 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ rows.1 rows.2 N₁.frame str
     op inter_subset_right compactχ insideχ Subset.rfl outside frequency regularχ.contDiffOn smoothR smoothI geo
   refine ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,?_,?_⟩
-  · simpa only [sym,rows,label,ξ,field,addr,Int.cast_ofNat] using solve
+  · simpa only [sym,rows,label,ξ,field,addr,Int.cast_ofNat,ContinuousLinearMap.coe_coe] using solve
   · intro z hz u w v k cov strain
     have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
       (geo.smooth.contDiffAt (op.mem_nhds hz))

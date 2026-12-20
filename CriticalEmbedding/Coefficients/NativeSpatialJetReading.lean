@@ -163,8 +163,9 @@ theorem frozenSlotTrack_eq (μ:Measure ↥Kθ) [IsFiniteMeasure μ] (compact:IsC
         intro w _
         exact packetFrozenJet_read j F reg (key w.2) w.1 }
   have h := obs.mean_jet μ k (Nat.le_succ k) (mem_univ y)
-  dsimp only [NativeMeanObservation.mean,NativeMeanObservation.jet,obs,key] at h
-  simpa only [frozenSlotTrack,packetFrozenJet_read _ _ reg] using h.symm
+  have hm : obs.mean μ = fun u => ∫ θ : Kθ, F ((θ.val, (s, z - s • y)), u) ∂μ := rfl
+  rw [hm] at h
+  simpa only [frozenSlotTrack,NativeMeanObservation.jet,obs,key,packetFrozenJet_read _ _ reg] using h.symm
 
 private theorem frozen_material_segment {Z:Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {K:Set Z} (convex:Convex ℝ K) {z y:Z} {d s:ℝ} (pos:0<d)
@@ -235,8 +236,9 @@ theorem angular_packetCenterJet (μ:Measure ↥Kθ) [IsFiniteMeasure μ] (compac
         intro x _
         exact packetCenterJet_read k F smooth x.2.val s x.1 y }
   have h := obs.mean_jet μ r (Nat.le_succ r) (mem_univ z)
-  dsimp only [NativeMeanObservation.mean,NativeMeanObservation.jet,obs] at h
-  simpa only [packetCenterJet_read _ _ smooth] using h
+  have hm : obs.mean μ = fun x => ∫ θ : Kθ, F ((θ.val, (s, x - s • y)), y) ∂μ := rfl
+  rw [hm] at h
+  simpa only [NativeMeanObservation.jet,obs,packetCenterJet_read _ _ smooth] using h
 
 private theorem spatialJet_cut_difference (k:ℕ) (F H:PacketSpace→ℝ) (sf:ContDiff ℝ ∞ F)
     (sh:ContDiff ℝ ∞ H) (x:PacketSpace) :
@@ -1117,7 +1119,7 @@ theorem frozen_gaussian_width_coefficient (rate cap:ℝ) (positive:0<rate) (test
 
 theorem compact_param_integral_smooth
     {Θ P X B : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
-    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
     (μ : Measure Θ) [IsFiniteMeasure μ] (key : Θ → P) (ck : Continuous key)
     (F : P × X → B) (sf : ContDiff ℝ ∞ F) :
@@ -1138,6 +1140,7 @@ theorem compact_param_integral_smooth
         apply (pull.continuous.comp ((sf.iteratedFDeriv_right (m := ∞) (i := j) (by simp)).continuous.comp c)).continuousOn.congr
         intro w _
         have htr (u : X) : (key w.2, (0 : X)) + L u = (key w.2, u) := by simp [L]
+        change _ = (iteratedFDeriv ℝ j F (key w.2, w.1)).compContinuousLinearMap (fun _ => L)
         simpa only [htr] using material_affine_slice_jet F sf (key w.2, 0) L w.1 j }
   exact contDiffOn_univ.mp (obs.mean_regular μ)
 
@@ -1208,9 +1211,8 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
     rw [trk]
     change iteratedDeriv q (fun s=>gain • mean s) 0=_
     rw [iteratedDeriv_eq_iteratedFDeriv,iteratedFDeriv_const_smul_apply' (sm.contDiffAt.of_le (by simp)),
-      ContinuousMultilinearMap.smul_apply]
-    have hcd := compactAngle_deriv μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj q 0
-    exact congrArg (gain • ·) (by simpa only [iteratedDeriv_eq_iteratedFDeriv] using hcd)
+      _root_.smul_apply,←iteratedDeriv_eq_iteratedFDeriv]
+    exact congrArg (gain • ·) (compactAngle_deriv μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj q 0)
   rw [transfer]
   have sm:ContDiff ℝ ∞ (fun y:Model=>∫θ:Kθ,frozen (θ.val,y) ∂μ):=
     compact_param_integral_smooth μ (Subtype.val : Kθ→Ω) continuous_subtype_val frozen sr
@@ -1244,7 +1246,7 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
   calc
     _ ≤ (v:ℝ)^q*(gain*((bound/(v:ℝ)^q)*μ.real univ)):=
       mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left avg hg.le) pos.le
-    _ = _ := by dsimp [bound];field_simp [pos.ne'];ring
+    _ = _ := by dsimp [bound];field_simp [pos.ne']
 
 /-- Apply the native translated-lattice rule to a complete tensor
 coefficient. Its Gaussian jet bounds construct the actual Schwartz map. -/
