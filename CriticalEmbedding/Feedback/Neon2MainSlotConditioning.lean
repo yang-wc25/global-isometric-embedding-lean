@@ -69,7 +69,8 @@ theorem fullMetricRowJetPrice_rightInverse {S₁ N₁ : Type*}
 
 /-- Scaling the covector `ξ` by a nonzero scalar `α ≠ 0` preserves `(mixedStressPencil j C ξ).ker`. -/
 theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [NormedAddCommGroup Out] [InnerProductSpace ℝ Out]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup Out] [InnerProductSpace ℝ Out]
     (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (C : S →L[ℝ] Out) (ξ : StrongDual ℝ (E n))
     {α : ℝ} (hα : α ≠ 0) :
     (mixedStressPencil j C (α • ξ)).ker = (mixedStressPencil j C ξ).ker := by
@@ -195,9 +196,12 @@ private theorem scaleNativeAngularField_unitColumn_eq {Z : Type*} [NormedAddComm
       dsimp only [c, radialGainFactor]
       field_simp [hα.ne']
     rw [hgain, Real.sq_sqrt (Real.sqrt_nonneg _), hscaled]
-  unfold NativeAngularField.unitColumn
-  dsimp only [scaleNativeAngularField]
-  rw [show (radialGainFactor n α / α) = c from rfl, henergy, hmixed, smul_smul, ← hbalance]
+  change ((scaleNativeAngularField A α hα).gaussianMass p * (1 / 2) *
+      N.groundEnergy p.1 (α • ξ p) (c • A.right p 0) (c • A.right p 1)) •
+      mixedStressCovector N.stress (α • ξ p) (α • ξ p) =
+    (A.gaussianMass p * (1 / 2) * N.groundEnergy p.1 (ξ p) (A.right p 0) (A.right p 1)) •
+      mixedStressCovector N.stress (ξ p) (ξ p)
+  rw [henergy, hmixed, smul_smul, ← hbalance]
   congr 1
   ring
 
@@ -259,6 +263,8 @@ theorem scaleMaterialHaarRoom_slotFieldRatio {H : Type*}
     (scaleMaterialHaarRoom P α hα).slotFieldRatio j z t = P.slotFieldRatio j z t := by
   let c : ℝ := radialGainFactor n α / α
   have hc : 0 < c := div_pos (radialGainFactor_pos n hα) hα
+  unfold MaterialHaarRoom.slotFieldRatio
+  dsimp only [scaleMaterialHaarRoom, scaleNativeAngularField]
   exact (native_sample_radial N.stress (N.metric z) P.basis (N.row z) (fderiv ℝ N.row z)
     ((P.original j).frequency (z, (P.original j).offset z + P.samplingRadius • t.val))
     ((P.original j).angular.right (z, (P.original j).offset z + P.samplingRadius • t.val))
@@ -270,9 +276,10 @@ theorem scaleMaterialHaarRoom_slotFieldRatio {H : Type*}
 `scaleMaterialHaarRoom P α hα` directly from the pointwise bounds of
 `cell_halfRadius_conditioning_bounds`, `SpectralSeparated`, and corank 2! -/
 def slotInverseConditioning_of_scaled_cell {H : Type*}
+    [BoundarylessManifold 𝓘(ℝ, E n) M] [CompactSpace M]
     {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
     {body : H → ∀ k, Set (NativeMarkSource 96 k)}
-    {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {y : E n}
+    {N : NormalMeanChart (StressCoordinateModel n) (criticalDim n - n) Fₙ eₙ scaleₙ} {y : E n}
     (P : MaterialHaarRoom μ body N y)
     (hstd : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
     (α : ℝ) (hα : 0 < α)
