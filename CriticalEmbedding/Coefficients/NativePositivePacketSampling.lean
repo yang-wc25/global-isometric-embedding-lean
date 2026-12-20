@@ -57,6 +57,9 @@ private local instance localFinMetric (N : ℕ) : MetricSpace (Fin N) :=
     (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
     (by ext s; simp [isOpen_discrete])
 
+private def positiveGaussianLatticeMass (n : ℕ) (rate : ℝ) (positive : 0 < rate) : ℝ :=
+  (exists_original_physical_gaussian_lattice_mass n (rate / 2) (half_pos positive)).choose
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
@@ -74,8 +77,6 @@ variable {L : Type*} [Fintype L] {h : ℕ}
   {law : ∀ i,H i→∀ k,Measure (NativeMarkSource 96 k)} {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}
   (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
   (E₀ : ReachedGaussianPartition R)
-
-variable (H₁ : ReachedGaussianTarget R E₀)
 
 private local instance roomCommonBody_compact (x : M) :
     CompactSpace (R x).packet.commonBody :=
@@ -362,7 +363,7 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
           | zero => simp
           | succ m =>
             rw [show (0 : Model → ℝ) = fun _ => (0 : ℝ) from rfl,
-              iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m), norm_zero]
+              iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m), Pi.zero_apply, norm_zero]
         rw [Set.mem_singleton_iff.mp ht,(vanish.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds,hzero,mul_zero]
         exact (maskAll s).1
     have both:=weighted_jet_scalar_product (mult s) (delta s) isOpen_univ (ms s).contDiffOn
@@ -589,7 +590,9 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
     have inside:=(E₀.positiveBandMean_admitted R order p C par band i a h hp adm floor z hz u v test).1
     have missed:(Q.radius a d)•siteOffset d z c∉tsupport (Q.menu a).cutoff:=by
       intro hit
-      exact hc (by simpa only [offset_original_site dd.ne'] using (inside _ hit).1)
+      have hmem : z - d • siteOffset d z c ∈ K := (inside (siteOffset d z c) hit).1
+      rw [offset_original_site dd.ne'] at hmem
+      exact hc hmem
     have none (θ:packet.commonBody):physical c θ=0:=by
       dsimp only [physical]
       rw [reachedPositiveHermitianRead_scale,materialPlanHermitianRead_off Q a unit α sm test u v legal z _ target missed θ,mul_zero]
@@ -600,6 +603,7 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
     change (d^n)⁻¹*(∫c,mean c)=_
     rw [←setIntegral_eq_integral_of_forall_compl_eq_zero outside]
     exact congrArg ((d^n)⁻¹*·) (setIntegral_congr_fun (isCompact_closedBall _ _).measurableSet table)
+  dsimp only
   rw [sampled,continuum,physical_grid_linear_sum sites loc K (isCompact_closedBall _ _) field A jac ((d^n)⁻¹) fieldCon,
     Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
@@ -766,6 +770,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
   have same:EqOn diff (fun z=>∑b:B,f b z) V:=by
     intro z hz
     have eqn:=E₀.charged_grid_error_eq R order p C par band hh i a adm test u v step floor hz
+    dsimp only at eqn
     dsimp only [diff, d]
     rw [eqn,Fintype.sum_prod_type]
     apply Finset.sum_congr rfl
@@ -1043,8 +1048,8 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
     let maskFee:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*A*A)
     let slots:=∑s:Fin 4,2^N*maskFee*(2*max 1 (P.density a:ℝ)*groundParameterPrice rate value positive
       ν (physical_band_radius par band).1 test (maskedMomentSlot u v s) N 0)
-    let gridFee:=(exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose
-    let price:=physicalDensityPolynomialFee p 0 fee*|slots| *Q.law₀.real univ*gridFee
+    let price:=physicalDensityPolynomialFee p 0 fee*|slots| *Q.law₀.real univ*
+      positiveGaussianLatticeMass n rate positive
     (∀c:(E₀.equation R i).domain,(1/2:ℝ)≤E₀.actualStrength R order p C i a d c.val) →
       ∀ step:{t:ℝ//0<t},(step:ℝ)≤d →
       let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
@@ -1058,7 +1063,8 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
         ContDiffOn ℝ ∞ field e.target ∧
         ∀z∈ball (R i.val).center (E₀.width i.val/2),∀k≤N,(h^x)^k*‖iteratedFDeriv ℝ k field z‖≤d^k*price := by
   classical
-  intro G P ν Q d K e A maskFee slots gridFee price floor step fine sites center U atoms wavelength carrier field
+  intro G P ν Q d K e A maskFee slots price floor step fine sites center U atoms wavelength carrier field
+  let gridFee := positiveGaussianLatticeMass n rate positive
   have compact:IsCompact K:=isCompact_closedBall _ _
   let jac:=((step:ℝ)/d)^n
   let phi:=fun y:Model=>Real.exp (-(rate/2)*‖y‖^2)
@@ -1122,7 +1128,7 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
   have grid:= (exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose_spec.2
     K compact step d z hd fine
   have summed:jac*(∑m:↥sites,phi (siteOffset d z (center m)))≤gridFee:=by
-    simpa only [jac,center,sites,phi,Finset.sum_coe_sort] using grid
+    simpa only [jac,center,sites,phi,gridFee,positiveGaussianLatticeMass,Finset.sum_coe_sort] using grid
   have nn:0≤m₁*B:=mul_nonneg ENNReal.toReal_nonneg
     (mul_nonneg (mul_nonneg (pow_nonneg hd.le _) paid.2.2.1.1) (abs_nonneg _))
   have each(m:↥sites):dk*‖iteratedFDeriv ℝ k (row m) z‖≤(m₁*B)*(jac*phi (siteOffset d z (center m))):=by
@@ -1145,7 +1151,7 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       exact Finset.sum_le_sum fun m _=>each m
     _=(m₁*B)*(jac*∑m:↥sites,phi (siteOffset d z (center m))):=by simp only [Finset.mul_sum]
     _≤(m₁*B)*gridFee:=mul_le_mul_of_nonneg_left summed nn
-    _=d^k*price:=by dsimp only [B,value₀,m₁,price];ring
+    _=d^k*price:=by dsimp only [B,value₀,m₁,gridFee,price];ring
 
 end ReachedPositivePacketSampling
 

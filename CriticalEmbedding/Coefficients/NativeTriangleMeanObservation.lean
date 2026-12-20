@@ -207,6 +207,7 @@ theorem ReachedGaussianPartition.integrated_room_directions (order p:ℕ) (C:ℝ
       rfl
     rw [matrix]
     simp only [_root_.sum_apply,read]
+    rfl
   · letI:IsEmpty (Fin n):=⟨fun k=>occupied ⟨k⟩⟩
     have zero:u=0:=by simpa using ((nativeSlotBasis n).sum_repr u).symm
     subst u
@@ -400,7 +401,7 @@ theorem ReachedGaussianPartition.room_tensor_triangle_price (order p N J:ℕ) (o
         (stages j.val).own_tensor_chart R E₀ order j.val l C i (sub hz)
       simp only [slots,g,ReachedGaussianPartition.roomTriangleError,
         ReachedGaussianPartition.integratedRoomForm,materialSlotForm_read,raw,_root_.sub_apply,
-        ContinuousLinearMap.sum_apply,_root_.smul_apply,smul_eq_mul,charts,u,v,stages,e]
+        _root_.sum_apply,_root_.smul_apply,smul_eq_mul,charts,u,v,stages,e]
     have less : t^(p+1)*fee ab ≤ t^(p+1)*∑j,|fee j| :=
       mul_le_mul_of_nonneg_left ((le_abs_self (fee ab)).trans
         (material_fee_le_sum (fun j=>|fee j|) (fun _=>abs_nonneg _) ab)) (pow_nonneg tn (p+1))
@@ -458,7 +459,8 @@ private theorem ReachedGaussianPartition.observed_triangle_read (order p:ℕ) (C
   ext u v
   change _ = (E₀.roomTriangleError R order p C par band i d (g z)) (fderiv ℝ g z u) (fderiv ℝ g z v)
   simp only [ReachedGaussianPartition.roomTriangleError,_root_.sub_apply,
-    ContinuousLinearMap.sum_apply,_root_.smul_apply] <;> rfl
+    _root_.sum_apply,_root_.smul_apply]
+  rfl
 
 theorem ReachedGaussianPartition.observed_triangle_off (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
@@ -711,7 +713,7 @@ theorem ReachedGaussianPartition.spatialGradeSum_observed (p J : ℕ) (d : ℝ) 
       _ = (tariff/(v:ℝ))*((d/(v:ℝ))^j.val*K j) := by
         dsimp only [tariff]
         simp only [div_pow,pow_succ]
-        field_simp [v.property.ne'] <;> ring
+        field_simp [v.property.ne']
   change _*‖iteratedFDeriv ℝ (t+1)
     ((spatialGradeSum p d F).field ∘ (ob.symm:Model→M)) z‖≤_
   rw [eqn,iteratedFDeriv_sum_apply (fun j _ => (reg j).const_smul (d^j.val))]
@@ -1243,7 +1245,7 @@ theorem ReachedGaussianPartition.triangleField_native_from_room (order p J : ℕ
       Kgeo*(‖normalMeanStressReader tensor‖*Q)/(w:ℝ)^(j.val+1) := by
     dsimp only [gain]
     rw [pow_succ]
-    field_simp [w.property.ne'] <;> ring
+    field_simp [w.property.ne']
   rwa [eqPrice] at rawJet
 
 theorem ReachedGaussianPartition.triangleMean_value (order p:ℕ) (C d:ℝ) (hd:0≤d)
