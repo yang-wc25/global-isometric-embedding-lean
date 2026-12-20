@@ -46,14 +46,19 @@ open scoped BigOperators Classical ContDiff Topology NNReal
 namespace CriticalEmbedding.Feedback.Neon2MainDrivenStages
 
 open CriticalEmbedding.Phase1
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
+open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2StageSupportBridge
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
@@ -66,6 +71,7 @@ open CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
 open CriticalEmbedding.Feedback.Neon2WeightedHermiteBookFree
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
+open CriticalEmbedding.Feedback.Neon2MainStageGlue
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -77,7 +83,7 @@ variable {«ι» Cut M : Type*} {n : ℕ} [Fintype «ι»] [Fintype Cut]
 
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
-omit [Fintype «ι»] [Fintype Cut] in
+omit [Fintype «ι»] in
 /-- Extract `(key, k)` with `0 < k ≤ 4`, `key ∈ G.palette c`, and signed orientation from any
 single-letter mode (`support.card ≤ 1`) of a `RegisteredGridSpectrum` at any stage `i : Fin 3`. -/
 theorem singleLetter_mixedGridLabel_decomp
@@ -148,7 +154,9 @@ theorem attenuatedStage0RatePre_K1p_eq_cost1
       (twoTierCost₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P)
       R_harm N_Y fixed₀_hi meanRate₀_hi R_U =
     attenuatedStage0RatePre (q := q) j β basis atlas win r m₀ rawRates
-      cost₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U :=
+      cost₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U := by
+  unfold twoTierCost₁Padded
+  generalize twoTierPadLoss (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P = M₁
   rfl
 
 end Stage0NonCircularity
@@ -282,9 +290,7 @@ theorem exists_weighted_stage_solves_of_keyWitness
     let depthG := nativeGridFeedbackDepth n r
     let depth := 2 * depthG + 1
     let G_ord := max (grade_hi + 3) P_out
-    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
-      (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
-    let grid := dbl.choose
+    let grid := weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang
     let M_ann := max 1 (historyProfileMoments par)
     let N_ord := max 7 M_ann
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
@@ -369,7 +375,7 @@ theorem exists_weighted_stage_solves_of_keyWitness
                   wave S.key = (S.d : ℝ) ^ 2 ∧
                   S.room ⊆ (site.chart S.owner).symm '' Metric.closedBall S.center
                     (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)) := by
-  intro depthG depth G_ord dbl grid M_ann N_ord hgrade rect P_req L₂ R_harm
+  intro depthG depth G_ord grid M_ann N_ord hgrade rect P_req L₂ R_harm
   let C_row := weightedHermiteFoldedSourceCoeff j atlas win L₂ P_U P_V P_Z i C_U C_V C_Z
   have hCrow0 : 0 ≤ C_row :=
     weightedHermiteFoldedSourceCoeff_nonneg j atlas win L₂ P_U P_V P_Z i hCU

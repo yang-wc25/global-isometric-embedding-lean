@@ -43,6 +43,7 @@ open scoped BigOperators Classical ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Feedback.Neon2MainStageCSetup
 
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
@@ -53,10 +54,12 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
+open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 open CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
+open CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
 open CriticalEmbedding.Feedback.Neon2MainStageA
 open CriticalEmbedding.Feedback.Neon2MainStageB
 open CriticalEmbedding.Feedback.Neon2MainStageGlue

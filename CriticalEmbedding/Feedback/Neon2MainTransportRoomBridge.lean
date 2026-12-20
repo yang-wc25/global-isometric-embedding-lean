@@ -104,6 +104,7 @@ def roomOffsetMean {count d_ker : ℕ} (κ : RoomCfg V count d_ker) : V :=
 def roomRespMean {count d_ker : ℕ} (κ : RoomCfg V count d_ker) : V →L[ℝ] V :=
   (∑ j : Fin count, (roomGramMap κ j).smulRight (κ.1 j)) - ContinuousLinearMap.id ℝ V
 
+omit [FiniteDimensional ℝ V] in
 private theorem roomVec_smooth (count d_ker : ℕ) (j : Fin count) :
     ContDiff ℝ ∞ (fun κ : RoomCfg V count d_ker => roomVec κ j) := by
   have h1 : ContDiff ℝ ∞ (fun κ : RoomCfg V count d_ker => κ.2) := contDiff_snd
@@ -111,7 +112,7 @@ private theorem roomVec_smooth (count d_ker : ℕ) (j : Fin count) :
     contDiff_pi.mp contDiff_fst j
   exact h1.clm_apply h2
 
-private theorem roomSignedSet_open (count d_ker : ℕ) (hPos : 0 < count) :
+private theorem roomSignedSet_open (count d_ker : ℕ) (_hPos : 0 < count) :
     IsOpen (roomSignedSet V count d_ker) := by
   let S_sphere : Set (E d_ker) := Metric.sphere (0 : E d_ker) 1
   have hComp : IsCompact S_sphere := isCompact_sphere (0 : E d_ker) 1
@@ -184,7 +185,7 @@ private theorem roomMarginSet_subset (count d_ker : ℕ) (M₀ γ : ℝ) (hγ : 
 
 private theorem roomPosWeight_smooth (count d_ker : ℕ) (hPos : 0 < count) (j : Fin count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomPosWeight κ j) (roomSignedSet V count d_ker) := by
-  haveI : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
+  have : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
   have hRoot := matrixExponentialMomentInverse_contDiffOn (roomSignedSet V count d_ker)
     (roomSignedSet_open (V := V) count d_ker hPos)
     (fun κ => roomVec κ) (fun _ => (0 : E d_ker))
@@ -200,10 +201,10 @@ private theorem roomGramMap_smooth (count d_ker : ℕ) (hPos : 0 < count) (j : F
       (fun κ : RoomCfg V count d_ker => InnerProductSpace.rankOne ℝ (roomVec κ l) (roomVec κ l)) W := by
     have hDual : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => innerSL ℝ (roomVec κ l)) W :=
       (innerSL ℝ).contDiff.comp_contDiffOn (roomVec_smooth (V := V) count d_ker l).contDiffOn
-    have hRow : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker =>
-        ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker) (innerSL ℝ (roomVec κ l)) (roomVec κ l)) W :=
-      ((ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker)).contDiff.comp_contDiffOn hDual).clm_apply
-        (roomVec_smooth (V := V) count d_ker l).contDiffOn
+    have hSmul : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker =>
+        ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker) (innerSL ℝ (roomVec κ l))) W :=
+      (ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker)).contDiff.comp_contDiffOn hDual
+    have hRow := hSmul.clm_apply (roomVec_smooth (V := V) count d_ker l).contDiffOn
     exact hRow.congr fun κ _ => ContinuousLinearMap.ext fun _ => rfl
   have hGram : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => matrixExponentialHessian (roomVec κ) 0) W :=
     (ContDiffOn.sum (s := Finset.univ) fun l _ => hTerm l).congr fun κ _ => by
@@ -350,26 +351,25 @@ theorem exists_singleRoom_subBall_mean_prices (n count d_ker : ℕ) (hPos : 0 < 
     exact ⟨h1.1, hCgram0, fun k hk y hy => (h1.2.2 k hk y hy).trans hLe⟩
   · have hSigned : ∀ u : E d_ker, u ≠ 0 → ∃ j : Fin count, 0 < inner ℝ (roomVec (raw x) j) u :=
       hKW (hInto hx)
-    haveI : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
+    have : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
     refine ⟨?_, fun H => ?_⟩
     · unfold roomOffsetMean
       rw [map_sum]
-      simpa only [map_smul, roomVec, roomPosWeight] using
+      simpa only [map_smul, roomVec, roomPosWeight, matrixExponentialMoment] using
         matrixExponentialMomentInverse_moment (roomVec (raw x)) hSigned 0
     · unfold roomRespMean
-      rw [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply, ContinuousLinearMap.sum_apply,
-        map_sub, map_sum]
+      rw [sub_apply, ContinuousLinearMap.id_apply, sum_apply, map_sub, map_sum]
       have hGramId : ∑ j : Fin count, (raw x).2 ((roomGramMap (raw x) j H) • (raw x).1 j) = (raw x).2 H := by
         simp only [map_smul]
         let Hess := matrixExponentialHessian (roomVec (raw x)) 0
         have hApply : ∀ u : E d_ker, Hess u = ∑ j : Fin count, inner ℝ (roomVec (raw x) j) u • roomVec (raw x) j := by
           intro u
-          simp [Hess, matrixExponentialHessian, ContinuousLinearMap.sum_apply, InnerProductSpace.rankOne_apply]
+          simp [Hess, matrixExponentialHessian, InnerProductSpace.rankOne_apply]
         calc
           ∑ j : Fin count, roomGramMap (raw x) j H • roomVec (raw x) j
               = Hess (Hess.inverse ((raw x).2 H)) := (hApply (Hess.inverse ((raw x).2 H))).symm
           _ = (raw x).2 H := (matrixExponentialHessian_isInvertible (roomVec (raw x)) hSigned 0).self_apply_inverse _
-      simpa only [ContinuousLinearMap.smulRight_apply, hGramId, sub_self] using congrArg (· - (raw x).2 H) hGramId
+      simp only [ContinuousLinearMap.smulRight_apply, hGramId, sub_self]
   · have hwPos : 0 < roomPosWeight (raw x) j := Real.exp_pos _
     have hInvLe : (roomPosWeight (raw x) j)⁻¹ ≤ Q := by
       simpa only [Nat.add_zero, norm_iteratedFDeriv_zero, Real.norm_eq_abs,
