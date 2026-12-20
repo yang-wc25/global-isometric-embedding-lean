@@ -105,16 +105,18 @@ def weightedPrestateCerr
   (max 0 (registeredTerminalReaderPrice j (ownerResidualPrice n grade₀ B_row I_row (freq : ℝ)) *
     (2 * registeredTerminalDrive cost_d feed_d (depth + 1) * C_row_u * (srcCoeff : ℝ)))).toNNReal
 
-/-- Closed pre-state grid helper for `Neon2WeightedHermiteBookFree` (eliminates duplicate `let` unfolding). -/
-abbrev weightedDoubleGrid (n : ℕ) (M : Type uM)
-    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+/-- Closed pre-state grid helper for `Neon2WeightedHermiteBookFree` (semireducible `def` avoids `whnf` unfolding explosion). -/
+def weightedDoubleGrid (n : ℕ) (M : Type uM)
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
     (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) :=
   (exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
     (qFrame := criticalDim n - n) (Vg := StressCoordinateModel n) floor cap_ang hfloor hcap_ang).choose
 
-/-- Closed pre-state gate constant `Cχ` (avoids `let` of `Prop` type triggering Lean 4.35 `let-to-have`). -/
-abbrev weightedGateCχ (n : ℕ) (M : Type uM)
-    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+/-- Closed pre-state gate constant `Cχ` (semireducible `def` avoids `whnf` unfolding explosion). -/
+def weightedGateCχ (n : ℕ) (M : Type uM)
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
     (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
     (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) : ℝ :=
   (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
@@ -123,9 +125,36 @@ abbrev weightedGateCχ (n : ℕ) (M : Type uM)
       (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
       (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose
 
+private theorem weightedGateCχ_spec (n : ℕ) (M : Type uM)
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
+    (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) :
+    1 ≤ weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang ∧
+    ∀ (c : CriticalEmbedding.E n) (b : {s : ℝ // 0 < s}),
+      ∃ gate : ℕ → CriticalEmbedding.E n → ℝ,
+        (∀ m, ContDiff ℝ ∞ (gate m)) ∧ (∀ m, HasCompactSupport (gate m)) ∧
+        (∀ m, tsupport (gate m) ⊆ closedBall c (b : ℝ)) ∧
+        (∀ m, ∀ x ∈ closedBall c ((b : ℝ) / 2), gate m x = 1) ∧
+        (∀ m, ∀ x ∈ tsupport (gate m), gate (m + 1) x = 1) ∧
+        (∀ m : Fin (2 * nativeGridFeedbackDepth n r + 1 + 1),
+          ForcingJet
+            (registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+              (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
+              (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+              (2 * nativeGridFeedbackDepth n r + 1 + 1 - m.val) + 1)
+            b univ univ (gate m.val)
+            (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)) :=
+  (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
+    (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+      (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
+      (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+      (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose_spec
+
 /-- Closed pre-state delayed-Hermite iteration triple `(cost_d, feed_d, C_prof_max)`. -/
-abbrev weightedIterCostD {n : ℕ} {M : Type uM}
-    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+def weightedIterCostD {n : ℕ} {M : Type uM}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
     (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
     (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left : ℝ)
@@ -142,15 +171,12 @@ abbrev weightedIterCostD {n : ℕ} {M : Type uM}
     (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
     B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
     hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
-    (zero_le_one.trans (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
-      (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
-        (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
-        (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
-        (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose_spec.1)
+    (zero_le_one.trans (weightedGateCχ_spec.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang).1)
     hBg0 hBc0 hBl0 (by positivity)).choose
 
-abbrev weightedIterFeedD {n : ℕ} {M : Type uM}
-    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+def weightedIterFeedD {n : ℕ} {M : Type uM}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
     (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
     (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left : ℝ)
@@ -167,15 +193,12 @@ abbrev weightedIterFeedD {n : ℕ} {M : Type uM}
     (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
     B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
     hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
-    (zero_le_one.trans (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
-      (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
-        (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
-        (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
-        (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose_spec.1)
+    (zero_le_one.trans (weightedGateCχ_spec.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang).1)
     hBg0 hBc0 hBl0 (by positivity)).choose_spec.choose
 
-abbrev weightedIterCprofMax {n : ℕ} {M : Type uM}
-    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+def weightedIterCprofMax {n : ℕ} {M : Type uM}
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
     (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
     (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
     (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left : ℝ)
@@ -191,15 +214,11 @@ abbrev weightedIterCprofMax {n : ℕ} {M : Type uM}
     (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
     B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
     hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
-    (zero_le_one.trans (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
-      (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
-        (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
-        (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
-        (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose_spec.1)
+    (zero_le_one.trans (weightedGateCχ_spec.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang).1)
     hBg0 hBc0 hBl0 (by positivity)).choose_spec.choose_spec.choose
 
 /-- Book-dependent source rate helper (no nested `let` inside `∀`). -/
-abbrev weightedBookSrc {n q : ℕ} {M : Type uM} {idx : Type uIdx}
+def weightedBookSrc {n q : ℕ} {M : Type uM} {idx : Type uIdx}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
     [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -216,7 +235,7 @@ abbrev weightedBookSrc {n q : ℕ} {M : Type uM} {idx : Type uIdx}
     (nativeGridCountRate idx n)).1 i).positiveRate
 
 /-- Book-dependent terminal error exponent helper (no nested `let` inside `∀`). -/
-abbrev weightedGammaErr {n q : ℕ} {M : Type uM} {idx : Type uIdx}
+def weightedGammaErr {n q : ℕ} {M : Type uM} {idx : Type uIdx}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
     [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -392,15 +411,18 @@ private theorem raw_driven_weighted_ownerSolve_core
     j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
   have hdepthG1 : 1 ≤ depthG := nativeGridFeedbackDepth_ge_one n r
   have hdepth2 : 2 ≤ depth := by dsimp only [depth]; omega
-  have hCχ_gate := (prestate_nested_gate_jet_price n depth hgrade).choose_spec.2
+  have hCχ_gate := (weightedGateCχ_spec.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang).2
   have hIterSpec := (exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
     j r depth N_ord M_ann G_ord (by have := nativeGridFeedbackDepth_ge_one n r; omega)
     (le_max_left 7 M_ann) (le_max_right 7 M_ann) (by dsimp only [G_ord]; omega)
     floor cap_ang B_row I_row (freq : ℝ) Bβ cG G₀ Cχ B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
     hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
-    (zero_le_one.trans (prestate_nested_gate_jet_price n depth hgrade).choose_spec.1)
+    (zero_le_one.trans (weightedGateCχ_spec.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang).1)
     hBg0 hBc0 hBl0 (by positivity)).choose_spec.choose_spec.choose_spec
   obtain ⟨hnc, hnf, hCpmax0, hiter⟩ := hIterSpec
+  change ∀ m, 0 ≤ cost_d m at hnc
+  change ∀ m, 0 ≤ feed_d m at hnf
+  change 0 ≤ C_prof_max at hCpmax0
   let P_ord := (rect ⟨2, by omega⟩).sup Prod.fst
   let P_req := max P_out P_ord
   let C_row_u : ℝ := (Real.sqrt 2) ^ L₂ * C_row
@@ -602,7 +624,7 @@ private theorem raw_driven_weighted_ownerSolve_core
         site.amplitude ^ (registeredTerminalLateExponent par depth - (src.loss : ℝ) * (par.β + par.η) -
             (3 * (i.val : ℝ) / 2) * site.exponent) ≤ site.amplitude ^ γ_err := by
       apply Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-      dsimp only [γ_err]
+      dsimp only [γ_err, weightedGammaErr, src]
       have h1 : (3 * (i.val : ℝ) / 2) * site.exponent ≤ (3 * (i.val : ℝ) / 2) * (1 / 16 : ℝ) :=
         mul_le_mul_of_nonneg_left hexp16 (by positivity)
       linarith only [h1]
@@ -948,7 +970,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
               S.room ⊆ (site.chart o).symm '' closedBall c
                 (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)) := by
   intro depthG depth G_ord grid M_ann N_ord hgrade rect P_req L₂
-  exact ⟨weightedPrestateKslow j depth grade_hi P_out L₂ B_row I_row freq Bβ cG G₀
+  refine ⟨weightedPrestateKslow j depth grade_hi P_out L₂ B_row I_row freq Bβ cG G₀
       (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
       C_row
       (weightedIterCprofMax.{uM, uHost} (M := M) j r grade_hi P_out par
@@ -970,18 +992,19 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
           floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
           hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0)
         (weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook).coefficient,
-       fun site hatlas hwin hexp16 henter rim phase wave G origin meshGrid cellIdx a
-         o key k hk_pos hk_le horient x_exp hband hwave hdelta P metricEq stress
-         j_slot c hc t cond hfreq hbeta hord paid w fitW scaleW registered geo
-         hballP hballWin hballRim hpartSrc hpartBall hballGrid hRsm hIsm hRjet hIjet =>
-         raw_driven_weighted_ownerSolve_core.{uM, uHost, uIdx, uCut} (q := q)
-           j dual basis atlas win r m₀ i par R_supp hRsupp1 R_harm grade_hi P_out hgrade_ge
-           floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left C_row
-           hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0 hCrow0
-           rawRates costBook hparBook site hatlas hwin hexp16 henter rim phase wave G origin
-           meshGrid cellIdx a o key k hk_pos hk_le horient x_exp hband hwave hdelta P metricEq
-           stress j_slot c hc t cond hfreq hbeta hord paid w fitW scaleW registered geo
-           hballP hballWin hballRim hpartSrc hpartBall hballGrid hRsm hIsm hRjet hIjet⟩⟩
+       ?_⟩⟩
+  intro site hatlas hwin hexp16 henter Cut _ rim phase wave G origin meshGrid cellIdx a
+    o key k hk_pos hk_le horient x_exp hband hwave hdelta Host law body yc N₁ P metricEq stress
+    j_slot c hc t cond hfreq hbeta ord t_row R₀ R_B F₀ E₀ hord paid w fitW scaleW registered geo
+    hballP hballWin hballRim hpartSrc hpartBall hballGrid hRsm hIsm hRjet hIjet
+  exact raw_driven_weighted_ownerSolve_core.{uM, uHost, uIdx, uCut} (q := q)
+    j dual basis atlas win r m₀ i par R_supp hRsupp1 R_harm grade_hi P_out hgrade_ge
+    floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left C_row
+    hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0 hCrow0
+    rawRates costBook hparBook site hatlas hwin hexp16 henter rim phase wave G origin
+    meshGrid cellIdx a o key k hk_pos hk_le horient x_exp hband hwave hdelta P metricEq
+    stress j_slot c hc t cond hfreq hbeta hord paid w fitW scaleW registered geo
+    hballP hballWin hballRim hpartSrc hpartBall hballGrid hRsm hIsm hRjet hIjet
 
 end BookFreeOwnerSolve
 

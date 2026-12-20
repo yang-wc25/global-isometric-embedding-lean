@@ -51,6 +51,7 @@ open CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
 open CriticalEmbedding.Feedback.Neon2NeumannMeanRefinement
@@ -76,7 +77,7 @@ theorem exists_rescaled_subBall_quadrature_price_any_center
     (coords : Θ → σ → ℝ) (cc : Continuous coords) (cap : ℝ)
     (R_cut : ℝ) (hRcut : 0 ≤ R_cut)
     (c_gauss : ℝ) (hc : 0 < c_gauss) (P N J : ℕ) :
-    ∃ A ≥ (0 : ℝ), ∃ E ≥ (0 : ℝ),
+    ∃ A ≥ (0 : ℝ), ∃ E_q ≥ (0 : ℝ),
       ∀ (a : EuclideanSpace ℝ σ) (c : E n) (w d r : Pos), (r : ℝ) ≤ (d : ℝ) → (d : ℝ) ≤ (w : ℝ) →
       ∀ (χ : E n → ℝ), ContDiff ℝ ∞ χ → ∀ (cχ : HasCompactSupport χ),
       tsupport χ ⊆ closedBall c (R_cut * (w : ℝ)) →
@@ -98,10 +99,10 @@ theorem exists_rescaled_subBall_quadrature_price_any_center
         (d : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun q =>
           angularSiteSample sites r d R key χ F q -
           angularSiteContinuum μ key χ F d q) x‖ ≤
-          A * M * ρ ^ (P + 1) + E * M * ((r : ℝ) / (d : ℝ)) ^ N := by
-  obtain ⟨A, hA, E, hE, hZero⟩ :=
+          A * M * ρ ^ (P + 1) + E_q * M * ((r : ℝ) / (d : ℝ)) ^ N := by
+  obtain ⟨A, hA, E_q, hE, hZero⟩ :=
     exists_rescaled_joint_angular_spatial_price (n := n) (B := B) μ coords cc 0 cap R_cut hRcut c_gauss hc P N J
-  refine ⟨A, hA, E, hE, ?_⟩
+  refine ⟨A, hA, E_q, hE, ?_⟩
   intro a c w d r hrd hdw χ sχ cχ hχSub F sF M hM hFjet sites L R R_def ρ hρ key x k hk
   let F_shift : ((EuclideanSpace ℝ σ × E n) × E n) → B := fun trip => F ((a + trip.1.1, trip.1.2), trip.2)
   have sFshift : ContDiff ℝ ∞ F_shift :=
@@ -169,7 +170,8 @@ theorem convex_half_subBall_open_cover {W : Type*}
   have hKangSub : K_ang ⊆ Ω_ang := by
     rintro _ ⟨u, hu, rfl⟩
     refine ⟨(1 / 2 : ℝ) • u, hHalfInt u hu, ?_⟩
-    rw [smul_smul]; ring_nf
+    dsimp only
+    rw [smul_smul, show 2 * ρ_sub * (1 / 2 : ℝ) = ρ_sub by ring]
   have hΩsub : Ω_ang ⊆ (fun u => t₀ + (2 * ρ_sub) • u) '' K := Set.image_mono interior_subset
   have hMaps := (convex_half_subBall_mapsTo hConv (interior_subset hZero) ht₀ h2ρPos h2ρHalf).1
   have hInK : (fun u => t₀ + (2 * ρ_sub) • u) '' K ⊆ K := by
@@ -392,7 +394,7 @@ theorem exists_subBall_neumann_positivity_cap
       have : 0 ≤ C_R * B_base := mul_nonneg hCR hBb
       nlinarith only [hθCrat, this]
     have h2 : 2 * C_S * (B_demand + C_R * θ * B_base) ≤ 2 * C_S * (B_demand + C_R * C_rat * B_base) :=
-      mul_le_mul_of_nonneg_left (add_le_add_left h1 B_demand) (by positivity)
+      mul_le_mul_of_nonneg_left (add_le_add le_rfl h1) (by positivity)
     linarith only [h2]
   refine ⟨?_, ?_⟩
   · have hnn : 0 ≤ C_R * C_S * θ := by positivity
