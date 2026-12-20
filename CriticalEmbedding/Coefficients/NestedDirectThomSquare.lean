@@ -548,8 +548,8 @@ theorem retained_of_packages (P : SmallSidePackage) (Q : LargeSidePackage)
   rcases Q with ⟨Y₂, Q₂, υ₂, H₂, q₂, c, v₂, W, hW, B₂, nb, Eb, rightReads, involB, freeB, edgeB, offB⟩
   rcases K with ⟨hc, hY, hQ, hυ, hH, hq, hv, s, B₁, hB, dst, comm₂, big, sameArea⟩
   dsimp only [SmallSidePackage.resMap, SmallSidePackage.thomMap, SmallSidePackage.ambientPair,
-    LargeSidePackage.thomMap, PackageLink.resMap] at hsMap smallIso hlMap largeIso ⊢
-  subst hc
+    LargeSidePackage.thomMap, PackageLink.resMap] at *
+  cases hc
   exact retainedOfBridgedReadingSquare readsA ⟨hY, hQ, hυ, hH, hq, hv⟩
     r s hB rightReads involB freeB N A hA srcA comm₁ dst comm₂ sm big sameArea
     edgeB offA offB changeRoom k hsMap smallIso hlMap largeIso
