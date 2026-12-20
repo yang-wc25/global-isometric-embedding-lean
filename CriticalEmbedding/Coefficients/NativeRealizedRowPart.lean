@@ -132,7 +132,7 @@ theorem measured_row_projection (N : NormalMeanChart Fibre qFrame F eN σN) :
   · intro z hz res
     constructor
     · ext Q
-      simpa only [one_smul, one_mul, ContinuousLinearMap.add_apply] using (read z hz).2.2.2.1 Q
+      simpa only [one_smul, one_mul, _root_.add_apply] using (read z hz).2.2.2.1 Q
     · ext Q
       change ((N.forcing z).comp (metricKernelProjection (N.metric z) (N.row z))) Q.val = N.forcing z Q.val
       simpa only [one_smul, one_mul] using (read z hz).2.2.2.2 Q.val Q.property
@@ -254,8 +254,8 @@ theorem finite_placed_mean_demand {ι₀ : Type*} [Fintype ι₀]
       have transfer := quarticPacketComponent_chart_transition (e i) obs (maximal i) ho
         (linearStrain (I := IM) σ F (P i).field) y u v hy hp.1
       have own := strain i (R i y) (inside i hp.2) (J i u) (J i v)
-      dsimp only [row, back, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul]
-      rw [mean_observer_stress_product]
+      dsimp only [row, back]
+      rw [_root_.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul, mean_observer_stress_product]
       exact transfer.trans (by simpa only [Function.comp_apply, ps] using own)
     · have off : obs.symm y ∉ tsupport (P i).field := fun h => mem (support i h)
       have zero : part i p = 0 := by
