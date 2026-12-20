@@ -109,11 +109,11 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
     G.law₀.real univ≤mass →
     WeightedJetBound (J+(q+1)) v (packet.commonBody ×ˢ (Icc (-1:ℝ) 1 ×ˢ K)) row.density densityFee →
     (∀U⊆packet.window,packet.JointCoefficientPrice (J+(q+1)) v U jointFee) →
-    ∀h:ℝ,0<h→E₀.admitsBand R order P x h i a→
+    ∀h:ℝ,(hh : 0<h)→E₀.admitsBand R order P x h i a→
     let d:=Real.sqrt (h^x)
     let V:=cutTranslatedPacketSlot (originalPositionMenu G a row) slot (h^P.β)
     d≤(v:ℝ)→∀step:{s:ℝ//0<s},(step:ℝ)≤d →
-      WeightedJetBound J ⟨d^2,by dsimp [d];positivity⟩ (closedBall c (w/2))
+      WeightedJetBound J ⟨d^2, pow_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _)) 2⟩ (closedBall c (w/2))
         (frozenSourceGridError G.law₀ V K (isCompact_closedBall _ _) step d)
         (max 1 densityFee*((d/(v:ℝ))^(q+1)*(∑k:Fin (J+1),(fees k.val).1)+
           ((step:ℝ)/d)^Ngrid*(∑k:Fin (J+1),(fees k.val).2))) := by
@@ -159,6 +159,9 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
     simpa only [whole] using g
   have hhpaid:=H₁.fixed_center_slot_lattice_error R E₀ order j C i a cut P band rate cap positive early
     test slot J q Ngrid v one densityFee jointFee density joint h hh bandAdmitted small z hz k hk step fine
+  dsimp only at hhpaid
+  change ‖((v:ℝ)*d)^k • ((((step:ℝ)/d)^n) • (∑m∈physicalLatticeSites K (isCompact_closedBall _ _) step,
+    jet (physicalLatticeSite (step:ℝ) m)) - (d^n)⁻¹ • ∫c₁:Model,jet c₁)‖ ≤ _ at hhpaid
   rw [←eqn] at hhpaid
   let N:=J+(q+1)
   let L:=max 1 jointFee
@@ -483,7 +486,6 @@ theorem ReachedGaussianPartition.positiveBandMean_observer_price
       abel
     have h:=E₀.fixed_center_positive_hermitian_price R order p C i a cut rate value positive early
       par band hp admitted test u v N w within bumps siteSmall c (inside hc) θ y (occupied.symm ▸ zIn) k hk
-    dsimp only at h
     rw [occupied] at h
     rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg nd]
     apply h.trans
