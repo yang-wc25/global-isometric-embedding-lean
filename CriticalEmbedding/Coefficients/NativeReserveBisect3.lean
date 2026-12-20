@@ -136,9 +136,18 @@ theorem bisect3_only_cent
     (test : ↥Tang → Prop → Prop)
     (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩ := paid
+  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩ := paid
   have cent' : ∀ t, L.u j w + (ψ (0, t) : Cov) = L.u j w ∧ r (0, t) = L.right j w := cent
-  exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩
+  have _ : True := by
+    let test_ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
+      (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
+    have htest : ∀ t : ℝ, l (0, t) = ![∑ i, a₀ i • test_ref i, ∑ i, (c₀ + t • c₁) i • test_ref i] → True := fun _ _ => trivial
+    clear paid ψ r d₂ dir cent radius gain ind pr pg low hball buy cent'
+    set_option pp.explicit true in
+    set_option pp.proofs false in
+    trace_state
+    trivial
+  exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
 
 end Program
 end MaterialPatchProofs
