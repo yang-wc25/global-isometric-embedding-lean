@@ -71,9 +71,8 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 
 section ScalingAndCongruence
 
-variable {n : ℕ} {S Q F : Type} {J : Type*}
+variable {n k : ℕ} {S F : Type} {J : Type*}
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [Fintype J] [DecidableEq J]
 
@@ -81,10 +80,10 @@ local notation "X" => CriticalEmbedding.E n
 local notation "Cov" => StrongDual ℝ X
 
 theorem materialGridCenterMatrix_smul (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (β : Module.Basis J ℝ Cov) (u : Module.Basis J ℝ F) (B : S →L[ℝ] Q)
+    (β : Module.Basis J ℝ Cov) (u : Module.Basis J ℝ F) (B : S →L[ℝ] CriticalEmbedding.E k)
     (e : B.ker ≃ₗᵢ[ℝ] F) (c : ℝ) (ξ : Cov) :
     materialGridCenterMatrix j β u B e (c • ξ) = c • materialGridCenterMatrix j β u B e ξ := by
-  ext k l
+  ext a b
   rw [materialGridCenterMatrix_eq_intrinsic, materialGridCenterMatrix_eq_intrinsic]
   simp only [Matrix.smul_apply, smul_eq_mul, normedMixedStressPencil_apply, mixedStressCovector_apply,
     smul_apply]
@@ -93,7 +92,7 @@ theorem materialGridCenterMatrix_smul (j : S ≃ₗ[ℝ] SymmetricSquare X)
 wavelength from `h ^ (e + 2 * β)` up to `h ^ e` only INCREASES `|det|` (by `h ^ (-2 * n * β) ≥ 1`). -/
 theorem band0_coarse_det_ge_fine_det {κ : Type*} [DecidableEq κ]
     (j : S ≃ₗ[ℝ] SymmetricSquare X)
-    (β : Module.Basis J ℝ Cov) (u : Module.Basis J ℝ F) (B : S →L[ℝ] Q)
+    (β : Module.Basis J ℝ Cov) (u : Module.Basis J ℝ F) (B : S →L[ℝ] CriticalEmbedding.E k)
     (e : B.ker ≃ₗᵢ[ℝ] F)
     {h e₀ b : ℝ} (hh : 0 < h) (hh1 : h ≤ 1) (hb : 0 ≤ b)
     (word : κ →₀ ℤ) (wave : κ → ℝ) (frozen : κ → Cov) :
@@ -150,7 +149,7 @@ def materialGridCarrierSource_of_phase_wave_congr
       funext y
       congr 2
       exact_mod_cast Finset.sum_congr rfl fun v hv => by rw [hphase v hv, hwave v hv]
-    rw [hfun]
+    rw [hfun, congrFun hfun center]
     rfl
   exact
     { domain := src.domain
@@ -345,10 +344,10 @@ theorem history_coarse_collared_material_source
     exact ((phases y hy a ha).2.2.2 k' hk1 hkN).trans
       (mul_le_mul_of_nonneg_right higher reserve.1.le)
 
+omit [DecidableEq L] in
 /-- Coarse-and-fine spectrum transfer with ONE shared `fee` and ONE shared `limit`:
 works for ANY positive reference wavelength `reference > 0` (in particular both coarse `h ^ e` and
 fine `h ^ (e + 2 * par.β)`). -/
-omit [DecidableEq L] in
 theorem history_coarse_grid_spectrum
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
