@@ -248,7 +248,8 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
     rw [same,B.orthonormal.norm_eq_one,mul_one] at cost
     have den:(((∑i,a i)+n:ℕ):ℝ)+1≤((n:ℝ)+1)*physicalOccupationHeight a := by
       dsimp [physicalOccupationHeight];push_cast
-      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Finset.sum_nonneg fun i _ => Nat.cast_nonneg (α:=ℝ) (a i))]
+      have hs : (0 : ℝ) ≤ ∑ i : Fin n, (a i : ℝ) := Finset.sum_nonneg (fun i _ => Nat.cast_nonneg (a i))
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) hs]
     calc
       _≤_:=cost
       _≤(((n:ℝ)+1)*physicalOccupationHeight a)^2/(m*(|minus| *ε₀)):=
@@ -280,7 +281,7 @@ theorem MaterialHaarRoom.pure_draw_schwartz_curl
     filter_upwards [(Z₀ • physicalCartesianMode a).coeFn_toLp 2 volume,original a] with x hx h
     change ((Z₀ • physicalCartesianMode a).toLp 2 volume : Model → ℂ) x = (B a : Model → ℂ) x
     rw [hx,h]
-    simp [Z₀,physicalCartesianMode,physicalGaussianMode_apply,physicalPolynomialValue,mul_assoc]
+    simp [Z₀,Z,physicalCartesianMode,physicalGaussianMode_apply,physicalPolynomialValue,mul_assoc]
   have each (a:Fin n→ℕ) : project (physicalSchwartzRowCurl m U (piece a))=
       B.repr (f.toLp 2 volume) a • B a := by
     change project (physicalSchwartzRowCurl m U (coef a • physicalGaussianMode (inverse a)))=_
