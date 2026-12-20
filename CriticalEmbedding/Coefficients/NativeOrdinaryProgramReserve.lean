@@ -239,16 +239,15 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  have hOpen := L.ordinary_opening_plain w hw hx j schur
-  have hGood : GoodGaussianPair
-      (P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
-        (L.u j w) (L.right j w) (L.left j w)) :=
-    Eq.mp (congrArg GoodGaussianPair (L.gaussianMatrices_eq_plain w hx j names normal basis)) good
   have hBall := norm_ball_of_nhds_zero_clm Tang test keep
   unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   intro u τ' nat cot k K
   let r₀ := L.right j w
   let l₀ := L.left j w
+  have hu : L.u j w = u := rfl
+  have hOpen : P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot u r₀ l₀ :=
+    Eq.mp (congrArg (fun x => P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot x r₀ l₀) hu)
+      (L.ordinary_opening_plain w hw hx j schur)
   let km := μ w.1.2
   let polar : (TangentSpace IM k.1 →L[ℝ] ℝ) → (TangentSpace IM k.1 →L[ℝ] ℝ) → ↥K → ℝ :=
     fun v₁ v₂ t => packetPolarRow (n := n) (M := M) k.1 v₁ v₂ t.val
@@ -259,6 +258,10 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
       ((cubicKernelCoordinatesEquiv (C₀).ker).symm (l₀ i))
   let pair := P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
     u r₀ l₀
+  have hEq : L.gaussianMatrices b P names normal basis w j = pair :=
+    (L.gaussianMatrices_eq_plain w hx j names normal basis).trans
+      (congrArg (fun x => P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx x r₀ l₀) hu)
+  have hGood : GoodGaussianPair pair := Eq.mp (congrArg GoodGaussianPair hEq) good
   let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
   let read : Y_at w hx → Old km.1.1 := fun y => (nat ((RieszAt w hx).symm y)).val
   let row (i : Fin n) (v' : Cov) (t : Old km.1.1) : ℝ :=
