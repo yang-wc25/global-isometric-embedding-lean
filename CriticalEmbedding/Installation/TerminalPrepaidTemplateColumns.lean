@@ -65,12 +65,12 @@ attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeA
 
 abbrev Active := Σ s : ↥ctx.participants, ↥(ctx.templates.tags s.val)
 abbrev mCard : ℕ := Fintype.card ctx.Active
-abbrev activeName : Fin ctx.mCard ≃ ctx.Active := (Fintype.equivFin ctx.Active).symm
+def activeName : Fin ctx.mCard ≃ ctx.Active := (Fintype.equivFin ctx.Active).symm
 
 theorem activeCount : ctx.mCard ≤ ∑ s : ↥ctx.templates.sites, (ctx.templates.tags s).card := by
   simpa only [mCard, Active, Fintype.card_sigma, Fintype.card_coe] using ctx.aggAmount
 
-abbrev activeKey (i : Fin ctx.mCard) : ctx.Tag := ⟨(ctx.activeName i).1.val, (ctx.activeName i).2⟩
+def activeKey (i : Fin ctx.mCard) : ctx.Tag := ⟨(ctx.activeName i).1.val, (ctx.activeName i).2⟩
 abbrev activeMarginal (i : Fin ctx.mCard) := compactMaterialHaar (ctx.bodyAt (ctx.activeKey i)) (ctx.sourceAt (ctx.activeKey i))
 
 theorem activeMassOf (i : Fin ctx.mCard) : ctx.activeMarginal i univ = ENNReal.ofReal (ctx.amountAt (ctx.activeKey i)) := by
@@ -90,7 +90,7 @@ abbrev activeFrequency (k : ctx.Active) :=
   let T₀ := (ctx.materials k.1 k.2).1.choose_spec.choose
   T₀.compactParameters.exists_bound_of_continuousOn T₀.smoothMark.frequency.continuous.continuousOn
 
-abbrev activeRate (upper : Fin ctx.mCard → ℝ) (J : ℕ) (i : Fin ctx.mCard) : ℝ :=
+def activeRate (upper : Fin ctx.mCard → ℝ) (J : ℕ) (i : Fin ctx.mCard) : ℝ :=
   Real.sqrt (ctx.amountAt (ctx.activeKey i)) * Real.sqrt (upper i) *
     (ctx.profileCost J (ctx.activeName i).1 (ctx.activeName i).2 : ℝ) *
     (1 + (2 : ℝ) ^ J * max 0 (ctx.activeFrequency (ctx.activeName i)).choose)

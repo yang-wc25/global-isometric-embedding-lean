@@ -122,14 +122,14 @@ attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeA
   compactMaterialHaar NativeAngularField.unitColumn nativeMeanGraphRead nativeMeanResponse
   PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
 
-abbrev templates :=
+def templates :=
   nativePairedMenu Tile ctx.jg ctx.gm ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀ ctx.μ ctx.L
     ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought
 
-abbrev facts := Classical.choice ctx.bought
+def facts := Classical.choice ctx.bought
 abbrev index : Σ i : Idx, Tile i × Bool := ⟨ctx.i₀, ctx.l₀, false⟩
 
-abbrev ray :=
+def ray :=
   native_prepaid_signed_ray_collar Tile ctx.jg ctx.gm ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀ ctx.μ ctx.L
     ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought
 
@@ -330,7 +330,8 @@ theorem siteSigned (site : ↥ctx.templates.sites)
   rw [ctx.sameStress]
   simpa only [one_mul] using good
 
-abbrev cRoom := nativeAngularRoomChart ctx.upd ctx.y (ctx.onD ctx.hy)
+def cRoom : KernelAtlasChart ctx.upd.row (ctx.upd.row ctx.y).ker ctx.y :=
+  nativeAngularRoomChart ctx.upd ctx.y (ctx.onD ctx.hy)
 abbrev modelRoom := (ctx.cRoom.fiberEquiv ctx.y ctx.cRoom.center_mem).trans ctx.frame
 
 /-- Opaque Stage-1b seed positive span. -/
@@ -374,19 +375,35 @@ def siteForcing (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsup
     hSp.choose_spec.2.2.2.choose_spec.2.1 hSp.choose_spec.2.2.2.choose_spec.2.2.1
     hSp.choose_spec.2.2.2.choose_spec.2.2.2.2.2
 
-abbrev siteRows (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
+def siteRows (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
+    NativeSiteForcing ctx.upd (ctx.siteT site) ctx.y (ctx.amps site) :=
   (ctx.siteForcing site atSite).2.choose
+
+theorem siteRows_window (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
+    (ctx.siteRows site atSite).window = (ctx.siteSpatial site atSite).choose :=
+  (ctx.siteForcing site atSite).2.choose_spec.1
+
+theorem siteRows_column (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
+    (ctx.siteRows site atSite).column = nativeAngularColumn ctx.upd (ctx.siteDeg site)
+      (ctx.siteBody site) (ctx.siteLaw site) (ctx.siteG site atSite) (ctx.siteShift site) ctx.a :=
+  (ctx.siteForcing site atSite).2.choose_spec.2.1
+
+theorem siteRows_intensity (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
+    (ctx.siteRows site atSite).intensity = nativeAngularIntensity ctx.upd ctx.cRoom ctx.modelRoom
+      (nativeAngularColumn ctx.upd (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+        (ctx.siteG site atSite) (ctx.siteShift site) ctx.a) (ctx.amps site) :=
+  (ctx.siteForcing site atSite).2.choose_spec.2.2
 
 theorem siteInActive (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
     (ctx.siteRows site atSite).window ⊆ ctx.siteActive site := fun _ hx =>
-  ((ctx.siteSpatial site atSite).choose_spec.2.2.1 ((ctx.siteForcing site atSite).2.choose_spec.1 ▸ hx)).1
+  ((ctx.siteSpatial site atSite).choose_spec.2.2.1 ((ctx.siteRows_window site atSite) ▸ hx)).1
 
 theorem siteColEq (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
     (t : ctx.siteT site) (x : Model) :
     (ctx.siteRows site atSite).column x t =
       ∫ θ : ctx.siteBody site t, (ctx.siteG site atSite t).unitColumn (x, ctx.siteShift site t x + ctx.a • θ.val)
         ∂compactMaterialHaar (ctx.siteBody site t) (ctx.siteLaw site t) := by
-  rw [(ctx.siteForcing site atSite).2.choose_spec.2.1]; unfold nativeAngularColumn; rfl
+  rw [ctx.siteRows_column site atSite]; unfold nativeAngularColumn; rfl
 
 /-- Opaque Stage-1b compact affine ground materials. -/
 def siteMaterials (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
@@ -504,26 +521,12 @@ theorem sitePointSigns (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y �
     (ctx.siteXi site t (x, ctx.siteShift site t x + ctx.a • θ)) v at sight
   simpa only [one_mul] using sight
 
-/-- Tiny 4-line per-site tuple combining the 9 independent opaque declarations above. -/
-def perSite (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
-  And.intro
-    (And.intro
-      (And.intro
-        (And.intro (ctx.siteCount site)
-          (And.intro (ctx.siteSeed site atSite)
-            (And.intro (ctx.siteSpatial site atSite)
-              (And.intro (ctx.siteNormalized site) (ctx.siteForcing site atSite)))))
-        (ctx.siteMaterials site atSite))
-      (ctx.siteCentered site atSite))
-    (And.intro (ctx.siteSpectral site atSite)
-      (And.intro (ctx.siteRadial site atSite) (ctx.sitePointSigns site atSite)))
-
 end PrepaidContext
 
 #print axioms PrepaidContext.siteSeed
 #print axioms PrepaidContext.siteSpatial
 #print axioms PrepaidContext.siteForcing
 #print axioms PrepaidContext.sitePointSigns
-#print axioms PrepaidContext.perSite
+#print axioms PrepaidContext.siteRadial
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

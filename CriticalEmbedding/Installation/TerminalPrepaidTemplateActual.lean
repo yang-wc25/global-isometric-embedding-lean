@@ -62,11 +62,12 @@ attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeA
   compactMaterialHaar NativeAngularField.unitColumn nativeMeanGraphRead nativeMeanResponse
   PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
 
-abbrev tube := Classical.choice (exists_gaussianSourceTube ctx.K0 (tsupport ctx.unitCutoff.cutoff) ctx.coreRoom.choose
-  (isCompact_closedBall _ _) ctx.unitCutoff.compact ctx.coreRoom.choose_spec.1 ctx.buffered)
+def tube : GaussianSourceTube ctx.K0 (tsupport ctx.unitCutoff.cutoff) ctx.coreRoomSet :=
+  Classical.choice (exists_gaussianSourceTube ctx.K0 (tsupport ctx.unitCutoff.cutoff) ctx.coreRoomSet
+    (isCompact_closedBall _ _) ctx.unitCutoff.compact ctx.coreRoomSet_open ctx.buffered)
 
-theorem coreInside : ctx.coreRoom.choose ⊆ ctx.ep.target :=
-  fun _ hx => ctx.upd.inside (ctx.onD (ctx.coreRoom.choose_spec.2.2.1 hx).1.1)
+theorem coreInside : ctx.coreRoomSet ⊆ ctx.ep.target :=
+  fun _ hx => ctx.upd.inside (ctx.onD (ctx.coreRoomSet_sub hx).1.1)
 
 def actualSource (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) :=
   ctx.siteCentered s.val (Finset.mem_filter.mp s.property).2 ctx.K0 (isCompact_closedBall _ _)
@@ -76,7 +77,7 @@ def actualSource (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) :
 def actualPlace (maximal : ctx.ep ∈ maximalAtlas IM ∞ M)
     (x : Model) (hx : x ∈ ctx.K0) (d : {b : ℝ // 0 < b}) (ρ : ℝ) (hr : ρ ≠ 0) (small : |(d : ℝ) / ρ| ≤ ctx.tube.cap)
     (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) (θ : ↥(ctx.srcBody s t)) :=
-  (ctx.actualSource s t).2 ctx.coreRoom.choose ctx.coreInside ctx.tube maximal x hx d ρ hr small θ
+  (ctx.actualSource s t).2 ctx.coreRoomSet ctx.coreInside ctx.tube maximal x hx d ρ hr small θ
 
 def actualColumn (maximal : ctx.ep ∈ maximalAtlas IM ∞ M)
     (x : Model) (hx : x ∈ ctx.K0) (d : {b : ℝ // 0 < b}) (ρ : ℝ) (hr : ρ ≠ 0) (small : |(d : ℝ) / ρ| ≤ ctx.tube.cap)
@@ -93,7 +94,7 @@ def actualFamily (maximal : ctx.ep ∈ maximalAtlas IM ∞ M)
     (x : Model) (hx : x ∈ ctx.K0) (d : {b : ℝ // 0 < b}) (ρ : ℝ) (hr : ρ ≠ 0) (small : |(d : ℝ) / ρ| ≤ ctx.tube.cap) :=
   let Ω := Σ s : ↥ctx.participants, Σ t : ↥(ctx.templates.tags s.val), ↥(ctx.srcBody s t)
   prepaid_actual_family_step (ep := ctx.ep)
-    (fun θ : Ω => (ctx.actualPlace maximal x hx d ρ hr small θ.1 θ.2.1 θ.2.2).choose) ctx.coreRoom.choose
+    (fun θ : Ω => (ctx.actualPlace maximal x hx d ρ hr small θ.1 θ.2.1 θ.2.2).choose) ctx.coreRoomSet
     (fun θ => let h := (ctx.actualPlace maximal x hx d ρ hr small θ.1 θ.2.1 θ.2.2).choose_spec
       ⟨h.2.2.2.2.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.2.2.2.2.1⟩)
 
@@ -114,10 +115,10 @@ def actualSchedule (maximal : ctx.ep ∈ maximalAtlas IM ∞ M) (ν : ℝ) (nonn
     And.intro hρ (And.intro scale.2 original)
   And.intro (lt_min zero_lt_one available.choose_spec.1) uniform
 
-abbrev profileCost (J : ℕ) (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) :=
+def profileCost (J : ℕ) (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) : ℝ≥0 :=
   (ctx.materials s t).1.choose_spec.choose.positionPrice (J + 1)
 
-abbrev totalProfilePrice (J : ℕ) :=
+def totalProfilePrice (J : ℕ) : ℝ≥0 :=
   ∑ s : ↥ctx.participants, ∑ t : ↥(ctx.templates.tags s.val), ctx.profileCost J s t
 
 theorem profileCostBound (J : ℕ) (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) :
@@ -170,7 +171,18 @@ theorem positiveMass (k : ctx.Tag) : 0 < ctx.amountAt k := by
 theorem nonnegativeFee (k : ctx.Tag) : 0 ≤ ctx.feeAt k :=
   mul_nonneg (div_nonneg (ctx.facts.guards ctx.index (ctx.siteLab k.1 k.2)).2.2.2.le ctx.ha.le) (by positivity)
 
-abbrev electedFloor := native_finite_ground_spectral_floor ctx.amountAt ctx.feeAt ctx.positiveMass ctx.nonnegativeFee
+def electedFloorVal : ℝ :=
+  (native_finite_ground_spectral_floor ctx.amountAt ctx.feeAt ctx.positiveMass ctx.nonnegativeFee).choose
+
+theorem electedFloorVal_pos : 0 < ctx.electedFloorVal :=
+  (native_finite_ground_spectral_floor ctx.amountAt ctx.feeAt ctx.positiveMass ctx.nonnegativeFee).choose_spec.1
+
+theorem electedFloorVal_le_one : ctx.electedFloorVal ≤ 1 :=
+  (native_finite_ground_spectral_floor ctx.amountAt ctx.feeAt ctx.positiveMass ctx.nonnegativeFee).choose_spec.2.1
+
+theorem electedFloorVal_le (k : ctx.Tag) :
+    ctx.electedFloorVal ≤ min 1 (ctx.amountAt k / (2 * (ctx.feeAt k + 1))) :=
+  (native_finite_ground_spectral_floor ctx.amountAt ctx.feeAt ctx.positiveMass ctx.nonnegativeFee).choose_spec.2.2 k
 
 def actualNodes (maximal : ctx.ep ∈ maximalAtlas IM ∞ M)
     (x : Model) (hx : x ∈ ctx.K0) (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) :=
@@ -183,16 +195,16 @@ def actualNodes (maximal : ctx.ep ∈ maximalAtlas IM ∞ M)
     simpa only [Measure.map_apply measurable_subtype_coe MeasurableSet.univ, preimage_univ, Measure.restrict_apply_univ] using h
   let pos : 0 < ν univ := by rw [marginal]; exact ctx.mass _ _ _ _
   let data := ctx.siteSpectral s.val (Finset.mem_filter.mp s.property).2 x (ctx.subWindow s (ctx.inW hx)) t
-  let fits : ctx.electedFloor.choose ≤ min 1 ((ν univ).toReal / (2 * (ctx.feeAt k + 1))) := by
-    rw [marginal]; exact ctx.electedFloor.choose_spec.2.2 k
-  let point := (data.1.2 univ pos).2.2 ctx.electedFloor.choose ctx.electedFloor.choose_spec.1 fits
+  let fits : ctx.electedFloorVal ≤ min 1 ((ν univ).toReal / (2 * (ctx.feeAt k + 1))) := by
+    rw [marginal]; exact ctx.electedFloorVal_le k
+  let point := (data.1.2 univ pos).2.2 ctx.electedFloorVal ctx.electedFloorVal_pos fits
   let real := fun (d : {b : ℝ // 0 < b}) (short : (d : ℝ) ≤ 1) (ρ : ℝ) (positive : 0 < ρ) (unit : ρ ≤ 1)
       (small : |(d : ℝ) / ρ| ≤ ctx.tube.cap) (J : ℕ) =>
     ctx.actualSampled maximal x hx d short ρ positive unit small s t point.choose J
   And.intro data.1 (And.intro point (And.intro (data.2 point.choose) real))
 
 def actualSpectral (maximal : ctx.ep ∈ maximalAtlas IM ∞ M) :=
-  And.intro ctx.electedFloor.choose_spec.1 (And.intro ctx.electedFloor.choose_spec.2.1 (ctx.actualNodes maximal))
+  And.intro ctx.electedFloorVal_pos (And.intro ctx.electedFloorVal_le_one (ctx.actualNodes maximal))
 
 end PrepaidContext
 

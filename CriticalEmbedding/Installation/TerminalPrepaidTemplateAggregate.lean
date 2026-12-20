@@ -68,7 +68,8 @@ def siteFund (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsuppor
         (And.intro (ctx.siteNormalized site) (ctx.siteForcing site atSite))))
 
 abbrev fund (s : ↥ctx.participants) := ctx.siteFund s.val (Finset.mem_filter.mp s.property).2
-abbrev rows (s : ↥ctx.participants) := ctx.siteRows s.val (Finset.mem_filter.mp s.property).2
+def rows (s : ↥ctx.participants) : NativeSiteForcing ctx.upd (ctx.siteT s.val) ctx.y (ctx.amps s.val) :=
+  ctx.siteRows s.val (Finset.mem_filter.mp s.property).2
 abbrev outside (s : ↥ctx.off) : Set Model := ctx.V ∩ ctx.par ⁻¹' (tsupport (ctx.templates.part s.val))ᶜ
 
 abbrev neighborhood : Set Model :=
@@ -141,20 +142,23 @@ def covers (x : Model) (hx : x ∈ ctx.neighborhood) :=
   let Source := fun s : ↥ctx.participants => Σ t : ↥(ctx.templates.tags s.val), ↥(ctx.srcBody s t)
   let atSite (s : ↥ctx.participants) :=
     let spatial := ctx.siteSpatial s.val (Finset.mem_filter.mp s.property).2
-    let here : x ∈ spatial.choose := (ctx.siteForcing s.val (Finset.mem_filter.mp s.property).2).2.choose_spec.1 ▸ ctx.subWindow s hx
+    let here : x ∈ spatial.choose := (ctx.siteRows_window s.val (Finset.mem_filter.mp s.property).2) ▸ ctx.subWindow s hx
     spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2 x here
   let tagged := fun s : ↥ctx.participants => (atSite s).choose_spec.2.2
   let Q (s : ↥ctx.participants) : PhysicalMeanMenu ctx.upd x (ctx.onD hx.1.1) (Source s) := (tagged s).choose
   let label := fun s : ↥ctx.participants => (tagged s).choose_spec.2.2.2.choose
   let signed (s : ↥ctx.participants) : (Q s).Signed := (tagged s).choose_spec.2.2.2.choose_spec.2.2.2.2.1
   let col (s : ↥ctx.participants) (j : Fin (Q s).count) : (Q s).column j = (ctx.rows s).column x (label s j) := by
-    rw [(ctx.siteForcing s.val (Finset.mem_filter.mp s.property).2).2.choose_spec.2.1]
+    change (Q s).column j = (ctx.siteRows s.val (Finset.mem_filter.mp s.property).2).column x (label s j)
+    rw [ctx.siteRows_column s.val (Finset.mem_filter.mp s.property).2]
     exact ((tagged s).choose_spec.2.2.2.choose_spec.2.2.2.1 j).trans ((atSite s).choose_spec.1 _).symm
   let weight (s : ↥ctx.participants) (b : ℝ) (j : Fin (Q s).count) :
       (Q s).intensity b (ctx.amps s.val x) (ctx.upd.forcing x) j = (ctx.rows s).intensity b x (label s j) := by
-    rw [(ctx.siteForcing s.val (Finset.mem_filter.mp s.property).2).2.choose_spec.2.2]
+    change (Q s).intensity b (ctx.amps s.val x) (ctx.upd.forcing x) j =
+      (ctx.siteRows s.val (Finset.mem_filter.mp s.property).2).intensity b x (label s j)
+    rw [ctx.siteRows_intensity s.val (Finset.mem_filter.mp s.property).2]
     let here : x ∈ (ctx.siteSpatial s.val (Finset.mem_filter.mp s.property).2).choose :=
-      (ctx.siteForcing s.val (Finset.mem_filter.mp s.property).2).2.choose_spec.1 ▸ ctx.subWindow s hx
+      (ctx.siteRows_window s.val (Finset.mem_filter.mp s.property).2) ▸ ctx.subWindow s hx
     exact ((ctx.siteForcing s.val (Finset.mem_filter.mp s.property).2).1.2 x here b).1 j
   let countEq : (∑ s : ↥ctx.participants, (Q s).count) = ∑ s : ↥ctx.participants, Fintype.card ↥(ctx.templates.tags s.val) :=
     Finset.sum_congr rfl (fun s _ => (tagged s).choose_spec.1)
@@ -174,18 +178,24 @@ def covers (x : Model) (hx : x ∈ ctx.neighborhood) :=
   And.intro countCard (And.intro labels (And.intro (fun gate => And.intro (cover gate)
     (And.intro (sizeCard gate) (step.1 gate).2)) step.2))
 
-abbrev coreRoom := ctx.aggCommonPositive.choose_spec.2
-abbrev radialB := Metric.isOpen_iff.mp ctx.coreRoom.choose_spec.1 ctx.y ctx.coreRoom.choose_spec.2.1
-abbrev radius : ℝ := ctx.radialB.choose / 2
-theorem positiveRadius : 0 < ctx.radius := half_pos ctx.radialB.choose_spec.1
+def coreRoomSet : Set Model := ctx.aggCommonPositive.choose_spec.2.choose
+theorem coreRoomSet_open : IsOpen ctx.coreRoomSet := ctx.aggCommonPositive.choose_spec.2.choose_spec.1
+theorem coreRoomSet_center : ctx.y ∈ ctx.coreRoomSet := ctx.aggCommonPositive.choose_spec.2.choose_spec.2.1
+theorem coreRoomSet_sub : ctx.coreRoomSet ⊆ ctx.neighborhood := ctx.aggCommonPositive.choose_spec.2.choose_spec.2.2.1
+
+def radius : ℝ := (Metric.isOpen_iff.mp ctx.coreRoomSet_open ctx.y ctx.coreRoomSet_center).choose / 2
+theorem positiveRadius : 0 < ctx.radius :=
+  half_pos (Metric.isOpen_iff.mp ctx.coreRoomSet_open ctx.y ctx.coreRoomSet_center).choose_spec.1
 abbrev K0 : Set Model := Metric.closedBall ctx.y ctx.radius
 
-theorem buffered : ctx.K0 ⊆ ctx.coreRoom.choose :=
-  (Metric.closedBall_subset_ball (half_lt_self ctx.radialB.choose_spec.1)).trans ctx.radialB.choose_spec.2
+theorem buffered : ctx.K0 ⊆ ctx.coreRoomSet :=
+  (Metric.closedBall_subset_ball (half_lt_self
+    (Metric.isOpen_iff.mp ctx.coreRoomSet_open ctx.y ctx.coreRoomSet_center).choose_spec.1)).trans
+    (Metric.isOpen_iff.mp ctx.coreRoomSet_open ctx.y ctx.coreRoomSet_center).choose_spec.2
 
-theorem inW : ctx.K0 ⊆ ctx.neighborhood := ctx.buffered.trans ctx.coreRoom.choose_spec.2.2.1
+theorem inW : ctx.K0 ⊆ ctx.neighborhood := ctx.buffered.trans ctx.coreRoomSet_sub
 
-abbrev unitCutoff := Classical.choice (PrimaryGaussianTransport.exists_nativeMaterialBuffer
+def unitCutoff := Classical.choice (PrimaryGaussianTransport.exists_nativeMaterialBuffer
   (Metric.closedBall (0 : Model) 1) (Metric.ball 0 2) (isCompact_closedBall _ _) Metric.isOpen_ball
   (Metric.closedBall_subset_ball (by norm_num : (1 : ℝ) < 2)))
 
