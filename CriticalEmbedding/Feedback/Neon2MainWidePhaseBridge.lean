@@ -69,7 +69,10 @@ def quarticComponentJet_of_eventuallyEq {f₁ f₂ : X → ℝ} {z : X} {k : ℕ
     QuarticComponentJet f₂ z k δ fee := by
   classical
   have hmem : {x | f₁ x = f₂ x} ∈ 𝓝 z := heq
-  obtain ⟨U, hUsub, hUopen, hzU⟩ := _root_.mem_nhds_iff.mp hmem
+  have hex := _root_.mem_nhds_iff.mp hmem
+  let U := hex.choose
+  have hUopen : IsOpen U := hex.choose_spec.2.1
+  have hzU : z ∈ U := hex.choose_spec.2.2
   let W := jet.window ∩ U
   have hWopen : IsOpen W := jet.isOpen.inter hUopen
   have hzW : z ∈ W := ⟨jet.mem, hzU⟩
@@ -119,8 +122,8 @@ theorem fullIntegerVelocityOperators_eventuallyEq_of_local_phase
           materialIntegerPhase (P.label a) (L₁.phase o) (L₁.wavelength o) y := by
         unfold materialIntegerPhase
         refine Finset.prod_congr rfl fun l hl => ?_
-        change Complex.exp (Complex.I * ((P.label a l : ℝ) * (φ₂ l ((site.chart o).symm y)) / wave l : ℝ)) =
-          Complex.exp (Complex.I * ((P.label a l : ℝ) * (φ₁ l ((site.chart o).symm y)) / wave l : ℝ))
+        change Complex.exp (Complex.I * ((φ₂ l ((site.chart o).symm y) / wave l : ℝ) : ℂ)) ^ (P.label a l) =
+          Complex.exp (Complex.I * ((φ₁ l ((site.chart o).symm y) / wave l : ℝ) : ℂ)) ^ (P.label a l)
         rw [hy l hl]
       change fullIntegerVelocityOperators tab₂ (site.chart o) y (some a) =
         fullIntegerVelocityOperators tab₁ (site.chart o) y (some a)
@@ -187,9 +190,9 @@ theorem observedVelocityWindow_of_local_phase_congr
   have h1 := (htab i).1.restrict_domain (Set.inter_subset_left : O' ⊆ O)
   have h2 := (htab i).2.restrict_domain (Set.inter_subset_left : O' ⊆ O)
   refine ⟨ForcingJet.congr hO'open (Set.singleton_subset_iff.mpr hzO') h1
-      (fun y hy => congrArg Prod.fst (hUsub hy.2 i).symm),
+      (fun y hy => congrArg Prod.fst (hUsub hy.2 i)),
     ForcingJet.congr hO'open (Set.singleton_subset_iff.mpr hzO') h2
-      (fun y hy => congrArg Prod.snd (hUsub hy.2 i).symm)⟩
+      (fun y hy => congrArg Prod.snd (hUsub hy.2 i))⟩
 
 /-- Zero-loss transport of `LetterAttenuatedVelocityWindow` across locally agreeing phases. -/
 theorem letterAttenuatedVelocityWindow_of_local_phase_congr
@@ -226,9 +229,9 @@ theorem letterAttenuatedVelocityWindow_of_local_phase_congr
   have h1 := (htab i).1.restrict_domain (Set.inter_subset_left : O' ⊆ O)
   have h2 := (htab i).2.restrict_domain (Set.inter_subset_left : O' ⊆ O)
   refine ⟨ForcingJet.congr hO'open (Set.singleton_subset_iff.mpr hzO') h1
-      (fun y hy => congrArg Prod.fst (hUsub hy.2 i).symm),
+      (fun y hy => congrArg Prod.fst (hUsub hy.2 i)),
     ForcingJet.congr hO'open (Set.singleton_subset_iff.mpr hzO') h2
-      (fun y hy => congrArg Prod.snd (hUsub hy.2 i).symm)⟩
+      (fun y hy => congrArg Prod.snd (hUsub hy.2 i))⟩
 
 /-- Zero-loss transport of Stage-0 `MaterialGridMeanData ... P P P 0` across locally agreeing phases,
 preserving `count`, `summands`, `value`, and `error` identically! -/
@@ -276,7 +279,7 @@ def materialGridMeanData_stage0_of_local_phase_congr
       (fun x => (mixedChartLift (site.withMaterialPhases φ₂ wave) P P P 0).formalMean o
         (site.chart o) u v x - continuum x) := by
     filter_upwards [hAll] with x hx
-    congr 1
+    apply congrArg (· - continuum x)
     change quarticPacketComponent (site.chart o) u v site.demand x -
         formalTrigMean (physicalGramCoefficients
           (P.carriers ((site.withMaterialPhases φ₁ wave).phase o) ((site.withMaterialPhases φ₁ wave).wavelength o))
@@ -287,7 +290,7 @@ def materialGridMeanData_stage0_of_local_phase_congr
           (P.carriers ((site.withMaterialPhases φ₂ wave).phase o) ((site.withMaterialPhases φ₂ wave).wavelength o))
           (P.carriers ((site.withMaterialPhases φ₂ wave).phase o) ((site.withMaterialPhases φ₂ wave).wavelength o))
           (site.chart o) x u v)
-    congr 1
+    apply congrArg (quarticPacketComponent (site.chart o) u v site.demand x - ·)
     rw [physicalGramCoefficients_mean, physicalGramCoefficients_mean]
     have hvel (w : X) (i : Option (Fin P.weight.count)) :
         realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label
@@ -296,7 +299,7 @@ def materialGridMeanData_stage0_of_local_phase_congr
         realVelocityCoefficients (WeightCarrierTable.integer P.weight P.label
           ((site.withMaterialPhases φ₂ wave).phase o) ((site.withMaterialPhases φ₂ wave).wavelength o))
           (site.chart o) x w i := by
-      rw [← fullIntegerVelocityOperators_apply, ← fullIntegerVelocityOperators_apply, hx i]
+      rw [← fullIntegerVelocityOperators_apply, ← fullIntegerVelocityOperators_apply, (hx i).symm]
     have hL (i : Option (Fin P.weight.count) ⊕ Option (Fin P.weight.count)) :
         jointLeftVelocity (B := P.weight) (WeightCarrierTable.integer P.weight P.label
           ((site.withMaterialPhases φ₁ wave).phase o) ((site.withMaterialPhases φ₁ wave).wavelength o))
