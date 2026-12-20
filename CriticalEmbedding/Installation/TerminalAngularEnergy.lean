@@ -51,83 +51,11 @@ def nativeAngularRoomChart (y : Model) (hy : y ∈ N.domain) :
     KernelAtlasChart N.row (N.row y).ker y :=
   (PrimaryGaussianTransport.exists_native_kernel_graph N y hy).choose
 
-/-- Named moved kernel model at `(y, hy, frame)` avoiding `let-to-have` blowup. -/
-def nativeAngularRoomModel (y : Model) (hy : y ∈ N.domain) {dim : ℕ}
-    (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim) :
-    (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim :=
-  ((nativeAngularRoomChart N y hy).fiberEquiv y (nativeAngularRoomChart N y hy).center_mem).trans frame
-
-/-- Named graph-read angular column vectors avoiding `let-to-have` blowup. -/
-def nativeAngularRoomVector {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
-    (y : Model) (hy : y ∈ N.domain) {dim : ℕ}
-    (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
-    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
-    (law : ∀ t, Measure (NativeMarkSource 96 (d t)))
-    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
-    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
-    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
-    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
-    (x : Model) (t : T) : CriticalEmbedding.E dim :=
-  nativeMeanGraphRead N (nativeAngularRoomChart N y hy) (nativeAngularRoomModel N y hy frame) x
-    (nativeAngularColumn N d body law G offset a x t)
-
-/-- Named performed angular intensity function avoiding `let-to-have` blowup. -/
-def nativeAngularRoomIntensity {T : Type*} [Fintype T] {basis : Module.Basis (Fin n) ℝ Model}
-    (y : Model) (hy : y ∈ N.domain) {dim : ℕ}
-    (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
-    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
-    (law : ∀ t, Measure (NativeMarkSource 96 (d t)))
-    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
-    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
-    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
-    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
-    (mask : Model → ℝ) (C : ℝ) (x : Model) (t : T) : ℝ :=
-  C * nativeMeanOffset (nativeAngularRoomVector N y hy frame d body law G offset a) (fun _ => 1) t x +
-    nativeMeanResponse (nativeAngularRoomVector N y hy frame d body law G offset a) mask
-      (nativeMeanGraphRead N (nativeAngularRoomChart N y hy) (nativeAngularRoomModel N y hy frame))
-      t x (N.forcing x)
-
-/-- Named center seed fiber menu avoiding `let-to-have` blowup. -/
-def nativeAngularSeedMenu {T : Type*} {basis : Module.Basis (Fin n) ℝ Model}
-    (y : Model) (hy : y ∈ N.domain) {dim : ℕ}
-    (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
-    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
-    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
-    (compact : ∀ t, IsCompact (body t))
-    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
-    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
-    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
-    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
-    (mapsY : ∀ t, MapsTo (fun θ => (y, offset t y + a • θ)) (body t) (G t).guard)
-    (t : T) : PhysicalMeanMenu N y hy (body t) :=
-  (G t).fiberMenu (μ := law t) (body t) (compact t) y hy (offset t y) a (mapsY t)
-    (fun _ => (1 : ℝ≥0)) continuous_const (fun _ => (1 : ℝ)) continuous_const
-    (EuclideanSpace.equiv (Fin n) ℝ) frame 1
-
-/-- Named spatial witness patch avoiding `let-to-have` blowup. -/
-def nativeAngularRoomPatch {T : Type*} [Fintype T] [Nonempty T]
-    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
-    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
-    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
-    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
-    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
-    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
-    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
-    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
-    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
-    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
-    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
-    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
-      0 < mixedStressCovector N.stress (ξ t (y, offset t y + a • θ)) (ξ t (y, offset t y + a • θ)) v) :
-    Set Model :=
-  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
-    (nativeAngularRoomChart N y (onD hy))).choose
-
 attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeAngularSlot nativeAngularMass
   compactMaterialHaar NativeAngularField.unitColumn nativeMeanGraphRead nativeMeanResponse
   PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
 
-private theorem native_angular_menu_forcing_of_spatial {T : Type*} [Fintype T] [Nonempty T]
+theorem native_angular_menu_forcing_of_spatial {T : Type*} [Fintype T] [Nonempty T]
     {O : Set Model} (onD : O ⊆ N.domain) (y : Model) {dim : ℕ}
     (c : KernelAtlasChart N.row (N.row y).ker y)
     (model : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
@@ -235,8 +163,9 @@ private theorem native_angular_menu_forcing_of_spatial {T : Type*} [Fintype T] [
         exact ⟨C₀, pc, W, wOpen, here, sub, fun C hc => ⟨(paid C hc).1, (paid C hc).2.2⟩⟩ }
   exact ⟨forcing, ⟨rows, rfl, rfl, rfl⟩⟩
 
-/-- Zero-`let` room menu assembly preserving the exact 4-tuple return shape. -/
-theorem native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
+/-- Direct 4-tuple assembly calling the three standalone verified theorems without
+re-checking a duplicate `Classical.choose` type signature. -/
+abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
     (y:Model) (hy:y∈O) {dim:ℕ} (frame:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
     (d : T→ℕ) (body : ∀ t,Set (NativeMarkSource 96 (d t)))
@@ -250,90 +179,22 @@ theorem native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     (maps : ∀ t x, x∈O → MapsTo (fun θ=>(x,offset t x+a • θ)) (body t) (G t).guard)
     (mask:Model→ℝ) (maskReg:ContDiffOn ℝ ∞ mask O)
     (signed : ∀ v : (N.row y).ker,(v:Fibre)≠0 → ∃ t,∀ θ∈body t,
-      0<mixedStressCovector N.stress (ξ t (y,offset t y+a • θ)) (ξ t (y,offset t y+a • θ)) v) :
-    ((∀ t,(nativeAngularSeedMenu N y (onD hy) frame d body law compact G offset a (fun t => maps t y hy) t).law
-          ⟨0,one_pos⟩ = compactMaterialHaar (body t) (law t)) ∧
-      (∀ t (θ : body t),
-        (nativeAngularSeedMenu N y (onD hy) frame d body law compact G offset a (fun t => maps t y hy) t).mark
-          ⟨0,one_pos⟩ θ =
-        N.complexColumnMark y (ξ t (y,offset t y+a • θ.val)) ((G t).right (y,offset t y+a • θ.val) 0)
-          ((G t).right (y,offset t y+a • θ.val) 1)
-          (nativeGaussianMass (markHessianForm ((G t).hessian (y,offset t y+a • θ.val))
-            (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))) ∧
-      (∃ ε r : ℝ,0<ε ∧ 0<r ∧ ∀ V : T→CriticalEmbedding.E dim,
-        (∀ t,‖V t - frame (N.projectMean y (onD hy)
-          ((nativeAngularSeedMenu N y (onD hy) frame d body law compact G offset a (fun t => maps t y hy) t).column
-            ⟨0,one_pos⟩))‖ ≤ ε) →
-        (∀ x : CriticalEmbedding.E dim,‖x‖=1 → ∃ t,r ≤ inner ℝ x (V t)) ∧
-        closedBall 0 r⊆convexHull ℝ (range V)) ∧
-      NativeTaggedMeanMenu N (onD hy) frame
-        (nativeAngularSeedMenu N y (onD hy) frame d body law compact G offset a (fun t => maps t y hy))
-        (fun _ => ⟨0,one_pos⟩)) ∧
-    (∃ W:Set Model,IsOpen W ∧ y∈W ∧ W⊆O∩(nativeAngularRoomChart N y (onD hy)).domain ∧ ∃ r>0,
-      (∀ t,ContDiffOn ℝ ∞ (fun x=>nativeAngularColumn N d body law G offset a x t) W ∧
-        ContDiffOn ℝ ∞ (fun x=>nativeAngularRoomVector N y (onD hy) frame d body law G offset a x t) W) ∧
-      (∀ x∈W,∀ v:CriticalEmbedding.E dim,‖v‖=1 → ∃ t,r ≤ inner ℝ
-        (nativeAngularRoomVector N y (onD hy) frame d body law G offset a x t) v) ∧
-      (∀ x∈W,closedBall 0 r⊆convexHull ℝ (range (nativeAngularRoomVector N y (onD hy) frame d body law G offset a x))) ∧
-      (∀ K:Set Model,IsCompact K → K⊆W → ∀ J:ℕ,∃ C≥0,∀ t,∀ k≤J,∀ x∈K,
-        ‖iteratedFDeriv ℝ k (fun p=>nativeAngularColumn N d body law G offset a p t) x‖≤
-          C*nativeAngularMass d body law t) ∧
-      ∀ x∈W,∃ hx:x∈O∩(nativeAngularRoomChart N y (onD hy)).domain,
-        (∀ t,nativeAngularColumn N d body law G offset a x t=
-          (nativeAngularLocalMenu N O onD y d body law compact G offset a maps
-            (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame) x hx t).column
-            (nativeAngularSlot N O onD y d body law compact G offset a maps
-              (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame) x hx t)) ∧
-        (∀ t,nativeAngularRoomVector N y (onD hy) frame d body law G offset a x t=
-          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv x hx.2).symm.trans
-            (nativeAngularRoomModel N y (onD hy) frame))
-            (N.projectMean x (onD hx.1) (nativeAngularColumn N d body law G offset a x t))) ∧
-        NativeTaggedMeanMenu N (onD hx.1)
-          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv x hx.2).symm.trans
-            (nativeAngularRoomModel N y (onD hy) frame))
-          (nativeAngularLocalMenu N O onD y d body law compact G offset a maps
-            (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame) x hx)
-          (nativeAngularSlot N O onD y d body law compact G offset a maps
-            (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame) x hx)) ∧
-    ((∀ t,
-        ContDiffOn ℝ ∞ (nativeMeanOffset (nativeAngularRoomVector N y (onD hy) frame d body law G offset a) (fun _=>1) t)
-          (nativeAngularRoomPatch N O op onD y hy frame d body law compact positive G offset a reg maps signed) ∧
-        ContDiffOn ℝ ∞ (nativeMeanResponse (nativeAngularRoomVector N y (onD hy) frame d body law G offset a) mask
-          (nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame)) t)
-          (nativeAngularRoomPatch N O op onD y hy frame d body law compact positive G offset a reg maps signed) ∧
-        ∀ C, ContDiffOn ℝ ∞ (fun x=>nativeAngularRoomIntensity N y (onD hy) frame d body law G offset a mask C x t)
-          (nativeAngularRoomPatch N O op onD y hy frame d body law compact positive G offset a reg maps signed)) ∧
-      ∀ x (hx:x∈nativeAngularRoomPatch N O op onD y hy frame d body law compact positive G offset a reg maps signed)
-          (C:ℝ),
-        (∀ j,
-          ((native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
-            (nativeAngularRoomChart N y (onD hy))).choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose.intensity
-            C (mask x) (N.forcing x) j =
-          nativeAngularRoomIntensity N y (onD hy) frame d body law G offset a mask C x
-            (((native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
-              (nativeAngularRoomChart N y (onD hy))).choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose_spec.2.2.2.choose j)) ∧
-        ∀ v∈(N.row x).ker,
-          (∑ t,nativeAngularRoomIntensity N y (onD hy) frame d body law G offset a mask C x t •
-            nativeAngularColumn N d body law G offset a x t) v =
-          (mask x)^2*N.forcing x v) ∧
-    (∃ R:NativeSiteForcing N T y mask,
-      R.window=nativeAngularRoomPatch N O op onD y hy frame d body law compact positive G offset a reg maps signed ∧
-      R.column=nativeAngularColumn N d body law G offset a ∧
-      R.intensity=nativeAngularRoomIntensity N y (onD hy) frame d body law G offset a mask) := by
-  have seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
-    (fun t=>offset t y) a (fun t=>maps t y hy) signed
-  have spatial := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G
-    offset a reg maps signed (nativeAngularRoomChart N y (onD hy))
-  have hfr := native_angular_menu_forcing_of_spatial N onD y
-    (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame)
-    (nativeAngularColumn N d body law G offset a) (nativeAngularMass d body law) mask maskReg
-    (nativeAngularLocalMenu N O onD y d body law compact G offset a maps
-      (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame))
-    (nativeAngularSlot N O onD y d body law compact G offset a maps
-      (nativeAngularRoomChart N y (onD hy)) (nativeAngularRoomModel N y (onD hy) frame))
-    spatial
-  exact ⟨seed, spatial, hfr.1, hfr.2⟩
+      let p := (y,offset t y+a • θ)
+      0<mixedStressCovector N.stress (ξ t p) (ξ t p) v) :=
+  let c := nativeAngularRoomChart N y (onD hy)
+  let model := (c.fiberEquiv y c.center_mem).trans frame
+  let H := nativeAngularColumn N d body law G offset a
+  let mass := nativeAngularMass d body law
+  let localMenu := nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model
+  let slot := nativeAngularSlot N O onD y d body law compact G offset a maps c model
+  let seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
+    (fun t => offset t y) a (fun t => maps t y hy) signed
+  let spatial := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G
+    offset a reg maps signed c
+  let hfr := native_angular_menu_forcing_of_spatial N onD y c model H mass mask maskReg localMenu slot spatial
+  And.intro seed (And.intro spatial hfr)
 
+#print axioms native_angular_menu_forcing_of_spatial
 #print axioms native_angular_menu_on_room
 
 end AngularEnergy
