@@ -175,8 +175,12 @@ theorem place_masked_normal_row (N : NormalMeanChart Fibre qFrame F eN σN)
     exact (measured_row_part_spec N w hw z hz).2.2.1
   · intro y hy u v Q
     have hs := R.strain maximal smoothF scale hy (germ y hy) u v
-    have ann := (measured_row_part_spec N w hw y hy).1 (R.kernelPart y Q) (R.kernelPart_mem hy Q)
-    simpa only [ann, sub_zero] using hs
+    have ann : R.forcing y (R.kernelPart y Q) = 0 :=
+      (measured_row_part_spec N w hw y hy).1 (R.kernelPart y Q) (R.kernelPart_mem hy Q)
+    have hs' : quarticPacketComponent eN u v (linearStrain (I := IM) σN F P.field) y =
+        R.forcing y Q - R.forcing y (R.kernelPart y Q) := hs
+    rw [ann, sub_zero] at hs'
+    exact hs'
 
 /-- Place all weighted row parts in the same finite physical cover. In
 every observing chart the sum of the transported row demands and their
@@ -224,7 +228,8 @@ theorem finite_placed_mean_demand {ι₀ : Type*} [Fintype ι₀]
         ((N i).row (R i y)) ((N i).onto _ paid) ((N i).forcing (R i y))).1
       have corrected : ((N i).forcing (R i y)).comp (back i) =
           integerFeedbackStressRead j (chartTensorField obs T y) := by
-        rw [forcing i hp.2]
+        have hRy : R i y = (e i) p := rfl
+        rw [hRy, forcing i hp.2]
         exact mean_observer_tensor_read j (N i).stress obs (e i) ho (maximal i) T y hy hp.1
       ext q
       have localRead := congrArg (fun t : StrongDual ℝ Fibre => t (back i q)) sum
@@ -249,8 +254,7 @@ theorem finite_placed_mean_demand {ι₀ : Type*} [Fintype ι₀]
       have transfer := quarticPacketComponent_chart_transition (e i) obs (maximal i) ho
         (linearStrain (I := IM) σ F (P i).field) y u v hy hp.1
       have own := strain i (R i y) (inside i hp.2) (J i u) (J i v)
-      change _ = (part i p) * (fullRowDemand _ _ _
-        (meanObserverStressMap j (N i).stress (J i) (j.symm (symmetricSquareProduct Model u v))))
+      dsimp only [row, back, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul]
       rw [mean_observer_stress_product]
       exact transfer.trans (by simpa only [Function.comp_apply, ps] using own)
     · have off : obs.symm y ∉ tsupport (P i).field := fun h => mem (support i h)
