@@ -56,9 +56,13 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Feedback
 open CriticalEmbedding.Feedback.PhysicalBand
+open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2TwoScaleCarrier
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.NewBatch09
+
+private local instance mcaChartFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (CriticalEmbedding.E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -67,7 +71,7 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 
 section ScalingAndCongruence
 
-variable {n : ℕ} {S Q F J : Type*}
+variable {n : ℕ} {S Q F : Type} {J : Type*}
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
   [NormedAddCommGroup Q] [NormedSpace ℝ Q] [FiniteDimensional ℝ Q]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
@@ -83,7 +87,7 @@ theorem materialGridCenterMatrix_smul (j : S ≃ₗ[ℝ] SymmetricSquare X)
   ext k l
   rw [materialGridCenterMatrix_eq_intrinsic, materialGridCenterMatrix_eq_intrinsic]
   simp only [Matrix.smul_apply, smul_eq_mul, normedMixedStressPencil_apply, mixedStressCovector_apply,
-    ContinuousLinearMap.smul_apply]
+    smul_apply]
 
 /-- For any pure Band-0 word (`∀ a ∈ word.support, wave a = h ^ e`), scaling the reference
 wavelength from `h ^ (e + 2 * β)` up to `h ^ e` only INCREASES `|det|` (by `h ^ (-2 * n * β) ≥ 1`). -/
@@ -136,7 +140,7 @@ def materialGridCarrierSource_of_phase_wave_congr
     exact (hw a ha).symm
   have hcar : materialGridCenterCarrier (site.withMaterialPhases φ₂ w₂) i label exponent center =
       materialGridCenterCarrier (site.withMaterialPhases φ₁ w₁) i label exponent center := by
-    unfold materialGridCenterCarrier
+    dsimp only [materialGridCenterCarrier]
     have hfun : (fun y : X => Complex.exp (Complex.I *
           ((∑ v ∈ label.support, (label v : ℝ) * (site.withMaterialPhases φ₂ w₂).phase i v y /
             (site.withMaterialPhases φ₂ w₂).wavelength i v : ℝ) : ℂ))) =
@@ -147,6 +151,7 @@ def materialGridCarrierSource_of_phase_wave_congr
       congr 2
       exact_mod_cast Finset.sum_congr rfl fun v hv => by rw [hphase v hv, hwave v hv]
     rw [hfun]
+    rfl
   exact
     { domain := src.domain
       openDomain := src.openDomain
@@ -193,7 +198,7 @@ private theorem coarse_complex_dist (a b : Cov) :
   simp only [dist_eq_norm]
   apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
   intro x
-  simpa only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
+  simpa only [sub_apply, ContinuousLinearMap.comp_apply,
     Complex.ofRealCLM_apply, ← Complex.ofReal_sub, Complex.norm_real] using (a - b).le_opNorm x
 
 /-- Coarse-width (`ell = √(h ^ blockExponent stage)`) counterpart of `history_measured_width`:
@@ -340,8 +345,10 @@ theorem history_coarse_collared_material_source
     exact ((phases y hy a ha).2.2.2 k' hk1 hkN).trans
       (mul_le_mul_of_nonneg_right higher reserve.1.le)
 
-/-- Coarse-band (`exp = blockExponent stage`) counterpart of `history_grid_spectrum`, using the
-exact same `fee` and proving the coarse measured-width bounds from the exact same `history_center_entry`. -/
+/-- Coarse-and-fine spectrum transfer with ONE shared `fee` and ONE shared `limit`:
+works for ANY positive reference wavelength `reference > 0` (in particular both coarse `h ^ e` and
+fine `h ^ (e + 2 * par.β)`). -/
+omit [DecidableEq L] in
 theorem history_coarse_grid_spectrum
     (tensor : S ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Basis (Fin n) ℝ Cov) (basis : Basis (Fin n) ℝ X)
@@ -357,11 +364,12 @@ theorem history_coarse_grid_spectrum
     let h := site.amplitude
     let reach := h ^ (blockExponent stage / 2 - par.β)
     let δ := materialCenterReserve h par.detLoss fee
-    let reference := h ^ blockExponent stage
+    let ref₀ := h ^ blockExponent stage
     ∀ u : Pos, (u : ℝ) = 33 * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128 →
       (u : ℝ) ≤ 1 →
-    0 < δ ∧ Real.sqrt reference ≤ (u : ℝ) ∧ Real.sqrt reference / (u : ℝ) ≤ δ / 2 ∧
-    Real.sqrt reference ≤ δ ∧ drift * (reach / (u : ℝ)) ≤ fraction * δ / 4 ∧
+    0 < δ ∧ Real.sqrt ref₀ ≤ (u : ℝ) ∧ Real.sqrt ref₀ / (u : ℝ) ≤ δ / 2 ∧
+    Real.sqrt ref₀ ≤ δ ∧ drift * (reach / (u : ℝ)) ≤ fraction * δ / 4 ∧
+    ∀ (reference : ℝ), 0 < reference →
     ∀ (i o : L) {k' order : ℕ}
       (N : NormalMeanChart S k' site.reference (site.chart i) site.σ)
       (metric : S ≃L[ℝ] StrongDual ℝ S) (room : Set X) (c y z : X),
@@ -401,17 +409,17 @@ theorem history_coarse_grid_spectrum
   obtain ⟨_, limit, lp, _, charged⟩ := history_center_entry par hg hP hC fp dn
     (mul_nonneg kn (mul_nonneg rn pn))
   refine ⟨⟨limit, lp⟩, ?_⟩
-  intro site same aligned small h reach δ reference u width short
+  intro site same aligned small h reach δ ref₀ u width short
   obtain ⟨dp, ds, _, accuracy, cover⟩ := charged h site.positive small
   rw [← width] at accuracy
   obtain ⟨_, narrow, ratio, fits, err⟩ :=
     history_coarse_measured_width par site.positive site.small short fp ds accuracy
   refine ⟨dp, narrow, ratio, fits, err, ?_⟩
-  intro i o k' order N metric room c y z ob own back J prices within domain lattice seen
+  intro reference hrefPos i o k' order N metric room c y z ob own back J prices within domain lattice seen
     visit placed moved grid equal onto word frozen fastest mass bound ξ freq nominal old tested gap paid
   obtain ⟨target, src, forward, reverse, pricesAt⟩ := observe site same aligned o i z seen visit
   obtain ⟨norm, _, reading⟩ := pricesAt word reference frozen cap cn
-    (Real.rpow_pos_of_pos site.positive _) fastest mass bound
+    hrefPos fastest mass bound
   have up := u.property
   have y₀ : y ∈ closedBall c (8 * (u : ℝ)) :=
     closedBall_subset_closedBall (by linarith only [up] : 4 * (u : ℝ) ≤ 8 * (u : ℝ)) lattice
@@ -456,16 +464,12 @@ local notation "Cov" => StrongDual ℝ X
 private theorem bandWidth_one_zero (par : PhysicalFeedbackParameters n stage)
     {h : ℝ} (hh : 0 < h) :
     (bandWidth par 1 h 0) ^ 2 = h ^ blockExponent stage := by
-  unfold bandWidth stepExponent
-  simp only [Nat.cast_zero, zero_div, zero_mul, add_zero]
-  exact Real.sq_sqrt (Real.rpow_nonneg hh.le _)
+  rw [(band_endpoints par zero_lt_one).1, Real.sq_sqrt (Real.rpow_nonneg hh.le _)]
 
 private theorem bandWidth_one_one (par : PhysicalFeedbackParameters n stage)
     {h : ℝ} (hh : 0 < h) :
     (bandWidth par 1 h 1) ^ 2 = h ^ (blockExponent stage + 2 * par.β) := by
-  unfold bandWidth stepExponent
-  simp only [Nat.cast_one, div_one, one_mul]
-  exact Real.sq_sqrt (Real.rpow_nonneg hh.le _)
+  rw [(band_endpoints par zero_lt_one).2, Real.sq_sqrt (Real.rpow_nonneg hh.le _)]
 
 /-- **Simultaneous Coarse + Fine Two-Band Paid Carrier Producer**:
 Chooses ONE pre-state `(request, quote, stable, fee, one)` BEFORE `par`, and AFTER
@@ -547,12 +551,8 @@ theorem history_coarse_and_fine_grid_carrier_paid
   obtain ⟨request, quote, stable, first₀, hess₀, higher₀, angles₀, slope₀, record⟩ :=
     history_observer_budget (q := k) (S := S) basis J α ap T K value (1 + P * inverse)
       (((J.factorial : ℝ) * B ^ J) * 2) paid cost
-  obtain ⟨feeF, oneF, checkFine⟩ := history_grid_spectrum (stage := stage) tensor dual basis
+  obtain ⟨fee, oneF, checkSpec⟩ := history_coarse_grid_spectrum (stage := stage) tensor dual basis
     atlas win.window win.closed win.inside hg cn
-  obtain ⟨feeC, oneC, checkCoarse⟩ := history_coarse_grid_spectrum (stage := stage) tensor dual basis
-    atlas win.window win.closed win.inside hg cn
-  have hfeeEq : feeF = feeC := rfl
-  let fee : ℝ := feeF
   refine ⟨request, quote, stable, fee, oneF, ?_⟩
   intro rates kernel pay anglePay rowPay hessPay par A drift big span
   have hTfLe : T_fine ≤ T := le_max_left _ _
@@ -580,19 +580,15 @@ theorem history_coarse_and_fine_grid_carrier_paid
     (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ hTcNN hTcLe (J + 1)) pn).trans higher
   have angles := angles₀.trans (show (quote.angles : ℝ) ≤ kernel.angles from anglePay)
   have slope := slope₀.trans (show (quote.rowSlope : ℝ) ≤ kernel.rowSlope from rowPay)
-  obtain ⟨limF, coveredF⟩ := checkFine par (drift := drift) big rn up
+  obtain ⟨lim, covered⟩ := checkSpec par (drift := drift) big rn up
     (kernel.spectralFraction tensor dual basis rates).property
-  obtain ⟨limC, coveredC⟩ := checkCoarse par (drift := drift) big rn up
-    (kernel.spectralFraction tensor dual basis rates).property
-  refine ⟨⟨min (limF : ℝ) (limC : ℝ), lt_min limF.property limC.property⟩, ?_⟩
+  refine ⟨lim, ?_⟩
   intro base same aligned small h e ref ell₀ reach δ u width short
     src letter offset wave φ affine
   subst φ
   intro site o i word z radius rad diameter Z ob own back G seen mass labels
     order Q high highQ N metric room c y nt priceAt holds domain lattice visits
     gram jetsCoarse frozen freq ξ_fine measured old tested gap paidAt
-  have hsmallF : base.amplitude ≤ (limF : ℝ) := small.trans (min_le_left _ _)
-  have hsmallC : base.amplitude ≤ (limC : ℝ) := small.trans (min_le_right _ _)
   have position : MapsTo back Z room := fun x hx => holds (visits x hx).2.1
   have upos := u.property
   have center : z ∈ Z := mem_closedBall_self rad
@@ -607,20 +603,24 @@ theorem history_coarse_and_fine_grid_carrier_paid
     intro j hj x hx
     exact (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (Real.sqrt_nonneg _) hEllLe j) (norm_nonneg _)).trans
       (jetsCoarse j hj x hx)
+  obtain ⟨dp, narrow, ratio, fits, accuracy, transfer⟩ := covered site same aligned small u width short
   constructor
   · -- Part 1: Fine (`e + 2 * par.β`) carrier source
-    obtain ⟨dp, narrow, ratio, fits, accuracy, transfer⟩ := coveredF site same aligned hsmallF u width short
+    have narrowF : Real.sqrt ref ≤ (u : ℝ) := hEllLe.trans narrow
+    have ratioF : Real.sqrt ref / (u : ℝ) ≤ δ / 2 := (div_le_div_of_nonneg_right hEllLe upos.le).trans ratio
+    have fitsF : Real.sqrt ref ≤ δ := hEllLe.trans fits
     obtain ⟨O, opened, within, target, sameRow, slopeAt, geo⟩ :=
       realize site same aligned o i high highQ N metric nt room Z (128 * (u : ℝ)) row inverse priceAt
         seen domain position (fun x hx => (visits x hx).1) u (Real.sqrt ref) (δ / 2) α value short
-        (by linarith only [upos]) (Real.sqrt_nonneg _) narrow ratio ap
+        (by linarith only [upos]) (Real.sqrt_nonneg _) narrowF ratioF ap
         (fun x hx => gram x (seen hx)) (fun j hj x hx => jetsFine j hj x (seen hx))
     have hFast : ∀ a ∈ word.support, ref ≤ site.wavelength o a := by
       intro a ha
       rcases (labels a ha).1 with h0 | h1
       · exact hRefLeCoarse.trans_eq h0.symm
       · exact le_of_eq h1.symm
-    obtain ⟨eDet, det⟩ := transfer i o N metric room c y z priceAt holds domain lattice (seen center)
+    obtain ⟨eDet, det⟩ := transfer ref (Real.rpow_pos_of_pos base.positive _) i o N metric room c y z
+      priceAt holds domain lattice (seen center)
       live.1 live.2.1 live.2.2 grid (sameRow z (within center)) (geo.onto z (within center))
       word frozen hFast mass (fun a ha => (measured a ha).1)
       old tested gap paidAt
@@ -637,16 +637,13 @@ theorem history_coarse_and_fine_grid_carrier_paid
     exact assembleFine base same aligned src letter offset wave par zero_lt_one tensor dual basis rates kernel
       o word mass level hLevHigh hLevWave
       z radius fee paid rad diameter oneF (fun a ha => (labels a ha).2.1) firstF hessF higherF
-      fits seen (fun a ha => (labels a ha).2.2) O opened within target frame strength freq K kn
+      fitsF seen (fun a ha => (labels a ha).2.2) O opened within target frame strength freq K kn
       (fun a ha => (measured a ha).2.1) angles (fun a ha => (measured a ha).2.2.trans accuracy)
       eDet det (fun x hx => (slopeAt x hx).trans slope)
       (history_row_geometry_paid pay tensor site.slope G frame strength O Z (Real.sqrt ref) δ dp.le J
         (record tensor site.slope G frame strength O Z (Real.sqrt ref) δ dp.le geo))
   · -- Part 2: Coarse (`e`) carrier source for pure Band-0 words
     intro hAllBand0
-    obtain ⟨dp, narrow, ratio, fits, accuracy, transfer⟩ := coveredC site same aligned hsmallC u width short
-    have hδEq : materialCenterReserve h par.detLoss feeC = δ := by dsimp only [δ, fee]; rw [hfeeEq]
-    rw [hδEq] at dp narrow ratio fits accuracy transfer
     obtain ⟨O, opened, within, target, sameRow, slopeAt, geo⟩ :=
       realize site same aligned o i high highQ N metric nt room Z (128 * (u : ℝ)) row inverse priceAt
         seen domain position (fun x hx => (visits x hx).1) u ell₀ (δ / 2) α value short
@@ -661,11 +658,11 @@ theorem history_coarse_and_fine_grid_carrier_paid
         (band0_coarse_det_ge_fine_det tensor dual basis (N.row y) old
           base.positive base.small par.beta_pos.le word wave frozen)
         (zero_le_one.trans hg))
-    obtain ⟨eDet, det⟩ := transfer i o N metric room c y z priceAt holds domain lattice (seen center)
+    obtain ⟨eDet, det⟩ := transfer (h ^ e) (Real.rpow_pos_of_pos base.positive _) i o N metric room c y z
+      priceAt holds domain lattice (seen center)
       live.1 live.2.1 live.2.2 grid (sameRow z (within center)) (geo.onto z (within center))
       word frozen hFastC mass (fun a ha => (measured a ha).1)
       old tested gap hPaidCoarse
-    rw [← hfeeEq] at det
     exact assembleCoarse base same aligned src letter offset wave par tensor dual basis rates kernel
       o word mass hAllBand0
       z radius fee paid rad diameter oneF (fun a ha => (labels a ha).2.1) firstC hessC higherC
