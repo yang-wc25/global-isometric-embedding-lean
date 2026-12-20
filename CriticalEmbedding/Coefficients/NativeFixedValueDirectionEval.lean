@@ -64,14 +64,18 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 
 @[instance_reducible] def schurFiberOldNorm (x : M) : NormedAddCommGroup (Old x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+attribute [local instance] schurFiberOldNorm
 @[instance_reducible] def schurFiberOldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+attribute [local instance] schurFiberOldSpace
 @[instance_reducible] def schurFiberOldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 @[instance_reducible] def schurFiberStressNorm (k : ℕ) :
     NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+attribute [local instance] schurFiberStressNorm
 @[instance_reducible] def schurFiberStressSpace (k : ℕ) :
     NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+attribute [local instance] schurFiberStressSpace
 @[instance_reducible] def schurFiberStressFinite (k : ℕ) :
     FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end SharedSchurInstances

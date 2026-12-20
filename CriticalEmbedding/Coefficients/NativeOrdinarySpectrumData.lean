@@ -64,12 +64,16 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 @[instance_reducible] def ordinarySpectrumOldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+attribute [local instance] ordinarySpectrumOldNorm
 @[instance_reducible] def ordinarySpectrumOldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+attribute [local instance] ordinarySpectrumOldSpace
 @[instance_reducible] def ordinarySpectrumOldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
 @[instance_reducible] def ordinarySpectrumStressNorm (k : ℕ) :
     NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+attribute [local instance] ordinarySpectrumStressNorm
 @[instance_reducible] def ordinarySpectrumStressSpace (k : ℕ) :
     NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+attribute [local instance] ordinarySpectrumStressSpace
 @[instance_reducible] def ordinarySpectrumStressFinite (k : ℕ) :
     FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end
