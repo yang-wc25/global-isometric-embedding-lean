@@ -40,7 +40,7 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 section PaidRoomCore
 
 private theorem paid_room_metric_core {Z T Y W : Type*}
-    [PseudoMetricSpace Z] [ProperSpace Z] [PseudoMetricSpace T]
+    [TopologicalSpace Z] [LocallyCompactSpace Z] [PseudoMetricSpace T]
     [TopologicalSpace Y] [TopologicalSpace W]
     (strip : W → Z) (hstrip : Continuous strip) (w0 : W)
     (proj : W → Y) (y : Y) (hit : proj w0 = y)
@@ -54,21 +54,15 @@ private theorem paid_room_metric_core {Z T Y W : Type*}
   let c := strip w0
   have hnear : V ∩ R ⁻¹' Metric.ball (R c) (r / 2) ∈ 𝓝 c :=
     Filter.inter_mem (opV.mem_nhds atV) (hR (Metric.ball_mem_nhds _ (half_pos hr)))
-  obtain ⟨rad, hRad, ball⟩ := Metric.mem_nhds_iff.mp hnear
-  let K := Metric.closedBall c (rad / 2)
-  have kc : IsCompact K := isCompact_closedBall _ _
-  have inside : K ⊆ V ∩ R ⁻¹' Metric.ball (R c) (r / 2) :=
-    (Metric.closedBall_subset_ball (half_lt_self hRad)).trans ball
+  obtain ⟨K, hK, inside, kc⟩ := local_compact_nhds hnear
   have ks : K ⊆ reg := fun w hw => inReg (inside hw).1
-  have hnb : proj '' (strip ⁻¹' Metric.ball c (rad / 2)) ∈ 𝓝 y := by
-    have h0 := hopen (strip ⁻¹' Metric.ball c (rad / 2))
-      ((Metric.isOpen_ball.preimage hstrip).mem_nhds
-        (show strip w0 ∈ Metric.ball c (rad / 2) from Metric.mem_ball_self (half_pos hRad)))
+  have hnb : proj '' (strip ⁻¹' K) ∈ 𝓝 y := by
+    have h0 := hopen (strip ⁻¹' K) (hstrip.continuousAt.preimage_mem_nhds hK)
     rwa [hit] at h0
   obtain ⟨O, sub, op, member⟩ := mem_nhds_iff.mp hnb
   refine ⟨O, K, op, member, kc, ks, fun w hw => inside hw, fun y' hy' => ?_⟩
   obtain ⟨w, mem, atY⟩ := sub hy'
-  exact ⟨w, Metric.ball_subset_closedBall mem, atY⟩
+  exact ⟨w, mem, atY⟩
 
 private theorem paid_room_ball_transfer {T : Type*} [PseudoMetricSpace T]
     {Good : T → Prop} {c w : T} {r a₀ : ℝ}

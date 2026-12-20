@@ -43,38 +43,13 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 section DebitPack
 
-private theorem elect_debit_lift
-    {Endp : ℝ → Type*} {Rad : Type*} {PRad1 PRad2 : Rad → Prop}
-    {VTy BTy QTy WTy : Type*}
-    {P1 P2 P4 P5 P6 : ℝ → Rad → VTy → BTy → Prop}
-    {P3 P7 : ℝ → Rad → VTy → BTy → ℝ → Prop}
-    {P8 : ∀ ε', Endp ε' → Rad → VTy → BTy → Prop}
-    {S : ℝ → Rad → VTy → BTy → Prop}
-    {Pay : ∀ ε' R V B, S ε' R V B → Prop}
-    {A : ℝ → Rad → VTy → BTy → Prop}
-    {Ball : ℝ → QTy → Prop}
-    {C1 C2 C3 C4 : ℝ → Rad → VTy → BTy → QTy → WTy → Prop}
-    (h : ∃ η : ℝ, 0 < η ∧ ∀ ε' ∈ Ioc 0 η, ∃ E : Endp ε',
-      ∀ R : Rad, PRad1 R → PRad2 R →
-        ∃ (V : VTy) (B : BTy) (L : ℝ),
-          P1 ε' R V B ∧ P2 ε' R V B ∧ P3 ε' R V B L ∧ P4 ε' R V B ∧ P5 ε' R V B ∧
-          P6 ε' R V B ∧ P7 ε' R V B L ∧ P8 ε' E R V B ∧ S ε' R V B ∧ A ε' R V B ∧
-          ∃ a : ℝ, 0 < a ∧ ∀ q, Ball a q → ∀ v,
-            C1 ε' R V B q v ∧ C2 ε' R V B q v ∧ C3 ε' R V B q v ∧ C4 ε' R V B q v)
-    (hPay : ∀ ε' R V B (sp : S ε' R V B), Pay ε' R V B sp) :
-    ∃ η : ℝ, 0 < η ∧ ∀ ε' ∈ Ioc 0 η, ∃ E : Endp ε',
-      ∀ R : Rad, PRad1 R → PRad2 R →
-        ∃ (V : VTy) (B : BTy),
-          P1 ε' R V B ∧ P2 ε' R V B ∧ P4 ε' R V B ∧ P5 ε' R V B ∧
-          P8 ε' E R V B ∧
-          ∃ sp : S ε' R V B, Pay ε' R V B sp ∧ A ε' R V B ∧
-          ∃ a : ℝ, 0 < a ∧ ∀ q, Ball a q → ∀ v, C4 ε' R V B q v := by
-  obtain ⟨η, hη, choose⟩ := h
-  refine ⟨η, hη, fun ε' he => ?_⟩
-  obtain ⟨E, elect⟩ := choose ε' he
-  refine ⟨E, fun R hR1 hR2 => ?_⟩
-  obtain ⟨V, B, _, h1, h2, _, h4, h5, _, _, h8, sp, hA, a, ha, hC⟩ := elect R hR1 hR2
-  exact ⟨V, B, h1, h2, h4, h5, h8, sp, hPay ε' R V B sp, hA, a, ha, fun q hq v => (hC q hq v).2.2.2⟩
+private theorem lift_exists_and {α : Type*} {P Q₁ Q₂ : α → Prop}
+    (h : ∃ x, P x ∧ Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, P x ∧ Q₂ x :=
+  let ⟨x, hp, hq⟩ := h; ⟨x, hp, f x hq⟩
+
+private theorem lift_exists {α : Type*} {Q₁ Q₂ : α → Prop}
+    (h : ∃ x, Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, Q₂ x :=
+  let ⟨x, hq⟩ := h; ⟨x, f x hq⟩
 
 end DebitPack
 
@@ -256,6 +231,9 @@ local notation "actual" => affineGlobalField «D».atlas f₀ («D».jetCoordina
 local notation "endpoint" ε':arg => UniformEndpoint b «D» actual z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 local notation "pay" ε':arg R:arg B':arg proof:arg => ElectedFourierMeanAt «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' proof
 
+attribute [local irreducible] nativeGoodPairArrow NativePhysicalSprayAt
+  NativeMovingKernelAtlas NativeCurrentKernelGraph NativeExactHeldWindow
+
 /-- An original Fourier candidate and its actual held window elect the
 base field and graph ball together with the four-part mean of each
 rotated table, for every independent smooth radius and every pulse slice. -/
@@ -280,15 +258,18 @@ theorem elect_graphs_with_elected_debit
             (pay ε' R B' spray') ∧
             NativeMovingKernelAtlas «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' ∧
             ∃ a : ℝ,0<a ∧ ∀ q∈Metric.ball (0:Raw) a,∀ v : UnitMark,
-              NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v :=
-  let ⟨hn', sep⟩ := candidate.2.2.2.2.2
-  elect_debit_lift
-    (elect_original_kernel_graphs (b := b) («D» := «D»)
+              NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v := by
+  have ⟨hn', sep⟩ := candidate.2.2.2.2.2
+  refine lift_exists_and (elect_original_kernel_graphs (b := b) («D» := «D»)
       (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
       (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
-      ord hn href imm hf hflag hsite hinner win)
-    (fun ε' R _ B' sp q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
+      ord hn href imm hf hflag hsite hinner win) fun η choose ε' he => ?_
+  refine lift_exists (choose ε' he) fun E elect R smooth posR => ?_
+  rcases elect R smooth posR with ⟨V, B', _, h1, h2, _, h4, h5, _, _, h8, sp, hA, a, ha, hC⟩
+  exact ⟨V, B', h1, h2, h4, h5, h8, sp,
+    fun q pulse ordRatio pRatio tRatio strength pAmp pEnergy =>
       electedFourierTable_mean «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' sp
-        ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse)
+        ordRatio pRatio tRatio strength pAmp pEnergy hn' sep q pulse,
+    hA, a, ha, fun q hq v => (hC q hq v).2.2.2⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

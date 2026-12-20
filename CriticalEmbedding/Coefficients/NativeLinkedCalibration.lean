@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NestedLinkedVertices
+import CriticalEmbedding.Coefficients.NestedLinkedHomology
 import CriticalEmbedding.Coefficients.NativeFullRoomBridge
 import CriticalEmbedding.Coefficients.NativeRetainedResolutionNodes
 
@@ -158,6 +159,70 @@ def linkedCalibrationOfBridged {d₀ : ReadingSquare}
       cases hυ; cases hH; cases hq; cases hv; cases hB
       exact off }
 
+private abbrev calLargeSystem {X P : TopCat.{0}} {τ : X ⟶ X} {«G» : Set P}
+    {foot : X ⟶ P} {c : ℕ} {ν : (x : X) → costalk «G» (foot x) c}
+    {I : Type} [Preorder I] {N : I →o Carrier τ P}
+    {nbd : ∀ i (x : (N i).val.1), (N i).val.2 ∈ 𝓝 (foot x.val)}
+    {op : ∀ i : I, Operator (SignedSubspaceChains.deck τ (N i).val.1 (N i).property) c (region τ «G» (N i))}
+    (_ok : Calibrated τ «G» foot c ν N nbd op) :=
+  NestedFlagHomotopies.System τ «G» N c
+
+private abbrev calLargeVertex {X P : TopCat.{0}} {τ : X ⟶ X} {«G» : Set P}
+    {foot : X ⟶ P} {c : ℕ} {ν : (x : X) → costalk «G» (foot x) c}
+    {I : Type} [Preorder I] {N : I →o Carrier τ P}
+    {nbd : ∀ i (x : (N i).val.1), (N i).val.2 ∈ 𝓝 (foot x.val)}
+    {op : ∀ i : I, Operator (SignedSubspaceChains.deck τ (N i).val.1 (N i).property) c (region τ «G» (N i))}
+    (_ok : Calibrated τ «G» foot c ν N nbd op)
+    (large : NestedFlagHomotopies.System τ «G» N c) : Prop :=
+  ∀ k (v : Flag I 0), large.value 0 k (c + k) rfl v = ModuleCat.ofHom ((op (v 0)).value k)
+
+private def transportLargeSystem {d₀ : ReadingSquare}
+    {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
+    {q₂ : Y₂ ⟶ Q₂} {v₂ : (y : Y₂) → costalk H₂ (q₂ y) d₀.k}
+    (br : ReadingSquareBridge d₀ Y₂ Q₂ υ₂ H₂ q₂ v₂)
+    {W : Type} {hW : Preorder W}
+    {B₁ : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _}
+    (hB : HEq B₁ B₂)
+    (large : NestedFlagHomotopies.System υ₂ H₂ B₂ d₀.k) :
+    letI := hW
+    NestedFlagHomotopies.System d₀.υ d₀.H B₁ d₀.k := by
+  letI := hW
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  exact large
+
+private def evaluationsOfBridged {d₀ : ReadingSquare}
+    (hSmall : d₀.readA)
+    {Y₂ Q₂ : TopCat.{0}} {υ₂ : Y₂ ⟶ Y₂} {H₂ : Set Q₂}
+    {q₂ : Y₂ ⟶ Q₂} {v₂ : (y : Y₂) → costalk H₂ (q₂ y) d₀.k}
+    (br : ReadingSquareBridge d₀ Y₂ Q₂ υ₂ H₂ q₂ v₂)
+    {L W : Type} {hL : Preorder L} {hW : Preorder W}
+    {B₁ : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {B₂ : @OrderHom W (Carrier υ₂ Q₂) hW _}
+    (hB : HEq B₁ B₂)
+    {nb : ∀ w (y : (B₂ w).val.1), (B₂ w).val.2 ∈ 𝓝 (q₂ y.val)}
+    {right : ∀ w, Operator (SignedSubspaceChains.deck υ₂ (B₂ w).val.1 (B₂ w).property) d₀.k (region υ₂ H₂ (B₂ w))}
+    (rightReads : Calibrated υ₂ H₂ q₂ d₀.k v₂ B₂ nb right)
+    (r : @OrderHom L d₀.labels hL _) (s : @OrderHom L W hL hW)
+    (sends : ∀ l, MapsTo d₀.φ (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.1 (B₁ (s l)).val.1)
+    (largeInB : ∀ l, (largeNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.2 ⊆ (B₁ (s l)).val.2)
+    (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) j))
+    (large : NestedFlagHomotopies.System υ₂ H₂ B₂ d₀.k)
+    (vb : ∀ k (v : Flag W 0), large.value 0 k (d₀.k + k) rfl v = ModuleCat.ofHom ((right (v 0)).value k)) :
+    letI := hL
+    letI := hW
+    (linkedCalibrationOfBridged hSmall br hB rightReads r s sends largeInB off).Evaluations := by
+  letI := hL
+  letI := hW
+  refine ⟨d₀.systemA, transportLargeSystem br hB large, fun _ _ => rfl, ?_⟩
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  have hL_eq : transportLargeSystem (⟨rfl, rfl, HEq.rfl, HEq.rfl, HEq.rfl, HEq.rfl⟩ :
+      ReadingSquareBridge d₀ d₀.Y d₀.Q d₀.υ d₀.H d₀.q d₀.v) (HEq.rfl : HEq B₁ B₁) large = large := rfl
+  rw [hL_eq, transportRightOperator_rfl]
+  exact vb
+
 end AbstractLinkedCalibration
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -304,6 +369,24 @@ def linkedCalibration : LinkedCalibration L JM JJ :=
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
     getM getF send₂ (fun l => l.property.1) off₂
+
+include S in
+/-- Attach a calibrated full flag system directly to `linkedCalibration`
+in the same instance context, avoiding cross-module bridge unfolding. -/
+def linkedCalibrationEvaluations
+    (large : calLargeSystem (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S))
+    (vb : calLargeVertex (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) large) :
+    LinkedCalibration.Evaluations (linkedCalibration (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) :=
+  evaluationsOfBridged
+    (small_reads (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    br carBr
+    (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    getM getF send₂ (fun l => l.property.1) off₂ large vb
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

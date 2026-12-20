@@ -37,31 +37,16 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 
 section BufferedRoomsLift
 
-private theorem buffered_rooms_lift
-    {Slack : Prop} {upper : ℝ} {Endp : ℝ → Type*} {Rad : Type*} {PRad1 PRad2 : Rad → Prop}
-    {VTy BTy : Type*}
-    {G1 : ℝ → ℝ → Prop} {G2 G3 : ℝ → Prop}
-    {P1 P2 P3 P4 : ℝ → Rad → VTy → BTy → Prop}
-    {P5 : ∀ e, Endp e → Rad → VTy → BTy → Prop}
-    {Sp : ℝ → Rad → VTy → BTy → Prop}
-    {Draw Out : ℝ → Rad → VTy → BTy → Prop}
-    (h : Slack ∧ ∃ e ∈ Ioo (0 : ℝ) upper, ∃ (κ : ℝ) (E : Endp e), 0 < κ ∧
-      G1 e κ ∧ G2 e ∧ G3 e ∧
-      ∀ rad : Rad, PRad1 rad → PRad2 rad →
-        ∃ (V : VTy) (B : BTy),
-          P1 e rad V B ∧ P2 e rad V B ∧ P3 e rad V B ∧ P4 e rad V B ∧
-          P5 e E rad V B ∧ Sp e rad V B ∧ Draw e rad V B)
-    (step : ∀ e, G2 e → G3 e → ∀ rad V B, Sp e rad V B → Draw e rad V B → Out e rad V B) :
-    Slack ∧ ∃ e ∈ Ioo (0 : ℝ) upper, ∃ (κ : ℝ) (E : Endp e), 0 < κ ∧
-      G1 e κ ∧ G2 e ∧ G3 e ∧
-      ∀ rad : Rad, PRad1 rad → PRad2 rad →
-        ∃ (V : VTy) (B : BTy),
-          P1 e rad V B ∧ P2 e rad V B ∧ P3 e rad V B ∧ P4 e rad V B ∧
-          P5 e E rad V B ∧ Sp e rad V B ∧ Out e rad V B := by
-  obtain ⟨slack, e, he, κ, E, hκ, g1, g2, g3, fields⟩ := h
-  refine ⟨slack, e, he, κ, E, hκ, g1, g2, g3, fun rad h1 h2 => ?_⟩
-  obtain ⟨V, B, p1, p2, p3, p4, p5, sp, dr⟩ := fields rad h1 h2
-  exact ⟨V, B, p1, p2, p3, p4, p5, sp, step e g2 g3 rad V B sp dr⟩
+private theorem lift_and {P Q₁ Q₂ : Prop} (h : P ∧ Q₁) (f : Q₁ → Q₂) : P ∧ Q₂ :=
+  ⟨h.1, f h.2⟩
+
+private theorem lift_exists_and {α : Type*} {P Q₁ Q₂ : α → Prop}
+    (h : ∃ x, P x ∧ Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, P x ∧ Q₂ x :=
+  let ⟨x, hp, hq⟩ := h; ⟨x, hp, f x hq⟩
+
+private theorem lift_exists {α : Type*} {Q₁ Q₂ : α → Prop}
+    (h : ∃ x, Q₁ x) (f : ∀ x, Q₁ x → Q₂ x) : ∃ x, Q₂ x :=
+  let ⟨x, hq⟩ := h; ⟨x, f x hq⟩
 
 end BufferedRoomsLift
 
@@ -273,12 +258,16 @@ theorem elect_original_buffered_gaussian_rooms
                 OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds e δ C code width.le radius B imm q sign y) ∧
               ∀ order : ℕ, ∃ r κ price : ℝ, 0<r ∧ 0<κ ∧ 0<price ∧ ∀ sign : ℝ, sign=1 ∨ sign= -1 →
                 FiniteGaussianRooms b «D» raw z m ρ sf θ d ds e δ C code g width.le radius B imm q p
-                  sign order r κ price :=
-  buffered_rooms_lift
-    (elect_original_signed_regular_directions b «D» raw z m ρ sf θ d ds δ C code seed g hn width.le
-      href imm hf hflag hsite hinner full numeric sw K O η installed upper hu)
-    (fun e hs held radius _ B spray draw =>
-      buffered_rooms_inner b «D» raw z m ρ sf θ d ds δ C code g ((le_max_right _ _).trans hn)
-        width imm hf hflag hsite hinner e hs held radius B spray draw)
+                  sign order r κ price := by
+  refine lift_and (elect_original_signed_regular_directions b «D» raw z m ρ sf θ d ds δ C code seed g hn width.le
+      href imm hf hflag hsite hinner full numeric sw K O η installed upper hu) fun h => ?_
+  refine lift_exists_and h fun e h => ?_
+  refine lift_exists h fun κ h => ?_
+  refine lift_exists h fun E ⟨hκ, geom, hs, held, fields⟩ =>
+    ⟨hκ, geom, hs, held, fun radius rad hr => ?_⟩
+  rcases fields radius rad hr with ⟨V, B, op, slab, sm, norm, compare, spray, draw⟩
+  exact ⟨V, B, op, slab, sm, norm, compare, spray,
+    buffered_rooms_inner b «D» raw z m ρ sf θ d ds δ C code g ((le_max_right _ _).trans hn)
+      width imm hf hflag hsite hinner e hs held radius B spray draw⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
