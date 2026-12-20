@@ -157,6 +157,60 @@ theorem native_angular_menu_forcing_of_patch {T : Type*} [Fintype T] [Nonempty T
 
 #print axioms native_angular_menu_forcing_of_patch
 
+/-- Opaque zero-context wrapper combining `native_angular_menu_spatial` and
+`native_angular_menu_forcing_of_patch` so downstream callers never unify `hSp.choose_spec`
+over large context structures. -/
+theorem native_angular_menu_forcing {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y)
+    (mask : Model → ℝ) (maskReg : ContDiffOn ℝ ∞ mask O) :
+    let model := (c.fiberEquiv y c.center_mem).trans frame
+    let H := nativeAngularColumn N d body law G offset a
+    let hSp := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c
+    let W := hSp.choose
+    let hMenus := hSp.choose_spec.2.2.2.choose_spec.2.2.2.2.2
+    ((∀ t,
+        ContDiffOn ℝ ∞ (nativeMeanOffset (fun z s => nativeMeanGraphRead N c model z (H z s)) (fun _ => 1) t) W ∧
+        ContDiffOn ℝ ∞ (nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
+          (nativeMeanGraphRead N c model) t) W ∧
+        ∀ C, ContDiffOn ℝ ∞ (fun x => nativeAngularIntensity N c model H mask C x t) W) ∧
+      ∀ x (hx : x ∈ W) (C : ℝ),
+        (∀ j,
+          (hMenus x hx).choose_spec.2.2.choose.intensity C (mask x) (N.forcing x) j =
+          nativeAngularIntensity N c model H mask C x
+            ((hMenus x hx).choose_spec.2.2.choose_spec.2.2.2.choose j)) ∧
+        ∀ v ∈ (N.row x).ker,
+          (∑ t, nativeAngularIntensity N c model H mask C x t • H x t) v =
+          (mask x) ^ 2 * N.forcing x v) ∧
+    (∃ R : NativeSiteForcing N T y mask,
+      R.window = W ∧ R.column = H ∧
+      R.intensity = nativeAngularIntensity N c model H mask) := by
+  let model := (c.fiberEquiv y c.center_mem).trans frame
+  let hSp := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c
+  exact native_angular_menu_forcing_of_patch N (O := O) onD y c model
+    (nativeAngularColumn N d body law G offset a) mask maskReg
+    (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model)
+    (nativeAngularSlot N O onD y d body law compact G offset a maps c model)
+    hSp.choose hSp.choose_spec.1 hSp.choose_spec.2.1 hSp.choose_spec.2.2.1
+    hSp.choose_spec.2.2.2.choose hSp.choose_spec.2.2.2.choose_spec.1
+    hSp.choose_spec.2.2.2.choose_spec.2.1 hSp.choose_spec.2.2.2.choose_spec.2.2.1
+    hSp.choose_spec.2.2.2.choose_spec.2.2.2.2.2
+
+#print axioms native_angular_menu_forcing
+
 end AngularEnergy
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
