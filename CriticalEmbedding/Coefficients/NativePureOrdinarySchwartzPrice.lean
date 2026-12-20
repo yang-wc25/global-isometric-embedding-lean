@@ -37,6 +37,8 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
+variable {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+open IsManifold
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
@@ -50,8 +52,6 @@ open CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.PrimaryGaussianTransp
 open scoped LineDeriv ComplexConjugate
 
 local notation "axisₛ" => (fun i:Fin n↦EuclideanSpace.single i (1:ℝ))
-
-/-- The real symbol with both the angular covector and the displacement
 
 open MeasureTheory MvPolynomial
 open scoped ENNReal
@@ -303,11 +303,11 @@ private theorem ordinary_physical_row_rectangle (s : Finset (ℕ × ℕ)) :
   obtain ⟨r,A,_,cost⟩ := Seminorm.bound_of_continuous (schwartz_withSeminorms ℂ Model ℂ) q hq
   refine ⟨r,A,A.property,?_⟩
   intro m U j adj f
-  let λ₁ := fun k : Fin n ↦ if adj then starRingEnd ℂ (U k j) else U k j
-  have factor (k : Fin n) : ‖λ₁ k‖ = ‖U k j‖ := by cases adj <;> simp [λ₁]
+  let lam₁ := fun k : Fin n ↦ if adj then starRingEnd ℂ (U k j) else U k j
+  have factor (k : Fin n) : ‖lam₁ k‖ = ‖U k j‖ := by cases adj <;> simp [lam₁]
   have eqn : physicalSchwartzRow m (U.col j) adj f =
-      (Real.sqrt (2*m) : ℂ) • ∑ k : Fin n, λ₁ k • T adj k f := by
-    cases adj <;> simp [physicalSchwartzRow,λ₁,T,ContinuousLinearMap.sum_apply,Matrix.col]
+      (Real.sqrt (2*m) : ℂ) • ∑ k : Fin n, lam₁ k • T adj k f := by
+    cases adj <;> simp [physicalSchwartzRow,lam₁,T,_root_.sum_apply,Matrix.col]
   have component (k : Fin n) : p (T adj k f) ≤ q f :=
     Seminorm.le_finset_sup_apply (p:=fun a : Bool × Fin n ↦ p.comp (T a.1 a.2).toLinearMap)
       (i:=(adj,k)) (Finset.mem_univ _)
@@ -318,7 +318,7 @@ private theorem ordinary_physical_row_rectangle (s : Finset (ℕ × ℕ)) :
   change p _ ≤ _
   rw [eqn,map_smul_eq_mul,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)]
   calc
-    _ ≤ Real.sqrt (2*m)*∑ k : Fin n, p (λ₁ k • T adj k f) :=
+    _ ≤ Real.sqrt (2*m)*∑ k : Fin n, p (lam₁ k • T adj k f) :=
       mul_le_mul_of_nonneg_left (Finset.map_sum_le_sum p _ _) (Real.sqrt_nonneg _)
     _ ≤ Real.sqrt (2*m)*∑ k : Fin n, ‖U k j‖*((A : ℝ)*H) :=
       mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ ↦ by

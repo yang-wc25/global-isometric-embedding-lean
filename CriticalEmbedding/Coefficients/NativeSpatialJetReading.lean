@@ -341,9 +341,9 @@ private theorem spatial_jet_taylor_inside_fixed (ν:ℝ) (small:ν<1) (a : I) (E
       (fun s:ℝ=>∫θ:Kθ,jet ((θ.val,(s,z-s•y)),y) ∂G.law₀) := by
     funext s
     exact angular_packetCenterJet G.law₀ G.compactAngle k read smooth s y z
-  have hλ : 0<rate/4 := div_pos ratePos (by norm_num)
+  have hlam : 0<rate/4 := div_pos ratePos (by norm_num)
   obtain ⟨hP,hi,paid⟩ := angular_translated_line_price_fixed G.law₀ G.compactAngle jet sj
-    (closedBall c r) hλ hB (q+1) (fun θ hθ s hs x hx y j hj=>
+    (closedBall c r) hlam hB (q+1) (fun θ hθ s hs x hx y j hj=>
       (packetCenterJet_mixed_bound k j read smooth _).trans (price θ hθ s hs x hx y (k+j) (by omega)))
   rw [show rate/4/2=rate/8 by ring] at hi paid
   refine ⟨hP,hi,?_,?_⟩
@@ -491,19 +491,19 @@ private theorem power_spatial_jet_slab_join (ν:ℝ) (hν:0<ν) (a:I) (E₁:G.Co
   let L₀:=materialCutoffBound G a
   have hL:1≤L₀:=materialCutoffBound_one G a
   have ηone:=W.one
-  let λ₀:=rate/8
-  have hλ : 0<λ₀:=div_pos ratePos (by norm_num)
-  let H:=((gaussianEscapeOrder ν (q+1)).factorial:ℝ)*Real.exp (1+1/(2*λ₀))
+  let lam₀:=rate/8
+  have hlam : 0<lam₀:=div_pos ratePos (by norm_num)
+  let H:=((gaussianEscapeOrder ν (q+1)).factorial:ℝ)*Real.exp (1+1/(2*lam₀))
   have hH : 0<H:= by dsimp [H]; positivity
   let outsideFee:=((q+1:ℕ):ℝ)*P*H
   have hW : 0≤outsideFee:= by dsimp [outsideFee]; positivity
   intro C
   have hC : 0<C:=by change 0<B+P+outsideFee; linarith
-  have half : rate/16=λ₀/2 := by dsimp [λ₀]; ring
+  have half : rate/16=lam₀/2 := by dsimp [lam₀]; ring
   refine ⟨hC,(integrable_floor_gaussian n (div_pos ratePos (by norm_num : 0<(16:ℝ)))).const_mul C,?_⟩
   intro d hd z hz y
-  let g:=Real.exp (-(λ₀/2)*‖y‖^2)
-  have leG (b:ℝ) (hb:λ₀/2≤b) : Real.exp (-b*‖y‖^2)≤g := by
+  let g:=Real.exp (-(lam₀/2)*‖y‖^2)
+  have leG (b:ℝ) (hb:lam₀/2≤b) : Real.exp (-b*‖y‖^2)≤g := by
     apply Real.exp_le_exp.mpr
     exact mul_le_mul_of_nonneg_right (neg_le_neg hb) (sq_nonneg _)
   have gpos : 0≤g := (Real.exp_pos _).le
@@ -515,14 +515,14 @@ private theorem power_spatial_jet_slab_join (ν:ℝ) (hν:0<ν) (a:I) (E₁:G.Co
     let pow:=d^(q+1)
     have hp : 0≤pow:=pow_nonneg hd.1.le _
     have cutFee : ‖movingCutSlotSpatialJet G a E₁ slot k d (d^ν) z y-movingSlotSpatialJet G a E₁ slot k z y d‖≤pow*(B*g) :=
-      hcut.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (leG _ (by dsimp [λ₀]; linarith [ratePos])) hB.le) hp)
+      hcut.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (leG _ (by dsimp [lam₀]; linarith [ratePos])) hB.le) hp)
     have fpos : (1:ℝ)≤(q.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos q
     have innerFee : ‖movingSlotSpatialJet G a E₁ slot k z y d-materialTaylorPolynomial q (movingSlotSpatialJet G a E₁ slot k z y) d‖≤pow*(P*g) := by
       apply hrec.trans
       calc
-        _ ≤ (P*Real.exp (-λ₀*‖y‖^2))*pow := div_le_self (by positivity) fpos
+        _ ≤ (P*Real.exp (-lam₀*‖y‖^2))*pow := div_le_self (by positivity) fpos
         _ ≤ (P*g)*pow := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-          (leG λ₀ (by linarith)) hP.le) hp
+          (leG lam₀ (by linarith)) hP.le) hp
         _ = _ := mul_comm _ _
     have triangle := dist_triangle (movingCutSlotSpatialJet G a E₁ slot k d (d^ν) z y)
       (movingSlotSpatialJet G a E₁ slot k z y d) (materialTaylorPolynomial q (movingSlotSpatialJet G a E₁ slot k z y) d)
@@ -553,7 +553,7 @@ private theorem power_spatial_jet_slab_join (ν:ℝ) (hν:0<ν) (a:I) (E₁:G.Co
       ⟨hd.1.le,hd.2.trans ηone⟩ (mul_nonneg hP.le (Real.exp_pos _).le)
       (fun j hj=>coeff z hz y j (by omega))
     apply poly.trans
-    have tail:=escaping_power_gaussian ν hν (q+1) hλ ⟨hd.1,hd.2.trans ηone⟩ y (hL.trans esc.le)
+    have tail:=escaping_power_gaussian ν hν (q+1) hlam ⟨hd.1,hd.2.trans ηone⟩ y (hL.trans esc.le)
     have e:=mul_le_mul_of_nonneg_left tail (show 0≤((q+1:ℕ):ℝ)*P by positivity)
     change _ ≤ d^(q+1)*(C*g)
     calc
@@ -720,9 +720,9 @@ theorem frozen_slot_taylor_on_centers (ν:ℝ) (hν:0<ν) (small:ν<1)
   let H:=((q+1).factorial:ℝ)*Real.exp (1+1/(2*(rate/4)))
   let P₁:=(1+G.law₀.real univ)*(unit*H)
   have sj:=packetFrozenJet_smooth k regular
-  have hλ:0<rate/4:=by linarith
+  have hlam:0<rate/4:=by linarith
   obtain ⟨_,_,line⟩:=angular_translated_line_price_fixed G.law₀ G.compactAngle (packetFrozenJet k F) sj
-    (closedBall c r) hλ up (q+1) (fun θ hθ s hs x hx y j hj=>
+    (closedBall c r) hlam up (q+1) (fun θ hθ s hs x hx y j hj=>
       (packetFrozenJet_mixed_bound k j F regular _).trans (full θ hθ s hs x hx y (k+j) (by dsimp [m]; omega)))
   rw [show rate/4/2=rate/8 by ring] at line
   intro d hd z hz y hc

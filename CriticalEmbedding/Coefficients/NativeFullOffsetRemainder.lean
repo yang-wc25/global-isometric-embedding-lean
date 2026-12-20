@@ -71,8 +71,8 @@ private theorem material_translated_line_price
     change _ = read (base+d•vec)
     rw [eq]
   have nv : ‖vec‖ ≤ 1+‖y‖ := by
-    dsimp only [vec,Prod.norm_mk,norm_zero,norm_one,norm_neg]
-    exact max_le (max_le (by positivity) (max_le (by simp) (by linarith))) (by positivity)
+    simp only [vec,Prod.norm_mk,norm_zero,norm_one,norm_neg]
+    exact max_le (max_le (by positivity) (max_le (by linarith [norm_nonneg y]) (by linarith))) (by positivity)
   rw [line,GlobalEmbedding.Offline.lineProfile_iteratedDeriv smooth base vec j (by simp) s,eq]
   apply ((iteratedFDeriv ℝ j read ((θ,(s,z-s•y)),y)).le_opNorm (fun _=>vec)).trans
   simp only [Finset.prod_const,Finset.card_univ,Fintype.card_fin]
@@ -84,37 +84,37 @@ theorem angular_translated_line_price_fixed
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
     (μ : Measure ↥Kθ) [IsFiniteMeasure μ] (compact : IsCompact Kθ)
     (read : (Ω × (ℝ × Model)) × Model → Y) (smooth : ContDiff ℝ ∞ read)
-    (K : Set Model) {cap λ₀ B : ℝ} (hλ : 0<λ₀) (hB : 0<B) (order : ℕ)
+    (K : Set Model) {cap lam₀ B : ℝ} (hlam : 0<lam₀) (hB : 0<B) (order : ℕ)
     (price : ∀θ∈Kθ,∀s, |s|≤cap → ∀x∈K,∀y : Model,∀j≤order,
-      ‖iteratedFDeriv ℝ j read ((θ,(s,x)),y)‖ ≤ B*Real.exp (-λ₀*‖y‖^2)) :
-    let P:=(1+μ.real univ)*(B*((order.factorial:ℝ)*Real.exp (1+1/(2*λ₀))))
-    0<P ∧ Integrable (fun y:Model=>P*Real.exp (-(λ₀/2)*‖y‖^2)) ∧
+      ‖iteratedFDeriv ℝ j read ((θ,(s,x)),y)‖ ≤ B*Real.exp (-lam₀*‖y‖^2)) :
+    let P:=(1+μ.real univ)*(B*((order.factorial:ℝ)*Real.exp (1+1/(2*lam₀))))
+    0<P ∧ Integrable (fun y:Model=>P*Real.exp (-(lam₀/2)*‖y‖^2)) ∧
       ∀z y : Model,∀s:ℝ,|s|≤cap → z-s•y∈K → ∀ j≤order,
         ‖iteratedDeriv j (fun d:ℝ=>∫θ:Kθ, read ((θ.val,(d,z-d•y)),y) ∂μ) s‖ ≤
-          P*Real.exp (-(λ₀/2)*‖y‖^2) := by
+          P*Real.exp (-(lam₀/2)*‖y‖^2) := by
   letI : CompactSpace ↥Kθ := isCompact_iff_compactSpace.mp compact
-  let H := (order.factorial:ℝ)*Real.exp (1+1/(2*λ₀))
+  let H := (order.factorial:ℝ)*Real.exp (1+1/(2*lam₀))
   intro P
   have hH : 0<H := by dsimp [H]; positivity
   have pm : 0≤μ.real univ := ENNReal.toReal_nonneg
   have hP : 0<P := mul_pos (by linarith) (mul_pos hB hH)
-  refine ⟨hP,(integrable_floor_gaussian n (half_pos hλ)).const_mul P,?_⟩
+  refine ⟨hP,(integrable_floor_gaussian n (half_pos hlam)).const_mul P,?_⟩
   intro z y s hs hx j hj
   let g := fun q : Ω × ℝ => read ((q.1,(q.2,z-q.2•y)),y)
   have sg : ContDiff ℝ ∞ g := smooth.comp (by dsimp; fun_prop)
   rw [show (fun d:ℝ=>∫θ:Kθ,read ((θ.val,(d,z-d•y)),y) ∂μ)=
     (fun d:ℝ=>∫θ:Kθ,g (θ.val,d) ∂μ) from rfl,
     compactAngle_deriv μ ((↑):Kθ→Ω) continuous_subtype_val g sg]
-  let maj := B*H*Real.exp (-(λ₀/2)*‖y‖^2)
+  let maj := B*H*Real.exp (-(lam₀/2)*‖y‖^2)
   have point (θ : ↥Kθ) : ‖iteratedDeriv j (fun d:ℝ=>g (θ.val,d)) s‖≤maj := by
     calc
       _ ≤ ‖iteratedFDeriv ℝ j read ((θ.val,(s,z-s•y)),y)‖*(1+‖y‖)^j :=
         material_translated_line_price read smooth θ.val z y s j
-      _ ≤ (B*Real.exp (-λ₀*‖y‖^2))*(1+‖y‖)^order :=
+      _ ≤ (B*Real.exp (-lam₀*‖y‖^2))*(1+‖y‖)^order :=
         mul_le_mul (price θ.val θ.property s hs _ hx y j hj)
           (pow_le_pow_right₀ (by simp) hj) (by positivity) (by positivity)
       _ ≤ _ := by
-        have q := mul_le_mul_of_nonneg_left (absorb_gaussian_power order hλ ‖y‖ (norm_nonneg _)) hB.le
+        have q := mul_le_mul_of_nonneg_left (absorb_gaussian_power order hlam ‖y‖ (norm_nonneg _)) hB.le
         dsimp [maj,H]
         convert q using 1 <;> ring
   have bound : ‖∫ θ:Kθ,iteratedDeriv j (fun d:ℝ=>g (θ.val,d)) s ∂μ‖ ≤ maj*μ.real univ :=
@@ -122,8 +122,8 @@ theorem angular_translated_line_price_fixed
   have hm : 0≤maj := mul_nonneg (mul_nonneg hB.le hH.le) (Real.exp_pos _).le
   calc
     _ ≤ _ := bound
-    _ ≤ P*Real.exp (-(λ₀/2)*‖y‖^2) := by
-      change maj*μ.real univ≤(1+μ.real univ)*(B*H)*Real.exp (-(λ₀/2)*‖y‖^2)
+    _ ≤ P*Real.exp (-(lam₀/2)*‖y‖^2) := by
+      change maj*μ.real univ≤(1+μ.real univ)*(B*H)*Real.exp (-(lam₀/2)*‖y‖^2)
       dsimp only [maj] at *
       nlinarith only [hm]
 
@@ -131,14 +131,14 @@ private theorem angular_translated_line_price
     {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
     (μ : Measure ↥Kθ) [IsFiniteMeasure μ] (compact : IsCompact Kθ)
     (read : (Ω × (ℝ × Model)) × Model → Y) (smooth : ContDiff ℝ ∞ read)
-    (K : Set Model) {cap λ₀ B : ℝ} (hλ : 0<λ₀) (hB : 0<B) (order : ℕ)
+    (K : Set Model) {cap lam₀ B : ℝ} (hlam : 0<lam₀) (hB : 0<B) (order : ℕ)
     (price : ∀θ∈Kθ,∀s, |s|≤cap → ∀x∈K,∀y : Model,∀j≤order,
-      ‖iteratedFDeriv ℝ j read ((θ,(s,x)),y)‖ ≤ B*Real.exp (-λ₀*‖y‖^2)) :
-    ∃ P>0, Integrable (fun y:Model=>P*Real.exp (-(λ₀/2)*‖y‖^2)) ∧
+      ‖iteratedFDeriv ℝ j read ((θ,(s,x)),y)‖ ≤ B*Real.exp (-lam₀*‖y‖^2)) :
+    ∃ P>0, Integrable (fun y:Model=>P*Real.exp (-(lam₀/2)*‖y‖^2)) ∧
       ∀z y : Model,∀s:ℝ,|s|≤cap → z-s•y∈K → ∀ j≤order,
         ‖iteratedDeriv j (fun d:ℝ=>∫θ:Kθ, read ((θ.val,(d,z-d•y)),y) ∂μ) s‖ ≤
-          P*Real.exp (-(λ₀/2)*‖y‖^2) := by
-  exact ⟨_,angular_translated_line_price_fixed μ compact read smooth K hλ hB order price⟩
+          P*Real.exp (-(lam₀/2)*‖y‖^2) := by
+  exact ⟨_,angular_translated_line_price_fixed μ compact read smooth K hlam hB order price⟩
 
 variable {L I : Type*} [Fintype I] [Fintype L] {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {index : L}
   {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S] {h : ℕ}
@@ -179,9 +179,9 @@ theorem power_spatial_taylor_on_cutoff (ν:ℝ) (small:ν<1) (a : I) (E₁ : G.C
   intro test slot q
   let read := translatedPacketSlot (originalPositionMenu G a E₁) slot
   obtain ⟨smooth,B,hB,price⟩ := slots test slot (q+1)
-  have hλ : 0<E₁.floor.choose/4 := div_pos E₁.floor.choose_spec.1 (by norm_num)
+  have hlam : 0<E₁.floor.choose/4 := div_pos E₁.floor.choose_spec.1 (by norm_num)
   obtain ⟨P,hP,hi,paid⟩ := angular_translated_line_price G.law₀ G.compactAngle read smooth
-    (closedBall c r) hλ hB (q+1) price
+    (closedBall c r) hlam hB (q+1) price
   rw [show E₁.floor.choose/4/2=E₁.floor.choose/8 by ring] at hi paid
   refine ⟨P,hP,hi,?_,?_⟩
   · intro z hz y j hj
@@ -247,10 +247,12 @@ theorem gram_cut_mass (menu:GrowingPrimaryMenu J P n) (test:Fin n) (ρ:ℝ) :
   let c:=(positionMassMark m menu.grade ξ).chartAmplitude menu.cutoff menu.coordinate (fun _=>0) menu.powers true
   change m.weight*kernel ξ (c false ρ) (c true ρ) 0 q.2 w w=_
   rw [zero_width,one,←envelope_sq]
-  change m.weight*(1/2:ℝ)*envelope q.2^2*(_+_)=_
+  simp only [mul_one,←mul_assoc]
   dsimp only [c]
   rw [positionMassMark_amplitude,positionMassMark_amplitude]
-  rfl
+  unfold packetCutMass
+  dsimp only [m]
+  ring
 
 theorem packetCutGram_regular (menu:GrowingPrimaryMenu J P n) (u v:Model) (ρ:ℝ) :
     ContDiff ℝ ∞ (packetCutGram menu u v ρ) :=
@@ -312,7 +314,7 @@ theorem cutTranslatedPacketSlot_masked (menu:GrowingPrimaryMenu J P n) (test:Fin
 private theorem packetCutGram_off (menu:GrowingPrimaryMenu J P n) (u v:Model)
     {ρ:ℝ} {x:P × Model} (off:ρ•x.2∉tsupport menu.cutoff) :
     packetCutGram menu u v ρ =ᶠ[𝓝 x] (fun _=>0) := by
-  have c : Continuous (fun q:P×Model=>ρ•q.2) := continuous_const.smul continuous_snd
+  have c : Continuous (fun q:P×Model=>ρ•q.2) := continuous_snd.const_smul ρ
   filter_upwards [c.continuousAt.preimage_mem_nhds ((isClosed_tsupport menu.cutoff).isOpen_compl.mem_nhds off)]
     with q hq
   let m:=menu.mark q.1
@@ -364,8 +366,17 @@ private theorem cutGram_power_tail_price (ν:ℝ) (hν:0<ν) (menu:GrowingPrimar
     menu.grade menu.powers u v w.1.1 w.2
   have diff (ρ:ℝ) : (fun x:P×Model=>H ((ρ,x.1),x.2))=packetCutGram menu u v ρ-menu.fullSlot u v := by
     funext x
-    simp [H,PolynomialMark.windowDifference,GrowingPrimaryMenu.fullSlot,packetCutGram,PolynomialMark.cutSlot,
-      PolynomialMark.chartAmplitude,flat 0 (by simp),mul_sub]
+    have hρ (b : Bool) : (menu.mark x.1).chartAmplitude menu.cutoff menu.coordinate menu.grade menu.powers true b ρ =
+        fun t => relativeFactor (fun t => ((menu.mark x.1).damping t) t) t •
+          menu.cutoff (ρ • t) • (menu.mark x.1).chirped menu.coordinate menu.grade menu.powers b t := by
+      funext t; rfl
+    have h0 (b : Bool) : (menu.mark x.1).chartAmplitude menu.cutoff menu.coordinate menu.grade menu.powers true b 0 =
+        fun t => relativeFactor (fun t => ((menu.mark x.1).damping t) t) t •
+          (menu.mark x.1).chirped menu.coordinate menu.grade menu.powers b t := by
+      funext t
+      simp [PolynomialMark.chartAmplitude, flat 0 (by simp)]
+    simp only [H, PolynomialMark.windowDifference, GrowingPrimaryMenu.fullSlot, packetCutGram,
+      PolynomialMark.cutSlot, Pi.sub_apply, hρ, h0, mul_sub]
   obtain ⟨B,hB,_,_,reg,bound⟩ := finite_polynomial_growing_tail menu.mark menu.smoothMark menu.cutoff
     menu.compactCutoff menu.smoothCutoff flat menu.coordinate menu.grade menu.powers u v menu.parameters
     menu.compactParameters menu.positive menu.coercive 1 (gaussianEscapeOrder ν (q+1))
@@ -409,6 +420,7 @@ private theorem cutGram_power_tail_price (ν:ℝ) (hν:0<ν) (menu:GrowingPrimar
     rw [norm_iteratedFDeriv_one] at b
     have nv : ‖(((0:ℝ),(0:P)),w)‖ ≤ 1+‖w‖ := by simp [Prod.norm_def]
     apply ((fderiv ℝ H ((ρ,p),y)).le_opNorm (((0:ℝ),(0:P)),w)).trans
+    have hd0 : 0 < d := hd.1
     have m:=mul_le_mul b nv (norm_nonneg _) (by positivity)
     dsimp [factor] at *
     convert m using 1 <;> ring
@@ -451,10 +463,10 @@ section FullOffsetRemainder
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary CriticalEmbedding.Convergence MeasureTheory Metric
 open scoped NNReal ENNReal
 
-theorem escaping_power_gaussian (ν:ℝ) (pos:0<ν) (k:ℕ) {λ₀:ℝ} (hλ:0<λ₀)
+theorem escaping_power_gaussian (ν:ℝ) (pos:0<ν) (k:ℕ) {lam₀:ℝ} (hlam:0<lam₀)
     {d:ℝ} (hd:d∈Ioc (0:ℝ) 1) (y:Model) (outer:1≤‖d^ν • y‖) :
-    Real.exp (-λ₀*‖y‖^2) ≤ d^k *
-      (((gaussianEscapeOrder ν k).factorial:ℝ)*Real.exp (1+1/(2*λ₀))*Real.exp (-(λ₀/2)*‖y‖^2)) := by
+    Real.exp (-lam₀*‖y‖^2) ≤ d^k *
+      (((gaussianEscapeOrder ν k).factorial:ℝ)*Real.exp (1+1/(2*lam₀))*Real.exp (-(lam₀/2)*‖y‖^2)) := by
   let m:=gaussianEscapeOrder ν k
   have hs : 1≤d^ν*‖y‖:=by
     simpa [norm_smul,Real.norm_eq_abs,abs_of_pos (Real.rpow_pos_of_pos hd.1 ν)] using outer
@@ -464,14 +476,15 @@ theorem escaping_power_gaussian (ν:ℝ) (pos:0<ν) (k:ℕ) {λ₀:ℝ} (hλ:0<�
   have on : 1≤d^k*‖y‖^m:=p.trans (mul_le_mul_of_nonneg_right gain (by positivity))
   have hp : ‖y‖^m≤(1+‖y‖)^m:=pow_le_pow_left₀ (norm_nonneg _) (by linarith) _
   calc
-    _ ≤ (d^k*‖y‖^m)*Real.exp (-λ₀*‖y‖^2):=le_mul_of_one_le_left (Real.exp_pos _).le on
-    _ ≤ d^k*((1+‖y‖)^m*Real.exp (-λ₀*‖y‖^2)):=by rw [mul_assoc]; gcongr
-    _ ≤ _ := mul_le_mul_of_nonneg_left (absorb_gaussian_power _ hλ _ (norm_nonneg _)) (pow_nonneg hd.1.le _)
+    _ ≤ (d^k*‖y‖^m)*Real.exp (-lam₀*‖y‖^2):=le_mul_of_one_le_left (Real.exp_pos _).le on
+    _ ≤ d^k*((1+‖y‖)^m*Real.exp (-lam₀*‖y‖^2)):=by rw [mul_assoc]; gcongr
+    _ ≤ _ := mul_le_mul_of_nonneg_left (absorb_gaussian_power _ hlam _ (norm_nonneg _)) (pow_nonneg hd.1.le _)
 
 theorem original_taylor_polynomial_bound {Y:Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f:ℝ→Y) (q:ℕ) {d B:ℝ} (hd:d∈Icc (0:ℝ) 1) (hb:0≤B)
     (coeff:∀ j≤q, ‖iteratedDeriv j f 0‖≤B) :
     ‖materialTaylorPolynomial q f d‖ ≤ (q+1:ℕ)*B := by
   unfold materialTaylorPolynomial
+  have hd0 : 0 ≤ d := hd.1
   calc
     _ ≤ ∑ j∈Finset.range (q+1), ‖(d^j*(j.factorial:ℝ)⁻¹) • iteratedDeriv j f 0‖ := norm_sum_le _ _
     _ ≤ ∑ _j∈Finset.range (q+1), B := by
@@ -479,7 +492,7 @@ theorem original_taylor_polynomial_bound {Y:Type*} [NormedAddCommGroup Y] [Norme
       intro j hj
       have h1 : (1:ℝ)≤(j.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos j
       have gain : d^j*(j.factorial:ℝ)⁻¹≤1 :=
-        mul_le_one₀ (pow_le_one₀ hd.1 hd.2) (by positivity) (inv_le_one_of_one_le₀ h1)
+        (mul_le_mul (pow_le_one₀ hd.1 hd.2) (inv_le_one_of_one_le₀ h1) (by positivity) zero_le_one).trans_eq (mul_one 1)
       rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg (by positivity : 0≤d^j*(j.factorial:ℝ)⁻¹)]
       exact (mul_le_mul gain (coeff _ (by have := Finset.mem_range.mp hj; omega))
         (norm_nonneg _) zero_le_one).trans_eq (one_mul _)
@@ -529,10 +542,13 @@ private theorem angular_power_cut_difference (ν:ℝ) (hν:0<ν) (a:I) (E₁:G.C
     cases slot with
     | inl uv => exact menu.fullSlot_smooth _ _
     | inr dir => exact (positionMassRead_price menu (G.menu a).plateau test dir 0).1
-  have h1 := (((cutTranslatedPacketSlot_regular menu test slot (d^ν)).continuous.comp getCont)
-    .integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact : Integrable _ G.law₀)
-  have h2 := ((reg.continuous.comp getCont).integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact :
-    Integrable _ G.law₀)
+  have h1 : Integrable (fun θ : Kθ => cutTranslatedPacketSlot menu slot (d^ν) (get θ)) G.law₀ :=
+    Continuous.integrable_of_hasCompactSupport
+      ((cutTranslatedPacketSlot_regular menu test slot (d^ν)).continuous.comp getCont)
+      (isClosed_tsupport _).isCompact
+  have h2 : Integrable (fun θ : Kθ => translatedPacketSlot menu slot (get θ)) G.law₀ :=
+    Continuous.integrable_of_hasCompactSupport
+      (reg.continuous.comp getCont) (isClosed_tsupport _).isCompact
   unfold movingCutAngularSlot movingAngularSlot
   rw [cut,old,← integral_sub h1 h2]
   have p (θ:Kθ) := bd d ⟨hd.1,hd.2.trans one⟩ (θ.val,(d,x))
@@ -575,19 +591,19 @@ theorem power_spatial_full_offset_remainder (ν:ℝ) (hν:0<ν) (small:ν<1) (a:
   intro test slot q
   obtain ⟨P,hP,_,coeff,inner⟩:=priced test slot q
   obtain ⟨B,hB,cutPrice⟩:=cut test slot q
-  let λ₀:=E₁.floor.choose/8
-  have hλ : 0<λ₀:=div_pos E₁.floor.choose_spec.1 (by norm_num)
-  let H:=((gaussianEscapeOrder ν (q+1)).factorial:ℝ)*Real.exp (1+1/(2*λ₀))
+  let lam₀:=E₁.floor.choose/8
+  have hlam : 0<lam₀:=div_pos E₁.floor.choose_spec.1 (by norm_num)
+  let H:=((gaussianEscapeOrder ν (q+1)).factorial:ℝ)*Real.exp (1+1/(2*lam₀))
   have hH : 0<H:= by dsimp [H]; positivity
   let W:=((q+1:ℕ):ℝ)*P*H
   have hW : 0≤W:= by dsimp [W]; positivity
   let C:=B+P+W
   have hC : 0<C:=by dsimp [C]; linarith
-  have half : E₁.floor.choose/16=λ₀/2 := by dsimp [λ₀]; ring
+  have half : E₁.floor.choose/16=lam₀/2 := by dsimp [lam₀]; ring
   refine ⟨C,hC,(integrable_floor_gaussian n (div_pos E₁.floor.choose_spec.1 (by norm_num : 0<(16:ℝ)))).const_mul C,?_⟩
   intro d hd z hz y
-  let g:=Real.exp (-(λ₀/2)*‖y‖^2)
-  have leG (b:ℝ) (hb:λ₀/2≤b) : Real.exp (-b*‖y‖^2)≤g := by
+  let g:=Real.exp (-(lam₀/2)*‖y‖^2)
+  have leG (b:ℝ) (hb:lam₀/2≤b) : Real.exp (-b*‖y‖^2)≤g := by
     apply Real.exp_le_exp.mpr
     exact mul_le_mul_of_nonneg_right (neg_le_neg hb) (sq_nonneg _)
   have gpos : 0≤g := (Real.exp_pos _).le
@@ -601,14 +617,14 @@ theorem power_spatial_full_offset_remainder (ν:ℝ) (hν:0<ν) (small:ν<1) (a:
     let pow:=d^(q+1)
     have hp : 0≤pow:=pow_nonneg hd.1.le _
     have cutFee : ‖movingCutAngularSlot G a E₁ slot d ((d^ν)) z y-movingAngularSlot G a E₁ slot z y d‖≤pow*(B*g) :=
-      hcut.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (leG _ (by dsimp [λ₀]; linarith [E₁.floor.choose_spec.1])) hB.le) hp)
+      hcut.trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (leG _ (by dsimp [lam₀]; linarith [E₁.floor.choose_spec.1])) hB.le) hp)
     have fpos : (1:ℝ)≤(q.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos q
     have innerFee : ‖movingAngularSlot G a E₁ slot z y d-materialTaylorPolynomial q (movingAngularSlot G a E₁ slot z y) d‖≤pow*(P*g) := by
       apply hrec.trans
       calc
-        _ ≤ (P*Real.exp (-λ₀*‖y‖^2))*pow := div_le_self (by positivity) fpos
+        _ ≤ (P*Real.exp (-lam₀*‖y‖^2))*pow := div_le_self (by positivity) fpos
         _ ≤ (P*g)*pow := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-          (leG λ₀ (by linarith)) hP.le) hp
+          (leG lam₀ (by linarith)) hP.le) hp
         _ = _ := mul_comm _ _
     have triangle := dist_triangle (movingCutAngularSlot G a E₁ slot d ((d^ν)) z y)
       (movingAngularSlot G a E₁ slot z y d) (materialTaylorPolynomial q (movingAngularSlot G a E₁ slot z y) d)
@@ -637,7 +653,7 @@ theorem power_spatial_full_offset_remainder (ν:ℝ) (hν:0<ν) (small:ν<1) (a:
       ⟨hd.1.le,hd.2.trans ηone⟩ (mul_nonneg hP.le (Real.exp_pos _).le)
       (fun j hj=>coeff z hz y j (by omega))
     apply poly.trans
-    have tail:=escaping_power_gaussian ν hν (q+1) hλ ⟨hd.1,hd.2.trans ηone⟩ y (hL.trans esc.le)
+    have tail:=escaping_power_gaussian ν hν (q+1) hlam ⟨hd.1,hd.2.trans ηone⟩ y (hL.trans esc.le)
     have e:=mul_le_mul_of_nonneg_left tail (show 0≤((q+1:ℕ):ℝ)*P by positivity)
     change _ ≤ d^(q+1)*(C*g)
     calc
@@ -720,7 +736,7 @@ theorem power_integrated_spatial_remainder (ν:ℝ) (hν:0<ν) (small:ν<1) (a:I
       (.of_forall fun y=>jets z hz y j (by omega))
   have terms (j) (hj:j∈Finset.range (q+1)) :
       Integrable (fun y=> (d^j*(j.factorial:ℝ)⁻¹) • coeff j y) :=
-    (coefInt _ (by have := Finset.mem_range.mp hj; omega)).smul _
+    (coefInt j (by have := Finset.mem_range.mp hj; omega)).smul _
   have ip : Integrable poly := integrable_finsetSum _ terms
   let cut:=cutTranslatedPacketSlot (originalPositionMenu G a E₁) slot ((d^ν))
   have cts : Continuous slotAt :=

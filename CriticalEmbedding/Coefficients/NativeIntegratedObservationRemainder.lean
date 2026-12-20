@@ -235,8 +235,8 @@ theorem integrated_width_coefficient_price (a:I) (E₁:G.Coefficients a t)
           (B*Real.exp (-(rate/2)*‖y‖^2))/(v:ℝ)^(k+l):=
         (le_div_iff₀ (pow_pos v.property (k+l))).2 (by simpa only [mul_comm] using bound)
       exact div.trans_eq (by dsimp [amount]; ring)
-    let hλ:0<rate/2:=half_pos positive
-    have result:=(angular_translated_line_price_fixed G.law₀ G.compactAngle jet sj O hλ amountPos l input).2.2
+    let hlam:0<rate/2:=half_pos positive
+    have result:=(angular_translated_line_price_fixed G.law₀ G.compactAngle jet sj O hlam amountPos l input).2.2
       z y 0 (by simp) (by simpa using hz) l le_rfl
     calc
       _ ≤ _ :=result

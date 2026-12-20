@@ -63,12 +63,13 @@ local notation "IM" => 𝓘(ℝ, Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
+  CriticalEmbedding.Endpoint.PrimaryGaussianTransport in
+open scoped ComplexOrder in
 /-- The original Hermite multiplier and its two missing rows at one
 actual sampled direction. The occupation estimate includes both signs
 of the harmonic. The Cartesian two-row solution uses positive
 multiplicity and preserves its stated finite polynomial degree. -/
-open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.Correction.Phase1
-  CriticalEmbedding.Endpoint.PrimaryGaussianTransport in
 theorem MaterialHaarRoom.pure_draw_transport
     {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
@@ -125,12 +126,13 @@ section PhysicalHermiteCurl
 open MeasureTheory MvPolynomial CriticalEmbedding.Correction.Phase1
   CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
   CriticalEmbedding.Endpoint.PrimaryGaussianTransport
-open scoped Matrix ComplexConjugate
+open scoped Matrix ComplexConjugate ComplexOrder
 
 /-- The separated ratio of the actual mark pays the original polynomial inverse in
 physical L², uniformly through the finite degree. Both the inverse and its right-hand
 side use the same unrotated Cartesian synthesis. -/
 theorem MaterialHaarRoom.pure_draw_curl_l2
+    {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)}
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
@@ -162,7 +164,7 @@ theorem MaterialHaarRoom.pure_draw_curl_l2
       data.2.2.1 data.2.2.2.1 data.2.2.2.2.1.posSemidef
   have definite : (twoColumnGram U).PosDef := gram.symm ▸ data.2.2.2.2.2.2.1
   have measured:=P.pure_draw_transport j z hz t positive selected
-  have strict : 0<|minus| *ε₀ := mul_pos (abs_pos.mpr measured.1.ne) positive
+  have strict : 0 < |minus| * ε₀ := mul_pos (abs_pos.mpr measured.1.ne) positive
   intro D₀ m₀ hm f hf solution
   let H:=(((D₀+n:ℕ):ℝ)+1)^2
   have hH:0<H:=by dsimp [H]; positivity
@@ -198,6 +200,7 @@ open scoped LineDeriv
 /-- The same unrotated finite curl inverses reconstruct an actual Schwartz
 solution of the two-row curl for every Schwartz forcing. -/
 theorem MaterialHaarRoom.pure_draw_schwartz_curl
+    {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)}
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
@@ -296,12 +299,13 @@ section PhysicalHermitePrimitive
 open MeasureTheory MvPolynomial CriticalEmbedding.Correction.Phase1
   CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
   CriticalEmbedding.Endpoint.PrimaryGaussianTransport
-open scoped Matrix ComplexConjugate
+open scoped Matrix ComplexConjugate ComplexOrder
 
 
 /-- For the actual selected positive-frequency mark, both forced rows hold as equalities
 of physical Schwartz fields, with the same chirp-free Cartesian coordinates throughout. -/
 theorem MaterialHaarRoom.pure_draw_schwartz_pair
+    {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)}
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
@@ -353,6 +357,7 @@ open scoped MatrixOrder ComplexOrder RealInnerProductSpace
 /-- The selected room supplies the genuine whitening and the normalized physical
 two-row inverse from its original Gaussian floor, upper bound, and actual angular draw. -/
 theorem MaterialHaarRoom.pure_draw_whitened_pair
+    {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)}
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
@@ -372,7 +377,7 @@ theorem MaterialHaarRoom.pure_draw_whitened_pair
     let U:=sqrtWeightedColumns (phaseImaginaryWeight raw) pair.1
     ∃e:Model≃L[ℝ]Model,
       U=(CFC.sqrt (raw.map Complex.im)).map Complex.ofRealHom*pair.1 ∧
-      (∀x,e x=Real.sqrt (2*m) • Matrix.toEuclideanCLM (CFC.sqrt (raw.map Complex.im)) x) ∧
+      (∀x,e x=Real.sqrt (2*m) • Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (CFC.sqrt (raw.map Complex.im)) x) ∧
       (∀x,‖e x‖^2=(2*m)*mark.damping x x) ∧
       ‖e.toContinuousLinearMap‖≤Real.sqrt (2*m*cap) ∧
       ‖e.symm.toContinuousLinearMap‖≤(Real.sqrt (2*m*floor))⁻¹ ∧
@@ -486,9 +491,11 @@ private theorem pure_gram_binary_regular {A B:QuarticWeight n M}
       apply ContDiffOn.sum (s:=Finset.univ) <;> intro j _ <;>
       have li := (left u i).fst <;> have lj := (left u i).snd <;>
       have ri := (right v j).fst <;> have rj := (right v j).snd <;>
+      have h11 := li.inner ℝ ri <;> have h22 := lj.inner ℝ rj <;>
+      have h21 := lj.inner ℝ ri <;> have h12 := li.inner ℝ rj <;>
       by_cases hd:jointVelocityLabels ka kb i-jointVelocityLabels ka kb j=w <;>
       by_cases hs:jointVelocityLabels ka kb i+jointVelocityLabels ka kb j=w <;>
-      simp only [hd,hs,if_false,if_true] <;> fun_prop
+      simp only [hd,hs,ite_false,ite_true] <;> fun_prop
   let re:=fun z (ij:Fin n×Fin n)↦(physicalGramCoefficients ka kb chart z (b ij.1) (b ij.2)).1 w
   let im:=fun z (ij:Fin n×Fin n)↦(physicalGramCoefficients ka kb chart z (b ij.1) (b ij.2)).2 w
   apply ((materialSlotForm_smooth re (fun i j↦(both (b i) (b j)).1)).prodMk
@@ -524,6 +531,7 @@ theorem pure_quartic_binary_regular {A B C:QuarticWeight n M}
 the Gaussian. The tests use the source metric projection at the displaced
 material point. The compact mask acts once on each of the two readings. -/
 theorem MaterialHaarRoom.pure_quartic_schwartz_source
+    {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Target}
     {chart:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ chart σ₁}
@@ -592,7 +600,7 @@ theorem MaterialHaarRoom.pure_quartic_schwartz_source
       (SchwartzMap.compSubConstCLM ℂ (-c) ((supp i).toSchwartzMap (reg i)))))
   let R:Model→Model:=(chart:M→Model) ∘ (chart.symm:Model→M)
   have localId {x:Model} (hx:x∈chart.target):R=ᶠ[𝓝 x] id:=
-    (chart.open_target.mem_nhds hx).mono (fun z hz↦chart.right_inv hz)
+    Filter.eventually_of_mem (chart.open_target.mem_nhds hx) (fun z hz↦chart.right_inv hz)
   have same {x:Model} (hx:x∈chart.target):
       rows.1 x=χ x • re x ∧ rows.2 x=χ x • im x := by
     have der:fderiv ℝ R x=ContinuousLinearMap.id ℝ Model:=by rw [(localId hx).fderiv_eq,fderiv_id]
@@ -610,7 +618,7 @@ theorem MaterialHaarRoom.pure_quartic_schwartz_source
     change (1/2:ℂ)*cut i x=_
     by_cases h:x∈O
     · rw [(same h.2).1,(same h.2).2]
-      simp [cut,source,Complex.real_smul,ContinuousLinearMap.smul_apply];ring
+      simp [cut,source,Complex.real_smul,_root_.smul_apply];ring
     · have zero:χ x=0:=image_eq_zero_of_notMem_tsupport (fun ht↦h (support ht))
       simp [cut,rows,quarticFoldedSourceRows,zero]
   · intro x hx u v
@@ -628,7 +636,7 @@ end ActualPureQuarticSource
 section PhysicalOrdinaryReturnRows
 
 open Matrix CriticalEmbedding.Endpoint CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
-open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
+open CriticalEmbedding.Endpoint.PrimaryGaussianTransport IsManifold
 open scoped ComplexConjugate RealInnerProductSpace MatrixOrder
 
 local notation "axisₛ" => (fun i:Fin n↦EuclideanSpace.single i (1:ℝ))
@@ -660,13 +668,16 @@ private theorem physical_chirp_direction (m:ℝ) (B:Model→L[ℝ]Model→L[ℝ]
       Complex.ofRealCLM.hasFDerivAt.comp x half
     convert (hh.const_smul (Complex.I*(m:ℂ))).cexp using 1
     · funext y
-      simp [physicalSchwartzChirp,physicalRealPhase,smul_eq_mul];push_cast;ring
-    · simp [physicalSchwartzChirp,physicalRealPhase,phase,smul_eq_mul];push_cast;ring
+      simp only [physicalSchwartzChirp,physicalRealPhase,ContinuousLinearMap.zero_apply,zero_add,smul_eq_mul]
+      congr 1; push_cast; ring
+    · congr 1
+      simp only [phase,physicalSchwartzChirp,physicalRealPhase,ContinuousLinearMap.zero_apply,zero_add,smul_eq_mul]
+      congr 1; push_cast; ring
   have composed:HasFDerivAt (fun y:Model↦f (e y))
       ((fderiv ℝ (f:Model→ℂ) (e x)).comp e.toContinuousLinearMap) x :=
-    ((f.smooth.differentiable (by simp)).differentiableAt.hasFDerivAt).comp x e.toContinuousLinearMap.hasFDerivAt
-  have eq:(T f:Model→ℂ)=fun y↦physicalSchwartzChirp m 0 B y*f (e y):=by
-    funext y;simp only [T,physicalSchwartzTransport_apply,sub_zero]
+    (((f.smooth 1).differentiable le_rfl).differentiableAt.hasFDerivAt).comp x e.toContinuousLinearMap.hasFDerivAt
+  have eq:(T f:Model→ℂ)=physicalSchwartzChirp m 0 B * fun y↦f (e y):=by
+    funext y;simp only [T,physicalSchwartzTransport_apply,sub_zero,Pi.mul_apply]
   rw [eq,(hφ.mul composed).fderiv]
   simp [C,phase,ContinuousLinearMap.comp_apply,smul_eq_mul];ring
 
@@ -678,7 +689,7 @@ theorem physical_coordinate_expand (L:Model→L[ℝ]ℂ) (x:Model) :
     map_smul,Complex.real_smul] using h.symm
 
 private theorem physical_weighted_dot (S:Matrix (Fin n) (Fin n) ℝ) (v:Fin n→ℂ)
-    (r:ℝ) (e:Model≃L[ℝ]Model) (read:∀u,e u=r • Matrix.toEuclideanCLM S u)
+    (r:ℝ) (e:Model≃L[ℝ]Model) (read:∀u,e u=r • Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) S u)
     (L:Model→L[ℝ]ℂ) :
     ∑i,v i*L (e (axisₛ i))=(r:ℂ)*∑k,((S.map Complex.ofRealHom)*ᵥv) k*L (axisₛ k) := by
   have basis (i k:Fin n):(e (axisₛ i)) k=r*S k i := by
@@ -687,7 +698,7 @@ private theorem physical_weighted_dot (S:Matrix (Fin n) (Fin n) ℝ) (v:Fin n→
     simp [Matrix.mulVec,dotProduct,Pi.single_apply]
   simp_rw [physical_coordinate_expand L (e (axisₛ _)),basis,Complex.ofReal_mul,Finset.mul_sum]
   rw [Finset.sum_comm]
-  simp only [Matrix.mulVec,dotProduct,Matrix.map_apply,Finset.sum_mul,
+  simp only [Matrix.mulVec,dotProduct,Matrix.map_apply,Complex.coe_ofRealHom,Finset.sum_mul,
     Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro k _
@@ -707,17 +718,17 @@ private theorem physical_whitening_inner (H:Matrix (Fin n) (Fin n) ℂ)
     (mass:∀v,‖e v‖^2=(2*m)*markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM v v) (u v:Model) :
     inner ℝ (e u) (e v)=(2*m)*markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u v := by
   have h:=mass (u+v)
-  simp only [map_add,ContinuousLinearMap.add_apply,←real_inner_self_eq_norm_sq,
+  simp only [map_add,_root_.add_apply,←real_inner_self_eq_norm_sq,
     inner_add_left,inner_add_right] at h
   have hu:=mass u
   have hv:=mass v
   rw [←real_inner_self_eq_norm_sq] at hu hv
-  rw [real_inner_comm (e v) (e u),physical_mark_symmetric H symm Complex.imCLM v u] at h
+  rw [real_inner_comm (e u) (e v),physical_mark_symmetric H symm Complex.imCLM v u] at h
   linarith only [hu,hv,h]
 
 private theorem physical_weighted_position (H:Matrix (Fin n) (Fin n) ℂ)
     (symmetric:H.transpose=H) (m:ℝ) (e:Model≃L[ℝ]Model)
-    (S:Matrix (Fin n) (Fin n) ℝ) (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM S u)
+    (S:Matrix (Fin n) (Fin n) ℝ) (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) S u)
     (energy:∀v,‖e v‖^2=(2*m)*markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM v v)
     (v:Fin n→ℂ) (x:Model) :
     (Real.sqrt (2*m):ℂ)*(∑k,((S.map Complex.ofRealHom)*ᵥv) k*((e x k:ℝ):ℂ)) =
@@ -746,7 +757,7 @@ private theorem physical_column_read (H:Matrix (Fin n) (Fin n) ℂ) (symm:H.tran
     rw [show B x (axisₛ k)=(materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).re from rfl,
       show Q x (axisₛ k)=(materialPhaseBilinear H (WithLp.ofLp x) (Pi.single k 1)).im from rfl,
       mul_comm Complex.I,Complex.re_add_im,materialPhaseBilinear_apply]
-    simp [Matrix.mulVec,dotProduct,Pi.single_apply]
+    simp [Matrix.mulVec,dotProduct,Pi.single_apply,apply_ite]
   rw [←matched,Finset.mul_sum,←Finset.sum_add_distrib]
   simp_rw [show ∀ k:Fin n,X k j*(B x (axisₛ k):ℂ)+Complex.I*(X k j*(Q x (axisₛ k):ℂ))=
       X k j*((B x (axisₛ k):ℂ)+Complex.I*(Q x (axisₛ k):ℂ)) from fun _↦by ring,
@@ -764,9 +775,8 @@ private theorem physical_row_value (m:ℝ) (a:Fin n→ℂ) (f:SchwartzMap Model 
       ((x i:ℂ)/2)*f x := physicalGaussianHalfCoordinate_apply i f x
   cases up <;>
     simp only [physicalSchwartzRow,b,sign,ite_false,ite_true,Bool.false_eq_true,
-      ContinuousLinearMap.smul_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.add_apply,
-      ContinuousLinearMap.sub_apply,SchwartzMap.sum_apply,SchwartzMap.smul_apply,SchwartzMap.add_apply,
-      SchwartzMap.sub_apply,smul_eq_mul,SchwartzMap.lineDerivOp_apply_eq_fderiv,
+      _root_.smul_apply,_root_.sum_apply,_root_.add_apply,_root_.sub_apply,
+      smul_eq_mul,LineDeriv.lineDerivOpCLM_apply,SchwartzMap.lineDerivOp_apply_eq_fderiv,
       mulX]
   all_goals
     congr 1
@@ -782,7 +792,7 @@ theorem physical_ordinary_whitened_rows
     (H:Matrix (Fin n) (Fin n) ℂ) (symm:H.transpose=H)
     (X F:Matrix (Fin n) (Fin 2) ℂ) (matched:H*X=F)
     (m:ℝ) (e:Model≃L[ℝ]Model) (S:Matrix (Fin n) (Fin n) ℝ)
-    (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM S u)
+    (read:∀u,e u=Real.sqrt (2*m) • Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) S u)
     (energy:∀u,‖e u‖^2=(2*m)*markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u)
     (j:Fin 2) (f:SchwartzMap Model ℂ) (x:Model) :
     let U:=S.map Complex.ofRealHom*X
@@ -819,7 +829,6 @@ theorem physical_ordinary_whitened_rows
       intro i _
       ring
     rw [expanded,physical_weighted_dot S v R e read]
-    rfl
   have mulY (v:Fin n→ℂ):
       (R:ℂ)*sum ((S.map Complex.ofRealHom)*ᵥv) y₁ = 2*(m:ℂ)*sum v qi :=
     physical_weighted_position H symm m e S read energy v x
@@ -834,7 +843,12 @@ theorem physical_ordinary_whitened_rows
     simpa only [map_add,map_mul,Complex.conj_I,y₀,qr,qi,starReal,neg_mul,sub_eq_add_neg] using v
   have mb:(S.map Complex.ofRealHom)*ᵥa=b:=rfl
   have mc:(S.map Complex.ofRealHom)*ᵥ(starVec a)=starVec b := by
-    ext i;simp [starVec,a,b,U,Matrix.col,Matrix.mulVec,Matrix.mul_apply,dotProduct,map_sum]
+    ext i
+    simp only [starVec,a,b,U,Matrix.col,Matrix.mulVec,Matrix.mul_apply,dotProduct,map_sum,map_mul,
+      Matrix.map_apply,Complex.coe_ofRealHom,Complex.conj_ofReal]
+    apply Finset.sum_congr rfl
+    intro k _
+    ring
   have s₀:=transform a
   have s₁:=transform (starVec a)
   have m₀:=mulY a
@@ -852,12 +866,13 @@ theorem physical_ordinary_whitened_rows
     change phase*((R:ℂ)*(sum (starVec b) y₁*atX/2+-1*sum (starVec b) Du))=
       -(sum (starVec a) Dt-Complex.I*(m:ℂ)*sum (starVec c) y₀*(T f x))
     rw [restored,s₁,conjugate]
-    linear_combination (norm := (ring_nf; simp [Complex.I_sq]; ring)) (phase*atX/2)*m₁
+    linear_combination (norm := (ring_nf <;> simp [Complex.I_sq] <;> ring)) (phase*atX/2)*m₁
 
 /-- The original first-order equation on each of the two actual missing stress
 rows. All functions and their Cartesian derivatives are in the physical
 offset variable, and both coefficient columns come from the selected mark. -/
 theorem MaterialHaarRoom.pure_draw_physical_rows
+    {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Target}
     {chart:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ chart σ₁}
@@ -901,6 +916,7 @@ theorem MaterialHaarRoom.pure_draw_physical_rows
 integer return on the original letter. The right sides are evaluated before the
 Gaussian inverse, using the spatial metric and the actual two input velocities. -/
 theorem MaterialHaarRoom.pure_quartic_physical_rows
+    {qFrame : ℕ} {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
     {Host:Type*} {law:Host→∀k,Measure (NativeMarkSource 96 k)}
     {body:Host→∀k,Set (NativeMarkSource 96 k)} {F₁:M→Target}
     {chart:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ chart σ₁}
