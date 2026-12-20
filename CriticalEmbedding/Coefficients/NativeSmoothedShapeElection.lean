@@ -1,6 +1,8 @@
 import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
 import CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers
 import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
+import CriticalEmbedding.Coefficients.NativeElectionScalarEntries
+import CriticalEmbedding.Coefficients.NativeElectionRadialCharges
 import CriticalEmbedding.Coefficients.NativePhysicalHermiteOperators
 import CriticalEmbedding.Coefficients.NativePureOrdinaryRows
 import CriticalEmbedding.Coefficients.NativePureOrdinarySchwartzPrice
@@ -1232,21 +1234,6 @@ theorem ObservedFixedQuarticEndpoint.embedded_starts
 section ActualMixedSource
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary MeasureTheory Metric
 open scoped ENNReal NNReal
-/-- The closed carrier windows are fixed using only the original cutoff atlas.
-In particular their transition prices can be read before any native origins,
-terminal radius, reached comparison state or source placement. -/
-theorem exists_original_mixed_price_geometry (chart : «ι»→M)
-    (preferred : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) :
-    ∃ G : MixedPriceGeometry atlas,∀ i,originalCutoffBody atlas chart i⊆interior (G.window i) := by
-  classical
-  have valid (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
-    simpa only [←preferred i] using atlas.supportCutoff i
-  have each (i : «ι») : ∃ K : Set M,IsCompact K ∧ originalCutoffBody atlas chart i⊆interior K ∧
-      K⊆(atlas.chart i).source := by
-    apply exists_compact_between (originalCutoffBody_compact atlas chart i (valid i)) (atlas.chart i).open_source
-    simpa only [preferred i] using originalCutoffBody_source atlas chart i (valid i)
-  choose K compact interiorK covered using each
-  exact ⟨⟨K,fun i => (compact i).isClosed,covered⟩,interiorK⟩
 
 variable {Sg : Type} [NormedAddCommGroup Sg] [InnerProductSpace ℝ Sg] [FiniteDimensional ℝ Sg]
   (jt : Sg≃ₗ[ℝ] SymmetricSquare Model)
@@ -2364,59 +2351,6 @@ end PurchasedFlightSource
 section FirstPhysicalPurchases
 
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.Offline Endpoint GaussianPrimary
-
-/-- Only the positive-order density entries through the paid order occur in
-the physical tail. Bounds on other entries of either table are unnecessary. -/
-theorem physicalSharedTailPrice_of_majorant (J:ℕ) (late early:ℕ→ℝ×ℝ)
-    (majorant:∀ k:ℕ,0<k → k≤J → |(late k).2|≤|(early k).2|) :
-    physicalSharedTailPrice J late≤physicalSharedTailPrice J early := by
-  unfold physicalSharedTailPrice
-  apply add_le_add_left
-  apply Finset.sum_le_sum
-  intro p _
-  apply Finset.sum_le_sum
-  intro s _
-  exact majorant (s.val+1) (Nat.succ_pos _) ((Nat.succ_le_of_lt s.isLt).trans (Nat.le_of_lt_succ p.isLt))
-
-/-- For the actual formula used in the two physical bands, a larger positive
-tail costs a smaller first amplitude. This compares the explicit thresholds
-themselves, so the earlier purchase can be passed unchanged to the later
-positive-stage return. -/
-theorem physicalSharedDensityEntry_of_majorant {stage:ℕ} (P:PhysicalFeedbackParameters n stage)
-    (flight radius:ℝ) (late early:ℕ→ℝ×ℝ) (J:ℕ)
-    (majorant:∀ k:ℕ,0<k → k≤J → |(late k).2|≤|(early k).2|) :
-    physicalSharedDensityEntry P flight radius early J≤physicalSharedDensityEntry P flight radius late J := by
-  have base:1≤physicalSharedTailPrice J late:=by
-    simpa using physicalSharedTailPrice_prefix J late (p:=0) (Nat.zero_le _)
-  have cost:128*physicalSharedTailPrice J late ≤ 128*physicalSharedTailPrice J early :=
-    mul_le_mul_of_nonneg_left (physicalSharedTailPrice_of_majorant J late early majorant) (by norm_num)
-  let target:ℝ:=min 1 ((1:ℝ)/2)
-  have targetNN:0≤target:=by norm_num [target]
-  have low:0<128*physicalSharedTailPrice J late+1:=by linarith only [base]
-  have high:0<128*physicalSharedTailPrice J early+1:=low.trans_le (add_le_add_right cost _)
-  have ratio:target/(128*physicalSharedTailPrice J early+1)≤target/(128*physicalSharedTailPrice J late+1):=
-    div_le_div_of_nonneg_left targetNN low (add_le_add_right cost _)
-  unfold physicalSharedDensityEntry fixedSourceThreshold
-  apply min_le_min le_rfl
-  apply min_le_min le_rfl
-  exact Real.rpow_le_rpow (div_nonneg targetNN high.le) ratio
-    (inv_nonneg.mpr (add_pos P.beta_pos P.eta_pos).le)
-
-/-- Spend the same first amplitude on the actual attained table and every
-finite density polynomial, even when a later choice of estimates changes the
-positive-order fee within the early majorant. -/
-theorem physicalSharedDensityEntry_prefix_of_majorant {stage:ℕ} (P:PhysicalFeedbackParameters n stage)
-    (flight radius:ℝ) (late early:ℕ→ℝ×ℝ) (J:ℕ) (hf:0≤flight) (hr:0<radius)
-    (majorant:∀ k:ℕ,0<k → k≤J → |(late k).2|≤|(early k).2|)
-    (h:ℝ) (pos:0<h) (small:h≤physicalSharedDensityEntry P flight radius early J) :
-    h≤physicalSharedDensityEntry P flight radius late J ∧ h≤physicalObserverEntry stage flight radius ∧
-      ∀ p≤J,128*(1+∑s:Fin p,|(late (s.val+1)).2|)*h^(P.β+P.η)≤1/2 := by
-  have entry:=small.trans (physicalSharedDensityEntry_of_majorant P flight radius late early J majorant)
-  obtain ⟨observer,full⟩:=(physicalSharedDensityEntry_spec P flight radius late J hf hr).2 h pos entry
-  refine ⟨entry,observer,?_⟩
-  intro p degree
-  have bounded:=mul_le_mul_of_nonneg_left (physicalSharedTailPrice_prefix J late degree) (by norm_num:0≤(128:ℝ))
-  exact (mul_le_mul_of_nonneg_right bounded (Real.rpow_nonneg pos.le _)).trans full
 
 /-- Buy the affine flight and the physical two-band density cap on the original
 atlas before the metric tolerance, the requested entries and the held strength.
@@ -4051,86 +3985,6 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.stageSourceFees
     quote.λ quote.gaussianValue bound (γ/2) slow scalar
     (by obtain ⟨_,_,_,_,_,_,_,_,hλ,_⟩:=quote.numbers; exact hλ) (half_pos quote.margin_pos)
 
-/-- Choose the spatial lattice order before either price. On each physical
-band its mesh error has the same majorant as the material Taylor tail. -/
-theorem exists_fixed_flight_mesh_order {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (p:ℕ) :
-    ∃ Ngrid:ℕ,0<Ngrid ∧ ∀h:ℝ,0<h→h≤1→∀x:ℝ,
-      (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
-      let d:=Real.sqrt (h^x)
-      let w:=(1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128
-      let step:=d*h^par.β
-      0<step ∧ step≤d ∧ (step/d)^Ngrid≤(d/w)^(p+1) := by
-  let gain:=blockExponent stage/640
-  let exponent:=(gain+par.β)*((p+1:ℕ):ℝ)
-  have gainPos:0<gain:=div_pos (blockExponent_pos stage) (by norm_num)
-  have expoPos:0<exponent:=mul_pos (add_pos gainPos par.beta_pos) (by positivity)
-  obtain ⟨Ngrid,greater⟩:=exists_nat_gt (exponent/par.β)
-  have covers:exponent<par.β*(Ngrid:ℝ):=by
-    simpa only [mul_comm] using (div_lt_iff₀ par.beta_pos).mp greater
-  have gridPos:0<Ngrid:=by
-    by_contra! zero
-    rw [show Ngrid=0 by omega] at covers
-    simp only [Nat.cast_zero,mul_zero] at covers
-    linarith only [expoPos,covers]
-  refine ⟨Ngrid,gridPos,?_⟩
-  intro h hp hOne x band d w step
-  have dd:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp x)
-  have factor:0<h^par.β:=Real.rpow_pos_of_pos hp _
-  have sr:step/d=h^par.β:=by
-    change d*h^par.β/d=h^par.β
-    field_simp [dd.ne'] <;> ring
-  have root:d=h^(x/2):=by
-    dsimp only [d]
-    rw [Real.sqrt_eq_rpow,←Real.rpow_mul hp.le]
-    congr 1
-    ring
-  have gUpper:x/2-(blockExponent stage/2-gain)≤gain+par.β:=by
-    rcases band with eq|eq <;> rw [eq] <;> linarith only [par.beta_pos]
-  have rescale:d/w=(128/33:ℝ)*h^(x/2-(blockExponent stage/2-gain)):=by
-    rw [root,Real.rpow_sub hp]
-    dsimp only [w,gain]
-    field_simp [(Real.rpow_pos_of_pos hp (blockExponent stage/2-blockExponent stage/640)).ne'] <;> ring
-  have oneBand:h^(gain+par.β)≤d/w:=by
-    rw [rescale]
-    exact (Real.rpow_le_rpow_of_exponent_ge hp hOne gUpper).trans
-      (le_mul_of_one_le_left (Real.rpow_nonneg hp.le _) (by norm_num))
-  refine ⟨mul_pos dd factor,mul_le_of_le_one_right dd.le (Real.rpow_le_one hp.le hOne par.beta_pos.le),?_⟩
-  calc
-    _ = h^(par.β*(Ngrid:ℝ)) := by rw [sr,Real.rpow_mul_natCast hp.le]
-    _ ≤ h^exponent := Real.rpow_le_rpow_of_exponent_ge hp hOne covers.le
-    _ = (h^(gain+par.β))^(p+1) := by dsimp only [exponent]; rw [Real.rpow_mul_natCast hp.le]
-    _ ≤ _ := pow_le_pow_left₀ (Real.rpow_nonneg hp.le _) oneBand _
-
-
-/-- The same mesh order applies to the finite Gaussian sum and both
-physical widths. Its definition does not use the packet or its price. -/
-noncomputable def fixedPrimaryMeshOrder {stage:ℕ} (par:PhysicalFeedbackParameters n stage) (p:ℕ) : ℕ :=
-  (exists_fixed_flight_mesh_order par p).choose
-
-/-- The two spatial errors use one early scalar ceiling. The continuous
-error retains the placed strain, and the lattice term retains its separate
-Taylor and Gaussian mesh contributions. -/
-theorem fixed_primary_spatial_budget {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (p:ℕ) (continuousFee gridFee tolerance:ℝ) (gridNonnegative:0≤gridFee)
-    {h x:ℝ} (hp:0<h) (hOne:h≤1)
-    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) :
-    let d:=Real.sqrt (h^x)
-    let w:=(1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128
-    let step:=d*h^par.β
-    let material:=(d/w)^(p+1)
-    let mesh:=(step/d)^(fixedPrimaryMeshOrder par p)
-    (continuousFee+2*gridFee)*material≤tolerance*h^(9/8:ℝ) →
-      0<step ∧ step≤d ∧ mesh≤material ∧
-        material*continuousFee+(material+mesh)*gridFee≤tolerance*h^(9/8:ℝ) := by
-  intro d w step material mesh bought
-  obtain ⟨positive,small,estimate⟩:=(exists_fixed_flight_mesh_order par p).choose_spec.2 h hp hOne x band
-  refine ⟨positive,small,estimate,?_⟩
-  calc
-    _≤material*continuousFee+(material+material)*gridFee:=
-      add_le_add_left (mul_le_mul_of_nonneg_right (add_le_add_left estimate material) gridNonnegative) _
-    _=(continuousFee+2*gridFee)*material:=by ring
-    _≤_:=bought
-
 /-- Compute the price which must precede the initial or successor
 amplitude. All derivative data in it belongs to the original quote. -/
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.spatialSourcePrice
@@ -5078,46 +4932,6 @@ theorem OriginalRadialRoomTrace.ordinary_sheet_price
   rw [actual,←menu.radius]
   exact (measureReal_mono (Set.preimage_mono (f:=key) (subset_toMeasurable μ B))).trans (hull.le.trans paid)
 
-/-- Projection of the actual cubature point to a named radial sheet. The
-complementary coordinates contribute exactly their original product mass. -/
-theorem material_radial_moment_event_price {m:ℕ} {H:Type*} (sheet:Fin m→H)
-    (actual arity:Fin m→ℕ) (shape:actual=fun j=>arity j+1) (j:Fin m) :
-    let body:=nativeRadialBodies (fun (_:H) k=>nativeSamplingUnitBall k)
-    let law:=nativeRadialLaws (fun (_:H) k=>(volume:Measure (NativeMarkSource 96 k)))
-    let key:=materialSheetKey actual (fun l=>body (sheet l) (actual l)) j ∘ radialMomentCommonRead sheet actual arity shape
-    ∀event:Set (body (sheet j) (actual j)),
-      (radialMomentHaar arity).real (key ⁻¹' event)≤
-        (radialOtherSheetMass arity j).toReal*(compactMaterialHaar (body (sheet j) (actual j)) (law (sheet j) (actual j))).real event := by
-  subst actual
-  intro body law key event
-  let K:=nativeRadialBody (nativeSamplingUnitBall (arity j))
-  let μ:=compactMaterialHaar K (nativeRadialLaw (volume:Measure (NativeMarkSource 96 (arity j))))
-  letI: (nativeRadialLaw (volume:Measure (NativeMarkSource 96 (arity j)))).IsAddHaarMeasure:=
-    nativeRadialLaw_haar volume
-  letI:IsFiniteMeasure μ:=(compactMaterialHaar_spec _ _ (nativeRadialBody_compact (nativeSamplingUnitBall_compact _))).1
-  exact radialMomentSheet_event_price arity j μ id (MeasurePreserving.id μ) event
-
-/-- The probability estimate on two realized sheets transfers to the product
-of their full moment laws before the two cubature nodes are drawn. -/
-theorem material_radial_moment_pair_price {m n₁:ℕ} {H H₁:Type*}
-    (sheet:Fin m→H) (other:Fin n₁→H₁) (actual arity:Fin m→ℕ) (actual₁ arity₁:Fin n₁→ℕ)
-    (shape:actual=fun j=>arity j+1) (shape₁:actual₁=fun j=>arity₁ j+1) (j:Fin m) (k:Fin n₁) :
-    let body:=nativeRadialBodies (fun (_:H) a=>nativeSamplingUnitBall a)
-    let body₁:=nativeRadialBodies (fun (_:H₁) a=>nativeSamplingUnitBall a)
-    let law:=nativeRadialLaws (fun (_:H) a=>(volume:Measure (NativeMarkSource 96 a)))
-    let law₁:=nativeRadialLaws (fun (_:H₁) a=>(volume:Measure (NativeMarkSource 96 a)))
-    let μ:=compactMaterialHaar (body (sheet j) (actual j)) (law (sheet j) (actual j))
-    let ν:=compactMaterialHaar (body₁ (other k) (actual₁ k)) (law₁ (other k) (actual₁ k))
-    let key:=materialSheetKey actual (fun l=>body (sheet l) (actual l)) j ∘ radialMomentCommonRead sheet actual arity shape
-    let key₁:=materialSheetKey actual₁ (fun l=>body₁ (other l) (actual₁ l)) k ∘ radialMomentCommonRead other actual₁ arity₁ shape₁
-    ∀event:Set (body (sheet j) (actual j)×body₁ (other k) (actual₁ k)),
-      ((radialMomentHaar arity).prod (radialMomentHaar arity₁)).real ((Prod.map key key₁) ⁻¹' event)≤
-        ((radialOtherSheetMass arity j).toReal*(radialOtherSheetMass arity₁ k).toReal)*(μ.prod ν).real event := by
-  subst actual
-  subst actual₁
-  intro body body₁ law law₁ μ ν key key₁ event
-  exact radialMomentSheet_pair_price arity arity₁ j k event
-
 #print axioms OriginalRadialRoomTrace.ordinary_sheet_price
 #print axioms material_radial_moment_event_price
 #print axioms material_radial_moment_pair_price
@@ -5316,53 +5130,6 @@ theorem OriginalRadialRoomTrace.ordinary_moment_word_cost
   refine projected.trans ((mul_le_mul_of_nonneg_left localCost ENNReal.toReal_nonneg).trans_eq ?_)
   rw [Real.rpow_sub hp]
   ring
-
-/-- The sublevel inventory buys the feedback parameters at the same stage as the
-physical word. Both spatial meshes then satisfy the rounded dependency bound,
-with the two actual stratum-mass denominators. -/
-theorem calibrated_quartic_cluster_entry {codim₁:ℕ} {JIdx F₁:Type*}
-    [Fintype JIdx] [DecidableEq JIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    (dual:Basis JIdx ℝ (StrongDual ℝ Model)) (normal:Basis JIdx ℝ F₁)
-    (geo:MixedPriceGeometry atlas) (stage grade:ℕ) (rates:Fin 3→MixedInverseRates)
-    (costs:NativeGridSeedCosts) (dᵥ:ℕ) (exponent:{v:ℝ//0<v}) (ε₀:ℝ) (thin:0<ε₀)
-    (roomCap sheets slots:ℕ) (span ordinary mixed reserve:ℝ≥0) (positive:0<reserve) :
-    let dim:=fun _:Unit=>dᵥ
-    let power:=fun _:Unit=>exponent
-    let start:=calibratedSpatialMomentGaussianSeedCosts costs atlas geo stage grade 1 1 dim power 1 1 1 1
-    let par:=pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) j₀ dual normal atlas geo stage grade rates start
-    (∀N nodes:ℕ,∀ mass intensity shape frequency:ℝ≥0,
-      let actual:=calibratedSpatialMomentGaussianSeedCosts costs atlas geo stage grade N nodes dim power
-        mass intensity shape frequency
-      pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) j₀ dual normal atlas geo stage grade rates actual=par) ∧
-    ∃ entry>0,entry≤1 ∧ ∀h:ℝ,0<h→h≤entry →
-      let e:=blockExponent stage
-      let halo:=(span:ℝ)*h^(e/2-par.β)
-      let w:=33*h^(e/2-e/640)/128
-      let x:=fun t:Fin 2=>if t=0 then e else e+2*par.β
-      let step:=fun t=>Real.sqrt (h^(x t))*h^par.β
-      let cap:=⌈∑t:Fin 2,((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/step t)+5)^n⌉₊
-      let one:=(ordinary:ℝ)*h^(par.η-par.β)
-      let two:=(mixed:ℝ)*h^((exponent:ℝ)*par.η-2*(dᵥ:ℝ)*par.β)
-      h^(par.η/2)<ε₀ ∧ 0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧
-        Real.exp 1*(one/(reserve:ℝ)+two/(reserve:ℝ)^2)*
-          ((4*(Fintype.card (Option (Fin 4→Fin 3))*cap^4):ℕ)+1:ℝ)<1 := by
-  intro dim power start par
-  have calibrated:=original_calibrated_spatial_moment_window (Key₁:=ℕ⊕ℕ) (codim₁:=codim₁)
-    j₀ dual normal atlas geo stage grade rates costs 1 1 dim power 1 1 1 1
-  have gap:=calibrated.2.2.2.2 ()
-  obtain ⟨cluster,pos,unit,buy⟩:=exists_quartic_cluster_sampling_entry par exponent dᵥ roomCap sheets slots
-    span (ordinary/reserve) (mixed/reserve^2) gap
-  obtain ⟨tube,good,_,atTube⟩:=exists_registered_cluster_transfer_entry par 0 0 1 ε₀
-    le_rfl le_rfl zero_lt_one thin
-  refine ⟨?_,min cluster tube,lt_min pos good,(min_le_left _ _).trans unit,?_⟩
-  · intro N nodes mass intensity shape frequency actual
-    exact original_calibrated_spatial_moment_grid_parameters (Key₁:=ℕ⊕ℕ) (codim₁:=codim₁)
-      j₀ dual normal atlas geo stage grade rates costs costs dim power (fun _=>rfl)
-      N nodes 1 1 mass intensity shape frequency 1 1 1 1
-  · intro h hp bounded e halo w x step cap one two
-    obtain ⟨nonneg,width,stepPos,ok⟩:=buy h hp (bounded.trans (min_le_left _ _))
-    refine ⟨(atTube h hp (bounded.trans (min_le_right _ _))).1,nonneg,width,stepPos,?_⟩
-    convert ok using 2 <;> dsimp only [one,two] <;> push_cast <;> ring
 
 #print axioms OriginalTerminalTemplates.Anchors.registered_moment_word_cost
 #print axioms OriginalRadialRoomTrace.ordinary_moment_word_cost
@@ -8184,33 +7951,6 @@ theorem PreferredMeasuredGaussianProgram.installed_fixed_flight_density
     switch ranged hflag hsite hd outer layer firsts hn hz solve prices
 
 
-/-- The original scalar feedback threshold pays the angular remainder on the
-entire interval of actual amplitudes, including its prescribed upper endpoint. -/
-private theorem angular_moment_entry {β radius cost tolerance:ℝ} (degree:ℕ)
-    (radiusNN:0≤radius) (costNN:0≤cost) (pos:0<tolerance)
-    (gap:(9/8:ℝ)<((degree+1:ℕ):ℝ)*β) :
-    ∃ cap>0,cap≤1 ∧ ∀ h:ℝ,0<h→h≤cap→
-      cost*(radius*h^β)^(degree+1)≤tolerance*h^(9/8:ℝ) := by
-  let e:=((degree+1:ℕ):ℝ)*β
-  let bill:=cost*radius^(degree+1)
-  have eb:0<e-(9/8:ℝ):=sub_pos.mpr gap
-  have nn:0≤bill:=mul_nonneg costNN (pow_nonneg radiusNN _)
-  have bought:=fixedSourceThreshold_spec nn eb pos
-  refine ⟨min 1 (fixedSourceThreshold bill (e-(9/8:ℝ)) tolerance),
-    lt_min zero_lt_one bought.1,min_le_left _ _,?_⟩
-  intro h hp used
-  have paid:=bought.2.2 h 1 hp (used.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl bill nn le_rfl
-  have coeff:h^(e-(9/8:ℝ))*bill≤tolerance:=by simpa only [one_mul,mul_one,pow_one] using paid
-  have split:(h^β)^(degree+1)=h^(e-(9/8:ℝ))*h^(9/8:ℝ):=by
-    rw [←Real.rpow_mul_natCast hp.le,←Real.rpow_add hp]
-    congr 1
-    dsimp only [e]
-    ring
-  calc
-    cost*(radius*h^β)^(degree+1)=(h^(e-(9/8:ℝ))*bill)*h^(9/8:ℝ):=by
-      rw [mul_pow,split]; dsimp only [bill]; ring
-    _≤tolerance*h^(9/8:ℝ):=mul_le_mul_of_nonneg_right coeff (Real.rpow_nonneg hp.le _)
-
 /-- The angular and material derivatives of the same Gaussian book share a price for all
 spatial orders at or below the prescribed observer order. -/
 theorem OriginalTerminalTemplates.Anchors.fixed_moment_jet_costs (cash:anchors.PrepaidGaussianBounds 3)
@@ -9058,129 +8798,6 @@ theorem OriginalFixedMomentSamplingAt.fixed_angular_spatial_installation
 /-- The installed history with the augmented angular and radial source at every material point.
 For each prescribed degree, the positive strata and their velocity allowance precede the first
 amplitude. The density entry uses the actual radial Gaussian costs on both bands. -/
-/-- The receiver consumes the original determinant allowance at this stage. -/
-def OriginalChargedRowReturnAt {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (C:{s:ℝ//0<s}) (h:ℝ) : Prop :=
-  h≤originalChargedGridRowCap par C ∧
-  let e:=blockExponent stage
-  let w:=33*h^(e/2-e/640)/128
-  ∀Δ x:ℝ,h^par.detLoss≤(C:ℝ)*Δ → (x=e ∨ x=e+2*par.β) →
-    0<w ∧ w≤1 ∧ Real.sqrt (h^x)≤w ∧ Real.sqrt (h^x)/w≤Δ/2
-
-private theorem originalChargedRowReturnAt_of_cap {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (C:{s:ℝ//0<s}) {h:ℝ} (hp:0<h) (cap:h≤originalChargedGridRowCap par C) :
-    OriginalChargedRowReturnAt par C h :=
-  ⟨cap,(originalChargedGridRowCap_spec par C).2.2 h hp cap⟩
-
-/-- The two numerical entries used by one stage. The first quoted source costs are
-available before the first amplitude. At a positive stage the same functions read
-the source costs supplied to the original successor-budget callback. -/
-structure RegisteredRadialCharges where
-  transferFee : ℕ → ℝ → ℝ → ℝ → ℝ≥0
-  tolerance : ℕ → ℝ → ℝ → ℝ → {v:ℝ // 0<v}
-  clusterEntry : ℕ → ℝ → ℝ → ℝ → {v:ℝ // 0<v}
-
-private def trivialRadialCharges : RegisteredRadialCharges :=
-  ⟨fun _ _ _ _=>0,fun _ _ _ _=>⟨1,one_pos⟩,fun _ _ _ _=>⟨1,one_pos⟩⟩
-
-noncomputable def RegisteredRadialCharges.cap (charge:RegisteredRadialCharges) {L₁:Type*} [Fintype L₁]
-    (atlas:BufferedScalarAtlas L₁ n M) (geometry:MixedPriceGeometry atlas)
-    {k:ℕ} (par:PhysicalFeedbackParameters n k) (slow joint eps:ℝ) : {v:ℝ // 0<v} :=
-  let chart:=original_charged_chart_displacement_near atlas geometry
-  let fee:=charge.transferFee k slow joint eps
-  let tol:=charge.tolerance k slow joint eps
-  let cluster:=charge.clusterEntry k slow joint eps
-  let paid:=exists_charged_lattice_reference_entry_with_span par chart.choose_spec.2.choose
-    chart.choose fee tol chart.choose_spec.2.choose_spec.1 chart.choose_spec.1 fee.property tol.property
-  ⟨min (cluster:ℝ) paid.choose,lt_min cluster.property paid.choose_spec.1⟩
-
-theorem RegisteredRadialCharges.cap_iff (charge:RegisteredRadialCharges) {L₁:Type*} [Fintype L₁]
-    (atlas:BufferedScalarAtlas L₁ n M) (geometry:MixedPriceGeometry atlas)
-    {k:ℕ} (par:PhysicalFeedbackParameters n k) (slow joint eps h:ℝ) :
-    let chart:=original_charged_chart_displacement_near atlas geometry
-    let fee:=charge.transferFee k slow joint eps
-    let tol:=charge.tolerance k slow joint eps
-    h≤(charge.cap atlas geometry par slow joint eps:ℝ) ↔
-      h≤(charge.clusterEntry k slow joint eps:ℝ) ∧
-      h≤(exists_charged_lattice_reference_entry_with_span par chart.choose_spec.2.choose
-        chart.choose fee tol chart.choose_spec.2.choose_spec.1 chart.choose_spec.1 fee.property tol.property).choose :=
-  le_min_iff
-
-/-- The collision, displacement and two-band count estimates are priced on the
-same material atlas. The degree and the positive masses come from the fixed
-book. All later grid counts leave the calibrated exponents unchanged. -/
-theorem exists_calibrated_radial_charges {codim₁:ℕ} {Idx F₁:Type*}
-    [Fintype Idx] [DecidableEq Idx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    (dual:Module.Basis Idx ℝ (StrongDual ℝ Model)) (normal:Module.Basis Idx ℝ F₁)
-    (geometry:MixedPriceGeometry atlas) (grade:ℕ→ℕ) (rates:ℕ→Fin 3→MixedInverseRates)
-    (costs:ℕ→NativeGridSeedCosts) (dᵥ:ℕ) (exponent:{v:ℝ//0<v}) (ε₀:ℝ) (thin:0<ε₀)
-    (sheets:ℕ) (slots:ℕ→ℕ) (reserve:ℕ→{v:ℝ≥0//0<v})
-    (ordinary mixed transfer:ℕ→ℝ→ℝ→ℝ→ℝ≥0) (tolerance:ℕ→ℝ→ℝ→ℝ→{v:ℝ//0<v}) :
-    let chart:=original_charged_chart_displacement_near atlas geometry
-    let A:=chart.choose_spec.2.choose
-    let span:=(A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
-    let dim:=fun _:Unit=>dᵥ
-    let power:=fun _:Unit=>exponent
-    let par:=fun k=>pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) j₀ dual normal atlas geometry k (grade k) (rates k)
-      (calibratedSpatialMomentGaussianSeedCosts (costs k) atlas geometry k (grade k) 1 1 dim power 1 1 1 1)
-    ∃charge:RegisteredRadialCharges,charge.transferFee=transfer ∧ charge.tolerance=tolerance ∧
-      ∀k,(∀N nodes:ℕ,∀mass intensity shape frequency:ℝ≥0,
-         pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) j₀ dual normal atlas geometry k (grade k) (rates k)
-           (calibratedSpatialMomentGaussianSeedCosts (costs k) atlas geometry k (grade k) N nodes dim power
-             mass intensity shape frequency)=par k) ∧
-        ∀slow joint eps h:ℝ,0<h→h≤(charge.cap atlas geometry (par k) slow joint eps:ℝ) →
-          let e:=blockExponent k
-          let δ:=chart.choose
-          let μ:=tolerance k slow joint eps
-          let fee:=transfer k slow joint eps
-          let halo:=span*h^(e/2-(par k).β)
-          let w:=33*h^(e/2-e/640)/128
-          let x:=fun t:Fin 2=>if t=0 then e else e+2*(par k).β
-          let step:=fun t=>Real.sqrt (h^(x t))*h^(par k).β
-          let c:=⌈∑t:Fin 2,((materialClusterRoomPrice (n:=n) M «ι»*sheets*slots k:ℕ):ℝ)*(2*(halo/step t)+5)^n⌉₊
-          let one:=(ordinary k slow joint eps:ℝ)*h^((par k).η-(par k).β)
-          let two:=(mixed k slow joint eps:ℝ)*h^((exponent:ℝ)*(par k).η-2*(dᵥ:ℝ)*(par k).β)
-          h≤(exists_charged_lattice_reference_entry_with_span (par k) A δ fee μ
-            chart.choose_spec.2.choose_spec.1 chart.choose_spec.1 fee.property μ.property).choose ∧
-          h^((par k).η/2)<ε₀ ∧ 0≤halo ∧ halo≤w ∧ (∀t,0<step t) ∧
-            Real.exp 1*(one/((reserve k).val:ℝ)+two/((reserve k).val:ℝ)^2)*
-              ((4*(Fintype.card (Option (Fin 4→Fin 3))*c^4):ℕ)+1:ℝ)<1 := by
-  classical
-  intro chart A span dim power par
-  have hA:0≤A:=zero_le_one.trans chart.choose_spec.2.choose_spec.1
-  have nonneg:0≤span:=by dsimp only [span]; positivity
-  let radius:ℝ≥0:=⟨span,nonneg⟩
-  let quoted (k:ℕ) (slow joint eps:ℝ):=calibrated_quartic_cluster_entry (j₀:=j₀) (codim₁:=codim₁)
-    dual normal geometry k (grade k) (rates k) (costs k) dᵥ exponent ε₀ thin
-    (materialClusterRoomPrice (n:=n) M «ι») sheets (slots k) radius (ordinary k slow joint eps)
-    (mixed k slow joint eps) (reserve k).val (reserve k).property
-  let charge:RegisteredRadialCharges:=⟨transfer,tolerance,fun k slow joint eps=>
-    ⟨(quoted k slow joint eps).2.choose,(quoted k slow joint eps).2.choose_spec.1⟩⟩
-  refine ⟨charge,rfl,rfl,?_⟩
-  intro k
-  refine ⟨(quoted k 0 0 1).1,?_⟩
-  intro slow joint eps h pos paid e δ μ fee halo w x step c one two
-  have jointBound:=(charge.cap_iff atlas geometry (par k) slow joint eps h).mp paid
-  exact ⟨jointBound.2,(quoted k slow joint eps).2.choose_spec.2.2 h pos jointBound.1⟩
-
-def radialChargeRequest (registered:Bool) (P:RegisteredRadialCharges→Prop) : Prop :=
-  if registered then ∀c,P c else P trivialRadialCharges
-
-private theorem radialChargeRequest_of_all (registered:Bool) {P:RegisteredRadialCharges→Prop}
-    (proved:∀c,P c) : radialChargeRequest registered P := by
-  cases registered
-  · exact proved trivialRadialCharges
-  · exact proved
-
-def registeredReturnAt (registered:Bool) (entry h:ℝ) (P:Prop) : Prop :=
-  if registered then h≤entry ∧ P else P
-
-private theorem registeredReturnAt_of_le (registered:Bool) {entry h:ℝ} {P:Prop}
-    (small:h≤entry) (paid:P) : registeredReturnAt registered entry h P := by
-  cases registered
-  · exact paid
-  · exact ⟨small,paid⟩
-
 def OriginalRadialPrimaryInstallationFor (registered:Bool) {tol:ℝ} (r:ℝ) : Prop :=
     ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
         (fields:=fields) j₀ basis₀ chart met eb laws bodies r,
