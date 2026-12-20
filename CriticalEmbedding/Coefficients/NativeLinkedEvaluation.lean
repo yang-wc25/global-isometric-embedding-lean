@@ -35,7 +35,7 @@ private theorem smallSystem_first {d₀ : MatchedRoomEntryTransport.ReadingSquar
   rfl
 
 section AbstractLinkedEvaluations
-open NestedNormalFlags NormalChains LocalRelativeHomology
+open CategoryTheory.Limits NestedNormalFlags NormalChains LocalRelativeHomology
   SignedSubspaceChains SignedNormalChainComparison OriginalNormalProductComparison
   NormalThomCoverCone CostalkFlagProducts MatchedNormalCarriers MatchedRoomEntryTransport
   NestedEvaluationVertices

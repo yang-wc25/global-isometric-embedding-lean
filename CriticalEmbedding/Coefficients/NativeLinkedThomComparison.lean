@@ -54,7 +54,7 @@ private def packagedHomotopyOf (P : SmallSidePackage) (R : ResolutionPackage) (Q
   dsimp only [SmallSidePackage.smallCarrier] at hA
   cases hX; cases hY₁; cases hP₁; cases hQ₁; cases hL_eq; cases hW_eq; cases hc
   cases hτ₁; cases hυ₁; cases hφ₁; cases hPreL; cases hPreW
-  letI := hL; letI := hW
+  letI := hL
   have hAeq : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r = A := eq_of_heq hA
   cases hAeq
   exact ⟨_, _, _, _, directElectedThomSquareOfBridged readsA ⟨hY₂, hQ₂, hυ₂, hH, hq, hv⟩
