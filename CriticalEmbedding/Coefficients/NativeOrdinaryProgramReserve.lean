@@ -46,6 +46,35 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+private theorem nhds_zero_of_norm_ball {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) (test : ↥S → Prop → Prop)
+    (hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : X)‖ < r → ∀ g : Prop, g → test z g) :
+    ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g := by
+  obtain ⟨r, hr, h⟩ := hball
+  refine Metric.mem_nhds_iff.mpr ⟨r, hr, fun z hz => h z ?_⟩
+  rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at hz
+  exact hz
+
+private theorem norm_ball_of_nhds_zero_clm {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (S : Submodule ℝ (E →L[ℝ] F)) (test : ↥S → Prop → Prop)
+    (keep : ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g) :
+    ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : E →L[ℝ] F)‖ < r → ∀ g : Prop, g → test z g := by
+  obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp keep
+  refine ⟨r, hr, fun z hz => hsub ?_⟩
+  rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right]
+  exact hz
+
+private theorem right_pair_ind_of_reading {V W : Type*}
+    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
+    {J : Type*} {read : J × Fin 2 → W} (ind : LinearIndependent ℝ read)
+    (j : J) (A : V →ₗ[ℝ] W) (r : Fin 2 → V)
+    (same : ∀ i : Fin 2, read (j, i) = A (r i)) : LinearIndependent ℝ r := by
+  let idx (i : Fin 2) : J × Fin 2 := (j, i)
+  have inj : Injective idx := fun _ _ eq => congrArg Prod.snd eq
+  have eq : read ∘ idx = A ∘ r := funext same
+  exact LinearIndependent.of_comp A (eq ▸ ind.comp idx inj)
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -105,16 +134,6 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-private theorem right_pair_ind_of_reading {V W : Type*}
-    [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
-    {J : Type*} {read : J × Fin 2 → W} (ind : LinearIndependent ℝ read)
-    (j : J) (A : V →ₗ[ℝ] W) (r : Fin 2 → V)
-    (same : ∀ i : Fin 2, read (j, i) = A (r i)) : LinearIndependent ℝ r := by
-  let idx (i : Fin 2) : J × Fin 2 := (j, i)
-  have inj : Injective idx := fun _ _ eq => congrArg Prod.snd eq
-  have eq : read ∘ idx = A ∘ r := funext same
-  exact LinearIndependent.of_comp A (eq ▸ ind.comp idx inj)
-
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
@@ -168,7 +187,8 @@ private theorem MaterialKernelPatch.group_reserve_of_opening
     (basis : (y : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ y).1.1))
     (hOpen : P.groupOpeningAt b q a ha p x hx imm v sign plane pivot u right₀ left₀)
     (test : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov) → Prop → Prop)
-    (keep : ∀ᶠ z in 𝓝 (0 : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov)), ∀ g : Prop, g → test z g)
+    (hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov),
+      ‖(z : Cov)‖ < r → ∀ g : Prop, g → test z g)
     (good : GoodGaussianPair
       (P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right₀ left₀)) :
     let s := MarkAt p x
@@ -244,7 +264,8 @@ private theorem MaterialKernelPatch.group_reserve_of_opening
     W' C' cot nat polar sq plane pivot.read
     u τ' sign right₀ selected
     nat.injective hOpen' pair tab
-    read row speed original hSame hLin hPair1 hPair2 hTab1 hTab2 test keep good
+    read row speed original hSame hLin hPair1 hPair2 hTab1 hTab2 test
+    (nhds_zero_of_norm_ball (plane ⊓ pivot.read.ker) test hball) good
 
 section Program
 
@@ -307,7 +328,8 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
         (values j) (right j) (left j)) :=
     Eq.mp (congrArg GoodGaussianPair hEq) good
   exact P.group_reserve_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    (values j) (right j) (left j) names normal basis hOpen test keep hGood
+    (values j) (right j) (left j) names normal basis hOpen test
+    (norm_ball_of_nhds_zero_clm Tang test keep) hGood
 
 end Program
 end MaterialPatchProofs
