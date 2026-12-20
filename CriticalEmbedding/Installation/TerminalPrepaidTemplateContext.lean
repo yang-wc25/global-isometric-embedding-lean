@@ -167,13 +167,16 @@ private theorem finDim_locallyCompactSpace (E : Type*) [NormedAddCommGroup E] [N
   haveI : ProperSpace E := FiniteDimensional.proper ℝ E
   infer_instance
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem earlyRaw_compact_between
     {K U : Set (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k)))}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
     ∃ W, IsCompact W ∧ K ⊆ interior W ∧ W ⊆ U := by
   haveI : LocallyCompactSpace X := finDim_locallyCompactSpace X
-  haveI : LocallyCompactSpace (S →L[ℝ] CriticalEmbedding.E k) := finDim_locallyCompactSpace _
-  haveI : LocallyCompactSpace (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k) := finDim_locallyCompactSpace _
+  haveI : LocallyCompactSpace (S →L[ℝ] CriticalEmbedding.E k) :=
+    finDim_locallyCompactSpace (S →L[ℝ] CriticalEmbedding.E k)
+  haveI : LocallyCompactSpace (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k) :=
+    finDim_locallyCompactSpace (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k)
   exact exists_compact_between hK hU hKU
 
 set_option maxHeartbeats 1600000 in
@@ -197,9 +200,9 @@ private theorem earlyRaw_quadrature_step {d : ℕ}
     ∃ L > 0, ∀ x ∈ H, ∀ a ∈ Icc (0 : ℝ) rad, ∀ θ : b,
       let mark := fun η : b => F (x, shift x + a • η.val)
       ‖ν.real univ • mark θ - ∫ η, mark η ∂ν‖ ≤ (2 * L * a) * ν.real univ := by
-  haveI : CompleteSpace (StrongDual ℝ Model) := FiniteDimensional.complete ℝ _
-  haveI : CompleteSpace S := FiniteDimensional.complete ℝ S
-  haveI : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace (StrongDual ℝ Model) := FiniteDimensional.complete ℝ _
+  have : CompleteSpace S := FiniteDimensional.complete ℝ S
+  have : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℝ _
   exact native_radial_column_quadrature F guard opened regular H cH b cb μ₀ shift actual rad maps
 
 private theorem earlyRaw_maps_step {α : Type*} {d : ℕ} {G : Set (α × NativeMarkSource 96 d)}
@@ -224,37 +227,70 @@ private theorem earlyRaw_reg (site : ↥ctx.templates.sites) (tag : ↥(ctx.temp
       ((contDiffOn_const (c := (1 : ℝ))).prodMk smooth.2.2.2)).prodMk
     ((smooth.1 0).prodMk (smooth.1 1))).prodMk (((smooth.2.1 0).prodMk (smooth.2.1 1)).prodMk smooth.2.2.1))
 
-/-- Stage 1a: early raw radial quadrature per `(site, tag)`. -/
-def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)) :=
-  let lab := ctx.templates.labelAt tag.val.val false
-  let c := ctx.facts.cell ctx.index lab
-  let center := ctx.facts.centers ctx.index lab.val
-  let proto := (ctx.templates.anchor tag.val.val false).val.2
-  let b := ctx.L ctx.i₀ 1 lab.val.val c.d
-  let μ₀ := ctx.μ ctx.i₀ 1 lab.val.val c.d
-  letI : μ₀.IsAddHaarMeasure := ctx.haar _ _ _ _
-  let Par := X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))
-  let input := fun w : Par => ((w.1, proto), w.2)
-  let padSite := ctx.ray.choose ∩ tsupport (ctx.templates.part site)
-  let compactSite : IsCompact padSite := ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
-  let buffer := earlyRaw_compact_between compactSite (ctx.templates.info.2.2 site).1
+/-- Compact intermediate buffer between `ray ∩ tsupport (part site)` and `templates.region site`. -/
+theorem earlyRaw_buffer (site : ↥ctx.templates.sites) :
+    ∃ W : Set (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))),
+      IsCompact W ∧ (ctx.ray.choose ∩ tsupport (ctx.templates.part site)) ⊆ interior W ∧
+      W ⊆ ctx.templates.region site := by
+  have compactSite : IsCompact (ctx.ray.choose ∩ tsupport (ctx.templates.part site)) :=
+    ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
+  exact earlyRaw_compact_between compactSite (ctx.templates.info.2.2 site).1
     (fun _ hp => ctx.templates.info.1 site hp.2)
+
+/-- Opaque radial quadrature existence on `earlyRaw_buffer site`. -/
+theorem earlyRaw_priced (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)) :
+    let lab := ctx.templates.labelAt tag.val.val false
+    let c := ctx.facts.cell ctx.index lab
+    let center := ctx.facts.centers ctx.index lab.val
+    let proto := (ctx.templates.anchor tag.val.val false).val.2
+    let b := ctx.L ctx.i₀ 1 lab.val.val c.d
+    let μ₀ := ctx.μ ctx.i₀ 1 lab.val.val c.d
+    let Par := X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))
+    let input := fun w : Par => ((w.1, proto), w.2)
+    let face := fun p => center.chart (1, c.angle p)
+    let material := fun p => ((face p, (c.right p 0, c.right p 1)), ((c.left p 0, c.left p 1), c.hessian p))
+    ∃ L > 0, ∀ w ∈ (ctx.earlyRaw_buffer site).choose, ∀ a ∈ Icc (0 : ℝ) c.scale, ∀ θ : b,
+      let mark := fun η : b => material (input w, c.sectionPoint (input w) + a • η.val)
+      ‖(compactMaterialHaar b μ₀).real univ • mark θ - ∫ η, mark η ∂compactMaterialHaar b μ₀‖ ≤
+        (2 * L * a) * (compactMaterialHaar b μ₀).real univ := by
+  intro lab c center proto b μ₀ Par input face material
+  haveI : μ₀.IsAddHaarMeasure := ctx.haar _ _ _ _
+  have buffer := ctx.earlyRaw_buffer site
   let H := input '' buffer.choose
-  let cH : IsCompact H := buffer.choose_spec.1.image ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)
-  let actual : ∀ v ∈ H, ContinuousWithinAt c.sectionPoint H v := fun v hv => by
+  have cH : IsCompact H := buffer.choose_spec.1.image ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)
+  have actual : ∀ v ∈ H, ContinuousWithinAt c.sectionPoint H v := fun v hv => by
     obtain ⟨w, hw, rfl⟩ := hv
     exact ((ctx.templates.info.2.2 site).2.2.2.2 tag false w (buffer.choose_spec.2.2 hw)).1.2.1.continuousAt.continuousWithinAt
-  let maps : ∀ v ∈ H, ∀ r ∈ Icc (0 : ℝ) c.scale, ∀ θ ∈ b, (v, c.sectionPoint v + r • θ) ∈ c.guard :=
+  have maps : ∀ v ∈ H, ∀ r ∈ Icc (0 : ℝ) c.scale, ∀ θ ∈ b, (v, c.sectionPoint v + r • θ) ∈ c.guard :=
     fun v hv r hr θ hθ => by
       obtain ⟨w, hw, rfl⟩ := hv
       have act := ((ctx.templates.info.2.2 site).2.2.2.2 tag false w (buffer.choose_spec.2.2 hw)).1
       exact earlyRaw_maps_step act.1 (fun r' pos le θ' hθ' => (act.2.2.2.2.2.2.2.2.2.2.2.2.2 r' pos le).1 hθ') hr hθ
-  let face := fun p => center.chart (1, c.angle p)
-  let material := fun p => ((face p, (c.right p 0, c.right p 1)), ((c.left p 0, c.left p 1), c.hessian p))
-  let priced := earlyRaw_quadrature_step material c.guard (ctx.facts.guards ctx.index lab).1
+  obtain ⟨L, hLpos, hL⟩ := earlyRaw_quadrature_step material c.guard (ctx.facts.guards ctx.index lab).1
     (ctx.earlyRaw_reg site tag) H cH b (ctx.compactBody _ _ _ _) μ₀ c.sectionPoint actual c.scale maps
-  let raw := fun (w : Par) (hw : w ∈ buffer.choose) => priced.choose_spec.2 (input w) ⟨w, hw, rfl⟩
-  And.intro buffer (And.intro priced.choose_spec.1 raw)
+  exact ⟨L, hLpos, fun w hw => hL (input w) ⟨w, hw, rfl⟩⟩
+
+/-- Stage 1a: early raw radial quadrature per `(site, tag)`. -/
+theorem earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)) :
+    let lab := ctx.templates.labelAt tag.val.val false
+    let c := ctx.facts.cell ctx.index lab
+    let center := ctx.facts.centers ctx.index lab.val
+    let proto := (ctx.templates.anchor tag.val.val false).val.2
+    let b := ctx.L ctx.i₀ 1 lab.val.val c.d
+    let μ₀ := ctx.μ ctx.i₀ 1 lab.val.val c.d
+    let Par := X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))
+    let input := fun w : Par => ((w.1, proto), w.2)
+    let face := fun p => center.chart (1, c.angle p)
+    let material := fun p => ((face p, (c.right p 0, c.right p 1)), ((c.left p 0, c.left p 1), c.hessian p))
+    (∃ W : Set Par, IsCompact W ∧ (ctx.ray.choose ∩ tsupport (ctx.templates.part site)) ⊆ interior W ∧
+      W ⊆ ctx.templates.region site) ∧
+    (0 < (ctx.earlyRaw_priced site tag).choose ∧
+      ∀ w ∈ (ctx.earlyRaw_buffer site).choose, ∀ a ∈ Icc (0 : ℝ) c.scale, ∀ θ : b,
+        let mark := fun η : b => material (input w, c.sectionPoint (input w) + a • η.val)
+        ‖(compactMaterialHaar b μ₀).real univ • mark θ - ∫ η, mark η ∂compactMaterialHaar b μ₀‖ ≤
+          (2 * (ctx.earlyRaw_priced site tag).choose * a) * (compactMaterialHaar b μ₀).real univ) :=
+  And.intro (ctx.earlyRaw_buffer site)
+    (And.intro (ctx.earlyRaw_priced site tag).choose_spec.1 (ctx.earlyRaw_priced site tag).choose_spec.2)
 
 -- Lightweight per-site accessors on 1-node `templates`/`facts`
 abbrev siteT (site : ↥ctx.templates.sites) := ↥(ctx.templates.tags site)
