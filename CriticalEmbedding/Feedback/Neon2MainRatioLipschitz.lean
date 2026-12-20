@@ -101,13 +101,12 @@ theorem posDef_two_by_two_quad_ge_det_div_trace
   have hdet_re : G.det.re = (G 0 0).re * (G 1 1).re - ‖G 0 1‖ ^ 2 := by
     rw [Matrix.det_fin_two, h10, Complex.sub_re, Complex.mul_re, h00_im, h11_im]
     have hc : (G 0 1 * star (G 0 1)).re = ‖G 0 1‖ ^ 2 := by
-      rw [Complex.star_def, Complex.mul_conj]
+      rw [Complex.star_def, Complex.mul_conj']
       norm_cast
     rw [hc]; ring
   refine ⟨div_pos hdet_pos htr_pos, fun v ↦ ?_⟩
   have hnorm_sq : ‖v‖ ^ 2 = ‖v 0‖ ^ 2 + ‖v 1‖ ^ 2 := by
     rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two]
-    simp only [Real.norm_eq_abs, sq_abs]
   have hdiag_term (z : ℂ) (d : ℂ) (hd : d.im = 0) :
       (star z * (d * z)).re = d.re * ‖z‖ ^ 2 := by
     have h1 : star z * (d * z) = d * (star z * z) := by ring
@@ -117,8 +116,8 @@ theorem posDef_two_by_two_quad_ge_det_div_trace
   have hcross_term (x y c : ℂ) :
       (star x * (c * y) + star y * (star c * x)).re = 2 * (star x * c * y).re := by
     have hstar : star y * (star c * x) = star (star x * c * y) := by
-      simp only [star_mul, star_star]; ring
-    rw [hstar, Complex.add_re, Complex.star_def, Complex.conj_re]
+      simp only [star_mul, star_star]
+    rw [hstar, ← mul_assoc, Complex.add_re, Complex.star_def, Complex.conj_re]
     ring
   have hquad : (star (fun i : Fin 2 ↦ v i) ⬝ᵥ G *ᵥ (fun i : Fin 2 ↦ v i)).re =
       (G 0 0).re * ‖v 0‖ ^ 2 + (G 1 1).re * ‖v 1‖ ^ 2 + 2 * (star (v 0) * G 0 1 * v 1).re := by
@@ -151,11 +150,10 @@ private theorem det_div_trace_continuousOn :
   let S_pos : Set (Matrix (Fin 2) (Fin 2) ℂ) := {G | G.PosDef}
   have hentry (i j : Fin 2) : ContinuousOn (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ G i j) S_pos :=
     ((continuous_apply j).comp (continuous_apply i)).continuousOn
-  have hdet : ContinuousOn (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ G.det.re) S_pos := by
-    have heq : (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ G.det) = fun G ↦ G 0 0 * G 1 1 - G 0 1 * G 1 0 :=
-      funext fun G ↦ Matrix.det_fin_two G
-    exact Complex.continuous_re.comp_continuousOn
-      (by rw [heq]; exact ((hentry 0 0).mul (hentry 1 1)).sub ((hentry 0 1).mul (hentry 1 0)))
+  have hdet : ContinuousOn (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ G.det.re) S_pos :=
+    Complex.continuous_re.comp_continuousOn
+      ((((hentry 0 0).mul (hentry 1 1)).sub ((hentry 0 1).mul (hentry 1 0))).congr
+        fun G _ ↦ Matrix.det_fin_two G)
   have htr : ContinuousOn (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ (G 0 0).re + (G 1 1).re) S_pos :=
     (Complex.continuous_re.comp_continuousOn (hentry 0 0)).add
       (Complex.continuous_re.comp_continuousOn (hentry 1 1))
@@ -182,11 +180,10 @@ private theorem spectralMinus_abs_continuousOn :
     ((continuous_apply j).comp (continuous_apply i)).continuousOn
   have ha : ContinuousOn (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ (G 0 1).im) S_pos :=
     Complex.continuous_im.comp_continuousOn (hentry 0 1)
-  have hd : ContinuousOn (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ G.det.re) S_pos := by
-    have heq : (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ G.det) = fun G ↦ G 0 0 * G 1 1 - G 0 1 * G 1 0 :=
-      funext fun G ↦ Matrix.det_fin_two G
-    exact Complex.continuous_re.comp_continuousOn
-      (by rw [heq]; exact ((hentry 0 0).mul (hentry 1 1)).sub ((hentry 0 1).mul (hentry 1 0)))
+  have hd : ContinuousOn (fun G : Matrix (Fin 2) (Fin 2) ℂ ↦ G.det.re) S_pos :=
+    Complex.continuous_re.comp_continuousOn
+      ((((hentry 0 0).mul (hentry 1 1)).sub ((hentry 0 1).mul (hentry 1 0))).congr
+        fun G _ ↦ Matrix.det_fin_two G)
   exact (continuousOn_const.mul (ha.sub (((ha.pow 2).add hd).sqrt))).abs
 
 private theorem sqrt_trace_continuousOn :
@@ -425,7 +422,7 @@ theorem cell_halfRadius_ratio_and_transport_bounds
   obtain ⟨L_nn, hLip⟩ := exists_lipschitzOn_compact_of_contDiffAt rateMap hKbase_comp hrate_c1
   -- Refine Stage-A outputs, then construct Stage-B/C (`M_minus, c_U, M_U`) on `domI`!
   refine ⟨M_H_mat, (L_nn : ℝ), hMH_pos, L_nn.coe_nonneg, ?_, ?_, ?_⟩
-  · intro z hz w hw scale hscale t ht α hα i l
+  · intro z hz w hw scale hscale t ht α hα pt i l
     exact hMH_bd (w, (scale, t), α) ⟨hsum_mem z hz w hw, ⟨hscale, ht⟩, hα⟩ i l
   · intro z₁ z₂ hz₁ hz₂ w₁ w₂ hw₁ hw₂ s₁ hs₁ s₂ hs₂ t₁ ht₁ t₂ ht₂
     have hq₁ : (w₁, s₁ • t₁) ∈ K_base := ⟨hsum_mem z₁ hz₁ w₁ hw₁, ⟨(s₁, t₁), ⟨hs₁, ht₁⟩, rfl⟩⟩

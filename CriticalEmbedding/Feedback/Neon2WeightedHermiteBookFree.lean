@@ -105,6 +105,132 @@ def weightedPrestateCerr
   (max 0 (registeredTerminalReaderPrice j (ownerResidualPrice n grade₀ B_row I_row (freq : ℝ)) *
     (2 * registeredTerminalDrive cost_d feed_d (depth + 1) * C_row_u * (srcCoeff : ℝ)))).toNNReal
 
+/-- Closed pre-state grid helper for `Neon2WeightedHermiteBookFree` (eliminates duplicate `let` unfolding). -/
+abbrev weightedDoubleGrid (n : ℕ) (M : Type uM)
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) :=
+  (exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
+    (qFrame := criticalDim n - n) (Vg := StressCoordinateModel n) floor cap_ang hfloor hcap_ang).choose
+
+/-- Closed pre-state gate constant `Cχ` (avoids `let` of `Prop` type triggering Lean 4.35 `let-to-have`). -/
+abbrev weightedGateCχ (n : ℕ) (M : Type uM)
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
+    (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) : ℝ :=
+  (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
+    (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+      (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
+      (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+      (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose
+
+/-- Closed pre-state delayed-Hermite iteration triple `(cost_d, feed_d, C_prof_max)`. -/
+abbrev weightedIterCostD {n : ℕ} {M : Type uM}
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
+    (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left : ℝ)
+    (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang)
+    (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hβ0 : 0 ≤ Bβ)
+    (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left) :
+    Fin (2 * nativeGridFeedbackDepth n r + 1 + 1) → ℝ :=
+  (exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
+    j r (2 * nativeGridFeedbackDepth n r + 1)
+    (max 7 (max 1 (historyProfileMoments par))) (max 1 (historyProfileMoments par))
+    (max (grade_hi + 3) P_out) (by have := nativeGridFeedbackDepth_ge_one n r; omega)
+    (le_max_left 7 _) (le_max_right 7 _) (by omega)
+    floor cap_ang B_row I_row (freq : ℝ) Bβ cG G₀
+    (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
+    B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
+    hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
+    (zero_le_one.trans (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
+      (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+        (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
+        (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+        (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose_spec.1)
+    hBg0 hBc0 hBl0 (by positivity)).choose
+
+abbrev weightedIterFeedD {n : ℕ} {M : Type uM}
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
+    (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left : ℝ)
+    (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang)
+    (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hβ0 : 0 ≤ Bβ)
+    (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left) :
+    Fin (2 * nativeGridFeedbackDepth n r + 1 + 1) → ℝ :=
+  (exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
+    j r (2 * nativeGridFeedbackDepth n r + 1)
+    (max 7 (max 1 (historyProfileMoments par))) (max 1 (historyProfileMoments par))
+    (max (grade_hi + 3) P_out) (by have := nativeGridFeedbackDepth_ge_one n r; omega)
+    (le_max_left 7 _) (le_max_right 7 _) (by omega)
+    floor cap_ang B_row I_row (freq : ℝ) Bβ cG G₀
+    (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
+    B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
+    hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
+    (zero_le_one.trans (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
+      (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+        (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
+        (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+        (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose_spec.1)
+    hBg0 hBc0 hBl0 (by positivity)).choose_spec.choose
+
+abbrev weightedIterCprofMax {n : ℕ} {M : Type uM}
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (r grade_hi P_out : ℕ) (par : PhysicalFeedbackParameters n r)
+    (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left : ℝ)
+    (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang)
+    (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hβ0 : 0 ≤ Bβ)
+    (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left) : ℝ :=
+  (exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
+    j r (2 * nativeGridFeedbackDepth n r + 1)
+    (max 7 (max 1 (historyProfileMoments par))) (max 1 (historyProfileMoments par))
+    (max (grade_hi + 3) P_out) (by have := nativeGridFeedbackDepth_ge_one n r; omega)
+    (le_max_left 7 _) (le_max_right 7 _) (by omega)
+    floor cap_ang B_row I_row (freq : ℝ) Bβ cG G₀
+    (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
+    B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
+    hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
+    (zero_le_one.trans (prestate_nested_gate_jet_price n (2 * nativeGridFeedbackDepth n r + 1)
+      (fun m : ℕ ↦ registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+        (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
+        (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+        (2 * nativeGridFeedbackDepth n r + 1 + 1 - m))).choose_spec.1)
+    hBg0 hBc0 hBl0 (by positivity)).choose_spec.choose_spec.choose
+
+/-- Book-dependent source rate helper (no nested `let` inside `∀`). -/
+abbrev weightedBookSrc {n q : ℕ} {M : Type uM} {idx : Type uIdx}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
+    [Fintype idx] [DecidableEq idx]
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (r m₀ : ℕ) (i : Fin 3)
+    (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts) : ForcingSeedRate :=
+  ((prepaidGridBook (κ := (ℕ ⊕ ℕ)) («ι» := idx) (q := q) (M := M)
+    j dual basis m₀ (nativeGridFeedbackDepth n r) (fun t : Fin 3 ↦ (rawRates t).buffered)
+    (costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀)
+    (nativeGridCountRate idx n)).1 i).positiveRate
+
+/-- Book-dependent terminal error exponent helper (no nested `let` inside `∀`). -/
+abbrev weightedGammaErr {n q : ℕ} {M : Type uM} {idx : Type uIdx}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
+    [Fintype idx] [DecidableEq idx]
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ (CriticalEmbedding.E n)))
+    (basis : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
+    (r m₀ : ℕ) (i : Fin 3) (par : PhysicalFeedbackParameters n r)
+    (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts) : ℝ :=
+  registeredTerminalLateExponent par (2 * nativeGridFeedbackDepth n r + 1) -
+    ((weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook).loss : ℝ) * (par.β + par.η) -
+    (3 * (i.val : ℝ) / 2) * (1 / 16 : ℝ)
+
 private theorem raw_driven_weighted_ownerSolve_core
     (j : S₀ ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
@@ -152,15 +278,10 @@ private theorem raw_driven_weighted_ownerSolve_core
     (hbeta : ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ)
     {ord : ℕ} {t_row R₀ R_B F₀ E₀ : ℝ}
     (hord :
-      let depthG := nativeGridFeedbackDepth n r
-      let depth := 2 * depthG + 1
-      let G_ord := max (grade_hi + 3) P_out
-      let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
-        (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
-      let grid := dbl.choose
-      let M_ann := max 1 (historyProfileMoments par)
-      let N_ord := max 7 M_ann
-      registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - 0) + 1 ≤ ord)
+      registeredPrimaryOrder (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+        (registeredPrimarySectionSlots (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang))
+        (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+        (2 * nativeGridFeedbackDepth n r + 1 + 1 - 0) + 1 ≤ ord)
     (paid : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
     (w : Pos) (fitW : (w : ℝ) ≤ 2 * t_row)
     (scaleW : (w : ℝ) = 33 * site.amplitude ^ (blockExponent r / 2 - blockExponent r / 640) / 128)
@@ -198,86 +319,62 @@ private theorem raw_driven_weighted_ownerSolve_core
       (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)).2
       (P.window ∩ (site.chart o).target))
     (hRjet_pt_d :
-      let depthG := nativeGridFeedbackDepth n r
-      let depth := 2 * depthG + 1
-      let G_ord := max (grade_hi + 3) P_out
-      let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
-        (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
-      let grid := dbl.choose
-      let M_ann := max 1 (historyProfileMoments par)
-      let N_ord := max 7 M_ann
-      let rect := registeredPrimaryRectangles grid N_ord G_ord (depth + 1)
-      let P_req := max P_out ((rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.fst)
-      let L₂ := (rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.snd
-      let rates := fun t : Fin 3 ↦ (rawRates t).buffered
-      let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
-      let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
-        j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
-      let src := (book.1 i).positiveRate
-      let d : Pos := ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-      let L := site.withMaterialPhases phase wave
-      let extended := quarticFoldedSourceRows j (U.carriers (L.phase o) (L.wavelength o))
-        (V.carriers (L.phase o) (L.wavelength o)) (Z.carriers (L.phase o) (L.wavelength o))
-        (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)
-      let src_val := src.value site.amplitude site.δ (par.β + par.η) i.val
       ∀ x ∈ tsupport (G.ownerMask (mixedGridCell G.labels a) o),
-        ForcingJet L₂ d (P.window ∩ (site.chart o).target) {x} extended.1
-          (C_row * src_val / (1 + dist x c / (d : ℝ)) ^ P_req))
+        ForcingJet
+          ((registeredPrimaryRectangles (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+            (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+            (2 * nativeGridFeedbackDepth n r + 1 + 1) ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.snd)
+          ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          (P.window ∩ (site.chart o).target) {x}
+          (quarticFoldedSourceRows j
+            (U.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+            (V.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+            (Z.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+            (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)).1
+          (C_row * (weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook).value site.amplitude site.δ (par.β + par.η) i.val /
+            (1 + dist x c / Real.sqrt (site.amplitude ^ x_exp)) ^
+              max P_out ((registeredPrimaryRectangles (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+                (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+                (2 * nativeGridFeedbackDepth n r + 1 + 1) ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.fst)))
     (hIjet_pt_d :
-      let depthG := nativeGridFeedbackDepth n r
-      let depth := 2 * depthG + 1
-      let G_ord := max (grade_hi + 3) P_out
-      let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
-        (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
-      let grid := dbl.choose
-      let M_ann := max 1 (historyProfileMoments par)
-      let N_ord := max 7 M_ann
-      let rect := registeredPrimaryRectangles grid N_ord G_ord (depth + 1)
-      let P_req := max P_out ((rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.fst)
-      let L₂ := (rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.snd
-      let rates := fun t : Fin 3 ↦ (rawRates t).buffered
-      let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
-      let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
-        j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
-      let src := (book.1 i).positiveRate
-      let d : Pos := ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-      let L := site.withMaterialPhases phase wave
-      let extended := quarticFoldedSourceRows j (U.carriers (L.phase o) (L.wavelength o))
-        (V.carriers (L.phase o) (L.wavelength o)) (Z.carriers (L.phase o) (L.wavelength o))
-        (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)
-      let src_val := src.value site.amplitude site.δ (par.β + par.η) i.val
       ∀ x ∈ tsupport (G.ownerMask (mixedGridCell G.labels a) o),
-        ForcingJet L₂ d (P.window ∩ (site.chart o).target) {x} extended.2
-          (C_row * src_val / (1 + dist x c / (d : ℝ)) ^ P_req)) :
+        ForcingJet
+          ((registeredPrimaryRectangles (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+            (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+            (2 * nativeGridFeedbackDepth n r + 1 + 1) ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.snd)
+          ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          (P.window ∩ (site.chart o).target) {x}
+          (quarticFoldedSourceRows j
+            (U.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+            (V.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+            (Z.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+            (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)).2
+          (C_row * (weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook).value site.amplitude site.δ (par.β + par.η) i.val /
+            (1 + dist x c / Real.sqrt (site.amplitude ^ x_exp)) ^
+              max P_out ((registeredPrimaryRectangles (weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang)
+                (max 7 (max 1 (historyProfileMoments par))) (max (grade_hi + 3) P_out)
+                (2 * nativeGridFeedbackDepth n r + 1 + 1) ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.fst))) :
     let depthG := nativeGridFeedbackDepth n r
     let depth := 2 * depthG + 1
     let G_ord := max (grade_hi + 3) P_out
-    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
-      (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
-    let grid := dbl.choose
+    let grid := weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang
     let M_ann := max 1 (historyProfileMoments par)
     let N_ord := max 7 M_ann
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
     let rect := registeredPrimaryRectangles grid N_ord G_ord (depth + 1)
     let L₂ := (rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.snd
-    let gateEx := prestate_nested_gate_jet_price n depth hgrade
-    let Cχ := gateEx.choose
-    let iterEx := exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
-      j r depth N_ord M_ann G_ord (by have := nativeGridFeedbackDepth_ge_one n r; omega)
-      (le_max_left 7 M_ann) (le_max_right 7 M_ann) (by dsimp only [G_ord]; omega)
-      floor cap_ang B_row I_row (freq : ℝ) Bβ cG G₀ Cχ B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
-      hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
-      (zero_le_one.trans gateEx.choose_spec.1) hBg0 hBc0 hBl0 (by positivity)
-    let cost_d := iterEx.choose
-    let feed_d := iterEx.choose_spec.choose
-    let C_prof_max := iterEx.choose_spec.choose_spec.choose
-    let rates := fun t : Fin 3 ↦ (rawRates t).buffered
-    let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
-    let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
-      j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
-    let src := (book.1 i).positiveRate
-    let γ_err := registeredTerminalLateExponent par depth - (src.loss : ℝ) * (par.β + par.η) -
-      (3 * (i.val : ℝ) / 2) * (1 / 16 : ℝ)
+    let Cχ := weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang
+    let cost_d := weightedIterCostD.{uM, uHost} (M := M) j r grade_hi P_out par
+      floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+      hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0
+    let feed_d := weightedIterFeedD.{uM, uHost} (M := M) j r grade_hi P_out par
+      floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+      hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0
+    let C_prof_max := weightedIterCprofMax.{uM, uHost} (M := M) j r grade_hi P_out par
+      floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+      hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0
+    let src := weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook
+    let γ_err := weightedGammaErr (q := q) j dual basis atlas win r m₀ i par rawRates costBook
     let grade₀ := quarticFeedbackBase m₀ depthG i
     let K_slow := weightedPrestateKslow j depth grade_hi P_out L₂ B_row I_row freq Bβ cG G₀ Cχ C_row C_prof_max cost_d feed_d
     let C_err := weightedPrestateCerr j depth grade₀ L₂ B_row I_row freq C_row cost_d feed_d src.coefficient
@@ -287,12 +384,23 @@ private theorem raw_driven_weighted_ownerSolve_core
       S.key = key ∧ S.owner = o ∧ S.center = c ∧ S.d = d ∧
       S.room ⊆ (site.chart o).symm '' closedBall c
         (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)) := by
-  intro depthG depth G_ord dbl grid M_ann N_ord hgrade rect L₂ gateEx Cχ iterEx cost_d feed_d C_prof_max
-    rates prices book src γ_err grade₀ K_slow C_err d
+  intro depthG depth G_ord grid M_ann N_ord hgrade rect L₂ Cχ cost_d feed_d C_prof_max
+    src γ_err grade₀ K_slow C_err d
+  let rates := fun t : Fin 3 ↦ (rawRates t).buffered
+  let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+  let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
+    j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
   have hdepthG1 : 1 ≤ depthG := nativeGridFeedbackDepth_ge_one n r
   have hdepth2 : 2 ≤ depth := by dsimp only [depth]; omega
-  have hCχ_gate := gateEx.choose_spec.2
-  obtain ⟨hnc, hnf, hCpmax0, hiter⟩ := iterEx.choose_spec.choose_spec.choose_spec
+  have hCχ_gate := (prestate_nested_gate_jet_price n depth hgrade).choose_spec.2
+  have hIterSpec := (exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
+    j r depth N_ord M_ann G_ord (by have := nativeGridFeedbackDepth_ge_one n r; omega)
+    (le_max_left 7 M_ann) (le_max_right 7 M_ann) (by dsimp only [G_ord]; omega)
+    floor cap_ang B_row I_row (freq : ℝ) Bβ cG G₀ Cχ B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
+    hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
+    (zero_le_one.trans (prestate_nested_gate_jet_price n depth hgrade).choose_spec.1)
+    hBg0 hBc0 hBl0 (by positivity)).choose_spec.choose_spec.choose_spec
+  obtain ⟨hnc, hnf, hCpmax0, hiter⟩ := hIterSpec
   let P_ord := (rect ⟨2, by omega⟩).sup Prod.fst
   let P_req := max P_out P_ord
   let C_row_u : ℝ := (Real.sqrt 2) ^ L₂ * C_row
@@ -336,7 +444,7 @@ private theorem raw_driven_weighted_ownerSolve_core
   have hcb2_sub_w2 : closedBall c (2 * (bχ : ℝ)) ⊆ closedBall c ((w : ℝ) / 2) :=
     closedBall_subset_closedBall h2bχ_lt_w2.le
   have hcb1_sub_cb2 : sample ⊆ closedBall c (2 * (bχ : ℝ)) :=
-    closedBall_subset_closedBall (by linarith [bχ.property])
+    closedBall_subset_closedBall (by linarith only [bχ.property])
   have hcb2_P : closedBall c (2 * (bχ : ℝ)) ⊆ P.window ∩ e.target := hcb2_sub_w2.trans hballP
   have hcb2_win : closedBall c (2 * (bχ : ℝ)) ⊆ P.window := hcb2_P.trans inter_subset_left
   have hcb2_tgt : closedBall c (2 * (bχ : ℝ)) ⊆ e.target := hcb2_P.trans inter_subset_right
@@ -346,7 +454,7 @@ private theorem raw_driven_weighted_ownerSolve_core
   have hO_winM : e.symm '' O_room ⊆ site.window o :=
     (Set.image_mono (hO_cb2.trans hcb2_sub_w2)).trans hballWin
   have hsample_O : sample ⊆ O_room :=
-    fun x hx ↦ mem_ball.mpr ((mem_closedBall.mp hx).trans_lt (by linarith [bχ.property]))
+    fun x hx ↦ mem_ball.mpr ((mem_closedBall.mp hx).trans_lt (by linarith only [bχ.property]))
   have hcompRoom : IsCompact room :=
     (isCompact_closedBall c (bχ : ℝ)).image_of_continuousOn
       (e.continuousOn_symm.mono (hcb1_sub_cb2.trans hcb2_tgt))
@@ -458,6 +566,7 @@ private theorem raw_driven_weighted_ownerSolve_core
     (le_max_right (grade_hi + 3) P_out).trans (hgradeGeG m)
   have hg0_le_hi : grade₀ ≤ grade_hi := hgrade_ge
   have h0_le : grade_hi + 3 ≤ hgrade 0 := hgradeGe 0
+  have hord0 : hgrade 0 + 1 ≤ ord := hord
   have hord_grade₀ : grade₀ + 1 ≤ ord := by omega
   have hG_ge_grade₀ : grade₀ ≤ G_ord := by dsimp only [G_ord]; omega
   obtain ⟨U_edge, V_edge, hUsm, hVsm, hUsupp, hVsupp, hreps, hUsumSupp, hVsumSupp,
@@ -496,7 +605,7 @@ private theorem raw_driven_weighted_ownerSolve_core
       dsimp only [γ_err]
       have h1 : (3 * (i.val : ℝ) / 2) * site.exponent ≤ (3 * (i.val : ℝ) / 2) * (1 / 16 : ℝ) :=
         mul_le_mul_of_nonneg_left hexp16 (by positivity)
-      linarith
+      linarith only [h1]
     have hcoeff_le :
         registeredTerminalReaderPrice j (ownerResidualPrice n grade₀ B_row I_row (freq : ℝ)) *
             (2 * unit_d (depth + 1) * C_row_u * (src.coefficient : ℝ)) ≤ (C_err : ℝ) := by
@@ -526,7 +635,7 @@ private theorem raw_driven_weighted_ownerSolve_core
   have hpow3_ge1 : (1 : ℝ) ≤ site.amplitude ^ (-(3 : ℝ) * par.η) := by
     rw [neg_mul, Real.rpow_neg site.positive.le]
     exact (one_le_inv₀ (Real.rpow_pos_of_pos site.positive _)).mpr
-      (Real.rpow_le_one site.positive.le site.small (by linarith [par.eta_pos]))
+      (Real.rpow_le_one site.positive.le site.small (by linarith only [par.eta_pos]))
   have hmk_pt_O (T_row : X → StrongDual ℝ S₀) (hTsm : ContDiffOn ℝ ∞ T_row (P.window ∩ e.target))
       (hTvan : ∀ y, ψ y = 0 → T_row y = 0)
       (hT_pt : ∀ x ∈ tsupport ψ, ForcingJet L₂ d (P.window ∩ e.target) {x} T_row
@@ -580,8 +689,10 @@ private theorem raw_driven_weighted_ownerSolve_core
       registeredTerminalDrive_mul_right cost_d feed_d (C_row_u * src_val) m.val
     have h2 : registeredTerminalDrive cost_d feed_eff m.val = unit_d m.val * (C_prof_max * C_row_u) :=
       registeredTerminalDrive_mul_right cost_d feed_d (C_prof_max * C_row_u) m.val
-    dsimp only [edgeBill, feed_M, feed_eff]
-    rw [h1, h2]; ring
+    dsimp only [edgeBill]
+    rw [h1, h2]
+    dsimp only [feed_M, feed_eff]
+    ring
   have hcut_O : ∀ m : Fin (depth + 1), ForcingJet (hgrade m.val + 1) bχ O_room O_room (gate m.val) Cχ :=
     fun m ↦ by
       simpa only [div_self bχ.property.ne', max_self, one_pow, one_mul] using
@@ -732,9 +843,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     let depthG := nativeGridFeedbackDepth n r
     let depth := 2 * depthG + 1
     let G_ord := max (grade_hi + 3) P_out
-    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
-      (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
-    let grid := dbl.choose
+    let grid := weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang
     let M_ann := max 1 (historyProfileMoments par)
     let N_ord := max 7 M_ann
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
@@ -744,13 +853,6 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     ∃ (K_slow : ℝ≥0) (entryCap : Pos),
       ∀ (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
         (_hparBook : pricedGridParameters (κ := Key) (q := q) j dual basis atlas win r m₀ rawRates costBook = par),
-        let rates := fun t : Fin 3 ↦ (rawRates t).buffered
-        let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
-        let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
-          j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
-        let src := (book.1 i).positiveRate
-        let γ_err := registeredTerminalLateExponent par depth - (src.loss : ℝ) * (par.β + par.η) -
-          (3 * (i.val : ℝ) / 2) * (1 / 16 : ℝ)
         ∃ C_err : ℝ≥0,
           ∀ (site : MixedPhysicalSite Key idx n M)
             (hatlas : site.atlas = atlas) (hwin : site.window = win.window)
@@ -806,48 +908,68 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
                 closedBall (nativeGridCenter (origin (G.origin (mixedGridCell G.labels a))) meshGrid
                   (cellIdx (mixedGridCell G.labels a)))
                   ((R_harm : ℝ) * (meshGrid : ℝ) * site.amplitude ^ (-par.β))),
-            let e := site.chart o
-            let L := site.withMaterialPhases phase wave
-            let d : Pos := ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-            let row := Finsupp.single key k
-            let kU := U.carriers (L.phase o) (L.wavelength o)
-            let kV := V.carriers (L.phase o) (L.wavelength o)
-            let kZ := Z.carriers (L.phase o) (L.wavelength o)
-            let extended := quarticFoldedSourceRows j kU kV kZ e e row i (G.ownerMask (mixedGridCell G.labels a) o)
-            let src_val := src.value site.amplitude site.δ (par.β + par.η) i.val
-            ContDiffOn ℝ ∞ extended.1 (P.window ∩ e.target) →
-            ContDiffOn ℝ ∞ extended.2 (P.window ∩ e.target) →
+            ContDiffOn ℝ ∞ (quarticFoldedSourceRows j
+              (U.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+              (V.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+              (Z.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+              (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)).1
+              (P.window ∩ (site.chart o).target) →
+            ContDiffOn ℝ ∞ (quarticFoldedSourceRows j
+              (U.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+              (V.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+              (Z.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+              (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)).2
+              (P.window ∩ (site.chart o).target) →
             (∀ x ∈ tsupport (G.ownerMask (mixedGridCell G.labels a) o),
-              ForcingJet L₂ d (P.window ∩ e.target) {x} extended.1
-                (C_row * src_val / (1 + dist x c / (d : ℝ)) ^ P_req)) →
+              ForcingJet L₂ ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+                (P.window ∩ (site.chart o).target) {x}
+                (quarticFoldedSourceRows j
+                  (U.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+                  (V.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+                  (Z.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+                  (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)).1
+                (C_row * (weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook).value site.amplitude site.δ (par.β + par.η) i.val /
+                  (1 + dist x c / Real.sqrt (site.amplitude ^ x_exp)) ^ P_req)) →
             (∀ x ∈ tsupport (G.ownerMask (mixedGridCell G.labels a) o),
-              ForcingJet L₂ d (P.window ∩ e.target) {x} extended.2
-                (C_row * src_val / (1 + dist x c / (d : ℝ)) ^ P_req)) →
+              ForcingJet L₂ ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+                (P.window ∩ (site.chart o).target) {x}
+                (quarticFoldedSourceRows j
+                  (U.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+                  (V.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+                  (Z.carriers ((site.withMaterialPhases phase wave).phase o) ((site.withMaterialPhases phase wave).wavelength o))
+                  (site.chart o) (site.chart o) (Finsupp.single key k) i (G.ownerMask (mixedGridCell G.labels a) o)).2
+                (C_row * (weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook).value site.amplitude site.δ (par.β + par.η) i.val /
+                  (1 + dist x c / Real.sqrt (site.amplitude ^ x_exp)) ^ P_req)) →
             ∃ S : WeightedRawDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates costBook
-              origin meshGrid cellIdx R_harm grade_hi P_out freq K_slow C_err γ_err a,
-              S.key = key ∧ S.owner = o ∧ S.center = c ∧ S.d = d ∧
+              origin meshGrid cellIdx R_harm grade_hi P_out freq K_slow C_err
+              (weightedGammaErr (q := q) j dual basis atlas win r m₀ i par rawRates costBook) a,
+              S.key = key ∧ S.owner = o ∧ S.center = c ∧
+              S.d = ⟨Real.sqrt (site.amplitude ^ x_exp), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ ∧
               S.room ⊆ (site.chart o).symm '' closedBall c
                 (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)) := by
-  intro depthG depth G_ord dbl grid M_ann N_ord hgrade rect P_req L₂
-  let gateEx := prestate_nested_gate_jet_price n depth hgrade
-  let Cχ := gateEx.choose
-  let iterEx := exists_finite_delayed_hermite_iteration_weighted.{uM, uHost, 0} (M := M)
-    j r depth N_ord M_ann G_ord (by have := nativeGridFeedbackDepth_ge_one n r; omega)
-    (le_max_left 7 M_ann) (le_max_right 7 M_ann) (by dsimp only [G_ord]; omega)
-    floor cap_ang B_row I_row (freq : ℝ) Bβ cG G₀ Cχ B_gram B_comp B_left (128 * Real.sqrt 2 / 33 : ℝ)
-    hfloor hcap_ang hB0 hI0 (NNReal.coe_nonneg freq) hβ0 hcG hG₀
-    (zero_le_one.trans gateEx.choose_spec.1) hBg0 hBc0 hBl0 (by positivity)
-  let cost_d := iterEx.choose
-  let feed_d := iterEx.choose_spec.choose
-  let C_prof_max := iterEx.choose_spec.choose_spec.choose
-  refine ⟨weightedPrestateKslow j depth grade_hi P_out L₂ B_row I_row freq Bβ cG G₀ Cχ C_row C_prof_max cost_d feed_d,
+  intro depthG depth G_ord grid M_ann N_ord hgrade rect P_req L₂
+  exact ⟨weightedPrestateKslow j depth grade_hi P_out L₂ B_row I_row freq Bβ cG G₀
+      (weightedGateCχ.{uM, uHost} n M r grade_hi P_out par floor cap_ang hfloor hcap_ang)
+      C_row
+      (weightedIterCprofMax.{uM, uHost} (M := M) j r grade_hi P_out par
+        floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+        hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0)
+      (weightedIterCostD.{uM, uHost} (M := M) j r grade_hi P_out par
+        floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+        hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0)
+      (weightedIterFeedD.{uM, uHost} (M := M) j r grade_hi P_out par
+        floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+        hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0),
     prestateWeightedBallRoomEntry n R_supp hRsupp1 r (quarticFeedbackBase m₀ depthG i) B_row I_row,
     fun rawRates costBook hparBook =>
-      ⟨weightedPrestateCerr j depth (quarticFeedbackBase m₀ depthG i) L₂ B_row I_row freq C_row cost_d feed_d
-        ((prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M) j dual basis m₀ depthG
-          (fun t : Fin 3 ↦ (rawRates t).buffered)
-          (costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀)
-          (nativeGridCountRate idx n)).1 i).positiveRate.coefficient,
+      ⟨weightedPrestateCerr j depth (quarticFeedbackBase m₀ depthG i) L₂ B_row I_row freq C_row
+        (weightedIterCostD.{uM, uHost} (M := M) j r grade_hi P_out par
+          floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+          hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0)
+        (weightedIterFeedD.{uM, uHost} (M := M) j r grade_hi P_out par
+          floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
+          hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0)
+        (weightedBookSrc (q := q) j dual basis atlas win r m₀ i rawRates costBook).coefficient,
        fun site hatlas hwin hexp16 henter rim phase wave G origin meshGrid cellIdx a
          o key k hk_pos hk_le horient x_exp hband hwave hdelta P metricEq stress
          j_slot c hc t cond hfreq hbeta hord paid w fitW scaleW registered geo
