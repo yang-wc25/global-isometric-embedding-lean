@@ -243,7 +243,96 @@ theorem reserve_of_physical_opening_from_scalar
   exact reserve_of_physical_opening W C cot nat polar squareRead plane p u τ sign r₀ selected
     injective opened pair tables compat test keep good
 
+omit [FiniteDimensional ℝ E₀] in
+/-- Flat 1-constructor bundle of the ordinary opening reserve witness so callers
+can unpack all fields in one `Nonempty.elim` without nested `rcases` or monolithic
+kernel `isDefEq` across 18 existential/conjunction layers. -/
+structure OrdinaryReserveWitness
+    (tables : X → (Fin 2 → X) → (Fin 2 → Y) → Rows × Rows)
+    (test : ↥Tang → Prop → Prop) where
+  ψ : ℝ × ℝ → ↥Tang
+  r : ℝ × ℝ → Fin 2 → X
+  l : ℝ × ℝ → Fin 2 → Y
+  d₂ : Two
+  hd₂ : d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1
+  center : ∀ t, u + (ψ (0, t) : X) = u ∧ r (0, t) = r₀
+  a₀ : Fin 96 → ℝ
+  c₀ : Fin 96 → ℝ
+  c₁ : Fin 96 → ℝ
+  gainRadius : ℝ
+  gain : ℝ
+  ind : LinearIndependent ℝ ![a₀, c₀]
+  hgr : 0 < gainRadius
+  hg : 0 < gain
+  low : ∀ t : ℝ, |t| ≤ gainRadius → ∀ v : Fin 2 → ℝ, ‖v‖ = 1 →
+    gain ≤ ‖∑ i, v i • ![a₀, c₀ + t • c₁] i‖
+  hl : ∀ t : ℝ,
+    let ref := fun i => R (selected i)
+    l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i]
+  hball : ∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) gainRadius,
+    ContDiffAt ℝ ∞ ψ y ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+      (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+      (∀ i, cot (r y i) ∈ (rightAt W C (u + (ψ y : X))).map cot.toLinearMap) ∧
+      ∀ i η, polar (cot (u + (ψ y : X))) η (nat ((R).symm (l y i))) = 0
+  hres : ∀ α : ℝ, 0 < α →
+    OriginalOpeningReserve
+      (fun y => (tables (u + (ψ y : X)) (r y) (l y)).1)
+      (fun y => (tables (u + (ψ y : X)) (r y) (l y)).2)
+      ![Pi.single 0 (1 : ℝ), d₂]
+      (fun y => test (ψ y)
+        (u + (ψ y : X) ∈ plane ∧ p (u + (ψ y : X)) = 1 ∧
+          0 < sign * squareRead (cot (u + (ψ y : X))) (nat τ) ∧
+          finrank ℝ ((rightAt W C (u + (ψ y : X))).map cot.toLinearMap) = 2 ∧
+          (∀ i, cot (r y i) ∈ (rightAt W C (u + (ψ y : X))).map cot.toLinearMap) ∧
+          (∀ η, η ∈ (rightAt W C (u + (ψ y : X))).map cot.toLinearMap ↔
+            ∀ Q : K, polar (cot (u + (ψ y : X))) η Q = 0) ∧
+          (∀ i η, polar (cot (u + (ψ y : X))) η (nat ((R).symm (l y i))) = 0) ∧
+          Surjective (intrinsicTerminalSchur W Tang C (u + (ψ y : X)))))
+      (min α gainRadius)
+
+omit [FiniteDimensional ℝ E₀] in
+/-- Package `reserve_of_physical_opening_from_scalar` into a flat
+`OrdinaryReserveWitness`. -/
+theorem reserve_witness_of_physical_opening_from_scalar
+    (injective : Injective nat)
+    (opened : physicalOpeningReadings W C cot nat polar squareRead plane p u τ sign r₀ selected)
+    (pair : (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ))
+    (tables : X → (Fin 2 → X) → (Fin 2 → Y) → Rows × Rows)
+    {S : Type*} (read : Y → S) (row : I → X → S → ℝ) (speed : I → X → X → S → ℝ)
+    (original : Fin 96 → S)
+    (same : ∀ t, read (R (selected t)) = original t)
+    (hlin :
+      (∀ i u₁ u₂ l, row i (u₁ + u₂) (read l) = row i u₁ (read l) + row i u₂ (read l)) ∧
+      (∀ i (c : ℝ) u l, row i (c • u) (read l) = c * row i u (read l)) ∧
+      (∀ i u l₁ l₂, row i u (read (l₁ + l₂)) = row i u (read l₁) + row i u (read l₂)) ∧
+      (∀ i (c : ℝ) u l, row i u (read (c • l)) = c * row i u (read l)) ∧
+      (∀ i ξ₁ ξ₂ v l, speed i (ξ₁ + ξ₂) v (read l) = speed i ξ₁ v (read l) + speed i ξ₂ v (read l)) ∧
+      (∀ i (c : ℝ) ξ v l, speed i (c • ξ) v (read l) = c * speed i ξ v (read l)) ∧
+      (∀ i ξ v₁ v₂ l, speed i ξ (v₁ + v₂) (read l) = speed i ξ v₁ (read l) + speed i ξ v₂ (read l)) ∧
+      (∀ i (c : ℝ) ξ v l, speed i ξ (c • v) (read l) = c * speed i ξ v (read l)) ∧
+      (∀ i ξ v l₁ l₂, speed i ξ v (read (l₁ + l₂)) = speed i ξ v (read l₁) + speed i ξ v (read l₂)) ∧
+      (∀ i (c : ℝ) ξ v l, speed i ξ v (read (c • l)) = c * speed i ξ v (read l)))
+    (hp₁ : ∀ ν, Matrix.of (fun i t => row i (r₀ ν) (original t)) = pair.1 ν)
+    (hp₂ : ∀ ν, Matrix.of (fun i t => speed i u (r₀ ν) (original t)) = pair.2 ν)
+    (ht₁ : ∀ ξ r l, (Pi.basisFun ℝ (Fin 2)).constr ℝ
+      (fun ν => Matrix.of (fun i t => row i (r ν) (read (l t)))) = (tables ξ r l).1)
+    (ht₂ : ∀ ξ r l, (Pi.basisFun ℝ (Fin 2)).constr ℝ
+      (fun ν => Matrix.of (fun i t => speed i ξ (r ν) (read (l t)))) = (tables ξ r l).2)
+    (test : ↥Tang → Prop → Prop)
+    (keep : ∀ᶠ v in 𝓝 (0:Tang), ∀ g : Prop, g → test v g)
+    (good : GoodGaussianPair pair) :
+    Nonempty (OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
+      selected tables test) := by
+  obtain ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low,
+      ⟨hl, hball⟩, hres⟩ :=
+    reserve_of_physical_opening_from_scalar W C cot nat polar squareRead plane p u τ sign r₀
+      selected injective opened pair tables read row speed original same hlin
+      hp₁ hp₂ ht₁ ht₂ test keep good
+  exact ⟨⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low,
+    hl, hball, hres⟩⟩
+
 #print axioms reserve_of_physical_opening
 #print axioms reserve_of_physical_opening_from_scalar
+#print axioms reserve_witness_of_physical_opening_from_scalar
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
