@@ -127,7 +127,7 @@ local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
-theorem bisect3_retype_buy
+theorem bisect3_only_cent
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G)
     {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
@@ -137,33 +137,8 @@ theorem bisect3_retype_buy
     (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩ := paid
-  have buy' : ∀ α : ℝ, 0 < α →
-      OriginalOpeningReserve
-        (fun y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (L.u j w + (ψ y : Cov)) (r y) (l y)).1)
-        (fun y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (L.u j w + (ψ y : Cov)) (r y) (l y)).2)
-        ![Pi.single 0 (1 : ℝ), d₂]
-        (fun y => test (ψ y)
-          (L.u j w + (ψ y : Cov) ∈ plane ∧ pivot.read (L.u j w + (ψ y : Cov)) = 1 ∧
-            0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
-              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov)))
-              (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))).val ∧
-            finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
-              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) = 2 ∧
-            (∀ i, P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (r y i) ∈
-              (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
-                (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) ∧
-            (∀ η, η ∈ (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
-                (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap ↔
-              ∀ Q : chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B
-                (materialRawDecode (n := n) w.1.1) (sprayMark ord (μ w.1.2)),
-                packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
-                  (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η Q.val = 0) ∧
-            (∀ i η, packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
-              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η
-              (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((originalOpeningRiesz (W_at w) (C_at w hx)).symm (l y i))).val = 0) ∧
-            Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w + (ψ y : Cov)))))
-        (min α radius) := buy
-  exact ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy'⟩
+  have cent' : ∀ t, L.u j w + (ψ (0, t) : Cov) = L.u j w ∧ r (0, t) = L.right j w := cent
+  exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩
 
 end Program
 end MaterialPatchProofs
