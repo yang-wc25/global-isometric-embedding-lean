@@ -205,7 +205,7 @@ private theorem ReachedGaussianTarget.admitted_stage_rows (order j:ℕ) (C:ℝ) 
     H₁.admitted_plan_rows R E₀ order j C i a P band u v test J q
   let B:=1+∑a,b a
   have nb:0≤∑a,b a:=Finset.sum_nonneg fun a _=>(hb a).le
-  refine ⟨B,add_pos_of_pos_of_nonneg zero_lt_one posTotal,?_⟩
+  refine ⟨B,add_pos_of_pos_of_nonneg zero_lt_one nb,?_⟩
   intro h₀ hh adm d err
   let f (a:Fin (R i.val).packet.count) (z:Model):=bandHermitianMean G P band a (coeff a) α regular u v d z-
     truncatedMaskedSlot G a (coeff a) (materialChartPart (site.chart (owner i.val)) α) u v (q+4) d z
@@ -554,7 +554,6 @@ private theorem material_four_above (f:ℕ→ℝ) (q:ℕ) :
       (∑k∈Finset.range (q+1),f k)+∑b:Fin 4,f (q+1+b.val) := by
   rw [show q+4+1=q+1+4 by omega,Finset.sum_range_add]
   congr 1
-  exact (Fin.sum_univ_eq_sum_range (fun x => f (q + 1 + x)) 4).symm
 
 private theorem material_ratio_power (t:ℝ) (hn:0≤t) (ho:t≤1) {a b:ℕ} (h:a≤b) :
     t^b≤t^a := by
