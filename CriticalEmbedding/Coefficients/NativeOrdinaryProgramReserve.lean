@@ -103,6 +103,7 @@ section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -189,11 +190,14 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test :=
-  L.groupReserveAt_to_ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test
+    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
+  have hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥Tang, ‖z‖ < r → ∀ g : Prop, g → test z g := by
+    obtain ⟨r, hr, h⟩ := Metric.mem_nhds_iff.mp keep
+    exact ⟨r, hr, fun z hz => h (by simpa only [Metric.mem_ball, dist_zero_right] using hz)⟩
+  exact L.groupReserveAt_to_ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test
     (P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
       (L.u j w) (L.right j w) (L.left j w) names normal basis
-      (L.ordinary_opening_of_schur w hw hx j schur) test keep
+      (L.ordinary_opening_of_schur w hw hx j schur) test hball
       (Eq.mp (congrArg GoodGaussianPair
         (L.gaussianMatrices_eq_moving w hx j names normal basis)) good))
 

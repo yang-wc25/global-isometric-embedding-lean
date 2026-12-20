@@ -8,6 +8,7 @@ and `RawSignedProgram` so Lean never carries program-level dependent parameters
 into `reserve_of_physical_opening_from_scalar`. -/
 
 noncomputable section
+set_option cleanup.letToHave false
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -209,12 +210,16 @@ theorem MaterialKernelPatch.groupReserveAt_of_opening
     (basis : (y : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ y).1.1))
     (opening : P.groupOpeningAt b q a ha p x hx imm v sign plane pivot u right₀ left₀)
     (test : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov) → Prop → Prop)
-    (keep : ∀ᶠ z in 𝓝 (0 : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov)), ∀ g : Prop, g → test z g)
+    (hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥(plane ⊓ pivot.read.ker : Submodule ℝ Cov),
+      ‖z‖ < r → ∀ g : Prop, g → test z g)
     (good : GoodGaussianPair (P.movingGaussianMatrices b q a ha imm names normal basis p x hx u right₀ left₀)) :
     P.groupReserveAt b q a ha p x hx imm v sign plane pivot u right₀ left₀
       names (normal x) (basis x) test := by
   unfold MaterialKernelPatch.groupReserveAt
   intro s C' W' Y R Tang frame enc τ' nat cot k K
+  have keep : ∀ᶠ z in 𝓝 (0 : ↥Tang), ∀ g : Prop, g → test z g := by
+    obtain ⟨r, hr, h⟩ := hball
+    exact Metric.mem_nhds_iff.mpr ⟨r, hr, fun z hz => h z (by simpa only [Metric.mem_ball, dist_zero_right] using hz)⟩
   let km := μ x
   let polar := fun (v₁ v₂ : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
     HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v₁ v₂
