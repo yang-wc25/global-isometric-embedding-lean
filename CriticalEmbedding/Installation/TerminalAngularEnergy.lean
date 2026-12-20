@@ -157,9 +157,197 @@ theorem native_angular_menu_forcing_of_patch {T : Type*} [Fintype T] [Nonempty T
 
 #print axioms native_angular_menu_forcing_of_patch
 
-/-- Opaque zero-context wrapper combining `native_angular_menu_spatial` and
-`native_angular_menu_forcing_of_patch` so downstream callers never unify `hSp.choose_spec`
-over large context structures. -/
+/-- Opaque 1-node projections of `native_angular_menu_spatial` so downstream callers NEVER build
+5-deep nested `Classical.choose` / `Classical.choose_spec` kernel terms. -/
+def nativeAngularSpatialW {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) : Set Model :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose
+
+theorem nativeAngularSpatial_open {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    IsOpen (nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c) :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.1
+
+theorem nativeAngularSpatial_mem {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    y ∈ nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.2.1
+
+theorem nativeAngularSpatial_sub {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c ⊆ O ∩ c.domain :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.2.2.1
+
+def nativeAngularSpatialR {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) : ℝ :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.2.2.2.choose
+
+theorem nativeAngularSpatial_rpos {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    0 < nativeAngularSpatialR N O op onD y hy frame d body law compact positive G offset a reg maps signed c :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.2.2.2.choose_spec.1
+
+theorem nativeAngularSpatial_smooth {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    let W := nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c
+    let model := (c.fiberEquiv y c.center_mem).trans frame
+    ∀ t, ContDiffOn ℝ ∞ (fun x => nativeAngularColumn N d body law G offset a x t) W ∧
+      ContDiffOn ℝ ∞ (fun x => nativeMeanGraphRead N c model x (nativeAngularColumn N d body law G offset a x t)) W :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.2.2.2.choose_spec.2.1
+
+theorem nativeAngularSpatial_margin {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    let W := nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c
+    let r := nativeAngularSpatialR N O op onD y hy frame d body law compact positive G offset a reg maps signed c
+    let model := (c.fiberEquiv y c.center_mem).trans frame
+    ∀ x ∈ W, ∀ v : CriticalEmbedding.E dim, ‖v‖ = 1 →
+      ∃ t, r ≤ inner ℝ (nativeMeanGraphRead N c model x (nativeAngularColumn N d body law G offset a x t)) v :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.2.2.2.choose_spec.2.2.1
+
+theorem nativeAngularSpatial_menus {T : Type*} [Fintype T] [Nonempty T]
+    {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
+    (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (d : T → ℕ) (body : ∀ t, Set (NativeMarkSource 96 (d t)))
+    (law : ∀ t, Measure (NativeMarkSource 96 (d t))) [∀ t, (law t).IsAddHaarMeasure]
+    (compact : ∀ t, IsCompact (body t)) (positive : ∀ t, 0 < law t (body t))
+    {ξ : ∀ t, Model × NativeMarkSource 96 (d t) → StrongDual ℝ Model}
+    {anchor : ∀ t, Model × NativeMarkSource 96 (d t)}
+    (G : ∀ t, NativeAngularField N basis (fderiv ℝ N.row) (ξ t) (anchor t))
+    (offset : ∀ t, Model → NativeMarkSource 96 (d t)) (a : ℝ)
+    (reg : ∀ t, ContDiffOn ℝ ∞ (offset t) O)
+    (maps : ∀ t x, x ∈ O → MapsTo (fun θ => (x, offset t x + a • θ)) (body t) (G t).guard)
+    (signed : ∀ v : (N.row y).ker, (v : Fibre) ≠ 0 → ∃ t, ∀ θ ∈ body t,
+      let p := (y, offset t y + a • θ)
+      0 < mixedStressCovector N.stress (ξ t p) (ξ t p) v)
+    (c : KernelAtlasChart N.row (N.row y).ker y) :
+    let W := nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c
+    let model := (c.fiberEquiv y c.center_mem).trans frame
+    ∀ x ∈ W, ∃ hx : x ∈ O ∩ c.domain,
+      (∀ t, nativeAngularColumn N d body law G offset a x t =
+        (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model x hx t).column
+          (nativeAngularSlot N O onD y d body law compact G offset a maps c model x hx t)) ∧
+      (∀ t, nativeMeanGraphRead N c model x (nativeAngularColumn N d body law G offset a x t) =
+        ((c.fiberEquiv x hx.2).symm.trans model)
+          (N.projectMean x (onD hx.1) (nativeAngularColumn N d body law G offset a x t))) ∧
+      NativeTaggedMeanMenu N (onD hx.1) ((c.fiberEquiv x hx.2).symm.trans model)
+        (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model x hx)
+        (nativeAngularSlot N O onD y d body law compact G offset a maps c model x hx) :=
+  (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c).choose_spec.2.2.2.choose_spec.2.2.2.2.2
+
+/-- Opaque zero-context wrapper combining the 1-node `nativeAngularSpatial_*` theorems with
+`native_angular_menu_forcing_of_patch`: zero chained `Classical.choose` in type or proof! -/
 theorem native_angular_menu_forcing {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} (O : Set Model) (op : IsOpen O) (onD : O ⊆ N.domain)
     (y : Model) (hy : y ∈ O) {dim : ℕ} (frame : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
@@ -179,9 +367,8 @@ theorem native_angular_menu_forcing {T : Type*} [Fintype T] [Nonempty T]
     (mask : Model → ℝ) (maskReg : ContDiffOn ℝ ∞ mask O) :
     let model := (c.fiberEquiv y c.center_mem).trans frame
     let H := nativeAngularColumn N d body law G offset a
-    let hSp := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c
-    let W := hSp.choose
-    let hMenus := hSp.choose_spec.2.2.2.choose_spec.2.2.2.2.2
+    let W := nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c
+    let hMenus := nativeAngularSpatial_menus N O op onD y hy frame d body law compact positive G offset a reg maps signed c
     ((∀ t,
         ContDiffOn ℝ ∞ (nativeMeanOffset (fun z s => nativeMeanGraphRead N c model z (H z s)) (fun _ => 1) t) W ∧
         ContDiffOn ℝ ∞ (nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
@@ -197,17 +384,20 @@ theorem native_angular_menu_forcing {T : Type*} [Fintype T] [Nonempty T]
           (mask x) ^ 2 * N.forcing x v) ∧
     (∃ R : NativeSiteForcing N T y mask,
       R.window = W ∧ R.column = H ∧
-      R.intensity = nativeAngularIntensity N c model H mask) := by
-  let model := (c.fiberEquiv y c.center_mem).trans frame
-  let hSp := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed c
-  exact native_angular_menu_forcing_of_patch N (O := O) onD y c model
+      R.intensity = nativeAngularIntensity N c model H mask) :=
+  native_angular_menu_forcing_of_patch N (O := O) onD y c ((c.fiberEquiv y c.center_mem).trans frame)
     (nativeAngularColumn N d body law G offset a) mask maskReg
-    (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model)
-    (nativeAngularSlot N O onD y d body law compact G offset a maps c model)
-    hSp.choose hSp.choose_spec.1 hSp.choose_spec.2.1 hSp.choose_spec.2.2.1
-    hSp.choose_spec.2.2.2.choose hSp.choose_spec.2.2.2.choose_spec.1
-    hSp.choose_spec.2.2.2.choose_spec.2.1 hSp.choose_spec.2.2.2.choose_spec.2.2.1
-    hSp.choose_spec.2.2.2.choose_spec.2.2.2.2.2
+    (nativeAngularLocalMenu N O onD y d body law compact G offset a maps c ((c.fiberEquiv y c.center_mem).trans frame))
+    (nativeAngularSlot N O onD y d body law compact G offset a maps c ((c.fiberEquiv y c.center_mem).trans frame))
+    (nativeAngularSpatialW N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatial_open N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatial_mem N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatial_sub N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatialR N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatial_rpos N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatial_smooth N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatial_margin N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
+    (nativeAngularSpatial_menus N O op onD y hy frame d body law compact positive G offset a reg maps signed c)
 
 #print axioms native_angular_menu_forcing
 

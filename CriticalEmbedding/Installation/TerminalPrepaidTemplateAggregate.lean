@@ -141,9 +141,9 @@ abbrev srcLaw (s : ↥ctx.participants) (t : ↥(ctx.templates.tags s.val)) :=
 def covers (x : Model) (hx : x ∈ ctx.neighborhood) :=
   let Source := fun s : ↥ctx.participants => Σ t : ↥(ctx.templates.tags s.val), ↥(ctx.srcBody s t)
   let atSite (s : ↥ctx.participants) :=
-    let spatial := ctx.siteSpatial s.val (Finset.mem_filter.mp s.property).2
-    let here : x ∈ spatial.choose := (ctx.siteRows_window s.val (Finset.mem_filter.mp s.property).2) ▸ ctx.subWindow s hx
-    spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2 x here
+    let here : x ∈ ctx.siteW s.val (Finset.mem_filter.mp s.property).2 :=
+      (ctx.siteRows_window s.val (Finset.mem_filter.mp s.property).2) ▸ ctx.subWindow s hx
+    ctx.siteMenus s.val (Finset.mem_filter.mp s.property).2 x here
   let tagged := fun s : ↥ctx.participants => (atSite s).choose_spec.2.2
   let Q (s : ↥ctx.participants) : PhysicalMeanMenu ctx.upd x (ctx.onD hx.1.1) (Source s) := (tagged s).choose
   let label := fun s : ↥ctx.participants => (tagged s).choose_spec.2.2.2.choose
@@ -157,7 +157,7 @@ def covers (x : Model) (hx : x ∈ ctx.neighborhood) :=
     change (Q s).intensity b (ctx.amps s.val x) (ctx.upd.forcing x) j =
       (ctx.siteRows s.val (Finset.mem_filter.mp s.property).2).intensity b x (label s j)
     rw [ctx.siteRows_intensity s.val (Finset.mem_filter.mp s.property).2]
-    let here : x ∈ (ctx.siteSpatial s.val (Finset.mem_filter.mp s.property).2).choose :=
+    let here : x ∈ ctx.siteW s.val (Finset.mem_filter.mp s.property).2 :=
       (ctx.siteRows_window s.val (Finset.mem_filter.mp s.property).2) ▸ ctx.subWindow s hx
     exact ((ctx.siteForcing s.val (Finset.mem_filter.mp s.property).2).1.2 x here b).1 j
   let countEq : (∑ s : ↥ctx.participants, (Q s).count) = ∑ s : ↥ctx.participants, Fintype.card ↥(ctx.templates.tags s.val) :=

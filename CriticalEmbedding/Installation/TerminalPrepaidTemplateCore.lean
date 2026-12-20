@@ -83,6 +83,52 @@ def siteSpatial (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsup
     (ctx.siteG site atSite) (ctx.siteShift site) ctx.a
     (ctx.siteSmooth site atSite) (ctx.siteMaps site atSite) (ctx.siteSigned site atSite) ctx.cRoom
 
+/-- Stage-1b 1-node spatial window and opaque menus projection (zero 5-deep choose_spec). -/
+def siteW (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) : Set Model :=
+  letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
+  letI : ∀ t : ctx.siteT site, (ctx.siteLaw site t).IsAddHaarMeasure := fun _ => ctx.haar _ _ _ _
+  nativeAngularSpatialW ctx.upd (ctx.siteActive site) (ctx.siteOpenActive site)
+    (fun _ hx => ctx.onD hx.1.1) ctx.y (ctx.siteAtActive site atSite) ctx.frame
+    (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+    (fun _ => ctx.compactBody _ _ _ _) (fun _ => ctx.mass _ _ _ _)
+    (ctx.siteG site atSite) (ctx.siteShift site) ctx.a
+    (ctx.siteSmooth site atSite) (ctx.siteMaps site atSite) (ctx.siteSigned site atSite) ctx.cRoom
+
+theorem siteMenus (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
+    letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
+    letI : ∀ t : ctx.siteT site, (ctx.siteLaw site t).IsAddHaarMeasure := fun _ => ctx.haar _ _ _ _
+    ∀ x ∈ ctx.siteW site atSite, ∃ hx : x ∈ ctx.siteActive site ∩ ctx.cRoom.domain,
+      (∀ t, nativeAngularColumn ctx.upd (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+          (ctx.siteG site atSite) (ctx.siteShift site) ctx.a x t =
+        (nativeAngularLocalMenu ctx.upd (ctx.siteActive site) (fun _ hx => ctx.onD hx.1.1) ctx.y
+          (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site) (fun _ => ctx.compactBody _ _ _ _)
+          (ctx.siteG site atSite) (ctx.siteShift site) ctx.a (ctx.siteMaps site atSite) ctx.cRoom ctx.modelRoom x hx t).column
+          (nativeAngularSlot ctx.upd (ctx.siteActive site) (fun _ hx => ctx.onD hx.1.1) ctx.y
+            (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site) (fun _ => ctx.compactBody _ _ _ _)
+            (ctx.siteG site atSite) (ctx.siteShift site) ctx.a (ctx.siteMaps site atSite) ctx.cRoom ctx.modelRoom x hx t)) ∧
+      (∀ t, nativeMeanGraphRead ctx.upd ctx.cRoom ctx.modelRoom x
+          (nativeAngularColumn ctx.upd (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+            (ctx.siteG site atSite) (ctx.siteShift site) ctx.a x t) =
+        ((ctx.cRoom.fiberEquiv x hx.2).symm.trans ctx.modelRoom)
+          (ctx.upd.projectMean x (ctx.onD hx.1.1.1)
+            (nativeAngularColumn ctx.upd (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+              (ctx.siteG site atSite) (ctx.siteShift site) ctx.a x t))) ∧
+      NativeTaggedMeanMenu ctx.upd (ctx.onD hx.1.1.1) ((ctx.cRoom.fiberEquiv x hx.2).symm.trans ctx.modelRoom)
+        (nativeAngularLocalMenu ctx.upd (ctx.siteActive site) (fun _ hx => ctx.onD hx.1.1) ctx.y
+          (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site) (fun _ => ctx.compactBody _ _ _ _)
+          (ctx.siteG site atSite) (ctx.siteShift site) ctx.a (ctx.siteMaps site atSite) ctx.cRoom ctx.modelRoom x hx)
+        (nativeAngularSlot ctx.upd (ctx.siteActive site) (fun _ hx => ctx.onD hx.1.1) ctx.y
+          (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site) (fun _ => ctx.compactBody _ _ _ _)
+          (ctx.siteG site atSite) (ctx.siteShift site) ctx.a (ctx.siteMaps site atSite) ctx.cRoom ctx.modelRoom x hx) :=
+  letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
+  letI : ∀ t : ctx.siteT site, (ctx.siteLaw site t).IsAddHaarMeasure := fun _ => ctx.haar _ _ _ _
+  nativeAngularSpatial_menus ctx.upd (ctx.siteActive site) (ctx.siteOpenActive site)
+    (fun _ hx => ctx.onD hx.1.1) ctx.y (ctx.siteAtActive site atSite) ctx.frame
+    (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+    (fun _ => ctx.compactBody _ _ _ _) (fun _ => ctx.mass _ _ _ _)
+    (ctx.siteG site atSite) (ctx.siteShift site) ctx.a
+    (ctx.siteSmooth site atSite) (ctx.siteMaps site atSite) (ctx.siteSigned site atSite) ctx.cRoom
+
 /-- Stage-1b forcing & `NativeSiteForcing` assembly via the opaque zero-context `native_angular_menu_forcing`. -/
 def siteForcing (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
   letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
@@ -100,7 +146,7 @@ def siteRows (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsuppor
   (ctx.siteForcing site atSite).2.choose
 
 theorem siteRows_window (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
-    (ctx.siteRows site atSite).window = (ctx.siteSpatial site atSite).choose :=
+    (ctx.siteRows site atSite).window = ctx.siteW site atSite :=
   (ctx.siteForcing site atSite).2.choose_spec.1
 
 theorem siteRows_column (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
@@ -116,7 +162,15 @@ theorem siteRows_intensity (site : ↥ctx.templates.sites) (atSite : ctx.par ctx
 
 theorem siteInActive (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
     (ctx.siteRows site atSite).window ⊆ ctx.siteActive site := fun _ hx =>
-  ((ctx.siteSpatial site atSite).choose_spec.2.2.1 ((ctx.siteRows_window site atSite) ▸ hx)).1
+  letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
+  letI : ∀ t : ctx.siteT site, (ctx.siteLaw site t).IsAddHaarMeasure := fun _ => ctx.haar _ _ _ _
+  (nativeAngularSpatial_sub ctx.upd (ctx.siteActive site) (ctx.siteOpenActive site)
+    (fun _ h => ctx.onD h.1.1) ctx.y (ctx.siteAtActive site atSite) ctx.frame
+    (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+    (fun _ => ctx.compactBody _ _ _ _) (fun _ => ctx.mass _ _ _ _)
+    (ctx.siteG site atSite) (ctx.siteShift site) ctx.a
+    (ctx.siteSmooth site atSite) (ctx.siteMaps site atSite) (ctx.siteSigned site atSite) ctx.cRoom
+    ((ctx.siteRows_window site atSite) ▸ hx)).1
 
 theorem siteColEq (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
     (t : ctx.siteT site) (x : Model) :
