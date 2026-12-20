@@ -264,7 +264,7 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
     (physical_band_radius par band).2.1 (E₀.unitPacket R order i a)
   let actual:=originalPositionMenu Q a unit
   let α:=E₀.amplitude R i
-  let sm:=((E₀.amplitude_data R).1 i).1
+  have sm:=((E₀.amplitude_data R).1 i).1
   let α₀:=materialChartPart e α
   let mult:=fun s:Fin 4=>scaledMaskedMultiplier α₀ (w:ℝ) u v s
   let jac:=space*max 0 (strength c)
@@ -514,7 +514,7 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
   let row:=fun j:Fin (p+1)=>(stages j.val).coefficient R E₀ order j.val C i a
   let upg:=fun j:Fin (p+1)=>powerGaussianCoefficients G ν ex.1 ex.2.1 (row j)
   let α:=E₀.amplitude R i
-  let sm:=((E₀.amplitude_data R).1 i).1
+  have sm:=((E₀.amplitude_data R).1 i).1
   let e:=site.chart (owner i.val)
   let str:=E₀.actualStrength R order p C i a d
   letI:=G.law₀_finite
@@ -1076,12 +1076,12 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
   let phi:=fun y:Model=>Real.exp (-(rate/2)*‖y‖^2)
   let m₁:=Q.law₀.real univ
   let value₀:=physicalDensityPolynomialFee p 0 fee
-  let ν₁:=(physical_band_radius par band).1
-  let hi:=(physical_band_radius par band).2.1
+  have ν₁ : 0 < ν := (physical_band_radius par band).1
+  have hi : ν < 1 := (physical_band_radius par band).2.1
   let unit:=powerGaussianCoefficients G ν ν₁ hi (E₀.unitPacket R order i a)
   let strength:=E₀.actualStrength R order p C i a d
   let α:=E₀.amplitude R i
-  let sm:=((E₀.amplitude_data R).1 i).1
+  have sm:=((E₀.amplitude_data R).1 i).1
   let row:=fun (m:↥sites) (q:Model)=>∑l:Fin ((atoms m).weightField (U m) (wavelength m)).count,
     fourierHermitianPair (weightFourierVelocity ((atoms m).weightField (U m) (wavelength m)) (carrier m).phase e (some l) q u)
       (weightFourierVelocity ((atoms m).weightField (U m) (wavelength m)) (carrier m).phase e (some l) q v)
@@ -1098,9 +1098,13 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
   have ez:z∈e.target:=(E₀.equation R i).inside zIn
   let dk:=(h^x)^k
   have nd:0≤dk:=pow_nonneg (Real.rpow_nonneg hp.le _) _
-  have paid:=E₀.actualStrength_sqrt_jet R order p 0 J (by omega) C i a w fee ({d}:Set ℝ)
-    (fun s hs=>by rw [Set.mem_singleton_iff.mp hs,abs_of_pos hd];exact within) source
-    (fun s hs y=>by rw [Set.mem_singleton_iff.mp hs];exact floor y)
+  have h0p : 0 + p ≤ J := by omega
+  have hfit : ∀ s ∈ ({d} : Set ℝ), |s| ≤ (w : ℝ) := fun s hs => by
+    rw [Set.mem_singleton_iff.mp hs, abs_of_pos hd]; exact within
+  have hfl : ∀ s ∈ ({d} : Set ℝ), ∀ y : (E₀.equation R i).domain,
+      (1 / 2 : ℝ) ≤ E₀.actualStrength R order p C i a s y.val := fun s hs y => by
+    rw [Set.mem_singleton_iff.mp hs]; exact floor y
+  have paid := E₀.actualStrength_sqrt_jet R order p 0 J h0p C i a w fee ({d} : Set ℝ) hfit source hfl
   let B:=d^k*value₀*|slots|
   let raw:=fun (m:↥sites) (θ:P.commonBody)=>iteratedFDeriv ℝ k
     (fun q:Model=>reachedPositiveHermitianRead Q a unit strength α sm u v d q (siteOffset d q (center m)) θ) z
@@ -1113,10 +1117,10 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       rw [smul_smul,mul_inv_cancel₀ hd.ne',one_smul]
       abel
     have top:max 0 (strength c)≤value₀:=by
-      rw [max_eq_right ((by norm_num : (0:ℝ)≤1/2).trans (floor ⟨c,ci⟩))]
-      exact (le_abs_self _).trans (by
-        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
-          using paid.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,ci⟩)
+      have h12 : (0 : ℝ) ≤ 1 / 2 := by norm_num
+      rw [max_eq_right (h12.trans (floor ⟨c,ci⟩))]
+      have h0 := paid.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,ci⟩
+      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs] using (le_abs_self _).trans h0
     have hzIn : c + d • y ∈ (E₀.equation R i).domain := by rw [occupied]; exact zIn
     have base:=E₀.fixed_center_positive_hermitian_price R order p C i a cut rate value positive early
       par band hp admitted test u v N w within bumps siteSmall c ci θ y hzIn k hk
@@ -1149,8 +1153,10 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       _=jac*(dk*‖(atoms m).read (raw m)‖):=by ring
       _≤jac*(m₁*(B*phi (siteOffset d z (center m)))):=mul_le_mul_of_nonneg_left av nj
       _=_:=by ring
+  have hreg : ∀ m ∈ (Finset.univ : Finset ↥sites), ContDiffAt ℝ (k : WithTop ℕ∞) (row m) z :=
+    fun m _ => ((reg m).contDiffAt (e.open_target.mem_nhds ez)).of_le (by simp)
   change dk*‖iteratedFDeriv ℝ k (fun q=>∑m:↥sites,row m q) z‖≤d^k*price
-  rw [iteratedFDeriv_fun_sum_apply (fun m _=>((reg m).contDiffAt (e.open_target.mem_nhds ez)).of_le (by simp))]
+  rw [iteratedFDeriv_fun_sum_apply hreg]
   calc
     _≤dk*∑m:↥sites,‖iteratedFDeriv ℝ k (row m) z‖:=mul_le_mul_of_nonneg_left (norm_sum_le _ _) nd
     _≤∑m:↥sites,(m₁*B)*(jac*phi (siteOffset d z (center m))):=by
