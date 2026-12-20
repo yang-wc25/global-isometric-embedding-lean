@@ -2303,7 +2303,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     (basis : Module.Basis (Fin n) ℝ X)
     (atlas : BufferedScalarAtlas idx n M) (win : MixedPriceGeometry atlas)
     (r m₀ : ℕ) (i : Fin 3)
-    (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
+    (par : PhysicalFeedbackParameters n r)
     (R_supp : ℝ) (hRsupp1 : 1 ≤ R_supp) (R_harm : ℝ≥0)
     (grade_hi P_out : ℕ) (hgrade_ge : quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) i ≤ grade_hi)
     (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left C_row : ℝ)
@@ -2317,22 +2317,24 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
       (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
     let grid := dbl.choose
-    let par := pricedGridParameters (κ := Key) (q := q) j dual basis atlas win r m₀ rawRates costBook
     let M_ann := max 1 (historyProfileMoments par)
     let N_ord := max 7 M_ann
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
     let rect := registeredPrimaryRectangles grid N_ord G_ord (depth + 1)
-    let rates := fun t : Fin 3 ↦ (rawRates t).buffered
-    let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
-    let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
-      j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
-    let src := (book.1 i).positiveRate
-    let γ_err := registeredTerminalLateExponent par depth - (src.loss : ℝ) * (par.β + par.η) -
-      (3 * (i.val : ℝ) / 2) * (1 / 16 : ℝ)
     let P_req := max P_out ((rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.fst)
     let L₂ := (rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.snd
-    ∃ (K_slow C_err : ℝ≥0) (entryCap : Pos),
-      ∀ (site : MixedPhysicalSite Key idx n M)
+    ∃ (K_slow : ℝ≥0) (entryCap : Pos),
+      ∀ (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
+        (_hparBook : pricedGridParameters (κ := Key) (q := q) j dual basis atlas win r m₀ rawRates costBook = par),
+        let rates := fun t : Fin 3 ↦ (rawRates t).buffered
+        let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+        let book := prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
+          j dual basis m₀ depthG rates prices (nativeGridCountRate idx n)
+        let src := (book.1 i).positiveRate
+        let γ_err := registeredTerminalLateExponent par depth - (src.loss : ℝ) * (par.β + par.η) -
+          (3 * (i.val : ℝ) / 2) * (1 / 16 : ℝ)
+        ∃ C_err : ℝ≥0,
+          ∀ (site : MixedPhysicalSite Key idx n M)
         (hatlas : site.atlas = atlas) (hwin : site.window = win.window)
         (hexp16 : site.exponent ≤ 1 / 16)
         (henter : site.amplitude ≤ (entryCap : ℝ))
@@ -2407,7 +2409,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
           S.key = key ∧ S.owner = o ∧ S.center = c ∧ S.d = d ∧
           S.room ⊆ (site.chart o).symm '' closedBall c
             (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)) := by
-  intro depthG depth G_ord dbl grid par M_ann N_ord hgrade rect rates prices book src γ_err P_req L₂
+  intro depthG depth G_ord dbl grid M_ann N_ord hgrade rect P_req L₂
   have hdepthG1 : 1 ≤ depthG := nativeGridFeedbackDepth_ge_one n r
   have hdepth2 : 2 ≤ depth := by dsimp only [depth]; omega
   have hG1 : 1 ≤ G_ord := by dsimp only [G_ord]; omega
@@ -2433,11 +2435,13 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
       forcedNormalLiftPrice (criticalDim n - n) (grade_hi + 3) B_row I_row * C_row_u
   let K_slow : ℝ≥0 := (max 0 ((6 : ℝ) ^ P_out * K_slow_raw)).toNNReal
   let grade₀ := quarticFeedbackBase m₀ depthG i
+  let entryCap : Pos := prestateWeightedBallRoomEntry n R_supp hRsupp1 r grade₀ B_row I_row
+  refine ⟨K_slow, entryCap, ?_⟩
+  intro rawRates costBook hparBook rates prices book src γ_err
   let C_err : ℝ≥0 :=
     (max 0 (registeredTerminalReaderPrice j (ownerResidualPrice n grade₀ B_row I_row (freq : ℝ)) *
       (2 * unit_d (depth + 1) * C_row_u * (src.coefficient : ℝ)))).toNNReal
-  let entryCap : Pos := prestateWeightedBallRoomEntry n R_supp hRsupp1 r grade₀ B_row I_row
-  refine ⟨K_slow, C_err, entryCap, ?_⟩
+  refine ⟨C_err, ?_⟩
   intro site hatlas hwin hexp16 henter rim phase wave U V Z G origin meshGrid cellIdx a
     o key k hk_pos hk_le horient x_exp hband hwave hdelta Host law body yc N₁ P metricEq stress
     j_slot c hc t cond hfreq hbeta ord t_row R₀ R_B F₀ E₀ hord paid w fitW scaleW registered
@@ -2445,7 +2449,7 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     e L d row kU kV kZ extended src_val hRsm hIsm hRjet_pt_d hIjet_pt_d
   have hpar_eq : pricedGridParameters (κ := Key) (q := q) j dual basis site.atlas
       ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; rfl
+    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; exact hparBook
   have hbook_eq : prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
       j dual basis m₀ depthG rates
       (costBook.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀)
