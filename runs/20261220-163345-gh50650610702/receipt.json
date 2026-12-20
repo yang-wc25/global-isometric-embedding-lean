@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50650610702",
+  "timestamp_utc": "2026-12-20T16:47:26Z",
+  "commit_sha": "105a3541bb18b9c1e894e0cf61866d1a2f791a27",
+  "worker_session": "gh-actions-50650610702",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 83,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativePositivePacketSampling",
+    "CriticalEmbedding.Coefficients.NativeTriangleMeanObservation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.charged_grid_error_eq",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.finite_positive_band_observer_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.triangleMean_observed_of_material_prices",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.triangleMean_value"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativePositivePacketSampling.lean": {
+      "bytes": 75789,
+      "git_blob_sha": "d2360781bc7ceeadb3031b18bf9c8baad1027a35"
+    },
+    "CriticalEmbedding/Coefficients/NativeTriangleMeanObservation.lean": {
+      "bytes": 77771,
+      "git_blob_sha": "e8f82fd683d34acd656a055ee82ba6b713b1710c"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 820.98,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativePositivePacketSampling CriticalEmbedding.Coefficients.NativeTriangleMeanObservation",
+      "exit_code": 0,
+      "duration_sec": 814.47,
+      "output_bytes": 4683452
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.39,
+      "output_bytes": 16675
+    }
+  ]
+}
