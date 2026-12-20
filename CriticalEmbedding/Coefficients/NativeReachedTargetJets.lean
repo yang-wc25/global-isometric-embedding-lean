@@ -244,10 +244,9 @@ theorem ReachedGaussianTarget.densityRead_template (order j:ℕ) (C:ℝ) (i:↥E
   rw [←readings.guard x a,←readings.mask x a,ht]
   change base*_+mask^2*_ =
     ((p a).2.2.2^2*Real.exp (inner ℝ (sheetVector a p a)
-      (matrixExponentialMomentInverse (sheetVector a p) 0)))*(if j=0 then C else 0)+mask^2*_
-  by_cases lead:j=0 <;>
-    simp only [base,lead,if_true,if_false,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.snd_apply,innerSL_apply_apply,x,p] <;> ring
+      (matrixExponentialMomentInverse (sheetVector a p) 0)))*(if j=0 then C else 0)+
+    mask^2*inner ℝ (sheetVector a p a) ((matrixExponentialHessian (sheetVector a p) 0).inverse ((p a).2.1 H))
+  by_cases lead:j=0 <;> simp only [base,lead,if_true,if_false,x,p] <;> ring
 
 /-- Every value of the original signed table can be read in arbitrary
 point-dependent kernel coordinates. This is an equality on the whole
@@ -302,10 +301,9 @@ theorem ReachedGaussianTarget.densityRead_in_moving_coordinates (order j:ℕ) (C
   rw [ht]
   change base*_+mask^2*_ =
     ((p a).2.2.2^2*Real.exp (inner ℝ (sheetVector a p a)
-      (matrixExponentialMomentInverse (sheetVector a p) 0)))*(if j=0 then C else 0)+mask^2*_
-  by_cases lead:j=0 <;>
-    simp only [base,lead,if_true,if_false,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.snd_apply,innerSL_apply_apply] <;> ring
+      (matrixExponentialMomentInverse (sheetVector a p) 0)))*(if j=0 then C else 0)+
+    mask^2*inner ℝ (sheetVector a p a) ((matrixExponentialHessian (sheetVector a p) 0).inverse ((p a).2.1 H))
+  by_cases lead:j=0 <;> simp only [base,lead,if_true,if_false] <;> ring
 
 /-- Price the extended selected density on the original open equation
 domain. The bound is uniform over all subsets of the early label bank.
@@ -458,6 +456,11 @@ theorem ReachedGaussianPartition.attained_previous_prices (order p J:ℕ) (C:ℝ
   rw [←(same.iteratedFDeriv ℝ k).eq_of_nhds]
   simpa only [Nat.add_zero] using paid j i k hk z hz
 
+private theorem compact_norm_bound_on_model {E : Type*} [NormedAddCommGroup E]
+    {K : Set Model} (hK : IsCompact K) {f : Model → E} (hf : Continuous f) :
+    ∃ C, ∀ x ∈ K, ‖f x‖ ≤ C :=
+  hK.exists_bound_of_continuousOn hf.continuousOn
+
 /-- A single bound for all actual linear label responses on the
 already chosen closed rooms, independently of the history degree. -/
 theorem ReachedGaussianPartition.attained_response_price (order:ℕ) :
@@ -465,9 +468,9 @@ theorem ReachedGaussianPartition.attained_response_price (order:ℕ) :
     z∈closedBall (R i.val).center (E₀.width i.val)→‖E₀.actualResponse R order i a z‖≤L₀ := by
   classical
   choose b high using fun (i:↥E₀.labels) (a:Fin (R i.val).packet.count)=>
-    (isCompact_closedBall (R i.val).center (E₀.width i.val)).exists_bound_of_continuousOn
+    compact_norm_bound_on_model (isCompact_closedBall (R i.val).center (E₀.width i.val))
       (((R i.val).selectedGeometry (materialChartPart (site.chart (owner i.val)) (E₀.part i)) (E₀.charts i).1
-        (E₀.charts i).2.1 (E₀.charts i).2.2.1 order a).extendedResponse_smooth.continuous.continuousOn)
+        (E₀.charts i).2.1 (E₀.charts i).2.2.1 order a).extendedResponse_smooth.continuous)
   let c:=fun i:↥E₀.labels=>∑a:Fin (R i.val).packet.count,|b i a|
   have nc (i):0≤c i:=Finset.sum_nonneg fun a _=>abs_nonneg _
   have total:0≤∑i,c i:=Finset.sum_nonneg fun i _=>nc i
@@ -783,8 +786,10 @@ theorem ReachedGaussianTarget.paid_ground_host (order j:ℕ) (C:ℝ) (i:↥E₀.
     have germ:=actual.1 ⟨p.1,theta⟩ p.2.2 center p.2.1
     filter_upwards [germ] with x hx
     change (((row.raw x).width,(row.density x*(row.raw x).weight)/gain),gaussian x)=_
-    rw [hx]
-    simp only [widthL,one_smul,mul_one] <;> rfl
+    have hw : (row.raw x).width = x.2.1 := congrArg PolynomialMark.width hx
+    have hwt : (row.raw x).weight = 1 := congrArg PolynomialMark.weight hx
+    rw [hw, hwt, mul_one]
+    rfl
   have host:WeightedJetBound N v Z (fun p=>normalizedGroundParameter gain (A.mark p)) (max 1 jointFee):=by
     refine ⟨zero_le_one.trans (le_max_left _ _),?_⟩
     intro k hk p hp
