@@ -342,7 +342,7 @@ private theorem ReachedGaussianPartition.charged_grid_off (order p:ℕ) (C:ℝ) 
     apply gone
     exact mul_nonneg (mul_nonneg (pow_nonneg (div_nonneg step.property.le hd.le) _) ((R i.val).packet.density a).property)
       (le_max_left _ _)]
-  exact integral_zero _
+  exact integral_zero _ _
 
 private theorem ReachedGaussianPartition.charged_grid_form_regular_price (order p N J Ngrid:ℕ) (fit:N+p+1≤J)
     (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
@@ -720,7 +720,7 @@ theorem ReachedGaussianPartition.charged_grid_observer_read (order p:ℕ) (C:ℝ
       (t:Model) (ht:t∈chart.target) (u v:Model):
       grid chart t u v=∑a:Fin (R i.val).packet.count,∑m∈sites,∫θ,(U a m).chartMean chart θ t u v ∂G.law₀:=by
     dsimp only [grid,ReachedGaussianPartition.chargedGridObserverMean]
-    simp only [ContinuousLinearMap.sum_apply]
+    simp only [_root_.sum_apply]
     apply Finset.sum_congr rfl
     intro a _
     apply Finset.sum_congr rfl

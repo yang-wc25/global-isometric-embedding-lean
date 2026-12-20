@@ -372,7 +372,7 @@ theorem OriginalMeasuredSignedNode.differentiableAt
     funext l k
     change metricRowCoefficient metric (field y) (mixedStressCovector tensor a (right i))
       (fderiv ℝ field y (coords l) (left k))=0
-    simp only [dz,ContinuousLinearMap.zero_apply,map_zero]
+    simp only [dz,_root_.zero_apply,map_zero]
   let T := nativePhysicalPair tensor metric coords (field y) (fderiv ℝ field y) a right left
   have second : T.2=0 := by
     change columnsOfRealImag (Fintype.linearCombination ℝ tab (Pi.single 0 1))

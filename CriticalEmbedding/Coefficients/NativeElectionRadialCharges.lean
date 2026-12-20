@@ -41,6 +41,14 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
 
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
+private local instance nativeRadialLaw_volume_haar (k : ℕ) :
+    (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
+  (nativeMark_volume_haar k).prod inferInstance
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]

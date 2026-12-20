@@ -116,7 +116,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data {q:ℕ} {BIdx F₀:Type*
   let sampled:=fun (o:L) (z:Model)=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) (site.chart o) z
   have paid:=E₀.grid_mean_prices_of_components R order p N grade C par band raw sampled leftFee rightFee
     enough budget obs components
-  simpa only [sampled,ContinuousLinearMap.sum_apply] using paid
+  simpa only [sampled,_root_.sum_apply] using paid
 
 /-- The same broad source is realized with separately selected positive rules at every site. -/
 theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data {q:ℕ} {BIdx F₀:Type*}
@@ -164,7 +164,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data {q:ℕ} {BIdx F
   let sampled:=fun (o:L) (z:Model)=>∑i:↥E₀.labels,∑l,(atoms i l).diagonal (prim i l) (site.chart o) z
   have paid:=E₀.grid_mean_prices_of_components R order p N grade C par band raw sampled leftFee rightFee
     enough budget obs components
-  simpa only [sampled,ContinuousLinearMap.sum_apply] using paid
+  simpa only [sampled,_root_.sum_apply] using paid
 
 /-- Every normal summand keeps its actual owner chart before finite reindexing. -/
 theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F₀:Type*}
@@ -232,7 +232,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F�
     rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
       (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  · simpa only [Pi.sub_apply,_root_.sub_apply,ContinuousLinearMap.sum_apply] using first
+  · simpa only [Pi.sub_apply,_root_.sub_apply,_root_.sum_apply] using first
   · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
       quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y-continuum o y u v
@@ -326,7 +326,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room_at_grad
     rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
       (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  · simpa only [Pi.sub_apply,_root_.sub_apply,ContinuousLinearMap.sum_apply] using first
+  · simpa only [Pi.sub_apply,_root_.sub_apply,_root_.sum_apply] using first
   · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
       quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y-continuum o y u v

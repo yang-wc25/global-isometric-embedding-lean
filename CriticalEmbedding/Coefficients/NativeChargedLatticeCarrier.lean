@@ -48,6 +48,14 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
 
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
+private local instance nativeRadialLaw_volume_haar (k : ℕ) :
+    (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
+  (nativeMark_volume_haar k).prod inferInstance
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
@@ -318,10 +326,11 @@ private theorem material_pencil_det_lipschitz
   have diff : ‖((L₀,ξ₀) : Z)-(L₁,ξ₁)‖ ≤ ‖L₀-L₁‖+‖ξ₀-ξ₁‖ := by
     rw [Prod.norm_def]
     exact max_le (le_add_of_nonneg_right (norm_nonneg _)) (le_add_of_nonneg_left (norm_nonneg _))
-  exact (by simpa only [det,Real.norm_eq_abs] using lip :
-    |(nativeRegisteredPencilMatrix tensor β (fun j => L₀ (u j)) ξ₀).det -
+  have hlip : |(nativeRegisteredPencilMatrix tensor β (fun j => L₀ (u j)) ξ₀).det -
       (nativeRegisteredPencilMatrix tensor β (fun j => L₁ (u j)) ξ₁).det| ≤
-      fee * ‖((L₀,ξ₀) : Z)-(L₁,ξ₁)‖).trans (mul_le_mul_of_nonneg_left diff nn)
+      fee * ‖((L₀,ξ₀) : Z)-(L₁,ξ₁)‖ := by
+    simpa only [det,Real.norm_eq_abs] using lip
+  exact hlip.trans (mul_le_mul_of_nonneg_left diff nn)
 
 private theorem material_pencil_det_at_two_rows
     {H : Type} {F : Type*} {q₁ : ℕ} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]

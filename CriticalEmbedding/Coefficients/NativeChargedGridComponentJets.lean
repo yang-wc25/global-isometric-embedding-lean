@@ -448,7 +448,7 @@ theorem chargedAngularDifference_read {Θ:Type} [MeasurableSpace Θ] {μ:Measure
     ((bilinearEvaluation u v).integral_comp_comm hi).symm
   change atoms.diagonal U ob z u v-(∫θ,U.chartMean ob θ z ∂μ) u v=_
   rw [ev,atoms.diagonal_eq_read]
-  simp only [OriginalAngularAtoms.read,ContinuousLinearMap.sum_apply,_root_.smul_apply,
+  simp only [OriginalAngularAtoms.read,_root_.sum_apply,_root_.smul_apply,
     smul_eq_mul]
 
 theorem ReachedGaussianPartition.charged_site_quadrature_regular
@@ -676,10 +676,10 @@ theorem ReachedGaussianPartition.fixed_moment_observer_jets
     E₀.charged_site_angle_integrable R order p C par band hp i (admitted i) step l chart hc z hz
   have symmetric(i:↥E₀.labels)(z u v:Model):native i z u v=native i z v u:=by
     by_cases here:z∈(e i).target
-    · simp only [native,if_pos here,F,ContinuousLinearMap.sum_apply]
+    · simp only [native,if_pos here,F,_root_.sum_apply]
       exact Finset.sum_congr rfl fun l _=>chargedAngularDifference_symmetric (atoms i l) (prim i l)
         (e i) z (integrable i l _ (own i) z here) u v
-    · simp only [native,if_neg here,ContinuousLinearMap.zero_apply]
+    · simp only [native,if_neg here,_root_.zero_apply]
   have regular(i:↥E₀.labels):ContDiffOn ℝ ∞ (native i) (e i).target:=by
     have sum:ContDiffOn ℝ ∞ (F i (e i)) (e i).target:=ContDiffOn.sum (s:=Finset.univ) fun l _=>
       E₀.charged_site_quadrature_regular R order p C par band hp i (admitted i) step l (atoms i l) (e i) (own i)
@@ -699,7 +699,7 @@ theorem ReachedGaussianPartition.fixed_moment_observer_jets
       ext u v
       change (∑l,chargedAngularDifference (atoms i l) (prim i l) (e i) (g z)) _ _=
         (∑l,chargedAngularDifference (atoms i l) (prim i l) ob z) u v
-      simp only [ContinuousLinearMap.sum_apply]
+      simp only [_root_.sum_apply]
       apply Finset.sum_congr rfl
       intro l _
       have moved:=chargedAngularDifference_transition (atoms i l) (prim i l) (e i) ob

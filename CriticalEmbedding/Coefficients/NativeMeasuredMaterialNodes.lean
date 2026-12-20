@@ -342,7 +342,7 @@ theorem prescribedStressDirection_kernel_unit
     exact rowOp.ker.smul_mem _ null
   · rw [scale]
     change stressMetricCLM g x (a⁻¹ • Q) (a⁻¹ • Q)=1
-    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_mul]
+    simp only [map_smul,_root_.smul_apply,smul_eq_mul]
     change a⁻¹ * (a⁻¹ * stressMetricForm g x Q Q)=1
     rw [← sq]
     field_simp [ha.ne']
