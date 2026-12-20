@@ -823,6 +823,83 @@ theorem growingPrimaryMenu_attenuated_forcingJet {n : ℕ} {J P_param : Type*}
           mul_le_mul_of_nonneg_left (add_le_add hb0 hbP) (by positivity)
     _ = C := rfl
 
+/-- **Singleton Attenuated Native Velocity (`attenuated_native_velocity_of_growing_profile`)**:
+Combines `growingPrimaryMenu_attenuated_forcingJet` with any smooth local amplitude mask `frozen`
+(`ForcingJet (N + 1) oneWidth univ {offset c d z} frozen base`) and `sampled_gaussian_native_velocity`
+at `Z := {z}` to produce exact `(1 + dist z center / d) ^ (-P)` attenuated `ForcingJet N d U {z}`
+bounds on BOTH `.1` and `.2` of `fullIntegerVelocityOperators tab e · (some i)` — works identically
+for BOTH Band-0 (`key = .inl i.val`) and Band-1 (`key = .inr i.val`)! -/
+theorem attenuated_native_velocity_of_growing_profile
+    {n : ℕ} {M : Type*} {Key : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    {J P_param : Type*} [Fintype J] [NormedAddCommGroup P_param] [NormedSpace ℝ P_param]
+    [FiniteDimensional ℝ P_param]
+    (A : GrowingPrimaryMenu J P_param n) (N P : ℕ) :
+    ∃ C_menu : ℝ, 0 < C_menu ∧
+      ∀ {W : QuarticWeight n M} (i : Fin W.count) (key : Key)
+        (tab : WeightCarrierTable W) (φ : Key → E n → ℝ) (λ₀ : Key → ℝ),
+        tab.phase i = materialIntegerPhase (Finsupp.single key 1) φ λ₀ →
+        ∀ (e : OpenPartialHomeomorph M (E n)), e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M →
+        ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ (W.imagField i) →
+        ∀ (d : Pos), (d : ℝ) ≤ 1 → λ₀ key = (d : ℝ) ^ 2 →
+        ∀ (U : Set (E n)), IsOpen U → U ⊆ e.target →
+        ∀ (center : E n) (ξ : StrongDual ℝ (E n)) (frozen : E n → ℝ)
+          (ρ_scale base : ℝ) (ρ_cut : ℝ), ρ_cut ∈ Set.Icc (0 : ℝ) 1 →
+        ∀ (p : P_param), p ∈ A.parameters →
+        let a : E n → E (criticalDim n) := fun y =>
+          frozen y • (A.mark p).chartAmplitude A.cutoff A.coordinate A.grade A.powers true false ρ_cut y
+        let b : E n → E (criticalDim n) := fun y =>
+          frozen y • (A.mark p).chartAmplitude A.cutoff A.coordinate A.grade A.powers true true ρ_cut y
+        Set.EqOn (φ key) (GaussianPrimary.phase ξ center) U →
+        Set.EqOn (W.realField i ∘ (e.symm : E n → M)) (ρ_scale • GaussianPrimary.realPosition ξ a b center d) U →
+        Set.EqOn (W.imagField i ∘ (e.symm : E n → M)) (ρ_scale • GaussianPrimary.imagPosition ξ a b center d) U →
+        ∀ z ∈ U,
+        ForcingJet (N + 1) oneWidth Set.univ {GaussianPrimary.offset center (d : ℝ) z} frozen base →
+        let fee_att : ℝ := |ρ_scale| * ((2 : ℝ) ^ (N + 1) * base * C_menu) * (1 + (2 : ℝ) ^ N * ‖ξ‖)
+        ForcingJet N d U {z} (fun x => (fullIntegerVelocityOperators tab e x (some i)).1)
+          (fee_att / (1 + dist z center / (d : ℝ)) ^ P) ∧
+        ForcingJet N d U {z} (fun x => (fullIntegerVelocityOperators tab e x (some i)).2)
+          (fee_att / (1 + dist z center / (d : ℝ)) ^ P) := by
+  obtain ⟨C_menu, hCpos, hMenu⟩ := growingPrimaryMenu_attenuated_forcingJet A (N + 1) P
+  refine ⟨C_menu, hCpos, ?_⟩
+  intro W i key tab φ λ₀ hKey e he hIm d hd1 hWave U hU hUtarg center ξ frozen
+    ρ_scale base ρ_cut hρCut p hp a b hPhase hReal hImag z hzU hFrozen fee_att
+  let y : E n := GaussianPrimary.offset center (d : ℝ) z
+  have hNormY : ‖y‖ = dist z center / (d : ℝ) := by
+    dsimp only [y]
+    rw [GaussianPrimary.offset, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr d.property.le),
+      ← dist_eq_norm, div_eq_inv_mul]
+  have hDenPos : 0 < (1 + dist z center / (d : ℝ)) ^ P := pow_pos (by positivity) P
+  have hProf (im : Bool) :
+      ForcingJet (N + 1) oneWidth Set.univ {y}
+        (fun u => GaussianPrimary.envelope u •
+          (frozen u • (A.mark p).chartAmplitude A.cutoff A.coordinate A.grade A.powers true im ρ_cut u))
+        (((2 : ℝ) ^ (N + 1) * base * C_menu) / (1 + dist z center / (d : ℝ)) ^ P) := by
+    have hM := hMenu ρ_cut hρCut p hp true im y
+    have hProd := ForcingJet.product isOpen_univ (Set.subset_univ {y}) hFrozen hM
+    have hEqFun : (fun u => frozen u •
+        growingPrimaryProfile (A.mark p) A.cutoff A.coordinate A.grade A.powers true im ρ_cut u) =
+        (fun u => GaussianPrimary.envelope u •
+          (frozen u • (A.mark p).chartAmplitude A.cutoff A.coordinate A.grade A.powers true im ρ_cut u)) := by
+      funext u
+      change frozen u • (GaussianPrimary.envelope u • _) = _
+      exact smul_comm _ _ _
+    have hBd : (2 : ℝ) ^ (N + 1) * base * (C_menu / (1 + ‖y‖) ^ P) =
+        ((2 : ℝ) ^ (N + 1) * base * C_menu) / (1 + dist z center / (d : ℝ)) ^ P := by
+      rw [hNormY]; ring
+    rw [hBd] at hProd
+    exact ForcingJet.congr isOpen_univ (Set.subset_univ {y}) hProd (fun u _ => congrFun hEqFun u)
+  have hImg : GaussianPrimary.offset center (d : ℝ) '' {z} = {y} := Set.image_singleton
+  have hRes := sampled_gaussian_native_velocity i key tab φ λ₀ hKey e he hIm N d hd1 hWave
+    U Set.univ {z} hU isOpen_univ (Set.singleton_subset_iff.mpr hzU) hUtarg
+    center ξ a b ρ_scale (((2 : ℝ) ^ (N + 1) * base * C_menu) / (1 + dist z center / (d : ℝ)) ^ P)
+    (fun _ _ => Set.mem_univ _) hPhase hReal hImag
+    (by rw [hImg]; exact hProf false) (by rw [hImg]; exact hProf true)
+  have hFeeEq : |ρ_scale| * (((2 : ℝ) ^ (N + 1) * base * C_menu) / (1 + dist z center / (d : ℝ)) ^ P) *
+      (1 + (2 : ℝ) ^ N * ‖ξ‖) = fee_att / (1 + dist z center / (d : ℝ)) ^ P := by
+    dsimp only [fee_att]; ring
+  simpa only [hFeeEq] using hRes
+
 end GrowingMenuAttenuation
 
 #print axioms letterAttenuatedVelocityWindow_of_observed_and_singleMode
@@ -834,5 +911,6 @@ end GrowingMenuAttenuation
 #print axioms forcingJet_comp_offset_at_width
 #print axioms gaussianSlowPair_comp_offset_attenuated
 #print axioms growingPrimaryMenu_attenuated_forcingJet
+#print axioms attenuated_native_velocity_of_growing_profile
 
 end CriticalEmbedding.Feedback.Neon2MainPrimaryAttenuation
