@@ -603,7 +603,7 @@ private theorem frozenSlotTrack_zero_outside {Ω:Type*} [NormedAddCommGroup Ω] 
   have germ:(fun u:Model=>∫θ:Kθ,cutTranslatedPacketSlot A slot ρ ((θ.val,(d,z-d•y)),u) ∂μ)=ᶠ[𝓝 y]
       (fun _=>0):=by
     filter_upwards [«near»] with u hu
-    simp only [show (fun θ:Kθ=>cutTranslatedPacketSlot A slot ρ ((θ.val,(d,z-d•y)),u))=0 from
+    simp only [show (fun θ:Kθ=>cutTranslatedPacketSlot A slot ρ ((θ.val,(d,z-d•y)),u)) = fun _ => 0 from
       funext (fun _=>cutTranslatedPacketSlot_off A test slot hu),integral_zero]
   rw [(germ.iteratedFDeriv ℝ k).eq_of_nhds]
   simp
@@ -912,7 +912,9 @@ theorem ReachedGaussianTarget.fixed_center_slot_lattice_error (order j:ℕ) (C:�
     frozenSlotTrack_eq G.law₀ G.compactAngle Fcut (cutTranslatedPacketSlot_regular _ test slot _)
       k z y d
   have value (m:Fin n→ℤ):sc • actual (offset m)=((v:ℝ)*d)^k • jet (physicalLatticeSite (step:ℝ) m):=by
-    rw [shape,shiftedBanachSource,offset,offset_original_site dd.ne',fixed,smul_smul,mul_pow]
+    rw [shape,shiftedBanachSource]
+    dsimp only [offset]
+    rw [offset_original_site dd.ne',fixed,smul_smul,mul_pow]
   have center:(∫y:Model,sc • actual y)=((v:ℝ)*d)^k • ((d^n)⁻¹ • ∫c₁:Model,jet c₁):=by
     rw [integral_smul]
     simp_rw [shape]

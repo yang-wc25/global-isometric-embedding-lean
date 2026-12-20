@@ -322,7 +322,7 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
     have estimate:=slotsPaid c hc Y s k hk
     dsimp only at estimate
     rw [square,pow_two,mul_pow,mul_assoc] at estimate
-    have bound:=(mul_le_mul_left (pow_pos dd k)).mp estimate
+    have bound := le_of_mul_le_mul_left estimate (pow_pos dd k)
     apply bound.trans
     have charge:(per s k)≤slotFee s:=(le_abs_self _).trans
       (material_fee_le_sum (fun b:Fin (N+1)=>|per s b.val|) (fun _=>abs_nonneg _) ⟨k,by omega⟩)

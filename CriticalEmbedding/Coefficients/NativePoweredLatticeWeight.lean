@@ -928,7 +928,7 @@ theorem ReachedGaussianPartition.unit_powered_offset_price
     size (price.2 0) price.1 d legal c y k hk
   dsimp only at bound
   rw [rad,pow_two,mul_pow,mul_assoc] at bound
-  exact (mul_le_mul_left (pow_pos dd k)).mp bound
+  exact le_of_mul_le_mul_left bound (pow_pos dd k)
 
 /-- Full original Hermitian reading with the center held fixed. Observer
 derivatives at the physical scale acquire a power of the packet width in
