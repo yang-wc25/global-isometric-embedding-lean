@@ -26,7 +26,6 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
   _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
-open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -113,15 +112,15 @@ private theorem offset_integral_finite_regular {O:Set Model} {f:Model→Model→
   let g:=fun (j:ℕ) (x:Model)=>∫y:Model,iteratedFDeriv ℝ j (f y) x
   have germ (j : ℕ) (hj : j ≤ l) (x : Model) (hx : x ∈ O) :
       iteratedFDerivWithin ℝ j mean O =ᶠ[𝓝 x] g j :=
-    (op.mem_nhds hx).mono fun w hw ↦ ((iteratedFDerivWithin_of_isOpen j op) hw).trans (R.integral_jet hj hw)
+    Filter.eventually_of_mem (op.mem_nhds hx) fun w hw ↦ ((iteratedFDerivWithin_of_isOpen j op) hw).trans (R.integral_jet hj hw)
   have finiteReg : ContDiffOn ℝ l mean O := by
     apply (contDiffOn_nat_iff_continuousOn_differentiableOn op.uniqueDiffOn).2
     constructor
     · intro j hj x hx
       have cont : ContinuousAt (g j) x :=
         tendsto_integral_filter_of_dominated_convergence (R.envelope j)
-          ((op.mem_nhds hx).mono fun w hw ↦ R.measurable j hj w hw)
-          ((op.mem_nhds hx).mono fun w hw ↦ (R.bound j hj).mono fun y hy ↦ by
+          (Filter.eventually_of_mem (op.mem_nhds hx) fun w hw ↦ R.measurable j hj w hw)
+          (Filter.eventually_of_mem (op.mem_nhds hx) fun w hw ↦ (R.bound j hj).mono fun y hy ↦ by
             simpa only [one_pow,one_mul] using hy w hw)
           (R.integrable j hj) (R.regular.mono fun y hy ↦
             ((hy.contDiffAt (op.mem_nhds hx)).continuousAt_iteratedFDeriv (k:=j) (by simp)))
@@ -131,7 +130,7 @@ private theorem offset_integral_finite_regular {O:Set Model} {f:Model→Model→
       let c := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (j+1) ↦ Model) ℝ
       have diff : HasFDerivAt (g j) (∫ y, fderiv ℝ (iteratedFDeriv ℝ j (f y)) x ∂volume) x := by
         apply hasFDerivAt_integral_of_dominated_of_fderiv_le (μ:=volume) (s:=O) (bound:=R.envelope (j+1)) (op.mem_nhds hx)
-        · exact (op.mem_nhds hx).mono fun w hw ↦ R.measurable j hj.le w hw
+        · exact Filter.eventually_of_mem (op.mem_nhds hx) fun w hw ↦ R.measurable j hj.le w hw
         · exact R.jet_integrable hj.le hx
         · exact c.continuous.comp_aestronglyMeasurable (R.measurable (j+1) next x hx)
         · filter_upwards [R.bound (j+1) next] with y hy
@@ -258,7 +257,7 @@ theorem integrated_width_coefficient_price (a:I) (E₁:G.Coefficients a t)
   have fn:0≤fee:=by dsimp [fee]; positivity
   refine ⟨contDiffOn_const.mul rm,div_nonneg fn (pow_nonneg v.property.le _),?_⟩
   intro k hk z hz
-  change (v:ℝ)^k*‖iteratedFDeriv ℝ k ((l.factorial:ℝ)⁻¹ • mean) z‖≤_
+  change (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun z=>(l.factorial:ℝ)⁻¹ • mean z) z‖≤_
   rw [iteratedFDeriv_const_smul_apply' ((rm.contDiffAt (openO.mem_nhds hz)).of_le (by exact_mod_cast hk)),
     norm_smul,Real.norm_eq_abs,abs_of_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)),rows.integral_jet hk hz]
   have bound:=norm_integral_le_of_norm_le (intEnv.const_mul (((v:ℝ)^(k+l))⁻¹))
@@ -338,7 +337,7 @@ theorem material_integrated_error_from_envelope (ν:ℝ) (hν:0<ν) (small:ν<1)
   intro z hz k hk
   have «near» : (fun x:Model=>(∫y:Model,cut x y)-∑j∈Finset.range (q+1),
       d^j*((j.factorial:ℝ)⁻¹*∫y:Model,iteratedDeriv j (read x y) 0))=ᶠ[𝓝 z]
-      (fun x:Model=>∫y:Model,err (x,y)) := (isOpen_ball.mem_nhds hz).mono onO
+      (fun x:Model=>∫y:Model,err (x,y)) := Filter.eventually_of_mem (isOpen_ball.mem_nhds hz) onO
   change (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun x:Model=>(∫y:Model,cut x y)-
     ∑j∈Finset.range (q+1),d^j*((j.factorial:ℝ)⁻¹*∫y:Model,iteratedDeriv j (read x y) 0)) z‖≤_
   rw [(«near».iteratedFDeriv ℝ k).eq_of_nhds,rows.integral_jet hk hz]
@@ -435,7 +434,7 @@ theorem power_integrated_observation_on_slab_at_floor (ν:ℝ) (hν:0<ν) (small
   intro z hz k hk
   have «near» : (fun x:Model=>(∫y:Model,cut x y)-∑j∈Finset.range (q+1),
       d^j*((j.factorial:ℝ)⁻¹*∫y:Model,iteratedDeriv j (read x y) 0))=ᶠ[𝓝 z]
-      (fun x:Model=>∫y:Model,err (x,y)) := (isOpen_ball.mem_nhds hz).mono onO
+      (fun x:Model=>∫y:Model,err (x,y)) := Filter.eventually_of_mem (isOpen_ball.mem_nhds hz) onO
   change ‖iteratedFDeriv ℝ k (fun x:Model=>(∫y:Model,cut x y)-
     ∑j∈Finset.range (q+1),d^j*((j.factorial:ℝ)⁻¹*∫y:Model,iteratedDeriv j (read x y) 0)) z‖≤(1+fee)*d^(q+1)
   rw [(«near».iteratedFDeriv ℝ k).eq_of_nhds,rows.integral_jet hk hz]
@@ -839,7 +838,7 @@ theorem materialPlanHermitianRead_slots (a:I) (E₁:G.Coefficients a t)
   let m:=(G.menu a).mark θ (d,x)
   let b:=m.chartAmplitude (G.menu a).cutoff (G.menu a).coordinate (G.menu a).grade (G.menu a).multi true
   have loc : α₀=ᶠ[𝓝 z] (α ∘ (e.symm:Model→M)) :=
-    (e.open_target.mem_nhds hz).mono fun w hw=>materialChartPart_on_target e α hw
+    Filter.eventually_of_mem (e.open_target.mem_nhds hz) fun w hw=>materialChartPart_on_target e α hw
   have shift:x+d•y=z:=sub_add_cancel _ _
   have chart (hx:x∈(G.plan a).tube.centerWindow) :
       (materialAmplitudePrimary ((G.plan a).family d x) α reg).chartMean e θ z u v=

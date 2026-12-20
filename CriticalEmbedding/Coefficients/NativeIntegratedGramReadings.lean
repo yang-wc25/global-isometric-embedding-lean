@@ -26,7 +26,6 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
   _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
-open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -150,7 +149,7 @@ private theorem nativeReading_gram_moment (a:I) (E₁:G.Coefficients a t) (p₀ 
       E₁.floor.choose E₁.floor.choose_spec.1 E₁.floor.choose_spec.2 E₁.openBuffer
       (E₁.realization (pol:=pol)) j w y (E₁.centers w hw) (Or.inl MeasurableEmbedding.id)
   have loc:L.toTaylor.centerAmplitude t j y=ᶠ[𝓝 z] fun w=>H (w,y):=
-    (N.openDomain.mem_nhds hz).mono fun w hw=>center w hw
+    Filter.eventually_of_mem (N.openDomain.mem_nhds hz) fun w hw=>center w hw
   have proj : D₀ ∘ (fun w:Model=>H (w,y))=fun w=>scalar (w,y):=funext fun w=>hub (w,y)
   have aF:ContDiff ℝ ∞ (fun w:Model=>H (w,y)):=sfH.comp (contDiff_id.prodMk contDiff_const)
   have jet:=D₀.iteratedFDeriv_comp_left (aF.contDiffAt (x:=z)) (i:=r) (by simp)

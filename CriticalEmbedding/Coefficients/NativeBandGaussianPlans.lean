@@ -27,7 +27,6 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
   _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
-open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -347,6 +346,8 @@ theorem ReachedGaussianPartition.sharedTargets_band_positions
   refine ⟨positive,hmatches.1,hmatches.2,?_⟩
   intro θ y u v z m c hit
   refine ⟨rfl,rfl,?_⟩
+  letI : CompactSpace (R i.val).packet.commonBody :=
+    isCompact_iff_compactSpace.mp (materialProductBody_compact (R i.val).packet.arity _ (R i.val).compact)
   let masked:=materialAmplitudePrimary V α ((E₀.amplitude_data R).1 i).1
   have law₀:=masked.chartMean_reweight (fun _=>μ₀) (fun _=>positive.le) e θ z
   change pair.chartMean e θ z u v=μ₀*_
@@ -633,14 +634,16 @@ theorem material_sheet_weight_jets (a:Fin m₀) (M₀ γ:ℝ) (positive:0<γ) (J
   have rd:WeightedJetBound J v Z (materialSheetReader a ∘ raw) ((J.factorial:ℝ)*A*slow^J):=by
     refine ⟨by positivity,?_⟩
     intro k hk x hx
-    exact ground_composite_jet_on _ _ x J k hk (sheetSigned_open a) op (inside hx) into
+    exact ground_composite_jet_on (materialSheetReader a) raw x J k hk (sheetSigned_open a) op (inside hx) into
       (materialSheetReader_smooth a) regular v.property one
       (fun j hj=>price.2 a j (hj.trans hk) _ (body (inside hx)))
       (fun j _ hj=>rawFee.2 j (hj.trans hk) x hx)
+  have smoothComp : ContDiffOn ℝ ∞ (materialSheetReader a ∘ raw) U :=
+    (materialSheetReader_smooth a).comp regular into
+  have argBound := weighted_jet_pair (fun _:Model=>base) target op contDiffOn_const smooth inside v J
+    (weighted_jet_constant base Z v J) paid
   exact weighted_jet_apply (materialSheetReader a ∘ raw) (fun z=>(base,target z)) op
-    ((materialSheetReader_smooth a).comp regular into) (contDiffOn_const.prodMk smooth) inside v J rd
-    (weighted_jet_pair (fun _:Model=>base) target op contDiffOn_const smooth inside v J
-      (weighted_jet_constant base Z v J) paid)
+    smoothComp (contDiffOn_const.prodMk smooth) inside v J rd argBound
 
 
 /-- The finite early label bound pays every active subset, even though
@@ -797,9 +800,9 @@ private theorem ground_augmented_derivatives {X Y:Type*}
   let fst:=ContinuousLinearMap.fst ℝ X Model
   let snd:=ContinuousLinearMap.snd ℝ X Model
   have fstNorm:‖fst‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
-    simp only [one_mul,fst,ContinuousLinearMap.fst_apply,Prod.norm_def]; exact le_max_left _ _)
+    change ‖p.1‖≤1*‖p‖; rw [one_mul]; exact le_max_left ‖p.1‖ ‖p.2‖)
   have sndNorm:‖snd‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
-    simp only [one_mul,snd,ContinuousLinearMap.snd_apply,Prod.norm_def]; exact le_max_right _ _)
+    change ‖p.2‖≤1*‖p‖; rw [one_mul]; exact le_max_right ‖p.1‖ ‖p.2‖)
   have left:=weighted_jet_precompose_contraction fst fstNorm f (B:=Z) (K:=fst ⁻¹' Z)
     isOpen_univ regular.contDiffOn (subset_univ _) (fun _ h=>h) v N paid
   intro j hj jN
@@ -816,7 +819,7 @@ private theorem ground_augmented_derivatives {X Y:Type*}
         exact zero_le_one
   change (v:ℝ)^j*‖iteratedFDeriv ℝ j (fun p=>((f ∘ fst) p,snd p)) (x,y)‖≤_
   rw [iteratedFDeriv_prodMk (regular.comp fst.contDiff).contDiffAt snd.contDiff.contDiffAt
-    (by simp : (j:ℕ∞ω)≤(⊤:ℕ∞ω)),ContinuousMultilinearMap.opNorm_prod,
+    (by simp : (j:ℕ∞ω)≤(∞:ℕ∞ω)),ContinuousMultilinearMap.opNorm_prod,
     mul_max_of_nonneg _ _ (pow_nonneg v.property.le _)]
   exact max_le_max (left.2 j jN (x,y) hx) right
 
@@ -866,7 +869,9 @@ theorem physical_ground_slot_price {X:Type*} [NormedAddCommGroup X] [NormedSpace
     exact cutTranslatedPacketSlot_regular menu test slot 0
   have normalize (f g:X×Model→ℝ) (reg:ContDiff ℝ ∞ g) (h:f=gain • g) :
       (v:ℝ)^k*‖iteratedFDeriv ℝ k f (p,y)‖=gain*((v:ℝ)^k*‖iteratedFDeriv ℝ k g (p,y)‖):=by
-    rw [h,iteratedFDeriv_const_smul_apply' (reg.contDiffAt.of_le (by simp)),norm_smul,Real.norm_eq_abs,abs_of_pos gainPos]
+    rw [h]
+    change (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun z=>gain • g z) (p,y)‖=_
+    rw [iteratedFDeriv_const_smul_apply' (reg.contDiffAt.of_le (by simp)),norm_smul,Real.norm_eq_abs,abs_of_pos gainPos]
     ring
   constructor
   · rw [normalize _ _ (sf.comp sp) full]

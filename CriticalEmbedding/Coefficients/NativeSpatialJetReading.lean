@@ -26,7 +26,6 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
   _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
   _root_.CriticalEmbedding.NewBatch09
   _root_.CriticalEmbedding.SignedPencils.P04
-open scoped NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -951,7 +950,7 @@ private theorem frozenDirectionPolynomial_price (q b:ℕ) :
   have hh:=iteratedFDeriv_comp_add_left (𝕜:=ℝ) (f:=fun t:Model=>P (1,-t)) j y 0
   have atZero:iteratedFDeriv ℝ j (fun v:Model=>P (1,-(y+v))) 0=
       (a^q) • ((iteratedFDeriv ℝ j P c).compContinuousLinearMap (fun _=>L)) := by
-    rw [show (fun v:Model=>P (1,-(y+v)))=(a^q) • (fun v:Model=>P (c+L v)) from funext identify,
+    rw [show (fun v:Model=>P (1,-(y+v)))=(fun v:Model=>(a^q) • P (c+L v)) from funext identify,
       iteratedFDeriv_const_smul_apply' (reg.contDiffAt.of_le (by simp))]
     simpa only [map_zero,add_zero] using congrArg (fun T:Model [×j]→L[ℝ] ℝ=>(a^q) • T)
       (material_affine_slice_jet P regP c L 0 j)
@@ -1156,21 +1155,21 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
   have sr:ContDiff ℝ ∞ frozen:=zero_width_derivative_smooth _ sf q
   have fiber (θ:Ω) (s:ℝ) (y:Model):packetFrozenJet k src ((θ,(s,z-s•y)),y)=gain • field (θ,y) s:=by
     rw [←packetFrozenJet_read k src ssrc,show (fun u:Model=>src ((θ,(s,z-s•y)),u))=
-      gain • (fun u:Model=>F (par (θ,(s,z-s•y)),u)) from funext (ident _),
+      (fun u:Model=>gain • F (par (θ,(s,z-s•y)),u)) from funext (ident _),
       iteratedFDeriv_const_smul_apply' ((sF.comp (contDiff_const.prodMk contDiff_id)).contDiffAt.of_le (by simp))]
     rfl
-  have transfer:coeff=gain • (fun y:Model=>∫θ:Kθ,frozen (θ.val,y) ∂μ):=by
+  have transfer:coeff=fun y:Model=>gain • (∫θ:Kθ,frozen (θ.val,y) ∂μ):=by
     funext y
-    have trk:frozenSlotTrack μ src k z y=gain • (fun s:ℝ=>∫θ:Kθ,field (θ.val,y) s ∂μ):=by
+    have trk:frozenSlotTrack μ src k z y=fun s:ℝ=>gain • (∫θ:Kθ,field (θ.val,y) s ∂μ):=by
       funext s
-      simp only [frozenSlotTrack,fiber,integral_smul,Pi.smul_apply]
+      simp only [frozenSlotTrack,fiber,integral_smul]
     let jF:=fun t:Ω×ℝ=>field (t.1,y) t.2
     have sj:ContDiff ℝ ∞ jF:=sf.comp (contDiff_snd.prodMk (contDiff_fst.prodMk contDiff_const))
     change iteratedDeriv q (frozenSlotTrack μ src k z y) 0=_
     let mean:=fun s:ℝ=>∫θ:Kθ,jF (θ.val,s) ∂μ
     have sm:ContDiff ℝ ∞ mean:=angularIntegral_smooth _ _ continuous_subtype_val _ sj
     rw [trk]
-    change iteratedDeriv q (gain • mean) 0=_
+    change iteratedDeriv q (fun s=>gain • mean s) 0=_
     rw [iteratedDeriv_eq_iteratedFDeriv,iteratedFDeriv_const_smul_apply' (sm.contDiffAt.of_le (by simp)),
       ContinuousMultilinearMap.smul_apply]
     exact congrArg (gain • ·) (by simpa only [iteratedDeriv_eq_iteratedFDeriv] using
