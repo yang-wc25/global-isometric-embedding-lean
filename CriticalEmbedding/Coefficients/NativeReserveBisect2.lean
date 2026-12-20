@@ -116,7 +116,7 @@ local notation "Z" => Zraw C₀
 variable {b P}
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
-theorem bisect2_roundtrip
+theorem bisect2_unfold_roundtrip
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G)
     {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
@@ -125,6 +125,8 @@ theorem bisect2_roundtrip
     (test : ↥Tang → Prop → Prop)
     (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
+  unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
+  intro u τ' nat cot k K
   obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩ := paid
   exact ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩
 

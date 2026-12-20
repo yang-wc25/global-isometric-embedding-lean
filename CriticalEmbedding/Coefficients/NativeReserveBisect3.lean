@@ -1,4 +1,3 @@
-import CriticalEmbedding.Coefficients.NativeOrdinaryReserveReadings
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
 
@@ -30,13 +29,70 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-private theorem originalOpeningReserve_congr {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {P V P' V' : (ℝ × ℝ) → (Fin 2 → ℝ) →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
-    {b : Fin 2 → Fin 2 → ℝ} {g g' : ℝ × ℝ → Prop} {δ : ℝ}
-    (hP : P = P') (hV : V = V') (hkeep : ∀ z, g z → g' z)
-    (h : OriginalOpeningReserve P V b g δ) :
-    OriginalOpeningReserve P' V' b g' δ :=
-  hP ▸ hV ▸ h.map hkeep
+section CLMWitness
+open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06
+open scoped Matrix ComplexOrder Matrix.Norms.Elementwise
+
+variable {Mod E₀ V K I : Type*}
+  [NormedAddCommGroup Mod] [NormedSpace ℝ Mod] [FiniteDimensional ℝ Mod]
+  [AddCommGroup E₀] [Module ℝ E₀] [FiniteDimensional ℝ E₀]
+  [AddCommGroup V] [Module ℝ V] [Fintype I] [DecidableEq I]
+  (W : Submodule ℝ (LinearMap.BilinForm ℝ (Mod →L[ℝ] ℝ)))
+
+private local instance clmReserveFormsGroup : AddCommGroup W :=
+  Module.addCommMonoidToAddCommGroup ℝ
+
+structure CLMReserveWitness
+    (C : W →ₗ[ℝ] E₀) (cot : (Mod →L[ℝ] ℝ) ≃ₗ[ℝ] V) (nat : C.ker → K)
+    (polar : V → V → K → ℝ) (squareRead : V → K → ℝ)
+    (plane : Submodule ℝ (Mod →L[ℝ] ℝ)) (p : (Mod →L[ℝ] ℝ) →ₗ[ℝ] ℝ)
+    (u : Mod →L[ℝ] ℝ) (τ : C.ker) (sign : ℝ) (r₀ : Fin 2 → Mod →L[ℝ] ℝ)
+    (selected : Fin 96 → C.ker)
+    (tables : (Mod →L[ℝ] ℝ) → (Fin 2 → Mod →L[ℝ] ℝ) →
+      (Fin 2 → CubicKernelCoordinates (Module.Dual ℝ C.ker)) →
+      ((Fin 2 → ℝ) →ₗ[ℝ] Matrix I (Fin 2) ℝ) × ((Fin 2 → ℝ) →ₗ[ℝ] Matrix I (Fin 2) ℝ))
+    (test : ↥(plane ⊓ p.ker : Submodule ℝ (Mod →L[ℝ] ℝ)) → Prop → Prop) where
+  ψ : ℝ × ℝ → ↥(plane ⊓ p.ker : Submodule ℝ (Mod →L[ℝ] ℝ))
+  r : ℝ × ℝ → Fin 2 → Mod →L[ℝ] ℝ
+  l : ℝ × ℝ → Fin 2 → CubicKernelCoordinates (Module.Dual ℝ C.ker)
+  d₂ : Fin 2 → ℝ
+  hd₂ : d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1
+  center : ∀ t, u + (ψ (0, t) : Mod →L[ℝ] ℝ) = u ∧ r (0, t) = r₀
+  a₀ : Fin 96 → ℝ
+  c₀ : Fin 96 → ℝ
+  c₁ : Fin 96 → ℝ
+  gainRadius : ℝ
+  gain : ℝ
+  ind : LinearIndependent ℝ ![a₀, c₀]
+  hgr : 0 < gainRadius
+  hg : 0 < gain
+  low : ∀ t : ℝ, |t| ≤ gainRadius → ∀ v : Fin 2 → ℝ, ‖v‖ = 1 →
+    gain ≤ ‖∑ i, v i • ![a₀, c₀ + t • c₁] i‖
+  hl : ∀ t : ℝ,
+    let ref := fun i => originalOpeningRiesz W C (selected i)
+    l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i]
+  hball : ∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) gainRadius,
+    ContDiffAt ℝ ∞ ψ y ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
+      (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
+      (∀ i, cot (r y i) ∈ (rightAt W C (u + (ψ y : Mod →L[ℝ] ℝ))).map cot.toLinearMap) ∧
+      ∀ i η, polar (cot (u + (ψ y : Mod →L[ℝ] ℝ))) η (nat ((originalOpeningRiesz W C).symm (l y i))) = 0
+  hres : ∀ α : ℝ, 0 < α →
+    OriginalOpeningReserve
+      (fun y => (tables (u + (ψ y : Mod →L[ℝ] ℝ)) (r y) (l y)).1)
+      (fun y => (tables (u + (ψ y : Mod →L[ℝ] ℝ)) (r y) (l y)).2)
+      ![Pi.single 0 (1 : ℝ), d₂]
+      (fun y => test (ψ y)
+        (u + (ψ y : Mod →L[ℝ] ℝ) ∈ plane ∧ p (u + (ψ y : Mod →L[ℝ] ℝ)) = 1 ∧
+          0 < sign * squareRead (cot (u + (ψ y : Mod →L[ℝ] ℝ))) (nat τ) ∧
+          finrank ℝ ((rightAt W C (u + (ψ y : Mod →L[ℝ] ℝ))).map cot.toLinearMap) = 2 ∧
+          (∀ i, cot (r y i) ∈ (rightAt W C (u + (ψ y : Mod →L[ℝ] ℝ))).map cot.toLinearMap) ∧
+          (∀ η, η ∈ (rightAt W C (u + (ψ y : Mod →L[ℝ] ℝ))).map cot.toLinearMap ↔
+            ∀ Q : K, polar (cot (u + (ψ y : Mod →L[ℝ] ℝ))) η Q = 0) ∧
+          (∀ i η, polar (cot (u + (ψ y : Mod →L[ℝ] ℝ))) η (nat ((originalOpeningRiesz W C).symm (l y i))) = 0) ∧
+          Surjective (intrinsicTerminalSchur W (plane ⊓ p.ker : Submodule ℝ (Mod →L[ℝ] ℝ)) C (u + (ψ y : Mod →L[ℝ] ℝ)))))
+      (min α gainRadius)
+
+end CLMWitness
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -136,7 +192,7 @@ local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
-theorem bisect3_rcases_witness
+theorem bisect3_clm_witness
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G)
     {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
@@ -150,7 +206,7 @@ theorem bisect3_rcases_witness
       (cot : Cov ≃ₗ[ℝ] (TangentSpace IM k.1 →L[ℝ] ℝ))
       (tab : Cov → (Fin 2 → Cov) → (Fin 2 → CubicKernelCoordinates (Module.Dual ℝ (C_at w hx).ker)) →
         ((Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ) × ((Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ)),
-      OrdinaryReserveWitness (I := Fin n) (X := Cov) (E₀ := Fin (n - 1) → ℝ)
+      CLMReserveWitness (I := Fin n) (Mod := Model) (E₀ := Fin (n - 1) → ℝ)
         (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
         (W_at w) (C_at w hx) cot nat
         (fun v₁ v₂ t => packetPolarRow (n := n) (M := M) k.1 v₁ v₂ t.val)
@@ -165,13 +221,7 @@ theorem bisect3_rcases_witness
   rcases hW u (L.right j w) (L.left j w) k K τ' nat cot
     (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)) with
     ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, hl, hball, hres⟩
-  exact ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low,
-    ⟨hl, hball⟩,
-    fun α hα => originalOpeningReserve_congr rfl rfl (fun y hy =>
-      Eq.mp (congrArg (test (ψ y)) (propext
-        ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩,
-         fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩⟩)) hy)
-      (hres α hα)⟩
+  exact ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, ⟨hl, hball⟩, hres⟩
 
 end Program
 end MaterialPatchProofs
