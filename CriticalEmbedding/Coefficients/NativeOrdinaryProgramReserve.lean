@@ -60,8 +60,8 @@ private theorem right_pair_ind_of_reading {V W : Type*}
   have eq : read ∘ idx = A ∘ r := funext same
   exact LinearIndependent.of_comp A (eq ▸ ind.comp idx inj)
 
-private theorem originalOpeningReserve_congr {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {P V P' V' : (ℝ × ℝ) → (Fin 2 → ℝ) →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
+private theorem originalOpeningReserve_congr {I : Type*} [Fintype I] [DecidableEq I]
+    {P V P' V' : (ℝ × ℝ) → (Fin 2 → ℝ) →ₗ[ℝ] Matrix I (Fin 2) ℝ}
     {b : Fin 2 → Fin 2 → ℝ} {g g' : ℝ × ℝ → Prop} {δ : ℝ}
     (hP : P = P') (hV : V = V') (hkeep : ∀ z, g z → g' z)
     (h : OriginalOpeningReserve P V b g δ) :
@@ -165,7 +165,7 @@ attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealIma
 
 section Program
 
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 400000
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
@@ -238,16 +238,17 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
       (P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
         (L.u j w) (L.right j w) (L.left j w)) :=
     Eq.mp (congrArg GoodGaussianPair hEq) good
-  rcases P.group_reserve_witness b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-      (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test hBall hGood with
-    ⟨⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, hl, hball, hres⟩⟩
-  exact ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low,
-    ⟨hl, hball⟩,
-    fun α hα => originalOpeningReserve_congr rfl rfl (fun y hy =>
-      Eq.mp (congrArg (test (ψ y)) (propext
-        ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩,
-         fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩⟩)) hy)
-      (hres α hα)⟩
+  have hW := P.group_reserve_witness b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test hBall hGood
+  exact Nonempty.elim hW fun
+    ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, hl, hball, hres⟩ =>
+    ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low,
+      ⟨hl, hball⟩,
+      fun α hα => originalOpeningReserve_congr rfl rfl (fun y hy =>
+        Eq.mp (congrArg (test (ψ y)) (propext
+          ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩,
+           fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩⟩)) hy)
+        (hres α hα)⟩
 
 end Program
 end MaterialPatchProofs
