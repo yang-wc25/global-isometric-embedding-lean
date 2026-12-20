@@ -183,7 +183,7 @@ local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakR
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "Cells" => physicalTerminalLabels H₁
+local notation "Cells" => _root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H₁
 local notation "Ev" => MainPacket.Event Cells (criticalDim n)
 local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "pull" i:arg => ((atlas.chart i).symm : CriticalEmbedding.E n → M)

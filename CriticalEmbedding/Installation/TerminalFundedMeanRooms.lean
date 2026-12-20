@@ -2,6 +2,7 @@ import CriticalEmbedding.Installation.TerminalGroupedPointFit
 
 noncomputable section
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
@@ -183,7 +184,7 @@ local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakR
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "Cells" => physicalTerminalLabels H₁
+local notation "Cells" => _root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H₁
 local notation "Ev" => MainPacket.Event Cells (criticalDim n)
 local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "pull" i:arg => ((atlas.chart i).symm : CriticalEmbedding.E n → M)
@@ -359,7 +360,7 @@ theorem native_funded_grouped_mean_rooms
       j bCount qFrame B₀ low hlow column divided axes 2
     let lowBuy := fun l : ↥rg.centers => exists_funded_low_shape_columns
       (n:=n) (d:=criticalDim n) (p:=criticalDim n) (q:=qFrame) (Reg:=Register n)
-      (Lab:=physicalTerminalLabels (Hdebit ε (fun _=>1) 1 1 1)) (Donor:=Fin bCount) (Copy:=Fin 2) (prices l)
+      (Lab:=_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels (Hdebit ε (fun _=>1) 1 1 1)) (Donor:=Fin bCount) (Copy:=Fin 2) (prices l)
     ∀ large : shapePay.choose≤strength,
     let late := shapePay.choose_spec.2 strength large prices
     cap≤late.choose → τ≤late.choose → αt≤late.choose →
@@ -888,7 +889,7 @@ theorem native_funded_rooms_from_tight_history
     NativePrefixPayment UG data₀ bank₀ initial₀ (blocks.block 0).grade t τ (entryD/4) A base widths pulse e ∧
     ∃ dsGap : ∀ k≤bCount,ProjectionDoor (n:=n) (run₀ k).F (run₀ (k+1)).F,
     ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
-    ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
+    ∃ starts : Tg.ids→Model→Window (Register n) (_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H)
       (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
     (native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
       (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
@@ -941,7 +942,7 @@ theorem native_funded_rooms_from_tight_history
       j bCount qFrame B₀ low hl ⟨col,hc.le⟩ ⟨bill,hb⟩ ⟨ax,hx.le⟩ 2
   let lowBuy := fun l : Idx => exists_funded_low_shape_columns
     (n:=n) (d:=criticalDim n) (p:=criticalDim n) (q:=qFrame) (Reg:=Register n)
-    (Lab:=physicalTerminalLabels (Hdebit ε (fun _=>1) 1 1 1))
+    (Lab:=_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels (Hdebit ε (fun _=>1) 1 1 1))
     (Donor:=Fin bCount) (Copy:=Fin 2) (prices l)
   let late := shapePay.choose_spec.2 held large prices
   let amp (l : Idx) := min (lowBuy l).choose ((lowBuy l).choose_spec.2.choose)⁻¹

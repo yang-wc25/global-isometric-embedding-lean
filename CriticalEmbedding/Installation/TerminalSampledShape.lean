@@ -3,6 +3,7 @@ import CriticalEmbedding.Installation.TerminalFundedMeanRooms
 
 noncomputable section
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2400000
@@ -184,7 +185,7 @@ local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakR
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "Cells" => physicalTerminalLabels H₁
+local notation "Cells" => _root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H₁
 local notation "Ev" => MainPacket.Event Cells (criticalDim n)
 local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "pull" i:arg => ((atlas.chart i).symm : CriticalEmbedding.E n → M)
@@ -299,7 +300,7 @@ variable {I : ∀ i:Tg.ids,Finset (↥(Tg.K i))} {W : ∀ i,↥(I i)→Set (Held
   (ord : Tg.ids → Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
   (frame : Tg.ids → ∀ x:M,CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] normalSpace (I := 𝓘(ℝ,CriticalEmbedding.E n)) f x)
   (nom : Tg.ids→HeldChartMark (CriticalEmbedding.E n) (n/20)→Fibre→L[ℝ]CriticalEmbedding.E qFrame)
-  (starts : Tg.ids→CriticalEmbedding.E n→Window (Register n) (physicalTerminalLabels (electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1) ratios rp rt strength)) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)) (j:ℕ) (ηRow r tol Kname qRad:ℝ) (high:ℕ→ℕ→ℝ)
+  (starts : Tg.ids→CriticalEmbedding.E n→Window (Register n) (_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels (electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1) ratios rp rt strength)) (Fin «D».beforePulse) (Fin 2) n (criticalDim n) (criticalDim n)) (j:ℕ) (ηRow r tol Kname qRad:ℝ) (high:ℕ→ℕ→ℝ)
 local notation "HistIndex" => Σ i:Tg.ids, ↥(I i)×Bool
 local notation "HistK" => (fun a:HistIndex => W a.1 a.2.1)
 local notation "HistSign" => (fun a:HistIndex => if a.2.2 then (-1:ℝ) else 1)
@@ -1723,7 +1724,7 @@ theorem native_grouped_cell_book_and_funded_history_with_entrance
             NativePrefixPayment UG data₀ bank₀ initial₀ (blocks.block 0).grade t τ (entryD/4) A base widths pulse e ∧
             ∃ dsGap : ∀ k≤bCount,ProjectionDoor (n:=n) (run₀ k).F (run₀ (k+1)).F,
             ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
-            ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
+            ∃ starts : Tg.ids→Model→Window (Register n) (_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H)
               (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
             (native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
               (hh:=hh) (place:=pl) (seed:=seed) (spray:=sp) (q:=p)
@@ -2097,7 +2098,7 @@ theorem native_grouped_cell_book_and_funded_history
             NativePrefixPayment UG data₀ bank₀ initial₀ (blocks.block 0).grade t τ (entryD/4) A base widths pulse e ∧
             ∃ dsGap : ∀ k≤bCount,ProjectionDoor (n:=n) (run₀ k).F (run₀ (k+1)).F,
             ∃ oldCap : ℝ,oldCap≤τ^2*(entryD/4)/((bCount:ℝ)+2) ∧
-            ∃ starts : Tg.ids→Model→Window (Register n) (physicalTerminalLabels H)
+            ∃ starts : Tg.ids→Model→Window (Register n) (_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H)
               (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n),
             native_installed_stage_data (Tg:=Tg) (ag:=ag) (entry:=entryD)
               (hh:=hh) (place:=pl) (seed:=seed) (spray:=sp) (q:=p)

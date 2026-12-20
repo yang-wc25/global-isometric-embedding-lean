@@ -121,9 +121,11 @@ theorem prepaid_actual_sampled_jets
     P.grade T₀.grade P.multi T₀.powers hCut hGradP hGradT hDamp hChirp hCoeff im ρ
   let multiply := fun (f : Model → CriticalEmbedding.E (criticalDim n)) (u : Model) =>
     GaussianPrimary.envelope u • f u
-  have re := (congrArg multiply hRe).trans (shape false)
-  have im := (congrArg multiply hIm).trans (shape true)
-  exact ⟨by rw [re]; exact hJets true false, by rw [im]; exact hJets true true⟩
+  have re : multiply S₀.realProfile = growingPrimaryProfile (T₀.mark (d, track)) T₀.cutoff T₀.coordinate T₀.grade T₀.powers true false ρ :=
+    (congrArg multiply hRe).trans (shape false)
+  have im : multiply S₀.imagProfile = growingPrimaryProfile (T₀.mark (d, track)) T₀.cutoff T₀.coordinate T₀.grade T₀.powers true true ρ :=
+    (congrArg multiply hIm).trans (shape true)
+  exact ⟨by simpa only [multiply, re] using hJets true false, by simpa only [multiply, im] using hJets true true⟩
 
 /-- Flat `sampledMean` diagonal quadrature error bound (`error ∧ kernel`) inside `actual`. -/
 theorem prepaid_actual_sampledMean_step

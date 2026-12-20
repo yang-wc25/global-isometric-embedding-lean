@@ -297,7 +297,7 @@ theorem original_installed_correction_entry
     BlockEntrance (PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt))
       PhysicalIterationState.amplitude (PhysicalIterationState.low atlas centers terminalWidth) 0
       (finiteExitCap atlas blocks analytic guard hg) guard 0 start₀ ∧
-    CurrentPhysicalEllipticity g Fout ∧ start₀.low atlas centers terminalWidth=0 ∧ ‖start₀.low atlas centers terminalWidth‖<guard := by
+    CurrentPhysicalEllipticity g Fout ∧ (start₀).low atlas centers terminalWidth=0 ∧ ‖(start₀).low atlas centers terminalWidth‖<guard := by
   have rd := electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code seed χ weight weak fields
     (fun _ _ => 1) ratios rp rt strength orderₚ B spray (materialRawDecode q) time hn hz
   have timed : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow := masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth

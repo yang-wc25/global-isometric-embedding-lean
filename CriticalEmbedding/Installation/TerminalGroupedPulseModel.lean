@@ -234,7 +234,7 @@ local notation "Fout" => terminalInstalledMap table H₁ (fun x => terminalWeakR
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
-local notation "Cells" => physicalTerminalLabels H₁
+local notation "Cells" => _root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H₁
 local notation "Ev" => MainPacket.Event Cells (criticalDim n)
 local notation "Local" => Window (Register n) Cells (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "pull" i:arg => ((atlas.chart i).symm : CriticalEmbedding.E n → M)
@@ -451,7 +451,7 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
           ContDiffOn ℝ ∞ (terminalHeldStrength app.frame app.window.C) app.window.domain ∧
           let buyCols := exists_funded_low_shape_columns (n:=n) (d:=criticalDim n) (p:=criticalDim n)
             (q:=qFrame) (Reg:=Register n)
-            (Lab:=physicalTerminalLabels (Hdebit ε (fun _=>1) 1 1 1)) (Donor:=Fin bCount) (Copy:=Fin 2) cost
+            (Lab:=_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels (Hdebit ε (fun _=>1) 1 1 1)) (Donor:=Fin bCount) (Copy:=Fin 2) cost
           ∀ (_one : 1≤j),τ*(2*(1+(2:ℝ))*(axes:ℝ))≤1 →
             αt≤buyCols.choose → αt*buyCols.choose_spec.2.choose≤1 →
             ∀ k : Fin qFrame,∀ z∈app.window.observations,
