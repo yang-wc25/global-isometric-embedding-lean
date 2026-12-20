@@ -60,6 +60,10 @@ private local instance localFinMetric (N : ℕ) : MetricSpace (Fin N) :=
 private def positiveGaussianLatticeMass (n : ℕ) (rate : ℝ) (positive : 0 < rate) : ℝ :=
   (exists_original_physical_gaussian_lattice_mass n (rate / 2) (half_pos positive)).choose
 
+private def closedBallLatticeSites {n : ℕ} (c : CriticalEmbedding.E n) (rad : ℝ)
+    (step : {t : ℝ // 0 < t}) : Finset (Fin n → ℤ) :=
+  physicalLatticeSites (closedBall c rad) (isCompact_closedBall c rad) step
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
@@ -596,7 +600,9 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
     have none (θ:packet.commonBody):physical c θ=0:=by
       dsimp only [physical]
       rw [reachedPositiveHermitianRead_scale,materialPlanHermitianRead_off Q a unit α sm test u v legal z _ target missed θ,mul_zero]
-    simp only [mean,none,integral_zero]
+    dsimp only [mean]
+    simp_rw [none]
+    exact integral_zero _ _
   have continuum:E₀.positiveBandMean R order p C par band i a u v d z=
       (d^n)⁻¹*(∫c in K,∑b:B,A b*field b c):=by
     rw [E₀.positiveBandMean_fixed_centers R order p C par band i a u v dd z]
@@ -1052,7 +1058,7 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       positiveGaussianLatticeMass n rate positive
     (∀c:(E₀.equation R i).domain,(1/2:ℝ)≤E₀.actualStrength R order p C i a d c.val) →
       ∀ step:{t:ℝ//0<t},(step:ℝ)≤d →
-      let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
+      let sites:=closedBallLatticeSites (R i.val).center (E₀.width i.val) step
       let center:=fun m:↥sites=>physicalLatticeSite (step:ℝ) m.val
       let U:=fun m:↥sites=>E₀.chargedBandPrimary R order p C par band i a d (((step:ℝ)/d)^n) (center m)
       ∀ atoms:↥sites→OriginalAngularAtoms Q.law₀,∀(wavelength:∀m,Fin (atoms m).count→ℝ)
@@ -1062,8 +1068,8 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
             (weightFourierVelocity ((atoms m).weightField (U m) (wavelength m)) (carrier m).phase e (some l) z v)
         ContDiffOn ℝ ∞ field e.target ∧
         ∀z∈ball (R i.val).center (E₀.width i.val/2),∀k≤N,(h^x)^k*‖iteratedFDeriv ℝ k field z‖≤d^k*price := by
-  classical
   intro G P ν Q d K e A maskFee slots price floor step fine sites center U atoms wavelength carrier field
+  classical
   let gridFee := positiveGaussianLatticeMass n rate positive
   have compact:IsCompact K:=isCompact_closedBall _ _
   let jac:=((step:ℝ)/d)^n
@@ -1111,8 +1117,9 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       exact (le_abs_self _).trans (by
         simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
           using paid.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,ci⟩)
+    have hzIn : c + d • y ∈ (E₀.equation R i).domain := by rw [occupied]; exact zIn
     have base:=E₀.fixed_center_positive_hermitian_price R order p C i a cut rate value positive early
-      par band hp admitted test u v N w within bumps siteSmall c ci θ y (occupied.symm ▸ zIn) k hk
+      par band hp admitted test u v N w within bumps siteSmall c ci θ y hzIn k hk
     dsimp only at base
     rw [occupied] at base
     rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg nd]
@@ -1128,7 +1135,7 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
   have grid:= (exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose_spec.2
     K compact step d z hd fine
   have summed:jac*(∑m:↥sites,phi (siteOffset d z (center m)))≤gridFee:=by
-    simpa only [jac,center,sites,phi,gridFee,positiveGaussianLatticeMass,Finset.sum_coe_sort] using grid
+    simpa only [jac,center,sites,closedBallLatticeSites,phi,gridFee,positiveGaussianLatticeMass,Finset.sum_coe_sort] using grid
   have nn:0≤m₁*B:=mul_nonneg ENNReal.toReal_nonneg
     (mul_nonneg (mul_nonneg (pow_nonneg hd.le _) paid.2.2.1.1) (abs_nonneg _))
   have each(m:↥sites):dk*‖iteratedFDeriv ℝ k (row m) z‖≤(m₁*B)*(jac*phi (siteOffset d z (center m))):=by
