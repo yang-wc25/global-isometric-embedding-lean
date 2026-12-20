@@ -1638,8 +1638,9 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
     (V_step : Fin (K + 1) → R_idx → QuarticMeanField n M)
     (D_step : ∀ (_m : Fin (K + 1)) (i : R_idx),
       NormalMeanChart S₀ (rank i) site.G (site.chart (owner i)) site.slope)
-    (w : Pos) (hw1 : (w : ℝ) ≤ 1)
+    (w w_quad : Pos) (hw1 : (w : ℝ) ≤ 1)
     (hδw : (site.withMaterialPhases phase wave).δ ≤ (w : ℝ))
+    (hδq : (site.withMaterialPhases phase wave).δ ≤ (w_quad : ℝ))
     (hWider : Real.sqrt site.δ ≤ (w : ℝ)) (hδ1 : site.δ ≤ 1)
     (hCoarseW : Real.sqrt (site.amplitude ^ blockExponent r) ≤ (w : ℝ))
     (hwInvLe : (w : ℝ)⁻¹ ≤ (site.withMaterialPhases phase wave).δ ^ (-3 / 2 : ℝ))
@@ -1666,7 +1667,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
         (site.demand.val - ((∑ step : Fin (K + 1), ∑ i : R_idx,
           linearStrain (I := IM) site.slope site.G (V_step step i).field) + Φ_cut_tot.val)))
       err_neu)
-    (hQuadBd : ∀ b : «ι», WeightedJetBound J_out w (site.obs b)
+    (hQuadBd : ∀ b : «ι», WeightedJetBound J_out w_quad (site.obs b)
       (chartTensorField (site.chart b)
         (Φ_cut_tot.val - ∑ p : Fin U.weight.count,
           (1 / 2 : ℝ) • (inducedMetric (I := IM) (U.weight.realField p) +
@@ -1815,7 +1816,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
     have hQuadSm : ContDiffOn ℝ ∞ (chartTensorField (site.chart a) (Φ_cut_tot.val - H_tot)) (site.chart a).target := by
       rw [chartTensorField_sub]; exact (hΦcutSm a).sub (hHtotSm a)
     have hLeftJet0 := weightedJetBound_chartTensorField_to_quarticComponentJet (site.chart a)
-      (Φ_cut_tot.val - H_tot) hQuadSm (hQuadBd a) hz hzTgt hkJ hδ0 hδw u v
+      (Φ_cut_tot.val - H_tot) hQuadSm (hQuadBd a) hz hzTgt hkJ hδ0 hδq u v
     have hLeftEq : (fun x => (mixedChartLift live U V Z 0).formalMean a (live.chart a) u v x - continuum x) =
         fun x => quarticPacketComponent (site.chart a) u v (Φ_cut_tot.val - H_tot) x := by
       funext x
