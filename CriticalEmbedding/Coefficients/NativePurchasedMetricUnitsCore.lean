@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedTerminalWidthsCore
 import CriticalEmbedding.Coefficients.NativePolarOperatorPrice
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
 
 /-!
 # Metric coordinates, stress bounds, local actual kernels, and signed physical means
@@ -231,15 +232,8 @@ theorem registeredUnitKernel_exists (b₀ : Basis (Fin n) ℝ Model) (x : M) {c 
     ⟨by simpa only [co.symm_apply_apply] using ker,
      by rw [co.symm_apply_apply]; exact unit⟩⟩
 
-/-- Riesz identification on the fixed Euclidean space of registered
-stress coordinates used by the finite-dimensional spectral reader. -/
-def registeredStressCoordinateMetric (n : ℕ) :
-    StressCoordinateModel n≃L[ℝ]StrongDual ℝ (StressCoordinateModel n) :=
-  (InnerProductSpace.toDual ℝ (StressCoordinateModel n)).toContinuousLinearEquiv
-
-theorem registeredStressCoordinateMetric_positive (n : ℕ) (v : StressCoordinateModel n) (nz : v≠0) :
-    0<registeredStressCoordinateMetric n v v :=
-  real_inner_self_pos.mpr nz
+/-- `registeredStressCoordinateMetric` and `registeredStressCoordinateMetric_positive` are imported
+from `CriticalEmbedding.Feedback.PositiveProjectionPrice`. -/
 
 section ReachedUnitStress
 
