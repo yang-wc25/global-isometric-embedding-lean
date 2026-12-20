@@ -1,12 +1,15 @@
 import CriticalEmbedding.Coefficients.NativeGroupReserveReadings
-import CriticalEmbedding.Coefficients.NativeOriginalOrdinaryOpening
+import CriticalEmbedding.Coefficients.NativeRightPairIndependence
+import CriticalEmbedding.Coefficients.NativeGaussianChartElection
 
 /-!
 # An ordinary interval on the original winning group
 
 Thin program wrapper specializing `MaterialKernelPatch.groupReserveAt_of_opening`
 to the elected `RawSignedProgram` mark, direction, right pair, and 96 left
-coordinates.
+coordinates. Calls `P.groupOpeningAt_of_schur` directly under the canonical
+(non-2100) `ContinuousLinearMap` instances matching `NativeOrdinarySpectrumData`,
+`NativeGroupOpeningReadings`, and `NativeGroupReserveReadings`.
 -/
 
 noncomputable section
@@ -34,7 +37,7 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
 private local instance compactAngle : CompactSpace Real.Angle := by
-  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -100,10 +103,8 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
--- Match the `ContinuousLinearMap.toNormedAddCommGroup` instance baked into
--- cached `RawSignedProgram` definitions (`NativeGaussianChartElection`,
--- `NativeOriginalOrdinaryOpening`, `NativeGaussianUnitWitness`).
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+set_option profiler true
+set_option profiler.threshold 50
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -111,9 +112,9 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.gaussianNormalRead MaterialKernelPatch.movingGaussianMatrices
   MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
   physicalFastCovector OriginalOpeningReserve
+  MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.groupOpeningAt
 attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray materialCubicForm
-  MaterialKernelPatch.RawSignedProgram.gaussianMatrices
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -137,7 +138,7 @@ attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealIma
 
 section Program
 
-set_option maxHeartbeats 150000
+set_option maxHeartbeats 120000
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
@@ -164,10 +165,26 @@ private theorem MaterialKernelPatch.RawSignedProgram.gaussianMatrices_eq_moving
     L.gaussianMatrices b P names normal basis w j =
       P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
         (L.u j w) (L.right j w) (L.left j w) := by
-  unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
-  exact dite_eq_left hx
+  simp only [MaterialKernelPatch.RawSignedProgram.gaussianMatrices, dif_pos hx]
 
-set_option maxHeartbeats 150000 in
+private theorem MaterialKernelPatch.RawSignedProgram.program_groupOpening_of_schur
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
+    (w : Z) (hw : w ∈ L.region) (hx : w.1 ∈ P.rawSource) (j : G)
+    (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w))) :
+    P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+      (L.u j w) (L.right j w) (L.left j w) :=
+  P.groupOpeningAt_of_schur b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+    (fun i => L.u i w) (fun i => L.right i w) (fun i => L.left i w)
+    (L.physical w hw).choose_spec.1 j
+    (RegularSignedGroupFamily.square_at_group
+      (X := Cov) (E := Fin (n-1) → ℝ) (J := Label)
+      (W := Forms b P (MarkAt q a)) (C := C₀) F j)
+    (MaterialKernelPatch.RawSignedProgram.rightPair_independent
+      (b := b) (P := P) (q := q) (a := a) (ha := ha) (imm := imm)
+      (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) (F := F)
+      L w hw j)
+    schur
+
 set_option linter.unusedVariables false in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
@@ -183,7 +200,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test :=
   P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
     (L.u j w) (L.right j w) (L.left j w) names normal basis
-    (L.ordinary_opening_of_schur w hw hx j schur) test keep
+    (L.program_groupOpening_of_schur w hw hx j schur) test keep
     (Eq.mp (congrArg GoodGaussianPair
       (L.gaussianMatrices_eq_moving w hx j names normal basis)) good)
 
