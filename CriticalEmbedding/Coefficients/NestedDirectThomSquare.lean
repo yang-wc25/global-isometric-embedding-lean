@@ -273,8 +273,8 @@ def transportLargeThomMap {d₀ : ReadingSquare}
     (offB : ∀ w (k : ℕ), d₀.k < k →
       IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) k)) :
     letI := hW
-    NestedCarrierResolution.TotalComplex d₀.υ B₁ ⟶
-      NormalCycleTruncation.shifted d₀.k (TopPair.ofSubset d₀.H) := by
+    NestedCarrierResolution.total d₀.υ B₁ ⟶
+      NormalCycleTruncation.complex (TopPair.ofSubset d₀.H) d₀.k := by
   letI := hW
   cases br with
   | mk hY hQ hυ hH hq hv =>
