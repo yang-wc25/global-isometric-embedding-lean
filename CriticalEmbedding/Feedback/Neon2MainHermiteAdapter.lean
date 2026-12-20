@@ -63,7 +63,6 @@ universe uM uI uHost
 variable {n q : ℕ} {M : Type uM} {«ι» : Type uI}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-  [BoundarylessManifold 𝓘(ℝ, E n) M]
   [Fintype «ι»] [DecidableEq «ι»]
   {S₀ : Type} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
 
@@ -87,11 +86,11 @@ private lemma rpow_absorb_cap {A e : ℝ} (hA : 0 ≤ A) (he : 0 < e) :
     A * h ^ e ≤ (A + 1) * (A + 1)⁻¹ := mul_le_mul (by linarith only [hA]) hp (Real.rpow_nonneg hh.le _) hA1.le
     _ = 1 := mul_inv_cancel₀ hA1.ne'
 
+omit [CompactSpace M] in
 /-- **Unconditional Positive Error Exponent for `herrGate`**:
 For every `costBook` and every stage `i : Fin 3`, the shifted late exponent
 `γ_err - 9 / 8 - prices.primaryCount.loss * (par.β + par.η) - ((n : ℝ) + 0) * par.β`
 is strictly positive (`> 0`). -/
-omit [CompactSpace M] [BoundarylessManifold 𝓘(ℝ, X) M] in
 theorem weighted_hermite_errGate_exp_pos
     (j : S₀ ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
@@ -138,6 +137,7 @@ theorem weighted_hermite_errGate_exp_pos
   dsimp only [γ_err]
   linarith only [hγ, he_le, hLfee, hnβ, hi_le, hadd]
 
+omit [CompactSpace M] in
 /-- **Pure Pre-State Weighted Hermite Gate Cap (`exists_weighted_hermite_stage_caps`)**:
 Shrinks the `entryCap` of `raw_driven_weighted_ownerSolve_of_room_and_folded_source` into a single
 pure pre-state `stageCap : Pos` (`≤ entryCap`, `≤ 1`) that simultaneously discharges BOTH `hmovGate`

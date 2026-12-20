@@ -48,6 +48,8 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -92,6 +94,7 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
+omit [T2Space M] [CompactSpace M] [DecidableEq «ι»] in
 /-- **Universal Zero-Loss Single-Mode Upgrade (`letterAttenuatedVelocityWindow_of_observed_and_singleMode`)**:
 Given `L.observedVelocityWindow W o N ell rate τ prior z` for a primary weight `W` with injective
 single-letter labels `W.label a = Finsupp.single (keyOf a) 1`, if every active mode `a` (whose
@@ -220,7 +223,7 @@ theorem letterAttenuatedVelocityWindow_of_observed_and_nativeSlow
     (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
     (C_native : ℝ) (hCnat : 0 ≤ C_native) (z : X) (hzObs : z ∈ site.obs o)
     (hzTgt : z ∈ (site.chart o).target)
-    (hzWin : (site.chart o).symm z ∈ site.window o)
+    (_hzWin : (site.chart o).symm z ∈ site.window o)
     (hobs : (site.withMaterialPhases phase wave).observedVelocityWindow W o N ell rate τ prior z)
     (keyOf : Fin W.weight.count → Reg) (hInj : Injective keyOf)
     (hLab : ∀ a, W.label a = Finsupp.single (keyOf a) 1)
@@ -281,6 +284,7 @@ theorem letterAttenuatedVelocityWindow_of_observed_and_nativeSlow
             rate.value site.amplitude site.δ τ prior
           ring
 
+omit [T2Space M] [CompactSpace M] in
 /-- When `W.weight.mean = 0`, the `none` velocity operator vanishes identically everywhere. -/
 theorem fullIntegerVelocityOperators_zero_mean
     {W : Weight} (hMean : W.weight.mean = 0)
@@ -299,6 +303,7 @@ theorem fullIntegerVelocityOperators_zero_mean
   simp only [fullIntegerVelocityOperators, weightRealSlot, weightImagSlot, hzero, hzeroI]
   exact Prod.ext (ContinuousLinearMap.ext fun v => by simp) (ContinuousLinearMap.ext fun v => by simp)
 
+omit [DecidableEq «ι»] in
 /-- **Direct Cover-to-Attenuated-Window Builder (`letterAttenuatedVelocityWindow_of_cover_and_nativeSlow`)**:
 Constructs `LetterAttenuatedVelocityWindow L W o N P ell rate τ 0 ...` at **ARBITRARY** order `N`
 and **ARBITRARY** moment `P` directly from `cover : MixedPrimaryCover L W` + per-mode native
@@ -314,7 +319,7 @@ theorem letterAttenuatedVelocityWindow_of_cover_and_nativeSlow
     (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
     (M_mode : ℝ) (hM0 : 0 ≤ M_mode) (z : X) (hzObs : z ∈ site.obs o)
     (hzTgt : z ∈ (site.chart o).target)
-    (hzWin : (site.chart o).symm z ∈ site.window o)
+    (_hzWin : (site.chart o).symm z ∈ site.window o)
     (keyOf : Fin W.weight.count → Reg) (hInj : Injective keyOf)
     (hLab : ∀ a, W.label a = Finsupp.single (keyOf a) 1)
     (hSuppWin : ∀ a, tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
@@ -489,21 +494,22 @@ theorem forcingJet_innerSL_at_point (N : ℕ) (y : X) :
   rw [one_pow, one_mul]
   rcases k with _ | _ | m
   · rw [norm_iteratedFDeriv_zero]
-    have hle : ‖innerSL ℝ x‖ ≤ ‖x‖ := by
-      simpa only [one_mul] using (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).opNorm_le_bound zero_le_one (fun v => by
-        rw [one_mul]; exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg v) (fun w => by
-          simpa only [innerSL_apply_apply] using abs_real_inner_le_norm v w)) |>.trans (le_rfl)
+    have hle : ‖innerSL ℝ x‖ ≤ ‖x‖ :=
+      ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg x) (fun w => by
+        simpa only [innerSL_apply_apply, Real.norm_eq_abs] using abs_real_inner_le_norm x w)
     linarith only [hle]
   · rw [norm_iteratedFDeriv_one, (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).fderiv]
     have hop : ‖(innerSL ℝ : X →L[ℝ] StrongDual ℝ X)‖ ≤ 1 :=
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun v => by
         rw [one_mul]
         exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg v) (fun w => by
-          simpa only [innerSL_apply_apply] using abs_real_inner_le_norm v w))
+          simpa only [innerSL_apply_apply, Real.norm_eq_abs] using abs_real_inner_le_norm v w))
     linarith only [hop, norm_nonneg x]
-  · have hzero : iteratedFDeriv ℝ (m + 2) (innerSL ℝ : X → StrongDual ℝ X) x = 0 :=
-      (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).iteratedFDeriv_of_ge_two (by omega) x
-    rw [hzero, norm_zero]
+  · have hfderiv : fderiv ℝ (innerSL ℝ : X → StrongDual ℝ X) =
+        fun _ => (innerSL ℝ : X →L[ℝ] StrongDual ℝ X) :=
+      funext fun y => (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).fderiv
+    rw [← norm_iteratedFDeriv_fderiv (𝕜 := ℝ), hfderiv,
+      iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m), Pi.zero_apply, norm_zero]
     positivity
 
 private def primaryGaussianEnvelopeSchwartz (n : ℕ) : SchwartzMap (E n) ℝ :=
@@ -619,24 +625,24 @@ theorem gaussianSlowPair_attenuated_at_offset (n P deg N : ℕ) :
     have hFderiv : ForcingJet N oneWidth Set.univ {y} (fderiv ℝ f) ((1 + ‖y‖) ^ deg * M_shape) := by
       refine ForcingJet.derivative hOp hf.smooth (mul_nonneg (pow_nonneg h1yPos.le deg) hMs0) ?_
       intro k hk x hx
-      have h1 := hf.budget.2 (k + 1) (by omega) x hx
+      have h1 := hf.budget.2.2 (k + 1) (by omega) x hx
       simpa only [oneWidth, one_pow, one_mul] using h1
     have hF0 : ForcingJet N oneWidth Set.univ {y} f ((1 + ‖y‖) ^ deg * M_shape) :=
-      ⟨hf.smooth, hf.budget.1.of_le (by simp), hf.budget.2.1, fun k hk x hx => hf.budget.2 k (by omega) x hx⟩
+      ⟨hf.smooth, hf.budget.1.of_le (by simp), hf.budget.2.1, fun k hk x hx => hf.budget.2.2 k (by omega) x hx⟩
     have hSmulR := ForcingJet.bilinear hOp hSub
       (ContinuousLinearMap.smulRightL ℝ X Y)
       (by
         refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun φ => ?_)
         rw [one_mul]
         refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg φ) (fun v => ?_)
-        exact ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg φ) (norm_nonneg v)) (fun w => by
-          simp only [ContinuousLinearMap.smulRightL_apply, ContinuousLinearMap.smulRight_apply,
-            norm_smul, mul_assoc]
-          exact mul_le_mul_of_nonneg_right (φ.le_opNorm w) (norm_nonneg v)))
+        refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg φ) (norm_nonneg v)) (fun w => ?_)
+        change ‖φ w • v‖ ≤ ‖φ‖ * ‖v‖ * ‖w‖
+        rw [norm_smul, mul_right_comm]
+        exact mul_le_mul_of_nonneg_right (φ.le_opNorm w) (norm_nonneg v))
       (forcingJet_innerSL_at_point N y) hF0
     have hSubJet := ForcingJet.sub hOp hSub hFderiv hSmulR
     refine ⟨hSubJet.smooth, hSubJet.budget.1, by positivity, fun k hk x hx => ?_⟩
-    have hpt := hSubJet.budget.2 k hk x hx
+    have hpt := hSubJet.budget.2.2 k hk x hx
     have hBoundLe : (1 + ‖y‖) ^ deg * M_shape + (2 : ℝ) ^ N * (1 * (1 + ‖y‖) * ((1 + ‖y‖) ^ deg * M_shape)) ≤
         (1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (deg + 1) * M_shape) := by
       rw [pow_succ']
@@ -649,19 +655,19 @@ theorem gaussianSlowPair_attenuated_at_offset (n P deg N : ℕ) :
       ForcingJet N oneWidth Set.univ {y} (fun u => ξ.smulRight (f u))
         (B_freq * ((1 + ‖y‖) ^ (deg + 1) * M_shape)) := by
     have hF0 : ForcingJet N oneWidth Set.univ {y} f ((1 + ‖y‖) ^ deg * M_shape) :=
-      ⟨hf.smooth, hf.budget.1.of_le (by simp), hf.budget.2.1, fun k hk x hx => hf.budget.2 k (by omega) x hx⟩
+      ⟨hf.smooth, hf.budget.1.of_le (by simp), hf.budget.2.1, fun k hk x hx => hf.budget.2.2 k (by omega) x hx⟩
     have hLin : ForcingJet N oneWidth Set.univ {y}
         (fun u => (ContinuousLinearMap.smulRightL ℝ X Y ξ) (f u))
         (‖ContinuousLinearMap.smulRightL ℝ X Y ξ‖ * ((1 + ‖y‖) ^ deg * M_shape)) :=
       ForcingJet.linear hOp hSub (ContinuousLinearMap.smulRightL ℝ X Y ξ) hF0
     have hNormLe : ‖ContinuousLinearMap.smulRightL ℝ X Y ξ‖ ≤ B_freq := by
       refine (ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg ξ) (fun v => ?_)).trans hξ
-      exact ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg ξ) (norm_nonneg v)) (fun w => by
-        simp only [ContinuousLinearMap.smulRightL_apply, ContinuousLinearMap.smulRight_apply,
-          norm_smul, mul_assoc]
-        exact mul_le_mul_of_nonneg_right (ξ.le_opNorm w) (norm_nonneg v))
+      refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg ξ) (norm_nonneg v)) (fun w => ?_)
+      change ‖ξ w • v‖ ≤ ‖ξ‖ * ‖v‖ * ‖w‖
+      rw [norm_smul, mul_right_comm]
+      exact mul_le_mul_of_nonneg_right (ξ.le_opNorm w) (norm_nonneg v)
     refine ⟨hLin.smooth, hLin.budget.1, by positivity, fun k hk x hx => ?_⟩
-    exact (hLin.budget.2 k hk x hx).trans
+    exact (hLin.budget.2.2 k hk x hx).trans
       (mul_le_mul hNormLe (mul_le_mul_of_nonneg_right hPowD hMs0)
         (mul_nonneg (pow_nonneg h1yPos.le deg) hMs0) hBf0)
   have hCore1 : ForcingJet N oneWidth Set.univ {y}
@@ -672,7 +678,7 @@ theorem gaussianSlowPair_attenuated_at_offset (n P deg N : ℕ) :
     have h3 := ForcingJet.sub hOp hSub h1 h2
     refine ⟨h3.smooth, h3.budget.1, by positivity, fun k hk x hx => ?_⟩
     have hdAbs : |d| ≤ 1 := by rwa [abs_of_nonneg hd0]
-    have hpt := h3.budget.2 k hk x hx
+    have hpt := h3.budget.2.2 k hk x hx
     have hLe : |d| * ((1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (deg + 1) * M_shape)) +
         B_freq * ((1 + ‖y‖) ^ (deg + 1) * M_shape) ≤
         (1 + (2 : ℝ) ^ N + B_freq) * ((1 + ‖y‖) ^ (deg + 1) * M_shape) := by
@@ -688,7 +694,7 @@ theorem gaussianSlowPair_attenuated_at_offset (n P deg N : ℕ) :
     have h3 := ForcingJet.add hOp hSub h1 h2
     refine ⟨h3.smooth, h3.budget.1, by positivity, fun k hk x hx => ?_⟩
     have hdAbs : |d| ≤ 1 := by rwa [abs_of_nonneg hd0]
-    have hpt := h3.budget.2 k hk x hx
+    have hpt := h3.budget.2.2 k hk x hx
     have hLe : |d| * ((1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (deg + 1) * M_shape)) +
         B_freq * ((1 + ‖y‖) ^ (deg + 1) * M_shape) ≤
         (1 + (2 : ℝ) ^ N + B_freq) * ((1 + ‖y‖) ^ (deg + 1) * M_shape) := by
@@ -735,7 +741,7 @@ theorem forcingJet_comp_offset_at_width {B : Type*} [NormedAddCommGroup B] [Norm
     rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm, ← neg_smul]
   rw [hFunEq, hAffJet, hArgEq, norm_smul, Real.norm_of_nonneg (pow_nonneg (inv_nonneg.mpr hdPos.le) k)]
   have hJetPt : ‖iteratedFDeriv ℝ k g (GaussianPrimary.offset c (d : ℝ) z)‖ ≤ M := by
-    simpa only [oneWidth, one_pow, one_mul] using hg.budget.2 k hk _ (Set.mem_singleton _)
+    simpa only [oneWidth, one_pow, one_mul] using hg.budget.2.2 k hk _ (Set.mem_singleton _)
   have hPowLe : ((ell : ℝ) / (d : ℝ)) ^ k ≤ H ^ N :=
     (pow_le_pow_left₀ (div_nonneg ell.property.le hdPos.le) hRatio k).trans (pow_le_pow_right₀ hH hk)
   calc
@@ -779,8 +785,8 @@ theorem gaussianSlowPair_comp_offset_attenuated (n P deg N : ℕ) :
   have hDenPos : 0 < (1 + dist x c / (d : ℝ)) ^ P := pow_pos (by positivity) P
   obtain ⟨hS1, hS2⟩ := hSlow ξ a b (d : ℝ) (GaussianPrimary.offset c (d : ℝ) x) B_freq M_shape
     hdPos.le hd1 hξ hBf0 hMs0 ha hb
-  have hC1 := forcingJet_comp_offset_at_width hH hRatio hS1
-  have hC2 := forcingJet_comp_offset_at_width hH hRatio hS2
+  have hC1 := forcingJet_comp_offset_at_width (Ω := Ω) hH hRatio hS1
+  have hC2 := forcingJet_comp_offset_at_width (Ω := Ω) hH hRatio hS2
   have hxSing : ({x} : Set X) ⊆ Ω := Set.singleton_subset_iff.mpr hxΩ
   have hSc1 := ForcingJet.scale hΩ hxSing scale hC1
   have hSc2 := ForcingJet.scale hΩ hxSing scale hC2
@@ -875,14 +881,14 @@ at `Z := {z}` to produce exact `(1 + dist z center / d) ^ (-P)` attenuated `Forc
 bounds on BOTH `.1` and `.2` of `fullIntegerVelocityOperators tab e · (some i)` — works identically
 for BOTH Band-0 (`key = .inl i.val`) and Band-1 (`key = .inr i.val`)! -/
 theorem attenuated_native_velocity_of_growing_profile
-    {n : ℕ} {M : Type*} {Key : Type*}
+    {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     {J P_param : Type*} [Fintype J] [NormedAddCommGroup P_param] [NormedSpace ℝ P_param]
     [FiniteDimensional ℝ P_param]
     (A : GrowingPrimaryMenu J P_param n) (N P : ℕ) :
     ∃ C_menu : ℝ, 0 < C_menu ∧
-      ∀ {W : QuarticWeight n M} (i : Fin W.count) (key : Key)
-        (tab : WeightCarrierTable W) (φ : Key → E n → ℝ) (wave : Key → ℝ),
+      ∀ {W : QuarticWeight n M} (i : Fin W.count) (key : Reg)
+        (tab : WeightCarrierTable W) (φ : Reg → E n → ℝ) (wave : Reg → ℝ),
         tab.phase i = materialIntegerPhase (Finsupp.single key 1) φ wave →
         ∀ (e : OpenPartialHomeomorph M (E n)), e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M →
         ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ (W.imagField i) →
@@ -914,6 +920,7 @@ theorem attenuated_native_velocity_of_growing_profile
     dsimp only [y]
     rw [GaussianPrimary.offset, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr d.property.le),
       ← dist_eq_norm, div_eq_inv_mul]
+  have hdPos : 0 < (d : ℝ) := d.property
   have hDenPos : 0 < (1 + dist z center / (d : ℝ)) ^ P := pow_pos (by positivity) P
   have hProf (im : Bool) :
       ForcingJet (N + 1) oneWidth Set.univ {y}
@@ -933,7 +940,7 @@ theorem attenuated_native_velocity_of_growing_profile
         ((2 : ℝ) ^ (N + 1) * base * C_menu) / (1 + dist z center / (d : ℝ)) ^ P := by
       rw [hNormY]; ring
     rw [hBd] at hProd
-    exact ForcingJet.congr isOpen_univ (Set.subset_univ {y}) hProd (fun u _ => congrFun hEqFun u)
+    exact ForcingJet.congr isOpen_univ (Set.subset_univ {y}) hProd (fun u _ => (congrFun hEqFun u).symm)
   have hImg : GaussianPrimary.offset center (d : ℝ) '' {z} = {y} := Set.image_singleton
   have hRes := sampled_gaussian_native_velocity i key tab φ wave hKey e he hIm N d hd1 hWave
     U Set.univ {z} hU isOpen_univ (Set.singleton_subset_iff.mpr hzU) hUtarg
