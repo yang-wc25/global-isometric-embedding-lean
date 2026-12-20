@@ -1,0 +1,65 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50592296828",
+  "timestamp_utc": "2026-12-20T07:02:37Z",
+  "commit_sha": "1daea1a09f8cdfeaa2971a73067b93a36d28ff7e",
+  "worker_session": "gh-actions-50592296828",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 32,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elect_original_buffered_gaussian_rooms",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.elected_buffered_gaussian_graphs_for_original_metric",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_analytic_starts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_analytic_starts_preferred",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_analytic_starts_of_horizontalStart",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_buffered_reference_starts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_preferred_buffered_starts",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.original_metric_preferred_buffered_starts_of_horizontalStart"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeOriginalAnalyticStarts.lean": {
+      "bytes": 22598,
+      "git_blob_sha": "44058622321a5b9b3dfe69b9876a4a38b20228d4"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 1078.02,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts",
+      "exit_code": 1,
+      "duration_sec": 1075.67,
+      "output_bytes": 4362833
+    }
+  ]
+}
