@@ -190,9 +190,7 @@ include S in
 def saturated_chain_homotopy :=
   directElectedThomSquareOfBridged readsS br getM getF hB cal₂
     (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂)
-    N send₁ send₂ land₁ (fun _ _ h => h) (fun _ => rfl) rs₂ offS off₂
-    (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    N send₁ send₂ (fun l => l.property.1) (fun _ _ h => h) (fun _ => rfl) rs₂ offS off₂
 
 theorem mixed_resolution_augmentation (k : ℕ) : IsIso (HomologicalComplex.homologyMap (augmentation τ N) k) :=
   RetainedResolution.mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code)

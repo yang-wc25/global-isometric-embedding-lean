@@ -96,6 +96,9 @@ attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible]
   MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily

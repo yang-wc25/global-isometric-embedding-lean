@@ -1,11 +1,9 @@
 import CriticalEmbedding.Coefficients.NestedDirectThomSquare
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
-import CriticalEmbedding.Coefficients.NativeRetainedResolutionNodes
-import CriticalEmbedding.Coefficients.NativeLinkedRectangles
+import CriticalEmbedding.Coefficients.NativeLinkedRoomLabels
 
-/-! Bundle the small `ReadingSquare` side of the linked Thom comparison
-with its small resolution isomorphism and retained-pair transfer, with
-zero `FullEnergyNormalOperators` imports. -/
+/-! Bundle the 6-field small `ReadingSquare` side of the linked Thom
+comparison, with zero resolution or value-square coupling. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -74,14 +72,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
-local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
-open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-
-open IntegralOrientationCover
-local notation "cDim" => (n+1-n/20)
+open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk IntegralOrientationCover
 
 variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
@@ -95,21 +86,6 @@ variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞
   (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
     (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
 
-local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
-  (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
-  x «D» raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
-
-open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
-  ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
-open CategoryTheory MarkedSliceProduct MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
-  CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
-local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
-local notation "ν" => ContinuousMap.comp μ inclD
-local notation "τ" => fullFlip full ν
-
 namespace MatchedEnergyRoom
 
 set_option linter.unusedSectionVars false
@@ -119,39 +95,26 @@ attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible]
   MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
   Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 
-open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
-  SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
-
-local notation "X₁" => (Atlas.PullbackTotal full ν)
-
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
-open NestedCarrierResolution
 local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-local notation "ls" => linkNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "N" => comparisonNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames (getM l))
 local notation "readsS" => small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "id₁" => (𝟙 (TopCat.of X₁))
-local notation "comm₁" => (show τ ≫ id₁=id₁ ≫ τ from TopCat.ext fun _ => rfl)
-local notation "send₁" => (fun (l : L) => (show MapsTo id₁ (Prod.fst (Subtype.val (N l))) (Prod.fst (Subtype.val (ls l))) from fun _ h => h))
-local notation "land₁" => evaluationLands (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 
 include S in
-/-- Packaged small-side inputs of the linked Thom comparison. -/
+/-- Packaged small-side `ReadingSquare` inputs of the linked Thom comparison. -/
 def linkedSmallPackage : SmallSidePackage :=
-  SmallSidePackage.ofReadingSquare readsS getM N ls (OrderHom.ext fun _ => rfl)
-    send₁ comm₁ land₁ offS
-    (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-      (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+  SmallSidePackage.ofReadingSquare readsS getM offS
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

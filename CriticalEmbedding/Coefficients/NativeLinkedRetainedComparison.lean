@@ -1,9 +1,10 @@
-import CriticalEmbedding.Coefficients.NativeLinkedPackageBridge
-import CriticalEmbedding.Coefficients.NativeLinkedSmallRes
 import CriticalEmbedding.Coefficients.NativeLinkedSmallPair
+import CriticalEmbedding.Coefficients.NativeLinkedSmallBridge
+import CriticalEmbedding.Coefficients.NativeLinkedPackageBridge
 
-/-! Transfer the two total Thom isomorphisms across the packaged small
-and large comparison bridge to the original retained subset-pair arrow. -/
+/-! Transfer the two total Thom isomorphisms across the packaged small,
+resolution and large comparison bridge to the original retained
+subset-pair arrow. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -96,17 +97,17 @@ set_option linter.unusedSectionVars false
 open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
-attribute [local irreducible] linkedSmallPackage linkedLargePackage linkedPackageLink
-  SmallSidePackage.thomMap LargeSidePackage.thomMap
-  SmallSidePackage.resMap PackageLink.resMap SmallSidePackage.ambientPair
+attribute [local irreducible] linkedSmallPackage linkedResolutionPackage linkedLargePackage
+  SmallSidePackage.thomMap ResolutionPackage.smallResMap ResolutionPackage.largeResMap
+  LargeSidePackage.thomMap SmallSidePackage.ambientPair
 
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
 
 local notation "smPkg" => linkedSmallPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "resPkg" => linkedResolutionPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "lgPkg" => linkedLargePackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "pkgLink" => linkedPackageLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
@@ -119,12 +120,17 @@ theorem retained_from_total_evaluations (k : ℕ) (bound : k≤n/20+1)
     IsIso ((LocalRelativeHomology.integral (cDim+k)).map slicePair) :=
   linkedSmallPackage_pair_transfer (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S k
-    (retained_of_packages smPkg lgPkg pkgLink k
-      (linkedSmallPackage_resMap_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S k)
+    (retained_of_packages smPkg resPkg lgPkg
+      (linkedSmallResLink (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+      (linkedResLargeLink (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+      k
+      (linkedResolutionPackage_small_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k)
       smallIso
-      (linkedPackageLink_resMap_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S k bound)
+      (linkedResolutionPackage_large_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound)
       largeIso)
 
 end MatchedEnergyRoom

@@ -1,10 +1,11 @@
 import CriticalEmbedding.Coefficients.NativeFullRoomBridge
 import CriticalEmbedding.Coefficients.NativeLinkedSmallPackage
+import CriticalEmbedding.Coefficients.NativeLinkedResolutionPackage
 import CriticalEmbedding.Coefficients.NativeLinkedLargePackage
 
-/-! Connect `linkedSmallPackage` and `linkedLargePackage` via
-`fullRoomBridge` and `fullRoomCarrierBridge`, together with the large
-resolution isomorphism. -/
+/-! Opaque propositional link connecting `linkedSmallPackage` and
+`linkedResolutionPackage` to `linkedLargePackage` via `fullRoomBridge`
+and `fullRoomCarrierBridge`. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -73,10 +74,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
-local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
-open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-
-open IntegralOrientationCover
+open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk IntegralOrientationCover
 
 variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
@@ -90,11 +88,6 @@ variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞
   (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
     (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
 
-open FlagStarRows.ClosedIncidence DiscriminantCostalkTransport NormalGermChainCarriers
-  ResidualHomologyPatch SignedNormalChainComparison OriginalNormalProductComparison
-open CategoryTheory MarkedSliceProduct MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
-  CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
-
 namespace MatchedEnergyRoom
 
 set_option linter.unusedSectionVars false
@@ -104,6 +97,9 @@ attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
   MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
   exceptionalOriginalSet fullEnergyCompression energyColumnEquiv
   originalIntegerHeld originalMaskedOptional originalFourierResidual
   angularPolynomialValue solvedScalarFamily
@@ -113,19 +109,15 @@ variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
 
-local notation "fullN" => normalRoomCarrier (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "getF" => toFullRoom (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "send₂" => evaluationSends (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "smPkg" => linkedSmallPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "resPkg" => linkedResolutionPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "lgPkg" => linkedLargePackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "br" => fullRoomBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "hB" => fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
-include S in
-/-- Packaged link joining `linkedSmallPackage` and `linkedLargePackage`. -/
-def linkedPackageLink : PackageLink smPkg lgPkg where
+/-- Opaque propositional link joining `linkedSmallPackage` and
+`linkedResolutionPackage` to `linkedLargePackage`. -/
+theorem linkedResLargeLink : ResLargeLink smPkg resPkg lgPkg where
   hc := rfl
   hY := (br).hY
   hQ := (br).hQ
@@ -133,21 +125,9 @@ def linkedPackageLink : PackageLink smPkg lgPkg where
   hH := (br).hH
   hq := (br).hq
   hv := (br).hv
-  s := getF
-  B₁ := fullN
+  hW := rfl
+  hPreW := HEq.rfl
   hB := hB
-  dst := send₂
-  comm₂ := TopCat.ext fun _ => rfl
-  big := fun _ _ h => h
-  sameArea := fun _ => rfl
-
-/-- Large resolution comparison packaged directly for `linkedPackageLink`. -/
-theorem linkedPackageLink_resMap_isIso (k : ℕ) (bound : k ≤ n/20 + 1) :
-    IsIso (HomologicalComplex.homologyMap
-      (linkedPackageLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-        hR hf hs metric hn inj η frames P₀ S).resMap k) :=
-  RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
