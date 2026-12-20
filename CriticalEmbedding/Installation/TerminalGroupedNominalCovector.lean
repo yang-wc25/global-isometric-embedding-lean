@@ -263,6 +263,34 @@ variable {GReg GLab GDon GCopy GS GF : Type*} [Fintype GLab] [Fintype GDon] [Fin
   {q₁ m₁ s₁ v₁ d₁ p₁ : ℕ}
 
 
+private theorem grouped_transpose_register_speed
+    {E V P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace P] [ChartedSpace E P]
+    [T2Space P] [IsManifold 𝓘(ℝ,E) ∞ P]
+    {c x : P} (hx : x ∈ (extChartAt 𝓘(ℝ,E) c).source) (g : P → V)
+    (hg : ContMDiff 𝓘(ℝ,E) 𝓘(ℝ,V) ∞ g) (v : E) :
+    fderiv ℝ (g ∘ (extChartAt 𝓘(ℝ,E) c).symm) (extChartAt 𝓘(ℝ,E) c x) v =
+      mvfderiv 𝓘(ℝ,E) g x ((chart_tangent_equiv hx).choose.symm v) := by
+  let e := extChartAt 𝓘(ℝ,E) c
+  let T := (chart_tangent_equiv hx).choose
+  have diff : DifferentiableAt ℝ (g ∘ e.symm) (e x) :=
+    (((hg.comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn).contDiffAt
+      ((isOpen_extChartAt_target (I := 𝓘(ℝ,E)) c).mem_nhds (e.map_source hx))).differentiableAt (by simp)
+  have he : MDifferentiableAt 𝓘(ℝ,E) 𝓘(ℝ,E) e x :=
+    mdifferentiableAt_extChartAt (by simpa only [extChartAt_source] using hx)
+  have repr : (g ∘ e.symm) ∘ e =ᶠ[𝓝 x] g :=
+    Filter.mem_of_superset (extChartAt_source_mem_nhds' hx) fun y hy => congrArg g (e.left_inv hy)
+  have chain : mvfderiv 𝓘(ℝ,E) g x =
+      (fderiv ℝ (g ∘ e.symm) (e x)).comp (mvfderiv 𝓘(ℝ,E) e x) := by
+    have same : mvfderiv 𝓘(ℝ,E) ((g ∘ e.symm) ∘ e) x = mvfderiv 𝓘(ℝ,E) g x := by
+      apply ContinuousLinearMap.ext
+      intro w
+      exact DFunLike.congr_fun (repr.mfderiv_eq (I := 𝓘(ℝ,E)) (I' := 𝓘(ℝ,V))) w
+    rw [←same,mvfderiv_comp x diff.mdifferentiableAt he,mvfderiv_eq_fderiv] <;> rfl
+  have tangent : mvfderiv 𝓘(ℝ,E) e x (T.symm v) = v :=
+    (DFunLike.congr_fun (chart_tangent_equiv hx).choose_spec.symm (T.symm v)).trans (T.apply_symm_apply v)
+  rw [chain,ContinuousLinearMap.comp_apply,tangent]
+
 include rawSmooth in
 theorem native_grouped_frozen_covector
     (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ) (i : T.ids)
@@ -290,9 +318,12 @@ theorem native_grouped_frozen_covector
   let curve (t : ℝ) : CoreMark := (key.1,key.2.1 + t • ω₀,key.2.2)
   have zero : curve 0=key := by simp [curve]
   have angleD : HasDerivAt (fun t : ℝ => key.2.1+t • ω₀) ω₀ 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω₀).const_add key.2.1
+    apply hasDerivAt_pi.mpr
+    intro j
+    change HasDerivAt (fun t : ℝ => key.2.1 j + t • ω₀ j) (ω₀ j) 0
+    simpa only [id_eq, one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const (ω₀ j)).const_add (key.2.1 j)
   have step : HasDerivAt curve (ins v₀) 0 := by
-    simpa only [curve,ins,ContinuousLinearMap.prod_apply,ContinuousLinearMap.zero_apply] using
+    simpa only [curve,ins,ContinuousLinearMap.prod_apply,_root_.zero_apply] using
       (hasDerivAt_const (0:ℝ) key.1).prodMk (angleD.prodMk (hasDerivAt_const (0:ℝ) key.2.2))
   have openAt := (T.smoothDomain_open i).mem_nhds (T.K_subset_smoothDomain i hk)
   have dn : HasFDerivAt nom (fderiv ℝ nom key) (curve 0) := by
@@ -303,7 +334,8 @@ theorem native_grouped_frozen_covector
   have rates : ω₀=mvfderiv IM (masterSlowMap (fundedTorusAxis n) raw) x ((chart_tangent_equiv hx).choose.symm v₀) := by
     change fderiv ℝ (masterSlowMap (fundedTorusAxis n) raw ∘ (extChartAt IM c).symm) key.1 v₀=_
     rw [←(T.K_point i key hk).2.1]
-    exact masterSpeed_in_chart «D» raw rawSmooth c x hx v₀
+    exact grouped_transpose_register_speed hx (masterSlowMap (fundedTorusAxis n) raw)
+      (masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth) v₀
   have phys := physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code rawSmooth
     orderₚ x mark₀.2.2 ((chart_tangent_equiv hx).choose.symm v₀) mark₀.2.1
     ((originalChartTensorEquiv material hx).symm Q₀) col nm (bs x) e
