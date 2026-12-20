@@ -51,6 +51,7 @@ open CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation
 open CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
@@ -92,7 +93,7 @@ theorem exists_rescaled_subBall_quadrature_price_any_center
       let sites := physicalLatticeSites (tsupport χ) cχ r
       ∀ L : ℕ,
       ∀ R : ∀ _i : ↥sites, PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L,
-      ∀ R_def : PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L,
+      ∀ _R_def : PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L,
       ∀ ρ ∈ Icc (0 : ℝ) cap,
       let key := fun θ => a + ρ • angularVector coords θ
       ∀ x : E n, ∀ k ≤ J,
