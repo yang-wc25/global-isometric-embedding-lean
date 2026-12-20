@@ -51,6 +51,7 @@ open scoped BigOperators Classical ContDiff Topology NNReal
 namespace CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 
 open CriticalEmbedding.Phase1
+open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
@@ -107,12 +108,12 @@ private theorem roomVec_smooth (count d_ker : ℕ) (j : Fin count) :
     ContDiff ℝ ∞ (fun κ : RoomCfg V count d_ker => roomVec κ j) := by
   have h1 : ContDiff ℝ ∞ (fun κ : RoomCfg V count d_ker => κ.2) := contDiff_snd
   have h2 : ContDiff ℝ ∞ (fun κ : RoomCfg V count d_ker => κ.1 j) :=
-    (ContinuousLinearMap.proj (R := ℝ) j).contDiff.comp contDiff_fst
+    contDiff_pi.mp contDiff_fst j
   exact h1.clm_apply h2
 
 private theorem roomSignedSet_open (count d_ker : ℕ) (hPos : 0 < count) :
     IsOpen (roomSignedSet V count d_ker) := by
-  let S_sphere : Set (E d_ker) := {u : E d_ker | ‖u‖ = 1}
+  let S_sphere : Set (E d_ker) := Metric.sphere (0 : E d_ker) 1
   have hComp : IsCompact S_sphere := isCompact_sphere (0 : E d_ker) 1
   let U : Set (RoomCfg V count d_ker × E d_ker) :=
     ⋃ j : Fin count, {p : RoomCfg V count d_ker × E d_ker | 0 < inner ℝ (roomVec p.1 j) p.2}
@@ -124,20 +125,21 @@ private theorem roomSignedSet_open (count d_ker : ℕ) (hPos : 0 < count) :
     ext κ
     constructor
     · intro h u hu
+      have huNorm : ‖u‖ = 1 := mem_sphere_zero_iff_norm.mp hu
       have hu0 : u ≠ 0 := by
-        intro h0; simp [S_sphere, h0] at hu
+        intro h0; simp [h0] at huNorm
       obtain ⟨j, hj⟩ := h u hu0
       exact mem_iUnion.mpr ⟨j, hj⟩
     · intro h u hu
       have hn : 0 < ‖u‖ := norm_pos_iff.mpr hu
       have hUnit : (‖u‖⁻¹ : ℝ) • u ∈ S_sphere := by
-        change ‖(‖u‖⁻¹ : ℝ) • u‖ = 1
-        rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hn), inv_mul_cancel₀ hn.ne']
+        rw [mem_sphere_zero_iff_norm, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hn),
+          inv_mul_cancel₀ hn.ne']
       obtain ⟨j, hj⟩ := mem_iUnion.mp (h _ hUnit)
       refine ⟨j, ?_⟩
-      have h1 : 0 < ‖u‖⁻¹ * inner ℝ (roomVec κ j) u := by
-        simpa only [real_inner_smul_right] using hj
-      have h2 := mul_pos hn h1
+      change 0 < inner ℝ (roomVec κ j) (‖u‖⁻¹ • u) at hj
+      rw [real_inner_smul_right] at hj
+      have h2 := mul_pos hn hj
       rwa [← mul_assoc, mul_inv_cancel₀ hn.ne', one_mul] at h2
   rw [hEq]
   rw [isOpen_iff_mem_nhds]
@@ -161,11 +163,12 @@ private theorem roomMarginSet_compact (count d_ker : ℕ) (M₀ γ : ℝ) :
   have hEq : roomMarginSet V count d_ker M₀ γ =
       Metric.closedBall (0 : RoomCfg V count d_ker) M₀ ∩ margins := by
     ext κ
-    simp only [roomMarginSet, margins, mem_setOf_eq, mem_inter_iff, mem_closedBall,
+    simp only [roomMarginSet, margins, mem_ofPred_eq, mem_inter_iff, mem_closedBall,
       dist_zero_right, mem_iInter, mem_iUnion, Subtype.forall]
   rw [hEq]
   exact (isCompact_closedBall _ _).inter_right hClosed
 
+omit [FiniteDimensional ℝ V] in
 private theorem roomMarginSet_subset (count d_ker : ℕ) (M₀ γ : ℝ) (hγ : 0 < γ) :
     roomMarginSet V count d_ker M₀ γ ⊆ roomSignedSet V count d_ker := by
   intro κ hκ u hu
@@ -181,7 +184,7 @@ private theorem roomMarginSet_subset (count d_ker : ℕ) (M₀ γ : ℝ) (hγ : 
 
 private theorem roomPosWeight_smooth (count d_ker : ℕ) (hPos : 0 < count) (j : Fin count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomPosWeight κ j) (roomSignedSet V count d_ker) := by
-  letI : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
+  haveI : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
   have hRoot := matrixExponentialMomentInverse_contDiffOn (roomSignedSet V count d_ker)
     (roomSignedSet_open (V := V) count d_ker hPos)
     (fun κ => roomVec κ) (fun _ => (0 : E d_ker))
@@ -195,33 +198,37 @@ private theorem roomGramMap_smooth (count d_ker : ℕ) (hPos : 0 < count) (j : F
   have hOpenW : IsOpen W := roomSignedSet_open (V := V) count d_ker hPos
   have hTerm (l : Fin count) : ContDiffOn ℝ ∞
       (fun κ : RoomCfg V count d_ker => InnerProductSpace.rankOne ℝ (roomVec κ l) (roomVec κ l)) W := by
-    have hDual := (innerSL ℝ).contDiff.comp_contDiffOn (roomVec_smooth (V := V) count d_ker l).contDiffOn
-    have hRow := ((ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker)).contDiff.comp_contDiffOn hDual).clm_apply
-      (roomVec_smooth (V := V) count d_ker l).contDiffOn
+    have hDual : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => innerSL ℝ (roomVec κ l)) W :=
+      (innerSL ℝ).contDiff.comp_contDiffOn (roomVec_smooth (V := V) count d_ker l).contDiffOn
+    have hRow : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker =>
+        ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker) (innerSL ℝ (roomVec κ l)) (roomVec κ l)) W :=
+      ((ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker)).contDiff.comp_contDiffOn hDual).clm_apply
+        (roomVec_smooth (V := V) count d_ker l).contDiffOn
     exact hRow.congr fun κ _ => ContinuousLinearMap.ext fun _ => rfl
   have hGram : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => matrixExponentialHessian (roomVec κ) 0) W :=
-    (ContDiffOn.sum fun l _ => hTerm l).congr fun κ _ => by
+    (ContDiffOn.sum (s := Finset.univ) fun l _ => hTerm l).congr fun κ _ => by
       simp only [matrixExponentialHessian, inner_zero_right, Real.exp_zero, one_smul]
   have hInv : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => (matrixExponentialHessian (roomVec κ) 0).inverse) W := by
     intro κ hκ
     have hReg := hGram.contDiffAt (hOpenW.mem_nhds hκ)
     have hI := (matrixExponentialHessian_isInvertible (roomVec κ) hκ 0).contDiffAt_map_inverse (n := ∞)
     exact (hI.comp κ hReg).contDiffWithinAt
-  have hDualJ := (innerSL ℝ).contDiff.comp_contDiffOn (roomVec_smooth (V := V) count d_ker j).contDiffOn
+  have hDualJ : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => innerSL ℝ (roomVec κ j)) W :=
+    (innerSL ℝ).contDiff.comp_contDiffOn (roomVec_smooth (V := V) count d_ker j).contDiffOn
   exact hDualJ.clm_comp (hInv.clm_comp contDiffOn_snd)
 
 private theorem roomOffsetMean_smooth (count d_ker : ℕ) (hPos : 0 < count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomOffsetMean κ) (roomSignedSet V count d_ker) := by
   unfold roomOffsetMean
   refine ContDiffOn.sum fun j _ => (roomPosWeight_smooth (V := V) count d_ker hPos j).smul ?_
-  exact ((ContinuousLinearMap.proj (R := ℝ) j).contDiff.comp contDiff_fst).contDiffOn
+  exact (contDiff_pi.mp contDiff_fst j).contDiffOn
 
 private theorem roomRespMean_smooth (count d_ker : ℕ) (hPos : 0 < count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomRespMean κ) (roomSignedSet V count d_ker) := by
   unfold roomRespMean
   refine (ContDiffOn.sum fun j _ => ?_).sub contDiffOn_const
   have hCol : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => κ.1 j) (roomSignedSet V count d_ker) :=
-    ((ContinuousLinearMap.proj (R := ℝ) j).contDiff.comp contDiff_fst).contDiffOn
+    (contDiff_pi.mp contDiff_fst j).contDiffOn
   exact (((ContinuousLinearMap.smulRightL ℝ V V).contDiff.comp_contDiffOn
     (roomGramMap_smooth (V := V) count d_ker hPos j)).clm_apply hCol).congr fun _ _ =>
       ContinuousLinearMap.ext fun _ => rfl
@@ -342,8 +349,8 @@ theorem exists_singleRoom_subBall_mean_prices (n count d_ker : ℕ) (hPos : 0 < 
     have hLe : Cg j ≤ C_gram := Finset.single_le_sum (fun l _ => hCg0 l) (Finset.mem_univ j)
     exact ⟨h1.1, hCgram0, fun k hk y hy => (h1.2.2 k hk y hy).trans hLe⟩
   · have hSigned : ∀ u : E d_ker, u ≠ 0 → ∃ j : Fin count, 0 < inner ℝ (roomVec (raw x) j) u :=
-      hKW (hInto x hx)
-    letI : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
+      hKW (hInto hx)
+    haveI : Nonempty (Fin count) := ⟨⟨0, hPos⟩⟩
     refine ⟨?_, fun H => ?_⟩
     · unfold roomOffsetMean
       rw [map_sum]
@@ -366,9 +373,9 @@ theorem exists_singleRoom_subBall_mean_prices (n count d_ker : ℕ) (hPos : 0 < 
   · have hwPos : 0 < roomPosWeight (raw x) j := Real.exp_pos _
     have hInvLe : (roomPosWeight (raw x) j)⁻¹ ≤ Q := by
       simpa only [Nat.add_zero, norm_iteratedFDeriv_zero, Real.norm_eq_abs,
-        abs_of_pos (inv_pos.mpr hwPos)] using hInvPrice j 0 le_rfl (raw x) (hInto x hx)
+        abs_of_pos (inv_pos.mpr hwPos)] using hInvPrice j 0 le_rfl (raw x) (hInto hx)
     have hLinLe : ‖roomGramMap (raw x) j‖ ≤ R := by
-      simpa only [Nat.add_zero, norm_iteratedFDeriv_zero] using hGramPrice j 0 le_rfl (raw x) (hInto x hx)
+      simpa only [Nat.add_zero, norm_iteratedFDeriv_zero] using hGramPrice j 0 le_rfl (raw x) (hInto hx)
     have hUnit : 1 ≤ Q * roomPosWeight (raw x) j := by
       calc
         (1 : ℝ) = (roomPosWeight (raw x) j)⁻¹ * roomPosWeight (raw x) j := (inv_mul_cancel₀ hwPos.ne').symm
@@ -400,7 +407,7 @@ section GuardFactoredSqrt
 
 /-- Pure Stage-A weighted jet bound for `Real.sqrt ∘ σ` on any open set `O` where
 `1 / 2 ≤ σ x` and `WeightedJetBound N w O σ B_σ`. -/
-theorem exists_sqrt_on_floor_price (n N : ℕ) (B_σ : ℝ) (hB : 0 ≤ B_σ) :
+theorem exists_sqrt_on_floor_price (n N : ℕ) (B_σ : ℝ) (_hB : 0 ≤ B_σ) :
     ∃ C_sqrt : ℝ, 0 ≤ C_sqrt ∧
       ∀ (O : Set (E n)), IsOpen O → ∀ (w : Pos) (σ : E n → ℝ),
         ContDiffOn ℝ ∞ σ O →
@@ -434,7 +441,7 @@ For `amp x := guard x * Real.sqrt (σ x)` with `1 / 2 ≤ σ x` on open `O`, pro
 3. `WeightedJetBound N w O amp ((2 : ℝ) ^ N * B_g * C_sqrt)`! -/
 theorem guard_factored_sqrt_amplitude_jets {n N : ℕ} {O : Set (E n)} (hOpenO : IsOpen O)
     {w : Pos} {guard σ : E n → ℝ} {B_g C_sqrt : ℝ}
-    (hgSm : ContDiffOn ℝ ∞ guard O) (hσSm : ContDiffOn ℝ ∞ σ O)
+    (hgSm : ContDiffOn ℝ ∞ guard O) (_hσSm : ContDiffOn ℝ ∞ σ O)
     (hgJet : WeightedJetBound N w O guard B_g)
     (hSqrtSm : ContDiffOn ℝ ∞ (fun x => Real.sqrt (σ x)) O)
     (hSqrtJet : WeightedJetBound N w O (fun x => Real.sqrt (σ x)) C_sqrt)
