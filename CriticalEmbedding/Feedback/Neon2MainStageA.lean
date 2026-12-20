@@ -1,24 +1,30 @@
 import CriticalEmbedding.Feedback.Neon2StageAParameters
 import CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
+import CriticalEmbedding.Convergence.Smoothing.FixedMomentParameterOrder
 
 /-!
 # Stage-A Non-Circular Parameter Assembly (`Neon2MainStageA`)
 
 Ultra-lightweight zero-`Coefficients/` assembly module connecting `Neon2PreStateBudgetBridge`,
-`Neon2StageAParameters`, and W3's `Neon2WeightedHermiteClosure` rectangle indices so that
-EVERY Stage-A parameter `(comparison, velocity, parAt, degrees, J₂)` consumed by
-`Neon2TwoBandRootEntrance.prescribedMetricTarget_of_twoBand_radial_step` is constructed
-deterministically BEFORE `shapeOrder` with ZERO circularity:
+`Neon2StageAParameters`, `FixedMomentParameterOrder`, and W3's `Neon2WeightedHermiteClosure`
+rectangle indices so that EVERY Stage-A parameter `(comparison, velocity, parAt, degrees, J₂)`
+consumed by `Neon2TwoBandRootEntrance.prescribedMetricTarget_of_twoBand_radial_step` is constructed
+deterministically BEFORE `shapeOrder` with ZERO circularity and ZERO parameter mismatch across all
+four pillars (W1, W2, W3, and Coordinator):
 
 1. **`twoBandStageACountLoss` & `twoBandStageAPar`**:
-   Fixes `L_cnt = twoBandCalibratedLossCount n stage dv c` and
-   `parAt stage = twoTierSamplingPure n stage (stageNextGrade stage) L_cnt`, with:
+   Fixes `L_cnt = (n : ℝ≥0) * 2 + finiteSpectralCalibration n (fun _ : Unit => dv + depthₛ) (fun _ : Unit => c)`
+   and `parAt stage = twoTierSamplingPure n stage (stageNextGrade stage) L_cnt`, with:
    - Exact identification `twoBandStageAPar_eq_twoTierSampling` for ANY Stage-B `rawRates`,
      `twoTierBaseCost` loss profile, `extra₀`, `extra₁`, `C_P` (`twoTierSampling_eq_pure`);
+   - Exact identification `twoBandStageAPar_eq_calibrated_K1p` proving that
+     `pricedGridParameters ... (calibratedSpatialMomentGaussianSeedCosts K₁p ... (fun _ : Unit => dv + depthₛ) (fun _ : Unit => c) ...) = twoBandStageAPar`,
+     directly discharging `hparEq` and `hmean0Loss` of `Neon2TwoBandStage2Bridge.stage2_band1_primary_and_mean_of_radial_rooms`
+     with ZERO edits to W1/W2/Stage2Bridge!
    - Exact W2 Joint-LLL spectral gap `twoBandStageAPar_spectral_gap`
      (`12 * n * (3 * β) < min (η - β) (c * η - 2 * dv * β)`);
-   - Exact count-loss coverage `twoBandStageACountLoss_bounds` (`2 * n ≤ L_cnt` and
-     `n + depthₛ ≤ L_cnt`).
+   - Exact count-loss coverage `twoBandStageACountLoss_bounds` (`2 * n ≤ L_cnt`, and whenever
+     `(c : ℝ) ≤ 1`, `n + depthₛ ≤ L_cnt`).
 2. **`twoBandStageAReqMoment`, `twoBandStageAReqOrder`, `twoBandStageAReqRowOrd`**:
    Exact definitional match to W3's `(P_req, L₂, hgrade 0)` in
    `Neon2WeightedHermiteClosure.raw_driven_weighted_ownerSolve_of_room_and_folded_source` from Stage-A
@@ -48,6 +54,7 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
@@ -66,16 +73,47 @@ variable {n : ℕ} {M : Type uM} {«ι» : Type uI}
   [Fintype «ι»] [DecidableEq «ι»]
   {S₀ : Type} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
 
-/-- Stage-A calibrated primary-count loss `L_cnt = twoBandCalibratedLossCount n stage dv c`,
-simultaneously funding W1's `2 * n * β`, Coordinator's `n + depthₛ`, and W2's Joint-LLL spectral gap. -/
+/-- Stage-A calibrated primary-count loss
+`L_cnt = (n : ℝ≥0) * 2 + finiteSpectralCalibration n (fun _ : Unit => dv + depthₛ) (fun _ : Unit => c)`:
+simultaneously matches `calibratedSpatialMomentGaussianSeedCosts.primaryCount.loss` by `rfl`,
+funds W1's `2 * n * β`, Coordinator's `n + depthₛ` (for `c ≤ 1`), and W2's Joint-LLL spectral gap! -/
 def twoBandStageACountLoss (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) : ℝ≥0 :=
-  twoBandCalibratedLossCount n stage dv c
+  (n : ℝ≥0) * 2 + finiteSpectralCalibration n (fun _ : Unit => dv + nativeGridFeedbackDepth n stage) (fun _ : Unit => c)
 
-theorem twoBandStageACountLoss_bounds (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) :
-    2 * (n : ℝ≥0) ≤ twoBandStageACountLoss n stage dv c ∧
-    (n : ℝ≥0) + (nativeGridFeedbackDepth n stage : ℝ≥0) ≤ twoBandStageACountLoss n stage dv c :=
-  ⟨two_mul_n_le_twoBandCalibratedLossCount n stage dv c,
-   n_add_depth_le_twoBandCalibratedLossCount n stage dv c⟩
+theorem twoBandStageACountLoss_ge_two_n (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) :
+    2 * (n : ℝ≥0) ≤ twoBandStageACountLoss n stage dv c := by
+  unfold twoBandStageACountLoss
+  rw [mul_comm (2 : ℝ≥0) (n : ℝ≥0)]
+  exact le_add_of_nonneg_right bot_le
+
+theorem twoBandStageACountLoss_ge_spectralCalibration (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) :
+    spectralCalibration n dv c ≤ twoBandStageACountLoss n stage dv c := by
+  have h1 : spectralCalibration n dv c ≤ spectralCalibration n (dv + nativeGridFeedbackDepth n stage) c := by
+    rw [← NNReal.coe_le_coe, spectralCalibration_spec, spectralCalibration_spec]
+    apply div_le_div_of_nonneg_right _ c.property.le
+    push_cast
+    linarith
+  have h2 : spectralCalibration n (dv + nativeGridFeedbackDepth n stage) c ≤
+      finiteSpectralCalibration n (fun _ : Unit => dv + nativeGridFeedbackDepth n stage) (fun _ : Unit => c) :=
+    spectralCalibration_le_finite n (fun _ : Unit => dv + nativeGridFeedbackDepth n stage) (fun _ : Unit => c) ()
+  exact (h1.trans h2).trans (le_add_of_nonneg_left bot_le)
+
+theorem twoBandStageACountLoss_ge_n_add_depth (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) (hc : (c : ℝ) ≤ 1) :
+    (n : ℝ≥0) + (nativeGridFeedbackDepth n stage : ℝ≥0) ≤ twoBandStageACountLoss n stage dv c := by
+  have h1 : (n : ℝ≥0) ≤ (n : ℝ≥0) * 2 := by
+    rw [mul_two]; exact le_add_of_nonneg_right bot_le
+  have h2 : (nativeGridFeedbackDepth n stage : ℝ≥0) ≤
+      finiteSpectralCalibration n (fun _ : Unit => dv + nativeGridFeedbackDepth n stage) (fun _ : Unit => c) := by
+    have hcal : (nativeGridFeedbackDepth n stage : ℝ≥0) ≤
+        spectralCalibration n (dv + nativeGridFeedbackDepth n stage) c := by
+      rw [← NNReal.coe_le_coe, spectralCalibration_spec]
+      have hnum : (nativeGridFeedbackDepth n stage : ℝ) ≤ 36 * (n : ℝ) + 2 * ((dv + nativeGridFeedbackDepth n stage : ℕ) : ℝ) := by
+        push_cast; linarith
+      have hdiv : (nativeGridFeedbackDepth n stage : ℝ) ≤ (nativeGridFeedbackDepth n stage : ℝ) / (c : ℝ) := by
+        exact (le_div_iff₀ c.property).mpr (mul_le_of_le_one_right (Nat.cast_nonneg _) hc)
+      exact hdiv.trans (div_le_div_of_nonneg_right hnum c.property.le)
+    exact hcal.trans (spectralCalibration_le_finite n _ _ ())
+  exact add_le_add h1 h2
 
 /-- Stage-A deterministic `PhysicalFeedbackParameters n stage` computed purely from `(n, stage, dv, c)`
 BEFORE `shapeOrder`, `chosen`, `rawRates`, `Fout`, or `K_reader`. -/
@@ -104,6 +142,52 @@ theorem twoBandStageAPar_eq_twoTierSampling (q : ℕ)
   twoTierSampling_eq_pure (q := q) j dual basis atlas win stage (stageNextGrade stage)
     rawRates cost₁ (twoBandStageACountLoss n stage dv c) extra₀ extra₁ C_P hC1 hP1 hM0 hM1
 
+/-- **Exact Band-1 Calibration Identity**:
+Passing `K₁p = twoTierCost₁Padded ... cost₁ extra₀ extra₁ C_P` into
+`calibratedSpatialMomentGaussianSeedCosts` (with `Unit`-indexed `(dv + depthₛ, c)`) preserves
+`((K₁p).mean 0).loss = 0` AND yields the **EXACT SAME** `PhysicalFeedbackParameters n stage` as
+`twoBandStageAPar n stage dv c` — directly discharging `hparEq` and `hmean0Loss` of
+`Neon2TwoBandStage2Bridge.stage2_band1_primary_and_mean_of_radial_rooms`! -/
+theorem twoBandStageAPar_eq_calibrated_K1p (q : ℕ)
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare (E n))
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis (Fin n) ℝ (E n))
+    (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
+    (stage dv : ℕ) (c : {s : ℝ // 0 < s})
+    (rawRates : Fin 3 → MixedInverseRates) (cost₁ : NativeGridSeedCosts)
+    (extra₀ extra₁ C_P : ℝ≥0)
+    (hC1 : cost₁.primaryCount.loss = twoBandStageACountLoss n stage dv c)
+    (hP1 : cost₁.primary.loss = twoBandStageACountLoss n stage dv c +
+      ((quarticFeedbackOrder (stageNextGrade stage) (nativeGridFeedbackDepth n stage) : ℕ) : ℝ≥0))
+    (hM0 : (cost₁.mean 0).loss = 0)
+    (hM1 : (cost₁.mean 1).loss =
+      ((8 * (quarticFeedbackBase (stageNextGrade stage) (nativeGridFeedbackDepth n stage) 0 + 3) : ℕ) : ℝ≥0))
+    (mult nodes : ℕ) (mass intensity shape frequency : ℝ≥0) :
+    let m₀ := stageNextGrade stage
+    let K₁p := twoTierCost₁Padded (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P
+    let cal := calibratedSpatialMomentGaussianSeedCosts K₁p atlas win stage m₀ mult nodes
+      (fun _ : Unit => dv + nativeGridFeedbackDepth n stage) (fun _ : Unit => c)
+      mass intensity shape frequency
+    (K₁p.mean 0).loss = 0 ∧
+      pricedGridParameters (κ := Reg) (q := q) j dual basis atlas win stage m₀ rawRates cal =
+        twoBandStageAPar n stage dv c := by
+  intro m₀ K₁p cal
+  have hK1pM0 : (K₁p.mean 0).loss = 0 := hM0
+  refine ⟨hK1pM0, ?_⟩
+  have hSame : pricedGridParameters (κ := Reg) (q := q) j dual basis atlas win stage m₀ rawRates cal =
+      pricedGridParameters (κ := Reg) (q := q) j dual basis atlas win stage m₀ rawRates K₁p := by
+    unfold pricedGridParameters
+    apply original_native_grid_parameters_of_losses (Key₁ := Reg) (Atlas₁ := «ι») (codim₁ := q)
+      (Manifold₁ := M) j dual basis stage m₀
+    · intro _; rfl
+    · exact hP1.symm
+    · exact hC1.symm
+    · intro _; rfl
+  rw [hSame]
+  exact ((twoTier_same_sampling_eq (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P).1).trans
+    (twoBandStageAPar_eq_twoTierSampling q j dual basis atlas win stage dv c rawRates cost₁ extra₀ extra₁ C_P
+      hC1 hP1 hM0 hM1)
+
 /-- Exact W2 Joint-LLL spectral gap `12 * n * (3 * β) < min (η - β) (c * η - 2 * dv * β)`. -/
 theorem twoBandStageAPar_spectral_gap (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) :
     let par := twoBandStageAPar n stage dv c
@@ -111,7 +195,7 @@ theorem twoBandStageAPar_spectral_gap (n stage dv : ℕ) (c : {s : ℝ // 0 < s}
       min (par.η - par.β) ((c : ℝ) * par.η - 2 * (dv : ℝ) * par.β) :=
   twoTierSamplingPure_spectral_gap n stage (stageNextGrade stage) dv c
     (twoBandStageACountLoss n stage dv c)
-    (spectralCalibration_le_twoBandCalibratedLossCount n stage dv c)
+    (twoBandStageACountLoss_ge_spectralCalibration n stage dv c)
 
 /-- Stage-A W3 double-row Schwartz rectangle grid from Stage-A `(floor, cap_ang)`. -/
 def twoBandStageAGrid (n : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (E n) M]
@@ -211,8 +295,11 @@ theorem twoBandStageAJ2Tunit_ge_shape (n stage p₂ : ℕ) (hp₂ : p₂ ≤ nat
 
 end StageAChoices
 
-#print axioms twoBandStageACountLoss_bounds
+#print axioms twoBandStageACountLoss_ge_two_n
+#print axioms twoBandStageACountLoss_ge_spectralCalibration
+#print axioms twoBandStageACountLoss_ge_n_add_depth
 #print axioms twoBandStageAPar_eq_twoTierSampling
+#print axioms twoBandStageAPar_eq_calibrated_K1p
 #print axioms twoBandStageAPar_spectral_gap
 #print axioms twoBandStageALadder_reqs
 #print axioms twoBandStageAJ2Tunit_ge_shape

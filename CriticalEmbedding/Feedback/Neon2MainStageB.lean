@@ -104,7 +104,7 @@ theorem twoBandStagePaletteBudget (n stage dv : ℕ) (c_exp : Pos)
       C ≤ C_cnt ∧ (L' : ℝ) ≤ (L_cnt : ℝ) * (par.β + par.η) := by
   have h2n : (n : ℝ≥0) * 2 ≤ twoBandStageACountLoss n stage dv c_exp := by
     rw [mul_comm]
-    exact (twoBandStageACountLoss_bounds n stage dv c_exp).1
+    exact twoBandStageACountLoss_ge_two_n n stage dv c_exp
   exact twoBand_palette_rate_budget (twoBandStageAPar n stage dv c_exp)
     coverCountRate coverLoss CU CP C_cnt (twoBandStageACountLoss n stage dv c_exp)
     hCoverLoss hCcnt h2n
