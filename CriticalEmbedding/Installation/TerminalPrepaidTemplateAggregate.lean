@@ -61,8 +61,13 @@ attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeA
   compactMaterialHaar NativeAngularField.unitColumn nativeMeanGraphRead nativeMeanResponse
   PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
 
-abbrev elected (s : ↥ctx.participants) := ctx.perSite s.val (Finset.mem_filter.mp s.property).2
-abbrev fund (s : ↥ctx.participants) := (ctx.elected s).1.1.1
+def siteFund (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
+  And.intro (ctx.siteCount site)
+    (And.intro (ctx.siteSeed site atSite)
+      (And.intro (ctx.siteSpatial site atSite)
+        (And.intro (ctx.siteNormalized site) (ctx.siteForcing site atSite))))
+
+abbrev fund (s : ↥ctx.participants) := ctx.siteFund s.val (Finset.mem_filter.mp s.property).2
 abbrev rows (s : ↥ctx.participants) := ctx.siteRows s.val (Finset.mem_filter.mp s.property).2
 abbrev outside (s : ↥ctx.off) : Set Model := ctx.V ∩ ctx.par ⁻¹' (tsupport (ctx.templates.part s.val))ᶜ
 
@@ -111,7 +116,7 @@ theorem aggAmount :
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ _) (fun _ _ _ => Nat.zero_le _)
 
 def aggregate :=
-  let initial := (ctx.perSite ctx.primary (subset_tsupport _ ctx.selected.choose_spec.ne')).1.1.1
+  let initial := ctx.siteFund ctx.primary (subset_tsupport _ ctx.selected.choose_spec.ne')
   let original := And.intro initial.2.1 (And.intro initial.2.2.1 (And.intro initial.2.2.2.1 initial.2.2.2.2.1))
   let supported := And.intro ctx.fund (And.intro ctx.opened (And.intro ctx.centerIn (And.intro ctx.subWindow
     (And.intro ctx.activeSquares (And.intro ctx.aggFull ctx.aggCorrection)))))
