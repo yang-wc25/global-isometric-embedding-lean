@@ -364,8 +364,8 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
     chartOutputCovector e (completeObservationMap names (Nrm x) frame (D₀ at₀ v Q)) =
       physicalFastCovector «D» raw z sf d ds δ C code x T φ (cols₀ t x) names frame e tangent := by
   intro at₀ φ T tangent
-  let ω := fderiv ℝ (Φ ∘ chart₀.symm) (chart₀ x) v
-  let arc := fun h : ℝ => a+h • ω
+  let ω₀ := fderiv ℝ (Φ ∘ chart₀.symm) (chart₀ x) v
+  let arc := fun h : ℝ => a+h • ω₀
   let ins := fun a' : Vel => (chart₀ x,a',t)
   let reader := (chartOutputCovector e).comp (completeObservationMap names (Nrm x) frame)
   let evaluate : Val₀ →L[ℝ] ℝ := reader.comp ((ContinuousLinearMap.apply ℝ Obs₀ Q).comp join₀)
@@ -377,8 +377,11 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
   have vins := (hasFDerivAt_const (𝕜:=ℝ) a (chart₀ x)).prodMk
     ((hasFDerivAt_id (𝕜:=ℝ) a).prodMk (hasFDerivAt_const (𝕜:=ℝ) a t))
   have derivative := evaluate.hasFDerivAt.comp a (base.hasFDerivAt.comp a vins)
-  have ds₀ : HasDerivAt arc ω 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω).const_add a
+  have ds₀ : HasDerivAt arc ω₀ 0 := by
+    apply hasDerivAt_pi.mpr
+    intro j₀
+    change HasDerivAt (fun h : ℝ => a j₀ + h • ω₀ j₀) (ω₀ j₀) 0
+    simpa only [id_eq, one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const (ω₀ j₀)).const_add (a j₀)
   have zero : arc 0=a := by simp [arc]
   have derAt : HasDerivAt (fun h : ℝ => evaluate (free₀ (ins (arc h))))
       (chartOutputCovector e (completeObservationMap names (Nrm x) frame (D₀ at₀ v Q))) 0 := by
@@ -393,13 +396,13 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
     x (pulseMark x t) tangent φ T (cols₀ t x) names frame e
   apply true₀.congr_of_eventuallyEq
   filter_upwards with h
-  have angle : (fun i => (((arc h) i:ℝ):Real.Angle))=torusLine φ ω h :=
+  have angle : (fun i => (((arc h) i:ℝ):Real.Angle))=torusLine φ ω₀ h :=
     funext fun i => Real.Angle.coe_add _ _
   have read := nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
     baseField spray parameter bounded c j x hx hf solved (arc h) t Q
   change chartOutputCovector e (completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q))=_
   rw [read,angle,completeObservationMap_on_packet,chartOutputCovector_apply,
-    show ω=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v]
+    show ω₀=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v]
   rfl
 
 section Core
