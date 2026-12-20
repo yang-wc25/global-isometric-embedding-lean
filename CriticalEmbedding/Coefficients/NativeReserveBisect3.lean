@@ -216,9 +216,13 @@ theorem bisect3_clm_witness
           ((cubicKernelCoordinatesEquiv (C₀).ker).symm (l₀ i)))
         tab test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
-  intro u τ' nat cot k K
-  rcases hW u (L.right j w) (L.left j w) k K τ' nat cot
+  rcases hW (L.u j w) (L.right j w) (L.left j w)
+    (sprayMark ord (μ w.1.2))
+    (chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B
+      (materialRawDecode (n := n) w.1.1) (sprayMark ord (μ w.1.2)))
+    (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
+    (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm)
+    (P.cotangentReindex (MarkAt w.1.1 w.1.2) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx))
     (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)) with
     ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, hl, hball, hres⟩
   exact ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, ⟨hl, hball⟩, hres⟩

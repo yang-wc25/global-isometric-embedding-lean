@@ -232,36 +232,22 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   have hBall := norm_ball_of_nhds_zero_clm Tang test keep
-  unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
-  intro u τ' nat cot k K
-  have hu : L.u j w = u := rfl
-  have hOpen : P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-      u (L.right j w) (L.left j w) :=
-    Eq.mp (congrArg (fun x => P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-      x (L.right j w) (L.left j w)) hu) (L.ordinary_opening_plain w hw hx j schur)
-  have hEq : L.gaussianMatrices b P names normal basis w j =
-      P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
-        u (L.right j w) (L.left j w) :=
-    (L.gaussianMatrices_eq_plain w hx j names normal basis).trans
-      (congrArg (fun x => P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
-        x (L.right j w) (L.left j w)) hu)
+  have hOpen := L.ordinary_opening_plain w hw hx j schur
+  have hEq := L.gaussianMatrices_eq_plain w hx j names normal basis
   have hGood : GoodGaussianPair
       (P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
-        u (L.right j w) (L.left j w)) :=
+        (L.u j w) (L.right j w) (L.left j w)) :=
     Eq.mp (congrArg GoodGaussianPair hEq) good
-  obtain ⟨W⟩ := P.group_reserve_witness b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    u (L.right j w) (L.left j w) names normal basis hOpen test hBall hGood
-  refine ⟨W.ψ, W.r, W.l, W.d₂, W.hd₂,
-    fun t => ⟨(W.center t).1, (W.center t).2⟩,
-    W.a₀, W.c₀, W.c₁, W.gainRadius, W.gain, W.ind, W.hgr, W.hg, W.low,
-    ⟨W.hl, fun y hy =>
-      let ⟨b1, b2, b3, b4, b5⟩ := W.hball y hy
-      ⟨b1, b2, b3, b4, b5⟩⟩,
+  rcases P.group_reserve_witness b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
+      (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test hBall hGood with
+    ⟨⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low, hl, hball, hres⟩⟩
+  exact ⟨ψ, r, l, d₂, hd₂, center, a₀, c₀, c₁, gainRadius, gain, ind, hgr, hg, low,
+    ⟨hl, hball⟩,
     fun α hα => originalOpeningReserve_congr rfl rfl (fun y hy =>
-      Eq.mp (congrArg (test (W.ψ y)) (propext
+      Eq.mp (congrArg (test (ψ y)) (propext
         ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩,
          fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩⟩)) hy)
-      (W.hres α hα)⟩
+      (hres α hα)⟩
 
 end Program
 end MaterialPatchProofs
