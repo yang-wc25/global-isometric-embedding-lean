@@ -624,7 +624,7 @@ private theorem ReachedGaussianPartition.charged_site_angle_off
     (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)).preimage_mem_nhds
       ((isClosed_tsupport _).isOpen_compl.mem_nhds off)
   have gone:α ∘ (ob.symm:Model→M)=ᶠ[𝓝 z] (0:Model→ℝ):=
-    far.mono fun _ hy=>image_eq_zero_of_notMem_tsupport hy
+    far.mono fun t hy=>show α (ob.symm t) = 0 from image_eq_zero_of_notMem_tsupport hy
   have dz:fderiv ℝ (α ∘ (ob.symm:Model→M)) z=0:=by
     rw [gone.fderiv_eq (𝕜:=ℝ)];simp
   have value(θ):U.chartMean ob θ z=0:=by

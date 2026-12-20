@@ -275,8 +275,8 @@ private def ReachedGaussianPartition.chargedGridErrorForm (order p:ℕ) (C:ℝ) 
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (i:↥E₀.labels) (d:ℝ) (step:{t:ℝ//0<t}) (z:Model):ChartForm Model:=
   materialSlotForm (fun uv:Fin n×Fin n=>∑a:Fin (R i.val).packet.count,
-    E₀.chargedPhysicalGridMean R order p C par band i a d step (nativeSlotBasis n uv.1) (nativeSlotBasis n uv.2) z-
-      E₀.positiveBandMean R order p C par band i a (nativeSlotBasis n uv.1) (nativeSlotBasis n uv.2) d z)
+    (E₀.chargedPhysicalGridMean R order p C par band i a d step (nativeSlotBasis n uv.1) (nativeSlotBasis n uv.2) z-
+      E₀.positiveBandMean R order p C par band i a (nativeSlotBasis n uv.1) (nativeSlotBasis n uv.2) d z))
 
 private theorem ReachedGaussianPartition.charged_grid_symmetric (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
@@ -317,9 +317,9 @@ private theorem ReachedGaussianPartition.charged_grid_off (order p:ℕ) (C:ℝ) 
     have «near»:∀ᶠ y in 𝓝 z,e.symm y∉tsupport α:=
       (e.symm.continuousOn.continuousAt (e.open_target.mem_nhds hz)).preimage_mem_nhds
         ((isClosed_tsupport _).isOpen_compl.mem_nhds off)
-    have zero:α ∘ (e.symm:Model→M)=ᶠ[𝓝 z] (0:Model→ℝ):=«near».mono fun _ h=>image_eq_zero_of_notMem_tsupport h
+    have zero:α ∘ (e.symm:Model→M)=ᶠ[𝓝 z] (0:Model→ℝ):=«near».mono fun t h=>show α (e.symm t) = 0 from image_eq_zero_of_notMem_tsupport h
     rw [zero.fderiv_eq];simp
-  have gone {Θ:Type} (V:GlobalSamplingPrimary Θ n M) (a:ℝ) (pos:0≤a) (θ:Θ) (u v:Model):
+  have gone (V:GlobalSamplingPrimary (R i.val).packet.commonBody n M) (a:ℝ) (pos:0≤a) (θ:(R i.val).packet.commonBody) (u v:Model):
       ((materialAmplitudePrimary V α sm).reweight (fun _=>a)).chartMean e θ z u v=0:=by
     rw [(materialAmplitudePrimary V α sm).chartMean_reweight (fun _=>a) (fun _=>pos) e θ z]
     change a*(materialAmplitudePrimary V α sm).chartMean e θ z u v=0
@@ -390,7 +390,9 @@ private theorem ReachedGaussianPartition.charged_grid_form_regular_price (order 
     intro z hz
     by_cases live:e.symm z∈tsupport (E₀.amplitude R i)
     · have active:=E₀.subordinate i (by rwa [←((E₀.amplitude_data R).1 i).2.2.1])
-      have inV:z∈V:=by simpa only [e.right_inv hz] using active.2
+      have inV:z∈V:=by
+        have h2 : e (e.symm z) ∈ V := Set.mem_preimage.mp active.2
+        rwa [e.right_inv hz] at h2
       exact (ownerReg.contDiffAt (isOpen_ball.mem_nhds inV)).contDiffWithinAt
     · have gone:∀ᶠ y in 𝓝 z,e.symm y∉tsupport (E₀.amplitude R i):=
         (e.symm.continuousOn.continuousAt (e.open_target.mem_nhds hz)).preimage_mem_nhds
@@ -421,13 +423,17 @@ private theorem ReachedGaussianPartition.charged_grid_form_regular_price (order 
       _=sc*((P.count:ℝ)*|price|):=by simp [nsmul_eq_mul];ring
       _≤sc*|f b|:=by
         change _≤sc*|((count:ℝ)*price)|
-        rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg count)]
+        have hcnt : |(count:ℝ)| = (count:ℝ) := abs_of_nonneg (Nat.cast_nonneg count)
+        rw [abs_mul,hcnt]
         gcongr
         exact_mod_cast counted
       _≤cap₁:=mul_le_mul_of_nonneg_left (material_fee_le_sum (fun b=>|f b|) (fun _=>abs_nonneg _) b) nn
   have all:=weighted_jet_finite_family slot isOpen_ball regular (Subset.rfl : V⊆V) δ N cap₁ capNN per
   have whole:=weighted_jet_linear_image materialSlotAssembler (fun z b=>slot b z) isOpen_ball
     (contDiffOn_pi.mpr regular) (Subset.rfl : V⊆V) δ N le_rfl all
+  have hF : (⇑(materialSlotAssembler (n:=n)) ∘ fun z b => slot b z) = F := rfl
+  rw [hF] at whole
+  change WeightedJetBound N δ V F (sc * (‖materialSlotAssembler (n:=n)‖ * ∑ uv : Fin n × Fin n, |f uv|))
   simpa only [cap₁,mul_comm,mul_left_comm,mul_assoc] using whole
 
 theorem ReachedGaussianPartition.sum_funded_patch_jets (i₀:L) (w δ:{t:ℝ//0<t})
@@ -471,7 +477,11 @@ theorem ReachedGaussianPartition.sum_funded_patch_jets (i₀:L) (w δ:{t:ℝ//0<
     · change chartTensorField ob (materialPatchTensor (e i) (F i) (sym i)).val t=0
       rw [materialPatchTensor_observed (e i) ob (original_mixed_chart_maximal (site:=site) _)
         (original_mixed_chart_maximal (site:=site) _) _ _ target' source]
-      rw [gone i (e i (ob.symm t)) ((e i).map_source source) (by simpa only [(e i).left_inv source] using far)]
+      dsimp only [Function.comp_apply]
+      have hne : (site.chart (owner i.val)).symm (e i (ob.symm t)) ∉ tsupport (E₀.amplitude R i) := by
+        dsimp only [e]
+        rwa [(site.chart (owner i.val)).left_inv source]
+      rw [gone i (e i (ob.symm t)) ((e i).map_source source) hne]
       ext u v
       rfl
     · ext u v
@@ -572,7 +582,7 @@ theorem ReachedGaussianPartition.charged_grid_observer_price (order p N J Ngrid:
   have dd:0<d:=Real.sqrt_pos.mpr δ.property
   have small:δ.val≤1:=by
     change h^x≤1
-    rw [←Real.sq_sqrt δ.property.le]
+    rw [←Real.sq_sqrt (Real.rpow_nonneg hh.le x)]
     exact pow_le_one₀ dd.le (within.trans one)
   have bound(i:↥E₀.labels):=E₀.charged_grid_form_regular_price R order p N J Ngrid fit C par band hh i count (counted i)
     (cut i) rate cap positive (early i) w one bumps siteSmall mass joint prices step (lawMass i) (sheetMass i)
@@ -648,12 +658,16 @@ theorem ReachedGaussianPartition.charged_grid_angular_integrable (order p:ℕ) (
   let forget:=continuousMultilinearCurryFin0 ℝ Model (ChartForm Model)
   have atSite:Continuous (fun θ:P.commonBody=>iteratedFDeriv ℝ 0 (U.chartMean ob θ) z):=
     smooth.comp_continuous (continuous_const.prodMk continuous_id) (fun θ=>⟨hz,mem_univ _⟩)
-  have cont:=forget.continuous.comp atSite
-  change Continuous (fun θ:P.commonBody=>forget (forget.symm (U.chartMean ob θ z))) at cont
-  simp only [LinearIsometryEquiv.apply_symm_apply] at cont
+  have cont : Continuous (fun θ : P.commonBody => U.chartMean ob θ z) := by
+    have h1 := forget.continuous.comp atSite
+    have heq : (fun θ : P.commonBody => forget (iteratedFDeriv ℝ 0 (U.chartMean ob θ) z)) =
+        fun θ => U.chartMean ob θ z := by
+      funext θ
+      simp only [forget, iteratedFDeriv_zero_eq_comp, Function.comp_apply, LinearIsometryEquiv.apply_symm_apply]
+    rwa [heq] at h1
   letI:CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
   letI:=G.law₀_finite
-  exact cont.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+  exact cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
 /-- All material derivatives of the actual integrated grid exist in every original observing chart.
 The finite angular rule is absent from this statement. -/
@@ -669,7 +683,7 @@ theorem ReachedGaussianPartition.charged_grid_observer_regular (order p m:ℕ) (
   let P:=(R i.val).packet
   let K:=closedBall (R i.val).center (E₀.width i.val)
   let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
-  let loc:=physicalLatticeSite (step:ℝ)
+  let loc : (Fin n → ℤ) → Model := physicalLatticeSite (n := n) (step:ℝ)
   let jac:=((step:ℝ)/d)^n
   letI : CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
   letI : IsFiniteMeasure law:=G.law₀_finite
@@ -704,7 +718,7 @@ theorem ReachedGaussianPartition.charged_grid_observer_read (order p:ℕ) (C:ℝ
   let K:=closedBall (R i.val).center (E₀.width i.val)
   let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
   let jac:=((step:ℝ)/d)^n
-  let loc:=physicalLatticeSite (step:ℝ)
+  let loc : (Fin n → ℤ) → Model := physicalLatticeSite (n := n) (step:ℝ)
   let G:=E₀.gaussian R order i
   let U:=fun (a:Fin (R i.val).packet.count) (m:Fin n→ℤ)=>E₀.chargedBandPrimary R order p C par band i a d jac (loc m)
   let Ψ:=fun (a:Fin (R i.val).packet.count) (m:Fin n→ℤ) (θ:(R i.val).packet.commonBody)=>
@@ -777,9 +791,9 @@ theorem ReachedGaussianPartition.charged_grid_observer_read (order p:ℕ) (C:ℝ
     have «near»:∀ᶠ q in 𝓝 z,ob.symm q∉tsupport α:=
       (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)).preimage_mem_nhds
         ((isClosed_tsupport _).isOpen_compl.mem_nhds dead)
-    have zero:α ∘ (ob.symm:Model→M)=ᶠ[𝓝 z] (0:Model→ℝ):=«near».mono fun _ q=>image_eq_zero_of_notMem_tsupport q
+    have zero:α ∘ (ob.symm:Model→M)=ᶠ[𝓝 z] (0:Model→ℝ):=«near».mono fun t q=>show α (ob.symm t) = 0 from image_eq_zero_of_notMem_tsupport q
     have dz:fderiv ℝ (α ∘ (ob.symm:Model→M)) z=0:=by rw [zero.fderiv_eq];simp
-    have gone {Θ:Type}(V:GlobalSamplingPrimary Θ n M)(b:ℝ)(nn:0≤b)(θ:Θ)(u v:Model):
+    have gone (V:GlobalSamplingPrimary (R i.val).packet.commonBody n M)(b:ℝ)(nn:0≤b)(θ:(R i.val).packet.commonBody)(u v:Model):
         ((materialAmplitudePrimary V α sm).reweight (fun _=>b)).chartMean ob θ z u v=0:=by
       rw [(materialAmplitudePrimary V α sm).chartMean_reweight (fun _=>b) (fun _=>nn) ob θ z]
       change b*(materialAmplitudePrimary V α sm).chartMean ob θ z u v=0
