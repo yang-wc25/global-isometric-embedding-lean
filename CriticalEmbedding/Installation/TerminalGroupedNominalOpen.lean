@@ -1,4 +1,4 @@
-import CriticalEmbedding.Installation.TerminalGroupedPulseModel
+import CriticalEmbedding.Installation.TerminalGroupedNominalCovector
 
 noncomputable section
 set_option quotPrecheck false
@@ -7,7 +7,7 @@ set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
@@ -262,95 +262,6 @@ variable {GReg GLab GDon GCopy GS GF : Type*} [Fintype GLab] [Fintype GDon] [Fin
   [NormedAddCommGroup GF] [InnerProductSpace ℝ GF] [FiniteDimensional ℝ GF]
   {q₁ m₁ s₁ v₁ d₁ p₁ : ℕ}
 
-include rawSmooth in
-/-- The same smooth open chart field represents the entire selected material operator. -/
-theorem native_room_nominal_packet_family
-    (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ)
-    (H₀ : NativeHeldNormalAtlas (V:=CriticalEmbedding.E ((2*n-1)-n))
-      «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε f T)
-    (Bg : M × ℝ → Arr) (sameB : EqOn Bg B ((univ : Set M) ×ˢ Icc lowerₚ upperₚ))
-    (hΩ : ∀ a y l v, referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst radius₁ radius₁
-      (coreCols Bg) a y l v ∈ Nrm y.1)
-    (hA : ∀ l, ContMDiff IS 𝓘(ℝ,FourEnergy →L[ℝ] Amb) ∞ ((coreCols Bg) l))
-    (hf : ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (hi : ∀ x, Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (hd : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
-    (hds : ∀ l, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
-    (solved : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
-    (qG : Fin (Module.finrank ℝ (OldLine n → FourEnergy →L[ℝ] Amb)) → ℝ)
-    (decode : ∀ l, originalSprayRawDecode (OldLine n) (2*n-1) qG l =
-      materialRawDecode (n:=n) q ((sprayLabel n).symm l))
-    (ord : T.ids → Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
-    (frame : T.ids → ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
-    (hframe : ∀ i v, ContMDiffOn IM 𝓘(ℝ,Amb) ∞
-      (fun x => (frame i x (EuclideanSpace.basisFun Rnormal ℝ v)).val)
-      (nativePhysicalFrameWindow (I:=IM) f (H₀.anchor i)))
-    (primal : T.ids → Module.Basis (Fin n) ℝ Model)
-    (terms : ∀ i a (ha : a∈T.K i), nativeFiniteTerminalInputsAt «D» raw z m ρ sf θ d ds
-      b δ C code ε T i a ha (primal i))
-    (selected : ∀ i a, a∈T.K i → nativeExactRegisteredAt (Reg:=GReg) (Lab:=GLab)
-      (Donor:=GDon) (Copy:=GCopy) (S:=GS) (F:=GF)
-      (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
-      «D» raw z b m ρ θ d ds δ C code lowerₚ upperₚ ε sf T i (primal i)
-      (nativeFrameFourierRead z f radius₁ radius₁ (coreCols Bg) hΩ (T.center i:M) (frame i)
-        0 (0,qG,a)) a) :
-    ∃ nominal : T.ids → CoreMark → Shape,
-      (∀ i, ContDiffOn ℝ ∞ (nominal i) (T.smoothDomain i)) ∧
-      (∀ i a, a∈T.K i → Surjective (nominal i a)) ∧
-      ∀ i a (ha : a∈T.smoothDomain i) (_hp : a.2.2∈Icc lowerₚ upperₚ), nominal i a =
-        fullMarkRead (T.decode i a) (ord i) (frame i (T.decode i a).1)
-          ((extChartAt IM (T.center i:M)).map_target ha.2) := by
-  classical
-  choose Ji coord using fun i : T.ids =>
-    native_room_fixed_stress_coordinates (b:=b) material (T.center i:M)
-  have pieces (i : T.ids) :=
-    CriticalEmbedding.Installation.GroupedTerminalMarkAtlas.grouped_full_packet_core_open
-      (z:=z) (m:=m) (δ:=δ) (C:=C) (lo:=lowerₚ) (hi:=upperₚ) (ε:=ε)
-      (Reg:=GReg) (Lab:=GLab) (Donor:=GDon) (Copy:=GCopy) (S:=GS) (F:=GF)
-      (q₁:=q₁) (m₁:=m₁) (s₁:=s₁) (v₁:=v₁) (d₁:=d₁) (p₁:=p₁)
-      «D» raw b ρ sf θ d ds code (Ji i) f T H₀ i radius₁ radius₁ (coreCols Bg) hΩ
-      (frame i) (hframe i) hf hi (fun _ _ => zero_lt_one) (fun _ => contMDiff_const)
-      (fun _ => contMDiff_const) hA rawSmooth hd hsf hds solved.2.1 qG (ord i)
-      (primal i) (terms i) (selected i)
-  choose nominal regular onto valAt using pieces
-  refine ⟨nominal,regular,onto,?_⟩
-  intro i a ha hpulse
-  let p := T.decode i a
-  let x := p.1
-  let hx : x∈(extChartAt IM (T.center i:M)).source := (extChartAt IM (T.center i:M)).map_target ha.2
-  let pt : M × ℝ := (x,(p.2.2:ℝ))
-  let t₀ := fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 p.2.2
-  let actual := fun l : OldLine n => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code
-    orderₚ radius₁ B spray (materialRawDecode q) t₀ l x
-  let g := originalSprayRawDecode (OldLine n) (2*n-1) qG
-  let col := fun l : OldLine n => ((referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst
-    radius₁ radius₁ (coreCols Bg) g pt l).codRestrict _ (hΩ _ _ _)).toLinearMap
-  have rawAt : g = fun l => materialRawDecode (n:=n) q ((sprayLabel n).symm l) := funext decode
-  have colAt : col = fun l => (actual l).toLinearMap := by
-    funext l
-    apply LinearMap.ext
-    intro v
-    apply Subtype.ext
-    have paidCols := native_room_reindexed_spray_column («D»:=«D») (raw:=raw) (z:=z)
-      (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C)
-      (code:=code) (B:=B) (spray:=spray) (q:=q) Bg sameB p l
-    have same : (Nrm x).subtypeL.comp (actual l) =
-        referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst radius₁ radius₁ (coreCols Bg) g pt l := by
-      rw [rawAt]
-      exact paidCols
-    exact (congrArg (fun K : FourEnergy →L[ℝ] Amb => K v) same).symm
-  apply ContinuousLinearMap.ext
-  intro σ
-  apply (EuclideanSpace.equiv (Fin qFrame) ℝ).injective
-  funext k
-  have slot := valAt i a ha hpulse σ k
-  change nominal i a σ k = completePacketOperator (ord i) (frame i x)
-    (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε p)
-    (originalFourierResidual «D» raw z sf ds x col p.2.1)
-    (originalStressFrame b (T.center i:M) x hx (Ji i σ)) k at slot
-  rw [colAt,coord i x hx σ] at slot
-  exact slot
-
-#print axioms native_room_nominal_packet_family
 
 section CommonBufferedParameter
 
@@ -554,68 +465,6 @@ theorem BufferedGaussianProgram.exists_grouped_nominal
 #print axioms BufferedGaussianProgram.exists_grouped_nominal
 #print axioms BufferedGaussianProgram.exists_grouped_nominal_open
 
-include rawSmooth in
-theorem native_grouped_frozen_covector
-    (T : NativeCompactMarkAtlas «D».atlas n lowerₚ upperₚ) (i : T.ids)
-    (nm : Fin qFrame ≃ Fin bCount ⊕ (Unit ⊕ Rnormal))
-    (bs : ∀ x : M, CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x)
-    (nom : CoreMark → Shape) (sm : ContDiffOn ℝ ∞ nom (T.smoothDomain i))
-    (read : ∀ a (ha : a∈T.smoothDomain i) (_ : a.2.2∈Icc lowerₚ upperₚ),
-      nom a=fullMarkRead (T.decode i a) nm (bs (T.decode i a).1)
-        ((extChartAt IM (T.center i:M)).map_target ha.2))
-    (key : CoreMark) (hk : key∈T.K i) (e : Fin qFrame→ℝ) (Q₀ : Str) (v₀ : Model) :
-    let c := (T.center i : M)
-    let mark₀ := T.decode i key
-    let x := mark₀.1
-    let hx := (T.K_point i key hk).1
-    let β := fderiv ℝ (masterSlowMap (fundedTorusAxis n) raw ∘ (extChartAt IM c).symm) key.1
-    let ins : Model →L[ℝ] CoreMark := (0 : Model →L[ℝ] Model).prod (β.prod 0)
-    let fast := (fderiv ℝ nom key).comp ins
-    let col := fun l => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁
-      B spray (materialRawDecode q) (fun _ : M => physicalPulseCoordinate (materialPulseInterval 4).2.1 mark₀.2.2) l x
-    chartOutputCovector e (fast v₀ Q₀) =
-      physicalFastCovector «D» raw z sf d ds δ C code x ((originalChartTensorEquiv material hx).symm Q₀)
-        mark₀.2.1 col nm (bs x) e ((chart_tangent_equiv hx).choose.symm v₀) := by
-  intro c mark₀ x hx β ins fast col
-  let ω := β v₀
-  let curve (t : ℝ) : CoreMark := (key.1,key.2.1 + t • ω,key.2.2)
-  have zero : curve 0=key := by simp [curve]
-  have angleD : HasDerivAt (fun t : ℝ => key.2.1+t • ω) ω 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω).const_add key.2.1
-  have step : HasDerivAt curve (ins v₀) 0 := by
-    simpa only [curve,ins,ContinuousLinearMap.prod_apply,ContinuousLinearMap.zero_apply] using
-      (hasDerivAt_const (0:ℝ) key.1).prodMk (angleD.prodMk (hasDerivAt_const (0:ℝ) key.2.2))
-  have openAt := (T.smoothDomain_open i).mem_nhds (T.K_subset_smoothDomain i hk)
-  have dn : HasFDerivAt nom (fderiv ℝ nom key) (curve 0) := by
-    rw [zero]
-    exact ((sm.contDiffAt openAt).differentiableAt (by simp)).hasFDerivAt
-  let scalar := (chartOutputCovector e).comp (ContinuousLinearMap.apply ℝ (CriticalEmbedding.E qFrame) Q₀)
-  have observed := scalar.hasFDerivAt.comp_hasDerivAt 0 (dn.comp_hasDerivAt 0 step)
-  have rates : ω=mvfderiv IM (masterSlowMap (fundedTorusAxis n) raw) x ((chart_tangent_equiv hx).choose.symm v₀) := by
-    change fderiv ℝ (masterSlowMap (fundedTorusAxis n) raw ∘ (extChartAt IM c).symm) key.1 v₀=_
-    rw [←(T.K_point i key hk).2.1]
-    exact masterSpeed_in_chart «D» raw rawSmooth c x hx v₀
-  have phys := physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code rawSmooth
-    orderₚ x mark₀.2.2 ((chart_tangent_equiv hx).choose.symm v₀) mark₀.2.1
-    ((originalChartTensorEquiv material hx).symm Q₀) col nm (bs x) e
-  apply observed.unique
-  apply phys.congr_of_eventuallyEq
-  have «near» : ∀ᶠ t in 𝓝 (0:ℝ), curve t∈T.smoothDomain i :=
-    step.continuousAt (by rw [zero]; exact openAt)
-  filter_upwards [«near»] with t ht
-  have ang : (T.decode i (curve t)).2.1 = torusLine mark₀.2.1 ω t :=
-    funext fun l => Real.Angle.coe_add _ _
-  change chartOutputCovector e (nom (curve t) Q₀)=_
-  rw [read (curve t) ht (T.K_pulse i key hk),chartOutputCovector_apply]
-  change (∑ h, e h * completePacketOperator nm (bs x)
-    (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
-      (x,(T.decode i (curve t)).2.1,mark₀.2.2))
-    (originalFourierResidual «D» raw z sf ds x (fun l => (col l).toLinearMap) (T.decode i (curve t)).2.1)
-    ((originalChartTensorEquiv material hx).symm Q₀) h)=_
-  rw [ang,rates] <;> rfl
-
-
-#print axioms native_grouped_frozen_covector
 
 end CommonBufferedParameter
 
