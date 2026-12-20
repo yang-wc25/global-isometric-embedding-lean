@@ -13,9 +13,8 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 250000
+set_option synthInstance.maxHeartbeats 80000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
@@ -115,6 +114,10 @@ variable {n : ℕ} {M : Type uM} [TopologicalSpace M] [ChartedSpace (CriticalEmb
 
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
+
+attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeAngularSlot nativeAngularMass
+  compactMaterialHaar NativeAngularField.unitColumn nativeMeanGraphRead nativeMeanResponse
+  PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
 
 abbrev templates :=
   nativePairedMenu Tile ctx.jg ctx.gm ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀ ctx.μ ctx.L
@@ -375,7 +378,7 @@ theorem siteColEq (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ ts
     (ctx.siteRows site atSite).column x t =
       ∫ θ : ctx.siteBody site t, (ctx.siteG site atSite t).unitColumn (x, ctx.siteShift site t x + ctx.a • θ.val)
         ∂compactMaterialHaar (ctx.siteBody site t) (ctx.siteLaw site t) := by
-  rw [(ctx.siteForcing site atSite).2.choose_spec.2.1]; rfl
+  rw [(ctx.siteForcing site atSite).2.choose_spec.2.1]; unfold nativeAngularColumn; rfl
 
 /-- Opaque Stage-1b compact affine ground materials. -/
 def siteMaterials (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
