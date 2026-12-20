@@ -96,6 +96,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.rawSource materialRawDecode
   intrinsicTerminalSchur materialAmbientKernel
 
 section MaterialPatchProofs
@@ -168,12 +169,15 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
         0 < sign * originalSquare (I := IM) (sprayMark ord (μ p.2)).1 ((MarkCotangent p hp) v)
           ((MarkTensor p hp imm) Q).val := by
     let actual := MarkTensor p hp imm
-    have h1 := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2
-      (actual Q) v sign
-    have hval : (actual.symm (actual Q)).val.val v v = Q.val.val v v :=
-      congrArg (fun t => t.val.val v v) (actual.symm_apply_apply Q)
-    rw [hval] at h1
-    exact h1
+    have h1 : 0 < sign * (actual.symm (actual Q)).val.val v v ↔
+        0 < sign * originalSquare (I := IM) (sprayMark ord (μ p.2)).1 ((MarkCotangent p hp) v)
+          ((MarkTensor p hp imm) Q).val :=
+      (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2
+        (actual Q) v sign
+    have h2 : (0 < sign * Q.val.val v v) =
+        (0 < sign * (actual.symm (actual Q)).val.val v v) :=
+      congrArg (fun t => 0 < sign * t.val.val v v) (actual.symm_apply_apply Q).symm
+    exact (iff_of_eq h2).trans h1
   have hpos : 0 < sign * σ.val.val ξ ξ := (signRead c hc ξ σ).mpr positive
   obtain ⟨angle, ⟨r₁, hr₁, hfix⟩, ⟨r₂, hr₂, hvary⟩⟩ :=
     moving_schur_chart_of_scalar (Z := ChartParam) (X := Cov) (E := Fin (n - 1) → ℝ)

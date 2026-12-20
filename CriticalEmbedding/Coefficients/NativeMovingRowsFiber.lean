@@ -96,6 +96,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.rawSource materialRawDecode
   intrinsicTerminalSchur materialAmbientKernel
 
 section MaterialPatchProofs
@@ -130,7 +131,7 @@ def MaterialKernelPatch.originalMovingRows
   ∃ (angle : ChartParam×T → Cov) (right : ChartParam×T → Fin 2 → Cov)
       (left : ChartParam×T → Fin 2 → LeftSpace c hc imm),
     (∀ᶠ t in 𝓝 time,angle (c,t)=ξ t ∧ right (c,t)=r t ∧ left (c,t)=l t) ∧
-    ∀ᶠ y in 𝓝 (c,time), ∃ h : y.1∈P.rawSource,
+    ∀ᶠ y : ChartParam × T in 𝓝 (c,time), ∃ h : y.1∈P.rawSource,
       let Q := fun i : Fin 2 => (MarkTensor y.1 h imm) (P.varyingStressEquiv b c.1 c.2 hc y.1.1 y.1.2 h imm
         ((MarkRiesz c hc imm).symm (left y i)))
       let original := (rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (angle y)).map (MarkCot y.1 h).toLinearMap
@@ -187,8 +188,11 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
     ?_
   filter_upwards [ref] with t h
   refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, fun i η => ?_⟩
-  rw [P.varyingStressEquiv_self]
-  exact h.2.2.2.2 i η
+  exact (congrArg
+    (fun q => originalPolarRow (sprayMark ord (μ c.2)).1 ((MarkCot c hc) (u + (ψ t : Cov))) η
+      ((MarkTensor c hc imm) q).val)
+    (P.varyingStressEquiv_self b c.1 c.2 hc imm ((MarkRiesz c hc imm).symm (l t i)))).trans
+    (h.2.2.2.2 i η)
 
 /-- Both original null equations and all three functions are preserved
 along the reference angular curve. The nearby material operator is
