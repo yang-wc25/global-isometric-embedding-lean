@@ -297,7 +297,8 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
   letI : CompactSpace K:=isCompact_iff_compactSpace.mp ck
   letI : IsFiniteMeasure μc:=by
     constructor
-    rw [μc,Measure.comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
+    dsimp only [μc]
+    rw [comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
     exact ck.measure_lt_top
   let result := fun x : Model => ∫ c : K, G₀ (c.val, x) ∂μc
   have sresult : ContDiff ℝ ∞ result := compact_param_integral_smooth μc (Subtype.val : K→Model) continuous_subtype_val G₀ sg
@@ -319,7 +320,8 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
     rw [E₀.positiveBandMean_fixed_centers R order p C par band i a u v hd q]
     apply congrArg ((d^n)⁻¹ • ·)
     change (∫c:Model,∫θ,F θ c q ∂Q.law₀) = ∫c:K,G₀ (c.val,q) ∂μc
-    rw [μc,integral_subtype_comap ck.measurableSet (fun c:Model=>G₀ (c,q)),←setIntegral_eq_integral_of_forall_compl_eq_zero off]
+    dsimp only [μc]
+    rw [integral_subtype_comap ck.measurableSet (fun c:Model=>G₀ (c,q)),←setIntegral_eq_integral_of_forall_compl_eq_zero off]
     apply setIntegral_congr_fun ck.measurableSet
     intro c hc
     exact integral_congr_ae (ae_of_all _ fun θ=>center θ c hc (target hq))
@@ -329,7 +331,8 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
     rw [physical hq]
     apply congrArg ((d^n)⁻¹ • ·)
     change (∫c:K,G₀ (c.val,q) ∂μc)=_
-    rw [μc,integral_subtype_comap ck.measurableSet (fun c:Model=>G₀ (c,q))]
+    dsimp only [μc]
+    rw [integral_subtype_comap ck.measurableSet (fun c:Model=>G₀ (c,q))]
     apply setIntegral_congr_fun ck.measurableSet
     intro c hc
     exact integral_congr_ae (ae_of_all _ fun θ=>(center θ c hc (target hq)).symm)
@@ -349,8 +352,9 @@ theorem ReachedGaussianPartition.positiveBandMean_center_receipt
   rw [(same.iteratedFDeriv ℝ k).eq_of_nhds,iteratedFDeriv_const_smul_apply' (sresult.contDiffAt.of_le (by simp))]
   apply congrArg ((d^n)⁻¹ • ·)
   change iteratedFDeriv ℝ k (fun x:Model=>∫c:K,G₀ (c.val,x) ∂μc) z=_
-  rw [compact_fixed_parameter_jet μc (Subtype.val : K→Model) continuous_subtype_val G₀ sg,
-    μc,integral_subtype_comap ck.measurableSet (fun c:Model=>iteratedFDeriv ℝ k (fun x:Model=>G₀ (c,x)) z)]
+  rw [compact_fixed_parameter_jet μc (Subtype.val : K→Model) continuous_subtype_val G₀ sg]
+  dsimp only [μc]
+  rw [integral_subtype_comap ck.measurableSet (fun c:Model=>iteratedFDeriv ℝ k (fun x:Model=>G₀ (c,x)) z)]
   apply setIntegral_congr_fun ck.measurableSet
   intro c hc
   let F₀:=fun q:Θ×Model=>V (q.1,(c,q.2))

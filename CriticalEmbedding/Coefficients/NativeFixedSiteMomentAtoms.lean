@@ -747,7 +747,7 @@ theorem nativeMomentStratumLaw_probability {k : ℕ} (arity : Fin k → ℕ)
   let fiber:=μ.comap (Subtype.val :  U → nativeMomentBody arity)
   have hon : fiber Set.univ=μ U := by
     rw [show fiber Set.univ = μ (Subtype.val '' (Set.univ:Set U)) from
-      Measure.comap_subtype_coe_apply opened.measurableSet μ Set.univ]
+      comap_subtype_coe_apply opened.measurableSet μ Set.univ]
     simp
   have compact : IsCompact (nativeMomentBody arity) :=
     isCompact_univ_pi (fun j => nativeSamplingUnitBall_compact (arity j))
@@ -883,7 +883,7 @@ theorem radialMomentStratumLaw_probability {k:ℕ} (arity:Fin k→ℕ)
   let fiber:=μ.comap (Subtype.val : U→ radialMomentBody arity)
   have hon:fiber univ=μ U:=by
     rw [show fiber univ=μ (Subtype.val '' (univ:Set U)) from
-      Measure.comap_subtype_coe_apply opened.measurableSet μ univ]
+      comap_subtype_coe_apply opened.measurableSet μ univ]
     simp
   have compact:IsCompact (radialMomentBody arity):=isCompact_univ_pi
     (fun j=>nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity j)))

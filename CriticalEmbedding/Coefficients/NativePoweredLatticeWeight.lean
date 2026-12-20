@@ -495,7 +495,9 @@ private theorem masked_lattice_observer_read {Γ₁ B₁ Θ : Type*}
         have notSupport:∀ᶠ q in 𝓝 z,ob.symm q∉tsupport α:=
           (ob.symm.continuousOn.continuousAt (ob.open_target.mem_nhds hz)).preimage_mem_nhds
             ((isClosed_tsupport _).isOpen_compl.mem_nhds far)
-        exact notSupport.mono fun q hq=>image_eq_zero_of_notMem_tsupport hq
+        exact notSupport.mono fun q hq => by
+          change α (ob.symm q) = 0
+          exact image_eq_zero_of_notMem_tsupport hq
       have dz:fderiv ℝ (α ∘ (ob.symm:Model→M)) z=0:=by
         rw [gone.fderiv_eq (𝕜:=ℝ)] <;> simp
       have zero(θ:Θ):(A.primary key).chartMean ob θ z u v=0:=by
@@ -661,7 +663,7 @@ theorem fixed_center_gaussian_observer_price {X:Type*}
   let B:=groundParameterPrice rate value positive ν hν test slot N 0*Real.exp (-(rate/2)*‖y‖^2)
   have full:‖iteratedFDeriv ℝ k uncut (p,y)‖≤B:=bought.1
   have diff:‖iteratedFDeriv ℝ k (field-uncut) (p,y)‖≤B:=by
-    simpa only [field,uncut,B,pow_zero,one_mul] using bought.2 d hd
+    simpa only [field,uncut,B,menu,groundParameterPrice,pow_zero,one_mul] using bought.2 d hd
   rw [iteratedFDeriv_sub_apply (sc.contDiffAt.of_le (by simp)) (su.contDiffAt.of_le (by simp))] at diff
   have cf:‖iteratedFDeriv ℝ k field (p,y)‖≤B+B:=by
     let U₀:=iteratedFDeriv ℝ k uncut (p,y)
@@ -736,9 +738,9 @@ theorem groundFixedWidthSlot_prices (rate value:ℝ) (positive:0<rate)
   let B:=groundParameterPrice rate value positive ν hν test slot J 0*Real.exp (-(rate/2)*‖Y‖^2)
   have prices:=(ground_parameter_slot_prices rate value positive ν hν test slot J 0).choose_spec.2
     _ hG Y j hj
-  have unc:‖iteratedFDeriv ℝ j uncut (add+L p)‖≤B:=by simpa only [embed,uncut,B] using prices.1
+  have unc:‖iteratedFDeriv ℝ j uncut (add+L p)‖≤B:=by simpa only [embed,uncut,B,menu,groundParameterPrice,p] using prices.1
   have diff:‖iteratedFDeriv ℝ j (cut-uncut) (add+L p)‖≤B:=by
-    rw [embed];simpa only [cut,uncut,B,pow_zero,one_mul] using prices.2 d hd
+    rw [embed];simpa only [cut,uncut,B,menu,groundParameterPrice,p,pow_zero,one_mul] using prices.2 d hd
   rw [iteratedFDeriv_sub_apply (cs.contDiffAt.of_le (by simp)) (us.contDiffAt.of_le (by simp))] at diff
   have both:‖iteratedFDeriv ℝ j cut (add+L p)‖≤B+B:=by
     calc
@@ -821,7 +823,7 @@ theorem ReachedGaussianPartition.unit_fixed_moment_slot
   obtain ⟨smooth,pricePos,charged⟩:=groundFixedWidthSlot_prices rate value positive
     ν (physical_band_radius par band).1 test slot J d legal density gain gp
   let tail:=Real.exp (-(rate/2)*‖Y‖^2)
-  have densityBound:|density|≤gain:=by rw [abs_of_nonneg (P.density a).property];exact le_max_right _ _
+  have densityBound:|density|≤gain:=by dsimp only [density]; rw [abs_of_nonneg (P.density a).property]; exact le_max_right _ _
   have price (θ:nativeMomentBody P.arity) (t:ℝ) (ht:t∈Icc (0:ℝ) P.samplingRadius) (k:ℕ) (hk:k≤J):
       let mark:=P.sheetPolynomial a 1 (c,(P.original a).offset c+t • θ.val a) d
       ‖iteratedFDeriv ℝ k response ((mark.frequency,(mark.damping,(mark.chirp,
@@ -857,10 +859,11 @@ theorem ReachedGaussianPartition.unit_fixed_moment_slot
     have wt:name.weight=density:=by
       change (E₀.unitPacket R order i a).density p*(unit.raw p).weight=density
       rw [(E₀.unitPacket_cylinder R order i a).2,wt₀,mul_one]
-      rfl
     have tuple:(name.frequency,(name.damping,(name.chirp,(name.realCoeff (0:Fin 1),name.imagCoeff (0:Fin 1)))))=
         ((marked θ).frequency,((marked θ).damping,((marked θ).chirp,
           ((marked θ).realCoeff 0,(marked θ).imagCoeff 0)))):=by
+      change ((unit.raw p).frequency,((unit.raw p).damping,((unit.raw p).chirp,
+        ((unit.raw p).realCoeff (0:Fin 1),(unit.raw p).imagCoeff (0:Fin 1))))) = _
       exact congrArg (fun g:PolynomialMark (Fin 1) n (criticalDim n)=>
         (g.frequency,(g.damping,(g.chirp,(g.realCoeff 0,g.imagCoeff 0))))) raw
     have parEq:normalizedGroundParameter gain name=
@@ -934,7 +937,7 @@ theorem ReachedGaussianPartition.unit_powered_offset_price
     change |(E₀.unitPacket R order i a).density p*(unit.raw p).weight|≤_
     rw [(E₀.unitPacket_cylinder R order i a).2,wt,mul_one]
     dsimp only
-    rw [abs_of_nonneg (P.density a).property]
+    rw [abs_of_nonneg ((R i.val).packet.density a).property]
     exact le_max_right _ _
   have rad:d^ν=h^par.β:=((physical_band_radius par band).2.2 h hp).1
   have bound:=fixed_center_gaussian_observer_price menu rate value positive cut rfl rfl rfl
@@ -1182,7 +1185,7 @@ theorem frozenSourceGridError_jet {Ω:Type*} [NormedAddCommGroup Ω] [NormedSpac
   letI:IsFiniteMeasure μc:=by
     constructor
     dsimp only [μc]
-    rw [Measure.comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
+    rw [comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
     exact ck.measure_lt_top
   let G:=fun t:Ω×(Model×Model)=>V ((t.1,(d,t.2.1)),siteOffset d t.2.2 t.2.1)
   have sg:ContDiff ℝ ∞ G:=regular.comp (by dsimp [siteOffset];fun_prop)
@@ -1212,7 +1215,6 @@ theorem frozenSourceGridError_jet {Ω:Type*} [NormedAddCommGroup Ω] [NormedSpac
     compact_fixed_parameter_jet μc (Subtype.val : K→Model) continuous_subtype_val H sh]
   dsimp only [μc]
   rw [integral_subtype_comap ck.measurableSet (fun c:Model=>iteratedFDeriv ℝ k (part c) z)]
-  rfl
 
 end ReachedPhysicalCoefficients
 

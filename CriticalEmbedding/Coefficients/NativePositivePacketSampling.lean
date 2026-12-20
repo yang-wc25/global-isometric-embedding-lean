@@ -444,7 +444,8 @@ private theorem physical_grid_linear_sum {T:Type*} [Fintype T]
   let μ:Measure K:=Measure.comap Subtype.val volume
   letI:IsFiniteMeasure μ:=by
     constructor
-    rw [μ,Measure.comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
+    dsimp only [μ]
+    rw [comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
     exact ck.measure_lt_top
   have integral:(∫p in K,∑t:T,a t*f t p)=∑t:T,a t*(∫p in K,f t p):=by
     rw [←integral_subtype_comap ck.measurableSet]
@@ -454,7 +455,9 @@ private theorem physical_grid_linear_sum {T:Type*} [Fintype T]
       exact hi.const_mul (a t))]
     apply Finset.sum_congr rfl
     intro t _
-    rw [integral_const_mul,μ,integral_subtype_comap ck.measurableSet]
+    rw [integral_const_mul]
+    dsimp only [μ]
+    rw [integral_subtype_comap ck.measurableSet]
   rw [Finset.sum_comm,integral,Finset.mul_sum,Finset.mul_sum,←Finset.sum_sub_distrib]
   apply Finset.sum_congr rfl
   intro t _

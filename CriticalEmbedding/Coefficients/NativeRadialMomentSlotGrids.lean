@@ -684,7 +684,7 @@ theorem raw_stratum_product_measure {I:Type*} [Fintype I]
   intro fiber law read
   have total (i:I):fiber i univ=μ i (U i) := by
     rw [show fiber i univ=μ i (Subtype.val '' (univ:Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
+      comap_subtype_coe_apply (meas i) (μ i) univ]
     simp
   letI (i:I):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   letI (i:I):IsProbabilityMeasure (law i):=samplingProbability_univ (fiber i) ((total i).trans_ne (positive i).ne')
@@ -782,7 +782,7 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
   let fiber (i:Key):=(μ i).comap (Subtype.val : U i→X i)
   have total (i:Key):fiber i univ=μ i (U i) := by
     rw [show fiber i univ=μ i (Subtype.val '' (univ:Set (U i))) from
-      Measure.comap_subtype_coe_apply (meas i) (μ i) univ]
+      comap_subtype_coe_apply (meas i) (μ i) univ]
     simp
   letI (i:Key):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
