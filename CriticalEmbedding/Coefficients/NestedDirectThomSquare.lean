@@ -305,9 +305,13 @@ private theorem changeRoom_of_readingSquare (d₀ : ReadingSquare)
           (roomValue d₀.τ d₀.G d₀.p d₀.k d₀.u (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms) d₀.nearA j x)) := by
     rw [(integral d₀.k).map_comp]
     rfl
-  rw [hcomp, hstep, d₀.square j x]
-  exact CostalkFlagProducts.include_value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val)
-    (d₀.nearB j (enterLarge d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j x)) nW hLarge
+  exact (congrArg (fun m => (integral d₀.k).map m
+      (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+        (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x))) hcomp).trans
+    (hstep.trans ((congrArg (NormalHomologyCostalk.inclusionMap (P := d₀.Q) d₀.H hLarge d₀.k)
+      (d₀.square j x)).trans
+      (CostalkFlagProducts.include_value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val)
+        (d₀.nearB j (enterLarge d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j x)) nW hLarge)))
 
 /-- Direct chain homotopy specialized to a `ReadingSquare` and an
 independently packaged large calibrated family connected by a
@@ -460,6 +464,11 @@ def SmallSidePackage.thomMap (P : SmallSidePackage) :=
 def SmallSidePackage.ambientPair (P : SmallSidePackage) :=
   NestedEvaluationNaturality.ambientPair P.d₀.H P.d₀.G P.d₀.f P.d₀.pres
 
+def SmallSidePackage.smallCarrier (P : SmallSidePackage) :
+    @OrderHom P.L (Carrier P.d₀.τ P.d₀.P) P.hL _ :=
+  letI := P.hL
+  (smallNodes P.d₀.τ P.d₀.υ P.d₀.φ P.d₀.f P.d₀.rooms).comp P.r
+
 /-- Bundled resolution-side inputs, completely independent of both
 `ReadingSquare` and `FullEnergyNormalOperators`. -/
 structure ResolutionPackage where
@@ -545,7 +554,7 @@ structure SmallResLink (P : SmallSidePackage) (R : ResolutionPackage) : Prop whe
   hφ : HEq P.d₀.φ R.φ₁
   hL : P.L = R.L
   hPreL : HEq P.hL R.hL
-  hA : HEq ((smallNodes P.d₀.τ P.d₀.υ P.d₀.φ P.d₀.f P.d₀.rooms).comp P.r) R.A
+  hA : HEq P.smallCarrier R.A
   largeInN : ∀ (l : P.L) (l' : R.L), HEq l l' →
     ∀ (q : P.d₀.Q) (q' : R.Q₁), HEq q q' →
       q ∈ (largeNodes P.d₀.τ P.d₀.υ P.d₀.φ P.d₀.f P.d₀.rooms (P.r l)).val.2 →
@@ -580,10 +589,12 @@ theorem retained_of_packages (P : SmallSidePackage) (R : ResolutionPackage) (Q :
   rcases K₁ with ⟨hX, hY₁, hP₁, hQ₁, hτ₁, hυ₁, hφ₁, hL_eq, hPreL, hA, largeInN⟩
   rcases K₂ with ⟨hc, hY₂, hQ₂, hυ₂, hH, hq, hv, hW_eq, hPreW, hB⟩
   dsimp only [SmallSidePackage.thomMap, SmallSidePackage.ambientPair,
+    SmallSidePackage.smallCarrier,
     ResolutionPackage.smallResMap, ResolutionPackage.largeResMap,
     LargeSidePackage.thomMap] at *
   cases hX; cases hY₁; cases hP₁; cases hQ₁; cases hL_eq; cases hW_eq; cases hc
   cases hτ₁; cases hυ₁; cases hφ₁; cases hPreL; cases hPreW
+  letI := hL
   have hAeq : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r = A := eq_of_heq hA
   exact retainedOfBridgedReadingSquare readsA ⟨hY₂, hQ₂, hυ₂, hH, hq, hv⟩
     r s hB rightReads involB freeB N A hAeq srcA comm₁ dst comm₂
