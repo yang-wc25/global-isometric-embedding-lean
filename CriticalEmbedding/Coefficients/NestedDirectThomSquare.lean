@@ -544,15 +544,11 @@ theorem retained_of_packages (P : SmallSidePackage) (Q : LargeSidePackage)
     (hlMap : IsIso (HomologicalComplex.homologyMap K.resMap k))
     (largeIso : IsIso (HomologicalComplex.homologyMap Q.thomMap k)) :
     IsIso ((LocalRelativeHomology.integral (P.d₀.k + k)).map P.ambientPair) := by
-  cases P with
-  | mk d₀ readsA L hL r N A hA srcA comm₁ sm offA changeRoom =>
-    cases Q with
-    | mk Y₂ Q₂ υ₂ H₂ q₂ c v₂ W hW B₂ nb Eb rightReads involB freeB edgeB offB =>
-      cases K with
-      | mk hc hY hQ hυ hH hq hv s B₁ hB dst comm₂ big sameArea =>
-        subst hc
-        exact retainedOfBridgedReadingSquare readsA ⟨hY, hQ, hυ, hH, hq, hv⟩
-          r s hB rightReads involB freeB N A hA srcA comm₁ dst comm₂ sm big sameArea
-          edgeB offA offB changeRoom k hsMap smallIso hlMap largeIso
+  rcases P with ⟨d₀, readsA, L, hL, r, N, A, hA, srcA, comm₁, sm, offA, changeRoom⟩
+  rcases Q with ⟨Y₂, Q₂, υ₂, H₂, q₂, c, v₂, W, hW, B₂, nb, Eb, rightReads, involB, freeB, edgeB, offB⟩
+  rcases K with ⟨rfl, hY, hQ, hυ, hH, hq, hv, s, B₁, hB, dst, comm₂, big, sameArea⟩
+  exact retainedOfBridgedReadingSquare readsA ⟨hY, hQ, hυ, hH, hq, hv⟩
+    r s hB rightReads involB freeB N A hA srcA comm₁ dst comm₂ sm big sameArea
+    edgeB offA offB changeRoom k hsMap smallIso hlMap largeIso
 
 end CriticalEmbedding.Coefficients.NestedEvaluationVertices
