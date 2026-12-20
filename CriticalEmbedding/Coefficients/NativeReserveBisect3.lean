@@ -33,7 +33,7 @@ private partial def walkUnique (e1 e2 : Expr) :
     let f2 := e2.getAppFn
     let s1 := toString f1
     let s2 := toString f2
-    if !s1.containsSubstr "_proof_" && !s2.containsSubstr "_proof_" then
+    if (s1.splitOn "_proof_").length == 1 && (s2.splitOn "_proof_").length == 1 then
       let msg := s!"DIFF: ({e1.ctorName}) {s1}  VS  ({e2.ctorName}) {s2}"
       modify fun (v, d) => (v, d.insert msg)
 
@@ -177,13 +177,13 @@ theorem bisect3_only_cent
     (test : ↥Tang → Prop → Prop)
     (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩ := paid
+  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,gainRad,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩ := paid
   have cent' : ∀ t, L.u j w + (ψ (0, t) : Cov) = L.u j w ∧ r (0, t) = L.right j w := cent
   have htest_hl : (∀ t : ℝ,
       let ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
         (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
       l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i]) → True := fun _ => trivial
-  have htest_hball : (∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) radius,
+  have htest_hball : (∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) gainRad,
       ContDiffAt ℝ ∞ ψ y ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
         (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
         (∀ i, P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (r y i) ∈
@@ -217,7 +217,7 @@ theorem bisect3_only_cent
               (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η
               (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((originalOpeningRiesz (W_at w) (C_at w hx)).symm (l y i))).val = 0) ∧
             Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w + (ψ y : Cov)))))
-        (min α radius)) → True := fun _ => trivial
+        (min α gainRad)) → True := fun _ => trivial
   have _ : True := by
     run_tac Lean.Elab.Tactic.withMainContext do
       let lctx ← Lean.MonadLCtx.getLCtx
@@ -227,7 +227,7 @@ theorem bisect3_only_cent
         let diffs := _root_.bisectCollectUniqueDiffs d1.type d2.type.bindingDomain!
         Lean.logInfo m!"UNIQUE_DIFFS {n1} ({diffs.length}):\n{String.intercalate "\n" diffs}"
     trivial
-  exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
+  exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,gainRad,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
 
 end Program
 end MaterialPatchProofs
