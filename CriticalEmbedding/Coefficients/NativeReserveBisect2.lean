@@ -30,14 +30,6 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
-private theorem originalOpeningReserve_congr {ι : Type*} [Fintype ι] [DecidableEq ι]
-    {P V P' V' : (ℝ × ℝ) → (Fin 2 → ℝ) →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
-    {b : Fin 2 → Fin 2 → ℝ} {g g' : ℝ × ℝ → Prop} {δ : ℝ}
-    (hP : P = P') (hV : V = V') (hkeep : ∀ z, g z → g' z)
-    (h : OriginalOpeningReserve P V b g δ) :
-    OriginalOpeningReserve P' V' b g' δ :=
-  hP ▸ hV ▸ h.map hkeep
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -114,7 +106,6 @@ local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
-local notation "NativeKer" => chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
@@ -137,42 +128,36 @@ local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
-theorem bisect2_from_witness
+theorem bisect2_from_fvar_witness
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G)
     {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
     (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (test : ↥Tang → Prop → Prop)
-    (W : OrdinaryReserveWitness (I := Fin n) (X := Cov) (E₀ := Fin (n - 1) → ℝ)
-      (V := TangentSpace IM (sprayMark ord (μ w.1.2)).1 →L[ℝ] ℝ)
-      (K := ↥(NativeKer radius B (materialRawDecode (n := n) w.1.1) (sprayMark ord (μ w.1.2))))
-      (W_at w) (C_at w hx)
-      (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx))
-      (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm)
-      (fun v₁ v₂ t => packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1 v₁ v₂ t.val)
-      (fun v₁ t => originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1 v₁ t.val)
-      plane pivot.read (L.u j w)
-      (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-        ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
-      sign (L.right j w)
-      (fun i => P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-        ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
-      (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)) test) :
+    (hW : ∀ (u : Cov) (r₀ : Fin 2 → Cov) (l₀ : Fin 96 → CubicKernelCoordinates (C₀).ker)
+      (k : M × ℝ) (K : Submodule ℝ (Old k.1))
+      (τ' : (C_at w hx).ker)
+      (nat : (C_at w hx).ker ≃ₗ[ℝ] ↥K)
+      (cot : Cov ≃ₗ[ℝ] (TangentSpace IM k.1 →L[ℝ] ℝ))
+      (tab : Cov → (Fin 2 → Cov) → (Fin 2 → CubicKernelCoordinates (Module.Dual ℝ (C_at w hx).ker)) →
+        ((Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ) × ((Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ)),
+      OrdinaryReserveWitness (I := Fin n) (X := Cov) (E₀ := Fin (n - 1) → ℝ)
+        (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
+        (W_at w) (C_at w hx) cot nat
+        (fun v₁ v₂ t => packetPolarRow (n := n) (M := M) k.1 v₁ v₂ t.val)
+        (fun v₁ t => originalSquare (I := IM) k.1 v₁ t.val)
+        plane pivot.read u τ' sign r₀
+        (fun i => P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+          ((cubicKernelCoordinatesEquiv (C₀).ker).symm (l₀ i)))
+        tab test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   intro u τ' nat cot k K
-  refine ⟨W.ψ, W.r, W.l, W.d₂, W.hd₂,
-    fun t => ⟨(W.center t).1, (W.center t).2⟩,
-    W.a₀, W.c₀, W.c₁, W.gainRadius, W.gain, W.ind, W.hgr, W.hg, W.low,
-    ⟨W.hl, fun y hy =>
-      let ⟨b1, b2, b3, b4, b5⟩ := W.hball y hy
-      ⟨b1, b2, b3, b4, b5⟩⟩,
-    fun α hα => originalOpeningReserve_congr rfl rfl (fun y hy =>
-      Eq.mp (congrArg (test (W.ψ y)) (propext
-        ⟨fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩,
-         fun ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ => ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩⟩)) hy)
-      (W.hres α hα)⟩
+  let W := hW u (L.right j w) (L.left j w) k K τ' nat cot
+    (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2))
+  exact ⟨W.ψ, W.r, W.l, W.d₂, W.hd₂, W.center, W.a₀, W.c₀, W.c₁, W.gainRadius, W.gain,
+    W.ind, W.hgr, W.hg, W.low, ⟨W.hl, W.hball⟩, W.hres⟩
 
 end Program
 end MaterialPatchProofs
