@@ -13,7 +13,7 @@ set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option maxRecDepth 8192
 set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 80000
+set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
@@ -193,16 +193,14 @@ def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)
   let b := ctx.L ctx.i₀ 1 lab.val.val c.d
   let μ₀ := ctx.μ ctx.i₀ 1 lab.val.val c.d
   letI : μ₀.IsAddHaarMeasure := ctx.haar _ _ _ _
-  letI : ProperSpace (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) :=
-    FiniteDimensional.proper ℝ _
-  letI : LocallyCompactSpace (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) :=
-    ProperSpace.toLocallyCompactSpace _
   let Par := X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))
   let input := fun w : Par => ((w.1, proto), w.2)
   let padSite := ctx.ray.choose ∩ tsupport (ctx.templates.part site)
   have compactSite : IsCompact padSite := ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
-  let buffer := exists_compact_between compactSite (ctx.templates.info.2.2 site).1
-    (fun _ hp => ctx.templates.info.1 site hp.2)
+  let buffer : ∃ K, IsCompact K ∧ padSite ⊆ interior K ∧ K ⊆ ctx.templates.region site := by
+    haveI : ProperSpace Par := FiniteDimensional.proper ℝ Par
+    exact exists_compact_between compactSite (ctx.templates.info.2.2 site).1
+      (fun _ hp => ctx.templates.info.1 site hp.2)
   let H := input '' buffer.choose
   have cH : IsCompact H := buffer.choose_spec.1.image ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)
   have actual : ∀ v ∈ H, ContinuousWithinAt c.sectionPoint H v := fun v hv => by
