@@ -10,6 +10,7 @@ blocks and fully priced first two grades of the selected original
 embedded graph. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
 open scoped Classical BigOperators ContDiff Topology NNReal

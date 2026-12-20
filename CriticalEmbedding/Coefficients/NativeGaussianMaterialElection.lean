@@ -13,6 +13,7 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms

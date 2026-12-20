@@ -9,6 +9,12 @@ The decoded row, its terminal wave and its averaged value all use the
 same material point and integer characters. -/
 
 noncomputable section
+set_option quotPrecheck false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 240000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -85,7 +91,7 @@ local notation "ℓ" => sprayLabel n
 local notation "Time" ord:arg y:arg => ((Prod.fst (y : UnitSlow),Subtype.val (sprayPulse lo hi ord (Prod.snd y))) : M×ℝ)
 local notation "Coeffs" B:arg ord:arg => (fun (i : Label) (y : UnitSlow) => energyColumnOperator (B (Time ord y) (ℓ i)))
 local notation "Rads" radius:arg ord:arg => (fun (i : Label) (y : UnitSlow) => radius (ℓ i) (Time ord y))
-local notation "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
+local notation:max "Ωat" B:arg radius:arg ord:arg => referenceNormalSprayGlobalFamily (I := IM) f (Prod.fst : UnitSlow → M)
   (Rads radius ord) (fun _ _ => (1:ℝ)) (Coeffs B ord)
 
 variable (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → FourColumnFamily n (ReferenceAmbient n))
@@ -101,13 +107,13 @@ def electedSliceColumn (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) :
 local notation "cols" => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code ord radius B spray
 
 theorem electedSliceColumn_value (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) (t : FourEnergy) :
-    ((cols q pulse i x t : Nrm x) : Amb)=Ωat B radius ord q (x,pulse x) ((sprayLabel n).symm i) t := rfl
+    ((cols q pulse i x t : Nrm x) : Amb)=(Ωat B radius ord) q (x,pulse x) ((sprayLabel n).symm i) t := rfl
 
 theorem electedSliceColumn_energy (q : Raw) (pulse : M → Pulse) (i : OldLine n) (x : M) :
     (1/2 : ℝ)*∑ k : Fin 2,(‖pairCos (cols q pulse i x) k‖^2+‖pairSin (cols q pulse i x) k‖^2)/
       (TerminalFourierData.harmonicOrder k : ℝ)^2=radius i (Time ord (x,pulse x))^2 := by
   rw [true_pair_energy]
-  change seedColumnEnergy (Ωat B radius ord q (x,pulse x) ((sprayLabel n).symm i))=_
+  change seedColumnEnergy ((Ωat B radius ord) q (x,pulse x) ((sprayLabel n).symm i))=_
   have h := spray.choose_spec.2.2.1 q (x,pulse x) ((sprayLabel n).symm i)
   simpa only [Equiv.apply_symm_apply] using h
 
@@ -128,10 +134,11 @@ theorem electedFourierTable_wave (q : Raw) (pulse : M → Pulse) (x : M) (s : �
       terminalFourierVector z (fun l => (cols q pulse l x).toLinearMap)
         (physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) s x) i := by
   intro T
-  change trigWave _ _ (pairCos (cols q pulse i x)) (pairSin (cols q pulse i x))
-    (fun k => (k : ℝ)*((nativeFourierTable «D» raw z seed id).read (z.oldRows i) x/s))=_
-  rw [packetWave_eq_energyColumn,terminalFourierVector,oldAngle_on_material (fundedTorusAxis n) z raw i s x,
-    nativeFourierTable_old_phase]
+  dsimp only [T, electedFourierTable]
+  unfold terminalFourierVector
+  rw [packetWave_eq_energyColumn, oldAngle_on_material (fundedTorusAxis n) z raw i s x]
+  exact congrArg (fun r : ℝ => (cols q pulse i x) (accelerationEnergyCoordinates (fourHarmonicColumn (r/s : ℝ))))
+    (nativeFourierTable_old_phase «D» raw z seed id i x)
 
 variable (ordinaryRatio : Fin «D».beforePulse → ℝ) (pulseRatio terminalRatio strength : ℝ)
   (pulseAmp pulseEnergy : M → ℝ)
