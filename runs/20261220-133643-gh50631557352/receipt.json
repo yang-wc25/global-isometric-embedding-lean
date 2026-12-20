@@ -1,0 +1,72 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50631557352",
+  "timestamp_utc": "2026-12-20T14:16:54Z",
+  "commit_sha": "0043a04ebfaff2f6139f85fc2291b81d2d546e21",
+  "worker_session": "gh-actions-50631557352",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 37,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeLinkedThomComparison",
+    "CriticalEmbedding.Coefficients.NativeLinkedEvaluation"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.saturated_chain_homotopy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.mixed_resolution_augmentation",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.small_resolution_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.marked_inclusion_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.large_resolution_isIso",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.retained_from_total_evaluations",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.linkedEvaluations",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.linked_chain_homotopy",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.linked_homology_square",
+    "CriticalEmbedding.Coefficients.FlagStarRows.Equatorial.MatchedEnergyRoom.original_linked_square"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeLinkedThomComparison.lean": {
+      "bytes": 9668,
+      "git_blob_sha": "e14c500dbd8dae90359b52453f8d585eafcaa8f0"
+    },
+    "CriticalEmbedding/Coefficients/NativeLinkedEvaluation.lean": {
+      "bytes": 9564,
+      "git_blob_sha": "9bd71cdd0fd16eecace021dac4d904ab974e0663"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2410.58,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeLinkedThomComparison CriticalEmbedding.Coefficients.NativeLinkedEvaluation",
+      "exit_code": 124,
+      "duration_sec": 2400.13,
+      "output_bytes": 1848132
+    }
+  ]
+}
