@@ -1,11 +1,12 @@
 import CriticalEmbedding.Installation.TerminalPrepaidActualHelpers
 
 /-!
-# Modular `prepaidEarlyRaw`, `prepaidPerSite`, and `prepaidAggregateAndGround`
+# Low-parameter `PrepaidContext` and modular Stage-1 builders for `TerminalPrepaidTemplateColumns`
 
-Breaks the 969-line untyped `Prop`-`abbrev` `native_prepaid_template_columns` into three small
-opaque `def`s delegating all heavy proofs to the flat standalone theorems in
-`TerminalPrepaidSiteHelpers` and `TerminalPrepaidAggregateHelpers`.
+Bundles the 35 fixed site/room parameters into one `PrepaidContext` structure and splits
+`prepaidPerSite` into small standalone declarations (`siteG`, `siteSeed`, `siteSpatial`,
+`siteForcing`, `siteMaterials`, `siteCentered`, `siteSpectral`, `siteRadial`, `sitePointSigns`)
+so no single declaration triggers DAG-to-tree `let` expansion in Lean 4.35.
 -/
 
 noncomputable section
@@ -41,308 +42,477 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
   GlobalEmbedding.Upgrade SignedPencilScratch CriticalEmbedding.ThirdBatch06 Module
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+universe uM uIdx uX uTile
+
+/-- Bundled fixed inputs for the prepaid template-column stages (controls parameter explosion). -/
+structure PrepaidContext
+    (n : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+    [CompactSpace M]
+    (Idx : Type uIdx) (X : Type uX) (S : Type) (k dim : ℕ) (Tile : Idx → Type uTile)
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] where
+  jg : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)
+  gm : S ≃L[ℝ] StrongDual ℝ S
+  gmPos : ∀ v : S, v ≠ 0 → 0 < gm v v
+  coords : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)
+  K : ∀ i, Tile i → Set X
+  C : Idx → X → S →L[ℝ] CriticalEmbedding.E k
+  D₁ : Idx → X → CriticalEmbedding.E n →L[ℝ] S →L[ℝ] CriticalEmbedding.E k
+  E₀ : ∀ i l, (↥(K i l)) × S → ℝ
+  μ : Idx → ℝ → X × S → ∀ d, Measure (NativeMarkSource 96 d)
+  L : Idx → ℝ → X × S → ∀ d, Set (NativeMarkSource 96 d)
+  i₀ : Idx
+  l₀ : Tile i₀
+  compact : IsCompact (K i₀ l₀)
+  cn : ContinuousOn (C i₀) (K i₀ l₀)
+  cd : ContinuousOn (D₁ i₀) (K i₀ l₀)
+  ce : Continuous (E₀ i₀ l₀)
+  epos : ∀ key v, v ≠ 0 → 0 < E₀ i₀ l₀ (key, v)
+  resc : ∀ key v (r : ℝ), E₀ i₀ l₀ (key, r • v) = r * r * E₀ i₀ l₀ (key, v)
+  bought : NativeSignedUnitCellBook jg gm coords
+    (fun p : (Σ i : Idx, Tile i × Bool) => K p.1 p.2.1) (fun p => C p.1) (fun p => D₁ p.1) (fun p => E₀ p.1 p.2.1)
+    (fun p => if p.2.2 then (-1 : ℝ) else 1)
+    (fun p => μ p.1 (if p.2.2 then (-1 : ℝ) else 1)) (fun p => L p.1 (if p.2.2 then (-1 : ℝ) else 1))
+  ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)
+  F₀ : M → CriticalEmbedding.E (criticalDim n)
+  amp : ℝ
+  upd : NormalMeanChart (n := n) S k F₀ ep amp
+  V : Set (CriticalEmbedding.E n)
+  openV : IsOpen V
+  onD : V ⊆ upd.domain
+  liftY : CriticalEmbedding.E n → X
+  test : CriticalEmbedding.E n → S →L[ℝ] CriticalEmbedding.E k
+  rawOn : ContDiffOn ℝ ∞ (fun y : CriticalEmbedding.E n => (liftY y, (test y, fderiv ℝ test y))) V
+  onto : ∀ y ∈ V, Surjective (test y)
+  undo : ∀ y ∈ V, ∃ u : CriticalEmbedding.E k ≃L[ℝ] CriticalEmbedding.E k,
+    (∀ v, upd.row y v = u (test y v)) ∧
+    ∀ h v, v ∈ (test y).ker → fderiv ℝ upd.row y h v = u (fderiv ℝ test y h v)
+  sameStress : upd.stress = jg
+  haar : ∀ i s w d, (μ i s w d).IsAddHaarMeasure
+  compactBody : ∀ i s w d, IsCompact (L i s w d)
+  mass : ∀ i s w d, 0 < μ i s w d (L i s w d)
+  y : CriticalEmbedding.E n
+  hy : y ∈ V
+  base : (liftY y, (test y, fderiv ℝ test y)) ∈ Prod.fst '' {q : (X × ((S →L[ℝ] CriticalEmbedding.E k) × (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) × S |
+    ∃ h : q.1.1 ∈ K i₀ l₀, E₀ i₀ l₀ (⟨q.1.1, h⟩, q.2) = 1 ∧ q.1.2.1 q.2 = 0 ∧
+      ‖q.1.2.1 - C i₀ q.1.1‖ ≤ min (Classical.choice bought).ρ (Classical.choice bought).δ / 2 ∧
+      ‖q.1.2.2 - D₁ i₀ q.1.1‖ ≤ min (Classical.choice bought).ρ (Classical.choice bought).δ / 2}
+  a : ℝ
+  ha : 0 < a
+  har : a ≤ (Classical.choice bought).r ⟨i₀, l₀, false⟩
+  frame : (upd.row y).ker ≃L[ℝ] CriticalEmbedding.E dim
+
+namespace PrepaidContext
+
+variable {n : ℕ} {M : Type uM} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M]
+  {Idx : Type uIdx} {X : Type uX} {S : Type} {k dim : ℕ} {Tile : Idx → Type uTile}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  (ctx : PrepaidContext n M Idx X S k dim Tile)
+
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 
-section PrepaidTemplateCore
+abbrev templates :=
+  nativePairedMenu Tile ctx.jg ctx.gm ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀ ctx.μ ctx.L
+    ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought
 
-/-- Stage 1a: early raw radial quadrature per `(site, tag)` (opaque `def` returning a `Prop`). -/
-def prepaidEarlyRaw
-    {Idx X : Type*} {S : Type} {k : ℕ} (Tile : Idx → Type*)
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    (jg : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S)
-    (coords : Module.Basis (Fin n) ℝ Model)
-    (K : ∀ i, Tile i → Set X) (C : Idx → X → S →L[ℝ] CriticalEmbedding.E k)
-    (D₁ : Idx → X → Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k) (E₀ : ∀ i l, (↥(K i l)) × S → ℝ)
-    (μ : Idx → ℝ → X × S → ∀ d, Measure (NativeMarkSource 96 d))
-    (L : Idx → ℝ → X × S → ∀ d, Set (NativeMarkSource 96 d))
-    (i₀ : Idx) (l₀ : Tile i₀) (compact : IsCompact (K i₀ l₀))
-    (cn : ContinuousOn (C i₀) (K i₀ l₀)) (cd : ContinuousOn (D₁ i₀) (K i₀ l₀))
-    (ce : Continuous (E₀ i₀ l₀)) (epos : ∀ key v, v ≠ 0 → 0 < E₀ i₀ l₀ (key, v))
-    (resc : ∀ key v (r : ℝ), E₀ i₀ l₀ (key, r • v) = r * r * E₀ i₀ l₀ (key, v))
-    (bought : NativeSignedUnitCellBook jg gm coords
-      (fun p : (Σ i : Idx, Tile i × Bool) => K p.1 p.2.1) (fun p => C p.1) (fun p => D₁ p.1) (fun p => E₀ p.1 p.2.1)
-      (fun p => if p.2.2 then (-1 : ℝ) else 1)
-      (fun p => μ p.1 (if p.2.2 then (-1 : ℝ) else 1)) (fun p => L p.1 (if p.2.2 then (-1 : ℝ) else 1)))
-    (haar : ∀ i s w d, (μ i s w d).IsAddHaarMeasure)
-    (compactBody : ∀ i s w d, IsCompact (L i s w d))
-    (site : ↥(nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought).sites)
-    (tag : ↥((nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought).tags site)) :=
-  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought
-  let index : Σ i : Idx, Tile i × Bool := ⟨i₀, l₀, false⟩
-  let lab := templates.labelAt tag.val.val false
-  let facts := Classical.choice bought
-  let c := facts.cell index lab
-  let center := facts.centers index lab.val
-  let proto := (templates.anchor tag.val.val false).val.2
-  let b := L i₀ 1 lab.val.val c.d
-  let μ₀ := μ i₀ 1 lab.val.val c.d
-  letI : μ₀.IsAddHaarMeasure := haar _ _ _ _
+abbrev facts := Classical.choice ctx.bought
+abbrev index : Σ i : Idx, Tile i × Bool := ⟨ctx.i₀, ctx.l₀, false⟩
+
+abbrev ray :=
+  native_prepaid_signed_ray_collar Tile ctx.jg ctx.gm ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀ ctx.μ ctx.L
+    ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought
+
+abbrev par : Model → X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k)) :=
+  fun x => (ctx.liftY x, (ctx.test x, fderiv ℝ ctx.test x))
+
+abbrev selected := ctx.templates.part.exists_pos_of_mem ctx.base
+abbrev primary := ctx.selected.choose
+abbrev positive : Set Model := ctx.V ∩ ctx.par ⁻¹' {p | 0 < ctx.templates.part ctx.primary p}
+abbrev den (x : Model) : ℝ := ∑ s : ↥ctx.templates.sites, (ctx.templates.part s (ctx.par x)) ^ 2
+abbrev amps (s : ↥ctx.templates.sites) (x : Model) : ℝ := ctx.templates.part s (ctx.par x) / Real.sqrt (ctx.den x)
+
+abbrev participants :=
+  Finset.univ.filter (fun s : ↥ctx.templates.sites => ctx.par ctx.y ∈ tsupport (ctx.templates.part s))
+
+abbrev off := Finset.univ \ ctx.participants
+
+theorem posOpen : IsOpen ctx.positive :=
+  ctx.rawOn.continuousOn.isOpen_inter_preimage ctx.openV
+    (isOpen_lt continuous_const (ctx.templates.part ctx.primary).contMDiff.continuous)
+
+theorem posCenter : ctx.y ∈ ctx.positive := ⟨ctx.hy, ctx.selected.choose_spec⟩
+
+theorem denominator (x : Model) (hx : x ∈ ctx.positive) : 0 < ctx.den x :=
+  (sq_pos_of_pos hx.2).trans_le
+    (Finset.single_le_sum (s := Finset.univ) (f := fun s : ↥ctx.templates.sites => (ctx.templates.part s (ctx.par x)) ^ 2)
+      (fun _ _ => sq_nonneg _) (Finset.mem_univ ctx.primary))
+
+theorem partition (x : Model) (hx : x ∈ ctx.positive) : (∑ s : ↥ctx.templates.sites, (ctx.amps s x) ^ 2) = 1 := by
+  have hd := ctx.denominator x hx
+  simp only [amps, div_pow, Real.sq_sqrt hd.le, ← Finset.sum_div]
+  exact div_self hd.ne'
+
+/-- Stage 1a: early raw radial quadrature per `(site, tag)`. -/
+def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)) :=
+  let lab := ctx.templates.labelAt tag.val.val false
+  let c := ctx.facts.cell ctx.index lab
+  let center := ctx.facts.centers ctx.index lab.val
+  let proto := (ctx.templates.anchor tag.val.val false).val.2
+  let b := ctx.L ctx.i₀ 1 lab.val.val c.d
+  let μ₀ := ctx.μ ctx.i₀ 1 lab.val.val c.d
+  letI : μ₀.IsAddHaarMeasure := ctx.haar _ _ _ _
   let Par := X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))
-  let ray := native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought
   let input := fun w : Par => ((w.1, proto), w.2)
-  let padSite := ray.choose ∩ tsupport (templates.part site)
-  let compactSite : IsCompact padSite := ray.choose_spec.1.inter_right (isClosed_tsupport _)
-  let buffer := exists_compact_between compactSite (templates.info.2.2 site).1 (fun _ hp => templates.info.1 site hp.2)
+  let padSite := ctx.ray.choose ∩ tsupport (ctx.templates.part site)
+  let compactSite : IsCompact padSite := ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
+  let buffer := exists_compact_between compactSite (ctx.templates.info.2.2 site).1
+    (fun _ hp => ctx.templates.info.1 site hp.2)
   let H := input '' buffer.choose
-  let continuous : Continuous input := (continuous_fst.prodMk continuous_const).prodMk continuous_snd
-  let cH : IsCompact H := buffer.choose_spec.1.image continuous
-  let actual (v) (hv : v ∈ H) := show c.works jg gm coords center μ₀ b v from by
+  let cH : IsCompact H := buffer.choose_spec.1.image ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)
+  let actual (v) (hv : v ∈ H) := show c.works ctx.jg ctx.gm ctx.coords center μ₀ b v from by
     obtain ⟨w, hw, rfl⟩ := hv
-    exact ((templates.info.2.2 site).2.2.2.2 tag false w (buffer.choose_spec.2.2 hw)).1
-  let maps (v) (hv : v ∈ H) (a : ℝ) (ha : a ∈ Icc (0 : ℝ) c.scale) (θ) (hθ : θ ∈ b) :
-      (v, c.sectionPoint v + a • θ) ∈ c.guard := by
-    rcases ha.1.eq_or_lt with eq | pos
-    · subst a; simpa only [zero_smul, add_zero] using (actual v hv).1
+    exact ((ctx.templates.info.2.2 site).2.2.2.2 tag false w (buffer.choose_spec.2.2 hw)).1
+  let maps (v) (hv : v ∈ H) (r : ℝ) (hr : r ∈ Icc (0 : ℝ) c.scale) (θ) (hθ : θ ∈ b) :
+      (v, c.sectionPoint v + r • θ) ∈ c.guard := by
+    rcases hr.1.eq_or_lt with eq | pos
+    · subst r; simpa only [zero_smul, add_zero] using (actual v hv).1
     · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, sampling⟩ := actual v hv
-      exact (sampling a pos ha.2).1 hθ
+      exact (sampling r pos hr.2).1 hθ
   let face := fun p => center.chart (1, c.angle p)
   let material := fun p => ((face p, (c.right p 0, c.right p 1)), ((c.left p 0, c.left p 1), c.hessian p))
-  let smooth := (facts.guards index lab).2.1
+  let smooth := (ctx.facts.guards ctx.index lab).2.1
   let reg : ContDiffOn ℝ ∞ material c.guard :=
     (((center.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk smooth.2.2.2)).prodMk
       ((smooth.1 0).prodMk (smooth.1 1))).prodMk (((smooth.2.1 0).prodMk (smooth.2.1 1)).prodMk smooth.2.2.1))
-  let priced := native_radial_column_quadrature material c.guard (facts.guards index lab).1 reg H cH b
-    (compactBody _ _ _ _) μ₀ c.sectionPoint (fun v hv => (actual v hv).2.1.continuousAt.continuousWithinAt) c.scale maps
+  let priced := native_radial_column_quadrature material c.guard (ctx.facts.guards ctx.index lab).1 reg H cH b
+    (ctx.compactBody _ _ _ _) μ₀ c.sectionPoint (fun v hv => (actual v hv).2.1.continuousAt.continuousWithinAt) c.scale maps
   let raw := fun (w : Par) (hw : w ∈ buffer.choose) => priced.choose_spec.2 (input w) ⟨w, hw, rfl⟩
   And.intro buffer (And.intro priced.choose_spec.1 raw)
 
-/-- Stage 1b: per-site menu, materials, centered menu, spectral, radial, and point signs (opaque `def`). -/
-def prepaidPerSite
-    {Idx X : Type*} {S : Type} {k : ℕ} (Tile : Idx → Type*)
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    (jg : S ≃ₗ[ℝ] SymmetricSquare Model) (gm : S ≃L[ℝ] StrongDual ℝ S) (gmPos : ∀ v : S, v ≠ 0 → 0 < gm v v)
-    (coords : Module.Basis (Fin n) ℝ Model)
-    (K : ∀ i, Tile i → Set X) (C : Idx → X → S →L[ℝ] CriticalEmbedding.E k)
-    (D₁ : Idx → X → Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k) (E₀ : ∀ i l, (↥(K i l)) × S → ℝ)
-    (μ : Idx → ℝ → X × S → ∀ d, Measure (NativeMarkSource 96 d))
-    (L : Idx → ℝ → X × S → ∀ d, Set (NativeMarkSource 96 d))
-    (i₀ : Idx) (l₀ : Tile i₀) (compact : IsCompact (K i₀ l₀))
-    (cn : ContinuousOn (C i₀) (K i₀ l₀)) (cd : ContinuousOn (D₁ i₀) (K i₀ l₀))
-    (ce : Continuous (E₀ i₀ l₀)) (epos : ∀ key v, v ≠ 0 → 0 < E₀ i₀ l₀ (key, v))
-    (resc : ∀ key v (r : ℝ), E₀ i₀ l₀ (key, r • v) = r * r * E₀ i₀ l₀ (key, v))
-    (bought : NativeSignedUnitCellBook jg gm coords
-      (fun p : (Σ i : Idx, Tile i × Bool) => K p.1 p.2.1) (fun p => C p.1) (fun p => D₁ p.1) (fun p => E₀ p.1 p.2.1)
-      (fun p => if p.2.2 then (-1 : ℝ) else 1)
-      (fun p => μ p.1 (if p.2.2 then (-1 : ℝ) else 1)) (fun p => L p.1 (if p.2.2 then (-1 : ℝ) else 1)))
-    {ep : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {F₀ : M → CriticalEmbedding.E (criticalDim n)}
-    {amp : ℝ} (upd : NormalMeanChart (n := n) S k F₀ ep amp) (V : Set Model) (openV : IsOpen V) (onD : V ⊆ upd.domain)
-    (liftY : Model → X) (test : Model → S →L[ℝ] CriticalEmbedding.E k)
-    (rawOn : ContDiffOn ℝ ∞ (fun y : Model => (liftY y, (test y, fderiv ℝ test y))) V)
-    (onto : ∀ y ∈ V, Surjective (test y))
-    (undo : ∀ y ∈ V, ∃ u : CriticalEmbedding.E k ≃L[ℝ] CriticalEmbedding.E k,
-      (∀ v, upd.row y v = u (test y v)) ∧
-      ∀ h v, v ∈ (test y).ker → fderiv ℝ upd.row y h v = u (fderiv ℝ test y h v))
-    (sameStress : upd.stress = jg)
-    (haar : ∀ i s w d, (μ i s w d).IsAddHaarMeasure)
-    (compactBody : ∀ i s w d, IsCompact (L i s w d)) (mass : ∀ i s w d, 0 < μ i s w d (L i s w d))
-    (y : Model) (hy : y ∈ V)
-    (base : (liftY y, (test y, fderiv ℝ test y)) ∈ Prod.fst '' {q : (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) × S |
-      ∃ h : q.1.1 ∈ K i₀ l₀, E₀ i₀ l₀ (⟨q.1.1, h⟩, q.2) = 1 ∧ q.1.2.1 q.2 = 0 ∧
-        ‖q.1.2.1 - C i₀ q.1.1‖ ≤ min (Classical.choice bought).ρ (Classical.choice bought).δ / 2 ∧
-        ‖q.1.2.2 - D₁ i₀ q.1.1‖ ≤ min (Classical.choice bought).ρ (Classical.choice bought).δ / 2})
-    (a : ℝ) (ha : 0 < a) (har : a ≤ (Classical.choice bought).r ⟨i₀, l₀, false⟩)
-    {dim : ℕ} (frame : (upd.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
-    (site : ↥(nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought).sites)
-    (atSite : (liftY y, (test y, fderiv ℝ test y)) ∈
-      tsupport ((nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought).part site)) :=
-  let templates := nativePairedMenu Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought
-  let facts := Classical.choice bought
-  let index : Σ i : Idx, Tile i × Bool := ⟨i₀, l₀, false⟩
-  let ray := native_prepaid_signed_ray_collar Tile jg gm coords K C D₁ E₀ μ L i₀ l₀ compact cn cd ce epos resc bought
-  let par := fun x : Model => (liftY x, (test x, fderiv ℝ test x))
-  let selected := templates.part.exists_pos_of_mem base
-  let primary := selected.choose
-  let positive := V ∩ par ⁻¹' {p | 0 < templates.part primary p}
-  let den := fun x : Model => ∑ s : ↥templates.sites, (templates.part s (par x)) ^ 2
-  let amps := fun (s : ↥templates.sites) (x : Model) => templates.part s (par x) / Real.sqrt (den x)
-  let denominator (x : Model) (hx : x ∈ positive) : 0 < den x := (sq_pos_of_pos hx.2).trans_le
-    (Finset.single_le_sum (s := Finset.univ) (f := fun s : ↥templates.sites => (templates.part s (par x)) ^ 2)
-      (fun s _ => sq_nonneg _) (Finset.mem_univ primary))
-  let partition (x : Model) (hx : x ∈ positive) : (∑ s : ↥templates.sites, (amps s x) ^ 2) = 1 := by
-    have hd := denominator x hx
-    simp only [amps, div_pow, Real.sq_sqrt hd.le, ← Finset.sum_div]; exact div_self hd.ne'
-  let activeFamily := fun (t : ↥(templates.tags site)) (bit : Bool) =>
-    native_active_template_physical_family Tile jg gm gmPos coords K C D₁ E₀ μ L
-      i₀ l₀ compact cn cd ce epos resc bought upd V openV onD liftY test rawOn onto undo
-      site t bit y hy atSite
-  let siteMargin := native_prepaid_signed_kernel_margin Tile jg gm coords K C D₁ E₀ μ L
-    i₀ l₀ compact cn cd ce epos resc bought site
-  let T := ↥(templates.tags site)
-  letI : Nonempty T := ⟨⟨(templates.info.2.2 site).2.2.1.choose, (templates.info.2.2 site).2.2.1.choose_spec⟩⟩
-  let lab := fun t : T => templates.labelAt t.val.val false
-  let cell := fun t : T => facts.cell index (lab t)
-  let center := fun t : T => facts.centers index (lab t).val
-  let deg := fun t : T => (cell t).d
-  let Z := fun t : T => NativeMarkSource 96 (deg t)
-  let prototype := fun t : T => (templates.anchor t.val.val false).val.2
-  let rawAt := fun (t : T) (p : Model) => ((liftY p, prototype t), (test p, fderiv ℝ test p))
-  let inc := fun (t : T) (p : Model × Z t) => (rawAt t p.1, p.2)
-  let O := V ∩ par ⁻¹' templates.region site
-  let guard := fun t : T => (Prod.fst ⁻¹' O) ∩ (inc t ⁻¹' (cell t).guard)
-  let offset := fun t : T => (cell t).sectionPoint (rawAt t y)
-  let ξ := fun (t : T) (p : Model × Z t) => (center t).chart (1, (cell t).angle (inc t p))
-  let law := fun t : T => μ i₀ 1 (lab t).val.val (deg t)
-  let body := fun t : T => L i₀ 1 (lab t).val.val (deg t)
-  let G (t : T) : NativeAngularField upd coords (fderiv ℝ upd.row) (ξ t) (y, offset t) := by
-    let source := activeFamily t false
-    have rawReg : ContDiffOn ℝ ∞ (rawAt t) V := (rawOn.fst.prodMk contDiffOn_const).prodMk rawOn.snd
-    have track : ContDiffOn ℝ ∞ (inc t) (guard t) :=
-      (rawReg.comp contDiffOn_fst (fun _ hp => hp.1.1)).prodMk contDiffOn_snd
-    have inside : MapsTo (inc t) (guard t) (cell t).guard := fun _ hp => hp.2
-    have smooth := (facts.guards index (lab t)).2.1
-    exact
-      { guard := guard t, isOpen_guard := source.2.2.2.1, anchor := source.2.2.2.2.1
-        inDomain := fun _ hp => onD hp.1.1
-        right := fun p => (cell t).right (inc t p), left := fun p => (cell t).left (inc t p)
-        hessian := fun p => (cell t).hessian (inc t p)
-        face := (center t).chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk (smooth.2.2.2.comp track inside))
-        smoothRight := fun j => (smooth.1 j).comp track inside
-        smoothLeft := fun j => (smooth.2.1 j).comp track inside
-        smoothHessian := smooth.2.2.1.comp track inside
-        physical := fun p hp => by rw [sameStress]; exact (source.2.2.2.2.2.1 p hp).2 }
-  let signed (v : (upd.row y).ker) (nv : (v : S) ≠ 0) := show ∃ t : T, ∀ θ ∈ body t,
-      let p := (y, offset t + a • θ)
-      0 < mixedStressCovector upd.stress (ξ t p) (ξ t p) v from by
-    obtain ⟨u, hu, _⟩ := undo y hy
-    obtain ⟨t, hit⟩ := siteMargin.choose_spec.2 (par y) (interior_subset (ray.choose_spec.2.1 base))
-      atSite (upd.row y) ⟨u, hu⟩ v.val nv v.property
-    refine ⟨t, fun θ hθ => ?_⟩
-    have good := (mul_nonneg siteMargin.choose_spec.1.le (norm_nonneg v.val)).trans_lt (hit false a ha.le har θ hθ)
-    change 0 < (1 : ℝ) * mixedStressCovector jg (ξ t (y, offset t + a • θ)) (ξ t (y, offset t + a • θ)) v at good
-    rw [sameStress]; simpa only [one_mul] using good
-  letI : ∀ t : T, (law t).IsAddHaarMeasure := fun _ => haar _ _ _ _
-  let active := O ∩ par ⁻¹' {p | 0 < templates.part primary p}
-  let openO : IsOpen O := rawOn.continuousOn.isOpen_inter_preimage openV (templates.info.2.2 site).1
-  let openActive : IsOpen active := (rawOn.continuousOn.mono (show O ⊆ V from inter_subset_left)).isOpen_inter_preimage
-    openO (isOpen_lt continuous_const (templates.part primary).contMDiff.continuous)
-  let atActive : y ∈ active := ⟨⟨hy, templates.info.1 site atSite⟩, selected.choose_spec⟩
-  let normalized := fun x (hx : x ∈ active) => partition x ⟨hx.1.1, hx.2⟩
-  let maskReg : ContDiffOn ℝ ∞ (amps site) active := by
-    have inV : active ⊆ V := fun _ h => h.1.1
-    have each (s : ↥templates.sites) : ContDiffOn ℝ ∞ (fun z => templates.part s (par z)) active :=
-      (templates.part s).contMDiff.contDiff.comp_contDiffOn (rawOn.mono inV)
-    have regDen : ContDiffOn ℝ ∞ den active := ContDiffOn.sum (fun s _ => (each s).pow 2)
-    intro x hx
-    have hd := denominator x ⟨hx.1.1, hx.2⟩
-    exact (((each site).contDiffAt (openActive.mem_nhds hx)).div
-      ((Real.contDiffAt_sqrt hd.ne').comp x (regDen.contDiffAt (openActive.mem_nhds hx)))
-      (Real.sqrt_pos.mpr hd).ne').contDiffWithinAt
-  let shift := fun (t : T) (x : Model) => (cell t).sectionPoint (rawAt t x)
-  let smooth (t : T) : ContDiffOn ℝ ∞ (shift t) active := (activeFamily t false).2.2.2.2.2.2.2.1.mono inter_subset_left
-  let maps (t : T) (x : Model) (hx : x ∈ active) : MapsTo (fun θ => (x, shift t x + a • θ)) (body t) (G t).guard :=
-    (activeFamily t false).2.2.2.2.2.2.2.2.1 x hx.1 a ha har
-  let count : Fintype.card T ≤ ∑ q : ↥templates.sites, (templates.tags q).card := by
-    simpa only [Fintype.card_coe] using Finset.single_le_sum
-      (s := Finset.univ) (f := fun q : ↥templates.sites => (templates.tags q).card) (fun q _ => Nat.zero_le _) (Finset.mem_univ site)
-  let cRoom := nativeAngularRoomChart upd y (onD atActive.1.1)
-  let modelRoom := (cRoom.fiberEquiv y cRoom.center_mem).trans frame
-  let hSeed := native_angular_columns_positive_span upd (onD atActive.1.1) frame deg body law
-    (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G (fun t => shift t y) a
-    (fun t => maps t y atActive) signed
-  let hSpatial := native_angular_menu_spatial upd active openActive (fun _ hx => onD hx.1.1) y atActive
-    frame deg body law (fun _ => compactBody _ _ _ _) (fun _ => mass _ _ _ _) G shift a smooth maps
-    signed cRoom
-  let hForcing := native_angular_menu_forcing_of_patch upd (fun _ hx => onD hx.1.1) y cRoom modelRoom
-    (nativeAngularColumn upd deg body law G shift a) (amps site) maskReg
-    (nativeAngularLocalMenu upd active (fun _ hx => onD hx.1.1) y deg body law
-      (fun _ => compactBody _ _ _ _) G shift a maps cRoom modelRoom)
-    (nativeAngularSlot upd active (fun _ hx => onD hx.1.1) y deg body law
-      (fun _ => compactBody _ _ _ _) G shift a maps cRoom modelRoom)
-    hSpatial.choose hSpatial.choose_spec.1 hSpatial.choose_spec.2.1 hSpatial.choose_spec.2.2.1
-    hSpatial.choose_spec.2.2.2.choose hSpatial.choose_spec.2.2.2.choose_spec.1
-    hSpatial.choose_spec.2.2.2.choose_spec.2.1 hSpatial.choose_spec.2.2.2.choose_spec.2.2.1
-    hSpatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2
-  let reached := And.intro hSeed (And.intro hSpatial hForcing)
-  let rows := reached.2.2.2.choose
-  let inActive : rows.window ⊆ active := fun _ hx =>
-    (reached.2.1.choose_spec.2.2.1 (reached.2.2.2.choose_spec.1 ▸ hx)).1
-  let hColEq (t : T) (x : Model) : rows.column x t =
-      ∫ θ : body t, (G t).unitColumn (x, shift t x + a • θ.val) ∂compactMaterialHaar (body t) (law t) := by
-    rw [reached.2.2.2.choose_spec.2.1]; rfl
-  let materials := fun (K : Set Model) (ck : IsCompact K) (inK : K ⊆ rows.window)
-      (χ : Model → ℝ) (sc : ContDiff ℝ ∞ χ) (cc : HasCompactSupport χ) (t : T) =>
-    And.intro
-      (native_compact_affine_ground_menu upd (G t) (body t) (compactBody _ _ _ _) (law t) active (shift t) a
-        (smooth t) (maps t) K ck (inK.trans inActive) χ sc cc)
-      (prepaid_site_materials_step upd (G t) (body t) (compactBody _ _ _ _) (law t) active (shift t) a
-        (smooth t) (maps t) (fun x => rows.column x t) (hColEq t) K ck (inK.trans inActive) χ sc cc)
-  let centered := fun (K : Set Model) (ck : IsCompact K) (inK : K ⊆ rows.window)
-      (χ : Model → ℝ) (sc : ContDiff ℝ ∞ χ) (cc : HasCompactSupport χ) (one : ∀ u : Model, ‖u‖ < 1 → χ u = 1) (t : T) =>
-    let menu := prepaid_site_centered_menu_step upd (G t) (body t) (compactBody _ _ _ _) (law t)
-      active openActive (shift t) a (smooth t) (maps t) K ck (inK.trans inActive) χ sc cc one
-    let P := menu.choose
-    let saved : tsupport P.cutoff ⊆ tsupport χ := by
-      simpa only [menu.choose_spec.2.1] using (Subset.rfl : tsupport χ ⊆ tsupport χ)
-    let placed := fun (U : Set Model) (inside : U ⊆ ep.target) (tube : GaussianSourceTube K (tsupport χ) U)
-        (maximal : ep ∈ maximalAtlas IM ∞ M) (x : Model) (hx : x ∈ K) (d : {b : ℝ // 0 < b})
-        (ρ : ℝ) (hr : ρ ≠ 0) (small : |(d : ℝ) / ρ| ≤ tube.cap) (θ : body t) =>
-      native_fixed_ground_source P ep maximal K U ck inside tube saved x hx d ρ hr small θ
-    And.intro menu placed
-  let spectral := fun (x : Model) (hx : x ∈ rows.window) (t : T) =>
-    let openAt := inActive hx
-    let rad := facts.r index
-    let below := (facts.windows index (lab t)).2.2.1
-    let original := native_original_physical_window_on_template upd jg gm gmPos coords (center t) (cell t)
-      (facts.guards index (lab t)).1 (law t) (body t) (prototype t) 1 rad below
-      (Metric.ball (prototype t) rad) (templates.region site) (templates.info.2.2 site).1 ((templates.info.2.2 site).2.2.2.2 t false)
-      V openV onD liftY test rawOn onto undo x openAt.1.1 openAt.1.2
-    let ν := compactMaterialHaar (body t) (law t)
-    let ratio := fun θ : body t =>
-      let p := (x, shift t x + a • θ.val)
-      nativePhysicalRatio upd.stress (upd.metric x) coords (upd.row x) (fderiv ℝ upd.row x)
-        (ξ t p) ((G t).right p) ((G t).left p) ((G t).hessian p)
-    let cost := (cell t).constant / a * (4 * (2 * ((cell t).cutoff : ℝ) + 3))
-    let event := show (∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ν (spectralFailure ratio ε) ≤ ENNReal.ofReal (cost * ε)) ∧
-        ∀ U : Set (body t), 0 < ν U →
-          let margin := min 1 ((ν U).toReal / (2 * (cost + 1)))
-          0 < margin ∧ margin ≤ 1 ∧ ∀ ε : ℝ, 0 < ε → ε ≤ margin → ∃ θ ∈ U, SpectralSeparated (ratio θ) ε from by
-      dsimp only [ratio]; rw [sameStress]
-      exact native_original_spectral_marginal (law t) (body t) (compactBody _ _ _ _) original.2.2.2.2.2.2.1
-        (facts.guards index (lab t)).2.2.2.le a ha (har.trans below)
-    And.intro event (fun θ : body t => (G t).physical (x, shift t x + a • θ.val) (maps t x openAt θ.property))
-  let radial := fun (K : Set Model) (ck : IsCompact K) (fits : K ⊆ rows.window) (t : T) =>
-    let activeK := fits.trans inActive
-    let rad := facts.r index
-    let below := (facts.windows index (lab t)).2.2.1
-    let rawFit : IsCompact ((rawAt t) '' K) := ck.image_of_continuousOn
-      (((rawOn.fst.prodMk contDiffOn_const).prodMk rawOn.snd).continuousOn.mono (fun _ hx => (activeK hx).1.1))
-    let worksAt (v) (hv : v ∈ (rawAt t) '' K) := show (cell t).works jg gm coords (center t) (law t) (body t) v from by
-      obtain ⟨x, hx, rfl⟩ := hv
-      exact ((templates.info.2.2 site).2.2.2.2 t false (par x) (activeK hx).1.2).1
-    let ontoAt (v) (hv : v ∈ (rawAt t) '' K) := show Surjective v.2.1 from by
-      obtain ⟨x, hx, rfl⟩ := hv; exact onto x (activeK hx).1.1
-    let inverse := (cell t).exists_uniform_mixedStressRangeSection_bound_on_tube jg gm coords (center t)
-      rawFit (compactBody _ _ _ _) worksAt (facts.guards index (lab t)).2.1 ontoAt
-      (show rad ∈ Icc (0 : ℝ) (cell t).scale from ⟨ha.le.trans har, below⟩)
-    let mapsAt (x : Model) (hx : x ∈ K) (r : ℝ) (hr : r ∈ Icc (0 : ℝ) rad) (θ : Z t) (hθ : θ ∈ body t) :
-        (x, shift t x + r • θ) ∈ (G t).guard := by
-      let full := native_original_physical_window_on_template upd jg gm gmPos coords (center t) (cell t)
-        (facts.guards index (lab t)).1 (law t) (body t) (prototype t) 1 rad below
-        (Metric.ball (prototype t) rad) (templates.region site) (templates.info.2.2 site).1 ((templates.info.2.2 site).2.2.2.2 t false)
-        V openV onD liftY test rawOn onto undo x (activeK hx).1.1 (activeK hx).1.2
-      rcases hr.1.eq_or_lt with eq | pos
-      · subst r; simpa only [zero_smul, add_zero] using full.2.2.2.2.1
-      · exact full.2.2.2.2.2.2.2.2.1 x (activeK hx).1 r pos hr.2 hθ
-    let receipt := prepaid_site_radial_receipt_step upd (G t) (body t) (compactBody _ _ _ _) (law t)
-      (shift t) K ck ((smooth t).continuousOn.mono activeK) rad a ha har mapsAt (fun x => rows.column x t) (hColEq t)
-    And.intro receipt inverse
-  let pointSigns := fun (x : Model) (hx : x ∈ rows.window) (inPad : par x ∈ ray.choose)
-      (onPart : par x ∈ tsupport (templates.part site)) (v : (upd.row x).ker) (nv : (v : S) ≠ 0) =>
-    show ∃ t : T, ∀ θ : body t, 0 < (G t).unitColumn (x, shift t x + a • θ.val) v from by
-      obtain ⟨u, hu, _⟩ := undo x (inActive hx).1.1
-      obtain ⟨t, found⟩ := siteMargin.choose_spec.2 (par x) inPad onPart (upd.row x) ⟨u, hu⟩ v.val nv v.property
-      refine ⟨t, prepaid_site_point_sign_step upd sameStress G shift a x v t (maps t x (inActive hx)) (fun θ hθ => ?_)⟩
-      have sight := (mul_nonneg siteMargin.choose_spec.1.le (norm_nonneg v.val)).trans_lt (found false a ha.le har θ hθ)
-      change 0 < (1 : ℝ) * mixedStressCovector jg (ξ t (x, shift t x + a • θ)) (ξ t (x, shift t x + a • θ)) v at sight
-      simpa only [one_mul] using sight
-  And.intro (And.intro (And.intro (And.intro count (And.intro reached.1 (And.intro reached.2.1 (And.intro normalized reached.2.2)))) materials) centered) (And.intro spectral (And.intro radial pointSigns))
+-- Lightweight per-site accessors (1-line abbrevs, zero proof bloat)
+abbrev siteT (site : ↥ctx.templates.sites) := ↥(ctx.templates.tags site)
+abbrev siteLab (site : ↥ctx.templates.sites) (t : ctx.siteT site) := ctx.templates.labelAt t.val.val false
+abbrev siteCell (site : ↥ctx.templates.sites) (t : ctx.siteT site) := ctx.facts.cell ctx.index (ctx.siteLab site t)
+abbrev siteCenter (site : ↥ctx.templates.sites) (t : ctx.siteT site) := ctx.facts.centers ctx.index (ctx.siteLab site t).val
+abbrev siteDeg (site : ↥ctx.templates.sites) (t : ctx.siteT site) := (ctx.siteCell site t).d
+abbrev siteZ (site : ↥ctx.templates.sites) (t : ctx.siteT site) := NativeMarkSource 96 (ctx.siteDeg site t)
+abbrev siteProto (site : ↥ctx.templates.sites) (t : ctx.siteT site) := (ctx.templates.anchor t.val.val false).val.2
+abbrev siteRawAt (site : ↥ctx.templates.sites) (t : ctx.siteT site) (p : Model) :=
+  ((ctx.liftY p, ctx.siteProto site t), (ctx.test p, fderiv ℝ ctx.test p))
+abbrev siteInc (site : ↥ctx.templates.sites) (t : ctx.siteT site) (p : Model × ctx.siteZ site t) :=
+  (ctx.siteRawAt site t p.1, p.2)
+abbrev siteO (site : ↥ctx.templates.sites) : Set Model := ctx.V ∩ ctx.par ⁻¹' ctx.templates.region site
+abbrev siteGuard (site : ↥ctx.templates.sites) (t : ctx.siteT site) : Set (Model × ctx.siteZ site t) :=
+  (Prod.fst ⁻¹' ctx.siteO site) ∩ (ctx.siteInc site t ⁻¹' (ctx.siteCell site t).guard)
+abbrev siteOffset (site : ↥ctx.templates.sites) (t : ctx.siteT site) :=
+  (ctx.siteCell site t).sectionPoint (ctx.siteRawAt site t ctx.y)
+abbrev siteXi (site : ↥ctx.templates.sites) (t : ctx.siteT site) (p : Model × ctx.siteZ site t) :=
+  (ctx.siteCenter site t).chart (1, (ctx.siteCell site t).angle (ctx.siteInc site t p))
+abbrev siteLaw (site : ↥ctx.templates.sites) (t : ctx.siteT site) :=
+  ctx.μ ctx.i₀ 1 (ctx.siteLab site t).val.val (ctx.siteDeg site t)
+abbrev siteBody (site : ↥ctx.templates.sites) (t : ctx.siteT site) :=
+  ctx.L ctx.i₀ 1 (ctx.siteLab site t).val.val (ctx.siteDeg site t)
+abbrev siteActive (site : ↥ctx.templates.sites) : Set Model :=
+  ctx.siteO site ∩ ctx.par ⁻¹' {p | 0 < ctx.templates.part ctx.primary p}
+abbrev siteShift (site : ↥ctx.templates.sites) (t : ctx.siteT site) (x : Model) :=
+  (ctx.siteCell site t).sectionPoint (ctx.siteRawAt site t x)
 
-end PrepaidTemplateCore
+def siteNonempty (site : ↥ctx.templates.sites) : Nonempty (ctx.siteT site) :=
+  ⟨⟨(ctx.templates.info.2.2 site).2.2.1.choose, (ctx.templates.info.2.2 site).2.2.1.choose_spec⟩⟩
+
+theorem siteOpenO (site : ↥ctx.templates.sites) : IsOpen (ctx.siteO site) :=
+  ctx.rawOn.continuousOn.isOpen_inter_preimage ctx.openV (ctx.templates.info.2.2 site).1
+
+theorem siteOpenActive (site : ↥ctx.templates.sites) : IsOpen (ctx.siteActive site) :=
+  (ctx.rawOn.continuousOn.mono (show ctx.siteO site ⊆ ctx.V from inter_subset_left)).isOpen_inter_preimage
+    (ctx.siteOpenO site) (isOpen_lt continuous_const (ctx.templates.part ctx.primary).contMDiff.continuous)
+
+theorem siteAtActive (site : ↥ctx.templates.sites)
+    (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) : ctx.y ∈ ctx.siteActive site :=
+  ⟨⟨ctx.hy, ctx.templates.info.1 site atSite⟩, ctx.selected.choose_spec⟩
+
+theorem siteNormalized (site : ↥ctx.templates.sites) (x : Model) (hx : x ∈ ctx.siteActive site) :
+    (∑ s : ↥ctx.templates.sites, (ctx.amps s x) ^ 2) = 1 :=
+  ctx.partition x ⟨hx.1.1, hx.2⟩
+
+theorem siteMaskReg (site : ↥ctx.templates.sites) : ContDiffOn ℝ ∞ (ctx.amps site) (ctx.siteActive site) := by
+  have inV : ctx.siteActive site ⊆ ctx.V := fun _ h => h.1.1
+  have each (s : ↥ctx.templates.sites) : ContDiffOn ℝ ∞ (fun z => ctx.templates.part s (ctx.par z)) (ctx.siteActive site) :=
+    (ctx.templates.part s).contMDiff.contDiff.comp_contDiffOn (ctx.rawOn.mono inV)
+  have regDen : ContDiffOn ℝ ∞ ctx.den (ctx.siteActive site) := ContDiffOn.sum (fun s _ => (each s).pow 2)
+  intro x hx
+  have hd := ctx.denominator x ⟨hx.1.1, hx.2⟩
+  exact (((each site).contDiffAt ((ctx.siteOpenActive site).mem_nhds hx)).div
+    ((Real.contDiffAt_sqrt hd.ne').comp x (regDen.contDiffAt ((ctx.siteOpenActive site).mem_nhds hx)))
+    (Real.sqrt_pos.mpr hd).ne').contDiffWithinAt
+
+theorem siteCount (site : ↥ctx.templates.sites) :
+    Fintype.card (ctx.siteT site) ≤ ∑ q : ↥ctx.templates.sites, (ctx.templates.tags q).card := by
+  simpa only [Fintype.card_coe] using Finset.single_le_sum
+    (s := Finset.univ) (f := fun q : ↥ctx.templates.sites => (ctx.templates.tags q).card)
+    (fun _ _ => Nat.zero_le _) (Finset.mem_univ site)
+
+/-- Opaque per-site angular field (1-node constant symbol for downstream theorems). -/
+def siteG (site : ↥ctx.templates.sites)
+    (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (t : ctx.siteT site) :
+    NativeAngularField ctx.upd ctx.coords (fderiv ℝ ctx.upd.row) (ctx.siteXi site t) (ctx.y, ctx.siteOffset site t) := by
+  let source := native_active_template_physical_family Tile ctx.jg ctx.gm ctx.gmPos ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀
+    ctx.μ ctx.L ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought
+    ctx.upd ctx.V ctx.openV ctx.onD ctx.liftY ctx.test ctx.rawOn ctx.onto ctx.undo site t false ctx.y ctx.hy atSite
+  have rawReg : ContDiffOn ℝ ∞ (ctx.siteRawAt site t) ctx.V :=
+    (ctx.rawOn.fst.prodMk contDiffOn_const).prodMk ctx.rawOn.snd
+  have track : ContDiffOn ℝ ∞ (ctx.siteInc site t) (ctx.siteGuard site t) :=
+    (rawReg.comp contDiffOn_fst (fun _ hp => hp.1.1)).prodMk contDiffOn_snd
+  have inside : MapsTo (ctx.siteInc site t) (ctx.siteGuard site t) (ctx.siteCell site t).guard := fun _ hp => hp.2
+  have smooth := (ctx.facts.guards ctx.index (ctx.siteLab site t)).2.1
+  exact
+    { guard := ctx.siteGuard site t
+      isOpen_guard := source.2.2.2.1
+      anchor := source.2.2.2.2.1
+      inDomain := fun _ hp => ctx.onD hp.1.1
+      right := fun p => (ctx.siteCell site t).right (ctx.siteInc site t p)
+      left := fun p => (ctx.siteCell site t).left (ctx.siteInc site t p)
+      hessian := fun p => (ctx.siteCell site t).hessian (ctx.siteInc site t p)
+      face := (ctx.siteCenter site t).chart.contDiff.comp_contDiffOn
+        (contDiffOn_const.prodMk (smooth.2.2.2.comp track inside))
+      smoothRight := fun j => (smooth.1 j).comp track inside
+      smoothLeft := fun j => (smooth.2.1 j).comp track inside
+      smoothHessian := smooth.2.2.1.comp track inside
+      physical := fun p hp => by rw [ctx.sameStress]; exact (source.2.2.2.2.2.1 p hp).2 }
+
+theorem siteSmooth (site : ↥ctx.templates.sites)
+    (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) (t : ctx.siteT site) :
+    ContDiffOn ℝ ∞ (ctx.siteShift site t) (ctx.siteActive site) :=
+  (native_active_template_physical_family Tile ctx.jg ctx.gm ctx.gmPos ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀
+    ctx.μ ctx.L ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought
+    ctx.upd ctx.V ctx.openV ctx.onD ctx.liftY ctx.test ctx.rawOn ctx.onto ctx.undo site t false ctx.y ctx.hy atSite).2.2.2.2.2.2.2.1.mono inter_subset_left
+
+theorem siteMaps (site : ↥ctx.templates.sites)
+    (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) (t : ctx.siteT site)
+    (x : Model) (hx : x ∈ ctx.siteActive site) :
+    MapsTo (fun θ => (x, ctx.siteShift site t x + ctx.a • θ)) (ctx.siteBody site t) (ctx.siteG site atSite t).guard :=
+  (native_active_template_physical_family Tile ctx.jg ctx.gm ctx.gmPos ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀
+    ctx.μ ctx.L ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought
+    ctx.upd ctx.V ctx.openV ctx.onD ctx.liftY ctx.test ctx.rawOn ctx.onto ctx.undo site t false ctx.y ctx.hy atSite).2.2.2.2.2.2.2.2.1 x hx.1 ctx.a ctx.ha ctx.har
+
+theorem siteSigned (site : ↥ctx.templates.sites)
+    (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (v : (ctx.upd.row ctx.y).ker) (nv : (v : S) ≠ 0) :
+    ∃ t : ctx.siteT site, ∀ θ ∈ ctx.siteBody site t,
+      let p := (ctx.y, ctx.siteOffset site t + ctx.a • θ)
+      0 < mixedStressCovector ctx.upd.stress (ctx.siteXi site t p) (ctx.siteXi site t p) v := by
+  let siteMargin := native_prepaid_signed_kernel_margin Tile ctx.jg ctx.gm ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀
+    ctx.μ ctx.L ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought site
+  obtain ⟨u, hu, _⟩ := ctx.undo ctx.y ctx.hy
+  obtain ⟨t, hit⟩ := siteMargin.choose_spec.2 (ctx.par ctx.y) (interior_subset (ctx.ray.choose_spec.2.1 ctx.base))
+    atSite (ctx.upd.row ctx.y) ⟨u, hu⟩ v.val nv v.property
+  refine ⟨t, fun θ hθ => ?_⟩
+  have good := (mul_nonneg siteMargin.choose_spec.1.le (norm_nonneg v.val)).trans_lt (hit false ctx.a ctx.ha.le ctx.har θ hθ)
+  change 0 < (1 : ℝ) * mixedStressCovector ctx.jg (ctx.siteXi site t (ctx.y, ctx.siteOffset site t + ctx.a • θ))
+    (ctx.siteXi site t (ctx.y, ctx.siteOffset site t + ctx.a • θ)) v at good
+  rw [ctx.sameStress]
+  simpa only [one_mul] using good
+
+abbrev cRoom := nativeAngularRoomChart ctx.upd ctx.y (ctx.onD ctx.hy)
+abbrev modelRoom := (ctx.cRoom.fiberEquiv ctx.y ctx.cRoom.center_mem).trans ctx.frame
+
+/-- Opaque Stage-1b seed positive span. -/
+def siteSeed (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
+  letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
+  letI : ∀ t : ctx.siteT site, (ctx.siteLaw site t).IsAddHaarMeasure := fun _ => ctx.haar _ _ _ _
+  native_angular_columns_positive_span ctx.upd (ctx.onD ctx.hy) ctx.frame
+    (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+    (fun _ => ctx.compactBody _ _ _ _) (fun _ => ctx.mass _ _ _ _)
+    (ctx.siteG site atSite) (fun t => ctx.siteShift site t ctx.y) ctx.a
+    (fun t => ctx.siteMaps site atSite t ctx.y (ctx.siteAtActive site atSite))
+    (ctx.siteSigned site atSite)
+
+/-- Opaque Stage-1b spatial menu patch (1-node constant symbol for `siteForcing`). -/
+def siteSpatial (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
+  letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
+  letI : ∀ t : ctx.siteT site, (ctx.siteLaw site t).IsAddHaarMeasure := fun _ => ctx.haar _ _ _ _
+  native_angular_menu_spatial ctx.upd (ctx.siteActive site) (ctx.siteOpenActive site)
+    (fun _ hx => ctx.onD hx.1.1) ctx.y (ctx.siteAtActive site atSite) ctx.frame
+    (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site)
+    (fun _ => ctx.compactBody _ _ _ _) (fun _ => ctx.mass _ _ _ _)
+    (ctx.siteG site atSite) (ctx.siteShift site) ctx.a
+    (ctx.siteSmooth site atSite) (ctx.siteMaps site atSite) (ctx.siteSigned site atSite) ctx.cRoom
+
+/-- Opaque Stage-1b forcing & `NativeSiteForcing` assembly from `siteSpatial`. -/
+def siteForcing (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
+  letI : Nonempty (ctx.siteT site) := ctx.siteNonempty site
+  letI : ∀ t : ctx.siteT site, (ctx.siteLaw site t).IsAddHaarMeasure := fun _ => ctx.haar _ _ _ _
+  let hSp := ctx.siteSpatial site atSite
+  native_angular_menu_forcing_of_patch ctx.upd (fun _ hx => ctx.onD hx.1.1) ctx.y ctx.cRoom ctx.modelRoom
+    (nativeAngularColumn ctx.upd (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site) (ctx.siteG site atSite) (ctx.siteShift site) ctx.a)
+    (ctx.amps site) (ctx.siteMaskReg site)
+    (nativeAngularLocalMenu ctx.upd (ctx.siteActive site) (fun _ hx => ctx.onD hx.1.1) ctx.y
+      (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site) (fun _ => ctx.compactBody _ _ _ _)
+      (ctx.siteG site atSite) (ctx.siteShift site) ctx.a (ctx.siteMaps site atSite) ctx.cRoom ctx.modelRoom)
+    (nativeAngularSlot ctx.upd (ctx.siteActive site) (fun _ hx => ctx.onD hx.1.1) ctx.y
+      (ctx.siteDeg site) (ctx.siteBody site) (ctx.siteLaw site) (fun _ => ctx.compactBody _ _ _ _)
+      (ctx.siteG site atSite) (ctx.siteShift site) ctx.a (ctx.siteMaps site atSite) ctx.cRoom ctx.modelRoom)
+    hSp.choose hSp.choose_spec.1 hSp.choose_spec.2.1 hSp.choose_spec.2.2.1
+    hSp.choose_spec.2.2.2.choose hSp.choose_spec.2.2.2.choose_spec.1
+    hSp.choose_spec.2.2.2.choose_spec.2.1 hSp.choose_spec.2.2.2.choose_spec.2.2.1
+    hSp.choose_spec.2.2.2.choose_spec.2.2.2.2.2
+
+abbrev siteRows (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
+  (ctx.siteForcing site atSite).2.choose
+
+theorem siteInActive (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :
+    (ctx.siteRows site atSite).window ⊆ ctx.siteActive site := fun _ hx =>
+  ((ctx.siteSpatial site atSite).choose_spec.2.2.1 ((ctx.siteForcing site atSite).2.choose_spec.1 ▸ hx)).1
+
+theorem siteColEq (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (t : ctx.siteT site) (x : Model) :
+    (ctx.siteRows site atSite).column x t =
+      ∫ θ : ctx.siteBody site t, (ctx.siteG site atSite t).unitColumn (x, ctx.siteShift site t x + ctx.a • θ.val)
+        ∂compactMaterialHaar (ctx.siteBody site t) (ctx.siteLaw site t) := by
+  rw [(ctx.siteForcing site atSite).2.choose_spec.2.1]; rfl
+
+/-- Opaque Stage-1b compact affine ground materials. -/
+def siteMaterials (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (K : Set Model) (ck : IsCompact K) (inK : K ⊆ (ctx.siteRows site atSite).window)
+    (χ : Model → ℝ) (sc : ContDiff ℝ ∞ χ) (cc : HasCompactSupport χ) (t : ctx.siteT site) :=
+  letI : (ctx.siteLaw site t).IsAddHaarMeasure := ctx.haar _ _ _ _
+  And.intro
+    (native_compact_affine_ground_menu ctx.upd (ctx.siteG site atSite t) (ctx.siteBody site t)
+      (ctx.compactBody _ _ _ _) (ctx.siteLaw site t) (ctx.siteActive site) (ctx.siteShift site t) ctx.a
+      (ctx.siteSmooth site atSite t) (ctx.siteMaps site atSite t) K ck (inK.trans (ctx.siteInActive site atSite)) χ sc cc)
+    (prepaid_site_materials_step ctx.upd (ctx.siteG site atSite t) (ctx.siteBody site t)
+      (ctx.compactBody _ _ _ _) (ctx.siteLaw site t) (ctx.siteActive site) (ctx.siteShift site t) ctx.a
+      (ctx.siteSmooth site atSite t) (ctx.siteMaps site atSite t) (fun x => (ctx.siteRows site atSite).column x t)
+      (ctx.siteColEq site atSite t) K ck (inK.trans (ctx.siteInActive site atSite)) χ sc cc)
+
+/-- Opaque Stage-1b centered Gaussian menu & fixed ground source placement. -/
+def siteCentered (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (K : Set Model) (ck : IsCompact K) (inK : K ⊆ (ctx.siteRows site atSite).window)
+    (χ : Model → ℝ) (sc : ContDiff ℝ ∞ χ) (cc : HasCompactSupport χ)
+    (one : ∀ u : Model, ‖u‖ < 1 → χ u = 1) (t : ctx.siteT site) :=
+  letI : (ctx.siteLaw site t).IsAddHaarMeasure := ctx.haar _ _ _ _
+  let menu := prepaid_site_centered_menu_step ctx.upd (ctx.siteG site atSite t) (ctx.siteBody site t)
+    (ctx.compactBody _ _ _ _) (ctx.siteLaw site t) (ctx.siteActive site) (ctx.siteOpenActive site)
+    (ctx.siteShift site t) ctx.a (ctx.siteSmooth site atSite t) (ctx.siteMaps site atSite t)
+    K ck (inK.trans (ctx.siteInActive site atSite)) χ sc cc one
+  let P := menu.choose
+  let saved : tsupport P.cutoff ⊆ tsupport χ := by
+    simpa only [menu.choose_spec.2.1] using (Subset.rfl : tsupport χ ⊆ tsupport χ)
+  let placed := fun (U : Set Model) (inside : U ⊆ ctx.ep.target) (tube : GaussianSourceTube K (tsupport χ) U)
+      (maximal : ctx.ep ∈ maximalAtlas IM ∞ M) (x : Model) (hx : x ∈ K) (d : {b : ℝ // 0 < b})
+      (ρ : ℝ) (hr : ρ ≠ 0) (small : |(d : ℝ) / ρ| ≤ tube.cap) (θ : ctx.siteBody site t) =>
+    native_fixed_ground_source P ctx.ep maximal K U ck inside tube saved x hx d ρ hr small θ
+  And.intro menu placed
+
+/-- Opaque Stage-1b spectral marginal event on a site. -/
+def siteSpectral (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (x : Model) (hx : x ∈ (ctx.siteRows site atSite).window) (t : ctx.siteT site) :=
+  letI : (ctx.siteLaw site t).IsAddHaarMeasure := ctx.haar _ _ _ _
+  let openAt := ctx.siteInActive site atSite hx
+  let rad := ctx.facts.r ctx.index
+  let below := (ctx.facts.windows ctx.index (ctx.siteLab site t)).2.2.1
+  let original := native_original_physical_window_on_template ctx.upd ctx.jg ctx.gm ctx.gmPos ctx.coords
+    (ctx.siteCenter site t) (ctx.siteCell site t) (ctx.facts.guards ctx.index (ctx.siteLab site t)).1
+    (ctx.siteLaw site t) (ctx.siteBody site t) (ctx.siteProto site t) 1 rad below
+    (Metric.ball (ctx.siteProto site t) rad) (ctx.templates.region site) (ctx.templates.info.2.2 site).1
+    ((ctx.templates.info.2.2 site).2.2.2.2 t false) ctx.V ctx.openV ctx.onD ctx.liftY ctx.test ctx.rawOn
+    ctx.onto ctx.undo x openAt.1.1 openAt.1.2
+  let ν := compactMaterialHaar (ctx.siteBody site t) (ctx.siteLaw site t)
+  let ratio := fun θ : ctx.siteBody site t =>
+    let p := (x, ctx.siteShift site t x + ctx.a • θ.val)
+    nativePhysicalRatio ctx.upd.stress (ctx.upd.metric x) ctx.coords (ctx.upd.row x) (fderiv ℝ ctx.upd.row x)
+      (ctx.siteXi site t p) ((ctx.siteG site atSite t).right p) ((ctx.siteG site atSite t).left p) ((ctx.siteG site atSite t).hessian p)
+  let cost := (ctx.siteCell site t).constant / ctx.a * (4 * (2 * ((ctx.siteCell site t).cutoff : ℝ) + 3))
+  let event := show (∀ ε : ℝ, 0 ≤ ε → ε ≤ 1 → ν (spectralFailure ratio ε) ≤ ENNReal.ofReal (cost * ε)) ∧
+      ∀ U : Set (ctx.siteBody site t), 0 < ν U →
+        let margin := min 1 ((ν U).toReal / (2 * (cost + 1)))
+        0 < margin ∧ margin ≤ 1 ∧ ∀ ε : ℝ, 0 < ε → ε ≤ margin → ∃ θ ∈ U, SpectralSeparated (ratio θ) ε from by
+    dsimp only [ratio]; rw [ctx.sameStress]
+    exact native_original_spectral_marginal (ctx.siteLaw site t) (ctx.siteBody site t) (ctx.compactBody _ _ _ _)
+      original.2.2.2.2.2.2.1 (ctx.facts.guards ctx.index (ctx.siteLab site t)).2.2.2.le ctx.a ctx.ha (ctx.har.trans below)
+  And.intro event (fun θ : ctx.siteBody site t =>
+    (ctx.siteG site atSite t).physical (x, ctx.siteShift site t x + ctx.a • θ.val) (ctx.siteMaps site atSite t x openAt θ.property))
+
+/-- Opaque Stage-1b radial quadrature and section inverse bound on a site. -/
+def siteRadial (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (K : Set Model) (ck : IsCompact K) (fits : K ⊆ (ctx.siteRows site atSite).window) (t : ctx.siteT site) :=
+  letI : (ctx.siteLaw site t).IsAddHaarMeasure := ctx.haar _ _ _ _
+  let activeK := fits.trans (ctx.siteInActive site atSite)
+  let rad := ctx.facts.r ctx.index
+  let below := (ctx.facts.windows ctx.index (ctx.siteLab site t)).2.2.1
+  let rawFit : IsCompact ((ctx.siteRawAt site t) '' K) := ck.image_of_continuousOn
+    (((ctx.rawOn.fst.prodMk contDiffOn_const).prodMk ctx.rawOn.snd).continuousOn.mono (fun _ hx => (activeK hx).1.1))
+  let worksAt (v) (hv : v ∈ (ctx.siteRawAt site t) '' K) :=
+    show (ctx.siteCell site t).works ctx.jg ctx.gm ctx.coords (ctx.siteCenter site t) (ctx.siteLaw site t) (ctx.siteBody site t) v from by
+      obtain ⟨x, hx, rfl⟩ := hv
+      exact ((ctx.templates.info.2.2 site).2.2.2.2 t false (ctx.par x) (activeK hx).1.2).1
+  let ontoAt (v) (hv : v ∈ (ctx.siteRawAt site t) '' K) := show Surjective v.2.1 from by
+    obtain ⟨x, hx, rfl⟩ := hv; exact ctx.onto x (activeK hx).1.1
+  let inverse := (ctx.siteCell site t).exists_uniform_mixedStressRangeSection_bound_on_tube
+    ctx.jg ctx.gm ctx.coords (ctx.siteCenter site t) rawFit (ctx.compactBody _ _ _ _) worksAt
+    (ctx.facts.guards ctx.index (ctx.siteLab site t)).2.1 ontoAt
+    (show rad ∈ Icc (0 : ℝ) (ctx.siteCell site t).scale from ⟨ctx.ha.le.trans ctx.har, below⟩)
+  let mapsAt (x : Model) (hx : x ∈ K) (r : ℝ) (hr : r ∈ Icc (0 : ℝ) rad) (θ : ctx.siteZ site t) (hθ : θ ∈ ctx.siteBody site t) :
+      (x, ctx.siteShift site t x + r • θ) ∈ (ctx.siteG site atSite t).guard := by
+    let full := native_original_physical_window_on_template ctx.upd ctx.jg ctx.gm ctx.gmPos ctx.coords
+      (ctx.siteCenter site t) (ctx.siteCell site t) (ctx.facts.guards ctx.index (ctx.siteLab site t)).1
+      (ctx.siteLaw site t) (ctx.siteBody site t) (ctx.siteProto site t) 1 rad below
+      (Metric.ball (ctx.siteProto site t) rad) (ctx.templates.region site) (ctx.templates.info.2.2 site).1
+      ((ctx.templates.info.2.2 site).2.2.2.2 t false) ctx.V ctx.openV ctx.onD ctx.liftY ctx.test ctx.rawOn
+      ctx.onto ctx.undo x (activeK hx).1.1 (activeK hx).1.2
+    rcases hr.1.eq_or_lt with eq | pos
+    · subst r; simpa only [zero_smul, add_zero] using full.2.2.2.2.1
+    · exact full.2.2.2.2.2.2.2.2.1 x (activeK hx).1 r pos hr.2 hθ
+  let receipt := prepaid_site_radial_receipt_step ctx.upd (ctx.siteG site atSite t) (ctx.siteBody site t)
+    (ctx.compactBody _ _ _ _) (ctx.siteLaw site t) (ctx.siteShift site t) K ck
+    ((ctx.siteSmooth site atSite t).continuousOn.mono activeK) rad ctx.a ctx.ha ctx.har mapsAt
+    (fun x => (ctx.siteRows site atSite).column x t) (ctx.siteColEq site atSite t)
+  And.intro receipt inverse
+
+/-- Opaque Stage-1b point-sign recovery on a site. -/
+theorem sitePointSigns (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site))
+    (x : Model) (hx : x ∈ (ctx.siteRows site atSite).window) (inPad : ctx.par x ∈ ctx.ray.choose)
+    (onPart : ctx.par x ∈ tsupport (ctx.templates.part site)) (v : (ctx.upd.row x).ker) (nv : (v : S) ≠ 0) :
+    ∃ t : ctx.siteT site, ∀ θ : ctx.siteBody site t,
+      0 < (ctx.siteG site atSite t).unitColumn (x, ctx.siteShift site t x + ctx.a • θ.val) v := by
+  let siteMargin := native_prepaid_signed_kernel_margin Tile ctx.jg ctx.gm ctx.coords ctx.K ctx.C ctx.D₁ ctx.E₀
+    ctx.μ ctx.L ctx.i₀ ctx.l₀ ctx.compact ctx.cn ctx.cd ctx.ce ctx.epos ctx.resc ctx.bought site
+  obtain ⟨u, hu, _⟩ := ctx.undo x (ctx.siteInActive site atSite hx).1.1
+  obtain ⟨t, found⟩ := siteMargin.choose_spec.2 (ctx.par x) inPad onPart (ctx.upd.row x) ⟨u, hu⟩ v.val nv v.property
+  refine ⟨t, prepaid_site_point_sign_step ctx.upd ctx.sameStress (ctx.siteG site atSite)
+    (ctx.siteShift site) ctx.a x v t (ctx.siteMaps site atSite t x (ctx.siteInActive site atSite hx)) (fun θ hθ => ?_)⟩
+  have sight := (mul_nonneg siteMargin.choose_spec.1.le (norm_nonneg v.val)).trans_lt (found false ctx.a ctx.ha.le ctx.har θ hθ)
+  change 0 < (1 : ℝ) * mixedStressCovector ctx.jg
+    (ctx.siteXi site t (x, ctx.siteShift site t x + ctx.a • θ))
+    (ctx.siteXi site t (x, ctx.siteShift site t x + ctx.a • θ)) v at sight
+  simpa only [one_mul] using sight
+
+/-- Tiny 4-line per-site tuple combining the 9 independent opaque declarations above. -/
+def perSite (site : ↥ctx.templates.sites) (atSite : ctx.par ctx.y ∈ tsupport (ctx.templates.part site)) :=
+  And.intro
+    (And.intro
+      (And.intro
+        (And.intro (ctx.siteCount site)
+          (And.intro (ctx.siteSeed site atSite)
+            (And.intro (ctx.siteSpatial site atSite)
+              (And.intro (ctx.siteNormalized site) (ctx.siteForcing site atSite)))))
+        (ctx.siteMaterials site atSite))
+      (ctx.siteCentered site atSite))
+    (And.intro (ctx.siteSpectral site atSite)
+      (And.intro (ctx.siteRadial site atSite) (ctx.sitePointSigns site atSite)))
+
+end PrepaidContext
+
+#print axioms PrepaidContext.siteSeed
+#print axioms PrepaidContext.siteSpatial
+#print axioms PrepaidContext.siteForcing
+#print axioms PrepaidContext.sitePointSigns
+#print axioms PrepaidContext.perSite
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -78,6 +78,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -503,9 +504,8 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
   have domain : V ⊆ w₀.domain := fun _ hy => sub (H.valid.material hy)
   have toTarget : MapsTo w.point w.domain e.target :=
     fun y hy => U.patch_target i (sub (H.valid.material hy))
-  have before : path (bCount+1)=pre := by simp only [nativeInstalledHistory, le_refl, ↓reduceIte]
-  have after : path (bCount+1+1)=Fout := by
-    simp only [nativeInstalledHistory, show ¬(bCount + 1 + 1 ≤ bCount + 1) by omega, ↓reduceIte]
+  have before : path (bCount+1)=pre := by exact if_pos le_rfl
+  have after : path (bCount+1+1)=Fout := by exact if_neg (by omega)
   have slopeAt : fullSl (bCount+1)=w.μ := if_pos rfl
   have previous : (HS.previousWidth:ℝ)=(pulseWidth:ℝ) := by
     have sameRatio : (terminalWidth:ℝ)/(HS.previousWidth:ℝ) =
@@ -919,9 +919,13 @@ theorem native_zero_slice_supplies_grouped_seed
     apply ContinuousLinearMap.ext
     intro u
     have z0 := congrArg (fun K : FourEnergy →L[ℝ] Amb => K u) (zeroAt ys ((sprayLabel n).symm l))
-    dsimp only [Ek, SliceCoordinates.electedSliceColumn, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.codRestrict_apply, ContinuousLinearMap.coe_subtypeL', Subtype.coe_mk]
-    simpa only [ys,tm,A,Equiv.apply_symm_apply,sprayPulse_physicalPulseCoordinate] using z0
+    rw [Equiv.apply_symm_apply] at z0
+    change (referenceNormalSprayGlobalFamily f Prod.fst (fun _ _ => 1) (fun _ _ => 1)
+      (fun i y => energyColumnOperator (B (y.1, (sprayPulse lowerₚ upperₚ orderₚ y.2 : ℝ)) ((sprayLabel n) i))) 0
+      ys ((sprayLabel n).symm l)) u = A l u
+    rw [z0]
+    exact congrArg (fun p : Icc lowerₚ upperₚ => energyColumnOperator (B (x, (p : ℝ)) l) u)
+      (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 pul)
   have hn (l : OldLine n) (u : FourEnergy) : A l u ∈ Nrm x := by
     rw [←rawRead l]
     exact (Ek l u).property
@@ -1075,7 +1079,9 @@ theorem native_funded_model_on_material_mark
     intro σ₀
     apply (EuclideanSpace.equiv (Fin qFrame) ℝ).injective
     funext k
-    simpa only [nativeRoomOriginalModel,native_room_marked_operator,invEq,innerPulseRecipe] using packetStressValues σ₀ k
+    dsimp only [i, nativeRoomOriginalModel, native_room_marked_operator]
+    rw [invEq]
+    exact packetStressValues σ₀ k
   refine ⟨firstRead,?_⟩
   intro ord bas
   obtain ⟨Uout,hU,hName⟩ := CriticalEmbedding.Installation.TerminalSampledShape.native_complete_packet_output_isometry
