@@ -1148,7 +1148,9 @@ theorem manifold_transport_neumann_closure
     -- Per-room continuum transport operator `Φ_cut_chart`
     (Φ_cut_chart : ∀ i : R_idx, (Fin (count i) → X → ℝ) → X → ChartForm X)
     (hΦcutSymm : ∀ i s_i x u v, Φ_cut_chart i s_i x u v = Φ_cut_chart i s_i x v u)
-    (hΦcutAdd : ∀ i s₁ s₂ x, Φ_cut_chart i (fun a y => s₁ a y + s₂ a y) x = Φ_cut_chart i s₁ x + Φ_cut_chart i s₂ x)
+    (hΦcutAdd : ∀ i s₁ s₂,
+      (∀ a, ContDiffOn ℝ ∞ (s₁ a) (O i)) → (∀ a, ContDiffOn ℝ ∞ (s₂ a) (O i)) →
+      ∀ x, Φ_cut_chart i (fun a y => s₁ a y + s₂ a y) x = Φ_cut_chart i s₁ x + Φ_cut_chart i s₂ x)
     (hΦcutZero : ∀ i x, Φ_cut_chart i (fun _ _ => 0) x = 0)
     (Q_cut : R_idx → Set X)
     (hQwin : ∀ i, closure ((site.chart (owner i)).symm '' Q_cut i) ⊆ site.window (owner i))
@@ -1262,21 +1264,23 @@ theorem manifold_transport_neumann_closure
     ∀ b : «ι», ContDiffOn ℝ ∞ (chartTensorField (site.chart b) T.val) (site.chart b).target
   let BoundS : ℕ → ℝ → symTensorSubmodule n M → Prop := fun j B T =>
     SmoothT T ∧ ∀ b : «ι», WeightedJetBound j w (site.obs b) (chartTensorField (site.chart b) T.val) B
-  have hΦcut_add (s₁ s₂ : ∀ i : R_idx, Fin (count i) → X → ℝ) :
+  have hΦcut_add (s₁ s₂ : ∀ i : R_idx, Fin (count i) → X → ℝ)
+      (hs₁ : ∀ i a, ContDiffOn ℝ ∞ (s₁ i a) (O i)) (hs₂ : ∀ i a, ContDiffOn ℝ ∞ (s₂ i a) (O i)) :
       Φ_cut (fun i a x => s₁ i a x + s₂ i a x) = Φ_cut s₁ + Φ_cut s₂ := by
     dsimp only [Φ_cut]
     rw [← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [← symRoomChartFormLift_add]
-    congr 1; funext x; exact hΦcutAdd i (s₁ i) (s₂ i) x
+    congr 1; funext x; exact hΦcutAdd i (s₁ i) (s₂ i) (hs₁ i) (hs₂ i) x
   have hΦcut_zero : Φ_cut (fun _ _ _ => 0) = 0 := by
     dsimp only [Φ_cut]
     refine Finset.sum_eq_zero fun i _ => ?_
     rw [← symRoomChartFormLift_zero (site.chart (owner i))]
     congr 1; funext x; exact hΦcutZero i x
-  have hR_add (s₁ s₂ : ∀ i : R_idx, Fin (count i) → X → ℝ) :
+  have hR_add (s₁ s₂ : ∀ i : R_idx, Fin (count i) → X → ℝ)
+      (hs₁ : ∀ i a, ContDiffOn ℝ ∞ (s₁ i a) (O i)) (hs₂ : ∀ i a, ContDiffOn ℝ ∞ (s₂ i a) (O i)) :
       R_cont (fun i a x => s₁ i a x + s₂ i a x) = R_cont s₁ + R_cont s₂ := by
-    dsimp only [R_cont]; rw [hΦcut_add, hΦ_add]; abel
+    dsimp only [R_cont]; rw [hΦcut_add s₁ s₂ hs₁ hs₂, hΦ_add]; abel
   have hR_zero : R_cont (fun _ _ _ => 0) = 0 := by
     dsimp only [R_cont]; rw [hΦcut_zero, hΦ_zero, sub_self]
   have hΦ₀_sm (i : R_idx) (s_i : Fin (count i) → X → ℝ) (hs : ∀ a, ContDiffOn ℝ ∞ (s_i a) (O i)) :

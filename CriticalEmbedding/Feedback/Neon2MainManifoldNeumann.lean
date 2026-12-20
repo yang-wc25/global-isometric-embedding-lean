@@ -94,7 +94,9 @@ theorem manifold_guarded_neumann_solve
     (hL_zero : L_mean 0 = 0)
     (hΦ_add : ∀ s₁ s₂, Φ₀ (fun i a x => s₁ i a x + s₂ i a x) = Φ₀ s₁ + Φ₀ s₂)
     (hΦ_zero : Φ₀ (fun _ _ _ => 0) = 0)
-    (hR_add : ∀ s₁ s₂, R_cont (fun i a x => s₁ i a x + s₂ i a x) = R_cont s₁ + R_cont s₂)
+    (hR_add : ∀ s₁ s₂,
+      (∀ i a, ContDiffOn ℝ ∞ (s₁ i a) (O i)) → (∀ i a, ContDiffOn ℝ ∞ (s₂ i a) (O i)) →
+      R_cont (fun i a x => s₁ i a x + s₂ i a x) = R_cont s₁ + R_cont s₂)
     (hR_zero : R_cont (fun _ _ _ => 0) = 0)
     (C_S C_R θ : ℝ) (hCS : 0 ≤ C_S) (hCR : 0 ≤ C_R) (hθ : 0 ≤ θ)
     (hExact : ∀ T, SmoothT T → T = L_mean (Solve_lin T).2 + Φ₀ (Solve_lin T).1)
@@ -194,16 +196,25 @@ theorem manifold_guarded_neumann_solve
           fun i a x => f m₀ i a x + ∑ m ∈ s, f m i a x := by
         funext i a x; exact Finset.sum_insert hm₀
       rw [hEq, hΦ_add, ih, Finset.sum_insert hm₀]
+  have hsKSm (k : Fin K) (i : R_idx) (a : Fin (count i)) : ContDiffOn ℝ ∞ (s_k k i a) (O i) :=
+    hSolveSmooth (seq k.val) (hSeqProp k.val k.isLt.le).1 i a
+  have hsLinSm (i : R_idx) (a : Fin (count i)) : ContDiffOn ℝ ∞ (s_lin i a) (O i) :=
+    ContDiffOn.sum fun k _ => hsKSm k i a
   have hR_sum : ∀ {ι : Type*} (S : Finset ι) (f : ι → ∀ i : R_idx, Fin (count i) → X → ℝ),
+      (∀ m ∈ S, ∀ i a, ContDiffOn ℝ ∞ (f m i a) (O i)) →
       R_cont (fun i a x => ∑ m ∈ S, f m i a x) = ∑ m ∈ S, R_cont (f m) := by
-    intro ι S f
+    intro ι S f hf
     induction S using Finset.induction_on with
     | empty => simp [hR_zero]
     | insert m₀ s hm₀ ih =>
       have hEq : (fun i a x => ∑ m ∈ insert m₀ s, f m i a x) =
           fun i a x => f m₀ i a x + ∑ m ∈ s, f m i a x := by
         funext i a x; exact Finset.sum_insert hm₀
-      rw [hEq, hR_add, ih, Finset.sum_insert hm₀]
+      have hSm0 : ∀ i a, ContDiffOn ℝ ∞ (f m₀ i a) (O i) := hf m₀ (Finset.mem_insert_self m₀ s)
+      have hSmS : ∀ i a, ContDiffOn ℝ ∞ (fun x => ∑ m ∈ s, f m i a x) (O i) := fun i a =>
+        ContDiffOn.sum fun m hm => hf m (Finset.mem_insert_of_mem hm) i a
+      rw [hEq, hR_add _ _ hSm0 hSmS, ih (fun m hm => hf m (Finset.mem_insert_of_mem hm)),
+        Finset.sum_insert hm₀]
   -- Exact telescoping identity: `T_demand - (L_mean (∑ M_steps) + (Φ₀ σ_tot + R_cont σ_tot)) = -seq K`
   have hTele : T_demand - (L_mean (∑ m : Fin (K + 1), M_steps m) + (Φ₀ σ_tot + R_cont σ_tot)) = seq K := by
     have hMsum : ∑ m : Fin (K + 1), M_steps m = M_base + ∑ k : Fin K, (Solve_lin (seq k.val)).2 := by
@@ -214,7 +225,8 @@ theorem manifold_guarded_neumann_solve
     have hΦtot : Φ₀ σ_tot = Φ₀ s_base + ∑ k : Fin K, Φ₀ (s_k k) := by
       dsimp only [σ_tot, s_lin]; rw [hΦ_add, hΦ_sum]
     have hRtot : R_cont σ_tot = R_cont s_base + ∑ k : Fin K, R_cont (s_k k) := by
-      dsimp only [σ_tot, s_lin]; rw [hR_add, hR_sum]
+      dsimp only [σ_tot, s_lin]
+      rw [hR_add s_base s_lin hsBaseSm hsLinSm, hR_sum Finset.univ s_k (fun k _ => hsKSm k)]
     have hStepSum :
         (∑ k : Fin K, L_mean (Solve_lin (seq k.val)).2) + (∑ k : Fin K, Φ₀ (s_k k)) +
           (∑ k : Fin K, R_cont (s_k k)) = T₀ - seq K := by
@@ -254,10 +266,6 @@ theorem manifold_guarded_neumann_solve
     have hqpow : 0 ≤ q ^ m := pow_nonneg hq0 m
     have hsum0 : 0 ≤ ∑ j ∈ Finset.range m, q ^ j := Finset.sum_nonneg fun j _ => pow_nonneg hq0 j
     nlinarith only [hHalf, h1q, hqpow, hsum0]
-  have hsKSm (k : Fin K) (i : R_idx) (a : Fin (count i)) : ContDiffOn ℝ ∞ (s_k k i a) (O i) :=
-    hSolveSmooth (seq k.val) (hSeqProp k.val k.isLt.le).1 i a
-  have hsLinSm (i : R_idx) (a : Fin (count i)) : ContDiffOn ℝ ∞ (s_lin i a) (O i) :=
-    ContDiffOn.sum fun k _ => hsKSm k i a
   have hσSm (i : R_idx) (a : Fin (count i)) : ContDiffOn ℝ ∞ (σ_tot i a) (O i) :=
     (hsBaseSm i a).add (hsLinSm i a)
   have hsKJet (k : Fin K) (i : R_idx) (a : Fin (count i)) :
