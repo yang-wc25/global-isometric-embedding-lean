@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
+import CriticalEmbedding.Feedback.Neon2WeightedHermiteBookFree
 import CriticalEmbedding.Feedback.Neon2MainStageGlue
 import CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 import CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge
@@ -62,6 +63,7 @@ open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
+open CriticalEmbedding.Feedback.Neon2WeightedHermiteBookFree
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
 
