@@ -109,12 +109,12 @@ theorem prepaid_actual_sampled_jets
     (hRe : S₀.realShape = GaussianPrimary.shape (P.mark θ (d, x)) P.cutoff P.coordinate P.grade P.multi false ρ)
     (hIm : S₀.imagShape = GaussianPrimary.shape (P.mark θ (d, x)) P.cutoff P.coordinate P.grade P.multi true ρ)
     (hJets : ∀ cut im : Bool,
-      ForcingJet (J + 1) oneWidth univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
+      ForcingJet (J + 1) (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
         (growingPrimaryProfile (T₀.mark (d, track)) T₀.cutoff T₀.coordinate T₀.grade T₀.powers cut im ρ)
         (T₀.positionPrice (J + 1))) :
-    ForcingJet (J + 1) oneWidth univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
+    ForcingJet (J + 1) (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
       (fun u => GaussianPrimary.envelope u • S₀.realShape u) (T₀.positionPrice (J + 1)) ∧
-    ForcingJet (J + 1) oneWidth univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
+    ForcingJet (J + 1) (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
       (fun u => GaussianPrimary.envelope u • S₀.imagShape u) (T₀.positionPrice (J + 1)) := by
   have shape (im : Bool) := native_single_ground_profile (p := P.mark θ (d, x)) hSize P.coordinate T₀.coordinate
     P.grade T₀.grade P.multi T₀.powers hCut hGradP hGradT hDamp hChirp hCoeff im ρ

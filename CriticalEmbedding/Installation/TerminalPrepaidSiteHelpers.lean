@@ -77,9 +77,9 @@ theorem prepaid_site_materials_step
         markHessianForm (G.hessian (x, shift x + a • θ)) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM v v) ∧
     (∀ x ∈ K, ∀ θ ∈ body, ∀ d' ∈ Icc (0 : ℝ) 1, ∀ (J : ℕ) (ρ : ℝ) (small : ρ ∈ Icc (0 : ℝ) 1) (Y : Set Model),
       let track := (x, shift x + a • θ)
-      ForcingJet J oneWidth univ Y (fun y => T₀.cutoff (ρ • y)) (T₀.cutoffPrice J) ∧
+      ForcingJet J (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ Y (fun y => T₀.cutoff (ρ • y)) (T₀.cutoffPrice J) ∧
       ∀ cut im : Bool,
-        ForcingJet J oneWidth univ Y (growingPrimaryProfile (T₀.mark (d', track)) T₀.cutoff T₀.coordinate
+        ForcingJet J (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ Y (growingPrimaryProfile (T₀.mark (d', track)) T₀.cutoff T₀.coordinate
           T₀.grade T₀.powers cut im ρ) (T₀.positionPrice J)) := by
   intro made T₀
   have paid := made.choose_spec.choose_spec
