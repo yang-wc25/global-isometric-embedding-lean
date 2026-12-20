@@ -183,11 +183,115 @@ theorem exists_twoBand_stage_combined_cap
   have hleM : h ≤ (capM : ℝ) := hle.trans ((min_le_right _ _).trans (min_le_right _ _))
   exact ⟨hP h s hh hleP hs hs1, hM h hh hleM⟩
 
+/-- Elementary pre-state `rpow` absorption cap: for any `C` and `α > 0`, `∃ cap ≤ 1` with
+`∀ 0 < h ≤ cap, C * h ^ α ≤ 1`. -/
+private theorem stage2_rpow_absorb_cap (C α : ℝ) (hα : 0 < α) :
+    ∃ cap : Pos, (cap : ℝ) ≤ 1 ∧ ∀ h : ℝ, 0 < h → h ≤ (cap : ℝ) → C * h ^ α ≤ 1 := by
+  let B : ℝ := max 1 C
+  have hB1 : 1 ≤ B := le_max_left 1 C
+  have hBpos : 0 < B := zero_lt_one.trans_le hB1
+  let cVal : ℝ := B⁻¹ ^ (α⁻¹)
+  have hcPos : 0 < cVal := Real.rpow_pos_of_pos (inv_pos.mpr hBpos) _
+  have hc1 : cVal ≤ 1 :=
+    Real.rpow_le_one (inv_nonneg.mpr hBpos.le) (inv_le_one_of_one_le₀ hB1) (inv_nonneg.mpr hα.le)
+  refine ⟨⟨cVal, hcPos⟩, hc1, ?_⟩
+  intro h hh hle
+  have hPow : h ^ α ≤ B⁻¹ := by
+    calc
+      h ^ α ≤ cVal ^ α := Real.rpow_le_rpow hh.le hle hα.le
+      _ = (B⁻¹) ^ (α⁻¹ * α) := by dsimp only [cVal]; rw [← Real.rpow_mul (inv_nonneg.mpr hBpos.le)]
+      _ = B⁻¹ := by rw [inv_mul_cancel₀ hα.ne', Real.rpow_one]
+  calc
+    C * h ^ α ≤ B * h ^ α := mul_le_mul_of_nonneg_right (le_max_right 1 C) (Real.rpow_nonneg hh.le _)
+    _ ≤ B * B⁻¹ := mul_le_mul_of_nonneg_left hPow hBpos.le
+    _ = 1 := mul_inv_cancel₀ hBpos.ne'
+
+/-- **Pre-State Band-1 `hBudget₂` Amplitude Cap (`exists_stage2_budget2_cap`)**:
+Produces ONE pre-state amplitude cap `cap ≤ 1` discharging ALL FOUR inequalities of
+`Neon2TwoBandStage2Bridge.stage2_band1_primary_and_mean_of_radial_rooms`'s `hBudget₂`! -/
+theorem exists_stage2_budget2_cap (n stage : ℕ) (par : PhysicalFeedbackParameters n stage)
+    (p₂ degree Ngrid : ℕ)
+    (hp₂ : (9 / 8 : ℝ) < ((p₂ + 1 : ℕ) : ℝ) * par.β)
+    (hdeg : (9 / 8 : ℝ) < ((degree + 1 : ℕ) : ℝ) * par.β)
+    (hNgrid : (9 / 8 : ℝ) < (Ngrid : ℝ) * par.β)
+    (radius tail₂ angFee gridFee contFee epsAt : ℝ)
+    (heps : 0 < epsAt) :
+    ∃ cap : Pos, (cap : ℝ) ≤ 1 ∧ ∀ h : ℝ, 0 < h → h ≤ (cap : ℝ) →
+      h ^ par.β * tail₂ ≤ 1 / 2 ∧
+      (radius * h ^ par.β) ^ (degree + 1) * angFee ≤ epsAt * h ^ (9 / 8 : ℝ) ∧
+      ((h ^ par.β) ^ (p₂ + 1) + (h ^ par.β) ^ Ngrid) * gridFee +
+        epsAt * h ^ (9 / 8 : ℝ) ≤ 2 * epsAt * h ^ (9 / 8 : ℝ) ∧
+      contFee * (h ^ par.β) ^ (p₂ + 1) ≤ epsAt * h ^ (9 / 8 : ℝ) := by
+  have hα1 : 0 < ((degree + 1 : ℕ) : ℝ) * par.β - 9 / 8 := sub_pos.mpr hdeg
+  have hα2 : 0 < ((p₂ + 1 : ℕ) : ℝ) * par.β - 9 / 8 := sub_pos.mpr hp₂
+  have hα3 : 0 < (Ngrid : ℝ) * par.β - 9 / 8 := sub_pos.mpr hNgrid
+  obtain ⟨c0, hc0_1, h0⟩ := stage2_rpow_absorb_cap (2 * tail₂) par.β par.beta_pos
+  obtain ⟨c1, _, h1⟩ := stage2_rpow_absorb_cap ((radius ^ (degree + 1) * angFee) / epsAt) _ hα1
+  obtain ⟨c2, _, h2⟩ := stage2_rpow_absorb_cap ((2 * max 0 gridFee) / epsAt) _ hα2
+  obtain ⟨c3, _, h3⟩ := stage2_rpow_absorb_cap ((2 * max 0 gridFee) / epsAt) _ hα3
+  obtain ⟨c4, _, h4⟩ := stage2_rpow_absorb_cap (contFee / epsAt) _ hα2
+  let capVal : ℝ := min (c0 : ℝ) (min (c1 : ℝ) (min (c2 : ℝ) (min (c3 : ℝ) (c4 : ℝ))))
+  have hCapPos : 0 < capVal :=
+    lt_min c0.property (lt_min c1.property (lt_min c2.property (lt_min c3.property c4.property)))
+  refine ⟨⟨capVal, hCapPos⟩, (min_le_left _ _).trans hc0_1, ?_⟩
+  intro h hh hle
+  have hle0 : h ≤ (c0 : ℝ) := hle.trans (min_le_left _ _)
+  have hle1 : h ≤ (c1 : ℝ) := hle.trans ((min_le_right _ _).trans (min_le_left _ _))
+  have hle2 : h ≤ (c2 : ℝ) := hle.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have hle3 : h ≤ (c3 : ℝ) := hle.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+    ((min_le_right _ _).trans (min_le_left _ _))))
+  have hle4 : h ≤ (c4 : ℝ) := hle.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+    ((min_le_right _ _).trans (min_le_right _ _))))
+  have h98pos : 0 < h ^ (9 / 8 : ℝ) := Real.rpow_pos_of_pos hh _
+  have hSplit (k : ℕ) : (h ^ par.β) ^ k = h ^ ((k : ℝ) * par.β - 9 / 8) * h ^ (9 / 8 : ℝ) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hh.le, ← Real.rpow_add hh]
+    congr 1; ring
+  have hTail : h ^ par.β * tail₂ ≤ 1 / 2 := by
+    have hb := h0 h hh hle0; linarith only [hb]
+  have hAng : (radius * h ^ par.β) ^ (degree + 1) * angFee ≤ epsAt * h ^ (9 / 8 : ℝ) := by
+    rw [mul_pow, hSplit (degree + 1)]
+    have hb := h1 h hh hle1
+    rw [div_mul_eq_mul_div, div_le_one heps] at hb
+    have hmul := mul_le_mul_of_nonneg_right hb h98pos.le
+    calc
+      radius ^ (degree + 1) * (h ^ (((degree + 1 : ℕ) : ℝ) * par.β - 9 / 8) * h ^ (9 / 8 : ℝ)) * angFee
+          = (radius ^ (degree + 1) * angFee * h ^ (((degree + 1 : ℕ) : ℝ) * par.β - 9 / 8)) * h ^ (9 / 8 : ℝ) := by ring
+      _ ≤ epsAt * h ^ (9 / 8 : ℝ) := hmul
+  have hGrid : ((h ^ par.β) ^ (p₂ + 1) + (h ^ par.β) ^ Ngrid) * gridFee +
+      epsAt * h ^ (9 / 8 : ℝ) ≤ 2 * epsAt * h ^ (9 / 8 : ℝ) := by
+    have hsumNN : 0 ≤ (h ^ par.β) ^ (p₂ + 1) + (h ^ par.β) ^ Ngrid := by positivity
+    have hG1 : ((h ^ par.β) ^ (p₂ + 1) + (h ^ par.β) ^ Ngrid) * gridFee ≤
+        ((h ^ par.β) ^ (p₂ + 1) + (h ^ par.β) ^ Ngrid) * max 0 gridFee :=
+      mul_le_mul_of_nonneg_left (le_max_right 0 gridFee) hsumNN
+    have hb2 := h2 h hh hle2
+    have hb3 := h3 h hh hle3
+    rw [div_mul_eq_mul_div, div_le_one heps] at hb2 hb3
+    have hT1 : (h ^ par.β) ^ (p₂ + 1) * max 0 gridFee ≤ (epsAt / 2) * h ^ (9 / 8 : ℝ) := by
+      rw [hSplit (p₂ + 1)]
+      have hmul := mul_le_mul_of_nonneg_right hb2 h98pos.le
+      linarith only [hmul]
+    have hT2 : (h ^ par.β) ^ Ngrid * max 0 gridFee ≤ (epsAt / 2) * h ^ (9 / 8 : ℝ) := by
+      rw [hSplit Ngrid]
+      have hmul := mul_le_mul_of_nonneg_right hb3 h98pos.le
+      linarith only [hmul]
+    linarith only [hG1, hT1, hT2]
+  have hCont : contFee * (h ^ par.β) ^ (p₂ + 1) ≤ epsAt * h ^ (9 / 8 : ℝ) := by
+    rw [hSplit (p₂ + 1)]
+    have hb := h4 h hh hle4
+    rw [div_mul_eq_mul_div, div_le_one heps] at hb
+    have hmul := mul_le_mul_of_nonneg_right hb h98pos.le
+    calc
+      contFee * (h ^ (((p₂ + 1 : ℕ) : ℝ) * par.β - 9 / 8) * h ^ (9 / 8 : ℝ))
+          = (contFee * h ^ (((p₂ + 1 : ℕ) : ℝ) * par.β - 9 / 8)) * h ^ (9 / 8 : ℝ) := by ring
+      _ ≤ epsAt * h ^ (9 / 8 : ℝ) := hmul
+  exact ⟨hTail, hAng, hGrid, hCont⟩
+
 end PreStateRatesAndCaps
 
 #print axioms twoBandPrimaryHiRate_loss_le
 #print axioms twoBandStage0MeanHiRate_loss
 #print axioms twoBandStagePaletteBudget
 #print axioms exists_twoBand_stage_combined_cap
+#print axioms exists_stage2_budget2_cap
 
 end CriticalEmbedding.Feedback.Neon2MainStageB

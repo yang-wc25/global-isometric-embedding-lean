@@ -245,6 +245,183 @@ theorem letterAttenuatedVelocityWindow_of_observed_and_nativeSlow
           mul_le_mul_of_nonneg_left hatt (NNReal.coe_nonneg _)
     _ = C_att * rate.value L.amplitude L.δ τ prior := by dsimp only [C_att, L]; ring
 
+/-- When `W.weight.mean = 0`, the `none` velocity operator vanishes identically everywhere. -/
+theorem fullIntegerVelocityOperators_zero_mean
+    {W : Weight} (hMean : W.weight.mean = 0)
+    (tab : WeightCarrierTable W.weight) (e : OpenPartialHomeomorph M X) (y : X) :
+    fullIntegerVelocityOperators tab e y none = 0 := by
+  have hzero : actualVelocity (I := 𝓘(ℝ, E n)) W.weight.mean (e.symm y) = 0 := by
+    rw [hMean]
+    change mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) (fun _ : M => (0 : E (criticalDim n))) (e.symm y) = 0
+    simp
+  simp only [fullIntegerVelocityOperators, weightRealSlot, weightImagSlot, hzero]
+  exact Prod.ext (by ext v; simp) (by ext v; simp)
+
+/-- **Direct Cover-to-Attenuated-Window Builder (`letterAttenuatedVelocityWindow_of_cover_and_nativeSlow`)**:
+Constructs `LetterAttenuatedVelocityWindow L W o N P ell rate τ 0 ...` at **ARBITRARY** order `N`
+and **ARBITRARY** moment `P` directly from `cover : MixedPrimaryCover L W` + per-mode native
+attenuated `ForcingJet N ell Ω_a {x}` bounds (`(1 + dist / d)^P * f_a ≤ M_mode`), with **ZERO**
+prior `observedVelocityWindow` at order `N`!
+Directly discharges high-order `N_U` (`U`) and `N_P` (`P₀`) windows in `Neon2AttenuatedDrivenClosure`. -/
+theorem letterAttenuatedVelocityWindow_of_cover_and_nativeSlow
+    (site : MixedPhysicalSite Reg «ι» n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
+    (W : Weight) (hMean : W.weight.mean = 0)
+    (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) W)
+    (o : «ι») (N P : ℕ) (ell : Pos) (hell1 : (ell : ℝ) ≤ 1)
+    (rate : ForcingSeedRate) (τ : ℝ) (hτ : 0 ≤ τ)
+    (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
+    (M_mode : ℝ) (hM0 : 0 ≤ M_mode) (z : X) (hzObs : z ∈ site.obs o)
+    (hzTgt : z ∈ (site.chart o).target)
+    (hzWin : (site.chart o).symm z ∈ site.window o)
+    (keyOf : Fin W.weight.count → Reg) (hInj : Injective keyOf)
+    (hLab : ∀ a, W.label a = Finsupp.single (keyOf a) 1)
+    (hSuppWin : ∀ a, tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+      site.window (keyOwner (keyOf a)))
+    (hNative : ∀ a : Fin W.weight.count,
+      let s := keyOwner (keyOf a)
+      let x := site.chart s ((site.chart o).symm z)
+      (site.chart o).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) →
+      let L := site.withMaterialPhases phase wave
+      let tabS := WeightCarrierTable.integer W.weight W.label (L.phase s) (L.wavelength s)
+      ∃ (Ω_a : Set X) (f_a : ℝ), IsOpen Ω_a ∧ x ∈ Ω_a ∧ 0 ≤ f_a ∧
+        ForcingJet N ell Ω_a {x} (fun y => (fullIntegerVelocityOperators tabS (site.chart s) y (some a)).1) f_a ∧
+        ForcingJet N ell Ω_a {x} (fun y => (fullIntegerVelocityOperators tabS (site.chart s) y (some a)).2) f_a ∧
+        (1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ)) ^ P * f_a ≤ M_mode)
+    (C_att : ℝ) (hCatt : 0 ≤ C_att)
+    (hRateCoeff : (cover.countRate : ℝ) * ((returnedVelocityChartPrice
+      (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N : ℝ) * M_mode) ≤
+      (rate.coefficient : ℝ))
+    (hRateLoss : (cover.loss : ℝ) ≤ (rate.loss : ℝ) * τ)
+    (hModeLeAtt : ((returnedVelocityChartPrice
+      (site.atlas.returnedVelocityTransition site.window site.closed site.inside N) N : ℝ) * M_mode) ≤
+      C_att * (rate.coefficient : ℝ)) :
+    let L := site.withMaterialPhases phase wave
+    ∀ key : Reg, LetterAttenuatedVelocityWindow L W o N P ell rate τ 0
+      keyOwner keyCenter keyScale key C_att z := by
+  classical
+  intro L key
+  let T_tr := site.atlas.returnedVelocityTransition site.window site.closed site.inside N
+  have hT1 : (1 : ℝ≥0) ≤ T_tr := by
+    rw [← NNReal.coe_le_coe]
+    exact (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N).1
+  let C_tr : ℝ := (returnedVelocityChartPrice T_tr N : ℝ)
+  let C_mode : ℝ := C_tr * M_mode
+  have hCtrNN : 0 ≤ C_tr := NNReal.coe_nonneg _
+  have hCmodeNN : 0 ≤ C_mode := mul_nonneg hCtrNN hM0
+  let tab := WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o)
+  let act : Finset (Fin W.weight.count) := Finset.univ.filter fun a =>
+    (site.chart o).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a)
+  have hBuild : ∀ a : Fin W.weight.count,
+      ∃ (O_a : Set X) (g_a : ℝ), IsOpen O_a ∧ z ∈ O_a ∧ 0 ≤ g_a ∧ g_a ≤ C_mode ∧
+        (a ∈ act →
+          ForcingJet N ell O_a {z} (fun y => (fullIntegerVelocityOperators tab (site.chart o) y (some a)).1) g_a ∧
+          ForcingJet N ell O_a {z} (fun y => (fullIntegerVelocityOperators tab (site.chart o) y (some a)).2) g_a ∧
+          (keyAttenWeight L keyOwner keyCenter keyScale (keyOf a) ((site.chart o).symm z)) ^ P * g_a ≤ C_mode) := by
+    intro a
+    by_cases ha : a ∈ act
+    · have hIn : (site.chart o).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) :=
+        (Finset.mem_filter.mp ha).2
+      let s := keyOwner (keyOf a)
+      let x := site.chart s ((site.chart o).symm z)
+      have hyWinS : (site.chart o).symm z ∈ site.window s := hSuppWin a hIn
+      have hySrcS : (site.chart o).symm z ∈ (site.chart s).source := site.inside s hyWinS
+      have hTrSpec := (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N).2
+        site.center site.scale site.smallScale o s z hzTgt hzWin hyWinS
+      obtain ⟨Ω_a, f_a, hΩopen, hxΩ, hf0, hj1, hj2, hatt⟩ := hNative a hIn
+      obtain ⟨O_a, hOa, hzOa, hObs1, hObs2⟩ :=
+        returnedVelocity_at_observer W site phase wave s o (some a) N ell hell1 Ω_a {x} hΩopen z
+          hzTgt hySrcS T_tr hT1 hxΩ (Set.mem_singleton x) (fun k hk1 hk2 => hTrSpec k hk1 hk2) f_a ⟨hj1, hj2⟩
+      have hW : keyAttenWeight L keyOwner keyCenter keyScale (keyOf a) ((site.chart o).symm z) =
+          1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ) := by
+        unfold keyAttenWeight; rw [if_pos hySrcS]
+      have hWge1 : (1 : ℝ) ≤ (1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ)) ^ P :=
+        one_le_pow₀ (le_add_of_nonneg_right (div_nonneg dist_nonneg (keyScale (keyOf a)).property.le))
+      have hfLeM : f_a ≤ M_mode :=
+        (le_mul_of_one_le_left hf0 hWge1).trans hatt
+      refine ⟨O_a, C_tr * f_a, hOa, hzOa, mul_nonneg hCtrNN hf0,
+        mul_le_mul_of_nonneg_left hfLeM hCtrNN, fun _ => ⟨hObs1, hObs2, ?_⟩⟩
+      rw [hW]
+      calc
+        (1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ)) ^ P * (C_tr * f_a)
+            = C_tr * ((1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ)) ^ P * f_a) := by ring
+        _ ≤ C_tr * M_mode := mul_le_mul_of_nonneg_left hatt hCtrNN
+    · exact ⟨Set.univ, 0, isOpen_univ, Set.mem_univ _, le_rfl, hCmodeNN, fun h => False.elim (ha h)⟩
+  choose O_a g_a hOaOpen hzOa hg0 hgLe hActJet using hBuild
+  have hZeroSlot :
+      ForcingJet N ell (site.chart o).target {z}
+        (fun y => (fullIntegerVelocityOperators tab (site.chart o) y none).1) 0 ∧
+      ForcingJet N ell (site.chart o).target {z}
+        (fun y => (fullIntegerVelocityOperators tab (site.chart o) y none).2) 0 := by
+    have hzSing : ({z} : Set X) ⊆ (site.chart o).target := Set.singleton_subset_iff.mpr hzTgt
+    exact ⟨ForcingJet.congr (site.chart o).open_target hzSing ForcingJet.zero
+        (fun y _ => congrArg Prod.fst (fullIntegerVelocityOperators_zero_mean hMean tab (site.chart o) y)),
+      ForcingJet.congr (site.chart o).open_target hzSing ForcingJet.zero
+        (fun y _ => congrArg Prod.snd (fullIntegerVelocityOperators_zero_mean hMean tab (site.chart o) y))⟩
+  obtain ⟨O, hOopen, hzO, hOtgt, hTab⟩ :=
+    exists_singleton_fullVelocityJetTable tab (site.chart o) z hzTgt N ell
+      (site.chart o).target (site.chart o).open_target hzTgt act g_a 0
+      (fun a ha => by simpa only [act, Finset.mem_filter, Finset.mem_univ, true_and] using ha)
+      hZeroSlot (fun a ha => ⟨O_a a, hOaOpen a, hzOa a, (hActJet a ha).1, (hActJet a ha).2.1⟩)
+  let fees : Option (Fin W.weight.count) → ℝ := Option.elim' 0 (fun a => if a ∈ act then g_a a else 0)
+  have hδpos : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
+  have hRateVal : rate.value site.amplitude site.δ τ 0 =
+      (rate.coefficient : ℝ) * site.amplitude ^ (-((rate.loss : ℝ) * τ)) := by
+    simp only [ForcingSeedRate.value, Nat.cast_zero, mul_zero, Real.rpow_zero, mul_one]
+  have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-((rate.loss : ℝ) * τ)) := by
+    simpa only [Real.rpow_zero] using
+      Real.rpow_le_rpow_of_exponent_ge site.positive site.small
+        (neg_nonpos.mpr (mul_nonneg rate.loss.property hτ))
+  have hSumEq : ∑ b : Option (Fin W.weight.count), fees b = ∑ a ∈ act, g_a a := by
+    rw [Fintype.sum_option]
+    simp only [fees, Option.elim'_none, Option.elim'_some, zero_add, ← Finset.sum_filter]
+    congr 1; ext a; simp
+  have hActSub : act ⊆ Finset.univ.filter (fun a : Fin W.weight.count =>
+      (site.chart o).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a) := by
+    intro a ha
+    have hIn : (site.chart o).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) :=
+      (Finset.mem_filter.mp ha).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+      hIn.elim (fun hr => cover.realBody a hr) (fun hi => cover.imagBody a hi)⟩
+  have hCardLe : (act.card : ℝ) ≤ (cover.countRate : ℝ) * site.amplitude ^ (-(cover.loss : ℝ)) := by
+    have h1 : (act.card : ℝ) ≤
+        ((Finset.univ.filter (fun a : Fin W.weight.count =>
+          (site.chart o).symm z ∈ (site.chart (cover.source a)).symm '' cover.body a)).card : ℝ) := by
+      exact_mod_cast Finset.card_le_card hActSub
+    exact h1.trans (cover.count o z hzObs)
+  have hPowLoss : site.amplitude ^ (-(cover.loss : ℝ)) ≤ site.amplitude ^ (-((rate.loss : ℝ) * τ)) :=
+    Real.rpow_le_rpow_of_exponent_ge site.positive site.small (neg_le_neg hRateLoss)
+  have hPays : rate.Pays L.amplitude L.δ τ 0 (∑ b, fees b) := by
+    refine ⟨?_, ?_⟩
+    · rw [hSumEq]; exact Finset.sum_nonneg fun a _ => hg0 a
+    · rw [hSumEq]
+      change (∑ a ∈ act, g_a a) ≤ rate.value site.amplitude site.δ τ 0
+      rw [hRateVal]
+      calc
+        ∑ a ∈ act, g_a a ≤ ∑ _a ∈ act, C_mode := Finset.sum_le_sum fun a _ => hgLe a
+        _ = (act.card : ℝ) * C_mode := by rw [Finset.sum_const, nsmul_eq_mul]
+        _ ≤ ((cover.countRate : ℝ) * site.amplitude ^ (-(cover.loss : ℝ))) * C_mode :=
+              mul_le_mul_of_nonneg_right hCardLe hCmodeNN
+        _ = ((cover.countRate : ℝ) * C_mode) * site.amplitude ^ (-(cover.loss : ℝ)) := by ring
+        _ ≤ (rate.coefficient : ℝ) * site.amplitude ^ (-((rate.loss : ℝ) * τ)) :=
+              mul_le_mul hRateCoeff hPowLoss (Real.rpow_nonneg site.positive.le _) rate.coefficient.property
+  have hRateNN : 0 ≤ C_att * rate.value L.amplitude L.δ τ 0 :=
+    mul_nonneg hCatt (rate.value_nonneg site.positive.le hδpos.le τ 0)
+  have hCmodeLe : C_mode ≤ C_att * rate.value L.amplitude L.δ τ 0 := by
+    change C_mode ≤ C_att * rate.value site.amplitude site.δ τ 0
+    rw [hRateVal, ← mul_assoc]
+    exact hModeLeAtt.trans (le_mul_of_one_le_right (mul_nonneg hCatt rate.coefficient.property) hPowGe1)
+  refine ⟨O, fees, hOopen, hzO, hOtgt, hTab, hPays, ?_⟩
+  apply single_letter_attenuated_sum_le keyOf hInj W.label hLab key _ _ hRateNN
+  intro a haLab
+  rw [hLab a] at haLab
+  have hKeyEq : key = keyOf a := Finset.mem_singleton.mp (Finsupp.support_single_subset haLab)
+  rw [hKeyEq]
+  by_cases ha : a ∈ act
+  · simp only [fees, Option.elim'_some, if_pos ha]
+    exact (hActJet a ha).2.2.trans hCmodeLe
+  · simp only [fees, Option.elim'_some, if_neg ha, mul_zero]
+    exact hRateNN
+
 end SingleModeAttenuationUpgrade
 
 section GaussianSlowPairAttenuation
@@ -405,6 +582,8 @@ end GaussianSlowPairAttenuation
 
 #print axioms letterAttenuatedVelocityWindow_of_observed_and_singleMode
 #print axioms letterAttenuatedVelocityWindow_of_observed_and_nativeSlow
+#print axioms fullIntegerVelocityOperators_zero_mean
+#print axioms letterAttenuatedVelocityWindow_of_cover_and_nativeSlow
 #print axioms forcingJet_innerSL_at_point
 #print axioms gaussianSlowPair_attenuated_at_offset
 
