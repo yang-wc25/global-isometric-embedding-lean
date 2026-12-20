@@ -162,6 +162,20 @@ theorem partition (x : Model) (hx : x ∈ ctx.positive) : (∑ s : ↥ctx.templa
   simp only [amps, div_pow, Real.sq_sqrt hd.le, ← Finset.sum_div]
   exact div_self hd.ne'
 
+private theorem finDim_locallyCompactSpace (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] : LocallyCompactSpace E := by
+  haveI : ProperSpace E := FiniteDimensional.proper ℝ E
+  infer_instance
+
+private theorem earlyRaw_compact_between
+    {K U : Set (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k)))}
+    (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) :
+    ∃ W, IsCompact W ∧ K ⊆ interior W ∧ W ⊆ U := by
+  haveI : LocallyCompactSpace X := finDim_locallyCompactSpace X
+  haveI : LocallyCompactSpace (S →L[ℝ] CriticalEmbedding.E k) := finDim_locallyCompactSpace _
+  haveI : LocallyCompactSpace (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k) := finDim_locallyCompactSpace _
+  exact exists_compact_between hK hU hKU
+
 set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem earlyRaw_quadrature_step {d : ℕ}
@@ -222,19 +236,15 @@ def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)
   let Par := X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))
   let input := fun w : Par => ((w.1, proto), w.2)
   let padSite := ctx.ray.choose ∩ tsupport (ctx.templates.part site)
-  have compactSite : IsCompact padSite := ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
-  let buffer : ∃ K, IsCompact K ∧ padSite ⊆ interior K ∧ K ⊆ ctx.templates.region site := by
-    haveI : ProperSpace X := FiniteDimensional.proper ℝ X
-    haveI : ProperSpace (S →L[ℝ] CriticalEmbedding.E k) := FiniteDimensional.proper ℝ _
-    haveI : ProperSpace (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k) := FiniteDimensional.proper ℝ _
-    exact exists_compact_between compactSite (ctx.templates.info.2.2 site).1
-      (fun _ hp => ctx.templates.info.1 site hp.2)
+  let compactSite : IsCompact padSite := ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
+  let buffer := earlyRaw_compact_between compactSite (ctx.templates.info.2.2 site).1
+    (fun _ hp => ctx.templates.info.1 site hp.2)
   let H := input '' buffer.choose
-  have cH : IsCompact H := buffer.choose_spec.1.image ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)
-  have actual : ∀ v ∈ H, ContinuousWithinAt c.sectionPoint H v := fun v hv => by
+  let cH : IsCompact H := buffer.choose_spec.1.image ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)
+  let actual : ∀ v ∈ H, ContinuousWithinAt c.sectionPoint H v := fun v hv => by
     obtain ⟨w, hw, rfl⟩ := hv
     exact ((ctx.templates.info.2.2 site).2.2.2.2 tag false w (buffer.choose_spec.2.2 hw)).1.2.1.continuousAt.continuousWithinAt
-  have maps : ∀ v ∈ H, ∀ r ∈ Icc (0 : ℝ) c.scale, ∀ θ ∈ b, (v, c.sectionPoint v + r • θ) ∈ c.guard :=
+  let maps : ∀ v ∈ H, ∀ r ∈ Icc (0 : ℝ) c.scale, ∀ θ ∈ b, (v, c.sectionPoint v + r • θ) ∈ c.guard :=
     fun v hv r hr θ hθ => by
       obtain ⟨w, hw, rfl⟩ := hv
       have act := ((ctx.templates.info.2.2 site).2.2.2.2 tag false w (buffer.choose_spec.2.2 hw)).1
