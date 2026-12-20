@@ -542,7 +542,7 @@ theorem reached_priced_normal_mean_buffer (basis₀ : Basis (Fin n) ℝ Model) (
       Surjective (field y) →
       trueNodes basis₀ metric coords chart law support r i x hx (field y) (fderiv ℝ field y) →
       ∀ tol:ℝ,let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (originalModel₀ terminalWidth i a (centers i) y,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (originalModel₀ terminalWidth i a (centers i) y,fast)<tol →
       ∃ N : NormalMeanChart Fibre qFrame Fbar e σ,
         AffineMeasuredShapeChart tensor Fbar e σ y actual N ∧
         e.symm y=x ∧ y∈N.domain ∧ N.stress=tensor ∧ N.metric=(fun _=>metric) ∧

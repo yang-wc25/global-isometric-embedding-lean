@@ -499,7 +499,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_and_coefficien
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
         (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → loss≤2*par.η →
         let exponent:=band-2*par.β-2*loss
@@ -705,7 +705,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_scalar_and_rows (
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
         (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
         MaterialAngularScales sampleAll r fun angularScale =>
@@ -910,7 +910,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
         (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
         MaterialAngularScales sampleAll r fun angularScale =>
@@ -1054,7 +1054,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar 
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
         (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → loss≤2*par.η →
         let exponent:=band-2*par.β-2*loss
@@ -1183,7 +1183,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n 0) (exponent:ℝ),
         sampledFeedbackBand true par exponent → exponent≤blockExponent 0 →
         let t:=(1+b)*Real.sqrt (state.amplitude^exponent)
@@ -1396,7 +1396,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale (chart
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n 0) (exponent:ℝ),
         sampledFeedbackBand true par exponent → exponent≤blockExponent 0 →
         let t:=(1+b)*Real.sqrt (state.amplitude^exponent)
@@ -1519,7 +1519,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_material_at_sampled_exponen
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n 0) (exponent:ℝ),
         sampledFeedbackBand true par exponent → exponent≤blockExponent 0 →
         let t:=(1+b)*Real.sqrt (state.amplitude^exponent)

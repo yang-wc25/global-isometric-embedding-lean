@@ -822,7 +822,7 @@ theorem OriginalTerminalTemplates.Address.gaussian_guard_domain {side:Bool} (a:b
       (continuous_fst.comp continuous_snd)).inter Metric.isOpen_ball
   have works (w) (hw:w∈O):cell.works j₀ met eb src μ L w:=by
     obtain ⟨move,pair⟩:=max_lt_iff.mp
-      (show _root_.dist w ((a.mark,a.action),a.nominalJetPair book)<r from hw.2)
+      (show _root_.Dist.dist w ((a.mark,a.action),a.nominalJetPair book)<r from hw.2)
     obtain ⟨row,jet⟩:=max_lt_iff.mp pair
     have owns:=gate live a.selected w.1 move.le w.2.1
       (by simpa only [dist_eq_norm] using row.le) w.2.2 (by simpa only [dist_eq_norm] using jet.le)
@@ -912,7 +912,7 @@ theorem OriginalTerminalTemplates.Address.ordinary_ratio_failure {side:Bool} (a:
     (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁)
     (stem:(HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))
     (z:Model) (hz:z∈N₁.domain)
-    (inside:_root_.dist (frozen_mean_jet N₁ stem z) ((a.mark,a.action),a.nominalJetPair book)<r)
+    (inside:_root_.Dist.dist (frozen_mean_jet N₁ stem z) ((a.mark,a.action),a.nominalJetPair book)<r)
     (radius:ℝ) (positive:0<radius) (small:radius≤r)
     (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
     (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
@@ -938,7 +938,7 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_at_scale {side:Bo
     (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁) (angularScale:ℝ) (hscale:angularScale∈Ioc 0 r) (positive:∀ u:Vg,u≠0→0<met u u)
     (haar:∀ l k,(laws i l k).IsAddHaarMeasure) (compact:∀ l k,IsCompact (bodies i l k))
     (stem:(HeldChartMark Model (n/20) × Vg) × (ObsOut→L[ℝ]ObsOut)) {Z:Set Model}
-    (inside:Z⊆N₁.domain) (within:∀ z∈Z,_root_.dist (stem,(N₁.row z,fderiv ℝ N₁.row z))
+    (inside:Z⊆N₁.domain) (within:∀ z∈Z,_root_.Dist.dist (stem,(N₁.row z,fderiv ℝ N₁.row z))
       ((a.mark,a.action),a.nominalJetPair book)<r)
     (v:{t:ℝ // 0<t}) (J:ℕ) (R R₁ S price:ℝ) (hp:0≤price)
     (row:WeightedJetBound J v Z N₁.row R) (drow:WeightedJetBound J v Z (fderiv ℝ N₁.row) R₁)
@@ -965,7 +965,7 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_at_scale {side:Bo
       (Metric.isOpen_ball.preimage continuous_fst)
   obtain ⟨_,_,scale,_,og,rg,gate⟩ := T.paid a.center
   have works (z:Host) (hz:z∈O) : cell.works j₀ met eb src μ L z.1 := by
-    have hraw : _root_.dist z.1 ((a.mark,a.action),a.nominalJetPair book)<r := hz.2
+    have hraw : _root_.Dist.dist z.1 ((a.mark,a.action),a.nominalJetPair book)<r := hz.2
     obtain ⟨move,rowJet⟩ := max_lt_iff.mp hraw
     obtain ⟨rowClose,jetClose⟩ := max_lt_iff.mp rowJet
     let owns := gate live a.selected z.1.1 move.le z.1.2.1
@@ -985,7 +985,7 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_of_jet {side:Bool
     (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁) (positive:∀ u:Vg,u≠0→0<met u u)
     (haar:∀ l k,(laws i l k).IsAddHaarMeasure) (compact:∀ l k,IsCompact (bodies i l k))
     (stem:(HeldChartMark Model (n/20) × Vg) × (ObsOut→L[ℝ]ObsOut)) {Z:Set Model}
-    (inside:Z⊆N₁.domain) (within:∀ z∈Z,_root_.dist (stem,(N₁.row z,fderiv ℝ N₁.row z))
+    (inside:Z⊆N₁.domain) (within:∀ z∈Z,_root_.Dist.dist (stem,(N₁.row z,fderiv ℝ N₁.row z))
       ((a.mark,a.action),a.nominalJetPair book)<r)
     (v:{t:ℝ // 0<t}) (J:ℕ) (R R₁ S price:ℝ) (hp:0≤price)
     (row:WeightedJetBound J v Z N₁.row R) (drow:WeightedJetBound J v Z (fderiv ℝ N₁.row) R₁)
@@ -1002,7 +1002,7 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price {side:Bool} (a:bo
     (N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁) (positive:∀ u:Vg,u≠0→0<met u u)
     (haar:∀ l k,(laws i l k).IsAddHaarMeasure) (compact:∀ l k,IsCompact (bodies i l k))
     (stem:(HeldChartMark Model (n/20) × Vg) × (ObsOut→L[ℝ]ObsOut)) {Z:Set Model}
-    (inside:Z⊆N₁.domain) (within:∀ z∈Z,_root_.dist (stem,(N₁.row z,fderiv ℝ N₁.row z))
+    (inside:Z⊆N₁.domain) (within:∀ z∈Z,_root_.Dist.dist (stem,(N₁.row z,fderiv ℝ N₁.row z))
       ((a.mark,a.action),a.nominalJetPair book)<r)
     (v:{t:ℝ // 0<t}) (J:ℕ) (R S price:ℝ) (hp:0≤price)
     (row:WeightedJetBound (J+1) v Z N₁.row R) (frame:WeightedJetBound J v Z N₁.frame S)
@@ -1101,7 +1101,7 @@ theorem OriginalTerminalTemplates.registered_hessian_transport_inventory
 every allowed late stem even when several stems have the same early index. -/
 def OriginalTerminalTemplates.JointHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (price:ℝ) : Prop :=
   ∀ i side (a:book.Address i side),∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤framePrice →
       let col := a.jointColumn (registry:=book)
       let at₁ := (((a.mark,a.action),(row,jet)),frame)
@@ -1132,8 +1132,8 @@ the perturbation tolerance before any terminal frame is chosen. The
 sum of the finite positive prices bounds each column separately. -/
 def OriginalTerminalTemplates.WholeHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (price:ℝ) (angularScale:ℝ:=r) : Prop :=
   ∀ i side (a:book.Address i side),∀ stem:(HeldChartMark Model (n/20) × Vg) × (ObsOut→L[ℝ]ObsOut),
-    _root_.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
+    _root_.Dist.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤framePrice →
       let col := a.jointColumnAtScale (registry:=book) angularScale
       let at₁ := ((stem,(row,jet)),frame)
@@ -1165,9 +1165,9 @@ theorem OriginalTerminalTemplates.whole_haar_prices (hr:0<r)
     let j:I := ⟨i,side,a.room⟩
     let p₀ : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
       ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-    have fits : _root_.dist (row,jet) (a.nominalJetPair book)≤δ₀ j :=
+    have fits : _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₀ j :=
       «near».trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)))
-    have distRaw : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤δ₀ j :=
+    have distRaw : _root_.Dist.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤δ₀ j :=
       max_le (move.trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)) )) fits
     have bound := bounds j a.center p₀ a.selected (stem,(row,jet)) distRaw frame capped
     exact ⟨bound.1.trans (common j),fun k hk=>(bound.2 k hk).trans (common j)⟩

@@ -594,7 +594,7 @@ theorem projected_frame_relative_floor {X Y:Type*} [NormedAddCommGroup X] [Inner
   let T:=(ContinuousLinearMap.id ℝ X+L).adjoint
   have change:T u=u+L.adjoint u:=by
     simp only [T,map_add,ContinuousLinearMap.adjoint_id,
-      ContinuousLinearMap.add_apply,ContinuousLinearMap.id_apply]
+      _root_.add_apply,ContinuousLinearMap.id_apply]
   have adj:‖L.adjoint‖=‖L‖:=ContinuousLinearMap.adjoint.norm_map L
   have move:‖L.adjoint u‖≤(1/2:ℝ)*‖u‖:=
     (L.adjoint.le_opNorm u).trans (mul_le_mul_of_nonneg_right (adj.le.trans slope) (norm_nonneg _))
@@ -606,7 +606,7 @@ theorem projected_frame_relative_floor {X Y:Type*} [NormedAddCommGroup X] [Inner
     ((P₁-P₀).le_opNorm w).trans (mul_le_mul_of_nonneg_right projector (norm_nonneg _))
   have original:P₀ w=w:=atCenter (T u)
   have image:‖w‖≤‖P₁ w‖+‖(P₁-P₀) w‖:=by
-    calc ‖w‖=‖P₁ w-(P₁-P₀) w‖:=by rw [ContinuousLinearMap.sub_apply,original];simp
+    calc ‖w‖=‖P₁ w-(P₁-P₀) w‖:=by rw [_root_.sub_apply,original];simp
          _≤_:=norm_sub_le _ _
   have lower:gain*(‖u‖/2)≤‖w‖:=
     (mul_le_mul_of_nonneg_left (by linarith only [ineq,move] : ‖u‖/2≤‖T u‖) positive).trans (floor (T u))
@@ -663,7 +663,7 @@ theorem relative_frame_gain_on_ball
     congrArg (fun F₁:ObsOut→L[ℝ]Target=>F₁ v) (atBase.symm.trans same)
   have hΛ:0≤Λ:=(norm_nonneg _).trans slope
   intro z hz u
-  have diff:‖z-y‖≤d:=by simpa only [dist_eq_norm] using (show _root_.dist z y≤d from hz)
+  have diff:‖z-y‖≤d:=by simpa only [dist_eq_norm] using (show _root_.Dist.dist z y≤d from hz)
   have cost:‖l (z-y)‖≤(1:ℝ)/2:=(l.le_opNorm _).trans
     ((mul_le_mul slope diff (norm_nonneg _) hΛ).trans smallL)
   have real:=projected_frame_relative_floor (actual y) (proj y) (proj z) (l (z-y))
@@ -959,7 +959,7 @@ theorem scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O)
     (s*μ)⁻¹ • ((combined z).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
       ((firstJetNormal (fderiv ℝ F z)).starProjection (fderiv ℝ (fderiv ℝ F) z v w))
   rw [same,two]
-  simp only [ContinuousLinearMap.comp_id,ContinuousLinearMap.smul_apply,map_smul,smul_smul,mul_inv_rev]
+  simp only [ContinuousLinearMap.comp_id,_root_.smul_apply,map_smul,smul_smul,mul_inv_rev]
 
 /-- On the actual selected affine chart the early first-jet floor is imposed
 on the centered normalized map. This keeps the terminal width out of the

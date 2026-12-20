@@ -448,7 +448,7 @@ theorem chargedAngularDifference_read {Θ:Type} [MeasurableSpace Θ] {μ:Measure
     ((bilinearEvaluation u v).integral_comp_comm hi).symm
   change atoms.diagonal U ob z u v-(∫θ,U.chartMean ob θ z ∂μ) u v=_
   rw [ev,atoms.diagonal_eq_read]
-  simp only [OriginalAngularAtoms.read,ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,
+  simp only [OriginalAngularAtoms.read,ContinuousLinearMap.sum_apply,_root_.smul_apply,
     smul_eq_mul]
 
 theorem ReachedGaussianPartition.charged_site_quadrature_regular
@@ -967,7 +967,7 @@ theorem ReachedGaussianPartition.grid_mean_prices_of_components (order p N grade
     rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
       (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  · simpa only [ContinuousLinearMap.sub_apply] using first
+  · simpa only [_root_.sub_apply] using first
   · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
       quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y-continuum o y u v
@@ -984,7 +984,7 @@ theorem ReachedGaussianPartition.grid_mean_prices_of_components (order p N grade
       have val:=congrArg (fun A:ChartForm Model=>A u v) strain
       change quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y=_ at val
-      dsimp only [expected,supplied,ContinuousLinearMap.sub_apply]
+      simp only [expected, supplied, _root_.sub_apply]
       exact congrArg (fun b:ℝ=>quarticPacketComponent e u v site.demand.val y-b-continuum o y u v) val
     change Nonempty (QuarticComponentJet supplied z k site.δ _)
     refine ⟨⟨V,vo,here,?_,?_⟩⟩

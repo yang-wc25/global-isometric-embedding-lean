@@ -452,7 +452,7 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
     (fun t ht=>(smFn.contDiffAt (opened.mem_nhds (stay ht))).differentiableAt (by simp))
     fee base hz
   exact bound.trans (mul_le_mul_of_nonneg_left (by simpa only [←dist_eq_norm] using
-    (show _root_.dist z y≤d from hz)) hC.le)
+    (show _root_.Dist.dist z y≤d from hz)) hC.le)
 
 /-- Fix the first-band budget for the relative frame estimate before any
 held value or terminal width. -/
@@ -570,7 +570,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
       let ref := fun z=>(firstJetNormal (fderiv ℝ G z)).starProjection.comp (actual y)
       let row := physicalMaterialShapeRow tensor σ G ref (fun _=>ContinuousLinearMap.id ℝ ObsOut)
@@ -579,7 +579,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
         N.frame=(fun z=>(ref z).comp (ContinuousLinearMap.id ℝ ObsOut+l (z-y)).adjoint) ∧
         ‖l‖≤Λ ∧ ‖fderiv ℝ field y‖≤tol+Kfast ∧ ∀ d:ℝ,0≤d → d≤1 → Metric.closedBall y d⊆O →
           (∀ z∈Metric.closedBall y d,‖fderiv ℝ N.frame z‖≤Q₁) ∧
-          ∀ z∈Metric.closedBall y d,‖N.frame z-N.frame y‖≤Q₁*_root_.dist z y := by
+          ∀ z∈Metric.closedBall y d,‖N.frame z-N.frame y‖≤Q₁*_root_.Dist.dist z y := by
   obtain ⟨Kfast,kp,priced⟩ := original_complete_first_pair_price (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
     (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (U:=U) (tensor:=tensor)
@@ -678,7 +678,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have paid : FullMetricRowJetPrice metric 1 K (normRow y) := (value.symm.trans eq₀) ▸ early
   have distance : ‖fderiv ℝ field y-fast‖≤tol := by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
+    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
   have firstAt : (one:ℝ)*‖fderiv ℝ field y‖≤tol+Kfast := by
     rw [show (one:ℝ)=1 by rfl,one_mul]
     calc _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
@@ -774,7 +774,7 @@ theorem reached_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Model)
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
       let ref := fun z=>(firstJetNormal (fderiv ℝ G z)).starProjection.comp (actual y)
       let row := physicalMaterialShapeRow tensor σ G ref (fun _=>ContinuousLinearMap.id ℝ ObsOut)
@@ -943,7 +943,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
       let ref := fun z=>(firstJetNormal (fderiv ℝ G z)).starProjection.comp (actual y)
       let row := physicalMaterialShapeRow tensor σ G ref (fun _=>ContinuousLinearMap.id ℝ ObsOut)
@@ -1155,7 +1155,7 @@ theorem reached_mtj_frame_on_sampled_band (flight : Bool := true) (basis₀ : Ba
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
       let ref := fun z=>(firstJetNormal (fderiv ℝ G z)).starProjection.comp (actual y)
       let row := physicalMaterialShapeRow tensor σ G ref (fun _=>ContinuousLinearMap.id ℝ ObsOut)
@@ -1237,7 +1237,7 @@ theorem reached_mtj_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Mode
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
       let ref := fun z=>(firstJetNormal (fderiv ℝ G z)).starProjection.comp (actual y)
       let row := physicalMaterialShapeRow tensor σ G ref (fun _=>ContinuousLinearMap.id ℝ ObsOut)
@@ -1313,7 +1313,7 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
       ∀ tol:ℝ,
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
@@ -1401,7 +1401,7 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
       ∀ tol:ℝ,
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
@@ -1447,7 +1447,7 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
     ⟨actualCost.1.trans acc,fun k hk x hx => (actualCost.2 k hk x hx).trans acc⟩
   have drift : ‖fderiv ℝ N.row y-fast‖≤tol := by
     rw [deriv,←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
+    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
   have center : ‖fderiv ℝ N.row y‖≤tol+Kfast := by
     calc
       _ = ‖(fderiv ℝ N.row y-fast)+fast‖ := by rw [sub_add_cancel]

@@ -410,7 +410,7 @@ theorem reached_forcing_plateau_on_feedback_lengths (basis₀ : Basis (Fin n) �
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
       let old:=originalModel₀ terminalWidth i a (centers i) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t:=b*Real.sqrt (state.amplitude^x)
@@ -423,7 +423,7 @@ theorem reached_forcing_plateau_on_feedback_lengths (basis₀ : Basis (Fin n) �
           2*t≤limit ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
             FullMetricRowJetPrice metric (J+513) K (N.row z) ∧ FullMeanReaderJetPrice metric (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -503,7 +503,7 @@ theorem reached_mtj_forcing_plateau (basis₀ : Basis (Fin n) ℝ Model)
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
       let old:=originalModel₀ terminalWidth i a (centers i) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t:=b*Real.sqrt (state.amplitude^x)
@@ -516,7 +516,7 @@ theorem reached_mtj_forcing_plateau (basis₀ : Basis (Fin n) ℝ Model)
           2*t≤limit ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
             FullMetricRowJetPrice metric (J+513) K (N.row z) ∧ FullMeanReaderJetPrice metric (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -596,7 +596,7 @@ theorem reached_mtj_forcing_plateau_on_sampled_band_with_orders (grades : PaidMa
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
       let old:=originalModel₀ terminalWidth i a (centers i) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         sampledFeedbackBand flight par x →
         let t:=b*Real.sqrt (state.amplitude^x)
@@ -609,7 +609,7 @@ theorem reached_mtj_forcing_plateau_on_sampled_band_with_orders (grades : PaidMa
           2*t≤limit ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
             FullMetricRowJetPrice metric (J+513) K (N.row z) ∧ FullMeanReaderJetPrice metric (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -691,7 +691,7 @@ theorem reached_mtj_forcing_plateau_on_sampled_band (flight : Bool := true) (bas
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
       let old:=originalModel₀ terminalWidth i a (centers i) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         sampledFeedbackBand flight par x →
         let t:=b*Real.sqrt (state.amplitude^x)
@@ -704,7 +704,7 @@ theorem reached_mtj_forcing_plateau_on_sampled_band (flight : Bool := true) (bas
           2*t≤limit ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
             FullMetricRowJetPrice metric (J+513) K (N.row z) ∧ FullMeanReaderJetPrice metric (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -777,7 +777,7 @@ theorem reached_mtj_forcing_plateau_with_motion (basis₀ : Basis (Fin n) ℝ Mo
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
       let old:=originalModel₀ terminalWidth i a (centers i) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t:=b*Real.sqrt (state.amplitude^x)
@@ -790,7 +790,7 @@ theorem reached_mtj_forcing_plateau_with_motion (basis₀ : Basis (Fin n) ℝ Mo
           2*t≤limit ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δ₁ ∧
             FullMetricRowJetPrice metric (J+513) K (N.row z) ∧ FullMeanReaderJetPrice metric (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -1198,7 +1198,7 @@ theorem local_chart_unit_bound (basis₀ : Basis (Fin n) ℝ Model) (chart : «�
   rw [show (extChartAt IM (chart i)) (e.symm (point z))=point z from back] at energy
   have b := (bounds _ old v).1
   rw [←energy,unit] at b
-  change _root_.dist v 0≤top
+  change _root_.Dist.dist v 0≤top
   rw [dist_zero_right]
   by_cases small : ‖v‖≤1
   · exact small.trans (le_max_left _ _)

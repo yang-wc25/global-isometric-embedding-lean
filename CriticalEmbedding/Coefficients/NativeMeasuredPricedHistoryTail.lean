@@ -683,7 +683,7 @@ theorem OriginalTerminalTemplates.first_gaussian_material_program
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
         (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → loss≤2*par.η →
         let exponent:=band-2*par.β-2*loss
@@ -803,7 +803,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_support_room
     OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y →
-    _root_.dist (N.row y,fderiv ℝ N.row y)
+    _root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -890,7 +890,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_template_room
     OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y →
-    _root_.dist (N.row y,fderiv ℝ N.row y)
+    _root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,

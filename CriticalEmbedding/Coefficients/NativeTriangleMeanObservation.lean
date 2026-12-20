@@ -395,8 +395,8 @@ theorem ReachedGaussianPartition.room_tensor_triangle_price (order p N J:ℕ) (o
       have charts (j:Fin (p+1)) (l:ℕ):=
         (stages j.val).own_tensor_chart R E₀ order j.val l C i (sub hz)
       simp only [slots,g,ReachedGaussianPartition.roomTriangleError,
-        ReachedGaussianPartition.integratedRoomForm,materialSlotForm_read,raw,ContinuousLinearMap.sub_apply,
-        ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply,smul_eq_mul,charts,u,v,stages,e]
+        ReachedGaussianPartition.integratedRoomForm,materialSlotForm_read,raw,_root_.sub_apply,
+        ContinuousLinearMap.sum_apply,_root_.smul_apply,smul_eq_mul,charts,u,v,stages,e]
     have less:=mul_le_mul_of_nonneg_left ((le_abs_self (fee ab)).trans
       (material_fee_le_sum (fun j=>|fee j|) (fun _=>abs_nonneg _) ab)) (pow_nonneg tn _)
     refine ⟨nonneg,?_⟩
@@ -452,8 +452,8 @@ private theorem ReachedGaussianPartition.observed_triangle_read (order p:ℕ) (C
   simp_rw [poly]
   ext u v
   change _ = (E₀.roomTriangleError R order p C par band i d (g z)) (fderiv ℝ g z u) (fderiv ℝ g z v)
-  simp only [ReachedGaussianPartition.roomTriangleError,ContinuousLinearMap.sub_apply,
-    ContinuousLinearMap.sum_apply,ContinuousLinearMap.smul_apply] <;> rfl
+  simp only [ReachedGaussianPartition.roomTriangleError,_root_.sub_apply,
+    ContinuousLinearMap.sum_apply,_root_.smul_apply] <;> rfl
 
 theorem ReachedGaussianPartition.observed_triangle_off (order p:ℕ) (C:ℝ) {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
@@ -939,7 +939,7 @@ theorem ReachedGaussianTarget.scaled_room_normal_source (order k J ν:ℕ) (C ga
     have coeff:metricRowCoefficient (N.metric y) (N.row y) (a • force y)=
         a • metricRowCoefficient (N.metric y) (N.row y) (force y):=by
       ext b
-      simp only [metricRowCoefficient,ContinuousLinearMap.comp_apply,ContinuousLinearMap.smul_apply]
+      simp only [metricRowCoefficient,ContinuousLinearMap.comp_apply,_root_.smul_apply]
     change a • (F i).field (e.symm y)=
       N.frame y ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).symm
         ((-1/2:ℝ) • metricRowCoefficient (N.metric y) (N.row y) (a • force y)))

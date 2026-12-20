@@ -404,7 +404,7 @@ local notation "jet₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg =>
 perturbation tube, for the actual rectangular frame and stress. -/
 def OriginalTerminalTemplates.JointHaarFloor (δ₁ strength₁ upper margin:ℝ) : Prop :=
   ∀ i side (a:book.Address i side),∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤upper →
       (∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖frame u‖) → ∀ v:Vg,‖v-a.mark.2‖≤r →
         margin≤(if side then (1:ℝ) else -1)*(a.jointColumn (registry:=book))
@@ -412,8 +412,8 @@ def OriginalTerminalTemplates.JointHaarFloor (δ₁ strength₁ upper margin:ℝ
 
 def OriginalTerminalTemplates.WholeHaarFloor (δ₁ strength₁ upper margin:ℝ) : Prop :=
   ∀ i side (a:book.Address i side),∀ stem:(HeldChartMark Model (n/20) × Vg) × (ObsOut→L[ℝ]ObsOut),
-    _root_.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
+    _root_.Dist.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤upper →
       (∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖frame u‖) → ∀ v:Vg,‖v-a.mark.2‖≤r →
         margin≤(if side then (1:ℝ) else -1)*(a.jointColumn (registry:=book))
@@ -423,8 +423,8 @@ def OriginalTerminalTemplates.WholeHaarFloor (δ₁ strength₁ upper margin:ℝ
 stress that selects the sheet. The frame may be arbitrarily ill-conditioned. -/
 def OriginalTerminalTemplates.PositiveColumnRatio (δ₁ upper V:ℝ) : Prop :=
   ∀ i (a:book.Address i true),∀ stem:(HeldChartMark Model (n/20) × Vg) × (ObsOut→L[ℝ]ObsOut),
-    _root_.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ → Surjective row →
+    _root_.Dist.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ → Surjective row →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤upper → ∀ v:Vg,‖v-a.mark.2‖≤r →
       let col:=(a.jointColumn (registry:=book)) ((stem,(row,jet)),frame)
       ‖col‖≤V*(col v)
@@ -448,9 +448,9 @@ theorem OriginalTerminalTemplates.whole_haar_floor (hr:0<r)
   let j:I := ⟨i,side,a.room⟩
   let p₀ : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
     ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-  have fits : _root_.dist (row,jet) (a.nominalJetPair book)≤δ₀ j :=
+  have fits : _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₀ j :=
     «near».trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)))
-  have distRaw : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤δ₀ j :=
+  have distRaw : _root_.Dist.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤δ₀ j :=
     max_le (move.trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)) )) fits
   exact (common j (Finset.mem_univ j)).trans (bound j a.center p₀ a.selected
     (stem,(row,jet)) distRaw frame upperBound lowerBound r hr le_rfl v tested
@@ -569,8 +569,8 @@ is selected, before making the one finite choice of anchors. -/
 def OriginalTerminalTemplates.WholeColumnTest (δ₁ upper:ℝ)
     (test:∀ (i:«ι») (side:Bool),book.Address i side→HaarParameter→Prop) : Prop :=
   ∀ i side (a:book.Address i side),∀ stem:HaarStem,
-    _root_.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
+    _root_.Dist.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤upper → test i side a ((stem,(row,jet)),frame)
 
 theorem OriginalTerminalTemplates.whole_column_restrict {δ₁ δ₂ upper:ℝ}
@@ -622,16 +622,16 @@ def OriginalTerminalTemplates.Address.GroundPairAt {side:Bool} (a:book.Address i
 selected pair test. All other directions can be discarded by the frame. -/
 def OriginalTerminalTemplates.TestedAngularHaarFloor (δ₁ upper gain margin:ℝ) : Prop :=
   ∀ i side (a:book.Address i side),∀ stem:HaarStem,
-    _root_.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ → Surjective row →
+    _root_.Dist.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ → Surjective row →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤upper → ∀ scale∈Ioc 0 r,
       a.GroundPairAtScale book ((stem,(row,jet)),frame) scale gain → ∀ v:Vg,‖v-a.mark.2‖≤r →
         margin≤(if side then (1:ℝ) else -1)*(a.jointColumnAtScale (registry:=book) scale) ((stem,(row,jet)),frame) v
 
 def OriginalTerminalTemplates.TestedHaarFloor (δ₁ upper gain margin:ℝ) (angularScale:ℝ:=r) : Prop :=
   ∀ i side (a:book.Address i side),∀ stem:HaarStem,
-    _root_.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
-    _root_.dist (row,jet) (a.nominalJetPair book)≤δ₁ → Surjective row →
+    _root_.Dist.dist stem (a.mark,a.action)≤δ₁ → ∀ (row:Vg→L[ℝ]ObsOut) (jet:Model→L[ℝ]Vg→L[ℝ]ObsOut),
+    _root_.Dist.dist (row,jet) (a.nominalJetPair book)≤δ₁ → Surjective row →
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤upper →
       a.GroundPairAtScale book ((stem,(row,jet)),frame) angularScale gain → ∀ v:Vg,‖v-a.mark.2‖≤r →
         margin≤(if side then (1:ℝ) else -1)*(a.jointColumnAtScale (registry:=book) angularScale) ((stem,(row,jet)),frame) v
@@ -720,12 +720,12 @@ theorem OriginalTerminalTemplates.tested_angular_haar_floor_of_gaussian
   let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
   have hC:‖row-(a.nominalJetPair book).1‖≤r:=by
     rw [←dist_eq_norm]
-    exact (le_max_left (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
+    exact (le_max_left (_root_.Dist.dist row (a.nominalJetPair book).1)
+      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   have hD:‖jet-(a.nominalJetPair book).2‖≤r:=by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
+    exact (le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
+      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   let sg:ℝ:=if side then 1 else -1
   have node:=T.haar_box a.center live a.selected stem (move.trans small) row hC jet hD q₀ qNear
     sg (by simpa only [sg,sub_self,abs_zero] using T.positive.le)
@@ -791,12 +791,12 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
   let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
   have hC:‖row-(a.nominalJetPair book).1‖≤r:=by
     rw [←dist_eq_norm]
-    exact (le_max_left (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
+    exact (le_max_left (_root_.Dist.dist row (a.nominalJetPair book).1)
+      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   have hD:‖jet-(a.nominalJetPair book).2‖≤r:=by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist row (a.nominalJetPair book).1)
-      (_root_.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
+    exact (le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
+      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
   have stressNear:‖q₀-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r:=by
     rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
     exact qNear
@@ -909,7 +909,7 @@ theorem OriginalTerminalTemplates.whole_uniform_angular_haar_jets (hr:0<r)
   let j:I:=⟨i,side,a.room⟩
   let anchor:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=
     ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-  have close:_root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j:=
+  have close:_root_.Dist.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j:=
     (max_le move «near»).trans ((min_le_right r dd).trans (small j (Finset.mem_univ j)))
   exact (atJet j scale hscale a.center anchor a.selected (stem,(row,jet)) close frame fit k hk).trans (bounds j)
 
@@ -944,7 +944,7 @@ theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
     let j:I := ⟨i,side,a.room⟩
     let anchor : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
       ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-    have close : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j :=
+    have close : _root_.Dist.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j :=
       (max_le move «near»).trans (shrink j)
     obtain ⟨up,lo⟩ := bounds j a.center anchor a.selected (stem,(row,jet)) close frame fit
     refine ⟨fun scale hs' => (up scale hs').trans (capped j),?_⟩
@@ -959,7 +959,7 @@ theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
     let j:I := ⟨i,side,a.room⟩
     let anchor : a.room.val.core ×ˢ orthogonalOutputActions ObsOut :=
       ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-    have close : _root_.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j :=
+    have close : _root_.Dist.dist (stem,(row,jet)) ((a.mark,a.action),a.nominalJetPair book)≤d j :=
       (max_le move «near»).trans (shrink j)
     exact (atJet j a.center anchor a.selected (stem,(row,jet)) close frame fit k hk).trans (M j)
 
@@ -1060,7 +1060,7 @@ theorem OriginalTerminalTemplates.material_haar_room_of_addresses
   let rad (u:S) := min (originalRad u) (r-‖u.val-(addr u).mark.2‖)
   have radPos (u:S) : 0<rad u := lt_min (originalBox u).1 (sub_pos.mpr (centerNear u))
   have stressNear (u:S) (w:Vg) (hw:w∈Metric.ball u.val (rad u)) : ‖w-(addr u).mark.2‖≤r := by
-    have step : _root_.dist w u.val<r-‖u.val-(addr u).mark.2‖ :=
+    have step : _root_.Dist.dist w u.val<r-‖u.val-(addr u).mark.2‖ :=
       (Metric.mem_ball.mp hw).trans_le (min_le_right _ _)
     have tri := dist_triangle w u.val (addr u).mark.2
     rw [dist_eq_norm w (addr u).mark.2,dist_eq_norm u.val (addr u).mark.2] at tri
@@ -1161,7 +1161,7 @@ theorem OriginalTerminalTemplates.reached_material_haar_room
     (hits:OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place)
       (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields)
       (spray:=spray) j₀ basis₀ met eb chart laws bodies r i x hx N y)
-    («near»:_root_.dist (N.row y,fderiv ℝ N.row y)
+    («near»:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -1208,7 +1208,7 @@ theorem OriginalTerminalTemplates.HaarTrace.priced_column
     {P:MaterialHaarRoom (laws i) (bodies i) N y} (trace:book.HaarTrace hx stamp kernel frames P)
     (δ₁ framePrice:ℝ) (J:ℕ) (price:ℝ) (early:book.JointHaarPrice δ₁ framePrice J price)
     (j:Fin P.count) (z:Model) (stress:N.stress=j₀) (metric:N.metric z=met)
-    (close:_root_.dist (N.row z,fderiv ℝ N.row z) ((trace.address j).nominalJetPair book)≤δ₁)
+    (close:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) ((trace.address j).nominalJetPair book)≤δ₁)
     (frame:‖N.frame z‖≤framePrice) :
     let a := trace.address j
     ‖N.primaryColumn z (compactMaterialHaar (bodies i (P.sheet j) (P.arity j))
@@ -1228,7 +1228,7 @@ theorem OriginalTerminalTemplates.HaarTrace.unit_floor
     {P:MaterialHaarRoom (laws i) (bodies i) N y} (trace:book.HaarTrace hx stamp kernel frames P)
     (δ₁ strength₁ upper γ:ℝ) (early:book.JointHaarFloor δ₁ strength₁ upper γ)
     (stress:N.stress=j₀) (metric:N.metric y=met)
-    (close:∀ j,_root_.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁)
+    (close:∀ j,_root_.Dist.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁)
     (upperBound:‖N.frame y‖≤upper) (lowerBound:∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖N.frame y u‖) :
     ∀ v∈(N.row y).ker,unitAt v → ∃ j,γ≤(P.menu y P.atCenter).column j v := by
   intro v null unit
@@ -1259,7 +1259,7 @@ theorem OriginalTerminalTemplates.coordinate_haar_floor
     ∀ {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
       (N:NormalMeanChart Vg qFrame F₁ e₁ σ₁) (y:Model) (P:MaterialHaarRoom (laws i) (bodies i) N y)
       (trace:book.HaarTrace hx stamp kernel frames P),N.stress=j₀ → N.metric y=met →
-      (∀ j,_root_.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁) →
+      (∀ j,_root_.Dist.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁) →
       ‖N.frame y‖≤upper → (∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖N.frame y u‖) →
       ∀ u:CriticalEmbedding.E n,‖u‖=1→∃ j,γ≤ inner ℝ (P.vector y j) u := by
   obtain ⟨γ,hγ,cost⟩ := original_cutoff_coordinate_margin_all (atlas:=atlas) basis₀ j₀ g chart charts
@@ -1371,7 +1371,7 @@ theorem OriginalTerminalTemplates.HaarTrace.reached_prices
     (all:book.JointHaarPrice δ₁ upper J M₀)
     (stress:N.stress=j₀) (metric:N.metric y=met) (upperBound:‖N.frame y‖≤upper)
     (lowerBound:∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖N.frame y u‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -1384,7 +1384,7 @@ theorem OriginalTerminalTemplates.HaarTrace.reached_prices
         ‖iteratedFDeriv ℝ k (adr.jointColumn (registry:=book))
           (((adr.mark,adr.action),(N.row y,fderiv ℝ N.row y)),N.frame y)‖≤M₀ := by
   have «near» (j:Fin P.count) :
-      _root_.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁ := by
+      _root_.Dist.dist (N.row y,fderiv ℝ N.row y) ((trace.address j).nominalJetPair book)≤δ₁ := by
     rw [trace.reached_nominal_pair (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)

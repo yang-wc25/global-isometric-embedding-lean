@@ -412,7 +412,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_jet_at
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (upper:ℝ) (J:ℕ) (price:ℝ) (paid:book.GaussianJets δ₁ upper J price)
-    (z:Model) (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁)
+    (z:Model) (close:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁)
     (frame:‖N.frame z‖≤upper) (j:Fin P.count) (scale:ℝ) (hs:scale∈Icc 0 r)
     (θ:NativeMarkSource 96 (P.arity j)) (member:θ∈bodies i (P.sheet j) (P.arity j)) :
     let a:=anchors.frozen (menu.index j).val
@@ -423,9 +423,9 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_jet_at
   obtain ⟨t,ht,pair⟩:=registered j
   let live:=anchors.matched l t ht
   let stem:=(a.mark,a.action)
-  have move:_root_.dist stem (live.mark,live.action)≤δ₁:=
+  have move:_root_.Dist.dist stem (live.mark,live.action)≤δ₁:=
     ((anchors.family i true l.1).stem_near l.2 t ht).le.trans (by linarith only [δpos])
-  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁:=by
+  have fits:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁:=by
     rw [show live.nominalJetPair book=nominal from pair]
     exact close
   exact paid i true live stem move (N.row z) (fderiv ℝ N.row z) fits (N.frame z) frame scale hs
@@ -440,7 +440,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_window
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (positive:∀ v:Vg,v≠0→0<met v v) (z:Model) (hz:z∈N.domain)
-    (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (close:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (j:Fin P.count) :
     let a:=anchors.frozen (menu.index j).val
     ∃ U,IsOpen U ∧ ContDiffOn ℝ ∞ (a.gaussianRaw book) U ∧
@@ -461,9 +461,9 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_window
     ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut))=>w.2.1) ⁻¹' {C | Surjective C} ∩
       Metric.ball ((live.mark,live.action),live.nominalJetPair book) r
   obtain ⟨opened,og,rg,works,marked⟩:=live.gaussian_guard_domain book
-  have move:_root_.dist stem (live.mark,live.action)<δ₁:=
+  have move:_root_.Dist.dist stem (live.mark,live.action)<δ₁:=
     ((anchors.family i true l.1).stem_near l.2 t ht).trans_le (by linarith only [δpos])
-  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁:=by
+  have fits:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁:=by
     rw [show live.nominalJetPair book=nominal from pair]
     exact close
   have inO:frozen_mean_jet N stem z∈O:=
@@ -478,7 +478,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_at
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (positive:∀ v:Vg,v≠0→0<met v v) (z:Model) (hz:z∈N.domain)
-    (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (close:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (j:Fin P.count) (scale:ℝ) (hs:scale∈Icc 0 r) (θ:NativeMarkSource 96 (P.arity j))
     (member:θ∈bodies i (P.sheet j) (P.arity j)) :
     let a:=anchors.frozen (menu.index j).val
@@ -502,7 +502,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (positive:∀ v:Vg,v≠0→0<met v v) (metric:N.metric=fun _=>met)
     (j:Fin P.count) (source:nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j))
-    (z:Model) (hz:z∈N.domain) (close:_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (z:Model) (hz:z∈N.domain) (close:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (upper:ℝ) (frame:‖N.frame z‖≤upper) (degree slots m:ℕ)
     (rule:NativeFixedMomentPacket P.arity degree slots)
     (price:ℝ) (nonneg:0≤price) (paid:book.GaussianJets δ₁ upper (degree+1+m) price)
@@ -584,7 +584,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (positive:∀v:Vg,v≠0→0<met v v) (metric:N.metric=fun _=>met)
     (j:Fin P.count) (source:nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j))
-    (c:Model) (hc:c∈N.domain) (close:_root_.dist (N.row c,fderiv ℝ N.row c) nominal<δ₁)
+    (c:Model) (hc:c∈N.domain) (close:_root_.Dist.dist (N.row c,fderiv ℝ N.row c) nominal<δ₁)
     (upper:ℝ) (frame:‖N.frame c‖≤upper) (degree slots m:ℕ)
     (rule:NativeFixedMomentPacket P.arity degree slots)
     (price:ℝ) (paid:book.GaussianJets δ₁ upper (degree+1+m) price)
@@ -668,7 +668,7 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow
   opened : IsOpen domain
   center : y∈domain
   subset : domain⊆P.window
-  row_near : ∀ z∈domain,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁
+  row_near : ∀ z∈domain,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁
   frame_bound : ∀ z∈domain,‖N.frame z‖≤upper
   regular : ContDiffOn ℝ ∞ (P.templateRaw (menu.slots anchors hx stamp kernel frames)) domain
   cost : ∀ z∈domain,‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖≤rawCost
@@ -676,7 +676,7 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow
     let raw:=P.templateRaw (menu.slots anchors hx stamp kernel frames) z a
     ∃ j,γ≤ inner ℝ (raw.2.1 (raw.1 j)) u
   hull : ∀ z∈domain,Metric.closedBall (0:CriticalEmbedding.E n) γ⊆convexHull ℝ (range (P.vector z))
-  accept : ∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁ →
+  accept : ∀ z∈P.window,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁ →
     ‖N.frame z‖<upper → ‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖<rawCost →
     (∀ j,‖P.vector z j-P.vector y j‖<γ) → z∈domain
 
@@ -691,7 +691,7 @@ def OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindow
     ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,
       ∃ member:observer∈(anchors.family i true l.1).window l.2,
         let live:=anchors.matched l observer member
-        ∀ z∈P.window,_root_.dist (frozen_mean_jet N (frozen.mark,frozen.action) z)
+        ∀ z∈P.window,_root_.Dist.dist (frozen_mean_jet N (frozen.mark,frozen.action) z)
             ((live.mark,live.action),live.nominalJetPair book)<r
 
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window
@@ -705,7 +705,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw
   obtain ⟨observer,member,pair⟩:=common j
   refine ⟨observer,member,?_⟩
   intro live z hz
-  have move:_root_.dist (frozen.mark,frozen.action) (live.mark,live.action)<δ₁:=
+  have move:_root_.Dist.dist (frozen.mark,frozen.action) (live.mark,live.action)<δ₁:=
     ((anchors.family i true l.1).stem_near l.2 observer member).trans_le
       (by linarith only [δpos])
   have price:=W.row_near z (whole.symm ▸ hz)
@@ -788,7 +788,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.coefficient_joint_price
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (positive:∀ w:Vg,w≠0→0<met w w) (metric:N.metric=(fun _=>met))
     {Z:Set Model} (inside:Z⊆N.domain)
-    (close:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (close:∀ z∈Z,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (upper:ℝ) (boundedFrame:∀ z∈Z,‖N.frame z‖≤upper)
     (v:{t:ℝ // 0<t}) (small:(v:ℝ)≤1) (J:ℕ) (R R₁ S price:ℝ) (hp:0≤price)
     (paid:book.GaussianJets δ₁ upper J price)
@@ -825,9 +825,9 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.coefficient_joint_price
       Metric.ball ((addr.mark,addr.action),addr.nominalJetPair book) r
   obtain ⟨opened,og,regular,works,guard⟩:=addr.gaussian_guard_domain book
   have raw (z:Model) (hz:z∈Z):frozen_mean_jet N stem z∈O:=by
-    have move:_root_.dist stem (addr.mark,addr.action)<δ₁:=
+    have move:_root_.Dist.dist stem (addr.mark,addr.action)<δ₁:=
       ((anchors.family i true slot.1).stem_near slot.2 live zmem).trans_le (by linarith only [δpos])
-    have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (addr.nominalJetPair book)<δ₁:=by
+    have fits:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (addr.nominalJetPair book)<δ₁:=by
       rw [show addr.nominalJetPair book=nominal from pair]
       exact close z hz
     exact ⟨N.onto z (inside hz),(max_lt_iff.mpr ⟨move,fits⟩).trans_le δsmall⟩
@@ -875,7 +875,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.common_coefficient_price
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (positive:∀ w:Vg,w≠0→0<met w w) (metric:N.metric=(fun _=>met))
     {Z:Set Model} (inside:Z⊆N.domain)
-    (close:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    (close:∀ z∈Z,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (upper:ℝ) (boundedFrame:∀ z∈Z,‖N.frame z‖≤upper)
     (v:{t:ℝ // 0<t}) (small:(v:ℝ)≤1) (J:ℕ) (R R₁ S price:ℝ) (hp:0≤price)
     (paid:book.GaussianJets δ₁ upper J price)
@@ -904,7 +904,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian_bounds
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (upper λ value:ℝ) (paid:book.GaussianBounds δ₁ upper λ value)
     (z:Model) (metric:N.metric z=met)
-    («near»:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
+    («near»:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
     (j:Fin P.count) (scale:ℝ) (hscale:scale∈Icc 0 r) (θ:bodies i (P.sheet j) (P.arity j)) (d:ℝ) :
     let mark:=P.sheetPolynomial j 1 (z,(P.original j).offset z+scale • θ.val) d
     (∀ u:Model,λ*‖u‖^2≤mark.damping u u) ∧
@@ -915,9 +915,9 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian_bounds
   obtain ⟨t,ht,pair⟩:=registered j
   let live:=anchors.matched l t ht
   let stem:=(fixed.mark,fixed.action)
-  have move:_root_.dist stem (live.mark,live.action)≤δ₁:=
+  have move:_root_.Dist.dist stem (live.mark,live.action)≤δ₁:=
     ((anchors.family i true l.1).stem_near l.2 t ht).le.trans (by linarith only [δpos])
-  have fits:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁:=by
+  have fits:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁:=by
     rw [show live.nominalJetPair book=nominal from pair]
     exact «near»
   obtain ⟨u,_,actual⟩:=menu.sheet_gaussian anchors hx stamp kernel frames j z metric θ
@@ -939,7 +939,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.raw_bound_at
     (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
     (upper M₀ K:ℝ) (paid:book.WholeHaarPrice δ₁ upper 0 M₀ angularScale)
     (z:Model) (hz:z∈P.window) (stress:N.stress=j₀) (metric:N.metric z=met)
-    («near»:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
+    («near»:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁) (frame:‖N.frame z‖≤upper)
     (inverse:‖metricKernelProjection met (N.row z)‖≤K) :
     ‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖≤max M₀ (max (‖met.symm.toContinuousLinearMap‖*K) 1) := by
   apply P.templateRaw_bound _ z hz M₀ (‖met.symm.toContinuousLinearMap‖*K)
@@ -949,9 +949,9 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.raw_bound_at
     let live:=anchors.matched l p member
     let fixed:=anchors.frozen l
     let stem:=(fixed.mark,fixed.action)
-    have move:_root_.dist stem (live.mark,live.action)≤δ₁ :=
+    have move:_root_.Dist.dist stem (live.mark,live.action)≤δ₁ :=
       ((anchors.family i true l.1).stem_near l.2 p member).le.trans (by linarith only [δpos])
-    have rowNear:_root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁ := by
+    have rowNear:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)≤δ₁ := by
       rw [show live.nominalJetPair book=nominal from eqn]
       exact «near»
     rw [menu.joint_column_at_scale anchors hx stamp kernel frames j z hz stress metric]
@@ -971,7 +971,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices_of_jet
     (metric:EqOn N.metric (fun _=>met) N.domain)
     {Z:Set Model} (obs:Z⊆P.window) (v:{t:ℝ // 0<t}) (J:ℕ) (R R₁ S K price upper:ℝ)
     (hK:0≤K) (hp:0≤price) (all:book.WholeHaarPrice δ₁ upper J price angularScale)
-    («near»:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Z,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (framesPaid:∀ z∈Z,‖N.frame z‖≤upper) (rowPaid:WeightedJetBound J v Z N.row R)
     (derivativePaid:WeightedJetBound J v Z (fderiv ℝ N.row) R₁)
     (framePaid:WeightedJetBound J v Z N.frame S)
@@ -995,9 +995,9 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices_of_jet
   let live:=anchors.matched l z₀ member
   let fixed:=anchors.frozen l
   let stem:=(fixed.mark,fixed.action)
-  have move : _root_.dist stem (live.mark,live.action)<δ₁ :=
+  have move : _root_.Dist.dist stem (live.mark,live.action)<δ₁ :=
     (A.stem_near l.2 z₀ member).trans_le (by linarith only [δpos])
-  have close (z:Model) (hz:z∈Z) : _root_.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁ := by
+  have close (z:Model) (hz:z∈Z) : _root_.Dist.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁ := by
     rw [show live.nominalJetPair book=nominal from registeredPair]
     exact «near» z hz
   have actual := live.spatial_column_price_at_scale book N angularScale
@@ -1037,7 +1037,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices
     (metric:EqOn N.metric (fun _=>met) N.domain)
     {Z:Set Model} (obs:Z⊆P.window) (v:{t:ℝ // 0<t}) (J:ℕ) (R S K price upper:ℝ)
     (hK:0≤K) (hp:0≤price) (all:book.WholeHaarPrice δ₁ upper J price)
-    («near»:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Z,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (framesPaid:∀ z∈Z,‖N.frame z‖≤upper) (rowPaid:WeightedJetBound (J+1) v Z N.row R)
     (framePaid:WeightedJetBound J v Z N.frame S)
     (inverse:∀ z∈Z,FullMeanReaderJetPrice met J K (N.row z)) :
@@ -1228,7 +1228,7 @@ theorem OriginalTerminalTemplates.Anchors.original_window_stress_margins
     apply read i (e.symm z) member here
     simpa only [v,q',χ,LinearEquiv.symm_apply_apply] using unit
   have dualNeg:c*‖-v‖≤N₁.metric z (-v) (-v):=by
-    simpa only [norm_neg,map_neg,ContinuousLinearMap.neg_apply,neg_neg] using dual
+    simpa only [norm_neg,map_neg,_root_.neg_apply,neg_neg] using dual
   obtain ⟨j,hj⟩:=W.integral_of_riesz_floor anchors hx' mark K bases z hz v inside live c cpos γpos.le dual
   obtain ⟨k,hk⟩:=W.integral_of_riesz_floor anchors hx' mark K bases z hz (-v)
     ((N₁.row z).ker.neg_mem inside) (neg_ne_zero.mpr live) c cpos γpos.le dualNeg
@@ -1253,7 +1253,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.contains
     {nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)} {upper rawCost γ:ℝ}
     (W:menu.TemplateWindow anchors hx stamp kernel frames nominal upper rawCost γ)
     (B:Set Model) (inside:B⊆P.window)
-    («near»:∀ z∈B,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈B,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈B,‖N.frame z‖<upper)
     (raw:∀ z∈B,‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖<rawCost)
     (small:∀ z∈B,∀ j,‖P.vector z j-P.vector y j‖<γ) : B⊆W.domain :=
@@ -1273,8 +1273,8 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
     (onto:∀ C:Vg→L[ℝ]ObsOut,‖C-nominal.1‖<δ₁→Surjective C)
     (read:∀ C:Vg→L[ℝ]ObsOut,‖C-nominal.1‖<δread→Surjective C ∧ FullMeanReaderJetPrice met 1 K C)
     (z:Model) (hz:z∈P.window) (stress:N.stress=j₀) (my:N.metric y=met) (mz:N.metric z=met)
-    (withinY:_root_.dist (N.row y,fderiv ℝ N.row y) nominal≤δ₁/2)
-    (withinZ:_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2)
+    (withinY:_root_.Dist.dist (N.row y,fderiv ℝ N.row y) nominal≤δ₁/2)
+    (withinZ:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2)
     (readY:‖N.row y-nominal.1‖<δread) (readZ:‖N.row z-nominal.1‖<δread)
     (fy:‖N.frame y‖≤upper) (fz:‖N.frame z‖≤upper)
     (drow:‖N.row z-N.row y‖≤η) (djet:‖fderiv ℝ N.row z-fderiv ℝ N.row y‖≤η)
@@ -1288,16 +1288,16 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
   let fixed:=anchors.frozen l
   let stem:=(fixed.mark,fixed.action)
   have eqn:live.nominalJetPair book=nominal:=eq
-  have stemClose:_root_.dist stem (live.mark,live.action)≤δ₁:=
+  have stemClose:_root_.Dist.dist stem (live.mark,live.action)≤δ₁:=
     (A.stem_near l.2 p hw).le.trans (by linarith only [δpos])
-  have inside (u:Model) («near»:_root_.dist (N.row u,fderiv ℝ N.row u) nominal≤δ₁/2) :
+  have inside (u:Model) («near»:_root_.Dist.dist (N.row u,fderiv ℝ N.row u) nominal≤δ₁/2) :
       ‖N.row u-(live.nominalJetPair book).1‖≤δ₁/2 ∧
         ‖fderiv ℝ N.row u-(live.nominalJetPair book).2‖≤δ₁/2 := by
     rw [eqn]
-    exact ⟨by simpa only [dist_eq_norm] using (le_max_left (_root_.dist (N.row u) nominal.1)
-      (_root_.dist (fderiv ℝ N.row u) nominal.2)).trans «near»,
-      by simpa only [dist_eq_norm] using (le_max_right (_root_.dist (N.row u) nominal.1)
-        (_root_.dist (fderiv ℝ N.row u) nominal.2)).trans «near»⟩
+    exact ⟨by simpa only [dist_eq_norm] using (le_max_left (_root_.Dist.dist (N.row u) nominal.1)
+      (_root_.Dist.dist (fderiv ℝ N.row u) nominal.2)).trans «near»,
+      by simpa only [dist_eq_norm] using (le_max_right (_root_.Dist.dist (N.row u) nominal.1)
+        (_root_.Dist.dist (fderiv ℝ N.row u) nominal.2)).trans «near»⟩
   have cy:=inside y withinY
   have cz:=inside z withinZ
   have buyer:=T.anchored_column_oscillation pos haar compact δpos δsmall A l.2 p hw angularScale
@@ -1307,7 +1307,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
       live.jointColumnAtScale (registry:=book) angularScale (frozen_mean_host N stem y)‖≤price*η:=by
     apply buyer
     intro C hC D₁ hD b hb
-    have nearCD:_root_.dist (C,D₁) (live.nominalJetPair book)≤δ₁ :=
+    have nearCD:_root_.Dist.dist (C,D₁) (live.nominalJetPair book)≤δ₁ :=
       max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)
     exact (one i true live stem stemClose C D₁ nearCD b hb).2 1 le_rfl
   let col (u:Model):=N.primaryColumn u (P.sheetLaw j) (P.mark j u)
@@ -1315,7 +1315,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
       col u=live.jointColumnAtScale (registry:=book) angularScale (frozen_mean_host N stem u):=by
     rw [show col u=(P.menu u hu).column j from (P.menu_column u hu j).symm]
     exact menu.joint_column_at_scale anchors hx stamp kernel frames j u hu stress hm
-  have centerNear:_root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁:=by
+  have centerNear:_root_.Dist.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁:=by
     rw [eqn]
     exact withinY.trans (half_le_self δpos.le)
   have basePrice:‖col y‖≤M₀:=by
@@ -1347,11 +1347,11 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.contains_of_co
     (onto:∀ C:Vg→L[ℝ]ObsOut,‖C-nominal.1‖<δ₁→Surjective C)
     (reader:∀ C:Vg→L[ℝ]ObsOut,‖C-nominal.1‖<δread→Surjective C ∧ FullMeanReaderJetPrice met 1 K₁ C)
     (price₀:∀ z∈Z,‖metricKernelProjection met (N.row z)‖≤K₀)
-    («near»:∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2)
+    («near»:∀ z∈Z,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2)
     (rowIn:∀ z∈Z,‖N.row z-nominal.1‖<δread) (frame:∀ z∈Z,‖N.frame z‖<upper)
     (motion:∀ z∈Z,‖N.row z-N.row y‖≤η ∧ ‖fderiv ℝ N.row z-fderiv ℝ N.row y‖≤η ∧ ‖N.frame z-N.frame y‖≤η)
     (fits:(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ) : Z⊆W.domain := by
-  have fullNear z (hz:z∈Z):_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁:=
+  have fullNear z (hz:z∈Z):_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁:=
     («near» z hz).trans_lt (half_lt_self δpos)
   apply W.contains anchors hx stamp kernel frames Z inside fullNear frame
   · intro z hz
@@ -1374,7 +1374,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_
     (paid:book.WholeHaarPrice δ₁ upper 0 M₀)
     (stress:N.stress=j₀) (metric:EqOn N.metric (fun _=>met) N.domain)
     (s:ℝ) (hs:0≤s) (inside:Metric.closedBall y s⊆P.window)
-    («near»:∀ z∈Metric.closedBall y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Metric.closedBall y s,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈Metric.closedBall y s,‖N.frame z‖<upper)
     (inverse:∀ z∈Metric.closedBall y s,‖metricKernelProjection met (N.row z)‖≤K)
     (w:{t:ℝ // 0<t}) (fee:ℝ)
@@ -1413,7 +1413,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_
     (compact:∀ l k,IsCompact (bodies i l k)) (stress:N.stress=j₀)
     (metric:EqOn N.metric (fun _=>met) N.domain)
     (s:ℝ) (hs:0≤s) (inside:Metric.closedBall y s⊆P.window)
-    («near»:∀ z∈Metric.closedBall y s,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈Metric.closedBall y s,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈Metric.closedBall y s,‖N.frame z‖<upper)
     (w:{t:ℝ // 0<t}) (R R₁ S price:ℝ) (hK:0≤K) (hp:0≤price)
     (value:book.WholeHaarPrice δ₁ upper 0 M₀) (derivative:book.WholeHaarPrice δ₁ upper 1 price)
@@ -1436,7 +1436,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)) (upper A B γ:ℝ)
-    («near»:_root_.dist (N.row y,fderiv ℝ N.row y) nominal<δ₁)
+    («near»:_root_.Dist.dist (N.row y,fderiv ℝ N.row y) nominal<δ₁)
     (frame:‖N.frame y‖<upper) (hγ:0<γ)
     (floor:∀ u:CriticalEmbedding.E n,‖u‖=1→∃ j,γ≤ inner ℝ (P.vector y j) u)
     (columns:∀ j,‖(P.menu y P.atCenter).column j‖≤A)
@@ -1462,7 +1462,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
   have vec:ContDiffOn ℝ ∞ P.vector W₂:=(contDiffOn_pi.mpr P.vector_smooth).mono sub₂
   have op:IsOpen W:=(vec.sub contDiffOn_const).continuousOn.isOpen_inter_preimage op₂ Metric.isOpen_ball
   have sub:W⊆P.window:=inter_subset_left.trans sub₂
-  have accept (z:Model) (hz:z∈P.window) (jump:_root_.dist (shape z) nominal<δ₁)
+  have accept (z:Model) (hz:z∈P.window) (jump:_root_.Dist.dist (shape z) nominal<δ₁)
       (fc:‖N.frame z‖<upper) (raw:‖P.templateRaw slots z‖<Mraw)
       (small:∀ j,‖P.vector z j-P.vector y j‖<γ/2) : z∈W := by
     have delta:‖P.vector z-P.vector y‖<γ/2:=(pi_norm_lt_iff (half_pos hγ)).mpr small

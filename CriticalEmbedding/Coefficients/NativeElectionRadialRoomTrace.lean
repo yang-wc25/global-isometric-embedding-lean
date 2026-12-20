@@ -441,7 +441,7 @@ def OriginalRadialRoomTrace
             ∀zref∈K,z.val∈K → ∀transition:Model→L[ℝ]Model,
               let target := α • old.frequency (zref,old.offset zref+P.samplingRadius • key.val)
               ‖mark.frequency.comp transition-target.comp transition‖≤
-                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.dist z.val zref)*‖transition‖
+                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.Dist.dist z.val zref)*‖transition‖
 
 theorem OriginalRadialRoomTrace.to_unregistered
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
@@ -493,7 +493,7 @@ theorem OriginalRadialRoomTrace.address_frequency_at_reference
             R.packet.PolynomialGaussianBounds a rate value→R.packet.JointCoefficientPrice J v K fee→
           ∀c∈K,∀z∈K,∀C Z:Model→L[ℝ]Model,
             ‖((G.menu (labels j)).mark θ (d,c)).frequency.comp C-(target z).comp Z‖≤
-              (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+              (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,_,normal,_,window,_,_,fields⟩:=trace
   refine ⟨y,N,P,hx,stamp,kernel,frame,menu,labels,?_,window,?_⟩
   · cases keepRegistration
@@ -551,7 +551,7 @@ theorem OriginalRadialRoomTrace.address_frequency_on_window
             (∀K⊆R.packet.window,R.packet.JointCoefficientPrice J v K fee)→
           ∀C Z:Model→L[ℝ]Model,
             ‖((G.menu (labels j)).mark θ (d,c)).frequency.comp C-(direction z).comp Z‖≤
-              (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+              (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,_,normal,_,window,_,_,fields⟩:=trace
   refine ⟨y,N,P,hx,stamp,kernel,frame,menu,labels,normal,window,receipt.2.1,?_⟩
   have convex:Convex ℝ R.packet.window:=by rw [window]; exact receipt.2.2
@@ -612,7 +612,7 @@ theorem OriginalRadialRoomTrace.live_sheet_at_reference
       ∃take:nativeRadialBodies (bodies i) (R.packet.sheet j) (R.packet.arity j)≃ᵐnativeRadialBody K,
         MeasurePreserving take (R.packet.sheetLaw j) (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
         ∀z∈R.packet.window,
-          Surjective (field z).2.1 ∧ _root_.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
+          Surjective (field z).2.1 ∧ _root_.Dist.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
           let frequency:=fun θ=>
             let t:=nativeRadialSourceSplit _ (take θ).val
             (1+a*(t.2+1/2)) • live.directionAt (book:=book) (field z) a t.1
@@ -624,7 +624,7 @@ theorem OriginalRadialRoomTrace.live_sheet_at_reference
             ∀c∈R.active,∀C Z:Model→L[ℝ]Model,
               ‖(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency.comp C-
                 (frequency (R.packet.key j θ)).comp Z‖≤
-                (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖ := by
+                (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖ := by
   obtain ⟨y,N,P,hx,stamp,kernel,frames,menu,labels,normal,window,registered,fields⟩:=
     trace.address_frequency_on_window (anchors:=anchors)
   subst N
@@ -693,7 +693,7 @@ structure OriginalRadialSheetReading
   reference :
     let field:=fun z=>frozen_mean_jet R.normal (frozen.mark,frozen.action) z
     ∀z∈R.packet.window,
-      Surjective (field z).2.1 ∧ _root_.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
+      Surjective (field z).2.1 ∧ _root_.Dist.dist (field z) ((live.mark,live.action),live.nominalJetPair book)<r ∧
       let frequency:=fun θ=>
         let t:=nativeRadialSourceSplit _ (take θ).val
         (1+a*(t.2+1/2)) • live.directionAt (book:=book) (field z) a t.1
@@ -705,7 +705,7 @@ structure OriginalRadialSheetReading
         ∀c∈R.active,∀C Z:Model→L[ℝ]Model,
           ‖(((R.dividedGaussian part reg cc supplied order).menu j).mark θ (d,c)).frequency.comp C-
         (frequency (R.packet.key j θ)).comp Z‖≤
-        (fee/(v:ℝ)*_root_.dist c z)*‖C‖+value*‖C-Z‖
+        (fee/(v:ℝ)*_root_.Dist.dist c z)*‖C‖+value*‖C-Z‖
 
 noncomputable def OriginalRadialRoomTrace.registered_sheet
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
@@ -909,7 +909,7 @@ theorem OriginalRadialRoomTrace.sheet_kernel_dimension
       (mixedStressPencil j₀ (R.normal.row z) ξ).ker:=by
     ext u
     change mixedStressPencil j₀ (R.normal.row z) (α • ξ) u=0 ↔ mixedStressPencil j₀ (R.normal.row z) ξ u=0
-    simp only [map_smul,ContinuousLinearMap.smul_apply,smul_eq_zero,ray,false_or]
+    simp only [map_smul,_root_.smul_apply,smul_eq_zero,ray,false_or]
   rw [R.tensor_eq,equal,ker,dimension]
 
 

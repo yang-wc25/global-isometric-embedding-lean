@@ -729,7 +729,7 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_flight_program (charts :
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wavelength:«ι»→(ℕ⊕ℕ)→ℝ),
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
         smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wavelength

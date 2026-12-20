@@ -481,7 +481,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.relative_coordinate_margin
          _=inner ℝ (R y T) u*cap:=mul_comm _ _
   have back:‖R y-R z‖≤dR:=by rw [norm_sub_rev];exact change
   have err:inner ℝ (R y T) u-inner ℝ (R z T) u≤T v/(2*cap):=calc
-    _=inner ℝ ((R y-R z) T) u:=by rw [ContinuousLinearMap.sub_apply,inner_sub_left]
+    _=inner ℝ ((R y-R z) T) u:=by rw [_root_.sub_apply,inner_sub_left]
     _≤‖(R y-R z) T‖*‖u‖:=real_inner_le_norm _ _
     _≤dR*(V*(T v)):=by
       rw [unit,mul_one]
@@ -506,7 +506,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.relative_template_window
     (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut))
     (upper rawCost U V physical dR:ℝ) (hU:0<U) (hV:0≤V) (hp:0<physical) (hd:0≤dR)
     (unitPrice:∀ u:Vg,unitOn u → ‖u‖≤U) (my:N.metric y=met)
-    («near»:∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
+    («near»:∀ z∈P.window,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
     (frame:∀ z∈P.window,‖N.frame z‖≤upper)
     (rawBound:∀ z∈P.window,‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖≤rawCost)
     (reader:∀ z∈P.window,‖nativeMeanGraphRead N P.graph P.coordinates z-
@@ -782,7 +782,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_prices
     (first:book.WholeHaarFloor δ₁ strength₁ upper γ) (all:book.WholeHaarPrice δ₁ upper J M₀)
     (stress:N.stress=j₀) (metric:N.metric y=met) (upperBound:‖N.frame y‖≤upper)
     (lowerBound:∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖N.frame y u‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -808,13 +808,13 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_prices
     let live := anchors.matched l z₀ member
     let fixed := anchors.frozen l
     let stem := (fixed.mark,fixed.action)
-    have move : _root_.dist stem (live.mark,live.action)≤δ₁ :=
+    have move : _root_.Dist.dist stem (live.mark,live.action)≤δ₁ :=
       (A.stem_near l.2 z₀ member).le.trans (by linarith only [δpos])
     have real := OriginalTerminalTemplates.Address.reached_registered_pair (width:=width) (pulseWidth:=pulseWidth)
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
-    have «near» : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
+    have «near» : _root_.Dist.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
       rw [real]
       exact close
     have fits : ‖v-live.mark.2‖≤r := by
@@ -860,7 +860,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales
     {n₁ p₁:ℕ} (F₀:OldFrame n₁ p₁ qFrame)
     (spare:∀ k:Rnormal,F₀.kind (names.symm (.inr (.inr k)))≠.ordinary)
     (phys:∀ v:ObsOut,‖terminalNonordinaryProjection F₀ v‖≤‖N.frame y v‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -880,13 +880,13 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales
   let live := anchors.matched l z₀ member
   let fixed := anchors.frozen l
   let stem := (fixed.mark,fixed.action)
-  have move : _root_.dist stem (live.mark,live.action)≤δ₁ :=
+  have move : _root_.Dist.dist stem (live.mark,live.action)≤δ₁ :=
     (A.stem_near l.2 z₀ member).le.trans (by linarith only [δpos])
   have real := OriginalTerminalTemplates.Address.reached_registered_pair (width:=width) (pulseWidth:=pulseWidth)
     (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
-  have «near» : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
+  have «near» : _root_.Dist.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
     rw [real]
     exact close
   let T:=book.template i true l.1
@@ -896,13 +896,13 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair_at_scales
   have hc:‖N.row y-(live.nominalJetPair book).1‖≤r:=by
     apply le_trans _ δsmall
     simpa only [←dist_eq_norm] using
-      (le_max_left (_root_.dist (N.row y) (live.nominalJetPair book).1)
-        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
+      (le_max_left (_root_.Dist.dist (N.row y) (live.nominalJetPair book).1)
+        (_root_.Dist.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
   have hd':‖fderiv ℝ N.row y-(live.nominalJetPair book).2‖≤r:=by
     apply le_trans _ δsmall
     simpa only [←dist_eq_norm] using
-      (le_max_right (_root_.dist (N.row y) (live.nominalJetPair book).1)
-        (_root_.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
+      (le_max_right (_root_.Dist.dist (N.row y) (live.nominalJetPair book).1)
+        (_root_.Dist.dist (fderiv ℝ N.row y) (live.nominalJetPair book).2)).trans «near»
   have rp:0<r:=T.positive
   intro t ht
   let pt:=(sample,cell.sectionPoint sample+amp • t)
@@ -940,7 +940,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_pair
     {n₁ p₁:ℕ} (F₀:OldFrame n₁ p₁ qFrame)
     (spare:∀ k:Rnormal,F₀.kind (names.symm (.inr (.inr k)))≠.ordinary)
     (phys:∀ v:ObsOut,‖terminalNonordinaryProjection F₀ v‖≤‖N.frame y v‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -980,7 +980,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_physical_ground_pair_
           let w:=workingShapeWindow w₀ V V
           let F₀:=actualFrame a i w
           ∀ v:ObsOut,‖N.frame y v‖=‖terminalHeldStrength F₀ w.C y v‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -1031,7 +1031,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_physical_ground_pair
           let w:=workingShapeWindow w₀ V V
           let F₀:=actualFrame a i w
           ∀ v:ObsOut,‖N.frame y v‖=‖terminalHeldStrength F₀ w.C y v‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -1071,7 +1071,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_prices
     (stress:N.stress=j₀) (metric:N.metric y=met) (upperBound:‖N.frame y‖≤upper)
     (lowerBound:∀ j:Fin P.count,let fixed:=anchors.frozen (menu.index j).val
       fixed.GroundPairAtScale book (((fixed.mark,fixed.action),(N.row y,fderiv ℝ N.row y)),N.frame y) angularScale gain)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -1097,13 +1097,13 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_prices
     let live := anchors.matched l z₀ member
     let fixed := anchors.frozen l
     let stem := (fixed.mark,fixed.action)
-    have move : _root_.dist stem (live.mark,live.action)≤δ₁ :=
+    have move : _root_.Dist.dist stem (live.mark,live.action)≤δ₁ :=
       (A.stem_near l.2 z₀ member).le.trans (by linarith only [δpos])
     have real := OriginalTerminalTemplates.Address.reached_registered_pair (width:=width) (pulseWidth:=pulseWidth)
       (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
       (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
       book hx a charts center hy actual solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physical
-    have «near» : _root_.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
+    have «near» : _root_.Dist.dist (N.row y,fderiv ℝ N.row y) (live.nominalJetPair book)≤δ₁ := by
       rw [real]
       exact close
     have fits : ‖v-live.mark.2‖≤r := by

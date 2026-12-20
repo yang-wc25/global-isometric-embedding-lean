@@ -931,7 +931,7 @@ theorem funded_signed_kernel_data
         (stage : ℕ) (state : State),shapeAt₀ terminalWidth a centers start small stage state tol →
         let measured := physicalShapeJetAt (smoothed₀ terminalWidth a centers start small stage state) y
         rankedKernelData requireRank measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol := by
   intro validCutoff rates allFees x
   obtain ⟨a,ha,arrives⟩ := funded_polar_smoothed_target (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
@@ -965,7 +965,7 @@ theorem funded_signed_kernel_data
     frozen.1.trans (congrArg fixedAt atPoint)
   have close : ‖measured.1-fixedAt x‖≤tol := by
     rw [←zeroEq,←dist_eq_norm]
-    exact (le_max_left _ (_root_.dist measured.2 (originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y))).trans «near».le
+    exact (le_max_left _ (_root_.Dist.dist measured.2 (originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y))).trans «near».le
   refine ⟨?_,«near»⟩
   suffices proofNodes : trueNodes basis₀ metric coords chart law support r i x (inside mx) measured.1 measured.2 by
     cases requireRank with
@@ -1113,7 +1113,7 @@ def OriginalRoomSignedIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : F
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small stage state) y
           rankedKernelData requireRank measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol
 
 /-- The full source order, true kernel and distance to the frozen jet
@@ -1146,7 +1146,7 @@ def OriginalRoomQuarticIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : 
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small stage state) y
           rankedKernelData true measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol
 
 include hh in
@@ -1191,7 +1191,7 @@ theorem OriginalRoomQuarticIteration.installed_first_state (basis₀ : Basis (Fi
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small 0 state) y
           rankedKernelData true measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol := by
   intro h₀ firstBounds state
   obtain ⟨slot,material,atCenters⟩:=gaussian
@@ -1298,7 +1298,7 @@ theorem OriginalRoomQuarticIteration.with_successor_entries
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small stage state) y
           rankedKernelData true measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol := by
   obtain ⟨slot,member,serve⟩:=paid
   refine ⟨slot,member,?_⟩

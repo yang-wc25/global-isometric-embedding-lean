@@ -507,7 +507,7 @@ theorem material_normal_row_kernel_at_common_point
         ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E h) b).comp (C.row t)).comp transfer:=by
     apply mean_stress_read_ext B.stress
     intro u v
-    dsimp only [ContinuousLinearMap.comp_apply,transfer]
+    simp only [ContinuousLinearMap.comp_apply, transfer]
     rw [mean_observer_stress_product,B.shape z inB u v,C.shape t inC]
     change inner ℝ a (σ⁻¹ • (B.frame z).adjoint (nativeSecondFormArray f z u v))=
       inner ℝ b (σ⁻¹ • (C.frame t).adjoint (nativeSecondFormArray g t (fderiv ℝ back z u) (fderiv ℝ back z v)))

@@ -321,7 +321,7 @@ theorem ReachedGaussianPartition.charged_reference_jacobians
   intro ξ η
   have sep:ξ.comp C-η.comp Z=(ξ-η).comp C+η.comp (C-Z):=by
     ext u
-    simp only [ContinuousLinearMap.sub_apply,ContinuousLinearMap.add_apply,
+    simp only [_root_.sub_apply,_root_.add_apply,
       ContinuousLinearMap.comp_apply,map_sub]
     abel
   rw [sep]

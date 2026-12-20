@@ -232,7 +232,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F�
     rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
       (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  · simpa only [Pi.sub_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sum_apply] using first
+  · simpa only [Pi.sub_apply,_root_.sub_apply,ContinuousLinearMap.sum_apply] using first
   · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
       quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y-continuum o y u v
@@ -251,7 +251,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F�
         (chartTensorField e (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p C d).field) y) u v := by
         rw [assembled]
         exact congrArg (fun A:ChartForm Model=>A u v) strain
-      dsimp only [expected,supplied,ContinuousLinearMap.sub_apply]
+      simp only [expected, supplied, _root_.sub_apply]
       exact congrArg (fun b:ℝ=>quarticPacketComponent e u v site.demand.val y-b-continuum o y u v) val
     change Nonempty (QuarticComponentJet supplied z k site.δ _)
     refine ⟨⟨V,vo,here,?_,?_⟩⟩
@@ -326,7 +326,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room_at_grad
     rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
       (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  · simpa only [Pi.sub_apply,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sum_apply] using first
+  · simpa only [Pi.sub_apply,_root_.sub_apply,ContinuousLinearMap.sum_apply] using first
   · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
       quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y-continuum o y u v
@@ -345,7 +345,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room_at_grad
         (chartTensorField e (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p C d).field) y) u v := by
         rw [assembled]
         exact congrArg (fun A:ChartForm Model=>A u v) strain
-      dsimp only [expected,supplied,ContinuousLinearMap.sub_apply]
+      simp only [expected, supplied, _root_.sub_apply]
       exact congrArg (fun b:ℝ=>quarticPacketComponent e u v site.demand.val y-b-continuum o y u v) val
     change Nonempty (QuarticComponentJet supplied z k site.δ _)
     refine ⟨⟨V,vo,here,?_,?_⟩⟩

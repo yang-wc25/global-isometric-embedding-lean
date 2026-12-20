@@ -589,7 +589,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStagesSelectingWi
           (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth)
           (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i xm hx
           (field y) (fderiv ℝ field y)) ∧
-        _root_.dist (physicalShapeJetAt field y) (old,fast)<tol ∧
+        _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol ∧
         ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
           (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → materialWindowLoss interpolation par band loss →
           useAngle stage state.amplitude fun angularScale =>
@@ -824,7 +824,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticStages
           (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth)
           (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i xm hx
           (field y) (fderiv ℝ field y)) ∧
-        _root_.dist (physicalShapeJetAt field y) (old,fast)<tol ∧
+        _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol ∧
         ∀ (par:PhysicalFeedbackParameters n stage) (band loss:ℝ),
           (band=blockExponent stage ∨ band=blockExponent stage+2*par.β) → 0≤loss → loss≤2*par.η →
           let exponent:=band-2*par.β-2*loss

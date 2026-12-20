@@ -639,7 +639,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_support_window
       (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K)
     (stress:N.stress=j₀) (metric:N.metric y=met) (upperBound:‖N.frame y‖≤upper)
     (lowerBound:∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖N.frame y u‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -713,7 +713,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_template_window
       (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K)
     (stress:N.stress=j₀) (metric:N.metric y=met) (upperBound:‖N.frame y‖<upper)
     (lowerBound:∀ u:ObsOut,strength₁⁻¹*‖u‖≤‖N.frame y u‖)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -786,7 +786,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_ground_template_windo
     (stress:N.stress=j₀) (metric:N.metric y=met) (upperBound:‖N.frame y‖<upper)
     (lowerBound:∀ j:Fin P.count,let fixed:=anchors.frozen (menu.index j).val
       fixed.GroundPairAtScale book (((fixed.mark,fixed.action),(N.row y,fderiv ℝ N.row y)),N.frame y) angularScale gain)
-    (close:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (close:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
         (seeds:=seeds) (terminalWidth:=terminalWidth) j₀ i a center y,
@@ -874,7 +874,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_feedback_window
        originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)
-    (∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2 ∧ ‖N.row z-nominal.1‖<δread) →
+    (∀ z∈Z,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2 ∧ ‖N.row z-nominal.1‖<δread) →
     ∃ W:menu.TemplateWindow anchors hx (terminalMark (chart i) terminalWidth x)
       (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) nominal upper
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2), Z⊆W.domain := by
@@ -909,7 +909,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_feedback_window
   intro z hz
   have close₀:‖N.row z-nominal.1‖≤δ₁:=by
     rw [←dist_eq_norm]
-    exact (le_max_left (_root_.dist (N.row z) nominal.1) (_root_.dist (fderiv ℝ N.row z) nominal.2)).trans
+    exact (le_max_left (_root_.Dist.dist (N.row z) nominal.1) (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)).trans
       ((«near» z hz).1.trans (half_le_self δpos.le))
   exact (fee₀ (N.row z) close₀).2.1
 
@@ -963,7 +963,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_tested_feedback_windo
        originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)
-    (∀ z∈Z,_root_.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2 ∧ ‖N.row z-nominal.1‖<δread) →
+    (∀ z∈Z,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal≤δ₁/2 ∧ ‖N.row z-nominal.1‖<δread) →
     ∃ W:menu.TemplateWindow anchors hx (terminalMark (chart i) terminalWidth x)
       (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) nominal upper
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2), Z⊆W.domain := by
@@ -1004,7 +1004,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_tested_feedback_windo
   intro z hz
   have close₀:‖N.row z-nominal.1‖≤δ₁:=by
     rw [←dist_eq_norm]
-    exact (le_max_left (_root_.dist (N.row z) nominal.1) (_root_.dist (fderiv ℝ N.row z) nominal.2)).trans
+    exact (le_max_left (_root_.Dist.dist (N.row z) nominal.1) (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)).trans
       ((«near» z hz).1.trans (half_le_self δpos.le))
   exact (fee₀ (N.row z) close₀).2.1
 
@@ -1104,7 +1104,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry_at_
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n 0) (x:ℝ),
         sampledFeedbackBand true par x →
         let t:=b*Real.sqrt (state.amplitude^x)
@@ -1117,7 +1117,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry_at_
           2*t≤r ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δread ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δread ∧
             FullMetricRowJetPrice met (J+513) K (N.row z) ∧ FullMeanReaderJetPrice met (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -1167,7 +1167,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry_at_
       have approved:= (prices z (inBig hz)).1
       refine ⟨approved.le.trans halfCap,?_⟩
       rw [←dist_eq_norm]
-      exact ((le_max_left (_root_.dist (N.row z) old) (_root_.dist (fderiv ℝ N.row z) fast)).trans_lt approved).trans_le readerCap)
+      exact ((le_max_left (_root_.Dist.dist (N.row z) old) (_root_.Dist.dist (fderiv ℝ N.row z) fast)).trans_lt approved).trans_le readerCap)
   exact ⟨ht,N,aff,stress,metN,val,der,dom,lim,domain,forces,prices,rowCost,jetCost,motion,
     frameMove,frameEq,gain,frameCost,P,window,original,signed,fitGraph,menu,receipt,W,
     Subset.antisymm W.subset covers⟩
@@ -1266,7 +1266,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry (ch
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n 0) (x:ℝ),
         sampledFeedbackBand true par x →
         let t:=b*Real.sqrt (state.amplitude^x)
@@ -1279,7 +1279,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_window_at_initial_entry (ch
           2*t≤r ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δread ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δread ∧
             FullMetricRowJetPrice met (J+513) K (N.row z) ∧ FullMeanReaderJetPrice met (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -1348,7 +1348,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_relative_window
        originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
         (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a center y)
-    (∀ z∈P.window,_root_.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁ ∧ ‖N.row z-nominal.1‖<δread) →
+    (∀ z∈P.window,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁ ∧ ‖N.row z-nominal.1‖<δread) →
     ∃ W:menu.TemplateWindow anchors hx (terminalMark (chart i) terminalWidth x)
       (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) nominal upper
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1)
@@ -1374,12 +1374,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_relative_window
   have projection (z:Model) (hz:z∈P.window) : ‖metricKernelProjection met (N.row z)‖≤K₀ := by
     have close₀:‖N.row z-nominal.1‖≤δ₁:=by
       rw [←dist_eq_norm]
-      exact (le_max_left (_root_.dist (N.row z) nominal.1) (_root_.dist (fderiv ℝ N.row z) nominal.2)).trans
+      exact (le_max_left (_root_.Dist.dist (N.row z) nominal.1) (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)).trans
         («near» z hz).1.le
     exact (fee₀ (N.row z) close₀).2.1
   let O:=Metric.ball nominal.1 δread
   have valid (C:Vg→L[ℝ]ObsOut) (hC:C∈O) := fee₁ C
-    (by have hh:_root_.dist C nominal.1<δread:=hC;simpa only [dist_eq_norm] using hh.le)
+    (by have hh:_root_.Dist.dist C nominal.1<δread:=hC;simpa only [dist_eq_norm] using hh.le)
   have atRow (z:Model) (hz:z∈P.window) : N.row z∈O := by
     simpa only [Metric.mem_ball,dist_eq_norm] using («near» z hz).2
   apply menu.relative_template_window anchors hx _ _ _ nominal upper _ U₀ V physical
@@ -1401,14 +1401,14 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.reached_relative_window
     let live:=anchors.matched l z₀ member
     let fixed:=anchors.frozen l
     let stem:=(fixed.mark,fixed.action)
-    have move:_root_.dist stem (live.mark,live.action)≤δ₁:=
+    have move:_root_.Dist.dist stem (live.mark,live.action)≤δ₁:=
       (A.stem_near l.2 z₀ member).le.trans (by linarith only [δpos])
     have same:=OriginalTerminalTemplates.Address.reached_registered_pair
       (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
       (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth) book hx a charts center hy actual
       solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth live v physicalAt
-    have claim:_root_.dist (N.row z₁,fderiv ℝ N.row z₁) (live.nominalJetPair book)≤δ₁:=by
+    have claim:_root_.Dist.dist (N.row z₁,fderiv ℝ N.row z₁) (live.nominalJetPair book)≤δ₁:=by
       rw [same]
       exact («near» z₁ hz).1.le
     have fitsStress:‖v-live.mark.2‖≤r:=by
@@ -1507,7 +1507,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
       let fast:=originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U)
         (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
         (terminalWidth:=terminalWidth) j₀ basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         sampledFeedbackBand flight par x →
         MaterialAngularScales sampleAll r fun angularScale =>
@@ -1521,7 +1521,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
           2*t≤r ∧
           Metric.closedBall y (2*t)⊆atlas.observationSet centers terminalWidth i∩N.domain ∧
           (∀ z∈Metric.closedBall y t,N.forcing=ᶠ[𝓝 z] source) ∧
-          (∀ z∈Metric.closedBall y (2*t),_root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δread ∧
+          (∀ z∈Metric.closedBall y (2*t),_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)<δread ∧
             FullMetricRowJetPrice met (J+513) K (N.row z) ∧ FullMeanReaderJetPrice met (J+513) K (N.row z)) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) N.row (tol+Kfast+η) ∧
           WeightedJetBound J ⟨2*t,by positivity⟩ (Metric.closedBall y (2*t)) (fderiv ℝ N.row) (tol+Kfast+η) ∧
@@ -1586,11 +1586,11 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
       ‖fderiv ℝ N.row z-fderiv ℝ N.row y‖≤η ∧ ‖N.frame z-N.frame y‖≤η:=
     ⟨(motion z (inBig hz)).1,(motion z (inBig hz)).2,(frameMove z (inBig hz)).1⟩
   have nearAll (z:Model) (hz:z∈P.window):
-      _root_.dist (N.row z,fderiv ℝ N.row z) (old,fast)≤δ₁/2 ∧ ‖N.row z-old‖<ρ₁:=by
+      _root_.Dist.dist (N.row z,fderiv ℝ N.row z) (old,fast)≤δ₁/2 ∧ ‖N.row z-old‖<ρ₁:=by
     have approved:= (prices z (inBig hz)).1
     refine ⟨approved.le.trans hhalf,?_⟩
     rw [←dist_eq_norm]
-    exact ((le_max_left (_root_.dist (N.row z) old) (_root_.dist (fderiv ℝ N.row z) fast)).trans_lt approved).trans_le hread
+    exact ((le_max_left (_root_.Dist.dist (N.row z) old) (_root_.Dist.dist (fderiv ℝ N.row z) fast)).trans_lt approved).trans_le hread
   have supplied:∃ W:menu.TemplateWindow anchors hx _ _ _ (old,fast) 3
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2),P.window⊆W.domain:=by
     rcases sourceFloor with held | ⟨weak,tested⟩

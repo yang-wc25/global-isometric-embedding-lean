@@ -808,7 +808,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
             (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
           (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
         ∀z∈P.window,let rawAt:=frozen_mean_jet N₁ (fz.mark,fz.action) z
-          Surjective rawAt.2.1 ∧ _root_.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<r ∧
+          Surjective rawAt.2.1 ∧ _root_.Dist.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<r ∧
           ∀t,let draw:=nativeRadialSourceSplit _ (read t).val
             draw.2=(nativeRadialSourceSplit _ t.val).2 ∧
             live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
@@ -826,7 +826,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
 
 
 private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Address i side)
-    (rawAt:RegisteredJet) (close:_root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
+    (rawAt:RegisteredJet) (close:_root_.Dist.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
     let T:=book.template i side a.room
     rawAt∈nativeRawCoverBody (outputOrbitShape (a.room.val.shape (registeredValues i)))
       (outputOrbitJet (a.room.val.jet (registeredDerivatives i))) (T.window a.center) r := by
@@ -840,7 +840,7 @@ private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Add
 
 theorem registered_address_continuous {i:«ι»} {side:Bool} (a:book.Address i side)
     (rawAt:RegisteredJet) (row:Surjective rawAt.2.1)
-    (close:_root_.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r)
+    (close:_root_.Dist.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r)
     (radius:ℝ) (scale:radius∈Icc 0 r):
     ContinuousOn (a.directionAt (book:=book) rawAt radius)
       (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))) := by
@@ -860,8 +860,8 @@ same changed chart and the first cell's moving kernel basis. -/
 theorem OriginalTerminalTemplates.addressed_radial_pair_price
     {i₁ i₂:«ι»} {s₁ s₂:Bool} (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
     (jet₁ jet₂:RegisteredJet) (sur₁:Surjective jet₁.2.1) (sur₂:Surjective jet₂.2.1)
-    (close₁:_root_.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r)
-    (close₂:_root_.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r)
+    (close₁:_root_.Dist.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r)
+    (close₂:_root_.Dist.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r)
     (β₀:Basis (Fin n) ℝ (StrongDual ℝ Model))
     (βrow:Basis (Fin n) ℝ ((book.template i₁ s₁ a.room).nominatedShape a.center).ker)
     (transport:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model)
@@ -1001,8 +1001,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
       ∀(i₁ i₂:«ι») (s₁ s₂:Bool) (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
         (L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),‖L.symm.toContinuousLinearMap‖≤ inverseBound→
       ∀(jet₁ jet₂:RegisteredJet),Surjective jet₁.2.1→Surjective jet₂.2.1→
-        _root_.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r →
-        _root_.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r →
+        _root_.Dist.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r →
+        _root_.Dist.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r →
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
       ∀shift:StrongDual ℝ Model,∀c₁ c₂ ρ₀:ℝ,0<ρ₀→ρ₀≤|c₁|→ρ₀≤|c₂|→
         let idx:Idx:=⟨i₁,s₁,a.room,a.center⟩

@@ -361,7 +361,7 @@ theorem OriginalRadialRoomTrace.charged_reference_frequency
   have active:=((E₀.buffer j.val).2 center₂).1
   obtain ⟨bpos,bound,drift,_⟩:=
     E₀.charged_reference_jacobians R o z seen i j first second center₁ wide step Ann compare collar fit
-  have applyLaw:‖η.comp C-ξ.comp Z‖≤(fee/(w:ℝ)*_root_.dist c₂ ref)*‖C‖+value*‖C-Z‖:=
+  have applyLaw:‖η.comp C-ξ.comp Z‖≤(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖+value*‖C-Z‖:=
     (sheet.reference ref inWindow).2.2.2 part reg cc supplied order θ d w J firstOrder
       rate value fee values joint c₂ active C Z
   let length:=A*(t₁+cut₁)+t₂+cut₂
@@ -374,8 +374,8 @@ theorem OriginalRadialRoomTrace.charged_reference_frequency
   have stepRatio:t₁+cut₁≤length/(w:ℝ):=(le_div_iff₀ w.property).mpr
     ((mul_le_of_le_one_right stepNN small).trans lengthLeg)
   have bnn:0≤B:=zero_le_one.trans bpos
-  have moved:_root_.dist c₂ ref≤length:=by rw [dist_comm]; exact travel
-  have term₁:(fee/(w:ℝ)*_root_.dist c₂ ref)*‖C‖≤(fee*B)*(length/(w:ℝ)):=by
+  have moved:_root_.Dist.dist c₂ ref≤length:=by rw [dist_comm]; exact travel
+  have term₁:(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖≤(fee*B)*(length/(w:ℝ)):=by
     calc
       _≤(fee/(w:ℝ)*length)*B:=mul_le_mul
         (mul_le_mul_of_nonneg_left moved (div_nonneg feeNN w.property.le)) bound (norm_nonneg _)

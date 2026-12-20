@@ -503,7 +503,7 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
       ∀ (basis₀:Basis (Fin n) ℝ Model) (chart:«ι»→M) (tol:ℝ),
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
@@ -558,7 +558,7 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
     simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using through.2
   have hDist : ‖fderiv ℝ field y-fast‖≤tol := by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
+    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
   have measuredCost : (v:ℝ)*‖fderiv ℝ field y‖≤tol+‖fast‖ := by
     calc
       _ ≤ ‖fderiv ℝ field y‖ := mul_le_of_le_one_left (norm_nonneg _) unit
@@ -818,7 +818,7 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         sampledFeedbackBand flight par x →
         let t := b * Real.sqrt (state.amplitude^x)
@@ -901,7 +901,7 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
   have fastCost : ‖fast‖≤Kfast := (priced terminalWidth a (centers i) y inner).2
   have dnear : ‖fderiv ℝ field y-fast‖≤tol := by
     rw [←dist_eq_norm]
-    exact (le_max_right (_root_.dist (field y) old) _).trans «near».le
+    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
   have cost : ‖fderiv ℝ field y‖≤tol+Kfast := by
     calc _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
          _ ≤ _ := norm_add_le _ _
@@ -935,11 +935,11 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
     rw [value]
     have d : ‖field y-old‖≤tol := by
       rw [←dist_eq_norm]
-      exact (le_max_left _ (_root_.dist (fderiv ℝ field y) fast)).trans «near».le
+      exact (le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le
     calc _ = ‖(field y-old)+old‖ := by rw [sub_add_cancel]
          _ ≤ _ := norm_add_le _ _
          _ ≤ _ := add_le_add d oldFee
-  have inO : Metric.closedBall y u⊆O := fun z hz=>show _root_.dist z y<4*u from
+  have inO : Metric.closedBall y u⊆O := fun z hz=>show _root_.Dist.dist z y<4*u from
     lt_of_le_of_lt hz (by linarith only [uh])
   have paidRow : WeightedJetBound (max 1 J) ⟨β,bw⟩ (Metric.closedBall y u) N.row R :=
     ⟨upper.1,fun j hj z hz=>upper.2 j (by omega) z (inO hz)⟩
@@ -1022,7 +1022,7 @@ theorem reached_affine_row_on_feedback_lengths_at_source_order_with_chart (basis
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t := b * Real.sqrt (state.amplitude^x)
@@ -1089,7 +1089,7 @@ theorem reached_affine_row_on_feedback_lengths_at_source_order (basis₀ : Basis
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t := b * Real.sqrt (state.amplitude^x)
@@ -1167,7 +1167,7 @@ theorem reached_affine_row_on_feedback_lengths_with_chart (basis₀ : Basis (Fin
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t := b * Real.sqrt (state.amplitude^x)
@@ -1242,7 +1242,7 @@ theorem reached_affine_row_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Mod
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t := b * Real.sqrt (state.amplitude^x)
@@ -1319,7 +1319,7 @@ theorem reached_affine_mtj_row_on_feedback_lengths_with_chart (basis₀ : Basis 
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t := b * Real.sqrt (state.amplitude^x)
@@ -1396,7 +1396,7 @@ theorem reached_affine_mtj_row_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric (J+513) K (field y) →
       let old := originalModel₀ terminalWidth i a (centers i) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.dist (physicalShapeJetAt field y) (old,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
         (x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
         let t := b * Real.sqrt (state.amplitude^x)

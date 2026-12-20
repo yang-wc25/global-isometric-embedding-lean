@@ -320,8 +320,8 @@ def OriginalSmoothedShapeAt (a : M) (centers : «ι»→Model) (start : Local)
   let shape := physicalMaterialShapeRow material w.μ fbar moved (terminalHeldStrength frame w.C)
   let model := terminalModelShape material w frame
   ∀ y∈V,∀ target : (Str →L[ℝ] CriticalEmbedding.E qFrame) × (Model →L[ℝ] (Str →L[ℝ] CriticalEmbedding.E qFrame)),
-    _root_.dist (physicalShapeJetAt model y) target≤radius/4 →
-    _root_.dist (physicalShapeJetAt shape y) target<radius
+    _root_.Dist.dist (physicalShapeJetAt model y) target≤radius/4 →
+    _root_.Dist.dist (physicalShapeJetAt shape y) target<radius
 
 /-- On a true preselected polar room every native point in the working
 set belongs to the observation set used to buy the reference jet. -/
@@ -549,7 +549,7 @@ theorem funded_polar_smoothed_target
         ∀ (start : Local) (small : (terminalWidth:ℝ)≤1) (stage : ℕ) (state : State) (radius : ℝ),
           shapeAt₀ terminalWidth a centers start small stage state radius →
           fee≤radius/4 →
-          _root_.dist (physicalShapeJetAt (smoothed₀ terminalWidth a centers start small stage state) y)
+          _root_.Dist.dist (physicalShapeJetAt (smoothed₀ terminalWidth a centers start small stage state) y)
             (originalModel₀ terminalWidth i a (centers i) y,
               originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<radius := by
   obtain ⟨a,member,supply⟩ := funded_polar_complete_target (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
@@ -601,7 +601,7 @@ theorem original_smoothed_target_width
           (extChartAt IM (chart i)).symm (centers i+(e:ℝ) • y)=x ∧
           ∀ (start : Local) (small : (e:ℝ)≤1) (stage : ℕ) (state : State),
             shapeAt₀ e a centers start small stage state radius →
-            _root_.dist (physicalShapeJetAt (smoothed₀ e a centers start small stage state) y)
+            _root_.Dist.dist (physicalShapeJetAt (smoothed₀ e a centers start small stage state) y)
               (originalModel₀ e i a (centers i) y,
                 originalFast₀ e basis₀ (chart i) a (centers i) y)<radius := by
   intro validCutoff outputPrice early
@@ -905,7 +905,7 @@ theorem original_reference_cell_on_terminal_jet
     (paidRoom : room.sampled tensor metric coords (fun w => nominalShape basis₀ c w.1)
       (fun w => nominalJet basis₀ c w.1) Prod.snd (fun _ => sg) law support r)
     (shape : Fibre →L[ℝ] ObsOut) (deriv : Model →L[ℝ] Fibre →L[ℝ] ObsOut)
-    («near» : _root_.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
+    («near» : _root_.Dist.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
       originalFast₀ terminalWidth basis₀ c a center y)≤r) :
     let w : ObsHost := (terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested)
     room.serves tensor metric coords
@@ -953,7 +953,7 @@ theorem original_reference_cell_on_terminal_jet_near
       (fun w => nominalJet basis₀ c w.1) Prod.snd (fun _ => sg) law support r)
     (shape : Fibre →L[ℝ] ObsOut) (deriv : Model →L[ℝ] Fibre →L[ℝ] ObsOut)
     (v : Fibre) (stressNear : ‖v-originalChartTensorEquiv tensor (inside mx) tested‖<r)
-    («near» : _root_.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
+    («near» : _root_.Dist.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
       originalFast₀ terminalWidth basis₀ c a center y)<r) :
     let w : ObsHost := (terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested)
     room.servesNear tensor metric coords
@@ -1200,7 +1200,7 @@ theorem OriginalTerminalTemplates.Address.open_box (a:book.Address i side)
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
     (N:NormalMeanChart Fibre qFrame F₁ e₁ σ₁) (y:Model) (inside:y∈N.domain)
     (v:Fibre) (nearStress:‖v-a.mark.2‖<r)
-    (nearJet : _root_.dist (N.row y,fderiv ℝ N.row y)
+    (nearJet : _root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (outputOrbitShape (a.room.val.shape (shapeₗ i)) (stemₗ a),
        outputOrbitJet (a.room.val.jet (jetₗ i)) (stemₗ a))<r) :
     ∃ d:ℝ,a.Box book N y v d := by
@@ -1223,8 +1223,8 @@ theorem OriginalTerminalTemplates.Address.open_box (a:book.Address i side)
   have within : Metric.ball y d⊆Metric.ball y b₁ := Metric.ball_subset_ball (min_le_left _ _)
   refine ⟨d,hd,fun _ hz=>(sub (within hz)).1,?_⟩
   intro z hz sample
-  have clos := max_lt_iff.mp (show max (_root_.dist (N.row z) nominal.1)
-    (_root_.dist (fderiv ℝ N.row z) nominal.2)<r from (sub (within hz)).2)
+  have clos := max_lt_iff.mp (show max (_root_.Dist.dist (N.row z) nominal.1)
+    (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)<r from (sub (within hz)).2)
   have test := paid (N.row z) (by simpa only [dist_eq_norm] using clos.1.le)
     (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using clos.2.le)
   have applyTest (q:Fibre) (hq:‖q-a.mark.2‖≤r) :=
@@ -1234,9 +1234,9 @@ theorem OriginalTerminalTemplates.Address.open_box (a:book.Address i side)
       (signₗ side) (by simpa using T.positive.le)
   refine ⟨(applyTest a.mark.2 (by simpa using T.positive.le)).1,?_⟩
   intro q hq
-  have step : _root_.dist q v<r-‖v-a.mark.2‖ :=
+  have step : _root_.Dist.dist q v<r-‖v-a.mark.2‖ :=
     (Metric.mem_ball.mp hq).trans_le (min_le_right _ _)
-  have close : _root_.dist q a.mark.2<r := by
+  have close : _root_.Dist.dist q a.mark.2<r := by
     have tri := dist_triangle q v a.mark.2
     rw [dist_eq_norm v a.mark.2] at tri
     linarith
@@ -1265,7 +1265,7 @@ theorem OriginalTerminalTemplates.reached_box_with_frame
     (inShell:((terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor (inside mx) old):ObsHost)
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor (inside mx) old‖<r)
-    («near» : _root_.dist (N.row y,fderiv ℝ N.row y)
+    («near» : _root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ addr:book.Address i side,addr.mark=(terminalMark (chart i) terminalWidth x,
       originalChartTensorEquiv tensor (inside mx) old) ∧ addr.readsFrame book (seeds.basis a) ∧
@@ -1306,7 +1306,7 @@ theorem OriginalTerminalTemplates.reached_box
     (inShell:((terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor (inside mx) old):ObsHost)
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor (inside mx) old‖<r)
-    («near» : _root_.dist (N.row y,fderiv ℝ N.row y)
+    («near» : _root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ addr:book.Address i side,addr.mark=(terminalMark (chart i) terminalWidth x,
       originalChartTensorEquiv tensor (inside mx) old) ∧ ∃ d:ℝ,addr.Box book N y v d := by
@@ -1371,20 +1371,20 @@ theorem OriginalTerminalTemplates.Anchors.frozen_box_on_ball (l:anchors.Label i 
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
     (N:NormalMeanChart Fibre qFrame F₁ e₁ σ₁) (y:Model) (s:ℝ) (hs:0<s) (small:s≤r)
     (inside:Metric.ball y s⊆N.domain)
-    («near»:∀ z∈Metric.ball y s,_root_.dist (N.row z,fderiv ℝ N.row z)
+    («near»:∀ z∈Metric.ball y s,_root_.Dist.dist (N.row z,fderiv ℝ N.row z)
       (outputOrbitShape (l.1.val.shape (shapeₗ i)) live.val,
        outputOrbitJet (l.1.val.jet (jetₗ i)) live.val)≤r) :
     (anchors.frozen l).Box book N y live.val.1.2 s := by
   let A := anchorFam l
   let T := book.template i side l.1
-  have stemNear : _root_.dist (A.stem l.2) live.val≤r :=
+  have stemNear : _root_.Dist.dist (A.stem l.2) live.val≤r :=
     (A.stem_near l.2 live member).le.trans (by linarith only [δpos,δsmall])
   have paid := (T.paid (A.index l.2)).2.2.2.2.2.2 live (A.inside l.2 member) (A.stem l.2) stemNear
   refine ⟨hs,inside,?_⟩
   intro z hz sample
   have clos := max_le_iff.mp (show max
-    (_root_.dist (N.row z) (outputOrbitShape (l.1.val.shape (shapeₗ i)) live.val))
-    (_root_.dist (fderiv ℝ N.row z) (outputOrbitJet (l.1.val.jet (jetₗ i)) live.val))≤r from «near» z hz)
+    (_root_.Dist.dist (N.row z) (outputOrbitShape (l.1.val.shape (shapeₗ i)) live.val))
+    (_root_.Dist.dist (fderiv ℝ N.row z) (outputOrbitJet (l.1.val.jet (jetₗ i)) live.val))≤r from «near» z hz)
   have test := paid (N.row z) (by simpa only [dist_eq_norm] using clos.1)
     (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using clos.2)
   have read (q:Fibre) (hq:‖q-live.val.1.2‖≤r) :=
@@ -1404,7 +1404,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_open_box (l:anchors.Label i sid
     {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
     (N:NormalMeanChart Fibre qFrame F₁ e₁ σ₁) (y:Model) (atN:y∈N.domain)
     (v:Fibre) (nearStress:‖v-z₀.val.1.2‖<r)
-    (nearJet:_root_.dist (N.row y,fderiv ℝ N.row y)
+    (nearJet:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
        (outputOrbitShape (l.1.val.shape (shapeₗ i)) z₀.val,
         outputOrbitJet (l.1.val.jet (jetₗ i)) z₀.val)<r) :
     ∃ t:ℝ,(anchors.frozen l).Box book N y v t := by
@@ -1423,13 +1423,13 @@ theorem OriginalTerminalTemplates.Anchors.frozen_open_box (l:anchors.Label i sid
   let t := min h (r-‖v-z₀.val.1.2‖)
   have ht : 0<t := lt_min hpos (sub_pos.mpr nearStress)
   have sub : Metric.ball y t⊆Metric.ball y h := Metric.ball_subset_ball (min_le_left _ _)
-  have stemNear : _root_.dist (A.stem l.2) z₀.val≤r :=
+  have stemNear : _root_.Dist.dist (A.stem l.2) z₀.val≤r :=
     (A.stem_near l.2 z₀ member).le.trans (by linarith only [δpos,δsmall])
   have gate := (T.paid (A.index l.2)).2.2.2.2.2.2 z₀ (A.inside l.2 member) (A.stem l.2) stemNear
   refine ⟨t,ht,fun _ hz=>(within (sub hz)).1,?_⟩
   intro z hz sample
-  have «near» := max_lt_iff.mp (show max (_root_.dist (N.row z) nominal.1)
-    (_root_.dist (fderiv ℝ N.row z) nominal.2)<r from (within (sub hz)).2)
+  have «near» := max_lt_iff.mp (show max (_root_.Dist.dist (N.row z) nominal.1)
+    (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)<r from (within (sub hz)).2)
   have test := gate (N.row z) (by simpa only [dist_eq_norm] using «near».1.le)
     (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using «near».2.le)
   have read (q:Fibre) (hq:‖q-z₀.val.1.2‖≤r) :=
@@ -1439,7 +1439,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_open_box (l:anchors.Label i sid
       (signₗ side) (by simpa using T.positive.le)
   refine ⟨(read z₀.val.1.2 (by simpa using T.positive.le)).1,?_⟩
   intro q hq
-  have step : _root_.dist q v<r-‖v-z₀.val.1.2‖ :=
+  have step : _root_.Dist.dist q v<r-‖v-z₀.val.1.2‖ :=
     (Metric.mem_ball.mp hq).trans_le (min_le_right _ _)
   have tri := dist_triangle q v z₀.val.1.2
   rw [dist_eq_norm q z₀.val.1.2,dist_eq_norm v z₀.val.1.2] at tri
@@ -1477,7 +1477,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_hit
     (inShell:((terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old):ObsHost)
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor hx old‖<r)
-    («near»:_root_.dist (N.row y,fderiv ℝ N.row y)
+    («near»:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
       (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ l:anchors.Label i side,anchors.Hit l N y x hx (terminalMark (chart i) terminalWidth x)
       (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) v := by
