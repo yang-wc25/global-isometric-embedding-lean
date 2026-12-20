@@ -1,4 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeLinkedPackageBridge
+import CriticalEmbedding.Coefficients.NativeLinkedSmallRes
+import CriticalEmbedding.Coefficients.NativeLinkedSmallPair
 
 /-! Transfer the two total Thom isomorphisms across the packaged small
 and large comparison bridge to the original retained subset-pair arrow. -/

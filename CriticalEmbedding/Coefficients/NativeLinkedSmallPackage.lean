@@ -1,7 +1,7 @@
 import CriticalEmbedding.Coefficients.NestedDirectThomSquare
 import CriticalEmbedding.Coefficients.NativeMatchedCalibration
-import CriticalEmbedding.Coefficients.NativeRetainedResolutionComparison
-import CriticalEmbedding.Coefficients.NativeLinkedActualPair
+import CriticalEmbedding.Coefficients.NativeRetainedResolutionNodes
+import CriticalEmbedding.Coefficients.NativeLinkedRectangles
 
 /-! Bundle the small `ReadingSquare` side of the linked Thom comparison
 with its small resolution isomorphism and retained-pair transfer, with
@@ -144,8 +144,6 @@ local notation "comm₁" => (show τ ≫ id₁=id₁ ≫ τ from TopCat.ext fun 
 local notation "send₁" => (fun (l : L) => (show MapsTo id₁ (Prod.fst (Subtype.val (N l))) (Prod.fst (Subtype.val (ls l))) from fun _ h => h))
 local notation "land₁" => evaluationLands (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 include S in
 /-- Packaged small-side inputs of the linked Thom comparison. -/
@@ -154,26 +152,6 @@ def linkedSmallPackage : SmallSidePackage :=
     send₁ comm₁ land₁ offS
     (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
-
-/-- Small resolution comparison packaged directly for `linkedSmallPackage`. -/
-theorem linkedSmallPackage_resMap_isIso (k : ℕ) :
-    IsIso (HomologicalComplex.homologyMap
-      (linkedSmallPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-        hR hf hs metric hn inj η frames P₀ S).resMap k) :=
-  RetainedResolution.small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-
-/-- Transfer relative homology isomorphisms from `linkedSmallPackage.ambientPair`
-to the original retained subset-pair arrow. -/
-theorem linkedSmallPackage_pair_transfer (k : ℕ)
-    (h : IsIso ((LocalRelativeHomology.integral
-      ((linkedSmallPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-        hR hf hs metric hn inj η frames P₀ S).d₀.k + k)).map
-      (linkedSmallPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-        hR hf hs metric hn inj η frames P₀ S).ambientPair)) :
-    IsIso ((LocalRelativeHomology.integral (cDim + k)).map slicePair) :=
-  integral_map_retained_of_slice (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c R (cDim + k) h
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
