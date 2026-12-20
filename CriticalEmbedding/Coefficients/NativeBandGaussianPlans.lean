@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeFullOffsetRemainder
+import CriticalEmbedding.Convergence.Smoothing.MixedDerivativeTransport
 
 noncomputable section
 
@@ -97,25 +98,29 @@ def powerGaussianPlan (a:I) (ν:ℝ) (small:ν<1) :
   rw [abs_of_nonneg (div_nonneg hd.1.le positive.le)]
   exact ((powerPlanCap_iff T.positive hd.1 small).mp hd.2).2
 
-def powerGaussianFamily (ν:ℝ) (pos:0<ν) (small:ν<1) : SpatialGaussianFamily (site:=site) (i:=index) A I :=
-  { G with radius:=fun _ d=>d^ν,plan:=fun a=>powerGaussianPlan G a ν small,
-    shrink:=fun _=>gaussian_inverseRadius_tendsto
-      (show Tendsto (fun d:ℝ=>d) (𝓝[>] (0:ℝ)) (𝓝 0) from nhdsWithin_le_nhds) pos }
+def powerGaussianFamily (ν : ℝ) (pos : 0 < ν) (small : ν < 1) :
+    SpatialGaussianFamily (site := site) (i := index) A I :=
+  { G with
+    radius := fun _ d => d ^ ν
+    plan := fun a => powerGaussianPlan G a ν small
+    shrink := fun _ => gaussian_inverseRadius_tendsto
+      (show Tendsto (fun d : ℝ => d) (𝓝[>] (0 : ℝ)) (𝓝 0) from nhdsWithin_le_nhds) pos }
 
 variable (ν:ℝ) (pos:0<ν) (small:ν<1)
-local notation "powered" => powerGaussianFamily G ν pos small
 variable (pol:∀a,GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
 
 /-- The original polarization identities are on the center tube and
 zero-width mark. They apply directly to the chosen power schedule. -/
-def powerGaussianEnergy (a:I) : GaussianSourcePlan.EnergyAgreement (powered.plan a) (powered.measureData a) :=
+def powerGaussianEnergy (a:I) :
+    GaussianSourcePlan.EnergyAgreement ((powerGaussianFamily G ν pos small).plan a)
+      ((powerGaussianFamily G ν pos small).measureData a) :=
   ⟨(pol a).active,(pol a).leading⟩
 
 /-- Transport the actual chosen primitive extension. This keeps its
 buffer, signed density, operator, and every raw coefficient, including
 values outside the physical center window used for differentiation. -/
 def powerGaussianCoefficients {a:I} {t:MeanIntensityField A} (E₁:G.Coefficients a t) :
-    powered.Coefficients a t where
+    (powerGaussianFamily G ν pos small).Coefficients a t where
   buffer:=E₁.buffer
   openBuffer:=E₁.openBuffer
   centers:=E₁.centers
@@ -133,13 +138,13 @@ def powerGaussianCoefficients {a:I} {t:MeanIntensityField A} (E₁:G.Coefficient
   definite:=E₁.definite
 
 theorem powerGaussian_resolved (a:I) :
-    (powered.mother (powerGaussianEnergy G ν pos small pol) a).resolved =
+    ((powerGaussianFamily G ν pos small).mother (powerGaussianEnergy G ν pos small pol) a).resolved =
       (G.mother pol a).resolved := rfl
 
 /-- Both tables have the same Taylor *operator* in every grade even
 though their true positive-width positions use different cutoffs. -/
 theorem powerGaussian_table_operator :
-    (powered.table (powerGaussianEnergy G ν pos small pol)).operator=(G.table pol).operator := by
+    ((powerGaussianFamily G ν pos small).table (powerGaussianEnergy G ν pos small pol)).operator=(G.table pol).operator := by
   funext k t z
   unfold MaterialPrimaryTable.operator
   apply Finset.sum_congr rfl
@@ -147,13 +152,13 @@ theorem powerGaussian_table_operator :
   apply Finset.sum_congr rfl
   intro j _
   have same :
-      ((powered.table (powerGaussianEnergy G ν pos small pol)).source z i j).toTaylor =
+      (((powerGaussianFamily G ν pos small).table (powerGaussianEnergy G ν pos small pol)).source z i j).toTaylor =
         ((G.table pol).source z i j).toTaylor := rfl
   rw [same]
 
 theorem powerGaussian_position_row {a:I} {t:MeanIntensityField A} (E₁:G.Coefficients a t)
     (slot:(Model×Model)⊕Option Model) (θ:Kθ) (s:ℝ) (x y:Model) :
-    translatedPacketSlot (originalPositionMenu powered a (powerGaussianCoefficients G ν pos small E₁))
+    translatedPacketSlot (originalPositionMenu (powerGaussianFamily G ν pos small) a (powerGaussianCoefficients G ν pos small E₁))
       slot ((θ.val,(s,x)),y) =
     translatedPacketSlot (originalPositionMenu G a E₁) slot ((θ.val,(s,x)),y) := by
   cases slot <;> rfl
@@ -181,13 +186,13 @@ theorem physical_band_cutoff_fits {stage:ℕ} (P:PhysicalFeedbackParameters n st
     (a:I) {h₀:ℝ} (hh:0<h₀) :
     let Q:=powerGaussianFamily G (2*P.β/x) (physical_band_radius P band).1 (physical_band_radius P band).2.1
     let d₀:{s:ℝ // 0<s}:=⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _)⟩
-    ∀z∈(Q.plan a).tube.centerWindow, (d₀:ℝ)∈Ioc 0 (Q.plan a).cap →
+    ∀z∈(Q.plan a).tube.centerWindow, (d₀:ℝ)∈Ioc (0:ℝ) (Q.plan a).cap →
       let K:=primaryCutoffBody (fun y:Model=>(G.menu a).cutoff ((h₀^P.β)•y)) z d₀
       K⊆(site.chart index).target ∧ (site.chart index).symm '' K⊆site.window index := by
   intro Q d₀ z hz hd K
-  have matches : (Q.radius a d₀)=h₀^P.β:=((physical_band_radius P band).2.2 h₀ hh).1
+  have hmatches : (Q.radius a d₀)=h₀^P.β:=((physical_band_radius P band).2.2 h₀ hh).1
   have s:=(Q.plan a).cutoffScale _ hd
-  rw [matches] at s
+  rw [hmatches] at s
   have full : K⊆CenteredGaussianMenu.sourceInterior site index :=
     (Q.plan a).tube.cutoff_body (G.menu a).cutoff subset_union_left z hz d₀ s.1 s.2
   exact ⟨fun v hv=>(interior_subset (full hv)).1,by rintro _ ⟨v,hv,rfl⟩; exact (interior_subset (full hv)).2⟩
@@ -203,7 +208,7 @@ theorem physical_band_growing_material {stage:ℕ} (P:PhysicalFeedbackParameters
     let Q:=powerGaussianFamily G exponent (physical_band_radius P band).1 (physical_band_radius P band).2.1
     let d₀:{s:ℝ // 0<s}:=⟨Real.sqrt (h₀^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _)⟩
     let r₀:{s:ℝ // 0<s}:=⟨h₀^P.β,Real.rpow_pos_of_pos hh _⟩
-    ∀(z:Model) (hd:(d₀:ℝ)∈Ioc 0 (Q.plan a).cap) (hz:z∈(Q.plan a).tube.centerWindow)
+    ∀(z:Model) (hd:(d₀:ℝ)∈Ioc (0:ℝ) (Q.plan a).cap) (hz:z∈(Q.plan a).tube.centerWindow)
       (hbuf:((d₀:ℝ),z)∈E₁.buffer) (θ:Kθ)
       (fit:primaryCutoffBody (fun y:Model=>(G.menu a).cutoff ((r₀:ℝ)•y)) z d₀⊆(site.chart index).target)
       (win:(site.chart index).symm '' primaryCutoffBody (fun y:Model=>(G.menu a).cutoff ((r₀:ℝ)•y)) z d₀⊆site.window index),
@@ -249,8 +254,8 @@ theorem physical_band_integrated_remainder {stage:ℕ} (P:PhysicalFeedbackParame
   intro h₀ hh below z hz d₀
   have hd: d₀∈Ioc (0:ℝ) u:=⟨Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _),below.trans (min_le_left _ _)⟩
   obtain ⟨ic,_,bound⟩:=fee d₀ hd z hz
-  have matches : d₀^ν=h₀^P.β:=((physical_band_radius P band).2.2 h₀ hh).1
-  rw [matches] at ic bound
+  have hmatches : d₀^ν=h₀^P.β:=((physical_band_radius P band).2.2 h₀ hh).1
+  rw [hmatches] at ic bound
   have same (y:Model) : movingAngularSlot Q a E' slot z y=movingAngularSlot G a E₁ slot z y := by
     funext d
     apply integral_congr_ae
@@ -338,8 +343,8 @@ theorem ReachedGaussianPartition.sharedTargets_band_positions
   have paid : d₀∈Ioc (0:ℝ) plan.cap:=⟨dd,below.trans (cap i a)⟩
   have occupied : x.val∈plan.tube.centerWindow:=plan.tube.centers (subset_closure x.property)
   have positive : 0<μ₀:=density d₀ ⟨dd.le,below.trans (min_le_left _ _)⟩ i a x hx
-  have matches:=(physical_band_radius P band).2.2 h₀ hh
-  refine ⟨positive,matches.1,matches.2,?_⟩
+  have hmatches:=(physical_band_radius P band).2.2 h₀ hh
+  refine ⟨positive,hmatches.1,hmatches.2,?_⟩
   intro θ y u v z m c hit
   refine ⟨rfl,rfl,?_⟩
   let masked:=materialAmplitudePrimary V α ((E₀.amplitude_data R).1 i).1
@@ -350,7 +355,7 @@ theorem ReachedGaussianPartition.sharedTargets_band_positions
   have native:=materialAmplitudePrimary_gaussian plan α ((E₀.amplitude_data R).1 i).1 paid occupied θ y u v hit
   change masked.chartMean e θ z u v=spatialAmplitudeKernel m.frequency
     (c false ((Q i).radius a d₀)) (c true ((Q i).radius a d₀)) d₀ y (α (e.symm z)) _ u v at native
-  rw [show (Q i).radius a d₀=h₀^P.β from matches.1] at native
+  rw [show (Q i).radius a d₀=h₀^P.β from hmatches.1] at native
   exact native
 
 end ReachedBandPositions
@@ -381,8 +386,17 @@ private theorem power_cut_gram_mixed (ν:ℝ) (hν:0<ν) (menu:GrowingPrimaryMen
       (fun x:P×Model=>H (((ρ,(0:P)),(0:Model))+L x))=packetCutGram menu u v ρ-menu.fullSlot u v := by
     funext x
     rw [eq]
-    simp [H,PolynomialMark.windowDifference,GrowingPrimaryMenu.fullSlot,packetCutGram,PolynomialMark.cutSlot,
-      PolynomialMark.chartAmplitude,flat 0 (by simp),mul_sub]
+    have hρ (b : Bool) : (menu.mark x.1).chartAmplitude menu.cutoff menu.coordinate menu.grade menu.powers true b ρ =
+        fun t => relativeFactor (fun t => ((menu.mark x.1).damping t) t) t •
+          menu.cutoff (ρ • t) • (menu.mark x.1).chirped menu.coordinate menu.grade menu.powers b t := by
+      funext t; rfl
+    have h0 (b : Bool) : (menu.mark x.1).chartAmplitude menu.cutoff menu.coordinate menu.grade menu.powers true b 0 =
+        fun t => relativeFactor (fun t => ((menu.mark x.1).damping t) t) t •
+          (menu.mark x.1).chirped menu.coordinate menu.grade menu.powers b t := by
+      funext t
+      simp [PolynomialMark.chartAmplitude, flat 0 (by simp)]
+    simp only [H, PolynomialMark.windowDifference, GrowingPrimaryMenu.fullSlot, packetCutGram,
+      PolynomialMark.cutSlot, Pi.sub_apply, hρ, h0, mul_sub]
   obtain ⟨B,hB,_,⟨f,sf,equal⟩,_,bound⟩ := finite_polynomial_growing_tail menu.mark menu.smoothMark menu.cutoff
     menu.compactCutoff menu.smoothCutoff flat menu.coordinate menu.grade menu.powers u v
     menu.parameters menu.compactParameters menu.positive menu.coercive order (gaussianEscapeOrder ν q)
@@ -450,7 +464,10 @@ theorem power_cut_packet_mixed (ν:ℝ) (hν:0<ν) (menu:GrowingPrimaryMenu J P 
       apply (norm_iteratedFDeriv_clm_apply_const (c:=V) atp le_rfl).trans
       rw [norm_iteratedFDeriv_fderiv]
       have m:=mul_le_mul_of_nonneg_left (bd d hd p hp y (j+1) (by omega)) (norm_nonneg V)
+      have hf : M₀.dampingFloor = menu.dampingFloor := rfl
+      rw [hf] at m
       apply m.trans
+      have hd0 : 0 < d := hd.1
       have pos : 0≤d^q*(B*Real.exp (-(menu.dampingFloor/2)*‖y‖^2)):=by positivity
       change ‖V‖*(d^q*(B*_))≤d^q*((1+‖V‖)*B*_)
       nlinarith only [pos]
@@ -460,25 +477,6 @@ end MixedCutoffDerivativeBounds
 section FixedGaussianPrice
 
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary CriticalEmbedding.Convergence Metric
-
-def parameterMark (p:GroundParameterSpace n) : PolynomialMark (Fin 1) n (criticalDim n) :=
-  ⟨p.1.1,p.1.2,p.2.1,p.2.2.1,p.2.2.2.1,fun _=>p.2.2.2.2.1,fun _=>p.2.2.2.2.2⟩
-
-private theorem groundParameterBody_compact (rate cap:ℝ) :
-    IsCompact (groundParameterBody n rate cap) := by
-  apply (isCompact_closedBall _ _).inter_right
-  apply isClosed_iInter
-  intro y
-  apply isClosed_le continuous_const
-  change Continuous (fun p:GroundParameterSpace n=>p.2.2.1 y y)
-  fun_prop
-
-theorem groundParameterMenu_plateau (rate cap:ℝ) (positive:0<rate) :
-    ∀ y:Model,‖y‖<1→(groundParameterMenu n rate cap positive).cutoff y=1 := by
-  let cut:ContDiffBump (0:Model):=⟨1,2,one_pos,by norm_num⟩
-  intro y hy
-  apply cut.one_of_mem_closedBall
-  simpa only [Metric.mem_closedBall,dist_zero_right] using hy.le
 
 /-- All marks in the compact physical parameter set share one
 prefactor for the uncut spatial reader and the full growing-cut error.
@@ -799,9 +797,9 @@ private theorem ground_augmented_derivatives {X Y:Type*}
   let fst:=ContinuousLinearMap.fst ℝ X Model
   let snd:=ContinuousLinearMap.snd ℝ X Model
   have fstNorm:‖fst‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
-    simpa only [one_mul] using (le_max_left ‖p.1‖ ‖p.2‖))
+    simp only [one_mul,fst,ContinuousLinearMap.fst_apply,Prod.norm_def]; exact le_max_left _ _)
   have sndNorm:‖snd‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
-    simpa only [one_mul] using (le_max_right ‖p.1‖ ‖p.2‖))
+    simp only [one_mul,snd,ContinuousLinearMap.snd_apply,Prod.norm_def]; exact le_max_right _ _)
   have left:=weighted_jet_precompose_contraction fst fstNorm f (B:=Z) (K:=fst ⁻¹' Z)
     isOpen_univ regular.contDiffOn (subset_univ _) (fun _ h=>h) v N paid
   intro j hj jN
@@ -814,11 +812,11 @@ private theorem ground_augmented_derivatives {X Y:Type*}
         exact (mul_le_of_le_one_left (norm_nonneg snd) small).trans sndNorm
       | succ k=>
         have eqn:fderiv ℝ (snd:X×Model→Model)=(fun _=>snd):=funext fun z=>snd.fderiv
-        rw [←norm_iteratedFDeriv_fderiv,eqn,iteratedFDeriv_succ_const,norm_zero,mul_zero]
+        rw [←norm_iteratedFDeriv_fderiv,eqn,iteratedFDeriv_succ_const,Pi.zero_apply,norm_zero,mul_zero]
         exact zero_le_one
   change (v:ℝ)^j*‖iteratedFDeriv ℝ j (fun p=>((f ∘ fst) p,snd p)) (x,y)‖≤_
   rw [iteratedFDeriv_prodMk (regular.comp fst.contDiff).contDiffAt snd.contDiff.contDiffAt
-    (by simp : (j:ℕ∞ω)≤∞),ContinuousMultilinearMap.opNorm_prod,
+    (by simp : (j:ℕ∞ω)≤(⊤:ℕ∞ω)),ContinuousMultilinearMap.opNorm_prod,
     mul_max_of_nonneg _ _ (pow_nonneg v.property.le _)]
   exact max_le_max (left.2 j jN (x,y) hx) right
 
@@ -834,7 +832,7 @@ theorem physical_ground_slot_price {X:Type*} [NormedAddCommGroup X] [NormedSpace
     (ν:ℝ) (posν:0<ν) (test:Fin n) (slot:(Model×Model)⊕Option Model) (N q:ℕ)
     (v:{s:ℝ//0<s}) (small:(v:ℝ)≤1) (gain L:ℝ) (gainPos:0<gain) {Z:Set X}
     (hostCost:WeightedJetBound N v Z (fun p=>normalizedGroundParameter gain (A.mark p)) L)
-    (point:∀p∈Z,| (A.mark p).width |≤1 ∧ | (A.mark p).weight |≤gain ∧
+    (point:∀p∈Z,|(A.mark p).width|≤1 ∧ |(A.mark p).weight|≤gain ∧
       ‖((A.mark p).frequency,((A.mark p).damping,((A.mark p).chirp,
         ((A.mark p).realCoeff 0,(A.mark p).imagCoeff 0))))‖≤cap ∧
       ∀y:Model,rate*‖y‖^2≤(A.mark p).damping y y) :
@@ -888,9 +886,10 @@ theorem normalized_density_jets {X:Type*} [NormedAddCommGroup X] [NormedSpace �
     WeightedJetBound N v Z (fun x=>f x/max 1 fee) 1 := by
   let gain:=max 1 fee
   have gp:0<gain:=zero_lt_one.trans_le (le_max_left _ _)
-  have eqn:(fun x=>f x/gain)=gain⁻¹ • f:=by
+  have eqn:(fun x=>f x/gain)=fun x=>gain⁻¹ • f x:=by
     funext x
-    simp only [Pi.smul_apply,smul_eq_mul,div_eq_mul_inv,mul_comm]
+    simp only [smul_eq_mul,div_eq_mul_inv]
+    ring
   refine ⟨zero_le_one,?_⟩
   intro k hk x hx
   change (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun z=>f z/gain) x‖≤1

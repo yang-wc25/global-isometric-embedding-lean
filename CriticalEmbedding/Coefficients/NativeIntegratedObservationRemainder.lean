@@ -784,7 +784,7 @@ theorem physical_band_observation_remainder {stage:ℕ} (P:PhysicalFeedbackParam
   intro h₀ hh below z hz k hk d₀
   have hd:d₀∈Ioc (0:ℝ) u:=⟨Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _),below.trans (min_le_left _ _)⟩
   have b:=fee d₀ hd z hz k hk
-  have matches : d₀^ν=h₀^P.β:=((physical_band_radius P band).2.2 h₀ hh).1
+  have hmatches : d₀^ν=h₀^P.β:=((physical_band_radius P band).2.2 h₀ hh).1
   have same (w y:Model) : movingAngularSlot Q a E' slot w y=movingAngularSlot G a E₁ slot w y := by
     funext d
     apply integral_congr_ae
@@ -794,7 +794,7 @@ theorem physical_band_observation_remainder {stage:ℕ} (P:PhysicalFeedbackParam
     rw [←Real.rpow_natCast _ (q+1),Real.sqrt_eq_rpow,←Real.rpow_mul hh.le,←Real.rpow_mul hh.le]
     congr 1
     ring
-  simpa only [matches,same,power] using b
+  simpa only [hmatches,same,power] using b
 
 
 /-- The density and the physical mean both use the translated center.
