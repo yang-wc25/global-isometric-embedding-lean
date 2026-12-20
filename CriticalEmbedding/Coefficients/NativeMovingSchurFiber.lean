@@ -96,7 +96,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
-  intrinsicTerminalSchur
+  intrinsicTerminalSchur materialAmbientKernel
 
 section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
@@ -163,18 +163,6 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
   obtain ⟨F, hF_sm, hF_read, _⟩ :=
     P.fixed_value_direction_eval_scalar b width spray c.1 c.2 hc imm hf hflag hsite
       (fun i => β i) (fun r => γ r)
-  have hbar := fun (w : ChartParam) (hw : w ∈ P.rawSource) =>
-    P.varyingStressEquiv_eval_linear_barrier b c.1 c.2 hc w.1 w.2 hw imm
-  have he_repr : ∀ (w : ChartParam) (hw : w ∈ P.rawSource) u v (Q : C₀.ker),
-      (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q).val.val u v =
-        ∑ r, γ.coord r Q * (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm (γ r)).val.val u v := by
-    intro w hw u v Q
-    obtain ⟨_, h0, hadd, hsmul⟩ := hbar w hw
-    exact eval_repr_of_linear_barrier γ
-      (fun t => (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm t).val.val u v)
-      (h0 0 (fun _ _ => rfl) u v)
-      (fun a₁ a₂ => hadd a₁ a₂ (a₁ + a₂) (fun _ _ => rfl) u v)
-      (fun r₀ a₁ => hsmul r₀ a₁ (r₀ • a₁) (fun _ _ => rfl) u v) Q
   have signRead (p : ChartParam) (hp : p ∈ P.rawSource) (v : Cov) (Q : (MarkCompression p hp imm).ker) :
       0 < sign * Q.val.val v v ↔
         0 < sign * originalSquare (I := IM) (sprayMark ord (μ p.2)).1 ((MarkCotangent p hp) v)
@@ -194,8 +182,9 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
       β γ
       (fun w hw Q => P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q)
       (P.varyingStressEquiv_self b c.1 c.2 hc imm)
-      (fun w hw => (hbar w hw).1)
-      he_repr F hF_sm (fun w hw i j r => hF_read w.1 w.2 hw i j r)
+      (fun w hw => P.varyingStressEquiv_surjective b c.1 c.2 hc w.1 w.2 hw imm)
+      (fun w hw u v Q => P.varyingStressEquiv_eval_repr b c.1 c.2 hc w.1 w.2 hw imm γ u v Q)
+      F hF_sm (fun w hw i j r => hF_read w.1 w.2 hw i j r)
       ξ K R inside onto σ sign hpos
   refine ⟨angle, ?_, ?_⟩
   · refine Metric.mem_nhds_iff.mpr ⟨r₁, hr₁, fun a ha => hfix a ?_⟩

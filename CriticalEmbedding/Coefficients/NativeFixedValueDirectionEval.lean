@@ -497,36 +497,29 @@ theorem MaterialKernelPatch.fixed_value_direction_eval_scalar
     exact P.fixed_value_stress_read b width spray q a ha p p' x hp hp' imm same (γ r) (β i) (β j)
 
 set_option maxHeartbeats 400000 in
-theorem MaterialKernelPatch.varyingStressEquiv_eval_linear_barrier
+theorem MaterialKernelPatch.varyingStressEquiv_surjective
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
     (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource)
     (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
-    Surjective (fun Q => P.varyingStressEquiv b q a ha p x hx imm Q) ∧
-    (∀ Q₀ : (AtCompression q a ha imm).ker,
-      (∀ x₁ x₂ : Cov, Q₀.val.val x₁ x₂ = 0) →
-      ∀ u v : Cov, (P.varyingStressEquiv b q a ha p x hx imm Q₀).val.val u v = 0) ∧
-    (∀ Q₁ Q₂ Q₃ : (AtCompression q a ha imm).ker,
-      (∀ x₁ x₂ : Cov, Q₃.val.val x₁ x₂ = Q₁.val.val x₁ x₂ + Q₂.val.val x₁ x₂) →
-      ∀ u v : Cov,
-        (P.varyingStressEquiv b q a ha p x hx imm Q₃).val.val u v =
-          (P.varyingStressEquiv b q a ha p x hx imm Q₁).val.val u v +
-          (P.varyingStressEquiv b q a ha p x hx imm Q₂).val.val u v) ∧
-    (∀ (c : ℝ) (Q₁ Q₂ : (AtCompression q a ha imm).ker),
-      (∀ x₁ x₂ : Cov, Q₂.val.val x₁ x₂ = c * Q₁.val.val x₁ x₂) →
-      ∀ u v : Cov,
-        (P.varyingStressEquiv b q a ha p x hx imm Q₂).val.val u v =
-          c * (P.varyingStressEquiv b q a ha p x hx imm Q₁).val.val u v) := by
+    Surjective (fun Q => P.varyingStressEquiv b q a ha p x hx imm Q) :=
+  (P.varyingStressEquiv b q a ha p x hx imm).surjective
+
+set_option maxHeartbeats 400000 in
+theorem MaterialKernelPatch.varyingStressEquiv_eval_repr
+    (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource)
+    (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    {k : ℕ} (γ : Module.Basis (Fin k) ℝ (AtCompression q a ha imm).ker)
+    (u v : Cov) (Q : (AtCompression q a ha imm).ker) :
+    (P.varyingStressEquiv b q a ha p x hx imm Q).val.val u v =
+      ∑ r, γ.coord r Q * (P.varyingStressEquiv b q a ha p x hx imm (γ r)).val.val u v := by
   let e := P.varyingStressEquiv b q a ha p x hx imm
-  refine ⟨e.surjective, ?_, ?_, ?_⟩
-  · intro Q₀ h0 u v
-    have hQ : Q₀ = 0 := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => h0 x₁ x₂))
-    exact congrArg (fun t => t.val.val u v) ((congrArg e hQ).trans e.map_zero)
-  · intro Q₁ Q₂ Q₃ hadd u v
-    have hQ : Q₃ = Q₁ + Q₂ := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => hadd x₁ x₂))
-    exact congrArg (fun t => t.val.val u v) ((congrArg e hQ).trans (e.map_add Q₁ Q₂))
-  · intro c Q₁ Q₂ hsmul u v
-    have hQ : Q₂ = c • Q₁ := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => hsmul x₁ x₂))
-    exact congrArg (fun t => t.val.val u v) ((congrArg e hQ).trans (e.map_smul c Q₁))
+  have h0 : (e 0).val.val u v = 0 := congrArg (fun t => t.val.val u v) e.map_zero
+  have hadd : ∀ a₁ a₂, (e (a₁ + a₂)).val.val u v = (e a₁).val.val u v + (e a₂).val.val u v :=
+    fun a₁ a₂ => congrArg (fun t => t.val.val u v) (e.map_add a₁ a₂)
+  have hsmul : ∀ (r₀ : ℝ) a₁, (e (r₀ • a₁)).val.val u v = r₀ * (e a₁).val.val u v :=
+    fun r₀ a₁ => congrArg (fun t => t.val.val u v) (e.map_smul r₀ a₁)
+  exact eval_repr_of_linear_barrier γ (fun t => (e t).val.val u v) h0 hadd hsmul Q
 
 end PublicNo2100
 
@@ -535,6 +528,7 @@ end Patch
 #print axioms moving_schur_chart_of_scalar
 #print axioms transport_rows_of_scalar
 #print axioms MaterialKernelPatch.fixed_value_direction_eval_scalar
-#print axioms MaterialKernelPatch.varyingStressEquiv_eval_linear_barrier
+#print axioms MaterialKernelPatch.varyingStressEquiv_surjective
+#print axioms MaterialKernelPatch.varyingStressEquiv_eval_repr
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

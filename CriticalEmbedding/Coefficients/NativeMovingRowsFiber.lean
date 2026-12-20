@@ -4,6 +4,7 @@ import CriticalEmbedding.Coefficients.NativeFixedValueDirectionEval
 import CriticalEmbedding.Coefficients.NativeSignedMarkNeighborhood
 import CriticalEmbedding.Coefficients.NativeMaterialSignedNeighborhood
 import CriticalEmbedding.Coefficients.NativePencilOpening
+import CriticalEmbedding.Coefficients.NativeElectedPencilLifts
 
 /-!
 # Moving ordinary right and left rows on a material chart
@@ -95,7 +96,7 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.cotangentReindex
-  intrinsicTerminalSchur
+  intrinsicTerminalSchur materialAmbientKernel
 
 section MaterialPatchProofs
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
@@ -130,7 +131,7 @@ def MaterialKernelPatch.originalMovingRows
       (left : ChartParam×T → Fin 2 → LeftSpace c hc imm),
     (∀ᶠ t in 𝓝 time,angle (c,t)=ξ t ∧ right (c,t)=r t ∧ left (c,t)=l t) ∧
     ∀ᶠ y in 𝓝 (c,time), ∃ h : y.1∈P.rawSource,
-      let Q := fun i => (MarkTensor y.1 h imm) (P.varyingStressEquiv b c.1 c.2 hc y.1.1 y.1.2 h imm
+      let Q := fun i : Fin 2 => (MarkTensor y.1 h imm) (P.varyingStressEquiv b c.1 c.2 hc y.1.1 y.1.2 h imm
         ((MarkRiesz c hc imm).symm (left y i)))
       let original := (rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (angle y)).map (MarkCot y.1 h).toLinearMap
       let mark := sprayMark ord (μ y.1.2)
@@ -166,18 +167,6 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
   obtain ⟨F, hF_sm, hF_read, _⟩ :=
     P.fixed_value_direction_eval_scalar b width spray c.1 c.2 hc imm hf hflag hsite
       (fun i => β i) (fun r => γ r)
-  have hbar := fun (w : ChartParam) (hw : w ∈ P.rawSource) =>
-    P.varyingStressEquiv_eval_linear_barrier b c.1 c.2 hc w.1 w.2 hw imm
-  have he_repr : ∀ (w : ChartParam) (hw : w ∈ P.rawSource) u' v' (Q : C₀.ker),
-      (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q).val.val u' v' =
-        ∑ r', γ.coord r' Q * (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm (γ r')).val.val u' v' := by
-    intro w hw u' v' Q
-    obtain ⟨_, h0, hadd, hsmul⟩ := hbar w hw
-    exact eval_repr_of_linear_barrier γ
-      (fun t => (P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm t).val.val u' v')
-      (h0 0 (fun _ _ => rfl) u' v')
-      (fun a₁ a₂ => hadd a₁ a₂ (a₁ + a₂) (fun _ _ => rfl) u' v')
-      (fun r₀ a₁ => hsmul r₀ a₁ (r₀ • a₁) (fun _ _ => rfl) u' v') Q
   refine transport_rows_of_scalar (Z := ChartParam) (T := T) (X := Cov) (E := Fin (n - 1) → ℝ)
     (Y := fun p => TangentSpace IM (sprayMark ord (μ p.2)).1 →L[ℝ] ℝ)
     P.rawSource P.raw_submersion.1 c hc
@@ -185,8 +174,9 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
     β γ
     (fun w hw Q => P.varyingStressEquiv b c.1 c.2 hc w.1 w.2 hw imm Q)
     (P.varyingStressEquiv_self b c.1 c.2 hc imm)
-    (fun w hw => (hbar w hw).1)
-    he_repr F hF_sm (fun w hw i j r' => hF_read w.1 w.2 hw i j r')
+    (fun w hw => P.varyingStressEquiv_surjective b c.1 c.2 hc w.1 w.2 hw imm)
+    (fun w hw u' v' Q => P.varyingStressEquiv_eval_repr b c.1 c.2 hc w.1 w.2 hw imm γ u' v' Q)
+    F hF_sm (fun w hw i j r' => hF_read w.1 w.2 hw i j r')
     K u time ψ r l onto
     (fun p h => MarkCot p h)
     (fun p h χ η z => originalPolarRow (sprayMark ord (μ p.2)).1 ((MarkCot p h) χ) η
