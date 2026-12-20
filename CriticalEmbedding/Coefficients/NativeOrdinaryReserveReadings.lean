@@ -21,6 +21,16 @@ open Set Module Function Filter CriticalEmbedding.SignedPencils
   SignedPencilScratch CriticalEmbedding.NewBatch06
 open scoped Classical BigOperators ContDiff Topology Matrix ComplexOrder Matrix.Norms.Elementwise
 
+/-- Rank and linear-independence condition on a pair of elected Gaussian tables,
+written without `let` bindings. Definitionally equal to the `let pair / X / V` form. -/
+def GoodGaussianPair {I J : Type*} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+    (pair : (Fin 2 → Matrix I J ℝ) × (Fin 2 → Matrix I J ℝ)) : Prop :=
+  9 ≤ ((phaseRowGram (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1))).map Complex.re).rank ∧
+    ∃ v : J → ℝ, LinearIndependent ℝ
+      (fun i => physicalReadingForms (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1)) i v)
+
 variable {X E₀ V K I : Type*}
   [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
   [AddCommGroup E₀] [Module ℝ E₀] [FiniteDimensional ℝ E₀]
@@ -85,10 +95,7 @@ theorem reserve_of_physical_opening
           openingReadTable (fun i => B i ξ) r l = (tables ξ r l).2)
     (test : ↥Tang → Prop → Prop)
     (keep : ∀ᶠ v in 𝓝 (0:Tang), ∀ g : Prop, g → test v g)
-    (good : let P := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let F := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9 ≤ ((phaseRowGram P F).map Complex.re).rank ∧
-        ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms P F i v)) :
+    (good : GoodGaussianPair pair) :
     ∃ (ψ : ℝ × ℝ → ↥Tang) (r : ℝ × ℝ → Fin 2 → X) (l : ℝ × ℝ → Fin 2 → Y)
       (d₂ : Two), (d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1) ∧
       let ξ (y : ℝ × ℝ) := u + (ψ y : X)
@@ -198,10 +205,7 @@ theorem reserve_of_physical_opening_from_scalar
       (fun ν => Matrix.of (fun i t => speed i ξ (r ν) (read (l t)))) = (tables ξ r l).2)
     (test : ↥Tang → Prop → Prop)
     (keep : ∀ᶠ v in 𝓝 (0:Tang), ∀ g : Prop, g → test v g)
-    (good : let P := columnsOfRealImag (pair.1 0) (pair.1 1)
-      let F := columnsOfRealImag (pair.2 0) (pair.2 1)
-      9 ≤ ((phaseRowGram P F).map Complex.re).rank ∧
-        ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun i => physicalReadingForms P F i v)) :
+    (good : GoodGaussianPair pair) :
     ∃ (ψ : ℝ × ℝ → ↥Tang) (r : ℝ × ℝ → Fin 2 → X) (l : ℝ × ℝ → Fin 2 → Y)
       (d₂ : Two), (d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1) ∧
       let ξ (y : ℝ × ℝ) := u + (ψ y : X)

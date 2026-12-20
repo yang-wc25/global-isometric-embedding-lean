@@ -1,13 +1,16 @@
-import CriticalEmbedding.Coefficients.NativeGroupReserveReadings
+import CriticalEmbedding.Coefficients.NativeOrdinaryReserveReadings
+import CriticalEmbedding.Coefficients.NativeOrdinaryScalarEntries
+import CriticalEmbedding.Coefficients.NativeOrdinaryElectedSnd
 import CriticalEmbedding.Coefficients.NativeOrdinaryProgramOpening
 
 /-!
 # An ordinary interval on the original winning group
 
-Combines the non-2100 `groupReserveAt_of_opening` (`NativeGroupReserveReadings`)
-with the 2100 `RawSignedProgram` opening and Gaussian matrix bridges
-(`NativeOrdinaryProgramOpening`), passing the angular neighborhood across the
-boundary via a norm ball so no `TopologicalSpace (Model →L[ℝ] ℝ)` diamond occurs.
+Proves `MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ`
+directly via the low-parameter `reserve_of_physical_opening_from_scalar`,
+the pure scalar linearity of `NativeOrdinaryScalarEntries`, the table
+identities of `NativeOrdinaryElectedParts`/`NativeOrdinaryElectedSnd`, and
+the `2100`-aligned program opening of `NativeOrdinaryProgramOpening`.
 -/
 
 noncomputable section
@@ -39,15 +42,6 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
-
-private theorem norm_ball_of_nhds_zero {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-    (S : Submodule ℝ X) (test : ↥S → Prop → Prop)
-    (keep : ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g) :
-    ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : X)‖ < r → ∀ g : Prop, g → test z g := by
-  obtain ⟨r, hr, h⟩ := Metric.mem_nhds_iff.mp keep
-  refine ⟨r, hr, fun z hz => h ?_⟩
-  rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right]
-  exact hz
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
@@ -111,6 +105,9 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 section MaterialPatchProofs
 
 set_option backward.isDefEq.respectTransparency true
+set_option profiler true
+set_option profiler.threshold 50
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -134,16 +131,17 @@ local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
+local notation "NativeKer" => chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
 
-attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
+attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag
 
 section Program
 
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 200000
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
@@ -160,26 +158,8 @@ local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
-
-private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_of_moving
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
-    (w : Z) (hx : w.1 ∈ P.rawSource) (j : G) {h e : ℕ}
-    (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
-    (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
-    (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (hOpen : P.groupOpeningAt b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-      (L.u j w) (L.right j w) (L.left j w))
-    (test : ↥Tang → Prop → Prop)
-    (hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥Tang, ‖(z : Cov)‖ < r → ∀ g : Prop, g → test z g)
-    (good : GoodGaussianPair
-      (P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
-        (L.u j w) (L.right j w) (L.left j w))) :
-    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test :=
-  P.groupReserveAt_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    (L.u j w) (L.right j w) (L.left j w) names normal basis hOpen test hball good
-
-section With2100
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+local notation:max "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (C_at w h).ker)
+local notation:max "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
 
 set_option linter.unusedVariables false in
 /-- Apply the physical opening and the two table identifications to
@@ -193,14 +173,50 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (test : ↥Tang → Prop → Prop) (keep : ∀ᶠ v in 𝓝 (0:Tang),∀ g : Prop,g → test v g)
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test :=
-  L.ordinary_reserve_of_moving w hx j names normal basis
-    (L.program_groupOpening w hw hx j schur) test
-    (norm_ball_of_nhds_zero Tang test keep)
-    (Eq.mp (congrArg GoodGaussianPair
-      (L.gaussianMatrices_eq_moving w hx j names normal basis)) good)
+    L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
+  unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
+  intro u τ' nat cot k K
+  let km := μ w.1.2
+  let polar := fun (v₁ v₂ : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
+    HeldPencil.bilinear (Stress.referenceNormalSprayStressQuadratic IM M k.1) t.val v₁ v₂
+  let sq := fun (v₁ : TangentSpace IM k.1 →L[ℝ] ℝ) (t : K) =>
+    originalSquare (I := IM) k.1 v₁ t.val
+  let selected := fun i =>
+    P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+      ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i))
+  let pair := P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
+    u (L.right j w) (L.left j w)
+  let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  let read : Y_at w hx → Old km.1.1 := fun y =>
+    (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((RieszAt w hx).symm y)).val
+  let row (i : Fin n) (v : Cov) (t : Old km.1.1) : ℝ :=
+    (basis w.1.2).coord i (gaussianPolarTangent (n := n) (M := M) km.1.1 t (cot v))
+  let speed (i : Fin n) (ξ v : Cov) (t : Old km.1.1) : ℝ :=
+    physicalFastCovector «D» raw z sf d ds δ C code km.1.1 t km.2
+      (gaussianValueColumn (f := f) ord radius B km w.1.1) names (normal w.1.2)
+      (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) ξ v) (basis w.1.2 i)
+  let original (t : Fin 96) : Old km.1.1 :=
+    P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (L.left j w t)
+  have hSame : ∀ t, read ((RieszAt w hx) (selected t)) = original t := fun t =>
+    P.ordinary_original_tensor b q a ha w.1.1 w.1.2 hx imm (L.left j w t)
+  have hLin := P.opening_entries_scalar_linear b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  have hPair1 := P.elected_pair_fst_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w)
+  have hPair2 := P.elected_pair_snd_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u (L.right j w) (L.left j w)
+  have hTab1 := P.elected_opened_fst_eq b w.1.1 w.1.2 hx imm names normal basis
+  have hTab2 := P.elected_opened_snd_eq b w.1.1 w.1.2 hx imm names normal basis
+  have hOpen : physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
+      (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) (W_at w) (C_at w hx) cot nat polar sq
+      plane pivot.read u τ' sign (L.right j w) selected :=
+    L.program_groupOpening w hw hx j schur
+  have hGood : GoodGaussianPair pair :=
+    Eq.mp (congrArg GoodGaussianPair (L.gaussianMatrices_eq_moving w hx j names normal basis)) good
+  exact reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
+    (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
+    (W_at w) (C_at w hx) cot nat polar sq plane pivot.read
+    u τ' sign (L.right j w) selected
+    nat.injective hOpen pair tab
+    read row speed original hSame hLin hPair1 hPair2 hTab1 hTab2 test keep hGood
 
-end With2100
 end Program
 end MaterialPatchProofs
 
