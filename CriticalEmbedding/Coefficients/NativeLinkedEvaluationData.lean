@@ -1,5 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeLinkedVertex
-import CriticalEmbedding.Coefficients.NativeLinkedFullSystem
+import CriticalEmbedding.Coefficients.NativeLinkedCalibration
 import CriticalEmbedding.Coefficients.NestedLinkedEvaluation
 import CriticalEmbedding.Coefficients.NestedLinkedHomology
 
@@ -106,7 +105,6 @@ open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
-  NestedFlagTransport.elected linkedFullSystem
   linkedCalibration linkedCalibrationEvaluations
   discriminantMark
   NativeOptionalFramesOn.mark_orientation_atlas
@@ -120,19 +118,12 @@ variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
 
-local notation "sys₂" => linkedFullSystem (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "wire" => linkedCalibration (f:=f) (lo:=lo) (hi:=hi) (code:=code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-
 include S in
 /-- The paired filtrations use the two previously calibrated entries at
 each vertex, with the full parameter neighborhood of the chosen link. -/
 def linkedEvaluations :=
   linkedCalibrationEvaluations (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-    sys₂
-    (linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
-      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

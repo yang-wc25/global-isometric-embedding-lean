@@ -35,11 +35,6 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -54,9 +49,24 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+end StressFiberNorms
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -108,7 +118,6 @@ local notation:max "Room" ord:arg radius:arg B:arg imm:arg q:arg sign:arg order:
 local notation:max "Stable" ord:arg radius:arg B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible]
   MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap
@@ -118,6 +127,7 @@ attribute [local irreducible]
   MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.cotangentReindex
   materialPencilRead
+  pairStructuredReading
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   MaterialKernelPatch.continuedGaussianTarget
   MaterialKernelPatch.RawSignedProgram.gaussianProduct
@@ -126,105 +136,6 @@ attribute [local irreducible]
   SmallEndpoint.weak
   NativePhysicalSprayAt
   originalIntegerHeld terminalSolvedScalars
-
-private theorem paid_room_compact_neighborhood
-    {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-    {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
-    {q : Parameter} {sign : ℝ}
-    {μ : ChartSpace → UnitMark}
-    {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
-    {a : ChartSpace} {ha : (q,a) ∈ P.rawSource}
-    {onto : Surjective (Cmp P q a ha imm)}
-    {τ : (Cmp P q a ha imm).ker}
-    {plane : Submodule ℝ (Model →L[ℝ] ℝ)}
-    {piv : CubicWitnessPivot (Model →L[ℝ] ℝ) ℝ}
-    {F : RegularSignedGroupFamily (X := Model →L[ℝ] ℝ) (E := Fin (n-1) → ℝ) (J := Label)
-      (materialCubicHeld (P.cubicOperator b (SiteAt P q a))) (Cmp P q a ha imm) onto τ sign plane
-      (Submodule.span ℝ (Set.range (P.cubicBeta (SiteAt P q a)))) piv (P.cubicBeta (SiteAt P q a))
-      (P.cubicMask (SiteAt P q a)) n}
-    (L : P.RawSignedProgram b q a ha imm F)
-    (w0 : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker)
-    (h0 : (w0.1.val, w0.2) ∈ L.region)
-    (y : Moving radius B) (hit : P.movingStressMarkMap b q a ha imm w0 = y)
-    (j : Fin (n / (17 * 96)))
-    (smooth : ContDiffOn ℝ ∞
-      (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left) L.region)
-    (V : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker))
-    (opV : IsOpen V) (atV : (w0.1.val, w0.2) ∈ V) (inReg : V ⊆ L.region)
-    {r : ℝ} (hr : 0 < r) :
-    ∃ (O : Set (Moving radius B))
-      (K : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)),
-      IsOpen O ∧ y ∈ O ∧ IsCompact K ∧ K ⊆ L.region ∧
-      (∀ w ∈ K, w ∈ V ∧
-        dist (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left w j)
-             (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j) < r / 2) ∧
-      (∀ y' ∈ O, ∃ w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker,
-        (w.1.val, w.2) ∈ K ∧ P.movingStressMarkMap b q a ha imm w = y') :=
-  paid_room_contDiff_core
-    (E := (Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
-    (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
-    w0
-    (P.movingStressMarkMap b q a ha imm) y hit
-    (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
-    (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left)
-    L.region L.opened h0 smooth j V opV atV inReg hr
-
-private theorem paid_room_assemble_readings
-    {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-    {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
-    {q : Parameter} {sign : ℝ}
-    {μ : ChartSpace → UnitMark}
-    {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
-    {a : ChartSpace} {ha : (q,a) ∈ P.rawSource}
-    {onto : Surjective (Cmp P q a ha imm)}
-    {τ : (Cmp P q a ha imm).ker}
-    {plane : Submodule ℝ (Model →L[ℝ] ℝ)}
-    {piv : Fin (Module.finrank ℝ (Model →L[ℝ] ℝ))}
-    {F : RegularSignedGroupFamily (X := Model →L[ℝ] ℝ) (E := Fin (n-1) → ℝ) (J := Label)
-      (materialCubicHeld (P.cubicOperator b (SiteAt P q a))) (Cmp P q a ha imm) onto τ sign plane
-      (Submodule.span ℝ (Set.range (P.cubicBeta (SiteAt P q a)))) (originalMaterialPivot piv)
-      (P.cubicBeta (SiteAt P q a)) (P.cubicMask (SiteAt P q a)) n}
-    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign)
-      (plane := plane) (pivot := originalMaterialPivot piv) F)
-    (w0 : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker)
-    (j : Fin (n / (17 * 96))) (v : Fin 96 → ℝ)
-    (V K : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker))
-    (a₀ r : ℝ)
-    (all : Metric.closedBall
-      (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j) r
-      ⊆ gaussianSuccessWindow v)
-    (inside : ∀ w ∈ K, w ∈ V ∧
-      dist (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left w j)
-           (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j) < r / 2)
-    (schur : ∀ t' ∈ V, ∃ hx : t'.1 ∈ P.rawSource,
-      let s'' := SiteAt P t'.1.1 t'.1.2
-      let W'' := materialCubicHeld (P.cubicOperator b s'')
-      let C'' := Cmp P t'.1.1 t'.1.2 hx imm
-      Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j t')) ∧
-      Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j t')))
-    (bounds : ∀ w ∈ K, ∃ hx : w.1 ∈ P.rawSource,
-      let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-      let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
-      let frame := fun i : Fin (n / (17 * 96)) × Fin 96 =>
-        (nat (e ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm (L.left i.1 w i.2)))).val
-      let hs := P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx
-      L.floorAt w hx a₀ ∧
-      (∀ t : Fin (n / (17 * 96)) × Fin 96 → ℝ, ‖t‖ = 1 →
-        a₀ ≤ stressMetricForm g (sprayMark ord (μ w.1.2)).1 (∑ i, t i • frame i) (∑ i, t i • frame i)) ∧
-      ∃ (onto' : Surjective (Cmp P w.1.1 w.1.2 hx imm))
-        (right : ∀ j' i', L.right j' w i' ∈ rightAt (materialCubicHeld (P.cubicOperator b (SiteAt P w.1.1 w.1.2))) (Cmp P w.1.1 w.1.2 hx imm) (L.u j' w)),
-        let weak := fun i : Fin (n / (17 * 96)) × Fin 2 =>
-          P.physicalWeakReading b w.1.1 (SiteAt P w.1.1 w.1.2) hs imm onto' (L.u i.1 w) ⟨_, right i.1 i.2⟩
-        ∀ t : Fin (n / (17 * 96)) × Fin 2 → ℝ, ‖t‖ = 1 →
-          a₀ ≤ ‖(∑ i, t i • weak i).toContinuousLinearMap‖) :
-    L.gaussianCoreReadings g j v K (min a₀ (r / 2)) := by
-  intro w hw
-  obtain ⟨hx, floor, energy, sur, right, weak⟩ := bounds w hw
-  obtain ⟨_, two⟩ := schur w (inside w hw).1
-  have le : min a₀ (r / 2) ≤ a₀ := min_le_left _ _
-  exact ⟨hx, paid_room_ball_transfer all (inside w hw).2, two.1, two.2, L.floorAt_mono le floor,
-    fun t ht => le.trans (energy t ht), sur, right, fun t ht => le.trans (weak t ht)⟩
 
 theorem OriginalGaussianNeighborhoodAt.paid_room
     (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
@@ -239,18 +150,26 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
   classical
   obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,⟨V,opV,atV,inReg,schur⟩,_⟩ := stable
   have eq := paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j
-  obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball _ _ rank ind
-  change Metric.closedBall (pairStructuredReading (L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j)) r ⊆ gaussianSuccessWindow v at all
-  rw [←eq] at all
+  obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball_pair _ rank ind
+  rw [← eq] at all
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
-  obtain ⟨O,K,op,member,kc,ks,inside,cover⟩ := paid_room_compact_neighborhood b «D» raw z m ρ sf θ d ds ε δ C code
-    L w0 h0 y hit j smooth V opV atV inReg hr
+  obtain ⟨O,K,op,member,kc,ks,inside,cover⟩ := paid_room_contDiff_core
+    (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
+    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    w0 (P.movingStressMarkMap b q a ha imm) y hit
+    (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
+    (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left)
+    L.region L.opened h0 smooth j V opV atV inReg hr
   obtain ⟨a₀,ha₀,bounds⟩ := L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks
   obtain ⟨price,hprice,paid⟩ := L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol
     gonto order K kc ks
-  exact ⟨O,min a₀ (r/2),price,op,member,lt_min ha₀ (half_pos hr),hprice,
-    μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,
-    paid_room_assemble_readings b «D» raw z m ρ sf θ d ds ε δ C code g L w0 j v V K a₀ r all inside schur bounds,
-    paid,cover⟩
+  refine ⟨O,min a₀ (r/2),price,op,member,lt_min ha₀ (half_pos hr),hprice,
+    μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,?_,paid,cover⟩
+  intro w hw
+  obtain ⟨hx,floor,energy,sur,right,weak⟩ := bounds w hw
+  obtain ⟨_,two⟩ := schur w (inside w hw).1
+  have le : min a₀ (r/2) ≤ a₀ := min_le_left _ _
+  exact ⟨hx,paid_room_ball_transfer all (inside w hw).2,two.1,two.2,L.floorAt_mono le floor,
+    fun t ht => le.trans (energy t ht),sur,right,fun t ht => le.trans (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -68,6 +68,17 @@ theorem paid_room_contDiff_core
   obtain ⟨w, mem, atY⟩ := sub hy'
   exact ⟨w, mem, atY⟩
 
+theorem gaussianSuccessWindow_ball_pair {I : Type*} [Fintype I]
+    (pair : (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ))
+    (rank : 9 ≤ ((phaseRowGram (columnsOfRealImag (pair.1 0) (pair.1 1))
+      (columnsOfRealImag (pair.2 0) (pair.2 1))).map Complex.re).rank)
+    (ind : ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun k =>
+      physicalReadingForms (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1)) k v)) :
+    ∃ v : Fin 96 → ℝ, ∃ r > 0,
+      Metric.closedBall (pairStructuredReading pair) r ⊆ gaussianSuccessWindow v :=
+  gaussianSuccessWindow_ball _ _ rank ind
+
 theorem dite_apply_eq {p : Prop} [Decidable p] {α β : Type*}
     (f : α → β) (g : p → α) (a₀ : α) (b₀ : β) (hp : p) :
     (if h : p then f (g h) else b₀) = f (if h : p then g h else a₀) := by
@@ -87,11 +98,6 @@ theorem paid_room_ball_transfer {T : Type*} [PseudoMetricSpace T]
 
 end PaidRoomCore
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -106,9 +112,24 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+end StressFiberNorms
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -149,7 +170,6 @@ local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation:max "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible]
   MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap

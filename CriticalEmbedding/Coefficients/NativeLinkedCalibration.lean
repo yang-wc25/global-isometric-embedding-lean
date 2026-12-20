@@ -240,15 +240,21 @@ private def linkedCalibrationWithEval {d₀ : ReadingSquare}
     (r : @OrderHom L d₀.labels hL _) (s : @OrderHom L W hL hW)
     (sends : ∀ l, MapsTo d₀.φ (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.1 (B₁ (s l)).val.1)
     (largeInB : ∀ l, (largeNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l)).val.2 ⊆ (B₁ (s l)).val.2)
-    (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) j)) :
+    (off : ∀ w (j : ℕ), d₀.k < j → IsZero (NormalChains.Group (region υ₂ H₂ (B₂ w)) j))
+    (sq : ∀ x, υ₂ (υ₂ x) = x) (fr : ∀ x, υ₂ x ≠ x)
+    (rs : ∀ (i j : W) (ij : @LE.le W hW.toLE i j),
+      Comparison
+        (@NestedNormalFlags.upperEdge Y₂ Q₂ υ₂ H₂ W hW B₂ d₀.k right i j ij)
+        (@NestedNormalFlags.lowerEdge Y₂ Q₂ υ₂ H₂ W hW B₂ d₀.k right i j ij)) :
     letI := hL
     letI := hW
-    Σ' (cal : LinkedCalibration L d₀.labels W),
-      ∀ (large : NestedFlagHomotopies.System υ₂ H₂ B₂ d₀.k),
-        (∀ k (v : Flag W 0), large.value 0 k (d₀.k + k) rfl v = ModuleCat.ofHom ((right (v 0)).value k)) →
-        cal.Evaluations :=
+    Σ' (cal : LinkedCalibration L d₀.labels W), cal.Evaluations :=
+  letI := hL
+  letI := hW
   ⟨linkedCalibrationOfBridged hSmall br hB rightReads r s sends largeInB off,
-   fun large vb => evaluationsOfBridged hSmall br hB rightReads r s sends largeInB off large vb⟩
+   evaluationsOfBridged hSmall br hB rightReads r s sends largeInB off
+     (NestedFlagTransport.elected υ₂ H₂ B₂ sq fr right rs off)
+     (NestedFlagTransport.elected_vertex υ₂ H₂ B₂ sq fr right rs off)⟩
 
 end AbstractLinkedCalibration
 
@@ -385,6 +391,15 @@ local notation "carBr" => fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (
 open NestedFlagTransport SignedNormalTotalHomotopy
 local notation "JM" => MatchedNormalCarriers.Index τ υ φ inclP F
 
+local notation "full₂" => normalRoomAtlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s b hf hs metric hn inj η frames
+local notation "μ₂" => normalRoomChosenMark (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+  (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
+local notation "rs₂" => fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code)
+  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
 include S in
 private def linkedCalibrationPack :=
   linkedCalibrationWithEval
@@ -394,6 +409,7 @@ private def linkedCalibrationPack :=
     (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
     getM getF send₂ (fun l => l.property.1) off₂
+    (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂) rs₂
 
 include S in
 /-- Specialize the calibrated pair once. The target label of a link can be
@@ -403,8 +419,8 @@ def linkedCalibration :=
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S).1
 
 include S in
-/-- Attach a calibrated full flag system directly to `linkedCalibration`
-in the same instance context, avoiding cross-module bridge unfolding. -/
+/-- Attach the calibrated full flag system directly to `linkedCalibration`
+in the same abstract context, avoiding cross-module bridge unfolding. -/
 def linkedCalibrationEvaluations :=
   (linkedCalibrationPack (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S).2
