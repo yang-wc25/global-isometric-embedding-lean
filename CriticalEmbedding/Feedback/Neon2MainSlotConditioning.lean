@@ -89,6 +89,7 @@ theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
   · intro hv
     ext q
     have hq : mixedStressPencil j C ξ v q = 0 := congrArg (fun f : StrongDual ℝ C.ker => f q) hv
+    change mixedStressPencil j C (α • ξ) v q = 0
     rw [hpt q, hq, mul_zero]
 
 /-- Extract `finrank ℝ (mixedStressPencil j v.2.1 (s.chart (1, c.angle pt))).ker = 2` directly
@@ -261,15 +262,15 @@ theorem scaleMaterialHaarRoom_slotFieldRatio {H : Type*}
     (j : Fin P.count) (z : E n) (hz : z ∈ P.window) (t : body (P.sheet j) (P.arity j)) :
     (scaleMaterialHaarRoom P α hα).slotFieldRatio j z t = P.slotFieldRatio j z t := by
   have hc : 0 < radialGainFactor n α / α := div_pos (radialGainFactor_pos n hα) hα
+  let field := P.original j
+  let atMark := (z, field.offset z + P.samplingRadius • t.val)
+  have h := (native_sample_radial N.stress (N.metric z) P.basis (N.row z) (fderiv ℝ N.row z)
+    (field.frequency atMark) (field.angular.right atMark) (field.angular.left atMark)
+    (field.angular.hessian atMark) (field.angular.physical atMark (field.inside z hz t))
+    α (radialGainFactor n α / α) hα hc.ne').2
   unfold MaterialHaarRoom.slotFieldRatio
   dsimp only [scaleMaterialHaarRoom, scaleNativeAngularField]
-  exact (native_sample_radial N.stress (N.metric z) P.basis (N.row z) (fderiv ℝ N.row z)
-    ((P.original j).frequency (z, (P.original j).offset z + P.samplingRadius • t.val))
-    ((P.original j).angular.right (z, (P.original j).offset z + P.samplingRadius • t.val))
-    ((P.original j).angular.left (z, (P.original j).offset z + P.samplingRadius • t.val))
-    ((P.original j).angular.hessian (z, (P.original j).offset z + P.samplingRadius • t.val))
-    ((P.original j).angular.physical _ ((P.original j).inside z hz t))
-    α (radialGainFactor n α / α) hα hc.ne').2
+  convert h
 
 /-- Build `SlotInverseConditioning` (plus `‖frequency‖ ≤ freq` and `‖right‖ ≤ Bβ`) on
 `scaleMaterialHaarRoom P α hα` directly from the pointwise bounds of
@@ -370,6 +371,7 @@ def slotInverseConditioning_of_scaled_cell {H : Type*}
     ext a b
     simp [phaseRowGram, Matrix.smul_apply, Matrix.mul_apply, Complex.real_smul, Finset.mul_sum,
       mul_sub, mul_left_comm, mul_comm]
+    ring
   exact hmaj.trans (by rw [hGeq]; exact hgram_bd)
 
 end RadialRoomScaling
