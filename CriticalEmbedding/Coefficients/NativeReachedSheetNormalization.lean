@@ -834,7 +834,7 @@ theorem ReachedGaussianPartition.paid_positive_position_coefficients
       (Real.sqrt (strength u))^2=strength u ∧ ContDiffAt ℝ ∞ (Real.sqrt ∘ strength) u) ∧
     WeightedJetBound N w (Iset ×ˢ O) (Real.sqrt ∘ strength) rootFee ∧
     WeightedJetBound N w K (fun z=>
-      Real.sqrt (strength z.2) • ((unit.raw z).realCoeff 0,(unit.raw z).imagCoeff 0))
+      Real.sqrt (strength z.2) • ((unit.raw z).realCoeff (0:Fin 1),(unit.raw z).imagCoeff (0:Fin 1)))
       (2^N*rootFee*jointFee) ∧
     ∀ u∈Iset ×ˢ O,∀ θ:P.commonBody,∀ m:M,
       let V:=((E₀.gaussian R order i).plan a).family u.1 u.2
@@ -868,15 +868,15 @@ theorem ReachedGaussianPartition.paid_positive_position_coefficients
     let row:=stage₀.coefficient R E₀ order 0 C i a
     let G:=E₀.gaussian R order i
     let params:=fun u:Θ×(ℝ×Model)=>let m:=row.raw u
-      (m.frequency,(m.damping,(m.chirp,(m.realCoeff 0,m.imagCoeff 0))))
+      (m.frequency,(m.damping,(m.chirp,(m.realCoeff (0:Fin 1),m.imagCoeff (0:Fin 1)))))
     have selected:=stage₀.coefficient_original_parameters R E₀ order 0 C i a
     have whole:=cost a (G.menu a).size row.raw (fun θ hθ z hz d=>
-      selected.1 ⟨θ,hθ⟩ z (interior_subset (stage₀.thick R E₀ order 0 C i a (subset_closure hz))) d) 0
+      selected.1 ⟨θ,hθ⟩ z (interior_subset (stage₀.thick R E₀ order 0 C i a (subset_closure hz))) d) (0:Fin 1)
     have paramsPaid:WeightedJetBound N w K params jointFee:=
       ⟨whole.1,fun k hk z hz=>whole.2 k hk z ⟨hz.1,hz.2.2⟩⟩
     have regular:ContDiff ℝ ∞ params:=row.smooth.frequency.prodMk
       (row.smooth.damping.prodMk (row.smooth.chirp.prodMk
-        ((row.smooth.realCoeff 0).prodMk (row.smooth.imagCoeff 0))))
+        ((row.smooth.realCoeff (0:Fin 1)).prodMk (row.smooth.imagCoeff (0:Fin 1)))))
     have h₁:=weighted_second_projection params regular w K N jointFee paramsPaid
     have h₂:=weighted_second_projection _ regular.snd w K N jointFee h₁
     have h₃:=weighted_second_projection _ regular.snd.snd w K N jointFee h₂

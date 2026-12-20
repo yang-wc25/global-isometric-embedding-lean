@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeIntegratedGramReadings
+import CriticalEmbedding.Feedback.NormalEntryBounds
 import CriticalEmbedding.Convergence.PhysicalChargedDouble
 import CriticalEmbedding.CompactParametrix.FiniteLocalLemmaIncidence
 import CriticalEmbedding.NewBatch07.Sublevel.UniformRadialSublevel
@@ -72,190 +73,6 @@ variable {L : Type*} [Fintype L] {h : ℕ}
   {law : ∀ i,H i→∀ k,Measure (NativeMarkSource 96 k)} {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}
   (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
   (E₀ : ReachedGaussianPartition R)
-
-private def materialEntryEncode {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare Model) :
-    StrongDual ℝ S →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n) :=
-  (bilinearEntries n).comp (normalMeanStressReader j)
-
-def materialEntryDecode {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare Model) :
-    EuclideanSpace ℝ (Fin n × Fin n) →L[ℝ] StrongDual ℝ S :=
-  (materialEntryEncode j).toLinearMap.leftInverse.toContinuousLinearMap
-
-private theorem materialEntryDecode_left {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [FiniteDimensional ℝ S] (j : S ≃ₗ[ℝ] SymmetricSquare Model) (a : StrongDual ℝ S) :
-    materialEntryDecode j (materialEntryEncode j a) = a := by
-  let A := materialEntryEncode j
-  have inj : Function.Injective A := by
-    intro u v h
-    have h' : normalMeanStressReader j u = normalMeanStressReader j v :=
-      bilinearEntries_injective n h
-    apply mean_stress_read_ext j
-    intro x y
-    exact congrArg (fun f : ChartForm Model => f x y) h'
-  exact LinearMap.leftInverse_apply_of_inj
-    (f:=A.toLinearMap) (LinearMap.ker_eq_bot.mpr inj) a
-
-private theorem normal_entry_recovers_dual {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [FiniteDimensional ℝ S] {F:M→Target} {e:OpenPartialHomeomorph M Model} {σ:ℝ} {h:ℕ}
-    (D:NormalMeanChart S h F e σ) (z:Model) (hz:z∈D.domain) (b:CriticalEmbedding.E h) :
-    let Fc := F ∘ (e.symm:Model→M)
-    let cols := fun j : Fin h => fun x : Model => D.frame x (EuclideanSpace.single j 1)
-    materialEntryDecode D.stress (normalRowEntryMap σ Fc cols z b) =
-      (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h) b).comp (D.row z) := by
-  intro Fc cols
-  let H := (InnerProductSpace.toDual ℝ (CriticalEmbedding.E h) b).comp (D.row z)
-  have form : normalRowSynthesis σ Fc cols z b = normalMeanStressReader D.stress H := by
-    apply ContinuousLinearMap.ext
-    intro u
-    apply ContinuousLinearMap.ext
-    intro v
-    exact RealizedNormalMean.synthesis_pair D z hz b u v
-  change materialEntryDecode D.stress (bilinearEntries n (normalRowSynthesis σ Fc cols z b)) = H
-  rw [form]
-  exact materialEntryDecode_left D.stress H
-
-private theorem actual_normal_entry_lower {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [FiniteDimensional ℝ S] {F:M→Target} {e:OpenPartialHomeomorph M Model} {σ:ℝ} {h:ℕ}
-    (D:NormalMeanChart S h F e σ) (z:Model) (hz:z∈D.domain) (K:ℝ)
-    (right : Function.RightInverse (metricRowRightInverse (D.metric z) (D.row z)) (D.row z))
-    (normRI : ‖metricRowRightInverse (D.metric z) (D.row z)‖≤K) (b:CriticalEmbedding.E h) :
-    let Fc := F ∘ (e.symm:Model→M)
-    let cols := fun j : Fin h => fun x : Model => D.frame x (EuclideanSpace.single j 1)
-    (1+‖materialEntryDecode D.stress‖*K)⁻¹*‖b‖ ≤ ‖normalRowEntryMap σ Fc cols z b‖ := by
-  intro Fc cols
-  let E := normalRowEntryMap σ Fc cols z
-  let L₀ := materialEntryDecode D.stress
-  let I₀ := metricRowRightInverse (D.metric z) (D.row z)
-  let b₀ := InnerProductSpace.toDual ℝ (CriticalEmbedding.E h) b
-  have pos : 0<1+‖L₀‖*K := by
-    have hK := (norm_nonneg I₀).trans normRI
-    positivity
-  have rc : (L₀ (E b)).comp I₀ = b₀ := by
-    rw [show L₀ (E b) = b₀.comp (D.row z) from normal_entry_recovers_dual D z hz b]
-    apply ContinuousLinearMap.ext
-    intro u
-    change b₀ (D.row z (I₀ u))=b₀ u
-    rw [right u]
-  have h : ‖b‖ ≤ (‖L₀‖*K)*‖E b‖ := calc
-    ‖b‖ = ‖(L₀ (E b)).comp I₀‖ := by
-      rw [rc]
-      exact ((InnerProductSpace.toDual ℝ (CriticalEmbedding.E h)).norm_map b).symm
-    _ ≤ ‖L₀ (E b)‖*‖I₀‖ := (L₀ (E b)).opNorm_comp_le I₀
-    _ ≤ (‖L₀‖*‖E b‖)*K :=
-      mul_le_mul (L₀.le_opNorm _) normRI (norm_nonneg _) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-    _ = _ := by ring
-  rw [←div_eq_inv_mul,div_le_iff₀ pos]
-  exact h.trans (by nlinarith only [norm_nonneg (E b)])
-
-def physicalNormalColumnRead {S:Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
-    [FiniteDimensional ℝ S] {h:ℕ} (tensor:S≃ₗ[ℝ] SymmetricSquare Model) (i:Fin h) :
-    (S→L[ℝ] CriticalEmbedding.E h) →L[ℝ] ChartForm Model :=
-  (normalMeanStressReader tensor).comp ((ContinuousLinearMap.compL ℝ S (CriticalEmbedding.E h) ℝ)
-    (PiLp.proj 2 (fun _ : Fin h => ℝ) i))
-
-theorem actual_normal_nb09_fields {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
-    [FiniteDimensional ℝ S] {F:M→Target} {e:OpenPartialHomeomorph M Model} {σ:ℝ} {h:ℕ}
-    (D:NormalMeanChart S h F e σ) (J ν:ℕ) (v:{s:ℝ // 0<s}) (rFee frameFee K:ℝ) (hK:0≤K)
-    (raw:WeightedJetBound (J+1) v D.domain D.row rFee)
-    (frame:WeightedJetBound (J+1) v D.domain D.frame frameFee)
-    (inverse:∀ z∈D.domain,FullMetricRowJetPrice (D.metric z) ν K (D.row z)) :
-    let Fc := F ∘ (e.symm:Model→M)
-    let cols := fun i : Fin h => fun z:Model => D.frame z (EuclideanSpace.single i 1)
-    let price := fun i : Fin h => ‖physicalNormalColumnRead D.stress i‖*rFee
-    let upper := ‖bilinearEntries n‖*∑ i,price i
-    let lower := (1+‖materialEntryDecode D.stress‖*K)⁻¹
-    0<lower ∧ (∀ i,ContDiffOn ℝ ∞ (normalizedNormalShapeRow σ Fc (cols i)) D.domain) ∧
-    (∀ z∈D.domain,normalRowEntryMap σ Fc cols z ∈ FirstJetClass.firstJets upper lower) ∧
-    (∀ i,WeightedJetBound (J+1) v D.domain (normalizedNormalShapeRow σ Fc (cols i)) (price i)) ∧
-    JetBudget (J+1) v D.domain D.domain D.frame frameFee := by
-  intro Fc cols price upper lower
-  have rawJet : ForcingJet (J+1) v D.domain D.domain D.row rFee :=
-    ⟨D.rowSmooth,D.rowSmooth.of_le (by simp),raw⟩
-  have geom (i:Fin h) : ForcingJet (J+1) v D.domain D.domain
-      (normalizedNormalShapeRow σ Fc (cols i)) (price i) := by
-    apply ForcingJet.congr D.openDomain Subset.rfl
-      (ForcingJet.linear D.openDomain Subset.rfl (physicalNormalColumnRead D.stress i) rawJet)
-    intro z hz
-    apply ContinuousLinearMap.ext
-    intro u
-    apply ContinuousLinearMap.ext
-    intro t
-    let ident := fun _ : Model => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
-    have val := normalizedNormalShapeRow_frame_apply σ Fc D.frame ident i z u t
-    change normalizedNormalShapeRow σ Fc (cols i) z u t =
-      (((ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)).adjoint)
-        ((D.frame z).adjoint (nativeSecondFormArray Fc z u t))) i / σ at val
-    change normalizedNormalShapeRow σ Fc (cols i) z u t =
-      (D.row z (D.stress.symm (symmetricSquareProduct Model u t))) i
-    symm
-    rw [D.shape z hz u t,val]
-    simp only [ContinuousLinearMap.adjoint_id]
-    change σ⁻¹*(((D.frame z).adjoint (nativeSecondFormArray Fc z u t)) i) = _
-    rw [div_eq_mul_inv,mul_comm]
-  have all := normalRowEntryMap_weightedJetBound σ Fc cols D.openDomain (J+1) v price
-    (fun i => (geom i).budget.1) (fun i => (geom i).budget.2)
-  refine ⟨by dsimp only [lower]; positivity,fun i => (geom i).smooth,?_,
-    fun i => (geom i).budget.2,D.frameSmooth.of_le (by simp),frame⟩
-  intro z hz
-  refine ⟨?_,fun b => actual_normal_entry_lower D z hz K
-    (inverse z hz).2.1 (inverse z hz).2.2.1 b⟩
-  simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using all.2 0 (Nat.zero_le _) z hz
-
-
-theorem measured_riesz_section_price {S₁ : Type*} {h : ℕ}
-    [NormedAddCommGroup S₁] [InnerProductSpace ℝ S₁] [FiniteDimensional ℝ S₁]
-    (B₀ : S₁ →L[ℝ] CriticalEmbedding.E h) (R₁ : CriticalEmbedding.E h →L[ℝ] S₁) (right : Function.RightInverse R₁ B₀)
-    {K : ℝ} (budget : ‖R₁‖ ≤ K) :
-    ‖metricRowRightInverse (InnerProductSpace.toDual ℝ S₁).toContinuousLinearEquiv B₀‖ ≤ 1+K := by
-  have nonnegative : 0 ≤ K := (norm_nonneg _).trans budget
-  have pos : 0 < 1+K := by linarith only [nonnegative]
-  have gain (u : CriticalEmbedding.E h) : (1+K)⁻¹*‖u‖ ≤ ‖B₀.adjoint u‖ := by
-    by_cases zero : u=0
-    · simp only [zero,norm_zero,map_zero,mul_zero,le_refl]
-    have npos := norm_pos_iff.mpr zero
-    have self : ‖u‖^2 = inner ℝ (B₀.adjoint u) (R₁ u) := by
-      rw [B₀.adjoint_inner_left, right, real_inner_self_eq_norm_sq]
-    have lower : ‖u‖*‖u‖ ≤ (‖B₀.adjoint u‖*K)*‖u‖ := calc
-      _ = inner ℝ (B₀.adjoint u) (R₁ u) := by simpa only [pow_two] using self
-      _ ≤ ‖B₀.adjoint u‖*‖R₁ u‖ := real_inner_le_norm _ _
-      _ ≤ ‖B₀.adjoint u‖*(K*‖u‖) := mul_le_mul_of_nonneg_left
-        ((R₁.le_opNorm u).trans (mul_le_mul_of_nonneg_right budget (norm_nonneg _))) (norm_nonneg _)
-      _ = _ := (mul_assoc _ _ _).symm
-    rw [←div_eq_inv_mul,div_le_iff₀ pos]
-    exact ((mul_le_mul_iff_of_pos_right npos).mp lower).trans
-      (mul_le_mul_of_nonneg_left (by linarith) (norm_nonneg _))
-  have bound := CriticalEmbedding.Correction.IntegerCarriers.mixed_carrier_riesz_row_inverse_norm_le B₀ right.surjective (inv_pos.mpr pos) gain
-  simpa only [inv_inv] using bound
-
-theorem measured_column_jet_on {S₁ : Type} [NormedAddCommGroup S₁] [NormedSpace ℝ S₁]
-    [FiniteDimensional ℝ S₁] {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ} {h : ℕ}
-    (chart₀ : NormalMeanChart S₁ h F e σ) {O Z : Set Model} (opened : IsOpen O)
-    (domain : O ⊆ chart₀.domain) (body : Z ⊆ O) (v : {s : ℝ // 0<s}) (N : ℕ) {fee : ℝ}
-    (rows : WeightedJetBound N v Z chart₀.row fee) (l : Fin h) :
-    let Fc := F ∘ (e.symm : Model→M)
-    let identity := fun _ : Model => ContinuousLinearMap.id ℝ (CriticalEmbedding.E h)
-    ForcingJet N v O Z (normalizedNormalShapeRow σ Fc (physicalShapeColumns chart₀.frame identity l))
-      (‖physicalNormalColumnRead chart₀.stress l‖*fee) := by
-  intro Fc identity
-  have smooth := chart₀.rowSmooth.mono domain
-  have jets : ForcingJet N v O Z chart₀.row fee := ⟨smooth,smooth.of_le (by simp),rows⟩
-  apply ForcingJet.congr opened body (ForcingJet.linear opened body (physicalNormalColumnRead chart₀.stress l) jets)
-  intro z hz
-  apply ContinuousLinearMap.ext
-  intro a
-  apply ContinuousLinearMap.ext
-  intro b
-  have reading := normalizedNormalShapeRow_frame_apply σ Fc chart₀.frame identity l z a b
-  change normalizedNormalShapeRow σ Fc (physicalShapeColumns chart₀.frame identity l) z a b =
-    (chart₀.row z (chart₀.stress.symm (symmetricSquareProduct Model a b))) l
-  rw [reading,chart₀.shape z (domain hz),show (identity z).adjoint =
-    ContinuousLinearMap.id ℝ (CriticalEmbedding.E h) by simp only [identity,ContinuousLinearMap.adjoint_id]]
-  change (((chart₀.frame z).adjoint (nativeSecondFormArray Fc z a b)) l) / σ =
-    σ⁻¹*(((chart₀.frame z).adjoint (nativeSecondFormArray Fc z a b)) l)
-  rw [div_eq_mul_inv,mul_comm]
-
 
 /-- The lower bound on the samples gives an open immersion domain containing
 all of them. Only the derivative of the actual map is continued off the
@@ -428,7 +245,9 @@ theorem ReachedGaussianTarget.densityRead_template (order j:ℕ) (C:ℝ) (i:↥E
   change base*_+mask^2*_ =
     ((p a).2.2.2^2*Real.exp (inner ℝ (sheetVector a p a)
       (matrixExponentialMomentInverse (sheetVector a p) 0)))*(if j=0 then C else 0)+mask^2*_
-  by_cases lead:j=0 <;> simp only [base,lead,if_true,if_false] <;> ring
+  by_cases lead:j=0 <;>
+    simp only [base,lead,if_true,if_false,ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.snd_apply,innerSL_apply_apply,x,p] <;> ring
 
 /-- Every value of the original signed table can be read in arbitrary
 point-dependent kernel coordinates. This is an equality on the whole
@@ -478,11 +297,15 @@ theorem ReachedGaussianTarget.densityRead_in_moving_coordinates (order j:ℕ) (C
   rw [←H₁.same i hz]
   change Q.intensity (if j=0 then C*((Ad x).guard b)^2 else 0) ((Ad x).mask b) H
       (G.labels x (slots a)).2=materialSheetReader a p (if j=0 then C else 0,H)
-  rw [←readings.guard x a,←readings.mask x a,ht]
+  rw [←readings.guard x a,←readings.mask x a]
+  change Q.intensity base mask H ((G.labels x) (slots a)).snd = _
+  rw [ht]
   change base*_+mask^2*_ =
     ((p a).2.2.2^2*Real.exp (inner ℝ (sheetVector a p a)
       (matrixExponentialMomentInverse (sheetVector a p) 0)))*(if j=0 then C else 0)+mask^2*_
-  by_cases lead:j=0 <;> simp only [base,lead,if_true,if_false] <;> ring
+  by_cases lead:j=0 <;>
+    simp only [base,lead,if_true,if_false,ContinuousLinearMap.comp_apply,
+      ContinuousLinearMap.snd_apply,innerSL_apply_apply] <;> ring
 
 /-- Price the extended selected density on the original open equation
 domain. The bound is uniform over all subsets of the early label bank.
@@ -515,7 +338,7 @@ theorem ReachedGaussianTarget.densityRead_paid (order j:ℕ) (C:ℝ) (i:↥E₀.
   have slowNN:0≤slow:=zero_le_one.trans one
   have last:0≤max ‖base‖ targetFee:=(norm_nonneg _).trans (le_max_left _ _)
   have enlarge:=mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left uniform (Nat.cast_nonneg _))
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left uniform (Nat.cast_nonneg J.factorial))
       (pow_nonneg slowNN J)) (by positivity : 0≤(2:ℝ)^J)) last
   refine ⟨fee.1.trans enlarge,?_⟩
   intro k hk z hz
@@ -563,7 +386,7 @@ theorem ReachedGaussianTarget.densityRead_paid_in_moving_coordinates (order j:�
   have slowNN:0≤slow:=zero_le_one.trans one
   have last:0≤max ‖base‖ targetFee:=(norm_nonneg _).trans (le_max_left _ _)
   have enlarge:=mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left uniform (Nat.cast_nonneg _))
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left uniform (Nat.cast_nonneg J.factorial))
       (pow_nonneg slowNN J)) (by positivity : 0≤(2:ℝ)^J)) last
   refine ⟨fee.1.trans enlarge,?_⟩
   intro k hk z hz
@@ -579,7 +402,7 @@ theorem ReachedGaussianTarget.densityRead_paid_in_moving_coordinates (order j:�
 terms of the earlier material tensors in their actual charts. -/
 def ReachedGaussianPartition.previousMaterialRows (order:ℕ) (C:ℝ) (j:ℕ) (i:↥E₀.labels) (z:Model) :
     StrongDual ℝ S :=
-  let stage:=E₀.sharedTargets R order C
+  let stage:=E₀.sharedTargets R order C;
   -∑b:Fin (j+1),∑l:↥E₀.labels,
     integerFeedbackStressRead (E₀.equation R i).stress
       (chartTensorField (site.chart (owner i.val))
@@ -641,12 +464,10 @@ theorem ReachedGaussianPartition.attained_response_price (order:ℕ) :
     ∃L₀>0,∀(i:↥E₀.labels) (a:Fin (R i.val).packet.count) (z:Model),
     z∈closedBall (R i.val).center (E₀.width i.val)→‖E₀.actualResponse R order i a z‖≤L₀ := by
   classical
-  have reg (i:↥E₀.labels) (a:Fin (R i.val).packet.count) :
-      Continuous (E₀.actualResponse R order i a):=
-    ((R i.val).selectedGeometry (materialChartPart (site.chart (owner i.val)) (E₀.part i)) (E₀.charts i).1
-      (E₀.charts i).2.1 (E₀.charts i).2.2.1 order a).extendedResponse_smooth.continuous
   choose b high using fun (i:↥E₀.labels) (a:Fin (R i.val).packet.count)=>
-    (isCompact_closedBall (R i.val).center (E₀.width i.val)).exists_bound_of_continuousOn (reg i a).continuousOn
+    (isCompact_closedBall (R i.val).center (E₀.width i.val)).exists_bound_of_continuousOn
+      (((R i.val).selectedGeometry (materialChartPart (site.chart (owner i.val)) (E₀.part i)) (E₀.charts i).1
+        (E₀.charts i).2.1 (E₀.charts i).2.2.1 order a).extendedResponse_smooth.continuous.continuousOn)
   let c:=fun i:↥E₀.labels=>∑a:Fin (R i.val).packet.count,|b i a|
   have nc (i):0≤c i:=Finset.sum_nonneg fun a _=>abs_nonneg _
   have total:0≤∑i,c i:=Finset.sum_nonneg fun i _=>nc i
@@ -700,7 +521,7 @@ theorem ReachedGaussianPartition.intensity_polynomial_response (order p:ℕ) (C 
   intro G stages k₀ k₁
   rw [Fin.sum_univ_succ]
   simp only [Fin.val_zero,pow_zero,one_mul,Fin.val_succ,map_sum,map_smul,smul_eq_mul]
-  apply congrArg (_+·)
+  congr 1
   exact Finset.sum_congr rfl fun j _=>congrArg (d^(j.val+1)*·)
     (E₀.succ_intensity_previous R order j.val C i a z)
 
@@ -919,7 +740,7 @@ theorem ReachedGaussianTarget.paid_ground_host (order j:ℕ) (C:ℝ) (i:↥E₀.
     let A:GrowingPrimaryMenu (Fin 1) X n:=originalPositionMenu G a row
     let gaussian:=fun x:X=>
       let mark:=row.raw x
-      (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))
+      (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff (0:Fin 1),mark.imagCoeff (0:Fin 1)))))
     ∀Z:Set X,(∀p∈Z,p.1∈P.commonBody ∧ |p.2.1|≤1 ∧ p.2.2∈row.compactCenters) →
       WeightedJetBound N v Z row.density densityFee →
       (∀K⊆P.window,P.JointCoefficientPrice N v K jointFee) →
@@ -933,23 +754,25 @@ theorem ReachedGaussianTarget.paid_ground_host (order j:ℕ) (C:ℝ) (i:↥E₀.
   have gp:0<gain:=zero_lt_one.trans_le (le_max_left _ _)
   have actual:=H₁.coefficient_original_parameters R E₀ order j C i a
   have originalJoint:=(allCenters row.compactCenters (H₁.coefficient_compact_centers R E₀ order j C i a))
-    a (G.menu a).size row.raw (fun θ hθ z hz d=>actual.1 ⟨θ,hθ⟩ z hz d) 0
+    a (G.menu a).size row.raw (fun θ hθ z hz d=>actual.1 ⟨θ,hθ⟩ z hz d) (0:Fin 1)
   have jointPrice:WeightedJetBound N v Z gaussian jointFee:=
     ⟨originalJoint.1,fun k hk x hx=>originalJoint.2 k hk x ⟨(whereZ x hx).1,(whereZ x hx).2.2⟩⟩
   let widthL:X→L[ℝ]ℝ:=(ContinuousLinearMap.fst ℝ ℝ Model).comp
     (ContinuousLinearMap.snd ℝ Θ (ℝ×Model))
   have widNorm:‖widthL‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun x=>by
-    simpa only [one_mul] using (le_max_left ‖x.2.1‖ ‖x.2.2‖).trans (le_max_right ‖x.1‖ ‖x.2‖))
+    change ‖x.2.1‖ ≤ 1 * ‖x‖
+    rw [one_mul, Prod.norm_def, Prod.norm_def]
+    exact (le_max_left ‖x.2.1‖ ‖x.2.2‖).trans (le_max_right ‖x.1‖ _))
   have widthPaid:WeightedJetBound N v Z widthL 1:=by
     simpa only [max_self] using weighted_jet_linear_map widthL Z v small N 1 1 zero_le_one
-      (fun p hp=>by simpa only [Real.norm_eq_abs] using (whereZ p hp).2.1) widNorm
+      (fun p hp=>by change ‖p.2.1‖ ≤ 1; simpa only [Real.norm_eq_abs] using (whereZ p hp).2.1) widNorm
   have densityPaid:=normalized_density_jets row.density row.smoothDensity Z v N densityFee densityPrice
   have split:=weighted_jet_pair widthL (fun p=>row.density p/gain) isOpen_univ
     widthL.contDiff.contDiffOn (row.smoothDensity.div_const gain).contDiffOn (subset_univ Z)
     v N widthPaid densityPaid
   have gaussianSmooth:ContDiff ℝ ∞ gaussian:=row.smooth.frequency.prodMk
     (row.smooth.damping.prodMk (row.smooth.chirp.prodMk
-      ((row.smooth.realCoeff 0).prodMk (row.smooth.imagCoeff 0))))
+      ((row.smooth.realCoeff (0:Fin 1)).prodMk (row.smooth.imagCoeff (0:Fin 1)))))
   have combined:=weighted_jet_pair (fun p:X=>(widthL p,row.density p/gain)) gaussian isOpen_univ
     (widthL.contDiff.prodMk (row.smoothDensity.div_const gain)).contDiffOn
     gaussianSmooth.contDiffOn (subset_univ Z) v N split jointPrice
@@ -959,7 +782,7 @@ theorem ReachedGaussianTarget.paid_ground_host (order j:ℕ) (C:ℝ) (i:↥E₀.
     obtain ⟨theta,wid,center⟩:=whereZ p hp
     have germ:=actual.1 ⟨p.1,theta⟩ p.2.2 center p.2.1
     filter_upwards [germ] with x hx
-    change (( (row.raw x).width,(row.density x*(row.raw x).weight)/gain),gaussian x)=_
+    change (((row.raw x).width,(row.density x*(row.raw x).weight)/gain),gaussian x)=_
     rw [hx]
     simp only [widthL,one_smul,mul_one] <;> rfl
   have host:WeightedJetBound N v Z (fun p=>normalizedGroundParameter gain (A.mark p)) (max 1 jointFee):=by
@@ -982,7 +805,7 @@ theorem ReachedGaussianTarget.paid_ground_host (order j:ℕ) (C:ℝ) (i:↥E₀.
         simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
           using densityPrice.2 0 (Nat.zero_le N) p hp
       exact zeroCost.trans (le_max_right _ _)
-    refine ⟨by simpa only [w] using wid,?_,param.2 0,param.1⟩
+    refine ⟨by simpa only [w] using wid,?_,param.2 (0:Fin 1),param.1⟩
     change |row.density p*(row.raw p).weight|≤gain
     simpa only [wt,mul_one] using absWeight
   exact ⟨host,point⟩
@@ -1000,7 +823,7 @@ theorem ReachedGaussianTarget.paid_ground_slot (order j:ℕ) (C:ℝ) (i:↥E₀.
     let A:GrowingPrimaryMenu (Fin 1) X n:=originalPositionMenu G a row
     let gaussian:=fun x:X=>
       let mark:=row.raw x
-      (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))
+      (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff (0:Fin 1),mark.imagCoeff (0:Fin 1)))))
     ∀Z:Set X,(∀p∈Z,p.1∈P.commonBody ∧ |p.2.1|≤1 ∧ p.2.2∈row.compactCenters) →
       WeightedJetBound N v Z row.density densityFee →
       (∀K⊆P.window,P.JointCoefficientPrice N v K jointFee) →
@@ -1018,7 +841,7 @@ theorem ReachedGaussianTarget.paid_ground_slot (order j:ℕ) (C:ℝ) (i:↥E₀.
     densityFee jointFee Z whereZ densityPrice allCenters
   have bound:=physical_ground_slot_price A rate value positive cut rfl rfl rfl ν posν test slot N q
     v small gain (max 1 jointFee) gp host point
-  simpa only [max_assoc,max_left_comm,max_comm,max_self] using bound
+  simpa only [B,max_assoc,max_left_comm,max_comm,max_self] using bound
 
 /-- Every width belongs to the certified native buffer above the same
 original center domain. The unit density still is the original
