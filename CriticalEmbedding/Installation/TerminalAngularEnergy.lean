@@ -51,6 +51,16 @@ def nativeAngularRoomChart (y : Model) (hy : y ∈ N.domain) :
     KernelAtlasChart N.row (N.row y).ker y :=
   (PrimaryGaussianTransport.exists_native_kernel_graph N y hy).choose
 
+/-- Named spatial intensity formula avoiding repeated `nativeMeanOffset`/`nativeMeanResponse` DAG copies. -/
+def nativeAngularIntensity {T : Type*} {y : Model} {dim : ℕ}
+    (c : KernelAtlasChart N.row (N.row y).ker y)
+    (model : (N.row y).ker ≃L[ℝ] CriticalEmbedding.E dim)
+    (H : Model → T → StrongDual ℝ Fibre) (mask : Model → ℝ)
+    (C : ℝ) (x : Model) (t : T) : ℝ :=
+  C * nativeMeanOffset (fun z s => nativeMeanGraphRead N c model z (H z s)) (fun _ => 1) t x +
+    nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
+      (nativeMeanGraphRead N c model) t x (N.forcing x)
+
 attribute [local irreducible] nativeAngularColumn nativeAngularLocalMenu nativeAngularSlot nativeAngularMass
   compactMaterialHaar NativeAngularField.unitColumn nativeMeanGraphRead nativeMeanResponse
   PhysicalMeanMenu.fullMean PhysicalMeanMenu.intensity
@@ -81,38 +91,26 @@ theorem native_angular_menu_forcing_of_spatial {T : Type*} [Fintype T] [Nonempty
           spatial.choose ∧
         ContDiffOn ℝ ∞ (nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
           (nativeMeanGraphRead N c model) t) spatial.choose ∧
-        ∀ C, ContDiffOn ℝ ∞ (fun x =>
-          C * nativeMeanOffset (fun z s => nativeMeanGraphRead N c model z (H z s)) (fun _ => 1) t x +
-            nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
-              (nativeMeanGraphRead N c model) t x (N.forcing x)) spatial.choose) ∧
+        ∀ C, ContDiffOn ℝ ∞ (fun x => nativeAngularIntensity N c model H mask C x t) spatial.choose) ∧
       ∀ x (hx : x ∈ spatial.choose) (C : ℝ),
         (∀ j,
           (spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose.intensity
             C (mask x) (N.forcing x) j =
-          C * nativeMeanOffset (fun z s => nativeMeanGraphRead N c model z (H z s)) (fun _ => 1)
-              ((spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose_spec.2.2.2.choose j) x +
-            nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
-              (nativeMeanGraphRead N c model)
-              ((spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose_spec.2.2.2.choose j) x
-              (N.forcing x)) ∧
+          nativeAngularIntensity N c model H mask C x
+            ((spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose_spec.2.2.2.choose j)) ∧
         ∀ v ∈ (N.row x).ker,
-          (∑ t, (C * nativeMeanOffset (fun z s => nativeMeanGraphRead N c model z (H z s)) (fun _ => 1) t x +
-            nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
-              (nativeMeanGraphRead N c model) t x (N.forcing x)) • H x t) v =
+          (∑ t, nativeAngularIntensity N c model H mask C x t • H x t) v =
           (mask x) ^ 2 * N.forcing x v) ∧
     (∃ R : NativeSiteForcing N T y mask,
       R.window = spatial.choose ∧ R.column = H ∧
-      R.intensity = fun (C : ℝ) (x : Model) (t : T) =>
-        C * nativeMeanOffset (fun z s => nativeMeanGraphRead N c model z (H z s)) (fun _ => 1) t x +
-          nativeMeanResponse (fun z s => nativeMeanGraphRead N c model z (H z s)) mask
-            (nativeMeanGraphRead N c model) t x (N.forcing x)) := by
+      R.intensity = nativeAngularIntensity N c model H mask) := by
   let patch := spatial.choose
   let menus := spatial.choose_spec.2.2.2.choose_spec.2.2.2.2.2
   let vector := fun (x : Model) (t : T) => nativeMeanGraphRead N c model x (H x t)
   let read := nativeMeanGraphRead N c model
   let weight := nativeMeanOffset vector (fun _ => 1)
   let response := nativeMeanResponse vector mask read
-  let intensity := fun (C : ℝ) (x : Model) (t : T) => C * weight t x + response t x (N.forcing x)
+  let intensity := nativeAngularIntensity N c model H mask
   let subPatch := spatial.choose_spec.2.2.1
   let radius := spatial.choose_spec.2.2.2
   let covered := radius.choose_spec.2
@@ -163,9 +161,9 @@ theorem native_angular_menu_forcing_of_spatial {T : Type*} [Fintype T] [Nonempty
         exact ⟨C₀, pc, W, wOpen, here, sub, fun C hc => ⟨(paid C hc).1, (paid C hc).2.2⟩⟩ }
   exact ⟨forcing, ⟨rows, rfl, rfl, rfl⟩⟩
 
-/-- Direct 4-tuple assembly calling the three standalone verified theorems without
-re-checking a duplicate `Classical.choose` type signature. -/
-abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
+/-- Explicit `theorem` (not `abbrev`, eliminating `Prop`-`abbrev` `let-to-have`/type-inference blowup)
+combining seed span, spatial patch, and forcing/intensity receipts on a room. -/
+theorem native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     {basis : Module.Basis (Fin n) ℝ Model} (O:Set Model) (op:IsOpen O) (onD:O⊆N.domain)
     (y:Model) (hy:y∈O) {dim:ℕ} (frame:(N.row y).ker≃L[ℝ]CriticalEmbedding.E dim)
     (d : T→ℕ) (body : ∀ t,Set (NativeMarkSource 96 (d t)))
@@ -180,19 +178,109 @@ abbrev native_angular_menu_on_room {T : Type*} [Fintype T] [Nonempty T]
     (mask:Model→ℝ) (maskReg:ContDiffOn ℝ ∞ mask O)
     (signed : ∀ v : (N.row y).ker,(v:Fibre)≠0 → ∃ t,∀ θ∈body t,
       let p := (y,offset t y+a • θ)
-      0<mixedStressCovector N.stress (ξ t p) (ξ t p) v) :=
-  let c := nativeAngularRoomChart N y (onD hy)
-  let model := (c.fiberEquiv y c.center_mem).trans frame
-  let H := nativeAngularColumn N d body law G offset a
-  let mass := nativeAngularMass d body law
-  let localMenu := nativeAngularLocalMenu N O onD y d body law compact G offset a maps c model
-  let slot := nativeAngularSlot N O onD y d body law compact G offset a maps c model
-  let seed := native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
-    (fun t => offset t y) a (fun t => maps t y hy) signed
-  let spatial := native_angular_menu_spatial N O op onD y hy frame d body law compact positive G
-    offset a reg maps signed c
-  let hfr := native_angular_menu_forcing_of_spatial N onD y c model H mass mask maskReg localMenu slot spatial
-  And.intro seed (And.intro spatial hfr)
+      0<mixedStressCovector N.stress (ξ t p) (ξ t p) v) :
+    (let menu := fun t => (G t).fiberMenu (μ := law t) (body t) (compact t) y (onD hy) (offset t y) a
+        (maps t y hy) (fun _ => (1 : ℝ≥0)) continuous_const (fun _ => (1 : ℝ)) continuous_const
+        (EuclideanSpace.equiv (Fin n) ℝ) frame 1
+      let z := fun t => (⟨0, one_pos⟩ : Fin (menu t).count)
+      let column := fun t => frame (N.projectMean y (onD hy) ((menu t).column (z t)))
+      (∀ t, (menu t).law (z t) = compactMaterialHaar (body t) (law t)) ∧
+      (∀ t (θ : body t), let p := (y, offset t y + a • θ.val)
+        (menu t).mark (z t) θ = N.complexColumnMark y (ξ t p) ((G t).right p 0) ((G t).right p 1)
+          (nativeGaussianMass (markHessianForm ((G t).hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))) ∧
+      (∃ ε r : ℝ, 0 < ε ∧ 0 < r ∧ ∀ V : T → CriticalEmbedding.E dim, (∀ t, ‖V t - column t‖ ≤ ε) →
+        (∀ x : CriticalEmbedding.E dim, ‖x‖ = 1 → ∃ t, r ≤ inner ℝ x (V t)) ∧
+        closedBall 0 r ⊆ convexHull ℝ (range V)) ∧ NativeTaggedMeanMenu N (onD hy) frame menu z) ∧
+    (∃ W : Set Model, IsOpen W ∧ y ∈ W ∧ W ⊆ O ∩ (nativeAngularRoomChart N y (onD hy)).domain ∧ ∃ r > 0,
+      (∀ t, ContDiffOn ℝ ∞ (fun x => nativeAngularColumn N d body law G offset a x t) W ∧
+        ContDiffOn ℝ ∞ (fun x => nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy))
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x
+          (nativeAngularColumn N d body law G offset a x t)) W) ∧
+      (∀ x ∈ W, ∀ v : CriticalEmbedding.E dim, ‖v‖ = 1 → ∃ t, r ≤ inner ℝ
+        (nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy))
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x
+          (nativeAngularColumn N d body law G offset a x t)) v) ∧
+      (∀ x ∈ W, closedBall 0 r ⊆ convexHull ℝ (range (fun t =>
+        nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy))
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x
+          (nativeAngularColumn N d body law G offset a x t)))) ∧
+      (∀ K : Set Model, IsCompact K → K ⊆ W → ∀ J : ℕ, ∃ C ≥ 0, ∀ t, ∀ k ≤ J, ∀ x ∈ K,
+        ‖iteratedFDeriv ℝ k (fun p => nativeAngularColumn N d body law G offset a p t) x‖ ≤
+          C * nativeAngularMass d body law t) ∧
+      ∀ x ∈ W, ∃ hx : x ∈ O ∩ (nativeAngularRoomChart N y (onD hy)).domain,
+        (∀ t, nativeAngularColumn N d body law G offset a x t =
+          (nativeAngularLocalMenu N O onD y d body law compact G offset a maps (nativeAngularRoomChart N y (onD hy))
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x hx t).column
+            (nativeAngularSlot N O onD y d body law compact G offset a maps (nativeAngularRoomChart N y (onD hy))
+              (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x hx t)) ∧
+        (∀ t, nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy))
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x
+            (nativeAngularColumn N d body law G offset a x t) =
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv x hx.2).symm.trans
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame))
+            (N.projectMean x (onD hx.1) (nativeAngularColumn N d body law G offset a x t))) ∧
+        NativeTaggedMeanMenu N (onD hx.1)
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv x hx.2).symm.trans
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame))
+          (nativeAngularLocalMenu N O onD y d body law compact G offset a maps (nativeAngularRoomChart N y (onD hy))
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x hx)
+          (nativeAngularSlot N O onD y d body law compact G offset a maps (nativeAngularRoomChart N y (onD hy))
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) x hx)) ∧
+    (((∀ t,
+        ContDiffOn ℝ ∞ (nativeMeanOffset (fun z s => nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy))
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) z
+          (nativeAngularColumn N d body law G offset a z s)) (fun _ => 1) t)
+          (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+            (nativeAngularRoomChart N y (onD hy))).choose ∧
+        ContDiffOn ℝ ∞ (nativeMeanResponse (fun z s => nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy))
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame) z
+          (nativeAngularColumn N d body law G offset a z s)) mask
+          (nativeMeanGraphRead N (nativeAngularRoomChart N y (onD hy))
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame)) t)
+          (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+            (nativeAngularRoomChart N y (onD hy))).choose ∧
+        ∀ C, ContDiffOn ℝ ∞ (fun x => nativeAngularIntensity N (nativeAngularRoomChart N y (onD hy))
+          (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame)
+          (nativeAngularColumn N d body law G offset a) mask C x t)
+          (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+            (nativeAngularRoomChart N y (onD hy))).choose) ∧
+      ∀ x (hx : x ∈ (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+          (nativeAngularRoomChart N y (onD hy))).choose) (C : ℝ),
+        (∀ j,
+          ((native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+            (nativeAngularRoomChart N y (onD hy))).choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose.intensity
+            C (mask x) (N.forcing x) j =
+          nativeAngularIntensity N (nativeAngularRoomChart N y (onD hy))
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame)
+            (nativeAngularColumn N d body law G offset a) mask C x
+            (((native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+              (nativeAngularRoomChart N y (onD hy))).choose_spec.2.2.2.choose_spec.2.2.2.2.2 x hx).choose_spec.2.2.choose_spec.2.2.2.choose j)) ∧
+        ∀ v ∈ (N.row x).ker,
+          (∑ t, nativeAngularIntensity N (nativeAngularRoomChart N y (onD hy))
+            (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame)
+            (nativeAngularColumn N d body law G offset a) mask C x t •
+            nativeAngularColumn N d body law G offset a x t) v =
+          (mask x) ^ 2 * N.forcing x v) ∧
+    (∃ R : NativeSiteForcing N T y mask,
+      R.window = (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G offset a reg maps signed
+        (nativeAngularRoomChart N y (onD hy))).choose ∧
+      R.column = nativeAngularColumn N d body law G offset a ∧
+      R.intensity = nativeAngularIntensity N (nativeAngularRoomChart N y (onD hy))
+        (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame)
+        (nativeAngularColumn N d body law G offset a) mask)) :=
+  ⟨native_angular_columns_positive_span N (onD hy) frame d body law compact positive G
+      (fun t => offset t y) a (fun t => maps t y hy) signed,
+    native_angular_menu_spatial N O op onD y hy frame d body law compact positive G
+      offset a reg maps signed (nativeAngularRoomChart N y (onD hy)),
+    native_angular_menu_forcing_of_spatial N onD y (nativeAngularRoomChart N y (onD hy))
+      (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame)
+      (nativeAngularColumn N d body law G offset a) (nativeAngularMass d body law) mask maskReg
+      (nativeAngularLocalMenu N O onD y d body law compact G offset a maps (nativeAngularRoomChart N y (onD hy))
+        (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame))
+      (nativeAngularSlot N O onD y d body law compact G offset a maps (nativeAngularRoomChart N y (onD hy))
+        (((nativeAngularRoomChart N y (onD hy)).fiberEquiv y (nativeAngularRoomChart N y (onD hy)).center_mem).trans frame))
+      (native_angular_menu_spatial N O op onD y hy frame d body law compact positive G
+        offset a reg maps signed (nativeAngularRoomChart N y (onD hy)))⟩
 
 #print axioms native_angular_menu_forcing_of_spatial
 #print axioms native_angular_menu_on_room
