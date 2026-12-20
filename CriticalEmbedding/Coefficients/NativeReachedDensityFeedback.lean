@@ -455,7 +455,13 @@ theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:�
     simpa only [hsum,Finset.mul_sum] using total.2
   have reg:ContDiffOn ℝ ∞ all O:=ContDiffOn.sum (s:=Finset.univ) (fun b _=>smooth b)
   let negRead:ChartForm Model→L[ℝ]StrongDual ℝ S:=-read
-  have lc:‖negRead‖≤‖read‖:=by dsimp only [negRead]; rw [norm_neg]
+  have lc:‖negRead‖≤‖read‖:=by
+    refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg read) (fun x => ?_)
+    have hnx : ‖negRead x‖ ≤ ‖read x‖ :=
+      ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg (read x)) (fun s => by
+        change ‖-(read x s)‖ ≤ ‖read x‖ * ‖s‖
+        rw [norm_neg]; exact (read x).le_opNorm s)
+    exact hnx.trans (read.le_opNorm x)
   have charged:=weighted_jet_linear_image negRead all openO reg Subset.rfl v J lc cost
   refine ⟨charged.1,?_⟩
   intro p hp z hz
@@ -801,11 +807,14 @@ theorem ReachedGaussianTarget.scaled_placed_forcing_price (order k J : ℕ) (C g
   let a := materialChartPart e (E₀.amplitude R i)
   have ra : ContDiff ℝ ∞ a := ((E₀.amplitude_data R).2.2.1 i).1
   have hp : WeightedJetBound J v N.domain (fun z : Model => (a z)^2) ((2:ℝ)^J*A*A) := by
+    have hbase := E₀.selected_mask_prices R i w v bumps within siteSmall (0:Model) 0 J (0:Fin 4)
     have hfun : scaledMaskedMultiplier a (w : ℝ) (0 : Model) 0 (0 : Fin 4) = fun z => (a z) ^ 2 := by
       funext z
       simp [scaledMaskedMultiplier, maskedCutDerivativeCount, maskedMomentMultiplier, pow_two]
-    simpa [hfun, a, A, N] using
-      E₀.selected_mask_prices R i w v bumps within siteSmall (0:Model) 0 J (0:Fin 4)
+    change WeightedJetBound J v N.domain (scaledMaskedMultiplier a (w : ℝ) (0 : Model) 0 (0 : Fin 4))
+      ((max 1 (max ‖(0:Model)‖ ‖(0:Model)‖)) ^ 2 * (2 ^ J * A * A)) at hbase
+    rw [hfun, norm_zero, max_self, max_eq_left (by norm_num : (0 : ℝ) ≤ 1), one_pow, one_mul] at hbase
+    exact hbase
   have mp : ForcingJet J v N.domain N.domain (fun z : Model => (a z)^2) ((2:ℝ)^J*A*A) :=
     ⟨(ra.pow 2).contDiffOn,(ra.pow 2).contDiffOn.of_le (by simp),hp⟩
   have tc : ContDiffOn ℝ ∞ (fun z => gain • H₁.chartRead i z) N.domain :=
@@ -865,6 +874,7 @@ theorem ReachedGaussianTarget.placed_native_from_scaled (order k J : ℕ) (C gai
       have no : E₀.part i (e.symm z)=0 := by
         by_contra nz
         have h := (E₀.subordinate i (subset_tsupport (E₀.part i : M→ℝ) nz)).2
+        change e (e.symm z) ∈ Metric.ball (R i.val).center (E₀.width i.val / 2) at h
         rw [e.right_inv (N.inside hz)] at h
         exact off (Metric.mem_closedBall.mpr
           ((Metric.mem_ball.mp h).le.trans (half_le_self (E₀.buffer i.val).1.le)))
