@@ -1,46 +1,63 @@
 import CriticalEmbedding.Coefficients.NativeGroupReserveReadings
-import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
 import Lean
 
-open Lean in
+open Lean Meta in
 private partial def walkUnique (e1 e2 : Expr) :
-    StateM (Std.HashSet (UInt64 × UInt64) × Std.HashSet String) Unit := do
+    StateM (Std.HashSet (UInt64 × UInt64) × Std.HashSet String × Nat) Unit := do
+  let e1 := e1.consumeMData.headBeta
+  let e2 := e2.consumeMData.headBeta
   if e1 == e2 then return
+  let (vis, diffs, steps) ← get
+  if steps > 200000 || diffs.size > 80 then return
   let key := (hash e1, hash e2)
-  let (vis, _) ← get
   if vis.contains key then return
-  modify fun (v, d) => (v.insert key, d)
+  set (vis.insert key, diffs, steps + 1)
   match e1, e2 with
-  | .mdata _ x1, x2 => walkUnique x1 x2
-  | x1, .mdata _ x2 => walkUnique x1 x2
+  | .letE _ _ v1 b1 _, e2 => walkUnique (b1.instantiate1 v1) e2
+  | e1, .letE _ _ v2 b2 _ => walkUnique e1 (b2.instantiate1 v2)
   | .app f1 a1, .app f2 a2 =>
-    walkUnique f1 f2
-    walkUnique a1 a2
+    if f1.getAppFn == f2.getAppFn && e1.getAppNumArgs == e2.getAppNumArgs then
+      walkUnique f1 f2
+      walkUnique a1 a2
+    else
+      let s1 := toString f1.getAppFn
+      let s2 := toString f2.getAppFn
+      let msg := s!"APP_DIFF: ({e1.getAppNumArgs}) {s1}  VS  ({e2.getAppNumArgs}) {s2}"
+      modify fun (v, d, s) => (v, d.insert msg, s)
   | .lam _ t1 b1 _, .lam _ t2 b2 _ =>
     walkUnique t1 t2
     walkUnique b1 b2
   | .forallE _ t1 b1 _, .forallE _ t2 b2 _ =>
     walkUnique t1 t2
     walkUnique b1 b2
-  | .letE n t1 v1 b1 nd1, .letE _ t2 v2 b2 nd2 =>
-    if nd1 != nd2 then
-      modify fun (v, d) => (v, d.insert s!"LET_NONDEP: {n} {nd1} vs {nd2}")
-    walkUnique t1 t2
-    walkUnique v1 v2
-    walkUnique b1 b2
   | _, _ =>
-    let f1 := e1.getAppFn
-    let f2 := e2.getAppFn
-    let s1 := toString f1
-    let s2 := toString f2
-    if (s1.splitOn "_proof_").length == 1 && (s2.splitOn "_proof_").length == 1 then
-      let msg := s!"DIFF: ({e1.ctorName}) {s1}  VS  ({e2.ctorName}) {s2}"
-      modify fun (v, d) => (v, d.insert msg)
+    let s1 := toString e1.getAppFn
+    let s2 := toString e2.getAppFn
+    let msg := s!"NODE_DIFF: ({e1.ctorName}) {s1}  VS  ({e2.ctorName}) {s2}"
+    modify fun (v, d, s) => (v, d.insert msg, s)
 
-open Lean in
-def bisectCollectUniqueDiffs (e1 e2 : Expr) : List String :=
-  let (_, (_, diffs)) := (walkUnique e1 e2).run ({}, {})
+open Lean Meta in
+private def collectDiffs (e1 e2 : Expr) : List String :=
+  let (_, (_, diffs, _)) := (walkUnique e1 e2).run ({}, {}, 0)
   diffs.toList
+
+open Lean Meta in
+private partial def peelLet : Expr → Expr
+  | .letE _ _ v b _ => peelLet (b.instantiate1 v)
+  | .mdata _ e => peelLet e
+  | e => e
+
+open Lean Meta in
+private def peelExists (e : Expr) (arg : Expr) : MetaM Expr := do
+  match peelLet e with
+  | .app (.app (.const ``Exists _) _) (.lam _ _ b _) => pure (b.instantiate1 arg)
+  | other => throwError "expected Exists, got {other.ctorName} / {other.getAppFn}"
+
+open Lean Meta in
+private def peelAnd (e : Expr) : MetaM (Expr × Expr) := do
+  match peelLet e with
+  | .app (.app (.const ``And _) a) b => pure (a, b)
+  | other => throwError "expected And, got {other.ctorName} / {other.getAppFn}"
 
 noncomputable section
 set_option cleanup.letToHave false
@@ -109,8 +126,6 @@ local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
-set_option profiler true
-set_option profiler.threshold 50
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -134,7 +149,7 @@ open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEm
 open scoped ComplexOrder Matrix.Norms.Elementwise
 
 section Program
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 200000
 
 variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)} {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))} {ha : (q,a)∈P.rawSource}
   {imm : ∀ t,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,(ReferenceAmbient n)) f t)}
@@ -158,7 +173,6 @@ theorem bisect3_diff_witness_vs_reserve
     (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (test : ↥Tang → Prop → Prop)
-    (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test)
     (wit : OrdinaryReserveWitness (I := Fin n) (X := Cov) (E₀ := Fin (n - 1) → ℝ)
       (V := TangentSpace IM (sprayMark ord (μ w.1.2)).1 →L[ℝ] ℝ)
       (K := ↥(NativeKer radius B (materialRawDecode (n := n) w.1.1) (sprayMark ord (μ w.1.2))))
@@ -175,21 +189,51 @@ theorem bisect3_diff_witness_vs_reserve
         ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
       (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)) test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
-  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,gainRad,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩ := paid
-  have cent' : ∀ t, L.u j w + (ψ (0, t) : Cov) = L.u j w ∧ r (0, t) = L.right j w := cent
-  have wit_hl := wit.hl
-  have wit_hball := wit.hball
-  have wit_hres := wit.hres
-  have _ : True := by
-    run_tac Lean.Elab.Tactic.withMainContext do
-      let lctx ← Lean.MonadLCtx.getLCtx
-      for (n1, n2) in [(`hl, `wit_hl), (`hball, `wit_hball), (`buy, `wit_hres)] do
-        let some d1 := lctx.findFromUserName? n1 | throwError "no {n1}"
-        let some d2 := lctx.findFromUserName? n2 | throwError "no {n2}"
-        let diffs := _root_.bisectCollectUniqueDiffs d1.type d2.type
-        Lean.logInfo m!"WIT_VS_RES {n1} ({diffs.length}):\n{String.intercalate "\n" diffs}"
-    trivial
-  exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,gainRad,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
+  let ψ := wit.ψ
+  let r := wit.r
+  let l := wit.l
+  let d₂ := wit.d₂
+  let a₀ := wit.a₀
+  let c₀ := wit.c₀
+  let c₁ := wit.c₁
+  let gR := wit.gainRadius
+  let gn := wit.gain
+  have w_cent := wit.center
+  have w_hl := wit.hl
+  have w_hball := wit.hball
+  have w_hres := wit.hres
+  run_tac Lean.Elab.Tactic.withMainContext do
+    let lctx ← Lean.MonadLCtx.getLCtx
+    let getVal (nm : Lean.Name) : Lean.MetaM Lean.Expr := do
+      let some d := lctx.findFromUserName? nm | throwError "missing {nm}"
+      pure (d.value?.getD d.toExpr)
+    let getTy (nm : Lean.Name) : Lean.MetaM Lean.Expr := do
+      let some d := lctx.findFromUserName? nm | throwError "missing {nm}"
+      pure d.type
+    let goal ← Lean.Elab.Tactic.getMainTarget
+    let some unfolded ← Lean.Meta.unfoldDefinition? goal | throwError "could not unfold goal"
+    let e ← _root_.peelExists unfolded (← getVal `ψ)
+    let e ← _root_.peelExists e (← getVal `r)
+    let e ← _root_.peelExists e (← getVal `l)
+    let e ← _root_.peelExists e (← getVal `d₂)
+    let (_, e) ← _root_.peelAnd e
+    let (s_cent, e) ← _root_.peelAnd e
+    let e ← _root_.peelExists e (← getVal `a₀)
+    let e ← _root_.peelExists e (← getVal `c₀)
+    let e ← _root_.peelExists e (← getVal `c₁)
+    let e ← _root_.peelExists e (← getVal `gR)
+    let e ← _root_.peelExists e (← getVal `gn)
+    let (_, e) ← _root_.peelAnd e
+    let (_, e) ← _root_.peelAnd e
+    let (_, e) ← _root_.peelAnd e
+    let (_, e) ← _root_.peelAnd e
+    let (s_rows, s_res) ← _root_.peelAnd e
+    let (s_hl, s_hball) ← _root_.peelAnd s_rows
+    for (tag, sE, wNm) in [("cent", s_cent, `w_cent), ("hl", s_hl, `w_hl), ("hball", s_hball, `w_hball), ("hres", s_res, `w_hres)] do
+      let wE ← getTy wNm
+      let diffs := _root_.collectDiffs sE wE
+      Lean.logInfo m!"WIT_VS_RES {tag} ({diffs.length}):\n{String.intercalate "\n" diffs}"
+    throwError "BISECT3_DONE"
 
 end Program
 end MaterialPatchProofs
