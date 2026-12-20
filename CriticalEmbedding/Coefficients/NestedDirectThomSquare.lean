@@ -469,8 +469,9 @@ def SmallSidePackage.smallCarrier (P : SmallSidePackage) :
   letI := P.hL
   (smallNodes P.d₀.τ P.d₀.υ P.d₀.φ P.d₀.f P.d₀.rooms).comp P.r
 
-/-- Bundled resolution-side inputs, completely independent of both
-`ReadingSquare` and `FullEnergyNormalOperators`. -/
+/-- Bundled resolution-side inputs and their homology isomorphisms,
+completely independent of both `ReadingSquare` and
+`FullEnergyNormalOperators`. -/
 structure ResolutionPackage where
   X₁ : TopCat.{0}
   Y₁ : TopCat.{0}
@@ -493,15 +494,32 @@ structure ResolutionPackage where
   comm₂ : τ₁ ≫ φ₁ = φ₁ ≫ υ₁
   big : ∀ i, MapsTo (𝟙 Q₁) (B₁ (s i)).val.2 (N i).val.2
   sameArea : ∀ i, (B₁ (s i)).val.2 = (N i).val.2
+  bound : ℕ
+  hsIso : ∀ k : ℕ, letI := hL; IsIso (HomologicalComplex.homologyMap
+    (NestedResolutionMaps.totalMap τ₁ τ₁ N A OrderHom.id (𝟙 X₁) srcA comm₁) k)
+  hlIso : ∀ k : ℕ, k ≤ bound → letI := hL; letI := hW; IsIso (HomologicalComplex.homologyMap
+    (NestedResolutionMaps.totalMap τ₁ υ₁ N B₁ s φ₁ dst comm₂) k)
 
-def ResolutionPackage.smallResMap (R : ResolutionPackage) :=
-  letI := R.hL
-  NestedResolutionMaps.totalMap R.τ₁ R.τ₁ R.N R.A OrderHom.id (𝟙 R.X₁) R.srcA R.comm₁
-
-def ResolutionPackage.largeResMap (R : ResolutionPackage) :=
-  letI := R.hL
-  letI := R.hW
-  NestedResolutionMaps.totalMap R.τ₁ R.υ₁ R.N R.B₁ R.s R.φ₁ R.dst R.comm₂
+def ResolutionPackage.ofResolutions
+    {X₁ Y₁ P₁ Q₁ : TopCat.{0}} {τ₁ : X₁ ⟶ X₁} {υ₁ : Y₁ ⟶ Y₁} {φ₁ : X₁ ⟶ Y₁}
+    {L W : Type} {hL : Preorder L} {hW : Preorder W}
+    {N : @OrderHom L (Carrier τ₁ Q₁) hL _}
+    {A : @OrderHom L (Carrier τ₁ P₁) hL _}
+    {B₁ : @OrderHom W (Carrier υ₁ Q₁) hW _}
+    {s : @OrderHom L W hL hW}
+    {srcA : ∀ i, MapsTo (𝟙 X₁) (N i).val.1 (A i).val.1}
+    {comm₁ : τ₁ ≫ 𝟙 X₁ = 𝟙 X₁ ≫ τ₁}
+    {dst : ∀ i, MapsTo φ₁ (N i).val.1 (B₁ (s i)).val.1}
+    {comm₂ : τ₁ ≫ φ₁ = φ₁ ≫ υ₁}
+    {bound : ℕ}
+    (hsIso : ∀ k : ℕ, letI := hL; IsIso (HomologicalComplex.homologyMap
+      (NestedResolutionMaps.totalMap τ₁ τ₁ N A OrderHom.id (𝟙 X₁) srcA comm₁) k))
+    (hlIso : ∀ k : ℕ, k ≤ bound → letI := hL; letI := hW; IsIso (HomologicalComplex.homologyMap
+      (NestedResolutionMaps.totalMap τ₁ υ₁ N B₁ s φ₁ dst comm₂) k))
+    (big : ∀ i, MapsTo (𝟙 Q₁) (B₁ (s i)).val.2 (N i).val.2)
+    (sameArea : ∀ i, (B₁ (s i)).val.2 = (N i).val.2) : ResolutionPackage :=
+  ⟨X₁, Y₁, P₁, Q₁, τ₁, υ₁, φ₁, L, hL, W, hW, N, A, B₁, s, srcA, comm₁, dst, comm₂,
+    big, sameArea, bound, hsIso, hlIso⟩
 
 /-- Bundled large-side inputs for the linked Thom comparison, completely
 independent of any `ReadingSquare`. -/
@@ -574,24 +592,21 @@ structure ResLargeLink (P : SmallSidePackage) (R : ResolutionPackage) (Q : Large
   hPreW : HEq R.hW Q.hW
   hB : HEq R.B₁ Q.B₂
 
-/-- Low-parameter Thom comparison: 9 arguments total, zero `ReadingSquare`
-or `FullEnergyNormalOperators` unfolding at the call site. -/
+/-- Low-parameter Thom comparison: 9 arguments total, zero `ReadingSquare`,
+resolution `totalMap`, or `FullEnergyNormalOperators` unfolding at the
+call site. -/
 theorem retained_of_packages (P : SmallSidePackage) (R : ResolutionPackage) (Q : LargeSidePackage)
-    (K₁ : SmallResLink P R) (K₂ : ResLargeLink P R Q) (k : ℕ)
-    (hsMap : IsIso (HomologicalComplex.homologyMap R.smallResMap k))
+    (K₁ : SmallResLink P R) (K₂ : ResLargeLink P R Q) (k : ℕ) (hk : k ≤ R.bound)
     (smallIso : IsIso (HomologicalComplex.homologyMap P.thomMap k))
-    (hlMap : IsIso (HomologicalComplex.homologyMap R.largeResMap k))
     (largeIso : IsIso (HomologicalComplex.homologyMap Q.thomMap k)) :
     IsIso ((LocalRelativeHomology.integral (P.d₀.k + k)).map P.ambientPair) := by
   rcases P with ⟨d₀, readsA, L, hL, r, offA⟩
-  rcases R with ⟨X₁, Y₁, P₁, Q₁, τ₁, υ₁, φ₁, L', hL', W', hW', N, A, B₁, s, srcA, comm₁, dst, comm₂, big, sameArea⟩
+  rcases R with ⟨X₁, Y₁, P₁, Q₁, τ₁, υ₁, φ₁, L', hL', W', hW', N, A, B₁, s, srcA, comm₁, dst, comm₂, big, sameArea, bound, hsIso, hlIso⟩
   rcases Q with ⟨Y₂, Q₂, υ₂, H₂, q₂, c, v₂, W, hW, B₂, nb, Eb, rightReads, involB, freeB, edgeB, offB⟩
   rcases K₁ with ⟨hX, hY₁, hP₁, hQ₁, hτ₁, hυ₁, hφ₁, hL_eq, hPreL, hA, largeInN⟩
   rcases K₂ with ⟨hc, hY₂, hQ₂, hυ₂, hH, hq, hv, hW_eq, hPreW, hB⟩
   dsimp only [SmallSidePackage.thomMap, SmallSidePackage.ambientPair,
-    SmallSidePackage.smallCarrier,
-    ResolutionPackage.smallResMap, ResolutionPackage.largeResMap,
-    LargeSidePackage.thomMap] at *
+    SmallSidePackage.smallCarrier, LargeSidePackage.thomMap] at *
   cases hX; cases hY₁; cases hP₁; cases hQ₁; cases hL_eq; cases hW_eq; cases hc
   cases hτ₁; cases hυ₁; cases hφ₁; cases hPreL; cases hPreW
   letI := hL
@@ -599,6 +614,6 @@ theorem retained_of_packages (P : SmallSidePackage) (R : ResolutionPackage) (Q :
   exact retainedOfBridgedReadingSquare readsA ⟨hY₂, hQ₂, hυ₂, hH, hq, hv⟩
     r s hB rightReads involB freeB N A hAeq srcA comm₁ dst comm₂
     (fun i q hq => largeInN i i HEq.rfl q q HEq.rfl hq) big sameArea
-    edgeB offA offB k hsMap smallIso hlMap largeIso
+    edgeB offA offB k (hsIso k) smallIso (hlIso k hk) largeIso
 
 end CriticalEmbedding.Coefficients.NestedEvaluationVertices

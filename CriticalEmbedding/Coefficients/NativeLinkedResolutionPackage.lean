@@ -1,8 +1,10 @@
 import CriticalEmbedding.Coefficients.NestedDirectThomSquare
 import CriticalEmbedding.Coefficients.NativeRetainedResolutionComparison
 
-/-! Bundle the resolution-side carriers and both resolution isomorphisms,
-with zero `ReadingSquare` or `FullEnergyNormalOperators` imports. -/
+/-! Bundle the resolution-side carriers and both resolution isomorphisms
+directly via `ResolutionPackage.ofResolutions`, inferring every carrier
+and map straight from `RetainedResolution.small_resolution_isIso` and
+`RetainedResolution.large_resolution_isIso` with zero `totalMap` unfolding. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -71,13 +73,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 open MovingEquationChange MarkedDerivativeNaturality IncidenceOrientation MarkedNormalFrameReading
 variable (R : OldLine n → ℝ) (hR : ∀ i,0<R i)
-local notation "Sphere" => EnergySphereProduct (V := EnergyColumnSpace (Nrm x)) R
-open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk
-local notation "except" => exceptionalOriginalSet (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) (P := Pol) «D» raw z m ρ sf θ d ds δ C ε x s c R (ContinuousLinearMap.id ℝ Pol)
-local notation "remaining" => ({q : Sphere×Pol | (Subtype.val (Prod.fst q),Prod.snd q)∉except} : Set (Sphere×Pol))
-
-open IntegralOrientationCover
+open NormalHomologyCostalk CostalkMapGerms ResidualSliceCostalk IntegralOrientationCover
 
 variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞ (raw i))
   (hs : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞
@@ -90,22 +86,6 @@ variable (hf : ∀ i,ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ℝ) ∞
   (hn : 100≤n) (inj : Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (η : ℝ)
   (frames : NativeOptionalFramesOn (I := 𝓘(ℝ,CriticalEmbedding.E n)) (n := n) (M := M)
     (pos := pos) (Nmin := Nmin) (code := code) «D» raw z sf ds b m ρ θ d metric lo hi δ C ε η)
-
-local notation "full" => NativeOptionalFramesOn.mark_orientation_atlas (M := M) (n := n) (pos := pos)
-  (Nmin := Nmin) (lo := lo) (hi := hi) (f := f) (code := code)
-  x «D» raw z m ρ sf θ d ds b metric ε δ C s hn inj η frames hf hs
-
-open CategoryTheory MarkedSliceProduct MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
-local notation "smallBad" => ({v : Sphere | (Subtype.val v,(0 : Pol))∈except} : Set Sphere)
-local notation "retainedZeroSet" => ((smallBad)ᶜ : Set Sphere)
-local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
-  «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
-local notation "ν" => ContinuousMap.comp μ inclD
-local notation "φ" => TopCat.ofHom (globalLift full ν μ inclD (fun _ => rfl))
-local notation "τ" => fullFlip full ν
-local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
@@ -121,63 +101,25 @@ attribute [local irreducible]
   angularPolynomialValue solvedScalarFamily
   Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 
-local notation "X₁" => (Atlas.PullbackTotal full ν)
-local notation "X₂" => (Atlas.PullbackTotal full μ)
-
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
-local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "JJ" => FullEnergyRoomIndex (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "getF" => toFullRoom (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "fullN" => normalRoomCarrier (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "ls" => linkNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "N" => comparisonNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "id₁" => (𝟙 (TopCat.of X₁))
-local notation "comm₁" => (show τ ≫ id₁=id₁ ≫ τ from TopCat.ext fun _ => rfl)
-local notation "comm₂" => (show τ ≫ φ=φ ≫ υ from TopCat.ext fun _ => rfl)
-local notation "send₁" => (fun (l : L) => (show MapsTo id₁ (Prod.fst (Subtype.val (N l))) (Prod.fst (Subtype.val (ls l))) from fun _ h => h))
-local notation "send₂" => evaluationSends (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 
-/-- Packaged resolution-side inputs of the linked Thom comparison. -/
-def linkedResolutionPackage : ResolutionPackage where
-  X₁ := TopCat.of X₁
-  Y₁ := TopCat.of X₂
-  P₁ := TopCat.of ↥retainedZeroSet
-  Q₁ := TopCat.of remaining
-  τ₁ := τ
-  υ₁ := υ
-  φ₁ := φ
-  L := L
-  hL := inferInstance
-  W := JJ
-  hW := inferInstance
-  N := N
-  A := ls
-  B₁ := fullN
-  s := getF
-  srcA := send₁
-  comm₁ := comm₁
-  dst := send₂
-  comm₂ := comm₂
-  big := fun _ _ h => h
-  sameArea := fun _ => rfl
+/-- Packaged resolution-side inputs and homology isomorphisms of the
+linked Thom comparison. -/
+def linkedResolutionPackage : ResolutionPackage :=
+  ResolutionPackage.ofResolutions
+    (RetainedResolution.small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    (RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    (fun _ _ h => h)
+    (fun _ => rfl)
 
-/-- Small resolution comparison packaged directly for `linkedResolutionPackage`. -/
-theorem linkedResolutionPackage_small_isIso (k : ℕ) :
-    IsIso (HomologicalComplex.homologyMap
-      (linkedResolutionPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-        hR hf hs metric hn inj η frames P₀).smallResMap k) :=
-  RetainedResolution.small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-
-/-- Large resolution comparison packaged directly for `linkedResolutionPackage`. -/
-theorem linkedResolutionPackage_large_isIso (k : ℕ) (bound : k ≤ n/20 + 1) :
-    IsIso (HomologicalComplex.homologyMap
-      (linkedResolutionPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
-        hR hf hs metric hn inj η frames P₀).largeResMap k) :=
-  RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound
+/-- Degree bound carried by `linkedResolutionPackage`. -/
+theorem linkedResolutionPackage_bound :
+    (linkedResolutionPackage (f := f) (lo := lo) (hi := hi) (code := code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀).bound = n / 20 + 1 :=
+  rfl
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

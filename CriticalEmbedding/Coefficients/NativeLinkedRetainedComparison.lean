@@ -98,8 +98,7 @@ open NestedEvaluationVertices
 attribute [local instance 2200] operatorTangentNS operatorProductNS operatorTangentFinite operatorProductFinite
 attribute [local instance 2300] operatorColumnInner
 attribute [local irreducible] linkedSmallPackage linkedResolutionPackage linkedLargePackage
-  SmallSidePackage.thomMap ResolutionPackage.smallResMap ResolutionPackage.largeResMap
-  LargeSidePackage.thomMap SmallSidePackage.ambientPair
+  SmallSidePackage.thomMap LargeSidePackage.thomMap SmallSidePackage.ambientPair
 
 variable (P₀ : calibrationPatches (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R)
@@ -126,11 +125,9 @@ theorem retained_from_total_evaluations (k : ℕ) (bound : k≤n/20+1)
       (linkedResLargeLink (f := f) (lo := lo) (hi := hi) (code := code)
         «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
       k
-      (linkedResolutionPackage_small_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k)
+      ((linkedResolutionPackage_bound (f := f) (lo := lo) (hi := hi) (code := code)
+        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀).symm ▸ bound)
       smallIso
-      (linkedResolutionPackage_large_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-        «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound)
       largeIso)
 
 end MatchedEnergyRoom
