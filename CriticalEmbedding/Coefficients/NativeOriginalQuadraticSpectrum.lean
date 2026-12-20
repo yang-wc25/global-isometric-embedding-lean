@@ -7,7 +7,7 @@ is centered at that same ordinary point. -/
 
 noncomputable section
 set_option cleanup.letToHave false
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -56,23 +56,9 @@ private local instance (priority := 2500) physicalCotangentFinite (x : M) :
     FiniteDimensional ℝ (TangentSpace IM x →L[ℝ] ℝ) :=
   inferInstanceAs (FiniteDimensional ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))
 
-section
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-private local instance stressFiberNorm (k : ℕ) :
-    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberSpace (k : ℕ) :
-    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberFinite (k : ℕ) :
-    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-end
-attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+  ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
@@ -94,8 +80,6 @@ local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
@@ -131,7 +115,6 @@ end Spectrum
 
 section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
@@ -147,9 +130,6 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
-
-private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
@@ -275,7 +255,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
     exact origin
   have small : includeOrdinaryAngle plane pivot ⁻¹' U ∈ 𝓝 (0:Tang) :=
     (openU.preimage (includeOrdinaryAngle plane pivot).continuous).mem_nhds atZero
-  obtain ⟨ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,radius',gain,ind,pr,pg,low,rows,bought⟩ :=
+  obtain ⟨w₀⟩ :=
     L.ordinary_reserve_inside w hw hx j hf names normal basis schur
       (includeOrdinaryAngle plane pivot ⁻¹' U) small good
   have signs' : ∀ x∈U,0<sign*originalSquare (I := IM) (k₀ w).1
@@ -284,19 +264,16 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
     intro x hxU
     rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm]
     exact signs x hxU
-  refine ⟨gauge,U,openU,origin,acc,dim,signs',single,mixed,ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,radius',gain,ind,pr,pg,low,rows,?_⟩
-  intro α hα
-  apply (bought α hα).map
-  intro y inside
+  refine ⟨gauge,U,openU,origin,acc,dim,signs',single,mixed,⟨w₀.map_test fun y inside => ?_⟩⟩
   obtain ⟨sub,physical⟩ := inside
-  have onSheet : includeOrdinaryAngle plane pivot (ψ y) ∈ U := sub
-  have rank : finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map (Cot w hx).toLinearMap) = 2 :=
+  have onSheet : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈ U := sub
+  have rank : finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).map (Cot w hx).toLinearMap) = 2 :=
     physical.2.2.2.1
-  have ord : includeOrdinaryAngle plane pivot (ψ y) ∈
+  have ord : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈
       {x : pivot.read.ker | finrank ℝ (rightAt (W_at w) (C_at w hx) (L.u j w + (x : Cov))) = 2} :=
-    ((rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).equivMapOfInjective
+    ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).equivMapOfInjective
       (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans rank
-  exact ⟨⟨⟨onSheet,ord⟩,(hosts (includeOrdinaryAngle plane pivot (ψ y)) ⟨onSheet,ord⟩).2.2⟩,physical⟩
+  exact ⟨⟨⟨onSheet,ord⟩,(hosts (includeOrdinaryAngle plane pivot (w₀.ψ y)) ⟨onSheet,ord⟩).2.2⟩,physical⟩
 
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
@@ -319,7 +296,6 @@ section PhysicalMarks
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 set_option backward.isDefEq.respectTransparency true
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
@@ -335,8 +311,6 @@ local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation:max "Pick" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
 local notation:max "OpAt" P:arg p:arg a:arg ha:arg => (P).cubicCompression b p (Pick P p a)
   ((P).within_support (materialRawDecode (n := n) p,a) ha) imm
-private local instance ordinaryMarkFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 /-- Select a positive spectral opening in the unrestricted projective
 host of the same winning physical group and the same original stress. -/

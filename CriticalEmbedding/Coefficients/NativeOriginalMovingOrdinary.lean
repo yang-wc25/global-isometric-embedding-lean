@@ -45,23 +45,9 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-section
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-private local instance stressFiberNorm (k : ℕ) :
-    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberSpace (k : ℕ) :
-    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberFinite (k : ℕ) :
-    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-end
-attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+  ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency true
@@ -85,8 +71,6 @@ local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
@@ -114,9 +98,6 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
-
-private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
@@ -200,20 +181,16 @@ theorem MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning
     L.movingOrdinaryQuadraticReserveAt w hx j names (normal w.1.2) (basis w.1.2) := by
   obtain ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,branch⟩ :=
     L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
-  obtain ⟨ψ,r,l,d₂,hd₂,center,a₀,c₀,c₁,radius',gain,ind,pr,pg,low,rows,bought⟩ := branch
-  refine ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,ψ,r,l,d₂,hd₂,center,
-    a₀,c₀,c₁,radius',gain,ind,pr,pg,low,rows,?_⟩
+  obtain ⟨w₀⟩ := branch
   let σ := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
-  intro α hα
-  apply (bought α hα).map
-  intro y paid
+  refine ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,⟨w₀.map_test fun y paid => ?_⟩⟩
   obtain ⟨_,normalized,positive,_,_,_,_,regular⟩ := paid.2
   have positive' : 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
-      ((AtCot w hx) (L.u j w + (ψ y : Cov))) ((AtNative w hx) σ).val := by
+      ((AtCot w hx) (L.u j w + (w₀.ψ y : Cov))) ((AtNative w hx) σ).val := by
     rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ]
     exact positive
   exact ⟨paid, P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
-    (L.u j w + (ψ y : Cov)) σ sign normalized Tang inf_le_right regular positive'⟩
+    (L.u j w + (w₀.ψ y : Cov)) σ sign normalized Tang inf_le_right regular positive'⟩
 
 end Program
 end MaterialPatchProofs
@@ -238,8 +215,6 @@ local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation:max "Pick" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
 local notation:max "OpAt" P:arg p:arg a:arg ha:arg => (P).cubicCompression b p (Pick P p a)
   ((P).within_support (materialRawDecode (n := n) p,a) ha) imm
-private local instance ordinaryMarkFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 theorem OriginalGaussianUnitAt.moving_ordinary_quadratic_reserve (y : At)
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)

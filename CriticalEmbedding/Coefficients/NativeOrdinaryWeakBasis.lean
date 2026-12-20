@@ -11,6 +11,7 @@ including their values at the center of the opening.
 
 noncomputable section
 set_option cleanup.letToHave false
+set_option maxHeartbeats 400000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -49,23 +50,9 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-section
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-private local instance stressFiberNorm (k : ℕ) :
-    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberSpace (k : ℕ) :
-    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberFinite (k : ℕ) :
-    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-end
-attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+  ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
 
@@ -86,8 +73,6 @@ local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 
@@ -107,16 +92,12 @@ section MaterialPatchProofs
 -- The physical equalities below are supplied by the native reading lemmas.
 set_option backward.isDefEq.respectTransparency true
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
-
-private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
 local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>

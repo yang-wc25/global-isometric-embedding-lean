@@ -293,6 +293,155 @@ structure OrdinaryReserveWitness
       (min α gainRadius)
 
 omit [FiniteDimensional ℝ E₀] in
+/-- Flat 1-constructor bundle of the ordinary opening spectrum witness. -/
+structure OrdinarySpectrumWitness
+    (tables : X → (Fin 2 → X) → (Fin 2 → Y) → Rows × Rows)
+    (test : ↥Tang → Prop → Prop) where
+  ψ : ℝ × ℝ → ↥Tang
+  r : ℝ × ℝ → Fin 2 → X
+  l : ℝ × ℝ → Fin 2 → Y
+  d₂ : Two
+  hd₂ : d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1
+  center : ∀ t, u + (ψ (0, t) : X) = u ∧ r (0, t) = r₀
+  hspec : ∀ α : ℝ, 0 < α →
+    OriginalOpeningSpectrum
+      (fun y => (tables (u + (ψ y : X)) (r y) (l y)).1)
+      (fun y => (tables (u + (ψ y : X)) (r y) (l y)).2)
+      ![Pi.single 0 (1 : ℝ), d₂]
+      (fun y => test (ψ y)
+        (u + (ψ y : X) ∈ plane ∧ p (u + (ψ y : X)) = 1 ∧
+          0 < sign * squareRead (cot (u + (ψ y : X))) (nat τ) ∧
+          finrank ℝ ((rightAt W C (u + (ψ y : X))).map cot.toLinearMap) = 2 ∧
+          (∀ i, cot (r y i) ∈ (rightAt W C (u + (ψ y : X))).map cot.toLinearMap) ∧
+          (∀ η, η ∈ (rightAt W C (u + (ψ y : X))).map cot.toLinearMap ↔
+            ∀ Q : K, polar (cot (u + (ψ y : X))) η Q = 0) ∧
+          (∀ i η, polar (cot (u + (ψ y : X))) η (nat ((R).symm (l y i))) = 0) ∧
+          Surjective (intrinsicTerminalSchur W Tang C (u + (ψ y : X)))))
+      α
+
+omit [FiniteDimensional ℝ E₀] in
+/-- Forget the interval while retaining the selected physical point. -/
+def OrdinaryReserveWitness.toSpectrum
+    {tables : X → (Fin 2 → X) → (Fin 2 → Y) → Rows × Rows}
+    {test : ↥Tang → Prop → Prop}
+    (w : OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
+      selected tables test) :
+    OrdinarySpectrumWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
+      tables test where
+  ψ := w.ψ
+  r := w.r
+  l := w.l
+  d₂ := w.d₂
+  hd₂ := w.hd₂
+  center := w.center
+  hspec := fun α hα => ((w.hres α hα).mono_radius (min_le_left _ _)).to_spectrum
+
+omit [FiniteDimensional ℝ E₀] in
+/-- Strengthen the pointwise test predicate on an `OrdinaryReserveWitness` without
+re-unpacking the 18 witness fields. -/
+def OrdinaryReserveWitness.map_test
+    {tables : X → (Fin 2 → X) → (Fin 2 → Y) → Rows × Rows}
+    {test₁ test₂ : ↥Tang → Prop → Prop}
+    (w : OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
+      selected tables test₁)
+    (hmap : ∀ y : ℝ × ℝ,
+      test₁ (w.ψ y)
+        (u + (w.ψ y : X) ∈ plane ∧ p (u + (w.ψ y : X)) = 1 ∧
+          0 < sign * squareRead (cot (u + (w.ψ y : X))) (nat τ) ∧
+          finrank ℝ ((rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) = 2 ∧
+          (∀ i, cot (w.r y i) ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) ∧
+          (∀ η, η ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap ↔
+            ∀ Q : K, polar (cot (u + (w.ψ y : X))) η Q = 0) ∧
+          (∀ i η, polar (cot (u + (w.ψ y : X))) η (nat ((R).symm (w.l y i))) = 0) ∧
+          Surjective (intrinsicTerminalSchur W Tang C (u + (w.ψ y : X)))) →
+      test₂ (w.ψ y)
+        (u + (w.ψ y : X) ∈ plane ∧ p (u + (w.ψ y : X)) = 1 ∧
+          0 < sign * squareRead (cot (u + (w.ψ y : X))) (nat τ) ∧
+          finrank ℝ ((rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) = 2 ∧
+          (∀ i, cot (w.r y i) ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) ∧
+          (∀ η, η ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap ↔
+            ∀ Q : K, polar (cot (u + (w.ψ y : X))) η Q = 0) ∧
+          (∀ i η, polar (cot (u + (w.ψ y : X))) η (nat ((R).symm (w.l y i))) = 0) ∧
+          Surjective (intrinsicTerminalSchur W Tang C (u + (w.ψ y : X))))) :
+    OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
+      selected tables test₂ where
+  ψ := w.ψ
+  r := w.r
+  l := w.l
+  d₂ := w.d₂
+  hd₂ := w.hd₂
+  center := w.center
+  a₀ := w.a₀
+  c₀ := w.c₀
+  c₁ := w.c₁
+  gainRadius := w.gainRadius
+  gain := w.gain
+  ind := w.ind
+  hgr := w.hgr
+  hg := w.hg
+  low := w.low
+  hl := w.hl
+  hball := w.hball
+  hres := fun α hα => (w.hres α hα).map hmap
+
+omit [FiniteDimensional ℝ E₀] in
+/-- Shrink `gainRadius` by `ε' > 0` and strengthen the pointwise test predicate on
+`Metric.ball (0, 0) ε'`. -/
+def OrdinaryReserveWitness.shrink_map_test
+    {tables : X → (Fin 2 → X) → (Fin 2 → Y) → Rows × Rows}
+    {test₁ test₂ : ↥Tang → Prop → Prop}
+    (w : OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
+      selected tables test₁)
+    {ε' : ℝ} (hε' : 0 < ε')
+    (hmap : ∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) ε',
+      test₁ (w.ψ y)
+        (u + (w.ψ y : X) ∈ plane ∧ p (u + (w.ψ y : X)) = 1 ∧
+          0 < sign * squareRead (cot (u + (w.ψ y : X))) (nat τ) ∧
+          finrank ℝ ((rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) = 2 ∧
+          (∀ i, cot (w.r y i) ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) ∧
+          (∀ η, η ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap ↔
+            ∀ Q : K, polar (cot (u + (w.ψ y : X))) η Q = 0) ∧
+          (∀ i η, polar (cot (u + (w.ψ y : X))) η (nat ((R).symm (w.l y i))) = 0) ∧
+          Surjective (intrinsicTerminalSchur W Tang C (u + (w.ψ y : X)))) →
+      test₂ (w.ψ y)
+        (u + (w.ψ y : X) ∈ plane ∧ p (u + (w.ψ y : X)) = 1 ∧
+          0 < sign * squareRead (cot (u + (w.ψ y : X))) (nat τ) ∧
+          finrank ℝ ((rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) = 2 ∧
+          (∀ i, cot (w.r y i) ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap) ∧
+          (∀ η, η ∈ (rightAt W C (u + (w.ψ y : X))).map cot.toLinearMap ↔
+            ∀ Q : K, polar (cot (u + (w.ψ y : X))) η Q = 0) ∧
+          (∀ i η, polar (cot (u + (w.ψ y : X))) η (nat ((R).symm (w.l y i))) = 0) ∧
+          Surjective (intrinsicTerminalSchur W Tang C (u + (w.ψ y : X))))) :
+    OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
+      selected tables test₂ where
+  ψ := w.ψ
+  r := w.r
+  l := w.l
+  d₂ := w.d₂
+  hd₂ := w.hd₂
+  center := w.center
+  a₀ := w.a₀
+  c₀ := w.c₀
+  c₁ := w.c₁
+  gainRadius := min w.gainRadius ε'
+  gain := w.gain
+  ind := w.ind
+  hgr := lt_min w.hgr hε'
+  hg := w.hg
+  low := fun t ht => w.low t (ht.trans (min_le_left _ _))
+  hl := w.hl
+  hball := fun y hy => w.hball y (Metric.ball_subset_ball (min_le_left _ _) hy)
+  hres := fun α hα => by
+    let β := min α ε'
+    have small := w.hres β (lt_min hα hε')
+    have sameCap : min β w.gainRadius = min α (min w.gainRadius ε') := by
+      simp only [β, min_assoc, min_left_comm, min_comm]
+    rw [sameCap] at small
+    exact OriginalOpeningReserve.map_in_ball small fun y hnear hg =>
+      hmap y (Metric.ball_subset_ball
+        ((min_le_right α (min w.gainRadius ε')).trans (min_le_right w.gainRadius ε')) hnear) hg
+
+omit [FiniteDimensional ℝ E₀] in
 /-- Package `reserve_of_physical_opening_from_scalar` into a flat
 `OrdinaryReserveWitness`. -/
 theorem reserve_witness_of_physical_opening_from_scalar

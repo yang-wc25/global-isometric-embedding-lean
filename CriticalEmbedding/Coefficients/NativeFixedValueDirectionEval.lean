@@ -142,6 +142,16 @@ set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 280000
 set_option maxHeartbeats 400000
 
+private noncomputable def normedFinBasis (X : Type*)
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X] :=
+  Module.finBasis ℝ X
+
+private noncomputable def normedKerFinBasis {X E : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E] [Module ℝ E]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (C : W →ₗ[ℝ] E) :=
+  Module.finBasis ℝ C.ker
+
 private theorem assemble_direction_field_of_scalar
     {Z X E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -149,14 +159,16 @@ private theorem assemble_direction_field_of_scalar
     (U : Set Z) (z₀ : Z) (hz₀ : z₀ ∈ U)
     (W : Z → Submodule ℝ (LinearMap.BilinForm ℝ X))
     (D₁ : ∀ z, z ∈ U → W z →ₗ[ℝ] E)
-    (e : ∀ z (hz : z ∈ U), (D₁ z₀ hz₀).ker ≃ₗ[ℝ] (D₁ z hz).ker)
+    {d k : ℕ} (β : Module.Basis (Fin d) ℝ X) (γ : Module.Basis (Fin k) ℝ (D₁ z₀ hz₀).ker)
+    (e : ∀ z (hz : z ∈ U), (D₁ z₀ hz₀).ker → (D₁ z hz).ker)
     (he₀ : ∀ Q, e z₀ hz₀ Q = Q)
-    (F : Z → Fin (Module.finrank ℝ X) → Fin (Module.finrank ℝ X) →
-      Fin (Module.finrank ℝ (D₁ z₀ hz₀).ker) → ℝ)
+    (he_surj : ∀ z (hz : z ∈ U), Surjective (e z hz))
+    (he_repr : ∀ z (hz : z ∈ U) u v Q,
+      (e z hz Q).val.val u v = ∑ r, γ.coord r Q * (e z hz (γ r)).val.val u v)
+    (F : Z → Fin d → Fin d → Fin k → ℝ)
     (hF_sm : ∀ i j r, ContDiffOn ℝ ∞ (fun w => F w i j r) U)
     (hF_read : ∀ z (hz : z ∈ U) i j r,
-      F z i j r = (e z hz (Module.finBasis ℝ (D₁ z₀ hz₀).ker r)).val.val
-        (Module.finBasis ℝ X i) (Module.finBasis ℝ X j)) :
+      F z i j r = (e z hz (γ r)).val.val (β i) (β j)) :
     ∃ A : Z → X →L[ℝ] X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ (D₁ z₀ hz₀).ker),
       (∀ u v : X, ContDiffOn ℝ ∞ (fun w => A w u v) U) ∧
       (∀ (R : Submodule ℝ X) (ξ : X),
@@ -170,10 +182,8 @@ private theorem assemble_direction_field_of_scalar
   let C₀ := D₁ z₀ hz₀
   let Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
   let enc := cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)
-  let β := Module.finBasis ℝ X
-  let γ := Module.finBasis ℝ C₀.ker
-  let eDual (r : Fin (Module.finrank ℝ C₀.ker)) : Y := enc (γ.coord r)
-  let G (w : Z) (i j : Fin (Module.finrank ℝ X)) : Y := ∑ r, F w i j r • eDual r
+  let eDual (r : Fin k) : Y := enc (γ.coord r)
+  let G (w : Z) (i j : Fin d) : Y := ∑ r, F w i j r • eDual r
   let A (w : Z) : X →L[ℝ] X →L[ℝ] Y :=
     ∑ i, (β.coord i).toContinuousLinearMap.smulRight
       (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))
@@ -183,7 +193,7 @@ private theorem assemble_direction_field_of_scalar
         (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))) u v = _
     simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
       LinearMap.coe_toContinuousLinearMap', ContinuousLinearMap.smul_apply]
-  have hG_smooth (i j : Fin (Module.finrank ℝ X)) : ContDiffOn ℝ ∞ (fun w => G w i j) U := by
+  have hG_smooth (i j : Fin d) : ContDiffOn ℝ ∞ (fun w => G w i j) U := by
     refine ContDiffOn.sum fun r _ => ?_
     let sc : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (eDual r)
     exact sc.contDiff.comp_contDiffOn (hF_sm i j r)
@@ -192,23 +202,14 @@ private theorem assemble_direction_field_of_scalar
       funext fun w => hA_apply w u v
     rw [hfun]
     exact ContDiffOn.sum fun i _ => (ContDiffOn.sum fun j _ => (hG_smooth i j).const_smul _).const_smul _
-  have hG_read (z : Z) (hz : z ∈ U) (i j : Fin (Module.finrank ℝ X)) (Q : C₀.ker) :
+  have hG_read (z : Z) (hz : z ∈ U) (i j : Fin d) (Q : C₀.ker) :
       enc.symm (G z i j) Q = (e z hz Q).val.val (β i) (β j) := by
     have hsum : enc.symm (G z i j) Q = ∑ r, F z i j r * γ.coord r Q := by
       simp only [G, eDual, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
         smul_eq_mul, LinearEquiv.symm_apply_apply]
-    rw [hsum]
-    calc
-      ∑ r, F z i j r * γ.coord r Q
-          = ∑ r, γ.coord r Q * (e z hz (γ r)).val.val (β i) (β j) := by
-              refine Finset.sum_congr rfl fun r _ => ?_
-              rw [hF_read z hz i j r, mul_comm]
-      _ = pencilAt (W z) (D₁ z hz) (β i) (β j) (e z hz (∑ r, γ.coord r Q • γ r)) := by
-              rw [map_sum, map_sum]
-              refine Finset.sum_congr rfl fun r _ => by
-                rw [map_smul, map_smul, smul_eq_mul]; rfl
-      _ = (e z hz Q).val.val (β i) (β j) := by
-              rw [γ.sum_repr Q]; rfl
+    rw [hsum, he_repr z hz (β i) (β j) Q]
+    refine Finset.sum_congr rfl fun r _ => ?_
+    rw [hF_read z hz i j r, mul_comm]
   have actual (z : Z) (hz : z ∈ U) (u v : X) (Q : C₀.ker) :
       enc.symm (A z u v) Q = pencilAt (W z) (D₁ z hz) u v (e z hz Q) := by
     let Bform : LinearMap.BilinForm ℝ X := (e z hz Q).val.val
@@ -243,7 +244,7 @@ private theorem assemble_direction_field_of_scalar
     constructor
     · intro h
       apply LinearMap.ext; intro t
-      obtain ⟨Q, rfl⟩ := (e z hz).surjective t
+      obtain ⟨Q, rfl⟩ := he_surj z hz t
       have zero : enc.symm (A z u v) = 0 := (congrArg enc.symm h).trans enc.symm.map_zero
       exact (actual z hz u v Q).symm.trans (DFunLike.congr_fun zero Q)
     · intro h
@@ -329,6 +330,37 @@ private theorem fixed_value_direction_eval_scalar
   exact ⟨F, hF_sm, fun p x hx => hF_read (p, x) hx,
     fun p p' x hp hp' same => hF_fib (p, x) (p', x) ⟨hp, hp', rfl, same⟩⟩
 
+private theorem varyingStressEquiv_eval_linear_barrier
+    (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource)
+    (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y)) :
+    Surjective (fun Q => P.varyingStressEquiv b q a ha p x hx imm Q) ∧
+    (∀ Q₀ : (AtCompression q a ha imm).ker,
+      (∀ x₁ x₂ : Cov, Q₀.val.val x₁ x₂ = 0) →
+      ∀ u v : Cov, (P.varyingStressEquiv b q a ha p x hx imm Q₀).val.val u v = 0) ∧
+    (∀ Q₁ Q₂ Q₃ : (AtCompression q a ha imm).ker,
+      (∀ x₁ x₂ : Cov, Q₃.val.val x₁ x₂ = Q₁.val.val x₁ x₂ + Q₂.val.val x₁ x₂) →
+      ∀ u v : Cov,
+        (P.varyingStressEquiv b q a ha p x hx imm Q₃).val.val u v =
+          (P.varyingStressEquiv b q a ha p x hx imm Q₁).val.val u v +
+          (P.varyingStressEquiv b q a ha p x hx imm Q₂).val.val u v) ∧
+    (∀ (c : ℝ) (Q₁ Q₂ : (AtCompression q a ha imm).ker),
+      (∀ x₁ x₂ : Cov, Q₂.val.val x₁ x₂ = c * Q₁.val.val x₁ x₂) →
+      ∀ u v : Cov,
+        (P.varyingStressEquiv b q a ha p x hx imm Q₂).val.val u v =
+          c * (P.varyingStressEquiv b q a ha p x hx imm Q₁).val.val u v) := by
+  let e := P.varyingStressEquiv b q a ha p x hx imm
+  refine ⟨e.surjective, ?_, ?_, ?_⟩
+  · intro Q₀ h0 u v
+    have hQ : Q₀ = 0 := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => h0 x₁ x₂))
+    rw [hQ, map_zero]; rfl
+  · intro Q₁ Q₂ Q₃ hadd u v
+    have hQ : Q₃ = Q₁ + Q₂ := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => hadd x₁ x₂))
+    rw [hQ, map_add]; rfl
+  · intro c Q₁ Q₂ hsmul u v
+    have hQ : Q₂ = c • Q₁ := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => hsmul x₁ x₂))
+    rw [hQ, map_smul]; rfl
+
 end With2100
 
 section PublicNo2100
@@ -368,17 +400,42 @@ theorem MaterialKernelPatch.fixed_value_direction_field_eval
       ∀ p p' x, (p, x) ∈ P.rawSource → (p', x) ∈ P.rawSource →
         (∀ i, materialPairRead z (f := f) ord radius B (μ x) p i 0 =
           materialPairRead z (f := f) ord radius B (μ x) p' i 0) → A (p, x) = A (p', x) := by
-  let β := Module.finBasis ℝ Cov
-  let γ := Module.finBasis ℝ (AtCompression q a ha imm).ker
+  let β := normedFinBasis Cov
+  let γ := normedKerFinBasis (Forms b P (MarkAt q a)) (AtCompression q a ha imm)
   obtain ⟨F, hF_sm, hF_read, hF_fiber⟩ :=
-    fixed_value_direction_eval_scalar b P width spray q a ha imm hf hflag hsite β γ
+    fixed_value_direction_eval_scalar b P width spray q a ha imm hf hflag hsite
+      (fun i => β i) (fun r => γ r)
+  have hbar := fun w (hw : w ∈ P.rawSource) =>
+    varyingStressEquiv_eval_linear_barrier b P q a ha w.1 w.2 hw imm
+  have he_repr : ∀ w (hw : w ∈ P.rawSource) u v (Q : (AtCompression q a ha imm).ker),
+      (P.varyingStressEquiv b q a ha w.1 w.2 hw imm Q).val.val u v =
+        ∑ r, γ.coord r Q * (P.varyingStressEquiv b q a ha w.1 w.2 hw imm (γ r)).val.val u v := by
+    intro w hw u v Q
+    obtain ⟨_, h0, hadd, hsmul⟩ := hbar w hw
+    have hsum : ∀ (s : Finset _),
+        (P.varyingStressEquiv b q a ha w.1 w.2 hw imm (∑ r ∈ s, γ.coord r Q • γ r)).val.val u v =
+          ∑ r ∈ s, γ.coord r Q * (P.varyingStressEquiv b q a ha w.1 w.2 hw imm (γ r)).val.val u v := by
+      classical
+      intro s
+      refine Finset.induction_on s ?_ ?_
+      · rw [Finset.sum_empty, Finset.sum_empty]
+        exact h0 0 (fun _ _ => rfl) u v
+      · intro r s hr ih
+        rw [Finset.sum_insert hr, Finset.sum_insert hr]
+        rw [hadd (γ.coord r Q • γ r) (∑ j ∈ s, γ.coord j Q • γ j)
+          (γ.coord r Q • γ r + ∑ j ∈ s, γ.coord j Q • γ j) (fun _ _ => rfl) u v]
+        rw [hsmul (γ.coord r Q) (γ r) (γ.coord r Q • γ r) (fun _ _ => rfl) u v, ih]
+    simpa only [γ.sum_repr Q] using hsum Finset.univ
   obtain ⟨A, hA_sm, hA_onto, hA_read, hA_eq⟩ :=
     assemble_direction_field_of_scalar (Z := Parameter × ChartSpace) (X := Cov) (E := Fin (n - 1) → ℝ)
       P.rawSource (q, a) ha
       (fun w => Forms b P (MarkAt w.1 w.2))
       (fun w hw => AtCompression w.1 w.2 hw imm)
-      (fun w hw => P.varyingStressEquiv b q a ha w.1 w.2 hw imm)
+      β γ
+      (fun w hw Q => P.varyingStressEquiv b q a ha w.1 w.2 hw imm Q)
       (P.varyingStressEquiv_self b q a ha imm)
+      (fun w hw => (hbar w hw).1)
+      he_repr
       F hF_sm (fun w hw i j r => hF_read w.1 w.2 hw i j r)
   exact ⟨A, hA_sm, hA_onto, fun p x hx u => hA_read (p, x) hx u,
     fun p p' x hp hp' same => hA_eq (p, x) (p', x) (hF_fiber p p' x hp hp' same)⟩

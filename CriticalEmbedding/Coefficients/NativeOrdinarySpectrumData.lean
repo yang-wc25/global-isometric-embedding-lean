@@ -6,6 +6,7 @@ import CriticalEmbedding.Coefficients.NativePencilOpening
 import CriticalEmbedding.Coefficients.NativeMovingGaussianMatrices
 import CriticalEmbedding.Coefficients.NativePhysicalGaussianPhase
 import CriticalEmbedding.Coefficients.NativeOrdinaryFormGroup
+import CriticalEmbedding.Coefficients.NativeOrdinaryReserveReadings
 
 /-! Ordinary Gaussian spectra at an elected physical high group. The two
 position and velocity matrices are evaluated in the original tangent
@@ -200,25 +201,16 @@ def MaterialKernelPatch.RawSignedProgram.ordinarySpectrumWhere (L : P.RawSignedP
     (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
     (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) (test : ↥Tang → Prop → Prop) : Prop :=
-  let u := L.u j w
-  let τ' := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
-  let nat := Native w hx
-  let cot := Cot w hx
-  let k := k₀ w
-  let K := NativeKer radius B (materialRawDecode (n := n) w.1.1) k
-  ∃ (ψ : ℝ×ℝ → ↥Tang) (r : ℝ×ℝ → Fin 2 → Cov) (l : ℝ×ℝ → Fin 2 → Y_at w hx)
-    (d₂ : Two), (d₂=Pi.single 1 1 ∨ d₂= -Pi.single 1 1) ∧
-      let ξ (v : ℝ×ℝ) := u+(ψ v:Cov)
-      let right (v : ℝ×ℝ) := (rightAt (W_at w) (C_at w hx) (ξ v)).map cot.toLinearMap
-      let left (v : ℝ×ℝ) (i : Fin 2) := nat ((RieszAt w hx).symm (l v i))
-      let tab (v : ℝ×ℝ) := P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis (ξ v) (r v) (l v)
-      (∀ t,ξ (0,t)=u ∧ r (0,t)=L.right j w) ∧
-      ∀ α : ℝ,0<α → OriginalOpeningSpectrum (fun y => (tab y).1) (fun y => (tab y).2)
-        ![Pi.single 0 (1:ℝ),d₂] (fun y => test (ψ y) (ξ y∈plane ∧ pivot.read (ξ y)=1 ∧
-        0<sign*originalSquare (I := IM) k.1 (cot (ξ y)) (nat τ').val ∧ finrank ℝ (right y)=2 ∧
-        (∀ i,cot (r y i)∈right y) ∧ (∀ η,η∈right y ↔ ∀ Q : K,packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η Q.val=0) ∧
-        (∀ i η,packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η (left y i).val=0) ∧
-        Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (ξ y)))) α
+  Nonempty (OrdinarySpectrumWitness (I := Fin n) (X := Cov) (E₀ := Fin (n - 1) → ℝ)
+    (V := TangentSpace IM (k₀ w).1 →L[ℝ] ℝ)
+    (K := ↥(NativeKer radius B (materialRawDecode (n := n) w.1.1) (k₀ w)))
+    (W_at w) (C_at w hx) (Cot w hx) (Native w hx)
+    (fun v₁ v₂ t => packetPolarRow (n := n) (M := M) (k₀ w).1 v₁ v₂ t.val)
+    (fun v₁ t => originalSquare (I := IM) (k₀ w).1 v₁ t.val)
+    plane pivot.read (L.u j w)
+    ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
+    sign (L.right j w)
+    (P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis) test)
 
 /-- The original high left coefficient injections and their gain are
 retained together with the arithmetic reserve over the full interval. -/
@@ -227,37 +219,17 @@ def MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere (L : P.RawSignedPr
     (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
     (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) (test : ↥Tang → Prop → Prop) : Prop :=
-  let u := L.u j w
-  let τ' := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
-  let nat := Native w hx
-  let cot := Cot w hx
-  let k := k₀ w
-  let K := NativeKer radius B (materialRawDecode (n := n) w.1.1) k
-  ∃ (ψ : ℝ×ℝ → ↥Tang) (r : ℝ×ℝ → Fin 2 → Cov) (l : ℝ×ℝ → Fin 2 → Y_at w hx)
-    (d₂ : Two), (d₂=Pi.single 1 1 ∨ d₂= -Pi.single 1 1) ∧
-      let ξ (v : ℝ×ℝ) := u+(ψ v:Cov)
-      let right (v : ℝ×ℝ) := (rightAt (W_at w) (C_at w hx) (ξ v)).map cot.toLinearMap
-      let left (v : ℝ×ℝ) (i : Fin 2) := nat ((RieszAt w hx).symm (l v i))
-      let tab (v : ℝ×ℝ) := P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis (ξ v) (r v) (l v)
-      (∀ t,ξ (0,t)=u ∧ r (0,t)=L.right j w) ∧
-      ∃ (a₀ c₀ c₁ : Fin 96 → ℝ) (gainRadius gain : ℝ),
-        LinearIndependent ℝ ![a₀,c₀] ∧ 0<gainRadius ∧ 0<gain ∧
-        (∀ t : ℝ,|t|≤gainRadius → ∀ v : Fin 2 → ℝ,‖v‖=1 → gain≤‖∑ i,v i • ![a₀,c₀+t • c₁] i‖) ∧
-        ((∀ t : ℝ,
-          let ref := fun i : Fin 96 => (RieszAt w hx)
-            ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
-          l (0,t)=![∑ i,a₀ i • ref i,∑ i,(c₀+t • c₁) i • ref i]) ∧
-         (∀ y ∈ Metric.ball ((0,0):ℝ×ℝ) gainRadius,
-           ContDiffAt ℝ ∞ ψ y ∧ (∀ i,ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
-             (∀ i,ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
-             (∀ i,cot (r y i)∈right y) ∧
-             ∀ i η,packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η (left y i).val=0)) ∧
-        ∀ α : ℝ,0<α → OriginalOpeningReserve (fun y => (tab y).1) (fun y => (tab y).2)
-        ![Pi.single 0 (1:ℝ),d₂] (fun y => test (ψ y) (ξ y∈plane ∧ pivot.read (ξ y)=1 ∧
-        0<sign*originalSquare (I := IM) k.1 (cot (ξ y)) (nat τ').val ∧ finrank ℝ (right y)=2 ∧
-        (∀ i,cot (r y i)∈right y) ∧ (∀ η,η∈right y ↔ ∀ Q : K,packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η Q.val=0) ∧
-        (∀ i η,packetPolarRow (n := n) (M := M) k.1 (cot (ξ y)) η (left y i).val=0) ∧
-        Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (ξ y)))) (min α gainRadius)
+  Nonempty (OrdinaryReserveWitness (I := Fin n) (X := Cov) (E₀ := Fin (n - 1) → ℝ)
+    (V := TangentSpace IM (k₀ w).1 →L[ℝ] ℝ)
+    (K := ↥(NativeKer radius B (materialRawDecode (n := n) w.1.1) (k₀ w)))
+    (W_at w) (C_at w hx) (Cot w hx) (Native w hx)
+    (fun v₁ v₂ t => packetPolarRow (n := n) (M := M) (k₀ w).1 v₁ v₂ t.val)
+    (fun v₁ t => originalSquare (I := IM) (k₀ w).1 v₁ t.val)
+    plane pivot.read (L.u j w)
+    ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
+    sign (L.right j w)
+    (fun i => (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
+    (P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis) test)
 
 def MaterialKernelPatch.RawSignedProgram.ordinarySpectrumAt (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G) {h e : ℕ}
@@ -273,9 +245,8 @@ theorem MaterialKernelPatch.RawSignedProgram.reserve_to_spectrum
     (normal : CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ w.1.2).1.1)
     (basis : Module.Basis (Fin n) ℝ (TangentSpace IM (μ w.1.2).1.1)) (test : ↥Tang → Prop → Prop)
     (paid : L.ordinaryReserveWhere w hx j names normal basis test) :
-    L.ordinarySpectrumWhere w hx j names normal basis test := by
-  obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,rows,buy⟩ := paid
-  exact ⟨ψ,r,l,d₂,dir,cent,fun α hα => ((buy α hα).mono_radius (min_le_left _ _)).to_spectrum⟩
+    L.ordinarySpectrumWhere w hx j names normal basis test :=
+  Nonempty.elim paid fun w₀ => ⟨w₀.toSpectrum⟩
 
 
 end Program
