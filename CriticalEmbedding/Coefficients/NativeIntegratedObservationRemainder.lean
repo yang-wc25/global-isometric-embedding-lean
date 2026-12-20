@@ -94,6 +94,7 @@ private theorem offset_partial_measurable {X:Type*} [NormedAddCommGroup X] [Norm
     ContinuousMultilinearMap.compContinuousLinearMapL (fun _:Fin k=>L)
   have eq (y:Model) : iteratedFDeriv ℝ k (fun z:X=>f (z,y)) x=pull (iteratedFDeriv ℝ k f (x,y)) := by
     have pair (z:X) : ((0:X),y)+L z=(z,y):=by simp [L]
+    change iteratedFDeriv ℝ k (fun z:X=>f (z,y)) x = (iteratedFDeriv ℝ k f (x,y)).compContinuousLinearMap (fun _=>L)
     simpa only [pair] using material_affine_slice_jet f sf ((0:X),y) L x k
   simp_rw [eq]
   exact (pull.continuous.comp ((sf.iteratedFDeriv_right (m:=∞) (i:=k) (by simp)).continuous.comp
@@ -139,7 +140,9 @@ private theorem offset_integral_finite_regular {O:Set Model} {f:Model→Model→
         · exact R.integrable _ next
         · filter_upwards [R.regular] with y hy
           intro w hw
-          exact ((hy.contDiffAt (op.mem_nhds hw)).differentiableAt_iteratedFDeriv (by simp)).hasFDerivAt
+          exact (((hy.contDiffAt (op.mem_nhds hw)).of_le
+            (by simp : ((j + 1 : ℕ) : ℕ∞ω) ≤ (∞ : ℕ∞ω))).differentiableAt_iteratedFDeriv
+            (Nat.cast_lt.mpr (Nat.lt_succ_self j))).hasFDerivAt
       exact (diff.congr_of_eventuallyEq (germ j hj.le x hx)).differentiableAt.differentiableWithinAt
 
   exact finiteReg
@@ -325,8 +328,9 @@ theorem material_integrated_error_from_envelope (ν:ℝ) (hν:0<ν) (small:ν<1)
     obtain ⟨_,ij,_⟩:=realTable η₀ ⟨h₀,le_rfl⟩ x (ball_subset_closedBall hx)
     have ic:=moving_cut_integrable_at_radius G a E₁ test slot x d (d^ν) (Real.rpow_pos_of_pos positive _)
     have it (j:ℕ) (h:j∈Finset.range (q+1)) :
-        Integrable (fun y:Model=>(d^j*(j.factorial:ℝ)⁻¹) • iteratedDeriv j (read x y) 0):=
-      (ij j (by have := Finset.mem_range.mp h; omega)).smul _
+        Integrable (fun y:Model=>(d^j*(j.factorial:ℝ)⁻¹) • iteratedDeriv j (read x y) 0) := by
+      change Integrable ((d^j*(j.factorial:ℝ)⁻¹) • fun y:Model=>iteratedDeriv j (read x y) 0) volume
+      exact (ij j (by have := Finset.mem_range.mp h; omega)).smul _
     change _=∫y:Model,cut x y-∑j∈Finset.range (q+1),(d^j*(j.factorial:ℝ)⁻¹) • iteratedDeriv j (read x y) 0
     rw [integral_sub ic (integrable_finsetSum _ it),integral_finsetSum _ it]
     congr 1
@@ -422,8 +426,9 @@ theorem power_integrated_observation_on_slab_at_floor (ν:ℝ) (hν:0<ν) (small
     obtain ⟨_,ij,_⟩:=realTable η₀ ⟨h₀,le_rfl⟩ x (ball_subset_closedBall hx)
     have ic:=moving_cut_integrable_at_radius G a E₁ test slot x d (d^ν) (Real.rpow_pos_of_pos hd.1 _)
     have it (j:ℕ) (h:j∈Finset.range (q+1)) :
-        Integrable (fun y:Model=>(d^j*(j.factorial:ℝ)⁻¹) • iteratedDeriv j (read x y) 0):=
-      (ij j (by have := Finset.mem_range.mp h; omega)).smul _
+        Integrable (fun y:Model=>(d^j*(j.factorial:ℝ)⁻¹) • iteratedDeriv j (read x y) 0) := by
+      change Integrable ((d^j*(j.factorial:ℝ)⁻¹) • fun y:Model=>iteratedDeriv j (read x y) 0) volume
+      exact (ij j (by have := Finset.mem_range.mp h; omega)).smul _
     change _=∫y:Model,cut x y-∑j∈Finset.range (q+1),(d^j*(j.factorial:ℝ)⁻¹) • iteratedDeriv j (read x y) 0
     rw [integral_sub ic (integrable_finsetSum _ it),integral_finsetSum _ it]
     congr 1
@@ -635,7 +640,8 @@ theorem fixed_width_masked_slot_price (a:I) (E₁:G.Coefficients a t) (α:Model�
   have regular (i:Fin 4):ContDiffOn ℝ J (g i) O:=(product i).1.const_smul (gain i)
   rw [same]
   refine ⟨?_,Finset.sum_nonneg (fun i _=>mul_nonneg (hg i) (product i).2.1),?_⟩
-  · simpa only [Finset.sum_apply] using (ContDiffOn.sum (s:=Finset.univ) (fun i _=>regular i))
+  · rw [show (∑ i, g i) = fun x => ∑ i, g i x from funext fun x => Finset.sum_apply x _ _]
+    exact ContDiffOn.sum (s:=Finset.univ) (fun i _=>regular i)
   intro k₀ enough z hz
   have here:=openO.mem_nhds (inside hz)
   rw [iteratedFDeriv_sum_apply (fun i _=>((regular i).contDiffAt here).of_le (by exact_mod_cast enough))]
@@ -693,10 +699,8 @@ theorem power_masked_hermitian_on_slab_at_floor (ν:ℝ) (hν:0<ν) (small:ν<1)
     dsimp only [term,err,m,μ,σ₀]
     ring
   refine ⟨?_,?_⟩
-  · rw [exactErr]
-    have summed : ContDiffOn ℝ J (fun w=>∑i:Fin 4,term i w) O :=
-      ContDiffOn.sum (fun i _=>sm i)
-    simpa only [Finset.sum_apply] using summed
+  · rw [exactErr, show (∑ i, term i) = fun w => ∑ i, term i w from funext fun w => Finset.sum_apply w _ _]
+    exact ContDiffOn.sum (fun i _=>sm i)
   intro z hz k hk
   have each (i:Fin 4) : ‖iteratedFDeriv ℝ k (term i) z‖≤W i*C i*d^(q+5):=by
     have regs : ContDiffAt ℝ k (fun w=>μ i w*err i w) z:=
@@ -704,7 +708,7 @@ theorem power_masked_hermitian_on_slab_at_floor (ν:ℝ) (hν:0<ν) (small:ν<1)
         |>.contDiffAt (isOpen_ball.mem_nhds hz)).of_le (by exact_mod_cast hk)
     change ‖iteratedFDeriv ℝ k (fun w=>(d^(m i)) • (μ i w*err i w)) z‖≤_
     rw [iteratedFDeriv_const_smul_apply' regs,norm_smul,Real.norm_eq_abs,abs_of_nonneg (pow_nonneg hd.1.le _)]
-    have e:=mult i (err i) (prog i d hd).1 _ (by positivity) (prog i d hd).2 z hz k hk
+    have e:=mult i (err i) (prog i d hd).1 _ (mul_nonneg (hC i).le (pow_nonneg hd.1.le _)) (prog i d hd).2 z hz k hk
     apply (mul_le_mul_of_nonneg_left e (pow_nonneg hd.1.le _)).trans_eq
     have deg:m i+(q+4-m i+1)=q+5:=by have := hm i; omega
     calc
@@ -844,7 +848,7 @@ theorem materialPlanHermitianRead_slots (a:I) (E₁:G.Coefficients a t)
       (materialAmplitudePrimary ((G.plan a).family d x) α reg).chartMean e θ z u v=
         spatialAmplitudeKernel m.frequency (b false ρ) (b true ρ) d y (α₀ z) (fderiv ℝ α₀ z) u v := by
     have h:=materialAmplitudePrimary_gaussian (G.plan a) α reg hd hx θ y u v (shift.symm ▸ hz)
-    simpa only [shift,loc.eq_of_nhds,loc.fderiv_eq (𝕜:=ℝ)] using h
+    simpa only [shift,loc.eq_of_nhds,loc.fderiv_eq (𝕜:=ℝ),Function.comp_apply,e,m,b,ρ] using h
   by_cases hit : ρ•y∈tsupport (G.menu a).cutoff
   · have buf:=window hit
     have inside:=E₁.placed (d,x) buf
@@ -859,8 +863,9 @@ theorem materialPlanHermitianRead_slots (a:I) (E₁:G.Coefficients a t)
     change den*m.weight*spatialAmplitudeKernel m.frequency (b false ρ) (b true ρ) d y
       (α₀ z) (fderiv ℝ α₀ z) u v=_
     apply identity.trans
-    simp [Fin.sum_univ_succ,maskedMomentDegree,maskedMomentSlot,maskedMomentMultiplier]
-    <;> ring
+    have hmw : (weightedGaussianMark den m).width = d := rfl
+    simp [Fin.sum_univ_succ,maskedMomentDegree,maskedMomentSlot,maskedMomentMultiplier,hmw,ρ,x]
+    ring
   · have zero (i:Fin 4) : cutTranslatedPacketSlot menu (maskedMomentSlot u v i) ρ ((θ.val,(d,x)),y)=0 :=
       cutTranslatedPacketSlot_off menu test _ hit
     change _=∑i:Fin 4,d^(maskedMomentDegree i)*(maskedMomentMultiplier α₀ u v i z*
@@ -872,20 +877,19 @@ theorem materialPlanHermitianRead_slots (a:I) (E₁:G.Coefficients a t)
       rw [chart hx,native_diagonal_off m (G.menu a).cutoff (G.menu a).coordinate (G.menu a).grade
         (G.menu a).multi ρ d y hit]
       exact mul_zero _
-    · have inactive : ¬(d∈Ioc (0:ℝ) (G.plan a).cap ∧ x∈(G.plan a).tube.centerWindow):=fun h=>hx h.2
-      let V:=(G.plan a).family d x
+    · let V:=(G.plan a).family d x
       let pair:=materialAmplitudePrimary V α reg
-      have re : pair.realPosition θ=0:=by
+      have re : pair.realPosition θ = fun _ => 0 := by
         funext w
-        simp [pair,V,materialAmplitudePrimary,GaussianSourcePlan.family,inactive]
-      have im : pair.imagPosition θ=0:=by
+        simp [pair,V,materialAmplitudePrimary,GaussianSourcePlan.family,hx]
+      have im : pair.imagPosition θ = fun _ => 0 := by
         funext w
-        simp [pair,V,materialAmplitudePrimary,GaussianSourcePlan.family,inactive]
+        simp [pair,V,materialAmplitudePrimary,GaussianSourcePlan.family,hx]
       change _*((1/2:ℝ)*(inner ℝ (weightChartVelocity e (pair.realPosition θ) z u)
         (weightChartVelocity e (pair.realPosition θ) z v)+inner ℝ (weightChartVelocity e (pair.imagPosition θ) z u)
         (weightChartVelocity e (pair.imagPosition θ) z v)))=0
       rw [re,im]
-      simp [weightChartVelocity,actualVelocity]
+      simp [weightChartVelocity,actualVelocity,mfderiv_const]
 
 
 /-- Compare the full density of the continuum's actual global
@@ -1144,7 +1148,8 @@ theorem physical_band_room_hermitian_regular {stage:ℕ} (P:PhysicalFeedbackPara
   choose cap pos legal price using fun a:I=>physical_band_plan_hermitian_regular G P band (coeff a) c hr inside
   have allCaps : ∀ᶠ d:ℝ in 𝓝[>] 0,∀a:I,d<cap a :=
     eventually_all.mpr (fun a=>(eventually_lt_nhds (pos a)).filter_mono nhdsWithin_le_nhds)
-  obtain ⟨δ,hδ,all⟩:=((self_mem_nhdsWithin:∀ᶠ d:ℝ in 𝓝[>] 0,0<d).and allCaps).exists
+  have pos₀ : ∀ᶠ d:ℝ in 𝓝[>] (0:ℝ), 0 < d := self_mem_nhdsWithin
+  obtain ⟨δ,hδ,all⟩:=(pos₀.and allCaps).exists
   let η:=min 1 δ
   have less (a:I):η≤cap a:=(min_le_right _ _).trans (all a).le
   refine ⟨η,lt_min zero_lt_one hδ,min_le_left _ _,fun a=>(less a).trans (legal a),?_⟩
@@ -1163,8 +1168,8 @@ theorem physical_band_room_hermitian_regular {stage:ℕ} (P:PhysicalFeedbackPara
     simp only [err,Finset.sum_apply,f,Finset.sum_sub_distrib]
   rw [same]
   refine ⟨?_,?_⟩
-  · have s:ContDiffOn ℝ J (fun z=>∑a,f a z) (ball c (r/2)):=ContDiffOn.sum (fun a _=>smoothAt a)
-    simpa only [Finset.sum_apply] using s
+  · rw [show (∑ a, f a) = fun z => ∑ a, f a z from funext fun z => Finset.sum_apply z _ _]
+    exact ContDiffOn.sum (fun a _=>smoothAt a)
   intro z hz k hk
   rw [iteratedFDeriv_sum_apply (fun a _=>((smoothAt a).contDiffAt (isOpen_ball.mem_nhds hz)).of_le (by exact_mod_cast hk))]
   apply (norm_sum_le _ _).trans
@@ -1201,6 +1206,7 @@ theorem reachedPositiveHermitianRead_scale (a:I) (unit:G.Coefficients a SpatialG
     (u v:Model) (d:ℝ) (z y:Model) (θ:Kθ) :
     reachedPositiveHermitianRead G a unit strength α sm u v d z y θ=
       max 0 (strength (z-d•y))*materialPlanHermitianRead G a unit α sm u v d z y θ := by
+  letI : CompactSpace ↥Kθ := isCompact_iff_compactSpace.mp G.compactAngle
   let c:=z-d•y
   let pair:=materialAmplitudePrimary ((G.plan a).family d c) α sm
   have rescale:=pair.chartMean_reweight (fun _=>max 0 (strength c))
@@ -1209,6 +1215,7 @@ theorem reachedPositiveHermitianRead_scale (a:I) (unit:G.Coefficients a SpatialG
   rw [rescale]
   unfold materialPlanHermitianRead
   dsimp only [pair,c]
+  simp only [ContinuousLinearMap.coe_smul', Pi.smul_apply, smul_eq_mul]
   ring
 
 /-- The integrability price uses the true outer volume, including
