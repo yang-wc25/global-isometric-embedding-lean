@@ -12,9 +12,11 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
+set_option profiler true
+set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open CategoryTheory Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -88,6 +90,12 @@ private def evaluationsOfBridged {d₀ : ReadingSquare}
       ReadingSquareBridge d₀ d₀.Y d₀.Q d₀.υ d₀.H d₀.q d₀.v) (HEq.rfl : HEq B₁ B₁) large = large := rfl
   rw [hL_eq, transportRightOperator_rfl]
   exact vb
+
+private theorem homology_at_of_agrees {I J W : Type} [Preorder I] [Preorder J] [Preorder W]
+    {d : LinkedCalibration I J W} (e : d.Evaluations)
+    (i : TopPair.ofSubset (X := d.P) d.U ⟶ TopPair.ofSubset (X := d.M) d.G)
+    (eq : d.ambient = i) (k : ℕ) (h : e.agrees k) : e.agreesOn i k :=
+  linkedEvaluationHomology (c := d.c) d.ambient i eq d.toSmall e.smallMap d.toLarge e.largeMap k h
 
 end AbstractLinkedEvaluations
 
@@ -214,6 +222,9 @@ local notation "sys₂" => linkedFullSystem (f := f) (lo := lo) (hi := hi) (code
 local notation "wire" => linkedCalibration (f:=f) (lo:=lo) (hi:=hi) (code:=code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
+section LinkedEvalBuild
+attribute [local irreducible] linkedCalibrationOfBridged
+
 include S in
 /-- The paired filtrations use the two previously calibrated entries at
 each vertex, with the full parameter neighborhood of the chosen link. -/
@@ -244,10 +255,13 @@ def linkedEvaluations : LinkedCalibration.Evaluations (wire) :=
     (linked_full_vertex (f := f) (lo := lo) (hi := hi) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
 
-attribute [local irreducible] linkedEvaluations
+end LinkedEvalBuild
 
 local notation "both" => linkedEvaluations (f:=f) (lo:=lo) (hi:=hi) (code:=code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+
+section LinkedEvalComparison
+attribute [local irreducible] linkedCalibration linkedEvaluations
 
 include S in
 /-- Both compositions start on the same resolution and end on the
@@ -256,15 +270,21 @@ def linked_chain_homotopy := (both).comparison
 
 theorem linked_homology_square (k : ℕ) : (both).agrees k := (both).homology k
 
+end LinkedEvalComparison
+
+attribute [local irreducible] linkedEvaluations
+
 /-- The resulting equality uses the original retained-pair arrow. -/
 theorem original_linked_square (k : ℕ) :
     (both).agreesOn (retainedSubsetPairArrow (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
       (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R) k :=
-  (both).homology_at
+  homology_at_of_agrees (both)
     (retainedSubsetPairArrow (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
       (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R)
     (actual_pair (n:=n) (M:=M) (pos:=pos) (Nmin:=Nmin)
       (lo:=lo) (hi:=hi) (f:=f) (code:=code) «D» raw z m ρ sf θ d ds δ C ε x s c R) k
+    (linked_homology_square (f:=f) (lo:=lo) (hi:=hi) (code:=code)
+      «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S k)
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

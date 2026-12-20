@@ -11,7 +11,7 @@ import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -216,6 +216,16 @@ local notation:max "Room" ord:arg radius:arg B:arg imm:arg q:arg sign:arg order:
 local notation:max "Stable" ord:arg radius:arg B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
   ord radius B imm q sign y
 
+attribute [local irreducible]
+  MaterialKernelPatch.RawSignedProgram.gaussianProduct
+  MaterialKernelPatch.RawSignedProgram.gaussianJetBounds
+  MaterialKernelPatch.RawSignedProgram.floorAt
+  SmallEndpoint.weak
+  nativeGoodPairArrow NativePhysicalSprayAt
+  NativeMainlineWindow NativeMainlineGeometry
+  OriginalFourRotation OriginalRegularSignedGroupRotation OriginalSignedComplexCharts
+  MaterialPairRegular originalIntegerHeld terminalSolvedScalars
+
 theorem OriginalGaussianNeighborhoodAt.paid_room
     (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
@@ -264,6 +274,8 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
 
 local notation:max "Atlas" ord:arg radius:arg B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg low:arg high:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q p sign order r low high
+
+attribute [local irreducible] OriginalGaussianNeighborhoodAt PaidGaussianRoom FiniteGaussianRooms movingUnitStressMarks
 
 theorem finite_gaussian_rooms_at_rotation
     (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)

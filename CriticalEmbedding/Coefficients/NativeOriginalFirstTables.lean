@@ -14,7 +14,7 @@ open scoped Classical BigOperators ContDiff Topology
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open CriticalEmbedding.Reference Endpoint Convergence Convergence.Smoothing
+open CriticalEmbedding.Reference _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing
 attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -45,7 +45,7 @@ theorem original_metric_first_tables
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
         Draft.heightMargins (fun x => s • height x) dist cb db ∧
         ∀ f : M → Amb,Draft.c1Realizes g₀ f → Draft.approximationContract g₀ f →
-          ∀ {ι : Type*} [Fintype ι] {atlas : BufferedScalarAtlas ι n M} (blocks : PhysicalTransferBlocks atlas),
+          ∀ {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M} (blocks : PhysicalTransferBlocks atlas),
             FirstTableBlockStarts blocks g h₇ (fun x => s • height x) cb db := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
@@ -55,7 +55,7 @@ theorem original_metric_first_tables
   let H := J ∘ b₀
   have hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ H := J.toContinuousLinearMap.contMDiff.comp hb
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,?_⟩
-  intro f exactGram contract ι inst atlas blocks
+  intro f exactGram contract «ι» inst atlas blocks
   obtain ⟨P,a,ha,small,smooth,inj,near,diff,material⟩ := choose f exactGram contract
   exact GaussianGraphMaterialData.first_table_starts (hh:=hh) (blocks:=blocks) smooth material rfl
 
