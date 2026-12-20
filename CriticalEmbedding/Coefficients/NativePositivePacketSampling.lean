@@ -48,6 +48,10 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
 
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
 private local instance localFinMetric (N : ℕ) : MetricSpace (Fin N) :=
   (MetricSpace.induced (fun i : Fin N => (i.val : ℝ))
     (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
@@ -132,7 +136,6 @@ theorem ReachedGaussianPartition.chargedBandPrimary_row (order p:ℕ) (C:ℝ) {s
   have nonneg:0≤b:=mul_nonneg (mul_nonneg nn (P.density a).property) (le_max_left _ _)
   have scaled:=V.chartMean_reweight (fun _=>b) (fun _=>nonneg) e θ z
   rw [reachedPositiveHermitianRead_scale,materialPlanHermitianRead,offset_original_site hd.ne']
-  dsimp only
   rw [den,native,mul_one]
   change (U.chartMean e θ z) u v=space*(max 0 (strength c)*((P.density a:ℝ)*(V.chartMean e θ z u v)))
   rw [show U.chartMean e θ z=b • V.chartMean e θ z from scaled]
@@ -329,7 +332,8 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
     rw [Set.mem_singleton_iff.mp ht,(integral s).2]
     have estimate:=slotsPaid c hc Y s k hk
     dsimp only at estimate
-    rw [square,pow_two,mul_pow,mul_assoc] at estimate
+    have hpow : (h^x)^k = d^k * d^k := by rw [square, pow_two, mul_pow]
+    rw [hpow, mul_assoc] at estimate
     have bound := le_of_mul_le_mul_left estimate (pow_pos dd k)
     apply bound.trans
     have charge:(per s k)≤slotFee s:=(le_abs_self _).trans
@@ -353,8 +357,9 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
           fin_cases s <;> simp [mult,scaledMaskedMultiplier,maskedMomentMultiplier,value,h]
         refine ⟨(maskAll s).1,?_⟩
         intro k hk t ht
-        rw [Set.mem_singleton_iff.mp ht,(vanish.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds]
-        simpa using (maskAll s).1
+        rw [Set.mem_singleton_iff.mp ht,(vanish.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds,
+          iteratedFDeriv_zero_fun,Pi.zero_apply,norm_zero,mul_zero]
+        exact (maskAll s).1
     have both:=weighted_jet_scalar_product (mult s) (delta s) isOpen_univ (ms s).contDiffOn
       (integral s).1.contDiffOn (subset_univ _) v₀ N maskJet (pointPrice s)
     have scaled:=weighted_jet_fixed_scalar _ isOpen_univ ((ms s).smul (integral s).1).contDiffOn
@@ -544,7 +549,8 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
       have slots:=materialPlanHermitianRead_slots Q a (upg j) α sm test u v legal z y target
         (fun _=>by rwa [restore]) θ
       dsimp only at slots
-      simpa only [ρ,restore] using slots
+      rw [ρ,restore] at slots
+      exact slots
     have angular (θ:packet.commonBody):physical c θ=∑b:B,A b*profile b θ:=by
       change reachedPositiveHermitianRead Q a unit str α sm u v d z y θ=_
       rw [reachedPositiveHermitianRead_scale,restore,max_eq_right (floor c hc)]
@@ -660,7 +666,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
       ((∑k:Fin (N+1),(fees j s k).1)+(∑k:Fin (N+1),(fees j s k).2))
     G.law₀.real univ≤mass → (P.density a:ℝ)≤mass → (∀U⊆P.window,P.JointCoefficientPrice grade w U joint) →
     (∀j≤p,WeightedJetBound (grade-j) w O (fun z=>(w:ℝ)^j • (stages j).densityRead R E₀ order j C i a z) (prices j)) →
-    ∀h:ℝ,0<h→E₀.admitsBand R order par x h i a →
+    ∀h:ℝ,(hh:0<h)→E₀.admitsBand R order par x h i a →
     let d:=Real.sqrt (h^x)
     let K:=closedBall (R i.val).center (E₀.width i.val)
     let V:=ball (R i.val).center (E₀.width i.val/2)
@@ -668,7 +674,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
     ∀step:{s:ℝ//0<s},(step:ℝ)≤d →
     let diff:=fun z=>E₀.chargedPhysicalGridMean R order p C par band i a d step u v z-
       E₀.positiveBandMean R order p C par band i a u v d z
-    ContDiffOn ℝ ∞ diff V ∧ WeightedJetBound N ⟨h^x,Real.rpow_pos_of_pos ‹0<h› _⟩ V diff
+    ContDiffOn ℝ ∞ diff V ∧ WeightedJetBound N ⟨h^x,Real.rpow_pos_of_pos hh _⟩ V diff
       (((d/(w:ℝ))^(p+1)+((step:ℝ)/d)^Ngrid)*total) := by
   classical
   intro G P stages O ν amp mask fees total lawMass sheetMass jointPaid pricesPaid h hh adm d K V small floor step fine diff
@@ -755,6 +761,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
   have same:EqOn diff (fun z=>∑b:B,f b z) V:=by
     intro z hz
     have eqn:=E₀.charged_grid_error_eq R order p C par band hh i a adm test u v step floor hz
+    dsimp only [diff]
     rw [eqn,Fintype.sum_prod_type]
     apply Finset.sum_congr rfl
     intro j _
@@ -768,7 +775,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
     rw [←buy]
     ring
   have global:ContDiff ℝ ∞ (fun z=>∑b:B,f b z):=ContDiff.sum fun b _=>smoothF b
-  have sumBuy:(∑b:B,scale*κ b)=scale*total:=by rw [←Finset.mul_sum,Fintype.sum_prod_type];rfl
+  have sumBuy:(∑b:B,scale*κ b)=scale*total:=by rw [←Finset.mul_sum,Fintype.sum_prod_type]
   refine ⟨global.contDiffOn.congr same,?_,?_⟩
   · rw [←sumBuy];exact Finset.sum_nonneg fun b _=>(oneF b).1
   · intro k hk z hz
@@ -880,7 +887,9 @@ theorem ReachedGaussianPartition.chargedBandPrimary_atoms (order p:ℕ) (C:ℝ) 
       zero_le_one c hc θ q u v).symm
   have hmatches:row=fun q=>space • ∑j:Fin atoms.count,atoms.weight j • F (atoms.point j) q:=by
     funext q
-    rw [literal,atoms.diagonal_eq_read]
+    rw [literal]
+    dsimp only
+    rw [atoms.diagonal_eq_read]
     simp only [OriginalAngularAtoms.read,_root_.sum_apply,_root_.smul_apply,
       Finset.smul_sum]
     apply Finset.sum_congr rfl
@@ -1087,8 +1096,9 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       abel
     have top:max 0 (strength c)≤value₀:=by
       rw [max_eq_right ((by norm_num : (0:ℝ)≤1/2).trans (floor ⟨c,ci⟩))]
-      exact (le_abs_self _).trans (by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
-        using paid.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,ci⟩)
+      exact (le_abs_self _).trans (by
+        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
+          using paid.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,ci⟩)
     have base:=E₀.fixed_center_positive_hermitian_price R order p C i a cut rate value positive early
       par band hp admitted test u v N w within bumps siteSmall c ci θ y (occupied.symm ▸ zIn) k hk
     dsimp only at base
