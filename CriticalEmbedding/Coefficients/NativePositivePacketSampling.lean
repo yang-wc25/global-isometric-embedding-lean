@@ -1029,75 +1029,134 @@ theorem ReachedGaussianPartition.selected_positive_band_grid_angles
       field_simp [dp.ne']
 
 
+private def finiteBandObserverSlots
+    (order N : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β)
+    (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (rate value : ℝ) (positive : 0 < rate)
+    (test : Fin n) (u v : Model) : ℝ :=
+  let A := materialNativeAmplitudePrice site.atlas ⟨site.window, site.closed, site.inside⟩ (N + 1)
+  let maskFee := (max 1 (max ‖u‖ ‖v‖)) ^ 2 * (2 ^ N * A * A)
+  ∑ s : Fin 4, 2 ^ N * maskFee *
+    (2 * max 1 ((R i.val).packet.density a : ℝ) *
+      groundParameterPrice rate value positive (2 * par.β / x)
+        (physical_band_radius par band).1 test (maskedMomentSlot u v s) N 0)
+
+private def finiteBandObserverPrice
+    (order p N : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β)
+    (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (rate value : ℝ) (positive : 0 < rate)
+    (test : Fin n) (u v : Model) (fee : ℕ → ℝ × ℝ) : ℝ :=
+  let G := E₀.gaussian R order i
+  let Q := powerGaussianFamily G (2 * par.β / x)
+    (physical_band_radius par band).1 (physical_band_radius par band).2.1
+  physicalDensityPolynomialFee p 0 fee *
+    |finiteBandObserverSlots R E₀ order N par band i a rate value positive test u v| *
+    Q.law₀.real univ * positiveGaussianLatticeMass n rate positive
+
+private def finiteBandObserverField
+    (order p : ℕ) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β)
+    (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
+    (u v : Model) (step : {t : ℝ // 0 < t})
+    (atoms : ↥(closedBallLatticeSites (R i.val).center (E₀.width i.val) step) →
+      OriginalAngularAtoms
+        (powerGaussianFamily (E₀.gaussian R order i) (2 * par.β / x)
+          (physical_band_radius par band).1 (physical_band_radius par band).2.1).law₀)
+    (wavelength : ∀ m, Fin (atoms m).count → ℝ)
+    (carrier : ∀ m, WeightCarrierTable ((atoms m).weightField
+      (E₀.chargedBandPrimary R order p C par band i a (Real.sqrt (h ^ x))
+        (((step : ℝ) / Real.sqrt (h ^ x)) ^ n) (physicalLatticeSite (step : ℝ) m.val))
+      (wavelength m)))
+    (z : Model) : ℝ :=
+  ∑ m : ↥(closedBallLatticeSites (R i.val).center (E₀.width i.val) step),
+    let W := (atoms m).weightField
+      (E₀.chargedBandPrimary R order p C par band i a (Real.sqrt (h ^ x))
+        (((step : ℝ) / Real.sqrt (h ^ x)) ^ n) (physicalLatticeSite (step : ℝ) m.val))
+      (wavelength m)
+    ∑ l : Fin W.count,
+      fourierHermitianPair
+        (weightFourierVelocity W (carrier m).phase (site.chart (owner i.val)) (some l) z u)
+        (weightFourierVelocity W (carrier m).phase (site.chart (owner i.val)) (some l) z v)
+
 /-- The observer jets of a finite original angular and spatial packet.
 The lattice bound is chosen before the center, spacing, angular rule,
 carrier phases, waveform, and observation point. The two masses appear
 in the two global positions through their square roots. -/
 theorem ReachedGaussianPartition.finite_positive_band_observer_price
-    (order p J N:ℕ) (fit:p≤J) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
-    (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β) (hp:0<h)
-    (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (admitted:E₀.admitsBand R order par x h i a)
-    (cut:(R i.val).ground.cut=physicalGroundCutoff n)
-    (rate value:ℝ) (positive:0<rate) (early:(R i.val).packet.PolynomialGaussianBounds r rate value)
-    (test:Fin n) (u v:Model) (w:{t:ℝ//0<t}) (within:Real.sqrt (h^x)≤(w:ℝ))
-    (bumps:E₀.PhysicalBumps R w) (siteSmall:(site.scale:ℝ)≤1)
-    (fee:ℕ→ℝ×ℝ) (source:∀j≤p,WeightedJetBound (J-j) w (E₀.equation R i).domain
-      (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fee j).2) :
-    let G:=E₀.gaussian R order i
-    let P:=(R i.val).packet
-    let ν:=2*par.β/x
-    let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
-    let d:=Real.sqrt (h^x)
-    let K:=closedBall (R i.val).center (E₀.width i.val)
-    let e:=site.chart (owner i.val)
-    let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)
-    let maskFee:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*A*A)
-    let slots:=∑s:Fin 4,2^N*maskFee*(2*max 1 (P.density a:ℝ)*groundParameterPrice rate value positive
-      ν (physical_band_radius par band).1 test (maskedMomentSlot u v s) N 0)
-    let price:=physicalDensityPolynomialFee p 0 fee*|slots| *Q.law₀.real univ*
-      positiveGaussianLatticeMass n rate positive
-    (∀c:(E₀.equation R i).domain,(1/2:ℝ)≤E₀.actualStrength R order p C i a d c.val) →
-      ∀ step:{t:ℝ//0<t},(step:ℝ)≤d →
-      let sites:=closedBallLatticeSites (R i.val).center (E₀.width i.val) step
-      let center:=fun m:↥sites=>physicalLatticeSite (step:ℝ) m.val
-      let U:=fun m:↥sites=>E₀.chargedBandPrimary R order p C par band i a d (((step:ℝ)/d)^n) (center m)
-      ∀ atoms:↥sites→OriginalAngularAtoms Q.law₀,∀(wavelength:∀m,Fin (atoms m).count→ℝ)
-        (carrier:∀m,WeightCarrierTable ((atoms m).weightField (U m) (wavelength m))),
-        let field:=fun z:Model=>∑m:↥sites,∑l:Fin ((atoms m).weightField (U m) (wavelength m)).count,
-          fourierHermitianPair (weightFourierVelocity ((atoms m).weightField (U m) (wavelength m)) (carrier m).phase e (some l) z u)
-            (weightFourierVelocity ((atoms m).weightField (U m) (wavelength m)) (carrier m).phase e (some l) z v)
-        ContDiffOn ℝ ∞ field e.target ∧
-        ∀z∈ball (R i.val).center (E₀.width i.val/2),∀k≤N,(h^x)^k*‖iteratedFDeriv ℝ k field z‖≤d^k*price := by
-  intro G P ν Q d K e A maskFee slots price floor step fine sites center U atoms wavelength carrier field
+    (order p J N : ℕ) (fit : p ≤ J) (C : ℝ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x h : ℝ}
+    (band : x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) (hp : 0 < h)
+    (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (admitted : E₀.admitsBand R order par x h i a)
+    (cut : (R i.val).ground.cut = physicalGroundCutoff n)
+    (rate value : ℝ) (positive : 0 < rate) (early : (R i.val).packet.PolynomialGaussianBounds r rate value)
+    (test : Fin n) (u v : Model) (w : {t : ℝ // 0 < t}) (within : Real.sqrt (h ^ x) ≤ (w : ℝ))
+    (bumps : E₀.PhysicalBumps R w) (siteSmall : (site.scale : ℝ) ≤ 1)
+    (fee : ℕ → ℝ × ℝ) (source : ∀ j ≤ p, WeightedJetBound (J - j) w (E₀.equation R i).domain
+      (fun z => (w : ℝ) ^ j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fee j).2)
+    (floor : ∀ c : (E₀.equation R i).domain, (1 / 2 : ℝ) ≤ E₀.actualStrength R order p C i a (Real.sqrt (h ^ x)) c.val)
+    (step : {t : ℝ // 0 < t}) (fine : (step : ℝ) ≤ Real.sqrt (h ^ x))
+    (atoms : ↥(closedBallLatticeSites (R i.val).center (E₀.width i.val) step) →
+      OriginalAngularAtoms
+        (powerGaussianFamily (E₀.gaussian R order i) (2 * par.β / x)
+          (physical_band_radius par band).1 (physical_band_radius par band).2.1).law₀)
+    (wavelength : ∀ m, Fin (atoms m).count → ℝ)
+    (carrier : ∀ m, WeightCarrierTable ((atoms m).weightField
+      (E₀.chargedBandPrimary R order p C par band i a (Real.sqrt (h ^ x))
+        (((step : ℝ) / Real.sqrt (h ^ x)) ^ n) (physicalLatticeSite (step : ℝ) m.val))
+      (wavelength m))) :
+    ContDiffOn ℝ ∞
+      (finiteBandObserverField R E₀ order p C par band i a u v step atoms wavelength carrier)
+      (site.chart (owner i.val)).target ∧
+    ∀ z ∈ ball (R i.val).center (E₀.width i.val / 2), ∀ k ≤ N,
+      (h ^ x) ^ k * ‖iteratedFDeriv ℝ k
+        (finiteBandObserverField R E₀ order p C par band i a u v step atoms wavelength carrier) z‖ ≤
+        (Real.sqrt (h ^ x)) ^ k *
+          finiteBandObserverPrice R E₀ order p N par band i a rate value positive test u v fee := by
   classical
-  let gridFee := positiveGaussianLatticeMass n rate positive
-  have compact:IsCompact K:=isCompact_closedBall _ _
-  let jac:=((step:ℝ)/d)^n
-  let phi:=fun y:Model=>Real.exp (-(rate/2)*‖y‖^2)
-  let m₁:=Q.law₀.real univ
-  let value₀:=physicalDensityPolynomialFee p 0 fee
+  let G := E₀.gaussian R order i
+  let P := (R i.val).packet
+  let ν := 2 * par.β / x
   have ν₁ : 0 < ν := (physical_band_radius par band).1
   have hi : ν < 1 := (physical_band_radius par band).2.1
-  let unit:=powerGaussianCoefficients G ν ν₁ hi (E₀.unitPacket R order i a)
-  let strength:=E₀.actualStrength R order p C i a d
-  let α:=E₀.amplitude R i
-  have sm:=((E₀.amplitude_data R).1 i).1
-  let row:=fun (m:↥sites) (q:Model)=>∑l:Fin ((atoms m).weightField (U m) (wavelength m)).count,
+  let Q := powerGaussianFamily G ν ν₁ hi
+  let d := Real.sqrt (h ^ x)
+  let K := closedBall (R i.val).center (E₀.width i.val)
+  let e := site.chart (owner i.val)
+  let slots := finiteBandObserverSlots R E₀ order N par band i a rate value positive test u v
+  let gridFee := positiveGaussianLatticeMass n rate positive
+  let price := finiteBandObserverPrice R E₀ order p N par band i a rate value positive test u v fee
+  let sites := closedBallLatticeSites (R i.val).center (E₀.width i.val) step
+  let center := fun m : ↥sites => physicalLatticeSite (step : ℝ) m.val
+  let U := fun m : ↥sites => E₀.chargedBandPrimary R order p C par band i a d (((step : ℝ) / d) ^ n) (center m)
+  have compact : IsCompact K := isCompact_closedBall _ _
+  let jac := ((step : ℝ) / d) ^ n
+  let phi := fun y : Model => Real.exp (-(rate / 2) * ‖y‖ ^ 2)
+  let m₁ := Q.law₀.real univ
+  let value₀ := physicalDensityPolynomialFee p 0 fee
+  let unit := powerGaussianCoefficients G ν ν₁ hi (E₀.unitPacket R order i a)
+  let strength := E₀.actualStrength R order p C i a d
+  let α := E₀.amplitude R i
+  have sm := ((E₀.amplitude_data R).1 i).1
+  let row := fun (m : ↥sites) (q : Model) => ∑ l : Fin ((atoms m).weightField (U m) (wavelength m)).count,
     fourierHermitianPair (weightFourierVelocity ((atoms m).weightField (U m) (wavelength m)) (carrier m).phase e (some l) q u)
       (weightFourierVelocity ((atoms m).weightField (U m) (wavelength m)) (carrier m).phase e (some l) q v)
-  have hd:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
-  have nj:0≤jac:=pow_nonneg (div_nonneg step.property.le hd.le) _
-  have into:K⊆(E₀.equation R i).domain:=(E₀.buffer i.val).2.trans inter_subset_left
-  have siteIn(m:↥sites):center m∈K:=(mem_physicalLatticeSites K compact step m.val).mp m.property
-  have data(m:↥sites):=E₀.chargedBandPrimary_atoms R order p C par band i a d jac hd nj (center m)
+  have hd : 0 < d := Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hp _)
+  have nj : 0 ≤ jac := pow_nonneg (div_nonneg step.property.le hd.le) _
+  have into : K ⊆ (E₀.equation R i).domain := (E₀.buffer i.val).2.trans inter_subset_left
+  have siteIn (m : ↥sites) : center m ∈ K := (mem_physicalLatticeSites K compact step m.val).mp m.property
+  have data (m : ↥sites) := E₀.chargedBandPrimary_atoms R order p C par band i a d jac hd nj (center m)
     (into (siteIn m)) (atoms m) (wavelength m) (carrier m) u v
-  have reg(m:↥sites):ContDiffOn ℝ ∞ (row m) e.target:=(data m).2.1
-  refine ⟨ContDiffOn.sum (fun m _=>reg m),?_⟩
+  have reg (m : ↥sites) : ContDiffOn ℝ ∞ (row m) e.target := (data m).2.1
+  have hfield : finiteBandObserverField R E₀ order p C par band i a u v step atoms wavelength carrier =
+      fun q => ∑ m : ↥sites, row m q := rfl
+  rw [hfield]
+  refine ⟨ContDiffOn.sum (fun m _ => reg m), ?_⟩
   intro z hz k hk
-  have zIn:=into (closedBall_subset_closedBall (half_le_self (E₀.buffer i.val).1.le) (ball_subset_closedBall hz))
-  have ez:z∈e.target:=(E₀.equation R i).inside zIn
-  let dk:=(h^x)^k
-  have nd:0≤dk:=pow_nonneg (Real.rpow_nonneg hp.le _) _
+  have zIn := into (closedBall_subset_closedBall (half_le_self (E₀.buffer i.val).1.le) (ball_subset_closedBall hz))
+  have ez : z ∈ e.target := (E₀.equation R i).inside zIn
+  let dk := (h ^ x) ^ k
+  have nd : 0 ≤ dk := pow_nonneg (Real.rpow_nonneg hp.le _) _
   have h0p : 0 + p ≤ J := by omega
   have hfit : ∀ s ∈ ({d} : Set ℝ), |s| ≤ (w : ℝ) := fun s hs => by
     rw [Set.mem_singleton_iff.mp hs, abs_of_pos hd]; exact within
@@ -1105,66 +1164,66 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       (1 / 2 : ℝ) ≤ E₀.actualStrength R order p C i a s y.val := fun s hs y => by
     rw [Set.mem_singleton_iff.mp hs]; exact floor y
   have paid := E₀.actualStrength_sqrt_jet R order p 0 J h0p C i a w fee ({d} : Set ℝ) hfit source hfl
-  let B:=d^k*value₀*|slots|
-  let raw:=fun (m:↥sites) (θ:P.commonBody)=>iteratedFDeriv ℝ k
-    (fun q:Model=>reachedPositiveHermitianRead Q a unit strength α sm u v d q (siteOffset d q (center m)) θ) z
-  have point (m:↥sites) (θ:P.commonBody):‖dk • raw m θ‖≤B*phi (siteOffset d z (center m)):=by
-    let c:=center m
-    let y:=siteOffset d z c
-    have ci:=into (siteIn m)
-    have occupied:c+d•y=z:=by
-      dsimp only [y,siteOffset]
-      rw [smul_smul,mul_inv_cancel₀ hd.ne',one_smul]
+  let B := d ^ k * value₀ * |slots|
+  let raw := fun (m : ↥sites) (θ : P.commonBody) => iteratedFDeriv ℝ k
+    (fun q : Model => reachedPositiveHermitianRead Q a unit strength α sm u v d q (siteOffset d q (center m)) θ) z
+  have point (m : ↥sites) (θ : P.commonBody) : ‖dk • raw m θ‖ ≤ B * phi (siteOffset d z (center m)) := by
+    let c := center m
+    let y := siteOffset d z c
+    have ci := into (siteIn m)
+    have occupied : c + d • y = z := by
+      dsimp only [y, siteOffset]
+      rw [smul_smul, mul_inv_cancel₀ hd.ne', one_smul]
       abel
-    have top:max 0 (strength c)≤value₀:=by
+    have top : max 0 (strength c) ≤ value₀ := by
       have h12 : (0 : ℝ) ≤ 1 / 2 := by norm_num
-      rw [max_eq_right (h12.trans (floor ⟨c,ci⟩))]
-      have h0 := paid.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,ci⟩
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs] using (le_abs_self _).trans h0
+      rw [max_eq_right (h12.trans (floor ⟨c, ci⟩))]
+      have h0 := paid.2.2.1.2 0 le_rfl (d, c) ⟨Set.mem_singleton _, ci⟩
+      simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs] using (le_abs_self _).trans h0
     have hzIn : c + d • y ∈ (E₀.equation R i).domain := by rw [occupied]; exact zIn
-    have base:=E₀.fixed_center_positive_hermitian_price R order p C i a cut rate value positive early
+    have base := E₀.fixed_center_positive_hermitian_price R order p C i a cut rate value positive early
       par band hp admitted test u v N w within bumps siteSmall c ci θ y hzIn k hk
     dsimp only at base
     rw [occupied] at base
-    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg nd]
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg nd]
     apply base.trans
-    have growth:max 0 (strength c)*slots≤value₀*|slots|:=
+    have growth : max 0 (strength c) * slots ≤ value₀ * |slots| :=
       (mul_le_mul_of_nonneg_left (le_abs_self _) (le_max_left _ _)).trans
         (mul_le_mul_of_nonneg_right top (abs_nonneg _))
-    change d^k*(max 0 (strength c)*slots*phi y)≤B*phi y
+    change d ^ k * (max 0 (strength c) * slots * phi y) ≤ B * phi y
     calc
-      _≤d^k*(value₀*|slots| *phi y):=mul_le_mul_of_nonneg_left
+      _ ≤ d ^ k * (value₀ * |slots| * phi y) := mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right growth (Real.exp_pos _).le) (pow_nonneg hd.le _)
-      _=_:=by dsimp only [B];ring
-  have grid:= (exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose_spec.2
+      _ = _ := by dsimp only [B]; ring
+  have grid := (exists_original_physical_gaussian_lattice_mass n (rate / 2) (half_pos positive)).choose_spec.2
     K compact step d z hd fine
-  have summed:jac*(∑m:↥sites,phi (siteOffset d z (center m)))≤gridFee:=by
-    simpa only [jac,center,sites,closedBallLatticeSites,phi,gridFee,positiveGaussianLatticeMass,Finset.sum_coe_sort] using grid
-  have nn:0≤m₁*B:=mul_nonneg ENNReal.toReal_nonneg
+  have summed : jac * (∑ m : ↥sites, phi (siteOffset d z (center m))) ≤ gridFee := by
+    simpa only [jac, center, sites, closedBallLatticeSites, phi, gridFee, positiveGaussianLatticeMass, Finset.sum_coe_sort] using grid
+  have nn : 0 ≤ m₁ * B := mul_nonneg ENNReal.toReal_nonneg
     (mul_nonneg (mul_nonneg (pow_nonneg hd.le _) paid.2.2.1.1) (abs_nonneg _))
-  have each(m:↥sites):dk*‖iteratedFDeriv ℝ k (row m) z‖≤(m₁*B)*(jac*phi (siteOffset d z (center m))):=by
-    have eq:iteratedFDeriv ℝ k (row m) z=jac • (atoms m).read (raw m):=(data m).2.2 z ez k
+  have each (m : ↥sites) : dk * ‖iteratedFDeriv ℝ k (row m) z‖ ≤ (m₁ * B) * (jac * phi (siteOffset d z (center m))) := by
+    have eq : iteratedFDeriv ℝ k (row m) z = jac • (atoms m).read (raw m) := (data m).2.2 z ez k
     rw [eq]
-    have av:‖(atoms m).read (fun θ=>dk • raw m θ)‖≤m₁*(B*phi (siteOffset d z (center m))):=
-      (atoms m).read_norm _ _ (fun j=>point m ((atoms m).point j))
-    rw [(atoms m).read_smul,norm_smul,Real.norm_eq_abs,abs_of_nonneg nd] at av
-    rw [norm_smul,Real.norm_eq_abs,abs_of_nonneg nj]
+    have av : ‖(atoms m).read (fun θ => dk • raw m θ)‖ ≤ m₁ * (B * phi (siteOffset d z (center m))) :=
+      (atoms m).read_norm _ _ (fun j => point m ((atoms m).point j))
+    rw [(atoms m).read_smul, norm_smul, Real.norm_eq_abs, abs_of_nonneg nd] at av
+    rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg nj]
     calc
-      _=jac*(dk*‖(atoms m).read (raw m)‖):=by ring
-      _≤jac*(m₁*(B*phi (siteOffset d z (center m)))):=mul_le_mul_of_nonneg_left av nj
-      _=_:=by ring
+      _ = jac * (dk * ‖(atoms m).read (raw m)‖) := by ring
+      _ ≤ jac * (m₁ * (B * phi (siteOffset d z (center m)))) := mul_le_mul_of_nonneg_left av nj
+      _ = _ := by ring
   have hreg : ∀ m ∈ (Finset.univ : Finset ↥sites), ContDiffAt ℝ (k : WithTop ℕ∞) (row m) z :=
     fun m _ => ((reg m).contDiffAt (e.open_target.mem_nhds ez)).of_le (by simp)
-  change dk*‖iteratedFDeriv ℝ k (fun q=>∑m:↥sites,row m q) z‖≤d^k*price
+  change dk * ‖iteratedFDeriv ℝ k (fun q => ∑ m : ↥sites, row m q) z‖ ≤ d ^ k * price
   rw [iteratedFDeriv_fun_sum_apply hreg]
   calc
-    _≤dk*∑m:↥sites,‖iteratedFDeriv ℝ k (row m) z‖:=mul_le_mul_of_nonneg_left (norm_sum_le _ _) nd
-    _≤∑m:↥sites,(m₁*B)*(jac*phi (siteOffset d z (center m))):=by
+    _ ≤ dk * ∑ m : ↥sites, ‖iteratedFDeriv ℝ k (row m) z‖ := mul_le_mul_of_nonneg_left (norm_sum_le _ _) nd
+    _ ≤ ∑ m : ↥sites, (m₁ * B) * (jac * phi (siteOffset d z (center m))) := by
       rw [Finset.mul_sum]
-      exact Finset.sum_le_sum fun m _=>each m
-    _=(m₁*B)*(jac*∑m:↥sites,phi (siteOffset d z (center m))):=by simp only [Finset.mul_sum]
-    _≤(m₁*B)*gridFee:=mul_le_mul_of_nonneg_left summed nn
-    _=d^k*price:=by dsimp only [B,value₀,m₁,gridFee,price];ring
+      exact Finset.sum_le_sum fun m _ => each m
+    _ = (m₁ * B) * (jac * ∑ m : ↥sites, phi (siteOffset d z (center m))) := by simp only [Finset.mul_sum]
+    _ ≤ (m₁ * B) * gridFee := mul_le_mul_of_nonneg_left summed nn
+    _ = d ^ k * price := by dsimp only [B, value₀, m₁, gridFee, price, finiteBandObserverPrice, slots]; ring
 
 end ReachedPositivePacketSampling
 
