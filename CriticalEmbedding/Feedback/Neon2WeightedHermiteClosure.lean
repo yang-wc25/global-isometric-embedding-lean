@@ -2283,6 +2283,26 @@ private theorem transfer_hlink_const_smul
   rw [heq_hs (fun z ↦ (cov z).1), heq_hs (fun z ↦ (cov z).2)]
   exact hlink_G m y q
 
+omit [BoundarylessManifold IM M] [Fintype Cut] [DecidableEq Cut] in
+private lemma pricedGridParameters_and_prices_congr
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
+    {A₁ A₂ : BufferedScalarAtlas idx n M}
+    (w₁ : MixedPriceGeometry A₁) (w₂ : MixedPriceGeometry A₂)
+    (hA : A₁ = A₂) (hw : w₁.window = w₂.window) :
+    pricedGridParameters (κ := Key) (q := q) j dual basis A₁ w₁ r m₀ rawRates costBook =
+      pricedGridParameters (κ := Key) (q := q) j dual basis A₂ w₂ r m₀ rawRates costBook ∧
+    costBook.physicalAtlasPrices A₁ w₁.window w₁.closed w₁.inside r m₀ =
+      costBook.physicalAtlasPrices A₂ w₂.window w₂.closed w₂.inside r m₀ := by
+  subst hA
+  cases w₁
+  cases w₂
+  dsimp only at hw
+  subst hw
+  exact ⟨rfl, rfl⟩
+
 omit [DecidableEq Cut] in
 /-- **MASTER SCALE-FREE `c = c_pkt` WEIGHTED SINGLE-LETTER CLOSURE
 (`raw_driven_weighted_ownerSolve_of_room_and_folded_source`)**:
@@ -2447,14 +2467,17 @@ theorem raw_driven_weighted_ownerSolve_of_room_and_folded_source
     j_slot c hc t cond hfreq hbeta ord t_row R₀ R_B F₀ E₀ hord paid w fitW scaleW registered
     geo hballP hballWin hballRim hpartSrc hpartBall hballGrid
     e L d row kU kV kZ extended src_val hRsm hIsm hRjet_pt_d hIjet_pt_d
+  have hcongr := pricedGridParameters_and_prices_congr (Key := Key) (q := q) j dual basis r m₀
+    rawRates costBook ⟨site.window, site.closed, site.inside⟩ win hatlas hwin
   have hpar_eq : pricedGridParameters (κ := Key) (q := q) j dual basis site.atlas
-      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; exact hparBook
+      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par :=
+    hcongr.1.trans hparBook
   have hbook_eq : prepaidGridBook (κ := Key) («ι» := idx) (q := q) (M := M)
       j dual basis m₀ depthG rates
       (costBook.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀)
       (nativeGridCountRate idx n) = book := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; rfl
+    dsimp only [book, prices]
+    rw [hcongr.2]
   let ψ : X → ℝ := G.ownerMask (mixedGridCell G.labels a) o
   have hmask_eq_img : tsupport ψ = e '' tsupport (G.partition (mixedGridCell G.labels a)) :=
     (G.ownerMask_geometry (mixedGridCell G.labels a) o hpartSrc).1
