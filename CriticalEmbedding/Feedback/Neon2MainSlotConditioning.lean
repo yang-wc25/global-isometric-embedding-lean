@@ -48,6 +48,7 @@ open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch06
+open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
@@ -75,23 +76,20 @@ theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
     {α : ℝ} (hα : α ≠ 0) :
     (mixedStressPencil j C (α • ξ)).ker = (mixedStressPencil j C ξ).ker := by
   ext v
-  simp only [LinearMap.mem_ker, ContinuousLinearMap.mem_ker]
+  simp only [LinearMap.mem_ker]
+  have hpt (q : C.ker) : mixedStressPencil j C (α • ξ) v q = α * mixedStressPencil j C ξ v q := by
+    change (α • ξ) _ = α * ξ _
+    rfl
   constructor
   · intro hv
     ext q
     have hq : mixedStressPencil j C (α • ξ) v q = 0 := congrArg (fun f : StrongDual ℝ C.ker => f q) hv
-    have hmul : α * mixedStressPencil j C ξ v q = 0 := by
-      simpa only [mixedStressPencil, mixedStressCovector, ContinuousLinearMap.coe_mk',
-        LinearMap.coe_mk, AddHom.coe_mk, _root_.smul_apply, smul_eq_mul,
-        mul_assoc] using hq
-    exact (mul_eq_zero.mp hmul).resolve_left hα
+    rw [hpt q] at hq
+    exact (mul_eq_zero.mp hq).resolve_left hα
   · intro hv
     ext q
     have hq : mixedStressPencil j C ξ v q = 0 := congrArg (fun f : StrongDual ℝ C.ker => f q) hv
-    change mixedStressCovector j (α • ξ) v q.val = 0
-    have hsm : mixedStressCovector j (α • ξ) v q.val = α * mixedStressCovector j ξ v q.val := by
-      simp only [mixedStressCovector, _root_.smul_apply, smul_eq_mul, mul_assoc]
-    rw [hsm, hq, mul_zero]
+    rw [hpt q, hq, mul_zero]
 
 /-- Extract `finrank ℝ (mixedStressPencil j v.2.1 (s.chart (1, c.angle pt))).ker = 2` directly
 from `NativeMarkedCell.works` at any guard point `pt ∈ c.guard`. -/
@@ -151,6 +149,7 @@ def scaleNativeAngularField {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
     exact (native_sample_radial N.stress (N.metric p.1) eb (N.row p.1) (dC p.1)
       (ξ p) (A.right p) (A.left p) (A.hessian p) (A.physical p hp) α (radialGainFactor n α / α) hα hc.ne').1
 
+omit [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M] in
 private theorem scaleNativeAngularField_unitColumn_eq {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {eb : Module.Basis (Fin n) ℝ (E n)}
     {dC : E n → E n →L[ℝ] Vg →L[ℝ] E qFrame} {ξ : (E n × Z) → StrongDual ℝ (E n)}
@@ -261,8 +260,7 @@ theorem scaleMaterialHaarRoom_slotFieldRatio {H : Type*}
     (P : MaterialHaarRoom μ body N y) (α : ℝ) (hα : 0 < α)
     (j : Fin P.count) (z : E n) (hz : z ∈ P.window) (t : body (P.sheet j) (P.arity j)) :
     (scaleMaterialHaarRoom P α hα).slotFieldRatio j z t = P.slotFieldRatio j z t := by
-  let c : ℝ := radialGainFactor n α / α
-  have hc : 0 < c := div_pos (radialGainFactor_pos n hα) hα
+  have hc : 0 < radialGainFactor n α / α := div_pos (radialGainFactor_pos n hα) hα
   unfold MaterialHaarRoom.slotFieldRatio
   dsimp only [scaleMaterialHaarRoom, scaleNativeAngularField]
   exact (native_sample_radial N.stress (N.metric z) P.basis (N.row z) (fderiv ℝ N.row z)
@@ -270,7 +268,8 @@ theorem scaleMaterialHaarRoom_slotFieldRatio {H : Type*}
     ((P.original j).angular.right (z, (P.original j).offset z + P.samplingRadius • t.val))
     ((P.original j).angular.left (z, (P.original j).offset z + P.samplingRadius • t.val))
     ((P.original j).angular.hessian (z, (P.original j).offset z + P.samplingRadius • t.val))
-    ((P.original j).angular.physical _ ((P.original j).inside z hz t)) α c hα hc.ne').2
+    ((P.original j).angular.physical _ ((P.original j).inside z hz t))
+    α (radialGainFactor n α / α) hα hc.ne').2
 
 /-- Build `SlotInverseConditioning` (plus `‖frequency‖ ≤ freq` and `‖right‖ ≤ Bβ`) on
 `scaleMaterialHaarRoom P α hα` directly from the pointwise bounds of
