@@ -399,6 +399,153 @@ theorem funded_original_room_material (a : M) (hn : 100 ≤ n)
 
 #print axioms funded_original_room_material
 
+include hh rawSmooth in
+private theorem funded_applied_last_waveform_stage_reading (a : M) (center : Model) (start : Local) (j : ℕ)
+    (L B₀ low : ℝ) (hlow : 0<low)
+    (column divided axes : ℝ≥0) (hist : HistoryPrices) (fees : FundedShapeCaps)
+    (hn : 100≤n) (hz : z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (smoothPre : ContMDiff IM 𝓘(ℝ,Target) ∞ pre)
+    (smoothEnd : ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) :
+    let i := rooms.chart a
+    let e := atlas.chart i
+    let Ω := roomAt a
+    let K := coreAt a
+    let w₀ := funded i center start
+    let V := w₀.point ⁻¹' roomBase a
+    let w := workingShapeWindow w₀ V V
+    let zeroTime := fun _ : M => (⟨0,by simp⟩ : Time)
+    let T0 := terminalFourierChartData (Th zeroTime) (pull i)
+    let base := terminalDebitChartData (Hdebit ε (fun _ => 1) 1 1 1) (pull i)
+    let Hc := terminalDebitChartData H₁ (pull i)
+    let bg : Endpoint.TerminalBackground (Fin bCount) Model :=
+      ⟨Hc.ordinaryWeight,Hc.pulseAmplitude,Hc.pulseEnergy,ratios,rp⟩
+    let pref := historyDebit (n:=n) innerData paidCols physicalGraph width alphaRatios pulseWidth αp
+    let lastD : Phase1.CovariantTwoTensorField n M := fun x =>
+      ((table).install H₁).family A x - ∑ l ∈ Finset.range (bCount+1), pref l x
+    let fullD := fun l : ℕ => if l=bCount+1 then lastD else pref l
+    let fullSl := fun l : ℕ => if l=bCount+1 then αt else historySlope alphaRatios αp l
+    let cost := fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2
+    FundedReferenceWindowAt (hh:=hh) (place:=place) (seed:=seed) (q:=q) (spray:=spray)
+      (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=doors)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (J:=J)
+      (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ) i center start j hist fees divided →
+    ShapeInputs j K Ω (fun _=>charge) cost w (actualFrame a i w) →
+    TerminalStageReading w (terminalDebit T0 (bg.install base rt) A) path fullD fullSl (bCount+1) e := by
+  classical
+  intro i e Ω K w₀ V w zeroTime T0 base Hc bg pref lastD fullD fullSl cost rec H
+  have sub : Ω ⊆ U.patch i := by
+    intro x hx
+    exact (rooms.supported a x (Metric.ball_subset_closedBall
+      (Metric.ball_subset_ball (show rooms.radius a/4 ≤ rooms.radius a by
+        linarith [rooms.positive a]) hx))).1
+  have domain : V ⊆ w₀.domain := fun _ hy => sub (H.valid.material hy)
+  have toTarget : MapsTo w.point w.domain e.target :=
+    fun y hy => U.patch_target i (sub (H.valid.material hy))
+  have before : path (bCount+1)=pre := if_pos le_rfl
+  have after : path (bCount+1+1)=Fout := if_neg (Nat.not_succ_le_self _)
+  have slopeAt : fullSl (bCount+1)=w.μ := if_pos rfl
+  have lastAt (x : M) (v v' : TangentSpace IM x) :
+      lastD x v v' = ((table).install H₁).family A x v v' -
+        ∑ k ∈ Finset.range (bCount+1), pref k x v v' := by
+    simp only [lastD,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sum_apply]
+  have hprice := electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code
+    seed χ weight weak fields (fun _ _ => 1) ratios rp rt strength
+    orderₚ B spray (materialRawDecode q) time hn hz
+  have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow :=
+    masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
+  exact {
+    strength := slopeAt
+    smoothOld := by rw [before]; exact smoothPre
+    smoothNew := by rw [after]; exact smoothEnd
+    maximal := atlas.smoothChart i
+    inside := toTarget
+    old := by
+      intro y hy
+      rw [before]
+      exact (congrFun rec.2.2.2.2.1 y).symm
+    newPosition := by
+      refine ⟨(terminalWidth:ℝ)⁻¹ • (Fout-pre) ((pull i) center),?_⟩
+      rw [after]
+      exact rec.2.2.2.2.2.2.1.mono domain
+    purchased := by
+      intro y hy v v'
+      let z₁ := w.point y
+      let E₁ := inverseChartTangent e z₁
+      have hb := original_critical_prefix_book (hh:=hh) (seed:=seed) (spray:=spray)
+        (q:=q) (place:=place) width pulseWidth doors hn hz ((pull i) z₁) (E₁ v) (E₁ v')
+      have ht := native_terminal_debit_pullback (table) H₁ hprice.1 slow e
+        (atlas.smoothChart i) A z₁ (toTarget hy) v v'
+      change fullD (bCount+1) ((pull i) z₁) (E₁ v) (E₁ v') = terminalDebit T0 Hc A z₁ v v'
+      rw [show fullD (bCount+1)=lastD from if_pos rfl,lastAt]
+      exact (hb.trans ht.symm).trans
+        (elected_chart_terminal_debit («D»:=«D») (seed:=seed) (spray:=spray)
+          (q:=materialRawDecode q) (σ:=χ) (fields:=fields) (atlas:=atlas)
+          i zeroTime time ratios rp rt strength hn hz A z₁ v v') }
+
+include hh in
+private theorem funded_applied_last_waveform_old_columns (a : M) (center : Model) (start : Local) (j : ℕ)
+    (order : j+1≤J) (L B₀ low : ℝ) (hlow : 0<low)
+    (column divided axes : ℝ≥0) (hist : HistoryPrices) (fees : FundedShapeCaps)
+    (ratio : τ=(terminalWidth:ℝ)/(pulseWidth:ℝ)) :
+    let i := rooms.chart a
+    let e := atlas.chart i
+    let cd := (innerData).inChart e
+    let cb := (paidCols).inChart e
+    let Ω := roomAt a
+    let K := coreAt a
+    let w₀ := funded i center start
+    let V := w₀.point ⁻¹' roomBase a
+    let w := workingShapeWindow w₀ V V
+    let axis := fun (r : Fin qFrame) x =>
+      (seeds.critical a (e.symm x) ((EuclideanSpace.basisFun (Fin qFrame) ℝ) r)).val
+    let past := ordinaryPrefix (n:=n) cd cb (physicalGraph ∘ (e.symm : Model→M)) width alphaRatios bCount
+    let post := pulseStep (n:=n) cd cb past pulseWidth αp
+    let cost := fundedShapePrices fees hist j bCount qFrame B₀ low hlow column divided axes 2
+    ShapeInputs j K Ω (fun _=>charge) cost w (actualFrame a i w) →
+    PrefixChartReadings innerData paidCols physicalGraph e (U.patch i) J width pulseWidth alphaRatios αp L B₀ low column cap →
+    (∀ r,ContDiffOn ℝ ∞ (post.read (axis r)) Ω ∧ WeightedJetBound J pulseWidth Ω (post.read (axis r)) axes) →
+    (∀ r (S : Set Model),S⊆Ω → JetBudget J pulseWidth Ω S (fraction r ∘ (e.symm : Model→M)) 2) →
+    τ*(2*(1+(2:ℝ))*(axes:ℝ))≤1 →
+    ∀ k z, z∈w.observations →
+      DifferentiableAt ℝ (gainedOldColumn (actualFrame a i w) w.C k) z ∧
+      ‖fderiv ℝ (gainedOldColumn (actualFrame a i w) w.C k) z‖≤1 := by
+  classical
+  intro i e cd cb Ω K w₀ V w axis past post cost H reads axisPrice cutPrice limit
+  have sub : Ω ⊆ U.patch i := by
+    intro x hx
+    exact (rooms.supported a x (Metric.ball_subset_closedBall
+      (Metric.ball_subset_ball (show rooms.radius a/4 ≤ rooms.radius a by
+        linarith [rooms.positive a]) hx))).1
+  have observed : w.point '' w.observations⊆Ω := by
+    rintro _ ⟨t,ht,rfl⟩
+    exact H.valid.material (H.valid.observed ht)
+  have ax₁ (k : Fin qFrame) :
+      JetBudget 1 pulseWidth Ω (w.point '' w.observations) (post.read (axis k)) axes := by
+    have row := axisPrice k
+    refine ⟨row.1.of_le (by simp),axes.property,?_⟩
+    intro d' hd' x hx
+    exact row.2.2 d' (by omega) x (observed hx)
+  have cut₁ (k : Fin bCount) :
+      JetBudget 1 pulseWidth Ω (w.point '' w.observations) (fraction k ∘ (e.symm : Model→M)) 2 := by
+    have cut := cutPrice k _ observed
+    refine ⟨cut.1.of_le (by exact_mod_cast (show 1≤J by omega)),cut.2.1,?_⟩
+    exact fun d' hd' x hx => cut.2.2 d' (by omega) x hx
+  let traj := realize (n:=n) innerData paidCols physicalGraph width alphaRatios pulseWidth αp
+  have cv := (critical_history_valid «D» h₇ innerData columns u height s).mpr validCols
+  have cdor := (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors
+  let carried := realize_carries innerData paidCols physicalGraph width alphaRatios pulseWidth αp cv cdor (bCount+1)
+  let wave := fun x => pulseK innerData paidCols (traj bCount) (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
+  have oldCols := funded_recipe_old_columns w names innerData fraction wave physicalGraph (seeds.critical a)
+    (traj (bCount+1)) carried post e Ω (cut_prefix_chart reads.after sub) pulseWidth ratio
+    H.valid.C_ge Metric.isOpen_ball H.valid.material H.valid.openDomain H.valid.observed axes 2 (by norm_num)
+    ax₁ cut₁ limit
+  have frameId := realizedRecipeFrame_withColumns names
+    (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction strength physicalGraph
+    (seeds.critical a) (paidCols).weak paidCols (seeds.critical_columns a) width alphaRatios pulseWidth αp (pull i) w.point cv cdor
+  change actualFrame a i w=_ at frameId
+  rw [frameId]
+  exact oldCols
+
 include hh in
 /-- The actual funded terminal waveform on one room, with one shape witness and one
 original material chosen before every observation point. The material fields are
@@ -508,8 +655,6 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
     exact ⟨H,HEq.rfl⟩
   obtain ⟨HS,hSame⟩ := align (K':=S.compact) (Ω':=S.openSet) (init':=S.initial) hK hO hI
   have domain : V ⊆ w₀.domain := fun _ hy => sub (H.valid.material hy)
-  have toTarget : MapsTo w.point w.domain e.target :=
-    fun y hy => U.patch_target i (sub (H.valid.material hy))
   have before : path (bCount+1)=pre := if_pos le_rfl
   have after : path (bCount+1+1)=Fout := if_neg (Nat.not_succ_le_self _)
   have slopeAt : fullSl (bCount+1)=w.μ := if_pos rfl
@@ -543,44 +688,13 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
     covered := rec.2.1 }
   have posInputs : TerminalPositionInputs w j S.compact S.openSet S.initial :=
     TerminalPositionInputs.of_valid geo.valid
-  have lastAt (x : M) (v v' : TangentSpace IM x) :
-      lastD x v v' = ((table).install H₁).family A x v v' -
-        ∑ k ∈ Finset.range (bCount+1), pref k x v v' := by
-    simp only [lastD,ContinuousLinearMap.sub_apply,ContinuousLinearMap.sum_apply]
-  have hprice := electedInnerDebit_mean «D» raw z m ρ sf θ d ds ε δ C code
-    seed χ weight weak fields (fun _ _ => 1) ratios rp rt strength
-    orderₚ B spray (materialRawDecode q) time hn hz
-  have slow : ContMDiff IM 𝓘(ℝ,Register n → ℝ) ∞ (table).slow :=
-    masterSlowMap_smooth (fundedTorusAxis n) raw rawSmooth
-  have stageRead : TerminalStageReading w (terminalDebit T0 (bg.install base rt) A)
-      path fullD fullSl (bCount+1) e := {
-    strength := slopeAt
-    smoothOld := by rw [before]; exact smoothPre
-    smoothNew := by rw [after]; exact smoothEnd
-    maximal := atlas.smoothChart i
-    inside := toTarget
-    old := by
-      intro y hy
-      rw [before]
-      exact (congrFun rec.2.2.2.2.1 y).symm
-    newPosition := by
-      refine ⟨(terminalWidth:ℝ)⁻¹ • (Fout-pre) ((pull i) center),?_⟩
-      rw [after]
-      exact rec.2.2.2.2.2.2.1.mono domain
-    purchased := by
-      intro y hy v v'
-      let z₁ := w.point y
-      let E₁ := inverseChartTangent e z₁
-      have hb := original_critical_prefix_book (hh:=hh) (seed:=seed) (spray:=spray)
-        (q:=q) (place:=place) width pulseWidth doors hn hz ((pull i) z₁) (E₁ v) (E₁ v')
-      have ht := native_terminal_debit_pullback (table) H₁ hprice.1 slow e
-        (atlas.smoothChart i) A z₁ (toTarget hy) v v'
-      change fullD (bCount+1) ((pull i) z₁) (E₁ v) (E₁ v') = terminalDebit T0 Hc A z₁ v v'
-      rw [show fullD (bCount+1)=lastD from if_pos rfl,lastAt]
-      exact (hb.trans ht.symm).trans
-        (elected_chart_terminal_debit («D»:=«D») (seed:=seed) (spray:=spray)
-          (q:=materialRawDecode q) (σ:=χ) (fields:=fields) (atlas:=atlas)
-          i zeroTime time ratios rp rt strength hn hz A z₁ v v') }
+  have stageRead := funded_applied_last_waveform_stage_reading
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
+    (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (J:=J)
+    (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+    a center start j L B₀ low hlow column divided axes hist fees hn hz smoothPre smoothEnd rec H
   intro y hy
   have sample : terminalObservation w.center w.scale center terminalWidth y ∈ w.observations := by
     change terminalObservation center terminalWidth center terminalWidth y ∈ V
@@ -608,38 +722,13 @@ theorem funded_applied_last_waveform_at_room (a : M) (center : Model) (start : L
     anchor := anchored }
   refine ⟨app,rfl,rfl,hSame,carrierReg,heldReg,?_⟩
   intro buyCols one limit amp readerPaid
-  have observed : w.point '' w.observations⊆Ω := by
-    rintro _ ⟨t,ht,rfl⟩
-    exact H.valid.material (H.valid.observed ht)
-  have ax₁ (k : Fin qFrame) :
-      JetBudget 1 pulseWidth Ω (w.point '' w.observations) (post.read (axis k)) axes := by
-    have row := axisPrice k
-    refine ⟨row.1.of_le (by simp),axes.property,?_⟩
-    intro d' hd' x hx
-    exact row.2.2 d' (by omega) x (observed hx)
-  have cut₁ (k : Fin bCount) :
-      JetBudget 1 pulseWidth Ω (w.point '' w.observations) (fraction k ∘ (e.symm : Model→M)) 2 := by
-    have cut := cutPrice k _ observed
-    refine ⟨cut.1.of_le (by exact_mod_cast (show 1≤J by omega)),cut.2.1,?_⟩
-    exact fun d' hd' x hx => cut.2.2 d' (by omega) x hx
-  let traj := realize (n:=n) innerData paidCols physicalGraph width alphaRatios pulseWidth αp
-  have cv := (critical_history_valid «D» h₇ innerData columns u height s).mpr validCols
-  have cdor := (critical_history_doors «D» h₇ innerData columns u height s width alphaRatios pulseWidth αp).mpr doors
-  let carried := realize_carries innerData paidCols physicalGraph width alphaRatios pulseWidth αp cv cdor (bCount+1)
-  let wave := fun x => pulseK innerData paidCols (traj bCount) (x,(pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x)
-  have oldCols := funded_recipe_old_columns w names innerData fraction wave physicalGraph (seeds.critical a)
-    (traj (bCount+1)) carried post e Ω (cut_prefix_chart reads.after sub) pulseWidth ratio
-    H.valid.C_ge Metric.isOpen_ball H.valid.material H.valid.openDomain H.valid.observed axes 2 (by norm_num)
-    ax₁ cut₁ limit
-  have frameId := realizedRecipeFrame_withColumns names
-    (originalPulseRecipe «D» raw z m ρ θ ds ε strength weight) fraction strength physicalGraph
-    (seeds.critical a) (paidCols).weak paidCols (seeds.critical_columns a) width alphaRatios pulseWidth αp (pull i) w.point cv cdor
-  change actualFrame a i w=_ at frameId
-  have old : ∀ k z,z∈w.observations →
-      DifferentiableAt ℝ (gainedOldColumn (actualFrame a i w) w.C k) z ∧
-      ‖fderiv ℝ (gainedOldColumn (actualFrame a i w) w.C k) z‖≤1 := by
-    rw [frameId]
-    exact oldCols
+  have old := funded_applied_last_waveform_old_columns
+    (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q)
+    (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
+    (names:=names) (rooms:=rooms) (seeds:=seeds) (doors:=doors)
+    (core:=core) (copies:=copies) (U:=U) (J:=J)
+    (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
+    a center start j order L B₀ low hlow column divided axes hist fees ratio H reads axisPrice cutPrice limit
   let FF := nativePosition (Fout ∘ (pull i)) center terminalWidth
   let off := (w₀.scale:ℝ)⁻¹ • (Fout-pre) ((pull i) center)
   have eqFF : EqOn FF (fun z => (w.old+w.Z) z-off) w.domain :=
