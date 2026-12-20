@@ -2,6 +2,7 @@ import CriticalEmbedding.Coefficients.NativeReferenceHeightReserve
 import CriticalEmbedding.Coefficients.NativeFundedPolarChartCover
 import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
 import CriticalEmbedding.Coefficients.NativeInstalledAnalyticTail
+import CriticalEmbedding.Coefficients.NativeOriginalFirstTables
 import CriticalEmbedding.Coefficients.NativeBufferedGaussianHistory
 import CriticalEmbedding.Reference.C1Realization
 
@@ -18,6 +19,7 @@ open scoped Classical BigOperators ContDiff Topology NNReal
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open CriticalEmbedding.Reference Endpoint Convergence Convergence.Smoothing Installation Correction.Phase1 GlobalEmbedding.Offline
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
@@ -31,6 +33,41 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "X" => CriticalEmbedding.E n
 local notation "State" => PhysicalIterationState (n:=n) (M:=M)
 local notation "Rad" => {r : ℝ // 0 < r}
+
+private theorem prepaid_analytic_first_table_embedded {«ι» : Type*} [Fintype «ι»]
+    (atlas : BufferedScalarAtlas «ι» n M) (hA : ∀ i w,|atlas.cutoff i w|≤1) (g : Draft.Metric n M) :
+    ∃ L α radius : ℝ,0<L ∧ 0<α ∧ 0<radius ∧ radius≤1 ∧
+    ∀ room : ℝ,∀ pos : 0<room,room≤radius → ∀ (B : PhysicalTransferBlocks atlas),
+      (∀ j,(B.block j).grade≤(B.block (j+1)).grade) →
+      (∀ (c : «ι» → X) (e : Rad) (small : (e:ℝ)≤1) j i y,y∈atlas.observationSet c e i →
+        ExitObservation (TransferAtlas.ofBufferedScalarAtlas atlas c e small) (B.block j)
+          (B.block (j+1)).grade (atlas.nativeCharts c e i) y) →
+      ∃ cap>(0:ℝ),WeightMetricAllowance g atlas cap ∧
+        ∀ (h₇ : 7≤n) (height : M → CriticalEmbedding.E Q) (cb db : ℝ),
+          FirstTableBlockStarts B g h₇ height cb db →
+          ∀ request : ℕ → ℝ,(∀ j,0<request j) →
+            let initial := weightInitialAllowance request cap
+            ∃ hp : ∀ j,0 < initial j,∀ bound>(0:ℝ),∃ (F : M → Target) (e : Rad) (μ : ℝ),
+              (e:ℝ)≤bound ∧ 0<μ ∧ μ≤1 ∧
+              EmbeddedMetricStart (g:=g) (h₇:=h₇) (blocks:=B) (analytic:=initial) (hα:=hp)
+                (guard:=room) (hg:=pos) height cb db F e μ ∧
+              ∀ c : «ι» → X,∃ small : (e:ℝ)≤1,OriginalAnalyticRefinement atlas B g F c e small
+                μ L α room pos initial := by
+  obtain ⟨L,α,radius,hL,hα,hr,h1,bookTail⟩ := prepaid_measured_analytic_refinement atlas hA g
+  refine ⟨L,α,radius,hL,hα,hr,h1,?_⟩
+  intro room pos within B graded observe
+  obtain ⟨cap,positive,metric,buyTail⟩ := bookTail room pos within B graded observe
+  refine ⟨cap,positive,metric,?_⟩
+  intro h₇ height cb db starts request requestPos initial
+  obtain ⟨paid,elect⟩ := starts cap positive metric request requestPos room pos
+  refine ⟨paid,?_⟩
+  intro bound hb
+  obtain ⟨F,e,μ,inside,μpos,μunit,metricStart,tables⟩ := elect bound hb
+  refine ⟨F,e,μ,inside,μpos,μunit,metricStart,?_⟩
+  intro c
+  obtain ⟨small,_,entrance,_,_,_⟩ := metricStart.2.2.2.2 c
+  exact ⟨small,buyTail initial paid (min_le_right _ _) F c e small μ μpos μunit metricStart.1
+    entrance (tables c).1 (tables c).2⟩
 
 /-- The original metric chooses the finite cutoffs and the uniform
 comparison class before the reference is supplied. Each price menu
@@ -69,7 +106,7 @@ theorem original_metric_analytic_starts
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,choose⟩ := original_metric_first_tables hn g U hU Nmin
   obtain ⟨indices,atlas,hA⟩ := exists_unit_bufferedScalarAtlas (n:=n) (M:=M)
-  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_analytic_first_table atlas hA g
+  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_analytic_first_table_embedded atlas hA g
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,hA,L,α,radius,hL,hα,hr,one,?_⟩
   intro room pos within comparison velocity
   obtain ⟨block,prices,observations⟩ := exists_physicalBlockFamily atlas comparison velocity
@@ -120,7 +157,7 @@ theorem original_metric_analytic_starts_preferred
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
   obtain ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,choose⟩ := original_metric_first_tables hn g U hU Nmin
   obtain ⟨indices,atlas,hA,charted⟩ := exists_preferred_unit_bufferedScalarAtlas (n:=n) (M:=M)
-  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_analytic_first_table atlas hA g
+  obtain ⟨L,α,radius,hL,hα,hr,one,buy⟩ := prepaid_analytic_first_table_embedded atlas hA g
   refine ⟨b₀,hb,embed,s,hs,g₀,cb,db,reserve,half,margin,indices,atlas,hA,charted,L,α,radius,hL,hα,hr,one,?_⟩
   intro room pos within comparison velocity
   obtain ⟨block,prices,observations⟩ := exists_physicalBlockFamily atlas comparison velocity

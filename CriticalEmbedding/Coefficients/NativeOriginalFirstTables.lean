@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePricedFirstTables
+import CriticalEmbedding.Coefficients.NativeGaussianMaterialElection
 
 /-! The separating Whitney immersion, the reserved metric, the horizontal
 reference and the embedded initial correction state for one prescribed
@@ -6,6 +7,7 @@ metric. The coordinate readout of every initial critical graph is the
 same specified height, independently of the horizontal response. -/
 
 noncomputable section
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
 open scoped Classical BigOperators ContDiff Topology
@@ -13,6 +15,7 @@ open scoped Classical BigOperators ContDiff Topology
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open CriticalEmbedding.Reference Endpoint Convergence Convergence.Smoothing
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
