@@ -113,7 +113,7 @@ local notation "smPkg" => linkedSmallPackage (f := f) (lo := lo) (hi := hi) (cod
 local notation "resPkg" => linkedResolutionPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "lgPkg" => linkedLargePackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "br" => fullRoomBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "hB" => fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
+local notation "carBr" => fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 
 /-- Opaque propositional link joining `linkedSmallPackage` and
 `linkedResolutionPackage` to `linkedLargePackage`. -/
@@ -127,7 +127,7 @@ theorem linkedResLargeLink : ResLargeLink smPkg resPkg lgPkg where
   hv := (br).hv
   hW := rfl
   hPreW := HEq.rfl
-  hB := hB
+  hB := carBr
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

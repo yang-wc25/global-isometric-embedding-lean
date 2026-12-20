@@ -208,6 +208,10 @@ set_option linter.unusedSectionVars false
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
   MatchedRoomEntryTransport.ReadingSquare.packetA
   MatchedRoomEntryTransport.ReadingSquare.systemA
+  discriminantMark
+  NativeOptionalFramesOn.mark_orientation_atlas
+  fullEnergyPrimitive
+  linkedLargePackage LargeSidePackage.thomMap
 open MatchedEnergyRoom NestedEvaluationVertices
 
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
@@ -239,9 +243,9 @@ theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap (smP
   letI : T2Space Sphere := inferInstance
   letI : T2Space ↥retainedZeroSet := inferInstance
   letI : T2Space (TopCat.of ↥retainedZeroSet) := inferInstanceAs (T2Space ↥retainedZeroSet)
-  exact smallTotalOfReadingSquare readsS getM ls (OrderHom.ext fun _ => rfl)
+  exact smallTotalOfReadingSquare readsS getM ls (DFunLike.ext _ _ fun _ => rfl)
     (smallParameterRooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-    (OrderHom.ext fun _ => rfl) offS
+    (DFunLike.ext _ _ fun _ => rfl) offS
     (fun l j => linked_small_room_chain_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hs metric hn inj η frames P₀ S l j)
     (retained_discriminants_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R

@@ -111,8 +111,9 @@ local notation "smPkg" => linkedSmallPackage (f := f) (lo := lo) (hi := hi) (cod
 local notation "resPkg" => linkedResolutionPackage (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 
 private theorem smallRes_hA :
-    HEq (smPkg).smallCarrier (resPkg).A :=
-  heq_of_eq (OrderHom.ext fun _ => rfl)
+    HEq (smPkg).smallCarrier (resPkg).A := by
+  apply heq_of_eq
+  exact DFunLike.ext _ _ fun _ => rfl
 
 private theorem smallRes_largeInN :
     ∀ (l : (smPkg).L) (l' : (resPkg).L), HEq l l' →
