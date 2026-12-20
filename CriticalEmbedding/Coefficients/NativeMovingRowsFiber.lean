@@ -55,7 +55,7 @@ local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 attribute [local instance] schurFiberOldNorm schurFiberOldSpace schurFiberOldFinite
   schurFiberStressNorm schurFiberStressSpace schurFiberStressFinite
-  schurFiberSprayTorusChart schurFiberFormAddGroup
+  schurFiberSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency true

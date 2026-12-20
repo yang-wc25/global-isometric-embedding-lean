@@ -1,15 +1,16 @@
 import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
+import CriticalEmbedding.Coefficients.NativeOrdinaryFormGroup
 
 /-!
 # Pointwise-evaluation smoothness bridge for the fixed-value direction field
 
 Calls `MaterialKernelPatch.fixed_value_direction_field` inside an isolated
-`With2100` section that returns only bare coordinate evaluations
-`F : Parameter × ChartSpace → Fin d → Fin d → Y` (with zero `ContinuousLinearMap`
-norm-group instances in its return type), then rebuilds the bilinear operator
+`With2100` section that extracts ONLY scalar real functions
+`F : Parameter × ChartSpace → Fin d → Fin d → Fin k → ℝ` (using a polymorphic
+`scalar_eval_of_clm` helper so zero `CubicKernelCoordinates`, zero `formAddGroup`,
+and zero `2100` instances ever cross the module boundary), then rebuilds
 `A : Parameter × ChartSpace → Cov →L[ℝ] Cov →L[ℝ] Y` natively in `PublicNo2100`
-without `2100` so downstream Schur-transport modules (`NativeMovingSchurFiber`,
-`NativeMovingRowsFiber`) have zero norm/topology diamonds.
+with the shared `ordinaryFormAddGroup` and without `2100`.
 -/
 
 noncomputable section
@@ -77,12 +78,9 @@ attribute [local instance] NewBatch05.realAngleChartedSpace
 def schurFiberSprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-def schurFiberFormAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-
 attribute [local instance] schurFiberOldNorm schurFiberOldSpace schurFiberOldFinite
   schurFiberStressNorm schurFiberStressSpace schurFiberStressFinite
-  schurFiberSprayTorusChart schurFiberFormAddGroup
+  schurFiberSprayTorusChart
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -104,6 +102,38 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
+section ScalarBarrier
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev evalFamilyGroup {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+
+private abbrev evalFamilySpace {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
+    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
+
+attribute [local instance 2300] evalFamilyGroup evalFamilySpace
+
+private theorem scalar_eval_of_clm
+    {Z X K : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [AddCommGroup K] [Module ℝ K] [FiniteDimensional ℝ K]
+    {U : Set Z}
+    (A : Z → X →L[ℝ] X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ K))
+    (sa : ContDiffOn ℝ ∞ A U) (u v : X) (Q : K) :
+    ContDiffOn ℝ ∞ (fun w => (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm (A w u v) Q) U := by
+  let evalQ : Module.Dual ℝ K →ₗ[ℝ] ℝ :=
+    { toFun := fun φ => φ Q
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  let ev : CubicKernelCoordinates (Module.Dual ℝ K) →L[ℝ] ℝ :=
+    (evalQ.comp (cubicKernelCoordinatesEquiv (Module.Dual ℝ K)).symm.toLinearMap).toContinuousLinearMap
+  exact ev.contDiff.comp_contDiffOn
+    ((sa.clm_apply (contDiffOn_const (c := u))).clm_apply (contDiffOn_const (c := v)))
+
+end ScalarBarrier
+
 section Patch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo ≤ hi} {radius : OldLine n → M × ℝ → ℝ}
@@ -120,58 +150,55 @@ local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
 section With2100
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
-private abbrev evalFamilyGroup {X Y : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
-    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] Y) := inferInstance
-
-private abbrev evalFamilySpace {X Y : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] :
-    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] Y) := inferInstance
-
 attribute [local instance 2300] evalFamilyGroup evalFamilySpace
 
 set_option synthInstance.maxSize 4096 in
 set_option synthInstance.maxHeartbeats 120000 in
 set_option maxHeartbeats 250000 in
-private theorem fixed_value_direction_eval_raw
+private theorem fixed_value_direction_eval_scalar
     (width : lo < hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
     (imm : ∀ y, Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     (hf : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    {d : ℕ} (β : Fin d → Cov) :
-    ∃ F : Parameter × ChartSpace → Fin d → Fin d →
-        CubicKernelCoordinates (Module.Dual ℝ (AtCompression q a ha imm).ker),
-      (∀ i j : Fin d, ContDiffOn ℝ ∞ (fun w => F w i j) P.rawSource) ∧
-      (∀ p x (hx : (p, x) ∈ P.rawSource) i j Q,
-        (cubicKernelCoordinatesEquiv (Module.Dual ℝ (AtCompression q a ha imm).ker)).symm (F (p, x) i j) Q =
-          (P.varyingStressEquiv b q a ha p x hx imm Q).val.val (β i) (β j)) ∧
+    {d k : ℕ} (β : Fin d → Cov) (γ : Fin k → (AtCompression q a ha imm).ker) :
+    ∃ F : Parameter × ChartSpace → Fin d → Fin d → Fin k → ℝ,
+      (∀ i j r, ContDiffOn ℝ ∞ (fun w => F w i j r) P.rawSource) ∧
+      (∀ p x (hx : (p, x) ∈ P.rawSource) i j r,
+        F (p, x) i j r = (P.varyingStressEquiv b q a ha p x hx imm (γ r)).val.val (β i) (β j)) ∧
       (∀ p p' x, (p, x) ∈ P.rawSource → (p', x) ∈ P.rawSource →
         (∀ i, materialPairRead z (f := f) ord radius B (μ x) p i 0 =
           materialPairRead z (f := f) ord radius B (μ x) p' i 0) →
-        ∀ i j, F (p, x) i j = F (p', x) i j) := by
+        ∀ i j r, F (p, x) i j r = F (p', x) i j r) := by
   obtain ⟨A, sa, _, hread, hfiber⟩ :=
     P.fixed_value_direction_field b width spray q a ha imm hf hflag hsite
-  refine ⟨fun w i j => A w (β i) (β j), ?_, ?_, ?_⟩
-  · intro i j
-    exact (sa.clm_apply (contDiffOn_const (c := β i))).clm_apply (contDiffOn_const (c := β j))
-  · intro p x hx i j Q
-    exact (hread p x hx (β i)).2 (β j) Q
-  · intro p p' x hp hp' same i j
-    exact congrArg (fun T => T (β i) (β j)) (hfiber p p' x hp hp' same)
+  refine ⟨fun w i j r => (cubicKernelCoordinatesEquiv _).symm (A w (β i) (β j)) (γ r), ?_, ?_, ?_⟩
+  · intro i j r
+    exact scalar_eval_of_clm A sa (β i) (β j) (γ r)
+  · intro p x hx i j r
+    exact (hread p x hx (β i)).2 (β j) (γ r)
+  · intro p p' x hp hp' same i j r
+    exact congrArg (fun T => (cubicKernelCoordinatesEquiv _).symm (T (β i) (β j)) (γ r))
+      (hfiber p p' x hp hp' same)
 
 end With2100
 
 section PublicNo2100
+attribute [local instance] ordinaryFormAddGroup
 set_option backward.isDefEq.respectTransparency true
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 280000
 set_option maxHeartbeats 400000
+set_option profiler true
+set_option profiler.threshold 50
+
+attribute [local irreducible] MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
 
 /-- Evaluation-smooth version of `MaterialKernelPatch.fixed_value_direction_field`
 assembled natively without `2100` `ContinuousLinearMap.toNormedAddCommGroup`
-so downstream Schur-transport modules compile with zero norm/topology diamonds. -/
+and with the shared `ordinaryFormAddGroup` so downstream Schur-transport modules
+compile with zero norm/topology or `AddCommGroup` diamonds. -/
 theorem MaterialKernelPatch.fixed_value_direction_field_eval
     (width : lo < hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
@@ -194,22 +221,52 @@ theorem MaterialKernelPatch.fixed_value_direction_field_eval
   let Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
   let enc := cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)
   let β := Module.finBasis ℝ Cov
+  let γ := Module.finBasis ℝ C₀.ker
   obtain ⟨F, hF_sm, hF_read, hF_fiber⟩ :=
-    fixed_value_direction_eval_raw b P width spray q a ha imm hf hflag hsite β
+    fixed_value_direction_eval_scalar b P width spray q a ha imm hf hflag hsite β γ
+  let eDual (r : Fin (Module.finrank ℝ C₀.ker)) : Y := enc (γ.coord r)
+  let G (w : Parameter × ChartSpace) (i j : Fin (Module.finrank ℝ Cov)) : Y :=
+    ∑ r, F w i j r • eDual r
   let A (w : Parameter × ChartSpace) : Cov →L[ℝ] Cov →L[ℝ] Y :=
     ∑ i, (β.coord i).toContinuousLinearMap.smulRight
-      (∑ j, (β.coord j).toContinuousLinearMap.smulRight (F w i j))
+      (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))
   have hA_apply (w : Parameter × ChartSpace) (u v : Cov) :
-      A w u v = ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • F w i j := by
+      A w u v = ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • G w i j := by
     change (∑ i, (β.coord i).toContinuousLinearMap.smulRight
-        (∑ j, (β.coord j).toContinuousLinearMap.smulRight (F w i j))) u v = _
+        (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))) u v = _
     simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
       LinearMap.coe_toContinuousLinearMap', ContinuousLinearMap.smul_apply]
+  have hG_smooth (i j : Fin (Module.finrank ℝ Cov)) :
+      ContDiffOn ℝ ∞ (fun w => G w i j) P.rawSource := by
+    refine ContDiffOn.sum fun r _ => ?_
+    let sc : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (eDual r)
+    exact sc.contDiff.comp_contDiffOn (hF_sm i j r)
   have hA_smooth (u v : Cov) : ContDiffOn ℝ ∞ (fun w => A w u v) P.rawSource := by
-    have hfun : (fun w => A w u v) = fun w => ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • F w i j :=
+    have hfun : (fun w => A w u v) = fun w => ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • G w i j :=
       funext fun w => hA_apply w u v
     rw [hfun]
-    exact ContDiffOn.sum fun i _ => (ContDiffOn.sum fun j _ => (hF_sm i j).const_smul _).const_smul _
+    exact ContDiffOn.sum fun i _ => (ContDiffOn.sum fun j _ => (hG_smooth i j).const_smul _).const_smul _
+  have hG_read (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource)
+      (i j : Fin (Module.finrank ℝ Cov)) (Q : C₀.ker) :
+      enc.symm (G (p, x) i j) Q =
+        (P.varyingStressEquiv b q a ha p x hx imm Q).val.val (β i) (β j) := by
+    let e := P.varyingStressEquiv b q a ha p x hx imm
+    have hsum : enc.symm (G (p, x) i j) Q = ∑ r, F (p, x) i j r * γ.coord r Q := by
+      simp only [G, eDual, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
+        smul_eq_mul, LinearEquiv.symm_apply_apply]
+    rw [hsum]
+    calc
+      ∑ r, F (p, x) i j r * γ.coord r Q
+          = ∑ r, γ.coord r Q * (e (γ r)).val.val (β i) (β j) := by
+              refine Finset.sum_congr rfl fun r _ => ?_
+              rw [hF_read p x hx i j r, mul_comm]
+      _ = pencilAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) (β i) (β j)
+            (e (∑ r, γ.coord r Q • γ r)) := by
+              rw [map_sum, map_sum]
+              refine Finset.sum_congr rfl fun r _ => by
+                rw [map_smul, map_smul, smul_eq_mul]; rfl
+      _ = (e Q).val.val (β i) (β j) := by
+              rw [γ.sum_repr Q]; rfl
   have actual (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource) (u v : Cov) (Q : C₀.ker) :
       enc.symm (A (p, x) u v) Q =
         pencilAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) u v
@@ -218,10 +275,10 @@ theorem MaterialKernelPatch.fixed_value_direction_field_eval
     rw [hA_apply]
     simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
     calc
-      ∑ i, β.coord i u * ∑ j, β.coord j v * enc.symm (F (p, x) i j) Q
+      ∑ i, β.coord i u * ∑ j, β.coord j v * enc.symm (G (p, x) i j) Q
           = ∑ i, β.coord i u * ∑ j, β.coord j v * Bform (β i) (β j) := by
               refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u * ·) ?_
-              refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v * ·) (hF_read p x hx i j Q)
+              refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v * ·) (hG_read p x hx i j Q)
       _ = ∑ i, β.coord i u * Bform (β i) (∑ j, β.coord j v • β j) := by
               refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u * ·) ?_
               rw [map_sum]
@@ -232,8 +289,8 @@ theorem MaterialKernelPatch.fixed_value_direction_field_eval
       _ = Bform u v := by
               rw [β.sum_repr u, β.sum_repr v]
       _ = _ := rfl
-  have extRead {G H : Cov →L[ℝ] Cov →L[ℝ] Y}
-      (h : ∀ u v Q, enc.symm (G u v) Q = enc.symm (H u v) Q) : G = H :=
+  have extRead {H₁ H₂ : Cov →L[ℝ] Cov →L[ℝ] Y}
+      (h : ∀ u v Q, enc.symm (H₁ u v) Q = enc.symm (H₂ u v) Q) : H₁ = H₂ :=
     ContinuousLinearMap.ext fun u => ContinuousLinearMap.ext fun v =>
       enc.symm.injective (LinearMap.ext (h u v))
   refine ⟨A, hA_smooth, ?_, ?_, ?_⟩
@@ -264,7 +321,8 @@ theorem MaterialKernelPatch.fixed_value_direction_field_eval
     apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
     rw [hA_apply, hA_apply]
     refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u • ·) ?_
-    refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v • ·) (hF_fiber p p' x hp hp' same i j)
+    refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v • ·) ?_
+    refine Finset.sum_congr rfl fun r _ => congrArg (· • eDual r) (hF_fiber p p' x hp hp' same i j r)
 
 end PublicNo2100
 
