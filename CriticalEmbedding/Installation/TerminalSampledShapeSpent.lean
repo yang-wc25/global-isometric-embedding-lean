@@ -815,7 +815,7 @@ theorem native_funded_room_angular_field
       right := fun p => c.right (inc p)
       left := fun p => c.left (inc p)
       hessian := fun p => c.hessian (inc p)
-      face := (ContinuousLinearEquiv.contDiff center.chart).comp_contDiffOn
+      face := (center.chart.toContinuousLinearMap.contDiff).comp_contDiffOn
         ((contDiffOn_const (c := (1 : ℝ))).prodMk (smooth.2.2.2.comp track inCell))
       smoothRight := fun k => (smooth.1 k).comp track inCell
       smoothLeft := fun k => (smooth.2.1 k).comp track inCell

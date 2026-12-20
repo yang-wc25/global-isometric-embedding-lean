@@ -163,21 +163,21 @@ theorem partition (x : Model) (hx : x ∈ ctx.positive) : (∑ s : ↥ctx.templa
   exact div_self hd.ne'
 
 private theorem earlyRaw_maps (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site))
-    (buffer : ∃ K, IsCompact K ∧ ctx.ray.choose ∩ tsupport (ctx.templates.part site) ⊆ interior K ∧ K ⊆ ctx.templates.region site)
+    (K : Set (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))))
+    (hK : K ⊆ ctx.templates.region site)
     (v : (X × S) × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k)))
     (hv : v ∈ (fun w : X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k)) =>
-        ((w.1, (ctx.templates.anchor tag.val.val false).val.2), w.2)) '' buffer.choose)
+        ((w.1, (ctx.templates.anchor tag.val.val false).val.2), w.2)) '' K)
     (r : ℝ) (hr : r ∈ Icc (0 : ℝ) (ctx.facts.cell ctx.index (ctx.templates.labelAt tag.val.val false)).scale)
     (θ : NativeMarkSource 96 (ctx.facts.cell ctx.index (ctx.templates.labelAt tag.val.val false)).d)
     (hθ : θ ∈ ctx.L ctx.i₀ 1 (ctx.templates.labelAt tag.val.val false).val.val (ctx.facts.cell ctx.index (ctx.templates.labelAt tag.val.val false)).d) :
     (v, (ctx.facts.cell ctx.index (ctx.templates.labelAt tag.val.val false)).sectionPoint v + r • θ) ∈
       (ctx.facts.cell ctx.index (ctx.templates.labelAt tag.val.val false)).guard := by
   obtain ⟨w, hw, rfl⟩ := hv
-  have act := ((ctx.templates.info.2.2 site).2.2.2.2 tag false w (buffer.choose_spec.2.2 hw)).1
-  rcases hr.1.eq_or_lt with eq | pos
-  · subst r; simpa only [zero_smul, add_zero] using act.1
-  · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, sampling⟩ := act
-    exact (sampling r pos hr.2).1 hθ
+  have act := ((ctx.templates.info.2.2 site).2.2.2.2 tag false w (hK hw)).1
+  by_cases h0 : r = 0
+  · subst h0; rw [zero_smul, add_zero]; exact act.1
+  · exact (act.2.2.2.2.2.2.2.2.2.2.2.2.2 r (lt_of_le_of_ne hr.1 (Ne.symm h0)) hr.2).1 hθ
 
 private theorem earlyRaw_reg (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)) :
     let lab := ctx.templates.labelAt tag.val.val false
@@ -188,7 +188,7 @@ private theorem earlyRaw_reg (site : ↥ctx.templates.sites) (tag : ↥(ctx.temp
         ((c.left p 0, c.left p 1), c.hessian p))) c.guard := by
   intro lab c center
   have smooth := (ctx.facts.guards ctx.index lab).2.1
-  exact ((((ContinuousLinearEquiv.contDiff center.chart).comp_contDiffOn
+  exact ((((center.chart.toContinuousLinearMap.contDiff).comp_contDiffOn
       ((contDiffOn_const (c := (1 : ℝ))).prodMk smooth.2.2.2)).prodMk
     ((smooth.1 0).prodMk (smooth.1 1))).prodMk (((smooth.2.1 0).prodMk (smooth.2.1 1)).prodMk smooth.2.2.1))
 
@@ -201,8 +201,9 @@ def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)
   let b := ctx.L ctx.i₀ 1 lab.val.val c.d
   let μ₀ := ctx.μ ctx.i₀ 1 lab.val.val c.d
   letI : μ₀.IsAddHaarMeasure := ctx.haar _ _ _ _
+  letI : ProperSpace (X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) :=
+    FiniteDimensional.proper ℝ _
   let Par := X × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))
-  letI : ProperSpace Par := FiniteDimensional.proper ℝ Par
   let input := fun w : Par => ((w.1, proto), w.2)
   let padSite := ctx.ray.choose ∩ tsupport (ctx.templates.part site)
   have compactSite : IsCompact padSite := ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
@@ -217,7 +218,7 @@ def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)
   let material := fun p => ((face p, (c.right p 0, c.right p 1)), ((c.left p 0, c.left p 1), c.hessian p))
   let priced := native_radial_column_quadrature material c.guard (ctx.facts.guards ctx.index lab).1
     (ctx.earlyRaw_reg site tag) H cH b (ctx.compactBody _ _ _ _) μ₀ c.sectionPoint actual c.scale
-    (ctx.earlyRaw_maps site tag buffer)
+    (ctx.earlyRaw_maps site tag buffer.choose buffer.choose_spec.2.2)
   let raw := fun (w : Par) (hw : w ∈ buffer.choose) => priced.choose_spec.2 (input w) ⟨w, hw, rfl⟩
   And.intro buffer (And.intro priced.choose_spec.1 raw)
 
@@ -303,8 +304,11 @@ private theorem siteG_anchor (site : ↥ctx.templates.sites)
     ctx.upd ctx.V ctx.openV ctx.onD ctx.liftY ctx.test ctx.rawOn ctx.onto ctx.undo site t false ctx.y ctx.hy atSite).2.2.2.2.1
 
 private theorem siteG_face (site : ↥ctx.templates.sites) (t : ctx.siteT site) :
-    ContDiffOn ℝ ∞ (ctx.siteXi site t) (ctx.siteGuard site t) :=
-  (ContinuousLinearEquiv.contDiff (ctx.siteCenter site t).chart).comp_contDiffOn
+    ContDiffOn ℝ ∞ (ctx.siteXi site t) (ctx.siteGuard site t) := by
+  change ContDiffOn ℝ ∞
+    (fun p => (ctx.siteCenter site t).chart.toContinuousLinearMap (1, ((ctx.siteCell site t).angle ∘ ctx.siteInc site t) p))
+    (ctx.siteGuard site t)
+  exact (ctx.siteCenter site t).chart.toContinuousLinearMap.contDiff.comp_contDiffOn
     ((contDiffOn_const (c := (1 : ℝ))).prodMk
       ((ctx.facts.guards ctx.index (ctx.siteLab site t)).2.1.2.2.2.comp (ctx.siteG_track site t) (fun _ hp => hp.2)))
 
