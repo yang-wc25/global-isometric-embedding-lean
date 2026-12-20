@@ -273,8 +273,6 @@ local notation "GBread" B₁:arg sp:arg p:arg mk:arg nm:arg fr:arg hx:arg =>
 local notation "GBunits" B₁:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code
   (f:=f) (lo:=lowerₚ) (hi:=upperₚ) g radius₁ B₁
 
-include rawSmooth in
-
 section EarlyStructuredTarget
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open CriticalEmbedding.SignedPencils SignedPencilScratch Module GlobalEmbedding.Upgrade
