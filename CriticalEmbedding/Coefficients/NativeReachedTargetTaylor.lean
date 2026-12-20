@@ -120,6 +120,7 @@ theorem ReachedGaussianPartition.band_stage_offset_buffer (order j:ℕ) (C:ℝ)
       ∀s∈Icc (0:ℝ) d,(s,z-s•y)∈row.buffer := by
   intro d row z hz y hy s hs
   have ratio:d/(h₀^P.β)=h₀^(x/2-P.β):=P.growing_radius_identity hh
+  dsimp only [d] at ratio
   have center:=power_offset_collar_of_ratio (R i.val).center (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _))
     (Real.rpow_pos_of_pos hh _) (by simpa only [ratio] using fee) hz hy hs
   rw [(H₁.coefficient_damping_all_widths R E₀ order j C i a).1]
@@ -154,7 +155,7 @@ theorem materialTrackCap_iff {r L ν d:ℝ} (hr:0<r) (hL:0<L) (hd:0<d) (small:ν
   · intro limit
     have gain:d^(1-ν)≤b:=by
       rw [identity]
-      exact (mul_le_mul_right hL).mp (limit.trans_eq scale.symm)
+      exact le_of_mul_le_mul_right (limit.trans_eq scale.symm) hL
     have raised:=Real.rpow_le_rpow (Real.rpow_nonneg hd.le _) gain (inv_nonneg.mpr tpos.le)
     rwa [Real.rpow_rpow_inv hd.le tpos.ne'] at raised
 
@@ -211,7 +212,9 @@ theorem ReachedGaussianTarget.coefficient_density_spatial_price (order j:ℕ) (C
       (E₀.unitPacket_cylinder R order i a).2]
     exact mul_comm _ _
   have normP:‖proj‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun p=>by
-    simpa only [one_mul] using (le_max_right ‖p.2.1‖ ‖p.2.2‖).trans (le_max_right ‖p.1‖ ‖p.2‖))
+    change ‖p.2.2‖ ≤ 1 * ‖p‖
+    rw [one_mul, Prod.norm_def, Prod.norm_def]
+    exact (le_max_right ‖p.2.1‖ ‖p.2.2‖).trans (le_max_right ‖p.1‖ _))
   refine ⟨mul_nonneg gn bought.1,?_⟩
   intro k hk p hp
   have jet:=proj.iteratedFDerivWithin_comp_right (reg.contDiffOn (s:=univ)) uniqueDiffOn_univ
@@ -254,7 +257,9 @@ theorem ReachedGaussianPartition.admitsBand_iff (order:ℕ) {stage:ℕ}
   have dd:0<d:=Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hh _)
   have width:=materialTrackCap_iff (E₀.buffer i.val).1 (zero_lt_one.trans_le (materialCutoffBound_one G a))
     dd (physical_band_radius P band).2.1
-  rw [width,E₀.band_plan_admission R order i a P band hh,((physical_band_radius P band).2.2 h₀ hh).2]
+  have hadm:=E₀.band_plan_admission R order i a P band hh
+  dsimp only at hadm
+  rw [width,hadm,((physical_band_radius P band).2.2 h₀ hh).2]
   unfold admitsBand
   tauto
 
@@ -311,6 +316,7 @@ theorem ReachedGaussianTarget.paid_integrated_source (order j:ℕ) (C:ℝ) (i:�
   have factor_pos:0≤factor:=by
     dsimp only [factor,materialTaylorOffsetFactor]
     have hm:0≤G.law₀.real univ:=ENNReal.toReal_nonneg
+    have hv:0<(v:ℝ):=v.property
     positivity
   let env:=fun y:Model=>factor*Real.exp (-(rate/16)*‖y‖^2)
   have envInt:Integrable env:=(integrable_floor_gaussian n (div_pos positive (by norm_num : 0<(16:ℝ)))).const_mul factor
@@ -432,7 +438,7 @@ theorem ReachedGaussianTarget.frozen_material_grid_price (order j:ℕ) (C:ℝ) (
   apply grid.trans_eq
   dsimp only [budget,fee,κ]
   simp only [Finset.mul_sum,Finset.sum_mul]
-  ring
+  exact Finset.sum_congr rfl fun _ _ => by ring
 
 
 
@@ -592,8 +598,8 @@ private theorem frozenSlotTrack_zero_outside {Ω:Type*} [NormedAddCommGroup Ω] 
     frozenSlotTrack μ (cutTranslatedPacketSlot A slot ρ) k z y d=0 := by
   rw [frozenSlotTrack_eq μ compact _ (cutTranslatedPacketSlot_regular A test slot ρ)]
   have «near»:∀ᶠ t:Model in 𝓝 y,ρ•t∉tsupport A.cutoff:=
-    (continuous_id.const_smul _).continuousAt.preimage_mem_nhds
-      ((isClosed_tsupport A.cutoff).isOpen_compl.mem_nhds miss)
+    (continuous_id.const_smul ρ).continuousAt.preimage_mem_nhds
+      ((isClosed_tsupport A.cutoff).isOpen_compl.mem_nhds (show (ρ • id) y ∈ (tsupport A.cutoff)ᶜ from miss))
   have germ:(fun u:Model=>∫θ:Kθ,cutTranslatedPacketSlot A slot ρ ((θ.val,(d,z-d•y)),u) ∂μ)=ᶠ[𝓝 y]
       (fun _=>0):=by
     filter_upwards [«near»] with u hu
@@ -682,7 +688,7 @@ theorem ReachedGaussianTarget.paid_frozen_offset_global (order j:ℕ) (C:ℝ) (i
     have missing:d^ν • y∉tsupport (G.menu a).cutoff:=fun hy=>(not_le_of_gt escape) (materialCutoffBound_support G a _ hy)
     refine ⟨?_,(materialCutoffBound_one G a).trans escape.le⟩
     exact frozenSlotTrack_zero_outside G.law₀ G.compactAngle (originalPositionMenu G a row) test slot k z y d
-      (h₀^P.β) (by simpa only [←radius] using missing)
+      (h₀^P.β) (by change (h₀^P.β) • y ∉ tsupport (G.menu a).cutoff; simpa only [←radius] using missing)
   have total (y:Model):‖(v:ℝ)^k • (actual y-poly y)‖≤radiusPrice*Real.exp (-(rate/8)*‖y‖^2):=by
     rw [norm_smul,Real.norm_of_nonneg wr]
     by_cases inside:z-d•y∈K
@@ -769,10 +775,14 @@ private theorem original_slot_grid_join {B:Type} [NormedAddCommGroup B] [NormedS
   have truncate:(∑m∈physicalLatticeSites K compact step,actual (offset m))=
       (∑'m,rest (offset m))+(∑'m,poly (offset m)):=by
     rw [←rs.tsum_add ps]
-    simp only [full]
+    have hsum : (fun m => rest (offset m) + poly (offset m)) = fun m => actual (offset m) :=
+      funext fun m => full (offset m)
+    rw [hsum]
     exact (tsum_eq_sum (fun m hm=>outside m (fun h=>hm ((mem_physicalLatticeSites K compact step m).mpr h)))).symm
   have integ:(∫y:Model,actual y)=(∫y:Model,rest y)+∫y:Model,poly y:=by
-    rw [←integral_add ri pi]; simp only [full]
+    change Integrable rest volume at ri
+    rw [←integral_add ri pi]
+    simp_rw [full]
   change ‖mesh • (∑m∈physicalLatticeSites K compact step,actual (offset m))-_‖≤_
   rw [truncate,integ,smul_add]
   let a:=mesh • (∑'m,rest (offset m))
@@ -852,12 +862,15 @@ theorem ReachedGaussianTarget.fixed_center_slot_lattice_error (order j:ℕ) (C:�
   have remainder:=H₁.paid_frozen_offset_global R E₀ order j C i a cut P band rate value positive early
     test slot J q v one densityFee jointFee density joint h₀ hh bandAdmitted small z hz k hk
   have out (m:Fin n→ℤ) (miss:physicalLatticeSite (step:ℝ) m∉K):sc • actual (offset m)=0:=by
-    rw [(remainder.1 (offset m) (by simpa only [offset,offset_original_site dd.ne'] using miss)).1,smul_zero]
+    have hout : z - d • offset m ∉ K := by simpa only [offset,offset_original_site dd.ne'] using miss
+    have hzero : actual (offset m) = 0 := (remainder.1 (offset m) hout).1
+    rw [hzero,smul_zero]
   have rNN:0≤radiusPrice:=by
     have b₁:0≤radiusPrice*Real.exp (-(rate/8)*‖(0:Model)‖^2):=
       (norm_nonneg _).trans (remainder.2.1 0)
     simpa using b₁
   have fNN:0≤fee 0:=by
+    dsimp only [fee]
     simpa using (norm_nonneg _).trans (frozen.2.1 0 0)
   have envelope (y:Model):‖sc • poly y‖≤fee 0*Real.exp (-(rate/8)*‖y‖^2):=by
     rw [norm_smul,Real.norm_of_nonneg scNN]
@@ -875,14 +888,22 @@ theorem ReachedGaussianTarget.fixed_center_slot_lattice_error (order j:ℕ) (C:�
     exact (compact_param_integral_smooth G.law₀ (Subtype.val : packet.commonBody→_) continuous_subtype_val read smooth).continuous
   have grid:‖mesh • (∑'m:Fin n→ℤ,sc • poly (offset m))-∫y:Model,sc • poly y‖≤
       ((step:ℝ)/d)^Ngrid*cost:=by
-    rw [tsum_const_smul,integral_smul,smul_comm mesh sc,←smul_sub,norm_smul,Real.norm_of_nonneg scNN]
+    have hpolySumm : Summable (fun m:Fin n→ℤ=>poly (offset m)) := by
+      have hg := (exists_original_gaussian_grid_mass n (rate/4) (div_pos positive (by norm_num))).choose_spec.2
+        step d z dd fine
+      have hnorm : Summable (fun m:Fin n→ℤ=>‖poly (offset m)‖) :=
+        Summable.of_nonneg_of_le (fun _=>norm_nonneg _) (fun m=>by
+          simpa only [norm_iteratedFDeriv_zero] using frozen.2.1 0 (offset m)) (hg.1.mul_left (fee 0))
+      exact hnorm.of_norm
+    rw [hpolySumm.tsum_const_smul,integral_smul,smul_comm mesh sc,←smul_sub,norm_smul,Real.norm_of_nonneg scNN]
     apply (mul_le_of_le_one_left (norm_nonneg _) smallSC).trans
     apply (frozen.2.2 step fine).trans_eq
     dsimp [cost];ring
   have joined:=original_slot_grid_join K (isCompact_closedBall _ _) step d z dd fine
-    (rate/8) (by positivity) (fun y=>sc • actual y) (fun y=>sc • poly y) (ca.const_smul _)
-    (frozen.1.continuous.const_smul _) radiusPrice (fee 0) _ rNN fNN
-    (fun y=>by rw [←smul_sub];exact remainder.2.1 y) envelope out grid
+    (rate/8) (by positivity) (fun y=>sc • actual y) (fun y=>sc • poly y)
+    ((continuous_const_smul sc).comp ca)
+    ((continuous_const_smul sc).comp frozen.1.continuous) radiusPrice (fee 0) _ rNN fNN
+    (fun y=>by rw [←smul_sub sc (actual y) (poly y)]; exact remainder.2.1 y) envelope out grid
   let H:=fun p₁:Model×Model=>∫θ:packet.commonBody,Fcut ((θ.val,(d,p₁.1)),p₁.2) ∂G.law₀
   let TJ:=frozenSiteTensor H k
   have fixed (c₁:Model):TJ (c₁,siteOffset d z c₁)=d^k • jet c₁:=
@@ -957,18 +978,18 @@ theorem ReachedGaussianTarget.paid_frozen_lattice_taylor (order j:ℕ) (C:ℝ) (
   intro m hm
   let source:=physicalLatticeSite (step:ℝ) m
   have src:source∈K:=(mem_physicalLatticeSites K compact step m).mp hm
-  have rec:z-d•offset m=source:=offset_original_site dd.ne' z source
+  have hrec:z-d•offset m=source:=offset_original_site dd.ne' z source
   have reg:ContDiff ℝ ∞ Fcut:=cutTranslatedPacketSlot_regular _ test slot _
   have atSite:frozenSlotTrack G.law₀ Fcut k z (offset m) d=read m:=by
     let sampled:=fun t₁:Model×Model=>∫θ:packet.commonBody,Fcut ((θ.val,(d,t₁.1)),t₁.2) ∂G.law₀
     calc
       _=frozenSiteTensor sampled k (source,offset m):=by
-        simpa only [rec,frozenSiteTensor,sampled] using
+        simpa only [hrec,frozenSiteTensor,sampled] using
           (frozenSlotTrack_eq G.law₀ G.compactAngle Fcut reg k z (offset m) d)
       _=read m:=(frozenSiteTensor_physical sampled ⟨d,dd⟩ k source z).symm
   rw [norm_smul,Real.norm_of_nonneg (pow_nonneg v.property.le _),←atSite]
   exact H₁.paid_frozen_offset_taylor R E₀ order j C i a cut P band rate value positive early
-    test slot J q v one densityFee jointFee density joint h₀ hh bandAdmitted z hz k hk (offset m) (rec.symm ▸ src)
+    test slot J q v one densityFee jointFee density joint h₀ hh bandAdmitted z hz k hk (offset m) (hrec.symm ▸ src)
 
 
 theorem ReachedGaussianTarget.paid_integrated_source_from_center (order j:ℕ) (C:ℝ) (i:↥E₀.labels)
@@ -1016,7 +1037,8 @@ theorem ReachedGaussianTarget.paid_integrated_source_from_center (order j:ℕ) (
   have fnn:0≤materialTaylorOffsetFactor ν rate q:=by dsimp only [materialTaylorOffsetFactor]; positivity
   have intnn:0≤∫y:Model,Real.exp (-(rate/16)*‖y‖^2):=integral_nonneg (fun _=>(Real.exp_pos _).le)
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-    (mul_le_mul_of_nonneg_right (add_le_add le_rfl massBound) bnn) fnn) (by positivity)) intnn
+    (mul_le_mul_of_nonneg_right (add_le_add le_rfl massBound) bnn) fnn)
+    (pow_nonneg (div_nonneg (Real.sqrt_nonneg _) v.property.le) _)) intnn
 
 
 
@@ -1061,7 +1083,7 @@ theorem ReachedGaussianTarget.paid_taylor_row (order j:ℕ) (C:ℝ) (i:↥E₀.l
   have massTerm:0≤∫y:Model,Real.exp (-(rate/4)*‖y‖^2):=integral_nonneg fun _=>(Real.exp_pos _).le
   have greater:=div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-      (mul_le_mul_of_nonneg_right (add_le_add le_rfl hMass) bpos.le) (Real.exp_pos _).le) massTerm)
+      (mul_le_mul_of_nonneg_right (add_le_add (le_refl (1:ℝ)) hMass) bpos.le) (Real.exp_pos (1+1/rate)).le) massTerm)
     (pow_nonneg v.property.le l)
   exact ⟨atWidth.1,atWidth.2.1.trans greater,fun k hk z hz=>(atWidth.2.2 k hk z hz).trans greater⟩
 
