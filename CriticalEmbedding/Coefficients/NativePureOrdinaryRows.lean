@@ -45,8 +45,6 @@ local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 section PureOrdinaryComplement
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 open Module Matrix GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.SignedPencils.P04
 open scoped ComplexOrder
@@ -117,10 +115,7 @@ private theorem ordinary_complementary_section
     let f:K→L[ℝ]ℝ:=∑i:Fin 2,v i • (ContinuousLinearMap.proj i).comp extract.toContinuousLinearMap
     refine ⟨f,funext fun i↦?_⟩
     change f (q i)=v i
-    simp only [f,_root_.sum_apply,_root_.smul_apply,ContinuousLinearMap.comp_apply,
-      LinearMap.coe_toContinuousLinearMap',ContinuousLinearMap.proj_apply,recover,
-      Pi.single_apply,smul_eq_mul,Fin.sum_univ_two]
-    fin_cases i <;> simp
+    fin_cases i <;> simp [f,recover,Fin.sum_univ_two]
   have included:symbol.range≤read.ker:=by
     rintro _ ⟨v,rfl⟩
     exact LinearMap.mem_ker.mpr (funext fun i↦left v i)
@@ -134,22 +129,63 @@ private theorem ordinary_complementary_section
     have h₂:=read.finrank_range_add_finrank_ker
     omega
   let bRng := Module.Basis.ofVectorSpace ℝ ↥symbol.range
-  let select : ↥symbol.range →ₗ[ℝ] V := bRng.constr ℝ (fun i => (i.val.property).choose)
+  let select : ↥symbol.range →ₗ[ℝ] V := bRng.constr ℝ (fun i => (bRng i).property.choose)
   have hr : symbol.rangeRestrict.comp select = LinearMap.id :=
     bRng.ext (fun i => by
       simp only [LinearMap.comp_apply, LinearMap.id_apply, select, Module.Basis.constr_basis]
-      exact Subtype.ext (i.val.property).choose_spec)
-  let T:StrongDual ℝ K→L[ℝ]V:=(select.comp symbol.range.subtype.leftInverse).toContinuousLinearMap
+      exact Subtype.ext (bRng i).property.choose_spec)
+  let backRng : StrongDual ℝ K →ₗ[ℝ] ↥symbol.range := LinearMap.leftInverse (f := symbol.range.subtype)
+  let T : StrongDual ℝ K →L[ℝ] V := (select.comp backRng).toContinuousLinearMap
   refine ⟨T,fun f↦⟨fun h↦?_,fun h i↦?_⟩⟩
   · have hf:f∈symbol.range:=by rw [eq]; exact LinearMap.mem_ker.mpr (funext h)
     let u:symbol.range:=⟨f,hf⟩
     have back:=LinearMap.leftInverse_apply_of_inj symbol.range.ker_subtype u
     have choice:symbol.rangeRestrict (select u)=u:=DFunLike.congr_fun hr u
-    change symbol (select (symbol.range.subtype.leftInverse f))=f
-    rw [show symbol.range.subtype.leftInverse f=u from back]
+    change symbol (select (backRng f))=f
+    rw [show backRng f=u from back]
     exact congrArg Subtype.val choice
   · rw [←h]
     exact left (T f) i
+
+/-- Polymorphic Schwartz postcomposition via a linear map on finite-dimensional
+normed spaces, avoiding `ContinuousLinearMap.topologicalSpace` vs norm-topology
+diamonds on `StrongDual` / `→L[ℝ]`. -/
+private def postcompLinear {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (T : E →ₗ[ℝ] F) :
+    SchwartzMap Model E →L[ℝ] SchwartzMap Model F :=
+  SchwartzMap.postcompCLM T.toContinuousLinearMap
+
+private theorem postcompLinear_apply {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (T : E →ₗ[ℝ] F)
+    (f : SchwartzMap Model E) (y : Model) : postcompLinear T f y = T (f y) := by
+  simp [postcompLinear, SchwartzMap.postcompCLM_apply]
+
+/-- Polymorphic cutoff-to-Schwartz conversion, avoiding `HasCompactSupport`
+topology diamonds on `StrongDual`. -/
+private theorem compact_smul_to_schwartz {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (O : Set Model) (op : IsOpen O) (c : Model) (d : ℝ) (hd : 0 < d)
+    (g : Model → F) (hg : ContDiffOn ℝ ∞ g O)
+    (χ : Model → ℝ) (smooth : ContDiff ℝ ∞ χ) (compact : HasCompactSupport χ)
+    (support : tsupport χ ⊆ O) :
+    ∃ f : SchwartzMap Model F, ∀ y, f y = (1/2 : ℝ) • (χ (c + d • y) • g (c + d • y)) := by
+  let div : Model ≃L[ℝ] Model :=
+    { toLinearEquiv := {
+        toFun := fun x ↦ d • x, invFun := fun x ↦ d⁻¹ • x,
+        left_inv := fun x ↦ by simp [smul_smul, hd.ne'],
+        right_inv := fun x ↦ by simp [smul_smul, hd.ne'],
+        map_add' := fun x y ↦ smul_add _ _ _, map_smul' := fun a x ↦ smul_comm _ _ _ }
+      continuous_toFun := by fun_prop
+      continuous_invFun := by fun_prop }
+  let cut := fun x ↦ χ x • g x
+  have global : ContDiff ℝ ∞ cut := ground_cut_extension O op g hg χ smooth support
+  have finite : HasCompactSupport cut := compact.of_isClosed_subset (isClosed_tsupport _)
+    (closure_minimal (fun x hx ↦ subset_tsupport χ (fun h ↦ hx (by simp [cut, h]))) (isClosed_tsupport χ))
+  let f : SchwartzMap Model F :=
+    (1/2 : ℝ) • SchwartzMap.compCLMOfContinuousLinearEquiv ℝ div
+      (SchwartzMap.compSubConstCLM ℝ (-c) (finite.toSchwartzMap global))
+  refine ⟨f, fun y ↦ ?_⟩
+  change (1/2 : ℝ) • (χ (d • y - -c) • g (d • y - -c)) = _
+  rw [sub_neg_eq_add, add_comm (d • y) c]
 
 /-- The complement of the two transported stresses is precisely the image of
 the original ordinary symbol. The same section solves the real and imaginary
@@ -174,7 +210,7 @@ theorem MaterialHaarRoom.pure_draw_complementary_section
         (∀y i,r y (q i)=0)→(∀y i,s y (q i)=0)→
         ∃a b:SchwartzMap Model (StrongDual ℝ Model),
           (∀y,(-m) • M₀ (b y)=r y ∧ m • M₀ (a y)=s y) ∧
-          a=m⁻¹ • SchwartzMap.postcompCLM T s ∧ b=(-m⁻¹) • SchwartzMap.postcompCLM T r := by
+          a=m⁻¹ • postcompLinear T.toLinearMap s ∧ b=(-m⁻¹) • postcompLinear T.toLinearMap r := by
   intro field pt ξ C M₀ physical q corank
   have independent:LinearIndependent ℝ q:=ordinary_left_stresses_independent N₁.stress (N₁.metric c)
     P.basis C (fderiv ℝ N₁.row c) ξ (field.angular.right pt) (field.angular.left pt)
@@ -187,9 +223,9 @@ theorem MaterialHaarRoom.pure_draw_complementary_section
     (fun v i↦(physical.2.1 i).2 v) square corank
   refine ⟨T,ht,?_⟩
   intro m hm r s hr hs
-  refine ⟨m⁻¹ • SchwartzMap.postcompCLM T s,(-m⁻¹) • SchwartzMap.postcompCLM T r,?_,rfl,rfl⟩
+  refine ⟨m⁻¹ • postcompLinear T.toLinearMap s,(-m⁻¹) • postcompLinear T.toLinearMap r,?_,rfl,rfl⟩
   intro y
-  constructor <;> simp [SchwartzMap.postcompCLM_apply,map_smul,smul_smul,hm,
+  constructor <;> simp [postcompLinear_apply,map_smul,smul_smul,hm,
     (ht _).mp (hr y),(ht _).mp (hs y)]
 
 end PureOrdinaryComplement
@@ -197,8 +233,6 @@ end PureOrdinaryComplement
 #print axioms MaterialHaarRoom.pure_draw_complementary_section
 
 section PureOrdinaryAllRows
-
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open Module Matrix Manifold IsManifold GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.Convergence
@@ -242,22 +276,19 @@ theorem MaterialHaarRoom.quartic_full_kernel_source
   let im:=fun z↦integerFeedbackStressRead N₁.stress ((H (-word) z).2-(H word z).2)
   have reSmooth:ContDiffOn ℝ ∞ re O:=(integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
     ((binary word).fst.add (binary (-word)).fst)
-  have imSmooth:ContDiffOn ℝ ∞ im O:=(integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
-    ((binary (-word)).snd.sub (binary word).snd)
+  have imSmooth:ContDiffOn ℝ ∞ im O:=by
+    have hsub:im=fun z↦integerFeedbackStressRead N₁.stress (H (-word) z).2 -
+        integerFeedbackStressRead N₁.stress (H word z).2 :=
+      funext fun z↦map_sub (integerFeedbackStressRead N₁.stress) _ _
+    rw [hsub]
+    exact ((integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn (binary (-word)).snd).sub
+      ((integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn (binary word).snd)
   have projections:=contDiffOn_metricKernelProjection N₁.metric N₁.row N₁.metricSmooth N₁.rowSmooth
     N₁.positive N₁.onto
   have inDomain:O⊆N₁.domain:=fun _ hx↦P.inDomain hx.1
   let embed:((N₁.row c).ker)→L[ℝ]Vg:=(N₁.row c).ker.subtypeL
   let sections:=fun x↦(metricKernelProjection (N₁.metric x) (N₁.row x)).comp embed
   have sectionsSmooth:ContDiffOn ℝ ∞ sections O:=(projections.mono inDomain).clm_comp contDiffOn_const
-  let div:Model≃L[ℝ]Model:=
-    { toLinearEquiv := {
-        toFun:=fun x↦d • x, invFun:=fun x↦d⁻¹ • x,
-        left_inv:=fun x↦by simp [smul_smul,hd.ne'],
-        right_inv:=fun x↦by simp [smul_smul,hd.ne'],
-        map_add':=fun x y↦smul_add _ _ _, map_smul':=fun a x↦smul_comm _ _ _ }
-      continuous_toFun:=by fun_prop
-      continuous_invFun:=by fun_prop }
   let R:Model→Model:=(chart:M→Model) ∘ (chart.symm:Model→M)
   have localId {x:Model} (hx:x∈chart.target):R=ᶠ[𝓝 x] id:=
     Filter.eventually_of_mem (chart.open_target.mem_nhds hx) (fun z hz↦chart.right_inv hz)
@@ -273,17 +304,12 @@ theorem MaterialHaarRoom.quartic_full_kernel_source
   have make (σ:Model→StrongDual ℝ Vg) (regular:ContDiffOn ℝ ∞ σ O):
       ∃f:SchwartzMap Model (StrongDual ℝ (N₁.row c).ker),∀y q,let x:=c+d • y
         f y q=χ x*(σ x (sections x q))/2:=by
-    let cut:=fun x↦χ x • (σ x).comp (sections x)
-    have global:ContDiff ℝ ∞ cut:=ground_cut_extension O op _
-      (regular.clm_comp sectionsSmooth) χ smooth support
-    have finite:HasCompactSupport cut:=compact.of_isClosed_subset (isClosed_tsupport _)
-      (closure_minimal (fun x hx↦subset_tsupport χ (fun h↦hx (by simp [cut,h]))) (isClosed_tsupport χ))
-    let f:SchwartzMap Model (StrongDual ℝ (N₁.row c).ker):=
-      (1/2:ℝ) • SchwartzMap.compCLMOfContinuousLinearEquiv ℝ div
-        (SchwartzMap.compSubConstCLM ℝ (-c) (finite.toSchwartzMap global))
+    obtain ⟨f,hf⟩:=compact_smul_to_schwartz (n:=n) O op c d hd
+      (fun x↦(σ x).comp (sections x)) (regular.clm_comp sectionsSmooth) χ smooth compact support
     refine ⟨f,fun y q↦?_⟩
-    change (1/2:ℝ)*(χ (d • y- -c)*(σ _ (sections _ q)))=_
-    rw [sub_neg_eq_add,add_comm (d • y) c];ring
+    have hq:=congrArg (fun L:StrongDual ℝ (N₁.row c).ker↦L q) (hf y)
+    simpa only [ContinuousLinearMap.smul_apply,ContinuousLinearMap.comp_apply,smul_eq_mul] using
+      hq.trans (by ring)
   obtain ⟨r,hr⟩:=make re reSmooth
   obtain ⟨s,hs⟩:=make im imSmooth
   refine ⟨r,s,?_⟩
@@ -411,10 +437,10 @@ theorem MaterialHaarRoom.pure_quartic_complete_rows
   obtain ⟨r,s,actual⟩:=P.quartic_full_kernel_source c he ka kb kc ia ib ic sa sb sc
     χ smooth compact support label harmonic grade d hd
   let G:=P.ordinaryKernelAction j c t m A B
-  let re:(K→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ K:=(ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
-  let im:(K→L[ℝ]ℂ)→L[ℝ]StrongDual ℝ K:=(ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
-  let er:=r-SchwartzMap.postcompCLM re G
-  let ei:=s-SchwartzMap.postcompCLM im G
+  let re := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.reCLM
+  let im := (ContinuousLinearMap.compL ℝ K ℂ ℝ) Complex.imCLM
+  let er := r - postcompLinear re.toLinearMap G
+  let ei := s - postcompLinear im.toLinearMap G
   have readings (i:Fin 2) (y:Model):G y (q i)=
       ((r y (q i):ℝ):ℂ)+Complex.I*((s y (q i):ℝ):ℂ):=by
     have col:=ordinaryColumnsOnKernel_read N₁.stress (N₁.metric c) P.basis (N₁.row c) (fderiv ℝ N₁.row c)
@@ -425,17 +451,21 @@ theorem MaterialHaarRoom.pure_quartic_complete_rows
       ordinaryFullRow_read,ContinuousLinearMap.comp_apply,(show ∀v:ℂ,Complex.conjCLE v=conj v from fun _↦rfl),fun k↦(col k i).1,fun k↦(col k i).2]
     rw [h,data.1,data.2];push_cast;ring
   obtain ⟨_,_,right⟩:=P.pure_draw_complementary_section j c hc t corank
+  have her (y:Model) (test:K) : er y test = r y test - (G y test).re := by
+    simp [er, postcompLinear_apply, re]
+  have hei (y:Model) (test:K) : ei y test = s y test - (G y test).im := by
+    simp [ei, postcompLinear_apply, im]
   have eR (y:Model) (i:Fin 2):er y (q i)=0:=by
-    change r y (q i)-(G y (q i)).re=0
-    simp [readings]
+    rw [her]; simp [readings]
   have eI (y:Model) (i:Fin 2):ei y (q i)=0:=by
-    change s y (q i)-(G y (q i)).im=0
-    simp [readings]
+    rw [hei]; simp [readings]
   obtain ⟨a,b,back,_,_⟩:=right m hm'.ne' er ei eR eI
   refine ⟨A,B,a,b,?_⟩
   intro y test x v
   have br:=DFunLike.congr_fun (back y).1 test
   have bi:=DFunLike.congr_fun (back y).2 test
+  rw [her] at br
+  rw [hei] at bi
   change (-m)*(M₀ (b y) test)=r y test-(G y test).re at br
   change m*(M₀ (a y) test)=s y test-(G y test).im at bi
   obtain ⟨realPart,imagPart⟩:=actual y test
@@ -753,7 +783,7 @@ theorem ordinaryOffsetOperator_cut_column
         (d : ℂ) * f y * (mixedStressCovector j (fderiv ℝ χ x) β (k x) : ℂ)) := by
   intro x z packet symbol dir Γ phase cut speed
   let v := contractionKernelCovectorOperator j.toLinearMap β (k x)
-  have hdz := ((hasFDerivAt_id x).sub_const c).const_smul (d⁻¹ : ℝ)
+  have hdz := ((hasFDerivAt_id (𝕜 := ℝ) x).sub_const c).const_smul (d⁻¹ : ℝ)
   have restored : z x = y := by simp [z,x,smul_smul,hd]
   have hprofile := (f.smooth'.differentiable (by simp)).differentiableAt.hasFDerivAt.comp x hdz
   have hcut := Complex.ofRealCLM.hasFDerivAt.comp x cut.hasFDerivAt
@@ -1150,8 +1180,8 @@ theorem exists_ordinary_cut_complement_drift_price
           contractionKernelCovectorEval (j v) l := rfl
     have coords := congrArg (fun l : StrongDual ℝ Model ↦
       ξ (contractionKernelCovectorOperator j.toLinearMap l v)) (primaryDerivative_coordinates (a z))
-    simpa only [L,e,mixedStressCovector_apply,heval,map_sum,map_smul,Finset.sum_apply,
-      _root_.smul_apply,smul_eq_mul,mul_comm] using coords
+    simpa only [L,e,mixedStressCovector_apply,map_sum,map_smul,LinearMap.sum_apply,
+      LinearMap.smul_apply,heval,smul_eq_mul,mul_comm] using coords
   have eq : (fun z ↦ χ (x z) * mixedStressCovector j ξ (a z) (P (x z) q.val-q.val)) =
       fun z ↦ ∑ i, term i z := by
     funext z
@@ -1263,8 +1293,13 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     ia ib ic sa sb sc w grade
   have sr : ContDiffOn ℝ ∞ re Ω := (integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
     ((binary label).fst.add (binary (-label)).fst)
-  have si : ContDiffOn ℝ ∞ im Ω := (integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn
-    ((binary (-label)).snd.sub (binary label).snd)
+  have si : ContDiffOn ℝ ∞ im Ω := by
+    have hsub : im = fun z ↦ integerFeedbackStressRead N₁.stress (H (-label) z).2 -
+        integerFeedbackStressRead N₁.stress (H label z).2 :=
+      funext fun z ↦ map_sub (integerFeedbackStressRead N₁.stress) _ _
+    rw [hsub]
+    exact ((integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn (binary (-label)).snd).sub
+      ((integerFeedbackStressRead N₁.stress).contDiff.comp_contDiffOn (binary label).snd)
   let path := (chart : M → Model) ∘ (chart.symm : Model → M)
   have same (z : Model) (hz : z ∈ Ω) : rows.1 z = source z • re z ∧ rows.2 z = source z • im z := by
     have eq : path =ᶠ[𝓝 z] id := Filter.eventually_of_mem (chart.open_target.mem_nhds hz.2) fun y hy ↦ chart.right_inv hy
@@ -1289,7 +1324,7 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ rows.1 rows.2 N₁.frame str
     op inter_subset_right compactχ insideχ Subset.rfl outside frequency regularχ.contDiffOn smoothR smoothI geo
   refine ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,?_,?_⟩
-  · simpa only [Int.cast_ofNat] using solve
+  · simpa only [sym,rows,label,Int.cast_ofNat] using solve
   · intro z hz u w v k cov strain
     have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
       (geo.smooth.contDiffAt (op.mem_nhds hz))

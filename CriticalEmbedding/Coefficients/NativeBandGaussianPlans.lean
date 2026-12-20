@@ -478,6 +478,7 @@ end MixedCutoffDerivativeBounds
 section FixedGaussianPrice
 
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary CriticalEmbedding.Convergence Metric
+open scoped NativeRadialOperators
 
 /-- All marks in the compact physical parameter set share one
 prefactor for the uncut spatial reader and the full growing-cut error.
@@ -512,6 +513,8 @@ def groundParameterPrice (rate cap:ℝ) (positive:0<rate) (ν:ℝ) (posν:0<ν)
     (test:Fin n) (slot:(Model×Model)⊕Option Model) (order q:ℕ) : ℝ :=
   (ground_parameter_slot_prices rate cap positive ν posν test slot order q).choose
 
+end FixedGaussianPrice
+
 
 
 
@@ -537,14 +540,21 @@ private theorem sheetVector_smooth (a j:Fin m₀) :
 private def sheetSigned (a:Fin m₀) : Set (MaterialSelectorHost V n m₀) :=
   {p | ∀u:Model,u≠0→∃j,0< inner ℝ (sheetVector a p j) u}
 
-private theorem sheetSigned_open (a:Fin m₀) : IsOpen (sheetSigned (n:=n) (V:=V) a) := by
+private theorem isOpen_of_nhds_subset {H : Type*} [NormedAddCommGroup H] {s : Set H}
+    (h : ∀ p ∈ s, ∃ W, IsOpen W ∧ p ∈ W ∧ W ⊆ s) : IsOpen s :=
+  isOpen_iff_mem_nhds.mpr fun p hp => by
+    obtain ⟨W, op, here, sub⟩ := h p hp
+    exact Filter.mem_of_superset (op.mem_nhds here) sub
+
+private theorem sheetSigned_open (a:Fin m₀) :
+    @IsOpen (MaterialSelectorHost V n m₀) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      (sheetSigned (n:=n) (V:=V) a) := by
   letI : Nonempty (Fin m₀):=⟨a⟩
-  apply isOpen_iff_mem_nhds.mpr
-  intro p hp
+  refine isOpen_of_nhds_subset fun p hp => ?_
   obtain ⟨W,op,here,_,_,_,_,_,signed⟩:=exists_nativeMean_signed_window univ isOpen_univ
     (sheetVector (n:=n) (V:=V) a) (fun j=>(sheetVector_smooth a j).contDiffOn)
     p (mem_univ p) hp
-  exact Filter.mem_of_superset (op.mem_nhds here) (fun z hz=>signed z hz)
+  exact ⟨W,op,here,fun z hz=>signed z hz⟩
 
 def materialSelectorBody (a:Fin m₀) (M₀ γ:ℝ) : Set (MaterialSelectorHost V n m₀) :=
   {p | ‖p‖≤M₀ ∧ ∀u:Model,‖u‖=1→∃j,γ≤ inner ℝ (sheetVector a p j) u}
@@ -613,6 +623,33 @@ def materialSheetJetFee (V:Type) [NormedAddCommGroup V] [NormedSpace ℝ V] [Fin
     (n m:ℕ) (M₀ γ:ℝ) (positive:0<γ) (J:ℕ) : ℝ :=
   (exists_material_sheet_jet_fee V n m M₀ γ positive J).choose
 
+private theorem weighted_jet_comp_apply_aux
+    {H W : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {O : Set H} {U Z : Set Model} (openO : IsOpen O) (openU : IsOpen U) (inside : Z ⊆ U)
+    (reader : H → (ℝ × W →L[ℝ] ℝ)) (sReader : ContDiffOn ℝ ∞ reader O)
+    (raw : Model → H) (sRaw : ContDiffOn ℝ ∞ raw U) (into : MapsTo raw U O)
+    (v : {s : ℝ // 0 < s}) (J : ℕ) (A slow targetFee base : ℝ)
+    (hA : 0 ≤ A) (one : 1 ≤ slow)
+    (outer : ∀ j ≤ J, ∀ x ∈ Z, ‖iteratedFDeriv ℝ j reader (raw x)‖ ≤ A)
+    (rawFee : WeightedJetBound J v Z raw slow)
+    (target : Model → W) (smooth : ContDiffOn ℝ ∞ target U)
+    (paid : WeightedJetBound J v Z target targetFee) :
+    WeightedJetBound J v Z (fun z => reader (raw z) (base, target z))
+      (2^J * ((J.factorial : ℝ) * A * slow^J) * max ‖base‖ targetFee) := by
+  have slowNN : 0 ≤ slow := zero_le_one.trans one
+  have rd : WeightedJetBound J v Z (reader ∘ raw) ((J.factorial : ℝ) * A * slow^J) := by
+    refine ⟨by positivity, ?_⟩
+    intro k hk x hx
+    exact ground_composite_jet_on reader raw x J k hk openO openU (inside hx) into
+      sReader sRaw v.property one
+      (fun j hj => outer j (hj.trans hk) x hx)
+      (fun j _ hj => rawFee.2 j (hj.trans hk) x hx)
+  exact weighted_jet_apply (reader ∘ raw) (fun z => (base, target z)) openU
+    (sReader.comp sRaw into) (contDiffOn_const.prodMk smooth) inside v J rd
+    (weighted_jet_pair (fun _ : Model => base) target openU contDiffOn_const smooth inside v J
+      (weighted_jet_constant base Z v J) paid)
+
 /-- A single early compact configuration price pays each scalar source.
 The later target enters linearly, including at positive grades where the
 leading scalar is zero. -/
@@ -626,24 +663,12 @@ theorem material_sheet_weight_jets (a:Fin m₀) (M₀ γ:ℝ) (positive:0<γ) (J
     WeightedJetBound J v Z (fun z=>materialSheetReader a (raw z) (base,target z))
       (2^J*((J.factorial:ℝ)*materialSheetJetFee V n m₀ M₀ γ positive J*slow^J)*
        max ‖base‖ targetFee) := by
-  let A:=materialSheetJetFee V n m₀ M₀ γ positive J
-  have price:=(exists_material_sheet_jet_fee V n m₀ M₀ γ positive J).choose_spec
-  have Apos:0<A:=price.1
-  have slowNN:0≤slow:=zero_le_one.trans one
-  have into:MapsTo raw U (sheetSigned a):=fun z hz=>materialSelectorBody_signed a M₀ γ positive (body hz)
-  have rd:WeightedJetBound J v Z (materialSheetReader a ∘ raw) ((J.factorial:ℝ)*A*slow^J):=by
-    refine ⟨by positivity,?_⟩
-    intro k hk x hx
-    exact ground_composite_jet_on (materialSheetReader a) raw x J k hk (sheetSigned_open a) op (inside hx) into
-      (materialSheetReader_smooth a) regular v.property one
-      (fun j hj=>price.2 a j (hj.trans hk) _ (body (inside hx)))
-      (fun j _ hj=>rawFee.2 j (hj.trans hk) x hx)
-  have smoothComp : ContDiffOn ℝ ∞ (materialSheetReader a ∘ raw) U :=
-    (materialSheetReader_smooth a).comp regular into
-  have argBound := weighted_jet_pair (fun _:Model=>base) target op contDiffOn_const smooth inside v J
-    (weighted_jet_constant base Z v J) paid
-  exact weighted_jet_apply (materialSheetReader a ∘ raw) (fun z=>(base,target z)) op
-    smoothComp (contDiffOn_const.prodMk smooth) inside v J rd argBound
+  have price := (exists_material_sheet_jet_fee V n m₀ M₀ γ positive J).choose_spec
+  have into : MapsTo raw U (sheetSigned a) := fun z hz => materialSelectorBody_signed a M₀ γ positive (body hz)
+  exact weighted_jet_comp_apply_aux (sheetSigned_open a) op inside (materialSheetReader a)
+    (materialSheetReader_smooth a) raw regular into v J
+    (materialSheetJetFee V n m₀ M₀ γ positive J) slow targetFee base price.1.le one
+    (fun j hj x hx => price.2 a j hj _ (body (inside hx))) rawFee target smooth paid
 
 
 /-- The finite early label bound pays every active subset, even though
@@ -667,6 +692,11 @@ def materialReaderCoordinates (A:Model≃L[ℝ]Model) (p:MaterialSelectorHost V 
   fun a=>((p a).1,A.toContinuousLinearMap.comp (p a).2.1,(p a).2.2)
 
 end ScalarSheetPrices
+
+section FixedGaussianPriceTail
+
+open _root_.CriticalEmbedding.Endpoint GaussianPrimary CriticalEmbedding.Convergence Metric
+open scoped NativeRadialOperators
 
 /-- Pull both the uncut tensor and its growing-cut remainder through
 one joint parameter map at the original offset. Only positive-order
@@ -904,5 +934,5 @@ theorem normalized_density_jets {X:Type*} [NormedAddCommGroup X] [NormedSpace �
     _ = ((v:ℝ)^k*‖iteratedFDeriv ℝ k f x‖)/gain:=by ring
     _ ≤ 1:=(div_le_one gp).mpr ((paid.2 k hk x hx).trans (le_max_right _ _))
 
-end FixedGaussianPrice
+end FixedGaussianPriceTail
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
