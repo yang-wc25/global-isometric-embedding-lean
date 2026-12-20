@@ -88,6 +88,32 @@ private theorem smallTotalOfReadingSquare {d₀ : ReadingSquare} [T2Space d₀.P
       (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
     offA iso closed lower below k
 
+/-- Specialize the large total Thom isomorphism directly from the
+`ReadingSquare` and calibrated large family so `chainMap` and
+`fullRoomOperator` are never unfolded downstream. -/
+private theorem largeTotalOfReadingSquare {d₀ : ReadingSquare} [T2Space d₀.Q]
+    (readsA : d₀.readA) {W : Type} {hW : Preorder W}
+    {B : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (d₀.q y.val)}
+    {Eb : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w))}
+    (rightReads : Calibrated d₀.υ d₀.H d₀.q d₀.k d₀.v B nb Eb)
+    (edgeB : ∀ i j (h : @LE.le W hW.toLE i j),
+      Comparison (upperEdge d₀.υ d₀.H B Eb h) (lowerEdge d₀.υ d₀.H B Eb h))
+    (offB : ∀ w (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.υ d₀.H (B w)) k))
+    (E_alt : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w)))
+    (hE : Eb = E_alt)
+    (iso : ∀ w j, IsIso (homologyMap (NormalCycleTruncation.chainMap (E_alt w)) j))
+    (openGood : IsOpen d₀.H)
+    (lower : letI := hW; RelativeCarrierResolution.BadLower (M := d₀.Q) d₀.H (NestedThomTargetLifts.rooms d₀.υ B))
+    (fills : letI := hW; RelativeCarrierResolution.FillsBelow (M := d₀.Q) d₀.H (NestedThomTargetLifts.rooms d₀.υ B) d₀.k)
+    (k : ℕ) :
+    IsIso (homologyMap (largeThomMapOfReadingSquare readsA rightReads edgeB offB) k) := by
+  letI := hW
+  subst hE
+  exact NestedThomTargetLifts.elected_evaluation_isIso (M := d₀.Q) (c := d₀.k) d₀.υ d₀.H B
+    d₀.involB d₀.freeB Eb edgeB offB iso openGood lower fills k
+
 end
 
 /-- Join the subcritical degrees to the shifted range without rewriting geometric data. -/
@@ -230,9 +256,9 @@ local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) 
 local notation "readsS" => small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
+local notation "cal₂" => fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "smMap" => smallThomMapOfReadingSquare readsS getM offS
-local notation "lgMap" => NestedThomEvaluation.chainMap υ trueGood fullN (fullFlip_squared full μ)
-  (fullFlip_free full μ) ent₂ rs₂ off₂
+local notation "lgMap" => largeThomMapOfReadingSquare readsS cal₂ rs₂ off₂
 
 /-- The small total map uses the same calibrated entries on every linked
 rectangle and the original open good subset of the retained sphere. -/
@@ -254,8 +280,7 @@ theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap smMa
 local normal product is the very operator used by the linked square. -/
 theorem large_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap lgMap k) := by
   letI : T2Space (TopCat.of remaining) := inferInstanceAs (T2Space ↥remaining)
-  exact NestedThomTargetLifts.elected_evaluation_isIso (I := JJ) (M := TopCat.of remaining) (c := cDim) υ trueGood fullN
-    (fullFlip_squared full μ) (fullFlip_free full μ) ent₂ rs₂ off₂
+  exact largeTotalOfReadingSquare readsS cal₂ rs₂ off₂ ent₂ (funext fun _ => rfl)
     (fun i j => fullRoomOperator_chain_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hs metric hn inj η frames P₀ S i j)
     (fullEnergyRelative_open (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames)

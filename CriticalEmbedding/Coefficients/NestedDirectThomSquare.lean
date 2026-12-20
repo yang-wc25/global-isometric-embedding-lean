@@ -196,7 +196,7 @@ def directElectedThomSquare {X Y M P : TopCat.{0}}
 
 /-- The reindexed small elected Thom chain map read directly from a
 `ReadingSquare` without unfolding `packetA`. -/
-abbrev smallThomMapOfReadingSquare {d₀ : ReadingSquare}
+def smallThomMapOfReadingSquare {d₀ : ReadingSquare}
     (readsA : d₀.readA) {L : Type} {hL : Preorder L} (r : @OrderHom L d₀.labels hL _)
     (offA : ∀ l (k : ℕ), d₀.k < k →
       IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k)) :=
@@ -209,6 +209,21 @@ abbrev smallThomMapOfReadingSquare {d₀ : ReadingSquare}
       (fun l => d₀.nearA (r l)) (fun l => d₀.packetA.val (r l))
       (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
     offA
+
+/-- The large elected Thom chain map read directly from the `ReadingSquare`
+and a calibrated large family without unfolding `chainMap` downstream. -/
+def largeThomMapOfReadingSquare {d₀ : ReadingSquare}
+    (_ : d₀.readA) {W : Type} {hW : Preorder W}
+    {B : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (d₀.q y.val)}
+    {Eb : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w))}
+    (_ : Calibrated d₀.υ d₀.H d₀.q d₀.k d₀.v B nb Eb)
+    (edgeB : ∀ i j (h : @LE.le W hW.toLE i j),
+      Comparison (upperEdge d₀.υ d₀.H B Eb h) (lowerEdge d₀.υ d₀.H B Eb h))
+    (offB : ∀ w (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.υ d₀.H (B w)) k)) :=
+  letI := hW
+  NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB
 
 /-- Direct chain homotopy specialized to a `ReadingSquare` and its
 `readA` witness. -/
@@ -248,7 +263,7 @@ def directElectedThomSquareOfReadingSquare {d₀ : ReadingSquare}
         smallThomMapOfReadingSquare readsA r offA ≫
         NormalCycleTruncation.pairMap (c := d₀.k) (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres))
       (NestedResolutionMaps.totalMap d₀.τ d₀.υ N B s d₀.φ dst d₀.equiv ≫
-        NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB) := by
+        largeThomMapOfReadingSquare readsA rightReads edgeB offB) := by
   letI := hL
   letI := hW
   exact directElectedThomSquare (c := d₀.k) d₀.τ d₀.υ d₀.H d₀.G
@@ -306,8 +321,7 @@ theorem retainedOfReadingSquare {d₀ : ReadingSquare}
     (smallIso : IsIso (HomologicalComplex.homologyMap (smallThomMapOfReadingSquare readsA r offA) k))
     (hlMap : letI := hL; letI := hW; IsIso (HomologicalComplex.homologyMap
       (NestedResolutionMaps.totalMap d₀.τ d₀.υ N B s d₀.φ dst comm₂) k))
-    (largeIso : letI := hW; IsIso (HomologicalComplex.homologyMap
-      (NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB) k)) :
+    (largeIso : IsIso (HomologicalComplex.homologyMap (largeThomMapOfReadingSquare readsA rightReads edgeB offB) k)) :
     IsIso ((LocalRelativeHomology.integral (d₀.k + k)).map
       (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres)) := by
   letI := hL
@@ -319,7 +333,7 @@ theorem retainedOfReadingSquare {d₀ : ReadingSquare}
       OrderHom.id (𝟙 d₀.X) srcA (TopCat.ext fun _ => rfl))
     (smallThomMapOfReadingSquare readsA r offA)
     (NestedResolutionMaps.totalMap d₀.τ d₀.υ N B s d₀.φ dst d₀.equiv)
-    (NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB)
+    (largeThomMapOfReadingSquare readsA rightReads edgeB offB)
     hsMap smallIso hlMap largeIso
     (directElectedThomSquareOfReadingSquare readsA r s rightReads N srcA dst sm big sameArea
       edgeB offA offB offN changeRoom)

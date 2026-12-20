@@ -15,7 +15,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 300000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -177,43 +177,35 @@ local notation "land₁" => evaluationLands (f := f) (lo := lo) (hi := hi) (code
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "tS" => NestedResolutionMaps.totalMap τ τ N ls idL id₁ send₁ comm₁
 local notation "tL" => NestedResolutionMaps.totalMap τ υ N fullN getF φ send₂ comm₂
+local notation "cal₂" => fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "smMap" => smallThomMapOfReadingSquare readsS getM offS
-local notation "lgMap" => NestedThomEvaluation.chainMap υ trueGood fullN (fullFlip_squared full μ) (fullFlip_free full μ)
-  ent₂ rs₂ off₂
+local notation "lgMap" => largeThomMapOfReadingSquare readsS cal₂ rs₂ off₂
 local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
-local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
-local notation "tS₀" => NestedResolutionMaps.totalMap τ τ N ((smallNodes τ υ φ inclP F).comp getM) idL id₁ send₁ comm₁
 
 include S in
-def saturated_chain_homotopy :
-    _root_.Homotopy
-      (tS₀ ≫ smMap ≫
-        NormalCycleTruncation.pairMap (c := cDim)
-          (NestedEvaluationNaturality.ambientPair trueGood smallGood inclP (fun _ h => h)))
-      (tL ≫ lgMap) :=
-  directElectedThomSquareOfReadingSquare readsS getM getF
-    (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+def saturated_chain_homotopy :=
+  directElectedThomSquareOfReadingSquare readsS getM getF cal₂
     N send₁ send₂ land₁ (fun _ _ h => h) (fun _ => rfl) rs₂ offS off₂ (fun l => off₂ (getF l))
     (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
       (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
 
-theorem mixed_resolution_augmentation (k : ℕ) : IsIso (HomologicalComplex.homologyMap (augmentation τ N) k) := by
-  exact RetainedResolution.mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code)
+theorem mixed_resolution_augmentation (k : ℕ) : IsIso (HomologicalComplex.homologyMap (augmentation τ N) k) :=
+  RetainedResolution.mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
 
-theorem small_resolution_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap tS k) := by
-  exact RetainedResolution.small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+theorem small_resolution_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap tS k) :=
+  RetainedResolution.small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
 
 theorem marked_inclusion_isIso (k : ℕ) (bound : k≤n/20+1) :
-    IsIso (HomologicalComplex.homologyMap (SignedChainComplex.mapComplex τ υ φ comm₂) k) := by
-  exact RetainedResolution.marked_inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+    IsIso (HomologicalComplex.homologyMap (SignedChainComplex.mapComplex τ υ φ comm₂) k) :=
+  RetainedResolution.marked_inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames k bound
 
 theorem large_resolution_isIso (k : ℕ) (bound : k≤n/20+1) :
-    IsIso (HomologicalComplex.homologyMap tL k) := by
-  exact RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
+    IsIso (HomologicalComplex.homologyMap tL k) :=
+  RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound
 
 /-- Only the two total evaluations of the elected geometric normal products
@@ -224,8 +216,7 @@ theorem retained_from_total_evaluations (k : ℕ) (bound : k≤n/20+1)
     IsIso ((LocalRelativeHomology.integral (cDim+k)).map slicePair) :=
   integral_map_retained_of_slice (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c R (cDim+k)
-    (retainedOfReadingSquare readsS getM getF
-      (fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
+    (retainedOfReadingSquare readsS getM getF cal₂
       N ls (OrderHom.ext fun _ => rfl) send₁ comm₁ send₂ comm₂ land₁ (fun _ _ h => h) (fun _ => rfl)
       rs₂ offS off₂ (fun l => off₂ (getF l))
       (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
