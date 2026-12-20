@@ -11,6 +11,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 400000
+set_option linter.style.haveILetI false
 
 namespace CriticalEmbedding.Coefficients.NestedEvaluationVertices
 
@@ -309,8 +310,8 @@ theorem retainedOfReadingSquare {d₀ : ReadingSquare}
       (NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB) k)) :
     IsIso ((LocalRelativeHomology.integral (d₀.k + k)).map
       (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres)) := by
-  haveI := hL
-  haveI := hW
+  letI := hL
+  letI := hW
   subst hA
   exact retainedOfHomotopy
     (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres) d₀.k k
