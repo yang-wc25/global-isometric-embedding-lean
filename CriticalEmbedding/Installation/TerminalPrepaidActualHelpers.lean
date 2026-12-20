@@ -58,7 +58,7 @@ theorem prepaid_actual_column_step
     (P : CenteredGaussianMenu srcBody n) (hSize : P.size = 1)
     (T₀ : GrowingPrimaryMenu (Fin 1) (ℝ × (Model × NativeMarkSource 96 d_dim)) n)
     (track : srcBody → Model × NativeMarkSource 96 d_dim)
-    (x : Model) (d : ℝ) (sites : srcBody → FixedGaussianSource n M)
+    (x : Model) (d : ℝ) (sites : srcBody → FixedGaussianSite n M)
     (rowsCol : StrongDual ℝ S)
     (hRead : (∫ θ : srcBody, let m := T₀.mark (d, track θ)
       (nativeGaussianMass m.damping * (1 / 2 : ℝ) * (‖m.realCoeff 0‖ ^ 2 + ‖m.imagCoeff 0‖ ^ 2)) •
@@ -80,11 +80,12 @@ theorem prepaid_actual_column_step
   apply ae_of_all
   intro θ
   have eq := hMarkEq θ
+  dsimp only
   rw [hCov θ, eq.1, eq.2.1, (eq.2.2 j).1, (eq.2.2 j).2]
 
 /-- Flat `family` assembly inside `actual`. -/
 theorem prepaid_actual_family_step
-    {Ω : Type*} (sites : Ω → FixedGaussianSource n M) (coreRoom : Set Model)
+    {Ω : Type*} (sites : Ω → FixedGaussianSite n M) (coreRoom : Set Model)
     (hSupp : ∀ θ : Ω, tsupport (sites θ).realPosition ⊆ ep.symm '' coreRoom ∧
       tsupport (sites θ).imagPosition ⊆ ep.symm '' coreRoom) :
     ∃ F : GlobalSamplingPrimary Ω n M, ∀ θ,
@@ -105,17 +106,17 @@ theorem prepaid_actual_sampled_jets
     (hChirp : (P.mark θ (d, x)).chirp = (T₀.mark (d, track)).chirp)
     (hCoeff : ∀ i, (P.mark θ (d, x)).realCoeff i = (T₀.mark (d, track)).realCoeff 0 ∧
       (P.mark θ (d, x)).imagCoeff i = (T₀.mark (d, track)).imagCoeff 0)
-    (S₀ : FixedGaussianSource n M)
-    (hRe : S₀.realShape = GaussianPrimary.shape (P.mark θ (d, x)) P.cutoff P.coordinate P.grade P.multi false ρ)
-    (hIm : S₀.imagShape = GaussianPrimary.shape (P.mark θ (d, x)) P.cutoff P.coordinate P.grade P.multi true ρ)
+    (S₀ : FixedGaussianSite n M)
+    (hRe : S₀.realProfile = (P.mark θ (d, x)).chartAmplitude P.cutoff P.coordinate P.grade P.multi true false ρ)
+    (hIm : S₀.imagProfile = (P.mark θ (d, x)).chartAmplitude P.cutoff P.coordinate P.grade P.multi true true ρ)
     (hJets : ∀ cut im : Bool,
       ForcingJet (J + 1) (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
         (growingPrimaryProfile (T₀.mark (d, track)) T₀.cutoff T₀.coordinate T₀.grade T₀.powers cut im ρ)
         (T₀.positionPrice (J + 1))) :
     ForcingJet (J + 1) (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
-      (fun u => GaussianPrimary.envelope u • S₀.realShape u) (T₀.positionPrice (J + 1)) ∧
+      (fun u => GaussianPrimary.envelope u • S₀.realProfile u) (T₀.positionPrice (J + 1)) ∧
     ForcingJet (J + 1) (⟨1, one_pos⟩ : {s : ℝ // 0 < s}) univ (GaussianPrimary.offset S₀.center S₀.width '' S₀.footprint)
-      (fun u => GaussianPrimary.envelope u • S₀.imagShape u) (T₀.positionPrice (J + 1)) := by
+      (fun u => GaussianPrimary.envelope u • S₀.imagProfile u) (T₀.positionPrice (J + 1)) := by
   have shape (im : Bool) := native_single_ground_profile (p := P.mark θ (d, x)) hSize P.coordinate T₀.coordinate
     P.grade T₀.grade P.multi T₀.powers hCut hGradP hGradT hDamp hChirp hCoeff im ρ
   let multiply := fun (f : Model → CriticalEmbedding.E (criticalDim n)) (u : Model) =>

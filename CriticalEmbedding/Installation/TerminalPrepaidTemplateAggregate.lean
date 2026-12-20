@@ -9,6 +9,7 @@ Assembles `aggregate`, `positions`, `covers`, and `ground` as a single opaque `d
 
 noncomputable section
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 400000

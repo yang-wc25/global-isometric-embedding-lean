@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeBufferedGraphEntry
 import CriticalEmbedding.Coefficients.NativeElectedHistoryBalance
+import CriticalEmbedding.Coefficients.NativeElectedMetricHistory
 import CriticalEmbedding.Coefficients.NativeCriticalHistoryTransport
 import CriticalEmbedding.Coefficients.NativeSignedGraphElection
 import CriticalEmbedding.Endpoint.NativeInstallationEntry
@@ -13,6 +14,9 @@ and the terminal-window residuals. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxRecDepth 8192
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 160000
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
@@ -36,7 +40,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -226,7 +230,7 @@ variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n
 local notation "entry" => installedQuarticAmplitude atlas blocks analytic guard hg
 local notation "entrySpec" => installedQuarticAmplitude_spec atlas blocks analytic hα guard hg
 local notation "grade" => (blocks.block 0).grade
-local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry entrySpec.1 entrySpec.2.1
+local notation "start₀" => PhysicalIterationState.first (n := n) (M := M) entry (entrySpec).1 (entrySpec).2.1
 local notation "observed" => (fun i => tsupport (atlas.cutoff i))
 
 include hα in
@@ -244,21 +248,21 @@ theorem fixed_rotation_at_correction_amplitude
         ∀ (τ : M → Time) x v,|(Th τ).meanValue H₁ A x v v|≤L*A^2*g.inner x v v) ∧
       ∀ A∈Ioo 0 a₀,0<rt → ∃ η> (0:ℝ),∃ u : M → Amb,
         ∃ place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((H₁).family A) A fee η u,
-          PlacedHistoryReadings (hh := hh) (seed := seed) (spray := spray) (q := q) (μ := A*rt)
+          PlacedHistoryReadings (hh := hh) (B := B) (seed := seed) (spray := spray) (q := q) (μ := A*rt)
             (ratios := ratios) (rp := rp) (rt := rt) (strength := strength) place ∧
-          ∀ (J : ℕ) (cap : ℝ), 0<cap → ∃ r : Scale,(r:ℝ)≤cap ∧ (r:ℝ)≤1 ∧
+          ∀ (J : ℕ) (cap : ℝ), 0<cap → ∃ r : Installation.FiniteInstallationFamily.Scale,(r:ℝ)≤cap ∧ (r:ℝ)≤1 ∧
             RawHorizontalNativeTables atlas g₀ ((H₁).family A) u (A*rt) entry J r := by
   obtain ⟨L,a₀,fee,hL,ha,hf,price,buy⟩ := full ratios rp rt strength positive
   refine ⟨L,a₀,fee,hL,ha,hf,price,?_⟩
   intro A hA ht
-  obtain ⟨η,hη,u,placed,jets,history⟩ := buy A hA (A*rt) (entry/2) (mul_pos hA.1 ht) (half_pos entrySpec.1)
+  obtain ⟨η,hη,u,placed,jets,history⟩ := buy A hA (A*rt) (entry/2) (mul_pos hA.1 ht) (half_pos (entrySpec).1)
   refine ⟨η,hη,u,placed,history,?_⟩
   intro J cap hp
   obtain ⟨r,rc,unit,tables,_⟩ := placed.buffered_tables atlas jets J cap hp
   exact ⟨r,rc,unit,tables⟩
 
 local notation "Prefix" a:arg => nativePrefixGramError innerData paid physical width α pulseWidth αp (atlas.chart a)
-local notation "Local" => Window (Register n) (physicalTerminalLabels H₁) (Fin «D».beforePulse) (Fin 2)
+local notation "Local" => Window (Register n) (_root_.CriticalEmbedding.Endpoint.physicalTerminalLabels H₁) (Fin «D».beforePulse) (Fin 2)
   n (criticalDim n) (criticalDim n)
 
 /-- The remaining working windows and their original Gram prices are
