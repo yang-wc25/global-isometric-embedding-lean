@@ -15,8 +15,6 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
-set_option profiler true
-set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -275,10 +273,9 @@ private theorem fullRoom_hv :
         «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S) :=
   HEq.rfl
 
-include S in
 /-- Opaque bridge identifying the large side of `installedReadingSquare`
 with the calibrated full-room space of `FullEnergyNormalOperators`. -/
-def fullRoomBridge : ReadingSquareBridgeFor readsS cal₂ where
+theorem fullRoomBridge : ReadingSquareBridgeFor readsS cal₂ where
   hY := (fullRoom_hY_and_hυ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames).1
   hQ := fullRoom_hQ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
   hυ := (fullRoom_hY_and_hυ (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames).2

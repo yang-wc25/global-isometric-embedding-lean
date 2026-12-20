@@ -1,10 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeRetainedResolutionComparison
-import CriticalEmbedding.Coefficients.NativeLinkedActualPair
-import CriticalEmbedding.Coefficients.NativeLinkedSmallEdges
-import CriticalEmbedding.Coefficients.NativeFullRoomBridge
+import CriticalEmbedding.Coefficients.NativeLinkedRetainedComparison
 import CriticalEmbedding.Coefficients.NativeLinkedRelativeAugmentation
 import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
-import CriticalEmbedding.Coefficients.RetainedThomHomology
 
 /-! The original Thom comparison uses the saturated small rectangles and
 the full all-polynomial rectangles. Both augmentations begin with the
@@ -215,26 +211,6 @@ theorem large_resolution_isIso (k : ℕ) (bound : k≤n/20+1) :
     IsIso (HomologicalComplex.homologyMap tL k) :=
   RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound
-
-/-- Only the two total evaluations of the elected geometric normal products
-remain in this original comparison. All transport maps and their degree
-range are determined by the original retained energy data. -/
-theorem retained_from_total_evaluations (k : ℕ) (bound : k≤n/20+1)
-    (smallIso : IsIso (HomologicalComplex.homologyMap smMap k)) (largeIso : IsIso (HomologicalComplex.homologyMap lgMap k)) :
-    IsIso ((LocalRelativeHomology.integral (cDim+k)).map slicePair) :=
-  integral_map_retained_of_slice (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c R (cDim+k)
-    (retainedOfBridgedReadingSquare readsS br getM getF hB cal₂
-      (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂)
-      N ls (OrderHom.ext fun _ => rfl) send₁ comm₁ send₂ comm₂ land₁ (fun _ _ h => h) (fun _ => rfl)
-      rs₂ offS off₂
-      (value_square_into (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-        (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S)
-      k
-      (small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k)
-      smallIso
-      (large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound)
-      largeIso)
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
