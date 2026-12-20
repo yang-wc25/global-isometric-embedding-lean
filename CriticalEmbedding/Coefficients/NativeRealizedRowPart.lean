@@ -251,12 +251,19 @@ theorem finite_placed_mean_demand {ι₀ : Type*} [Fintype ι₀]
     by_cases mem : p ∈ tsupport (part i)
     · have hp := sub i mem
       have ps : (e i).symm (R i y) = p := (e i).left_inv hp.1
-      have transfer := quarticPacketComponent_chart_transition (e i) obs (maximal i) ho
-        (linearStrain (I := IM) σ F (P i).field) y u v hy hp.1
+      have transfer : quarticPacketComponent obs u v (linearStrain (I := IM) σ F (P i).field) y =
+          quarticPacketComponent (e i) (J i u) (J i v) (linearStrain (I := IM) σ F (P i).field) (R i y) :=
+        quarticPacketComponent_chart_transition (e i) obs (maximal i) ho
+          (linearStrain (I := IM) σ F (P i).field) y u v hy hp.1
       have own := strain i (R i y) (inside i hp.2) (J i u) (J i v)
+      have own' : quarticPacketComponent (e i) (J i u) (J i v) (linearStrain (I := IM) σ F (P i).field) (R i y) =
+          (part i) p *
+            fullRowDemand ((N i).metric (R i y)) ((N i).row (R i y)) ((N i).forcing (R i y))
+              ((N i).stress.symm (symmetricSquareProduct Model (J i u) (J i v))) := by
+        simpa only [Function.comp_apply, ps] using own
       dsimp only [row, back]
       rw [_root_.smul_apply, ContinuousLinearMap.comp_apply, smul_eq_mul, mean_observer_stress_product]
-      exact transfer.trans (by simpa only [Function.comp_apply, ps] using own)
+      exact transfer.trans own'
     · have off : obs.symm y ∉ tsupport (P i).field := fun h => mem (support i h)
       have zero : part i p = 0 := by
         by_contra nz
@@ -291,7 +298,7 @@ theorem finite_mean_strain_observer {κ : Type*} [Fintype κ]
   intro u v
   rw [integerFeedbackStressRead_product, strain u v, strain v u]
   have symm : symmetricSquareProduct Model v u = symmetricSquareProduct Model u v := symmetricSquareProduct_comm Model v u
-  rw [symm, ContinuousLinearMap.sum_apply]
+  rw [symm, _root_.sum_apply]
   ring
 
 /-- After placing the normal mean, its entire deficit in an observing
