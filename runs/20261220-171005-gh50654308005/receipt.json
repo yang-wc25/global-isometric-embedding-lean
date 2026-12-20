@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-50654308005",
+  "timestamp_utc": "2026-12-20T17:50:14Z",
+  "commit_sha": "c9ac06ab13eeb37ed8148de1296692db7a20204f",
+  "worker_session": "gh-actions-50654308005",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 28,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeMovingSchurFiber",
+    "CriticalEmbedding.Coefficients.NativeMovingRowsFiber"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.original_moving_ordinary_at",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.original_moving_rows_of_reference"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeMovingSchurFiber.lean": {
+      "bytes": 13652,
+      "git_blob_sha": "63d5eb78111aba5ac5fc2b0f40a10fc52cc56138"
+    },
+    "CriticalEmbedding/Coefficients/NativeMovingRowsFiber.lean": {
+      "bytes": 13203,
+      "git_blob_sha": "7df61301a8981cf54d73e15d86efe4e1ea8d3b17"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2408.83,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeMovingSchurFiber CriticalEmbedding.Coefficients.NativeMovingRowsFiber",
+      "exit_code": 124,
+      "duration_sec": 2400.14,
+      "output_bytes": 3395530
+    }
+  ]
+}
