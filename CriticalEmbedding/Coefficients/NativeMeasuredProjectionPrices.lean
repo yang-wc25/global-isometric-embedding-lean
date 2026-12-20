@@ -451,8 +451,8 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
   have bound:=(convex_closedBall y d).norm_image_sub_le_of_norm_fderiv_le
     (fun t ht=>(smFn.contDiffAt (opened.mem_nhds (stay ht))).differentiableAt (by simp))
     fee base hz
-  exact bound.trans (mul_le_mul_of_nonneg_left (by simpa only [←dist_eq_norm] using
-    (show _root_.Dist.dist z y≤d from hz)) hC.le)
+  exact bound.trans (mul_le_mul_of_nonneg_left (by
+    simpa only [←dist_eq_norm] using (show _root_.Dist.dist z y≤d from hz)) hC.le)
 
 /-- Fix the first-band budget for the relative frame estimate before any
 held value or terminal width. -/

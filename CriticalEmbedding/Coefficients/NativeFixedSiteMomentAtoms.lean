@@ -258,8 +258,9 @@ theorem ReachedGaussianPartition.observer_moment_price_from_charged_sites
       (fun t ht z=>by rw [Set.mem_singleton_iff.mp ht];exact floor i a z)
     have top:max 0 (E₀.actualStrength R order p C i a d c)≤rhoFee:=by
       rw [max_eq_right ((by norm_num:(0:ℝ)≤1/2).trans (floor i a ⟨c,hc⟩))]
-      exact (le_abs_self _).trans (by simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
-        using rho.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,hc⟩)
+      exact (le_abs_self _).trans (by
+        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
+          using rho.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,hc⟩)
     let factor:=jac*r^(degree+1)*phi Y*rhoFee
     have factorNN:0≤factor:=by dsimp only [factor,phi]; positivity
     have slotsPaid (b:Fin n×Fin n)(k:ℕ)(hk:k≤N):

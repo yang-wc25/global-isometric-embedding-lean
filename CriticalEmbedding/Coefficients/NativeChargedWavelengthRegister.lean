@@ -718,8 +718,9 @@ theorem ReachedGaussianPartition.charged_material_grid_source_at_reference {q₁
     have cap:‖iteratedFDeriv ℝ (k+1) (installed.phase o l) z‖≤value*T^(N+1):=
       (((jets l hl).2 z hz).2 (k+1) (by omega) (by omega)).trans
       (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ one (by omega)) valueNonnegative)
-    have width:ell^k≤Δ:=(by simpa only [pow_one] using
-      pow_le_pow_of_le_one (Real.sqrt_nonneg _) small pos : ell^k≤ell).trans fits
+    have width:ell^k≤Δ:=(by
+      simpa only [pow_one] using
+        pow_le_pow_of_le_one (Real.sqrt_nonneg _) small pos : ell^k≤ell).trans fits
     exact (mul_le_mul width (cap.trans higher) (norm_nonneg _) ((Real.sqrt_nonneg _).trans fits)).trans_eq
       (mul_comm Δ _)
 
@@ -940,8 +941,9 @@ theorem ReachedGaussianPartition.charged_material_grid_source_with_wavelengths {
     have cap:‖iteratedFDeriv ℝ (k+1) (installed.phase o l) z‖≤value*T^(N+1):=
       (((jets l hl).2 z hz).2 (k+1) (by omega) (by omega)).trans
       (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ one (by omega)) valueNonnegative)
-    have width:ell^k≤Δ:=(by simpa only [pow_one] using
-      pow_le_pow_of_le_one (Real.sqrt_nonneg _) small pos : ell^k≤ell).trans fits
+    have width:ell^k≤Δ:=(by
+      simpa only [pow_one] using
+        pow_le_pow_of_le_one (Real.sqrt_nonneg _) small pos : ell^k≤ell).trans fits
     exact (mul_le_mul width (cap.trans higher) (norm_nonneg _) ((Real.sqrt_nonneg _).trans fits)).trans_eq
       (mul_comm Δ _)
 
