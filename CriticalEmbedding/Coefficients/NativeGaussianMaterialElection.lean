@@ -4,6 +4,7 @@ import CriticalEmbedding.Coefficients.NativeGaussianMaterialData
 import CriticalEmbedding.Coefficients.NativeGaussianReadTable
 import CriticalEmbedding.Coefficients.NativeElectedGaussianHistory
 import CriticalEmbedding.Coefficients.NativeElectedRespondingGraph
+import CriticalEmbedding.Coefficients.NativeReferenceHeightReserve
 
 /-! Gaussian election in the original inventory, before the finite charts for the terminal history are requested. -/
 
@@ -69,14 +70,22 @@ theorem elected_gaussian_graphs_for_original_metric (hn : max originalFourThresh
             GaussianGraphMaterialData P inj g U Nmin g₀ h₇ height s dist cb db f := by
   intro h₇
   letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
+  let dist := fun x y : M => (riemannianEDist IM x y).toReal
   have four : originalFourThreshold≤n := (le_max_left _ _).trans hn
   have schur : physicalSchurThreshold≤n := (le_max_right _ _).trans hn
-  obtain ⟨b₀,smooth,embed,s,spos,g₀,cb,db,reserve,half,margins,elect⟩ :=
-    elected_graphs_for_original_metric four g U hU Nmin
+  obtain ⟨b₀,smooth,embed,_,hh,inject,_,s,spos,g₀,cb,db,reserve,half,margins,_,_⟩ :=
+    original_reference_height_reserve h₇ g
+  let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
   refine ⟨b₀,smooth,embed,s,spos,g₀,cb,db,reserve,half,margins,?_⟩
   intro lim exactGram contract
-  obtain ⟨P,a,positive,small,sP,imm,close,diff,program⟩ := elect lim exactGram contract
+  obtain ⟨P,a,positive,small,sP,imm,close,diff,fourData,buy⟩ :=
+    four_directions_on_smooth_horizontal_reference four g₀ g lim exactGram contract U hU Nmin
+  have response := original_metric_graph_response g₀ g h₇ height s hh spos inject reserve half
+    dist cb db margins lim P buy
+  have program := FourDirectionPulseData.responding_material (g := g) (g₀ := g₀)
+    (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db) (lim := lim)
+    sP fourData response
   exact ⟨P,a,positive,small,sP,imm,close,diff,RespondingMaterialData.gaussian_material (g := g) (g₀ := g₀)
-    (h₇ := h₇) (height := _) (s := s) (dist := _) (cb := cb) (db := db) (lim := lim) schur sP program⟩
+    (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db) (lim := lim) schur sP program⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

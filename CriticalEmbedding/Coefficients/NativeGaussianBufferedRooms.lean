@@ -15,6 +15,7 @@ set_option maxHeartbeats 2300000
 set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -34,6 +35,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -161,7 +164,7 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
     (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q : Parameter) (sign : ℝ)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : Marks,Surjective (Hold k))
     (order : ℕ) (y : Moving radius B) (stable : Stable width.le radius B imm q sign y) :
     ∃ (O : Set (Moving radius B)) (κ price : ℝ),IsOpen O ∧ y∈O ∧ 0<κ ∧ 0<price ∧
       Room width.le radius B imm q sign order O κ price := by
@@ -183,7 +186,7 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
   have cr : ContinuousAt R c := ((continuous_apply j).continuousAt.comp (smooth.continuousOn.continuousAt (L.opened.mem_nhds h0)))
   have «near» : V∩R ⁻¹' Metric.ball (R c) (r/2) ∈𝓝 c :=
-    (opV.mem_nhds atV).inter (cr (Metric.ball_mem_nhds _ (half_pos hr)))
+    Filter.inter_mem (opV.mem_nhds atV) (cr (Metric.ball_mem_nhds _ (half_pos hr)))
   obtain ⟨rad,hRad,ball⟩ := Metric.mem_nhds_iff.mp «near»
   let K := Metric.closedBall c (rad/2)
   have kc : IsCompact K := isCompact_closedBall _ _
@@ -194,12 +197,12 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
     gonto order K kc ks
   let κ := min a₀ (r/2)
   have hk : 0<κ := lt_min ha₀ (half_pos hr)
-  let π := P.movingStressMarkMap b q a ha imm
+  let proj := P.movingStressMarkMap b q a ha imm
   have cs : Continuous strip := (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
   have nb := (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds
     ((Metric.isOpen_ball.preimage cs).mem_nhds (show strip w0∈Metric.ball c (rad/2) from Metric.mem_ball_self (half_pos hRad)))
-  change π '' (strip ⁻¹' Metric.ball c (rad/2))∈𝓝 (π w0) at nb
-  rw [show π w0=y from hit] at nb
+  change proj '' (strip ⁻¹' Metric.ball c (rad/2))∈𝓝 (proj w0) at nb
+  rw [show proj w0=y from hit] at nb
   obtain ⟨O,sub,op,member⟩ := mem_nhds_iff.mp nb
   refine ⟨O,κ,price,op,member,hk,hprice,μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,?_,paid,?_⟩
   · intro w hw
@@ -226,7 +229,7 @@ theorem finite_gaussian_rooms_at_rotation
     (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q p : Parameter) (sign : ℝ)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : Marks,Surjective (Hold k))
     (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm p)
     (order : ℕ) (success : ∀ y∈UnitAt radius B,y.val.1=p → Stable width.le radius B imm q sign y) :
     ∃ r κ price : ℝ,0<r ∧ 0<κ ∧ 0<price ∧ Atlas width.le radius B imm q p sign order r κ price := by
@@ -241,7 +244,7 @@ theorem finite_gaussian_rooms_both_signs
     (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q p : Parameter)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k,Surjective (Hold k))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : Marks,Surjective (Hold k))
     (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm p)
     (order : ℕ) (success : ∀ y∈UnitAt radius B,y.val.1=p → ∀ sign : ℝ,sign=1 ∨ sign= -1 →
       Stable width.le radius B imm q sign y) :
@@ -276,7 +279,8 @@ theorem elect_original_buffered_gaussian_rooms
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧
           (∀ y∈V,∀ i,(∀ t,energyColumnOperator (B y i) t∈Nrm y.1) ∧ ‖B y i‖=radius i y) ∧
           (∀ (y : Slo) k, 2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code e y.1 y.2 E.fourier
+            (nativeGoodPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+              (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 E.fourier
               (fun i => radius i (y.1,y.2.val))))) ∧
           NativePhysicalSprayAt «D» raw z m ρ sf θ d ds e δ C code (f := f) width.le radius B ∧
           ∀ (extra : Parameter → Prop), (∀ᵐ p : Parameter,extra p) →

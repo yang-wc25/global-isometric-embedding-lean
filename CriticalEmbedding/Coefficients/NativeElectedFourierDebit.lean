@@ -15,6 +15,8 @@ set_option maxHeartbeats 2400000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 set_option backward.isDefEq.respectTransparency false
+set_option profiler true
+set_option profiler.threshold 500
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -31,14 +33,11 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open Installation.TerminalShapeBudget Installation.TerminalMetricBudget
 open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
@@ -51,9 +50,23 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private abbrev debitModelNorm : NormedAddCommGroup (SymmetricSquare Model) := sqNorm (V := Model)
+private abbrev debitModelSpace : NormedSpace ℝ (SymmetricSquare Model) := inferInstance
+private abbrev debitModelFinite : FiniteDimensional ℝ (SymmetricSquare Model) := inferInstance
+end StressFiberNorms
+
+attribute [local instance] debitModelNorm debitModelSpace debitModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
@@ -206,6 +219,9 @@ local notation "actual" => affineGlobalField «D».atlas f₀ («D».jetCoordina
 local notation "endpoint" ε':arg => UniformEndpoint b «D» actual z sf ds seed m ρ θ d δ C code ε' (lo := lo) (hi := hi)
 local notation "pay" ε':arg R:arg B':arg proof:arg => ElectedFourierMeanAt «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' proof
 
+attribute [local irreducible] nativeGoodPairArrow NativePhysicalSprayAt
+  NativeMovingKernelAtlas NativeCurrentKernelGraph UniformEndpoint
+
 /-- An original Fourier candidate and its actual held window elect the
 base field and graph ball together with the four-part mean of each
 rotated table, for every independent smooth radius and every pulse slice. -/
@@ -223,7 +239,8 @@ theorem elect_graphs_with_elected_debit
           ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B' V ∧
           (∀ y∈V,∀ i,(∀ u,energyColumnOperator (B' y i) u∈Nrm y.1) ∧ ‖B' y i‖=R i y) ∧
           (∀ (y : Slo) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-            (nativeGoodPairArrow (f := f) «D» actual z m ρ sf θ d ds δ C code ε' y.1 y.2 E.fourier
+            (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+              (lo := lo) (hi := hi) (f := f) (code := code) «D» actual z m ρ sf θ d ds δ C ε' y.1 y.2 E.fourier
               (fun i => R i (y.1,y.2.val))))) ∧
           ∃ spray' : NativePhysicalSprayAt «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B',
             (pay ε' R B' spray') ∧
@@ -232,7 +249,7 @@ theorem elect_graphs_with_elected_debit
               NativeCurrentKernelGraph «D» actual z m ρ sf θ d ds ε' δ C code (f := f) ord R B' q v := by
   obtain ⟨η,hη,choose⟩ := elect_original_kernel_graphs (b := b) («D» := «D»)
     (raw := actual) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds)
-    (δ := δ) (C := C) (code := code) (f := f) (seed := seed) (g := g)
+    (δ := δ) (C := C) (code := code) (lo := lo) (hi := hi) (f := f) (seed := seed) (g := g)
     ord hn href imm hf hflag hsite hinner win
   obtain ⟨hn',sep⟩ := candidate.2.2.2.2.2
   refine ⟨η,hη,?_⟩
