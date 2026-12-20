@@ -12,7 +12,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -159,10 +159,6 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
     simpa only [whole] using g
   have hhpaid:=H₁.fixed_center_slot_lattice_error R E₀ order j C i a cut P band rate cap positive early
     test slot J q Ngrid v one densityFee jointFee density joint h hh bandAdmitted small z hz k hk step fine
-  dsimp only at hhpaid
-  change ‖((v:ℝ)*d)^k • ((((step:ℝ)/d)^n) • (∑m∈physicalLatticeSites K (isCompact_closedBall _ _) step,
-    jet (physicalLatticeSite (step:ℝ) m)) - (d^n)⁻¹ • ∫c₁:Model,jet c₁)‖ ≤ _ at hhpaid
-  rw [←eqn] at hhpaid
   let N:=J+(q+1)
   let L:=max 1 jointFee
   let T:=(N.factorial:ℝ)*groundParameterPrice rate cap positive ν hν test slot N (q+1)*L^N
@@ -185,8 +181,9 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
   have q₁:0≤κ:=(exists_translated_lattice_quadrature_bound_banach.{0} n Ngrid).choose_spec.1.le
   have q₂:0≤g₄:=integral_nonneg fun _=>(Real.exp_pos _).le
   have hbound:‖((v:ℝ)*d)^k • err‖≤max 1 densityFee*
-      ((d/(v:ℝ))^(q+1)*(fees k).1+((step:ℝ)/d)^Ngrid*(fees k).2):=
-    hhpaid.trans (frozen_sheet_fees (Finset.range (Ngrid+n+1+1)) fixed μpos limit h₁ h₂ gpos nt
+      ((d/(v:ℝ))^(q+1)*(fees k).1+((step:ℝ)/d)^Ngrid*(fees k).2):=by
+    rw [eqn]
+    exact hhpaid.trans (frozen_sheet_fees (Finset.range (Ngrid+n+1+1)) fixed μpos limit h₁ h₂ gpos nt
       (show 0≤esc by dsimp [esc];positivity) (nf 0) q₂ q₁ nm (show 0≤extra by dsimp [extra];positivity) (fun l _=>nf l))
   rw [norm_smul,Real.norm_of_nonneg (pow_nonneg (mul_nonneg v.property.le dd.le) k)] at hbound
   have changeScale:(d^2)^k≤((v:ℝ)*d)^k:=pow_le_pow_left₀ (sq_nonneg _) (by rw [pow_two];gcongr) k
