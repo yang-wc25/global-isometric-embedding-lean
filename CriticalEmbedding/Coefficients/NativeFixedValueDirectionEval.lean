@@ -62,22 +62,22 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 
-def schurFiberOldNorm (x : M) : NormedAddCommGroup (Old x) :=
+@[instance_reducible] def schurFiberOldNorm (x : M) : NormedAddCommGroup (Old x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-def schurFiberOldSpace (x : M) : NormedSpace ℝ (Old x) :=
+@[instance_reducible] def schurFiberOldSpace (x : M) : NormedSpace ℝ (Old x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-def schurFiberOldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
+@[instance_reducible] def schurFiberOldFinite (x : M) : FiniteDimensional ℝ (Old x) :=
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-def schurFiberStressNorm (k : ℕ) :
+@[instance_reducible] def schurFiberStressNorm (k : ℕ) :
     NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-def schurFiberStressSpace (k : ℕ) :
+@[instance_reducible] def schurFiberStressSpace (k : ℕ) :
     NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-def schurFiberStressFinite (k : ℕ) :
+@[instance_reducible] def schurFiberStressFinite (k : ℕ) :
     FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end SharedSchurInstances
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-def schurFiberSprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+@[instance_reducible] def schurFiberSprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
 attribute [local instance] schurFiberOldNorm schurFiberOldSpace schurFiberOldFinite

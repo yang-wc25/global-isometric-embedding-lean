@@ -3,22 +3,23 @@ import CriticalEmbedding.Coefficients.NativePencilOpening
 /-!
 # Shared `AddCommGroup` instance on submodules of bilinear forms
 
-Provides one canonical non-private `ordinaryFormAddGroup` constant parameterized
-by `[NormedAddCommGroup X] [NormedSpace ℝ X]` so `NativeOrdinarySpectrumData`,
-`NativeOrdinaryReserveReadings`, `NativeGroupReserveReadings`,
-`NativeOrdinaryProgramReserve`, and downstream spectrum modules all synthesize
-the exact same pointer-identical `AddCommGroup W` instance with identical
-arguments, together with abstract-`W` bridge lemmas so concrete material
-modules never unify two distinct `AddCommGroup W` instances.
+Provides one canonical non-private `@[instance_reducible]` `ordinaryFormAddGroup`
+constant parameterized by `[NormedAddCommGroup X] [NormedSpace ℝ X]` so
+`NativeOrdinarySpectrumData`, `NativeOrdinaryReserveReadings`,
+`NativeGroupReserveReadings`, `NativeOrdinaryProgramReserve`, and downstream
+spectrum modules all synthesize the exact same pointer-identical
+`AddCommGroup W` instance with identical arguments, together with abstract-`W`
+bridge lemmas so concrete material modules never unify two distinct
+`AddCommGroup W` instances.
 -/
 
 noncomputable section
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open CriticalEmbedding.SignedPencils.P03
-open scoped InnerProductSpace
+open Module CriticalEmbedding.SignedPencils.P03
+open scoped Classical InnerProductSpace
 
-def ordinaryFormAddGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+@[instance_reducible] def ordinaryFormAddGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W :=
   Module.addCommMonoidToAddCommGroup ℝ
 

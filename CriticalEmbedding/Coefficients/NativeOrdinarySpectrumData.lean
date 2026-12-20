@@ -63,14 +63,14 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-def ordinarySpectrumOldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-def ordinarySpectrumOldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-def ordinarySpectrumOldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-def ordinarySpectrumStressNorm (k : ℕ) :
+@[instance_reducible] def ordinarySpectrumOldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+@[instance_reducible] def ordinarySpectrumOldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+@[instance_reducible] def ordinarySpectrumOldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+@[instance_reducible] def ordinarySpectrumStressNorm (k : ℕ) :
     NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-def ordinarySpectrumStressSpace (k : ℕ) :
+@[instance_reducible] def ordinarySpectrumStressSpace (k : ℕ) :
     NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-def ordinarySpectrumStressFinite (k : ℕ) :
+@[instance_reducible] def ordinarySpectrumStressFinite (k : ℕ) :
     FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
 end
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
@@ -98,7 +98,7 @@ local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 
 attribute [local instance] NewBatch05.realAngleChartedSpace
-def ordinarySpectrumSprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+@[instance_reducible] def ordinarySpectrumSprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 attribute [local instance] ordinarySpectrumSprayTorusChart
 
