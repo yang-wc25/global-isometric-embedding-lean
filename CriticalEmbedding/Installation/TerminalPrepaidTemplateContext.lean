@@ -162,6 +162,7 @@ theorem partition (x : Model) (hx : x ∈ ctx.positive) : (∑ s : ↥ctx.templa
   simp only [amps, div_pow, Real.sq_sqrt hd.le, ← Finset.sum_div]
   exact div_self hd.ne'
 
+set_option maxHeartbeats 1600000 in
 set_option backward.isDefEq.respectTransparency false in
 private theorem earlyRaw_quadrature_step {d : ℕ}
     (F : (((X × S) × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) ×
@@ -181,8 +182,11 @@ private theorem earlyRaw_quadrature_step {d : ℕ}
     let ν := compactMaterialHaar b μ₀
     ∃ L > 0, ∀ x ∈ H, ∀ a ∈ Icc (0 : ℝ) rad, ∀ θ : b,
       let mark := fun η : b => F (x, shift x + a • η.val)
-      ‖ν.real univ • mark θ - ∫ η, mark η ∂ν‖ ≤ (2 * L * a) * ν.real univ :=
-  native_radial_column_quadrature F guard opened regular H cH b cb μ₀ shift actual rad maps
+      ‖ν.real univ • mark θ - ∫ η, mark η ∂ν‖ ≤ (2 * L * a) * ν.real univ := by
+  haveI : CompleteSpace (StrongDual ℝ Model) := FiniteDimensional.complete ℝ _
+  haveI : CompleteSpace S := FiniteDimensional.complete ℝ S
+  haveI : CompleteSpace (Matrix (Fin n) (Fin n) ℂ) := FiniteDimensional.complete ℝ _
+  exact native_radial_column_quadrature F guard opened regular H cH b cb μ₀ shift actual rad maps
 
 private theorem earlyRaw_maps_step {α : Type*} {d : ℕ} {G : Set (α × NativeMarkSource 96 d)}
     {v : α} {p : NativeMarkSource 96 d} {s : ℝ} {L : Set (NativeMarkSource 96 d)}
@@ -220,7 +224,9 @@ def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)
   let padSite := ctx.ray.choose ∩ tsupport (ctx.templates.part site)
   have compactSite : IsCompact padSite := ctx.ray.choose_spec.1.inter_right (isClosed_tsupport _)
   let buffer : ∃ K, IsCompact K ∧ padSite ⊆ interior K ∧ K ⊆ ctx.templates.region site := by
-    haveI : ProperSpace Par := FiniteDimensional.proper ℝ Par
+    haveI : ProperSpace X := FiniteDimensional.proper ℝ X
+    haveI : ProperSpace (S →L[ℝ] CriticalEmbedding.E k) := FiniteDimensional.proper ℝ _
+    haveI : ProperSpace (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k) := FiniteDimensional.proper ℝ _
     exact exists_compact_between compactSite (ctx.templates.info.2.2 site).1
       (fun _ hp => ctx.templates.info.1 site hp.2)
   let H := input '' buffer.choose

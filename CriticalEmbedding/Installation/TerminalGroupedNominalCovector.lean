@@ -286,11 +286,11 @@ theorem native_grouped_frozen_covector
       physicalFastCovector «D» raw z sf d ds δ C code x ((originalChartTensorEquiv material hx).symm Q₀)
         mark₀.2.1 col nm (bs x) e ((chart_tangent_equiv hx).choose.symm v₀) := by
   intro c mark₀ x hx β ins fast col
-  let ω := β v₀
-  let curve (t : ℝ) : CoreMark := (key.1,key.2.1 + t • ω,key.2.2)
+  let ω₀ := β v₀
+  let curve (t : ℝ) : CoreMark := (key.1,key.2.1 + t • ω₀,key.2.2)
   have zero : curve 0=key := by simp [curve]
-  have angleD : HasDerivAt (fun t : ℝ => key.2.1+t • ω) ω 0 := by
-    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω).const_add key.2.1
+  have angleD : HasDerivAt (fun t : ℝ => key.2.1+t • ω₀) ω₀ 0 := by
+    simpa only [one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const ω₀).const_add key.2.1
   have step : HasDerivAt curve (ins v₀) 0 := by
     simpa only [curve,ins,ContinuousLinearMap.prod_apply,ContinuousLinearMap.zero_apply] using
       (hasDerivAt_const (0:ℝ) key.1).prodMk (angleD.prodMk (hasDerivAt_const (0:ℝ) key.2.2))
@@ -300,7 +300,7 @@ theorem native_grouped_frozen_covector
     exact ((sm.contDiffAt openAt).differentiableAt (by simp)).hasFDerivAt
   let scalar := (chartOutputCovector e).comp (ContinuousLinearMap.apply ℝ (CriticalEmbedding.E qFrame) Q₀)
   have observed := scalar.hasFDerivAt.comp_hasDerivAt 0 (dn.comp_hasDerivAt 0 step)
-  have rates : ω=mvfderiv IM (masterSlowMap (fundedTorusAxis n) raw) x ((chart_tangent_equiv hx).choose.symm v₀) := by
+  have rates : ω₀=mvfderiv IM (masterSlowMap (fundedTorusAxis n) raw) x ((chart_tangent_equiv hx).choose.symm v₀) := by
     change fderiv ℝ (masterSlowMap (fundedTorusAxis n) raw ∘ (extChartAt IM c).symm) key.1 v₀=_
     rw [←(T.K_point i key hk).2.1]
     exact masterSpeed_in_chart «D» raw rawSmooth c x hx v₀
@@ -312,7 +312,7 @@ theorem native_grouped_frozen_covector
   have «near» : ∀ᶠ t in 𝓝 (0:ℝ), curve t∈T.smoothDomain i :=
     step.continuousAt (by rw [zero]; exact openAt)
   filter_upwards [«near»] with t ht
-  have ang : (T.decode i (curve t)).2.1 = torusLine mark₀.2.1 ω t :=
+  have ang : (T.decode i (curve t)).2.1 = torusLine mark₀.2.1 ω₀ t :=
     funext fun l => Real.Angle.coe_add _ _
   change chartOutputCovector e (nom (curve t) Q₀)=_
   rw [read (curve t) ht (T.K_pulse i key hk),chartOutputCovector_apply]
