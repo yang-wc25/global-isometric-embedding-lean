@@ -157,9 +157,8 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
   let S₀ := CubicKernelCoordinates C₀.ker
   let σ₀ : S₀ := cubicKernelCoordinatesEquiv C₀.ker σ
   obtain ⟨A,smooth,center,restore,_⟩ := P.fixed_value_direction_field_eval b width spray c.1 c.2 hc imm hf hflag hsite
-  have narrow : Surjective ((rankQNormalBlock (A c ξ)).comp ((A c).comp R.subtypeL)) := by
-    rw [center]
-    exact (original_schur_normal_onto_iff_rectangular (CmpForms c) C₀ R ξ).mpr onto
+  have narrow : Surjective ((rankQNormalBlock (A c ξ)).comp ((A c).comp R.subtypeL)) :=
+    center R ξ onto
   have exactSign (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (s : S₀) :
       (0<sign*coefficientPair C₀.ker (A p v v) s) ↔
       0<sign*originalSquare (I := IM) (sprayMark ord (μ p.2)).1 ((MarkCotangent p hp) v)

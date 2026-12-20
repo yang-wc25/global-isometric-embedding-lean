@@ -1,16 +1,18 @@
 import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
 import CriticalEmbedding.Coefficients.NativeOrdinaryFormGroup
+import CriticalEmbedding.Coefficients.NativeOrdinarySchurNormal
 
 /-!
 # Pointwise-evaluation smoothness bridge for the fixed-value direction field
 
 Calls `MaterialKernelPatch.fixed_value_direction_field` inside an isolated
 `With2100` section that extracts ONLY scalar real functions
-`F : Parameter × ChartSpace → Fin d → Fin d → Fin k → ℝ` (using a polymorphic
-`scalar_eval_of_clm` helper so zero `CubicKernelCoordinates`, zero `formAddGroup`,
-and zero `2100` instances ever cross the module boundary), then rebuilds
-`A : Parameter × ChartSpace → Cov →L[ℝ] Cov →L[ℝ] Y` natively in `PublicNo2100`
-with the shared `ordinaryFormAddGroup` and without `2100`.
+`F : Parameter × ChartSpace → Fin d → Fin d → Fin k → ℝ`, then rebuilds the
+bilinear operator `A : Parameter × ChartSpace → Cov →L[ℝ] Cov →L[ℝ] Y` inside an
+abstract-`W` polymorphic helper (`assemble_direction_field_of_scalar`) with the
+shared `ordinaryFormAddGroup` and without `2100`, returning the rectangular
+Schur surjectivity transfer directly so `originalDirectionOperator` never has to
+be unified across distinct `AddCommGroup W` instances on concrete `Forms`.
 -/
 
 noncomputable section
@@ -82,26 +84,6 @@ attribute [local instance] schurFiberOldNorm schurFiberOldSpace schurFiberOldFin
   schurFiberStressNorm schurFiberStressSpace schurFiberStressFinite
   schurFiberSprayTorusChart
 
-variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
-  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
-  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
-  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
-  {lo hi : ℝ} {f : M → (ReferenceAmbient n)}
-
-open scoped Manifold
-
-local notation "Label" => Fin (4*n)
-local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
-local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
-local notation "Cov" => (Model →L[ℝ] ℝ)
-
-open CriticalEmbedding.SignedPencils
-open CriticalEmbedding.SignedPencils.P03
-open SignedPencilScratch MeasureTheory
-open scoped MeasureTheory
-local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
-
 section ScalarBarrier
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -133,6 +115,149 @@ private theorem scalar_eval_of_clm
     ((sa.clm_apply (contDiffOn_const (c := u))).clm_apply (contDiffOn_const (c := v)))
 
 end ScalarBarrier
+
+section AbstractAssembly
+attribute [local instance] ordinaryFormAddGroup
+set_option backward.isDefEq.respectTransparency true
+set_option synthInstance.maxSize 4096
+set_option synthInstance.maxHeartbeats 280000
+set_option maxHeartbeats 400000
+
+private theorem assemble_direction_field_of_scalar
+    {Z X E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
+    (U : Set Z) (z₀ : Z) (hz₀ : z₀ ∈ U)
+    (W : Z → Submodule ℝ (LinearMap.BilinForm ℝ X))
+    (D₁ : ∀ z, z ∈ U → W z →ₗ[ℝ] E)
+    (e : ∀ z (hz : z ∈ U), (D₁ z₀ hz₀).ker ≃ₗ[ℝ] (D₁ z hz).ker)
+    (he₀ : ∀ Q, e z₀ hz₀ Q = Q)
+    (F : Z → Fin (Module.finrank ℝ X) → Fin (Module.finrank ℝ X) →
+      Fin (Module.finrank ℝ (D₁ z₀ hz₀).ker) → ℝ)
+    (hF_sm : ∀ i j r, ContDiffOn ℝ ∞ (fun w => F w i j r) U)
+    (hF_read : ∀ z (hz : z ∈ U) i j r,
+      F z i j r = (e z hz (Module.finBasis ℝ (D₁ z₀ hz₀).ker r)).val.val
+        (Module.finBasis ℝ X i) (Module.finBasis ℝ X j)) :
+    ∃ A : Z → X →L[ℝ] X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ (D₁ z₀ hz₀).ker),
+      (∀ u v : X, ContDiffOn ℝ ∞ (fun w => A w u v) U) ∧
+      (∀ (R : Submodule ℝ X) (ξ : X),
+        Surjective (intrinsicTerminalSchur (W z₀) R (D₁ z₀ hz₀) ξ) →
+        Surjective ((rankQNormalBlock (A z₀ ξ)).comp ((A z₀).comp R.subtypeL))) ∧
+      (∀ z (hz : z ∈ U) u,
+        (A z u).ker = rightAt (W z) (D₁ z hz) u ∧
+          ∀ v Q, (cubicKernelCoordinatesEquiv (Module.Dual ℝ (D₁ z₀ hz₀).ker)).symm (A z u v) Q =
+            pencilAt (W z) (D₁ z hz) u v (e z hz Q)) ∧
+      (∀ z z', (∀ i j r, F z i j r = F z' i j r) → A z = A z') := by
+  let C₀ := D₁ z₀ hz₀
+  let Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
+  let enc := cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)
+  let β := Module.finBasis ℝ X
+  let γ := Module.finBasis ℝ C₀.ker
+  let eDual (r : Fin (Module.finrank ℝ C₀.ker)) : Y := enc (γ.coord r)
+  let G (w : Z) (i j : Fin (Module.finrank ℝ X)) : Y := ∑ r, F w i j r • eDual r
+  let A (w : Z) : X →L[ℝ] X →L[ℝ] Y :=
+    ∑ i, (β.coord i).toContinuousLinearMap.smulRight
+      (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))
+  have hA_apply (w : Z) (u v : X) :
+      A w u v = ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • G w i j := by
+    change (∑ i, (β.coord i).toContinuousLinearMap.smulRight
+        (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))) u v = _
+    simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
+      LinearMap.coe_toContinuousLinearMap', ContinuousLinearMap.smul_apply]
+  have hG_smooth (i j : Fin (Module.finrank ℝ X)) : ContDiffOn ℝ ∞ (fun w => G w i j) U := by
+    refine ContDiffOn.sum fun r _ => ?_
+    let sc : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (eDual r)
+    exact sc.contDiff.comp_contDiffOn (hF_sm i j r)
+  have hA_smooth (u v : X) : ContDiffOn ℝ ∞ (fun w => A w u v) U := by
+    have hfun : (fun w => A w u v) = fun w => ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • G w i j :=
+      funext fun w => hA_apply w u v
+    rw [hfun]
+    exact ContDiffOn.sum fun i _ => (ContDiffOn.sum fun j _ => (hG_smooth i j).const_smul _).const_smul _
+  have hG_read (z : Z) (hz : z ∈ U) (i j : Fin (Module.finrank ℝ X)) (Q : C₀.ker) :
+      enc.symm (G z i j) Q = (e z hz Q).val.val (β i) (β j) := by
+    have hsum : enc.symm (G z i j) Q = ∑ r, F z i j r * γ.coord r Q := by
+      simp only [G, eDual, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
+        smul_eq_mul, LinearEquiv.symm_apply_apply]
+    rw [hsum]
+    calc
+      ∑ r, F z i j r * γ.coord r Q
+          = ∑ r, γ.coord r Q * (e z hz (γ r)).val.val (β i) (β j) := by
+              refine Finset.sum_congr rfl fun r _ => ?_
+              rw [hF_read z hz i j r, mul_comm]
+      _ = pencilAt (W z) (D₁ z hz) (β i) (β j) (e z hz (∑ r, γ.coord r Q • γ r)) := by
+              rw [map_sum, map_sum]
+              refine Finset.sum_congr rfl fun r _ => by
+                rw [map_smul, map_smul, smul_eq_mul]; rfl
+      _ = (e z hz Q).val.val (β i) (β j) := by
+              rw [γ.sum_repr Q]; rfl
+  have actual (z : Z) (hz : z ∈ U) (u v : X) (Q : C₀.ker) :
+      enc.symm (A z u v) Q = pencilAt (W z) (D₁ z hz) u v (e z hz Q) := by
+    let Bform : LinearMap.BilinForm ℝ X := (e z hz Q).val.val
+    rw [hA_apply]
+    simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
+    calc
+      ∑ i, β.coord i u * ∑ j, β.coord j v * enc.symm (G z i j) Q
+          = ∑ i, β.coord i u * ∑ j, β.coord j v * Bform (β i) (β j) := by
+              refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u * ·) ?_
+              refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v * ·) (hG_read z hz i j Q)
+      _ = ∑ i, β.coord i u * Bform (β i) (∑ j, β.coord j v • β j) := by
+              refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u * ·) ?_
+              rw [map_sum]
+              refine Finset.sum_congr rfl fun j _ => by rw [map_smul, smul_eq_mul]
+      _ = Bform (∑ i, β.coord i u • β i) (∑ j, β.coord j v • β j) := by
+              rw [map_sum, LinearMap.sum_apply]
+              refine Finset.sum_congr rfl fun i _ => by rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
+      _ = Bform u v := by
+              rw [β.sum_repr u, β.sum_repr v]
+      _ = _ := rfl
+  have hcenter : A z₀ = originalDirectionOperator (W z₀) C₀ := by
+    apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
+    apply enc.symm.injective; apply LinearMap.ext; intro Q
+    let row := pencilAt (W z₀) C₀ u v
+    exact (actual z₀ hz₀ u v Q).trans
+      ((congrArg row (he₀ Q)).trans (DFunLike.congr_fun (enc.symm_apply_apply row) Q).symm)
+  refine ⟨A, hA_smooth, fun R ξ onto => original_schur_normal_onto_of_eq (W z₀) C₀ hcenter R ξ onto, ?_, ?_⟩
+  · intro z hz u
+    refine ⟨?_, actual z hz u⟩
+    ext v
+    change A z u v = 0 ↔ pencilAt (W z) (D₁ z hz) u v = 0
+    constructor
+    · intro h
+      apply LinearMap.ext; intro t
+      obtain ⟨Q, rfl⟩ := (e z hz).surjective t
+      have zero : enc.symm (A z u v) = 0 := (congrArg enc.symm h).trans enc.symm.map_zero
+      exact (actual z hz u v Q).symm.trans (DFunLike.congr_fun zero Q)
+    · intro h
+      apply enc.symm.injective; rw [map_zero]
+      exact LinearMap.ext fun Q => (actual z hz u v Q).trans (DFunLike.congr_fun h (e z hz Q))
+  · intro z z' hsame
+    apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
+    rw [hA_apply, hA_apply]
+    refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u • ·) ?_
+    refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v • ·) ?_
+    refine Finset.sum_congr rfl fun r _ => congrArg (· • eDual r) (hsame i j r)
+
+end AbstractAssembly
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → (ReferenceAmbient n)}
+
+open scoped Manifold
+
+local notation "Label" => Fin (4*n)
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "Cov" => (Model →L[ℝ] ℝ)
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section Patch
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
@@ -197,8 +322,9 @@ attribute [local irreducible] MaterialKernelPatch.cubicCompression
 
 /-- Evaluation-smooth version of `MaterialKernelPatch.fixed_value_direction_field`
 assembled natively without `2100` `ContinuousLinearMap.toNormedAddCommGroup`
-and with the shared `ordinaryFormAddGroup` so downstream Schur-transport modules
-compile with zero norm/topology or `AddCommGroup` diamonds. -/
+and with the shared `ordinaryFormAddGroup`, returning the rectangular Schur
+surjectivity transfer directly so `originalDirectionOperator` is never unified
+across distinct `AddCommGroup W` instances on concrete `Forms`. -/
 theorem MaterialKernelPatch.fixed_value_direction_field_eval
     (width : lo < hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
@@ -208,7 +334,9 @@ theorem MaterialKernelPatch.fixed_value_direction_field_eval
     ∃ A : Parameter × ChartSpace → Cov →L[ℝ] Cov →L[ℝ]
         CubicKernelCoordinates (Module.Dual ℝ (AtCompression q a ha imm).ker),
       (∀ u v : Cov, ContDiffOn ℝ ∞ (fun w => A w u v) P.rawSource) ∧
-      A (q, a) = originalDirectionOperator (Forms b P (MarkAt q a)) (AtCompression q a ha imm) ∧
+      (∀ (R : Submodule ℝ Cov) (ξ : Cov),
+        Surjective (intrinsicTerminalSchur (Forms b P (MarkAt q a)) R (AtCompression q a ha imm) ξ) →
+        Surjective ((rankQNormalBlock (A (q, a) ξ)).comp ((A (q, a)).comp R.subtypeL))) ∧
       (∀ p x (hx : (p, x) ∈ P.rawSource) u,
         (A (p, x) u).ker = rightAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) u ∧
           ∀ v Q, (cubicKernelCoordinatesEquiv (Module.Dual ℝ (AtCompression q a ha imm).ker)).symm (A (p, x) u v) Q =
@@ -217,112 +345,20 @@ theorem MaterialKernelPatch.fixed_value_direction_field_eval
       ∀ p p' x, (p, x) ∈ P.rawSource → (p', x) ∈ P.rawSource →
         (∀ i, materialPairRead z (f := f) ord radius B (μ x) p i 0 =
           materialPairRead z (f := f) ord radius B (μ x) p' i 0) → A (p, x) = A (p', x) := by
-  let C₀ := AtCompression q a ha imm
-  let Y := CubicKernelCoordinates (Module.Dual ℝ C₀.ker)
-  let enc := cubicKernelCoordinatesEquiv (Module.Dual ℝ C₀.ker)
   let β := Module.finBasis ℝ Cov
-  let γ := Module.finBasis ℝ C₀.ker
+  let γ := Module.finBasis ℝ (AtCompression q a ha imm).ker
   obtain ⟨F, hF_sm, hF_read, hF_fiber⟩ :=
     fixed_value_direction_eval_scalar b P width spray q a ha imm hf hflag hsite β γ
-  let eDual (r : Fin (Module.finrank ℝ C₀.ker)) : Y := enc (γ.coord r)
-  let G (w : Parameter × ChartSpace) (i j : Fin (Module.finrank ℝ Cov)) : Y :=
-    ∑ r, F w i j r • eDual r
-  let A (w : Parameter × ChartSpace) : Cov →L[ℝ] Cov →L[ℝ] Y :=
-    ∑ i, (β.coord i).toContinuousLinearMap.smulRight
-      (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))
-  have hA_apply (w : Parameter × ChartSpace) (u v : Cov) :
-      A w u v = ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • G w i j := by
-    change (∑ i, (β.coord i).toContinuousLinearMap.smulRight
-        (∑ j, (β.coord j).toContinuousLinearMap.smulRight (G w i j))) u v = _
-    simp only [ContinuousLinearMap.sum_apply, ContinuousLinearMap.smulRight_apply,
-      LinearMap.coe_toContinuousLinearMap', ContinuousLinearMap.smul_apply]
-  have hG_smooth (i j : Fin (Module.finrank ℝ Cov)) :
-      ContDiffOn ℝ ∞ (fun w => G w i j) P.rawSource := by
-    refine ContDiffOn.sum fun r _ => ?_
-    let sc : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (eDual r)
-    exact sc.contDiff.comp_contDiffOn (hF_sm i j r)
-  have hA_smooth (u v : Cov) : ContDiffOn ℝ ∞ (fun w => A w u v) P.rawSource := by
-    have hfun : (fun w => A w u v) = fun w => ∑ i, (β.coord i u) • ∑ j, (β.coord j v) • G w i j :=
-      funext fun w => hA_apply w u v
-    rw [hfun]
-    exact ContDiffOn.sum fun i _ => (ContDiffOn.sum fun j _ => (hG_smooth i j).const_smul _).const_smul _
-  have hG_read (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource)
-      (i j : Fin (Module.finrank ℝ Cov)) (Q : C₀.ker) :
-      enc.symm (G (p, x) i j) Q =
-        (P.varyingStressEquiv b q a ha p x hx imm Q).val.val (β i) (β j) := by
-    let e := P.varyingStressEquiv b q a ha p x hx imm
-    have hsum : enc.symm (G (p, x) i j) Q = ∑ r, F (p, x) i j r * γ.coord r Q := by
-      simp only [G, eDual, map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply,
-        smul_eq_mul, LinearEquiv.symm_apply_apply]
-    rw [hsum]
-    calc
-      ∑ r, F (p, x) i j r * γ.coord r Q
-          = ∑ r, γ.coord r Q * (e (γ r)).val.val (β i) (β j) := by
-              refine Finset.sum_congr rfl fun r _ => ?_
-              rw [hF_read p x hx i j r, mul_comm]
-      _ = pencilAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) (β i) (β j)
-            (e (∑ r, γ.coord r Q • γ r)) := by
-              rw [map_sum, map_sum]
-              refine Finset.sum_congr rfl fun r _ => by
-                rw [map_smul, map_smul, smul_eq_mul]; rfl
-      _ = (e Q).val.val (β i) (β j) := by
-              rw [γ.sum_repr Q]; rfl
-  have actual (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource) (u v : Cov) (Q : C₀.ker) :
-      enc.symm (A (p, x) u v) Q =
-        pencilAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) u v
-          (P.varyingStressEquiv b q a ha p x hx imm Q) := by
-    let Bform : LinearMap.BilinForm ℝ Cov := (P.varyingStressEquiv b q a ha p x hx imm Q).val.val
-    rw [hA_apply]
-    simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, smul_eq_mul]
-    calc
-      ∑ i, β.coord i u * ∑ j, β.coord j v * enc.symm (G (p, x) i j) Q
-          = ∑ i, β.coord i u * ∑ j, β.coord j v * Bform (β i) (β j) := by
-              refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u * ·) ?_
-              refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v * ·) (hG_read p x hx i j Q)
-      _ = ∑ i, β.coord i u * Bform (β i) (∑ j, β.coord j v • β j) := by
-              refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u * ·) ?_
-              rw [map_sum]
-              refine Finset.sum_congr rfl fun j _ => by rw [map_smul, smul_eq_mul]
-      _ = Bform (∑ i, β.coord i u • β i) (∑ j, β.coord j v • β j) := by
-              rw [map_sum, LinearMap.sum_apply]
-              refine Finset.sum_congr rfl fun i _ => by rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
-      _ = Bform u v := by
-              rw [β.sum_repr u, β.sum_repr v]
-      _ = _ := rfl
-  have extRead {H₁ H₂ : Cov →L[ℝ] Cov →L[ℝ] Y}
-      (h : ∀ u v Q, enc.symm (H₁ u v) Q = enc.symm (H₂ u v) Q) : H₁ = H₂ :=
-    ContinuousLinearMap.ext fun u => ContinuousLinearMap.ext fun v =>
-      enc.symm.injective (LinearMap.ext (h u v))
-  refine ⟨A, hA_smooth, ?_, ?_, ?_⟩
-  · apply extRead
-    intro u v Q
-    let row := pencilAt (Forms b P (MarkAt q a)) C₀ u v
-    exact (actual q a ha u v Q).trans
-      ((congrArg row (P.varyingStressEquiv_self b q a ha imm Q)).trans
-        (DFunLike.congr_fun (enc.symm_apply_apply row) Q).symm)
-  · intro p x hx u
-    refine ⟨?_, actual p x hx u⟩
-    ext v
-    change A (p, x) u v = 0 ↔ pencilAt (Forms b P (MarkAt p x)) (AtCompression p x hx imm) u v = 0
-    constructor
-    · intro h
-      apply LinearMap.ext
-      intro t
-      obtain ⟨Q, rfl⟩ := (P.varyingStressEquiv b q a ha p x hx imm).surjective t
-      have zero : enc.symm (A (p, x) u v) = 0 :=
-        (congrArg enc.symm h).trans enc.symm.map_zero
-      exact (actual p x hx u v Q).symm.trans (DFunLike.congr_fun zero Q)
-    · intro h
-      apply enc.symm.injective
-      rw [map_zero]
-      exact LinearMap.ext fun Q =>
-        (actual p x hx u v Q).trans (DFunLike.congr_fun h (P.varyingStressEquiv b q a ha p x hx imm Q))
-  · intro p p' x hp hp' same
-    apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
-    rw [hA_apply, hA_apply]
-    refine Finset.sum_congr rfl fun i _ => congrArg (β.coord i u • ·) ?_
-    refine Finset.sum_congr rfl fun j _ => congrArg (β.coord j v • ·) ?_
-    refine Finset.sum_congr rfl fun r _ => congrArg (· • eDual r) (hF_fiber p p' x hp hp' same i j r)
+  obtain ⟨A, hA_sm, hA_onto, hA_read, hA_eq⟩ :=
+    assemble_direction_field_of_scalar (Z := Parameter × ChartSpace) (X := Cov) (E := Fin (n - 1) → ℝ)
+      P.rawSource (q, a) ha
+      (fun w => Forms b P (MarkAt w.1 w.2))
+      (fun w hw => AtCompression w.1 w.2 hw imm)
+      (fun w hw => P.varyingStressEquiv b q a ha w.1 w.2 hw imm)
+      (P.varyingStressEquiv_self b q a ha imm)
+      F hF_sm (fun w hw i j r => hF_read w.1 w.2 hw i j r)
+  exact ⟨A, hA_sm, hA_onto, fun p x hx u => hA_read (p, x) hx u,
+    fun p p' x hp hp' same => hA_eq (p, x) (p', x) (hF_fiber p p' x hp hp' same)⟩
 
 end PublicNo2100
 

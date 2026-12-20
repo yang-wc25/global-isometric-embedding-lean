@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeRegularCubicPencil
+import CriticalEmbedding.Coefficients.NativeOrdinaryFormGroup
 
 /-! The intrinsic normal reading and the operator Schur block have the
 same surjectivity condition for rectangular pencils. The variation plane
@@ -72,7 +73,7 @@ variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensi
     [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X))
 
-private local instance ordinaryFormAddGroup : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+attribute [local instance] ordinaryFormAddGroup
 
 variable (C : W →ₗ[ℝ] E)
 local notation "op" => originalDirectionOperator W C
@@ -97,8 +98,18 @@ theorem original_schur_normal_onto_iff_rectangular (P : Submodule ℝ X) (u : X)
     exact ordinary_block_finrank (Z := leftAt W C u) B.ker B.rangeᗮ (rightAt W C u)
       (congrArg (fun S : Submodule ℝ X => finrank ℝ S) ker) codim
 
+theorem original_schur_normal_onto_of_eq
+    {A_op : X →L[ℝ] X →L[ℝ] CubicKernelCoordinates (Module.Dual ℝ C.ker)}
+    (heq : A_op = originalDirectionOperator W C)
+    (P : Submodule ℝ X) (u : X)
+    (onto : Surjective (intrinsicTerminalSchur W P C u)) :
+    Surjective ((rankQNormalBlock (A_op u)).comp (A_op.comp P.subtypeL)) := by
+  rw [heq]
+  exact (original_schur_normal_onto_iff_rectangular W C P u).mpr onto
+
 end Operators
 
 #print axioms original_schur_normal_onto_iff_rectangular
+#print axioms original_schur_normal_onto_of_eq
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

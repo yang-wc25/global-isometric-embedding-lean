@@ -161,15 +161,12 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
   let riesz := MarkRiesz c hc imm
   let ξ (t : T) := u+(ψ t:Cov)
   obtain ⟨A,sA,center,read,_⟩ := P.fixed_value_direction_field_eval b width spray c.1 c.2 hc imm hf hflag hsite
-  have normal : Surjective ((rankQNormalBlock (A c (ξ time))).comp ((A c).comp K.subtypeL)) := by
-    rw [center]
-    exact (original_schur_normal_onto_iff_rectangular (MarkForms c) C₀ K (ξ time)).mpr onto
+  have normal : Surjective ((rankQNormalBlock (A c (ξ time))).comp ((A c).comp K.subtypeL)) :=
+    center K (ξ time) onto
   have eval (p : ChartParam) (h : p∈P.rawSource) (χ v : Cov) (z : LeftSpace c hc imm) :
       ⟪z,A p χ v⟫_ℝ = originalPolarRow (sprayMark ord (μ p.2)).1 ((MarkCot p h) χ) ((MarkCot p h) v)
         ((MarkTensor p h imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 h imm (riesz.symm z))).val := by
-    have pair := originalOpeningRiesz_pair (MarkForms c) C₀ (riesz.symm z) (A p χ v)
-    rw [show originalOpeningRiesz (MarkForms c) C₀ (riesz.symm z)=z from riesz.apply_symm_apply z] at pair
-    rw [pair,(read p.1 p.2 h χ).2]
+    rw [ordinaryOpeningRiesz_pair_eval (MarkForms c) C₀ z (A p χ v), (read p.1 p.2 h χ).2]
     exact (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) h imm).choose_spec.1 _ χ v
   refine transport_original_presented_rows_of_eval A P.rawSource P.raw_submersion.1 c hc sA
     K u time ψ r l normal
