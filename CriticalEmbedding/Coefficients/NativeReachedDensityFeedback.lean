@@ -142,7 +142,7 @@ theorem ReachedGaussianTarget.paid_contribution_slot (order j k:ℕ) (C:ℝ) (i:
     change (v:ℝ)^k*chartTensorField e (H₁.contribution R E₀ order j k C i).val z u₀ u₁=_
     rw [show chartTensorField e (H₁.contribution R E₀ order j k C i).val z u₀ u₁=
       ∑a,originalMaskedCoefficient G a (coeff a) α u₀ u₁ k z from original.trans each.symm,Finset.mul_sum]
-    rfl
+    simp only [Finset.sum_apply, f]
   have less:(∑_a:Fin (R i.val).packet.count,bound)≤(count:ℝ)*bound:=by
     simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using
       (mul_le_mul_of_nonneg_right (show ((R i.val).packet.count:ℝ)≤count by exact_mod_cast counted) nn)
@@ -179,7 +179,9 @@ theorem ReachedGaussianTarget.own_tensor_chart (order j k:ℕ) (C:ℝ) (i:↥E�
   have «near»:(e:M→Model) ∘ (e.symm:Model→M)=ᶠ[𝓝 z] id:=
     eventuallyEq_of_mem (e.open_target.mem_nhds hz) (fun y hy=>e.right_inv hy)
   change chartTensorField e (materialPatchTensor e _ _).val z=_
-  rw [read,«near».fderiv_eq (𝕜:=ℝ),fderiv_id,e.right_inv hz]
+  rw [read,«near».fderiv_eq (𝕜:=ℝ),fderiv_id]
+  dsimp only [Function.comp_apply]
+  rw [e.right_inv hz]
   rfl
 
 /-- Price the whole bilinear coefficient in its physical chart. All
@@ -356,8 +358,9 @@ theorem ReachedGaussianTarget.observer_off_amplitude (order j k:ℕ) (C:ℝ) (i:
   · change chartTensorField ob (materialPatchTensor e _ _).val y=0
     rw [materialPatchTensor_observed e ob (original_mixed_chart_maximal (site:=site) _)
       (original_mixed_chart_maximal (site:=site) _) _ _ target hit]
+    dsimp only [Function.comp_apply]
     rw [H₁.localPrimary_off R E₀ order j k C i (e (ob.symm y)) (e.map_source hit)
-      (by simpa only [e.left_inv hit] using gone)]
+      (by change e.symm (e (ob.symm y)) ∉ _; rwa [e.left_inv hit])]
     ext u v
     rfl
   · ext u v
@@ -384,7 +387,7 @@ private theorem ReachedGaussianTarget.sum_observed_contributions (order j k:ℕ)
       field i=ᶠ[𝓝 x] 0:=by
     have «near»:=H₁.observer_off_amplitude R E₀ order j k C i observer x (inside hx) off
     filter_upwards [«near»] with y hy
-    simp only [field,hy,Pi.zero_apply,smul_zero]
+    simp only [field,ob,hy,Pi.zero_apply,smul_zero]
   have each (i:↥E₀.labels):WeightedJetBound J v Z (field i) fee:=by
     refine ⟨nn,?_⟩
     intro l hl x hx
@@ -448,10 +451,11 @@ theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:�
   have total:=sum_material_jets openO row (fun b=>(K:ℝ)*fee b) each
   let all:=fun z=>∑b,row b z
   have cost:WeightedJetBound J v O all ((K:ℝ)*∑b,fee b):=by
-    simpa only [all,Finset.sum_apply,Finset.mul_sum] using total.2
+    have hsum : (∑ b, row b) = all := funext (fun z => Finset.sum_apply z _ _)
+    simpa only [hsum,Finset.mul_sum] using total.2
   have reg:ContDiffOn ℝ ∞ all O:=ContDiffOn.sum (s:=Finset.univ) (fun b _=>smooth b)
   let negRead:ChartForm Model→L[ℝ]StrongDual ℝ S:=-read
-  have lc:‖negRead‖≤‖read‖:=by simp only [negRead,norm_neg,le_refl]
+  have lc:‖negRead‖≤‖read‖:=by dsimp only [negRead]; rw [norm_neg]
   have charged:=weighted_jet_linear_image negRead all openO reg Subset.rfl v J lc cost
   refine ⟨charged.1,?_⟩
   intro p hp z hz
@@ -459,7 +463,8 @@ theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:�
     filter_upwards [openO.mem_nhds hz] with y hy
     rw [E₀.succ_read_previous R order j C i hy]
     simp only [ReachedGaussianPartition.previousMaterialRows,Function.comp_apply,read,negRead,all,
-      row,before,stages,map_sum,map_smul,ContinuousLinearMap.neg_apply,Finset.smul_sum,smul_neg]
+      row,ob,before,stages,map_sum,map_smul,_root_.neg_apply,Finset.smul_sum,smul_neg,
+      Finset.sum_neg_distrib]
   rw [(«near».iteratedFDeriv ℝ p).eq_of_nhds]
   exact charged.2 p hp z hz
 
@@ -574,7 +579,13 @@ private theorem ReachedGaussianTarget.degree_zero_in_observer (order j:ℕ) (C:�
       simp only [ReachedGaussianTarget.localPrimary,ContinuousLinearMap.add_apply,
         ContinuousLinearMap.smul_apply,smul_eq_mul,covectorChartForm_apply]
       rw [sq]
-      simp [materialAmplitudeCorrectionSlots,materialSlotForm]
+      have hcorr : materialSlotForm (materialAmplitudeCorrectionSlots (E₀.gaussian R order i)
+          (H₁.coefficient R E₀ order j C i) (materialChartPart e α) 0 (back z))
+          (fderiv ℝ back z u) (fderiv ℝ back z v) = 0 := by
+        simp [materialAmplitudeCorrectionSlots, materialSlotForm]
+      change (α x) ^ 2 * _ + materialSlotForm _ (fderiv ℝ back z u) (fderiv ℝ back z v) = _
+      rw [hcorr, add_zero]
+      rfl
     apply mean_stress_read_ext tensor
     intro u v
     rw [integerFeedbackStressRead_product,slot u v,slot v u,ContinuousLinearMap.smul_apply,
@@ -670,16 +681,18 @@ private theorem material_triangle_by_degree {Y:Type*} [AddCommMonoid Y]
   let O:=Σk:Fin (p+1),Fin (k.val+1)
   let perm:I≃O:={
     toFun:=fun i=>⟨⟨i.1.val+i.2.val,by have a:=i.1.isLt; have b:=i.2.isLt; omega⟩,
-      ⟨i.2.val,by omega⟩⟩
+      ⟨i.2.val,by dsimp only; omega⟩⟩
     invFun:=fun i=>⟨⟨i.1.val-i.2.val,by have a:=i.1.isLt; omega⟩,
-      ⟨i.2.val,by have a:=i.1.isLt; have b:=i.2.isLt; omega⟩⟩
+      ⟨i.2.val,by have a:=i.1.isLt; have b:=i.2.isLt; dsimp only; omega⟩⟩
     left_inv:=by
       rintro ⟨⟨j,hj⟩,⟨l,hl⟩⟩
-      simp only [Nat.add_sub_cancel_right]
+      have h : j + l - l = j := Nat.add_sub_cancel_right j l
+      exact Sigma.ext (Fin.ext h) ((Fin.heq_ext_iff (by simp [h])).mpr rfl)
     right_inv:=by
       rintro ⟨⟨k,hk⟩,⟨l,hl⟩⟩
-      have leq:l≤k:=by omega
-      simp only [Nat.sub_add_cancel leq] }
+      have leq : l ≤ k := Nat.le_of_lt_succ hl
+      have h : k - l + l = k := Nat.sub_add_cancel leq
+      exact Sigma.ext (Fin.ext h) ((Fin.heq_ext_iff (by simp [h])).mpr rfl) }
   let out:=fun i:O=>f (i.1.val-i.2.val) i.2.val
   have row:(fun i:I=>f i.1.val i.2.val)=out ∘ perm:=by
     funext i
@@ -694,7 +707,7 @@ private theorem material_triangle_by_degree {Y:Type*} [AddCommMonoid Y]
     _=_:=by rw [Fintype.sum_sigma]
 
 def materialScaledMean (b:ℝ) (P:QuarticMeanField n M) : QuarticMeanField n M :=
-  ⟨b • P.field,P.smooth.const_smul b⟩
+  ⟨b • P.field, (contDiff_id.const_smul b).contMDiff.comp P.smooth⟩
 
 private theorem material_scaled_strain (b:ℝ) (P:QuarticMeanField n M)
     (ob:OpenPartialHomeomorph M Model) (z:Model) :
@@ -705,11 +718,16 @@ private theorem material_scaled_strain (b:ℝ) (P:QuarticMeanField n M)
       b • actualVelocity (I:=IM) P.field x:=
     const_smul_mfderiv (P.smooth.mdifferentiable (by simp) x) b
   ext u v
-  change site.σ⁻¹*(inner ℝ _ (actualVelocity (I:=IM) (materialScaledMean b P).field x
-    (inverseChartTangent ob z v)) + inner ℝ (actualVelocity (I:=IM) (materialScaledMean b P).field x
-    (inverseChartTangent ob z u)) _)=b*(_*(_+_))
+  change site.σ⁻¹ * (inner ℝ (actualVelocity (I := IM) site.reference x (inverseChartTangent ob z u))
+        (actualVelocity (I := IM) (materialScaledMean b P).field x (inverseChartTangent ob z v)) +
+      inner ℝ (actualVelocity (I := IM) (materialScaledMean b P).field x (inverseChartTangent ob z u))
+        (actualVelocity (I := IM) site.reference x (inverseChartTangent ob z v))) =
+    b * (site.σ⁻¹ * (inner ℝ (actualVelocity (I := IM) site.reference x (inverseChartTangent ob z u))
+        (actualVelocity (I := IM) P.field x (inverseChartTangent ob z v)) +
+      inner ℝ (actualVelocity (I := IM) P.field x (inverseChartTangent ob z u))
+        (actualVelocity (I := IM) site.reference x (inverseChartTangent ob z v))))
   rw [vel]
-  simp only [ContinuousLinearMap.smul_apply,real_inner_smul_left,real_inner_smul_right]
+  simp only [_root_.smul_apply,real_inner_smul_left,real_inner_smul_right]
   ring
 
 private theorem ReachedGaussianTarget.scaled_placed_forcing_read (order k : ℕ) (C gain : ℝ)
@@ -733,7 +751,7 @@ private theorem ReachedGaussianTarget.scaled_placed_forcing_read (order k : ℕ)
   have selected : H₁.intensities R E₀ k C i = fitMeanField A 0 b H := by
     funext x v j
     change (A x).selected k C _ v j = (A x).selected 0 b _ v j
-    by_cases eq : k=0 <;> simp [PhysicalMeanCover.selected,b,eq]
+    by_cases eq : k=0 <;> simp [PhysicalMeanCover.selected,b,eq,H,N]
   have difference : δ₀ z = lead - H₁.chartRead i z := by
     rw [H₁.same i hz]
     change N.materialMeanDifference A tab H₁.tensorField b 0 z = _
@@ -783,7 +801,10 @@ theorem ReachedGaussianTarget.scaled_placed_forcing_price (order k J : ℕ) (C g
   let a := materialChartPart e (E₀.amplitude R i)
   have ra : ContDiff ℝ ∞ a := ((E₀.amplitude_data R).2.2.1 i).1
   have hp : WeightedJetBound J v N.domain (fun z : Model => (a z)^2) ((2:ℝ)^J*A*A) := by
-    simpa [scaledMaskedMultiplier,maskedCutDerivativeCount,maskedMomentMultiplier,a,A] using
+    have hfun : scaledMaskedMultiplier a (w : ℝ) (0 : Model) 0 (0 : Fin 4) = fun z => (a z) ^ 2 := by
+      funext z
+      simp [scaledMaskedMultiplier, maskedCutDerivativeCount, maskedMomentMultiplier, pow_two]
+    simpa [hfun, a, A, N] using
       E₀.selected_mask_prices R i w v bumps within siteSmall (0:Model) 0 J (0:Fin 4)
   have mp : ForcingJet J v N.domain N.domain (fun z : Model => (a z)^2) ((2:ℝ)^J*A*A) :=
     ⟨(ra.pow 2).contDiffOn,(ra.pow 2).contDiffOn.of_le (by simp),hp⟩
@@ -835,8 +856,8 @@ theorem ReachedGaussianTarget.placed_native_from_scaled (order k J : ℕ) (C gai
     intro z _
     change force z = gain⁻¹ • (gain • force z)
     rw [smul_smul,inv_mul_cancel₀ pos.ne',one_smul]
-  let D := E₀.collarEquation R i
-  let Q : NormalMeanChart S h site.G e site.slope := {D with
+  let D₀ := E₀.collarEquation R i
+  let Q : NormalMeanChart S h site.G e site.slope := {D₀ with
     forcing := force
     forcingSmooth := plain.smooth
     vanishes := by
@@ -874,7 +895,7 @@ private theorem material_real_strain_symmetric (P:QuarticMeanField n M)
   let t:=inverseChartTangent ob z v
   change site.σ⁻¹*(inner ℝ (a s) (b t)+inner ℝ (b s) (a t))=
     site.σ⁻¹*(inner ℝ (a t) (b s)+inner ℝ (b t) (a s))
-  rw [real_inner_comm (a t) (b s),real_inner_comm (b t) (a s),add_comm (inner ℝ (b s) (a t))]
+  rw [real_inner_comm (a s) (b t),real_inner_comm (b s) (a t),add_comm]
 
 private theorem material_symmetric_stress_injective (tensor:S≃ₗ[ℝ]SymmetricSquare Model)
     {A B:ChartForm Model} (a:∀u v,A u v=A v u) (b:∀u v,B u v=B v u)
@@ -951,7 +972,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
           rw [Fin.sum_univ_eq_sum_range,Finset.smul_sum]
           apply Finset.sum_congr rfl
           intro l _
-          simp only [f,pow_add,smul_smul]
+          simp only [f,pow_add,smul_smul]; rfl
         _=∑k:Fin (p+1),∑l:Fin (k.val+1),f (k.val-l.val) l.val:=material_triangle_by_degree p f
         _=_:=by
           apply Finset.sum_congr rfl
@@ -967,7 +988,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
     have paid:∀k:Fin (p+1),d^k.val • (∑l:Fin (k.val+1),F (k.val-l.val) l.val)+d^k.val • S₁ k.val=
         (if k.val=0 then T else 0):=by
       intro k
-      rw [←smul_add,add_comm,diag]
+      rw [←smul_add,add_comm (∑ l : Fin (k.val + 1), F (k.val - l.val) l.val) (S₁ k.val),diag]
       by_cases zero:k.val=0 <;> simp [zero]
     simp only [paid]
     rw [Fin.sum_univ_succ]

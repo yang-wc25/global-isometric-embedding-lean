@@ -597,7 +597,7 @@ private def spatialGradeSum {I : Type*} [Fintype I] (p : ℕ) (d : ℝ)
     (F : Fin (p+1) → I → QuarticMeanField n M) : QuarticMeanField n M :=
   finiteNormalMean Finset.univ fun j : Fin (p+1) =>
     let V := finiteNormalMean Finset.univ (F j)
-    ⟨(d^j.val) • V.field, V.smooth.const_smul (d^j.val)⟩
+    ⟨(d^j.val) • V.field, (contDiff_id.const_smul (d^j.val)).contMDiff.comp V.smooth⟩
 
 private theorem ReachedGaussianPartition.placed_observed_grade (J : ℕ) (v w : {s:ℝ // 0<s})
     (one : (v:ℝ)≤1) (bumps : E₀.PhysicalBumps R w)
@@ -624,20 +624,20 @@ private theorem ReachedGaussianPartition.placed_observed_grade (J : ℕ) (v w : 
       if x∈tsupport (E₀.amplitude R i) then B else 0 := by
     by_cases live : x∈tsupport (E₀.amplitude R i)
     · rw [if_pos live]
-      let D := E₀.collarEquation R i
+      let D₀ := E₀.collarEquation R i
       let e := site.chart (owner i.val)
-      have within : e.symm '' D.support ⊆ site.window (owner i.val) := by
+      have within : e.symm '' D₀.support ⊆ site.window (owner i.val) := by
         rintro _ ⟨y,hy,rfl⟩
         have h := ((E₀.buffer i.val).2 hy).1
         exact (interior_subset ((R i.val).source (subset_closure h))).2
-      have body : tsupport (F i).field ⊆ e.symm '' D.support := by
+      have body : tsupport (F i).field ⊆ e.symm '' D₀.support := by
         intro u hu
         have ha := supp i hu
         rw [((E₀.amplitude_data R).1 i).2.2.1] at ha
         have loc := E₀.subordinate i ha
         exact ⟨e u,Metric.mem_closedBall.mpr
           ((Metric.mem_ball.mp loc.2).le.trans (half_le_self (E₀.buffer i.val).1.le)),e.left_inv loc.1⟩
-      exact placedNormalMean_observed site (owner i.val) D (F i) one within body (native i) b z hz t ht
+      exact placedNormalMean_observed site (owner i.val) D₀ (F i) one within body (native i) b z hz t ht
     · rw [if_neg live,show iteratedFDeriv ℝ (t+1) (f i) z=0 from
         placedNormalMean_zero_off site (F i) b z hz (fun h => live (supp i h)) t,norm_zero,mul_zero]
   have orig : (finiteNormalMean Finset.univ F).field ∘ (ob.symm:Model→M) = ∑ i,f i := by
@@ -776,7 +776,7 @@ theorem ReachedGaussianPartition.triangleMean_observed_of_material_prices
   apply E₀.triangleMean_observed R order p J C d hd v w one bumps K nonnegative
   · intro j i
     let N:=E₀.equation R i
-    let D:=E₀.collarEquation R i
+    let D₀:=E₀.collarEquation R i
     let H₁:=E₀.sharedTargets R order C j.val
     let gain:=(v:ℝ)^j.val
     let row:=fun a:Fin h=>‖physicalNormalColumnRead N.stress a‖*rowFee
@@ -786,7 +786,7 @@ theorem ReachedGaussianPartition.triangleMean_observed_of_material_prices
     let B:=(2:ℝ)^(J+1)*(2^(J+1)*A*A)*targetFee j+
       ‖integerFeedbackStressRead N.stress‖*primaryFee j
     let geometry:=normalMeanGeometryPrice n J lower (∑a,row a) frameFee
-    have data:=actual_normal_nb09_fields D J ν v rowFee frameFee inverseFee
+    have data:=actual_normal_nb09_fields D₀ J ν v rowFee frameFee inverseFee
       inverseNonnegative (rows i) (frames i) (inverses i)
     obtain ⟨lowerPositive,shape,guard,rowJets,frameJets⟩:=data
     have force:ForcingJet (J+1) v N.domain N.domain
@@ -878,7 +878,7 @@ theorem ReachedGaussianTarget.scaled_room_normal_source (order k J ν:ℕ) (C ga
       simpa only [e.left_inv (source hu)] using hu
     · intro hx
       exact ⟨e x,⟨x,hx,rfl⟩,e.left_inv (source hx)⟩
-  let D:NormalMeanChart S h site.G e site.slope:={D₀ with
+  let D₁:NormalMeanChart S h site.G e site.slope:={D₀ with
     support:=tsupport cut
     compact:=cutData.2.1
     buffered:=cutData.2.2.1
@@ -896,7 +896,7 @@ theorem ReachedGaussianTarget.scaled_room_normal_source (order k J ν:ℕ) (C ga
   let reader:=normalMeanStressReader N.stress
   have signed:=ForcingJet.neg N.openDomain (Subset.rfl:N.domain⊆N.domain)
     (ForcingJet.linear N.openDomain (Subset.rfl:N.domain⊆N.domain) reader scaled)
-  let cost:RealizedNormalMean.SourcePrices D J v:={
+  let cost:RealizedNormalMean.SourcePrices D₁ J v:={
     upper:=‖bilinearEntries n‖*∑b:Fin h,‖physicalNormalColumnRead N.stress b‖*rowFee
     lower:=(1+‖materialEntryDecode N.stress‖*inverseFee)⁻¹
     forcing:=‖reader‖*((a/gain)*B)
@@ -908,7 +908,7 @@ theorem ReachedGaussianTarget.scaled_room_normal_source (order k J ν:ℕ) (C ga
     rowJets:=rowJets
     forcingJets:=signed.budget.2
     frameJets:=frameJets}
-  refine ⟨D,cost,image,?_,?_,?_,?_,?_⟩
+  refine ⟨D₁,cost,image,?_,?_,?_,?_,?_⟩
   · rw [image]
     intro x hx
     have part:x∈tsupport (E₀.part i):=by
@@ -935,7 +935,7 @@ theorem ReachedGaussianTarget.scaled_room_normal_source (order k J ν:ℕ) (C ga
       mul_zero,neg_zero,mul_zero]
   · intro z hz
     filter_upwards [germ i z hz] with y hy
-    change a • (F i).field (e.symm y)=D.position y
+    change a • (F i).field (e.symm y)=D₁.position y
     have coeff:metricRowCoefficient (N.metric y) (N.row y) (a • force y)=
         a • metricRowCoefficient (N.metric y) (N.row y) (force y):=by
       ext b
@@ -1180,14 +1180,14 @@ theorem ReachedGaussianPartition.triangleField_native_from_room (order p J : ℕ
       (fderiv ℝ ((E₀.triangleFields R order p C j i).field ∘ ((site.chart (owner i.val)).symm:Model→M)))
       ((Kgeo*(‖normalMeanStressReader tensor‖*Q))/(w:ℝ)^(j.val+1)) := by
   intro N T gain amp Q Rcol lower Kgeo target localPaid
-  let D:=E₀.collarEquation R i
-  have stressD:D.stress=tensor:=(R i.val).tensor_eq
+  let D₀:=E₀.collarEquation R i
+  have stressD:D₀.stress=tensor:=(R i.val).tensor_eq
   have stressN:N.stress=tensor:=(R i.val).tensor_eq
-  have invD (z) (hz):FullMetricRowJetPrice (D.metric z) 0 K (D.row z):=by
+  have invD (z) (hz):FullMetricRowJetPrice (D₀.metric z) 0 K (D₀.row z):=by
     change FullMetricRowJetPrice ((R i.val).normal.metric z) 0 K ((R i.val).normal.row z)
     rw [(R i.val).metric_eq]
     exact full z hz
-  obtain ⟨pos,shape,classBound,rows,frame⟩:=actual_normal_nb09_fields D J 0 w B 2 K hK row fr invD
+  obtain ⟨pos,shape,classBound,rows,frame⟩:=actual_normal_nb09_fields D₀ J 0 w B 2 K hK row fr invD
   simp only [stressD] at pos classBound rows
   have paid:=T.scaled_placed_forcing_price R E₀ order j.val (J+1) C gain i w w le_rfl bumps siteSmall Dₜ Dₙ target localPaid
   let force:=fun z:Model=>-(E₀.part i ((site.chart (owner i.val)).symm z) •
