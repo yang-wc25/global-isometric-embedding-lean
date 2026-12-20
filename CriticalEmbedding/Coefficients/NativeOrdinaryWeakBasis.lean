@@ -10,6 +10,7 @@ including their values at the center of the opening.
 -/
 
 noncomputable section
+set_option cleanup.letToHave false
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -16,6 +16,7 @@ basis at this mark. Their ordinary rows are transported along a single
 angular chart of the original compression. -/
 
 noncomputable section
+set_option cleanup.letToHave false
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option maxHeartbeats 250000

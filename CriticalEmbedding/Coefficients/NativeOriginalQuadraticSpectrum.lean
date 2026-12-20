@@ -6,6 +6,7 @@ with the prescribed spectral ratio. The compact analytic quadratic chart
 is centered at that same ordinary point. -/
 
 noncomputable section
+set_option cleanup.letToHave false
 set_option maxHeartbeats 250000
 set_option synthInstance.maxHeartbeats 260000
 set_option synthInstance.maxSize 4096
