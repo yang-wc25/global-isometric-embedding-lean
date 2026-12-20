@@ -1,12 +1,19 @@
-import CriticalEmbedding.Coefficients.NativeGroupReserveReadings
+import CriticalEmbedding.Coefficients.NativeOrdinaryReserveReadings
+import CriticalEmbedding.Coefficients.NativeOrdinaryScalarEntries
+import CriticalEmbedding.Coefficients.NativeOrdinaryElectedSnd
+import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
+import CriticalEmbedding.Coefficients.NativeGroupOpeningReadings
 import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
 
 /-!
 # An ordinary interval on the original winning group
 
-Thin wrapper connecting `RawSignedProgram` to the program-free
-`MaterialKernelPatch.group_reserve_of_opening`, staying strictly in the
-default (non-2100) `AddCommGroup Cov` alignment of `NativeOrdinarySpectrumData`.
+Proves `MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ`
+strictly in the default (non-2100) `AddCommGroup Cov` alignment shared by
+`NativeMovingSignedAtlas`, `NativeOrdinarySpectrumData`,
+`NativeMovingGaussianMatrices`, and `NativeGroupOpeningReadings`, calling the
+polymorphic `reserve_of_physical_opening_from_scalar` directly against the
+introduced `let`-fvars of `L.ordinaryReserveWhere`.
 -/
 
 noncomputable section
@@ -38,6 +45,15 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
+
+private theorem nhds_zero_of_norm_ball {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    (S : Submodule ℝ X) (test : ↥S → Prop → Prop)
+    (hball : ∃ r : ℝ, 0 < r ∧ ∀ z : ↥S, ‖(z : X)‖ < r → ∀ g : Prop, g → test z g) :
+    ∀ᶠ z in 𝓝 (0 : ↥S), ∀ g : Prop, g → test z g := by
+  obtain ⟨r, hr, h⟩ := hball
+  refine Metric.mem_nhds_iff.mpr ⟨r, hr, fun z hz => h z ?_⟩
+  rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at hz
+  exact hz
 
 private theorem norm_ball_of_nhds_zero_clm {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -130,7 +146,6 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.gaussianNormalRead MaterialKernelPatch.movingGaussianMatrices
   MaterialKernelPatch.openedReadTables originalOpeningRiesz cubicKernelCoordinatesEquiv
   physicalFastCovector OriginalOpeningReserve MaterialKernelPatch.rawSchurGroupAt
-  MaterialKernelPatch.groupOpeningAt
 attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray materialCubicForm
 
@@ -173,6 +188,8 @@ local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
+local notation:max "Y_at" w:arg h:arg => CubicKernelCoordinates (Module.Dual ℝ (C_at w h).ker)
+local notation:max "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
 
 private theorem MaterialKernelPatch.RawSignedProgram.ordinary_opening_plain
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
@@ -209,7 +226,6 @@ private theorem MaterialKernelPatch.RawSignedProgram.gaussianMatrices_eq_plain
   unfold MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   exact dite_eq_left hx
 
-set_option maxHeartbeats 250000
 set_option linter.unusedVariables false in
 /-- Apply the physical opening and the two table identifications to
 this mark before restricting the angular neighborhood. -/
@@ -231,9 +247,45 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_from_germ
   have hBall := norm_ball_of_nhds_zero_clm Tang test keep
   unfold MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   intro u τ' nat cot k K
-  have hRes := P.group_reserve_of_opening b q a ha w.1.1 w.1.2 hx imm w.2 sign plane pivot
-    u (L.right j w) (L.left j w) names normal basis hOpen test hBall hGood
-  exact hRes
+  let r₀ := L.right j w
+  let l₀ := L.left j w
+  let km := μ w.1.2
+  let polar : (TangentSpace IM k.1 →L[ℝ] ℝ) → (TangentSpace IM k.1 →L[ℝ] ℝ) → ↥K → ℝ :=
+    fun v₁ v₂ t => packetPolarRow (n := n) (M := M) k.1 v₁ v₂ t.val
+  let sq : (TangentSpace IM k.1 →L[ℝ] ℝ) → ↥K → ℝ :=
+    fun v₁ t => originalSquare (I := IM) k.1 v₁ t.val
+  let selected := fun i =>
+    P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+      ((cubicKernelCoordinatesEquiv (C₀).ker).symm (l₀ i))
+  let pair := P.movingGaussianMatrices b q a ha imm names normal basis w.1.1 w.1.2 hx
+    u r₀ l₀
+  let tab := P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  let read : Y_at w hx → Old km.1.1 := fun y => (nat ((RieszAt w hx).symm y)).val
+  let row (i : Fin n) (v' : Cov) (t : Old km.1.1) : ℝ :=
+    (basis w.1.2).coord i (gaussianPolarTangent (n := n) (M := M) km.1.1 t (cot v'))
+  let speed (i : Fin n) (ξ v' : Cov) (t : Old km.1.1) : ℝ :=
+    physicalFastCovector «D» raw z sf d ds δ C code km.1.1 t km.2
+      (gaussianValueColumn (f := f) ord radius B km w.1.1) names (normal w.1.2)
+      (P.gaussianNormalRead w.1.1 w.1.2 hx names (normal w.1.2) ξ v') (basis w.1.2 i)
+  let original (t : Fin 96) : Old km.1.1 :=
+    P.gaussianLeftTensor b q a ha imm w.1.1 w.1.2 hx (l₀ t)
+  have hSame : ∀ t, read ((RieszAt w hx) (selected t)) = original t := fun t =>
+    P.ordinary_original_tensor b q a ha w.1.1 w.1.2 hx imm (l₀ t)
+  have hLin := P.opening_entries_scalar_linear b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+  have hPair1 := P.elected_pair_fst_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u r₀ l₀
+  have hPair2 := P.elected_pair_snd_eq b q a ha w.1.1 w.1.2 hx imm names normal basis u r₀ l₀
+  have hTab1 := P.elected_opened_fst_eq b w.1.1 w.1.2 hx imm names normal basis
+  have hTab2 := P.elected_opened_snd_eq b w.1.1 w.1.2 hx imm names normal basis
+  have hOpen' : physicalOpeningReadings (X := Cov) (E₀ := Fin (n-1) → ℝ)
+      (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K) (W_at w) (C_at w hx) cot nat polar sq
+      plane pivot.read u τ' sign r₀ selected := hOpen
+  exact reserve_of_physical_opening_from_scalar (I := Fin n) (X := Cov) (E₀ := Fin (n-1) → ℝ)
+    (V := TangentSpace IM k.1 →L[ℝ] ℝ) (K := ↥K)
+    (W_at w) (C_at w hx) cot nat polar sq plane pivot.read
+    u τ' sign r₀ selected
+    nat.injective hOpen' pair tab
+    read row speed original hSame hLin hPair1 hPair2 hTab1 hTab2 test
+    (nhds_zero_of_norm_ball Tang test hBall) hGood
 
 end Program
 end MaterialPatchProofs
