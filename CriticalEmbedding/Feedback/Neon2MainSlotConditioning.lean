@@ -47,10 +47,11 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
-open CriticalEmbedding.Feedback.Neon2HermiteStepSolver
+open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2SlotConditioningAlgebra
 
 section RightInverseAndPencil
@@ -71,9 +72,9 @@ theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
     [NormedAddCommGroup S] [NormedSpace ℝ S] [NormedAddCommGroup Out] [NormedSpace ℝ Out]
     (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (C : S →L[ℝ] Out) (ξ : StrongDual ℝ (E n))
     {α : ℝ} (hα : α ≠ 0) :
-    LinearMap.ker (mixedStressPencil j C (α • ξ)) = LinearMap.ker (mixedStressPencil j C ξ) := by
+    (mixedStressPencil j C (α • ξ)).ker = (mixedStressPencil j C ξ).ker := by
   ext v
-  simp only [LinearMap.mem_ker]
+  simp only [LinearMap.mem_ker, ContinuousLinearMap.mem_ker]
   constructor
   · intro hv
     ext q
@@ -93,11 +94,14 @@ theorem mixedStressPencil_smul_ker {n : ℕ} {S Out : Type*}
 
 /-- Extract `finrank ℝ (mixedStressPencil j v.2.1 (s.chart (1, c.angle pt))).ker = 2` directly
 from `NativeMarkedCell.works` at any guard point `pt ∈ c.guard`. -/
-theorem mixedStressPencil_ker_finrank_of_works {n r : ℕ} {A P S N : Type*}
+theorem mixedStressPencil_ker_finrank_of_works {n r : ℕ} {A P K κ S N : Type*}
     [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]
+    [Fintype κ] [DecidableEq κ]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup N] [InnerProductSpace ℝ N] [FiniteDimensional ℝ N]
-    {K : Set P} {κ : ℝ} {C₀ : S →L[ℝ] N} {D₀ : E n →L[ℝ] S →L[ℝ] N}
+    {C₀ : S →L[ℝ] N} {D₀ : E n →L[ℝ] S →L[ℝ] N}
     {c : NativeMarkedCell r A P (E n) S N (Fin n)}
     {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
     {eb : Module.Basis (Fin n) ℝ (E n)}
@@ -129,22 +133,22 @@ def scaleNativeAngularField {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ 
     {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {eb : Module.Basis (Fin n) ℝ (E n)}
     {dC : E n → E n →L[ℝ] Vg →L[ℝ] E qFrame} {ξ : (E n × Z) → StrongDual ℝ (E n)}
     {o : E n × Z} (A : NativeAngularField N eb dC ξ o) (α : ℝ) (hα : 0 < α) :
-    NativeAngularField N eb dC (fun p => α • ξ p) o :=
-  let c : ℝ := radialGainFactor n α / α
-  have hc : 0 < c := div_pos (radialGainFactor_pos n hα) hα
-  { guard := A.guard
-    isOpen_guard := A.isOpen_guard
-    anchor := A.anchor
-    inDomain := A.inDomain
-    right := fun p i => c • A.right p i
-    left := fun p i => c⁻¹ • A.left p i
-    hessian := fun p => α • A.hessian p
-    face := contDiffOn_const.smul A.face
-    smoothRight := fun l => contDiffOn_const.smul (A.smoothRight l)
-    smoothLeft := fun l => contDiffOn_const.smul (A.smoothLeft l)
-    smoothHessian := contDiffOn_const.smul A.smoothHessian
-    physical := fun p hp => (native_sample_radial N.stress (N.metric p.1) eb (N.row p.1) (dC p.1)
-      (ξ p) (A.right p) (A.left p) (A.hessian p) (A.physical p hp) α c hα hc.ne').1 }
+    NativeAngularField N eb dC (fun p => α • ξ p) o where
+  guard := A.guard
+  isOpen_guard := A.isOpen_guard
+  anchor := A.anchor
+  inDomain := A.inDomain
+  right := fun p i => (radialGainFactor n α / α) • A.right p i
+  left := fun p i => (radialGainFactor n α / α)⁻¹ • A.left p i
+  hessian := fun p => α • A.hessian p
+  face := contDiffOn_const.smul A.face
+  smoothRight := fun l => contDiffOn_const.smul (A.smoothRight l)
+  smoothLeft := fun l => contDiffOn_const.smul (A.smoothLeft l)
+  smoothHessian := A.smoothHessian.const_smul α
+  physical := fun p hp => by
+    have hc : 0 < radialGainFactor n α / α := div_pos (radialGainFactor_pos n hα) hα
+    exact (native_sample_radial N.stress (N.metric p.1) eb (N.row p.1) (dC p.1)
+      (ξ p) (A.right p) (A.left p) (A.hessian p) (A.physical p hp) α (radialGainFactor n α / α) hα hc.ne').1
 
 private theorem scaleNativeAngularField_unitColumn_eq {Z : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {eb : Module.Basis (Fin n) ℝ (E n)}
@@ -157,12 +161,14 @@ private theorem scaleNativeAngularField_unitColumn_eq {Z : Type*} [NormedAddComm
   have hmixed (t s : ℝ) (u v : StrongDual ℝ (E n)) :
       mixedStressCovector N.stress (t • u) (s • v) = (t * s) • mixedStressCovector N.stress u v := by
     ext q
-    simp [mixedStressCovector, ContinuousLinearMap.comp_apply, mul_assoc]
+    simp only [mixedStressCovector, ContinuousLinearMap.comp_apply, ContinuousLinearMap.smul_apply,
+      smul_eq_mul, map_smul]
+    ring
   have hground (l : Fin 2) :
       N.groundVector p.1 (α • ξ p) (c • A.right p l) =
         (α * c) • N.groundVector p.1 (ξ p) (A.right p l) := by
-    simp only [NormalMeanChart.groundVector, NormalMeanChart.primaryVector, hmixed,
-      metricRowCoefficient, ContinuousLinearMap.smul_comp, map_smul]
+    simp only [NormalMeanChart.groundVector, hmixed, metricRowCoefficient,
+      ContinuousLinearMap.smul_comp, map_smul]
   have henergy :
       N.groundEnergy p.1 (α • ξ p) (c • A.right p 0) (c • A.right p 1) =
         (α * c) ^ 2 * N.groundEnergy p.1 (ξ p) (A.right p 0) (A.right p 1) := by
@@ -172,17 +178,16 @@ private theorem scaleNativeAngularField_unitColumn_eq {Z : Type*} [NormedAddComm
   have hbalance : (scaleNativeAngularField A α hα).gaussianMass p * (α ^ 2 * c) ^ 2 = A.gaussianMass p := by
     let H₀ := A.hessian p
     have hmass := nativeHessian_standard_mass H₀ (A.physical p hp).2.2.1 (A.physical p hp).2.2.2.2.1
-    have hmass' := nativeHessian_standard_mass ((scaleNativeAngularField A α hα).hessian p)
+    have hmass' := nativeHessian_standard_mass (α • H₀)
       ((scaleNativeAngularField A α hα).physical p hp).2.2.1
       ((scaleNativeAngularField A α hα).physical p hp).2.2.2.2.1
-    have hmat : realDampingMatrix ((scaleNativeAngularField A α hα).hessian p) =
-        α • realDampingMatrix H₀ := by
+    have hmat : realDampingMatrix (α • H₀) = α • realDampingMatrix H₀ := by
       ext i j
-      change (α • H₀ i j).im = α * (H₀ i j).im
-      simp [Complex.real_smul]
+      simp [realDampingMatrix, Matrix.smul_apply, Complex.real_smul]
     have hscaled : (scaleNativeAngularField A α hα).gaussianMass p * Real.sqrt (α ^ n) =
         A.gaussianMass p := by
-      change nativeGaussianMass _ * Real.sqrt (α ^ n) = nativeGaussianMass _
+      change nativeGaussianMass (markHessianForm (α • H₀) _ Complex.imCLM) * Real.sqrt (α ^ n) =
+        nativeGaussianMass (markHessianForm H₀ _ Complex.imCLM)
       rw [hmass, hmass', hmat, Matrix.det_smul, Fintype.card_fin, Real.sqrt_mul (pow_nonneg hα.le n)]
       have hdet := (realDampingMatrix_pos H₀ (A.physical p hp).2.2.1 (A.physical p hp).2.2.2.2.1).det_pos
       field_simp [(Real.sqrt_pos.mpr (pow_pos hα n)).ne', (Real.sqrt_pos.mpr hdet).ne']
@@ -190,13 +195,9 @@ private theorem scaleNativeAngularField_unitColumn_eq {Z : Type*} [NormedAddComm
       dsimp only [c, radialGainFactor]
       field_simp [hα.ne']
     rw [hgain, Real.sq_sqrt (Real.sqrt_nonneg _), hscaled]
-  change ((scaleNativeAngularField A α hα).gaussianMass p * (1 / 2 : ℝ) *
-      N.groundEnergy p.1 (α • ξ p) (c • A.right p 0) (c • A.right p 1)) •
-        mixedStressCovector N.stress (α • ξ p) (α • ξ p) =
-    (A.gaussianMass p * (1 / 2 : ℝ) *
-      N.groundEnergy p.1 (ξ p) (A.right p 0) (A.right p 1)) •
-        mixedStressCovector N.stress (ξ p) (ξ p)
-  rw [henergy, hmixed, smul_smul, ← hbalance]
+  unfold NativeAngularField.unitColumn
+  dsimp only [scaleNativeAngularField]
+  rw [show (radialGainFactor n α / α) = c from rfl, henergy, hmixed, smul_smul, ← hbalance]
   congr 1
   ring
 
@@ -207,50 +208,47 @@ def scaleMaterialHaarRoom {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSour
     {body : H → ∀ k, Set (NativeMarkSource 96 k)}
     {N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ} {y : E n}
     (P : MaterialHaarRoom μ body N y) (α : ℝ) (hα : 0 < α) :
-    MaterialHaarRoom μ body N y :=
-  let ang : ∀ j : Fin P.count,
-      NativeAngularField N P.basis (fderiv ℝ N.row)
-        (fun p => α • (P.original j).frequency p) (P.original j).anchor :=
-    fun j => scaleNativeAngularField (P.original j).angular α hα
-  let mark' : ∀ j : Fin P.count, E n → body (P.sheet j) (P.arity j) → MeanAngularMark n :=
-    fun j z t =>
-      let p := (z, (P.original j).offset z + P.samplingRadius • t.val)
-      N.complexColumnMark z (α • (P.original j).frequency p)
-        ((ang j).right p 0) ((ang j).right p 1) ((ang j).gaussianMass p)
-  have hIntEq (j : Fin P.count) (z : E n) (hz : z ∈ P.window) (t : body (P.sheet j) (P.arity j)) :
-      N.primaryIntegrand z (mark' j z t) = N.primaryIntegrand z (P.mark j z t) := by
+    MaterialHaarRoom μ body N y where
+  count := P.count
+  positiveCount := P.positiveCount
+  sheet := P.sheet
+  arity := P.arity
+  mark := fun j z t =>
+    let p := (z, (P.original j).offset z + P.samplingRadius • t.val)
+    let ang := scaleNativeAngularField (P.original j).angular α hα
+    N.complexColumnMark z (α • (P.original j).frequency p)
+      (ang.right p 0) (ang.right p 1) (ang.gaussianMass p)
+  graph := P.graph
+  coordinates := P.coordinates
+  window := P.window
+  openWindow := P.openWindow
+  atCenter := P.atCenter
+  basis := P.basis
+  samplingRadius := P.samplingRadius
+  radius_pos := P.radius_pos
+  original := fun j =>
+    { anchor := (P.original j).anchor
+      frequency := fun p => α • (P.original j).frequency p
+      angular := scaleNativeAngularField (P.original j).angular α hα
+      offset := (P.original j).offset
+      offsetSmooth := (P.original j).offsetSmooth
+      inside := (P.original j).inside
+      realizes := fun _ _ _ => rfl }
+  inGraph := P.inGraph
+  inDomain := P.inDomain
+  mass := P.mass
+  integrable := fun z hz j => by
+    refine (P.integrable z hz j).congr (ae_of_all _ fun t => ?_)
     rw [(P.original j).realizes z hz t]
-    dsimp only [mark']
+    dsimp only
+    rw [N.complexColumnMark_value, N.complexColumnMark_value]
+    exact (scaleNativeAngularField_unitColumn_eq (P.original j).angular α hα ((P.original j).inside z hz t)).symm
+  regular := fun j => (P.regular j).congr fun z hz => by
+    refine integral_congr_ae (ae_of_all _ fun t => ?_)
+    rw [(P.original j).realizes z hz t]
+    dsimp only
     rw [N.complexColumnMark_value, N.complexColumnMark_value]
     exact scaleNativeAngularField_unitColumn_eq (P.original j).angular α hα ((P.original j).inside z hz t)
-  { count := P.count
-    positiveCount := P.positiveCount
-    sheet := P.sheet
-    arity := P.arity
-    mark := mark'
-    graph := P.graph
-    coordinates := P.coordinates
-    window := P.window
-    openWindow := P.openWindow
-    atCenter := P.atCenter
-    basis := P.basis
-    samplingRadius := P.samplingRadius
-    radius_pos := P.radius_pos
-    original := fun j =>
-      { anchor := (P.original j).anchor
-        frequency := fun p => α • (P.original j).frequency p
-        angular := ang j
-        offset := (P.original j).offset
-        offsetSmooth := (P.original j).offsetSmooth
-        inside := (P.original j).inside
-        realizes := fun _ _ _ => rfl }
-    inGraph := P.inGraph
-    inDomain := P.inDomain
-    mass := P.mass
-    integrable := fun z hz j => (P.integrable z hz j).congr (ae_of_all _ fun t => (hIntEq j z hz t).symm)
-    regular := fun j => (P.regular j).congr fun z hz => by
-      change (∫ t, N.primaryIntegrand z (mark' j z t) ∂_) = ∫ t, N.primaryIntegrand z (P.mark j z t) ∂_
-      exact integral_congr_ae (ae_of_all _ fun t => hIntEq j z hz t) }
 
 theorem scaleMaterialHaarRoom_slotFieldRatio {H : Type*}
     {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
@@ -375,37 +373,37 @@ section FiniteAggregation
 /-- Aggregate any `[Fintype ι]` family of two-stage conditioning bounds (Stage-A `(floor, cap_ang,
 freq, Bβ, B_left)` + Stage-B/C `I_row ↦ (B_gram, B_comp)`) into ONE uniform Stage-A 5-tuple and
 ONE uniform Stage-B/C map `I_row ↦ (B_gram, B_comp)`. -/
-theorem finite_halfRadius_conditioning_bounds {ι : Type*} [Fintype ι]
-    (P : ι → ℝ → ℝ → ℝ → ℝ → ℝ → Prop)
-    (Q : ι → ℝ → ℝ → ℝ → Prop)
+theorem finite_halfRadius_conditioning_bounds {Idx : Type*} [Fintype Idx]
+    (P : Idx → ℝ → ℝ → ℝ → ℝ → ℝ → Prop)
+    (Q : Idx → ℝ → ℝ → ℝ → Prop)
     (hPmono : ∀ i fl₁ fl₂ ca₁ ca₂ fr₁ fr₂ bβ₁ bβ₂ bl₁ bl₂,
       fl₂ ≤ fl₁ → ca₁ ≤ ca₂ → fr₁ ≤ fr₂ → bβ₁ ≤ bβ₂ → bl₁ ≤ bl₂ →
       P i fl₁ ca₁ fr₁ bβ₁ bl₁ → P i fl₂ ca₂ fr₂ bβ₂ bl₂)
     (hQmono : ∀ i I bg₁ bg₂ bc₁ bc₂, bg₁ ≤ bg₂ → bc₁ ≤ bc₂ → Q i I bg₁ bc₁ → Q i I bg₂ bc₂)
-    (hEach : ∀ i : ι, ∃ fl ca fr bβ bl : ℝ,
+    (hEach : ∀ i : Idx, ∃ fl ca fr bβ bl : ℝ,
       0 < fl ∧ 0 < ca ∧ 0 < fr ∧ 0 < bβ ∧ 0 < bl ∧ P i fl ca fr bβ bl ∧
       ∀ I : ℝ, 0 ≤ I → ∃ bg bc : ℝ, 0 < bg ∧ 0 < bc ∧ Q i I bg bc) :
     ∃ floor cap_ang freq Bβ B_left : ℝ,
       0 < floor ∧ 0 < cap_ang ∧ 0 < freq ∧ 0 < Bβ ∧ 0 < B_left ∧
-      (∀ i : ι, P i floor cap_ang freq Bβ B_left) ∧
+      (∀ i : Idx, P i floor cap_ang freq Bβ B_left) ∧
       ∀ I : ℝ, 0 ≤ I → ∃ B_gram B_comp : ℝ, 0 < B_gram ∧ 0 < B_comp ∧
-        ∀ i : ι, Q i I B_gram B_comp := by
+        ∀ i : Idx, Q i I B_gram B_comp := by
   classical
   choose fl ca fr bβ bl hfl hca hfr hbβ hbl hP hQ using hEach
-  let floor' : ℝ := if hne : (Finset.univ : Finset ι).Nonempty then
+  let floor' : ℝ := if hne : (Finset.univ : Finset Idx).Nonempty then
     Finset.univ.inf' hne fl else 1
-  let cap_ang : ℝ := 1 + ∑ i : ι, ca i
-  let freq : ℝ := 1 + ∑ i : ι, fr i
-  let Bβ : ℝ := 1 + ∑ i : ι, bβ i
-  let B_left : ℝ := 1 + ∑ i : ι, bl i
+  let cap_ang : ℝ := 1 + ∑ i : Idx, ca i
+  let freq : ℝ := 1 + ∑ i : Idx, fr i
+  let Bβ : ℝ := 1 + ∑ i : Idx, bβ i
+  let B_left : ℝ := 1 + ∑ i : Idx, bl i
   have hfloor'_pos : 0 < floor' := by
     dsimp only [floor']
     split_ifs with hne
     · rw [Finset.lt_inf'_iff]; exact fun i _ => hfl i
     · exact zero_lt_one
-  have hsum_nn (f : ι → ℝ) (hf : ∀ i, 0 < f i) : 0 ≤ ∑ i : ι, f i :=
+  have hsum_nn (f : Idx → ℝ) (hf : ∀ i, 0 < f i) : 0 ≤ ∑ i : Idx, f i :=
     Finset.sum_nonneg fun i _ => (hf i).le
-  have hle_sum (f : ι → ℝ) (hf : ∀ i, 0 < f i) (i : ι) : f i ≤ 1 + ∑ j : ι, f j :=
+  have hle_sum (f : Idx → ℝ) (hf : ∀ i, 0 < f i) (i : Idx) : f i ≤ 1 + ∑ j : Idx, f j :=
     (Finset.single_le_sum (fun j _ => (hf j).le) (Finset.mem_univ i)).trans (le_add_of_nonneg_left zero_le_one)
   refine ⟨floor', cap_ang, freq, Bβ, B_left, hfloor'_pos,
     by dsimp only [cap_ang]; linarith [hsum_nn ca hca],
@@ -414,16 +412,16 @@ theorem finite_halfRadius_conditioning_bounds {ι : Type*} [Fintype ι]
     by dsimp only [B_left]; linarith [hsum_nn bl hbl], ?_, ?_⟩
   · intro i
     have hfl_le : floor' ≤ fl i := by
-      have hne : (Finset.univ : Finset ι).Nonempty := ⟨i, Finset.mem_univ i⟩
+      have hne : (Finset.univ : Finset Idx).Nonempty := ⟨i, Finset.mem_univ i⟩
       dsimp only [floor']
       rw [dif_pos hne]
       exact Finset.inf'_le fl (Finset.mem_univ i)
     exact hPmono i (fl i) floor' (ca i) cap_ang (fr i) freq (bβ i) Bβ (bl i) B_left
       hfl_le (hle_sum ca hca i) (hle_sum fr hfr i) (hle_sum bβ hbβ i) (hle_sum bl hbl i) (hP i)
   · intro I hI
-    choose bg bc hbg hbc hQi using fun i : ι => hQ i I hI
-    let B_gram : ℝ := 1 + ∑ i : ι, bg i
-    let B_comp : ℝ := 1 + ∑ i : ι, bc i
+    choose bg bc hbg hbc hQi using fun i : Idx => hQ i I hI
+    let B_gram : ℝ := 1 + ∑ i : Idx, bg i
+    let B_comp : ℝ := 1 + ∑ i : Idx, bc i
     refine ⟨B_gram, B_comp,
       by dsimp only [B_gram]; linarith [hsum_nn bg hbg],
       by dsimp only [B_comp]; linarith [hsum_nn bc hbc],

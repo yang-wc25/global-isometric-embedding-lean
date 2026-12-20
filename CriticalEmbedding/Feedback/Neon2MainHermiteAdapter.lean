@@ -46,9 +46,8 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2LeftRightPhases
-open CriticalEmbedding.Feedback.Neon2LocalOffsetPrices
+open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
@@ -92,6 +91,7 @@ private lemma rpow_absorb_cap {A e : ℝ} (hA : 0 ≤ A) (he : 0 < e) :
 For every `costBook` and every stage `i : Fin 3`, the shifted late exponent
 `γ_err - 9 / 8 - prices.primaryCount.loss * (par.β + par.η) - ((n : ℝ) + 0) * par.β`
 is strictly positive (`> 0`). -/
+omit [CompactSpace M] [BoundarylessManifold 𝓘(ℝ, X) M] in
 theorem weighted_hermite_errGate_exp_pos
     (j : S₀ ≃ₗ[ℝ] SymmetricSquare X)
     (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
@@ -365,6 +365,7 @@ theorem enlargedBand0AttenuatedStage_of_weighted_hermite
         exact Finset.mem_singleton.mp (Finsupp.support_single_subset hmem)
       · rw [hneg, Finsupp.support_neg] at hmem
         exact Finset.mem_singleton.mp (Finsupp.support_single_subset hmem)
+    dsimp only
     rw [hpEq a ha, hkeyEq, hkeyOwn a ha, hkeyCtr a ha]
     exact ((solves a ha).toRawDrivenOwnerSolve.orientedMode_fields.2.2.2).trans (hroomKey a ha)
   · intro A hsame hret
