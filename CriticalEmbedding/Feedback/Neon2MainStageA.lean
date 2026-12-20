@@ -1,6 +1,7 @@
 import CriticalEmbedding.Feedback.Neon2StageAParameters
 import CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
 import CriticalEmbedding.Convergence.Smoothing.FixedMomentParameterOrder
+import CriticalEmbedding.Endpoint.InstalledQuarticEndpoint
 
 /-!
 # Stage-A Non-Circular Parameter Assembly (`Neon2MainStageA`)
@@ -250,15 +251,62 @@ def twoBandStageAReqRowOrd (n stage : ℕ) (M : Type uM) [TopologicalSpace M] [C
   let N_ord := max 7 (max 1 (historyProfileMoments par))
   registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1)
 
-/-- Stage-A Band-1 `T_unit` demand jet order `J₂_Tunit` satisfying `Neon2TwoBandStage2Bridge.hShape`. -/
-def twoBandStageAJ2Tunit (n stage : ℕ) : ℕ :=
+/-- Stage-A deterministic velocity price (`64`) discharging `4 * 16 ≤ velocityPrice` in `hbook16`. -/
+def twoBandStageAVelocity (_r : ℕ) : ℝ≥0 := 64
+
+/-- Stage-A deterministic comparison price discharging
+`4 * 16 + 2 ^ (B.block (r + 1)).grade * (10 * 16 ^ 2) ≤ comparisonPrice` in `hbook16`. -/
+def twoBandStageAComparison (r : ℕ) : ℝ≥0 :=
+  64 + 2 ^ (stageNextGrade r) * 2560
+
+/-- Stage-A `QuarticBlockPrices` immediately discharges `Neon2AttenuatedDrivenClosure.hbook16`. -/
+theorem twoBandStageA_hbook16 {atlas : BufferedScalarAtlas «ι» n M} {B : PhysicalTransferBlocks atlas}
+    (hprices : QuarticBlockPrices B twoBandStageAComparison twoBandStageAVelocity) (r : ℕ) :
+    4 * (16 : ℝ) ≤ ((B.block r).velocityPrice : ℝ) ∧
+    4 * (16 : ℝ) + (2 : ℝ) ^ (B.block (r + 1)).grade * (10 * (16 : ℝ) ^ 2) ≤
+      ((B.block r).comparisonPrice : ℝ) := by
+  have hr := hprices r
+  have hr1 := hprices (r + 1)
+  refine ⟨?_, ?_⟩
+  · rw [hr.2.2.2]; unfold twoBandStageAVelocity; norm_num
+  · rw [hr.2.2.1, hr1.1]; unfold twoBandStageAComparison stageNextGrade
+    push_cast
+    have h16 : (10 : ℝ) * (16 : ℝ) ^ 2 = 2560 := by norm_num
+    rw [h16]
+    linarith
+
+/-- Stage-A deterministic radial-moment degree `p₂ := ⌈(9/8) / par.β⌉₊ + 1` unconditionally
+satisfying `(9 / 8 : ℝ) < (p₂ + 1) * par.β`. -/
+def twoBandStageADegree (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) : ℕ :=
+  Nat.ceil ((9 / 8 : ℝ) / (twoBandStageAPar n stage dv c).β) + 1
+
+theorem twoBandStageADegree_spec (n stage dv : ℕ) (c : {s : ℝ // 0 < s}) :
+    let par := twoBandStageAPar n stage dv c
+    (9 / 8 : ℝ) < ((twoBandStageADegree n stage dv c + 1 : ℕ) : ℝ) * par.β := by
+  intro par
+  have hβ : 0 < par.β := par.beta_pos
+  have hceil : (9 / 8 : ℝ) / par.β ≤ (Nat.ceil ((9 / 8 : ℝ) / par.β) : ℝ) :=
+    Nat.le_ceil _
+  have hmul : (9 / 8 : ℝ) ≤ (Nat.ceil ((9 / 8 : ℝ) / par.β) : ℝ) * par.β :=
+    (div_le_iff₀ hβ).mp hceil
+  have hlt : (Nat.ceil ((9 / 8 : ℝ) / par.β) : ℝ) * par.β <
+      ((twoBandStageADegree n stage dv c + 1 : ℕ) : ℝ) * par.β := by
+    apply mul_lt_mul_of_pos_right _ hβ
+    unfold twoBandStageADegree
+    push_cast
+    linarith
+  exact lt_of_le_of_lt hmul hlt
+
+/-- Stage-A Band-1 `T_unit` demand jet order `J₂_Tunit` satisfying `Neon2TwoBandStage2Bridge.hShape`
+for ANY radial degree `p₂` (no `p₂ ≤ depth` assumption needed!). -/
+def twoBandStageAJ2Tunit (n stage p₂ : ℕ) : ℕ :=
   let m₀ := stageNextGrade stage
   let depth := nativeGridFeedbackDepth n stage
-  quarticFeedbackBase m₀ depth (0 : Fin 2).castSucc + depth + 5
+  quarticFeedbackBase m₀ depth (0 : Fin 2).castSucc + p₂ + 5
 
 /-- Complete Stage-A descending 3-moment & order ladder wired directly to W3's `twoBandStageAGrid`
-and W1's `twoBandStageAJ2Tunit`. -/
-def twoBandStageALadder (n stage : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (E n) M]
+and W1's `twoBandStageAJ2Tunit` at degree `p₂`. -/
+def twoBandStageALadder (n stage p₂ : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
     (S₀ : Type) [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
     (par : PhysicalFeedbackParameters n stage)
@@ -268,14 +316,14 @@ def twoBandStageALadder (n stage : ℕ) (M : Type uM) [TopologicalSpace M] [Char
     (twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang)
     (twoBandStageAReqOrder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang)
     (twoBandStageAReqRowOrd.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang)
-    (twoBandStageAJ2Tunit n stage)
+    (twoBandStageAJ2Tunit n stage p₂)
 
-theorem twoBandStageALadder_reqs (n stage : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (E n) M]
+theorem twoBandStageALadder_reqs (n stage p₂ : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (E n) M]
     [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
     (S₀ : Type) [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
     (par : PhysicalFeedbackParameters n stage)
     (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) :
-    let L := twoBandStageALadder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang
+    let L := twoBandStageALadder.{uM, uHost} n stage p₂ M S₀ par floor cap_ang hfloor hcap_ang
     twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 L.grade₂ 0 ≤ L.P_Z ∧
     twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 1 L.grade_hi₁ L.P_Z ≤ L.P_Y ∧
     twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 0 L.grade_hi₀ L.P_Y ≤ L.P_U ∧
@@ -287,11 +335,42 @@ theorem twoBandStageALadder_reqs (n stage : ℕ) (M : Type uM) [TopologicalSpace
     L.H_row0 = twoBandStageAReqRowOrd.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 0 L.grade_hi₀ L.P_Y :=
   mkTwoBandStageALadder_reqs n stage _ _ _ _
 
-theorem twoBandStageAJ2Tunit_ge_shape (n stage p₂ : ℕ) (hp₂ : p₂ ≤ nativeGridFeedbackDepth n stage) :
+theorem twoBandStageAJ2Tunit_ge_shape (n stage p₂ : ℕ) :
     quarticFeedbackBase (stageNextGrade stage)
       (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + p₂ + 5 ≤
-    twoBandStageAJ2Tunit n stage := by
-  unfold twoBandStageAJ2Tunit; dsimp only; omega
+    twoBandStageAJ2Tunit n stage p₂ :=
+  le_rfl
+
+/-- Root-entrance jet order `J₂ stage` chosen in Stage A: covers BOTH `L.J_root` (for W3's
+weighted Hermite rows and all 3 stages' `order_i` / `N_in_i`) AND `observer + p₂ + 6` (for
+Stage-2 `Neon2TwoBandStage2Bridge.hShape`, `p₂ ≤ J₂`, `Jₘ + 1 + p₂ ≤ J₂`), plus `1 ≤ J₂`. -/
+def twoBandStageAJ2Root (n stage p₂ : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
+    (S₀ : Type) [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
+    (par : PhysicalFeedbackParameters n stage)
+    (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) : ℕ :=
+  let L := twoBandStageALadder.{uM, uHost} n stage p₂ M S₀ par floor cap_ang hfloor hcap_ang
+  max (L.J_root + p₂ + 6) (twoBandStageAJ2Tunit n stage p₂ + 1)
+
+theorem twoBandStageAJ2Root_bounds (n stage p₂ : ℕ) (M : Type uM) [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [T2Space M]
+    (S₀ : Type) [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
+    (par : PhysicalFeedbackParameters n stage)
+    (floor cap_ang : ℝ) (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang) :
+    let L := twoBandStageALadder.{uM, uHost} n stage p₂ M S₀ par floor cap_ang hfloor hcap_ang
+    let J₂ := twoBandStageAJ2Root.{uM, uHost} n stage p₂ M S₀ par floor cap_ang hfloor hcap_ang
+    let observer := quarticFeedbackBase (stageNextGrade stage)
+      (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
+    1 ≤ J₂ ∧
+    L.J_root ≤ J₂ ∧
+    p₂ ≤ J₂ ∧
+    observer + 3 + p₂ ≤ J₂ ∧
+    twoBandStageAJ2Tunit n stage p₂ ≤ J₂ := by
+  intro L J₂ observer
+  have h1 : L.J_root + p₂ + 6 ≤ J₂ := le_max_left _ _
+  have h2 : twoBandStageAJ2Tunit n stage p₂ + 1 ≤ J₂ := le_max_right _ _
+  have h3 : twoBandStageAJ2Tunit n stage p₂ = observer + p₂ + 5 := rfl
+  omega
 
 end StageAChoices
 
@@ -301,7 +380,10 @@ end StageAChoices
 #print axioms twoBandStageAPar_eq_twoTierSampling
 #print axioms twoBandStageAPar_eq_calibrated_K1p
 #print axioms twoBandStageAPar_spectral_gap
+#print axioms twoBandStageA_hbook16
+#print axioms twoBandStageADegree_spec
 #print axioms twoBandStageALadder_reqs
 #print axioms twoBandStageAJ2Tunit_ge_shape
+#print axioms twoBandStageAJ2Root_bounds
 
 end CriticalEmbedding.Feedback.Neon2MainStageA

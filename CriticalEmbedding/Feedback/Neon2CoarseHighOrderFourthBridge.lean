@@ -895,7 +895,7 @@ theorem stage2_band1_closure_from_coarse_fourth_velocity {n : ℕ} {M : Type u}
       J₂ d₀ P₁ P₂ P₃ hτNN L_std hUvel hYvel hZvel hLossLe hFourthCap
   -- 1. Run single-step Band-1 Stage-2 closure on `T_unit`.
   obtain ⟨raw₂, hPar₂, _, _, _, hMeanErr₂, hRawMean0Coeff, src₂, cover₂, _, _, _, hP₀Mean, hP₀Label, hP₀Imag,
-      ⟨mean₀_R, hMeanVal₂⟩, hVel₂⟩ :=
+      ⟨mean₀_R, hMeanVal₂⟩, hVel₂, _, _, _⟩ :=
     stage2_band1_primary_and_mean_of_radial_rooms (codim₁ := codim₁) dual normal
       stage m order p₂ J₂ degree slots sheets ν rates costs dimension exponent meanPosition meanVelocity
       radius rate value mass joint M₀ γ slow rowCost inverseCost angleCost coord epsAt

@@ -1444,12 +1444,19 @@ theorem stage2_band1_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
             ∀ a z, mean₀_R.value a z =
               ((((grade + 3 : ℕ) : ℝ≥0) * (raw₂.mean 0).coefficient : ℝ≥0) : ℝ) *
                 site.δ ^ (-3 / 2 : ℝ)) ∧
-          ∀ j : Fin 3, ∀ y : ℝ, (y = blockExponent stage ∨ y = blockExponent stage + 2 * par.β) →
+          (∀ j : Fin 3, ∀ y : ℝ, (y = blockExponent stage ∨ y = blockExponent stage + 2 * par.β) →
             ∀ o : «ι», ∀ z ∈ site.obs o,
               let v : {t : ℝ // 0 < t} :=
                 ⟨Real.sqrt (site.amplitude ^ y), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
               installed.observedVelocityWindow P₀ o (quarticFeedbackSourceOrder m depth j) v
-                (bookOut₂.2 0) (par.β + par.η) 0 z := by
+                (bookOut₂.2 0) (par.β + par.η) 0 z) ∧
+          (∀ a, cover₂.primary a = .inr a.val) ∧
+          ChargedPhaseLayout cover₂ src₂ (E₀₂.chargedGridPhaseData R₂ order step₁ (d₁ : ℝ) atoms₂) ∧
+          (∀ a, (src₂ a).source = own (E₀₂.chargedGridRoom R₂ order step₁ atoms₂ a).val ∧
+            (src₂ a).body = Metric.closedBall (R₂ (E₀₂.chargedGridRoom R₂ order step₁ atoms₂ a).val).center
+              (E₀₂.width (E₀₂.chargedGridRoom R₂ order step₁ atoms₂ a).val) ∧
+            (src₂ a).chart.symm '' cover₂.body a ⊆
+              tsupport (E₀₂.amplitude R₂ (E₀₂.chargedGridRoom R₂ order step₁ atoms₂ a))) := by
   classical
   subst par
   intro depth grade geometry site₂ R₂ E₀₂ scalar₂ d₁ band₁ atoms₂ prim₂ P₀_left P₀
@@ -1593,7 +1600,7 @@ theorem stage2_band1_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
   have hAtomCount : ∀ i l, (atoms₂ i l).count ≤ slots := fun _ _ => le_rfl
   let otherSwap : (ℕ ⊕ ℕ) → M → ℝ := fun k => phaseL (Sum.swap k)
   let laterSwap : (ℕ ⊕ ℕ) → ℝ := fun k => waveL (Sum.swap k)
-  obtain ⟨src₂_raw, cover₂_raw, hCntEq, hLossEq, hLossLe, _, hVel_raw⟩ :=
+  obtain ⟨src₂_raw, cover₂_raw, hCntEq, hLossEq, hLossLe, hLayout₂_raw, hVel_raw⟩ :=
     hReceivers site.exponent band₁ hd₁LeD₀ hAdmits₂ step₁ hstep₁ atoms₂ hAtomCount otherSwap laterSwap
   -- Cast `src₂_raw : Fin P₀_left.weight.count → FixedGaussianMaterial site₂` to `FixedGaussianMaterial site`!
   let src₂ : Fin P₀.weight.count → FixedGaussianMaterial site := fun a =>
@@ -1809,7 +1816,7 @@ theorem stage2_band1_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
   exact ⟨raw₂, hActEq, hLosses.1, hLosses.2.1, hLosses.2.2.1, hLosses.2.2.2, rfl,
     src₂, cover₂, hCntEq, hLossEq, hLossLe, rfl, fun _ => rfl,
     originalSiteLatticeWeight_imagSmooth atoms₂ prim₂ (fun _ => (d₁ : ℝ) ^ 2),
-    ⟨mean₀_R, hMeanVal⟩, hVel₂⟩
+    ⟨mean₀_R, hMeanVal⟩, hVel₂, fun _ => rfl, hLayout₂_raw.1, hLayout₂_raw.2⟩
 
 end Stage2Band1
 
