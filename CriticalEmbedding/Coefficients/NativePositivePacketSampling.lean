@@ -357,8 +357,13 @@ theorem ReachedGaussianPartition.charged_site_error_of_slot_prices
           fin_cases s <;> simp [mult,scaledMaskedMultiplier,maskedMomentMultiplier,value,h]
         refine ⟨(maskAll s).1,?_⟩
         intro k hk t ht
-        rw [Set.mem_singleton_iff.mp ht,(vanish.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds,
-          iteratedFDeriv_zero_fun,Pi.zero_apply,norm_zero,mul_zero]
+        have hzero : ‖iteratedFDeriv ℝ k (0 : Model → ℝ) z‖ = 0 := by
+          cases k with
+          | zero => simp
+          | succ m =>
+            rw [show (0 : Model → ℝ) = fun _ => (0 : ℝ) from rfl,
+              iteratedFDeriv_const_of_ne (Nat.succ_ne_zero m), norm_zero]
+        rw [Set.mem_singleton_iff.mp ht,(vanish.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds,hzero,mul_zero]
         exact (maskAll s).1
     have both:=weighted_jet_scalar_product (mult s) (delta s) isOpen_univ (ms s).contDiffOn
       (integral s).1.contDiffOn (subset_univ _) v₀ N maskJet (pointPrice s)
@@ -568,7 +573,7 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
       exact (cts.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact).const_mul _)]
     exact Finset.sum_congr rfl fun b _=>integral_const_mul _ _
   let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
-  let loc:=physicalLatticeSite (step:ℝ)
+  let loc:(Fin n→ℤ)→Model:=physicalLatticeSite (n:=n) (step:ℝ)
   let jac:=((step:ℝ)/d)^n
   have nonneg:0≤jac:=pow_nonneg (div_nonneg step.property.le dd.le) _
   have sampled:E₀.chargedPhysicalGridMean R order p C par band i a d step u v z=
@@ -761,7 +766,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
   have same:EqOn diff (fun z=>∑b:B,f b z) V:=by
     intro z hz
     have eqn:=E₀.charged_grid_error_eq R order p C par band hh i a adm test u v step floor hz
-    dsimp only [diff]
+    dsimp only [diff, d]
     rw [eqn,Fintype.sum_prod_type]
     apply Finset.sum_congr rfl
     intro j _
@@ -779,6 +784,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
   refine ⟨global.contDiffOn.congr same,?_,?_⟩
   · rw [←sumBuy];exact Finset.sum_nonneg fun b _=>(oneF b).1
   · intro k hk z hz
+    change (h^x)^k*‖iteratedFDeriv ℝ k diff z‖ ≤ _
     rw [←actual,((eventuallyEq_of_mem (isOpen_ball.mem_nhds hz) same).iteratedFDeriv ℝ k).eq_of_nhds,
       iteratedFDeriv_fun_sum_apply (fun b _=>(smoothF b).contDiffAt.of_le (by simp))]
     apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg d₁.property.le k)).trans
@@ -1032,7 +1038,6 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
     let Q:=powerGaussianFamily G ν (physical_band_radius par band).1 (physical_band_radius par band).2.1
     let d:=Real.sqrt (h^x)
     let K:=closedBall (R i.val).center (E₀.width i.val)
-    let compact:IsCompact K:=isCompact_closedBall _ _
     let e:=site.chart (owner i.val)
     let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)
     let maskFee:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*A*A)
@@ -1042,7 +1047,7 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
     let price:=physicalDensityPolynomialFee p 0 fee*|slots| *Q.law₀.real univ*gridFee
     (∀c:(E₀.equation R i).domain,(1/2:ℝ)≤E₀.actualStrength R order p C i a d c.val) →
       ∀ step:{t:ℝ//0<t},(step:ℝ)≤d →
-      let sites:=physicalLatticeSites K compact step
+      let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
       let center:=fun m:↥sites=>physicalLatticeSite (step:ℝ) m.val
       let U:=fun m:↥sites=>E₀.chargedBandPrimary R order p C par band i a d (((step:ℝ)/d)^n) (center m)
       ∀ atoms:↥sites→OriginalAngularAtoms Q.law₀,∀(wavelength:∀m,Fin (atoms m).count→ℝ)
@@ -1053,7 +1058,8 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
         ContDiffOn ℝ ∞ field e.target ∧
         ∀z∈ball (R i.val).center (E₀.width i.val/2),∀k≤N,(h^x)^k*‖iteratedFDeriv ℝ k field z‖≤d^k*price := by
   classical
-  intro G P ν Q d K compact e A maskFee slots gridFee price floor step fine sites center U atoms wavelength carrier field
+  intro G P ν Q d K e A maskFee slots gridFee price floor step fine sites center U atoms wavelength carrier field
+  have compact:IsCompact K:=isCompact_closedBall _ _
   let jac:=((step:ℝ)/d)^n
   let phi:=fun y:Model=>Real.exp (-(rate/2)*‖y‖^2)
   let m₁:=Q.law₀.real univ

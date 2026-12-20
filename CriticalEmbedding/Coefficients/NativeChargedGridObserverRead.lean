@@ -288,12 +288,12 @@ private theorem ReachedGaussianPartition.charged_grid_symmetric (order p:ℕ) (C
   apply Finset.sum_congr rfl
   intro a _
   rw [E₀.positive_mean_symmetric R order p C par band i a d z (nativeSlotBasis n j) (nativeSlotBasis n k)]
-  apply congrArg (·-_)
+  congr 1
   apply Finset.sum_congr rfl
   intro m _
   apply integral_congr_ae
   filter_upwards [] with θ
-  change (1/2:ℝ)*(inner ℝ _ _+inner ℝ _ _)=(1/2:ℝ)*(inner ℝ _ _+inner ℝ _ _)
+  change (1/2:ℝ)*(inner ℝ (_:Target) _+inner ℝ (_:Target) _)=(1/2:ℝ)*(inner ℝ (_:Target) _+inner ℝ (_:Target) _)
   exact congrArg ((1/2:ℝ)*·) (congrArg₂ (·+·) (real_inner_comm _ _) (real_inner_comm _ _))
 
 /-- The intrinsic difference of the physical lattice and the center

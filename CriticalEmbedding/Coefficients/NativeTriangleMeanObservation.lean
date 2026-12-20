@@ -81,7 +81,7 @@ theorem ReachedGaussianPartition.positive_mean_symmetric (order p:ℕ) (C:ℝ) {
   congr 1
   dsimp only [materialPlanHermitianRead]
   congr 1
-  change (1/2:ℝ)*(inner ℝ _ _+inner ℝ _ _)=(1/2:ℝ)*(inner ℝ _ _+inner ℝ _ _)
+  change (1/2:ℝ)*(inner ℝ (_:Target) _+inner ℝ (_:Target) _)=(1/2:ℝ)*(inner ℝ (_:Target) _+inner ℝ (_:Target) _)
   apply congrArg ((1/2:ℝ) * ·)
   exact congrArg₂ (·+·) (real_inner_comm _ _) (real_inner_comm _ _)
 
@@ -204,6 +204,7 @@ theorem ReachedGaussianPartition.integrated_room_directions (order p:ℕ) (C:ℝ
       change materialSlotForm _ (b l) (b m)=_
       rw [materialSlotForm_read]
       simp only [_root_.sum_apply,read]
+      rfl
     rw [matrix]
     simp only [_root_.sum_apply,read]
   · letI:IsEmpty (Fin n):=⟨fun k=>occupied ⟨k⟩⟩
@@ -810,9 +811,11 @@ theorem ReachedGaussianPartition.triangleMean_observed_of_material_prices
             (v:ℝ)^(j.val+1) := by
       dsimp only [originalMeanGeometryFee,geometry,row,lower,gain]
       have hv : (v:ℝ) ≠ 0 := v.property.ne'
+      have hvp : (v:ℝ)^j.val ≠ 0 := pow_ne_zero j.val hv
       rw [pow_succ]
-      field_simp [hv]
-      ring
+      generalize normalMeanGeometryPrice n J (1+‖materialEntryDecode N.stress‖*inverseFee)⁻¹
+        (∑x:Fin h,‖physicalNormalColumnRead N.stress x‖*rowFee) frameFee = Gval
+      field_simp [hv,hvp]
     have paid:
         (geometry*(‖normalMeanStressReader N.stress‖*(gain⁻¹*B)))/(v:ℝ) ≤
           K j/(v:ℝ)^(j.val+1) := by
@@ -897,6 +900,7 @@ theorem ReachedGaussianTarget.scaled_room_normal_source (order k J ν:ℕ) (C ga
       have apart:α (e.symm z)=0:=by
         rwa [show cut z=α (e.symm z) from materialChartPart_on_target e α (N.inside hz)] at zero
       have part:E₀.part i (e.symm z)=0:=by
+        dsimp only [α] at apart
         rw [((E₀.amplitude_data R).1 i).2.2.2,apart,zero_pow (by decide : (2:ℕ)≠0)]
       change a • (-(E₀.part i (e.symm z) • δ z))=0
       rw [part,zero_smul,neg_zero,smul_zero]}
@@ -925,7 +929,7 @@ theorem ReachedGaussianTarget.scaled_room_normal_source (order k J ν:ℕ) (C ga
       (Metric.mem_closedBall.mpr
         ((Metric.mem_ball.mp inBall).le.trans (half_le_self (E₀.buffer i.val).1.le)))
     have inside:=(interior_subset ((R i.val).source (subset_closure domain))).2
-    simpa only [e.left_inv src] using inside
+    simpa only [Set.mem_preimage, e, (site.chart (owner i.val)).left_inv src] using inside
   · rw [image]
     apply (closure_minimal (s:=Function.support (materialScaledMean a (F i)).field)
       ?_ (isClosed_tsupport (F i).field)).trans support
@@ -1108,15 +1112,9 @@ theorem ReachedGaussianPartition.triangle_normal_sources_of_material_prices
     exact sumPrice.trans_eq eqn
   apply actual.trans
   apply bought.trans
-  change ((raw.mean 0).coefficient:ℝ)≤
-    ((raw.mean 0).coefficient:ℝ)*
-      site.amplitude^(-((raw.mean 0).loss:ℝ)*
-        ((pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor βbasis basis site.atlas
-          ⟨site.window,site.closed,site.inside⟩ stage m rates raw).β+
-         (pricedGridParameters (κ:=ℕ⊕ℕ) (q:=q) tensor βbasis basis site.atlas
-          ⟨site.window,site.closed,site.inside⟩ stage m rates raw).η))*
-      site.δ^(-1:ℝ)
-  rw [loss]
+  have hexp : (1 - 3 * (((0 : Fin 2).val + 1 : ℕ) : ℝ)) / 2 = (-1 : ℝ) := by norm_num
+  have hdelta : (site.withMaterialPhases phase wavelength).δ = site.δ := rfl
+  rw [loss, hexp, hdelta]
   simp only [NNReal.coe_zero,zero_mul,neg_zero,Real.rpow_zero,mul_one,Real.rpow_neg_one]
   rw [←div_eq_mul_inv]
   apply (le_div_iff₀ (Real.rpow_pos_of_pos site.positive _)).mpr
@@ -1208,7 +1206,9 @@ theorem ReachedGaussianPartition.triangleField_native_from_room (order p J : ℕ
     let A:=metricRowRightInverse (N.metric z) (N.row z)
     have ai:‖A‖≤K:=(invD z hz).2.2.1
     have nf:‖N.frame z‖≤2:=by
-      simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using fr.2 0 (Nat.zero_le _) z hz
+      have hfr : ‖(R i.val).normal.frame z‖ ≤ 2 := by
+        simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero] using fr.2 0 (Nat.zero_le _) z hz
+      exact hfr
     have gp:0<gain:=pow_pos w.property _
     have fq:‖force z‖≤Q/gain:=by
       apply (le_div_iff₀ gp).2
@@ -1271,7 +1271,8 @@ theorem ReachedGaussianPartition.triangleMean_value (order p:ℕ) (C d:ℝ) (hd:
       let e:=site.chart (owner i.val)
       have live:e x∈(E₀.equation R i).domain:=((E₀.buffer i.val).2
         (Metric.mem_closedBall.mpr ((Metric.mem_ball.mp loc.2).le.trans (half_le_self (E₀.buffer i.val).1.le)))).1
-      simpa only [e.left_inv loc.1] using value j i (e x) live
+      dsimp only [F, e]
+      simpa only [(site.chart (owner i.val)).left_inv loc.1] using value j i ((site.chart (owner i.val)) x) live
     · have off:x∉tsupport (F j i).field:=fun q=>hit
         (E₀.triangleFields_support R order p C j i q)
       have zero:(F j i).field x=0:=
