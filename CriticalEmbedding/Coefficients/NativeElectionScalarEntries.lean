@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativePolarOperatorPrice
-import CriticalEmbedding.Coefficients.NativeBandGaussianPlans
+import CriticalEmbedding.Coefficients.NativeReachedSheetNormalization
 import CriticalEmbedding.Convergence.PhysicalSamplingParameterChoice
 
 /-!
@@ -33,7 +33,7 @@ open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.Gaussia
 open IsManifold
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
@@ -62,7 +62,7 @@ theorem physicalSharedTailPrice_of_majorant (J : ℕ) (late early : ℕ → ℝ 
     (majorant : ∀ k : ℕ, 0 < k → k ≤ J → |(late k).2| ≤ |(early k).2|) :
     physicalSharedTailPrice J late ≤ physicalSharedTailPrice J early := by
   unfold physicalSharedTailPrice
-  apply add_le_add_left
+  apply add_le_add le_rfl
   apply Finset.sum_le_sum
   intro p _
   apply Finset.sum_le_sum
@@ -186,7 +186,7 @@ theorem fixed_primary_spatial_budget {stage : ℕ} (par : PhysicalFeedbackParame
   refine ⟨positive, small, estimate, ?_⟩
   calc
     _ ≤ material * continuousFee + (material + material) * gridFee :=
-      add_le_add_left (mul_le_mul_of_nonneg_right (add_le_add_left estimate material) gridNonnegative) _
+      add_le_add le_rfl (mul_le_mul_of_nonneg_right (add_le_add le_rfl estimate) gridNonnegative)
     _ = (continuousFee + 2 * gridFee) * material := by ring
     _ ≤ _ := bought
 
