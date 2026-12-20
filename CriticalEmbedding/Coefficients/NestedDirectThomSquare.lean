@@ -276,10 +276,9 @@ def transportLargeThomMap {d₀ : ReadingSquare}
     NestedCarrierResolution.total d₀.υ B₁ ⟶
       NormalCycleTruncation.complex (TopPair.ofSubset d₀.H) d₀.k := by
   letI := hW
-  cases br with
-  | mk hY hQ hυ hH hq hv =>
-    subst hY; subst hQ; cases hυ; cases hH; cases hq; cases hv; cases hB
-    exact largeThomMapOfCalibrated rightReads involB freeB edgeB offB
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  exact largeThomMapOfCalibrated rightReads involB freeB edgeB offB
 
 /-- Direct chain homotopy specialized to a `ReadingSquare` and an
 independently packaged large calibrated family connected by a
@@ -328,10 +327,9 @@ def directElectedThomSquareOfBridged {d₀ : ReadingSquare}
         transportLargeThomMap br hB rightReads involB freeB edgeB offB) := by
   letI := hL
   letI := hW
-  cases br with
-  | mk hY hQ hυ hH hq hv =>
-    subst hY; subst hQ; cases hυ; cases hH; cases hq; cases hv; cases hB
-    exact directElectedThomSquare (c := d₀.k) d₀.τ d₀.υ d₀.H d₀.G
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  exact directElectedThomSquare (c := d₀.k) d₀.τ d₀.υ d₀.H d₀.G
       N ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r) B₁ OrderHom.id s d₀.φ
       (TopCat.ext fun _ => rfl) d₀.equiv d₀.f d₀.pres (fun _ h => h) src dst sm big
       d₀.involA d₀.freeA involB freeB d₀.p d₀.q d₀.u d₀.v
@@ -397,10 +395,9 @@ theorem retainedOfBridgedReadingSquare {d₀ : ReadingSquare}
   letI := hL
   letI := hW
   subst hA
-  cases br with
-  | mk hY hQ hυ hH hq hv =>
-    subst hY; subst hQ; cases hυ; cases hH; cases hq; cases hv; cases hB
-    exact retainedOfHomotopy
+  rcases br with ⟨rfl, rfl, hυ, hH, hq, hv⟩
+  cases hυ; cases hH; cases hq; cases hv; cases hB
+  exact retainedOfHomotopy
       (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres) d₀.k k
       (NestedResolutionMaps.totalMap d₀.τ d₀.τ N ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
         OrderHom.id (𝟙 d₀.X) srcA (TopCat.ext fun _ => rfl))
