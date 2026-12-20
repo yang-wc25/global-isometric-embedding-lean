@@ -249,7 +249,7 @@ def band0MaterialCoeffPrice (n count J k : ℕ) (ampFee mass joint rate value : 
       physicalWidthCoefficientFee mass 0 joint rate value positive a.1
         (maskedMomentSlot (b a.1) (b a.2) s) J (k - maskedMomentDegree s)
 
-private theorem band0_contribution_forcing_jet
+theorem band0_contribution_forcing_jet
     {n h : ℕ} {L Hh M : Type*} {S : Type} [Fintype L]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -396,7 +396,7 @@ private theorem band0_contribution_forcing_jet
   rw [hSame, hEqPrice] at hLin
   exact ⟨hRegAll, hRegAll.of_le (by simp), hLin⟩
 
-private theorem band0_scaled_placed_forcing_read
+theorem band0_scaled_placed_forcing_read
     {n h : ℕ} {L Hh M : Type*} {S : Type} [Fintype L]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
@@ -501,7 +501,7 @@ private theorem band0_scaled_placed_forcing_read
     ContinuousLinearMap.sub_apply, smul_eq_mul]
   ring
 
-private theorem band0_normal_source_overlap
+theorem band0_normal_source_overlap
     {n h : ℕ} {L Hh M : Type*} {S : Type} [Fintype L]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
