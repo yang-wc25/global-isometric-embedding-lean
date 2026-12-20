@@ -3,6 +3,7 @@ import CriticalEmbedding.Coefficients.NativeMatchedCalibration
 import CriticalEmbedding.Coefficients.NativeRetainedResolutionNodes
 import CriticalEmbedding.Coefficients.NativeLinkedRectangles
 import CriticalEmbedding.Coefficients.RelativeCarrierResolution
+import CriticalEmbedding.Coefficients.RelativeVerticalTruncation
 
 /-! Local vanishing below the codimension and the linked small edge
 comparisons, factored through abstract `ReadingSquare` helpers so the
@@ -34,6 +35,13 @@ open scoped AtlasParameterInstances
 section AbstractSmallEdges
 open CategoryTheory CategoryTheory.Limits NestedNormalFlags MatchedNormalCarriers
   MatchedRoomEntryTransport CostalkFlagProducts SignedNormalChainComparison
+
+private theorem offBelowOf {A : SingularChainComparison.IntMod}
+    {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    {c k : ℕ} (pos : 0 < c) (dim : Module.finrank ℝ V = c) (below : k < c)
+    (iso : A ≅ (LocalRelativeHomology.integral k).obj (NormalHomologyDegrees.normalPair V)) :
+    IsZero A :=
+  IsZero.of_iso (NormalHomologyDegrees.original_off V c pos dim k below.ne) iso
 
 private def smallEdgesOf {d₀ : ReadingSquare} (reads : d₀.readA)
     {L : Type} {hL : Preorder L} (r : @OrderHom L d₀.labels hL _)
@@ -138,12 +146,16 @@ local notation "smallG" => rectangleZeroGood (M := M) (n := n) (pos := pos) (Nmi
 local notation "smallGood" => ((Subtype.val : ↥retainedZeroSet → Sphere) ⁻¹' smallG)
 open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
   CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
+local notation "inclP" => rectangleZeroInclusion (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "μ" => calibrationMark (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric inj η frames
 local notation "ν" => ContinuousMap.comp μ inclD
+local notation "φ" => TopCat.ofHom (globalLift full ν μ inclD (fun _ => rfl))
 local notation "τ" => fullFlip full ν
+local notation "υ" => fullFlip full μ
 
 namespace MatchedEnergyRoom
 
@@ -159,6 +171,7 @@ attribute [local irreducible]
   Module.finrank LinearMap.range Function.Surjective LinearEquiv.symm
 
 local notation "Z" => MatchedEnergyRoom (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
+local notation "F" => rooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames
 
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
@@ -169,21 +182,15 @@ open NestedCarrierResolution
 local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-local notation "ls" => linkNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "roomS" => smallParameterRooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames (getM l))
-open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
+open NestedFlagTransport ColorCarrier.RelativeDisks
 
 theorem linked_small_room_off_below (l : L) (k : ℕ) (below : k<cDim) :
-    IsZero (NormalChains.Group (region τ smallGood (ls l)) k) :=
-  IsZero.of_iso (NormalHomologyDegrees.original_off (show Z from getM l).physical.germ.read.toLinearMap.ker cDim
-    (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20)))
-    (show Z from getM l).physical.dimension k below.ne)
+    IsZero (NormalChains.Group (NestedNormalFlags.region τ smallGood (smallNodes τ υ φ inclP F (getM l))) k) :=
+  offBelowOf (Nat.sub_pos_of_lt (Nat.lt_succ_of_le (Nat.div_le_self n 20)))
+    (show Z from getM l).physical.dimension below
     (smallRoomRead (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames (getM l) k)
-
-def smallCutIso (k : ℕ) := RelativeCarrierResolution.cutHomologyIso (M := TopCat.of ↥retainedZeroSet) smallGood roomS cDim
-  (RelativeCarrierResolution.fillsBelow_of_localGroups (M := TopCat.of ↥retainedZeroSet) smallGood roomS cDim
-    (linked_small_room_off_below (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)) k
 
 include S in
 def linkedSmallEdges (i j : L) (ij : i≤j) :=
@@ -192,7 +199,4 @@ def linkedSmallEdges (i j : L) (ij : i≤j) :=
     getM offS i j ij
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.linked_small_room_off_below
-#print axioms MatchedEnergyRoom.smallCutIso
-#print axioms MatchedEnergyRoom.linkedSmallEdges
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

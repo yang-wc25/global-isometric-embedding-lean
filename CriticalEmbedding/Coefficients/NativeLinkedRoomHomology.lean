@@ -294,12 +294,4 @@ theorem linked_small_room_chain_isIso (k : ℕ) : TruncatedIso entry k :=
     hR hf hs metric hn inj η frames P₀ S l k)
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.smallTangentSheet
-#print axioms MatchedEnergyRoom.smallTangentSheet_flip
-#print axioms MatchedEnergyRoom.actualSmallGenerator
-#print axioms MatchedEnergyRoom.actualSmallGenerator_val
-#print axioms MatchedEnergyRoom.small_class_primitive
-#print axioms MatchedEnergyRoom.linked_small_vertex_primitive
-#print axioms MatchedEnergyRoom.linked_small_room_homology
-#print axioms MatchedEnergyRoom.linked_small_room_chain_isIso
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

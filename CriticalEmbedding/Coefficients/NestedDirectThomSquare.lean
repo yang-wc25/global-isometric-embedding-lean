@@ -1,9 +1,11 @@
 import CriticalEmbedding.Coefficients.NestedLinkedEvaluation
+import CriticalEmbedding.Coefficients.NativeMatchedCalibration
+import CriticalEmbedding.Coefficients.RetainedThomHomology
 
 /-! Direct comparison of two elected Thom chain maps on a common
-refinement, taking the explicit carriers, operators, edges and
-pointwise value-square directly without routing through an
-intermediate bundled `LinkedCalibration` structure. -/
+refinement, specialized directly from `MatchedRoomEntryTransport.ReadingSquare`
+so every small-side carrier, operator and edge term comes syntactically
+from the same `ReadingSquare` with zero kernel unfolding. -/
 
 noncomputable section
 set_option autoImplicit false
@@ -17,6 +19,7 @@ open NestedNormalFlags NestedFlagTransport NormalChains LocalRelativeHomology
   SignedSubspaceChains SignedSingular SignedNormalChainComparison
   OriginalNormalProductComparison NormalThomCoverCone CostalkFlagProducts
   SingularSubdivision.Realization SignedNormalTotalHomotopy
+  MatchedNormalCarriers MatchedRoomEntryTransport RetainedThomHomology
 open scoped Topology
 
 private theorem evaluationAtVertexAny {X Y Z : TopCat.{0}} {P Q₁ Q₂ : TopPair.{0}} {c : ℕ}
@@ -190,7 +193,134 @@ def directElectedThomSquare {X Y M P : TopCat.{0}}
     (directVertexComparison (c := c) τ υ «G» U N A B r s φ cid cm inc good same src dst sm big
       sqA frA p q a b Ea Eb leftReads rightReads sameArea changeRoom offN)
 
-#print axioms directVertexComparison
-#print axioms directElectedThomSquare
+/-- The reindexed small elected Thom chain map read directly from a
+`ReadingSquare` without unfolding `packetA`. -/
+abbrev smallThomMapOfReadingSquare {d₀ : ReadingSquare}
+    (readsA : d₀.readA) {L : Type} {hL : Preorder L} (r : @OrderHom L d₀.labels hL _)
+    (offA : ∀ l (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k)) :=
+  letI := hL
+  NestedThomEvaluation.chainMap d₀.τ d₀.G
+    ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+    d₀.involA d₀.freeA (fun l => d₀.packetA.val (r l))
+    (CostalkFlagProducts.edge d₀.τ d₀.G d₀.p d₀.k d₀.u
+      ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+      (fun l => d₀.nearA (r l)) (fun l => d₀.packetA.val (r l))
+      (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
+    offA
+
+/-- Direct chain homotopy specialized to a `ReadingSquare` and its
+`readA` witness. -/
+def directElectedThomSquareOfReadingSquare {d₀ : ReadingSquare}
+    (readsA : d₀.readA)
+    {L W : Type} {hL : Preorder L} {hW : Preorder W}
+    (r : @OrderHom L d₀.labels hL _) (s : @OrderHom L W hL hW)
+    {B : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (d₀.q y.val)}
+    {Eb : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w))}
+    (rightReads : Calibrated d₀.υ d₀.H d₀.q d₀.k d₀.v B nb Eb)
+    (N : @OrderHom L (Carrier d₀.τ d₀.Q) hL _)
+    (src : ∀ i, MapsTo (𝟙 d₀.X) (N i).val.1 (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r i)).val.1)
+    (dst : ∀ i, MapsTo d₀.φ (N i).val.1 (B (s i)).val.1)
+    (sm : ∀ i, MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r i)).val.2 (N i).val.2)
+    (big : ∀ i, MapsTo (𝟙 d₀.Q) (B (s i)).val.2 (N i).val.2)
+    (sameArea : ∀ i, (B (s i)).val.2 = (N i).val.2)
+    (edgeB : ∀ i j (h : @LE.le W hW.toLE i j),
+      Comparison (upperEdge d₀.υ d₀.H B Eb h) (lowerEdge d₀.υ d₀.H B Eb h))
+    (offA : ∀ l (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k))
+    (offB : ∀ w (k : ℕ), d₀.k < k → IsZero (NormalChains.Group (region d₀.υ d₀.H (B w)) k))
+    (offN : ∀ i (k : ℕ), d₀.k < k → IsZero (NormalChains.Group (region d₀.τ d₀.H (N i)) k))
+    (changeRoom : ∀ j (W' : Set d₀.Q)
+        (hW' : MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 W')
+        (x : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.1) (nW : W' ∈ 𝓝 (d₀.q (d₀.φ x.val))),
+      (integral d₀.k).map (NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
+        (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := W') d₀.f.hom d₀.pres hW')
+        (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+          (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
+      CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) W' nW) :
+    letI := hL
+    letI := hW
+    _root_.Homotopy
+      (NestedResolutionMaps.totalMap d₀.τ d₀.τ N ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+          OrderHom.id (𝟙 d₀.X) src (TopCat.ext fun _ => rfl) ≫
+        smallThomMapOfReadingSquare readsA r offA ≫
+        NormalCycleTruncation.pairMap (c := d₀.k) (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres))
+      (NestedResolutionMaps.totalMap d₀.τ d₀.υ N B s d₀.φ dst d₀.equiv ≫
+        NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB) := by
+  letI := hL
+  letI := hW
+  exact directElectedThomSquare (c := d₀.k) d₀.τ d₀.υ d₀.H d₀.G
+    N ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r) B OrderHom.id s d₀.φ
+    (TopCat.ext fun _ => rfl) d₀.equiv d₀.f d₀.pres (fun _ h => h) src dst sm big
+    d₀.involA d₀.freeA d₀.involB d₀.freeB d₀.p d₀.q d₀.u d₀.v
+    (na := fun l => d₀.nearA (r l)) (nb := nb)
+    (fun l => d₀.packetA.val (r l)) Eb
+    (CostalkFlagProducts.edge d₀.τ d₀.G d₀.p d₀.k d₀.u
+      ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+      (fun l => d₀.nearA (r l)) (fun l => d₀.packetA.val (r l))
+      (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
+    edgeB offA offB offN
+    (fun l => readsA (r l)) rightReads sameArea
+    (fun i => changeRoom (r i))
+
+/-- Relative homology isomorphism on the ambient slice pair from the two
+total Thom isomorphisms, accepting any propositionally equal target small
+carrier `A` so `totalMap` is never unfolded in the kernel. -/
+theorem retainedOfReadingSquare {d₀ : ReadingSquare}
+    (readsA : d₀.readA)
+    {L W : Type} {hL : Preorder L} {hW : Preorder W}
+    (r : @OrderHom L d₀.labels hL _) (s : @OrderHom L W hL hW)
+    {B : @OrderHom W (Carrier d₀.υ d₀.Q) hW _}
+    {nb : ∀ w (y : (B w).val.1), (B w).val.2 ∈ 𝓝 (d₀.q y.val)}
+    {Eb : ∀ w, Operator (SignedSubspaceChains.deck d₀.υ (B w).val.1 (B w).property) d₀.k (region d₀.υ d₀.H (B w))}
+    (rightReads : Calibrated d₀.υ d₀.H d₀.q d₀.k d₀.v B nb Eb)
+    (N : @OrderHom L (Carrier d₀.τ d₀.Q) hL _)
+    (A : @OrderHom L (Carrier d₀.τ d₀.P) hL _)
+    (hA : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r = A)
+    (srcA : ∀ i, MapsTo (𝟙 d₀.X) (N i).val.1 (A i).val.1)
+    (comm₁ : d₀.τ ≫ 𝟙 d₀.X = 𝟙 d₀.X ≫ d₀.τ)
+    (dst : ∀ i, MapsTo d₀.φ (N i).val.1 (B (s i)).val.1)
+    (comm₂ : d₀.τ ≫ d₀.φ = d₀.φ ≫ d₀.υ)
+    (sm : ∀ i, MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r i)).val.2 (N i).val.2)
+    (big : ∀ i, MapsTo (𝟙 d₀.Q) (B (s i)).val.2 (N i).val.2)
+    (sameArea : ∀ i, (B (s i)).val.2 = (N i).val.2)
+    (edgeB : ∀ i j (h : @LE.le W hW.toLE i j),
+      Comparison (upperEdge d₀.υ d₀.H B Eb h) (lowerEdge d₀.υ d₀.H B Eb h))
+    (offA : ∀ l (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k))
+    (offB : ∀ w (k : ℕ), d₀.k < k → IsZero (NormalChains.Group (region d₀.υ d₀.H (B w)) k))
+    (offN : ∀ i (k : ℕ), d₀.k < k → IsZero (NormalChains.Group (region d₀.τ d₀.H (N i)) k))
+    (changeRoom : ∀ j (W' : Set d₀.Q)
+        (hW' : MapsTo d₀.f (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 W')
+        (x : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.1) (nW : W' ∈ 𝓝 (d₀.q (d₀.φ x.val))),
+      (integral d₀.k).map (NormalSlicePatches.onPatch (X := d₀.P) (Y := d₀.Q) (G := d₀.G) (H := d₀.H)
+        (U := (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2) (V := W') d₀.f.hom d₀.pres hW')
+        (CostalkFlagProducts.value d₀.G d₀.p d₀.k d₀.u x.val
+          (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms j).val.2 (d₀.nearA j x)) =
+      CostalkFlagProducts.value d₀.H d₀.q d₀.k d₀.v (d₀.φ x.val) W' nW)
+    (k : ℕ)
+    (hsMap : letI := hL; IsIso (HomologicalComplex.homologyMap
+      (NestedResolutionMaps.totalMap d₀.τ d₀.τ N A OrderHom.id (𝟙 d₀.X) srcA comm₁) k))
+    (smallIso : IsIso (HomologicalComplex.homologyMap (smallThomMapOfReadingSquare readsA r offA) k))
+    (hlMap : letI := hL; letI := hW; IsIso (HomologicalComplex.homologyMap
+      (NestedResolutionMaps.totalMap d₀.τ d₀.υ N B s d₀.φ dst comm₂) k))
+    (largeIso : letI := hW; IsIso (HomologicalComplex.homologyMap
+      (NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB) k)) :
+    IsIso ((LocalRelativeHomology.integral (d₀.k + k)).map
+      (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres)) := by
+  letI := hL
+  letI := hW
+  subst hA
+  exact retainedOfHomotopy
+    (NestedEvaluationNaturality.ambientPair d₀.H d₀.G d₀.f d₀.pres) d₀.k k
+    (NestedResolutionMaps.totalMap d₀.τ d₀.τ N ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+      OrderHom.id (𝟙 d₀.X) srcA (TopCat.ext fun _ => rfl))
+    (smallThomMapOfReadingSquare readsA r offA)
+    (NestedResolutionMaps.totalMap d₀.τ d₀.υ N B s d₀.φ dst d₀.equiv)
+    (NestedThomEvaluation.chainMap d₀.υ d₀.H B d₀.involB d₀.freeB Eb edgeB offB)
+    hsMap smallIso hlMap largeIso
+    (directElectedThomSquareOfReadingSquare readsA r s rightReads N srcA dst sm big sameArea
+      edgeB offA offB offN changeRoom)
 
 end CriticalEmbedding.Coefficients.NestedEvaluationVertices

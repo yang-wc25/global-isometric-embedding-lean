@@ -15,10 +15,12 @@ needed for the path-space contraction. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 3600000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
+set_option profiler true
+set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open Set Function Filter Manifold Module
 open scoped Topology Classical ContDiff
@@ -35,18 +37,12 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
-  Submodule.closed_of_finiteDimensional _
-private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
-    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
-  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
-
 section
 open CategoryTheory CategoryTheory.Limits HomologicalComplex NestedCarrierResolution NestedNormalFlags
 open SignedNormalChainComparison NormalProductHomology SignedSubspaceChains IntegralHomologyComparison
+open MatchedNormalCarriers MatchedRoomEntryTransport NestedEvaluationVertices
 open scoped Classical BigOperators
+
 /-- Local groups and the actual lower room basis give the small total isomorphism. -/
 private theorem smallEvaluationOfLocalGroups {X M : TopCat.{0}} [T2Space M]
     (τ : X ⟶ X) (G : Set M) {I : Type} [Preorder I] (N : I →o Carrier τ M) {c : ℕ}
@@ -61,6 +57,36 @@ private theorem smallEvaluationOfLocalGroups {X M : TopCat.{0}} [T2Space M]
   NestedThomTargetLifts.elected_evaluation_isIso (M := M) (c := c) τ G N sq fr entry edge off iso
     (by simpa only [compl_compl] using closed.isOpen_compl) lower
     (RelativeCarrierResolution.fillsBelow_of_localGroups (M := M) G (NestedThomTargetLifts.rooms τ N) c below) n
+
+/-- Specialize the small total Thom isomorphism directly from a
+`ReadingSquare` so `packetA` and `linkNodes` are never unfolded. -/
+private theorem smallTotalOfReadingSquare {d₀ : ReadingSquare} [T2Space d₀.P]
+    (readsA : d₀.readA) {L : Type} {hL : Preorder L}
+    (r : @OrderHom L d₀.labels hL _)
+    (A : @OrderHom L (Carrier d₀.τ d₀.P) hL _)
+    (hA : (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r = A)
+    (R_rooms : @OrderHom L (Set d₀.P) hL _)
+    (hR_rooms : letI := hL; NestedThomTargetLifts.rooms d₀.τ A = R_rooms)
+    (offA : ∀ l (k : ℕ), d₀.k < k →
+      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) k))
+    (iso : ∀ l j, IsIso (homologyMap (NormalCycleTruncation.chainMap (d₀.packetA.val (r l))) j))
+    (closed : IsClosed d₀.Gᶜ)
+    (lower : letI := hL; RelativeCarrierResolution.BadLower (M := d₀.P) d₀.G R_rooms)
+    (below : ∀ l j, j < d₀.k →
+      IsZero (NormalChains.Group (region d₀.τ d₀.G (smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms (r l))) j))
+    (k : ℕ) :
+    IsIso (homologyMap (smallThomMapOfReadingSquare readsA r offA) k) := by
+  letI := hL
+  subst hR_rooms
+  subst hA
+  exact smallEvaluationOfLocalGroups d₀.τ d₀.G ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+    d₀.involA d₀.freeA (fun l => d₀.packetA.val (r l))
+    (CostalkFlagProducts.edge d₀.τ d₀.G d₀.p d₀.k d₀.u
+      ((smallNodes d₀.τ d₀.υ d₀.φ d₀.f d₀.rooms).comp r)
+      (fun l => d₀.nearA (r l)) (fun l => d₀.packetA.val (r l))
+      (fun l => readsA (r l)) d₀.involA d₀.freeA offA)
+    offA iso closed lower below k
+
 end
 
 /-- Join the subcritical degrees to the shifted range without rewriting geometric data. -/
@@ -83,9 +109,26 @@ local notation "E₀" => CriticalEmbedding.E n
 local notation "I₀" => 𝓘(ℝ,E₀)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore I₀ M)
 local notation "Amb" => ReferenceAmbient n
+
+section StressFiberNorms
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relationsClosed {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : IsClosed (symmetricSquareRelations U : Set (U ⊗[ℝ] U)) :=
+  Submodule.closed_of_finiteDimensional _
+private local instance squareNorm {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
+    [FiniteDimensional ℝ U] : NormedAddCommGroup (SymmetricSquare U) :=
+  Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations U)
 private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare E₀))
 private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare E₀))
 private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare E₀))
+private abbrev globalThomModelNorm : NormedAddCommGroup (SymmetricSquare E₀) :=
+  squareNorm (U := E₀)
+private abbrev globalThomModelSpace : NormedSpace ℝ (SymmetricSquare E₀) := inferInstance
+private abbrev globalThomModelFinite : FiniteDimensional ℝ (SymmetricSquare E₀) := inferInstance
+end StressFiberNorms
+
+attribute [local instance] globalThomModelNorm globalThomModelSpace globalThomModelFinite
+attribute [local instance] oldNorm oldSpace oldFinite
 
 variable («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos) {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
   (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
@@ -143,7 +186,6 @@ local notation "retainedZeroSet" => ((smallBad)ᶜ : Set Sphere)
 local notation "smallG" => rectangleZeroGood (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 local notation "smallGood" => ((Subtype.val : ↥retainedZeroSet → Sphere) ⁻¹' smallG)
-local notation "smallDisc" => ((smallGood)ᶜ : Set ↥retainedZeroSet)
 open MarkedRectangleRestrictions MatchedNormalCarriers NormalSlicePatches
   CategoryTheory.Limits NormalHomologyDegrees LocalRelativeHomology NormalChains
 local notation "inclD" => calibrationInclusion (f := f) (lo := lo) (hi := hi) (code := code)
@@ -163,7 +205,9 @@ attribute [local irreducible]
 namespace GlobalThom
 set_option linter.unusedSectionVars false
 attribute [local irreducible] normalEnergyProduct normalEnergyRectangle
-open MatchedEnergyRoom
+  MatchedRoomEntryTransport.ReadingSquare.packetA
+  MatchedRoomEntryTransport.ReadingSquare.systemA
+open MatchedEnergyRoom NestedEvaluationVertices
 
 open SignedSubspaceChains SignedSingular NestedNormalFlags CostalkFlagProducts NormalThomCoverCone
   SignedNormalChainComparison OriginalNormalProductComparison SingularSubdivision.Realization
@@ -177,19 +221,15 @@ local notation "fullN" => normalRoomCarrier (f := f) (lo := lo) (hi := hi) (code
 local notation "L" => FullLink (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "getM" => toMatched (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 variable (S : FullRoomOrientation (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
-local notation "ent₁" => calibratedSmall (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "ent₂" => fullRoomOperator (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "rs₂" => fullRoom_edges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "off₂" => fullRoom_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
 local notation "ls" => linkNodes (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "entryS" => (fun l : L => ent₁ (getM l))
-local notation "roundS" => fullFlip_squared full ν
-local notation "freeS" => fullFlip_free full ν
 local notation "offS" => (fun l : L => small_off (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames (getM l))
+local notation "readsS" => small_reads (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
-local notation "edges" => linkedSmallEdges (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
-local notation "smMap" => NestedThomEvaluation.chainMap τ smallGood ls roundS freeS entryS edges offS
+local notation "smMap" => smallThomMapOfReadingSquare readsS getM offS
 local notation "lgMap" => NestedThomEvaluation.chainMap υ trueGood fullN (fullFlip_squared full μ)
   (fullFlip_free full μ) ent₂ rs₂ off₂
 
@@ -199,8 +239,9 @@ theorem small_total_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap smMa
   letI : T2Space Sphere := inferInstance
   letI : T2Space ↥retainedZeroSet := inferInstance
   letI : T2Space (TopCat.of ↥retainedZeroSet) := inferInstanceAs (T2Space ↥retainedZeroSet)
-  exact smallEvaluationOfLocalGroups (I := L) (M := TopCat.of ↥retainedZeroSet) (c := cDim)
-    τ smallGood ls roundS freeS entryS edges offS
+  exact smallTotalOfReadingSquare readsS getM ls (OrderHom.ext fun _ => rfl)
+    (smallParameterRooms (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀)
+    (OrderHom.ext fun _ => rfl) offS
     (fun l j => linked_small_room_chain_isIso (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
       hR hf hs metric hn inj η frames P₀ S l j)
     (retained_discriminants_closed (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R
@@ -297,9 +338,4 @@ theorem original_good_path_spheres
       (lo := lo) (hi := hi) (f := f) (code := code)
       «D» raw z m ρ sf θ d ds δ C ε x s c b R metric hn inj κ frames hR hf hsol)
 
-#print axioms GlobalThom.small_total_isIso
-#print axioms GlobalThom.large_total_isIso
-#print axioms original_retained_shifted_thom
-#print axioms original_native_good_pair_isIso
-#print axioms original_good_path_spheres
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial

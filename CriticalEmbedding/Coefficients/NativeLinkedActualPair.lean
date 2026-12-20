@@ -106,6 +106,4 @@ theorem integral_map_retained_of_slice (k : ℕ)
   exact h
 
 end MatchedEnergyRoom
-#print axioms MatchedEnergyRoom.actual_pair
-#print axioms MatchedEnergyRoom.integral_map_retained_of_slice
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
