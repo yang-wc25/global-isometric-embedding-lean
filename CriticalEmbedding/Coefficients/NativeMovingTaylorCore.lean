@@ -508,8 +508,8 @@ private theorem whole_pair_joint_jets (V : GlobalSamplingPrimary Θ n M)
           fderiv ℝ (f ∘ (ob.symm : Model → M)) z (nativeSlotBasis n i) :=
         (fderiv_chart_repr_apply f ob ho hz (sf.contMDiffAt.mdifferentiableAt (by simp))
           (nativeSlotBasis n i)).symm
-      rw [hrepr,«near».fderiv_eq (𝕜:=ℝ),deriv]
-      rfl
+      rw [hrepr,«near».fderiv_eq (𝕜:=ℝ)]
+      exact congrArg (fun L : Model →L[ℝ] PhysicalTarget => L (nativeSlotBasis n i)) deriv
     apply chartForm_eq_of_slots
     intro i j
     change (1/2:ℝ)*(inner ℝ (weightChartVelocity ob (V.realPosition θ) z _) (weightChartVelocity ob (V.realPosition θ) z _) +
