@@ -3,6 +3,7 @@ import CriticalEmbedding.Coefficients.NativePlacedSpatialTables
 import CriticalEmbedding.Feedback.MeanStressExt
 import CriticalEmbedding.Endpoint.MeanModeAssembly
 import CriticalEmbedding.Endpoint.NativeMeanGraphSelection
+import CriticalEmbedding.Convergence.PhysicalPacketTransitions
 import Mathlib.Geometry.Manifold.PartitionOfUnity
 
 /-!
@@ -31,7 +32,9 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open _root_.CriticalEmbedding.Endpoint
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Convergence
+  _root_.CriticalEmbedding.Convergence.Smoothing _root_.CriticalEmbedding.Correction.Phase1
+  GlobalEmbedding.Offline
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -109,6 +112,7 @@ theorem measured_row_part_spec (N : NormalMeanChart Fibre qFrame F eN σN)
   have placed : R.position z = weight z • N.position z := by
     change N.frame z ((InnerProductSpace.toDual ℝ ObsOut).symm (R.coefficient z)) = _
     rw [coefficients, map_smul, map_smul]
+    rfl
   exact ⟨fun Q h => (ker Q h).1, coefficients, placed,
     fun Q => congrArg (fun T : StrongDual ℝ Fibre => T Q) whole, fun Q h => (ker Q h).2⟩
 
@@ -146,7 +150,7 @@ theorem finite_normal_material_partition {ι₀ : Type*} [Fintype ι₀]
   have union : (univ : Set M) ⊆ ⋃ i, U i := fun p _ => mem_iUnion.mpr (cover p)
   obtain ⟨part, inside⟩ := SmoothPartitionOfUnity.exists_isSubordinate IM isClosed_univ U
     (fun i => native_normal_patch_open _ _ _) union
-  exact ⟨part, inside, fun p => by simpa only [finsum_fintype] using part.sum_eq_one (mem_univ p)⟩
+  exact ⟨part, inside, fun p => by simpa only [finsum_eq_sum_of_fintype] using part.sum_eq_one (mem_univ p)⟩
 
 theorem place_masked_normal_row (N : NormalMeanChart Fibre qFrame F eN σN)
     (maximal : eN ∈ IsManifold.maximalAtlas IM ∞ M)
