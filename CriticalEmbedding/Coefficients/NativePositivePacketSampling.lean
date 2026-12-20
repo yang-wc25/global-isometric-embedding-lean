@@ -1030,7 +1030,7 @@ theorem ReachedGaussianPartition.selected_positive_band_grid_angles
 
 
 private def finiteBandObserverSlots
-    (order N : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
+    (_order N : ℕ) {stage : ℕ} (par : PhysicalFeedbackParameters n stage) {x : ℝ}
     (band : x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β)
     (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
     (rate value : ℝ) (positive : 0 < rate)
@@ -1179,11 +1179,11 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
       have h12 : (0 : ℝ) ≤ 1 / 2 := by norm_num
       rw [max_eq_right (h12.trans (floor ⟨c, ci⟩))]
       have h0 := paid.2.2.1.2 0 le_rfl (d, c) ⟨Set.mem_singleton _, ci⟩
-      simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs] using (le_abs_self _).trans h0
+      simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs] at h0
+      exact (le_abs_self _).trans h0
     have hzIn : c + d • y ∈ (E₀.equation R i).domain := by rw [occupied]; exact zIn
     have base := E₀.fixed_center_positive_hermitian_price R order p C i a cut rate value positive early
       par band hp admitted test u v N w within bumps siteSmall c ci θ y hzIn k hk
-    dsimp only at base
     rw [occupied] at base
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg nd]
     apply base.trans
@@ -1198,7 +1198,9 @@ theorem ReachedGaussianPartition.finite_positive_band_observer_price
   have grid := (exists_original_physical_gaussian_lattice_mass n (rate / 2) (half_pos positive)).choose_spec.2
     K compact step d z hd fine
   have summed : jac * (∑ m : ↥sites, phi (siteOffset d z (center m))) ≤ gridFee := by
-    simpa only [jac, center, sites, closedBallLatticeSites, phi, gridFee, positiveGaussianLatticeMass, Finset.sum_coe_sort] using grid
+    change jac * (∑ m : ↥sites, (fun m₁ => phi (siteOffset d z (physicalLatticeSite (step : ℝ) m₁))) m) ≤ gridFee
+    rw [Finset.sum_coe_sort]
+    exact grid
   have nn : 0 ≤ m₁ * B := mul_nonneg ENNReal.toReal_nonneg
     (mul_nonneg (mul_nonneg (pow_nonneg hd.le _) paid.2.2.1.1) (abs_nonneg _))
   have each (m : ↥sites) : dk * ‖iteratedFDeriv ℝ k (row m) z‖ ≤ (m₁ * B) * (jac * phi (siteOffset d z (center m))) := by
