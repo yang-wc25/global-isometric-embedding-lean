@@ -210,7 +210,7 @@ theorem elect_original_signed_regular_directions
     NativeExactHeldWindow.original_optional_floor (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b m ρ θ d g lo hi δ C code exactHeld
   obtain ⟨t₁,_,ht₁,_,signed⟩ :=
     original_material_signature_window b «D» raw z m ρ sf θ d ds δ C code g full
-  obtain ⟨_,_,pay⟩ := full
+  have ⟨_,_,pay⟩ := full
   obtain ⟨_,_,t₂,_,ht₂,_,_,_,_,_,solve,works⟩ := pay
   let limit := min upper (min t₀ (min t₁ t₂))
   have hlim : 0 < limit := lt_min hu (lt_min ht₀ (lt_min ht₁ ht₂))
