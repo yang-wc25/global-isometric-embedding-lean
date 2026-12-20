@@ -330,13 +330,13 @@ theorem native_room_nominal_packet_family
     apply LinearMap.ext
     intro v
     apply Subtype.ext
-    have paidCols := native_room_reindexed_spray_column («D»:=«D») (raw:=raw) (z:=z)
+    have hPaidCols := native_room_reindexed_spray_column («D»:=«D») (raw:=raw) (z:=z)
       (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C)
       (code:=code) (B:=B) (spray:=spray) (q:=q) Bg sameB p l
     have same : (Nrm x).subtypeL.comp (actual l) =
         referenceNormalSprayGlobalFamily (I:=IM) f Prod.fst radius₁ radius₁ (coreCols Bg) g pt l := by
       rw [rawAt]
-      exact paidCols
+      exact hPaidCols
     exact (congrArg (fun K : FourEnergy →L[ℝ] Amb => K v) same).symm
   apply ContinuousLinearMap.ext
   intro σ

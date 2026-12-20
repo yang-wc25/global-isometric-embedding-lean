@@ -162,6 +162,28 @@ theorem partition (x : Model) (hx : x ∈ ctx.positive) : (∑ s : ↥ctx.templa
   simp only [amps, div_pow, Real.sq_sqrt hd.le, ← Finset.sum_div]
   exact div_self hd.ne'
 
+set_option backward.isDefEq.respectTransparency false in
+private theorem earlyRaw_quadrature_step {d : ℕ}
+    (F : (((X × S) × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) ×
+      NativeMarkSource 96 d) →
+      ((StrongDual ℝ Model × (StrongDual ℝ Model × StrongDual ℝ Model)) ×
+        ((S × S) × Matrix (Fin n) (Fin n) ℂ)))
+    (guard : Set (((X × S) × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) ×
+      NativeMarkSource 96 d))
+    (opened : IsOpen guard) (regular : ContDiffOn ℝ ∞ F guard)
+    (H : Set ((X × S) × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))))
+    (cH : IsCompact H) (b : Set (NativeMarkSource 96 d)) (cb : IsCompact b)
+    (μ₀ : Measure (NativeMarkSource 96 d)) [μ₀.IsAddHaarMeasure]
+    (shift : ((X × S) × ((S →L[ℝ] CriticalEmbedding.E k) × (Model →L[ℝ] S →L[ℝ] CriticalEmbedding.E k))) →
+      NativeMarkSource 96 d)
+    (actual : ContinuousOn shift H) (rad : ℝ)
+    (maps : ∀ x ∈ H, ∀ a ∈ Icc (0 : ℝ) rad, ∀ θ ∈ b, (x, shift x + a • θ) ∈ guard) :
+    let ν := compactMaterialHaar b μ₀
+    ∃ L > 0, ∀ x ∈ H, ∀ a ∈ Icc (0 : ℝ) rad, ∀ θ : b,
+      let mark := fun η : b => F (x, shift x + a • η.val)
+      ‖ν.real univ • mark θ - ∫ η, mark η ∂ν‖ ≤ (2 * L * a) * ν.real univ :=
+  native_radial_column_quadrature F guard opened regular H cH b cb μ₀ shift actual rad maps
+
 private theorem earlyRaw_maps_step {α : Type*} {d : ℕ} {G : Set (α × NativeMarkSource 96 d)}
     {v : α} {p : NativeMarkSource 96 d} {s : ℝ} {L : Set (NativeMarkSource 96 d)}
     (h0 : (v, p) ∈ G) (hpos : ∀ r, 0 < r → r ≤ s → ∀ θ ∈ L, (v, p + r • θ) ∈ G)
@@ -213,7 +235,7 @@ def earlyRaw (site : ↥ctx.templates.sites) (tag : ↥(ctx.templates.tags site)
       exact earlyRaw_maps_step act.1 (fun r' pos le θ' hθ' => (act.2.2.2.2.2.2.2.2.2.2.2.2.2 r' pos le).1 hθ') hr hθ
   let face := fun p => center.chart (1, c.angle p)
   let material := fun p => ((face p, (c.right p 0, c.right p 1)), ((c.left p 0, c.left p 1), c.hessian p))
-  let priced := native_radial_column_quadrature material c.guard (ctx.facts.guards ctx.index lab).1
+  let priced := earlyRaw_quadrature_step material c.guard (ctx.facts.guards ctx.index lab).1
     (ctx.earlyRaw_reg site tag) H cH b (ctx.compactBody _ _ _ _) μ₀ c.sectionPoint actual c.scale maps
   let raw := fun (w : Par) (hw : w ∈ buffer.choose) => priced.choose_spec.2 (input w) ⟨w, hw, rfl⟩
   And.intro buffer (And.intro priced.choose_spec.1 raw)
