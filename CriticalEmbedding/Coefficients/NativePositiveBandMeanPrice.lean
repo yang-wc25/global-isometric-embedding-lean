@@ -180,18 +180,29 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
     (integral_nonneg fun _=>(Real.exp_pos _).le)
   have q₁:0≤κ:=(exists_translated_lattice_quadrature_bound_banach.{0} n Ngrid).choose_spec.1.le
   have q₂:0≤g₄:=integral_nonneg fun _=>(Real.exp_pos _).le
-  have hbound:‖((v:ℝ)*d)^k • err‖≤max 1 densityFee*
-      ((d/(v:ℝ))^(q+1)*(fees k).1+((step:ℝ)/d)^Ngrid*(fees k).2):=by
+  have stepFee := frozen_sheet_fees (a := (d / (v : ℝ)) ^ (q + 1)) (b := ((step : ℝ) / d) ^ Ngrid)
+    (μ := G.law₀.real univ) (M := mass) (gain := max 1 densityFee)
+    (T := T) (E := esc) (X := fixed 0) (Y := g₄) (Q := κ) (S := mass₈) (H := extra)
+    (Finset.range (Ngrid + n + 1 + 1)) fixed μpos limit h₁ h₂ gpos nt
+    (show 0 ≤ esc by dsimp [esc]; positivity) (nf 0) q₂ q₁ nm
+    (show 0 ≤ extra by dsimp [extra]; positivity) (fun l _ => nf l)
+  have hstep : ‖((v : ℝ) * d) ^ k • err‖ ≤
+      (d / (v : ℝ)) ^ (q + 1) * ((1 + G.law₀.real univ) * (max 1 densityFee * T) * extra +
+        max 1 densityFee * G.law₀.real univ * fixed 0 * esc) * mass₈ +
+      ((step : ℝ) / d) ^ Ngrid * (κ * (∑ l ∈ Finset.range (Ngrid + n + 1 + 1),
+        max 1 densityFee * G.law₀.real univ * fixed l) * g₄) := by
     rw [eqn]
-    exact hhpaid.trans (frozen_sheet_fees (Finset.range (Ngrid+n+1+1)) fixed μpos limit h₁ h₂ gpos nt
-      (show 0≤esc by dsimp [esc];positivity) (nf 0) q₂ q₁ nm (show 0≤extra by dsimp [extra];positivity) (fun l _=>nf l))
+    exact hhpaid
+  have hbound : ‖((v : ℝ) * d) ^ k • err‖ ≤ max 1 densityFee *
+      ((d / (v : ℝ)) ^ (q + 1) * (fees k).1 + ((step : ℝ) / d) ^ Ngrid * (fees k).2) := by
+    exact hstep.trans stepFee
   rw [norm_smul,Real.norm_of_nonneg (pow_nonneg (mul_nonneg v.property.le dd.le) k)] at hbound
   have changeScale:(d^2)^k≤((v:ℝ)*d)^k:=pow_le_pow_left₀ (sq_nonneg _) (by rw [pow_two];gcongr) k
   change (d^2)^k*‖err‖≤_
   apply ((mul_le_mul_of_nonneg_right changeScale (norm_nonneg _)).trans hbound).trans
   apply mul_le_mul_of_nonneg_left _ gpos
-  exact add_le_add (mul_le_mul_of_nonneg_left (material_fee_le_sum _ (fun l=>(nn l.val).1) (⟨k,by omega⟩:Fin (J+1))) h₁)
-    (mul_le_mul_of_nonneg_left (material_fee_le_sum _ (fun l=>(nn l.val).2) (⟨k,by omega⟩:Fin (J+1))) h₂)
+  exact add_le_add (mul_le_mul_of_nonneg_left (material_fee_le_sum (fun l : Fin (J+1) => (fees l.val).1) (fun l=>(nn l.val).1) (⟨k,by omega⟩:Fin (J+1))) h₁)
+    (mul_le_mul_of_nonneg_left (material_fee_le_sum (fun l : Fin (J+1) => (fees l.val).2) (fun l=>(nn l.val).2) (⟨k,by omega⟩:Fin (J+1))) h₂)
 
 /-- The original center volume has density `d⁻ⁿ` in both physical bands.
 The angular law and the two global positions are unchanged by this
