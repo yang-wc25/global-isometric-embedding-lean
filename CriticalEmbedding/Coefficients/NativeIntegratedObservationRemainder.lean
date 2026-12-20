@@ -336,7 +336,7 @@ theorem material_integrated_error_from_envelope (ν:ℝ) (hν:0<ν) (small:ν<1)
     congr 1
     apply Finset.sum_congr rfl
     intro j _
-    simp [integral_smul,mul_assoc]
+    simp only [smul_eq_mul,integral_const_mul,mul_assoc]
   refine ⟨(offset_integral_finite_regular rows).congr (fun x hx=>onO x hx),?_⟩
   intro z hz k hk
   have «near» : (fun x:Model=>(∫y:Model,cut x y)-∑j∈Finset.range (q+1),
@@ -434,7 +434,7 @@ theorem power_integrated_observation_on_slab_at_floor (ν:ℝ) (hν:0<ν) (small
     congr 1
     apply Finset.sum_congr rfl
     intro j _
-    simp [integral_smul,mul_assoc]
+    simp only [smul_eq_mul,integral_const_mul,mul_assoc]
   refine ⟨(offset_integral_finite_regular rows).congr (fun x hx=>onO x hx),?_⟩
   intro z hz k hk
   have «near» : (fun x:Model=>(∫y:Model,cut x y)-∑j∈Finset.range (q+1),

@@ -48,7 +48,7 @@ section PhysicalPureSymbolExpansion
 open Module Matrix GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
 open CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.Convergence
 open CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.PrimaryGaussianTransport
-open scoped LineDeriv ComplexConjugate ComplexOrder
+open scoped LineDeriv ComplexConjugate ComplexOrder MatrixOrder
 
 local notation "axisₛ" => (fun i:Fin n↦EuclideanSpace.single i (1:ℝ))
 
@@ -58,13 +58,13 @@ private def physicalOffsetOscillator :
     SchwartzMap Model ℂ →L[ℂ] SchwartzMap Model ℂ :=
   ContinuousLinearMap.id ℂ _ + ∑ i : Fin n,
     let X := SchwartzMap.smulLeftCLM ℂ (fun x : Model ↦ (x i : ℂ)/2)
-    let V := lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (axisₛ i)
+    let V := LineDeriv.lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (axisₛ i)
     (X-V).comp (X+V)
 
 private theorem physicalOffsetOscillator_apply (f : SchwartzMap Model ℂ) :
     physicalOffsetOscillator f = physicalShiftedOscillator f := by
-  simp only [physicalOffsetOscillator,physicalShiftedOscillator,ContinuousLinearMap.add_apply,
-    ContinuousLinearMap.id_apply,ContinuousLinearMap.sum_apply,ContinuousLinearMap.comp_apply]
+  simp only [physicalOffsetOscillator,physicalShiftedOscillator,_root_.add_apply,
+    ContinuousLinearMap.id_apply,_root_.sum_apply,ContinuousLinearMap.comp_apply]
   rfl
 
 /-- A finite set of input Schwartz seminorms pays the weighted occupation
@@ -122,7 +122,7 @@ theorem exists_physical_offset_occupation_price (Q : ℕ) :
     change ‖B.repr (((physicalOffsetOscillator (n:=n)^(Q+2*n)) f).toLp 2 volume) α‖ ≤ ‖T f‖ at coeff
     rw [powers,norm_mul,norm_pow] at coeff
     have base : ‖((1+∑ i,α i : ℕ) : ℂ)‖ = physicalOccupationHeight α := by
-      simp [physicalOccupationHeight]
+      simp only [Complex.norm_natCast,physicalOccupationHeight,Nat.cast_add,Nat.cast_sum,Nat.cast_one]
     rw [base,pow_add] at coeff
     change _ ≤ ‖T f‖ * (physicalOccupationHeight α ^ (2*n))⁻¹
     rw [← div_eq_mul_inv,le_div_iff₀ (pow_pos height _)]
@@ -180,7 +180,7 @@ theorem exists_selected_ordinary_curl_rectangle :
   let piece := fun α ↦ coef α • physicalGaussianMode (inverse α)
   have grade (α : Fin n → ℕ) : tensorHermiteMode α ∈ restrictTotalDegree (Fin n) ℂ (∑ i,α i) := by
     rw [← tensorHermiteMode_span_totalDegree]
-    exact Submodule.subset_span ⟨α,le_rfl,rfl⟩
+    exact Submodule.subset_span ⟨α,Set.mem_setOf.mpr le_rfl,rfl⟩
   have degree (α : Fin n → ℕ) : inverse α ∈ restrictTotalDegree (Fin n) ℂ (∑ i,α i) :=
     inverseAtPoles_preserves _ _ (physicalRowCurl_cut m hm.le U _) _ (grade α)
   have solve (α : Fin n → ℕ) : physicalRowCurl m U (inverse α) = tensorHermiteMode α ∧
@@ -190,7 +190,7 @@ theorem exists_selected_ordinary_curl_rectangle :
     rw [same,B.orthonormal.norm_eq_one,mul_one] at bill
     have height : (((∑ i,α i)+n : ℕ) : ℝ)+1 ≤ ((n : ℝ)+1)*physicalOccupationHeight α := by
       dsimp [physicalOccupationHeight]; push_cast
-      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Nat.cast_nonneg (α:=ℝ) (∑ i,α i))]
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Finset.sum_nonneg fun i _ => Nat.cast_nonneg (α:=ℝ) (α i))]
     refine ⟨eq,bill.trans ((div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) height 2)
       gapPositive.le).trans_eq ?_)⟩
     rw [mul_pow]; ring
@@ -221,6 +221,7 @@ theorem exists_selected_ordinary_curl_rectangle :
     have basis (α : Fin n → ℕ) : proj (Z₀ • physicalCartesianMode α) = B α := by
       apply Lp.ext
       filter_upwards [(Z₀ • physicalCartesianMode α).coeFn_toLp 2 volume,original α] with x hx h
+      change ((Z₀ • physicalCartesianMode α).toLp 2 volume : Model → ℂ) x = _
       rw [hx,h]
       simp [Z₀,Z,physicalCartesianMode,physicalGaussianMode_apply,physicalPolynomialValue,mul_assoc]
     have each (α : Fin n → ℕ) : proj (physicalSchwartzRowCurl m U (piece α)) =
@@ -294,7 +295,7 @@ private theorem ordinary_physical_row_rectangle (s : Finset (ℕ × ℕ)) :
     (schwartz_withSeminorms ℂ Model ℂ).continuous_seminorm i
   let T := fun (b : Bool) (i : Fin n) ↦
     let X := SchwartzMap.smulLeftCLM ℂ (fun x : Model ↦ (x i : ℂ)/2)
-    let d := lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (EuclideanSpace.single i (1 : ℝ))
+    let d := LineDeriv.lineDerivOpCLM ℂ (SchwartzMap Model ℂ) (EuclideanSpace.single i (1 : ℝ))
     if b then X-d else X+d
   let q := (Finset.univ : Finset (Bool × Fin n)).sup
     (fun a ↦ p.comp (T a.1 a.2).toLinearMap)
@@ -306,7 +307,7 @@ private theorem ordinary_physical_row_rectangle (s : Finset (ℕ × ℕ)) :
   have factor (k : Fin n) : ‖lam₁ k‖ = ‖U k j‖ := by cases adj <;> simp [lam₁]
   have eqn : physicalSchwartzRow m (U.col j) adj f =
       (Real.sqrt (2*m) : ℂ) • ∑ k : Fin n, lam₁ k • T adj k f := by
-    cases adj <;> simp [physicalSchwartzRow,lam₁,T,_root_.sum_apply,Matrix.col]
+    cases adj <;> simp [physicalSchwartzRow,lam₁,T,_root_.sum_apply,Matrix.col,LineDeriv.lineDerivOpCLM_apply]
   have component (k : Fin n) : p (T adj k f) ≤ q f :=
     Seminorm.le_finset_sup_apply (p:=fun a : Bool × Fin n ↦ p.comp (T a.1 a.2).toLinearMap)
       (i:=(adj,k)) (Finset.mem_univ _)
@@ -346,7 +347,7 @@ private theorem ordinary_collect_rectangle
   intro u f c hc bound
   apply Seminorm.finset_sup_apply_le (mul_nonneg (mul_nonneg hK hc) (apply_nonneg _ _))
   intro i hi
-  have hr : s i.1 i.2 ⊆ r := Finset.subset_biUnion_of_mem _ hi
+  have hr : s i.1 i.2 ⊆ r := Finset.subset_biUnion_of_mem (fun q ↦ s q.1 q.2) hi
   have one : C i.1 i.2 ≤ K := Finset.single_le_sum (fun q _ ↦ hC q.1 q.2) hi
   exact (bound i.1 i.2).trans (mul_le_mul (mul_le_mul_of_nonneg_right one hc)
     ((Finset.sup_mono hr : (s i.1 i.2).sup (schwartzSeminormFamily ℂ Model ℂ) ≤
@@ -476,7 +477,7 @@ private theorem ordinary_collect_pair_rectangle
   have hH : 0 ≤ H := Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _
   have terms (i : ℕ × ℕ) (hi : i ∈ out) : p i X + p i Y ≤ K*fee*H := by
     have one : C i.1 i.2 ≤ K := Finset.single_le_sum (fun q _ ↦ hC q.1 q.2) hi
-    have incl : (s i.1 i.2).sup p ≤ r.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem _ hi)
+    have incl : (s i.1 i.2).sup p ≤ r.sup p := Finset.sup_mono (Finset.subset_biUnion_of_mem (fun q ↦ s q.1 q.2) hi)
     exact (bound i.1 i.2).trans (mul_le_mul (mul_le_mul_of_nonneg_right one hfee)
       (Finset.sum_le_sum fun j _ ↦ incl (g j)) (Finset.sum_nonneg fun j _ ↦ apply_nonneg _ _) (mul_nonneg hK hfee))
   have nonneg := mul_nonneg (mul_nonneg hK hfee) hH
@@ -519,10 +520,11 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
   classical
   let p := schwartzSeminormFamily ℂ Model ℂ
   let R := 2+cap+Real.sqrt (2*2*cap)+(Real.sqrt (2*2*floor))⁻¹
-  have nonnegR := inv_nonneg.mpr (Real.sqrt_nonneg (2*2*floor))
-  have sqR := Real.sqrt_nonneg (2*2*cap)
-  have big : 2 ≤ R := by dsimp only [R]; linarith
-  have one : 1 ≤ R := by linarith
+  have nonnegR : 0 ≤ (Real.sqrt (2*2*floor))⁻¹ := inv_nonneg.mpr (Real.sqrt_nonneg (2*2*floor))
+  have sqR : 0 ≤ Real.sqrt (2*2*cap) := Real.sqrt_nonneg (2*2*cap)
+  have big : 2 ≤ R :=
+    (le_add_of_nonneg_right upper).trans ((le_add_of_nonneg_right sqR).trans (le_add_of_nonneg_right nonnegR))
+  have one : 1 ≤ R := (by norm_num : (1:ℝ) ≤ 2).trans big
   choose lf cf hf forward using (fun k l ↦ physicalSchwartzTransport_uniform_prices (X:=Model) R one k l)
   choose lb cb hb backward using (fun k l ↦ physicalSchwartzUntransport_centered_uniform_prices (X:=Model) R one k l)
   obtain ⟨sp,cp,hp,pairSolve⟩ := exists_selected_ordinary_pair_rectangle (n:=n) (M:=M) (qFrame:=qFrame) (Vg:=Vg)
@@ -549,12 +551,16 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
     ((le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))).trans material.2
   obtain ⟨he,hei⟩ := physical_whitening_norms mark.damping e 2 floor cap (by norm_num)
     lower upper energy' material.1 capQ
-  have fwd : ‖e.toContinuousLinearMap‖ ≤ R := he.trans (by dsimp only [R]; linarith)
-  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R := hei.trans (by dsimp only [R]; linarith)
+  have fwd : ‖e.toContinuousLinearMap‖ ≤ R :=
+    he.trans ((le_add_of_nonneg_left (add_nonneg (by norm_num) upper)).trans (le_add_of_nonneg_right nonnegR))
+  have bwd : ‖e.symm.toContinuousLinearMap‖ ≤ R :=
+    hei.trans (le_add_of_nonneg_left (add_nonneg (add_nonneg (by norm_num) upper) sqR))
   have parameters : ‖((2:ℝ),(0:StrongDual ℝ Model),realH,(0:Model))‖ ≤ R := by
-    have bound : ‖realH‖ ≤ R := eqB ▸ (capB.trans (by dsimp only [R]; linarith))
+    have bound : ‖realH‖ ≤ R :=
+      eqB ▸ (capB.trans ((le_add_of_nonneg_left (by norm_num : (0:ℝ) ≤ 2)).trans
+        ((le_add_of_nonneg_right sqR).trans (le_add_of_nonneg_right nonnegR))))
     simp only [Prod.norm_def,norm_zero,Real.norm_eq_abs,abs_of_nonneg (show (0:ℝ)≤2 by norm_num),max_le_iff]
-    exact ⟨big,by exact ⟨by linarith,⟨bound,by linarith⟩⟩⟩
+    exact ⟨big,⟨(by norm_num : (0:ℝ) ≤ 1).trans one,⟨bound,(by norm_num : (0:ℝ) ≤ 1).trans one⟩⟩⟩
   let tr := physicalSchwartzTransport 2 0 realH e (0:Model)
   let inv := physicalSchwartzUntransport 2 0 realH e (0:Model)
   obtain ⟨X,Y,eqn,cost⟩ := pairSolve P j z hz t hε selected (m:=2) (by norm_num) (fun i ↦ inv (g i))
@@ -563,7 +569,6 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
     have first (f : SchwartzMap Model ℂ) :=
       physical_ordinary_whitened_rows H data.2.2.1 pair.1 pair.2 data.2.2.2.1 2 e S read energy i f y
     have actual := congrArg (fun f : SchwartzMap Model ℂ ↦ tr f y) (eqn i)
-    dsimp only at actual
     change tr (physicalSchwartzRow 2 (U.col i) false X - physicalSchwartzRow 2 (U.col i) true Y) y =
       tr (inv (g i)) y at actual
     have weighted : U = S.map Complex.ofRealHom*pair.1 := columns pair.1
@@ -586,6 +591,7 @@ theorem exists_physical_double_rows_rectangle (floor cap : ℝ) (lower : 0 < flo
       have h := restore k l (inv (g i)) (g i) 1 (by norm_num) (fun a b ↦ by
         have o := backward a b 2 0 realH e parameters fwd bwd (g i)
         rw [ordinary_offset_real_complex_rectangle] at o
+        change SchwartzMap.seminorm ℂ a b (inv (g i)) ≤ _ at o
         simpa only [mul_one] using o)
       simpa only [mul_one] using h
     have mid := middle k l X Y (fun i ↦ inv (g i)) fee nf (fun a b ↦ by
@@ -665,8 +671,8 @@ theorem MaterialHaarRoom.ordinary_double_kernel_strain_error
   have cols : H = (read 1 A+read (-1) B)+(col a+Complex.I*col b) := by
     have h := ordinaryReturnCovectors_stress_columns N₁.stress G c d β carrier A B a b χ x k reg phase.1
     dsimp only at h
+    dsimp only [H,cov,read,col,up,g,f]
     rw [h]
-    dsimp only [read,col,up,g,f]
     push_cast
     ring
   let rem := fun (s : ℝ) (h : SchwartzMap Model ℂ) ↦
