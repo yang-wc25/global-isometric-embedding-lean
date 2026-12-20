@@ -578,6 +578,93 @@ theorem gaussianSlowPair_attenuated_at_offset (n P D N : ℕ) :
   rw [hCancel] at hP1 hP2
   exact ⟨hP1, hP2⟩
 
+/-- Pulling back a unit-scale `ForcingJet N oneWidth univ {offset c d x}` along the affine map
+`y ↦ GaussianPrimary.offset c d y` yields `ForcingJet N ell Ω {x}` at any scale `ell` with
+`(ell : ℝ) / (d : ℝ) ≤ H` (`1 ≤ H`) and bound `H ^ N * M`! -/
+theorem forcingJet_comp_offset_at_width {B : Type*} [NormedAddCommGroup B] [NormedSpace ℝ B]
+    {N : ℕ} {c : X} {d ell : Pos} {Ω : Set X} {x : X} {g : X → B} {M H : ℝ}
+    (hH : 1 ≤ H) (hRatio : (ell : ℝ) / (d : ℝ) ≤ H)
+    (hg : ForcingJet N oneWidth Set.univ {GaussianPrimary.offset c (d : ℝ) x} g M) :
+    ForcingJet N ell Ω {x} (fun y => g (GaussianPrimary.offset c (d : ℝ) y)) (H ^ N * M) := by
+  have hdPos : 0 < (d : ℝ) := d.property
+  have hM0 : 0 ≤ M := hg.budget.2.1
+  have hH0 : 0 ≤ H := zero_le_one.trans hH
+  have hAff : ContDiff ℝ ∞ (GaussianPrimary.offset c (d : ℝ)) :=
+    (contDiff_id.sub contDiff_const).const_smul (d : ℝ)⁻¹
+  have hgFull : ContDiff ℝ ∞ g := contDiffOn_univ.mp hg.smooth
+  have hSm : ContDiff ℝ ∞ (fun y => g (GaussianPrimary.offset c (d : ℝ) y)) := hgFull.comp hAff
+  refine ⟨hSm.contDiffOn, hSm.contDiffOn.of_le (by simp), mul_nonneg (pow_nonneg hH0 N) hM0, ?_⟩
+  intro k hk z hz
+  rcases Set.mem_singleton_iff.mp hz with rfl
+  have hFunEq : (fun y : X => g (GaussianPrimary.offset c (d : ℝ) y)) =
+      (fun y : X => g ((-(d : ℝ)⁻¹ • c) + (d : ℝ)⁻¹ • y)) := by
+    funext y; congr 1
+    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm, ← neg_smul]
+  have hAffJet := affine_material_source_jet isOpen_univ k
+    (hg.smooth.of_le (by simp)) (-(d : ℝ)⁻¹ • c) (d : ℝ)⁻¹ z (Set.mem_univ _)
+  have hArgEq : (-(d : ℝ)⁻¹ • c) + (d : ℝ)⁻¹ • z = GaussianPrimary.offset c (d : ℝ) z := by
+    rw [GaussianPrimary.offset, smul_sub, sub_eq_add_neg, add_comm, ← neg_smul]
+  rw [hFunEq, hAffJet, hArgEq, norm_smul, Real.norm_of_nonneg (pow_nonneg (inv_nonneg.mpr hdPos.le) k)]
+  have hJetPt : ‖iteratedFDeriv ℝ k g (GaussianPrimary.offset c (d : ℝ) z)‖ ≤ M := by
+    simpa only [oneWidth, one_pow, one_mul] using hg.budget.2 k hk _ (Set.mem_singleton _)
+  have hPowLe : ((ell : ℝ) / (d : ℝ)) ^ k ≤ H ^ N :=
+    (pow_le_pow_left₀ (div_nonneg ell.property.le hdPos.le) hRatio k).trans (pow_le_pow_right₀ hH hk)
+  calc
+    (ell : ℝ) ^ k * ((d : ℝ)⁻¹ ^ k * ‖iteratedFDeriv ℝ k g (GaussianPrimary.offset c (d : ℝ) z)‖)
+        = ((ell : ℝ) / (d : ℝ)) ^ k * ‖iteratedFDeriv ℝ k g (GaussianPrimary.offset c (d : ℝ) z)‖ := by
+          rw [div_pow, div_eq_mul_inv]; ring
+    _ ≤ H ^ N * M := mul_le_mul hPowLe hJetPt (norm_nonneg _) (pow_nonneg hH0 N)
+
+/-- Complete physical-space attenuated slow-pair `ForcingJet` at `(ell, Ω, {x})`:
+for ANY mode agreeing on an open neighborhood `Ω` of `x` with `scale • gaussianSlowPair ξ a b d (offset c d y)`
+(matching `fixedGaussianMaterial_slow_read` verbatim!), yields the exact
+`(1 + dist x c / d) ^ (-P)` attenuated `ForcingJet N ell Ω {x}` ready for
+`letterAttenuatedVelocityWindow_of_observed_and_nativeSlow` and
+`letterAttenuatedVelocityWindow_of_cover_and_nativeSlow`! -/
+theorem gaussianSlowPair_comp_offset_attenuated (n P D N : ℕ) :
+    ∃ C_env : ℝ, 0 < C_env ∧
+      ∀ (ξ : StrongDual ℝ X) (a b : X → Y) (c : X) (d ell : Pos) (Ω : Set X) (x : X)
+        (scale B_freq M_shape H : ℝ) (f₁ f₂ : X → X →L[ℝ] Y),
+        IsOpen Ω → x ∈ Ω →
+        (d : ℝ) ≤ 1 → ‖ξ‖ ≤ B_freq → 0 ≤ B_freq → 0 ≤ M_shape → 1 ≤ H → (ell : ℝ) / (d : ℝ) ≤ H →
+        ForcingJet (N + 1) oneWidth Set.univ {GaussianPrimary.offset c (d : ℝ) x} a
+          ((1 + ‖GaussianPrimary.offset c (d : ℝ) x‖) ^ D * M_shape) →
+        ForcingJet (N + 1) oneWidth Set.univ {GaussianPrimary.offset c (d : ℝ) x} b
+          ((1 + ‖GaussianPrimary.offset c (d : ℝ) x‖) ^ D * M_shape) →
+        (∀ y ∈ Ω, f₁ y = scale • (gaussianSlowPair ξ a b (d : ℝ) (GaussianPrimary.offset c (d : ℝ) y)).1 ∧
+          f₂ y = scale • (gaussianSlowPair ξ a b (d : ℝ) (GaussianPrimary.offset c (d : ℝ) y)).2) →
+        let M_mode : ℝ := |scale| * (H ^ N * (C_env * (2 : ℝ) ^ N * (1 + (2 : ℝ) ^ N + B_freq) * M_shape))
+        let f_a : ℝ := M_mode / (1 + dist x c / (d : ℝ)) ^ P
+        0 ≤ f_a ∧
+          ForcingJet N ell Ω {x} f₁ f_a ∧
+          ForcingJet N ell Ω {x} f₂ f_a ∧
+          (1 + dist x c / (d : ℝ)) ^ P * f_a ≤ M_mode := by
+  obtain ⟨C_env, hCpos, hSlow⟩ := gaussianSlowPair_attenuated_at_offset n P D N
+  refine ⟨C_env, hCpos, ?_⟩
+  intro ξ a b c d ell Ω x scale B_freq M_shape H f₁ f₂ hΩ hxΩ hd1 hξ hBf0 hMs0 hH hRatio ha hb hEq
+    M_mode f_a
+  have hdPos : 0 < (d : ℝ) := d.property
+  have hNormOff : ‖GaussianPrimary.offset c (d : ℝ) x‖ = dist x c / (d : ℝ) := by
+    rw [GaussianPrimary.offset, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hdPos.le),
+      ← dist_eq_norm, div_eq_inv_mul]
+  have hDenPos : 0 < (1 + dist x c / (d : ℝ)) ^ P := pow_pos (by positivity) P
+  obtain ⟨hS1, hS2⟩ := hSlow ξ a b (d : ℝ) (GaussianPrimary.offset c (d : ℝ) x) B_freq M_shape
+    hdPos.le hd1 hξ hBf0 hMs0 ha hb
+  have hC1 := forcingJet_comp_offset_at_width hH hRatio hS1
+  have hC2 := forcingJet_comp_offset_at_width hH hRatio hS2
+  have hxSing : ({x} : Set X) ⊆ Ω := Set.singleton_subset_iff.mpr hxΩ
+  have hSc1 := ForcingJet.scale hΩ hxSing scale hC1
+  have hSc2 := ForcingJet.scale hΩ hxSing scale hC2
+  have hF1 := ForcingJet.congr hΩ hxSing hSc1 (fun y hy => (hEq y hy).1.symm)
+  have hF2 := ForcingJet.congr hΩ hxSing hSc2 (fun y hy => (hEq y hy).2.symm)
+  have hBdEq : |scale| * (H ^ N * (C_env * (2 : ℝ) ^ N * (1 + (2 : ℝ) ^ N + B_freq) * M_shape /
+      (1 + ‖GaussianPrimary.offset c (d : ℝ) x‖) ^ P)) = f_a := by
+    rw [hNormOff]; dsimp only [f_a, M_mode]; ring
+  rw [hBdEq] at hF1 hF2
+  refine ⟨hF1.budget.2.1, hF1, hF2, ?_⟩
+  dsimp only [f_a]
+  rw [mul_div_cancel₀ _ hDenPos.ne']
+
 end GaussianSlowPairAttenuation
 
 #print axioms letterAttenuatedVelocityWindow_of_observed_and_singleMode
@@ -586,5 +673,7 @@ end GaussianSlowPairAttenuation
 #print axioms letterAttenuatedVelocityWindow_of_cover_and_nativeSlow
 #print axioms forcingJet_innerSL_at_point
 #print axioms gaussianSlowPair_attenuated_at_offset
+#print axioms forcingJet_comp_offset_at_width
+#print axioms gaussianSlowPair_comp_offset_attenuated
 
 end CriticalEmbedding.Feedback.Neon2MainPrimaryAttenuation
