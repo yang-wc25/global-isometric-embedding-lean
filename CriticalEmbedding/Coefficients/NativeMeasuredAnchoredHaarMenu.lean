@@ -1536,7 +1536,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     rw [graphDomain]
     refine ⟨fit hz,?_⟩
     have motion:‖N.row z-N.row y‖≤motionCap:=by simpa only [row'] using move z hz
-    have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add_left (le_abs_self K) 1)
+    have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add le_rfl (le_abs_self K))
     exact (mul_le_mul fee motion (norm_nonneg _) den.le).trans_lt allowed
   have rv:N.row y=field y:=by simpa only [row'] using val
   have rd:fderiv ℝ N.row y=fderiv ℝ field y:=by simpa only [row'] using deriv
@@ -1549,7 +1549,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
       (isHaar i) (compact i) (mass i) field (congrFun (met'.trans metAt) y) rv rd nodes source t
       δread ht lim readCap agrees graph fitGraph (by rw [graphDomain];exact inter_subset_left)
       projected included (fun z hz=>by simpa only [row'] using nearAll z hz)
-  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add_left capη _
+  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add le_rfl capη
   have oneCap:1+min 1 η≤2:=by linarith only [min_le_left (1:ℝ) η]
   refine ⟨ht,N,?_,stress'.trans stress,met'.trans metAt,rv,rd,?_,lim,
     fun z hz=>⟨(body hz).1,fit hz⟩,agrees,?_,?_,?_,?_,?_,?_,?_,?_,P,sameWindow,forceP,signed,

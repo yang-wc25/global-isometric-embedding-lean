@@ -1016,7 +1016,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices_of_jet
   have scalar : (J.factorial:ℝ)*price*(1+((J:ℝ)+1)*H)^J≤col := by
     apply mul_le_mul_of_nonneg_left _ (mul_nonneg (by positivity) hp)
     exact pow_le_pow_left₀ (by positivity)
-      (add_le_add_left (mul_le_mul_of_nonneg_left hH (by positivity)) 1) _
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hH (by positivity))) _
   have priceCol : WeightedJetBound J v Z (fun z=>N.primaryColumn z (P.sheetLaw j) (P.mark j z)) col := by
     refine ⟨actual.1.trans scalar,?_⟩
     intro k hk z hz

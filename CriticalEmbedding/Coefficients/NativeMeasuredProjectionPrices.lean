@@ -1339,9 +1339,9 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (norm_nonneg _) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add_left hfast tol) le_rfl) hK
+  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
   have acc := mul_le_mul_of_nonneg_right
-    (add_le_add_left (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1)) 1) hR
+    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1))) hR
   refine ⟨actualCost.1.trans acc,?_⟩
   intro k hk z hz
   exact (actualCost.2 k hk z hz).trans acc
@@ -1440,9 +1440,9 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (norm_nonneg _) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add_left hfast tol) le_rfl) hK
+  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
   have acc := mul_le_mul_of_nonneg_right
-    (add_le_add_left (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1)) 1) hR
+    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1))) hR
   have rowPaid : WeightedJetBound m₁ v S N.row Rrow :=
     ⟨actualCost.1.trans acc,fun k hk x hx => (actualCost.2 k hk x hx).trans acc⟩
   have drift : ‖fderiv ℝ N.row y-fast‖≤tol := by

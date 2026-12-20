@@ -452,7 +452,7 @@ theorem reached_spatial_row_pair_at_length (basis₀ : Basis (Fin n) ℝ Model)
       _ ≤ _ := norm_add_le _ _
       _ ≤ _ := add_le_add valueDrift (modelBound.trans (le_max_left _ _))
   have fastCenter : ‖fderiv ℝ N.row y‖≤tol+max Kvalue Kfast :=
-    actualJet.1.trans (add_le_add_left (le_max_right _ _) _)
+    actualJet.1.trans (add_le_add le_rfl (le_max_right _ _))
   have smooth₀ (x:Model) (hx:x∈Metric.closedBall y d₀) : DifferentiableAt ℝ N.row x :=
     (N.rowSmooth.contDiffAt (N.openDomain.mem_nhds (keep hx).1)).differentiableAt (by simp)
   have smooth₁ (x:Model) (hx:x∈Metric.closedBall y d₀) : DifferentiableAt ℝ (fderiv ℝ N.row) x :=
@@ -1228,7 +1228,7 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
       exact (le_max_left _ (_root_.dist (fderiv ℝ N₀.row z) fast)).trans (nearAll z hz).le)
   obtain ⟨N,domain',stress',met',row',frame',fit,agrees⟩ := N₀.forcingPlateau_rank_ball domain
     source smoothSource y t ht (fun z hz=>(body hz).2) (fun z hz=>(atRow z hz).1.1)
-  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add_left capη _
+  have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add le_rfl capη
   have atN:y∈N.domain:=fit (Metric.mem_closedBall_self (by positivity))
   have ready:FullMetricRowJetPrice metric (J+513) K (N.row y):=by simpa only [row',val] using early.1
   refine ⟨ht,N,?_,stress'.trans stress,met'.trans met,?_,?_,?_,?_,fun z hz=>⟨(body hz).1,fit hz⟩,
@@ -1256,7 +1256,7 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
       refine ⟨fit hz,?_⟩
       have motion:‖N.row z-N.row y‖≤motionCap:=by simpa only [row',scale₂] using
         move z (show z∈Metric.closedBall y ((2*b)*Real.sqrt (state.amplitude^x)) by simpa only [scale₂] using hz)
-      have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add_left (le_abs_self K) 1)
+      have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add le_rfl (le_abs_self K))
       exact (mul_le_mul fee motion (norm_nonneg _) den.le).trans_lt allowed
     exact ⟨graph,fitGraph,by rw [graphDomain];exact inter_subset_left,projected,included⟩
 
