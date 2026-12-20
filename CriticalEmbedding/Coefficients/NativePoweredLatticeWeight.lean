@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeReachedBandAdmission
+import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
 
 /-!
 # Powered Lattice Packets & Frozen Source Grid Errors
@@ -151,7 +152,7 @@ theorem originalSiteLatticeWeight_hermitian
       (weightFourierVelocity weight carrier.phase e (some a) z v))=
       ∑i:I₁,∑l:Fin (points i),(atoms i l).diagonal (prim i l) e z u v:=by
   classical
-  simpa only [Fintype.sum_sigma,Fin.sum_univ_one] using
+  simpa only [originalSiteLatticeWeight,Fintype.sum_sigma,Fin.sum_univ_one] using
     originalLatticeWeight_hermitian (I₁:=Σi:I₁,Fin (points i)) (angle:=fun j=>angle j.1)
       (law₁:=fun j=>law₁ j.1) (points:=fun _=>1)
       (fun j=>atoms j.1 j.2) (fun j _=>prim j.1 j.2) (fun a=>waves ⟨a.1,a.2.2⟩) carrier e z u v
@@ -163,7 +164,8 @@ private theorem lattice_singleton_positions (q:ℕ) (field:GlobalSamplingPrimary
   cases field with
   | mk re im sre sim =>
     simp only [MeanSamplingCells.positions,GlobalSamplingPrimary.select,GlobalSamplingPrimary.reweight,
-      one,id_eq,Real.sqrt_one,one_smul]
+      one,Real.sqrt_one,one_smul]
+    rfl
 
 /-- The once-weighted positions have an exact countable-register description.
 Rolling them into singleton labels leaves both components and every wavelength
@@ -193,8 +195,9 @@ theorem originalLatticeWeight_registered_zero
   let law₂:=primaryAtomicLaw (fun _:Fin num=>(1:ℝ))
   have same:cells.positions law₂ id flat=flat:=lattice_singleton_positions num flat
   have packed:cells.weightField law₂ id flat (fun j=>waves (enum j))=weight:=by
-    unfold MeanSamplingCells.weightField
-    rw [same] <;> rfl
+    exact congrArg (fun U : GlobalSamplingPrimary (Fin num) n M =>
+      (⟨num, 0, U.realPosition, U.imagPosition, contMDiff_const, U.realSmooth,
+        fun j => waves (enum j)⟩ : QuarticWeight n M)) same
   have registered:=sampled_registered_zero_coefficient cells law₂ id flat (fun j=>waves (enum j))
     phase lam₀ e z u v
   dsimp only at registered
@@ -475,6 +478,7 @@ private theorem masked_lattice_observer_read {Γ₁ B₁ Θ : Type*}
     let ev:=bilinearEvaluation u v
     have slot:(A.continuum μ₁ key b z) u v=∫θ,(A.primary key).chartMean ob θ z u v ∂μ₁:=
       (ev.integral_comp_comm sumOk).symm
+    dsimp only
     rw [slot]
     by_cases hit:ob.symm z∈e.source
     · change _=if ob.symm z∈e.source then _ else _
@@ -571,7 +575,9 @@ theorem ReachedGaussianPartition.powered_lattice_observer_read
   have back:z-d•(d⁻¹ • (z-c))=c:=by rw [smul_smul,mul_inv_cancel₀ dd.ne',one_smul]; abel
   rw [chosen,base.chartMean_reweight (fun _=>gain) (fun _=>gn) e θ z]
   unfold reachedPositiveHermitianRead
-  rw [back,mark,dens,mul_one,base.chartMean_reweight (fun _=>max 0 (strength c))
+  rw [back]
+  dsimp only
+  rw [mark,dens,mul_one,base.chartMean_reweight (fun _=>max 0 (strength c))
     (fun _=>le_max_left _ _) e θ z,max_eq_right nonneg]
   change gain*base.chartMean e θ z u₀ v₀=jac*(((R i.val).packet.density a:ℝ)*
     (strength c*base.chartMean e θ z u₀ v₀))
@@ -655,7 +661,7 @@ theorem fixed_center_gaussian_observer_price {X:Type*}
   let B:=groundParameterPrice rate value positive ν hν test slot N 0*Real.exp (-(rate/2)*‖y‖^2)
   have full:‖iteratedFDeriv ℝ k uncut (p,y)‖≤B:=bought.1
   have diff:‖iteratedFDeriv ℝ k (field-uncut) (p,y)‖≤B:=by
-    simpa only [pow_zero,one_mul] using bought.2 d hd
+    simpa only [field,uncut,B,pow_zero,one_mul] using bought.2 d hd
   rw [iteratedFDeriv_sub_apply (sc.contDiffAt.of_le (by simp)) (su.contDiffAt.of_le (by simp))] at diff
   have cf:‖iteratedFDeriv ℝ k field (p,y)‖≤B+B:=by
     let U₀:=iteratedFDeriv ℝ k uncut (p,y)
@@ -730,9 +736,9 @@ theorem groundFixedWidthSlot_prices (rate value:ℝ) (positive:0<rate)
   let B:=groundParameterPrice rate value positive ν hν test slot J 0*Real.exp (-(rate/2)*‖Y‖^2)
   have prices:=(ground_parameter_slot_prices rate value positive ν hν test slot J 0).choose_spec.2
     _ hG Y j hj
-  have unc:‖iteratedFDeriv ℝ j uncut (add+L p)‖≤B:=by simpa only [embed] using prices.1
+  have unc:‖iteratedFDeriv ℝ j uncut (add+L p)‖≤B:=by simpa only [embed,uncut,B] using prices.1
   have diff:‖iteratedFDeriv ℝ j (cut-uncut) (add+L p)‖≤B:=by
-    rw [embed];simpa only [pow_zero,one_mul] using prices.2 d hd
+    rw [embed];simpa only [cut,uncut,B,pow_zero,one_mul] using prices.2 d hd
   rw [iteratedFDeriv_sub_apply (cs.contDiffAt.of_le (by simp)) (us.contDiffAt.of_le (by simp))] at diff
   have both:‖iteratedFDeriv ℝ j cut (add+L p)‖≤B+B:=by
     calc
@@ -767,7 +773,7 @@ theorem fixed_center_observer_jet_eq (f:Model→ℝ) (regular:ContDiff ℝ ∞ f
   intro args
   change (iteratedFDeriv ℝ m f Y) (fun j=>d⁻¹ • args j)=(d⁻¹)^m • (iteratedFDeriv ℝ m f Y) args
   simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
-    (iteratedFDeriv ℝ m f Y).toMultilinearMap.map_smul_univ (fun _:Fin m=>d⁻¹) args
+    (iteratedFDeriv ℝ m f Y).map_smul_univ (fun _:Fin m=>d⁻¹) args
 
 /-- Cubature of one of the four actual Hermitian slots uses a single
 rule at the fixed spatial site. Its derivatives may run over the
@@ -851,7 +857,8 @@ theorem ReachedGaussianPartition.unit_fixed_moment_slot
     have wt:name.weight=density:=by
       change (E₀.unitPacket R order i a).density p*(unit.raw p).weight=density
       rw [(E₀.unitPacket_cylinder R order i a).2,wt₀,mul_one]
-    have tuple:(name.frequency,(name.damping,(name.chirp,(name.realCoeff 0,name.imagCoeff 0))))=
+      rfl
+    have tuple:(name.frequency,(name.damping,(name.chirp,(name.realCoeff (0:Fin 1),name.imagCoeff (0:Fin 1)))))=
         ((marked θ).frequency,((marked θ).damping,((marked θ).chirp,
           ((marked θ).realCoeff 0,(marked θ).imagCoeff 0)))):=by
       exact congrArg (fun g:PolynomialMark (Fin 1) n (criticalDim n)=>
@@ -925,12 +932,14 @@ theorem ReachedGaussianPartition.unit_powered_offset_price
   have wt:(unit.raw p).weight=1:=congrArg PolynomialMark.weight raw
   have size:|(menu.mark p).weight|≤gain:=by
     change |(E₀.unitPacket R order i a).density p*(unit.raw p).weight|≤_
-    rw [(E₀.unitPacket_cylinder R order i a).2,wt,mul_one,abs_of_nonneg (P.density a).property]
+    rw [(E₀.unitPacket_cylinder R order i a).2,wt,mul_one]
+    dsimp only
+    rw [abs_of_nonneg (P.density a).property]
     exact le_max_right _ _
   have rad:d^ν=h^par.β:=((physical_band_radius par band).2.2 h hp).1
   have bound:=fixed_center_gaussian_observer_price menu rate value positive cut rfl rfl rfl
     ν (physical_band_radius par band).1 test slot N p gain gp (by rw [wid,abs_of_pos dd];exact legal.2)
-    size (price.2 0) price.1 d legal c y k hk
+    size (price.2 (0:Fin 1)) price.1 d legal c y k hk
   dsimp only at bound
   rw [rad,pow_two,mul_pow,mul_assoc] at bound
   exact le_of_mul_le_mul_left bound (pow_pos dd k)
@@ -999,7 +1008,7 @@ theorem ReachedGaussianPartition.fixed_center_positive_hermitian_price
     rw [smul_smul,mul_inv_cancel₀ dd.ne',one_smul]
     abel
   have epos:z∈e.target:=(E₀.equation R i).inside zIn
-  have same:F=ᶠ[𝓝 z] scalar • (fun q=>∑s:Fin 4,term s q):=by
+  have same:F=ᶠ[𝓝 z] fun q => scalar • ∑s:Fin 4,term s q:=by
     filter_upwards [e.open_target.mem_nhds epos] with q hq
     have hd:d∈Ioc (0:ℝ) (Q.plan a).cap:=⟨dd,((E₀.admitsBand_iff R order par band hp i a).mp admitted).2⟩
     have buf:(d,c)∈unit.buffer:=by
@@ -1047,7 +1056,7 @@ theorem ReachedGaussianPartition.fixed_center_positive_hermitian_price
     exact ⟨scaled.1.trans upper,fun k hk t ht=>(scaled.2 k hk t ht).trans upper⟩
   intro k hk
   have sumEstimate:d^k*‖iteratedFDeriv ℝ k (fun q=>∑s:Fin 4,term s q) z‖≤price*expY:=by
-    rw [iteratedFDeriv_sum_apply (fun s _=>(ts s).contDiffAt.of_le (by simp))]
+    rw [iteratedFDeriv_fun_sum_apply (fun s _=>(ts s).contDiffAt.of_le (by simp))]
     apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg dd.le k)).trans
     rw [Finset.mul_sum]
     change _≤(∑s:Fin 4,2^N*maskFee*val s)*expY
@@ -1066,7 +1075,7 @@ theorem ReachedGaussianPartition.fixed_center_positive_hermitian_price
 
 theorem compact_fixed_parameter_regular_jet
     {A X T:Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [MetricSpace T] [CompactSpace T] [MeasurableSpace T] [BorelSpace T]
     (μ₁:Measure T) [IsFiniteMeasure μ₁] (key:T→A) (continuousKey:Continuous key)
     (V:A×X→ℝ) (regular:ContDiff ℝ ∞ V) (k:ℕ) (z:X) :
@@ -1084,7 +1093,9 @@ theorem compact_fixed_parameter_regular_jet
       regular:=fun c=>(regular.comp (contDiff_const.prodMk contDiff_id)).contDiffOn
       joint:=by
         intro j _
-        let read:=ContinuousMultilinearMap.compContinuousLinearMapL (fun _:Fin j=>L)
+        let read : ContinuousMultilinearMap ℝ (fun _ : Fin j => A × X) ℝ →L[ℝ]
+            ContinuousMultilinearMap ℝ (fun _ : Fin j => X) ℝ :=
+          ContinuousMultilinearMap.compContinuousLinearMapL (fun _:Fin j=>L)
         have sc:Continuous (fun w:X×T=>(key w.2,w.1)):=(continuousKey.comp continuous_snd).prodMk continuous_fst
         exact (read.continuous.comp ((regular.iteratedFDeriv_right (m:=∞) (i:=j) (by simp)).continuous.comp sc)).continuousOn.congr
           (fun w _=>slice _ _ _) }
@@ -1092,7 +1103,7 @@ theorem compact_fixed_parameter_regular_jet
 
 theorem compact_fixed_parameter_jet
     {A X T:Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
     [MetricSpace T] [CompactSpace T] [MeasurableSpace T] [BorelSpace T]
     (μ₁:Measure T) [IsFiniteMeasure μ₁] (key:T→A) (continuousKey:Continuous key)
     (V:A×X→ℝ) (regular:ContDiff ℝ ∞ V) (k:ℕ) (z:X) :
@@ -1170,7 +1181,8 @@ theorem frozenSourceGridError_jet {Ω:Type*} [NormedAddCommGroup Ω] [NormedSpac
   let μc:Measure K:=Measure.comap Subtype.val volume
   letI:IsFiniteMeasure μc:=by
     constructor
-    rw [μc,Measure.comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
+    dsimp only [μc]
+    rw [Measure.comap_subtype_coe_apply ck.measurableSet,Set.image_univ,Subtype.range_coe]
     exact ck.measure_lt_top
   let G:=fun t:Ω×(Model×Model)=>V ((t.1,(d,t.2.1)),siteOffset d t.2.2 t.2.1)
   have sg:ContDiff ℝ ∞ G:=regular.comp (by dsimp [siteOffset];fun_prop)
@@ -1186,7 +1198,8 @@ theorem frozenSourceGridError_jet {Ω:Type*} [NormedAddCommGroup Ω] [NormedSpac
   have eqn:frozenSourceGridError μ V K ck step d=(fun z=>(((step:ℝ)/d)^n) • discrete z)-(fun z=>(d^n)⁻¹ • total z):=by
     funext z
     change _=_-((d^n)⁻¹*(∫c:K,H (c.val,z) ∂μc))
-    rw [μc,integral_subtype_comap ck.measurableSet (fun c:Model=>H (c,z))];rfl
+    dsimp only [μc]
+    rw [integral_subtype_comap ck.measurableSet (fun c:Model=>H (c,z))];rfl
   rw [eqn]
   refine ⟨(sd.const_smul _).sub (st.const_smul _),?_⟩
   intro z k field jet
@@ -1196,8 +1209,9 @@ theorem frozenSourceGridError_jet {Ω:Type*} [NormedAddCommGroup Ω] [NormedSpac
   change _ • iteratedFDeriv ℝ k (fun z=>∑m∈sites,part (physicalLatticeSite (step:ℝ) m) z) z-
     _ • iteratedFDeriv ℝ k (fun x:Model=>∫c:K,H (c.val,x) ∂μc) z=_
   rw [iteratedFDeriv_fun_sum_apply (fun m _=>(each _).contDiffAt.of_le (by simp)),
-    compact_fixed_parameter_jet μc (Subtype.val : K→Model) continuous_subtype_val H sh,
-    μc,integral_subtype_comap ck.measurableSet (fun c:Model=>iteratedFDeriv ℝ k (part c) z)]
+    compact_fixed_parameter_jet μc (Subtype.val : K→Model) continuous_subtype_val H sh]
+  dsimp only [μc]
+  rw [integral_subtype_comap ck.measurableSet (fun c:Model=>iteratedFDeriv ℝ k (part c) z)]
   rfl
 
 end ReachedPhysicalCoefficients
