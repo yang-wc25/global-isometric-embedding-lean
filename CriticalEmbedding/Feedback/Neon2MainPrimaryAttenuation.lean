@@ -1,0 +1,413 @@
+import CriticalEmbedding.Feedback.Neon2LetterAttenuation
+import CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
+import CriticalEmbedding.Convergence.PhysicalFixedMomentPrimary
+
+/-!
+# Primary Gaussian Leaf Attenuation (`Neon2MainPrimaryAttenuation`)
+
+Ultra-lightweight zero-`Coefficients/` leaf producer upgrading standard `observedVelocityWindow`
+into arbitrary-order, arbitrary-moment `LetterAttenuatedVelocityWindow` for BOTH Band-0 `U`
+and Band-1 `P₀` with **ZERO extra rate loss**:
+
+1. **`letterAttenuatedVelocityWindow_of_observed_and_singleMode`**:
+   For any primary weight `W` with injective single-letter labels `W.label a = Finsupp.single (keyOf a) 1`,
+   upgrades any `L.observedVelocityWindow W o N ell rate τ prior z` into
+   `∀ key : Reg, LetterAttenuatedVelocityWindow L W o N P ell rate τ prior keyOwner keyCenter keyScale key C_att z`
+   by clamping the unique matching mode's fee via `min (fees (some a)) f_a` (and `0` off its support
+   via `fullIntegerVelocityOperators_zero_off_positions`), preserving `∑ fees' ≤ ∑ fees` identically.
+2. **`letterAttenuatedVelocityWindow_of_observed_and_nativeSlow`**:
+   Combines (1) with `returnedVelocity_at_observer` and `atlas.integerPacketTransitionCost_spec`,
+   reducing `LetterAttenuatedVelocityWindow` at every observer chart `o` to each mode's own native
+   chart `keyOwner (keyOf a)` (where `keyAttenWeight = 1 + dist x c / d` verbatim).
+3. **`gaussianSlowPair_attenuated_at_offset`**:
+   Uses `gaussian_envelope_forcingJet_at_offset n (P + D + 1) N` to prove the exact
+   `(1 + ‖y‖) ^ (-P)` attenuated `ForcingJet N oneWidth univ {y}` bound on `gaussianSlowPair ξ a b d`,
+   which directly combines with `forcingJet_of_normalized_offset` and `fixedGaussianMaterial_slow_read`.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 400000
+set_option profiler true
+set_option profiler.threshold 500
+
+open Set Function Metric Manifold IsManifold Bundle Filter GlobalEmbedding.Paper GlobalEmbedding.Offline
+open scoped BigOperators Classical ContDiff Topology NNReal
+
+namespace CriticalEmbedding.Feedback.Neon2MainPrimaryAttenuation
+
+open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Endpoint.GaussianPrimary
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Feedback.Neon2LetterAttenuation
+open CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+local notation "Pos" => {s : ℝ // 0 < s}
+local notation "Reg" => (ℕ ⊕ ℕ)
+
+section SingleModeAttenuationUpgrade
+
+universe uM uI
+
+variable {n : ℕ} {M : Type uM} {«ι» : Type uI}
+  [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [Fintype «ι»] [DecidableEq «ι»]
+
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "Weight" => MixedPhysicalWeight Reg n M
+
+/-- **Universal Zero-Loss Single-Mode Upgrade (`letterAttenuatedVelocityWindow_of_observed_and_singleMode`)**:
+Given `L.observedVelocityWindow W o N ell rate τ prior z` for a primary weight `W` with injective
+single-letter labels `W.label a = Finsupp.single (keyOf a) 1`, if every active mode `a` (whose
+support contains `(L.chart o).symm z`) admits a single-mode attenuated `ForcingJet N ell O_a {z}`
+with `(keyAttenWeight ...)^P * f_a ≤ C_att * rate.value`, then `W` satisfies
+`LetterAttenuatedVelocityWindow` for EVERY `key : Reg` with the **EXACT SAME** `rate`! -/
+theorem letterAttenuatedVelocityWindow_of_observed_and_singleMode
+    (L : MixedPhysicalSite Reg «ι» n M) (W : Weight)
+    (o : «ι») (N P : ℕ) (ell : Pos) (rate : ForcingSeedRate) (τ : ℝ) (prior : ℕ)
+    (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
+    (C_att : ℝ) (hCatt : 0 ≤ C_att) (z : X) (hzTgt : z ∈ (L.chart o).target)
+    (hobs : L.observedVelocityWindow W o N ell rate τ prior z)
+    (keyOf : Fin W.weight.count → Reg) (hInj : Injective keyOf)
+    (hLab : ∀ a, W.label a = Finsupp.single (keyOf a) 1)
+    (hSingle : ∀ a : Fin W.weight.count,
+      (L.chart o).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) →
+      let tab := WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o)
+      ∃ (O_a : Set X) (f_a : ℝ), IsOpen O_a ∧ z ∈ O_a ∧ 0 ≤ f_a ∧
+        ForcingJet N ell O_a {z} (fun y => (fullIntegerVelocityOperators tab (L.chart o) y (some a)).1) f_a ∧
+        ForcingJet N ell O_a {z} (fun y => (fullIntegerVelocityOperators tab (L.chart o) y (some a)).2) f_a ∧
+        (keyAttenWeight L keyOwner keyCenter keyScale (keyOf a) ((L.chart o).symm z)) ^ P * f_a ≤
+          C_att * rate.value L.amplitude L.δ τ prior) :
+    ∀ key : Reg, LetterAttenuatedVelocityWindow L W o N P ell rate τ prior
+      keyOwner keyCenter keyScale key C_att z := by
+  classical
+  intro key
+  obtain ⟨O, fees, hOopen, hzO, hOtgt, htab, hpays⟩ := hobs
+  let tab := WeightCarrierTable.integer W.weight W.label (L.phase o) (L.wavelength o)
+  have hδpos : 0 < L.δ := Real.rpow_pos_of_pos L.positive _
+  have hRateNN : 0 ≤ C_att * rate.value L.amplitude L.δ τ prior :=
+    mul_nonneg hCatt (rate.value_nonneg L.positive.le hδpos.le τ prior)
+  by_cases hex : ∃ a : Fin W.weight.count, keyOf a = key
+  · obtain ⟨a, haKey⟩ := hex
+    have hUnique : ∀ b : Fin W.weight.count, key ∈ (W.label b).support → b = a := by
+      intro b hb
+      rw [hLab b] at hb
+      have hkb : key = keyOf b := Finset.mem_singleton.mp (Finsupp.support_single_subset hb)
+      exact hInj (hkb.symm.trans haKey.symm)
+    -- Obtain a single-mode attenuated bound `(O_a, f_a)` on `a` (zero if `z` is off `a`'s support).
+    have hMode : ∃ (O_a : Set X) (f_a : ℝ), IsOpen O_a ∧ z ∈ O_a ∧ 0 ≤ f_a ∧
+        ForcingJet N ell O_a {z} (fun y => (fullIntegerVelocityOperators tab (L.chart o) y (some a)).1) f_a ∧
+        ForcingJet N ell O_a {z} (fun y => (fullIntegerVelocityOperators tab (L.chart o) y (some a)).2) f_a ∧
+        (keyAttenWeight L keyOwner keyCenter keyScale key ((L.chart o).symm z)) ^ P * f_a ≤
+          C_att * rate.value L.amplitude L.δ τ prior := by
+      by_cases hIn : (L.chart o).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a)
+      · obtain ⟨O_a, f_a, hOa, hzOa, hf0, hj1, hj2, hatt⟩ := hSingle a hIn
+        rw [haKey] at hatt
+        exact ⟨O_a, f_a, hOa, hzOa, hf0, hj1, hj2, hatt⟩
+      · let B := tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a)
+        have hBclosed : IsClosed B := (isClosed_tsupport _).union (isClosed_tsupport _)
+        have hNear := (L.chart o).continuousAt_symm hzTgt (hBclosed.isOpen_compl.mem_nhds hIn)
+        obtain ⟨O_a, hSub, hOa, hzOa⟩ := mem_nhds_iff.mp hNear
+        have hBoth (y : X) (hy : y ∈ O_a) : fullIntegerVelocityOperators tab (L.chart o) y (some a) = 0 :=
+          fullIntegerVelocityOperators_zero_off_positions tab (L.chart o) y a
+            (fun hr => hSub hy (Or.inl hr)) (fun hi => hSub hy (Or.inr hi))
+        have hzSing : ({z} : Set X) ⊆ O_a := Set.singleton_subset_iff.mpr hzOa
+        refine ⟨O_a, 0, hOa, hzOa, le_rfl,
+          ForcingJet.congr hOa hzSing ForcingJet.zero (fun y hy => congrArg Prod.fst (hBoth y hy)),
+          ForcingJet.congr hOa hzSing ForcingJet.zero (fun y hy => congrArg Prod.snd (hBoth y hy)), ?_⟩
+        simpa only [mul_zero] using hRateNN
+    obtain ⟨O_a, f_a, hOa, hzOa, hf0, hj1, hj2, hatt⟩ := hMode
+    let O' := O ∩ O_a
+    have hO'open : IsOpen O' := hOopen.inter hOa
+    have hzO' : z ∈ O' := ⟨hzO, hzOa⟩
+    have hO'tgt : O' ⊆ (L.chart o).target := Set.inter_subset_left.trans hOtgt
+    let fees' : Option (Fin W.weight.count) → ℝ :=
+      fun b => if b = some a then min (fees (some a)) f_a else fees b
+    have hFeesNN : ∀ b, 0 ≤ fees' b := by
+      intro b
+      by_cases hb : b = some a
+      · simp only [fees', if_pos hb]
+        exact le_min (htab (some a)).1.budget.2.1 hf0
+      · simp only [fees', if_neg hb]
+        exact (htab b).1.budget.2.1
+    have hFeesLe : ∀ b, fees' b ≤ fees b := by
+      intro b
+      by_cases hb : b = some a
+      · simp only [fees', if_pos hb]; exact min_le_left _ _
+      · simp only [fees', if_neg hb]; exact le_rfl
+    have hTab' : FullVelocityJetTable tab (L.chart o) N ell O' {z} fees' := by
+      intro b
+      by_cases hb : b = some a
+      · subst hb
+        simp only [fees', ↓reduceIte]
+        by_cases hle : fees (some a) ≤ f_a
+        · rw [min_eq_left hle]
+          exact ⟨(htab (some a)).1.restrict_domain Set.inter_subset_left,
+            (htab (some a)).2.restrict_domain Set.inter_subset_left⟩
+        · rw [min_eq_right (le_of_not_ge hle)]
+          exact ⟨hj1.restrict_domain Set.inter_subset_right,
+            hj2.restrict_domain Set.inter_subset_right⟩
+      · simp only [fees', if_neg hb]
+        exact ⟨(htab b).1.restrict_domain Set.inter_subset_left,
+          (htab b).2.restrict_domain Set.inter_subset_left⟩
+    have hPays' : rate.Pays L.amplitude L.δ τ prior (∑ b, fees' b) :=
+      ⟨Finset.sum_nonneg (fun b _ => hFeesNN b),
+        (Finset.sum_le_sum (fun b _ => hFeesLe b)).trans hpays.2⟩
+    refine ⟨O', fees', hO'open, hzO', hO'tgt, hTab', hPays', ?_⟩
+    apply single_letter_attenuated_sum_le keyOf hInj W.label hLab key _ _ hRateNN
+    intro b hb
+    have hba : b = a := hUnique b hb
+    subst hba
+    have hfb : fees' (some b) ≤ f_a := by simp only [fees', ↓reduceIte]; exact min_le_right _ _
+    exact (mul_le_mul_of_nonneg_left hfb
+      (pow_nonneg (keyAttenWeight_pos L keyOwner keyCenter keyScale key ((L.chart o).symm z)).le P)).trans hatt
+  · -- No mode carries `key`: the filtered sum is identically `0`!
+    refine ⟨O, fees, hOopen, hzO, hOtgt, htab, hpays, ?_⟩
+    apply single_letter_attenuated_sum_le keyOf hInj W.label hLab key _ _ hRateNN
+    intro b hb
+    rw [hLab b] at hb
+    exact False.elim (hex ⟨b, (Finset.mem_singleton.mp (Finsupp.support_single_subset hb)).symm⟩)
+
+/-- **Native-Chart-to-Observer Single-Mode Attenuation Upgrade**:
+Combines `letterAttenuatedVelocityWindow_of_observed_and_singleMode` with
+`returnedVelocity_at_observer` and `L.atlas.integerPacketTransitionCost_spec`, so the caller
+only verifies each mode `a`'s attenuated `ForcingJet N ell Ω_a {x}` in its OWN native chart
+`keyOwner (keyOf a)`! -/
+theorem letterAttenuatedVelocityWindow_of_observed_and_nativeSlow
+    (site : MixedPhysicalSite Reg «ι» n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
+    (W : Weight)
+    (o : «ι») (N P : ℕ) (ell : Pos) (hell1 : (ell : ℝ) ≤ 1)
+    (rate : ForcingSeedRate) (τ : ℝ) (prior : ℕ)
+    (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
+    (C_native : ℝ) (hCnat : 0 ≤ C_native) (z : X) (hzObs : z ∈ site.obs o)
+    (hzTgt : z ∈ (site.chart o).target)
+    (hzWin : (site.chart o).symm z ∈ site.window o)
+    (hobs : (site.withMaterialPhases phase wave).observedVelocityWindow W o N ell rate τ prior z)
+    (keyOf : Fin W.weight.count → Reg) (hInj : Injective keyOf)
+    (hLab : ∀ a, W.label a = Finsupp.single (keyOf a) 1)
+    (hSuppWin : ∀ a, tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) ⊆
+      site.window (keyOwner (keyOf a)))
+    (hNative : ∀ a : Fin W.weight.count,
+      let s := keyOwner (keyOf a)
+      let x := site.chart s ((site.chart o).symm z)
+      (site.chart o).symm z ∈ tsupport (W.weight.realField a) ∪ tsupport (W.weight.imagField a) →
+      let L := site.withMaterialPhases phase wave
+      let tabS := WeightCarrierTable.integer W.weight W.label (L.phase s) (L.wavelength s)
+      ∃ (Ω_a : Set X) (f_a : ℝ), IsOpen Ω_a ∧ x ∈ Ω_a ∧ 0 ≤ f_a ∧
+        ForcingJet N ell Ω_a {x} (fun y => (fullIntegerVelocityOperators tabS (site.chart s) y (some a)).1) f_a ∧
+        ForcingJet N ell Ω_a {x} (fun y => (fullIntegerVelocityOperators tabS (site.chart s) y (some a)).2) f_a ∧
+        (1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ)) ^ P * f_a ≤
+          C_native * rate.value site.amplitude site.δ τ prior) :
+    let L := site.withMaterialPhases phase wave
+    let T_tr := site.atlas.returnedVelocityTransition site.window site.closed site.inside N
+    let C_att : ℝ := (returnedVelocityChartPrice T_tr N : ℝ) * C_native
+    ∀ key : Reg, LetterAttenuatedVelocityWindow L W o N P ell rate τ prior
+      keyOwner keyCenter keyScale key C_att z := by
+  intro L T_tr C_att
+  have hT1 : (1 : ℝ≥0) ≤ T_tr := by
+    rw [← NNReal.coe_le_coe]
+    exact (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N).1
+  have hCattNN : 0 ≤ C_att := mul_nonneg (NNReal.coe_nonneg _) hCnat
+  refine letterAttenuatedVelocityWindow_of_observed_and_singleMode L W o N P ell rate τ prior
+    keyOwner keyCenter keyScale C_att hCattNN z hzTgt hobs keyOf hInj hLab ?_
+  intro a hIn
+  let s := keyOwner (keyOf a)
+  let x := site.chart s ((site.chart o).symm z)
+  have hyWinS : (site.chart o).symm z ∈ site.window s := hSuppWin a hIn
+  have hySrcS : (site.chart o).symm z ∈ (site.chart s).source := site.inside s hyWinS
+  have hTrSpec := (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N).2
+    site.center site.scale site.smallScale o s z hzTgt hzWin hyWinS
+  obtain ⟨Ω_a, f_a, hΩopen, hxΩ, hf0, hj1, hj2, hatt⟩ := hNative a hIn
+  obtain ⟨O_a, hOa, hzOa, hObs1, hObs2⟩ :=
+    returnedVelocity_at_observer W site phase wave s o (some a) N ell hell1 Ω_a {x} hΩopen z
+      hzTgt hySrcS T_tr hT1 hxΩ (Set.mem_singleton x) (fun k hk1 hk2 => hTrSpec k hk1 hk2) f_a ⟨hj1, hj2⟩
+  refine ⟨O_a, (returnedVelocityChartPrice T_tr N : ℝ) * f_a, hOa, hzOa,
+    mul_nonneg (NNReal.coe_nonneg _) hf0, hObs1, hObs2, ?_⟩
+  have hW : keyAttenWeight L keyOwner keyCenter keyScale (keyOf a) ((L.chart o).symm z) =
+      1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ) := by
+    unfold keyAttenWeight
+    rw [if_pos hySrcS]
+  rw [hW]
+  calc
+    (1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ)) ^ P *
+        ((returnedVelocityChartPrice T_tr N : ℝ) * f_a)
+        = (returnedVelocityChartPrice T_tr N : ℝ) *
+            ((1 + dist x (keyCenter (keyOf a)) / (keyScale (keyOf a) : ℝ)) ^ P * f_a) := by ring
+    _ ≤ (returnedVelocityChartPrice T_tr N : ℝ) * (C_native * rate.value site.amplitude site.δ τ prior) :=
+          mul_le_mul_of_nonneg_left hatt (NNReal.coe_nonneg _)
+    _ = C_att * rate.value L.amplitude L.δ τ prior := by dsimp only [C_att, L]; ring
+
+end SingleModeAttenuationUpgrade
+
+section GaussianSlowPairAttenuation
+
+variable {n : ℕ}
+
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+
+/-- Pointwise `ForcingJet N oneWidth univ {y}` for `innerSL ℝ : E n → StrongDual ℝ (E n)`:
+order 0 has norm `‖y‖`, order 1 has norm `≤ 1`, and orders `≥ 2` vanish identically. -/
+theorem forcingJet_innerSL_at_point (N : ℕ) (y : X) :
+    ForcingJet N oneWidth Set.univ {y} (innerSL ℝ : X → StrongDual ℝ X) (1 + ‖y‖) := by
+  have hsm : ContDiff ℝ ∞ (innerSL ℝ : X → StrongDual ℝ X) := (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).contDiff
+  refine ⟨hsm.contDiffOn, hsm.contDiffOn.of_le (by simp), by positivity, ?_⟩
+  intro k _ x hx
+  have hxEq : x = y := Set.mem_singleton_iff.mp hx
+  subst hxEq
+  change (1 : ℝ) ^ k * ‖iteratedFDeriv ℝ k (innerSL ℝ : X → StrongDual ℝ X) x‖ ≤ 1 + ‖x‖
+  rw [one_pow, one_mul]
+  rcases k with _ | _ | m
+  · rw [norm_iteratedFDeriv_zero]
+    have hle : ‖innerSL ℝ x‖ ≤ ‖x‖ := by
+      simpa only [one_mul] using (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).opNorm_le_bound zero_le_one (fun v => by
+        rw [one_mul]; exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg v) (fun w => by
+          simpa only [innerSL_apply_apply] using abs_real_inner_le_norm v w)) |>.trans (le_rfl)
+    linarith only [hle]
+  · rw [norm_iteratedFDeriv_one, (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).fderiv]
+    have hop : ‖(innerSL ℝ : X →L[ℝ] StrongDual ℝ X)‖ ≤ 1 :=
+      ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun v => by
+        rw [one_mul]
+        exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg v) (fun w => by
+          simpa only [innerSL_apply_apply] using abs_real_inner_le_norm v w))
+    linarith only [hop, norm_nonneg x]
+  · have hzero : iteratedFDeriv ℝ (m + 2) (innerSL ℝ : X → StrongDual ℝ X) x = 0 :=
+      (innerSL ℝ : X →L[ℝ] StrongDual ℝ X).iteratedFDeriv_of_ge_two (by omega) x
+    rw [hzero, norm_zero]
+    positivity
+
+/-- Pointwise attenuated `ForcingJet N oneWidth univ {y}` for `gaussianSlowPair ξ a b d` at any
+offset `y : E n`, given polynomial-growth `(1 + ‖y‖) ^ D * M_shape` jet bounds on `a, b`!
+Uses `gaussian_envelope_forcingJet_at_offset n (P + D + 1) N` to absorb both `(1 + ‖y‖) ^ D`
+and the linear `innerSL ℝ y` factor simultaneously. -/
+theorem gaussianSlowPair_attenuated_at_offset (n P D N : ℕ) :
+    ∃ C_env : ℝ, 0 < C_env ∧
+      ∀ (ξ : StrongDual ℝ X) (a b : X → Y) (d : ℝ) (y : X) (B_freq M_shape : ℝ),
+        0 ≤ d → d ≤ 1 → ‖ξ‖ ≤ B_freq → 0 ≤ B_freq → 0 ≤ M_shape →
+        ForcingJet (N + 1) oneWidth Set.univ {y} a ((1 + ‖y‖) ^ D * M_shape) →
+        ForcingJet (N + 1) oneWidth Set.univ {y} b ((1 + ‖y‖) ^ D * M_shape) →
+        let C_slow : ℝ := C_env * (2 : ℝ) ^ N * (1 + (2 : ℝ) ^ N + B_freq) * M_shape
+        ForcingJet N oneWidth Set.univ {y} (fun u => (gaussianSlowPair ξ a b d u).1)
+          (C_slow / (1 + ‖y‖) ^ P) ∧
+        ForcingJet N oneWidth Set.univ {y} (fun u => (gaussianSlowPair ξ a b d u).2)
+          (C_slow / (1 + ‖y‖) ^ P) := by
+  obtain ⟨C_env, hCpos, hEnv⟩ := gaussian_envelope_forcingJet_at_offset n (P + D + 1) N
+  refine ⟨C_env, hCpos, ?_⟩
+  intro ξ a b d y B_freq M_shape hd0 hd1 hξ hBf0 hMs0 ha hb C_slow
+  have h1y : (1 : ℝ) ≤ 1 + ‖y‖ := le_add_of_nonneg_right (norm_nonneg y)
+  have h1yPos : 0 < 1 + ‖y‖ := zero_lt_one.trans_le h1y
+  have hPowD : (1 + ‖y‖) ^ D ≤ (1 + ‖y‖) ^ (D + 1) := pow_le_pow_right₀ h1y (Nat.le_succ D)
+  have hOp : IsOpen (Set.univ : Set X) := isOpen_univ
+  have hSub : ({y} : Set X) ⊆ Set.univ := Set.subset_univ _
+  have mkGrad (f : X → Y) (hf : ForcingJet (N + 1) oneWidth Set.univ {y} f ((1 + ‖y‖) ^ D * M_shape)) :
+      ForcingJet N oneWidth Set.univ {y} (fun u => fderiv ℝ f u - (innerSL ℝ u).smulRight (f u))
+        ((1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (D + 1) * M_shape)) := by
+    have hFderiv : ForcingJet N oneWidth Set.univ {y} (fderiv ℝ f) ((1 + ‖y‖) ^ D * M_shape) := by
+      refine ForcingJet.derivative hOp hf.smooth (mul_nonneg (pow_nonneg h1yPos.le D) hMs0) ?_
+      intro k hk x hx
+      have h1 := hf.budget.2 (k + 1) (by omega) x hx
+      simpa only [oneWidth, one_pow, one_mul] using h1
+    have hF0 : ForcingJet N oneWidth Set.univ {y} f ((1 + ‖y‖) ^ D * M_shape) :=
+      ⟨hf.smooth, hf.budget.1.of_le (by simp), hf.budget.2.1, fun k hk x hx => hf.budget.2 k (by omega) x hx⟩
+    have hSmulR := ForcingJet.bilinear hOp hSub
+      (ContinuousLinearMap.smulRightL ℝ X Y)
+      (by
+        refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun φ => ?_)
+        rw [one_mul]
+        refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg φ) (fun v => ?_)
+        exact ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg φ) (norm_nonneg v)) (fun w => by
+          simp only [ContinuousLinearMap.smulRightL_apply, ContinuousLinearMap.smulRight_apply,
+            norm_smul, mul_assoc]
+          exact mul_le_mul_of_nonneg_right (φ.le_opNorm w) (norm_nonneg v)))
+      (forcingJet_innerSL_at_point N y) hF0
+    have hSubJet := ForcingJet.sub hOp hSub hFderiv hSmulR
+    refine ⟨hSubJet.smooth, hSubJet.budget.1, by positivity, fun k hk x hx => ?_⟩
+    have hpt := hSubJet.budget.2 k hk x hx
+    have hBoundLe : (1 + ‖y‖) ^ D * M_shape + (2 : ℝ) ^ N * (1 * (1 + ‖y‖) * ((1 + ‖y‖) ^ D * M_shape)) ≤
+        (1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (D + 1) * M_shape) := by
+      rw [pow_succ']
+      have h1 : (1 + ‖y‖) ^ D * M_shape ≤ (1 + ‖y‖) * (1 + ‖y‖) ^ D * M_shape := by
+        rw [← pow_succ']
+        exact mul_le_mul_of_nonneg_right hPowD hMs0
+      nlinarith only [h1]
+    exact hpt.trans hBoundLe
+  have mkRank (f : X → Y) (hf : ForcingJet (N + 1) oneWidth Set.univ {y} f ((1 + ‖y‖) ^ D * M_shape)) :
+      ForcingJet N oneWidth Set.univ {y} (fun u => ξ.smulRight (f u))
+        (B_freq * ((1 + ‖y‖) ^ (D + 1) * M_shape)) := by
+    have hF0 : ForcingJet N oneWidth Set.univ {y} f ((1 + ‖y‖) ^ D * M_shape) :=
+      ⟨hf.smooth, hf.budget.1.of_le (by simp), hf.budget.2.1, fun k hk x hx => hf.budget.2 k (by omega) x hx⟩
+    have hLin : ForcingJet N oneWidth Set.univ {y}
+        (fun u => (ContinuousLinearMap.smulRightL ℝ X Y ξ) (f u))
+        (‖ContinuousLinearMap.smulRightL ℝ X Y ξ‖ * ((1 + ‖y‖) ^ D * M_shape)) :=
+      ForcingJet.linear hOp hSub (ContinuousLinearMap.smulRightL ℝ X Y ξ) hF0
+    have hNormLe : ‖ContinuousLinearMap.smulRightL ℝ X Y ξ‖ ≤ B_freq := by
+      refine (ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg ξ) (fun v => ?_)).trans hξ
+      exact ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg (norm_nonneg ξ) (norm_nonneg v)) (fun w => by
+        simp only [ContinuousLinearMap.smulRightL_apply, ContinuousLinearMap.smulRight_apply,
+          norm_smul, mul_assoc]
+        exact mul_le_mul_of_nonneg_right (ξ.le_opNorm w) (norm_nonneg v))
+    refine ⟨hLin.smooth, hLin.budget.1, by positivity, fun k hk x hx => ?_⟩
+    exact (hLin.budget.2 k hk x hx).trans
+      (mul_le_mul hNormLe (mul_le_mul_of_nonneg_right hPowD hMs0)
+        (mul_nonneg (pow_nonneg h1yPos.le D) hMs0) hBf0)
+  have hCore1 : ForcingJet N oneWidth Set.univ {y}
+      (fun u => d • (fderiv ℝ a u - (innerSL ℝ u).smulRight (a u)) - ξ.smulRight (b u))
+      ((1 + (2 : ℝ) ^ N + B_freq) * ((1 + ‖y‖) ^ (D + 1) * M_shape)) := by
+    have h1 := ForcingJet.scale hOp hSub d (mkGrad a ha)
+    have h2 := mkRank b hb
+    have h3 := ForcingJet.sub hOp hSub h1 h2
+    refine ⟨h3.smooth, h3.budget.1, by positivity, fun k hk x hx => ?_⟩
+    have hdAbs : |d| ≤ 1 := by rwa [abs_of_nonneg hd0]
+    have hpt := h3.budget.2 k hk x hx
+    have hLe : |d| * ((1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (D + 1) * M_shape)) +
+        B_freq * ((1 + ‖y‖) ^ (D + 1) * M_shape) ≤
+        (1 + (2 : ℝ) ^ N + B_freq) * ((1 + ‖y‖) ^ (D + 1) * M_shape) := by
+      have hterm := mul_le_mul_of_nonneg_right hdAbs
+        (show 0 ≤ (1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (D + 1) * M_shape) by positivity)
+      linarith only [hterm]
+    exact hpt.trans hLe
+  have hCore2 : ForcingJet N oneWidth Set.univ {y}
+      (fun u => d • (fderiv ℝ b u - (innerSL ℝ u).smulRight (b u)) + ξ.smulRight (a u))
+      ((1 + (2 : ℝ) ^ N + B_freq) * ((1 + ‖y‖) ^ (D + 1) * M_shape)) := by
+    have h1 := ForcingJet.scale hOp hSub d (mkGrad b hb)
+    have h2 := mkRank a ha
+    have h3 := ForcingJet.add hOp hSub h1 h2
+    refine ⟨h3.smooth, h3.budget.1, by positivity, fun k hk x hx => ?_⟩
+    have hdAbs : |d| ≤ 1 := by rwa [abs_of_nonneg hd0]
+    have hpt := h3.budget.2 k hk x hx
+    have hLe : |d| * ((1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (D + 1) * M_shape)) +
+        B_freq * ((1 + ‖y‖) ^ (D + 1) * M_shape) ≤
+        (1 + (2 : ℝ) ^ N + B_freq) * ((1 + ‖y‖) ^ (D + 1) * M_shape) := by
+      have hterm := mul_le_mul_of_nonneg_right hdAbs
+        (show 0 ≤ (1 + (2 : ℝ) ^ N) * ((1 + ‖y‖) ^ (D + 1) * M_shape) by positivity)
+      linarith only [hterm]
+    exact hpt.trans hLe
+  have hCancel : (2 : ℝ) ^ N * (C_env / (1 + ‖y‖) ^ (P + D + 1)) *
+      ((1 + (2 : ℝ) ^ N + B_freq) * ((1 + ‖y‖) ^ (D + 1) * M_shape)) =
+      C_slow / (1 + ‖y‖) ^ P := by
+    dsimp only [C_slow]
+    rw [show P + D + 1 = P + (D + 1) by omega, pow_add]
+    field_simp [h1yPos.ne']
+  have hP1 := ForcingJet.product hOp hSub (hEnv y) hCore1
+  have hP2 := ForcingJet.neg hOp hSub (ForcingJet.product hOp hSub (hEnv y) hCore2)
+  rw [hCancel] at hP1 hP2
+  exact ⟨hP1, hP2⟩
+
+end GaussianSlowPairAttenuation
+
+#print axioms letterAttenuatedVelocityWindow_of_observed_and_singleMode
+#print axioms letterAttenuatedVelocityWindow_of_observed_and_nativeSlow
+#print axioms forcingJet_innerSL_at_point
+#print axioms gaussianSlowPair_attenuated_at_offset
+
+end CriticalEmbedding.Feedback.Neon2MainPrimaryAttenuation
