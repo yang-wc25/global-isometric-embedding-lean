@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
+import CriticalEmbedding.Coefficients.NativeGroupReserveReadings
 import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
 import Lean
 
@@ -78,23 +78,9 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-section
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-private local instance stressFiberNorm (k : ℕ) :
-    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberSpace (k : ℕ) :
-    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberFinite (k : ℕ) :
-    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-end
-attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+  ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
 
@@ -112,8 +98,6 @@ local notation "UnitSlow" => M × Pulse
 local notation "UnitMark" => UnitSlow × Angles
 local notation "Label" => Fin (4*n)
 attribute [local instance] NewBatch05.realAngleChartedSpace
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
 local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
 local notation "Cov" => (Model →L[ℝ] ℝ)
@@ -140,12 +124,11 @@ variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ →
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
   materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
-private local instance atlasTableFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
 local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
   P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
 local notation "G" => Fin (n/(17*96))
+local notation "NativeKer" => chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f)
 local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordinates (LinearMap.ker op))
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
@@ -168,64 +151,43 @@ local notation:max "C_at" w:arg h:arg => AtCompression (w).1.1 (w).1.2 h imm
 variable {b P}
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 
-theorem bisect3_only_cent
+theorem bisect3_diff_witness_vs_reserve
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hx : w.1∈P.rawSource) (j : G)
     {h e : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin e))
     (normal : (x : ChartSpace) → CriticalEmbedding.E e ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (test : ↥Tang → Prop → Prop)
-    (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test) :
+    (paid : L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test)
+    (wit : OrdinaryReserveWitness (I := Fin n) (X := Cov) (E₀ := Fin (n - 1) → ℝ)
+      (V := TangentSpace IM (sprayMark ord (μ w.1.2)).1 →L[ℝ] ℝ)
+      (K := ↥(NativeKer radius B (materialRawDecode (n := n) w.1.1) (sprayMark ord (μ w.1.2))))
+      (W_at w) (C_at w hx)
+      (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx))
+      (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm)
+      (fun v₁ v₂ t => packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1 v₁ v₂ t.val)
+      (fun v₁ t => originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1 v₁ t.val)
+      plane pivot.read (L.u j w)
+      (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+        ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
+      sign (L.right j w)
+      (fun i => P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+        ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
+      (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)) test) :
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,gainRad,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩ := paid
   have cent' : ∀ t, L.u j w + (ψ (0, t) : Cov) = L.u j w ∧ r (0, t) = L.right j w := cent
-  have htest_hl : (∀ t : ℝ,
-      let ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
-        (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
-      l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i]) → True := fun _ => trivial
-  have htest_hball : (∀ y ∈ Metric.ball ((0, 0) : ℝ × ℝ) gainRad,
-      ContDiffAt ℝ ∞ ψ y ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) y) ∧
-        (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) y) ∧
-        (∀ i, P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (r y i) ∈
-          (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
-            (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) ∧
-        ∀ i η, packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
-          (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η
-          (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((originalOpeningRiesz (W_at w) (C_at w hx)).symm (l y i))).val = 0) → True := fun _ => trivial
-  have htest_buy : (∀ α : ℝ, 0 < α →
-      OriginalOpeningReserve
-        (fun y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (L.u j w + (ψ y : Cov)) (r y) (l y)).1)
-        (fun y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2) (L.u j w + (ψ y : Cov)) (r y) (l y)).2)
-        ![Pi.single 0 (1 : ℝ), d₂]
-        (fun y => test (ψ y)
-          (L.u j w + (ψ y : Cov) ∈ plane ∧ pivot.read (L.u j w + (ψ y : Cov)) = 1 ∧
-            0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
-              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov)))
-              (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))).val ∧
-            finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
-              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) = 2 ∧
-            (∀ i, P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (r y i) ∈
-              (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
-                (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap) ∧
-            (∀ η, η ∈ (rightAt (W_at w) (C_at w hx) (L.u j w + (ψ y : Cov))).map
-                (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx)).toLinearMap ↔
-              ∀ Q : chartStressKernel «D» raw z m ρ sf θ d ds ε δ C code (f := f) radius B
-                (materialRawDecode (n := n) w.1.1) (sprayMark ord (μ w.1.2)),
-                packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
-                  (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η Q.val = 0) ∧
-            (∀ i η, packetPolarRow (n := n) (M := M) (sprayMark ord (μ w.1.2)).1
-              (P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx) (L.u j w + (ψ y : Cov))) η
-              (P.intrinsicStressAtMark b w.1.1 w.1.2 hx imm ((originalOpeningRiesz (W_at w) (C_at w hx)).symm (l y i))).val = 0) ∧
-            Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w + (ψ y : Cov)))))
-        (min α gainRad)) → True := fun _ => trivial
+  have wit_hl := wit.hl
+  have wit_hball := wit.hball
+  have wit_hres := wit.hres
   have _ : True := by
     run_tac Lean.Elab.Tactic.withMainContext do
       let lctx ← Lean.MonadLCtx.getLCtx
-      for (n1, n2) in [(`hl, `htest_hl), (`hball, `htest_hball), (`buy, `htest_buy)] do
+      for (n1, n2) in [(`hl, `wit_hl), (`hball, `wit_hball), (`buy, `wit_hres)] do
         let some d1 := lctx.findFromUserName? n1 | throwError "no {n1}"
         let some d2 := lctx.findFromUserName? n2 | throwError "no {n2}"
-        let diffs := _root_.bisectCollectUniqueDiffs d1.type d2.type.bindingDomain!
-        Lean.logInfo m!"UNIQUE_DIFFS {n1} ({diffs.length}):\n{String.intercalate "\n" diffs}"
+        let diffs := _root_.bisectCollectUniqueDiffs d1.type d2.type
+        Lean.logInfo m!"WIT_VS_RES {n1} ({diffs.length}):\n{String.intercalate "\n" diffs}"
     trivial
   exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,gainRad,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
 
