@@ -423,9 +423,9 @@ theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:�
     let ob:=site.chart (owner i.val)
     let read:=integerFeedbackStressRead (E₀.equation R i).stress
     let stages:=E₀.sharedTargets R order C
-    let before:=fun b:Fin(j+1)=>(j+1)-(b.val+1)
+    let before:=fun b:Fin (j+1)=>(j+1)-(b.val+1)
     let gain:=(v:ℝ)^(j+1)
-    (∀b:Fin(j+1),∀l:↥E₀.labels,∀z∈O,ob.symm z∈tsupport (E₀.amplitude R l) →
+    (∀b:Fin (j+1),∀l:↥E₀.labels,∀z∈O,ob.symm z∈tsupport (E₀.amplitude R l) →
       ∀p≤J,(v:ℝ)^p*‖iteratedFDeriv ℝ p (fun y=>gain • chartTensorField ob
         ((stages (before b)).contribution R E₀ order (before b) (b.val+1) C l).val y) z‖≤fee b) →
     WeightedJetBound J v O (fun z=>gain • (stages (j+1)).chartRead i z)
@@ -433,11 +433,11 @@ theorem ReachedGaussianPartition.feedback_from_observed_rows (order j:ℕ) (C:�
   classical
   intro O ob read stages before gain per
   let K:=physicalMaterialOverlap (n:=n) M L
-  let row:=fun (b:Fin(j+1)) (z:Model)=>∑l:↥E₀.labels,gain • chartTensorField ob
+  let row:=fun (b:Fin (j+1)) (z:Model)=>∑l:↥E₀.labels,gain • chartTensorField ob
     ((stages (before b)).contribution R E₀ order (before b) (b.val+1) C l).val z
   have openO:IsOpen O:=(E₀.equation R i).openDomain
   have into:O⊆ob.target:=(E₀.equation R i).inside
-  have smooth (b:Fin(j+1)):ContDiffOn ℝ ∞ (row b) O:=by
+  have smooth (b:Fin (j+1)):ContDiffOn ℝ ∞ (row b) O:=by
     apply ContDiffOn.sum (s:=Finset.univ)
     intro l _
     exact (((stages (before b)).contribution_regular R E₀ order (before b) (b.val+1) C l ob
@@ -602,7 +602,7 @@ theorem ReachedGaussianPartition.physical_diagonal_placement_with_germs (order:�
         let read:=fun (T:TensorSection (I:=IM) (M:=M)) (z:Model)=>
           integerFeedbackStressRead tensor (chartTensorField ob T z)
         let strain:=linearStrain (I:=IM) site.σ site.reference (finiteNormalMean Finset.univ (P k)).field
-        let diagonal:=fun z=>∑l:Fin(k+1),∑i:↥E₀.labels,read
+        let diagonal:=fun z=>∑l:Fin (k+1),∑i:↥E₀.labels,read
           ((stages (k-l.val)).contribution R E₀ order (k-l.val) l.val C i).val z
         let lhs:=fun z=>read strain z+diagonal z
         let rhs:=fun z=>if k=0 then read site.demand.val z else 0
@@ -624,7 +624,7 @@ theorem ReachedGaussianPartition.physical_diagonal_placement_with_germs (order:�
         exact Finset.sum_congr rfl (fun i _=>((stages k).degree_zero_in_observer R E₀ order k C i o hz).symm)
       rw [←sub]
       abel
-    change read strain z+(∑l:Fin(k+1),F (k-l.val) l.val)=if k=0 then read site.demand.val z else 0
+    change read strain z+(∑l:Fin (k+1),F (k-l.val) l.val)=if k=0 then read site.demand.val z else 0
     rw [Fin.sum_univ_succ]
     simp only [Fin.val_zero,Nat.sub_zero,Fin.val_succ]
     rw [←add_assoc,place]
@@ -633,7 +633,7 @@ theorem ReachedGaussianPartition.physical_diagonal_placement_with_germs (order:�
       simp [stages,E₀.sharedTargets_zero R order C]
     | succ k =>
       have target:read (stages (k+1)).tensorField.val z=
-          -(∑l:Fin(k+1),F (k+1-(l.val+1)) (l.val+1)):=by
+          -(∑l:Fin (k+1),F (k+1-(l.val+1)) (l.val+1)):=by
         dsimp only [stages,read]
         rw [E₀.sharedTargets_succ R order k C,materialTensorSum_chart]
         simp only [ReachedGaussianTarget.totalCoefficient,materialTensorSum_chart,
@@ -651,7 +651,7 @@ theorem ReachedGaussianPartition.physical_diagonal_placement (order:ℕ) (C:ℝ)
         let read:=fun (T:TensorSection (I:=IM) (M:=M)) (z:Model)=>
           integerFeedbackStressRead tensor (chartTensorField ob T z)
         let strain:=linearStrain (I:=IM) site.σ site.reference (finiteNormalMean Finset.univ (P k)).field
-        let diagonal:=fun z=>∑l:Fin(k+1),∑i:↥E₀.labels,read
+        let diagonal:=fun z=>∑l:Fin (k+1),∑i:↥E₀.labels,read
           ((stages (k-l.val)).contribution R E₀ order (k-l.val) l.val C i).val z
         let lhs:=fun z=>read strain z+diagonal z
         let rhs:=fun z=>if k=0 then read site.demand.val z else 0
@@ -663,11 +663,11 @@ theorem ReachedGaussianPartition.physical_diagonal_placement (order:ℕ) (C:ℝ)
 
 private theorem material_triangle_by_degree {Y:Type*} [AddCommMonoid Y]
     (p:ℕ) (f:ℕ→ℕ→Y) :
-    (∑j:Fin(p+1),∑l:Fin(p-j.val+1),f j.val l.val)=
-      ∑k:Fin(p+1),∑l:Fin(k.val+1),f (k.val-l.val) l.val := by
+    (∑j:Fin (p+1),∑l:Fin (p-j.val+1),f j.val l.val)=
+      ∑k:Fin (p+1),∑l:Fin (k.val+1),f (k.val-l.val) l.val := by
   classical
-  let I:=Σj:Fin(p+1),Fin(p-j.val+1)
-  let O:=Σk:Fin(p+1),Fin(k.val+1)
+  let I:=Σj:Fin (p+1),Fin (p-j.val+1)
+  let O:=Σk:Fin (p+1),Fin (k.val+1)
   let perm:I≃O:={
     toFun:=fun i=>⟨⟨i.1.val+i.2.val,by have a:=i.1.isLt; have b:=i.2.isLt; omega⟩,
       ⟨i.2.val,by omega⟩⟩
@@ -889,16 +889,16 @@ family of physical normal fields. The same family works in every observing
 chart and for every subsequent width. -/
 theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p:ℕ) (C:ℝ) :
     let stages:=E₀.sharedTargets R order C
-    ∃P:Fin(p+1)→↥E₀.labels→QuarticMeanField n M,
+    ∃P:Fin (p+1)→↥E₀.labels→QuarticMeanField n M,
       (∀j i,tsupport (P j i).field⊆tsupport (E₀.amplitude R i)) ∧
       (∀j,E₀.PlacedMaterialGerms R order j.val C (stages j.val).tensorField (P j)) ∧
       ∀ (d:ℝ) (o:L),
         let ob:=site.chart o
-        let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val) (finiteNormalMean Finset.univ (P j))
+        let means:=fun j:Fin (p+1)=>materialScaledMean (d^j.val) (finiteNormalMean Finset.univ (P j))
         let target:=chartTensorField ob site.demand.val
         let strain:=chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
           (finiteNormalMean Finset.univ means).field)
-        let tri:=fun z=>∑j:Fin(p+1),d^j.val • ∑l∈Finset.range(p-j.val+1),d^l •
+        let tri:=fun z=>∑j:Fin (p+1),d^j.val • ∑l∈Finset.range (p-j.val+1),d^l •
           ∑i:↥E₀.labels,chartTensorField ob ((stages j.val).contribution R E₀ order j.val l C i).val z
         EqOn (target-strain) tri ob.target ∧ ∀k:ℕ,EqOn (iteratedFDerivWithin ℝ k (target-strain) ob.target)
           (iteratedFDerivWithin ℝ k tri ob.target) ob.target := by
@@ -914,7 +914,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
     let S₁:=fun k:ℕ=>chartTensorField ob (linearStrain (I:=IM) site.σ site.reference (U k).field) z
     let F:=fun (j l:ℕ)=>∑i:↥E₀.labels,chartTensorField ob
       ((stages j).contribution R E₀ order j l C i).val z
-    have diag (k:ℕ):S₁ k+(∑l:Fin(k+1),F (k-l.val) l.val)=if k=0 then T else 0:=by
+    have diag (k:ℕ):S₁ k+(∑l:Fin (k+1),F (k-l.val) l.val)=if k=0 then T else 0:=by
       apply material_symmetric_stress_injective tensor
       · intro u v
         simp only [ContinuousLinearMap.add_apply,ContinuousLinearMap.sum_apply]
@@ -932,7 +932,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
         by_cases hk:k=0
         · simpa only [map_add,map_sum,F,S₁,U,T,stages,if_pos hk,Function.comp_apply] using law
         · simpa only [map_add,map_sum,map_zero,F,S₁,U,T,stages,if_neg hk,Function.comp_apply] using law
-    have total:strain z=∑k:Fin(p+1),d^k.val • S₁ k.val:=by
+    have total:strain z=∑k:Fin (p+1),d^k.val • S₁ k.val:=by
       ext u v
       have law:=(finite_normal_mean_strain Finset.univ means site.reference site.σ).2
         (ob.symm z) (inverseChartTangent ob z u) (inverseChartTangent ob z v)
@@ -942,17 +942,17 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
       intro k _
       exact congrArg (fun b:ChartForm Model=>b u v) (material_scaled_strain (site:=site)
         (d^k.val) (U k.val) ob z)
-    have triangle:tri z=∑k:Fin(p+1),d^k.val • ∑l:Fin(k.val+1),F (k.val-l.val) l.val:=by
+    have triangle:tri z=∑k:Fin (p+1),d^k.val • ∑l:Fin (k.val+1),F (k.val-l.val) l.val:=by
       let f:=fun j l:ℕ=>d^(j+l) • F j l
       calc
-        _=∑j:Fin(p+1),∑l:Fin(p-j.val+1),f j.val l.val:=by
+        _=∑j:Fin (p+1),∑l:Fin (p-j.val+1),f j.val l.val:=by
           apply Finset.sum_congr rfl
           intro j _
           rw [Fin.sum_univ_eq_sum_range,Finset.smul_sum]
           apply Finset.sum_congr rfl
           intro l _
           simp only [f,pow_add,smul_smul]
-        _=∑k:Fin(p+1),∑l:Fin(k.val+1),f (k.val-l.val) l.val:=material_triangle_by_degree p f
+        _=∑k:Fin (p+1),∑l:Fin (k.val+1),f (k.val-l.val) l.val:=material_triangle_by_degree p f
         _=_:=by
           apply Finset.sum_congr rfl
           intro k _
@@ -964,7 +964,7 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
     change target z-strain z=_
     apply sub_eq_iff_eq_add.mpr
     rw [total,triangle,←Finset.sum_add_distrib]
-    have paid:∀k:Fin(p+1),d^k.val • (∑l:Fin(k.val+1),F (k.val-l.val) l.val)+d^k.val • S₁ k.val=
+    have paid:∀k:Fin (p+1),d^k.val • (∑l:Fin (k.val+1),F (k.val-l.val) l.val)+d^k.val • S₁ k.val=
         (if k.val=0 then T else 0):=by
       intro k
       rw [←smul_add,add_comm,diag]
@@ -976,15 +976,15 @@ theorem ReachedGaussianPartition.triangular_physical_leading_with_germs (order p
 
 theorem ReachedGaussianPartition.triangular_physical_leading (order p:ℕ) (C:ℝ) :
     let stages:=E₀.sharedTargets R order C
-    ∃P:Fin(p+1)→↥E₀.labels→QuarticMeanField n M,
+    ∃P:Fin (p+1)→↥E₀.labels→QuarticMeanField n M,
       (∀j i,tsupport (P j i).field⊆tsupport (E₀.amplitude R i)) ∧
       ∀ (d:ℝ) (o:L),
         let ob:=site.chart o
-        let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val) (finiteNormalMean Finset.univ (P j))
+        let means:=fun j:Fin (p+1)=>materialScaledMean (d^j.val) (finiteNormalMean Finset.univ (P j))
         let target:=chartTensorField ob site.demand.val
         let strain:=chartTensorField ob (linearStrain (I:=IM) site.σ site.reference
           (finiteNormalMean Finset.univ means).field)
-        let tri:=fun z=>∑j:Fin(p+1),d^j.val • ∑l∈Finset.range(p-j.val+1),d^l •
+        let tri:=fun z=>∑j:Fin (p+1),d^j.val • ∑l∈Finset.range (p-j.val+1),d^l •
           ∑i:↥E₀.labels,chartTensorField ob ((stages j.val).contribution R E₀ order j.val l C i).val z
         EqOn (target-strain) tri ob.target ∧ ∀k:ℕ,EqOn (iteratedFDerivWithin ℝ k (target-strain) ob.target)
           (iteratedFDerivWithin ℝ k tri ob.target) ob.target := by
@@ -1022,15 +1022,15 @@ theorem ReachedGaussianPartition.feedback_from_native_densities (order j J:ℕ) 
     (density:Fin (j+1)→ℝ) (nn:∀b,0≤density b) :
     let o:=fun i:↥E₀.labels=>(E₀.equation R i).domain
     let stages:=E₀.sharedTargets R order C
-    let prev:=fun b:Fin(j+1)=>(j+1)-(b.val+1)
+    let prev:=fun b:Fin (j+1)=>(j+1)-(b.val+1)
     let A:=(compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart site.window
       (fun l=>(site.closed l).isCompact) site.inside (J+1)).choose
     let ampFee:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (J+1)
-    let bill:=fun b:Fin(j+1)=>materialTensorPullbackPrice J A*((1+mass*density b)*
+    let bill:=fun b:Fin (j+1)=>materialTensorPullbackPrice J A*((1+mass*density b)*
       nativeMaterialCoefficientPrice n count J (b.val+1) ampFee mass joint rate value positive)
     (∀i,(E₀.gaussian R order i).law₀.real univ≤mass) →
     (∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤mass) →
-    (∀(b:Fin(j+1)) (i:↥E₀.labels) a,WeightedJetBound (J+(b.val+1)) v (o i)
+    (∀(b:Fin (j+1)) (i:↥E₀.labels) a,WeightedJetBound (J+(b.val+1)) v (o i)
       (fun z=>(v:ℝ)^(prev b) • (stages (prev b)).densityRead R E₀ order (prev b) C i a z) (density b)) →
     (∀(i:↥E₀.labels) K,K⊆(R i.val).packet.window→(R i.val).packet.JointCoefficientPrice (J+(j+1)) v K joint) →
     ∀i:↥E₀.labels,WeightedJetBound J v (o i)
@@ -1044,7 +1044,7 @@ theorem ReachedGaussianPartition.feedback_from_native_densities (order j J:ℕ) 
     have np:0≤A:=zero_le_one.trans trans
     dsimp only [materialTensorPullbackPrice]
     positivity
-  have cost (b:Fin(j+1)):0≤bill b:=mul_nonneg T
+  have cost (b:Fin (j+1)):0≤bill b:=mul_nonneg T
     (mul_nonneg (by have m:0≤mass:=zero_le_one.trans mpos; have d:=nn b; positivity)
       (nativeMaterialCoefficientPrice_nonneg _ _ _ _ _ _ _ _ _ mpos positive))
   have stress:(E₀.equation R observer).stress=tensor:=(R observer.val).tensor_eq

@@ -81,7 +81,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data {q:ℕ} {BIdx F₀:Type*
     (step:{s:ℝ//0<s}) (atoms:∀i:↥E₀.labels,OriginalAngularAtoms (E₀.gaussian R order i).law₀)
     (leftFee rightFee:ℝ) :
     let d:=Real.sqrt site.δ
-    let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val)
+    let means:=fun j:Fin (p+1)=>materialScaledMean (d^j.val)
       (finiteNormalMean Finset.univ (E₀.triangleFields R order p C j))
     let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
     let win:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
@@ -129,7 +129,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data {q:ℕ} {BIdx F
     (step:{s:ℝ//0<s}) (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
     (leftFee rightFee:ℝ) :
     let d:=Real.sqrt site.δ
-    let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val)
+    let means:=fun j:Fin (p+1)=>materialScaledMean (d^j.val)
       (finiteNormalMean Finset.univ (E₀.triangleFields R order p C j))
     let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
     let win:MixedPriceGeometry site.atlas:=⟨site.window,site.closed,site.inside⟩
@@ -177,7 +177,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F�
     (step:{s:ℝ//0<s}) (atoms:∀i:↥E₀.labels,OriginalAngularAtoms (E₀.gaussian R order i).law₀)
     (leftFee rightFee:ℝ) :
     let d:=Real.sqrt site.δ
-    let I₁:=Fin(p+1) × ↥E₀.labels
+    let I₁:=Fin (p+1) × ↥E₀.labels
     let enum:Fin (Fintype.card I₁)≃I₁:=(Fintype.equivFin I₁).symm
     let means:=fun a:Fin (Fintype.card I₁)=>materialScaledMean (d^(enum a).1.val)
       (E₀.triangleFields R order p C (enum a).1 (enum a).2)
@@ -213,7 +213,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F�
     let f:=fun a:I₁=> d^a.1.val • (E₀.triangleFields R order p C a.1 a.2).field x
     change (∑a,f (enum a)) = _
     rw [enum.sum_comp]
-    change (∑a:Fin(p+1) × ↥E₀.labels,f a) = _
+    change (∑a:Fin (p+1) × ↥E₀.labels,f a) = _
     rw [Fintype.sum_prod_type]
     simp only [f,ReachedGaussianPartition.triangleMean,finiteNormalMean,materialScaledMean,
       Finset.sum_apply,Pi.smul_apply,Finset.smul_sum]
@@ -271,7 +271,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room_at_grad
     (step:{s:ℝ//0<s}) (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
     (leftFee rightFee:ℝ) :
     let d:=Real.sqrt site.δ
-    let I₁:=Fin(p+1) × ↥E₀.labels
+    let I₁:=Fin (p+1) × ↥E₀.labels
     let enum:Fin (Fintype.card I₁)≃I₁:=(Fintype.equivFin I₁).symm
     let means:=fun a:Fin (Fintype.card I₁)=>materialScaledMean (d^(enum a).1.val)
       (E₀.triangleFields R order p C (enum a).1 (enum a).2)
@@ -307,7 +307,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room_at_grad
     let f:=fun a:I₁=> d^a.1.val • (E₀.triangleFields R order p C a.1 a.2).field x
     change (∑a,f (enum a)) = _
     rw [enum.sum_comp]
-    change (∑a:Fin(p+1) × ↥E₀.labels,f a) = _
+    change (∑a:Fin (p+1) × ↥E₀.labels,f a) = _
     rw [Fintype.sum_prod_type]
     simp only [f,ReachedGaussianPartition.triangleMean,finiteNormalMean,materialScaledMean,
       Finset.sum_apply,Pi.smul_apply,Finset.smul_sum]
@@ -363,7 +363,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room {q:ℕ}
     (step:{s:ℝ//0<s}) (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
     (leftFee rightFee:ℝ) :
     let d:=Real.sqrt site.δ
-    let I₁:=Fin(p+1) × ↥E₀.labels
+    let I₁:=Fin (p+1) × ↥E₀.labels
     let enum:Fin (Fintype.card I₁)≃I₁:=(Fintype.equivFin I₁).symm
     let means:=fun a:Fin (Fintype.card I₁)=>materialScaledMean (d^(enum a).1.val)
       (E₀.triangleFields R order p C (enum a).1 (enum a).2)

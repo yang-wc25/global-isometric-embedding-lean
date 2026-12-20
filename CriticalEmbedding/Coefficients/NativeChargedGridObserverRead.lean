@@ -81,10 +81,10 @@ theorem ReachedGaussianPartition.triangleMean_observation_from_paid_sources
     let V:=nativeMaterialCoefficientPrice n count (J+1) 0 A mass joint rate value positive
     let Kgeo:=normalMeanGeometryPrice n J ((1+‖materialEntryDecode tensor‖*K)⁻¹)
       (∑l:Fin h,‖physicalNormalColumnRead tensor l‖*B) 2
-    let q:=fun j:Fin(p+1)=>(2:ℝ)^(J+1)*(2^(J+1)*A*A)*(fee j.val).1+
+    let q:=fun j:Fin (p+1)=>(2:ℝ)^(J+1)*(2^(J+1)*A*A)*(fee j.val).1+
       ‖integerFeedbackStressRead tensor‖*((1+mass*|(fee j.val).2|)*V)
-    let PV:=fun j:Fin(p+1)=>|K*q j|
-    let PJ:=fun j:Fin(p+1)=>|Kgeo*(‖normalMeanStressReader tensor‖*q j)|
+    let PV:=fun j:Fin (p+1)=>|K*q j|
+    let PJ:=fun j:Fin (p+1)=>|Kgeo*(‖normalMeanStressReader tensor‖*q j)|
     (∀i:↥E₀.labels,WeightedJetBound (J+1) w (R i.val).active (R i.val).normal.row B ∧
       WeightedJetBound (J+1) w (R i.val).active (R i.val).normal.frame 2 ∧
       (∀z∈(R i.val).active,FullMetricRowJetPrice metric 0 K ((R i.val).normal.row z))) →
@@ -97,16 +97,16 @@ theorem ReachedGaussianPartition.triangleMean_observation_from_paid_sources
       ∀a,WeightedJetBound (depth-j) w (E₀.equation R i).domain
         (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fee j).2) →
     ∀ d:ℝ,0≤d → ∀ b:L,∀ z∈site.obs b,
-      let base:=(physicalMaterialOverlap (n:=n) M L:ℝ)*∑j:Fin(p+1),(d/(w:ℝ))^j.val*PV j
+      let base:=(physicalMaterialOverlap (n:=n) M L:ℝ)*∑j:Fin (p+1),(d/(w:ℝ))^j.val*PV j
       let vel:=(((physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site J:ℝ))/(w:ℝ))*
-        ∑j:Fin(p+1),(d/(w:ℝ))^j.val*PJ j
+        ∑j:Fin (p+1),(d/(w:ℝ))^j.val*PJ j
       let f:=(E₀.triangleMean R order p C d).field ∘ ((site.chart b).symm:Model→M)
       (∀ k≤J,(w:ℝ)^k*‖iteratedFDeriv ℝ (k+1) f z‖≤vel) ∧
       ∀ m, m+2≤J → ∀ δ:ℝ, 0≤δ → δ≤w →
         meanObservationPrice f z m δ ≤ max base (((m+3:ℕ):ℝ)*vel) := by
   classical
   intro A V Kgeo q PV PJ shape lawMass sheetMass gaussian all d hd b z hz base vel f
-  have both (j:Fin(p+1)) (i:↥E₀.labels) :
+  have both (j:Fin (p+1)) (i:↥E₀.labels) :
       (∀y∈(E₀.equation R i).domain, ‖(E₀.triangleFields R order p C j i).field
         ((site.chart (owner i.val)).symm y)‖≤PV j/(w:ℝ)^j.val) ∧
       ForcingJet J w (E₀.equation R i).domain (E₀.equation R i).domain
@@ -137,7 +137,7 @@ theorem ReachedGaussianPartition.triangleMean_observation_from_paid_sources
   unfold meanObservationPrice
   apply max_le_max zero
   calc
-    _≤∑ _j:Fin(m+3),vel := by
+    _≤∑ _j:Fin (m+3),vel := by
       apply Finset.sum_le_sum
       intro j _
       rw [norm_iteratedFDeriv_fderiv]
@@ -162,7 +162,7 @@ theorem ReachedGaussianPartition.continuous_primary_balance (order p:ℕ) (C:ℝ
     intro z hz
     have eqn:=((E₀.triangular_physical_leading_with_germs R order p C).choose_spec.2.2 d o).1 hz
     change physical z-leading z=_
-    rw [show leading z=∑j:Fin(p+1),d^j.val • ∑l∈Finset.range(p-j.val+1),d^l •
+    rw [show leading z=∑j:Fin (p+1),d^j.val • ∑l∈Finset.range (p-j.val+1),d^l •
       ∑i:↥E₀.labels,chartTensorField ob ((stages j.val).contribution R E₀ order j.val l C i).val z from eqn]
     dsimp only [physical,field,ReachedGaussianPartition.observedRoomTriangle]
     rw [Finset.sum_sub_distrib]
@@ -404,11 +404,11 @@ private theorem ReachedGaussianPartition.charged_grid_form_regular_price (order 
     rw [iteratedFDeriv_fun_sum_apply (fun a _=>((oneRow b a).1.contDiffAt (isOpen_ball.mem_nhds hz)).of_le (by simp))]
     apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg δ.property.le _)).trans
     rw [Finset.mul_sum]
-    let price:=∑j:Fin(p+1),∑s:Fin 4,
+    let price:=∑j:Fin (p+1),∑s:Fin 4,
       (2^N*((max 1 (max ‖nativeSlotBasis n b.1‖ ‖nativeSlotBasis n b.2‖))^2*(2^N*amp*amp))*(1+mass*prices j.val))*
-      ((∑l:Fin(N+1),(originalFrozenGridFees n N (p-j.val) l.val Ngrid b.1 (maskedMomentSlot
+      ((∑l:Fin (N+1),(originalFrozenGridFees n N (p-j.val) l.val Ngrid b.1 (maskedMomentSlot
         (nativeSlotBasis n b.1) (nativeSlotBasis n b.2) s) rate cap ν mass joint positive (physical_band_radius par band).1).1)+
-       (∑l:Fin(N+1),(originalFrozenGridFees n N (p-j.val) l.val Ngrid b.1 (maskedMomentSlot
+       (∑l:Fin (N+1),(originalFrozenGridFees n N (p-j.val) l.val Ngrid b.1 (maskedMomentSlot
         (nativeSlotBasis n b.1) (nativeSlotBasis n b.2) s) rate cap ν mass joint positive (physical_band_radius par band).1).2))
     calc
       _≤∑_a:Fin P.count, sc*|price|:=Finset.sum_le_sum fun a _=>

@@ -182,7 +182,7 @@ theorem ReachedGaussianPartition.charged_grid_angular_selection (order p N:ℕ) 
     let d:=Real.sqrt (h^x)
     let prim:=fun i=>E₀.chargedGridPrimary R order p C par band i d step
     (∀ (i:↥E₀.labels) a (z:(E₀.equation R i).domain),(1/2:ℝ)≤
-      ∑j:Fin(p+1),d^j.val*(E₀.sharedTargets R order C j.val).intensities R E₀ j.val C i z
+      ∑j:Fin (p+1),d^j.val*(E₀.sharedTargets R order C j.val).intensities R E₀ j.val C i z
         ((G i).labels z a).1 ((G i).labels z a).2) →
     ∃atoms:∀i:↥E₀.labels,OriginalAngularAtoms (G i).law₀,
       (∀i,(∀j,0<Real.sqrt ((atoms i).weight j)) ∧
@@ -331,7 +331,7 @@ theorem ReachedGaussianPartition.charged_grid_component_jets_of_site_atoms (orde
       (fun z=>(w:ℝ)^j • (stages j).densityRead R E₀ order j C i a z) (prices j)) →
     (∀i:↥E₀.labels,∀a,E₀.admitsBand R order par x h i a) → d≤w → (step:ℝ)≤d →
     (∀ (i:↥E₀.labels) a (z:(E₀.equation R i).domain),(1/2:ℝ)≤
-      ∑j:Fin(p+1),d^j.val*(stages j.val).intensities R E₀ j.val C i z ((G i).labels z a).1 ((G i).labels z a).2) →
+      ∑j:Fin (p+1),d^j.val*(stages j.val).intensities R E₀ j.val C i z ((G i).labels z a).1 ((G i).labels z a).2) →
     ∀atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (G i).law₀,
       (∀o:L,let ob:=site.chart o
         let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i l).diagonal (prim i l) ob z
@@ -763,7 +763,7 @@ theorem ReachedGaussianPartition.charged_grid_component_jets_of_atoms (order p N
       (fun z=>(w:ℝ)^j • (stages j).densityRead R E₀ order j C i a z) (prices j)) →
     (∀i:↥E₀.labels,∀a,E₀.admitsBand R order par x h i a) → d≤w → (step:ℝ)≤d →
     (∀ (i:↥E₀.labels) a (z:(E₀.equation R i).domain),(1/2:ℝ)≤
-      ∑j:Fin(p+1),d^j.val*(stages j.val).intensities R E₀ j.val C i z ((G i).labels z a).1 ((G i).labels z a).2) →
+      ∑j:Fin (p+1),d^j.val*(stages j.val).intensities R E₀ j.val C i z ((G i).labels z a).1 ((G i).labels z a).2) →
     ∀atoms:∀i:↥E₀.labels,OriginalAngularAtoms (G i).law₀,
       (∀o:L,let ob:=site.chart o
         let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) ob z
@@ -814,7 +814,7 @@ theorem ReachedGaussianPartition.charged_grid_component_jets (order p N J Ngrid:
       (fun z=>(w:ℝ)^j • (stages j).densityRead R E₀ order j C i a z) (prices j)) →
     (∀i:↥E₀.labels,∀a,E₀.admitsBand R order par x h i a) → d≤w → (step:ℝ)≤d →
     (∀ (i:↥E₀.labels) a (z:(E₀.equation R i).domain),(1/2:ℝ)≤
-      ∑j:Fin(p+1),d^j.val*(stages j.val).intensities R E₀ j.val C i z ((G i).labels z a).1 ((G i).labels z a).2) →
+      ∑j:Fin (p+1),d^j.val*(stages j.val).intensities R E₀ j.val C i z ((G i).labels z a).1 ((G i).labels z a).2) →
     ∃atoms:∀i:↥E₀.labels,OriginalAngularAtoms (G i).law₀,
       (∀i,(∀j,0<Real.sqrt ((atoms i).weight j)) ∧
         (∑j,(Real.sqrt ((atoms i).weight j))^2=(G i).law₀.real univ)) ∧
@@ -931,7 +931,7 @@ theorem ReachedGaussianPartition.grid_mean_prices_of_components (order p N grade
     (enough:grade≤N) (budget:leftFee+rightFee≤(raw.meanError 0:ℝ))
     (obs:∀o:L,site.obs o⊆CenteredGaussianMenu.sourceInterior site o) :
     let d:=Real.sqrt site.δ
-    let means:=fun j:Fin(p+1)=>materialScaledMean (d^j.val)
+    let means:=fun j:Fin (p+1)=>materialScaledMean (d^j.val)
       (finiteNormalMean Finset.univ (E₀.triangleFields R order p C j))
     let continuum:=fun (o:L) (z:Model)=>∑i:↥E₀.labels,
       chartTensorField (site.chart o) (E₀.integratedRoomTensor R order p C par band i d).val z

@@ -121,7 +121,7 @@ def materialFeedbackPrice (initial mass reader:ℝ) (sheet:ℕ→ℝ)
   fun k=>Nat.strongRecOn k (fun index prior=>
     match index with
     | 0=>initial
-    | j+1=>reader*∑b:Fin(j+1),
+    | j+1=>reader*∑b:Fin (j+1),
       let l:=(j+1)-(b.val+1)
       let paid:=prior l (by dsimp only [l]; have h:=b.isLt; omega)
       slot (depth-(j+1)) (b.val+1)*(1+mass*(sheet (depth-l)*max ‖C‖ paid)))
@@ -134,7 +134,7 @@ private theorem materialFeedbackPrice_zero (initial mass reader:ℝ) (sheet:ℕ�
 private theorem materialFeedbackPrice_succ (initial mass reader:ℝ) (sheet:ℕ→ℝ)
     (slot:ℕ→ℕ→ℝ) (C:ℝ) (depth j:ℕ) :
     let price:=materialFeedbackPrice initial mass reader sheet slot C depth
-    price (j+1)=reader*∑b:Fin(j+1),
+    price (j+1)=reader*∑b:Fin (j+1),
       let l:=(j+1)-(b.val+1)
       slot (depth-(j+1)) (b.val+1)*(1+mass*(sheet (depth-l)*max ‖C‖ (price l))) := by
   intro price
@@ -211,17 +211,17 @@ theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C in
         simpa only [Nat.sub_zero,pow_zero,one_smul,price,materialFeedbackPrice_zero] using initialJet i
       | succ j =>
         let J:=depth-(j+1)
-        let prev:=fun b:Fin(j+1)=>(j+1)-(b.val+1)
-        let dens:=fun b:Fin(j+1)=>sheet (depth-prev b)*max ‖C‖ (price (prev b))
-        have dn (b:Fin(j+1)):0≤dens b:=
+        let prev:=fun b:Fin (j+1)=>(j+1)-(b.val+1)
+        let dens:=fun b:Fin (j+1)=>sheet (depth-prev b)*max ‖C‖ (price (prev b))
+        have dn (b:Fin (j+1)):0≤dens b:=
           mul_nonneg (sNon _) ((norm_nonneg _).trans (le_max_left _ _))
         have total:J+(j+1)=depth:=Nat.sub_add_cancel admissible
-        have earlier (b:Fin(j+1)):prev b<j+1:=by dsimp only [prev]; have h:=b.isLt; omega
-        have exactOrder (b:Fin(j+1)):J+(b.val+1)=depth-prev b:=by
+        have earlier (b:Fin (j+1)):prev b<j+1:=by dsimp only [prev]; have h:=b.isLt; omega
+        have exactOrder (b:Fin (j+1)):J+(b.val+1)=depth-prev b:=by
           dsimp only [J,prev]
           have h:=b.isLt
           omega
-        have lower (b:Fin(j+1)) (l:↥E₀.labels) (a:Fin (R l.val).packet.count):
+        have lower (b:Fin (j+1)) (l:↥E₀.labels) (a:Fin (R l.val).packet.count):
             WeightedJetBound (J+(b.val+1)) v (O l)
               (fun z=>(v:ℝ)^(prev b) • (stages (prev b)).densityRead R E₀ order (prev b) C l a z) (dens b):=by
           rw [exactOrder]
@@ -231,17 +231,17 @@ theorem ReachedGaussianPartition.paid_shared_source_jets (order depth:ℕ) (C in
           simpa only [total] using gaussian
         have actual:=E₀.feedback_from_native_densities R order j J C w v within one bumps small count
           rate value mass joint positive mpos size cut damping dens dn angular masses lower g i
-        have priceEq:price (j+1)=reader*∑b:Fin(j+1),tensorFee J (b.val+1)*(1+mass*dens b):=
+        have priceEq:price (j+1)=reader*∑b:Fin (j+1),tensorFee J (b.val+1)*(1+mass*dens b):=
           materialFeedbackPrice_succ initial mass reader sheet tensorFee C depth j
         rw [priceEq]
         let norm0:=‖integerFeedbackStressRead tensor‖
         let pack:ℝ:=physicalMaterialOverlap (n:=n) M L
         let tcost:=materialTensorPullbackPrice J (A J)
-        let base:=fun b:Fin(j+1)=>nativeMaterialCoefficientPrice n count J (b.val+1) (ampFee J)
+        let base:=fun b:Fin (j+1)=>nativeMaterialCoefficientPrice n count J (b.val+1) (ampFee J)
           mass joint rate value positive
-        change WeightedJetBound J v (O i) _ (norm0*(pack*∑b:Fin(j+1),tcost*((1+mass*dens b)*base b))) at actual
-        change WeightedJetBound J v (O i) _ ((norm0*pack)*∑b:Fin(j+1),(tcost*base b)*(1+mass*dens b))
-        have eqn:(∑b:Fin(j+1),tcost*((1+mass*dens b)*base b))=∑b:Fin(j+1),(tcost*base b)*(1+mass*dens b):=
+        change WeightedJetBound J v (O i) _ (norm0*(pack*∑b:Fin (j+1),tcost*((1+mass*dens b)*base b))) at actual
+        change WeightedJetBound J v (O i) _ ((norm0*pack)*∑b:Fin (j+1),(tcost*base b)*(1+mass*dens b))
+        have eqn:(∑b:Fin (j+1),tcost*((1+mass*dens b)*base b))=∑b:Fin (j+1),(tcost*base b)*(1+mass*dens b):=
           Finset.sum_congr rfl (fun b _=>by ring)
         simpa only [eqn,mul_assoc] using actual
     exact ⟨source,getSheet k i source⟩
@@ -311,13 +311,13 @@ theorem physicalObserverEntry_spec {stage:ℕ} (P:PhysicalFeedbackParameters n s
 /-- The common upper bound for every prefix of the signed density polynomial.
 The coefficient of order zero is paid separately by the original mean table. -/
 def physicalSharedTailPrice (J:ℕ) (fee:ℕ→ℝ×ℝ) : ℝ :=
-  1+∑p:Fin(J+1),∑s:Fin p.val,|(fee (s.val+1)).2|
+  1+∑p:Fin (J+1),∑s:Fin p.val,|(fee (s.val+1)).2|
 
 theorem physicalSharedTailPrice_prefix (J:ℕ) (fee:ℕ→ℝ×ℝ) {p:ℕ} (hp:p≤J) :
     1+∑s:Fin p,|(fee (s.val+1)).2|≤physicalSharedTailPrice J fee := by
-  let index:Fin(J+1):=⟨p,Nat.lt_succ_of_le hp⟩
-  let tails:=fun j:Fin(J+1)=>∑s:Fin j.val,|(fee (s.val+1)).2|
-  have nonneg (j:Fin(J+1)):0≤tails j:=Finset.sum_nonneg (fun _ _=>abs_nonneg _)
+  let index:Fin (J+1):=⟨p,Nat.lt_succ_of_le hp⟩
+  let tails:=fun j:Fin (J+1)=>∑s:Fin j.val,|(fee (s.val+1)).2|
+  have nonneg (j:Fin (J+1)):0≤tails j:=Finset.sum_nonneg (fun _ _=>abs_nonneg _)
   exact add_le_add le_rfl (Finset.single_le_sum (s:=Finset.univ) (f:=tails)
     (fun j _=>nonneg j) (Finset.mem_univ index))
 
@@ -578,7 +578,7 @@ theorem ReachedGaussianPartition.shared_density_on_larger_scale (order stage J:�
         (fun z=>(w:ℝ)^k • (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
     ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*P.β) →
       ∀d∈Icc (0:ℝ) (Real.sqrt (amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
-        (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+        (1/2:ℝ)≤∑k:Fin (p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
           ((G i).labels z a).1 ((G i).labels z a).2 := by
   classical
   intro O tensorPrice fee observed normed margin raw gaussian source entry target G
@@ -642,7 +642,7 @@ theorem ReachedGaussianPartition.shared_density_at_prepaid_entry (order stage J:
         (fun z=>(w:ℝ)^k • (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
     ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*P.β) →
       ∀d∈Icc (0:ℝ) (Real.sqrt (amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
-        (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+        (1/2:ℝ)≤∑k:Fin (p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
           ((G i).labels z a).1 ((G i).labels z a).2 := by
   exact E₀.shared_density_on_larger_scale R order stage J P flight hf w bumps one siteSmall
     amplitude hp length.ge count rate value mass joint bound γ slow scalar ratePos massOne
@@ -734,7 +734,7 @@ theorem ReachedGaussianPartition.actualStrength_sqrt_jet (order p N J:ℕ) (orde
     ((E₀.sharedTargets R order C k.val).densityRead_spec R E₀ order k.val C i a).1
   have smoothTerm (k:Fin (p+1)):ContDiff ℝ ∞ (term k):=
     ((contDiff_fst.div_const _).pow k.val).mul (contDiff_const.mul ((reg k).comp contDiff_snd))
-  have eqn:rho=fun u=>∑k:Fin(p+1),term k u:=by
+  have eqn:rho=fun u=>∑k:Fin (p+1),term k u:=by
     funext u
     apply Finset.sum_congr rfl
     intro k _
@@ -772,9 +772,9 @@ theorem ReachedGaussianPartition.actualStrength_sqrt_jet (order p N J:ℕ) (orde
     intro l hl u hu
     rw [eqn,iteratedFDeriv_fun_sum_apply (fun k _=>(smoothTerm k).contDiffAt.of_le (by simp))]
     calc
-      _ ≤ (w:ℝ)^l*∑k:Fin(p+1),‖iteratedFDeriv ℝ l (term k) u‖:=
+      _ ≤ (w:ℝ)^l*∑k:Fin (p+1),‖iteratedFDeriv ℝ l (term k) u‖:=
         mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg w.property.le _)
-      _ = ∑k:Fin(p+1),(w:ℝ)^l*‖iteratedFDeriv ℝ l (term k) u‖:=by rw [Finset.mul_sum]
+      _ = ∑k:Fin (p+1),(w:ℝ)^l*‖iteratedFDeriv ℝ l (term k) u‖:=by rw [Finset.mul_sum]
       _ ≤ _:=Finset.sum_le_sum fun k _=>(paid k).2 l hl u hu
   have valRange (x:ℝ×Model) (hx:x∈K):rho x∈Icc (1/2:ℝ) (physicalDensityPolynomialFee p N fee):=by
     refine ⟨floor x.1 hx.1 ⟨x.2,hx.2⟩,?_⟩
@@ -819,7 +819,7 @@ theorem ReachedGaussianPartition.paid_positive_position_coefficients
       (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order C k).densityRead R E₀ order k C i a z) (fee k).2)
     (floor:∀d∈Icc 0 (Real.sqrt (h^x)),∀z:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(E₀.sharedTargets R order C k.val).intensities R E₀ k.val C i z
+      (1/2:ℝ)≤∑k:Fin (p+1),d^k.val*(E₀.sharedTargets R order C k.val).intensities R E₀ k.val C i z
         ((G.labels z a).1) ((G.labels z a).2))
     (cost:(R i.val).packet.JointCoefficientPrice N w (E₀.equation R i).domain jointFee) :
     let P:=(R i.val).packet

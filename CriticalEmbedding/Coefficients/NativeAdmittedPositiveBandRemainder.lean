@@ -91,17 +91,17 @@ theorem ReachedGaussianPartition.admitted_positive_band_remainder (order p:ℕ) 
   let α:=E₀.amplitude R i
   let e:=site.chart (owner i.val)
   let sm:=((E₀.amplitude_data R).1 i).1
-  let coeff:=fun (j:Fin(p+1))=>(stages j.val).coefficient R E₀ order j.val C i
-  let term (j:Fin(p+1)) (a:Fin (R i.val).packet.count):=bandHermitianMean (G i) P band a (coeff j a) α sm u v d
-  let target:=fun z:Model=>∑j:Fin(p+1),d^j.val*∑l∈Finset.range(q+4+1),d^l*
+  let coeff:=fun (j:Fin (p+1))=>(stages j.val).coefficient R E₀ order j.val C i
+  let term (j:Fin (p+1)) (a:Fin (R i.val).packet.count):=bandHermitianMean (G i) P band a (coeff j a) α sm u v d
+  let target:=fun z:Model=>∑j:Fin (p+1),d^j.val*∑l∈Finset.range (q+4+1),d^l*
     chartTensorField e ((stages j.val).contribution R E₀ order j.val l C i).val z u v
-  let approximate:=fun z:Model=>(∑j:Fin(p+1),d^j.val*∑a,term j a z)-target z
+  let approximate:=fun z:Model=>(∑j:Fin (p+1),d^j.val*∑a,term j a z)-target z
   have same:EqOn diff approximate O:=by
     intro z hz
     change (∑a,E₀.positiveBandMean R order p C P band i a u v d z)-target z=_
     apply congrArg (·-target z)
     calc
-      _ = ∑a,∑j:Fin(p+1),d^j.val*term j a z:=Finset.sum_congr rfl (fun a _=>
+      _ = ∑a,∑j:Fin (p+1),d^j.val*term j a z:=Finset.sum_congr rfl (fun a _=>
         (E₀.positiveBandMean_admitted R order p C P band i a h₀ hh (adm i a)
           (strength i a) z hz u v b₀).2)
       _ = _:=by rw [Finset.sum_comm]; simp only [Finset.mul_sum]
@@ -369,7 +369,7 @@ theorem ReachedGaussianPartition.sharedTargets_plan_remainder (order p:ℕ) (C:�
     (band:x=blockExponent stage ∨ x=blockExponent stage+2*P.β) :
     let G:=E₀.gaussian R order
     let stages:=E₀.sharedTargets R order C
-    let coeff:=fun (i:↥E₀.labels) (j:Fin(p+1))=>(stages j.val).coefficient R E₀ order j.val C i
+    let coeff:=fun (i:↥E₀.labels) (j:Fin (p+1))=>(stages j.val).coefficient R E₀ order j.val C i
     let Q:=fun i:↥E₀.labels=>powerGaussianFamily (G i) (2*P.β/x)
       (physical_band_radius P band).1 (physical_band_radius P band).2.1
     ∃η>0,η≤1 ∧ (∀i a,η≤((Q i).plan a).cap) ∧
@@ -380,9 +380,9 @@ theorem ReachedGaussianPartition.sharedTargets_plan_remainder (order p:ℕ) (C:�
       let α:=E₀.amplitude R i
       let e:=site.chart (owner i.val)
       let O:=ball (R i.val).center (E₀.width i.val/2)
-      let field:=fun z:Model=>∑j:Fin(p+1),d^j.val*
+      let field:=fun z:Model=>∑j:Fin (p+1),d^j.val*
         ∑a,bandHermitianMean (G i) P band a (coeff i j a) α ((E₀.amplitude_data R).1 i).1 u v d z
-      let target:=fun z:Model=>∑j:Fin(p+1),d^j.val*∑s∈Finset.range(q+4+1),d^s*
+      let target:=fun z:Model=>∑j:Fin (p+1),d^j.val*∑s∈Finset.range (q+4+1),d^s*
         chartTensorField e ((stages j.val).contribution R E₀ order j.val s C i).val z u v
       ContDiffOn ℝ J (field-target) O ∧ ∀z∈O,∀k≤J,
         ‖iteratedFDeriv ℝ k (field-target) z‖≤B*h₀^(x*(q+5:ℕ)/2) := by
@@ -413,7 +413,7 @@ theorem ReachedGaussianPartition.positiveBandMean_eq (order p:ℕ) (C:ℝ) {stag
         (∀y:Model,(Q.radius a d)•y∈tsupport (Q.menu a).cutoff→ z-d•y∈K ∧
           max 0 (strength (z-d•y))=strength (z-d•y)) ∧
         E₀.positiveBandMean R order p C P band i a u v d z=
-          ∑j:Fin(p+1),d^j.val*bandHermitianMean G P band a ((stages j.val).coefficient R E₀ order j.val C i a)
+          ∑j:Fin (p+1),d^j.val*bandHermitianMean G P band a ((stages j.val).coefficient R E₀ order j.val C i a)
             (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1 u v d z := by
   intro G stages K Q
   obtain ⟨η,hη,_,native,admitted⟩:=E₀.common_admitted_band R order P band

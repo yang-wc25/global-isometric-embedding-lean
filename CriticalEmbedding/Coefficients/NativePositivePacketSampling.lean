@@ -469,13 +469,13 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
     let K:=closedBall (R i.val).center (E₀.width i.val)
     let α₀:=materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
     let stages:=E₀.sharedTargets R order C
-    let V:=fun (j:Fin(p+1)) (s:Fin 4)=>cutTranslatedPacketSlot
+    let V:=fun (j:Fin (p+1)) (s:Fin 4)=>cutTranslatedPacketSlot
       (originalPositionMenu G a ((stages j.val).coefficient R E₀ order j.val C i a))
       (maskedMomentSlot u v s) (h^par.β)
     (∀c∈K,0≤E₀.actualStrength R order p C i a d c) →
     EqOn (fun z=>E₀.chargedPhysicalGridMean R order p C par band i a d step u v z-
         E₀.positiveBandMean R order p C par band i a u v d z)
-      (fun z=>∑j:Fin(p+1),∑s:Fin 4,(d^j.val*d^(maskedMomentDegree s))*
+      (fun z=>∑j:Fin (p+1),∑s:Fin 4,(d^j.val*d^(maskedMomentDegree s))*
         (maskedMomentMultiplier α₀ u v s z*frozenSourceGridError G.law₀ (V j s) K (isCompact_closedBall _ _) step d z))
       (ball (R i.val).center (E₀.width i.val/2)) := by
   classical
@@ -485,8 +485,8 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
   let ex:=physical_band_radius par band
   let Q:=powerGaussianFamily G ν ex.1 ex.2.1
   let unit:=powerGaussianCoefficients G ν ex.1 ex.2.1 (E₀.unitPacket R order i a)
-  let row:=fun j:Fin(p+1)=>(stages j.val).coefficient R E₀ order j.val C i a
-  let upg:=fun j:Fin(p+1)=>powerGaussianCoefficients G ν ex.1 ex.2.1 (row j)
+  let row:=fun j:Fin (p+1)=>(stages j.val).coefficient R E₀ order j.val C i a
+  let upg:=fun j:Fin (p+1)=>powerGaussianCoefficients G ν ex.1 ex.2.1 (row j)
   let α:=E₀.amplitude R i
   let sm:=((E₀.amplitude_data R).1 i).1
   let e:=site.chart (owner i.val)
@@ -494,7 +494,7 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
   letI:=G.law₀_finite
   letI:CompactSpace packet.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
   let Θ:=(l:Fin packet.count)→NativeMarkSource 96 (packet.arity l)
-  let B:=Fin(p+1)×Fin 4
+  let B:=Fin (p+1)×Fin 4
   let A:=fun b:B=>(d^b.1.val*d^(maskedMomentDegree b.2))*maskedMomentMultiplier α₀ u v b.2 z
   let field:=fun (b:B) (c:Model)=>∫θ:packet.commonBody,V b.1 b.2 ((θ.val,(d,c)),siteOffset d z c) ∂G.law₀
   let physical:=fun (c:Model) (θ:packet.commonBody)=>
@@ -517,7 +517,7 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
     let y:=siteOffset d z c
     have restore:z-d•y=c:=by dsimp [y,siteOffset];rw [smul_smul,mul_inv_cancel₀ dd.ne',one_smul];abel
     let profile:=fun (b:B) (θ:packet.commonBody)=>V b.1 b.2 ((θ.val,(d,c)),y)
-    have readable (θ:packet.commonBody) (j:Fin(p+1)):
+    have readable (θ:packet.commonBody) (j:Fin (p+1)):
         materialPlanHermitianRead Q a (upg j) α sm u v d z y θ=
           (stages j.val).densityRead R E₀ order j.val C i a c * materialPlanHermitianRead Q a unit α sm u v d z y θ:=by
       let m:=(Q.menu a).mark θ (d,z-d•y)
@@ -525,7 +525,7 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
       change (upg j).density (θ.val,(d,z-d•y))*m.weight*g= _*(unit.density (θ.val,(d,z-d•y))*m.weight*g)
       change ((stages j.val).densityRead R E₀ order j.val C i a (z-d•y)*unit.density (θ.val,(d,z-d•y)))*m.weight*g=_
       rw [restore];ring
-    have terms (θ:packet.commonBody) (j:Fin(p+1)):materialPlanHermitianRead Q a (upg j) α sm u v d z y θ=
+    have terms (θ:packet.commonBody) (j:Fin (p+1)):materialPlanHermitianRead Q a (upg j) α sm u v d z y θ=
         ∑s:Fin 4,d^(maskedMomentDegree s)*(maskedMomentMultiplier α₀ u v s z*profile (j,s) θ):=by
       have win: (d,c)∈(upg j).buffer:=
         ((stages j.val).coefficient_material_slab R E₀ order j.val C i a ν ex.2.1).buffer d
@@ -537,7 +537,7 @@ theorem ReachedGaussianPartition.charged_grid_error_eq (order p:ℕ) (C:ℝ) {st
     have angular (θ:packet.commonBody):physical c θ=∑b:B,A b*profile b θ:=by
       change reachedPositiveHermitianRead Q a unit str α sm u v d z y θ=_
       rw [reachedPositiveHermitianRead_scale,restore,max_eq_right (floor c hc)]
-      change (∑j:Fin(p+1),d^j.val*(stages j.val).densityRead R E₀ order j.val C i a c)*_=_
+      change (∑j:Fin (p+1),d^j.val*(stages j.val).densityRead R E₀ order j.val C i a c)*_=_
       rw [Finset.sum_mul,Fintype.sum_prod_type]
       apply Finset.sum_congr rfl
       intro j _
@@ -643,10 +643,10 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
     let ν:=2*par.β/x
     let amp:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)
     let mask:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*amp*amp)
-    let fees:=fun (j:Fin(p+1)) (s:Fin 4) (k:Fin(N+1))=>
+    let fees:=fun (j:Fin (p+1)) (s:Fin 4) (k:Fin (N+1))=>
       originalFrozenGridFees n N (p-j.val) k.val Ngrid test (maskedMomentSlot u v s) rate cap ν mass joint positive (physical_band_radius par band).1
-    let total:=∑j:Fin(p+1),∑s:Fin 4,(2^N*mask*(1+mass*prices j.val))*
-      ((∑k:Fin(N+1),(fees j s k).1)+(∑k:Fin(N+1),(fees j s k).2))
+    let total:=∑j:Fin (p+1),∑s:Fin 4,(2^N*mask*(1+mass*prices j.val))*
+      ((∑k:Fin (N+1),(fees j s k).1)+(∑k:Fin (N+1),(fees j s k).2))
     G.law₀.real univ≤mass → (P.density a:ℝ)≤mass → (∀U⊆P.window,P.JointCoefficientPrice grade w U joint) →
     (∀j≤p,WeightedJetBound (grade-j) w O (fun z=>(w:ℝ)^j • (stages j).densityRead R E₀ order j C i a z) (prices j)) →
     ∀h:ℝ,0<h→E₀.admitsBand R order par x h i a →
@@ -662,9 +662,9 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
   classical
   intro G P stages O ν amp mask fees total lawMass sheetMass jointPaid pricesPaid h hh adm d K V small floor step fine diff
   letI:=G.law₀_finite
-  let B:=Fin(p+1)×Fin 4
+  let B:=Fin (p+1)×Fin 4
   let α:=materialChartPart (site.chart (owner i.val)) (E₀.amplitude R i)
-  let den:=fun j:Fin(p+1)=>mass*(prices j.val/(w:ℝ)^j.val)
+  let den:=fun j:Fin (p+1)=>mass*(prices j.val/(w:ℝ)^j.val)
   let cut₁:=fun s:Fin 4=>scaledMaskedMultiplier α (w:ℝ) u v s
   let q:=fun b:B=>p-b.1.val
   let row:=fun b:B=>(stages b.1.val).coefficient R E₀ order b.1.val C i a
@@ -674,8 +674,8 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
   let t:=d/(w:ℝ)
   let grid:=((step:ℝ)/d)^Ngrid
   let scale:=t^(p+1)+grid
-  let A:=fun b:B=>∑l:Fin(N+1),(fees b.1 b.2 l).1
-  let D₁:=fun b:B=>∑l:Fin(N+1),(fees b.1 b.2 l).2
+  let A:=fun b:B=>∑l:Fin (N+1),(fees b.1 b.2 l).1
+  let D₁:=fun b:B=>∑l:Fin (N+1),(fees b.1 b.2 l).2
   let factor:=fun s:Fin 4=>d^(maskedMomentDegree s-maskedCutDerivativeCount s)*t^(maskedCutDerivativeCount s)
   let M:=fun b:B=>d^b.1.val*factor b.2
   let f:=fun (b:B) (z:Model)=>M b • (cut₁ b.2 z • field b z)
@@ -703,7 +703,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_price (order p N grade Ngrid:
       K (isCompact_closedBall _ _) step d).1
   have smoothF(b:B):ContDiff ℝ ∞ (f b):=((regCut b.2).smul (smooth b)).const_smul _
   have nz(b:B):0≤A b ∧ 0≤D₁ b:=by
-    have hf(k:Fin(N+1)):=originalFrozenGridFees_positive N (q b) k.val Ngrid test (slot b) rate cap ν mass joint positive
+    have hf(k:Fin (N+1)):=originalFrozenGridFees_positive N (q b) k.val Ngrid test (slot b) rate cap ν mass joint positive
       (physical_band_radius par band).1 mn
     exact ⟨Finset.sum_nonneg (fun l _=>(hf l).1),Finset.sum_nonneg (fun l _=>(hf l).2)⟩
   have mask₀:0≤mask:=(mk (0:Fin 4)).1
@@ -774,11 +774,11 @@ def physicalFrozenGridBasisFee (p N Ngrid count:ℕ) (u₀ u₁:Fin n) (amp mass
   let u:=nativeSlotBasis n u₀
   let v:=nativeSlotBasis n u₁
   let mask:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*amp*amp)
-  let fee:=fun (j:Fin(p+1)) (s:Fin 4) (k:Fin(N+1))=>
+  let fee:=fun (j:Fin (p+1)) (s:Fin 4) (k:Fin (N+1))=>
     originalFrozenGridFees n N (p-j.val) k.val Ngrid u₀ (maskedMomentSlot u v s)
       rate cap ν mass joint hr hν
-  (count:ℝ)*∑j:Fin(p+1),∑s:Fin 4,(2^N*mask*(1+mass*prices j.val))*
-    ((∑k:Fin(N+1),(fee j s k).1)+(∑k:Fin(N+1),(fee j s k).2))
+  (count:ℝ)*∑j:Fin (p+1),∑s:Fin 4,(2^N*mask*(1+mass*prices j.val))*
+    ((∑k:Fin (N+1),(fee j s k).1)+(∑k:Fin (N+1),(fee j s k).2))
 
 def physicalFrozenGridObserverFee (n₁ p N Ngrid count:ℕ) (amp transition rate cap ν mass joint:ℝ)
     (positive:0<rate) (hν:0<ν) (prices:ℕ→ℝ) (overlap:ℕ) : ℝ :=

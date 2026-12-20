@@ -361,7 +361,7 @@ theorem ReachedGaussianTarget.truncated_contribution (order history grade:ℕ) (
     let v:=nativeSlotBasis n p₁
     ∑a,truncatedMaskedSlot (E₀.gaussian R order i) a (H₁.coefficient R E₀ order history C i a)
       α u v grade d z.val=
-      ∑j∈Finset.range(grade+1),d^j*chartTensorField (site.chart (owner i.val))
+      ∑j∈Finset.range (grade+1),d^j*chartTensorField (site.chart (owner i.val))
         (H₁.contribution R E₀ order history j C i).val z.val u v := by
   classical
   intro α u v
@@ -580,7 +580,7 @@ terms of the earlier material tensors in their actual charts. -/
 def ReachedGaussianPartition.previousMaterialRows (order:ℕ) (C:ℝ) (j:ℕ) (i:↥E₀.labels) (z:Model) :
     StrongDual ℝ S :=
   let stage:=E₀.sharedTargets R order C
-  -∑b:Fin(j+1),∑l:↥E₀.labels,
+  -∑b:Fin (j+1),∑l:↥E₀.labels,
     integerFeedbackStressRead (E₀.equation R i).stress
       (chartTensorField (site.chart (owner i.val))
         ((stage ((j+1)-(b.val+1))).contribution R E₀ order ((j+1)-(b.val+1)) (b.val+1) C l).val z)
@@ -693,7 +693,7 @@ theorem ReachedGaussianPartition.intensity_polynomial_response (order p:ℕ) (C 
     let stages:=E₀.sharedTargets R order C
     let k₀:=(G.labels z a).1
     let k₁:=(G.labels z a).2
-    ∑k:Fin(p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z k₀ k₁=
+    ∑k:Fin (p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z k₀ k₁=
       (stages 0).intensities R E₀ 0 C i z k₀ k₁+
       E₀.actualResponse R order i a z.val
         (∑j:Fin p,d^(j.val+1) • E₀.previousMaterialRows R order C j.val i z.val) := by
@@ -757,7 +757,7 @@ theorem ReachedGaussianPartition.positive_at_fixed_source_threshold (order p sta
     h₀≤fixedSourceThreshold (L₀*∑j,B j) s (m/2) →
     ∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*P.β)→
     ∀d∈Icc (0:ℝ) (Real.sqrt (h₀^x)),∀i a (z:(E₀.equation R i).domain),z.val∈K i→
-      m/2≤∑k:Fin(p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z
+      m/2≤∑k:Fin (p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z
         ((G i).labels z a).1 ((G i).labels z a).2 := by
   classical
   intro G stages K initial bound prices entry x band d hd i a z hz
@@ -805,7 +805,7 @@ theorem ReachedGaussianPartition.attained_fixed_density_threshold (order p stage
     ∀h₀:ℝ,0<h₀→ h₀≤fixedSourceThreshold (L₀*∑j,b j) (blockExponent stage/4) (m/2)→
     ∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*P.β)→
     ∀d∈Icc (0:ℝ) (Real.sqrt (h₀^x)),∀i a (z:(E₀.equation R i).domain),z.val∈K i→
-      m/2≤∑k:Fin(p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z
+      m/2≤∑k:Fin (p+1),d^k.val*(stages k.val).intensities R E₀ k.val C i z
         ((G i).labels z a).1 ((G i).labels z a).2 := by
   intro G stages K leading
   obtain ⟨m,mp,hm⟩:=E₀.attained_initial_floor R order C leading
@@ -840,13 +840,13 @@ theorem ReachedGaussianTarget.coefficient_unit_density (order j:ℕ) (C:ℝ) (i:
 
 def ReachedGaussianPartition.actualStrength (order p:ℕ) (C:ℝ) (i:↥E₀.labels)
     (a:Fin (R i.val).packet.count) (d:ℝ) (z:Model) : ℝ:=
-  ∑j:Fin(p+1),d^j.val*(E₀.sharedTargets R order C j.val).densityRead R E₀ order j.val C i a z
+  ∑j:Fin (p+1),d^j.val*(E₀.sharedTargets R order C j.val).densityRead R E₀ order j.val C i a z
 
 theorem ReachedGaussianPartition.actualStrength_eq (order p:ℕ) (C:ℝ) (i:↥E₀.labels)
     (a:Fin (R i.val).packet.count) (d:ℝ) (z:(E₀.equation R i).domain) :
     let G:=E₀.gaussian R order i
     let stages:=E₀.sharedTargets R order C
-    E₀.actualStrength R order p C i a d z.val=∑j:Fin(p+1),d^j.val*(stages j.val).intensities R E₀
+    E₀.actualStrength R order p C i a d z.val=∑j:Fin (p+1),d^j.val*(stages j.val).intensities R E₀
       j.val C i z (G.labels z a).1 (G.labels z a).2:=by
   intro G stages
   exact Finset.sum_congr rfl fun j _=>congrArg (d^j.val*·) (((stages j.val).densityRead_spec R E₀ order j.val C i a).2 z)
@@ -872,7 +872,7 @@ def ReachedGaussianPartition.physicalBandDifference (order p q:ℕ) (C:ℝ) {sta
   let v:=nativeSlotBasis n p₁
   let stages:=E₀.sharedTargets R order C
   (∑a:Fin (R i.val).packet.count,E₀.positiveBandMean R order p C P band i a u v d z)-
-    ∑j:Fin(p+1),d^j.val*∑l∈Finset.range(q+4+1),d^l*chartTensorField (site.chart (owner i.val))
+    ∑j:Fin (p+1),d^j.val*∑l∈Finset.range (q+4+1),d^l*chartTensorField (site.chart (owner i.val))
       ((stages j.val).contribution R E₀ order j.val l C i).val z u v
 
 /-- All signed Taylor stages retain the same Gaussian mark on the

@@ -362,7 +362,7 @@ theorem ReachedGaussianPartition.powered_lattice_weight
     let prim:=fun i l=>(materialAmplitudePrimary (((Q i).plan (slot i l)).family d (point i l))
       (E₀.amplitude R i) ((E₀.amplitude_data R).1 i).1).reweight (fun _=>gain i l)
     (∀ (i:↥E₀.labels) a (z:(E₀.equation R i).domain),(1/2:ℝ)≤
-      ∑j:Fin(p+1),d^j.val*(E₀.sharedTargets R order C j.val).intensities R E₀ j.val C i z
+      ∑j:Fin (p+1),d^j.val*(E₀.sharedTargets R order C j.val).intensities R E₀ j.val C i z
         ((G i).labels z a).1 ((G i).labels z a).2) →
     (∀i l,0<gain i l) ∧
     (∀i l (θ:(R i.val).packet.commonBody) z u v,
@@ -1106,7 +1106,7 @@ def originalFrozenGridFees (n₁:ℕ) (J q k Ngrid:ℕ) (test:Fin n₁)
   let L:=max 1 joint
   let B:=(N₀.factorial:ℝ)*groundParameterPrice rate cap positive ν posν test slot N₀ (q+1)*L^N₀
   let T:=(1+mass)*B*(1+((q+1).factorial:ℝ)*Real.exp (1+1/(2*(rate/4)))/(q.factorial:ℝ))
-  let fixed:=fun b:ℕ=>∑l:Fin(q+1),
+  let fixed:=fun b:ℕ=>∑l:Fin (q+1),
     (frozen_gaussian_width_coefficient rate cap positive test slot l.val k b).choose*L^l.val
   let esc:=((gaussianEscapeOrder ν (q+1)).factorial:ℝ)*Real.exp (1+1/(2*(rate/4)))
   let M:=(exists_original_gaussian_grid_mass n₁ (rate/8) (by positivity)).choose
@@ -1120,7 +1120,7 @@ theorem originalFrozenGridFees_positive (J q k Ngrid:ℕ) (test:Fin n)
     0≤(originalFrozenGridFees n J q k Ngrid test slot rate cap ν mass joint positive posν).1 ∧
     0≤(originalFrozenGridFees n J q k Ngrid test slot rate cap ν mass joint positive posν).2 := by
   let L:=max 1 joint
-  let sum:=fun b:ℕ=>∑l:Fin(q+1),
+  let sum:=fun b:ℕ=>∑l:Fin (q+1),
     (frozen_gaussian_width_coefficient rate cap positive test slot l.val k b).choose*L^l.val
   have nl:0≤L:=zero_le_one.trans (le_max_left _ _)
   have f (b:ℕ):0≤sum b:=Finset.sum_nonneg fun l _=>mul_nonneg

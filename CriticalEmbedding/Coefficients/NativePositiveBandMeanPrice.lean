@@ -114,8 +114,8 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
     d≤(v:ℝ)→∀step:{s:ℝ//0<s},(step:ℝ)≤d →
       WeightedJetBound J ⟨d^2,by dsimp [d];positivity⟩ (closedBall c (w/2))
         (frozenSourceGridError G.law₀ V K (isCompact_closedBall _ _) step d)
-        (max 1 densityFee*((d/(v:ℝ))^(q+1)*(∑k:Fin(J+1),(fees k.val).1)+
-          ((step:ℝ)/d)^Ngrid*(∑k:Fin(J+1),(fees k.val).2))) := by
+        (max 1 densityFee*((d/(v:ℝ))^(q+1)*(∑k:Fin (J+1),(fees k.val).1)+
+          ((step:ℝ)/d)^Ngrid*(∑k:Fin (J+1),(fees k.val).2))) := by
   classical
   intro G packet row c w K ν fees limit density joint h hh bandAdmitted d V small step fine
   letI:=G.law₀_finite
@@ -162,7 +162,7 @@ theorem ReachedGaussianTarget.original_grid_error_price (order j:ℕ) (C:ℝ) (i
   let N:=J+(q+1)
   let L:=max 1 jointFee
   let T:=(N.factorial:ℝ)*groundParameterPrice rate cap positive ν hν test slot N (q+1)*L^N
-  let fixed:=fun b:ℕ=>∑l:Fin(q+1),
+  let fixed:=fun b:ℕ=>∑l:Fin (q+1),
     (frozen_gaussian_width_coefficient rate cap positive test slot l.val k b).choose*L^l.val
   let esc:=((gaussianEscapeOrder ν (q+1)).factorial:ℝ)*Real.exp (1+1/(2*(rate/4)))
   let mass₈:=(exists_original_gaussian_grid_mass n (rate/8) (by positivity)).choose+

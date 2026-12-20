@@ -255,7 +255,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_on_buffer
     (lawBound:∀i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤μcap)
     (sheetMass:∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤sheetCap)
     (rowFee frameFee inverseFee leftFee rightFee:ℝ) (inverseNonnegative:0≤ inverseFee)
-    (targetFee primaryFee fee:Fin(p+1)→ℝ) (nonnegative:∀j,0≤fee j)
+    (targetFee primaryFee fee:Fin (p+1)→ℝ) (nonnegative:∀j,0≤fee j)
     (paid:∀(i:↥E₀.labels) a j, j≤p→WeightedJetBound (J-j) w (E₀.equation R i).domain
       (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2) :
     let depth := nativeGridFeedbackDepth n stage
@@ -289,18 +289,18 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_on_buffer
       (E₀.equation R i).frame frameFee) →
     (∀i:↥E₀.labels,∀z∈(E₀.equation R i).domain,
       FullMetricRowJetPrice ((E₀.equation R i).metric z) ν inverseFee ((E₀.equation R i).row z)) →
-    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
+    (∀(j:Fin (p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^j.val • (E₀.sharedTargets R order C j.val).chartRead i z) (targetFee j)) →
-    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
+    (∀(j:Fin (p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^j.val •
         (E₀.sharedTargets R order C j.val).localPrimary R E₀ order j.val 0 C i z) (primaryFee j)) →
     (let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (Jₘ+2)
-      ∀(j:Fin(p+1))(i:↥E₀.labels),
+      ∀(j:Fin (p+1))(i:↥E₀.labels),
         originalMeanGeometryFee (h:=h) (E₀.equation R i).stress Jₘ rowFee frameFee inverseFee*
           ((2:ℝ)^(Jₘ+1)*(2^(Jₘ+1)*A*A)*targetFee j+
             ‖integerFeedbackStressRead (E₀.equation R i).stress‖*primaryFee j)≤fee j) →
     (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site Jₘ:ℝ)*
-      (∑j:Fin(p+1),fee j)≤((raw.mean 0).coefficient:ℝ) →
+      (∑j:Fin (p+1),fee j)≤((raw.mean 0).coefficient:ℝ) →
     ∀step:{t:ℝ//0<t},(step:ℝ)=(d:ℝ)*site.amplitude^fixed.β →
     ∀atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀,
       (∀i l,(atoms i l).count≤angles) →
@@ -369,7 +369,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers {codim₁
     (lawBound:∀i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤μcap)
     (sheetMass:∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤sheetCap)
     (rowFee frameFee inverseFee leftFee rightFee:ℝ) (inverseNonnegative:0≤ inverseFee)
-    (targetFee primaryFee fee:Fin(p+1)→ℝ) (nonnegative:∀j,0≤fee j)
+    (targetFee primaryFee fee:Fin (p+1)→ℝ) (nonnegative:∀j,0≤fee j)
     (paid:∀(i:↥E₀.labels) a j, j≤p→WeightedJetBound (J-j) w (E₀.equation R i).domain
       (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2) :
     let depth := nativeGridFeedbackDepth n stage
@@ -403,18 +403,18 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers {codim₁
       (E₀.equation R i).frame frameFee) →
     (∀i:↥E₀.labels,∀z∈(E₀.equation R i).domain,
       FullMetricRowJetPrice ((E₀.equation R i).metric z) ν inverseFee ((E₀.equation R i).row z)) →
-    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
+    (∀(j:Fin (p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^j.val • (E₀.sharedTargets R order C j.val).chartRead i z) (targetFee j)) →
-    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
+    (∀(j:Fin (p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^j.val •
         (E₀.sharedTargets R order C j.val).localPrimary R E₀ order j.val 0 C i z) (primaryFee j)) →
     (let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (Jₘ+2)
-      ∀(j:Fin(p+1))(i:↥E₀.labels),
+      ∀(j:Fin (p+1))(i:↥E₀.labels),
         originalMeanGeometryFee (h:=h) (E₀.equation R i).stress Jₘ rowFee frameFee inverseFee*
           ((2:ℝ)^(Jₘ+1)*(2^(Jₘ+1)*A*A)*targetFee j+
             ‖integerFeedbackStressRead (E₀.equation R i).stress‖*primaryFee j)≤fee j) →
     (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site Jₘ:ℝ)*
-      (∑j:Fin(p+1),fee j)≤((raw.mean 0).coefficient:ℝ) →
+      (∑j:Fin (p+1),fee j)≤((raw.mean 0).coefficient:ℝ) →
     ∀step:{t:ℝ//0<t},(step:ℝ)=(d:ℝ)*site.amplitude^fixed.β →
     ∀atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀,
       (∀i l,(atoms i l).count≤angles) →
@@ -558,7 +558,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrate
     (lawBound:∀i:↥E₀.labels,(E₀.gaussian R order i).law₀.real univ≤μcap)
     (sheetMass:∀(i:↥E₀.labels) a,((R i.val).packet.density a:ℝ)≤sheetCap)
     (rowFee frameFee inverseFee leftFee rightFee:ℝ) (inverseNonnegative:0≤ inverseFee)
-    (targetFee primaryFee fee:Fin(p+1)→ℝ) (nonnegative:∀j,0≤fee j)
+    (targetFee primaryFee fee:Fin (p+1)→ℝ) (nonnegative:∀j,0≤fee j)
     (paid:∀(i:↥E₀.labels) a j, j≤p→WeightedJetBound (J-j) w (E₀.equation R i).domain
       (fun z=>(w:ℝ)^j • (E₀.sharedTargets R order C j).densityRead R E₀ order j C i a z) (fees j).2) :
     let depth := nativeGridFeedbackDepth n stage
@@ -571,7 +571,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrate
     let meanGrade := quarticFeedbackBase m depth (0:Fin 2).castSucc
     let meanSource := ((physicalMaterialOverlap (n:=n) M L:ℝ)*
       (returnedVelocityChartPrice (site.atlas.returnedVelocityTransition geometry.window geometry.closed
-        geometry.inside (meanGrade+2)) (meanGrade+2):ℝ)*(∑j:Fin(p+1),fee j)).toNNReal
+        geometry.inside (meanGrade+2)) (meanGrade+2):ℝ)*(∑j:Fin (p+1),fee j)).toNNReal
     let purchased := originalFirstMeanSeedCosts costs meanGrade meanSource meanPosition meanVelocity
     let raw := calibratedSpatialMomentGaussianSeedCosts purchased site.atlas geometry stage m
       (physicalMaterialOverlap (n:=n) M L*sheets) angles dimension exponent mass intensity tariff.toNNReal value.toNNReal
@@ -597,13 +597,13 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrate
       (E₀.equation R i).frame frameFee) →
     (∀i:↥E₀.labels,∀z∈(E₀.equation R i).domain,
       FullMetricRowJetPrice ((E₀.equation R i).metric z) ν inverseFee ((E₀.equation R i).row z)) →
-    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
+    (∀(j:Fin (p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^j.val • (E₀.sharedTargets R order C j.val).chartRead i z) (targetFee j)) →
-    (∀(j:Fin(p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
+    (∀(j:Fin (p+1))(i:↥E₀.labels),WeightedJetBound (Jₘ+1) v (E₀.equation R i).domain
       (fun z=>(v:ℝ)^j.val •
         (E₀.sharedTargets R order C j.val).localPrimary R E₀ order j.val 0 C i z) (primaryFee j)) →
     (let A:=materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (Jₘ+2)
-      ∀(j:Fin(p+1))(i:↥E₀.labels),
+      ∀(j:Fin (p+1))(i:↥E₀.labels),
         originalMeanGeometryFee (h:=h) (E₀.equation R i).stress Jₘ rowFee frameFee inverseFee*
           ((2:ℝ)^(Jₘ+1)*(2^(Jₘ+1)*A*A)*targetFee j+
             ‖integerFeedbackStressRead (E₀.equation R i).stress‖*primaryFee j)≤fee j) →
@@ -648,7 +648,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrate
     charge step spacing atoms slots prim components other later U wave
   have meanReceipt := originalFirstMeanSeedCosts_paid costs meanGrade meanSource meanPosition meanVelocity
   have bought : (physicalMaterialOverlap (n:=n) M L:ℝ)*(normalMeanChartPrice site Jₘ:ℝ)*
-      (∑j:Fin(p+1),fee j)≤((raw.mean 0).coefficient:ℝ) :=
+      (∑j:Fin (p+1),fee j)≤((raw.mean 0).coefficient:ℝ) :=
     (Real.le_coe_toNNReal _).trans (show (meanSource:ℝ)≤((raw.mean 0).coefficient:ℝ) from meanReceipt.1)
   have movement : ((grade+3:ℕ):ℝ≥0)*(raw.mean 0).coefficient≤raw.meanMovement 0 := meanReceipt.2.2.2.1
   have expLe : blockExponent stage≤site.exponent := by

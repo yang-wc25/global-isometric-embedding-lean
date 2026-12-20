@@ -163,7 +163,8 @@ private theorem nativeReading_gram_moment (a:I) (E₁:G.Coefficients a t) (p₀ 
   rw [map_smul,(loc.iteratedFDeriv ℝ r).eq_of_nhds]
   change ((r.factorial:ℝ)⁻¹) • D₀ (iteratedFDeriv ℝ r (fun w:Model=>H (w,y)) z (fun _=>-y))=_
   have atDir:=congrArg (fun B:Model [×r]→L[ℝ] ℝ=>B (fun _=>-y)) jet
-  change _=D₀ (_) at atDir
+  change (iteratedFDeriv ℝ r (fun w:Model=>scalar (w,y)) z) (fun _=>-y) =
+    D₀ ((iteratedFDeriv ℝ r (fun w:Model=>H (w,y)) z) (fun _=>-y)) at atDir
   rw [←atDir,freeze]
   rfl
 
@@ -197,6 +198,7 @@ theorem material_table_gram_coefficient (E₁:∀a,G.Coefficients a t) (k:ℕ) (
     exact int a j
   have covector : tab.operator k t z=∑a,∑j:Fin (k+1),∫y:Model,term a j y:=by
     rw [tab.operator_eq_integral t k z (G.table_native pol z) agree]
+    dsimp only [tab]
     simp_rw [G.operatorIntegrand_eq pol z t k]
     rw [integral_finsetSum _ (fun a _=>integrable_finsetSum _ (fun j _=>int a j))]
     exact Finset.sum_congr rfl (fun a _=>integral_finsetSum _ fun j _=>int a j)
@@ -227,7 +229,8 @@ private theorem delayed_width_polynomial (m q:ℕ) (d μ:ℝ) (e:ℕ→ℝ) :
   by_cases hm:m≤q
   · let l:=q-m
     have hq:q=m+l:=by dsimp [l]; omega
-    rw [if_pos hm,show q+1=m+(l+1) by omega,Finset.sum_range_add]
+    rw [if_pos hm,show q+1=m+(l+1) by omega,
+      Finset.sum_range_add (fun g => d^g*(if m≤g then μ*e (g-m) else 0)) m (l+1)]
     have low : ∑j∈Finset.range m,d^j*(if m≤j then μ*e (j-m) else 0)=0:=by
       apply Finset.sum_eq_zero
       intro j hj
@@ -259,8 +262,8 @@ theorem sum_material_jets {T V₀:Type*} [Fintype T] [NormedAddCommGroup V₀] [
     JetBudget J v O O (∑i,f i) (∑i,c i) := by
   classical
   refine ⟨?_,Finset.sum_nonneg (fun i _=>(b i).2.1),?_⟩
-  · have smooth:ContDiffOn ℝ J (fun z=>∑i,f i z) O:=ContDiffOn.sum (fun i _=>(b i).1)
-    simpa only [Finset.sum_apply] using smooth
+  · rw [show (∑ i, f i) = fun z => ∑ i, f i z from funext fun z => Finset.sum_apply z _ _]
+    exact ContDiffOn.sum (fun i _=>(b i).1)
   intro k hk z hz
   rw [iteratedFDeriv_sum_apply (fun i _=>((b i).1.contDiffAt (opened.mem_nhds hz)).of_le (by exact_mod_cast hk))]
   apply (mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg v.property.le _)).trans
@@ -309,6 +312,7 @@ theorem normalized_masked_material_coefficient (a:I) (E₁:G.Coefficients a t)
       have mask:JetBudget J v O O (μ s) maskFee:=⟨regμ.contDiffOn.of_le (by simp),weights s⟩
       have normT:JetBudget J v O O (fun z=>(v:ℝ)^(k-m s)*T s z) (rowFee s):=by
         have res:=gain_material_jet opened (rows s live) ((v:ℝ)^(k-m s)) (pow_nonneg v.property.le _)
+        change JetBudget J v O O (fun z=>(v:ℝ)^(k-m s)*T s z) ((v:ℝ)^(k-m s)*(rowFee s/(v:ℝ)^(k-m s))) at res
         have cancel:(v:ℝ)^(k-m s)*(rowFee s/(v:ℝ)^(k-m s))=rowFee s:=by
           field_simp [pow_ne_zero _ v.property.ne']
         simpa only [cancel] using res
@@ -348,9 +352,9 @@ theorem normalized_masked_material_coefficient (a:I) (E₁:G.Coefficients a t)
 
 theorem truncatedMaskedSlot_coefficients (a:I) (E₁:G.Coefficients a t) (α:Model→ℝ) (u v:Model)
     (q:ℕ) (d:ℝ) (z:Model) :
-    truncatedMaskedSlot G a E₁ α u v q d z=∑k∈Finset.range(q+1),d^k*originalMaskedCoefficient G a E₁ α u v k z := by
+    truncatedMaskedSlot G a E₁ α u v q d z=∑k∈Finset.range (q+1),d^k*originalMaskedCoefficient G a E₁ α u v k z := by
   calc
-    _ = ∑i:Fin 4, ∑k∈Finset.range(q+1),d^k*
+    _ = ∑i:Fin 4, ∑k∈Finset.range (q+1),d^k*
         (if maskedMomentDegree i≤k then maskedMomentMultiplier α u v i z*
           originalMovingSlotCoefficient G a E₁ (maskedMomentSlot u v i) (k-maskedMomentDegree i) z else 0) := by
       unfold truncatedMaskedSlot
@@ -359,6 +363,19 @@ theorem truncatedMaskedSlot_coefficients (a:I) (E₁:G.Coefficients a t) (α:Mod
       exact delayed_width_polynomial (maskedMomentDegree i) q d (maskedMomentMultiplier α u v i z)
         (fun k=>originalMovingSlotCoefficient G a E₁ (maskedMomentSlot u v i) k z)
     _ = _ := by rw [Finset.sum_comm]; simp only [originalMaskedCoefficient, Finset.mul_sum]
+
+private theorem sum_masked_four {I' : Type*} [Fintype I'] (grade : ℕ)
+    (a0 a1 a2 a3 : ℝ) (s0 s1 s2 s3 : I' → ℝ) :
+    (∑ a : I', ((if 0 ≤ grade then a0 * s0 a else 0) +
+      (if 3 ≤ grade then a1 * s1 a else 0) +
+      (if 3 ≤ grade then a2 * s2 a else 0) +
+      (if 4 ≤ grade then a3 * s3 a else 0))) =
+    a0 * (∑ a : I', s0 a) +
+      ((if 3 ≤ grade then a1 * (∑ a : I', s1 a) + a2 * (∑ a : I', s2 a) else 0) +
+        (if 4 ≤ grade then a3 * (∑ a : I', s3 a) else 0)) := by
+  by_cases c3 : 3 ≤ grade <;> by_cases c4 : 4 ≤ grade <;>
+    simp only [Nat.zero_le, c3, c4, ite_true, ite_false, add_zero, zero_add,
+      Finset.sum_add_distrib, Finset.mul_sum] <;> ring
 
 /-- Every degree of the very same masked continuum polynomial reads
 the material table and the mass/velocity corrections. The degree
@@ -383,10 +400,21 @@ theorem material_table_masked_coefficient (E₁:∀a,G.Coefficients a t) (α:Mod
   rw [row]
   unfold materialAmplitudeCorrectionSlots
   simp_rw [mass]
-  by_cases c₃:3≤grade <;> by_cases c₄:4≤grade <;>
-    simp [originalMaskedCoefficient,Fin.sum_univ_succ,maskedMomentDegree,maskedMomentSlot,
-      maskedMomentMultiplier,u,v,c₃,c₄,Finset.mul_sum,Finset.sum_add_distrib,mul_add,mul_assoc,
-      add_assoc,add_comm,add_left_comm] <;> ring
+  have expand (a : I) :
+      originalMaskedCoefficient G a (E₁ a) α u v grade z.val =
+        (if 0 ≤ grade then (α z.val)^2 * originalMovingSlotCoefficient G a (E₁ a) (.inl (u, v)) grade z.val else 0) +
+        (if 3 ≤ grade then ((1/2:ℝ)*α z.val*(fderiv ℝ α z.val u)) * originalMovingSlotCoefficient G a (E₁ a) (.inr (some v)) (grade - 3) z.val else 0) +
+        (if 3 ≤ grade then ((1/2:ℝ)*α z.val*(fderiv ℝ α z.val v)) * originalMovingSlotCoefficient G a (E₁ a) (.inr (some u)) (grade - 3) z.val else 0) +
+        (if 4 ≤ grade then ((fderiv ℝ α z.val u)*(fderiv ℝ α z.val v)) * originalMovingSlotCoefficient G a (E₁ a) (.inr none) (grade - 4) z.val else 0) := by
+    simp [originalMaskedCoefficient, Fin.sum_univ_four, maskedMomentDegree, maskedMomentSlot,
+      maskedMomentMultiplier]
+  simp_rw [expand]
+  rw [sum_masked_four]
+  by_cases c₃ : 3 ≤ grade <;> by_cases c₄ : 4 ≤ grade <;>
+    simp only [c₃, c₄, ite_true, ite_false, u, v] <;> ring
+
+#print axioms material_table_gram_coefficient
+#print axioms material_table_masked_coefficient
 
 end IntegratedGramReadings
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

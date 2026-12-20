@@ -122,7 +122,8 @@ theorem exists_physical_offset_occupation_price (Q : ℕ) :
     change ‖B.repr (((physicalOffsetOscillator (n:=n)^(Q+2*n)) f).toLp 2 volume) α‖ ≤ ‖T f‖ at coeff
     rw [powers,norm_mul,norm_pow] at coeff
     have base : ‖((1+∑ i,α i : ℕ) : ℂ)‖ = physicalOccupationHeight α := by
-      simp only [Complex.norm_natCast,physicalOccupationHeight,Nat.cast_add,Nat.cast_sum,Nat.cast_one]
+      rw [Complex.norm_natCast]
+      simp [physicalOccupationHeight]
     rw [base,pow_add] at coeff
     change _ ≤ ‖T f‖ * (physicalOccupationHeight α ^ (2*n))⁻¹
     rw [← div_eq_mul_inv,le_div_iff₀ (pow_pos height _)]
@@ -190,7 +191,7 @@ theorem exists_selected_ordinary_curl_rectangle :
     rw [same,B.orthonormal.norm_eq_one,mul_one] at bill
     have height : (((∑ i,α i)+n : ℕ) : ℝ)+1 ≤ ((n : ℝ)+1)*physicalOccupationHeight α := by
       dsimp [physicalOccupationHeight]; push_cast
-      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Finset.sum_nonneg fun i _ => Nat.cast_nonneg (α:=ℝ) (α i))]
+      nlinarith [mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (Finset.sum_nonneg (s:=Finset.univ) fun (i : Fin n) _ => Nat.cast_nonneg (α:=ℝ) (α i))]
     refine ⟨eq,bill.trans ((div_le_div_of_nonneg_right (pow_le_pow_left₀ (by positivity) height 2)
       gapPositive.le).trans_eq ?_)⟩
     rw [mul_pow]; ring
