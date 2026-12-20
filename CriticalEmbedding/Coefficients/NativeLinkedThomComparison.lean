@@ -165,16 +165,9 @@ local notation "readsS" => small_reads (f := f) (lo := lo) (hi := hi) (code := c
 open NestedFlagTransport SignedNormalTotalHomotopy ColorCarrier.RelativeDisks
 
 local notation "id₁" => (𝟙 (TopCat.of X₁))
-local notation "idL" => (OrderHom.id : L →o L)
-local notation "comm₁" => (show τ ≫ id₁=id₁ ≫ τ from TopCat.ext fun _ => rfl)
-local notation "comm₂" => (show τ ≫ φ=φ ≫ υ from TopCat.ext fun _ => rfl)
 local notation "send₁" => (fun (l : L) => (show MapsTo id₁ (Prod.fst (Subtype.val (N l))) (Prod.fst (Subtype.val (ls l))) from fun _ h => h))
 local notation "send₂" => evaluationSends (f := f) (lo := lo) (hi := hi) (code := code)
     «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "land₁" => evaluationLands (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀
-local notation "tS" => NestedResolutionMaps.totalMap τ τ N ls idL id₁ send₁ comm₁
-local notation "tL" => NestedResolutionMaps.totalMap τ υ N fullN getF φ send₂ comm₂
 local notation "cal₂" => fullRoom_calibrated (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "br" => fullRoomBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
 local notation "hB" => fullRoomCarrierBridge (f := f) (lo := lo) (hi := hi) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ S
@@ -184,10 +177,6 @@ local notation "μ₂" => normalRoomChosenMark (M := M) (n := n) (pos := pos) (N
 local notation "full₂" => normalRoomAtlas (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (f := f) (lo := lo) (hi := hi) (code := code)
   «D» raw z m ρ sf θ d ds δ C ε x s b hf hs metric hn inj η frames
-local notation "smMap" => smallThomMapOfReadingSquare readsS getM offS
-local notation "lgMap" => largeThomMapOfCalibrated cal₂ (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂) rs₂ off₂
-local notation "slicePair" => retainedSubsetPairArrow (n := n) (M := M) (pos := pos) (Nmin := Nmin)
-  (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε x s c R
 
 include S in
 def saturated_chain_homotopy :=
@@ -195,23 +184,8 @@ def saturated_chain_homotopy :=
     (fullFlip_squared full₂ μ₂) (fullFlip_free full₂ μ₂)
     N send₁ send₂ (fun l => l.property.1) (fun _ _ h => h) (fun _ => rfl) rs₂ offS off₂
 
-theorem mixed_resolution_augmentation (k : ℕ) : IsIso (HomologicalComplex.homologyMap (augmentation τ N) k) :=
-  RetainedResolution.mixed_resolution_augmentation (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-
-theorem small_resolution_isIso (k : ℕ) : IsIso (HomologicalComplex.homologyMap tS k) :=
-  RetainedResolution.small_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k
-
-theorem marked_inclusion_isIso (k : ℕ) (bound : k≤n/20+1) :
-    IsIso (HomologicalComplex.homologyMap (SignedChainComplex.mapComplex τ υ φ comm₂) k) :=
-  RetainedResolution.marked_inclusion_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames k bound
-
-theorem large_resolution_isIso (k : ℕ) (bound : k≤n/20+1) :
-    IsIso (HomologicalComplex.homologyMap tL k) :=
-  RetainedResolution.large_resolution_isIso (f := f) (lo := lo) (hi := hi) (code := code)
-    «D» raw z m ρ sf θ d ds δ C ε x s c b R hR hf hs metric hn inj η frames P₀ k bound
+export RetainedResolution (mixed_resolution_augmentation small_resolution_isIso
+  marked_inclusion_isIso large_resolution_isIso)
 
 end MatchedEnergyRoom
 end CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
