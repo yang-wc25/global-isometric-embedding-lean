@@ -1,5 +1,41 @@
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
+import Lean
+
+open Lean Meta in
+partial def bisectFindExprDiffs (e1 e2 : Expr) (fuel : Nat := 15) (path : String := "") : MetaM (List String) := do
+  if fuel == 0 || e1 == e2 then return []
+  if (← isProof e1) && (← isProof e2) then return []
+  match e1, e2 with
+  | .mdata _ x1, x2 => bisectFindExprDiffs x1 x2 fuel path
+  | x1, .mdata _ x2 => bisectFindExprDiffs x1 x2 fuel path
+  | .app f1 a1, .app f2 a2 =>
+    let d1 ← bisectFindExprDiffs f1 f2 fuel (path ++ ".f")
+    if d1.length >= fuel then return d1
+    let d2 ← bisectFindExprDiffs a1 a2 (fuel - d1.length) (path ++ ".a")
+    return d1 ++ d2
+  | .lam n t1 b1 bi, .lam _ t2 b2 _ =>
+    let d1 ← bisectFindExprDiffs t1 t2 fuel (path ++ ".lt")
+    if d1.length >= fuel then return d1
+    withLocalDecl n bi t1 fun x => do
+      let d2 ← bisectFindExprDiffs (b1.instantiate1 x) (b2.instantiate1 x) (fuel - d1.length) (path ++ ".lb")
+      return d1 ++ d2
+  | .forallE n t1 b1 bi, .forallE _ t2 b2 _ =>
+    let d1 ← bisectFindExprDiffs t1 t2 fuel (path ++ ".ft")
+    if d1.length >= fuel then return d1
+    withLocalDecl n bi t1 fun x => do
+      let d2 ← bisectFindExprDiffs (b1.instantiate1 x) (b2.instantiate1 x) (fuel - d1.length) (path ++ ".fb")
+      return d1 ++ d2
+  | .letE n t1 v1 b1 nd1, .letE _ t2 v2 b2 nd2 =>
+    let d0 := if nd1 != nd2 then [s!"DIFF nondep at {path}: {nd1} vs {nd2}"] else []
+    let d1 ← bisectFindExprDiffs t1 t2 (fuel - d0.length) (path ++ ".zt")
+    let d2 ← if d0.length + d1.length >= fuel then pure [] else bisectFindExprDiffs v1 v2 (fuel - d0.length - d1.length) (path ++ ".zv")
+    if d0.length + d1.length + d2.length >= fuel then return d0 ++ d1 ++ d2
+    withLetDecl n t1 v1 fun x => do
+      let d3 ← bisectFindExprDiffs (b1.instantiate1 x) (b2.instantiate1 x) (fuel - d0.length - d1.length - d2.length) (path ++ ".zb")
+      return d0 ++ d1 ++ d2 ++ d3
+  | _, _ =>
+    return [s!"DIFF at {path}: ({e1.ctorName}) {e1.getAppFn}  VS  ({e2.ctorName}) {e2.getAppFn}"]
 
 noncomputable section
 set_option cleanup.letToHave false
@@ -138,14 +174,18 @@ theorem bisect3_only_cent
     L.ordinaryReserveWhere w hx j names (normal w.1.2) (basis w.1.2) test := by
   obtain ⟨ψ,r,l,d₂,dir,cent,a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩ := paid
   have cent' : ∀ t, L.u j w + (ψ (0, t) : Cov) = L.u j w ∧ r (0, t) = L.right j w := cent
+  have htest_hl : (∀ t : ℝ,
+      let ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
+        (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
+      l (0, t) = ![∑ i, a₀ i • ref i, ∑ i, (c₀ + t • c₁) i • ref i]) → True := fun _ => trivial
   have _ : True := by
-    let test_ref := fun i : Fin 96 => originalOpeningRiesz (W_at w) (C_at w hx)
-      (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
-    have htest : ∀ t : ℝ, l (0, t) = ![∑ i, a₀ i • test_ref i, ∑ i, (c₀ + t • c₁) i • test_ref i] → True := fun _ _ => trivial
-    clear ψ r d₂ dir cent radius gain ind pr pg low hball buy cent'
-    set_option pp.explicit true in
-    set_option pp.proofs false in
-    trace_state
+    run_tac do
+      let lctx ← Lean.MonadLCtx.getLCtx
+      let some d1 := lctx.findFromUserName? `hl | throwError "no hl"
+      let some d2 := lctx.findFromUserName? `htest_hl | throwError "no htest_hl"
+      let t2 := d2.type.bindingDomain!
+      let diffs ← _root_.bisectFindExprDiffs d1.type t2 20 ""
+      Lean.logInfo m!"FOUND {diffs.length} DIFFS:\n{String.intercalate "\n" diffs}"
     trivial
   exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
 
