@@ -128,28 +128,28 @@ private theorem ordinary_complementary_section
     have h₁:=symbol.finrank_range_add_finrank_ker
     have h₂:=read.finrank_range_add_finrank_ker
     omega
-  let bRng := Module.Basis.ofVectorSpace ℝ ↥symbol.range
-  let select : ↥symbol.range →ₗ[ℝ] V := bRng.constr ℝ (fun i => (bRng i).property.choose)
-  have hr : symbol.rangeRestrict.comp select = LinearMap.id :=
-    bRng.ext (fun i => by
-      simp only [LinearMap.comp_apply, LinearMap.id_apply, select, Module.Basis.constr_basis]
-      exact Subtype.ext (bRng i).property.choose_spec)
   let eD : K ≃ₗ[ℝ] StrongDual ℝ K := (InnerProductSpace.toDual ℝ K).toLinearEquiv
-  let subK : ↥symbol.range →ₗ[ℝ] K := eD.symm.toLinearMap.comp symbol.range.subtype
-  have hsubK : LinearMap.ker subK = ⊥ := by
-    rw [LinearMap.ker_comp, LinearEquiv.ker, Submodule.comap_bot, symbol.range.ker_subtype]
-  let backRng : StrongDual ℝ K →ₗ[ℝ] ↥symbol.range := subK.leftInverse.comp eD.symm.toLinearMap
-  let T : StrongDual ℝ K →L[ℝ] V := (select.comp backRng).toContinuousLinearMap
+  let W : Submodule ℝ K := symbol.range.map eD.symm.toLinearMap
+  haveI : CompleteSpace ↥W := FiniteDimensional.complete ℝ ↥W
+  let bW := Module.Basis.ofVectorSpace ℝ ↥W
+  have hWmem (w : ↥W) : eD w.val ∈ symbol.range := by
+    rcases w.property with ⟨f, hf, hfw⟩
+    simpa [← hfw] using hf
+  let selectW : ↥W →ₗ[ℝ] V := bW.constr ℝ (fun i => (hWmem (bW i)).choose)
+  have hsel (w : ↥W) : symbol (selectW w) = eD w.val := by
+    have heq : symbol.comp selectW = eD.toLinearMap.comp W.subtype :=
+      bW.ext fun i => by
+        simp only [LinearMap.comp_apply, selectW, Module.Basis.constr_basis, Submodule.coe_subtype]
+        exact (hWmem (bW i)).choose_spec
+    exact DFunLike.congr_fun heq w
+  let T : StrongDual ℝ K →L[ℝ] V :=
+    (selectW.comp (W.orthogonalProjectionOnto.toLinearMap.comp eD.symm.toLinearMap)).toContinuousLinearMap
   refine ⟨T,fun f↦⟨fun h↦?_,fun h i↦?_⟩⟩
   · have hf:f∈symbol.range:=by rw [eq]; exact LinearMap.mem_ker.mpr (funext h)
-    let u:symbol.range:=⟨f,hf⟩
-    have back : backRng f = u := by
-      change subK.leftInverse (subK u) = u
-      exact LinearMap.leftInverse_apply_of_inj hsubK u
-    have choice:symbol.rangeRestrict (select u)=u:=DFunLike.congr_fun hr u
-    change symbol (select (backRng f))=f
-    rw [back]
-    exact congrArg Subtype.val choice
+    let w : ↥W := ⟨eD.symm f, ⟨f, hf, rfl⟩⟩
+    change symbol (selectW (W.orthogonalProjectionOnto (w : K))) = f
+    rw [W.orthogonalProjectionOnto_mem_subspace_eq_self w, hsel w]
+    exact eD.apply_symm_apply f
   · rw [←h]
     exact left (T f) i
 
@@ -231,8 +231,11 @@ theorem MaterialHaarRoom.pure_draw_complementary_section
   intro m hm r s hr hs
   refine ⟨m⁻¹ • postcompLinear T.toLinearMap s,(-m⁻¹) • postcompLinear T.toLinearMap r,?_,rfl,rfl⟩
   intro y
-  constructor <;> simp [postcompLinear_apply,map_smul,smul_smul,hm,
-    (ht _).mp (hr y),(ht _).mp (hs y),neg_smul,one_smul,neg_neg]
+  constructor
+  · ext v
+    simp [postcompLinear_apply, map_smul, smul_smul, hm, (ht _).mp (hr y)]
+  · ext v
+    simp [postcompLinear_apply, map_smul, smul_smul, hm, (ht _).mp (hs y)]
 
 end PureOrdinaryComplement
 
@@ -1222,7 +1225,7 @@ theorem exists_ordinary_cut_complement_drift_price
   have regular (i : Fin n) : ContDiffAt ℝ (k : ℕ) (term i) y := by
     by_cases hit : x y ∈ Ω
     · have proj := (projections.contDiffAt (op.mem_nhds hit)).comp y sx.contDiffAt
-      have test := (proj.clm_apply (contDiffAt_const (c := q.val))).sub contDiffAt_const
+      have test := (proj.clm_apply (contDiffAt_const (c := q.val))).sub (contDiffAt_const (c := q.val))
       have slot := (ContinuousLinearMap.apply ℝ ℝ (e i)).contDiff.contDiffAt.comp y a.smooth'.contDiffAt
       have sc := (contDiffOn_univ.mp cut.smooth).contDiffAt.comp y sx.contDiffAt
       exact (sc.mul (((L i).contDiff.contDiffAt.comp y test).mul slot)).of_le (by simp)
@@ -1354,7 +1357,7 @@ theorem MaterialHaarRoom.exists_placed_quartic_double_return
     N₁.stress (N₁.metric c) positive nonzero c d β carrier A B a b χ rows.1 rows.2 N₁.frame str
     op inter_subset_right compactχ insideχ Subset.rfl outside frequency regularχ.contDiffOn smoothR smoothI geo
   refine ⟨A,B,a,b,χ,U,V,regularχ,compactχ,insideχ,hnear,su,sv,ku,kv,?_,?_⟩
-  · simpa only [sym,rows,label,ξ,Int.cast_ofNat] using solve
+  · simpa only [sym,rows,label,ξ,field,addr,Int.cast_ofNat] using solve
   · intro z hz u w v k cov strain
     have row := normalChart_physical_shape N₁ z (P.inDomain hz.1)
       (geo.smooth.contDiffAt (op.mem_nhds hz))

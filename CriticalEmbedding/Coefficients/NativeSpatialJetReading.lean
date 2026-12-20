@@ -162,8 +162,9 @@ theorem frozenSlotTrack_eq (μ:Measure ↥Kθ) [IsFiniteMeasure μ] (compact:IsC
         apply (((packetFrozenJet_smooth j reg).continuous.comp cg).continuousOn).congr
         intro w _
         exact packetFrozenJet_read j F reg (key w.2) w.1 }
-  simpa only [frozenSlotTrack,NativeMeanObservation.mean,NativeMeanObservation.jet,obs,key,
-    packetFrozenJet_read _ _ reg] using (obs.mean_jet μ k (Nat.le_succ k) (mem_univ y)).symm
+  have h := obs.mean_jet μ k (Nat.le_succ k) (mem_univ y)
+  dsimp only [NativeMeanObservation.mean,NativeMeanObservation.jet,obs,key] at h
+  simpa only [frozenSlotTrack,packetFrozenJet_read _ _ reg] using h.symm
 
 private theorem frozen_material_segment {Z:Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {K:Set Z} (convex:Convex ℝ K) {z y:Z} {d s:ℝ} (pos:0<d)
@@ -233,8 +234,9 @@ theorem angular_packetCenterJet (μ:Measure ↥Kθ) [IsFiniteMeasure μ] (compac
         apply (((packetCenterJet_smooth k smooth).continuous.comp cg).continuousOn).congr
         intro x _
         exact packetCenterJet_read k F smooth x.2.val s x.1 y }
-  simpa only [NativeMeanObservation.mean,NativeMeanObservation.jet,obs,packetCenterJet_read _ _ smooth] using
-    obs.mean_jet μ r (Nat.le_succ r) (mem_univ z)
+  have h := obs.mean_jet μ r (Nat.le_succ r) (mem_univ z)
+  dsimp only [NativeMeanObservation.mean,NativeMeanObservation.jet,obs] at h
+  simpa only [packetCenterJet_read _ _ smooth] using h
 
 private theorem spatialJet_cut_difference (k:ℕ) (F H:PacketSpace→ℝ) (sf:ContDiff ℝ ∞ F)
     (sh:ContDiff ℝ ∞ H) (x:PacketSpace) :
@@ -418,6 +420,7 @@ private theorem angular_power_cut_jet_fixed (ν:ℝ) (a:I) (E₁:G.Coefficients 
   have b:=norm_integral_le_of_norm_le_const (μ:=G.law₀) (ae_of_all _ point)
   apply b.trans
   change _*mass≤_
+  have hd0 : 0 < d := hd.1
   have nonneg : 0≤d^(q+1)*B*Real.exp (-(rate/4)*‖y‖^2) := by positivity
   nlinarith only [nonneg]
 
@@ -467,12 +470,13 @@ private theorem angular_power_cut_jet_difference (ν:ℝ) (hν:0<ν) (a:I) (E₁
   rw [←integral_sub h1 h2]
   have point (θ:Kθ) := (spatialJet_cut_difference k realCut full sc reg (get θ)).trans
     (bd d ⟨hd.1,hd.2.trans one⟩ (θ.val,(d,x))
-      ⟨θ.property,⟨by linarith [hd.1],hd.2⟩,hx⟩ y k le_rfl)
+      ⟨θ.property,⟨by linarith [hd.1,hd.2],hd.2⟩,hx⟩ y k le_rfl)
   have e : menu.dampingFloor/2=rate/4 := by change rate/2/2=_; ring
   have b:=norm_integral_le_of_norm_le_const (μ:=G.law₀) (ae_of_all _ point)
   rw [e] at b
   apply b.trans
   change _*mass≤_
+  have hd0 : 0 < d := hd.1
   have nonneg : 0≤d^(q+1)*B*Real.exp (-(rate/4)*‖y‖^2) := by positivity
   nlinarith only [nonneg]
 
@@ -948,8 +952,8 @@ private theorem frozenDirectionPolynomial_price (q b:ℕ) :
       rw [smul_add,smul_smul,mul_inv_cancel₀ hp.ne',one_smul,
         ContinuousLinearMap.smul_apply,smul_smul,mul_inv_cancel₀ hp.ne',one_smul]
       apply Prod.ext
-      · simp [e,p]
-      · simp [e,p]; abel
+      · change (1:ℝ) + -(0:ℝ) = 1; norm_num
+      · change -y + -v = -(y + v); abel
     rw [←pe,homo,smul_eq_mul]
   have regP:=frozenDirectionPolynomial_smooth q i
   have reg:ContDiff ℝ ∞ (fun v:Model=>P (c+L v)):=regP.comp (contDiff_const.add L.contDiff)
@@ -1111,6 +1115,32 @@ theorem frozen_gaussian_width_coefficient (rate cap:ℝ) (positive:0<rate) (test
     _ ≤ _ := by dsimp [C₁,out];gcongr
 
 
+theorem compact_param_integral_smooth
+    {Θ P X B : Type*} [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
+    [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] [CompleteSpace B]
+    (μ : Measure Θ) [IsFiniteMeasure μ] (key : Θ → P) (ck : Continuous key)
+    (F : P × X → B) (sf : ContDiff ℝ ∞ F) :
+    ContDiff ℝ ∞ (fun x : X => ∫ θ : Θ, F (key θ, x) ∂μ) := by
+  apply contDiff_infty.mpr
+  intro m
+  let obs : NativeMeanObservation Θ X B m :=
+    { domain := univ, openDomain := isOpen_univ, window := ∅, compact := isCompact_empty,
+      inside := empty_subset _,
+      field := fun θ x => F (key θ, x),
+      regular := fun θ => (sf.comp (contDiff_const.prodMk contDiff_id)).contDiffOn,
+      joint := fun j _ => by
+        let L := ContinuousLinearMap.inr ℝ P X
+        let pull : (P × X [×j]→L[ℝ] B) →L[ℝ] (X [×j]→L[ℝ] B) :=
+          ContinuousMultilinearMap.compContinuousLinearMapL (fun _ => L)
+        have c : Continuous (fun w : X × Θ => (key w.2, w.1)) :=
+          (ck.comp continuous_snd).prodMk continuous_fst
+        apply (pull.continuous.comp ((sf.iteratedFDeriv_right (m := ∞) (i := j) (by simp)).continuous.comp c)).continuousOn.congr
+        intro w _
+        have htr (u : X) : (key w.2, (0 : X)) + L u = (key w.2, u) := by simp [L]
+        simpa only [htr] using material_affine_slice_jet F sf (key w.2, 0) L w.1 j }
+  exact contDiffOn_univ.mp (obs.mean_regular μ)
+
 /-- The complete derivative of the cutoff-free packet coefficient
 after integrating over its original compact Haar law. The integer
 order of the offset quadrature does not enter the material budget. -/
@@ -1174,16 +1204,16 @@ theorem original_frozen_haar_coefficient {Ω:Type} [NormedAddCommGroup Ω] [Norm
     have sj:ContDiff ℝ ∞ jF:=sf.comp (contDiff_snd.prodMk (contDiff_fst.prodMk contDiff_const))
     change iteratedDeriv q (frozenSlotTrack μ src k z y) 0=_
     let mean:=fun s:ℝ=>∫θ:Kθ,jF (θ.val,s) ∂μ
-    have sm:ContDiff ℝ ∞ mean:=angularIntegral_smooth μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj
+    have sm:ContDiff ℝ ∞ mean:=compact_param_integral_smooth μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj
     rw [trk]
     change iteratedDeriv q (fun s=>gain • mean s) 0=_
     rw [iteratedDeriv_eq_iteratedFDeriv,iteratedFDeriv_const_smul_apply' (sm.contDiffAt.of_le (by simp)),
       ContinuousMultilinearMap.smul_apply]
-    exact congrArg (gain • ·) (by simpa only [iteratedDeriv_eq_iteratedFDeriv] using
-      compactAngle_deriv μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj q 0)
+    have hcd := compactAngle_deriv μ (Subtype.val : Kθ→Ω) continuous_subtype_val jF sj q 0
+    exact congrArg (gain • ·) (by simpa only [iteratedDeriv_eq_iteratedFDeriv] using hcd)
   rw [transfer]
   have sm:ContDiff ℝ ∞ (fun y:Model=>∫θ:Kθ,frozen (θ.val,y) ∂μ):=
-    angularIntegral_smooth μ (Subtype.val : Kθ→Ω) continuous_subtype_val frozen sr
+    compact_param_integral_smooth μ (Subtype.val : Kθ→Ω) continuous_subtype_val frozen sr
   refine ⟨sm.const_smul _,?_⟩
   intro b hb y
   rw [iteratedFDeriv_const_smul_apply' (sm.contDiffAt.of_le (by simp)),norm_smul,Real.norm_of_nonneg hg.le]
@@ -1222,7 +1252,7 @@ theorem frozen_gaussian_grid {B:Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
     (rate:ℝ) (positive:0<rate) (N:ℕ) (f:Model→B) (reg:ContDiff ℝ ∞ f)
     (fee:ℕ→ℝ) (nn:∀k,0≤fee k)
     (paid:∀k:ℕ,∀y:Model,‖iteratedFDeriv ℝ k f y‖≤fee k*Real.exp (-rate*‖y‖^2)) :
-    let C₁:=(exists_translated_lattice_quadrature_bound_banach n N).choose
+    let C₁:=(exists_translated_lattice_quadrature_bound_banach.{0} n N).choose
     ∀mesh:ℝ,0<mesh → mesh≤1→∀shift:Model,
       ‖mesh^n • (∑'m:Fin n→ℤ,f (shift+mesh • nativeIntegerPoint m))-∫y:Model,f y‖≤
         C₁*mesh^N*(∑l∈Finset.range (N+n+1+1),fee l)*∫y:Model,Real.exp (-rate*‖y‖^2) := by
@@ -1244,7 +1274,7 @@ theorem frozen_gaussian_grid {B:Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
           _=fee j*((1+‖y‖)^k*Real.exp (-rate*‖y‖^2)):=by ring
           _≤fee j*(P*Real.exp (-(rate/2)*‖y‖^2)):=mul_le_mul_of_nonneg_left absb (nn j)
           _≤_:=mul_le_mul_of_nonneg_left (mul_le_of_le_one_right (by dsimp [P];positivity) unit) (nn j) }
-  have actual:=(exists_translated_lattice_quadrature_bound_banach n N).choose_spec.2 B sch mesh shift hmesh small
+  have actual:=(exists_translated_lattice_quadrature_bound_banach.{0} n N).choose_spec.2 B sch mesh shift hmesh small
   have ints (l:ℕ): (∫y:Model,‖iteratedFDeriv ℝ l f y‖)≤fee l*∫y:Model,Real.exp (-rate*‖y‖^2):=by
     have integrable:Integrable (fun y:Model=>fee l*Real.exp (-rate*‖y‖^2)):=
       (integrable_floor_gaussian n positive).const_mul _
@@ -1257,7 +1287,7 @@ theorem frozen_gaussian_grid {B:Type} [NormedAddCommGroup B] [NormedSpace ℝ B]
   rw [mul_assoc (C₁*mesh^N),Finset.sum_mul]
   change C₁ * mesh ^ N * ∑ l ∈ Finset.range (N + n + 1 + 1), ∫ y : Model, ‖iteratedFDeriv ℝ l f y‖ ≤ _
   apply mul_le_mul_of_nonneg_left (Finset.sum_le_sum (fun l _=>ints l))
-    (mul_nonneg ((exists_translated_lattice_quadrature_bound_banach n N).choose_spec.1.le) (pow_nonneg hmesh.le _))
+    (mul_nonneg ((exists_translated_lattice_quadrature_bound_banach.{0} n N).choose_spec.1.le) (pow_nonneg hmesh.le _))
 
 
 end FrozenGaussianCoefficients
