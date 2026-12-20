@@ -435,7 +435,7 @@ def OrdinaryReserveWitness.shrink_map_test
     let β := min α ε'
     have small := w.hres β (lt_min hα hε')
     have sameCap : min β w.gainRadius = min α (min w.gainRadius ε') := by
-      simp only [β, min_assoc, min_left_comm, min_comm]
+      simp only [β, min_left_comm, min_comm]
     rw [sameCap] at small
     exact OriginalOpeningReserve.map_in_ball small fun y hnear hg =>
       hmap y (Metric.ball_subset_ball

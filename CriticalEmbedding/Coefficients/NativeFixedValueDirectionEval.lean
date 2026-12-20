@@ -137,7 +137,7 @@ private theorem scalar_barrier_of_field
   · intro z hz i j r
     exact hread z hz (β i) (β j) (γ r)
   · intro z z' hR i j r
-    exact congrArg (fun T => enc.symm (T (β i) (β j)) (γ r)) (hfiber z z' hR)
+    rw [hfiber z z' hR]
 
 end ScalarBarrier
 
@@ -172,7 +172,9 @@ theorem eval_repr_of_linear_barrier {K : Type*} [AddCommGroup K] [Module ℝ K]
     · rw [Finset.sum_empty, Finset.sum_empty]; exact h0
     · intro r s hr ih
       rw [Finset.sum_insert hr, Finset.sum_insert hr, hadd, hsmul, ih]
-  simpa only [γ.sum_repr Q] using hsum Finset.univ
+  have hrep : ∑ r, γ.coord r Q • γ r = Q := by
+    simpa only [Module.Basis.coord_apply] using γ.sum_repr Q
+  simpa only [hrep] using hsum Finset.univ
 
 private theorem assemble_direction_field_of_scalar
     {Z X E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
@@ -246,10 +248,14 @@ private theorem assemble_direction_field_of_scalar
               rw [map_sum]
               refine Finset.sum_congr rfl fun j _ => by rw [map_smul, smul_eq_mul]
       _ = Bform (∑ i, β.coord i u • β i) (∑ j, β.coord j v • β j) := by
-              rw [map_sum, LinearMap.sum_apply]
-              refine Finset.sum_congr rfl fun i _ => by rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
+              rw [map_sum]
+              simp only [LinearMap.sum_apply, map_smul, LinearMap.smul_apply, smul_eq_mul]
       _ = Bform u v := by
-              rw [β.sum_repr u, β.sum_repr v]
+              have hu : ∑ i, β.coord i u • β i = u := by
+                simpa only [Module.Basis.coord_apply] using β.sum_repr u
+              have hv : ∑ j, β.coord j v • β j = v := by
+                simpa only [Module.Basis.coord_apply] using β.sum_repr v
+              rw [hu, hv]
       _ = _ := rfl
   have hcenter : A z₀ = originalDirectionOperator (W z₀) C₀ := by
     apply ContinuousLinearMap.ext; intro u; apply ContinuousLinearMap.ext; intro v
@@ -269,7 +275,8 @@ private theorem assemble_direction_field_of_scalar
     have zero : enc.symm (A z u v) = 0 := (congrArg enc.symm h).trans enc.symm.map_zero
     exact (actual z hz u v Q).symm.trans (DFunLike.congr_fun zero Q)
   · intro h
-    apply enc.symm.injective; rw [map_zero]
+    apply enc.symm.injective
+    rw [enc.symm.map_zero]
     exact LinearMap.ext fun Q => (actual z hz u v Q).trans (DFunLike.congr_fun h (e z hz Q))
 
 /-- Build the moving signed Schur chart directly from the scalar direction table `F`,
@@ -316,9 +323,11 @@ theorem moving_schur_chart_of_scalar
     assemble_direction_field_of_scalar U z₀ hz₀ W D₁ β γ e he₀ he_surj he_repr F hF_sm hF_read
   have hstart : 0 < sign * coefficientPair C₀.ker (A z₀ ξ ξ) σ₀ := by
     have hpair : coefficientPair C₀.ker (A z₀ ξ ξ) σ₀ = σ.val.val ξ ξ := by
+      have hback : (cubicKernelCoordinatesEquiv C₀.ker).symm σ₀ = σ :=
+        (cubicKernelCoordinatesEquiv C₀.ker).symm_apply_apply σ
       have h1 := (coefficientPair_apply C₀.ker (A z₀ ξ ξ) σ₀).trans
         ((hA_read z₀ hz₀ ξ).2 ξ ((cubicKernelCoordinatesEquiv C₀.ker).symm σ₀))
-      rw [(cubicKernelCoordinatesEquiv C₀.ker).symm_apply_apply σ, he₀ σ] at h1
+      rw [hback, he₀ σ] at h1
       exact h1
     rw [hpair]
     exact hpos
@@ -334,13 +343,14 @@ theorem moving_schur_chart_of_scalar
       refine ⟨⟨h1, ?_⟩, h3⟩
       rw [Subtype.dist_eq, Submodule.coe_zero, dist_zero_right]; exact h2
     obtain ⟨hz, hcd, hinv, hdim, hpos'⟩ := hball₂ hy
-    rw [(hA_read y.1.1 hz _).1, (hA_read z₀ hz₀ _).1] at hdim
+    let v : X := ξ + (θ y.1 : X)
+    let ref : X := ξ + (y.1.2 : X)
+    rw [(hA_read y.1.1 hz v).1, (hA_read z₀ hz₀ ref).1] at hdim
     have hpair' :
-        coefficientPair C₀.ker (A y.1.1 (ξ + (θ y.1 : X)) (ξ + (θ y.1 : X))) y.2 =
-          (e y.1.1 hz ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2)).val.val
-            (ξ + (θ y.1 : X)) (ξ + (θ y.1 : X)) :=
-      (coefficientPair_apply C₀.ker _ y.2).trans
-        ((hA_read y.1.1 hz _).2 _ ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2))
+        coefficientPair C₀.ker (A y.1.1 v v) y.2 =
+          (e y.1.1 hz ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2)).val.val v v :=
+      (coefficientPair_apply C₀.ker (A y.1.1 v v) y.2).trans
+        ((hA_read y.1.1 hz v).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2))
     rw [hpair'] at hpos'
     exact ⟨hz, hcd, hinv, hdim, hpos'⟩
 
@@ -443,10 +453,13 @@ section With2100
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance 2300] evalFamilyGroup evalFamilySpace
+attribute [local instance] ordinaryFormAddGroup
+attribute [local irreducible] MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
 
 set_option synthInstance.maxSize 4096 in
-set_option synthInstance.maxHeartbeats 120000 in
-set_option maxHeartbeats 250000 in
+set_option synthInstance.maxHeartbeats 240000 in
+set_option maxHeartbeats 600000 in
 theorem MaterialKernelPatch.fixed_value_direction_eval_scalar
     (width : lo < hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
@@ -477,6 +490,8 @@ theorem MaterialKernelPatch.fixed_value_direction_eval_scalar
   exact ⟨F, hF_sm, fun p x hx => hF_read (p, x) hx,
     fun p p' x hp hp' same => hF_fib (p, x) (p', x) ⟨hp, hp', rfl, same⟩⟩
 
+set_option backward.isDefEq.respectTransparency true in
+set_option maxHeartbeats 400000 in
 theorem MaterialKernelPatch.varyingStressEquiv_eval_linear_barrier
     (q : Parameter) (a : ChartSpace) (ha : (q, a) ∈ P.rawSource)
     (p : Parameter) (x : ChartSpace) (hx : (p, x) ∈ P.rawSource)
@@ -500,13 +515,13 @@ theorem MaterialKernelPatch.varyingStressEquiv_eval_linear_barrier
   refine ⟨e.surjective, ?_, ?_, ?_⟩
   · intro Q₀ h0 u v
     have hQ : Q₀ = 0 := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => h0 x₁ x₂))
-    rw [hQ, map_zero]; rfl
+    exact congrArg (fun t => t.val.val u v) ((congrArg e hQ).trans e.map_zero)
   · intro Q₁ Q₂ Q₃ hadd u v
     have hQ : Q₃ = Q₁ + Q₂ := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => hadd x₁ x₂))
-    rw [hQ, map_add]; rfl
+    exact congrArg (fun t => t.val.val u v) ((congrArg e hQ).trans (e.map_add Q₁ Q₂))
   · intro c Q₁ Q₂ hsmul u v
     have hQ : Q₂ = c • Q₁ := Subtype.ext (Subtype.ext (LinearMap.ext fun x₁ => LinearMap.ext fun x₂ => hsmul x₁ x₂))
-    rw [hQ, map_smul]; rfl
+    exact congrArg (fun t => t.val.val u v) ((congrArg e hQ).trans (e.map_smul c Q₁))
 
 end With2100
 

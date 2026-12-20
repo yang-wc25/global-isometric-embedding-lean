@@ -217,8 +217,9 @@ theorem MaterialKernelPatch.RawSignedProgram.opened_weak_basis_germ_of_contDiffA
     ∀ᶠ y in 𝓝 ((0,0):ℝ×ℝ), LinearIndependent ℝ
       (fun i : Fin 2 => P.weakBasisValues b w.1.1 w.1.2 (L.u j w + (ψ y : Cov)) (r y i)) := by
   let ξ (y : ℝ×ℝ) : Cov := L.u j w + (ψ y : Cov)
+  let sub : ↥Tang →L[ℝ] Cov := Submodule.subtypeL Tang
   have sξ : ContDiffAt ℝ ∞ ξ (0,0) :=
-    contDiffAt_const.add ((Tang).subtypeL.contDiff.contDiffAt.comp (0,0) sψ)
+    (contDiffAt_const (c := L.u j w)).add (sub.contDiff.contDiffAt.comp (0,0) sψ)
   let read := fun (y : ℝ×ℝ) (i : Fin 2) => P.weakBasisValues b w.1.1 w.1.2 (ξ y) (r y i)
   have reg : ContinuousAt read (0,0) := by
     apply continuousAt_pi.mpr
