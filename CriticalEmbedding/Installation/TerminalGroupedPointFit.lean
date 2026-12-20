@@ -341,7 +341,7 @@ theorem native_funded_grouped_point_germ
   let c := (Tg.center j:M)
   let key := nativeLiftCoordinates (I:=IM) c seedMark
   have inK : key∈Tg.K j := ⟨seedMark,inCore,rfl⟩
-  have paidCols : Tg.decode j key=markAt x :=
+  have hPaidMark : Tg.decode j key=markAt x :=
     (nativeLiftDecode_coordinates (I:=IM) c j.val.2.2 seedMark (Tg.source j seedMark inCore)).trans rep
   have invEq : ((ag.chart i).symm : Model→M) = ((extChartAt IM c).symm : Model→M) := by
     rw [←hchart,chartDesc j] <;> rfl
@@ -351,7 +351,7 @@ theorem native_funded_grouped_point_germ
     rw [←fw]
     exact (ag.chart i).right_inv (ug.patch_target i hc.1)
   have coordKey : key.1=z₀ := ((Tg.K_point j key inK).2.1.symm).trans
-    ((congrArg (fun v : PaidMark n M lowerₚ upperₚ => extChartAt IM c v.1) paidCols).trans zRead)
+    ((congrArg (fun v : PaidMark n M lowerₚ upperₚ => extChartAt IM c v.1) hPaidMark).trans zRead)
   let footY := fun t : Model => (ag.chart i).symm (w.point t)
   let realPhase := fun (t : Model) (k : Fin (n/20)) =>
     masterSlowMap (fundedTorusAxis n) raw (footY t) k / (terminalWidth:ℝ)
