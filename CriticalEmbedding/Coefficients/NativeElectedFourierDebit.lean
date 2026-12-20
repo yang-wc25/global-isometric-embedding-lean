@@ -11,7 +11,7 @@ same material point and integer characters. -/
 noncomputable section
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 1800000
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 240000
 set_option backward.isDefEq.respectTransparency false
@@ -220,21 +220,21 @@ local notation "endpoint" ε':arg => UniformEndpoint b «D» actual z sf ds seed
 local notation "pay" ε':arg R:arg B':arg proof:arg => ElectedFourierMeanAt «D» actual z m ρ sf θ d ds ε' δ C code seed ord R B' proof
 
 attribute [local irreducible] nativeGoodPairArrow NativePhysicalSprayAt
-  NativeMovingKernelAtlas NativeCurrentKernelGraph
+  NativeMovingKernelAtlas NativeCurrentKernelGraph NativeExactHeldWindow
 
 private theorem elect_debit_pack {α β γ δ : Type*}
     {P₁ P₂ P₄ P₅ P₆ P₈ : α → β → Prop}
     {P₃ P₇ : α → β → ℝ → Prop}
-    {S : α → β → Type*} {Pay : ∀ V B, S V B → Prop}
-    {A : α → β → Prop} {Q : α → β → γ → Prop}
+    {S : α → β → Prop} {Pay : ∀ V B, S V B → Prop}
+    {A : α → β → Prop} {Q : ℝ → γ → Prop}
     {C₁ C₂ C₃ C₄ : α → β → γ → δ → Prop}
     (h : ∃ (V : α) (B : β) (L : ℝ), P₁ V B ∧ P₂ V B ∧ P₃ V B L ∧ P₄ V B ∧ P₅ V B ∧ P₆ V B ∧
       P₇ V B L ∧ P₈ V B ∧ S V B ∧ A V B ∧
-      ∃ a : ℝ, 0 < a ∧ ∀ q, Q V B q → ∀ v, C₁ V B q v ∧ C₂ V B q v ∧ C₃ V B q v ∧ C₄ V B q v)
+      ∃ a : ℝ, 0 < a ∧ ∀ q, Q a q → ∀ v, C₁ V B q v ∧ C₂ V B q v ∧ C₃ V B q v ∧ C₄ V B q v)
     (hPay : ∀ V B (sp : S V B), Pay V B sp) :
     ∃ (V : α) (B : β), P₁ V B ∧ P₂ V B ∧ P₄ V B ∧ P₅ V B ∧ P₈ V B ∧
       ∃ sp : S V B, Pay V B sp ∧ A V B ∧
-      ∃ a : ℝ, 0 < a ∧ ∀ q, Q V B q → ∀ v, C₄ V B q v := by
+      ∃ a : ℝ, 0 < a ∧ ∀ q, Q a q → ∀ v, C₄ V B q v := by
   obtain ⟨V, B, _, h1, h2, _, h4, h5, _, _, h8, sp, hA, a, ha, hC⟩ := h
   exact ⟨V, B, h1, h2, h4, h5, h8, sp, hPay V B sp, hA, a, ha, fun q hq v => (hC q hq v).2.2.2⟩
 
