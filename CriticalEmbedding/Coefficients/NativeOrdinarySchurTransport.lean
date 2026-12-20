@@ -10,7 +10,7 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04
-open scoped Classical ContDiff InnerProductSpace Topology
+open scoped Classical BigOperators ContDiff InnerProductSpace Topology
 
 section Pencil
 
@@ -111,6 +111,53 @@ theorem original_signed_moving_schur_chart {S : Type*} [NormedAddCommGroup S] [N
   refine ⟨angle,fixed,?_⟩
   filter_upwards [(continuous_fst.tendsto z₀).eventually vary,cs.eventually (Ioi_mem_nhds start)] with t ht hs
   exact ⟨ht.1,ht.2.1,ht.2.2.1,ht.2.2.2.2.2.2,hs⟩
+
+theorem contDiffOn_clm_of_eval {E X Y : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    {U : Set E} (A : E → X →L[ℝ] Y)
+    (heval : ∀ x : X, ContDiffOn ℝ ∞ (fun p => A p x) U) :
+    ContDiffOn ℝ ∞ A U := by
+  let b := Module.finBasis ℝ X
+  have eq : A = fun p => ∑ i, (b.coord i).toContinuousLinearMap.smulRight (A p (b i)) := by
+    funext p; ext x
+    simp only [ContinuousLinearMap.coe_sum', Finset.sum_apply, ContinuousLinearMap.smulRight_apply,
+      LinearMap.coe_toContinuousLinearMap']
+    conv_lhs => rw [← b.sum_repr x]
+    rw [map_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [map_smul]; rfl
+  rw [eq]
+  refine ContDiffOn.sum fun i _ => ?_
+  let L : Y →L[ℝ] (X →L[ℝ] Y) :=
+    ContinuousLinearMap.smulRightL ℝ X Y (b.coord i).toContinuousLinearMap
+  exact L.contDiff.comp_contDiffOn (heval (b i))
+
+theorem contDiffOn_bilinear_of_eval {E X H : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup H] [NormedSpace ℝ H]
+    {U : Set E} (A : E → X →L[ℝ] X →L[ℝ] H)
+    (heval : ∀ u v : X, ContDiffOn ℝ ∞ (fun p => A p u v) U) :
+    ContDiffOn ℝ ∞ A U :=
+  contDiffOn_clm_of_eval A fun u => contDiffOn_clm_of_eval (fun p => A p u) (fun v => heval u v)
+
+theorem original_signed_moving_schur_chart_of_eval {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    (A : E → X →L[ℝ] X →L[ℝ] H) (U : Set E) (opened : IsOpen U)
+    (c : E) (hc : c∈U) (heval : ∀ u v : X, ContDiffOn ℝ ∞ (fun p => A p u v) U)
+    (ξ : X) (K R : Submodule ℝ X) (inside : R≤K)
+    (narrow : Surjective ((rankQNormalBlock (A c ξ)).comp ((A c).comp R.subtypeL)))
+    (pair : H →L[ℝ] S →L[ℝ] ℝ) (σ₀ : S) (sign : ℝ)
+    (positive : 0<sign*pair (A c ξ ξ) σ₀) :
+    ∃ θ : E × K → K,(fun a => θ (c,a)) =ᶠ[𝓝 0] id ∧
+      ∀ᶠ t : (E × K) × S in 𝓝 ((c,(0:K)),σ₀),
+        let v := ξ+(θ t.1:X)
+        let w := ξ+(t.1.2:X)
+        t.1.1∈U ∧ ContDiffAt ℝ ∞ θ t.1 ∧ (fderiv ℝ (fun a => θ (t.1.1,a)) t.1.2).IsInvertible ∧
+        finrank ℝ (A t.1.1 v).ker=finrank ℝ (A c w).ker ∧ 0<sign*pair (A t.1.1 v v) t.2 :=
+  original_signed_moving_schur_chart A U opened c hc (contDiffOn_bilinear_of_eval A heval)
+    ξ K R inside narrow pair σ₀ sign positive
 
 end Pencil
 
@@ -320,7 +367,41 @@ theorem transport_original_presented_rows {Y : E → Type*}
       obtain ⟨v, rfl⟩ := (cot y.1 hy).surjective η
       exact (pair y.1 hy (dir y) v (lefts y i)).symm.trans (lz i v)
 
+theorem transport_original_presented_rows_of_eval {Y : E → Type*}
+    [∀ p, AddCommGroup (Y p)] [∀ p, Module ℝ (Y p)]
+    (A : E → X →L[ℝ] X →L[ℝ] H) (U : Set E) (opened : IsOpen U)
+    (c : E) (hc : c ∈ U) (heval : ∀ u v : X, ContDiffOn ℝ ∞ (fun p => A p u v) U)
+    (K : Submodule ℝ X) (u : X) (time : T) (ψ : T → K)
+    (r : T → Fin 2 → X) (l : T → Fin 2 → H)
+    (normal : Surjective ((rankQNormalBlock (A c (u + (ψ time : X)))).comp ((A c).comp K.subtypeL)))
+    (R : ∀ p, p ∈ U → X → Submodule ℝ X) (cot : ∀ p, p ∈ U → X ≃ₗ[ℝ] Y p)
+    (polar : ∀ p, p ∈ U → X → Y p → H → ℝ)
+    (ker : ∀ p (h : p ∈ U) ξ, (A p ξ).ker = R p h ξ)
+    (pair : ∀ p (h : p ∈ U) ξ v z, ⟪z, A p ξ v⟫_ℝ = polar p h ξ (cot p h v) z)
+    (ref : ∀ᶠ t in 𝓝 time,
+      let ξ := u + (ψ t : X)
+      ContDiffAt ℝ ∞ ψ t ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) t) ∧
+      (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) t) ∧
+      (∀ i, cot c hc (r t i) ∈ (R c hc ξ).map (cot c hc).toLinearMap) ∧
+      ∀ i η, polar c hc ξ η (l t i) = 0) :
+    ∃ (angle : E × T → X) (right : E × T → Fin 2 → X) (left : E × T → Fin 2 → H),
+      (∀ᶠ t in 𝓝 time, angle (c,t) = u + (ψ t : X) ∧ right (c,t) = r t ∧ left (c,t) = l t) ∧
+      ∀ᶠ y in 𝓝 (c,time), ∃ h : y.1 ∈ U,
+        ContDiffAt ℝ ∞ angle y ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => right v i) y) ∧
+        (∀ i, ContDiffAt ℝ ∞ (fun v => left v i) y) ∧
+        finrank ℝ (R y.1 h (angle y)) = finrank ℝ (R c hc (u + (ψ y.2 : X))) ∧
+        (∀ i, right y i ∈ R y.1 h (angle y)) ∧
+        (∀ i, cot y.1 h (right y i) ∈ (R y.1 h (angle y)).map (cot y.1 h).toLinearMap) ∧
+        ∀ i η, polar y.1 h (angle y) η (left y i) = 0 :=
+  transport_original_presented_rows A U opened c hc (contDiffOn_bilinear_of_eval A heval)
+    K u time ψ r l normal R cot polar ker pair ref
+
 end Rows
+
+#print axioms contDiffOn_clm_of_eval
+#print axioms contDiffOn_bilinear_of_eval
+#print axioms original_signed_moving_schur_chart_of_eval
+#print axioms transport_original_presented_rows_of_eval
 
 #print axioms original_moving_schur_chart
 #print axioms original_signed_moving_schur_chart

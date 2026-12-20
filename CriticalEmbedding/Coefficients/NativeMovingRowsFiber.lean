@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeOrdinarySchurNormal
 import CriticalEmbedding.Coefficients.NativeOrdinarySchurTransport
-import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
+import CriticalEmbedding.Coefficients.NativeFixedValueDirectionEval
 import CriticalEmbedding.Coefficients.NativeSignedMarkNeighborhood
 import CriticalEmbedding.Coefficients.NativeMaterialSignedNeighborhood
 import CriticalEmbedding.Coefficients.NativePencilOpening
@@ -179,13 +179,7 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
   let C₀ := MarkCmp c hc imm
   let riesz := MarkRiesz c hc imm
   let ξ (t : T) := u+(ψ t:Cov)
-  let inc (t : T) := ψ t-ψ time
-  have eq (t : T) : ξ time+(inc t:Cov)=ξ t := by
-    change (u+(ψ time:Cov))+(((ψ t)-(ψ time):K):Cov)=u+(ψ t:Cov)
-    rw [Submodule.coe_sub]
-    abel
-  have base : inc time=0 := sub_self _
-  obtain ⟨A,sA,center,read,_⟩ := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
+  obtain ⟨A,sA,center,read,_⟩ := P.fixed_value_direction_field_eval b width spray c.1 c.2 hc imm hf hflag hsite
   have normal : Surjective ((rankQNormalBlock (A c (ξ time))).comp ((A c).comp K.subtypeL)) := by
     rw [center]
     exact (original_schur_normal_onto_iff_rectangular (MarkForms c) C₀ K (ξ time)).mpr onto
@@ -196,41 +190,18 @@ theorem MaterialKernelPatch.original_moving_rows_of_reference_of_schur
     rw [show originalOpeningRiesz (MarkForms c) C₀ (riesz.symm z)=z from riesz.apply_symm_apply z] at pair
     rw [pair,(read p.1 p.2 h χ).2]
     exact (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) h imm).choose_spec.1 _ χ v
-  have reference : ∀ᶠ t in 𝓝 time,ContDiffAt ℝ ∞ inc t ∧
-      (∀ i,ContDiffAt ℝ ∞ (fun s => r s i) t) ∧ (∀ i,ContDiffAt ℝ ∞ (fun s => l s i) t) ∧
-      (∀ i,A c (ξ time+(inc t:Cov)) (r t i)=0) ∧
-      ∀ i v,⟪l t i,A c (ξ time+(inc t:Cov)) v⟫_ℝ=0 := by
-    filter_upwards [ref] with t h
-    rw [eq]
-    refine ⟨h.1.sub contDiffAt_const,h.2.1,h.2.2.1,?_,?_⟩
-    · intro i
-      obtain ⟨v,hv,ev⟩ := h.2.2.2.1 i
-      have e : v=r t i := (MarkCot c hc).injective ev
-      change r t i∈(A c (ξ t)).ker
-      rw [(read c.1 c.2 hc (ξ t)).1,←e]
-      exact hv
-    · intro i v
-      rw [eval c hc,P.varyingStressEquiv_self]
-      exact h.2.2.2.2 i ((MarkCot c hc) v)
-  obtain ⟨χ,rights,lefts,fixed,near⟩ :=
-    transport_original_ordinary_rows A P.rawSource P.raw_submersion.1 c hc sA (ξ time) K normal
-      time inc r l base reference
-  let dir (y : ChartParam×T) := ξ time+(χ y:Cov)
-  refine ⟨dir,rights,lefts,?_,?_⟩
-  · filter_upwards [fixed] with t h
-    exact ⟨(congrArg (fun a : K => ξ time+(a:Cov)) h.1).trans (eq t),h.2⟩
-  · filter_upwards [near] with y h
-    obtain ⟨hy,hχ,hr,hl,rz,lz,dim⟩ := h
-    have member (i : Fin 2) : rights y i∈rightAt (MarkForms y.1) (MarkCmp y.1 hy imm) (dir y) := by
-      rw [←(read y.1.1 y.1.2 hy (dir y)).1]
-      exact rz i
-    refine ⟨hy,contDiffAt_const.add (K.subtypeL.contDiff.contDiffAt.comp y hχ),hr,hl,?_,member,
-      fun i => ⟨_,member i,rfl⟩,?_⟩
-    · rw [←(read y.1.1 y.1.2 hy (dir y)).1,←(read c.1 c.2 hc (ξ y.2)).1]
-      simpa only [eq] using dim
-    · intro i η
-      obtain ⟨v,rfl⟩ := (MarkCot y.1 hy).surjective η
-      exact (eval y.1 hy (dir y) v (lefts y i)).symm.trans (lz i v)
+  refine transport_original_presented_rows_of_eval A P.rawSource P.raw_submersion.1 c hc sA
+    K u time ψ r l normal
+    (fun p h χ => rightAt (MarkForms p) (MarkCmp p h imm) χ)
+    (fun p h => MarkCot p h)
+    (fun p h χ η z => originalPolarRow (sprayMark ord (μ p.2)).1 ((MarkCot p h) χ) η
+      ((MarkTensor p h imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 h imm (riesz.symm z))).val)
+    (fun p h χ => (read p.1 p.2 h χ).1)
+    eval ?_
+  filter_upwards [ref] with t h
+  refine ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, fun i η => ?_⟩
+  rw [P.varyingStressEquiv_self]
+  exact h.2.2.2.2 i η
 
 /-- Both original null equations and all three functions are preserved
 along the reference angular curve. The nearby material operator is

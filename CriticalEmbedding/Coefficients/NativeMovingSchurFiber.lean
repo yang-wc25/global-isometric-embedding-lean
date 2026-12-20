@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeOrdinarySchurNormal
 import CriticalEmbedding.Coefficients.NativeOrdinarySchurTransport
-import CriticalEmbedding.Coefficients.NativeFixedValueDirectionField
+import CriticalEmbedding.Coefficients.NativeFixedValueDirectionEval
 import CriticalEmbedding.Coefficients.NativeSignedMarkNeighborhood
 import CriticalEmbedding.Coefficients.NativeMaterialSignedNeighborhood
 
@@ -175,7 +175,7 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
   let C₀ := MarkCompression c hc imm
   let S₀ := CubicKernelCoordinates C₀.ker
   let σ₀ : S₀ := cubicKernelCoordinatesEquiv C₀.ker σ
-  obtain ⟨A,smooth,center,restore,_⟩ := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
+  obtain ⟨A,smooth,center,restore,_⟩ := P.fixed_value_direction_field_eval b width spray c.1 c.2 hc imm hf hflag hsite
   have narrow : Surjective ((rankQNormalBlock (A c ξ)).comp ((A c).comp R.subtypeL)) := by
     rw [center]
     exact (original_schur_normal_onto_iff_rectangular (CmpForms c) C₀ R ξ).mpr onto
@@ -204,7 +204,7 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
       exact P.varyingStressEquiv_self b c.1 c.2 hc imm σ
     rw [back]
     exact positive
-  obtain ⟨angle,fixed,vary⟩ := original_signed_moving_schur_chart A P.rawSource P.raw_submersion.1
+  obtain ⟨angle,fixed,vary⟩ := original_signed_moving_schur_chart_of_eval A P.rawSource P.raw_submersion.1
     c hc smooth ξ K R inside narrow (coefficientPair C₀.ker) σ₀ sign start
   refine ⟨angle,fixed,?_⟩
   filter_upwards [vary] with t ht

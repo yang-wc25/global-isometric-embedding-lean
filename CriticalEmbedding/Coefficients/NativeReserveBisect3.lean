@@ -2,41 +2,45 @@ import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumData
 import CriticalEmbedding.Coefficients.NativeMovingSignedAtlas
 import Lean
 
-open Lean Meta in
+open Lean in
 private partial def walkUnique (e1 e2 : Expr) :
-    StateRefT (Std.HashSet (UInt64 × UInt64) × Std.HashSet String) MetaM Unit := do
+    StateM (Std.HashSet (UInt64 × UInt64) × Std.HashSet String) Unit := do
   if e1 == e2 then return
   let key := (hash e1, hash e2)
   let (vis, _) ← get
   if vis.contains key then return
   modify fun (v, d) => (v.insert key, d)
-  if (← isProof e1) && (← isProof e2) then return
   match e1, e2 with
   | .mdata _ x1, x2 => walkUnique x1 x2
   | x1, .mdata _ x2 => walkUnique x1 x2
   | .app f1 a1, .app f2 a2 =>
     walkUnique f1 f2
     walkUnique a1 a2
-  | .lam n t1 b1 bi, .lam _ t2 b2 _ =>
+  | .lam _ t1 b1 _, .lam _ t2 b2 _ =>
     walkUnique t1 t2
-    withLocalDecl n bi t1 fun x => walkUnique (b1.instantiate1 x) (b2.instantiate1 x)
-  | .forallE n t1 b1 bi, .forallE _ t2 b2 _ =>
+    walkUnique b1 b2
+  | .forallE _ t1 b1 _, .forallE _ t2 b2 _ =>
     walkUnique t1 t2
-    withLocalDecl n bi t1 fun x => walkUnique (b1.instantiate1 x) (b2.instantiate1 x)
+    walkUnique b1 b2
   | .letE n t1 v1 b1 nd1, .letE _ t2 v2 b2 nd2 =>
     if nd1 != nd2 then
       modify fun (v, d) => (v, d.insert s!"LET_NONDEP: {n} {nd1} vs {nd2}")
     walkUnique t1 t2
     walkUnique v1 v2
-    withLetDecl n t1 v1 fun x => walkUnique (b1.instantiate1 x) (b2.instantiate1 x)
+    walkUnique b1 b2
   | _, _ =>
-    let msg := s!"DIFF: ({e1.ctorName}) {e1.getAppFn}  VS  ({e2.ctorName}) {e2.getAppFn}"
-    modify fun (v, d) => (v, d.insert msg)
+    let f1 := e1.getAppFn
+    let f2 := e2.getAppFn
+    let s1 := toString f1
+    let s2 := toString f2
+    if !s1.containsSubstr "_proof_" && !s2.containsSubstr "_proof_" then
+      let msg := s!"DIFF: ({e1.ctorName}) {s1}  VS  ({e2.ctorName}) {s2}"
+      modify fun (v, d) => (v, d.insert msg)
 
-open Lean Meta in
-def bisectCollectUniqueDiffs (e1 e2 : Expr) : MetaM (List String) := do
-  let (_, (_, diffs)) ← (walkUnique e1 e2).run ({}, {})
-  return diffs.toList
+open Lean in
+def bisectCollectUniqueDiffs (e1 e2 : Expr) : List String :=
+  let (_, (_, diffs)) := (walkUnique e1 e2).run ({}, {})
+  diffs.toList
 
 noncomputable section
 set_option cleanup.letToHave false
@@ -220,7 +224,7 @@ theorem bisect3_only_cent
       for (n1, n2) in [(`hl, `htest_hl), (`hball, `htest_hball), (`buy, `htest_buy)] do
         let some d1 := lctx.findFromUserName? n1 | throwError "no {n1}"
         let some d2 := lctx.findFromUserName? n2 | throwError "no {n2}"
-        let diffs ← _root_.bisectCollectUniqueDiffs d1.type d2.type.bindingDomain!
+        let diffs := _root_.bisectCollectUniqueDiffs d1.type d2.type.bindingDomain!
         Lean.logInfo m!"UNIQUE_DIFFS {n1} ({diffs.length}):\n{String.intercalate "\n" diffs}"
     trivial
   exact ⟨ψ,r,l,d₂,dir,cent',a₀,c₀,c₁,radius,gain,ind,pr,pg,low,⟨hl,hball⟩,buy⟩
