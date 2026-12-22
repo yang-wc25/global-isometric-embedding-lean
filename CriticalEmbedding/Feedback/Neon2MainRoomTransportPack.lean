@@ -1583,17 +1583,26 @@ theorem room_subBall_transport_pack_of_trace
                 (ξOf j_r (z, p)) (bRightOf j_r (z, p)) (HOf j_r (z, p)))
               (eb r_i) (eb c_j)) ∧
         (∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
-          ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ) ^ 2 →
           (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
           ∀ p ∈ K_ang, ∀ z ∈ O, closedBall z ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O_big →
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
           let B := U.material site i (q_j 1 p z) z d cut target window
           let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
-          ∀ x ∈ B.body, ∀ u v : E n,
-            ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
-              ForcingJet m_proj obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-                (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+          ∃ B_outer : FixedGaussianMaterial site,
+            B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
+            B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+            (∀ x ∈ B_outer.body, ∀ u v : E n,
+              ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
+                ForcingJet m_proj obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
+                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+            (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
         (∀ z ∈ O, ∀ p ∈ K_ang, (U.mark (q_j 1 p z)).frequency = ξOf j_r (z, p)) := by
     let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
     have hPtMem (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) := hMatch j_r p.2 (hΩinBody p.2 hp.2)

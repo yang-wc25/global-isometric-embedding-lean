@@ -1566,7 +1566,7 @@ theorem exists_room_sourceProjection_price
   obtain ⟨c_ann, hcAnnPos, B_ann, hBannPos, cut_p, hCutP0, hWhitCut⟩ :=
     exists_whitened_cut_stress K_hx (isCompact_compactHessXi n M_H c_pd M_ξ) H_k Prod.snd
       hHkCont continuous_snd.continuousOn (fun q _ => hessVecToSymMatrix_transpose q.1)
-      (fun q hq => compactHessXi_subset_omegaHess n hc hq) j χ compactχ smoothχ plateauχ m N_cut (D₀ + 1)
+      (fun q hq => (compactHessXi_subset_omegaHess n hc hq).1) j χ compactχ smoothχ plateauχ m N_cut (D₀ + 1)
   let C_sym : ℝ := ‖normalMeanStressReader j‖
   let C_main : ℝ := (2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual * ((max 1 wCap) ^ m * Z_st)))
   let C_tail : ℝ := 2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
@@ -1708,7 +1708,7 @@ theorem exists_room_sourceProjection_price
       (fun q hq a => by
         have h1 := (hColJet q hq a).1
         rwa [physicalCoframe_congr_H hHkEq (hessVecToSymMatrix_transpose pk.1)
-          (compactHessXi_subset_omegaHess n hc hHX) hSymm hPos])
+          (compactHessXi_subset_omegaHess n hc hHX).1 hSymm hPos])
     have hCutO : ForcingJet m obs O {x} (observationCut χ (z p) d (cut : ℝ)) cut_p :=
       ⟨hCutUniv.smooth.mono (subset_univ O), hCutUniv.budget.1.mono (subset_univ O), hCutUniv.budget.2⟩
     have hTailO : ForcingJet m obs O {x}
