@@ -1,4 +1,3 @@
-import Lean
 import Mathlib.Algebra.Group.Ext
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
@@ -6,12 +5,13 @@ import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
 (matching `NativeGaussianFullShapeGroup`) and propositional `AddCommGroup`/`Module`
-extensionality so the kernel never compares `ContinuousLinearMap.addCommGroup` against
-`ContinuousLinearMap.toNormedAddCommGroup` definitionally. -/
+extensionality via an explicit first-order predicate `Q` (zero higher-order unification
+and zero definitional comparison of `ContinuousLinearMap.addCommGroup` vs
+`ContinuousLinearMap.toNormedAddCommGroup`). -/
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 300000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 60000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -41,48 +41,6 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-open Lean Elab Tactic Meta in
-elab "kcheck " label:str " => " tac:tactic : tactic => do
-  let g ← getMainGoal
-  let ty ← g.getType
-  let h0 ← IO.getNumHeartbeats
-  let t0 ← IO.monoMsNow
-  logInfo m!"KCHECK_START {label.getString}"
-  focus (evalTactic tac)
-  let h1 ← IO.getNumHeartbeats
-  let t1 ← IO.monoMsNow
-  let val ← instantiateMVars (mkMVar g)
-  let ok ← g.withContext do
-    withTransparency .all do
-      check val
-      let valTy ← inferType val
-      isDefEq valTy ty
-  let h2 ← IO.getNumHeartbeats
-  let t2 ← IO.monoMsNow
-  logInfo m!"KCHECK_END {label.getString}: elab=({(h1-h0)/1000}khb,{t1-t0}ms) kcheck=({(h2-h1)/1000}khb,{t2-t1}ms) ok={ok}"
-
-open Lean Elab Tactic Meta in
-elab "kcheck_abort " label:str " => " tac:tactic : tactic => do
-  let g ← getMainGoal
-  let ty ← g.getType
-  let h0 ← IO.getNumHeartbeats
-  let t0 ← IO.monoMsNow
-  logInfo m!"KCHECK_START {label.getString}"
-  focus (evalTactic tac)
-  let h1 ← IO.getNumHeartbeats
-  let t1 ← IO.monoMsNow
-  let val ← instantiateMVars (mkMVar g)
-  let ok ← g.withContext do
-    withTransparency .all do
-      check val
-      let valTy ← inferType val
-      isDefEq valTy ty
-  let h2 ← IO.getNumHeartbeats
-  let t2 ← IO.monoMsNow
-  logInfo m!"KCHECK_END {label.getString}: elab=({(h1-h0)/1000}khb,{t1-t0}ms) kcheck=({(h2-h1)/1000}khb,{t2-t1}ms) ok={ok}"
-  setGoals []
-  throwError "KCHECK_ALL_OK"
-
 private theorem addCommGroup_eq_of_add {Y : Type*} {G₁ G₂ : AddCommGroup Y}
     (hadd : ∀ x y : Y, @HAdd.hAdd Y Y Y (@instHAdd Y G₁.toAdd) x y =
                        @HAdd.hAdd Y Y Y (@instHAdd Y G₂.toAdd) x y) : G₁ = G₂ := by
@@ -102,90 +60,38 @@ private theorem module_heq_of_smul {Y : Type*}
   ext r y
   exact hsmul r y
 
-private theorem mem_pred_heq.{u, v} {α₁ α₂ : Type u} {γ₁ γ₂ : Type v}
-    {inst₁ : Membership α₁ γ₁} {inst₂ : Membership α₂ γ₂} {s₁ : γ₁} {s₂ : γ₂}
-    (hα : α₁ = α₂) (hγ : γ₁ = γ₂) (hinst : HEq inst₁ inst₂) (hs : HEq s₁ s₂) :
-    HEq (fun x : α₁ => @Membership.mem α₁ γ₁ inst₁ s₁ x)
-        (fun x : α₂ => @Membership.mem α₂ γ₂ inst₂ s₂ x) := by
-  subst hα; subst hγ; cases eq_of_heq hinst; cases eq_of_heq hs; rfl
-
-private theorem subtype_val_heq.{u} {α₁ α₂ : Type u} {P₁ : α₁ → Prop} {P₂ : α₂ → Prop}
-    {a₁ : Subtype P₁} {a₂ : Subtype P₂}
-    (hα : α₁ = α₂) (hP : HEq P₁ P₂) (ha : HEq a₁ a₂) :
-    HEq a₁.val a₂.val := by
-  subst hα; cases eq_of_heq hP; cases eq_of_heq ha; rfl
-
-private theorem frame_item_heq.{u, v, w, uA, uB, uC}
-    {α : Type u} {β : Type v} {P : α → β → Prop} {γ : Sort w}
-    {Y : γ → Type uA} {B : ∀ a b, P a b → γ → Type uB} {C : ∀ a b, P a b → γ → Type uC}
-    {MY : ∀ c, AddCommMonoid (Y c)} {ModY : ∀ c, @Module ℝ (Y c) _ (MY c)}
-    {MB : ∀ a b h c, AddCommMonoid (B a b h c)}
-    {MC : ∀ a b h c, AddCommMonoid (C a b h c)}
-    {ModB : ∀ a b h c, @Module ℝ (B a b h c) _ (MB a b h c)}
-    {ModC : ∀ a b h c, @Module ℝ (C a b h c) _ (MC a b h c)}
-    (f_nat : ∀ a b (h : P a b) (c : γ), @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _
-      (B a b h c) (C a b h c) (MB a b h c) (MC a b h c) (ModB a b h c) (ModC a b h c))
-    (f_var : ∀ a b (h : P a b) (c : γ), @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _
-      (Y c) (B a b h c) (MY c) (MB a b h c) (ModY c) (ModB a b h c))
-    {c : γ}
-    {G₁ G₂ : AddCommGroup (Y c)}
-    {M₁ : @Module ℝ (Y c) _ G₁.toAddCommMonoid}
-    {M₂ : @Module ℝ (Y c) _ G₂.toAddCommMonoid}
-    {F₁ : @Module.Finite ℝ (Y c) _ G₁.toAddCommMonoid M₁}
-    {F₂ : @Module.Finite ℝ (Y c) _ G₂.toAddCommMonoid M₂}
-    {w₁ : (α × β) × @CubicKernelCoordinates (Y c) G₁ M₁}
-    {w₂ : (α × β) × @CubicKernelCoordinates (Y c) G₂ M₂}
-    {h₁ : P w₁.1.1 w₁.1.2} {h₂ : P w₂.1.1 w₂.1.2}
-    {x₁ : @CubicKernelCoordinates (Y c) G₁ M₁}
-    {x₂ : @CubicKernelCoordinates (Y c) G₂ M₂}
-    (hadd : ∀ x y : Y c, @HAdd.hAdd (Y c) (Y c) (Y c) (@instHAdd (Y c) G₁.toAdd) x y =
-                         @HAdd.hAdd (Y c) (Y c) (Y c) (@instHAdd (Y c) G₂.toAdd) x y)
-    (hsmul : ∀ (r : ℝ) (y : Y c),
-      @HSMul.hSMul ℝ (Y c) (Y c) (@instHSMul ℝ (Y c) M₁.toSMul) r y =
-      @HSMul.hSMul ℝ (Y c) (Y c) (@instHSMul ℝ (Y c) M₂.toSMul) r y)
-    (hw : HEq w₁ w₂) (hx : HEq x₁ x₂) :
-    HEq (f_nat w₁.1.1 w₁.1.2 h₁ c (f_var w₁.1.1 w₁.1.2 h₁ c ((@cubicKernelCoordinatesEquiv (Y c) G₁ M₁ F₁).symm x₁)))
-        (f_nat w₂.1.1 w₂.1.2 h₂ c (f_var w₂.1.1 w₂.1.2 h₂ c ((@cubicKernelCoordinatesEquiv (Y c) G₂ M₂ F₂).symm x₂))) := by
+private theorem left_energy_cast_aux.{u, v, w}
+    {A : Type u} {P : A → Prop} {Y : Type v} {Idx : Type w}
+    (Q : ∀ p : A, P p → (Idx → Y) → ℝ)
+    {G₁ G₂ : AddCommGroup Y}
+    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
+    {F₁ : @Module.Finite ℝ Y _ G₁.toAddCommMonoid M₁}
+    {F₂ : @Module.Finite ℝ Y _ G₂.toAddCommMonoid M₂}
+    {w₁ : A × @CubicKernelCoordinates Y G₁ M₁}
+    {w₂ : A × @CubicKernelCoordinates Y G₂ M₂}
+    {h₁ : P w₁.1} {h₂ : P w₂.1}
+    {l₁ : Idx → @CubicKernelCoordinates Y G₁ M₁}
+    {l₂ : Idx → @CubicKernelCoordinates Y G₂ M₂}
+    {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (hadd : ∀ x y : Y, @HAdd.hAdd Y Y Y (@instHAdd Y G₁.toAdd) x y =
+                       @HAdd.hAdd Y Y Y (@instHAdd Y G₂.toAdd) x y)
+    (hsmul : ∀ (r : ℝ) (y : Y),
+      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₁.toSMul) r y =
+      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₂.toSMul) r y)
+    (hw : HEq w₁ w₂) (hl : ∀ i, HEq (l₁ i) (l₂ i))
+    (hsrc : a₀ ≤ Q w₁.1 h₁ (fun i => (@cubicKernelCoordinatesEquiv Y G₁ M₁ F₁).symm (l₁ i))) :
+    κ ≤ Q w₂.1 h₂ (fun i => (@cubicKernelCoordinatesEquiv Y G₂ M₂ F₂).symm (l₂ i)) := by
   have hG : G₁ = G₂ := addCommGroup_eq_of_add hadd
   have hM : HEq M₁ M₂ := module_heq_of_smul hG hsmul
   subst hG
-  cases eq_of_heq hM
-  cases eq_of_heq hw
-  cases eq_of_heq hx
-  rfl
-
-private theorem bilin_sum_mono.{z, u, v, w} {Idx : Type z}
-    {FI₁ FI₂ : Fintype Idx}
-    {V₁ V₂ : Type u}
-    {F₁ F₂ : Type v} {G₁ G₂ : Type w}
-    {instA₁ : DFunLike F₁ V₁ (fun _ => G₁)} {instA₂ : DFunLike F₂ V₂ (fun _ => G₂)}
-    {instB₁ : DFunLike G₁ V₁ (fun _ => ℝ)} {instB₂ : DFunLike G₂ V₂ (fun _ => ℝ)}
-    {M₁ : AddCommMonoid V₁} {M₂ : AddCommMonoid V₂}
-    {S₁ : HSMul ℝ V₁ V₁} {S₂ : HSMul ℝ V₂ V₂}
-    {b₁ : F₁} {b₂ : F₂}
-    (t : Idx → ℝ) {f₁ : Idx → V₁} {f₂ : Idx → V₂}
-    (hFI : FI₁ = FI₂) (hV : V₁ = V₂) (hF : F₁ = F₂) (hG : G₁ = G₂)
-    (hA : HEq instA₁ instA₂) (hB : HEq instB₁ instB₂)
-    (hM : HEq M₁ M₂) (hS : HEq S₁ S₂)
-    (hb : HEq b₁ b₂) (hf : ∀ i, HEq (f₁ i) (f₂ i))
-    {κ a₀ : ℝ} (hle : κ ≤ a₀)
-    (h : a₀ ≤ @DFunLike.coe G₁ V₁ (fun _ => ℝ) instB₁
-                (@DFunLike.coe F₁ V₁ (fun _ => G₁) instA₁ b₁
-                  (@Finset.sum Idx V₁ M₁ (@Finset.univ Idx FI₁) (fun i => @HSMul.hSMul ℝ V₁ V₁ S₁ (t i) (f₁ i))))
-                (@Finset.sum Idx V₁ M₁ (@Finset.univ Idx FI₁) (fun i => @HSMul.hSMul ℝ V₁ V₁ S₁ (t i) (f₁ i)))) :
-    κ ≤ @DFunLike.coe G₂ V₂ (fun _ => ℝ) instB₂
-          (@DFunLike.coe F₂ V₂ (fun _ => G₂) instA₂ b₂
-            (@Finset.sum Idx V₂ M₂ (@Finset.univ Idx FI₂) (fun i => @HSMul.hSMul ℝ V₂ V₂ S₂ (t i) (f₂ i))))
-          (@Finset.sum Idx V₂ M₂ (@Finset.univ Idx FI₂) (fun i => @HSMul.hSMul ℝ V₂ V₂ S₂ (t i) (f₂ i))) := by
-  subst hFI; subst hV; subst hF; subst hG
-  cases eq_of_heq hA
-  cases eq_of_heq hB
-  cases eq_of_heq hM
-  cases eq_of_heq hS
-  cases eq_of_heq hb
-  have hfeq : f₁ = f₂ := funext fun i => eq_of_heq (hf i)
-  subst hfeq
-  exact hle.trans h
+  have hMeq : M₁ = M₂ := eq_of_heq hM
+  subst hMeq
+  have hweq : w₁ = w₂ := eq_of_heq hw
+  subst hweq
+  have hleq : l₁ = l₂ := funext fun i => eq_of_heq (hl i)
+  subst hleq
+  exact hle.trans hsrc
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -308,31 +214,17 @@ theorem paid_room_core_from_group_norms
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
-      have hsrc := sp.2.1 t ht
-      kcheck_abort "WHOLE_6" => (
-        refine bilin_sum_mono t ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hle hsrc
-        · kcheck "hFI" => exact rfl
-        · kcheck "hV" => exact rfl
-        · kcheck "hF" => exact rfl
-        · kcheck "hG" => exact rfl
-        · kcheck "hA" => exact HEq.rfl
-        · kcheck "hB" => exact HEq.rfl
-        · kcheck "hM" => exact HEq.rfl
-        · kcheck "hS" => exact HEq.rfl
-        · kcheck "hb" => exact HEq.rfl
-        · intro i
-          refine subtype_val_heq ?_ (mem_pred_heq ?_ ?_ ?_ ?_) ?_
-          · kcheck "hα0" => exact rfl
-          · kcheck "hmα" => exact rfl
-          · kcheck "hmγ" => exact rfl
-          · kcheck "hminst" => exact HEq.rfl
-          · kcheck "hms" => exact HEq.rfl
-          · kcheck "FRAME_ITEM" => (
-              refine frame_item_heq (P.nativeStressAtMark b) (P.varyingStressEquiv b q a ha) ?_ ?_ ?_ ?_
-              · kcheck "hadd" => (intro x y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)))
-              · kcheck "hsmul" => (intro r y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)))
-              · kcheck "hw" => exact HEq.rfl
-              · kcheck "hx" => exact HEq.rfl)),
+      let Q : ∀ p : Parameter × ChartSpace, p ∈ P.rawSource →
+          (Fin (n / (17 * 96)) × Fin 96 → (Cmp P q a ha imm).ker) → ℝ :=
+        fun p hp u =>
+          stressMetricForm g (sprayMark width.le (μ p.2)).1
+            (∑ i, t i • (P.nativeStressAtMark b p.1 p.2 hp imm
+              (P.varyingStressEquiv b q a ha p.1 p.2 hp imm (u i))).val)
+            (∑ i, t i • (P.nativeStressAtMark b p.1 p.2 hp imm
+              (P.varyingStressEquiv b q a ha p.1 p.2 hp imm (u i))).val)
+      refine left_energy_cast_aux Q hle ?_ ?_ HEq.rfl (fun _ => HEq.rfl) (sp.2.1 t ht)
+      · intro x y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl))
+      · intro r y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
