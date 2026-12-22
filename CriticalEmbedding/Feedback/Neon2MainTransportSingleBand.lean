@@ -267,8 +267,9 @@ theorem fixedGaussianMaterial_scaled_hermitian_tensor [T2Space M] [Fintype «ι�
          inner ℝ (mfderiv IM IY (c • B.onManifold B.nativeImag) x v₁)
                  (mfderiv IM IY (c • B.onManifold B.nativeImag) x v₂)) = 0
     rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
-    simp only [mfderiv_const, ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply,
-      inner_zero_left, add_zero, mul_zero]
+    simp only [mfderiv_const, ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply]
+    change (1 / 2 : ℝ) * (inner ℝ (0 : Y) (0 : Y) + inner ℝ (0 : Y) (0 : Y)) = 0
+    simp
   have hFields := growingPrimary_material_fields (U.mark m) χ compactχ smoothχ coord (fun _ => 0) powers
     site s center d ρ_cut target window
   have hEval (x : X) (hx : x ∈ B.chart.target) (u v : X) :
@@ -372,7 +373,7 @@ theorem matToBilin_opNorm_le_one (n : ℕ) : ‖matToBilin n‖ ≤ 1 := by
       simp only [uv, WithLp.ofLp_toLp, Real.norm_eq_abs, sq_abs]; ring
     nlinarith [norm_nonneg uv, mul_nonneg (norm_nonneg u) (norm_nonneg v)]
   rw [hInner]
-  exact (abs_real_inner_le_norm M uv).trans_eq (by rw [huvNorm])
+  exact (abs_real_inner_le_norm M uv).trans_eq (by rw [huvNorm]; ring)
 
 /-- Convert basis-entrywise `(i, j : Fin n)` scalar `WeightedJetBound`s into a `ChartForm X`
 `WeightedJetBound` with explicit factor `(n : ℝ) ^ 2`! -/
