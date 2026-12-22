@@ -51,6 +51,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 80000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -77,7 +78,11 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance fwDualNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) := inferInstance
+private local instance fwDualSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance fwFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance fwFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
@@ -87,7 +92,7 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 
 section RawHessianAndSynthesis
 
-variable {«ι» M : Type*} {n k : ℕ} {S : Type*}
+variable {«ι» M : Type*} {n k : ℕ} {S : Type}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 
@@ -1352,26 +1357,26 @@ private lemma scaledGaussianHermitianTensor_chart_eval
   intro y Are Aim
   have hChartAtlas : B.chart ∈ IsManifold.maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart B.source) _ _
-  have hReSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeReal) := contMDiff_const.smul B.real_spec.1
-  have hImSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeImag) := contMDiff_const.smul B.imag_spec.1
+  have hReSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeReal) :=
+    (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B.real_spec.1
+  have hImSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeImag) :=
+    (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B.imag_spec.1
   have hReEq : (c • B.onManifold B.nativeReal) ∘ (B.chart.symm : X → M) =ᶠ[𝓝 x] (c • B.nativeReal) := by
     filter_upwards [B.real_spec.2.2 x hx] with t ht
-    change c • B.onManifold B.nativeReal (B.chart.symm t) = c • B.nativeReal t; rw [ht]
+    exact congrArg (c • ·) ht
   have hImEq : (c • B.onManifold B.nativeImag) ∘ (B.chart.symm : X → M) =ᶠ[𝓝 x] (c • B.nativeImag) := by
     filter_upwards [B.imag_spec.2.2 x hx] with t ht
-    change c • B.onManifold B.nativeImag (B.chart.symm t) = c • B.nativeImag t; rw [ht]
+    exact congrArg (c • ·) ht
   have hVRe (w : X) :
       actualVelocity (I := IM) (c • B.onManifold B.nativeReal) (B.chart.symm x) (inverseChartTangent B.chart x w) =
-        c • fderiv ℝ B.nativeReal x w := by
-    rw [← fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hReSm.contMDiffAt.mdifferentiableAt (by simp)),
-      hReEq.fderiv_eq, fderiv_const_smul (B.native_regular.1.contDiffAt.differentiableAt (by simp))]
-    rfl
+        c • fderiv ℝ B.nativeReal x w :=
+    (fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hReSm.contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+      (by rw [hReEq.fderiv_eq, fderiv_const_smul (B.native_regular.1.contDiffAt.differentiableAt (by simp))]; rfl)
   have hVIm (w : X) :
       actualVelocity (I := IM) (c • B.onManifold B.nativeImag) (B.chart.symm x) (inverseChartTangent B.chart x w) =
-        c • fderiv ℝ B.nativeImag x w := by
-    rw [← fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hImSm.contMDiffAt.mdifferentiableAt (by simp)),
-      hImEq.fderiv_eq, fderiv_const_smul (B.native_regular.2.contDiffAt.differentiableAt (by simp))]
-    rfl
+        c • fderiv ℝ B.nativeImag x w :=
+    (fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hImSm.contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+      (by rw [hImEq.fderiv_eq, fderiv_const_smul (B.native_regular.2.contDiffAt.differentiableAt (by simp))]; rfl)
   have hxEq : B.center + (B.width : ℝ) • y = x := by
     dsimp only [y, GaussianPrimary.offset]
     rw [smul_smul, mul_inv_cancel₀ B.width.property.ne', one_smul, add_sub_cancel]
@@ -1498,8 +1503,10 @@ theorem outerWave_hermitian_diff_jet
       (inducedMetric (I := IM) (c • B'.onManifold B'.nativeReal) +
        inducedMetric (I := IM) (c • B'.onManifold B'.nativeImag)))) B.chart.target
     rw [chartTensorField_smul, chartTensorField_add]
-    have h1 := (contMDiff_const.smul B'.real_spec.1 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeReal))
-    have h2 := (contMDiff_const.smul B'.imag_spec.1 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeImag))
+    have h1 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeReal) :=
+      (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B'.real_spec.1
+    have h2 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeImag) :=
+      (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B'.imag_spec.1
     exact (((h1.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hAtlas)).contDiffOn.fderiv_of_isOpen
       B.chart.open_target (m := ∞) (by simp) |> nativeGram_contDiffOn).congr (fun z hz => by
         ext u v
