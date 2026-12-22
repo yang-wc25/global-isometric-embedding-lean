@@ -240,40 +240,52 @@ private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
           let as := args1.extract firstDiff args1.size
           let bs := args2.extract firstDiff args2.size
           let m := as.size
-          let mut hs : Array Expr := Array.mkEmpty m
-          for j in [:m] do
-            hs := hs.push (← mkHEqStruct ctx as[j]! bs[j]!)
-          let tBase0 ← IO.monoMsNow
           let baseTy ← inferType base
-          let prf ← forallBoundedTelescope baseTy (some m) fun xs ret => do
+          let (keptIdxs, prf) ← forallBoundedTelescope baseTy (some m) fun xs ret => do
             if xs.size != m then
               throwError "forallBoundedTelescope short: {xs.size} != {m} for {headTag a}"
-            let tBase1 ← IO.monoMsNow
-            if tBase1 - tBase0 > 500 then
-              logInfo m!"SLOW_TELE ({tBase1 - tBase0} ms) for {headTag a} m={m} firstDiff={firstDiff}"
-            let mut uArr : Array Level := Array.mkEmpty m
-            let mut axArr : Array Expr := Array.mkEmpty m
-            let mut abArr : Array Expr := Array.mkEmpty m
+            let mut kept : Array Nat := #[]
+            let mut keptFVars : Array FVarId := #[]
+            let mut fixedXs : Array Expr := #[]
+            let mut fixedBs : Array Expr := #[]
+            let mut uArr : Array Level := #[]
+            let mut axArr : Array Expr := #[]
+            let mut abArr : Array Expr := #[]
             for j in [:m] do
-              let ax ← inferType xs[j]!
-              uArr := uArr.push (← getLevel ax)
-              axArr := axArr.push ax
-              abArr := abArr.push (ax.replaceFVars (xs.extract 0 j) (bs.extract 0 j))
-            let uRet ← getLevel ret
-            let retB := ret.replaceFVars xs bs
-            let lhsX := mkAppN base xs
+              let axRaw ← inferType xs[j]!
+              let ax := axRaw.replaceFVars fixedXs fixedBs
+              let depOnKept := !keptFVars.isEmpty && ax.hasAnyFVar (fun fv => keptFVars.contains fv)
+              if as[j]! == bs[j]! && !depOnKept then
+                fixedXs := fixedXs.push xs[j]!
+                fixedBs := fixedBs.push bs[j]!
+              else
+                let kXs := kept.map fun idx => xs[idx]!
+                let kBs := kept.map fun idx => bs[idx]!
+                kept := kept.push j
+                keptFVars := keptFVars.push xs[j]!.fvarId!
+                uArr := uArr.push (← getLevel ax)
+                axArr := axArr.push ax
+                abArr := abArr.push (ax.replaceFVars kXs kBs)
+            let k := kept.size
+            let kXs := kept.map fun idx => xs[idx]!
+            let kBs := kept.map fun idx => bs[idx]!
+            let retFixed := ret.replaceFVars fixedXs fixedBs
+            let uRet ← getLevel retFixed
+            let retB := retFixed.replaceFVars kXs kBs
+            let lhsX := (mkAppN base xs).replaceFVars fixedXs fixedBs
             let rhsB := mkAppN base bs
-            let mut propX := mkApp4 (mkConst ``HEq [uRet]) ret lhsX retB rhsB
+            let mut propX := mkApp4 (mkConst ``HEq [uRet]) retFixed lhsX retB rhsB
             let mut curPrf := mkApp2 (mkConst ``HEq.refl [uRet]) retB rhsB
-            for rev in [:m] do
-              let j := m - 1 - rev
-              let u := uArr[j]!
-              let ax := axArr[j]!
-              let ab := abArr[j]!
+            for rev in [:k] do
+              let p := k - 1 - rev
+              let j := kept[p]!
+              let u := uArr[p]!
+              let ax := axArr[p]!
+              let ab := abArr[p]!
               let bj := bs[j]!
-              let xsPre := xs.extract 0 j
-              let bsPre := bs.extract 0 j
-              let pjBody := (propX.replaceFVars xsPre bsPre).abstract #[xs[j]!]
+              let kXsPre := kXs.extract 0 p
+              let kBsPre := kBs.extract 0 p
+              let pjBody := (propX.replaceFVars kXsPre kBsPre).abstract #[xs[j]!]
               let pj := Expr.lam `z ab pjBody .default
               let hzTy := mkApp4 (mkConst ``HEq [u]) ab (.bvar 0) ab bj
               let eqTerm := mkApp4 (mkConst ``eq_of_heq [u]) ab (.bvar 1) bj (.bvar 0)
@@ -282,11 +294,11 @@ private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
               let hxTyX := mkApp4 (mkConst ``HEq [u]) ax (.bvar 0) ab bj
               let propShifted := (propX.abstract #[xs[j]!]).liftLooseBVars 0 1
               propX := Expr.forallE `x ax (Expr.forallE `hx hxTyX propShifted .default) .default
-            return curPrf
-          let mut callArgs : Array Expr := Array.mkEmpty (2 * m)
-          for j in [:m] do
+            return (kept, curPrf)
+          let mut callArgs : Array Expr := Array.mkEmpty (2 * keptIdxs.size)
+          for j in keptIdxs do
             callArgs := callArgs.push as[j]!
-            callArgs := callArgs.push hs[j]!
+            callArgs := callArgs.push (← mkHEqStruct ctx as[j]! bs[j]!)
           pure (mkAppN prf callArgs)
       else if let some hf := ctx.findEnv? fn1 fn2 then
         if args1.size == args2.size then
