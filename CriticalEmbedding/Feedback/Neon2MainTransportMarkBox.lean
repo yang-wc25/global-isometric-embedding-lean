@@ -273,7 +273,7 @@ private lemma univ_markedReceiverRow_smul_C {Z : Type*}
     · exact h1
     · exact h2
   refine hVec _ _ _ _ _ _ ?_ ?_ ?_
-  · rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+  · simp only [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
   · rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [Finset.mul_sum]
@@ -445,7 +445,7 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
       let pr : E (criticalDim n) →L[ℝ] ℝ := EuclideanSpace.proj a
       have hComp := pr.iteratedFDeriv_comp_left (f := f_vec) hAt (i := kOrd) (by simp)
       have hOp : ‖pr‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-        simpa only [one_mul] using PiLp.norm_apply_le v a
+        dsimp only [pr]; rw [one_mul]; exact PiLp.norm_apply_le v a
       have hLe : ‖iteratedFDeriv ℝ kOrd (fun y => (f_vec y) a) (z p)‖ ≤ ‖iteratedFDeriv ℝ kOrd f_vec (z p)‖ := by
         change ‖iteratedFDeriv ℝ kOrd (pr ∘ f_vec) (z p)‖ ≤ _
         rw [hComp]
