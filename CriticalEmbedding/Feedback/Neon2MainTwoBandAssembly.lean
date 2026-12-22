@@ -288,7 +288,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     (hSampEq :
       let m₀ := stageNextGrade r
       let depthG := nativeGridFeedbackDepth n r
-      let cmp := original_charged_chart_displacement A windows.geometry
+      let cmp := original_charged_chart_displacement_near A windows.geometry
       let A_cmp := cmp.choose_spec.2.choose
       let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
       let L_cnt := twoBandStageACountLoss n r dv c_exp
@@ -314,7 +314,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     -- Amplitude entry limit
     (hAmpLim :
       let m₀ := stageNextGrade r
-      let cmp := original_charged_chart_displacement A windows.geometry
+      let cmp := original_charged_chart_displacement_near A windows.geometry
       let A_cmp := cmp.choose_spec.2.choose
       let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
       let L_cnt := twoBandStageACountLoss n r dv c_exp
@@ -453,12 +453,12 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     (hOrd2 : twoBandStageAReqRowOrd.{uM, uHost} n r M S₀ (twoBandStageAPar n r dv c_exp) floor cap_ang hfloor hcap_ang 2 grade_hi_2 0 + 1 ≤ ord)
     (R_hit : ℝ)
     (hRhit0 :
-      let cmp := original_charged_chart_displacement A windows.geometry
+      let cmp := original_charged_chart_displacement_near A windows.geometry
       let A_cmp := cmp.choose_spec.2.choose
       ((2 * A_cmp * (A_cmp + 1) + 2) * (twoBandHarmCoeff n A_cmp : ℝ) + Real.sqrt (n : ℝ)) *
         Real.sqrt (p.amplitude ^ blockExponent r) * p.amplitude ^ (-par.β) ≤ R_hit)
     (hRhit1 :
-      let cmp := original_charged_chart_displacement A windows.geometry
+      let cmp := original_charged_chart_displacement_near A windows.geometry
       let A_cmp := cmp.choose_spec.2.choose
       (2 * A_cmp + 3) * Real.sqrt (n : ℝ) * Real.sqrt (p.amplitude ^ blockExponent r) ≤ R_hit)
     (hRhitCross : ((n : ℝ) + 1) * Real.sqrt (p.amplitude ^ blockExponent r) ≤ R_hit)
@@ -593,7 +593,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     (hCovUcnt : coverU.countRate ≤ C_cnt)
     (hCovUloss : coverU.loss = ((n : ℝ≥0) * 2) * ⟨par.β, par.beta_pos.le⟩)
     (hCntSumLe :
-      let cmp := original_charged_chart_displacement A windows.geometry
+      let cmp := original_charged_chart_displacement_near A windows.geometry
       let A_cmp := cmp.choose_spec.2.choose
       let hA1 : 1 ≤ A_cmp := cmp.choose_spec.2.choose_spec.1
       band0EnlargedPaletteCoeff (n := n) M L A_cmp (zero_le_one.trans hA1) sheets₀ slots₀ +
@@ -664,7 +664,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       let site := reachedMixedPhysicalSite A B centers s hs g Fstar smooth μ hμ hμ₁ r par p windows
       let m₀ := stageNextGrade r
       let depthG := nativeGridFeedbackDepth n r
-      let cmp := original_charged_chart_displacement A windows.geometry
+      let cmp := original_charged_chart_displacement_near A windows.geometry
       let A_cmp := cmp.choose_spec.2.choose
       let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
       let L_cnt := twoBandStageACountLoss n r dv c_exp
@@ -753,7 +753,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     -- Acyclic 3-stage Weighted-Hermite & collar bundle from `exists_threeStage_weighted_solves_and_caps`
     (hStageC :
       let site := reachedMixedPhysicalSite A B centers s hs g Fstar smooth μ hμ hμ₁ r par p windows
-      let cmp := original_charged_chart_displacement A windows.geometry
+      let cmp := original_charged_chart_displacement_near A windows.geometry
       let δ_cmp := cmp.choose
       let A_cmp := cmp.choose_spec.2.choose
       let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
@@ -995,7 +995,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
   -- Abbreviations matching `physicalQuarticPacketSolve_of_twoBand_attenuated_driven`
   let m₀ := stageNextGrade r
   let depthₛ := nativeGridFeedbackDepth n r
-  let cmp := original_charged_chart_displacement A windows.geometry
+  let cmp := original_charged_chart_displacement_near A windows.geometry
   let δ_cmp := cmp.choose
   let A_cmp := cmp.choose_spec.2.choose
   have hA1 : 1 ≤ A_cmp := cmp.choose_spec.2.choose_spec.1

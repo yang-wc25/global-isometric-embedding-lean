@@ -924,7 +924,7 @@ theorem exists_stage_twoBand_closure_pack
       hcG hG₀ hG₀ hRrow₂NN hIrow0 zero_le_one hM0NN hγ hSlow2NN hcSubPos hcSubHalf hcGapPos hMHpos hcUPos
       hCbkRatPack
   -- 3. Pre-state W2 carrier oracle, enlarged-support germ oracle, Joint-LLL cap & spatial-Lip cap
-  let cmp := original_charged_chart_displacement atlas geometry
+  let cmp := original_charged_chart_displacement_near atlas geometry
   let A_cmp := cmp.choose_spec.2.choose
   have hA1 : 1 ≤ A_cmp := cmp.choose_spec.2.choose_spec.1
   let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
