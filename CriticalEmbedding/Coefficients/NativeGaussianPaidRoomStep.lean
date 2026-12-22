@@ -1,8 +1,10 @@
 import CriticalEmbedding.Coefficients.NativeGaussianPaidRoomCore
+import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
+import CriticalEmbedding.Coefficients.NativeGaussianCoreJets
 
-/-! Step 1 of `OriginalGaussianNeighborhoodAt.paid_room`: convert the matrix
-rank/independence witness at `w0` into an open `Metric.closedBall` in
-`gaussianSuccessWindow v` around `P.continuedGaussianTarget`. -/
+/-! Assemble a `PaidGaussianRoom` directly from the unpacked witness fields of
+`OriginalGaussianNeighborhoodAt` (avoiding 15-deep `Exists.elim` motives around
+the heavy smooth/compact/jet steps). -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -74,6 +76,11 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
   (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → (ReferenceAmbient n)}
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Marks" => PaidMark n M lo hi
+local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 
 open CategoryTheory
 open scoped Manifold
@@ -106,8 +113,8 @@ private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
 local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation:max "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
-local notation:max "Stable" ord:arg radius:arg B:arg imm:arg q:arg sign:arg y:arg => OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds ε δ C code
-  ord radius B imm q sign y
+local notation:max "Room" ord:arg radius:arg B:arg imm:arg q:arg sign:arg order:arg O:arg κ:arg price:arg => PaidGaussianRoom b «D» raw z m ρ sf θ d ds ε δ C code
+  g ord radius B imm q sign order O κ price
 
 attribute [local irreducible]
   MaterialKernelPatch.markTensorEquiv
@@ -124,44 +131,78 @@ attribute [local irreducible]
   intrinsicTerminalSchur originalGaussianBasis originalGaussianTangent completeOutputOrder
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   MaterialKernelPatch.continuedGaussianTarget
+  MaterialKernelPatch.RawSignedProgram.gaussianProduct
+  MaterialKernelPatch.RawSignedProgram.gaussianJetBounds
+  MaterialKernelPatch.RawSignedProgram.floorAt
   SmallEndpoint.weak
   NativePhysicalSprayAt
   originalIntegerHeld terminalSolvedScalars
 
-theorem paid_room_step_ball
-    {ord : lo ≤ hi} (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+theorem paid_room_for_witness
+    (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
     (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q : Parameter) (sign : ℝ)
-    (y : Moving radius B) (stable : Stable ord radius B imm q sign y) :
-    ∃ (μ : ChartSpace → UnitMark) (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-      (a : ChartSpace) (ha : (q,a) ∈ P.rawSource)
-      (onto : Surjective (Cmp P q a ha imm)) (τ : (Cmp P q a ha imm).ker)
-      (plane : Submodule ℝ (Model →L[ℝ] ℝ)) (piv : Fin (Module.finrank ℝ (Model →L[ℝ] ℝ))),
-      Module.finrank ℝ plane = n / 9 ∧
-      ∃ (F : RegularSignedGroupFamily (X := Model →L[ℝ] ℝ) (E := Fin (n-1) → ℝ) (J := Label)
-          (materialCubicHeld (P.cubicOperator b (SiteAt P q a))) (Cmp P q a ha imm) onto τ sign plane
-          (Submodule.span ℝ (Set.range (P.cubicBeta (SiteAt P q a)))) (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv)
-          (P.cubicBeta (SiteAt P q a)) (P.cubicMask (SiteAt P q a)) n)
-        (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign)
-          (plane := plane) (pivot := originalMaterialPivot (X := Model →L[ℝ] ℝ) piv) F)
-        (w0 : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker)
-        (j : Fin (n / (17 * 96))) (v : Fin 96 → ℝ) (r : ℝ),
-        (w0.1.val, w0.2) ∈ L.region ∧ P.movingStressMarkMap b q a ha imm w0 = y ∧ 0 < r ∧
-        Metric.closedBall
-          (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j) r
-          ⊆ gaussianSuccessWindow v ∧
-        ∃ V : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker),
-          IsOpen V ∧ (w0.1.val, w0.2) ∈ V ∧ V ⊆ L.region ∧
-          ∀ t' ∈ V, ∃ hx : t'.1 ∈ P.rawSource,
-            let s'' := SiteAt P t'.1.1 t'.1.2
-            let W'' := materialCubicHeld (P.cubicOperator b s'')
-            let C'' := Cmp P t'.1.1 t'.1.2 hx imm
-            Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j t')) ∧
-            Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j t')) := by
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : Marks,Surjective (Hold k))
+    (order : ℕ) (y : Moving radius B)
+    (μ : ChartSpace → UnitMark)
+    (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B μ)
+    (a : ChartSpace) (ha : (q,a) ∈ P.rawSource)
+    (onto : Surjective (Cmp P q a ha imm)) (τ : (Cmp P q a ha imm).ker)
+    (plane : Submodule ℝ (Model →L[ℝ] ℝ)) (piv : Fin (Module.finrank ℝ (Model →L[ℝ] ℝ)))
+    (dim : Module.finrank ℝ plane = n / 9)
+    (F : RegularSignedGroupFamily (X := Model →L[ℝ] ℝ) (E := Fin (n-1) → ℝ) (J := Label)
+      (materialCubicHeld (P.cubicOperator b (SiteAt P q a))) (Cmp P q a ha imm) onto τ sign plane
+      (Submodule.span ℝ (Set.range (P.cubicBeta (SiteAt P q a)))) (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv)
+      (P.cubicBeta (SiteAt P q a)) (P.cubicMask (SiteAt P q a)) n)
+    (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign)
+      (plane := plane) (pivot := originalMaterialPivot (X := Model →L[ℝ] ℝ) piv) F)
+    (w0 : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker)
+    (h0 : (w0.1.val, w0.2) ∈ L.region)
+    (hit : P.movingStressMarkMap b q a ha imm w0 = y)
+    (j : Fin (n / (17 * 96)))
+    (rank : 9 ≤ ((phaseRowGram
+      (columnsOfRealImag ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).1 0)
+                         ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).1 1))
+      (columnsOfRealImag ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).2 0)
+                         ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).2 1))).map Complex.re).rank)
+    (ind : ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun k =>
+      physicalReadingForms
+        (columnsOfRealImag ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).1 0)
+                           ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).1 1))
+        (columnsOfRealImag ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).2 0)
+                           ((L.gaussianMatrices b P Names (NB imm μ) (TC μ) (w0.1.val, w0.2) j).2 1)) k v))
+    (V : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker))
+    (opV : IsOpen V) (atV : (w0.1.val, w0.2) ∈ V) (inReg : V ⊆ L.region)
+    (schur : ∀ t' ∈ V, ∃ hx : t'.1 ∈ P.rawSource,
+      let s'' := SiteAt P t'.1.1 t'.1.2
+      let W'' := materialCubicHeld (P.cubicOperator b s'')
+      let C'' := Cmp P t'.1.1 t'.1.2 hx imm
+      Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j t')) ∧
+      Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j t'))) :
+    ∃ (O : Set (Moving radius B)) (κ price : ℝ), IsOpen O ∧ y ∈ O ∧ 0 < κ ∧ 0 < price ∧
+      Room width.le radius B imm q sign order O κ price := by
   classical
-  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,hV,_⟩ := stable
-  have heq := paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j
-  obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball_pair _ rank ind
-  rw [← heq] at all
-  exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,j,v,r,h0,hit,hr,all,hV⟩
+  obtain ⟨v,r,hr,all⟩ := paid_room_ball_for_witness b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j rank ind
+  have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
+  obtain ⟨O,K,op,member,kc,ks,inside,cover⟩ := paid_room_contDiff_core
+    (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
+    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    w0 (P.movingStressMarkMap b q a ha imm) y hit
+    (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
+    (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left)
+    L.region L.opened h0 smooth j V opV atV inReg hr
+  obtain ⟨a₀,ha₀,bounds⟩ := L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks
+  obtain ⟨price,hprice,paid⟩ := L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol
+    gonto order K kc ks
+  refine ⟨O,min a₀ (r/2),price,op,member,lt_min ha₀ (half_pos hr),hprice,
+    μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,?_,paid,cover⟩
+  intro w hw
+  obtain ⟨hx,floor,energy,sur,right,weak⟩ := bounds w hw
+  obtain ⟨_,two⟩ := schur w (inside w hw).1
+  have le : min a₀ (r/2) ≤ a₀ := min_le_left _ _
+  exact ⟨hx,paid_room_ball_transfer all (inside w hw).2,two.1,two.2,L.floorAt_mono le floor,
+    fun t ht => le.trans (energy t ht),sur,right,fun t ht => le.trans (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
