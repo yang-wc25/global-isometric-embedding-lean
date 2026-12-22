@@ -1564,7 +1564,7 @@ theorem exists_singleBand_transport_pack
       exact ⟨hJ.smooth, hJ.budget.1.of_le (by exact_mod_cast hmLeNj),
         weightedJetBound_mono_order_set hmLeNj Subset.rfl hJ.budget.2⟩
     · have hBase := room_base_sourcePrices_and_shapeSource site (own i.val) j₀ (registeredStressCoordinateMetric n)
-        (R i.val).normal (R i.val).stress_eq (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))
+        (R i.val).normal (R i.val).tensor_eq (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))
         (ball (R i.val).center (4 * (w : ℝ))) (ball (R i.val).center (8 * (w : ℝ))) (R i.val).packet.window
         isOpen_ball isOpen_ball (ball_subset_ball (by linarith [w.property]))
         (by rw [closure_ball _ (by positivity)]; exact closedBall_subset_ball (by linarith [w.property]))
@@ -1599,7 +1599,7 @@ theorem exists_singleBand_transport_pack
         ⟨hDFJ.smooth, hDFJ.budget.1.of_le (by exact_mod_cast hSmLeNj),
           weightedJetBound_mono_width (by rw [hwVal]; exact hwwbig')
             (weightedJetBound_mono_order_set hSmLeNj Subset.rfl hDFJ.budget.2)⟩
-      exact hSegAll hm hm1 D_Obig (R i.val).stress_eq (registeredStressCoordinateMetric n)
+      exact hSegAll hm hm1 D_Obig (R i.val).tensor_eq (registeredStressCoordinateMetric n)
         (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball Subset.rfl (fun y _ => congrFun (R i.val).metric_eq y)
         w d (by rw [hwVal]; exact hw1') R₀_syn (1 + I_row) 2 1 hGeoSm hHessSm hP_w hD_w
         z hz basisZ hBasBd H₀ hSymm hPos ξ₀ hHX x hx
