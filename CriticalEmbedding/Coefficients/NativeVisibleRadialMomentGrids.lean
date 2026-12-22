@@ -160,7 +160,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
         apply measurableSet_le _ measurable_const
         exact continuous_abs.measurable.comp ((smooth e).continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
           ((mf (some s,letters) (letters i)).comp (measurable_subtype_coe.comp
-            (measurable_pi_apply (δ := fun j : Fin 4 => ↥(U (letters j))) i))).const_smul
+            (measurable_pi_apply i : Measurable (fun v : (j : Fin 4) → ↥(U (letters j)) => v i)))).const_smul
             ((quarticOccurrenceSign (s i) : ℝ) * (fast (some s,letters) / wave (letters i))))))
       · simp [enough]
   · rintro ⟨tag,letters⟩ inside
@@ -279,7 +279,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
     apply lt_of_not_ge
     intro failure
     apply avoid e tested
-    apply (registeredQuarticFailure_word Θ tensor basis rows ratio freq wave fast ordinary mixed s l
+    apply (registeredQuarticFailure_word (fun a => ↥(Θ a)) tensor basis rows ratio freq wave fast ordinary mixed s l
       (fun a=>(raw a).val)).mpr
     refine ⟨(Finset.mem_filter.mp tested).2.2,?_⟩
     simpa only [same] using failure
