@@ -12,6 +12,7 @@ set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -96,6 +97,37 @@ theorem paid_room_ball_transfer {T : Type*} [PseudoMetricSpace T]
     have h1 : dist u w ≤ min a₀ (r / 2) := hu
     have h2 : min a₀ (r / 2) ≤ r / 2 := min_le_right _ _
     linarith only [h1, h2, hw])
+
+theorem paid_room_abstract
+    {E Y W I H : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactSpace E]
+    [Fintype I] [Fintype H]
+    [TopologicalSpace Y] [TopologicalSpace W]
+    (strip : W → E) (hstrip : Continuous strip) (w0 : W)
+    (proj : W → Y) (y : Y) (hit : proj w0 = y)
+    (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
+    (F : E → I → CubicStructuredTarget) (reg : Set E) (opReg : IsOpen reg) (h0 : strip w0 ∈ reg)
+    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : I)
+    (pair : (Fin 2 → Matrix H (Fin 96) ℝ) × (Fin 2 → Matrix H (Fin 96) ℝ))
+    (heq : F (strip w0) j = pairStructuredReading pair)
+    (rank : 9 ≤ ((phaseRowGram (columnsOfRealImag (pair.1 0) (pair.1 1))
+      (columnsOfRealImag (pair.2 0) (pair.2 1))).map Complex.re).rank)
+    (ind : ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun k =>
+      physicalReadingForms (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1)) k v))
+    (V : Set E) (opV : IsOpen V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg) :
+    ∃ (O : Set Y) (v : Fin 96 → ℝ) (r : ℝ) (K : Set E),
+      IsOpen O ∧ y ∈ O ∧ 0 < r ∧ IsCompact K ∧ K ⊆ reg ∧
+      (∀ w ∈ K, w ∈ V ∧ ∀ a₀ : ℝ,
+        Metric.closedBall (F w j) (min a₀ (r / 2)) ⊆ gaussianSuccessWindow v) ∧
+      (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') := by
+  obtain ⟨v, r, hr, all⟩ := gaussianSuccessWindow_ball_pair pair rank ind
+  rw [← heq] at all
+  obtain ⟨O, K, op, member, kc, ks, inside, cover⟩ :=
+    paid_room_contDiff_core strip hstrip w0 proj y hit hopen F reg opReg h0 hsmooth j V opV atV inReg hr
+  refine ⟨O, v, r, K, op, member, hr, kc, ks, ?_, cover⟩
+  intro w hw
+  exact ⟨(inside w hw).1, fun a₀ => paid_room_ball_transfer all (inside w hw).2⟩
 
 end PaidRoomCore
 

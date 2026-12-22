@@ -12,6 +12,7 @@ set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -149,17 +150,16 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
       Room width.le radius B imm q sign order O κ price := by
   classical
   obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,⟨V,opV,atV,inReg,schur⟩,_⟩ := stable
-  have eq := paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j
-  obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball_pair _ rank ind
-  rw [← eq] at all
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
-  obtain ⟨O,K,op,member,kc,ks,inside,cover⟩ := paid_room_contDiff_core
+  obtain ⟨O,v,r,K,op,member,hr,kc,ks,inside,cover⟩ := paid_room_abstract
     (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
     ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
     w0 (P.movingStressMarkMap b q a ha imm) y hit
     (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
     (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left)
-    L.region L.opened h0 smooth j V opV atV inReg hr
+    L.region L.opened h0 smooth j _
+    (paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j)
+    rank ind V opV atV inReg
   obtain ⟨a₀,ha₀,bounds⟩ := L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks
   obtain ⟨price,hprice,paid⟩ := L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol
     gonto order K kc ks
@@ -169,7 +169,7 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
   obtain ⟨hx,floor,energy,sur,right,weak⟩ := bounds w hw
   obtain ⟨_,two⟩ := schur w (inside w hw).1
   have le : min a₀ (r/2) ≤ a₀ := min_le_left _ _
-  exact ⟨hx,paid_room_ball_transfer all (inside w hw).2,two.1,two.2,L.floorAt_mono le floor,
+  exact ⟨hx,(inside w hw).2 a₀,two.1,two.2,L.floorAt_mono le floor,
     fun t ht => le.trans (energy t ht),sur,right,fun t ht => le.trans (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
