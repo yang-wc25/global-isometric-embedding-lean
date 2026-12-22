@@ -29,7 +29,9 @@ private partial def shallowExpr (d : Nat) (e : Lean.Expr) : String :=
       let parts := args.toList.map (shallowExpr (d - 1))
       s!"({shallowExpr (d - 1) fn} {String.intercalate " " parts})"
 
-private partial def diffExpr (fuel : Nat) (path : String) (a b : Lean.Expr) : Lean.Meta.MetaM Unit := do
+private partial def diffExpr (seen : IO.Ref (List String)) (fuel : Nat) (path : String) (a b : Lean.Expr) : Lean.Meta.MetaM Unit := do
+  let cur ← seen.get
+  if cur.length >= 60 then return
   let a := a.consumeMData.headBeta
   let b := b.consumeMData.headBeta
   if a == b then return
@@ -37,7 +39,10 @@ private partial def diffExpr (fuel : Nat) (path : String) (a b : Lean.Expr) : Le
   let pb ← try Lean.Meta.isProof b catch _ => pure false
   if pa && pb then return
   if fuel == 0 then
-    Lean.logInfo s!"DIFF(fuel) {path}:\n  L: {shallowExpr 2 a}\n  R: {shallowExpr 2 b}"
+    let key := s!"FUEL:{shallowExpr 0 a} vs {shallowExpr 0 b}"
+    if !cur.contains key then
+      seen.set (key :: cur)
+      Lean.logInfo s!"DIFF(fuel) {path}:\n  L: {shallowExpr 1 a}\n  R: {shallowExpr 1 b}"
     return
   match a, b with
   | .app _ _, .app _ _ =>
@@ -48,40 +53,52 @@ private partial def diffExpr (fuel : Nat) (path : String) (a b : Lean.Expr) : Le
     if fn1 == fn2 && args1.size == args2.size then
       let tag := shallowExpr 0 fn1
       if tag == "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayMark" then
-        Lean.logInfo s!"DIFF(sprayMark) {path}"
+        let key := s!"SPRAY:{path}"
+        if !cur.contains key then
+          seen.set (key :: cur)
+          Lean.logInfo s!"DIFF(sprayMark) {path}"
         return
       for i in List.range args1.size do
-        diffExpr (fuel - 1) s!"{path}/{tag}[{i}]" args1[i]! args2[i]!
+        diffExpr seen (fuel - 1) s!"{path}/{tag}[{i}]" args1[i]! args2[i]!
     else
-      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
-      let env ← Lean.getEnv
-      if let .const n1 _ := fn1 then
-        if let some ci := env.find? n1 then
-          if let some v := ci.value? then
-            Lean.logInfo s!"  def L {n1} := {shallowExpr 3 v}"
-      if let .const n2 _ := fn2 then
-        if let some ci := env.find? n2 then
-          if let some v := ci.value? then
-            Lean.logInfo s!"  def R {n2} := {shallowExpr 3 v}"
+      let key := s!"APP:{shallowExpr 0 fn1} vs {shallowExpr 0 fn2}"
+      if !cur.contains key then
+        seen.set (key :: cur)
+        Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 2 a}\n  R: {shallowExpr 2 b}"
+        let env ← Lean.getEnv
+        if let .const n1 _ := fn1 then
+          if let some ci := env.find? n1 then
+            if let some v := ci.value? then
+              Lean.logInfo s!"  def L {n1} := {shallowExpr 2 v}"
+        if let .const n2 _ := fn2 then
+          if let some ci := env.find? n2 then
+            if let some v := ci.value? then
+              Lean.logInfo s!"  def R {n2} := {shallowExpr 2 v}"
   | .proj n1 i1 s1, .proj n2 i2 s2 =>
     if n1 == n2 && i1 == i2 then
-      diffExpr (fuel - 1) s!"{path}/.{n1}.{i1}" s1 s2
+      diffExpr seen (fuel - 1) s!"{path}/.{n1}.{i1}" s1 s2
     else
-      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+      let key := s!"PROJ:{n1}.{i1} vs {n2}.{i2}"
+      if !cur.contains key then
+        seen.set (key :: cur)
+        Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 1 a}\n  R: {shallowExpr 1 b}"
   | .lam n1 t1 b1 _, .lam _ t2 b2 _ =>
-    diffExpr (fuel - 1) s!"{path}/lamT" t1 t2
+    diffExpr seen (fuel - 1) s!"{path}/lamT" t1 t2
     Lean.Meta.withLocalDeclD n1 t1 fun fv =>
-      diffExpr (fuel - 1) s!"{path}/lamB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+      diffExpr seen (fuel - 1) s!"{path}/lamB" (b1.instantiate1 fv) (b2.instantiate1 fv)
   | .forallE n1 t1 b1 _, .forallE _ t2 b2 _ =>
-    diffExpr (fuel - 1) s!"{path}/piT" t1 t2
+    diffExpr seen (fuel - 1) s!"{path}/piT" t1 t2
     Lean.Meta.withLocalDeclD n1 t1 fun fv =>
-      diffExpr (fuel - 1) s!"{path}/piB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+      diffExpr seen (fuel - 1) s!"{path}/piB" (b1.instantiate1 fv) (b2.instantiate1 fv)
   | .letE n1 t1 v1 b1 _, .letE _ _ v2 b2 _ =>
-    diffExpr (fuel - 1) s!"{path}/letV" v1 v2
+    diffExpr seen (fuel - 1) s!"{path}/letV" v1 v2
     Lean.Meta.withLocalDeclD n1 t1 fun fv =>
-      diffExpr (fuel - 1) s!"{path}/letB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+      diffExpr seen (fuel - 1) s!"{path}/letB" (b1.instantiate1 fv) (b2.instantiate1 fv)
   | _, _ =>
-    Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+    let key := s!"OTHER:{shallowExpr 0 a} vs {shallowExpr 0 b}"
+    if !cur.contains key then
+      seen.set (key :: cur)
+      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 1 a}\n  R: {shallowExpr 1 b}"
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -314,17 +331,18 @@ theorem paid_room_core_from_group_norms
         let d ← Lean.Meta.getLocalDeclFromUserName `hsrc
         let t1 ← Lean.instantiateMVars d.type
         let t2 ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
-        diffExpr 40 "ROOT" t1 t2
         let dq ← Lean.Meta.getLocalDeclFromUserName `hquad_proto
         if let some vq := dq.value? then
           let vq ← Lean.instantiateMVars vq
           let qa := vq.getAppArgs
-          Lean.logInfo s!"QUAD args={qa.size}\n  M_quad={shallowExpr 4 qa[4]!}\n  S_quad={shallowExpr 4 qa[5]!}"
+          Lean.logInfo s!"QUAD args={qa.size}\n  M_quad={shallowExpr 2 qa[4]!}\n  S_quad={shallowExpr 2 qa[5]!}"
           let sum1 := (t1.getAppArgs[3]!).getAppArgs[5]!
           let sum2 := (t2.getAppArgs[3]!).getAppArgs[5]!
           let m1 := sum1.getAppArgs[2]!
           let m2 := sum2.getAppArgs[2]!
-          Lean.logInfo s!"  M1={shallowExpr 4 m1}\n  M2={shallowExpr 4 m2}"
+          Lean.logInfo s!"  M1={shallowExpr 2 m1}\n  M2={shallowExpr 2 m2}"
+          let seenM ← IO.mkRef ([] : List String)
+          diffExpr seenM 30 "M1_M2" m1 m2
           let lam1 := sum1.getAppArgs[4]!
           let lam2 := sum2.getAppArgs[4]!
           if let .lam n1 ty1 b1 _ := lam1 then
@@ -334,11 +352,14 @@ theorem paid_room_core_from_group_norms
                 let b2' := b2.instantiate1 fv
                 let s1 := b1'.getAppArgs[3]!
                 let s2 := b2'.getAppArgs[3]!
-                Lean.logInfo s!"  S1={shallowExpr 4 s1}\n  S2={shallowExpr 4 s2}"
+                Lean.logInfo s!"  S1={shallowExpr 2 s1}\n  S2={shallowExpr 2 s2}"
+                let seenS ← IO.mkRef ([] : List String)
+                diffExpr seenS 30 "S1_S2" s1 s2
                 let f1 := b1'.getAppArgs[5]!.headBeta
                 let f2 := b2'.getAppArgs[5]!.headBeta
-                Lean.logInfo s!"  F1={shallowExpr 4 f1}\n  F2={shallowExpr 4 f2}"
-                diffExpr 40 "FRAME" f1 f2
+                Lean.logInfo s!"  F1={shallowExpr 2 f1}\n  F2={shallowExpr 2 f2}"
+                let seenF ← IO.mkRef ([] : List String)
+                diffExpr seenF 40 "FRAME" f1 f2
       exact (),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
