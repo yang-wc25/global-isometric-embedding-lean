@@ -652,6 +652,9 @@ theorem solve_singleBand_transport_primary_and_mean
       (∀ b z, z ∈ site.obs b →
         Nonempty (Stage0MarginPrices W.weight site.reference (site.chart b) z m_prim
           site.σ site.amplitude site.δ 1 1 (1 / 80 : ℝ))) ∧
+      (∀ b z, md.value b z =
+        ((quarticFeedbackBase m_grade (nativeGridFeedbackDepth n r_stage) 0 + 3 : ℕ) : ℝ) *
+          ((((K + 1) * overlap_guard : ℕ) : ℝ) * ((normalMeanChartPrice site J_out : ℝ) * B_pos)) * (w : ℝ)⁻¹) ∧
       (∀ b z, z ∈ site.obs b → ∃ mf : ℝ, meanRate₀_hi.Pays site.amplitude site.δ τ 1 mf ∧
         ∀ k ≤ N_Y, (w : ℝ) ^ k *
           ‖iteratedFDeriv ℝ (k + 1) ((finiteNormalMean Finset.univ md.summands).field ∘
@@ -848,7 +851,7 @@ theorem solve_singleBand_transport_primary_and_mean
         (hDroomSmAny i (owner i)) (hDroomWin i) d hd1 err_room (hDroomJetSrc i))
       overlap_cut hOverlapCut b
   -- 4. Stage-0 `MaterialGridMeanData` & arbitrary-order `hMean0_hi`
-  obtain ⟨md, hMean0Hi⟩ :=
+  obtain ⟨md, hMdVal, hMean0Hi⟩ :=
     transport_stage0_meanData_of_neumann_and_room_quadrature (q := q) j_grid β_grid basis_grid
       site phase wave r_stage m_grade rawRates rawCost W V_aux Z_aux hMean0 hImagSm
       (fun u => keyOf (idxOf u)) hKeyInjU hLabEq owner rank K J_obs J_out N_Y hObsLeNeu hObsOrd hNY
@@ -1009,7 +1012,7 @@ theorem solve_singleBand_transport_primary_and_mean
   let eW : Fin W.weight.count ≃ Idx := (finCongr hCnt).trans eIdx.symm
   refine ⟨W, cover, md, eW, hMean0, hImagSm,
     fun u => ⟨hLabEq u, hCovPrim u, hCovSrc u, (hCovBody u).trans (hBodyEq _ _ _ _)⟩,
-    hCovRate, hCovLoss, fun b z hz => (hStage0Both b z hz).1, fun b z hz => (hStage0Both b z hz).2, hMean0Hi, ?_⟩
+    hCovRate, hCovLoss, fun b z hz => (hStage0Both b z hz).1, fun b z hz => (hStage0Both b z hz).2, hMdVal, hMean0Hi, ?_⟩
   -- 6. Arbitrary-`(N_att, P_mom)` `LetterAttenuatedVelocityWindow` (for `N_att + 1 ≤ Q_ord`)
   intro N_att P_mom hNattQ rate_target C_att hCoeff hLoss hAtt key b z hz
   let chart : ℝ≥0 := returnedVelocityChartPrice

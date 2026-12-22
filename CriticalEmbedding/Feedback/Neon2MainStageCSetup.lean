@@ -55,6 +55,7 @@ open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
+open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
@@ -588,12 +589,17 @@ theorem exists_threeStage_weighted_solves_and_caps
                 rawRates mid₁p origin coarse cellIdx R_harm keyOwner keyCenter keyScale P_Z
                 (8 * R1 * (coarse : ℝ) * site.amplitude ^ (-par.β))
                 N_Z fixed₁_hi twoBandDrivenGrowth G win₀)) ∧
-          -- (D) Stage-2 direct `EnlargedDrivenStage` oracle (`K₂f`)
+          -- (D) Stage-2 direct `EnlargedDrivenStage` oracle (`K₂f`, two-band left-sector-orthogonal)
           (∀ {Cut : Type uCut} [DecidableEq Cut] [Fintype Cut]
               (rim : MaterialPhaseCollar site.atlas site.window)
               (phase : Reg → M → ℝ) (wave : Reg → ℝ)
-              {U V₂ Z₂ : Weight}
-              (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U V₂ Z₂ 2 Cut)
+              {U Y_w P Z_w R_w : Weight}
+              (hUord : U.hasLetterOrder 1) (hYord : Y_w.hasLetterOrder 2) (hZord : Z_w.hasLetterOrder 3)
+              (hUleft : HasOnlyLeftLabels U) (hYleft : HasOnlyLeftLabels Y_w) (hZleft : HasOnlyLeftLabels Z_w)
+              (hPonly : HasOnlyRightLabels P) (hPsome : HasSomeRightLabel P) (hPmean : P.weight.mean = 0)
+              (hRsome : HasSomeRightLabel R_w) (hRmean : R_w.weight.mean = 0)
+              (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U
+                (appendMixedWeight Y_w P) (appendMixedWeight Z_w R_w) 2 Cut)
               (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) U)
               (rooms : roomPaletteBound site phase wave G cover)
               (origin : «ι» → X) (cellIdx : Cut → Fin n → ℤ)
@@ -610,6 +616,8 @@ theorem exists_threeStage_weighted_solves_and_caps
                   (par.β + par.η))
               (wPos : Pos) (scaleW : (wPos : ℝ) = w)
               (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
+              (hScaleL : ∀ u : ℕ, (keyScale (.inl u) : ℝ) = (coarse : ℝ))
+              (hScaleR : ∀ v : ℕ, (keyScale (.inr v) : ℝ) = Real.sqrt (site.amplitude ^ (e + 2 * par.β)))
               {ord : ℕ} (hord : twoBandStageAReqRowOrd.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0 + 1 ≤ ord)
               (hPalHit : ∀ (cell : Cut) (key : Reg), key ∈ G.palette cell →
                 ∃ p₀ ∈ tsupport (G.partition cell),
@@ -622,21 +630,37 @@ theorem exists_threeStage_weighted_solves_and_caps
               (hLU2 : P₁_hi.loss ≤ ((bookOf K₂f).2 0).loss)
               (hLV2 : P_V2_hi.loss ≤ ((bookOf K₂f).2 1).loss)
               (hLZ2 : P_Z2_hi.loss ≤ ((bookOf K₂f).2 2).loss)
-              (hUatt : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+              (meshFine : Pos) (hFineEq : (meshFine : ℝ) = Real.sqrt (site.amplitude ^ (e + 2 * par.β)))
+              (hUatt_fine : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
                 LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) U o
                   (twoBandStageAReqOrder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
                   (twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
-                  (keyScale key) P₁_hi (par.β + par.η) 0 keyOwner keyCenter keyScale key C_U z)
-              (hVatt : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
-                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) V₂ o
+                  meshFine P₁_hi (par.β + par.η) 0 keyOwner keyCenter keyScale key C_U z)
+              (hVatt_fine : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) (appendMixedWeight Y_w P) o
                   (twoBandStageAReqOrder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
                   (twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
-                  (keyScale key) P_V2_hi (par.β + par.η) 1 keyOwner keyCenter keyScale key (max C_Y C_P0) z)
-              (hZatt : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
-                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) Z₂ o
+                  meshFine P_V2_hi (par.β + par.η) 1 keyOwner keyCenter keyScale key (max C_Y C_P0) z)
+              (hZatt_fine : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) (appendMixedWeight Z_w R_w) o
                   (twoBandStageAReqOrder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
                   (twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
-                  (keyScale key) P_Z2_hi (par.β + par.η) 2 keyOwner keyCenter keyScale key (max C_Z C_R) z),
+                  meshFine P_Z2_hi (par.β + par.η) 2 keyOwner keyCenter keyScale key (max C_Z C_R) z)
+              (hUatt_coarse : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) U o
+                  (twoBandStageAReqOrder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
+                  (twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
+                  coarse P₁_hi (par.β + par.η) 0 keyOwner keyCenter keyScale key C_U z)
+              (hYatt_coarse : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) Y_w o
+                  (twoBandStageAReqOrder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
+                  (twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
+                  coarse P_V2_hi (par.β + par.η) 1 keyOwner keyCenter keyScale key (max C_Y C_P0) z)
+              (hZatt_coarse : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) Z_w o
+                  (twoBandStageAReqOrder.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
+                  (twoBandStageAReqMoment.{uM, uHost} n stage M S₀ par floor cap_ang hfloor hcap_ang 2 grade_hi_2 0)
+                  coarse P_Z2_hi (par.β + par.η) 2 keyOwner keyCenter keyScale key (max C_Z C_R) z),
               let win₀ : Cut → Set M := fun c ↦
                 { y : M | y ∈ (site.chart (G.origin c)).source ∧
                   site.chart (G.origin c) y ∈ closedBall (nativeGridCenter (origin (G.origin c)) coarse (cellIdx c))
@@ -704,10 +728,10 @@ theorem exists_threeStage_weighted_solves_and_caps
   let C_Y := max 1 (2 * max C_U (max 0 0))
   let C_Z := max 1 (2 * max C_U (max C_Y 0))
   let C_R := max 1 (2 * max C_U (max C_P0 0))
-  -- Stage 2 (`i = 2`)
+  -- Stage 2 (`i = 2`, two-band left-sector-orthogonal)
   obtain ⟨K_slow_2, entryCap_2, hS2⟩ :=
-    exists_weighted_stage_solves_of_keyWitness.{uM, uI, uHost, uCut} (q := q) j dual basis atlas win
-      stage m₀ 2 par (8 * R1) R2 hGe1.2.2 A_cmp hA1 hLadder.2.2.1 hLadder.2.2.2
+    exists_weighted_stage2_twoBand_solves_of_keyWitness.{uM, uI, uHost, uCut} (q := q) j dual basis atlas win
+      stage m₀ par (8 * R1) R2 hGe1.2.2 A_cmp hA1 hLadder.2.2.1 hLadder.2.2.2
       (hMono.2.2.2.2.trans (by linarith only [hGe1.2.2])) grade_hi_2 0 hgr2
       floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
       hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0
@@ -844,10 +868,12 @@ theorem exists_threeStage_weighted_solves_and_caps
         obtain ⟨S, hOwn, hCtr, hScl, _, hRm⟩ := hS1Out b hb
         exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rwa [hParMid]⟩)
     simpa only [hParMid] using hRes
-  · -- Stage 2 (`K₂f`)
-    intro Cut _ _ rim phase wave U V₂ Z₂ G cover rooms origin cellIdx uniqueCell sourceBody hmask hcarry
-      hObsWin charged lossBound wPos scaleW keyOwner keyCenter keyScale ord hord hPalHit hKeyWit
-      hLU2 hLV2 hLZ2 hUatt hVatt hZatt
+  · -- Stage 2 (`K₂f`, two-band left-sector-orthogonal)
+    intro Cut _ _ rim phase wave U Y_w P Z_w R_w hUord hYord hZord hUleft hYleft hZleft
+      hPonly hPsome hPmean hRsome hRmean G cover rooms origin cellIdx uniqueCell sourceBody hmask hcarry
+      hObsWin charged lossBound wPos scaleW keyOwner keyCenter keyScale hScaleL hScaleR ord hord
+      hPalHit hKeyWit hLU2 hLV2 hLZ2 meshFine hFineEq
+      hUatt_fine hVatt_fine hZatt_fine hUatt_coarse hYatt_coarse hZatt_coarse
     have hParK2f : pricedGridParameters (κ := Reg) (q := q) j dual basis site.atlas
         ⟨site.window, site.closed, site.inside⟩ stage m₀ rawRates K₂f = par :=
       hParSiteEq K₂f (hSame.2.2.2.trans hSampPar)
@@ -856,15 +882,16 @@ theorem exists_threeStage_weighted_solves_and_caps
     have hCollar2 : (site.scale : ℝ) * ((8 * R1 + 8 * R2) *
         Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) ≤ cmp.choose :=
       hComb.1.1.2.1
-    have hS2Out := hA2Run.2 rim phase wave G origin cellIdx hmask hCmpSite hcarry hObsWin wPos scaleW
-      hOut2 hComb.1.1.1 hCollar2 keyOwner keyCenter keyScale hord hPalHit hKeyWit
-      hLU2 (fun _ => hLV2) (fun _ => hLZ2) hUatt (fun _ => hVatt) (fun _ => hZatt)
+    have hS2Out := hA2Run.2 rim phase wave hUord hYord hZord hUleft hYleft hZleft
+      hPonly hPsome hPmean hRsome hRmean G origin cellIdx hmask hCmpSite hcarry hObsWin wPos scaleW
+      hOut2 hComb.1.1.1 hCollar2 keyOwner keyCenter keyScale hScaleL hScaleR hord hPalHit hKeyWit
+      hLU2 hLV2 hLZ2 meshFine hFineEq hUatt_fine hVatt_fine hZatt_fine hUatt_coarse hYatt_coarse hZatt_coarse
     have hRes := enlargedDrivenStage_of_solves (q := q) j dual basis site phase wave
       G stage m₀ rawRates K₂f cover rooms origin cellIdx uniqueCell sourceBody charged
       (by rwa [hParK2f]) R_harm grade_hi_2 0 hgr2 freq K_slow_2 C_err_2 _
       (by rw [hPricesSiteEq K₂f]; exact hA2Run.1.1)
       (by rw [hParK2f, hPricesSiteEq K₂f]; exact hA2Run.1.2)
-      (fun b hb => let ⟨S, _⟩ := hS2Out b hb; ⟨S⟩)
+      hS2Out
     simpa only [hParK2f] using hRes
 
 end ThreeStageAcyclicSetup

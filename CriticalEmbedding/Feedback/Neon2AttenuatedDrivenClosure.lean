@@ -2215,6 +2215,15 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
                     (∀ key : Reg, ∀ a z, z ∈ site.obs a →
                       LetterAttenuatedVelocityWindow live_both Z₂ a L₂_stage2 P_Z meshFine P_Z2_hi τ 2
                         keyOwner_both keyCenter_both keyScale_both key (max C_Z C_R) z) →
+                    (∀ key : Reg, ∀ a z, z ∈ site.obs a →
+                      LetterAttenuatedVelocityWindow live_both U a L₂_stage2 P_Z coarse P₁_hi τ 0
+                        keyOwner_both keyCenter_both keyScale_both key C_U z) →
+                    (∀ key : Reg, ∀ a z, z ∈ site.obs a →
+                      LetterAttenuatedVelocityWindow live_both Y_w a L₂_stage2 P_Z coarse P_V2_hi τ 1
+                        keyOwner_both keyCenter_both keyScale_both key (max C_Y C_P0) z) →
+                    (∀ key : Reg, ∀ a z, z ∈ site.obs a →
+                      LetterAttenuatedVelocityWindow live_both Z_w a L₂_stage2 P_Z coarse P_Z2_hi τ 2
+                        keyOwner_both keyCenter_both keyScale_both key (max C_Z C_R) z) →
                     roomPaletteBound site φ_both tune_both G₂ coverXP_both ∧
                     (∀ c : Cuts,
                       let z := nativeGridCenter (origin c.val.1) coarse c.val.2
@@ -2518,9 +2527,33 @@ theorem physicalQuarticPacketSolve_of_twoBand_attenuated_driven
       mean₀_both hval₀_both
   let G₂ := fourthPriceGrid live_both U V₂ Z₂ coverU_both hV₂ord hZ₂ord
     (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_both origin coarse box enough)
+  have hUatt_L2_coarse_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
+      LetterAttenuatedVelocityWindow live_both U a L₂_stage2 P_Z coarse P₁_hi τ 0
+        keyOwner_both keyCenter_both keyScale_both key C_U z := fun key a z hz =>
+    letterAttenuatedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R U hleftLabelsU
+      a L₂_stage2 P_Z coarse P₁_hi τ 0 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
+      keyScale_L keyScale_R hCU0 z
+      (fun k => (hUatt_in1 k a z hz).lower_order (by dsimp only [N_in1]; omega)) key
+  have hYatt_L2_coarse_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
+      LetterAttenuatedVelocityWindow live_both A₀.output a L₂_stage2 P_Z coarse P_V2_hi τ 1
+        keyOwner_both keyCenter_both keyScale_both key (max C_Y C_P0) z := fun key a z hz =>
+    ((letterAttenuatedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R A₀.output hleftY
+        a L₂_stage2 P_Z coarse P_Y_hi τ 1 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
+        keyScale_L keyScale_R hCY0 z
+        (fun k => ((hYatt_NY k a z hz).lower_order (by omega)).lower_moment hPZY) key).mono_rate
+      hCY0 hτnn le_self_add (le_max_left _ _)).mono_coeff (le_max_left C_Y C_P0)
+  have hZatt_L2_coarse_both : ∀ key : Reg, ∀ a z, z ∈ site.obs a →
+      LetterAttenuatedVelocityWindow live_both A₁.output a L₂_stage2 P_Z coarse P_Z2_hi τ 2
+        keyOwner_both keyCenter_both keyScale_both key (max C_Z C_R) z := fun key a z hz =>
+    ((letterAttenuatedVelocityWindow_mergeLeftRight_left site φ_L φ_R tune_L tune_R A₁.output hleftZ
+        a L₂_stage2 P_Z coarse P_Z_hi τ 2 keyOwner_L keyOwner_R keyCenter_L keyCenter_R
+        keyScale_L keyScale_R hCZ0 z
+        (fun k => (hZatt_NZ k a z hz).lower_order hL₂Z) key).mono_rate
+      hCZ0 hτnn le_self_add (le_max_left _ _)).mono_coeff (le_max_left C_Z C_R)
   obtain ⟨hrooms₂, hcarrier2, ⟨pkg₂⟩⟩ :=
     hstage2Oracles A_R.output hRord hRmean hRright hRcar
       hP1Loss_K2f hPV2Loss_K2f hPZ2Loss_K2f hUatt_L2_both hV2att_L2 hZ2att_L2
+      hUatt_L2_coarse_both hYatt_L2_coarse_both hZatt_L2_coarse_both
   obtain ⟨A_U4⟩ := att_stage2_split_enlarged (q := q) j β basis site φ_both tune_both r m₀ rawRates
     kernels (hstable 2) K₂f samp hparEq.2.2.2.2
     (le_of_eq (hinv.2.2.2.1 2)) (le_of_eq (hinv.2.2.2.2.1 2)) hfee (hinv.2.2.2.2.2 2)

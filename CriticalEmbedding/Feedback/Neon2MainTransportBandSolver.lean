@@ -1698,6 +1698,9 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
     let live := site.withMaterialPhases phase wave
     let meanRate₀_hi : ForcingSeedRate := ⟨B_mean_hi, 0⟩
     ∃ md : MaterialGridMeanData (q := q) j_grid β basis site phase wave r m rawRates rawCost U V Z 0,
+      (∀ b z, md.value b z =
+        ((quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 3 : ℕ) : ℝ) *
+          ((((K + 1) * overlap_guard : ℕ) : ℝ) * ((normalMeanChartPrice site J_out : ℝ) * B_pos)) * (w : ℝ)⁻¹) ∧
       ∀ b z, z ∈ site.obs b → ∃ mf : ℝ, meanRate₀_hi.Pays site.amplitude site.δ τ 1 mf ∧
         ∀ k ≤ N_Y, (w : ℝ) ^ k *
           ‖iteratedFDeriv ℝ (k + 1) ((finiteNormalMean Finset.univ md.summands).field ∘
@@ -1894,7 +1897,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
     (fun a => ⟨(hTotJetHi a).1, fun j hj z hz => (hTotJetHi a).2 j (by omega) z hz⟩)
     (fun a z hz => ⟨(hRoomJetHi a z hz).1, fun u hu t ht => (hRoomJetHi a z hz).2 u hu t (by omega)⟩)
     hRem hPaidPos hPaidErr hMeanCoeff
-  exact ⟨md, hMean0Hi⟩
+  exact ⟨md, fun _ _ => rfl, hMean0Hi⟩
 
 end Stage0MeanDataAssembly
 

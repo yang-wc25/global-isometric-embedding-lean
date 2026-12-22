@@ -2675,6 +2675,9 @@ theorem execute_transport_band_on_partition
       (∀ b z, z ∈ site.obs b →
         Nonempty (Stage0MarginPrices W.weight site.reference (site.chart b) z m_prim
           site.σ site.amplitude site.δ 1 1 (1 / 80 : ℝ))) ∧
+      (∀ b z, md.value b z =
+        ((quarticFeedbackBase m_grade (nativeGridFeedbackDepth n r_stage) 0 + 3 : ℕ) : ℝ) *
+          ((((K + 1) * physicalMaterialOverlap (n := n) M L : ℕ) : ℝ) * ((normalMeanChartPrice site J_neu : ℝ) * B_pos)) * (w : ℝ)⁻¹) ∧
       (∀ b z, z ∈ site.obs b → ∃ mf : ℝ, meanRate₀_hi.Pays site.amplitude site.δ τ 1 mf ∧
         ∀ k ≤ N_Y, (w : ℝ) ^ k *
           ‖iteratedFDeriv ℝ (k + 1) ((finiteNormalMean Finset.univ md.summands).field ∘

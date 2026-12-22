@@ -54,14 +54,18 @@ open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback
+open CriticalEmbedding.Feedback.Neon2LeftRightPhases
 open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
 open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2StageSupportBridge
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
+open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 open CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
@@ -111,7 +115,7 @@ theorem singleLetter_mixedGridLabel_decomp
     by_cases hx : x = key
     · subst hx; simp only [Finsupp.single_eq_same]
     · have hnot : x ∉ l.support := by rw [hsupp]; exact Finset.notMem_singleton.mpr hx
-      rw [Finsupp.notMem_support_iff.mp hnot, Finsupp.single_eq_of_ne (Ne.symm hx)]
+      rw [Finsupp.notMem_support_iff.mp hnot, Finsupp.single_eq_of_ne hx]
   have habsLe : |(l key : ℝ)| ≤ 4 := by
     rw [hsupp, Finset.sum_singleton] at hmass
     have hi4 : ((i.val + 2 : ℕ) : ℝ) ≤ 4 := by
@@ -155,11 +159,286 @@ theorem attenuatedStage0RatePre_K1p_eq_cost1
       R_harm N_Y fixed₀_hi meanRate₀_hi R_U =
     attenuatedStage0RatePre (q := q) j β basis atlas win r m₀ rawRates
       cost₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U := by
-  unfold twoTierCost₁Padded
-  generalize twoTierPadLoss (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P = M₁
-  rfl
+  let K₁p := twoTierCost₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
+  let depthₛ := nativeGridFeedbackDepth n r
+  let ratesₛ := fun s : Fin 3 => (rawRates s).buffered
+  let cutsₛ := nativeGridCountRate «ι» n
+  let pK := K₁p.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+  let pC := cost₁.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+  have hDet : pK.det 0 = pC.det 0 := rfl
+  have hCnt : pK.primaryCount = pC.primaryCount := rfl
+  have hMask : pK.mask 0 = pC.mask 0 := rfl
+  have hPrim : pK.primary = pC.primary := rfl
+  have hBook0 :
+      (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pK cutsₛ).1 0 =
+      (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pC cutsₛ).1 0 := by
+    rw [prepaidGridBook_stage, prepaidGridBook_stage]
+    unfold foldedPhysicalSeedRate quarticGramSeedRate
+    have hSlot0 :
+        (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pK cutsₛ).2 0 =
+        (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pC cutsₛ).2 0 := hPrim
+    simp only [hMask, hSlot0]
+  unfold attenuatedStage0RatePre
+  dsimp only
+  change meanRate₀_hi.plus (enlargedBand0HighOrderModeRatePre (q := q) j β basis atlas win r m₀ rawRates K₁p 0 R_harm N_Y fixed₀_hi twoBandDrivenGrowth _) =
+    meanRate₀_hi.plus (enlargedBand0HighOrderModeRatePre (q := q) j β basis atlas win r m₀ rawRates cost₁ 0 R_harm N_Y fixed₀_hi twoBandDrivenGrowth _)
+  congr 1
+  unfold enlargedBand0HighOrderModeRatePre
+  dsimp only [Fin.castSucc_zero, Fin.val_zero]
+  change (ForcingSeedRate.fixed _).times
+      (((enlargedHistoryCellRate «ι» n R_harm pK.primaryCount).times
+        (band0HighOrderSingleRate ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pK cutsₛ).1 0).positiveRate
+          N_Y fixed₀_hi twoBandDrivenGrowth)).plus
+        (mixedActiveSeedRate 2 pK.primaryCount (ForcingSeedRate.fixed cutsₛ)
+          (highOrderMultiRate _ (subsetGermReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 0) N_Y depthₛ (pK.det 0)).2.coefficient))) =
+    (ForcingSeedRate.fixed _).times
+      (((enlargedHistoryCellRate «ι» n R_harm pC.primaryCount).times
+        (band0HighOrderSingleRate ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pC cutsₛ).1 0).positiveRate
+          N_Y fixed₀_hi twoBandDrivenGrowth)).plus
+        (mixedActiveSeedRate 2 pC.primaryCount (ForcingSeedRate.fixed cutsₛ)
+          (highOrderMultiRate _ (subsetGermReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 0) N_Y depthₛ (pC.det 0)).2.coefficient)))
+  rw [hCnt, hBook0, hDet]
 
 end Stage0NonCircularity
+
+section Stage2LeftSectorOrthogonality
+
+variable {M : Type*} {n : ℕ}
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+local notation "X" => E n
+local notation "Y" => E (criticalDim n)
+local notation "Weight" => MixedPhysicalWeight Reg n M
+
+private lemma ds_realVel_none_zero {W : QuarticWeight n M} (T : WeightCarrierTable W)
+    (hm : W.mean = 0) (e : OpenPartialHomeomorph M X) (z u : X) :
+    realVelocityCoefficients T e z u none = 0 := by
+  have hv0 : weightChartVelocity e (0 : M → Y) z u = 0 := by
+    unfold weightChartVelocity
+    have hact : actualVelocity (I := 𝓘(ℝ, X)) (0 : M → Y) (e.symm z) = 0 := by
+      apply ContinuousLinearMap.ext; intro w
+      change (tangentSpaceCastModel (𝓡 (criticalDim n)) (0 : Y))
+        (mfderiv 𝓘(ℝ, X) 𝓘(ℝ, Y) (fun _ : M => (0 : Y)) (e.symm z) w) = 0
+      rw [mfderiv_const]; simp
+    rw [hact]; rfl
+  apply Prod.ext <;> ext c <;>
+    simp [realVelocityCoefficients, weightFourierVelocity, weightPhaseSlot, weightRealSlot,
+      weightImagSlot, hm, hv0, demodulatedVelocity]
+
+private lemma ds_physicalGram_vanish_of_slot_ne
+    (A B : Weight) (φ : Reg → X → ℝ) (wave : Reg → ℝ)
+    (e : OpenPartialHomeomorph M X) (z u v : X) (m : Reg →₀ ℤ)
+    (hKill : ∀ (p : Option (Fin A.weight.count)) (q : Option (Fin B.weight.count)),
+      realVelocityCoefficients (WeightCarrierTable.integer A.weight A.label φ wave) e z u p = 0 ∨
+      realVelocityCoefficients (WeightCarrierTable.integer B.weight B.label φ wave) e z v q = 0 ∨
+      ((A.carriers φ wave).slotLabel p - (B.carriers φ wave).slotLabel q ≠ m ∧
+       (A.carriers φ wave).slotLabel p + (B.carriers φ wave).slotLabel q ≠ m)) :
+    (physicalGramCoefficients (A.carriers φ wave) (B.carriers φ wave) e z u v).1 m = 0 ∧
+    (physicalGramCoefficients (A.carriers φ wave) (B.carriers φ wave) e z u v).2 m = 0 := by
+  classical
+  have hterm (i j : Option (Fin A.weight.count) ⊕ Option (Fin B.weight.count)) :
+      let lab := jointVelocityLabels (A.carriers φ wave) (B.carriers φ wave)
+      let L := jointLeftVelocity (B := B.weight) (WeightCarrierTable.integer A.weight A.label φ wave) e z u
+      let R := jointRightVelocity (A := A.weight) (WeightCarrierTable.integer B.weight B.label φ wave) e z v
+      (Finsupp.single (lab i - lab j) ((inner ℝ (L i).1 (R j).1 + inner ℝ (L i).2 (R j).2) / 2) m +
+        Finsupp.single (lab i + lab j) ((inner ℝ (L i).1 (R j).1 - inner ℝ (L i).2 (R j).2) / 2) m) = 0 ∧
+      (Finsupp.single (lab i - lab j) ((inner ℝ (L i).2 (R j).1 - inner ℝ (L i).1 (R j).2) / 2) m +
+        Finsupp.single (lab i + lab j) ((inner ℝ (L i).2 (R j).1 + inner ℝ (L i).1 (R j).2) / 2) m) = 0 := by
+    intro lab L R
+    cases i with
+    | inr _ =>
+      have hL : L (.inr _) = 0 := rfl
+      simp [hL]
+    | inl p =>
+      cases j with
+      | inl _ =>
+        have hR : R (.inl _) = 0 := rfl
+        simp [hR]
+      | inr q =>
+        rcases hKill p q with hA0 | hB0 | ⟨hsub, hadd⟩
+        · have hL : L (.inl p) = 0 := hA0
+          simp [hL]
+        · have hR : R (.inr q) = 0 := hB0
+          simp [hR]
+        · have h1 : lab (.inl p) - lab (.inr q) ≠ m := hsub
+          have h2 : lab (.inl p) + lab (.inr q) ≠ m := hadd
+          simp [Finsupp.single_eq_of_ne h1, Finsupp.single_eq_of_ne h2]
+  constructor
+  · unfold physicalGramCoefficients trigGramCoefficients
+    simp only [Prod.fst_sum, Finsupp.finsetSum_apply, Finsupp.add_apply]
+    exact Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => (hterm i j).1
+  · unfold physicalGramCoefficients trigGramCoefficients
+    simp only [Prod.snd_sum, Finsupp.finsetSum_apply, Finsupp.add_apply]
+    exact Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => (hterm i j).2
+
+private lemma ds_physicalGram_vanish_left_right
+    (A B : Weight) (hA : HasOnlyLeftLabels A) (hB : HasSomeRightLabel B) (hBmean : B.weight.mean = 0)
+    (φ : Reg → X → ℝ) (wave : Reg → ℝ) (e : OpenPartialHomeomorph M X) (z u v : X)
+    (m : Reg →₀ ℤ) (hmR : ∀ r, m (.inr r) = 0) :
+    (physicalGramCoefficients (A.carriers φ wave) (B.carriers φ wave) e z u v).1 m = 0 ∧
+    (physicalGramCoefficients (A.carriers φ wave) (B.carriers φ wave) e z u v).2 m = 0 := by
+  refine ds_physicalGram_vanish_of_slot_ne A B φ wave e z u v m fun p q => ?_
+  cases q with
+  | none => exact Or.inr (Or.inl (ds_realVel_none_zero _ hBmean e z v))
+  | some b =>
+    right; right
+    obtain ⟨r, hr⟩ := hB b
+    have hAp : (A.carriers φ wave).slotLabel p (.inr r) = 0 := by
+      cases p with
+      | none => rfl
+      | some a => exact hA a r
+    constructor
+    · intro hEq
+      have h := congrArg (fun f : Reg →₀ ℤ => f (.inr r)) hEq
+      simp only [Finsupp.sub_apply, hAp, zero_sub, hmR r] at h
+      exact hr (neg_eq_zero.mp h)
+    · intro hEq
+      have h := congrArg (fun f : Reg →₀ ℤ => f (.inr r)) hEq
+      simp only [Finsupp.add_apply, hAp, zero_add, hmR r] at h
+      exact hr h
+
+private lemma ds_physicalGram_vanish_right_left
+    (A B : Weight) (hA : HasSomeRightLabel A) (hAmean : A.weight.mean = 0) (hB : HasOnlyLeftLabels B)
+    (φ : Reg → X → ℝ) (wave : Reg → ℝ) (e : OpenPartialHomeomorph M X) (z u v : X)
+    (m : Reg →₀ ℤ) (hmR : ∀ r, m (.inr r) = 0) :
+    (physicalGramCoefficients (A.carriers φ wave) (B.carriers φ wave) e z u v).1 m = 0 ∧
+    (physicalGramCoefficients (A.carriers φ wave) (B.carriers φ wave) e z u v).2 m = 0 := by
+  refine ds_physicalGram_vanish_of_slot_ne A B φ wave e z u v m fun p q => ?_
+  cases p with
+  | none => exact Or.inl (ds_realVel_none_zero _ hAmean e z u)
+  | some a =>
+    right; right
+    obtain ⟨r, hr⟩ := hA a
+    have hBq : (B.carriers φ wave).slotLabel q (.inr r) = 0 := by
+      cases q with
+      | none => rfl
+      | some b => exact hB b r
+    constructor
+    · intro hEq
+      have h := congrArg (fun f : Reg →₀ ℤ => f (.inr r)) hEq
+      simp only [Finsupp.sub_apply, hBq, sub_zero, hmR r] at h
+      exact hr h
+    · intro hEq
+      have h := congrArg (fun f : Reg →₀ ℤ => f (.inr r)) hEq
+      simp only [Finsupp.add_apply, hBq, add_zero, hmR r] at h
+      exact hr h
+
+private lemma ds_physicalGram_vanish_right_right
+    (P : Weight) (hP : HasOnlyRightLabels P) (hPmean : P.weight.mean = 0)
+    (φ : Reg → X → ℝ) (wave : Reg → ℝ) (e : OpenPartialHomeomorph M X) (z u v : X)
+    (m : Reg →₀ ℤ) (hmL : ∃ l, m (.inl l) ≠ 0) :
+    (physicalGramCoefficients (P.carriers φ wave) (P.carriers φ wave) e z u v).1 m = 0 ∧
+    (physicalGramCoefficients (P.carriers φ wave) (P.carriers φ wave) e z u v).2 m = 0 := by
+  refine ds_physicalGram_vanish_of_slot_ne P P φ wave e z u v m fun p q => ?_
+  cases p with
+  | none => exact Or.inl (ds_realVel_none_zero _ hPmean e z u)
+  | some a =>
+    cases q with
+    | none => exact Or.inr (Or.inl (ds_realVel_none_zero _ hPmean e z v))
+    | some b =>
+      right; right
+      obtain ⟨l, hl⟩ := hmL
+      have haL : (P.carriers φ wave).slotLabel (some a) (.inl l) = 0 := hP a l
+      have hbL : (P.carriers φ wave).slotLabel (some b) (.inl l) = 0 := hP b l
+      constructor
+      · intro hEq
+        have h := congrArg (fun f : Reg →₀ ℤ => f (.inl l)) hEq
+        simp only [Finsupp.sub_apply, haL, hbL, sub_self] at h
+        exact hl h.symm
+      · intro hEq
+        have h := congrArg (fun f : Reg →₀ ℤ => f (.inl l)) hEq
+        simp only [Finsupp.add_apply, haL, hbL, add_zero] at h
+        exact hl h.symm
+
+/-- **Stage-2 Left-Sector Orthogonality**:
+For any nonzero left-register single-letter word `m = Finsupp.single (.inl u_k) k` (`k ≠ 0`),
+all right-sector (`P, R`) binary terms in Stage 2 (`V₂ = Y_w ++ P`, `Z₂ = Z_w ++ R`) vanish
+identically, so `quarticFoldedSourceRows` on `(U, V₂, Z₂)` equals `quarticFoldedSourceRows`
+on the pure Band-0 triple `(U, Y_w, Z_w)`! -/
+theorem quarticFoldedSourceRows_stage2_left_eq
+    {S : Type*} [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare X)
+    (U Y_w P Z_w R : Weight)
+    (hU : HasOnlyLeftLabels U) (hY : HasOnlyLeftLabels Y_w) (hZ : HasOnlyLeftLabels Z_w)
+    (hPonly : HasOnlyRightLabels P) (hPsome : HasSomeRightLabel P) (hPmean : P.weight.mean = 0)
+    (hRsome : HasSomeRightLabel R) (hRmean : R.weight.mean = 0)
+    (φ : Reg → X → ℝ) (wave : Reg → ℝ)
+    (e ob : OpenPartialHomeomorph M X) (u_k : ℕ) (k : ℤ) (hk : k ≠ 0) (mask : X → ℝ) :
+    quarticFoldedSourceRows j (U.carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave)
+      ((appendMixedWeight Z_w R).carriers φ wave) e ob (Finsupp.single (.inl u_k) k) 2 mask =
+    quarticFoldedSourceRows j (U.carriers φ wave) (Y_w.carriers φ wave)
+      (Z_w.carriers φ wave) e ob (Finsupp.single (.inl u_k) k) 2 mask := by
+  have hBin (z : X) (m : Reg →₀ ℤ) (hmR : ∀ r, m (.inr r) = 0) (hmL : ∃ l, m (.inl l) ≠ 0) :
+      quarticIntegerBinary (U.carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave)
+        ((appendMixedWeight Z_w R).carriers φ wave) ob z m 2 =
+      quarticIntegerBinary (U.carriers φ wave) (Y_w.carriers φ wave)
+        (Z_w.carriers φ wave) ob z m 2 := by
+    have hUR (a b : X) := ds_physicalGram_vanish_left_right U R hU hRsome hRmean φ wave ob z a b m hmR
+    have hRU (a b : X) := ds_physicalGram_vanish_right_left R U hRsome hRmean hU φ wave ob z a b m hmR
+    have hYP (a b : X) := ds_physicalGram_vanish_left_right Y_w P hY hPsome hPmean φ wave ob z a b m hmR
+    have hPY (a b : X) := ds_physicalGram_vanish_right_left P Y_w hPsome hPmean hY φ wave ob z a b m hmR
+    have hPP (a b : X) := ds_physicalGram_vanish_right_right P hPonly hPmean φ wave ob z a b m hmL
+    have hEqC (a b : X) :
+        (physicalGramCoefficients (U.carriers φ wave) ((appendMixedWeight Z_w R).carriers φ wave) ob z a b).1 m =
+          (physicalGramCoefficients (U.carriers φ wave) (Z_w.carriers φ wave) ob z a b).1 m ∧
+        (physicalGramCoefficients (U.carriers φ wave) ((appendMixedWeight Z_w R).carriers φ wave) ob z a b).2 m =
+          (physicalGramCoefficients (U.carriers φ wave) (Z_w.carriers φ wave) ob z a b).2 m ∧
+        (physicalGramCoefficients ((appendMixedWeight Z_w R).carriers φ wave) (U.carriers φ wave) ob z a b).1 m =
+          (physicalGramCoefficients (Z_w.carriers φ wave) (U.carriers φ wave) ob z a b).1 m ∧
+        (physicalGramCoefficients ((appendMixedWeight Z_w R).carriers φ wave) (U.carriers φ wave) ob z a b).2 m =
+          (physicalGramCoefficients (Z_w.carriers φ wave) (U.carriers φ wave) ob z a b).2 m ∧
+        (physicalGramCoefficients ((appendMixedWeight Y_w P).carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave) ob z a b).1 m =
+          (physicalGramCoefficients (Y_w.carriers φ wave) (Y_w.carriers φ wave) ob z a b).1 m ∧
+        (physicalGramCoefficients ((appendMixedWeight Y_w P).carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave) ob z a b).2 m =
+          (physicalGramCoefficients (Y_w.carriers φ wave) (Y_w.carriers φ wave) ob z a b).2 m := by
+      rw [physicalGramCoefficients_append_right U Z_w R hRmean,
+        physicalGramCoefficients_append_left U Z_w R hRmean,
+        physicalGramCoefficients_append_right (appendMixedWeight Y_w P) Y_w P hPmean,
+        physicalGramCoefficients_append_left Y_w Y_w P hPmean,
+        physicalGramCoefficients_append_left P Y_w P hPmean]
+      simp only [Prod.fst_add, Prod.snd_add, Finsupp.add_apply,
+        (hUR a b).1, (hUR a b).2, (hRU a b).1, (hRU a b).2,
+        (hYP a b).1, (hYP a b).2, (hPY a b).1, (hPY a b).2, (hPP a b).1, (hPP a b).2, add_zero]
+      exact ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+    apply Prod.ext <;> ext a b
+    · change -(((integerGramBinary (U.carriers φ wave) ((appendMixedWeight Z_w R).carriers φ wave) ob z m).1 a b +
+          (integerGramBinary ((appendMixedWeight Z_w R).carriers φ wave) (U.carriers φ wave) ob z m).1 a b) +
+          (integerGramBinary ((appendMixedWeight Y_w P).carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave) ob z m).1 a b) =
+        -(((integerGramBinary (U.carriers φ wave) (Z_w.carriers φ wave) ob z m).1 a b +
+          (integerGramBinary (Z_w.carriers φ wave) (U.carriers φ wave) ob z m).1 a b) +
+          (integerGramBinary (Y_w.carriers φ wave) (Y_w.carriers φ wave) ob z m).1 a b)
+      rw [(integerGramBinary_apply (U.carriers φ wave) ((appendMixedWeight Z_w R).carriers φ wave) ob z a b m).1,
+        (integerGramBinary_apply ((appendMixedWeight Z_w R).carriers φ wave) (U.carriers φ wave) ob z a b m).1,
+        (integerGramBinary_apply ((appendMixedWeight Y_w P).carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave) ob z a b m).1,
+        (integerGramBinary_apply (U.carriers φ wave) (Z_w.carriers φ wave) ob z a b m).1,
+        (integerGramBinary_apply (Z_w.carriers φ wave) (U.carriers φ wave) ob z a b m).1,
+        (integerGramBinary_apply (Y_w.carriers φ wave) (Y_w.carriers φ wave) ob z a b m).1,
+        (hEqC a b).1, (hEqC a b).2.2.1, (hEqC a b).2.2.2.2.1]
+    · change -(((integerGramBinary (U.carriers φ wave) ((appendMixedWeight Z_w R).carriers φ wave) ob z m).2 a b +
+          (integerGramBinary ((appendMixedWeight Z_w R).carriers φ wave) (U.carriers φ wave) ob z m).2 a b) +
+          (integerGramBinary ((appendMixedWeight Y_w P).carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave) ob z m).2 a b) =
+        -(((integerGramBinary (U.carriers φ wave) (Z_w.carriers φ wave) ob z m).2 a b +
+          (integerGramBinary (Z_w.carriers φ wave) (U.carriers φ wave) ob z m).2 a b) +
+          (integerGramBinary (Y_w.carriers φ wave) (Y_w.carriers φ wave) ob z m).2 a b)
+      rw [(integerGramBinary_apply (U.carriers φ wave) ((appendMixedWeight Z_w R).carriers φ wave) ob z a b m).2,
+        (integerGramBinary_apply ((appendMixedWeight Z_w R).carriers φ wave) (U.carriers φ wave) ob z a b m).2,
+        (integerGramBinary_apply ((appendMixedWeight Y_w P).carriers φ wave) ((appendMixedWeight Y_w P).carriers φ wave) ob z a b m).2,
+        (integerGramBinary_apply (U.carriers φ wave) (Z_w.carriers φ wave) ob z a b m).2,
+        (integerGramBinary_apply (Z_w.carriers φ wave) (U.carriers φ wave) ob z a b m).2,
+        (integerGramBinary_apply (Y_w.carriers φ wave) (Y_w.carriers φ wave) ob z a b m).2,
+        (hEqC a b).2.1, (hEqC a b).2.2.2.1, (hEqC a b).2.2.2.2.2]
+  have hmR : ∀ r, (Finsupp.single (Sum.inl u_k : Reg) k) (.inr r) = 0 := fun r =>
+    Finsupp.single_eq_of_ne (by simp)
+  have hmL : ∃ l, (Finsupp.single (Sum.inl u_k : Reg) k) (.inl l) ≠ 0 :=
+    ⟨u_k, by simpa only [Finsupp.single_eq_same] using hk⟩
+  have hnmR : ∀ r, (-(Finsupp.single (Sum.inl u_k : Reg) k)) (.inr r) = 0 := fun r => by
+    simp only [Finsupp.neg_apply, hmR r, neg_zero]
+  have hnmL : ∃ l, (-(Finsupp.single (Sum.inl u_k : Reg) k)) (.inl l) ≠ 0 :=
+    ⟨u_k, by simp only [Finsupp.neg_apply, Finsupp.single_eq_same, neg_ne_zero]; exact hk⟩
+  unfold quarticFoldedSourceRows
+  apply Prod.ext <;> funext y <;> simp only [hBin _ _ hmR hmL, hBin _ _ hnmR hnmL]
+
+end Stage2LeftSectorOrthogonality
 
 section DrivenStageAssemblers
 
@@ -481,6 +760,290 @@ theorem exists_weighted_stage_solves_of_keyWitness
   · rw [hSkey, hSd, hd_sub]; exact hwaveD
   · rw [hSown, hSctr]; exact hSroom
 
+/-- **Stage-2 Two-Band Left-Sector-Orthogonal Weighted Hermite Constructor**:
+Handles BOTH Band-0 (`key = .inl u`, scale `coarse`, via `quarticFoldedSourceRows_stage2_left_eq`
+on `(U, Y_w, Z_w)`) AND Band-1 (`key = .inr v`, scale `meshFine`, directly on `(U, V₂, Z₂)`)
+with the EXACT same pre-state `(K_slow, entryCap, C_err, stageCap)`! -/
+theorem exists_weighted_stage2_twoBand_solves_of_keyWitness
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare X)
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ X))
+    (basis : Module.Basis (Fin n) ℝ X)
+    (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
+    (r m₀ : ℕ)
+    (par : PhysicalFeedbackParameters n r)
+    (R_in R_supp : ℝ) (hRsupp1 : 1 ≤ R_supp) (A_cmp : ℝ) (hAcmp : 1 ≤ A_cmp)
+    (hLadder1 : R_in + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1) ≤ R_supp)
+    (hLadder2 : (Real.sqrt (n : ℝ) + 1) + A_cmp * (R_in + 8 * R_supp) ≤ (twoBandHarmCoeff n A_cmp : ℝ))
+    (hRinLeOut : R_in ≤ 8 * R_supp)
+    (grade_hi P_out : ℕ) (hgrade_ge : quarticFeedbackBase m₀ (nativeGridFeedbackDepth n r) 2 ≤ grade_hi)
+    (floor cap_ang B_row I_row : ℝ) (freq : ℝ≥0) (Bβ cG G₀ B_gram B_comp B_left : ℝ)
+    (hfloor : 0 < floor) (hcap_ang : 0 ≤ cap_ang)
+    (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hβ0 : 0 ≤ Bβ)
+    (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
+    (P_U P_V P_Z : ForcingSeedRate) {C_U C_V C_Z : ℝ}
+    (hCU : 0 ≤ C_U) (hCV : 0 ≤ C_V) (hCZ : 0 ≤ C_Z) :
+    let depthG := nativeGridFeedbackDepth n r
+    let depth := 2 * depthG + 1
+    let G_ord := max (grade_hi + 3) P_out
+    let grid := weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang
+    let M_ann := max 1 (historyProfileMoments par)
+    let N_ord := max 7 M_ann
+    let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
+    let rect := registeredPrimaryRectangles grid N_ord G_ord (depth + 1)
+    let P_req := max P_out ((rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.fst)
+    let L₂ := (rect ⟨2, by have := nativeGridFeedbackDepth_ge_one n r; omega⟩).sup Prod.snd
+    let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
+    ∃ (K_slow : ℝ≥0) (entryCap : Pos),
+      ∀ (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
+        (_hparBook : pricedGridParameters (κ := Reg) (q := q) j dual basis atlas win r m₀ rawRates costBook = par),
+        let rates := fun t : Fin 3 ↦ (rawRates t).buffered
+        let prices := costBook.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+        let book := prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M)
+          j dual basis m₀ depthG rates prices (nativeGridCountRate «ι» n)
+        let src := (book.1 2).positiveRate
+        let γ_err := registeredTerminalLateExponent par depth - (src.loss : ℝ) * (par.β + par.η) -
+          (3 * ((2 : Fin 3).val : ℝ) / 2) * (1 / 16 : ℝ)
+        ∃ (C_err : ℝ≥0) (stageCap : Pos),
+          (stageCap : ℝ) ≤ (entryCap : ℝ) ∧ (stageCap : ℝ) ≤ 1 ∧
+          ∀ (site : MixedPhysicalSite Reg «ι» n M)
+            (_hatlas : site.atlas = atlas) (_hwin : site.window = win.window)
+            (_hexp16 : site.exponent ≤ 1 / 16)
+            (_hamp : site.amplitude ≤ (stageCap : ℝ)),
+            let grade₀ := quarticFeedbackBase m₀ depthG 2
+            let cntCoeff := enlargedCellCountCoeff «ι» n R_harm prices.primaryCount * (1 : ℝ)
+            let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+            let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+            ((3 * cntCoeff * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1 ∧
+             (cntCoeff * C_tr * (C_err : ℝ)) *
+               site.amplitude ^ (γ_err - 9 / 8 - (prices.primaryCount.loss : ℝ) * (par.β + par.η) -
+                 ((n : ℝ) + 0) * par.β) ≤ 1) ∧
+            ∀ {Cut : Type uCut} [DecidableEq Cut] [Fintype Cut]
+              (rim : MaterialPhaseCollar site.atlas site.window)
+              (phase : Reg → M → ℝ) (wave : Reg → ℝ)
+              {U Y_w P Z_w R_w : Weight}
+              (hUord : U.hasLetterOrder 1) (hYord : Y_w.hasLetterOrder 2) (hZord : Z_w.hasLetterOrder 3)
+              (hUleft : HasOnlyLeftLabels U) (hYleft : HasOnlyLeftLabels Y_w) (hZleft : HasOnlyLeftLabels Z_w)
+              (hPonly : HasOnlyRightLabels P) (hPsome : HasSomeRightLabel P) (hPmean : P.weight.mean = 0)
+              (hRsome : HasSomeRightLabel R_w) (hRmean : R_w.weight.mean = 0)
+              (G : RegisteredGridSpectrum (site.withMaterialPhases phase wave) U
+                (appendMixedWeight Y_w P) (appendMixedWeight Z_w R_w) 2 Cut)
+              (origin : «ι» → X) (cellIdx : Cut → Fin n → ℤ)
+              (_hmask : ∀ c, (G.partition c : M → ℝ) =
+                physicalGridMask site.atlas site.center site.scale origin
+                  ⟨Real.sqrt (site.amplitude ^ blockExponent r),
+                    Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ (G.origin c) (cellIdx c))
+              {δ_cmp : ℝ}
+              (_hCmp : ChargedAtlasComparisonNear site.atlas ⟨site.window, site.closed, site.inside⟩ δ_cmp A_cmp)
+              (_hcarry : ∀ o, tsupport (site.atlas.part o) ⊆ site.window o)
+              (_hObsWin : ∀ o z, z ∈ site.obs o → (site.chart o).symm z ∈ site.window o)
+              (w : Pos) (_scaleW : (w : ℝ) = 33 * site.amplitude ^ (blockExponent r / 2 - blockExponent r / 640) / 128)
+              (_hOutLeW : 8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β) ≤ (w : ℝ) / 2)
+              (_hCollarCell : (site.scale : ℝ) * (2 * materialGridRadius n
+                ⟨Real.sqrt (site.amplitude ^ blockExponent r),
+                  Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩) ≤ δ_cmp)
+              (_hCollarOut : (site.scale : ℝ) * ((R_in + 8 * R_supp) * Real.sqrt (site.amplitude ^ blockExponent r) *
+                site.amplitude ^ (-par.β)) ≤ δ_cmp)
+              (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
+              (_hScaleL : ∀ u : ℕ, (keyScale (.inl u) : ℝ) = Real.sqrt (site.amplitude ^ blockExponent r))
+              (_hScaleR : ∀ v : ℕ, (keyScale (.inr v) : ℝ) = Real.sqrt (site.amplitude ^ (blockExponent r + 2 * par.β)))
+              {ord : ℕ} (_hord : hgrade 0 + 1 ≤ ord)
+              (_hPalHit : ∀ (cell : Cut) (key : Reg), key ∈ G.palette cell →
+                ∃ p₀ ∈ tsupport (G.partition cell),
+                  p₀ ∈ (site.chart (keyOwner key)).symm ''
+                    Metric.closedBall (keyCenter key)
+                      (R_in * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)))
+              (_hKeyWit : ∀ key : Reg,
+                KeySlotConditioningWitness.{uM, uI, uHost} j site rim phase wave
+                  keyOwner keyCenter keyScale r par ord w
+                  floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key)
+              (_hLU : P_U.loss ≤ (book.2 0).loss)
+              (_hLV : P_V.loss ≤ (book.2 1).loss)
+              (_hLZ : P_Z.loss ≤ (book.2 2).loss)
+              (meshFine : Pos) (_hFineEq : (meshFine : ℝ) = Real.sqrt (site.amplitude ^ (blockExponent r + 2 * par.β)))
+              (_hUatt_fine : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) U o L₂ P_req
+                  meshFine P_U (par.β + par.η) 0 keyOwner keyCenter keyScale key C_U z)
+              (_hVatt_fine : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) (appendMixedWeight Y_w P) o L₂ P_req
+                  meshFine P_V (par.β + par.η) 1 keyOwner keyCenter keyScale key C_V z)
+              (_hZatt_fine : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) (appendMixedWeight Z_w R_w) o L₂ P_req
+                  meshFine P_Z (par.β + par.η) 2 keyOwner keyCenter keyScale key C_Z z)
+              (_hUatt_coarse : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) U o L₂ P_req
+                  ⟨Real.sqrt (site.amplitude ^ blockExponent r), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+                  P_U (par.β + par.η) 0 keyOwner keyCenter keyScale key C_U z)
+              (_hYatt_coarse : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) Y_w o L₂ P_req
+                  ⟨Real.sqrt (site.amplitude ^ blockExponent r), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+                  P_V (par.β + par.η) 1 keyOwner keyCenter keyScale key C_V z)
+              (_hZatt_coarse : ∀ key : Reg, ∀ o z, z ∈ site.obs o →
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) Z_w o L₂ P_req
+                  ⟨Real.sqrt (site.amplitude ^ blockExponent r), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+                  P_Z (par.β + par.η) 2 keyOwner keyCenter keyScale key C_Z z),
+              let coarse : Pos := ⟨Real.sqrt (site.amplitude ^ blockExponent r),
+                Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+              ∀ (a : Fin G.count), (mixedGridLabel G.labels a).support.card ≤ 1 →
+                Nonempty (WeightedRawDrivenOwnerSolve (q := q) j dual basis site phase wave G r m₀ rawRates costBook
+                  origin coarse cellIdx R_harm grade_hi P_out freq K_slow C_err γ_err a) := by
+  intro depthG depth G_ord grid M_ann N_ord hgrade rect P_req L₂ R_harm
+  let C_row := weightedHermiteFoldedSourceCoeff j atlas win L₂ P_U P_V P_Z 2 C_U C_V C_Z
+  have hCrow0 : 0 ≤ C_row :=
+    weightedHermiteFoldedSourceCoeff_nonneg j atlas win L₂ P_U P_V P_Z 2 hCU
+  obtain ⟨K_slow, entryCap, hMaster⟩ :=
+    raw_driven_weighted_ownerSolve_of_room_and_folded_source.{uM, uHost, uI, uCut} (q := q)
+      j dual basis atlas win r m₀ 2 par R_supp hRsupp1 R_harm grade_hi P_out hgrade_ge
+      floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left C_row
+      hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0 hCrow0
+  refine ⟨K_slow, entryCap, ?_⟩
+  intro rawRates costBook hparBook rates prices book src γ_err
+  obtain ⟨C_err, hSolveBook⟩ := hMaster rawRates costBook hparBook
+  obtain ⟨stageCap, hCapLeEntry, hCapLe1, hGates⟩ :=
+    exists_weighted_hermite_stage_caps (q := q) j dual basis atlas win r m₀ 2 rawRates costBook
+      R_harm freq K_slow C_err entryCap
+  refine ⟨C_err, stageCap, hCapLeEntry, hCapLe1, ?_⟩
+  intro site hatlas hwin hexp16 hamp
+  have hGatesSite :
+      let grade₀ := quarticFeedbackBase m₀ depthG 2
+      let cntCoeff := enlargedCellCountCoeff «ι» n R_harm prices.primaryCount * (1 : ℝ)
+      let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+      let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+      (3 * cntCoeff * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1 ∧
+      (cntCoeff * C_tr * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (prices.primaryCount.loss : ℝ) * (par.β + par.η) -
+          ((n : ℝ) + 0) * par.β) ≤ 1 := by
+    have hG := hGates site hatlas hwin hamp
+    simpa only [hparBook] using hG
+  refine ⟨hGatesSite, ?_⟩
+  intro Cut _ _ rim phase wave U Y_w P Z_w R_w hUord hYord hZord hUleft hYleft hZleft
+    hPonly hPsome hPmean hRsome hRmean G origin cellIdx hmask δ_cmp hCmp hcarry hObsWin
+    w scaleW hOutLeW hCollarCell hCollarOut keyOwner keyCenter keyScale hScaleL hScaleR
+    ord hord hPalHit hKeyWit hLU hLV hLZ meshFine hFineEq
+    hUatt_fine hVatt_fine hZatt_fine hUatt_coarse hYatt_coarse hZatt_coarse coarse a ha
+  obtain ⟨key, k, hk_pos, hk_le, hkeyPal, horient⟩ :=
+    singleLetter_mixedGridLabel_decomp site G a ha
+  obtain ⟨x_exp, hband, hdEq, hwaveD, hdeltaD, Host, law, body, yc, N₁, P_rm, j_slot, hc, t,
+    t_row, R₀, R_B, F₀, E₀, hmetEq, hstrEq, hcond, hfreq, hbeta, hpaid, hfitW, hreg, hgeo,
+    hWinObs, hBallInP⟩ := hKeyWit key
+  let o := keyOwner key
+  let c := keyCenter key
+  let d := keyScale key
+  have hd_sub : (⟨Real.sqrt (site.amplitude ^ x_exp),
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ : Pos) = d :=
+    Subtype.ext hdEq.symm
+  have hwaveX : wave key = (Real.sqrt (site.amplitude ^ x_exp)) ^ 2 := by rw [hwaveD, hdEq]
+  have hdeltaX : site.δ ≤ (Real.sqrt (site.amplitude ^ x_exp)) ^ 2 := by rw [← hdEq]; exact hdeltaD
+  have hcoarse1 : (coarse : ℝ) ≤ 1 :=
+    (Real.sqrt_le_sqrt (Real.rpow_le_one site.positive.le site.small (blockExponent_pos r).le)).trans_eq
+      Real.sqrt_one
+  have hdBds := band_scale_le_coarse site.positive site.small par hband
+  have hdMesh : (d : ℝ) ≤ (coarse : ℝ) := hdEq ▸ hdBds.1
+  have hd1 : (d : ℝ) ≤ 1 := hdEq ▸ hdBds.2
+  have hballs := hermite_room_balls_of_observed site rim o P_rm.window c w
+    hWinObs (hObsWin o) hBallInP
+  have hSuppLeOut : R_supp ≤ 8 * R_supp := by linarith only [hRsupp1]
+  have hGeo5 := stage_singleLetter_room_geometry site G origin coarse cellIdx hmask
+    hAcmp hCmp hcarry par.beta_pos.le hLadder1 hLadder2 hRinLeOut hSuppLeOut
+    hOutLeW hCollarCell hCollarOut (mixedGridCell G.labels a) o c P_rm.window
+    hballs.1 hballs.2.1 hWinObs (hPalHit (mixedGridCell G.labels a) key hkeyPal)
+  have hcongr := site_atlas_win_congr (q := q) j dual basis r m₀ L₂ rawRates costBook
+    P_U P_V P_Z 2 C_U C_V C_Z ⟨site.window, site.closed, site.inside⟩ win hatlas hwin
+  have hparSite : pricedGridParameters (κ := Reg) (q := q) j dual basis site.atlas
+      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par :=
+    hcongr.1.trans hparBook
+  have hbookSite : prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j dual basis m₀ depthG
+      rates (costBook.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀)
+      (nativeGridCountRate «ι» n) = book := by
+    dsimp only [book, prices]; rw [hcongr.2.1]
+  have hCrowSite : weightedHermiteFoldedSourceCoeff j site.atlas
+      ⟨site.window, site.closed, site.inside⟩ L₂ P_U P_V P_Z 2 C_U C_V C_Z = C_row :=
+    hcongr.2.2
+  let live := site.withMaterialPhases phase wave
+  let ext2 := quarticFoldedSourceRows j
+    (U.carriers (live.phase o) (live.wavelength o))
+    ((appendMixedWeight Y_w P).carriers (live.phase o) (live.wavelength o))
+    ((appendMixedWeight Z_w R_w).carriers (live.phase o) (live.wavelength o))
+    (site.chart o) (site.chart o) (Finsupp.single key k) 2 (G.ownerMask (mixedGridCell G.labels a) o)
+  have hFold :
+      ContDiffOn ℝ ∞ ext2.1 (P_rm.window ∩ (site.chart o).target) ∧
+      ContDiffOn ℝ ∞ ext2.2 (P_rm.window ∩ (site.chart o).target) ∧
+      (∀ x ∈ tsupport (G.ownerMask (mixedGridCell G.labels a) o),
+        ForcingJet L₂ d (P_rm.window ∩ (site.chart o).target) {x} ext2.1
+          (C_row * src.value site.amplitude site.δ (par.β + par.η) (2 : Fin 3).val /
+            (1 + dist x c / (d : ℝ)) ^ P_req)) ∧
+      (∀ x ∈ tsupport (G.ownerMask (mixedGridCell G.labels a) o),
+        ForcingJet L₂ d (P_rm.window ∩ (site.chart o).target) {x} ext2.2
+          (C_row * src.value site.amplitude site.δ (par.β + par.η) (2 : Fin 3).val /
+            (1 + dist x c / (d : ℝ)) ^ P_req)) := by
+    cases key with
+    | inl u_k =>
+      have hdCoarse : d = coarse := Subtype.ext (hScaleL u_k)
+      have hInChart : ∀ cell : Cut, tsupport (G.partition cell) ⊆ (live.chart (G.origin cell)).source := by
+        intro cell y hy
+        rw [hmask cell] at hy
+        exact (physicalGridMask_window site.atlas site.center site.scale origin coarse (G.origin cell) (cellIdx cell) hy).1
+      let G_left : RegisteredGridSpectrum live U Y_w Z_w 2 Cut :=
+        RegisteredGridSpectrum.on_rooms live U Y_w Z_w 2 hUord (fun _ => hYord) (fun _ => hZord)
+          G.origin G.partition hInChart
+      have hFoldL := quarticFoldedSourceRows_attenuated_for_weighted_hermite (q := q)
+        j dual basis site phase wave G_left r m₀ rawRates costBook origin coarse hcoarse1 cellIdx hmask hcarry
+        (mixedGridCell G.labels a) o hGeo5.1 (.inl u_k) k hk_pos L₂ P_req d hd1 hdMesh
+        P_rm.window P_rm.openWindow c keyOwner keyCenter keyScale rfl rfl rfl
+        hGeo5.2.2.2.1 hGeo5.2.2.2.2 P_U P_V P_Z hCU hCV hCZ
+        (by rw [hbookSite]; exact hLU)
+        (fun _ => by rw [hbookSite]; exact hLV)
+        (fun _ => by rw [hbookSite]; exact hLZ)
+        (fun x hx => by
+          have hxObs := hGeo5.2.2.2.2 x hx
+          rw [hparSite, hdCoarse]; exact hUatt_coarse (.inl u_k) o x hxObs)
+        (fun _ x hx => by
+          have hxObs := hGeo5.2.2.2.2 x hx
+          rw [hparSite, hdCoarse]; exact hYatt_coarse (.inl u_k) o x hxObs)
+        (fun _ x hx => by
+          have hxObs := hGeo5.2.2.2.2 x hx
+          rw [hparSite, hdCoarse]; exact hZatt_coarse (.inl u_k) o x hxObs)
+      rw [hparSite, hbookSite, hCrowSite] at hFoldL
+      have hExtEq : ext2 = quarticFoldedSourceRows j
+          (U.carriers (live.phase o) (live.wavelength o))
+          (Y_w.carriers (live.phase o) (live.wavelength o))
+          (Z_w.carriers (live.phase o) (live.wavelength o))
+          (site.chart o) (site.chart o) (Finsupp.single (.inl u_k) k) 2
+          (G_left.ownerMask (mixedGridCell G.labels a) o) :=
+        quarticFoldedSourceRows_stage2_left_eq j U Y_w P Z_w R_w hUleft hYleft hZleft
+          hPonly hPsome hPmean hRsome hRmean (live.phase o) (live.wavelength o)
+          (site.chart o) (site.chart o) u_k k hk_pos.ne' (G.ownerMask (mixedGridCell G.labels a) o)
+      rw [hExtEq]; exact hFoldL
+    | inr v_k =>
+      have hdFine : d = meshFine := Subtype.ext ((hScaleR v_k).trans hFineEq.symm)
+      have hFoldR := quarticFoldedSourceRows_attenuated_for_weighted_hermite (q := q)
+        j dual basis site phase wave G r m₀ rawRates costBook origin coarse hcoarse1 cellIdx hmask hcarry
+        (mixedGridCell G.labels a) o hGeo5.1 (.inr v_k) k hk_pos L₂ P_req d hd1 hdMesh
+        P_rm.window P_rm.openWindow c keyOwner keyCenter keyScale rfl rfl rfl
+        hGeo5.2.2.2.1 hGeo5.2.2.2.2 P_U P_V P_Z hCU hCV hCZ
+        (by rw [hbookSite]; exact hLU)
+        (fun _ => by rw [hbookSite]; exact hLV)
+        (fun _ => by rw [hbookSite]; exact hLZ)
+        (fun x hx => by
+          have hxObs := hGeo5.2.2.2.2 x hx
+          rw [hparSite, hdFine]; exact hUatt_fine (.inr v_k) o x hxObs)
+        (fun _ x hx => by
+          have hxObs := hGeo5.2.2.2.2 x hx
+          rw [hparSite, hdFine]; exact hVatt_fine (.inr v_k) o x hxObs)
+        (fun _ x hx => by
+          have hxObs := hGeo5.2.2.2.2 x hx
+          rw [hparSite, hdFine]; exact hZatt_fine (.inr v_k) o x hxObs)
+      rw [hparSite, hbookSite, hCrowSite] at hFoldR
+      exact hFoldR
+  obtain ⟨S, _⟩ :=
+    hSolveBook site hatlas hwin hexp16 (hamp.trans hCapLeEntry) rim phase wave G origin coarse cellIdx a
+      o key k hk_pos hk_le horient x_exp hband hwaveX hdeltaX
+      P_rm hmetEq hstrEq j_slot c hc t hcond hfreq hbeta hord hpaid w hfitW scaleW hreg hgeo
+      hballs.1 hballs.2.1 hballs.2.2 hGeo5.1 hGeo5.2.1 hGeo5.2.2.1
+      hFold.1 hFold.2.1
+      (by rw [hd_sub]; exact hFold.2.2.1)
+      (by rw [hd_sub]; exact hFold.2.2.2)
+  exact ⟨S⟩
+
 /-- **Stage-0 / Stage-1 (`t : Fin 2`) One-Call `EnlargedBand0AttenuatedStage` Builder**:
 Directly returns `Nonempty (EnlargedBand0AttenuatedStage ... G win₀)` with
 `fixed_hi = prestateHarmonicFixedOfOrder grade_hi freq K_slow` and
@@ -643,7 +1206,9 @@ end DrivenStageAssemblers
 
 #print axioms singleLetter_mixedGridLabel_decomp
 #print axioms attenuatedStage0RatePre_K1p_eq_cost1
+#print axioms quarticFoldedSourceRows_stage2_left_eq
 #print axioms exists_weighted_stage_solves_of_keyWitness
+#print axioms exists_weighted_stage2_twoBand_solves_of_keyWitness
 #print axioms enlargedBand0AttenuatedStage_of_solves
 #print axioms enlargedDrivenStage_of_solves
 
