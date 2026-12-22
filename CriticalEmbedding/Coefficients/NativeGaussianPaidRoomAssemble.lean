@@ -37,38 +37,6 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-private abbrev cubicCoordsOf {Y : Type*} (G : AddCommGroup Y)
-    (M : @Module ℝ Y _ G.toAddCommMonoid) : Type _ :=
-  @CubicKernelCoordinates Y G M
-
-private abbrev cubicSymmOf {Y : Type*} (G : AddCommGroup Y)
-    (M : @Module ℝ Y _ G.toAddCommMonoid)
-    (F : @Module.Finite ℝ Y _ G.toAddCommMonoid M)
-    (x : @CubicKernelCoordinates Y G M) : Y :=
-  (@cubicKernelCoordinatesEquiv Y G M F).symm x
-
-private theorem prod_fst_heq.{u, v} {α : Type u} {β₁ β₂ : Type v} (hβ : β₁ = β₂)
-    (w₁ : α × β₁) (w₂ : α × β₂) (hw : HEq w₁ w₂) : w₁.1 = w₂.1 := by
-  subst hβ
-  cases eq_of_heq hw
-  rfl
-
-private theorem cubicCoords_eq_of_group {Y : Type*}
-    {G₁ G₂ : AddCommGroup Y}
-    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
-    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
-    (hG : G₁ = G₂) (hM : HEq M₁ M₂) :
-    cubicCoordsOf G₁ M₁ = cubicCoordsOf G₂ M₂ := by
-  subst hG
-  cases eq_of_heq hM
-  rfl
-
-private abbrev LinEq (A B : Type*) [AddCommMonoid A] [AddCommMonoid B]
-    [Module ℝ A] [Module ℝ B] : Type _ := A ≃ₗ[ℝ] B
-
-private abbrev linEqApply {A B : Type*} [AddCommMonoid A] [AddCommMonoid B]
-    [Module ℝ A] [Module ℝ B] (e : A ≃ₗ[ℝ] B) (x : A) : B := e x
-
 private theorem subtype_val_heq.{u} {α₁ α₂ : Type u} {P₁ : α₁ → Prop} {P₂ : α₂ → Prop}
     {a₁ : Subtype P₁} {a₂ : Subtype P₂}
     (hα : α₁ = α₂) (hP : HEq P₁ P₂) (ha : HEq a₁ a₂) :
@@ -78,52 +46,50 @@ private theorem subtype_val_heq.{u} {α₁ α₂ : Type u} {P₁ : α₁ → Pro
   cases eq_of_heq ha
   rfl
 
-private theorem linearEquiv_apply_heq.{u, v}
-    {A₁ A₂ : Type u} {B₁ B₂ : Type v}
-    {MA₁ : AddCommMonoid A₁} {MA₂ : AddCommMonoid A₂}
-    {MB₁ : AddCommMonoid B₁} {MB₂ : AddCommMonoid B₂}
-    {ModA₁ : @Module ℝ A₁ _ MA₁} {ModA₂ : @Module ℝ A₂ _ MA₂}
-    {ModB₁ : @Module ℝ B₁ _ MB₁} {ModB₂ : @Module ℝ B₂ _ MB₂}
-    {e₁ : @LinEq A₁ B₁ MA₁ MB₁ ModA₁ ModB₁}
-    {e₂ : @LinEq A₂ B₂ MA₂ MB₂ ModA₂ ModB₂}
-    {x₁ : A₁} {x₂ : A₂}
-    (hA : A₁ = A₂) (hB : B₁ = B₂)
-    (hMA : HEq MA₁ MA₂) (hMB : HEq MB₁ MB₂)
-    (hModA : HEq ModA₁ ModA₂) (hModB : HEq ModB₁ ModB₂)
-    (he : HEq e₁ e₂) (hx : HEq x₁ x₂) :
-    HEq (@linEqApply A₁ B₁ MA₁ MB₁ ModA₁ ModB₁ e₁ x₁)
-        (@linEqApply A₂ B₂ MA₂ MB₂ ModA₂ ModB₂ e₂ x₂) := by
-  subst hA; subst hB
-  cases eq_of_heq hMA; cases eq_of_heq hMB
-  cases eq_of_heq hModA; cases eq_of_heq hModB
-  cases eq_of_heq he; cases eq_of_heq hx
+private theorem dfunLike_coe_heq.{u, v, w}
+    {F₁ F₂ : Type u} {α₁ α₂ : Type v} {β₁ : α₁ → Type w} {β₂ : α₂ → Type w}
+    {inst₁ : DFunLike F₁ α₁ β₁} {inst₂ : DFunLike F₂ α₂ β₂}
+    {f₁ : F₁} {f₂ : F₂} {a₁ : α₁} {a₂ : α₂}
+    (hF : F₁ = F₂) (hα : α₁ = α₂) (hβ : HEq β₁ β₂)
+    (hinst : HEq inst₁ inst₂) (hf : HEq f₁ f₂) (ha : HEq a₁ a₂) :
+    HEq (@DFunLike.coe F₁ α₁ β₁ inst₁ f₁ a₁)
+        (@DFunLike.coe F₂ α₂ β₂ inst₂ f₂ a₂) := by
+  subst hF; subst hα
+  cases eq_of_heq hβ
+  cases eq_of_heq hinst
+  cases eq_of_heq hf
+  cases eq_of_heq ha
   rfl
 
-private theorem cubicSymm_heq_of_types.{u} {Y₁ Y₂ : Type u}
-    {G₁ : AddCommGroup Y₁} {G₂ : AddCommGroup Y₂}
-    {M₁ : @Module ℝ Y₁ _ G₁.toAddCommMonoid}
-    {M₂ : @Module ℝ Y₂ _ G₂.toAddCommMonoid}
-    {F₁ : @Module.Finite ℝ Y₁ _ G₁.toAddCommMonoid M₁}
-    {F₂ : @Module.Finite ℝ Y₂ _ G₂.toAddCommMonoid M₂}
-    {x₁ : cubicCoordsOf G₁ M₁} {x₂ : cubicCoordsOf G₂ M₂}
-    (hY : Y₁ = Y₂) (hG : HEq G₁ G₂) (hM : HEq M₁ M₂) (hx : HEq x₁ x₂) :
-    HEq (cubicSymmOf G₁ M₁ F₁ x₁) (cubicSymmOf G₂ M₂ F₂ x₂) := by
-  subst hY
-  cases eq_of_heq hG
-  cases eq_of_heq hM
-  cases eq_of_heq hx
-  rfl
-
-private theorem stress_quad_mono {α : Type*} {Idx : Type*} [Fintype Idx]
-    {F : α → Type*} [∀ x, AddCommGroup (F x)] [∀ x, Module ℝ (F x)]
-    (B : ∀ x, F x → F x → ℝ)
-    {x₁ x₂ : α} (hx : x₁ = x₂)
-    (t : Idx → ℝ) {f₁ : Idx → F x₁} {f₂ : Idx → F x₂}
-    (hf : ∀ i, HEq (f₁ i) (f₂ i))
+private theorem bilin_sum_mono.{z, u, v, w} {Idx : Type z}
+    {FI₁ FI₂ : Fintype Idx}
+    {V₁ V₂ : Type u}
+    {F₁ F₂ : Type v} {G₁ G₂ : Type w}
+    {instA₁ : DFunLike F₁ V₁ (fun _ => G₁)} {instA₂ : DFunLike F₂ V₂ (fun _ => G₂)}
+    {instB₁ : DFunLike G₁ V₁ (fun _ => ℝ)} {instB₂ : DFunLike G₂ V₂ (fun _ => ℝ)}
+    {M₁ : AddCommMonoid V₁} {M₂ : AddCommMonoid V₂}
+    {S₁ : HSMul ℝ V₁ V₁} {S₂ : HSMul ℝ V₂ V₂}
+    {b₁ : F₁} {b₂ : F₂}
+    (t : Idx → ℝ) {f₁ : Idx → V₁} {f₂ : Idx → V₂}
+    (hFI : FI₁ = FI₂) (hV : V₁ = V₂) (hF : F₁ = F₂) (hG : G₁ = G₂)
+    (hA : HEq instA₁ instA₂) (hB : HEq instB₁ instB₂)
+    (hM : HEq M₁ M₂) (hS : HEq S₁ S₂)
+    (hb : HEq b₁ b₂) (hf : ∀ i, HEq (f₁ i) (f₂ i))
     {κ a₀ : ℝ} (hle : κ ≤ a₀)
-    (h : a₀ ≤ B x₁ (∑ i, t i • f₁ i) (∑ i, t i • f₁ i)) :
-    κ ≤ B x₂ (∑ i, t i • f₂ i) (∑ i, t i • f₂ i) := by
-  subst hx
+    (h : a₀ ≤ @DFunLike.coe G₁ V₁ (fun _ => ℝ) instB₁
+                (@DFunLike.coe F₁ V₁ (fun _ => G₁) instA₁ b₁
+                  (@Finset.sum Idx V₁ M₁ (@Finset.univ Idx FI₁) (fun i => @HSMul.hSMul ℝ V₁ V₁ S₁ (t i) (f₁ i))))
+                (@Finset.sum Idx V₁ M₁ (@Finset.univ Idx FI₁) (fun i => @HSMul.hSMul ℝ V₁ V₁ S₁ (t i) (f₁ i)))) :
+    κ ≤ @DFunLike.coe G₂ V₂ (fun _ => ℝ) instB₂
+          (@DFunLike.coe F₂ V₂ (fun _ => G₂) instA₂ b₂
+            (@Finset.sum Idx V₂ M₂ (@Finset.univ Idx FI₂) (fun i => @HSMul.hSMul ℝ V₂ V₂ S₂ (t i) (f₂ i))))
+          (@Finset.sum Idx V₂ M₂ (@Finset.univ Idx FI₂) (fun i => @HSMul.hSMul ℝ V₂ V₂ S₂ (t i) (f₂ i))) := by
+  subst hFI; subst hV; subst hF; subst hG
+  cases eq_of_heq hA
+  cases eq_of_heq hB
+  cases eq_of_heq hM
+  cases eq_of_heq hS
+  cases eq_of_heq hb
   have hfeq : f₁ = f₂ := funext fun i => eq_of_heq (hf i)
   subst hfeq
   exact hle.trans h
@@ -250,14 +216,12 @@ theorem paid_room_core_from_group_norms
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
       have hsrc := sp.2.1 t ht
-      refine stress_quad_mono (B := fun x u v => stressMetricForm g x u v) ?_ t ?_ hle hsrc
-      · exact congrArg (fun p : Parameter × ChartSpace => (sprayMark width.le (μ p.2)).1)
-          (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)
-      · intro i
-        refine subtype_val_heq rfl HEq.rfl ?_
-        refine linearEquiv_apply_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_
-        refine linearEquiv_apply_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_
-        exact cubicSymm_heq_of_types rfl HEq.rfl HEq.rfl HEq.rfl,
+      refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
+      intro i
+      refine subtype_val_heq rfl HEq.rfl ?_
+      refine dfunLike_coe_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl ?_
+      refine dfunLike_coe_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl ?_
+      exact dfunLike_coe_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
