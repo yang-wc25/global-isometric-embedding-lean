@@ -149,10 +149,10 @@ theorem manifold_guarded_neumann_solve
     hRJet (J_out + K) le_rfl s_base B_base hBbase hsBaseSm hsBaseJet
   let T₀ : B_glob := T_demand - R_cont s_base
   have hT₀Sm : SmoothT T₀ := by
-    change SmoothT (T_demand + -(R_cont s_base))
+    rw [show T₀ = T_demand + -(R_cont s_base) from sub_eq_add_neg _ _]
     exact hSmT_add hTdSm (hSmT_neg hRcBaseSm)
   have hT₀Bd : Bound (J_out + K) B₀ T₀ := by
-    change Bound (J_out + K) (B_demand + C_R * θ * B_base) (T_demand + -(R_cont s_base))
+    rw [show T₀ = T_demand + -(R_cont s_base) from sub_eq_add_neg _ _]
     exact hBound_add hTdJet (hBound_neg hRcBaseBd)
   -- Recursive Neumann sequence `seq : ℕ → B_glob`
   let seq : ℕ → B_glob := Nat.rec T₀ (fun _ prev => -R_cont (Solve_lin prev).1)
@@ -182,14 +182,14 @@ theorem manifold_guarded_neumann_solve
   let σ_tot : ∀ i : R_idx, Fin (count i) → X → ℝ := fun i a x => s_base i a x + s_lin i a x
   let M_steps : Fin (K + 1) → M_sp := Fin.cases M_base (fun k : Fin K => (Solve_lin (seq k.val)).2)
   -- Helper: additive operators distribute over finite sums
-  have hL_sum : ∀ {ι : Type*} (S : Finset ι) (f : ι → M_sp), L_mean (∑ m ∈ S, f m) = ∑ m ∈ S, L_mean (f m) := by
-    intro ι S f
+  have hL_sum : ∀ {κ : Type*} (S : Finset κ) (f : κ → M_sp), L_mean (∑ m ∈ S, f m) = ∑ m ∈ S, L_mean (f m) := by
+    intro κ S f
     induction S using Finset.induction_on with
     | empty => simp [hL_zero]
     | insert m₀ s hm₀ ih => simp [Finset.sum_insert hm₀, hL_add, ih]
-  have hΦ_sum : ∀ {ι : Type*} (S : Finset ι) (f : ι → ∀ i : R_idx, Fin (count i) → X → ℝ),
+  have hΦ_sum : ∀ {κ : Type*} (S : Finset κ) (f : κ → ∀ i : R_idx, Fin (count i) → X → ℝ),
       Φ₀ (fun i a x => ∑ m ∈ S, f m i a x) = ∑ m ∈ S, Φ₀ (f m) := by
-    intro ι S f
+    intro κ S f
     induction S using Finset.induction_on with
     | empty => simp [hΦ_zero]
     | insert m₀ s hm₀ ih =>
@@ -201,10 +201,10 @@ theorem manifold_guarded_neumann_solve
     hSolveSmooth (seq k.val) (hSeqProp k.val k.isLt.le).1 i a
   have hsLinSm (i : R_idx) (a : Fin (count i)) : ContDiffOn ℝ ∞ (s_lin i a) (O i) :=
     ContDiffOn.sum fun k _ => hsKSm k i a
-  have hR_sum : ∀ {ι : Type*} (S : Finset ι) (f : ι → ∀ i : R_idx, Fin (count i) → X → ℝ),
+  have hR_sum : ∀ {κ : Type*} (S : Finset κ) (f : κ → ∀ i : R_idx, Fin (count i) → X → ℝ),
       (∀ m ∈ S, ∀ i a, ContDiffOn ℝ ∞ (f m i a) (O i)) →
       R_cont (fun i a x => ∑ m ∈ S, f m i a x) = ∑ m ∈ S, R_cont (f m) := by
-    intro ι S f hf
+    intro κ S f hf
     induction S using Finset.induction_on with
     | empty => simp [hR_zero]
     | insert m₀ s hm₀ ih =>
