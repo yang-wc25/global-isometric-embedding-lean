@@ -30,8 +30,8 @@ set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
@@ -55,32 +55,32 @@ open scoped AtlasParameterInstances
 
 namespace SpectralRoomShared
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-def relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+@[instance_reducible] def relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-def sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) :=
-  letI := relClosed (V := V)
-  Submodule.Quotient.normedAddCommGroup _
-def compactAngle : CompactSpace Real.Angle := by
+attribute [local instance] relClosed
+@[instance_reducible] def sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance] sqNorm
+@[instance_reducible] def compactAngle : CompactSpace Real.Angle := by
   letI : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
-def oldNorm {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+@[instance_reducible] def oldNorm {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
     (x : M) : NormedAddCommGroup (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :=
-  letI := sqNorm (V := CriticalEmbedding.E n)
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
-def oldSpace {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+@[instance_reducible] def oldSpace {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
     (x : M) : NormedSpace ℝ (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :=
-  letI := sqNorm (V := CriticalEmbedding.E n)
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
-def oldFinite {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+@[instance_reducible] def oldFinite {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
     (x : M) : FiniteDimensional ℝ (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :=
-  letI := sqNorm (V := CriticalEmbedding.E n)
   inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E n)))
-def sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
-  letI := NewBatch05.realAngleChartedSpace
+attribute [local instance] NewBatch05.realAngleChartedSpace
+@[instance_reducible] def sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-def formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+@[instance_reducible] def formAddGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 end SpectralRoomShared
 
@@ -171,6 +171,7 @@ variable {b}
 
 /-- The linear map used to store the physical cubic coordinates controls
 both tangent bases by the same absolute operator norm. -/
+set_option backward.isDefEq.respectTransparency false in
 theorem pairStructuredReading_dist_of_contraction_bound {I J : Type*} [Fintype I] [Fintype J]
     (X Y : Fin 2 → Matrix I (Fin 96) ℝ) (X' Y' : Fin 2 → Matrix J (Fin 96) ℝ)
     (fee : ℝ) (nonnegative : 0≤fee)
@@ -598,7 +599,8 @@ def BufferedGaussianChartProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb
     ∃ (V : Set (M×ℝ)) (B : M×ℝ → Arr),IsOpen V ∧ (univ : Set M) ×ˢ Icc lowerₚ upperₚ⊆V ∧
       ContMDiffOn IS 𝓘(ℝ,Arr) ∞ B V ∧ (∀ y∈V,∀ i,(∀ v,energyColumnOperator (B y i) v∈Nrm y.1) ∧ ‖B y i‖=1) ∧
       (∀ (y : PhysicalSlow) k,2≤k → k≤n+2 → IsIso ((LocalRelativeHomology.integral k).map
-        (nativeGoodPairArrow «D» raw z m ρ sf θ d ds δ C code ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
+        (nativeGoodPairArrow (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+          (lo := lowerₚ) (hi := upperₚ) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C ε y.1 y.2 E.fourier (fun _ => 1)))) ∧
       ∃ spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) orderₚ radius₁ B,
         ∀ (extra : Parameter → Prop),(∀ᵐ p : Parameter,extra p) → ∀ U : Set Parameter,IsOpen U → 0∈U →
           ∃ q∈U,∃ p∈U,extra p ∧ Regular B p imm ∧ Rotation B p imm ∧
@@ -614,6 +616,7 @@ def BufferedGaussianChartProgram (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb
                   order r κ cap bound geometry
 
 
+set_option backward.isDefEq.respectTransparency false in
 theorem BufferedGaussianReaderProgram.with_chart_geometry (closedCore : ∀ i,IsCompact (core₀ i))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (program : BufferedGaussianReaderProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
@@ -632,6 +635,7 @@ theorem BufferedGaussianReaderProgram.with_chart_geometry (closedCore : ∀ i,Is
 /-- Apply the early chart estimate to the actual preferred chart cutoffs.
 The original positive radii and cutoff supports give the compact overlaps
 before any scaled terminal chart is selected. -/
+set_option backward.isDefEq.respectTransparency false in
 theorem BufferedGaussianProgram.with_preferred_chart_prices
     (closedCore : ∀ i,IsCompact (core₀ i))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
@@ -645,8 +649,12 @@ theorem BufferedGaussianProgram.with_preferred_chart_prices
     (program : BufferedGaussianProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields imm) :
     BufferedGaussianChartProgram b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
       tensor center core₀ inChart imm := by
-  have original := program.with_original_reader_bound imm href hf hflag sites solved geom
-  exact original.with_chart_geometry tensor center core₀ inChart closedCore imm
+  have original := BufferedGaussianProgram.with_original_reader_bound
+    b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
+    imm href hf hflag sites solved geom program
+  exact BufferedGaussianReaderProgram.with_chart_geometry
+    b «D» raw z m ρ sf θ d ds ε δ C code seed g χ weight weak fields
+    tensor center core₀ inChart closedCore imm original
 
 end EarlySignedHistory
 

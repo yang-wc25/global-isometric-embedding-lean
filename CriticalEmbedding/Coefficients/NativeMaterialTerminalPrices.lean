@@ -6,8 +6,8 @@ set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 

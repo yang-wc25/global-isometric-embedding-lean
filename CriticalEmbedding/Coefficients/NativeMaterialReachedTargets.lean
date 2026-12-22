@@ -6,8 +6,8 @@ set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
@@ -309,6 +309,7 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
 
 /-- The complete structured-target distance for the actual terminal model.
 The scalar geometry factor retains all 96 tensors and both true tangents. -/
+set_option backward.isDefEq.respectTransparency false in
 theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
@@ -383,14 +384,17 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
 end WinningTable
 
 /-- The tolerance uses the original chart geometry before choosing polar widths. -/
+set_option backward.isDefEq.respectTransparency false in
 def originalStructuredTolerance (κ geometry : ℝ) : ℝ :=
   κ / (2*(1+‖cubicStructuredReading‖*geometry))
 
+set_option backward.isDefEq.respectTransparency false in
 theorem originalStructuredTolerance_pos {κ geometry : ℝ} (hk : 0<κ) (hg : 0≤geometry) :
     0<originalStructuredTolerance κ geometry := by
   unfold originalStructuredTolerance
   positivity
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem structured_fee_lt_half {κ geometry fee : ℝ} (hg : 0≤geometry) (hf : 0≤fee)
     (small : fee<originalStructuredTolerance κ geometry) :
     ‖cubicStructuredReading‖*(fee*geometry)<κ/2 := by
