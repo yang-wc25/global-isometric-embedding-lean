@@ -112,6 +112,7 @@ private theorem registered_single_raw_section {Key:Type*} [Fintype Key] [Decidab
     ext x
     simp [allBad,Function.eval,MeasurableEquiv.piEquivPiSubtypeProd,
       Equiv.piEquivPiSubtypeProd,read,MeasurableEquiv.piUnique,Equiv.piUnique,S,singleton]
+    rfl
   rw [same,measureReal_def,←Measure.map_apply pres.measurable meas,pres.map_eq]
   exact unrestricted
 
@@ -159,7 +160,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
         apply measurableSet_le _ measurable_const
         exact continuous_abs.measurable.comp ((smooth e).continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
           ((mf (some s,letters) (letters i)).comp (measurable_subtype_coe.comp
-            (measurable_pi_apply (f := fun j : Fin 4 => ↥(U (letters j))) i))).const_smul
+            (measurable_pi_apply (δ := fun j : Fin 4 => ↥(U (letters j))) i))).const_smul
             ((quarticOccurrenceSign (s i) : ℝ) * (fast (some s,letters) / wave (letters i))))))
       · simp [enough]
   · rintro ⟨tag,letters⟩ inside
@@ -262,7 +263,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
       (fun a=>toMeasurable (μ a) (spectralFailure (ratio a) ordinary))
   have within:∀e∈tests,∀j k,e.2 k∈parent (e.2 j):=fun e he j k=>
     sub _ ((Finset.mem_filter.mp he).2.1 j k)
-  have prices:=registered_quartic_test_prices Θ μ U (fun a=>(openU a).1.measurableSet) reserve positive
+  have prices:=registered_quartic_test_prices (fun a => ↥(Θ a)) μ U (fun a=>(openU a).1.measurableSet) reserve positive
     floor tensor basis rows ratio freq wave fast ordinary mixed zone freqMeas one two ordPaid mixedPaid
   obtain ⟨packet,raw,nodes,avoid⟩:=(localGrid origin halo zero small).2 tests within bad
     (fun e _=>prices.1 e) _ prices.2 numeric
