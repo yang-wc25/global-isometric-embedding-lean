@@ -7,7 +7,7 @@ structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.c
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 100000
+set_option maxHeartbeats 200000
 set_option synthInstance.maxHeartbeats 60000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -15,8 +15,6 @@ set_option backward.isDefEq.respectTransparency true
 set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
-set_option diagnostics true
-set_option diagnostics.threshold 500
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -38,6 +36,46 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private theorem finset_sum_smul_eq_canon {ι V : Type*} (s : Finset ι)
+    (M M₀ : AddCommMonoid V) (S S₀ : SMul ℝ V)
+    (h0 : @Zero.zero V M.toZero = @Zero.zero V M₀.toZero)
+    (hadd : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M.toAdd) x y =
+      @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
+    (hsmul : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S) r x =
+      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x)
+    (t : ι → ℝ) (v : ι → V) :
+    @Finset.sum ι V M s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S) (t i) (v i)) =
+    @Finset.sum ι V M₀ s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) (t i) (v i)) := by
+  classical
+  refine Finset.induction_on s ?_ ?_
+  · simp only [Finset.sum_empty]; exact h0
+  · intro a s' ha ih
+    simp only [Finset.sum_insert ha]
+    rw [hadd, hsmul, ih]
+
+private theorem stress_quad_le_via_canon {ι V : Type*} [Fintype ι]
+    (B : V → V → ℝ) (M₀ : AddCommMonoid V) (S₀ : SMul ℝ V)
+    {M₁ M₂ : AddCommMonoid V} {S₁ S₂ : SMul ℝ V}
+    (h0₁ : @Zero.zero V M₁.toZero = @Zero.zero V M₀.toZero)
+    (hadd₁ : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M₁.toAdd) x y =
+      @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
+    (hsmul₁ : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) r x =
+      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x)
+    (h0₂ : @Zero.zero V M₂.toZero = @Zero.zero V M₀.toZero)
+    (hadd₂ : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M₂.toAdd) x y =
+      @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
+    (hsmul₂ : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) r x =
+      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x)
+    (t : ι → ℝ) (v : ι → V) {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (h : a₀ ≤ B (@Finset.sum ι V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i)))
+                (@Finset.sum ι V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i)))) :
+    κ ≤ B (@Finset.sum ι V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i)))
+          (@Finset.sum ι V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i))) := by
+  have eq₁ := finset_sum_smul_eq_canon Finset.univ M₁ M₀ S₁ S₀ h0₁ hadd₁ hsmul₁ t v
+  have eq₂ := finset_sum_smul_eq_canon Finset.univ M₂ M₀ S₂ S₀ h0₂ hadd₂ hsmul₂ t v
+  rw [eq₂, ← eq₁]
+  exact hle.trans h
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -159,7 +197,12 @@ theorem paid_room_core_from_group_norms
   have right := hright.choose
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
-    fun t ht => hle.trans (sp.2.1 t ht),
+    fun t ht => stress_quad_le_via_canon
+      (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
+      squareAddMonoid squareModule.toSMul
+      rfl (fun _ _ => rfl) (fun _ _ => rfl)
+      rfl (fun _ _ => rfl) (fun _ _ => rfl)
+      t _ hle (sp.2.1 t ht),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
