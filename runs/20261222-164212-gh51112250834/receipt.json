@@ -1,0 +1,58 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51112250834",
+  "timestamp_utc": "2026-12-22T17:22:14Z",
+  "commit_sha": "2660259259618d3afe45f359ad80cf6ff6fbf799",
+  "worker_session": "gh-actions-51112250834",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 286,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrated"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeChargedPrimaryReceivers.lean": {
+      "bytes": 55012,
+      "git_blob_sha": "9eac3e37ed3740c3afe542df7fbb2324315eb0a3"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 2402.19,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers",
+      "exit_code": 124,
+      "duration_sec": 2400.17,
+      "output_bytes": 4686643
+    }
+  ]
+}
