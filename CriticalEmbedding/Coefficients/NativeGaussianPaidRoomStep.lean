@@ -169,7 +169,13 @@ theorem paid_room_step_compact
   classical
   obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,⟨V,opV,atV,inReg,schur⟩,_⟩ := stable
   have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
-  obtain ⟨O,v,r,K,op,member,hr,kc,ks,inside,cover⟩ := paid_room_abstract
+  obtain ⟨O,v,r,K,op,member,hr,kc,ks,inside,cover⟩ := paid_room_abstract_eq
+    (E := (Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
+    (tE := inferInstance)
+    (prod_top_eq_normed
+      (prod_top_eq_normed (pi_top_eq_normed rfl)
+        (prod_top_eq_normed rfl (prod_top_eq_normed rfl (pi_top_eq_normed rfl))))
+      rfl)
     (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
     ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
     w0 (P.movingStressMarkMap b q a ha imm) y hit

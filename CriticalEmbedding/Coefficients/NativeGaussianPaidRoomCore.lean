@@ -39,6 +39,76 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 section PaidRoomCore
 open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 
+theorem pi_top_eq_normed_base {I : Type*} [Fintype I] {A : Type*}
+    [NormedAddCommGroup A] :
+    (@Pi.topologicalSpace I (fun _ => A) _ : TopologicalSpace (I → A)) =
+      (@Pi.normedAddCommGroup I (fun _ => A) _ _).toUniformSpace.toTopologicalSpace := by
+  let tN : TopologicalSpace (I → A) := (@Pi.normedAddCommGroup I (fun _ => A) _ _).toUniformSpace.toTopologicalSpace
+  apply le_antisymm
+  · intro s hs
+    have hball : ∀ a ∈ s, ∃ ε > 0, ∀ b, (∀ j, dist (b j) (a j) < ε) → b ∈ s := by
+      letI : NormedAddCommGroup (I → A) := Pi.normedAddCommGroup
+      intro a ha
+      obtain ⟨ε, hε, hsub⟩ := Metric.isOpen_iff.mp hs a ha
+      exact ⟨ε, hε, fun b hb => hsub ((dist_pi_lt_iff hε).mpr hb)⟩
+    exact (@isOpen_iff_forall_mem_open (I → A) Pi.topologicalSpace s).mpr fun a ha => by
+      obtain ⟨ε, hε, hsub⟩ := hball a ha
+      exact ⟨Set.univ.pi fun j => Metric.ball (a j) ε,
+        fun b hb => hsub b fun j => hb j (Set.mem_univ j),
+        isOpen_set_pi Set.finite_univ fun j _ => Metric.isOpen_ball,
+        fun j _ => Metric.mem_ball_self hε⟩
+  · change tN ≤ Pi.topologicalSpace
+    rw [← @continuous_id_iff_le (I → A) tN Pi.topologicalSpace]
+    letI : NormedAddCommGroup (I → A) := Pi.normedAddCommGroup
+    exact continuous_pi fun j =>
+      Metric.continuous_iff.mpr fun a ε hε =>
+        ⟨ε, hε, fun b hb => by
+          rw [dist_eq_norm]
+          exact (norm_le_pi_norm (b - a) j).trans_lt (by simpa only [dist_eq_norm] using hb)⟩
+
+theorem prod_top_eq_normed_base {A B : Type*} [NormedAddCommGroup A] [NormedAddCommGroup B] :
+    (@instTopologicalSpaceProd A B _ _ : TopologicalSpace (A × B)) =
+      (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace := by
+  let tN : TopologicalSpace (A × B) := (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace
+  apply le_antisymm
+  · intro s hs
+    have hball : ∀ p ∈ s, ∃ ε > 0, ∀ q, dist q.1 p.1 < ε → dist q.2 p.2 < ε → q ∈ s := by
+      letI : NormedAddCommGroup (A × B) := Prod.normedAddCommGroup
+      intro p hp
+      obtain ⟨ε, hε, hsub⟩ := Metric.isOpen_iff.mp hs p hp
+      exact ⟨ε, hε, fun q h1 h2 => hsub (by rw [Metric.mem_ball, Prod.dist_eq]; exact max_lt h1 h2)⟩
+    exact (@isOpen_iff_forall_mem_open (A × B) (@instTopologicalSpaceProd A B _ _) s).mpr fun p hp => by
+      obtain ⟨ε, hε, hsub⟩ := hball p hp
+      exact ⟨Metric.ball p.1 ε ×ˢ Metric.ball p.2 ε,
+        fun q hq => hsub q hq.1 hq.2,
+        Metric.isOpen_ball.prod Metric.isOpen_ball,
+        ⟨Metric.mem_ball_self hε, Metric.mem_ball_self hε⟩⟩
+  · change tN ≤ @instTopologicalSpaceProd A B _ _
+    rw [← @continuous_id_iff_le (A × B) tN (@instTopologicalSpaceProd A B _ _)]
+    change @Continuous (A × B) (A × B) tN (@instTopologicalSpaceProd A B _ _) (fun p => (p.1, p.2))
+    letI : NormedAddCommGroup (A × B) := Prod.normedAddCommGroup
+    refine Continuous.prodMk ?_ ?_
+    · exact Metric.continuous_iff.mpr fun p ε hε => ⟨ε, hε, fun q hq => by
+        rw [Prod.dist_eq] at hq; exact (le_max_left _ _).trans_lt hq⟩
+    · exact Metric.continuous_iff.mpr fun p ε hε => ⟨ε, hε, fun q hq => by
+        rw [Prod.dist_eq] at hq; exact (le_max_right _ _).trans_lt hq⟩
+
+theorem prod_top_eq_normed {A B : Type*}
+    [nA : NormedAddCommGroup A] [nB : NormedAddCommGroup B]
+    {tA : TopologicalSpace A} {tB : TopologicalSpace B}
+    (hA : tA = nA.toUniformSpace.toTopologicalSpace)
+    (hB : tB = nB.toUniformSpace.toTopologicalSpace) :
+    @instTopologicalSpaceProd A B tA tB =
+      (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace := by
+  subst hA; subst hB; exact prod_top_eq_normed_base
+
+theorem pi_top_eq_normed {I : Type*} [Fintype I] {A : Type*}
+    [nA : NormedAddCommGroup A] {tA : TopologicalSpace A}
+    (hA : tA = nA.toUniformSpace.toTopologicalSpace) :
+    @Pi.topologicalSpace I (fun _ => A) (fun _ => tA) =
+      (@Pi.normedAddCommGroup I (fun _ => A) _ (fun _ => nA)).toUniformSpace.toTopologicalSpace := by
+  subst hA; exact pi_top_eq_normed_base
+
 theorem paid_room_contDiff_core
     {E S Y W I : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactSpace E]
@@ -128,6 +198,36 @@ theorem paid_room_abstract
   refine ⟨O, v, r, K, op, member, hr, kc, ks, ?_, cover⟩
   intro w hw
   exact ⟨(inside w hw).1, fun a₀ => paid_room_ball_transfer all (inside w hw).2⟩
+
+theorem paid_room_abstract_eq
+    {E Y W I H : Type*}
+    {tE : TopologicalSpace E}
+    [nE : NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    (ht : tE = nE.toUniformSpace.toTopologicalSpace)
+    [Fintype I] [Fintype H]
+    [TopologicalSpace Y] [TopologicalSpace W]
+    (strip : W → E) (hstrip : @Continuous W E _ tE strip) (w0 : W)
+    (proj : W → Y) (y : Y) (hit : proj w0 = y)
+    (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
+    (F : E → I → CubicStructuredTarget) (reg : Set E) (opReg : @IsOpen E tE reg) (h0 : strip w0 ∈ reg)
+    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : I)
+    (pair : (Fin 2 → Matrix H (Fin 96) ℝ) × (Fin 2 → Matrix H (Fin 96) ℝ))
+    (heq : F (strip w0) j = pairStructuredReading pair)
+    (rank : 9 ≤ ((phaseRowGram (columnsOfRealImag (pair.1 0) (pair.1 1))
+      (columnsOfRealImag (pair.2 0) (pair.2 1))).map Complex.re).rank)
+    (ind : ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun k =>
+      physicalReadingForms (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1)) k v))
+    (V : Set E) (opV : @IsOpen E tE V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg) :
+    ∃ (O : Set Y) (v : Fin 96 → ℝ) (r : ℝ) (K : Set E),
+      IsOpen O ∧ y ∈ O ∧ 0 < r ∧ @IsCompact E tE K ∧ K ⊆ reg ∧
+      (∀ w ∈ K, w ∈ V ∧ ∀ a₀ : ℝ,
+        Metric.closedBall (F w j) (min a₀ (r / 2)) ⊆ gaussianSuccessWindow v) ∧
+      (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') := by
+  subst ht
+  letI : ProperSpace E := FiniteDimensional.proper ℝ E
+  exact paid_room_abstract strip hstrip w0 proj y hit hopen F reg opReg h0 hsmooth j
+    pair heq rank ind V opV atV inReg
 
 end PaidRoomCore
 
