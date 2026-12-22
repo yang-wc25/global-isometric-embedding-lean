@@ -843,7 +843,10 @@ theorem cutSlotChartForm_smooth {P : Type*} [NormedAddCommGroup P] [NormedSpace 
           (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
           (EuclideanSpace.basisFun (Fin n) ℝ rc.2)) :=
     PolynomialMark.cutSlot_joint (G := fun p : P => U.mark (q_map p))
-      (PolynomialMarkSmooth.comp U.smoothMark hqSm) χ smoothχ coord (fun _ => 0) powers
+      ⟨U.smoothMark.width.comp hqSm, U.smoothMark.weight.comp hqSm, U.smoothMark.frequency.comp hqSm,
+        U.smoothMark.damping.comp hqSm, U.smoothMark.chirp.comp hqSm,
+        fun l => (U.smoothMark.realCoeff l).comp hqSm, fun l => (U.smoothMark.imagCoeff l).comp hqSm⟩
+      χ smoothχ coord (fun _ => 0) powers
       (fun _ => ρ_cut) contDiff_const _ _
   have hVec : ContDiff ℝ ∞ (fun trip : P × X =>
       (WithLp.toLp 2 fun rc : Fin n × Fin n =>
@@ -900,7 +903,7 @@ private theorem continuous_compactSupport_integrable_prod {Θ B : Type*}
     (isCompact_univ.prod hK).of_isClosed_subset (isClosed_tsupport f) hSupp
   exact hfCont.integrable_of_hasCompactSupport hComp
 
-private theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
+theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
     [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
     [Fintype σ]
     (χ : X → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
@@ -1061,8 +1064,10 @@ private theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
               rw [hArg, hPt] at hSl; rw [hSl]
               have h1 := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
                 (iteratedFDeriv ℝ l (U.fullSlot (eb r_i) (eb c_j)) (q_a 0 (key θ) u, y)) (fun _ : Fin l => inlM)
+              have hInlNorm : ‖inlM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+                simp [inlM, Prod.norm_def]
               have hP : (∏ _a : Fin l, ‖inlM‖) ≤ 1 :=
-                Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => ContinuousLinearMap.norm_inl_le)
+                Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInlNorm)
               exact (h1.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans
                 (hSlotM r_i c_j (q_a 0 (key θ) u) (hqBox 0 ⟨le_rfl, zero_le_one⟩ (key θ) u) y l (hl.trans hk))
             have hIn (l : ℕ) (hl1 : 1 ≤ l) (hlk : l ≤ k) :
@@ -1196,8 +1201,10 @@ private theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
             rw [hArg, hPt] at hSl; rw [hSl]
             have h1 := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
               (iteratedFDeriv ℝ m' (U.fullSlot (eb r_i) (eb c_j)) (q_a 0 (key θ) z, y)) (fun _ : Fin m' => inlM)
+            have hInlNorm : ‖inlM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+              simp [inlM, Prod.norm_def]
             have hP : (∏ _a : Fin m', ‖inlM‖) ≤ 1 :=
-              Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => ContinuousLinearMap.norm_inl_le)
+              Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInlNorm)
             exact (h1.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans
               (hSlotM r_i c_j (q_a 0 (key θ) z) (hqBox 0 ⟨le_rfl, zero_le_one⟩ (key θ) z) y m' (hm'.trans (hj'.trans hl)))
           have hInZ (m' : ℕ) (hm1 : 1 ≤ m') (hmj : m' ≤ j') :
@@ -1215,8 +1222,10 @@ private theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
               have h1 := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
                 (iteratedFDeriv ℝ m' (fun p : EuclideanSpace ℝ σ × X => q_a 0 p.1 p.2) (key θ, z))
                 (fun _ : Fin m' => ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X)
+              have hInrNorm : ‖ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X‖ ≤ 1 :=
+                ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp [Prod.norm_def]
               have hP : (∏ _a : Fin m', ‖ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X‖) ≤ 1 :=
-                Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => ContinuousLinearMap.norm_inr_le)
+                Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInrNorm)
               exact h1.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))
             have hTerm : ‖iteratedFDeriv ℝ m' (fun p : EuclideanSpace ℝ σ × X => q_a 0 p.1 p.2) (key θ, z)‖ ≤ M_q :=
               (Finset.single_le_sum (fun _ _ => norm_nonneg _)
