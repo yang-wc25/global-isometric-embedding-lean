@@ -419,7 +419,7 @@ theorem exists_rescaled_subBall_quadrature_exact_radius
                   siteOffset (d_u : ℝ) u (physicalLatticeSite (r_u : ℝ) m'))
           else 0 := by
       symm
-      apply Finset.sum_subset (Finset.filter_subset _ _)
+      apply Finset.sum_subset (Finset.filter_subset (fun m' => m' + m₀ ∈ sites) sites_u)
       intro m' hm' hNotFilt
       have hNotSite : m' + m₀ ∉ sites := fun h => hNotFilt (Finset.mem_filter.mpr ⟨hm', h⟩)
       have hNotSupp : physicalLatticeSite (r : ℝ) (m' + m₀) ∉ tsupport χ := by
