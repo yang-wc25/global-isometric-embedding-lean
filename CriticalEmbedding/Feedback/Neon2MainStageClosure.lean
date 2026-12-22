@@ -829,7 +829,7 @@ theorem exists_stage_twoBand_closure_pack
   let valueFee : ℝ := radialMaterialValueFee n (radius / 2) quote.gaussianValue
   have hValNN : 0 ≤ valueFee := by
     unfold valueFee radialMaterialValueFee
-    have h1 := quote.gaussianPos.le
+    have h1 : 0 ≤ quote.gaussianValue := quote.numbers.2.2.2.2.2.2.2.2.2.1.le
     have h2 : 0 ≤ radius / 2 := (half_pos hradius).le
     positivity
   let M₀_raw : ℝ := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖ * quote.K₀) 1) + 1
@@ -1145,7 +1145,7 @@ theorem exists_stage_twoBand_closure_pack
       (fun j => by rw [congrFun hW₁ j.val]; change Real.sqrt (n : ℝ) * (step₁ : ℝ) ≤ (32 * (d₀ : ℝ)) / 2; linarith only [hGeom.2.2.2.2.2.2.2.1])
       hLatWin₀ hLatWin₁
       (fun i => (hCutEarlyAll i.val).1) (fun j => (hCutEarlyAll j.val).1)
-      quote.λ valueFee quote.λ valueFee quote.lambdaPos quote.lambdaPos
+      quote.λ valueFee quote.λ valueFee quote.numbers.2.2.2.2.2.2.2.2.1 quote.numbers.2.2.2.2.2.2.2.2.1
       (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
       hAdm₀ hAdm₁
       (fun xm => (hRowGeomAll xm).2.2.1) (fun xm => (hRowGeomAll xm).2.2.1)
