@@ -1,10 +1,12 @@
+import Mathlib.Algebra.Group.Ext
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
-(matching `NativeGaussianFullShapeGroup`) without re-elaborating `Z`, `oldNorm`, or `CLM`
-and without triggering kernel `whnf` on `Membership.mem`, `LinearEquiv.symm`, or `VectorBundleCore`. -/
+(matching `NativeGaussianFullShapeGroup`) and propositional `AddCommGroup`/`Module`
+extensionality so the kernel never compares `ContinuousLinearMap.addCommGroup` against
+`ContinuousLinearMap.toNormedAddCommGroup` definitionally. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -38,17 +40,24 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-private theorem prod_fst_heq.{u, v} {α : Type u} {β₁ β₂ : Type v} (hβ : β₁ = β₂)
-    (w₁ : α × β₁) (w₂ : α × β₂) (hw : HEq w₁ w₂) : w₁.1 = w₂.1 := by
-  subst hβ; cases eq_of_heq hw; rfl
+private theorem addCommGroup_eq_of_add {Y : Type*} {G₁ G₂ : AddCommGroup Y}
+    (hadd : ∀ x y : Y, @HAdd.hAdd Y Y Y (@instHAdd Y G₁.toAdd) x y =
+                       @HAdd.hAdd Y Y Y (@instHAdd Y G₂.toAdd) x y) : G₁ = G₂ := by
+  ext x y
+  exact hadd x y
 
-private theorem cubicCoords_eq_of_group {Y : Type*}
-    {G₁ G₂ : AddCommGroup Y}
+private theorem module_heq_of_smul {Y : Type*}
+    {G₁ G₂ : AddCommGroup Y} (hG : G₁ = G₂)
     {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
     {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
-    (hG : G₁ = G₂) (hM : HEq M₁ M₂) :
-    @CubicKernelCoordinates Y G₁ M₁ = @CubicKernelCoordinates Y G₂ M₂ := by
-  subst hG; cases eq_of_heq hM; rfl
+    (hsmul : ∀ (r : ℝ) (y : Y),
+      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₁.toSMul) r y =
+      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₂.toSMul) r y) :
+    HEq M₁ M₂ := by
+  subst hG
+  apply heq_of_eq
+  ext r y
+  exact hsmul r y
 
 private theorem mem_pred_heq.{u, v} {α₁ α₂ : Type u} {γ₁ γ₂ : Type v}
     {inst₁ : Membership α₁ γ₁} {inst₂ : Membership α₂ γ₂} {s₁ : γ₁} {s₂ : γ₂}
@@ -63,55 +72,44 @@ private theorem subtype_val_heq.{u} {α₁ α₂ : Type u} {P₁ : α₁ → Pro
     HEq a₁.val a₂.val := by
   subst hα; cases eq_of_heq hP; cases eq_of_heq ha; rfl
 
-private theorem subtype_eq_of_mem.{u, v} {α₁ α₂ : Type u} {γ₁ γ₂ : Type v}
-    {inst₁ : Membership α₁ γ₁} {inst₂ : Membership α₂ γ₂} {s₁ : γ₁} {s₂ : γ₂}
-    (hα : α₁ = α₂) (hγ : γ₁ = γ₂) (hinst : HEq inst₁ inst₂) (hs : HEq s₁ s₂) :
-    Subtype (fun x : α₁ => @Membership.mem α₁ γ₁ inst₁ s₁ x) =
-    Subtype (fun x : α₂ => @Membership.mem α₂ γ₂ inst₂ s₂ x) := by
-  subst hα; subst hγ; cases eq_of_heq hinst; cases eq_of_heq hs; rfl
-
-private theorem linearEquiv_app3_coe_heq.{u, v, w, uA, uB}
+private theorem frame_item_heq.{u, v, w, uA, uB, uC}
     {α : Type u} {β : Type v} {P : α → β → Prop} {γ : Sort w}
-    {A : ∀ a b, P a b → γ → Type uA} {B : ∀ a b, P a b → γ → Type uB}
-    {MA : ∀ a b h c, AddCommMonoid (A a b h c)}
+    {Y : γ → Type uA} {B : ∀ a b, P a b → γ → Type uB} {C : ∀ a b, P a b → γ → Type uC}
+    {MY : ∀ c, AddCommMonoid (Y c)} {ModY : ∀ c, @Module ℝ (Y c) _ (MY c)}
     {MB : ∀ a b h c, AddCommMonoid (B a b h c)}
-    {ModA : ∀ a b h c, @Module ℝ (A a b h c) _ (MA a b h c)}
+    {MC : ∀ a b h c, AddCommMonoid (C a b h c)}
     {ModB : ∀ a b h c, @Module ℝ (B a b h c) _ (MB a b h c)}
-    (f : ∀ a b (h : P a b) (c : γ), @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _
-      (A a b h c) (B a b h c) (MA a b h c) (MB a b h c) (ModA a b h c) (ModB a b h c))
-    {a₁ a₂ : α} {b₁ b₂ : β} {h₁ : P a₁ b₁} {h₂ : P a₂ b₂} {c : γ}
-    {x₁ : A a₁ b₁ h₁ c} {x₂ : A a₂ b₂ h₂ c}
-    (ha : a₁ = a₂) (hb : b₁ = b₂) (hx : HEq x₁ x₂) :
-    HEq (f a₁ b₁ h₁ c x₁) (f a₂ b₂ h₂ c x₂) := by
-  subst ha; subst hb; cases eq_of_heq hx; rfl
-
-private theorem submodule_module_heq.{u} {M₁ M₂ : Type u}
-    {sr₁ sr₂ : Semiring ℝ}
-    {AM₁ : AddCommMonoid M₁} {AM₂ : AddCommMonoid M₂}
-    {Mod₁ : @Module ℝ M₁ sr₁ AM₁} {Mod₂ : @Module ℝ M₂ sr₂ AM₂}
-    {S₁ : @Submodule ℝ M₁ sr₁ AM₁ Mod₁} {S₂ : @Submodule ℝ M₂ sr₂ AM₂ Mod₂}
-    (hM : M₁ = M₂) (hsr : sr₁ = sr₂) (hAM : HEq AM₁ AM₂)
-    (hMod : HEq Mod₁ Mod₂) (hS : HEq S₁ S₂) :
-    HEq (@Submodule.module ℝ M₁ sr₁ AM₁ Mod₁ S₁)
-        (@Submodule.module ℝ M₂ sr₂ AM₂ Mod₂ S₂) := by
-  subst hM; subst hsr; cases eq_of_heq hAM; cases eq_of_heq hMod; cases eq_of_heq hS; rfl
-
-private theorem cubicSymm_from_submodule.{u}
-    {M₁ M₂ : Type u}
-    {G₁ : AddCommGroup M₁} {G₂ : AddCommGroup M₂}
-    {Mod₁ : @Module ℝ M₁ _ G₁.toAddCommMonoid}
-    {Mod₂ : @Module ℝ M₂ _ G₂.toAddCommMonoid}
-    {S₁ : @Submodule ℝ M₁ _ G₁.toAddCommMonoid Mod₁}
-    {S₂ : @Submodule ℝ M₂ _ G₂.toAddCommMonoid Mod₂}
-    {F₁ : @Module.Finite ℝ S₁ _ (@Submodule.addCommGroup ℝ M₁ _ G₁ Mod₁ S₁).toAddCommMonoid (@Submodule.module ℝ M₁ _ G₁.toAddCommMonoid Mod₁ S₁)}
-    {F₂ : @Module.Finite ℝ S₂ _ (@Submodule.addCommGroup ℝ M₂ _ G₂ Mod₂ S₂).toAddCommMonoid (@Submodule.module ℝ M₂ _ G₂.toAddCommMonoid Mod₂ S₂)}
-    {x₁ : @CubicKernelCoordinates S₁ (@Submodule.addCommGroup ℝ M₁ _ G₁ Mod₁ S₁) (@Submodule.module ℝ M₁ _ G₁.toAddCommMonoid Mod₁ S₁)}
-    {x₂ : @CubicKernelCoordinates S₂ (@Submodule.addCommGroup ℝ M₂ _ G₂ Mod₂ S₂) (@Submodule.module ℝ M₂ _ G₂.toAddCommMonoid Mod₂ S₂)}
-    (hM : M₁ = M₂) (hG : HEq G₁ G₂) (hMod : HEq Mod₁ Mod₂)
-    (hS : HEq S₁ S₂) (hx : HEq x₁ x₂) :
-    HEq ((@cubicKernelCoordinatesEquiv S₁ (@Submodule.addCommGroup ℝ M₁ _ G₁ Mod₁ S₁) (@Submodule.module ℝ M₁ _ G₁.toAddCommMonoid Mod₁ S₁) F₁).symm x₁)
-        ((@cubicKernelCoordinatesEquiv S₂ (@Submodule.addCommGroup ℝ M₂ _ G₂ Mod₂ S₂) (@Submodule.module ℝ M₂ _ G₂.toAddCommMonoid Mod₂ S₂) F₂).symm x₂) := by
-  subst hM; cases eq_of_heq hG; cases eq_of_heq hMod; cases eq_of_heq hS; cases eq_of_heq hx; rfl
+    {ModC : ∀ a b h c, @Module ℝ (C a b h c) _ (MC a b h c)}
+    (f_nat : ∀ a b (h : P a b) (c : γ), @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _
+      (B a b h c) (C a b h c) (MB a b h c) (MC a b h c) (ModB a b h c) (ModC a b h c))
+    (f_var : ∀ a b (h : P a b) (c : γ), @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _
+      (Y c) (B a b h c) (MY c) (MB a b h c) (ModY c) (ModB a b h c))
+    {c : γ}
+    {G₁ G₂ : AddCommGroup (Y c)}
+    {M₁ : @Module ℝ (Y c) _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ (Y c) _ G₂.toAddCommMonoid}
+    {F₁ : @Module.Finite ℝ (Y c) _ G₁.toAddCommMonoid M₁}
+    {F₂ : @Module.Finite ℝ (Y c) _ G₂.toAddCommMonoid M₂}
+    {w₁ : (α × β) × @CubicKernelCoordinates (Y c) G₁ M₁}
+    {w₂ : (α × β) × @CubicKernelCoordinates (Y c) G₂ M₂}
+    {h₁ : P w₁.1.1 w₁.1.2} {h₂ : P w₂.1.1 w₂.1.2}
+    {x₁ : @CubicKernelCoordinates (Y c) G₁ M₁}
+    {x₂ : @CubicKernelCoordinates (Y c) G₂ M₂}
+    (hadd : ∀ x y : Y c, @HAdd.hAdd (Y c) (Y c) (Y c) (@instHAdd (Y c) G₁.toAdd) x y =
+                         @HAdd.hAdd (Y c) (Y c) (Y c) (@instHAdd (Y c) G₂.toAdd) x y)
+    (hsmul : ∀ (r : ℝ) (y : Y c),
+      @HSMul.hSMul ℝ (Y c) (Y c) (@instHSMul ℝ (Y c) M₁.toSMul) r y =
+      @HSMul.hSMul ℝ (Y c) (Y c) (@instHSMul ℝ (Y c) M₂.toSMul) r y)
+    (hw : HEq w₁ w₂) (hx : HEq x₁ x₂) :
+    HEq (f_nat w₁.1.1 w₁.1.2 h₁ c (f_var w₁.1.1 w₁.1.2 h₁ c ((@cubicKernelCoordinatesEquiv (Y c) G₁ M₁ F₁).symm x₁)))
+        (f_nat w₂.1.1 w₂.1.2 h₂ c (f_var w₂.1.1 w₂.1.2 h₂ c ((@cubicKernelCoordinatesEquiv (Y c) G₂ M₂ F₂).symm x₂))) := by
+  have hG : G₁ = G₂ := addCommGroup_eq_of_add hadd
+  have hM : HEq M₁ M₂ := module_heq_of_smul hG hsmul
+  subst hG
+  cases eq_of_heq hM
+  cases eq_of_heq hw
+  cases eq_of_heq hx
+  rfl
 
 private theorem bilin_sum_mono.{z, u, v, w} {Idx : Type z}
     {FI₁ FI₂ : Fintype Idx}
@@ -271,18 +269,9 @@ theorem paid_room_core_from_group_norms
       refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
       intro i
       refine subtype_val_heq rfl (mem_pred_heq rfl rfl HEq.rfl HEq.rfl) ?_
-      refine linearEquiv_app3_coe_heq (P.nativeStressAtMark b)
-        (congrArg Prod.fst (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl))
-        (congrArg Prod.snd (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)) ?_
-      refine linearEquiv_app3_coe_heq (P.varyingStressEquiv b q a ha)
-        (congrArg Prod.fst (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl))
-        (congrArg Prod.snd (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)) ?_
-      refine cubicSymm_from_submodule
-        (subtype_eq_of_mem rfl rfl HEq.rfl HEq.rfl)
-        HEq.rfl
-        (submodule_module_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl)
-        HEq.rfl
-        HEq.rfl,
+      refine frame_item_heq (P.nativeStressAtMark b) (P.varyingStressEquiv b q a ha) ?_ ?_ HEq.rfl HEq.rfl
+      · intro x y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl))
+      · intro r y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
