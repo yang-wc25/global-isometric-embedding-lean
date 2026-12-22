@@ -500,7 +500,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   let K_hx : Set P_hx := compactHessXi n M_H c_pd M_ξ
   have hWhxOpen : IsOpen W_hx := (isOpen_omegaHess n).prod isOpen_univ
   have hKhxComp : IsCompact K_hx := isCompact_compactHessXi n M_H c_pd M_ξ
-  have hKhxSub : K_hx ⊆ W_hx := fun p hp => ⟨compactHessXi_subset_omegaHess n hc hp, mem_univ _⟩
+  have hKhxSub : K_hx ⊆ W_hx := compactHessXi_subset_omegaHess n hc
   let H_sym (p : P_hx) : Matrix (Fin n) (Fin n) ℂ := hessVecToSymMatrix p.1
   have hHsymSm (r c : Fin n) : ContDiffOn ℝ ∞ (fun p : P_hx => H_sym p r c) W_hx := by
     have h1 : ContDiff ℝ ∞ (fun p : P_hx => p.1 (r, c)) :=
@@ -589,20 +589,20 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   have hRtJet (r c : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang => nativeRoot (H (c₀ + (b : ℝ) • q.1, q.2)) r c) B_rt := by
-    have h1 := hMrtSpec (r, c) opΩu Subset.rfl hRawW hHXMem hHXSm hHXJet
+    have h1 := hMrtSpec (r, c) ⟨1, one_pos⟩ opΩu Subset.rfl hxRaw hHXSm hRawW hHXMem hHXJet
     refine jetBudget_congr opΩu Subset.rfl (jetBudget_increase h1 ((hMrtMax ⟨(r, c), rfl⟩).trans (le_max_right 1 _))) ?_
     intro q hq; dsimp only [H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
   have hBkJet (r c : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang => nativeBack (H (c₀ + (b : ℝ) • q.1, q.2)) r c) B_bk := by
-    have h1 := hMbkSpec (r, c) opΩu Subset.rfl hRawW hHXMem hHXSm hHXJet
+    have h1 := hMbkSpec (r, c) ⟨1, one_pos⟩ opΩu Subset.rfl hxRaw hHXSm hRawW hHXMem hHXJet
     refine jetBudget_congr opΩu Subset.rfl (jetBudget_increase h1 ((hMbkMax ⟨(r, c), rfl⟩).trans (le_max_right 1 _))) ?_
     intro q hq; dsimp only [H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
   have hWhJet :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => whitenedHessian (H (c₀ + (b : ℝ) • q.1, q.2)) rc.1 rc.2) : HessVec n)) M_wh := by
-    have h1 := hMwhSpec opΩu Subset.rfl hRawW hHXMem hHXSm hHXJet
+    have h1 := hMwhSpec ⟨1, one_pos⟩ opΩu Subset.rfl hxRaw hHXSm hRawW hHXMem hHXJet
     refine jetBudget_congr opΩu Subset.rfl h1 fun q hq => ?_
     ext rc; dsimp only [H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
   have hWhEntryJet (r c : Fin n) :
@@ -920,7 +920,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         (L_dir ∘ P_ker) := by
       filter_upwards [opObig.mem_nhds (hMaps hq)] with y hy
       simp only [L_dir, directionChange, dir, physicalKernelSymbol, rows, nativeGraphRows, Function.comp_apply,
-        _root_.sum_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.sum_apply, _root_.sum_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply, Complex.real_smul,
         Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, hKerEq y hy]
     have hAt : ContDiffAt ℝ (s + 1) (fun y : E n => directionChange (nativeRoot (H p)) (fun u => dir p u y) r a i) p.1 :=
@@ -949,7 +949,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (fun l => e₀ (word l)))
         ((n : ℝ) ^ s * (K2 * (K2 * B_bk) ^ s * (K2 * ((2 : ℝ) ^ (S_ord + 2 + Q_quad) * C_chr * M_P) * M_incl))) := by
     have hChrI : ForcingJet (S_ord + 2 + Q_quad) b O_big O_big (homogeneousStress «D».stress «G» (fun _ => e₀ i)) C_chr := by
-      rw [hDj]; exact (hChrJet (e₀ i)).increase (by simp [e₀])
+      rw [hDj]; exact (hChrJet (e₀ i)).increase (by rw [(EuclideanSpace.basisFun (Fin n) ℝ).norm_eq_one i, mul_one])
     have hPairFJ : ForcingJet (S_ord + 2 + Q_quad) b O_big O_big
         (fun y : E n => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y).comp (P_ker y))
         ((2 : ℝ) ^ (S_ord + 2 + Q_quad) * C_chr * M_P) :=
@@ -1016,10 +1016,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
     have hMonNorm (word : Fin mOrd → Fin n) : ‖mon word‖ ≤ 1 := by
       have hP : (∏ l : Fin mOrd, (X (word l) : MvPolynomial (Fin n) ℂ)) =
           monomial (∑ l : Fin mOrd, Finsupp.single (word l) 1) (1 : ℂ) := by
-        rw [Finset.prod_congr rfl fun l _ => (X_eq_monomial (word l) : _)]
         induction (Finset.univ : Finset (Fin mOrd)) using Finset.induction_on with
         | empty => simp [monomial_zero']
-        | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, monomial_mul, one_mul]
+        | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, MvPolynomial.X, monomial_mul, one_mul]
       have hSq : ‖mon word‖ ^ 2 ≤ 1 := by
         rw [EuclideanSpace.norm_sq_eq]
         let eTot := ∑ l : Fin mOrd, Finsupp.single (word l) 1
@@ -1150,6 +1149,8 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
                 (totalDegree_mul _ _).trans (by
                   simpa only [totalDegree_C, zero_add] using ((pderiv_totalDegree_le (f l) i).trans (hf l)).trans (by omega)))))
       refine ⟨hDeg1, fun a => ?_⟩
+      dsimp only [Q_cut]
+      simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sum_apply, Finset.sum_apply]
       change (∑ i : Fin n, constMatMulXCLM d i _ (fun l => polyCutVec d (f l)) a) +
           (∑ i : Fin n, constMatPderivCLM d i _ (fun l => polyCutVec d (f l)) a) =
         polyCutVec (1 + d) ((∑ i : Fin n, _) a + (∑ i : Fin n, _) a)
@@ -1297,6 +1298,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         rw [Finset.sum_apply]
         exact (totalDegree_finset_sum _ _).trans (Finset.sup_le fun i _ => ((hAppV i).1 a).trans (by omega))
       refine ⟨hDegTot, fun a => ?_⟩
+      dsimp only [Q_cut]
+      simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sum_apply, ContinuousLinearMap.comp_apply,
+        Finset.sum_apply]
       change matPolyApplyCLM (s + 2) d _ _ a +
           (∑ i : Fin n, cutEmbed _ (matPolyApplyCLM (s + 1) (d + 1) _ (envelopeCutOp d i _ _) a)) +
           cutEmbed _ (matPolyApplyCLM s d _ _ a) =

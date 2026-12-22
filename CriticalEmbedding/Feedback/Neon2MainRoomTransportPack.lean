@@ -1613,7 +1613,7 @@ theorem room_subBall_transport_pack_of_trace
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
-        ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩
+        ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       rw [R.tensor_eq, congrFun R.metric_eq p.1]
       simpa only [ptOf, HOf, ξOf, bRightOf, lLeftOf, hLs] using h1.2.2.2.2
     have hOrd_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
@@ -1621,14 +1621,14 @@ theorem room_subBall_transport_pack_of_trace
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
-        ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩
+        ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       rw [R.tensor_eq]; simpa only [ptOf, ξOf, hLs] using h1.2.2.2.1
     have hHXMem_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r p rc.1 rc.2), ξOf j_r p) ∈
           compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ := by
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have hαIcc : α0Of j_r + LαOf j_r p.2 ∈ Icc (1 : ℝ) (1 + r / 2) :=
-        ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩
+        ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _ hαIcc
       have hEnt := (hCbkRat (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
@@ -1641,14 +1641,14 @@ theorem room_subBall_transport_pack_of_trace
     have hLlNorm_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) (a : Fin 2) : ‖lLeftOf j_r p a‖ ≤ M_ll := by
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
-        R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _ ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩
+        R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _ ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       simpa only [ptOf, lLeftOf, hLs] using h1.2.2.1 a
     have hIntr_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) (w : StressCoordinateModel n) :
         c_intr * ‖w‖ ^ 2 ≤ intrCokernelQuad R.normal.stress (R.normal.row p.1) (ξOf j_r p) (lLeftOf j_r p) w := by
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).2 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         (hInvEx p.1 hp.1) R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _
-        ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩ w
+        ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩ w
       rw [R.tensor_eq]; simpa only [ptOf, ξOf, lLeftOf, hLs] using h1
     have hUfloor_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         let pair := nativePhysicalPair R.normal.stress (R.normal.metric p.1) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
@@ -1662,7 +1662,7 @@ theorem room_subBall_transport_pack_of_trace
       obtain ⟨t_c, htc, hLs, hα, hPairMatch⟩ := hPtMem p hp
       have hSamp := hSample_j p hp
       have hαIcc : α0Of j_r + LαOf j_r p.2 ∈ Icc (1 : ℝ) (1 + r / 2) :=
-        ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩
+        ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       constructor
       · intro v
         have hG := (hCbkRat (roomOf j_r) (kOf j_r)).2 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
@@ -1715,7 +1715,7 @@ theorem room_subBall_transport_pack_of_trace
         exact ⟨(R.packet.samplingRadius, t_c), ⟨⟨(hRadPos j_r).le, hRadLe j_r⟩, htc⟩, rfl⟩)
       (fun q hq => by
         obtain ⟨_, _, _, hα, _⟩ := hMatch j_r q.2 (hΩinBody q.2 hq.2)
-        exact ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩)
+        exact ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩)
     let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig hObigDom (closure O_eta) hCompClEta hClEtaBig
     exact room_sheet_homotopy_and_projection (Module.finBasis ℝ (StressCoordinateModel n)) j₀
       (registeredStressCoordinateMetric n) hDimS S_ord Q_ord Q_quad Q_data J_max m_proj N_cut
@@ -1774,7 +1774,7 @@ theorem room_subBall_transport_pack_of_trace
       ⟨(ρ_sub, θ), ⟨⟨hρPos.le, le_rfl⟩, mem_univ θ⟩, rfl⟩
     obtain ⟨t_c, htc, hLs, hα, _⟩ := hMatch j_r (key θ) (hΩinBody (key θ) (hKang hkMem))
     exact ⟨⟨(R.packet.samplingRadius, t_c), ⟨⟨(hRadPos j_r).le, hRadLe j_r⟩, htc⟩, hLs.symm⟩,
-      ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩⟩
+      ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩⟩
   have hColJetRaw (j_r : Fin R.packet.count) (θ : radialMomentBody arity) :
       WeightedJetBound N_raw w_raw O (fun z => colFn j_r (keyParam j_r θ, z)) B_raw_col := by
     have hBig := ((hColPack j_r).2 _ (hKeyInK j_r θ).1 _ (hKeyInK j_r θ).2).2

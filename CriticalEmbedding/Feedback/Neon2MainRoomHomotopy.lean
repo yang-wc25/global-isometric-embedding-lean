@@ -947,7 +947,7 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
                   refine Finset.sum_le_sum fun r _ => ?_
                   rw [norm_mul]
                   have hXr : ‖(X r * p j).coeff e‖ ≤ M_fs := by
-                    rw [X_eq_monomial, coeff_monomial_mul']
+                    rw [MvPolynomial.X, coeff_monomial_mul']
                     split_ifs with hle
                     · rw [one_mul]; exact hCoeffLe (p j) hDeg hCut _
                     · rw [norm_zero]; exact hMfs
@@ -1297,33 +1297,6 @@ theorem canonical_transport_outer_metric_jet_at_v
   have hTot := ForcingJet.add opO hInside hPrinc (ForcingJet.scale opO hInside 2 hAppl)
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hTot
   exact ForcingJet.congr opO hInside hTot (fun _ _ => rfl)
-
-private lemma exists_stageA_pad_cutoff {n : ℕ} (χ : E n → ℝ) (compactχ : HasCompactSupport χ) :
-    ∃ R_pad : ℝ, 0 < R_pad ∧ ∃ η_pad : E n → ℝ,
-      ContDiff ℝ ∞ η_pad ∧ HasCompactSupport η_pad ∧
-      (∀ y ∈ tsupport χ, η_pad y = 1) ∧
-      tsupport η_pad ⊆ closedBall (0 : E n) R_pad := by
-  obtain ⟨R, hRsub⟩ := compactχ.isBounded.subset_ball (0 : E n)
-  let R_pad : ℝ := max 1 (2 * max 1 R)
-  have hRpadPos : 0 < R_pad := by dsimp only [R_pad]; positivity
-  have hClSub : closure (ball (0 : E n) (R_pad / 2)) ⊆ ball (0 : E n) R_pad := by
-    intro y hy
-    have h1 : y ∈ closedBall (0 : E n) (R_pad / 2) := closure_ball_subset_closedBall hy
-    rw [mem_closedBall] at h1; rw [mem_ball]; linarith only [h1, hRpadPos]
-  obtain ⟨η_pad, hηSm, _, hηSupp, hηOne⟩ :=
-    exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞)) isOpen_ball isClosed_closure hClSub
-  have hTsupp : tsupport η_pad ⊆ closedBall (0 : E n) R_pad := by
-    rw [tsupport, hηSupp]; exact closure_ball_subset_closedBall
-  have hComp : HasCompactSupport η_pad :=
-    (isCompact_closedBall (0 : E n) R_pad).of_isClosed_subset isClosed_tsupport hTsupp
-  have hOne : ∀ y ∈ tsupport χ, η_pad y = 1 := fun y hy => by
-    have hlt : dist y 0 < R_pad / 2 := by
-      have h1 : dist y 0 < R := hRsub hy
-      have h2 : R ≤ max 1 R := le_max_right 1 R
-      have h3 : 2 * max 1 R ≤ R_pad := le_max_right 1 _
-      linarith only [h1, h2, h3]
-    exact (hηOne y).mp (subset_closure (mem_ball.mpr hlt))
-  exact ⟨R_pad, hRpadPos, η_pad, hηSm, hComp, hOne, hTsupp⟩
 
 private lemma primaryCutoffBody_subset_closedBall {n : ℕ} {η : E n → ℝ} {R : ℝ} (hR : 0 ≤ R)
     (hTsupp : tsupport η ⊆ closedBall (0 : E n) R) (z : E n) (d cut : Pos) :

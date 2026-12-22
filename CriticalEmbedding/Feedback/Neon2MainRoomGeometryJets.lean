@@ -237,8 +237,10 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
     hRowSm hRowDerivFJ hRightInv
   have hPsm : ContDiffOn ℝ ∞ P O :=
     contDiffOn_metricKernelProjection (fun _ => met) «D».row contDiffOn_const hRowSm
+      (fun _ _ => hMetPos) (fun x hx => «D».onto x (hOsub hx))
   have hQsm : ContDiffOn ℝ ∞ (fun x => metricKernelProjection eucl («D».row x)) O :=
     contDiffOn_metricKernelProjection (fun _ => eucl) «D».row contDiffOn_const hRowSm
+      (fun _ _ => hEuclPos) (fun x hx => «D».onto x (hOsub hx))
   have hP0bd (x : E n) (hx : x ∈ O) : ‖P x‖ ≤ M_P0 := by
     change ‖ContinuousLinearMap.id ℝ S - (metricRowRightInverse met («D».row x)).comp («D».row x)‖ ≤ M_P0
     have hR0 := hRowJet.2 0 (Nat.zero_le N) x hx
@@ -701,7 +703,7 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
       have hK := hKerEq (W.symm y) hy (basisZ a : S)
       simp only [L_d, Tw, PrimaryStressArrays.inCoframe, directionCoordinates, directionChange,
         physicalStressArrays, physicalKernelSymbol, rowsZ, materialKernelRows, Function.comp_apply,
-        _root_.sum_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.sum_apply, _root_.sum_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
         ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply, Complex.real_smul,
         Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, hK]
     rw [(hGerm.iteratedFDeriv ℝ (r + h)).eq_of_nhds]
@@ -731,7 +733,7 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
     rw [hPtEq t]
     have hyO : z + t • (x - z) ∈ O := hSeg t ht
     have hChrI : ForcingJet (S_ord + m) b O O (homogeneousStress «D».stress «G» (fun _ => e₀ i)) C_chr := by
-      rw [hDj]; exact (hChrJet (e₀ i)).increase (by simp [e₀])
+      rw [hDj]; exact (hChrJet (e₀ i)).increase (by rw [(EuclideanSpace.basisFun (Fin n) ℝ).norm_eq_one i, mul_one])
     let evA : (S →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S (basisZ a : S)
     have hEvA : ‖evA‖ ≤ B_bas := ContinuousLinearMap.opNorm_le_bound _ hBbas fun K =>
       (K.le_opNorm _).trans ((mul_le_mul_of_nonneg_left (hBasBd a) (norm_nonneg K)).trans_eq (mul_comm _ _))
