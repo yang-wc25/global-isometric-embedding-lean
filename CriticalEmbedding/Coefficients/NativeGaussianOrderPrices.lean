@@ -153,7 +153,6 @@ private theorem monotone_gaussian_prices {Q : ℕ → ℝ → Prop}
     (fun i _ _ => (pos i).le)
 
 attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.gaussianJetBounds
-  MaterialKernelPatch.RawSignedProgram.region
 
 /-- One nondecreasing sequence bounds the actual products and target on K
 with the appointed frames, without a regularity assumption on those frames. -/

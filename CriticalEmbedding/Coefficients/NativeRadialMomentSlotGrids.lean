@@ -302,15 +302,18 @@ def ReachedGaussianPartition.radialSiteMomentAtoms
     (order:ℕ) (i:↥Eᵣ.labels) (arity:Fin (Rᵣ i.val).packet.count→ℕ)
     (selected:(Rᵣ i.val).packet.arity=fun j=>arity j+1) {degree slots:ℕ}
     (packet:RadialFixedMomentPacket arity degree slots) :
-    OriginalAngularAtoms (Eᵣ.gaussian Rᵣ order i).law₀ := by
-  let P:=(Rᵣ i.val).packet
-  let read:=radialMomentCommonRead P.sheet P.arity arity selected
-  have same:MeasurePreserving read (radialMomentHaar arity) (Eᵣ.gaussian Rᵣ order i).law₀ :=
-    radialMomentCommonRead_law P.sheet P.arity arity selected
-  refine ⟨packet.atoms.count,fun l=>read (packet.atoms.point l),packet.atoms.weight,packet.atoms.positive,
-    packet.atoms.mass.trans ?_⟩
-  change ((radialMomentHaar arity) univ).toReal=(((Eᵣ.gaussian Rᵣ order i).law₀) univ).toReal
-  rw [←same.map_eq,Measure.map_apply same.measurable MeasurableSet.univ,Set.preimage_univ]
+    OriginalAngularAtoms (Eᵣ.gaussian Rᵣ order i).law₀ where
+  count := packet.atoms.count
+  point := fun l => radialMomentCommonRead (Rᵣ i.val).packet.sheet (Rᵣ i.val).packet.arity arity selected (packet.atoms.point l)
+  weight := packet.atoms.weight
+  positive := packet.atoms.positive
+  mass := packet.atoms.mass.trans (by
+    let P := (Rᵣ i.val).packet
+    let read := radialMomentCommonRead P.sheet P.arity arity selected
+    have same : MeasurePreserving read (radialMomentHaar arity) (Eᵣ.gaussian Rᵣ order i).law₀ :=
+      radialMomentCommonRead_law P.sheet P.arity arity selected
+    change ((radialMomentHaar arity) univ).toReal = (((Eᵣ.gaussian Rᵣ order i).law₀) univ).toReal
+    rw [← same.map_eq, Measure.map_apply same.measurable MeasurableSet.univ, Set.preimage_univ])
 
 /-- The finite register of a chosen band embeds into the very product on
 which the two-mesh tests were made. The Gaussian menu and the physical
@@ -431,7 +434,9 @@ theorem ReachedGaussianPartition.radial_site_moment_observer_error
     degree slots N cost coord (responses i) oneCoord (forward i) (backward i) (packets i l)
     w within bumps siteSmall (((step:ℝ)/d)^n) (pow_nonneg (div_nonneg step.property.le dd.le) _)
     c hc Y target k hk
-  simpa only [(Rᵣ i.val).sample_eq,massEq] using actual
+  have hread_eq : ∀ f : ↑(Rᵣ i.val).packet.commonBody → ℝ,
+      (atoms i l).read f = (packets i l).atoms.read (fun θ => f (read θ)) := fun _ => rfl
+  simpa only [hread_eq, (Rᵣ i.val).sample_eq, massEq] using actual
 
 /-- Both physical return components use the same radial atoms and the same charged grid. -/
 theorem ReachedGaussianPartition.radial_site_moment_primary_return
@@ -523,7 +528,7 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
       let law:=fun a:Key=>radialMomentStratumLaw (arity a.2.1) (windows a)
       ∀ (bad:(e:QuarticStratumTest Key)→Set ((j:Fin 4)→↥(windows (e.2 j)))),
         (∀e∈tests,MeasurableSet (bad e)) → ∀ p:ℝ,
-        (∀e∈tests,(Measure.pi law).real {ω|(fun j=>ω (e.2 j))∈bad e}≤p) →
+        (∀e∈tests,(Measure.pi law).real {x : (a : Key) → ↥(windows a) | (fun j => x (e.2 j)) ∈ bad e} ≤ p) →
         Real.exp 1*p*((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 →
         ∃packet:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots,
           ∃raw:∀a:Key,↥(windows a),
@@ -551,15 +556,15 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
     have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
       ext z
       rcases z with ⟨t,b⟩
-      simp [zone,row]
+      simp only [zone, row, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sigma]
     have count (t:Fin 2) : ((row t).card:ℝ)≤
         ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
       grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
-    apply Nat.cast_le.mp (α:=ℝ)
-    calc
-      _ = ∑t:Fin 2,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
-      _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
-      _ ≤ (m:ℝ) := Nat.le_ceil _
+    exact (Nat.cast_le (α := ℝ)).mp (by
+      calc
+        ((zone a).card : ℝ) = ∑t:Fin 2,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
+        _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
+        _ ≤ (m:ℝ) := Nat.le_ceil _)
   refine ⟨bound,?_⟩
   intro tests within laws bad meas p marginal numeric
   obtain ⟨x, avoids⟩:=quartic_stratum_joint_avoidance (fun a:Key=>↥(windows a)) law
@@ -593,8 +598,8 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   intro e
   let tags:ℕ:=roomCap*sheets*slots
   let shapes:ℕ:=Fintype.card (Option (Fin 4→Fin 3))
-  let C:ℝ≥0:=2*(tags:ℝ≥0)*(2*span+5)^n+1
-  let dep:ℝ≥0:=4*shapes*C^4
+  let C₀:ℝ≥0:=2*(tags:ℝ≥0)*(2*span+5)^n+1
+  let dep:ℝ≥0:=4*shapes*C₀^4
   let weight:ℝ≥0:=⟨Real.exp 1,(Real.exp_pos _).le⟩
   obtain ⟨cap,pos,small,paid⟩:=exists_sampling_power_cap par c dv gap (weight*ordinary) (weight*mixed) dep
   have gain:0<e/640-par.β:=by
@@ -610,11 +615,11 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
   have first:=bought.2.2 h 1 hp (under.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
     (128*(span:ℝ)) (by positivity) le_rfl
   have absorb:h^(e/640-par.β)*(128*(span:ℝ))≤33:=by simpa only [mul_one,one_mul,pow_one] using first
-  have partial:h^(e/2-par.β)=h^(e/640-par.β)*h^(e/2-e/640):=by
+  have hpartial:h^(e/2-par.β)=h^(e/640-par.β)*h^(e/2-e/640):=by
     rw [←Real.rpow_add hp];congr 1;ring
   have haloSmall:halo≤w:=by
     dsimp only [halo,w]
-    rw [partial]
+    rw [hpartial]
     nlinarith only [mul_le_mul_of_nonneg_right absorb (Real.rpow_nonneg hp.le (e/2-e/640))]
   have stepEq(t:Fin 2):step t=h^(exponent t/2+par.β):=by
     dsimp only [step]
@@ -646,9 +651,9 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
       _ = _ := by simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,mul_pow];ring
   have localNN:0≤localBound:=Finset.sum_nonneg (fun t _=>mul_nonneg (Nat.cast_nonneg tags) (pow_nonneg (sNN t) n))
   have An:1≤A^n:=one_le_pow₀ Aone
-  have integer:(m:ℝ)≤(C:ℝ)*A^n:=by
+  have integer:(m:ℝ)≤(C₀:ℝ)*A^n:=by
     have upper: (m:ℝ)<localBound+1:=Nat.ceil_lt_add_one localNN
-    dsimp only [C]
+    dsimp only [C₀]
     push_cast
     linarith only [upper.le,size,An]
   have coarse:(A^n)^4≤(A^n)^12:=pow_le_pow_right₀ An (by norm_num)
@@ -662,7 +667,7 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
     dsimp only [dep]
     push_cast
     nlinarith only [mul_le_mul_of_nonneg_left
-      (lift.trans (mul_le_mul_of_nonneg_left coarse (pow_nonneg C.property _)))
+      (lift.trans (mul_le_mul_of_nonneg_left coarse (pow_nonneg C₀.property _)))
       (show 0≤4*(shapes:ℝ) by positivity)]
   refine ⟨mul_nonneg span.property (Real.rpow_nonneg hp.le _),haloSmall,stepPos,?_⟩
   have nonneg:0≤p:=add_nonneg (mul_nonneg ordinary.property (Real.rpow_nonneg hp.le _))
@@ -697,7 +702,7 @@ theorem raw_stratum_product_measure {I:Type*} [Fintype I]
     simp
   letI (i:I):IsFiniteMeasure (fiber i):=⟨(total i).trans_lt (measure_lt_top (μ i) (U i))⟩
   letI (i:I):IsProbabilityMeasure (law i):=samplingProbability_univ (fiber i) ((total i).trans_ne (positive i).ne')
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=measurable_pi_iff.mpr (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
   rw [Measure.restrict_pi_pi]
   symm
   apply Measure.pi_eq
@@ -727,7 +732,7 @@ theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) [∀i,Me
   have hr:(0:ℝ≥0∞)<reserve:=by exact_mod_cast rp
   have hp (i:I):0<μ i (U i):=hr.trans_le (floor i)
   have eqn:=raw_stratum_product_measure X μ U meas hp
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=measurable_pi_iff.mpr (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
   have price:(reserve:ℝ≥0∞)^Fintype.card I*(Measure.pi law) (read ⁻¹' A) ≤ (Measure.pi μ) A := by
     have counted:(reserve:ℝ≥0∞)^Fintype.card I ≤∏i,μ i (U i) := by
       simpa only [Finset.prod_const,Finset.card_univ] using
@@ -752,10 +757,9 @@ theorem joint_sampled_section_bound {Key:Type*} [Fintype Key]
       ∀y:(i:{j:Key//j∉S})→X i.val,(Measure.pi (fun i:↥S=>law i.val)).real
         {x | e.symm (x,y)∈bad} ≤ (price:ℝ)) :
     (Measure.pi law).real bad≤price := by
-  classical
   let e:=MeasurableEquiv.piEquivPiSubtypeProd X (·∈S)
-  let inner:=Measure.pi (fun i:↥S=>law i.val)
-  let outer:=Measure.pi (fun i:{j:Key//j∉S}=>law i.val)
+  let inner:=Measure.pi (fun i:{j:Key//j∈S}=>law i.val)
+  let outer:=Measure.pi (fun i:{j:Key//¬j∈S}=>law i.val)
   let event:=e.symm ⁻¹' bad
   have eventMeas:MeasurableSet event:=e.symm.measurable meas
   have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):=
@@ -800,7 +804,7 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
   let e:=MeasurableEquiv.piEquivPiSubtypeProd X (·∈S)
   let eU:=MeasurableEquiv.piEquivPiSubtypeProd (fun i=>↥(U i)) (·∈S)
   let read:((i:Key)→↥(U i))→((i:Key)→X i):=fun x i=>(x i).val
-  have hread:Measurable read:=measurable_pi_lambda _ (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
+  have hread:Measurable read:=measurable_pi_iff.mpr (fun i=>measurable_subtype_coe.comp (measurable_pi_apply i))
   have bound := joint_sampled_section_bound (fun i=>↥(U i)) law S (read ⁻¹' B)
     (hread badMeas) (price/reserve^S.card)
   apply bound
@@ -838,7 +842,7 @@ theorem genuine_radial_pair_remez {k n i j:ℕ} (Q:MvPolynomial (Fin (k+2)) ℝ)
   intro α ν C t
   let R:=1+r
   let u:=(((2*n:ℕ):ℝ)⁻¹)
-  let mass:=volume.prod (volume:Measure ℝ)
+  let mass:=(volume:Measure ℝ).prod (volume:Measure ℝ)
   let box:=nativeRadialInterval ×ˢ nativeRadialInterval
   let F:=fun z:ℝ×ℝ=>MvPolynomial.eval (Fin.cons z.2 (Fin.cons z.1 tail)) Q
   let event: Set (ℝ×ℝ):={z|z∈Icc (-R) R ×ˢ Icc (-R) R ∧ |F z|≤t}
@@ -952,7 +956,8 @@ theorem registered_radial_determinant_price {I V S:Type*} [Fintype I] [Decidable
     (by omega) (by omega) hp scale positive small floor nonneg coeff (fun _:Fin 1=>1)
   have eval (x y:ℝ):MvPolynomial.eval (Fin.cons y (Fin.cons x (fun _:Fin 1=>1))) Q=
       p (shift+(x*c₁) • u+(y*c₂) • v):=by
-    convert read x y using 2
+    rw [← read x y]
+    congr 1
     funext a
     fin_cases a <;> rfl
   simpa only [eval] using test
@@ -1015,7 +1020,7 @@ theorem calibrated_joint_radial_stage_entry {Test BIdx F₁:Type*}
     min baseCap (min 1 joint),lt_min bp.1 (lt_min one_pos jpos),min_le_left _ _,
     (min_le_right _ _).trans (min_le_left _ _),?_⟩
   intro h hp within j
-  simpa only [NNReal.coe_div,NNReal.coe_pow,denom] using
+  simpa only [NNReal.coe_div,NNReal.coe_pow,NNReal.coe_mk,denom] using
     spend j h hp (((within.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
       (below j (Finset.mem_univ j)))
 

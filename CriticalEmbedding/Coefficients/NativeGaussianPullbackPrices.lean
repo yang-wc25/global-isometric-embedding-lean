@@ -155,7 +155,6 @@ private theorem compact_floor_and_pullback {X Y : Type*} [TopologicalSpace X] [T
 attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.floorAt
   MaterialKernelPatch.RawSignedProgram.gaussianProduct
   MaterialKernelPatch.continuedGaussianTarget
-  MaterialKernelPatch.RawSignedProgram.region
 
 /-- The original signed and span floors survive a genuine chart pullback,
 with the derivative price for that very pullback, on its full compact core. -/

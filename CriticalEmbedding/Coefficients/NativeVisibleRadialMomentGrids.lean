@@ -140,7 +140,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
       registeredQuarticFailure Θ tensor basis rows ratio freq wave fast ord tol e
         (fun a=>toMeasurable (μ a) (spectralFailure (ratio a) ord))
     (∀e,MeasurableSet (bad e)) ∧ ∀e∈registeredClusterTests zone,
-      (Measure.pi law).real {ω|(fun i=>ω (e.2 i))∈bad e} ≤ (single:ℝ)/reserve+(pair:ℝ)/(reserve:ℝ)^2 := by
+      (Measure.pi law).real {x : (a : Key) → ↥(U a) | (fun i => x (e.2 i)) ∈ bad e} ≤ (single:ℝ)/reserve+(pair:ℝ)/(reserve:ℝ)^2 := by
   classical
   intro law bad
   have smooth(e:QuarticStratumTest Key):ContDiff ℝ ∞ (fun ξ=>(nativeRegisteredPencilMatrix

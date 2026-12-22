@@ -174,7 +174,6 @@ local notation "Spatial" => (ChartSpace × CubicKernelCoordinates (AtCompression
 attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.floorAt
   MaterialKernelPatch.RawSignedProgram.gaussianProduct
   MaterialKernelPatch.continuedGaussianTarget
-  MaterialKernelPatch.RawSignedProgram.region
 
 /-- The fixed-parameter derivative prices and all four floors hold together
 for the original compact raw family and marked core, with the same program. -/
