@@ -51,6 +51,9 @@ private theorem exists4_and_reserve_reassoc
   let ⟨ψ, r, l, d₂, hd₂, hres⟩ := h
   ⟨ψ, r, l, d₂, hd₂, fun α hα => (hres α hα).map fun _ hy => ⟨hy.1.1, hy.1.2, hy.2.1, hy.2.2⟩⟩
 
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+
 set_option backward.isDefEq.respectTransparency false in
 private theorem originalPolarRow_eq_packetPolarRow {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
