@@ -346,7 +346,7 @@ Delivers ONE ceiling `cap_lip ≤ 1` ensuring that for `t_room = 33 * h^(e/2 - e
 3. `L_w * R_row₂ * (t_room / (2 * t_big)) ≤ (c_sep * a) / (4 * (B_res + 1)^3)`, AND
 4. `L_w * R_row₂ * t_room ≤ (c_sep * a) / (4 * (B_res + 1)^3)`. -/
 theorem exists_subBall_spatial_lip_cap (n stage B_res : ℕ) (par : PhysicalFeedbackParameters n stage)
-    (r c_sep L_w R_row₂ : ℝ) (hr : 0 < r) (hcsep : 0 < c_sep) (hLw : 0 ≤ L_w) (hR : 0 ≤ R_row₂) :
+    (r c_sep L_w R_row₂ : ℝ) (hr : 0 < r) (hcsep : 0 < c_sep) (_hLw : 0 ≤ L_w) (_hR : 0 ≤ R_row₂) :
     ∃ cap_lip : Pos, (cap_lip : ℝ) ≤ 1 ∧
       ∀ h : ℝ, 0 < h → h ≤ (cap_lip : ℝ) →
         let e := blockExponent stage
@@ -392,7 +392,7 @@ theorem exists_subBall_spatial_lip_cap (n stage B_res : ℕ) (par : PhysicalFeed
     have h2tbPos : 0 < 2 * t_big := by dsimp only [t_big]; positivity
     have h1 : t_room / (2 * t_big) ≤ 1 := by
       rw [htRatio]
-      have hP := Real.rpow_le_one hh.le hh1 (show 0 ≤ e / 2560 by positivity)
+      have hP := Real.rpow_le_one hh.le hh1 (by linarith only [hePos])
       linarith only [hP]
     exact (div_le_one h2tbPos).mp h1
   have hRhsEq : (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) = target * h ^ par.β := by
@@ -463,7 +463,7 @@ Delivers ONE ceiling `cap_cone ≤ 1` ensuring that `M_P * (2 * L_osc * ((r / 2)
 so `subBall_average_perturbation_le` + `subBall_cone_margin_of_perturbation` preserve the
 cone-spanning margin `γ / 2 → γ / 4` uniformly on every resonance-free sub-ball! -/
 theorem exists_subBall_cone_perturbation_cap (n stage : ℕ) (par : PhysicalFeedbackParameters n stage)
-    (r γ_old M_P L_osc : ℝ) (hr : 0 < r) (hγ : 0 < γ_old) (_hMP : 0 ≤ M_P) (_hL : 0 ≤ L_osc) :
+    (r γ_old M_P L_osc : ℝ) (_hr : 0 < r) (hγ : 0 < γ_old) (_hMP : 0 ≤ M_P) (_hL : 0 ≤ L_osc) :
     ∃ cap_cone : Pos, (cap_cone : ℝ) ≤ 1 ∧
       ∀ h : ℝ, 0 < h → h ≤ (cap_cone : ℝ) →
         M_P * (2 * L_osc * ((r / 2) * h ^ par.β)) ≤ γ_old / 2 := by

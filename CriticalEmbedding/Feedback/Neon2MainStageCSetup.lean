@@ -323,7 +323,7 @@ theorem exists_twoPartition_jointLLL_cap
     have hTerm1 : Real.exp 1 * (cost₁ / (reserve : ℝ)) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) < 1 / 2 := by
       have hPow : h ^ (par.η - par.β) * h ^ (-(12 * (n : ℝ) * par.β)) =
           h ^ ((par.η - par.β) - 12 * (n : ℝ) * par.β) := by
-        rw [← Real.rpow_add hh]
+        rw [← Real.rpow_add hh, ← sub_eq_add_neg]
       have heq : Real.exp 1 * (cost₁ / (reserve : ℝ)) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) =
           (Real.exp 1 * ((single : ℝ) / (reserve : ℝ)) * B_tot) * h ^ ((par.η - par.β) - 12 * (n : ℝ) * par.β) := by
         dsimp only [cost₁]
@@ -337,7 +337,7 @@ theorem exists_twoPartition_jointLLL_cap
     have hTerm2 : Real.exp 1 * (cost₂ / (reserve : ℝ) ^ 2) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) < 1 / 2 := by
       have hPow : h ^ ((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) * h ^ (-(12 * (n : ℝ) * par.β)) =
           h ^ (((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) - 12 * (n : ℝ) * par.β) := by
-        rw [← Real.rpow_add hh]
+        rw [← Real.rpow_add hh, ← sub_eq_add_neg]
       have heq : Real.exp 1 * (cost₂ / (reserve : ℝ) ^ 2) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) =
           (Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) * B_tot) *
             h ^ (((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) - 12 * (n : ℝ) * par.β) := by
@@ -391,7 +391,7 @@ private lemma stageC_site_congr
     {A₁ A₂ : BufferedScalarAtlas «ι» n M}
     (w₁ : MixedPriceGeometry A₁) (w₂ : MixedPriceGeometry A₂)
     (hA : A₁ = A₂) (hw : w₁.window = w₂.window) :
-    (ChargedAtlasComparison A₂ w₂ δ_cmp A_cmp → ChargedAtlasComparisonNear A₁ w₁ δ_cmp A_cmp) ∧
+    (ChargedAtlasComparisonNear A₂ w₂ δ_cmp A_cmp → ChargedAtlasComparisonNear A₁ w₁ δ_cmp A_cmp) ∧
     (∀ K : NativeGridSeedCosts,
       pricedGridParameters (κ := Reg) (q := q) j dual basis A₁ w₁ stage m₀ rawRates K =
         pricedGridParameters (κ := Reg) (q := q) j dual basis A₂ w₂ stage m₀ rawRates K ∧
@@ -402,7 +402,7 @@ private lemma stageC_site_congr
   cases w₂
   dsimp only at hw
   subst hw
-  exact ⟨fun h => chargedAtlasComparisonNear_of_chargedAtlasComparison h, fun _ => ⟨rfl, rfl⟩⟩
+  exact ⟨id, fun _ => ⟨rfl, rfl⟩⟩
 
 /-- **Acyclic 3-Stage Weighted-Hermite Pre-State Ladder (`exists_threeStage_weighted_solves_and_caps`)**:
 Runs `exists_weighted_stage_solves_of_keyWitness` cleanly in strict non-circular order
@@ -442,7 +442,7 @@ theorem exists_threeStage_weighted_solves_and_caps
     (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hβ0 : 0 ≤ Bβ)
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
     (C_nat0 C_err0 C_nat1 C_err1 : ℝ) :
-    let cmp := original_charged_chart_displacement atlas win
+    let cmp := original_charged_chart_displacement_near atlas win
     let A_cmp := cmp.choose_spec.2.choose
     let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
     let L_cnt := twoBandStageACountLoss n stage dv c_exp
@@ -760,14 +760,14 @@ theorem exists_threeStage_weighted_solves_and_caps
       (hMono.2.2.2.2.trans (by linarith only [hGe1.2.2])) grade_hi_2 0 hgr2
       floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
       hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0
-      P₁_hi P_V2_hi P_Z2_hi hCU (le_max_of_le_left (b := C_P0) hCY0) (le_max_of_le_left (b := C_R) hCZ0)
+      P₁_hi P_V2_hi P_Z2_hi hCU (le_max_of_le_left (c := C_P0) hCY0) (le_max_of_le_left (c := C_R) hCZ0)
   have hSame := twoTier_same_sampling_eq (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hSampPar : twoTierSampling (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P = par :=
     twoBandStageAPar_eq_twoTierSampling q j dual basis atlas win stage dv c_exp rawRates cost₁ extra₀ extra₁ C_P
       hC1Loss hP1CostLoss hM0CostLoss hM1CostLoss
   obtain ⟨C_err_0, cap0, _, _, hRun0⟩ := hS0 rawRates K₁p (hSame.1.trans hSampPar)
   obtain ⟨C_err_1, cap1, _, _, hRun1⟩ := hS1 rawRates mid₁p (hSame.2.1.trans hSampPar)
-  obtain ⟨C_err_2, cap2, _, _, hRun2⟩ := hS2 rawRates K₂f (hSame.2.2.2.trans hSampPar)
+  obtain ⟨C_err_2, cap2, _, _, hRun2⟩ := hS2 rawRates K₂f (hSame.2.2.2.2.trans hSampPar)
   obtain ⟨_, _, hCmpAll, capComb, hCombLt1, hCombLeAtten, hCombSpec⟩ :=
     exists_twoBand_stage_combined_cap (q := q) j dual basis atlas win stage dv c_exp rawRates kernels
       C_prim C_cnt C_mean0 C_P C_M E₀ fixed₀_hi fixed₁_hi fraction fee hfee
@@ -843,16 +843,17 @@ theorem exists_threeStage_weighted_solves_and_caps
       hP1LossK1p (fun h => by omega) (fun h => by omega) hUatt (fun h => by omega) (fun h => by omega)
     have hRes := enlargedBand0AttenuatedStage_of_solves (q := q) (t := 0) j dual basis site phase wave
       G stage m₀ rawRates K₁p cover rooms origin cellIdx uniqueCell sourceBody charged
-      (by rwa [hParK1p]) R0 R_harm keyOwner keyCenter keyScale P_Y N_Y grade_hi_0 hgr0 hNle
+      (by dsimp only; rw [hParK1p]; exact lossBound) R0 R_harm keyOwner keyCenter keyScale P_Y N_Y grade_hi_0 hgr0 hNle
       freq K_slow_0 C_err_0 _
       (by dsimp only; rw [hPricesSiteEq K₁p]; exact hA0.1.1)
       (by dsimp only; rw [hParK1p, hPricesSiteEq K₁p]; exact hA0.1.2)
       (by
+        dsimp only
         intro b hb
         have hbS := hS0Out b hb
         dsimp only [HasWeightedKeySolve] at hbS
         obtain ⟨S, hOwn, hCtr, hScl, _, hRm⟩ := hbS
-        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rwa [hParK1p]⟩)
+        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rw [hParK1p]; exact hRm⟩)
     simpa only [hParK1p] using hRes
   · -- Stage 1 (`mid₁p`)
     intro Cut _ _ rim phase wave U Y G cover rooms origin cellIdx uniqueCell sourceBody hmask hcarry
@@ -892,16 +893,17 @@ theorem exists_threeStage_weighted_solves_and_caps
       hUatt (fun _ key o z hz => by rw [hPYEq]; exact hYatt key o z hz) (fun h => by omega)
     have hRes := enlargedBand0AttenuatedStage_of_solves (q := q) (t := 1) j dual basis site phase wave
       G stage m₀ rawRates mid₁p cover rooms origin cellIdx uniqueCell sourceBody charged
-      (by rwa [hParMid]) R1 R_harm keyOwner keyCenter keyScale P_Z N_Z grade_hi_1 hgr1 hNle
+      (by dsimp only; rw [hParMid]; exact lossBound) R1 R_harm keyOwner keyCenter keyScale P_Z N_Z grade_hi_1 hgr1 hNle
       freq K_slow_1 C_err_1 _
       (by dsimp only; rw [hPricesSiteEq mid₁p]; exact hA1Run.1.1)
       (by dsimp only; rw [hParMid, hPricesSiteEq mid₁p]; exact hA1Run.1.2)
       (by
+        dsimp only
         intro b hb
         have hbS := hS1Out b hb
         dsimp only [HasWeightedKeySolve] at hbS
         obtain ⟨S, hOwn, hCtr, hScl, _, hRm⟩ := hbS
-        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rwa [hParMid]⟩)
+        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rw [hParMid]; exact hRm⟩)
     simpa only [hParMid] using hRes
   · -- Stage 2 (`K₂f`, two-band left-sector-orthogonal)
     intro Cut _ _ rim phase wave U Y_w P Z_w R_w hUord hYord hZord hUleft hYleft hZleft
@@ -911,7 +913,7 @@ theorem exists_threeStage_weighted_solves_and_caps
       hUatt_fine hVatt_fine hZatt_fine hUatt_coarse hYatt_coarse hZatt_coarse
     have hParK2f : pricedGridParameters (κ := Reg) (q := q) j dual basis site.atlas
         ⟨site.window, site.closed, site.inside⟩ stage m₀ rawRates K₂f = par :=
-      hParSiteEq K₂f (hSame.2.2.2.trans hSampPar)
+      hParSiteEq K₂f (hSame.2.2.2.2.trans hSampPar)
     have hOut2 : 8 * R2 * Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β) ≤ (wPos : ℝ) / 2 := by
       rw [scaleW]; exact hComb.1.1.2.2
     have hCollar2 : (site.scale : ℝ) * ((8 * R1 + 8 * R2) *
@@ -923,7 +925,7 @@ theorem exists_threeStage_weighted_solves_and_caps
       hLU2 hLV2 hLZ2 meshFine hFineEq hUatt_fine hVatt_fine hZatt_fine hUatt_coarse hYatt_coarse hZatt_coarse
     have hRes := enlargedDrivenStage_of_solves (q := q) j dual basis site phase wave
       G stage m₀ rawRates K₂f cover rooms origin cellIdx uniqueCell sourceBody charged
-      (by rwa [hParK2f]) R_harm grade_hi_2 0 hgr2 freq K_slow_2 C_err_2 _
+      (by dsimp only; rw [hParK2f]; exact lossBound) R_harm grade_hi_2 0 hgr2 freq K_slow_2 C_err_2 _
       (by dsimp only; rw [hPricesSiteEq K₂f]; exact hA2Run.1.1)
       (by dsimp only; rw [hParK2f, hPricesSiteEq K₂f]; exact hA2Run.1.2)
       hS2Out
