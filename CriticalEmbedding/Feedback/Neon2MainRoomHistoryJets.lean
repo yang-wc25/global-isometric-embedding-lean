@@ -873,7 +873,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
         posDeriv_bilinear_gap opΩu (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ)
           (by positivity) (by positivity) (by positivity) (by positivity) hgap hgap1
           (hDirSlow r a l).1 (hBjet l).1 (hDirSlow r a l).2 (hBjet l).2 d' hd1 hdQ q hq).trans_eq (by
-            simp [nsmul_eq_mul, D_DB, mul_assoc]))
+            simp [nsmul_eq_mul, D_DB, K2, mul_assoc]))
     have hLDB (r : Fin n) :
         JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => ∑ a : Fin n,
             L (c₀ + (b : ℝ) • q.1, q.2) c a * ∑ l : Fin n,
@@ -895,7 +895,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
         posDeriv_bilinear_gap opΩu (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ)
           (by positivity) (by positivity) (by positivity) (by positivity) hgap hgap1
           (hLjet c a).1 (hDB r a).1 (hLjet c a).2 (hDB r a).2 d' hd1 hdQ q hq).trans_eq (by
-            simp [nsmul_eq_mul, D_LDB, mul_assoc]))
+            simp [nsmul_eq_mul, D_LDB, K2, mul_assoc]))
     have hTerm (r : Fin n) := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
       (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (hRtSlow i r).1 (hLDB r).1
     have hEq (q : E n × Ang) : U (c₀ + (b : ℝ) • q.1, q.2) i c =
@@ -904,7 +904,6 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
             ∑ l : Fin n, dir (c₀ + (b : ℝ) • q.1, q.2) r (c₀ + (b : ℝ) • q.1) a l * B (c₀ + (b : ℝ) • q.1, q.2) l := by
       simp only [U, nativeProjectedColumn, Matrix.mul_apply, Matrix.transpose_apply, realMatrixC, symbolColumns,
         Matrix.mulVec, dotProduct]
-      exact Finset.sum_congr rfl fun r _ => congrArg _ (Finset.sum_congr rfl fun a _ => mul_comm _ _)
     refine ⟨jetBudget_congr opΩu Subset.rfl (jetBudget_increase (jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun r _ => hTerm r)
       (le_of_eq (by simp [nsmul_eq_mul, M_U1, K2]))) fun q _ => (hEq q).symm, fun d' hd1 hdQ q hq => ?_⟩
     have hEqFn : (fun q' : E n × Ang => U (c₀ + (b : ℝ) • q'.1, q'.2) i c) =
@@ -922,7 +921,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       posDeriv_bilinear_gap opΩu (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ)
         (by positivity) (by positivity) (by positivity) (by positivity) hgap hgap1
         (hRtSlow i r).1 (hLDB r).1 (hRtSlow i r).2 (hLDB r).2 d' hd1 hdQ q hq).trans_eq (by
-          simp [nsmul_eq_mul, D_U1, mul_assoc]))
+          simp [nsmul_eq_mul, D_U1, K2, mul_assoc]))
   -- Pack `U` into `Mat2Vec n` and invoke `exists_normalizedCoefficients_gradeMatched_jet_bound`!
   let U_vec : E n × Ang → Mat2Vec n := fun q =>
     WithLp.toLp 2 (fun ic : Fin n × Fin 2 => U (c₀ + (b : ℝ) • q.1, q.2) ic.1 ic.2)
@@ -963,8 +962,10 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       rw [norm_smul, show ‖EuclideanSpace.single ic (1 : ℂ)‖ = 1 by simp [EuclideanSpace.single, PiLp.norm_single], mul_one]
     have hEqU : U_vec = fun q' => ∑ ic : Fin n × Fin 2, inj ic (U (c₀ + (b : ℝ) • q'.1, q'.2) ic.1 ic.2) := by
       funext q'; ext ic; simp [U_vec, inj, eucl_sum_apply, EuclideanSpace.single, PiLp.single_apply]
-    rw [hEqU, iteratedFDeriv_fun_sum_apply (fun ic _ =>
-      ((inj ic).contDiff.comp_contDiffOn (hUentry ic.1 ic.2).1.1).contDiffAt (opΩu.mem_nhds hq) |>.of_le (by exact_mod_cast hdQ))]
+    have hInjSm (ic : Fin n × Fin 2) :
+        ContDiffAt ℝ d' (fun q' : E n × Ang => inj ic (U (c₀ + (b : ℝ) • q'.1, q'.2) ic.1 ic.2)) q :=
+      ((inj ic).contDiff.comp_contDiffOn (hUentry ic.1 ic.2).1.1).contDiffAt (opΩu.mem_nhds hq) |>.of_le (by exact_mod_cast hdQ)
+    rw [hEqU, iteratedFDeriv_fun_sum_apply (fun ic _ => hInjSm ic)]
     refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun ic _ => ?_).trans_eq ?_)
     · exact ((inj ic).norm_iteratedFDeriv_comp_left (((hUentry ic.1 ic.2).1.1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)) le_rfl).trans
         ((mul_le_mul (hInjNorm ic) ((hUentry ic.1 ic.2).2 d' hd1 hdQ q hq) (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
@@ -996,7 +997,14 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       _ = (normalizedCoefficients (Qop (c₀ + (b : ℝ) • q.1, q.2)) (R (c₀ + (b : ℝ) • q.1, q.2))
             (L (c₀ + (b : ℝ) • q.1, q.2)) (B (c₀ + (b : ℝ) • q.1, q.2)) 1
             (U (c₀ + (b : ℝ) • q.1, q.2)) (b : ℂ) S_ord)[t.val]'(by rw [normalizedCoefficients_length]; exact t.isLt) := by
-            simp only [hEv]
+            have hOpt : (fs.map (fun f => f (c₀ + (b : ℝ) • q.1, q.2)))[t.val]? =
+                (normalizedCoefficients (Qop (c₀ + (b : ℝ) • q.1, q.2)) (R (c₀ + (b : ℝ) • q.1, q.2))
+                  (L (c₀ + (b : ℝ) • q.1, q.2)) (B (c₀ + (b : ℝ) • q.1, q.2)) 1
+                  (U (c₀ + (b : ℝ) • q.1, q.2)) (b : ℂ) S_ord)[t.val]? := by
+              dsimp only [fs]; rw [hEv]
+            rw [List.getElem?_eq_getElem hIdx,
+              List.getElem?_eq_getElem (by rw [normalizedCoefficients_length]; exact t.isLt)] at hOpt
+            exact Option.some.inj hOpt
       _ = _ := rfl
   refine ⟨fun q hq t i => ?_, fun t i => jetBudget_congr opΩu Subset.rfl (hRes.2 t i) fun q _ => by rw [hGetEq q t]⟩
   rw [hGetEq q t]
