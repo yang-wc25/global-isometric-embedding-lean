@@ -112,6 +112,7 @@ private theorem roomVec_smooth (count d_ker : ℕ) (j : Fin count) :
     contDiff_pi.mp contDiff_fst j
   exact h1.clm_apply h2
 
+omit [FiniteDimensional ℝ V] in
 private theorem roomSignedSet_open (count d_ker : ℕ) (_hPos : 0 < count) :
     IsOpen (roomSignedSet V count d_ker) := by
   let S_sphere : Set (E d_ker) := Metric.sphere (0 : E d_ker) 1
@@ -199,22 +200,12 @@ private theorem roomGramMap_smooth (count d_ker : ℕ) (hPos : 0 < count) (j : F
   have hOpenW : IsOpen W := roomSignedSet_open (V := V) count d_ker hPos
   have hTerm (l : Fin count) : ContDiffOn ℝ ∞
       (fun κ : RoomCfg V count d_ker => InnerProductSpace.rankOne ℝ (roomVec κ l) (roomVec κ l)) W := by
-    let rankOneLin : E d_ker →L[ℝ] E d_ker →L[ℝ] (E d_ker →L[ℝ] E d_ker) :=
-      LinearMap.toContinuousLinearMap
-        { toFun := fun x =>
-            LinearMap.toContinuousLinearMap
-              { toFun := fun y => InnerProductSpace.rankOne ℝ x y
-                map_add' := fun y₁ y₂ => by
-                  ext v; simp [InnerProductSpace.rankOne_apply, inner_add_left, add_smul]
-                map_smul' := fun c y => by
-                  ext v; simp [InnerProductSpace.rankOne_apply, real_inner_smul_left, smul_smul, mul_comm] }
-          map_add' := fun x₁ x₂ => by
-            ext y v; simp [InnerProductSpace.rankOne_apply, smul_add]
-          map_smul' := fun c x => by
-            ext y v; simp [InnerProductSpace.rankOne_apply, smul_comm] }
     have hV : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomVec κ l) W :=
       (roomVec_smooth (V := V) count d_ker l).contDiffOn
-    exact (rankOneLin.contDiff.comp_contDiffOn hV).clm_apply hV
+    have hDual : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => innerSL ℝ (roomVec κ l)) W :=
+      (innerSL ℝ).contDiff.comp_contDiffOn hV
+    exact (((ContinuousLinearMap.smulRightL ℝ (E d_ker) (E d_ker)).contDiff.comp_contDiffOn hDual).clm_apply hV).congr
+      fun κ _ => ContinuousLinearMap.ext fun v => by simp [InnerProductSpace.rankOne_apply]
   have hGram : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => matrixExponentialHessian (roomVec κ) 0) W :=
     (ContDiffOn.sum (s := Finset.univ) fun l _ => hTerm l).congr fun κ _ => by
       simp only [matrixExponentialHessian, inner_zero_right, Real.exp_zero, one_smul]

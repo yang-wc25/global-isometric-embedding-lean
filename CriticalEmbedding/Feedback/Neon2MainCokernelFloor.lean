@@ -94,7 +94,7 @@ theorem nativePhysicalPair_smul_freq (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     ext a r
     change (mixedStressCovector j (α • ξ) (b i)) (metricRowRightInverse met C (Drow (eb a) (l r))) =
       α * (mixedStressCovector j ξ (b i)) (metricRowRightInverse met C (Drow (eb a) (l r)))
-    rw [mixedStressCovector_smul_left, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    rw [mixedStressCovector_smul_left, _root_.smul_apply, smul_eq_mul]
   refine Prod.ext ?_ ?_
   · ext a r; simp only [nativePhysicalPair, hTab]
   · ext a r
@@ -120,7 +120,7 @@ theorem phaseImaginaryWeight_smul_posDef {H : Matrix (Fin n) (Fin n) ℂ}
       simp only [Matrix.smul_mulVec, dotProduct_smul, Complex.real_smul]
     rw [hmul, Complex.pos_iff]
     exact ⟨by rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]; exact mul_pos hα hvp.1,
-      by rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, hvp.2, mul_zero]⟩
+      by rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, ← hvp.2, mul_zero]⟩
 
 theorem nativePhysicalSampleAt_smul (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (met : S ≃L[ℝ] StrongDual ℝ S) (eb : Module.Basis (Fin n) ℝ (E n))
@@ -155,7 +155,8 @@ theorem nativePhysicalSampleAt_smul (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     simp only [phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply,
       Matrix.conjTranspose_apply, Complex.real_smul, star_mul', Complex.star_def,
       Complex.conj_ofReal, smul_eq_mul]
-    rw [← mul_assoc, mul_sub, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+    rw [← mul_assoc, mul_sub]
+    simp only [Finset.mul_sum]
     congr 1 <;> refine Finset.sum_congr rfl fun x _ => by ring
   have hGramA : (phaseRowGram T.1 (α • T.2)).PosDef := by
     rw [hGramEq]
@@ -171,11 +172,11 @@ theorem nativePhysicalSampleAt_smul (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
         simp only [Matrix.smul_mulVec, dotProduct_smul, Complex.real_smul]
       rw [hmul, Complex.pos_iff]
       exact ⟨by rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]; exact mul_pos hα hvp.1,
-        by rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, hvp.2, mul_zero]⟩
+        by rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero, ← hvp.2, mul_zero]⟩
   unfold NativePhysicalSampleAt
   rw [hPair]
   refine ⟨fun i => by rw [mixedStressPencil_smul_left, h1 i, smul_zero],
-    fun i => ⟨(h2 i).1, fun v => by rw [mixedStressCovector_smul_left, ContinuousLinearMap.smul_apply, (h2 i).2 v, smul_zero]⟩,
+    fun i => ⟨(h2 i).1, fun v => by rw [mixedStressCovector_smul_left, _root_.smul_apply, (h2 i).2 v, smul_zero]⟩,
     hSymA, hEqA, hImA, hCompatA, hGramA, fun hIrr => ?_⟩
   apply native_gaussian_correction_at_irrational eb (α • ξ) T.1 (α • T.2) (α • H) hSymA hEqA hImA hGramA
   simpa only [nativePhysicalRatio, hPair] using hIrr
@@ -345,7 +346,7 @@ theorem intrCokernelQuad_pos_of_sample (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
         have hIsoEq : isoDual c = ∑ i : Fin n, c i • InnerProductSpace.toDual ℝ (E n) (e₀ i) := by
           have hE : (EuclideanSpace.equiv (Fin n) ℝ).symm c = ∑ i : Fin n, c i • e₀ i := by
             have h1 := (e₀.sum_repr ((EuclideanSpace.equiv (Fin n) ℝ).symm c)).symm
-            simpa only [e₀, EuclideanSpace.basisFun_repr] using h1
+            simpa only [e₀, EuclideanSpace.basisFun_repr] using h1.trans (Finset.sum_congr rfl fun i _ => rfl)
           change InnerProductSpace.toDual ℝ (E n) ((EuclideanSpace.equiv (Fin n) ℝ).symm c) = _
           rw [hE, map_sum]; refine Finset.sum_congr rfl fun i _ => by rw [map_smul]
         rw [hIsoEq, map_sum]
@@ -389,15 +390,17 @@ theorem intrCokernelQuad_pos_of_sample (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     rw [hSpanEq]; ext i; exact hMix0 i
   obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp hwMem
   have hcFin : ∑ r : Fin 2, c r • lK r = ⟨w, hwKer⟩ := by
-    rwa [Finsupp.sum_fintype _ _ (fun _ => zero_smul _ _)] at hc
+    have hsum : (c.sum fun i a => a • lK i) = ∑ r : Fin 2, c r • lK r :=
+      Finsupp.sum_fintype c (fun i a => a • lK i) (fun _ => zero_smul _ _)
+    exact hsum.symm.trans hc
   have hwEq : w = ∑ r : Fin 2, c r • l r := by
     have h := congrArg Subtype.val hcFin
-    simpa only [AddSubmonoidClass.coe_finset_sum, SetLike.val_smul, lK] using h.symm
+    simpa only [AddSubmonoidClass.coe_finsetSum, SetLike.val_smul, lK] using h.symm
   have hNormSq0 : inner ℝ w w = 0 := by
-    conv_lhs => rw [hwEq]
-    rw [sum_inner]
-    refine Finset.sum_eq_zero fun r _ => ?_
-    rw [real_inner_smul_left, hInn0 r, mul_zero]
+    calc
+      inner ℝ w w = inner ℝ (∑ r : Fin 2, c r • l r) w := by rw [hwEq]
+      _ = ∑ r : Fin 2, inner ℝ (c r • l r) w := sum_inner _ _ _
+      _ = 0 := Finset.sum_eq_zero fun r _ => by rw [real_inner_smul_left, hInn0 r, mul_zero]
   exact inner_self_eq_zero.mp hNormSq0
 
 /-- **Basis-Independent Cokernel Coercivity Transfer to Room Graph Coordinates**:
@@ -519,12 +522,13 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
       have hCoord (j : Fin n) : basis.toBasis.coord j (graph.coordinates (l r)) =
           inner ℝ (basis j : S) (graph.coordinates (l r) : S) := by
         change (basis.repr (graph.coordinates (l r))) j = _
-        rw [OrthonormalBasis.repr_apply_apply]; exact real_inner_comm _ _
+        rw [OrthonormalBasis.repr_apply_apply]
+        exact real_inner_comm (graph.coordinates (l r)) (basis j)
       simp_rw [hCoord]
       change _ = inner ℝ (graph.coordinates (l r)) uK
       rw [inner_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
-      rw [real_inner_smul_right, mul_comm]; exact congrArg (· * a j) (real_inner_comm _ _)
+      rw [real_inner_smul_right, real_inner_comm (graph.coordinates (l r)) (basis j), mul_comm]
     have hLeftErr (r : Fin 2) :
         |inner ℝ (l r) w - ∑ j : Fin n, nativeGraphLeft «D» graph basis.toBasis l r j * a j| ≤
           3 * ε * M_ll * ‖(uK : S)‖ := by
@@ -563,7 +567,10 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
           2 * (∑ j : Fin n, nativeGraphLeft «D» graph basis.toBasis l r j * a j) ^ 2 +
             2 * (3 * ε * M_ll * ‖(uK : S)‖) ^ 2 := by
       have h1 := hLeftErr r
-      have hSq := sq_le_sq.mpr (by rw [abs_of_nonneg (by positivity)]; exact h1)
+      have hSq : (inner ℝ (l r) w - ∑ j : Fin n, nativeGraphLeft «D» graph basis.toBasis l r j * a j) ^ 2 ≤
+          (3 * ε * M_ll * ‖(uK : S)‖) ^ 2 := by
+        rw [← sq_abs]
+        exact pow_le_pow_left₀ (abs_nonneg _) h1 2
       nlinarith only [hSq, sq_nonneg ((inner ℝ (l r) w - ∑ j : Fin n, nativeGraphLeft «D» graph basis.toBasis l r j * a j) -
         (∑ j : Fin n, nativeGraphLeft «D» graph basis.toBasis l r j * a j))]
     have hSumLeft : ∑ r : Fin 2, (inner ℝ (l r) w) ^ 2 ≤
@@ -597,8 +604,12 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
         (∑ r : Fin 2, ((‖(L *ᵥ (fun a => v a)) r‖ ^ 2 : ℝ) : ℂ)) := by
       unfold carrierCokernelGram
       rw [Matrix.add_mulVec, dotProduct_add, ← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec,
-        Matrix.dotProduct_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_conjTranspose,
-        Matrix.vecMul_conjTranspose, star_star]
+        Matrix.dotProduct_mulVec, Matrix.dotProduct_mulVec]
+      have hCarStar : star (fun a => v a) ᵥ* (Complex.I • car) = star ((Complex.I • car).conjTranspose *ᵥ (fun a => v a)) := by
+        rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose]
+      have hLStar : star (fun a => v a) ᵥ* L.conjTranspose = star (L *ᵥ (fun a => v a)) := by
+        rw [Matrix.star_mulVec]
+      rw [hCarStar, hLStar]
       congr 1 <;>
       · simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.conj_mul', Complex.normSq_eq_norm_sq]
     rw [hQ, Complex.add_re, Complex.re_sum, Complex.re_sum]
@@ -619,6 +630,7 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
         simp only [Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul, star_mul',
           Complex.star_def, Complex.conj_I, car, physicalKernelSymbol, nativeGraphRows,
           hKerSelf, Complex.conj_ofReal, OrthonormalBasis.coe_toBasis]
+        ring
       have hSumEq : ((Complex.I • car).conjTranspose *ᵥ (fun a => v a)) i =
           (-Complex.I) * ∑ j : Fin n, ((mixedStressCovector «D».stress ξ (InnerProductSpace.toDual ℝ (E n) (e₀ i))
             (graph.inclusion z (basis j)) : ℝ) : ℂ) * v j := by
@@ -809,7 +821,7 @@ private theorem compact_tube_cokernel_floor
       have hOnto0 : Function.Surjective (COf q₀.1) := hCOnto q₀.1 hq₀.1
       have hKerDim0 : Module.finrank ℝ (COf q₀.1).ker = n := by
         have hRN := LinearMap.finrank_range_add_finrank_ker (COf q₀.1).toLinearMap
-        rw [LinearMap.range_eq_top.mpr hOnto0, finrank_top, hDimS, Module.finrank_euclideanSpace_fin] at hRN
+        rw [LinearMap.range_eq_top.mpr hOnto0, finrank_top, hDimS, finrank_euclideanSpace_fin] at hRN
         change Module.finrank ℝ (COf q₀.1).ker = n; omega
       have hα0 : 0 < αOf q₀.1 := zero_lt_one.trans_le (hα_ge q₀.1 hq₀.1)
       have hNe0 : q₀.2 ≠ 0 := by
@@ -821,11 +833,12 @@ private theorem compact_tube_cokernel_floor
         (nativePhysicalSampleAt_smul j met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis _ _ _ _ _ _ hα0 (hPhys q₀.1 hq₀.1)) hNe0
     refine ⟨qCok q₀, hq₀Pos, fun p hp q => ?_⟩
     by_cases hq : q = 0
-    · simp [hq, intrCokernelQuad]
+    · simp only [hq, intrCokernelQuad, map_zero, sub_self, norm_zero, zero_pow two_ne_zero,
+        inner_zero_right, Finset.sum_const_zero, add_zero, mul_zero, le_rfl]
     · have hqPos : 0 < ‖q‖ := norm_pos_iff.mpr hq
       let q1 : S := ‖q‖⁻¹ • q
       have hq1 : q1 ∈ Metric.sphere (0 : S) 1 := by
-        simp [q1, Metric.mem_sphere, dist_zero_right, norm_smul, inv_mul_cancel₀ hqPos.ne']
+        simp [q1, norm_smul, inv_mul_cancel₀ hqPos.ne']
       have hM : qCok q₀ ≤ qCok (p, q1) := hMin ⟨hp, hq1⟩
       have hScale : intrCokernelQuad j (COf p) (αOf p • ξOf p) (lOf p) q = ‖q‖ ^ 2 * qCok (p, q1) := by
         have hScaleMap (fL : S →L[ℝ] ℝ) : (fL q) ^ 2 = ‖q‖ ^ 2 * (fL q1) ^ 2 := by
@@ -837,6 +850,7 @@ private theorem compact_tube_cokernel_floor
           rw [hSub, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr hqPos.le), mul_pow, inv_pow]
           field_simp [hqPos.ne']
         unfold qCok intrCokernelQuad
+        dsimp only
         rw [hScaleP]
         have hS1 : ∑ i : Fin n, (mixedStressCovector j (αOf p • ξOf p) (InnerProductSpace.toDual ℝ (E n) (EuclideanSpace.basisFun (Fin n) ℝ i))
               (metricKernelProjection eucl (COf p) q)) ^ 2 =
@@ -850,13 +864,14 @@ private theorem compact_tube_cokernel_floor
           rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun r' _ => ?_
           exact hScaleMap ((InnerProductSpace.toDual ℝ S (lOf p r')).comp (metricKernelProjection eucl (COf p)))
         rw [hS1, hS2]; ring
-      rw [hScale, mul_comm]; exact mul_le_mul_of_nonneg_right hM (sq_nonneg _)
+      rw [hScale, mul_comm]; exact mul_le_mul_of_nonneg_left hM (sq_nonneg _)
   · refine ⟨1, zero_lt_one, fun p hp q => ?_⟩
     by_cases hq : q = 0
-    · simp [hq, intrCokernelQuad]
+    · simp only [hq, intrCokernelQuad, map_zero, sub_self, norm_zero, zero_pow two_ne_zero,
+        inner_zero_right, Finset.sum_const_zero, add_zero, mul_zero, le_rfl]
     · exfalso
       exact hne ⟨(p, ‖q‖⁻¹ • q), ⟨hp, by
-        simp [Metric.mem_sphere, dist_zero_right, norm_smul, inv_mul_cancel₀ (norm_pos_iff.mpr hq).ne']⟩⟩
+        simp [norm_smul, inv_mul_cancel₀ (norm_pos_iff.mpr hq).ne']⟩⟩
 
 theorem cell_halfRadius_cokernel_and_box_bounds
     {n m h N : ℕ} {M A : Type*}
@@ -1062,7 +1077,8 @@ theorem cell_halfRadius_cokernel_and_box_bounds
         (fun p => cell.right (ptOf p)) (fun p => cell.left (ptOf p))
         (fun a => (hleft_cont a).mono hdomI_sub) (fun p => cell.hessian (ptOf p))
         (fun p hp => hpt_ord p (hdomI_sub hp)) (fun p hp => hpt_phys p (hdomI_sub hp))
-    refine ⟨c_intr, hCintrPos, fun z hz w hw hinv scale hscale t ht α hα pt ξ q => ?_⟩
+    refine ⟨c_intr, hCintrPos, ?_⟩
+    intro z hz w hw hinv scale hscale t ht α hα pt ξ q
     exact hCintrBd (w, (scale, t), α) ⟨⟨hsum_mem z hz w hw, hinv⟩, ⟨hscale, ht⟩, hα⟩ q
 
 /-- Generic finite-index aggregation helper for `cell_halfRadius_cokernel_and_box_bounds`. -/

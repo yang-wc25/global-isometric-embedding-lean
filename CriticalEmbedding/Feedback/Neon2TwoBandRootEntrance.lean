@@ -509,7 +509,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                   ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
                     (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
                     (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
-                    ((radius / 2) * state.amplitude ^ par.β) xm,
+                    ((radius / 2) * state.amplitude ^ (par.β / 2)) xm,
                   -- Shared room geometry & high-order first-array / row-frame bounds
                   (∀ xm : M, (R xm).radius = t / 4) ∧
                   (∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius) ∧
@@ -539,7 +539,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                         (rowCost stage) (inverseCost stage)) ∧
                     ∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
                     (∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-                      (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ par.β) quote.λ
+                      (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.λ
                         (radialMaterialValueFee n (radius / 2) quote.gaussianValue) ∧
                       ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
                           bank.productMassFee ∧
@@ -905,11 +905,11 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     seeds₁ base widths pScale eScale runDoors).1
   obtain ⟨rowCost, inverseCost, hRow0Eq, hInv0Eq, stagesWithRows⟩ :=
     applyStages (fun _ => 32) (fun _ => by norm_num) rfl
-  let angularAt : ℕ → ℝ → ℝ := fun k h => (radius / 2) * h ^ (parAt k).β
+  let angularAt : ℕ → ℝ → ℝ := fun k h => (radius / 2) * h ^ ((parAt k).β / 2)
   have hAmpOne : h₀ < 1 := (installedQuarticAmplitude_spec atlas chosen initial hinitPos guard hguard).2.1
   have hAllowedAng (k : ℕ) (h : ℝ) (hp : 0 < h) (hle : h ≤ h₀) : angularAt k h ∈ Ioc 0 (radius / 2) :=
     ⟨mul_pos (half_pos hradius) (Real.rpow_pos_of_pos hp _),
-      mul_le_of_le_one_right (half_pos hradius).le (Real.rpow_le_one hp.le (hle.trans hAmpOne.le) (parAt k).beta_pos.le)⟩
+      mul_le_of_le_one_right (half_pos hradius).le (Real.rpow_le_one hp.le (hle.trans hAmpOne.le) (half_pos (parAt k).beta_pos).le)⟩
   have selected := quote.row_prices_at_angular_radius
     (rowCost := rowCost) (inverseCost := inverseCost)
     (grades := PaidMaterialGrades.fixedFlight n) (interpolation := true) (anchors := bank)
@@ -1154,7 +1154,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
           (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
           (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
-          ((radius / 2) * state.amplitude ^ par.β) xm,
+          ((radius / 2) * state.amplitude ^ (par.β / 2)) xm,
         (∀ xm : M, (R xm).radius = t / 4) ∧
         (∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius) ∧
         ((∀ xm : M, (R xm).active ⊆ site.obs (own xm)) ∧
@@ -1182,7 +1182,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (rowCost stage) (inverseCost stage)) ∧
           ∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
           (∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-            (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ par.β) quote.λ
+            (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.λ
               (radialMaterialValueFee n (radius / 2) quote.gaussianValue) ∧
             ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
                 bank.productMassFee ∧
@@ -1268,8 +1268,8 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       change Real.sqrt (state.amplitude ^ blockExponent stage) ≤ 1
       rw [Real.sqrt_le_one]
       exact Real.rpow_le_one state.positive.le state.small.le (blockExponent_pos stage).le
-    have hWholeHaarAt : book.WholeHaarPrice δ₁ 3 (J₂ stage) (pJ₂ stage) ((radius / 2) * state.amplitude ^ par.β) :=
-      hWholeHaar₂ stage ((radius / 2) * state.amplitude ^ par.β)
+    have hWholeHaarAt : book.WholeHaarPrice δ₁ 3 (J₂ stage) (pJ₂ stage) ((radius / 2) * state.amplitude ^ (par.β / 2)) :=
+      hWholeHaar₂ stage ((radius / 2) * state.amplitude ^ (par.β / 2))
         (hAllowedAng stage state.amplitude state.positive hAmpInit)
     let count := ∑ i : indices, Fintype.card (bank.Label i true)
     choose y coord hx reached using points
@@ -1278,7 +1278,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         ∃ R : OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
           (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
           (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
-          ((radius / 2) * state.amplitude ^ par.β) xm,
+          ((radius / 2) * state.amplitude ^ (par.β / 2)) xm,
         R.radius = t / 4 ∧
         Metric.closedBall R.center (2 * R.radius) ⊆ CenteredGaussianMenu.sourceInterior site (own xm) ∧
         R.ground.cut = physicalGroundCutoff n ∧
@@ -1297,7 +1297,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             let pRaw := R.packet.templateRaw f z a
             ∃ qIdx, γ / 2 ≤ inner ℝ (pRaw.2.1 (pRaw.1 qIdx)) u) ∧
           WeightedJetBound J w R.active (R.packet.templateRaw f) (slow stage) ∧
-          R.packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ par.β) quote.λ
+          R.packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.λ
             (radialMaterialValueFee n (radius / 2) quote.gaussianValue) ∧
           (∀ Z ⊆ R.packet.window, R.packet.JointCoefficientPrice J w Z
             (radialMaterialJointFee n J (radius / 2) quote.gaussianValue (jointCost stage))) ∧

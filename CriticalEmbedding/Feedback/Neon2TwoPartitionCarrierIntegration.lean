@@ -2956,7 +2956,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
       ∀ (ph : L → (ℕ ⊕ ℕ) → E n → ℝ) (wv : L → (ℕ ⊕ ℕ) → ℝ),
         let site := physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
           stage par.β par.beta_pos.le par.fine_width state ph wv
-        ∀ (own₀ own₁ : M → L)
+        ∀ (a_rad : ℝ) (own₀ own₁ : M → L)
           (R₀ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₀ p) j₀ met
             (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
@@ -2964,7 +2964,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
             (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
               (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
-            ((r / 2) * state.amplitude ^ par.β) p)
+            a_rad p)
           (E₀ : ReachedGaussianPartition R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
@@ -2974,7 +2974,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
             (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
               (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
-            ((r / 2) * state.amplitude ^ par.β) p)
+            a_rad p)
           (E₁ : ReachedGaussianPartition R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
           (order₀ p₀ degree₀ slots₀ : ℕ) (C₀ : ℝ)
@@ -2990,8 +2990,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
             (site.chart (own₁ j.val)).symm '' Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆
               site.window (own₁ j.val)) →
           ∀ (rate₀ rate₁ : ℝ),
-          (∀ i : ↥E₀.labels, (R₀ i.val).packet.PolynomialGaussianBounds ((r / 2) * state.amplitude ^ par.β) rate₀ value) →
-          (∀ i : ↥E₁.labels, (R₁ i.val).packet.PolynomialGaussianBounds ((r / 2) * state.amplitude ^ par.β) rate₁ value) →
+          (∀ i : ↥E₀.labels, (R₀ i.val).packet.PolynomialGaussianBounds a_rad rate₀ value) →
+          (∀ i : ↥E₁.labels, (R₁ i.val).packet.PolynomialGaussianBounds a_rad rate₁ value) →
           (∀ i : ↥E₀.labels, ∀ Z ⊆ (R₀ i.val).packet.window, (R₀ i.val).packet.JointCoefficientPrice 1 w₀ Z freqFee) →
           (∀ i : ↥E₁.labels, ∀ Z ⊆ (R₁ i.val).packet.window, (R₁ i.val).packet.JointCoefficientPrice 1 w₀ Z freqFee) →
           (∀ i : ↥E₀.labels, PurchasedNormalRowBounds (R₀ i.val).normal met J (R₀ i.val).packet.window w₀ Rrow Krow) →
@@ -3018,7 +3018,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
             (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
               (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
-            ((r / 2) * state.amplitude ^ par.β) (anchorM a) :=
+            a_rad (anchorM a) :=
             fun a => match a with | .inl a => R₀ a.1.val | .inr b => R₁ b.1.val
           let traceOf : ∀ a : Node, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
             fun a => match a with | .inl a => trace₀ a.1.val | .inr b => trace₁ b.1.val
@@ -3176,7 +3176,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     lt_min (lt_min hESpanPos hERowPos) hETransPos,
     ((min_le_left _ _).trans (min_le_left _ _)).trans hESpanOne, ?_⟩
   intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
-    own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ degree₀ slots₀ C₀
+    a_rad own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ degree₀ slots₀ C₀
     order₁ p₁ degree₁ slots₁ C₁ step₀ step₁
     w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁
     rate₀ rate₁ early₀ early₁ joint₀ joint₁
@@ -4301,7 +4301,7 @@ theorem twoPartition_carrier_from_joint_packets
       cover₁.body k ⊆ Metric.closedBall (src₁ k).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / state.amplitude ^ par.β))) := by
     rw [(rows₁ k).2.2.1]; exact smallBody₁ k
   exact hCore c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv
-    own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ degree₀ slots₀ C₀ order₁ p₁ degree₁ slots₁ C₁
+    ((r / 2) * state.amplitude ^ par.β) own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ degree₀ slots₀ C₀ order₁ p₁ degree₁ slots₁ C₁
     step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ rate₀ rate₁ early₀ early₁
     joint₀ joint₁ rowBd₀ rowBd₁ carried arity₀ shape₀ arity₁ shape₁ packets₀ packets₁ hAvoid
     other later src₀ src₁ hSrc₁ cover₀ cover₁ layoutRaw₀ layoutRaw₁ hSmall₀ hSmall₁
