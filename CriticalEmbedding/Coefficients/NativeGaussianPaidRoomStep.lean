@@ -197,14 +197,13 @@ theorem paid_room_for_witness
   Exists.elim h1 fun K h2 =>
   Exists.elim h2 fun v h3 =>
   Exists.elim h3 fun r ⟨op, member, hr, kc, ks, inside, cover⟩ =>
-  Exists.elim (L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks)
-    fun a₀ ⟨ha₀, bounds⟩ =>
+  Exists.elim (paid_room_core_from_group_norms b «D» raw z m ρ sf θ d ds ε δ C code g
+      width radius B spray imm q sign hf hflag hsite hinner hsol L j v K kc ks r hr
+      (fun w hw a₀ => (inside w hw).2 a₀) (fun w hw => schur w (inside w hw).1))
+    fun κ ⟨hκ, core⟩ =>
   Exists.elim (L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto order K kc ks)
     fun price ⟨hprice, paid⟩ =>
-    ⟨O, min a₀ (r / 2), price, op, member, lt_min ha₀ (half_pos hr), hprice,
-      μ, P, a, ha, onto, τ, plane, piv, dim, F, L, j, v, K, kc, ks,
-      paid_room_assemble_core b «D» raw z m ρ sf θ d ds ε δ C code g L j v K (min a₀ (r / 2)) a₀
-        (min_le_left _ _) (fun w hw => (inside w hw).2 a₀) (fun w hw => schur w (inside w hw).1) bounds,
-      paid, cover⟩
+    ⟨O, κ, price, op, member, hκ, hprice,
+      μ, P, a, ha, onto, τ, plane, piv, dim, F, L, j, v, K, kc, ks, core, paid, cover⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

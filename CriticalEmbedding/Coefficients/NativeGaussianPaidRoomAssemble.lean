@@ -71,16 +71,15 @@ private theorem stressMetricForm_sum_le_of_eq {ι V : Type*} [Fintype ι]
   rw [← heq]
   exact hle.trans h
 
-private theorem clm_norm_le_of_eq {E F : Type*}
+private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {N₁ N₂ : Norm (E →L[ℝ] F)}
-    (hN : ∀ T, @Norm.norm _ N₁ T = @Norm.norm _ N₂ T)
     {κ a₀ : ℝ} (hle : κ ≤ a₀) (T : E →L[ℝ] F)
-    (h : a₀ ≤ @Norm.norm _ N₁ T) :
-    κ ≤ @Norm.norm _ N₂ T := by
-  rw [← hN T]
-  exact hle.trans h
+    (h : a₀ ≤ ‖T‖) :
+    κ ≤ @Norm.norm (E →L[ℝ] F)
+      (@SeminormedAddCommGroup.toNorm _
+        (@NormedAddCommGroup.toSeminormedAddCommGroup _ ContinuousLinearMap.toNormedAddCommGroup)) T :=
+  hle.trans h
 
 end AssembleHelpers
 
@@ -94,28 +93,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
-
-section StressFiberNorms
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
-private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
-private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
-private local instance stressFiberNorm (k : ℕ) :
-    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberSpace (k : ℕ) :
-    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-private local instance stressFiberFinite (k : ℕ) :
-    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
-end StressFiberNorms
-attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -124,6 +104,8 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → (ReferenceAmbient n)}
   (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+
+local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 
 open CategoryTheory
 open scoped Manifold
@@ -175,12 +157,16 @@ attribute [local irreducible]
   NativePhysicalSprayAt
   originalIntegerHeld terminalSolvedScalars
 
-theorem paid_room_assemble_core
-    {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-    {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
-    {q : Parameter} {sign : ℝ}
+theorem paid_room_core_from_group_norms
+    (width : lo < hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+    (imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
+    (q : Parameter) (sign : ℝ)
+    (hf : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i, ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
+    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol)
     {μ : ChartSpace → UnitMark}
-    {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
+    {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B μ}
     {a : ChartSpace} {ha : (q,a) ∈ P.rawSource}
     {onto : Surjective (Cmp P q a ha imm)} {τ : (Cmp P q a ha imm).ker}
     {plane : Submodule ℝ (Model →L[ℝ] ℝ)} {piv : Fin (Module.finrank ℝ (Model →L[ℝ] ℝ))}
@@ -192,44 +178,31 @@ theorem paid_room_assemble_core
       (plane := plane) (pivot := originalMaterialPivot (X := Model →L[ℝ] ℝ) piv) F)
     (j : Fin (n / (17 * 96))) (v : Fin 96 → ℝ)
     (K : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker))
-    (κ a₀ : ℝ) (le : κ ≤ a₀)
-    (hball : ∀ w ∈ K, Metric.closedBall
-      (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left w j) κ
+    (kc : IsCompact K) (ks : K ⊆ L.region)
+    (r : ℝ) (hr : 0 < r)
+    (hball : ∀ w ∈ K, ∀ a₀ : ℝ, Metric.closedBall
+      (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left w j) (min a₀ (r / 2))
       ⊆ gaussianSuccessWindow v)
     (hschur : ∀ w ∈ K, ∃ hx : w.1 ∈ P.rawSource,
       let s'' := SiteAt P w.1.1 w.1.2
       let W'' := materialCubicHeld (P.cubicOperator b s'')
       let C'' := Cmp P w.1.1 w.1.2 hx imm
       Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j w)) ∧
-      Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j w)))
-    (hbounds : ∀ w ∈ K, ∃ hx : w.1 ∈ P.rawSource,
-      let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-      let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
-      let frame := fun i : Fin (n / (17 * 96)) × Fin 96 =>
-        (nat (e ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm (L.left i.1 w i.2)))).val
-      let hs := P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx
-      L.floorAt w hx a₀ ∧
-        (∀ t : Fin (n / (17 * 96)) × Fin 96 → ℝ, ‖t‖ = 1 →
-          a₀ ≤ stressMetricForm g (sprayMark ord (μ w.1.2)).1 (∑ i, t i • frame i) (∑ i, t i • frame i)) ∧
-        ∃ (onto' : Surjective (Cmp P w.1.1 w.1.2 hx imm))
-          (right : ∀ j' i', L.right j' w i' ∈
-            rightAt (materialCubicHeld (P.cubicOperator b (SiteAt P w.1.1 w.1.2)))
-              (Cmp P w.1.1 w.1.2 hx imm) (L.u j' w)),
-          let weak := fun i : Fin (n / (17 * 96)) × Fin 2 =>
-            P.physicalWeakReading b w.1.1 (SiteAt P w.1.1 w.1.2) hs imm onto' (L.u i.1 w) ⟨_, right i.1 i.2⟩
-          ∀ t : Fin (n / (17 * 96)) × Fin 2 → ℝ, ‖t‖ = 1 →
-            a₀ ≤ ‖(∑ i, t i • weak i).toContinuousLinearMap‖) :
-    L.gaussianCoreReadings g j v K κ :=
-  fun w hw =>
-    Exists.elim (hbounds w hw) fun hx ⟨floor, energy, hweak⟩ =>
-    Exists.elim hweak fun sur hright =>
-    Exists.elim hright fun right weak =>
-    Exists.elim (hschur w hw) fun _ two =>
-      ⟨hx, hball w hw, two.1, two.2, L.floorAt_mono le floor,
-        fun t ht => stressMetricForm_sum_le_of_eq
-          (fun u u' => stressMetricForm g (sprayMark ord (μ w.1.2)).1 u u')
-          rfl (fun _ _ => rfl) (fun _ _ => rfl) t _ le (energy t ht),
-        sur, right,
-        fun t ht => clm_norm_le_of_eq (fun _ => rfl) le _ (weak t ht)⟩
+      Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j w))) :
+    ∃ κ : ℝ, 0 < κ ∧ L.gaussianCoreReadings g j v K κ :=
+  Exists.elim (L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks)
+    fun a₀ ⟨ha₀, hbounds⟩ =>
+    ⟨min a₀ (r / 2), lt_min ha₀ (half_pos hr),
+      fun w hw =>
+        Exists.elim (hbounds w hw) fun hx ⟨floor, energy, hweak⟩ =>
+        Exists.elim hweak fun sur hright =>
+        Exists.elim hright fun right weak =>
+        Exists.elim (hschur w hw) fun _ two =>
+          ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono (min_le_left _ _) floor,
+            fun t ht => stressMetricForm_sum_le_of_eq
+              (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
+              rfl (fun _ _ => rfl) (fun _ _ => rfl) t _ (min_le_left a₀ (r / 2)) (energy t ht),
+            sur, right,
+            fun t ht => clm_norm_le_op_to_normed (min_le_left a₀ (r / 2)) _ (weak t ht)⟩⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
