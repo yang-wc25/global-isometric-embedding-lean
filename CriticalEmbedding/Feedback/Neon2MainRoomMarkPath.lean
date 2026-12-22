@@ -39,6 +39,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 80000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -66,28 +67,11 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 
-private abbrev rmpMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmpMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmpMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-private abbrev rmpMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmpMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := rmpMapNorm A B
-  infer_instance
-
-attribute [local instance 2300] rmpMapNorm rmpMapSeminorm rmpMapSpace rmpMapOpNorm rmpMapTopology
+private local instance rmpDualNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) := inferInstance
+private local instance rmpDualSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance rmpFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rmpFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 local notation "Pos" => {s : ℝ // 0 < s}
 
