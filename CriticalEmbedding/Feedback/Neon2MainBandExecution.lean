@@ -995,7 +995,7 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
         by_cases hx : x ∈ O
         · exact (guardedSqExt_spec opO hgSm hgSuppO (hs a)).1.contDiffAt.smul
             ((hΦ₀Sm a).contDiffAt (opO.mem_nhds hx))
-        · refine contDiffAt_const.congr_of_eventuallyEq ?_
+        · refine (contDiffAt_const (c := (0 : ChartForm (E n)))).congr_of_eventuallyEq ?_
           filter_upwards [notMem_tsupport_iff_eventuallyEq.mp (fun h => hx (hgSuppO h))] with y hy
           rw [(guardedSqExt_spec opO hgSm hgSuppO (hs a)).2.2.2 y hy, zero_smul]
       exact h1.sub h2

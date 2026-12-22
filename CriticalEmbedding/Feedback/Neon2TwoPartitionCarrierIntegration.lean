@@ -1436,7 +1436,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
     exact (originalChargedGridRowCap_spec par C).2.2 state.amplitude state.positive cap Δ x reserve band
   have leΔ : ell ≤ Δ := by
     have first := (div_le_iff₀ w₀.property).mp limits.2.2.2
-    exact first.trans ((mul_le_of_le_one_right (half_nonneg hpΔ.le) limits.2.1).trans
+    exact first.trans ((mul_le_of_le_one_right (div_nonneg hpΔ.le zero_le_two) limits.2.1).trans
       (half_le_self hpΔ.le))
   let Z := Metric.closedBall center (materialGridRadius n b)
   have hSeenZ : Z ⊆ site.obs o := physicalGrid_closedBall_observed site origins b o idx occupied seen
