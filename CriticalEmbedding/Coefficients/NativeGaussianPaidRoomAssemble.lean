@@ -1,11 +1,89 @@
-import Lean
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
-(matching `NativeGaussianFullShapeGroup`) without triggering kernel `whnf` on
-`Membership.mem` / `Submodule` / `LinearEquiv.symm` / `VectorBundleCore`. -/
+(matching `NativeGaussianFullShapeGroup`) without re-elaborating `Z`, `oldNorm`, or `CLM`
+and without triggering kernel `whnf` on `Membership.mem`, `LinearEquiv.symm`, or `VectorBundleCore`. -/
+
+noncomputable section
+set_option quotPrecheck false
+set_option maxHeartbeats 600000
+set_option synthInstance.maxHeartbeats 60000
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 8192
+set_option backward.isDefEq.respectTransparency true
+set_option cleanup.letToHave false
+set_option profiler true
+set_option profiler.threshold 500
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
+open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
+
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
+open scoped AtlasParameterInstances
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private theorem prod_fst_heq.{u, v} {α : Type u} {β₁ β₂ : Type v} (hβ : β₁ = β₂)
+    (w₁ : α × β₁) (w₂ : α × β₂) (hw : HEq w₁ w₂) : w₁.1 = w₂.1 := by
+  subst hβ; cases eq_of_heq hw; rfl
+
+private theorem cubicCoords_eq_of_group {Y : Type*}
+    {G₁ G₂ : AddCommGroup Y}
+    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
+    (hG : G₁ = G₂) (hM : HEq M₁ M₂) :
+    @CubicKernelCoordinates Y G₁ M₁ = @CubicKernelCoordinates Y G₂ M₂ := by
+  subst hG; cases eq_of_heq hM; rfl
+
+private theorem subtype_eq_of_mem.{u, v} {α₁ α₂ : Type u} {γ₁ γ₂ : Type v}
+    {inst₁ : Membership α₁ γ₁} {inst₂ : Membership α₂ γ₂} {s₁ : γ₁} {s₂ : γ₂}
+    (hα : α₁ = α₂) (hγ : γ₁ = γ₂) (hinst : HEq inst₁ inst₂) (hs : HEq s₁ s₂) :
+    Subtype (fun x : α₁ => @Membership.mem α₁ γ₁ inst₁ s₁ x) =
+    Subtype (fun x : α₂ => @Membership.mem α₂ γ₂ inst₂ s₂ x) := by
+  subst hα; subst hγ; cases eq_of_heq hinst; cases eq_of_heq hs; rfl
+
+private theorem submodule_module_heq.{u} {M₁ M₂ : Type u}
+    {sr₁ sr₂ : Semiring ℝ}
+    {AM₁ : AddCommMonoid M₁} {AM₂ : AddCommMonoid M₂}
+    {Mod₁ : @Module ℝ M₁ sr₁ AM₁} {Mod₂ : @Module ℝ M₂ sr₂ AM₂}
+    {S₁ : @Submodule ℝ M₁ sr₁ AM₁ Mod₁} {S₂ : @Submodule ℝ M₂ sr₂ AM₂ Mod₂}
+    (hM : M₁ = M₂) (hsr : sr₁ = sr₂) (hAM : HEq AM₁ AM₂)
+    (hMod : HEq Mod₁ Mod₂) (hS : HEq S₁ S₂) :
+    HEq (@Submodule.module ℝ M₁ sr₁ AM₁ Mod₁ S₁)
+        (@Submodule.module ℝ M₂ sr₂ AM₂ Mod₂ S₂) := by
+  subst hM; subst hsr; cases eq_of_heq hAM; cases eq_of_heq hMod; cases eq_of_heq hS; rfl
+
+private theorem cubicSymm_from_submodule.{u}
+    {M₁ M₂ : Type u}
+    {G₁ : AddCommGroup M₁} {G₂ : AddCommGroup M₂}
+    {Mod₁ : @Module ℝ M₁ _ G₁.toAddCommMonoid}
+    {Mod₂ : @Module ℝ M₂ _ G₂.toAddCommMonoid}
+    {S₁ : @Submodule ℝ M₁ _ G₁.toAddCommMonoid Mod₁}
+    {S₂ : @Submodule ℝ M₂ _ G₂.toAddCommMonoid Mod₂}
+    {F₁ : @Module.Finite ℝ S₁ _ (@Submodule.addCommGroup ℝ M₁ _ G₁ Mod₁ S₁).toAddCommMonoid (@Submodule.module ℝ M₁ _ G₁.toAddCommMonoid Mod₁ S₁)}
+    {F₂ : @Module.Finite ℝ S₂ _ (@Submodule.addCommGroup ℝ M₂ _ G₂ Mod₂ S₂).toAddCommMonoid (@Submodule.module ℝ M₂ _ G₂.toAddCommMonoid Mod₂ S₂)}
+    {x₁ : @CubicKernelCoordinates S₁ (@Submodule.addCommGroup ℝ M₁ _ G₁ Mod₁ S₁) (@Submodule.module ℝ M₁ _ G₁.toAddCommMonoid Mod₁ S₁)}
+    {x₂ : @CubicKernelCoordinates S₂ (@Submodule.addCommGroup ℝ M₂ _ G₂ Mod₂ S₂) (@Submodule.module ℝ M₂ _ G₂.toAddCommMonoid Mod₂ S₂)}
+    (hM : M₁ = M₂) (hG : HEq G₁ G₂) (hMod : HEq Mod₁ Mod₂)
+    (hS : HEq S₁ S₂) (hx : HEq x₁ x₂) :
+    HEq ((@cubicKernelCoordinatesEquiv S₁ (@Submodule.addCommGroup ℝ M₁ _ G₁ Mod₁ S₁) (@Submodule.module ℝ M₁ _ G₁.toAddCommMonoid Mod₁ S₁) F₁).symm x₁)
+        ((@cubicKernelCoordinatesEquiv S₂ (@Submodule.addCommGroup ℝ M₂ _ G₂ Mod₂ S₂) (@Submodule.module ℝ M₂ _ G₂.toAddCommMonoid Mod₂ S₂) F₂).symm x₂) := by
+  subst hM; cases eq_of_heq hG; cases eq_of_heq hMod; cases eq_of_heq hS; cases eq_of_heq hx; rfl
 
 private theorem bilin_sum_mono.{z, u, v, w} {Idx : Type z}
     {FI₁ FI₂ : Fintype Idx}
@@ -39,389 +117,6 @@ private theorem bilin_sum_mono.{z, u, v, w} {Idx : Type z}
   have hfeq : f₁ = f₂ := funext fun i => eq_of_heq (hf i)
   subst hfeq
   exact hle.trans h
-
-private theorem proof_heq {P₁ P₂ : Prop} (hP : P₁ = P₂) (p₁ : P₁) (p₂ : P₂) : HEq p₁ p₂ := by
-  subst hP; rfl
-
-private theorem app_nd_heq.{u, v}
-    {α₁ α₂ : Sort u} {β₁ β₂ : Sort v}
-    {f₁ : α₁ → β₁} {f₂ : α₂ → β₂} {a₁ : α₁} {a₂ : α₂}
-    (hα : α₁ = α₂) (hβ : β₁ = β₂) (hf : HEq f₁ f₂) (ha : HEq a₁ a₂) :
-    HEq (f₁ a₁) (f₂ a₂) := by
-  subst hα; subst hβ; cases eq_of_heq hf; cases eq_of_heq ha; rfl
-
-private theorem app_heq.{u, v}
-    {α₁ α₂ : Sort u} {β₁ : α₁ → Sort v} {β₂ : α₂ → Sort v}
-    {f₁ : ∀ x, β₁ x} {f₂ : ∀ x, β₂ x} {a₁ : α₁} {a₂ : α₂}
-    (hα : α₁ = α₂) (hβ : HEq β₁ β₂) (hf : HEq f₁ f₂) (ha : HEq a₁ a₂) :
-    HEq (f₁ a₁) (f₂ a₂) := by
-  subst hα; cases eq_of_heq hβ; cases eq_of_heq hf; cases eq_of_heq ha; rfl
-
-private theorem lam_nd_heq.{u, v}
-    {α₁ α₂ : Sort u} {β₁ β₂ : Sort v}
-    {f₁ : α₁ → β₁} {f₂ : α₂ → β₂}
-    (hα : α₁ = α₂) (hβ : β₁ = β₂)
-    (hf : ∀ (x₁ : α₁) (x₂ : α₂), HEq x₁ x₂ → HEq (f₁ x₁) (f₂ x₂)) :
-    HEq f₁ f₂ := by
-  subst hα; subst hβ
-  exact heq_of_eq (funext fun x => eq_of_heq (hf x x HEq.rfl))
-
-private theorem lam_heq.{u, v}
-    {α₁ α₂ : Sort u} {β₁ : α₁ → Sort v} {β₂ : α₂ → Sort v}
-    {f₁ : ∀ x, β₁ x} {f₂ : ∀ x, β₂ x}
-    (hα : α₁ = α₂) (hβ : HEq β₁ β₂)
-    (hf : ∀ (x₁ : α₁) (x₂ : α₂), HEq x₁ x₂ → HEq (f₁ x₁) (f₂ x₂)) :
-    HEq f₁ f₂ := by
-  subst hα; cases eq_of_heq hβ
-  exact heq_of_eq (funext fun x => eq_of_heq (hf x x HEq.rfl))
-
-private theorem tele_step.{u} {α : Sort u} {P : α → Prop}
-    {a b : α} (h : a = b) (hb : P b) : P a :=
-  h ▸ hb
-
-private theorem pi_struct_eq.{u, v}
-    {α₁ α₂ : Sort u} {β₁ : α₁ → Sort v} {β₂ : α₂ → Sort v}
-    (hα : α₁ = α₂)
-    (hβ : ∀ (x₁ : α₁) (x₂ : α₂), HEq x₁ x₂ → β₁ x₁ = β₂ x₂) :
-    (∀ x : α₁, β₁ x) = (∀ x : α₂, β₂ x) := by
-  subst hα
-  have h : β₁ = β₂ := funext fun x => hβ x x HEq.rfl
-  subst h
-  rfl
-
-section StructuralCongr
-open Lean Meta Elab Tactic
-
-private def headTag (e : Expr) : String :=
-  match e.consumeMData.getAppFn.consumeMData with
-  | .const n _ => s!"{n}[{e.consumeMData.getAppNumArgs}]"
-  | .fvar _ => s!"fvar[{e.consumeMData.getAppNumArgs}]"
-  | .lam n _ _ _ => s!"lam({n})[{e.consumeMData.getAppNumArgs}]"
-  | .forallE n _ _ _ => s!"pi({n})[{e.consumeMData.getAppNumArgs}]"
-  | .sort _ => "sort"
-  | .proj n i _ => s!"proj({n}.{i})[{e.consumeMData.getAppNumArgs}]"
-  | _ => "other"
-
-private structure CongrCtx where
-  env : Array (FVarId × FVarId × Expr) := #[]
-  cache : IO.Ref (Std.HashMap (Expr × Expr) Expr)
-  eqCache : IO.Ref (Std.HashMap (Expr × Expr) Expr)
-  leaves : IO.Ref (Array (String × Expr × Expr))
-  leafKeys : IO.Ref (Std.HashMap String Unit)
-
-private def CongrCtx.hasBoundFVar (ctx : CongrCtx) (e : Expr) : Bool :=
-  if ctx.env.isEmpty then false
-  else e.hasAnyFVar fun fv => ctx.env.any fun (a, b, _) => a == fv || b == fv
-
-private def CongrCtx.findEnv? (ctx : CongrCtx) (a b : Expr) : Option Expr :=
-  match a, b with
-  | .fvar fv1, .fvar fv2 =>
-    ctx.env.findSome? fun (x1, x2, hx) => if x1 == fv1 && x2 == fv2 then some hx else none
-  | _, _ => none
-
-private def ensureForall (t : Expr) : MetaM Expr := do
-  let t := t.consumeMData.headBeta
-  if t.isForall then return t
-  let t' ← withTransparency .reducible <| whnf t
-  if t'.isForall then return t'
-  whnf t'
-
-private def mkHEqReflFast (a : Expr) : MetaM Expr := do
-  let ta ← inferType a
-  let u ← getLevel ta
-  return mkApp2 (mkConst ``HEq.refl [u]) ta a
-
-private def mkEqReflFast (a : Expr) : MetaM Expr := do
-  let ta ← inferType a
-  let u ← getLevel ta
-  return mkApp2 (mkConst ``Eq.refl [u]) ta a
-
-mutual
-private partial def mkEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
-  let a := a.consumeMData.headBeta
-  let b := b.consumeMData.headBeta
-  if a == b then return ← mkEqReflFast a
-  if let .letE _ _ v body _ := a then return ← mkEqStruct ctx (body.instantiate1 v) b
-  if let .letE _ _ v body _ := b then return ← mkEqStruct ctx a (body.instantiate1 v)
-  let canCache := !ctx.hasBoundFVar a && !ctx.hasBoundFVar b
-  if canCache then
-    if let some cached := (← ctx.eqCache.get).get? (a, b) then return cached
-  let res ← match a, b with
-  | .forallE n1 α1 b1 _, .forallE n2 α2 b2 _ =>
-    let u ← getLevel α1
-    let hα ← mkEqStruct ctx α1 α2
-    let β1 := Expr.lam n1 α1 b1 .default
-    let β2 := Expr.lam n2 α2 b2 .default
-    let (v, hβ) ← withLocalDeclD n1 α1 fun x1 =>
-      withLocalDeclD n2 α2 fun x2 => do
-        let v ← getLevel (b1.instantiate1 x1)
-        let hxTy := mkApp4 (mkConst ``HEq [u]) α1 x1 α2 x2
-        withLocalDeclD `hx hxTy fun hx => do
-          let ctx' := { ctx with env := ctx.env.push (x1.fvarId!, x2.fvarId!, hx) }
-          let hb ← mkEqStruct ctx' (b1.instantiate1 x1) (b2.instantiate1 x2)
-          let hβ ← mkLambdaFVars #[x1, x2, hx] hb
-          return (v, hβ)
-    pure (mkAppN (mkConst ``pi_struct_eq [u, v]) #[α1, α2, β1, β2, hα, hβ])
-  | _, _ =>
-    let h ← mkHEqStruct ctx a b
-    let ta ← inferType a
-    let u ← getLevel ta
-    pure (mkApp4 (mkConst ``eq_of_heq [u]) ta a b h)
-  if canCache then
-    ctx.eqCache.modify (·.insert (a, b) res)
-  return res
-
-private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
-  let a := a.consumeMData.headBeta
-  let b := b.consumeMData.headBeta
-  if a == b then return ← mkHEqReflFast a
-  if let some hx := ctx.findEnv? a b then return hx
-  if let .letE _ _ v body _ := a then return ← mkHEqStruct ctx (body.instantiate1 v) b
-  if let .letE _ _ v body _ := b then return ← mkHEqStruct ctx a (body.instantiate1 v)
-  let canCache := !ctx.hasBoundFVar a && !ctx.hasBoundFVar b
-  if canCache then
-    if let some cached := (← ctx.cache.get).get? (a, b) then return cached
-  let res ← do
-    let pa ← isProof a
-    let pb ← isProof b
-    if pa && pb then
-      let ta ← inferType a
-      let tb ← inferType b
-      let ht ← mkEqStruct ctx ta tb
-      pure (mkAppN (mkConst ``proof_heq) #[ta, tb, ht, a, b])
-    else match a, b with
-    | .forallE .., .forallE .. =>
-      let heq ← mkEqStruct ctx a b
-      let ta ← inferType a
-      let u ← getLevel ta
-      pure (mkApp4 (mkConst ``heq_of_eq [u]) ta a b heq)
-    | .lam n1 α1 b1 _, .lam n2 α2 b2 _ =>
-      let u ← getLevel α1
-      let hα ← mkEqStruct ctx α1 α2
-      let (v, β1, β2, dep, hf) ← withLocalDeclD n1 α1 fun x1 =>
-        withLocalDeclD n2 α2 fun x2 => do
-          let hxTy := mkApp4 (mkConst ``HEq [u]) α1 x1 α2 x2
-          withLocalDeclD `hx hxTy fun hx => do
-            let ctx' := { ctx with env := ctx.env.push (x1.fvarId!, x2.fvarId!, hx) }
-            let bx1 := b1.instantiate1 x1
-            let bx2 := b2.instantiate1 x2
-            let t1 ← inferType bx1
-            let t2 ← inferType bx2
-            let v ← getLevel t1
-            let hb ← mkHEqStruct ctx' bx1 bx2
-            let hf ← mkLambdaFVars #[x1, x2, hx] hb
-            let dep := t1.containsFVar x1.fvarId! || t2.containsFVar x2.fvarId!
-            if dep then
-              let β1 ← mkLambdaFVars #[x1] t1
-              let β2 ← mkLambdaFVars #[x2] t2
-              return (v, β1, β2, true, hf)
-            else
-              return (v, t1, t2, false, hf)
-      if dep then
-        let hβ ← mkHEqStruct ctx β1 β2
-        pure (mkAppN (mkConst ``lam_heq [u, v]) #[α1, α2, β1, β2, a, b, hα, hβ, hf])
-      else
-        let hβ ← mkEqStruct ctx β1 β2
-        pure (mkAppN (mkConst ``lam_nd_heq [u, v]) #[α1, α2, β1, β2, a, b, hα, hβ, hf])
-    | .app .., .app .. =>
-      let fn1 := a.getAppFn.consumeMData
-      let fn2 := b.getAppFn.consumeMData
-      let args1 := a.getAppArgs
-      let args2 := b.getAppArgs
-      if fn1 == fn2 && args1.size == args2.size then
-        let mut firstDiff := args1.size
-        for i in [:args1.size] do
-          if args1[i]! != args2[i]! then
-            firstDiff := i
-            break
-        if firstDiff == args1.size then
-          mkHEqReflFast a
-        else
-          let base := mkAppN fn1 (args1.extract 0 firstDiff)
-          let as := args1.extract firstDiff args1.size
-          let bs := args2.extract firstDiff args2.size
-          let m := as.size
-          let baseTy ← inferType base
-          let (keptIdxs, prf) ← forallBoundedTelescope baseTy (some m) fun xs ret => do
-            if xs.size != m then
-              throwError "forallBoundedTelescope short: {xs.size} != {m} for {headTag a}"
-            let mut kept : Array Nat := #[]
-            let mut keptFVars : Array FVarId := #[]
-            let mut fixedXs : Array Expr := #[]
-            let mut fixedBs : Array Expr := #[]
-            let mut uArr : Array Level := #[]
-            let mut axArr : Array Expr := #[]
-            let mut abArr : Array Expr := #[]
-            for j in [:m] do
-              let axRaw ← inferType xs[j]!
-              let ax := axRaw.replaceFVars fixedXs fixedBs
-              let depOnKept := !keptFVars.isEmpty && ax.hasAnyFVar (fun fv => keptFVars.contains fv)
-              if as[j]! == bs[j]! && !depOnKept then
-                fixedXs := fixedXs.push xs[j]!
-                fixedBs := fixedBs.push bs[j]!
-              else
-                let kXs := kept.map fun idx => xs[idx]!
-                let kBs := kept.map fun idx => bs[idx]!
-                kept := kept.push j
-                keptFVars := keptFVars.push xs[j]!.fvarId!
-                uArr := uArr.push (← getLevel ax)
-                axArr := axArr.push ax
-                abArr := abArr.push (ax.replaceFVars kXs kBs)
-            let k := kept.size
-            let kXs := kept.map fun idx => xs[idx]!
-            let kBs := kept.map fun idx => bs[idx]!
-            let retFixed := ret.replaceFVars fixedXs fixedBs
-            let uRet ← getLevel retFixed
-            let retB := retFixed.replaceFVars kXs kBs
-            let lhsX := (mkAppN base xs).replaceFVars fixedXs fixedBs
-            let rhsB := mkAppN base bs
-            let mut propX := mkApp4 (mkConst ``HEq [uRet]) retFixed lhsX retB rhsB
-            let mut curPrf := mkApp2 (mkConst ``HEq.refl [uRet]) retB rhsB
-            for rev in [:k] do
-              let p := k - 1 - rev
-              let j := kept[p]!
-              let u := uArr[p]!
-              let ax := axArr[p]!
-              let ab := abArr[p]!
-              let bj := bs[j]!
-              let kXsPre := kXs.extract 0 p
-              let kBsPre := kBs.extract 0 p
-              let pjBody := (propX.replaceFVars kXsPre kBsPre).abstract #[xs[j]!]
-              let pj := Expr.lam `z ab pjBody .default
-              let hzTy := mkApp4 (mkConst ``HEq [u]) ab (.bvar 0) ab bj
-              let eqTerm := mkApp4 (mkConst ``eq_of_heq [u]) ab (.bvar 1) bj (.bvar 0)
-              let stepBody := mkAppN (mkConst ``tele_step [u]) #[ab, pj, .bvar 1, bj, eqTerm, curPrf]
-              curPrf := Expr.lam `z ab (Expr.lam `hz hzTy stepBody .default) .default
-              let hxTyX := mkApp4 (mkConst ``HEq [u]) ax (.bvar 0) ab bj
-              let propShifted := (propX.abstract #[xs[j]!]).liftLooseBVars 0 1
-              propX := Expr.forallE `x ax (Expr.forallE `hx hxTyX propShifted .default) .default
-            return (kept, curPrf)
-          let mut callArgs : Array Expr := Array.mkEmpty (2 * keptIdxs.size)
-          for j in keptIdxs do
-            callArgs := callArgs.push as[j]!
-            callArgs := callArgs.push (← mkHEqStruct ctx as[j]! bs[j]!)
-          pure (mkAppN prf callArgs)
-      else if let some hf := ctx.findEnv? fn1 fn2 then
-        if args1.size == args2.size then
-          let mut cur1 := fn1
-          let mut cur2 := fn2
-          let mut hcur := hf
-          for idx in [:args1.size] do
-            let a1 := args1[idx]!
-            let a2 := args2[idx]!
-            let t1 ← ensureForall (← inferType cur1)
-            let t2 ← ensureForall (← inferType cur2)
-            let .forallE n1 α1 body1 _ := t1 | throwError "expected forall on LHS"
-            let .forallE n2 α2 body2 _ := t2 | throwError "expected forall on RHS"
-            let u ← getLevel α1
-            let hα ← mkEqStruct ctx α1 α2
-            let ha ← mkHEqStruct ctx a1 a2
-            if !body1.hasLooseBVars && !body2.hasLooseBVars then
-              let v ← getLevel body1
-              let hβ ← mkEqStruct ctx body1 body2
-              hcur := mkAppN (mkConst ``app_nd_heq [u, v]) #[α1, α2, body1, body2, cur1, cur2, a1, a2, hα, hβ, hcur, ha]
-            else
-              let β1 := Expr.lam n1 α1 body1 .default
-              let β2 := Expr.lam n2 α2 body2 .default
-              let v ← withLocalDeclD n1 α1 fun x => getLevel (body1.instantiate1 x)
-              let hβ ← mkHEqStruct ctx β1 β2
-              hcur := mkAppN (mkConst ``app_heq [u, v]) #[α1, α2, β1, β2, cur1, cur2, a1, a2, hα, hβ, hcur, ha]
-            cur1 := mkApp cur1 a1
-            cur2 := mkApp cur2 a2
-          pure hcur
-        else
-          let key := s!"{headTag a} vs {headTag b}"
-          if !(← ctx.leafKeys.get).contains key then
-            ctx.leafKeys.modify (·.insert key ())
-            ctx.leaves.modify (·.push (key, a, b))
-            logInfo m!"LEAF_DIFF: {key}"
-          mkHEqReflFast a
-      else
-        let key := s!"{headTag a} vs {headTag b}"
-        if !(← ctx.leafKeys.get).contains key then
-          ctx.leafKeys.modify (·.insert key ())
-          ctx.leaves.modify (·.push (key, a, b))
-          logInfo m!"LEAF_DIFF: {key}"
-        mkHEqReflFast a
-    | _, _ =>
-      let key := s!"{headTag a} vs {headTag b}"
-      if !(← ctx.leafKeys.get).contains key then
-        ctx.leafKeys.modify (·.insert key ())
-        ctx.leaves.modify (·.push (key, a, b))
-        logInfo m!"LEAF_DIFF: {key}"
-      mkHEqReflFast a
-  if canCache then
-    ctx.cache.modify (·.insert (a, b) res)
-  return res
-end
-
-elab "structural_congr_heq" : tactic => do
-  let g ← getMainGoal
-  g.withContext do
-    let t0 ← IO.monoMsNow
-    let ty ← instantiateMVars (← g.getType)
-    let ty := ty.consumeMData
-    if !ty.isAppOfArity ``HEq 4 then
-      throwError "structural_congr_heq expects an HEq goal"
-    let args := ty.getAppArgs
-    let cache ← IO.mkRef ({} : Std.HashMap (Expr × Expr) Expr)
-    let eqCache ← IO.mkRef ({} : Std.HashMap (Expr × Expr) Expr)
-    let leaves ← IO.mkRef (#[] : Array (String × Expr × Expr))
-    let leafKeys ← IO.mkRef ({} : Std.HashMap String Unit)
-    let ctx : CongrCtx := { env := #[], cache := cache, eqCache := eqCache, leaves := leaves, leafKeys := leafKeys }
-    let prf ← mkHEqStruct ctx args[1]! args[3]!
-    let t1 ← IO.monoMsNow
-    logInfo m!"STRUCT_CONGR_HEQ built in {t1 - t0} ms (cache={(← cache.get).size}, eqCache={(← eqCache.get).size}, leaves={(← leaves.get).size})"
-    let t3 ← IO.monoMsNow
-    let prfTy ← inferType prf
-    let t4 ← IO.monoMsNow
-    logInfo m!"STRUCT_CONGR_HEQ inferType(prf) in {t4 - t3} ms, head={headTag prfTy}"
-    let t5 ← IO.monoMsNow
-    Lean.Meta.check prf
-    let t6 ← IO.monoMsNow
-    logInfo m!"STRUCT_CONGR_HEQ Meta.check(prf) OK in {t6 - t5} ms!"
-    let lvs ← leaves.get
-    for (k, la, lb) in lvs do
-      let tl0 ← IO.monoMsNow
-      let ok ← withTransparency .all <| isDefEq la lb
-      let tl1 ← IO.monoMsNow
-      logInfo m!"LEAF_DEFEQ {k}: ok={ok} ({tl1 - tl0} ms)"
-    setGoals []
-    throwError "DIAG_CONGR_OK"
-
-end StructuralCongr
-
-noncomputable section
-set_option quotPrecheck false
-set_option maxHeartbeats 600000
-set_option synthInstance.maxHeartbeats 60000
-set_option synthInstance.maxSize 4096
-set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency true
-set_option cleanup.letToHave false
-set_option profiler true
-set_option profiler.threshold 500
-namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
-open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
-open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 SignedPencilScratch
-open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topology
-
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
-open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
-
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
-  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
-  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
-  Incidence.PhysicalRegister Incidence.FundedInventory
-  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
-  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
-  Installation.MasterSeparationWindow Continuation
-open Incidence.FundedGraph hiding leftAt rightAt
-open scoped AtlasParameterInstances
-attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
-  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -495,6 +190,21 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.RawSignedProgram.floorAt
   materialPencilRead
 
+private theorem native_eval_heq
+    {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
+    {μ : ChartSpace → UnitMark}
+    {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
+    {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
+    {q : Parameter} {a : ChartSpace} {ha : (q,a) ∈ P.rawSource}
+    {p₁ p₂ : Parameter × ChartSpace} (hp : p₁ = p₂)
+    {hx₁ : p₁ ∈ P.rawSource} {hx₂ : p₂ ∈ P.rawSource}
+    {x₁ x₂ : (Cmp P q a ha imm).ker} (hx : HEq x₁ x₂) :
+    HEq ((P.nativeStressAtMark b p₁.1 p₁.2 hx₁ imm
+            (P.varyingStressEquiv b q a ha p₁.1 p₁.2 hx₁ imm x₁)).val)
+        ((P.nativeStressAtMark b p₂.1 p₂.2 hx₂ imm
+            (P.varyingStressEquiv b q a ha p₂.1 p₂.2 hx₂ imm x₂)).val) := by
+  subst hp; cases eq_of_heq hx; rfl
+
 theorem paid_room_core_from_group_norms
     (width : lo < hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
@@ -547,7 +257,10 @@ theorem paid_room_core_from_group_norms
       have hsrc := sp.2.1 t ht
       refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
       intro i
-      structural_congr_heq,
+      refine native_eval_heq (hp := prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl) ?_
+      refine cubicSymm_from_submodule ?_ HEq.rfl ?_ HEq.rfl HEq.rfl
+      · exact subtype_eq_of_mem rfl rfl HEq.rfl HEq.rfl
+      · exact submodule_module_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
