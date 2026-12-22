@@ -58,6 +58,7 @@ attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordi
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency true
+set_option warn.classDefReducibility false in
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -94,7 +95,10 @@ attribute [local irreducible] MaterialKernelPatch.openedReadTables
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
   intrinsicTerminalSchur originalOpeningRiesz cubicKernelCoordinatesEquiv
-  OriginalOpeningReserve materialRawDecode
+  OriginalOpeningReserve OriginalOpeningSpectrum physicalFastCovector
+  materialRawDecode originalSquare materialCompression originalIntegerHeld
+  retainedPlaneExponent materialSpray materialCubicForm
+  Stress.referenceNormalSprayStressQuadratic
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
