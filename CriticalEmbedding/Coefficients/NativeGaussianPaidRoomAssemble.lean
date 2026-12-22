@@ -63,21 +63,15 @@ private abbrev canonKerModule {X : Type*} [AddCommGroup X] [Module ℝ X]
   inferInstance
 end CanonForm
 
-private theorem stress_quad_le_via_inst {Idx V : Type*} [Fintype Idx]
-    (B : V → V → ℝ) (M₀ : AddCommMonoid V) (S₀ : SMul ℝ V)
-    {M₁ M₂ : AddCommMonoid V} {S₁ S₂ : SMul ℝ V}
-    (t : Idx → ℝ) (v₁ v₂ : Idx → V) {κ a₀ : ℝ} (hle : κ ≤ a₀)
+private theorem inspect_instances {Idx V : Type*} [Fintype Idx]
+    (B : V → V → ℝ) {M₁ M₂ : AddCommMonoid V} {S₁ S₂ : SMul ℝ V}
+    (t : Idx → ℝ) (v₁ v₂ : Idx → V) {κ a₀ : ℝ}
     (h : a₀ ≤ B (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i)))
                 (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i))))
-    (hM₁ : M₁ = M₀) (hS₁ : S₁ = S₀)
-    (hM₂ : M₂ = M₀) (hS₂ : S₂ = S₀)
-    (hv : ∀ i, v₁ i = v₂ i) :
+    (hdbg : (M₁, M₂, S₁, S₂) = (M₁, M₂, S₁, S₂) → (v₁, v₂) = (v₁, v₂) → False) :
     κ ≤ B (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i)))
-          (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i))) := by
-  subst hM₁; subst hS₁; subst hM₂; subst hS₂
-  have hveq : v₁ = v₂ := funext hv
-  subst hveq
-  exact hle.trans h
+          (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i))) :=
+  (hdbg rfl rfl).elim
 
 private theorem cubic_equiv_symm_via_canon {Y : Type*}
     (G₀ : AddCommGroup Y) (M₀ : @Module ℝ Y _ G₀.toAddCommMonoid)
@@ -221,13 +215,17 @@ theorem paid_room_core_from_group_norms
   have right := hright.choose
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
-    fun t ht => by
-      have hsrc := sp.2.1 t ht
-      set_option pp.instances true in
-      set_option pp.proofs false in
-      set_option pp.maxSteps 20000 in
-      trace_state
-      exact (),
+    fun t ht => inspect_instances
+      (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
+      t _ _ (sp.2.1 t ht) (by
+        intro hMS hV
+        clear * - hMS hV
+        set_option pp.proofs false in
+        set_option pp.explicit true in
+        set_option pp.notation false in
+        set_option pp.maxSteps 50000 in
+        trace_state
+        exact ()),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
