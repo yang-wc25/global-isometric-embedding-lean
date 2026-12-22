@@ -254,6 +254,7 @@ def scaleMaterialHaarRoom {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSour
     rw [N.complexColumnMark_value, N.complexColumnMark_value]
     exact scaleNativeAngularField_unitColumn_eq (P.original j).angular α hα ((P.original j).inside z hz t)
 
+omit [T2Space M] in
 theorem scaleMaterialHaarRoom_slotFieldRatio {H : Type*}
     {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
     {body : H → ∀ k, Set (NativeMarkSource 96 k)}

@@ -308,7 +308,7 @@ theorem twoBandStageASubBallDegree_spec (n stage dv D_max : ℕ) (c : {s : ℝ /
   have hPge : (9 / 4 : ℝ) / γ ≤ ((twoBandStageASubBallDegree n stage dv D_max c + 1 : ℕ) : ℝ) := by
     refine hceil.trans ?_
     unfold twoBandStageASubBallDegree
-    dsimp only
+    dsimp only [γ, par]
     push_cast
     linarith
   have hPmulγ : (9 / 4 : ℝ) ≤ ((twoBandStageASubBallDegree n stage dv D_max c + 1 : ℕ) : ℝ) * γ := by
