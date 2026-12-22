@@ -124,7 +124,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (time : T) (ξ : T → Cov) (r₀ : T → Fin 2 → Cov) (l₀ : T → Fin 2 → LeftSpace c hc imm)
     (moving : P.originalMovingRows b c hc imm time ξ r₀ l₀)
-    (onto : ∀ᶠ p in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
+    (onto : ∀ᶠ p : ChartParam in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ c.2).1.1))
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
@@ -164,8 +164,10 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     have eq := identity (c,t) hc
     simpa only [tab,model,P.ordinaryMaterialBasis_center,P.varyingStressEquiv_self,
       LinearEquiv.apply_symm_apply,ht.1,ht.2.1,ht.2.2] using eq
-  · have bought : ∀ᶠ y : (ChartParam×T) in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
-      continuousAt_fst.tendsto.eventually onto
+  · have bought : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
+      @Filter.Tendsto.eventually (ChartParam×T) ChartParam (𝓝 (c,time)) (𝓝 c) Prod.fst
+        (fun p => ∃ h : p∈P.rawSource,Surjective (MarkCmp p h imm))
+        (continuousAt_fst (x := (c,time))).tendsto onto
     have membership : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
         ∀ i,v y i∈rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (u y) := by
       filter_upwards [hnear,bought] with y props got
@@ -182,7 +184,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (time : T) (ξ : T → Cov) (r₀ : T → Fin 2 → Cov) (l₀ : T → Fin 2 → LeftSpace c hc imm)
     (moving : P.originalMovingRows b c hc imm time ξ r₀ l₀)
-    (onto : ∀ᶠ p in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
+    (onto : ∀ᶠ p : ChartParam in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ c.2).1.1))
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
@@ -208,12 +210,12 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
           ((MarkTensor y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))).val=0) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
-  obtain ⟨u,v,l,tab,base,hnear⟩ := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
+  have hgerm := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
     moving onto basis names normal href width spray hf hflag hsite hinner hsol gonto
-  refine ⟨u,v,l,tab,base,?_⟩
-  filter_upwards [hnear] with y h
-  obtain ⟨hp,eq,dim,vr,left,_,_,_,st⟩ := h
-  exact ⟨hp,eq,dim,vr,left,st⟩
+  exact Exists.elim hgerm fun u hu => Exists.elim hu fun v hv => Exists.elim hv fun l hl =>
+    Exists.elim hl fun tab htab =>
+      ⟨u,v,l,tab,htab.1,htab.2.mono fun y h =>
+        Exists.elim h fun hp hh => ⟨hp,hh.1,hh.2.1,hh.2.2.1,hh.2.2.2.1,hh.2.2.2.2.2.2.2⟩⟩
 
 end ReadCoordinates
 
