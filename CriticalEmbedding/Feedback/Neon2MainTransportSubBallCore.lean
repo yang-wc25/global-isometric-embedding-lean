@@ -43,6 +43,7 @@ namespace CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation
 open CriticalEmbedding.Feedback.Neon2MainStageA
 open CriticalEmbedding.Feedback.Neon2MainStageCSetup
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
@@ -94,7 +95,7 @@ theorem exists_twoPartition_subBall_jointLLL_cap
     (roomCap₀ roomBase₁ sheets₀ sheets₁ slots₀ slots₁ : ℕ) :
     let par := twoBandStageAPar n stage dv c_exp
     ∃ cap : Pos, (cap : ℝ) < 1 ∧
-      ∀ (h : ℝ) (hh : 0 < h), h ≤ (cap : ℝ) →
+      ∀ (h : ℝ), 0 < h → h ≤ (cap : ℝ) →
         let e := blockExponent stage
         let d₀ : ℝ := Real.sqrt (h ^ e)
         let d₁ : ℝ := Real.sqrt (h ^ (e + 2 * par.β))
@@ -392,7 +393,7 @@ theorem exists_subBall_spatial_lip_cap (n stage B_res : ℕ) (par : PhysicalFeed
     have h2tbPos : 0 < 2 * t_big := by dsimp only [t_big]; positivity
     have h1 : t_room / (2 * t_big) ≤ 1 := by
       rw [htRatio]
-      have hP := Real.rpow_le_one hh.le hh1 (by linarith only [hePos])
+      have hP : h ^ (e / 2560) ≤ 1 := Real.rpow_le_one hh.le hh1 (by linarith only [hePos])
       linarith only [hP]
     exact (div_le_one h2tbPos).mp h1
   have hRhsEq : (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) = target * h ^ par.β := by

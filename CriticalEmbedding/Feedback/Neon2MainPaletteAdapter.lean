@@ -444,7 +444,6 @@ theorem stage0_roomPaletteBound_enlarged
     roomPaletteBound site φ tune G₀ coverXP := by
   have hPos := site.positive
   have hAnn : 0 ≤ A_cmp := zero_le_one.trans hA
-  have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-par.β) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hPos site.small (neg_nonpos.mpr par.beta_pos.le)
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (twoBandHarmCoeff n A_cmp : ℝ) := by
@@ -551,7 +550,6 @@ theorem stage1_roomPaletteBound_enlarged
     roomPaletteBound site φ tune G₁ coverXP := by
   have hPos := site.positive
   have hAnn : 0 ≤ A_cmp := zero_le_one.trans hA
-  have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (twoBandHarmCoeff n A_cmp : ℝ) := by
     have h1 := (twoBandRadiusLadder_spec n hA).2.2.2
     have h2 : 0 ≤ A_cmp * (8 * twoBandSuppCoeff1 n A_cmp + 8 * twoBandSuppCoeff2 n A_cmp) := by
@@ -697,7 +695,6 @@ theorem stage2_roomPaletteBound_enlarged
     roomPaletteBound site φ tune G₂ coverXP := by
   have hPos := site.positive
   have hAnn : 0 ≤ A_cmp := zero_le_one.trans hA
-  have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (twoBandHarmCoeff n A_cmp : ℝ) := by
     have h1 := (twoBandRadiusLadder_spec n hA).2.2.2
     have h2 : 0 ≤ A_cmp * (8 * twoBandSuppCoeff1 n A_cmp + 8 * twoBandSuppCoeff2 n A_cmp) := by
