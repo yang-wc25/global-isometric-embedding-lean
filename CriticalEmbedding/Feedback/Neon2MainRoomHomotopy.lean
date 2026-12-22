@@ -73,30 +73,25 @@ open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
 
-private abbrev rmhMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmhMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmhMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-private abbrev rmhMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmhMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := rmhMapNorm A B
-  infer_instance
-
-attribute [local instance 2300] rmhMapNorm rmhMapSeminorm rmhMapSpace rmhMapOpNorm rmhMapTopology
-
 local notation "Pos" => {s : ℝ // 0 < s}
+
+private lemma iteratedFDeriv_comp_clm_right_at
+    {E₁ E₂ F : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : E₁ →L[ℝ] E₂) {f : E₂ → F} {x : E₁} {k : ℕ}
+    (hf : ContDiffAt ℝ k f (L x)) :
+    iteratedFDeriv ℝ k (f ∘ L) x =
+      (iteratedFDeriv ℝ k f (L x)).compContinuousLinearMap (fun _ : Fin k => L) := by
+  obtain ⟨nbhd, nearby, reg⟩ := hf.contDiffOn (m := (k : ℕ∞ω)) le_rfl (by simp)
+  obtain ⟨O, hO, openO, pointO⟩ := _root_.mem_nhds_iff.mp nearby
+  have openU : IsOpen (L ⁻¹' O) := openO.preimage L.continuous
+  have pointU : x ∈ L ⁻¹' O := pointO
+  have chain := L.iteratedFDerivWithin_comp_right (reg.mono hO) openO.uniqueDiffOn
+    openU.uniqueDiffOn pointO (i := k) le_rfl
+  rwa [iteratedFDerivWithin_of_isOpen k openU pointU,
+    iteratedFDerivWithin_of_isOpen k openO pointO] at chain
 
 /-! ## Section 1: Pure-Monomial Flattened Homotopy Path from `exists_markedReceiverRow_taylorCoeff_jet_bound` -/
 
@@ -115,7 +110,7 @@ private lemma jetBudget_prodMk {E_dom V₁ V₂ : Type*}
   have hAt : ContDiffAt ℝ k (fun y => (f₁ y, f₂ y)) x := (hSm.contDiffAt (opΩ.mem_nhds (hZΩ hx))).of_le (by exact_mod_cast hk)
   have hNorm : ‖iteratedFDeriv ℝ k (fun y => (f₁ y, f₂ y)) x‖ ≤
       max ‖iteratedFDeriv ℝ k f₁ x‖ ‖iteratedFDeriv ℝ k f₂ x‖ := by
-    refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun m => ?_
+    refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun m => ?_
     have hE1 : (iteratedFDeriv ℝ k (fun y => (f₁ y, f₂ y)) x m).1 = iteratedFDeriv ℝ k f₁ x m := by
       have hC := (ContinuousLinearMap.fst ℝ V₁ V₂).iteratedFDeriv_comp_left hAt (i := k) le_rfl
       exact (congrArg (fun M : E_dom [×k]→L[ℝ] V₁ => M m) hC).symm
@@ -147,7 +142,7 @@ private lemma jetBudget_pi {E_dom V : Type*} {I : Type*} [Fintype I]
   refine ⟨hSm, hM, fun k hk x hx => ?_⟩
   have hAt : ContDiffAt ℝ k (fun y i => f i y) x := (hSm.contDiffAt (opΩ.mem_nhds (hZΩ hx))).of_le (by exact_mod_cast hk)
   have hNorm : ‖iteratedFDeriv ℝ k (fun y i => f i y) x‖ ≤ M / (w : ℝ) ^ k := by
-    refine ContinuousMultilinearMap.opNorm_le_bound _ (div_nonneg hM (pow_nonneg w.property.le k)) fun m => ?_
+    refine ContinuousMultilinearMap.opNorm_le_bound (div_nonneg hM (pow_nonneg w.property.le k)) fun m => ?_
     rw [pi_norm_le_iff_of_nonneg (mul_nonneg (div_nonneg hM (pow_nonneg w.property.le k))
       (Finset.prod_nonneg fun _ _ => norm_nonneg _))]
     intro i
@@ -270,7 +265,7 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
     have hAtShift : ContDiffAt ℝ j (fun w : E n × Ang => f (q₀ + w)) (L_x 0) := by
       rw [map_zero]
       exact hAt.comp 0 (by simpa only [add_zero] using (contDiff_const.add contDiff_id).contDiffAt)
-    rw [L_x.iteratedFDeriv_comp_right hAtShift (0 : E n) (i := j) le_rfl, map_zero,
+    rw [iteratedFDeriv_comp_clm_right_at L_x (k := j) hAtShift, map_zero,
       iteratedFDeriv_comp_add_left, add_zero]
   rw [hD0, hCLM]
   have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
@@ -821,7 +816,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
     have hAt : ContDiffAt ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (swapCLM (p, u)) :=
       (h1.1.contDiffAt (opΩu'.mem_nhds hMem)).of_le (by exact_mod_cast hqData)
     change ‖iteratedFDeriv ℝ q ((fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) ∘ swapCLM) (p, u)‖ ≤ L_loc
-    rw [swapCLM.iteratedFDeriv_comp_right hAt (p, u) (i := q) le_rfl]
+    rw [iteratedFDeriv_comp_clm_right_at swapCLM (k := q) hAt]
     have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
       (iteratedFDeriv ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (u, p))
       (fun _ : Fin q => swapCLM)
