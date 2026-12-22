@@ -29,7 +29,10 @@ namespace CriticalEmbedding.Feedback.Neon2MainRoomHistoryJets
 private lemma eucl_sum_apply {𝕜 I α : Type*} [RCLike 𝕜] [Fintype I]
     (s : Finset α) (f : α → EuclideanSpace 𝕜 I) (i : I) :
     (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
-  simpa only [EuclideanSpace.proj_apply] using map_sum (EuclideanSpace.proj (𝕜 := 𝕜) i) f s
+  classical
+  induction s using Finset.induction with
+  | empty => simp
+  | insert a s ha ih => simp [Finset.sum_insert ha, ih]
 
 private local instance rhjCokOpNorm {n : ℕ} :
     NormedAddCommGroup (EuclideanSpace ℂ (Fin n) →L[ℝ] EuclideanSpace ℂ (Fin n)) :=

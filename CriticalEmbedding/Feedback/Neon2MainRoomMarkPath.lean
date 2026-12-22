@@ -52,7 +52,10 @@ namespace CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
 private lemma eucl_sum_apply {𝕜 I α : Type*} [RCLike 𝕜] [Fintype I]
     (s : Finset α) (f : α → EuclideanSpace 𝕜 I) (i : I) :
     (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
-  simpa only [EuclideanSpace.proj_apply] using map_sum (EuclideanSpace.proj (𝕜 := 𝕜) i) f s
+  classical
+  induction s using Finset.induction with
+  | empty => simp
+  | insert a s ha ih => simp [Finset.sum_insert ha, ih]
 
 open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.PrimaryGaussianTransport
@@ -716,6 +719,7 @@ theorem room_markedReceiverRow_separated {Z : Type*}
             (homogeneousStress j «G» (fun _ => e₀ i) x v) • col p i :=
         (hAlg _ _).symm
       simp_rw [hPush]
+      change extract (∑ i : Fin n, (homogeneousStress j «G» (fun _ => e₀ i) x v) • col p i) = _
       rw [map_sum extract]
       refine Finset.sum_congr rfl fun i _ => ?_
       change extract ((homogeneousStress j «G» (fun _ => e₀ i) x v) • col p i) =
@@ -1157,7 +1161,6 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
             (roomLowerStressRead j (H_sym (hxRaw q)) (ξ (c₀ + (b : ℝ) • q.1, q.2))
               (fun l => if l = i then (cutSpaceEquiv n D₀ (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i))).val else 0) s w) = _
           rw [hH]
-          rfl
         have hSumC : ∑ i : Fin n,
             roomLowerStressRead j (H (c₀ + (b : ℝ) • q.1, q.2)) (ξ (c₀ + (b : ℝ) • q.1, q.2))
               (fun l => if l = i then (cutSpaceEquiv n D₀ (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i))).val else 0) s w =
@@ -1455,7 +1458,7 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
       symm
       refine Finset.sum_eq_zero fun word _ => ?_
       have hNeSum : α ≠ boundedMomentExponent cap t + ∑ l : Fin kOrd.val, Finsupp.single (word l) 1 := by
-        intro hEq; apply hle; rw [hEq]; exact le_self_add
+        intro hEq; apply hle; change boundedMomentExponent cap t ≤ α; rw [hEq]; exact le_self_add
       rw [show c_mon t word = 0 from if_neg hNeSum, zero_mul]
   rw [hNatEq, Finset.mul_sum]
   refine Finset.sum_congr rfl fun tw _ => ?_
@@ -1673,7 +1676,7 @@ private theorem room_flattened_homotopy_funit_bound
         have hAddD := iteratedFDeriv_add_apply (𝕜 := ℝ) (i := l) (x := φ_ker u₀)
           ((U.fullSlot_smooth (eb rc.1) (eb rc.2)).contDiffAt.of_le (by simp))
           (hWsliceSm.contDiffAt.of_le (by simp))
-        change ‖iteratedFDeriv ℝ l (fun my : MarkParam J n × X => U.fullSlot (eb rc.1) (eb rc.2) my +
+        change ‖iteratedFDeriv ℝ l (U.fullSlot (eb rc.1) (eb rc.2) + fun my : MarkParam J n × X =>
             (U.mark my.1).windowDifference χ coord (fun _ => 0) powers (eb rc.1) (eb rc.2) (h ^ ν) my.2) (φ_ker u₀)‖ ≤ _
         rw [hAddD]
         calc
@@ -1763,7 +1766,10 @@ private theorem room_flattened_homotopy_funit_bound
         ((mul_le_mul_of_nonneg_right (matToBilin_opNorm_le_one n) (norm_nonneg D_sum)).trans_eq (one_mul ‖D_sum‖))
     refine hMat1.trans ?_
     dsimp only [D_sum]
-    rw [iteratedFDeriv_fun_sum_apply (fun rc _ => ((hEntrySm rc).smul contDiff_const).contDiffAt.of_le (by simp))]
+    have hTermSm (rc : Fin n × Fin n) :
+        ContDiffAt ℝ j (fun trip : (Ang × X) × X => entryKer rc trip • basisRC rc) u₀ :=
+      ((hEntrySm rc).smul contDiff_const).contDiffAt.of_le (by simp)
+    rw [iteratedFDeriv_fun_sum_apply (fun rc _ => hTermSm rc)]
     calc
       ‖∑ rc : Fin n × Fin n, iteratedFDeriv ℝ j (fun trip => entryKer rc trip • basisRC rc) u₀‖
           ≤ ∑ rc : Fin n × Fin n, ‖iteratedFDeriv ℝ j (fun trip => entryKer rc trip • basisRC rc) u₀‖ :=

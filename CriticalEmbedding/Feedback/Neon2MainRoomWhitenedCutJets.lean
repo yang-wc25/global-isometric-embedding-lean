@@ -1474,7 +1474,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           congr 1
           simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
             ← Complex.ofReal_pow, Finset.mul_sum]
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring
+          refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring
         have hRowA (a : Fin n) : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q l => fA a l q) ((n : ℝ) * M_polyCar s) := by
           simpa only [Fintype.card_fin] using
             Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl (fA a) (M_polyCar s) (by positivity) (hEntryA a)
@@ -1509,7 +1509,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           congr 1
           simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
             ← Complex.ofReal_pow, Finset.mul_sum]
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring
+          refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring
         have hRowV (a : Fin n) : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q l => fV a l q) ((n : ℝ) * M_polyDir s) := by
           simpa only [Fintype.card_fin] using
             Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl (fV a) (M_polyDir s) (by positivity) (hEntryV a)
@@ -1534,7 +1534,8 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           have h2 := jetBudget_clm opΩu Subset.rfl (envelopePhaseCLM d i) hWhJet
           refine jetBudget_congr opΩu Subset.rfl (jetBudget_add opΩu Subset.rfl h1 h2) fun q _ => ?_
           apply ContinuousLinearMap.ext; intro v; ext a e
-          simp [envelopeCutOp, envelopePhaseCLM]
+          have hZ : polyCutVec 1 (0 : MvPolynomial (Fin n) ℂ) = 0 := by ext e'; simp [polyCutVec]
+          simp [envelopeCutOp, envelopePhaseCLM, hZ]
         exact JetBudget.bilinear opΩu Subset.rfl
           (ContinuousLinearMap.compL ℝ (Fin n → CutSpace n d) (Fin n → CutSpace n (d + 1)) (Fin n → CutSpace n ((s + 2) + d)))
           (ContinuousLinearMap.norm_compL_le _ _ _ _) hLeft' hEnvJ
@@ -1562,7 +1563,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           congr 1
           simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
             ← Complex.ofReal_pow, Finset.mul_sum]
-          rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring
+          refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring
         have hRowG (a : Fin n) : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q l => fG a l q) ((n : ℝ) * M_polyCon s) := by
           simpa only [Fintype.card_fin] using
             Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl (fG a) (M_polyCon s) (by positivity) (hEntryG a)
@@ -1650,9 +1651,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
               (fun l => polyCutVec d (f l))) a =
         polyCutVec ((s + 2) + d)
           (polyApply A_s f a +
-            (∑ i : Fin n, polyApply (V_s i) (fun l => envelopeRow 1 (whitenedHessian (H p)) i (f l)) a) +
+            (∑ i : Fin n, polyApply (V_s i) (fun l => envelopeRow 1 (whitenedHessian (H p)) i (f l))) a +
             polyApply G_s f a)
-      rw [hCutA, hCutG, polyCutVec_add, polyCutVec_add, polyCutVec_sum]
+      rw [hCutA, hCutG, polyCutVec_add, polyCutVec_add, Finset.sum_apply, polyCutVec_sum]
       congr 1; congr 1
       exact Finset.sum_congr rfl fun i _ => hCutV i
 
