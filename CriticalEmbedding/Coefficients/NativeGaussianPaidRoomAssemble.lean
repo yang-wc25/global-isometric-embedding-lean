@@ -3,31 +3,24 @@ import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
 open Lean Meta Elab Tactic in
-private def shallowHead (e : Expr) : String :=
-  let e := e.consumeMData
-  let fn := e.getAppFn
-  s!"{fn} [{e.getAppNumArgs}]"
-
-open Lean Meta Elab Tactic in
-private partial def shallow2 (depth : Nat) (e : Expr) : String :=
-  let e := e.consumeMData
-  if depth == 0 then s!"{e.getAppFn}[{e.getAppNumArgs}]"
-  else match e with
-  | .app .. =>
-    let fn := e.getAppFn
-    let args := e.getAppArgs
-    if args.size <= 6 then
-      let s := String.intercalate " " (args.toList.map (shallow2 (depth - 1)))
-      s!"({fn} {s})"
-    else
-      s!"({fn} [{args.size}])"
-  | .lam n _ b _ => s!"(fun {n} => {shallow2 (depth - 1) b})"
-  | _ => s!"{e.getAppFn}"
+private def headTag (e : Expr) : String :=
+  match e.consumeMData.getAppFn.consumeMData with
+  | .const n _ => s!"{n}[{e.consumeMData.getAppNumArgs}]"
+  | .fvar _ => s!"fvar[{e.consumeMData.getAppNumArgs}]"
+  | .bvar i => s!"bvar({i})[{e.consumeMData.getAppNumArgs}]"
+  | .mvar _ => s!"mvar[{e.consumeMData.getAppNumArgs}]"
+  | .sort _ => "sort"
+  | .lam n _ _ _ => s!"lam({n})[{e.consumeMData.getAppNumArgs}]"
+  | .forallE n _ _ _ => s!"pi({n})[{e.consumeMData.getAppNumArgs}]"
+  | .letE n _ _ _ _ => s!"let({n})[{e.consumeMData.getAppNumArgs}]"
+  | .lit _ => "lit"
+  | .proj n i _ => s!"proj({n}.{i})[{e.consumeMData.getAppNumArgs}]"
+  | _ => "other"
 
 open Lean Meta Elab Tactic in
 private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   if a == b then
-    logInfo m!"CHECK {label}: SYNTACTIC_EQ L={shallowHead a}"
+    logInfo m!"CHECK {label}: SYNTACTIC_EQ L={headTag a}"
     return
   let t0 ← IO.monoMsNow
   let h0 ← IO.getNumHeartbeats
@@ -43,9 +36,9 @@ private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   let h1 ← IO.getNumHeartbeats
   let dh := (h1 - h0) / 1000
   match ok with
-  | .ok true => logInfo m!"CHECK {label}: OK ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
-  | .ok false => logInfo m!"CHECK {label}: FALSE ({dh} khb, {t1 - t0} ms) L={shallow2 2 a} R={shallow2 2 b}"
-  | .error _ => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={shallow2 2 a} R={shallow2 2 b}"
+  | .ok true => logInfo m!"CHECK {label}: OK ({dh} khb, {t1 - t0} ms) L={headTag a} R={headTag b}"
+  | .ok false => logInfo m!"CHECK {label}: FALSE ({dh} khb, {t1 - t0} ms) L={headTag a} R={headTag b}"
+  | .error _ => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={headTag a} R={headTag b}"
 
 open Lean Meta Elab Tactic in
 elab "diag_all" : tactic => do
@@ -66,7 +59,7 @@ elab "diag_all" : tactic => do
         testDefEqBounded (name ++ ".ty") args[0]! args[2]!
         testDefEqBounded (name ++ ".val") args[1]! args[3]!
       else
-        logInfo m!"CHECK {name}: OTHER {shallowHead ty}"
+        logInfo m!"CHECK {name}: OTHER {headTag ty}"
     idx := idx + 1
   setGoals []
   throwError "DIAG_DONE"
