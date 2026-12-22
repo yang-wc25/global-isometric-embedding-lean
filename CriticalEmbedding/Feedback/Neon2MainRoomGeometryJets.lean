@@ -51,30 +51,25 @@ open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.NewBatch06 CriticalEm
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
 open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 
-private abbrev rgjMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rgjMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rgjMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-private abbrev rgjMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rgjMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := rgjMapNorm A B
-  infer_instance
-
-attribute [local instance 2300] rgjMapNorm rgjMapSeminorm rgjMapSpace rgjMapOpNorm rgjMapTopology
-
 local notation "Pos" => {s : ℝ // 0 < s}
+
+private lemma iteratedFDeriv_comp_clm_right_at
+    {E₁ E₂ F : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : E₁ →L[ℝ] E₂) {f : E₂ → F} {x : E₁} {k : ℕ}
+    (hf : ContDiffAt ℝ ∞ f (L x)) :
+    iteratedFDeriv ℝ k (f ∘ L) x =
+      (iteratedFDeriv ℝ k f (L x)).compContinuousLinearMap (fun _ : Fin k => L) := by
+  obtain ⟨nbhd, nearby, reg⟩ := hf.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
+  obtain ⟨O, hO, openO, pointO⟩ := _root_.mem_nhds_iff.mp nearby
+  have openU : IsOpen (L ⁻¹' O) := openO.preimage L.continuous
+  have pointU : x ∈ L ⁻¹' O := pointO
+  have chain := L.iteratedFDerivWithin_comp_right (reg.mono hO) openO.uniqueDiffOn
+    openU.uniqueDiffOn pointO (i := k) le_rfl
+  rwa [iteratedFDerivWithin_of_isOpen k openU pointU,
+    iteratedFDerivWithin_of_isOpen k openO pointO] at chain
 
 /-! ## Section 1: Zero-`Coefficients/` `mixedStressCovector` Norm & Room Kernel-Projector Jets -/
 
@@ -124,7 +119,7 @@ private lemma norm_inverse_le_two_of_sub_id_le_half {V : Type*}
   have hAu : A u = y := hInv.self_apply_inverse y
   have hDiff : ‖u - y‖ ≤ (1 / 2 : ℝ) * ‖u‖ := by
     have hEq : u - y = -(A - ContinuousLinearMap.id ℝ V) u := by
-      simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply, hAu, neg_sub]
+      simp only [_root_.sub_apply, ContinuousLinearMap.id_apply, hAu, neg_sub]
     rw [hEq, norm_neg]
     exact ((A - ContinuousLinearMap.id ℝ V).le_opNorm u).trans (mul_le_mul_of_nonneg_right hSmall (norm_nonneg u))
   have hTri : ‖u‖ - ‖y‖ ≤ ‖u - y‖ := norm_sub_norm_le u y
@@ -210,13 +205,15 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
   let M_dP : ℝ := feeP
   -- Resolvent price for `T z = «D».row z ∘ R₀` (`M_R = 2`, `M_T = 2 * K_reader * R_row`)
   let M_Tinv : ℝ := resolventJetCoeff (2 * K_reader * R_row) N * 2
-  have hMTinv0 : 0 ≤ M_Tinv := by dsimp only [M_Tinv]; positivity
+  have hMTinv0 : 0 ≤ M_Tinv :=
+    mul_nonneg (zero_le_one.trans (resolventJetCoeff_ge_one _ _)) (by norm_num)
   let M_incl : ℝ := 1 + K_reader * ((2 : ℝ) ^ N * M_Tinv * R_row)
   have hMincl0 : 0 ≤ M_incl := by dsimp only [M_incl]; positivity
   -- Resolvent price for `A y = P y ∘ P z₀ + (I - P y) ∘ (I - P z₀)` (`M_R = 2`, `M_T = 2 * (2 * M_P * (M_P + 1))`)
   let M_A_step : ℝ := 2 * M_P * (M_P + 1)
   let M_Ainv : ℝ := resolventJetCoeff (2 * M_A_step) N * 2
-  have hMAinv0 : 0 ≤ M_Ainv := by dsimp only [M_Ainv, M_A_step]; positivity
+  have hMAinv0 : 0 ≤ M_Ainv :=
+    mul_nonneg (zero_le_one.trans (resolventJetCoeff_ge_one _ _)) (by norm_num)
   let P₁_dual : ℝ := (B_coord * M_P) * ((2 : ℝ) ^ N * M_Ainv * M_Q)
   have hP10 : 0 ≤ P₁_dual := by dsimp only [P₁_dual]; positivity
   refine ⟨M_P, M_dP, M_incl, P₁_dual, hMP0, hFeeP0, hMincl0, hP10, ?_⟩
@@ -306,11 +303,13 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
     have hPzFJ := ForcingJet.sub opO Subset.rfl hIdFJ hSub1
     let preSub : (S →L[ℝ] S) →L[ℝ] ((«D».row x₀).ker →L[ℝ] S) :=
       (ContinuousLinearMap.compL ℝ («D».row x₀).ker S S).flip («D».row x₀).ker.subtypeL
+    have hSubNorm : ‖(«D».row x₀).ker.subtypeL‖ ≤ 1 :=
+      ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp
     have hPreSubNorm : ‖preSub‖ ≤ 1 :=
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun L => by
         rw [one_mul]
-        exact (ContinuousLinearMap.opNorm_comp_le L _).trans
-          ((mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp) (norm_nonneg L)).trans_eq (mul_one _))
+        exact (ContinuousLinearMap.opNorm_comp_le L («D».row x₀).ker.subtypeL).trans
+          ((mul_le_mul_of_nonneg_left hSubNorm (norm_nonneg L)).trans_eq (mul_one _))
     exact (ForcingJet.linear opO Subset.rfl preSub hPzFJ).increase
       ((mul_le_mul_of_nonneg_right hPreSubNorm hMincl0).trans_eq (one_mul _))
   refine ⟨hPFJ, hPslope.1, hGraphFJ, ?_⟩
@@ -329,17 +328,17 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
         rw [map_sub, metricRowRightInverse_rightInverse met hMetPos («D».row z₀) («D».onto z₀ (hOsub hz₀)), sub_self]
       change P z₀ v - metricRowRightInverse met («D».row z₀) («D».row z₀ (P z₀ v)) = P z₀ v
       rw [show «D».row z₀ (P z₀ v) = 0 from hMem, map_zero, sub_zero]
-    have hEq : A y - one = (P y - P z₀).comp (2 • P z₀ - one) := by
+    have hEq : A y - one = (P y - P z₀).comp ((2 : ℝ) • P z₀ - one) := by
       ext v
       have hI : P z₀ (P z₀ v) = P z₀ v := congrArg (fun L : S →L[ℝ] S => L v) hIdem
-      simp only [A, one, ContinuousLinearMap.sub_apply, ContinuousLinearMap.add_apply,
-        ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, ContinuousLinearMap.smul_apply,
+      simp only [A, one, _root_.sub_apply, _root_.add_apply,
+        ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, _root_.smul_apply,
         map_sub, map_smul, hI]
-      abel
+      module
     rw [hEq]
-    have h2P : ‖2 • P z₀ - one‖ ≤ 2 * M_P + 1 := by
+    have h2P : ‖(2 : ℝ) • P z₀ - one‖ ≤ 2 * M_P + 1 := by
       calc
-        ‖2 • P z₀ - one‖ ≤ ‖(2 : ℝ) • P z₀‖ + ‖one‖ := norm_sub_le _ _
+        ‖(2 : ℝ) • P z₀ - one‖ ≤ ‖(2 : ℝ) • P z₀‖ + ‖one‖ := norm_sub_le _ _
         _ ≤ 2 * M_P + 1 := add_le_add (by rw [norm_smul, Real.norm_of_nonneg (by norm_num)]; linarith) ContinuousLinearMap.norm_id_le
     exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
       ((mul_le_mul_of_nonneg_left h2P (norm_nonneg _)).trans (hPclose y hy))
@@ -349,21 +348,21 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
   have hAd (j : ℕ) (hj1 : 1 ≤ j) (hjN : j ≤ N) (y : E n) (hy : y ∈ O) :
       (w_big : ℝ) ^ j * ‖iteratedFDeriv ℝ j A y‖ ≤ (2 * M_A_step) / 2 := by
     let post2 : (S →L[ℝ] S) →L[ℝ] (S →L[ℝ] S) :=
-      (ContinuousLinearMap.compL ℝ S S S).flip (2 • P z₀ - one)
+      (ContinuousLinearMap.compL ℝ S S S).flip ((2 : ℝ) • P z₀ - one)
     have hPost2Norm : ‖post2‖ ≤ 2 * M_P + 1 :=
       ContinuousLinearMap.opNorm_le_bound _ (by linarith only [hMP0]) fun L =>
         (ContinuousLinearMap.opNorm_comp_le L _).trans
           ((mul_le_mul_of_nonneg_left (by
             calc
-              ‖2 • P z₀ - one‖ ≤ ‖(2 : ℝ) • P z₀‖ + ‖one‖ := norm_sub_le _ _
+              ‖(2 : ℝ) • P z₀ - one‖ ≤ ‖(2 : ℝ) • P z₀‖ + ‖one‖ := norm_sub_le _ _
               _ ≤ 2 * M_P + 1 := add_le_add (by rw [norm_smul, Real.norm_of_nonneg (by norm_num)]; linarith) ContinuousLinearMap.norm_id_le)
             (norm_nonneg L)).trans_eq (mul_comm _ _))
-    have hAeq : A = fun x => post2 (P x) + (one - P z₀) := by
+    have hAeq : A = (fun x => post2 (P x)) + fun _ => one - P z₀ := by
       funext x; ext v
-      simp only [A, post2, one, ContinuousLinearMap.add_apply, ContinuousLinearMap.sub_apply,
+      simp only [A, post2, one, Pi.add_apply, _root_.add_apply, _root_.sub_apply,
         ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, ContinuousLinearMap.flip_apply,
-        ContinuousLinearMap.compL_apply, ContinuousLinearMap.smul_apply, map_sub, map_smul]
-      abel
+        ContinuousLinearMap.compL_apply, _root_.smul_apply, map_sub, map_smul]
+      module
     have hL := ForcingJet.linear opO Subset.rfl post2 hPFJ
     have hAt : ContDiffAt ℝ j (fun x => post2 (P x)) y :=
       (hL.smooth.contDiffAt (opO.mem_nhds hy)).of_le (by simp)
@@ -444,6 +443,7 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
               mul_le_mul_of_nonneg_right hPostAnorm (by positivity)
         _ = ‖t‖ * P₁_dual := by dsimp only [P₁_dual]; ring)
   have hAtObs := hAtW.change_width (v := obs) (U' := O) (Z' := {x}) le_rfl Subset.rfl (singleton_subset_iff.mpr hx)
+  change ForcingJet N obs O {x} (fun y => dual a y t) _ at hAtObs
   simpa only [max_eq_left ((div_le_one w_big.property).mpr hObsW), one_pow, one_mul] using hAtObs
 
 end KernelAndDualJets
@@ -523,29 +523,33 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
           rw [EuclideanSpace.norm_sq_eq, sq (‖y‖ ^ 2), EuclideanSpace.norm_sq_eq, Fintype.sum_prod_type, Finset.sum_mul]
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun l _ => ?_
-          simp only [vY, WithLp.ofLp_toLp, Real.norm_eq_abs, abs_mul, abs_norm]; ring
+          simp only [vY, Real.norm_eq_abs, abs_mul, abs_abs]; ring
         nlinarith [norm_nonneg vY, sq_nonneg ‖y‖]
       have hvH : ‖vH‖ ≤ M_H := by
         have hS : ‖vH‖ ^ 2 = ‖WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2)‖ ^ 2 := by
           rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
           refine Finset.sum_congr rfl fun rc _ => by simp [vH]
-        nlinarith [norm_nonneg vH, hHnorm, hMH]
+        have hLe : ‖vH‖ ^ 2 ≤ M_H ^ 2 := by
+          rw [hS]
+          exact pow_le_pow_left₀ (norm_nonneg _) hHnorm 2
+        nlinarith [norm_nonneg vH, hMH]
       have hPH : ‖primaryHessian H y y‖ ≤ M_H * ‖y‖ ^ 2 := by
         rw [primaryHessian_apply]
         have hInn : inner ℝ vH vY = ∑ i : Fin n, ∑ l : Fin n, ‖H i l‖ * ‖y i‖ * ‖y l‖ := by
           rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fintype.sum_prod_type]
           refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => ?_
-          simp only [vH, vY, Pi.star_apply, star_trivial, WithLp.ofLp_toLp]; ring
+          simp only [vH, vY, Pi.star_apply, star_trivial]; ring
         calc
           ‖∑ i : Fin n, ∑ l : Fin n, H i l * (y i : ℂ) * (y l : ℂ)‖
               ≤ ∑ i : Fin n, ∑ l : Fin n, ‖H i l * (y i : ℂ) * (y l : ℂ)‖ :=
                 (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => norm_sum_le _ _)
           _ = inner ℝ vH vY := by
                 rw [hInn]; refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => ?_
-                simp [norm_mul, Complex.norm_real]
+                simp [Complex.norm_real]
           _ ≤ ‖vH‖ * ‖vY‖ := real_inner_le_norm vH vY
           _ ≤ M_H * ‖y‖ ^ 2 := by rw [hvY]; exact mul_le_mul_of_nonneg_right hvH (sq_nonneg _)
       exact h1.trans hPH
+    change ‖W y‖ ≤ Real.sqrt M_H * ‖y‖
     nlinarith [norm_nonneg (W y), mul_nonneg (Real.sqrt_nonneg M_H) (norm_nonneg y)]
   have hWinvNorm : ‖W.symm.toContinuousLinearMap‖ ≤ (Real.sqrt c_pd)⁻¹ := by
     refine ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.mpr (Real.sqrt_nonneg c_pd)) fun y => ?_
@@ -561,7 +565,7 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
         unfold primaryDamping; rw [mul_div_cancel₀ _ two_ne_zero, primaryHessian_apply]
         simp only [Matrix.mulVec, dotProduct, phaseImaginaryWeight, uC, Pi.star_apply, Complex.star_def,
           Complex.conj_ofReal, Finset.mul_sum, Complex.im_sum, Complex.re_sum, Complex.mul_im, Complex.mul_re,
-          Complex.ofReal_re, Complex.ofReal_im, mul_zero, add_zero, sub_zero]
+          Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
         refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => by ring
       have hD := physicalCoframe_damping H hSymm hPos (W.symm y)
       change ‖W (W.symm y)‖ ^ 2 = 2 * primaryDamping H (W.symm y) at hD
@@ -569,13 +573,15 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
       linarith [hL, hD]
     have hSq : ‖W.symm y‖ ^ 2 ≤ ((Real.sqrt c_pd)⁻¹ * ‖y‖) ^ 2 := by
       rw [mul_pow, inv_pow, Real.sq_sqrt hc.le, inv_mul_eq_div, le_div_iff₀ hc, mul_comm]; exact hLow
+    change ‖W.symm y‖ ≤ (Real.sqrt c_pd)⁻¹ * ‖y‖
     nlinarith [norm_nonneg (W.symm y), mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg c_pd)) (norm_nonneg y)]
   have hWinvLe : ‖W.symm.toContinuousLinearMap‖ ≤ wInv := hWinvNorm.trans (le_max_right _ _)
   -- Helper: pull back `‖iteratedFDeriv ℝ r (q ∘ W.symm) (W y)‖ ≤ ‖iteratedFDeriv ℝ r q y‖ * wInv ^ r`
-  have hPullW {q : E n → ℂ} {y : E n} {r : ℕ} (hqAt : ContDiffAt ℝ r q y) :
+  have hPullW {q : E n → ℂ} {y : E n} {r : ℕ} (hqAt : ContDiffAt ℝ ∞ q y) :
       ‖iteratedFDeriv ℝ r (q ∘ W.symm) (W y)‖ ≤ ‖iteratedFDeriv ℝ r q y‖ * wInv ^ r := by
-    have hAt : ContDiffAt ℝ r q (W.symm.toContinuousLinearMap (W y)) := by simpa only [ContinuousLinearEquiv.coe_coe, W.symm_apply_apply] using hqAt
-    have hC := W.symm.toContinuousLinearMap.iteratedFDeriv_comp_right hAt (W y) (i := r) le_rfl
+    have hAt : ContDiffAt ℝ ∞ q (W.symm.toContinuousLinearMap (W y)) := by
+      simpa only [ContinuousLinearEquiv.coe_coe, W.symm_apply_apply] using hqAt
+    have hC := iteratedFDeriv_comp_clm_right_at W.symm.toContinuousLinearMap (k := r) hAt
     change ‖iteratedFDeriv ℝ r (q ∘ W.symm.toContinuousLinearMap) (W y)‖ ≤ _
     rw [hC, ContinuousLinearEquiv.coe_coe, W.symm_apply_apply]
     have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
@@ -640,33 +646,36 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
       filter_upwards [(opO.preimage W.symm.continuous).mem_nhds (by simpa only [mem_preimage, W.symm_apply_apply] using hyO)] with y hy
       have hK := hKerEq (W.symm y) hy (basisZ a : S)
       simp only [L_m, Tw, PrimaryStressArrays.inCoframe, sourceCoordinates, physicalStressArrays,
-        physicalKernelSymbol, rowsZ, materialKernelRows, Function.comp_apply, ContinuousLinearMap.smul_apply,
+        physicalKernelSymbol, rowsZ, materialKernelRows, Function.comp_apply, _root_.smul_apply,
         ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply,
-        Matrix.smul_apply, smul_eq_mul, hK]
+        Matrix.smul_apply, smul_eq_mul, e₀, hK]
     rw [(hGerm.iteratedFDeriv ℝ (r + 1 + h)).eq_of_nhds]
-    have hAt : ContDiffAt ℝ (r + 1 + h) (L_m ∘ P_ker) (z + t • (x - z)) :=
-      ((L_m.contDiff.comp_contDiffOn hPFJ.smooth).contDiffAt (opO.mem_nhds hyO)).of_le (by simp)
-    have hP := hPullW hAt
+    have hAt : ContDiffAt ℝ ∞ (L_m ∘ P_ker) (z + t • (x - z)) :=
+      (L_m.contDiff.comp_contDiffOn hPFJ.smooth).contDiffAt (opO.mem_nhds hyO)
+    have hP := hPullW (r := r + 1 + h) hAt
     have hComp : ‖iteratedFDeriv ℝ (r + 1 + h) (L_m ∘ P_ker) (z + t • (x - z))‖ ≤
         (C_mix * M_ξ * B_bas) * ‖iteratedFDeriv ℝ (r + 1 + h) P_ker (z + t • (x - z))‖ :=
       (L_m.norm_iteratedFDeriv_comp_left ((hPFJ.smooth.contDiffAt (opO.mem_nhds hyO)).of_le (by simp)) le_rfl).trans
         (mul_le_mul_of_nonneg_right hLmNorm (norm_nonneg _))
     have hFd : (b : ℝ) ^ (r + h) * ‖iteratedFDeriv ℝ (r + 1 + h) P_ker (z + t • (x - z))‖ ≤ M_dP := by
       have h1 := hDFJ.budget.2.2 (r + h) (by omega) (z + t • (x - z)) hyO
-      rw [norm_iteratedFDeriv_fderiv] at h1
-      simpa only [show r + h + 1 = r + 1 + h by omega] using h1
+      rw [norm_iteratedFDeriv_fderiv, show r + h + 1 = r + 1 + h by omega] at h1
+      exact h1
     have hPowW : wInv ^ (r + 1 + h) ≤ wInv ^ (S_ord + 1 + m) := pow_le_pow_right₀ hwInv1 (by omega)
+    have hwInv0 : 0 ≤ wInv := zero_le_one.trans hwInv1
     calc
       (b : ℝ) ^ (r + h) * ‖iteratedFDeriv ℝ (r + 1 + h) ((L_m ∘ P_ker) ∘ W.symm) (W (z + t • (x - z)))‖
           ≤ (b : ℝ) ^ (r + h) * (((C_mix * M_ξ * B_bas) *
               ‖iteratedFDeriv ℝ (r + 1 + h) P_ker (z + t • (x - z))‖) * wInv ^ (r + 1 + h)) :=
-            mul_le_mul_of_nonneg_left (hP.trans (mul_le_mul_of_nonneg_right hComp (by positivity))) (by positivity)
+            mul_le_mul_of_nonneg_left (hP.trans (mul_le_mul_of_nonneg_right hComp (pow_nonneg hwInv0 _)))
+              (pow_nonneg b.property.le _)
       _ = (C_mix * M_ξ * B_bas) *
             ((b : ℝ) ^ (r + h) * ‖iteratedFDeriv ℝ (r + 1 + h) P_ker (z + t • (x - z))‖) *
             wInv ^ (r + 1 + h) := by ring
       _ ≤ (C_mix * M_ξ * B_bas) * M_dP * wInv ^ (S_ord + 1 + m) :=
-            mul_le_mul (mul_le_mul_of_nonneg_left hFd (by dsimp only [C_mix]; positivity)) hPowW (by positivity) (by dsimp only [C_mix]; positivity)
-      _ = C_car := by dsimp only [C_car]; ring
+            mul_le_mul (mul_le_mul_of_nonneg_left hFd (by dsimp only [C_mix]; positivity)) hPowW
+              (pow_nonneg hwInv0 _) (by dsimp only [C_mix]; positivity)
+      _ = C_car := rfl
       _ ≤ C₀_seg := le_max_left _ _
   · -- Part 2: `Tw.direction l` (`k = r`, `beta = r`)
     intro r hr l a i t ht h hh
@@ -702,13 +711,12 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
       have hK := hKerEq (W.symm y) hy (basisZ a : S)
       simp only [L_d, Tw, PrimaryStressArrays.inCoframe, directionCoordinates, directionChange,
         physicalStressArrays, physicalKernelSymbol, rowsZ, materialKernelRows, Function.comp_apply,
-        ContinuousLinearMap.sum_apply, _root_.sum_apply, ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply,
-        ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply, Complex.real_smul,
-        Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, hK]
+        _root_.sum_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply, Complex.real_smul, e₀, hK]
     rw [(hGerm.iteratedFDeriv ℝ (r + h)).eq_of_nhds]
-    have hAt : ContDiffAt ℝ (r + h) (L_d ∘ P_ker) (z + t • (x - z)) :=
-      ((L_d.contDiff.comp_contDiffOn hPFJ.smooth).contDiffAt (opO.mem_nhds hyO)).of_le (by simp)
-    have hP := hPullW hAt
+    have hAt : ContDiffAt ℝ ∞ (L_d ∘ P_ker) (z + t • (x - z)) :=
+      (L_d.contDiff.comp_contDiffOn hPFJ.smooth).contDiffAt (opO.mem_nhds hyO)
+    have hP := hPullW (r := r + h) hAt
     have hComp : ‖iteratedFDeriv ℝ (r + h) (L_d ∘ P_ker) (z + t • (x - z))‖ ≤
         ((n : ℝ) * Real.sqrt M_H * (C_mix * B_bas)) *
           ‖iteratedFDeriv ℝ (r + h) P_ker (z + t • (x - z))‖ :=
@@ -716,15 +724,19 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
         (mul_le_mul_of_nonneg_right hLdNorm (norm_nonneg _))
     have hPbd := hPFJ.budget.2.2 (r + h) (by omega) (z + t • (x - z)) hyO
     have hPowW : wInv ^ (r + h) ≤ wInv ^ (S_ord + m) := pow_le_pow_right₀ hwInv1 (by omega)
+    have hwInv0 : 0 ≤ wInv := zero_le_one.trans hwInv1
     calc
       (b : ℝ) ^ (r + h) * ‖iteratedFDeriv ℝ (r + h) ((L_d ∘ P_ker) ∘ W.symm) (W (z + t • (x - z)))‖
-          ≤ ((n : ℝ) * Real.sqrt M_H * (C_mix * B_bas)) *
-              ((b : ℝ) ^ (r + h) * ‖iteratedFDeriv ℝ (r + h) P_ker (z + t • (x - z))‖) *
-              wInv ^ (r + h) := by
-            have := mul_le_mul_of_nonneg_left (hP.trans (mul_le_mul_of_nonneg_right hComp (by positivity))) (by positivity)
-            exact this.trans_eq (by ring)
+          ≤ (b : ℝ) ^ (r + h) * ((((n : ℝ) * Real.sqrt M_H * (C_mix * B_bas)) *
+              ‖iteratedFDeriv ℝ (r + h) P_ker (z + t • (x - z))‖) * wInv ^ (r + h)) :=
+            mul_le_mul_of_nonneg_left (hP.trans (mul_le_mul_of_nonneg_right hComp (pow_nonneg hwInv0 _)))
+              (pow_nonneg b.property.le _)
+      _ = ((n : ℝ) * Real.sqrt M_H * (C_mix * B_bas)) *
+            ((b : ℝ) ^ (r + h) * ‖iteratedFDeriv ℝ (r + h) P_ker (z + t • (x - z))‖) *
+            wInv ^ (r + h) := by ring
       _ ≤ ((n : ℝ) * Real.sqrt M_H * (C_mix * B_bas)) * M_P * wInv ^ (S_ord + m) :=
-            mul_le_mul (mul_le_mul_of_nonneg_left hPbd (by dsimp only [C_mix]; positivity)) hPowW (by positivity) (by dsimp only [C_mix]; positivity)
+            mul_le_mul (mul_le_mul_of_nonneg_left hPbd (by dsimp only [C_mix]; positivity)) hPowW
+              (pow_nonneg hwInv0 _) (by dsimp only [C_mix]; positivity)
       _ = C_dir := by dsimp only [C_dir]; ring
       _ ≤ C₀_seg := (le_max_left _ _).trans (le_max_right _ _)
   · -- Part 3: `Tw.connection` (`k = r - 1`, `beta = max 1 r`)
@@ -744,27 +756,30 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
       ((mul_le_mul_of_nonneg_right
         (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => by simp [Complex.norm_real])
         hPairR.budget.2.1).trans_eq (one_mul _))
-    have hGerm : (fun y : E n => Tw.connection y a i) =ᶠ[𝓝 (W (z + t • (x - z)))]
-        ((fun y : E n => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y (P_ker y (basisZ a : S)) : ℂ)) ∘ W.symm) := by
+    let qCon : E n → ℂ := fun y => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y (P_ker y (basisZ a : S)) : ℂ)
+    have hGerm : (fun y : E n => Tw.connection y a i) =ᶠ[𝓝 (W (z + t • (x - z)))] (qCon ∘ W.symm) := by
       filter_upwards [(opO.preimage W.symm.continuous).mem_nhds (by simpa only [mem_preimage, W.symm_apply_apply] using hyO)] with y hy
       have hK := hKerEq (W.symm y) hy (basisZ a : S)
       change (homogeneousStress «D».stress «G» (fun _ => e₀ i) (W.symm y) («D».kernelPart (W.symm y) (basisZ a : S)) : ℂ) = _
-      rw [hK]
+      rw [hK]; rfl
     rw [(hGerm.iteratedFDeriv ℝ (r - 1 + h)).eq_of_nhds]
-    have hAt : ContDiffAt ℝ (r - 1 + h) (fun y : E n => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y (P_ker y (basisZ a : S)) : ℂ))
-        (z + t • (x - z)) := (hPairC.smooth.contDiffAt (opO.mem_nhds hyO)).of_le (by simp)
-    have hP := hPullW hAt
+    have hAt : ContDiffAt ℝ ∞ qCon (z + t • (x - z)) :=
+      hPairC.smooth.contDiffAt (opO.mem_nhds hyO)
+    have hP := hPullW (r := r - 1 + h) hAt
     have hPowB : (b : ℝ) ^ (max 1 r + h) ≤ (b : ℝ) ^ (r - 1 + h) :=
       pow_le_pow_of_le_one b.property.le hb1 (by omega)
-    have hBd := hPairC.budget.2.2 (r - 1 + h) (by omega) (z + t • (x - z)) hyO
+    have hBd : (b : ℝ) ^ (r - 1 + h) * ‖iteratedFDeriv ℝ (r - 1 + h) qCon (z + t • (x - z))‖ ≤
+        (2 : ℝ) ^ (S_ord + m) * C_chr * (B_bas * M_P) :=
+      hPairC.budget.2.2 (r - 1 + h) (by omega) (z + t • (x - z)) hyO
     have hPowW : wInv ^ (r - 1 + h) ≤ wInv ^ (S_ord + m) := pow_le_pow_right₀ hwInv1 (by omega)
+    have hwInv0 : 0 ≤ wInv := zero_le_one.trans hwInv1
     calc
-      (b : ℝ) ^ (max 1 r + h) * ‖iteratedFDeriv ℝ (r - 1 + h) (_ ∘ W.symm) (W (z + t • (x - z)))‖
-          ≤ (b : ℝ) ^ (r - 1 + h) * (‖iteratedFDeriv ℝ (r - 1 + h) _ (z + t • (x - z))‖ * wInv ^ (r - 1 + h)) :=
-            mul_le_mul hPowB hP (norm_nonneg _) (by positivity)
-      _ = ((b : ℝ) ^ (r - 1 + h) * ‖iteratedFDeriv ℝ (r - 1 + h) _ (z + t • (x - z))‖) * wInv ^ (r - 1 + h) := by ring
+      (b : ℝ) ^ (max 1 r + h) * ‖iteratedFDeriv ℝ (r - 1 + h) (qCon ∘ W.symm) (W (z + t • (x - z)))‖
+          ≤ (b : ℝ) ^ (r - 1 + h) * (‖iteratedFDeriv ℝ (r - 1 + h) qCon (z + t • (x - z))‖ * wInv ^ (r - 1 + h)) :=
+            mul_le_mul hPowB hP (norm_nonneg _) (pow_nonneg b.property.le _)
+      _ = ((b : ℝ) ^ (r - 1 + h) * ‖iteratedFDeriv ℝ (r - 1 + h) qCon (z + t • (x - z))‖) * wInv ^ (r - 1 + h) := by ring
       _ ≤ ((2 : ℝ) ^ (S_ord + m) * C_chr * (B_bas * M_P)) * wInv ^ (S_ord + m) :=
-            mul_le_mul hBd hPowW (by positivity) (by positivity)
+            mul_le_mul hBd hPowW (pow_nonneg hwInv0 _) (by positivity)
       _ = C_con := rfl
       _ ≤ C₀_seg := (le_max_right _ _).trans (le_max_right _ _)
 

@@ -41,7 +41,8 @@ open scoped ComplexConjugate MatrixOrder ComplexOrder
 
 namespace CriticalEmbedding.Feedback.Neon2MainCellSlowJets
 
-open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
+open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Endpoint CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -58,6 +59,24 @@ local notation "Pos" => {s : ℝ // 0 < s}
 
 section Helpers
 
+private lemma iteratedFDeriv_comp_clm_right_at
+    {E₁ E₂ F : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : E₁ →L[ℝ] E₂) {f : E₂ → F} {x : E₁} {k : ℕ}
+    (hf : ContDiffAt ℝ ∞ f (L x)) :
+    iteratedFDeriv ℝ k (f ∘ L) x =
+      (iteratedFDeriv ℝ k f (L x)).compContinuousLinearMap (fun _ : Fin k => L) := by
+  obtain ⟨nbhd, nearby, reg⟩ := hf.contDiffOn (m := (k : ℕ∞ω)) (by simp) (by simp)
+  obtain ⟨O, hO, openO, pointO⟩ := _root_.mem_nhds_iff.mp nearby
+  have openU : IsOpen (L ⁻¹' O) := openO.preimage L.continuous
+  have pointU : x ∈ L ⁻¹' O := pointO
+  have chain := L.iteratedFDerivWithin_comp_right (reg.mono hO) openO.uniqueDiffOn
+    openU.uniqueDiffOn pointO (i := k) le_rfl
+  rwa [iteratedFDerivWithin_of_isOpen k openU pointU,
+    iteratedFDerivWithin_of_isOpen k openO pointO] at chain
+
 private theorem exists_compact_pullback_jetBudget {E_dom P Y : Type*}
     [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
     [NormedAddCommGroup P] [NormedSpace ℝ P]
@@ -70,7 +89,7 @@ private theorem exists_compact_pullback_jetBudget {E_dom P Y : Type*}
       JetBudget N w Ω Z raw L →
       JetBudget N w Ω Z (g ∘ raw) fee := by
   have hContSum : ContinuousOn (fun p : P => ∑ j ∈ Finset.range (N + 1), ‖iteratedFDeriv ℝ j g p‖) K := by
-    refine continuousOn_finset_sum _ fun j _ => ?_
+    refine continuousOn_finsetSum _ fun j _ => ?_
     refine ContinuousOn.norm ?_
     intro p hp
     exact ((hg.contDiffAt (hOpenW.mem_nhds (hKW hp))).iteratedFDeriv_right (m := ∞) (i := j) (by simp)).continuousAt.continuousWithinAt
@@ -226,7 +245,7 @@ def rawGroundColumn {n h : ℕ} {S : Type*}
     F_fr ((InnerProductSpace.toDual ℝ (E h)).symm (metricRowCoefficient met C (mixedStressCovector j ξ (b i))))
   (mass * (1 / 2 : ℝ) * (‖gv 0‖ ^ 2 + ‖gv 1‖ ^ 2)) • mixedStressCovector j ξ ξ
 
-theorem rawGroundColumn_eq_primaryIntegrand {n h : ℕ} {M S : Type*}
+theorem rawGroundColumn_eq_primaryIntegrand {n h : ℕ} {M : Type*} {S : Type}
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {μ : ℝ}
@@ -428,13 +447,17 @@ theorem cell_halfRadius_pullback_slow_jets
     have hαSm : ContDiffOn ℝ ∞ (fun q : P_cell => q.2.2) W_cell := (contDiff_snd.comp contDiff_snd).contDiffOn
     have hHsm : ContDiffOn ℝ ∞ (fun q : P_cell => cell.hessian (Φ_cell q)) W_cell :=
       hsm_guard.2.2.1.comp hΦSmW fun _ h => h.2.1
+    let matToHessVec : Matrix (Fin n) (Fin n) ℂ →L[ℝ] HessVec n :=
+      LinearMap.toContinuousLinearMap
+        { toFun := fun M => WithLp.toLp 2 (fun rc : Fin n × Fin n => M rc.1 rc.2)
+          map_add' := fun _ _ => by ext rc; rfl
+          map_smul' := fun _ _ => by ext rc; rfl }
     have hHvec : ContDiffOn ℝ ∞ (fun q : P_cell =>
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => (q.2.2 • cell.hessian (Φ_cell q)) rc.1 rc.2) : HessVec n)) W_cell :=
-      ((WithLp.linearIsometryEquiv 2 ℂ (Fin n × Fin n → ℂ)).symm.toContinuousLinearEquiv.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp_contDiffOn
-        (contDiffOn_pi.mpr fun rc => hαSm.smul (((ContinuousLinearMap.proj (R := ℝ) rc.2).comp
-          (ContinuousLinearMap.proj (R := ℝ) rc.1)).contDiff.comp_contDiffOn hHsm))
+      matToHessVec.contDiff.comp_contDiffOn (hαSm.smul hHsm)
     have hξsm : ContDiffOn ℝ ∞ (fun q : P_cell => q.2.2 • src.chart (1, cell.angle (Φ_cell q))) W_cell :=
-      hαSm.smul (src.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.1)))
+      hαSm.smul (src.chart.contDiff.comp_contDiffOn
+        ((contDiffOn_const (c := (1 : ℝ))).prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.1)))
     exact hHvec.prodMk hξsm
   have hgBrSm (a : Fin 2) : ContDiffOn ℝ ∞ (fun q : P_cell => cell.right (Φ_cell q) a) W_cell :=
     (hsm_guard.1 a).comp hΦSmW fun _ h => h.2.1
@@ -485,9 +508,12 @@ theorem cell_halfRadius_pullback_slow_jets
         change ‖(b : ℝ) • v.1‖ ≤ (b : ℝ) * ‖v‖
         rw [norm_smul, Real.norm_of_nonneg b.property.le]
         exact mul_le_mul_of_nonneg_left (norm_fst_le v) b.property.le
-      have hAt : ContDiffAt ℝ r' fn (c₀ + (b : ℝ) • q.1) := (hfnSm.contDiffAt (opObig.mem_nhds (hMaps hq))).of_le (by simp)
+      have hAt : ContDiffAt ℝ ∞ fn (c₀ + (b : ℝ) • q.1) := hfnSm.contDiffAt (opObig.mem_nhds (hMaps hq))
+      have hShiftAt : ContDiffAt ℝ ∞ (fun x : E n => fn (c₀ + x)) (L_b q) := by
+        simpa only [L_b, _root_.smul_apply, ContinuousLinearMap.fst_apply] using
+          hAt.comp (L_b q) (contDiff_const.add contDiff_id).contDiffAt
       have hEq : (fun q' : E n × Ang => fn (c₀ + (b : ℝ) • q'.1)) = (fun x : E n => fn (c₀ + x)) ∘ L_b := rfl
-      rw [hEq, L_b.iteratedFDeriv_comp_right (by simpa only [L_b] using hAt.comp (L_b q) (contDiff_const.add contDiff_id).contDiffAt) q (i := r') le_rfl,
+      rw [hEq, iteratedFDeriv_comp_clm_right_at L_b (k := r') hShiftAt,
         iteratedFDeriv_comp_add_left]
       have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
         (iteratedFDeriv ℝ r' fn (c₀ + L_b q)) (fun _ : Fin r' => L_b)
@@ -510,7 +536,7 @@ theorem cell_halfRadius_pullback_slow_jets
       let Ltot : E n × Ang →L[ℝ] V := Lv.comp (ContinuousLinearMap.snd ℝ (E n) Ang)
       have hSndNorm : ‖ContinuousLinearMap.snd ℝ (E n) Ang‖ ≤ 1 :=
         ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-          simpa only [one_mul] using norm_snd_le v
+          simpa only [one_mul, ContinuousLinearMap.snd_apply] using norm_snd_le v
       have hLtotNorm : ‖Ltot‖ ≤ C_ratio * gap :=
         (ContinuousLinearMap.opNorm_comp_le Lv _).trans
           ((mul_le_mul_of_nonneg_left hSndNorm (norm_nonneg Lv)).trans
@@ -531,7 +557,7 @@ theorem cell_halfRadius_pullback_slow_jets
             iteratedFDeriv_const_of_ne (Nat.succ_ne_zero t'), Pi.zero_apply, norm_zero]
           positivity
     -- Bound `‖iteratedFDeriv ℝ r' raw q‖` via component projections (`max` of each product factor!)
-    refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mVec => ?_
+    refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun mVec => ?_
     have hCompNorm
         {f1 : E n × Ang → Raw} {f2 : E n × Ang → NativeMarkSource 96 cell.d × ℝ} {B : ℝ}
         (hf1 : ContDiffAt ℝ r' f1 q) (hf2 : ContDiffAt ℝ r' f2 q)
@@ -557,7 +583,7 @@ theorem cell_halfRadius_pullback_slow_jets
     have hA2At : ContDiffAt ℝ r' (fun q' : E n × Ang => α₀ + L_α q'.2) q :=
       (contDiff_const.add (L_α.contDiff.comp contDiff_snd)).contDiffAt.of_le (by simp)
     have hR12Bd : ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => (row (c₀ + (b : ℝ) • q'.1), fderiv ℝ row (c₀ + (b : ℝ) • q'.1))) q‖ ≤ L_d * gap := by
-      refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mv => ?_
+      refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun mv => ?_
       have h1 := (hSpatial hRowSm hRowJet).trans (by dsimp only [L_d]; rw [mul_assoc]; exact mul_le_mul_of_nonneg_right (le_max_left R_row₂ 1) (by positivity))
       have h2 := (hSpatial (hRowSm.fderiv_of_isOpen opObig (m := ∞) (by simp)) hRowDerivJet).trans (by dsimp only [L_d]; rw [mul_assoc]; exact mul_le_mul_of_nonneg_right (le_max_left R_row₂ 1) (by positivity))
       have hP1 : (iteratedFDeriv ℝ r' (fun q' : E n × Ang => (row (c₀ + (b : ℝ) • q'.1), fderiv ℝ row (c₀ + (b : ℝ) • q'.1))) q mv).1 =
@@ -570,7 +596,7 @@ theorem cell_halfRadius_pullback_slow_jets
       exact max_le ((ContinuousMultilinearMap.le_opNorm _ mv).trans (mul_le_mul_of_nonneg_right h1 (Finset.prod_nonneg fun _ _ => norm_nonneg _)))
         ((ContinuousMultilinearMap.le_opNorm _ mv).trans (mul_le_mul_of_nonneg_right h2 (Finset.prod_nonneg fun _ _ => norm_nonneg _)))
     have hFstBd : ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => (stem, (row (c₀ + (b : ℝ) • q'.1), fderiv ℝ row (c₀ + (b : ℝ) • q'.1)))) q‖ ≤ L_d * gap := by
-      refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mv => ?_
+      refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun mv => ?_
       have hP1 : (iteratedFDeriv ℝ r' (fun q' : E n × Ang => (stem, (row (c₀ + (b : ℝ) • q'.1), fderiv ℝ row (c₀ + (b : ℝ) • q'.1)))) q mv).1 = 0 := by
         have h1 := (congrArg (fun M => M mv) ((ContinuousLinearMap.fst ℝ _ _).iteratedFDeriv_comp_left (contDiffAt_const.prodMk (hR1At.prodMk hR2At)) (i := r') le_rfl)).symm
         rw [h1, iteratedFDeriv_const_of_ne (Nat.pos_iff_ne_zero.mp hr1)]; rfl
@@ -580,7 +606,7 @@ theorem cell_halfRadius_pullback_slow_jets
       rw [Prod.norm_def, hP1, hP2, norm_zero]
       exact max_le (by positivity) ((ContinuousMultilinearMap.le_opNorm _ mv).trans (mul_le_mul_of_nonneg_right hR12Bd (Finset.prod_nonneg fun _ _ => norm_nonneg _)))
     have hSndBd : ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => (s₀ + L_s q'.2, α₀ + L_α q'.2)) q‖ ≤ L_d * gap := by
-      refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mv => ?_
+      refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun mv => ?_
       have h1 := (hAff s₀ L_s hLsNorm).trans (by dsimp only [L_d]; rw [mul_assoc]; exact le_mul_of_one_le_left (by positivity) (le_max_right R_row₂ 1))
       have h2 := (hAff α₀ L_α hLαNorm).trans (by dsimp only [L_d]; rw [mul_assoc]; exact le_mul_of_one_le_left (by positivity) (le_max_right R_row₂ 1))
       have hP1 : (iteratedFDeriv ℝ r' (fun q' : E n × Ang => (s₀ + L_s q'.2, α₀ + L_α q'.2)) q mv).1 =
@@ -831,7 +857,8 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     have hαSm : ContDiffOn ℝ ∞ (fun q : P_col => q.2.2.2) W_col :=
       (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)).contDiffOn
     have hξSm : ContDiffOn ℝ ∞ (fun q : P_col => q.2.2.2 • src.chart (1, cell.angle (Φ_col q))) W_col :=
-      hαSm.smul (src.chart.contDiff.comp_contDiffOn (contDiffOn_const.prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.2.1)))
+      hαSm.smul (src.chart.contDiff.comp_contDiffOn
+        ((contDiffOn_const (c := (1 : ℝ))).prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.2.1)))
     have hBrSm (i : Fin 2) : ContDiffOn ℝ ∞ (fun q : P_col => cell.right (Φ_col q) i) W_col :=
       (hsm_guard.1 i).comp hΦSmW fun _ h => h.2.2.1
     have hHsm : ContDiffOn ℝ ∞ (fun q : P_col => q.2.2.2 • cell.hessian (Φ_col q)) W_col :=
@@ -839,8 +866,13 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     have hMassSm : ContDiffOn ℝ ∞ (fun q : P_col =>
         nativeGaussianMass (markHessianForm (q.2.2.2 • cell.hessian (Φ_col q))
           (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)) W_col := by
+      let entryCLM (i l : Fin n) : Matrix (Fin n) (Fin n) ℂ →L[ℝ] ℂ :=
+        LinearMap.toContinuousLinearMap
+          { toFun := fun M => M i l
+            map_add' := fun _ _ => rfl
+            map_smul' := fun _ _ => rfl }
       refine nativeHessian_standard_mass_smoothOn W_col (fun q => q.2.2.2 • cell.hessian (Φ_col q))
-        (fun i l => ((ContinuousLinearMap.proj (R := ℝ) l).comp (ContinuousLinearMap.proj (R := ℝ) i)).contDiff.comp_contDiffOn hHsm)
+        (fun i l => (entryCLM i l).contDiff.comp_contDiffOn hHsm)
         (fun q hq => ?_) (fun q hq => ?_)
       · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hphys, _, _⟩ := hOpenWorks q.2.1 hq.1
         ext i l
@@ -878,7 +910,8 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     exact ((hMassSm.mul contDiffOn_const).mul ((hNormSqSm 0).add (hNormSqSm 1))).smul hMixSq
   -- Part 1: Compact `C¹` Lipschitz constant `C_osc` on `K_col`
   obtain ⟨L_lip, hLip⟩ := LocallyLipschitzOn.exists_lipschitzOnWith_of_compact hKcol_comp fun q hq => by
-    obtain ⟨L₀, t₀, ht₀, hL₀⟩ := ((hgColSm.contDiffAt (hWcolOp.mem_nhds (hKW hq))).of_le (by simp : (1 : WithTop ℕ∞) ≤ ∞)).exists_lipschitzOnWith
+    have h1 : ContDiffAt ℝ 1 g_col q := (hgColSm.contDiffAt (hWcolOp.mem_nhds (hKW hq))).of_le (by simp)
+    obtain ⟨L₀, t₀, ht₀, hL₀⟩ := h1.exists_lipschitzOnWith
     exact ⟨L₀, t₀, mem_nhdsWithin_of_mem_nhds ht₀, hL₀⟩
   -- Part 2: Compact pullback `WeightedJetBound` constant `B_raw_col` on `K_col`
   obtain ⟨M_K0, hMK0⟩ := hKcol_comp.exists_bound_of_continuousOn (continuousOn_id (s := K_col))
@@ -947,7 +980,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
         have hNormRaw : ‖iteratedFDeriv ℝ (s' + 1) rawZ x‖ ≤
             max (‖iteratedFDeriv ℝ (s' + 1) frame x‖)
               (max (‖iteratedFDeriv ℝ (s' + 1) row x‖) (‖iteratedFDeriv ℝ (s' + 1) (fderiv ℝ row) x‖)) := by
-          refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mv => ?_
+          refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun mv => ?_
           have h1 : (iteratedFDeriv ℝ (s' + 1) rawZ x mv).1 = iteratedFDeriv ℝ (s' + 1) frame x mv :=
             (congrArg (fun M => M mv) ((ContinuousLinearMap.fst ℝ _ _).iteratedFDeriv_comp_left hRawAt (i := s' + 1) le_rfl)).symm
           have h211 : (iteratedFDeriv ℝ (s' + 1) rawZ x mv).2.1.1 = 0 := by
