@@ -7,7 +7,7 @@ structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.c
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 200000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 60000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -47,7 +47,7 @@ private abbrev cubicSymmOf {Y : Type*} (G : AddCommGroup Y)
     (x : @CubicKernelCoordinates Y G M) : Y :=
   (@cubicKernelCoordinatesEquiv Y G M F).symm x
 
-private theorem prod_fst_heq {α β₁ β₂ : Type*} (hβ : β₁ = β₂)
+private theorem prod_fst_heq.{u, v} {α : Type u} {β₁ β₂ : Type v} (hβ : β₁ = β₂)
     (w₁ : α × β₁) (w₂ : α × β₂) (hw : HEq w₁ w₂) : w₁.1 = w₂.1 := by
   subst hβ
   cases eq_of_heq hw
@@ -89,21 +89,15 @@ private theorem dep_pair_mem_heq {α β : Type*} {Dom : α × β → Prop} {A : 
   subst ha
   rfl
 
-private theorem stress_quad_mono {n : ℕ} {M : Type*} [TopologicalSpace M]
-    [ChartedSpace (CriticalEmbedding.E n) M] [T2Space M]
-    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
-    [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [CompactSpace M]
-    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
-      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
-    {Idx : Type*} [Fintype Idx]
-    {x₁ x₂ : M} (hx : x₁ = x₂)
-    {t : Idx → ℝ}
-    {f₁ : Idx → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x₁}
-    {f₂ : Idx → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x₂}
+private theorem stress_quad_mono {α : Type*} {Idx : Type*} [Fintype Idx]
+    {F : α → Type*} [∀ x, AddCommMonoid (F x)] [∀ x, SMul ℝ (F x)]
+    (B : ∀ x, F x → F x → ℝ)
+    {x₁ x₂ : α} (hx : x₁ = x₂)
+    (t : Idx → ℝ) {f₁ : Idx → F x₁} {f₂ : Idx → F x₂}
     (hf : ∀ i, HEq (f₁ i) (f₂ i))
     {κ a₀ : ℝ} (hle : κ ≤ a₀)
-    (h : a₀ ≤ stressMetricForm g x₁ (∑ i, t i • f₁ i) (∑ i, t i • f₁ i)) :
-    κ ≤ stressMetricForm g x₂ (∑ i, t i • f₂ i) (∑ i, t i • f₂ i) := by
+    (h : a₀ ≤ B x₁ (∑ i, t i • f₁ i) (∑ i, t i • f₁ i)) :
+    κ ≤ B x₂ (∑ i, t i • f₂ i) (∑ i, t i • f₂ i) := by
   subst hx
   have hfeq : f₁ = f₂ := funext fun i => eq_of_heq (hf i)
   subst hfeq
@@ -231,12 +225,11 @@ theorem paid_room_core_from_group_norms
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
       have hsrc := sp.2.1 t ht
-      refine stress_quad_mono g ?_ ?_ hle hsrc
+      refine stress_quad_mono (B := fun x u v => stressMetricForm g x u v) ?_ t ?_ hle hsrc
       · exact congrArg (fun p : Parameter × ChartSpace => (sprayMark width.le (μ p.2)).1)
           (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)
       · intro i
         exact dep_pair_mem_heq (Dom := fun p => p ∈ P.rawSource)
-          (B := fun y : ChartSpace => VectorBundleCore.Fiber (stressBundleCore IM M) (sprayMark width.le (μ y)).1)
           (fun p' x' hx' z => (P.nativeStressAtMark b p' x' hx' imm
             (P.varyingStressEquiv b q a ha p' x' hx' imm z)).val)
           (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)
