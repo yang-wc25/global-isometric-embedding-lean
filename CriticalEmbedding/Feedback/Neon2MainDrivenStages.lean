@@ -1,3 +1,7 @@
+import CriticalEmbedding.Feedback.HistoryProfileOrders
+import CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
+import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+import CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 import CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
 import CriticalEmbedding.Feedback.Neon2WeightedHermiteBookFree
 import CriticalEmbedding.Feedback.Neon2MainStageGlue
@@ -46,7 +50,6 @@ open scoped BigOperators Classical ContDiff Topology NNReal
 namespace CriticalEmbedding.Feedback.Neon2MainDrivenStages
 
 open CriticalEmbedding.Phase1
-open CriticalEmbedding.Phase1
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
@@ -68,6 +71,7 @@ open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 open CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
+open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
@@ -246,13 +250,13 @@ private lemma ds_physicalGram_vanish_of_slot_ne
         Finsupp.single (lab i + lab j) ((inner ℝ (L i).2 (R j).1 + inner ℝ (L i).1 (R j).2) / 2) m) = 0 := by
     intro lab L R
     cases i with
-    | inr _ =>
-      have hL : L (.inr _) = 0 := rfl
+    | inr q =>
+      have hL : L (.inr q) = 0 := rfl
       simp [hL]
     | inl p =>
       cases j with
-      | inl _ =>
-        have hR : R (.inl _) = 0 := rfl
+      | inl p' =>
+        have hR : R (.inl p') = 0 := rfl
         simp [hR]
       | inr q =>
         rcases hKill p q with hA0 | hB0 | ⟨hsub, hadd⟩
@@ -262,7 +266,7 @@ private lemma ds_physicalGram_vanish_of_slot_ne
           simp [hR]
         · have h1 : lab (.inl p) - lab (.inr q) ≠ m := hsub
           have h2 : lab (.inl p) + lab (.inr q) ≠ m := hadd
-          simp [Finsupp.single_eq_of_ne h1, Finsupp.single_eq_of_ne h2]
+          simp only [Finsupp.single_eq_of_ne h1.symm, Finsupp.single_eq_of_ne h2.symm, add_zero, and_self]
   constructor
   · unfold physicalGramCoefficients trigGramCoefficients
     simp only [Prod.fst_sum, Finsupp.finsetSum_apply, Finsupp.add_apply]
@@ -484,7 +488,7 @@ def KeySlotConditioningWitness
       (t_row R₀ R_B F₀ E₀ : ℝ),
       N₁.metric = (fun _ => registeredStressCoordinateMetric n) ∧
       N₁.stress = j ∧
-      SlotInverseConditioning P j_slot c hc t (site.amplitude ^ par.η) floor cap_ang B_gram B_comp B_left ∧
+      Nonempty (SlotInverseConditioning P j_slot c hc t (site.amplitude ^ par.η) floor cap_ang B_gram B_comp B_left) ∧
       ‖(P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ (freq : ℝ) ∧
       ‖(P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ Bβ ∧
       PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row ∧
@@ -689,7 +693,7 @@ theorem exists_weighted_stage_solves_of_keyWitness
   obtain ⟨key, k, hk_pos, hk_le, hkeyPal, horient⟩ :=
     singleLetter_mixedGridLabel_decomp site G a ha
   obtain ⟨x_exp, hband, hdEq, hwaveD, hdeltaD, Host, law, body, yc, N₁, P, j_slot, hc, t,
-    t_row, R₀, R_B, F₀, E₀, hmetEq, hstrEq, hcond, hfreq, hbeta, hpaid, hfitW, hreg, hgeo,
+    t_row, R₀, R_B, F₀, E₀, hmetEq, hstrEq, ⟨hcond⟩, hfreq, hbeta, hpaid, hfitW, hreg, hgeo,
     hWinObs, hBallInP⟩ := hKeyWit key
   let o := keyOwner key
   let c := keyCenter key
@@ -923,7 +927,7 @@ theorem exists_weighted_stage2_twoBand_solves_of_keyWitness
   obtain ⟨key, k, hk_pos, hk_le, hkeyPal, horient⟩ :=
     singleLetter_mixedGridLabel_decomp site G a ha
   obtain ⟨x_exp, hband, hdEq, hwaveD, hdeltaD, Host, law, body, yc, N₁, P_rm, j_slot, hc, t,
-    t_row, R₀, R_B, F₀, E₀, hmetEq, hstrEq, hcond, hfreq, hbeta, hpaid, hfitW, hreg, hgeo,
+    t_row, R₀, R_B, F₀, E₀, hmetEq, hstrEq, ⟨hcond⟩, hfreq, hbeta, hpaid, hfitW, hreg, hgeo,
     hWinObs, hBallInP⟩ := hKeyWit key
   let o := keyOwner key
   let c := keyCenter key

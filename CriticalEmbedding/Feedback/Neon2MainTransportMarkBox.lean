@@ -265,13 +265,21 @@ private lemma univ_markedReceiverRow_smul_C {Z : Type*}
     simp only [PrimaryGaussianTransport.envelopeRow, pderiv_C_mul]; ring
   rw [← hReb]
   congr 1
-  fin_cases s
-  · simp only [Fin.isValue, Matrix.cons_val_zero, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  · simp only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero, hEnv, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring
-  · simp only [Fin.isValue, Matrix.cons_val_two, Matrix.cons_val_one, Matrix.cons_val_zero, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun i _ => by ring
+  have hVec (a₀ b₀ a₁ b₁ a₂ b₂ : MvPolynomial (Fin n) ℂ)
+      (h0 : a₀ = C c * b₀) (h1 : a₁ = C c * b₁) (h2 : a₂ = C c * b₂) :
+      ![a₀, a₁, a₂] s = C c * ![b₀, b₁, b₂] s := by
+    fin_cases s
+    · exact h0
+    · exact h1
+    · exact h2
+  refine hVec _ _ _ _ _ _ ?_ ?_ ?_
+  · rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
+  · rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hEnv]; ring
+  · rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- **Pure Stage-A `b^k`-Weighted Bound on `nativeTaylorCoefficient`**:
 Produces ONE Stage-A constant `C_mark ≥ 0` (independent of `h`, `b`, `gap`, and the room) such that
@@ -436,7 +444,8 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
       refine ⟨hAt, ?_⟩
       let pr : E (criticalDim n) →L[ℝ] ℝ := EuclideanSpace.proj a
       have hComp := pr.iteratedFDeriv_comp_left (f := f_vec) hAt (i := kOrd) (by simp)
-      have hOp : ‖pr‖ ≤ 1 := EuclideanSpace.proj_norm_le a
+      have hOp : ‖pr‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
+        simpa only [one_mul] using PiLp.norm_apply_le v a
       have hLe : ‖iteratedFDeriv ℝ kOrd (fun y => (f_vec y) a) (z p)‖ ≤ ‖iteratedFDeriv ℝ kOrd f_vec (z p)‖ := by
         change ‖iteratedFDeriv ℝ kOrd (pr ∘ f_vec) (z p)‖ ≤ _
         rw [hComp]

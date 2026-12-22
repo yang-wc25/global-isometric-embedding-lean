@@ -370,7 +370,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
     ∃ (yc : E n) (P_α : MaterialHaarRoom laws bodies R.normal yc)
       (j_slot : Fin P_α.count) (hc' : c ∈ P_α.window) (t : bodies (P_α.sheet j_slot) (P_α.arity j_slot)),
       P_α.window = R.packet.window ∧
-      SlotInverseConditioning P_α j_slot c hc' t ε_sep floor cap_ang B_gram B_comp B_left ∧
+      Nonempty (SlotInverseConditioning P_α j_slot c hc' t ε_sep floor cap_ang B_gram B_comp B_left) ∧
       (P_α.original j_slot).frequency (c, (P_α.original j_slot).offset c + P_α.samplingRadius • t.val) =
         (R.packet.original j_r).frequency (c, (R.packet.original j_r).offset c + R.packet.samplingRadius • θ_r.val) ∧
       ‖(P_α.original j_slot).frequency (c, (P_α.original j_slot).offset c + P_α.samplingRadius • t.val)‖ ≤ freq ∧
@@ -537,7 +537,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
     rw [R.tensor_eq]
     exact mixedStressPencil_ker_finrank_of_works (hprice c (hinto hcP)).1
       (hinside_cell c hcP t_cell).2
-  have hcond : SlotInverseConditioning (scaleMaterialHaarRoom P_cell α hα_pos) 0 c hcP t_cell
+  let hcond : SlotInverseConditioning (scaleMaterialHaarRoom P_cell α hα_pos) 0 c hcP t_cell
       ε_sep floor cap_ang B_gram B_comp B_left := by
     refine slotInverseConditioning_of_scaled_cell P_cell rfl α hα_pos 0 c hcP t_cell
       ε_sep floor cap_ang B_gram B_comp B_left
@@ -552,7 +552,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
       rw [R.tensor_eq]
       exact hB.2
   exact ⟨y, scaleMaterialHaarRoom P_cell α hα_pos, 0, hcP, t_cell, hwindow.symm,
-    hcond, hfreq_eq, hA.2.2.2.1, hA.2.2.2.2.1⟩
+    ⟨hcond⟩, hfreq_eq, hA.2.2.2.1, hA.2.2.2.2.1⟩
 
 /-- **Generic Local Phase Extension to `rim.affine` Pointwise Agreement**:
 For ANY `D : LocalMaterialPhase n M` with `D.chart = site.chart o`, `D.phase = GaussianPrimary.phase ξ c`,
