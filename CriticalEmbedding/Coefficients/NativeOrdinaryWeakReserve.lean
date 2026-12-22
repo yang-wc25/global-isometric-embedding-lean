@@ -58,6 +58,9 @@ attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordi
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
+set_option warn.classDefReducibility false in
+attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
+  CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -99,7 +102,7 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   physicalFastCovector OriginalOpeningReserve openingReadTable
 attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray materialCubicForm
-  materialRawDecode MaterialKernelPatch.weakRightSeparated
+  materialRawDecode MaterialKernelPatch.weakRightSeparated MaterialKernelPatch.weakBasisValues
   MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
 
@@ -150,8 +153,11 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_shrink_wea
     L.ordinaryReserveWhere w hx j names normal basis (fun v g =>
       v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) := by
   classical
-  obtain ⟨sur, _, _⟩ := (L.physical w hw).choose_spec.2.2.2.2
-  exact L.ordinaryReserveWhere_upgrade_germ_and w hx j names normal basis paid
+  let sur : Surjective (C_at w hx) := (L.physical w hw).choose_spec.2.2.2.2.choose
+  exact L.ordinaryReserveWhere_upgrade_germ_and w hx j names normal basis
+    (P₀ := fun v => v ∈ U)
+    (P₁ := fun v => P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w + (v : Cov)))
+    paid
     (fun v r => LinearIndependent ℝ (fun i : Fin 2 =>
       P.weakBasisValues b w.1.1 w.1.2 (L.u j w + (v : Cov)) (r i)))
     (fun ψ r hu hr hψ hsr =>
@@ -180,7 +186,5 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
 
 end Program
 end MaterialPatchProofs
-
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -136,6 +136,4 @@ theorem OriginalGaussianUnitAt.ordinary_spectrum (y : At)
 
 end PhysicalMarks
 
-#print axioms OriginalGaussianUnitAt.ordinary_spectrum
-
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
