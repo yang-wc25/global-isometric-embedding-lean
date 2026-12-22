@@ -622,7 +622,7 @@ private lemma att_blanks_of_carrier
     exact h1
 
 /-- Pure loss equality for `historyFineReturnBook` (preserving all book slot losses). -/
-private theorem att_historyFineReturnBook_loss_eq
+theorem att_historyFineReturnBook_loss_eq
     (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
     (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates)
     (cost : NativeGridSeedCosts) (t : Fin 2) (extra : ℝ≥0) :

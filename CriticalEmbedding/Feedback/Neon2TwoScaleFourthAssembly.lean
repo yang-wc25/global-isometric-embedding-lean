@@ -700,7 +700,7 @@ private theorem gramSlotTerm_zero_right {G : Type*} [AddCommGroup G] (k₁ k₂ 
     gramSlotTerm k₁ k₂ L 0 = 0 := by
   apply Prod.ext <;> simp [gramSlotTerm]
 
-private theorem physicalGramCoefficients_eq_slot_sum {G : Type*} [AddCommGroup G]
+theorem physicalGramCoefficients_eq_slot_sum {G : Type*} [AddCommGroup G]
     {A B : QuarticWeight n M} {pa : WeightCarrierTable A} {pb : WeightCarrierTable B}
     (ka : LiftedWeightCarriers pa G) (kb : LiftedWeightCarriers pb G)
     (e : OpenPartialHomeomorph M X) (z u v : X) :

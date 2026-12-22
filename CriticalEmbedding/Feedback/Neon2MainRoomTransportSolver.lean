@@ -900,7 +900,7 @@ private theorem continuous_compactSupport_integrable_prod {Θ B : Type*}
     (isCompact_univ.prod hK).of_isClosed_subset (isClosed_tsupport f) hSupp
   exact hfCont.integrable_of_hasCompactSupport hComp
 
-private theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
+theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
     [MetricSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [BorelSpace Θ]
     [Fintype σ]
     (χ : X → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)

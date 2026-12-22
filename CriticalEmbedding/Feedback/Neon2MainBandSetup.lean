@@ -946,7 +946,7 @@ private lemma purchasedNormalRowBounds_mono_order {n k : ℕ} {M : Type uM} {S :
     ⟨hD.1, fun m hm => hD.2 m (hm.trans hle)⟩,
     ⟨hF.1, fun m hm => hF.2 m (hm.trans hle)⟩⟩
 
-private lemma weightedJetBound_mono_order_set {n : ℕ} {V : Type*}
+lemma weightedJetBound_mono_order_set {n : ℕ} {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     {N₁ N₂ : ℕ} (hN : N₁ ≤ N₂) {w : Pos} {S₁ S₂ : Set (E n)} (hS : S₁ ⊆ S₂)
     {f : E n → V} {B : ℝ} (h : WeightedJetBound N₂ w S₂ f B) :
