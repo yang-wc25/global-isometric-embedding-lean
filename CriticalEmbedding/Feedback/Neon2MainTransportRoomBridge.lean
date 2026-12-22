@@ -194,6 +194,7 @@ private theorem roomPosWeight_smooth (count d_ker : ℕ) (hPos : 0 < count) (j :
     (fun κ hκ => hκ)
   exact (((roomVec_smooth (V := V) count d_ker j).contDiffOn).inner ℝ hRoot).exp
 
+omit [FiniteDimensional ℝ V] in
 private theorem roomGramMap_smooth (count d_ker : ℕ) (hPos : 0 < count) (j : Fin count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomGramMap κ j) (roomSignedSet V count d_ker) := by
   let W := roomSignedSet V count d_ker

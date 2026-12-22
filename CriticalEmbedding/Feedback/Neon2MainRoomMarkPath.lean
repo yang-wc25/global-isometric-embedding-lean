@@ -794,14 +794,15 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
           ext w
           fin_cases s <;>
             simp [roomLowerStressRead, roomRebaseLinear, map_add, Submodule.coe_add, mul_add,
-              Finset.sum_add_distrib, envelopeRow, apply_ite]
+              Finset.sum_add_distrib, PrimaryGaussianTransport.envelopeRow, apply_ite]
         map_smul' := fun c v => by
           ext w
           have hC : (cutSpaceEquiv n D₀ (c • v)).val = (c : ℂ) • (cutSpaceEquiv n D₀ v).val := by
             rw [← Complex.coe_smul c v, map_smul, Submodule.coe_smul_of_tower]
           have hEnv (m : ℝ) (Hm : Matrix (Fin n) (Fin n) ℂ) (l : Fin n) (q : MvPolynomial (Fin n) ℂ) :
-              envelopeRow m Hm l ((c : ℂ) • q) = (c : ℂ) • envelopeRow m Hm l q := by
-            simp only [envelopeRow, smul_eq_C_mul, pderiv_C_mul]; ring
+              PrimaryGaussianTransport.envelopeRow m Hm l ((c : ℂ) • q) =
+                (c : ℂ) • PrimaryGaussianTransport.envelopeRow m Hm l q := by
+            simp only [PrimaryGaussianTransport.envelopeRow, smul_eq_C_mul, pderiv_C_mul]; ring
           fin_cases s <;>
             simp only [RingHom.id_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply,
               LinearMap.coe_mk, AddHom.coe_mk, ContinuousLinearMap.smul_apply, smul_eq_mul,
@@ -1027,9 +1028,10 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
             rw [Finset.sum_comm]
             refine Finset.sum_congr rfl fun l _ => ?_
             refine Finset.sum_congr rfl fun i _ => ?_
-            have hEnv0 (m : ℝ) (Hm : Matrix (Fin n) (Fin n) ℂ) (l : Fin n) : envelopeRow m Hm l 0 = 0 := by
-              simp [envelopeRow]
-            simp [apply_ite (envelopeRow 1 _ l), hEnv0]
+            have hEnv0 (m : ℝ) (Hm : Matrix (Fin n) (Fin n) ℂ) (l : Fin n) :
+                PrimaryGaussianTransport.envelopeRow m Hm l 0 = 0 := by
+              simp [PrimaryGaussianTransport.envelopeRow]
+            simp [apply_ite (PrimaryGaussianTransport.envelopeRow 1 _ l), hEnv0]
           · simp [roomLowerStressRead]
         rw [← map_sum, ← map_sum, ← map_sum, hSumC]
       have hFunEq :
@@ -1232,7 +1234,8 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
     have hTermProd (word : Fin kOrd.val → Fin n) :
         (∏ l : Fin kOrd.val, (X (word l) : MvPolynomial (Fin n) ℂ)) =
           monomial (∑ l : Fin kOrd.val, Finsupp.single (word l) 1) (1 : ℂ) := by
-      rw [Finset.prod_congr rfl fun l _ => (X_eq_monomial (word l) : _)]
+      rw [Finset.prod_congr rfl fun l _ =>
+        (rfl : (X (word l) : MvPolynomial (Fin n) ℂ) = monomial (Finsupp.single (word l) 1) 1)]
       induction (Finset.univ : Finset (Fin kOrd.val)) using Finset.induction_on with
       | empty => simp [monomial_zero']
       | insert x xs hx ih => rw [Finset.prod_insert hx, Finset.sum_insert hx, ih, monomial_mul, one_mul]

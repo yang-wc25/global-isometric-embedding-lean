@@ -35,7 +35,7 @@ set_option maxHeartbeats 400000
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Filter Metric Matrix MvPolynomial
+open Set Function Filter Metric Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology NNReal
 
@@ -89,10 +89,11 @@ theorem flattenPolynomialMark_chirped [Fintype J] (grade : J → ℕ) (m : Polyn
     (coord : Fin n → E n →L[ℝ] ℝ) (multi : J → Fin n → ℕ) (im : Bool) (y : E n) :
     (flattenPolynomialMark grade m).chirped coord (fun _ => 0) multi im y =
       m.chirped coord grade multi im y := by
+  have h1 := flattenPolynomialMark_polynomial grade m coord multi m.realCoeff y
+  have h2 := flattenPolynomialMark_polynomial grade m coord multi m.imagCoeff y
   unfold PolynomialMark.chirped
-  dsimp only [flattenPolynomialMark]
-  rw [flattenPolynomialMark_polynomial grade m coord multi m.realCoeff y,
-    flattenPolynomialMark_polynomial grade m coord multi m.imagCoeff y]
+  dsimp only [flattenPolynomialMark] at h1 h2 ⊢
+  rw [h1, h2]
 
 theorem flattenPolynomialMark_chartAmplitude [Fintype J] (grade : J → ℕ)
     (m : PolynomialMark J n (criticalDim n)) (χ : E n → ℝ) (coord : Fin n → E n →L[ℝ] ℝ)
@@ -186,7 +187,8 @@ private lemma norm_entryTaylor_coeff_le {n : ℕ} (a : E n → ℂ) (z : E n) (k
     rw [coeff_C_mul, norm_mul]
     have hProd : (∏ l : Fin k, (X (word l) : MvPolynomial (Fin n) ℂ)) =
         monomial (∑ l : Fin k, Finsupp.single (word l) 1) (1 : ℂ) := by
-      rw [Finset.prod_congr rfl fun l _ => (X_eq_monomial (word l) : _)]
+      rw [Finset.prod_congr rfl fun l _ =>
+        (rfl : (X (word l) : MvPolynomial (Fin n) ℂ) = monomial (Finsupp.single (word l) 1) 1)]
       induction (Finset.univ : Finset (Fin k)) using Finset.induction_on with
       | empty => simp [monomial_zero']
       | insert a s ha ih =>
@@ -199,7 +201,7 @@ private lemma norm_entryTaylor_coeff_le {n : ℕ} (a : E n → ℂ) (z : E n) (k
             ≤ ‖iteratedFDeriv ℝ k a z‖ * ∏ l : Fin k, ‖EuclideanSpace.basisFun (Fin n) ℝ (word l)‖ :=
               ContinuousMultilinearMap.le_opNorm _ _
         _ = ‖iteratedFDeriv ℝ k a z‖ := by
-              simp only [EuclideanSpace.basisFun_apply, EuclideanSpace.norm_single, norm_one,
+              simp only [EuclideanSpace.basisFun_apply, EuclideanSpace.single, PiLp.norm_single, norm_one,
                 Finset.prod_const_one, mul_one]
         _ ≤ B := hDeriv
     exact (mul_le_mul hEval hCoeffLe (norm_nonneg _) hB).trans_eq (mul_one B)
@@ -262,20 +264,25 @@ private lemma univ_markedReceiverRow_smul_C {Z : Type*}
       rebasePolynomial (D₀ + 1) A (C c * q) = C c * rebasePolynomial (D₀ + 1) A q := fun A q => by
     simp only [rebasePolynomial, coeff_C_mul, map_mul, Finset.mul_sum, mul_assoc]
   have hEnv : ∀ (m : ℝ) (Hm : Matrix (Fin n) (Fin n) ℂ) (l : Fin n) (q : MvPolynomial (Fin n) ℂ),
-      envelopeRow m Hm l (C c * q) = C c * envelopeRow m Hm l q := fun m Hm l q => by
-    simp only [envelopeRow, pderiv_C_mul]; ring
+      PrimaryGaussianTransport.envelopeRow m Hm l (C c * q) =
+        C c * PrimaryGaussianTransport.envelopeRow m Hm l q := fun m Hm l q => by
+    simp only [PrimaryGaussianTransport.envelopeRow, pderiv_C_mul]; ring
   rw [← hReb]
   congr 1
-  match s with
-  | ⟨0, _⟩ =>
-    simp only [Matrix.cons_val_zero, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => by ring
-  | ⟨1, _⟩ =>
-    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, hEnv, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring
-  | ⟨2, _⟩ =>
-    simp only [Matrix.cons_val_two, Matrix.cons_val_one, Matrix.cons_val_zero, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => by ring
+  fin_cases s
+  · change ∑ i, _ = C c * ∑ i, _
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  · change ∑ l, ∑ i, _ * PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H p.1)) l (C c * f p.1 i) =
+      C c * ∑ l, ∑ i, _
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun l _ => ?_
+    rw [Finset.mul_sum]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [hEnv]; ring
+  · change ∑ i, _ = C c * ∑ i, _
+    rw [Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- **Pure Stage-A `b^k`-Weighted Bound on `nativeTaylorCoefficient`**:
 Produces ONE Stage-A constant `C_mark ≥ 0` (independent of `h`, `b`, `gap`, and the room) such that
@@ -431,6 +438,7 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
           have h1 := univ_markedReceiverRow_smul_C basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (M_u : ℂ) (p_u, y)
           rw [← h1]; dsimp only [rows, markedReceiverRow, nativeReceiverPolynomial, receiverPolynomial]
           rw [hHpu, hξpu]; simp_rw [← hColScale]; rfl
+        symm
         change primaryQuadrature ri ((rows v.1.1 c (p, y)).coeff (boundedMomentExponent cap t)) =
           M_u * primaryQuadrature ri ((markedReceiverRow basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (p_u, y)).coeff (boundedMomentExponent cap t))
         rw [hRowC, coeff_C_mul]
@@ -452,10 +460,12 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
         (hCong.budget.2.2 kOrd (by omega) (z p) hzP)
     have hRe := hPart false
     have hIm := hPart true
+    let L_im : ℝ →L[ℝ] ℂ := Complex.I • Complex.ofRealCLM
     have hFunEq : (fun x => (rows v.1.1 a (p, x)).coeff (boundedMomentExponent cap t)) =
-        fun x => Complex.ofRealCLM (fRe x) + (Complex.I • Complex.ofRealCLM (fIm x)) := by
+        (Complex.ofRealCLM ∘ fRe) + (L_im ∘ fIm) := by
       funext x
-      simp only [fRe, fIm, Complex.ofRealCLM_apply, smul_eq_mul, mul_comm Complex.I, Complex.re_add_im]
+      simp only [Pi.add_apply, Function.comp_apply, L_im, _root_.smul_apply, fRe, fIm,
+        Complex.ofRealCLM_apply, smul_eq_mul, mul_comm Complex.I, Complex.re_add_im]
     have hReAt : ContDiffAt ℝ ∞ fRe (z p) :=
       ((EuclideanSpace.proj a : E (criticalDim n) →L[ℝ] ℝ).contDiff.contDiffAt.comp (z p) hRe.1)
     have hImAt : ContDiffAt ℝ ∞ fIm (z p) :=
@@ -471,14 +481,12 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
             mul_le_mul_of_nonneg_right (by rw [Complex.ofRealCLM_norm]) (norm_nonneg _)
           _ = _ := one_mul _
       exact h1.trans ((le_inv_mul_iff₀ (pow_pos b.property kOrd)).mpr (by
-        simpa only [fRe, primaryQuadrature, Bool.false_eq_true, ↓reduceIte] using hRe.2))
-    let L_im : ℝ →L[ℝ] ℂ := Complex.I • Complex.ofRealCLM
-    have hImD : ‖iteratedFDeriv ℝ kOrd (fun x => Complex.I • Complex.ofRealCLM (fIm x)) (z p)‖ ≤
+        simpa only [fRe, primaryQuadrature, Bool.false_eq_true, ↓reduceIte, Complex.reCLM_apply] using hRe.2))
+    have hImD : ‖iteratedFDeriv ℝ kOrd (L_im ∘ fIm) (z p)‖ ≤
         ((b : ℝ) ^ kOrd)⁻¹ * (M_u * W_u) := by
       have hLnorm : ‖L_im‖ ≤ 1 := by
         refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => ?_
         simp [L_im]
-      change ‖iteratedFDeriv ℝ kOrd (L_im ∘ fIm) (z p)‖ ≤ _
       rw [L_im.iteratedFDeriv_comp_left hImAt (i := kOrd) (by simp)]
       have h1 : ‖L_im.compContinuousMultilinearMap (iteratedFDeriv ℝ kOrd fIm (z p))‖ ≤
           ‖iteratedFDeriv ℝ kOrd fIm (z p)‖ := by
@@ -488,21 +496,23 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
           _ ≤ 1 * ‖iteratedFDeriv ℝ kOrd fIm (z p)‖ := mul_le_mul_of_nonneg_right hLnorm (norm_nonneg _)
           _ = _ := one_mul _
       exact h1.trans ((le_inv_mul_iff₀ (pow_pos b.property kOrd)).mpr (by
-        simpa only [fIm, primaryQuadrature, ↓reduceIte] using hIm.2))
+        simpa only [fIm, primaryQuadrature, ↓reduceIte, Complex.imCLM_apply] using hIm.2))
     have hReAtK : ContDiffAt ℝ kOrd (Complex.ofRealCLM ∘ fRe) (z p) :=
       (Complex.ofRealCLM.contDiff.contDiffAt.comp (z p) hReAt).of_le (by simp)
-    have hImAtK : ContDiffAt ℝ kOrd (fun x => Complex.I • Complex.ofRealCLM (fIm x)) (z p) :=
+    have hImAtK : ContDiffAt ℝ kOrd (L_im ∘ fIm) (z p) :=
       (L_im.contDiff.contDiffAt.comp (z p) hImAt).of_le (by simp)
     rw [hFunEq, iteratedFDeriv_add_apply hReAtK hImAtK]
     calc
       ‖iteratedFDeriv ℝ kOrd (Complex.ofRealCLM ∘ fRe) (z p) +
-          iteratedFDeriv ℝ kOrd (fun x => Complex.I • Complex.ofRealCLM (fIm x)) (z p)‖
+          iteratedFDeriv ℝ kOrd (L_im ∘ fIm) (z p)‖
           ≤ ‖iteratedFDeriv ℝ kOrd (Complex.ofRealCLM ∘ fRe) (z p)‖ +
-              ‖iteratedFDeriv ℝ kOrd (fun x => Complex.I • Complex.ofRealCLM (fIm x)) (z p)‖ := norm_add_le _ _
+              ‖iteratedFDeriv ℝ kOrd (L_im ∘ fIm) (z p)‖ := norm_add_le _ _
       _ ≤ ((b : ℝ) ^ kOrd)⁻¹ * (M_u * W_u) + ((b : ℝ) ^ kOrd)⁻¹ * (M_u * W_u) := add_le_add hReD hImD
       _ = ((b : ℝ) ^ kOrd)⁻¹ * (2 * (M_u * W_u)) := by ring
   have hRaw := norm_frozenRow_coeff_le cap kOrd (fun x => rows v.1.1 a (p, x)) (z p)
-    (((b : ℝ) ^ kOrd)⁻¹ * (2 * (M_u * W_u))) (by positivity) hDerivBd
+    (((b : ℝ) ^ kOrd)⁻¹ * (2 * (M_u * W_u)))
+    (mul_nonneg (inv_nonneg.mpr (pow_nonneg b.property.le kOrd))
+      (mul_nonneg (by norm_num) (mul_nonneg hMuPos.le hWu))) hDerivBd
     (boundedMomentExponent (n * cap + Q) v.2)
   have hFac : (n : ℝ) ^ kOrd / (kOrd.factorial : ℝ) ≤ (max 1 (n : ℝ)) ^ Q := by
     have h1 : (1 : ℝ) ≤ (kOrd.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos kOrd
@@ -599,7 +609,8 @@ theorem flattenGlobalNativeTaylorMark_mem_compactMarkBox
             ‖channelRead im (nativeTaylorCoefficient Q cap rows z p v a)‖
             ≤ (d : ℝ) ^ (shift v.1.1 + v.1.2.val) * ((d : ℝ) / (b : ℝ)) ^ grade v.1.1 *
                 ‖nativeTaylorCoefficient Q cap rows z p v a‖ :=
-              mul_le_mul_of_nonneg_left hReadLe (by positivity)
+              mul_le_mul_of_nonneg_left hReadLe
+                (mul_nonneg (pow_nonneg d.property.le _) (pow_nonneg hdbNN _))
         _ = (d : ℝ) ^ shift v.1.1 * ((d : ℝ) / (b : ℝ)) ^ v.1.2.val *
               ((d : ℝ) / (b : ℝ)) ^ grade v.1.1 *
               ((b : ℝ) ^ v.1.2.val * ‖nativeTaylorCoefficient Q cap rows z p v a‖) := by
@@ -609,7 +620,9 @@ theorem flattenGlobalNativeTaylorMark_mem_compactMarkBox
               have h1 : (d : ℝ) ^ shift v.1.1 * ((d : ℝ) / (b : ℝ)) ^ v.1.2.val ≤ 1 * 1 :=
                 mul_le_mul hDshift hDratio (pow_nonneg hdbNN _) zero_le_one
               have h2 := mul_le_mul_of_nonneg_right h1 (pow_nonneg hdbNN (grade v.1.1))
-              exact mul_le_mul h2 (hCoeff v a) (by positivity) (by positivity)
+              exact mul_le_mul h2 (hCoeff v a)
+                (mul_nonneg (pow_nonneg b.property.le _) (norm_nonneg _))
+                (mul_nonneg (mul_nonneg zero_le_one zero_le_one) (pow_nonneg hdbNN _))
         _ = M_base * (((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)) ^ grade v.1.1 := by
               rw [one_mul, one_mul, mul_pow]; ring
         _ ≤ M_base * 1 := mul_le_mul_of_nonneg_left hPairPow hMb
@@ -620,12 +633,13 @@ theorem flattenGlobalNativeTaylorMark_mem_compactMarkBox
             channelRead im (nativeTaylorCoefficient Q cap rows z p v a))‖) ^ 2 ≤
         (Real.sqrt (criticalDim n : ℝ) * M_base) ^ 2 := by
       rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _), EuclideanSpace.norm_sq_eq,
-        Finset.mul_sum, Finset.mul_sum]
+        Finset.mul_sum]
+      simp only [WithLp.ofLp_toLp]
       calc
         ∑ a : Fin (criticalDim n),
             |(d : ℝ) ^ (shift v.1.1 + v.1.2.val)| ^ 2 *
-            (|((d : ℝ) / (b : ℝ)) ^ grade v.1.1| ^ 2 *
-              ‖channelRead im (nativeTaylorCoefficient Q cap rows z p v a)‖ ^ 2)
+            |((d : ℝ) / (b : ℝ)) ^ grade v.1.1| ^ 2 *
+              ‖channelRead im (nativeTaylorCoefficient Q cap rows z p v a)‖ ^ 2
             = ∑ a : Fin (criticalDim n),
                 (|(d : ℝ) ^ (shift v.1.1 + v.1.2.val)| * |((d : ℝ) / (b : ℝ)) ^ grade v.1.1| *
                   ‖channelRead im (nativeTaylorCoefficient Q cap rows z p v a)‖) ^ 2 :=

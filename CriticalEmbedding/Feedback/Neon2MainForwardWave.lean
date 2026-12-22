@@ -609,14 +609,15 @@ theorem universal_marked_material_buffer_jet_price_of_raw
           ext w
           fin_cases s <;>
             simp [roomLowerStressRead, roomRebaseLinear, map_add, Submodule.coe_add, mul_add,
-              Finset.sum_add_distrib, envelopeRow, apply_ite]
+              Finset.sum_add_distrib, PrimaryGaussianTransport.envelopeRow, apply_ite]
         map_smul' := fun c v => by
           ext w
           have hC : (cutSpaceEquiv n D₀ (c • v)).val = (c : ℂ) • (cutSpaceEquiv n D₀ v).val := by
             rw [← Complex.coe_smul c v, map_smul, Submodule.coe_smul_of_tower]
           have hEnv (m : ℝ) (Hm : Matrix (Fin n) (Fin n) ℂ) (l : Fin n) (p' : MvPolynomial (Fin n) ℂ) :
-              envelopeRow m Hm l ((c : ℂ) • p') = (c : ℂ) • envelopeRow m Hm l p' := by
-            simp only [envelopeRow, smul_eq_C_mul, pderiv_C_mul]; ring
+              PrimaryGaussianTransport.envelopeRow m Hm l ((c : ℂ) • p') =
+                (c : ℂ) • PrimaryGaussianTransport.envelopeRow m Hm l p' := by
+            simp only [PrimaryGaussianTransport.envelopeRow, smul_eq_C_mul, pderiv_C_mul]; ring
           fin_cases s <;>
             simp only [RingHom.id_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply,
               LinearMap.coe_mk, AddHom.coe_mk, ContinuousLinearMap.smul_apply, smul_eq_mul,
@@ -791,7 +792,7 @@ theorem universal_marked_material_buffer_jet_price_of_raw
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [Finset.sum_eq_single i]
           · simp
-          · intro l' _ hl'; simp [hl', envelopeRow]
+          · intro l' _ hl'; simp [hl', PrimaryGaussianTransport.envelopeRow]
           · intro hi; exact (hi (Finset.mem_univ i)).elim
         · exact (hs2 rfl).elim
       rw [hLinSum]
