@@ -4,8 +4,10 @@ import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 100000
-set_option synthInstance.maxHeartbeats 80000
+set_option maxHeartbeats 40000
+set_option synthInstance.maxHeartbeats 30000
+set_option diagnostics true
+set_option diagnostics.threshold 500
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency true
@@ -82,7 +84,7 @@ local notation:max "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompressio
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-theorem gaussianCoreReadings_id_diag
+theorem gaussianCoreReadings_eta_diag
     {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
     {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
     {q : Parameter} {sign : ℝ}
@@ -102,6 +104,6 @@ theorem gaussianCoreReadings_id_diag
     (κ : ℝ)
     (hcore : L.gaussianCoreReadings g j v K κ) :
     L.gaussianCoreReadings g j v K κ :=
-  hcore
+  fun w hw => ⟨(hcore w hw).choose, (hcore w hw).choose_spec⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

@@ -7,8 +7,10 @@ polymorphic combinator matching `NativeOriginalGroupNorms.common_group_lower_bou
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 250000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 40000
+set_option synthInstance.maxHeartbeats 30000
+set_option diagnostics true
+set_option diagnostics.threshold 500
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
