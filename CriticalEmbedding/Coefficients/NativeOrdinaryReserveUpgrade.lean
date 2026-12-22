@@ -134,19 +134,19 @@ theorem ordinaryReserveWitness_extract_moving_rows
       obtain ⟨⟨hP₀, _, _, _, _, _, _, _, hsur⟩, hP₁⟩ := field
       exact ⟨hP₀, hP₁, hrow w₀.ψ w₀.r w₀.l y hsur ref⟩⟩
 
-theorem exists2_and8_map_last {α : Type*} {β : α → Type*}
-    {P₁ P₂ P₃ P₄ P₅ P₆ P₇ Q₁ Q₂ : (a : α) → β a → Prop}
-    (h : ∃ a b, P₁ a b ∧ P₂ a b ∧ P₃ a b ∧ P₄ a b ∧ P₅ a b ∧ P₆ a b ∧ P₇ a b ∧ Q₁ a b)
-    (f : ∀ a b, Q₁ a b → Q₂ a b) :
-    ∃ a b, P₁ a b ∧ P₂ a b ∧ P₃ a b ∧ P₄ a b ∧ P₅ a b ∧ P₆ a b ∧ P₇ a b ∧ Q₂ a b :=
+theorem exists2_and8_map_last {α : Prop} {β : Type*}
+    {P₁ P₂ P₃ P₄ P₅ P₆ P₇ Q₁ Q₂ : α → β → Prop}
+    (h : ∃ (a : α) (b : β), P₁ a b ∧ P₂ a b ∧ P₃ a b ∧ P₄ a b ∧ P₅ a b ∧ P₆ a b ∧ P₇ a b ∧ Q₁ a b)
+    (f : ∀ (a : α) (b : β), Q₁ a b → Q₂ a b) :
+    ∃ (a : α) (b : β), P₁ a b ∧ P₂ a b ∧ P₃ a b ∧ P₄ a b ∧ P₅ a b ∧ P₆ a b ∧ P₇ a b ∧ Q₂ a b :=
   let ⟨a, b, h1, h2, h3, h4, h5, h6, h7, hq⟩ := h
   ⟨a, b, h1, h2, h3, h4, h5, h6, h7, f a b hq⟩
 
-theorem exists2_and8_elim_open_last {α : Type*} {β : α → Type*}
-    {P₁ P₂ P₃ P₄ P₅ P₆ P₇ Q₁ Q₂ : (a : α) → β a → Prop}
-    (h : ∃ a b, P₁ a b ∧ P₂ a b ∧ P₃ a b ∧ P₄ a b ∧ P₅ a b ∧ P₆ a b ∧ P₇ a b ∧ Q₁ a b)
-    (f : ∀ a b, P₁ a b → P₂ a b → Q₁ a b → Q₂ a b) :
-    ∃ a b, P₁ a b ∧ P₂ a b ∧ Q₂ a b :=
+theorem exists2_and8_elim_open_last {α : Prop} {β : Type*}
+    {P₁ P₂ P₃ P₄ P₅ P₆ P₇ Q₁ Q₂ : α → β → Prop}
+    (h : ∃ (a : α) (b : β), P₁ a b ∧ P₂ a b ∧ P₃ a b ∧ P₄ a b ∧ P₅ a b ∧ P₆ a b ∧ P₇ a b ∧ Q₁ a b)
+    (f : ∀ (a : α) (b : β), P₁ a b → P₂ a b → Q₁ a b → Q₂ a b) :
+    ∃ (a : α) (b : β), P₁ a b ∧ P₂ a b ∧ Q₂ a b :=
   let ⟨a, b, h1, h2, _, _, _, _, _, hq⟩ := h
   ⟨a, b, h1, h2, f a b h1 h2 hq⟩
 
