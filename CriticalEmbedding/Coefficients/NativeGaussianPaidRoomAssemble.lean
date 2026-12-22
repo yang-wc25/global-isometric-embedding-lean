@@ -1,6 +1,90 @@
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+private partial def shallowExpr (d : Nat) (e : Lean.Expr) : String :=
+  let e := e.consumeMData
+  match e with
+  | .const nm _ => toString nm
+  | .fvar id => s!"fvar({id.name})"
+  | .bvar n => s!"#{n}"
+  | .mvar id => s!"?{id.name}"
+  | .sort _ => "Sort"
+  | .lit _ => "lit"
+  | .mdata _ x => shallowExpr d x
+  | .proj nm i s =>
+    if d == 0 then s!"({nm}.{i} ..)" else s!"({nm}.{i} {shallowExpr (d - 1) s})"
+  | .lam nm _ b _ =>
+    if d == 0 then s!"(fun {nm} => ..)" else s!"(fun {nm} => {shallowExpr (d - 1) b})"
+  | .forallE nm _ b _ =>
+    if d == 0 then s!"(forall {nm}, ..)" else s!"(forall {nm}, {shallowExpr (d - 1) b})"
+  | .letE nm _ v b _ =>
+    if d == 0 then s!"(let {nm} := ..)" else s!"(let {nm} := {shallowExpr (d - 1) v} in {shallowExpr (d - 1) b})"
+  | .app _ _ =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if d == 0 then s!"({shallowExpr 0 fn} [{args.size}])"
+    else
+      let parts := args.toList.map (shallowExpr (d - 1))
+      s!"({shallowExpr (d - 1) fn} {String.intercalate " " parts})"
+
+private partial def diffExpr (fuel : Nat) (path : String) (a b : Lean.Expr) : Lean.Meta.MetaM Unit := do
+  let a := a.consumeMData.headBeta
+  let b := b.consumeMData.headBeta
+  if a == b then return
+  let pa ← try Lean.Meta.isProof a catch _ => pure false
+  let pb ← try Lean.Meta.isProof b catch _ => pure false
+  if pa && pb then return
+  if fuel == 0 then
+    Lean.logInfo s!"DIFF(fuel) {path}:\n  L: {shallowExpr 2 a}\n  R: {shallowExpr 2 b}"
+    return
+  match a, b with
+  | .app _ _, .app _ _ =>
+    let fn1 := a.getAppFn.consumeMData
+    let fn2 := b.getAppFn.consumeMData
+    let args1 := a.getAppArgs
+    let args2 := b.getAppArgs
+    if fn1 == fn2 && args1.size == args2.size then
+      let tag := shallowExpr 0 fn1
+      if tag == "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayMark" then
+        Lean.logInfo s!"DIFF(sprayMark) {path}"
+        return
+      for i in List.range args1.size do
+        diffExpr (fuel - 1) s!"{path}/{tag}[{i}]" args1[i]! args2[i]!
+    else
+      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+      let env ← Lean.getEnv
+      if let .const n1 _ := fn1 then
+        if let some ci := env.find? n1 then
+          if let some v := ci.value? then
+            Lean.logInfo s!"  def L {n1} := {shallowExpr 3 v}"
+      if let .const n2 _ := fn2 then
+        if let some ci := env.find? n2 then
+          if let some v := ci.value? then
+            Lean.logInfo s!"  def R {n2} := {shallowExpr 3 v}"
+  | .proj n1 i1 s1, .proj n2 i2 s2 =>
+    if n1 == n2 && i1 == i2 then
+      diffExpr (fuel - 1) s!"{path}/.{n1}.{i1}" s1 s2
+    else
+      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+  | .lam n1 t1 b1 _, .lam _ t2 b2 _ =>
+    diffExpr (fuel - 1) s!"{path}/lamT" t1 t2
+    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
+      diffExpr (fuel - 1) s!"{path}/lamB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+  | .forallE n1 t1 b1 _, .forallE _ t2 b2 _ =>
+    diffExpr (fuel - 1) s!"{path}/piT" t1 t2
+    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
+      diffExpr (fuel - 1) s!"{path}/piB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+  | .letE n1 t1 v1 b1 _, .letE _ _ v2 b2 _ =>
+    diffExpr (fuel - 1) s!"{path}/letV" v1 v2
+    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
+      diffExpr (fuel - 1) s!"{path}/letB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+  | _, _ =>
+    Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
 (matching `NativeGaussianFullShapeGroup`) without re-elaborating `Z`, `oldNorm`, or `CLM`. -/
@@ -225,16 +309,37 @@ theorem paid_room_core_from_group_norms
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
       have hsrc := sp.2.1 t ht
-      refine stress_quad_mono (B := fun x u v => stressMetricForm g x u v) ?_ t ?_ hle hsrc
-      · exact congrArg (fun p : Parameter × ChartSpace => (sprayMark width.le (μ p.2)).1)
-          (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)
-      · intro i
-        exact dep_pair_mem_heq (Dom := fun p => p ∈ P.rawSource)
-          (fun p' x' hx' z => (P.nativeStressAtMark b p' x' hx' imm
-            (P.varyingStressEquiv b q a ha p' x' hx' imm z)).val)
-          (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)
-          _ _
-          (cubicSymm_eq_of_group rfl HEq.rfl HEq.rfl),
+      let hquad_proto := @stress_quad_mono M (Fin (n / (17 * 96)) × Fin 96) _ _ _ _ (fun x u v => stressMetricForm g x u v)
+      run_tac Lean.Elab.Tactic.withMainContext do
+        let d ← Lean.Meta.getLocalDeclFromUserName `hsrc
+        let t1 ← Lean.instantiateMVars d.type
+        let t2 ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
+        diffExpr 40 "ROOT" t1 t2
+        let dq ← Lean.Meta.getLocalDeclFromUserName `hquad_proto
+        if let some vq := dq.value? then
+          let vq ← Lean.instantiateMVars vq
+          let qa := vq.getAppArgs
+          Lean.logInfo s!"QUAD args={qa.size}\n  M_quad={shallowExpr 4 qa[4]!}\n  S_quad={shallowExpr 4 qa[5]!}"
+          let sum1 := (t1.getAppArgs[3]!).getAppArgs[5]!
+          let sum2 := (t2.getAppArgs[3]!).getAppArgs[5]!
+          let m1 := sum1.getAppArgs[2]!
+          let m2 := sum2.getAppArgs[2]!
+          Lean.logInfo s!"  M1={shallowExpr 4 m1}\n  M2={shallowExpr 4 m2}"
+          let lam1 := sum1.getAppArgs[4]!
+          let lam2 := sum2.getAppArgs[4]!
+          if let .lam n1 ty1 b1 _ := lam1 then
+            if let .lam _ _ b2 _ := lam2 then
+              Lean.Meta.withLocalDeclD n1 ty1 fun fv => do
+                let b1' := b1.instantiate1 fv
+                let b2' := b2.instantiate1 fv
+                let s1 := b1'.getAppArgs[3]!
+                let s2 := b2'.getAppArgs[3]!
+                Lean.logInfo s!"  S1={shallowExpr 4 s1}\n  S2={shallowExpr 4 s2}"
+                let f1 := b1'.getAppArgs[5]!.headBeta
+                let f2 := b2'.getAppArgs[5]!.headBeta
+                Lean.logInfo s!"  F1={shallowExpr 4 f1}\n  F2={shallowExpr 4 f2}"
+                diffExpr 40 "FRAME" f1 f2
+      exact (),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
