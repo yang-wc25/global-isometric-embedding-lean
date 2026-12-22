@@ -474,7 +474,7 @@ theorem cell_halfRadius_pullback_slow_jets
         | succ t' =>
           rw [← norm_iteratedFDeriv_fderiv,
             show fderiv ℝ (fun q' : E n × Ang => Ltot q') = fun _ => Ltot from funext fun _ => Ltot.fderiv,
-            iteratedFDeriv_const_of_ne (Nat.succ_ne_zero t'), norm_zero]
+            iteratedFDeriv_const_of_ne (Nat.succ_ne_zero t'), Pi.zero_apply, norm_zero]
           positivity
     -- Bound `‖iteratedFDeriv ℝ r' raw q‖` via component projections (`max` of each product factor!)
     refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mVec => ?_

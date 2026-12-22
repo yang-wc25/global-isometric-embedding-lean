@@ -346,7 +346,10 @@ theorem intrCokernelQuad_pos_of_sample (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
         have hIsoEq : isoDual c = ∑ i : Fin n, c i • InnerProductSpace.toDual ℝ (E n) (e₀ i) := by
           have hE : (EuclideanSpace.equiv (Fin n) ℝ).symm c = ∑ i : Fin n, c i • e₀ i := by
             have h1 := (e₀.sum_repr ((EuclideanSpace.equiv (Fin n) ℝ).symm c)).symm
-            simpa only [e₀, EuclideanSpace.basisFun_repr] using h1.trans (Finset.sum_congr rfl fun i _ => rfl)
+            rw [h1]
+            refine Finset.sum_congr rfl fun i _ => ?_
+            simp only [e₀, EuclideanSpace.basisFun_repr]
+            rfl
           change InnerProductSpace.toDual ℝ (E n) ((EuclideanSpace.equiv (Fin n) ℝ).symm c) = _
           rw [hE, map_sum]; refine Finset.sum_congr rfl fun i _ => by rw [map_smul]
         rw [hIsoEq, map_sum]
