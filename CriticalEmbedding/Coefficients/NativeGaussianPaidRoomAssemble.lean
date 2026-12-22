@@ -20,7 +20,7 @@ private def runBoundedDefEq (label : String) (a b : Expr) : MetaM Unit := do
   let t0 ← IO.monoMsNow
   let h0 ← IO.getNumHeartbeats
   let ok ← withoutModifyingState do
-    withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 5000000 }) do
+    withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 1000000 }) do
       withTransparency .all do
         isDefEq a b
   let t1 ← IO.monoMsNow
@@ -29,15 +29,18 @@ private def runBoundedDefEq (label : String) (a b : Expr) : MetaM Unit := do
 
 open Lean Meta Elab Tactic in
 elab "diag_apply_match " lbl:str t:tactic : tactic => do
+  let s := lbl.getString
+  let t0 ← IO.monoMsNow
   let g0 ← getMainGoal
   let origTy ← g0.withContext do instantiateMVars (← g0.getType)
   evalTactic t
+  let t1 ← IO.monoMsNow
+  logInfo m!"AFTER_REFINE {s}: {t1 - t0} ms"
   g0.withContext do
     let val ← instantiateMVars (mkMVar g0)
     let valTy ← inferType val
     let oArgs := origTy.consumeMData.getAppArgs
     let vArgs := valTy.consumeMData.getAppArgs
-    let s := lbl.getString
     runBoundedDefEq (s ++ ".LHS.ty") vArgs[0]! oArgs[0]!
     runBoundedDefEq (s ++ ".LHS.val") vArgs[1]! oArgs[1]!
     runBoundedDefEq (s ++ ".RHS.ty") vArgs[2]! oArgs[2]!
