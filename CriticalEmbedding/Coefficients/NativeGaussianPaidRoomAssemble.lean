@@ -106,7 +106,8 @@ private structure CongrCtx where
   env : Array (FVarId × FVarId × Expr) := #[]
   cache : IO.Ref (Std.HashMap (Expr × Expr) Expr)
   eqCache : IO.Ref (Std.HashMap (Expr × Expr) Expr)
-  leaves : IO.Ref (Std.HashMap String Unit)
+  leaves : IO.Ref (Array (String × Expr × Expr))
+  leafKeys : IO.Ref (Std.HashMap String Unit)
 
 private def CongrCtx.hasBoundFVar (ctx : CongrCtx) (e : Expr) : Bool :=
   if ctx.env.isEmpty then false
@@ -330,20 +331,23 @@ private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
           pure hcur
         else
           let key := s!"{headTag a} vs {headTag b}"
-          if !(← ctx.leaves.get).contains key then
-            ctx.leaves.modify (·.insert key ())
+          if !(← ctx.leafKeys.get).contains key then
+            ctx.leafKeys.modify (·.insert key ())
+            ctx.leaves.modify (·.push (key, a, b))
             logInfo m!"LEAF_DIFF: {key}"
           mkHEqReflFast a
       else
         let key := s!"{headTag a} vs {headTag b}"
-        if !(← ctx.leaves.get).contains key then
-          ctx.leaves.modify (·.insert key ())
+        if !(← ctx.leafKeys.get).contains key then
+          ctx.leafKeys.modify (·.insert key ())
+          ctx.leaves.modify (·.push (key, a, b))
           logInfo m!"LEAF_DIFF: {key}"
         mkHEqReflFast a
     | _, _ =>
       let key := s!"{headTag a} vs {headTag b}"
-      if !(← ctx.leaves.get).contains key then
-        ctx.leaves.modify (·.insert key ())
+      if !(← ctx.leafKeys.get).contains key then
+        ctx.leafKeys.modify (·.insert key ())
+        ctx.leaves.modify (·.push (key, a, b))
         logInfo m!"LEAF_DIFF: {key}"
       mkHEqReflFast a
   if canCache then
@@ -362,13 +366,28 @@ elab "structural_congr_heq" : tactic => do
     let args := ty.getAppArgs
     let cache ← IO.mkRef ({} : Std.HashMap (Expr × Expr) Expr)
     let eqCache ← IO.mkRef ({} : Std.HashMap (Expr × Expr) Expr)
-    let leaves ← IO.mkRef ({} : Std.HashMap String Unit)
-    let ctx : CongrCtx := { env := #[], cache := cache, eqCache := eqCache, leaves := leaves }
+    let leaves ← IO.mkRef (#[] : Array (String × Expr × Expr))
+    let leafKeys ← IO.mkRef ({} : Std.HashMap String Unit)
+    let ctx : CongrCtx := { env := #[], cache := cache, eqCache := eqCache, leaves := leaves, leafKeys := leafKeys }
     let prf ← mkHEqStruct ctx args[1]! args[3]!
     let t1 ← IO.monoMsNow
-    logInfo m!"STRUCT_CONGR_HEQ built proof in {t1 - t0} ms (cache={(← cache.get).size}, eqCache={(← eqCache.get).size}, leaves={(← leaves.get).size})"
-    g.assign prf
-    replaceMainGoal []
+    logInfo m!"STRUCT_CONGR_HEQ built in {t1 - t0} ms (cache={(← cache.get).size}, eqCache={(← eqCache.get).size}, leaves={(← leaves.get).size})"
+    let t3 ← IO.monoMsNow
+    let prfTy ← inferType prf
+    let t4 ← IO.monoMsNow
+    logInfo m!"STRUCT_CONGR_HEQ inferType(prf) in {t4 - t3} ms, head={headTag prfTy}"
+    let t5 ← IO.monoMsNow
+    Lean.Meta.check prf
+    let t6 ← IO.monoMsNow
+    logInfo m!"STRUCT_CONGR_HEQ Meta.check(prf) OK in {t6 - t5} ms!"
+    let lvs ← leaves.get
+    for (k, la, lb) in lvs do
+      let tl0 ← IO.monoMsNow
+      let ok ← withTransparency .all <| isDefEq la lb
+      let tl1 ← IO.monoMsNow
+      logInfo m!"LEAF_DEFEQ {k}: ok={ok} ({tl1 - tl0} ms)"
+    setGoals []
+    throwError "DIAG_CONGR_OK"
 
 end StructuralCongr
 
