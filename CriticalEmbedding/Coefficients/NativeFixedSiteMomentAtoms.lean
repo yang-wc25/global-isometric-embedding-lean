@@ -224,7 +224,7 @@ theorem ReachedGaussianPartition.observer_moment_price_from_charged_sites
   have dOne:d≤1:=within.trans one
   have δone:(δ:ℝ)≤1:=by
     change h₀^x≤1
-    rw [←Real.sq_sqrt δ.property.le]
+    rw [←Real.sq_sqrt (Real.rpow_nonneg hp.le x)]
     exact pow_le_one₀ dd.le dOne
   let rhoFee:=physicalDensityPolynomialFee p 0 fee
   have rhoNN:0≤rhoFee:=Finset.sum_nonneg fun _ _=>mul_nonneg (pow_nonneg (pow_nonneg (by norm_num:0≤(2:ℝ)) _) _) (abs_nonneg _)

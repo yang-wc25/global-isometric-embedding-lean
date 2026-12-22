@@ -49,6 +49,24 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
 
+private theorem integrable_of_continuousOn_iteratedFDeriv0 {n : ℕ} {Θ : Type*}
+    [TopologicalSpace Θ] [MeasurableSpace Θ] [OpensMeasurableSpace Θ] [CompactSpace Θ]
+    {μ : Measure Θ} [IsFiniteMeasure μ]
+    {O : Set (CriticalEmbedding.E n)} {z : CriticalEmbedding.E n} (hz : z ∈ O)
+    {f : Θ → CriticalEmbedding.E n → ChartForm (CriticalEmbedding.E n)}
+    (hs : ContinuousOn (fun q : CriticalEmbedding.E n × Θ => iteratedFDeriv ℝ 0 (f q.2) q.1) (O ×ˢ univ)) :
+    Integrable (fun θ => f θ z) μ := by
+  let forget := continuousMultilinearCurryFin0 ℝ (CriticalEmbedding.E n) (ChartForm (CriticalEmbedding.E n))
+  have atSite : Continuous (fun θ : Θ => iteratedFDeriv ℝ 0 (f θ) z) :=
+    hs.comp_continuous (continuous_const.prodMk continuous_id) (fun _ => ⟨hz, mem_univ _⟩)
+  have cont : Continuous (fun θ : Θ => f θ z) := by
+    have h1 := forget.continuous.comp atSite
+    have heq : (fun θ : Θ => forget (iteratedFDeriv ℝ 0 (f θ) z)) = fun θ => f θ z := by
+      funext θ
+      simp only [forget, iteratedFDeriv_zero_eq_comp, Function.comp_apply, LinearIsometryEquiv.apply_symm_apply]
+    rwa [heq] at h1
+  exact cont.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
@@ -324,7 +342,8 @@ private theorem ReachedGaussianPartition.charged_grid_off (order p:ℕ) (C:ℝ) 
     rw [(materialAmplitudePrimary V α sm).chartMean_reweight (fun _=>a) (fun _=>pos) e θ z]
     change a*(materialAmplitudePrimary V α sm).chartMean e θ z u v=0
     rw [materialAmplitudePrimary_mean V α sm e (original_mixed_chart_maximal (site:=site) _) θ hz]
-    simp [image_eq_zero_of_notMem_tsupport off,dz]
+    have hα : α (e.symm z) = 0 := image_eq_zero_of_notMem_tsupport off
+    simp [hα,dz]
   apply chartForm_eq_of_slots
   intro l k
   change materialSlotForm _ _ _=0
@@ -426,7 +445,6 @@ private theorem ReachedGaussianPartition.charged_grid_form_regular_price (order 
         have hcnt : |(count:ℝ)| = (count:ℝ) := abs_of_nonneg (Nat.cast_nonneg count)
         rw [abs_mul,hcnt]
         gcongr
-        exact_mod_cast counted
       _≤cap₁:=mul_le_mul_of_nonneg_left (material_fee_le_sum (fun b=>|f b|) (fun _=>abs_nonneg _) b) nn
   have all:=weighted_jet_finite_family slot isOpen_ball regular (Subset.rfl : V⊆V) δ N cap₁ capNN per
   have whole:=weighted_jet_linear_image materialSlotAssembler (fun z b=>slot b z) isOpen_ball
@@ -654,20 +672,9 @@ theorem ReachedGaussianPartition.charged_grid_angular_integrable (order p:ℕ) (
     let U:=E₀.chargedBandPrimary R order p C par band i a d jac c
     Integrable (fun θ=>U.chartMean ob θ z) G.law₀:=by
   intro d G P U
-  have smooth:=E₀.charged_grid_angular_jets R order p C par band hh i a admitted ob maximal c hc jac 0
-  let forget:=continuousMultilinearCurryFin0 ℝ Model (ChartForm Model)
-  have atSite:Continuous (fun θ:P.commonBody=>iteratedFDeriv ℝ 0 (U.chartMean ob θ) z):=
-    smooth.comp_continuous (continuous_const.prodMk continuous_id) (fun θ=>⟨hz,mem_univ _⟩)
-  have cont : Continuous (fun θ : P.commonBody => U.chartMean ob θ z) := by
-    have h1 := forget.continuous.comp atSite
-    have heq : (fun θ : P.commonBody => forget (iteratedFDeriv ℝ 0 (U.chartMean ob θ) z)) =
-        fun θ => U.chartMean ob θ z := by
-      funext θ
-      simp only [forget, iteratedFDeriv_zero_eq_comp, Function.comp_apply, LinearIsometryEquiv.apply_symm_apply]
-    rwa [heq] at h1
-  letI:CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
-  letI:=G.law₀_finite
-  exact cont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
+  letI : IsFiniteMeasure G.law₀ := G.law₀_finite
+  exact integrable_of_continuousOn_iteratedFDeriv0 hz
+    (E₀.charged_grid_angular_jets R order p C par band hh i a admitted ob maximal c hc jac 0)
 
 /-- All material derivatives of the actual integrated grid exist in every original observing chart.
 The finite angular rule is absent from this statement. -/
@@ -685,7 +692,6 @@ theorem ReachedGaussianPartition.charged_grid_observer_regular (order p m:ℕ) (
   let sites:=physicalLatticeSites K (isCompact_closedBall _ _) step
   let loc : (Fin n → ℤ) → Model := physicalLatticeSite (n := n) (step:ℝ)
   let jac:=((step:ℝ)/d)^n
-  letI : CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
   letI : IsFiniteMeasure law:=G.law₀_finite
   apply ContDiffOn.sum (s:=Finset.univ)
   intro a _
@@ -798,7 +804,8 @@ theorem ReachedGaussianPartition.charged_grid_observer_read (order p:ℕ) (C:ℝ
       rw [(materialAmplitudePrimary V α sm).chartMean_reweight (fun _=>b) (fun _=>nn) ob θ z]
       change b*(materialAmplitudePrimary V α sm).chartMean ob θ z u v=0
       rw [materialAmplitudePrimary_mean V α sm ob maximal θ hz]
-      simp [image_eq_zero_of_notMem_tsupport dead,dz]
+      have hα : α (ob.symm z) = 0 := image_eq_zero_of_notMem_tsupport dead
+      simp [hα,dz]
     ext u v
     rw [ev ob maximal z hz]
     apply Finset.sum_eq_zero

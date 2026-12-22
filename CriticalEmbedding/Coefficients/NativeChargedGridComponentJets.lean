@@ -242,7 +242,6 @@ theorem ReachedGaussianPartition.charged_grid_angular_selection (order p N:ℕ) 
   let err:=fun (i:↥E₀.labels)(l:Fin (Fintype.card (E₀.chargedGridIndex R i step)))=>
     (atoms i).diagonal (prim i l) ob₀-(A i).continuum (G i).law₀ l b
   have reg(i l):ContDiffOn ℝ N (err i l) ob₀.target:=by
-    letI : CompactSpace (R i.val).packet.commonBody:=isCompact_iff_compactSpace.mp (G i).compactAngle
     letI: IsFiniteMeasure (G i).law₀:=(G i).law₀_finite
     have smooth:=((A i).family.atInput l b).mean_regular (G i).law₀
     change ContDiffOn ℝ N ((A i).continuum (G i).law₀ l b) ((A i).chart b).target at smooth
@@ -469,7 +468,6 @@ theorem ReachedGaussianPartition.charged_site_quadrature_regular
   let G:=E₀.gaussian R order i
   let law:=G.law₀
   let P:=(R i.val).packet
-  letI : CompactSpace P.commonBody:=isCompact_iff_compactSpace.mp G.compactAngle
   letI : IsFiniteMeasure law:=G.law₀_finite
   have hc:c∈(E₀.equation R i).domain:=(E₀.buffer i.val).2.trans inter_subset_left
     ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp key.2.property)
@@ -633,7 +631,8 @@ private theorem ReachedGaussianPartition.charged_site_angle_off
     rw [(materialAmplitudePrimary V α sm).chartMean_reweight (fun _=>gain) (fun _=>positive) ob θ z]
     change gain*(materialAmplitudePrimary V α sm).chartMean ob θ z u v=0
     rw [materialAmplitudePrimary_mean V α sm ob maximal θ hz]
-    simp [image_eq_zero_of_notMem_tsupport off,dz]
+    have hα : α (ob.symm z) = 0 := image_eq_zero_of_notMem_tsupport off
+    simp [hα,dz]
   simp [chargedAngularDifference,atoms.diagonal_eq_read,OriginalAngularAtoms.read,value]
 
 /-- Transfer the measured, per-center angular error into every original
