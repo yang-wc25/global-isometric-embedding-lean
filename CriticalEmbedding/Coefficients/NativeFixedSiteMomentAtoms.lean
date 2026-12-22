@@ -404,7 +404,10 @@ theorem ReachedGaussianPartition.fixed_site_moment_observer_error
     par band hp (admitted i key.1) b.1 (nativeSlotBasis n b.1) (nativeSlotBasis n b.2)
     degree slots N cost coord (responses i) (packets i l) w within bumps siteSmall
     (((step:ℝ)/d)^n) (pow_nonneg (div_nonneg step.property.le dd.le) _) c hc Y target k hk
-  dsimp only [atoms, ReachedGaussianPartition.fixedSiteMomentAtoms, key, c, d]
+  dsimp only [key, c, d] at actual
+  have hlaw : (E₁.gaussian R₀ order i).law₀ = nativeMomentHaar (R₀ i.val).packet.arity := rfl
+  dsimp only [atoms, ReachedGaussianPartition.fixedSiteMomentAtoms]
+  rw [hlaw]
   simpa only [(R₀ i.val).sample_eq, Subtype.eta] using actual
 
 
@@ -765,7 +768,7 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
       measurable_pi_iff.mpr (fun j => single _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
     exact tuple (meas e he)
   have bounded (e : QuarticStratumTest Key) : (leaves e).card ≤ 4 := by
-    simpa only [Finset.card_univ, Fintype.card_fin] using
+    simpa only [leaves, quarticStratumLeaves, Finset.card_univ, Fintype.card_fin] using
       (Finset.card_image_le (s := (Finset.univ : Finset (Fin 4))) (f := e.2))
   let c := Fintype.card (Option (Fin 4 → Fin 3)) * m^4
   have incidence (e : QuarticStratumTest Key) (he : e ∈ tests) (a : Key) (ha : a ∈ leaves e) :
@@ -859,13 +862,18 @@ theorem ReachedGaussianPartition.joint_fixed_moment_grids [DecidableEq L]
       dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
     have equal : zone a = (Finset.univ : Finset (Fin 2)).sigma row := by
       ext ⟨t, b⟩
-      simp only [zone, row, Finset.mem_sigma, Finset.mem_filter, Finset.mem_univ, true_and]
+      change (⟨t, b⟩ : Key) ∈ zone a ↔ (⟨t, b⟩ : Σ t, Bank t) ∈ Finset.univ.sigma row
+      rw [Finset.mem_sigma]
+      simp only [zone, row, Finset.mem_filter, Finset.mem_univ, true_and]
     have count (t:Fin 2) : ((row t).card:ℝ)≤
         ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
       grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
     apply (Nat.cast_le (α:=ℝ)).mp
     calc
-      _ = ∑t:Fin 2,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
+      _ = ∑t:Fin 2,((row t).card:ℝ) := by
+        rw [equal]
+        change (((Finset.univ : Finset (Fin 2)).sigma row).card : ℝ) = _
+        rw [Finset.card_sigma, Nat.cast_sum]
       _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
       _ ≤ (m:ℝ) := Nat.le_ceil _
   refine ⟨bound,?_⟩

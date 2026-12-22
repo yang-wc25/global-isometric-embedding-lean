@@ -449,8 +449,11 @@ theorem material_chart_normal_second
     rw [ranges]
   refine ⟨normal,?_⟩
   intro u v
+  have hproj_sub : ∀ (K₁ K₂ : Submodule ℝ PacketTarget) (_ : K₁ = K₂) (w : PacketTarget),
+      K₁.starProjection w = K₂.starProjection w := by
+    intro K₁ K₂ hK w; subst hK; rfl
   have hproj : ∀ w, (firstJetNormal (fderiv ℝ f z)).starProjection w =
-      (firstJetNormal (fderiv ℝ g (back z))).starProjection w := fun w => by cases normal; rfl
+      (firstJetNormal (fderiv ℝ g (back z))).starProjection w := hproj_sub _ _ normal
   change (firstJetNormal (fderiv ℝ f z)).starProjection (fderiv ℝ (fderiv ℝ f) z u v)=_
   rw [hproj,forward.2 u v,map_add]
   have tangent (a:Model):
@@ -696,8 +699,10 @@ theorem ReachedGaussianPartition.charged_material_grid_source_at_reference {q₁
         have positive:=posWeight.trans_le (fastest l hl)
         have ratio:=((div_le_one positive).mpr (fastest l hl))
         have cov:‖ξ l‖≤value*T:=by
+          have h1 := ((jets l hl).2 c center).1
+          dsimp only at h1
           change ‖chargedObservedFrequency site.chart geometry other (site.chart o) c l‖≤value*T
-          rw [←((jets l hl).2 c center).1]
+          rw [←h1]
           exact firstJet l hl c center
         rw [norm_smul,Real.norm_eq_abs,abs_mul,abs_of_nonneg (div_nonneg posWeight.le positive.le)]
         exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) ratio) cov (norm_nonneg _) (abs_nonneg _)
@@ -929,8 +934,10 @@ theorem ReachedGaussianPartition.charged_material_grid_source_with_wavelengths {
         have positive:=posWeight.trans_le (fastest l hl)
         have ratio:=((div_le_one positive).mpr (fastest l hl))
         have cov:‖ξ l‖≤value*T:=by
+          have h1 := ((jets l hl).2 c center).1
+          dsimp only at h1
           change ‖chargedObservedFrequency site.chart geometry other (site.chart o) c l‖≤value*T
-          rw [←((jets l hl).2 c center).1]
+          rw [←h1]
           exact firstJet l hl c center
         rw [norm_smul,Real.norm_eq_abs,abs_mul,abs_of_nonneg (div_nonneg posWeight.le positive.le)]
         exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) ratio) cov (norm_nonneg _) (abs_nonneg _)
