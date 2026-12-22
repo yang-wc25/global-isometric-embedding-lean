@@ -827,7 +827,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       (iteratedFDeriv ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (u, p))
       (fun _ : Fin q => swapCLM)
     have hP : (∏ _i : Fin q, ‖swapCLM‖) ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hSwapNorm)
+      Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => hSwapNorm)
     have hBd := h1.2.2 q hqData (u, p) hMem
     rw [one_pow, one_mul] at hBd
     exact (hOp.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans hBd
