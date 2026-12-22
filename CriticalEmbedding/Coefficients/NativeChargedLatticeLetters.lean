@@ -55,7 +55,7 @@ private local instance nativeMark_haar (k : ℕ) :
 
 private local instance nativeRadialLaw_volume_haar (k : ℕ) :
     (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
-  (nativeMark_volume_haar k).prod inferInstance
+  nativeRadialLaw_haar _
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -79,11 +79,11 @@ section FixedSiteMomentPacket
 
 variable (R₀:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
     (fun _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ k=>nativeSamplingUnitBall k) r xm)
-    (E₁:ReachedGaussianPartition R₀)
+    (E₁:ReachedGaussianPartition (H:=H) (law:=fun _ _ k=>(volume:Measure (NativeMarkSource 96 k))) (body:=fun _ _ k=>nativeSamplingUnitBall k) R₀)
 variable (Rᵣ:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
     (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
     (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) r xm)
-    (Eᵣ:ReachedGaussianPartition Rᵣ)
+    (Eᵣ:ReachedGaussianPartition (H:=H) (law:=fun _=>nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k)))) (body:=fun _=>nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) Rᵣ)
 
 /-- At an occupied cell the footprint gives two distinct distances.
 One is to the center of the flight room and the other is to the

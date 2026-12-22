@@ -295,10 +295,11 @@ theorem ChargedPhaseLayout.band_word_determinant {F₁ BIdx : Type*} [NormedAddC
     apply Finset.sum_congr rfl
     intro l hl
     obtain ⟨a,_,equal⟩:=Finset.mem_image.mp (inRegister hl)
-    have live : wave l=d^2 := by
+    have live : chargedWaveRegister U.weight.count d later l = d^2 := by
       rw [←equal]
-      simp only [wave,chargedWaveRegister,if_pos a.isLt]
+      simp only [chargedWaveRegister,if_pos a.isLt]
     rw [live,smul_smul,mul_comm]
+    dsimp only [ob]
   refine ⟨scaled,?_⟩
   let A : Matrix BIdx BIdx ℝ := fun i l=>coordinatePencilOperator tensor V (ContinuousLinearMap.id ℝ S)
     (dual l) (patch.kernel.inclusion z (kernel i))
@@ -376,7 +377,7 @@ theorem ReachedGaussianPartition.sampled_on_charged_flight
     intro y hy
     have target:y∈e.target:=old.target (old.marked hy)
     have hit:=inner.2 (e.symm y) (supported (Set.mem_image_of_mem _ hy))
-    have small:dist y (R i.val).center≤4*(w:ℝ):=by simpa only [e.right_inv target] using hit.2
+    have small:dist y (R i.val).center≤4*(w:ℝ):=by simpa only [e,(site.chart (owner i.val)).right_inv target] using hit.2
     exact Metric.mem_closedBall.mpr (small.trans (by linarith [w.property]))
   let newData:SampledGaussianMaterial e K g₁ g₂ (extn.phase ∘ (e.symm:Model→M)) lam₀ N:=
     { center:=old.center, frequency:=old.frequency, spatial:=old.spatial, width:=old.width
@@ -685,7 +686,8 @@ theorem ReachedGaussianPartition.charged_buffered_palette_letter [DecidableEq L]
     inOwn inObserver (obs.map_target seen.1) step₀
   have jump₁:dist (own (obs.symm z)) (own (obs.symm y))≤4*(w:ℝ):=by
     have bound:A*dist z y≤4*(w:ℝ):=(mul_le_mul_of_nonneg_left d ((by norm_num : (0:ℝ)≤1).trans hA)).trans mesh
-    exact jump.trans (by simpa only [obs.right_inv visible.1,obs.right_inv seen.1] using bound)
+    have hobs : site.atlas.nativeCharts site.center site.scale o = obs := rfl
+    exact jump.trans (by rw [hobs,obs.right_inv visible.1,obs.right_inv seen.1]; exact bound)
   have inEight:dist (own (obs.symm z)) (R i.val).center≤E₀.width i.val:=by
     have tri:=dist_triangle (own (obs.symm z)) (own (obs.symm y)) (R i.val).center
     exact (show dist (own (obs.symm z)) (R i.val).center≤8*(w:ℝ) by linarith).trans (wide i)

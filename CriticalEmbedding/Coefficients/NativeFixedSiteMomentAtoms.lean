@@ -54,67 +54,12 @@ private local instance nativeMark_haar (k : ℕ) :
 
 private local instance nativeRadialLaw_volume_haar (k : ℕ) :
     (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
-  (nativeMark_volume_haar k).prod inferInstance
+  nativeRadialLaw_haar _
 
-variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
-  [CompactSpace M]
+section SlotHelpers
+
+variable {n : ℕ}
 local notation "Model" => CriticalEmbedding.E n
-local notation "IM" => 𝓘(ℝ, Model)
-local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
-local notation "Target" => CriticalEmbedding.E (criticalDim n)
-
-section ReachedPhysicalCoefficients
-
-variable {L : Type*} [Fintype L] {h : ℕ}
-  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M→L}
-  {tensor : S≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {metric : S≃L[ℝ] StrongDual ℝ S} {H : L→Type*}
-  {law : ∀ i,H i→∀ k,Measure (NativeMarkSource 96 k)} {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}
-  (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
-  (E₀ : ReachedGaussianPartition R)
-
-section FixedSiteMomentPacket
-
-variable (R₀:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
-    (fun _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ k=>nativeSamplingUnitBall k) r xm)
-    (E₁:ReachedGaussianPartition R₀)
-
-/-- The selected polynomial rule is an atom table for precisely the Haar law used by
-the original Gaussian sheet, including its total mass. -/
-abbrev ReachedGaussianPartition.fixedSiteMomentAtoms (order degree slots:ℕ) (i:↥E₁.labels)
-    (P:NativeFixedMomentPacket (R₀ i.val).packet.arity degree slots) :
-    OriginalAngularAtoms (E₁.gaussian R₀ order i).law₀ := P.atoms
-
-/-- The early coefficient for two named cotangent slots, before choosing a
-room, a point of the lattice or the angles at that point. -/
-def physicalMomentBasisFee (degree N:ℕ) (rate value ν amplitude mass cost coord:ℝ)
-    (positive:0<rate) (hν:0<ν) (b:Fin n×Fin n) : ℝ :=
-  let u:=nativeSlotBasis n b.1
-  let v:=nativeSlotBasis n b.2
-  let scale:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*amplitude*amplitude)
-  ∑s:Fin 4,2^N*scale*(∑k:Fin (N+1),|groundAngularSlotFee rate value positive ν hν
-    b.1 (maskedMomentSlot u v s) degree k.val mass (max 1 mass) cost coord|)
-
-/-- The joint angular and spatial error uses the original atlas and an upper bound for the occupied sheets. -/
-def physicalMomentObserverFee {L₀:Type*} [Fintype L₀] (base:BufferedScalarAtlas L₀ n M)
-    (geometry:MixedPriceGeometry base) (p N degree count:ℕ) (rate value ν mass cost coord:ℝ)
-    (positive:0<rate) (hν:0<ν) (fees:ℕ→ℝ×ℝ) : ℝ :=
-  let amp:=materialNativeAmplitudePrice base geometry (N+1)
-  let A:=(compact_material_native_transition_price base.chart base.smoothChart geometry.window
-    (fun l=>(geometry.closed l).isCompact) geometry.inside (N+1)).choose
-  let lattice:=(exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose
-  let basisFee:=physicalMomentBasisFee degree N rate value ν amp mass cost coord positive hν
-  let localFee:=physicalDensityPolynomialFee p 0 fees*(‖materialSlotAssembler (n:=n)‖*∑b:Fin n×Fin n,|basisFee b|)
-  (physicalMaterialOverlap (n:=n) M L₀:ℝ)*(materialTensorPullbackPrice N A*((count:ℝ)*localFee*lattice))
-
-def physicalMomentPairFee {L₀:Type*} [Fintype L₀] (base:BufferedScalarAtlas L₀ n M)
-    (geometry:MixedPriceGeometry base) (p N degree count:ℕ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
-    (rate value mass cost coord:ℝ) (positive:0<rate) (fees:ℕ→ℝ×ℝ) : ℝ :=
-  let fee:=fun x (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)=>
-    physicalMomentObserverFee base geometry p N degree count rate value (2*par.β/x) mass cost coord
-      positive (physical_band_radius par band).1 fees
-  max 1 (max (fee _ (Or.inl rfl)) (fee _ (Or.inr rfl)))
 
 private theorem frozen_slot_price_mono (degree k:ℕ) (rate value ν μ gain mass cost coord:ℝ)
     (positive:0<rate) (hν:0<ν) (test:Fin n) (s:(Model×Model)⊕Option Model)
@@ -125,7 +70,7 @@ private theorem frozen_slot_price_mono (degree k:ℕ) (rate value ν μ gain mas
   have fact (a b:ℝ):groundAngularSlotFee rate value positive ν hν test s degree k a b cost coord=a*b*base:=by
     dsimp only [base,groundAngularSlotFee]
     ring
-  rw [fact μ gain,fact mass (max 1 mass),abs_mul,abs_mul,
+  rw [fact μ gain,fact mass (max 1 mass),abs_mul (μ*gain),abs_mul (mass*max 1 mass),
     abs_of_nonneg (mul_nonneg μpos gainPos),abs_of_nonneg (mul_nonneg (μpos.trans μle)
       (zero_le_one.trans (le_max_left _ _)))]
   exact mul_le_mul_of_nonneg_right (mul_le_mul μle gainLe gainPos (μpos.trans μle)) (abs_nonneg _)
@@ -158,6 +103,56 @@ private theorem angular_norm_from_slots (F:Model→ChartForm Model) (U:Set Model
   rw [combine] at all
   intro k hk
   exact (all.2 k hk z (mem_singleton z)).trans_eq (by dsimp only [B];ring)
+
+end SlotHelpers
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
+  [CompactSpace M]
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ, Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+
+section ReachedPhysicalCoefficients
+
+variable {L : Type*} [Fintype L] {h : ℕ}
+  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M→L}
+  {tensor : S≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {metric : S≃L[ℝ] StrongDual ℝ S} {H : L→Type*}
+  {law : ∀ i,H i→∀ k,Measure (NativeMarkSource 96 k)} {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}
+  (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
+  (E₀ : ReachedGaussianPartition R)
+
+/-- The early coefficient for two named cotangent slots, before choosing a
+room, a point of the lattice or the angles at that point. -/
+def physicalMomentBasisFee (degree N:ℕ) (rate value ν amplitude mass cost coord:ℝ)
+    (positive:0<rate) (hν:0<ν) (b:Fin n×Fin n) : ℝ :=
+  let u:=nativeSlotBasis n b.1
+  let v:=nativeSlotBasis n b.2
+  let scale:=(max 1 (max ‖u‖ ‖v‖))^2*(2^N*amplitude*amplitude)
+  ∑s:Fin 4,2^N*scale*(∑k:Fin (N+1),|groundAngularSlotFee rate value positive ν hν
+    b.1 (maskedMomentSlot u v s) degree k.val mass (max 1 mass) cost coord|)
+
+/-- The joint angular and spatial error uses the original atlas and an upper bound for the occupied sheets. -/
+def physicalMomentObserverFee {L₀:Type*} [Fintype L₀] (base:BufferedScalarAtlas L₀ n M)
+    (geometry:MixedPriceGeometry base) (p N degree count:ℕ) (rate value ν mass cost coord:ℝ)
+    (positive:0<rate) (hν:0<ν) (fees:ℕ→ℝ×ℝ) : ℝ :=
+  let amp:=materialNativeAmplitudePrice base geometry (N+1)
+  let A:=(compact_material_native_transition_price base.chart base.smoothChart geometry.window
+    (fun l=>(geometry.closed l).isCompact) geometry.inside (N+1)).choose
+  let lattice:=(exists_original_physical_gaussian_lattice_mass n (rate/2) (half_pos positive)).choose
+  let basisFee:=physicalMomentBasisFee degree N rate value ν amp mass cost coord positive hν
+  let localFee:=physicalDensityPolynomialFee p 0 fees*(‖materialSlotAssembler (n:=n)‖*∑b:Fin n×Fin n,|basisFee b|)
+  (physicalMaterialOverlap (n:=n) M L₀:ℝ)*(materialTensorPullbackPrice N A*((count:ℝ)*localFee*lattice))
+
+def physicalMomentPairFee {L₀:Type*} [Fintype L₀] (base:BufferedScalarAtlas L₀ n M)
+    (geometry:MixedPriceGeometry base) (p N degree count:ℕ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    (rate value mass cost coord:ℝ) (positive:0<rate) (fees:ℕ→ℝ×ℝ) : ℝ :=
+  let fee:=fun x (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)=>
+    physicalMomentObserverFee base geometry p N degree count rate value (2*par.β/x) mass cost coord
+      positive (physical_band_radius par band).1 fees
+  max 1 (max (fee _ (Or.inl rfl)) (fee _ (Or.inr rfl)))
 
 /-- For any separately corrected rule at each actual lattice site, the complete
 observed angular error is bounded by the original angular radius to the prescribed
@@ -316,6 +311,20 @@ theorem ReachedGaussianPartition.observer_moment_price_from_charged_sites
     (mul_nonneg (pow_nonneg rr _) priceNN) atoms each
   intro o
   simpa only [total,mul_assoc,mul_comm,mul_left_comm] using totalBound o
+
+section FixedSiteMomentPacket
+
+variable (R₀:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
+    (fun _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ k=>nativeSamplingUnitBall k) r xm)
+    (E₁:ReachedGaussianPartition (H:=H)
+      (law:=fun _ _ k=>(volume:Measure (NativeMarkSource 96 k)))
+      (body:=fun _ _ k=>nativeSamplingUnitBall k) R₀)
+
+/-- The selected polynomial rule is an atom table for precisely the Haar law used by
+the original Gaussian sheet, including its total mass. -/
+abbrev ReachedGaussianPartition.fixedSiteMomentAtoms (order degree slots:ℕ) (i:↥E₁.labels)
+    (P:NativeFixedMomentPacket (R₀ i.val).packet.arity degree slots) :
+    OriginalAngularAtoms (E₁.gaussian R₀ order i).law₀ := P.atoms
 
 theorem ReachedGaussianPartition.fixed_site_moment_observer_error
     (order p N J degree slots count:ℕ) (fit:p≤J) (C:ℝ) {stage:ℕ}
@@ -680,7 +689,8 @@ private theorem incident_quartic_stratum_tests {Key : Type*} [Fintype Key]
   have inj : Function.Injective encode := by
     intro e f eqn
     apply Subtype.ext
-    refine Prod.ext (congrArg Prod.fst eqn) ?_
+    have h1 := congrArg Prod.fst eqn
+    refine Prod.ext h1 ?_
     funext k
     exact congrArg (fun v : Option (Fin 4 → Fin 3) × (Fin 4 → ↥(zone a)) => (v.2 k).val) eqn
   simpa only [Fintype.card_coe, Fintype.card_prod, Fintype.card_fun, Fintype.card_fin] using
@@ -697,18 +707,18 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
     (bad : (e : QuarticStratumTest Key) → Set ((j : Fin 4) → Θ (e.2 j)))
     (meas : ∀ e ∈ tests, MeasurableSet (bad e)) (p : ℝ)
     (marginal : ∀ e ∈ tests, (Measure.pi law).real
-      {ω | (fun j => ω (e.2 j)) ∈ bad e} ≤ p)
+      {ω₀ | (fun j => ω₀ (e.2 j)) ∈ bad e} ≤ p)
     (small : Real.exp 1 * p *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * m^4) : ℕ) + 1 : ℝ) < 1) :
-    ∃ ω : (a : Key) → Θ a, ∀ e ∈ tests, (fun j => ω (e.2 j)) ∉ bad e := by
+    ∃ ω₀ : (a : Key) → Θ a, ∀ e ∈ tests, (fun j => ω₀ (e.2 j)) ∉ bad e := by
   classical
   let Ω := (a : Key) → Θ a
   let mu := Measure.pi law
   let source (a : Key) : MeasurableSpace Ω :=
-    MeasurableSpace.comap (fun ω : Ω => ω a) inferInstance
+    MeasurableSpace.comap (fun ω₀ : Ω => ω₀ a) inferInstance
   let leaves := @quarticStratumLeaves Key
   let hits (a : Key) := tests.filter (fun e => a ∈ leaves e)
-  let A (e : QuarticStratumTest Key) : Set Ω := {ω | (fun j => ω (e.2 j)) ∈ bad e}
+  let A (e : QuarticStratumTest Key) : Set Ω := {ω₀ | (fun j => ω₀ (e.2 j)) ∈ bad e}
   have sourceMeas (a : Key) : source a ≤ inferInstance :=
     (measurable_iff_comap_le.mp (measurable_pi_apply a))
   have independent : ProbabilityTheory.iIndep source mu :=
@@ -719,10 +729,10 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
       MeasurableSet[⨆ a ∈ (leaves e : Set Key), source a] (A e) := by
     let Z := ⨆ a ∈ (leaves e : Set Key), source a
     have single (a : Key) (ha : a ∈ leaves e) :
-        @Measurable Ω (Θ a) Z inferInstance (fun ω => ω a) :=
+        @Measurable Ω (Θ a) Z inferInstance (fun ω₀ => ω₀ a) :=
       measurable_iff_comap_le.mpr (le_iSup₂_of_le a ha le_rfl)
     have tuple : @Measurable Ω ((j : Fin 4) → Θ (e.2 j)) Z inferInstance
-        (fun ω j => ω (e.2 j)) :=
+        (fun ω₀ j => ω₀ (e.2 j)) :=
       measurable_pi_iff.mpr (fun j => single _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
     exact tuple (meas e he)
   have bounded (e : QuarticStratumTest Key) : (leaves e).card ≤ 4 := by
@@ -741,8 +751,8 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
     intro zero
     rw [MeasureTheory.measureReal_def, zero, ENNReal.toReal_zero] at mass
     exact (not_le_of_gt (Real.exp_pos _)) mass
-  obtain ⟨ω, good⟩ := nonempty_of_measure_ne_zero nz
-  exact ⟨ω, fun e he => (Set.mem_iInter₂.mp good) e he⟩
+  obtain ⟨ω₀, good⟩ := nonempty_of_measure_ne_zero nz
+  exact ⟨ω₀, fun e he => (Set.mem_iInter₂.mp good) e he⟩
 
 /-- Normalize the original joint Haar measure on one of its chosen open strata. -/
 noncomputable def nativeMomentStratumLaw {k : ℕ} (arity : Fin k → ℕ)
@@ -793,7 +803,7 @@ theorem ReachedGaussianPartition.joint_fixed_moment_grids [DecidableEq L]
       let law:=fun a:Key=>nativeMomentStratumLaw (R₀ a.2.1.val).packet.arity (windows a)
       ∀ (bad:(e:QuarticStratumTest Key)→Set ((j:Fin 4)→↥(windows (e.2 j)))),
         (∀e∈tests,MeasurableSet (bad e)) → ∀ p:ℝ,
-        (∀e∈tests,(Measure.pi law).real {ω|(fun j=>ω (e.2 j))∈bad e}≤p) →
+        (∀e∈tests,(Measure.pi law).real {ω₀|(fun j=>ω₀ (e.2 j))∈bad e}≤p) →
         Real.exp 1*p*((4*(Fintype.card (Option (Fin 4→Fin 3))*m^4):ℕ)+1:ℝ)<1 →
         ∃packet:∀t:Fin 2,∀v:Sites t,NativeFixedMomentPacket (R₀ v.1.val).packet.arity degree slots,
           ∃raw:∀a:Key,↥(windows a),
