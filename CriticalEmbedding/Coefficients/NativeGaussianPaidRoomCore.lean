@@ -290,6 +290,31 @@ theorem paid_room_combine_core_eq
   exact paid_room_combine_core strip hstrip w0 proj y hit hopen F reg opReg h0 hsmooth j
     V opV atV inReg hball hschur hbounds hjets hassemble mkGoal
 
+theorem paid_room_neighborhood_core_eq
+    {E Y W I : Type*}
+    [nE : NormedAddCommGroup E] [NormedSpace ℝ E]
+    (tE : TopologicalSpace E) (htE : tE = nE.toUniformSpace.toTopologicalSpace)
+    [lcE : @LocallyCompactSpace E tE]
+    [Fintype I] [TopologicalSpace Y] [TopologicalSpace W]
+    (strip : W → E) (hstrip : @Continuous W E _ tE strip) (w0 : W)
+    (proj : W → Y) (y : Y) (hit : proj w0 = y)
+    (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
+    (F : E → I → CubicStructuredTarget)
+    (reg : Set E) (opReg : @IsOpen E tE reg) (h0 : strip w0 ∈ reg)
+    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : I)
+    (V : Set E) (opV : @IsOpen E tE V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg)
+    (hball : ∃ (v : Fin 96 → ℝ) (r : ℝ), 0 < r ∧ Metric.closedBall (F (strip w0) j) r ⊆ gaussianSuccessWindow v) :
+    ∃ (O : Set Y) (K : Set E) (v : Fin 96 → ℝ) (r : ℝ),
+      IsOpen O ∧ y ∈ O ∧ 0 < r ∧ @IsCompact E tE K ∧ K ⊆ reg ∧
+      (∀ w ∈ K, w ∈ V ∧ ∀ a₀ : ℝ, Metric.closedBall (F w j) (min a₀ (r / 2)) ⊆ gaussianSuccessWindow v) ∧
+      (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') := by
+  subst htE
+  obtain ⟨v, r, hr, all⟩ := hball
+  obtain ⟨O, K, op, member, kc, ks, inside, cover⟩ :=
+    paid_room_contDiff_core strip hstrip w0 proj y hit hopen F reg opReg h0 hsmooth j V opV atV inReg hr
+  exact ⟨O, K, v, r, op, member, hr, kc, ks,
+    fun w hw => ⟨(inside w hw).1, fun a₀ => paid_room_ball_transfer all (inside w hw).2⟩, cover⟩
+
 end PaidRoomCore
 
 private local instance compactAngle : CompactSpace Real.Angle := by
