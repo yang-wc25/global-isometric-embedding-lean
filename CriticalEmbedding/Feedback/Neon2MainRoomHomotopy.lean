@@ -42,6 +42,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -72,32 +73,25 @@ open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
-private abbrev rmhMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmhMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmhMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-private abbrev rmhMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rmhMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := rmhMapNorm A B
-  infer_instance
-
-attribute [local instance 2300] rmhMapNorm rmhMapSeminorm rmhMapSpace rmhMapOpNorm rmhMapTopology
-
 local notation "Pos" => {s : ℝ // 0 < s}
+
+private lemma iteratedFDeriv_comp_clm_right_at
+    {E₁ E₂ F : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (L : E₁ →L[ℝ] E₂) {f : E₂ → F} {x : E₁} {k : ℕ}
+    (hf : ContDiffAt ℝ k f (L x)) :
+    iteratedFDeriv ℝ k (f ∘ L) x =
+      (iteratedFDeriv ℝ k f (L x)).compContinuousLinearMap (fun _ : Fin k => L) := by
+  obtain ⟨nbhd, nearby, reg⟩ := hf.contDiffOn (m := (k : ℕ∞ω)) le_rfl (by simp)
+  obtain ⟨O, hO, openO, pointO⟩ := _root_.mem_nhds_iff.mp nearby
+  have openU : IsOpen (L ⁻¹' O) := openO.preimage L.continuous
+  have pointU : x ∈ L ⁻¹' O := pointO
+  have chain := L.iteratedFDerivWithin_comp_right (reg.mono hO) openO.uniqueDiffOn
+    openU.uniqueDiffOn pointO (i := k) le_rfl
+  rwa [iteratedFDerivWithin_of_isOpen k openU pointU,
+    iteratedFDerivWithin_of_isOpen k openO pointO] at chain
 
 /-! ## Section 1: Pure-Monomial Flattened Homotopy Path from `exists_markedReceiverRow_taylorCoeff_jet_bound` -/
 
@@ -116,7 +110,7 @@ private lemma jetBudget_prodMk {E_dom V₁ V₂ : Type*}
   have hAt : ContDiffAt ℝ k (fun y => (f₁ y, f₂ y)) x := (hSm.contDiffAt (opΩ.mem_nhds (hZΩ hx))).of_le (by exact_mod_cast hk)
   have hNorm : ‖iteratedFDeriv ℝ k (fun y => (f₁ y, f₂ y)) x‖ ≤
       max ‖iteratedFDeriv ℝ k f₁ x‖ ‖iteratedFDeriv ℝ k f₂ x‖ := by
-    refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun m => ?_
+    refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun m => ?_
     have hE1 : (iteratedFDeriv ℝ k (fun y => (f₁ y, f₂ y)) x m).1 = iteratedFDeriv ℝ k f₁ x m := by
       have hC := (ContinuousLinearMap.fst ℝ V₁ V₂).iteratedFDeriv_comp_left hAt (i := k) le_rfl
       exact (congrArg (fun M : E_dom [×k]→L[ℝ] V₁ => M m) hC).symm
@@ -148,7 +142,7 @@ private lemma jetBudget_pi {E_dom V : Type*} {I : Type*} [Fintype I]
   refine ⟨hSm, hM, fun k hk x hx => ?_⟩
   have hAt : ContDiffAt ℝ k (fun y i => f i y) x := (hSm.contDiffAt (opΩ.mem_nhds (hZΩ hx))).of_le (by exact_mod_cast hk)
   have hNorm : ‖iteratedFDeriv ℝ k (fun y i => f i y) x‖ ≤ M / (w : ℝ) ^ k := by
-    refine ContinuousMultilinearMap.opNorm_le_bound _ (div_nonneg hM (pow_nonneg w.property.le k)) fun m => ?_
+    refine ContinuousMultilinearMap.opNorm_le_bound (div_nonneg hM (pow_nonneg w.property.le k)) fun m => ?_
     rw [pi_norm_le_iff_of_nonneg (mul_nonneg (div_nonneg hM (pow_nonneg w.property.le k))
       (Finset.prod_nonneg fun _ _ => norm_nonneg _))]
     intro i
@@ -271,7 +265,7 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
     have hAtShift : ContDiffAt ℝ j (fun w : E n × Ang => f (q₀ + w)) (L_x 0) := by
       rw [map_zero]
       exact hAt.comp 0 (by simpa only [add_zero] using (contDiff_const.add contDiff_id).contDiffAt)
-    rw [L_x.iteratedFDeriv_comp_right hAtShift (0 : E n) (i := j) le_rfl, map_zero,
+    rw [iteratedFDeriv_comp_clm_right_at L_x (k := j) hAtShift, map_zero,
       iteratedFDeriv_comp_add_left, add_zero]
   rw [hD0, hCLM]
   have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
@@ -822,12 +816,12 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
     have hAt : ContDiffAt ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (swapCLM (p, u)) :=
       (h1.1.contDiffAt (opΩu'.mem_nhds hMem)).of_le (by exact_mod_cast hqData)
     change ‖iteratedFDeriv ℝ q ((fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) ∘ swapCLM) (p, u)‖ ≤ L_loc
-    rw [swapCLM.iteratedFDeriv_comp_right hAt (p, u) (i := q) le_rfl]
+    rw [iteratedFDeriv_comp_clm_right_at swapCLM (k := q) hAt]
     have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
       (iteratedFDeriv ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (u, p))
       (fun _ : Fin q => swapCLM)
     have hP : (∏ _i : Fin q, ‖swapCLM‖) ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hSwapNorm)
+      Finset.prod_le_one₀ (fun _ _ => norm_nonneg _) (fun _ _ => hSwapNorm)
     have hBd := h1.2.2 q hqData (u, p) hMem
     rw [one_pow, one_mul] at hBd
     exact (hOp.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans hBd
@@ -947,7 +941,7 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
                   refine Finset.sum_le_sum fun r _ => ?_
                   rw [norm_mul]
                   have hXr : ‖(X r * p j).coeff e‖ ≤ M_fs := by
-                    rw [X_eq_monomial, coeff_monomial_mul']
+                    rw [MvPolynomial.X, coeff_monomial_mul']
                     split_ifs with hle
                     · rw [one_mul]; exact hCoeffLe (p j) hDeg hCut _
                     · rw [norm_zero]; exact hMfs
@@ -1297,33 +1291,6 @@ theorem canonical_transport_outer_metric_jet_at_v
   have hTot := ForcingJet.add opO hInside hPrinc (ForcingJet.scale opO hInside 2 hAppl)
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hTot
   exact ForcingJet.congr opO hInside hTot (fun _ _ => rfl)
-
-private lemma exists_stageA_pad_cutoff {n : ℕ} (χ : E n → ℝ) (compactχ : HasCompactSupport χ) :
-    ∃ R_pad : ℝ, 0 < R_pad ∧ ∃ η_pad : E n → ℝ,
-      ContDiff ℝ ∞ η_pad ∧ HasCompactSupport η_pad ∧
-      (∀ y ∈ tsupport χ, η_pad y = 1) ∧
-      tsupport η_pad ⊆ closedBall (0 : E n) R_pad := by
-  obtain ⟨R, hRsub⟩ := compactχ.isBounded.subset_ball (0 : E n)
-  let R_pad : ℝ := max 1 (2 * max 1 R)
-  have hRpadPos : 0 < R_pad := by dsimp only [R_pad]; positivity
-  have hClSub : closure (ball (0 : E n) (R_pad / 2)) ⊆ ball (0 : E n) R_pad := by
-    intro y hy
-    have h1 : y ∈ closedBall (0 : E n) (R_pad / 2) := closure_ball_subset_closedBall hy
-    rw [mem_closedBall] at h1; rw [mem_ball]; linarith only [h1, hRpadPos]
-  obtain ⟨η_pad, hηSm, _, hηSupp, hηOne⟩ :=
-    exists_contDiff_support_eq_eq_one_iff (n := (⊤ : ℕ∞)) isOpen_ball isClosed_closure hClSub
-  have hTsupp : tsupport η_pad ⊆ closedBall (0 : E n) R_pad := by
-    rw [tsupport, hηSupp]; exact closure_ball_subset_closedBall
-  have hComp : HasCompactSupport η_pad :=
-    (isCompact_closedBall (0 : E n) R_pad).of_isClosed_subset isClosed_tsupport hTsupp
-  have hOne : ∀ y ∈ tsupport χ, η_pad y = 1 := fun y hy => by
-    have hlt : dist y 0 < R_pad / 2 := by
-      have h1 : dist y 0 < R := hRsub hy
-      have h2 : R ≤ max 1 R := le_max_right 1 R
-      have h3 : 2 * max 1 R ≤ R_pad := le_max_right 1 _
-      linarith only [h1, h2, h3]
-    exact (hηOne y).mp (subset_closure (mem_ball.mpr hlt))
-  exact ⟨R_pad, hRpadPos, η_pad, hηSm, hComp, hOne, hTsupp⟩
 
 private lemma primaryCutoffBody_subset_closedBall {n : ℕ} {η : E n → ℝ} {R : ℝ} (hR : 0 ≤ R)
     (hTsupp : tsupport η ⊆ closedBall (0 : E n) R) (z : E n) (d cut : Pos) :

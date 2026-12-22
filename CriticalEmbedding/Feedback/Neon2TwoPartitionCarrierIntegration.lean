@@ -457,7 +457,7 @@ theorem twoPartition_left_enlarged_support_anchor
   have d : dist z y ≤ ((n : ℝ) + 1) * (b : ℝ) + R_hit := by
     have fromZ : dist z c₀ ≤ ((n : ℝ) + 1) * (b : ℝ) :=
       (Metric.mem_closedBall.mp inBall).trans
-        (mul_le_mul_of_nonneg_right (add_le_add_right lower 1) b.property.le)
+        (mul_le_mul_of_nonneg_right (add_le_add lower le_rfl) b.property.le)
     have htri := dist_triangle z c₀ y
     rw [dist_comm c₀ y] at htri
     linarith only [htri, fromZ, fromY]
@@ -677,7 +677,7 @@ theorem twoPartition_right_letter_support_anchor
   have d : dist z y ≤ ((n : ℝ) + 1) * (b : ℝ) + R_hit := by
     have fromZ : dist z c₀ ≤ ((n : ℝ) + 1) * (b : ℝ) :=
       (Metric.mem_closedBall.mp inBall).trans
-        (mul_le_mul_of_nonneg_right (add_le_add_right lower 1) b.property.le)
+        (mul_le_mul_of_nonneg_right (add_le_add lower le_rfl) b.property.le)
     have htri := dist_triangle z c₀ y
     rw [dist_comm c₀ y] at htri
     linarith only [htri, fromZ, fromY]
@@ -1177,7 +1177,7 @@ theorem twoPartition_material_grid_source
   refine ⟨identity, ⟨{
     domain := domain, openDomain := opened, readingDomain := inside,
     frame := frame, strength := strength, referenceBasis := e, nominal := reference,
-    angleBound := (add_le_add_right ((complexBound _).trans refNorm) 1).trans angles,
+    angleBound := (add_le_add ((complexBound _).trans refNorm) le_rfl).trans angles,
     centerCost := ?_, spectrum := gap, fastest := fastest,
     phaseSmooth := fun l hl => (jets l hl).1.mono target,
     phaseFirst := fun z hz l hl => (firstJet l hl z hz).trans first,
@@ -1797,7 +1797,7 @@ theorem twoPartition_grid_det_from_first_center
     roomCenter (8 * w₀) hBallWin (hBallWin.trans hWinDom) y hy z target inChart hBackZ forward backward
     (move.trans small) oldBasis gridBasis ξ η cap₁ cap₂ Δ
   apply read
-  exact (mul_le_mul_of_nonneg_left (add_le_add_right (add_le_add_left move _) _) (zero_le_one.trans hV)).trans gap
+  exact (mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl move) le_rfl) (zero_le_one.trans hV)).trans gap
 
 private theorem twoPartition_chart_jacobian_right_inverse {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]

@@ -2342,7 +2342,7 @@ theorem exists_twoPartition_sampling_entry {n stage : ℕ}
       _ ≤ 1 / 4 := reserve
   apply lt_of_le_of_lt _ (by norm_num : (1 / 4 : ℝ) < 1)
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le pNN)).trans spend
-  simpa only [add_comm] using add_le_add_right neighbor 1
+  simpa only [add_comm] using add_le_add neighbor (le_refl (1 : ℝ))
 
 /-- **Calibrated Two-Partition Cluster Entry (matching `calibrated_quartic_cluster_entry`)**:
 Combines `calibratedSpatialMomentGaussianSeedCosts` parameter invariance, `h ^ (par.η / 2) < ε₀`,

@@ -31,6 +31,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -440,7 +441,9 @@ theorem room_sheet_trace_cell_data
       (src.chart (1, cell.angle pt)) (cell.right pt) (cell.left pt)
     have hCellScale := nativePhysicalPair_smul_freq j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
       (α := α) (src.chart (1, cell.angle pt)) (cell.right pt) (cell.left pt)
-    have hphys_r := (R.packet.original (labels j_p)).angular.physical _ ((R.packet.original (labels j_p)).inside x hxWin θ_u)
+    have hphys_r := (R.packet.original (labels j_p)).angular.physical
+      (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val)
+      ((R.packet.original (labels j_p)).inside x hxWin θ_u)
     have hH_r : (R.packet.original (labels j_p)).angular.hessian (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) =
         α • cell.hessian pt :=
       (congrArg Prod.snd hpair_ch).trans (congrArg (α • ·) (congrArg Prod.snd hold_eq))
@@ -750,7 +753,7 @@ theorem room_subBall_raw_and_cone
     -- Combine product components via `opNorm_le_bound`
     have hAt : ContDiffAt ℝ k raw_sub z := (hRawSm.contDiffAt (opO.mem_nhds hz)).of_le (by simp)
     have hNormTot : ‖iteratedFDeriv ℝ k raw_sub z‖ ≤ max B_raw_col slowFee₂ / (w_big : ℝ) ^ k := by
-      refine ContinuousMultilinearMap.opNorm_le_bound _ (div_nonneg (le_max_of_le_left hBnn) (pow_nonneg w_big.property.le k)) fun mv => ?_
+      refine ContinuousMultilinearMap.opNorm_le_bound (div_nonneg (le_max_of_le_left hBnn) (pow_nonneg w_big.property.le k)) fun mv => ?_
       have hP1 : (iteratedFDeriv ℝ k raw_sub z mv).1 = iteratedFDeriv ℝ k (fun x => (raw_sub x).1) z mv :=
         (congrArg (fun M => M mv) ((ContinuousLinearMap.fst ℝ _ _).iteratedFDeriv_comp_left hAt (i := k) le_rfl)).symm
       have hP2 : (iteratedFDeriv ℝ k raw_sub z mv).2 = iteratedFDeriv ℝ k (fun x => (raw_sub x).2) z mv :=
