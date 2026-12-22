@@ -581,6 +581,7 @@ theorem purchased_grid_det_from_owner_reference
   have transfer (Q : H) (hQ : Q ∈ atZ.ker) :
       meanObserverStressMap tensor tensor (fderiv ℝ inv (back z)) Q ∈ row.ker := by
     change row _ = 0
+    dsimp only [row, back]
     rw [common,ContinuousLinearMap.comp_apply,stress]
     exact hQ
   have measured := chart (fderiv ℝ back z) (fderiv ℝ inv (back z)) cancel forward backward
@@ -679,7 +680,7 @@ theorem ReachedGaussianPartition.charged_grid_det_from_first_center [DecidableEq
     simpa only [FixedGaussianMaterial.chart,sourceEq,back,own,i,y,dist_eq_norm,Function.comp_apply] using distance
   have visit:obs.symm z∈site.window (owner i.val):=by
     have temp:= (interior_subset ((R i.val).source (subset_closure (((E₀.buffer i.val).2 finish).1)))).2
-    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
+    simpa only [Set.mem_preimage,back,own,Function.comp_apply,own.left_inv inChart] using temp
   have visible:z∈site.obs o:=physicalGrid_closedBall_observed site origins b o idx occupied seen resident
   have target:z∈obs.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ visible
   have trans:=transitions site.center site.scale site.smallScale o (owner i.val) z visible target visit
@@ -687,13 +688,12 @@ theorem ReachedGaussianPartition.charged_grid_det_from_first_center [DecidableEq
     simpa only [norm_iteratedFDeriv_one,pow_one] using trans.1 1 le_rfl (by decide)
   have smooth:ContMDiff IM 𝓘(ℝ,Target) ∞ site.G:=
     (show ContDiff ℝ ∞ (fun u:Target=>(site.scale:ℝ)⁻¹ • u) from contDiff_id.const_smul _).contMDiff.comp site.smooth
-  let Nd:=E₀.collarEquation R i
   have lower:0≤R₀:=(prices.unweighted_first ht roomIn).1
   have kNN:0≤K:=(norm_nonneg _).trans (prices.section_at (roomIn finish)).2
   have move:K*(R₀*‖back z-y‖)≤motion:=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bounded lower) kNN
   have read:=transfer site.G smooth obs own (original_mixed_chart_maximal (site:=site) o)
-    (original_mixed_chart_maximal (site:=site) (owner i.val)) h site.slope Nd (R i.val).tensor_eq metric
+    (original_mixed_chart_maximal (site:=site) (owner i.val)) h site.slope N (R i.val).tensor_eq metric
     J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn (roomIn.trans domain)
     y start z target inChart finish forward trans.2 (move.trans small) oldBasis gridBasis ξ η cap₁ cap₂ Δ
   apply read
