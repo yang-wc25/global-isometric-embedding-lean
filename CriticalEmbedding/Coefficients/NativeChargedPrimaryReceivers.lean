@@ -179,7 +179,6 @@ theorem ReachedGaussianPartition.charged_grid_priced_primary_receivers_with_mark
               let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
               installed.observedVelocityWindow U o (quarticFeedbackSourceOrder m depth j) v
                 (book.2 0) (fixed.β+fixed.η) 0 z := by
-  classical
   intro depth H₀ geometry mass intensity tariff raw start actual fixed book
   obtain ⟨ident,chooseSource⟩:=E₀.charged_grid_priced_primary_receivers_on_buffer (codim₁:=codim₁) R dual normal stage m order p J sheets angles C rates costs rate value positive
     μcap sheetCap fees w bumps siteSmall sheetBound cut earlyGaussian lawBound sheetMass paid
@@ -333,7 +332,6 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_on_buffer
               let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
               installed.observedVelocityWindow U o (quarticFeedbackSourceOrder m depth j) v
                 (book.2 0) (fixed.β+fixed.η) 0 z := by
-  classical
   intro depth H₀ geometry mass intensity tariff raw start actual fixed book grade Jₘ v
   obtain ⟨eqn,select⟩ := E₀.charged_grid_priced_primary_receivers_on_buffer (codim₁:=codim₁) R
     dual normal stage m order p J sheets angles C rates costs rate value positive μcap sheetCap fees
@@ -447,7 +445,6 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers {codim₁
               let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
               installed.observedVelocityWindow U o (quarticFeedbackSourceOrder m depth j) v
                 (book.2 0) (fixed.β+fixed.η) 0 z := by
-  classical
   intro depth H₀ geometry mass intensity tariff raw start actual fixed book grade Jₘ v
   obtain ⟨ident,consumer⟩:=E₀.charged_grid_first_mean_and_receivers_on_buffer (codim₁:=codim₁) R dual normal stage m order p J sheets angles ν C rates costs
     rate value positive μcap sheetCap fees w bumps siteSmall sheetBound cut earlyGaussian lawBound sheetMass
@@ -640,7 +637,6 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrate
               let v:{t:ℝ//0<t}:=⟨Real.sqrt (site.amplitude^y),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
               installed.observedVelocityWindow U o (quarticFeedbackSourceOrder m depth j) v
                 (book.2 0) (fixed.β+fixed.η) 0 z := by
-  classical
   intro depth H₀ geometry mass intensity tariff meanGrade meanSource purchased raw start actual fixed book grade Jₘ v
   obtain ⟨eqn,select⟩ := E₀.charged_grid_priced_primary_receivers_calibrated (codim₁:=codim₁) R
     dual normal stage m order p J sheets angles C rates costs dimension exponent meanSource meanPosition meanVelocity rate value positive μcap sheetCap fees
