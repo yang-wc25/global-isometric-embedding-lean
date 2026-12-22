@@ -490,7 +490,6 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hratio_old_fz : P_old.fieldRatio j_p c key_ang =
       fz.sheetRatioAtShift (registry := book) (N := R.normal) c (P_old.samplingRadius • t_cell.val) := by
     have hshift_heq : HEq (P_old.samplingRadius • key_ang.val) (P_old.samplingRadius • t_cell.val) := by
-      have hm := matchingAngularSpace_heq (menu.arity_eq j_p) key_ang.val
       have hsm : P_old.samplingRadius • t_cell.val =
           matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • key_ang.val) := by
         dsimp only [t_cell, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]

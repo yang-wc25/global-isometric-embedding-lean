@@ -616,8 +616,6 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     -- Also compute `twoColumnGram U_fz` for ratio equality
     have hphys_fz : NativePhysicalSampleAt j₀ met eb (jet z₀).2.1 (jet z₀).2.2 ξ
         (cell.right pt) (cell.left pt) (cell.hessian pt) := by
-      have hdist : dist (jet z₀) ((live.mark, live.action), live.nominalJetPair book) ≤ r / 2 :=
-        (hclose z₀ (hwindow ▸ hz₀)).le
       obtain ⟨paid⟩ := receipt.1
       have hinto : z₀ ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hz₀)).2 j_p
       obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := ((paid.box j_p).2.2 z₀ hinto).1
@@ -791,7 +789,8 @@ theorem exists_uniform_sheet_subBall_constants (n arityCap : ℕ)
         ENNReal.ofReal (B_ord * c_sep d) := by
       have h1 := hFail j (c_sep d * a) (mul_nonneg (hcsPos d).le ha.le)
         ((mul_le_mul_of_nonneg_right hcs_le ha.le).trans hSepMax1)
-      have hEq : B_ord * (c_sep d * a) / a = B_ord * c_sep d := by field_simp [ha.ne']
+      have hEq : B_ord * (c_sep d * a) / a = B_ord * c_sep d := by
+        rw [← mul_assoc, mul_div_cancel_right₀ _ ha.ne']
       rwa [hEq] at h1
     have hLz1 : L_z * t_room ≤ (c_sep d * a) / (4 * ((B_res : ℝ) + 1) ^ 3) :=
       hLz.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hcs_ge ha.le) (by positivity))
@@ -851,7 +850,8 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
         ENNReal.ofReal (ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity)) * radialMomentHaar arity (U s) :=
       (hPush s).2.1
     rw [hEq, ENNReal.ofReal_mul (pow_nonneg hρpos.le _)]
-    exact mul_le_mul_left' (hU s).2 _
+    gcongr
+    exact (hU s).2
   · have hPull (s : Fin slots) : ∃ x ∈ U s, node s = φ x := (hPush s).2.2 (node s) (hNode s)
     choose x hxU hxEq using hPull
     obtain ⟨pack, hNodeEq⟩ := hPack x hxU
