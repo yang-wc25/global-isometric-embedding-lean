@@ -1,11 +1,12 @@
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
-/-! Monotonicity of `gaussianCoreReadings` in the lower-bound constant `κ`. -/
+/-! Monotonicity of `gaussianCoreReadings` in the lower-bound constant `κ`,
+via a zero-context polymorphic combinator matching `NativeOriginalGroupNorms`. -/
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 150000
-set_option synthInstance.maxHeartbeats 100000
+set_option maxHeartbeats 250000
+set_option synthInstance.maxHeartbeats 120000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency true
@@ -34,6 +35,31 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+private theorem mono_core_abstract
+    {Y U V : Type*} [Norm U] [Norm V]
+    (K : Set Y) (valid : Y → Prop)
+    (ball : Y → ℝ → Prop)
+    (schur1 schur2 : ∀ y, valid y → Prop)
+    (bounds : ∀ y, valid y → ℝ → Prop)
+    (sur rows : ∀ y, valid y → Prop)
+    (energy : ∀ y, valid y → U → ℝ)
+    (reading : ∀ y (h : valid y), sur y h → rows y h → V → ℝ)
+    {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (hball : ∀ y, ball y a₀ → ball y κ)
+    (hmono : ∀ y (h : valid y), bounds y h a₀ → bounds y h κ)
+    (hcore : ∀ y ∈ K, ∃ h : valid y,
+      ball y a₀ ∧ schur1 y h ∧ schur2 y h ∧ bounds y h a₀ ∧
+      (∀ t : U, ‖t‖ = 1 → a₀ ≤ energy y h t) ∧
+      ∃ (s : sur y h) (rw : rows y h), ∀ t : V, ‖t‖ = 1 → a₀ ≤ reading y h s rw t) :
+    ∀ y ∈ K, ∃ h : valid y,
+      ball y κ ∧ schur1 y h ∧ schur2 y h ∧ bounds y h κ ∧
+      (∀ t : U, ‖t‖ = 1 → κ ≤ energy y h t) ∧
+      ∃ (s : sur y h) (rw : rows y h), ∀ t : V, ‖t‖ = 1 → κ ≤ reading y h s rw t := by
+  intro y hy
+  obtain ⟨h, hb, s1, s2, fl, en, s, rw, rd⟩ := hcore y hy
+  exact ⟨h, hball y hb, s1, s2, hmono y h fl,
+    fun t ht => hle.trans (en t ht), s, rw, fun t ht => hle.trans (rd t ht)⟩
+
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2*Real.pi))
@@ -44,9 +70,28 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+
+section
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private local instance oldNorm (x : M) : NormedAddCommGroup (Old x) := inferInstanceAs (NormedAddCommGroup (SymmetricSquare Model))
+private local instance oldSpace (x : M) : NormedSpace ℝ (Old x) := inferInstanceAs (NormedSpace ℝ (SymmetricSquare Model))
+private local instance oldFinite (x : M) : FiniteDimensional ℝ (Old x) := inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare Model))
+private local instance stressFiberNorm (k : ℕ) :
+    NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberSpace (k : ℕ) :
+    NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+private local instance stressFiberFinite (k : ℕ) :
+    FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E k)) := inferInstance
+end
+attribute [local instance] oldNorm oldSpace oldFinite stressFiberNorm stressFiberSpace stressFiberFinite
 
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -82,25 +127,18 @@ local notation:max "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompressio
 private local instance formGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
     (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
 
-attribute [local irreducible]
-  MaterialKernelPatch.markTensorEquiv
-  MaterialKernelPatch.movingStressMarkMap
-  MaterialKernelPatch.originalStressMarkMap
-  MaterialKernelPatch.cubicCompression
-  MaterialKernelPatch.cubicOperator
-  MaterialKernelPatch.varyingStressEquiv
-  MaterialKernelPatch.cotangentReindex
-  MaterialKernelPatch.nativeStressAtMark
-  MaterialKernelPatch.physicalWeakReading
-  materialPencilRead
-  gaussianSuccessWindow
-  intrinsicTerminalSchur originalGaussianBasis originalGaussianTangent completeOutputOrder
-  cubicKernelCoordinatesEquiv
-  MaterialKernelPatch.continuedGaussianTarget
+local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
+local notation:max "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
+local notation:max "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
+
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.nativeStressAtMark MaterialKernelPatch.physicalWeakReading
   MaterialKernelPatch.RawSignedProgram.floorAt
-  SmallEndpoint.weak
-  NativePhysicalSprayAt
-  originalIntegerHeld terminalSolvedScalars
+  materialPencilRead
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 theorem gaussianCoreReadings_mono_diag
     {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
@@ -121,12 +159,38 @@ theorem gaussianCoreReadings_mono_diag
     (K : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker))
     (κ a₀ : ℝ) (le : κ ≤ a₀)
     (hcore : L.gaussianCoreReadings g j v K a₀) :
-    L.gaussianCoreReadings g j v K κ :=
-  fun w hw =>
-    Exists.elim (hcore w hw) fun hx ⟨hball, s1, s2, floor, energy, hweak⟩ =>
-    Exists.elim hweak fun sur hright =>
-    Exists.elim hright fun right weak =>
-      ⟨hx, (Metric.closedBall_subset_closedBall le).trans hball, s1, s2, L.floorAt_mono le floor,
-        fun t ht => le.trans (energy t ht), sur, right, fun t ht => le.trans (weak t ht)⟩
+    L.gaussianCoreReadings g j v K κ := by
+  let Z := (Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker
+  let Groups := Fin (n / (17 * 96))
+  let ball (w : Z) (c : ℝ) : Prop :=
+    Metric.closedBall (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left w j) c
+      ⊆ gaussianSuccessWindow v
+  let schur1 (w : Z) (hx : w.1 ∈ P.rawSource) : Prop :=
+    Surjective (intrinsicTerminalSchur (materialCubicHeld (P.cubicOperator b (SiteAt P w.1.1 w.1.2)))
+      (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker)
+      (Cmp P w.1.1 w.1.2 hx imm) (L.u j w))
+  let schur2 (w : Z) (hx : w.1 ∈ P.rawSource) : Prop :=
+    Surjective (intrinsicTerminalSchur (materialCubicHeld (P.cubicOperator b (SiteAt P w.1.1 w.1.2)))
+      (Submodule.span ℝ (Set.range (P.cubicBeta (SiteAt P w.1.1 w.1.2))))
+      (Cmp P w.1.1 w.1.2 hx imm) (L.u j w))
+  let sur (w : Z) (hx : w.1 ∈ P.rawSource) : Prop := Surjective (Cmp P w.1.1 w.1.2 hx imm)
+  let rows (w : Z) (hx : w.1 ∈ P.rawSource) : Prop :=
+    ∀ j' i', L.right j' w i' ∈ rightAt (materialCubicHeld (P.cubicOperator b (SiteAt P w.1.1 w.1.2)))
+      (Cmp P w.1.1 w.1.2 hx imm) (L.u j' w)
+  let energy (w : Z) (hx : w.1 ∈ P.rawSource) (t : Groups × Fin 96 → ℝ) :=
+    let e := P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
+    let nat := P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+    let frame := fun i : Groups × Fin 96 =>
+      (nat (e ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm (L.left i.1 w i.2)))).val
+    stressMetricForm g (sprayMark ord (μ w.1.2)).1 (∑ i, t i • frame i) (∑ i, t i • frame i)
+  let reading (w : Z) (hx : w.1 ∈ P.rawSource) (s : sur w hx) (rw : rows w hx) (t : Groups × Fin 2 → ℝ) :=
+    let hs := P.within_support (materialRawDecode (n := n) w.1.1, w.1.2) hx
+    let weak := fun i : Groups × Fin 2 =>
+      P.physicalWeakReading b w.1.1 (SiteAt P w.1.1 w.1.2) hs imm s (L.u i.1 w) ⟨_, rw i.1 i.2⟩
+    ‖(∑ i, t i • weak i).toContinuousLinearMap‖
+  exact mono_core_abstract (U := Groups × Fin 96 → ℝ) (V := Groups × Fin 2 → ℝ)
+    K (fun w => w.1 ∈ P.rawSource) ball schur1 schur2 L.floorAt sur rows energy reading
+    le (fun _ hb => (Metric.closedBall_subset_closedBall le).trans hb)
+    (fun w hx fl => L.floorAt_mono le fl) hcore
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
