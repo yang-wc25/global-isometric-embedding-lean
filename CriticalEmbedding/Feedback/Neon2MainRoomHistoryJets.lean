@@ -504,7 +504,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       (fun p : P_hx => nativeRoot (H_sym p) rc.1 rc.2) (hRootSm rc.1 rc.2) L_hx hLhx
   choose M_drt hMdrt0 hMdrtSpec using fun rc : Fin n × Fin n =>
     exists_compact_pullback_jetBudget (E_dom := E n × Ang) Q_quad hWhxOpen hKhxComp hKhxSub
-      (fderiv ℝ (fun p : P_hx => nativeRoot (H_sym p) rc.1 rc.2)) ((hRootSm rc.1 rc.2).fderiv_right (by simp)) L_hx hLhx
+      (fderiv ℝ (fun p : P_hx => nativeRoot (H_sym p) rc.1 rc.2)) ((hRootSm rc.1 rc.2).fderiv_of_isOpen hWhxOpen (m := ∞) (by simp)) L_hx hLhx
   obtain ⟨M_rtMax, hMrtMax⟩ := (Set.finite_range M_rt).bddAbove
   obtain ⟨M_drtMax, hMdrtMax⟩ := (Set.finite_range M_drt).bddAbove
   let B_rt : ℝ := max 1 M_rtMax
@@ -718,7 +718,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
     have hFdRt := jetBudget_increase (hMdrtSpec (r, c) opΩu Subset.rfl hRawW hHXMem hHXSm hHXJet)
       ((hMdrtMax ⟨(r, c), rfl⟩).trans (le_max_right 1 _))
     have hFdIn : JetBudget m' ⟨1, one_pos⟩ Ω_u Ω_u (fderiv ℝ hxRaw) (L_slow * gap) := by
-      refine ⟨(hHXSm.fderiv_right (by simp)).of_le (by simp), by positivity, fun k' hk' q' hq' => ?_⟩
+      refine ⟨(hHXSm.fderiv_of_isOpen opΩu (m := ∞) (by simp)).of_le (by simp), by positivity, fun k' hk' q' hq' => ?_⟩
       rw [one_pow, one_mul, norm_iteratedFDeriv_fderiv]
       exact hHXSlow (k' + 1) (Nat.succ_pos k') (by omega) q' hq'
     have hFdRt' : JetBudget m' ⟨1, one_pos⟩ Ω_u Ω_u (fun q' => fderiv ℝ (fun p : P_hx => nativeRoot (H_sym p) r c) (hxRaw q')) B_drt :=

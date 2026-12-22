@@ -224,7 +224,7 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
   intro F e μ «D» O opO x₀ hx₀ hOsub hMetEq w_big hw1 hRowJet hRowDerivJet hInvBd hRowClose P graph
   have hRowSm : ContDiffOn ℝ ∞ «D».row O := «D».rowSmooth.mono hOsub
   have hRowDerivFJ : ForcingJet N w_big O O (fderiv ℝ «D».row) R_row := by
-    have hFdSm : ContDiffOn ℝ ∞ (fderiv ℝ «D».row) O := hRowSm.fderiv_right (by simp)
+    have hFdSm : ContDiffOn ℝ ∞ (fderiv ℝ «D».row) O := hRowSm.fderiv_of_isOpen opO (m := ∞) (by simp)
     exact ⟨hFdSm, hFdSm.of_le (by simp), hRowDerivJet⟩
   have hRowFJ : ForcingJet N w_big O O «D».row R_row := ⟨hRowSm, hRowSm.of_le (by simp), hRowJet⟩
   have hRightInv (x : E n) (hx : x ∈ O) :

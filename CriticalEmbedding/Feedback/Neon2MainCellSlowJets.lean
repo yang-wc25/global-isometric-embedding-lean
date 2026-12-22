@@ -78,7 +78,7 @@ private lemma slow_compact_pullback {E_dom P Y : Type*}
         ∀ r, 1 ≤ r → r ≤ Q → ∀ q ∈ Ω, ‖iteratedFDeriv ℝ r (g ∘ raw) q‖ ≤ D_out * gap := by
   obtain ⟨M0, hM0, hSpec0⟩ := exists_compact_pullback_jetBudget (E_dom := E_dom) Q hOpenW hCompK hKW g hg L_in hLin
   obtain ⟨M1, hM1, hSpec1⟩ := exists_compact_pullback_jetBudget (E_dom := E_dom) Q hOpenW hCompK hKW
-    (fderiv ℝ g) (hg.fderiv_right (by simp)) L_in hLin
+    (fderiv ℝ g) (hg.fderiv_of_isOpen hOpenW (m := ∞) (by simp)) L_in hLin
   let M_out : ℝ := max 1 M0
   let D_out : ℝ := (2 : ℝ) ^ Q * M1 * L_d
   refine ⟨M_out, D_out, le_max_left 1 M0, by dsimp only [D_out]; positivity, ?_⟩
@@ -93,7 +93,7 @@ private lemma slow_compact_pullback {E_dom P Y : Type*}
     ⟨hFdG.1.of_le (by exact_mod_cast (show m ≤ Q by omega)), hFdG.2.1,
       fun k hk x hx => hFdG.2.2 k (by omega) x hx⟩
   have hFdRaw : JetBudget m ⟨1, one_pos⟩ Ω Ω (fderiv ℝ raw) (L_d * gap) := by
-    refine ⟨(hRawSm.fderiv_right (by simp)).of_le (by simp), by positivity, fun k hk x hx => ?_⟩
+    refine ⟨(hRawSm.fderiv_of_isOpen opΩ (m := ∞) (by simp)).of_le (by simp), by positivity, fun k hk x hx => ?_⟩
     rw [one_pow, one_mul, norm_iteratedFDeriv_fderiv]
     exact hRawSlow (k + 1) (Nat.succ_pos k) (by omega) x hx
   have hComp := JetBudget.bilinear opΩ Subset.rfl (ContinuousLinearMap.compL ℝ E_dom P Y)
@@ -414,7 +414,7 @@ theorem cell_halfRadius_pullback_slow_jets
       (contDiff_const.add (contDiff_fst.const_smul (b : ℝ))).contDiffOn
     have hR1 : ContDiffOn ℝ ∞ (fun q : E n × Ang => row (c₀ + (b : ℝ) • q.1)) Ω_u := hRowSm.comp hMapSm hMaps
     have hR2 : ContDiffOn ℝ ∞ (fun q : E n × Ang => fderiv ℝ row (c₀ + (b : ℝ) • q.1)) Ω_u :=
-      (hRowSm.fderiv_right (by simp)).comp hMapSm hMaps
+      (hRowSm.fderiv_of_isOpen opObig (m := ∞) (by simp)).comp hMapSm hMaps
     have hA1 : ContDiffOn ℝ ∞ (fun q : E n × Ang => s₀ + L_s q.2) Ω_u :=
       (contDiff_const.add (L_s.contDiff.comp contDiff_snd)).contDiffOn
     have hA2 : ContDiffOn ℝ ∞ (fun q : E n × Ang => α₀ + L_α q.2) Ω_u :=
@@ -497,7 +497,7 @@ theorem cell_halfRadius_pullback_slow_jets
     have hR1At : ContDiffAt ℝ r' (fun q' : E n × Ang => row (c₀ + (b : ℝ) • q'.1)) q :=
       ((hRowSm.comp hMapSm hMaps).contDiffAt (opΩu.mem_nhds hq)).of_le (by simp)
     have hR2At : ContDiffAt ℝ r' (fun q' : E n × Ang => fderiv ℝ row (c₀ + (b : ℝ) • q'.1)) q :=
-      (((hRowSm.fderiv_right (by simp)).comp hMapSm hMaps).contDiffAt (opΩu.mem_nhds hq)).of_le (by simp)
+      (((hRowSm.fderiv_of_isOpen opObig (m := ∞) (by simp)).comp hMapSm hMaps).contDiffAt (opΩu.mem_nhds hq)).of_le (by simp)
     have hA1At : ContDiffAt ℝ r' (fun q' : E n × Ang => s₀ + L_s q'.2) q :=
       (contDiff_const.add (L_s.contDiff.comp contDiff_snd)).contDiffAt.of_le (by simp)
     have hA2At : ContDiffAt ℝ r' (fun q' : E n × Ang => α₀ + L_α q'.2) q :=
@@ -505,7 +505,7 @@ theorem cell_halfRadius_pullback_slow_jets
     have hR12Bd : ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => (row (c₀ + (b : ℝ) • q'.1), fderiv ℝ row (c₀ + (b : ℝ) • q'.1))) q‖ ≤ L_d * gap := by
       refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mv => ?_
       have h1 := (hSpatial hRowSm hRowJet).trans (by dsimp only [L_d]; rw [mul_assoc]; exact mul_le_mul_of_nonneg_right (le_max_left R_row₂ 1) (by positivity))
-      have h2 := (hSpatial (hRowSm.fderiv_right (by simp)) hRowDerivJet).trans (by dsimp only [L_d]; rw [mul_assoc]; exact mul_le_mul_of_nonneg_right (le_max_left R_row₂ 1) (by positivity))
+      have h2 := (hSpatial (hRowSm.fderiv_of_isOpen opObig (m := ∞) (by simp)) hRowDerivJet).trans (by dsimp only [L_d]; rw [mul_assoc]; exact mul_le_mul_of_nonneg_right (le_max_left R_row₂ 1) (by positivity))
       have hP1 : (iteratedFDeriv ℝ r' (fun q' : E n × Ang => (row (c₀ + (b : ℝ) • q'.1), fderiv ℝ row (c₀ + (b : ℝ) • q'.1))) q mv).1 =
           iteratedFDeriv ℝ r' (fun q' : E n × Ang => row (c₀ + (b : ℝ) • q'.1)) q mv :=
         (congrArg (fun M => M mv) ((ContinuousLinearMap.fst ℝ _ _).iteratedFDeriv_comp_left (hR1At.prodMk hR2At) (i := r') le_rfl)).symm
@@ -848,7 +848,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
       have hPullSm : ContDiffOn ℝ ∞ pullJ (Set.univ ×ˢ O) :=
         (hFrSm.comp contDiffOn_snd (fun _ h => h.2)).prodMk
           ((contDiffOn_const.prodMk ((hRowSm.comp contDiffOn_snd (fun _ h => h.2)).prodMk
-            ((hRowSm.fderiv_right (by simp)).comp contDiffOn_snd (fun _ h => h.2)))).prodMk contDiffOn_fst)
+            ((hRowSm.fderiv_of_isOpen opO (m := ∞) (by simp)).comp contDiffOn_snd (fun _ h => h.2)))).prodMk contDiffOn_fst)
       let W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n) := {q | q.2 ∈ O ∧ pullJ q ∈ W_col}
       have hOpenWj : IsOpen W_j := by
         rw [isOpen_iff_mem_nhds]
@@ -871,7 +871,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
       exact ⟨by simpa [Metric.mem_closedBall, dist_zero_right] using hFr0, ⟨hsum_mem z hz _ (hInTube x hx), hInv x hx⟩, hsh, hα⟩
     have hRawW : MapsTo rawZ O W_col := fun x hx => hKW (hRawK hx)
     have hRawSm : ContDiffOn ℝ ∞ rawZ O :=
-      hFrSm.prodMk ((contDiffOn_const.prodMk (hRowSm.prodMk (hRowSm.fderiv_right (by simp)))).prodMk contDiffOn_const)
+      hFrSm.prodMk ((contDiffOn_const.prodMk (hRowSm.prodMk (hRowSm.fderiv_of_isOpen opO (m := ∞) (by simp)))).prodMk contDiffOn_const)
     have hRawJet : JetBudget N_ord w_big O O rawZ L_col_in := by
       refine ⟨hRawSm.of_le (by simp), zero_le_one.trans (le_max_left 1 _), fun r' hrN x hx => ?_⟩
       cases r' with
@@ -887,7 +887,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
           (hRowDerivJet.2 (s' + 1) hrN x hx).trans ((le_max_left R_row₂ 2).trans ((le_max_right _ _).trans (le_max_right 1 _)))
         have hFrAt : ContDiffAt ℝ (s' + 1) frame x := (hFrSm.contDiffAt (opO.mem_nhds hx)).of_le (by simp)
         have hRAt : ContDiffAt ℝ (s' + 1) row x := (hRowSm.contDiffAt (opO.mem_nhds hx)).of_le (by simp)
-        have hDAt : ContDiffAt ℝ (s' + 1) (fderiv ℝ row) x := ((hRowSm.fderiv_right (by simp)).contDiffAt (opO.mem_nhds hx)).of_le (by simp)
+        have hDAt : ContDiffAt ℝ (s' + 1) (fderiv ℝ row) x := ((hRowSm.fderiv_of_isOpen opO (m := ∞) (by simp)).contDiffAt (opO.mem_nhds hx)).of_le (by simp)
         have hRawAt : ContDiffAt ℝ (s' + 1) rawZ x :=
           hFrAt.prodMk ((contDiffAt_const.prodMk (hRAt.prodMk hDAt)).prodMk contDiffAt_const)
         have hNormRaw : ‖iteratedFDeriv ℝ (s' + 1) rawZ x‖ ≤
