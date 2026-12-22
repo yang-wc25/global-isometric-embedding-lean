@@ -946,7 +946,9 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
     have hSum : ‖U_vec q‖ ≤ ∑ ic : Fin n × Fin 2, ‖U (c₀ + (b : ℝ) • q.1, q.2) ic.1 ic.2‖ := by
       have hSq : ‖U_vec q‖ ^ 2 ≤ (∑ ic : Fin n × Fin 2, ‖U (c₀ + (b : ℝ) • q.1, q.2) ic.1 ic.2‖) ^ 2 := by
         rw [EuclideanSpace.norm_sq_eq]; exact Finset.sum_sq_le_sq_sum_of_nonneg fun _ _ => norm_nonneg _
-      nlinarith [norm_nonneg (U_vec q), Finset.sum_nonneg fun (ic : Fin n × Fin 2) _ => norm_nonneg (U (c₀ + (b : ℝ) • q.1, q.2) ic.1 ic.2)]
+      nlinarith [norm_nonneg (U_vec q),
+        Finset.sum_nonneg (s := (Finset.univ : Finset (Fin n × Fin 2))) fun ic _ =>
+          norm_nonneg (U (c₀ + (b : ℝ) • q.1, q.2) ic.1 ic.2)]
     refine hSum.trans ((Finset.sum_le_sum fun ic _ => ?_).trans_eq ?_)
     · have h0 := (hUentry ic.1 ic.2).1.2.2 0 (Nat.zero_le _) q hq
       simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using h0
