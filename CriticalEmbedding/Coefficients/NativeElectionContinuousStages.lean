@@ -28,12 +28,12 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open scoped AtlasParameterInstances
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 鈩?V] [FiniteDimensional 鈩?V] :
-    IsClosed (symmetricSquareRelations V : Set (V 鈯梉鈩漖 V)) := Submodule.closed_of_finiteDimensional _
-private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace 鈩?V] [FiniteDimensional 鈩?V] :
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 private local instance compactAngle : CompactSpace Real.Angle := by
-  letI : Fact (0 < 2 * Real.pi) := 鉄╩ul_pos (by norm_num) Real.pi_pos鉄?
+  letI : Fact (0 < 2 * Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2 * Real.pi))
   infer_instance
 
@@ -47,242 +47,242 @@ open Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
-private local instance sprayTorusChart (p : 鈩? : ChartedSpace (Fin p 鈫?EuclideanSpace 鈩?(Fin 1)) (Torus p) :=
-  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace 鈩?(Fin 1)) (fun _ : Fin p => Real.Angle)
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+  freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
-variable {n : 鈩晑 {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
-  [T2Space M] [IsManifold 饾摌(鈩? CriticalEmbedding.E n) 鈭?M] [BoundarylessManifold 饾摌(鈩? CriticalEmbedding.E n) M]
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
 
 private local instance oldNorm (x : M) :
-    NormedAddCommGroup (VectorBundleCore.Fiber (stressBundleCore 饾摌(鈩? CriticalEmbedding.E n) M) x) :=
+    NormedAddCommGroup (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ, CriticalEmbedding.E n) M) x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
 private local instance oldSpace (x : M) :
-    NormedSpace 鈩?(VectorBundleCore.Fiber (stressBundleCore 饾摌(鈩? CriticalEmbedding.E n) M) x) :=
-  inferInstanceAs (NormedSpace 鈩?(SymmetricSquare (CriticalEmbedding.E n)))
+    NormedSpace ℝ (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ, CriticalEmbedding.E n) M) x) :=
+  inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 private local instance oldFinite (x : M) :
-    FiniteDimensional 鈩?(VectorBundleCore.Fiber (stressBundleCore 饾摌(鈩? CriticalEmbedding.E n) M) x) :=
-  inferInstanceAs (FiniteDimensional 鈩?(SymmetricSquare (CriticalEmbedding.E n)))
+    FiniteDimensional ℝ (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ, CriticalEmbedding.E n) M) x) :=
+  inferInstanceAs (FiniteDimensional ℝ (SymmetricSquare (CriticalEmbedding.E n)))
 
-variable (b : Module.Basis (Fin n) 鈩?(CriticalEmbedding.E n)) (芦D禄 : NativeInventory 饾摌(鈩? CriticalEmbedding.E n) M n pos)
-  {Nmin : Fin 2 鈫?鈩晑 (raw : 芦D禄.Inputs 鈫?M 鈫?鈩? (z : NativeInteger n pos Nmin)
-  (m : MasterChoices n) (蟻 sf : OldLine n 鈫?M 鈫?鈩? (胃 : Fin 2 鈫?M 鈫?鈩?
-  (d ds : RetainedSite n (芦D禄.beforePulse + 1) 鈫?M 鈫?鈩? (蔚 未 : 鈩?
-  (C : Matrix (Fin (count n)) (Fin (colors n)) 鈩? (code : Fin ((芦D禄.beforePulse + 1) * colors n) 鈫?鈩?
-  {lo hi : 鈩潁 {f : M 鈫?ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
-  (g : ContMDiffRiemannianMetric 饾摌(鈩? CriticalEmbedding.E n) 鈭?(CriticalEmbedding.E n)
-    (TangentSpace 饾摌(鈩? CriticalEmbedding.E n) : M 鈫?Type _))
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ, CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse + 1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse + 1) * colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n} (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
+  (g : ContMDiffRiemannianMetric 𝓘(ℝ, CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+    (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _))
 
-variable (g鈧€ : Reference.Draft.Metric n M) (h鈧?: 7 鈮?n)
-  (height : M 鈫?CriticalEmbedding.E ((n - 2) * (n - 1) / 2)) (s : 鈩? (dist : M 鈫?M 鈫?鈩? (cb db : 鈩?
-  (lim : M 鈫?ReferenceAmbient n) (蠂 : RetainedSite n (芦D禄.beforePulse + 1) 鈫?M 鈫?鈩?
-  (weight : Fin 4 鈫?M 鈫?鈩? (weak : Fin 4 鈫?M 鈫?ReferenceAmbient n)
+variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7 ≤ n)
+  (height : M → CriticalEmbedding.E ((n - 2) * (n - 1) / 2)) (s : ℝ) (dist : M → M → ℝ) (cb db : ℝ)
+  (lim : M → ReferenceAmbient n) (χ : RetainedSite n («D».beforePulse + 1) → M → ℝ)
+  (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
   (fields : ReferencePulseFields (f := f) weight weak)
 
-variable (hh : ContMDiff 饾摌(鈩? CriticalEmbedding.E n) 饾摌(鈩? CriticalEmbedding.E ((n - 2) * (n - 1) / 2)) 鈭?height)
-  (ratios : Fin 芦D禄.beforePulse 鈫?鈩? (rp rt strength A price 畏 渭 : 鈩?
-  (B : M 脳 鈩?鈫?FourColumnFamily n (ReferenceAmbient n))
-  (spray : NativePhysicalSprayAt 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code (f := f)
-    (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M 脳 鈩? => (1 : 鈩?) B)
-  (q : Fin (Module.finrank 鈩?(Fin (4 * n) 鈫?FourEnergy 鈫扡[鈩漖 ReferenceAmbient n)) 鈫?鈩?
-  (u : M 鈫?ReferenceAmbient n)
+variable (hh : ContMDiff 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, CriticalEmbedding.E ((n - 2) * (n - 1) / 2)) ∞ height)
+  (ratios : Fin «D».beforePulse → ℝ) (rp rt strength A price η μ : ℝ)
+  (B : M × ℝ → FourColumnFamily n (ReferenceAmbient n))
+  (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f)
+    (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) B)
+  (q : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+  (u : M → ReferenceAmbient n)
 
-variable {b 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code seed g g鈧€ h鈧?height s dist cb db lim 蠂 weight weak fields}
-variable {hh ratios rp rt strength A price 畏 渭 B spray q u}
-variable (place : OriginalGraphAt g鈧€ g h鈧?height s dist cb db lim f
-  ((electedInnerDebit 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code 蠂 weight weak fields (fun _ _ => 1) ratios rp rt strength).family (n := n) A)
-  A price 畏 u)
+variable {b «D» raw z m ρ sf θ d ds ε δ C code seed g g₀ h₇ height s dist cb db lim χ weight weak fields}
+variable {hh ratios rp rt strength A price η μ B spray q u}
+variable (place : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
+  ((electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1) ratios rp rt strength).family (n := n) A)
+  A price η u)
 
-variable (width : Fin 芦D禄.beforePulse 鈫?Installation.FiniteInstallationFamily.Scale)
+variable (width : Fin «D».beforePulse → Installation.FiniteInstallationFamily.Scale)
   (pulseWidth : Installation.FiniteInstallationFamily.Scale)
-variable (doors : 鈭€ j 鈮?芦D禄.beforePulse, ProjectionDoor (n := n)
-  (realize (n := n) (innerPulseRecipe 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 strength weight)
-    (actualGraphColumns (innerPulseRecipe 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 strength weight) f u (inventoryHeight 芦D禄 height) s
+variable (doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n := n)
+  (realize (n := n) (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight)
+    (actualGraphColumns (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) f u (inventoryHeight «D» height) s
       place.immersive place.door weak (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x))
-    (referenceGraph u (inventoryHeight 芦D禄 height) s) width
-    (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) j).F
-  (realize (n := n) (innerPulseRecipe 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 strength weight)
-    (actualGraphColumns (innerPulseRecipe 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 strength weight) f u (inventoryHeight 芦D禄 height) s
+    (referenceGraph u (inventoryHeight «D» height) s) width
+    (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) j).F
+  (realize (n := n) (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight)
+    (actualGraphColumns (innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight) f u (inventoryHeight «D» height) s
       place.immersive place.door weak (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x))
-    (referenceGraph u (inventoryHeight 芦D禄 height) s) width
-    (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) (j + 1)).F)
+    (referenceGraph u (inventoryHeight «D» height) s) width
+    (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) (j + 1)).F)
 
-variable (rawSmooth : 鈭€ i, ContMDiff 饾摌(鈩? CriticalEmbedding.E n) 饾摌(鈩? 鈩? 鈭?(raw i))
-  (core : RetainedSite n (芦D禄.beforePulse + 1) 鈫?Set M)
-  (copies : ClosedCopyPrograms 芦D禄.name core d ds)
+variable (rawSmooth : ∀ i, ContMDiff 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, ℝ) ∞ (raw i))
+  (core : RetainedSite n («D».beforePulse + 1) → Set M)
+  (copies : ClosedCopyPrograms «D».name core d ds)
   (terminalWidth : Installation.FiniteInstallationFamily.Scale)
 
-variable {芦喂禄 : Type*} [Fintype 芦喂禄] (atlas : BufferedScalarAtlas 芦喂禄 n M)
-variable (blocks : PhysicalTransferBlocks atlas) (analytic : 鈩?鈫?鈩? (h伪 : 鈭€ j, 0 < analytic j)
-  (guard : 鈩? (hg : 0 < guard)
+variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
+variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα : ∀ j, 0 < analytic j)
+  (guard : ℝ) (hg : 0 < guard)
 variable {atlas}
-variable (U : PrefixChartCollars atlas 芦D禄.beforePulse)
-variable {qFrame : 鈩晑 (names : Fin qFrame 鈮?Fin 芦D禄.beforePulse 鈯?(Unit 鈯?Fin ((2 * n - 1) - n)))
+variable (U : PrefixChartCollars atlas «D».beforePulse)
+variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n)))
 variable (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
-variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace 鈩?Str] [FiniteDimensional 鈩?Str]
-  (material : Str 鈮冣倵[鈩漖 SymmetricSquare (CriticalEmbedding.E n))
+variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
+  (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
 local notation "Model" => CriticalEmbedding.E n
-local notation "IM" => 饾摌(鈩? Model)
+local notation "IM" => 𝓘(ℝ, Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n / 20)
 local notation "Arr" => FourColumnFamily n Amb
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "Parameter" => (Fin (Module.finrank 鈩?(Fin (4 * n) 鈫?FourEnergy 鈫扡[鈩漖 Amb)) 鈫?鈩?
-local notation "lower鈧? => materialPulseLower 4
-local notation "upper鈧? => materialPulseUpper 4
-local notation "order鈧? => (materialPulseInterval 4).2.1.le
-local notation "radius鈧? => (fun (_ : OldLine n) (_ : M 脳 鈩? => (1 : 鈩?)
-local notation "PhysicalSlow" => (M 脳 Icc lower鈧?upper鈧?
-local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius鈧?B (materialRawDecode q) y i
-local notation "Site" => RetainedSite n (芦D禄.beforePulse + 1)
-local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit 芦D禄 raw z m 蟻 sf 胃 d ds e 未 C code
-  蠂 weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "innerData" => innerPulseRecipe 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 strength weight
-local notation "member鈧? => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
-local notation "physicalHeight" => inventoryHeight 芦D禄 height
-local notation "伪t" => (A * rt)
-local notation "bCount" => 芦D禄.beforePulse
-local notation "蠄" => originalPaidCopyWeight core copies
+local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] Amb)) → ℝ)
+local notation "lowerₚ" => materialPulseLower 4
+local notation "upperₚ" => materialPulseUpper 4
+local notation "orderₚ" => (materialPulseInterval 4).2.1.le
+local notation "radius₁" => (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ))
+local notation "PhysicalSlow" => (M × Icc lowerₚ upperₚ)
+local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
+local notation "Site" => RetainedSite n («D».beforePulse + 1)
+local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
+  χ weight weak fields (fun _ _ => 1) ratios p t cost
+local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
+local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
+local notation "physicalHeight" => inventoryHeight «D» height
+local notation "αt" => (A * rt)
+local notation "bCount" => «D».beforePulse
+local notation "ψ" => originalPaidCopyWeight core copies
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Local" => Window (Register n)
-  (physicalTerminalLabels (Hdebit 蔚 ratios rp rt strength)) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
+  (physicalTerminalLabels (Hdebit ε ratios rp rt strength)) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
 local notation "Fout" =>
   terminalInstalledMap
-    (electedFourierTable 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code seed order鈧?radius鈧?B spray (materialRawDecode q)
+    (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
       (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
         (incomingPulseMark innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
+          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
           (referenceGraph u physicalHeight s)
           (realize (n := n) innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-            (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
-          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-            place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+            (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
+          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+            place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
           (realize_carries innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-            (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-              place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+            (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp)
+            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+              place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
             doors bCount)
           pulseWidth x)))
-    (Hdebit 蔚 ratios rp rt strength)
-    (fun x => terminalWeakReader ((inventoryGraphCoordinates 芦D禄 h鈧?.toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-        place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
-        width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) doors x)))
-    (fun i x => terminalNamedAxis ((inventoryGraphCoordinates 芦D禄 h鈧?.toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-        place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
-        width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) doors x)) i)
-    (nativeFundedMaterials (N := criticalDim n) 芦D禄 (Hdebit 蔚 ratios rp rt strength) z m raw rawSmooth 蔚 蠄
-      (electedFourierTable 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code seed order鈧?radius鈧?B spray (materialRawDecode q)
+    (Hdebit ε ratios rp rt strength)
+    (fun x => terminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+        place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+        width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x)))
+    (fun i x => terminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+        place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+        width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x)) i)
+    (nativeFundedMaterials (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw rawSmooth ε ψ
+      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
+            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
             (referenceGraph u physicalHeight s)
             (realize (n := n) innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-              (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-              place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+              (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
+            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+              place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
             (realize_carries innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-              (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp)
-              (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-                place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+              (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp)
+              (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+                place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
-      (fun x => (inventoryGraphCoordinates 芦D禄 h鈧?.toLinearIsometry.comp
-        (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-          place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
-          width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) doors x))
+      (fun x => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+        (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+          place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+          width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x))
       (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
-      (paidHistoryStrength 芦D禄 蠂 strength (fun x =>
+      (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
+          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
           (referenceGraph u physicalHeight s)
           (realize (n := n) innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-            (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
-          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-            place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+            (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
+          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+            place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
           (realize_carries innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-            (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-              place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+            (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp)
+            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+              place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
             doors bCount)
           pulseWidth x).val)))
     (historyMap (n := n) innerData
-      (criticalHistoryColumns 芦D禄 h鈧?
-        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?)
-      (criticalGraphCoordinates n h鈧?鈭?referenceGraph u height s) width
-      (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) (bCount + 1))
-    terminalWidth 伪t strength
+      (criticalHistoryColumns «D» h₇
+        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄))
+      (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width
+      (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) (bCount + 1))
+    terminalWidth αt strength
 local notation "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
   (carriedTerminalWindow
     (terminalFourierChartData
-      (electedFourierTable 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code seed order鈧?radius鈧?B spray (materialRawDecode q)
+      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
+            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
             (referenceGraph u physicalHeight s)
             (realize (n := n) innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-              (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-              place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+              (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
+            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+              place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
             (realize_carries innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-              (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp)
-              (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-                place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+              (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp)
+              (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+                place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
-      ((atlas.chart i).symm : Model 鈫?M))
-    (terminalDebitChartData (Hdebit 蔚 ratios rp rt strength) ((atlas.chart i).symm : Model 鈫?M))
-    (fun y => (inventoryGraphCoordinates 芦D禄 h鈧?.toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-        place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
-        width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) doors ((atlas.chart i).symm y)))
+      ((atlas.chart i).symm : Model → M))
+    (terminalDebitChartData (Hdebit ε ratios rp rt strength) ((atlas.chart i).symm : Model → M))
+    (fun y => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+        place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
+        width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors ((atlas.chart i).symm y)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j 鈭?((atlas.chart i).symm : Model 鈫?M))
-    (fun j => paidHistoryStrength 芦D禄 蠂 strength (fun x =>
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ ((atlas.chart i).symm : Model → M))
+    (fun j => paidHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
-        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
+        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
         (referenceGraph u physicalHeight s)
         (realize (n := n) innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-          (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
-        (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-          place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+          (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) bCount)
+        (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+          place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
         (realize_carries innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?
-          (referenceGraph u physicalHeight s) width (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp)
-          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth 芦D禄 hh)
-            place.immersive place.door weak member鈧?(fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
+          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
+          (referenceGraph u physicalHeight s) width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp)
+          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+            place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1)
           doors bCount)
-        pulseWidth x).val) j 鈭?((atlas.chart i).symm : Model 鈫?M))
+        pulseWidth x).val) j ∘ ((atlas.chart i).symm : Model → M))
     (historyMap (n := n) innerData
-      (criticalHistoryColumns 芦D禄 h鈧?
-        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member鈧?)
-      (criticalGraphCoordinates n h鈧?鈭?referenceGraph u height s) width
-      (fun i : Fin 芦D禄.beforePulse => A * ratios i) pulseWidth (A * rp) (bCount + 1) 鈭?((atlas.chart i).symm : Model 鈫?M))
-    (withRegisteredNativeInvoice (N := criticalDim n) 芦D禄 (Hdebit 蔚 ratios rp rt strength) z m raw 蔚 蠄
-      ((atlas.chart i).symm : Model 鈫?M) win fund rad))
+      (criticalHistoryColumns «D» h₇
+        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄))
+      (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width
+      (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) (bCount + 1) ∘ ((atlas.chart i).symm : Model → M))
+    (withRegisteredNativeInvoice (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw ε ψ
+      ((atlas.chart i).symm : Model → M) win fund rad))
 local notation "ord" t:arg => (fun i : Fin bCount => prefixRatio t i.castSucc)
 local notation "pulseR" t:arg => prefixRatio t (Fin.last bCount)
-local notation "termR" 蟿:arg t:arg => totalRatio 蟿 t
-local notation "debit" held:arg 蟿:arg t:arg => Hdebit 蔚 (ord t) (pulseR t) (termR 蟿 t) held
-local notation "recipe" held:arg => innerPulseRecipe 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 held weight
-local notation "col" held:arg u:arg p:arg => actualGraphColumns (recipe held) f u physicalHeight s (p).immersive (p).door weak member鈧?
-local notation "criticalF" u:arg => (criticalGraphCoordinates n h鈧?鈭?referenceGraph u height s)
-local notation "桅" => solvedScalarFamily (nativeMeasuring 芦D禄) ds (fun x i =>
-  restoredScalarList pos (fundedTorusAxis n) z m 芦D禄.name 蟻 胃 raw i x) 蔚
+local notation "termR" τ:arg t:arg => totalRatio τ t
+local notation "debit" held:arg τ:arg t:arg => Hdebit ε (ord t) (pulseR t) (termR τ t) held
+local notation "recipe" held:arg => innerPulseRecipe «D» raw z m ρ θ ds χ ε held weight
+local notation "col" held:arg u:arg p:arg => actualGraphColumns (recipe held) f u physicalHeight s (p).immersive (p).door weak member₄
+local notation "criticalF" u:arg => (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s)
+local notation "Φ" => solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+  restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε
 local notation "seedBank" held:arg u:arg pl:arg =>
-  OriginalPolarSeeds 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 held weight weak fields u height s h鈧?
+  OriginalPolarSeeds «D» raw z m ρ θ ds χ ε held weight weak fields u height s h₇
     (pl).smooth hh (pl).immersive (pl).door rooms names
 
 
@@ -291,20 +291,20 @@ section FirstReachedDensity
 open scoped NNReal
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.Offline _root_.CriticalEmbedding.Endpoint GaussianPrimary
   Convergence.Smoothing Installation.TerminalShapeBudget Correction.Phase1 MeasureTheory Metric
-variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace 鈩?Vg] [FiniteDimensional 鈩?Vg]
-  {j鈧€:Vg鈮冣倵[鈩漖SymmetricSquare (CriticalEmbedding.E n)} {basis鈧€:Basis (Fin n) 鈩?(CriticalEmbedding.E n)} {met:Vg鈮僉[鈩漖StrongDual 鈩?Vg}
-  {eb:Basis (Fin n) 鈩?(CriticalEmbedding.E n)} {chart:芦喂禄鈫扢} {r:鈩潁
-  {laws:(i:芦喂禄)鈫抧ominalUnitChartCore basis鈧€ 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code weight (fun _ _=>1)
-    B q (fun h x=>(fields.2.1 h x).2) (chart i) j鈧€ g (originalCutoffBody atlas chart i)鈫掆垁k,Measure (NativeMarkSource 96 k)}
-  {bodies:(i:芦喂禄)鈫抧ominalUnitChartCore basis鈧€ 芦D禄 raw z m 蟻 sf 胃 d ds 蔚 未 C code weight (fun _ _=>1)
-    B q (fun h x=>(fields.2.1 h x).2) (chart i) j鈧€ g (originalCutoffBody atlas chart i)鈫掆垁k,Set (NativeMarkSource 96 k)}
+variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+  {j₀:Vg≃ₗ[ℝ]SymmetricSquare (CriticalEmbedding.E n)} {basis₀:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {met:Vg≃L[ℝ]StrongDual ℝ Vg}
+  {eb:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart:«ι»→M} {r:ℝ}
+  {laws:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+    B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Measure (NativeMarkSource 96 k)}
+  {bodies:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+    B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Set (NativeMarkSource 96 k)}
   {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
-    (fields:=fields) j鈧€ basis鈧€ chart met eb laws bodies r} {未鈧?鈩潁 {未pos:0<未鈧亇 {未small:未鈧佲墹r}
-  (anchors:book.Anchors 未鈧?未pos 未small)
-  (seeds:OriginalPolarSeeds 芦D禄 raw z m 蟻 胃 ds 蠂 蔚 strength weight weak fields u height s h鈧?
-    place.smooth hh place.immersive place.door rooms names) (fund cap 蟿:鈩?
-local notation "roomBase岫? a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
-local notation "state岫? => PhysicalIterationState (n:=n) (M:=M)
+    (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
+  (anchors:book.Anchors δ₁ δpos δsmall)
+  (seeds:OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
+    place.smooth hh place.immersive place.door rooms names) (fund cap τ:ℝ)
+local notation "roomBaseᶠ" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
+local notation "stateᶠ" => PhysicalIterationState (n:=n) (M:=M)
 
 include hh rawSmooth in
 /-- Use the same early quote on one chosen flight exponent for both physical
@@ -319,102 +319,102 @@ the first lattice point. Both sides use the same draw, radial factor and
 sheet law as the determinant estimate. The early coefficient multiplies
 the same two-center displacement used by the lattice entry. -/
 theorem OriginalRadialRoomTrace.charged_reference_frequency
-    {site:MixedPhysicalSite (鈩曗姇鈩? 芦喂禄 n M} {own:M鈫捖孤粆 {a:鈩潁
-    {R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met
+    {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {a:ℝ}
+    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met
       (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) a xm}
-    (E鈧€:ReachedGaussianPartition R)
-    (o:芦喂禄) (z:Model) (seen:z鈭坰ite.obs o) (i j:鈫鈧€.labels) (slot:Fin (R j.val).packet.count)
-    (trace:OriginalRadialRoomTrace (未鈧?=未鈧? anchors (R j.val) true)
-    {c鈧?c鈧?Model} (w:{s:鈩?/0<s}) (small:(w:鈩?鈮?) {t鈧?t鈧?cut鈧?cut鈧?未 A:鈩潁
-    (first:ChargedLatticeLetterAt site (own i.val) (R i.val).center c鈧?(w:鈩? t鈧?cut鈧?
+    (E₀:ReachedGaussianPartition R)
+    (o:«ι») (z:Model) (seen:z∈site.obs o) (i j:↥E₀.labels) (slot:Fin (R j.val).packet.count)
+    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R j.val) true)
+    {c₁ c₂:Model} (w:{s:ℝ//0<s}) (small:(w:ℝ)≤1) {t₁ t₂ cut₁ cut₂ δ A:ℝ}
+    (first:ChargedLatticeLetterAt site (own i.val) (R i.val).center c₁ (w:ℝ) t₁ cut₁
       ((site.chart o).symm z))
-    (second:ChargedLatticeLetterAt site (own j.val) (R j.val).center c鈧?(w:鈩? t鈧?cut鈧?
+    (second:ChargedLatticeLetterAt site (own j.val) (R j.val).center c₂ (w:ℝ) t₂ cut₂
       ((site.chart o).symm z))
-    (center鈧?c鈧佲垐Metric.closedBall (R i.val).center (E鈧€.width i.val))
-    (center鈧?c鈧傗垐Metric.closedBall (R j.val).center (E鈧€.width j.val))
-    (wide:鈭€k:鈫鈧€.labels,8*(w:鈩?鈮鈧€.width k.val) (step:t鈧佲墹4*(w:鈩?)
-    (hA:1鈮) (compare:ChargedAtlasComparisonNear site.atlas 鉄╯ite.window,site.closed,site.inside鉄?未 A)
-    (collar:(site.scale:鈩?*(t鈧?cut鈧?鈮の? (fit:A*(t鈧?cut鈧?+t鈧傗墹4*(w:鈩?) :
-    let B:=chargedReferenceJacobianPrice site.atlas 鉄╯ite.window,site.closed,site.inside鉄?
+    (center₁:c₁∈Metric.closedBall (R i.val).center (E₀.width i.val))
+    (center₂:c₂∈Metric.closedBall (R j.val).center (E₀.width j.val))
+    (wide:∀k:↥E₀.labels,8*(w:ℝ)≤E₀.width k.val) (step:t₁≤4*(w:ℝ))
+    (hA:1≤A) (compare:ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
+    (collar:(site.scale:ℝ)*(t₁+cut₁)≤δ) (fit:A*(t₁+cut₁)+t₂≤4*(w:ℝ)) :
+    let B:=chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
     let sheet:=trace.registered_sheet (anchors:=anchors) slot
     let ob:=site.chart o
-    let e鈧?=site.chart (own i.val)
-    let e鈧?=site.chart (own j.val)
-    let ref:=e鈧?(e鈧?symm c鈧?
+    let e₁:=site.chart (own i.val)
+    let e₂:=site.chart (own j.val)
+    let ref:=e₂ (e₁.symm c₁)
     let raw:=frozen_mean_jet (R j.val).normal (sheet.frozen.mark,sheet.frozen.action) ref
-    let C:=fderiv 鈩?((e鈧?M鈫扢odel) 鈭?(ob.symm:Model鈫扢)) z
-    let Z:=(fderiv 鈩?((e鈧?M鈫扢odel) 鈭?(e鈧?symm:Model鈫扢)) c鈧?.comp
-      (fderiv 鈩?((e鈧?M鈫扢odel) 鈭?(ob.symm:Model鈫扢)) z)
-    鈭€part reg cc supplied order (胃:(R j.val).packet.commonBody) (d:鈩? (J:鈩?,1鈮鈫?
-    鈭€rate value fee:鈩?0鈮ee鈫?鈮alue鈫?R j.val).packet.PolynomialGaussianBounds a rate value鈫?
-      (鈭€S鈯?R j.val).packet.window,(R j.val).packet.JointCoefficientPrice J w S fee)鈫?
-      let t:=nativeRadialSourceSplit _ (sheet.take ((R j.val).packet.key slot 胃)).val
-      let 尉:StrongDual 鈩?Model:=(1+a*(t.2+1/2)) 鈥?sheet.live.directionAt (book:=book) raw a t.1
-      let 畏:=((((R j.val).dividedGaussian part reg cc supplied order).menu slot).mark 胃 (d,c鈧?).frequency
-      鈥栁?comp C-尉.comp Z鈥栤墹(fee*B+value*B^3)*((A*(t鈧?cut鈧?+t鈧?cut鈧?/(w:鈩?) := by
-  intro B sheet ob e鈧?e鈧?ref raw C Z part reg cc supplied order 胃 d J firstOrder rate value fee
-    feeNN valueNN values joint t 尉 畏
-  have Ann:0鈮:=zero_le_one.trans hA
-  obtain 鉄╛,_,_,inWindow,_,travel鉄?=
-    E鈧€.charged_lattice_reference_window R first second Ann compare collar fit (wide j)
-  have active:=((E鈧€.buffer j.val).2 center鈧?.1
-  obtain 鉄╞pos,bound,drift,_鉄?=
-    E鈧€.charged_reference_jacobians R o z seen i j first second center鈧?wide step Ann compare collar fit
-  have applyLaw:鈥栁?comp C-尉.comp Z鈥栤墹(fee/(w:鈩?*_root_.Dist.dist c鈧?ref)*鈥朇鈥?value*鈥朇-Z鈥?=
-    (sheet.reference ref inWindow).2.2.2 part reg cc supplied order 胃 d w J firstOrder
-      rate value fee values joint c鈧?active C Z
-  let length:=A*(t鈧?cut鈧?+t鈧?cut鈧?
-  have stepNN:0鈮鈧?cut鈧?=dist_nonneg.trans first.toLattice
-  have otherNN:0鈮鈧?cut鈧?=dist_nonneg.trans second.toLattice
-  have lengthLeg:t鈧?cut鈧佲墹length:=by
+    let C:=fderiv ℝ ((e₂:M→Model) ∘ (ob.symm:Model→M)) z
+    let Z:=(fderiv ℝ ((e₂:M→Model) ∘ (e₁.symm:Model→M)) c₁).comp
+      (fderiv ℝ ((e₁:M→Model) ∘ (ob.symm:Model→M)) z)
+    ∀part reg cc supplied order (θ:(R j.val).packet.commonBody) (d:ℝ) (J:ℕ),1≤J→
+    ∀rate value fee:ℝ,0≤fee→0≤value→(R j.val).packet.PolynomialGaussianBounds a rate value→
+      (∀S⊆(R j.val).packet.window,(R j.val).packet.JointCoefficientPrice J w S fee)→
+      let t:=nativeRadialSourceSplit _ (sheet.take ((R j.val).packet.key slot θ)).val
+      let ξ:StrongDual ℝ Model:=(1+a*(t.2+1/2)) • sheet.live.directionAt (book:=book) raw a t.1
+      let η:=((((R j.val).dividedGaussian part reg cc supplied order).menu slot).mark θ (d,c₂)).frequency
+      ‖η.comp C-ξ.comp Z‖≤(fee*B+value*B^3)*((A*(t₁+cut₁)+t₂+cut₂)/(w:ℝ)) := by
+  intro B sheet ob e₁ e₂ ref raw C Z part reg cc supplied order θ d J firstOrder rate value fee
+    feeNN valueNN values joint t ξ η
+  have Ann:0≤A:=zero_le_one.trans hA
+  obtain ⟨_,_,_,inWindow,_,travel⟩:=
+    E₀.charged_lattice_reference_window R first second Ann compare collar fit (wide j)
+  have active:=((E₀.buffer j.val).2 center₂).1
+  obtain ⟨bpos,bound,drift,_⟩:=
+    E₀.charged_reference_jacobians R o z seen i j first second center₁ wide step Ann compare collar fit
+  have applyLaw:‖η.comp C-ξ.comp Z‖≤(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖+value*‖C-Z‖:=
+    (sheet.reference ref inWindow).2.2.2 part reg cc supplied order θ d w J firstOrder
+      rate value fee values joint c₂ active C Z
+  let length:=A*(t₁+cut₁)+t₂+cut₂
+  have stepNN:0≤t₁+cut₁:=dist_nonneg.trans first.toLattice
+  have otherNN:0≤t₂+cut₂:=dist_nonneg.trans second.toLattice
+  have lengthLeg:t₁+cut₁≤length:=by
     have firstLe:=le_mul_of_one_le_left stepNN hA
     dsimp only [length]
     linarith only [firstLe,otherNN]
-  have stepRatio:t鈧?cut鈧佲墹length/(w:鈩?:=(le_div_iff鈧€ w.property).mpr
+  have stepRatio:t₁+cut₁≤length/(w:ℝ):=(le_div_iff₀ w.property).mpr
     ((mul_le_of_le_one_right stepNN small).trans lengthLeg)
-  have bnn:0鈮:=zero_le_one.trans bpos
-  have moved:_root_.Dist.dist c鈧?ref鈮ength:=by rw [dist_comm]; exact travel
-  have term鈧?(fee/(w:鈩?*_root_.Dist.dist c鈧?ref)*鈥朇鈥栤墹(fee*B)*(length/(w:鈩?):=by
+  have bnn:0≤B:=zero_le_one.trans bpos
+  have moved:_root_.Dist.dist c₂ ref≤length:=by rw [dist_comm]; exact travel
+  have term₁:(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖≤(fee*B)*(length/(w:ℝ)):=by
     calc
-      _鈮?fee/(w:鈩?*length)*B:=mul_le_mul
+      _≤(fee/(w:ℝ)*length)*B:=mul_le_mul
         (mul_le_mul_of_nonneg_left moved (div_nonneg feeNN w.property.le)) bound (norm_nonneg _)
         (mul_nonneg (div_nonneg feeNN w.property.le) (stepNN.trans lengthLeg))
       _=_:=by ring
-  have term鈧?value*鈥朇-Z鈥栤墹(value*B^3)*(length/(w:鈩?):=by
+  have term₂:value*‖C-Z‖≤(value*B^3)*(length/(w:ℝ)):=by
     calc
-      _鈮alue*(B^3*(length/(w:鈩?)):=mul_le_mul_of_nonneg_left
+      _≤value*(B^3*(length/(w:ℝ))):=mul_le_mul_of_nonneg_left
         (drift.trans (mul_le_mul_of_nonneg_left stepRatio (pow_nonneg bnn _))) valueNN
       _=_:=by ring
-  exact applyLaw.trans ((add_le_add term鈧?term鈧?.trans_eq (add_mul _ _ _).symm)
+  exact applyLaw.trans ((add_le_add term₁ term₂).trans_eq (add_mul _ _ _).symm)
 
 
 
 /-- Read the angular dimensions of this elected radial room and use its original layout
 to produce moment strata on the augmented coordinates. -/
 theorem OriginalRadialRoomTrace.moment_strata
-    {i:芦喂禄} {site:MixedPhysicalSite (鈩曗姇鈩? 芦喂禄 n M} {xm:M} {a:鈩潁
-    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j鈧€ met (nativeRadialLaws (laws i))
+    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
+    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
       (nativeRadialBodies (bodies i)) a xm}
-    (trace:OriginalRadialRoomTrace (未鈧?=未鈧? anchors R)
-    (degree slots:鈩? (reserve velocity:鈩?
-    (count:R.packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true))
-    (layouts:鈭€c鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true),鈭€arity:Fin c鈫掆剷,
-      (鈭€j,arity j鈮nchors.momentArityBound)鈫扲adialMomentStrata arity degree slots reserve 鈭?
-      Real.sqrt ((radialMomentHaar arity).real univ)*Real.sqrt slots鈮elocity) :
-    鈭僶ldArity:Fin R.packet.count鈫掆剷,(鈭€j,R.packet.arity j=oldArity j+1) 鈭?
-      RadialMomentStrata oldArity degree slots reserve 鈭?
-      Real.sqrt ((radialMomentHaar oldArity).real univ)*Real.sqrt slots鈮elocity := by
-  obtain 鉄▂,N,P,hx,stamp,kernel,frame,menu,_,labels,_,_,_,_,shape,_鉄?=trace
+    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R)
+    (degree slots:ℕ) (reserve velocity:ℝ)
+    (count:R.packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true))
+    (layouts:∀c≤∑o:«ι»,Fintype.card (anchors.Label o true),∀arity:Fin c→ℕ,
+      (∀j,arity j≤anchors.momentArityBound)→RadialMomentStrata arity degree slots reserve ∧
+      Real.sqrt ((radialMomentHaar arity).real univ)*Real.sqrt slots≤velocity) :
+    ∃oldArity:Fin R.packet.count→ℕ,(∀j,R.packet.arity j=oldArity j+1) ∧
+      RadialMomentStrata oldArity degree slots reserve ∧
+      Real.sqrt ((radialMomentHaar oldArity).real univ)*Real.sqrt slots≤velocity := by
+  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,_,labels,_,_,_,_,shape,_⟩:=trace
   let old:=fun j=>P.arity (labels.symm j)
-  refine 鉄╫ld,?_,layouts _ count old (fun j=>menu.arity_le anchors hx stamp kernel frame (labels.symm j))鉄?
+  refine ⟨old,?_,layouts _ count old (fun j=>menu.arity_le anchors hx stamp kernel frame (labels.symm j))⟩
   intro j
   simpa only [old,labels.apply_symm_apply] using (shape (labels.symm j)).1
 
 theorem radial_estimate_of_rows {keepRows : Bool} {estimate rows : Prop}
     (paid : MaterialEstimateWithRows keepRows estimate rows) : estimate := by
   cases keepRows
-  路 exact paid
-  路 exact paid.1
+  · exact paid
+  · exact paid.1
 
 theorem radial_rows_at_purchase {keepRows : Bool} {estimate rows : Prop}
     (paid : MaterialEstimateWithRows keepRows estimate rows) (kept : keepRows=true) : rows := by
@@ -422,135 +422,135 @@ theorem radial_rows_at_purchase {keepRows : Bool} {estimate rows : Prop}
   exact paid.2
 
 theorem radial_estimate_keep_rows {estimate rows : Prop} (keepRows : Bool)
-    (paid : estimate) (price : keepRows=true 鈫?rows) : MaterialEstimateWithRows keepRows estimate rows := by
+    (paid : estimate) (price : keepRows=true → rows) : MaterialEstimateWithRows keepRows estimate rows := by
   cases keepRows
-  路 exact paid
-  路 exact 鉄╬aid,price rfl鉄?
+  · exact paid
+  · exact ⟨paid,price rfl⟩
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPrices
-    (keepRows : Bool) (rowCost inverseCost : 鈩曗啋鈩?
-    (grades:PaidMaterialGrades n) (angularAt:鈩曗啋鈩濃啋鈩?
-    {tol physical 纬 scalar:鈩潁 (quote:anchors.WeakMaterialQuote tol physical 纬 scalar (grades.grade 0 (blocks.block 1).grade))
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) (lossAt:鈩曗啋鈩?
-    (positiveCost:Option (鈩曗啋鈩濃啋鈩濃啋鈩濃啋鈩濃啋Prop):=none) : Prop :=
+    (keepRows : Bool) (rowCost inverseCost : ℕ→ℝ)
+    (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (lossAt:ℕ→ℝ)
+    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) : Prop :=
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    鈭?slow jointCost:鈩曗啋鈩?
+    ∃ slow jointCost:ℕ→ℝ,
     let costs:=fun stage=>quote.radialStageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-    (jointCost 0=quote.initialJointFee 鈭?slow 0=quote.initialSlowFee) 鈭?
-    鈭€ ceiling:鈩曗啋鈩?(鈭€k,0<ceiling k)鈫?
-    鈭僺lot:M鈫扢,(鈭€xm,slot xm鈭坮ooms.centers) 鈭?鈭€centers:芦喂禄鈫扢odel,
-    鈭僺mall:(terminalWidth:鈩?鈮?,鈭僣aps:鈩曗啋鈩?(鈭€k,0<caps k鈭aps k鈮equest k) 鈭?caps 0=request 0 鈭?
-      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg 鈭?
-      (鈭€k:鈩?k鈮?鈫抦atch positiveCost with
-        | none => caps k鈮eiling k
-        | some pay => caps k鈮eiling k 鈭?鈭€h:鈩?0<h鈫抙鈮initeExitCap atlas blocks caps guard hg k鈫?
-            pay k (slow k) (jointCost k) (ceiling k) h) 鈭?
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg 鈭?
-      鈭€(stage:鈩? (state:state岫?,
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:鈩?*伪t) stage state 鈫?
-      state.amplitude鈮?installedQuarticAmplitude atlas blocks request guard hg 鈫?
-      state.amplitude鈮initeExitCap atlas blocks caps guard hg stage 鈫?
-      鈥杝tate.low atlas centers terminalWidth鈥栤墹guard 鈫?
-      鈭€ (phase:芦喂禄鈫?鈩曗姇鈩?鈫扢odel鈫掆劃) (wave:芦喂禄鈫?鈩曗姇鈩?鈫掆劃),
+    (jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
+    ∀ ceiling:ℕ→ℝ,(∀k,0<ceiling k)→
+    ∃slot:M→M,(∀xm,slot xm∈rooms.centers) ∧ ∀centers:«ι»→Model,
+    ∃small:(terminalWidth:ℝ)≤1,∃caps:ℕ→ℝ,(∀k,0<caps k∧caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      (∀k:ℕ,k≠0→match positiveCost with
+        | none => caps k≤ceiling k
+        | some pay => caps k≤ceiling k ∧ ∀h:ℝ,0<h→h≤finiteExitCap atlas blocks caps guard hg k→
+            pay k (slow k) (jointCost k) (ceiling k) h) ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀(stage:ℕ) (state:stateᶠ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks request guard hg →
+      state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+      ‖state.low atlas centers terminalWidth‖≤guard →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
       let par:=parAt stage
       let J:=orders stage
       let fee:=costs stage
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
-        smoothFout 伪t slopePos slopeOne stage par.尾 par.beta_pos.le par.fine_width state phase wave
-      let t:=(1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-lossAt stage)
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
-      鈭?R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) (angularAt stage state.amplitude) xm,
-      鈭?E鈧€:ReachedGaussianPartition R,E鈧€.width=(fun x=>(R x).radius/2) 鈭?
-        E鈧€.PhysicalBumps R (t/128) 鈭?
-        (鈭€order x,(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€i a,E鈧€.admitsBand R order par x state.amplitude i a) 鈭?
-        (鈭€xm:M,(R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-        (鈭€xm:M,MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (未鈧?=未鈧? anchors (R xm) keepRows)
-          (PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t (rowCost stage) (inverseCost stage))) 鈭?
-        鈭?hw:0<t/128,let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-        (鈭€xm:M,(R xm).ground.cut=physicalGroundCutoff n 鈭?
-          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.位 (radialMaterialValueFee n r quote.gaussianValue) 鈭?
-          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ鈮nchors.productMassFee 鈭?
-            鈭€a,((R xm).packet.density a:鈩?鈮nchors.productMassFee) 鈭?
-          鈭€Z鈯?R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))) 鈭?
-        鈭€order:鈩?let target:=E鈧€.sharedTargets R order scalar
-        let G:=E鈧€.gaussian R order
-        (鈭€k鈮,鈭€i:鈫鈧€.labels,let O:=(E鈧€.equation R i).domain
-          WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?(target k).chartRead i z) (fee k).1 鈭?
-          鈭€a,WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?
-            (target k).densityRead R E鈧€ order k scalar i a z) (fee k).2) 鈭?
-        鈭€p鈮,鈭€x:鈩?(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€d鈭圛cc (0:鈩? (Real.sqrt (state.amplitude^x)),鈭€(i:鈫鈧€.labels) a (z:(E鈧€.equation R i).domain),
-          (1/2:鈩?鈮も垜k:Fin(p+1),d^k.val*(target k.val).intensities R E鈧€ k.val scalar i z
+      ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) (angularAt stage state.amplitude) xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+        (∀xm:M,MaterialEstimateWithRows keepRows (OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R xm) keepRows)
+          (PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t (rowCost stage) (inverseCost stage))) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ (radialMaterialValueFee n r quote.gaussianValue) ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithOrders
-    (grades:PaidMaterialGrades n) (angularAt:鈩曗啋鈩濃啋鈩?
-    {tol physical 纬 scalar:鈩潁 (quote:anchors.WeakMaterialQuote tol physical 纬 scalar (grades.grade 0 (blocks.block 1).grade))
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) (lossAt:鈩曗啋鈩?
-    (positiveCost:Option (鈩曗啋鈩濃啋鈩濃啋鈩濃啋鈩濃啋Prop):=none) : Prop :=
+    (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (lossAt:ℕ→ℝ)
+    (positiveCost:Option (ℕ→ℝ→ℝ→ℝ→ℝ→Prop):=none) : Prop :=
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    鈭?slow jointCost:鈩曗啋鈩?
+    ∃ slow jointCost:ℕ→ℝ,
     let costs:=fun stage=>quote.radialStageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-    (jointCost 0=quote.initialJointFee 鈭?slow 0=quote.initialSlowFee) 鈭?
-    鈭€ ceiling:鈩曗啋鈩?(鈭€k,0<ceiling k)鈫?
-    鈭僺lot:M鈫扢,(鈭€xm,slot xm鈭坮ooms.centers) 鈭?鈭€centers:芦喂禄鈫扢odel,
-    鈭僺mall:(terminalWidth:鈩?鈮?,鈭僣aps:鈩曗啋鈩?(鈭€k,0<caps k鈭aps k鈮equest k) 鈭?caps 0=request 0 鈭?
-      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg 鈭?
-      (鈭€k:鈩?k鈮?鈫抦atch positiveCost with
-        | none => caps k鈮eiling k
-        | some pay => caps k鈮eiling k 鈭?鈭€h:鈩?0<h鈫抙鈮initeExitCap atlas blocks caps guard hg k鈫?
-            pay k (slow k) (jointCost k) (ceiling k) h) 鈭?
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg 鈭?
-      鈭€(stage:鈩? (state:state岫?,
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:鈩?*伪t) stage state 鈫?
-      state.amplitude鈮?installedQuarticAmplitude atlas blocks request guard hg 鈫?
-      state.amplitude鈮initeExitCap atlas blocks caps guard hg stage 鈫?
-      鈥杝tate.low atlas centers terminalWidth鈥栤墹guard 鈫?
-      鈭€ (phase:芦喂禄鈫?鈩曗姇鈩?鈫扢odel鈫掆劃) (wave:芦喂禄鈫?鈩曗姇鈩?鈫掆劃),
+    (jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
+    ∀ ceiling:ℕ→ℝ,(∀k,0<ceiling k)→
+    ∃slot:M→M,(∀xm,slot xm∈rooms.centers) ∧ ∀centers:«ι»→Model,
+    ∃small:(terminalWidth:ℝ)≤1,∃caps:ℕ→ℝ,(∀k,0<caps k∧caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      (∀k:ℕ,k≠0→match positiveCost with
+        | none => caps k≤ceiling k
+        | some pay => caps k≤ceiling k ∧ ∀h:ℝ,0<h→h≤finiteExitCap atlas blocks caps guard hg k→
+            pay k (slow k) (jointCost k) (ceiling k) h) ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀(stage:ℕ) (state:stateᶠ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks request guard hg →
+      state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+      ‖state.low atlas centers terminalWidth‖≤guard →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
       let par:=parAt stage
       let J:=orders stage
       let fee:=costs stage
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
-        smoothFout 伪t slopePos slopeOne stage par.尾 par.beta_pos.le par.fine_width state phase wave
-      let t:=(1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-lossAt stage)
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
-      鈭?R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) (angularAt stage state.amplitude) xm,
-      鈭?E鈧€:ReachedGaussianPartition R,E鈧€.width=(fun x=>(R x).radius/2) 鈭?
-        E鈧€.PhysicalBumps R (t/128) 鈭?
-        (鈭€order x,(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€i a,E鈧€.admitsBand R order par x state.amplitude i a) 鈭?
-        (鈭€xm:M,(R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-        (鈭€xm:M,OriginalRadialRoomTrace (未鈧?=未鈧? anchors (R xm)) 鈭?
-        鈭?hw:0<t/128,let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-        (鈭€xm:M,(R xm).ground.cut=physicalGroundCutoff n 鈭?
-          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.位 (radialMaterialValueFee n r quote.gaussianValue) 鈭?
-          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ鈮nchors.productMassFee 鈭?
-            鈭€a,((R xm).packet.density a:鈩?鈮nchors.productMassFee) 鈭?
-          鈭€Z鈯?R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))) 鈭?
-        鈭€order:鈩?let target:=E鈧€.sharedTargets R order scalar
-        let G:=E鈧€.gaussian R order
-        (鈭€k鈮,鈭€i:鈫鈧€.labels,let O:=(E鈧€.equation R i).domain
-          WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?(target k).chartRead i z) (fee k).1 鈭?
-          鈭€a,WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?
-            (target k).densityRead R E鈧€ order k scalar i a z) (fee k).2) 鈭?
-        鈭€p鈮,鈭€x:鈩?(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€d鈭圛cc (0:鈩? (Real.sqrt (state.amplitude^x)),鈭€(i:鈫鈧€.labels) a (z:(E鈧€.equation R i).domain),
-          (1/2:鈩?鈮も垜k:Fin(p+1),d^k.val*(target k.val).intensities R E鈧€ k.val scalar i z
+      ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) (angularAt stage state.amplitude) xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+        (∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R xm)) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ (radialMaterialValueFee n r quote.gaussianValue) ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityStagesWithOrders
     (grades:PaidMaterialGrades n)
-    {tol physical 纬 scalar:鈩潁 (quote:anchors.WeakMaterialQuote tol physical 纬 scalar (grades.grade 0 (blocks.block 1).grade))
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) (lossAt:鈩曗啋鈩? (keepInitial:Bool:=false) : Prop :=
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (lossAt:ℕ→ℝ) (keepInitial:Bool:=false) : Prop :=
   quote.DensityStagesAtAngularRadiusWithOrders (grades:=grades) (angularAt:=fun _ _=>r)
       (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
       (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -561,431 +561,431 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityStagesWithOrders
 /-- The two observer errors for the actual positive positions on one correction history.
 The sampled diagonal and the placed strain use the same finite partition and physical width. -/
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.SpatialPrimaryStages
-    (angularAt:鈩曗啋鈩濃啋鈩? {tol physical 纬 scalar:鈩潁
-    (quote:anchors.WeakMaterialQuote tol physical 纬 scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) (tolerance:鈩曗啋鈩? : Prop :=
+    (angularAt:ℕ→ℝ→ℝ) {tol physical γ scalar:ℝ}
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (tolerance:ℕ→ℝ) : Prop :=
     let grades:=PaidMaterialGrades.fixedFlight n
-    let lossAt:=fun k=>blockExponent k/640-(parAt k).尾
+    let lossAt:=fun k=>blockExponent k/640-(parAt k).β
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    鈭?slow jointCost:鈩曗啋鈩?
+    ∃ slow jointCost:ℕ→ℝ,
     let costs:=fun stage=>quote.stageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-    (costs 0=quote.solvedSourceFees geometry 鈭?jointCost 0=quote.initialJointFee 鈭?slow 0=quote.initialSlowFee) 鈭?
-    鈭€ ceiling:鈩曗啋鈩?(鈭€k,0<ceiling k)鈫?
-    鈭僺lot:M鈫扢,(鈭€xm,slot xm鈭坮ooms.centers) 鈭?鈭€centers:芦喂禄鈫扢odel,
-    鈭僺mall:(terminalWidth:鈩?鈮?,鈭僣aps:鈩曗啋鈩?(鈭€k,0<caps k鈭aps k鈮equest k) 鈭?caps 0=request 0 鈭?
-      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg 鈭?
-      (鈭€k:鈩?k鈮?鈫抍aps k鈮eiling k) 鈭?
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg 鈭?
-      鈭€(stage:鈩? (state:state岫?,
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:鈩?*伪t) stage state 鈫?
-      state.amplitude鈮?installedQuarticAmplitude atlas blocks request guard hg 鈫?
-      state.amplitude鈮initeExitCap atlas blocks caps guard hg stage 鈫?
-      鈥杝tate.low atlas centers terminalWidth鈥栤墹guard 鈫?
-      鈭€ (phase:芦喂禄鈫?鈩曗姇鈩?鈫扢odel鈫掆劃) (wave:芦喂禄鈫?鈩曗姇鈩?鈫掆劃),
+    (costs 0=quote.solvedSourceFees geometry ∧ jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
+    ∀ ceiling:ℕ→ℝ,(∀k,0<ceiling k)→
+    ∃slot:M→M,(∀xm,slot xm∈rooms.centers) ∧ ∀centers:«ι»→Model,
+    ∃small:(terminalWidth:ℝ)≤1,∃caps:ℕ→ℝ,(∀k,0<caps k∧caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      (∀k:ℕ,k≠0→caps k≤ceiling k) ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀(stage:ℕ) (state:stateᶠ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks request guard hg →
+      state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+      ‖state.low atlas centers terminalWidth‖≤guard →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
       let par:=parAt stage
       let J:=orders stage
       let fee:=costs stage
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
-        smoothFout 伪t slopePos slopeOne stage par.尾 par.beta_pos.le par.fine_width state phase wave
-      let t:=(1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-lossAt stage)
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
-      鈭?R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met (laws (own xm)) (bodies (own xm)) (angularAt stage state.amplitude) xm,
-      鈭?E鈧€:ReachedGaussianPartition R,E鈧€.width=(fun x=>(R x).radius/2) 鈭?
-        E鈧€.PhysicalBumps R (t/128) 鈭?
-        (鈭€order x,(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€i a,E鈧€.admitsBand R order par x state.amplitude i a) 鈭?
-        (鈭€xm:M,((R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-          (鈭€j,(R xm).packet.arity j鈮nchors.momentArityBound) 鈭?
-          OriginalRoomFrozenResponses (book:=book) (未鈧?=未鈧? (R xm)) 鈭?
-        鈭?hw:0<t/128,let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-        (鈭€xm:M,(R xm).ground.cut=physicalGroundCutoff n 鈭?
-          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.位 quote.gaussianValue 鈭?
-          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ鈮nchors.productMassFee 鈭?
-            鈭€a,((R xm).packet.density a:鈩?鈮nchors.productMassFee) 鈭?
-          鈭€Z鈯?R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) 鈭?
-        鈭€order:鈩?let target:=E鈧€.sharedTargets R order scalar
-        let G:=E鈧€.gaussian R order
-        (鈭€k鈮,鈭€i:鈫鈧€.labels,let O:=(E鈧€.equation R i).domain
-          WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?(target k).chartRead i z) (fee k).1 鈭?
-          鈭€a,WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?
-            (target k).densityRead R E鈧€ order k scalar i a z) (fee k).2) 鈭?
-        (鈭€p鈮,鈭€x:鈩?(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€d鈭圛cc (0:鈩? (Real.sqrt (state.amplitude^x)),鈭€(i:鈫鈧€.labels) a (z:(E鈧€.equation R i).domain),
-          (1/2:鈩?鈮も垜k:Fin(p+1),d^k.val*(target k.val).intensities R E鈧€ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2) 鈭?
+      ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) (angularAt stage state.amplitude) xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        (∀xm:M,((R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+          (∀j,(R xm).packet.arity j≤anchors.momentArityBound) ∧
+          OriginalRoomFrozenResponses (book:=book) (δ₁:=δ₁) (R xm)) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ quote.gaussianValue ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        (∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+            ((G i).labels z a).1 ((G i).labels z a).2) ∧
         let depth:=nativeGridFeedbackDepth n stage
         let p:=depth-520
         let N:=quarticFeedbackBase (blocks.block (stage+1)).grade depth (0:Fin 2).castSucc
-        鈭€x:鈩?鈭€band:x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾,
+        ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β,
           let d:=Real.sqrt (state.amplitude^x)
-          let step:{v:鈩?/0<v}:=鉄╠*state.amplitude^par.尾,
+          let step:{v:ℝ//0<v}:=⟨d*state.amplitude^par.β,
             mul_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive x))
-              (Real.rpow_pos_of_pos state.positive _)鉄?
-          let prim:=fun i=>E鈧€.chargedGridPrimary R order p scalar par band i d step
-          (鈭僡toms:鈭€i:鈫鈧€.labels,OriginalAngularAtoms (G i).law鈧€,
-            (鈭€i,(鈭€j,0<Real.sqrt ((atoms i).weight j)) 鈭?
-              (鈭慾,(Real.sqrt ((atoms i).weight j))^2=(G i).law鈧€.real univ)) 鈭?
-            鈭€o:芦喂禄,let ob:=site.chart o
-            let physical:=fun z=>鈭慽:鈫鈧€.labels,chartTensorField ob (E鈧€.integratedRoomTensor R order p scalar par band i d).val z
-            let sampled:=fun z=>鈭慽:鈫鈧€.labels,鈭憀,(atoms i).diagonal (prim i l) ob z
+              (Real.rpow_pos_of_pos state.positive _)⟩
+          let prim:=fun i=>E₀.chargedGridPrimary R order p scalar par band i d step
+          (∃atoms:∀i:↥E₀.labels,OriginalAngularAtoms (G i).law₀,
+            (∀i,(∀j,0<Real.sqrt ((atoms i).weight j)) ∧
+              (∑j,(Real.sqrt ((atoms i).weight j))^2=(G i).law₀.real univ)) ∧
+            ∀o:«ι»,let ob:=site.chart o
+            let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p scalar par band i d).val z
+            let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) ob z
             let leading:=chartTensorField ob site.demand.val-chartTensorField ob
-              (linearStrain (I:=IM) site.蟽 site.reference (E鈧€.triangleMean R order p scalar d).field)
-            鈭€z鈭坰ite.obs o,鈭€k鈮,鈭€u v:Model,
+              (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p scalar d).field)
+            ∀z∈site.obs o,∀k≤N,∀u v:Model,
               Nonempty (QuarticComponentJet (fun y=>(physical y-sampled y) u v) z k (state.amplitude^x)
-                ((2*tolerance stage*state.amplitude^(9/8:鈩?)*(鈥杣鈥?鈥杤鈥?)) 鈭?
+                ((2*tolerance stage*state.amplitude^(9/8:ℝ))*(‖u‖*‖v‖))) ∧
               Nonempty (QuarticComponentJet (fun y=>(leading y-physical y) u v) z k (state.amplitude^x)
-                ((tolerance stage*state.amplitude^(9/8:鈩?)*(鈥杣鈥?鈥杤鈥?))) 鈭?
-          E鈧€.SitewisePrimaryReturn R order p N scalar par band state.amplitude d step
-            (tolerance stage*state.amplitude^(9/8:鈩?) (2*tolerance stage*state.amplitude^(9/8:鈩?)
-            (tolerance stage*state.amplitude^(9/8:鈩?)
+                ((tolerance stage*state.amplitude^(9/8:ℝ))*(‖u‖*‖v‖)))) ∧
+          E₀.SitewisePrimaryReturn R order p N scalar par band state.amplitude d step
+            (tolerance stage*state.amplitude^(9/8:ℝ)) (2*tolerance stage*state.amplitude^(9/8:ℝ))
+            (tolerance stage*state.amplitude^(9/8:ℝ))
 
 
 /-- Spend the pre-request first-band quote and refine the positive reference
 budgets once for the measured continuous primary. Every original window,
 source jet and solved density remains attached to the same partition. -/
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.priced_primary_stages_at_angular_radius
-    (angularAt:鈩曗啋鈩濃啋鈩? (keepLayout useGrid:Bool)
-    {tol physical 纬 scalar:鈩潁
-    (quote:anchors.WeakMaterialQuote tol physical 纬 scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (charts:鈭€i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (cover:鈭€i,originalCutoffBody atlas chart i鈯唅nterior (geometry.window i))
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) (tolerance:鈩曗啋鈩? (pos:鈭€k,0<tolerance k)
+    (angularAt:ℕ→ℝ→ℝ) (keepLayout useGrid:Bool)
+    {tol physical γ scalar:ℝ}
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (tolerance:ℕ→ℝ) (pos:∀k,0<tolerance k)
     (stages:quote.DensityStagesAtAngularRadiusWithOrders (angularAt:=angularAt) (keepLayout:=keepLayout) (keepInitial:=true) (grades:=PaidMaterialGrades.fixedFlight n)
       (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (hh:=hh) (place:=place) (doors:=doors) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout geometry request guard hg
-      slopePos slopeOne parAt (fun k=>blockExponent k/640-(parAt k).尾)) :
+      slopePos slopeOne parAt (fun k=>blockExponent k/640-(parAt k).β)) :
     let grades:=PaidMaterialGrades.fixedFlight n
-    let lossAt:=fun k=>blockExponent k/640-(parAt k).尾
-    let depth鈧€:=nativeGridFeedbackDepth n 0
-    let p鈧€:=depth鈧€-520
-    let N鈧€:=quarticFeedbackBase (blocks.block 1).grade depth鈧€ (0:Fin 2).castSucc
-    (鈭€h:鈩?0<h鈫抙鈮?installedQuarticAmplitude atlas blocks request guard hg鈫掆垁x:鈩?
-      (x=blockExponent 0 鈭?x=blockExponent 0+2*(parAt 0).尾)鈫?
-      let w:=(1+32:鈩?*h^(blockExponent 0/2-blockExponent 0/640)/128
-      (if useGrid then quote.spatialSourcePrice geometry (parAt 0) p鈧€ N鈧€ quote.initialJointFee
-          (quote.solvedSourceFees geometry) else quote.initialPositivePrimaryFee geometry (parAt 0) p鈧€ N鈧€)*(Real.sqrt (h^x)/w)^(p鈧€+1)鈮?
-        tolerance 0*h^(9/8:鈩? 鈭?Real.sqrt (h^x)鈮) 鈫?
+    let lossAt:=fun k=>blockExponent k/640-(parAt k).β
+    let depth₀:=nativeGridFeedbackDepth n 0
+    let p₀:=depth₀-520
+    let N₀:=quarticFeedbackBase (blocks.block 1).grade depth₀ (0:Fin 2).castSucc
+    (∀h:ℝ,0<h→h≤ installedQuarticAmplitude atlas blocks request guard hg→∀x:ℝ,
+      (x=blockExponent 0 ∨ x=blockExponent 0+2*(parAt 0).β)→
+      let w:=(1+32:ℝ)*h^(blockExponent 0/2-blockExponent 0/640)/128
+      (if useGrid then quote.spatialSourcePrice geometry (parAt 0) p₀ N₀ quote.initialJointFee
+          (quote.solvedSourceFees geometry) else quote.initialPositivePrimaryFee geometry (parAt 0) p₀ N₀)*(Real.sqrt (h^x)/w)^(p₀+1)≤
+        tolerance 0*h^(9/8:ℝ) ∧ Real.sqrt (h^x)≤w) →
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    鈭?slow jointCost:鈩曗啋鈩?
+    ∃ slow jointCost:ℕ→ℝ,
     let costs:=fun stage=>quote.stageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-    (costs 0=quote.solvedSourceFees geometry 鈭?jointCost 0=quote.initialJointFee 鈭?slow 0=quote.initialSlowFee) 鈭?
-    鈭€ ceiling:鈩曗啋鈩?(鈭€k,0<ceiling k)鈫?
-    鈭僺lot:M鈫扢,(鈭€xm,slot xm鈭坮ooms.centers) 鈭?鈭€centers:芦喂禄鈫扢odel,
-    鈭僺mall:(terminalWidth:鈩?鈮?,鈭僣aps:鈩曗啋鈩?(鈭€k,0<caps k鈭aps k鈮equest k) 鈭?caps 0=request 0 鈭?
-      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg 鈭?
-      (鈭€k:鈩?k鈮?鈫抍aps k鈮eiling k) 鈭?
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg 鈭?
-      鈭€(stage:鈩? (state:state岫?,
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:鈩?*伪t) stage state 鈫?
-      state.amplitude鈮?installedQuarticAmplitude atlas blocks request guard hg 鈫?
-      state.amplitude鈮initeExitCap atlas blocks caps guard hg stage 鈫?
-      鈥杝tate.low atlas centers terminalWidth鈥栤墹guard 鈫?
-      鈭€ (phase:芦喂禄鈫?鈩曗姇鈩?鈫扢odel鈫掆劃) (wave:芦喂禄鈫?鈩曗姇鈩?鈫掆劃),
+    (costs 0=quote.solvedSourceFees geometry ∧ jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
+    ∀ ceiling:ℕ→ℝ,(∀k,0<ceiling k)→
+    ∃slot:M→M,(∀xm,slot xm∈rooms.centers) ∧ ∀centers:«ι»→Model,
+    ∃small:(terminalWidth:ℝ)≤1,∃caps:ℕ→ℝ,(∀k,0<caps k∧caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      (∀k:ℕ,k≠0→caps k≤ceiling k) ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀(stage:ℕ) (state:stateᶠ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks request guard hg →
+      state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+      ‖state.low atlas centers terminalWidth‖≤guard →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
       let par:=parAt stage
       let J:=orders stage
       let fee:=costs stage
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
-        smoothFout 伪t slopePos slopeOne stage par.尾 par.beta_pos.le par.fine_width state phase wave
-      let t:=(1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-lossAt stage)
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
-      鈭?R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met (laws (own xm)) (bodies (own xm)) (angularAt stage state.amplitude) xm,
-      鈭?E鈧€:ReachedGaussianPartition R,E鈧€.width=(fun x=>(R x).radius/2) 鈭?
-        E鈧€.PhysicalBumps R (t/128) 鈭?
-        (鈭€order x,(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€i a,E鈧€.admitsBand R order par x state.amplitude i a) 鈭?
-        (if keepLayout then 鈭€xm:M,
-          ((R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-          (鈭€j,(R xm).packet.arity j鈮nchors.momentArityBound) 鈭?
-          OriginalRoomFrozenResponses (book:=book) (未鈧?=未鈧? (R xm)
-        else 鈭€xm:M,(R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-        鈭?hw:0<t/128,let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-        (鈭€xm:M,(R xm).ground.cut=physicalGroundCutoff n 鈭?
-          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.位 quote.gaussianValue 鈭?
-          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ鈮nchors.productMassFee 鈭?
-            鈭€a,((R xm).packet.density a:鈩?鈮nchors.productMassFee) 鈭?
-          鈭€Z鈯?R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) 鈭?
-        鈭€order:鈩?let target:=E鈧€.sharedTargets R order scalar
-        let G:=E鈧€.gaussian R order
-        (鈭€k鈮,鈭€i:鈫鈧€.labels,let O:=(E鈧€.equation R i).domain
-          WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?(target k).chartRead i z) (fee k).1 鈭?
-          鈭€a,WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?
-            (target k).densityRead R E鈧€ order k scalar i a z) (fee k).2) 鈭?
-        (鈭€p鈮,鈭€x:鈩?(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€d鈭圛cc (0:鈩? (Real.sqrt (state.amplitude^x)),鈭€(i:鈫鈧€.labels) a (z:(E鈧€.equation R i).domain),
-          (1/2:鈩?鈮も垜k:Fin(p+1),d^k.val*(target k.val).intensities R E鈧€ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2) 鈭?
+      ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) (angularAt stage state.amplitude) xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        (if keepLayout then ∀xm:M,
+          ((R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+          (∀j,(R xm).packet.arity j≤anchors.momentArityBound) ∧
+          OriginalRoomFrozenResponses (book:=book) (δ₁:=δ₁) (R xm)
+        else ∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ quote.gaussianValue ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        (∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+            ((G i).labels z a).1 ((G i).labels z a).2) ∧
         let depth:=nativeGridFeedbackDepth n stage
         let p:=depth-520
         let N:=quarticFeedbackBase (blocks.block (stage+1)).grade depth (0:Fin 2).castSucc
-        鈭€x:鈩?鈭€band:x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾,
+        ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β,
           let d:=Real.sqrt (state.amplitude^x)
           if useGrid then
-            let step:{v:鈩?/0<v}:=鉄╠*state.amplitude^par.尾,
+            let step:{v:ℝ//0<v}:=⟨d*state.amplitude^par.β,
               mul_pos (Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive x))
-                (Real.rpow_pos_of_pos state.positive _)鉄?
-            let prim:=fun i=>E鈧€.chargedGridPrimary R order p scalar par band i d step
-            (鈭僡toms:鈭€i:鈫鈧€.labels,OriginalAngularAtoms (G i).law鈧€,
-              (鈭€i,(鈭€j,0<Real.sqrt ((atoms i).weight j)) 鈭?
-                (鈭慾,(Real.sqrt ((atoms i).weight j))^2=(G i).law鈧€.real univ)) 鈭?
-              鈭€o:芦喂禄,let ob:=site.chart o
-              let physical:=fun z=>鈭慽:鈫鈧€.labels,chartTensorField ob (E鈧€.integratedRoomTensor R order p scalar par band i d).val z
-              let sampled:=fun z=>鈭慽:鈫鈧€.labels,鈭憀,(atoms i).diagonal (prim i l) ob z
+                (Real.rpow_pos_of_pos state.positive _)⟩
+            let prim:=fun i=>E₀.chargedGridPrimary R order p scalar par band i d step
+            (∃atoms:∀i:↥E₀.labels,OriginalAngularAtoms (G i).law₀,
+              (∀i,(∀j,0<Real.sqrt ((atoms i).weight j)) ∧
+                (∑j,(Real.sqrt ((atoms i).weight j))^2=(G i).law₀.real univ)) ∧
+              ∀o:«ι»,let ob:=site.chart o
+              let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p scalar par band i d).val z
+              let sampled:=fun z=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) ob z
               let leading:=chartTensorField ob site.demand.val-chartTensorField ob
-                (linearStrain (I:=IM) site.蟽 site.reference (E鈧€.triangleMean R order p scalar d).field)
-              鈭€z鈭坰ite.obs o,鈭€k鈮,鈭€u v:Model,
+                (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p scalar d).field)
+              ∀z∈site.obs o,∀k≤N,∀u v:Model,
                 Nonempty (QuarticComponentJet (fun y=>(physical y-sampled y) u v) z k (state.amplitude^x)
-                  ((2*tolerance stage*state.amplitude^(9/8:鈩?)*(鈥杣鈥?鈥杤鈥?)) 鈭?
+                  ((2*tolerance stage*state.amplitude^(9/8:ℝ))*(‖u‖*‖v‖))) ∧
                 Nonempty (QuarticComponentJet (fun y=>(leading y-physical y) u v) z k (state.amplitude^x)
-                  ((tolerance stage*state.amplitude^(9/8:鈩?)*(鈥杣鈥?鈥杤鈥?))) 鈭?
-            E鈧€.SitewisePrimaryReturn R order p N scalar par band state.amplitude d step
-              (tolerance stage*state.amplitude^(9/8:鈩?) (2*tolerance stage*state.amplitude^(9/8:鈩?)
-              (tolerance stage*state.amplitude^(9/8:鈩?)
+                  ((tolerance stage*state.amplitude^(9/8:ℝ))*(‖u‖*‖v‖)))) ∧
+            E₀.SitewisePrimaryReturn R order p N scalar par band state.amplitude d step
+              (tolerance stage*state.amplitude^(9/8:ℝ)) (2*tolerance stage*state.amplitude^(9/8:ℝ))
+              (tolerance stage*state.amplitude^(9/8:ℝ))
           else
-            鈭€o:芦喂禄,let ob:=site.chart o
+            ∀o:«ι»,let ob:=site.chart o
             let leading:=chartTensorField ob site.demand.val-chartTensorField ob
-              (linearStrain (I:=IM) site.蟽 site.reference (E鈧€.triangleMean R order p scalar d).field)
-            let physical:=fun z=>鈭慽:鈫鈧€.labels,chartTensorField ob (E鈧€.integratedRoomTensor R order p scalar par band i d).val z
-            鈭€z鈭坰ite.obs o,鈭€k鈮,鈭€u v:Model,
+              (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p scalar d).field)
+            let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p scalar par band i d).val z
+            ∀z∈site.obs o,∀k≤N,∀u v:Model,
               Nonempty (QuarticComponentJet (fun y=>(leading y-physical y) u v) z k (state.amplitude^x)
-                ((tolerance stage*state.amplitude^(9/8:鈩?)*(鈥杣鈥?鈥杤鈥?)) := by
+                ((tolerance stage*state.amplitude^(9/8:ℝ))*(‖u‖*‖v‖))) := by
   classical
-  intro grades lossAt depth鈧€ p鈧€ N鈧€ initial orders
-  obtain 鉄╯low,jointCost,first,chooseWindows鉄?=stages
+  intro grades lossAt depth₀ p₀ N₀ initial orders
+  obtain ⟨slow,jointCost,first,chooseWindows⟩:=stages
   let costs:=fun stage=>quote.stageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-  have same:costs 0=quote.solvedSourceFees geometry 鈭?jointCost 0=quote.initialJointFee 鈭?
+  have same:costs 0=quote.solvedSourceFees geometry ∧ jointCost 0=quote.initialJointFee ∧
       slow 0=quote.initialSlowFee:=first
-  let count:=鈭憃:芦喂禄,Fintype.card (anchors.Label o true)
+  let count:=∑o:«ι»,Fintype.card (anchors.Label o true)
   let pAt:=fun k=>nativeGridFeedbackDepth n k-520
   let nAt:=fun k=>quarticFeedbackBase (blocks.block (k+1)).grade (nativeGridFeedbackDepth n k) (0:Fin 2).castSucc
-  have rate:0<quote.位:=quote.numbers.2.2.2.2.2.2.2.2.1
+  have rate:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
   let continuousCost:=fun k=>physicalPositivePrimaryPairFee atlas geometry (pAt k) (nAt k) count (parAt k)
-    anchors.productMassFee (jointCost k) quote.位 quote.gaussianValue rate (fun j=>(costs k j).2)
+    anchors.productMassFee (jointCost k) quote.λ quote.gaussianValue rate (fun j=>(costs k j).2)
   let price:=fun k=>if useGrid then quote.spatialSourcePrice geometry (parAt k) (pAt k) (nAt k)
       (jointCost k) (costs k) else continuousCost k
-  have one (k:鈩?:1鈮rice k:=by
+  have one (k:ℕ):1≤price k:=by
     cases useGrid
-    路 exact le_max_left _ _
-    路 exact quote.one_le_spatialSourcePrice geometry (parAt k) (pAt k) (nAt k) (jointCost k) (costs k)
-  have before:price 0=(if useGrid then quote.spatialSourcePrice geometry (parAt 0) p鈧€ N鈧€
+    · exact le_max_left _ _
+    · exact quote.one_le_spatialSourcePrice geometry (parAt k) (pAt k) (nAt k) (jointCost k) (costs k)
+  have before:price 0=(if useGrid then quote.spatialSourcePrice geometry (parAt 0) p₀ N₀
       quote.initialJointFee (quote.solvedSourceFees geometry) else quote.initialPositivePrimaryFee geometry
-      (parAt 0) p鈧€ N鈧€):=by
+      (parAt 0) p₀ N₀):=by
     cases useGrid
-    路 change physicalPositivePrimaryPairFee atlas geometry p鈧€ N鈧€ count (parAt 0) anchors.productMassFee
-        (jointCost 0) quote.位 quote.gaussianValue rate (fun j=>(costs 0 j).2)=_
+    · change physicalPositivePrimaryPairFee atlas geometry p₀ N₀ count (parAt 0) anchors.productMassFee
+        (jointCost 0) quote.λ quote.gaussianValue rate (fun j=>(costs 0 j).2)=_
       rw [same.1,same.2.1] <;> rfl
-    路 change quote.spatialSourcePrice geometry (parAt 0) p鈧€ N鈧€ (jointCost 0) (costs 0)=_
+    · change quote.spatialSourcePrice geometry (parAt 0) p₀ N₀ (jointCost 0) (costs 0)=_
       rw [same.1,same.2.1]
   choose tail tailPos tailOne spend using fun k=>
     exists_fixed_positive_primary_entry n k (parAt k) (price k) (tolerance k) (one k) (pos k)
-  refine 鉄╯low,jointCost,same,?_鉄?
+  refine ⟨slow,jointCost,same,?_⟩
   intro ceiling ceilingPos
-  obtain 鉄╯lot,belongs,windows鉄?=chooseWindows (fun k=>min (tail k) (ceiling k))
+  obtain ⟨slot,belongs,windows⟩:=chooseWindows (fun k=>min (tail k) (ceiling k))
     (fun k=>lt_min (tailPos k) (ceilingPos k))
-  refine 鉄╯lot,belongs,?_鉄?
+  refine ⟨slot,belongs,?_⟩
   intro centers
-  obtain 鉄╯mall,caps,paid,capsZero,amplitude,below,table,points鉄?=windows centers
-  refine 鉄╯mall,caps,paid,capsZero,amplitude,fun k nz=>(below k nz).trans (min_le_right _ _),table,?_鉄?
+  obtain ⟨small,caps,paid,capsZero,amplitude,below,table,points⟩:=windows centers
+  refine ⟨small,caps,paid,capsZero,amplitude,fun k nz=>(below k nz).trans (min_le_right _ _),table,?_⟩
   intro stage state standard init exit low phase wave par J fee site t own
-  obtain 鉄≧,E鈧€,widths,bumps,admitted,counted,hw,roomsAt,targets鉄?=
+  obtain ⟨R,E₀,widths,bumps,admitted,counted,hw,roomsAt,targets⟩:=
     points stage state standard init exit low phase wave
-  have number (xm:M):(R xm).packet.count鈮ount:=by
+  have number (xm:M):(R xm).packet.count≤count:=by
     cases keepLayout
-    路 exact counted xm
-    路 exact (counted xm).1
-  refine 鉄≧,E鈧€,widths,bumps,admitted,counted,hw,roomsAt,?_鉄?
+    · exact counted xm
+    · exact (counted xm).1
+  refine ⟨R,E₀,widths,bumps,admitted,counted,hw,roomsAt,?_⟩
   intro order target G
-  obtain 鉄╦ets,floors鉄?=targets order
-  refine 鉄╦ets,floors,?_鉄?
+  obtain ⟨jets,floors⟩:=targets order
+  refine ⟨jets,floors,?_⟩
   intro depth p N x band d
-  let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-  have shape:N+p+5鈮:=by
-    change (blocks.block (stage+1)).grade+2*(depth+1)+p+5鈮?
+  let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+  have shape:N+p+5≤J:=by
+    change (blocks.block (stage+1)).grade+2*(depth+1)+p+5≤
       (blocks.block (stage+1)).grade+p+3+2*(depth+1)+3
     omega
-  have widthValue:(w:鈩?=(1+32:鈩?*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128:=by
-    change (1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-(blockExponent stage/640-par.尾))/128=_
-    rw [show blockExponent stage/2-par.尾-(blockExponent stage/640-par.尾)=
+  have widthValue:(w:ℝ)=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128:=by
+    change (1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-(blockExponent stage/640-par.β))/128=_
+    rw [show blockExponent stage/2-par.β-(blockExponent stage/640-par.β)=
       blockExponent stage/2-blockExponent stage/640 by ring]
-  have widthOne:(w:鈩?鈮?:=by
+  have widthOne:(w:ℝ)≤1:=by
     rw [widthValue]
     have le:=Real.rpow_le_one state.positive.le state.small.le
-      (show 0鈮lockExponent stage/2-blockExponent stage/640 by linarith only [blockExponent_pos stage])
+      (show 0≤blockExponent stage/2-blockExponent stage/640 by linarith only [blockExponent_pos stage])
     linarith only [le]
-  have cost:price stage*(d/(w:鈩?)^(p+1)鈮olerance stage*state.amplitude^(9/8:鈩? 鈭?d鈮?w:鈩?:=by
+  have cost:price stage*(d/(w:ℝ))^(p+1)≤tolerance stage*state.amplitude^(9/8:ℝ) ∧ d≤(w:ℝ):=by
     rw [widthValue]
     by_cases zero:stage=0
-    路 subst stage
+    · subst stage
       rw [before]
       exact initial state.amplitude state.positive init x band
-    路 have buy:state.amplitude鈮ail stage:=
+    · have buy:state.amplitude≤tail stage:=
         exit.trans ((finiteExitCap_le_uniform atlas blocks caps guard hg stage).trans
           ((min_le_left _ _).trans ((below stage zero).trans (min_le_left _ _))))
       exact spend stage state.amplitude state.positive buy x band
-  have half (i:鈫鈧€.labels) (a:Fin (R i.val).packet.count) (c:Model)
-      (hc:c鈭坈losedBall (R i.val).center (E鈧€.width i.val)) :
-      0鈮鈧€.actualStrength R order p scalar i a d c:=by
-    let 尉:(E鈧€.equation R i).domain:=鉄╟,((E鈧€.buffer i.val).2 hc).1鉄?
-    rw [E鈧€.actualStrength_eq R order p scalar i a d 尉]
-    exact (by norm_num : (0:鈩?鈮?/2).trans
-      (floors p (by omega) x band d 鉄≧eal.sqrt_nonneg _,le_rfl鉄?i a 尉)
+  have half (i:↥E₀.labels) (a:Fin (R i.val).packet.count) (c:Model)
+      (hc:c∈closedBall (R i.val).center (E₀.width i.val)) :
+      0≤E₀.actualStrength R order p scalar i a d c:=by
+    let ξ:(E₀.equation R i).domain:=⟨c,((E₀.buffer i.val).2 hc).1⟩
+    rw [E₀.actualStrength_eq R order p scalar i a d ξ]
+    exact (by norm_num : (0:ℝ)≤1/2).trans
+      (floors p (by omega) x band d ⟨Real.sqrt_nonneg _,le_rfl⟩ i a ξ)
   cases useGrid
-  路 intro o ob leading physical z hz k hk u v
-    exact E鈧€.positive_primary_component_at_entry R order p N J shape scalar count
-      (fun i=>number i.val) (fun i=>(roomsAt i.val).1) par band state.positive quote.位 quote.gaussianValue
+  · intro o ob leading physical z hz k hk u v
+    exact E₀.positive_primary_component_at_entry R order p N J shape scalar count
+      (fun i=>number i.val) (fun i=>(roomsAt i.val).1) par band state.positive quote.λ quote.gaussianValue
       rate (fun i=>(roomsAt i.val).2.1) w widthOne bumps small anchors.productMassFee (jointCost stage)
       anchors.productMassFee_one (fun j=>(fee j).2) (tolerance stage) cost.1
       (fun i=>(roomsAt i.val).2.2.1.1) (fun i=>(roomsAt i.val).2.2.1.2)
       (fun i=>(roomsAt i.val).2.2.2) (fun i j hj=>(jets j (by omega) i).2)
       (admitted order x band) cost.2 half o z (observed_inside_physical_source site chart charts cover o hz) k hk u v
-  路 intro step prim
+  · intro step prim
     let m:=fixedPrimaryMeshOrder par p
-    let material:=(d/(w:鈩?)^(p+1)
-    let mesh:=((step:鈩?/d)^m
+    let material:=(d/(w:ℝ))^(p+1)
+    let mesh:=((step:ℝ)/d)^m
     let grid:=physicalFrozenGridPairFee atlas geometry p N m count par anchors.productMassFee (jointCost stage)
-      quote.位 quote.gaussianValue rate (fun j=>(fee j).2)
+      quote.λ quote.gaussianValue rate (fun j=>(fee j).2)
     let cont:=continuousCost stage
-    let angular:=tolerance stage*state.amplitude^(9/8:鈩?
+    let angular:=tolerance stage*state.amplitude^(9/8:ℝ)
     have ap:0<angular:=mul_pos (pos _) (Real.rpow_pos_of_pos state.positive _)
-    have gn:0鈮rid:=zero_le_one.trans (le_max_left _ _)
-    have cn:0鈮ont:=zero_le_one.trans (le_max_left _ _)
-    have matNN:0鈮aterial:=pow_nonneg (div_nonneg (Real.sqrt_nonneg _) w.property.le) _
-    have meshNN:0鈮esh:=pow_nonneg (div_nonneg step.property.le (Real.sqrt_nonneg _)) _
-    have combined:(cont+2*grid)*material鈮ngular:=cost.1
-    let fixedWidth:鈩?=(1+32:鈩?*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128
+    have gn:0≤grid:=zero_le_one.trans (le_max_left _ _)
+    have cn:0≤cont:=zero_le_one.trans (le_max_left _ _)
+    have matNN:0≤material:=pow_nonneg (div_nonneg (Real.sqrt_nonneg _) w.property.le) _
+    have meshNN:0≤mesh:=pow_nonneg (div_nonneg step.property.le (Real.sqrt_nonneg _)) _
+    have combined:(cont+2*grid)*material≤angular:=cost.1
+    let fixedWidth:ℝ:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-blockExponent stage/640)/128
     have sameRatio:(d/fixedWidth)^(p+1)=material:=by
-      rw [鈫恠how (w:鈩?=fixedWidth from widthValue]
-    have expanded:(cont+2*grid)*(d/fixedWidth)^(p+1)鈮ngular:=by
+      rw [←show (w:ℝ)=fixedWidth from widthValue]
+    have expanded:(cont+2*grid)*(d/fixedWidth)^(p+1)≤angular:=by
       rw [sameRatio]
       exact combined
     have arms:=fixed_primary_spatial_budget par p cont grid (tolerance stage) gn
       state.positive state.small.le band expanded
-    change 0<(step:鈩? 鈭?(step:鈩?鈮 鈭?mesh鈮?d/fixedWidth)^(p+1) 鈭?
-      (d/fixedWidth)^(p+1)*cont+((d/fixedWidth)^(p+1)+mesh)*grid鈮ngular at arms
+    change 0<(step:ℝ) ∧ (step:ℝ)≤d ∧ mesh≤(d/fixedWidth)^(p+1) ∧
+      (d/fixedWidth)^(p+1)*cont+((d/fixedWidth)^(p+1)+mesh)*grid≤angular at arms
     rw [sameRatio] at arms
-    have left:(material+mesh)*grid+angular鈮?*tolerance stage*state.amplitude^(9/8:鈩?:=by
+    have left:(material+mesh)*grid+angular≤2*tolerance stage*state.amplitude^(9/8:ℝ):=by
       have reserve:=arms.2.2.2
-      dsimp only [angular] at reserve 鈯?
+      dsimp only [angular] at reserve ⊢
       nlinarith only [reserve,mul_nonneg matNN cn]
-    have right:cont*material鈮olerance stage*state.amplitude^(9/8:鈩?:=by
+    have right:cont*material≤tolerance stage*state.amplitude^(9/8:ℝ):=by
       have reserve:=arms.2.2.2
       dsimp only [angular] at reserve
       nlinarith only [reserve,mul_nonneg (add_nonneg matNN meshNN) gn]
     constructor
-    路 obtain 鉄╝toms,positive,read鉄?=E鈧€.charged_grid_component_jets R order p N J m shape scalar count
-        (fun i=>number i.val) (fun i=>(roomsAt i.val).1) par band state.positive quote.位 quote.gaussianValue
+    · obtain ⟨atoms,positive,read⟩:=E₀.charged_grid_component_jets R order p N J m shape scalar count
+        (fun i=>number i.val) (fun i=>(roomsAt i.val).1) par band state.positive quote.λ quote.gaussianValue
         rate (fun i=>(roomsAt i.val).2.1) w widthOne bumps small anchors.productMassFee (jointCost stage)
         anchors.productMassFee_one (fun j=>(fee j).2) step (2*tolerance stage) (tolerance stage) angular ap left right
         (fun i=>(roomsAt i.val).2.2.1.1) (fun i=>(roomsAt i.val).2.2.1.2)
         (fun i=>(roomsAt i.val).2.2.2) (fun i j hj=>(jets j (by omega) i).2)
         (admitted order x band) cost.2 arms.2.1
-        (fun i a 尉=>floors p (by omega) x band d 鉄≧eal.sqrt_nonneg _,le_rfl鉄?i a 尉)
-      refine 鉄╝toms,positive,?_鉄?
+        (fun i a ξ=>floors p (by omega) x band d ⟨Real.sqrt_nonneg _,le_rfl⟩ i a ξ)
+      refine ⟨atoms,positive,?_⟩
       intro o ob physical sampled leading z hz k hk u v
       exact read o z hz (observed_inside_physical_source site chart charts cover o hz) k hk u v
-    路 have use:=E鈧€.charged_grid_component_jets_of_site_atoms R order p N J m shape scalar count
-        (fun i=>number i.val) (fun i=>(roomsAt i.val).1) par band state.positive quote.位 quote.gaussianValue
+    · have use:=E₀.charged_grid_component_jets_of_site_atoms R order p N J m shape scalar count
+        (fun i=>number i.val) (fun i=>(roomsAt i.val).1) par band state.positive quote.λ quote.gaussianValue
         rate (fun i=>(roomsAt i.val).2.1) w widthOne bumps small anchors.productMassFee (jointCost stage)
         anchors.productMassFee_one (fun j=>(fee j).2) step (2*tolerance stage) (tolerance stage) angular left right
         (fun i=>(roomsAt i.val).2.2.1.1) (fun i=>(roomsAt i.val).2.2.1.2)
         (fun i=>(roomsAt i.val).2.2.2) (fun i j hj=>(jets j (by omega) i).2)
         (admitted order x band) cost.2 arms.2.1
-        (fun i a 尉=>floors p (by omega) x band d 鉄≧eal.sqrt_nonneg _,le_rfl鉄?i a 尉)
-      intro G鈧?prim鈧?atoms angle o ob physical sampled leading z hz k hk u v
+        (fun i a ξ=>floors p (by omega) x band d ⟨Real.sqrt_nonneg _,le_rfl⟩ i a ξ)
+      intro G₁ prim₁ atoms angle o ob physical sampled leading z hz k hk u v
       exact use atoms angle o z hz (observed_inside_physical_source site chart charts cover o hz) k hk u v
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.continuous_primary_stages_at_angular_radius
-    (angularAt:鈩曗啋鈩濃啋鈩? (keepLayout:Bool)
-    {tol physical 纬 scalar:鈩潁
-    (quote:anchors.WeakMaterialQuote tol physical 纬 scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (charts:鈭€i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (cover:鈭€i,originalCutoffBody atlas chart i鈯唅nterior (geometry.window i))
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) (tolerance:鈩曗啋鈩? (pos:鈭€k,0<tolerance k)
+    (angularAt:ℕ→ℝ→ℝ) (keepLayout:Bool)
+    {tol physical γ scalar:ℝ}
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (tolerance:ℕ→ℝ) (pos:∀k,0<tolerance k)
     (stages:quote.DensityStagesAtAngularRadiusWithOrders (angularAt:=angularAt) (keepLayout:=keepLayout) (keepInitial:=true) (grades:=PaidMaterialGrades.fixedFlight n)
       (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (hh:=hh) (place:=place) (doors:=doors) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout geometry request guard hg
-      slopePos slopeOne parAt (fun k=>blockExponent k/640-(parAt k).尾)) :
+      slopePos slopeOne parAt (fun k=>blockExponent k/640-(parAt k).β)) :
     let grades:=PaidMaterialGrades.fixedFlight n
-    let lossAt:=fun k=>blockExponent k/640-(parAt k).尾
-    let depth鈧€:=nativeGridFeedbackDepth n 0
-    let p鈧€:=depth鈧€-520
-    let N鈧€:=quarticFeedbackBase (blocks.block 1).grade depth鈧€ (0:Fin 2).castSucc
-    (鈭€h:鈩?0<h鈫抙鈮?installedQuarticAmplitude atlas blocks request guard hg鈫掆垁x:鈩?
-      (x=blockExponent 0 鈭?x=blockExponent 0+2*(parAt 0).尾)鈫?
-      let w:=(1+32:鈩?*h^(blockExponent 0/2-blockExponent 0/640)/128
-      quote.initialPositivePrimaryFee geometry (parAt 0) p鈧€ N鈧€*(Real.sqrt (h^x)/w)^(p鈧€+1)鈮?
-        tolerance 0*h^(9/8:鈩? 鈭?Real.sqrt (h^x)鈮) 鈫?
+    let lossAt:=fun k=>blockExponent k/640-(parAt k).β
+    let depth₀:=nativeGridFeedbackDepth n 0
+    let p₀:=depth₀-520
+    let N₀:=quarticFeedbackBase (blocks.block 1).grade depth₀ (0:Fin 2).castSucc
+    (∀h:ℝ,0<h→h≤ installedQuarticAmplitude atlas blocks request guard hg→∀x:ℝ,
+      (x=blockExponent 0 ∨ x=blockExponent 0+2*(parAt 0).β)→
+      let w:=(1+32:ℝ)*h^(blockExponent 0/2-blockExponent 0/640)/128
+      quote.initialPositivePrimaryFee geometry (parAt 0) p₀ N₀*(Real.sqrt (h^x)/w)^(p₀+1)≤
+        tolerance 0*h^(9/8:ℝ) ∧ Real.sqrt (h^x)≤w) →
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    鈭?slow jointCost:鈩曗啋鈩?
+    ∃ slow jointCost:ℕ→ℝ,
     let costs:=fun stage=>quote.stageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-    (costs 0=quote.solvedSourceFees geometry 鈭?jointCost 0=quote.initialJointFee 鈭?slow 0=quote.initialSlowFee) 鈭?
-    鈭€ ceiling:鈩曗啋鈩?(鈭€k,0<ceiling k)鈫?
-    鈭僺lot:M鈫扢,(鈭€xm,slot xm鈭坮ooms.centers) 鈭?鈭€centers:芦喂禄鈫扢odel,
-    鈭僺mall:(terminalWidth:鈩?鈮?,鈭僣aps:鈩曗啋鈩?(鈭€k,0<caps k鈭aps k鈮equest k) 鈭?caps 0=request 0 鈭?
-      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg 鈭?
-      (鈭€k:鈩?k鈮?鈫抍aps k鈮eiling k) 鈭?
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg 鈭?
-      鈭€(stage:鈩? (state:state岫?,
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:鈩?*伪t) stage state 鈫?
-      state.amplitude鈮?installedQuarticAmplitude atlas blocks request guard hg 鈫?
-      state.amplitude鈮initeExitCap atlas blocks caps guard hg stage 鈫?
-      鈥杝tate.low atlas centers terminalWidth鈥栤墹guard 鈫?
-      鈭€ (phase:芦喂禄鈫?鈩曗姇鈩?鈫扢odel鈫掆劃) (wave:芦喂禄鈫?鈩曗姇鈩?鈫掆劃),
+    (costs 0=quote.solvedSourceFees geometry ∧ jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
+    ∀ ceiling:ℕ→ℝ,(∀k,0<ceiling k)→
+    ∃slot:M→M,(∀xm,slot xm∈rooms.centers) ∧ ∀centers:«ι»→Model,
+    ∃small:(terminalWidth:ℝ)≤1,∃caps:ℕ→ℝ,(∀k,0<caps k∧caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      (∀k:ℕ,k≠0→caps k≤ceiling k) ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀(stage:ℕ) (state:stateᶠ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks request guard hg →
+      state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+      ‖state.low atlas centers terminalWidth‖≤guard →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
       let par:=parAt stage
       let J:=orders stage
       let fee:=costs stage
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
-        smoothFout 伪t slopePos slopeOne stage par.尾 par.beta_pos.le par.fine_width state phase wave
-      let t:=(1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-lossAt stage)
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
-      鈭?R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met (laws (own xm)) (bodies (own xm)) (angularAt stage state.amplitude) xm,
-      鈭?E鈧€:ReachedGaussianPartition R,E鈧€.width=(fun x=>(R x).radius/2) 鈭?
-        E鈧€.PhysicalBumps R (t/128) 鈭?
-        (鈭€order x,(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€i a,E鈧€.admitsBand R order par x state.amplitude i a) 鈭?
-        (if keepLayout then 鈭€xm:M,
-          ((R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-          (鈭€j,(R xm).packet.arity j鈮nchors.momentArityBound) 鈭?
-          OriginalRoomFrozenResponses (book:=book) (未鈧?=未鈧? (R xm)
-        else 鈭€xm:M,(R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-        鈭?hw:0<t/128,let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-        (鈭€xm:M,(R xm).ground.cut=physicalGroundCutoff n 鈭?
-          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.位 quote.gaussianValue 鈭?
-          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ鈮nchors.productMassFee 鈭?
-            鈭€a,((R xm).packet.density a:鈩?鈮nchors.productMassFee) 鈭?
-          鈭€Z鈯?R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) 鈭?
-        鈭€order:鈩?let target:=E鈧€.sharedTargets R order scalar
-        let G:=E鈧€.gaussian R order
-        (鈭€k鈮,鈭€i:鈫鈧€.labels,let O:=(E鈧€.equation R i).domain
-          WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?(target k).chartRead i z) (fee k).1 鈭?
-          鈭€a,WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?
-            (target k).densityRead R E鈧€ order k scalar i a z) (fee k).2) 鈭?
-        (鈭€p鈮,鈭€x:鈩?(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€d鈭圛cc (0:鈩? (Real.sqrt (state.amplitude^x)),鈭€(i:鈫鈧€.labels) a (z:(E鈧€.equation R i).domain),
-          (1/2:鈩?鈮も垜k:Fin(p+1),d^k.val*(target k.val).intensities R E鈧€ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2) 鈭?
+      ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) (angularAt stage state.amplitude) xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        (if keepLayout then ∀xm:M,
+          ((R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+          (∀j,(R xm).packet.arity j≤anchors.momentArityBound) ∧
+          OriginalRoomFrozenResponses (book:=book) (δ₁:=δ₁) (R xm)
+        else ∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ quote.gaussianValue ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        (∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+            ((G i).labels z a).1 ((G i).labels z a).2) ∧
         let depth:=nativeGridFeedbackDepth n stage
         let p:=depth-520
         let N:=quarticFeedbackBase (blocks.block (stage+1)).grade depth (0:Fin 2).castSucc
-        鈭€x:鈩?鈭€band:x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾,
+        ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β,
           let d:=Real.sqrt (state.amplitude^x)
-          鈭€o:芦喂禄,let ob:=site.chart o
+          ∀o:«ι»,let ob:=site.chart o
           let leading:=chartTensorField ob site.demand.val-chartTensorField ob
-            (linearStrain (I:=IM) site.蟽 site.reference (E鈧€.triangleMean R order p scalar d).field)
-          let physical:=fun z=>鈭慽:鈫鈧€.labels,chartTensorField ob (E鈧€.integratedRoomTensor R order p scalar par band i d).val z
-          鈭€z鈭坰ite.obs o,鈭€k鈮,鈭€u v:Model,
+            (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p scalar d).field)
+          let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p scalar par band i d).val z
+          ∀z∈site.obs o,∀k≤N,∀u v:Model,
             Nonempty (QuarticComponentJet (fun y=>(leading y-physical y) u v) z k (state.amplitude^x)
-              ((tolerance stage*state.amplitude^(9/8:鈩?)*(鈥杣鈥?鈥杤鈥?)) := by
+              ((tolerance stage*state.amplitude^(9/8:ℝ))*(‖u‖*‖v‖))) := by
   exact quote.priced_primary_stages_at_angular_radius (angularAt:=angularAt) (keepLayout:=keepLayout)
       (useGrid:=false) (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
       (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -994,86 +994,86 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.continuous_primary_s
       request guard hg slopePos slopeOne parAt tolerance pos stages
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.continuous_primary_stages
-    {tol physical 纬 scalar:鈩潁
-    (quote:anchors.WeakMaterialQuote tol physical 纬 scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (charts:鈭€i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (cover:鈭€i,originalCutoffBody atlas chart i鈯唅nterior (geometry.window i))
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) (tolerance:鈩曗啋鈩? (pos:鈭€k,0<tolerance k)
+    {tol physical γ scalar:ℝ}
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) (tolerance:ℕ→ℝ) (pos:∀k,0<tolerance k)
     (stages:quote.DensityStagesWithOrders (keepInitial:=true) (grades:=PaidMaterialGrades.fixedFlight n)
       (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (hh:=hh) (place:=place) (doors:=doors) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout geometry request guard hg
-      slopePos slopeOne parAt (fun k=>blockExponent k/640-(parAt k).尾)) :
+      slopePos slopeOne parAt (fun k=>blockExponent k/640-(parAt k).β)) :
     let grades:=PaidMaterialGrades.fixedFlight n
-    let lossAt:=fun k=>blockExponent k/640-(parAt k).尾
-    let depth鈧€:=nativeGridFeedbackDepth n 0
-    let p鈧€:=depth鈧€-520
-    let N鈧€:=quarticFeedbackBase (blocks.block 1).grade depth鈧€ (0:Fin 2).castSucc
-    (鈭€h:鈩?0<h鈫抙鈮?installedQuarticAmplitude atlas blocks request guard hg鈫掆垁x:鈩?
-      (x=blockExponent 0 鈭?x=blockExponent 0+2*(parAt 0).尾)鈫?
-      let w:=(1+32:鈩?*h^(blockExponent 0/2-blockExponent 0/640)/128
-      quote.initialPositivePrimaryFee geometry (parAt 0) p鈧€ N鈧€*(Real.sqrt (h^x)/w)^(p鈧€+1)鈮?
-        tolerance 0*h^(9/8:鈩? 鈭?Real.sqrt (h^x)鈮) 鈫?
+    let lossAt:=fun k=>blockExponent k/640-(parAt k).β
+    let depth₀:=nativeGridFeedbackDepth n 0
+    let p₀:=depth₀-520
+    let N₀:=quarticFeedbackBase (blocks.block 1).grade depth₀ (0:Fin 2).castSucc
+    (∀h:ℝ,0<h→h≤ installedQuarticAmplitude atlas blocks request guard hg→∀x:ℝ,
+      (x=blockExponent 0 ∨ x=blockExponent 0+2*(parAt 0).β)→
+      let w:=(1+32:ℝ)*h^(blockExponent 0/2-blockExponent 0/640)/128
+      quote.initialPositivePrimaryFee geometry (parAt 0) p₀ N₀*(Real.sqrt (h^x)/w)^(p₀+1)≤
+        tolerance 0*h^(9/8:ℝ) ∧ Real.sqrt (h^x)≤w) →
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    鈭?slow jointCost:鈩曗啋鈩?
+    ∃ slow jointCost:ℕ→ℝ,
     let costs:=fun stage=>quote.stageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-    (costs 0=quote.solvedSourceFees geometry 鈭?jointCost 0=quote.initialJointFee 鈭?slow 0=quote.initialSlowFee) 鈭?
-    鈭€ ceiling:鈩曗啋鈩?(鈭€k,0<ceiling k)鈫?
-    鈭僺lot:M鈫扢,(鈭€xm,slot xm鈭坮ooms.centers) 鈭?鈭€centers:芦喂禄鈫扢odel,
-    鈭僺mall:(terminalWidth:鈩?鈮?,鈭僣aps:鈩曗啋鈩?(鈭€k,0<caps k鈭aps k鈮equest k) 鈭?caps 0=request 0 鈭?
-      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg 鈭?
-      (鈭€k:鈩?k鈮?鈫抍aps k鈮eiling k) 鈭?
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg 鈭?
-      鈭€(stage:鈩? (state:state岫?,
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:鈩?*伪t) stage state 鈫?
-      state.amplitude鈮?installedQuarticAmplitude atlas blocks request guard hg 鈫?
-      state.amplitude鈮initeExitCap atlas blocks caps guard hg stage 鈫?
-      鈥杝tate.low atlas centers terminalWidth鈥栤墹guard 鈫?
-      鈭€ (phase:芦喂禄鈫?鈩曗姇鈩?鈫扢odel鈫掆劃) (wave:芦喂禄鈫?鈩曗姇鈩?鈫掆劃),
+    (costs 0=quote.solvedSourceFees geometry ∧ jointCost 0=quote.initialJointFee ∧ slow 0=quote.initialSlowFee) ∧
+    ∀ ceiling:ℕ→ℝ,(∀k,0<ceiling k)→
+    ∃slot:M→M,(∀xm,slot xm∈rooms.centers) ∧ ∀centers:«ι»→Model,
+    ∃small:(terminalWidth:ℝ)≤1,∃caps:ℕ→ℝ,(∀k,0<caps k∧caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      (∀k:ℕ,k≠0→caps k≤ceiling k) ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀(stage:ℕ) (state:stateᶠ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks request guard hg →
+      state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+      ‖state.low atlas centers terminalWidth‖≤guard →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
       let par:=parAt stage
       let J:=orders stage
       let fee:=costs stage
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
-        smoothFout 伪t slopePos slopeOne stage par.尾 par.beta_pos.le par.fine_width state phase wave
-      let t:=(1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-lossAt stage)
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
-      鈭?R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met (laws (own xm)) (bodies (own xm)) r xm,
-      鈭?E鈧€:ReachedGaussianPartition R,E鈧€.width=(fun x=>(R x).radius/2) 鈭?
-        E鈧€.PhysicalBumps R (t/128) 鈭?
-        (鈭€order x,(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€i a,E鈧€.admitsBand R order par x state.amplitude i a) 鈭?
-        (鈭€xm:M,(R xm).packet.count鈮も垜o:芦喂禄,Fintype.card (anchors.Label o true)) 鈭?
-        鈭?hw:0<t/128,let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-        (鈭€xm:M,(R xm).ground.cut=physicalGroundCutoff n 鈭?
-          (R xm).packet.PolynomialGaussianBounds r quote.位 quote.gaussianValue 鈭?
-          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ鈮nchors.productMassFee 鈭?
-            鈭€a,((R xm).packet.density a:鈩?鈮nchors.productMassFee) 鈭?
-          鈭€Z鈯?R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) 鈭?
-        鈭€order:鈩?let target:=E鈧€.sharedTargets R order scalar
-        let G:=E鈧€.gaussian R order
-        (鈭€k鈮,鈭€i:鈫鈧€.labels,let O:=(E鈧€.equation R i).domain
-          WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?(target k).chartRead i z) (fee k).1 鈭?
-          鈭€a,WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?
-            (target k).densityRead R E鈧€ order k scalar i a z) (fee k).2) 鈭?
-        (鈭€p鈮,鈭€x:鈩?(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€d鈭圛cc (0:鈩? (Real.sqrt (state.amplitude^x)),鈭€(i:鈫鈧€.labels) a (z:(E鈧€.equation R i).domain),
-          (1/2:鈩?鈮も垜k:Fin(p+1),d^k.val*(target k.val).intensities R E鈧€ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2) 鈭?
+      ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) r xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds r quote.λ quote.gaussianValue ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        (∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+            ((G i).labels z a).1 ((G i).labels z a).2) ∧
         let depth:=nativeGridFeedbackDepth n stage
         let p:=depth-520
         let N:=quarticFeedbackBase (blocks.block (stage+1)).grade depth (0:Fin 2).castSucc
-        鈭€x:鈩?鈭€band:x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾,
+        ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β,
           let d:=Real.sqrt (state.amplitude^x)
-          鈭€o:芦喂禄,let ob:=site.chart o
+          ∀o:«ι»,let ob:=site.chart o
           let leading:=chartTensorField ob site.demand.val-chartTensorField ob
-            (linearStrain (I:=IM) site.蟽 site.reference (E鈧€.triangleMean R order p scalar d).field)
-          let physical:=fun z=>鈭慽:鈫鈧€.labels,chartTensorField ob (E鈧€.integratedRoomTensor R order p scalar par band i d).val z
-          鈭€z鈭坰ite.obs o,鈭€k鈮,鈭€u v:Model,
+            (linearStrain (I:=IM) site.σ site.reference (E₀.triangleMean R order p scalar d).field)
+          let physical:=fun z=>∑i:↥E₀.labels,chartTensorField ob (E₀.integratedRoomTensor R order p scalar par band i d).val z
+          ∀z∈site.obs o,∀k≤N,∀u v:Model,
             Nonempty (QuarticComponentJet (fun y=>(leading y-physical y) u v) z k (state.amplitude^x)
-              ((tolerance stage*state.amplitude^(9/8:鈩?)*(鈥杣鈥?鈥杤鈥?)) := by
+              ((tolerance stage*state.amplitude^(9/8:ℝ))*(‖u‖*‖v‖))) := by
   exact quote.continuous_primary_stages_at_angular_radius (angularAt:=fun _ _=>r) (keepLayout:=false)
       (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
       (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -1082,52 +1082,52 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.continuous_primary_s
       request guard hg slopePos slopeOne parAt tolerance pos stages
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityStages
-    {tol physical 纬 scalar:鈩潁 (quote:anchors.WeakMaterialQuote tol physical 纬 scalar (blocks.block 1).grade)
-    (smoothFout:ContMDiff IM 饾摌(鈩?Target) 鈭?Fout) (geometry:MixedPriceGeometry atlas)
-    (request:鈩曗啋鈩? (guard:鈩? (hg:0<guard) (slopePos:0<伪t) (slopeOne:伪t鈮?)
-    (parAt:鈭€stage,PhysicalFeedbackParameters n stage) : Prop :=
+    {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (blocks.block 1).grade)
+    (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (geometry:MixedPriceGeometry atlas)
+    (request:ℕ→ℝ) (guard:ℝ) (hg:0<guard) (slopePos:0<αt) (slopeOne:αt≤1)
+    (parAt:∀stage,PhysicalFeedbackParameters n stage) : Prop :=
     let orders:=fun stage=>quarticFeedbackBase (blocks.block (stage+1)).grade (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
-    鈭?slow jointCost:鈩曗啋鈩?
+    ∃ slow jointCost:ℕ→ℝ,
     let costs:=fun stage=>quote.stageSourceFees geometry stage (orders stage) (slow stage) (jointCost stage)
-    costs 0=quote.solvedSourceFees geometry 鈭?
-    鈭僺lot:M鈫扢,(鈭€xm,slot xm鈭坮ooms.centers) 鈭?鈭€centers:芦喂禄鈫扢odel,
-    鈭僺mall:(terminalWidth:鈩?鈮?,鈭僣aps:鈩曗啋鈩?(鈭€k,0<caps k鈭aps k鈮equest k) 鈭?caps 0=request 0 鈭?
-      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg 鈭?
-      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg 鈭?
-      鈭€(stage:鈩? (state:state岫?,
-      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:鈩?*伪t) stage state 鈫?
-      state.amplitude鈮?installedQuarticAmplitude atlas blocks request guard hg 鈫?
-      state.amplitude鈮initeExitCap atlas blocks caps guard hg stage 鈫?
-      鈥杝tate.low atlas centers terminalWidth鈥栤墹guard 鈫?
-      鈭€ (phase:芦喂禄鈫?鈩曗姇鈩?鈫扢odel鈫掆劃) (wave:芦喂禄鈫?鈩曗姇鈩?鈫掆劃),
+    costs 0=quote.solvedSourceFees geometry ∧
+    ∃slot:M→M,(∀xm,slot xm∈rooms.centers) ∧ ∀centers:«ι»→Model,
+    ∃small:(terminalWidth:ℝ)≤1,∃caps:ℕ→ℝ,(∀k,0<caps k∧caps k≤request k) ∧ caps 0=request 0 ∧
+      installedQuarticAmplitude atlas blocks caps guard hg=installedQuarticAmplitude atlas blocks request guard hg ∧
+      EndpointReferenceTable atlas blocks centers terminalWidth Fout caps guard hg ∧
+      ∀(stage:ℕ) (state:stateᶠ),
+      PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout ((terminalWidth:ℝ)*αt) stage state →
+      state.amplitude≤ installedQuarticAmplitude atlas blocks request guard hg →
+      state.amplitude≤finiteExitCap atlas blocks caps guard hg stage →
+      ‖state.low atlas centers terminalWidth‖≤guard →
+      ∀ (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
       let par:=parAt stage
       let J:=orders stage
       let fee:=costs stage
       let site:=physicalMixedSite atlas geometry centers terminalWidth small (blocks.block stage) g Fout
-        smoothFout 伪t slopePos slopeOne stage par.尾 par.beta_pos.le par.fine_width state phase wave
-      let t:=(1+32:鈩?*state.amplitude^(blockExponent stage/2-par.尾-par.畏)
+        smoothFout αt slopePos slopeOne stage par.β par.beta_pos.le par.fine_width state phase wave
+      let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-par.η)
       let own:=fun xm:M=>rooms.chart (slot xm)
-      鈭?R:鈭€xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j鈧€ met (laws (own xm)) (bodies (own xm)) r xm,
-      鈭?E鈧€:ReachedGaussianPartition R,E鈧€.width=(fun x=>(R x).radius/2) 鈭?
-        E鈧€.PhysicalBumps R (t/128) 鈭?
-        (鈭€order x,(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€i a,E鈧€.admitsBand R order par x state.amplitude i a) 鈭?
-        鈭?hw:0<t/128,let w:{s:鈩?/0<s}:=鉄╰/128,hw鉄?
-        (鈭€xm:M,(R xm).ground.cut=physicalGroundCutoff n 鈭?
-          (R xm).packet.PolynomialGaussianBounds r quote.位 quote.gaussianValue 鈭?
-          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ鈮nchors.productMassFee 鈭?
-            鈭€a,((R xm).packet.density a:鈩?鈮nchors.productMassFee) 鈭?
-          鈭€Z鈯?R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) 鈭?
-        鈭€order:鈩?let target:=E鈧€.sharedTargets R order scalar
-        let G:=E鈧€.gaussian R order
-        (鈭€k鈮,鈭€i:鈫鈧€.labels,let O:=(E鈧€.equation R i).domain
-          WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?(target k).chartRead i z) (fee k).1 鈭?
-          鈭€a,WeightedJetBound (J-k) w O (fun z=>(w:鈩?^k 鈥?
-            (target k).densityRead R E鈧€ order k scalar i a z) (fee k).2) 鈭?
-        鈭€p鈮,鈭€x:鈩?(x=blockExponent stage 鈭?x=blockExponent stage+2*par.尾) 鈫?
-          鈭€d鈭圛cc (0:鈩? (Real.sqrt (state.amplitude^x)),鈭€(i:鈫鈧€.labels) a (z:(E鈧€.equation R i).domain),
-          (1/2:鈩?鈮も垜k:Fin(p+1),d^k.val*(target k.val).intensities R E鈧€ k.val scalar i z
+      ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) r xm,
+      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+        E₀.PhysicalBumps R (t/128) ∧
+        (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
+        ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
+        (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
+          (R xm).packet.PolynomialGaussianBounds r quote.λ quote.gaussianValue ∧
+          ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
+            ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
+          ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
+        ∀order:ℕ,let target:=E₀.sharedTargets R order scalar
+        let G:=E₀.gaussian R order
+        (∀k≤J,∀i:↥E₀.labels,let O:=(E₀.equation R i).domain
+          WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k • (target k).chartRead i z) (fee k).1 ∧
+          ∀a,WeightedJetBound (J-k) w O (fun z=>(w:ℝ)^k •
+            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+        ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
+          ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
+          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
 end FirstReachedDensity
