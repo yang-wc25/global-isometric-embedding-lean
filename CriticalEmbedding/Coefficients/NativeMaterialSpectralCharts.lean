@@ -69,10 +69,12 @@ attribute [local instance] sqNorm
     [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
     (x : M) : NormedAddCommGroup (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :=
   inferInstanceAs (NormedAddCommGroup (SymmetricSquare (CriticalEmbedding.E n)))
+attribute [local instance] oldNorm
 @[instance_reducible] def oldSpace {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
     [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
     (x : M) : NormedSpace ℝ (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :=
   inferInstanceAs (NormedSpace ℝ (SymmetricSquare (CriticalEmbedding.E n)))
+attribute [local instance] oldSpace
 @[instance_reducible] def oldFinite {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
     [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
     (x : M) : FiniteDimensional ℝ (VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :=
@@ -132,6 +134,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy
 
 section BufferedCore
 
+attribute [local irreducible] MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.rawSignedCubic
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex materialRawDecode
+
 open CriticalEmbedding.ThirdBatch06
 local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
 local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a)
@@ -169,9 +175,9 @@ variable {b}
   {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
 
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The linear map used to store the physical cubic coordinates controls
 both tangent bases by the same absolute operator norm. -/
-set_option backward.isDefEq.respectTransparency false in
 theorem pairStructuredReading_dist_of_contraction_bound {I J : Type*} [Fintype I] [Fintype J]
     (X Y : Fin 2 → Matrix I (Fin 96) ℝ) (X' Y' : Fin 2 → Matrix J (Fin 96) ℝ)
     (fee : ℝ) (nonnegative : 0≤fee)
@@ -333,7 +339,10 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
         (materialMarkColumn (f := f) ord radius B mark p) later normal e
         (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν))) := by
   intro pair p x mark cot Y e
-  obtain ⟨_,_,_,_,_,onto',members,_⟩ := L.physical w hw
+  have hphys := L.physical w hw
+  have htail := hphys.choose_spec.2.2.2.2
+  have onto' := htail.choose
+  have members := htail.choose_spec.choose
   let hs := P.within_support (materialRawDecode p,x) hp
   let co := originalStressCoordinates b (P.material_source x hs)
   let A := fun l => P.gaussianLeftPrimitive b q a ha imm w.1 (L.left j w l)
@@ -388,7 +397,10 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_contraction_apply
     let v := (chart_tangent_equiv source).choose (originalStressTangent mark.1.1 (Y i) (cot (L.right group w ν)))
     (((table ν).1.transpose*(table σ).2) i k) = chartOutputCovector e (jet v (T (Y k))) := by
   intro p x mark hs cot change packet shape Y T table e v
-  obtain ⟨_,_,_,_,_,onto',members,_⟩ := L.physical w hw
+  have hphys := L.physical w hw
+  have htail := hphys.choose_spec.2.2.2.2
+  have onto' := htail.choose
+  have members := htail.choose_spec.choose
   have readings (row : Fin 2) :=
     P.gaussian_full_shape_tables b width spray p x hp imm onto' gonto later frame j metric positive source
       (L.u group w) (L.right group w row) (members group row) Y coords jet
@@ -632,10 +644,10 @@ theorem BufferedGaussianReaderProgram.with_chart_geometry (closedCore : ∀ i,Is
   obtain ⟨geometry,hG,all⟩ := finite_signed_chart_geometry tensor center core₀ inChart closedCore original
   exact ⟨r,κ,cap,bound,geometry,hr,hκ,hc,hb,hG,all⟩
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Apply the early chart estimate to the actual preferred chart cutoffs.
 The original positive radii and cutoff supports give the compact overlaps
 before any scaled terminal chart is selected. -/
-set_option backward.isDefEq.respectTransparency false in
 theorem BufferedGaussianProgram.with_preferred_chart_prices
     (closedCore : ∀ i,IsCompact (core₀ i))
     (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))

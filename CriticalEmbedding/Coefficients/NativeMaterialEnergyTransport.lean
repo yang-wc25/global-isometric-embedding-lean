@@ -607,6 +607,10 @@ end ReachedTime
 
 section ElectedNamedTranspose
 
+attribute [local irreducible] MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.rawSignedCubic
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex materialRawDecode
+
 open CriticalEmbedding.ThirdBatch06
 local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
 local notation "Cmp" P:arg p:arg a:arg ha:arg imm:arg => (P).cubicCompression b p (S P p a)
@@ -679,7 +683,10 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
     L.terminalGroupTarget w hp group names frame j metric coords chart jet=
       cubicStructuredReading (fun ν σ => (t ν).1.transpose*(t σ).2) := by
   intro p x mark cot change packet shape Q angle rights e t
-  obtain ⟨_,_,_,_,_,onto',members,_⟩ := L.physical w within
+  have hphys := L.physical w within
+  have htail := hphys.choose_spec.2.2.2.2
+  have onto' := htail.choose
+  have members := htail.choose_spec.choose
   have reads (k : Fin 2) :=
     P.gaussian_full_shape_tables b width spray p x hp imm onto' gonto names frame j metric positive chart
       angle (rights k) (members group k) Q coords jet

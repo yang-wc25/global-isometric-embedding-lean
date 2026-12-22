@@ -307,9 +307,9 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
     show ((original.1 ν).transpose*original.2 row) i k=_ from right]
   exact measured
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The complete structured-target distance for the actual terminal model.
 The scalar geometry factor retains all 96 tensors and both true tangents. -/
-set_option backward.isDefEq.respectTransparency false in
 theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
@@ -383,8 +383,8 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
 
 end WinningTable
 
-/-- The tolerance uses the original chart geometry before choosing polar widths. -/
 set_option backward.isDefEq.respectTransparency false in
+/-- The tolerance uses the original chart geometry before choosing polar widths. -/
 def originalStructuredTolerance (κ geometry : ℝ) : ℝ :=
   κ / (2*(1+‖cubicStructuredReading‖*geometry))
 
