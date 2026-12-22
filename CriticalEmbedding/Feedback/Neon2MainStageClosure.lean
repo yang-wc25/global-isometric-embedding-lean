@@ -835,8 +835,10 @@ theorem exists_stage_twoBand_closure_pack
   let L_cnt := twoBandStageACountLoss n stage dv c_exp
   let freq : ℝ≥0 := ⟨freq_r, hfreq_r.le⟩
   have hDimS : Module.finrank ℝ (StressCoordinateModel n) = q + n := stressCoordinateModel_finrank_eq hpos
-  have hOrdExp := mkStageATwoBandOrders_exponents.{uM, 0} n stage dv c_exp M floor cap_ang hfloor hcap_ang.le
-    sheetsCap arityCap
+  obtain ⟨hE_Nquad, hE_Kneu, hE_S0, hE_Ncut0, hE_Q0, hE_S1, hE_Q1,
+      hE_PZ, hE_PY, hE_PU, hE_L22, hE_L21, hE_L20, hE_H2, hE_H1, hE_H0⟩ :=
+    mkStageATwoBandOrders_exponents.{uM, 0} n stage dv c_exp M floor cap_ang hfloor hcap_ang.le
+      sheetsCap arityCap
   have hIrow0 : 0 ≤ K_reader_st := hKreaderPos.le
   have hSlow2NN : 0 ≤ slowFee₂_st := zero_le_one.trans hslow₂Ge1
   let jointFee₂_nn : ℝ := max jointFee₂_st 0
@@ -923,7 +925,7 @@ theorem exists_stage_twoBand_closure_pack
       ord.P_quad ord.N_quad ord.N_cut_0 ord.N_geo_0
       ord.hK_pos ord.hJobs0_le_neu ord.hJobs0_ord ord.hNY_le_Jobs0
       (by rw [← ord.hQquad0_eq]; exact ord.hQquad0_le_neu) ord.hQord0_lo hNgeo0
-      hOrdExp.1 hOrdExp.2.1 rfl hOrdExp.2.2.1 hOrdExp.2.2.2.1 hOrdExp.2.2.2.2.1
+      hE_Nquad hE_Kneu rfl hE_S0 hE_Ncut0 hE_Q0
       cG G₀ G₀ R_row₂_st K_reader_st B_dem0 M₀_raw γ slowFee₂_st c_sub_min c_gap_min M_H_mat c_U
       hcG hG₀ hG₀ hRrow₂NN hIrow0 hBdem0Pos.le hM0NN hγ hSlow2NN hcSubPos hcSubHalf hcGapPos hMHpos hcUPos
       hCbkRatPack
@@ -934,7 +936,7 @@ theorem exists_stage_twoBand_closure_pack
       ord.P_quad ord.N_quad ord.N_cut_1 ord.N_geo_1
       ord.hK_pos ord.hJobs1_le_neu ord.hJobs1_ord (Nat.zero_le _)
       (by rw [← ord.hQquad1_eq]; exact ord.hQquad1_le_neu) ord.hQord1_lo hNgeo1
-      hOrdExp.1 hOrdExp.2.1 rfl hOrdExp.2.2.2.2.2.1 ord.hNcut1_eq hOrdExp.2.2.2.2.2.2.1
+      hE_Nquad hE_Kneu rfl hE_S1 ord.hNcut1_eq hE_Q1
       cG G₀ G₀ R_row₂_st K_reader_st 1 M₀_raw γ slowFee₂_st c_sub_min c_gap_min M_H_mat c_U
       hcG hG₀ hG₀ hRrow₂NN hIrow0 zero_le_one hM0NN hγ hSlow2NN hcSubPos hcSubHalf hcGapPos hMHpos hcUPos
       hCbkRatPack
@@ -1009,10 +1011,13 @@ theorem exists_stage_twoBand_closure_pack
       j₀ dual eb atlas geometry stage dv c_exp hc1 rawRates kernels
       C_prim C_cnt C_mean0 C_P C_M (rawCost₀.meanError 0) fraction 1 le_rfl
       ord.J₂_Tunit ord.L.L₂_stage2 ord.L.N_Y ord.L.N_Z ord.L.P_U ord.L.P_Y ord.L.P_Z
-      (by rw [← ord.hL_J2]; exact ord.L.hJ2_le_NZ) ord.L.hL22_le_NZ ord.L.hNZ_le_NY
-      ord.L.hPZ_le_PY ord.L.hPY_le_PU
+      (by rw [← ord.hL_J2]; exact ord.L.hJ₂Z) ord.L.hL₂Z
+      (by rw [← ord.L.hdepth]; exact ord.L.hNZY)
+      ord.L.hPZY ord.L.hPYU
       ord.L.grade_hi₀ ord.L.grade_hi₁ ord.L.grade₂
-      ord.L.hgrade0 ord.L.hgrade1 ord.L.hgrade2
+      (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.hgrade₀]; exact ord.L.hgrade₀_le)
+      (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.hgrade₁]; exact ord.L.hgrade₁_le)
+      (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.hgrade₂])
       P₁_hi meanRate₀_hi P_P0_hi
       (twoBandPrimaryHiRate_loss_le n stage C_prim C_cnt L_cnt C_mean0 _ 1 le_rfl)
       rfl
@@ -1218,10 +1223,10 @@ theorem exists_stage_twoBand_closure_pack
           hB₀ hW0WidthGe8 hB₁ hCoarseWin₁ quote.λ quote.λ
           (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
           (fun i Z hZ => jointCoefficientPrice_mono_fee (R i.val).packet (le_max_left _ _)
-            (jointCoefficientPrice_mono_order_scale (R i.val).packet ord.hJ2root_pos (le_of_eq hw₀T.symm)
+            (jointCoefficientPrice_mono_order_scale (R i.val).packet ord.hJ2root_pos (le_of_eq hw₀T)
               ((hRawAll i.val).choose_spec.choose_spec.2.2.2.2.2 Z hZ)))
           (fun j Z hZ => jointCoefficientPrice_mono_fee (R j.val).packet (le_max_left _ _)
-            (jointCoefficientPrice_mono_order_scale (R j.val).packet ord.hJ2root_pos (le_of_eq hw₀T.symm)
+            (jointCoefficientPrice_mono_order_scale (R j.val).packet ord.hJ2root_pos (le_of_eq hw₀T)
               ((hRawAll j.val).choose_spec.choose_spec.2.2.2.2.2 Z hZ)))
           (fun i => purchasedNormalRowBounds_mono ord.hJcar_le_J2 (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll i.val).2.2.1)
           (fun j => purchasedNormalRowBounds_mono ord.hJcar_le_J2 (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll j.val).2.2.1)
@@ -1333,7 +1338,7 @@ theorem exists_stage_twoBand_closure_pack
       (fun b => (hDem0All b).smooth) (fun b => (hDem0All b).budget.2)
       m₂_0 slots₂_0 hRawNorm0 hRawCone0
       (fun i => weightedJetBound_mono_order_scale (by have := ord.hNgeo0_neu; have := ord.hNgeo0_le_J2; omega)
-        (le_of_eq hw₀T.symm) (hRawJet0 i))
+        (le_of_eq hw₀T) (hRawJet0 i))
       t₀ (fun i => (hSubGap₀ i).1)
       (fun i j_r z hz u hu u₁ hu₁ v₁ hv₁ =>
         (hSubGap₀ i).2 j_r z hz u hu u₁ (hu₁.trans (le_max_left _ _)) v₁ (hv₁.trans (le_max_left _ _)))
@@ -1408,7 +1413,7 @@ theorem exists_stage_twoBand_closure_pack
         (fun b => (hTunit b).smooth) (fun b => by rw [← ord.hJ2Tunit_eq]; exact (hTunit b).budget.2)
         m₂_1 slots₂_1 hRawNorm1 hRawCone1
         (fun j => weightedJetBound_mono_order_scale (by have := ord.hNgeo1_neu; have := ord.hNgeo1_le_J2; omega)
-          (by rw [← hw₀T]; exact hGeom.2.2.1) (hRawJet1 j))
+          (hGeom.2.2.1.trans_eq hw₀T) (hRawJet1 j))
         t₁ (fun j => (hSubGap₁ j).1)
         (fun j j_r z hz u hu u₁ hu₁ v₁ hv₁ =>
           (hSubGap₁ j).2 j_r z hz u hu u₁ (hu₁.trans (le_max_right _ _)) v₁ (hv₁.trans (le_max_right _ _)))
@@ -1418,9 +1423,19 @@ theorem exists_stage_twoBand_closure_pack
         (par.β + par.η)
     refine ⟨P₀, coverP₀, mean₀, emb₁, hEmb₁Inj, hP₀mean, hP₀imSm, hP₀meta, hKeySuppP₀,
       fun a z hz => by rw [hGradeNext]; exact hP0marg a z hz,
-      hP0attAll order₁ ord.L.P_Z (by have := ord.hQord1_NP; dsimp only [ord] at this; omega)
-        ⟨C_P, cost₁.primary.loss⟩ (Real.le_coe_toNNReal _) hLossCovLe,
-      hP0attAll N_P ord.L.P_Z ord.hQord1_NP P_P0_hi (Real.le_coe_toNNReal _) hLossCovLe,
+      hP0attAll order₁ ord.L.P_Z (by
+        have h1 := ord.hQord1_NP
+        have h2 : order₁ ≤ ord.L.N_P := by
+          rw [ord.L.hNP, ord.L.horder₁, ord.L.hm₀, ord.L.hdepth]; exact le_max_left _ _
+        omega)
+        ⟨C_P, cost₁.primary.loss⟩ (by
+          have hEq : ord.L.order₁ = order₁ := by rw [ord.L.horder₁, ord.L.hm₀, ord.L.hdepth]; rfl
+          rw [← hEq]; exact Real.le_coe_toNNReal _) hLossCovLe,
+      hP0attAll N_P ord.L.P_Z (by
+        have hEq : ord.L.N_P = N_P := by rw [ord.L.hNP, ord.L.horder₁, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth]; rfl
+        rw [← hEq]; exact ord.hQord1_NP) P_P0_hi (by
+        have hEq : ord.L.N_P = N_P := by rw [ord.L.hNP, ord.L.horder₁, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth]; rfl
+        rw [← hEq]; exact Real.le_coe_toNNReal _) hLossCovLe,
       fun a z _ => hMean1Val a z⟩
   -- 6G. Assemble `PhysicalQuarticPacketSolve` via `assemble_twoBand_physicalQuarticPacketSolve`
   have hStageC := hStageCAll site rfl rfl hExp16 hAmpMaster
@@ -1465,10 +1480,15 @@ theorem exists_stage_twoBand_closure_pack
     (le_of_eq hGradeNext) state windows rim hpartCarry (twoBandStageA_hbook16 hobs.prices stage)
     rates_W2 budget_W2 C_prim C_cnt C_mean0 C_P C_M rawCost₀ fraction le_rfl
     ord.J₂_Tunit ord.L.L₂_stage2 ord.L.N_Y ord.L.N_Z ord.L.P_U ord.L.P_Y ord.L.P_Z
-    (by rw [← ord.hL_J2]; exact ord.L.hJ2_le_NZ) ord.L.hL22_le_NZ ord.L.hNZ_le_NY
-    ord.L.hPZ_le_PY ord.L.hPY_le_PU
+    (by rw [← ord.hL_J2]; exact ord.L.hJ₂Z) ord.L.hL₂Z
+    (by rw [← ord.L.hdepth]; exact ord.L.hNZY)
+    ord.L.hPZY ord.L.hPYU
     ord.L.grade_hi₀ ord.L.grade_hi₁ ord.L.grade₂
-    ord.L.hgrade0 ord.L.hgrade1 ord.L.hgrade2 ord.L.hNY_le_gh0 ord.L.hNZ_le_gh1
+    (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.hgrade₀]; exact ord.L.hgrade₀_le)
+    (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.hgrade₁]; exact ord.L.hgrade₁_le)
+    (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.hgrade₂])
+    (ord.L.hNY_le_grade₀.trans (Nat.le_add_right _ 2))
+    (ord.L.hNZ_le_grade₁.trans (Nat.le_add_right _ 2))
     P₁_hi meanRate₀_hi P_P0_hi
     (twoBandPrimaryHiRate_loss_le n stage C_prim C_cnt L_cnt C_mean0 _ 1 le_rfl) rfl
     (twoBandPrimaryHiRate_loss_le n stage C_prim C_cnt L_cnt C_mean0 _ 1 le_rfl)
@@ -1481,10 +1501,13 @@ theorem exists_stage_twoBand_closure_pack
     w₀ step₀ step₁ rfl rfl rfl hB₀ hW0WidthLe16 hB₁ hW1WidthLe16
     atoms₀ (fun _ _ => rfl) atoms₁ (fun _ _ => rfl)
     origin ord.J_car ord.J₂_root
-    ord.hJcar_0 ord.hJcar_1 ord.hJcar_R ord.hJcar_2
-    (by rw [← hOrdExp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2]; have := ord.L.hH0_le_root; have := ord.hLroot_le_J2; omega)
-    (by rw [← hOrdExp.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1]; have := ord.L.hH1_le_root; have := ord.hLroot_le_J2; omega)
-    (by rw [← hOrdExp.2.2.2.2.2.2.2.2.2.2.2.2.2.1]; have := ord.L.hH2_le_root; have := ord.hLroot_le_J2; omega)
+    (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.horder₀, ← ord.L.hNin0]; exact ord.hJcar_0)
+    (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.horder₁, ← ord.L.hNin1]; exact ord.hJcar_1)
+    (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.horder₁, ← ord.L.hNR, ← ord.L.hNinR]; exact ord.hJcar_R)
+    (by rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.horder₂]; exact ord.hJcar_2)
+    (by rw [← hE_H0]; have := ord.L.hHrow0_le_root; have := ord.hLroot_le_J2; omega)
+    (by rw [← hE_H1]; have := ord.L.hHrow1_le_root; have := ord.hLroot_le_J2; omega)
+    (by rw [← hE_H2]; have := ord.L.hHrow2_le_root; have := ord.hLroot_le_J2; omega)
     R_hit hRhit0 hRhit1 hRhitCross
     φ_L φ_R tune_L tune_R keyOwner_L keyOwner_R keyCenter_L keyCenter_R keyScale_L keyScale_R
     hTuneLEq (fun _ => rfl) (fun _ => rfl) src₀ src₁
@@ -1495,16 +1518,25 @@ theorem exists_stage_twoBand_closure_pack
     U coverU emb₀ hEmb₀Inj hUmean hUmeta
     (by rw [hCovUcntEq]; exact le_max_left _ _) hCovUlossEq (le_max_right _ _)
     (fun a z hz => by rw [hGradeNext]; exact hUprice0 a z hz)
-    (hUattAll ord.L.order₀ ord.L.P_U (by have := ord.hQord0_NU; dsimp only [ord] at this; omega)
-      ((bookOf cost₁).2 0) (Real.le_coe_toNNReal _) hLossCovLe)
-    (hUattAll ord.L.N_U ord.L.P_U ord.hQord0_NU P₁_hi
-      ((le_max_left _ _).trans (Real.le_coe_toNNReal _)) hLossCovLe)
-    (hUattAll _ _ (by rw [← hOrdExp.2.2.2.2.2.2.2.2.2.2.2.1]; exact ord.hQord0_L20) P₁_hi
-      (((le_max_left _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
-    (hUattAll _ _ (by rw [← hOrdExp.2.2.2.2.2.2.2.2.2.2.1]; exact ord.hQord0_L21) P₁_hi
-      (((le_max_right _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
-    ⟨by rw [← hOrdExp.2.2.2.2.2.2.2.2.2.2.1]; exact ord.L.hL21_le_NY, hOrdExp.2.2.2.2.2.2.2.2.1⟩
-    ⟨by rw [← hOrdExp.2.2.2.2.2.2.2.2.2.1], hOrdExp.2.2.2.2.2.2.2.1⟩
+    (by
+      have hOrd0Eq : quarticFeedbackSourceOrder m₀ depthₛ 0 = ord.L.order₀ := by
+        rw [ord.L.horder₀, ord.L.hm₀, ord.L.hdepth]; rfl
+      rw [hOrd0Eq]
+      exact hUattAll ord.L.order₀ ord.L.P_U (by
+        have h1 := ord.hQord0_NU; have h2 : ord.L.order₀ ≤ ord.L.N_U := by rw [ord.L.hNU]; exact le_max_left _ _
+        omega) ((bookOf cost₁).2 0) (Real.le_coe_toNNReal _) hLossCovLe)
+    (by
+      have hNUeq : max (quarticFeedbackSourceOrder m₀ depthₛ 0) (max (ord.L.N_Y + 3 + depthₛ) (ord.L.L₂_stage2 + 3 + depthₛ)) = ord.L.N_U := by
+        rw [ord.L.hNU, ord.L.horder₀, ord.L.hNin0, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth]; rfl
+      rw [hNUeq]
+      exact hUattAll ord.L.N_U ord.L.P_U ord.hQord0_NU P₁_hi
+        ((le_max_left _ _).trans (Real.le_coe_toNNReal _)) hLossCovLe)
+    (hUattAll _ _ (by rw [← hE_L20]; exact ord.hQord0_L20) P₁_hi
+      (by rw [← hE_L20]; exact ((le_max_left _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
+    (hUattAll _ _ (by rw [← hE_L21]; exact ord.hQord0_L21) P₁_hi
+      (by rw [← hE_L21]; exact ((le_max_right _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
+    ⟨by rw [← hE_L21]; exact ord.L.hL₁Y, hE_PY⟩
+    ⟨le_of_eq hE_L22.symm, hE_PZ⟩
     md₀ hMean0_hi hBand1Runner
     ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
 
