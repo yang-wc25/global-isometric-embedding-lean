@@ -182,12 +182,12 @@ theorem manifold_guarded_neumann_solve
   let σ_tot : ∀ i : R_idx, Fin (count i) → X → ℝ := fun i a x => s_base i a x + s_lin i a x
   let M_steps : Fin (K + 1) → M_sp := Fin.cases M_base (fun k : Fin K => (Solve_lin (seq k.val)).2)
   -- Helper: additive operators distribute over finite sums
-  have hL_sum : ∀ {κ : Type*} (S : Finset κ) (f : κ → M_sp), L_mean (∑ m ∈ S, f m) = ∑ m ∈ S, L_mean (f m) := by
+  have hL_sum : ∀ {κ : Type} (S : Finset κ) (f : κ → M_sp), L_mean (∑ m ∈ S, f m) = ∑ m ∈ S, L_mean (f m) := by
     intro κ S f
     induction S using Finset.induction_on with
     | empty => simp [hL_zero]
     | insert m₀ s hm₀ ih => simp [Finset.sum_insert hm₀, hL_add, ih]
-  have hΦ_sum : ∀ {κ : Type*} (S : Finset κ) (f : κ → ∀ i : R_idx, Fin (count i) → X → ℝ),
+  have hΦ_sum : ∀ {κ : Type} (S : Finset κ) (f : κ → ∀ i : R_idx, Fin (count i) → X → ℝ),
       Φ₀ (fun i a x => ∑ m ∈ S, f m i a x) = ∑ m ∈ S, Φ₀ (f m) := by
     intro κ S f
     induction S using Finset.induction_on with
@@ -201,7 +201,7 @@ theorem manifold_guarded_neumann_solve
     hSolveSmooth (seq k.val) (hSeqProp k.val k.isLt.le).1 i a
   have hsLinSm (i : R_idx) (a : Fin (count i)) : ContDiffOn ℝ ∞ (s_lin i a) (O i) :=
     ContDiffOn.sum fun k _ => hsKSm k i a
-  have hR_sum : ∀ {κ : Type*} (S : Finset κ) (f : κ → ∀ i : R_idx, Fin (count i) → X → ℝ),
+  have hR_sum : ∀ {κ : Type} (S : Finset κ) (f : κ → ∀ i : R_idx, Fin (count i) → X → ℝ),
       (∀ m ∈ S, ∀ i a, ContDiffOn ℝ ∞ (f m i a) (O i)) →
       R_cont (fun i a x => ∑ m ∈ S, f m i a x) = ∑ m ∈ S, R_cont (f m) := by
     intro κ S f hf
@@ -326,9 +326,10 @@ theorem manifold_guarded_neumann_solve
         have hCast : ∑ k : Fin K, (Solve_lin (seq k.val)).1 i a x =
             ∑ k : Fin ((K - 1) + 1), (Solve_lin (seq k.val)).1 i a x := by
           rw [Fin.sum_univ_eq_sum_range (fun j => (Solve_lin (seq j)).1 i a x) K,
-            Fin.sum_univ_eq_sum_range (fun j => (Solve_lin (seq j)).1 i a x) ((K - 1) + 1), hEqK]
-        rw [hCast, hS, hSeqZero]
-        ring
+            Fin.sum_univ_eq_sum_range (fun j => (Solve_lin (seq j)).1 i a x) ((K - 1) + 1)]
+          exact congrArg (fun m => ∑ j ∈ Finset.range m, (Solve_lin (seq j)).1 i a x) hEqK
+        rw [hCast, hS]
+        simp only [Fin.val_zero, hSeqZero, Fin.val_succ, add_sub_cancel_left]
       rw [hSplitSum]
       calc
         |∑ k : Fin (K - 1), s_k ⟨k.val + 1, by omega⟩ i a x|
