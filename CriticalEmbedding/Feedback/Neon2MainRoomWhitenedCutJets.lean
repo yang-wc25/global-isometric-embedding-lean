@@ -40,32 +40,6 @@ set_option profiler.threshold 500
 open Set Function Filter Metric Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal ComplexOrder MatrixOrder ComplexConjugate
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
-private abbrev wcjMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev wcjMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev wcjMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-attribute [local instance 2300] wcjMapNorm wcjMapSeminorm wcjMapSpace
-
-private abbrev wcjMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev wcjMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := wcjMapNorm A B
-  infer_instance
-
-attribute [local instance 2300] wcjMapOpNorm wcjMapTopology
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomWhitenedCutJets
 
@@ -252,6 +226,41 @@ private theorem spatial_iteratedFDeriv_eval_unit_jetBudget {n : ℕ} {Ang V : Ty
     _ ≤ M_f := hf.budget.2.2 (j + k) (by omega) (φ q) (hMaps (hZΩ hq))
 
 variable {n : ℕ}
+
+private local instance cutSpaceNorm (m : ℕ) : NormedAddCommGroup (CutSpace n m) := inferInstance
+private local instance cutSpaceRealSpace (m : ℕ) : NormedSpace ℝ (CutSpace n m) := inferInstance
+private local instance cutRowNorm (m : ℕ) : NormedAddCommGroup (Fin n → CutSpace n m) := inferInstance
+private local instance cutRowRealSpace (m : ℕ) : NormedSpace ℝ (Fin n → CutSpace n m) := inferInstance
+private local instance cutMatNorm (m : ℕ) : NormedAddCommGroup (Fin n → Fin n → CutSpace n m) := inferInstance
+private local instance cutMatRealSpace (m : ℕ) : NormedSpace ℝ (Fin n → Fin n → CutSpace n m) := inferInstance
+private local instance cutRowCLMNorm (d₁ d₂ : ℕ) :
+    NormedAddCommGroup ((Fin n → CutSpace n d₁) →L[ℝ] (Fin n → CutSpace n d₂)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance cutRowCLMSpace (d₁ d₂ : ℕ) :
+    NormedSpace ℝ ((Fin n → CutSpace n d₁) →L[ℝ] (Fin n → CutSpace n d₂)) :=
+  ContinuousLinearMap.toNormedSpace
+private local instance cutMatCLMNorm (d₁ d₂ d₃ : ℕ) :
+    NormedAddCommGroup ((Fin n → Fin n → CutSpace n d₁) →L[ℝ]
+      ((Fin n → CutSpace n d₂) →L[ℝ] (Fin n → CutSpace n d₃))) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance cutMatCLMOpNorm (d₁ d₂ d₃ : ℕ) :
+    Norm ((Fin n → Fin n → CutSpace n d₁) →L[ℝ]
+      ((Fin n → CutSpace n d₂) →L[ℝ] (Fin n → CutSpace n d₃))) :=
+  ContinuousLinearMap.hasOpNorm
+private local instance cutMatCLMSpace (d₁ d₂ d₃ : ℕ) :
+    NormedSpace ℝ ((Fin n → Fin n → CutSpace n d₁) →L[ℝ]
+      ((Fin n → CutSpace n d₂) →L[ℝ] (Fin n → CutSpace n d₃))) :=
+  ContinuousLinearMap.toNormedSpace
+private local instance cutConstMatNorm : NormedAddCommGroup (Fin n → Fin n → ℂ) := inferInstance
+private local instance cutConstMatSpace : NormedSpace ℝ (Fin n → Fin n → ℂ) := inferInstance
+private local instance cutConstMatCLMNorm (d₁ d₂ : ℕ) :
+    NormedAddCommGroup ((Fin n → Fin n → ℂ) →L[ℝ]
+      ((Fin n → CutSpace n d₁) →L[ℝ] (Fin n → CutSpace n d₂))) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance cutHessCLMNorm (d₁ d₂ : ℕ) :
+    NormedAddCommGroup (HessVec n →L[ℝ]
+      ((Fin n → CutSpace n d₁) →L[ℝ] (Fin n → CutSpace n d₂))) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 private def matPolyApplyCLM (d₁ d₂ : ℕ) :
     (Fin n → Fin n → CutSpace n d₁) →L[ℝ]
@@ -830,6 +839,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   have hInclUnit (a : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang => graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a)) M_incl := by
+    letI : NormedAddCommGroup ((«D».row x₀).ker →L[ℝ] S) := ContinuousLinearMap.toNormedAddCommGroup
+    letI : NormedSpace ℝ ((«D».row x₀).ker →L[ℝ] S) := ContinuousLinearMap.toNormedSpace
+    letI : NormedAddCommGroup (((«D».row x₀).ker →L[ℝ] S) →L[ℝ] S) := ContinuousLinearMap.toNormedAddCommGroup
     have h0 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := 0) (by simpa only [zero_add] using hInclFJ) Fin.elim0
     let evA : ((«D».row x₀).ker →L[ℝ] S) →L[ℝ] S := ContinuousLinearMap.apply ℝ S (basis a)
     have hEvA : ‖evA‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun L => by
@@ -1249,7 +1261,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       (nativeForwardPoint (H p) p.1) (fun l => e₀ (word l))
     rw [hPull, Finset.smul_sum]
     refine Finset.sum_congr rfl fun w' _ => ?_
-    rw [smul_comm]
+    rw [smul_comm ((b : ℝ) ^ (s + 1))]
     refine congrArg ((∏ l : Fin s, nativeBack (H p) (w' l) (word l)) • ·) ?_
     rw [(hGerm.iteratedFDeriv ℝ s).eq_of_nhds]
     have hC := L_ev.iteratedFDeriv_comp_left ((hPairFJ.smooth.contDiffAt (opObig.mem_nhds (hMaps hq))).of_le (by simp)) (i := s) le_rfl
@@ -1396,7 +1408,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun i _ => ?_)
           simp only [Pi.smul_apply, smul_eq_mul, polyApply, Matrix.mulVec, dotProduct, constMatrix]
           refine (totalDegree_mul _ _).trans (Nat.add_le_add
-            ((totalDegree_mul _ _).trans (by simp [← map_mul, totalDegree_C, totalDegree_X]))
+            ((totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact totalDegree_X i))
             ((totalDegree_finsetSum _ _).trans (Finset.sup_le fun l _ =>
               (totalDegree_mul _ _).trans (by simpa only [totalDegree_C, zero_add] using hf l))))
         · rw [Finset.sum_apply]
@@ -1409,7 +1421,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
                   simpa only [totalDegree_C, zero_add] using ((pderiv_totalDegree_le (f l) i).trans (hf l)).trans (by omega)))))
       refine ⟨hDeg1, fun a => ?_⟩
       dsimp only [Q_cut]
-      simp only [_root_.add_apply, _root_.sum_apply]
+      simp only [_root_.add_apply, _root_.sum_apply, Pi.add_apply, Finset.sum_apply]
       change (∑ i : Fin n, constMatMulXCLM d i _ (fun l => polyCutVec d (f l)) a) +
           (∑ i : Fin n, constMatPderivCLM d i _ (fun l => polyCutVec d (f l)) a) =
         polyCutVec (1 + d)
@@ -1472,18 +1484,19 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show (s + 1) + (d + 1) ≤ (s + 2) + d by omega)))
           (jetBudget_clm opΩu Subset.rfl (matPolyApplyCLM (s + 1) (d + 1))
             (jetBudget_increase (Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ ((n : ℝ) * M_polyDir s) (by positivity)
-              fun a => by simpa only [Fintype.card_fin] using
-                Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyDir s) (by positivity) fun l => by
-                have hT := hTaylorCut (mOrd := s + 1) (fun word q => (b : ℝ) ^ (s + 1) •
-                    iteratedFDeriv ℝ (s + 1) (fun y => nativeDirections (H (c₀ + (b : ℝ) • q.1, q.2))
-                        (dir (c₀ + (b : ℝ) • q.1, q.2)) i y a l)
-                      (nativeForwardPoint (H (c₀ + (b : ℝ) • q.1, q.2)) (c₀ + (b : ℝ) • q.1)) (fun r => e₀ (word r)))
-                  _ (by positivity) (fun word => hEvalDir s hs i a l word)
-                refine jetBudget_congr opΩu Subset.rfl hT fun q _ => ?_
-                congr 1
-                simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
-                  ← Complex.ofReal_pow, Finset.mul_sum]
-                rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring)
+              fun a => (by
+                simpa only [Fintype.card_fin] using
+                  Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyDir s) (by positivity) fun l => (by
+                    have hT := hTaylorCut (mOrd := s + 1) (fun word q => (b : ℝ) ^ (s + 1) •
+                        iteratedFDeriv ℝ (s + 1) (fun y => nativeDirections (H (c₀ + (b : ℝ) • q.1, q.2))
+                            (dir (c₀ + (b : ℝ) • q.1, q.2)) i y a l)
+                          (nativeForwardPoint (H (c₀ + (b : ℝ) • q.1, q.2)) (c₀ + (b : ℝ) • q.1)) (fun r => e₀ (word r)))
+                      _ (by positivity) (fun word => hEvalDir s hs i a l word)
+                    refine jetBudget_congr opΩu Subset.rfl hT fun q _ => ?_
+                    congr 1
+                    simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
+                      ← Complex.ofReal_pow, Finset.mul_sum]
+                    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring)))
               (le_of_eq (by simp [Fintype.card_fin, sq, mul_assoc]))))
         have hCompNorm : ‖ContinuousLinearMap.compL ℝ (Fin n → CutSpace n (d + 1)) (Fin n → CutSpace n ((s + 1) + (d + 1)))
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show (s + 1) + (d + 1) ≤ (s + 2) + d by omega))‖ ≤
@@ -1514,18 +1527,19 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show s + d ≤ (s + 2) + d by omega)))
           (jetBudget_clm opΩu Subset.rfl (matPolyApplyCLM s d)
             (jetBudget_increase (Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ ((n : ℝ) * M_polyCon s) (by positivity)
-              fun a => by simpa only [Fintype.card_fin] using
-                Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyCon s) (by positivity) fun l => by
-                have hT := hTaylorCut (mOrd := s) (fun word q => (b : ℝ) ^ (s + 1) •
-                    iteratedFDeriv ℝ s (fun y => nativeSource (H (c₀ + (b : ℝ) • q.1, q.2))
-                        (con (c₀ + (b : ℝ) • q.1, q.2)) y a l)
-                      (nativeForwardPoint (H (c₀ + (b : ℝ) • q.1, q.2)) (c₀ + (b : ℝ) • q.1)) (fun r => e₀ (word r)))
-                  _ (by positivity) (fun word => hEvalCon s hs a l word)
-                refine jetBudget_congr opΩu Subset.rfl hT fun q _ => ?_
-                congr 1
-                simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
-                  ← Complex.ofReal_pow, Finset.mul_sum]
-                rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring)
+              fun a => (by
+                simpa only [Fintype.card_fin] using
+                  Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyCon s) (by positivity) fun l => (by
+                    have hT := hTaylorCut (mOrd := s) (fun word q => (b : ℝ) ^ (s + 1) •
+                        iteratedFDeriv ℝ s (fun y => nativeSource (H (c₀ + (b : ℝ) • q.1, q.2))
+                            (con (c₀ + (b : ℝ) • q.1, q.2)) y a l)
+                          (nativeForwardPoint (H (c₀ + (b : ℝ) • q.1, q.2)) (c₀ + (b : ℝ) • q.1)) (fun r => e₀ (word r)))
+                      _ (by positivity) (fun word => hEvalCon s hs a l word)
+                    refine jetBudget_congr opΩu Subset.rfl hT fun q _ => ?_
+                    congr 1
+                    simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
+                      ← Complex.ofReal_pow, Finset.mul_sum]
+                    rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring)))
               (le_of_eq (by simp [Fintype.card_fin, sq, mul_assoc]))))
         have hCompNorm : ‖ContinuousLinearMap.compL ℝ (Fin n → CutSpace n d) (Fin n → CutSpace n (s + d))
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show s + d ≤ (s + 2) + d by omega))‖ ≤

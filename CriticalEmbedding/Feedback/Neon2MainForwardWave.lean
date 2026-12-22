@@ -61,6 +61,11 @@ open scoped BigOperators Classical ContDiff Topology NNReal RealInnerProductSpac
 
 namespace CriticalEmbedding.Feedback.Neon2MainForwardWave
 
+private lemma eucl_sum_apply {𝕜 ι α : Type*} [RCLike 𝕜] [Fintype ι]
+    (s : Finset α) (f : α → EuclideanSpace 𝕜 ι) (i : ι) :
+    (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
+  simpa only [EuclideanSpace.proj_apply] using map_sum (EuclideanSpace.proj (𝕜 := 𝕜) i) f s
+
 open CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary
@@ -1216,7 +1221,7 @@ theorem exists_outer_minus_taylor_envelope_jet
         rw [hSubRe, hSubIm]
         have hRcoord := congrArg (fun v : Y => v a) hReEq
         have hIcoord := congrArg (fun v : Y => v a) hImEq
-        simp only [PiLp.sub_apply, PiLp.neg_apply, PiLp.sum_apply] at hRcoord hIcoord
+        simp only [PiLp.sub_apply, PiLp.neg_apply, eucl_sum_apply] at hRcoord hIcoord
         rw [hRcoord, hIcoord]
         simp only [neg_neg, Complex.ofReal_sum, Finset.mul_sum, Complex.ofReal_sub, Complex.ofReal_add]
         rw [← Finset.sum_add_distrib]
@@ -1261,7 +1266,7 @@ theorem exists_outer_minus_taylor_envelope_jet
       cases im
       · have hRe := congrArg Complex.re hP
         simp only [Bool.false_eq_true, ↓reduceIte, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul,
-          PiLp.sum_apply, termOff] at hRe ⊢
+          eucl_sum_apply, termOff] at hRe ⊢
         simp only [Complex.add_re, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re,
           Complex.ofReal_im, zero_mul, mul_zero, sub_zero, add_zero, Complex.re_sum,
           Complex.add_im, Complex.mul_im, one_mul, zero_add] at hRe
@@ -1271,7 +1276,7 @@ theorem exists_outer_minus_taylor_envelope_jet
         ring
       · have hIm := congrArg Complex.im hP
         simp only [↓reduceIte, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul,
-          PiLp.sum_apply, termOff] at hIm ⊢
+          eucl_sum_apply, termOff] at hIm ⊢
         simp only [Complex.add_im, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re,
           Complex.ofReal_im, zero_mul, mul_zero, one_mul, zero_add, add_zero, Complex.im_sum,
           Complex.add_re, Complex.mul_re, sub_zero] at hIm

@@ -23,34 +23,26 @@ set_option profiler.threshold 500
 open Set Function Filter Metric Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal ComplexOrder MatrixOrder ComplexConjugate
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
-private abbrev rhjMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rhjMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rhjMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-attribute [local instance 2300] rhjMapNorm rhjMapSeminorm rhjMapSpace
-
-private abbrev rhjMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev rhjMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := rhjMapNorm A B
-  infer_instance
-
-attribute [local instance 2300] rhjMapOpNorm rhjMapTopology
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomHistoryJets
+
+private lemma eucl_sum_apply {𝕜 ι α : Type*} [RCLike 𝕜] [Fintype ι]
+    (s : Finset α) (f : α → EuclideanSpace 𝕜 ι) (i : ι) :
+    (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
+  simpa only [EuclideanSpace.proj_apply] using map_sum (EuclideanSpace.proj (𝕜 := 𝕜) i) f s
+
+private local instance rhjCokOpNorm {n : ℕ} :
+    NormedAddCommGroup (EuclideanSpace ℂ (Fin n) →L[ℝ] EuclideanSpace ℂ (Fin n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rhjCokOpSpace {n : ℕ} :
+    NormedSpace ℝ (EuclideanSpace ℂ (Fin n) →L[ℝ] EuclideanSpace ℂ (Fin n)) :=
+  ContinuousLinearMap.toNormedSpace
+private local instance rhjCokBasisCLMNorm {n : ℕ} :
+    NormedAddCommGroup (ℂ →L[ℝ] (EuclideanSpace ℂ (Fin n) →L[ℝ] EuclideanSpace ℂ (Fin n))) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rhjCokReadCLMNorm {n : ℕ} :
+    NormedAddCommGroup ((EuclideanSpace ℂ (Fin n) →L[ℝ] EuclideanSpace ℂ (Fin n)) →L[ℝ] ℂ) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.PrimaryGaussianTransport
@@ -292,7 +284,7 @@ theorem exists_canonicalCarrierRightInverse_jet_bound {E_dom : Type*}
     change ∑ k : Fin n, carrierCokernelGram (M x) (L x) i k * v k =
       (∑ ik : Fin n × Fin n, EuclideanSpace.single ik.1 (carrierCokernelGram (M x) (L x) ik.1 ik.2 * v ik.2)) i
     rw [Fintype.sum_prod_type]
-    simp only [PiLp.sum_apply, EuclideanSpace.single, PiLp.single_apply, Finset.sum_ite_eq, Finset.sum_ite_eq',
+    simp only [eucl_sum_apply, EuclideanSpace.single, PiLp.single_apply, Finset.sum_ite_eq, Finset.sum_ite_eq',
       Finset.mem_univ, ↓reduceIte]
   have hOpSm : ContDiffOn ℝ ∞ (fun x => cokGramOp (M x) (L x)) Ω := by
     have h1 : ContDiffOn ℝ ∞ (fun x => ∑ ik : Fin n × Fin n,
@@ -927,7 +919,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       rw [one_mul]; change ‖z • EuclideanSpace.single ic (1 : ℂ)‖ ≤ ‖z‖
       rw [norm_smul, show ‖EuclideanSpace.single ic (1 : ℂ)‖ = 1 by simp [EuclideanSpace.single, PiLp.norm_single], mul_one]
     have hEqU : U_vec = fun q' => ∑ ic : Fin n × Fin 2, inj ic (U (c₀ + (b : ℝ) • q'.1, q'.2) ic.1 ic.2) := by
-      funext q'; ext ic; simp [U_vec, inj, PiLp.sum_apply, EuclideanSpace.single, PiLp.single_apply]
+      funext q'; ext ic; simp [U_vec, inj, eucl_sum_apply, EuclideanSpace.single, PiLp.single_apply]
     rw [hEqU, iteratedFDeriv_fun_sum_apply (fun ic _ =>
       ((inj ic).contDiff.comp_contDiffOn (hUentry ic.1 ic.2).1.1).contDiffAt (opΩu.mem_nhds hq) |>.of_le (by exact_mod_cast hdQ))]
     refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun ic _ => ?_).trans_eq ?_)
