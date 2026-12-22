@@ -423,7 +423,7 @@ theorem cell_halfRadius_pullback_slow_jets
   -- Compute positive-order derivatives `1 ≤ r' ≤ Q_quad` of `raw` via `Prod.norm_def`!
   have hRawSlow (r' : ℕ) (hr1 : 1 ≤ r') (hrQ : r' ≤ Q_quad) (q : E n × Ang) (hq : q ∈ Ω_u) :
       ‖iteratedFDeriv ℝ r' raw q‖ ≤ L_d * gap := by
-    have hSpatial {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    have hSpatial {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
         {fn : E n → V} (hfnSm : ContDiffOn ℝ ∞ fn O_big) (hfnJet : WeightedJetBound Q_quad w_big O_big fn R_row₂) :
         ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => fn (c₀ + (b : ℝ) • q'.1)) q‖ ≤ R_row₂ * (C_ratio * gap) := by
       let L_b : E n × Ang →L[ℝ] E n := (b : ℝ) • ContinuousLinearMap.fst ℝ (E n) Ang
@@ -450,7 +450,7 @@ theorem cell_halfRadius_pullback_slow_jets
               rw [div_pow]; field_simp [(pow_pos w_big.property r').ne']
         _ ≤ (C_ratio * gap) * R_row₂ := mul_le_mul hPowR hBd (by positivity) (by positivity)
         _ = R_row₂ * (C_ratio * gap) := mul_comm _ _
-    have hAff {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    have hAff {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
         (v₀ : V) (Lv : Ang →L[ℝ] V) (hLv : ‖Lv‖ ≤ C_ratio * gap) :
         ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => v₀ + Lv q'.2) q‖ ≤ C_ratio * gap := by
       let Ltot : E n × Ang →L[ℝ] V := Lv.comp (ContinuousLinearMap.snd ℝ (E n) Ang)
@@ -478,17 +478,17 @@ theorem cell_halfRadius_pullback_slow_jets
           positivity
     -- Bound `‖iteratedFDeriv ℝ r' raw q‖` via component projections (`max` of each product factor!)
     refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun mVec => ?_
-    have hCompNorm {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U] [NormedAddCommGroup V] [NormedSpace ℝ V]
-        {f1 : E n × Ang → U} {f2 : E n × Ang → V} {B : ℝ}
+    have hCompNorm
+        {f1 : E n × Ang → Raw} {f2 : E n × Ang → NativeMarkSource 96 cell.d × ℝ} {B : ℝ}
         (hf1 : ContDiffAt ℝ r' f1 q) (hf2 : ContDiffAt ℝ r' f2 q)
         (hB1 : ‖iteratedFDeriv ℝ r' f1 q‖ ≤ B) (hB2 : ‖iteratedFDeriv ℝ r' f2 q‖ ≤ B) :
         ‖iteratedFDeriv ℝ r' (fun x => (f1 x, f2 x)) q mVec‖ ≤ B * ∏ l, ‖mVec l‖ := by
       have h1 : (iteratedFDeriv ℝ r' (fun x => (f1 x, f2 x)) q mVec).1 = iteratedFDeriv ℝ r' f1 q mVec := by
-        have hP := (ContinuousLinearMap.fst ℝ U V).iteratedFDeriv_comp_left (hf1.prodMk hf2) (i := r') le_rfl
-        exact (congrArg (fun M : ContinuousMultilinearMap ℝ _ U => M mVec) hP).symm
+        have hP := (ContinuousLinearMap.fst ℝ Raw (NativeMarkSource 96 cell.d × ℝ)).iteratedFDeriv_comp_left (hf1.prodMk hf2) (i := r') le_rfl
+        exact (congrArg (fun M : ContinuousMultilinearMap ℝ _ Raw => M mVec) hP).symm
       have h2 : (iteratedFDeriv ℝ r' (fun x => (f1 x, f2 x)) q mVec).2 = iteratedFDeriv ℝ r' f2 q mVec := by
-        have hP := (ContinuousLinearMap.snd ℝ U V).iteratedFDeriv_comp_left (hf1.prodMk hf2) (i := r') le_rfl
-        exact (congrArg (fun M : ContinuousMultilinearMap ℝ _ V => M mVec) hP).symm
+        have hP := (ContinuousLinearMap.snd ℝ Raw (NativeMarkSource 96 cell.d × ℝ)).iteratedFDeriv_comp_left (hf1.prodMk hf2) (i := r') le_rfl
+        exact (congrArg (fun M : ContinuousMultilinearMap ℝ _ (NativeMarkSource 96 cell.d × ℝ) => M mVec) hP).symm
       rw [Prod.norm_def, h1, h2]
       exact max_le ((ContinuousMultilinearMap.le_opNorm _ mVec).trans (mul_le_mul_of_nonneg_right hB1 (Finset.prod_nonneg fun _ _ => norm_nonneg _)))
         ((ContinuousMultilinearMap.le_opNorm _ mVec).trans (mul_le_mul_of_nonneg_right hB2 (Finset.prod_nonneg fun _ _ => norm_nonneg _)))

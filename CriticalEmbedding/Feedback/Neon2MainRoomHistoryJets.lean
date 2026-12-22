@@ -328,6 +328,53 @@ private lemma posDeriv_bilinear_gap {E_dom V₁ V₂ W : Type*}
           mul_le_mul_of_nonneg_right hPow (by positivity)
     _ = ((2 : ℝ) ^ K * (D₁ * M₂ + M₁ * D₂ + D₁ * D₂)) * gap := by ring
 
+private lemma slowSpatial_unit_eval {Ang V : Type*}
+    [NormedAddCommGroup Ang] [NormedSpace ℝ Ang]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {O_big : Set (E n)} (opObig : IsOpen O_big)
+    {Ω_u : Set (E n × Ang)} (opΩu : IsOpen Ω_u)
+    {c₀ : E n} {b w_big : Pos} (hbw : (b : ℝ) ≤ (w_big : ℝ))
+    (hMaps : MapsTo (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) Ω_u O_big)
+    {Q_quad : ℕ} {C_ratio gap : ℝ} (hCrat : 0 ≤ C_ratio) (hgap : 0 < gap)
+    (hRatioGap : (b : ℝ) / (w_big : ℝ) ≤ C_ratio * gap)
+    {f : E n → V} {M_f : ℝ} (hf : ForcingJet Q_quad w_big O_big O_big f M_f) :
+    JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => f (c₀ + (b : ℝ) • q.1)) M_f ∧
+    ∀ r, 1 ≤ r → r ≤ Q_quad → ∀ q ∈ Ω_u,
+      ‖iteratedFDeriv ℝ r (fun q' : E n × Ang => f (c₀ + (b : ℝ) • q'.1)) q‖ ≤ (M_f * C_ratio) * gap := by
+  have hJb : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => f (c₀ + (b : ℝ) • q.1)) M_f := by
+    have h1 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := 0)
+      (by
+        have hc' := hf.change_width (v := b) (U' := O_big) (Z' := O_big) le_rfl Subset.rfl Subset.rfl
+        simpa only [zero_add, max_eq_left ((div_le_one w_big.property).mpr hbw), one_pow, one_mul] using hc') Fin.elim0
+    refine jetBudget_congr opΩu Subset.rfl h1 fun q _ => ?_
+    simp [iteratedFDeriv_zero_apply]
+  refine ⟨hJb, fun r hr1 hrQ q hq => ?_⟩
+  let L_b : E n × Ang →L[ℝ] E n := (b : ℝ) • ContinuousLinearMap.fst ℝ (E n) Ang
+  have hLbNorm : ‖L_b‖ ≤ (b : ℝ) := ContinuousLinearMap.opNorm_le_bound _ b.property.le fun v => by
+    change ‖(b : ℝ) • v.1‖ ≤ (b : ℝ) * ‖v‖
+    rw [norm_smul, Real.norm_of_nonneg b.property.le]
+    exact mul_le_mul_of_nonneg_left (norm_fst_le v) b.property.le
+  have hAt : ContDiffAt ℝ r f (c₀ + (b : ℝ) • q.1) := (hf.smooth.contDiffAt (opObig.mem_nhds (hMaps hq))).of_le (by simp)
+  have hEq : (fun q' : E n × Ang => f (c₀ + (b : ℝ) • q'.1)) = (fun x : E n => f (c₀ + x)) ∘ L_b := rfl
+  rw [hEq, L_b.iteratedFDeriv_comp_right (by simpa only [L_b] using hAt.comp (L_b q) (contDiff_const.add contDiff_id).contDiffAt) q (i := r) le_rfl,
+    iteratedFDeriv_comp_add_left]
+  have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
+    (iteratedFDeriv ℝ r f (c₀ + L_b q)) (fun _ : Fin r => L_b)
+  have hP : (∏ _l : Fin r, ‖L_b‖) ≤ (b : ℝ) ^ r := by
+    rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+    exact pow_le_pow_left₀ (norm_nonneg _) hLbNorm r
+  have hBd := hf.budget.2.2 r hrQ (c₀ + L_b q) (hMaps hq)
+  have hPowR : ((b : ℝ) / (w_big : ℝ)) ^ r ≤ C_ratio * gap :=
+    ((pow_le_pow_of_le_one (div_nonneg b.property.le w_big.property.le) ((div_le_one w_big.property).mpr hbw) hr1).trans_eq (pow_one _)).trans hRatioGap
+  have hMf0 : 0 ≤ M_f := hf.budget.2.1
+  calc
+    ‖(iteratedFDeriv ℝ r f (c₀ + L_b q)).compContinuousLinearMap (fun _ => L_b)‖
+        ≤ ‖iteratedFDeriv ℝ r f (c₀ + L_b q)‖ * (b : ℝ) ^ r := hOp.trans (mul_le_mul_of_nonneg_left hP (norm_nonneg _))
+    _ = ((b : ℝ) / (w_big : ℝ)) ^ r * ((w_big : ℝ) ^ r * ‖iteratedFDeriv ℝ r f (c₀ + L_b q)‖) := by
+          rw [div_pow]; field_simp [(pow_pos w_big.property r).ne']
+    _ ≤ (C_ratio * gap) * M_f := mul_le_mul hPowR hBd (by positivity) (by positivity)
+    _ = (M_f * C_ratio) * gap := by ring
+
 /-- **Complete Room Grade-Matched History Jets (`exists_room_history_gradeMatched_jets`)**:
 Combines `exists_room_whitenedOperator_cut_jet_bound`, `exists_canonicalCarrierRightInverse_jet_bound`,
 and `exists_normalizedCoefficients_gradeMatched_jet_bound` to deliver BOTH `GradedCoefficients` AND
@@ -502,44 +549,6 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
   let P_ker : E n → (S →L[ℝ] S) := fun y => metricKernelProjection met («D».row y)
   have hKerEq (y : E n) (hy : y ∈ O_big) (v : S) : «D».kernelPart y v = P_ker y v := by
     simp only [P_ker, NormalMeanChart.kernelPart, hMetEq y hy]; rfl
-  -- Slow-derivative scaling helper: `ForcingJet K w_big` on `O_big` ⇒ `‖D^r (f (c₀ + b • q.1))‖ ≤ (M * C_ratio) * gap` for `1 ≤ r ≤ K`!
-  have hSlowSpatial {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-      {f : E n → V} {M_f : ℝ} (hf : ForcingJet Q_quad w_big O_big O_big f M_f) :
-      JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => f (c₀ + (b : ℝ) • q.1)) M_f ∧
-      ∀ r, 1 ≤ r → r ≤ Q_quad → ∀ q ∈ Ω_u,
-        ‖iteratedFDeriv ℝ r (fun q' : E n × Ang => f (c₀ + (b : ℝ) • q'.1)) q‖ ≤ (M_f * C_ratio) * gap := by
-    have hJb : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => f (c₀ + (b : ℝ) • q.1)) M_f := by
-      have h1 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := 0)
-        (by
-          have hc' := hf.change_width (v := b) (U' := O_big) (Z' := O_big) le_rfl Subset.rfl Subset.rfl
-          simpa only [zero_add, max_eq_left ((div_le_one w_big.property).mpr hbw), one_pow, one_mul] using hc') Fin.elim0
-      refine jetBudget_congr opΩu Subset.rfl h1 fun q _ => ?_
-      simp [iteratedFDeriv_zero_apply]
-    refine ⟨hJb, fun r hr1 hrQ q hq => ?_⟩
-    let L_b : E n × Ang →L[ℝ] E n := (b : ℝ) • ContinuousLinearMap.fst ℝ (E n) Ang
-    have hLbNorm : ‖L_b‖ ≤ (b : ℝ) := ContinuousLinearMap.opNorm_le_bound _ b.property.le fun v => by
-      change ‖(b : ℝ) • v.1‖ ≤ (b : ℝ) * ‖v‖
-      rw [norm_smul, Real.norm_of_nonneg b.property.le]
-      exact mul_le_mul_of_nonneg_left (norm_fst_le v) b.property.le
-    have hAt : ContDiffAt ℝ r f (c₀ + (b : ℝ) • q.1) := (hf.smooth.contDiffAt (opObig.mem_nhds (hMaps hq))).of_le (by simp)
-    have hEq : (fun q' : E n × Ang => f (c₀ + (b : ℝ) • q'.1)) = (fun x : E n => f (c₀ + x)) ∘ L_b := rfl
-    rw [hEq, L_b.iteratedFDeriv_comp_right (by simpa only [L_b] using hAt.comp (L_b q) (contDiff_const.add contDiff_id).contDiffAt) q (i := r) le_rfl,
-      iteratedFDeriv_comp_add_left]
-    have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
-      (iteratedFDeriv ℝ r f (c₀ + L_b q)) (fun _ : Fin r => L_b)
-    have hP : (∏ _l : Fin r, ‖L_b‖) ≤ (b : ℝ) ^ r := by
-      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-      exact pow_le_pow_left₀ (norm_nonneg _) hLbNorm r
-    have hBd := hf.budget.2.2 r hrQ (c₀ + L_b q) (hMaps hq)
-    have hPowR : ((b : ℝ) / (w_big : ℝ)) ^ r ≤ C_ratio * gap :=
-      ((pow_le_pow_of_le_one (div_nonneg b.property.le w_big.property.le) ((div_le_one w_big.property).mpr hbw) hr1).trans_eq (pow_one _)).trans hRatioGap
-    calc
-      ‖(iteratedFDeriv ℝ r f (c₀ + L_b q)).compContinuousLinearMap (fun _ => L_b)‖
-          ≤ ‖iteratedFDeriv ℝ r f (c₀ + L_b q)‖ * (b : ℝ) ^ r := hOp.trans (mul_le_mul_of_nonneg_left hP (norm_nonneg _))
-      _ = ((b : ℝ) / (w_big : ℝ)) ^ r * ((w_big : ℝ) ^ r * ‖iteratedFDeriv ℝ r f (c₀ + L_b q)‖) := by
-            rw [div_pow]; field_simp [(pow_pos w_big.property r).ne']
-      _ ≤ (C_ratio * gap) * M_f := mul_le_mul hPowR hBd (by positivity) (by positivity)
-      _ = (M_f * C_ratio) * gap := by ring
   -- `L`, `B`, `car`, `dir`, `nativeRoot`, `R`, and `U` `JetBudget`s + `gap`-scaled positive derivatives!
   have hLjet (r : Fin 2) (a : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => L (c₀ + (b : ℝ) • q.1, q.2) r a) M_L ∧
@@ -586,9 +595,10 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ((mul_le_mul hEv1 ((hBrSpec 1).2.2 d' hd1 hdQ q hq) (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
     exact (norm_add_le _ _).trans ((add_le_add hA0 hA1).trans_eq (by dsimp only [D_B]; ring))
   -- Spatial `P_ker` and `graph.inclusion` slow jets
-  have hPkerSlow := hSlowSpatial (hPFJw.change_width (v := w_big) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
-    simpa only [div_self w_big.property.ne', max_self, one_pow, one_mul] using h)
-  have hInclSlow := hSlowSpatial hInclw
+  have hPkerSlow := slowSpatial_unit_eval opObig opΩu hbw hMaps hCrat hgap hRatioGap
+    (hPFJw.change_width (v := w_big) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
+      simpa only [div_self w_big.property.ne', max_self, one_pow, one_mul] using h)
+  have hInclSlow := slowSpatial_unit_eval opObig opΩu hbw hMaps hCrat hgap hRatioGap hInclw
   have hInclA (a : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a)) M_incl ∧
       ∀ d', 1 ≤ d' → d' ≤ Q_quad → ∀ q ∈ Ω_u,

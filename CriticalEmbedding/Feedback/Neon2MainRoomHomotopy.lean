@@ -636,7 +636,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       jetBudget_const _ (by
         rw [Real.norm_eq_abs, abs_of_pos d.property]
         exact hdθ.trans (le_mul_of_one_le_left hθ0 hLloc1))
-    have hZero {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    have hZero {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] :
         JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ : E n × Ang => (0 : V)) (L_loc * θ_tr) :=
       jetBudget_const 0 (by simpa only [norm_zero] using hLθ0)
     have hCoeffD (ri : Bool) (u : Slot) :
