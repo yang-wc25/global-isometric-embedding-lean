@@ -43,6 +43,24 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+theorem registered_smooth_det {I V S : Type*} [Fintype I] [DecidableEq I]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare V) (β : I → StrongDual ℝ V) (rows : I → S) :
+    ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => (nativeRegisteredPencilMatrix j β rows ξ).det) := by
+  have entry (i l : I) : ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => nativeRegisteredPencilMatrix j β rows ξ i l) := by
+    let col : S →L[ℝ] V := contractionKernelCovectorOperator j.toLinearMap (β l)
+    change ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ (col (rows i)))
+    exact (contDiff_id : ContDiff ℝ ∞ (fun ξ : StrongDual ℝ V => ξ)).clm_apply contDiff_const
+  have smoothProd (σ : Equiv.Perm I) (s : Finset I) :
+      ContDiff ℝ ∞ (fun ξ => ∏ i ∈ s, nativeRegisteredPencilMatrix j β rows ξ (σ i) i) := by
+    induction s using Finset.induction_on with
+    | empty => simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : StrongDual ℝ V => (1 : ℝ)))
+    | insert i s hi ih => simpa only [Finset.prod_insert hi] using (entry (σ i) i).mul ih
+  simp_rw [Matrix.det_apply']
+  exact ContDiff.sum fun σ _ => contDiff_const.mul (smoothProd σ Finset.univ)
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -210,10 +228,10 @@ theorem registered_mixed_angular_radial_bound {X Y I V S:Type*} [MeasurableSpace
         apply lintegral_mono
         intro z
         by_cases thin:z∈weak
-        · have none:Prod.mk z ⁻¹' secondEvent=∅:=by
+        · have hempty : Prod.mk z ⁻¹' secondEvent = ∅ := by
             apply Set.eq_empty_iff_forall_notMem.mpr
-            exact fun _ hz=>hz.2 thin
-          simp only [none,measure_empty,zero_le]
+            exact fun _ hz => hz.2 thin
+          simp only [hempty, measure_empty, zero_le]
         · have hessian:2*κ*h^(η/2)≤|(fderiv ℝ (fderiv ℝ p) (u z.1) (v z.2)) (v z.2)|:=le_of_not_gt thin
           have sub:Prod.mk z ⁻¹' secondEvent⊆Prod.mk z ⁻¹' event:=fun _ hz=>hz.1
           exact (measure_mono sub).trans
@@ -241,10 +259,9 @@ theorem native_radial_pair_read {k l:ℕ}
       let y:=nativeRadialSourceSplit l z.2.val
       ((x.1,y.1),(x.2,y.2))) input ((oldX.prod oldY).prod (radial.prod radial)) := by
   intro oldX oldY radial input
-  letI hx : IsFiniteMeasure oldX:=⟨by change μ.restrict K univ<∞;rw [Measure.restrict_apply_univ];exact kc.measure_lt_top⟩
-  letI hy : IsFiniteMeasure oldY:=⟨by change ν.restrict L₁ univ<∞;rw [Measure.restrict_apply_univ];exact lc.measure_lt_top⟩
-  letI hr : IsProbabilityMeasure radial:=⟨by change volume.restrict nativeRadialInterval univ=1
-                                            rw [Measure.restrict_apply_univ,nativeRadialInterval_mass]⟩
+  letI hx : IsFiniteMeasure oldX := ⟨by change μ.restrict K univ < (∞ : ℝ≥0∞); rw [Measure.restrict_apply_univ]; exact kc.measure_lt_top⟩
+  letI hy : IsFiniteMeasure oldY := ⟨by change ν.restrict L₁ univ < (∞ : ℝ≥0∞); rw [Measure.restrict_apply_univ]; exact lc.measure_lt_top⟩
+  letI hr : IsProbabilityMeasure radial := ⟨by change volume.restrict nativeRadialInterval univ = 1; rw [Measure.restrict_apply_univ, nativeRadialInterval_mass]⟩
   letI:=nativeRadialLaw_haar μ
   letI:=nativeRadialLaw_haar ν
   letI:= (compactMaterialHaar_spec _ (nativeRadialLaw μ) (nativeRadialBody_compact kc)).1
@@ -301,7 +318,7 @@ theorem native_registered_mixed_sheet_price {V W S I:Type*}
         ENNReal.ofReal ((a^finrank ℝ (NativeMarkSource 96 l))⁻¹)*ENNReal.ofReal (C*t^((order:ℝ)⁻¹))) :
     let p:=fun ξ=>(nativeRegisteredPencilMatrix j basis rows ξ).det
     (∀x∈K,2*κ≤homogeneousCoefficientNorm
-      (((fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap).comp chart.toLinearMap)) →
+      ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂).comp chart.toLinearMap)) →
     let α:=fun t:ℝ=>1+a*(t+1/2)
     let law₁:=compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)
     let law₂:=compactMaterialHaar (nativeRadialBody L₁) (nativeRadialLaw ν)
@@ -323,11 +340,7 @@ theorem native_registered_mixed_sheet_price {V W S I:Type*}
   let event:Set ((X×Y)×(ℝ×ℝ)):={z | |p (shift+(α z.2.1*c₁) • u z.1.1+
       (α z.2.2*c₂) • v z.1.2)|≤gain*ρ^(Fintype.card I)*h^η}
   let angularFee:=ENNReal.ofReal ((a^finrank ℝ Y)⁻¹)*ENNReal.ofReal (C*(h^(η/2))^((order:ℝ)⁻¹))
-  have sm:ContDiff ℝ ∞ p:=by
-    dsimp [p,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
-    fun_prop
+  have sm:ContDiff ℝ ∞ p:=registered_smooth_det j basis rows
   have hes:Continuous (fderiv ℝ (fderiv ℝ p)):=
     ((sm.fderiv_right (m:=∞) (by simp)).fderiv_right (m:=∞) (by simp)).continuous
   have weakMeas:MeasurableSet weak:=by
@@ -335,17 +348,21 @@ theorem native_registered_mixed_sheet_price {V W S I:Type*}
     let Cov₁:=StrongDual ℝ V
     have read:Continuous (fun z:((Cov₁→L[ℝ]Cov₁→L[ℝ]ℝ)×Cov₁)=>(z.1 z.2) z.2):=
       (continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd
-    exact (read.measurable.comp ((hes.measurable.comp (hu.comp measurable_fst)).prodMk
-      (hv.comp measurable_snd))).abs
+    exact continuous_abs.measurable.comp (read.measurable.comp ((hes.measurable.comp (hu.comp measurable_fst)).prodMk
+      (hv.comp measurable_snd)))
   have eventMeas:MeasurableSet event:=by
     apply measurableSet_le _ measurable_const
-    apply Measurable.abs
+    apply continuous_abs.measurable.comp
     apply sm.continuous.measurable.comp
-    dsimp [α]
-    fun_prop
+    have hα : Measurable α := ((measurable_id.add measurable_const).const_mul a).const_add 1
+    have h1 : Measurable (fun z : (X × Y) × (ℝ × ℝ) => (α z.2.1 * c₁) • u z.1.1) :=
+      ((hα.comp (measurable_fst.comp measurable_snd)).mul_const c₁).smul (hu.comp (measurable_fst.comp measurable_fst))
+    have h2 : Measurable (fun z : (X × Y) × (ℝ × ℝ) => (α z.2.2 * c₂) • v z.1.2) :=
+      ((hα.comp (measurable_snd.comp measurable_snd)).mul_const c₂).smul (hv.comp (measurable_snd.comp measurable_fst))
+    exact (measurable_const.add h1).add h2
   have conditioned:∀ᵐ x ∂μ.restrict K,ν.restrict L₁ (Prod.mk x ⁻¹' weak)≤angularFee:=by
     filter_upwards [ae_restrict_mem kc.measurableSet] with x hx
-    let Q:QuadraticForm ℝ (StrongDual ℝ V):=(fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂.toQuadraticMap
+    let Q:QuadraticForm ℝ (StrongDual ℝ V):=LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ p) (u x)).toLinearMap₁₂
     let normQ:=homogeneousCoefficientNorm (Q.comp chart.toLinearMap)
     have above:2*κ≤normQ:=normed x hx
     have normPos:0<normQ:=(mul_pos (by norm_num) floor).trans_le above
@@ -421,9 +438,9 @@ theorem mixed_radial_sublevel_power {m n dim dv:ℕ} (order:0<m) (spatial:0<n)
         (mul_nonneg (inv_nonneg.mpr (pow_nonneg rp.le _)) first)
   · calc
       _ = (r⁻¹^2*B)*h^(η/(4*(n:ℝ))-2*β₀) := by
-        rw [←inv_pow,show (a^2)⁻¹*B*h^(η/(4*(n:ℝ)))=B*((a^2)⁻¹*h^(η/(4*(n:ℝ)))) by ring,id]
+        rw [inv_pow,show (a^2)⁻¹*B*h^(η/(4*(n:ℝ)))=B*((a^2)⁻¹*h^(η/(4*(n:ℝ)))) by ring,id]
         norm_num only [Nat.cast_ofNat]
-        rw [inv_pow];ring
+        rw [← inv_pow];ring
       _ ≤ _ := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hp small bexp)
         (mul_nonneg (sq_nonneg _) second)
 
@@ -487,7 +504,7 @@ theorem radialMomentSheet_event_price {k:ℕ} (arity:Fin k→ℕ) (j:Fin k)
       (nativeRadialLaw (volume:Measure (NativeMarkSource 96 (arity j))))) μ) (B:Set Y) :
     (radialMomentHaar arity).real ((read ∘ radialMomentSheet arity j) ⁻¹' B)≤
       (radialOtherSheetMass arity j).toReal*μ.real B := by
-  let hull:=toMeasurable μ B
+  let hullSet:=toMeasurable μ B
   let proj:=radialMomentSheet arity j
   have mp:Measurable proj:=(materialSheetKey_continuous _ _ j).measurable
   letI:IsFiniteMeasure (radialMomentHaar arity):=(compactMaterialHaar_spec _ _
@@ -515,11 +532,11 @@ theorem radialMomentSheet_pair_price {k l:ℕ} (arity:Fin k→ℕ) (other:Fin l�
     (isCompact_univ_pi (fun j=>nativeRadialBody_compact (nativeSamplingUnitBall_compact (b j))))).1
   letI:=finite arity
   letI:=finite other
-  let hull:=toMeasurable (μ.prod ν) E
+  let hullSet:=toMeasurable (μ.prod ν) E
   apply (measureReal_mono (Set.preimage_mono (f:=Prod.map (radialMomentSheet arity i) (radialMomentSheet other j))
     (subset_toMeasurable (μ.prod ν) E))).trans_eq
-  simp only [measureReal_def,radialMomentSheet_pair_law arity other i j hull (measurableSet_toMeasurable _ _),
-    ENNReal.toReal_mul,hull,measure_toMeasurable]
+  simp only [measureReal_def,radialMomentSheet_pair_law arity other i j hullSet (measurableSet_toMeasurable _ _),
+    ENNReal.toReal_mul,hullSet,measure_toMeasurable]
 
 /-- Complementary masses and the two distinguished sheet masses have a
 finite joint upper bound before the state and both spatial grids. -/
@@ -548,7 +565,7 @@ theorem finite_radial_sheet_masses (count arityCap:ℕ) :
   let F:Finset (Fin k):=Finset.univ.erase i
   have card:F.card≤count:=(Finset.card_le_univ F).trans (by simpa only [Fintype.card_fin] using kc)
   change (∏j∈F,(nativeRadialLaw (volume:Measure (NativeMarkSource 96 (arity j))))
-    (nativeRadialBody (nativeSamplingUnitBall (arity j))))).toReal≤_
+    (nativeRadialBody (nativeSamplingUnitBall (arity j)))).toReal≤_
   rw [ENNReal.toReal_prod]
   calc
     _ ≤ ∏_j∈F,A:=Finset.prod_le_prod (fun _ _=>ENNReal.toReal_nonneg) (fun j _=>(term _ (hc j)).2)
@@ -631,14 +648,15 @@ theorem exists_charged_grid_row_entry {stage:ℕ} (par:PhysicalFeedbackParameter
     dsimp only [gain,e]
     linarith only [blockExponent_pos stage,bound]
   let K:ℝ:=256*(C:ℝ)/33
-  have nn:0≤K:=by dsimp [K];positivity
+  have hCpos : 0 < (C : ℝ) := C.property
+  have nn:0≤K:=by dsimp [K]; positivity
   let target:=min 1 (C:ℝ)
   have pos:0<target:=lt_min one_pos C.property
   let entry:=fixedSourceThreshold K gain target
   have fee:=fixedSourceThreshold_spec nn gp pos
-  refine ⟨entry,fee.1,fee.2.1,?_⟩
+  refine ⟨entry,fee.1,fee.2.1.le,?_⟩
   intro h hp small e' w Δ x reserve band
-  have smallH:=small.trans fee.2.1
+  have smallH:=small.trans fee.2.1.le
   have epos:=blockExponent_pos stage
   have expPos:0≤e/2-e/640:=by dsimp only [e];linarith only [epos]
   have floorPos:0≤par.detLoss:=by
@@ -736,7 +754,7 @@ theorem charged_row_entry_before_grid_prices {Test BIdx F₁:Type*}
   have det:raw.determinant=costs.determinant:=rfl
   refine ⟨eqP,det,?_⟩
   intro h hh small e w i Δ x reserve band
-  have hpΔ:0<Δ:=pos_of_mul_pos_right ((Real.rpow_pos_of_pos hh _).trans_le reserve) (raw.det i).2.le
+  have hpΔ:0<Δ:=pos_of_mul_pos_right ((Real.rpow_pos_of_pos hh _).trans_le reserve) (raw.det i).2
   have common:h^par.detLoss≤(commonMaterialDeterminantPrice costs.determinant:ℝ)*Δ:=by
     rw [←det]
     exact reserve.trans (mul_le_mul_of_nonneg_right (le_commonMaterialDeterminantPrice raw.determinant i) hpΔ.le)
@@ -778,9 +796,9 @@ theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:Key→₀
       refine Finset.sum_bij (fun a _ => a.val) (fun a _ => a.property)
         (fun _ _ _ _ h => Subtype.ext h) (fun b hb => ⟨⟨b, hb⟩, Finset.mem_univ _, rfl⟩) ?_
       intro a _
-      exact_mod_cast Int.natCast_natAbs (m a.val)
+      rw [← Int.cast_natCast, Int.natCast_natAbs, Int.cast_abs]
     exact_mod_cast (val.trans_le mass)
-  let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>Fin.ext (congrArg Fin.val h)⟩
+  let embed:Fin card ↪ Fin 4:=Fin.castLEEmb length
   let key (i:Fin 4):Key:=if h:i.val<card then (number.symm ⟨i.val,h⟩).1.val else base
   let signOf(a:Key):Fin 3:=if 0≤m a then 2 else 0
   let s (i:Fin 4):Fin 3:=if i.val<card then signOf (key i) else 1
@@ -800,6 +818,7 @@ theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:Key→₀
   refine ⟨s,key,encoded.trans ?_,?_⟩
   · ext a
     rw [Finsupp.finsetSum_apply]
+    dsimp only [Occ]
     simp only [Fintype.sum_sigma,term,Finsupp.single_apply]
     by_cases ha:a∈m.support
     · let x:↥m.support:=⟨a,ha⟩
@@ -851,7 +870,7 @@ theorem selected_return_spectral_cases {Key:Type*} [DecidableEq Key]
   by_cases same:a=b
   · subst b
     simp
-  · rw [Finsupp.single_eq_of_ne same]
+  · rw [Finsupp.single_eq_of_ne (Ne.symm same)]
     apply Finsupp.notMem_support_iff.mp
     simpa only [only,Finset.mem_singleton] using Ne.symm same
 
@@ -889,7 +908,7 @@ theorem quartic_fastest_coefficients {Key:Type*} [DecidableEq Key] (m:Key→₀�
     | false =>
       simpa [coeff,width,r,coarse,(Real.rpow_pos_of_pos hp e).ne'] using And.intro (smallRatio.trans lower) upper
     | true =>
-      simp only [coeff,width,r,coarse,if_true,if_false,ratio,abs_mul,abs_of_nonneg ratioNN]
+      simp only [coeff,width,r,coarse,ite_true,Bool.false_eq_true,ite_false,ratio,abs_mul,abs_of_nonneg ratioNN]
       exact ⟨le_mul_of_one_le_left ratioNN lower,(mul_le_of_le_one_right (abs_nonneg _) smallRatio).trans upper⟩
 
 
@@ -1030,15 +1049,11 @@ theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [Decidabl
   classical
   intro law
   let p:=fun ξ=>(nativeRegisteredPencilMatrix tensor basis rows ξ).det
-  have smooth:ContDiff ℝ ∞ p:=by
-    dsimp [p,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
-    fun_prop
+  have smooth:ContDiff ℝ ∞ p:=registered_smooth_det tensor basis rows
   let bad:Set ((i:Key)→Θ i):={v | |p (∑i∈m.support,c i • freq i (v i))|≤tol}
   have measurableBad:MeasurableSet bad:=by
     apply measurableSet_le _ measurable_const
-    apply Measurable.abs
+    apply continuous_abs.measurable.comp
     exact smooth.continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
       (meas i).comp (measurable_pi_apply i) |>.const_smul (c i)))
   let S:Finset Key:={a,b}
@@ -1046,6 +1061,7 @@ theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [Decidabl
   have res:=actual_raw_strata_sections Θ μ U openU reserve rp floor S bad measurableBad cost
   have card:S.card=2:=by simp [S,ne]
   rw [card] at res
+  dsimp only at res
   apply res
   intro y
   let tail:= (m.support.erase a).erase b
@@ -1058,9 +1074,9 @@ theorem registered_pair_raw_section {Key V I S₀:Type*} [Fintype Key] [Decidabl
   let tested:Set (Θ a×Θ b):={z | |p (shift+c a • freq a z.1+c b • freq b z.2)|≤tol}
   have tm:MeasurableSet tested:=by
     apply measurableSet_le _ measurable_const
-    exact (smooth.continuous.measurable.comp
+    exact continuous_abs.measurable.comp (smooth.continuous.measurable.comp
       ((measurable_const.add (((meas a).comp measurable_fst).const_smul (c a))).add
-         (((meas b).comp measurable_snd).const_smul (c b)))).abs
+         (((meas b).comp measurable_snd).const_smul (c b))))
   have coordinates (x:(i:↥S)→Θ i.val):
       (∑i∈m.support,c i • freq i ((e.symm (x,fun i=>(y i).val)) i))=
         shift+c a • freq a (read x).1+c b • freq b (read x).2:=by

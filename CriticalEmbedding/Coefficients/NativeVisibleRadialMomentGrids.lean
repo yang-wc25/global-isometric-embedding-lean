@@ -144,11 +144,7 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
   classical
   intro law bad
   have smooth(e:QuarticStratumTest Key):ContDiff ℝ ∞ (fun ξ=>(nativeRegisteredPencilMatrix
-      tensor (basis e) (rows e) ξ).det):=by
-    dsimp [nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
-    fun_prop
+      tensor (basis e) (rows e) ξ).det):=registered_smooth_det tensor (basis e) (rows e)
   constructor
   · rintro ⟨tag,letters⟩
     cases tag with
@@ -159,8 +155,8 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
       by_cases enough:2≤(quarticOccurrenceWord s letters).support.card
       · simp only [enough,true_and]
         apply measurableSet_le _ measurable_const
-        exact ((smooth e).continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
-          ((mf e (letters i)).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _))).abs
+        exact continuous_abs.measurable.comp ((smooth e).continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
+          ((mf e (letters i)).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _)))
       · simp [enough]
   · rintro ⟨tag,letters⟩ inside
     cases tag with

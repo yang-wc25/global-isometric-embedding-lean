@@ -857,11 +857,11 @@ theorem OriginalRadialRoomTrace.ordinary_sheet_price
   have actual:spectralFailure (R.packet.fieldRatio (labels j) z) ε₀=key ⁻¹' B:=by
     rw [funext (same.1 z hzP)]
     rfl
-  have hull:ν.real (key ⁻¹' toMeasurable μ B)=μ.real B:=by
+  have hullEq:ν.real (key ⁻¹' toMeasurable μ B)=μ.real B:=by
     rw [measureReal_def,←Measure.map_apply marginal.measurable (measurableSet_toMeasurable μ B),
       marginal.map_eq,measure_toMeasurable,measureReal_def]
   rw [actual,←menu.radius]
-  exact (measureReal_mono (Set.preimage_mono (f:=key) (subset_toMeasurable μ B))).trans (hull.le.trans paid)
+  exact (measureReal_mono (Set.preimage_mono (f:=key) (subset_toMeasurable μ B))).trans (hullEq.le.trans paid)
 
 
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in

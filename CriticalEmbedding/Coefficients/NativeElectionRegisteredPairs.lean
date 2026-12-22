@@ -931,7 +931,7 @@ theorem OriginalTerminalTemplates.addressed_radial_pair_price
     rw [actual]
     exact quadratic jet₂ input₂ radius positive small (Q.comp transport.toLinearMap) normed t ht ht'
   have lower(x)(hx:x∈K):
-      2*κ≤homogeneousCoefficientNorm (((fderiv ℝ (fderiv ℝ detAt) (u x)).toLinearMap₁₂.toQuadraticMap).comp
+      2*κ≤homogeneousCoefficientNorm ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ detAt) (u x)).toLinearMap₁₂).comp
         chart₂.toLinearMap):=by rw [one x hx];exact signed.2 radius positive.le small x hx
   have bound:=charge quadraticCharge lower
   simp only [Fintype.card_fin] at bound
