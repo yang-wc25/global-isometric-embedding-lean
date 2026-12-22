@@ -1,13 +1,8 @@
-import Mathlib.Algebra.Group.Ext
+import Lean
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
-/-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
-structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
-(matching `NativeGaussianFullShapeGroup`) and propositional `AddCommGroup`/`Module`
-extensionality via an explicit first-order predicate `Q` (zero higher-order unification
-and zero definitional comparison of `ContinuousLinearMap.addCommGroup` vs
-`ContinuousLinearMap.toNormedAddCommGroup`). -/
+/-! Pure O(N) structural AST diff (zero isDefEq/whnf/abstract) between `sp.2.1 t ht` and goal. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -41,57 +36,84 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-private theorem addCommGroup_eq_of_add {Y : Type*} {G₁ G₂ : AddCommGroup Y}
-    (hadd : ∀ x y : Y, @HAdd.hAdd Y Y Y (@instHAdd Y G₁.toAdd) x y =
-                       @HAdd.hAdd Y Y Y (@instHAdd Y G₂.toAdd) x y) : G₁ = G₂ := by
-  ext x y
-  exact hadd x y
+open Lean Meta Elab Tactic in
+private def headTag (e : Expr) : String :=
+  let e := e.consumeMData
+  match e.getAppFn.consumeMData with
+  | .const n _ => s!"{n}[{e.getAppNumArgs}]"
+  | .fvar id => s!"fvar({id.name})[{e.getAppNumArgs}]"
+  | .bvar i => s!"bvar({i})[{e.getAppNumArgs}]"
+  | .mvar _ => s!"mvar[{e.getAppNumArgs}]"
+  | .sort l => s!"sort({l})"
+  | .lam n _ _ _ => s!"lam({n})[{e.getAppNumArgs}]"
+  | .forallE n _ _ _ => s!"pi({n})[{e.getAppNumArgs}]"
+  | .letE n _ _ _ _ => s!"let({n})[{e.getAppNumArgs}]"
+  | .lit l => match l with | .natVal k => s!"nat({k})" | .strVal s => s!"str({s})"
+  | .proj n i _ => s!"proj({n}.{i})[{e.getAppNumArgs}]"
 
-private theorem module_heq_of_smul {Y : Type*}
-    {G₁ G₂ : AddCommGroup Y} (hG : G₁ = G₂)
-    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
-    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
-    (hsmul : ∀ (r : ℝ) (y : Y),
-      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₁.toSMul) r y =
-      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₂.toSMul) r y) :
-    HEq M₁ M₂ := by
-  subst hG
-  apply heq_of_eq
-  ext r y
-  exact hsmul r y
+open Lean Meta Elab Tactic in
+private partial def collectDiffs (maxDiffs : Nat) (e1 e2 : Expr) : MetaM (Array (String × Expr × Expr)) := do
+  let (_, st) ← (go "" e1 e2).run ({}, #[])
+  return st.2
+where
+  go (path : String) (e1 e2 : Expr) : StateT (Std.HashSet (Expr × Expr) × Array (String × Expr × Expr)) MetaM Unit := do
+    let e1 := e1.consumeMData
+    let e2 := e2.consumeMData
+    if e1 == e2 then return
+    let (vis, diffs) ← get
+    if diffs.size >= maxDiffs then return
+    if vis.contains (e1, e2) then return
+    set (vis.insert (e1, e2), diffs)
+    if e1.isApp && e2.isApp then
+      let f1 := e1.getAppFn.consumeMData
+      let f2 := e2.getAppFn.consumeMData
+      let a1 := e1.getAppArgs
+      let a2 := e2.getAppArgs
+      if f1 == f2 && a1.size == a2.size then
+        for i in [:a1.size] do
+          go s!"{path}.{headTag f1}[{i}]" a1[i]! a2[i]!
+        return
+    match e1, e2 with
+    | .lam n1 t1 b1 _, .lam _ t2 b2 _ =>
+      go s!"{path}.lamTy({n1})" t1 t2
+      go s!"{path}.lamBody({n1})" b1 b2
+    | .forallE n1 t1 b1 _, .forallE _ t2 b2 _ =>
+      go s!"{path}.piTy({n1})" t1 t2
+      go s!"{path}.piBody({n1})" b1 b2
+    | .letE n1 t1 v1 b1 _, .letE _ t2 v2 b2 _ =>
+      go s!"{path}.letTy({n1})" t1 t2
+      go s!"{path}.letVal({n1})" v1 v2
+      go s!"{path}.letBody({n1})" b1 b2
+    | .proj n1 i1 s1, .proj n2 i2 s2 =>
+      if n1 == n2 && i1 == i2 then
+        go s!"{path}.proj({n1}.{i1})" s1 s2
+      else
+        modify fun (v, d) => (v, d.push (path, e1, e2))
+    | _, _ =>
+      modify fun (v, d) => (v, d.push (path, e1, e2))
 
-private theorem left_energy_cast_aux.{u, v, w}
-    {A : Type u} {P : A → Prop} {Y : Type v} {Idx : Type w}
-    (Q : ∀ p : A, P p → (Idx → Y) → ℝ)
-    {G₁ G₂ : AddCommGroup Y}
-    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
-    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
-    {F₁ : @Module.Finite ℝ Y _ G₁.toAddCommMonoid M₁}
-    {F₂ : @Module.Finite ℝ Y _ G₂.toAddCommMonoid M₂}
-    {w₁ : A × @CubicKernelCoordinates Y G₁ M₁}
-    {w₂ : A × @CubicKernelCoordinates Y G₂ M₂}
-    {h₁ : P w₁.1} {h₂ : P w₂.1}
-    {l₁ : Idx → @CubicKernelCoordinates Y G₁ M₁}
-    {l₂ : Idx → @CubicKernelCoordinates Y G₂ M₂}
-    {κ a₀ : ℝ} (hle : κ ≤ a₀)
-    (hadd : ∀ x y : Y, @HAdd.hAdd Y Y Y (@instHAdd Y G₁.toAdd) x y =
-                       @HAdd.hAdd Y Y Y (@instHAdd Y G₂.toAdd) x y)
-    (hsmul : ∀ (r : ℝ) (y : Y),
-      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₁.toSMul) r y =
-      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₂.toSMul) r y)
-    (hw : HEq w₁ w₂) (hl : ∀ i, HEq (l₁ i) (l₂ i))
-    (hsrc : a₀ ≤ Q w₁.1 h₁ (fun i => (@cubicKernelCoordinatesEquiv Y G₁ M₁ F₁).symm (l₁ i))) :
-    κ ≤ Q w₂.1 h₂ (fun i => (@cubicKernelCoordinatesEquiv Y G₂ M₂ F₂).symm (l₂ i)) := by
-  have hG : G₁ = G₂ := addCommGroup_eq_of_add hadd
-  have hM : HEq M₁ M₂ := module_heq_of_smul hG hsmul
-  subst hG
-  have hMeq : M₁ = M₂ := eq_of_heq hM
-  subst hMeq
-  have hweq : w₁ = w₂ := eq_of_heq hw
-  subst hweq
-  have hleq : l₁ = l₂ := funext fun i => eq_of_heq (hl i)
-  subst hleq
-  exact hle.trans hsrc
+open Lean Meta Elab Tactic in
+elab "diff_hsrc " hId:ident : tactic => do
+  let g ← getMainGoal
+  g.withContext do
+    let lctx ← getLCtx
+    let some dsrc := lctx.findFromUserName? hId.getId | throwError "no hsrc"
+    let tsrc ← instantiateMVars dsrc.type
+    let tgt ← instantiateMVars (← g.getType)
+    let rhs1 := tsrc.consumeMData.getAppArgs[3]!
+    let rhs2 := tgt.consumeMData.getAppArgs[3]!
+    logInfo m!"DIFF_ROOT rhs1={headTag rhs1} rhs2={headTag rhs2}"
+    let t0 ← IO.monoMsNow
+    let diffs ← collectDiffs 60 rhs1 rhs2
+    let t1 ← IO.monoMsNow
+    logInfo m!"DIFF_COUNT={diffs.size} time={t1 - t0}ms"
+    for i in [:diffs.size] do
+      let (p, a, b) := diffs[i]!
+      let aArgs := a.consumeMData.getAppArgs.map headTag
+      let bArgs := b.consumeMData.getAppArgs.map headTag
+      logInfo m!"D[{i}] {p}\n  L={headTag a} args={aArgs}\n  R={headTag b} args={bArgs}"
+    setGoals []
+    throwError "DIFF_DONE"
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -214,17 +236,8 @@ theorem paid_room_core_from_group_norms
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
-      let Q : ∀ p : Parameter × ChartSpace, p ∈ P.rawSource →
-          (Fin (n / (17 * 96)) × Fin 96 → (Cmp P q a ha imm).ker) → ℝ :=
-        fun p hp u =>
-          stressMetricForm g (sprayMark width.le (μ p.2)).1
-            (∑ i, t i • (P.nativeStressAtMark b p.1 p.2 hp imm
-              (P.varyingStressEquiv b q a ha p.1 p.2 hp imm (u i))).val)
-            (∑ i, t i • (P.nativeStressAtMark b p.1 p.2 hp imm
-              (P.varyingStressEquiv b q a ha p.1 p.2 hp imm (u i))).val)
-      refine left_energy_cast_aux Q hle ?_ ?_ HEq.rfl (fun _ => HEq.rfl) (sp.2.1 t ht)
-      · intro x y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl))
-      · intro r y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)),
+      have hsrc := sp.2.1 t ht
+      diff_hsrc hsrc,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
