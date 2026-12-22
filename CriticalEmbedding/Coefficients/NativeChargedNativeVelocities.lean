@@ -1,0 +1,394 @@
+import CriticalEmbedding.Coefficients.NativeChargedGridMeanAndCount
+
+/-!
+# Charged Sitewise Native Velocities & Observed Velocity Windows
+
+Extracted cleanly from `NativeSmoothedShapeElection.lean` (`section ReachedPhysicalCoefficients`),
+with zero dependence on `NativeMeasuredSmoothedShape`, `NativePurchasedShapeHistory`, or
+`OriginalTerminalTemplates`, preserving exact namespaces and public signatures.
+-/
+
+noncomputable section
+
+set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
+set_option profiler true
+set_option profiler.threshold 500
+set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 8192
+set_option linter.unusedSectionVars false
+set_option linter.style.haveILetI false
+
+open Set Function Filter Bundle Manifold Matrix MeasureTheory Module Metric GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle NNReal ENNReal Matrix.Norms.Elementwise
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary
+  _root_.CriticalEmbedding.Convergence _root_.CriticalEmbedding.Convergence.Smoothing
+  _root_.CriticalEmbedding.Correction.Phase1
+  GlobalEmbedding.Offline GlobalEmbedding.Upgrade _root_.CriticalEmbedding.Installation
+  _root_.CriticalEmbedding.Installation.PolarGap
+  _root_.CriticalEmbedding.Installation.NativeAccelerationJets
+  _root_.CriticalEmbedding.Installation.DonorGramJets
+  _root_.CriticalEmbedding.NewBatch01 _root_.CriticalEmbedding.NewBatch06
+  _root_.CriticalEmbedding.NewBatch09
+  _root_.CriticalEmbedding.SignedPencils.P04
+open scoped NativeRadialOperators
+open IsManifold
+
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+
+private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
+  unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
+  [CompactSpace M]
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ, Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
+
+section ReachedPhysicalCoefficients
+
+variable {L : Type*} [Fintype L] {h : ℕ}
+  {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  {site : MixedPhysicalSite (ℕ⊕ℕ) L n M} {owner : M→L}
+  {tensor : S≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {metric : S≃L[ℝ] StrongDual ℝ S} {H : L→Type*}
+  {law : ∀ i,H i→∀ k,Measure (NativeMarkSource 96 k)} {body : ∀ i,H i→∀ k,Set (NativeMarkSource 96 k)} {r : ℝ}
+  (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
+  (E₀ : ReachedGaussianPartition R)
+
+/-- The same support register and both native velocity operators of each elected
+physical letter. Each price retains its original positive angular weight and
+spatial density. The phases outside the registered primary letters are free. -/
+theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius [DecidableEq L]
+    (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (within:Real.sqrt (site.amplitude^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleBound:∀i l,(atoms i l).count≤angles) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
+    let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
+    let room := fun a:Fin U.weight.count=>(enum a).1.1
+    let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+    let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let magnitude := fun a:Fin U.weight.count=>Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2) *
+      Real.sqrt (jac*((R (room a).val).packet.density (pick a).1:ℝ)*
+        max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
+    ∃cover:MixedPrimaryCover site U, cover.countRate=count.coefficient ∧ cover.loss=count.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      ∃src:Fin U.weight.count→FixedGaussianMaterial site,
+      E₀.ChargedBufferedLayout R cover src (E₀.chargedGridPhaseData R order step d atoms) (E₀.chargedGridRoom R order step atoms) ∧
+      (∀a:Fin U.weight.count,cover.body a⊆closedBall (center a)
+        (Real.sqrt (n:ℝ)*((d:ℝ)*(2/site.amplitude^par.β)))) ∧
+      ∀a:Fin U.weight.count,
+        let e := site.chart (cover.source a)
+        let φ := fun key=>(chargedPhaseRegister src other key) ∘ (e.symm:Model→M)
+        let tab := WeightCarrierTable.integer U.weight U.label φ (chargedWaveRegister U.weight.count d later)
+        let fee := magnitude a * tariff * (1+(2:ℝ)^N*‖(src a).frequency‖)
+        cover.source a=owner (room a).val ∧ (src a).source=cover.source a ∧
+          (src a).center=center a ∧ (src a).width=d ∧ ‖(src a).frequency‖≤value ∧
+          e.symm '' cover.body a⊆site.window (cover.source a) ∧
+          ∃O:Set Model,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).1) fee ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).2) fee := by
+  intro d prim U layout enum room pick center jac magnitude tariff count
+  let angle := fun a:Fin U.weight.count=>(enum a).2.2
+  let sites (i:↥E₀.labels) := physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val))
+    (isCompact_closedBall _ _) step
+  have hc (a:Fin U.weight.count) : center a∈(E₀.equation R (room a)).domain := by
+    apply ((E₀.buffer (room a).val).2.trans inter_subset_left)
+    exact (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp (pick a).2.property
+  have receipt (a:Fin U.weight.count) := E₀.charged_site_sampled_material_with_buffer R order p N C
+    (room a) (pick a).1 (cut _) rate value positive (early _) par band site.positive small (admitted _ _)
+    w within bumps siteSmall (center a) (hc a) jac (atoms (room a) (enum a).1.2) (angle a)
+  choose src sourceEq centerEq widthEq frequencies wideBody inOriginal carried data dataCenter dataWidth dataFreq freqCap profileEq realEq imagEq using receipt
+  have bodies (a:Fin U.weight.count) := E₀.charged_grid_position_body R order p C par band site.positive
+    (room a) (pick a).1 (admitted _ _) (center a) (hc a) jac (atoms (room a) (enum a).1.2) (angle a)
+  have inj : Injective (fun a:Fin U.weight.count=>(room a,(pick a).1.val,(angle a).val,-(pick a).2.val)) :=
+    (gaussian_site_register_injective (fun i:↥E₀.labels=>(R i.val).packet.count)
+      sites (fun i l=>(atoms i l).count)).comp enum.injective
+  obtain ⟨cover,countEq,lossEq,_,sourceId,bodyId⟩ := E₀.grid_cover_with_data R order par (x:=x) small
+    step spacing w bumps sheets angles sheetBound U room pick (fun a=>(angle a).val)
+    (fun a=>(angle a).isLt.trans_le (angleBound _ _)) inj (fun _=>rfl) bodies
+  refine ⟨cover,countEq,lossEq,src,?_,?_,?_⟩
+  · constructor
+    · intro a
+      rw [sourceId,bodyId]
+      exact ⟨rfl,sourceEq a,centerEq a,frequencies a,inOriginal a⟩
+    · intro a
+      refine ⟨sourceEq a,wideBody a,?_⟩
+      change (site.chart (src a).source).symm '' cover.body a⊆tsupport (E₀.amplitude R (room a))
+      rw [sourceEq a,bodyId]
+      exact (bodies a).2.2.2.2.1
+  · intro a z hz
+    rw [bodyId] at hz
+    let cap:ℝ:=(d:ℝ)*(2/site.amplitude^par.β)
+    have nonnegative:0≤cap:=mul_nonneg d.property.le (div_nonneg (by norm_num) (Real.rpow_pos_of_pos site.positive _).le)
+    have coord (k:Fin n):|(z-center a) k|≤cap:=by
+      apply (bodies a).2.2.2.2.2 (2:ℝ≥0) _ z hz k
+      intro v hv k
+      have q:v∈Metric.closedBall (0:Model) 2:=(R (room a).val).ground.cutSupport hv
+      exact (PiLp.norm_apply_le v k).trans (by simpa only [Metric.mem_closedBall,dist_zero_right] using q)
+    have squared:‖z-center a‖^2≤(n:ℝ)*cap^2:=by
+      rw [EuclideanSpace.norm_sq_eq]
+      calc
+        ∑k:Fin n,‖(z-center a) k‖^2≤∑_k:Fin n,cap^2:=by
+          apply Finset.sum_le_sum
+          intro k _
+          exact pow_le_pow_left₀ (norm_nonneg _) (by simpa only [Real.norm_eq_abs] using coord k) 2
+        _=(n:ℝ)*cap^2:=by simp
+    change dist z (center a)≤Real.sqrt (n:ℝ)*cap
+    simpa only [dist_eq_norm,Real.sqrt_sq (norm_nonneg (z-center a)),
+      Real.sqrt_mul (Nat.cast_nonneg n : (0:ℝ)≤n),Real.sqrt_sq nonnegative] using Real.sqrt_le_sqrt squared
+  intro a e φ tab fee
+  dsimp only [e,φ,tab]
+  rw [sourceId,bodyId]
+  let e := site.chart (owner (room a).val)
+  let φ := fun key=>(chargedPhaseRegister src other key) ∘ (e.symm:Model→M)
+  let tab := WeightCarrierTable.integer U.weight U.label φ (chargedWaveRegister U.weight.count d later)
+  let F := data a
+  have tagged : φ (.inl a.val)=(src a).extension.phase ∘ (e.symm:Model→M) := by
+    simp [φ,chargedPhaseRegister,a.isLt]
+  have re : EqOn ((U.weight.realField a) ∘ (e.symm:Model→M))
+      (magnitude a • GaussianPrimary.realPosition F.frequency F.realShape F.imagShape F.center F.spatial) F.native := by
+    intro z hz
+    change U.weight.realField a (e.symm z)=magnitude a • _
+    rw [show U.weight.realField a = _ from realEq a]
+    exact congrArg (fun y:PacketTarget=>magnitude a • y) (F.realPosition hz)
+  have im : EqOn ((U.weight.imagField a) ∘ (e.symm:Model→M))
+      (magnitude a • GaussianPrimary.imagPosition F.frequency F.realShape F.imagShape F.center F.spatial) F.native := by
+    intro z hz
+    change U.weight.imagField a (e.symm z)=magnitude a • _
+    rw [show U.weight.imagField a = _ from imagEq a]
+    exact congrArg (fun y:PacketTarget=>magnitude a • y) (F.imagPosition hz)
+  have sm : ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField a) :=
+    ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (angle a)
+  have smallD : (F.spatial:ℝ)≤1 := (congrArg Subtype.val (dataWidth a)).le.trans (admitted (room a) (pick a).1).1
+  have phase := F.phase
+  rw [←tagged] at phase
+  have wkey : chargedWaveRegister U.weight.count d later (.inl a.val)=(F.spatial:ℝ)^2 := by
+    simpa only [chargedWaveRegister,if_pos a.isLt] using F.width
+  have native := sampled_gaussian_native_velocity (W:=U.weight) a (.inl a.val) tab φ (chargedWaveRegister U.weight.count d later)
+    rfl e (original_mixed_chart_maximal (site:=site) _) sm N F.spatial smallD wkey
+    F.native F.normalized (E₀.chargedGridBody R order par (x:=x) site.positive (room a) (pick a).1 (center a))
+    F.openNative F.openNormalized F.marked F.target F.center F.frequency F.realShape F.imagShape
+    (magnitude a) (F.profile:ℝ) F.maps phase re im F.realJets F.imagJets
+  refine ⟨rfl,sourceEq a,centerEq a,widthEq a, (by simpa only [dataFreq a] using freqCap a),carried a,
+    F.native,F.openNative,F.marked,F.target,?_⟩
+  have nonneg : 0≤magnitude a := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  simpa only [F,fee,abs_of_nonneg nonneg,dataWidth a,profileEq a,dataFreq a] using native
+
+theorem ReachedGaussianPartition.charged_sitewise_native_velocities_on_buffer [DecidableEq L]
+    (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (within:Real.sqrt (site.amplitude^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleBound:∀i l,(atoms i l).count≤angles) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
+    let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
+    let room := fun a:Fin U.weight.count=>(enum a).1.1
+    let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+    let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let magnitude := fun a:Fin U.weight.count=>Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2) *
+      Real.sqrt (jac*((R (room a).val).packet.density (pick a).1:ℝ)*
+        max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
+    ∃cover:MixedPrimaryCover site U, cover.countRate=count.coefficient ∧ cover.loss=count.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      ∃src:Fin U.weight.count→FixedGaussianMaterial site,
+      E₀.ChargedBufferedLayout R cover src (E₀.chargedGridPhaseData R order step d atoms) (E₀.chargedGridRoom R order step atoms) ∧
+      ∀a:Fin U.weight.count,
+        let e := site.chart (cover.source a)
+        let φ := fun key=>(chargedPhaseRegister src other key) ∘ (e.symm:Model→M)
+        let tab := WeightCarrierTable.integer U.weight U.label φ (chargedWaveRegister U.weight.count d later)
+        let fee := magnitude a * tariff * (1+(2:ℝ)^N*‖(src a).frequency‖)
+        cover.source a=owner (room a).val ∧ (src a).source=cover.source a ∧
+          (src a).center=center a ∧ (src a).width=d ∧ ‖(src a).frequency‖≤value ∧
+          e.symm '' cover.body a⊆site.window (cover.source a) ∧
+          ∃O:Set Model,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).1) fee ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).2) fee := by
+  obtain ⟨cover,countEq,lossEq,src,layout,_,rows⟩:=
+    E₀.charged_sitewise_native_velocities_with_center_radius R order p N sheets angles C par band
+      small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted atoms angleBound other later
+  exact ⟨cover,countEq,lossEq,src,layout,rows⟩
+
+theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_mark [DecidableEq L]
+    (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (within:Real.sqrt (site.amplitude^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleBound:∀i l,(atoms i l).count≤angles) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
+    let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
+    let room := fun a:Fin U.weight.count=>(enum a).1.1
+    let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+    let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let magnitude := fun a:Fin U.weight.count=>Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2) *
+      Real.sqrt (jac*((R (room a).val).packet.density (pick a).1:ℝ)*
+        max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
+    ∃cover:MixedPrimaryCover site U, cover.countRate=count.coefficient ∧ cover.loss=count.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      ∃src:Fin U.weight.count→FixedGaussianMaterial site,
+      ChargedPhaseLayout cover src (E₀.chargedGridPhaseData R order step d atoms) ∧
+      ∀a:Fin U.weight.count,
+        let e := site.chart (cover.source a)
+        let φ := fun key=>(chargedPhaseRegister src other key) ∘ (e.symm:Model→M)
+        let tab := WeightCarrierTable.integer U.weight U.label φ (chargedWaveRegister U.weight.count d later)
+        let fee := magnitude a * tariff * (1+(2:ℝ)^N*‖(src a).frequency‖)
+        cover.source a=owner (room a).val ∧ (src a).source=cover.source a ∧
+          (src a).center=center a ∧ (src a).width=d ∧ ‖(src a).frequency‖≤value ∧
+          e.symm '' cover.body a⊆site.window (cover.source a) ∧
+          ∃O:Set Model,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).1) fee ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).2) fee := by
+  intro d prim U layout enum room pick center jac magnitude tariff count
+  obtain ⟨cover,hc,hl,src,geometry,prices⟩:=E₀.charged_sitewise_native_velocities_on_buffer R order p N sheets angles C par band small step spacing w within
+    bumps siteSmall sheetBound cut rate value positive early admitted atoms angleBound other later
+  exact ⟨cover,hc,hl,src,geometry.1,prices⟩
+
+theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_waves [DecidableEq L]
+    (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (within:Real.sqrt (site.amplitude^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleBound:∀i l,(atoms i l).count≤angles) (other:(ℕ⊕ℕ)→M→ℝ) (later:(ℕ⊕ℕ)→ℝ) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
+    let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
+    let room := fun a:Fin U.weight.count=>(enum a).1.1
+    let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+    let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let magnitude := fun a:Fin U.weight.count=>Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2) *
+      Real.sqrt (jac*((R (room a).val).packet.density (pick a).1:ℝ)*
+        max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
+    ∃cover:MixedPrimaryCover site U, cover.countRate=count.coefficient ∧ cover.loss=count.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      ∃src:Fin U.weight.count→FixedGaussianMaterial site,∀a:Fin U.weight.count,
+        let e := site.chart (cover.source a)
+        let φ := fun key=>(chargedPhaseRegister src other key) ∘ (e.symm:Model→M)
+        let tab := WeightCarrierTable.integer U.weight U.label φ (chargedWaveRegister U.weight.count d later)
+        let fee := magnitude a * tariff * (1+(2:ℝ)^N*‖(src a).frequency‖)
+        cover.source a=owner (room a).val ∧ (src a).source=cover.source a ∧
+          (src a).center=center a ∧ (src a).width=d ∧ ‖(src a).frequency‖≤value ∧
+          e.symm '' cover.body a⊆site.window (cover.source a) ∧
+          ∃O:Set Model,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).1) fee ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).2) fee := by
+  intro d prim U layout enum room pick center jac magnitude tariff count
+  obtain ⟨cover,hc,hl,src,_,vel⟩ := E₀.charged_sitewise_native_velocities_with_mark R order p N
+    sheets angles C par band small step spacing w within bumps siteSmall sheetBound cut rate value positive
+    early admitted atoms angleBound other later
+  exact ⟨cover,hc,hl,src,vel⟩
+
+/-- The same support register and both native velocity operators of each elected
+physical letter. Each price retains its original positive angular weight and
+spatial density. The phases outside the registered primary letters are free. -/
+theorem ReachedGaussianPartition.charged_sitewise_native_velocities [DecidableEq L]
+    (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
+    {x:ℝ} (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
+    (small:site.amplitude≤1) (step:{s:ℝ//0<s}) (spacing:(step:ℝ)=Real.sqrt (site.amplitude^x)*site.amplitude^par.β)
+    (w:{s:ℝ//0<s}) (within:Real.sqrt (site.amplitude^x)≤(w:ℝ)) (bumps:E₀.PhysicalBumps R w)
+    (siteSmall:(site.scale:ℝ)≤1) (sheetBound:∀i:↥E₀.labels,(R i.val).packet.count≤sheets)
+    (cut:∀i:↥E₀.labels,(R i.val).ground.cut=physicalGroundCutoff n)
+    (rate value:ℝ) (positive:0<rate) (early:∀i:↥E₀.labels,(R i.val).packet.PolynomialGaussianBounds r rate value)
+    (admitted:∀i a,E₀.admitsBand R order par x site.amplitude i a)
+    (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (angleBound:∀i l,(atoms i l).count≤angles) (other:(ℕ⊕ℕ)→M→ℝ) :
+    let d : {s:ℝ//0<s} := ⟨Real.sqrt (site.amplitude^x),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+    let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
+    let U : MixedPhysicalWeight (ℕ⊕ℕ) n M := ⟨originalSiteLatticeWeight atoms prim (fun _=>(d:ℝ)^2),sampledPrimaryLabel⟩
+    let layout := Σj:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms j.1 j.2).count
+    let enum : Fin U.weight.count ≃ layout := (Fintype.equivFin layout).symm
+    let room := fun a:Fin U.weight.count=>(enum a).1.1
+    let pick := fun a:Fin U.weight.count=>(Fintype.equivFin (E₀.chargedGridIndex R (room a) step)).symm (enum a).1.2
+    let center := fun a:Fin U.weight.count=>physicalLatticeSite (step:ℝ) (pick a).2.val
+    let jac := ((step:ℝ)/(d:ℝ))^n
+    let magnitude := fun a:Fin U.weight.count=>Real.sqrt ((atoms (room a) (enum a).1.2).weight (enum a).2.2) *
+      Real.sqrt (jac*((R (room a).val).packet.density (pick a).1:ℝ)*
+        max 0 (E₀.actualStrength R order p C (room a) (pick a).1 d (center a)))
+    let tariff := (2:ℝ)^(N+1)*materialNativeAmplitudePrice site.atlas ⟨site.window,site.closed,site.inside⟩ (N+1)*
+      ((groundParameterMenu n rate value positive).positionPrice (N+1):ℝ)
+    let count := primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*angles) 2 2
+    ∃cover:MixedPrimaryCover site U, cover.countRate=count.coefficient ∧ cover.loss=count.loss*⟨par.β,par.beta_pos.le⟩ ∧
+      ∃src:Fin U.weight.count→FixedGaussianMaterial site,∀a:Fin U.weight.count,
+        let e := site.chart (cover.source a)
+        let φ := fun key=>(chargedPhaseRegister src other key) ∘ (e.symm:Model→M)
+        let tab := WeightCarrierTable.integer U.weight U.label φ (fun _=>(d:ℝ)^2)
+        let fee := magnitude a * tariff * (1+(2:ℝ)^N*‖(src a).frequency‖)
+        cover.source a=owner (room a).val ∧ (src a).source=cover.source a ∧
+          (src a).center=center a ∧ (src a).width=d ∧ ‖(src a).frequency‖≤value ∧
+          e.symm '' cover.body a⊆site.window (cover.source a) ∧
+          ∃O:Set Model,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).1) fee ∧
+            ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).2) fee := by
+  intro d prim U layout enum room pick center jac magnitude tariff count
+  have fixed : chargedWaveRegister U.weight.count d (fun _=>(d:ℝ)^2)=(fun _=>(d:ℝ)^2) := by
+    funext a
+    cases a <;> simp [chargedWaveRegister]
+  obtain ⟨cover,hc,hl,src,vel⟩ := E₀.charged_sitewise_native_velocities_with_waves R order p N sheets angles
+    C par band small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted
+    atoms angleBound other (fun _=>(d:ℝ)^2)
+  refine ⟨cover,hc,hl,src,fun a=>?_⟩
+  have ha := vel a
+  dsimp only at ha ⊢
+  rwa [fixed] at ha
+
+
+end ReachedPhysicalCoefficients
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
