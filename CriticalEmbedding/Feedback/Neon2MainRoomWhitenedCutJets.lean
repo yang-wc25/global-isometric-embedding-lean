@@ -40,6 +40,7 @@ set_option profiler.threshold 500
 open Set Function Filter Metric Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal ComplexOrder MatrixOrder ComplexConjugate
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomWhitenedCutJets
 
@@ -176,6 +177,7 @@ private theorem spatial_iteratedFDeriv_eval_unit_jetBudget {n : ℕ} {Ang V : Ty
   have hAt : ContDiffAt ℝ j (fun q' : E n × Ang => ev (iteratedFDeriv ℝ k f (φ q'))) q :=
     ((ev.contDiff.comp_contDiffOn (hIterSm.comp hφSm.contDiffOn hMaps)).contDiffAt
       (opΩ.mem_nhds (hZΩ hq))).of_le (by simp)
+  change ‖iteratedFDeriv ℝ j (fun q' : E n × Ang => (b : ℝ) ^ k • ev (iteratedFDeriv ℝ k f (φ q'))) q‖ ≤ M_f
   rw [iteratedFDeriv_const_smul_apply' hAt, norm_smul, Real.norm_of_nonneg (pow_nonneg b.property.le k)]
   have hCompEv := ev.iteratedFDeriv_comp_left
     ((hIterSm.comp hφSm.contDiffOn hMaps).contDiffAt (opΩ.mem_nhds (hZΩ hq))) (i := j) (by simp)
@@ -274,8 +276,10 @@ private def constMatMulXCLM (d : ℕ) (i : Fin n) :
           simp only [Pi.smul_apply, Complex.real_smul, RingHom.id_apply, polyCutVec_apply]
           have hEq : C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * ((c : ℂ) * M a l)) * X i =
               C (c : ℂ) * (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * M a l) * X i) := by
-            rw [← mul_assoc, ← map_mul]; congr 2; ring
-          rw [hEq, coeff_C_mul] }
+            rw [show Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * ((c : ℂ) * M a l) =
+                (c : ℂ) * (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * M a l) by ring,
+              map_mul, mul_assoc]
+          rw [hEq, coeff_C_mul, PiLp.smul_apply, Complex.real_smul, polyCutVec_apply] }
   (matPolyApplyCLM 1 d).comp liftM
 
 private def polyPderivIntoCLM (d : ℕ) (i : Fin n) : CutSpace n d →L[ℝ] CutSpace n (1 + d) :=
@@ -295,18 +299,21 @@ private def constMatPderivCLM (d : ℕ) (i : Fin n) :
           ((Real.sqrt (2 * (1 : ℝ)) : ℂ) * M a l) • polyPderivIntoCLM d i (v l)
         map_add' := fun v₁ v₂ => by ext a e; simp [map_add, smul_add, Finset.sum_add_distrib]
         map_smul' := fun c v => by
-          ext a e; simp [map_smul, smul_comm, Finset.smul_sum] }
+          ext a
+          simp only [Pi.smul_apply, RingHom.id_apply, map_smul, Finset.smul_sum]
+          refine Finset.sum_congr rfl fun l _ => smul_comm _ _ _ }
   LinearMap.toContinuousLinearMap
     { toFun := applyM
       map_add' := fun M₁ M₂ => by
         apply ContinuousLinearMap.ext; intro v; ext a e
         simp [applyM, mul_add, add_smul, Finset.sum_add_distrib]
       map_smul' := fun c M => by
-        apply ContinuousLinearMap.ext; intro v; ext a e
-        simp only [applyM, RingHom.id_apply, _root_.smul_apply, Pi.smul_apply, Complex.real_smul,
-          LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk, PiLp.smul_apply,
-          Finset.sum_apply, Finset.mul_sum]
-        refine Finset.sum_congr rfl fun l _ => by ring }
+        apply ContinuousLinearMap.ext; intro v; ext a
+        simp only [applyM, RingHom.id_apply, _root_.smul_apply, Pi.smul_apply,
+          LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk, Finset.smul_sum]
+        refine Finset.sum_congr rfl fun l _ => ?_
+        rw [Complex.real_smul, ← Complex.coe_smul c, smul_smul]
+        congr 1; ring }
 
 private def cutEmbedRowCLM {d₁ d₂ : ℕ} (hD : d₁ ≤ d₂) :
     (Fin n → CutSpace n d₁) →L[ℝ] (Fin n → CutSpace n d₂) :=
@@ -322,7 +329,10 @@ private def envelopeCutOp (d : ℕ) (i : Fin n) (H : HessVec n) :
       { toFun := fun v a => (Real.sqrt (2 * (1 : ℝ)) : ℂ) •
           (cutEmbed (show 1 + d ≤ d + 1 by omega) (polyPderivIntoCLM d i (v a)))
         map_add' := fun v₁ v₂ => by ext a e; simp [map_add, smul_add]
-        map_smul' := fun c v => by ext a e; simp [map_smul, smul_comm] }
+        map_smul' := fun c v => by
+          ext a
+          simp only [Pi.smul_apply, RingHom.id_apply, map_smul]
+          exact smul_comm _ _ _ }
   let phasePart : (Fin n → CutSpace n d) →L[ℝ] (Fin n → CutSpace n (d + 1)) :=
     LinearMap.toContinuousLinearMap
       { toFun := fun v a =>
@@ -345,23 +355,27 @@ private def envelopePhaseCLM (d : ℕ) (i : Fin n) :
             map_add' := fun v₁ v₂ => by ext a e; simp [map_add, Finset.sum_add_distrib]
             map_smul' := fun c v => by ext a e; simp [map_smul, Finset.smul_sum] }
       map_add' := fun H₁ H₂ => by
-        apply ContinuousLinearMap.ext; intro v; ext a e
+        apply ContinuousLinearMap.ext; intro v; ext a
         simp only [_root_.add_apply, Pi.add_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
-          AddHom.coe_mk, PiLp.add_apply, ← map_add, ← Finset.sum_add_distrib]
-        congr 1; congr 1
+          AddHom.coe_mk, ← map_add, ← Finset.sum_add_distrib]
+        congr 1
         refine Finset.sum_congr rfl fun r _ => ?_
-        rw [← map_add]; congr 1; ext e'; simp [mul_add, add_mul, polyCutVec_add]
+        rw [← ContinuousLinearMap.add_apply, ← map_add]
+        congr 1; ext e'; simp [mul_add, add_mul, polyCutVec_add]
       map_smul' := fun c H => by
-        apply ContinuousLinearMap.ext; intro v; ext a e
+        apply ContinuousLinearMap.ext; intro v; ext a
         simp only [RingHom.id_apply, _root_.smul_apply, Pi.smul_apply, LinearMap.coe_toContinuousLinearMap',
           LinearMap.coe_mk, AddHom.coe_mk, ← map_smul, Finset.smul_sum]
-        congr 1; congr 1
+        congr 1
         refine Finset.sum_congr rfl fun r _ => ?_
-        rw [← map_smul]; congr 1; ext e'
+        rw [← ContinuousLinearMap.smul_apply, ← map_smul]
+        congr 1; ext e'
         simp only [polyCutVec_apply, PiLp.smul_apply, Complex.real_smul]
         have hEq : C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * ((c : ℂ) * H (i, r))) * X r =
             C (c : ℂ) * (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H (i, r)) * X r) := by
-          rw [← mul_assoc, ← map_mul]; congr 2; ring
+          rw [show Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * ((c : ℂ) * H (i, r)) =
+              (c : ℂ) * (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H (i, r)) by ring,
+            map_mul, mul_assoc]
         rw [hEq, coeff_C_mul] }
 
 private lemma pderiv_totalDegree_le {n : ℕ} (p : MvPolynomial (Fin n) ℂ) (i : Fin n) :
@@ -399,7 +413,7 @@ private lemma envelopeCutOp_apply {d : ℕ} (i : Fin n) (H : Matrix (Fin n) (Fin
       rw [Finset.mul_sum, Finset.sum_mul, polyCutVec_sum]
       refine Finset.sum_congr rfl fun r _ => ?_
       have hDegX : (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H i r) * X r).totalDegree ≤ 1 :=
-        (totalDegree_mul _ _).trans (by simp [totalDegree_X])
+        (totalDegree_mul _ _).trans (by simp [totalDegree_C, totalDegree_X])
       simp only [polyMulBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
         cutSpaceEquiv_polyCutVec hDegX, cutSpaceEquiv_polyCutVec (hf a)]
       congr 1; rw [map_mul]; ring
@@ -408,6 +422,7 @@ private lemma envelopeCutOp_apply {d : ℕ} (i : Fin n) (H : Matrix (Fin n) (Fin
         (totalDegree_mul _ _).trans (by simpa only [totalDegree_C, zero_add] using linearPhaseRow_degree (H i))
       exact (totalDegree_mul _ _).trans (Nat.add_le_add h1' (hf a))
     rw [hSumEq, cutEmbed_polyCutVec _ hTotDeg]
+  unfold envelopeCutOp
   change (Real.sqrt (2 * (1 : ℝ)) : ℂ) • _ + _ = _
   rw [h1, h2, ← polyCutVec_add]
   rfl
@@ -427,7 +442,7 @@ private lemma continuousMultilinear_apply_sum_fin_clean {m : ℕ} {V W : Type*}
     induction k with
     | zero =>
       intro _ g
-      simp only [Nat.not_lt_zero, ↓reduceIte, Finset.univ_eq_empty, Finset.prod_empty, one_smul]
+      simp only [Nat.not_lt_zero, ↓reduceIte, ↓reduceDIte, Finset.univ_eq_empty, Finset.prod_empty, one_smul]
       have hU : (Finset.univ : Finset (Fin 0 → Fin n)) = {Fin.elim0} := by
         ext w; simp [funext_iff]
       rw [hU, Finset.sum_singleton]
@@ -444,13 +459,15 @@ private lemma continuousMultilinear_apply_sum_fin_clean {m : ℕ} {V W : Type*}
           have hNe : l.val ≠ k := fun h => hEq (Fin.ext h)
           have hIff : l.val < k + 1 ↔ l.val < k := by omega
           simp [hIff]
-      rw [hUpd, M.map_update_sum]
+      rw [hUpd]
+      change M.toMultilinearMap _ = _
+      rw [M.toMultilinearMap.map_update_sum]
       have hEach (r : Fin n) :
-          M (Function.update (fun l : Fin m => if l.val < k then ∑ r' : Fin n, c l r' • v r' else g l)
+          M.toMultilinearMap (Function.update (fun l : Fin m => if l.val < k then ∑ r' : Fin n, c l r' • v r' else g l)
             iK (c iK r • v r)) =
           c iK r • ∑ w : Fin k → Fin n, (∏ j : Fin k, c ⟨j.val, by omega⟩ (w j)) •
             M (fun l => if h : l.val < k then v (w ⟨l.val, h⟩) else Function.update g iK (v r) l) := by
-        rw [M.map_update_smul]
+        rw [M.toMultilinearMap.map_update_smul]
         congr 1
         have hEqG : Function.update (fun l : Fin m => if l.val < k then ∑ r' : Fin n, c l r' • v r' else g l) iK (v r) =
             fun l : Fin m => if l.val < k then ∑ r' : Fin n, c l r' • v r' else Function.update g iK (v r) l := by
@@ -537,7 +554,7 @@ theorem spatial_forcingJet_unit_eval {Ang V : Type*}
     JetBudget K ⟨1, one_pos⟩ Ω_u Ω_u
       (fun q : E n × Ang => (b : ℝ) ^ kOrd •
         iteratedFDeriv ℝ kOrd f (c₀ + (b : ℝ) • q.1) (fun l => EuclideanSpace.basisFun (Fin n) ℝ (word l))) M :=
-  spatial_iteratedFDeriv_eval_unit_jetBudget opO opΩu Subset.rfl hMaps hf word
+  spatial_iteratedFDeriv_eval_unit_jetBudget opO hf word opΩu Subset.rfl hMaps
 
 /-- Helper: `b ^ s`-weighted order-`(s + 1)` derivative evaluation from `ForcingJet (s + K) b` on `fderiv ℝ f`. -/
 theorem spatial_fderiv_forcingJet_unit_eval {Ang V : Type*}
@@ -554,7 +571,7 @@ theorem spatial_fderiv_forcingJet_unit_eval {Ang V : Type*}
         iteratedFDeriv ℝ (s + 1) f (c₀ + (b : ℝ) • q.1) (fun l => EuclideanSpace.basisFun (Fin n) ℝ (word l))) M := by
   let e₀ := EuclideanSpace.basisFun (Fin n) ℝ
   let wInit : Fin s → Fin n := fun l => word l.castSucc
-  have hBase := spatial_iteratedFDeriv_eval_unit_jetBudget opO opΩu Subset.rfl hMaps hFd wInit
+  have hBase := spatial_iteratedFDeriv_eval_unit_jetBudget opO hFd wInit opΩu Subset.rfl hMaps
   let evLast : (E n →L[ℝ] V) →L[ℝ] V := ContinuousLinearMap.apply ℝ V (e₀ (word (Fin.last s)))
   have hEvNorm : ‖evLast‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun L => by
     rw [one_mul]; exact (L.le_opNorm _).trans (by simp [e₀])
@@ -660,7 +677,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       (fun p : P_hx => nativeBack (H_sym p) rc.1 rc.2) (hBackSm rc.1 rc.2) L_hx hLhx
   have hWhVecSm : ContDiffOn ℝ ∞ (fun p : P_hx =>
       (WithLp.toLp 2 (fun rc : Fin n × Fin n => whitenedHessian (H_sym p) rc.1 rc.2) : HessVec n)) W_hx :=
-    (WithLp.linearIsometryEquiv 2 ℂ (Fin n × Fin n → ℂ)).symm.toContinuousLinearEquiv.toContinuousLinearMap.restrictScalars ℝ
+    (EuclideanSpace.equiv (Fin n × Fin n) ℂ).symm.toContinuousLinearMap.restrictScalars ℝ
       |>.contDiff.comp_contDiffOn (contDiffOn_pi.mpr fun rc => hWhSm rc.1 rc.2)
   obtain ⟨M_wh, hMwh0, hMwhSpec⟩ := exists_compact_pullback_jetBudget (E_dom := E n × Ang) Q_quad
     hWhxOpen hKhxComp hKhxSub _ hWhVecSm L_hx hLhx
@@ -673,6 +690,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   obtain ⟨_, C_chr, _, hCchr0, hGeoTan⟩ :=
     PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw (k := k) j (S_ord + 2 + Q_quad) cG G₀ H₀ hcG hG₀ hH₀
   let C_mix : ℝ := ‖contractionKernelCovectorOperator j.toLinearMap‖
+  have hCmix0 : 0 ≤ C_mix := norm_nonneg _
   let K2 : ℝ := (2 : ℝ) ^ Q_quad
   -- Finite Stage-A constant covering all `1 ≤ k ≤ S_ord + 2`, `d ≤ 3 * S_ord`!
   let M_dir0 : ℝ := K2 * (C_mix * M_P) * M_incl
@@ -729,20 +747,20 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         (fun q : E n × Ang => nativeRoot (H (c₀ + (b : ℝ) • q.1, q.2)) r c) B_rt := by
     have h1 := hMrtSpec (r, c) ⟨1, one_pos⟩ opΩu Subset.rfl hxRaw hHXSm hRawW hHXMem hHXJet
     refine jetBudget_congr opΩu Subset.rfl (jetBudget_increase h1 ((hMrtMax ⟨(r, c), rfl⟩).trans (le_max_right 1 _))) ?_
-    intro q hq; dsimp only [H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
+    intro q hq; dsimp only [Function.comp_apply, H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
   have hBkJet (r c : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang => nativeBack (H (c₀ + (b : ℝ) • q.1, q.2)) r c) B_bk := by
     have h1 := hMbkSpec (r, c) ⟨1, one_pos⟩ opΩu Subset.rfl hxRaw hHXSm hRawW hHXMem hHXJet
     refine jetBudget_congr opΩu Subset.rfl (jetBudget_increase h1 ((hMbkMax ⟨(r, c), rfl⟩).trans (le_max_right 1 _))) ?_
-    intro q hq; dsimp only [H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
+    intro q hq; dsimp only [Function.comp_apply, H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
   have hWhJet :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => whitenedHessian (H (c₀ + (b : ℝ) • q.1, q.2)) rc.1 rc.2) : HessVec n)) M_wh := by
     have h1 := hMwhSpec ⟨1, one_pos⟩ opΩu Subset.rfl hxRaw hHXSm hRawW hHXMem hHXJet
     refine jetBudget_congr opΩu Subset.rfl h1 fun q hq => ?_
-    ext rc; dsimp only [H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
+    ext rc; dsimp only [Function.comp_apply, H_sym, hxRaw, WithLp.ofLp_toLp]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
   have hWhEntryJet (r c : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang => whitenedHessian (H (c₀ + (b : ℝ) • q.1, q.2)) r c) M_wh := by
@@ -772,14 +790,14 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       ((ContinuousLinearMap.compL ℝ S (E n) ℝ).flip
         (contractionKernelCovectorOperator «D».stress.toLinearMap (InnerProductSpace.toDual ℝ (E n) (e₀ i)))).comp
         (ContinuousLinearMap.snd ℝ (HessVec n) (StrongDual ℝ (E n)))
-    have hLmNorm : ‖L_m‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun p => by
+    have hLmNorm : ‖L_m‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ hCmix0 fun p => by
       change ‖mixedStressCovector «D».stress p.2 (InnerProductSpace.toDual ℝ (E n) (e₀ i))‖ ≤ C_mix * ‖p‖
       rw [hDj]
       have h1 := room_mixedStressCovector_norm_le j p.2 (InnerProductSpace.toDual ℝ (E n) (e₀ i))
       have h2 : ‖InnerProductSpace.toDual ℝ (E n) (e₀ i)‖ = 1 := by
         rw [LinearIsometryEquiv.norm_map]; simp [e₀]
       rw [h2, mul_one] at h1
-      exact h1.trans (mul_le_mul_of_nonneg_left (norm_snd_le p) (norm_nonneg _))
+      exact h1.trans (mul_le_mul_of_nonneg_left (norm_snd_le p) hCmix0)
     exact jetBudget_increase (jetBudget_clm opΩu Subset.rfl L_m hHXJet)
       (mul_le_mul_of_nonneg_right hLmNorm (zero_le_one.trans hLhx))
   -- Product of `m` factors `nativeBack H (w' l) (word l)` has `JetBudget Q_quad 1` with bound `(K2 * B_bk) ^ m`
@@ -803,7 +821,8 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         rw [pow_succ]; dsimp only [K2]; ring))) fun q _ => ?_
       change (∏ l : Fin m, nativeBack (H (c₀ + (b : ℝ) • q.1, q.2)) (w' l.castSucc) (word l.castSucc)) *
           nativeBack (H (c₀ + (b : ℝ) • q.1, q.2)) (w' (Fin.last m)) (word (Fin.last m)) = _
-      exact (Fin.prod_univ_castSucc _).symm
+      exact (Fin.prod_univ_castSucc (fun l : Fin (m + 1) =>
+        nativeBack (H (c₀ + (b : ℝ) • q.1, q.2)) (w' l) (word l))).symm
   -- Helper: `JetBudget` of `b ^ (s + 1) • matrixTaylor 1 ...` polynomial cut vector (using `nativeSource_iteratedFDeriv_eq`!)
   have hEvalCar (s : ℕ) (hs : s ≤ S_ord) (a i : Fin n) (word : Fin (s + 2) → Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
@@ -821,9 +840,10 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
               (((b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 2) P_ker (c₀ + (b : ℝ) • q.1) (fun l => e₀ (w' l)))
                 (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ)))
           (K2 * (K2 * B_bk) ^ (s + 2) * (K2 * (C_mix * L_hx) * (K2 * M_dP * M_incl))) := by
-      have hP1 := spatial_fderiv_forcingJet_unit_eval (s := s + 1) opObig opΩu hMaps hPFJ.smooth
-        (hDFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
-          simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h) w'
+      have hDFJ' : ForcingJet ((s + 1) + Q_quad) b O_big O_big (fderiv ℝ P_ker) M_dP := by
+        have h := hDFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+        simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
+      have hP1 := spatial_fderiv_forcingJet_unit_eval (s := s + 1) opObig opΩu hMaps hPFJ.smooth hDFJ' w'
       have hVec := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (S →L[ℝ] S))
         ContinuousLinearMap.norm_id_le hP1 (hInclUnit a)
       have hReal := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (StrongDual ℝ S))
@@ -850,7 +870,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
     have hPull := nativeSource_iteratedFDeriv_eq (H p) hSym hPos (m := s + 2)
       (q := fun y => (Complex.I • car p y) a i)
       (by
-        refine ContDiffAt.congr_of_eventuallyEq ?_ hGerm.symm
+        refine ContDiffAt.congr_of_eventuallyEq ?_ hGerm
         let L_all : (S →L[ℝ] S) →L[ℝ] ℂ :=
           Complex.I • (Complex.ofRealCLM.comp ((mixedStressCovector «D».stress (ξ p)
             (InnerProductSpace.toDual ℝ (E n) (e₀ i))).comp (ContinuousLinearMap.apply ℝ S (graph.inclusion p.1 (basis a)))))
@@ -876,14 +896,15 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   have hDir0Raw (r a i : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang => dir (c₀ + (b : ℝ) • q.1, q.2) r (c₀ + (b : ℝ) • q.1) a i) M_dir0 := by
-    have hP0 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := 0)
-      (hPFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
-        simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h) Fin.elim0
+    have hPFJ0 : ForcingJet (0 + Q_quad) b O_big O_big P_ker M_P := by
+      have h := hPFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+      simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
+    have hP0 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := 0) hPFJ0 Fin.elim0
     let L_r : (S →L[ℝ] S) →L[ℝ] (S →L[ℝ] ℂ) :=
       ContinuousLinearMap.compL ℝ S S ℂ
         (Complex.ofRealCLM.comp (mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ r))
           (InnerProductSpace.toDual ℝ (E n) (e₀ i))))
-    have hLrNorm : ‖L_r‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun K => by
+    have hLrNorm : ‖L_r‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ hCmix0 fun K => by
       refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
       change ‖((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ r))
         (InnerProductSpace.toDual ℝ (E n) (e₀ i)) (K v) : ℝ) : ℂ)‖ ≤ _
@@ -932,9 +953,10 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             ((mixedStressCovector «D».stress (ξ (c₀ + (b : ℝ) • q.1, q.2)) (InnerProductSpace.toDual ℝ (E n) (e₀ i))
               ((iteratedFDeriv ℝ 1 P_ker (c₀ + (b : ℝ) • q.1) (fun _ => e₀ r))
                 (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ)) (K2 * B_bk * M_car1) := by
-      have hP1 := spatial_fderiv_forcingJet_unit_eval (s := 0) opObig opΩu hMaps hPFJ.smooth
-        (hDFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
-          simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h) (fun _ => r)
+      have hDFJ0 : ForcingJet (0 + Q_quad) b O_big O_big (fderiv ℝ P_ker) M_dP := by
+        have h := hDFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+        simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
+      have hP1 := spatial_fderiv_forcingJet_unit_eval (s := 0) opObig opΩu hMaps hPFJ.smooth hDFJ0 (fun _ => r)
       simp only [pow_zero, one_smul] at hP1
       have hVec := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (S →L[ℝ] S))
         ContinuousLinearMap.norm_id_le hP1 (hInclUnit a)
@@ -967,10 +989,10 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           (InnerProductSpace.toDual ℝ (E n) (e₀ i))).comp (ContinuousLinearMap.apply ℝ S (graph.inclusion p.1 (basis a))))
       have hAt : ContDiffAt ℝ ∞ (fun y : E n => car p y a i) p.1 :=
         ((L_all.contDiff.comp_contDiffOn hPFJ.smooth).contDiffAt (opObig.mem_nhds (hMaps hq)))
-          |>.congr_of_eventuallyEq hGerm.symm
+          |>.congr_of_eventuallyEq hGerm
       have hPull := nativeSource_iteratedFDeriv_eq (H p) (hHsym q hq).1 (hHsym q hq).2 (m := 1) hAt (fun _ => l)
       change _ = fderiv ℝ (nativeSource (H p) (fun y => fun (_ _ : Unit) => car p y a i) · () ())
-        (nativeForwardPoint (H p) p.1) (e₀ l)
+        (nativeForwardPoint (H p) p.1) ((fun _ : Fin 1 => e₀ l) 0)
       rw [← iteratedFDeriv_one_apply, hPull]
       let eFin1 : (Fin 1 → Fin n) ≃ Fin n := Equiv.funUnique (Fin 1) (Fin n)
       rw [← Equiv.sum_comp eFin1.symm]
@@ -989,7 +1011,14 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       (fun _ => K2 * M_wh * M_dir1)
       (fun t _ => JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
         (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (hWhEntryJet t l) (hDir1Jet t a i))
-    have hAdd := jetBudget_add opΩu Subset.rfl hSpC (jetBudget_increase hHdir (le_of_eq (by simp [nsmul_eq_mul])))
+    have hHdir' : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+        (fun q => ∑ t : Fin n, whitenedHessian (H (c₀ + (b : ℝ) • q.1, q.2)) t l *
+          nativeDirections (H (c₀ + (b : ℝ) • q.1, q.2)) (dir (c₀ + (b : ℝ) • q.1, q.2)) t
+            (nativeForwardPoint (H (c₀ + (b : ℝ) • q.1, q.2)) (c₀ + (b : ℝ) • q.1)) a i)
+        ((n : ℝ) * (K2 * M_wh * M_dir1)) :=
+      jetBudget_increase hHdir (le_of_eq (by
+        simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]))
+    have hAdd := jetBudget_add opΩu Subset.rfl hSpC hHdir'
     refine jetBudget_congr opΩu Subset.rfl hAdd fun q _ => ?_
     simp [drift, Matrix.add_apply, Matrix.sum_apply, Matrix.smul_apply]
   -- Higher-order `dir` and `con` word evaluations
@@ -1018,14 +1047,15 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
                 (((b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1) P_ker (c₀ + (b : ℝ) • q.1) (fun l => e₀ (w' l)))
                   (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ))
             (K2 * B_rt * (K2 * (C_mix * M_P) * M_incl)) := by
-        have hP1 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := s + 1)
-          (hPFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
-            simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h) w'
+        have hPFJs : ForcingJet ((s + 1) + Q_quad) b O_big O_big P_ker M_P := by
+          have h := hPFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+          simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
+        have hP1 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := s + 1) hPFJs w'
         let L_u : (S →L[ℝ] S) →L[ℝ] (S →L[ℝ] ℂ) :=
           ContinuousLinearMap.compL ℝ S S ℂ
             (Complex.ofRealCLM.comp (mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ u))
               (InnerProductSpace.toDual ℝ (E n) (e₀ i))))
-        have hLuNorm : ‖L_u‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun K => by
+        have hLuNorm : ‖L_u‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ hCmix0 fun K => by
           refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
           change ‖((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ u))
             (InnerProductSpace.toDual ℝ (E n) (e₀ i)) (K v) : ℝ) : ℂ)‖ ≤ _
@@ -1041,8 +1071,15 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           ContinuousLinearMap.norm_id_le hLP (hInclUnit a)
         exact JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.lsmul ℝ ℝ)
           ContinuousLinearMap.opNorm_lsmul_le (hRtJet r u) hVal
-      have hSumU := jetBudget_increase (jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun u _ => hInner u)
-        (le_of_eq (by simp [nsmul_eq_mul]))
+      have hSumU : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+          (fun q => ∑ u : Fin n, nativeRoot (H (c₀ + (b : ℝ) • q.1, q.2)) r u •
+            ((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ u))
+              (InnerProductSpace.toDual ℝ (E n) (e₀ i))
+              (((b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1) P_ker (c₀ + (b : ℝ) • q.1) (fun l => e₀ (w' l)))
+                (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ))
+          ((n : ℝ) * (K2 * B_rt * (K2 * (C_mix * M_P) * M_incl))) :=
+        jetBudget_increase (jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun u _ => hInner u)
+          (le_of_eq (by simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]))
       exact JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.lsmul ℝ ℝ)
         ContinuousLinearMap.opNorm_lsmul_le (hBkProdJet (s + 1) w' word) hSumU
     have hSum := jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun w' _ => hRawTerm w'
@@ -1062,7 +1099,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply, Complex.real_smul, e₀, hKerEq y hy]
     have hAt : ContDiffAt ℝ ∞ (fun y : E n => directionChange (nativeRoot (H p)) (fun u => dir p u y) r a i) p.1 :=
       ((L_dir.contDiff.comp_contDiffOn hPFJ.smooth).contDiffAt (opObig.mem_nhds (hMaps hq)))
-        |>.congr_of_eventuallyEq hGerm.symm
+        |>.congr_of_eventuallyEq hGerm
     have hPull := nativeSource_iteratedFDeriv_eq (H p) (hHsym q hq).1 (hHsym q hq).2 (m := s + 1) hAt word
     change _ = (b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1)
       (nativeSource (H p) (fun y => fun (_ _ : Unit) => directionChange (nativeRoot (H p)) (fun u => dir p u y) r a i) · () ())
@@ -1072,9 +1109,15 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
     rw [smul_comm]; congr 1
     rw [(hGerm.iteratedFDeriv ℝ (s + 1)).eq_of_nhds]
     have hC := L_dir.iteratedFDeriv_comp_left ((hPFJ.smooth.contDiffAt (opObig.mem_nhds (hMaps hq))).of_le (by simp)) (i := s + 1) le_rfl
-    change L_dir ((b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1) P_ker p.1 (fun l => e₀ (w' l))) =
-      (b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1) (L_dir ∘ P_ker) p.1 (fun l => e₀ (w' l))
-    rw [hC, map_smul]; rfl
+    have hLdirApp :
+        L_dir ((b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1) P_ker p.1 (fun l => e₀ (w' l))) =
+        ∑ u : Fin n, nativeRoot (H p) r u •
+          ((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ u))
+            (InnerProductSpace.toDual ℝ (E n) (e₀ i))
+            (((b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1) P_ker p.1 (fun l => e₀ (w' l)))
+              (graph.inclusion p.1 (basis a))) : ℝ) : ℂ) := by
+      simp [L_dir, FunLike.coe_sum, smul_apply]
+    rw [← hLdirApp, hC, map_smul]; rfl
   have hChrJet := (hGeoTan b μ hμ hμ1 «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
     O_big O_big opObig Subset.rfl R₀ R_B F₀ E₁ hGeo hHess).2
   have hEvalCon (s : ℕ) (hs : s ≤ S_ord) (a i : Fin n) (word : Fin s → Fin n) :
@@ -1098,9 +1141,12 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             ((b : ℝ) • ((b : ℝ) ^ s • iteratedFDeriv ℝ s (fun y => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y).comp (P_ker y))
               (c₀ + (b : ℝ) • q.1) (fun l => e₀ (w' l)) (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a)) : ℝ) : ℂ))
           (K2 * (K2 * B_bk) ^ s * (K2 * ((2 : ℝ) ^ (S_ord + 2 + Q_quad) * C_chr * M_P) * M_incl)) := by
-      have hD := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := s)
-        (hPairFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
-          simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h) w'
+      have hPairFJs : ForcingJet (s + Q_quad) b O_big O_big
+          (fun y : E n => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y).comp (P_ker y))
+          ((2 : ℝ) ^ (S_ord + 2 + Q_quad) * C_chr * M_P) := by
+        have h := hPairFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+        simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
+      have hD := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := s) hPairFJs w'
       have hApp := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (StrongDual ℝ S))
         ContinuousLinearMap.norm_id_le hD (hInclUnit a)
       have hSc := jetBudget_increase (JetBudget.const_smul opΩu Subset.rfl (b : ℝ) hApp)
@@ -1125,14 +1171,15 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       rw [hKerEq y hy]; rfl
     have hAt : ContDiffAt ℝ ∞ (fun y : E n => con p y a i) p.1 :=
       ((L_ev.contDiff.comp_contDiffOn hPairFJ.smooth).contDiffAt (opObig.mem_nhds (hMaps hq)))
-        |>.congr_of_eventuallyEq hGerm.symm
+        |>.congr_of_eventuallyEq hGerm
     have hPull := nativeSource_iteratedFDeriv_eq (H p) (hHsym q hq).1 (hHsym q hq).2 (m := s) hAt word
     change _ = (b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ s
       (nativeSource (H p) (fun y => fun (_ _ : Unit) => con p y a i) · () ())
       (nativeForwardPoint (H p) p.1) (fun l => e₀ (word l))
     rw [hPull, Finset.smul_sum]
     refine Finset.sum_congr rfl fun w' _ => ?_
-    rw [smul_comm]; congr 1
+    rw [smul_comm]
+    refine congrArg ((∏ l : Fin s, nativeBack (H p) (w' l) (word l)) • ·) ?_
     rw [(hGerm.iteratedFDeriv ℝ s).eq_of_nhds]
     have hC := L_ev.iteratedFDeriv_comp_left ((hPairFJ.smooth.contDiffAt (opObig.mem_nhds (hMaps hq))).of_le (by simp)) (i := s) le_rfl
     change Complex.ofRealCLM ((b : ℝ) • ((b : ℝ) ^ s • iteratedFDeriv ℝ s _ p.1 (fun l => e₀ (w' l)) (graph.inclusion p.1 (basis a)))) =
@@ -1160,7 +1207,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         rw [EuclideanSpace.norm_sq_eq]
         let eTot := ∑ l : Fin mOrd, Finsupp.single (word l) 1
         have hSumE : ∑ i : Fin n, eTot i ≤ mOrd := by
-          dsimp only [eTot]; rw [Finset.sum_comm]
+          dsimp only [eTot]
+          simp_rw [Finsupp.finset_sum_apply]
+          rw [Finset.sum_comm]
           have h1 (l : Fin mOrd) : ∑ i : Fin n, (Finsupp.single (word l) (1 : ℕ)) i = 1 := by
             simp [Finsupp.single_apply]
           simp [h1]
@@ -1169,10 +1218,10 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (Finset.mem_univ i)).trans hSumE)⟩, hSumE⟩
         have he0 : cutExpToFinsupp e0 = eTot := by ext i; rfl
         rw [Finset.sum_eq_single e0]
-        · simp [mon, hP, he0]
+        · simp [mon, hP, he0, polyCutVec_apply, coeff_monomial]
         · intro e _ hne
           have hne' : cutExpToFinsupp e ≠ eTot := fun h => hne (cutExpToFinsupp_injective (h.trans he0.symm))
-          simp [mon, hP, coeff_monomial, hne'.symm]
+          simp [mon, hP, polyCutVec_apply, coeff_monomial, hne'.symm]
         · intro h; exact (h (Finset.mem_univ e0)).elim
       nlinarith [norm_nonneg (mon word)]
     let termL (word : Fin mOrd → Fin n) : ℂ →L[ℝ] CutSpace n mOrd :=
@@ -1234,7 +1283,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   have hEachLe (k' : ℕ) (hk' : k' ≤ S_ord + 2) (d' : ℕ) (hd' : d' ≤ 3 * S_ord) :
       M_each (⟨k', by omega⟩, ⟨d', by omega⟩) ≤ M_Q :=
     (le_max_right 0 _).trans (Finset.single_le_sum (fun _ _ => le_max_left 0 _)
-      (Finset.mem_univ (⟨k', by omega⟩, ⟨d', by omega⟩)))
+      (Finset.mem_univ ((⟨k', by omega⟩, ⟨d', by omega⟩) : finIdx)))
   match k with
   | 0 => omega
   | 1 =>
