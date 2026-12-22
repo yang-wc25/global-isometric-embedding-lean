@@ -533,7 +533,6 @@ theorem manifold_depth0_solve_pack
     (hpIcc : ∀ i x, 0 ≤ partSq i x ∧ partSq i x ≤ 1)
     (hpSm : ∀ i, ContDiffOn ℝ ∞ (fun x => partSq i ((site.chart (owner i)).symm x)) (O i))
     (hpInGuard : ∀ i, ∀ x ∈ O i, partSq i ((site.chart (owner i)).symm x) ≠ 0 → guard i x = 1)
-    (hpSupp : ∀ i, tsupport (fun x => partSq i ((site.chart (owner i)).symm x)) ⊆ tsupport (guard i))
     (hpOff : ∀ i (y : M), y ∉ (site.chart (owner i)).symm '' tsupport (guard i) → partSq i y = 0)
     (rank : R_idx → ℕ)
     (D_at : ∀ i, NormalMeanChart S₀ (rank i) site.G (site.chart (owner i)) site.slope)
@@ -804,10 +803,12 @@ theorem manifold_depth0_solve_pack
       roomGramMap (raw i x) a (integerFeedbackStressRead (D_at i).stress
         (chartTensorField (site.chart (owner i)) (T₁.val - T₂.val) x)) = _
     rw [chartTensorField_sub, Pi.sub_apply, map_sub, map_sub, mul_sub]
-  have hPartOff (i : R_idx) (z : X) (_ : z ∈ (D_at i).domain) (hOff : z ∉ (D_at i).support) :
+  have hPartOff (i : R_idx) (z : X) (hz : z ∈ (D_at i).domain) (hOff : z ∉ (D_at i).support) :
       partSq i ((site.chart (owner i)).symm z) = 0 := by
-    rw [hDsupp i] at hOff
-    exact image_eq_zero_of_notMem_tsupport fun h => hOff (hpSupp i h)
+    rw [hDdom i] at hz; rw [hDsupp i] at hOff
+    by_contra hne
+    have hg1 := hpInGuard i z hz hne
+    exact hOff (subset_tsupport (guard i) (by rw [hg1]; exact one_ne_zero))
   have hHsm (T : symTensorSubmodule n M) (hSm : SmoothT T) (i : R_idx) :
       ContDiffOn ℝ ∞ (H_of T i) (O i) :=
     (integerFeedbackStressRead (D_at i).stress).contDiff.comp_contDiffOn ((hSm (owner i)).mono (hOtgt i))
@@ -1111,7 +1112,6 @@ theorem manifold_transport_neumann_closure
     (hpIcc : ∀ i x, 0 ≤ partSq i x ∧ partSq i x ≤ 1)
     (hpSm : ∀ i, ContDiffOn ℝ ∞ (fun x => partSq i ((site.chart (owner i)).symm x)) (O i))
     (hpInGuard : ∀ i, ∀ x ∈ O i, partSq i ((site.chart (owner i)).symm x) ≠ 0 → guard i x = 1)
-    (hpSupp : ∀ i, tsupport (fun x => partSq i ((site.chart (owner i)).symm x)) ⊆ tsupport (guard i))
     (hpOff : ∀ i (y : M), y ∉ (site.chart (owner i)).symm '' tsupport (guard i) → partSq i y = 0)
     (rank : R_idx → ℕ)
     (D_at : ∀ i, NormalMeanChart S₀ (rank i) site.G (site.chart (owner i)) site.slope)
@@ -1244,7 +1244,7 @@ theorem manifold_transport_neumann_closure
       hΦ_add, hΦ_zero, hSolve_sub, hBaseCancel, hSolve2, hExact,
       hsBase, hSolveSm, hSolveJet, hFloor, hHbaseSpec, hHsolveSpec⟩ :=
     manifold_depth0_solve_pack site owner count d_ker O opO hOobs
-      guard B_g hBg0 hgSm hgSupp hgWin partSq B_p hBp0 hpSum hpIcc hpSm hpInGuard hpSupp hpOff
+      guard B_g hBg0 hgSm hgSupp hgWin partSq B_p hBp0 hpSum hpIcc hpSm hpInGuard hpOff
       rank D_at hDdom hDsupp raw hRawCol hKerAnn w J_max hgJet hpJet
       C_wt C_gram C_off C_resp hCwt hCgram hCoff hCresp hRawWt hRawGram hRawOff hRawResp hRawProj
       M_reader M_readInv hMread hMreadInv hReaderBd hReadInvBd C_scale hCscale

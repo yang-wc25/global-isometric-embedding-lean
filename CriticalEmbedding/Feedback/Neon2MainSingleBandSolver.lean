@@ -312,7 +312,6 @@ theorem solve_singleBand_transport_primary_and_mean
     (hpIcc : ∀ i x, 0 ≤ partSq i x ∧ partSq i x ≤ 1)
     (hpSm : ∀ i, ContDiffOn ℝ ∞ (fun x => partSq i ((site.chart (owner i)).symm x)) (O i))
     (hpInGuard : ∀ i, ∀ x ∈ O i, partSq i ((site.chart (owner i)).symm x) ≠ 0 → guard i x = 1)
-    (hpSupp : ∀ i, tsupport (fun x => partSq i ((site.chart (owner i)).symm x)) ⊆ tsupport (guard i))
     (hpOff : ∀ i (y : M), y ∉ (site.chart (owner i)).symm '' tsupport (guard i) → partSq i y = 0)
     (rank : R_idx → ℕ)
     (D_at : ∀ i, NormalMeanChart S₀ (rank i) site.G (site.chart (owner i)) site.slope)
@@ -612,7 +611,7 @@ theorem solve_singleBand_transport_primary_and_mean
   obtain ⟨σ_tot, amp, V_step, D_step, cost_step, hσSm, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet,
       hΦcutSmAll, hStepSpec, hNeuBd⟩ :=
     manifold_transport_neumann_closure site owner count d_ker O opO hOobs guard B_g hBg0
-      hgSm hgSupp hgWin partSq B_p hBp0 hpSum hpIcc hpSm hpInGuard hpSupp hpOff rank D_at
+      hgSm hgSupp hgWin partSq B_p hBp0 hpSum hpIcc hpSm hpInGuard hpOff rank D_at
       hDdom hDsupp raw hRawCol hKerAnn w K J_out hK hgJet hpJet
       C_wt C_gram C_off C_resp hCwt hCgram hCoff hCresp hRawWt hRawGram hRawOff hRawResp hRawProj
       M_reader M_readInv hMread hMreadInv hReaderBd hReadInvBd C_scale hCscale
