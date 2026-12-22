@@ -1,3 +1,4 @@
+import Lean
 import Mathlib.Algebra.Group.Ext
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
@@ -10,7 +11,7 @@ extensionality so the kernel never compares `ContinuousLinearMap.addCommGroup` a
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 600000
+set_option maxHeartbeats 300000
 set_option synthInstance.maxHeartbeats 60000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -39,6 +40,48 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+open Lean Elab Tactic Meta in
+elab "kcheck " label:str " => " tac:tactic : tactic => do
+  let g ← getMainGoal
+  let ty ← g.getType
+  let h0 ← IO.getNumHeartbeats
+  let t0 ← IO.monoMsNow
+  logInfo m!"KCHECK_START {label.getString}"
+  focus (evalTactic tac)
+  let h1 ← IO.getNumHeartbeats
+  let t1 ← IO.monoMsNow
+  let val ← instantiateMVars (mkMVar g)
+  let ok ← g.withContext do
+    withTransparency .all do
+      check val
+      let valTy ← inferType val
+      isDefEq valTy ty
+  let h2 ← IO.getNumHeartbeats
+  let t2 ← IO.monoMsNow
+  logInfo m!"KCHECK_END {label.getString}: elab=({(h1-h0)/1000}khb,{t1-t0}ms) kcheck=({(h2-h1)/1000}khb,{t2-t1}ms) ok={ok}"
+
+open Lean Elab Tactic Meta in
+elab "kcheck_abort " label:str " => " tac:tactic : tactic => do
+  let g ← getMainGoal
+  let ty ← g.getType
+  let h0 ← IO.getNumHeartbeats
+  let t0 ← IO.monoMsNow
+  logInfo m!"KCHECK_START {label.getString}"
+  focus (evalTactic tac)
+  let h1 ← IO.getNumHeartbeats
+  let t1 ← IO.monoMsNow
+  let val ← instantiateMVars (mkMVar g)
+  let ok ← g.withContext do
+    withTransparency .all do
+      check val
+      let valTy ← inferType val
+      isDefEq valTy ty
+  let h2 ← IO.getNumHeartbeats
+  let t2 ← IO.monoMsNow
+  logInfo m!"KCHECK_END {label.getString}: elab=({(h1-h0)/1000}khb,{t1-t0}ms) kcheck=({(h2-h1)/1000}khb,{t2-t1}ms) ok={ok}"
+  setGoals []
+  throwError "KCHECK_ALL_OK"
 
 private theorem addCommGroup_eq_of_add {Y : Type*} {G₁ G₂ : AddCommGroup Y}
     (hadd : ∀ x y : Y, @HAdd.hAdd Y Y Y (@instHAdd Y G₁.toAdd) x y =
@@ -266,12 +309,30 @@ theorem paid_room_core_from_group_norms
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
       have hsrc := sp.2.1 t ht
-      refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
-      intro i
-      refine subtype_val_heq rfl (mem_pred_heq rfl rfl HEq.rfl HEq.rfl) ?_
-      refine frame_item_heq (P.nativeStressAtMark b) (P.varyingStressEquiv b q a ha) ?_ ?_ HEq.rfl HEq.rfl
-      · intro x y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl))
-      · intro r y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)),
+      kcheck_abort "WHOLE_6" => (
+        refine bilin_sum_mono t ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ hle hsrc
+        · kcheck "hFI" => exact rfl
+        · kcheck "hV" => exact rfl
+        · kcheck "hF" => exact rfl
+        · kcheck "hG" => exact rfl
+        · kcheck "hA" => exact HEq.rfl
+        · kcheck "hB" => exact HEq.rfl
+        · kcheck "hM" => exact HEq.rfl
+        · kcheck "hS" => exact HEq.rfl
+        · kcheck "hb" => exact HEq.rfl
+        · intro i
+          refine subtype_val_heq ?_ (mem_pred_heq ?_ ?_ ?_ ?_) ?_
+          · kcheck "hα0" => exact rfl
+          · kcheck "hmα" => exact rfl
+          · kcheck "hmγ" => exact rfl
+          · kcheck "hminst" => exact HEq.rfl
+          · kcheck "hms" => exact HEq.rfl
+          · kcheck "FRAME_ITEM" => (
+              refine frame_item_heq (P.nativeStressAtMark b) (P.varyingStressEquiv b q a ha) ?_ ?_ ?_ ?_
+              · kcheck "hadd" => (intro x y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)))
+              · kcheck "hsmul" => (intro r y; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)))
+              · kcheck "hw" => exact HEq.rfl
+              · kcheck "hx" => exact HEq.rfl)),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
