@@ -37,45 +37,69 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-private theorem finset_sum_smul_eq_canon {Idx V : Type*} (s : Finset Idx)
-    (M M₀ : AddCommMonoid V) (S S₀ : SMul ℝ V)
-    (h0 : @Zero.zero V M.toZero = @Zero.zero V M₀.toZero)
-    (hadd : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M.toAdd) x y =
-      @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
-    (hsmul : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S) r x =
-      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x)
-    (t : Idx → ℝ) (v : Idx → V) :
-    @Finset.sum Idx V M s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S) (t i) (v i)) =
-    @Finset.sum Idx V M₀ s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) (t i) (v i)) := by
-  classical
-  refine Finset.induction_on s ?_ ?_
-  · simp only [Finset.sum_empty]; exact h0
-  · intro a s' ha ih
-    simp only [Finset.sum_insert ha]
-    rw [hadd, hsmul, ih]
+section CanonSq
+attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
+private local instance canonRelClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
+private local instance canonSqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+private abbrev canonSqAddMonoid (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    AddCommMonoid (SymmetricSquare V) :=
+  (Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)).toAddCommGroup.toAddCommMonoid
+private abbrev canonSqSMul (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
+    SMul ℝ (SymmetricSquare V) :=
+  (inferInstanceAs (NormedSpace ℝ (SymmetricSquare V))).toModule.toSMul
+end CanonSq
 
-private theorem stress_quad_le_via_canon {Idx V : Type*} [Fintype Idx]
+section CanonForm
+private local instance canonFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
+private abbrev canonKerAddCommGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (K : Submodule ℝ W) : AddCommGroup K :=
+  inferInstance
+private abbrev canonKerModule {X : Type*} [AddCommGroup X] [Module ℝ X]
+    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (K : Submodule ℝ W) :
+    @Module ℝ K _ (canonKerAddCommGroup W K).toAddCommMonoid :=
+  inferInstance
+end CanonForm
+
+private theorem stress_quad_le_via_inst {Idx V : Type*} [Fintype Idx]
     (B : V → V → ℝ) (M₀ : AddCommMonoid V) (S₀ : SMul ℝ V)
     {M₁ M₂ : AddCommMonoid V} {S₁ S₂ : SMul ℝ V}
-    (t : Idx → ℝ) (v : Idx → V) {κ a₀ : ℝ} (hle : κ ≤ a₀)
-    (h : a₀ ≤ B (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i)))
-                (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i))))
-    (h0₁ : @Zero.zero V M₁.toZero = @Zero.zero V M₀.toZero)
-    (hadd₁ : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M₁.toAdd) x y =
-      @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
-    (hsmul₁ : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) r x =
-      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x)
-    (h0₂ : @Zero.zero V M₂.toZero = @Zero.zero V M₀.toZero)
-    (hadd₂ : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M₂.toAdd) x y =
-      @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
-    (hsmul₂ : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) r x =
-      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x) :
-    κ ≤ B (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i)))
-          (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i))) := by
-  have eq₁ := finset_sum_smul_eq_canon Finset.univ M₁ M₀ S₁ S₀ h0₁ hadd₁ hsmul₁ t v
-  have eq₂ := finset_sum_smul_eq_canon Finset.univ M₂ M₀ S₂ S₀ h0₂ hadd₂ hsmul₂ t v
-  rw [eq₂, ← eq₁]
+    (t : Idx → ℝ) (v₁ v₂ : Idx → V) {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (h : a₀ ≤ B (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i)))
+                (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i))))
+    (hM₁ : M₁ = M₀) (hS₁ : S₁ = S₀)
+    (hM₂ : M₂ = M₀) (hS₂ : S₂ = S₀)
+    (hv : ∀ i, v₁ i = v₂ i) :
+    κ ≤ B (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i)))
+          (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i))) := by
+  subst hM₁; subst hS₁; subst hM₂; subst hS₂
+  have hveq : v₁ = v₂ := funext hv
+  subst hveq
   exact hle.trans h
+
+private theorem cubic_equiv_symm_via_canon {Y : Type*}
+    (G₀ : AddCommGroup Y) (M₀ : @Module ℝ Y _ G₀.toAddCommMonoid)
+    {G₁ G₂ : AddCommGroup Y}
+    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
+    {F₁ : @Module.Finite ℝ Y _ G₁.toAddCommMonoid M₁}
+    {F₂ : @Module.Finite ℝ Y _ G₂.toAddCommMonoid M₂}
+    (x₁ : @CubicKernelCoordinates Y G₁ M₁)
+    (x₂ : @CubicKernelCoordinates Y G₂ M₂)
+    (hG₁ : G₁ = G₀) (hG₂ : G₂ = G₀)
+    (hM₁ : HEq M₁ M₀) (hM₂ : HEq M₂ M₀)
+    (hx : HEq x₁ x₂) :
+    (@cubicKernelCoordinatesEquiv Y G₁ M₁ F₁).symm x₁ =
+    (@cubicKernelCoordinatesEquiv Y G₂ M₂ F₂).symm x₂ := by
+  have hG : G₁ = G₂ := hG₁.trans hG₂.symm
+  subst hG
+  have hM : M₁ = M₂ := eq_of_heq (hM₁.trans hM₂.symm)
+  subst hM
+  have hx' : x₁ = x₂ := eq_of_heq hx
+  subst hx'
+  rfl
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -197,12 +221,17 @@ theorem paid_room_core_from_group_norms
   have right := hright.choose
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
-    fun t ht => stress_quad_le_via_canon
+    fun t ht => stress_quad_le_via_inst
       (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
-      squareAddMonoid squareModule.toSMul
-      t _ hle (sp.2.1 t ht)
-      rfl (fun _ _ => rfl) (fun _ _ => rfl)
-      rfl (fun _ _ => rfl) (fun _ _ => rfl),
+      (canonSqAddMonoid Model) (canonSqSMul Model)
+      t _ _ hle (sp.2.1 t ht)
+      rfl rfl rfl rfl
+      (fun i => congrArg (fun z => (P.nativeStressAtMark b w.1.1 w.1.2 hx imm
+          (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm z)).val)
+        (cubic_equiv_symm_via_canon
+          (canonKerAddCommGroup _ (Cmp P q a ha imm).ker)
+          (canonKerModule _ (Cmp P q a ha imm).ker)
+          _ _ rfl rfl HEq.rfl HEq.rfl HEq.rfl)),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
