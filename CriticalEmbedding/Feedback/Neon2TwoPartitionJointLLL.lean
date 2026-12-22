@@ -1448,11 +1448,12 @@ theorem exists_twoPartition_charged_mixed_grid_packets
       (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (spatial : 2 ≤ n)
-    (sheets₀ sheets₁ arityCap : ℕ) (inverseBound gain : ℝ)
-    (boundOne : 1 ≤ inverseBound) (gainNN : 0 ≤ gain) :
+    (sheets₀ sheets₁ arityCap : ℕ) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
-    0 < exponent ∧ ∃ single pair : ℝ≥0, ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
+    0 < exponent ∧
+    ∀ (inverseBound gain : ℝ) (_boundOne : 1 ≤ inverseBound) (_gainNN : 0 ≤ gain),
+      ∃ single pair : ℝ≥0, ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage,
       ∀ {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}, site.amplitude ^ (par.η / 2) < ε₀ →
       ∀ (own₀ own₁ : M → L)
         (R₀ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₀ p) j₀ met
@@ -1564,11 +1565,13 @@ theorem exists_twoPartition_charged_mixed_grid_packets
   classical
   obtain ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, price⟩ :=
     twoPartition_charged_mixed_test_price rp bank dual basis windows smoothShape spatial
-  obtain ⟨fee, feePos, mixedPrice⟩ := price inverseBound gain boundOne gainNN
   obtain ⟨sheetMass, massOne, upper⟩ := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
+  refine ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, ?_⟩
+  intro inverseBound gain boundOne gainNN
+  obtain ⟨fee, feePos, mixedPrice⟩ := price inverseBound gain boundOne gainNN
   let single : ℝ≥0 := (sheetMass * (bank.ordinaryRatioBudget / (r / 2))).toNNReal
   let pair : ℝ≥0 := ((sheetMass * sheetMass) * fee).toNNReal
-  refine ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, single, pair, ?_⟩
+  refine ⟨single, pair, ?_⟩
   intro stage par site thin own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁
     w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁ degree₀ slots₀ reserve₀ degree₁ slots₁ reserve₁
     pos₀ pos₁ count₀ count₁ arity₀ shape₀ arity₁ shape₁ within₀ within₁ strata₀ strata₁

@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
+import CriticalEmbedding.Feedback.Neon2WeightedHermiteBookFree
 import CriticalEmbedding.Feedback.Neon2MainStageGlue
 import CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 import CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge
@@ -45,14 +46,19 @@ open scoped BigOperators Classical ContDiff Topology NNReal
 namespace CriticalEmbedding.Feedback.Neon2MainDrivenStages
 
 open CriticalEmbedding.Phase1
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
+open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
+open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2StageSupportBridge
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
@@ -62,8 +68,10 @@ open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
+open CriticalEmbedding.Feedback.Neon2WeightedHermiteBookFree
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
+open CriticalEmbedding.Feedback.Neon2MainStageGlue
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -75,7 +83,7 @@ variable {«ι» Cut M : Type*} {n : ℕ} [Fintype «ι»] [Fintype Cut]
 
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
-omit [Fintype «ι»] [Fintype Cut] in
+omit [Fintype «ι»] in
 /-- Extract `(key, k)` with `0 < k ≤ 4`, `key ∈ G.palette c`, and signed orientation from any
 single-letter mode (`support.card ≤ 1`) of a `RegisteredGridSpectrum` at any stage `i : Fin 3`. -/
 theorem singleLetter_mixedGridLabel_decomp
@@ -146,7 +154,9 @@ theorem attenuatedStage0RatePre_K1p_eq_cost1
       (twoTierCost₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P)
       R_harm N_Y fixed₀_hi meanRate₀_hi R_U =
     attenuatedStage0RatePre (q := q) j β basis atlas win r m₀ rawRates
-      cost₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U :=
+      cost₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U := by
+  unfold twoTierCost₁Padded
+  generalize twoTierPadLoss (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P = M₁
   rfl
 
 end Stage0NonCircularity
@@ -228,6 +238,32 @@ private lemma band_scale_le_coarse {n r : ℕ} {h : ℝ} (hh : 0 < h) (hh1 : h �
   have hpow1 : h ^ blockExponent r ≤ 1 := Real.rpow_le_one hh.le hh1 hePos.le
   exact ⟨Real.sqrt_le_sqrt hpowLe, (Real.sqrt_le_sqrt (hpowLe.trans hpow1)).trans_eq Real.sqrt_one⟩
 
+private lemma site_atlas_win_congr
+    {n q : ℕ} {M : Type uM} {«ι» : Type uI}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [Fintype «ι»] [DecidableEq «ι»]
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
+    (dual : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis (Fin n) ℝ (E n))
+    (r m₀ L₂ : ℕ) (rawRates : Fin 3 → MixedInverseRates) (costBook : NativeGridSeedCosts)
+    (P_U P_V P_Z : ForcingSeedRate) (i : Fin 3) (C_U C_V C_Z : ℝ)
+    {A₁ A₂ : BufferedScalarAtlas «ι» n M}
+    (w₁ : MixedPriceGeometry A₁) (w₂ : MixedPriceGeometry A₂)
+    (hA : A₁ = A₂) (hw : w₁.window = w₂.window) :
+    pricedGridParameters (κ := Reg) (q := q) j dual basis A₁ w₁ r m₀ rawRates costBook =
+      pricedGridParameters (κ := Reg) (q := q) j dual basis A₂ w₂ r m₀ rawRates costBook ∧
+    costBook.physicalAtlasPrices A₁ w₁.window w₁.closed w₁.inside r m₀ =
+      costBook.physicalAtlasPrices A₂ w₂.window w₂.closed w₂.inside r m₀ ∧
+    weightedHermiteFoldedSourceCoeff j A₁ w₁ L₂ P_U P_V P_Z i C_U C_V C_Z =
+      weightedHermiteFoldedSourceCoeff j A₂ w₂ L₂ P_U P_V P_Z i C_U C_V C_Z := by
+  subst hA
+  cases w₁
+  cases w₂
+  dsimp only at hw
+  subst hw
+  exact ⟨rfl, rfl, rfl⟩
+
 /-- **Unified Pre-State Weighted Hermite Stage Constructor (`exists_weighted_stage_solves_of_keyWitness`)**:
 Computes ONE book-independent `(K_slow, entryCap)` and, for ANY `(rawRates, costBook)` matching
 `par`, ONE `(C_err, stageCap)` simultaneously discharging `hmovGate`, `herrGate`, AND every single-letter
@@ -254,9 +290,7 @@ theorem exists_weighted_stage_solves_of_keyWitness
     let depthG := nativeGridFeedbackDepth n r
     let depth := 2 * depthG + 1
     let G_ord := max (grade_hi + 3) P_out
-    let dbl := exists_slot_double_rows_rectangle.{uM, uHost} (n := n) (M := M)
-      (qFrame := criticalDim n - n) (Vg := S₀) floor cap_ang hfloor hcap_ang
-    let grid := dbl.choose
+    let grid := weightedDoubleGrid.{uM, uHost} n M floor cap_ang hfloor hcap_ang
     let M_ann := max 1 (historyProfileMoments par)
     let N_ord := max 7 M_ann
     let hgrade := fun m : ℕ ↦ registeredPrimaryOrder grid (registeredPrimarySectionSlots grid) N_ord G_ord (depth + 1 - m)
@@ -341,7 +375,7 @@ theorem exists_weighted_stage_solves_of_keyWitness
                   wave S.key = (S.d : ℝ) ^ 2 ∧
                   S.room ⊆ (site.chart S.owner).symm '' Metric.closedBall S.center
                     (8 * R_supp * Real.sqrt (site.amplitude ^ blockExponent r) * site.amplitude ^ (-par.β)) := by
-  intro depthG depth G_ord dbl grid M_ann N_ord hgrade rect P_req L₂ R_harm
+  intro depthG depth G_ord grid M_ann N_ord hgrade rect P_req L₂ R_harm
   let C_row := weightedHermiteFoldedSourceCoeff j atlas win L₂ P_U P_V P_Z i C_U C_V C_Z
   have hCrow0 : 0 ≤ C_row :=
     weightedHermiteFoldedSourceCoeff_nonneg j atlas win L₂ P_U P_V P_Z i hCU
@@ -401,16 +435,19 @@ theorem exists_weighted_stage_solves_of_keyWitness
     hAcmp hCmp hcarry par.beta_pos.le hLadder1 hLadder2 hRinLeOut hSuppLeOut
     hOutLeW hCollarCell hCollarOut (mixedGridCell G.labels a) o c P.window
     hballs.1 hballs.2.1 hWinObs (hPalHit (mixedGridCell G.labels a) key hkeyPal)
+  have hcongr := site_atlas_win_congr (q := q) j dual basis r m₀ L₂ rawRates costBook
+    P_U P_V P_Z i C_U C_V C_Z ⟨site.window, site.closed, site.inside⟩ win hatlas hwin
   have hparSite : pricedGridParameters (κ := Reg) (q := q) j dual basis site.atlas
-      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; exact hparBook
+      ⟨site.window, site.closed, site.inside⟩ r m₀ rawRates costBook = par :=
+    hcongr.1.trans hparBook
   have hbookSite : prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j dual basis m₀ depthG
       rates (costBook.physicalAtlasPrices site.atlas site.window site.closed site.inside r m₀)
       (nativeGridCountRate «ι» n) = book := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; rfl
+    dsimp only [book, prices]
+    rw [hcongr.2.1]
   have hCrowSite : weightedHermiteFoldedSourceCoeff j site.atlas
-      ⟨site.window, site.closed, site.inside⟩ L₂ P_U P_V P_Z i C_U C_V C_Z = C_row := by
-    cases hatlas; cases win with | mk ww wc wi => dsimp only at hwin; subst hwin; rfl
+      ⟨site.window, site.closed, site.inside⟩ L₂ P_U P_V P_Z i C_U C_V C_Z = C_row :=
+    hcongr.2.2
   have hFold := quarticFoldedSourceRows_attenuated_for_weighted_hermite (q := q)
     j dual basis site phase wave G r m₀ rawRates costBook origin coarse hcoarse1 cellIdx hmask hcarry
     (mixedGridCell G.labels a) o hGeo5.1 key k hk_pos L₂ P_req d hd1 hdMesh
