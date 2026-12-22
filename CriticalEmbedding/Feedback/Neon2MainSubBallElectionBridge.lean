@@ -330,8 +330,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
       let hUnif := exists_uniform_sheet_subBall_constants n arityCap bank.ordinaryRatioBudget M_minus L_ratio B_res
         hBord hMpos hLrNN
       let c_sub_eff : ℝ := hUnif.choose_spec.choose_spec.choose / 2
-      let D_max₀ : ℕ := sheets₀ * (96 * (arityCap + 1))
-      let D_max₁ : ℕ := sheets₁ * (96 * (arityCap + 1))
+      let D_max₀ : ℕ := sheets₀ * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
+      let D_max₁ : ℕ := sheets₁ * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
       let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
       let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
       let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
@@ -527,8 +527,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
       hBord hMpos hLrNN
     let c_sub_min := hUnif.choose_spec.choose_spec.choose
     let c_gap_min := hUnif.choose_spec.choose_spec.choose_spec.choose
-    let D_max₀ : ℕ := sheets₀ * (96 * (arityCap + 1))
-    let D_max₁ : ℕ := sheets₁ * (96 * (arityCap + 1))
+    let D_max₀ : ℕ := sheets₀ * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
+    let D_max₁ : ℕ := sheets₁ * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
     let ρ_sub₀ : ℝ := (c_sub_min / 2) * site.amplitude ^ (par.β / (4 * ((D_max₀ : ℝ) + 1)))
     let ρ_sub₁ : ℝ := (c_sub_min / 2) * site.amplitude ^ (par.β / (4 * ((D_max₁ : ℝ) + 1)))
     let d₀ : Pos := ⟨Real.sqrt (site.amplitude ^ blockExponent stage),

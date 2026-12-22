@@ -362,7 +362,7 @@ theorem room_resonanceFree_subBall_and_openStrata
       hBord hMpos hLrNN
     let c_sub_min := hUnif.choose_spec.choose_spec.choose
     let c_gap_min := hUnif.choose_spec.choose_spec.choose_spec.choose
-    let D_max : ℕ := sheetsCap * (96 * (arityCap + 1))
+    let D_max : ℕ := sheetsCap * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
     let γ : ℝ := par.β / (4 * ((D_max : ℝ) + 1))
     let c_sub_eff : ℝ := c_sub_min / 2
     let ρ_sub : ℝ := c_sub_eff * site.amplitude ^ γ
@@ -396,7 +396,7 @@ theorem room_resonanceFree_subBall_and_openStrata
   have hUnifSpec := hUnif.choose_spec.choose_spec.choose_spec.choose_spec
   have hcSubPos : 0 < c_sub_min := hUnifSpec.2.2.1
   have hcSubHalf : c_sub_min ≤ 1 / 2 := hUnifSpec.2.2.2.1
-  let D_max : ℕ := sheetsCap * (96 * (arityCap + 1))
+  let D_max : ℕ := sheetsCap * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
   let γ : ℝ := par.β / (4 * ((D_max : ℝ) + 1))
   let c_sub_eff : ℝ := c_sub_min / 2
   let ρ_sub : ℝ := c_sub_eff * site.amplitude ^ γ

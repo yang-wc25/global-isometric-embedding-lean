@@ -549,12 +549,14 @@ theorem run_band_transport_with_elected_rules
     (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (r_stage m_grade : ℕ) (par : PhysicalFeedbackParameters n r_stage)
     (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
+    (T_dem : symTensorSubmodule n M)
     (V_aux Z_aux : Weight)
     {own : M → L} {a_scale : ℝ}
-    {laws : ∀ xm : M, (Fin 3 → ℕ) → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies : ∀ xm : M, (Fin 3 → ℕ) → ∀ k, Set (NativeMarkSource 96 k)}
+    {Hh : L → Type*}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
-      (registeredStressCoordinateMetric n) (laws xm) (bodies xm) a_scale xm)
+      (registeredStressCoordinateMetric n)
+      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm)
     (E₀ : ReachedGaussianPartition R)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
@@ -614,7 +616,7 @@ theorem run_band_transport_with_elected_rules
     (hWinObs : ∀ i : ↥E₀.labels, (R i.val).packet.window ⊆ site.obs (own i.val))
     (hObsWin : ∀ o : L, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o)
     -- Base row bounds & `G` bounds
-    (t_row B_row I_row cG G₀ E_syn : ℝ) (hWbigLe : (w_big : ℝ) ≤ 2 * t_row)
+    (t_row B_row I_row cG G₀ E_syn : ℝ) (hwLe : (w : ℝ) ≤ 2 * t_row)
     (hBrow0 : 0 ≤ B_row) (hIrow0 : 0 ≤ I_row) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hEsyn0 : 0 ≤ E_syn)
     (N_geo : ℕ) (hJneuNgeo : J_neu + 1 ≤ N_geo)
     (hPaidRow : ∀ i : ↥E₀.labels,
@@ -853,9 +855,9 @@ theorem run_band_transport_with_elected_rules
         (∀ (m_sq : ℝ), 0 ≤ m_sq → m_sq ≤ 1 → ∀ x ∈ O, ∀ j : Fin count, ∀ H : StrongDual ℝ (StressCoordinateModel n),
           ‖H‖ ≤ ‖integerFeedbackStressRead j₀‖ * B_demand →
           1 ≤ C_scale * roomPosWeight (raw x) j + m_sq * roomGramMap (raw x) j H))
-    (hDemandSm : ∀ b : L, ContDiffOn ℝ ∞ (chartTensorField (site.chart b) site.demand.val) (site.chart b).target)
+    (hDemandSm : ∀ b : L, ContDiffOn ℝ ∞ (chartTensorField (site.chart b) T_dem.val) (site.chart b).target)
     (hDemandJet : ∀ b : L, WeightedJetBound (J_neu + K) w (site.obs b)
-      (chartTensorField (site.chart b) site.demand.val) B_demand)
+      (chartTensorField (site.chart b) T_dem.val) B_demand)
     (hOverlapPrice_j : ∀ j ≤ J_neu + K, ∀ (s b : L) (T : TensorSection (I := 𝓘(ℝ, X)) (M := M)),
       ContDiffOn ℝ ∞ (chartTensorField (site.chart s) T) (site.chart s).target →
       closure {x : M | T x ≠ 0} ⊆ site.window s →
@@ -987,7 +989,7 @@ theorem run_band_transport_with_elected_rules
     let roomOf := fun u : Fin (Fintype.card lay) => ((Fintype.equivFin lay).symm u).1.1
     let pickOf := fun u : Fin (Fintype.card lay) => index (roomOf u) ((Fintype.equivFin lay).symm u).1.2
     ∃ (W : Weight) (cover : MixedPrimaryCover live W)
-      (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid site phase wave r_stage m_grade
+      (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid ({ site with demand := T_dem }) phase wave r_stage m_grade
         rawRates rawCost W V_aux Z_aux 0)
       (emb : Fin W.weight.count → Fin (Fintype.card lay)),
       Injective emb ∧
@@ -1196,12 +1198,12 @@ theorem run_band_transport_with_elected_rules
   obtain ⟨W, cover, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
       hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩ :=
     execute_transport_band_on_partition (q := q) j₀ j_grid β_grid basis_grid site phase wave
-      r_stage m_grade par rawRates rawCost V_aux Z_aux R E₀ arity hShape sheetsCap hCntPos hCntLe
+      r_stage m_grade par rawRates rawCost T_dem V_aux Z_aux R E₀ arity hShape sheetsCap hCntPos hCntLe
       w d r_step w_big ν hν hw1 hdw hrd hd1 hwwbig hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
       K J_obs J_neu N_Y m_prim S_ord Q_ord P_quad N_quad k_tail N_cut
       hK hObsLeNeu hObsOrd hNY hQuadLeNeu hQord χ compactχ smoothχ R_χ hRχ hχSupp
       partSq guard B_p B_g hBp0 hBg0 hPartSpec hBall8Win hWinObs
-      t_row B_row I_row cG G₀ E_syn hWbigLe hBrow0 hIrow0 hcG hG₀ hEsyn0 N_geo hJneuNgeo
+      t_row B_row I_row cG G₀ E_syn hwLe hBrow0 hIrow0 hcG hG₀ hEsyn0 N_geo hJneuNgeo
       hPaidRow hGram hPosG hSynPrice
       t₀ ρ_sub gap hρPos hgap m_mass M_mass M₀_raw γ_cone slowFee₂ B_raw_col A_quad E_quad
       M_H_mat c_pd M_ξ C_hist M_c_box M_room C_tr R_pad P_prof_B B_σ_cap E_str C_env C_att_B

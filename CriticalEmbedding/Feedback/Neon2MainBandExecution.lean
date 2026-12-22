@@ -1102,9 +1102,8 @@ theorem room_base_sourcePrices_and_shapeSource
     (hObigDom : O_big ⊆ N₁.domain) (hObigRoom : O_big ⊆ room)
     (K_O : Set X) (hKOcomp : IsCompact K_O) (hKO : K_O ⊆ O)
     (J_out N_geo : ℕ) (hJle : J_out + 1 ≤ N_geo)
-    (w b w_big : Pos) (hbw : (b : ℝ) ≤ (w_big : ℝ)) (hwwbig : (w : ℝ) ≤ (w_big : ℝ))
-    (hb1 : (b : ℝ) ≤ 1)
-    {t_row B_row I_row : ℝ} (hWbigLe : (w_big : ℝ) ≤ 2 * t_row)
+    (w b : Pos) (hb1 : (b : ℝ) ≤ 1)
+    {t_row B_row I_row : ℝ} (hbLe : (b : ℝ) ≤ 2 * t_row) (hwLe : (w : ℝ) ≤ 2 * t_row)
     (paid : PurchasedNormalRowBounds N₁ met N_geo room t_row B_row I_row)
     (hBrow0 : 0 ≤ B_row) (hIrow0 : 0 ≤ I_row)
     {cG G₀ E_syn : ℝ} (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hEsyn0 : 0 ≤ E_syn)
@@ -1195,7 +1194,7 @@ theorem room_base_sourcePrices_and_shapeSource
   have hShapeSrc : PhysicalShapeRowSource site.slope α_src localG N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O_big :=
     ⟨hαPos, fun x hx => hLocSm.contDiffAt (opObig.mem_nhds hx), hFloor⟩
   -- 2. `PhysicalSourceRowGeometry` at `(b, b)` on `O_big` + zero-`H₂` `normalSynthesisMap` `ForcingJet`
-  obtain ⟨hRowW_b, hDerW_b, hFrameW_b⟩ := paid.2 b (hbw.trans hWbigLe) O_big hObigRoom
+  obtain ⟨hRowW_b, hDerW_b, hFrameW_b⟩ := paid.2 b hbLe O_big hObigRoom
   have hRowLow : WeightedJetBound 1 oneWidth O_big D_Obig.row B_row := by
     refine ⟨hRowW_b.1, fun m hm z hz => ?_⟩
     have hm01 : m = 0 ∨ m = 1 := by omega
@@ -1219,7 +1218,7 @@ theorem room_base_sourcePrices_and_shapeSource
       (normalSynthesisMap j₀ site.slope localG N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k))) E_syn :=
     hSynPrice D_Obig hStress O_big O_big opObig Subset.rfl Subset.rfl hGeo hRow0Bd
   -- 3. `RealizedNormalMean.SourcePrices D_O J_out w`
-  obtain ⟨hRowW_w, _, hFrameW_w⟩ := paid.2 w (hwwbig.trans hWbigLe) O (hOinBig.trans hObigRoom)
+  obtain ⟨hRowW_w, _, hFrameW_w⟩ := paid.2 w hwLe O (hOinBig.trans hObigRoom)
   have hRowW_J : WeightedJetBound (J_out + 1) w O D_O.row B_row :=
     ⟨hRowW_w.1, fun m hm z hz => hRowW_w.2 m (hm.trans hJle) z hz⟩
   have hFrameW_J : WeightedJetBound (J_out + 1) w O D_O.frame 2 :=
@@ -1394,7 +1393,7 @@ theorem band_room_pack_of_uniform_prices
     (hWinObs : ∀ i : ↥E₀.labels, (R i.val).packet.window ⊆ site.obs (own i.val))
     (hObsWin : ∀ o : L, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o)
     -- Purchased row bounds, `G` & `rawHessian` jets, raw room cone/slow jets, sub-ball resonance
-    (t_row B_row I_row cG G₀ H₀ : ℝ) (hWbigLe : (w_big : ℝ) ≤ 2 * t_row)
+    (t_row B_row I_row cG G₀ H₀ : ℝ) (hwLe : (w : ℝ) ≤ 2 * t_row)
     (hBrow0 : 0 ≤ B_row) (hIrow0 : 0 ≤ I_row) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hH₀ : 0 ≤ H₀)
     (N_geo : ℕ)
     (hNgeo :
@@ -1404,6 +1403,12 @@ theorem band_room_pack_of_uniform_prices
     (hPaidRow : ∀ i : ↥E₀.labels,
       PurchasedNormalRowBounds (R i.val).normal (registeredStressCoordinateMetric n) N_geo
         (R i.val).packet.window t_row B_row I_row)
+    (hRowBig : ∀ i : ↥E₀.labels,
+      WeightedJetBound N_geo w_big (ball (R i.val).center (8 * (w : ℝ))) (R i.val).normal.row B_row)
+    (hDerBig : ∀ i : ↥E₀.labels,
+      WeightedJetBound N_geo w_big (ball (R i.val).center (8 * (w : ℝ))) (fderiv ℝ (R i.val).normal.row) B_row)
+    (hFrBig : ∀ i : ↥E₀.labels,
+      WeightedJetBound N_geo w_big (ball (R i.val).center (8 * (w : ℝ))) (R i.val).normal.frame 2)
     (hGram : ∀ o : L, ∀ z ∈ site.obs o, ∀ v : E n,
       cG * ‖v‖ ^ 2 ≤ ‖fderiv ℝ (site.G ∘ ((site.chart o).symm : E n → M)) z v‖ ^ 2)
     (hPosG : ∀ o : L, ∀ m ≤ N_geo, ∀ z ∈ site.obs o,
@@ -2071,7 +2076,7 @@ theorem band_room_pack_of_uniform_prices
     isOpen_ball isOpen_ball hOOeta hClEtaBig isCompact_closure
     ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
     (tsupport (guard i)) hGuardComp (hGuardSpec i).2.1
-    J_neu N_geo (by omega) w w w_big hwwbig hwwbig hw1 hWbigLe (hPaidRow i) hBrow0 hIrow0 hcG hG₀ hEsyn0
+    J_neu N_geo (by omega) w w hw1 hwLe hwLe (hPaidRow i) hBrow0 hIrow0 hcG hG₀ hEsyn0
     (fun z hz => hGram (own i.val) z (hWinObs i (hBall8Win i hz)))
     (fun m hm z hz => hPosG (own i.val) m hm z (hWinObs i (hBall8Win i hz)))
     (hSynPrice (own i.val))
@@ -2080,14 +2085,13 @@ theorem band_room_pack_of_uniform_prices
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff (own i.val)) _ _ hz)
   have hObigSiteWin : (site.chart (own i.val)).symm '' O_big ⊆ site.window (own i.val) := by
     rintro _ ⟨z, hz, rfl⟩; exact hObsWin (own i.val) z (hWinObs i (hBall8Win i hz))
-  have hRowBig := (hPaidRow i).2 w_big hWbigLe O_big (hBall8Win i)
   have hQdataLeN : max Q_data (J_neu + K + 1) ≤ N_geo := by dsimp only [Q_data]; omega
   have hRowJ : WeightedJetBound (max Q_data (J_neu + K + 1)) w_big O_big (R i.val).normal.row B_row :=
-    ⟨hRowBig.1.1, fun m hm z hz => hRowBig.1.2 m (hm.trans hQdataLeN) z hz⟩
+    ⟨(hRowBig i).1, fun m hm z hz => (hRowBig i).2 m (hm.trans hQdataLeN) z hz⟩
   have hDerJ : WeightedJetBound (max Q_data (J_neu + K + 1)) w_big O_big (fderiv ℝ (R i.val).normal.row) B_row :=
-    ⟨hRowBig.2.1.1, fun m hm z hz => hRowBig.2.1.2 m (hm.trans hQdataLeN) z hz⟩
+    ⟨(hDerBig i).1, fun m hm z hz => (hDerBig i).2 m (hm.trans hQdataLeN) z hz⟩
   have hFrJ : WeightedJetBound (J_neu + K + 1) w_big O_big (R i.val).normal.frame 2 :=
-    ⟨hRowBig.2.2.1, fun m hm z hz => hRowBig.2.2.2 m (hm.trans (by omega)) z hz⟩
+    ⟨(hFrBig i).1, fun m hm z hz => (hFrBig i).2 m (hm.trans (by omega)) z hz⟩
   have hInvBd : ∀ x ∈ O_big, ‖metricRowRightInverse (registeredStressCoordinateMetric n) ((R i.val).normal.row x)‖ ≤ I_row :=
     fun x hx => ((hPaidRow i).1 x (hBall8Win i hx)).2.2.1
   have hGeoHist := physicalSourceRowGeometry_mono_order (by dsimp only [Q_data]; omega : S_ord + 2 + Q_data ≤ N_geo) hBase.2.2.2.1
@@ -2198,12 +2202,14 @@ theorem execute_transport_band_on_partition
     (site : MixedPhysicalSite Reg L n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (r_stage m_grade : ℕ) (par : PhysicalFeedbackParameters n r_stage)
     (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
+    (T_dem : symTensorSubmodule n M)
     (V_aux Z_aux : MixedPhysicalWeight Reg n M)
     {own : M → L} {a_scale : ℝ}
-    {laws : ∀ xm : M, (Fin 3 → ℕ) → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies : ∀ xm : M, (Fin 3 → ℕ) → ∀ k, Set (NativeMarkSource 96 k)}
+    {Hh : L → Type*}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
-      (registeredStressCoordinateMetric n) (laws xm) (bodies xm) a_scale xm)
+      (registeredStressCoordinateMetric n)
+      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm)
     (E₀ : ReachedGaussianPartition R)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
@@ -2257,7 +2263,7 @@ theorem execute_transport_band_on_partition
     (hBall8Win : ∀ i : ↥E₀.labels, ball (R i.val).center (8 * (w : ℝ)) ⊆ (R i.val).packet.window)
     (hWinObs : ∀ i : ↥E₀.labels, (R i.val).packet.window ⊆ site.obs (own i.val))
     -- Base row bounds & `G` bounds (for `room_base_sourcePrices_and_shapeSource` → `baseCost i`)
-    (t_row B_row I_row cG G₀ E_syn : ℝ) (hWbigLe : (w_big : ℝ) ≤ 2 * t_row)
+    (t_row B_row I_row cG G₀ E_syn : ℝ) (hwLe : (w : ℝ) ≤ 2 * t_row)
     (hBrow0 : 0 ≤ B_row) (hIrow0 : 0 ≤ I_row) (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hEsyn0 : 0 ≤ E_syn)
     (N_geo : ℕ) (hJneuNgeo : J_neu + 1 ≤ N_geo)
     (hPaidRow : ∀ i : ↥E₀.labels,
@@ -2497,9 +2503,9 @@ theorem execute_transport_band_on_partition
         (∀ (m_sq : ℝ), 0 ≤ m_sq → m_sq ≤ 1 → ∀ x ∈ O, ∀ j : Fin count, ∀ H : StrongDual ℝ (StressCoordinateModel n),
           ‖H‖ ≤ ‖integerFeedbackStressRead j₀‖ * B_demand →
           1 ≤ C_scale * roomPosWeight (raw x) j + m_sq * roomGramMap (raw x) j H))
-    (hDemandSm : ∀ b : L, ContDiffOn ℝ ∞ (chartTensorField (site.chart b) site.demand.val) (site.chart b).target)
+    (hDemandSm : ∀ b : L, ContDiffOn ℝ ∞ (chartTensorField (site.chart b) T_dem.val) (site.chart b).target)
     (hDemandJet : ∀ b : L, WeightedJetBound (J_neu + K) w (site.obs b)
-      (chartTensorField (site.chart b) site.demand.val) B_demand)
+      (chartTensorField (site.chart b) T_dem.val) B_demand)
     (hOverlapPrice_j : ∀ j ≤ J_neu + K, ∀ (s b : L) (T : TensorSection (I := 𝓘(ℝ, E n)) (M := M)),
       ContDiffOn ℝ ∞ (chartTensorField (site.chart s) T) (site.chart s).target →
       closure {x : M | T x ≠ 0} ⊆ site.window s →
@@ -2659,7 +2665,7 @@ theorem execute_transport_band_on_partition
         ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
           (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step)), Fin L_at
     ∃ (W : MixedPhysicalWeight Reg n M) (cover : MixedPrimaryCover live W)
-      (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid site phase wave r_stage m_grade
+      (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid ({ site with demand := T_dem }) phase wave r_stage m_grade
         rawRates rawCost W V_aux Z_aux 0)
       (eW : Fin W.weight.count ≃ Idx),
       W.weight.mean = 0 ∧
@@ -2727,7 +2733,7 @@ theorem execute_transport_band_on_partition
       (by rw [closure_ball _ (by positivity)]; exact closedBall_subset_ball (by linarith [w.property]))
       isCompact_closure ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
       (tsupport (guard i)) (hGuardComp i) (hPartSpec.2.2.2.2.2.2.2.1 i)
-      J_neu N_geo hJneuNgeo w w w_big hwwbig hwwbig hw1 hWbigLe (hPaidRow i) hBrow0 hIrow0 hcG hG₀ hEsyn0
+      J_neu N_geo hJneuNgeo w w hw1 hwLe hwLe (hPaidRow i) hBrow0 hIrow0 hcG hG₀ hEsyn0
       (fun z hz => hGram (own i.val) z (hWinObs i (hBall8Win i hz)))
       (fun m hm z hz => hPosG (own i.val) m hm z (hWinObs i (hBall8Win i hz)))
       (hSynPrice (own i.val))
@@ -3044,50 +3050,63 @@ theorem execute_transport_band_on_partition
         dsimp only [FixedGaussianMaterial.body]; rw [hBoCut, hBoCtr, hBoW]; rfl
       rw [hCh, hBd]
     rw [hEqF]; exact hOcc b z hz
-  exact solve_singleBand_transport_primary_and_mean (q := q) j_grid β_grid basis_grid
-    site phase wave r_stage m_grade par rawRates rawCost V_aux Z_aux
-    χ M_ξ hMξ w d r_step ν
-    (fun i => own i.val) (fun i => (R i.val).packet.count) n O (fun _ => isOpen_ball) hOobs
-    (fun i => (R i.val).center) (7 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
-    guard B_g hBg0 hPartSpec.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.2.1
-    hPartSpec.2.2.2.2.2.2.2.2.2.1 partSq B_p hBp0 hPartSpec.1 hPartSpec.2.1 hPartSpec.2.2.1
-    hPartSpec.2.2.2.1 hPartSpec.2.2.2.2.1 (fun _ => criticalDim n - n) D_at
-    (fun _ => rfl) (fun _ => rfl) raw_sub
-    (fun i a => (ContinuousLinearMap.proj (R := ℝ) a).comp_contDiffOn
-      (ContinuousLinearMap.fst ℝ _ _ |>.comp_contDiffOn (hRawSm i)))
-    hRawAnnSub hw1 hdw hrd hd1 hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
-    K J_obs J_neu N_Y m_prim Q_ord hK hObsLeNeu hObsOrd hNY
-    hPartSpec.2.2.2.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.1
-    C_wt C_gram C_off C_resp hCwt0 hCgram0 hCoff0 hCresp0
-    (fun i => (hMeanRoom i).1) (fun i => (hMeanRoom i).2.1) (fun i => (hMeanRoom i).2.2.1)
-    (fun i => (hMeanRoom i).2.2.2.1) (fun i => (hMeanRoom i).2.2.2.2.1)
-    ‖normalMeanStressReader j₀‖ ‖integerFeedbackStressRead j₀‖ (norm_nonneg _) (norm_nonneg _)
-    (fun i => by change ‖normalMeanStressReader (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
-    (fun i => by change ‖integerFeedbackStressRead (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
-    C_scale B_demand hCscale0 hBdem0 hDemandSm hDemandJet
-    (fun i x hx a m_sq hm0 hm1 H hH => (hMeanRoom i).2.2.2.2.2 m_sq hm0 hm1 x hx a H hH)
-    Φ_cut_chart (fun i => (hContTr i).1) (fun i => (hContTr i).2.1) (fun i => (hContTr i).2.2.1)
-    hPartSpec.2.2.2.2.2.2.2.2.2.2.2.1 (fun i s_i hs => ((hContTr i).2.2.2.1 s_i hs).contDiffOn)
-    (fun i => (hContTr i).2.2.2.2.1) C_room θ_eff
-    (by dsimp only [C_room]; positivity) (by dsimp only [θ_eff, θ_tr]; positivity) hPhiDiff
-    C_ov hCov0 hOverlapPrice_j (physicalMaterialOverlap (n := n) M L) (physicalMaterialOverlap (n := n) M L)
-    hPartSpec.2.2.2.2.2.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.2.2.2.2.2.2
-    hContr hPosCap hCsqrt0
-    (fun i σ hσSm hσJ hσP => hSqrtPrice i σ hσSm ⟨hσJ.1.trans hBσCap, fun k' hk' x hx => (hσJ.2 k' hk' x hx).trans hBσCap⟩ hσP)
-    baseCost B_pos hBpos hBposAt L_at B_outer
-    (fun i a m l => ⟨hBoSrc i a m l, hBoCtr i a m l, hBoW i a m l, by rw [hBoFreq]; exact hRefFreqBd i a m l, hBoCut i a m l⟩)
-    P_prof_tot hPlacedProf C_att_tot
-    (fun N_att P_mom hNQ => add_nonneg (hCattPos N_att P_mom).le (hCenv0 (N_att + 1) hNQ P_mom))
-    hPlacedAtt (fun i a m l => (rule i a m).weight l)
-    (fun i a m l => ((rule i a m).positive l).le)
-    (fun i a m l => (Finset.single_le_sum (fun l' _ => ((rule i a m).positive l').le) (Finset.mem_univ l)).trans_eq (rule i a m).total)
-    (fun i a m l => by
-      dsimp only [FixedGaussianMaterial.body]; rw [hBoCut, hBoCtr, hBoW]; exact hAtomInQ i m)
-    (err_quad + err_diff) (add_nonneg hErrQuadNN hErrDiffNN) hRoomQuadTot
-    keyOf hKeyInj keyOwner keyCenter keyScale hPhaseOuter countRate hOccOuter hStepRatio
-    S_ord ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (by positivity)⟩ E_str
-    (fun i a m l => hBoProj i a m l) hRatio B_mean_hi τ
-    hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
+  let site_dem : MixedPhysicalSite Reg L n M := { site with demand := T_dem }
+  let B_outer_dem (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :
+      FixedGaussianMaterial site_dem :=
+    let B := B_outer i a m l
+    ⟨B.source, B.center, B.width, B.frequency, B.cutoff, B.regular, B.compact,
+      B.cosine, B.sine, B.cosine_regular, B.sine_regular, B.target, B.window⟩
+  obtain ⟨W, cover_d, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
+      hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩ :=
+    solve_singleBand_transport_primary_and_mean (q := q) j_grid β_grid basis_grid
+      site_dem phase wave r_stage m_grade par rawRates rawCost V_aux Z_aux
+      χ M_ξ hMξ w d r_step ν
+      (fun i => own i.val) (fun i => (R i.val).packet.count) n O (fun _ => isOpen_ball) hOobs
+      (fun i => (R i.val).center) (7 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
+      guard B_g hBg0 hPartSpec.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.2.1
+      hPartSpec.2.2.2.2.2.2.2.2.2.1 partSq B_p hBp0 hPartSpec.1 hPartSpec.2.1 hPartSpec.2.2.1
+      hPartSpec.2.2.2.1 hPartSpec.2.2.2.2.1 (fun _ => criticalDim n - n) D_at
+      (fun _ => rfl) (fun _ => rfl) raw_sub
+      (fun i a => (ContinuousLinearMap.proj (R := ℝ) a).comp_contDiffOn
+        (ContinuousLinearMap.fst ℝ _ _ |>.comp_contDiffOn (hRawSm i)))
+      hRawAnnSub hw1 hdw hrd hd1 hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
+      K J_obs J_neu N_Y m_prim Q_ord hK hObsLeNeu hObsOrd hNY
+      hPartSpec.2.2.2.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.1
+      C_wt C_gram C_off C_resp hCwt0 hCgram0 hCoff0 hCresp0
+      (fun i => (hMeanRoom i).1) (fun i => (hMeanRoom i).2.1) (fun i => (hMeanRoom i).2.2.1)
+      (fun i => (hMeanRoom i).2.2.2.1) (fun i => (hMeanRoom i).2.2.2.2.1)
+      ‖normalMeanStressReader j₀‖ ‖integerFeedbackStressRead j₀‖ (norm_nonneg _) (norm_nonneg _)
+      (fun i => by change ‖normalMeanStressReader (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
+      (fun i => by change ‖integerFeedbackStressRead (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
+      C_scale B_demand hCscale0 hBdem0 hDemandSm hDemandJet
+      (fun i x hx a m_sq hm0 hm1 H hH => (hMeanRoom i).2.2.2.2.2 m_sq hm0 hm1 x hx a H hH)
+      Φ_cut_chart (fun i => (hContTr i).1) (fun i => (hContTr i).2.1) (fun i => (hContTr i).2.2.1)
+      hPartSpec.2.2.2.2.2.2.2.2.2.2.2.1 (fun i s_i hs => ((hContTr i).2.2.2.1 s_i hs).contDiffOn)
+      (fun i => (hContTr i).2.2.2.2.1) C_room θ_eff
+      (by dsimp only [C_room]; positivity) (by dsimp only [θ_eff, θ_tr]; positivity) hPhiDiff
+      C_ov hCov0 hOverlapPrice_j (physicalMaterialOverlap (n := n) M L) (physicalMaterialOverlap (n := n) M L)
+      hPartSpec.2.2.2.2.2.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.2.2.2.2.2.2
+      hContr hPosCap hCsqrt0
+      (fun i σ hσSm hσJ hσP => hSqrtPrice i σ hσSm ⟨hσJ.1.trans hBσCap, fun k' hk' x hx => (hσJ.2 k' hk' x hx).trans hBσCap⟩ hσP)
+      baseCost B_pos hBpos hBposAt L_at B_outer_dem
+      (fun i a m l => ⟨hBoSrc i a m l, hBoCtr i a m l, hBoW i a m l, by rw [hBoFreq]; exact hRefFreqBd i a m l, hBoCut i a m l⟩)
+      P_prof_tot hPlacedProf C_att_tot
+      (fun N_att P_mom hNQ => add_nonneg (hCattPos N_att P_mom).le (hCenv0 (N_att + 1) hNQ P_mom))
+      hPlacedAtt (fun i a m l => (rule i a m).weight l)
+      (fun i a m l => ((rule i a m).positive l).le)
+      (fun i a m l => (Finset.single_le_sum (fun l' _ => ((rule i a m).positive l').le) (Finset.mem_univ l)).trans_eq (rule i a m).total)
+      (fun i a m l => by
+        dsimp only [B_outer_dem, FixedGaussianMaterial.body]; rw [hBoCut, hBoCtr, hBoW]; exact hAtomInQ i m)
+      (err_quad + err_diff) (add_nonneg hErrQuadNN hErrDiffNN) hRoomQuadTot
+      keyOf hKeyInj keyOwner keyCenter keyScale hPhaseOuter countRate hOccOuter hStepRatio
+      S_ord ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (by positivity)⟩ E_str
+      (fun i a m l => hBoProj i a m l) hRatio B_mean_hi τ
+      hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
+  let cover : MixedPrimaryCover live W :=
+    ⟨cover_d.source, cover_d.body, cover_d.primary, cover_d.closed, cover_d.realBody,
+      cover_d.imagBody, cover_d.label, cover_d.countRate, cover_d.loss, cover_d.count⟩
+  exact ⟨W, cover, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
+    hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩
 
 end GenericBandExecutor
 
