@@ -204,7 +204,7 @@ theorem exists_canonicalCarrierRightInverse_jet_bound {E_dom : Type*}
     ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun z => by
       rw [one_mul]; refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg z) fun v => ?_
       change ‖EuclideanSpace.single i (z * v k)‖ ≤ ‖z‖ * ‖v‖
-      rw [EuclideanSpace.norm_single, norm_mul]
+      rw [show ‖EuclideanSpace.single i (z * v k)‖ = ‖z * v k‖ by simp [EuclideanSpace.single, PiLp.norm_single], norm_mul]
       exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le v k) (norm_nonneg z)
   have hOpEq (x : E_dom) : cokGramOp (M x) (L x) =
       ∑ ik : Fin n × Fin n, basisCLM ik.1 ik.2 (carrierCokernelGram (M x) (L x) ik.1 ik.2) := by
@@ -248,7 +248,7 @@ theorem exists_canonicalCarrierRightInverse_jet_bound {E_dom : Type*}
         (ContinuousLinearMap.apply ℝ (EuclideanSpace ℂ (Fin n)) (EuclideanSpace.single k (1 : ℂ)))
     have hReadNorm : ‖readRK‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun T => by
       rw [one_mul]
-      exact (PiLp.norm_apply_le _ r).trans ((T.le_opNorm _).trans (by simp [EuclideanSpace.norm_single]))
+      exact (PiLp.norm_apply_le _ r).trans ((T.le_opNorm _).trans (by simp [EuclideanSpace.single, PiLp.norm_single]))
     have hJ : JetBudget K w Ω Ω (fun x => (cokGramOp (M x) (L x)).inverse) M_inv :=
       ⟨hInvSm.of_le (by simp), hInvWJB⟩
     have h1 := jetBudget_increase (jetBudget_clm opΩ Subset.rfl readRK hJ)
@@ -550,7 +550,8 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       calc
         ‖evL‖ ≤ ‖Complex.ofRealCLM‖ * (‖(basis.coord a).toContinuousLinearMap‖ * ‖graph.coordinates‖) :=
           (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _))
-        _ ≤ 1 * (1 * M_P) := mul_le_mul (by rw [Complex.ofRealCLM_norm])
+        _ ≤ 1 * (1 * M_P) := mul_le_mul
+            (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => by simp [Complex.norm_real])
             (mul_le_mul (hCoordNorm a) hCoordOp (norm_nonneg _) zero_le_one) (by positivity) zero_le_one
         _ = M_P := by ring
     refine ⟨jetBudget_increase (jetBudget_clm opΩu Subset.rfl evL (hLlSpec r).2.1) (mul_le_mul_of_nonneg_right hEvNorm (zero_le_one.trans hLhx)),
@@ -698,8 +699,10 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
     have hReal := jetBudget_congr opΩu Subset.rfl
       (jetBudget_increase h0 ((hMrtMax ⟨(r, c), rfl⟩).trans (le_max_right 1 _))) fun q hq => by
         dsimp only [H_sym, hxRaw]; rw [hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
+    have hOfRNorm : ‖Complex.ofRealCLM‖ ≤ 1 :=
+      ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => by simp [Complex.norm_real]
     have hC := jetBudget_increase (jetBudget_clm opΩu Subset.rfl Complex.ofRealCLM hReal)
-      (by rw [Complex.ofRealCLM_norm, one_mul])
+      ((mul_le_mul_of_nonneg_right hOfRNorm hReal.2.1).trans_eq (one_mul _))
     refine ⟨hC, fun d' hd1 hdQ q hq => ?_⟩
     obtain ⟨m', rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.pos_iff_ne_zero.mp hd1)
     have hFdRt := jetBudget_increase (hMdrtSpec (r, c) opΩu Subset.rfl hRawW hHXMem hHXSm hHXJet)
@@ -724,9 +727,9 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       rw [hG1.fderiv_eq]
       exact fderiv_comp q' (((hRootSm r c).contDiffAt (hWhxOpen.mem_nhds (hRawW hq'))).differentiableAt (by simp))
         ((hHXSm.contDiffAt (opΩu.mem_nhds hq')).differentiableAt (by simp))
-    have hOfR := Complex.ofRealCLM.norm_iteratedFDeriv_comp_left
-      ((hReal.1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)) (n := m' + 1) le_rfl
-    rw [Complex.ofRealCLM_norm, one_mul] at hOfR
+    have hOfR := (Complex.ofRealCLM.norm_iteratedFDeriv_comp_left
+      ((hReal.1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)) (n := m' + 1) le_rfl).trans
+      ((mul_le_mul_of_nonneg_right hOfRNorm (norm_nonneg _)).trans_eq (one_mul _))
     refine hOfR.trans ?_
     rw [← norm_iteratedFDeriv_fderiv, (hGerm.iteratedFDeriv ℝ m').eq_of_nhds]
     have hB := hComp.2.2 m' le_rfl q hq
@@ -829,7 +832,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ((ContinuousLinearMap.id ℂ ℂ).smulRight (EuclideanSpace.single ic (1 : ℂ))).restrictScalars ℝ
     have hInjNorm (ic : Fin n × Fin 2) : ‖inj ic‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun z => by
       rw [one_mul]; change ‖z • EuclideanSpace.single ic (1 : ℂ)‖ ≤ ‖z‖
-      rw [norm_smul, EuclideanSpace.norm_single, norm_one, mul_one]
+      rw [norm_smul, show ‖EuclideanSpace.single ic (1 : ℂ)‖ = 1 by simp [EuclideanSpace.single, PiLp.norm_single], mul_one]
     have hEqU : U_vec = fun q' => ∑ ic : Fin n × Fin 2, inj ic (U (c₀ + (b : ℝ) • q'.1, q'.2) ic.1 ic.2) := by
       funext q'; ext ic; simp [U_vec, inj, Finset.sum_apply, EuclideanSpace.single_apply]
     rw [hEqU, iteratedFDeriv_fun_sum_apply (fun ic _ =>

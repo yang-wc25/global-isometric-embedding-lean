@@ -511,9 +511,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
   subst hnormal
-  let j_p : Fin P_old.count := labels.symm j_r
-  have hj_eq : labels j_p = j_r := labels.apply_symm_apply j_r
-  subst hj_eq
+  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
   obtain ⟨change, hch_mem, hch_eq⟩ := hReadings j_p
   obtain ⟨_, _, _, hratio_whole, _⟩ := hfields j_p
   have hBasisP : P_old.basis = eb := menu.basis_eq
@@ -580,12 +578,11 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     have hmet_z : R.normal.metric z₀ = met := congrFun R.metric_eq z₀
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (P_old.samplingRadius • t_cell) := by
       have hsm : P_old.samplingRadius • t_cell =
-          castMarkSource (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
+          matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
         dsimp only [t_cell, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        cases menu.arity_eq j_p
-        rfl
+        rw [map_smul]
       rw [hsm]
-      exact castMarkSource_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+      exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
     have hold_eq : (P_old.original j_p).physicalPairAtShift z₀ (P_old.samplingRadius • plane_u.1) =
         fz.physicalPairAtShift (registry := book) (N := R.normal) z₀ (P_old.samplingRadius • t_cell) :=
       heq_apply_eq' (menu.arity_eq j_p) (menu.pair_eq j_p z₀ hmet_z) hshift_heq
@@ -623,7 +620,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
         (hclose z₀ (hwindow ▸ hz₀)).le
       obtain ⟨paid⟩ := receipt.1
       have hinto : z₀ ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hz₀)).2 j_p
-      obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := (paid.box j_p).2.2 z₀ hinto |>.1
+      obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := ((paid.box j_p).2.2 z₀ hinto).1
       have hpt_g : pt ∈ cell.guard := (hfib P_old.samplingRadius P_old.radius_pos
         (hScaleLe.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1))).1 ht_mem
       exact (hph pt hpt_g).1
@@ -860,12 +857,19 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
     obtain ⟨pack, hNodeEq⟩ := hPack x hxU
     exact ⟨pack, fun s => (hxEq s).trans (congrArg φ (congrFun hNodeEq.symm s))⟩
 
+private lemma castMarkSource_mem_nativeRadialBodies {Host : Type*} {s : Host} {d l : ℕ}
+    (hEq : d + 1 = l) {u : NativeMarkSource 96 (d + 1)}
+    (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall d)) :
+    castMarkSource hEq u ∈
+      nativeRadialBodies (fun (_ : Host) k => nativeSamplingUnitBall k) s l := by
+  cases hEq; exact hu
+
 private lemma sheet_failure_eq_cast {Host : Type*} {s : Host} {d l : ℕ} (hEq : d + 1 = l)
     (f : nativeRadialBodies (fun (_ : Host) k => nativeSamplingUnitBall k) s l → ℝ) (ε₀ : ℝ) :
     compactMaterialHaar (nativeRadialBody (nativeSamplingUnitBall d))
       (nativeRadialLaw (volume : Measure (NativeMarkSource 96 d)))
       (spectralFailure (fun u : nativeRadialBody (nativeSamplingUnitBall d) =>
-        f ⟨castMarkSource hEq u.val, by cases hEq; exact u.property⟩) ε₀) =
+        f ⟨castMarkSource hEq u.val, castMarkSource_mem_nativeRadialBodies hEq u.property⟩) ε₀) =
     compactMaterialHaar (nativeRadialBodies (fun (_ : Host) k => nativeSamplingUnitBall k) s l)
       (nativeRadialLaws (fun (_ : Host) k => (volume : Measure (NativeMarkSource 96 k))) s l)
       (spectralFailure f ε₀) := by
@@ -928,7 +932,7 @@ theorem room_sheet_failure_bound_on_unitBall
             (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet j) (R.packet.arity j) :=
-      fun u => ⟨castMarkSource hj u.val, by cases hj; exact u.property⟩
+      fun u => ⟨castMarkSource hj u.val, castMarkSource_mem_nativeRadialBodies hj u.property⟩
     compactMaterialHaar K (nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j))))
       (spectralFailure (fun u : K => R.packet.fieldRatio j z₀ (θOf u)) ε₀) ≤
       ENNReal.ofReal (bank.ordinaryRatioBudget * ε₀ / a) := by

@@ -735,7 +735,7 @@ theorem exists_threeStage_weighted_solves_and_caps
       (hMono.2.2.2.2.trans (by linarith only [hGe1.2.2])) grade_hi_2 0 hgr2
       floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
       hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0
-      P₁_hi P_V2_hi P_Z2_hi hCU (le_max_of_le_left hCY0) (le_max_of_le_left hCZ0)
+      P₁_hi P_V2_hi P_Z2_hi hCU (le_max_of_le_left (b := C_P0) hCY0) (le_max_of_le_left (b := C_R) hCZ0)
   have hSame := twoTier_same_sampling_eq (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hSampPar : twoTierSampling (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P = par :=
     twoBandStageAPar_eq_twoTierSampling q j dual basis atlas win stage dv c_exp rawRates cost₁ extra₀ extra₁ C_P

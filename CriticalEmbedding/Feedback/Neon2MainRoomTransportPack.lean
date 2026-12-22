@@ -731,8 +731,8 @@ theorem room_sheet_homotopy_and_projection
           («D».stress.symm (symmetricSquareProduct (E n) (eb r_i) (eb c_j))) := by
       simpa only [rowsU, gradeU, hDj] using hIntEq
     rw [hIntEq', mul_one]
-    have hRawEq := rawGroundColumn_eq_primaryIntegrand «D» z (hObigSub hzBig) (ξ (z, p)) (bRight (z, p)) (H (z, p))
-    rw [hDj, hMetEq z hzBig] at hRawEq
+    have hRawEq := rawGroundColumn_eq_primaryIntegrand «D» met z (hMetEq z hzBig) (ξ (z, p)) (bRight (z, p)) (H (z, p))
+    rw [hDj] at hRawEq
     change «D».primaryIntegrand z _ («D».stress.symm (symmetricSquareProduct (E n) (eb r_i) (eb c_j))) =
       (rawGroundColumn j₀ met («D».frame z) («D».row z) (ξ (z, p)) (bRight (z, p)) (H (z, p)))
         («D».stress.symm (symmetricSquareProduct (E n) (eb r_i) (eb c_j)))
@@ -766,7 +766,8 @@ theorem room_sheet_homotopy_and_projection
     let basisZ : Module.Basis (Fin n) ℝ («D».row z).ker := nativeGraphFrame «D» graph basis z hzBig
     have hDimZ : Module.finrank ℝ («D».row z).ker = n := by
       have hr := («D».row z).toLinearMap.finrank_range_add_finrank_ker
-      rw [LinearMap.range_eq_top.mpr («D».onto z (hObigSub hzBig)), finrank_top] at hr
+      rw [LinearMap.range_eq_top.mpr («D».onto z (hObigSub hzBig)), finrank_top, hDimS, finrank_euclideanSpace_fin] at hr
+      change Module.finrank ℝ («D».row z).ker = n
       omega
     have hCoordBdZ (a : Fin n) : ‖(basisZ.coord a).toContinuousLinearMap‖ ≤ 1 + K_reader * R_row := by
       refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -1690,8 +1691,8 @@ theorem room_subBall_transport_pack_of_trace
           ext a' r'
           simp only [phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply,
             Matrix.conjTranspose_apply, Complex.real_smul, star_mul', Complex.star_def,
-            Complex.conj_ofReal, smul_eq_mul, Finset.mul_sum]
-          rw [mul_sub, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum, Finset.mul_sum]
+            Complex.conj_ofReal, smul_eq_mul]
+          simp only [mul_sub, Finset.mul_sum]
           congr 1 <;> refine Finset.sum_congr rfl fun x _ => by ring
         rw [hGramId]; simpa only [ptOf, bRightOf, lLeftOf, hLs] using hG
       · intro u₁ hu₁ v₁ hv₁

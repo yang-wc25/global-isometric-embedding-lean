@@ -194,6 +194,7 @@ private theorem roomPosWeight_smooth (count d_ker : ℕ) (hPos : 0 < count) (j :
     (fun κ hκ => hκ)
   exact (((roomVec_smooth (V := V) count d_ker j).contDiffOn).inner ℝ hRoot).exp
 
+omit [FiniteDimensional ℝ V] in
 private theorem roomGramMap_smooth (count d_ker : ℕ) (hPos : 0 < count) (j : Fin count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomGramMap κ j) (roomSignedSet V count d_ker) := by
   let W := roomSignedSet V count d_ker
@@ -224,13 +225,14 @@ private theorem roomOffsetMean_smooth (count d_ker : ℕ) (hPos : 0 < count) :
   refine ContDiffOn.sum fun j _ => (roomPosWeight_smooth (V := V) count d_ker hPos j).smul ?_
   exact (contDiff_pi.mp contDiff_fst j).contDiffOn
 
+omit [FiniteDimensional ℝ V] in
 private theorem roomRespMean_smooth (count d_ker : ℕ) (hPos : 0 < count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomRespMean κ) (roomSignedSet V count d_ker) := by
   unfold roomRespMean
   refine (ContDiffOn.sum fun j _ => ?_).sub contDiffOn_const
   have hCol : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => κ.1 j) (roomSignedSet V count d_ker) :=
     (contDiff_pi.mp contDiff_fst j).contDiffOn
-  exact ((((ContinuousLinearMap.smulRightL ℝ V V).toLinearMap.toContinuousLinearMap).contDiff.comp_contDiffOn
+  exact (((ContinuousLinearMap.smulRightL ℝ V V).contDiff.comp_contDiffOn
     (roomGramMap_smooth (V := V) count d_ker hPos j)).clm_apply hCol).congr fun _ _ =>
       ContinuousLinearMap.ext fun _ => rfl
 

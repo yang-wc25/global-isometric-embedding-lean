@@ -118,10 +118,10 @@ private lemma jetBudget_prodMk {E_dom V₁ V₂ : Type*}
       max ‖iteratedFDeriv ℝ k f₁ x‖ ‖iteratedFDeriv ℝ k f₂ x‖ := by
     refine ContinuousMultilinearMap.opNorm_le_bound _ (by positivity) fun m => ?_
     have hE1 : (iteratedFDeriv ℝ k (fun y => (f₁ y, f₂ y)) x m).1 = iteratedFDeriv ℝ k f₁ x m := by
-      have hC := (ContinuousLinearMap.fst ℝ V₁ V₂).iteratedFDeriv_comp_left hAt (i := k)
+      have hC := (ContinuousLinearMap.fst ℝ V₁ V₂).iteratedFDeriv_comp_left hAt (i := k) le_rfl
       exact (congrArg (fun M : E_dom [×k]→L[ℝ] V₁ => M m) hC).symm
     have hE2 : (iteratedFDeriv ℝ k (fun y => (f₁ y, f₂ y)) x m).2 = iteratedFDeriv ℝ k f₂ x m := by
-      have hC := (ContinuousLinearMap.snd ℝ V₁ V₂).iteratedFDeriv_comp_left hAt (i := k)
+      have hC := (ContinuousLinearMap.snd ℝ V₁ V₂).iteratedFDeriv_comp_left hAt (i := k) le_rfl
       exact (congrArg (fun M : E_dom [×k]→L[ℝ] V₂ => M m) hC).symm
     rw [Prod.norm_def, hE1, hE2]
     exact max_le
@@ -153,7 +153,7 @@ private lemma jetBudget_pi {E_dom V : Type*} {I : Type*} [Fintype I]
       (Finset.prod_nonneg fun _ _ => norm_nonneg _))]
     intro i
     have hEi : (iteratedFDeriv ℝ k (fun y j => f j y) x m) i = iteratedFDeriv ℝ k (f i) x m := by
-      have hC := (ContinuousLinearMap.proj (R := ℝ) i : (I → V) →L[ℝ] V).iteratedFDeriv_comp_left hAt (i := k)
+      have hC := (ContinuousLinearMap.proj (R := ℝ) i : (I → V) →L[ℝ] V).iteratedFDeriv_comp_left hAt (i := k) le_rfl
       exact (congrArg (fun M : E_dom [×k]→L[ℝ] V => M m) hC).symm
     rw [hEi]
     have hBi : ‖iteratedFDeriv ℝ k (f i) x‖ ≤ M / (w : ℝ) ^ k :=
@@ -271,7 +271,7 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
     have hAtShift : ContDiffAt ℝ j (fun w : E n × Ang => f (q₀ + w)) (L_x 0) := by
       rw [map_zero]
       exact hAt.comp 0 (by simpa only [add_zero] using (contDiff_const.add contDiff_id).contDiffAt)
-    rw [L_x.iteratedFDeriv_comp_right hAtShift (0 : E n) (i := j), map_zero,
+    rw [L_x.iteratedFDeriv_comp_right hAtShift (0 : E n) (i := j) le_rfl, map_zero,
       iteratedFDeriv_comp_add_left, add_zero]
   rw [hD0, hCLM]
   have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
@@ -822,7 +822,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
     have hAt : ContDiffAt ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (swapCLM (p, u)) :=
       (h1.1.contDiffAt (opΩu'.mem_nhds hMem)).of_le (by exact_mod_cast hqData)
     change ‖iteratedFDeriv ℝ q ((fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) ∘ swapCLM) (p, u)‖ ≤ L_loc
-    rw [swapCLM.iteratedFDeriv_comp_right hAt (p, u) (i := q)]
+    rw [swapCLM.iteratedFDeriv_comp_right hAt (p, u) (i := q) le_rfl]
     have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
       (iteratedFDeriv ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (u, p))
       (fun _ : Fin q => swapCLM)
