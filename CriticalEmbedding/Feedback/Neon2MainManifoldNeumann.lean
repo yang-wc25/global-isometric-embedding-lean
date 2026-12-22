@@ -279,7 +279,7 @@ theorem manifold_guarded_neumann_solve
       WeightedJetBound (J_out + 1) w (O i) (s_lin i a) (2 * C_S * B₀) := by
     refine ⟨by positivity, fun j hj x hx => ?_⟩
     have hSumD : iteratedFDeriv ℝ j (s_lin i a) x = ∑ k : Fin K, iteratedFDeriv ℝ j (s_k k i a) x :=
-      iteratedFDeriv_sum fun k _ => ((hsKSm k i a).contDiffAt ((opO i).mem_nhds hx)).of_le (by simp)
+      iteratedFDeriv_fun_sum_apply fun k _ => ((hsKSm k i a).contDiffAt ((opO i).mem_nhds hx)).of_le (by simp)
     rw [hSumD]
     calc
       (w : ℝ) ^ j * ‖∑ k : Fin K, iteratedFDeriv ℝ j (s_k k i a) x‖

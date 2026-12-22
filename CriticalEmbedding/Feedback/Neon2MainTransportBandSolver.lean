@@ -441,7 +441,7 @@ theorem multiRoom_window_tensor_overlap_bound
   have hSumEq : (∑ i : R_idx, chartTensorField (site.chart b) (T_room i)) =
       fun y => ∑ i : R_idx, chartTensorField (site.chart b) (T_room i) y := by
     funext y; simp [Finset.sum_apply]
-  rw [hSumEq, iteratedFDeriv_sum (fun i _ => hReg i)]
+  rw [hSumEq, iteratedFDeriv_fun_sum_apply (fun i _ => hReg i)]
   let active := Finset.univ.filter (fun i : R_idx => (site.chart b).symm z ∈ S_room i)
   have hDrop : ∑ i : R_idx, iteratedFDeriv ℝ j (chartTensorField (site.chart b) (T_room i)) z =
       ∑ i ∈ active, iteratedFDeriv ℝ j (chartTensorField (site.chart b) (T_room i)) z := by
