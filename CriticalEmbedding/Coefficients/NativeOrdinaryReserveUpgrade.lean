@@ -100,9 +100,7 @@ theorem ordinaryReserveWitness_map_and_moving
       selected tables (fun v g => (P₀ v ∧ g) ∧ P₁ v)) := by
   exact Nonempty.elim paid fun w₀ =>
     ⟨OrdinaryReserveWitness.map_test W C cot nat polar squareRead plane p u τ sign r₀ selected
-      w₀ fun y hy => by
-      have ⟨hP₀, _, hp₁, hpos, _, _, _, _, hsur⟩ := hy
-      exact ⟨hy, hstep (w₀.ψ y) hP₀ hp₁ hpos hsur⟩⟩
+      w₀ fun y hy => ⟨hy, hstep (w₀.ψ y) hy.1 hy.2.2.1 hy.2.2.2.1 hy.2.2.2.2.2.2.2.2⟩⟩
 
 omit [FiniteDimensional ℝ E₀] in
 theorem ordinaryReserveWitness_extract_moving_rows
