@@ -10,7 +10,7 @@ set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 340000
 set_option synthInstance.maxSize 4096
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -84,11 +84,6 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section ReadCoordinates
-attribute [local irreducible] MaterialKernelPatch.cubicCompression
-  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
-  MaterialKernelPatch.cotangentReindex MaterialKernelPatch.openedReadTables
-  originalOpeningRiesz cubicKernelCoordinatesEquiv materialRawDecode
-  originalPolarRow Stress.referenceNormalSprayStressQuadratic
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
