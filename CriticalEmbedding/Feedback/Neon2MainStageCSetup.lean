@@ -55,7 +55,7 @@ open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
-open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure

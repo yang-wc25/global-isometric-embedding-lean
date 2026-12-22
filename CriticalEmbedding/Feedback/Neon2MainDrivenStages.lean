@@ -61,6 +61,7 @@ open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback
+open CriticalEmbedding.Feedback.PhysicalBand
 open CriticalEmbedding.Feedback.Neon2LeftRightPhases
 open CriticalEmbedding.Feedback.Neon2SingleLetterHarmonic
 open CriticalEmbedding.Feedback.Neon2DrivenHarmonicSolve
@@ -68,7 +69,7 @@ open CriticalEmbedding.Feedback.Neon2OrdinaryHermiteRows
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2StageSupportBridge
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
-open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2HighOrderAttenuationBridge
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
 open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
@@ -147,6 +148,56 @@ variable {«ι» M : Type*} {S : Type} {n q : ℕ}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
   [T2Space M] [CompactSpace M] [Fintype «ι»] [DecidableEq «ι»]
 
+private lemma attenuatedStage0RatePre_congr_cost
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (β : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n)))
+    (basis : Module.Basis (Fin n) ℝ (E n))
+    (atlas : BufferedScalarAtlas «ι» n M) (win : MixedPriceGeometry atlas)
+    (r m₀ : ℕ) (rawRates : Fin 3 → MixedInverseRates)
+    (K₁ K₂ : NativeGridSeedCosts)
+    (hDet : (K₁.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).det 0 =
+      (K₂.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).det 0)
+    (hCnt : (K₁.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).primaryCount =
+      (K₂.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).primaryCount)
+    (hMask : (K₁.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).mask 0 =
+      (K₂.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).mask 0)
+    (hPrim : (K₁.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).primary =
+      (K₂.physicalAtlasPrices atlas win.window win.closed win.inside r m₀).primary)
+    (R_harm : ℝ≥0) (N_Y : ℕ) (fixed₀_hi : ℝ≥0) (meanRate₀_hi R_U : ForcingSeedRate) :
+    attenuatedStage0RatePre (q := q) j β basis atlas win r m₀ rawRates
+      K₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U =
+    attenuatedStage0RatePre (q := q) j β basis atlas win r m₀ rawRates
+      K₂ R_harm N_Y fixed₀_hi meanRate₀_hi R_U := by
+  let depthₛ := nativeGridFeedbackDepth n r
+  let ratesₛ := fun s : Fin 3 => (rawRates s).buffered
+  let cutsₛ := nativeGridCountRate «ι» n
+  let p₁ := K₁.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+  let p₂ := K₂.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
+  have hBook0 :
+      (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ p₁ cutsₛ).1 0 =
+      (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ p₂ cutsₛ).1 0 := by
+    rw [prepaidGridBook_stage, prepaidGridBook_stage]
+    unfold foldedPhysicalSeedRate quarticGramSeedRate
+    have hSlot0 :
+        (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ p₁ cutsₛ).2 0 =
+        (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ p₂ cutsₛ).2 0 := hPrim
+    simp only [hMask, hSlot0]
+  unfold attenuatedStage0RatePre enlargedBand0HighOrderModeRatePre
+  dsimp only [Fin.castSucc_zero, Fin.val_zero]
+  change meanRate₀_hi.plus ((ForcingSeedRate.fixed _).times
+      (((enlargedHistoryCellRate «ι» n R_harm p₁.primaryCount).times
+        (band0HighOrderSingleRate ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ p₁ cutsₛ).1 0).positiveRate
+          N_Y fixed₀_hi twoBandDrivenGrowth)).plus
+        (mixedActiveSeedRate 2 p₁.primaryCount (ForcingSeedRate.fixed cutsₛ)
+          (highOrderMultiRate _ (subsetGermReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 0) N_Y depthₛ (p₁.det 0)).2.coefficient)))) =
+    meanRate₀_hi.plus ((ForcingSeedRate.fixed _).times
+      (((enlargedHistoryCellRate «ι» n R_harm p₂.primaryCount).times
+        (band0HighOrderSingleRate ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ p₂ cutsₛ).1 0).positiveRate
+          N_Y fixed₀_hi twoBandDrivenGrowth)).plus
+        (mixedActiveSeedRate 2 p₂.primaryCount (ForcingSeedRate.fixed cutsₛ)
+          (highOrderMultiRate _ (subsetGermReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 0) N_Y depthₛ (p₂.det 0)).2.coefficient))))
+  rw [hCnt, hBook0, hDet]
+
 /-- Exact definitional invariance of Stage-0's `attenuatedStage0RatePre` under `twoTierCost₁Padded`:
 `K₁p` differs from `cost₁` ONLY in `mean 1`, which Stage 0 never reads — so Stage-0's `P_Y_hi`
 is 100% independent of `extra₁`, `fixed₁_hi`, and `C_P`! -/
@@ -162,46 +213,10 @@ theorem attenuatedStage0RatePre_K1p_eq_cost1
       (twoTierCost₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P)
       R_harm N_Y fixed₀_hi meanRate₀_hi R_U =
     attenuatedStage0RatePre (q := q) j β basis atlas win r m₀ rawRates
-      cost₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U := by
-  let K₁p := twoTierCost₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P
-  let depthₛ := nativeGridFeedbackDepth n r
-  let ratesₛ := fun s : Fin 3 => (rawRates s).buffered
-  let cutsₛ := nativeGridCountRate «ι» n
-  let pK := K₁p.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
-  let pC := cost₁.physicalAtlasPrices atlas win.window win.closed win.inside r m₀
-  have hDet : pK.det 0 = pC.det 0 := rfl
-  have hCnt : pK.primaryCount = pC.primaryCount := rfl
-  have hMask : pK.mask 0 = pC.mask 0 := rfl
-  have hPrim : pK.primary = pC.primary := rfl
-  have hBook0 :
-      (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pK cutsₛ).1 0 =
-      (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pC cutsₛ).1 0 := by
-    rw [prepaidGridBook_stage, prepaidGridBook_stage]
-    unfold foldedPhysicalSeedRate quarticGramSeedRate
-    have hSlot0 :
-        (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pK cutsₛ).2 0 =
-        (prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pC cutsₛ).2 0 := hPrim
-    simp only [hMask, hSlot0]
-  unfold attenuatedStage0RatePre
-  dsimp only
-  change meanRate₀_hi.plus (enlargedBand0HighOrderModeRatePre (q := q) j β basis atlas win r m₀ rawRates K₁p 0 R_harm N_Y fixed₀_hi twoBandDrivenGrowth _) =
-    meanRate₀_hi.plus (enlargedBand0HighOrderModeRatePre (q := q) j β basis atlas win r m₀ rawRates cost₁ 0 R_harm N_Y fixed₀_hi twoBandDrivenGrowth _)
-  congr 1
-  unfold enlargedBand0HighOrderModeRatePre
-  dsimp only [Fin.castSucc_zero, Fin.val_zero]
-  change (ForcingSeedRate.fixed _).times
-      (((enlargedHistoryCellRate «ι» n R_harm pK.primaryCount).times
-        (band0HighOrderSingleRate ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pK cutsₛ).1 0).positiveRate
-          N_Y fixed₀_hi twoBandDrivenGrowth)).plus
-        (mixedActiveSeedRate 2 pK.primaryCount (ForcingSeedRate.fixed cutsₛ)
-          (highOrderMultiRate _ (subsetGermReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 0) N_Y depthₛ (pK.det 0)).2.coefficient))) =
-    (ForcingSeedRate.fixed _).times
-      (((enlargedHistoryCellRate «ι» n R_harm pC.primaryCount).times
-        (band0HighOrderSingleRate ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis m₀ depthₛ ratesₛ pC cutsₛ).1 0).positiveRate
-          N_Y fixed₀_hi twoBandDrivenGrowth)).plus
-        (mixedActiveSeedRate 2 pC.primaryCount (ForcingSeedRate.fixed cutsₛ)
-          (highOrderMultiRate _ (subsetGermReturn (κ := Reg) («ι» := «ι») (q := q) (M := M) j β basis (ratesₛ 0) N_Y depthₛ (pC.det 0)).2.coefficient)))
-  rw [hCnt, hBook0, hDet]
+      cost₁ R_harm N_Y fixed₀_hi meanRate₀_hi R_U :=
+  attenuatedStage0RatePre_congr_cost (q := q) j β basis atlas win r m₀ rawRates
+    (twoTierCost₁Padded (q := q) j β basis atlas win r m₀ rawRates cost₁ extra₀ extra₁ C_P)
+    cost₁ rfl rfl rfl rfl R_harm N_Y fixed₀_hi meanRate₀_hi R_U
 
 end Stage0NonCircularity
 
