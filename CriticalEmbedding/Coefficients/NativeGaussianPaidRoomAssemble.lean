@@ -102,7 +102,7 @@ open Lean Meta Elab Tactic in
 elab "diag_all" : tactic => do
   let gs ← getGoals
   logInfo m!"DIAG open goals count = {gs.length}"
-  let mut diffs : Array (String × MVarId × Expr × Expr) := #[]
+  let diffsRef ← IO.mkRef (#[] : Array (String × MVarId × Expr × Expr))
   let mut idx := 0
   for g in gs do
     let tag ← g.getTag
@@ -116,7 +116,7 @@ elab "diag_all" : tactic => do
           logInfo m!"SYNTAX {name}: EQ L={headTag args[1]!}"
         else
           logInfo m!"SYNTAX {name}: DIFF L={headTag args[1]!} R={headTag args[2]!}"
-          diffs := diffs.push (name, g, args[1]!, args[2]!)
+          diffsRef.modify (·.push (name, g, args[1]!, args[2]!))
       else if ty.isAppOfArity ``HEq 4 then
         let args := ty.getAppArgs
         let tyEq := args[0]! == args[2]!
@@ -125,11 +125,12 @@ elab "diag_all" : tactic => do
           logInfo m!"SYNTAX {name}: EQ L={headTag args[1]!}"
         else
           logInfo m!"SYNTAX {name}: DIFF(tyEq={tyEq},valEq={valEq}) L={headTag args[1]!} R={headTag args[3]!}"
-          if !tyEq then diffs := diffs.push (name ++ ".ty", g, args[0]!, args[2]!)
-          if !valEq then diffs := diffs.push (name ++ ".val", g, args[1]!, args[3]!)
+          if !tyEq then diffsRef.modify (·.push (name ++ ".ty", g, args[0]!, args[2]!))
+          if !valEq then diffsRef.modify (·.push (name ++ ".val", g, args[1]!, args[3]!))
       else
         logInfo m!"SYNTAX {name}: OTHER {headTag ty}"
     idx := idx + 1
+  let diffs ← diffsRef.get
   for (name, g, a, b) in diffs.reverse do
     g.withContext do
       testDefEqBounded name a b
