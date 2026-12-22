@@ -66,7 +66,11 @@ open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private local instance rtsDualNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) := inferInstance
+private local instance rtsDualSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance rtsFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rtsFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -1073,7 +1077,7 @@ private theorem room_sheet_cut_iteratedFDeriv_continuous {Θ σ : Type*}
       have hMc0 : 0 ≤ M_cut := le_max_left 0 M_cut0
       positivity
   rw [funext hCutIntEq]
-  exact continuous_const.smul (continuous_of_dominated
+  exact (continuous_const (y := ((d : ℝ) ^ n)⁻¹)).smul (continuous_of_dominated
     (bound := fun z : X => M_cut * Real.exp (-(1 : ℝ) * ‖z‖ ^ 2))
     (fun θ => (hCutContJoint.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
     (fun θ => ae_of_all _ fun z => hCutBd θ z)
@@ -1377,7 +1381,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
     obtain ⟨C_m, _, hCmPos, _, hSlotM, _⟩ :=
       univGrowingMenu_cutSlot_and_tail_price χ compactχ smoothχ plateauχ coord (fun _ => 0) powers
         M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd m k_tail
-    exact ⟨C_m, hCmPos, fun x y l hl => hSlotM r_i c_j (q_a 0 (key θ) x) (hqBox 0 ⟨le_rfl, zero_le_one⟩ (key θ) x) y l hl⟩
+    exact ⟨C_m, hCmPos.le, fun x y l hl => hSlotM r_i c_j (q_a 0 (key θ) x) (hqBox 0 ⟨le_rfl, zero_le_one⟩ (key θ) x) y l hl⟩
   have hgBound (θ : Θ) : WeightedJetBound J_max w univ (g_ang θ) B_entry :=
     hTrPrice (fun s x => q_a s (key θ) x)
       (hqSm.comp ((contDiff_fst.prodMk contDiff_const).prodMk contDiff_snd))
@@ -1403,7 +1407,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
           M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd k k_tail
       exact room_sheet_fullSlot_iteratedFDeriv_continuous key hKeyCont t htSm
         (U.fullSlot (eb r_i) (eb c_j)) (U.fullSlot_smooth (eb r_i) (eb c_j))
-        (fun p => q_a 0 p.1 p.2) hq0P c_pd hc_pd k u C_m hCmPos
+        (fun p => q_a 0 p.1 p.2) hq0P c_pd hc_pd k u C_m hCmPos.le
         (fun θ z y l hl => hSlotM r_i c_j (q_a 0 (key θ) z) (hqBox 0 ⟨le_rfl, zero_le_one⟩ (key θ) z) y l hl)
     exact (hCutCont.sub h0Cont).aestronglyMeasurable
   -- Average over `θ ∂μ` via `MaterialIntegralRows`

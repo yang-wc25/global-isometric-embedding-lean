@@ -319,6 +319,12 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp
     let preSubCLM : (S →L[ℝ] S) →L[ℝ] ((«D».row x₀).ker →L[ℝ] S) :=
       (ContinuousLinearMap.compL ℝ («D».row x₀).ker S S).flip («D».row x₀).ker.subtypeL
+    letI : NormedAddCommGroup (S →L[ℝ] S) := ContinuousLinearMap.toNormedAddCommGroup
+    letI : NormedSpace ℝ (S →L[ℝ] S) := ContinuousLinearMap.toNormedSpace
+    letI : NormedAddCommGroup ((«D».row x₀).ker →L[ℝ] S) := ContinuousLinearMap.toNormedAddCommGroup
+    letI : NormedSpace ℝ ((«D».row x₀).ker →L[ℝ] S) := ContinuousLinearMap.toNormedSpace
+    letI : NormedAddCommGroup ((S →L[ℝ] S) →L[ℝ] ((«D».row x₀).ker →L[ℝ] S)) :=
+      ContinuousLinearMap.toNormedAddCommGroup
     have hPreSubNorm : ‖preSubCLM‖ ≤ 1 :=
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun L =>
         (ContinuousLinearMap.opNorm_comp_le L _).trans
