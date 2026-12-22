@@ -33,10 +33,13 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 120000
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 400000
+set_option profiler true
+set_option profiler.threshold 500
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -149,6 +152,11 @@ private theorem compact_floor_and_pullback {X Y : Type*} [TopologicalSpace X] [T
   obtain ⟨c,hc,upper⟩ := high
   exact ⟨κ,c,hκ,hc,fun x hx => lower (ψ x) ⟨x,hx,rfl⟩,upper⟩
 
+attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.floorAt
+  MaterialKernelPatch.RawSignedProgram.gaussianProduct
+  MaterialKernelPatch.continuedGaussianTarget
+  MaterialKernelPatch.RawSignedProgram.region
+
 /-- The original signed and span floors survive a genuine chart pullback,
 with the derivative price for that very pullback, on its full compact core. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_and_floors
@@ -165,11 +173,14 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_an
         ‖iteratedFDeriv ℝ k (prog.gaussianProduct names basis coords i ∘ ψ) x‖≤price) ∧
       (∀ k,k≤order → ∀ x∈K,‖iteratedFDeriv ℝ k
         (P.continuedGaussianTarget b q a ha imm names basis coords prog.u prog.right prog.left ∘ ψ) x‖≤price) := by
-  have high := prog.compact_gaussian_pullback_jets names basis coords width spray hf hflag
+  obtain ⟨price, hprice, hprod, htarget⟩ := prog.compact_gaussian_pullback_jets names basis coords width spray hf hflag
     hsite hinner hsol gonto order ψ K V compact opened within smooth maps
-  exact compact_floor_and_pullback prog.region (fun w κ => ∃ hx : w.1∈P.rawSource,prog.floorAt w hx κ)
-    K ψ compact (smooth.continuousOn.mono within) (fun _ hx => maps (within hx))
-    (prog.compact_floors width spray hf hflag hsite) high
+  have inner : ψ '' K ⊆ prog.region := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact maps (within hx)
+  obtain ⟨κ, hκ, lower⟩ := prog.compact_floors width spray hf hflag hsite (ψ '' K)
+    (compact.image_of_continuousOn (smooth.continuousOn.mono within)) inner
+  exact ⟨κ, price, hκ, hprice, fun x hx => lower (ψ x) ⟨x, hx, rfl⟩, hprod, htarget⟩
 
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_pullback_prices_and_floors
 
