@@ -1,5 +1,71 @@
+import Lean
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
+
+open Lean Meta Elab Tactic in
+private def headTag (e : Expr) : String :=
+  match e.consumeMData.getAppFn.consumeMData with
+  | .const n _ => s!"{n}[{e.consumeMData.getAppNumArgs}]"
+  | .fvar _ => s!"fvar[{e.consumeMData.getAppNumArgs}]"
+  | .lam n _ _ _ => s!"lam({n})[{e.consumeMData.getAppNumArgs}]"
+  | .forallE n _ _ _ => s!"pi({n})[{e.consumeMData.getAppNumArgs}]"
+  | _ => "other"
+
+open Lean Meta Elab Tactic in
+private def runBoundedDefEq (label : String) (a b : Expr) : MetaM Unit := do
+  if a == b then
+    logInfo m!"CHECK {label}: SYNTACTIC_EQ {headTag a}"
+    return
+  logInfo m!"START {label}: L={headTag a} R={headTag b}"
+  let t0 ← IO.monoMsNow
+  let h0 ← IO.getNumHeartbeats
+  let ok ← withoutModifyingState do
+    withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 5000000 }) do
+      withTransparency .all do
+        isDefEq a b
+  let t1 ← IO.monoMsNow
+  let h1 ← IO.getNumHeartbeats
+  logInfo m!"DONE {label}: ok={ok} ({(h1 - h0) / 1000} khb, {t1 - t0} ms)"
+
+open Lean Meta Elab Tactic in
+elab "diag_apply_match " lbl:str t:tactic : tactic => do
+  let g0 ← getMainGoal
+  let origTy ← g0.withContext do instantiateMVars (← g0.getType)
+  evalTactic t
+  g0.withContext do
+    let val ← instantiateMVars (mkMVar g0)
+    let valTy ← inferType val
+    let oArgs := origTy.consumeMData.getAppArgs
+    let vArgs := valTy.consumeMData.getAppArgs
+    let s := lbl.getString
+    runBoundedDefEq (s ++ ".LHS.ty") vArgs[0]! oArgs[0]!
+    runBoundedDefEq (s ++ ".LHS.val") vArgs[1]! oArgs[1]!
+    runBoundedDefEq (s ++ ".RHS.ty") vArgs[2]! oArgs[2]!
+    runBoundedDefEq (s ++ ".RHS.val") vArgs[3]! oArgs[3]!
+
+open Lean Meta Elab Tactic in
+elab "diag_goals" : tactic => do
+  let gs ← getGoals
+  logInfo m!"DIAG_GOALS count={gs.length}"
+  let mut idx := 0
+  for g in gs do
+    let tag ← g.getTag
+    let name := s!"g{idx}:{tag}"
+    g.withContext do
+      let ty ← instantiateMVars (← g.getType)
+      let ty := ty.consumeMData
+      if ty.isAppOfArity ``Eq 3 then
+        let args := ty.getAppArgs
+        runBoundedDefEq name args[1]! args[2]!
+      else if ty.isAppOfArity ``HEq 4 then
+        let args := ty.getAppArgs
+        runBoundedDefEq (name ++ ".val") args[1]! args[3]!
+        runBoundedDefEq (name ++ ".ty") args[0]! args[2]!
+      else
+        logInfo m!"CHECK {name}: OTHER {headTag ty}"
+    idx := idx + 1
+  setGoals []
+  throwError "DIAG_7_DONE"
 
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
@@ -250,14 +316,20 @@ theorem paid_room_core_from_group_norms
       have hsrc := sp.2.1 t ht
       refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
       intro i
-      refine apply_dep_heq
-        (fun (p : Parameter × ChartSpace) (h : p ∈ P.rawSource) (x : (Cmp P q a ha imm).ker) =>
-          (P.nativeStressAtMark b p.1 p.2 h imm
-            (P.varyingStressEquiv b q a ha p.1 p.2 h imm x)).val)
-        (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl) ?_
-      refine cubicSymm_from_submodule ?_ HEq.rfl ?_ HEq.rfl HEq.rfl
-      · exact subtype_eq_of_mem rfl rfl HEq.rfl HEq.rfl
-      · exact submodule_module_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl,
+      diag_apply_match "apply_dep"
+        (refine apply_dep_heq
+          (fun (p : Parameter × ChartSpace) (h : p ∈ P.rawSource) (x : (Cmp P q a ha imm).ker) =>
+            (P.nativeStressAtMark b p.1 p.2 h imm
+              (P.varyingStressEquiv b q a ha p.1 p.2 h imm x)).val)
+          (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl) ?_)
+      diag_apply_match "cubicSymm"
+        (refine cubicSymm_from_submodule
+          (subtype_eq_of_mem ?hmα ?hmγ ?hminst ?hms)
+          ?hG
+          (submodule_module_heq ?hmodM ?hmodSR ?hmodAM ?hmodMod ?hmodS)
+          ?hS
+          ?hx)
+      diag_goals,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
