@@ -37,16 +37,16 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-private theorem finset_sum_smul_eq_canon {ι V : Type*} (s : Finset ι)
+private theorem finset_sum_smul_eq_canon {Idx V : Type*} (s : Finset Idx)
     (M M₀ : AddCommMonoid V) (S S₀ : SMul ℝ V)
     (h0 : @Zero.zero V M.toZero = @Zero.zero V M₀.toZero)
     (hadd : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M.toAdd) x y =
       @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
     (hsmul : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S) r x =
       @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x)
-    (t : ι → ℝ) (v : ι → V) :
-    @Finset.sum ι V M s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S) (t i) (v i)) =
-    @Finset.sum ι V M₀ s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) (t i) (v i)) := by
+    (t : Idx → ℝ) (v : Idx → V) :
+    @Finset.sum Idx V M s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S) (t i) (v i)) =
+    @Finset.sum Idx V M₀ s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) (t i) (v i)) := by
   classical
   refine Finset.induction_on s ?_ ?_
   · simp only [Finset.sum_empty]; exact h0
@@ -54,9 +54,12 @@ private theorem finset_sum_smul_eq_canon {ι V : Type*} (s : Finset ι)
     simp only [Finset.sum_insert ha]
     rw [hadd, hsmul, ih]
 
-private theorem stress_quad_le_via_canon {ι V : Type*} [Fintype ι]
+private theorem stress_quad_le_via_canon {Idx V : Type*} [Fintype Idx]
     (B : V → V → ℝ) (M₀ : AddCommMonoid V) (S₀ : SMul ℝ V)
     {M₁ M₂ : AddCommMonoid V} {S₁ S₂ : SMul ℝ V}
+    (t : Idx → ℝ) (v : Idx → V) {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (h : a₀ ≤ B (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i)))
+                (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i))))
     (h0₁ : @Zero.zero V M₁.toZero = @Zero.zero V M₀.toZero)
     (hadd₁ : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M₁.toAdd) x y =
       @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
@@ -66,12 +69,9 @@ private theorem stress_quad_le_via_canon {ι V : Type*} [Fintype ι]
     (hadd₂ : ∀ x y : V, @HAdd.hAdd V V V (@instHAdd _ M₂.toAdd) x y =
       @HAdd.hAdd V V V (@instHAdd _ M₀.toAdd) x y)
     (hsmul₂ : ∀ (r : ℝ) (x : V), @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) r x =
-      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x)
-    (t : ι → ℝ) (v : ι → V) {κ a₀ : ℝ} (hle : κ ≤ a₀)
-    (h : a₀ ≤ B (@Finset.sum ι V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i)))
-                (@Finset.sum ι V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v i)))) :
-    κ ≤ B (@Finset.sum ι V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i)))
-          (@Finset.sum ι V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i))) := by
+      @HSMul.hSMul ℝ V V (@instHSMul _ _ S₀) r x) :
+    κ ≤ B (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i)))
+          (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v i))) := by
   have eq₁ := finset_sum_smul_eq_canon Finset.univ M₁ M₀ S₁ S₀ h0₁ hadd₁ hsmul₁ t v
   have eq₂ := finset_sum_smul_eq_canon Finset.univ M₂ M₀ S₂ S₀ h0₂ hadd₂ hsmul₂ t v
   rw [eq₂, ← eq₁]
@@ -200,9 +200,9 @@ theorem paid_room_core_from_group_norms
     fun t ht => stress_quad_le_via_canon
       (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
       squareAddMonoid squareModule.toSMul
+      t _ hle (sp.2.1 t ht)
       rfl (fun _ _ => rfl) (fun _ _ => rfl)
-      rfl (fun _ _ => rfl) (fun _ _ => rfl)
-      t _ hle (sp.2.1 t ht),
+      rfl (fun _ _ => rfl) (fun _ _ => rfl),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
