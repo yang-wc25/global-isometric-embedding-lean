@@ -36,6 +36,7 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
 section PaidRoomCore
+open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 
 theorem paid_room_contDiff_core
     {E S Y W I : Type*}
