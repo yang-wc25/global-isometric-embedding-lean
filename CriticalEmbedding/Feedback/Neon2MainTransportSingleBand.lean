@@ -53,6 +53,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 80000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -81,28 +82,11 @@ open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainManifoldNeumann
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 
-private abbrev tsbClmSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev tsbClmNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev tsbClmSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-private abbrev tsbClmOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev tsbClmTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
-  letI : NormedAddCommGroup (A →L[ℝ] B) := tsbClmNorm A B
-  infer_instance
-
-attribute [local instance 2300] tsbClmNorm tsbClmSeminorm tsbClmSpace tsbClmOpNorm tsbClmTopology
+private local instance tsbDualNorm {n : ℕ} : NormedAddCommGroup (E n →L[ℝ] ℝ) := inferInstance
+private local instance tsbDualSpace {n : ℕ} : NormedSpace ℝ (E n →L[ℝ] ℝ) := inferInstance
+private local instance tsbFormNorm {n : ℕ} : NormedAddCommGroup (ChartForm (E n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance tsbFormSpace {n : ℕ} : NormedSpace ℝ (ChartForm (E n)) := inferInstance
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -283,7 +267,8 @@ theorem fixedGaussianMaterial_scaled_hermitian_tensor [T2Space M] [Fintype «ι�
          inner ℝ (mfderiv IM IY (c • B.onManifold B.nativeImag) x v₁)
                  (mfderiv IM IY (c • B.onManifold B.nativeImag) x v₂)) = 0
     rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
-    simp only [mfderiv_const, ContinuousLinearMap.zero_apply, inner_zero_left, add_zero, mul_zero]
+    simp only [mfderiv_const, ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply,
+      inner_zero_left, add_zero, mul_zero]
   have hFields := growingPrimary_material_fields (U.mark m) χ compactχ smoothχ coord (fun _ => 0) powers
     site s center d ρ_cut target window
   have hEval (x : X) (hx : x ∈ B.chart.target) (u v : X) :
@@ -514,7 +499,7 @@ theorem exists_window_tensorSection_overlap_weightedJetBound
         hClosedPre.isCompact
       have hImg : Subtype.val '' {x : obsB | eb.symm x.val ∈ window p.1} = K_ov := by
         ext z
-        simp only [mem_image, mem_setOf_eq, Subtype.exists, exists_and_right, exists_eq_right, K_ov,
+        simp only [mem_image, mem_setOf_eq, Subtype.exists, exists_and_right, exists_eq_right, exists_prop, K_ov,
           mem_inter_iff, mem_preimage]
       rw [← hImg]
       exact hSubComp.image continuous_subtype_val
@@ -947,7 +932,8 @@ theorem transport_primary_letterAttenuatedVelocityWindow {J : Type*} [Fintype J]
       have hCeq : c = unitVal / (1 + dist p (keyCenter (keyOf a)) / (d : ℝ)) ^ P_mom := by
         dsimp only [c, unitCost]
         rw [hm.2.1]
-        simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, one_mul, NNReal.coe_mk]
+        simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, one_mul]
+        rfl
       rw [hCeq]
       have hLhsEq : |mag a| * (C_att_u / (1 + dist p (keyCenter (keyOf a)) / (d : ℝ)) ^ P_mom) *
           (1 + (2 : ℝ) ^ N * ‖(U.mark (markP a)).frequency‖) =
@@ -1009,6 +995,7 @@ local notation "Y" => E (criticalDim n)
 local notation "IM" => 𝓘(ℝ, X)
 local notation "IY" => 𝓘(ℝ, Y)
 
+omit [T2Space M] [CompactSpace M] in
 private lemma iteratedFDeriv_finiteNormalMean_active_norm_le {count : ℕ}
     (means : Fin count → QuarticMeanField n M) (e : OpenPartialHomeomorph M X)
     (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
