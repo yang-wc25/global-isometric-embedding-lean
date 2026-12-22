@@ -181,7 +181,7 @@ private lemma cluster_image_card_of_halo_ratio
     step atoms angleBound origin R_rad halo hR haloNN haloSmall
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-(2 : ℝ) * par.β) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-      (by linarith only [par.beta_pos])
+      (show -(2 : ℝ) * par.β ≤ 0 by linarith only [par.beta_pos])
   have hBaseLe : 2 * (halo / (step : ℝ)) + 5 ≤ (2 * C_ratio + 5) * site.amplitude ^ (-(2 : ℝ) * par.β) := by
     nlinarith only [haloRatio, hPowGe1]
   have hPowLe : (2 * (halo / (step : ℝ)) + 5) ^ n ≤

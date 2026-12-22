@@ -187,13 +187,15 @@ theorem exists_twoPartition_subBall_jointLLL_cap
   have hRatio1 : 16 * d₀ / step₁ = 16 * h ^ (-(2 * par.β)) := by
     rw [hd₀Eq, hstep₁Eq, mul_div_assoc, ← Real.rpow_sub hh]; congr 2; ring
   have hGe1_1 : (1 : ℝ) ≤ h ^ (-par.β) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -par.β ≤ 0 by linarith only [hβPos])
   have hGe1_2 : (1 : ℝ) ≤ h ^ (-(2 * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -(2 * par.β) ≤ 0 by linarith only [hβPos])
   have hGe1_3n : (1 : ℝ) ≤ h ^ (-(3 * (n : ℝ) * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by nlinarith only [hn1, hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
+      (show -(3 * (n : ℝ) * par.β) ≤ 0 by nlinarith only [hn1, hβPos])
   have hGe1_12n : (1 : ℝ) ≤ h ^ (-(12 * (n : ℝ) * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by nlinarith only [hn1, hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
+      (show -(12 * (n : ℝ) * par.β) ≤ 0 by nlinarith only [hn1, hβPos])
   have hBound0Le : bound₀ ≤ B₀ * h ^ (-(3 * (n : ℝ) * par.β)) := by
     have hBase : 2 * (halo / step₀) + 5 ≤ (2 * C_span + 5) * h ^ (-(2 * par.β)) := by
       rw [hRatio0]; nlinarith only [hGe1_2]

@@ -194,6 +194,7 @@ private lemma attenuatedStage0RatePre_congr_cost
   dsimp only
   rw [Fin.castSucc_zero, hDet, hCnt, hBook0]
 
+omit [CompactSpace M] in
 /-- Exact definitional invariance of Stage-0's `attenuatedStage0RatePre` under `twoTierCost₁Padded`:
 `K₁p` differs from `cost₁` ONLY in `mean 1`, which Stage 0 never reads — so Stage-0's `P_Y_hi`
 is 100% independent of `extra₁`, `fixed₁_hi`, and `C_P`! -/

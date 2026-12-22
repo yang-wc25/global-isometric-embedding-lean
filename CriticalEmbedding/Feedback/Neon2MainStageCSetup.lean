@@ -50,15 +50,20 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Coefficients
+open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2LeftRightPhases
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
+open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
+open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
 open CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
 open CriticalEmbedding.Feedback.Neon2MainStageA
@@ -220,15 +225,15 @@ theorem exists_twoPartition_jointLLL_cap
     rw [hd₀Eq, hstep₁Eq, mul_div_assoc, ← Real.rpow_sub hh]
     congr 2; ring
   have hGe1_1 : (1 : ℝ) ≤ h ^ (-par.β) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -par.β ≤ 0 by linarith only [hβPos])
   have hGe1_2 : (1 : ℝ) ≤ h ^ (-(2 * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -(2 * par.β) ≤ 0 by linarith only [hβPos])
   have hGe1_3n : (1 : ℝ) ≤ h ^ (-(3 * (n : ℝ) * par.β)) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
-      (by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
+      (show -(3 * (n : ℝ) * par.β) ≤ 0 by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
   have hGe1_12n : (1 : ℝ) ≤ h ^ (-(12 * (n : ℝ) * par.β)) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
-      (by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
+      (show -(12 * (n : ℝ) * par.β) ≤ 0 by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
   have hBound0Le : bound₀ ≤ B₀ * h ^ (-(3 * (n : ℝ) * par.β)) := by
     have hBase : 2 * (halo / step₀) + 5 ≤ (2 * C_span + 5) * h ^ (-(2 * par.β)) := by
       rw [hRatio0]; nlinarith only [hGe1_2]
@@ -318,7 +323,7 @@ theorem exists_twoPartition_jointLLL_cap
     have hTerm1 : Real.exp 1 * (cost₁ / (reserve : ℝ)) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) < 1 / 2 := by
       have hPow : h ^ (par.η - par.β) * h ^ (-(12 * (n : ℝ) * par.β)) =
           h ^ ((par.η - par.β) - 12 * (n : ℝ) * par.β) := by
-        rw [← Real.rpow_add hh]; congr 1; ring
+        rw [← Real.rpow_add hh]
       have heq : Real.exp 1 * (cost₁ / (reserve : ℝ)) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) =
           (Real.exp 1 * ((single : ℝ) / (reserve : ℝ)) * B_tot) * h ^ ((par.η - par.β) - 12 * (n : ℝ) * par.β) := by
         dsimp only [cost₁]
@@ -332,7 +337,7 @@ theorem exists_twoPartition_jointLLL_cap
     have hTerm2 : Real.exp 1 * (cost₂ / (reserve : ℝ) ^ 2) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) < 1 / 2 := by
       have hPow : h ^ ((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) * h ^ (-(12 * (n : ℝ) * par.β)) =
           h ^ (((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) - 12 * (n : ℝ) * par.β) := by
-        rw [← Real.rpow_add hh]; congr 1; ring
+        rw [← Real.rpow_add hh]
       have heq : Real.exp 1 * (cost₂ / (reserve : ℝ) ^ 2) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) =
           (Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) * B_tot) *
             h ^ (((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) - 12 * (n : ℝ) * par.β) := by
@@ -694,7 +699,6 @@ theorem exists_threeStage_weighted_solves_and_caps
   have hMono := twoBandSuppCoeff_mono n hA1
   have hCY0 : 0 ≤ max 1 (2 * max C_U (max 0 0)) := zero_le_one.trans (le_max_left _ _)
   have hCZ0 : 0 ≤ max 1 (2 * max C_U (max (max 1 (2 * max C_U (max 0 0))) 0)) := zero_le_one.trans (le_max_left _ _)
-  have hCR0 : 0 ≤ max 1 (2 * max C_U (max C_P0 0)) := zero_le_one.trans (le_max_left _ _)
   -- Verify `twoTierBaseCost` loss profile for `twoBandStageAPar_eq_twoTierSampling`
   have hC1Loss : cost₁.primaryCount.loss = L_cnt := rfl
   have hP1CostLoss : cost₁.primary.loss = L_cnt + ((quarticFeedbackOrder m₀ depthG : ℕ) : ℝ≥0) := rfl
@@ -841,8 +845,8 @@ theorem exists_threeStage_weighted_solves_and_caps
       G stage m₀ rawRates K₁p cover rooms origin cellIdx uniqueCell sourceBody charged
       (by rwa [hParK1p]) R0 R_harm keyOwner keyCenter keyScale P_Y N_Y grade_hi_0 hgr0 hNle
       freq K_slow_0 C_err_0 _
-      (by rw [hPricesSiteEq K₁p]; exact hA0.1.1)
-      (by rw [hParK1p, hPricesSiteEq K₁p]; exact hA0.1.2)
+      (by dsimp only; rw [hPricesSiteEq K₁p]; exact hA0.1.1)
+      (by dsimp only; rw [hParK1p, hPricesSiteEq K₁p]; exact hA0.1.2)
       (by
         intro b hb
         have hbS := hS0Out b hb
@@ -890,8 +894,8 @@ theorem exists_threeStage_weighted_solves_and_caps
       G stage m₀ rawRates mid₁p cover rooms origin cellIdx uniqueCell sourceBody charged
       (by rwa [hParMid]) R1 R_harm keyOwner keyCenter keyScale P_Z N_Z grade_hi_1 hgr1 hNle
       freq K_slow_1 C_err_1 _
-      (by rw [hPricesSiteEq mid₁p]; exact hA1Run.1.1)
-      (by rw [hParMid, hPricesSiteEq mid₁p]; exact hA1Run.1.2)
+      (by dsimp only; rw [hPricesSiteEq mid₁p]; exact hA1Run.1.1)
+      (by dsimp only; rw [hParMid, hPricesSiteEq mid₁p]; exact hA1Run.1.2)
       (by
         intro b hb
         have hbS := hS1Out b hb
@@ -920,8 +924,8 @@ theorem exists_threeStage_weighted_solves_and_caps
     have hRes := enlargedDrivenStage_of_solves (q := q) j dual basis site phase wave
       G stage m₀ rawRates K₂f cover rooms origin cellIdx uniqueCell sourceBody charged
       (by rwa [hParK2f]) R_harm grade_hi_2 0 hgr2 freq K_slow_2 C_err_2 _
-      (by rw [hPricesSiteEq K₂f]; exact hA2Run.1.1)
-      (by rw [hParK2f, hPricesSiteEq K₂f]; exact hA2Run.1.2)
+      (by dsimp only; rw [hPricesSiteEq K₂f]; exact hA2Run.1.1)
+      (by dsimp only; rw [hParK2f, hPricesSiteEq K₂f]; exact hA2Run.1.2)
       hS2Out
     simpa only [hParK2f] using hRes
 
