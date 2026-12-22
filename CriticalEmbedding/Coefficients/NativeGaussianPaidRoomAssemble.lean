@@ -62,10 +62,6 @@ private partial def diffExpr (seen : IO.Ref (List String)) (fuel : Nat) (path : 
     if fn1 == fn2 && args1.size == args2.size then
       let tag := shallowExpr 0 fn1
       if tag == "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.sprayMark" then
-        let key := s!"SPRAY:{path}"
-        if !cur.contains key then
-          seen.set (key :: cur)
-          Lean.logInfo s!"DIFF(sprayMark) {path}"
         return
       for i in List.range args1.size do
         if h1 : i < args1.size then
@@ -198,7 +194,7 @@ private theorem dep_pair_mem_heq {α β : Type*} {Dom : α × β → Prop} {A : 
   rfl
 
 private theorem stress_quad_mono {α : Type*} {Idx : Type*} [Fintype Idx]
-    {F : α → Type*} [∀ x, AddCommMonoid (F x)] [∀ x, Module ℝ (F x)]
+    {F : α → Type*} [∀ x, AddCommGroup (F x)] [∀ x, Module ℝ (F x)]
     (B : ∀ x, F x → F x → ℝ)
     {x₁ x₂ : α} (hx : x₁ = x₂)
     (t : Idx → ℝ) {f₁ : Idx → F x₁} {f₂ : Idx → F x₂}
@@ -334,28 +330,18 @@ theorem paid_room_core_from_group_norms
     fun t ht => by
       have hsrc := sp.2.1 t ht
       let hquad_proto := @stress_quad_mono M (Fin (n / (17 * 96)) × Fin 96) _ _ _ _ (fun x u v => stressMetricForm g x u v)
-      let f_local := fun i : Fin (n / (17 * 96)) × Fin 96 =>
-        (P.nativeStressAtMark b w.1.1 w.1.2 hx imm
-          (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm
-            ((cubicKernelCoordinatesEquiv (Cmp P q a ha imm).ker).symm (L.left i.1 w i.2)))).val
       run_tac Lean.Elab.Tactic.withMainContext do
         let d ← Lean.Meta.getLocalDeclFromUserName `hsrc
         let t1 := stripWrap (← Lean.instantiateMVars d.type)
         let t2 := stripWrap (← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget))
-        Lean.logInfo s!"t1_head={shallowExpr 1 t1}\nt2_head={shallowExpr 1 t2}"
         let sum1 := argAt (argAt t1 3) 5
         let sum2 := argAt (argAt t2 3) 5
-        let m1 := argAt sum1 2
-        let m2 := argAt sum2 2
-        Lean.logInfo s!"M1={shallowExpr 2 m1}\nM2={shallowExpr 2 m2}"
-        let seen1 ← IO.mkRef ([] : List String)
-        diffExpr seen1 25 "M1_M2" m1 m2
         let dq ← Lean.Meta.getLocalDeclFromUserName `hquad_proto
         if let some vq := dq.value? then
           let vq ← Lean.instantiateMVars vq
-          Lean.logInfo s!"M_quad={shallowExpr 2 (argAt vq 4)}\nMod_quad={shallowExpr 2 (argAt vq 5)}"
-          let x1 := argAt (argAt (argAt (argAt t1 3) 4) 4) 11
-          Lean.logInfo s!"x1_guess={shallowExpr 1 x1}"
+          Lean.logInfo s!"G_quad={shallowExpr 2 (argAt vq 4)}\nMod_quad={shallowExpr 2 (argAt vq 5)}"
+          let qty ← Lean.Meta.inferType vq
+          Lean.logInfo s!"hquad_type={shallowExpr 2 qty}"
         let lam1 := stripWrap (argAt sum1 4)
         let lam2 := stripWrap (argAt sum2 4)
         if let .lam n1 ty1 b1 _ := lam1 then
@@ -363,23 +349,11 @@ theorem paid_room_core_from_group_norms
             Lean.Meta.withLocalDeclD n1 ty1 fun fv => do
               let b1' := stripWrap (b1.instantiate1 fv)
               let b2' := stripWrap (b2.instantiate1 fv)
-              let s1 := argAt b1' 3
-              let s2 := argAt b2' 3
-              Lean.logInfo s!"S1={shallowExpr 3 s1}\nS2={shallowExpr 3 s2}"
-              let seenS ← IO.mkRef ([] : List String)
-              diffExpr seenS 25 "S1_S2" s1 s2
               let f1 := (stripWrap (argAt b1' 5)).headBeta
               let f2 := (stripWrap (argAt b2' 5)).headBeta
-              Lean.logInfo s!"F1={shallowExpr 2 f1}\nF2={shallowExpr 2 f2}"
               let seenF ← IO.mkRef ([] : List String)
-              diffExpr seenF 40 "F1_F2" f1 f2
-              let df ← Lean.Meta.getLocalDeclFromUserName `f_local
-              if let some vf := df.value? then
-                let fl := (Lean.Expr.app (← Lean.instantiateMVars vf) fv).headBeta
-                let seenL1 ← IO.mkRef ([] : List String)
-                diffExpr seenL1 40 "FL_F1" fl f1
-                let seenL2 ← IO.mkRef ([] : List String)
-                diffExpr seenL2 40 "FL_F2" fl f2
+              diffExpr seenF 45 "F1_F2" f1 f2
+              Lean.logInfo s!"F1_F2 unique diffs count={(← seenF.get).length}"
       exact (),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
