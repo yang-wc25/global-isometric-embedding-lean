@@ -460,7 +460,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         let graph := purchasedGlobalKernelGraph «D» x₀ O_big opObig hx₀ hObigSub hSmall
         PhysicalSourceRowGeometry j μ «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
           O_big O_big b b (S_ord + 2 + Q_quad) cG G₀ R₀ R_B F₀ E₁ →
-        ForcingJet (S_ord + 2 + Q_quad) b O_big O_big (μ⁻¹ • ShapeResponse.rawHessian «G») H₀ →
+        ForcingJet (S_ord + 2 + Q_quad) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
         ForcingJet (S_ord + 2 + Q_quad) b O_big O_big (fun y => metricKernelProjection met («D».row y)) M_P →
         ForcingJet (S_ord + 2 + Q_quad) b O_big O_big (fderiv ℝ (fun y => metricKernelProjection met («D».row y))) M_dP →
         ForcingJet Q_quad b O_big O_big graph.inclusion M_incl →
@@ -533,7 +533,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   have hBrt1 : 1 ≤ B_rt := le_max_left _ _
   have hBbk1 : 1 ≤ B_bk := le_max_left _ _
   obtain ⟨_, C_chr, _, hCchr0, hGeoTan⟩ :=
-    PhysicalSourceRowGeometry.tangent_and_constant_stress_jets (k := k) j (S_ord + 2 + Q_quad) cG G₀ H₀ hcG hG₀ hH₀
+    PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw (k := k) j (S_ord + 2 + Q_quad) cG G₀ H₀ hcG hG₀ hH₀
   let C_mix : ℝ := ‖contractionKernelCovectorOperator j.toLinearMap‖
   let K2 : ℝ := (2 : ℝ) ^ Q_quad
   -- Finite Stage-A constant covering all `1 ≤ k ≤ S_ord + 2`, `d ≤ 3 * S_ord`!

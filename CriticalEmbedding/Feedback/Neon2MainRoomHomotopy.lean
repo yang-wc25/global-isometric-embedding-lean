@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
+import CriticalEmbedding.Feedback.Neon2MainForwardWave
 import CriticalEmbedding.Endpoint.PhysicalPrimaryMetricSum
 
 /-!
@@ -69,6 +70,7 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
+open CriticalEmbedding.Feedback.Neon2MainForwardWave
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -321,7 +323,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         (z₀ : E n) (hz₀ : z₀ ∈ O_eta),
       ∀ R₀ R_B F₀ E₁ : ℝ,
         PhysicalSourceRowGeometry j μ «G» frame strength O_big O_big b b (Q_ord + Q_quad) cG G₀ R₀ R_B F₀ E₁ →
-      ForcingJet (Q_ord + Q_quad) b O_big O_big (μ⁻¹ • ShapeResponse.rawHessian «G») H₀ →
+      ForcingJet (Q_ord + Q_quad) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
       ForcingJet (Q_ord + Q_quad) b O_big O_big (normalSynthesisMap j μ «G» frame strength) E₀ →
       ∀ (Ω_ang K_ang : Set Ang), IsOpen Ω_ang → IsCompact K_ang → K_ang ⊆ Ω_ang →
       ∀ (p₀ : Ang), p₀ ∈ K_ang →
@@ -1408,21 +1410,24 @@ theorem univGrowingMenu_flat_material_eq_of_equiv {J₁ J₂ P : Type*} [Fintype
   · exact hAmp false
   · exact hAmp true
 
-/-- **Pure Stage-A `sourceProjection` Price (`hProj` for `transport_primary_stage0_prices`)**:
-Delivers ONE pure Stage-A constant `E_str : ℝ≥0` and ONE Stage-A cutoff radius `R_pad > 0`
-(independent of `h`, `b`, `d`, `gap`, `cut`, and the room!) such that for EVERY room menu node
-from `exists_room_transport_menu_open` with `(cut : ℝ)^N_cut ≤ (d / b)^S_ord`, the flattened
-universal menu placement `U.material` satisfies the EXACT `ForcingJet m obs` `sourceProjection`
-estimate with effective buffer `buffer_eff := b / (1 + gap⁻¹)`! -/
+/-- **Pure Stage-A Zero-`H₂` Outer-Wave `sourceProjection` & Envelope-Difference Price**:
+Delivers ONE pure Stage-A constant `E_str : ℝ≥0` (ZERO `H₀`, ZERO `H₂`!), ONE Stage-A cutoff
+radius `R_pad > 0`, and ONE pure Stage-A envelope-difference price family `C_env : ℕ → ℕ → ℝ`
+such that for EVERY room menu node with `(cut : ℝ)^N_cut ≤ (d / b)^S_ord`, there exists an actual
+exact forward outer wave `B_outer : FixedGaussianMaterial site` with the **EXACT same**
+`(source, center, width, frequency, cutoff, body)` as `B = U.material`, satisfying:
+1. EXACT `ForcingJet m obs` `sourceProjection` estimate with effective buffer `b / (1 + gap⁻¹)`, AND
+2. Phase-free slow-envelope difference `ForcingJet N oneWidth univ {y}` between `B_outer` and `B`
+   for EVERY `N ≤ Q_ord`, `P_mom : ℕ`, and `y : E n`! -/
 theorem exists_room_sourceProjection_price
     (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
-    (S_ord Q_ord m N_cut : ℕ) (hmQ : m + 1 ≤ Q_ord)
+    (S_ord Q_ord m N_cut : ℕ)
     (M_H c_pd M_ξ C_hist : ℝ) (hMH : 0 ≤ M_H) (hc : 0 < c_pd) (hMξ : 0 ≤ M_ξ) (hChist : 1 ≤ C_hist)
     (χ : E n → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
     (plateauχ : ∀ y : E n, ‖y‖ < 1 → χ y = 1)
-    (cG G₀ H₀ R₀ R_B F₀ E₀ C₀_seg P₁_dual : ℝ)
-    (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hH₀ : 0 ≤ H₀) (hR₀ : 0 ≤ R₀) (hRB : 0 ≤ R_B)
-    (hF₀ : 0 ≤ F₀) (hE₀ : 0 ≤ E₀) (hC₀ : 0 ≤ C₀_seg) (hP₁ : 0 ≤ P₁_dual)
+    (cG G₀ H₀ E_syn C₀_seg P₁_dual : ℝ)
+    (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hH₀ : 0 ≤ H₀) (hEsyn : 0 ≤ E_syn)
+    (hC₀ : 0 ≤ C₀_seg) (hP₁ : 0 ≤ P₁_dual)
     (M_c_box : ℝ) :
     let D₀ := 3 * S_ord
     let capD := n * (D₀ + 1)
@@ -1430,11 +1435,11 @@ theorem exists_room_sourceProjection_price
     let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n capD Q_ord))
     let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
       (nativeSlotPowers (J := Uidx) capD Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc
-    ∃ (E_str : ℝ≥0) (R_pad : ℝ), 0 < R_pad ∧
-      ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι») (hm : 0 < site.slope)
+    ∃ (E_str : ℝ≥0) (R_pad : ℝ) (C_env : ℕ → ℕ → ℝ),
+      0 < R_pad ∧ (∀ N ≤ Q_ord, ∀ P_mom : ℕ, 0 ≤ C_env N P_mom) ∧
+      ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι») (hm : 0 < site.slope) (hμ1 : site.slope ≤ 1)
         (b d obs cut : Pos) (gap : ℝ) (hb1 : (b : ℝ) ≤ 1) (hdb : (d : ℝ) ≤ (b : ℝ))
         (hobs : (obs : ℝ) ≤ (d : ℝ) ^ 2) (hcut1 : (cut : ℝ) ≤ 1) (hgap : 0 < gap)
-        (hReserve : ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ) ^ 2)
         (hCutAnn : (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord)
         («D» : NormalMeanChart S k site.G (site.chart i) site.slope) (hDj : «D».stress = j)
         (O : Set (E n)) (opO : IsOpen O) (hOsub : O ⊆ «D».domain) (hOtarget : O ⊆ (site.chart i).target)
@@ -1442,9 +1447,12 @@ theorem exists_room_sourceProjection_price
         let «G» := (site.scale : ℝ)⁻¹ • (site.reference ∘ ((site.chart i).symm : E n → M))
         PhysicalShapeRowSource site.slope α «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain →
         (∀ y ∈ «D».domain, Function.Injective (fderiv ℝ «G» y)) →
-        PhysicalSourceRowGeometry j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-          O O b b (Q_ord + 1) cG G₀ R₀ R_B F₀ E₀ →
-        ForcingJet (Q_ord + 1) b O O (site.slope⁻¹ • ShapeResponse.rawHessian «G») H₀ →
+        ∀ R₀ R_B F₀ E₁ : ℝ,
+          PhysicalSourceRowGeometry j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
+            O O b b (Q_ord + 1) cG G₀ R₀ R_B F₀ E₁ →
+        ForcingJet (Q_ord + 1) b O O (ShapeResponse.rawHessian «G») H₀ →
+        ForcingJet (Q_ord + 1) b O O (normalSynthesisMap j site.slope «G» «D».frame
+          (fun _ => ContinuousLinearMap.id ℝ (E k))) E_syn →
         ∀ (K Ω : Set P₀) (T : NativeMaterialBuffer K Ω)
           (H : P₀ → Matrix (Fin n) (Fin n) ℂ) (ξ : P₀ → StrongDual ℝ (E n))
           (fs : List (P₀ → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
@@ -1514,17 +1522,31 @@ theorem exists_room_sourceProjection_price
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ site.window i,
           let B := U.material site i mFlat (z p) d cut target window
           let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
-          ∀ x ∈ B.body, ∀ u v : E n,
-            ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
-              ForcingJet m obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-                (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖)) := by
+          ∃ B_outer : FixedGaussianMaterial site,
+            B_outer.source = i ∧ B_outer.center = z p ∧ B_outer.width = d ∧
+            B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+            (∀ x ∈ B_outer.body, ∀ u v : E n,
+              ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
+                ForcingJet m obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
+                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+            (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)) := by
   classical
   intro D₀ capD Uidx Slot U
-  obtain ⟨R_pad, hRpadPos, η_pad, hηSm, hηComp, hηOne, hηTsupp⟩ := exists_stageA_pad_cutoff χ compactχ
-  obtain ⟨added_univ, hAdded0, hUnivProj⟩ :=
-    universal_transport_sourceProjection_jet (k := k) (M := M) («ι» := «ι») (P₀ := P₀)
-      basis j S_ord D₀ Q_ord m hmQ M_H c_pd M_ξ hc χ compactχ smoothχ
-      cG G₀ H₀ R₀ R_B F₀ E₀ hcG hG₀ hH₀ hR₀ hRB hF₀ hE₀
+  obtain ⟨R_pad, hRpadPos, η₁, η₂, hη₁Sm, _, hη₂Sm, hη₂Comp, hChiBall, hη₁Ball, hη₁Tsupp, hη₂One, hη₂Tsupp⟩ :=
+    exists_stageA_double_pad_cutoff χ compactχ
+  choose C_env_fin hCenvFin0 hEnvSpec using fun (N : Fin (Q_ord + 1)) (P_mom : ℕ) =>
+    exists_outer_minus_taylor_envelope_jet (k := k) (M := M) («ι» := «ι»)
+      basis j S_ord D₀ Q_ord N.val P_mom (Nat.lt_succ_iff.mp N.isLt)
+      M_H c_pd M_ξ hc χ compactχ smoothχ cG G₀ H₀ E_syn hcG hG₀ hH₀ hEsyn
+  let C_env (N P_mom : ℕ) : ℝ := if hN : N ≤ Q_ord then C_env_fin ⟨N, Nat.lt_succ_of_le hN⟩ P_mom else 0
+  have hCenv0 (N : ℕ) (hN : N ≤ Q_ord) (P_mom : ℕ) : 0 ≤ C_env N P_mom := by
+    simp only [C_env, dif_pos hN]; exact hCenvFin0 ⟨N, Nat.lt_succ_of_le hN⟩ P_mom
   obtain ⟨C_arr, hCarrPos, hArr⟩ := exists_primary_array_price n m κ
   obtain ⟨C_pcj, hCpcjPos, hPcj⟩ := primaryColumnJets_of_polyCutNorm n m D₀ (M_H / c_pd) (div_nonneg hMH hc.le)
   let V_wh : ℝ := 1 + M_ξ * (Real.sqrt c_pd)⁻¹ + 2 * (M_H / c_pd)
@@ -1555,279 +1577,27 @@ theorem exists_room_sourceProjection_price
   have hCtail0 : 0 ≤ C_tail := by dsimp only [C_tail]; positivity
   let prev₀ : ℝ := C_sym * (C_main + C_tail)
   have hPrev0 : 0 ≤ prev₀ := by dsimp only [prev₀, C_sym]; positivity
-  let E_str_val : ℝ := prev₀ + C_hist * added_univ
-  have hEstr0 : 0 ≤ E_str_val := by dsimp only [E_str_val]; positivity
-  refine ⟨⟨E_str_val, hEstr0⟩, R_pad, hRpadPos, ?_⟩
-  intro site i hm b d obs cut gap hb1 hdb hobs hcut1 hgap hReserve hCutAnn «D» hDj
-    O opO hOsub hOtarget hOwin α «G» hShape hImm hGeo hHess
+  refine ⟨⟨prev₀, hPrev0⟩, R_pad, C_env, hRpadPos, hCenv0, ?_⟩
+  intro site i hm hμ1 b d obs cut gap hb1 hdb hobs hcut1 hgap hCutAnn «D» hDj
+    O opO hOsub hOtarget hOwin α «G» hShape hImm R₀ R_B F₀ E₁ hGeo hHess hSyn
     K Ω T H ξ fs hLen z buf weight p hp hBallO hBuf hSymm hHX hDegNorm
     basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes hPos
     rowsZ L_z T_z W_z Tw_z pair_z vs hSame hSeg Ufs SlotFs rowsFs gradeFs shiftFs
-    A hMark hCut hCoord hGrade hPow rowsU gradeU shiftU mFlat target window B buffer_eff x hxB u v
+    A hMark hCut hCoord hGrade hPow rowsU gradeU shiftU mFlat target window B buffer_eff
   have hShapeO : PhysicalShapeRowSource site.slope α «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O :=
     ⟨hShape.positive, fun y hy => hShape.regular y (hOsub hy), fun y hy => hShape.floor y (hOsub hy)⟩
-  -- Construct `PositiveForwardMaterial` via `exists_finitePrimary_reconstructed_material` with `η_pad`
-  have hPadBodySub : primaryCutoffBody (fun y => η_pad ((cut : ℝ) • y)) (z p) d ⊆ O :=
-    (primaryCutoffBody_subset_closedBall hRpadPos.le hηTsupp (z p) d cut).trans hBallO
-  have hChiTsupp : tsupport χ ⊆ closedBall (0 : E n) R_pad := fun y hy =>
-    hηTsupp (subset_tsupport η_pad (by rw [hηOne y hy]; exact one_ne_zero))
-  have hChiBodySub : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) :=
-    primaryCutoffBody_subset_closedBall hRpadPos.le hChiTsupp (z p) d cut
-  obtain ⟨D_fwd, hFs, hFc, hFw, hFf, hFcut, hFcos, hFsin, hFreal, hFimag⟩ :=
-    exists_finitePrimary_reconstructed_material site i j site.slope α hm.ne' «G»
-      «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O opO hShapeO
-      (fun y hy => hImm y (hOsub hy)) («D».frameSmooth.mono hOsub) contDiffOn_const
-      (fun y hy q => «D».normal y (hOsub hy) q) (H p) hSymm hPos (ξ p) vs χ η_pad smoothχ hηSm hηComp hηOne
-      (cut : ℝ) cut.property.ne' (z p) d (hChiBodySub.trans hBallO)
-      (hPadBodySub.trans hOtarget) ((Set.image_mono hPadBodySub).trans hOwin)
-  let hFwd : PositiveForwardMaterial site i j site.slope «G» «D».frame
-      (fun _ => ContinuousLinearMap.id ℝ (E k)) (H p) hSymm hPos (ξ p) vs χ η_pad (cut : ℝ) (z p) d :=
-    { placed := D_fwd, source := hFs, center := hFc, width := hFw, frequency := hFf,
-      cutoff := hFcut, cosine := hFcos, sine := hFsin, realField := hFreal, imagField := hFimag }
-  -- Membership of `x ∈ B.body` gives `x ∈ closedBall ⊆ O` and convexity gives the whole segment `[z p, x] ⊆ O`
-  have hxBall : x ∈ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) := hChiBodySub hxB
-  have hxO : x ∈ O := hBallO hxBall
-  have hTrack : ∀ t ∈ Icc (0 : ℝ) 1, z p + t • (x - z p) ∈ O := fun t ht => by
-    refine hBallO ?_
-    have hzIn : z p ∈ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) :=
-      mem_closedBall_self (by positivity)
-    have hConv := (convex_closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad)) hzIn hxBall
-      (sub_nonneg.mpr ht.2) ht.1 (by ring)
-    have hPt : (1 - t) • z p + t • x = z p + t • (x - z p) := by
-      rw [sub_smul, one_smul, smul_sub]; abel
-    rwa [hPt] at hConv
-  have hTravel : (cut : ℝ) • primaryOffset (z p) d x ∈ tsupport A.cutoff → segment ℝ (z p) x ⊆ O := fun _ => by
-    intro y hy
-    obtain ⟨a, t, ha0, ht0, hat, rfl⟩ := hy
-    have hzIn : z p ∈ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) := mem_closedBall_self (by positivity)
-    exact hBallO ((convex_closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad)) hzIn hxBall ha0 ht0 hat)
-  -- `compactHessXi` closed-form bounds + `PrimaryColumnJets` + `exists_whitened_cut_stress`
-  obtain ⟨hWbd, _, hH'Entry, hVwh, _⟩ := compactHessXi_coframe_and_whitened_bounds hMH hc hMξ hSymm hPos hHX
-  let gapFac : ℝ := (1 + gap⁻¹) ^ S_ord
-  have hGapFac1 : 1 ≤ gapFac := one_le_pow₀ (by linarith only [inv_pos.mpr hgap])
-  let M_fs : ℝ := C_hist * gapFac
-  have hMfs1 : 1 ≤ M_fs := one_le_mul_of_one_le_of_one_le hChist hGapFac1
-  have hNormDeg : ∀ q ∈ normalizeHistory ((b : ℝ) : ℂ) vs, ∀ l : Fin n,
-      (q l).totalDegree ≤ D₀ ∧ polyCutNorm D₀ (q l) ≤ M_fs := by
-    intro q hq l
-    rw [← hBuf, ← hSame, List.mem_map] at hq
-    obtain ⟨f, hfMem, rfl⟩ := hq
-    obtain ⟨uIdx, rfl⟩ := List.mem_iff_get.mp hfMem
-    exact hDegNorm uIdx l
-  have hVsDeg : ∀ uIdx : Fin vs.length, ∀ a : Fin n, (vs.get uIdx a).totalDegree ≤ D₀ := by
-    intro uIdx a
-    have hMem : (normalizeHistory ((b : ℝ) : ℂ) vs).get
-        ⟨uIdx.val, by rw [normalizeHistory_length]; exact uIdx.isLt⟩ ∈ normalizeHistory ((b : ℝ) : ℂ) vs :=
-      List.get_mem _ _
-    have hD1 := (hNormDeg _ hMem a).1
-    have hGet := normalizeHistory_get ((b : ℝ) : ℂ) vs uIdx
-    have hEq : ((normalizeHistory ((b : ℝ) : ℂ) vs).get
-        ⟨uIdx.val, by rw [normalizeHistory_length]; exact uIdx.isLt⟩) a =
-        C (((b : ℝ) : ℂ) ^ positiveGrade vs uIdx) * (vs.get uIdx a) := by
-      have h1 := congrFun hGet a
-      simpa only [Pi.smul_apply, smul_eq_C_mul] using h1
-    rw [hEq] at hD1
-    have hNe : (((b : ℝ) : ℂ) ^ positiveGrade vs uIdx) ≠ 0 :=
-      pow_ne_zero _ (Complex.ofReal_ne_zero.mpr b.property.ne')
-    rwa [totalDegree_C_mul hNe] at hD1
-  have hColJet := hPcj (whitenedHessian (H p)) hH'Entry
-    (primaryNormalized 1 (W_z (z p)) d (W_z x)) (b : ℝ) vs M_fs (zero_le_one.trans hMfs1) hNormDeg
-  let pk : HessVec n × StrongDual ℝ (E n) := (WithLp.toLp 2 (fun rc => H p rc.1 rc.2), ξ p)
-  have hHkEq : H_k pk = H p := hessVecToSymMatrix_of_symm (H p) hSymm
-  have hd1 : (d : ℝ) ≤ 1 := hdb.trans hb1
-  obtain ⟨hCutUniv, hTailUniv⟩ := hWhitCut pk hHX (z p) x obs d b hd1 hdb hobs (cut : ℝ)
-    ⟨cut.property.le, hcut1⟩ vs (C_pcj * M_fs) (by positivity)
-    (fun q hq a => by
-      have h1 := (hColJet q hq a).1
-      rwa [physicalCoframe_congr_H hHkEq (hessVecToSymMatrix_transpose pk.1)
-        (compactHessXi_subset_omegaHess n hc hHX) hSymm hPos])
-  have hCutO : ForcingJet m obs O {x} (observationCut χ (z p) d (cut : ℝ)) cut_p :=
-    ⟨hCutUniv.smooth.mono (subset_univ O), hCutUniv.budget.1.mono (subset_univ O), hCutUniv.budget.2⟩
-  have hTailO : ForcingJet m obs O {x}
-      (cutoffStress «D».stress (observationCut χ (z p) d (cut : ℝ))
-        (covectorChannel false (pulledPrimary (H p) hSymm hPos (ξ p) (z p) d vs)))
-      (whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
-        (C_pcj * M_fs) cut_p (primaryOffset (z p) d x)) := by
-    have hT := hTailUniv false
-    rw [pulledPrimary_congr_H hHkEq _ _ hSymm hPos,
-      physicalCoframe_congr_H hHkEq _ _ hSymm hPos, ← hDj] at hT
-    exact ⟨hT.smooth.mono (subset_univ O), hT.budget.1.mono (subset_univ O), hT.budget.2⟩
-  -- Invoke `canonical_transport_outer_metric_jet_at_v`
-  have hOuterRaw := canonical_transport_outer_metric_jet_at_v «D» S_ord m α hm O opO hOsub
-    hShape hImm (z p) (hOsub (hBallO (mem_closedBall_self (by positivity)))) basisZ hDim dual hDualExp
-    (H p) hSymm hPos (ξ p) b₀ l sample ordinary hRes C_arr hArr x hxO obs d b hb1 hdb hobs
-    P₁_dual (hDualJet x hxO) hTrack C₀_seg (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1))
-    hC₀ (by positivity) χ (cut : ℝ) cut_p _ hCutO (hSeg x hxO) hColJet hTailO u v
-  -- Bound the outer price by `((d : ℝ)^2 * ((d : ℝ) / (b : ℝ))^S_ord) * ((prev₀ * gapFac) * ‖u‖ * ‖v‖)`
-  have hVsLen : vs.length = S_ord + 1 := by
-    have h1 : (fs.map (fun f => f p)).length = (normalizeHistory (buf p : ℂ) vs).length := congrArg List.length hSame
-    rwa [List.length_map, normalizeHistory_length, hLen] at h1
-  have hCostLe :
-      (max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
-        physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-          ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-          (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)) ≤
-      ((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
-    have hLinP : physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-          ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-          (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)) =
-        gapFac * physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-          ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-          ((C_pcj * C_hist) * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (3 * S_ord + 1)) := by
-      unfold physicalPrimaryStressPrice; dsimp only [M_fs, D₀]; ring
-    have hSt := hStressGauss (whitenedHessian (H p)) ((ξ p).comp W_z.symm.toContinuousLinearMap)
-      hVwh (fun y => by rw [whitened_primary_damping (H p) hSymm hPos y]; linarith)
-      (W_z (z p)) (W_z x) d obs b hd1 hobs
-    have hExp1 : Real.exp (-(1 / 2 / 2 : ℝ) * ‖siteOffset d (W_z x) (W_z (z p))‖ ^ 2) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg ‖siteOffset d (W_z x) (W_z (z p))‖])
-    have hSt1 : physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-          ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-          ((C_pcj * C_hist) * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (3 * S_ord + 1)) ≤
-        ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * Z_st := by
-      calc
-        _ ≤ ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ)) * Z_st * 1 :=
-              hSt.trans (mul_le_mul_of_nonneg_left hExp1 (by positivity))
-        _ ≤ ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord * 1) * Z_st * 1 :=
-              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-                (mul_le_mul_of_nonneg_left hd1 (by positivity)) hZstPos.le) zero_le_one
-        _ = ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * Z_st := by ring
-    have hWpow : (max 1 ‖W_z.toContinuousLinearMap‖) ^ m ≤ (max 1 wCap) ^ m :=
-      pow_le_pow_left₀ (le_max_of_le_left zero_le_one) (max_le_max_left 1 hWbd) m
-    rw [hLinP]
-    calc
-      (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * (gapFac * _)
-          ≤ (max 1 wCap) ^ m * (gapFac * (((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * Z_st)) :=
-            mul_le_mul hWpow (mul_le_mul_of_nonneg_left hSt1 (by positivity))
-              (by unfold physicalPrimaryStressPrice; positivity) (by positivity)
-      _ = ((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
-  have hTailLe :
-      2 * whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
-          (C_pcj * M_fs) cut_p (primaryOffset (z p) d x) ≤
-      C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
-    rw [whitenedCutStressPrice_factor, hVsLen, hDj]
-    have hExp1 : Real.exp (-c_ann * ‖primaryOffset (z p) d x‖ ^ 2) ≤ 1 :=
-      Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg ‖primaryOffset (z p) d x‖, hcAnnPos])
-    have hPowD : (d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1) ≤ (d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord := by
-      have h1 : (cut : ℝ) ^ (N_cut + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord := by
-        rw [pow_succ]
-        exact (mul_le_of_le_one_right (pow_nonneg cut.property.le _) hcut1).trans hCutAnn
-      have h2 : (d : ℝ) ^ 3 ≤ (d : ℝ) ^ 2 := by
-        rw [pow_succ]; exact mul_le_of_le_one_right (sq_nonneg _) hd1
-      exact mul_le_mul h2 h1 (pow_nonneg cut.property.le _) (sq_nonneg _)
-    have hWpow : (max 1 ‖W_z.toContinuousLinearMap‖) ^ m ≤ (max 1 wCap) ^ m :=
-      pow_le_pow_left₀ (le_max_of_le_left zero_le_one) (max_le_max_left 1 hWbd) m
-    have hCgPow : (coframeGrowth W_z) ^ (D₀ + 1) ≤ (max 1 (Real.sqrt 2 * wCap)) ^ (D₀ + 1) :=
-      pow_le_pow_left₀ (le_max_of_le_left zero_le_one)
-        (max_le_max_left 1 (mul_le_mul_of_nonneg_left hWbd (Real.sqrt_nonneg 2))) (D₀ + 1)
-    have hFac :
-        2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
-          (2 : ℝ) ^ m * B_ann * (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * ((S_ord + 1 : ℕ) : ℝ) *
-          (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * M_fs) * (coframeGrowth W_z) ^ (D₀ + 1)) ≤
-        C_tail * gapFac := by
-      have hEqL : 2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
-            (2 : ℝ) ^ m * B_ann * (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * ((S_ord + 1 : ℕ) : ℝ) *
-            (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * M_fs) * (coframeGrowth W_z) ^ (D₀ + 1)) =
-          (2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
-            (2 : ℝ) ^ m * B_ann * ((S_ord + 1 : ℕ) : ℝ) * (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * C_hist))) *
-          ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m * (coframeGrowth W_z) ^ (D₀ + 1)) * gapFac := by
-        dsimp only [M_fs]; ring
-      have hEqR : C_tail * gapFac =
-          (2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
-            (2 : ℝ) ^ m * B_ann * ((S_ord + 1 : ℕ) : ℝ) * (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * C_hist))) *
-          ((max 1 wCap) ^ m * (max 1 (Real.sqrt 2 * wCap)) ^ (D₀ + 1)) * gapFac := by
-        dsimp only [C_tail]; ring
-      rw [hEqL, hEqR]
-      refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-        (mul_le_mul hWpow hCgPow (by positivity) (by positivity)) (by positivity)) (by positivity)
-    calc
-      2 * (_ * ((d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1)) * Real.exp (-c_ann * ‖primaryOffset (z p) d x‖ ^ 2))
-          ≤ (2 * _) * ((d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1)) * 1 := by
-            rw [← mul_assoc, ← mul_assoc]
-            exact mul_le_mul_of_nonneg_left hExp1 (by positivity)
-      _ ≤ (C_tail * gapFac) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * 1 :=
-            mul_le_mul_of_nonneg_right (mul_le_mul hFac hPowD (by positivity) (by positivity)) zero_le_one
-      _ = C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
-  have hOuterPrice :
-      (2 : ℝ) ^ m * cut_p * (2 * ∑ _a : κ, (2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
-        ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
-          physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-            ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-            (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)))) +
-      2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
-        whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
-          (C_pcj * M_fs) cut_p (primaryOffset (z p) d x)) ≤
-      ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * ((prev₀ * gapFac) * ‖u‖ * ‖v‖) := by
-    have hTnorm : ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ ≤ C_sym * ‖u‖ * ‖v‖ := by
-      rw [hDj]; exact norm_symmSquare_le j u v
-    have hSumEq : ∑ _a : κ, (2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
-        ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
-          physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-            ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-            (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1))) =
-        (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
-          ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
-            physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-              ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-              (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)))) := by
-      simp [nsmul_eq_mul]
-    rw [hSumEq]
-    have hPart1 : (2 : ℝ) ^ m * cut_p * (2 * ((Fintype.card κ : ℝ) * ((2 : ℝ) ^ m *
-        (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) * _))) ≤
-        ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_main *
-          ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
-      calc
-        _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
-              ((2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual))) * _ := by ring
-        _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
-              ((2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual))) *
-              (((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac) :=
-              mul_le_mul_of_nonneg_left hCostLe (by positivity)
-        _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_main *
-              ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by dsimp only [C_main]; ring
-    have hPart2 : 2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * _) ≤
-        ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_tail *
-          ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
-      calc
-        _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * (2 * _) := by ring
-        _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
-              (C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac) :=
-              mul_le_mul_of_nonneg_left hTailLe (norm_nonneg _)
-        _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_tail *
-              ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
-    calc
-      _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * (C_main + C_tail) *
-            ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by linarith only [hPart1, hPart2]
-      _ ≤ (C_sym * ‖u‖ * ‖v‖) * (C_main + C_tail) *
-            ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac :=
-            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
-              (mul_le_mul_of_nonneg_right hTnorm (add_nonneg hCmain0 hCtail0)) (by positivity)) (by positivity)
-      _ = ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * ((prev₀ * gapFac) * ‖u‖ * ‖v‖) := by
-            dsimp only [prev₀]; ring
-  -- Invoke `universal_transport_sourceProjection_jet` (EXACT `SlotFs` match, ZERO dependent casts!)
+  -- 1. Construct the exact forward outer wave `B_outer : FixedGaussianMaterial site`
+  obtain ⟨B_outer, hBoSrc, hBoCtr, hBoW, hBoFreq, hBoCut, hBoRe, hBoIm, hBoProj⟩ :=
+    exists_exact_outer_fixedGaussianMaterial site i hm j α «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
+      O opO hOtarget hOwin hShapeO (fun y hy => hImm y (hOsub hy)) («D».frameSmooth.mono hOsub)
+      contDiffOn_const (fun y hy q => «D».normal y (hOsub hy) q) (H p) hSymm hPos (ξ p) vs
+      χ η₁ η₂ R_pad hRpadPos smoothχ compactχ hη₁Sm hη₂Sm hη₂Comp hChiBall hη₁Ball hη₁Tsupp hη₂One hη₂Tsupp
+      (z p) d cut hBallO
+  -- Identify `B = A.material` via `univGrowingMenu_flat_material_eq_of_equiv`
   have hTargetA : primaryCutoffBody (fun y => A.cutoff ((cut : ℝ) • y)) (z p) d ⊆ (site.chart i).target := by
     rwa [hCut]
   have hWindowA : (site.chart i).symm '' primaryCutoffBody (fun y => A.cutoff ((cut : ℝ) • y)) (z p) d ⊆ site.window i := by
     rwa [hCut]
-  have hOuterJ : ForcingJet m obs O {x}
-      (fun y => observationCut χ (z p) d (cut : ℝ) y *
-          (site.slope⁻¹ * incrementsCoordinateMetricVariation «G»
-            (reconstructedPosition j site.slope «G»
-              (covectorChannel false (pulledPrimary (H p) hSymm hPos (ξ p) (z p) d vs)) «D».frame
-              (fun _ => ContinuousLinearMap.id ℝ (E k))) y u v) +
-        2 * cutoffStress j (observationCut χ (z p) d (cut : ℝ))
-          (covectorChannel false (pulledPrimary (H p) hSymm hPos (ξ p) (z p) d vs)) y
-          (j.symm (symmetricSquareProduct (E n) u v)))
-      ((d : ℝ) ^ 2 * ((d : ℝ) / buf p) ^ S_ord * (prev₀ * gapFac * ‖u‖ * ‖v‖)) := by
-    have h1 := hOuterRaw.increase hOuterPrice
-    rw [hDj] at h1
-    simpa only [hBuf] using h1
-  have hFin := hUnivProj site i hm b d obs cut hb1 hdb hobs hcut1 S_ord hReserve η_pad «D».frame
-    (fun _ => ContinuousLinearMap.id ℝ (E k)) O opO hOtarget α hShapeO hGeo hHess
-    K Ω T H ξ fs hLen z buf weight p hp (hBallO (mem_closedBall_self (by positivity))) hBuf hSymm hHX
-    M_fs hMfs1 hDegNorm vs hSame hVsDeg A hMark hCut hCoord hGrade hPow
-    hTargetA hWindowA hFwd x hxO hTravel u v (prev₀ * gapFac) ⟨O, opO, hxO, hOuterJ⟩
-  obtain ⟨V, opV, hxV, _, hJetA⟩ := hFin
-  -- Identify `B = A.material` via `univGrowingMenu_flat_material_eq_of_equiv`!
   let eU : Ufs ≃ Uidx := (finCongr hLen).prodCongr (Equiv.refl (Fin 3))
   let eSlot : SlotFs ≃ Slot :=
     (Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm.trans
@@ -1837,8 +1607,7 @@ theorem exists_room_sourceProjection_price
   have hSlotSymm (u : SlotFs) :
       (Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u) =
         let v := (Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u
-        ((eU v.1.1, v.1.2), v.2) := by
-    simp [eSlot]
+        ((eU v.1.1, v.1.2), v.2) := by simp [eSlot]
   have hRowEq (u : Ufs) (a : Fin (criticalDim n)) : rowsU (eU u) a = rowsFs u a := by
     funext q; dsimp only [rowsU, rowsFs, eU]; rfl
   have hGradeEq (u : Ufs) : gradeU (eU u) = gradeFs u := by
@@ -1874,20 +1643,260 @@ theorem exists_room_sourceProjection_price
         dsimp only [flattenPolynomialMark, globalNativeTaylorMark, nativeSlotGrade]
         rw [hSlotSymm u, hGradeEq, hShiftEq, hCoeffEq true u])
       (z p) d cut target window hTargetA hWindowA
-  refine ⟨V, opV, hxV, ?_⟩
-  rw [hMatEq]
-  refine hJetA.increase (le_of_eq ?_)
-  have hBufEq : ((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac = ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord := by
-    dsimp only [gapFac, buffer_eff]
-    rw [← mul_pow, div_div_eq_mul_div, mul_comm (d : ℝ), mul_div_assoc]
-  have hW : ((A.material site i ((d : ℝ) / buf p, p) (z p) d cut hTargetA hWindowA).width : ℝ) = (d : ℝ) := rfl
-  rw [hW, hBuf]
-  calc
-    (d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord * ((prev₀ * gapFac + M_fs * added_univ) * ‖u‖ * ‖v‖)
-        = (d : ℝ) ^ 2 * (((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac) * ((prev₀ + C_hist * added_univ) * ‖u‖ * ‖v‖) := by
+  have hBfreqEq : B.frequency = ξ p := by
+    rw [hMatEq]
+    change (A.mark ((d : ℝ) / buf p, p)).frequency = ξ p
+    rw [hMark]
+    exact (T.extend_germ ξ (T.includes hp)).eq_of_nhds
+  have hBcutEq : B.cutoff = fun y => χ ((cut : ℝ) • y) := rfl
+  have hChiTsupp : tsupport χ ⊆ closedBall (0 : E n) R_pad := fun y hy =>
+    hη₂Tsupp (subset_tsupport η₂ (by
+      have h1 : y ∈ tsupport η₁ := subset_tsupport η₁ (by rw [hη₁Ball y (hChiBall hy)]; exact one_ne_zero)
+      rw [hη₂One y h1]; exact one_ne_zero))
+  have hChiBodySub : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) :=
+    primaryCutoffBody_subset_closedBall hRpadPos.le hChiTsupp (z p) d cut
+  have hBoBodyEq : B_outer.body = primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d := by
+    dsimp only [FixedGaussianMaterial.body]; rw [hBoCut, hBoCtr, hBoW]
+  -- 2. Common `M_fs` and `vs` degree bounds
+  let gapFac : ℝ := (1 + gap⁻¹) ^ S_ord
+  have hGapFac1 : 1 ≤ gapFac := one_le_pow₀ (by linarith only [inv_pos.mpr hgap])
+  let M_fs : ℝ := C_hist * gapFac
+  have hMfs1 : 1 ≤ M_fs := one_le_mul_of_one_le_of_one_le hChist hGapFac1
+  have hNormDeg : ∀ q ∈ normalizeHistory ((b : ℝ) : ℂ) vs, ∀ l : Fin n,
+      (q l).totalDegree ≤ D₀ ∧ polyCutNorm D₀ (q l) ≤ M_fs := by
+    intro q hq l
+    rw [← hBuf, ← hSame, List.mem_map] at hq
+    obtain ⟨f, hfMem, rfl⟩ := hq
+    obtain ⟨uIdx, rfl⟩ := List.mem_iff_get.mp hfMem
+    exact hDegNorm uIdx l
+  have hVsDeg : ∀ uIdx : Fin vs.length, ∀ a : Fin n, (vs.get uIdx a).totalDegree ≤ D₀ := by
+    intro uIdx a
+    have hMem : (normalizeHistory ((b : ℝ) : ℂ) vs).get
+        ⟨uIdx.val, by rw [normalizeHistory_length]; exact uIdx.isLt⟩ ∈ normalizeHistory ((b : ℝ) : ℂ) vs :=
+      List.get_mem _ _
+    have hD1 := (hNormDeg _ hMem a).1
+    have hGet := normalizeHistory_get ((b : ℝ) : ℂ) vs uIdx
+    have hEq : ((normalizeHistory ((b : ℝ) : ℂ) vs).get
+        ⟨uIdx.val, by rw [normalizeHistory_length]; exact uIdx.isLt⟩) a =
+        C (((b : ℝ) : ℂ) ^ positiveGrade vs uIdx) * (vs.get uIdx a) := by
+      have h1 := congrFun hGet a
+      simpa only [Pi.smul_apply, smul_eq_C_mul] using h1
+    rw [hEq] at hD1
+    have hNe : (((b : ℝ) : ℂ) ^ positiveGrade vs uIdx) ≠ 0 :=
+      pow_ne_zero _ (Complex.ofReal_ne_zero.mpr b.property.ne')
+    rwa [totalDegree_C_mul hNe] at hD1
+  refine ⟨B_outer, hBoSrc, hBoCtr, hBoW, hBoFreq.trans hBfreqEq.symm, hBoCut.trans hBcutEq.symm, ?_, ?_⟩
+  · -- 3. Exact `sourceProjection` `ForcingJet` on `B_outer` (literally `hOuterRaw`, ZERO `H₀`!)
+    intro x hxB u v
+    have hxBall : x ∈ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) := hChiBodySub (hBoBodyEq ▸ hxB)
+    have hxO : x ∈ O := hBallO hxBall
+    have hTrack : ∀ t ∈ Icc (0 : ℝ) 1, z p + t • (x - z p) ∈ O := fun t ht => by
+      refine hBallO ?_
+      have hzIn : z p ∈ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) := mem_closedBall_self (by positivity)
+      have hConv := (convex_closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad)) hzIn hxBall
+        (sub_nonneg.mpr ht.2) ht.1 (by ring)
+      have hPt : (1 - t) • z p + t • x = z p + t • (x - z p) := by rw [sub_smul, one_smul, smul_sub]; abel
+      rwa [hPt] at hConv
+    obtain ⟨hWbd, _, hH'Entry, hVwh, _⟩ := compactHessXi_coframe_and_whitened_bounds hMH hc hMξ hSymm hPos hHX
+    have hColJet := hPcj (whitenedHessian (H p)) hH'Entry
+      (primaryNormalized 1 (W_z (z p)) d (W_z x)) (b : ℝ) vs M_fs (zero_le_one.trans hMfs1) hNormDeg
+    let pk : HessVec n × StrongDual ℝ (E n) := (WithLp.toLp 2 (fun rc => H p rc.1 rc.2), ξ p)
+    have hHkEq : H_k pk = H p := hessVecToSymMatrix_of_symm (H p) hSymm
+    have hd1 : (d : ℝ) ≤ 1 := hdb.trans hb1
+    obtain ⟨hCutUniv, hTailUniv⟩ := hWhitCut pk hHX (z p) x obs d b hd1 hdb hobs (cut : ℝ)
+      ⟨cut.property.le, hcut1⟩ vs (C_pcj * M_fs) (by positivity)
+      (fun q hq a => by
+        have h1 := (hColJet q hq a).1
+        rwa [physicalCoframe_congr_H hHkEq (hessVecToSymMatrix_transpose pk.1)
+          (compactHessXi_subset_omegaHess n hc hHX) hSymm hPos])
+    have hCutO : ForcingJet m obs O {x} (observationCut χ (z p) d (cut : ℝ)) cut_p :=
+      ⟨hCutUniv.smooth.mono (subset_univ O), hCutUniv.budget.1.mono (subset_univ O), hCutUniv.budget.2⟩
+    have hTailO : ForcingJet m obs O {x}
+        (cutoffStress «D».stress (observationCut χ (z p) d (cut : ℝ))
+          (covectorChannel false (pulledPrimary (H p) hSymm hPos (ξ p) (z p) d vs)))
+        (whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
+          (C_pcj * M_fs) cut_p (primaryOffset (z p) d x)) := by
+      have hT := hTailUniv false
+      rw [pulledPrimary_congr_H hHkEq _ _ hSymm hPos,
+        physicalCoframe_congr_H hHkEq _ _ hSymm hPos, ← hDj] at hT
+      exact ⟨hT.smooth.mono (subset_univ O), hT.budget.1.mono (subset_univ O), hT.budget.2⟩
+    have hOuterRaw := canonical_transport_outer_metric_jet_at_v «D» S_ord m α hm O opO hOsub
+      hShape hImm (z p) (hOsub (hBallO (mem_closedBall_self (by positivity)))) basisZ hDim dual hDualExp
+      (H p) hSymm hPos (ξ p) b₀ l sample ordinary hRes C_arr hArr x hxO obs d b hb1 hdb hobs
+      P₁_dual (hDualJet x hxO) hTrack C₀_seg (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1))
+      hC₀ (by positivity) χ (cut : ℝ) cut_p _ hCutO (hSeg x hxO) hColJet hTailO u v
+    have hVsLen : vs.length = S_ord + 1 := by
+      have h1 : (fs.map (fun f => f p)).length = (normalizeHistory (buf p : ℂ) vs).length := congrArg List.length hSame
+      rwa [List.length_map, normalizeHistory_length, hLen] at h1
+    have hCostLe :
+        (max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
+          physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+            ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+            (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)) ≤
+        ((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
+      have hLinP : physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+            ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+            (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)) =
+          gapFac * physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+            ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+            ((C_pcj * C_hist) * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (3 * S_ord + 1)) := by
+        unfold physicalPrimaryStressPrice; dsimp only [M_fs, D₀]; ring
+      have hSt := hStressGauss (whitenedHessian (H p)) ((ξ p).comp W_z.symm.toContinuousLinearMap)
+        hVwh (fun y => by rw [whitened_primary_damping (H p) hSymm hPos y]; linarith)
+        (W_z (z p)) (W_z x) d obs b hd1 hobs
+      have hExp1 : Real.exp (-(1 / 2 / 2 : ℝ) * ‖siteOffset d (W_z x) (W_z (z p))‖ ^ 2) ≤ 1 :=
+        Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg ‖siteOffset d (W_z x) (W_z (z p))‖])
+      have hSt1 : physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+            ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+            ((C_pcj * C_hist) * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (3 * S_ord + 1)) ≤
+          ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * Z_st := by
+        calc
+          _ ≤ ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ)) * Z_st * 1 :=
+                hSt.trans (mul_le_mul_of_nonneg_left hExp1 (by positivity))
+          _ ≤ ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord * 1) * Z_st * 1 :=
+                mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+                  (mul_le_mul_of_nonneg_left hd1 (by positivity)) hZstPos.le) zero_le_one
+          _ = ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * Z_st := by ring
+      have hWpow : (max 1 ‖W_z.toContinuousLinearMap‖) ^ m ≤ (max 1 wCap) ^ m :=
+        pow_le_pow_left₀ (le_max_of_le_left zero_le_one) (max_le_max_left 1 hWbd) m
+      rw [hLinP]
+      calc
+        (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * (gapFac * _)
+            ≤ (max 1 wCap) ^ m * (gapFac * (((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * Z_st)) :=
+              mul_le_mul hWpow (mul_le_mul_of_nonneg_left hSt1 (by positivity))
+                (by unfold physicalPrimaryStressPrice; positivity) (by positivity)
+        _ = ((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
+    have hTailLe :
+        2 * whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
+            (C_pcj * M_fs) cut_p (primaryOffset (z p) d x) ≤
+        C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
+      rw [whitenedCutStressPrice_factor, hVsLen, hDj]
+      have hExp1 : Real.exp (-c_ann * ‖primaryOffset (z p) d x‖ ^ 2) ≤ 1 :=
+        Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg ‖primaryOffset (z p) d x‖, hcAnnPos])
+      have hPowD : (d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1) ≤ (d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord := by
+        have h1 : (cut : ℝ) ^ (N_cut + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord := by
+          rw [pow_succ]
+          exact (mul_le_of_le_one_right (pow_nonneg cut.property.le _) hcut1).trans hCutAnn
+        have h2 : (d : ℝ) ^ 3 ≤ (d : ℝ) ^ 2 := by
+          rw [pow_succ]; exact mul_le_of_le_one_right (sq_nonneg _) hd1
+        exact mul_le_mul h2 h1 (pow_nonneg cut.property.le _) (sq_nonneg _)
+      have hWpow : (max 1 ‖W_z.toContinuousLinearMap‖) ^ m ≤ (max 1 wCap) ^ m :=
+        pow_le_pow_left₀ (le_max_of_le_left zero_le_one) (max_le_max_left 1 hWbd) m
+      have hCgPow : (coframeGrowth W_z) ^ (D₀ + 1) ≤ (max 1 (Real.sqrt 2 * wCap)) ^ (D₀ + 1) :=
+        pow_le_pow_left₀ (le_max_of_le_left zero_le_one)
+          (max_le_max_left 1 (mul_le_mul_of_nonneg_left hWbd (Real.sqrt_nonneg 2))) (D₀ + 1)
+      have hFac :
+          2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
+            (2 : ℝ) ^ m * B_ann * (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * ((S_ord + 1 : ℕ) : ℝ) *
+            (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * M_fs) * (coframeGrowth W_z) ^ (D₀ + 1)) ≤
+          C_tail * gapFac := by
+        have hEqL : 2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
+              (2 : ℝ) ^ m * B_ann * (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * ((S_ord + 1 : ℕ) : ℝ) *
+              (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * M_fs) * (coframeGrowth W_z) ^ (D₀ + 1)) =
+            (2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
+              (2 : ℝ) ^ m * B_ann * ((S_ord + 1 : ℕ) : ℝ) * (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * C_hist))) *
+            ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m * (coframeGrowth W_z) ^ (D₀ + 1)) * gapFac := by
           dsimp only [M_fs]; ring
-    _ = (d : ℝ) ^ 2 * ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord * (E_str_val * ‖u‖ * ‖v‖) := by
-          rw [hBufEq]
+        have hEqR : C_tail * gapFac =
+            (2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
+              (2 : ℝ) ^ m * B_ann * ((S_ord + 1 : ℕ) : ℝ) * (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m * (C_pcj * C_hist))) *
+            ((max 1 wCap) ^ m * (max 1 (Real.sqrt 2 * wCap)) ^ (D₀ + 1)) * gapFac := by
+          dsimp only [C_tail]; ring
+        rw [hEqL, hEqR]
+        refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+          (mul_le_mul hWpow hCgPow (by positivity) (by positivity)) (by positivity)) (by positivity)
+      calc
+        2 * (_ * ((d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1)) * Real.exp (-c_ann * ‖primaryOffset (z p) d x‖ ^ 2))
+            ≤ (2 * _) * ((d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1)) * 1 := by
+              rw [← mul_assoc, ← mul_assoc]
+              exact mul_le_mul_of_nonneg_left hExp1 (by positivity)
+        _ ≤ (C_tail * gapFac) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * 1 :=
+              mul_le_mul_of_nonneg_right (mul_le_mul hFac hPowD (by positivity) (by positivity)) zero_le_one
+        _ = C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
+    have hOuterPrice :
+        (2 : ℝ) ^ m * cut_p * (2 * ∑ _a : κ, (2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
+          ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
+            physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+              ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+              (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)))) +
+        2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
+          whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
+            (C_pcj * M_fs) cut_p (primaryOffset (z p) d x)) ≤
+        ((d : ℝ) ^ 2 * ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by
+      have hTnorm : ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ ≤ C_sym * ‖u‖ * ‖v‖ := by
+        rw [hDj]; exact norm_symmSquare_le j u v
+      have hSumEq : ∑ _a : κ, (2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
+          ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
+            physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+              ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+              (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1))) =
+          (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
+            ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
+              physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+                ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+                (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)))) := by
+        simp [nsmul_eq_mul]
+      rw [hSumEq]
+      have hPart1 : (2 : ℝ) ^ m * cut_p * (2 * ((Fintype.card κ : ℝ) * ((2 : ℝ) ^ m *
+          (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) * _))) ≤
+          ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_main *
+            ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
+        calc
+          _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
+                ((2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual))) * _ := by ring
+          _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
+                ((2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual))) *
+                (((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac) :=
+                mul_le_mul_of_nonneg_left hCostLe (by positivity)
+          _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_main *
+                ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by dsimp only [C_main]; ring
+      have hPart2 : 2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * _) ≤
+          ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_tail *
+            ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
+        calc
+          _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * (2 * _) := by ring
+          _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
+                (C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac) :=
+                mul_le_mul_of_nonneg_left hTailLe (norm_nonneg _)
+          _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_tail *
+                ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
+      have hBufEq : ((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac = ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord := by
+        dsimp only [gapFac, buffer_eff]
+        rw [← mul_pow, div_div_eq_mul_div, mul_comm (d : ℝ), mul_div_assoc]
+      calc
+        _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * (C_main + C_tail) *
+              ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by linarith only [hPart1, hPart2]
+        _ ≤ (C_sym * ‖u‖ * ‖v‖) * (C_main + C_tail) *
+              ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac :=
+              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+                (mul_le_mul_of_nonneg_right hTnorm (add_nonneg hCmain0 hCtail0)) (by positivity)) (by positivity)
+        _ = (d : ℝ) ^ 2 * (((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac) * (prev₀ * ‖u‖ * ‖v‖) := by
+              dsimp only [prev₀]; ring
+        _ = ((d : ℝ) ^ 2 * ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by rw [hBufEq]
+    refine ⟨O, opO, hxO, ?_⟩
+    have hOuterJ := hOuterRaw.increase hOuterPrice
+    rw [hDj] at hOuterJ
+    rw [hBoW]
+    exact ForcingJet.congr opO (singleton_subset_iff.mpr hxO) hOuterJ (fun y hy => hBoProj y hy u v)
+  · -- 4. Slow-envelope difference `ForcingJet N oneWidth univ {y}` for ALL `N ≤ Q_ord`, `P_mom`, `y`
+    intro N hN P_mom y
+    have hSegIn : ∀ w ∈ tsupport (fun u => χ ((cut : ℝ) • u)), segment ℝ (z p) (z p + (d : ℝ) • w) ⊆ O := by
+      intro w hw
+      have hInBody : z p + (d : ℝ) • w ∈ primaryCutoffBody (fun u => χ ((cut : ℝ) • u)) (z p) d := by
+        rw [primaryCutoffBody_offset]
+        simpa only [GaussianPrimary.offset_centered d.property.ne'] using hw
+      have hxBall : z p + (d : ℝ) • w ∈ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) := hChiBodySub hInBody
+      intro q hq
+      obtain ⟨a, t, ha0, ht0, hat, rfl⟩ := hq
+      exact hBallO ((convex_closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad))
+        (mem_closedBall_self (by positivity)) hxBall ha0 ht0 hat)
+    have hEnv := hEnvSpec ⟨N, Nat.lt_succ_of_le hN⟩ P_mom site i hm hμ1 b d cut hb1 hdb hcut1
+      «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O opO R₀ R_B F₀ E₁ hGeo hHess hSyn
+      K Ω T H ξ fs hLen z buf weight p hp hBuf hSymm hHX M_fs (zero_le_one.trans hMfs1) hDegNorm
+      vs hSame hVsDeg A hMark hCut hCoord hGrade hPow hTargetA hWindowA B_outer
+      hBoSrc hBoCtr hBoW hBoFreq hBoCut hBoRe hBoIm hSegIn y
+    simp only [C_env, dif_pos hN, ← hMatEq]
+    exact hEnv
 
 end SourceProjectionPrice
 

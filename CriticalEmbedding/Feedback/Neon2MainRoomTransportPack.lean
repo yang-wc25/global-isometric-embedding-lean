@@ -221,7 +221,7 @@ theorem room_sheet_homotopy_and_projection
     (plateauχ : ∀ y : E n, ‖y‖ < 1 → χ y = 1)
     (M_H c_pd M_ξ M_ll L_hx L_slow M_P M_dP M_incl C_ratio cG G₀ H₀ E₀
       c_intr c_U B_η B_g B_σ C_hist M_c_box L_q M_room R_pad : ℝ)
-    (E_str : ℝ≥0) (hc : 0 < c_pd) (hcIntr : 0 < c_intr) (hMll : 0 ≤ M_ll)
+    (C_env : ℕ → ℕ → ℝ) (E_str : ℝ≥0) (hc : 0 < c_pd) (hcIntr : 0 < c_intr) (hMll : 0 ≤ M_ll)
     (hM_P0 : 0 ≤ M_P) (hMincl0 : 0 ≤ M_incl) (hChist1 : 1 ≤ C_hist)
     (K_reader R_row : ℝ) (hKreader : 0 ≤ K_reader) (hRrow : 0 ≤ R_row)
     (hP1_dual C₀_seg : ℝ)
@@ -277,11 +277,11 @@ theorem room_sheet_homotopy_and_projection
     (hGeoHist : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
       «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O_big O_big b b (S_ord + 2 + Q_quad) cG G₀ R₀ R_B F₀ E₁)
     (hHessHist : ForcingJet (S_ord + 2 + Q_quad) b O_big O_big
-      (site.slope⁻¹ • ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
+      (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
     (hGeoHom : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
       «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O_big O_big b b (Q_ord + Q_quad) cG G₀ R₀ R_B F₀ E₁)
     (hHessHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
-      (site.slope⁻¹ • ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
+      (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
     (hSynHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
       (normalSynthesisMap j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
         (fun _ => ContinuousLinearMap.id ℝ (E k))) E₀)
@@ -425,7 +425,6 @@ theorem room_sheet_homotopy_and_projection
       let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
         (nativeSlotPowers (J := Uidx) capD Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc
       ∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
-        ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ) ^ 2 →
         (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
         ∀ (T : NativeMaterialBuffer (closure O_eta ×ˢ K_ang) (O_big ×ˢ Ω_ang))
           (fs : List (E n × Ang → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
@@ -481,10 +480,20 @@ theorem room_sheet_homotopy_and_projection
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) p.1 d ⊆ site.window i,
           let B := U.material site i mFlat p.1 d cut target window
           let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
-          ∀ x ∈ B.body, ∀ u v : E n,
-            ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
-              ForcingJet m_proj obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-                (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) :
+          ∃ B_outer : FixedGaussianMaterial site,
+            B_outer.source = i ∧ B_outer.center = p.1 ∧ B_outer.width = d ∧
+            B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+            (∀ x ∈ B_outer.body, ∀ u v : E n,
+              ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
+                ForcingJet m_proj obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
+                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+            (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) :
     let D₀ := 3 * S_ord
     let cap := n * (D₀ + 1)
     let Uidx := Fin (S_ord + 1) × Fin 3
@@ -516,17 +525,26 @@ theorem room_sheet_homotopy_and_projection
             (rawGroundColumn j₀ met («D».frame z) («D».row z) (ξ (z, p)) (bRight (z, p)) (H (z, p)))
             (eb r_i) (eb c_j)) ∧
       (∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
-        ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ) ^ 2 →
         (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
         ∀ p ∈ K_ang, ∀ z ∈ O, closedBall z ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O_big →
         ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
         ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
         let B := U.material site i (q_path 1 p z) z d cut target window
         let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
-        ∀ x ∈ B.body, ∀ u v : E n,
-          ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
-            ForcingJet m_proj obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-              (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+        ∃ B_outer : FixedGaussianMaterial site,
+          B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
+          B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+          (∀ x ∈ B_outer.body, ∀ u v : E n,
+            ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
+              ForcingJet m_proj obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
+                (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+          (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
+            ForcingJet N ⟨1, one_pos⟩ univ {y}
+              (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+              (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
+            ForcingJet N ⟨1, one_pos⟩ univ {y}
+              (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+              (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
       (∀ z ∈ O, ∀ p ∈ K_ang, (U.mark (q_path 1 p z)).frequency = ξ (z, p)) := by
   classical
   intro D₀ cap Uidx Slot U eb θ_tr
@@ -720,8 +738,8 @@ theorem room_sheet_homotopy_and_projection
         («D».stress.symm (symmetricSquareProduct (E n) (eb r_i) (eb c_j)))
     rw [hRawEq]
     rfl
-  · -- 6. Exact `s = 1` `sourceProjection` `ForcingJet` (`hProj`)
-    intro obs cut hobs hcut1 hReserve hCutAnn p hp z hz hBallO target window
+  · -- 6. Exact `s = 1` outer wave `B_outer` (`sourceProjection` + slow-envelope difference)
+    intro obs cut hobs hcut1 hCutAnn p hp z hz hBallO target window
     have hq1 : q_path 1 p z = polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shiftU)
         (globalNativeTaylorMark Q_ord cap T rowsU Prod.fst gradeU (fun _ => (b : ℝ)) (fun _ => 1) ξ H ((d : ℝ) / (b : ℝ), (z, p)))) := by
       simpa only [one_mul] using hqEq 1 p hp z hz
@@ -775,7 +793,7 @@ theorem room_sheet_homotopy_and_projection
     have hSegZ := hSegSpec z hzBig basisZ hBasBdZ (H (z, p)) (hSample (z, p) hzpOm).2.2.1
       (hSample (z, p) hzpOm).2.2.2.2.1 (ξ (z, p)) (hHXMem (z, p) hzpOm)
     have hSameZ : fs.map (fun f => f (z, p)) = normalizeHistory (b : ℂ) _ := (hSameAt (z, p) hzpOm).1
-    have hProjOut := hProjPrice obs cut hobs hcut1 hReserve hCutAnn T fs hFsLen (z, p) hzpK hBallO hDegNorm
+    have hProjOut := hProjPrice obs cut hobs hcut1 hCutAnn T fs hFsLen (z, p) hzpK hBallO hDegNorm
       basisZ hDimZ dual hDualExp (hDualJetW obs hObsLeW) hSameZ hSegZ A (by rw [hAmark, hDj])
       hAcut hAcoord hAgrade hApow target window
     simpa only [hq1] using hProjOut
@@ -883,7 +901,7 @@ theorem room_subBall_transport_pack_of_trace
     (M_ang m_mass M_mass M_H_mat c_pd M_ξ M_ll L_hx L_slow c_intr c_U C_osc B_raw_col
       M₀_raw γ slowFee₂ K_reader R_row₂ C_ratio cG G₀ H₀ E₀ B_η B_g B_σ
       M_P M_dP M_incl P₁_dual C₀_seg C_hist M_c_box L_q M_room C_tr R_pad : ℝ)
-    (E_str : ℝ≥0)
+    (C_env : ℕ → ℕ → ℝ) (E_str : ℝ≥0)
     (hMang : ‖(radialMomentCoordEquiv arity).toContinuousLinearMap‖ ≤ M_ang)
     (hMassBd : ∀ j : Fin R.packet.count,
       m_mass ≤ (R.packet.sheetLaw j).real Set.univ ∧ (R.packet.sheetLaw j).real Set.univ ≤ M_mass ∧
@@ -958,11 +976,11 @@ theorem room_subBall_transport_pack_of_trace
     (hGeoHist : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
       R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big O_big b b (S_ord + 2 + Q_quad) cG G₀ R₀ R_B F₀ E₁)
     (hHessHist : ForcingJet (S_ord + 2 + Q_quad) b O_big O_big
-      (site.slope⁻¹ • ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
+      (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
     (hGeoHom : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
       R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big O_big b b (Q_ord + Q_quad) cG G₀ R₀ R_B F₀ E₁)
     (hHessHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
-      (site.slope⁻¹ • ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
+      (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
     (hSynHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
       (normalSynthesisMap j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) R.normal.frame
         (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n)))) E₀)
@@ -1274,7 +1292,6 @@ theorem room_subBall_transport_pack_of_trace
       let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
         (nativeSlotPowers (J := Uidx) capD Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       ∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
-        ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ) ^ 2 →
         (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
         ∀ (H : E n × Ang → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Ang → StrongDual ℝ (E n))
           (bRight : E n × Ang → Fin 2 → StrongDual ℝ (E n)) (lLeft : E n × Ang → Fin 2 → StressCoordinateModel n)
@@ -1350,10 +1367,20 @@ theorem room_subBall_transport_pack_of_trace
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) p.1 d ⊆ site.window i,
           let B := U.material site i mFlat p.1 d cut target window
           let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
-          ∀ x ∈ B.body, ∀ u v : E n,
-            ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
-              ForcingJet m_proj obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-                (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖)))
+          ∃ B_outer : FixedGaussianMaterial site,
+            B_outer.source = i ∧ B_outer.center = p.1 ∧ B_outer.width = d ∧
+            B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+            (∀ x ∈ B_outer.body, ∀ u v : E n,
+              ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
+                ForcingJet m_proj obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
+                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+            (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
+              ForcingJet N ⟨1, one_pos⟩ univ {y}
+                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+                (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)))
     (hContTr :
       let hSpec := radialMomentBody_and_haar_spec arity
       letI : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hSpec.1
@@ -1445,19 +1472,28 @@ theorem room_subBall_transport_pack_of_trace
               cutSlotChartForm (U.mark (q_path a 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
                 χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
           ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) ∧
-      -- 3. `s = 1` `sourceProjection` `ForcingJet` (`hProj`)
+      -- 3. `s = 1` exact forward outer wave `B_outer` (`sourceProjection` + slow-envelope difference)
       (∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
-        ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord * (d : ℝ) ^ 2 →
         (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
         ∀ a : Fin R.packet.count, ∀ p ∈ K_ang, ∀ z ∈ O, closedBall z ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O_big →
         ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
         ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
         let B := U.material site i (q_path a 1 p z) z d cut target window
         let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
-        ∀ x ∈ B.body, ∀ u v : E n,
-          ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
-            ForcingJet m_proj obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-              (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+        ∃ B_outer : FixedGaussianMaterial site,
+          B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
+          B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+          (∀ x ∈ B_outer.body, ∀ u v : E n,
+            ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
+              ForcingJet m_proj obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
+                (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+          (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
+            ForcingJet N ⟨1, one_pos⟩ univ {y}
+              (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+              (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
+            ForcingJet N ⟨1, one_pos⟩ univ {y}
+              (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+              (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
       -- 4. Room continuum transport operator `Φ_cut_chart` directly matching `manifold_transport_neumann_closure`
       (let F_sheet : Fin R.packet.count → ((Ang × E n) × E n) → ChartForm (E n) := fun a trip =>
           cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
@@ -1674,7 +1710,7 @@ theorem room_subBall_transport_pack_of_trace
     exact room_sheet_homotopy_and_projection (Module.finBasis ℝ (StressCoordinateModel n)) j₀
       (registeredStressCoordinateMetric n) hDimS S_ord Q_ord Q_quad J_max m_proj N_cut
       χ compactχ smoothχ plateauχ ((n : ℝ) * M_H_mat) c_pd M_ξ M_ll L_hx L_slow M_P M_dP M_incl C_ratio cG G₀ H₀ E₀
-      c_intr c_U B_η B_g B_σ C_hist M_c_box L_q M_room R_pad E_str hc hcIntr hMll hMP0 hMincl0 hChist1
+      c_intr c_U B_η B_g B_σ C_hist M_c_box L_q M_room R_pad C_env E_str hc hcIntr hMll hMP0 hMincl0 hChist1
       K_reader R_row₂ hKreader hRrow P₁_dual C₀_seg site i hm hm1 D_Obig R.tensor_eq b d w_big hb1 hdb hbw
       gap hgap hgap1 hRatioGap hPair O O_eta O_big opO opOeta opObig hOOeta hClEtaBig hCompClEta
       Subset.rfl hObigTarget hObigSiteWin hObigConv (fun x _ => congrFun R.metric_eq x) x₀ hx₀ c₀
@@ -1697,8 +1733,8 @@ theorem room_subBall_transport_pack_of_trace
         (by simpa only [zero_add, ptOf, HOf, ξOf] using hHX_u_j.1.1)
         (by simpa only [zero_add, ptOf, HOf, ξOf] using hHX_u_j.1.2.1)
         hDeg hJet)
-      (fun obs cut hobs hcut1 hRes hCutAnn T fs hLen p hp hBallO hDegNorm basisZ hDimZ dual hDualExp hDualJet =>
-        hProjPrice obs cut hobs hcut1 hRes hCutAnn (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
+      (fun obs cut hobs hcut1 hCutAnn T fs hLen p hp hBallO hDegNorm basisZ hDimZ dual hDualExp hDualJet =>
+        hProjPrice obs cut hobs hcut1 hCutAnn (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
           T fs hLen p hp hBallO (hSample_j p (T.subset hp)).2.2.1 (hHXMem_j p (T.subset hp)) hDegNorm
           basisZ hDimZ dual hDualExp hDualJet (hSample_j p (T.subset hp)) (hOrd_j p (T.subset hp))
           (fun u₁ hu₁ v₁ hv₁ => abs_pos.mp (lt_of_lt_of_le hgap ((hUfloor_j p (T.subset hp)).2 u₁ hu₁ v₁ hv₁))))
@@ -1818,8 +1854,8 @@ theorem room_subBall_transport_pack_of_trace
     rw [h1, h2, hθEq]
   exact ⟨raw_sub, q_path, hRawSm, hRawNormSub, hRawMargSub, hRawJetSub, hRawAnnSub,
     hqSm, hqBox, hqFunit,
-    fun obs cut hobs hcut1 hRes hCutAnn a p hp z hz hBallO target window =>
-      hqProj a obs cut hobs hcut1 hRes hCutAnn p hp z hz hBallO target window,
+    fun obs cut hobs hcut1 hCutAnn a p hp z hz hBallO target window =>
+      hqProj a obs cut hobs hcut1 hCutAnn p hp z hz hBallO target window,
     hContSpec, hFreqMatch⟩
 
 end TraceRoomTransportPack

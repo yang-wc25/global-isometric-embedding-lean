@@ -474,7 +474,7 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
         let «G» := F ∘ (e.symm : E n → M)
         PhysicalSourceRowGeometry j μ «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
           O O b b (S_ord + m) cG G₀ R₀ R_B F₀ E₁ →
-        ForcingJet (S_ord + m) b O O (μ⁻¹ • ShapeResponse.rawHessian «G») H₀ →
+        ForcingJet (S_ord + m) b O O (ShapeResponse.rawHessian «G») H₀ →
         ForcingJet (S_ord + m) b O O (fun y : E n => metricKernelProjection met («D».row y)) M_P →
         ForcingJet (S_ord + m) b O O (fderiv ℝ (fun y : E n => metricKernelProjection met («D».row y))) M_dP →
         ∀ (z : E n) (hz : z ∈ O) (basisZ : Module.Basis κ ℝ («D».row z).ker)
@@ -489,7 +489,7 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
             Tw.Segment m S_ord 1 (W z) (primaryNormalized 1 (W z) d (W x)) d b C₀_seg := by
   classical
   obtain ⟨_, C_chr, _, hCchr0, hGeoTan⟩ :=
-    PhysicalSourceRowGeometry.tangent_and_constant_stress_jets (k := k) j (S_ord + m) cG G₀ H₀ hcG hG₀ hH₀
+    PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw (k := k) j (S_ord + m) cG G₀ H₀ hcG hG₀ hH₀
   let C_mix : ℝ := ‖contractionKernelCovectorOperator j.toLinearMap‖
   let wInv : ℝ := max 1 (Real.sqrt c_pd)⁻¹
   have hwInv1 : 1 ≤ wInv := le_max_left _ _

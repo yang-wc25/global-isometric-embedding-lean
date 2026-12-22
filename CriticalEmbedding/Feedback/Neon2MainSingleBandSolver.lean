@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
+import CriticalEmbedding.Feedback.Neon2MainForwardWave
 
 /-!
 # Generic Zero-`Coefficients/` Single-Band Transport Solver (`Neon2MainSingleBandSolver`)
@@ -55,6 +56,7 @@ open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
+open CriticalEmbedding.Feedback.Neon2MainForwardWave
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -146,43 +148,30 @@ local notation "IY" => 𝓘(ℝ, Y)
 local notation "Tensor" => TensorSection (I := IM) (M := M)
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
-/-- Packages per-room discrete placements `⟨i, a, m, l⟩` into an actual zero-mean injective
-single-letter `MixedPhysicalWeight Reg n M` and `MixedPrimaryCover`, with exact Hermitian tensor
-identification `H_tot = ∑ i, H_room i`. -/
+/-- Packages per-room discrete placements `B_placed i a m l : FixedGaussianMaterial site` into an
+actual zero-mean injective single-letter `MixedPhysicalWeight Reg n M` + `MixedPrimaryCover`,
+with exact Hermitian tensor identification `H_tot = ∑ i, H_room i`. -/
 theorem build_band_singleLetter_weight_and_cover
-    (χ : X → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
-    (coord : Fin n → X →L[ℝ] ℝ) (powers : J → Fin n → ℕ)
-    (M_w M_wt M_ξ M_d c_pd M_ch M_c : ℝ) (hc_pd : 0 < c_pd)
     (site : MixedPhysicalSite Reg «ι» n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (owner : R_idx → «ι») (count : R_idx → ℕ)
     (sites : R_idx → Finset (Fin n → ℤ)) (L_at : ℕ)
-    (d r_step ρ_cut : Pos)
-    (markP : ∀ (i : R_idx), Fin (count i) → ↥(sites i) → Fin L_at → MarkParam J n)
-    (fit : ∀ (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at),
-      primaryCutoffBody (fun y => χ ((ρ_cut : ℝ) • y)) (physicalLatticeSite (r_step : ℝ) m.val) d ⊆
-        (site.chart (owner i)).target)
-    (win : ∀ (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at),
-      (site.chart (owner i)).symm '' primaryCutoffBody (fun y => χ ((ρ_cut : ℝ) • y))
-        (physicalLatticeSite (r_step : ℝ) m.val) d ⊆ site.window (owner i))
+    (d : Pos)
+    (B_placed : ∀ (i : R_idx), Fin (count i) → ↥(sites i) → Fin L_at → FixedGaussianMaterial site)
+    (hPlacedSrc : ∀ i a m l, (B_placed i a m l).source = owner i)
+    (hPlacedW : ∀ i a m l, (B_placed i a m l).width = d)
     (mag : ∀ (i : R_idx), Fin (count i) → ↥(sites i) → Fin L_at → ℝ)
     (keyOf : (Σ (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)), Fin L_at) → Reg)
     (hKeyInj : Function.Injective keyOf)
     (countRate loss : ℝ≥0)
     (hOcc : ∀ b z, z ∈ site.obs b →
-      let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
       let Idx := Σ (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)), Fin L_at
       let occ := Finset.univ.filter (fun idx : Idx =>
-        let B := U.material site (owner idx.1) (markP idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
-          (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d ρ_cut
-          (fit idx.1 idx.2.1 idx.2.2.1 idx.2.2.2) (win idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
+        let B := B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
         (site.chart b).symm z ∈ B.chart.symm '' B.body)
       (occ.card : ℝ) ≤ (countRate : ℝ) * site.amplitude ^ (-(loss : ℝ))) :
-    let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
     let Idx := Σ (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)), Fin L_at
     let eIdx : Idx ≃ Fin (Fintype.card Idx) := Fintype.equivFin Idx
-    let B_at (idx : Idx) := U.material site (owner idx.1) (markP idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
-      (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d ρ_cut
-      (fit idx.1 idx.2.1 idx.2.2.1 idx.2.2.2) (win idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
+    let B_at (idx : Idx) := B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
     let magAt (idx : Idx) := mag idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
     ∃ (W : Weight) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) W),
       ∃ hCnt : W.weight.count = Fintype.card Idx,
@@ -204,7 +193,7 @@ theorem build_band_singleLetter_weight_and_cover
         ∑ i : R_idx, ∑ a : Fin (count i), ∑ m : ↥(sites i), ∑ l : Fin L_at,
           scaledGaussianHermitianTensor (B_at ⟨i, a, m, l⟩) (magAt ⟨i, a, m, l⟩) := by
   classical
-  intro U Idx eIdx B_at magAt
+  intro Idx eIdx B_at magAt
   let N_tot := Fintype.card Idx
   let W : Weight :=
     { weight :=
@@ -218,13 +207,22 @@ theorem build_band_singleLetter_weight_and_cover
       label := fun u => Finsupp.single (keyOf (eIdx.symm u)) 1 }
   let live := site.withMaterialPhases phase wave
   have hChartEq (s : «ι») : live.chart s = site.chart s := rfl
+  have hBchartEq (idx : Idx) : (B_at idx).chart = site.chart (owner idx.1) := by
+    change site.chart (B_at idx).source = site.chart (owner idx.1)
+    rw [hPlacedSrc idx.1 idx.2.1 idx.2.2.1 idx.2.2.2]
   let cover : MixedPrimaryCover live W :=
     { source := fun u => owner (eIdx.symm u).1
       body := fun u => (B_at (eIdx.symm u)).body
       primary := fun u => keyOf (eIdx.symm u)
-      closed := fun u => (B_at (eIdx.symm u)).closedBody
-      realBody := fun u => (tsupport_smul_subset_right _ _).trans (B_at (eIdx.symm u)).real_spec.2.1
-      imagBody := fun u => (tsupport_smul_subset_right _ _).trans (B_at (eIdx.symm u)).imag_spec.2.1
+      closed := fun u => by
+        have hC := (B_at (eIdx.symm u)).closedBody
+        rwa [hBchartEq] at hC
+      realBody := fun u => by
+        have hR := (tsupport_smul_subset_right _ _).trans (B_at (eIdx.symm u)).real_spec.2.1
+        rwa [hBchartEq] at hR
+      imagBody := fun u => by
+        have hI := (tsupport_smul_subset_right _ _).trans (B_at (eIdx.symm u)).imag_spec.2.1
+        rwa [hBchartEq] at hI
       label := fun _ => Or.inl rfl
       countRate := countRate
       loss := loss
@@ -234,9 +232,12 @@ theorem build_band_singleLetter_weight_and_cover
             (Finset.univ.filter (fun idx : Idx => (site.chart b).symm z ∈ (B_at idx).chart.symm '' (B_at idx).body)).card := by
           refine Finset.card_bij (fun u _ => eIdx.symm u) (fun u hu => ?_)
             (fun u₁ _ u₂ _ h => eIdx.symm.injective h) (fun idx hidx => ⟨eIdx idx, ?_, eIdx.symm_apply_apply idx⟩)
-          · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2⟩
+          · have h2 := (Finset.mem_filter.mp hu).2
+            rw [hChartEq, ← hBchartEq] at h2
+            exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, h2⟩
           · refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
-            simpa only [Equiv.symm_apply_apply] using (Finset.mem_filter.mp hidx).2
+            have h2 := (Finset.mem_filter.mp hidx).2
+            simpa only [Equiv.symm_apply_apply, hChartEq, ← hBchartEq] using h2
         rw [hCard]
         exact hOcc b z hz }
   have hSumEq :
@@ -255,6 +256,7 @@ theorem build_band_singleLetter_weight_and_cover
     rw [Fintype.sum_sigma]
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Fintype.sum_sigma]
+  have _ := hPlacedW
   exact ⟨W, cover, rfl, rfl, fun u => contMDiff_const.smul (B_at (eIdx.symm u)).imag_spec.1,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
     hKeyInj.comp eIdx.symm.injective, fun _ => rfl, fun _ => rfl, fun _ => rfl, rfl, rfl, hSumEq⟩
@@ -279,18 +281,86 @@ local notation "IY" => 𝓘(ℝ, Y)
 local notation "Tensor" => TensorSection (I := IM) (M := M)
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
+private theorem outer_nativePacketBound_scale {e : OpenPartialHomeomorph M X} {z : X} {g : ℕ} {δ B : ℝ}
+    {f : M → Y} (hSm : ContMDiff IM IY ∞ f) (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
+    (hz : z ∈ e.target) (hBd : NativePacketBound e z g δ f B) (c : ℝ) :
+    NativePacketBound e z g δ (c • f) (|c| * B) := by
+  refine ⟨?_, ?_⟩
+  · change ‖c • f (e.symm z)‖ ≤ |c| * B
+    rw [norm_smul, Real.norm_eq_abs]
+    exact mul_le_mul_of_nonneg_left hBd.1 (abs_nonneg c)
+  · intro j hj
+    have hAt : ContDiffAt ℝ (j + 1) (f ∘ (e.symm : X → M)) z :=
+      ((hSm.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn.contDiffAt
+        (e.open_target.mem_nhds hz)).of_le (by simp)
+    have hEq : (c • f) ∘ (e.symm : X → M) = c • (f ∘ (e.symm : X → M)) := rfl
+    change δ ^ j * ‖iteratedFDerivWithin ℝ (j + 1) ((c • f) ∘ (e.symm : X → M)) e.target z‖ ≤ |c| * B
+    rw [iteratedFDerivWithin_of_isOpen (j + 1) e.open_target hz, hEq,
+      iteratedFDeriv_const_smul_apply' hAt, norm_smul, Real.norm_eq_abs]
+    have hjB := hBd.2 j hj
+    rw [iteratedFDerivWithin_of_isOpen (j + 1) e.open_target hz] at hjB
+    calc
+      δ ^ j * (|c| * ‖iteratedFDeriv ℝ (j + 1) (f ∘ (e.symm : X → M)) z‖)
+          = |c| * (δ ^ j * ‖iteratedFDeriv ℝ (j + 1) (f ∘ (e.symm : X → M)) z‖) := by ring
+      _ ≤ |c| * B := mul_le_mul_of_nonneg_left hjB (abs_nonneg c)
+
+private theorem outer_quarticComponentJet_scale_linearStrain {site : MixedPhysicalSite Reg «ι» n M}
+    {f : M → Y} (hSm : ContMDiff IM IY ∞ f) (c : ℝ) {b : «ι»} {z : X} {k : ℕ} {fee : ℝ} {u v : X}
+    (hJet : QuarticComponentJet (fun y =>
+      quarticPacketComponent (site.chart b) u v (linearStrain (I := IM) site.σ site.reference f) y)
+      z k site.δ fee) :
+    QuarticComponentJet (fun y =>
+      quarticPacketComponent (site.chart b) u v (linearStrain (I := IM) site.σ site.reference (c • f)) y)
+      z k site.δ (|c| * fee) := by
+  have hLin : ∀ y, quarticPacketComponent (site.chart b) u v
+      (linearStrain (I := IM) site.σ site.reference (c • f)) y =
+      c * quarticPacketComponent (site.chart b) u v
+        (linearStrain (I := IM) site.σ site.reference f) y := by
+    intro y
+    change site.σ⁻¹ *
+        (inner ℝ (actualVelocity (I := IM) site.reference ((site.chart b).symm y) (inverseChartTangent (site.chart b) y u))
+                 (actualVelocity (I := IM) (c • f) ((site.chart b).symm y) (inverseChartTangent (site.chart b) y v)) +
+         inner ℝ (actualVelocity (I := IM) (c • f) ((site.chart b).symm y) (inverseChartTangent (site.chart b) y u))
+                 (actualVelocity (I := IM) site.reference ((site.chart b).symm y) (inverseChartTangent (site.chart b) y v))) =
+      c * (site.σ⁻¹ *
+        (inner ℝ (actualVelocity (I := IM) site.reference ((site.chart b).symm y) (inverseChartTangent (site.chart b) y u))
+                 (actualVelocity (I := IM) f ((site.chart b).symm y) (inverseChartTangent (site.chart b) y v)) +
+         inner ℝ (actualVelocity (I := IM) f ((site.chart b).symm y) (inverseChartTangent (site.chart b) y u))
+                 (actualVelocity (I := IM) site.reference ((site.chart b).symm y) (inverseChartTangent (site.chart b) y v))))
+    rw [ambientDerivative_const_rescale f hSm c ((site.chart b).symm y)]
+    simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
+    ring
+  refine
+    { window := hJet.window
+      isOpen := hJet.isOpen
+      mem := hJet.mem
+      reg := (hJet.reg.const_smul c).congr (fun y _ => (hLin y).symm) (hLin z).symm
+      bound := ?_ }
+  rw [iteratedFDerivWithin_of_isOpen k hJet.isOpen hJet.mem]
+  have hAt : ContDiffAt ℝ k (fun y => quarticPacketComponent (site.chart b) u v
+      (linearStrain (I := IM) site.σ site.reference f) y) z :=
+    hJet.reg.contDiffAt (hJet.isOpen.mem_nhds hJet.mem)
+  have hFun : (fun y => quarticPacketComponent (site.chart b) u v
+      (linearStrain (I := IM) site.σ site.reference (c • f)) y) =
+      c • (fun y => quarticPacketComponent (site.chart b) u v
+        (linearStrain (I := IM) site.σ site.reference f) y) := funext hLin
+  rw [hFun, iteratedFDeriv_const_smul_apply' hAt, norm_smul, Real.norm_eq_abs]
+  have hB := hJet.bound
+  rw [iteratedFDerivWithin_of_isOpen k hJet.isOpen hJet.mem] at hB
+  calc
+    site.δ ^ k * (|c| * ‖iteratedFDeriv ℝ k (fun y => quarticPacketComponent (site.chart b) u v
+        (linearStrain (I := IM) site.σ site.reference f) y) z‖)
+        = |c| * (site.δ ^ k * ‖iteratedFDeriv ℝ k (fun y => quarticPacketComponent (site.chart b) u v
+            (linearStrain (I := IM) site.σ site.reference f) y) z‖) := by ring
+    _ ≤ |c| * fee := mul_le_mul_of_nonneg_left hB (abs_nonneg c)
+
 /-- **Generic Single-Band Transport Primary & Mean Solver (`solve_singleBand_transport_primary_and_mean`)**:
 Works identically for BOTH Band 0 (`site` on `site.demand`, `w = t / 128`, `d = d₀`) and Band 1
-(`{ site with demand := T_unit }`, `w = d₀`, `d = d₁`)!
-Chains `manifold_transport_neumann_closure` + `build_band_singleLetter_weight_and_cover` +
-per-room `room_hermitian_quadrature_error` + `multiRoom_window_tensor_overlap_bound` +
-`transport_stage0_meanData_of_neumann_and_room_quadrature` + `transport_primary_stage0_prices` +
-`transport_primary_letterAttenuatedVelocityWindow`! -/
+(`{ site with demand := T_unit }`, `w = d₀`, `d = d₁`) with ANY placed `FixedGaussianMaterial`s
+`B_placed` (specifically our exact zero-`H₂` forward outer waves `B_outer`)! -/
 theorem solve_singleBand_transport_primary_and_mean
-    -- Universal menu & grid parameters
-    (χ : X → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
-    (coord : Fin n → X →L[ℝ] ℝ) (powers : J → Fin n → ℕ)
-    (M_w M_wt M_ξ M_d c_pd M_ch M_c : ℝ) (hc_pd : 0 < c_pd) (hMξ : 0 ≤ M_ξ)
+    -- Cutoff, frequency cap & grid parameters
+    (χ : X → ℝ) (M_ξ : ℝ) (hMξ : 0 ≤ M_ξ)
     (j_grid : S_grid ≃ₗ[ℝ] SymmetricSquare X)
     (β_grid : Module.Basis J_grid ℝ (StrongDual ℝ X)) (basis_grid : Module.Basis J_grid ℝ F_sp)
     (site : MixedPhysicalSite Reg «ι» n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
@@ -298,7 +368,7 @@ theorem solve_singleBand_transport_primary_and_mean
     (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
     (V_aux Z_aux : Weight)
     -- Scales
-    (w d r_step : Pos) (ν : ℝ) (hν : 0 ≤ ν)
+    (w d r_step : Pos) (ν : ℝ)
     -- Room cover & geometry
     (owner : R_idx → «ι») (count : R_idx → ℕ) (d_ker : ℕ)
     (O : R_idx → Set X) (opO : ∀ i, IsOpen (O i)) (hOobs : ∀ i, O i ⊆ site.obs (owner i))
@@ -328,7 +398,7 @@ theorem solve_singleBand_transport_primary_and_mean
     (hWider : Real.sqrt site.δ ≤ (w : ℝ)) (hδ1 : site.δ ≤ 1)
     (hCoarseW : Real.sqrt (site.amplitude ^ blockExponent r_stage) ≤ (w : ℝ))
     (hwInvLe : (w : ℝ)⁻¹ ≤ (site.withMaterialPhases phase wave).δ ^ (-3 / 2 : ℝ))
-    (K J_out N_Y m_prim : ℕ) (hK : 1 ≤ K)
+    (K J_out N_Y m_prim Q_ord : ℕ) (hK : 1 ≤ K)
     (hObsOrd : quarticFeedbackBase m_grade (nativeGridFeedbackDepth n r_stage) 0 + 2 ≤ J_out)
     (hNY : N_Y ≤ J_out)
     (hgJet : ∀ i, WeightedJetBound (J_out + K + 1) w (O i) (guard i) B_g)
@@ -355,7 +425,7 @@ theorem solve_singleBand_transport_primary_and_mean
     (hFloorRaw : ∀ i, ∀ x ∈ O i, ∀ a : Fin (count i), ∀ m_sq : ℝ, 0 ≤ m_sq → m_sq ≤ 1 →
       ∀ H : StrongDual ℝ S₀, ‖H‖ ≤ M_readInv * B_demand →
         1 ≤ C_scale * roomPosWeight (raw i x) a + m_sq * roomGramMap (raw i x) a H)
-    -- Per-room continuum transport operators `Φ_cut_chart` and discrete room placements
+    -- Per-room continuum transport operators `Φ_cut_chart` and discrete room placements `B_placed`
     (Φ_cut_chart : ∀ i : R_idx, (Fin (count i) → X → ℝ) → X → ChartForm X)
     (hΦcutSymm : ∀ i s_i x u v, Φ_cut_chart i s_i x u v = Φ_cut_chart i s_i x v u)
     (hΦcutAdd : ∀ i s₁ s₂,
@@ -426,46 +496,43 @@ theorem solve_singleBand_transport_primary_and_mean
         2 ^ (J_out + 1) * (2 ^ (J_out + 1) * (baseCost i).frame * 1) *
           halfCoefficientJetBudget (J_out + 1) (baseCost i).lower
             (‖bilinearEntries n‖ * ∑ l, (baseCost i).row l) (‖bilinearEntries n‖ * B_force_max) ≤ B_pos)
-    -- Discrete lattice sites, moment rules, chosen marks, letter keys, and quadrature error per room
+    -- Discrete lattice sites, moment rules, placed outer waves `B_placed`, letter keys, and quadrature error
     (L_at : ℕ)
-    (markP : ∀ (i : R_idx), Fin (count i) →
+    (B_placed : ∀ (i : R_idx), Fin (count i) →
       ↥(physicalLatticeSites (tsupport (guard i))
         ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
         r_step) →
-      Fin L_at → MarkParam J n)
-    (hMarkMem : ∀ i a m l, markP i a m l ∈
-      (univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd).parameters)
+      Fin L_at → FixedGaussianMaterial site)
+    (hPlacedMeta : ∀ i a m l,
+      let B := B_placed i a m l
+      B.source = owner i ∧ B.center = physicalLatticeSite (r_step : ℝ) m.val ∧ B.width = d ∧
+      ‖B.frequency‖ ≤ M_ξ ∧ B.cutoff = (fun y => χ (site.amplitude ^ ν • y)))
+    (P_prof : ℝ≥0)
+    (hPlacedProf : ∀ i a m l,
+      ForcingJet (m_prim + 3) ⟨1, one_pos⟩ univ univ
+        (fun y => GaussianPrimary.envelope y • (B_placed i a m l).realShape y) (P_prof : ℝ) ∧
+      ForcingJet (m_prim + 3) ⟨1, one_pos⟩ univ univ
+        (fun y => GaussianPrimary.envelope y • (B_placed i a m l).imagShape y) (P_prof : ℝ))
+    (C_att_fn : ℕ → ℕ → ℝ) (hCattNN : ∀ N_att P_mom, N_att + 1 ≤ Q_ord → 0 ≤ C_att_fn N_att P_mom)
+    (hPlacedAtt : ∀ N_att P_mom, N_att + 1 ≤ Q_ord → ∀ i a m l, ∀ y : X,
+      ForcingJet (N_att + 1) ⟨1, one_pos⟩ univ {y}
+        (fun u => GaussianPrimary.envelope u • (B_placed i a m l).realShape u) (C_att_fn N_att P_mom / (1 + ‖y‖) ^ P_mom) ∧
+      ForcingJet (N_att + 1) ⟨1, one_pos⟩ univ {y}
+        (fun u => GaussianPrimary.envelope u • (B_placed i a m l).imagShape u) (C_att_fn N_att P_mom / (1 + ‖y‖) ^ P_mom))
     (wtRule : ∀ (i : R_idx), Fin (count i) →
       ↥(physicalLatticeSites (tsupport (guard i))
         ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
         r_step) →
       Fin L_at → ℝ)
     (hWtNN : ∀ i a m l, 0 ≤ wtRule i a m l) (hWtLe1 : ∀ i a m l, wtRule i a m l ≤ 1)
-    (fit : ∀ (i : R_idx) (a : Fin (count i))
-      (m : ↥(physicalLatticeSites (tsupport (guard i))
-        ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
-        r_step))
-      (l : Fin L_at),
-      primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) m.val) d ⊆
-        (site.chart (owner i)).target)
-    (win : ∀ (i : R_idx) (a : Fin (count i))
-      (m : ↥(physicalLatticeSites (tsupport (guard i))
-        ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
-        r_step))
-      (l : Fin L_at),
-      (site.chart (owner i)).symm '' primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
-        (physicalLatticeSite (r_step : ℝ) m.val) d ⊆ site.window (owner i))
     (hAtomInQ : ∀ (i : R_idx) (a : Fin (count i))
       (m : ↥(physicalLatticeSites (tsupport (guard i))
         ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
         r_step))
       (l : Fin L_at),
-      primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) m.val) d ⊆
-        closedBall (c_room i) ((R_g + R_pad_g) * (w : ℝ)))
+      (B_placed i a m l).body ⊆ closedBall (c_room i) ((R_g + R_pad_g) * (w : ℝ)))
     (err_room : ℝ) (hErrRoomNN : 0 ≤ err_room)
     (hRoomQuad :
-      let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      let ρ_cut : Pos := ⟨site.amplitude ^ ν, Real.rpow_pos_of_pos site.positive _⟩
       ∀ (i : R_idx) (σ_i amp_i : Fin (count i) → X → ℝ),
         (∀ a, ContDiffOn ℝ ∞ (σ_i a) (O i)) →
         (∀ a, ∀ x ∈ O i, (1 / 2 : ℝ) ≤ σ_i a x) →
@@ -475,12 +542,10 @@ theorem solve_singleBand_transport_primary_and_mean
         let sites_i := physicalLatticeSites (tsupport (guard i))
           ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
           r_step
-        let B_mat := fun (a : Fin (count i)) (m : ↥sites_i) (l : Fin L_at) =>
-          U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l)
         let mag_i := fun (a : Fin (count i)) (m : ↥sites_i) (l : Fin L_at) =>
           Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) * amp_i a (physicalLatticeSite (r_step : ℝ) m.val)
         let H_room : Tensor := ∑ a : Fin (count i), ∑ m : ↥sites_i, ∑ l : Fin L_at,
-          scaledGaussianHermitianTensor (B_mat a m l) (mag_i a m l)
+          scaledGaussianHermitianTensor (B_placed i a m l) (mag_i a m l)
         ContDiffOn ℝ ∞ (chartTensorField (site.chart (owner i)) H_room) (site.chart (owner i)).target ∧
         WeightedJetBound J_out d (site.chart (owner i)).target
           (fun x => Φ_cut_chart i σ_i x - chartTensorField (site.chart (owner i)) H_room x) err_room)
@@ -492,41 +557,32 @@ theorem solve_singleBand_transport_primary_and_mean
     (hKeyInj : Function.Injective keyOf)
     (keyOwner : Reg → «ι») (keyCenter : Reg → X) (keyScale : Reg → Pos)
     (hPhaseWave :
-      let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      let ρ_cut : Pos := ⟨site.amplitude ^ ν, Real.rpow_pos_of_pos site.positive _⟩
       ∀ i a m l,
         let pos := physicalLatticeSite (r_step : ℝ) m.val
-        let B := U.material site (owner i) (markP i a m l) pos d ρ_cut (fit i a m l) (win i a m l)
+        let B := B_placed i a m l
         keyOwner (keyOf ⟨i, a, m, l⟩) = owner i ∧
         keyCenter (keyOf ⟨i, a, m, l⟩) = pos ∧
         keyScale (keyOf ⟨i, a, m, l⟩) = d ∧
         wave (keyOf ⟨i, a, m, l⟩) = (d : ℝ) ^ 2 ∧
         ∃ Ω : Set X, IsOpen Ω ∧ B.body ⊆ Ω ∧ Ω ⊆ (site.chart (owner i)).target ∧
           EqOn (phase (keyOf ⟨i, a, m, l⟩) ∘ ((site.chart (owner i)).symm : X → M))
-            (GaussianPrimary.phase (U.mark (markP i a m l)).frequency pos) Ω)
+            (GaussianPrimary.phase B.frequency pos) Ω)
     (countRate : ℝ≥0)
     (hOcc : ∀ b z, z ∈ site.obs b →
-      let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      let ρ_cut : Pos := ⟨site.amplitude ^ ν, Real.rpow_pos_of_pos site.positive _⟩
       let Idx := Σ (i : R_idx) (a : Fin (count i))
         (m : ↥(physicalLatticeSites (tsupport (guard i))
           ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
           r_step)), Fin L_at
       let occ := Finset.univ.filter (fun idx : Idx =>
-        let B := U.material site (owner idx.1) (markP idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
-          (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d ρ_cut
-          (fit idx.1 idx.2.1 idx.2.2.1 idx.2.2.2) (win idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
+        let B := B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
         (site.chart b).symm z ∈ B.chart.symm '' B.body)
       (occ.card : ℝ) ≤ (countRate : ℝ) * site.amplitude ^ (-(2 * (n : ℝ) * par.β)))
     (hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β)
     -- `sourceProjection` & Stage-0 primary/mean absorption budgets
     (S_ord : ℕ) (buffer_eff : Pos) (E_str : ℝ≥0)
     (hProj :
-      let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      let ρ_cut : Pos := ⟨site.amplitude ^ ν, Real.rpow_pos_of_pos site.positive _⟩
       ∀ i a m l,
-        let B := U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut
-          (fit i a m l) (win i a m l)
+        let B := B_placed i a m l
         ∀ x ∈ B.body, ∀ u v : X,
           ∃ V : Set X, IsOpen V ∧ x ∈ V ∧
             ForcingJet m_prim ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩ V {x}
@@ -557,9 +613,8 @@ theorem solve_singleBand_transport_primary_and_mean
       (((K + 1) * overlap_guard : ℕ) : ℝ) * (normalMeanChartPrice site J_out : ℝ) * B_pos ≤
         (B_mean_hi : ℝ))
     (hVelAbsorb :
-      let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
       let T := site.atlas.integerPacketTransitionCost site.window site.closed site.inside (m_prim + 2)
-      let P_tr := packetTransitionPrice T (m_prim + 2) * spatialPrimaryNativePrice (m_prim + 2) M_ξ (U.positionPrice (m_prim + 3))
+      let P_tr := packetTransitionPrice T (m_prim + 2) * spatialPrimaryNativePrice (m_prim + 2) M_ξ (P_prof : ℝ)
       let M_mag : ℝ := (2 : ℝ) ^ (J_out + 1) * B_g * C_sqrt
       ((countRate : ℝ) * M_mag * P_tr) * site.amplitude ^ (1 / 100 : ℝ) ≤ 1)
     (hErrAbsorb :
@@ -570,7 +625,6 @@ theorem solve_singleBand_transport_primary_and_mean
     let meanRate₀_hi : ForcingSeedRate := ⟨B_mean_hi, 0⟩
     let loss_cov : ℝ≥0 := ((n : ℝ≥0) * 2) * ⟨par.β, par.beta_pos.le⟩
     let M_mag : ℝ := (2 : ℝ) ^ (J_out + 1) * B_g * C_sqrt
-    let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
     let Idx := Σ (i : R_idx) (a : Fin (count i))
       (m : ↥(physicalLatticeSites (tsupport (guard i))
         ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
@@ -596,12 +650,10 @@ theorem solve_singleBand_transport_primary_and_mean
         ∀ k ≤ N_Y, (w : ℝ) ^ k *
           ‖iteratedFDeriv ℝ (k + 1) ((finiteNormalMean Finset.univ md.summands).field ∘
             ((live.chart b).symm : X → M)) z‖ ≤ mf) ∧
-      (∀ (N_att P_mom : ℕ) (rate_target : ForcingSeedRate) (C_att : ℝ),
-        let C_att_u := (transport_primary_letterAttenuatedVelocityWindow (M := M) («ι» := «ι»)
-          χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd hMξ N_att P_mom).choose
+      (∀ (N_att P_mom : ℕ), N_att + 1 ≤ Q_ord → ∀ (rate_target : ForcingSeedRate) (C_att : ℝ),
         let chart := returnedVelocityChartPrice
           (site.atlas.returnedVelocityTransition site.window site.closed site.inside N_att) N_att
-        let unitVal := M_mag * C_att_u * (1 + (2 : ℝ) ^ N_att * M_ξ)
+        let unitVal := M_mag * C_att_fn N_att P_mom * (1 + (2 : ℝ) ^ N_att * M_ξ)
         (countRate : ℝ) * ((chart : ℝ) * unitVal) ≤ (rate_target.coefficient : ℝ) →
         (loss_cov : ℝ) ≤ (rate_target.loss : ℝ) * τ →
         (chart : ℝ) * unitVal ≤ C_att * (rate_target.coefficient : ℝ) →
@@ -609,8 +661,7 @@ theorem solve_singleBand_transport_primary_and_mean
           LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
             keyOwner keyCenter keyScale key C_att z) := by
   classical
-  intro live meanRate₀_hi loss_cov M_mag U Idx
-  let ρ_cut : Pos := ⟨site.amplitude ^ ν, Real.rpow_pos_of_pos site.positive _⟩
+  intro live meanRate₀_hi loss_cov M_mag Idx
   let Q_cut (i : R_idx) : Set X := closedBall (c_room i) ((R_g + R_pad_g) * (w : ℝ))
   -- 1. Multi-chart continuum Neumann closure
   obtain ⟨σ_tot, amp, V_step, D_step, cost_step, hσSm, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet,
@@ -635,19 +686,29 @@ theorem solve_singleBand_transport_primary_and_mean
     dsimp only [loss_cov]; push_cast; ring
   have hOccCov : ∀ b z, z ∈ site.obs b →
       let occ := Finset.univ.filter (fun idx : Idx =>
-        let B := U.material site (owner idx.1) (markP idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
-          (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d ρ_cut
-          (fit idx.1 idx.2.1 idx.2.2.1 idx.2.2.2) (win idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
+        let B := B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
         (site.chart b).symm z ∈ B.chart.symm '' B.body)
       (occ.card : ℝ) ≤ (countRate : ℝ) * site.amplitude ^ (-(loss_cov : ℝ)) := by
     intro b z hz; rw [hLossEq]; exact hOcc b z hz
   obtain ⟨W, cover, hCnt, hMean0, hImagSm, hWaveEq, hRealEq, hImagEq, hLabEq, hKeyInjU,
       hCovSrc, hCovBody, hCovPrim, hCovRate, hCovLoss, hHermEq⟩ :=
-    build_band_singleLetter_weight_and_cover χ compactχ smoothχ coord powers
-      M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd site phase wave owner count sites L_at
-      d r_step ρ_cut markP fit win mag_fn keyOf hKeyInj countRate loss_cov hOccCov
+    build_band_singleLetter_weight_and_cover site phase wave owner count sites L_at
+      d B_placed (fun i a m l => (hPlacedMeta i a m l).1) (fun i a m l => (hPlacedMeta i a m l).2.2.1)
+      mag_fn keyOf hKeyInj countRate loss_cov hOccCov
   let eIdx : Idx ≃ Fin (Fintype.card Idx) := Fintype.equivFin Idx
   let idxOf (u : Fin W.weight.count) : Idx := eIdx.symm ⟨u.val, hCnt ▸ u.isLt⟩
+  let B_u (u : Fin W.weight.count) : FixedGaussianMaterial site :=
+    B_placed (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2
+  have hBodyEq (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at) :
+      (B_placed i a m l).body =
+        primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) m.val) d := by
+    have hm := hPlacedMeta i a m l
+    dsimp only [FixedGaussianMaterial.body]
+    rw [hm.2.2.2.2, hm.2.1, hm.2.2.1]
+  have hChartEqB (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at) :
+      (B_placed i a m l).chart = site.chart (owner i) := by
+    change site.chart (B_placed i a m l).source = site.chart (owner i)
+    rw [(hPlacedMeta i a m l).1]
   -- 3. Multi-chart room quadrature residual `Φ_cut σ_tot - H_tot`
   let Φ_cut_room (i : R_idx) : Tensor :=
     (symRoomChartFormLift (site.chart (owner i)) (Φ_cut_chart i (σ_tot i)) (hΦcutSymm i (σ_tot i))).val
@@ -655,9 +716,7 @@ theorem solve_singleBand_transport_primary_and_mean
     ∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ_cut_chart i (σ_tot i)) (hΦcutSymm i (σ_tot i))
   let H_room (i : R_idx) : Tensor :=
     ∑ a : Fin (count i), ∑ m : ↥(sites i), ∑ l : Fin L_at,
-      scaledGaussianHermitianTensor
-        (U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l))
-        (mag_fn i a m l)
+      scaledGaussianHermitianTensor (B_placed i a m l) (mag_fn i a m l)
   let D_room (i : R_idx) : Tensor := Φ_cut_room i - H_room i
   have hQuadRoom (i : R_idx) :=
     hRoomQuad i (σ_tot i) (amp i) (hσSm i) (hσPos i) (hAmpSq i) (hAmpZero i) (hAmpJet i)
@@ -669,11 +728,9 @@ theorem solve_singleBand_transport_primary_and_mean
     apply hx
     dsimp only [H_room]
     have hZeroTerm (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at) :
-        scaledGaussianHermitianTensor
-          (U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l))
-          (mag_fn i a m l) x = 0 := by
+        scaledGaussianHermitianTensor (B_placed i a m l) (mag_fn i a m l) x = 0 := by
       by_contra hNe
-      let B := U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l)
+      let B := B_placed i a m l
       have hBsupp : closure {y : M | scaledGaussianHermitianTensor B (mag_fn i a m l) y ≠ 0} ⊆ B.chart.symm '' B.body := by
         refine closure_minimal ?_ B.closedBody
         intro y hy
@@ -692,7 +749,9 @@ theorem solve_singleBand_transport_primary_and_mean
              inner ℝ (mfderiv IM IY (mag_fn i a m l • B.onManifold B.nativeImag) y v₁)
                      (mfderiv IM IY (mag_fn i a m l • B.onManifold B.nativeImag) y v₂)) = 0
         rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]; simp
-      have hxInB : x ∈ (site.chart (owner i)).symm '' B.body := hBsupp (subset_closure hNe)
+      have hxInB : x ∈ (site.chart (owner i)).symm '' B.body := by
+        have h1 := hBsupp (subset_closure hNe)
+        rwa [hChartEqB i a m l] at h1
       exact hNot (subset_closure (Set.image_mono (hAtomInQ i a m l) hxInB))
     change (∑ a : Fin (count i), ∑ m : ↥(sites i), ∑ l : Fin L_at,
         scaledGaussianHermitianTensor _ (mag_fn i a m l) x) = 0
@@ -735,19 +794,14 @@ theorem solve_singleBand_transport_primary_and_mean
       dsimp only [H_room]
       rw [chartTensorField_sum]
       have hFun : (∑ a : Fin (count i), chartTensorField (site.chart b)
-          (∑ m : ↥(sites i), ∑ l : Fin L_at, scaledGaussianHermitianTensor
-            (U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l))
-            (mag_fn i a m l))) =
+          (∑ m : ↥(sites i), ∑ l : Fin L_at, scaledGaussianHermitianTensor (B_placed i a m l) (mag_fn i a m l))) =
           fun y => ∑ a : Fin (count i), ∑ m : ↥(sites i), ∑ l : Fin L_at,
-            chartTensorField (site.chart b)
-              (scaledGaussianHermitianTensor
-                (U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l))
-                (mag_fn i a m l)) y := by
+            chartTensorField (site.chart b) (scaledGaussianHermitianTensor (B_placed i a m l) (mag_fn i a m l)) y := by
         funext y
         simp only [Finset.sum_apply, chartTensorField_sum]
       rw [hFun]
       refine ContDiffOn.sum fun a _ => ContDiffOn.sum fun m _ => ContDiffOn.sum fun l _ => ?_
-      let B := U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l)
+      let B := B_placed i a m l
       change ContDiffOn ℝ ∞ (chartTensorField (site.chart b)
         ((1 / 2 : ℝ) • (inducedMetric (I := IM) (mag_fn i a m l • B.onManifold B.nativeReal) +
           inducedMetric (I := IM) (mag_fn i a m l • B.onManifold B.nativeImag)))) (site.chart b).target
@@ -807,7 +861,7 @@ theorem solve_singleBand_transport_primary_and_mean
         rw [hEq]; exact hOverlapGuard x)
       Φ_cut_tot hDemandSm hΦcutSmAll _ _ _ le_rfl hNeuBd hQuadObs B_mean_hi τ
       hPaidPos hPaidErr hMeanCoeff hBoughtHi
-  -- 5. Stage-0 primary prices (`QuarticWeightPrices` + `Stage0MarginPrices`)
+  -- 5. Stage-0 primary prices (`QuarticWeightPrices` + `Stage0MarginPrices`) via `outerWave_observed_native_bound`
   have hMagAmpBd (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at) :
       |mag_fn i a m l| ≤ M_mag * site.amplitude ^ ((n : ℝ) * par.β / 2) := by
     have hAmp0 : |amp i a (physicalLatticeSite (r_step : ℝ) m.val)| ≤ M_mag := by
@@ -838,86 +892,234 @@ theorem solve_singleBand_transport_primary_and_mean
     have hPow1 : site.amplitude ^ ((n : ℝ) * par.β / 2) ≤ 1 :=
       Real.rpow_le_one site.positive.le site.small (by positivity)
     exact (hMagAmpBd _ _ _ _).trans ((mul_le_mul_of_nonneg_left hPow1 (by dsimp only [M_mag]; positivity)).trans_eq (mul_one _))
-  obtain ⟨hStage0Q, hStage0M⟩ :=
-    transport_primary_stage0_prices χ compactχ smoothχ coord (fun _ => 0) powers
-      M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd hMξ site par W hMean0
-      (fun u => by rw [hWaveEq u]; exact pow_ne_zero 2 d.property.ne')
-      m_prim ν hν (fun u => owner (idxOf u).1)
-      (fun u => markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-      (fun u => hMarkMem _ _ _ _)
-      (fun u => physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val)
-      (fun _ => d) (fun _ => hd1) (fun _ => hBand)
-      (fun u => fit _ _ _ _) (fun u => win _ _ _ _)
-      (fun u => mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-      hRealEq (countRate : ℝ) M_mag countRate.property (by dsimp only [M_mag]; positivity)
-      (fun b z hz => by
-        have hCard : (Finset.univ.filter fun u : Fin W.weight.count =>
-            (site.chart b).symm z ∈ (U.material site (owner (idxOf u).1)
-              (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-              (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) d ρ_cut
-              (fit _ _ _ _) (win _ _ _ _)).chart.symm '' _).card =
-            (Finset.univ.filter fun idx : Idx =>
-              (site.chart b).symm z ∈ (U.material site (owner idx.1) (markP idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
-                (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d ρ_cut
-                (fit _ _ _ _) (win _ _ _ _)).chart.symm '' _).card := by
-          refine Finset.card_bij (fun u _ => idxOf u) (fun u hu => ?_)
-            (fun u₁ _ u₂ _ h => by
-              have h1 := eIdx.symm.injective h
-              exact Fin.ext (congrArg Fin.val h1))
-            (fun idx hidx => ⟨⟨(eIdx idx).val, hCnt.symm ▸ (eIdx idx).isLt⟩, ?_, by
-              dsimp only [idxOf]; exact eIdx.symm_apply_apply idx⟩)
-          · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2⟩
-          · refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
-            simpa only [idxOf, Equiv.symm_apply_apply] using (Finset.mem_filter.mp hidx).2
-        rw [hCard]; exact hOcc b z hz)
-      (fun u => hMagAmpBd _ _ _ _) S_ord buffer_eff E_str
-      (fun u => hProj _ _ _ _) (fun _ => hRatio) hVelAbsorb hErrAbsorb
+  let T_tr := site.atlas.integerPacketTransitionCost site.window site.closed site.inside (m_prim + 2)
+  let P_tr := packetTransitionPrice T_tr (m_prim + 2) * spatialPrimaryNativePrice (m_prim + 2) M_ξ (P_prof : ℝ)
+  have hPtrNN : 0 ≤ P_tr := by
+    have hT0 : 0 ≤ T_tr := zero_le_one.trans
+      (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside (m_prim + 2)).1
+    dsimp only [P_tr]; unfold packetTransitionPrice spatialPrimaryNativePrice; positivity
+  let Q_str : ℝ := (gaussianProjectionFactor site.atlas site.window site.closed site.inside m_prim : ℝ) * (E_str : ℝ)
+  have hQstrNN : 0 ≤ Q_str := by dsimp only [Q_str]; positivity
+  have hStage0Both (b : «ι») (z : X) (hz : z ∈ site.obs b) :
+      Nonempty (QuarticWeightPrices 0 (0 : Tensor) W.weight site.reference (site.chart b) z m_prim
+        (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1) ∧
+      Nonempty (Stage0MarginPrices W.weight site.reference (site.chart b) z m_prim
+        site.σ site.amplitude site.δ 1 1 (1 / 80 : ℝ)) := by
+    let occ := Finset.univ.filter (fun u : Fin W.weight.count =>
+      (site.chart b).symm z ∈ (B_u u).chart.symm '' (B_u u).body)
+    let pPrice : Fin W.weight.count → ℝ := fun u =>
+      if u ∈ occ then |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| * P_tr else 0
+    let ePrice : ℕ → Fin W.weight.count → ℝ := fun _ u =>
+      if u ∈ occ then |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| * (Q_str * site.amplitude ^ (2 : ℝ)) else 0
+    have hzTgt : z ∈ (site.chart b).target :=
+      nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
+    have hChartB : site.chart b ∈ IsManifold.maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _
+    have hOccU : (occ.card : ℝ) ≤ (countRate : ℝ) * site.amplitude ^ (-(2 * (n : ℝ) * par.β)) := by
+      have hCard : occ.card = (Finset.univ.filter fun idx : Idx =>
+          (site.chart b).symm z ∈ (B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).chart.symm ''
+            (B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).body).card := by
+        refine Finset.card_bij (fun u _ => idxOf u) (fun u hu => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2⟩)
+          (fun u₁ _ u₂ _ h => Fin.ext (congrArg Fin.val (eIdx.symm.injective h)))
+          (fun idx hidx => ⟨⟨(eIdx idx).val, hCnt.symm ▸ (eIdx idx).isLt⟩,
+            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa only [idxOf, Equiv.symm_apply_apply] using (Finset.mem_filter.mp hidx).2⟩,
+            by dsimp only [idxOf]; exact eIdx.symm_apply_apply idx⟩)
+      rw [hCard]; exact hOcc b z hz
+    have hNat (u : Fin W.weight.count) :
+        NativePacketBound (site.chart b) z (m_prim + 2) site.δ (W.weight.realField u) (pPrice u) := by
+      have hm := hPlacedMeta (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2
+      have hBase := (outerWave_observed_native_bound site (B_u u) (m_prim + 2)
+        (by rw [hm.2.2.1]; exact hd1) (by rw [hm.2.2.1]; exact hBand) M_ξ hm.2.2.2.1 P_prof
+        (hPlacedProf _ _ _ _).1 (hPlacedProf _ _ _ _).2 b z hz).1
+      have hSc := outer_nativePacketBound_scale (B_u u).real_spec.1 hChartB hzTgt hBase
+        (mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
+      rw [hRealEq u]
+      by_cases hu : u ∈ occ
+      · have hMem : (site.chart b).symm z ∈ (B_u u).chart.symm '' (B_u u).body := (Finset.mem_filter.mp hu).2
+        simp only [pPrice, hu, ↓reduceIte]
+        simpa only [hMem, ↓reduceIte] using hSc
+      · have hNot : (site.chart b).symm z ∉ (B_u u).chart.symm '' (B_u u).body := fun h =>
+          hu (Finset.mem_filter.mpr ⟨Finset.mem_univ u, h⟩)
+        simp only [pPrice, hu, ↓reduceIte]
+        simpa only [hNot, ↓reduceIte, mul_zero] using hSc
+    have hVelSum : ∑ u : Fin W.weight.count, pPrice u ≤
+        ((countRate : ℝ) * M_mag * P_tr) * site.amplitude ^ (-((3 / 2 : ℝ) * (n : ℝ) * par.β)) := by
+      have hSumEq : ∑ u : Fin W.weight.count, pPrice u =
+          ∑ u ∈ occ, |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| * P_tr := by
+        dsimp only [pPrice]; rw [← Finset.sum_filter]; congr 1; ext u; simp
+      have hPow : site.amplitude ^ (-(2 * (n : ℝ) * par.β)) * site.amplitude ^ ((n : ℝ) * par.β / 2) =
+          site.amplitude ^ (-((3 / 2 : ℝ) * (n : ℝ) * par.β)) := by
+        rw [← Real.rpow_add site.positive]; congr 1; ring
+      rw [hSumEq]
+      calc
+        ∑ u ∈ occ, |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| * P_tr
+            ≤ ∑ _u ∈ occ, (M_mag * site.amplitude ^ ((n : ℝ) * par.β / 2)) * P_tr :=
+              Finset.sum_le_sum fun u _ => mul_le_mul_of_nonneg_right (hMagAmpBd _ _ _ _) hPtrNN
+        _ = (occ.card : ℝ) * ((M_mag * P_tr) * site.amplitude ^ ((n : ℝ) * par.β / 2)) := by
+              rw [Finset.sum_const, nsmul_eq_mul]; ring
+        _ ≤ ((countRate : ℝ) * site.amplitude ^ (-(2 * (n : ℝ) * par.β))) *
+              ((M_mag * P_tr) * site.amplitude ^ ((n : ℝ) * par.β / 2)) :=
+              mul_le_mul_of_nonneg_right hOccU (by positivity)
+        _ = ((countRate : ℝ) * M_mag * P_tr) *
+              (site.amplitude ^ (-(2 * (n : ℝ) * par.β)) * site.amplitude ^ ((n : ℝ) * par.β / 2)) := by ring
+        _ = ((countRate : ℝ) * M_mag * P_tr) * site.amplitude ^ (-((3 / 2 : ℝ) * (n : ℝ) * par.β)) := by rw [hPow]
+    have hStr (k : ℕ) (hk : k ≤ m_prim) (u : Fin W.weight.count) (v₁ v₂ : X) :
+        Nonempty (QuarticComponentJet (fun y => quarticPacketComponent (site.chart b) v₁ v₂
+          (linearStrain (I := IM) site.σ site.reference (W.weight.realField u)) y)
+          z k site.δ (ePrice k u * (‖v₁‖ * ‖v₂‖))) := by
+      have hm := hPlacedMeta (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2
+      obtain ⟨hBase⟩ := universal_transport_linearStrain_jet site (B_u u) m_prim S_ord buffer_eff E_str
+        (hProj _ _ _ _) (by rw [hm.2.2.1]; exact hRatio) b z hz k hk v₁ v₂
+      have hSc := outer_quarticComponentJet_scale_linearStrain (B_u u).real_spec.1
+        (mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2) hBase
+      rw [hRealEq u]
+      refine ⟨?_⟩
+      by_cases hu : u ∈ occ
+      · have hMem : (site.chart b).symm z ∈ (B_u u).chart.symm '' (B_u u).body := (Finset.mem_filter.mp hu).2
+        simp only [ePrice, hu, ↓reduceIte]
+        have hEq : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
+            ((gaussianProjectionFactor site.atlas site.window site.closed site.inside m_prim : ℝ) *
+              (E_str : ℝ) * site.amplitude ^ (2 : ℝ) * (‖v₁‖ * ‖v₂‖)) =
+            |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
+              (Q_str * site.amplitude ^ (2 : ℝ)) * (‖v₁‖ * ‖v₂‖) := by dsimp only [Q_str]; ring
+        simpa only [hMem, ↓reduceIte, hEq] using hSc
+      · have hNot : (site.chart b).symm z ∉ (B_u u).chart.symm '' (B_u u).body := fun h =>
+          hu (Finset.mem_filter.mpr ⟨Finset.mem_univ u, h⟩)
+        simp only [ePrice, hu, ↓reduceIte]
+        simpa only [hNot, ↓reduceIte, zero_mul, mul_zero] using hSc
+    have hErrSum (k : ℕ) (_ : k ≤ m_prim) : ∑ u : Fin W.weight.count, ePrice k u ≤
+        ((countRate : ℝ) * M_mag * Q_str) * site.amplitude ^ (2 - (3 / 2 : ℝ) * (n : ℝ) * par.β) :=
+      transport_active_strain_sum_of_mode_bound par site.positive (by dsimp only [M_mag]; positivity)
+        hQstrNN occ hOccU (fun u => |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2|)
+        (fun u => hMagAmpBd _ _ _ _)
+    exact ⟨⟨transport_quarticWeightPrices_stage0 site par W.weight m_prim b z hMean0
+        (fun u => by rw [hWaveEq u]; exact pow_ne_zero 2 d.property.ne')
+        pPrice hNat ((countRate : ℝ) * M_mag * P_tr) hVelSum hVelAbsorb ePrice hStr
+        ((countRate : ℝ) * M_mag * Q_str) hErrSum hErrAbsorb⟩,
+      ⟨transport_stage0MarginPrices site par W.weight m_prim b z hMean0
+        (fun u => by rw [hWaveEq u]; exact pow_ne_zero 2 d.property.ne')
+        pPrice hNat ((countRate : ℝ) * M_mag * P_tr) hVelSum hVelAbsorb ePrice hStr
+        ((countRate : ℝ) * M_mag * Q_str) hErrSum hErrAbsorb⟩⟩
   let eW : Fin W.weight.count ≃ Idx := (finCongr hCnt).trans eIdx.symm
-  have heW (u : Fin W.weight.count) : eW u = idxOf u := rfl
   refine ⟨W, cover, md, eW, hMean0, hImagSm,
-    fun u => ⟨hLabEq u, hCovPrim u, hCovSrc u, hCovBody u⟩,
-    hCovRate, hCovLoss, hStage0Q, hStage0M, hMean0Hi, ?_⟩
-  -- 6. Arbitrary-`(N_att, P_mom)` `LetterAttenuatedVelocityWindow`
-  intro N_att P_mom rate_target C_att hCoeff hLoss hAtt key b z hz
-  have hρ1 : (ρ_cut : ℝ) ≤ 1 := Real.rpow_le_one site.positive.le site.small hν
-  refine (transport_primary_letterAttenuatedVelocityWindow (M := M) («ι» := «ι»)
-    χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd hMξ N_att P_mom).choose_spec.2
-    site phase wave W cover hMean0 hImagSm (fun u => keyOf (idxOf u)) hKeyInjU hLabEq
-    keyOwner keyCenter keyScale d hd1 ρ_cut hρ1
-    (fun u => markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-    (fun u => hMarkMem _ _ _ _)
-    (fun u => by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact fit _ _ _ _)
-    (fun u => by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact win _ _ _ _)
-    (fun u => mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-    M_mag (by dsimp only [M_mag]; positivity) hMagLeM (fun u => ?_) rate_target τ C_att
-    (by rw [hCovRate]; exact hCoeff) (by rw [hCovLoss]; exact hLoss) hAtt key b z hz
-  have hPW := hPhaseWave (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2
-  have hSrc : cover.source u = owner (idxOf u).1 := hCovSrc u
-  have hCtr : keyCenter (keyOf (idxOf u)) = physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val := hPW.2.1
-  obtain ⟨Ω, opΩ, hBodyΩ, hΩTgt, hPhΩ⟩ := hPW.2.2.2.2
-  have hBeq : U.material site (cover.source u) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-      (keyCenter (keyOf (idxOf u))) d ρ_cut
-      (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact fit _ _ _ _)
-      (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact win _ _ _ _) =
-      U.material site (owner (idxOf u).1) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-        (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) d ρ_cut (fit _ _ _ _) (win _ _ _ _) := by
-    generalize_proofs p1 p2
-    revert p1 p2 hSrc hCtr
-    generalize cover.source u = s'
-    generalize keyCenter (keyOf (idxOf u)) = c'
-    rintro p1 p2 rfl rfl
-    rfl
-  refine ⟨hPW.1.trans hSrc.symm, hPW.2.2.1, hPW.2.2.2.1, ?_, Ω, opΩ, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [hCovBody u, hBeq]; exact Subset.rfl
-  · rw [hBeq]; exact hBodyΩ
-  · rw [hBeq]; exact hΩTgt
-  · rw [hSrc, hCtr]; exact hPhΩ
-  · intro x _
-    change W.weight.realField u _ = _
-    rw [hBeq, hRealEq u]; rfl
-  · intro x _
-    change W.weight.imagField u _ = _
-    rw [hBeq, hImagEq u]; rfl
+    fun u => ⟨hLabEq u, hCovPrim u, hCovSrc u, (hCovBody u).trans (hBodyEq _ _ _ _)⟩,
+    hCovRate, hCovLoss, fun b z hz => (hStage0Both b z hz).1, fun b z hz => (hStage0Both b z hz).2, hMean0Hi, ?_⟩
+  -- 6. Arbitrary-`(N_att, P_mom)` `LetterAttenuatedVelocityWindow` (for `N_att + 1 ≤ Q_ord`)
+  intro N_att P_mom hNattQ rate_target C_att hCoeff hLoss hAtt key b z hz
+  let chart : ℝ≥0 := returnedVelocityChartPrice
+    (site.atlas.returnedVelocityTransition site.window site.closed site.inside N_att) N_att
+  let unitVal : ℝ := M_mag * C_att_fn N_att P_mom * (1 + (2 : ℝ) ^ N_att * M_ξ)
+  have hUnitNN : 0 ≤ unitVal := by
+    have h1 := hCattNN N_att P_mom hNattQ; dsimp only [unitVal, M_mag]; positivity
+  let unitCost : ℝ≥0 := ⟨unitVal, hUnitNN⟩
+  let countRateF : ForcingSeedRate := ⟨cover.countRate, rate_target.loss⟩
+  have hInWin (u : Fin W.weight.count) :
+      (live.chart (cover.source u)).symm '' cover.body u ⊆ site.window (cover.source u) := by
+    rw [hCovSrc u, hCovBody u]
+    have h1 := (B_u u).window
+    rwa [hChartEqB _ _ _ _] at h1
+  have hNative (u : Fin W.weight.count) (p : X) (hp : p ∈ cover.body u) :
+      let e := live.chart (cover.source u)
+      let T := WeightCarrierTable.integer W.weight W.label (live.phase (cover.source u)) (live.wavelength (cover.source u))
+      let c := site.amplitude ^ (-(0 : ℝ≥0) * τ) * (unitCost : ℝ) /
+        (1 + dist p (keyCenter (keyOf (idxOf u))) / (keyScale (keyOf (idxOf u)) : ℝ)) ^ P_mom
+      ∃ O_loc : Set X, IsOpen O_loc ∧ p ∈ O_loc ∧ O_loc ⊆ e.target ∧
+        ForcingJet N_att d O_loc {p} (fun y => (fullIntegerVelocityOperators T e y (some u)).1) c ∧
+        ForcingJet N_att d O_loc {p} (fun y => (fullIntegerVelocityOperators T e y (some u)).2) c := by
+    intro e T c
+    have hm := hPlacedMeta (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2
+    have hPW := hPhaseWave (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2
+    obtain ⟨Ω, opΩ, hBodyΩ, hΩTgt, hPhΩ⟩ := hPW.2.2.2.2
+    have hBchart : (B_u u).chart = e := by
+      change site.chart (B_u u).source = site.chart (cover.source u)
+      rw [hm.1, hCovSrc u]
+    have hpB : p ∈ (B_u u).body := (hCovBody u) ▸ hp
+    have hJets := outerWave_attenuated_native_velocity site (B_u u) N_att P_mom
+      (by rw [hm.2.2.1]; exact hd1) (C_att_fn N_att P_mom)
+      (fun y => (hPlacedAtt N_att P_mom hNattQ _ _ _ _ y).1)
+      (fun y => (hPlacedAtt N_att P_mom hNattQ _ _ _ _ y).2)
+      W.weight u (keyOf (idxOf u)) T (live.phase (cover.source u)) (live.wavelength (cover.source u))
+      Ω opΩ hBodyΩ (by rw [hBchart, hCovSrc u]; exact hΩTgt)
+      (by
+        change materialIntegerPhase (W.label u) (live.phase (cover.source u)) (live.wavelength (cover.source u)) = _
+        rw [hLabEq u])
+      (hImagSm u) (by rw [hm.2.2.1]; exact hPW.2.2.2.1)
+      (by
+        change EqOn (phase (keyOf (idxOf u)) ∘ ((site.chart (cover.source u)).symm : X → M))
+          (GaussianPrimary.phase (B_u u).frequency (B_u u).center) Ω
+        rw [hCovSrc u, hm.2.1]; exact hPhΩ)
+      (mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
+      (fun y _ => by rw [hRealEq u]; rfl) (fun y _ => by rw [hImagEq u]; rfl) p hpB
+    have hFeeLe : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
+        (C_att_fn N_att P_mom / (1 + dist p (B_u u).center / ((B_u u).width : ℝ)) ^ P_mom) *
+        (1 + (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖) ≤ c := by
+      have hDenPos : 0 < (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom := by positivity
+      have hFac : 1 + (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖ ≤ 1 + (2 : ℝ) ^ N_att * M_ξ := by
+        have h1 : (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖ ≤ (2 : ℝ) ^ N_att * M_ξ :=
+          mul_le_mul_of_nonneg_left hm.2.2.2.1 (by positivity)
+        linarith only [h1]
+      have hCeq : c = unitVal / (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom := by
+        dsimp only [c, unitCost]
+        rw [hPW.2.1, hPW.2.2.1]
+        simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, one_mul]
+      rw [hCeq, hm.2.1, hm.2.2.1]
+      have hLhsEq : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
+          (C_att_fn N_att P_mom / (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom) *
+          (1 + (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖) =
+          (|mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
+            C_att_fn N_att P_mom * (1 + (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖)) /
+            (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom := by ring
+      rw [hLhsEq]
+      refine div_le_div_of_nonneg_right ?_ hDenPos.le
+      exact mul_le_mul (mul_le_mul_of_nonneg_right (hMagLeM u) (hCattNN N_att P_mom hNattQ)) hFac (by positivity) (by positivity)
+    refine ⟨Ω, opΩ, hBodyΩ hpB, by rw [← hBchart]; exact hBchart.symm ▸ (by rw [hCovSrc u]; exact hΩTgt), ?_, ?_⟩
+    · rw [← hBchart, ← hm.2.2.1]; exact hJets.1.increase hFeeLe
+    · rw [← hBchart, ← hm.2.2.1]; exact hJets.2.increase hFeeLe
+  obtain ⟨O_obs, fees, opObs, hzObs, hObsTgt, hTab, hPays, hAttBound⟩ :=
+    primary_attenuated_observed_velocity_of_native_jets site phase wave W cover hMean0
+      (fun u => keyOf (idxOf u)) hKeyInjU hLabEq keyOwner keyCenter keyScale
+      (fun u => (hPhaseWave _ _ _ _).1.trans (hCovSrc u).symm) hInWin N_att P_mom d hd1 τ
+      countRateF unitCost chart 0 le_rfl (by rw [hCovLoss]; exact hLoss) le_rfl hNative b z hz
+  have hRateLe : (countRateF.times ⟨chart * unitCost, 0⟩).value site.amplitude live.δ τ 0 ≤
+      rate_target.value site.amplitude live.δ τ 0 := by
+    have hCoeff' : ((countRateF.times ⟨chart * unitCost, 0⟩).coefficient : ℝ) ≤ (rate_target.coefficient : ℝ) := by
+      change (cover.countRate : ℝ) * ((chart : ℝ) * unitVal) ≤ (rate_target.coefficient : ℝ)
+      rw [hCovRate]; exact hCoeff
+    have hLossEq' : (countRateF.times ⟨chart * unitCost, 0⟩).loss = rate_target.loss := by
+      change rate_target.loss + 0 = rate_target.loss; exact add_zero _
+    dsimp only [ForcingSeedRate.value]
+    rw [hLossEq']
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCoeff' (Real.rpow_nonneg site.positive.le _))
+      (Real.rpow_nonneg (Real.rpow_pos_of_pos site.positive _).le _)
+  refine ⟨O_obs, fees, opObs, hzObs, hObsTgt, hTab, hPays.down hPays.1 (hPays.2.trans hRateLe), ?_⟩
+  have h1 := hAttBound key
+  simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one] at h1
+  refine h1.trans ?_
+  have hPow1 : (1 : ℝ) ≤ site.amplitude ^ (-(rate_target.loss : ℝ) * τ) := by
+    have hExp : -(rate_target.loss : ℝ) * τ ≤ 0 := by
+      have h0 : (0 : ℝ) ≤ (cover.loss : ℝ) := cover.loss.property
+      linarith only [h0, hLoss, hCovLoss]
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small hExp
+  dsimp only [ForcingSeedRate.value]
+  simp only [Nat.cast_zero, mul_zero, zero_div, neg_zero, Real.rpow_zero, mul_one]
+  calc
+    ((chart * unitCost : ℝ≥0) : ℝ) = (chart : ℝ) * unitVal := by push_cast; rfl
+    _ ≤ C_att * (rate_target.coefficient : ℝ) := hAtt
+    _ = C_att * ((rate_target.coefficient : ℝ) * 1) := by ring
+    _ ≤ C_att * ((rate_target.coefficient : ℝ) * site.amplitude ^ (-(rate_target.loss : ℝ) * τ)) := by
+          have hCatt0 : 0 ≤ C_att := by
+            by_contra hNeg
+            push_neg at hNeg
+            have hLhs : 0 ≤ (chart : ℝ) * unitVal := mul_nonneg chart.property hUnitNN
+            have hRhs : C_att * (rate_target.coefficient : ℝ) ≤ 0 :=
+              mul_nonpos_of_nonpos_of_nonneg hNeg.le rate_target.coefficient.property
+            have hZero : (chart : ℝ) * unitVal = 0 := le_antisymm (hAtt.trans hRhs) hLhs
+            have hRhs0 : C_att * (rate_target.coefficient : ℝ) = 0 := le_antisymm hRhs (hZero ▸ hAtt)
+            rcases mul_eq_zero.mp hRhs0 with hc | hr
+            · exact hNeg.ne hc
+            · have : 0 ≤ C_att * (rate_target.coefficient : ℝ) := by rw [hr, mul_zero]
+              linarith
+          exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hPow1 rate_target.coefficient.property) hCatt0
 
 end SingleBandTransportSolver
 

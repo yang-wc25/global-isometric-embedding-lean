@@ -716,7 +716,7 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
         (O_big : Set X), IsOpen O_big →
       ∀ R₀ R_B F₀ E₁ : ℝ,
         PhysicalSourceRowGeometry j μ «G» frame strength O_big O_big b b (Q_ord + K_j) cG G₀ R₀ R_B F₀ E₁ →
-      ForcingJet (Q_ord + K_j) b O_big O_big (μ⁻¹ • ShapeResponse.rawHessian «G») H₀ →
+      ForcingJet (Q_ord + K_j) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
       ForcingJet (Q_ord + K_j) b O_big O_big (normalSynthesisMap j μ «G» frame strength) E₀ →
       ∀ (c₀ : X) (Ω_u Z_u : Set (X × Ang)), IsOpen Ω_u → Z_u ⊆ Ω_u →
       MapsTo (fun q : X × Ang => c₀ + (b : ℝ) • q.1) Ω_u O_big →
@@ -855,7 +855,7 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
   have hBa0 : 0 ≤ B_a := le_max_left _ _
   have hBcov0 : 0 ≤ B_cov := le_max_left _ _
   obtain ⟨R_tan, C_chr, hRtan0, hCchr0, hGeoTan⟩ :=
-    PhysicalSourceRowGeometry.tangent_and_constant_stress_jets (k := k) j (Q_ord + K_j) cG G₀ H₀ hcG hG₀ hH₀
+    PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw (k := k) j (Q_ord + K_j) cG G₀ H₀ hcG hG₀ hH₀
   let B_gvec : ℝ := (2 : ℝ) ^ (Q_ord + K_j) * E₀ * C_chr + R_tan
   -- Direct pure Stage-A bilinear norm for `apply : (StrongDual ℝ S →L[ℝ] Y) →L[ℝ] StrongDual ℝ S →L[ℝ] Y` (`‖·‖ ≤ 1`)
   let B_term : ℝ := max

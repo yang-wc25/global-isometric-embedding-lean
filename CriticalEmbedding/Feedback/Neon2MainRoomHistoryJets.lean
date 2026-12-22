@@ -363,7 +363,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
         let graph := purchasedGlobalKernelGraph «D» x₀ O_big opObig hx₀ hObigSub hSmall
         PhysicalSourceRowGeometry j μ «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
           O_big O_big b b (S_ord + 2 + Q_quad) cG G₀ R₀ R_B F₀ E₁ →
-        ForcingJet (S_ord + 2 + Q_quad) b O_big O_big (μ⁻¹ • ShapeResponse.rawHessian «G») H₀ →
+        ForcingJet (S_ord + 2 + Q_quad) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
         ForcingJet (S_ord + 2 + Q_quad) w_big O_big O_big (fun y => metricKernelProjection met («D».row y)) M_P →
         ForcingJet (S_ord + 2 + Q_quad) w_big O_big O_big (fderiv ℝ (fun y => metricKernelProjection met («D».row y))) M_dP →
         ForcingJet Q_quad w_big O_big O_big graph.inclusion M_incl →
