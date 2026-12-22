@@ -682,8 +682,10 @@ theorem cell_halfRadius_pullback_slow_jets
     have hHvec : ContDiffOn ℝ ∞ (fun q : P_cell =>
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => (q.2.2 • cell.hessian (Φ_cell q)) rc.1 rc.2) : HessVec n)) W_cell :=
       matToHessVec.contDiff.comp_contDiffOn (hαSm.smul hHsm)
-    have hξ0 : ContDiffOn ℝ ∞ (fun q : P_cell => src.chart ((1 : ℝ), cell.angle (Φ_cell q))) W_cell :=
-      src.chart.toContinuousLinearMap.contDiff.comp_contDiffOn
+    have hξ0 : ContDiffOn ℝ ∞ (fun q : P_cell => src.chart ((1 : ℝ), cell.angle (Φ_cell q))) W_cell := by
+      let chartCLM := src.chart.toContinuousLinearMap
+      change ContDiffOn ℝ ∞ (fun q : P_cell => chartCLM ((1 : ℝ), cell.angle (Φ_cell q))) W_cell
+      exact chartCLM.contDiff.comp_contDiffOn
         ((contDiffOn_const (c := (1 : ℝ))).prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.1))
     have hξsm : ContDiffOn ℝ ∞ (fun q : P_cell => q.2.2 • src.chart (1, cell.angle (Φ_cell q))) W_cell :=
       hαSm.smul hξ0
@@ -832,6 +834,12 @@ theorem cell_halfRadius_groundStress_lip_and_jets
             ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col) := by
   classical
   intro Out Stem Raw anchors nominal cell src L_k K_shift
+  let _ : NormedAddCommGroup (Out →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (S →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (Out →L[ℝ] E (criticalDim n)) :=
+    ContinuousLinearMap.toNormedAddCommGroup
   let _ : ProperSpace (Out →L[ℝ] Out) := FiniteDimensional.proper ℝ (Out →L[ℝ] Out)
   let _ : ProperSpace Stem := prod_properSpace
   let _ : ProperSpace (S →L[ℝ] Out) := FiniteDimensional.proper ℝ (S →L[ℝ] Out)
@@ -959,8 +967,10 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     have hΦSmW : ContDiffOn ℝ ∞ Φ_col W_col := hΦSm.mono fun _ h => h.1
     have hαSm : ContDiffOn ℝ ∞ (fun q : P_col => q.2.2.2) W_col :=
       (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)).contDiffOn
-    have hξ0 : ContDiffOn ℝ ∞ (fun q : P_col => src.chart ((1 : ℝ), cell.angle (Φ_col q))) W_col :=
-      src.chart.toContinuousLinearMap.contDiff.comp_contDiffOn
+    have hξ0 : ContDiffOn ℝ ∞ (fun q : P_col => src.chart ((1 : ℝ), cell.angle (Φ_col q))) W_col := by
+      let chartCLM := src.chart.toContinuousLinearMap
+      change ContDiffOn ℝ ∞ (fun q : P_col => chartCLM ((1 : ℝ), cell.angle (Φ_col q))) W_col
+      exact chartCLM.contDiff.comp_contDiffOn
         ((contDiffOn_const (c := (1 : ℝ))).prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.2.1))
     have hξSm : ContDiffOn ℝ ∞ (fun q : P_col => q.2.2.2 • src.chart (1, cell.angle (Φ_col q))) W_col :=
       hαSm.smul hξ0

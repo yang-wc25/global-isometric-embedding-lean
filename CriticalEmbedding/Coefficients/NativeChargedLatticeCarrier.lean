@@ -172,7 +172,7 @@ theorem charged_grid_carrier_from_registered_bands
     exact (originalChargedGridRowCap_spec par C).2.2 state.amplitude state.positive cap Δ x reserve band
   have leΔ:ell≤Δ:=by
     have first:= (div_le_iff₀ w.property).mp limits.2.2.2
-    exact first.trans ((mul_le_of_le_one_right (half_nonneg hpΔ.le) limits.2.1).trans
+    exact first.trans ((mul_le_of_le_one_right (div_nonneg hpΔ.le zero_le_two) limits.2.1).trans
       (half_le_self hpΔ.le))
   obtain ⟨O,op,entry,domain,_,_,slope,full⟩:=geo c s small blocks stage g₁ F regular μ L₀ α₀ low hμ one
     α₀.property par.β par.beta_pos.le par.fine_width state source ph wv h owner H laws bodies r R E₀ U
@@ -353,7 +353,7 @@ private theorem material_pencil_det_at_two_rows
         (nativeRegisteredPencilMatrix tensor β (fun j => L₁ (u j)) ξ₁).det| ≤
         D₀ * (‖L₀-L₁‖ + ‖ξ₀-ξ₁‖))
     (coordFee : ∀ L : F →L[ℝ] F, ‖L‖ ≤ 2 →
-      |(fun i j => (u.coord i).toContinuousLinearMap (L (u j)) : Matrix Idx Idx ℝ).det| ≤ V) :
+      |Matrix.det (fun i j => (u.coord i).toContinuousLinearMap (L (u j)) : Matrix Idx Idx ℝ)| ≤ V) :
     ∀ (B₀ B₁ : H →L[ℝ] CriticalEmbedding.E q₁) (inv : CriticalEmbedding.E q₁ →L[ℝ] H), Function.RightInverse inv B₁ →
       ∀ (e₀ : B₀.ker ≃ₗᵢ[ℝ] F) (e₁ : B₁.ker ≃ₗᵢ[ℝ] F) (ξ₀ ξ₁ : StrongDual ℝ Model),
       ‖ξ₀‖ ≤ cap → ‖ξ₁‖ ≤ cap → ‖inv‖ * ‖B₁-B₀‖ ≤ 1 →
@@ -396,7 +396,10 @@ private theorem material_pencil_det_at_two_rows
     have back : lift₁ (changeFrame (u i)) = moved (u i) :=
       congrArg (fun v : B₁.ker => (v : H)) (e₁.symm_apply_apply (inner (u i)))
     rw [back,map_sum] at h
-    simpa only [A,map_smul] using h
+    refine h.trans (Finset.sum_congr rfl fun k _ => ?_)
+    rw [map_smul]
+    have hAK : A i k = (u.repr (changeFrame (u i))) k := rfl
+    rw [hAK]
   have identity (l : Idx) : β l = ∑ k, (1 : Matrix Idx Idx ℝ) k l • β k := by
     simp [Matrix.one_apply]
   have det := nativeRegisteredPencilMatrix_change tensor β β (fun k => lift₁ (u k))

@@ -59,6 +59,7 @@ open CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
+open CriticalEmbedding.Feedback.Neon2TransportSubBallKernels
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportMenu
 open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
@@ -765,7 +766,7 @@ private theorem kernel_eq_matToBilin {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X �
   unfold kernel
   conv_rhs => rw [hR u, hR v, hI u, hI v]
   simp only [sum_inner, inner_sum, real_inner_smul_left, real_inner_smul_right,
-    Finset.mul_sum, Finset.sum_add_distrib]
+    Finset.mul_sum, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
   ring
 
@@ -1026,7 +1027,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
         ((contDiff_snd.sub contDiff_fst).const_smul (d : ℝ)⁻¹)))
     have hoff (z : X) (hz : z ∉ tsupport t) (x : X) : fθ (z, x) = 0 := by
       simp [fθ, image_eq_zero_of_notMem_tsupport hz]
-    exact (compact_center_integral_jet (tsupport t) htComp fθ sfθ hoff).1.const_smul _
+    exact (compact_center_integral_jet (tsupport t) htComp fθ sfθ hoff).1.const_smul ((d : ℝ) ^ n)⁻¹
   have h0AngSm (θ : Θ) : ContDiff ℝ ∞ (Φ_0_ang θ) := by
     have hFfullSm : ContDiff ℝ ∞ (U.fullSlot (eb r_i) (eb c_j)) := U.fullSlot_smooth (eb r_i) (eb c_j)
     have hq0Sm : ContDiff ℝ ∞ (fun x : X => q_a 0 (key θ) x) :=
@@ -1127,31 +1128,71 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
         iteratedFDeriv ℝ k (Φ_cut_ang θ) u - iteratedFDeriv ℝ k (Φ_0_ang θ) u :=
       iteratedFDeriv_sub_apply ((hCutAngSm θ).contDiffAt.of_le (by simp)) ((h0AngSm θ).contDiffAt.of_le (by simp))
     rw [funext hSplit]
-    -- Part 1: `θ ↦ iteratedFDeriv ℝ k (Φ_cut_ang θ) u` is continuous (via `compact_center_integral_jet` on `Ang × X`)
+    -- Part 1: `θ ↦ iteratedFDeriv ℝ k (Φ_cut_ang θ) u` is continuous via `compact_center_integral_jet` + `continuous_of_dominated`
     let f_big : X × (EuclideanSpace ℝ σ × X) → ℝ := fun p =>
       t p.1 * K_slot ((p.2.1, p.1), siteOffset (d : ℝ) p.2.2 p.1)
     have hfBigSm : ContDiff ℝ ∞ f_big := (htSm.comp contDiff_fst).mul
       (hKslotSm.comp (((contDiff_fst.comp contDiff_snd).prodMk contDiff_fst).prodMk
         (((contDiff_snd.comp contDiff_snd).sub contDiff_fst).const_smul (d : ℝ)⁻¹)))
-    have hfBigOff (z : X) (hz : z ∉ tsupport t) (q : EuclideanSpace ℝ σ × X) : f_big (z, q) = 0 := by
-      simp [f_big, image_eq_zero_of_notMem_tsupport hz]
-    have hCutBigSm : ContDiff ℝ ∞ (fun q : EuclideanSpace ℝ σ × X => ((d : ℝ) ^ n)⁻¹ * ∫ z : X, f_big (z, q)) :=
-      (compact_center_integral_jet (tsupport t) htComp f_big hfBigSm hfBigOff).1.const_smul _
-    let Lj_x : ((EuclideanSpace ℝ σ × X) [×k]→L[ℝ] ℝ) →L[ℝ] (X [×k]→L[ℝ] ℝ) :=
-      ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k => ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X)
-    have hCutEq (θ : Θ) : iteratedFDeriv ℝ k (Φ_cut_ang θ) u =
-        Lj_x (iteratedFDeriv ℝ k (fun q : EuclideanSpace ℝ σ × X => ((d : ℝ) ^ n)⁻¹ * ∫ z : X, f_big (z, q)) (key θ, u)) := by
-      have hSl := material_affine_slice_jet
-        (fun q : EuclideanSpace ℝ σ × X => ((d : ℝ) ^ n)⁻¹ * ∫ z : X, f_big (z, q)) hCutBigSm
-        (key θ, (0 : X)) (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X) u k
-      have hArg : (fun v : X => ((d : ℝ) ^ n)⁻¹ * ∫ z : X, f_big (z, (key θ, (0 : X)) + ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X v)) =
-          Φ_cut_ang θ := by funext v; simp [Φ_cut_ang, f_big]
-      have hPt : (key θ, (0 : X)) + ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X u = (key θ, u) := by simp
+    let inX_cut : X →L[ℝ] X × (EuclideanSpace ℝ σ × X) :=
+      (ContinuousLinearMap.inr ℝ X (EuclideanSpace ℝ σ × X)).comp
+        (ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X)
+    let Lj_cut : ((X × (EuclideanSpace ℝ σ × X)) [×k]→L[ℝ] ℝ) →L[ℝ] (X [×k]→L[ℝ] ℝ) :=
+      ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k => inX_cut)
+    let g_cut : Θ → X → (X [×k]→L[ℝ] ℝ) := fun θ z => Lj_cut (iteratedFDeriv ℝ k f_big (z, (key θ, u)))
+    have hSliceCut (θ : Θ) (z : X) :
+        iteratedFDeriv ℝ k (fun x : X => t z * K_slot ((key θ, z), siteOffset (d : ℝ) x z)) u = g_cut θ z := by
+      have hSl := material_affine_slice_jet f_big hfBigSm (z, (key θ, (0 : X))) inX_cut u k
+      have hArg : (fun v : X => f_big ((z, (key θ, (0 : X))) + inX_cut v)) =
+          fun v => t z * K_slot ((key θ, z), siteOffset (d : ℝ) v z) := by
+        funext v; simp [f_big, inX_cut]
+      have hPt : (z, (key θ, (0 : X))) + inX_cut u = (z, (key θ, u)) := by simp [inX_cut]
       rw [hArg, hPt] at hSl; exact hSl
+    have hCutIntEq (θ : Θ) : iteratedFDeriv ℝ k (Φ_cut_ang θ) u = ((d : ℝ) ^ n)⁻¹ • ∫ z : X, g_cut θ z := by
+      let fθ : X × X → ℝ := fun p => t p.1 * K_slot ((key θ, p.1), siteOffset (d : ℝ) p.2 p.1)
+      have sfθ : ContDiff ℝ ∞ fθ := (htSm.comp contDiff_fst).mul
+        (hKslotSm.comp ((contDiff_const.prodMk contDiff_fst).prodMk
+          ((contDiff_snd.sub contDiff_fst).const_smul (d : ℝ)⁻¹)))
+      have hoff (z : X) (hz : z ∉ tsupport t) (x : X) : fθ (z, x) = 0 := by
+        simp [fθ, image_eq_zero_of_notMem_tsupport hz]
+      have hJet := compact_center_integral_jet (tsupport t) htComp fθ sfθ hoff
+      have hSm1 : ContDiffAt ℝ k (fun x : X => ∫ z : X, fθ (z, x)) u := hJet.1.contDiffAt.of_le (by simp)
+      change iteratedFDeriv ℝ k (fun x : X => ((d : ℝ) ^ n)⁻¹ • ∫ z : X, fθ (z, x)) u = _
+      rw [iteratedFDeriv_const_smul_apply' hSm1, hJet.2 k u]
+      congr 1
+      refine integral_congr_ae (ae_of_all _ fun z => hSliceCut θ z)
+    have hCutContJoint : Continuous (fun p : Θ × X => g_cut p.1 p.2) :=
+      Lj_cut.continuous.comp ((hfBigSm.iteratedFDeriv_right (m := ∞) (i := k) (by simp)).continuous.comp
+        (continuous_snd.prodMk ((hKeyCont.comp continuous_fst).prodMk continuous_const)))
+    obtain ⟨M_cut0, hMcut0⟩ := (isCompact_univ.prod htComp).exists_bound_of_continuousOn
+      ((hCutContJoint.norm.mul (Real.continuous_exp.comp (continuous_norm.pow 2 |>.comp continuous_snd))).continuousOn)
+    let M_cut : ℝ := max 0 M_cut0
+    have hCutBd (θ : Θ) (z : X) : ‖g_cut θ z‖ ≤ M_cut * Real.exp (-(1 : ℝ) * ‖z‖ ^ 2) := by
+      by_cases hz : z ∈ tsupport t
+      · have h1 := hMcut0 (θ, z) ⟨mem_univ θ, hz⟩
+        have h2 : ‖g_cut θ z‖ * Real.exp (‖z‖ ^ 2) ≤ M_cut :=
+          ((le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using h1)).trans (le_max_right 0 M_cut0)
+        have h3 := mul_le_mul_of_nonneg_right h2 (Real.exp_nonneg (-‖z‖ ^ 2))
+        rw [mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one] at h3
+        simpa only [neg_one_mul] using h3
+      · have hZeroF : (fun x : X => t z * K_slot ((key θ, z), siteOffset (d : ℝ) x z)) = fun _ => 0 := by
+          funext x; simp [image_eq_zero_of_notMem_tsupport hz]
+        have hZeroG : g_cut θ z = 0 := by
+          rw [← hSliceCut θ z, hZeroF]
+          rcases eq_or_ne k 0 with rfl | hk0
+          · ext; simp
+          · rw [iteratedFDeriv_const_of_ne hk0]; rfl
+        rw [hZeroG, norm_zero]
+        have hMc0 : 0 ≤ M_cut := le_max_left 0 M_cut0
+        positivity
     have hCutCont : Continuous (fun θ : Θ => iteratedFDeriv ℝ k (Φ_cut_ang θ) u) := by
-      rw [funext hCutEq]
-      exact Lj_x.continuous.comp ((hCutBigSm.iteratedFDeriv_right (m := ∞) (i := k) (by simp)).continuous.comp
-        (hKeyCont.prodMk continuous_const))
+      rw [funext hCutIntEq]
+      refine Continuous.const_smul ?_ _
+      exact continuous_of_dominated (bound := fun z : X => M_cut * Real.exp (-(1 : ℝ) * ‖z‖ ^ 2))
+        (fun θ => (hCutContJoint.comp (continuous_const.prodMk continuous_id)).aestronglyMeasurable)
+        (fun θ => ae_of_all _ fun z => hCutBd θ z)
+        ((integrable_floor_gaussian n zero_lt_one).const_mul M_cut)
+        (ae_of_all _ fun z => hCutContJoint.comp (continuous_id.prodMk continuous_const))
     -- Part 2: `θ ↦ iteratedFDeriv ℝ k (Φ_0_ang θ) u` is continuous via `continuous_of_dominated`
     have h0Cont : Continuous (fun θ : Θ => iteratedFDeriv ℝ k (Φ_0_ang θ) u) := by
       let K_ang : Set (EuclideanSpace ℝ σ) := key '' univ
@@ -1359,6 +1400,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
         have hS : tsupport (fun z : X => t z • angularIntegral μ key F_a (z, siteOffset (d : ℝ) x z)) ⊆ tsupport t := by
           refine closure_minimal ?_ (isClosed_tsupport t)
           intro z hz; by_contra hNot; apply hz
+          dsimp only
           rw [image_eq_zero_of_notMem_tsupport hNot, zero_smul]
         exact hC.integrable_of_hasCompactSupport (htComp.of_isClosed_subset (isClosed_tsupport _) hS)
       change Ev (angularSiteContinuum μ key t F_a (d : ℝ) x) = _
@@ -1369,6 +1411,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
         have hIntθ : Integrable (fun θ : Θ => F_a ((key θ, z), siteOffset (d : ℝ) x z)) μ :=
           ((hFsm.continuous.comp ((hKeyCont.prodMk continuous_const).prodMk continuous_const)).integrable_of_hasCompactSupport
             (HasCompactSupport.of_compactSpace _))
+        unfold angularIntegral
         rw [map_smul, smul_eq_mul, ← Ev.integral_comp_comm hIntθ, ← integral_const_mul]
         refine integral_congr_ae (ae_of_all _ fun θ => ?_)
         congr 1; exact cutSlotChartForm_apply _ χ coord powers (h ^ ν) _ (eb r_i) (eb c_j)
@@ -1399,7 +1442,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
     have h1 := norm_integral_le_of_norm_le_const (C := B_entry / (w : ℝ) ^ k) (ae_of_all μ fun θ => by
       rw [le_div_iff₀' (pow_pos w.property k)]
       exact (hgBound θ).2 k hk x hx)
-    simpa only [probReal_univ, one_mul] using h1
+    simpa only [probReal_univ, mul_one] using h1
   calc
     (w : ℝ) ^ k * ‖∫ θ : Θ, iteratedFDeriv ℝ k (g_ang θ) x ∂μ‖
         ≤ (w : ℝ) ^ k * (B_entry / (w : ℝ) ^ k) := mul_le_mul_of_nonneg_left hNorm (pow_nonneg w.property.le k)
@@ -1500,12 +1543,13 @@ theorem room_continuum_transport_spec {Θ σ : Type*}
       unfold angularSiteContinuum angularIntegral
       rw [map_smul, chartFormFlipCLE_integral]
       congr 1; refine integral_congr_ae (ae_of_all _ fun z => ?_)
+      dsimp only
       rw [map_smul, chartFormFlipCLE_integral]
       congr 1; refine integral_congr_ae (ae_of_all _ fun θ => hFlipF a _)
     have hFlipSum : chartFormFlipCLE n (Φ_cut_chart s_i x) = Φ_cut_chart s_i x := by
       dsimp only [Φ_cut_chart]; rw [map_sum]
       exact Finset.sum_congr rfl fun a _ => hFlipTerm a
-    exact (congrFun (congrArg DFunLike.coe (congrFun (congrArg DFunLike.coe hFlipSum) v)) u).symm
+    exact congrFun (congrArg DFunLike.coe (congrFun (congrArg DFunLike.coe hFlipSum) v)) u
   -- 2. Smooth additivity
   have hAdd (s₁ s₂ : Fin count → X → ℝ) (hs₁ : ∀ a, ContDiffOn ℝ ∞ (s₁ a) O)
       (hs₂ : ∀ a, ContDiffOn ℝ ∞ (s₂ a) O) (x : X) :
@@ -1525,6 +1569,7 @@ theorem room_continuum_transport_spec {Θ σ : Type*}
           angularIntegral μ key (F_sheet a) (z, siteOffset (d : ℝ) x z)) ⊆ tsupport guard := by
         refine closure_minimal ?_ (isClosed_tsupport guard)
         intro z hz; by_contra hNot; apply hz
+        dsimp only
         rw [hSpec.2.2.2 z (image_eq_zero_of_notMem_tsupport hNot), zero_smul]
       exact hC.integrable_of_hasCompactSupport (hGuardComp.of_isClosed_subset (isClosed_tsupport _) hS)
     have hAddExt (z : X) :
@@ -1575,7 +1620,8 @@ theorem room_continuum_transport_spec {Θ σ : Type*}
             simpa only [mem_closedBall, dist_zero_right] using hχSupp hInχ
           have hNormEq : ‖h ^ ν • siteOffset (d : ℝ) x z‖ = (h ^ ν / (d : ℝ)) * ‖x - z‖ := by
             unfold siteOffset
-            rw [smul_smul, norm_smul, Real.norm_of_nonneg (by positivity), div_eq_mul_inv]
+            rw [smul_smul, norm_smul, Real.norm_of_nonneg (mul_nonneg hPowPos.le (inv_nonneg.mpr d.property.le)),
+              div_eq_mul_inv]
           rw [hNormEq] at hLe
           have hMul : ‖x - z‖ ≤ R_χ * ((d : ℝ) / h ^ ν) := by
             have h1 := mul_le_mul_of_nonneg_left hLe (div_nonneg d.property.le hPowPos.le)
@@ -1666,7 +1712,10 @@ theorem room_continuum_transport_spec {Θ σ : Type*}
           rw [(guardedSqExt_spec opO hgSm hgSuppO (hs a)).2.2.2 y hy, zero_smul]
       exact h1.sub h2
     rw [hDiffEq]
-    refine ⟨by positivity, fun k hk x hx => ?_⟩
+    refine ⟨?_, fun k hk x hx => ?_⟩
+    · have hr0 : 0 ≤ (r_step : ℝ) := r_step.property.le
+      have hd0 : 0 ≤ (d : ℝ) := d.property.le
+      positivity
     rw [iteratedFDeriv_fun_sum_apply (fun a _ => (hEachSm a).contDiffAt.of_le (by simp))]
     calc
       (w : ℝ) ^ k * ‖∑ a : Fin count, iteratedFDeriv ℝ k
@@ -1857,7 +1906,6 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
     simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.coe_sum', Finset.sum_apply, smul_eq_mul,
       Finset.mul_sum]
     refine Finset.sum_congr rfl fun m _ => ?_
-    simp only [Finset.mul_sum]
     refine Finset.sum_congr rfl fun l _ => ?_
     have hEv := (hAtomSpec a m l).2.2 x hx u v
     change chartTensorField (site.chart s) (scaledGaussianHermitianTensor (B_mat a m l) (mag a m l)) x u v = _
@@ -1905,7 +1953,7 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
       congr 1
       refine Finset.sum_bij (fun m _ => ⟨m.val, hSitesEq ▸ m.property⟩)
         (fun _ _ => Finset.mem_univ _)
-        (fun m₁ _ m₂ _ h => Subtype.ext (congrArg Subtype.val h))
+        (fun m₁ _ m₂ _ h => Subtype.ext (congrArg (Subtype.val : ↥sites → Fin n → ℤ) h))
         (fun m _ => ⟨⟨m.val, hSitesEq.symm ▸ m.property⟩, Finset.mem_univ _, Subtype.ext rfl⟩)
         (fun _ _ => rfl)
     rw [hSampEq] at hRes
@@ -1929,7 +1977,10 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
         hgComp.of_isClosed_subset (isClosed_tsupport _) htSpec.2.1
       exact (angularSiteContinuum_smooth_local μ key hck _ htSpec.1 htComp (F_sheet a) (hFsm a) (d : ℝ)).sub
         (angularSiteSample_smooth_local sites (r_step : ℝ) (d : ℝ) (R a) key _ (F_sheet a) (hFsm a))
-    refine ⟨by positivity, fun k hk x hx => ?_⟩
+    refine ⟨?_, fun k hk x hx => ?_⟩
+    · have hr0 : 0 ≤ (r_step : ℝ) := r_step.property.le
+      have hd0 : 0 ≤ (d : ℝ) := d.property.le
+      positivity
     have hEv : (fun q => Φ_cut_room q - chartTensorField (site.chart s) H_room q) =ᶠ[𝓝 x]
         fun q => ∑ a : Fin count,
           (angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
