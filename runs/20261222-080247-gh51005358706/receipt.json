@@ -1,0 +1,61 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51005358706",
+  "timestamp_utc": "2026-12-22T08:08:57Z",
+  "commit_sha": "f1ac5f8230fa8d0e8028178e1b8947e9da9d1478",
+  "worker_session": "gh-actions-51005358706",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 29,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeOriginalQuadraticSpectrum"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winning_group",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalGaussianUnitAt.ordinary_quadratic_spectrum",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalGaussianUnitAt.ordinary_quadratic_reserve"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeOriginalQuadraticSpectrum.lean": {
+      "bytes": 23813,
+      "git_blob_sha": "7d12639eb72581b1d82a1249268ee946be7893e0"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 369.79,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeOriginalQuadraticSpectrum",
+      "exit_code": 1,
+      "duration_sec": 366.33,
+      "output_bytes": 3406428
+    }
+  ]
+}
