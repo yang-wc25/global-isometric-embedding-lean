@@ -1,6 +1,87 @@
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+private partial def shallowExpr (d : Nat) (e : Lean.Expr) : String :=
+  let e := e.consumeMData
+  match e with
+  | .const nm _ => toString nm
+  | .fvar id => s!"fvar({id.name})"
+  | .bvar n => s!"#{n}"
+  | .mvar id => s!"?{id.name}"
+  | .sort _ => "Sort"
+  | .lit _ => "lit"
+  | .mdata _ x => shallowExpr d x
+  | .proj nm i s =>
+    if d == 0 then s!"({nm}.{i} ..)" else s!"({nm}.{i} {shallowExpr (d - 1) s})"
+  | .lam nm _ b _ =>
+    if d == 0 then s!"(fun {nm} => ..)" else s!"(fun {nm} => {shallowExpr (d - 1) b})"
+  | .forallE nm _ b _ =>
+    if d == 0 then s!"(forall {nm}, ..)" else s!"(forall {nm}, {shallowExpr (d - 1) b})"
+  | .letE nm _ v b _ =>
+    if d == 0 then s!"(let {nm} := ..)" else s!"(let {nm} := {shallowExpr (d - 1) v} in {shallowExpr (d - 1) b})"
+  | .app _ _ =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if d == 0 then s!"({shallowExpr 0 fn} [{args.size}])"
+    else
+      let parts := args.toList.map (shallowExpr (d - 1))
+      s!"({shallowExpr (d - 1) fn} {String.intercalate " " parts})"
+
+private partial def diffExpr (fuel : Nat) (path : String) (a b : Lean.Expr) : Lean.Meta.MetaM Unit := do
+  let a := a.consumeMData
+  let b := b.consumeMData
+  if a == b then return
+  let pa ← try Lean.Meta.isProof a catch _ => pure false
+  let pb ← try Lean.Meta.isProof b catch _ => pure false
+  if pa && pb then return
+  if fuel == 0 then
+    Lean.logInfo s!"DIFF(fuel) {path}:\n  L: {shallowExpr 2 a}\n  R: {shallowExpr 2 b}"
+    return
+  match a, b with
+  | .app _ _, .app _ _ =>
+    let fn1 := a.getAppFn.consumeMData
+    let fn2 := b.getAppFn.consumeMData
+    let args1 := a.getAppArgs
+    let args2 := b.getAppArgs
+    if fn1 == fn2 && args1.size == args2.size then
+      let tag := shallowExpr 0 fn1
+      for i in List.range args1.size do
+        diffExpr (fuel - 1) s!"{path}/{tag}[{i}]" args1[i]! args2[i]!
+    else
+      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+      let env ← Lean.getEnv
+      if let .const n1 _ := fn1 then
+        if let some ci := env.find? n1 then
+          if let some v := ci.value? then
+            Lean.logInfo s!"  def L {n1} := {shallowExpr 3 v}"
+      if let .const n2 _ := fn2 then
+        if let some ci := env.find? n2 then
+          if let some v := ci.value? then
+            Lean.logInfo s!"  def R {n2} := {shallowExpr 3 v}"
+  | .proj n1 i1 s1, .proj n2 i2 s2 =>
+    if n1 == n2 && i1 == i2 then
+      diffExpr (fuel - 1) s!"{path}/.{n1}.{i1}" s1 s2
+    else
+      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+  | .lam n1 t1 b1 _, .lam _ t2 b2 _ =>
+    diffExpr (fuel - 1) s!"{path}/lamT" t1 t2
+    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
+      diffExpr (fuel - 1) s!"{path}/lamB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+  | .forallE n1 t1 b1 _, .forallE _ t2 b2 _ =>
+    diffExpr (fuel - 1) s!"{path}/piT" t1 t2
+    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
+      diffExpr (fuel - 1) s!"{path}/piB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+  | .letE n1 t1 v1 b1 _, .letE _ _ v2 b2 _ =>
+    diffExpr (fuel - 1) s!"{path}/letV" v1 v2
+    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
+      diffExpr (fuel - 1) s!"{path}/letB" (b1.instantiate1 fv) (b2.instantiate1 fv)
+  | _, _ =>
+    Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
 (matching `NativeGaussianFullShapeGroup`) without re-elaborating `Z`, `oldNorm`, or `CLM`. -/
@@ -68,10 +149,10 @@ private theorem inspect_instances {Idx V : Type*} [Fintype Idx]
     (t : Idx → ℝ) (v₁ v₂ : Idx → V) {κ a₀ : ℝ}
     (h : a₀ ≤ B (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i)))
                 (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i))))
-    (hdbg : (M₁, M₂, S₁, S₂) = (M₁, M₂, S₁, S₂) → (v₁, v₂) = (v₁, v₂) → False) :
+    (hdbg : (M₁ = M₁) → (M₂ = M₂) → (S₁ = S₁) → (S₂ = S₂) → (v₁ = v₁) → (v₂ = v₂) → False) :
     κ ≤ B (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i)))
           (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i))) :=
-  (hdbg rfl rfl).elim
+  (hdbg rfl rfl rfl rfl rfl rfl).elim
 
 private theorem cubic_equiv_symm_via_canon {Y : Type*}
     (G₀ : AddCommGroup Y) (M₀ : @Module ℝ Y _ G₀.toAddCommMonoid)
@@ -218,13 +299,21 @@ theorem paid_room_core_from_group_norms
     fun t ht => inspect_instances
       (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
       t _ _ (sp.2.1 t ht) (by
-        intro hMS hV
-        clear * - hMS hV
-        set_option pp.proofs false in
-        set_option pp.explicit true in
-        set_option pp.notation false in
-        set_option pp.maxSteps 50000 in
-        trace_state
+        intro hM1 hM2 hS1 hS2 hv1 hv2
+        run_tac Lean.Elab.Tactic.withMainContext do
+          let getLhs (nm : Lean.Name) : Lean.Meta.MetaM Lean.Expr := do
+            let d ← Lean.Meta.getLocalDeclFromUserName nm
+            let ty ← Lean.Meta.instantiateMVars d.type
+            return (ty.getAppArgs)[1]!
+          let m1 ← getLhs `hM1; let m2 ← getLhs `hM2
+          let s1 ← getLhs `hS1; let s2 ← getLhs `hS2
+          let v1 ← getLhs `hv1; let v2 ← getLhs `hv2
+          Lean.logInfo s!"M1 = {shallowExpr 3 m1}\nM2 = {shallowExpr 3 m2}"
+          diffExpr 30 "M" m1 m2
+          Lean.logInfo s!"S1 = {shallowExpr 3 s1}\nS2 = {shallowExpr 3 s2}"
+          diffExpr 30 "S" s1 s2
+          Lean.logInfo s!"v1 = {shallowExpr 3 v1}\nv2 = {shallowExpr 3 v2}"
+          diffExpr 30 "v" v1 v2
         exact ()),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
