@@ -404,7 +404,8 @@ theorem ReachedGaussianPartition.fixed_site_moment_observer_error
     par band hp (admitted i key.1) b.1 (nativeSlotBasis n b.1) (nativeSlotBasis n b.2)
     degree slots N cost coord (responses i) (packets i l) w within bumps siteSmall
     (((step:ℝ)/d)^n) (pow_nonneg (div_nonneg step.property.le dd.le) _) c hc Y target k hk
-  simpa only [(R₀ i.val).sample_eq] using actual
+  dsimp only [atoms, ReachedGaussianPartition.fixedSiteMomentAtoms, key, c, d]
+  simpa only [(R₀ i.val).sample_eq, Subtype.eta] using actual
 
 
 /-- Apply the original two-component return to the independently corrected nodes of every charged lattice site. -/
@@ -746,7 +747,7 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
   let leaves := @quarticStratumLeaves Key
   let hits (a : Key) := tests.filter (fun e => a ∈ leaves e)
   let A (e : QuarticStratumTest Key) : Set Ω := {ω₀ | (fun j => ω₀ (e.2 j)) ∈ bad e}
-  have sourceMeas (a : Key) : source a ≤ inferInstance :=
+  have sourceMeas (a : Key) : source a ≤ (@MeasurableSpace.pi Key Θ mΘ) :=
     (measurable_iff_comap_le.mp (measurable_pi_apply a))
   have independent : ProbabilityTheory.iIndep source mu :=
     (ProbabilityTheory.iIndepFun_iff_iIndep _ _ _).mp
@@ -856,14 +857,13 @@ theorem ReachedGaussianPartition.joint_fixed_moment_grids [DecidableEq L]
   have bound (a:Key):(zone a).card≤m := by
     let row (t:Fin 2):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
       dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
-    have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
-      ext z
-      rcases z with ⟨t,b⟩
-      simp [zone,row]
+    have equal : zone a = (Finset.univ : Finset (Fin 2)).sigma row := by
+      ext ⟨t, b⟩
+      simp only [zone, row, Finset.mem_sigma, Finset.mem_filter, Finset.mem_univ, true_and]
     have count (t:Fin 2) : ((row t).card:ℝ)≤
         ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
       grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
-    apply Nat.cast_le.mp (α:=ℝ)
+    apply (Nat.cast_le (α:=ℝ)).mp
     calc
       _ = ∑t:Fin 2,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
       _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)

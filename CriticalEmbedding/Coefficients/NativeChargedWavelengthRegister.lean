@@ -153,7 +153,10 @@ theorem ReachedGaussianPartition.charged_buffered_closed_ball_support_anchor [De
     inOwn inObserver (obs.map_target visible) (obs.map_target seen.1) step₁ step₀
   have ownerJump:dist (own (obs.symm z)) (own (obs.symm y))≤A*((2*(n+1:ℝ))*(b:ℝ)):=by
     have q:dist (own (obs.symm z)) (own (obs.symm y))≤A*dist z y:=by
-      simpa only [obs.right_inv visible,obs.right_inv seen.1] using jump
+      have hobs : site.atlas.nativeCharts site.center site.scale o = obs := rfl
+      have hown : site.atlas.nativeCharts site.center site.scale (owner i.val) = own := rfl
+      rw [hobs, hown, obs.right_inv visible, obs.right_inv seen.1] at jump
+      exact jump
     exact q.trans (mul_le_mul_of_nonneg_left d (zero_le_one.trans hA))
   have jump₁:=ownerJump.trans mesh
   have inEight:dist (own (obs.symm z)) (R i.val).center≤E₀.width i.val:=by
@@ -446,8 +449,10 @@ theorem material_chart_normal_second
     rw [ranges]
   refine ⟨normal,?_⟩
   intro u v
+  have hproj : ∀ w, (firstJetNormal (fderiv ℝ f z)).starProjection w =
+      (firstJetNormal (fderiv ℝ g (back z))).starProjection w := fun w => by cases normal; rfl
   change (firstJetNormal (fderiv ℝ f z)).starProjection (fderiv ℝ (fderiv ℝ f) z u v)=_
-  rw [normal,forward.2 u v,map_add]
+  rw [hproj,forward.2 u v,map_add]
   have tangent (a:Model):
       (firstJetNormal (fderiv ℝ g (back z))).starProjection (fderiv ℝ g (back z) a)=0:=by
     change ((fderiv ℝ g (back z)).range)ᗮ.starProjection _=_
@@ -548,6 +553,7 @@ theorem material_mixed_covector_at_common_point
   simp only [mixedStressCovector_apply, LinearEquiv.apply_symm_apply,
     contractionKernelCovectorEval_apply, contractionKernelQuotientMap_product,
     ContinuousLinearMap.comp_apply, map_smul, map_add, smul_eq_mul]
+  rfl
 
 /-- The registered determinant is unchanged when the same kernel rows
 and the full dual basis are expressed through the actual chart derivative. -/
@@ -689,7 +695,10 @@ theorem ReachedGaussianPartition.charged_material_grid_source_at_reference {q₁
         intro l hl
         have positive:=posWeight.trans_le (fastest l hl)
         have ratio:=((div_le_one positive).mpr (fastest l hl))
-        have cov:‖ξ l‖≤value*T:=by rw [←((jets l hl).2 c center).1];exact firstJet l hl c center
+        have cov:‖ξ l‖≤value*T:=by
+          change ‖chargedObservedFrequency site.chart geometry other (site.chart o) c l‖≤value*T
+          rw [←((jets l hl).2 c center).1]
+          exact firstJet l hl c center
         rw [norm_smul,Real.norm_eq_abs,abs_mul,abs_of_nonneg (div_nonneg posWeight.le positive.le)]
         exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) ratio) cov (norm_nonneg _) (abs_nonneg _)
       _=(∑l∈m.support,|(m l:ℝ)|)*(value*T):=(Finset.sum_mul ..).symm
@@ -701,12 +710,13 @@ theorem ReachedGaussianPartition.charged_material_grid_source_at_reference {q₁
     apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
     intro z
     simpa only [ContinuousLinearMap.comp_apply,Complex.ofRealCLM_apply,Complex.norm_real] using v.le_opNorm z
-  refine ⟨identity,⟨{ domain:=domain,openDomain:=opened,readingDomain:=inside,frame:=frame,strength:=strength,
-    referenceBasis:=e,nominal:=reference,angleBound:=(add_le_add ((complexBound _).trans refNorm) le_rfl).trans angles,
-    centerCost:=?_,spectrum:=gap,fastest:=fastest,
-    phaseSmooth:=fun l hl=>(jets l hl).1.mono target,
-    phaseFirst:=fun z hz l hl=>(firstJet l hl z hz).trans first,
-    hessian:=?_,phaseJets:=?_,rowSlope:=rowFee,material:=sourceGeometry },rfl,rfl,rfl,rfl,HEq.rfl⟩⟩
+  refine ⟨identity,⟨
+    { domain:=domain,openDomain:=opened,readingDomain:=inside,frame:=frame,strength:=strength,
+      referenceBasis:=e,nominal:=reference,angleBound:=(add_le_add ((complexBound _).trans refNorm) le_rfl).trans angles,
+      centerCost:=?_,spectrum:=gap,fastest:=fastest,
+      phaseSmooth:=fun l hl=>(jets l hl).1.mono target,
+      phaseFirst:=fun z hz l hl=>(firstJet l hl z hz).trans first,
+      hessian:=?_,phaseJets:=?_,rowSlope:=rowFee,material:=sourceGeometry },rfl,rfl,rfl,rfl,HEq.rfl⟩⟩
   · rw [identity,dist_eq_norm]
     have eqn:Complex.ofRealCLM.comp nominal-Complex.ofRealCLM.comp reference=Complex.ofRealCLM.comp (nominal-reference):=by
       ext z
@@ -790,7 +800,10 @@ theorem charged_registered_word_band {site:MixedPhysicalSite (ℕ⊕ℕ) L n M}
   cases ha:fine a with
   | true =>
     have has:∃l∈m.support,band l=true:=⟨_,hl,bandRead.trans ha⟩
-    simpa [exponent,has,ha] using equalCase (e+2*β)
+    have hexp : exponent = e + 2 * β := if_pos has
+    simp only [ite_true]
+    rw [hexp]
+    exact equalCase (e+2*β)
   | false =>
     by_cases has:∃l∈m.support,band l=true
     · have ratio:h^(e+2*β)/h^e=h^(2*β):=by
@@ -800,7 +813,10 @@ theorem charged_registered_word_band {site:MixedPhysicalSite (ℕ⊕ℕ) L n M}
       rw [if_pos has,ratio,abs_mul,abs_of_nonneg (Real.rpow_nonneg hp.le _)]
       exact ⟨Real.rpow_le_rpow_of_exponent_ge hp small (by linarith only [βnn]),
         le_mul_of_one_le_left (Real.rpow_nonneg hp.le _) integral⟩
-    · simpa [exponent,has,ha] using equalCase e
+    · have hexp : exponent = e := if_neg has
+      simp only [Bool.false_eq_true, ite_false]
+      rw [hexp]
+      exact equalCase e
 
 
 /-- The finite register of two actual band layouts has one wavelength per
@@ -912,7 +928,10 @@ theorem ReachedGaussianPartition.charged_material_grid_source_with_wavelengths {
         intro l hl
         have positive:=posWeight.trans_le (fastest l hl)
         have ratio:=((div_le_one positive).mpr (fastest l hl))
-        have cov:‖ξ l‖≤value*T:=by rw [←((jets l hl).2 c center).1];exact firstJet l hl c center
+        have cov:‖ξ l‖≤value*T:=by
+          change ‖chargedObservedFrequency site.chart geometry other (site.chart o) c l‖≤value*T
+          rw [←((jets l hl).2 c center).1]
+          exact firstJet l hl c center
         rw [norm_smul,Real.norm_eq_abs,abs_mul,abs_of_nonneg (div_nonneg posWeight.le positive.le)]
         exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) ratio) cov (norm_nonneg _) (abs_nonneg _)
       _=(∑l∈m.support,|(m l:ℝ)|)*(value*T):=(Finset.sum_mul ..).symm
@@ -924,12 +943,13 @@ theorem ReachedGaussianPartition.charged_material_grid_source_with_wavelengths {
     apply ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _)
     intro z
     simpa only [ContinuousLinearMap.comp_apply,Complex.ofRealCLM_apply,Complex.norm_real] using v.le_opNorm z
-  refine ⟨identity,⟨{ domain:=domain,openDomain:=opened,readingDomain:=inside,frame:=frame,strength:=strength,
-    referenceBasis:=e,nominal:=reference,angleBound:=(add_le_add ((complexBound _).trans refNorm) le_rfl).trans angles,
-    centerCost:=?_,spectrum:=gap,fastest:=fastest,
-    phaseSmooth:=fun l hl=>(jets l hl).1.mono target,
-    phaseFirst:=fun z hz l hl=>(firstJet l hl z hz).trans first,
-    hessian:=?_,phaseJets:=?_,rowSlope:=rowFee,material:=sourceGeometry },rfl,rfl,rfl,rfl,HEq.rfl⟩⟩
+  refine ⟨identity,⟨
+    { domain:=domain,openDomain:=opened,readingDomain:=inside,frame:=frame,strength:=strength,
+      referenceBasis:=e,nominal:=reference,angleBound:=(add_le_add ((complexBound _).trans refNorm) le_rfl).trans angles,
+      centerCost:=?_,spectrum:=gap,fastest:=fastest,
+      phaseSmooth:=fun l hl=>(jets l hl).1.mono target,
+      phaseFirst:=fun z hz l hl=>(firstJet l hl z hz).trans first,
+      hessian:=?_,phaseJets:=?_,rowSlope:=rowFee,material:=sourceGeometry },rfl,rfl,rfl,rfl,HEq.rfl⟩⟩
   · rw [identity,dist_eq_norm]
     have eqn:Complex.ofRealCLM.comp nominal-Complex.ofRealCLM.comp reference=Complex.ofRealCLM.comp (nominal-reference):=by
       ext z
@@ -1064,7 +1084,7 @@ theorem ReachedGaussianPartition.charged_material_grid_source_on_coarse_mesh {q�
   let A₀:=compare.choose_spec.2.choose
   have size:(2*(n+1:ℝ))*(b:ℝ)≤δ₀:=by rw [spacing]; exact paid.2.1
   have collar:(site.scale:ℝ)*((2*(n+1:ℝ))*(b:ℝ))≤δ₀:=
-    (mul_le_of_le_one_left (by positivity) site.smallScale).trans size
+    (mul_le_of_le_one_left (mul_nonneg (mul_nonneg zero_le_two (by positivity)) b.property.le) site.smallScale).trans size
   have mesh:A₀*((2*(n+1:ℝ))*(b:ℝ))≤4*(w:ℝ):=by
     rw [spacing,width]
     exact paid.2.2.1
