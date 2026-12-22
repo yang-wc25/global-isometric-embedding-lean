@@ -903,7 +903,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
           ∑ a : Fin n, L (c₀ + (b : ℝ) • q.1, q.2) c a *
             ∑ l : Fin n, dir (c₀ + (b : ℝ) • q.1, q.2) r (c₀ + (b : ℝ) • q.1) a l * B (c₀ + (b : ℝ) • q.1, q.2) l := by
       simp only [U, nativeProjectedColumn, Matrix.mul_apply, Matrix.transpose_apply, realMatrixC, symbolColumns,
-        Matrix.mulVec, dotProduct]
+        Matrix.mulVec, dotProduct, Matrix.map_apply, Complex.ofRealHom_eq_coe]
     refine ⟨jetBudget_congr opΩu Subset.rfl (jetBudget_increase (jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun r _ => hTerm r)
       (le_of_eq (by simp [nsmul_eq_mul, M_U1, K2]))) fun q _ => (hEq q).symm, fun d' hd1 hdQ q hq => ?_⟩
     have hEqFn : (fun q' : E n × Ang => U (c₀ + (b : ℝ) • q'.1, q'.2) i c) =

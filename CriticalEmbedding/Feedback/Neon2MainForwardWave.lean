@@ -57,7 +57,7 @@ set_option profiler.threshold 500
 
 open Set Function Filter Metric Manifold IsManifold Bundle Matrix MvPolynomial
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
-open scoped BigOperators Classical ContDiff Topology NNReal RealInnerProductSpace
+open scoped BigOperators Classical ContDiff Topology NNReal RealInnerProductSpace ComplexOrder
 
 namespace CriticalEmbedding.Feedback.Neon2MainForwardWave
 
@@ -154,7 +154,8 @@ theorem rawHessian_forcingJet_of_firstArray
   have hNormEq : ‖iteratedFDeriv ℝ m (ShapeResponse.rawHessian localG) z‖ =
       ‖iteratedFDeriv ℝ (m + 2) centered z‖ := by
     simp only [ShapeResponse.rawHessian, norm_iteratedFDeriv_fderiv]
-    rw [nativeReferenceMap_eq_centered_jet A c s Fbar tables.1 i z (hΩ (hZ hz)) (m + 1 + 1) (by omega)]
+    rw [show localG = nativeReferenceMap A c s Fbar i from rfl,
+      nativeReferenceMap_eq_centered_jet A c s Fbar tables.1 i z (hΩ (hZ hz)) (m + 1 + 1) (by omega)]
   rw [hNormEq]
   by_cases hlow : m + 1 ≤ 2
   · have hL := (tables.2.2 i z (hΩ (hZ hz))).2.1 (m + 1) hlow
@@ -190,7 +191,8 @@ theorem normalSynthesisMap_jet_of_normalMeanChart
           (fun _ => ContinuousLinearMap.id ℝ (E k))) E_syn := by
   obtain ⟨E_syn, hEsyn0, hPay⟩ :=
     PhysicalSourceRowGeometry.normalSynthesisMap_jet (k := k) j N B₀ R₀ R_B F₀ E₀ hB₀ hR₀ hRB hF₀ hE₀
-  refine ⟨E_syn, hEsyn0, fun site i b hb1 cG G₀ «D» hDj Ω Z opΩ hZ hΩdom localG hGeo hRowBd => ?_⟩
+  refine ⟨E_syn, hEsyn0, ?_⟩
+  intro site i b hb1 cG G₀ «D» hDj Ω Z opΩ hZ hΩdom localG hGeo hRowBd
   subst hDj
   refine hPay b hb1 site.slope cG G₀ localG «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
     Ω Z opΩ hZ hGeo fun x hx => ?_
@@ -242,7 +244,7 @@ theorem exists_stageA_double_pad_cutoff (χ : X → ℝ) (compactχ : HasCompact
   have hTsupp1 : tsupport η₁ ⊆ closedBall (0 : X) (R_pad / 2) := by
     rw [tsupport, hη₁Supp]; exact closure_ball_subset_closedBall
   have hComp1 : HasCompactSupport η₁ :=
-    (isCompact_closedBall (0 : X) (R_pad / 2)).of_isClosed_subset isClosed_tsupport hTsupp1
+    (isCompact_closedBall (0 : X) (R_pad / 2)).of_isClosed_subset (isClosed_tsupport η₁) hTsupp1
   have hSub2 : closedBall (0 : X) (R_pad / 2) ⊆ ball (0 : X) R_pad := fun y hy => by
     have h1 := mem_closedBall.mp hy
     rw [mem_ball]; linarith only [h1, hRpadPos]
@@ -251,7 +253,7 @@ theorem exists_stageA_double_pad_cutoff (χ : X → ℝ) (compactχ : HasCompact
   have hTsupp2 : tsupport η₂ ⊆ closedBall (0 : X) R_pad := by
     rw [tsupport, hη₂Supp]; exact closure_ball_subset_closedBall
   have hComp2 : HasCompactSupport η₂ :=
-    (isCompact_closedBall (0 : X) R_pad).of_isClosed_subset isClosed_tsupport hTsupp2
+    (isCompact_closedBall (0 : X) R_pad).of_isClosed_subset (isClosed_tsupport η₂) hTsupp2
   have hChiIn : tsupport χ ⊆ ball (0 : X) (R_pad / 4) := fun y hy => by
     have h1 : dist y 0 < R := hRsub hy
     have h2 : R ≤ max 1 R := le_max_right 1 R
@@ -322,8 +324,14 @@ private lemma gaussian_position_smul_cutoff (ξ : StrongDual ℝ X) (a b : X →
     simp only [GaussianPrimary.positionAmplitude, smul_smul]; congr 1; ring
   constructor
   · ext l
-    change (Complex.exp _ * ((GaussianPrimary.positionAmplitude (fun y => c y • a y) z d x l : ℂ) +
-        Complex.I * (GaussianPrimary.positionAmplitude (fun y => c y • b y) z d x l : ℂ))).re = _
+    rw [PiLp.smul_apply, smul_eq_mul]
+    change (Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
+        ((GaussianPrimary.positionAmplitude (fun y => c y • a y) z d x l : ℂ) +
+          Complex.I * (GaussianPrimary.positionAmplitude (fun y => c y • b y) z d x l : ℂ))).re =
+      c (GaussianPrimary.offset z d x) *
+        (Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
+          ((GaussianPrimary.positionAmplitude a z d x l : ℂ) +
+            Complex.I * (GaussianPrimary.positionAmplitude b z d x l : ℂ))).re
     rw [hAmp a, hAmp b]
     simp only [PiLp.smul_apply, smul_eq_mul, Complex.ofReal_mul]
     have hFactor : Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
@@ -332,11 +340,17 @@ private lemma gaussian_position_smul_cutoff (ξ : StrongDual ℝ X) (a b : X →
         (c (GaussianPrimary.offset z d x) : ℂ) * (Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
           ((GaussianPrimary.positionAmplitude a z d x l : ℂ) +
             Complex.I * (GaussianPrimary.positionAmplitude b z d x l : ℂ))) := by ring
-    rw [hFactor]
-    simp [Complex.mul_re]
+    rw [hFactor, Complex.mul_re]
+    simp
   · ext l
-    change (Complex.exp _ * ((GaussianPrimary.positionAmplitude (fun y => c y • a y) z d x l : ℂ) +
-        Complex.I * (GaussianPrimary.positionAmplitude (fun y => c y • b y) z d x l : ℂ))).im = _
+    rw [PiLp.smul_apply, smul_eq_mul]
+    change (Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
+        ((GaussianPrimary.positionAmplitude (fun y => c y • a y) z d x l : ℂ) +
+          Complex.I * (GaussianPrimary.positionAmplitude (fun y => c y • b y) z d x l : ℂ))).im =
+      c (GaussianPrimary.offset z d x) *
+        (Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
+          ((GaussianPrimary.positionAmplitude a z d x l : ℂ) +
+            Complex.I * (GaussianPrimary.positionAmplitude b z d x l : ℂ))).im
     rw [hAmp a, hAmp b]
     simp only [PiLp.smul_apply, smul_eq_mul, Complex.ofReal_mul]
     have hFactor : Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
@@ -345,8 +359,8 @@ private lemma gaussian_position_smul_cutoff (ξ : StrongDual ℝ X) (a b : X →
         (c (GaussianPrimary.offset z d x) : ℂ) * (Complex.exp (((GaussianPrimary.phase ξ z x / d ^ 2 : ℝ) : ℂ) * Complex.I) *
           ((GaussianPrimary.positionAmplitude a z d x l : ℂ) +
             Complex.I * (GaussianPrimary.positionAmplitude b z d x l : ℂ))) := by ring
-    rw [hFactor]
-    simp [Complex.mul_im]
+    rw [hFactor, Complex.mul_im]
+    simp
 
 /-- **Exact Forward Outer Wave `FixedGaussianMaterial` & Zero-`H₀` `sourceProjection`**:
 Constructs an actual `B_outer : FixedGaussianMaterial site` with:
@@ -400,8 +414,8 @@ theorem exists_exact_outer_fixedGaussianMaterial
     (primaryCutoffBody_subset_closedBall_fw hRpad.le hη₂Tsupp z d cut).trans hBallO
   have hChiTsupp : tsupport χ ⊆ closedBall (0 : X) R_pad := fun y hy =>
     hη₂Tsupp (subset_tsupport η₂ (by
-      have h1 : y ∈ tsupport η₁ := subset_tsupport η₁ (by rw [hη₁Ball y (hChiBall hy)]; exact one_ne_zero)
-      rw [hη₂One y h1]; exact one_ne_zero))
+      have h1 : y ∈ tsupport η₁ := subset_tsupport η₁ (by rw [Function.mem_support, hη₁Ball y (hChiBall hy)]; exact one_ne_zero)
+      rw [Function.mem_support, hη₂One y h1]; exact one_ne_zero))
   have hChiSub : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ O :=
     (primaryCutoffBody_subset_closedBall_fw hRpad.le hChiTsupp z d cut).trans hBallO
   obtain ⟨D_pad, hDs, hDc, hDw, hDf, hDcut, _, _, hDreal, hDimag⟩ :=
@@ -426,12 +440,21 @@ theorem exists_exact_outer_fixedGaussianMaterial
       (if im then B_outer.imagShape else B_outer.realShape) =
         fun y => χ ((cut : ℝ) • y) • (if im then D_pad.imagShape y else D_pad.realShape y) := by
     funext y
-    cases im <;>
-    · change χ ((cut : ℝ) • y) • _ = χ ((cut : ℝ) • y) • (D_pad.cutoff y • _)
+    cases im
+    · simp only [Bool.false_eq_true, ↓reduceIte]
+      change χ ((cut : ℝ) • y) • D_pad.cosine y = χ ((cut : ℝ) • y) • (D_pad.cutoff y • D_pad.cosine y)
       by_cases h0 : χ ((cut : ℝ) • y) = 0
       · simp [h0]
       · have hIn1 : (cut : ℝ) • y ∈ tsupport η₁ :=
-          subset_tsupport η₁ (by rw [hη₁Ball _ (hChiBall (subset_tsupport χ h0))]; exact one_ne_zero)
+          subset_tsupport η₁ (by rw [Function.mem_support, hη₁Ball _ (hChiBall (subset_tsupport χ h0))]; exact one_ne_zero)
+        rw [hDcut]
+        simp [hη₂One _ hIn1]
+    · simp only [↓reduceIte]
+      change χ ((cut : ℝ) • y) • D_pad.sine y = χ ((cut : ℝ) • y) • (D_pad.cutoff y • D_pad.sine y)
+      by_cases h0 : χ ((cut : ℝ) • y) = 0
+      · simp [h0]
+      · have hIn1 : (cut : ℝ) • y ∈ tsupport η₁ :=
+          subset_tsupport η₁ (by rw [Function.mem_support, hη₁Ball _ (hChiBall (subset_tsupport χ h0))]; exact one_ne_zero)
         rw [hDcut]
         simp [hη₂One _ hIn1]
   have hNativeEq (im : Bool) : (if im then B_outer.nativeImag else B_outer.nativeReal) =
@@ -455,7 +478,9 @@ theorem exists_exact_outer_fixedGaussianMaterial
         rw [hDf, hDc, hDw, hR, hI]
         exact (gaussian_position_smul_cutoff ξ D_pad.realShape D_pad.imagShape
           (fun y => χ ((cut : ℝ) • y)) z d x).2
-    rw [hCutPull]
+    have hIfApp : (if im then B_outer.nativeImag else B_outer.nativeReal) x =
+        if im then B_outer.nativeImag x else B_outer.nativeReal x := by cases im <;> rfl
+    rw [hIfApp, hCutPull]
     by_cases hθ0 : θ x = 0
     · simp [hθ0]
     · have hMemBall : (cut : ℝ) • primaryOffset z d x ∈ ball (0 : X) (R_pad / 4) :=
@@ -500,8 +525,10 @@ theorem exists_exact_outer_fixedGaussianMaterial
     B_outer.spatialSite.local_smooth.1.differentiable (by simp) x
   have hProjG : B_outer.spatialSite.sourceProjection site.reference site.σ u w x =
       site.slope⁻¹ * incrementsCoordinateMetricVariation «G» B_outer.nativeReal x u w := by
-    rw [hNatProj,
-      show incrementsCoordinateMetricVariation (site.reference ∘ ((site.chart s₀).symm : X → M))
+    rw [hNatProj]
+    change site.σ⁻¹ * incrementsCoordinateMetricVariation (site.reference ∘ ((site.chart s₀).symm : X → M))
+        B_outer.spatialSite.localReal x u w = _
+    rw [show incrementsCoordinateMetricVariation (site.reference ∘ ((site.chart s₀).symm : X → M))
           B_outer.spatialSite.localReal x u w = _ from
         (increments_inducedMetric_hasDerivAt _ _ x u w hRawDiff hBdiff).deriv,
       show incrementsCoordinateMetricVariation «G» B_outer.nativeReal x u w = _ from
@@ -526,7 +553,7 @@ theorem exists_exact_outer_fixedGaussianMaterial
         (increments_inducedMetric_hasDerivAt «G» T x u w hGdiff hTdiff).deriv,
       show incrementsCoordinateMetricVariation «G» (fun y => θ y • V false y - T y) x u w = _ from
         (increments_inducedMetric_hasDerivAt «G» _ x u w hGdiff (hOuterDiff.sub hTdiff)).deriv,
-      fderiv_fun_sub hOuterDiff hTdiff]
+      fderiv_sub hOuterDiff hTdiff]
     simp only [ContinuousLinearMap.sub_apply, inner_sub_left, inner_sub_right]
     ring
   have hCut := cut_primary_metric_variation j site.slope α hm.ne' «G» frame str θ C O opO hShape hImm
@@ -747,8 +774,11 @@ theorem universal_marked_material_buffer_jet_price_of_raw
   have hSupCov (p_idx : (Fin 3 × Bx) × (Bool × Fin n)) :
       ∃ B : ℝ, 0 ≤ B ∧ ∀ q ∈ K_hx, ‖phi_cov p_idx.1.1 p_idx.1.2 p_idx.2.1 p_idx.2.2 q‖ ≤ B := by
     by_cases hne : K_hx.Nonempty
-    · obtain ⟨q₀, _, hMax⟩ := hKhxComp.exists_isMaxOn hne
-        ((hPhiCovSm p_idx.1.1 p_idx.1.2 p_idx.2.1 p_idx.2.2).continuousOn.mono hKhxSub).norm
+    · have hCont : ContinuousOn (fun q => ‖phi_cov p_idx.1.1 p_idx.1.2 p_idx.2.1 p_idx.2.2 q‖) K_hx :=
+        (@continuous_norm (CutSpace n D₀ →L[ℝ] StrongDual ℝ S)
+          NormedAddCommGroup.toSeminormedAddCommGroup).comp_continuousOn
+          ((hPhiCovSm p_idx.1.1 p_idx.1.2 p_idx.2.1 p_idx.2.2).continuousOn.mono hKhxSub)
+      obtain ⟨q₀, _, hMax⟩ := hKhxComp.exists_isMaxOn hne hCont
       exact ⟨‖phi_cov p_idx.1.1 p_idx.1.2 p_idx.2.1 p_idx.2.2 q₀‖, norm_nonneg _, fun q hq => hMax hq⟩
     · rw [Set.not_nonempty_iff_eq_empty] at hne
       exact ⟨0, le_rfl, fun q hq => by rw [hne] at hq; exact hq.elim⟩
@@ -792,11 +822,14 @@ theorem universal_marked_material_buffer_jet_price_of_raw
         hSyn hC1
       let evI : (X →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y (e₀ i)
       have hEvNorm : ‖evI‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun T => by
-        simpa only [he1, mul_one, one_mul] using T.le_opNorm (e₀ i)
+        simpa only [evI, ContinuousLinearMap.apply_apply, he1, mul_one, one_mul] using T.le_opNorm (e₀ i)
       have hT1 := (ForcingJet.linear opO Subset.rfl evI hTanJet).increase
         ((mul_le_mul_of_nonneg_right hEvNorm hRtan0).trans_eq (one_mul _))
-      have hT2 := (ForcingJet.scale opO Subset.rfl μ hT1).increase
-        (by rw [abs_of_pos hμ]; exact mul_le_of_le_one_left hRtan0 hμ1)
+      have hT2 : ForcingJet N b O O (fun x => μ • freeGramRightInverse (fderiv ℝ «G» x) (e₀ i)) R_tan :=
+        ForcingJet.congr opO Subset.rfl
+          ((ForcingJet.scale opO Subset.rfl μ hT1).increase
+            (show |μ| * R_tan ≤ R_tan by rw [abs_of_pos hμ]; exact mul_le_of_le_one_left hRtan0 hμ1))
+          (fun _ _ => rfl)
       exact ForcingJet.add opO Subset.rfl hN1 hT2
     have hTerm (i : Fin n) : ForcingJet N b O O
         (fun x => phi_a t ri q_hx (colVec i) •
@@ -820,7 +853,8 @@ theorem universal_marked_material_buffer_jet_price_of_raw
     · rw [room_markedReceiverRow_separated basis j μ «G» frame strength H ξ col D₀ p s
         (boundedMomentExponent cap t) (primaryQuadrature ri) x, if_pos hs2]
       refine Finset.sum_congr rfl fun i _ => ?_
-      congr 1
+      refine congrArg (· • (normalSynthesisMap j μ «G» frame strength x (homogeneousStress j «G» (fun _ => e₀ i) x) +
+        μ • freeGramRightInverse (fderiv ℝ «G» x) (e₀ i))) ?_
       change phi_a t ri q_hx (colVec i) =
         primaryQuadrature ri ((rebasePolynomial (D₀ + 1) (normalizedPhysicalMatrix (H p)) (col p i)).coeff
           (boundedMomentExponent cap t))
@@ -921,9 +955,11 @@ theorem vector_taylor_jet_at_offset (f : X → Y) (b d : Pos) (Q : ℕ) {O : Set
   have hSm : ContDiffOn ℝ ∞ (fun w => f (z + (d : ℝ) • w) - frechetTaylor f Q z ((d : ℝ) • w)) O_off :=
     (hPaid.smooth.comp hAff.contDiffOn (fun _ hw => hw)).sub (hPoly.comp (contDiff_id.const_smul (d : ℝ))).contDiffOn
   have hW0 : 0 ≤ W := hPaid.budget.2.1
+  have hd0 : 0 ≤ (d : ℝ) := d.property.le
+  have hb0 : 0 ≤ (b : ℝ) := b.property.le
   have hBnd0 : 0 ≤ W * ((d : ℝ) / (b : ℝ)) ^ (Q + 1) * (1 + ‖y‖) ^ (Q + 1) := by positivity
   refine ⟨hSm, hSm.of_le (by simp), hBnd0, ?_⟩
-  rintro m hm w (rfl : w = y)
+  rintro m hm _ rfl
   change (1 : ℝ) ^ m * ‖iteratedFDeriv ℝ m (fun u => f (z + (d : ℝ) • u) - frechetTaylor f Q z ((d : ℝ) • u)) y‖ ≤ _
   rw [one_pow, one_mul]
   let shifted : X → Y := fun v => f (z + v) - frechetTaylor f Q z v
@@ -1106,6 +1142,8 @@ theorem exists_outer_minus_taylor_envelope_jet
     hPos U cap' rows grade shift A hMark hCut hCoord hGrade hPow target window B_A B_outer
     hBoSrc hBoCtr hBoW hBoFreq hBoCut hBoRe hBoIm hSegIn y
   have hDenPos : 0 < (1 + ‖y‖) ^ P_mom := pow_pos (by positivity) P_mom
+  have hd0 : 0 ≤ (d : ℝ) := d.property.le
+  have hb0 : 0 ≤ (b : ℝ) := b.property.le
   have hBound0 : 0 ≤ C_env * M_fs * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom := by positivity
   have hSmDiff (im : Bool) : ContDiff ℝ ∞ (fun w : X =>
       GaussianPrimary.envelope w • (if im then B_outer.imagShape w else B_outer.realShape w) -
@@ -1174,26 +1212,26 @@ theorem exists_outer_minus_taylor_envelope_jet
       simp only [Bool.false_eq_true, ↓reduceIte, Pi.sub_apply] at hReEx hImEx
       have hReEq : B_A.nativeReal x - B_outer.nativeReal x =
           -(∑ u : U, ∑ t : Bx,
-            nativeMarkedProductTerm (coeff u t)
+            (nativeMarkedProductTerm (coeff u t)
               (fun x' => primaryCarrier (H p) (ξ p) (z p) d x' *
                 primaryTaylor_cutMonomial A.cutoff (fun l => (t l).val) ((cut : ℝ), primaryOffset (z p) d x'))
               ((d : ℝ) ^ 2 * (((d : ℝ) / buf p) ^ grade u * (d : ℝ) ^ shift u)) Q_ord (z p) false false x -
             nativeMarkedProductTerm (coeff u t)
               (fun x' => primaryCarrier (H p) (ξ p) (z p) d x' *
                 primaryTaylor_cutMonomial A.cutoff (fun l => (t l).val) ((cut : ℝ), primaryOffset (z p) d x'))
-              ((d : ℝ) ^ 2 * (((d : ℝ) / buf p) ^ grade u * (d : ℝ) ^ shift u)) Q_ord (z p) true true x) := by
+              ((d : ℝ) ^ 2 * (((d : ℝ) / buf p) ^ grade u * (d : ℝ) ^ shift u)) Q_ord (z p) true true x)) := by
         rw [hBoRe]
         simpa only [hCut, observationCut] using hReEx
       have hImEq : B_A.nativeImag x - B_outer.nativeImag x =
           -(∑ u : U, ∑ t : Bx,
-            nativeMarkedProductTerm (coeff u t)
+            (nativeMarkedProductTerm (coeff u t)
               (fun x' => primaryCarrier (H p) (ξ p) (z p) d x' *
                 primaryTaylor_cutMonomial A.cutoff (fun l => (t l).val) ((cut : ℝ), primaryOffset (z p) d x'))
               ((d : ℝ) ^ 2 * (((d : ℝ) / buf p) ^ grade u * (d : ℝ) ^ shift u)) Q_ord (z p) false true x +
             nativeMarkedProductTerm (coeff u t)
               (fun x' => primaryCarrier (H p) (ξ p) (z p) d x' *
                 primaryTaylor_cutMonomial A.cutoff (fun l => (t l).val) ((cut : ℝ), primaryOffset (z p) d x'))
-              ((d : ℝ) ^ 2 * (((d : ℝ) / buf p) ^ grade u * (d : ℝ) ^ shift u)) Q_ord (z p) true false x) := by
+              ((d : ℝ) ^ 2 * (((d : ℝ) / buf p) ^ grade u * (d : ℝ) ^ shift u)) Q_ord (z p) true false x)) := by
         rw [hBoIm]
         simpa only [hCut, observationCut] using hImEx
       have hOscNe : Complex.exp (((GaussianPrimary.phase (ξ p) (z p) x / (d : ℝ) ^ 2 : ℝ) : ℂ) * Complex.I) *
@@ -1236,7 +1274,7 @@ theorem exists_outer_minus_taylor_envelope_jet
         have hIcoord := congrArg (fun v : Y => v a) hImEq
         simp only [PiLp.sub_apply, PiLp.neg_apply, eucl_sum_apply] at hRcoord hIcoord
         rw [hRcoord, hIcoord]
-        simp only [neg_neg, Complex.ofReal_sum, Finset.mul_sum, Complex.ofReal_sub, Complex.ofReal_add]
+        simp only [neg_neg, Complex.ofReal_sum, Finset.mul_sum, Complex.ofReal_sub]
         rw [← Finset.sum_add_distrib]
         refine Finset.sum_congr rfl fun u _ => ?_
         rw [← Finset.sum_add_distrib]
@@ -1280,19 +1318,19 @@ theorem exists_outer_minus_taylor_envelope_jet
       · have hRe := congrArg Complex.re hP
         simp only [Bool.false_eq_true, ↓reduceIte, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul,
           eucl_sum_apply, termOff] at hRe ⊢
-        simp only [Complex.add_re, Complex.mul_re, Complex.I_re, Complex.I_im, Complex.ofReal_re,
-          Complex.ofReal_im, zero_mul, mul_zero, sub_zero, add_zero, Complex.re_sum,
-          Complex.add_im, Complex.mul_im, one_mul, zero_add] at hRe
+        simp only [Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.I_re, Complex.I_im,
+          Complex.ofReal_re, Complex.ofReal_im, zero_mul, mul_zero, sub_zero, add_zero, Complex.re_sum,
+          Complex.add_im, Complex.sub_im, Complex.mul_im, one_mul, zero_add] at hRe
         rw [← mul_sub, hRe]
         refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun t _ => ?_
         simp only [primaryQuadrature, Bool.false_eq_true, ↓reduceIte]
         ring
       · have hIm := congrArg Complex.im hP
-        simp only [↓reduceIte, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul,
+        simp only [↓reduceIte, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul,
           eucl_sum_apply, termOff] at hIm ⊢
-        simp only [Complex.add_im, Complex.mul_im, Complex.I_re, Complex.I_im, Complex.ofReal_re,
-          Complex.ofReal_im, zero_mul, mul_zero, one_mul, zero_add, add_zero, Complex.im_sum,
-          Complex.add_re, Complex.mul_re, sub_zero] at hIm
+        simp only [Complex.add_im, Complex.sub_im, Complex.mul_im, Complex.I_re, Complex.I_im,
+          Complex.ofReal_re, Complex.ofReal_im, zero_mul, mul_zero, one_mul, zero_add, add_zero,
+          Complex.im_sum, Complex.add_re, Complex.sub_re, Complex.mul_re, sub_zero] at hIm
         rw [← mul_sub, hIm]
         refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun t _ => ?_
         simp only [primaryQuadrature, Bool.false_eq_true, ↓reduceIte]
@@ -1325,18 +1363,19 @@ theorem exists_outer_minus_taylor_envelope_jet
       have hRemQ := vector_taylor_jet_at_offset (rowV u t ri) b d Q_ord opO (z p) y (M_fs * W_u) hSegY hRowSeg
       have hRemN : ForcingJet N oneWidth O_off {y} (remV u t ri)
           (M_fs * W_u * h_rat ^ (Q_ord + 1) * (1 + ‖y‖) ^ (Q_ord + 1)) :=
-        ⟨hRemQ.smooth, hRemQ.budget.1, hRemQ.budget.2.1, fun m hm w hw => hRemQ.budget.2.2 m (hm.trans hNQ) w hw⟩
+        ⟨hRemQ.smooth, hRemQ.budget.1.of_le (by exact_mod_cast hNQ), hRemQ.budget.2.1,
+          fun m hm w hw => hRemQ.budget.2.2 m (hm.trans hNQ) w hw⟩
       have hProd := ForcingJet.product opOff (singleton_subset_iff.mpr hyOff) hSK1 hRemN
       have hSc := ForcingJet.scale opOff (singleton_subset_iff.mpr hyOff) (mass' u) hProd
       refine hSc.increase ?_
       have hDen1 : 0 < (1 + ‖y‖) ^ (Q_ord + 1) := pow_pos (by positivity) _
       have hPowAdd : (1 + ‖y‖) ^ (P_mom + Q_ord + 1) = (1 + ‖y‖) ^ P_mom * (1 + ‖y‖) ^ (Q_ord + 1) := by
-        rw [← pow_add]; congr 1; omega
+        rw [← pow_add]
       rw [abs_of_nonneg (hMass'0 u)]
       have hCancel : (2 : ℝ) ^ N * (A_slow t / (1 + ‖y‖) ^ (P_mom + Q_ord + 1)) *
           (M_fs * W_u * h_rat ^ (Q_ord + 1) * (1 + ‖y‖) ^ (Q_ord + 1)) =
           (2 : ℝ) ^ N * A_slow t * W_u * M_fs * h_rat ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom := by
-        rw [hPowAdd]; field_simp [hDenPos.ne', hDen1.ne']; ring
+        rw [hPowAdd]; field_simp [hDenPos.ne', hDen1.ne']
       rw [hCancel]
       exact mul_le_of_le_one_left (by have := hAslow0 t; positivity) (hMass'1 u)
     have hPair (im : Bool) : ForcingJet N oneWidth univ {y}
@@ -1357,13 +1396,16 @@ theorem exists_outer_minus_taylor_envelope_jet
           2 * ((2 : ℝ) ^ N * A_slow t * W_u * M_fs * h_rat ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)) =
           C_env * M_fs * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom := by
         have hEquiv : U ≃ Fin (S_ord + 1) × Fin 3 := (finCongr hLen).prodCongr (Equiv.refl _)
-        rw [Fintype.sum_equiv hEquiv _ _ (fun _ => rfl)]
+        rw [Fintype.sum_equiv hEquiv
+          (fun _ : U => ∑ t : Bx, 2 * ((2 : ℝ) ^ N * A_slow t * W_u * M_fs * h_rat ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))
+          (fun _ : Fin (S_ord + 1) × Fin 3 => ∑ t : Bx, 2 * ((2 : ℝ) ^ N * A_slow t * W_u * M_fs * h_rat ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))
+          (fun _ => rfl)]
         dsimp only [C_env, h_rat]
         simp only [Finset.sum_mul, Finset.sum_div]
         refine Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun t _ => by ring
       rw [hSumEq] at hSumLoc
       refine ⟨(hSmDiff im).contDiffOn, (hSmDiff im).contDiffOn.of_le (by simp), hBound0, ?_⟩
-      rintro m hm w (rfl : w = y)
+      rintro m hm _ rfl
       have hFn : (fun w => GaussianPrimary.envelope w • (if im then B_outer.imagShape w else B_outer.realShape w) -
           GaussianPrimary.envelope w • (if im then B_A.imagShape w else B_A.realShape w)) =
           fun w => ∑ u : U, ∑ t : Bx, if im then termOff u t false true w + termOff u t true false w
@@ -1378,7 +1420,7 @@ theorem exists_outer_minus_taylor_envelope_jet
           GaussianPrimary.envelope w • (if im then B_A.imagShape w else B_A.realShape w))
         (C_env * M_fs * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) := by
       refine ⟨(hSmDiff im).contDiffOn, (hSmDiff im).contDiffOn.of_le (by simp), hBound0, ?_⟩
-      rintro m _ w (rfl : w = y)
+      rintro m _ _ rfl
       have hEv0 : (fun u : X => GaussianPrimary.envelope u • (if im then B_outer.imagShape u else B_outer.realShape u) -
           GaussianPrimary.envelope u • (if im then B_A.imagShape u else B_A.realShape u)) =ᶠ[𝓝 y] (fun _ => (0 : Y)) := by
         filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hySupp] with u hu
@@ -1579,8 +1621,10 @@ theorem outerWave_hermitian_diff_jet
     have hImZ : (c • B'.onManifold B'.nativeImag) =ᶠ[𝓝 x] (fun _ : M => (0 : Y)) := by
       filter_upwards [notMem_tsupport_iff_eventuallyEq.mp (fun h => hNot (B'.imag_spec.2.1 h))] with q hq; simp [hq]
     ext v₁ v₂
-    change (1 / 2 : ℝ) * (inner ℝ (mfderiv IM IY _ x v₁) (mfderiv IM IY _ x v₂) +
-      inner ℝ (mfderiv IM IY _ x v₁) (mfderiv IM IY _ x v₂)) = 0
+    change (1 / 2 : ℝ) * (inner ℝ (mfderiv IM IY (c • B'.onManifold B'.nativeReal) x v₁)
+        (mfderiv IM IY (c • B'.onManifold B'.nativeReal) x v₂) +
+      inner ℝ (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₁)
+        (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₂)) = 0
     rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]; simp
   have hSupp : closure {x : M | ΔH x ≠ 0} ⊆ B.chart.symm '' B.body := by
     refine closure_minimal ?_ B.closedBody
@@ -1591,7 +1635,7 @@ theorem outerWave_hermitian_diff_jet
     · push_neg at h1
       have h2 : scaledGaussianHermitianTensor B c x ≠ 0 := by
         intro h2; apply hx; change scaledGaussianHermitianTensor B_outer c x - scaledGaussianHermitianTensor B c x = 0
-        rw [h1, h2, sub_self]
+        simp [h1, h2]
       exact hSuppOf B (subset_closure h2)
   have hSmEach (B' : FixedGaussianMaterial site) :
       ContDiffOn ℝ ∞ (chartTensorField B.chart (scaledGaussianHermitianTensor B' c)) B.chart.target := by
@@ -1608,15 +1652,15 @@ theorem outerWave_hermitian_diff_jet
         ext u v
         change inner ℝ (actualVelocity (I := IM) _ (B.chart.symm z) (inverseChartTangent B.chart z u))
           (actualVelocity (I := IM) _ (B.chart.symm z) (inverseChartTangent B.chart z v)) = _
-        rw [fderiv_chart_repr_apply _ B.chart hAtlas hz (h1.contMDiffAt.mdifferentiableAt (by simp)),
-          fderiv_chart_repr_apply _ B.chart hAtlas hz (h1.contMDiffAt.mdifferentiableAt (by simp))])).add
+        rw [← fderiv_chart_repr_apply _ B.chart hAtlas hz (h1.contMDiffAt.mdifferentiableAt (by simp)),
+          ← fderiv_chart_repr_apply _ B.chart hAtlas hz (h1.contMDiffAt.mdifferentiableAt (by simp))])).add
       ((((h2.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hAtlas)).contDiffOn.fderiv_of_isOpen
         B.chart.open_target (m := ∞) (by simp) |> nativeGram_contDiffOn).congr (fun z hz => by
           ext u v
           change inner ℝ (actualVelocity (I := IM) _ (B.chart.symm z) (inverseChartTangent B.chart z u))
             (actualVelocity (I := IM) _ (B.chart.symm z) (inverseChartTangent B.chart z v)) = _
-          rw [fderiv_chart_repr_apply _ B.chart hAtlas hz (h2.contMDiffAt.mdifferentiableAt (by simp)),
-            fderiv_chart_repr_apply _ B.chart hAtlas hz (h2.contMDiffAt.mdifferentiableAt (by simp))]))) |>.const_smul (1 / 2 : ℝ)
+          rw [← fderiv_chart_repr_apply _ B.chart hAtlas hz (h2.contMDiffAt.mdifferentiableAt (by simp)),
+            ← fderiv_chart_repr_apply _ B.chart hAtlas hz (h2.contMDiffAt.mdifferentiableAt (by simp))]))) |>.const_smul (1 / 2 : ℝ)
   have hSmDiff : ContDiffOn ℝ ∞ (chartTensorField B.chart ΔH) B.chart.target :=
     ((hSmEach B_outer).sub (hSmEach B)).congr fun _ _ => rfl
   -- Build unit-vector row `ForcingJet J_out oneWidth univ univ` for `A_B`, `ΔA`, and `A_outer`
@@ -1643,7 +1687,8 @@ theorem outerWave_hermitian_diff_jet
     have hSc (f : X → Y) (hf : ForcingJet (J_out + 1) oneWidth univ univ f P) :
         ForcingJet J_out oneWidth univ univ (fun t => B.frequency u • f t) (M_ξ * P) := by
       have hDrop : ForcingJet J_out oneWidth univ univ f P :=
-        ⟨hf.smooth, hf.budget.1, hf.budget.2.1, fun k hk t ht => hf.budget.2.2 k (Nat.le_succ_of_le hk) t ht⟩
+        ⟨hf.smooth, hf.budget.1.of_le (by exact_mod_cast Nat.le_succ J_out), hf.budget.2.1,
+          fun k hk t ht => hf.budget.2.2 k (Nat.le_succ_of_le hk) t ht⟩
       exact (ForcingJet.scale isOpen_univ Subset.rfl (B.frequency u) hDrop).increase
         (mul_le_mul_of_nonneg_right hFreqU hP0)
     exact ⟨(ForcingJet.sub isOpen_univ Subset.rfl (hDer fRe hRe) (hSc fIm hIm)).increase (le_of_eq (by ring)),
@@ -1651,7 +1696,7 @@ theorem outerWave_hermitian_diff_jet
   have hInnerNorm : ‖(innerSL ℝ : Y →L[ℝ] Y →L[ℝ] ℝ)‖ ≤ 1 :=
     ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun a =>
       ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun b' => by
-        simpa only [one_mul, Real.norm_eq_abs] using abs_real_inner_le_norm a b'
+        simpa only [innerSL_apply_apply, one_mul, Real.norm_eq_abs] using abs_real_inner_le_norm a b'
   have hEntries (i j : Fin n) :
       WeightedJetBound J_out B.width B.chart.target
         (fun x => chartTensorField B.chart ΔH x (EuclideanSpace.basisFun (Fin n) ℝ i)
@@ -1664,11 +1709,11 @@ theorem outerWave_hermitian_diff_jet
     have hORe : ForcingJet (J_out + 1) oneWidth univ univ
         (fun t => GaussianPrimary.envelope t • B_outer.realShape t) (P_B + E_diff) :=
       ForcingJet.congr isOpen_univ Subset.rfl (ForcingJet.add isOpen_univ Subset.rfl hBRe hDRe)
-        (fun t _ => by abel)
+        (fun t _ => by dsimp only [Pi.add_apply]; abel)
     have hOIm : ForcingJet (J_out + 1) oneWidth univ univ
         (fun t => GaussianPrimary.envelope t • B_outer.imagShape t) (P_B + E_diff) :=
       ForcingJet.congr isOpen_univ Subset.rfl (ForcingJet.add isOpen_univ Subset.rfl hBIm hDIm)
-        (fun t _ => by abel)
+        (fun t _ => by dsimp only [Pi.add_apply]; abel)
     obtain ⟨hBRu, hBIu⟩ := rowJetOf hBRe hBIm u hu1
     obtain ⟨hBRv, hBIv⟩ := rowJetOf hBRe hBIm v hv1
     obtain ⟨hDRu, hDIu⟩ := rowJetOf hDRe hDIm u hu1
@@ -1683,17 +1728,30 @@ theorem outerWave_hermitian_diff_jet
       (ForcingJet.add isOpen_univ Subset.rfl hPart1 hPart2)
       (ForcingJet.add isOpen_univ Subset.rfl hPart3 hPart4)
     have hScaled := ForcingJet.scale isOpen_univ Subset.rfl (c ^ 2 * (1 / 2 : ℝ)) hSum4
-    have hClean : ForcingJet J_out oneWidth univ univ
-        (fun t => (c ^ 2 * (1 / 2 : ℝ)) *
-          ((inner ℝ _ _ + inner ℝ _ _) + (inner ℝ _ _ + inner ℝ _ _)))
+    let rDR (w : X) (t : X) : Y := (B.width : ℝ) • fderiv ℝ (fun s => GaussianPrimary.envelope s • B_outer.realShape s - GaussianPrimary.envelope s • B.realShape s) t w - B.frequency w • (GaussianPrimary.envelope t • B_outer.imagShape t - GaussianPrimary.envelope t • B.imagShape t)
+    let rDI (w : X) (t : X) : Y := (B.width : ℝ) • fderiv ℝ (fun s => GaussianPrimary.envelope s • B_outer.imagShape s - GaussianPrimary.envelope s • B.imagShape s) t w + B.frequency w • (GaussianPrimary.envelope t • B_outer.realShape t - GaussianPrimary.envelope t • B.realShape t)
+    let rBR (w : X) (t : X) : Y := (B.width : ℝ) • fderiv ℝ (fun s => GaussianPrimary.envelope s • B.realShape s) t w - B.frequency w • (GaussianPrimary.envelope t • B.imagShape t)
+    let rBI (w : X) (t : X) : Y := (B.width : ℝ) • fderiv ℝ (fun s => GaussianPrimary.envelope s • B.imagShape s) t w + B.frequency w • (GaussianPrimary.envelope t • B.realShape t)
+    let rOR (w : X) (t : X) : Y := (B.width : ℝ) • fderiv ℝ (fun s => GaussianPrimary.envelope s • B_outer.realShape s) t w - B.frequency w • (GaussianPrimary.envelope t • B_outer.imagShape t)
+    let rOI (w : X) (t : X) : Y := (B.width : ℝ) • fderiv ℝ (fun s => GaussianPrimary.envelope s • B_outer.imagShape s) t w + B.frequency w • (GaussianPrimary.envelope t • B_outer.realShape t)
+    let fClean : X → ℝ := fun t => (c ^ 2 * (1 / 2 : ℝ)) *
+      ((inner ℝ (rDR u t) (rOR v t) + inner ℝ (rBR u t) (rDR v t)) +
+       (inner ℝ (rDI u t) (rOI v t) + inner ℝ (rBI u t) (rDI v t)))
+    have hBndEq : |c ^ 2 * (1 / 2 : ℝ)| *
+        (((2 : ℝ) ^ J_out * ((1 + M_ξ) * E_diff) * ((1 + M_ξ) * (P_B + E_diff)) +
+          (2 : ℝ) ^ J_out * ((1 + M_ξ) * P_B) * ((1 + M_ξ) * E_diff)) +
+         ((2 : ℝ) ^ J_out * ((1 + M_ξ) * E_diff) * ((1 + M_ξ) * (P_B + E_diff)) +
+          (2 : ℝ) ^ J_out * ((1 + M_ξ) * P_B) * ((1 + M_ξ) * E_diff))) ≤
+        c ^ 2 * ((2 : ℝ) ^ J_out * (1 + M_ξ) ^ 2 * (2 * P_B + E_diff) * E_diff) := by
+      rw [abs_of_nonneg (by positivity)]; exact le_of_eq (by ring)
+    have hClean : ForcingJet J_out oneWidth univ univ fClean
         (c ^ 2 * ((2 : ℝ) ^ J_out * (1 + M_ξ) ^ 2 * (2 * P_B + E_diff) * E_diff)) :=
-      hScaled.increase (by rw [abs_of_nonneg (by positivity)]; exact le_of_eq (by ring))
+      ForcingJet.congr isOpen_univ Subset.rfl (hScaled.increase hBndEq)
+        (fun _ _ => by simp only [fClean, rDR, rDI, rBR, rBI, rOR, rOI, Pi.smul_apply, Pi.add_apply, smul_eq_mul, innerSL_apply_apply])
     have hPull := forcingJet_pull_offset J_out B.center B.width hClean
     refine ⟨hPull.1, fun k hk x hx => ?_⟩
     have hEv : (fun x' => chartTensorField B.chart ΔH x' u v) =ᶠ[𝓝 x]
-        (fun x' => (c ^ 2 * (1 / 2 : ℝ)) *
-          ((inner ℝ _ _ + inner ℝ _ _) + (inner ℝ _ _ + inner ℝ _ _))) ∘
-          (GaussianPrimary.offset B.center (B.width : ℝ)) := by
+        fClean ∘ (GaussianPrimary.offset B.center (B.width : ℝ)) := by
       filter_upwards [B.chart.open_target.mem_nhds hx] with x' hx'
       change chartTensorField B.chart (scaledGaussianHermitianTensor B_outer c) x' u v -
           chartTensorField B.chart (scaledGaussianHermitianTensor B c) x' u v = _
@@ -1714,7 +1772,8 @@ theorem outerWave_hermitian_diff_jet
           fderiv ℝ (fun s => GaussianPrimary.envelope s • B.imagShape s) y' :=
         fderiv_fun_sub (hOIm.smooth.contDiffAt (isOpen_univ.mem_nhds (mem_univ y')) |>.differentiableAt (by simp))
           (hBIm.smooth.contDiffAt (isOpen_univ.mem_nhds (mem_univ y')) |>.differentiableAt (by simp))
-      simp only [Function.comp_apply, hDReEq, hDImEq, ContinuousLinearMap.sub_apply, smul_sub,
+      simp only [Function.comp_apply, fClean, rDR, rDI, rBR, rBI, rOR, rOI,
+        hDReEq, hDImEq, ContinuousLinearMap.sub_apply, smul_sub,
         inner_sub_left, inner_sub_right]
       ring
     rw [(hEv.iteratedFDeriv ℝ k).eq_of_nhds]
