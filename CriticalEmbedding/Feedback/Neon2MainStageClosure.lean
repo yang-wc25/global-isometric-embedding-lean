@@ -12,7 +12,7 @@ import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2MainSubBallJointElection
 import CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-import CriticalEmbedding.Installation.PhysicalMaterialPhaseCollars
+import CriticalEmbedding.Convergence.PhysicalMaterialPhaseCollars
 
 /-!
 # Single-Stage Unconditional Two-Band Closure Pack (`Neon2MainStageClosure`)
