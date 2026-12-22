@@ -43,6 +43,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -301,10 +302,19 @@ private theorem material_pencil_det_lipschitz
   let Z := (F →L[ℝ] H) × StrongDual ℝ Model
   let det (z : Z) := (nativeRegisteredPencilMatrix tensor β (fun j => z.1 (u j)) z.2).det
   have smooth : ContDiff ℝ ∞ det := by
-    dsimp [det,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
-    fun_prop
+    have entry (i l : Idx) : ContDiff ℝ ∞ (fun z : Z => nativeRegisteredPencilMatrix tensor β (fun j => z.1 (u j)) z.2 i l) := by
+      let col : H →L[ℝ] Model := contractionKernelCovectorOperator tensor.toLinearMap (β l)
+      change ContDiff ℝ ∞ (fun z : Z => z.2 (col (z.1 (u i))))
+      exact (contDiff_snd : ContDiff ℝ ∞ (fun z : Z => z.2)).clm_apply
+        (col.contDiff.comp ((contDiff_fst : ContDiff ℝ ∞ (fun z : Z => z.1)).clm_apply contDiff_const))
+    have smoothProd (σ : Equiv.Perm Idx) (s : Finset Idx) :
+        ContDiff ℝ ∞ (fun z : Z => ∏ i ∈ s, nativeRegisteredPencilMatrix tensor β (fun j => z.1 (u j)) z.2 (σ i) i) := by
+      induction s using Finset.induction_on with
+      | empty => simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : Z => (1 : ℝ)))
+      | insert i s hi ih => simpa only [Finset.prod_insert hi] using (entry (σ i) i).mul ih
+    dsimp only [det]
+    simp_rw [Matrix.det_apply']
+    exact ContDiff.sum fun σ _ => contDiff_const.mul (smoothProd σ Finset.univ)
   let ball := Metric.closedBall (0 : Z) (max 2 cap)
   obtain ⟨A,upper⟩ := (isCompact_closedBall (0 : Z) (max 2 cap)).bddAbove_image
     ((smooth.continuous_fderiv (by simp)).norm.continuousOn)

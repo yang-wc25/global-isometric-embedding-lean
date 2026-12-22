@@ -45,6 +45,14 @@ private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSp
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private local instance scalarFormGroup {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedAddCommGroup (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
+private local instance scalarFormSpace {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] :
+    NormedSpace ℝ (X →L[ℝ] X →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := X) (F := X →L[ℝ] ℝ)
+
 theorem registered_smooth_det {I V S : Type*} [Fintype I] [DecidableEq I]
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
@@ -228,7 +236,7 @@ theorem registered_mixed_angular_radial_bound {X Y I V S:Type*} [MeasurableSpace
         apply lintegral_mono
         intro z
         by_cases thin:z∈weak
-        · have hempty : Prod.mk z ⁻¹' secondEvent = ∅ := by
+        · have hempty : Prod.mk z ⁻¹' (event ∩ (Prod.fst ⁻¹' weak)ᶜ) = ∅ := by
             apply Set.eq_empty_iff_forall_notMem.mpr
             exact fun _ hz => hz.2 thin
           simp only [hempty, measure_empty, zero_le]
@@ -340,16 +348,16 @@ theorem native_registered_mixed_sheet_price {V W S I:Type*}
   let event:Set ((X×Y)×(ℝ×ℝ)):={z | |p (shift+(α z.2.1*c₁) • u z.1.1+
       (α z.2.2*c₂) • v z.1.2)|≤gain*ρ^(Fintype.card I)*h^η}
   let angularFee:=ENNReal.ofReal ((a^finrank ℝ Y)⁻¹)*ENNReal.ofReal (C*(h^(η/2))^((order:ℝ)⁻¹))
-  have sm:ContDiff ℝ ∞ p:=registered_smooth_det j basis rows
-  have hes:Continuous (fderiv ℝ (fderiv ℝ p)):=
-    ((sm.fderiv_right (m:=∞) (by simp)).fderiv_right (m:=∞) (by simp)).continuous
-  have weakMeas:MeasurableSet weak:=by
+  have sm : ContDiff ℝ ∞ p := registered_smooth_det j basis rows
+  have quadSmooth : ContDiff ℝ ∞ (fun w : StrongDual ℝ V × StrongDual ℝ V =>
+      ((fderiv ℝ (fderiv ℝ p) w.1) w.2) w.2) := by
+    have sm1 : ContDiff ℝ ∞ (fderiv ℝ p) := sm.fderiv_right (m := ∞) (by simp)
+    have sm2 : ContDiff ℝ ∞ (fderiv ℝ (fderiv ℝ p)) := sm1.fderiv_right (m := ∞) (by simp)
+    exact ((sm2.comp contDiff_fst).clm_apply contDiff_snd).clm_apply contDiff_snd
+  have weakMeas : MeasurableSet weak := by
     apply measurableSet_lt _ measurable_const
-    let Cov₁:=StrongDual ℝ V
-    have read:Continuous (fun z:((Cov₁→L[ℝ]Cov₁→L[ℝ]ℝ)×Cov₁)=>(z.1 z.2) z.2):=
-      (continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd
-    exact continuous_abs.measurable.comp (read.measurable.comp ((hes.measurable.comp (hu.comp measurable_fst)).prodMk
-      (hv.comp measurable_snd)))
+    exact continuous_abs.measurable.comp (quadSmooth.continuous.measurable.comp
+      ((hu.comp measurable_fst).prodMk (hv.comp measurable_snd)))
   have eventMeas:MeasurableSet event:=by
     apply measurableSet_le _ measurable_const
     apply continuous_abs.measurable.comp
@@ -377,7 +385,9 @@ theorem native_registered_mixed_sheet_price {V W S I:Type*}
       rw [abs_mul,abs_of_pos (inv_pos.mpr normPos),←div_eq_inv_mul]
       exact (div_le_iff₀ normPos).mpr
         (by nlinarith only [vsmall.le,mul_le_mul_of_nonneg_right above (Real.rpow_nonneg hp.le (η/2))])
-    rw [Measure.restrict_apply ((measurable_const.prodMk measurable_id) weakMeas)]
+    have hslice : MeasurableSet (Prod.mk x ⁻¹' weak) :=
+      (measurable_const.prodMk measurable_id : Measurable (Prod.mk x)) weakMeas
+    rw [Measure.restrict_apply hslice]
     exact (measure_mono smallEvent).trans (quadratics _ normalized _ (Real.rpow_pos_of_pos hp _) tested)
   letI : IsFiniteMeasure (μ.restrict K):=⟨by rw [Measure.restrict_apply_univ];exact kc.measure_lt_top⟩
   letI : IsFiniteMeasure (ν.restrict L₁):=⟨by rw [Measure.restrict_apply_univ];exact lc.measure_lt_top⟩
@@ -536,7 +546,9 @@ theorem radialMomentSheet_pair_price {k l:ℕ} (arity:Fin k→ℕ) (other:Fin l�
   apply (measureReal_mono (Set.preimage_mono (f:=Prod.map (radialMomentSheet arity i) (radialMomentSheet other j))
     (subset_toMeasurable (μ.prod ν) E))).trans_eq
   simp only [measureReal_def,radialMomentSheet_pair_law arity other i j hullSet (measurableSet_toMeasurable _ _),
-    ENNReal.toReal_mul,hullSet,measure_toMeasurable]
+    ENNReal.toReal_mul,hullSet]
+  dsimp only [μ, ν]
+  rw [measure_toMeasurable]
 
 /-- Complementary masses and the two distinguished sheet masses have a
 finite joint upper bound before the state and both spatial grids. -/
@@ -568,7 +580,7 @@ theorem finite_radial_sheet_masses (count arityCap:ℕ) :
     (nativeRadialBody (nativeSamplingUnitBall (arity j)))).toReal≤_
   rw [ENNReal.toReal_prod]
   calc
-    _ ≤ ∏_j∈F,A:=Finset.prod_le_prod (fun _ _=>ENNReal.toReal_nonneg) (fun j _=>(term _ (hc j)).2)
+    _ ≤ ∏_j∈F,A:=Finset.prod_le_prod₀ (fun _ _=>ENNReal.toReal_nonneg) (fun j _=>(term _ (hc j)).2)
     _ = A^F.card:=by simp only [Finset.prod_const]
     _ ≤ A^count:=pow_le_pow_right₀ one card
     _ ≤ _:=le_max_right _ _
