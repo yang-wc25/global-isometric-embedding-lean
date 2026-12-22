@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51008971208",
+  "timestamp_utc": "2026-12-22T08:33:38Z",
+  "commit_sha": "99480cce6e5ea0826843b7edd1c6198c0331489d",
+  "worker_session": "gh-actions-51008971208",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 83,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms",
+    "CriticalEmbedding.Coefficients.NativeRadialMomentSlotGrids"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialMomentStratumLaw_probability",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.calibrated_joint_radial_cell_entry"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeFixedSiteMomentAtoms.lean": {
+      "bytes": 56828,
+      "git_blob_sha": "7f733d59c3185a935522f33146ff845e4a1b05ca"
+    },
+    "CriticalEmbedding/Coefficients/NativeRadialMomentSlotGrids.lean": {
+      "bytes": 68056,
+      "git_blob_sha": "640ed4b2dbc4223009b5b5f5d8550c65abfce610"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 631.5,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms CriticalEmbedding.Coefficients.NativeRadialMomentSlotGrids",
+      "exit_code": 1,
+      "duration_sec": 628.49,
+      "output_bytes": 4711822
+    }
+  ]
+}
