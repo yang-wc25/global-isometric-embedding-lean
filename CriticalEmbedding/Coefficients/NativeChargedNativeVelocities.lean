@@ -45,6 +45,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -124,7 +125,8 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_
   have receipt (a:Fin U.weight.count) := E₀.charged_site_sampled_material_with_buffer R order p N C
     (room a) (pick a).1 (cut _) rate value positive (early _) par band site.positive small (admitted _ _)
     w within bumps siteSmall (center a) (hc a) jac (atoms (room a) (enum a).1.2) (angle a)
-  choose src sourceEq centerEq widthEq frequencies wideBody inOriginal carried data dataCenter dataWidth dataFreq freqCap profileEq realEq imagEq using receipt
+  let src : Fin U.weight.count → FixedGaussianMaterial site := fun a => (receipt a).choose
+  have srcSpec (a : Fin U.weight.count) := (receipt a).choose_spec
   have bodies (a:Fin U.weight.count) := E₀.charged_grid_position_body R order p C par band site.positive
     (room a) (pick a).1 (admitted _ _) (center a) (hc a) jac (atoms (room a) (enum a).1.2) (angle a)
   have inj : Injective (fun a:Fin U.weight.count=>(room a,(pick a).1.val,(angle a).val,-(pick a).2.val)) :=
@@ -136,12 +138,14 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_
   refine ⟨cover,countEq,lossEq,src,?_,?_,?_⟩
   · constructor
     · intro a
+      obtain ⟨sourceEq,centerEq,_,frequencies,_,inOriginal,_,_⟩ := srcSpec a
       rw [sourceId,bodyId]
-      exact ⟨rfl,sourceEq a,centerEq a,frequencies a,inOriginal a⟩
+      exact ⟨rfl,sourceEq,centerEq,frequencies,inOriginal⟩
     · intro a
-      refine ⟨sourceEq a,wideBody a,?_⟩
+      obtain ⟨sourceEq,_,_,_,wideBody,_,_,_⟩ := srcSpec a
+      refine ⟨sourceEq,wideBody,?_⟩
       change (site.chart (src a).source).symm '' cover.body a⊆tsupport (E₀.amplitude R (room a))
-      rw [sourceEq a,bodyId]
+      rw [sourceEq,bodyId]
       exact (bodies a).2.2.2.2.1
   · intro a z hz
     rw [bodyId] at hz
@@ -164,42 +168,53 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_
     simpa only [dist_eq_norm,Real.sqrt_sq (norm_nonneg (z-center a)),
       Real.sqrt_mul (Nat.cast_nonneg n : (0:ℝ)≤n),Real.sqrt_sq nonnegative] using Real.sqrt_le_sqrt squared
   intro a e φ tab fee
+  obtain ⟨sourceEq,centerEq,widthEq,_,_,_,carried,F,_,dataWidth,dataFreq,freqCap,profileEq,realEq,imagEq⟩ := srcSpec a
   dsimp only [e,φ,tab]
+  clear e φ tab
   rw [sourceId,bodyId]
   let e := site.chart (owner (room a).val)
   let φ := fun key=>(chargedPhaseRegister src other key) ∘ (e.symm:Model→M)
   let tab := WeightCarrierTable.integer U.weight U.label φ (chargedWaveRegister U.weight.count d later)
-  let F := data a
   have tagged : φ (.inl a.val)=(src a).extension.phase ∘ (e.symm:Model→M) := by
-    simp [φ,chargedPhaseRegister,a.isLt]
+    simp only [φ,chargedPhaseRegister,a.isLt,↓reduceDIte]
   have re : EqOn ((U.weight.realField a) ∘ (e.symm:Model→M))
       (magnitude a • GaussianPrimary.realPosition F.frequency F.realShape F.imagShape F.center F.spatial) F.native := by
     intro z hz
     change U.weight.realField a (e.symm z)=magnitude a • _
-    rw [show U.weight.realField a = _ from realEq a]
+    rw [show U.weight.realField a = _ from realEq]
     exact congrArg (fun y:PacketTarget=>magnitude a • y) (F.realPosition hz)
   have im : EqOn ((U.weight.imagField a) ∘ (e.symm:Model→M))
       (magnitude a • GaussianPrimary.imagPosition F.frequency F.realShape F.imagShape F.center F.spatial) F.native := by
     intro z hz
     change U.weight.imagField a (e.symm z)=magnitude a • _
-    rw [show U.weight.imagField a = _ from imagEq a]
+    rw [show U.weight.imagField a = _ from imagEq]
     exact congrArg (fun y:PacketTarget=>magnitude a • y) (F.imagPosition hz)
   have sm : ContMDiff IM 𝓘(ℝ,PacketTarget) ∞ (U.weight.imagField a) :=
     ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (angle a)
-  have smallD : (F.spatial:ℝ)≤1 := (congrArg Subtype.val (dataWidth a)).le.trans (admitted (room a) (pick a).1).1
+  have smallD : (F.spatial:ℝ)≤1 := (congrArg Subtype.val dataWidth).le.trans (admitted (room a) (pick a).1).1
   have phase := F.phase
   rw [←tagged] at phase
   have wkey : chargedWaveRegister U.weight.count d later (.inl a.val)=(F.spatial:ℝ)^2 := by
-    simpa only [chargedWaveRegister,if_pos a.isLt] using F.width
+    have hwave : chargedWaveRegister U.weight.count d later (.inl a.val)=(d:ℝ)^2 := by
+      simp only [chargedWaveRegister,a.isLt,↓reduceIte]
+    exact hwave.trans F.width
   have native := sampled_gaussian_native_velocity (W:=U.weight) a (.inl a.val) tab φ (chargedWaveRegister U.weight.count d later)
     rfl e (original_mixed_chart_maximal (site:=site) _) sm N F.spatial smallD wkey
     F.native F.normalized (E₀.chargedGridBody R order par (x:=x) site.positive (room a) (pick a).1 (center a))
     F.openNative F.openNormalized F.marked F.target F.center F.frequency F.realShape F.imagShape
     (magnitude a) (F.profile:ℝ) F.maps phase re im F.realJets F.imagJets
-  refine ⟨rfl,sourceEq a,centerEq a,widthEq a, (by simpa only [dataFreq a] using freqCap a),carried a,
+  have hfreq : ‖(src a).frequency‖≤value := by
+    rw [←dataFreq]
+    exact freqCap
+  refine ⟨rfl,sourceEq,centerEq,widthEq,hfreq,carried,
     F.native,F.openNative,F.marked,F.target,?_⟩
   have nonneg : 0≤magnitude a := mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  simpa only [F,fee,abs_of_nonneg nonneg,dataWidth a,profileEq a,dataFreq a] using native
+  have hfee : |magnitude a|*(F.profile:ℝ)*(1+(2:ℝ)^N*‖F.frequency‖)=fee := by
+    dsimp only [fee]
+    rw [abs_of_nonneg nonneg,profileEq,dataFreq]
+  dsimp only at native
+  rw [dataWidth,hfee] at native
+  exact native
 
 theorem ReachedGaussianPartition.charged_sitewise_native_velocities_on_buffer [DecidableEq L]
     (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
@@ -241,10 +256,11 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_on_buffer [D
           ∃O:Set Model,IsOpen O ∧ cover.body a⊆O ∧ O⊆e.target ∧
             ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).1) fee ∧
             ForcingJet N d O (cover.body a) (fun z=>(fullIntegerVelocityOperators tab e z (some a)).2) fee := by
-  obtain ⟨cover,countEq,lossEq,src,layout,_,rows⟩:=
+  intro d prim U layout enum room pick center jac magnitude tariff count
+  obtain ⟨cover,countEq,lossEq,src,geom,_,rows⟩:=
     E₀.charged_sitewise_native_velocities_with_center_radius R order p N sheets angles C par band
       small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted atoms angleBound other later
-  exact ⟨cover,countEq,lossEq,src,layout,rows⟩
+  exact ⟨cover,countEq,lossEq,src,geom,rows⟩
 
 theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_mark [DecidableEq L]
     (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)

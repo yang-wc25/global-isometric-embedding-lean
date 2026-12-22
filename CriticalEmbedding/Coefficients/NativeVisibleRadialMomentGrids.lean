@@ -44,6 +44,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -485,9 +486,19 @@ theorem material_registered_basis_det_price
   let val := fun L : V →L[ℝ] V ↦
     (fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)) : Matrix Idx Idx ℝ).det
   have reg : Continuous (fun L ↦ |val L|) := by
-    apply Continuous.abs
-    simp only [val,Matrix.det_apply']
-    fun_prop
+    have entry (i j : Idx) : ContDiff ℝ ∞ (fun L : V →L[ℝ] V ↦ (b.coord i).toContinuousLinearMap (L (b j))) :=
+      (b.coord i).toContinuousLinearMap.contDiff.comp
+        ((contDiff_id : ContDiff ℝ ∞ (fun L : V →L[ℝ] V ↦ L)).clm_apply contDiff_const)
+    have smoothProd (σ : Equiv.Perm Idx) (s : Finset Idx) :
+        ContDiff ℝ ∞ (fun L : V →L[ℝ] V ↦ ∏ j ∈ s, (b.coord (σ j)).toContinuousLinearMap (L (b j))) := by
+      induction s using Finset.induction_on with
+      | empty => simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : V →L[ℝ] V ↦ (1 : ℝ)))
+      | insert j s hj ih => simpa only [Finset.prod_insert hj] using (entry (σ j) j).mul ih
+    have smoothVal : ContDiff ℝ ∞ val := by
+      dsimp only [val]
+      simp_rw [Matrix.det_apply']
+      exact ContDiff.sum fun σ _ => contDiff_const.mul (smoothProd σ Finset.univ)
+    exact continuous_abs.comp smoothVal.continuous
   obtain ⟨B,bound⟩ := (isCompact_closedBall (0 : V →L[ℝ] V) M₀).bddAbove_image reg.continuousOn
   refine ⟨max 1 B,le_max_left _ _,?_⟩
   intro L cap
@@ -499,10 +510,12 @@ private theorem material_symmetric_transport_price
     (own obs : H ≃ₗ[ℝ] SymmetricSquare Model) (M₀ : ℝ) :
     ∃ bound : ℝ, 0 ≤ bound ∧ ∀ A : Model →L[ℝ] Model, ‖A‖ ≤ M₀ →
       ‖meanObserverStressMap own obs A‖ ≤ bound := by
-  have reg : Continuous (fun A : Model →L[ℝ] Model ↦ ‖meanObserverStressMap own obs A‖) := by
-    apply Continuous.norm
-    exact continuous_const.clm_comp
-      ((smooth_symmetric_square_transport (E:=Model) (F:=Model) (n:=∞)).continuous.clm_comp continuous_const)
+  have smoothReg : ContDiff ℝ ∞ (fun A : Model →L[ℝ] Model ↦ meanObserverStressMap own obs A) :=
+    (contDiff_const (c := obs.symm.toContinuousLinearEquiv.toContinuousLinearMap)).clm_comp
+      ((smooth_symmetric_square_transport (E := Model) (F := Model) (n := ∞)).clm_comp
+        (contDiff_const (c := own.toContinuousLinearEquiv.toContinuousLinearMap)))
+  have reg : Continuous (fun A : Model →L[ℝ] Model ↦ ‖meanObserverStressMap own obs A‖) :=
+    continuous_norm.comp smoothReg.continuous
   obtain ⟨B,cap⟩ := (isCompact_closedBall (0 : Model →L[ℝ] Model) M₀).bddAbove_image reg.continuousOn
   exact ⟨max 0 B,le_max_left _ _,fun A hA ↦
     (cap ⟨A,by simpa only [Metric.mem_closedBall,dist_zero_right] using hA,rfl⟩).trans (le_max_right _ _)⟩
