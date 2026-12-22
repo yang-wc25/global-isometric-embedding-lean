@@ -8,9 +8,10 @@ set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -541,7 +542,7 @@ theorem MaterialKernelPatch.RawSignedProgram.material_time_of_gaussian_core
   let V := columnsOfRealImag (pair.2 0) (pair.2 1)
   have target : Target L w j=physicalCubicTarget X V := by
     simp only [X,V,pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
-      MaterialKernelPatch.continuedGaussianTarget,dif_pos hp,pairStructuredReading]
+      MaterialKernelPatch.continuedGaussianTarget,dite_eq_left hp,pairStructuredReading]
   have physical : physicalCubicTarget X V∈gaussianSuccessWindow v := by
     rw [←target]
     exact ball (Metric.mem_closedBall.mpr ((dist_self _).trans_le low))
@@ -643,6 +644,7 @@ local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C 
 local notation "Par" => Parameter
 
 
+/-- A reached mark carries the two priced full jet readings and the ordinary
 signed time bracket for those same physical rows, based at that stress. -/
 theorem FiniteGaussianReaderRooms.reached_material_time
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M → Type _))

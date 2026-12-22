@@ -10,6 +10,7 @@ set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 set_option profiler true
 set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -146,7 +147,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
         (∀ j,ContDiffAt ℝ ∞ (fun z => l z j) y) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
-  obtain ⟨u,v,l,fixed,near⟩ := moving
+  obtain ⟨u,v,l,fixed,hnear⟩ := moving
   let tab := P.ordinaryMaterialTables b c hc imm model (Prod.fst : ChartParam×T → ChartParam)
     names (fun y => normal y.1.2) u v l
   have identity (y : ChartParam×T) (hp : y.1∈P.rawSource) :=
@@ -162,10 +163,10 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
       continuousAt_fst.tendsto.eventually onto
     have membership : ∀ᶠ y in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
         ∀ i,v y i∈rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (u y) := by
-      filter_upwards [near,bought] with y props got
+      filter_upwards [hnear,bought] with y props got
       obtain ⟨hp,_,_,_,_,right,_,_⟩ := props
       exact ⟨hp,got.choose_spec,right⟩
-    filter_upwards [near,eventually_eventually_nhds.mpr membership] with y props whole
+    filter_upwards [hnear,eventually_eventually_nhds.mpr membership] with y props whole
     obtain ⟨hp,su,sv,sl,dim,rv,_,lv⟩ := props
     refine ⟨hp,identity y hp,dim,rv,lv,su,sv,sl,?_⟩
     intro β i k
@@ -202,10 +203,10 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
           ((MarkTensor y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))).val=0) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
-  obtain ⟨u,v,l,tab,base,near⟩ := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
+  obtain ⟨u,v,l,tab,base,hnear⟩ := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
     moving onto basis names normal href width spray hf hflag hsite hinner hsol gonto
   refine ⟨u,v,l,tab,base,?_⟩
-  filter_upwards [near] with y h
+  filter_upwards [hnear] with y h
   obtain ⟨hp,eq,dim,vr,left,_,_,_,st⟩ := h
   exact ⟨hp,eq,dim,vr,left,st⟩
 
