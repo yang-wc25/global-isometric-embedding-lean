@@ -1040,7 +1040,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     have hd := hLip.dist_le_mul _ hq₁ _ hq₂
     rw [dist_eq_norm] at hd
     have hDistEq : dist (F_fr, w, sh₁, α₁) (F_fr, w, sh₂, α₂) ≤ dist sh₁ sh₂ + |α₁ - α₂| := by
-      rw [Prod.dist_eq, Prod.dist_eq, Prod.dist_eq, dist_self, dist_self, Real.dist_eq]
+      rw [Prod.dist_eq, dist_self, Prod.dist_eq, dist_self, Prod.dist_eq, Real.dist_eq]
       exact max_le (by positivity) (max_le (by positivity) (max_le (le_add_of_nonneg_right (abs_nonneg _)) (le_add_of_nonneg_left dist_nonneg)))
     exact hd.trans (mul_le_mul_of_nonneg_left hDistEq L_lip.coe_nonneg)
   · intro z hz stem O opO w_big row frame hRowSm hFrSm hRowJet hRowDerivJet hFrJet hInTube hInv colAt

@@ -319,25 +319,12 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp
     let preSubCLM : (S →L[ℝ] S) →L[ℝ] ((«D».row x₀).ker →L[ℝ] S) :=
       (ContinuousLinearMap.compL ℝ («D».row x₀).ker S S).flip («D».row x₀).ker.subtypeL
-    refine ⟨hPzFJ.smooth.clm_comp contDiffOn_const, (hPzFJ.smooth.clm_comp contDiffOn_const).of_le (by simp),
-      hPzFJ.budget.2.1, fun j hj x hx => ?_⟩
-    have hAt : ContDiffAt ℝ ∞ (fun z => ContinuousLinearMap.id ℝ S - postR0 ((T z).inverse.comp («D».row z))) x :=
-      hPzFJ.smooth.contDiffAt (opO.mem_nhds hx)
-    have hEq := preSubCLM.iteratedFDeriv_comp_left hAt (i := j) (by simp)
-    change (w_big : ℝ) ^ j * ‖iteratedFDeriv ℝ j (preSubCLM ∘ fun z =>
-      ContinuousLinearMap.id ℝ S - postR0 ((T z).inverse.comp («D».row z))) x‖ ≤ _
-    rw [hEq]
-    have hNormLe : ‖preSubCLM.compContinuousMultilinearMap
-        (iteratedFDeriv ℝ j (fun z => ContinuousLinearMap.id ℝ S - postR0 ((T z).inverse.comp («D».row z))) x)‖ ≤
-        ‖iteratedFDeriv ℝ j (fun z => ContinuousLinearMap.id ℝ S - postR0 ((T z).inverse.comp («D».row z))) x‖ := by
-      refine ContinuousMultilinearMap.opNorm_le_bound _ (norm_nonneg _) fun v => ?_
-      change ‖(iteratedFDeriv ℝ j (fun z => ContinuousLinearMap.id ℝ S -
-        postR0 ((T z).inverse.comp («D».row z))) x v).comp («D».row x₀).ker.subtypeL‖ ≤ _
-      exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
-        (((mul_le_mul_of_nonneg_left hSubNorm (norm_nonneg _)).trans_eq (mul_one _)).trans
-          (ContinuousMultilinearMap.le_opNorm _ v))
-    exact (mul_le_mul_of_nonneg_left hNormLe (pow_nonneg w_big.property.le j)).trans
-      (hPzFJ.budget.2.2 j hj x hx)
+    have hPreSubNorm : ‖preSubCLM‖ ≤ 1 :=
+      ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun L =>
+        (ContinuousLinearMap.opNorm_comp_le L _).trans
+          ((mul_le_mul_of_nonneg_left hSubNorm (norm_nonneg L)).trans_eq (mul_one _))
+    exact (ForcingJet.linear (P := («D».row x₀).ker →L[ℝ] S) opO Subset.rfl preSubCLM hPzFJ).increase
+      ((mul_le_mul_of_nonneg_right hPreSubNorm hPzFJ.budget.2.1).trans_eq (one_mul _))
   refine ⟨hPFJ, hPslope.1, hGraphFJ, ?_⟩
   -- Global dual frame `dual` with pure Stage-A `P₁_dual` at EVERY `obs ≤ w_big`
   intro κ _ _ z₀ hz₀ basisZ hCoordBd hPclose
