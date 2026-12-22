@@ -463,6 +463,7 @@ theorem material_chart_normal_second
       Submodule.starProjection_eq_self_iff.mpr (show fderiv ℝ g (back z) a∈
         (fderiv ℝ g (back z)).range from ⟨a,rfl⟩),sub_self]
   rw [tangent,zero_add]
+  rfl
 
 /-- At a common material point both full normal frames span the normal to
 the same immersion. Consequently their stresses have the same kernel after

@@ -405,10 +405,9 @@ theorem ReachedGaussianPartition.fixed_site_moment_observer_error
     degree slots N cost coord (responses i) (packets i l) w within bumps siteSmall
     (((step:ℝ)/d)^n) (pow_nonneg (div_nonneg step.property.le dd.le) _) c hc Y target k hk
   dsimp only [key, c, d] at actual
-  have hlaw : (E₁.gaussian R₀ order i).law₀ = nativeMomentHaar (R₀ i.val).packet.arity := rfl
+  simp only [(R₀ i.val).sample_eq, Subtype.eta] at actual
   dsimp only [atoms, ReachedGaussianPartition.fixedSiteMomentAtoms]
-  rw [hlaw]
-  simpa only [(R₀ i.val).sample_eq, Subtype.eta] using actual
+  exact actual
 
 
 /-- Apply the original two-component return to the independently corrected nodes of every charged lattice site. -/
