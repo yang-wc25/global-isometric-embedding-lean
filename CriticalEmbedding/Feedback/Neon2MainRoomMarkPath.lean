@@ -1446,9 +1446,8 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
       · have hEqSum : α = boundedMomentExponent cap t + ∑ l : Fin kOrd.val, Finsupp.single (word l) 1 := by
           rw [hEqA, add_tsub_cancel_of_le hle]
         rw [if_pos hEqA, mul_one, show c_mon t word = ((kOrd.val.factorial : ℝ))⁻¹ from if_pos hEqSum]
-        have hSc : ((kOrd.val.factorial : ℂ)⁻¹) *
-            iteratedFDeriv ℝ kOrd.val _ _ _ =
-            ((kOrd.val.factorial : ℝ)⁻¹ : ℝ) • iteratedFDeriv ℝ kOrd.val _ _ _ := by
+        have hSc (z : ℂ) : ((kOrd.val.factorial : ℂ)⁻¹) * z =
+            ((kOrd.val.factorial : ℝ)⁻¹ : ℝ) • z := by
           rw [Complex.real_smul]; simp
         rw [hSc, (channelRead ri).map_smul, smul_eq_mul]
       · have hNeSum : α ≠ boundedMomentExponent cap t + ∑ l : Fin kOrd.val, Finsupp.single (word l) 1 := by
@@ -1722,11 +1721,11 @@ private theorem room_flattened_homotopy_funit_bound
           refine ContinuousMultilinearMap.opNorm_le_bound (by positivity) fun m => ?_
           have hEv1 : (iteratedFDeriv ℝ l φ_ker u₀ m).1 = iteratedFDeriv ℝ l fstP u₀ m := by
             have hC := (ContinuousLinearMap.fst ℝ (MarkParam J n) X).iteratedFDeriv_comp_left
-              hφSm.contDiffAt (i := l) (by simp)
+              (hφSm.contDiffAt (x := u₀)) (i := l) (by simp)
             exact (congrArg (fun M : ((Ang × X) × X) [×l]→L[ℝ] MarkParam J n => M m) hC).symm
           have hEv2 : (iteratedFDeriv ℝ l φ_ker u₀ m).2 = iteratedFDeriv ℝ l (Prod.snd : (Ang × X) × X → X) u₀ m := by
             have hC := (ContinuousLinearMap.snd ℝ (MarkParam J n) X).iteratedFDeriv_comp_left
-              hφSm.contDiffAt (i := l) (by simp)
+              (hφSm.contDiffAt (x := u₀)) (i := l) (by simp)
             exact (congrArg (fun M : ((Ang × X) × X) [×l]→L[ℝ] X => M m) hC).symm
           rw [Prod.norm_def, hEv1, hEv2]
           exact max_le
@@ -1781,12 +1780,14 @@ private theorem room_flattened_homotopy_funit_bound
               (ContinuousLinearMap.id ℝ ℝ).smulRight (basisRC rc)
             have hLrc : ‖L_rc‖ ≤ 1 := by
               refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => ?_
-              simp [L_rc, basisRC]
-            have hC := L_rc.iteratedFDeriv_comp_left (hEntrySm rc).contDiffAt (i := j) (by simp)
+              change ‖r • EuclideanSpace.single rc (1 : ℝ)‖ ≤ 1 * ‖r‖
+              rw [one_mul, norm_smul, EuclideanSpace.single, PiLp.norm_single, norm_one, mul_one]
+            have hC := L_rc.iteratedFDeriv_comp_left ((hEntrySm rc).contDiffAt (x := u₀)) (i := j) (by simp)
+            let D_rc := iteratedFDeriv ℝ j (entryKer rc) u₀
             change ‖iteratedFDeriv ℝ j (L_rc ∘ entryKer rc) u₀‖ ≤ _
             rw [hC]
-            exact ((ContinuousLinearMap.norm_compContinuousMultilinearMap_le L_rc _).trans
-              ((mul_le_mul_of_nonneg_right hLrc (norm_nonneg _)).trans_eq (one_mul _))).trans (hEntryBd rc)
+            exact ((ContinuousLinearMap.norm_compContinuousMultilinearMap_le L_rc D_rc).trans
+              ((mul_le_mul_of_nonneg_right hLrc (norm_nonneg D_rc)).trans_eq (one_mul ‖D_rc‖))).trans (hEntryBd rc)
       _ = C_ker * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
             simp only [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul,
               Nat.cast_mul, C_ker]
