@@ -64,8 +64,6 @@ open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 

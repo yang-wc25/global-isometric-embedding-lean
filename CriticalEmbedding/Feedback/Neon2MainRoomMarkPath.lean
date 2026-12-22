@@ -66,8 +66,6 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 private abbrev rmpMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
   ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
