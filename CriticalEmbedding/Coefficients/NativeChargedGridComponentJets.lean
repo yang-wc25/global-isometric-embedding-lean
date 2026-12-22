@@ -48,6 +48,11 @@ private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
 
+private local instance localFinMetric (N : ℕ) : MetricSpace (Fin N) :=
+  (MetricSpace.induced (fun i : Fin N => (i.val : ℝ))
+    (Nat.cast_injective.comp Fin.val_injective) inferInstance).replaceTopology
+    (by ext s; simp [isOpen_discrete])
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
@@ -175,7 +180,13 @@ private theorem ReachedGaussianPartition.charged_grid_reindex (order p:ℕ) (C:�
   change (∑a:Fin (R i.val).packet.count × ↥(physicalLatticeSites
     (closedBall (R i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step),value a)=_
   rw [Fintype.sum_prod_type]
-  simp only [value,Finset.sum_coe_sort,ReachedGaussianPartition.chargedGridObserverMean]
+  dsimp only [value, ReachedGaussianPartition.chargedGridObserverMean]
+  apply Finset.sum_congr rfl
+  intro a _
+  exact Finset.sum_bij (fun m _ => m.val) (fun m _ => m.property)
+    (fun _ _ _ _ h => Subtype.ext h)
+    (fun m₁ hm₁ => ⟨⟨m₁, hm₁⟩, Finset.mem_univ _, rfl⟩)
+    (fun _ _ => rfl)
 
 /-- Choose one angular measure per occupied room for every source observation, at the requested
 spatial order. The comparison is against the Haar integrals of these same enumerated physical sites. -/
@@ -383,7 +394,7 @@ theorem ReachedGaussianPartition.charged_grid_component_jets_of_site_atoms (orde
   have oz:z∈ob.target:=(interior_subset observed).1
   have «near»:Δ=ᶠ[𝓝 z] grid-physical:=by
     filter_upwards [ob.open_target.mem_nhds oz] with y hy
-    change (∑i:↥E₀.labels,_)=(∑i:↥E₀.labels,_)-(∑i:↥E₀.labels,_)
+    dsimp only [Δ, grid, physical, Pi.sub_apply]
     rw [←Finset.sum_sub_distrib]
     exact Finset.sum_congr rfl fun i _=>
       E₀.charged_grid_observer_read R order p C par band hh i (admitted i) step ob obMax hy
@@ -422,7 +433,9 @@ theorem ReachedGaussianPartition.charged_grid_component_jets_of_site_atoms (orde
     abel
   apply quadrature_bilinear_jet ob.open_target oz (f:=physical-sampled) (physReg.sub sampledReg).contDiffWithinAt
     (Real.rpow_nonneg hh.le _) _ u v
-  rw [reading,iteratedFDeriv_const_smul_apply' ((gridReg.sub physReg).add angleReg),
+  have hsumReg : ContDiffAt ℝ k ((grid - physical) + (sampled - grid)) z :=
+    (gridReg.sub physReg).add angleReg
+  rw [reading,iteratedFDeriv_const_smul_apply' hsumReg,
     norm_smul,Real.norm_eq_abs,abs_neg,abs_one,one_mul,iteratedFDeriv_add_apply (gridReg.sub physReg) angleReg]
   calc
     _≤(h^x)^k*(‖iteratedFDeriv ℝ k (grid-physical) z‖+‖iteratedFDeriv ℝ k (sampled-grid) z‖):=
@@ -587,6 +600,7 @@ private theorem chargedAngularDifference_transition {Θ:Type} [MeasurableSpace �
   ext u v
   change chargedAngularDifference Q U ob z u v=
     chargedAngularDifference Q U e (transition z) (fderiv ℝ transition z u) (fderiv ℝ transition z v)
+  dsimp only [transition, Function.comp_apply]
   rw [chargedAngularDifference_read Q U ob z u v hi,chargedAngularDifference_read Q U e _ _ _ hj]
   have same:(fun θ=>U.chartMean ob θ z u v)=fun θ=>U.chartMean e θ
       (transition z) (fderiv ℝ transition z u) (fderiv ℝ transition z v):=by
@@ -724,14 +738,14 @@ theorem ReachedGaussianPartition.fixed_moment_observer_jets
     rw [(same.iteratedFDeriv ℝ k).eq_of_nhds]
     exact paid.2 k hk z hz
   have total:=E₀.sum_funded_patch_jets R o w δ bumps small siteSmall N native symmetric regular
-    (fun i z hz off=>by simp only [native,if_pos hz,outside i (e i) (own i) z hz off]) _
+    (fun i z hz off=>by simp only [native,outside i (e i) (own i) z hz off,ite_self]) _
     (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) nn)
       (exists_original_physical_gaussian_lattice_mass n rate positive).choose_spec.1.le) ownerPrice
   refine ⟨total.1,?_⟩
   intro k hk z hz
   have same:(sampled-grid)=ᶠ[𝓝 z] fun y=>∑i:↥E₀.labels,chartTensorField ob (Xi i).val y:=by
     filter_upwards [ob.open_target.mem_nhds (interior_subset hz).1] with y hy
-    change (∑i:↥E₀.labels,_) -(∑i:↥E₀.labels,_) = _
+    dsimp only [sampled, grid, Pi.sub_apply]
     rw [←Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro i _
@@ -884,7 +898,7 @@ theorem originalLatticeWeight_phase_remainder {I₁:Type*} [Fintype I₁]
   · intro z
     refine ⟨by simp [originalNonconstantTable],by simp [originalNonconstantTable],?_⟩
     intro g nonzero
-    simp [originalNonconstantTable,nonzero,Ne.symm nonzero]
+    simp [originalNonconstantTable,nonzero]
   · funext z
     let gram:=physicalGramCoefficients lift lift ob z u v
     have neg:table z= -gram:=rfl
@@ -954,8 +968,7 @@ theorem ReachedGaussianPartition.grid_mean_prices_of_components (order p N grade
         quarticPacketComponent (site.chart o) u v
           (linearStrain (I:=IM) site.slope site.G (finiteNormalMean Finset.univ means).field) y-
         continuum o y u v) z k site.δ right) := by
-  intro d means continuum components
-  intro o z hz k hk u v
+  intro d means continuum components o z hz k hk u v
   obtain ⟨first,⟨second⟩⟩:=components o z hz (obs o hz) k (hk.trans enough) u v
   let e:=site.chart o
   let size:=‖u‖*‖v‖
