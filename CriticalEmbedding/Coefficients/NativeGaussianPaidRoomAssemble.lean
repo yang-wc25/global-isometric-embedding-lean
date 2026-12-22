@@ -12,20 +12,21 @@ open Lean Meta Elab Tactic in
 private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   let t0 ← IO.monoMsNow
   let h0 ← IO.getNumHeartbeats
-  let ok ← try
-    withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 20000000 }) do
-      withTransparency .all do
-        let res ← isDefEq a b
-        pure (Except.ok res)
-  catch e =>
-    pure (Except.error (← e.toMessageData.toString))
+  let ok ← withoutModifyingState do
+    try
+      withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 1000000 }) do
+        withTransparency .all do
+          let res ← isDefEq a b
+          pure (Except.ok res)
+    catch e =>
+      pure (Except.error (← e.toMessageData.toString))
   let t1 ← IO.monoMsNow
   let h1 ← IO.getNumHeartbeats
   let dh := (h1 - h0) / 1000
   match ok with
   | .ok true => logInfo m!"CHECK {label}: OK ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
   | .ok false => logInfo m!"CHECK {label}: FALSE ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
-  | .error msg => logInfo m!"CHECK {label}: TIMEOUT/ERR ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b} | {msg}"
+  | .error msg => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
 
 open Lean Meta Elab Tactic in
 elab "diag_goal " lbl:str : tactic => do
