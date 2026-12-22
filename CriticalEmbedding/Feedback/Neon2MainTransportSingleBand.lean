@@ -81,6 +81,29 @@ open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainManifoldNeumann
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 
+private abbrev tsbClmSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev tsbClmNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev tsbClmSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+private abbrev tsbClmOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev tsbClmTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := tsbClmNorm A B
+  infer_instance
+
+attribute [local instance 2300] tsbClmNorm tsbClmSeminorm tsbClmSpace tsbClmOpNorm tsbClmTopology
+
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -260,7 +283,7 @@ theorem fixedGaussianMaterial_scaled_hermitian_tensor [T2Space M] [Fintype «ι�
          inner ℝ (mfderiv IM IY (c • B.onManifold B.nativeImag) x v₁)
                  (mfderiv IM IY (c • B.onManifold B.nativeImag) x v₂)) = 0
     rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
-    simp
+    simp only [mfderiv_const, ContinuousLinearMap.zero_apply, inner_zero_left, add_zero, mul_zero]
   have hFields := growingPrimary_material_fields (U.mark m) χ compactχ smoothχ coord (fun _ => 0) powers
     site s center d ρ_cut target window
   have hEval (x : X) (hx : x ∈ B.chart.target) (u v : X) :
@@ -269,24 +292,20 @@ theorem fixedGaussianMaterial_scaled_hermitian_tensor [T2Space M] [Fintype «ι�
           (ρ_cut : ℝ) (siteOffset (d : ℝ) x center) u v := by
     have hReEq : (c • B.onManifold B.nativeReal) ∘ (B.chart.symm : X → M) =ᶠ[𝓝 x] (c • B.nativeReal) := by
       filter_upwards [B.real_spec.2.2 x hx] with y hy
-      change c • B.onManifold B.nativeReal (B.chart.symm y) = c • B.nativeReal y
-      rw [hy]
+      exact congrArg (c • ·) hy
     have hImEq : (c • B.onManifold B.nativeImag) ∘ (B.chart.symm : X → M) =ᶠ[𝓝 x] (c • B.nativeImag) := by
       filter_upwards [B.imag_spec.2.2 x hx] with y hy
-      change c • B.onManifold B.nativeImag (B.chart.symm y) = c • B.nativeImag y
-      rw [hy]
+      exact congrArg (c • ·) hy
     have hVRe (w : X) :
         actualVelocity (I := IM) (c • B.onManifold B.nativeReal) (B.chart.symm x) (inverseChartTangent B.chart x w) =
-          c • fderiv ℝ B.nativeReal x w := by
-      rw [← fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hReSm.contMDiffAt.mdifferentiableAt (by simp)),
-        hReEq.fderiv_eq, fderiv_const_smul (B.native_regular.1.contDiffAt.differentiableAt (by simp))]
-      rfl
+          c • fderiv ℝ B.nativeReal x w :=
+      (fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hReSm.contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+        (by rw [hReEq.fderiv_eq, fderiv_const_smul (B.native_regular.1.contDiffAt.differentiableAt (by simp))]; rfl)
     have hVIm (w : X) :
         actualVelocity (I := IM) (c • B.onManifold B.nativeImag) (B.chart.symm x) (inverseChartTangent B.chart x w) =
-          c • fderiv ℝ B.nativeImag x w := by
-      rw [← fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hImSm.contMDiffAt.mdifferentiableAt (by simp)),
-        hImEq.fderiv_eq, fderiv_const_smul (B.native_regular.2.contDiffAt.differentiableAt (by simp))]
-      rfl
+          c • fderiv ℝ B.nativeImag x w :=
+      (fderiv_chart_repr_apply _ B.chart hChartAtlas hx (hImSm.contMDiffAt.mdifferentiableAt (by simp)) w).symm.trans
+        (by rw [hImEq.fderiv_eq, fderiv_const_smul (B.native_regular.2.contDiffAt.differentiableAt (by simp))]; rfl)
     change (1 / 2 : ℝ) *
         (inner ℝ (actualVelocity (I := IM) (c • B.onManifold B.nativeReal) (B.chart.symm x) (inverseChartTangent B.chart x u))
                  (actualVelocity (I := IM) (c • B.onManifold B.nativeReal) (B.chart.symm x) (inverseChartTangent B.chart x v)) +
@@ -315,48 +334,22 @@ theorem fixedGaussianMaterial_scaled_hermitian_tensor [T2Space M] [Fintype «ι�
     have hBfreq : B.frequency = (markParamToPolynomialMark m).frequency := rfl
     rw [hmWt, one_mul, hmW, hBfreq, show B.realShape = _ from hFields.1, show B.imagShape = _ from hFields.2]
     rfl
+  have hIndSm {f : M → Y} (hf : ContMDiff IM IY ∞ f) :
+      ContDiffOn ℝ ∞ (chartTensorField B.chart (inducedMetric (I := IM) f)) B.chart.target := by
+    have hComp : ContDiffOn ℝ ∞ (f ∘ (B.chart.symm : X → M)) B.chart.target :=
+      (hf.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hChartAtlas)).contDiffOn
+    have hDer := hComp.fderiv_of_isOpen B.chart.open_target (m := ∞) (by simp)
+    refine (nativeGram_contDiffOn hDer).congr fun z hz => ?_
+    ext u v
+    have h1 := fderiv_chart_repr_apply f B.chart hChartAtlas hz (hf.contMDiffAt.mdifferentiableAt (by simp)) u
+    have h2 := fderiv_chart_repr_apply f B.chart hChartAtlas hz (hf.contMDiffAt.mdifferentiableAt (by simp)) v
+    exact congrArg₂ (inner ℝ) h1.symm h2.symm
   have hSm : ContDiffOn ℝ ∞ (chartTensorField B.chart H) B.chart.target := by
-    let F_sm : X → ChartForm X := fun x =>
-      matToBilin n (WithLp.toLp 2 (fun q : Fin n × Fin n =>
-        c ^ 2 * (markParamToPolynomialMark m).cutSlot χ coord (fun _ => 0) powers
-          (ρ_cut : ℝ) (siteOffset (d : ℝ) x center)
-          (EuclideanSpace.basisFun (Fin n) ℝ q.1) (EuclideanSpace.basisFun (Fin n) ℝ q.2)))
-    have hFsm : ContDiff ℝ ∞ F_sm := by
-      have hSlotSm (q : Fin n × Fin n) : ContDiff ℝ ∞ (fun x : X =>
-          c ^ 2 * (markParamToPolynomialMark m).cutSlot χ coord (fun _ => 0) powers
-            (ρ_cut : ℝ) (siteOffset (d : ℝ) x center)
-            (EuclideanSpace.basisFun (Fin n) ℝ q.1) (EuclideanSpace.basisFun (Fin n) ℝ q.2)) := by
-        have hCut := PolynomialMark.cutSlot_joint (fun _ : Unit => markParamToPolynomialMark m)
-          ⟨contDiff_const, contDiff_const, contDiff_const, contDiff_const, contDiff_const,
-            fun _ => contDiff_const, fun _ => contDiff_const⟩
-          χ smoothχ coord (fun _ => 0) powers (fun _ => (ρ_cut : ℝ)) contDiff_const
-          (EuclideanSpace.basisFun (Fin n) ℝ q.1) (EuclideanSpace.basisFun (Fin n) ℝ q.2)
-        have hOff : ContDiff ℝ ∞ (fun x : X => ((), siteOffset (d : ℝ) x center)) :=
-          contDiff_const.prodMk ((contDiff_id.sub contDiff_const).const_smul _)
-        exact contDiff_const.mul (hCut.comp hOff)
-      have hVecSm : ContDiff ℝ ∞ (fun x : X => WithLp.toLp 2 (fun q : Fin n × Fin n =>
-          c ^ 2 * (markParamToPolynomialMark m).cutSlot χ coord (fun _ => 0) powers
-            (ρ_cut : ℝ) (siteOffset (d : ℝ) x center)
-            (EuclideanSpace.basisFun (Fin n) ℝ q.1) (EuclideanSpace.basisFun (Fin n) ℝ q.2))) := by
-        let basisQ := EuclideanSpace.basisFun (Fin n × Fin n) ℝ
-        have hSumEq : (fun x : X => WithLp.toLp 2 (fun q : Fin n × Fin n =>
-            c ^ 2 * (markParamToPolynomialMark m).cutSlot χ coord (fun _ => 0) powers
-              (ρ_cut : ℝ) (siteOffset (d : ℝ) x center)
-              (EuclideanSpace.basisFun (Fin n) ℝ q.1) (EuclideanSpace.basisFun (Fin n) ℝ q.2))) =
-            fun x => ∑ q : Fin n × Fin n,
-              (c ^ 2 * (markParamToPolynomialMark m).cutSlot χ coord (fun _ => 0) powers
-                (ρ_cut : ℝ) (siteOffset (d : ℝ) x center)
-                (EuclideanSpace.basisFun (Fin n) ℝ q.1) (EuclideanSpace.basisFun (Fin n) ℝ q.2)) • basisQ q := by
-          funext x
-          simpa only [EuclideanSpace.basisFun_repr] using (basisQ.sum_repr _).symm
-        rw [hSumEq]
-        exact ContDiff.sum fun q _ => (hSlotSm q).smul contDiff_const
-      exact (matToBilin n).contDiff.comp hVecSm
-    refine hFsm.contDiffOn.congr fun x hx => ?_
-    rw [← matToBilin_bilinToMat (chartTensorField B.chart H x)]
-    congr 1
-    ext q
-    exact hEval x hx (EuclideanSpace.basisFun (Fin n) ℝ q.1) (EuclideanSpace.basisFun (Fin n) ℝ q.2)
+    change ContDiffOn ℝ ∞ (chartTensorField B.chart ((1 / 2 : ℝ) •
+      (inducedMetric (I := IM) (c • B.onManifold B.nativeReal) +
+       inducedMetric (I := IM) (c • B.onManifold B.nativeImag)))) B.chart.target
+    rw [chartTensorField_smul, chartTensorField_add]
+    exact ((hIndSm hReSm).add (hIndSm hImSm)).const_smul (1 / 2 : ℝ)
   exact ⟨hSupp, hSm, hEval⟩
 
 end SingleLetterFormalMean
@@ -413,7 +406,7 @@ theorem chartForm_weightedJetBound_of_basis_entries {J : ℕ} {w : Pos} {O : Set
       simpa only [eqb, EuclideanSpace.basisFun_repr, bilinToMat, WithLp.ofLp_toLp] using
         (eqb.sum_repr (bilinToMat (W x))).symm
     conv_lhs => rw [← matToBilin_bilinToMat (W x), hRep, map_sum]
-    exact Finset.sum_congr rfl fun q _ => map_smul _ _ _
+    exact Finset.sum_congr rfl fun q _ => map_smul (matToBilin n) _ _
   have hFormSm (q : Fin n × Fin n) : ContDiffOn ℝ ∞ (fun x => W x (eb q.1) (eb q.2)) O :=
     ((hWsm.clm_apply contDiffOn_const).clm_apply contDiffOn_const)
   have hTerm (q : Fin n × Fin n) :
@@ -516,7 +509,7 @@ theorem exists_window_tensorSection_overlap_weightedJetBound
     have hKovComp : IsCompact K_ov := by
       have hClosedPre : IsClosed (Subtype.val ⁻¹' (eb.symm ⁻¹' window p.1) : Set obsB) :=
         (closed p.1).preimage (eb.symm.continuousOn.mono hObsTgt).restrict
-      rw [← isCompact_iff_isCompact_univ] at hObsComp
+      haveI : CompactSpace obsB := isCompact_iff_compactSpace.mp hObsComp
       have hSubComp : IsCompact {x : obsB | eb.symm x.val ∈ window p.1} :=
         hClosedPre.isCompact
       have hImg : Subtype.val '' {x : obsB | eb.symm x.val ∈ window p.1} = K_ov := by
@@ -762,7 +755,8 @@ theorem transport_primary_stage0_prices {J : Type*} [Fintype J] {stage : ℕ}
       (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside (m + 2)).1
     dsimp only [P_tr]; unfold packetTransitionPrice spatialPrimaryNativePrice; positivity
   let Q_str : ℝ := (gaussianProjectionFactor site.atlas site.window site.closed site.inside m : ℝ) * (E_str : ℝ)
-  have hQstrNN : 0 ≤ Q_str := mul_nonneg (gaussianProjectionFactor site.atlas site.window site.closed site.inside m).2 E_str.2
+  have hQstrNN : 0 ≤ Q_str :=
+    mul_nonneg (gaussianProjectionFactor_spec site.atlas site.window site.closed site.inside m).2.1 E_str.2
   have hBoth (b : «ι») (z : X) (hz : z ∈ site.obs b) :
       Nonempty (QuarticWeightPrices 0 (0 : TensorSection (I := IM) (M := M)) W.weight site.reference
         (site.chart b) z m (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1) ∧
@@ -944,7 +938,8 @@ theorem transport_primary_letterAttenuatedVelocityWindow {J : Type*} [Fintype J]
       simpa only [mem_closedBall, dist_zero_right] using (hMarkMem a).1.2.2
     have hFeeLe : |mag a| * (C_att_u / (1 + dist p (keyCenter (keyOf a)) / (d : ℝ)) ^ P_mom) *
         (1 + (2 : ℝ) ^ N * ‖(U.mark (markP a)).frequency‖) ≤ c := by
-      have hDenPos : 0 < (1 + dist p (keyCenter (keyOf a)) / (d : ℝ)) ^ P_mom := by positivity
+      have hDenPos : 0 < (1 + dist p (keyCenter (keyOf a)) / (d : ℝ)) ^ P_mom :=
+        pow_pos (add_pos_of_pos_of_nonneg zero_lt_one (div_nonneg dist_nonneg d.property.le)) P_mom
       have hFac : 1 + (2 : ℝ) ^ N * ‖(U.mark (markP a)).frequency‖ ≤ 1 + (2 : ℝ) ^ N * M_ξ := by
         have h1 : (2 : ℝ) ^ N * ‖(U.mark (markP a)).frequency‖ ≤ (2 : ℝ) ^ N * M_ξ :=
           mul_le_mul_of_nonneg_left hFreqLe (by positivity)
@@ -952,7 +947,7 @@ theorem transport_primary_letterAttenuatedVelocityWindow {J : Type*} [Fintype J]
       have hCeq : c = unitVal / (1 + dist p (keyCenter (keyOf a)) / (d : ℝ)) ^ P_mom := by
         dsimp only [c, unitCost]
         rw [hm.2.1]
-        simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, one_mul]
+        simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, one_mul, NNReal.coe_mk]
       rw [hCeq]
       have hLhsEq : |mag a| * (C_att_u / (1 + dist p (keyCenter (keyOf a)) / (d : ℝ)) ^ P_mom) *
           (1 + (2 : ℝ) ^ N * ‖(U.mark (markP a)).frequency‖) =
@@ -986,6 +981,7 @@ theorem transport_primary_letterAttenuatedVelocityWindow {J : Type*} [Fintype J]
     have hRhs : C_att * rate_target.value Lₚ.amplitude Lₚ.δ τ 0 =
         (C_att * (rate_target.coefficient : ℝ)) * site.amplitude ^ (-(rate_target.loss : ℝ) * τ) := by
       unfold ForcingSeedRate.value
+      dsimp only [Lₚ, MixedPhysicalSite.withMaterialPhases]
       simp only [Nat.cast_zero, mul_zero, zero_div, Real.rpow_zero, mul_one]
       ring
     rw [hRhs]
@@ -1034,7 +1030,7 @@ private lemma iteratedFDeriv_finiteNormalMean_active_norm_le {count : ℕ}
   rw [hFun, iteratedFDeriv_fun_sum_apply (fun u _ => hReg u)]
   have hSumZero : ∑ u : Fin count, iteratedFDeriv ℝ m ((means u).field ∘ (e.symm : X → M)) z =
       ∑ u ∈ active, iteratedFDeriv ℝ m ((means u).field ∘ (e.symm : X → M)) z := by
-    rw [← Finset.sum_subset (Finset.filter_subset _ _)]
+    rw [← Finset.sum_subset (Finset.filter_subset (fun u : Fin count => e.symm z ∈ tsupport (means u).field) Finset.univ)]
     intro u _ huNot
     have hOff : e.symm z ∉ tsupport (means u).field := fun h =>
       huNot (Finset.mem_filter.mpr ⟨Finset.mem_univ u, h⟩)
@@ -1102,8 +1098,8 @@ theorem placed_normalMeans_jets_and_hi
       (v : ℝ) ^ (t + 1) * ‖iteratedFDeriv ℝ (t + 1) ((summands u).field ∘ ((site.chart b).symm : X → M)) z‖ ≤
         B_room := by
     have hObs : (v : ℝ) ^ t * ‖iteratedFDeriv ℝ (t + 1) ((summands u).field ∘ ((site.chart b).symm : X → M)) z‖ ≤
-        (normalMeanChartPrice site N_ord : ℝ) * ((cost u).positionPrice (D_at u) / (v : ℝ)) := by
-      simpa only [hTarEq] using placedNormalMean_observed live (owner u) (D_at u) (summands u) hv1 (inWin u) (supp u)
+        (normalMeanChartPrice site N_ord : ℝ) * ((cost u).positionPrice (D_at u) / (v : ℝ)) :=
+      placedNormalMean_observed live (owner u) (D_at u) (summands u) hv1 (inWin u) (supp u)
         (hPair u).2 b z hz t ht
     have hMul := mul_le_mul_of_nonneg_right hObs v.property.le
     have hLhs : (v : ℝ) ^ t * ‖iteratedFDeriv ℝ (t + 1) ((summands u).field ∘ ((site.chart b).symm : X → M)) z‖ *
