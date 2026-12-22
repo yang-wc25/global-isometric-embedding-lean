@@ -140,6 +140,7 @@ local notation:max "AtCot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.wit
 full projective chart and the old spectral eigenvalues at the very same
 positive opening and time. The right and left frames on the reference
 slice agree as functions of both reference variables. -/
+set_option backward.isDefEq.respectTransparency false in
 theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
@@ -170,22 +171,16 @@ theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_gro
   intro u ordinary
   obtain ⟨gauge,U,openU,origin,_,_,_,_,_,branch⟩ :=
     L.moving_quadratic_reserve_of_winning_group w hw hx j width spray hflag hsite hf names normal basis schur good
-  exact Nonempty.elim branch fun w₀ =>
-    ⟨gauge,U,openU,origin,w₀.ψ,w₀.r,w₀.l,w₀.d₂,w₀.hd₂,fun α hα => by
-      refine OriginalOpeningReserve.mono_radius (β := α) ?_ (min_le_left α w₀.gainRadius)
-      apply OriginalOpeningReserve.map_in_ball (w₀.hres α hα)
-      intro y small field
-      have loc : Metric.ball ((0,0):ℝ×ℝ) w₀.gainRadius∈𝓝 y :=
-        Metric.isOpen_ball.mem_nhds (Metric.ball_subset_ball (min_le_right α w₀.gainRadius) small)
-      have ref := loc.mono fun t ht => by
-        obtain ⟨h1, h2, h3, h4, h5⟩ := w₀.hball t ht
-        refine ⟨h1, h2, h3, h4, fun i η => ?_⟩
-        rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm ((RieszAt w hx).symm (w₀.l t i))]
-        exact h5 i η
-      obtain ⟨angular,physical⟩ := field.1
-      obtain ⟨_,_,_,_,_,_,_,regular⟩ := physical
-      exact ⟨angular.1,angular.2,field.2,
-        P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y w₀.ψ w₀.r w₀.l regular ref⟩⟩
+  obtain ⟨ψ,r,l,d₂,hd₂,hres⟩ := ordinaryReserveWitness_extract_moving_rows branch
+    (fun ψ r l y regular ref =>
+      P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y ψ r l regular
+        (ref.mono fun t ht => ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, fun i η =>
+          (congrArg (fun q => originalPolarRow (sprayMark ord (μ w.1.2)).1 ((AtCot w hx) (u + (ψ t : Cov))) η q = 0)
+            (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm ((RieszAt w hx).symm (l t i)))).mpr
+            (ht.2.2.2.2 i η)⟩))
+  exact ⟨gauge,U,openU,origin,ψ,r,l,d₂,hd₂,fun α hα =>
+    OriginalOpeningReserve.map_in_ball (hres α hα) fun y _ hy =>
+      ⟨hy.1.1, hy.1.2, hy.2.1, hy.2.2⟩⟩
 
 end Program
 end MaterialPatchProofs

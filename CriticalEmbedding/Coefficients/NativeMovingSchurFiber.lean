@@ -16,7 +16,7 @@ The angular correction fixes the full central slice.
 noncomputable section
 set_option cleanup.letToHave false
 set_option synthInstance.maxHeartbeats 280000
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 600000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option profiler true
@@ -42,17 +42,29 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
 open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 
-private theorem ball_zero_norm {B : Type*} [NormedAddCommGroup B] {r : ℝ} {a : B}
-    (ha : a ∈ Metric.ball (0 : B) r) : ‖a‖ < r := by
-  rwa [Metric.mem_ball, dist_zero_right] at ha
+private theorem nhds_zero_of_norm_ball_clm {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (K : Submodule ℝ (E →L[ℝ] F)) (P : ↥K → Prop)
+    (h : ∃ r : ℝ, 0 < r ∧ ∀ a : ↥K, ‖(a : E →L[ℝ] F)‖ < r → P a) :
+    ∀ᶠ a in 𝓝 (0 : ↥K), P a := by
+  obtain ⟨r, hr, hP⟩ := h
+  refine Metric.mem_nhds_iff.mpr ⟨r, hr, fun a ha => hP a ?_⟩
+  rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at ha
+  exact ha
 
-private theorem ball_triple_extract {A B C : Type*}
-    [PseudoMetricSpace A] [NormedAddCommGroup B] [PseudoMetricSpace C]
-    {a₀ : A} {c₀ : C} {r : ℝ} {t : (A × B) × C}
-    (ht : t ∈ Metric.ball ((a₀, (0 : B)), c₀) r) :
-    dist t.1.1 a₀ < r ∧ ‖t.1.2‖ < r ∧ dist t.2 c₀ < r := by
-  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff, dist_zero_right] at ht
-  exact ⟨ht.1.1, ht.1.2, ht.2⟩
+private theorem nhds_triple_of_norm_ball_clm {A E F C : Type*}
+    [PseudoMetricSpace A]
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [PseudoMetricSpace C]
+    (K : Submodule ℝ (E →L[ℝ] F)) (a₀ : A) (c₀ : C) (P : (A × ↥K) × C → Prop)
+    (h : ∃ r : ℝ, 0 < r ∧ ∀ t : (A × ↥K) × C,
+      dist t.1.1 a₀ < r → ‖(t.1.2 : E →L[ℝ] F)‖ < r → dist t.2 c₀ < r → P t) :
+    ∀ᶠ t in 𝓝 ((a₀, (0 : ↥K)), c₀), P t := by
+  obtain ⟨r, hr, hP⟩ := h
+  refine Metric.mem_nhds_iff.mpr ⟨r, hr, fun t ht => ?_⟩
+  rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff,
+    Subtype.dist_eq, Submodule.coe_zero, dist_zero_right] at ht
+  exact hP t ht.1.1 ht.1.2 ht.2
 
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -204,9 +216,8 @@ theorem MaterialKernelPatch.original_moving_ordinary_at_of_schur
       F hF_sm (fun w hw i j r => hF_read w.1 w.2 hw i j r)
       ξ K R inside onto σ sign hpos
   refine ⟨angle, ?_, ?_⟩
-  · exact Metric.mem_nhds_iff.mpr ⟨r₁, hr₁, fun a ha => hfix a (ball_zero_norm ha)⟩
-  · refine Metric.mem_nhds_iff.mpr ⟨r₂, hr₂, fun t ht => ?_⟩
-    obtain ⟨h1, h2, h3⟩ := ball_triple_extract (A := ChartParam) (B := K) (C := S₀) ht
+  · exact nhds_zero_of_norm_ball_clm K (fun a => angle (c, a) = a) ⟨r₁, hr₁, hfix⟩
+  · refine nhds_triple_of_norm_ball_clm K c σ₀ _ ⟨r₂, hr₂, fun t h1 h2 h3 => ?_⟩
     obtain ⟨hp, hcd, hinv, hdim, hpos'⟩ := hvary t h1 h2 h3
     refine ⟨hp, hcd, hinv, ?_, hdim, (signRead t.1.1 hp _ _).mp hpos'⟩
     exact (piv.read.map_add ξ (angle t.1 : Cov)).trans

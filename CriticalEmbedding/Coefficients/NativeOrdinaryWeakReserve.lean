@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumInside
 import CriticalEmbedding.Coefficients.NativeOrdinaryWeakBasis
+import CriticalEmbedding.Coefficients.NativeOrdinaryReserveUpgrade
 
 /-!
 # Weak right-separation upgrade on an ordinary reserve
@@ -147,25 +148,15 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_shrink_wea
     L.ordinaryReserveWhere w hx j names normal basis (fun v g =>
       v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) := by
   classical
-  exact Nonempty.elim paid fun w₀ =>
-    ⟨by
-      let ξ := fun v : ℝ×ℝ => L.u j w+(w₀.ψ v:Cov)
-      have at₀ := w₀.hball (0,0) (Metric.mem_ball_self w₀.hgr)
-      have germ := L.opened_weak_basis_germ_of_contDiffAt w hw j w₀.ψ w₀.r
-        (w₀.center 0).1 (w₀.center 0).2 at₀.1 at₀.2.1
-      obtain ⟨ε',hε',weakOn⟩ := Metric.mem_nhds_iff.mp germ
-      obtain ⟨sur,_,_⟩ := (L.physical w hw).choose_spec.2.2.2.2
-      refine w₀.shrink_map_test hε' fun y inBall geom => ?_
-      have separated := weakOn inBall
-      have rank : finrank ℝ (rightAt (W_at w) (C_at w hx) (ξ y)) = 2 :=
-        ((rightAt (W_at w) (C_at w hx) (ξ y)).equivMapOfInjective
-          (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans geom.2.2.2.2.1
-      have right (i : Fin 2) : w₀.r y i ∈ rightAt (W_at w) (C_at w hx) (ξ y) := by
-        obtain ⟨v,hv,eq⟩ := geom.2.2.2.2.2.1 i
-        have he : v = w₀.r y i := (Cot w hx).injective eq
-        exact he ▸ hv
-      exact ⟨geom.1,geom.2,P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
-        (ξ y) (w₀.r y) rank right separated⟩⟩
+  obtain ⟨sur, _, _⟩ := (L.physical w hw).choose_spec.2.2.2.2
+  exact ordinaryReserveWitness_upgrade_germ_and paid
+    (fun v r => LinearIndependent ℝ (fun i : Fin 2 =>
+      P.weakBasisValues b w.1.1 w.1.2 (L.u j w + (v : Cov)) (r i)))
+    (fun ψ r hu hr hψ hsr =>
+      L.opened_weak_basis_germ_of_contDiffAt w hw j ψ r hu hr hψ hsr)
+    (fun v r hsep rank right =>
+      P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
+        (L.u j w + (v : Cov)) r rank right hsep)
 
 section OpaqueReserve
 attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere

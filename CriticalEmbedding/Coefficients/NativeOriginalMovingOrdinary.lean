@@ -167,6 +167,7 @@ def MaterialKernelPatch.RawSignedProgram.movingOrdinaryQuadraticReserveAt
           P.originalMovingOrdinaryAt b w.1 hx imm pivot (u+(v:Cov))
             ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)) sign)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
@@ -183,15 +184,12 @@ theorem MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning
     L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
   let σ := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
   refine ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,?_⟩
-  exact Nonempty.elim branch fun w₀ =>
-    ⟨w₀.map_test fun y paid => by
-      obtain ⟨_,normalized,positive,_,_,_,_,regular⟩ := paid.2
-      have positive' : 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
-          ((AtCot w hx) (L.u j w + (w₀.ψ y : Cov))) ((AtNative w hx) σ).val := by
-        rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ]
-        exact positive
-      exact ⟨paid, P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
-        (L.u j w + (w₀.ψ y : Cov)) σ sign normalized Tang inf_le_right regular positive'⟩⟩
+  exact ordinaryReserveWitness_map_and_moving branch fun v _ normalized positive regular =>
+    P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
+      (L.u j w + (v : Cov)) σ sign normalized Tang inf_le_right regular
+      ((congrArg (fun t => 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
+        ((AtCot w hx) (L.u j w + (v : Cov))) t)
+        (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ)).mpr positive)
 
 end Program
 end MaterialPatchProofs

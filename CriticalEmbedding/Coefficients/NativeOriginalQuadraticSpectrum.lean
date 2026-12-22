@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeOriginalOrdinarySpectrum
+import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumInside
+import CriticalEmbedding.Coefficients.NativeOrdinaryReserveUpgrade
 import CriticalEmbedding.Coefficients.NativeOriginalQuadraticHost
 
 /-! At one attained mark the opening curve meets the angular neighborhood
@@ -240,6 +241,7 @@ def MaterialKernelPatch.RawSignedProgram.ordinaryQuadraticReserveAt
         let x := includeOrdinaryAngle plane pivot v
         (x∈U∩ordinary ∧ OriginalOrdinaryJetAt 96 chart ordinary U x) ∧ g)
 
+set_option backward.isDefEq.respectTransparency false in
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
     (j : G) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -261,22 +263,14 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
       (((originalAngularChart pivot (L.u j w) gauge).trans (Cot w hx).toContinuousLinearEquiv) (1,x))
       ((Native w hx) ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))).val := by
     intro x hxU
-    rw [P.ordinary_native_stress_eq_intrinsic b w.1 hx imm]
-    exact signs x hxU
+    exact (congrArg (fun t => 0 < sign * originalSquare (I := IM) (k₀ w).1
+      (((originalAngularChart pivot (L.u j w) gauge).trans (Cot w hx).toContinuousLinearEquiv) (1,x)) t)
+      (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm _)).mpr (signs x hxU)
   refine ⟨gauge,U,openU,origin,acc,dim,signs',single,mixed,?_⟩
-  exact Nonempty.elim
+  exact ordinaryReserveWitness_map_and_right
     (L.ordinary_reserve_inside w hw hx j hf names normal basis schur
-      (includeOrdinaryAngle plane pivot ⁻¹' U) small good) fun w₀ =>
-    ⟨w₀.map_test fun y inside => by
-      obtain ⟨sub,physical⟩ := inside
-      have onSheet : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈ U := sub
-      have rank : finrank ℝ ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).map (Cot w hx).toLinearMap) = 2 :=
-        physical.2.2.2.1
-      have ord : includeOrdinaryAngle plane pivot (w₀.ψ y) ∈
-          {x : pivot.read.ker | finrank ℝ (rightAt (W_at w) (C_at w hx) (L.u j w + (x : Cov))) = 2} :=
-        ((rightAt (W_at w) (C_at w hx) (L.u j w + (w₀.ψ y : Cov))).equivMapOfInjective
-          (Cot w hx).toLinearMap (Cot w hx).injective).finrank_eq.trans rank
-      exact ⟨⟨⟨onSheet,ord⟩,(hosts (includeOrdinaryAngle plane pivot (w₀.ψ y)) ⟨onSheet,ord⟩).2.2⟩,physical⟩⟩
+      (includeOrdinaryAngle plane pivot ⁻¹' U) small good)
+    (fun v onSheet ord => ⟨⟨onSheet, ord⟩, (hosts (includeOrdinaryAngle plane pivot v) ⟨onSheet, ord⟩).2.2⟩)
 
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
