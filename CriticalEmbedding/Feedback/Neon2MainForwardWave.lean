@@ -61,8 +61,8 @@ open scoped BigOperators Classical ContDiff Topology NNReal RealInnerProductSpac
 
 namespace CriticalEmbedding.Feedback.Neon2MainForwardWave
 
-private lemma eucl_sum_apply {𝕜 ι α : Type*} [RCLike 𝕜] [Fintype ι]
-    (s : Finset α) (f : α → EuclideanSpace 𝕜 ι) (i : ι) :
+private lemma eucl_sum_apply {𝕜 I α : Type*} [RCLike 𝕜] [Fintype I]
+    (s : Finset α) (f : α → EuclideanSpace 𝕜 I) (i : I) :
     (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
   simpa only [EuclideanSpace.proj_apply] using map_sum (EuclideanSpace.proj (𝕜 := 𝕜) i) f s
 
@@ -930,7 +930,17 @@ theorem vector_taylor_jet_at_offset (f : X → Y) (b d : Pos) (Q : ℕ) {O : Set
     have hF : ContDiffAt ℝ ∞ (fun v => f (z + v)) ((d : ℝ) • y) :=
       (hPaid.smooth.contDiffAt (opO.mem_nhds hMem)).comp _ (contDiffAt_const.add contDiffAt_id)
     exact (hF.sub (hPoly.contDiffAt)).of_le (by simp)
-  rw [hCompEq, L.iteratedFDeriv_comp_right hShiftAt y (i := m) le_rfl]
+  have hCompL : iteratedFDeriv ℝ m (shifted ∘ L) y =
+      (iteratedFDeriv ℝ m shifted (L y)).compContinuousLinearMap (fun _ : Fin m => L) := by
+    obtain ⟨nbhd, nearby, reg⟩ := hShiftAt.contDiffOn (m := (m : ℕ∞ω)) le_rfl (by simp)
+    obtain ⟨O', hO', openO', pointO'⟩ := _root_.mem_nhds_iff.mp nearby
+    have openU : IsOpen (L ⁻¹' O') := openO'.preimage L.continuous
+    have pointU : y ∈ L ⁻¹' O' := pointO'
+    have chain := L.iteratedFDerivWithin_comp_right (reg.mono hO') openO'.uniqueDiffOn
+      openU.uniqueDiffOn pointU (i := m) le_rfl
+    rwa [iteratedFDerivWithin_of_isOpen m openU pointU,
+      iteratedFDerivWithin_of_isOpen m openO' pointO'] at chain
+  rw [hCompEq, hCompL]
   have hLnorm : ‖L‖ ≤ (d : ℝ) := ContinuousLinearMap.opNorm_le_bound _ d.property.le fun v => by
     change ‖(d : ℝ) • v‖ ≤ (d : ℝ) * ‖v‖
     rw [norm_smul, Real.norm_of_nonneg d.property.le]

@@ -49,8 +49,8 @@ open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNRea
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
 
-private lemma eucl_sum_apply {𝕜 ι α : Type*} [RCLike 𝕜] [Fintype ι]
-    (s : Finset α) (f : α → EuclideanSpace 𝕜 ι) (i : ι) :
+private lemma eucl_sum_apply {𝕜 I α : Type*} [RCLike 𝕜] [Fintype I]
+    (s : Finset α) (f : α → EuclideanSpace 𝕜 I) (i : I) :
     (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
   simpa only [EuclideanSpace.proj_apply] using map_sum (EuclideanSpace.proj (𝕜 := 𝕜) i) f s
 
@@ -716,7 +716,7 @@ theorem room_markedReceiverRow_separated {Z : Type*}
             (homogeneousStress j «G» (fun _ => e₀ i) x v) • col p i :=
         (hAlg _ _).symm
       simp_rw [hPush]
-      rw [map_sum]
+      rw [map_sum extract]
       refine Finset.sum_congr rfl fun i _ => ?_
       change extract ((homogeneousStress j «G» (fun _ => e₀ i) x v) • col p i) =
         extract (col p i) * homogeneousStress j «G» (fun _ => e₀ i) x v
@@ -1141,9 +1141,23 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
             (roomLowerStressRead j (H (c₀ + (b : ℝ) • q.1, q.2)) (ξ (c₀ + (b : ℝ) • q.1, q.2))
               (col (c₀ + (b : ℝ) • q.1, q.2)) s)).toContinuousLinearMap := by
         ext w
-        simp only [covSum, ContinuousLinearMap.coe_sum', Finset.sum_apply, phi_cov,
-          LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
-          LinearMap.restrictScalars_apply, H_sym, hxRaw, hessVecToSymMatrix_of_symm _ (hHsym q hq).1]
+        let L_ext : MvPolynomial (Fin n) ℂ →ₗ[ℝ] ℝ :=
+          (channelRead ri).toLinearMap.comp
+            (((MvPolynomial.lcoeff ℂ (boundedMomentExponent cap t)).comp
+              (roomRebaseLinear (D₀ + 1) (normalizedPhysicalMatrix (H (c₀ + (b : ℝ) • q.1, q.2))))).restrictScalars ℝ)
+        have hH : H_sym (hxRaw q) = H (c₀ + (b : ℝ) • q.1, q.2) :=
+          hessVecToSymMatrix_of_symm _ (hHsym q hq).1
+        have hCovAt (i : Fin n) :
+            phi_cov s t ri i (hxRaw q) (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i)) w =
+              L_ext (roomLowerStressRead j (H (c₀ + (b : ℝ) • q.1, q.2)) (ξ (c₀ + (b : ℝ) • q.1, q.2))
+                (fun l => if l = i then (cutSpaceEquiv n D₀ (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i))).val else 0) s w) := by
+          change ((channelRead ri).toLinearMap.comp
+            (((MvPolynomial.lcoeff ℂ (boundedMomentExponent cap t)).comp
+              (roomRebaseLinear (D₀ + 1) (normalizedPhysicalMatrix (H_sym (hxRaw q))))).restrictScalars ℝ))
+            (roomLowerStressRead j (H_sym (hxRaw q)) (ξ (c₀ + (b : ℝ) • q.1, q.2))
+              (fun l => if l = i then (cutSpaceEquiv n D₀ (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i))).val else 0) s w) = _
+          rw [hH]
+          rfl
         have hSumC : ∑ i : Fin n,
             roomLowerStressRead j (H (c₀ + (b : ℝ) • q.1, q.2)) (ξ (c₀ + (b : ℝ) • q.1, q.2))
               (fun l => if l = i then (cutSpaceEquiv n D₀ (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i))).val else 0) s w =
@@ -1176,7 +1190,13 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
               Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
           · change ∑ _i : Fin n, (0 : MvPolynomial (Fin n) ℂ) = 0
             simp only [Finset.sum_const_zero]
-        rw [← map_sum, ← map_sum, ← map_sum, hSumC]
+        change (∑ i : Fin n, phi_cov s t ri i (hxRaw q) (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i))) w =
+          L_ext (roomLowerStressRead j (H (c₀ + (b : ℝ) • q.1, q.2)) (ξ (c₀ + (b : ℝ) • q.1, q.2))
+            (col (c₀ + (b : ℝ) • q.1, q.2)) s w)
+        rw [ContinuousLinearMap.sum_apply]
+        simp_rw [hCovAt]
+        rw [← map_sum L_ext]
+        exact congrArg L_ext hSumC
       have hFunEq :
           (fun x => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
             channelRead ri ((markedReceiverRow basis j μ «G» frame strength H ξ col D₀ a s
@@ -1186,18 +1206,37 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
         rw [room_markedReceiverRow_separated basis j μ «G» frame strength H ξ col D₀ (c₀ + (b : ℝ) • q.1, q.2) s
           (boundedMomentExponent cap t) (channelRead ri) x, if_neg hs, ← hCovEq]
         rfl
-      rw [hFunEq, (ContinuousLinearMap.apply ℝ Y covSum).iteratedFDeriv_comp_left
-        (hSyn.smooth.contDiffAt (opO.mem_nhds (hMaps hq))) (i := kOrd.val) (by simp)]
+      have hDerivEq :
+          iteratedFDeriv ℝ kOrd.val
+            (fun x => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+              channelRead ri ((markedReceiverRow basis j μ «G» frame strength H ξ col D₀ a s
+                ((c₀ + (b : ℝ) • q.1, q.2), x)).coeff (boundedMomentExponent cap t))) : Y))
+            (c₀ + (b : ℝ) • q.1) (fun l => e₀ (word l)) =
+          iteratedFDeriv ℝ kOrd.val (normalSynthesisMap j μ «G» frame strength)
+            (c₀ + (b : ℝ) • q.1) (fun l => e₀ (word l)) covSum := by
+        rw [hFunEq, (ContinuousLinearMap.apply ℝ Y covSum).iteratedFDeriv_comp_left
+          (hSyn.smooth.contDiffAt (opO.mem_nhds (hMaps hq))) (i := kOrd.val) (by simp)]
+        rfl
       change ∑ i : Fin n, ((b : ℝ) ^ kOrd.val •
           iteratedFDeriv ℝ kOrd.val (normalSynthesisMap j μ «G» frame strength) (c₀ + (b : ℝ) • q.1)
             (fun l => e₀ (word l)))
           (phi_cov s t ri i (hxRaw q) (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i))) =
         (b : ℝ) ^ kOrd.val •
+          iteratedFDeriv ℝ kOrd.val
+            (fun x => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+              channelRead ri ((markedReceiverRow basis j μ «G» frame strength H ξ col D₀ a s
+                ((c₀ + (b : ℝ) • q.1, q.2), x)).coeff (boundedMomentExponent cap t))) : Y))
+            (c₀ + (b : ℝ) • q.1) (fun l => e₀ (word l))
+      rw [hDerivEq]
+      change ∑ i : Fin n, (b : ℝ) ^ kOrd.val •
+          (iteratedFDeriv ℝ kOrd.val (normalSynthesisMap j μ «G» frame strength) (c₀ + (b : ℝ) • q.1)
+            (fun l => e₀ (word l))
+            (phi_cov s t ri i (hxRaw q) (polyCutVec D₀ (col (c₀ + (b : ℝ) • q.1, q.2) i)))) =
+        (b : ℝ) ^ kOrd.val •
           (iteratedFDeriv ℝ kOrd.val (normalSynthesisMap j μ «G» frame strength) (c₀ + (b : ℝ) • q.1)
             (fun l => e₀ (word l)) covSum)
       dsimp only [covSum]
       rw [map_sum, Finset.smul_sum]
-      rfl
   -- Assemble the finite double sum defining `nativeTaylorCoefficient` (`frozenRow` over `t : Bx`, `entryTaylor` over `word`)
   let α : Fin n →₀ ℕ := boundedMomentExponent (n * cap + Q_ord) mon
   let c_mon (t : Bx) (word : Fin kOrd.val → Fin n) : ℝ :=
@@ -1628,10 +1667,14 @@ private theorem room_flattened_homotopy_funit_bound
             rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
             exact pow_le_one₀ (norm_nonneg _) hLinNorm
           exact (hOp.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans h2raw
-        have hAddD := iteratedFDeriv_add_apply (𝕜 := ℝ) (i := l)
+        have hWsliceSm : ContDiff ℝ ∞ (fun my : MarkParam J n × X =>
+            (U.mark my.1).windowDifference χ coord (fun _ => 0) powers (eb rc.1) (eb rc.2) (h ^ ν) my.2) :=
+          hWbigSm.comp (((contDiff_const (c := h ^ ν)).prodMk contDiff_fst).prodMk contDiff_snd)
+        have hAddD := iteratedFDeriv_add_apply (𝕜 := ℝ) (i := l) (x := φ_ker u₀)
           ((U.fullSlot_smooth (eb rc.1) (eb rc.2)).contDiffAt.of_le (by simp))
-          (((hWbigSm.comp ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd)).contDiffAt).of_le (by simp))
-        change ‖iteratedFDeriv ℝ l (fun my => U.fullSlot (eb rc.1) (eb rc.2) my + _) (φ_ker u₀)‖ ≤ _
+          (hWsliceSm.contDiffAt.of_le (by simp))
+        change ‖iteratedFDeriv ℝ l (fun my : MarkParam J n × X => U.fullSlot (eb rc.1) (eb rc.2) my +
+            (U.mark my.1).windowDifference χ coord (fun _ => 0) powers (eb rc.1) (eb rc.2) (h ^ ν) my.2) (φ_ker u₀)‖ ≤ _
         rw [hAddD]
         calc
           _ ≤ ‖iteratedFDeriv ℝ l (U.fullSlot (eb rc.1) (eb rc.2)) (φ_ker u₀)‖ +
@@ -1713,9 +1756,13 @@ private theorem room_flattened_homotopy_funit_bound
       ContDiff.sum fun rc _ => (hEntrySm rc).smul contDiff_const
     change ‖iteratedFDeriv ℝ j ((matToBilin n) ∘ fun trip => ∑ rc : Fin n × Fin n, entryKer rc trip • basisRC rc) u₀‖ ≤ _
     rw [(matToBilin n).iteratedFDeriv_comp_left hSumSm.contDiffAt (i := j) (by simp)]
-    have hMat1 := (ContinuousLinearMap.norm_compContinuousMultilinearMap_le (matToBilin n) _).trans
-      ((mul_le_mul_of_nonneg_right (matToBilin_opNorm_le_one n) (norm_nonneg _)).trans_eq (one_mul _))
+    let D_sum := iteratedFDeriv ℝ j
+      (fun trip : (Ang × X) × X => ∑ rc : Fin n × Fin n, entryKer rc trip • basisRC rc) u₀
+    have hMat1 : ‖(matToBilin n).compContinuousMultilinearMap D_sum‖ ≤ ‖D_sum‖ :=
+      (ContinuousLinearMap.norm_compContinuousMultilinearMap_le (matToBilin n) D_sum).trans
+        ((mul_le_mul_of_nonneg_right (matToBilin_opNorm_le_one n) (norm_nonneg D_sum)).trans_eq (one_mul ‖D_sum‖))
     refine hMat1.trans ?_
+    dsimp only [D_sum]
     rw [iteratedFDeriv_fun_sum_apply (fun rc _ => ((hEntrySm rc).smul contDiff_const).contDiffAt.of_le (by simp))]
     calc
       ‖∑ rc : Fin n × Fin n, iteratedFDeriv ℝ j (fun trip => entryKer rc trip • basisRC rc) u₀‖

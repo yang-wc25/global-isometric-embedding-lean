@@ -26,8 +26,8 @@ open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNRea
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomHistoryJets
 
-private lemma eucl_sum_apply {𝕜 ι α : Type*} [RCLike 𝕜] [Fintype ι]
-    (s : Finset α) (f : α → EuclideanSpace 𝕜 ι) (i : ι) :
+private lemma eucl_sum_apply {𝕜 I α : Type*} [RCLike 𝕜] [Fintype I]
+    (s : Finset α) (f : α → EuclideanSpace 𝕜 I) (i : I) :
     (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
   simpa only [EuclideanSpace.proj_apply] using map_sum (EuclideanSpace.proj (𝕜 := 𝕜) i) f s
 
