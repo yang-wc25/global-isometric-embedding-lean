@@ -87,7 +87,7 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 
 section RawHessianAndSynthesis
 
-variable {«ι» M : Type*} {n k : ℕ} {S : Type*}
+variable {«ι» M : Type*} {n k : ℕ} {S : Type}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 
