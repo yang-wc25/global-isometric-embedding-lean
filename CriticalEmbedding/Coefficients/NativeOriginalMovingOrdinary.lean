@@ -96,7 +96,6 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.originalMovingOrdinaryAt
   MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
-  phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -113,6 +112,7 @@ local notation:max "Zraw" op:arg => ((Parameter×ChartSpace)×CubicKernelCoordin
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 open scoped ComplexOrder Matrix.Norms.Elementwise
+attribute [local irreducible] phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
 
 section Program
 
@@ -248,10 +248,5 @@ theorem OriginalGaussianUnitAt.moving_ordinary_quadratic_reserve (y : At)
     L.moving_quadratic_reserve_of_winning_group (w.1.val,w.2) mem w.1.property j width spray hflag hsite hf Names normal coords schur ⟨rank,ind⟩⟩
 
 end PhysicalMarks
-
-#print axioms original_moving_schur_chart
-#print axioms MaterialKernelPatch.original_moving_ordinary_at
-#print axioms MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning_group
-#print axioms OriginalGaussianUnitAt.moving_ordinary_quadratic_reserve
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

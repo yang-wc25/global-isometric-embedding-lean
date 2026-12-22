@@ -211,7 +211,4 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
 
 end ReadCoordinates
 
-#print axioms MaterialKernelPatch.ordinary_moving_read_germ_with_frames
-#print axioms MaterialKernelPatch.ordinary_moving_read_germ
-
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

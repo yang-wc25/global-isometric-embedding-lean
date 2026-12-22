@@ -191,16 +191,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere_map_and_moving
         ((Native w hx) ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))).val →
       Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w + (v : Cov))) → P₁ v) :
     L.ordinaryReserveWhere w hx j names normal basis (fun v g => (P₀ v ∧ g) ∧ P₁ v) :=
-  ordinaryReserveWitness_map_and_moving
-    (W := W_at w) (C := C_at w hx) (cot := Cot w hx) (nat := Native w hx)
-    (polar := fun v₁ v₂ t => packetPolarRow (n := n) (M := M) (k₀ w).1 v₁ v₂ t.val)
-    (squareRead := fun v₁ t => originalSquare (I := IM) (k₀ w).1 v₁ t.val)
-    (plane := plane) (p := pivot.read) (u := L.u j w)
-    (τ := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
-    (sign := sign) (r₀ := L.right j w)
-    (selected := fun i => (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
-    (tables := P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis)
-    (P₀ := P₀) (P₁ := P₁) paid hstep
+  ordinaryReserveWitness_map_and_moving (P₀ := P₀) (P₁ := P₁) paid hstep
 
 theorem MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere_extract_moving_rows
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
@@ -227,16 +218,7 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere_extract_moving
           (fun y => (P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis (L.u j w + (ψ y : Cov)) (r y) (l y)).2)
           ![Pi.single 0 (1 : ℝ), d₂]
           (fun y => P₀ (ψ y) ∧ P₁ (ψ y) ∧ P₂ ψ r l y) α :=
-  ordinaryReserveWitness_extract_moving_rows
-    (W := W_at w) (C := C_at w hx) (cot := Cot w hx) (nat := Native w hx)
-    (polar := fun v₁ v₂ t => packetPolarRow (n := n) (M := M) (k₀ w).1 v₁ v₂ t.val)
-    (squareRead := fun v₁ t => originalSquare (I := IM) (k₀ w).1 v₁ t.val)
-    (plane := plane) (p := pivot.read) (u := L.u j w)
-    (τ := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))
-    (sign := sign) (r₀ := L.right j w)
-    (selected := fun i => (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm (L.left j w i)))
-    (tables := P.openedReadTables b w.1.1 w.1.2 hx imm names normal basis)
-    (P₀ := P₀) (P₁ := P₁) (P₂ := P₂) paid hrow
+  ordinaryReserveWitness_extract_moving_rows (P₀ := P₀) (P₁ := P₁) (P₂ := P₂) paid hrow
 
 end Program
 end MaterialPatchProofs
