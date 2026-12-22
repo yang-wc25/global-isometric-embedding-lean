@@ -390,25 +390,26 @@ theorem univGrowingMenu_attenuated_native_velocity {J : Type*} [Fintype J]
         (window : (site.chart s).symm '' primaryCutoffBody (fun y => χ ((ρ_cut : ℝ) • y)) center d ⊆ site.window s),
       let B := U.material site s m center d ρ_cut target window
       ∀ (W : QuarticWeight n M) (i : Fin W.count) (key : Key) (tab : WeightCarrierTable W)
-        (φ : Key → X → ℝ) («λ₀» : Key → ℝ),
+        (φ : Key → X → ℝ) («λ₀» : Key → ℝ) (Ω : Set X),
+        IsOpen Ω → B.body ⊆ Ω → Ω ⊆ B.chart.target →
         tab.phase i = materialIntegerPhase (Finsupp.single key 1) φ «λ₀» →
         ContMDiff IM IY ∞ (W.imagField i) →
         «λ₀» key = (d : ℝ) ^ 2 →
-        EqOn (φ key) (GaussianPrimary.phase (U.mark m).frequency center) B.extension.buffer →
+        EqOn (φ key) (GaussianPrimary.phase (U.mark m).frequency center) Ω →
       ∀ (ρ_mass : ℝ),
         EqOn (W.realField i ∘ (B.chart.symm : X → M)) (ρ_mass • (B.onManifold B.nativeReal ∘ (B.chart.symm : X → M)))
-          B.extension.buffer →
+          Ω →
         EqOn (W.imagField i ∘ (B.chart.symm : X → M)) (ρ_mass • (B.onManifold B.nativeImag ∘ (B.chart.symm : X → M)))
-          B.extension.buffer →
+          Ω →
       ∀ x ∈ B.body,
         let fee := |ρ_mass| * (C_att / (1 + dist x center / (d : ℝ)) ^ P_mom) * (1 + (2 : ℝ) ^ N * ‖(U.mark m).frequency‖)
-        ForcingJet N d B.extension.buffer {x} (fun y => (fullIntegerVelocityOperators tab B.chart y (some i)).1) fee ∧
-        ForcingJet N d B.extension.buffer {x} (fun y => (fullIntegerVelocityOperators tab B.chart y (some i)).2) fee := by
+        ForcingJet N d Ω {x} (fun y => (fullIntegerVelocityOperators tab B.chart y (some i)).1) fee ∧
+        ForcingJet N d Ω {x} (fun y => (fullIntegerVelocityOperators tab B.chart y (some i)).2) fee := by
   intro U
   obtain ⟨C_att, hCpos, hProf⟩ := univGrowingMenu_attenuated_profile_jet χ compactχ smoothχ
     coord grade powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd N P_mom
   refine ⟨C_att, hCpos, ?_⟩
-  intro site s m hm center d ρ_cut hd1 hρ1 target window B W i key tab φ «λ₀»
+  intro site s m hm center d ρ_cut hd1 hρ1 target window B W i key tab φ «λ₀» Ω opΩ hBodyΩ hΩTgt
     hPhase hImag hWave hLetter ρ_mass hRe hIm x hx
   have hFields := growingPrimary_material_fields (U.mark m) χ compactχ smoothχ coord grade powers
     site s center d ρ_cut target window
@@ -427,26 +428,26 @@ theorem univGrowingMenu_attenuated_native_velocity {J : Type*} [Fintype J]
     exact hProf true true (ρ_cut : ℝ) ⟨ρ_cut.property.le, hρ1⟩ m hm (GaussianPrimary.offset center (d : ℝ) x)
   have hRePos : EqOn (W.realField i ∘ (B.chart.symm : X → M))
       (ρ_mass • GaussianPrimary.realPosition (U.mark m).frequency B.realShape B.imagShape center (d : ℝ))
-      B.extension.buffer := by
+      Ω := by
     intro y hy
     have h1 := hRe hy
     have h2 : B.onManifold B.nativeReal (B.chart.symm y) = B.nativeReal y :=
-      (B.real_spec.2.2 y (B.extension.domainIn hy)).eq_of_nhds
+      (B.real_spec.2.2 y (hΩTgt hy)).eq_of_nhds
     change W.realField i (B.chart.symm y) = ρ_mass • B.nativeReal y
     rw [← h2]; exact h1
   have hImPos : EqOn (W.imagField i ∘ (B.chart.symm : X → M))
       (ρ_mass • GaussianPrimary.imagPosition (U.mark m).frequency B.realShape B.imagShape center (d : ℝ))
-      B.extension.buffer := by
+      Ω := by
     intro y hy
     have h1 := hIm hy
     have h2 : B.onManifold B.nativeImag (B.chart.symm y) = B.nativeImag y :=
-      (B.imag_spec.2.2 y (B.extension.domainIn hy)).eq_of_nhds
+      (B.imag_spec.2.2 y (hΩTgt hy)).eq_of_nhds
     change W.imagField i (B.chart.symm y) = ρ_mass • B.nativeImag y
     rw [← h2]; exact h1
   exact sampled_gaussian_native_velocity i key tab φ «λ₀» hPhase B.chart
     (nativeChart_mem_maximalAtlas (site.atlas.smoothChart s) (site.center s) site.scale)
-    hImag N d hd1 hWave B.extension.buffer univ {x} B.extension.openBuffer isOpen_univ
-    (singleton_subset_iff.mpr (B.extension.bodyIn hx)) B.extension.domainIn
+    hImag N d hd1 hWave Ω univ {x} opΩ isOpen_univ
+    (singleton_subset_iff.mpr (hBodyΩ hx)) hΩTgt
     center (U.mark m).frequency B.realShape B.imagShape ρ_mass
     (C_att / (1 + dist x center / (d : ℝ)) ^ P_mom)
     (fun _ _ => mem_univ _) hLetter hRePos hImPos hRealP hImagP

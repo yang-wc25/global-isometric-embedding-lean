@@ -1000,6 +1000,32 @@ theorem rimAffineOfMat_eqOn_window {site : MixedPhysicalSite Reg L n M}
   change m.frequency z + (-(m.frequency m.center)) = m.frequency (z - m.center)
   rw [map_sub, sub_eq_add_neg]
 
+/-- Open-buffer upgrade of `rimAffineOfMat_eqOn_window`: directly discharges `hPhaseWave`
+in `solve_singleBand_transport_primary_and_mean` via `Ω = target ∩ chart.symm ⁻¹' interior (rim.body s)`! -/
+theorem rimAffineOfMat_eqOn_open_of_window {site : MixedPhysicalSite Reg L n M}
+    (rim : MaterialPhaseCollar site.atlas site.window) (m : FixedGaussianMaterial site)
+    {B : Set X} (hBtgt : B ⊆ (site.chart m.source).target)
+    (hBwin : (site.chart m.source).symm '' B ⊆ site.window m.source) :
+    ∃ Ω : Set X, IsOpen Ω ∧ B ⊆ Ω ∧ Ω ⊆ (site.chart m.source).target ∧
+      EqOn (rimAffineOfMat rim m ∘ ((site.chart m.source).symm : X → M))
+        (GaussianPrimary.phase m.frequency m.center) Ω := by
+  let Ω : Set X := (site.chart m.source).target ∩ (site.chart m.source).symm ⁻¹' interior (rim.body m.source)
+  have opΩ : IsOpen Ω :=
+    (site.chart m.source).symm.continuousOn.isOpen_inter_preimage
+      (site.chart m.source).open_target isOpen_interior
+  refine ⟨Ω, opΩ, fun z hz => ⟨hBtgt hz, rim.protects m.source (hBwin ⟨z, hz, rfl⟩)⟩, inter_subset_left, ?_⟩
+  intro z hz
+  have hRim : (site.chart m.source).symm z ∈ rim.body m.source := interior_subset hz.2
+  have hBody : z ∈ (rim.localAffine site.center site.scale m.source m.frequency (-(m.frequency m.center))).body :=
+    ⟨(site.chart m.source).symm z, hRim, (site.chart m.source).right_inv hz.1⟩
+  have hAg := (rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).agrees
+    ((rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).bodyIn hBody)
+  change (rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).phase
+      ((site.chart m.source).symm z) = m.frequency (z - m.center)
+  rw [hAg]
+  change m.frequency z + (-(m.frequency m.center)) = m.frequency (z - m.center)
+  rw [map_sub, sub_eq_add_neg]
+
 /-- At any observer point `z ∈ (site.chart o).target` with `(site.chart o).symm z ∈ site.window m.source`,
 `rimAffineOfMat rim m ∘ (site.chart o).symm` has the exact local affine germ
 `fun y => m.frequency (m.chart ((site.chart o).symm y) - m.center)`. -/
@@ -1399,6 +1425,7 @@ end TotalizedKeyWitness
 #print axioms transport_nativeGridPalette_band0_card_le
 #print axioms transport_nativeGridPalette_band1_card_le
 #print axioms rimAffineOfMat_eqOn_window
+#print axioms rimAffineOfMat_eqOn_open_of_window
 #print axioms rimAffineOfMat_germ_eq_affine
 #print axioms materialGridCarrierSource_restrict_domain
 #print axioms transport_twoBand_carriers_on_rim_affine

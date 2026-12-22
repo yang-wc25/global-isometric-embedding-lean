@@ -875,12 +875,13 @@ theorem transport_primary_letterAttenuatedVelocityWindow {J : Type*} [Fintype J]
           keyScale (keyOf a) = d ∧
           wave (keyOf a) = (d : ℝ) ^ 2 ∧
           cover.body a ⊆ B.body ∧
-          EqOn (phase (keyOf a) ∘ ((site.chart (cover.source a)).symm : X → M))
-            (GaussianPrimary.phase (U.mark (markP a)).frequency (keyCenter (keyOf a))) B.extension.buffer ∧
-          EqOn (W.weight.realField a ∘ (B.chart.symm : X → M))
-            (mag a • (B.onManifold B.nativeReal ∘ (B.chart.symm : X → M))) B.extension.buffer ∧
-          EqOn (W.weight.imagField a ∘ (B.chart.symm : X → M))
-            (mag a • (B.onManifold B.nativeImag ∘ (B.chart.symm : X → M))) B.extension.buffer)
+          ∃ Ω : Set X, IsOpen Ω ∧ B.body ⊆ Ω ∧ Ω ⊆ B.chart.target ∧
+            EqOn (phase (keyOf a) ∘ ((site.chart (cover.source a)).symm : X → M))
+              (GaussianPrimary.phase (U.mark (markP a)).frequency (keyCenter (keyOf a))) Ω ∧
+            EqOn (W.weight.realField a ∘ (B.chart.symm : X → M))
+              (mag a • (B.onManifold B.nativeReal ∘ (B.chart.symm : X → M))) Ω ∧
+            EqOn (W.weight.imagField a ∘ (B.chart.symm : X → M))
+              (mag a • (B.onManifold B.nativeImag ∘ (B.chart.symm : X → M))) Ω)
         (rate_target : ForcingSeedRate) (τ : ℝ) (C_att : ℝ)
         (hRateCoeff :
           let chart := returnedVelocityChartPrice
@@ -925,12 +926,14 @@ theorem transport_primary_letterAttenuatedVelocityWindow {J : Type*} [Fintype J]
     have hm := hMeta a
     let B := U.material site (cover.source a) (markP a) (keyCenter (keyOf a)) d ρ_cut (fit a) (win a)
     have hpB : p ∈ B.body := hm.2.2.2.1 hp
+    obtain ⟨Ω, opΩ, hBodyΩ, hΩTgt, hPhΩ, hReΩ, hImΩ⟩ := hm.2.2.2.2
     have hJets := hNat site (cover.source a) (markP a) (hMarkMem a) (keyCenter (keyOf a)) d ρ_cut hd1 hρ1
       (fit a) (win a) W.weight a (keyOf a) T (Lₚ.phase (cover.source a)) (Lₚ.wavelength (cover.source a))
+      Ω opΩ hBodyΩ hΩTgt
       (by
         change materialIntegerPhase (W.label a) (Lₚ.phase (cover.source a)) (Lₚ.wavelength (cover.source a)) = _
         rw [hLab a])
-      (hImag a) hm.2.2.1 hm.2.2.2.2.1 (mag a) hm.2.2.2.2.2.1 hm.2.2.2.2.2.2 p hpB
+      (hImag a) hm.2.2.1 hPhΩ (mag a) hReΩ hImΩ p hpB
     have hFreqLe : ‖(U.mark (markP a)).frequency‖ ≤ M_ξ := by
       change ‖InnerProductSpace.toDual ℝ X (markP a).1.2.2‖ ≤ M_ξ
       rw [LinearIsometryEquiv.norm_map]
@@ -954,8 +957,7 @@ theorem transport_primary_letterAttenuatedVelocityWindow {J : Type*} [Fintype J]
       rw [hLhsEq]
       refine div_le_div_of_nonneg_right ?_ hDenPos.le
       exact mul_le_mul (mul_le_mul_of_nonneg_right (hMagBd a) hCpos.le) hFac (by positivity) (by positivity)
-    exact ⟨B.extension.buffer, B.extension.openBuffer, B.extension.bodyIn hpB, B.extension.domainIn,
-      hJets.1.increase hFeeLe, hJets.2.increase hFeeLe⟩
+    exact ⟨Ω, opΩ, hBodyΩ hpB, hΩTgt, hJets.1.increase hFeeLe, hJets.2.increase hFeeLe⟩
   obtain ⟨O, fees, opO, hzO, hOsub, hTab, hPays, hAtt⟩ :=
     primary_attenuated_observed_velocity_of_native_jets site phase wave W cover hMean keyOf hInj hLab
       keyOwner keyCenter keyScale (fun a => (hMeta a).1) hInWin N P_mom d hd1 τ

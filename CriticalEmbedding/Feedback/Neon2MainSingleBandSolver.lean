@@ -501,8 +501,9 @@ theorem solve_singleBand_transport_primary_and_mean
         keyCenter (keyOf ⟨i, a, m, l⟩) = pos ∧
         keyScale (keyOf ⟨i, a, m, l⟩) = d ∧
         wave (keyOf ⟨i, a, m, l⟩) = (d : ℝ) ^ 2 ∧
-        EqOn (phase (keyOf ⟨i, a, m, l⟩) ∘ ((site.chart (owner i)).symm : X → M))
-          (GaussianPrimary.phase (U.mark (markP i a m l)).frequency pos) B.extension.buffer)
+        ∃ Ω : Set X, IsOpen Ω ∧ B.body ⊆ Ω ∧ Ω ⊆ (site.chart (owner i)).target ∧
+          EqOn (phase (keyOf ⟨i, a, m, l⟩) ∘ ((site.chart (owner i)).symm : X → M))
+            (GaussianPrimary.phase (U.mark (markP i a m l)).frequency pos) Ω)
     (countRate : ℝ≥0)
     (hOcc : ∀ b z, z ∈ site.obs b →
       let U := univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
@@ -576,10 +577,14 @@ theorem solve_singleBand_transport_primary_and_mean
         r_step)), Fin L_at
     ∃ (W : Weight) (cover : MixedPrimaryCover live W)
       (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid site phase wave r_stage m_grade
-        rawRates rawCost W V_aux Z_aux 0),
+        rawRates rawCost W V_aux Z_aux 0)
+      (eW : Fin W.weight.count ≃ Idx),
       W.weight.mean = 0 ∧
       (∀ u, ContMDiff IM IY ∞ (W.weight.imagField u)) ∧
-      (∀ u, ∃ idx : Idx, W.label u = Finsupp.single (keyOf idx) 1 ∧ cover.primary u = keyOf idx) ∧
+      (∀ u, W.label u = Finsupp.single (keyOf (eW u)) 1 ∧ cover.primary u = keyOf (eW u) ∧
+        cover.source u = owner (eW u).1 ∧
+        cover.body u = primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
+          (physicalLatticeSite (r_step : ℝ) (eW u).2.2.1.val) d) ∧
       cover.countRate = countRate ∧ cover.loss = loss_cov ∧
       (∀ b z, z ∈ site.obs b →
         Nonempty (QuarticWeightPrices 0 (0 : Tensor) W.weight site.reference (site.chart b) z m_prim
@@ -867,7 +872,10 @@ theorem solve_singleBand_transport_primary_and_mean
         rw [hCard]; exact hOcc b z hz)
       (fun u => hMagAmpBd _ _ _ _) S_ord buffer_eff E_str
       (fun u => hProj _ _ _ _) (fun _ => hRatio) hVelAbsorb hErrAbsorb
-  refine ⟨W, cover, md, hMean0, hImagSm, fun u => ⟨idxOf u, hLabEq u, hCovPrim u⟩,
+  let eW : Fin W.weight.count ≃ Idx := (finCongr hCnt).trans eIdx.symm
+  have heW (u : Fin W.weight.count) : eW u = idxOf u := rfl
+  refine ⟨W, cover, md, eW, hMean0, hImagSm,
+    fun u => ⟨hLabEq u, hCovPrim u, hCovSrc u, hCovBody u⟩,
     hCovRate, hCovLoss, hStage0Q, hStage0M, hMean0Hi, ?_⟩
   -- 6. Arbitrary-`(N_att, P_mom)` `LetterAttenuatedVelocityWindow`
   intro N_att P_mom rate_target C_att hCoeff hLoss hAtt key b z hz
@@ -886,36 +894,30 @@ theorem solve_singleBand_transport_primary_and_mean
   have hPW := hPhaseWave (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2
   have hSrc : cover.source u = owner (idxOf u).1 := hCovSrc u
   have hCtr : keyCenter (keyOf (idxOf u)) = physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val := hPW.2.1
-  refine ⟨hPW.1.trans hSrc.symm, hPW.2.2.1, hPW.2.2.2.1, ?_, ?_, ?_, ?_⟩
-  · rw [hCovBody u]
-    have hEqB : U.material site (cover.source u) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-        (keyCenter (keyOf (idxOf u))) d ρ_cut
-        (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact fit _ _ _ _)
-        (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact win _ _ _ _) =
-        U.material site (owner (idxOf u).1) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-          (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) d ρ_cut (fit _ _ _ _) (win _ _ _ _) := by
-      generalize_proofs _ _
-      cases hSrc; cases hCtr; rfl
-    rw [hEqB]
-  · intro x hx
-    have hEqB : U.material site (cover.source u) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-        (keyCenter (keyOf (idxOf u))) d ρ_cut
-        (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact fit _ _ _ _)
-        (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact win _ _ _ _) =
-        U.material site (owner (idxOf u).1) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
-          (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) d ρ_cut (fit _ _ _ _) (win _ _ _ _) := by
-      generalize_proofs _ _
-      cases hSrc; cases hCtr; rfl
-    have hx' : x ∈ (U.material site (owner (idxOf u).1) _ _ d ρ_cut (fit _ _ _ _) (win _ _ _ _)).extension.buffer :=
-      hEqB ▸ hx
-    have h1 := hPW.2.2.2.2 hx'
-    cases hSrc; cases hCtr; exact h1
+  obtain ⟨Ω, opΩ, hBodyΩ, hΩTgt, hPhΩ⟩ := hPW.2.2.2.2
+  have hBeq : U.material site (cover.source u) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
+      (keyCenter (keyOf (idxOf u))) d ρ_cut
+      (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact fit _ _ _ _)
+      (by rw [hCovSrc u, (hPhaseWave _ _ _ _).2.1]; exact win _ _ _ _) =
+      U.material site (owner (idxOf u).1) (markP (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2)
+        (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) d ρ_cut (fit _ _ _ _) (win _ _ _ _) := by
+    generalize_proofs p1 p2
+    revert p1 p2 hSrc hCtr
+    generalize cover.source u = s'
+    generalize keyCenter (keyOf (idxOf u)) = c'
+    rintro p1 p2 rfl rfl
+    rfl
+  refine ⟨hPW.1.trans hSrc.symm, hPW.2.2.1, hPW.2.2.2.1, ?_, Ω, opΩ, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [hCovBody u, hBeq]; exact Subset.rfl
+  · rw [hBeq]; exact hBodyΩ
+  · rw [hBeq]; exact hΩTgt
+  · rw [hSrc, hCtr]; exact hPhΩ
   · intro x _
-    rw [hRealEq u]
-    cases hSrc; cases hCtr; rfl
+    change W.weight.realField u _ = _
+    rw [hBeq, hRealEq u]; rfl
   · intro x _
-    rw [hImagEq u]
-    cases hSrc; cases hCtr; rfl
+    change W.weight.imagField u _ = _
+    rw [hBeq, hImagEq u]; rfl
 
 end SingleBandTransportSolver
 
