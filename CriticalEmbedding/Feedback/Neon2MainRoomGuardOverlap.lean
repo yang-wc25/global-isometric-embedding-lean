@@ -361,7 +361,11 @@ private theorem smallMaterialPhysicalBump_observer_prices (J : ℕ) (A : ℝ) (o
     have hnear : field =ᶠ[𝓝 z] 0 :=
       (observer.symm.continuousOn.continuousAt (observer.open_target.mem_nhds (inside hz))).tendsto.eventually zero
     have jet : iteratedFDeriv ℝ k field z = 0 := by
-      simpa only [iteratedFDeriv_zero, Pi.zero_apply] using (hnear.iteratedFDeriv ℝ k).eq_of_nhds
+      rcases eq_or_ne k 0 with rfl | hk0
+      · ext; exact hnear.eq_of_nhds
+      · rw [(hnear.iteratedFDeriv ℝ k).eq_of_nhds,
+          show (0 : Model → ℝ) = fun _ => (0 : ℝ) from rfl,
+          iteratedFDeriv_const_of_ne hk0, Pi.zero_apply]
     rw [jet, norm_zero, mul_zero]
     exact positive.le
 
@@ -571,7 +575,7 @@ theorem smallMaterialBump_partition_and_guard_prices
     have hMem : y ∈ tsupport (sb i) := by rw [← hPartTsupp i]; exact subset_tsupport _ hne
     obtain ⟨z, hz, rfl⟩ := smallMaterialPhysicalBump_tsupport (chartOf i) (cOf i) w (hBuf3 i) hMem
     have hg1 : guard i z = 1 := hgOne i z hz
-    exact hy ⟨z, subset_tsupport (guard i) (by rw [hg1]; exact one_ne_zero), rfl⟩
+    exact hy ⟨z, subset_tsupport (guard i) (by simp only [Function.mem_support, hg1, ne_eq, one_ne_zero, not_false_eq_true]), rfl⟩
   · have hSub : Finset.univ.filter (fun i : ↥E₀.labels =>
         x ∈ closure ((chartOf i).symm '' (Q_cut i ∪ tsupport (guard i)))) ⊆
         Finset.univ.filter (fun i : ↥E₀.labels =>

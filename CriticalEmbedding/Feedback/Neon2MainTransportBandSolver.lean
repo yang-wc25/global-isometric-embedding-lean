@@ -136,12 +136,12 @@ theorem exists_rescaled_guard_bump (n N : ℕ) {r₁ r₂ : ℝ} (_hr₁ : 0 < r
   let guard : E n → ℝ := ψ ∘ A_aff
   have hAffSm : ContDiff ℝ ∞ A_aff := (contDiff_id.sub contDiff_const).const_smul _
   have hSm : ContDiff ℝ ∞ guard := hψSm.comp hAffSm
-  have hHomeo : Homeomorph (E n) (E n) :=
+  let hHomeo : Homeomorph (E n) (E n) :=
     (Homeomorph.smulOfNeZero (w : ℝ)⁻¹ (inv_ne_zero w.property.ne')).trans
       (Homeomorph.addRight (-((w : ℝ)⁻¹ • center)))
   have hAeq : A_aff = hHomeo := by
     funext x
-    dsimp only [A_aff, hHomeo, Homeomorph.trans_apply, Homeomorph.smulOfNeZero_apply, Homeomorph.addRight_apply]
+    change (w : ℝ)⁻¹ • (x - center) = (w : ℝ)⁻¹ • x + -((w : ℝ)⁻¹ • center)
     rw [smul_sub, sub_eq_add_neg]
   have hSuppEq : tsupport guard = A_aff ⁻¹' tsupport ψ := by
     rw [show guard = ψ ∘ hHomeo by rw [← hAeq]]
@@ -249,7 +249,13 @@ instance symTensorSubmodule_addCommGroup {n : ℕ} {M : Type*}
     change a.1 x u v - b.1 x u v = a.1 x v u - b.1 x v u
     rw [a.2 x u v, b.2 x u v]⟩
   sub_eq_add_neg a b := by apply Subtype.ext; exact sub_eq_add_neg a.1 b.1
-  zsmul := zsmulRec
+  zsmul z a := ⟨z • a.1, fun x u v => by
+    have h : ∀ w₁ w₂, (z • a.1) x w₁ w₂ = (z : ℝ) * a.1 x w₁ w₂ := fun w₁ w₂ => by
+      rw [zsmul_eq_smul_cast ℝ z a.1]; rfl
+    rw [h u v, h v u, a.2 x u v]⟩
+  zsmul_zero' a := Subtype.ext (SubNegMonoid.zsmul_zero' a.1)
+  zsmul_succ' k a := Subtype.ext (SubNegMonoid.zsmul_succ' k a.1)
+  zsmul_neg' k a := Subtype.ext (SubNegMonoid.zsmul_neg' k a.1)
   neg_add_cancel a := by apply Subtype.ext; exact neg_add_cancel a.1
 
 /-- Submodule of globally smooth `R_idx`-indexed normal displacement families. -/
@@ -270,11 +276,22 @@ instance smoothMeanSubmodule_addCommGroup {n : ℕ} {M R_idx : Type*}
   neg a := ⟨-a.1, fun i =>
     (show ContDiff ℝ ∞ (fun v : E (criticalDim n) => -v) from
       contDiff_id.neg).contMDiff.comp (a.2 i)⟩
-  sub a b := ⟨a.1 - b.1, fun i =>
-    (show ContDiff ℝ ∞ (fun p : E (criticalDim n) × E (criticalDim n) => p.1 - p.2) from
-      contDiff_fst.sub contDiff_snd).contMDiff.comp ((a.2 i).prodMk (b.2 i))⟩
+  sub a b := ⟨a.1 - b.1, fun i => by
+    have hEq : (a.1 - b.1) i = a.1 i + (fun x => -(b.1 i x)) := by
+      funext x; exact sub_eq_add_neg _ _
+    rw [hEq]
+    exact (a.2 i).add ((show ContDiff ℝ ∞ (fun v : E (criticalDim n) => -v) from
+      contDiff_id.neg).contMDiff.comp (b.2 i))⟩
   sub_eq_add_neg a b := by apply Subtype.ext; exact sub_eq_add_neg a.1 b.1
-  zsmul := zsmulRec
+  zsmul z a := ⟨z • a.1, fun i => by
+    have hEq : (z • a.1) i = (fun v : E (criticalDim n) => (z : ℝ) • v) ∘ (a.1 i) := by
+      funext x; exact zsmul_eq_smul_cast ℝ z (a.1 i x)
+    rw [hEq]
+    exact (show ContDiff ℝ ∞ (fun v : E (criticalDim n) => (z : ℝ) • v) from
+      contDiff_id.const_smul (z : ℝ)).contMDiff.comp (a.2 i)⟩
+  zsmul_zero' a := Subtype.ext (SubNegMonoid.zsmul_zero' a.1)
+  zsmul_succ' k a := Subtype.ext (SubNegMonoid.zsmul_succ' k a.1)
+  zsmul_neg' k a := Subtype.ext (SubNegMonoid.zsmul_neg' k a.1)
   neg_add_cancel a := by apply Subtype.ext; exact neg_add_cancel a.1
 
 private theorem site_smooth_G (site : MixedPhysicalSite Reg «ι» n M) :
@@ -309,7 +326,7 @@ theorem symRoomChartFormLift_add (e : OpenPartialHomeomorph M X) (W₁ W₂ : X 
       (fun x u v => congrArg₂ (· + ·) (h₁ x u v) (h₂ x u v)) =
     symRoomChartFormLift e W₁ h₁ + symRoomChartFormLift e W₂ h₂ := by
   apply Subtype.ext; funext x; ext u v
-  rw [Submodule.coe_add]
+  rw [Submodule.coe_add, Pi.add_apply, LinearMap.add_apply, LinearMap.add_apply]
   dsimp only [symRoomChartFormLift, room_chartForm_lift_tensorSection]
   split_ifs
   · rfl
@@ -562,7 +579,8 @@ private lemma linearStrain_eq_zero_of_notMem_tsupport
   have hZ : f =ᶠ[𝓝 y] (fun _ : M => (0 : Y)) := notMem_tsupport_iff_eventuallyEq.mp hy
   have hDer : actualVelocity (I := IM) f y = 0 := by
     dsimp only [actualVelocity]
-    rw [hZ.mfderiv_eq, mfderiv_const, ContinuousLinearMap.comp_zero]
+    rw [hZ.mfderiv_eq, mfderiv_const]
+    ext w; simp
   ext u v
   change σ⁻¹ * (inner ℝ (actualVelocity (I := IM) F y u) (actualVelocity (I := IM) f y v) +
                 inner ℝ (actualVelocity (I := IM) f y u) (actualVelocity (I := IM) F y v)) = 0
@@ -896,6 +914,16 @@ private theorem depth0_solve_exact
       · rfl
     rw [hp0, zero_smul, hV0, hL0, add_zero]
 
+private theorem forcingJet_clm_apply {n : ℕ} {V W : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W]
+    {j : ℕ} {w : {s : ℝ // 0 < s}} {O : Set (E n)} (opO : IsOpen O)
+    {F : E n → V →L[ℝ] W} {g : E n → V} {B_F B_g : ℝ}
+    (hF : ForcingJet j w O O F B_F) (hg : ForcingJet j w O O g B_g) :
+    ForcingJet j w O O (fun x => F x (g x)) ((2 : ℝ) ^ j * B_F * B_g) :=
+  ForcingJet.bilinear opO Subset.rfl (ContinuousLinearMap.id ℝ (V →L[ℝ] W))
+    ContinuousLinearMap.norm_id_le hF hg
+
 private theorem depth0_solve_scalar_jet
     {O : Set X} (opO : IsOpen O) (w : Pos) (J_max j : ℕ) (hj : j ≤ J_max)
     {partF : X → ℝ} (B_p : ℝ) (hBp0 : 0 ≤ B_p)
@@ -910,9 +938,7 @@ private theorem depth0_solve_scalar_jet
     ⟨hpSm, hpSm.of_le (by simp), hBp0, fun k hk x hx => hpJet.2 k (hk.trans hj) x hx⟩
   have hgJ : ForcingJet j w O O gramF C_gram :=
     ⟨hgSm, hgSm.of_le (by simp), hCgram, fun k hk x hx => hgJet.2 k (hk.trans hj) x hx⟩
-  have hBil := ForcingJet.bilinear opO Subset.rfl
-    (ContinuousLinearMap.id ℝ (StrongDual ℝ S₀ →L[ℝ] ℝ)) ContinuousLinearMap.norm_id_le
-    hgJ hHjet
+  have hBil := forcingJet_clm_apply opO hgJ hHjet
   have hProd := ForcingJet.product opO Subset.rfl hpJ hBil
   refine (hProd.increase ?_).budget.2
   have hPowLe : (2 : ℝ) ^ j * (2 : ℝ) ^ j ≤ (2 : ℝ) ^ (2 * J_max) := by
@@ -946,9 +972,7 @@ private theorem depth0_solve_forcing_jet
     ⟨hpSm, hpSm.of_le (by simp), hBp0, fun k hk x hx => hpJet.2 k (hk.trans hj) x hx⟩
   have hrJ : ForcingJet j w O O respF C_resp :=
     ⟨hrSm, hrSm.of_le (by simp), hCresp, fun k hk x hx => hrJet.2 k (hk.trans hj) x hx⟩
-  have hWfj := ForcingJet.bilinear opO Subset.rfl
-    (ContinuousLinearMap.id ℝ (StrongDual ℝ S₀ →L[ℝ] StrongDual ℝ S₀)) ContinuousLinearMap.norm_id_le
-    hrJ hHjet
+  have hWfj := forcingJet_clm_apply opO hrJ hHjet
   have hReadFJ := ForcingJet.linear opO Subset.rfl (normalMeanStressReader D_at.stress) hWfj
   have hProd := ForcingJet.product opO Subset.rfl hpJ hReadFJ
   have hEqOn : EqOn (RealizedNormalMean.signedForm H_solve)
@@ -1302,6 +1326,109 @@ def sourcePrices_transfer_of_eq {k J : ℕ} {F : M → Y} {e : OpenPartialHomeom
     rw [hDom, hFrame] at h1
     exact h1
 
+private theorem transport_neumann_R_cont_jet
+    (site : MixedPhysicalSite Reg «ι» n M)
+    (owner : R_idx → «ι») (count : R_idx → ℕ)
+    (guard : R_idx → X → ℝ)
+    (hgWin : ∀ i, closure ((site.chart (owner i)).symm '' tsupport (guard i)) ⊆ site.window (owner i))
+    (Φ₀_chart Φ_cut_chart : ∀ i : R_idx, (Fin (count i) → X → ℝ) → X → ChartForm X)
+    (hΦ₀Symm : ∀ i s_i x u v, Φ₀_chart i s_i x u v = Φ₀_chart i s_i x v u)
+    (hΦcutSymm : ∀ i s_i x u v, Φ_cut_chart i s_i x u v = Φ_cut_chart i s_i x v u)
+    (Q_cut : R_idx → Set X)
+    (hQwin : ∀ i, closure ((site.chart (owner i)).symm '' Q_cut i) ⊆ site.window (owner i))
+    (s : ∀ i : R_idx, Fin (count i) → X → ℝ)
+    (hΦ₀Sm : ∀ i, ContDiffOn ℝ ∞ (Φ₀_chart i (s i)) (site.chart (owner i)).target)
+    (hΦ₀Supp : ∀ i, tsupport (Φ₀_chart i (s i)) ⊆ tsupport (guard i))
+    (hΦcutSm : ∀ i, ContDiffOn ℝ ∞ (Φ_cut_chart i (s i)) (site.chart (owner i)).target)
+    (hΦcutSupp : ∀ i, tsupport (Φ_cut_chart i (s i)) ⊆ Q_cut i)
+    (w : Pos) (j : ℕ) (C_room θ B_s : ℝ) (hCroom : 0 ≤ C_room) (hθ : 0 ≤ θ) (hBs : 0 ≤ B_s)
+    (hDiff : ∀ i, WeightedJetBound j w (site.chart (owner i)).target
+      (fun x => Φ_cut_chart i (s i) x - Φ₀_chart i (s i) x) (C_room * θ * B_s))
+    (C_ov : ℝ) (hCov : 0 ≤ C_ov)
+    (hOverlapPrice : ∀ (src b : «ι») (T : Tensor),
+      ContDiffOn ℝ ∞ (chartTensorField (site.chart src) T) (site.chart src).target →
+      closure {x : M | T x ≠ 0} ⊆ site.window src →
+      ∀ (L : ℝ), WeightedJetBound j w (site.chart src).target (chartTensorField (site.chart src) T) L →
+      WeightedJetBound j w (site.obs b) (chartTensorField (site.chart b) T) (C_ov * L))
+    (overlap_cut : ℕ)
+    (hOverlapCut : ∀ x : M,
+      (Finset.univ.filter (fun i : R_idx =>
+        x ∈ closure ((site.chart (owner i)).symm '' (Q_cut i ∪ tsupport (guard i))))).card ≤ overlap_cut) :
+    let Φ_cut_s : symTensorSubmodule n M :=
+      ∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ_cut_chart i (s i)) (hΦcutSymm i (s i))
+    let Φ₀_s : symTensorSubmodule n M :=
+      ∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ₀_chart i (s i)) (hΦ₀Symm i (s i))
+    ∀ b : «ι», WeightedJetBound j w (site.obs b)
+      (chartTensorField (site.chart b) (Φ_cut_s - Φ₀_s).val)
+      (((overlap_cut : ℝ) * C_ov * C_room) * θ * B_s) := by
+  classical
+  intro Φ_cut_s Φ₀_s
+  have hChartAtlas (i : R_idx) : site.chart (owner i) ∈ IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart (owner i)) _ _
+  let W_diff (i : R_idx) : X → ChartForm X := fun x => Φ_cut_chart i (s i) x - Φ₀_chart i (s i) x
+  let T_diff (i : R_idx) : Tensor := room_chartForm_lift_tensorSection (site.chart (owner i)) (W_diff i)
+  let S_diff (i : R_idx) : Set M := closure ((site.chart (owner i)).symm '' (Q_cut i ∪ tsupport (guard i)))
+  have hSwin (i : R_idx) : S_diff i ⊆ site.window (owner i) := by
+    dsimp only [S_diff]; rw [Set.image_union, closure_union]
+    exact Set.union_subset (hQwin i) (hgWin i)
+  have hWsupp (i : R_idx) : tsupport (W_diff i) ⊆ Q_cut i ∪ tsupport (guard i) := by
+    refine (closure_minimal ?_ ((isClosed_tsupport _).union (isClosed_tsupport _))).trans
+      (Set.union_subset_union (hΦcutSupp i) (hΦ₀Supp i))
+    intro x hx; by_contra hNot; apply hx
+    have h1 : Φ_cut_chart i (s i) x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hNot (Or.inl h))
+    have h2 : Φ₀_chart i (s i) x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hNot (Or.inr h))
+    dsimp only [W_diff]; rw [h1, h2, sub_self]
+  have hWsm (i : R_idx) : ContDiffOn ℝ ∞ (W_diff i) (site.chart (owner i)).target :=
+    (hΦcutSm i).sub (hΦ₀Sm i)
+  have hTspec (i : R_idx) := room_chartForm_lift_tensorSection_spec (site.chart (owner i)) (hChartAtlas i)
+    (W_diff i) (hWsm i) (hWsupp i) ((hSwin i).trans (site.inside (owner i)))
+  have hTsm (i : R_idx) (b : «ι») :
+      ContDiffOn ℝ ∞ (chartTensorField (site.chart b) (T_diff i)) (site.chart b).target :=
+    room_chartForm_lift_tensorSection_contDiffOn_any (site.chart (owner i)) (site.chart b)
+      (hChartAtlas i) (nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _)
+      (W_diff i) (hWsm i) (hWsupp i) ((hSwin i).trans (site.inside (owner i)))
+  have hObsEach (i : R_idx) (b : «ι») :
+      WeightedJetBound j w (site.obs b) (chartTensorField (site.chart b) (T_diff i)) (C_ov * (C_room * θ * B_s)) := by
+    have hSrcJet : WeightedJetBound j w (site.chart (owner i)).target
+        (chartTensorField (site.chart (owner i)) (T_diff i)) (C_room * θ * B_s) := by
+      have hD := hDiff i
+      refine ⟨hD.1, fun k hk z hz => ?_⟩
+      have hEq : chartTensorField (site.chart (owner i)) (T_diff i) =ᶠ[𝓝 z] W_diff i :=
+        Filter.eventually_of_mem ((site.chart (owner i)).open_target.mem_nhds hz) (hTspec i).2.2
+      rw [(hEq.iteratedFDeriv ℝ k).eq_of_nhds]
+      exact hD.2 k hk z hz
+    exact hOverlapPrice (owner i) b (T_diff i) (hTspec i).2.1 ((hTspec i).1.trans (hSwin i))
+      (C_room * θ * B_s) hSrcJet
+  have hRval : (Φ_cut_s - Φ₀_s).val = ∑ i : R_idx, T_diff i := by
+    have hVal1 : Φ_cut_s.val = ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ_cut_chart i (s i)) := by
+      change ((∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ_cut_chart i (s i)) (hΦcutSymm i (s i)) : symTensorSubmodule n M) : Tensor) = _
+      rw [AddSubmonoidClass.coe_finsetSum]; rfl
+    have hVal2 : Φ₀_s.val = ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ₀_chart i (s i)) := by
+      change ((∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ₀_chart i (s i)) (hΦ₀Symm i (s i)) : symTensorSubmodule n M) : Tensor) = _
+      rw [AddSubmonoidClass.coe_finsetSum]; rfl
+    funext y; ext u v
+    have hSum1 : Φ_cut_s.val y u v =
+        ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ_cut_chart i (s i)) y u v := by
+      rw [hVal1]; exact tensorSection_sum_apply Finset.univ _ y u v
+    have hSum2 : Φ₀_s.val y u v =
+        ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ₀_chart i (s i)) y u v := by
+      rw [hVal2]; exact tensorSection_sum_apply Finset.univ _ y u v
+    change Φ_cut_s.val y u v - Φ₀_s.val y u v = (∑ i : R_idx, T_diff i) y u v
+    rw [hSum1, hSum2, tensorSection_sum_apply Finset.univ T_diff y u v, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    dsimp only [T_diff, W_diff, room_chartForm_lift_tensorSection]
+    split_ifs
+    · rfl
+    · change (0 : ℝ) - 0 = 0; ring
+  have hTot := multiRoom_window_tensor_overlap_bound site T_diff S_diff
+    (fun _ => isClosed_closure) (fun i => (hTspec i).1) hTsm j w
+    C_ov (C_room * θ * B_s) hCov (by positivity) hObsEach overlap_cut hOverlapCut
+  intro b
+  rw [hRval]
+  have hEqC : (overlap_cut : ℝ) * (C_ov * (C_room * θ * B_s)) = ((overlap_cut : ℝ) * C_ov * C_room) * θ * B_s := by ring
+  rw [← hEqC]
+  exact hTot b
+
 /-- **Multi-Chart Guarded Transport Neumann Closure (`manifold_transport_neumann_closure`)**:
 Wires `manifold_depth0_solve_pack` + any per-room symmetric additive continuum transport operator
 `Φ_cut_chart` into `manifold_guarded_neumann_solve`, producing:
@@ -1492,9 +1619,12 @@ theorem manifold_transport_neumann_closure
   have hR_add (s₁ s₂ : ∀ i : R_idx, Fin (count i) → X → ℝ)
       (hs₁ : ∀ i a, ContDiffOn ℝ ∞ (s₁ i a) (O i)) (hs₂ : ∀ i a, ContDiffOn ℝ ∞ (s₂ i a) (O i)) :
       R_cont (fun i a x => s₁ i a x + s₂ i a x) = R_cont s₁ + R_cont s₂ := by
-    dsimp only [R_cont]; rw [hΦcut_add s₁ s₂ hs₁ hs₂, hΦ_add]; abel
+    dsimp only [R_cont]
+    rw [hΦcut_add s₁ s₂ hs₁ hs₂, show Φ₀ (fun i a x => s₁ i a x + s₂ i a x) = Φ₀ s₁ + Φ₀ s₂ from hΦ_add s₁ s₂]
+    abel
   have hR_zero : R_cont (fun _ _ _ => 0) = 0 := by
-    dsimp only [R_cont]; rw [hΦcut_zero, hΦ_zero, sub_self]
+    dsimp only [R_cont]
+    rw [hΦcut_zero, show Φ₀ (fun _ _ _ => 0) = 0 from hΦ_zero, sub_self]
   have hΦ₀_sm (i : R_idx) (s_i : Fin (count i) → X → ℝ) (hs : ∀ a, ContDiffOn ℝ ∞ (s_i a) (O i)) :
       ContDiffOn ℝ ∞ (Φ₀_chart i s_i) (site.chart (owner i)).target := by
     intro x _
@@ -1564,83 +1694,29 @@ theorem manifold_transport_neumann_closure
   have hRJet (j : ℕ) (hj : j ≤ J_out + K) (s : ∀ i : R_idx, Fin (count i) → X → ℝ)
       (B_s : ℝ) (hBs : 0 ≤ B_s) (hs : ∀ i a, ContDiffOn ℝ ∞ (s i a) (O i))
       (hsJet : ∀ i a, WeightedJetBound (j + 1) w (O i) (s i a) B_s) :
-      BoundS j (C_R * θ * B_s) (R_cont s) := by
-    refine ⟨hRSmooth s hs, ?_⟩
-    let W_diff (i : R_idx) : X → ChartForm X := fun x => Φ_cut_chart i (s i) x - Φ₀_chart i (s i) x
-    let T_diff (i : R_idx) : Tensor := room_chartForm_lift_tensorSection (site.chart (owner i)) (W_diff i)
-    let S_diff (i : R_idx) : Set M := closure ((site.chart (owner i)).symm '' (Q_cut i ∪ tsupport (guard i)))
-    have hSwin (i : R_idx) : S_diff i ⊆ site.window (owner i) := by
-      dsimp only [S_diff]
-      rw [Set.image_union, closure_union]
-      exact Set.union_subset (hQwin i) (hgWin i)
-    have hWsupp (i : R_idx) : tsupport (W_diff i) ⊆ Q_cut i ∪ tsupport (guard i) := by
-      refine (closure_minimal ?_ ((isClosed_tsupport _).union (isClosed_tsupport _))).trans
-        (Set.union_subset_union (hΦcutSupp i (s i) (hs i)) (hΦ₀_supp i (s i)))
-      intro x hx
-      by_contra hNot
-      apply hx
-      have h1 : Φ_cut_chart i (s i) x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hNot (Or.inl h))
-      have h2 : Φ₀_chart i (s i) x = 0 := image_eq_zero_of_notMem_tsupport (fun h => hNot (Or.inr h))
-      dsimp only [W_diff]; rw [h1, h2, sub_self]
-    have hWsm (i : R_idx) : ContDiffOn ℝ ∞ (W_diff i) (site.chart (owner i)).target :=
-      (hΦcutSm i (s i) (hs i)).sub (hΦ₀_sm i (s i) (hs i))
-    have hTspec (i : R_idx) := room_chartForm_lift_tensorSection_spec (site.chart (owner i)) (hChartAtlas i)
-      (W_diff i) (hWsm i) (hWsupp i) ((hSwin i).trans (site.inside (owner i)))
-    have hTsm (i : R_idx) (b : «ι») :
-        ContDiffOn ℝ ∞ (chartTensorField (site.chart b) (T_diff i)) (site.chart b).target :=
-      room_chartForm_lift_tensorSection_contDiffOn_any (site.chart (owner i)) (site.chart b)
-        (hChartAtlas i) (nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _)
-        (W_diff i) (hWsm i) (hWsupp i) ((hSwin i).trans (site.inside (owner i)))
-    have hObsEach (i : R_idx) (b : «ι») :
-        WeightedJetBound j w (site.obs b) (chartTensorField (site.chart b) (T_diff i)) (C_ov * (C_room * θ * B_s)) := by
-      have hSrcJet : WeightedJetBound j w (site.chart (owner i)).target
-          (chartTensorField (site.chart (owner i)) (T_diff i)) (C_room * θ * B_s) := by
-        have hD := hΦcutDiff i j hj (s i) B_s hBs (hs i) (hsJet i)
-        refine ⟨hD.1, fun k hk z hz => ?_⟩
-        have hEq : chartTensorField (site.chart (owner i)) (T_diff i) =ᶠ[𝓝 z] W_diff i :=
-          Filter.eventually_of_mem ((site.chart (owner i)).open_target.mem_nhds hz) (hTspec i).2.2
-        rw [(hEq.iteratedFDeriv ℝ k).eq_of_nhds]
-        exact hD.2 k hk z hz
-      exact hOverlapPrice_j j hj (owner i) b (T_diff i) (hTspec i).2.1 ((hTspec i).1.trans (hSwin i))
-        (C_room * θ * B_s) hSrcJet
-    have hRval : (R_cont s).val = ∑ i : R_idx, T_diff i := by
-      have hVal1 : (Φ_cut s).val = ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ_cut_chart i (s i)) := by
-        change ((∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ_cut_chart i (s i)) (hΦcutSymm i (s i)) : symTensorSubmodule n M) : Tensor) = _
-        rw [AddSubmonoidClass.coe_finsetSum]; rfl
-      have hVal2 : (Φ₀ s).val = ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ₀_chart i (s i)) := by
-        change ((∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ₀_chart i (s i)) _ : symTensorSubmodule n M) : Tensor) = _
-        rw [AddSubmonoidClass.coe_finsetSum]; rfl
-      funext y; ext u v
-      have hSum1 : (Φ_cut s).val y u v =
-          ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ_cut_chart i (s i)) y u v := by
-        rw [hVal1]; exact tensorSection_sum_apply Finset.univ _ y u v
-      have hSum2 : (Φ₀ s).val y u v =
-          ∑ i : R_idx, room_chartForm_lift_tensorSection (site.chart (owner i)) (Φ₀_chart i (s i)) y u v := by
-        rw [hVal2]; exact tensorSection_sum_apply Finset.univ _ y u v
-      change (Φ_cut s).val y u v - (Φ₀ s).val y u v = (∑ i : R_idx, T_diff i) y u v
-      rw [hSum1, hSum2, tensorSection_sum_apply Finset.univ T_diff y u v, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      dsimp only [T_diff, W_diff, room_chartForm_lift_tensorSection]
-      split_ifs
-      · rfl
-      · change (0 : ℝ) - 0 = 0; ring
-    have hTot := multiRoom_window_tensor_overlap_bound site T_diff S_diff
-      (fun _ => isClosed_closure) (fun i => (hTspec i).1) hTsm j w
-      C_ov (C_room * θ * B_s) hCov (by positivity) hObsEach overlap_cut hOverlapCut
-    intro b
-    rw [hRval]
-    have hEqC : (overlap_cut : ℝ) * (C_ov * (C_room * θ * B_s)) = C_R * θ * B_s := by
-      dsimp only [C_R]; ring
-    rw [← hEqC]
-    exact hTot b
+      BoundS j (C_R * θ * B_s) (R_cont s) :=
+    ⟨hRSmooth s hs,
+      transport_neumann_R_cont_jet site owner count guard hgWin Φ₀_chart Φ_cut_chart
+        (fun i s_i x u v => by
+          dsimp only [Φ₀_chart]; simp only [smul_apply, _root_.sum_apply, smul_eq_mul]
+          congr 1; refine Finset.sum_congr rfl fun a _ => ?_; congr 1
+          change (raw i x).1 a ((D_at i).stress.symm (symmetricSquareProduct X u v)) =
+                 (raw i x).1 a ((D_at i).stress.symm (symmetricSquareProduct X v u))
+          rw [symmetricSquareProduct_comm X u v])
+        hΦcutSymm Q_cut hQwin s
+        (fun i => hΦ₀_sm i (s i) (hs i)) (fun i => hΦ₀_supp i (s i))
+        (fun i => hΦcutSm i (s i) (hs i)) (fun i => hΦcutSupp i (s i) (hs i))
+        w j C_room θ B_s hCroom hθ hBs
+        (fun i => hΦcutDiff i j hj (s i) B_s hBs (hs i) (hsJet i))
+        C_ov hCov (hOverlapPrice_j j hj) overlap_cut hOverlapCut⟩
   -- Invoke `manifold_guarded_neumann_solve` with `BoundS`
   let M_base : smoothMeanSubmodule n M R_idx := ⟨fun i => (V_base i).field, fun i => (V_base i).smooth⟩
   let s_base : ∀ i : R_idx, Fin (count i) → X → ℝ := fun i a x => C_scale * roomPosWeight (raw i x) a
-  have hSmT_neg : ∀ {T : symTensorSubmodule n M}, SmoothT T → SmoothT (-T) := fun hSm b => by
+  have hSmT_neg : ∀ {T : symTensorSubmodule n M}, SmoothT T → SmoothT (-T) := fun {T} hSm b => by
     change ContDiffOn ℝ ∞ (chartTensorField (site.chart b) (-T.val)) (site.chart b).target
     rw [chartTensorField_neg]; exact (hSm b).neg
   have hSmT_add : ∀ {T₁ T₂ : symTensorSubmodule n M}, SmoothT T₁ → SmoothT T₂ → SmoothT (T₁ + T₂) :=
-    fun h1 h2 b => by
+    fun {T₁ T₂} h1 h2 b => by
       change ContDiffOn ℝ ∞ (chartTensorField (site.chart b) (T₁.val + T₂.val)) (site.chart b).target
       rw [chartTensorField_add]; exact (h1 b).add (h2 b)
   have hBoundS_mono_j : ∀ {j₁ j₂ : ℕ} {B : ℝ} {T : symTensorSubmodule n M},
@@ -1650,7 +1726,7 @@ theorem manifold_transport_neumann_closure
       B₁ ≤ B₂ → BoundS j B₁ T → BoundS j B₂ T :=
     fun h12 hB => ⟨hB.1, fun b => ⟨(hB.2 b).1.trans h12, fun k hk z hz => ((hB.2 b).2 k hk z hz).trans h12⟩⟩
   have hBoundS_neg : ∀ {j : ℕ} {B : ℝ} {T : symTensorSubmodule n M}, BoundS j B T → BoundS j B (-T) :=
-    fun hB => ⟨hSmT_neg hB.1, fun b => by
+    fun {j B T} hB => ⟨hSmT_neg hB.1, fun b => by
       change WeightedJetBound j w (site.obs b) (chartTensorField (site.chart b) (-T.val)) B
       rw [chartTensorField_neg]
       refine ⟨(hB.2 b).1, fun k hk z hz => ?_⟩
@@ -1658,7 +1734,7 @@ theorem manifold_transport_neumann_closure
       exact (hB.2 b).2 k hk z hz⟩
   have hBoundS_add : ∀ {j : ℕ} {B₁ B₂ : ℝ} {T₁ T₂ : symTensorSubmodule n M},
       BoundS j B₁ T₁ → BoundS j B₂ T₂ → BoundS j (B₁ + B₂) (T₁ + T₂) :=
-    fun h1 h2 => ⟨hSmT_add h1.1 h2.1, fun b => by
+    fun {j B₁ B₂ T₁ T₂} h1 h2 => ⟨hSmT_add h1.1 h2.1, fun b => by
       change WeightedJetBound j w (site.obs b) (chartTensorField (site.chart b) (T₁.val + T₂.val)) (B₁ + B₂)
       rw [chartTensorField_add]
       refine ⟨add_nonneg (h1.2 b).1 (h2.2 b).1, fun k hk z hz => ?_⟩
@@ -2068,7 +2144,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
     have hResSm : ContDiffOn ℝ ∞ (chartTensorField (site.chart a) T_res) (site.chart a).target := by
       dsimp only [T_res]; rw [chartTensorField_sub, chartTensorField_add]
       exact (hDemandSm a).sub ((hMeanSumSm a).add (hΦcutSm a))
-    have hRightJet0 := weightedJetBound_chartTensorField_to_quarticComponentJet (site.chart a)
+    let hRightJet0 := weightedJetBound_chartTensorField_to_quarticComponentJet (site.chart a)
       T_res hResSm (hNeuBd a) hz hzTgt hkJ_neu hδ0 hδw u v
     have hRightEqOn : EqOn (fun x => continuum x - ∑ t : Fin count, read t u v x)
         (fun x => quarticPacketComponent (site.chart a) u v T_res x) O_obs := by
@@ -2085,6 +2161,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
         simp_rw [hEach]
         exact (quarticPacketComponent_sum (site.chart a) u v x Finset.univ
           (fun t : Fin count => linearStrain (I := IM) site.slope site.G (summands t).field)).symm
+      dsimp only
       rw [hReadSum]
       change (quarticPacketComponent (site.chart a) u v site.demand.val x -
           quarticPacketComponent (site.chart a) u v Φ_cut_tot.val x) -
