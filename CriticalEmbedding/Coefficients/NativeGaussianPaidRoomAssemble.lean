@@ -46,7 +46,11 @@ private theorem lam_heq.{u, v}
   subst hα; cases eq_of_heq hβ
   exact heq_of_eq (funext fun x => eq_of_heq (hf x x HEq.rfl))
 
-private theorem forall_eq.{u, v}
+private theorem tele_step.{u} {α : Sort u} {P : α → Prop}
+    {a b : α} (h : a = b) (hb : P b) : P a :=
+  h ▸ hb
+
+private theorem pi_struct_eq.{u, v}
     {α₁ α₂ : Sort u} {β₁ : α₁ → Sort v} {β₂ : α₂ → Sort v}
     (hα : α₁ = α₂)
     (hβ : ∀ (x₁ : α₁) (x₂ : α₂), HEq x₁ x₂ → β₁ x₁ = β₂ x₂) :
@@ -101,7 +105,7 @@ private def mkEqReflFast (a : Expr) : MetaM Expr := do
   let u ← getLevel ta
   return mkApp2 (mkConst ``Eq.refl [u]) ta a
 
-private mutual
+mutual
 private partial def mkEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
   let a := a.consumeMData.headBeta
   let b := b.consumeMData.headBeta
@@ -123,7 +127,7 @@ private partial def mkEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
           let hb ← mkEqStruct ctx' (b1.instantiate1 x1) (b2.instantiate1 x2)
           let hβ ← mkLambdaFVars #[x1, x2, hx] hb
           return (v, hβ)
-    return mkAppN (mkConst ``forall_eq [u, v]) #[α1, α2, β1, β2, hα, hβ]
+    return mkAppN (mkConst ``pi_struct_eq [u, v]) #[α1, α2, β1, β2, hα, hβ]
   | _, _ =>
     let h ← mkHEqStruct ctx a b
     let ta ← inferType a
@@ -187,22 +191,71 @@ private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
       let fn2 := b.getAppFn.consumeMData
       let args1 := a.getAppArgs
       let args2 := b.getAppArgs
-      let fnSame := fn1 == fn2
-      let fnEnv := ctx.findEnv? fn1 fn2
-      if (fnSame || fnEnv.isSome) && args1.size == args2.size then
-        let mut cur1 := fn1
-        let mut cur2 := fn2
-        let mut hcur ← match fnEnv with
-          | some hf => pure hf
-          | none => mkHEqReflFast fn1
-        for idx in [:args1.size] do
-          let a1 := args1[idx]!
-          let a2 := args2[idx]!
-          if cur1 == cur2 && a1 == a2 then
-            cur1 := mkApp cur1 a1
-            cur2 := mkApp cur2 a2
-            hcur ← mkHEqReflFast cur1
-          else
+      if fn1 == fn2 && args1.size == args2.size then
+        let mut firstDiff := args1.size
+        for i in [:args1.size] do
+          if args1[i]! != args2[i]! then
+            firstDiff := i
+            break
+        if firstDiff == args1.size then
+          mkHEqReflFast a
+        else
+          let base := mkAppN fn1 (args1.extract 0 firstDiff)
+          let as := args1.extract firstDiff args1.size
+          let bs := args2.extract firstDiff args2.size
+          let m := as.size
+          let mut hs : Array Expr := Array.mkEmpty m
+          for j in [:m] do
+            hs := hs.push (← mkHEqStruct ctx as[j]! bs[j]!)
+          let baseTy ← inferType base
+          let prf ← forallBoundedTelescope baseTy (some m) fun xs ret => do
+            if xs.size != m then
+              throwError "forallBoundedTelescope short: {xs.size} != {m} for {headTag a}"
+            let mut uArr : Array Level := Array.mkEmpty m
+            let mut axArr : Array Expr := Array.mkEmpty m
+            let mut abArr : Array Expr := Array.mkEmpty m
+            for j in [:m] do
+              let ax ← inferType xs[j]!
+              uArr := uArr.push (← getLevel ax)
+              axArr := axArr.push ax
+              abArr := abArr.push (ax.replaceFVars (xs.extract 0 j) (bs.extract 0 j))
+            let uRet ← getLevel ret
+            let retB := ret.replaceFVars xs bs
+            let lhsX := mkAppN base xs
+            let rhsB := mkAppN base bs
+            let mut propX := mkApp4 (mkConst ``HEq [uRet]) ret lhsX retB rhsB
+            let mut curPrf := mkApp2 (mkConst ``HEq.refl [uRet]) retB rhsB
+            for rev in [:m] do
+              let j := m - 1 - rev
+              let u := uArr[j]!
+              let ax := axArr[j]!
+              let ab := abArr[j]!
+              let bj := bs[j]!
+              let xsPre := xs.extract 0 j
+              let bsPre := bs.extract 0 j
+              let pjBody := (propX.replaceFVars xsPre bsPre).abstract #[xs[j]!]
+              let pj := Expr.lam `z ab pjBody .default
+              let hzTy := mkApp4 (mkConst ``HEq [u]) ab (.bvar 0) ab bj
+              let eqTerm := mkApp4 (mkConst ``eq_of_heq [u]) ab (.bvar 1) bj (.bvar 0)
+              let stepBody := mkAppN (mkConst ``tele_step [u]) #[ab, pj, .bvar 1, bj, eqTerm, curPrf]
+              curPrf := Expr.lam `z ab (Expr.lam `hz hzTy stepBody .default) .default
+              let hxTyX := mkApp4 (mkConst ``HEq [u]) ax (.bvar 0) ab bj
+              let propShifted := (propX.abstract #[xs[j]!]).liftLooseBVars 0 1
+              propX := Expr.forallE `x ax (Expr.forallE `hx hxTyX propShifted .default) .default
+            return curPrf
+          let mut callArgs : Array Expr := Array.mkEmpty (2 * m)
+          for j in [:m] do
+            callArgs := callArgs.push as[j]!
+            callArgs := callArgs.push hs[j]!
+          pure (mkAppN prf callArgs)
+      else if let some hf := ctx.findEnv? fn1 fn2 then
+        if args1.size == args2.size then
+          let mut cur1 := fn1
+          let mut cur2 := fn2
+          let mut hcur := hf
+          for idx in [:args1.size] do
+            let a1 := args1[idx]!
+            let a2 := args2[idx]!
             let t1 ← ensureForall (← inferType cur1)
             let t2 ← ensureForall (← inferType cur2)
             let .forallE n1 α1 body1 _ := t1 | throwError "expected forall on LHS"
@@ -222,7 +275,13 @@ private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
               hcur := mkAppN (mkConst ``app_heq [u, v]) #[α1, α2, β1, β2, cur1, cur2, a1, a2, hα, hβ, hcur, ha]
             cur1 := mkApp cur1 a1
             cur2 := mkApp cur2 a2
-        pure hcur
+          pure hcur
+        else
+          let key := s!"{headTag a} vs {headTag b}"
+          if !(← ctx.leaves.get).contains key then
+            ctx.leaves.modify (·.insert key ())
+            logInfo m!"LEAF_DIFF: {key}"
+          mkHEqReflFast a
       else
         let key := s!"{headTag a} vs {headTag b}"
         if !(← ctx.leaves.get).contains key then
