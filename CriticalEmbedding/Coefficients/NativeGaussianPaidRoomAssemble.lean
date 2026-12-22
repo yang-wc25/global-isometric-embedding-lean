@@ -7,9 +7,38 @@ structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.c
 (matching `NativeGaussianFullShapeGroup`) without triggering kernel `whnf` on
 `Membership.mem` / `Submodule` / `LinearEquiv.symm` / `VectorBundleCore`. -/
 
-private theorem le_trans_eq {κ a₀ R₁ R₂ : ℝ} (hle : κ ≤ a₀) (hR : R₁ = R₂) (h : a₀ ≤ R₁) :
-    κ ≤ R₂ := by
-  subst hR; exact hle.trans h
+private theorem bilin_sum_mono.{z, u, v, w} {Idx : Type z}
+    {FI₁ FI₂ : Fintype Idx}
+    {V₁ V₂ : Type u}
+    {F₁ F₂ : Type v} {G₁ G₂ : Type w}
+    {instA₁ : DFunLike F₁ V₁ (fun _ => G₁)} {instA₂ : DFunLike F₂ V₂ (fun _ => G₂)}
+    {instB₁ : DFunLike G₁ V₁ (fun _ => ℝ)} {instB₂ : DFunLike G₂ V₂ (fun _ => ℝ)}
+    {M₁ : AddCommMonoid V₁} {M₂ : AddCommMonoid V₂}
+    {S₁ : HSMul ℝ V₁ V₁} {S₂ : HSMul ℝ V₂ V₂}
+    {b₁ : F₁} {b₂ : F₂}
+    (t : Idx → ℝ) {f₁ : Idx → V₁} {f₂ : Idx → V₂}
+    (hFI : FI₁ = FI₂) (hV : V₁ = V₂) (hF : F₁ = F₂) (hG : G₁ = G₂)
+    (hA : HEq instA₁ instA₂) (hB : HEq instB₁ instB₂)
+    (hM : HEq M₁ M₂) (hS : HEq S₁ S₂)
+    (hb : HEq b₁ b₂) (hf : ∀ i, HEq (f₁ i) (f₂ i))
+    {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (h : a₀ ≤ @DFunLike.coe G₁ V₁ (fun _ => ℝ) instB₁
+                (@DFunLike.coe F₁ V₁ (fun _ => G₁) instA₁ b₁
+                  (@Finset.sum Idx V₁ M₁ (@Finset.univ Idx FI₁) (fun i => @HSMul.hSMul ℝ V₁ V₁ S₁ (t i) (f₁ i))))
+                (@Finset.sum Idx V₁ M₁ (@Finset.univ Idx FI₁) (fun i => @HSMul.hSMul ℝ V₁ V₁ S₁ (t i) (f₁ i)))) :
+    κ ≤ @DFunLike.coe G₂ V₂ (fun _ => ℝ) instB₂
+          (@DFunLike.coe F₂ V₂ (fun _ => G₂) instA₂ b₂
+            (@Finset.sum Idx V₂ M₂ (@Finset.univ Idx FI₂) (fun i => @HSMul.hSMul ℝ V₂ V₂ S₂ (t i) (f₂ i))))
+          (@Finset.sum Idx V₂ M₂ (@Finset.univ Idx FI₂) (fun i => @HSMul.hSMul ℝ V₂ V₂ S₂ (t i) (f₂ i))) := by
+  subst hFI; subst hV; subst hF; subst hG
+  cases eq_of_heq hA
+  cases eq_of_heq hB
+  cases eq_of_heq hM
+  cases eq_of_heq hS
+  cases eq_of_heq hb
+  have hfeq : f₁ = f₂ := funext fun i => eq_of_heq (hf i)
+  subst hfeq
+  exact hle.trans h
 
 private theorem proof_heq {P₁ P₂ : Prop} (hP : P₁ = P₂) (p₁ : P₁) (p₂ : P₂) : HEq p₁ p₂ := by
   subst hP; rfl
@@ -76,6 +105,7 @@ private def headTag (e : Expr) : String :=
 private structure CongrCtx where
   env : Array (FVarId × FVarId × Expr) := #[]
   cache : IO.Ref (Std.HashMap (Expr × Expr) Expr)
+  eqCache : IO.Ref (Std.HashMap (Expr × Expr) Expr)
   leaves : IO.Ref (Std.HashMap String Unit)
 
 private def CongrCtx.hasBoundFVar (ctx : CongrCtx) (e : Expr) : Bool :=
@@ -112,7 +142,10 @@ private partial def mkEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
   if a == b then return ← mkEqReflFast a
   if let .letE _ _ v body _ := a then return ← mkEqStruct ctx (body.instantiate1 v) b
   if let .letE _ _ v body _ := b then return ← mkEqStruct ctx a (body.instantiate1 v)
-  match a, b with
+  let canCache := !ctx.hasBoundFVar a && !ctx.hasBoundFVar b
+  if canCache then
+    if let some cached := (← ctx.eqCache.get).get? (a, b) then return cached
+  let res ← match a, b with
   | .forallE n1 α1 b1 _, .forallE n2 α2 b2 _ =>
     let u ← getLevel α1
     let hα ← mkEqStruct ctx α1 α2
@@ -127,12 +160,15 @@ private partial def mkEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
           let hb ← mkEqStruct ctx' (b1.instantiate1 x1) (b2.instantiate1 x2)
           let hβ ← mkLambdaFVars #[x1, x2, hx] hb
           return (v, hβ)
-    return mkAppN (mkConst ``pi_struct_eq [u, v]) #[α1, α2, β1, β2, hα, hβ]
+    pure (mkAppN (mkConst ``pi_struct_eq [u, v]) #[α1, α2, β1, β2, hα, hβ])
   | _, _ =>
     let h ← mkHEqStruct ctx a b
     let ta ← inferType a
     let u ← getLevel ta
-    return mkApp4 (mkConst ``eq_of_heq [u]) ta a b h
+    pure (mkApp4 (mkConst ``eq_of_heq [u]) ta a b h)
+  if canCache then
+    ctx.eqCache.modify (·.insert (a, b) res)
+  return res
 
 private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
   let a := a.consumeMData.headBeta
@@ -207,10 +243,14 @@ private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
           let mut hs : Array Expr := Array.mkEmpty m
           for j in [:m] do
             hs := hs.push (← mkHEqStruct ctx as[j]! bs[j]!)
+          let tBase0 ← IO.monoMsNow
           let baseTy ← inferType base
           let prf ← forallBoundedTelescope baseTy (some m) fun xs ret => do
             if xs.size != m then
               throwError "forallBoundedTelescope short: {xs.size} != {m} for {headTag a}"
+            let tBase1 ← IO.monoMsNow
+            if tBase1 - tBase0 > 500 then
+              logInfo m!"SLOW_TELE ({tBase1 - tBase0} ms) for {headTag a} m={m} firstDiff={firstDiff}"
             let mut uArr : Array Level := Array.mkEmpty m
             let mut axArr : Array Expr := Array.mkEmpty m
             let mut abArr : Array Expr := Array.mkEmpty m
@@ -299,21 +339,22 @@ private partial def mkHEqStruct (ctx : CongrCtx) (a b : Expr) : MetaM Expr := do
   return res
 end
 
-elab "structural_congr" : tactic => do
+elab "structural_congr_heq" : tactic => do
   let g ← getMainGoal
   g.withContext do
     let t0 ← IO.monoMsNow
     let ty ← instantiateMVars (← g.getType)
     let ty := ty.consumeMData
-    if !ty.isAppOfArity ``Eq 3 then
-      throwError "structural_congr expects an Eq goal"
+    if !ty.isAppOfArity ``HEq 4 then
+      throwError "structural_congr_heq expects an HEq goal"
     let args := ty.getAppArgs
     let cache ← IO.mkRef ({} : Std.HashMap (Expr × Expr) Expr)
+    let eqCache ← IO.mkRef ({} : Std.HashMap (Expr × Expr) Expr)
     let leaves ← IO.mkRef ({} : Std.HashMap String Unit)
-    let ctx : CongrCtx := { env := #[], cache := cache, leaves := leaves }
-    let prf ← mkEqStruct ctx args[1]! args[2]!
+    let ctx : CongrCtx := { env := #[], cache := cache, eqCache := eqCache, leaves := leaves }
+    let prf ← mkHEqStruct ctx args[1]! args[3]!
     let t1 ← IO.monoMsNow
-    logInfo m!"STRUCT_CONGR built proof in {t1 - t0} ms (cache={(← cache.get).size}, leaves={(← leaves.get).size})"
+    logInfo m!"STRUCT_CONGR_HEQ built proof in {t1 - t0} ms (cache={(← cache.get).size}, eqCache={(← eqCache.get).size}, leaves={(← leaves.get).size})"
     g.assign prf
     replaceMainGoal []
 
@@ -472,8 +513,10 @@ theorem paid_room_core_from_group_norms
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
-      refine le_trans_eq hle ?_ (sp.2.1 t ht)
-      structural_congr,
+      have hsrc := sp.2.1 t ht
+      refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
+      intro i
+      structural_congr_heq,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
