@@ -187,7 +187,8 @@ theorem exists_room_transport_menu_open
     let Ω := O ×ˢ Ω_ang
     let graph := purchasedGlobalKernelGraph «D» x₀ O opO hx₀ hsub hSmall
     let e₀ := EuclideanSpace.basisFun (Fin n) ℝ
-    ∃ (basis : Module.Basis (Fin n) ℝ («D».row x₀).ker),
+    ∃ (bOrth : OrthonormalBasis (Fin n) ℝ («D».row x₀).ker),
+      let basis := bOrth.toBasis
       (∀ a : Fin n, ‖(basis a : S)‖ = 1) ∧
       (∀ a : Fin n, ‖(basis.coord a).toContinuousLinearMap‖ ≤ 1) ∧
       let rows := fun p : E n × Θ => nativeGraphRows «D» graph basis p.1
@@ -372,7 +373,7 @@ theorem exists_room_transport_menu_open
       row hRowSmooth Prod.fst contDiffOn_fst hCentO grade shift buf weight ξ H
       sBuf sWeight sξ sH (fun p hp => (hSample p (hKΩ hp)).2.2.1)
       (fun p hp => (hSample p (hKΩ hp)).2.2.2.2.1) χ regχ compactχ
-  refine ⟨basis, hBasisNorm, hCoordNorm, hLen, hFsSmooth, ?_, hLastEq, T, A,
+  refine ⟨bOrth, hBasisNorm, hCoordNorm, hLen, hFsSmooth, ?_, hLastEq, T, A,
     hMark, hParams, hCut, hCoord, hGrade, hPow⟩
   intro p hp
   have hSamp := hSample p hp

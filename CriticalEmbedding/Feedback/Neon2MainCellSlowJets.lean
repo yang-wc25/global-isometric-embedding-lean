@@ -264,39 +264,59 @@ theorem cell_halfRadius_pullback_slow_jets
           ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap) := by
   classical
   intro Out Stem Raw anchors nominal cell src L_k K_shift
-  have hr : 0 < r := T.radius_pos
-  have hscale_r : r ≤ cell.scale := T.scale_le k
-  have hsm_guard : cell.smoothOnGuard := T.smooth k
-  have hOpenGuard : IsOpen cell.guard := (T.paid k).2.2.2.2.1
+  let _ : NormedAddCommGroup (Out →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (S →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let _ : ProperSpace (Out →L[ℝ] Out) := FiniteDimensional.proper ℝ (Out →L[ℝ] Out)
+  let _ : ProperSpace Stem := prod_properSpace
+  let _ : ProperSpace (S →L[ℝ] Out) := FiniteDimensional.proper ℝ (S →L[ℝ] Out)
+  let _ : ProperSpace (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+    FiniteDimensional.proper ℝ (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)
+  let _ : ProperSpace ((S →L[ℝ] Out) × (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)) := prod_properSpace
+  let _ : ProperSpace Raw := prod_properSpace
+  have hdist_raw (a b : Raw) : dist a b = ‖a - b‖ := by
+    rcases a with ⟨⟨a1, a2⟩, a3, a4⟩
+    rcases b with ⟨⟨b1, b2⟩, b3, b4⟩
+    change dist ((a1, a2), (a3, a4)) ((b1, b2), (b3, b4)) = ‖((a1, a2), (a3, a4)) - ((b1, b2), (b3, b4))‖
+    simp only [Prod.norm_def, Prod.fst_sub, Prod.snd_sub, dist_eq_norm]
+  have hr : 0 < r := T.positive
+  obtain ⟨_, _, hscale_r, _, hOpenGuard, hsm_guard, _⟩ := T.paid k
   let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   let x_k : B := ⟨k.val.val.1, room.subset k.val.property.1⟩
-  have hdist_raw : ∀ x y : Raw, dist x y = ‖x - y‖ := fun _ _ => dist_eq_norm _ _
-  -- Build compact `K_cell ⊆ W_cell` (`IsOpen W_cell`) on `P_cell := Raw × (NativeMarkSource 96 cell.d × ℝ)`
-  have hcont_nom : ContinuousOn nominal anchors := by
-    exact continuousOn_id.prodMk
-      ((outputOrbitShape_continuousOn (room.shape packet) (room.shape_continuousOn cp)).prodMk
-        (outputOrbitJet_continuousOn (room.jet angular) (room.jet_continuousOn ca)))
-  have hcomp_anc : IsCompact anchors := room.compact_core.prod (isCompact_orthogonalOutputActions Out)
-  let family : Set Raw := nominal '' ((Subtype.val : anchors → Stem) '' T.window k)
-  have hcomp_img : IsCompact (nominal '' anchors) := hcomp_anc.image_of_continuousOn hcont_nom
-  have hwf : ∀ v ∈ family, ∀ w : Raw, dist w v < r →
+  have ck : ContinuousOn (room.shape packet) room.core :=
+    room.continuousCarrier.clm_comp (cp.mono room.subset)
+  have cj : ContinuousOn (room.jet angular) room.core :=
+    ((ContinuousLinearMap.compL ℝ S _ Out).continuous.comp_continuousOn room.continuousCarrier).clm_comp
+      (ca.mono room.subset)
+  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
+    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn fun _ hu ↦ hu.1)
+  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
+    ((ContinuousLinearMap.compL ℝ S Out Out).continuous.comp continuous_snd).continuousOn.clm_comp
+      (cj.comp continuous_fst.continuousOn fun _ hu ↦ hu.1)
+  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
+  have hcomp_img : IsCompact (nominal '' anchors) :=
+    (room.compact.prod (isCompact_orthogonalOutputActions (N := Out))).image_of_continuousOn cn
+  let family : Set Raw := (fun z : anchors ↦ nominal z.val) '' T.window k
+  have hincl : family ⊆ nominal '' anchors := by
+    rintro _ ⟨z, _, rfl⟩; exact ⟨z.val, z.property, rfl⟩
+  have hwf : ∀ v ∈ family, ∀ w : Raw, dist w v ≤ r →
       cell.works j met eb src (law x_k cell.d) L_k w := by
-    rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩ w hw
-    have ds : ‖w.1 - z.val‖ < r := by rw [hdist_raw, Prod.norm_def] at hw; exact (le_max_left _ _).trans_lt hw
-    have dc : ‖w.2.1 - outputOrbitShape (room.shape packet) z.val‖ < r := by
-      rw [hdist_raw, Prod.norm_def, Prod.norm_def] at hw
-      exact (le_max_left _ _).trans_lt ((le_max_right _ _).trans_lt hw)
-    have dj : ‖w.2.2 - outputOrbitJet (room.jet angular) z.val‖ < r := by
-      rw [hdist_raw, Prod.norm_def, Prod.norm_def] at hw
-      exact (le_max_right _ _).trans_lt ((le_max_right _ _).trans_lt hw)
+    rintro _ ⟨z, hz, rfl⟩ w hw
+    have ds : dist w.1 z.val ≤ r := (le_max_left _ _).trans hw
+    have dc : ‖w.2.1 - outputOrbitShape (room.shape packet) z.val‖ ≤ r := by
+      rw [← dist_eq_norm]
+      exact (le_max_left _ _).trans ((le_max_right _ _).trans hw)
+    have dj : ‖w.2.2 - outputOrbitJet (room.jet angular) z.val‖ ≤ r := by
+      rw [← dist_eq_norm]
+      exact (le_max_right _ _).trans ((le_max_right _ _).trans hw)
     exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (σ z.val.1)
       (by simpa only [sub_self, norm_zero] using hr.le) (sg z.val.1)
       (by simpa only [sub_self, abs_zero] using hr.le)).1
   let sumTube : Set Raw :=
     (fun p : Raw × Raw ↦ p.1 + p.2) '' ((closure family) ×ˢ Metric.closedBall (0 : Raw) (r / 2))
   have hcl_comp : IsCompact (closure family) :=
-    hcomp_img.of_isClosed_subset isClosed_closure
-      (closure_minimal (Set.image_mono (by rintro _ ⟨z, _, rfl⟩; exact z.property)) hcomp_img.isClosed)
+    hcomp_img.of_isClosed_subset isClosed_closure (closure_minimal hincl hcomp_img.isClosed)
   have hsum_comp : IsCompact sumTube :=
     (hcl_comp.prod (isCompact_closedBall (0 : Raw) (r / 2))).image (continuous_fst.add continuous_snd)
   let openTube : Set Raw := ⋃ v ∈ family, Metric.ball v r
@@ -309,7 +329,7 @@ theorem cell_halfRadius_pullback_slow_jets
     obtain ⟨v, hv, hxv⟩ := Metric.mem_closure_iff.mp hx (r / 2) (half_pos hr)
     exact mem_biUnion hv (Metric.mem_ball.mpr ((dist_triangle _ x _).trans_lt (by linarith)))
   have hOpenWorks : ∀ w ∈ openTube, cell.works j met eb src (law x_k cell.d) L_k w := by
-    intro w hw; obtain ⟨v, hv, hball⟩ := mem_iUnion₂.mp hw; exact hwf v hv w (Metric.mem_ball.mp hball)
+    intro w hw; obtain ⟨v, hv, hball⟩ := mem_iUnion₂.mp hw; exact hwf v hv w (Metric.mem_ball.mp hball).le
   have hsum_mem (z : anchors) (hz : z ∈ T.window k) (w : Raw) (hw : dist w (nominal z.val) ≤ r / 2) :
       w ∈ sumTube := by
     refine ⟨(nominal z.val, w - nominal z.val), ⟨subset_closure ⟨z, hz, rfl⟩, ?_⟩, ?_⟩
@@ -340,8 +360,9 @@ theorem cell_halfRadius_pullback_slow_jets
     rintro ⟨w, sh, α⟩ ⟨hw, ⟨⟨sc, t⟩, ⟨hsc, ht⟩, rfl⟩, hα⟩
     refine ⟨hSumOpenTube hw, ?_, zero_lt_one.trans_le hα.1⟩
     change (w, cell.sectionPoint w + sc • t) ∈ cell.guard
-    rcases eq_or_lt_of_le hsc.1 with rfl | hpos
-    · simpa only [zero_smul, add_zero] using (hOpenWorks w (hSumOpenTube hw)).1
+    rcases eq_or_lt_of_le hsc.1 with h0 | hpos
+    · have h0' : sc = 0 := h0.symm
+      simpa only [h0', zero_smul, add_zero] using (hOpenWorks w (hSumOpenTube hw)).1
     · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hfiber⟩ := hOpenWorks w (hSumOpenTube hw)
       exact (hfiber sc hpos (hsc.2.trans ((half_le_self hr.le).trans hscale_r))).1 ht
   have hΦSmW : ContDiffOn ℝ ∞ Φ_cell W_cell := hΦSm.mono fun _ h => ⟨h.1, mem_univ _⟩
@@ -622,38 +643,63 @@ theorem cell_halfRadius_groundStress_lip_and_jets
             ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col) := by
   classical
   intro Out Stem Raw anchors nominal cell src L_k K_shift
-  have hr : 0 < r := T.radius_pos
-  have hscale_r : r ≤ cell.scale := T.scale_le k
-  have hsm_guard : cell.smoothOnGuard := T.smooth k
-  have hOpenGuard : IsOpen cell.guard := (T.paid k).2.2.2.2.1
+  let _ : NormedAddCommGroup (Out →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (S →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (Out →L[ℝ] E (criticalDim n)) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let _ : ProperSpace (Out →L[ℝ] Out) := FiniteDimensional.proper ℝ (Out →L[ℝ] Out)
+  let _ : ProperSpace Stem := prod_properSpace
+  let _ : ProperSpace (S →L[ℝ] Out) := FiniteDimensional.proper ℝ (S →L[ℝ] Out)
+  let _ : ProperSpace (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+    FiniteDimensional.proper ℝ (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)
+  let _ : ProperSpace ((S →L[ℝ] Out) × (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)) := prod_properSpace
+  let _ : ProperSpace Raw := prod_properSpace
+  let _ : ProperSpace (Out →L[ℝ] E (criticalDim n)) :=
+    FiniteDimensional.proper ℝ (Out →L[ℝ] E (criticalDim n))
+  have hdist_raw (a b : Raw) : dist a b = ‖a - b‖ := by
+    rcases a with ⟨⟨a1, a2⟩, a3, a4⟩
+    rcases b with ⟨⟨b1, b2⟩, b3, b4⟩
+    change dist ((a1, a2), (a3, a4)) ((b1, b2), (b3, b4)) = ‖((a1, a2), (a3, a4)) - ((b1, b2), (b3, b4))‖
+    simp only [Prod.norm_def, Prod.fst_sub, Prod.snd_sub, dist_eq_norm]
+  have hr : 0 < r := T.positive
+  obtain ⟨_, _, hscale_r, _, hOpenGuard, hsm_guard, _⟩ := T.paid k
   let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   let x_k : B := ⟨k.val.val.1, room.subset k.val.property.1⟩
-  have hdist_raw : ∀ x y : Raw, dist x y = ‖x - y‖ := fun _ _ => dist_eq_norm _ _
-  have hcont_nom : ContinuousOn nominal anchors :=
-    continuousOn_id.prodMk
-      ((outputOrbitShape_continuousOn (room.shape packet) (room.shape_continuousOn cp)).prodMk
-        (outputOrbitJet_continuousOn (room.jet angular) (room.jet_continuousOn ca)))
-  have hcomp_anc : IsCompact anchors := room.compact_core.prod (isCompact_orthogonalOutputActions Out)
-  let family : Set Raw := nominal '' ((Subtype.val : anchors → Stem) '' T.window k)
-  have hcomp_img : IsCompact (nominal '' anchors) := hcomp_anc.image_of_continuousOn hcont_nom
-  have hwf : ∀ v ∈ family, ∀ w : Raw, dist w v < r →
+  have ck : ContinuousOn (room.shape packet) room.core :=
+    room.continuousCarrier.clm_comp (cp.mono room.subset)
+  have cj : ContinuousOn (room.jet angular) room.core :=
+    ((ContinuousLinearMap.compL ℝ S _ Out).continuous.comp_continuousOn room.continuousCarrier).clm_comp
+      (ca.mono room.subset)
+  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
+    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn fun _ hu ↦ hu.1)
+  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
+    ((ContinuousLinearMap.compL ℝ S Out Out).continuous.comp continuous_snd).continuousOn.clm_comp
+      (cj.comp continuous_fst.continuousOn fun _ hu ↦ hu.1)
+  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
+  have hcomp_img : IsCompact (nominal '' anchors) :=
+    (room.compact.prod (isCompact_orthogonalOutputActions (N := Out))).image_of_continuousOn cn
+  let family : Set Raw := (fun z : anchors ↦ nominal z.val) '' T.window k
+  have hincl : family ⊆ nominal '' anchors := by
+    rintro _ ⟨z, _, rfl⟩; exact ⟨z.val, z.property, rfl⟩
+  have hwf : ∀ v ∈ family, ∀ w : Raw, dist w v ≤ r →
       cell.works j met eb src (law x_k cell.d) L_k w := by
-    rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩ w hw
-    have ds : ‖w.1 - z.val‖ < r := by rw [hdist_raw, Prod.norm_def] at hw; exact (le_max_left _ _).trans_lt hw
-    have dc : ‖w.2.1 - outputOrbitShape (room.shape packet) z.val‖ < r := by
-      rw [hdist_raw, Prod.norm_def, Prod.norm_def] at hw
-      exact (le_max_left _ _).trans_lt ((le_max_right _ _).trans_lt hw)
-    have dj : ‖w.2.2 - outputOrbitJet (room.jet angular) z.val‖ < r := by
-      rw [hdist_raw, Prod.norm_def, Prod.norm_def] at hw
-      exact (le_max_right _ _).trans_lt ((le_max_right _ _).trans_lt hw)
+    rintro _ ⟨z, hz, rfl⟩ w hw
+    have ds : dist w.1 z.val ≤ r := (le_max_left _ _).trans hw
+    have dc : ‖w.2.1 - outputOrbitShape (room.shape packet) z.val‖ ≤ r := by
+      rw [← dist_eq_norm]
+      exact (le_max_left _ _).trans ((le_max_right _ _).trans hw)
+    have dj : ‖w.2.2 - outputOrbitJet (room.jet angular) z.val‖ ≤ r := by
+      rw [← dist_eq_norm]
+      exact (le_max_right _ _).trans ((le_max_right _ _).trans hw)
     exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (σ z.val.1)
       (by simpa only [sub_self, norm_zero] using hr.le) (sg z.val.1)
       (by simpa only [sub_self, abs_zero] using hr.le)).1
   let sumTube : Set Raw :=
     (fun p : Raw × Raw ↦ p.1 + p.2) '' ((closure family) ×ˢ Metric.closedBall (0 : Raw) (r / 2))
   have hcl_comp : IsCompact (closure family) :=
-    hcomp_img.of_isClosed_subset isClosed_closure
-      (closure_minimal (Set.image_mono (by rintro _ ⟨z, _, rfl⟩; exact z.property)) hcomp_img.isClosed)
+    hcomp_img.of_isClosed_subset isClosed_closure (closure_minimal hincl hcomp_img.isClosed)
   have hsum_comp : IsCompact sumTube :=
     (hcl_comp.prod (isCompact_closedBall (0 : Raw) (r / 2))).image (continuous_fst.add continuous_snd)
   let openTube : Set Raw := ⋃ v ∈ family, Metric.ball v r
@@ -666,7 +712,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     obtain ⟨v, hv, hxv⟩ := Metric.mem_closure_iff.mp hx (r / 2) (half_pos hr)
     exact mem_biUnion hv (Metric.mem_ball.mpr ((dist_triangle _ x _).trans_lt (by linarith)))
   have hOpenWorks : ∀ w ∈ openTube, cell.works j met eb src (law x_k cell.d) L_k w := by
-    intro w hw; obtain ⟨v, hv, hball⟩ := mem_iUnion₂.mp hw; exact hwf v hv w (Metric.mem_ball.mp hball)
+    intro w hw; obtain ⟨v, hv, hball⟩ := mem_iUnion₂.mp hw; exact hwf v hv w (Metric.mem_ball.mp hball).le
   have hsum_mem (z : anchors) (hz : z ∈ T.window k) (w : Raw) (hw : dist w (nominal z.val) ≤ r / 2) :
       w ∈ sumTube := by
     refine ⟨(nominal z.val, w - nominal z.val), ⟨subset_closure ⟨z, hz, rfl⟩, ?_⟩, ?_⟩
@@ -680,8 +726,9 @@ theorem cell_halfRadius_groundStress_lip_and_jets
       (continuous_fst.comp continuous_snd))
   have htube_onto : ∀ C ∈ (fun w : Raw => w.2.1) '' tube, Function.Surjective C := by
     rintro _ ⟨w, ⟨_, R_inv, hcomp, _⟩, rfl⟩ y
-    exact ⟨R_inv y, by simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
-      congrArg (fun L : Out →L[ℝ] Out => L y) hcomp⟩
+    refine ⟨R_inv y, ?_⟩
+    simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
+      congrArg (fun L : Out →L[ℝ] Out => L y) hcomp
   obtain ⟨U_surj, hUsurjOp, hTubeSurj, hUsurjOnto⟩ := exists_open_surjective_nbhd htube_onto
   have hSecSm : ContDiffOn ℝ ∞ cell.sectionPoint openTube :=
     fun w hw => (hOpenWorks w hw).2.1.contDiffWithinAt
@@ -716,8 +763,9 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     rintro ⟨F_fr, w, sh, α⟩ ⟨_, ⟨hwSum, hwInv⟩, ⟨⟨sc, t⟩, ⟨hsc, ht⟩, rfl⟩, hα⟩
     refine ⟨hSumOpenTube hwSum, hTubeSurj ⟨w, ⟨hwSum, hwInv⟩, rfl⟩, ?_, zero_lt_one.trans_le hα.1⟩
     change (w, cell.sectionPoint w + sc • t) ∈ cell.guard
-    rcases eq_or_lt_of_le hsc.1 with rfl | hpos
-    · simpa only [zero_smul, add_zero] using (hOpenWorks w (hSumOpenTube hwSum)).1
+    rcases eq_or_lt_of_le hsc.1 with h0 | hpos
+    · have h0' : sc = 0 := h0.symm
+      simpa only [h0', zero_smul, add_zero] using (hOpenWorks w (hSumOpenTube hwSum)).1
     · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hfiber⟩ := hOpenWorks w (hSumOpenTube hwSum)
       exact (hfiber sc hpos (hsc.2.trans ((half_le_self hr.le).trans hscale_r))).1 ht
   -- `g_col : P_col → StrongDual ℝ S` is `C^∞` on `W_col`!
@@ -741,8 +789,9 @@ theorem cell_halfRadius_groundStress_lip_and_jets
         (fun i l => ((ContinuousLinearMap.proj (R := ℝ) l).comp (ContinuousLinearMap.proj (R := ℝ) i)).contDiff.comp_contDiffOn hHsm)
         (fun q hq => ?_) (fun q hq => ?_)
       · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hphys, _, _⟩ := hOpenWorks q.2.1 hq.1
-        have hSym := (hphys (Φ_col q) hq.2.2.1).1.2.2.1
-        ext i l; simp [Matrix.transpose_apply, hSym.symm ▸ rfl]
+        ext i l
+        have hSym := congrFun (congrFun (hphys (Φ_col q) hq.2.2.1).1.2.2.1 i) l
+        simpa only [Matrix.transpose_apply, Matrix.smul_apply] using congrArg (q.2.2.2 • ·) hSym
       · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hphys, _, _⟩ := hOpenWorks q.2.1 hq.1
         exact phaseImaginaryWeight_smul_posDef (hphys (Φ_col q) hq.2.2.1).1.2.2.2.2.1 hq.2.2.2
     have hRinvSm : ContDiffOn ℝ ∞ (fun q : P_col => metricRowRightInverse met q.2.1.2.1) W_col := by

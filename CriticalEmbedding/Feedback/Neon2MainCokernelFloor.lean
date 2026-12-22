@@ -74,23 +74,25 @@ theorem finrank_mixedStressPencil_ker_smul (j : S ≃ₗ[ℝ] SymmetricSquare (E
       Module.finrank ℝ (mixedStressPencil j C ξ).ker := by
   have hKer : (mixedStressPencil j C (α • ξ)).ker = (mixedStressPencil j C ξ).ker := by
     ext u
-    simp only [LinearMap.mem_ker, mixedStressPencil_smul_left, smul_eq_zero, hα, false_or]
+    change mixedStressPencil j C (α • ξ) u = 0 ↔ mixedStressPencil j C ξ u = 0
+    rw [mixedStressPencil_smul_left, smul_eq_zero]
+    simp [hα]
   rw [hKer]
 
 theorem nativePhysicalPair_smul_freq (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (met : S ≃L[ℝ] StrongDual ℝ S) (eb : Module.Basis (Fin n) ℝ (E n))
-    (C : S →L[ℝ] E k) (D : E n →L[ℝ] S →L[ℝ] E k)
+    (C : S →L[ℝ] E k) (Drow : E n →L[ℝ] S →L[ℝ] E k)
     {α : ℝ} (ξ : StrongDual ℝ (E n)) (b : Fin 2 → StrongDual ℝ (E n)) (l : Fin 2 → S) :
-    nativePhysicalPair j met eb C D (α • ξ) b l =
-      ((nativePhysicalPair j met eb C D ξ b l).1, α • (nativePhysicalPair j met eb C D ξ b l).2) := by
+    nativePhysicalPair j met eb C Drow (α • ξ) b l =
+      ((nativePhysicalPair j met eb C Drow ξ b l).1, α • (nativePhysicalPair j met eb C Drow ξ b l).2) := by
   have hTab (i : Fin 2) :
-      fullShapeJetTable j met eb (C, D) (α • ξ) (b i) l =
-        ((fullShapeJetTable j met eb (C, D) ξ (b i) l).1,
-         α • (fullShapeJetTable j met eb (C, D) ξ (b i) l).2) := by
+      fullShapeJetTable j met eb (C, Drow) (α • ξ) (b i) l =
+        ((fullShapeJetTable j met eb (C, Drow) ξ (b i) l).1,
+         α • (fullShapeJetTable j met eb (C, Drow) ξ (b i) l).2) := by
     refine Prod.ext rfl ?_
     ext a r
-    change (mixedStressCovector j (α • ξ) (b i)) (metricRowRightInverse met C (D (eb a) (l r))) =
-      α * (mixedStressCovector j ξ (b i)) (metricRowRightInverse met C (D (eb a) (l r)))
+    change (mixedStressCovector j (α • ξ) (b i)) (metricRowRightInverse met C (Drow (eb a) (l r))) =
+      α * (mixedStressCovector j ξ (b i)) (metricRowRightInverse met C (Drow (eb a) (l r)))
     rw [mixedStressCovector_smul_left, ContinuousLinearMap.smul_apply, smul_eq_mul]
   refine Prod.ext ?_ ?_
   · ext a r; simp only [nativePhysicalPair, hTab]
@@ -116,21 +118,24 @@ theorem phaseImaginaryWeight_smul_posDef {H : Matrix (Fin n) (Fin n) ℂ}
         (α : ℂ) * (star v ⬝ᵥ (phaseImaginaryWeight H *ᵥ v)) := by
       simp only [Matrix.smul_mulVec, dotProduct_smul, Complex.real_smul]
     rw [hmul, Complex.pos_iff]
-    exact ⟨by simp [Complex.mul_re, mul_pos hα hvp.1], by simp [Complex.mul_im, hvp.2]⟩
+    exact ⟨by rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]; exact mul_pos hα hvp.1,
+      by rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]; nlinarith only [hvp.2]⟩
 
 theorem nativePhysicalSampleAt_smul (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (met : S ≃L[ℝ] StrongDual ℝ S) (eb : Module.Basis (Fin n) ℝ (E n))
-    (C : S →L[ℝ] E k) (D : E n →L[ℝ] S →L[ℝ] E k)
+    (C : S →L[ℝ] E k) (Drow : E n →L[ℝ] S →L[ℝ] E k)
     (ξ : StrongDual ℝ (E n)) (b : Fin 2 → StrongDual ℝ (E n)) (l : Fin 2 → S)
     (H : Matrix (Fin n) (Fin n) ℂ) {α : ℝ} (hα : 0 < α)
-    (hS : NativePhysicalSampleAt j met eb C D ξ b l H) :
-    NativePhysicalSampleAt j met eb C D (α • ξ) b l (α • H) := by
+    (hS : NativePhysicalSampleAt j met eb C Drow ξ b l H) :
+    NativePhysicalSampleAt j met eb C Drow (α • ξ) b l (α • H) := by
   obtain ⟨h1, h2, hSym, hEq, hIm, hCompat, hGram, _⟩ := hS
-  let T := nativePhysicalPair j met eb C D ξ b l
-  have hPair : nativePhysicalPair j met eb C D (α • ξ) b l = (T.1, α • T.2) :=
-    nativePhysicalPair_smul_freq j met eb C D ξ b l
+  let T := nativePhysicalPair j met eb C Drow ξ b l
+  have hPair : nativePhysicalPair j met eb C Drow (α • ξ) b l = (T.1, α • T.2) :=
+    nativePhysicalPair_smul_freq j met eb C Drow ξ b l
   have hSymA : (α • H).transpose = α • H := by
-    ext i r; simp [Matrix.transpose_apply, hSym.symm ▸ rfl]
+    ext i r
+    have hS0 := congrFun (congrFun hSym i) r
+    simpa only [Matrix.transpose_apply, Matrix.smul_apply] using congrArg (α • ·) hS0
   have hEqA : (α • H) * T.1 = α • T.2 := by rw [Matrix.smul_mul, hEq]
   have hImA : (phaseImaginaryWeight (α • H)).PosDef := phaseImaginaryWeight_smul_posDef hIm hα
   have hCompatA : phaseCompatibilityMatrix T.1 (α • T.2) = 0 := by
@@ -164,7 +169,8 @@ theorem nativePhysicalSampleAt_smul (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
           (α : ℂ) * (star v ⬝ᵥ (phaseRowGram T.1 T.2 *ᵥ v)) := by
         simp only [Matrix.smul_mulVec, dotProduct_smul, Complex.real_smul]
       rw [hmul, Complex.pos_iff]
-      exact ⟨by simp [Complex.mul_re, mul_pos hα hvp.1], by simp [Complex.mul_im, hvp.2]⟩
+      exact ⟨by rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero]; exact mul_pos hα hvp.1,
+        by rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]; nlinarith only [hvp.2]⟩
   unfold NativePhysicalSampleAt
   rw [hPair]
   refine ⟨fun i => by rw [mixedStressPencil_smul_left, h1 i, smul_zero],
@@ -174,7 +180,7 @@ theorem nativePhysicalSampleAt_smul (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
   simpa only [nativePhysicalRatio, hPair] using hIrr
 
 /-- Complex quadratic form of `phaseImaginaryWeight H` splits cleanly into real and imaginary parts. -/
-theorem phaseImaginaryWeight_quad_real_imag (H : Matrix (Fin n) (Fin n) ℂ) (hSym : H.transpose = H)
+theorem phaseImaginaryWeight_quad_real_imag (H : Matrix (Fin n) (Fin n) ℂ) (_hSym : H.transpose = H)
     (v : EuclideanSpace ℂ (Fin n)) :
     let a : E n := WithLp.toLp 2 (fun i => (v i).re)
     let b : E n := WithLp.toLp 2 (fun i => (v i).im)
@@ -182,29 +188,13 @@ theorem phaseImaginaryWeight_quad_real_imag (H : Matrix (Fin n) (Fin n) ℂ) (hS
       ((fun i => a i) ⬝ᵥ realDampingMatrix H *ᵥ (fun i => a i)) +
       ((fun i => b i) ⬝ᵥ realDampingMatrix H *ᵥ (fun i => b i)) := by
   intro a b
-  have hSymIm (i r : Fin n) : (H r i).im = (H i r).im := by
-    have h := congrArg (fun M : Matrix (Fin n) (Fin n) ℂ => (M i r).im) hSym
-    exact h
-  have hCross : ∑ i : Fin n, ∑ r : Fin n,
-      (H i r).im * ((v i).re * (v r).im - (v i).im * (v r).re) = 0 := by
-    have hSwap : ∑ i : Fin n, ∑ r : Fin n, (H i r).im * ((v i).re * (v r).im) =
-        ∑ i : Fin n, ∑ r : Fin n, (H i r).im * ((v i).im * (v r).re) := by
-      rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun r _ => ?_
-      rw [hSymIm i r]; ring
-    simp_rw [mul_sub, Finset.sum_sub_distrib]
-    linarith only [hSwap]
   have hExpand : (star (fun i => v i) ⬝ᵥ phaseImaginaryWeight H *ᵥ (fun i => v i)).re =
-      (∑ i : Fin n, ∑ r : Fin n, (H i r).im * ((v i).re * (v r).re + (v i).im * (v r).im)) +
-      (∑ i : Fin n, ∑ r : Fin n, (H i r).im * ((v i).re * (v r).im - (v i).im * (v r).re)) := by
+      ∑ i : Fin n, ∑ r : Fin n, (H i r).im * ((v i).re * (v r).re + (v i).im * (v r).im) := by
     simp only [dotProduct, Matrix.mulVec, Pi.star_apply, Complex.star_def, phaseImaginaryWeight,
       Finset.mul_sum, Complex.re_sum, Complex.mul_re, Complex.mul_im, Complex.conj_re,
       Complex.conj_im, Complex.ofReal_re, Complex.ofReal_im]
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun r _ => by ring
-  rw [hExpand, hCross, add_zero]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun r _ => by ring
+  rw [hExpand]
   simp only [dotProduct, Matrix.mulVec, realDampingMatrix, a, b, WithLp.ofLp_toLp, Finset.mul_sum]
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -231,12 +221,12 @@ theorem intrCokernelQuad_smul_ge (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
 
 /-- Elementary real linear-algebra positivity of `intrCokernelQuad` at every ordinary sample. -/
 theorem intrCokernelQuad_pos_of_sample (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
-    (met : S ≃L[ℝ] StrongDual ℝ S) (C : S →L[ℝ] E k) (D : E n →L[ℝ] S →L[ℝ] E k)
+    (met : S ≃L[ℝ] StrongDual ℝ S) (C : S →L[ℝ] E k) (Drow : E n →L[ℝ] S →L[ℝ] E k)
     (hOnto : Function.Surjective C) (hDim : Module.finrank ℝ C.ker = n)
     (ξ : StrongDual ℝ (E n)) (b : Fin 2 → StrongDual ℝ (E n)) (l : Fin 2 → S)
     (H : Matrix (Fin n) (Fin n) ℂ)
     (hOrd : Module.finrank ℝ (mixedStressPencil j C ξ).ker = 2)
-    (hS : NativePhysicalSampleAt j met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis C D ξ b l H)
+    (hS : NativePhysicalSampleAt j met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis C Drow ξ b l H)
     {w : S} (hw : w ≠ 0) :
     0 < intrCokernelQuad j C ξ l w := by
   let eucl : S ≃L[ℝ] StrongDual ℝ S := (InnerProductSpace.toDual ℝ S).toContinuousLinearEquiv
@@ -281,15 +271,15 @@ theorem intrCokernelQuad_pos_of_sample (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     rw [Fintype.linearIndependent_iff]
     intro c hc
     let vC : Fin 2 → ℂ := fun r => (c r : ℂ)
-    let T := nativePhysicalPair j met e₀.toBasis C D ξ b l
+    let T := nativePhysicalPair j met e₀.toBasis C Drow ξ b l
     have hcS : c 0 • l 0 + c 1 • l 1 = 0 := by
       have h := congrArg Subtype.val hc
       simpa only [Fin.sum_univ_two, AddSubmonoid.coe_add, Submodule.coe_toAddSubmonoid,
         SetLike.val_smul, ZeroMemClass.coe_zero, lK] using h
     have hT1v : T.1 *ᵥ vC = 0 := by
       funext a
-      have hTab (i : Fin 2) : ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, D) ξ (b i) l).1 a r = 0 := by
-        have hEq : ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, D) ξ (b i) l).1 a r =
+      have hTab (i : Fin 2) : ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, Drow) ξ (b i) l).1 a r = 0 := by
+        have hEq : ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, Drow) ξ (b i) l).1 a r =
             (e₀.toBasis.coord a) (contractionKernelCovectorOperator j.toLinearMap (b i) (c 0 • l 0 + c 1 • l 1)) := by
           simp only [Fin.sum_univ_two, map_add, map_smul, smul_eq_mul]; rfl
         rw [hEq, hcS, map_zero, map_zero]
@@ -297,7 +287,7 @@ theorem intrCokernelQuad_pos_of_sample (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
       · simp only [Matrix.mulVec, dotProduct, Pi.zero_apply, Complex.zero_re, Complex.re_sum,
           Complex.mul_re, vC, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
         have hEq : ∑ r : Fin 2, (T.1 a r).re * c r =
-            ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, D) ξ (b 0) l).1 a r := by
+            ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, Drow) ξ (b 0) l).1 a r := by
           refine Finset.sum_congr rfl fun r _ => ?_
           simp [T, nativePhysicalPair, openedRightTable, physicalRightColumns, columnsOfRealImag,
             Fintype.linearCombination_apply_single, mul_comm]
@@ -305,7 +295,7 @@ theorem intrCokernelQuad_pos_of_sample (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
       · simp only [Matrix.mulVec, dotProduct, Pi.zero_apply, Complex.zero_im, Complex.im_sum,
           Complex.mul_im, vC, Complex.ofReal_re, Complex.ofReal_im, mul_zero, zero_add]
         have hEq : ∑ r : Fin 2, (T.1 a r).im * c r =
-            ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, D) ξ (b 1) l).1 a r := by
+            ∑ r : Fin 2, c r * (fullShapeJetTable j met e₀.toBasis (C, Drow) ξ (b 1) l).1 a r := by
           refine Finset.sum_congr rfl fun r _ => ?_
           simp [T, nativePhysicalPair, openedRightTable, physicalRightColumns, columnsOfRealImag,
             Fintype.linearCombination_apply_single, mul_comm]
@@ -438,11 +428,11 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
       have hR := basis.repr.norm_map uK
       rw [← hR, EuclideanSpace.norm_sq_eq]
       refine Finset.sum_congr rfl fun j _ => ?_
-      simp [uK, map_sum, map_smul, basis.repr_self, PiLp.single_apply]
+      simp [uK, map_sum, map_smul, basis.repr_self, Pi.single_apply]
     let w : S := graph.inclusion z uK
     have hwKer : w ∈ («D».row z).ker := by
-      change «D».row z (graph.fiber z hz uK).1 = 0
-      exact (graph.fiber z hz uK).2
+      change «D».row z (graph.fiberEquiv z hz uK).1 = 0
+      exact (graph.fiberEquiv z hz uK).2
     have hPw : metricKernelProjection eucl («D».row z) w = w := by
       change w - metricRowRightInverse eucl («D».row z) («D».row z w) = w
       rw [show «D».row z w = 0 from hwKer, map_zero, sub_zero]
@@ -472,8 +462,9 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
       have hInvNorm : ‖T_z.inverse‖ ≤ 2 := by
         refine ContinuousLinearMap.opNorm_le_bound _ (by norm_num) fun y => ?_
         let q := T_z.inverse y
+        have hTq : T_z q = y := hTinv.self_apply_inverse y
         have hEq : q - y = -(T_z - ContinuousLinearMap.id ℝ (E k)) q := by
-          simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply, hTinv.self_apply_inverse, neg_sub]
+          simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.id_apply, hTq, neg_sub]
         have hDiff : ‖q - y‖ ≤ (1 / 2 : ℝ) * ‖q‖ := by
           rw [hEq, norm_neg]
           exact ((T_z - ContinuousLinearMap.id ℝ (E k)).le_opNorm q).trans (mul_le_mul_of_nonneg_right hTsub (norm_nonneg q))
@@ -548,6 +539,7 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
       refine Finset.sum_congr rfl fun j _ => by rw [map_smul, smul_eq_mul, mul_comm]
     have hIntrW := hIntr w
     unfold intrCokernelQuad at hIntrW
+    dsimp only at hIntrW
     rw [hPw, sub_self, norm_zero, sq, zero_mul, zero_add] at hIntrW
     have hWnorm : (3 / 4 : ℝ) * ‖(uK : S)‖ ≤ ‖w‖ := by
       have hTri : ‖(uK : S)‖ - ‖w‖ ≤ ‖w - (uK : S)‖ := by rw [norm_sub_rev]; exact norm_sub_norm_le _ _
@@ -609,7 +601,7 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
         have hKerSelf : «D».kernelPart z (graph.inclusion z (basis j)) = graph.inclusion z (basis j) := by
           change graph.inclusion z (basis j) - metricRowRightInverse («D».metric z) («D».row z)
             («D».row z (graph.inclusion z (basis j))) = graph.inclusion z (basis j)
-          rw [show «D».row z (graph.inclusion z (basis j)) = 0 from (graph.fiber z hz (basis j)).2, map_zero, sub_zero]
+          rw [show «D».row z (graph.inclusion z (basis j)) = 0 from (graph.fiberEquiv z hz (basis j)).2, map_zero, sub_zero]
         simp only [Matrix.conjTranspose_apply, Matrix.smul_apply, smul_eq_mul, star_mul',
           Complex.star_def, Complex.conj_I, car, physicalKernelSymbol, nativeGraphRows,
           hKerSelf, Complex.conj_ofReal, OrthonormalBasis.coe_toBasis]
@@ -702,43 +694,58 @@ theorem cell_halfRadius_cokernel_and_box_bounds
                 ∀ q : S, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j w.2.1 ξ (cell.left pt) q := by
   classical
   intro Out Stem Raw anchors nominal cell src L_k eb
-  have hr : 0 < r := T.radius_pos
-  have hscale_r : r ≤ cell.scale := T.scale_le k
-  have hsm_guard : cell.smoothOnGuard := T.smooth k
+  let _ : NormedAddCommGroup (Out →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (S →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
+  let _ : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+    ContinuousLinearMap.toNormedAddCommGroup
+  let _ : ProperSpace (Out →L[ℝ] Out) := FiniteDimensional.proper ℝ (Out →L[ℝ] Out)
+  let _ : ProperSpace Stem := prod_properSpace
+  let _ : ProperSpace (S →L[ℝ] Out) := FiniteDimensional.proper ℝ (S →L[ℝ] Out)
+  let _ : ProperSpace (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
+    FiniteDimensional.proper ℝ (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)
+  let _ : ProperSpace ((S →L[ℝ] Out) × (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out)) := prod_properSpace
+  let _ : ProperSpace Raw := prod_properSpace
+  have hdist_raw (a b : Raw) : dist a b = ‖a - b‖ := by
+    rcases a with ⟨⟨a1, a2⟩, a3, a4⟩
+    rcases b with ⟨⟨b1, b2⟩, b3, b4⟩
+    change dist ((a1, a2), (a3, a4)) ((b1, b2), (b3, b4)) = ‖((a1, a2), (a3, a4)) - ((b1, b2), (b3, b4))‖
+    simp only [Prod.norm_def, Prod.fst_sub, Prod.snd_sub, dist_eq_norm]
+  have hr : 0 < r := T.positive
+  have ck : ContinuousOn (room.shape packet) room.core :=
+    room.continuousCarrier.clm_comp (cp.mono room.subset)
+  have cj : ContinuousOn (room.jet angular) room.core :=
+    ((ContinuousLinearMap.compL ℝ S _ Out).continuous.comp_continuousOn room.continuousCarrier).clm_comp
+      (ca.mono room.subset)
+  have c₀ : ContinuousOn (outputOrbitShape (room.shape packet)) anchors :=
+    continuous_snd.continuousOn.clm_comp (ck.comp continuous_fst.continuousOn fun _ hu ↦ hu.1)
+  have d₀ : ContinuousOn (outputOrbitJet (room.jet angular)) anchors :=
+    ((ContinuousLinearMap.compL ℝ S Out Out).continuous.comp continuous_snd).continuousOn.clm_comp
+      (cj.comp continuous_fst.continuousOn fun _ hu ↦ hu.1)
+  have cn : ContinuousOn nominal anchors := continuous_id.continuousOn.prodMk (c₀.prodMk d₀)
+  have kb : IsCompact (nominal '' anchors) :=
+    (room.compact.prod (isCompact_orthogonalOutputActions (N := Out))).image_of_continuousOn cn
+  let family : Set Raw := (fun z : anchors ↦ nominal z.val) '' T.window k
+  have hincl : family ⊆ nominal '' anchors := by
+    rintro _ ⟨z, _, rfl⟩; exact ⟨z.val, z.property, rfl⟩
   let x_k : B := ⟨k.val.val.1, room.subset k.val.property.1⟩
-  have hdist_raw : ∀ x y : Raw, dist x y = ‖x - y‖ := fun _ _ ↦ dist_eq_norm _ _
-  -- Reconstruct the exact compact half-radius tube `sumTube` and `dom` (identical to `Neon2MainRatioLipschitz`)
-  have hcont_nom : ContinuousOn nominal anchors := by
-    have hshape_c : ContinuousOn (room.shape packet) room.core := room.shape_continuousOn cp
-    have hjet_c : ContinuousOn (room.jet angular) room.core := room.jet_continuousOn ca
-    exact continuousOn_id.prodMk
-      ((outputOrbitShape_continuousOn (room.shape packet) hshape_c).prodMk
-        (outputOrbitJet_continuousOn (room.jet angular) hjet_c))
-  have hcomp_anc : IsCompact anchors := room.compact_core.prod (isCompact_orthogonalOutputActions Out)
-  let family : Set Raw := nominal '' ((Subtype.val : anchors → Stem) '' T.window k)
-  have hsub_anc : (Subtype.val : anchors → Stem) '' T.window k ⊆ anchors := by
-    rintro _ ⟨z, _, rfl⟩; exact z.property
-  have hsub_img : family ⊆ nominal '' anchors := Set.image_mono hsub_anc
-  have hcomp_img : IsCompact (nominal '' anchors) := hcomp_anc.image_of_continuousOn hcont_nom
-  have hwf : ∀ v ∈ family, ∀ w : Raw, dist w v < r →
+  obtain ⟨_, _, hscale_r, _, _, hsm_guard, _⟩ := T.paid k
+  have hwf : ∀ v ∈ family, ∀ w : Raw, dist w v ≤ r →
       cell.works j met eb src (law x_k cell.d) L_k w := by
-    rintro _ ⟨_, ⟨z, hz, rfl⟩, rfl⟩ w hw
-    have ds : ‖w.1 - z.val‖ < r := by
-      rw [hdist_raw, Prod.norm_def] at hw
-      exact (le_max_left _ _).trans_lt hw
-    have dc : ‖w.2.1 - outputOrbitShape (room.shape packet) z.val‖ < r := by
-      rw [hdist_raw, Prod.norm_def, Prod.norm_def] at hw
-      exact (le_max_left _ _).trans_lt ((le_max_right _ _).trans_lt hw)
-    have dj : ‖w.2.2 - outputOrbitJet (room.jet angular) z.val‖ < r := by
-      rw [hdist_raw, Prod.norm_def, Prod.norm_def] at hw
-      exact (le_max_right _ _).trans_lt ((le_max_right _ _).trans_lt hw)
+    rintro _ ⟨z, hz, rfl⟩ w hw
+    have ds : dist w.1 z.val ≤ r := (le_max_left _ _).trans hw
+    have dc : ‖w.2.1 - outputOrbitShape (room.shape packet) z.val‖ ≤ r := by
+      rw [← dist_eq_norm]
+      exact (le_max_left _ _).trans ((le_max_right _ _).trans hw)
+    have dj : ‖w.2.2 - outputOrbitJet (room.jet angular) z.val‖ ≤ r := by
+      rw [← dist_eq_norm]
+      exact (le_max_right _ _).trans ((le_max_right _ _).trans hw)
     exact (T.haar_box k z hz w.1 ds w.2.1 dc w.2.2 dj (σ z.val.1)
       (by simpa only [sub_self, norm_zero] using hr.le) (sg z.val.1)
       (by simpa only [sub_self, abs_zero] using hr.le)).1
   let sumTube : Set Raw :=
     (fun p : Raw × Raw ↦ p.1 + p.2) '' ((closure family) ×ˢ Metric.closedBall (0 : Raw) (r / 2))
   have hcl_comp : IsCompact (closure family) :=
-    hcomp_img.of_isClosed_subset isClosed_closure (closure_minimal hsub_img hcomp_img.isClosed)
+    kb.of_isClosed_subset isClosed_closure (closure_minimal hincl kb.isClosed)
   have hsum_comp : IsCompact sumTube :=
     (hcl_comp.prod (isCompact_closedBall (0 : Raw) (r / 2))).image (continuous_fst.add continuous_snd)
   have hsum_works : ∀ w ∈ sumTube, cell.works j met eb src (law x_k cell.d) L_k w := by
@@ -768,7 +775,8 @@ theorem cell_halfRadius_cokernel_and_box_bounds
           (continuous_snd.comp (continuous_fst.comp continuous_snd))).continuousOn))
   have hpt_guard : MapsTo ptOf dom cell.guard := fun p hp ↦ by
     rcases eq_or_lt_of_le hp.2.1.1.1 with h0 | hpos
-    · simpa only [ptOf, h0, zero_smul, add_zero] using (hsum_works p.1 hp.1).1
+    · have h0' : p.2.1.1 = 0 := h0.symm
+      simpa only [ptOf, h0', zero_smul, add_zero] using (hsum_works p.1 hp.1).1
     · obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hfiber⟩ := hsum_works p.1 hp.1
       exact (hfiber p.2.1.1 hpos (hp.2.1.1.2.trans ((half_le_self hr.le).trans hscale_r))).1 hp.2.1.2
   have hpt_phys (p : Raw × ((ℝ × NativeMarkSource 96 cell.d) × ℝ)) (hp : p ∈ dom) :
@@ -831,22 +839,24 @@ theorem cell_halfRadius_cokernel_and_box_bounds
         rwa [hEq] at hPos
       refine ⟨qIm q₀, hq₀Pos, fun p hp v => ?_⟩
       have hSymA : (p.2.2 • cell.hessian (ptOf p)).transpose = p.2.2 • cell.hessian (ptOf p) := by
-        ext i l; simp [Matrix.transpose_apply, (hpt_phys p hp).2.2.1.symm ▸ rfl]
+        ext i l
+        have hS := congrFun (congrFun (hpt_phys p hp).2.2.1 i) l
+        simpa only [Matrix.transpose_apply, Matrix.smul_apply] using congrArg (p.2.2 • ·) hS
       have hRealGe (u : E n) : qIm q₀ * ‖u‖ ^ 2 ≤
           (fun i => u i) ⬝ᵥ realDampingMatrix (p.2.2 • cell.hessian (ptOf p)) *ᵥ (fun i => u i) := by
         by_cases hu : u = 0
-        · simp [hu]
+        · rw [hu]; simp [dotProduct, Matrix.mulVec]
         · have huPos : 0 < ‖u‖ := norm_pos_iff.mpr hu
           let u1 : E n := ‖u‖⁻¹ • u
           have hu1 : u1 ∈ Metric.sphere (0 : E n) 1 := by
             simp [u1, Metric.mem_sphere, dist_zero_right, norm_smul, inv_mul_cancel₀ huPos.ne']
           have hM : qIm q₀ ≤ qIm (p, u1) := hMin ⟨hp, hu1⟩
           have hScale : (fun i => u i) ⬝ᵥ realDampingMatrix (p.2.2 • cell.hessian (ptOf p)) *ᵥ (fun i => u i) =
-              ‖u‖ ^ 2 * qIm (p, u1) := by
-            simp only [qIm, u1, dotProduct, Matrix.mulVec, PiLp.smul_apply, smul_eq_mul, Finset.mul_sum]
+              qIm (p, u1) * ‖u‖ ^ 2 := by
+            simp only [qIm, u1, dotProduct, Matrix.mulVec, PiLp.smul_apply, smul_eq_mul, Finset.mul_sum, Finset.sum_mul]
             refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun l _ => by
               field_simp [huPos.ne']
-          rw [hScale, mul_comm]; exact mul_le_mul_of_nonneg_right hM (sq_nonneg _)
+          rw [hScale]; exact mul_le_mul_of_nonneg_right hM (sq_nonneg _)
       rw [phaseImaginaryWeight_quad_real_imag _ hSymA v]
       let a : E n := WithLp.toLp 2 (fun i => (v i).re)
       let b : E n := WithLp.toLp 2 (fun i => (v i).im)
@@ -858,7 +868,7 @@ theorem cell_halfRadius_cokernel_and_box_bounds
       exact add_le_add (hRealGe a) (hRealGe b)
     · refine ⟨1, zero_lt_one, fun p hp v => ?_⟩
       by_cases hv : v = 0
-      · simp [hv]
+      · rw [hv]; simp [dotProduct, Matrix.mulVec]
       · exfalso
         have hNoSph : ¬ (Metric.sphere (0 : E n) 1).Nonempty := fun hS => hne (Set.Nonempty.prod ⟨p, hp⟩ hS)
         have hn0 : n = 0 := by
@@ -897,8 +907,9 @@ theorem cell_halfRadius_cokernel_and_box_bounds
     have htube_comp : IsCompact tube := hsum_comp.inter_right hinv_closed
     have htube_onto : ∀ w ∈ tube, Function.Surjective w.2.1 := by
       rintro w ⟨_, R_inv, hcomp, _⟩ y
-      exact ⟨R_inv y, by simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
-        congrArg (fun L : Out →L[ℝ] Out ↦ L y) hcomp⟩
+      refine ⟨R_inv y, ?_⟩
+      simpa only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply] using
+        congrArg (fun L : Out →L[ℝ] Out ↦ L y) hcomp
     let domI := tube ×ˢ ((Icc (0 : ℝ) (r / 2) ×ˢ L_k) ×ˢ Icc (1 : ℝ) (1 + r / 2))
     have hdomI_comp : IsCompact domI := htube_comp.prod ((isCompact_Icc.prod hL_comp).prod isCompact_Icc)
     have hdomI_sub : domI ⊆ dom := fun _ hp => ⟨hp.1.1, hp.2⟩
