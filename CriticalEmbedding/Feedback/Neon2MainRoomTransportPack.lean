@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 import CriticalEmbedding.Feedback.Neon2MainRoomHistoryJets
+import CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
 /-!
 # Per-Room Sub-Ball Homotopy, `sourceProjection` & Continuum Transport Pack (`Neon2MainRoomTransportPack`)
@@ -73,6 +74,7 @@ open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 open CriticalEmbedding.Feedback.Neon2MainCokernelFloor
 open CriticalEmbedding.Feedback.Neon2MainCellSlowJets
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
+open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 
@@ -80,6 +82,39 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
+
+/-- Rescale a `NormalMeanChart` from `(site.reference, site.σ)` to `(site.G, site.slope)` and
+restrict its domain to an open subset `O ⊆ N₁.domain` with compact support `K ⊆ O` and zero forcing,
+preserving `stress`, `metric`, `row`, and `frame` definitionally (`rfl`). -/
+def restrictNormalMeanChartToSiteG {n k : ℕ} {M L : Type*} {S : Type}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (site : MixedPhysicalSite Reg L n M) (i : L)
+    (N₁ : NormalMeanChart S k site.reference (site.chart i) site.σ)
+    (O : Set (E n)) (opO : IsOpen O) (hOsub : O ⊆ N₁.domain)
+    (K : Set (E n)) (hKcomp : IsCompact K) (hKO : K ⊆ O) :
+    NormalMeanChart S k site.G (site.chart i) site.slope :=
+  let N_G := rescaleNormalMeanChartToSiteG site i N₁
+  { domain := O
+    openDomain := opO
+    inside := hOsub.trans N_G.inside
+    support := K
+    compact := hKcomp
+    buffered := hKO
+    stress := N_G.stress
+    metric := N_G.metric
+    row := N_G.row
+    frame := N_G.frame
+    forcing := fun _ => 0
+    metricSmooth := N_G.metricSmooth.mono hOsub
+    rowSmooth := N_G.rowSmooth.mono hOsub
+    frameSmooth := N_G.frameSmooth.mono hOsub
+    forcingSmooth := contDiffOn_const
+    positive := fun z hz => N_G.positive z (hOsub hz)
+    onto := fun z hz => N_G.onto z (hOsub hz)
+    vanishes := fun _ _ _ => rfl
+    normal := fun z hz => N_G.normal z (hOsub hz)
+    shape := fun z hz => N_G.shape z (hOsub hz) }
 
 /-! ## Section 1: Fixed-Length `s = 0` Integral & Zero-`cbk` Per-Sheet Transport Pack -/
 
@@ -884,33 +919,41 @@ theorem room_subBall_transport_pack_of_trace
       (fun x => metricKernelProjection (registeredStressCoordinateMetric n) (R.normal.row x)) M_P)
     (hDFJ : ForcingJet (max (S_ord + 2 + Q_quad) (S_ord + m_proj)) w_big O_big O_big
       (fderiv ℝ (fun x => metricKernelProjection (registeredStressCoordinateMetric n) (R.normal.row x))) M_dP)
-    (hInclFJ : ForcingJet Q_quad w_big O_big O_big
-      (purchasedGlobalKernelGraph R.normal x₀ O_big opObig (hClEtaBig (subset_closure hx₀))
-        (hObigWin.trans R.packet.inDomain)
-        (fun z hz => (hCloseCok z hz).trans_lt (by linarith only [hε1]))).inclusion M_incl)
-    (hDualSpec : ∀ (z₀ : E n) (hz₀ : z₀ ∈ O_big) (basisZ : Module.Basis (Fin n) ℝ (R.normal.row z₀).ker),
+    (hInclFJ :
+      let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
+        (closure O_eta) hCompClEta hClEtaBig
+      ForcingJet Q_quad w_big O_big O_big
+        (purchasedGlobalKernelGraph D_Obig x₀ O_big opObig (hClEtaBig (subset_closure hx₀)) Subset.rfl
+          (fun z hz => (hCloseCok z hz).trans_lt (by linarith only [hε1]))).inclusion M_incl)
+    (hDualSpec :
+      let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
+        (closure O_eta) hCompClEta hClEtaBig
+      ∀ (z₀ : E n) (hz₀ : z₀ ∈ O_big) (basisZ : Module.Basis (Fin n) ℝ (R.normal.row z₀).ker),
       (∀ a : Fin n, ‖(basisZ.coord a).toContinuousLinearMap‖ ≤ 1 + K_reader * R_row₂) →
       ∃ dual : Fin n → E n → StrongDual ℝ (StressCoordinateModel n),
         (∀ a, ContDiffOn ℝ ∞ (dual a) O_big) ∧
         (∀ y ∈ O_big, ∀ t : StressCoordinateModel n,
           t - metricRowRightInverse (InnerProductSpace.toDual ℝ (StressCoordinateModel n)).toContinuousLinearEquiv
             (R.normal.row y) (R.normal.row y t) =
-            ∑ a, dual a y t • materialKernelRows R.normal z₀ basisZ y a) ∧
+            ∑ a, dual a y t • materialKernelRows D_Obig z₀ basisZ y a) ∧
         ∀ (obs : Pos), (obs : ℝ) ≤ (w_big : ℝ) → ∀ x ∈ O_big, ∀ a : Fin n, ∀ t : StressCoordinateModel n,
           ForcingJet m_proj obs O_big {x} (fun y => dual a y t) (‖t‖ * P₁_dual))
-    (hSegSpec : ∀ (z : E n) (hz : z ∈ O_big) (basisZ : Module.Basis (Fin n) ℝ (R.normal.row z).ker),
+    (hSegSpec :
+      let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
+        (closure O_eta) hCompClEta hClEtaBig
+      ∀ (z : E n) (hz : z ∈ O_big) (basisZ : Module.Basis (Fin n) ℝ (R.normal.row z).ker),
       (∀ a : Fin n, ‖(basisZ a : StressCoordinateModel n)‖ ≤ M_incl) →
       ∀ (H₀ : Matrix (Fin n) (Fin n) ℂ) (hSymm : H₀.transpose = H₀) (hPos : (phaseImaginaryWeight H₀).PosDef)
         (ξ₀ : StrongDual ℝ (E n)),
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => H₀ rc.1 rc.2), ξ₀) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ →
         let W := physicalCoframe H₀ hSymm hPos
         let Tw := (physicalStressArrays R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M))
-          (materialKernelRows R.normal z basisZ) ξ₀).inCoframe W (nativeRoot H₀)
+          (materialKernelRows D_Obig z basisZ) ξ₀).inCoframe W (nativeRoot H₀)
         ∀ x ∈ O_big, Tw.Segment m_proj S_ord 1 (W z) (primaryNormalized 1 (W z) d (W x)) d b C₀_seg)
     (α_src : ℝ)
     (hShapeSrc : PhysicalShapeRowSource site.slope α_src (site.G ∘ ((site.chart i).symm : E n → M))
-      R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) R.normal.domain)
-    (hImm : ∀ x ∈ R.normal.domain, Function.Injective (fderiv ℝ (site.G ∘ ((site.chart i).symm : E n → M)) x))
+      R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big)
+    (hImm : ∀ x ∈ O_big, Function.Injective (fderiv ℝ (site.G ∘ ((site.chart i).symm : E n → M)) x))
     (R₀ R_B F₀ E₁ : ℝ)
     (hGeoHist : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
       R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big O_big b b (S_ord + 2 + Q_quad) cG G₀ R₀ R_B F₀ E₁)
@@ -1114,19 +1157,20 @@ theorem room_subBall_transport_pack_of_trace
         JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
         ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u,
           ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
-      let graph := purchasedGlobalKernelGraph R.normal x₀ O_big opObig (hClEtaBig (subset_closure hx₀))
-        (hObigWin.trans R.packet.inDomain)
+      let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
+        (closure O_eta) hCompClEta hClEtaBig
+      let graph := purchasedGlobalKernelGraph D_Obig x₀ O_big opObig (hClEtaBig (subset_closure hx₀)) Subset.rfl
         (fun z hz => (hCloseCok z hz).trans_lt (by linarith only [hε1]))
       ∀ (basis : Module.Basis (Fin n) ℝ (R.normal.row x₀).ker),
         (∀ a : Fin n, ‖(basis a : StressCoordinateModel n)‖ = 1) →
         (∀ a : Fin n, ‖(basis.coord a).toContinuousLinearMap‖ ≤ 1) →
         ‖graph.coordinates‖ ≤ M_P →
-        let rows := fun p : E n × Ang => nativeGraphRows R.normal graph basis p.1
+        let rows := fun p : E n × Ang => nativeGraphRows D_Obig graph basis p.1
         let car := fun p : E n × Ang => physicalKernelSymbol R.normal.stress (rows p) (ξ p)
         let con := fun p : E n × Ang => physicalConnectionMatrix R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M)) (rows p)
         let dir := fun (p : E n × Ang) l => physicalKernelSymbol R.normal.stress (rows p)
           (InnerProductSpace.toDual ℝ (E n) (EuclideanSpace.basisFun (Fin n) ℝ l))
-        let L : E n × Ang → Matrix (Fin 2) (Fin n) ℂ := fun p r a => (nativeGraphLeft R.normal graph basis (lLeft p) r a : ℂ)
+        let L : E n × Ang → Matrix (Fin 2) (Fin n) ℂ := fun p r a => (nativeGraphLeft D_Obig graph basis (lLeft p) r a : ℂ)
         let B := fun p : E n × Ang => nativeRightColumn (bRight p)
         let U := fun p : E n × Ang => nativeProjectedColumn (H p) p.1 (dir p) (L p) (B p)
         let R_inv := fun p : E n × Ang => canonicalCarrierRightInverse (Complex.I • car p p.1) (L p)
@@ -1243,13 +1287,15 @@ theorem room_subBall_transport_pack_of_trace
           (∀ u : Fin fs.length, ∀ l : Fin n,
             ((fs.get u p) l).totalDegree ≤ D₀ ∧
             polyCutNorm D₀ ((fs.get u p) l) ≤ C_hist * (1 + gap⁻¹) ^ S_ord) →
+          let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
+            (closure O_eta) hCompClEta hClEtaBig
           ∀ (basisZ : Module.Basis (Fin n) ℝ (R.normal.row p.1).ker)
             (hDim : Module.finrank ℝ (R.normal.row p.1).ker = n)
             (dual : Fin n → E n → StrongDual ℝ (StressCoordinateModel n))
             (hDualExp : ∀ y ∈ O_big, ∀ t : StressCoordinateModel n,
               t - metricRowRightInverse (InnerProductSpace.toDual ℝ (StressCoordinateModel n)).toContinuousLinearEquiv
                 (R.normal.row y) (R.normal.row y t) =
-                ∑ a, dual a y t • materialKernelRows R.normal p.1 basisZ y a)
+                ∑ a, dual a y t • materialKernelRows D_Obig p.1 basisZ y a)
             (hDualJet : ∀ x ∈ O_big, ∀ a : Fin n, ∀ t : StressCoordinateModel n,
               ForcingJet m_proj obs O_big {x} (fun y => dual a y t) (‖t‖ * P₁_dual))
             (sample : NativePhysicalSampleAt R.normal.stress (R.normal.metric p.1) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
@@ -1263,7 +1309,7 @@ theorem room_subBall_transport_pack_of_trace
                 ((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
                   ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z) ≠ 0),
           have hPos : (phaseImaginaryWeight (H p)).PosDef := sample.2.2.2.2.1
-          let rowsZ := materialKernelRows R.normal p.1 basisZ
+          let rowsZ := materialKernelRows D_Obig p.1 basisZ
           let L_z : Matrix (Fin 2) (Fin n) ℂ := fun r a =>
             (actualLeftCoordinates (R.normal.row p.1) basisZ (lLeft p) (fun r => (sample.2.1 r).1) r a : ℂ)
           let T_z := physicalStressArrays R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M)) rowsZ (ξ p)
@@ -1624,13 +1670,14 @@ theorem room_subBall_transport_pack_of_trace
       (fun q hq => by
         obtain ⟨_, _, _, hα, _⟩ := hMatch j_r q.2 (hΩinBody q.2 hq.2)
         exact ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩)
+    let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig hObigDom (closure O_eta) hCompClEta hClEtaBig
     exact room_sheet_homotopy_and_projection (Module.finBasis ℝ (StressCoordinateModel n)) j₀
       (registeredStressCoordinateMetric n) hDimS S_ord Q_ord Q_quad J_max m_proj N_cut
       χ compactχ smoothχ plateauχ ((n : ℝ) * M_H_mat) c_pd M_ξ M_ll L_hx L_slow M_P M_dP M_incl C_ratio cG G₀ H₀ E₀
       c_intr c_U B_η B_g B_σ C_hist M_c_box L_q M_room R_pad E_str hc hcIntr hMll hMP0 hMincl0 hChist1
-      K_reader R_row₂ hKreader hRrow P₁_dual C₀_seg site i hm hm1 R.normal R.tensor_eq b d w_big hb1 hdb hbw
+      K_reader R_row₂ hKreader hRrow P₁_dual C₀_seg site i hm hm1 D_Obig R.tensor_eq b d w_big hb1 hdb hbw
       gap hgap hgap1 hRatioGap hPair O O_eta O_big opO opOeta opObig hOOeta hClEtaBig hCompClEta
-      hObigDom hObigTarget hObigSiteWin hObigConv (fun x _ => congrFun R.metric_eq x) x₀ hx₀ c₀
+      Subset.rfl hObigTarget hObigSiteWin hObigConv (fun x _ => congrFun R.metric_eq x) x₀ hx₀ c₀
       hRowJet0 hInvBd ε_cok hε0 hε1 hε2 hCloseCok hPFJ hDFJ hInclFJ hDualSpec hSegSpec α_src hShapeSrc hImm
       R₀ R_B F₀ E₁ hGeoHist hHessHist hGeoHom hHessHom hSynHom Ω_ang K_ang opAng ckAng hKang a_ang haMem
       h ν hh hν η hηSm hη0 hη1 hηOne hηSupp hηJet (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
