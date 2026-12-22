@@ -167,7 +167,7 @@ theorem norm_vecOfMat2_eq_sqrt_trace {n : ℕ} (U : Matrix (Fin n) (Fin 2) ℂ) 
     simp only [vecOfMat2, WithLp.ofLp_toLp, Real.norm_eq_abs, sq_abs]
   rw [← hsq, Real.sqrt_sq (norm_nonneg _)]
 
-private theorem spectralRatio_radial_scale {α a d : ℝ} (hα : 0 < α) (hd : 0 < d) :
+private theorem spectralRatio_radial_scale {α a d : ℝ} (hα : 0 < α) (_hd : 0 < d) :
     spectralRatio (α * a) (α ^ 2 * d) = spectralRatio a d := by
   have hsq : Real.sqrt ((α * a) ^ 2 + α ^ 2 * d) = α * Real.sqrt (a ^ 2 + d) := by
     rw [show (α * a) ^ 2 + α ^ 2 * d = α ^ 2 * (a ^ 2 + d) by ring,
@@ -509,13 +509,10 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   let met := registeredStressCoordinateMetric n
   let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
-    hwindow, _, _, hfields⟩ := trace
+    hwindow, _, _, _⟩ := trace
   subst hnormal
   obtain ⟨j_p, rfl⟩ := labels.surjective j_r
   obtain ⟨change, hch_mem, hch_eq⟩ := hReadings j_p
-  obtain ⟨_, _, _, hratio_whole, _⟩ := hfields j_p
-  have hBasisP : P_old.basis = eb := menu.basis_eq
-  have hBasisR : R.packet.basis = eb := hratio_whole.2.1.trans hBasisP
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hScaleLe : P_old.samplingRadius ≤ r / 2 := by rw [menu.radius]; exact menu.scale_le
   have hScaleHalf : P_old.samplingRadius ∈ Icc (0 : ℝ) (r / 2) := ⟨P_old.radius_pos.le, hScaleLe⟩
@@ -616,8 +613,6 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     -- Also compute `twoColumnGram U_fz` for ratio equality
     have hphys_fz : NativePhysicalSampleAt j₀ met eb (jet z₀).2.1 (jet z₀).2.2 ξ
         (cell.right pt) (cell.left pt) (cell.hessian pt) := by
-      have hdist : dist (jet z₀) ((live.mark, live.action), live.nominalJetPair book) ≤ r / 2 :=
-        (hclose z₀ (hwindow ▸ hz₀)).le
       obtain ⟨paid⟩ := receipt.1
       have hinto : z₀ ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hz₀)).2 j_p
       obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := ((paid.box j_p).2.2 z₀ hinto).1
@@ -791,7 +786,8 @@ theorem exists_uniform_sheet_subBall_constants (n arityCap : ℕ)
         ENNReal.ofReal (B_ord * c_sep d) := by
       have h1 := hFail j (c_sep d * a) (mul_nonneg (hcsPos d).le ha.le)
         ((mul_le_mul_of_nonneg_right hcs_le ha.le).trans hSepMax1)
-      have hEq : B_ord * (c_sep d * a) / a = B_ord * c_sep d := by field_simp [ha.ne']
+      have hEq : B_ord * (c_sep d * a) / a = B_ord * c_sep d := by
+        rw [← mul_assoc, mul_div_cancel_right₀ _ ha.ne']
       rwa [hEq] at h1
     have hLz1 : L_z * t_room ≤ (c_sep d * a) / (4 * ((B_res : ℝ) + 1) ^ 3) :=
       hLz.trans (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hcs_ge ha.le) (by positivity))
@@ -816,7 +812,7 @@ sub-ball strata `U_sub s ⊆ radialMomentBody arity` with Haar measure at least
 `ENNReal.ofReal (ρ_sub ^ finrank ℝ (radialMomentAmbient arity) * reserve)`, such that ANY tuple
 `node` with `∀ s, node s ∈ U_sub s` pulls back to a genuine degree-`deg` `RadialFixedMomentPacket`! -/
 theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin k → ℕ)
-    {reserve : ℝ} (hres : 0 < reserve)
+    {reserve : ℝ} (_hres : 0 < reserve)
     (hStrata : RadialMomentStrata arity deg slots reserve)
     {t₀ : radialMomentAmbient arity} (ht₀ : t₀ ∈ (1 / 2 : ℝ) • radialMomentBody arity)
     {ρ_sub : ℝ} (hρpos : 0 < ρ_sub) (hρle : ρ_sub ≤ 1 / 2) :
@@ -851,7 +847,8 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
         ENNReal.ofReal (ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity)) * radialMomentHaar arity (U s) :=
       (hPush s).2.1
     rw [hEq, ENNReal.ofReal_mul (pow_nonneg hρpos.le _)]
-    exact mul_le_mul_left' (hU s).2 _
+    gcongr
+    exact (hU s).2
   · have hPull (s : Fin slots) : ∃ x ∈ U s, node s = φ x := (hPush s).2.2 (node s) (hNode s)
     choose x hxU hxEq using hPull
     obtain ⟨pack, hNodeEq⟩ := hPack x hxU

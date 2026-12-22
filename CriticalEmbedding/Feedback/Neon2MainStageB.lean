@@ -162,7 +162,7 @@ theorem exists_twoBand_stage_combined_cap
     (fraction : Pos) (fee : ℝ) (hfee : 1 ≤ fee)
     (J₂ N_Y N_Z N_R : ℕ) (P₁_hi P_Y_hi P_Z_hi : ForcingSeedRate)
     (C_nat0 C_err0 C_nat1 C_err1 : ℝ) :
-    let cmp := original_charged_chart_displacement atlas win
+    let cmp := original_charged_chart_displacement_near atlas win
     let δ_cmp := cmp.choose
     let A_cmp := cmp.choose_spec.2.choose
     let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
@@ -175,7 +175,7 @@ theorem exists_twoBand_stage_combined_cap
       J₂ N_Y N_Z N_R P₁_hi P_Y_hi P_Z_hi).choose
     let R1 := twoBandSuppCoeff1 n A_cmp
     let R2 := twoBandSuppCoeff2 n A_cmp
-    0 < δ_cmp ∧ 1 ≤ A_cmp ∧ ChargedAtlasComparison atlas win δ_cmp A_cmp ∧
+    0 < δ_cmp ∧ 1 ≤ A_cmp ∧ ChargedAtlasComparisonNear atlas win δ_cmp A_cmp ∧
       ∃ cap : Pos, (cap : ℝ) < 1 ∧ (cap : ℝ) ≤ (attenLim : ℝ) ∧
         ∀ (h s : ℝ) (hh : 0 < h), h ≤ (cap : ℝ) → 0 < s → s ≤ 1 →
           let e := blockExponent stage
@@ -200,7 +200,7 @@ theorem exists_twoBand_stage_combined_cap
   intro cmp δ_cmp A_cmp R_harm L_cnt par m₀ cost₁ attenLim R1 R2
   have hδ : 0 < δ_cmp := cmp.choose_spec.1
   have hA : 1 ≤ A_cmp := cmp.choose_spec.2.choose_spec.1
-  have hCmp : ChargedAtlasComparison atlas win δ_cmp A_cmp := cmp.choose_spec.2.choose_spec.2
+  have hCmp : ChargedAtlasComparisonNear atlas win δ_cmp A_cmp := cmp.choose_spec.2.choose_spec.2
   obtain ⟨capP, _, hP⟩ := exists_twoBand_palette_collar_cap n stage par hδ hA
   obtain ⟨cMesh, _, hMesh⟩ := stage2_rpow_absorb_cap ((2 * ((n : ℝ) + 1)) / δ_cmp)
     (blockExponent stage / 2) (half_pos (blockExponent_pos stage))

@@ -50,15 +50,20 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Coefficients
+open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2LeftRightPhases
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2TwoTierUnifiedBudget
+open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
 open CriticalEmbedding.Feedback.Neon2TwoBandDrivenClosure
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
+open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2WeightedHermiteClosure
 open CriticalEmbedding.Feedback.Neon2MainHermiteAdapter
 open CriticalEmbedding.Feedback.Neon2MainStageA
@@ -101,7 +106,7 @@ private theorem strict_rpow_absorb_cap (C α δ : ℝ) (hα : 0 < α) (hδ : 0 <
     C * h ^ α ≤ max 0 C * h ^ α := mul_le_mul_of_nonneg_right (le_max_right 0 C) (Real.rpow_nonneg hh.le _)
     _ ≤ max 0 C * B⁻¹ := mul_le_mul_of_nonneg_left hPow (le_max_left 0 C)
     _ < (B * δ) * B⁻¹ := mul_lt_mul_of_pos_right hCB (inv_pos.mpr hBpos)
-    _ = δ := by field_simp [hBpos.ne']
+    _ = δ := by rw [mul_right_comm, mul_inv_cancel₀ hBpos.ne', one_mul]
 
 /-- **Unified Pre-State Joint-LLL Amplitude Cap (`exists_twoPartition_jointLLL_cap`)**:
 Produces ONE positive ceiling `cap < 1` simultaneously discharging:
@@ -220,15 +225,15 @@ theorem exists_twoPartition_jointLLL_cap
     rw [hd₀Eq, hstep₁Eq, mul_div_assoc, ← Real.rpow_sub hh]
     congr 2; ring
   have hGe1_1 : (1 : ℝ) ≤ h ^ (-par.β) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -par.β ≤ 0 by linarith only [hβPos])
   have hGe1_2 : (1 : ℝ) ≤ h ^ (-(2 * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -(2 * par.β) ≤ 0 by linarith only [hβPos])
   have hGe1_3n : (1 : ℝ) ≤ h ^ (-(3 * (n : ℝ) * par.β)) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
-      (by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
+      (show -(3 * (n : ℝ) * par.β) ≤ 0 by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
   have hGe1_12n : (1 : ℝ) ≤ h ^ (-(12 * (n : ℝ) * par.β)) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
-      (by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
+      (show -(12 * (n : ℝ) * par.β) ≤ 0 by have : (0 : ℝ) ≤ n := Nat.cast_nonneg n; nlinarith only [this, hβPos])
   have hBound0Le : bound₀ ≤ B₀ * h ^ (-(3 * (n : ℝ) * par.β)) := by
     have hBase : 2 * (halo / step₀) + 5 ≤ (2 * C_span + 5) * h ^ (-(2 * par.β)) := by
       rw [hRatio0]; nlinarith only [hGe1_2]
@@ -289,7 +294,8 @@ theorem exists_twoPartition_jointLLL_cap
       exact add_nonneg hb0 hb1
     have hceil : (cap_deg : ℝ) ≤ (bound₀ + bound₁) + 1 := (Nat.ceil_lt_add_one hbb).le
     dsimp only [B_deg]
-    nlinarith only [hceil, hBound0Le, hBound1Le, hGe1_3n]
+    rw [add_mul, add_mul, one_mul]
+    linarith only [hceil, hBound0Le, hBound1Le, hGe1_3n]
   have hTotLe : ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap_deg ^ 4) : ℕ) + 1 : ℝ) ≤
       B_tot * h ^ (-(12 * (n : ℝ) * par.β)) := by
     have hPow4 : (cap_deg : ℝ) ^ 4 ≤ B_deg ^ 4 * h ^ (-(12 * (n : ℝ) * par.β)) := by
@@ -300,7 +306,14 @@ theorem exists_twoPartition_jointLLL_cap
     push_cast
     have hc4 : (0 : ℝ) ≤ 4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ) := by positivity
     dsimp only [B_tot]
-    nlinarith only [hPow4, hGe1_12n, hc4]
+    have hMain := mul_le_mul_of_nonneg_left hPow4 hc4
+    have hEqL : 4 * ((Fintype.card (Option (Fin 4 → Fin 3)) : ℝ) * (cap_deg : ℝ) ^ 4) =
+        (4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ)) * (cap_deg : ℝ) ^ 4 := by ring
+    have hEqR : (4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ) * B_deg ^ 4 + 1) * h ^ (-(12 * (n : ℝ) * par.β)) =
+        (4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ)) * (B_deg ^ 4 * h ^ (-(12 * (n : ℝ) * par.β))) +
+        h ^ (-(12 * (n : ℝ) * par.β)) := by ring
+    rw [hEqL, hEqR]
+    linarith only [hMain, hGe1_12n]
   have hLLL : Real.exp 1 * (cost₁ / (reserve : ℝ) + cost₂ / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap_deg ^ 4) : ℕ) + 1 : ℝ) < 1 := by
     have hFacNN : 0 ≤ Real.exp 1 * (cost₁ / (reserve : ℝ) + cost₂ / (reserve : ℝ) ^ 2) := by
@@ -308,21 +321,34 @@ theorem exists_twoPartition_jointLLL_cap
       have hc2 : 0 ≤ cost₂ := mul_nonneg pair.property (Real.rpow_nonneg hh.le _)
       positivity
     have hTerm1 : Real.exp 1 * (cost₁ / (reserve : ℝ)) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) < 1 / 2 := by
+      have hPow : h ^ (par.η - par.β) * h ^ (-(12 * (n : ℝ) * par.β)) =
+          h ^ ((par.η - par.β) - 12 * (n : ℝ) * par.β) := by
+        rw [← Real.rpow_add hh, ← sub_eq_add_neg]
       have heq : Real.exp 1 * (cost₁ / (reserve : ℝ)) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) =
           (Real.exp 1 * ((single : ℝ) / (reserve : ℝ)) * B_tot) * h ^ ((par.η - par.β) - 12 * (n : ℝ) * par.β) := by
         dsimp only [cost₁]
-        rw [Real.rpow_sub hh]
-        have hneg : h ^ (-(12 * (n : ℝ) * par.β)) = (h ^ (12 * (n : ℝ) * par.β))⁻¹ := Real.rpow_neg hh.le _
-        rw [hneg]; field_simp
+        calc
+          Real.exp 1 * ((single : ℝ) * h ^ (par.η - par.β) / (reserve : ℝ)) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β)))
+              = (Real.exp 1 * ((single : ℝ) / (reserve : ℝ)) * B_tot) *
+                  (h ^ (par.η - par.β) * h ^ (-(12 * (n : ℝ) * par.β))) := by ring
+          _ = (Real.exp 1 * ((single : ℝ) / (reserve : ℝ)) * B_tot) *
+                  h ^ ((par.η - par.β) - 12 * (n : ℝ) * par.β) := by rw [hPow]
       rw [heq]; exact h3 h hh hle3
     have hTerm2 : Real.exp 1 * (cost₂ / (reserve : ℝ) ^ 2) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) < 1 / 2 := by
+      have hPow : h ^ ((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) * h ^ (-(12 * (n : ℝ) * par.β)) =
+          h ^ (((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) - 12 * (n : ℝ) * par.β) := by
+        rw [← Real.rpow_add hh, ← sub_eq_add_neg]
       have heq : Real.exp 1 * (cost₂ / (reserve : ℝ) ^ 2) * (B_tot * h ^ (-(12 * (n : ℝ) * par.β))) =
           (Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) * B_tot) *
             h ^ (((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) - 12 * (n : ℝ) * par.β) := by
         dsimp only [cost₂]
-        rw [Real.rpow_sub hh]
-        have hneg : h ^ (-(12 * (n : ℝ) * par.β)) = (h ^ (12 * (n : ℝ) * par.β))⁻¹ := Real.rpow_neg hh.le _
-        rw [hneg]; field_simp
+        calc
+          Real.exp 1 * ((pair : ℝ) * h ^ ((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) / (reserve : ℝ) ^ 2) *
+              (B_tot * h ^ (-(12 * (n : ℝ) * par.β)))
+              = (Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) * B_tot) *
+                  (h ^ ((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) * h ^ (-(12 * (n : ℝ) * par.β))) := by ring
+          _ = (Real.exp 1 * ((pair : ℝ) / (reserve : ℝ) ^ 2) * B_tot) *
+                  h ^ (((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β) - 12 * (n : ℝ) * par.β) := by rw [hPow]
       rw [heq]; exact h4 h hh hle4
     calc
       Real.exp 1 * (cost₁ / (reserve : ℝ) + cost₂ / (reserve : ℝ) ^ 2) *
@@ -365,7 +391,7 @@ private lemma stageC_site_congr
     {A₁ A₂ : BufferedScalarAtlas «ι» n M}
     (w₁ : MixedPriceGeometry A₁) (w₂ : MixedPriceGeometry A₂)
     (hA : A₁ = A₂) (hw : w₁.window = w₂.window) :
-    (ChargedAtlasComparison A₂ w₂ δ_cmp A_cmp → ChargedAtlasComparisonNear A₁ w₁ δ_cmp A_cmp) ∧
+    (ChargedAtlasComparisonNear A₂ w₂ δ_cmp A_cmp → ChargedAtlasComparisonNear A₁ w₁ δ_cmp A_cmp) ∧
     (∀ K : NativeGridSeedCosts,
       pricedGridParameters (κ := Reg) (q := q) j dual basis A₁ w₁ stage m₀ rawRates K =
         pricedGridParameters (κ := Reg) (q := q) j dual basis A₂ w₂ stage m₀ rawRates K ∧
@@ -376,7 +402,7 @@ private lemma stageC_site_congr
   cases w₂
   dsimp only at hw
   subst hw
-  exact ⟨fun h => chargedAtlasComparisonNear_of_chargedAtlasComparison h, fun _ => ⟨rfl, rfl⟩⟩
+  exact ⟨id, fun _ => ⟨rfl, rfl⟩⟩
 
 /-- **Acyclic 3-Stage Weighted-Hermite Pre-State Ladder (`exists_threeStage_weighted_solves_and_caps`)**:
 Runs `exists_weighted_stage_solves_of_keyWitness` cleanly in strict non-circular order
@@ -416,7 +442,7 @@ theorem exists_threeStage_weighted_solves_and_caps
     (hB0 : 0 ≤ B_row) (hI0 : 0 ≤ I_row) (hβ0 : 0 ≤ Bβ)
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hBg0 : 0 ≤ B_gram) (hBc0 : 0 ≤ B_comp) (hBl0 : 0 ≤ B_left)
     (C_nat0 C_err0 C_nat1 C_err1 : ℝ) :
-    let cmp := original_charged_chart_displacement atlas win
+    let cmp := original_charged_chart_displacement_near atlas win
     let A_cmp := cmp.choose_spec.2.choose
     let R_harm : ℝ≥0 := twoBandHarmCoeff n A_cmp
     let L_cnt := twoBandStageACountLoss n stage dv c_exp
@@ -673,7 +699,6 @@ theorem exists_threeStage_weighted_solves_and_caps
   have hMono := twoBandSuppCoeff_mono n hA1
   have hCY0 : 0 ≤ max 1 (2 * max C_U (max 0 0)) := zero_le_one.trans (le_max_left _ _)
   have hCZ0 : 0 ≤ max 1 (2 * max C_U (max (max 1 (2 * max C_U (max 0 0))) 0)) := zero_le_one.trans (le_max_left _ _)
-  have hCR0 : 0 ≤ max 1 (2 * max C_U (max C_P0 0)) := zero_le_one.trans (le_max_left _ _)
   -- Verify `twoTierBaseCost` loss profile for `twoBandStageAPar_eq_twoTierSampling`
   have hC1Loss : cost₁.primaryCount.loss = L_cnt := rfl
   have hP1CostLoss : cost₁.primary.loss = L_cnt + ((quarticFeedbackOrder m₀ depthG : ℕ) : ℝ≥0) := rfl
@@ -735,14 +760,14 @@ theorem exists_threeStage_weighted_solves_and_caps
       (hMono.2.2.2.2.trans (by linarith only [hGe1.2.2])) grade_hi_2 0 hgr2
       floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left
       hfloor hcap_ang hB0 hI0 hβ0 hcG hG₀ hBg0 hBc0 hBl0
-      P₁_hi P_V2_hi P_Z2_hi hCU (le_max_of_le_left (b := C_P0) hCY0) (le_max_of_le_left (b := C_R) hCZ0)
+      P₁_hi P_V2_hi P_Z2_hi hCU (le_max_of_le_left (c := C_P0) hCY0) (le_max_of_le_left (c := C_R) hCZ0)
   have hSame := twoTier_same_sampling_eq (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P
   have hSampPar : twoTierSampling (q := q) j dual basis atlas win stage m₀ rawRates cost₁ extra₀ extra₁ C_P = par :=
     twoBandStageAPar_eq_twoTierSampling q j dual basis atlas win stage dv c_exp rawRates cost₁ extra₀ extra₁ C_P
       hC1Loss hP1CostLoss hM0CostLoss hM1CostLoss
   obtain ⟨C_err_0, cap0, _, _, hRun0⟩ := hS0 rawRates K₁p (hSame.1.trans hSampPar)
   obtain ⟨C_err_1, cap1, _, _, hRun1⟩ := hS1 rawRates mid₁p (hSame.2.1.trans hSampPar)
-  obtain ⟨C_err_2, cap2, _, _, hRun2⟩ := hS2 rawRates K₂f (hSame.2.2.2.trans hSampPar)
+  obtain ⟨C_err_2, cap2, _, _, hRun2⟩ := hS2 rawRates K₂f (hSame.2.2.2.2.trans hSampPar)
   obtain ⟨_, _, hCmpAll, capComb, hCombLt1, hCombLeAtten, hCombSpec⟩ :=
     exists_twoBand_stage_combined_cap (q := q) j dual basis atlas win stage dv c_exp rawRates kernels
       C_prim C_cnt C_mean0 C_P C_M E₀ fixed₀_hi fixed₁_hi fraction fee hfee
@@ -798,7 +823,8 @@ theorem exists_threeStage_weighted_solves_and_caps
             = (8 * R0) * (Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) := by ring
         _ ≤ (8 * R2) * (Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) :=
             mul_le_mul_of_nonneg_right (by linarith only [hR0leR2]) hPowNN
-        _ ≤ _ := by simpa only [mul_assoc] using hComb.1.1.2.2
+        _ = 8 * R2 * Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β) := by ring
+        _ ≤ _ := hComb.1.1.2.2
     have hCollar0 : (site.scale : ℝ) * ((2 * Real.sqrt (n : ℝ) + 8 * R0) *
         Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) ≤ cmp.choose := by
       calc
@@ -809,20 +835,25 @@ theorem exists_threeStage_weighted_solves_and_caps
         _ ≤ (8 * R1 + 8 * R2) *
                 ((site.scale : ℝ) * (Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β))) :=
             mul_le_mul_of_nonneg_right (by linarith only [h2sqLe8R1, hR0leR2]) hScalePowNN
-        _ ≤ cmp.choose := by simpa only [mul_assoc, mul_left_comm] using hComb.1.1.2.1
+        _ = (site.scale : ℝ) * ((8 * R1 + 8 * R2) *
+              Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) := by ring
+        _ ≤ cmp.choose := hComb.1.1.2.1
     have hS0Out := hA0.2 rim phase wave G origin cellIdx hmask hCmpSite hcarry hObsWin wPos scaleW
       hOut0 hComb.1.1.1 hCollar0 keyOwner keyCenter keyScale hord hPalHit hKeyWit
       hP1LossK1p (fun h => by omega) (fun h => by omega) hUatt (fun h => by omega) (fun h => by omega)
     have hRes := enlargedBand0AttenuatedStage_of_solves (q := q) (t := 0) j dual basis site phase wave
       G stage m₀ rawRates K₁p cover rooms origin cellIdx uniqueCell sourceBody charged
-      (by rwa [hParK1p]) R0 R_harm keyOwner keyCenter keyScale P_Y N_Y grade_hi_0 hgr0 hNle
+      (by dsimp only; rw [hParK1p]; exact lossBound) R0 R_harm keyOwner keyCenter keyScale P_Y N_Y grade_hi_0 hgr0 hNle
       freq K_slow_0 C_err_0 _
-      (by rw [hPricesSiteEq K₁p]; exact hA0.1.1)
-      (by rw [hParK1p, hPricesSiteEq K₁p]; exact hA0.1.2)
+      (by dsimp only; rw [hPricesSiteEq K₁p]; exact hA0.1.1)
+      (by dsimp only; rw [hParK1p, hPricesSiteEq K₁p]; exact hA0.1.2)
       (by
+        dsimp only
         intro b hb
-        obtain ⟨S, hOwn, hCtr, hScl, _, hRm⟩ := hS0Out b hb
-        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rwa [hParK1p]⟩)
+        have hbS := hS0Out b hb
+        dsimp only [HasWeightedKeySolve] at hbS
+        obtain ⟨S, hOwn, hCtr, hScl, _, hRm⟩ := hbS
+        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rw [hParK1p]; exact hRm⟩)
     simpa only [hParK1p] using hRes
   · -- Stage 1 (`mid₁p`)
     intro Cut _ _ rim phase wave U Y G cover rooms origin cellIdx uniqueCell sourceBody hmask hcarry
@@ -838,7 +869,8 @@ theorem exists_threeStage_weighted_solves_and_caps
             = (8 * R1) * (Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) := by ring
         _ ≤ (8 * R2) * (Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) :=
             mul_le_mul_of_nonneg_right (by linarith only [hR1leR2]) hPowNN
-        _ ≤ _ := by simpa only [mul_assoc] using hComb.1.1.2.2
+        _ = 8 * R2 * Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β) := by ring
+        _ ≤ _ := hComb.1.1.2.2
     have hCollar1 : (site.scale : ℝ) * ((8 * R0 + 8 * R1) *
         Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) ≤ cmp.choose := by
       calc
@@ -849,24 +881,29 @@ theorem exists_threeStage_weighted_solves_and_caps
         _ ≤ (8 * R1 + 8 * R2) *
                 ((site.scale : ℝ) * (Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β))) :=
             mul_le_mul_of_nonneg_right (by linarith only [hR0leR1, hR1leR2]) hScalePowNN
-        _ ≤ cmp.choose := by simpa only [mul_assoc, mul_left_comm] using hComb.1.1.2.1
+        _ = (site.scale : ℝ) * ((8 * R1 + 8 * R2) *
+              Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β)) := by ring
+        _ ≤ cmp.choose := hComb.1.1.2.1
     have hPYEq : P_Y_hi_cost1 = P_Y_hi :=
       (attenuatedStage0RatePre_K1p_eq_cost1 (q := q) j dual basis atlas win stage m₀ rawRates cost₁
         extra₀ extra₁ C_P R_harm N_Y fixed₀_hi meanRate₀_hi P₁_hi).symm
     have hS1Out := hA1Run.2 rim phase wave G origin cellIdx hmask hCmpSite hcarry hObsWin wPos scaleW
       hOut1 hComb.1.1.1 hCollar1 keyOwner keyCenter keyScale hord hPalHit hKeyWit
-      hP1LossMid1p (fun _ => hPYEq.symm ▸ hLV) (fun h => by omega)
-      hUatt (fun _ => hPYEq.symm ▸ hYatt) (fun h => by omega)
+      hP1LossMid1p (fun _ => by rw [hPYEq]; exact hLV) (fun h => by omega)
+      hUatt (fun _ key o z hz => by rw [hPYEq]; exact hYatt key o z hz) (fun h => by omega)
     have hRes := enlargedBand0AttenuatedStage_of_solves (q := q) (t := 1) j dual basis site phase wave
       G stage m₀ rawRates mid₁p cover rooms origin cellIdx uniqueCell sourceBody charged
-      (by rwa [hParMid]) R1 R_harm keyOwner keyCenter keyScale P_Z N_Z grade_hi_1 hgr1 hNle
+      (by dsimp only; rw [hParMid]; exact lossBound) R1 R_harm keyOwner keyCenter keyScale P_Z N_Z grade_hi_1 hgr1 hNle
       freq K_slow_1 C_err_1 _
-      (by rw [hPricesSiteEq mid₁p]; exact hA1Run.1.1)
-      (by rw [hParMid, hPricesSiteEq mid₁p]; exact hA1Run.1.2)
+      (by dsimp only; rw [hPricesSiteEq mid₁p]; exact hA1Run.1.1)
+      (by dsimp only; rw [hParMid, hPricesSiteEq mid₁p]; exact hA1Run.1.2)
       (by
+        dsimp only
         intro b hb
-        obtain ⟨S, hOwn, hCtr, hScl, _, hRm⟩ := hS1Out b hb
-        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rwa [hParMid]⟩)
+        have hbS := hS1Out b hb
+        dsimp only [HasWeightedKeySolve] at hbS
+        obtain ⟨S, hOwn, hCtr, hScl, _, hRm⟩ := hbS
+        exact ⟨S, hOwn, hCtr, hScl, hWaveBand0 S.key, by rw [hParMid]; exact hRm⟩)
     simpa only [hParMid] using hRes
   · -- Stage 2 (`K₂f`, two-band left-sector-orthogonal)
     intro Cut _ _ rim phase wave U Y_w P Z_w R_w hUord hYord hZord hUleft hYleft hZleft
@@ -876,7 +913,7 @@ theorem exists_threeStage_weighted_solves_and_caps
       hUatt_fine hVatt_fine hZatt_fine hUatt_coarse hYatt_coarse hZatt_coarse
     have hParK2f : pricedGridParameters (κ := Reg) (q := q) j dual basis site.atlas
         ⟨site.window, site.closed, site.inside⟩ stage m₀ rawRates K₂f = par :=
-      hParSiteEq K₂f (hSame.2.2.2.trans hSampPar)
+      hParSiteEq K₂f (hSame.2.2.2.2.trans hSampPar)
     have hOut2 : 8 * R2 * Real.sqrt (site.amplitude ^ blockExponent stage) * site.amplitude ^ (-par.β) ≤ (wPos : ℝ) / 2 := by
       rw [scaleW]; exact hComb.1.1.2.2
     have hCollar2 : (site.scale : ℝ) * ((8 * R1 + 8 * R2) *
@@ -888,9 +925,9 @@ theorem exists_threeStage_weighted_solves_and_caps
       hLU2 hLV2 hLZ2 meshFine hFineEq hUatt_fine hVatt_fine hZatt_fine hUatt_coarse hYatt_coarse hZatt_coarse
     have hRes := enlargedDrivenStage_of_solves (q := q) j dual basis site phase wave
       G stage m₀ rawRates K₂f cover rooms origin cellIdx uniqueCell sourceBody charged
-      (by rwa [hParK2f]) R_harm grade_hi_2 0 hgr2 freq K_slow_2 C_err_2 _
-      (by rw [hPricesSiteEq K₂f]; exact hA2Run.1.1)
-      (by rw [hParK2f, hPricesSiteEq K₂f]; exact hA2Run.1.2)
+      (by dsimp only; rw [hParK2f]; exact lossBound) R_harm grade_hi_2 0 hgr2 freq K_slow_2 C_err_2 _
+      (by dsimp only; rw [hPricesSiteEq K₂f]; exact hA2Run.1.1)
+      (by dsimp only; rw [hParK2f, hPricesSiteEq K₂f]; exact hA2Run.1.2)
       hS2Out
     simpa only [hParK2f] using hRes
 
