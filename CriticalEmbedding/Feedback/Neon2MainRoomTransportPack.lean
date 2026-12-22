@@ -491,7 +491,8 @@ theorem room_sheet_homotopy_and_projection
         ∀ x ∈ B.body, ∀ u v : E n,
           ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
             ForcingJet m_proj obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-              (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) := by
+              (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+      (∀ z ∈ O, ∀ p ∈ K_ang, (U.mark (q_path 1 p z)).frequency = ξ (z, p)) := by
   classical
   intro D₀ cap Uidx Slot U eb θ_tr
   have hx₀Big : x₀ ∈ O_big := hClEtaBig (subset_closure hx₀)
@@ -651,7 +652,7 @@ theorem room_sheet_homotopy_and_projection
   -- 4. Build the flattened pure-monomial homotopy `q_path`
   obtain ⟨q_path, hqSm, hqBox, hqEq, hqSpaceDeriv, hqFunit⟩ :=
     hHomPrice fs hFsLen T hMarkSmU hFsDeg hFsJet
-  refine ⟨q_path, hqSm, hqBox, hqSpaceDeriv, hqFunit, ?_, ?_⟩
+  refine ⟨q_path, hqSm, hqBox, hqSpaceDeriv, hqFunit, ?_, ?_, ?_⟩
   · -- 5. Exact `s = 0` full-slot integral identity against `normalMeanStressReader «D».stress (rawGroundColumn ...)`
     intro z hz p hp r_i c_j
     have hq0 : q_path 0 p z = polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shiftU)
@@ -743,6 +744,15 @@ theorem room_sheet_homotopy_and_projection
       basisZ hDimZ dual hDualExp (hDualJetW obs hObsLeW) hSameZ hSegZ A (by rw [hAmark, hDj])
       hAcut hAcoord hAgrade hApow target window
     simpa only [hq1] using hProjOut
+  · -- 7. Exact `s = 1` frequency match `(U.mark (q_path 1 p z)).frequency = ξ (z, p)` on `O ×ˢ K_ang`
+    intro z hz p hp
+    have hq1 : q_path 1 p z = polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shiftU)
+        (globalNativeTaylorMark Q_ord cap T rowsU Prod.fst gradeU (fun _ => (b : ℝ)) (fun _ => 1) ξ H ((d : ℝ) / (b : ℝ), (z, p)))) := by
+      simpa only [one_mul] using hqEq 1 p hp z hz
+    rw [hq1]
+    change (markParamToPolynomialMark (polynomialMarkToParam (flattenPolynomialMark _ _))).frequency = ξ (z, p)
+    rw [markParamToPolynomialMark_polynomialMarkToParam]
+    exact (T.extend_germ ξ (T.includes ⟨subset_closure (hOOeta hz), hp⟩)).self_of_nhds
 
 end ZeroCbkSheetPack
 
@@ -1421,7 +1431,16 @@ theorem room_subBall_transport_pack_of_trace
           (∀ a, WeightedJetBound (j + 1) b O (s_i a) B_s) →
           WeightedJetBound j b univ (fun x => Φ_cut_chart s_i x - Φ₀_chart s_i x)
             ((R.packet.count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) *
-              C_tr * ((d : ℝ) / (b : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s))) := by
+              C_tr * ((d : ℝ) / (b : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s))) ∧
+      -- 5. Exact `s = 1` frequency match with `R.packet.original` along `radialMomentCommonRead`
+      (∀ (a : Fin R.packet.count) (θ t_sub : radialMomentBody arity),
+        t_sub.val = t₀ + ρ_sub • θ.val →
+        ∀ z ∈ O,
+          (U.mark (q_path a 1 (key θ) z)).frequency =
+            (R.packet.original a).frequency
+              (z, (R.packet.original a).offset z +
+                R.packet.samplingRadius •
+                  (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
   classical
   intro hSpec _ _ _ μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
   let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
@@ -1492,7 +1511,8 @@ theorem room_subBall_transport_pack_of_trace
           ∀ x ∈ B.body, ∀ u v : E n,
             ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
               ForcingJet m_proj obs V {x} (B.spatialSite.sourceProjection site.reference site.σ u v)
-                (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) := by
+                (((B.width : ℝ) ^ 2 * ((B.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+        (∀ z ∈ O, ∀ p ∈ K_ang, (U.mark (q_j 1 p z)).frequency = ξOf j_r (z, p)) := by
     let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
     have hPtMem (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) := hMatch j_r p.2 (hΩinBody p.2 hp.2)
     have hSample_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
@@ -1589,7 +1609,7 @@ theorem room_subBall_transport_pack_of_trace
         have hCrossEq : gramCross Z = _ := by
           dsimp only [Z, pair]; rw [R.tensor_eq, congrFun R.metric_eq p.1]; exact hM.2.1
         have hDetEq : gramDet Z = _ := by
-          dsimp only [Z, pair]; rw [R.tensor_eq, congrFun R.metric_eq p.1]; exact hM.2.2
+          dsimp only [Z, pair]; rw [R.tensor_eq, congrFun R.metric_eq p.1]; exact hM.2.2.1
         rw [hCrossEq, hDetEq]
         have hSub := hSubBallRes j_r p.1 hp.1 u hu u₁ hu₁ v₁ hv₁
         simpa only [heq, hRadEq] using hSub
@@ -1635,7 +1655,7 @@ theorem room_subBall_transport_pack_of_trace
           T fs hLen p hp hBallO (hSample_j p (T.subset hp)).2.2.1 (hHXMem_j p (T.subset hp)) hDegNorm
           basisZ hDimZ dual hDualExp hDualJet (hSample_j p (T.subset hp)) (hOrd_j p (T.subset hp))
           (fun u₁ hu₁ v₁ hv₁ => abs_pos.mp (lt_of_lt_of_le hgap ((hUfloor_j p (T.subset hp)).2 u₁ hu₁ v₁ hv₁))))
-  choose q_path hqSm hqBox hqSpaceDeriv hqFunit hqZero hqProj using hSheetPack
+  choose q_path hqSm hqBox hqSpaceDeriv hqFunit hqZero hqProj hqFreq using hSheetPack
   -- Build `raw_sub` via `room_subBall_raw_and_cone`
   let P_param (j_r : Fin R.packet.count) := NativeMarkSource 96 (cellOf j_r).d × ℝ
   let keyParam (j_r : Fin R.packet.count) (θ : radialMomentBody arity) : P_param j_r :=
@@ -1729,11 +1749,31 @@ theorem room_subBall_transport_pack_of_trace
     (fun a s hs θ k' _ hk2 x => (hqSpaceDeriv a s hs (key θ) ⟨(ρ_sub, θ), ⟨⟨hρPos.le, le_rfl⟩, mem_univ θ⟩, rfl⟩).1.2 k' hk2 x (mem_univ x))
     (fun a s hs θ => (hqSpaceDeriv a s hs (key θ) ⟨(ρ_sub, θ), ⟨⟨hρPos.le, le_rfl⟩, mem_univ θ⟩, rfl⟩).2)
     Φ₀_col hΦ₀Sm hΦ₀Eq
+  have hFreqMatch (a : Fin R.packet.count) (θ t_sub : radialMomentBody arity)
+      (htSub : t_sub.val = t₀ + ρ_sub • θ.val) (z : E n) (hz : z ∈ O) :
+      (U.mark (q_path a 1 (key θ) z)).frequency =
+        (R.packet.original a).frequency
+          (z, (R.packet.original a).offset z +
+            R.packet.samplingRadius •
+              (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val) := by
+    have hkMem : key θ ∈ K_ang := ⟨(ρ_sub, θ), ⟨⟨hρPos.le, le_rfl⟩, mem_univ θ⟩, rfl⟩
+    have h1 := hqFreq a z hz (key θ) hkMem
+    obtain ⟨_, _, _, _, hMatchZ⟩ := hMatch a (key θ) (hΩinBody (key θ) (hKang hkMem))
+    have h2 := (hMatchZ z (hOinWin hz)).2.2.2
+    have hθEq : (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val =
+        castMarkSource (congrFun hShape a).symm ((e_ang (key θ)) a) := by
+      rw [hKeyEq θ, ← htSub]
+      have hCoord := radialMomentCommonRead_coordinate R.packet.sheet R.packet.arity arity hShape t_sub a
+      change ((radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub).val a) = _
+      rw [hCoord]
+      generalize hja : (congrFun hShape a).symm = hj
+      cases hj; rfl
+    rw [h1, h2, hθEq]
   exact ⟨raw_sub, q_path, hRawSm, hRawNormSub, hRawMargSub, hRawJetSub, hRawAnnSub,
     hqSm, hqBox, hqFunit,
     fun obs cut hobs hcut1 hRes hCutAnn a p hp z hz hBallO target window =>
       hqProj a obs cut hobs hcut1 hRes hCutAnn p hp z hz hBallO target window,
-    hContSpec⟩
+    hContSpec, hFreqMatch⟩
 
 end TraceRoomTransportPack
 

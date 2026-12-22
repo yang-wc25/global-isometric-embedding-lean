@@ -297,7 +297,8 @@ theorem room_sheet_trace_cell_data
                 (field.frequency p_r) (field.angular.right p_r) (field.angular.left p_r)
               let U_r := sqrtWeightedColumns (phaseImaginaryWeight (field.angular.hessian p_r)) pair_r.1
               twoColumnGram U = twoColumnGram U_r ∧
-              gramCross U = gramCross U_r ∧ gramDet U = gramDet U_r) ∧
+              gramCross U = gramCross U_r ∧ gramDet U = gramDet U_r ∧
+              ξ = field.frequency p_r) ∧
         (∀ x ∈ R.packet.window,
           ∀ θ₁ : nativeRadialBodies
               (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
@@ -464,7 +465,15 @@ theorem room_sheet_trace_cell_data
             ((R.packet.original (labels j_p)).angular.right (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
             ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) := by
       rw [hH_r, hCellScale, hPairR_eq]
-    refine ⟨hGramEq, ?_, ?_⟩
+    have hGauss_ch := (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).1
+    rw [hshift_eq, hα_old] at hGauss_ch
+    have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
+        fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x) :=
+      heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
+    have hFreqEq_r : α • src.chart (1, cell.angle pt) =
+        (R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) :=
+      (congrArg Prod.fst (hGauss_ch.trans (congrArg (radialGaussianParameters n α) hGauss_old))).symm
+    refine ⟨hGramEq, ?_, ?_, hFreqEq_r⟩
     · unfold gramCross; rw [hGramEq]
     · unfold gramDet; rw [hGramEq]
   · -- Part 2: Exact ground-column identity at `α = 1` for every full-sheet `θ₁`!
