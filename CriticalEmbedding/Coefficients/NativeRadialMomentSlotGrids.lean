@@ -555,6 +555,7 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
       dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
     have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
       ext ⟨t, b⟩
+      simp only [zone, Finset.mem_filter, Finset.mem_univ, true_and]
       change dist (centers ⟨t, b⟩) (origin a (owner b.1.val)) ≤ halo ↔
         (⟨t, b⟩ : Σ t : Fin 2, Bank t) ∈ Finset.univ.sigma row
       rw [Finset.mem_sigma]
@@ -683,7 +684,7 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
           (1+(dep:ℝ)*h^(-(12*(n:ℝ)*(par.β+par.β+par.β)))) := by
         have hw : (weight : ℝ) = Real.exp 1 := rfl
         dsimp only [p]
-        rw [NNReal.coe_mul, NNReal.coe_mul, hw]
+        rw [NNReal.coe_mul weight ordinary, NNReal.coe_mul weight mixed, hw]
         ring
       _ ≤ 1/4 := reserve
   apply lt_of_le_of_lt _ (by norm_num:(1/4:ℝ)<1)
@@ -825,6 +826,8 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
     by_cases hj:j∈S <;> simp [read,eU,e,MeasurableEquiv.piEquivPiSubtypeProd,Equiv.piEquivPiSubtypeProd,hj]
   change (Measure.pi (fun i:↥S=>law i.val)).real ((fun x=>read (eU.symm (x,y))) ⁻¹' B)≤_
   rw [rule]
+  change (Measure.pi (fun i:↥S=>law i.val)).real
+      ((fun x=>e.symm (fun i=>(x i).val,fun i=>(y i).val)) ⁻¹' B) ≤ _ at fromRaw
   simpa only [NNReal.coe_div,NNReal.coe_pow,Fintype.card_coe] using
     fromRaw.trans (div_le_div_of_nonneg_right (sections y) (pow_nonneg reserve.property _))
 
@@ -962,9 +965,7 @@ theorem registered_radial_determinant_price {I V S:Type*} [Fintype I] [Decidable
     (by omega) (by omega) hp scale positive small floor nonneg coeff (fun _:Fin 1=>1)
   have eval (x y:ℝ):MvPolynomial.eval (Fin.cons y (Fin.cons x (fun _:Fin 1=>1))) Q=
       p (shift+(x*c₁) • u+(y*c₂) • v):=by
-    dsimp only [p]
-    rw [← read x y]
-    congr 1
+    refine (congrArg (fun v => MvPolynomial.eval v Q) ?_).trans (read x y)
     funext a
     fin_cases a <;> rfl
   simpa only [eval] using test
