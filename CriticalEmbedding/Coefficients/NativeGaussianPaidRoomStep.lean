@@ -1,8 +1,8 @@
 import CriticalEmbedding.Coefficients.NativeGaussianPaidRoomCore
 
-/-! Step 1 of `OriginalGaussianNeighborhoodAt.paid_room`: construct the compact
-neighborhood `K` and open mark neighborhood `O` with transferred success-window
-balls and Schur surjectivity throughout `K`. -/
+/-! Step 1 of `OriginalGaussianNeighborhoodAt.paid_room`: convert the matrix
+rank/independence witness at `w0` into an open `Metric.closedBall` in
+`gaussianSuccessWindow v` around `P.continuedGaussianTarget`. -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -75,10 +75,6 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
   (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
   {lo hi : ℝ} {f : M → (ReferenceAmbient n)}
 
-local notation "Marks" => PaidMark n M lo hi
-local notation "Hold" => originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε
-local notation "Sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
-
 open CategoryTheory
 open scoped Manifold
 
@@ -132,15 +128,11 @@ attribute [local irreducible]
   NativePhysicalSprayAt
   originalIntegerHeld terminalSolvedScalars
 
-theorem paid_room_step_compact
-    (width : lo<hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
-    (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
+theorem paid_room_step_ball
+    {ord : lo ≤ hi} (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (q : Parameter) (sign : ℝ)
-    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
-    (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : Marks,Surjective (Hold k))
-    (y : Moving radius B) (stable : Stable width.le radius B imm q sign y) :
-    ∃ (μ : ChartSpace → UnitMark) (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B μ)
+    (y : Moving radius B) (stable : Stable ord radius B imm q sign y) :
+    ∃ (μ : ChartSpace → UnitMark) (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
       (a : ChartSpace) (ha : (q,a) ∈ P.rawSource)
       (onto : Surjective (Cmp P q a ha imm)) (τ : (Cmp P q a ha imm).ker)
       (plane : Submodule ℝ (Model →L[ℝ] ℝ)) (piv : Fin (Module.finrank ℝ (Model →L[ℝ] ℝ))),
@@ -151,40 +143,25 @@ theorem paid_room_step_compact
           (P.cubicBeta (SiteAt P q a)) (P.cubicMask (SiteAt P q a)) n)
         (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign)
           (plane := plane) (pivot := originalMaterialPivot (X := Model →L[ℝ] ℝ) piv) F)
-        (j : Fin (n / (17 * 96))) (O : Set (Moving radius B)) (v : Fin 96 → ℝ) (r : ℝ)
-        (K : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)),
-        IsOpen O ∧ y ∈ O ∧ 0 < r ∧ IsCompact K ∧ K ⊆ L.region ∧
-        (∀ w ∈ K,
-          (∃ hx : w.1 ∈ P.rawSource,
-            let s'' := SiteAt P w.1.1 w.1.2
+        (w0 : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker)
+        (j : Fin (n / (17 * 96))) (v : Fin 96 → ℝ) (r : ℝ),
+        (w0.1.val, w0.2) ∈ L.region ∧ P.movingStressMarkMap b q a ha imm w0 = y ∧ 0 < r ∧
+        Metric.closedBall
+          (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left (w0.1.val, w0.2) j) r
+          ⊆ gaussianSuccessWindow v ∧
+        ∃ V : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker),
+          IsOpen V ∧ (w0.1.val, w0.2) ∈ V ∧ V ⊆ L.region ∧
+          ∀ t' ∈ V, ∃ hx : t'.1 ∈ P.rawSource,
+            let s'' := SiteAt P t'.1.1 t'.1.2
             let W'' := materialCubicHeld (P.cubicOperator b s'')
-            let C'' := Cmp P w.1.1 w.1.2 hx imm
-            Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j w)) ∧
-            Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j w))) ∧
-          ∀ a₀ : ℝ, Metric.closedBall
-            (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left w j)
-            (min a₀ (r / 2)) ⊆ gaussianSuccessWindow v) ∧
-        (∀ y' ∈ O, ∃ w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker,
-          (w.1.val, w.2) ∈ K ∧ P.movingStressMarkMap b q a ha imm w = y') := by
+            let C'' := Cmp P t'.1.1 t'.1.2 hx imm
+            Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j t')) ∧
+            Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j t')) := by
   classical
-  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,⟨V,opV,atV,inReg,schur⟩,_⟩ := stable
-  have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
-  obtain ⟨O,v,r,K,op,member,hr,kc,ks,inside,cover⟩ := paid_room_abstract_eq
-    (E := (Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
-    (tE := inferInstance)
-    (prod_top_eq_normed
-      (prod_top_eq_normed (pi_top_eq_normed rfl)
-        (prod_top_eq_normed rfl (prod_top_eq_normed rfl (pi_top_eq_normed rfl))))
-      rfl)
-    (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
-    w0 (P.movingStressMarkMap b q a ha imm) y hit
-    (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
-    (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left)
-    L.region L.opened h0 smooth j _
-    (paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j)
-    rank ind V opV atV inReg
-  exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,O,v,r,K,op,member,hr,kc,ks,
-    fun w hw => ⟨schur w (inside w hw).1, (inside w hw).2⟩, cover⟩
+  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,hV,_⟩ := stable
+  have heq := paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j
+  obtain ⟨v,r,hr,all⟩ := gaussianSuccessWindow_ball_pair _ rank ind
+  rw [← heq] at all
+  exact ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,j,v,r,h0,hit,hr,all,hV⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
