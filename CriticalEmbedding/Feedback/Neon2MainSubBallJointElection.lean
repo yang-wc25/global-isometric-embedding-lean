@@ -42,6 +42,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -495,7 +496,7 @@ theorem room_resonanceFree_subBall_and_openStrata
             (dist (fderiv ℝ R.normal.row z') (fderiv ℝ R.normal.row R.center)) + a * dist θ' θ₀) := by
           rw [R.sample_eq, hDistEq]
       _ ≤ L_ratio * ((R_row₂ / (w_big : ℝ)) * t_room + a * dist θ' θ₀) :=
-          mul_le_mul_of_nonneg_left (add_le_add_right hMax _) hLrNN
+          mul_le_mul_of_nonneg_left (add_le_add hMax le_rfl) hLrNN
       _ = (L_ratio * (R_row₂ / (w_big : ℝ))) * t_room + L_ratio * a * dist θ' θ₀ := by ring
   obtain ⟨t₀, ht₀Mem, ht₀Res⟩ := hUnifSpec.2.2.2.2.2 R.packet.count arity hArityLe R.center
     t_room a htRoom ha hSepMax1 ratioFn plusFn minusFn (L_ratio * (R_row₂ / (w_big : ℝ)))

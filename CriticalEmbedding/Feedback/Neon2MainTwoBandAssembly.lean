@@ -22,6 +22,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -1293,7 +1294,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) + 2 * A_cmp * materialGridRadius n coarse
             ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
                 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β)) :=
-              add_le_add_left (mul_le_mul_of_nonneg_left hGrid (by linarith only [hA0])) _
+              add_le_add le_rfl (mul_le_mul_of_nonneg_left hGrid (by linarith only [hA0]))
         _ = (2 * Real.sqrt (n : ℝ) + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1)) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) := by ring
         _ ≤ (8 * R0) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) :=
               mul_le_mul_of_nonneg_right hLadder0 (mul_nonneg hCoarsePos.le hPowPos.le)
@@ -1520,7 +1521,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         calc
           _ ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
                 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β)) :=
-              add_le_add_left (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0])) _
+              add_le_add le_rfl (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0]))
           _ = (2 * Real.sqrt (n : ℝ) + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1)) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) := by ring
           _ ≤ (8 * R0) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) :=
               mul_le_mul_of_nonneg_right hLadder0 (mul_nonneg hCoarsePos.le hPowPos.le)
@@ -1532,7 +1533,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         calc
           _ ≤ 8 * R0 * (coarse : ℝ) * site.amplitude ^ (-par.β) +
                 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β)) :=
-              add_le_add_left (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0])) _
+              add_le_add le_rfl (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0]))
           _ = (8 * R0 + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1)) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) := by ring
           _ ≤ (8 * R1) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) :=
               mul_le_mul_of_nonneg_right hLadder1 (mul_nonneg hCoarsePos.le hPowPos.le)
@@ -1580,7 +1581,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
           calc
             2 * A_cmp * Real.sqrt (n : ℝ) * (coarse : ℝ) = (2 * A_cmp) * (Real.sqrt (n : ℝ) * (coarse : ℝ)) := by ring
             _ ≤ (2 * A_cmp) * materialGridRadius n coarse := mul_le_mul_of_nonneg_left this h2A
-        exact (add_le_add_left h1 _).trans (hRadLe0.trans hR0LeR1)
+        exact (add_le_add le_rfl h1).trans (hRadLe0.trans hR0LeR1)
       have hDivEq (x : ℝ) : Real.sqrt (n : ℝ) * (x * (2 / site.amplitude ^ par.β)) =
           2 * Real.sqrt (n : ℝ) * x * site.amplitude ^ (-par.β) := by
         rw [Real.rpow_neg site.positive.le]; ring
