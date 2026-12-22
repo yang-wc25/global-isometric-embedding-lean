@@ -864,8 +864,11 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       have hTerm (l : Fin n) := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
         (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (hDirSlow r a l).1 (hBjet l).1
       refine ⟨jetBudget_increase (jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun l _ => hTerm l)
-        (le_of_eq (by simp [nsmul_eq_mul, M_DB])), fun d' hd1 hdQ q hq => ?_⟩
-      rw [iteratedFDeriv_fun_sum_apply (fun l _ => ((hTerm l).1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ))]
+        (le_of_eq (by simp [nsmul_eq_mul, M_DB, K2])), fun d' hd1 hdQ q hq => ?_⟩
+      have hTermSm (l : Fin n) : ContDiffAt ℝ d'
+          (fun q' : E n × Ang => dir (c₀ + (b : ℝ) • q'.1, q'.2) r (c₀ + (b : ℝ) • q'.1) a l * B (c₀ + (b : ℝ) • q'.1, q'.2) l) q :=
+        ((hTerm l).1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)
+      rw [iteratedFDeriv_fun_sum_apply (fun l _ => hTermSm l)]
       refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun l _ =>
         posDeriv_bilinear_gap opΩu (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ)
           (by positivity) (by positivity) (by positivity) (by positivity) hgap hgap1
@@ -882,8 +885,12 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       have hTerm (a : Fin n) := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.mul ℝ ℂ)
         (ContinuousLinearMap.opNorm_mul_le ℝ ℂ) (hLjet c a).1 (hDB r a).1
       refine ⟨jetBudget_increase (jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun a _ => hTerm a)
-        (le_of_eq (by simp [nsmul_eq_mul, M_LDB])), fun d' hd1 hdQ q hq => ?_⟩
-      rw [iteratedFDeriv_fun_sum_apply (fun a _ => ((hTerm a).1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ))]
+        (le_of_eq (by simp [nsmul_eq_mul, M_LDB, K2])), fun d' hd1 hdQ q hq => ?_⟩
+      have hTermSm (a : Fin n) : ContDiffAt ℝ d'
+          (fun q' : E n × Ang => L (c₀ + (b : ℝ) • q'.1, q'.2) c a * ∑ l : Fin n,
+            dir (c₀ + (b : ℝ) • q'.1, q'.2) r (c₀ + (b : ℝ) • q'.1) a l * B (c₀ + (b : ℝ) • q'.1, q'.2) l) q :=
+        ((hTerm a).1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)
+      rw [iteratedFDeriv_fun_sum_apply (fun a _ => hTermSm a)]
       refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun a _ =>
         posDeriv_bilinear_gap opΩu (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ)
           (by positivity) (by positivity) (by positivity) (by positivity) hgap hgap1
@@ -895,11 +902,22 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
         ∑ r : Fin n, (nativeRoot (H (c₀ + (b : ℝ) • q.1, q.2)) i r : ℂ) *
           ∑ a : Fin n, L (c₀ + (b : ℝ) • q.1, q.2) c a *
             ∑ l : Fin n, dir (c₀ + (b : ℝ) • q.1, q.2) r (c₀ + (b : ℝ) • q.1) a l * B (c₀ + (b : ℝ) • q.1, q.2) l := by
-      simp [U, nativeProjectedColumn, Matrix.mul_apply, Matrix.transpose_apply, realMatrixC, symbolColumns, Matrix.mulVec, dotProduct]
+      simp only [U, nativeProjectedColumn, Matrix.mul_apply, Matrix.transpose_apply, realMatrixC, symbolColumns,
+        Matrix.mulVec, dotProduct]
+      exact Finset.sum_congr rfl fun r _ => congrArg _ (Finset.sum_congr rfl fun a _ => mul_comm _ _)
     refine ⟨jetBudget_congr opΩu Subset.rfl (jetBudget_increase (jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun r _ => hTerm r)
-      (le_of_eq (by simp [nsmul_eq_mul, M_U1]))) fun q _ => (hEq q).symm, fun d' hd1 hdQ q hq => ?_⟩
-    rw [show (fun q' => U (c₀ + (b : ℝ) • q'.1, q'.2) i c) = _ from funext hEq,
-      iteratedFDeriv_fun_sum_apply (fun r _ => ((hTerm r).1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ))]
+      (le_of_eq (by simp [nsmul_eq_mul, M_U1, K2]))) fun q _ => (hEq q).symm, fun d' hd1 hdQ q hq => ?_⟩
+    have hEqFn : (fun q' : E n × Ang => U (c₀ + (b : ℝ) • q'.1, q'.2) i c) =
+        fun q' : E n × Ang => ∑ r : Fin n, (nativeRoot (H (c₀ + (b : ℝ) • q'.1, q'.2)) i r : ℂ) *
+          ∑ a : Fin n, L (c₀ + (b : ℝ) • q'.1, q'.2) c a *
+            ∑ l : Fin n, dir (c₀ + (b : ℝ) • q'.1, q'.2) r (c₀ + (b : ℝ) • q'.1) a l * B (c₀ + (b : ℝ) • q'.1, q'.2) l :=
+      funext hEq
+    have hTermSm (r : Fin n) : ContDiffAt ℝ d'
+        (fun q' : E n × Ang => (nativeRoot (H (c₀ + (b : ℝ) • q'.1, q'.2)) i r : ℂ) *
+          ∑ a : Fin n, L (c₀ + (b : ℝ) • q'.1, q'.2) c a *
+            ∑ l : Fin n, dir (c₀ + (b : ℝ) • q'.1, q'.2) r (c₀ + (b : ℝ) • q'.1) a l * B (c₀ + (b : ℝ) • q'.1, q'.2) l) q :=
+      ((hTerm r).1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)
+    rw [hEqFn, iteratedFDeriv_fun_sum_apply (fun r _ => hTermSm r)]
     refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun r _ =>
       posDeriv_bilinear_gap opΩu (ContinuousLinearMap.mul ℝ ℂ) (ContinuousLinearMap.opNorm_mul_le ℝ ℂ)
         (by positivity) (by positivity) (by positivity) (by positivity) hgap hgap1
