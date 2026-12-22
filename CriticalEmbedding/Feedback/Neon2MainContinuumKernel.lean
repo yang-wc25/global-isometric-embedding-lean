@@ -454,29 +454,12 @@ theorem deriv_iteratedFDeriv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
       rw [hFun]
       exact Lj.contDiff.comp (hg.iteratedFDeriv_right (m := ∞) (i := k) (by simp))
     let e_cur := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => X) G).symm
-    let L_cur : (X →L[ℝ] (X [×k]→L[ℝ] G)) →L[ℝ] (X [×(k + 1)]→L[ℝ] G) :=
-      e_cur.toContinuousLinearEquiv.toContinuousLinearMap
+    let L_cur := e_cur.toContinuousLinearEquiv.toContinuousLinearMap
     have hSucc (f : X → G) (u : X) :
         iteratedFDeriv ℝ (k + 1) f u = L_cur (fderiv ℝ (iteratedFDeriv ℝ k f) u) := by
       rw [iteratedFDeriv_succ_eq_comp_left]; rfl
     have hEqR : (fun r => iteratedFDeriv ℝ (k + 1) (g r) x) = fun r => L_cur (fderiv ℝ (h r) x) :=
       funext fun r => hSucc (g r) x
-    let L_both :=
-      LinearMap.mkContinuous
-        ({ toFun := fun (T : ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) =>
-            e_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))
-           map_add' := fun T₁ T₂ => by
-            rw [ContinuousLinearMap.add_comp, map_add]
-           map_smul' := fun c T => by
-            rw [ContinuousLinearMap.smul_comp, map_smul]; rfl } :
-          (ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) →ₗ[ℝ] (X [×(k + 1)]→L[ℝ] G))
-        1 fun T => by
-          have hInr : ‖ContinuousLinearMap.inr ℝ ℝ X‖ ≤ 1 :=
-            ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp [Prod.norm_def]
-          change ‖e_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))‖ ≤ 1 * ‖T‖
-          rw [one_mul, e_cur.norm_map]
-          exact (ContinuousLinearMap.opNorm_comp_le T _).trans
-            ((mul_le_mul_of_nonneg_left hInr (norm_nonneg T)).trans_eq (mul_one _))
     have hFdEq (r : ℝ) :
         fderiv ℝ (h r) x = (fderiv ℝ (fun p : ℝ × X => h p.1 p.2) (r, x)).comp (ContinuousLinearMap.inr ℝ ℝ X) := by
       have h1 : HasFDerivAt (fun v : X => (r, v)) (ContinuousLinearMap.inr ℝ ℝ X) x :=
@@ -491,10 +474,14 @@ theorem deriv_iteratedFDeriv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
         L_cur ((fderiv ℝ (fderiv ℝ (fun p : ℝ × X => h p.1 p.2)) (s, x)
           (ContinuousLinearMap.inl ℝ ℝ X 1)).comp (ContinuousLinearMap.inr ℝ ℝ X)) := by
       have hFun : (fun r => L_cur (fderiv ℝ (h r) x)) =
-          fun r => L_both (fderiv ℝ (fun p : ℝ × X => h p.1 p.2) (r, x)) :=
+          fun r => L_cur ((fderiv ℝ (fun p : ℝ × X => h p.1 p.2) (r, x)).comp (ContinuousLinearMap.inr ℝ ℝ X)) :=
         funext fun r => congrArg L_cur (hFdEq r)
       rw [hFun]
-      exact ((L_both.hasFDerivAt.comp (s, x) hF2h).comp_hasDerivAt s hLineR).deriv
+      have hComp := hF2h.clm_comp (hasFDerivAt_const (ContinuousLinearMap.inr ℝ ℝ X) (s, x))
+      have hCur := (L_cur.hasFDerivAt.comp (s, x) hComp).comp_hasDerivAt s hLineR
+      refine hCur.deriv.trans (congrArg L_cur ?_)
+      ext v
+      simp
     rw [hEqR, hDerCur, fderiv_deriv_eq_compL h hhSm s x, hSucc]
     congr 2
     funext u
