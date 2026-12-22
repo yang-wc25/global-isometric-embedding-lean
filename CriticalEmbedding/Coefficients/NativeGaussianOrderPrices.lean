@@ -33,13 +33,10 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 120000
-set_option maxHeartbeats 400000
-set_option profiler true
-set_option profiler.threshold 500
-set_option cleanup.letToHave false
+set_option maxHeartbeats 1800000
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -151,8 +148,6 @@ private theorem monotone_gaussian_prices {Q : ℕ → ℝ → Prop}
   intro k l h
   exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.succ_le_succ h))
     (fun i _ _ => (pos i).le)
-
-attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.gaussianJetBounds
 
 /-- One nondecreasing sequence bounds the actual products and target on K
 with the appointed frames, without a regularity assumption on those frames. -/
