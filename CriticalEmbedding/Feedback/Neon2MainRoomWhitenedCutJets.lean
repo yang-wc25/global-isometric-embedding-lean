@@ -107,7 +107,9 @@ private theorem exists_compact_pullback_jetBudget {E_dom P Y : Type*}
     have h1 : ‖iteratedFDeriv ℝ l g (raw x)‖ ≤ ∑ m ∈ Finset.range (N + 1), ‖iteratedFDeriv ℝ m g (raw x)‖ :=
       Finset.single_le_sum (f := fun m => ‖iteratedFDeriv ℝ m g (raw x)‖)
         (fun _ _ => norm_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le (hl.trans hj)))
-    exact (h1.trans (hMg (raw x) (hRawK hx))).trans (le_max_right 0 M_g)
+    have h2 : ∑ m ∈ Finset.range (N + 1), ‖iteratedFDeriv ℝ m g (raw x)‖ ≤ M_g :=
+      (le_abs_self _).trans (by simpa only [Real.norm_eq_abs] using hMg (raw x) (hRawK hx))
+    exact (h1.trans h2).trans (le_max_right 0 M_g)
   have hIn (l : ℕ) (hl1 : 1 ≤ l) (hlj : l ≤ j) :
       ‖iteratedFDeriv ℝ l raw x‖ ≤ (L * (w : ℝ)⁻¹) ^ l := by
     have h1 := hRawJet.2.2 l (hlj.trans hj) x hx

@@ -71,6 +71,20 @@ private lemma iteratedFDeriv_comp_clm_right_at
   rwa [iteratedFDerivWithin_of_isOpen k openU pointU,
     iteratedFDerivWithin_of_isOpen k openO pointO] at chain
 
+private lemma forcingJet_comp_linearMap_norm_le_one
+    {n : ℕ} {Y Z : Type*}
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [NormedAddCommGroup Z] [NormedSpace ℝ Z]
+    {N : ℕ} {w : Pos} {O : Set (E n)} (opO : IsOpen O)
+    (L : Y →ₗ[ℝ] Z) (hL : ∀ y : Y, ‖L y‖ ≤ ‖y‖)
+    {f : E n → Y} {M : ℝ} (hf : ForcingJet N w O O f M) :
+    ForcingJet N w O O (fun x => L (f x)) M := by
+  let Lc : Y →L[ℝ] Z := LinearMap.toContinuousLinearMap L
+  have hLc : ‖Lc‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun y => by
+    rw [one_mul]; exact hL y
+  exact (ForcingJet.linear opO Subset.rfl Lc hf).increase
+    ((mul_le_mul_of_nonneg_right hLc hf.budget.2.1).trans_eq (one_mul M))
+
 /-! ## Section 1: Zero-`Coefficients/` `mixedStressCovector` Norm & Room Kernel-Projector Jets -/
 
 section KernelAndDualJets
@@ -301,32 +315,16 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
       | zero => simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := S)
       | succ r => rw [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero r), Pi.zero_apply, norm_zero, mul_zero]; exact zero_le_one
     have hPzFJ := ForcingJet.sub opO Subset.rfl hIdFJ hSub1
-    let Pz : E n → (S →L[ℝ] S) :=
-      (fun _ => ContinuousLinearMap.id ℝ S) -
-        postR0 ∘ fun x => (ContinuousLinearMap.compL ℝ S (E k) (E k) (T x).inverse) («D».row x)
-    let preSub : (S →L[ℝ] S) →L[ℝ] ((«D».row x₀).ker →L[ℝ] S) :=
-      (ContinuousLinearMap.compL ℝ («D».row x₀).ker S S).flip («D».row x₀).ker.subtypeL
     have hSubNorm : ‖(«D».row x₀).ker.subtypeL‖ ≤ 1 :=
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp
-    have hPreSm : ContDiffOn ℝ ∞ graph.inclusion O :=
-      preSub.contDiff.comp_contDiffOn hPzFJ.smooth
-    refine ⟨hPreSm, hPreSm.of_le (by simp), hMincl0, fun j hj x hx => ?_⟩
-    have hAt : ContDiffAt ℝ j Pz x := (hPzFJ.smooth.contDiffAt (opO.mem_nhds hx)).of_le (by simp)
-    have hComp : iteratedFDeriv ℝ j graph.inclusion x =
-        preSub.compContinuousMultilinearMap (iteratedFDeriv ℝ j Pz x) :=
-      preSub.iteratedFDeriv_comp_left hAt (i := j) le_rfl
-    have hNormLe : ‖iteratedFDeriv ℝ j graph.inclusion x‖ ≤ ‖iteratedFDeriv ℝ j Pz x‖ := by
-      rw [hComp]
-      refine ContinuousMultilinearMap.opNorm_le_bound (norm_nonneg _) fun mv => ?_
-      change ‖(iteratedFDeriv ℝ j Pz x mv).comp («D».row x₀).ker.subtypeL‖ ≤ _
-      calc
-        ‖(iteratedFDeriv ℝ j Pz x mv).comp («D».row x₀).ker.subtypeL‖
-            ≤ ‖iteratedFDeriv ℝ j Pz x mv‖ * ‖(«D».row x₀).ker.subtypeL‖ :=
-              ContinuousLinearMap.opNorm_comp_le _ _
-        _ ≤ ‖iteratedFDeriv ℝ j Pz x mv‖ * 1 := mul_le_mul_of_nonneg_left hSubNorm (norm_nonneg _)
-        _ = ‖iteratedFDeriv ℝ j Pz x mv‖ := mul_one _
-        _ ≤ ‖iteratedFDeriv ℝ j Pz x‖ * ∏ l, ‖mv l‖ := ContinuousMultilinearMap.le_opNorm _ mv
-    exact (mul_le_mul_of_nonneg_left hNormLe (pow_nonneg w_big.property.le j)).trans (hPzFJ.budget.2.2 j hj x hx)
+    let preSubLin : (S →L[ℝ] S) →ₗ[ℝ] ((«D».row x₀).ker →L[ℝ] S) :=
+      { toFun := fun M => M.comp («D».row x₀).ker.subtypeL
+        map_add' := fun _ _ => by ext v; rfl
+        map_smul' := fun _ _ => by ext v; rfl }
+    exact forcingJet_comp_linearMap_norm_le_one opO preSubLin
+      (fun M => (ContinuousLinearMap.opNorm_comp_le M («D».row x₀).ker.subtypeL).trans
+        ((mul_le_mul_of_nonneg_left hSubNorm (norm_nonneg M)).trans_eq (mul_one _)))
+      hPzFJ
   refine ⟨hPFJ, hPslope.1, hGraphFJ, ?_⟩
   -- Global dual frame `dual` with pure Stage-A `P₁_dual` at EVERY `obs ≤ w_big`
   intro κ _ _ z₀ hz₀ basisZ hCoordBd hPclose
@@ -709,12 +707,17 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
       exact (PiLp.norm_apply_le (W (e₀ q)) l).trans ((W.toContinuousLinearMap.le_opNorm (e₀ q)).trans
         (by rw [(EuclideanSpace.basisFun (Fin n) ℝ).norm_eq_one q, mul_one]; exact hWnorm))
     have hLdNorm : ‖L_d‖ ≤ (n : ℝ) * Real.sqrt M_H * (C_mix * B_bas) := by
-      dsimp only [L_d]
-      refine (norm_sum_le _ _).trans ?_
+      let term : Fin n → ((S →L[ℝ] S) →L[ℝ] ℂ) := fun q =>
+        (nativeRoot H l q) • (Complex.ofRealCLM.comp
+          ((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ q))
+            (InnerProductSpace.toDual ℝ (E n) (e₀ i))).comp (ContinuousLinearMap.apply ℝ S (basisZ a : S))))
+      change ‖∑ q : Fin n, term q‖ ≤ _
+      refine (norm_sum_le Finset.univ term).trans ?_
       calc
-        ∑ q : Fin n, ‖(nativeRoot H l q) • _‖
+        ∑ q : Fin n, ‖term q‖
             ≤ ∑ _q : Fin n, Real.sqrt M_H * (C_mix * B_bas) := by
               refine Finset.sum_le_sum fun q _ => ?_
+              dsimp only [term]
               rw [norm_smul]
               have h1 := hMixCLM (InnerProductSpace.toDual ℝ (E n) (e₀ q)) i a
               have h2 : ‖InnerProductSpace.toDual ℝ (E n) (e₀ q)‖ = 1 := by
