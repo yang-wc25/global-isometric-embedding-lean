@@ -431,7 +431,7 @@ theorem exists_compact_pullback_jetBudget {E_dom P Y : Type*}
     refine continuousOn_finset_sum _ fun j _ => ?_
     refine ContinuousOn.norm ?_
     intro p hp
-    exact ((hg.contDiffAt (hOpenW.mem_nhds (hKW hp))).iteratedFDeriv_right (i := j) (by simp)).continuousAt.continuousWithinAt
+    exact ((hg.contDiffAt (hOpenW.mem_nhds (hKW hp))).iteratedFDeriv_right (m := ∞) (i := j) (by simp)).continuousAt.continuousWithinAt
   obtain ⟨M_g, hMg⟩ := hCompK.exists_bound_of_continuousOn hContSum
   let C_g : ℝ := max 0 M_g
   have hCg0 : 0 ≤ C_g := le_max_left _ _
@@ -1620,8 +1620,9 @@ theorem exists_room_flattened_homotopy_path
             rw [hSlW]
             have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
               (iteratedFDeriv ℝ l W_big ((h ^ ν, (φ_ker u₀).1), y)) (fun _ : Fin l => L_in)
-            have hP : (∏ _i : Fin l, ‖L_in‖) ≤ 1 :=
-              Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hLinNorm)
+            have hP : (∏ _i : Fin l, ‖L_in‖) ≤ 1 := by
+              rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+              exact pow_le_one₀ (norm_nonneg _) hLinNorm
             exact (hOp.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans h2raw
           have hAddD := iteratedFDeriv_add_apply (𝕜 := ℝ) (n := l)
             ((U.fullSlot_smooth (eb rc.1) (eb rc.2)).contDiffAt.of_le (by simp))
@@ -1652,15 +1653,16 @@ theorem exists_room_flattened_homotopy_path
             have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
               (iteratedFDeriv ℝ l (fun t : Ang × X => q_path 1 t.1 (c₀ + (b : ℝ) • t.2)) (p, u))
               (fun _ : Fin l => ContinuousLinearMap.fst ℝ (Ang × X) X)
-            have hP : (∏ _i : Fin l, ‖ContinuousLinearMap.fst ℝ (Ang × X) X‖) ≤ 1 :=
-              Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => ContinuousLinearMap.norm_fst_le)
+            have hP : (∏ _i : Fin l, ‖ContinuousLinearMap.fst ℝ (Ang × X) X‖) ≤ 1 := by
+              rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+              exact pow_le_one₀ (norm_nonneg _) (ContinuousLinearMap.norm_fst_le ℝ (Ang × X) X)
             refine (hOp.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans ?_
             rw [(hGermQ.iteratedFDeriv ℝ l).eq_of_nhds]
             exact hqJoint p hp u (hgSupp hu) l (hlj.trans hj)
           have hSndP : ‖iteratedFDeriv ℝ l (Prod.snd : (Ang × X) × X → X) u₀‖ ≤ 1 := by
             rcases eq_or_lt_of_le hl1 with rfl | hgt1
             · rw [norm_iteratedFDeriv_one, ContinuousLinearMap.fderiv]
-              exact ContinuousLinearMap.norm_snd_le
+              exact ContinuousLinearMap.norm_snd_le ℝ (Ang × X) X
             · obtain ⟨m', rfl⟩ := Nat.exists_eq_add_of_le (show 2 ≤ l by omega)
               rw [show 2 + m' = (m' + 1) + 1 by omega, norm_iteratedFDeriv_fderiv]
               have hFd : fderiv ℝ (Prod.snd : (Ang × X) × X → X) = fun _ => ContinuousLinearMap.snd ℝ (Ang × X) X := by

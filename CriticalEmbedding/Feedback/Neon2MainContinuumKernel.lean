@@ -61,8 +61,6 @@ open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
 open CriticalEmbedding.Feedback.Neon2TransportSubBallKernels
 open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 local notation "Pos" => {s : ℝ // 0 < s}
 
 /-! ## Section 1: Convexity of `compactMarkBox` & Smooth Global Extension -/
@@ -135,7 +133,7 @@ theorem smooth_convex_extension_in_compactMarkBox
       (fun u : ℝ × E n => q_glob u.1 u.2) =ᶠ[𝓝 p]
         (fun u : ℝ × E n => η u.2 • q u.1 u.2 + (1 - η u.2) • q u.1 x₀) := by
     filter_upwards [(isOpen_univ.prod hOpenO).mem_nhds ⟨mem_univ p.1, hp⟩] with u hu
-    dsimp only [q_glob]; rw [if_pos hu.2]
+    dsimp only [q_glob]; simp only [hu.2, ↓reduceIte]
   have hGlobOff (p : ℝ × E n) (hp : p.2 ∉ tsupport η) :
       (fun u : ℝ × E n => q_glob u.1 u.2) =ᶠ[𝓝 p] (fun u : ℝ × E n => q u.1 x₀) := by
     have hOpenC : IsOpen ((tsupport η)ᶜ) := (isClosed_tsupport η).isOpen_compl
@@ -159,7 +157,7 @@ theorem smooth_convex_extension_in_compactMarkBox
   have hEqOne (s : ℝ) (x : E n) (h1 : η x = 1) : q_glob s x = q s x := by
     have hxSupp : x ∈ tsupport η := subset_tsupport η (by simp [Function.mem_support, h1])
     dsimp only [q_glob]
-    rw [if_pos (hηSupp hxSupp), h1, one_smul, sub_self, zero_smul, add_zero]
+    simp only [hηSupp hxSupp, ↓reduceIte, h1, one_smul, sub_self, zero_smul, add_zero]
   have hBox (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) (x : E n) :
       q_glob s x ∈ compactMarkBox J n M_w M_wt M_ξ M_d c_pd M_ch M_c := by
     dsimp only [q_glob]
@@ -228,7 +226,7 @@ theorem smooth_convex_extension_in_compactMarkBox
     exact hBlendJet hLq
       (fun x hx => by
         filter_upwards [hOpenO.mem_nhds hx] with u hu
-        dsimp only [q_glob]; rw [if_pos hu])
+        dsimp only [q_glob]; simp only [hu, ↓reduceIte])
       (fun x hx => by
         filter_upwards [(isClosed_tsupport η).isOpen_compl.mem_nhds hx] with u hu
         have hZ : η u = 0 := image_eq_zero_of_notMem_tsupport hu
@@ -254,7 +252,7 @@ theorem smooth_convex_extension_in_compactMarkBox
       (fun x hx => by
         filter_upwards [hOpenO.mem_nhds hx] with u hu
         have hEqR : (fun r => q_glob r u) = fun r => η u • q r u + (1 - η u) • q r x₀ := by
-          funext r; dsimp only [q_glob]; rw [if_pos hu]
+          funext r; dsimp only [q_glob]; simp only [hu, ↓reduceIte]
         rw [hEqR]
         have hd1 : DifferentiableAt ℝ (fun r => q r u) s :=
           ((hqSm.contDiffAt ((isOpen_univ.prod hOpenO).mem_nhds ⟨mem_univ s, hu⟩)).comp s
@@ -276,7 +274,7 @@ end ConvexMarkBox
 
 section ZeroWidthGroundIntegral
 
-variable {n k : ℕ} {M S τ : Type*}
+variable {n k : ℕ} {M τ : Type*} {S : Type}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
 
@@ -291,9 +289,17 @@ theorem cutSlot_zero_width_of_const_poly {J : Type*} [Fintype J]
     m.cutSlot χ coord grade multi 0 y u v =
       m.weight * ((1 / 2 : ℝ) * Real.exp (-(m.damping y y)) * (‖R‖ ^ 2 + ‖B‖ ^ 2) *
         m.frequency u * m.frequency v) := by
-  unfold PolynomialMark.cutSlot PolynomialMark.chartAmplitude PolynomialMark.chirped
-  simp only [zero_smul, hχ0, one_smul, hW0, hRe, hIm]
-  rw [chirped_zero_width]
+  have hAmp (j : Bool) : m.chartAmplitude χ coord grade multi true j 0 =
+      fun t => chirpedPiece j m.damping m.chirp R B t := by
+    funext t
+    have hRel : relativeFactor (fun w => m.damping w w) t = Real.exp ((‖t‖ ^ 2 - m.damping t t) / 2) := by
+      unfold relativeFactor; congr 1; ring
+    unfold PolynomialMark.chartAmplitude PolynomialMark.chirped chirpedPiece
+    simp only [↓reduceIte, zero_smul, hχ0, one_smul, hRe, hIm, hRel]
+  unfold PolynomialMark.cutSlot
+  rw [hAmp false, hAmp true, hW0]
+  exact congrArg (fun w : ℝ => m.weight * w)
+    (chirped_zero_width m.frequency m.damping m.chirp (fun _ => R) (fun _ => B) y u v)
 
 /-- **Exact `s = 0` Continuum Integral Identity for Grade-Flattened `globalNativeTaylorMark`**:
 At `s = 0`, the uncut integral of `(univGrowingMenu ... (grade := fun _ => 0)).fullSlot` at
@@ -489,6 +495,43 @@ theorem deriv_iteratedFDeriv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
     funext u
     exact ih u
 
+/-- Helper: pull `iteratedFDeriv` bound through a smooth path `q s : X → MarkParam J n`. -/
+private theorem pull_weightedJet_along_path {J : Type*} [Fintype J]
+    {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+    {P_set : Set (MarkParam J n)} {J_ord N_ord : ℕ} (hN : N_ord ≤ J_ord + 1)
+    {w : Pos} {L_q : ℝ} (hLq1 : 1 ≤ L_q)
+    {q : ℝ → X → MarkParam J n} (hqSm : ContDiff ℝ ∞ (fun p : ℝ × X => q p.1 p.2))
+    {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
+    (hqBox : ∀ s ∈ Icc (0 : ℝ) 1, ∀ x : X, q s x ∈ P_set)
+    (hqSpace : ∀ s ∈ Icc (0 : ℝ) 1, ∀ k, 1 ≤ k → k ≤ J_ord + 1 → ∀ x : X,
+      (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (q s) x‖ ≤ L_q)
+    {F_m : MarkParam J n → G} (hFsm : ContDiff ℝ ∞ F_m)
+    {A : ℝ} (hA : 0 ≤ A) (hFBd : ∀ m ∈ P_set, ∀ l ≤ N_ord, ‖iteratedFDeriv ℝ l F_m m‖ ≤ A) :
+    WeightedJetBound N_ord w univ (fun x => F_m (q s x)) ((N_ord.factorial : ℝ) * A * L_q ^ N_ord) := by
+  have hLq0 : 0 ≤ L_q := zero_le_one.trans hLq1
+  have hqS : ContDiff ℝ ∞ (q s) := hqSm.comp (contDiff_const.prodMk contDiff_id)
+  refine ⟨by positivity, fun k hk x _ => ?_⟩
+  have hOuter (l : ℕ) (hl : l ≤ k) : ‖iteratedFDeriv ℝ l F_m (q s x)‖ ≤ A :=
+    hFBd (q s x) (hqBox s hs x) l (hl.trans hk)
+  have hInner (l : ℕ) (hl1 : 1 ≤ l) (hlk : l ≤ k) :
+      ‖iteratedFDeriv ℝ l (q s) x‖ ≤ (L_q / (w : ℝ)) ^ l := by
+    rw [div_pow, le_div_iff₀ (pow_pos w.property l), mul_comm]
+    exact (hqSpace s hs l hl1 (hlk.trans (hk.trans hN)) x).trans
+      (by simpa only [pow_one] using pow_le_pow_right₀ hLq1 hl1)
+  have hCh := norm_iteratedFDerivWithin_comp_le hFsm.contDiffOn hqS.contDiffOn (n := k) (by simp)
+    isOpen_univ.uniqueDiffOn isOpen_univ.uniqueDiffOn (mapsTo_univ _ _) (mem_univ x)
+    (fun l hl => by rw [iteratedFDerivWithin_univ]; exact hOuter l hl)
+    (fun l hl1 hlk => by rw [iteratedFDerivWithin_univ]; exact hInner l hl1 hlk)
+  rw [iteratedFDerivWithin_univ] at hCh
+  calc
+    (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (F_m ∘ q s) x‖
+        ≤ (w : ℝ) ^ k * ((k.factorial : ℝ) * A * (L_q / (w : ℝ)) ^ k) :=
+          mul_le_mul_of_nonneg_left hCh (pow_nonneg w.property.le k)
+    _ = (k.factorial : ℝ) * A * L_q ^ k := by rw [div_pow]; field_simp [w.property.ne']
+    _ ≤ (N_ord.factorial : ℝ) * A * L_q ^ N_ord :=
+          mul_le_mul (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le hk) hA)
+            (pow_le_pow_right₀ hLq1 hk) (pow_nonneg hLq0 k) (mul_nonneg (Nat.cast_nonneg _) hA)
+
 /-- **Pure Stage-A Continuum Transport Operator Price (`exists_univGrowingMenu_continuum_transport_price`)**:
 Combines `univGrowingMenu_cutSlot_and_tail_price`, `continuum_transport_shift_jet_split`, and
 `MaterialIntegralRows` for `windowDifference` (`cut - uncut`), yielding ONE pure Stage-A constant
@@ -543,34 +586,6 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
   have hCtr0 : 0 ≤ C_tr := hCcut0.trans (le_max_right _ _)
   refine ⟨C_tr, hCtr0, ?_⟩
   intro q hqSm t htSm w d hdw h ν θ_tr B_t hh hν hθ hBt hqBox hqSpace hqDeriv htJet i j Φ_cut Φ_0
-  -- Helper: pull `iteratedFDeriv` bound through `q s : X → MarkParam J n`
-  have hPull {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
-      {N_ord : ℕ} (hN : N_ord ≤ J_ord + 1) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
-      {F_m : MarkParam J n → G} (hFsm : ContDiff ℝ ∞ F_m)
-      {A : ℝ} (hA : 0 ≤ A) (hFBd : ∀ m ∈ U.parameters, ∀ l ≤ N_ord, ‖iteratedFDeriv ℝ l F_m m‖ ≤ A) :
-      WeightedJetBound N_ord w univ (fun x => F_m (q s x)) ((N_ord.factorial : ℝ) * A * L_q ^ N_ord) := by
-    have hqS : ContDiff ℝ ∞ (q s) := hqSm.comp (contDiff_const.prodMk contDiff_id)
-    refine ⟨by positivity, fun k hk x _ => ?_⟩
-    have hOuter (l : ℕ) (hl : l ≤ k) : ‖iteratedFDeriv ℝ l F_m (q s x)‖ ≤ A :=
-      hFBd (q s x) (hqBox s hs x) l (hl.trans hk)
-    have hInner (l : ℕ) (hl1 : 1 ≤ l) (hlk : l ≤ k) :
-        ‖iteratedFDeriv ℝ l (q s) x‖ ≤ (L_q / (w : ℝ)) ^ l := by
-      rw [div_pow, le_div_iff₀ (pow_pos w.property l), mul_comm]
-      exact (hqSpace s hs l hl1 (hlk.trans (hk.trans hN)) x).trans
-        (by simpa only [pow_one] using pow_le_pow_right₀ hLq1 hl1)
-    have hCh := norm_iteratedFDerivWithin_comp_le hFsm.contDiffOn hqS.contDiffOn (n := k) (by simp)
-      isOpen_univ.uniqueDiffOn isOpen_univ.uniqueDiffOn (mapsTo_univ _ _) (mem_univ x)
-      (fun l hl => by rw [iteratedFDerivWithin_univ]; exact hOuter l hl)
-      (fun l hl1 hlk => by rw [iteratedFDerivWithin_univ]; exact hInner l hl1 hlk)
-    rw [iteratedFDerivWithin_univ] at hCh
-    calc
-      (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (F_m ∘ q s) x‖
-          ≤ (w : ℝ) ^ k * ((k.factorial : ℝ) * A * (L_q / (w : ℝ)) ^ k) :=
-            mul_le_mul_of_nonneg_left hCh (pow_nonneg w.property.le k)
-      _ = (k.factorial : ℝ) * A * L_q ^ k := by rw [div_pow]; field_simp [w.property.ne']
-      _ ≤ (N_ord.factorial : ℝ) * A * L_q ^ N_ord :=
-            mul_le_mul (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le hk) hA)
-              (pow_le_pow_right₀ hLq1 hk) (pow_nonneg hLq0 k) (mul_nonneg (Nat.cast_nonneg _) hA)
   -- Part 1: Uncut shift `Φ_uncut - Φ_0` via `continuum_transport_shift_jet_split`
   let F_slot : MarkParam J n × X → ℝ := U.fullSlot (eb i) (eb j)
   have hFslotSm : ContDiff ℝ ∞ F_slot := U.fullSlot_smooth (eb i) (eb j)
@@ -595,8 +610,9 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
         (iteratedFDeriv ℝ l F_slot (m, y)) (fun _ : Fin l => inlM)
       have hInlNorm : ‖inlM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
         simp [inlM, Prod.norm_def]
-      have hProd : (∏ _a : Fin l, ‖inlM‖) ≤ 1 :=
-        Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInlNorm)
+      have hProd : (∏ _a : Fin l, ‖inlM‖) ≤ 1 := by
+        rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+        exact pow_le_one₀ (norm_nonneg _) hInlNorm
       calc
         _ ≤ ‖iteratedFDeriv ℝ l F_slot (m, y)‖ * ∏ _a : Fin l, ‖inlM‖ := h1
         _ ≤ ‖iteratedFDeriv ℝ l F_slot (m, y)‖ * 1 := mul_le_mul_of_nonneg_left hProd (norm_nonneg _)
@@ -605,8 +621,8 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
   have hH1Bd (y : X) (k : ℕ) (hk : k ≤ J_ord + 1) (x : X) :
       (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun u => H_unc 1 u y) x‖ ≤
         M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
-    have hP := hPull (N_ord := J_ord + 1) le_rfl ⟨zero_le_one, le_rfl⟩
-      (F_m := fun m => F_slot (m, y)) (hFslotSm.comp (contDiff_id.prodMk contDiff_const))
+    have hP := pull_weightedJet_along_path (N_ord := J_ord + 1) le_rfl hLq1 hqSm ⟨zero_le_one, le_rfl⟩
+      hqBox hqSpace (F_m := fun m => F_slot (m, y)) (hFslotSm.comp (contDiff_id.prodMk contDiff_const))
       (mul_nonneg hCslotPos.le (Real.exp_pos _).le) (fun m hm l hl => hSliceBd y m hm l hl)
     exact (hP.2 k hk x (mem_univ x)).trans_eq (by dsimp only [M_F]; ring)
   have hHsBd (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) (y : X) (k : ℕ) (hk : k ≤ J_ord) (x : X) :
@@ -624,8 +640,8 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
         ((hqSm.comp (contDiff_id.prodMk contDiff_const)).contDiffAt.differentiableAt (by simp)).hasDerivAt
       exact ((hFmySm.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt s h1).deriv
     rw [hDerEq]
-    have hDfPull := hPull (N_ord := J_ord) (by omega) hs
-      (F_m := fderiv ℝ (fun m => F_slot (m, y))) (hFmySm.fderiv_right (m := ∞) (by simp))
+    have hDfPull := pull_weightedJet_along_path (N_ord := J_ord) (by omega) hLq1 hqSm hs
+      hqBox hqSpace (F_m := fderiv ℝ (fun m => F_slot (m, y))) (hFmySm.fderiv_right (m := ∞) (by simp))
       (mul_nonneg hCslotPos.le (Real.exp_pos _).le)
       (fun m hm l hl => by
         rw [norm_iteratedFDeriv_fderiv]
@@ -635,10 +651,14 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
     have hDqSm : ContDiff ℝ ∞ (fun u => deriv (fun r => q r u) s) := by
       have hInl : ContDiff ℝ ∞ (fun u => fderiv ℝ (fun p : ℝ × X => q p.1 p.2) (s, u) (1, (0 : X))) :=
         ((hqSm.fderiv_right (m := ∞) (by simp)).comp (contDiff_const.prodMk contDiff_id)).clm_apply contDiff_const
-      refine hInl.congr fun u => ?_
-      have hLine : HasDerivAt (fun r : ℝ => (r, u)) ((1 : ℝ), (0 : X)) s :=
-        (hasDerivAt_id s).prodMk (hasDerivAt_const s u)
-      exact ((hqSm.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt s hLine).deriv
+      have hEq : (fun u => deriv (fun r => q r u) s) =
+          fun u => fderiv ℝ (fun p : ℝ × X => q p.1 p.2) (s, u) (1, (0 : X)) := by
+        funext u
+        have hLine : HasDerivAt (fun r : ℝ => (r, u)) ((1 : ℝ), (0 : X)) s :=
+          (hasDerivAt_id s).prodMk (hasDerivAt_const s u)
+        exact ((hqSm.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt s hLine).deriv
+      rw [hEq]
+      exact hInl
     have hBil := JetBudget.bilinear isOpen_univ Subset.rfl
       (ContinuousLinearMap.id ℝ (MarkParam J n →L[ℝ] ℝ)) ContinuousLinearMap.opNorm_id_le
       ⟨hDfSm.contDiffOn.of_le (by simp), hDfPull⟩
@@ -647,6 +667,13 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
   have hUncutJet := hSplit H_unc hHuncSm t htSm w d hdw M_F M_s θ_tr B_t hMF0 hMs0 hθ hBt
     hH1Bd hHsBd htJet
   -- Part 2: Cutoff-tail shift `Φ_cut - Φ_uncut` via `MaterialIntegralRows` on `windowDifference`
+  have hWinDiff (m : MarkParam J n) (ρ : ℝ) (y : X) :
+      (U.mark m).windowDifference χ coord (fun _ => 0) powers (eb i) (eb j) ρ y =
+        (U.mark m).cutSlot χ coord (fun _ => 0) powers ρ y (eb i) (eb j) -
+          U.fullSlot (eb i) (eb j) (m, y) := by
+    dsimp only [U, univGrowingMenu, GrowingPrimaryMenu.fullSlot, PolynomialMark.cutSlot,
+      PolynomialMark.chartAmplitude]
+    simp [PolynomialMark.windowDifference, plateauχ 0 (by simp), mul_sub]
   let W_joint : (ℝ × MarkParam J n) × X → ℝ := fun p =>
     (U.mark p.1.2).windowDifference χ coord (fun _ => 0) powers (eb i) (eb j) p.1.1 p.2
   have hWjointSm : ContDiff ℝ ∞ W_joint := by
@@ -661,9 +688,12 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
     have h2 := PolynomialMark.cutSlot_joint
       (G := fun p : ℝ × MarkParam J n => U.mark p.2) hMarkSm
       χ smoothχ coord (fun _ => 0) powers (fun _ : ℝ × MarkParam J n => (0 : ℝ)) contDiff_const (eb i) (eb j)
-    refine (h1.sub h2).congr fun p => ?_
-    unfold W_joint PolynomialMark.cutSlot PolynomialMark.chartAmplitude PolynomialMark.windowDifference
-    simp only [zero_smul, plateauχ 0 (by simp), one_smul, mul_sub]
+    have hEqW : W_joint = fun p =>
+        (U.mark p.1.2).cutSlot χ coord (fun _ => 0) powers p.1.1 p.2 (eb i) (eb j) -
+          (U.mark p.1.2).cutSlot χ coord (fun _ => 0) powers 0 p.2 (eb i) (eb j) :=
+      funext fun p => hWinDiff p.1.2 p.1.1 p.2
+    rw [hEqW]
+    exact h1.sub h2
   let g_tail : X → X → ℝ := fun y u =>
     t (u - (d : ℝ) • y) * W_joint ((h ^ ν, q 1 (u - (d : ℝ) • y)), y)
   have hgtSm (y : X) : ContDiff ℝ ∞ (g_tail y) :=
@@ -707,8 +737,9 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
     rw [hSl]
     have h1 := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
       (iteratedFDeriv ℝ l W_joint ((h ^ ν, m), y)) (fun _ : Fin l => inM)
-    have hProd : (∏ _a : Fin l, ‖inM‖) ≤ 1 :=
-      Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInMNorm)
+    have hProd : (∏ _a : Fin l, ‖inM‖) ≤ 1 := by
+      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+      exact pow_le_one₀ (norm_nonneg _) hInMNorm
     have hNorm : ‖(iteratedFDeriv ℝ l W_joint ((h ^ ν, m), y)).compContinuousLinearMap (fun _ => inM)‖ ≤
         ‖iteratedFDeriv ℝ l W_joint ((h ^ ν, m), y)‖ := by
       calc
@@ -720,15 +751,16 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
       (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (g_tail y) u‖ ≤ envT y := by
     have hWmySm : ContDiff ℝ ∞ (fun m' : MarkParam J n => W_joint ((h ^ ν, m'), y)) :=
       hWjointSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)
-    have hWPull := hPull (N_ord := J_ord) (by omega) ⟨zero_le_one, le_rfl⟩
-      (F_m := fun m' => W_joint ((h ^ ν, m'), y)) hWmySm
+    have hWPull := pull_weightedJet_along_path (N_ord := J_ord) (by omega) hLq1 hqSm ⟨zero_le_one, le_rfl⟩
+      hqBox hqSpace (F_m := fun m' => W_joint ((h ^ ν, m'), y)) hWmySm
       (mul_nonneg (Real.rpow_nonneg hh.1.le _) (mul_nonneg hCtailPos.le (Real.exp_pos _).le))
       (fun m hm l hl => hWSliceBd y m hm l hl)
     have hBase := (JetBudget.smul isOpen_univ Subset.rfl
-      ⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩
+      (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩ :
+        JetBudget J_ord w univ univ t B_t)
       ⟨(hWmySm.comp (hqSm.comp (contDiff_const.prodMk contDiff_id))).contDiffOn.of_le (by simp), hWPull⟩).2
-    have hEqComp : g_tail y = (fun v => t v * W_joint ((h ^ ν, q 1 v), y)) ∘ (fun v => v - (d : ℝ) • y) := rfl
-    rw [hEqComp, iteratedFDeriv_comp_sub]
+    have hEqComp : g_tail y = fun v => (fun z => t z * W_joint ((h ^ ν, q 1 z), y)) (v - (d : ℝ) • y) := rfl
+    rw [hEqComp, iteratedFDeriv_comp_sub k ((d : ℝ) • y) u]
     exact (hBase.2 k hk (u - (d : ℝ) • y) (mem_univ _)).trans_eq (by dsimp only [envT, M_tail]; ring)
   let rowsT : MaterialIntegralRows J_ord w univ volume g_tail :=
     { openDomain := isOpen_univ
@@ -758,8 +790,14 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
     have hIntCut : Integrable (fun z : X => t z * (U.mark (q 1 z)).cutSlot χ coord (fun _ => 0) powers
         (h ^ ν) (siteOffset d x z) (eb i) (eb j)) volume := by
       have hIntTail : Integrable (fun z : X => t z * W_joint ((h ^ ν, q 1 z), siteOffset d x z)) volume := by
+        have hShC : Continuous (fun y : X => x - (d : ℝ) • y) :=
+          continuous_const.sub (continuous_id.const_smul (d : ℝ))
+        have hgtValCont : Continuous (fun y : X => g_tail y x) :=
+          (htSm.continuous.comp hShC).mul
+            (hWjointSm.continuous.comp ((continuous_const.prodMk
+              (hqSm.continuous.comp (continuous_const.prodMk hShC))).prodMk continuous_id))
         have h1 : Integrable (fun y : X => g_tail y x) volume :=
-          rowsT.integrable 0 (Nat.zero_le _) |>.mono' (hgtCont 0 x).aestronglyMeasurable
+          rowsT.integrable 0 (Nat.zero_le _) |>.mono' hgtValCont.aestronglyMeasurable
             (ae_of_all _ fun y => by simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hgtBd y 0 (Nat.zero_le _) x)
         have hEqZ : (fun z : X => t z * W_joint ((h ^ ν, q 1 z), siteOffset d x z)) =
             (fun y : X => g_tail y x) ∘ (fun z : X => siteOffset d x z) := by
@@ -798,9 +836,8 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
         rw [hAff]
         exact h1.comp_add_right _ |>.comp_smul (neg_ne_zero.mpr (inv_ne_zero d.property.ne'))
       refine (hIntUnc.add hIntTail).congr (ae_of_all _ fun z => ?_)
-      dsimp only [H_unc, F_slot, W_joint, GrowingPrimaryMenu.fullSlot, PolynomialMark.cutSlot,
-        PolynomialMark.chartAmplitude, PolynomialMark.windowDifference]
-      simp only [zero_smul, plateauχ 0 (by simp), one_smul]
+      dsimp only [Pi.add_apply, H_unc, F_slot, W_joint]
+      rw [hWinDiff (q 1 z) (h ^ ν) (siteOffset d x z)]
       ring
     have hIntUnc : Integrable (fun z : X => t z * H_unc 1 z (siteOffset d x z)) volume := by
       have h1 : Integrable (fun y : X => t (x - (d : ℝ) • y) * H_unc 1 (x - (d : ℝ) • y) y) volume := by
@@ -835,12 +872,11 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
           (h ^ ν) (siteOffset d x z) (eb i) (eb j) - t z * H_unc 1 z (siteOffset d x z)) =
           fun z => t z * W_joint ((h ^ ν, q 1 z), siteOffset d x z) := by
         funext z
-        dsimp only [H_unc, F_slot, W_joint, GrowingPrimaryMenu.fullSlot, PolynomialMark.cutSlot,
-          PolynomialMark.chartAmplitude, PolynomialMark.windowDifference]
-        simp only [zero_smul, plateauχ 0 (by simp), one_smul]
+        dsimp only [H_unc, F_slot, W_joint]
+        rw [hWinDiff (q 1 z) (h ^ ν) (siteOffset d x z)]
         ring
       rw [hSubEq]
-      simpa only [smul_eq_mul] using hSh.symm
+      simpa only [shiftedBanachSource, g_tail, smul_eq_mul] using hSh.symm
     linarith only [hDiff]
   -- Combine `Φ_uncut - Φ_0` and `∫ g_tail` via `MaterialIntegralRows.integral_jet` (matching `Neon2TransportSubBallKernels`)
   let gU : X → X → ℝ := fun y u =>
@@ -873,20 +909,24 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
   have hH0Bd (y : X) (k : ℕ) (hk : k ≤ J_ord) (u : X) :
       (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun v => H_unc 0 v y) u‖ ≤
         M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
-    have hP := hPull (N_ord := J_ord + 1) le_rfl ⟨le_rfl, zero_le_one⟩
-      (F_m := fun m => F_slot (m, y)) (hFslotSm.comp (contDiff_id.prodMk contDiff_const))
+    have hP := pull_weightedJet_along_path (N_ord := J_ord + 1) le_rfl hLq1 hqSm ⟨le_rfl, zero_le_one⟩
+      hqBox hqSpace (F_m := fun m => F_slot (m, y)) (hFslotSm.comp (contDiff_id.prodMk contDiff_const))
       (mul_nonneg hCslotPos.le (Real.exp_pos _).le) (fun m hm l hl => hSliceBd y m hm l hl)
     exact (hP.2 k (by omega) u (mem_univ u)).trans_eq (by dsimp only [M_F]; ring)
   have hgUBd (y : X) (k : ℕ) (hk : k ≤ J_ord) (u : X) :
       (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (gU y) u‖ ≤ envU y := by
     have hS1 := (JetBudget.smul isOpen_univ Subset.rfl
-      ⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩
-      ⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
-        ⟨by positivity, fun l hl z _ => hH1Bd y l (by omega) z⟩⟩).2
+      (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩ :
+        JetBudget J_ord w univ univ t B_t)
+      (⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
+        ⟨by positivity, fun l hl z _ => hH1Bd y l (by omega) z⟩⟩ :
+        JetBudget J_ord w univ univ (fun v => H_unc 1 v y) (M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))).2
     have hS0 := (JetBudget.smul isOpen_univ Subset.rfl
-      ⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩
-      ⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
-        ⟨by positivity, fun l hl z _ => hH0Bd y l hl z⟩⟩).2
+      (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩ :
+        JetBudget J_ord w univ univ t B_t)
+      (⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
+        ⟨by positivity, fun l hl z _ => hH0Bd y l hl z⟩⟩ :
+        JetBudget J_ord w univ univ (fun v => H_unc 0 v y) (M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))).2
     have hSubD : iteratedFDeriv ℝ k (gU y) u =
         iteratedFDeriv ℝ k (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y) -
           iteratedFDeriv ℝ k (fun v => t v * H_unc 0 v y) u := by
@@ -944,7 +984,7 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
       rw [norm_mul, mul_assoc]; exact mul_le_mul ht0 hH0 (norm_nonneg _) hBt
     dsimp only [Φ_uncut, Φ_0, gU]
     rw [integral_sub hInt1 hInt0, integral_const_mul]
-    simpa only [smul_eq_mul] using congrArg (· - t x * ∫ y : X, H_unc 0 x y) hSh.symm
+    simpa only [shiftedBanachSource, smul_eq_mul] using congrArg (· - t x * ∫ y : X, H_unc 0 x y) hSh.symm
   let gTot : X → X → ℝ := fun y u => gU y u + g_tail y u
   have hgTotAdd (y : X) (k : ℕ) (u : X) :
       iteratedFDeriv ℝ k (gTot y) u = iteratedFDeriv ℝ k (gU y) u + iteratedFDeriv ℝ k (g_tail y) u :=

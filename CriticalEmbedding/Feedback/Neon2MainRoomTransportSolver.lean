@@ -992,9 +992,11 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
   -- Fixed-`θ` scalar difference `g θ x`
   let K_slot : (EuclideanSpace ℝ σ × X) × X → ℝ := fun trip =>
     (U.mark (q_a 1 trip.1.1 trip.1.2)).cutSlot χ coord (fun _ => 0) powers (h ^ ν) trip.2 (eb r_i) (eb c_j)
-  have hKslotSm : ContDiff ℝ ∞ K_slot :=
-    ((hFsm.clm_apply contDiff_const).clm_apply contDiff_const).congr fun trip =>
-      (cutSlotChartForm_apply _ χ coord powers (h ^ ν) trip.2 (eb r_i) (eb c_j)).symm
+  have hKslotSm : ContDiff ℝ ∞ K_slot := by
+    have hEq : K_slot = fun trip => F_a trip (eb r_i) (eb c_j) :=
+      funext fun trip => (cutSlotChartForm_apply _ χ coord powers (h ^ ν) trip.2 (eb r_i) (eb c_j)).symm
+    rw [hEq]
+    exact (hFsm.clm_apply contDiff_const).clm_apply contDiff_const
   let Φ_cut_ang : Θ → X → ℝ := fun θ x =>
     ((d : ℝ) ^ n)⁻¹ * ∫ z : X, t z * K_slot ((key θ, z), siteOffset (d : ℝ) x z)
   let Φ_0_ang : Θ → X → ℝ := fun θ x =>
@@ -1024,7 +1026,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
       intro x₀
       obtain ⟨M_q, hMq⟩ := (isCompact_closedBall x₀ 1).exists_bound_of_continuousOn
         (continuousOn_finset_sum (Finset.range (m + 1)) fun l _ =>
-          (hq0Sm.iteratedFDeriv_right (i := l) (by simp)).continuous.norm.continuousOn)
+          (hq0Sm.iteratedFDeriv_right (m := ∞) (i := l) (by simp)).continuous.norm.continuousOn)
       let L_loc : ℝ := max 1 M_q
       have hLq1' : 1 ≤ L_loc := le_max_left _ _
       let rowsM : MaterialIntegralRows m ⟨1, one_pos⟩ (ball x₀ 1) volume
@@ -1044,7 +1046,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
               have hPt : ((0 : X), y) + ContinuousLinearMap.inl ℝ X X u = (u, y) := by simp
               rw [hArg, hPt] at hSl; exact hSl
             rw [funext hEq]
-            exact (Lj.continuous.comp ((hFlocSm.iteratedFDeriv_right (i := k) (by simp)).continuous.comp
+            exact (Lj.continuous.comp ((hFlocSm.iteratedFDeriv_right (m := ∞) (i := k) (by simp)).continuous.comp
               (continuous_const.prodMk continuous_id))).aestronglyMeasurable
           envelope := fun _ y => ((m.factorial : ℝ) * C_m * L_loc ^ m) * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)
           nonnegative := fun _ _ => ae_of_all _ fun y => by positivity
@@ -1066,8 +1068,9 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
                 (iteratedFDeriv ℝ l (U.fullSlot (eb r_i) (eb c_j)) (q_a 0 (key θ) u, y)) (fun _ : Fin l => inlM)
               have hInlNorm : ‖inlM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
                 simp [inlM, Prod.norm_def]
-              have hP : (∏ _a : Fin l, ‖inlM‖) ≤ 1 :=
-                Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInlNorm)
+              have hP : (∏ _a : Fin l, ‖inlM‖) ≤ 1 := by
+                rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+                exact pow_le_one₀ (norm_nonneg _) hInlNorm
               exact (h1.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans
                 (hSlotM r_i c_j (q_a 0 (key θ) u) (hqBox 0 ⟨le_rfl, zero_le_one⟩ (key θ) u) y l (hl.trans hk))
             have hIn (l : ℕ) (hl1 : 1 ≤ l) (hlk : l ≤ k) :
@@ -1133,7 +1136,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
       rw [hArg, hPt] at hSl; exact hSl
     have hCutCont : Continuous (fun θ : Θ => iteratedFDeriv ℝ k (Φ_cut_ang θ) u) := by
       rw [funext hCutEq]
-      exact Lj_x.continuous.comp ((hCutBigSm.iteratedFDeriv_right (i := k) (by simp)).continuous.comp
+      exact Lj_x.continuous.comp ((hCutBigSm.iteratedFDeriv_right (m := ∞) (i := k) (by simp)).continuous.comp
         (hKeyCont.prodMk continuous_const))
     -- Part 2: `θ ↦ iteratedFDeriv ℝ k (Φ_0_ang θ) u` is continuous via `continuous_of_dominated`
     have h0Cont : Continuous (fun θ : Θ => iteratedFDeriv ℝ k (Φ_0_ang θ) u) := by
@@ -1144,7 +1147,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
       have hKprod : IsCompact (K_ang ×ˢ closedBall u 1) := hKangComp.prod (isCompact_closedBall u 1)
       obtain ⟨M_q, hMq⟩ := hKprod.exists_bound_of_continuousOn
         (continuousOn_finset_sum (Finset.range (k + 1)) fun l _ =>
-          (hq0P.iteratedFDeriv_right (i := l) (by simp)).continuous.norm.continuousOn)
+          (hq0P.iteratedFDeriv_right (m := ∞) (i := l) (by simp)).continuous.norm.continuousOn)
       let L_loc : ℝ := max 1 M_q
       have hLq1' : 1 ≤ L_loc := le_max_left _ _
       have hcHalf : 0 < c_pd / 2 := half_pos hc_pd
@@ -1173,7 +1176,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
       -- Uniform `t` bound on `closedBall u 1`
       obtain ⟨M_t, hMt⟩ := (isCompact_closedBall u 1).exists_bound_of_continuousOn
         (continuousOn_finset_sum (Finset.range (k + 1)) fun l _ =>
-          (htSm.iteratedFDeriv_right (i := l) (by simp)).continuous.norm.continuousOn)
+          (htSm.iteratedFDeriv_right (m := ∞) (i := l) (by simp)).continuous.norm.continuousOn)
       let B_tloc : ℝ := max 1 M_t
       have hBtloc0 : 0 ≤ B_tloc := zero_le_one.trans (le_max_left _ _)
       let env_0 : X → ℝ := fun y =>
@@ -1203,8 +1206,9 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
               (iteratedFDeriv ℝ m' (U.fullSlot (eb r_i) (eb c_j)) (q_a 0 (key θ) z, y)) (fun _ : Fin m' => inlM)
             have hInlNorm : ‖inlM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
               simp [inlM, Prod.norm_def]
-            have hP : (∏ _a : Fin m', ‖inlM‖) ≤ 1 :=
-              Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInlNorm)
+            have hP : (∏ _a : Fin m', ‖inlM‖) ≤ 1 := by
+              rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+              exact pow_le_one₀ (norm_nonneg _) hInlNorm
             exact (h1.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans
               (hSlotM r_i c_j (q_a 0 (key θ) z) (hqBox 0 ⟨le_rfl, zero_le_one⟩ (key θ) z) y m' (hm'.trans (hj'.trans hl)))
           have hInZ (m' : ℕ) (hm1 : 1 ≤ m') (hmj : m' ≤ j') :
@@ -1224,8 +1228,9 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
                 (fun _ : Fin m' => ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X)
               have hInrNorm : ‖ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X‖ ≤ 1 :=
                 ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp [Prod.norm_def]
-              have hP : (∏ _a : Fin m', ‖ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X‖) ≤ 1 :=
-                Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hInrNorm)
+              have hP : (∏ _a : Fin m', ‖ContinuousLinearMap.inr ℝ (EuclideanSpace ℝ σ) X‖) ≤ 1 := by
+                rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+                exact pow_le_one₀ (norm_nonneg _) hInrNorm
               exact h1.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))
             have hTerm : ‖iteratedFDeriv ℝ m' (fun p : EuclideanSpace ℝ σ × X => q_a 0 p.1 p.2) (key θ, z)‖ ≤ M_q :=
               (Finset.single_le_sum (fun _ _ => norm_nonneg _)
@@ -1278,7 +1283,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
                 ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin l => inX_big)
               rw [show (fun y => iteratedFDeriv ℝ l (f_0 θ y) x) =
                   fun y => Ll (iteratedFDeriv ℝ l F_0_big ((key θ, x), y)) from funext fun y => hSliceF0 θ y x l]
-              exact (Ll.continuous.comp ((hF0BigSm.iteratedFDeriv_right (i := l) (by simp)).continuous.comp
+              exact (Ll.continuous.comp ((hF0BigSm.iteratedFDeriv_right (m := ∞) (i := l) (by simp)).continuous.comp
                 (continuous_const.prodMk continuous_id))).aestronglyMeasurable
             envelope := fun _ => env_0
             nonnegative := fun _ _ => ae_of_all _ fun y => by dsimp only [env_0]; positivity
@@ -1296,14 +1301,14 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
         (fun θ => by
           rw [show (fun y => iteratedFDeriv ℝ k (f_0 θ y) u) =
               fun y => Lk (iteratedFDeriv ℝ k F_0_big ((key θ, u), y)) from funext fun y => hSliceF0 θ y u k]
-          exact (Lk.continuous.comp ((hF0BigSm.iteratedFDeriv_right (i := k) (by simp)).continuous.comp
+          exact (Lk.continuous.comp ((hF0BigSm.iteratedFDeriv_right (m := ∞) (i := k) (by simp)).continuous.comp
             (continuous_const.prodMk continuous_id))).aestronglyMeasurable)
         (fun θ => ae_of_all _ fun y => hf0Bd θ k le_rfl y u (mem_ball_self zero_lt_one))
         ((integrable_floor_gaussian n hcHalf).const_mul _)
         (ae_of_all _ fun y => by
           rw [show (fun θ => iteratedFDeriv ℝ k (f_0 θ y) u) =
               fun θ => Lk (iteratedFDeriv ℝ k F_0_big ((key θ, u), y)) from funext fun θ => hSliceF0 θ y u k]
-          exact Lk.continuous.comp ((hF0BigSm.iteratedFDeriv_right (i := k) (by simp)).continuous.comp
+          exact Lk.continuous.comp ((hF0BigSm.iteratedFDeriv_right (m := ∞) (i := k) (by simp)).continuous.comp
             ((hKeyCont.prodMk continuous_const).prodMk continuous_const)))
     exact (hCutCont.sub h0Cont).aestronglyMeasurable
   -- Average over `θ ∂μ` via `MaterialIntegralRows`
