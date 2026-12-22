@@ -1,87 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
-namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
-private partial def shallowExpr (d : Nat) (e : Lean.Expr) : String :=
-  let e := e.consumeMData
-  match e with
-  | .const nm _ => toString nm
-  | .fvar id => s!"fvar({id.name})"
-  | .bvar n => s!"#{n}"
-  | .mvar id => s!"?{id.name}"
-  | .sort _ => "Sort"
-  | .lit _ => "lit"
-  | .mdata _ x => shallowExpr d x
-  | .proj nm i s =>
-    if d == 0 then s!"({nm}.{i} ..)" else s!"({nm}.{i} {shallowExpr (d - 1) s})"
-  | .lam nm _ b _ =>
-    if d == 0 then s!"(fun {nm} => ..)" else s!"(fun {nm} => {shallowExpr (d - 1) b})"
-  | .forallE nm _ b _ =>
-    if d == 0 then s!"(forall {nm}, ..)" else s!"(forall {nm}, {shallowExpr (d - 1) b})"
-  | .letE nm _ v b _ =>
-    if d == 0 then s!"(let {nm} := ..)" else s!"(let {nm} := {shallowExpr (d - 1) v} in {shallowExpr (d - 1) b})"
-  | .app _ _ =>
-    let fn := e.getAppFn
-    let args := e.getAppArgs
-    if d == 0 then s!"({shallowExpr 0 fn} [{args.size}])"
-    else
-      let parts := args.toList.map (shallowExpr (d - 1))
-      s!"({shallowExpr (d - 1) fn} {String.intercalate " " parts})"
-
-private partial def diffExpr (fuel : Nat) (path : String) (a b : Lean.Expr) : Lean.Meta.MetaM Unit := do
-  let a := a.consumeMData
-  let b := b.consumeMData
-  if a == b then return
-  let pa ← try Lean.Meta.isProof a catch _ => pure false
-  let pb ← try Lean.Meta.isProof b catch _ => pure false
-  if pa && pb then return
-  if fuel == 0 then
-    Lean.logInfo s!"DIFF(fuel) {path}:\n  L: {shallowExpr 2 a}\n  R: {shallowExpr 2 b}"
-    return
-  match a, b with
-  | .app _ _, .app _ _ =>
-    let fn1 := a.getAppFn.consumeMData
-    let fn2 := b.getAppFn.consumeMData
-    let args1 := a.getAppArgs
-    let args2 := b.getAppArgs
-    if fn1 == fn2 && args1.size == args2.size then
-      let tag := shallowExpr 0 fn1
-      for i in List.range args1.size do
-        diffExpr (fuel - 1) s!"{path}/{tag}[{i}]" args1[i]! args2[i]!
-    else
-      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
-      let env ← Lean.getEnv
-      if let .const n1 _ := fn1 then
-        if let some ci := env.find? n1 then
-          if let some v := ci.value? then
-            Lean.logInfo s!"  def L {n1} := {shallowExpr 3 v}"
-      if let .const n2 _ := fn2 then
-        if let some ci := env.find? n2 then
-          if let some v := ci.value? then
-            Lean.logInfo s!"  def R {n2} := {shallowExpr 3 v}"
-  | .proj n1 i1 s1, .proj n2 i2 s2 =>
-    if n1 == n2 && i1 == i2 then
-      diffExpr (fuel - 1) s!"{path}/.{n1}.{i1}" s1 s2
-    else
-      Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
-  | .lam n1 t1 b1 _, .lam _ t2 b2 _ =>
-    diffExpr (fuel - 1) s!"{path}/lamT" t1 t2
-    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
-      diffExpr (fuel - 1) s!"{path}/lamB" (b1.instantiate1 fv) (b2.instantiate1 fv)
-  | .forallE n1 t1 b1 _, .forallE _ t2 b2 _ =>
-    diffExpr (fuel - 1) s!"{path}/piT" t1 t2
-    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
-      diffExpr (fuel - 1) s!"{path}/piB" (b1.instantiate1 fv) (b2.instantiate1 fv)
-  | .letE n1 t1 v1 b1 _, .letE _ _ v2 b2 _ =>
-    diffExpr (fuel - 1) s!"{path}/letV" v1 v2
-    Lean.Meta.withLocalDeclD n1 t1 fun fv =>
-      diffExpr (fuel - 1) s!"{path}/letB" (b1.instantiate1 fv) (b2.instantiate1 fv)
-  | _, _ =>
-    Lean.logInfo s!"DIFF {path}:\n  L: {shallowExpr 3 a}\n  R: {shallowExpr 3 b}"
-
-end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
 (matching `NativeGaussianFullShapeGroup`) without re-elaborating `Z`, `oldNorm`, or `CLM`. -/
@@ -117,6 +36,78 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private abbrev cubicCoordsOf {Y : Type*} (G : AddCommGroup Y)
+    (M : @Module ℝ Y _ G.toAddCommMonoid) : Type _ :=
+  @CubicKernelCoordinates Y G M
+
+private abbrev cubicSymmOf {Y : Type*} (G : AddCommGroup Y)
+    (M : @Module ℝ Y _ G.toAddCommMonoid)
+    (F : @Module.Finite ℝ Y _ G.toAddCommMonoid M)
+    (x : @CubicKernelCoordinates Y G M) : Y :=
+  (@cubicKernelCoordinatesEquiv Y G M F).symm x
+
+private theorem prod_fst_heq {α β₁ β₂ : Type*} (hβ : β₁ = β₂)
+    (w₁ : α × β₁) (w₂ : α × β₂) (hw : HEq w₁ w₂) : w₁.1 = w₂.1 := by
+  subst hβ
+  cases eq_of_heq hw
+  rfl
+
+private theorem cubicCoords_eq_of_group {Y : Type*}
+    {G₁ G₂ : AddCommGroup Y}
+    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
+    (hG : G₁ = G₂) (hM : HEq M₁ M₂) :
+    cubicCoordsOf G₁ M₁ = cubicCoordsOf G₂ M₂ := by
+  subst hG
+  cases eq_of_heq hM
+  rfl
+
+private theorem cubicSymm_eq_of_group {Y : Type*}
+    {G₁ G₂ : AddCommGroup Y}
+    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
+    {F₁ : @Module.Finite ℝ Y _ G₁.toAddCommMonoid M₁}
+    {F₂ : @Module.Finite ℝ Y _ G₂.toAddCommMonoid M₂}
+    (hG : G₁ = G₂) (hM : HEq M₁ M₂)
+    {x₁ : cubicCoordsOf G₁ M₁} {x₂ : cubicCoordsOf G₂ M₂}
+    (hx : HEq x₁ x₂) :
+    cubicSymmOf G₁ M₁ F₁ x₁ = cubicSymmOf G₂ M₂ F₂ x₂ := by
+  subst hG
+  cases eq_of_heq hM
+  cases eq_of_heq hx
+  rfl
+
+private theorem dep_pair_mem_heq {α β : Type*} {Dom : α × β → Prop} {A : Type*}
+    {B : β → Type*}
+    (F : ∀ (x : α) (y : β), Dom (x, y) → A → B y)
+    {p₁ p₂ : α × β} (hp : p₁ = p₂)
+    (h₁ : Dom p₁) (h₂ : Dom p₂)
+    {a₁ a₂ : A} (ha : a₁ = a₂) :
+    HEq (F p₁.1 p₁.2 h₁ a₁) (F p₂.1 p₂.2 h₂ a₂) := by
+  subst hp
+  subst ha
+  rfl
+
+private theorem stress_quad_mono {n : ℕ} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (CriticalEmbedding.E n) M] [T2Space M]
+    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M] [CompactSpace M]
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _))
+    {Idx : Type*} [Fintype Idx]
+    {x₁ x₂ : M} (hx : x₁ = x₂)
+    {t : Idx → ℝ}
+    {f₁ : Idx → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x₁}
+    {f₂ : Idx → VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x₂}
+    (hf : ∀ i, HEq (f₁ i) (f₂ i))
+    {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (h : a₀ ≤ stressMetricForm g x₁ (∑ i, t i • f₁ i) (∑ i, t i • f₁ i)) :
+    κ ≤ stressMetricForm g x₂ (∑ i, t i • f₂ i) (∑ i, t i • f₂ i) := by
+  subst hx
+  have hfeq : f₁ = f₂ := funext fun i => eq_of_heq (hf i)
+  subst hfeq
+  exact hle.trans h
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -240,12 +231,17 @@ theorem paid_room_core_from_group_norms
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
       have hsrc := sp.2.1 t ht
-      run_tac Lean.Elab.Tactic.withMainContext do
-        let d ← Lean.Meta.getLocalDeclFromUserName `hsrc
-        let t1 ← Lean.instantiateMVars d.type
-        let t2 ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
-        diffExpr 35 "ROOT" t1 t2
-      exact (),
+      refine stress_quad_mono g ?_ ?_ hle hsrc
+      · exact congrArg (fun p : Parameter × ChartSpace => (sprayMark width.le (μ p.2)).1)
+          (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)
+      · intro i
+        exact dep_pair_mem_heq (Dom := fun p => p ∈ P.rawSource)
+          (B := fun y : ChartSpace => VectorBundleCore.Fiber (stressBundleCore IM M) (sprayMark width.le (μ y)).1)
+          (fun p' x' hx' z => (P.nativeStressAtMark b p' x' hx' imm
+            (P.varyingStressEquiv b q a ha p' x' hx' imm z)).val)
+          (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)
+          _ _
+          (cubicSymm_eq_of_group rfl HEq.rfl HEq.rfl),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
