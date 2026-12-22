@@ -247,8 +247,8 @@ private theorem assemble_direction_field_of_scalar
         enc.symm.map_zero.symm)
 
 /-- Build the moving signed Schur chart directly from the scalar direction table `F`,
-returning norm-ball witnesses so concrete `Cov` callers never unify `Cov →L[ℝ] Cov →L[ℝ] Y`
-or `ContinuousLinearMap.topologicalSpace`. -/
+returning the exact `Filter.Eventually` neighborhood conclusion so concrete `Cov` callers
+never unify `Cov →L[ℝ] Cov →L[ℝ] Y` or `Prod.pseudoMetricSpaceMax`. -/
 theorem moving_schur_chart_of_scalar
     {Z X E : Type*} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
@@ -266,26 +266,29 @@ theorem moving_schur_chart_of_scalar
     (hF_sm : ∀ i j r, ContDiffOn ℝ ∞ (fun w => F w i j r) U)
     (hF_read : ∀ z (hz : z ∈ U) i j r,
       F z i j r = (e z hz (γ r)).val.val (β i) (β j))
-    (ξ : X) (K R : Submodule ℝ X) (hR : R ≤ K)
+    (read : Module.Dual ℝ X) (ξ : X) (gauge : read ξ = 1)
+    (R : Submodule ℝ X) (hR : R ≤ read.ker)
     (onto : Surjective (intrinsicTerminalSchur (W z₀) R (D₁ z₀ hz₀) ξ))
     (σ : (D₁ z₀ hz₀).ker) (sign : ℝ)
-    (hpos : 0 < sign * σ.val.val ξ ξ) :
+    (posPred : ∀ z (hz : z ∈ U), X → (D₁ z hz).ker → Prop)
+    (hposPred : ∀ z (hz : z ∈ U) v Q, 0 < sign * Q.val.val v v ↔ posPred z hz v Q)
+    (hpos : posPred z₀ hz₀ ξ σ) :
+    let K := read.ker
     let C₀ := D₁ z₀ hz₀
+    let E₀ := CubicKernelCoordinates C₀.ker
     let σ₀ := cubicKernelCoordinatesEquiv C₀.ker σ
-    ∃ θ : Z × K → K,
-      (∃ r₁ : ℝ, 0 < r₁ ∧ ∀ a : K, ‖(a : X)‖ < r₁ → θ (z₀, a) = a) ∧
-      ∃ r₂ : ℝ, 0 < r₂ ∧
-        ∀ y : (Z × K) × CubicKernelCoordinates C₀.ker,
-          dist y.1.1 z₀ < r₂ → ‖(y.1.2 : X)‖ < r₂ → dist y.2 σ₀ < r₂ →
-          ∃ hz : y.1.1 ∈ U,
-            let v := ξ + (θ y.1 : X)
-            let ref := ξ + (y.1.2 : X)
-            let Q := e y.1.1 hz ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2)
-            ContDiffAt ℝ ∞ θ y.1 ∧ (fderiv ℝ (fun a => θ (y.1.1, a)) y.1.2).IsInvertible ∧
-            finrank ℝ (rightAt (W y.1.1) (D₁ y.1.1 hz) v) =
-              finrank ℝ (rightAt (W z₀) C₀ ref) ∧
-            0 < sign * Q.val.val v v := by
-  intro C₀ σ₀
+    ∃ θ : Z × K → K, (fun a => θ (z₀, a)) =ᶠ[𝓝 (0 : K)] id ∧
+      ∀ᶠ y : ((Z × K) × E₀) in 𝓝 ((z₀, (0 : K)), σ₀),
+        ∃ hz : y.1.1 ∈ U,
+          let v := ξ + (θ y.1 : X)
+          let ref := ξ + (y.1.2 : X)
+          let Q := e y.1.1 hz ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2)
+          ContDiffAt ℝ ∞ θ y.1 ∧ (fderiv ℝ (fun a => θ (y.1.1, a)) y.1.2).IsInvertible ∧
+          read v = 1 ∧
+          finrank ℝ (rightAt (W y.1.1) (D₁ y.1.1 hz) v) =
+            finrank ℝ (rightAt (W z₀) C₀ ref) ∧
+          posPred y.1.1 hz v Q := by
+  intro K C₀ E₀ σ₀
   obtain ⟨A, hA_sm, hA_onto, hA_read⟩ :=
     assemble_direction_field_of_scalar U z₀ hz₀ W D₁ β γ e he₀ he_surj he_repr F hF_sm hF_read
   have hstart : 0 < sign * coefficientPair C₀.ker (A z₀ ξ ξ) σ₀ := by
@@ -296,32 +299,27 @@ theorem moving_schur_chart_of_scalar
           ((congrArg (e z₀ hz₀) ((cubicKernelCoordinatesEquiv C₀.ker).symm_apply_apply σ)).trans
             (he₀ σ)))
     rw [hpair]
-    exact hpos
+    exact (hposPred z₀ hz₀ ξ σ).mpr hpos
   obtain ⟨θ, hfixed, hvary⟩ :=
     original_signed_moving_schur_chart_of_eval A U hU z₀ hz₀ hA_sm ξ K R hR
       (hA_onto R ξ onto) (coefficientPair C₀.ker) σ₀ sign hstart
-  obtain ⟨r₁, hr₁, hball₁⟩ := Metric.mem_nhds_iff.mp hfixed
-  obtain ⟨r₂, hr₂, hball₂⟩ := Metric.mem_nhds_iff.mp hvary
-  refine ⟨θ, ⟨r₁, hr₁, fun a ha => hball₁ ?_⟩, ⟨r₂, hr₂, fun y h1 h2 h3 => ?_⟩⟩
-  · rw [Metric.mem_ball, Subtype.dist_eq, Submodule.coe_zero, dist_zero_right]; exact ha
-  · have hy : y ∈ Metric.ball ((z₀, (0 : K)), σ₀) r₂ := by
-      rw [Metric.mem_ball, Prod.dist_eq, max_lt_iff, Prod.dist_eq, max_lt_iff]
-      refine ⟨⟨h1, ?_⟩, h3⟩
-      rw [Subtype.dist_eq, Submodule.coe_zero, dist_zero_right]; exact h2
-    obtain ⟨hz, hcd, hinv, hdim, hpos'⟩ := hball₂ hy
-    let v : X := ξ + (θ y.1 : X)
-    let ref : X := ξ + (y.1.2 : X)
-    have hdim' :
-        finrank ℝ (rightAt (W y.1.1) (D₁ y.1.1 hz) v) =
-          finrank ℝ (rightAt (W z₀) C₀ ref) :=
-      (congrArg (fun S : Submodule ℝ X => finrank ℝ S) (hA_read y.1.1 hz v).1).symm.trans
-        (hdim.trans (congrArg (fun S : Submodule ℝ X => finrank ℝ S) (hA_read z₀ hz₀ ref).1))
-    have hpair' :
-        coefficientPair C₀.ker (A y.1.1 v v) y.2 =
-          (e y.1.1 hz ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2)).val.val v v :=
-      (coefficientPair_apply C₀.ker (A y.1.1 v v) y.2).trans
-        ((hA_read y.1.1 hz v).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2))
-    exact ⟨hz, hcd, hinv, hdim', hpair' ▸ hpos'⟩
+  refine ⟨θ, hfixed, hvary.mono fun y hy => ?_⟩
+  obtain ⟨hz, hcd, hinv, hdim, hpos'⟩ := hy
+  let v : X := ξ + (θ y.1 : X)
+  let ref : X := ξ + (y.1.2 : X)
+  let Q := e y.1.1 hz ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2)
+  have hgauge : read v = 1 := by
+    change read (ξ + (θ y.1 : X)) = 1
+    rw [map_add, gauge, LinearMap.mem_ker.mp (θ y.1).property, add_zero]
+  have hdim' :
+      finrank ℝ (rightAt (W y.1.1) (D₁ y.1.1 hz) v) =
+        finrank ℝ (rightAt (W z₀) C₀ ref) :=
+    (congrArg (fun S : Submodule ℝ X => finrank ℝ S) (hA_read y.1.1 hz v).1).symm.trans
+      (hdim.trans (congrArg (fun S : Submodule ℝ X => finrank ℝ S) (hA_read z₀ hz₀ ref).1))
+  have hpair' : coefficientPair C₀.ker (A y.1.1 v v) y.2 = Q.val.val v v :=
+    (coefficientPair_apply C₀.ker (A y.1.1 v v) y.2).trans
+      ((hA_read y.1.1 hz v).2 v ((cubicKernelCoordinatesEquiv C₀.ker).symm y.2))
+  exact ⟨hz, hcd, hinv, hgauge, hdim', (hposPred y.1.1 hz v Q).mp (hpair' ▸ hpos')⟩
 
 /-- Transport the moving ordinary right and left rows directly from the scalar
 direction table `F`, keeping `A : Z → X →L[ℝ] X →L[ℝ] Y` purely internal to this
