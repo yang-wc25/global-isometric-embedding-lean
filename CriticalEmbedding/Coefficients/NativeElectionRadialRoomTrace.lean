@@ -319,12 +319,11 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
 local notation "roomBaseᶠ" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "stateᶠ" => PhysicalIterationState (n:=n) (M:=M)
 
-include hh rawSmooth in
-/-- Use the same early quote on one chosen flight exponent for both physical
+/- Use the same early quote on one chosen flight exponent for both physical
 bands. The actual correction order is kept independent of the order used to
 buy the quote. -/
 
-
+include hh rawSmooth in
 /-- The same packet and its original Haar sources control the complete nonlinear
 response on the sampling segment, including independent angles at each finite center. -/
 def OriginalRoomFrozenResponses

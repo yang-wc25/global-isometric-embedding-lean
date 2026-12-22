@@ -776,10 +776,10 @@ theorem quarticOccurrenceWord_of_mass {Key:Type*} [DecidableEq Key] (m:Key→₀
   have length:card≤4:=by
     have val:(card:ℝ)=∑a∈m.support,|(m a:ℝ)|:=by
       simp only [card,Occ,Fintype.card_sigma,Fintype.card_fin,Nat.cast_sum]
-      rw [Finset.sum_coe_sort]
-      apply Finset.sum_congr rfl
-      intro i _
-      exact_mod_cast Int.natCast_natAbs (m i)
+      refine Finset.sum_bij (fun a _ => a.val) (fun a _ => a.property)
+        (fun _ _ _ _ h => Subtype.ext h) (fun b hb => ⟨⟨b, hb⟩, Finset.mem_univ _, rfl⟩) ?_
+      intro a _
+      exact_mod_cast Int.natCast_natAbs (m a.val)
     exact_mod_cast (val.trans_le mass)
   let embed:Fin card ↪ Fin 4:=⟨Fin.castLE length,fun a b h=>Fin.ext (congrArg Fin.val h)⟩
   let key (i:Fin 4):Key:=if h:i.val<card then (number.symm ⟨i.val,h⟩).1.val else base

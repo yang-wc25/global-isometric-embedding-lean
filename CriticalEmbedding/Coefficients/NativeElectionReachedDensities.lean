@@ -307,11 +307,11 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
 local notation "roomBaseᶠ" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "stateᶠ" => PhysicalIterationState (n:=n) (M:=M)
 
-include hh rawSmooth in
-/-- Use the same early quote on one chosen flight exponent for both physical
+/- Use the same early quote on one chosen flight exponent for both physical
 bands. The actual correction order is kept independent of the order used to
 buy the quote. -/
 
+include hh rawSmooth in
 /-- Refine the positive entries of one installed sequence to pay the
 two physical bandwidths on each block. At index zero the cost is exactly the
 quote used when buying the original amplitude. -/

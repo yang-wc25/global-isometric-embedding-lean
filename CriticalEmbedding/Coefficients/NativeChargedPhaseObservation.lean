@@ -55,6 +55,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
 
 section ReachedPhysicalCoefficients
 

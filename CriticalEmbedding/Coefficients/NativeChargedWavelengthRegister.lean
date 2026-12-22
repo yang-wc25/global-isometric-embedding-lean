@@ -55,6 +55,7 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "PacketTarget" => CriticalEmbedding.E (criticalDim n)
 
 section ReachedPhysicalCoefficients
 
@@ -560,7 +561,7 @@ theorem material_registered_pencil_transported
   ext i l
   exact DFunLike.congr_fun (material_mixed_covector_at_common_point obs own back ξ (β l)) (rows i)
 
-/-- Build the carrier on the full lattice ball using its selected real covectors.
+/- Build the carrier on the full lattice ball using its selected real covectors.
 The center logarithmic derivative agrees exactly with the nominal signed sum.
 The determinant is tested on the chosen physical row and its kernel basis. -/
 /-- The signed relation uses the original wavelength of every surviving

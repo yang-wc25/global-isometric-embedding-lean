@@ -1348,7 +1348,7 @@ theorem OriginalTerminalTemplates.original_anchored_prices_before_scale (book:Or
       rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass strength₁ framePrice hs
   exact ⟨δ₁,hδ,hr₁,A,physical,hp,γ,hγ,margin,K,hK,reader,M₀,hM,bounds,jets⟩
 
-/-- Fix one family of anchors, one radius, and the complete row and Gaussian
+/- Fix one family of anchors, one radius, and the complete row and Gaussian
 bounds before the reached state. Every later finite derivative order is
 priced on that same closed neighborhood, including each smaller tolerance. -/
 /-- Full reader and Gaussian bounds on one early tube. The two signed lower

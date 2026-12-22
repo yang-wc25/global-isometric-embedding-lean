@@ -116,7 +116,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data {q:ℕ} {BIdx F₀:Type*
   let sampled:=fun (o:L) (z:Model)=>∑i:↥E₀.labels,∑l,(atoms i).diagonal (prim i l) (site.chart o) z
   have paid:=E₀.grid_mean_prices_of_components R order p N grade C par band raw sampled leftFee rightFee
     enough budget obs components
-  simpa only [sampled,_root_.sum_apply] using paid
+  simpa only [continuum, sampled, _root_.sum_apply] using paid
 
 /-- The same broad source is realized with separately selected positive rules at every site. -/
 theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data {q:ℕ} {BIdx F₀:Type*}
@@ -164,7 +164,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data {q:ℕ} {BIdx F
   let sampled:=fun (o:L) (z:Model)=>∑i:↥E₀.labels,∑l,(atoms i l).diagonal (prim i l) (site.chart o) z
   have paid:=E₀.grid_mean_prices_of_components R order p N grade C par band raw sampled leftFee rightFee
     enough budget obs components
-  simpa only [sampled,_root_.sum_apply] using paid
+  simpa only [continuum, sampled, _root_.sum_apply] using paid
 
 /-- Every normal summand keeps its actual owner chart before finite reindexing. -/
 theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F₀:Type*}
@@ -211,8 +211,9 @@ theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F�
       (E₀.triangleMean R order p C d).field := by
     funext x
     let f:=fun a:I₁=> d^a.1.val • (E₀.triangleFields R order p C a.1 a.2).field x
-    change (∑a,f (enum a)) = _
-    rw [enum.sum_comp]
+    have hL : (finiteNormalMean Finset.univ means).field x = ∑ a, f (enum a) := by
+      simp only [finiteNormalMean, materialScaledMean, means, f, Finset.sum_apply, Pi.smul_apply]
+    rw [hL, enum.sum_comp]
     change (∑a:Fin (p+1) × ↥E₀.labels,f a) = _
     rw [Fintype.sum_prod_type]
     simp only [f,ReachedGaussianPartition.triangleMean,finiteNormalMean,materialScaledMean,
@@ -232,7 +233,7 @@ theorem ReachedGaussianPartition.charged_grid_mean_data_by_room {q:ℕ} {BIdx F�
     rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
       (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  · simpa only [Pi.sub_apply,_root_.sub_apply,_root_.sum_apply] using first
+  · simpa only [continuum, Pi.sub_apply, _root_.sub_apply, _root_.sum_apply] using first
   · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
       quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y-continuum o y u v
@@ -305,8 +306,9 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room_at_grad
       (E₀.triangleMean R order p C d).field := by
     funext x
     let f:=fun a:I₁=> d^a.1.val • (E₀.triangleFields R order p C a.1 a.2).field x
-    change (∑a,f (enum a)) = _
-    rw [enum.sum_comp]
+    have hL : (finiteNormalMean Finset.univ means).field x = ∑ a, f (enum a) := by
+      simp only [finiteNormalMean, materialScaledMean, means, f, Finset.sum_apply, Pi.smul_apply]
+    rw [hL, enum.sum_comp]
     change (∑a:Fin (p+1) × ↥E₀.labels,f a) = _
     rw [Fintype.sum_prod_type]
     simp only [f,ReachedGaussianPartition.triangleMean,finiteNormalMean,materialScaledMean,
@@ -326,7 +328,7 @@ theorem ReachedGaussianPartition.charged_grid_sitewise_mean_data_by_room_at_grad
     rw [show (1+1/8:ℝ)=9/8 by norm_num,←add_mul,←add_mul]
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right budget
       (Real.rpow_nonneg site.positive.le _)) (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-  · simpa only [Pi.sub_apply,_root_.sub_apply,_root_.sum_apply] using first
+  · simpa only [continuum, Pi.sub_apply, _root_.sub_apply, _root_.sum_apply] using first
   · let supplied:=fun y=>quarticPacketComponent e u v site.demand.val y-
       quarticPacketComponent e u v (linearStrain (I:=IM) site.slope site.G
         (finiteNormalMean Finset.univ means).field) y-continuum o y u v
@@ -420,7 +422,7 @@ def ReachedGaussianPartition.chargedGridBody (order:ℕ) {stage:ℕ} (par:Physic
 
 /-- Moving the source mask into the two normalized Gaussian profiles retains the
 real and imaginary positions at every observer and the same spatial center. -/
-private theorem gaussian_mask_positions (ξ : StrongDual ℝ Model) (f g : Model → PacketTarget)
+private theorem gaussian_mask_positions (ξ : StrongDual ℝ Model) (f g : Model → Target)
     (c : Model) (d : {s : ℝ // 0<s}) (mask : Model → ℝ) (z : Model) :
     let m := fun y : Model => mask (c+(d:ℝ) • y)
     GaussianPrimary.realPosition ξ (m • f) (m • g) c d z =
@@ -431,7 +433,7 @@ private theorem gaussian_mask_positions (ξ : StrongDual ℝ Model) (f g : Model
   have same : c+(d:ℝ) • GaussianPrimary.offset c d z=z := by
     rw [GaussianPrimary.offset,smul_smul,mul_inv_cancel₀ d.property.ne',one_smul]
     abel
-  have amp (a : Model → PacketTarget) : GaussianPrimary.positionAmplitude (m • a) c d z =
+  have amp (a : Model → Target) : GaussianPrimary.positionAmplitude (m • a) c d z =
       mask z • GaussianPrimary.positionAmplitude a c d z := by
     simp only [GaussianPrimary.positionAmplitude,Pi.smul_apply,m,same,smul_smul]
     congr 1
@@ -549,7 +551,7 @@ theorem ReachedGaussianPartition.charged_position_profile_price (order N : ℕ)
   intro y _
   exact smul_comm _ _ _
 
-/-- The two spatially located fields carry the same source, phase extension, width
+/- The two spatially located fields carry the same source, phase extension, width
 and original node. The cell mass and signed-density square roots stay outside the
 normalized profile. Shrinking the physical support by the partition keeps the
 entire smaller body in the original compact window. -/
@@ -576,21 +578,24 @@ private theorem ReachedGaussianPartition.buffered_gaussian_placement
     contDiff_const.add (contDiff_id.const_smul (old.width:ℝ))
   have reg:ContDiff ℝ ∞ cut:=(materialScaledBump_contDiff x u).comp regularPos
   have supp:tsupport cut=pos ⁻¹' Metric.closedBall x (E₀.width i.val):=by
-    rw [cut,tsupport_comp_eq_preimage,materialScaledBump_tsupport,radius]
+    dsimp only [cut]
+    rw [tsupport_comp_eq_preimage,materialScaledBump_tsupport,radius]
   have compact:HasCompactSupport cut:=by
     change IsCompact (tsupport cut)
     rw [supp]
     have pre:pos ⁻¹' Metric.closedBall x (E₀.width i.val)=pos.symm '' Metric.closedBall x (E₀.width i.val):=by
       ext y;constructor
       · intro hy;exact ⟨pos y,hy,pos.symm_apply_apply y⟩
-      · rintro ⟨z,hz,rfl⟩;exact (pos.apply_symm_apply z).symm ▸ hz
+      · rintro ⟨z,hz,rfl⟩;simpa only [Set.mem_preimage,pos.apply_symm_apply] using hz
     rw [pre]
     exact (isCompact_closedBall _ _).image pos.symm.continuous
   have body:primaryCutoffBody cut old.center old.width=Metric.closedBall x (E₀.width i.val):=by
     ext y
-    rw [primaryCutoffBody_offset,supp]
-    change pos (pos.symm y)∈_ ↔ _
-    rw [pos.apply_symm_apply]
+    rw [primaryCutoffBody_offset,supp,Set.mem_preimage]
+    have hps : pos (GaussianPrimary.offset old.center old.width y) = y := by
+      dsimp only [pos,nativeCoordinateHomeomorph,GaussianPrimary.offset]
+      simp [smul_smul,old.width.property.ne']
+    rw [hps]
   have source:tsupport (E₀.amplitude R i)⊆e.source:=by
     rw [((E₀.amplitude_data R).1 i).2.2.1]
     exact (E₀.subordinate i).trans inter_subset_left
@@ -604,7 +609,7 @@ private theorem ReachedGaussianPartition.buffered_gaussian_placement
     rw [←eqp,half]
     exact (Metric.mem_ball.mp nearCore).le
   have regularFrozen:ContDiff ℝ ∞ frozen:=((E₀.amplitude_data R).2.2.1 i).1.comp regularPos
-  have unchanged (f:Model→PacketTarget):cut • (frozen • f)=frozen • f:=by
+  have unchanged (f:Model→Target):cut • (frozen • f)=frozen • f:=by
     funext y
     by_cases h:frozen y=0
     · simp only [Pi.smul_apply,h,zero_smul,smul_zero]
@@ -681,6 +686,8 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
     exact raw.2 im
   let B := orig.extension.buffer
   have placed := plan.family_at (d:ℝ) good c active
+  have hchart : orig.chart = e := rfl
+  have hcenter : orig.center = c := rfl
   have rb : EqOn ((field.realPosition θ) ∘ (e.symm:Model→M))
       (GaussianPrimary.realPosition orig.frequency (frozen • orig.realShape) (frozen • orig.imagShape) c d) B := by
     intro z hz
@@ -688,7 +695,7 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
     change E₀.amplitude R i (e.symm z) • (plan.family (d:ℝ) c).realPosition θ (e.symm z) = _
     rw [placed]
     change _ • (orig.onManifold orig.nativeReal ∘ (e.symm:Model→M)) z=_
-    rw [(orig.real_spec.2.2 z ht).eq_of_nhds,←materialChartPart_on_target e (E₀.amplitude R i) ht]
+    rw [←hchart,(orig.real_spec.2.2 z ht).eq_of_nhds,hchart,←materialChartPart_on_target e (E₀.amplitude R i) ht]
     exact (gaussian_mask_positions orig.frequency orig.realShape orig.imagShape c d mask z).1.symm
   have ib : EqOn ((field.imagPosition θ) ∘ (e.symm:Model→M))
       (GaussianPrimary.imagPosition orig.frequency (frozen • orig.realShape) (frozen • orig.imagShape) c d) B := by
@@ -697,7 +704,7 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
     change E₀.amplitude R i (e.symm z) • (plan.family (d:ℝ) c).imagPosition θ (e.symm z) = _
     rw [placed]
     change _ • (orig.onManifold orig.nativeImag ∘ (e.symm:Model→M)) z=_
-    rw [(orig.imag_spec.2.2 z ht).eq_of_nhds,←materialChartPart_on_target e (E₀.amplitude R i) ht]
+    rw [←hchart,(orig.imag_spec.2.2 z ht).eq_of_nhds,hchart,←materialChartPart_on_target e (E₀.amplitude R i) ht]
     exact (gaussian_mask_positions orig.frequency orig.realShape orig.imagShape c d mask z).2.symm
   let data : SampledGaussianMaterial e K (field.realPosition θ) (field.imagPosition θ)
       (orig.extension.phase ∘ (e.symm:Model→M)) ((d:ℝ)^2) N :=
@@ -713,7 +720,7 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
       rw [←((E₀.amplitude_data R).1 i).2.2.1]
       exact hz.2
     have inside:dist z (R i.val).center<E₀.width i.val/2:=by
-      simpa only [e.right_inv ht] using Metric.mem_ball.mp (E₀.subordinate i small).2
+      simpa only [e,(site.chart (owner i.val)).right_inv ht] using Metric.mem_ball.mp (E₀.subordinate i small).2
     rw [be]
     exact Metric.mem_closedBall.mpr (inside.le.trans (half_le_self (E₀.buffer i.val).1.le))
   have agrees:EqOn (buffer.extension.phase ∘ (e.symm:Model→M))
@@ -721,7 +728,7 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
     intro z hz
     have eqn:=buffer.extension.agrees hz
     change buffer.extension.phase (buffer.chart.symm z)=GaussianPrimary.phase buffer.frequency buffer.center z at eqn
-    simpa only [FixedGaussianMaterial.chart,oe,ce,fe,e,Function.comp_apply] using eqn
+    simpa only [FixedGaussianMaterial.chart,oe,ce,hcenter,fe,e,Function.comp_apply] using eqn
   let bought:SampledGaussianMaterial e K (field.realPosition θ) (field.imagPosition θ)
       (buffer.extension.phase ∘ (e.symm:Model→M)) ((d:ℝ)^2) N:=
     {center:=data.center,frequency:=data.frequency,spatial:=data.spatial,width:=data.width,
@@ -733,11 +740,13 @@ theorem ReachedGaussianPartition.charged_site_sampled_material_with_buffer (orde
      profile:=data.profile,realJets:=data.realJets,imagJets:=data.imagJets}
   refine ⟨buffer,oe,ce,we,fe,be,keep,(Set.image_mono sub).trans orig.window,bought,rfl,rfl,fe.symm,raw.1,rfl,?_,?_⟩
   · funext z
-    change _ • (_ • _) = (_*_) • _
-    rw [smul_smul]
+    simp only [U,OriginalAngularAtoms.positions,ReachedGaussianPartition.chargedBandPrimary,
+      GlobalSamplingPrimary.reweight,GlobalSamplingPrimary.select,field,magnitude,
+      Pi.smul_apply,smul_smul]
   · funext z
-    change _ • (_ • _) = (_*_) • _
-    rw [smul_smul]
+    simp only [U,OriginalAngularAtoms.positions,ReachedGaussianPartition.chargedBandPrimary,
+      GlobalSamplingPrimary.reweight,GlobalSamplingPrimary.select,field,magnitude,
+      Pi.smul_apply,smul_smul]
 
 theorem ReachedGaussianPartition.charged_site_sampled_material_with_mark (order p N : ℕ) (C : ℝ)
     (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
@@ -894,9 +903,10 @@ theorem active_gaussian_grid_count {A Room : Type*} [Fintype Room]
     intro a b e
     apply Subtype.ext
     apply unique
+    have h4 : index a.val = index b.val := congrArg Prod.snd e
     exact Prod.ext (congrArg (fun p => p.1.1.val) e)
       (Prod.ext (congrArg (fun p => p.1.2.1.val) e)
-        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) (congrArg Prod.snd e)))
+        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) h4))
   let J := ↥kept × Fin sheets × Fin angles
   have counted := primary_grid_card_of_real_coordinate_bounds (Finset.univ : Finset ↥S)
     tag (fun a => index a.val) inj (fun a : J => coord a.1.val) hr
@@ -1010,9 +1020,9 @@ theorem ReachedGaussianPartition.grid_cover_with_data [DecidableEq L]
         active_gaussian_grid_count S kept room (fun a=>(pick a).1.val) angle
           idx inj (physicalMaterialOverlap (n:=n) M L) sheets angles (overlap point) keeps
           (fun a _=>(pick a).1.isLt.trans_le (sheetBound _))
-          (fun a _=>angleBound a) coord (by dsimp [radius];positivity) «near»
+          (fun a _=>angleBound a) coord (mul_nonneg zero_le_two (Real.rpow_nonneg site.positive.le _)) «near»
       have paid:=primaryGridCountRate_pays S tags (2:ℝ≥0) 2 (δ:=site.δ) site.positive small par.beta_pos.le raw
-      simpa [ForcingSeedRate.value,tau,NNReal.coe_mul,neg_mul] using paid.bound }
+      simpa only [S,rate,tags,ForcingSeedRate.value,tau,NNReal.coe_mul,NNReal.coe_mk,neg_mul] using paid.bound }
   exact ⟨cov,rfl,rfl,tgt,rfl,rfl⟩
 
 private theorem ReachedGaussianPartition.grid_cover_of_register [DecidableEq L]

@@ -1259,7 +1259,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.contains
     (small:∀ z∈B,∀ j,‖P.vector z j-P.vector y j‖<γ) : B⊆W.domain :=
   fun z hz=>W.accept z (inside hz) («near» z hz) (frame z hz) (raw z hz) (small z hz)
 
-/-- Pay motion of each true column on a closed observation ball using
+/- Pay motion of each true column on a closed observation ball using
 its first spatial derivative at the purchased width. -/
 /-- Compare the actual fixed Haar columns and their kernel coordinates at two points of the first room. -/
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
