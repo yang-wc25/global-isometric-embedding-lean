@@ -2,6 +2,41 @@ import Lean
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
+private theorem cast_prop_dep.{u} {α : Type u} {P : α → Prop} {Q : ∀ x, P x → Prop}
+    {a₁ a₂ : α} (ha : a₁ = a₂) {h₁ : P a₁} {h₂ : P a₂} (hq : Q a₁ h₁) : Q a₂ h₂ := by
+  subst ha; exact hq
+
+open Lean Meta Elab Tactic in
+private partial def replaceTwo (p₁ hx : Expr) (e : Expr) : Expr :=
+  (go 0 e).run {} |>.1
+where
+  go (d : Nat) (e : Expr) : StateM (Std.HashMap (Expr × Nat) Expr) Expr := do
+    if e == p₁ then return .bvar (d + 1)
+    if e == hx then return .bvar d
+    if let some r := (← get).get? (e, d) then return r
+    let r ← match e with
+      | .app f a => pure (.app (← go d f) (← go d a))
+      | .lam n t b bi => pure (.lam n (← go d t) (← go (d + 1) b) bi)
+      | .forallE n t b bi => pure (.forallE n (← go d t) (← go (d + 1) b) bi)
+      | .letE n t v b nd => pure (.letE n (← go d t) (← go d v) (← go (d + 1) b) nd)
+      | .mdata m b => pure (.mdata m (← go d b))
+      | .proj n i b => pure (.proj n i (← go d b))
+      | _ => pure e
+    modify (·.insert (e, d) r)
+    return r
+
+open Lean Meta Elab Tactic in
+private def extractW1 (e : Expr) : Option Expr := do
+  let e := e.consumeMData
+  let rhs := e.getAppArgs[3]? |>.map (·.consumeMData)
+  let c1 := (← rhs).getAppArgs[4]? |>.map (·.consumeMData)
+  let c2 := (← c1).getAppArgs[4]? |>.map (·.consumeMData)
+  let x := (← c2).getAppArgs.back? |>.map (·.consumeMData)
+  let sp := (← x).getAppArgs[2]? |>.map (·.consumeMData)
+  let muApp := (← sp).getAppArgs.back? |>.map (·.consumeMData)
+  let snd := (← muApp).getAppArgs[0]? |>.map (·.consumeMData)
+  (← snd).getAppArgs[2]?
+
 open Lean Meta Elab Tactic in
 private def headTag (e : Expr) : String :=
   match e.consumeMData.getAppFn.consumeMData with
@@ -40,9 +75,34 @@ private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   | .error _ => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={headTag a} R={headTag b}"
 
 open Lean Meta Elab Tactic in
+elab "subst_w1 " hsrcId:ident hxId:ident outId:ident : tactic => do
+  let g ← getMainGoal
+  g.withContext do
+    let lctx ← getLCtx
+    let some dsrc := lctx.findFromUserName? hsrcId.getId | throwError "no hsrc"
+    let some dhx := lctx.findFromUserName? hxId.getId | throwError "no hx"
+    let tsrc ← instantiateMVars dsrc.type
+    let tgt ← instantiateMVars (← g.getType)
+    let some p₁ := extractW1 tsrc | throwError "extractW1 failed on hsrc"
+    let some p₂ := extractW1 tgt | throwError "extractW1 failed on tgt"
+    logInfo m!"SUBST_W1 p1={headTag p₁} p2={headTag p₂} eq={p₁ == p₂}"
+    let tp₁ ← inferType p₁
+    let thx ← instantiateMVars dhx.type
+    let Pbody := replaceTwo p₁ (mkFVar dhx.fvarId) thx
+    let Pfun := Expr.lam `p tp₁ (Pbody.lowerLooseBVars 1 1) .default
+    let Qbody := replaceTwo p₁ (mkFVar dhx.fvarId) tsrc
+    let Qfun := Expr.lam `p tp₁ (Expr.lam `h (mkApp Pfun (.bvar 0)) Qbody .default) .default
+    let newTy := (mkApp2 Qfun p₂ (mkFVar dhx.fvarId)).headBeta
+    let hp ← mkEqRefl p₁
+    let castTerm ← mkAppOptM ``cast_prop_dep #[some tp₁, some Pfun, some Qfun, some p₁, some p₂, some hp, some (mkFVar dhx.fvarId), some (mkFVar dhx.fvarId), some (mkFVar dsrc.fvarId)]
+    let (_, g') ← g.note outId.getId castTerm (some newTy)
+    replaceMainGoal [g']
+
+open Lean Meta Elab Tactic in
 elab "diag_all" : tactic => do
   let gs ← getGoals
   logInfo m!"DIAG open goals count = {gs.length}"
+  let mut diffs : Array (String × MVarId × Expr × Expr) := #[]
   let mut idx := 0
   for g in gs do
     let tag ← g.getTag
@@ -52,14 +112,27 @@ elab "diag_all" : tactic => do
       let ty := ty.consumeMData
       if ty.isAppOfArity ``Eq 3 then
         let args := ty.getAppArgs
-        testDefEqBounded name args[1]! args[2]!
+        if args[1]! == args[2]! then
+          logInfo m!"SYNTAX {name}: EQ L={headTag args[1]!}"
+        else
+          logInfo m!"SYNTAX {name}: DIFF L={headTag args[1]!} R={headTag args[2]!}"
+          diffs := diffs.push (name, g, args[1]!, args[2]!)
       else if ty.isAppOfArity ``HEq 4 then
         let args := ty.getAppArgs
-        testDefEqBounded (name ++ ".ty") args[0]! args[2]!
-        testDefEqBounded (name ++ ".val") args[1]! args[3]!
+        let tyEq := args[0]! == args[2]!
+        let valEq := args[1]! == args[3]!
+        if tyEq && valEq then
+          logInfo m!"SYNTAX {name}: EQ L={headTag args[1]!}"
+        else
+          logInfo m!"SYNTAX {name}: DIFF(tyEq={tyEq},valEq={valEq}) L={headTag args[1]!} R={headTag args[3]!}"
+          if !tyEq then diffs := diffs.push (name ++ ".ty", g, args[0]!, args[2]!)
+          if !valEq then diffs := diffs.push (name ++ ".val", g, args[1]!, args[3]!)
       else
-        logInfo m!"CHECK {name}: OTHER {headTag ty}"
+        logInfo m!"SYNTAX {name}: OTHER {headTag ty}"
     idx := idx + 1
+  for (name, g, a, b) in diffs.reverse do
+    g.withContext do
+      testDefEqBounded name a b
   setGoals []
   throwError "DIAG_DONE"
 
@@ -286,9 +359,10 @@ theorem paid_room_core_from_group_norms
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
       have hsrc := sp.2.1 t ht
-      refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
+      subst_w1 hsrc hx hsrc'
+      refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc'
       intro i
-      refine subtype_val_heq ?hα0 (mem_pred_heq ?hmα ?hmγ ?hminst ?hms)
+      refine subtype_val_heq ?hα0 ?hP0
         (dfunLike_coe_heq ?hF1 ?hα1 ?hβ1 ?hinst1 ?hf1
           (dfunLike_coe_heq ?hF2 ?hα2 ?hβ2 ?hinst2 ?hf2
             (dfunLike_coe_heq ?hF3 ?hα3 ?hβ3 ?hinst3 ?hf3 ?ha3)))
