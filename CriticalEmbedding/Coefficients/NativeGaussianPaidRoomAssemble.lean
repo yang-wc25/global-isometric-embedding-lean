@@ -10,6 +10,9 @@ private def shallowHead (e : Expr) : String :=
 
 open Lean Meta Elab Tactic in
 private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
+  if a == b then
+    logInfo m!"CHECK {label}: SYNTACTIC_EQ L={shallowHead a}"
+    return
   let t0 ← IO.monoMsNow
   let h0 ← IO.getNumHeartbeats
   let ok ← withoutModifyingState do
@@ -18,32 +21,39 @@ private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
         withTransparency .all do
           let res ← isDefEq a b
           pure (Except.ok res)
-    catch e =>
-      pure (Except.error (← e.toMessageData.toString))
+    catch _ =>
+      pure (Except.error "MAXHB")
   let t1 ← IO.monoMsNow
   let h1 ← IO.getNumHeartbeats
   let dh := (h1 - h0) / 1000
   match ok with
   | .ok true => logInfo m!"CHECK {label}: OK ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
   | .ok false => logInfo m!"CHECK {label}: FALSE ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
-  | .error msg => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
+  | .error _ => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
 
 open Lean Meta Elab Tactic in
-elab "diag_goal " lbl:str : tactic => do
-  let g ← getMainGoal
-  g.withContext do
-    let ty ← instantiateMVars (← g.getType)
-    let ty := ty.consumeMData
-    let name := lbl.getString
-    if ty.isAppOfArity ``Eq 3 then
-      let args := ty.getAppArgs
-      testDefEqBounded name args[1]! args[2]!
-    else if ty.isAppOfArity ``HEq 4 then
-      let args := ty.getAppArgs
-      testDefEqBounded (name ++ ".ty") args[0]! args[2]!
-      testDefEqBounded (name ++ ".val") args[1]! args[3]!
-    else
-      logInfo m!"CHECK {name}: OTHER {shallowHead ty}"
+elab "diag_all" : tactic => do
+  let gs ← getGoals
+  logInfo m!"DIAG open goals count = {gs.length}"
+  let mut idx := 0
+  for g in gs do
+    let tag ← g.getTag
+    let name := s!"g{idx}:{tag}"
+    g.withContext do
+      let ty ← instantiateMVars (← g.getType)
+      let ty := ty.consumeMData
+      if ty.isAppOfArity ``Eq 3 then
+        let args := ty.getAppArgs
+        testDefEqBounded name args[1]! args[2]!
+      else if ty.isAppOfArity ``HEq 4 then
+        let args := ty.getAppArgs
+        testDefEqBounded (name ++ ".ty") args[0]! args[2]!
+        testDefEqBounded (name ++ ".val") args[1]! args[3]!
+      else
+        logInfo m!"CHECK {name}: OTHER {shallowHead ty}"
+    idx := idx + 1
+  setGoals []
+  throwError "DIAG_DONE"
 
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
@@ -261,42 +271,16 @@ theorem paid_room_core_from_group_norms
     fun t ht => by
       have hsrc := sp.2.1 t ht
       refine bilin_sum_mono t ?hFI ?hV ?hF ?hG ?hA ?hB ?hM ?hS ?hb ?hf hle hsrc
-      case hFI => diag_goal "hFI"; exact ()
-      case hV => diag_goal "hV"; exact ()
-      case hF => diag_goal "hF"; exact ()
-      case hG => diag_goal "hG"; exact ()
-      case hA => diag_goal "hA"; exact ()
-      case hB => diag_goal "hB"; exact ()
-      case hM => diag_goal "hM"; exact ()
-      case hS => diag_goal "hS"; exact ()
-      case hb => diag_goal "hb"; exact ()
       case hf =>
         intro i
         refine subtype_val_heq ?hα0 ?hP0 ?ha0
-        case hα0 => diag_goal "hα0"; exact ()
-        case hP0 => diag_goal "hP0"; exact ()
         case ha0 =>
           refine dfunLike_coe_heq ?hF1 ?hα1 ?hβ1 ?hinst1 ?hf1 ?ha1
-          case hF1 => diag_goal "hF1"; exact ()
-          case hα1 => diag_goal "hα1"; exact ()
-          case hβ1 => diag_goal "hβ1"; exact ()
-          case hinst1 => diag_goal "hinst1"; exact ()
-          case hf1 => diag_goal "hf1"; exact ()
           case ha1 =>
             refine dfunLike_coe_heq ?hF2 ?hα2 ?hβ2 ?hinst2 ?hf2 ?ha2
-            case hF2 => diag_goal "hF2"; exact ()
-            case hα2 => diag_goal "hα2"; exact ()
-            case hβ2 => diag_goal "hβ2"; exact ()
-            case hinst2 => diag_goal "hinst2"; exact ()
-            case hf2 => diag_goal "hf2"; exact ()
             case ha2 =>
               refine dfunLike_coe_heq ?hF3 ?hα3 ?hβ3 ?hinst3 ?hf3 ?ha3
-              case hF3 => diag_goal "hF3"; exact ()
-              case hα3 => diag_goal "hα3"; exact ()
-              case hβ3 => diag_goal "hβ3"; exact ()
-              case hinst3 => diag_goal "hinst3"; exact ()
-              case hf3 => diag_goal "hf3"; exact ()
-              case ha3 => diag_goal "ha3"; exact (),
+      diag_all,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
