@@ -50,8 +50,6 @@ open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
 open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 private abbrev rgjMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
   ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
