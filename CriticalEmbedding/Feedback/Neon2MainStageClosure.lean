@@ -404,47 +404,30 @@ theorem stage_twoBand_room_partitions
   have hLatWin₀ (i : ↥E₀.labels) (m : Fin n → ℤ)
       (hm : m ∈ physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step₀) :
       closedBall (physicalLatticeSite (step₀ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R i.val).packet.window := by
-    have hDist := (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ m).mp hm
-    obtain ⟨q, hqB, hqCell⟩ := hDist
-    have hqC : dist q (R i.val).center ≤ 16 * (w₀ : ℝ) := by
-      have h1 := mem_closedBall.mp hqB
-      rw [congrFun hW₀ i.val, hRadR i.val, hw₀Def] at h1
-      linarith only [h1, hw₀Def]
-    have hmQ : dist (physicalLatticeSite (step₀ : ℝ) m) q ≤ Real.sqrt (n : ℝ) * (step₀ : ℝ) := by
-      have hcell : dist q (physicalLatticeSite (step₀ : ℝ) m) ≤ Real.sqrt (n : ℝ) * (step₀ : ℝ) := by
-        simpa only [dist_comm] using physicalLatticeSite_dist_le_of_mem_cell step₀ m hqCell
-      rwa [dist_comm] at hcell
+    have hCtr : physicalLatticeSite (step₀ : ℝ) m ∈ closedBall (R i.val).center (E₀.width i.val) :=
+      (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ m).mp hm
+    have hDist := mem_closedBall.mp hCtr
+    rw [congrFun hW₀ i.val, hRadR i.val, hw₀Def] at hDist
     intro y hy
     rw [hWinBall i.val, mem_ball]
     have hyM := mem_closedBall.mp hy
-    have hTri : dist y (R i.val).center ≤ dist y (physicalLatticeSite (step₀ : ℝ) m) +
-        dist (physicalLatticeSite (step₀ : ℝ) m) q + dist q (R i.val).center :=
-      (dist_triangle y (physicalLatticeSite (step₀ : ℝ) m) (R i.val).center).trans
-        (add_le_add_left (dist_triangle _ q _) _)
-    linarith only [hTri, hyM, hmQ, hqC, hStepFit₀, hw₀Def, htPos]
+    have hTri := dist_triangle y (physicalLatticeSite (step₀ : ℝ) m) (R i.val).center
+    linarith only [hTri, hyM, hDist, hw₀Def, htPos]
   have hLatWin₁ (j : ↥E₁.labels) (m : Fin n → ℤ)
       (hm : m ∈ physicalLatticeSites (closedBall (R_shrunk j.val).center (E₁.width j.val)) (isCompact_closedBall _ _) step₁) :
       closedBall (physicalLatticeSite (step₁ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R_shrunk j.val).packet.window := by
-    have hDist := (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ m).mp hm
-    obtain ⟨q, hqB, hqCell⟩ := hDist
-    have hqC : dist q (R_shrunk j.val).center ≤ 16 * (d₀ : ℝ) := by
-      have h1 := mem_closedBall.mp hqB
-      have hW1Eq : E₁.width j.val = 16 * (d₀ : ℝ) := by
-        rw [congrFun hW₁ j.val]; change (32 * (d₀ : ℝ)) / 2 = 16 * (d₀ : ℝ); ring
-      rwa [hW1Eq] at h1
-    have hmQ : dist (physicalLatticeSite (step₁ : ℝ) m) q ≤ Real.sqrt (n : ℝ) * (step₁ : ℝ) := by
-      have hcell : dist q (physicalLatticeSite (step₁ : ℝ) m) ≤ Real.sqrt (n : ℝ) * (step₁ : ℝ) := by
-        simpa only [dist_comm] using physicalLatticeSite_dist_le_of_mem_cell step₁ m hqCell
-      rwa [dist_comm] at hcell
+    have hCtr : physicalLatticeSite (step₁ : ℝ) m ∈ closedBall (R_shrunk j.val).center (E₁.width j.val) :=
+      (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ m).mp hm
+    have hDist := mem_closedBall.mp hCtr
+    have hW1Eq : E₁.width j.val = 16 * (d₀ : ℝ) := by
+      rw [congrFun hW₁ j.val]; change (32 * (d₀ : ℝ)) / 2 = 16 * (d₀ : ℝ); ring
+    rw [hW1Eq] at hDist
     intro y hy
     change y ∈ (R j.val).packet.window
     rw [hWinBall j.val, mem_ball]
     have hyM := mem_closedBall.mp hy
-    have hTri : dist y (R j.val).center ≤ dist y (physicalLatticeSite (step₁ : ℝ) m) +
-        dist (physicalLatticeSite (step₁ : ℝ) m) q + dist q (R j.val).center :=
-      (dist_triangle y (physicalLatticeSite (step₁ : ℝ) m) (R j.val).center).trans
-        (add_le_add_left (dist_triangle _ q _) _)
-    linarith only [hTri, hyM, hmQ, hqC, hStepFit₁, hd₀LeW₀, hw₀Def, htPos]
+    have hTri := dist_triangle y (physicalLatticeSite (step₁ : ℝ) m) (R j.val).center
+    linarith only [hTri, hyM, hDist, hd₀LeW₀, hw₀Def, htPos]
   have hAdm₀ := room_admitsBand_of_window_ball R E₀ hW₀ hWinBall hWinObs hObsWin
     (fun xm => by rw [hRadR xm]; linarith only [htPos]) 0 stage par (Or.inl rfl)
     (fun xm => by rw [hRadR xm]; exact hAdm0Price)
@@ -1515,7 +1498,7 @@ theorem exists_stage_twoBand_closure_pack
     (fun v => ⟨(hRegMeta₁ v).2.2.2.1, (hRegMeta₁ v).2.2.2.2.1⟩)
     (fun u => (hRegMeta₀ u).2.1) (fun v => (hRegMeta₁ v).2.1) hObsWin
     hCarTransferRaw hKeyWit_L hKeyWit_both
-    U coverU emb₀ hEmb₀Inj hUmean hUmeta
+    U coverU emb₀ hEmb₀Inj hUmean hUmeta hKeySuppU
     (by rw [hCovUcntEq]; exact le_max_left _ _) hCovUlossEq (le_max_right _ _)
     (fun a z hz => by rw [hGradeNext]; exact hUprice0 a z hz)
     (by

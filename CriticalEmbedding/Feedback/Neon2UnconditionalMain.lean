@@ -72,7 +72,7 @@ zero added premises, zero weakened statements, and only standard Lean axioms
 theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetricTarget.{u} := by
   classical
   refine prescribedMetricTarget_of_twoBand_radial_step ?_
-  intro n hn M _ _ _ _ _ _ g h₇ dist hd basis₀ eb j₀ met
+  intro n hn M _ _ _ _ _ _ g h₇ _ dist hd basis₀ eb j₀ met
     height hh s _hs g₀ cb db _hmargins lim refF _hsmoothRef _himmRef
     indices atlas _hcut _hcharts seed weight weak fields hpos «D» C ρ sf θ Kcore d ds copies χ code
     z m ε raw rawSmooth B' live p radius tolerance hradius _htol _hfit _hsmoothShape _hsmoothJet
@@ -80,7 +80,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
     geometry _hcover _hpartCarry cap₂ _hcap₂ _hcap₂One _hsmooth₂ quote₀ _hangLaw₀
   by_cases hMne : Nonempty M
   · -- Nonempty closed smooth manifold `M`
-    have hSpatial : 2 ≤ n := by have := seven_le_of_originalMeasuredThreshold' hn; omega
+    have hSpatial : 2 ≤ n := by omega
     let sheetsCap : ℕ := ∑ i : indices, Fintype.card (bank.Label i true)
     let arityCap : ℕ := bank.momentArityBound
     -- Stage A: Finite `cbk` conditioning, ratio-Lipschitz, and Joint-LLL parameters
@@ -156,7 +156,9 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       | k + 1 => (stageCapSucc k : ℝ)
     refine ⟨extraCap, fun k => by cases k with | zero => exact one_pos | succ k => exact (stageCapSucc k).property, ?_⟩
     -- Reached-state dispatch
-    intro caps' _hcapsPos _hcapsLe _hcapsExtra stage state hStd hAmpH0 hH0Req _hExit hAmpExtra
+    intro caps' _hcapsPos _hcapsLe _hcapsExtra stage state
+      _h₀ _σ _par _J _observer _detPrice _t _t_big _fee _d₀ _M₀_raw
+      hStd hAmpH0 hH0Req _hExit hAmpExtra
       _hLow _hCharge _hRowRet _hBudget hWidthFit _hStage0Jet hRoomsRaw
     cases stage with
     | zero =>
@@ -165,7 +167,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
         dsimp only [R_row₂_0_nn]
         rw [← hRrow₂0, max_eq_left (hRrow₂NN 0)]
       exact hSolve₀ hsmoothFout hsmallE hμ hμ1 hStd hAmp0 hWidthFit (fun phase wave => by
-        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _, _⟩,
+        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _⟩,
             _hBand1Coarse, hw1, hRawAll⟩ := hRoomsRaw phase wave
         refine ⟨R, hRadR, h256, hActObs, hFirstAll, ?_, hCntLe, fun xm => (hTraceRow xm).1,
           fun xm => ⟨(hCutEarly xm).1, (hCutEarly xm).2.1⟩, hw1, ?_⟩
@@ -176,7 +178,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
     | succ k =>
       have hAmpSucc : state.amplitude ≤ (stageCapSucc k : ℝ) := hAmpExtra (Nat.succ_ne_zero k)
       exact hSolveSucc k hsmoothFout hsmallE hμ hμ1 hStd hAmpSucc hWidthFit (fun phase wave => by
-        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _, _⟩,
+        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _⟩,
             _hBand1Coarse, hw1, hRawAll⟩ := hRoomsRaw phase wave
         exact ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, hCntLe, fun xm => (hTraceRow xm).1,
           fun xm => ⟨(hCutEarly xm).1, (hCutEarly xm).2.1⟩, hw1, hRawAll⟩)
@@ -187,20 +189,21 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
     let trivCharges : RegisteredRadialCharges :=
       ⟨fun _ _ _ _ => 0, fun _ _ _ _ => ⟨1, one_pos⟩, fun _ _ _ _ => ⟨1, one_pos⟩⟩
     refine ⟨twoBandStageAComparison, twoBandStageAVelocity,
-      fun k => twoBandStageAPar n k 1 c1, fun _ => 1, fun _ => 1, fun _ => le_rfl,
-      fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
-        ⟨0, le_rfl, fun _ => 1, fun _ => one_pos, baseCosts, trivCharges, 1, one_pos,
-         fun _ => 1, fun _ => one_pos, fun _ => 0,
-         fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
-          ⟨fun _ => 1, fun _ => one_pos, fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ =>
-            ⟨{ count := fun _ => 0
-               mean := fun _ _ => 0
-               realField := fun _ j => j.elim0
-               imagField := fun _ j => j.elim0
-               meanSmooth := fun _ => contMDiff_const
-               realSmooth := fun _ j => j.elim0
-               wavelength := fun _ j => j.elim0 },
-             fun a => False.elim (hMne ⟨a.val⟩)⟩⟩⟩⟩
+      fun k => twoBandStageAPar n k 1 c1, fun _ => 1, fun _ => 1, fun _ => le_rfl, ?_⟩
+    intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    refine ⟨0, le_rfl, fun _ => 1, fun _ => one_pos, baseCosts, trivCharges, 1, one_pos,
+      fun _ => 1, fun _ => one_pos, fun _ => 0, ?_⟩
+    intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    refine ⟨fun _ => 1, fun _ => one_pos, ?_⟩
+    intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+    exact ⟨{ count := fun _ => 0
+             mean := fun _ _ => 0
+             realField := fun _ j => j.elim0
+             imagField := fun _ j => j.elim0
+             meanSmooth := fun _ => contMDiff_const
+             realSmooth := fun _ j => j.elim0
+             wavelength := fun _ j => j.elim0 },
+           fun a _ _ => False.elim (hMne ⟨a.val⟩)⟩
 
 #print axioms prescribedMetricTarget_unconditional
 
