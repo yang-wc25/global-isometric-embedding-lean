@@ -1780,8 +1780,9 @@ private theorem room_flattened_homotopy_funit_bound
               (ContinuousLinearMap.id ℝ ℝ).smulRight (basisRC rc)
             have hLrc : ‖L_rc‖ ≤ 1 := by
               refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => ?_
-              change ‖r • EuclideanSpace.single rc (1 : ℝ)‖ ≤ 1 * ‖r‖
-              rw [one_mul, norm_smul, EuclideanSpace.single, PiLp.norm_single, norm_one, mul_one]
+              dsimp only [L_rc, basisRC]
+              rw [ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply, one_mul,
+                norm_smul, EuclideanSpace.single, PiLp.norm_single, norm_one, mul_one]
             have hC := L_rc.iteratedFDeriv_comp_left ((hEntrySm rc).contDiffAt (x := u₀)) (i := j) (by simp)
             let D_rc := iteratedFDeriv ℝ j (entryKer rc) u₀
             change ‖iteratedFDeriv ℝ j (L_rc ∘ entryKer rc) u₀‖ ≤ _
