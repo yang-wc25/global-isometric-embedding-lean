@@ -118,64 +118,6 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-section CanonSq
-attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
-private local instance canonRelClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
-private local instance canonSqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
-private abbrev canonSqAddMonoid (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    AddCommMonoid (SymmetricSquare V) :=
-  (Submodule.Quotient.normedAddCommGroup (symmetricSquareRelations V)).toAddCommGroup.toAddCommMonoid
-private abbrev canonSqSMul (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
-    SMul ℝ (SymmetricSquare V) :=
-  (inferInstanceAs (NormedSpace ℝ (SymmetricSquare V))).toModule.toSMul
-end CanonSq
-
-section CanonForm
-private local instance canonFormGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) : AddCommGroup W := Module.addCommMonoidToAddCommGroup ℝ
-private abbrev canonKerAddCommGroup {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (K : Submodule ℝ W) : AddCommGroup K :=
-  inferInstance
-private abbrev canonKerModule {X : Type*} [AddCommGroup X] [Module ℝ X]
-    (W : Submodule ℝ (LinearMap.BilinForm ℝ X)) (K : Submodule ℝ W) :
-    @Module ℝ K _ (canonKerAddCommGroup W K).toAddCommMonoid :=
-  inferInstance
-end CanonForm
-
-private theorem inspect_instances {Idx V : Type*} [Fintype Idx]
-    (B : V → V → ℝ) {M₁ M₂ : AddCommMonoid V} {S₁ S₂ : SMul ℝ V}
-    (t : Idx → ℝ) (v₁ v₂ : Idx → V) {κ a₀ : ℝ}
-    (h : a₀ ≤ B (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i)))
-                (@Finset.sum Idx V M₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₁) (t i) (v₁ i))))
-    (hdbg : (M₁ = M₁) → (M₂ = M₂) → (S₁ = S₁) → (S₂ = S₂) → (v₁ = v₁) → (v₂ = v₂) → False) :
-    κ ≤ B (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i)))
-          (@Finset.sum Idx V M₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ S₂) (t i) (v₂ i))) :=
-  (hdbg rfl rfl rfl rfl rfl rfl).elim
-
-private theorem cubic_equiv_symm_via_canon {Y : Type*}
-    (G₀ : AddCommGroup Y) (M₀ : @Module ℝ Y _ G₀.toAddCommMonoid)
-    {G₁ G₂ : AddCommGroup Y}
-    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
-    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
-    {F₁ : @Module.Finite ℝ Y _ G₁.toAddCommMonoid M₁}
-    {F₂ : @Module.Finite ℝ Y _ G₂.toAddCommMonoid M₂}
-    (x₁ : @CubicKernelCoordinates Y G₁ M₁)
-    (x₂ : @CubicKernelCoordinates Y G₂ M₂)
-    (hG₁ : G₁ = G₀) (hG₂ : G₂ = G₀)
-    (hM₁ : HEq M₁ M₀) (hM₂ : HEq M₂ M₀)
-    (hx : HEq x₁ x₂) :
-    (@cubicKernelCoordinatesEquiv Y G₁ M₁ F₁).symm x₁ =
-    (@cubicKernelCoordinatesEquiv Y G₂ M₂ F₂).symm x₂ := by
-  have hG : G₁ = G₂ := hG₁.trans hG₂.symm
-  subst hG
-  have hM : M₁ = M₂ := eq_of_heq (hM₁.trans hM₂.symm)
-  subst hM
-  have hx' : x₁ = x₂ := eq_of_heq hx
-  subst hx'
-  rfl
-
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -296,25 +238,14 @@ theorem paid_room_core_from_group_norms
   have right := hright.choose
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
-    fun t ht => inspect_instances
-      (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
-      t _ _ (sp.2.1 t ht) (by
-        intro hM1 hM2 hS1 hS2 hv1 hv2
-        run_tac Lean.Elab.Tactic.withMainContext do
-          let getLhs (nm : Lean.Name) : Lean.Meta.MetaM Lean.Expr := do
-            let d ← Lean.Meta.getLocalDeclFromUserName nm
-            let ty ← Lean.Meta.instantiateMVars d.type
-            return (ty.getAppArgs)[1]!
-          let m1 ← getLhs `hM1; let m2 ← getLhs `hM2
-          let s1 ← getLhs `hS1; let s2 ← getLhs `hS2
-          let v1 ← getLhs `hv1; let v2 ← getLhs `hv2
-          Lean.logInfo s!"M1 = {shallowExpr 3 m1}\nM2 = {shallowExpr 3 m2}"
-          diffExpr 30 "M" m1 m2
-          Lean.logInfo s!"S1 = {shallowExpr 3 s1}\nS2 = {shallowExpr 3 s2}"
-          diffExpr 30 "S" s1 s2
-          Lean.logInfo s!"v1 = {shallowExpr 3 v1}\nv2 = {shallowExpr 3 v2}"
-          diffExpr 30 "v" v1 v2
-        exact ()),
+    fun t ht => by
+      have hsrc := sp.2.1 t ht
+      run_tac Lean.Elab.Tactic.withMainContext do
+        let d ← Lean.Meta.getLocalDeclFromUserName `hsrc
+        let t1 ← Lean.instantiateMVars d.type
+        let t2 ← Lean.instantiateMVars (← Lean.Elab.Tactic.getMainTarget)
+        diffExpr 35 "ROOT" t1 t2
+      exact (),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
