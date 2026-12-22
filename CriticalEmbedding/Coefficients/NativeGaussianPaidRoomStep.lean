@@ -133,7 +133,7 @@ attribute [local irreducible]
   pairStructuredReading
   columnsOfRealImag phaseRowGram physicalReadingForms physicalCubicTarget gaussianSuccessWindow
   intrinsicTerminalSchur originalGaussianBasis originalGaussianTangent completeOutputOrder
-  stressMetricForm sprayMark cubicKernelCoordinatesEquiv
+  cubicKernelCoordinatesEquiv
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   MaterialKernelPatch.continuedGaussianTarget
   MaterialKernelPatch.RawSignedProgram.gaussianProduct

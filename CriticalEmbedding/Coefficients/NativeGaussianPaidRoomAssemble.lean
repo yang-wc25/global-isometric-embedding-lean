@@ -6,8 +6,8 @@ structured-target success ball into `L.gaussianCoreReadings`. -/
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 250000
-set_option synthInstance.maxHeartbeats 210000
+set_option maxHeartbeats 150000
+set_option synthInstance.maxHeartbeats 100000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency true
@@ -35,6 +35,54 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+section AssembleHelpers
+
+private theorem finset_sum_smul_congr {ι V : Type*} {s : Finset ι}
+    {m₁ m₂ : AddCommMonoid V} {sm₁ sm₂ : SMul ℝ V}
+    (h0 : @Zero.zero V m₁.toZero = @Zero.zero V m₂.toZero)
+    (hadd : ∀ x y, @HAdd.hAdd V V V (@instHAdd _ m₁.toAdd) x y =
+      @HAdd.hAdd V V V (@instHAdd _ m₂.toAdd) x y)
+    (hsmul : ∀ r x, @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₁) r x =
+      @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₂) r x)
+    (t : ι → ℝ) (v : ι → V) :
+    @Finset.sum ι V m₁ s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₁) (t i) (v i)) =
+    @Finset.sum ι V m₂ s (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₂) (t i) (v i)) := by
+  classical
+  refine Finset.induction_on s ?_ ?_
+  · simp only [Finset.sum_empty]; exact h0
+  · intro a s' ha ih
+    simp only [Finset.sum_insert ha]
+    rw [hadd, hsmul, ih]
+
+private theorem stressMetricForm_sum_le_of_eq {ι V : Type*} [Fintype ι]
+    (B : V → V → ℝ) {m₁ m₂ : AddCommMonoid V} {sm₁ sm₂ : SMul ℝ V}
+    (h0 : @Zero.zero V m₁.toZero = @Zero.zero V m₂.toZero)
+    (hadd : ∀ x y, @HAdd.hAdd V V V (@instHAdd _ m₁.toAdd) x y =
+      @HAdd.hAdd V V V (@instHAdd _ m₂.toAdd) x y)
+    (hsmul : ∀ r x, @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₁) r x =
+      @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₂) r x)
+    (t : ι → ℝ) (v : ι → V) {κ a₀ : ℝ} (hle : κ ≤ a₀)
+    (h : a₀ ≤ B (@Finset.sum ι V m₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₁) (t i) (v i)))
+                (@Finset.sum ι V m₁ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₁) (t i) (v i)))) :
+    κ ≤ B (@Finset.sum ι V m₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₂) (t i) (v i)))
+          (@Finset.sum ι V m₂ Finset.univ (fun i => @HSMul.hSMul ℝ V V (@instHSMul _ _ sm₂) (t i) (v i))) := by
+  have heq := finset_sum_smul_congr (s := Finset.univ) h0 hadd hsmul t v
+  rw [← heq]
+  exact hle.trans h
+
+private theorem clm_norm_le_of_eq {E F : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {N₁ N₂ : Norm (E →L[ℝ] F)}
+    (hN : ∀ T, @Norm.norm _ N₁ T = @Norm.norm _ N₂ T)
+    {κ a₀ : ℝ} (hle : κ ≤ a₀) (T : E →L[ℝ] F)
+    (h : a₀ ≤ @Norm.norm _ N₁ T) :
+    κ ≤ @Norm.norm _ N₂ T := by
+  rw [← hN T]
+  exact hle.trans h
+
+end AssembleHelpers
 
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -120,7 +168,7 @@ attribute [local irreducible]
   materialPencilRead
   gaussianSuccessWindow
   intrinsicTerminalSchur originalGaussianBasis originalGaussianTangent completeOutputOrder
-  stressMetricForm sprayMark cubicKernelCoordinatesEquiv
+  cubicKernelCoordinatesEquiv
   MaterialKernelPatch.continuedGaussianTarget
   MaterialKernelPatch.RawSignedProgram.floorAt
   SmallEndpoint.weak
@@ -178,6 +226,10 @@ theorem paid_room_assemble_core
     Exists.elim hright fun right weak =>
     Exists.elim (hschur w hw) fun _ two =>
       ⟨hx, hball w hw, two.1, two.2, L.floorAt_mono le floor,
-        fun t ht => le.trans (energy t ht), sur, right, fun t ht => le.trans (weak t ht)⟩
+        fun t ht => stressMetricForm_sum_le_of_eq
+          (fun u u' => stressMetricForm g (sprayMark ord (μ w.1.2)).1 u u')
+          rfl (fun _ _ => rfl) (fun _ _ => rfl) t _ le (energy t ht),
+        sur, right,
+        fun t ht => clm_norm_le_of_eq (fun _ => rfl) le _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
