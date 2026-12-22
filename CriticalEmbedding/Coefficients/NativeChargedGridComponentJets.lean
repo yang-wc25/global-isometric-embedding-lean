@@ -433,10 +433,11 @@ theorem ReachedGaussianPartition.charged_grid_component_jets_of_site_atoms (orde
     abel
   apply quadrature_bilinear_jet ob.open_target oz (f:=physical-sampled) (physReg.sub sampledReg).contDiffWithinAt
     (Real.rpow_nonneg hh.le _) _ u v
+  have hsubReg : ContDiffAt ℝ k (grid - physical) z := gridReg.sub physReg
   have hsumReg : ContDiffAt ℝ k ((grid - physical) + (sampled - grid)) z :=
-    (gridReg.sub physReg).add angleReg
+    hsubReg.add angleReg
   rw [reading,iteratedFDeriv_const_smul_apply' hsumReg,
-    norm_smul,Real.norm_eq_abs,abs_neg,abs_one,one_mul,iteratedFDeriv_add_apply (gridReg.sub physReg) angleReg]
+    norm_smul,Real.norm_eq_abs,abs_neg,abs_one,one_mul,iteratedFDeriv_add_apply hsubReg angleReg]
   calc
     _≤(h^x)^k*(‖iteratedFDeriv ℝ k (grid-physical) z‖+‖iteratedFDeriv ℝ k (sampled-grid) z‖):=
       mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg (Real.rpow_nonneg hh.le _) _)
@@ -608,6 +609,7 @@ private theorem chargedAngularDifference_transition {Θ:Type} [MeasurableSpace �
     exact quarticPacketComponent_chart_transition e ob own maximal
       (physicalHermitianMeanTensor (U.realPosition θ) (U.imagPosition θ)).val z u v hz active
   rw [same]
+  rfl
 
 private theorem ReachedGaussianPartition.charged_site_angle_off
     (order p:ℕ) (C:ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage) {x h:ℝ}
