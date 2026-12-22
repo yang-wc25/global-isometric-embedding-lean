@@ -225,6 +225,7 @@ private theorem roomOffsetMean_smooth (count d_ker : ℕ) (hPos : 0 < count) :
   refine ContDiffOn.sum fun j _ => (roomPosWeight_smooth (V := V) count d_ker hPos j).smul ?_
   exact (contDiff_pi.mp contDiff_fst j).contDiffOn
 
+omit [FiniteDimensional ℝ V] in
 private theorem roomRespMean_smooth (count d_ker : ℕ) (hPos : 0 < count) :
     ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => roomRespMean κ) (roomSignedSet V count d_ker) := by
   unfold roomRespMean

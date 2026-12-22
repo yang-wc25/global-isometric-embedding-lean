@@ -1234,11 +1234,11 @@ theorem exists_markedReceiverRow_taylorCoeff_jet_bound {Ang : Type*}
     have hTermProd (word : Fin kOrd.val → Fin n) :
         (∏ l : Fin kOrd.val, (X (word l) : MvPolynomial (Fin n) ℂ)) =
           monomial (∑ l : Fin kOrd.val, Finsupp.single (word l) 1) (1 : ℂ) := by
-      rw [Finset.prod_congr rfl fun l _ =>
-        (rfl : (X (word l) : MvPolynomial (Fin n) ℂ) = monomial (Finsupp.single (word l) 1) 1)]
       induction (Finset.univ : Finset (Fin kOrd.val)) using Finset.induction_on with
       | empty => simp [monomial_zero']
-      | insert x xs hx ih => rw [Finset.prod_insert hx, Finset.sum_insert hx, ih, monomial_mul, one_mul]
+      | insert x xs hx ih =>
+        rw [Finset.prod_insert hx, Finset.sum_insert hx, ih, MvPolynomial.X,
+          MvPolynomial.monomial_mul_monomial, one_mul]
     split_ifs with hle
     · rw [one_mul, coeff_C_mul, coeff_sum, Finset.mul_sum, map_sum]
       refine Finset.sum_congr rfl fun word _ => ?_

@@ -156,9 +156,6 @@ theorem univGrowingMenu_flat_material_eq [Fintype J] {P M «ι» : Type*}
     rw [markParamToPolynomialMark_polynomialMarkToParam]; rfl
   dsimp only [GrowingPrimaryMenu.material, univGrowingMenu, growingPrimary_material]
   congr 1
-  · exact hFreq
-  · exact hCos
-  · exact hSin
 
 end FlattenMark
 
@@ -187,12 +184,11 @@ private lemma norm_entryTaylor_coeff_le {n : ℕ} (a : E n → ℂ) (z : E n) (k
     rw [coeff_C_mul, norm_mul]
     have hProd : (∏ l : Fin k, (X (word l) : MvPolynomial (Fin n) ℂ)) =
         monomial (∑ l : Fin k, Finsupp.single (word l) 1) (1 : ℂ) := by
-      rw [Finset.prod_congr rfl fun l _ =>
-        (rfl : (X (word l) : MvPolynomial (Fin n) ℂ) = monomial (Finsupp.single (word l) 1) 1)]
       induction (Finset.univ : Finset (Fin k)) using Finset.induction_on with
       | empty => simp [monomial_zero']
       | insert a s ha ih =>
-        rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, monomial_mul, one_mul]
+        rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, MvPolynomial.X,
+          MvPolynomial.monomial_mul_monomial, one_mul]
     have hCoeffLe : ‖(∏ l : Fin k, (X (word l) : MvPolynomial (Fin n) ℂ)).coeff α‖ ≤ 1 := by
       rw [hProd, coeff_monomial]; split_ifs <;> simp
     have hEval : ‖iteratedFDeriv ℝ k a z (fun l => EuclideanSpace.basisFun (Fin n) ℝ (word l))‖ ≤ B := by
@@ -270,18 +266,11 @@ private lemma univ_markedReceiverRow_smul_C {Z : Type*}
   rw [← hReb]
   congr 1
   fin_cases s
-  · change ∑ i, _ = C c * ∑ i, _
-    rw [Finset.mul_sum]
+  · simp only [Fin.isValue, Matrix.cons_val_zero, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by ring
-  · change ∑ l, ∑ i, _ * PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H p.1)) l (C c * f p.1 i) =
-      C c * ∑ l, ∑ i, _
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun l _ => ?_
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hEnv]; ring
-  · change ∑ i, _ = C c * ∑ i, _
-    rw [Finset.mul_sum]
+  · simp only [Fin.isValue, Matrix.cons_val_one, Matrix.cons_val_zero, hEnv, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring
+  · simp only [Fin.isValue, Matrix.cons_val_two, Matrix.cons_val_one, Matrix.cons_val_zero, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by ring
 
 /-- **Pure Stage-A `b^k`-Weighted Bound on `nativeTaylorCoefficient`**:
@@ -431,18 +420,18 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
         p_u hPuMem u_cast t ri
       have hSc := ForcingJet.scale opO hZO M_u hU
       rw [abs_of_pos hMuPos] at hSc
-      have hCong := ForcingJet.congr opO hZO hSc (f := f_vec) (fun y _ => by
-        ext c
-        have hRowC : rows v.1.1 c (p, y) =
-            C (M_u : ℂ) * markedReceiverRow basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (p_u, y) := by
-          have h1 := univ_markedReceiverRow_smul_C basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (M_u : ℂ) (p_u, y)
-          rw [← h1]; dsimp only [rows, markedReceiverRow, nativeReceiverPolynomial, receiverPolynomial]
-          rw [hHpu, hξpu]; simp_rw [← hColScale]; rfl
-        symm
-        change primaryQuadrature ri ((rows v.1.1 c (p, y)).coeff (boundedMomentExponent cap t)) =
-          M_u * primaryQuadrature ri ((markedReceiverRow basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (p_u, y)).coeff (boundedMomentExponent cap t))
-        rw [hRowC, coeff_C_mul]
-        cases ri <;> simp [primaryQuadrature])
+      have hCong : ForcingJet (Q + 1) b O Z f_vec (M_u * W_u) :=
+        ForcingJet.congr opO hZO hSc (fun y _ => by
+          ext c
+          have hRowC : rows v.1.1 c (p, y) =
+              C (M_u : ℂ) * markedReceiverRow basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (p_u, y) := by
+            have h1 := univ_markedReceiverRow_smul_C basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (M_u : ℂ) (p_u, y)
+            rw [← h1]; dsimp only [rows, markedReceiverRow, nativeReceiverPolynomial, receiverPolynomial]
+            rw [hHpu, hξpu]; simp_rw [← hColScale]; rfl
+          change primaryQuadrature ri ((rows v.1.1 c (p, y)).coeff (boundedMomentExponent cap t)) =
+            M_u * primaryQuadrature ri ((markedReceiverRow basis j μ «G» frame strength H_u ξ_u (fs_u.get u_cast.1) D₀ c u_cast.2 (p_u, y)).coeff (boundedMomentExponent cap t))
+          rw [hRowC, coeff_C_mul]
+          cases ri <;> simp [primaryQuadrature])
       have hAt : ContDiffAt ℝ ∞ f_vec (z p) := hCong.smooth.contDiffAt (opO.mem_nhds (hZO hzP))
       refine ⟨hAt, ?_⟩
       let pr : E (criticalDim n) →L[ℝ] ℝ := EuclideanSpace.proj a
@@ -634,7 +623,6 @@ theorem flattenGlobalNativeTaylorMark_mem_compactMarkBox
         (Real.sqrt (criticalDim n : ℝ) * M_base) ^ 2 := by
       rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _), EuclideanSpace.norm_sq_eq,
         Finset.mul_sum]
-      simp only [WithLp.ofLp_toLp]
       calc
         ∑ a : Fin (criticalDim n),
             |(d : ℝ) ^ (shift v.1.1 + v.1.2.val)| ^ 2 *
@@ -653,10 +641,12 @@ theorem flattenGlobalNativeTaylorMark_mem_compactMarkBox
           ‖WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
             channelRead im (nativeTaylorCoefficient Q cap rows z p v a))‖ ≤
         Real.sqrt (criticalDim n : ℝ) * M_base := by
-      nlinarith [mul_nonneg (mul_nonneg (abs_nonneg _) (abs_nonneg _))
-        (norm_nonneg (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
-          channelRead im (nativeTaylorCoefficient Q cap rows z p v a)))),
-        mul_nonneg (Real.sqrt_nonneg (criticalDim n : ℝ)) hMb]
+      have hL0 : 0 ≤ |(d : ℝ) ^ (shift v.1.1 + v.1.2.val)| * |((d : ℝ) / (b : ℝ)) ^ (grade v.1.1)| *
+          ‖WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead im (nativeTaylorCoefficient Q cap rows z p v a))‖ := by positivity
+      have hR0 : 0 ≤ Real.sqrt (criticalDim n : ℝ) * M_base :=
+        mul_nonneg (Real.sqrt_nonneg (criticalDim n : ℝ)) hMb
+      nlinarith [hVecSq, hL0, hR0]
     cases im <;>
     · change ‖m.width ^ (nativeSlotGrade (n := n) cap Q shift u) •
           (((d : ℝ) / (b : ℝ)) ^ grade v.1.1 • T.extend (fun m' => (WithLp.toLp 2
