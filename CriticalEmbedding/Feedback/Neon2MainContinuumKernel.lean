@@ -357,14 +357,16 @@ theorem globalNativeTaylorMark_zero_fullSlot_integral_eq {Z : Type*}
         (flattenPolynomialMark (nativeSlotGrade (n := n) cap q shift) M₀).polynomial
           frozenCoordinate (fun _ => 0) (nativeSlotPowers (J := Uidx) cap q)
           (flattenPolynomialMark (nativeSlotGrade (n := n) cap q shift) M₀).realCoeff y' =
-        -«D».groundVector (z p) (ξ p) (b 1) := by
-      rw [flattenPolynomialMark_polynomial]; exact (hGround y').1
+        -«D».groundVector (z p) (ξ p) (b 1) :=
+      (flattenPolynomialMark_polynomial (nativeSlotGrade (n := n) cap q shift) M₀
+        frozenCoordinate (nativeSlotPowers (J := Uidx) cap q) M₀.realCoeff y').trans (hGround y').1
     have hIm (y' : E n) :
         (flattenPolynomialMark (nativeSlotGrade (n := n) cap q shift) M₀).polynomial
           frozenCoordinate (fun _ => 0) (nativeSlotPowers (J := Uidx) cap q)
           (flattenPolynomialMark (nativeSlotGrade (n := n) cap q shift) M₀).imagCoeff y' =
-        «D».groundVector (z p) (ξ p) (b 0) := by
-      rw [flattenPolynomialMark_polynomial]; exact (hGround y').2
+        «D».groundVector (z p) (ξ p) (b 0) :=
+      (flattenPolynomialMark_polynomial (nativeSlotGrade (n := n) cap q shift) M₀
+        frozenCoordinate (nativeSlotPowers (J := Uidx) cap q) M₀.imagCoeff y').trans (hGround y').2
     rw [cutSlot_zero_width_of_const_poly _ χ frozenCoordinate (fun _ => 0)
       (nativeSlotPowers (J := Uidx) cap q) hχ0 hWidth0 _ _ hRe hIm y u v]
     have hWt : (flattenPolynomialMark (nativeSlotGrade (n := n) cap q shift) M₀).weight = weight p :=
@@ -393,34 +395,21 @@ variable {n : ℕ}
 
 local notation "X" => E n
 
-/-- Schwarz symmetry commutation of `deriv` in `r : ℝ` and `fderiv` in `x : X` for smooth `g : ℝ → X → G`. -/
-private theorem deriv_fderiv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+/-- Schwarz symmetry identity relating `(D²H)(s, x)(e_r 1) ∘ e_x` and `fderiv ℝ (fun u => deriv (fun r => g r u) s) x`. -/
+private theorem fderiv_deriv_eq_compL {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (g : ℝ → X → G) (hg : ContDiff ℝ ∞ (fun p : ℝ × X => g p.1 p.2)) (s : ℝ) (x : X) :
-    deriv (fun r => fderiv ℝ (g r) x) s = fderiv ℝ (fun u => deriv (fun r => g r u) s) x := by
+    (fderiv ℝ (fderiv ℝ (fun p : ℝ × X => g p.1 p.2)) (s, x) (ContinuousLinearMap.inl ℝ ℝ X 1)).comp
+        (ContinuousLinearMap.inr ℝ ℝ X) =
+      fderiv ℝ (fun u => deriv (fun r => g r u) s) x := by
   let H : ℝ × X → G := fun p => g p.1 p.2
   let e_r : ℝ →L[ℝ] ℝ × X := ContinuousLinearMap.inl ℝ ℝ X
   let e_x : X →L[ℝ] ℝ × X := ContinuousLinearMap.inr ℝ ℝ X
-  have hFd (r : ℝ) (u : X) : fderiv ℝ (g r) u = (fderiv ℝ H (r, u)).comp e_x := by
-    have h1 : HasFDerivAt (fun v : X => (r, v)) e_x u :=
-      (hasFDerivAt_const r u).prodMk (hasFDerivAt_id u)
-    exact ((hg.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp u h1).fderiv
   have hDr (u : X) : deriv (fun r => g r u) s = fderiv ℝ H (s, u) (e_r 1) := by
     have h1 : HasDerivAt (fun r : ℝ => (r, u)) (e_r 1) s :=
       (hasDerivAt_id s).prodMk (hasDerivAt_const s u)
     exact ((hg.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt s h1).deriv
   have hF2 : HasFDerivAt (fderiv ℝ H) (fderiv ℝ (fderiv ℝ H) (s, x)) (s, x) :=
     ((hg.fderiv_right (m := ∞) (by simp)).contDiffAt.differentiableAt (by simp)).hasFDerivAt
-  -- LHS: `deriv (fun r => (compL e_x) (fderiv ℝ H (r, x))) s`
-  let L_comp : (ℝ × X →L[ℝ] G) →L[ℝ] (X →L[ℝ] G) :=
-    (ContinuousLinearMap.compL ℝ X (ℝ × X) G).flip e_x
-  have hLhsEq : (fun r => fderiv ℝ (g r) x) = fun r => L_comp (fderiv ℝ H (r, x)) :=
-    funext fun r => hFd r x
-  have hLineR : HasDerivAt (fun r : ℝ => (r, x)) (e_r 1) s :=
-    (hasDerivAt_id s).prodMk (hasDerivAt_const s x)
-  have hLhs : deriv (fun r => fderiv ℝ (g r) x) s = L_comp (fderiv ℝ (fderiv ℝ H) (s, x) (e_r 1)) := by
-    rw [hLhsEq]
-    exact (L_comp.hasFDerivAt.comp (s, x) hF2 |>.comp_hasDerivAt s hLineR).deriv
-  -- RHS: `fderiv (fun u => (apply (e_r 1)) (fderiv ℝ H (s, u))) x`
   let L_ev : (ℝ × X →L[ℝ] G) →L[ℝ] G := ContinuousLinearMap.apply ℝ G (e_r 1)
   have hRhsEq : (fun u => deriv (fun r => g r u) s) = fun u => L_ev (fderiv ℝ H (s, u)) :=
     funext fun u => hDr u
@@ -430,7 +419,7 @@ private theorem deriv_fderiv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
       (L_ev.comp (fderiv ℝ (fderiv ℝ H) (s, x))).comp e_x := by
     rw [hRhsEq]
     exact (L_ev.hasFDerivAt.comp (s, x) hF2 |>.comp x hLineX).fderiv
-  rw [hLhs, hRhs]
+  rw [hRhs]
   ext v
   exact (hg.contDiffAt.isSymmSndFDerivAt (by simp)).eq (e_r 1) (e_x v)
 
@@ -471,26 +460,43 @@ theorem deriv_iteratedFDeriv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
       rw [iteratedFDeriv_succ_eq_comp_left]; rfl
     have hEqR : (fun r => iteratedFDeriv ℝ (k + 1) (g r) x) = fun r => L_cur (fderiv ℝ (h r) x) :=
       funext fun r => hSucc (g r) x
-    have hFdDeriv : HasDerivAt (fun r => fderiv ℝ (h r) x) (deriv (fun r => fderiv ℝ (h r) x) s) s := by
-      let L_comp : (ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) →L[ℝ] (X →L[ℝ] (X [×k]→L[ℝ] G)) :=
-        (ContinuousLinearMap.compL ℝ X (ℝ × X) (X [×k]→L[ℝ] G)).flip (ContinuousLinearMap.inr ℝ ℝ X)
-      have hFdEq : (fun r => fderiv ℝ (h r) x) =
-          fun r => L_comp (fderiv ℝ (fun p : ℝ × X => h p.1 p.2) (r, x)) := by
-        funext r
-        have h1 : HasFDerivAt (fun v : X => (r, v)) (ContinuousLinearMap.inr ℝ ℝ X) x :=
-          (hasFDerivAt_const r x).prodMk (hasFDerivAt_id x)
-        exact ((hhSm.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp x h1).fderiv
-      have hF2h : HasFDerivAt (fderiv ℝ (fun p : ℝ × X => h p.1 p.2))
-          (fderiv ℝ (fderiv ℝ (fun p : ℝ × X => h p.1 p.2)) (s, x)) (s, x) :=
-        ((hhSm.fderiv_right (m := ∞) (by simp)).contDiffAt.differentiableAt (by simp)).hasFDerivAt
-      have hLineR : HasDerivAt (fun r : ℝ => (r, x)) (ContinuousLinearMap.inl ℝ ℝ X 1) s :=
-        (hasDerivAt_id s).prodMk (hasDerivAt_const s x)
-      rw [hFdEq]
-      exact (L_comp.hasFDerivAt.comp (s, x) hF2h |>.comp_hasDerivAt s hLineR).differentiableAt.hasDerivAt
+    let L_both : (ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) →L[ℝ] (X [×(k + 1)]→L[ℝ] G) :=
+      LinearMap.mkContinuous
+        { toFun := fun T => L_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))
+          map_add' := fun T₁ T₂ => by
+            rw [ContinuousLinearMap.add_comp, map_add]
+          map_smul' := fun c T => by
+            rw [ContinuousLinearMap.smul_comp, map_smul]; rfl }
+        ‖L_cur‖ fun T => by
+          have hInr : ‖ContinuousLinearMap.inr ℝ ℝ X‖ ≤ 1 :=
+            ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp [Prod.norm_def]
+          calc
+            ‖L_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))‖
+                ≤ ‖L_cur‖ * ‖T.comp (ContinuousLinearMap.inr ℝ ℝ X)‖ := L_cur.le_opNorm _
+            _ ≤ ‖L_cur‖ * (‖T‖ * ‖ContinuousLinearMap.inr ℝ ℝ X‖) :=
+                mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _)
+            _ ≤ ‖L_cur‖ * (‖T‖ * 1) :=
+                mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hInr (norm_nonneg T)) (norm_nonneg _)
+            _ = ‖L_cur‖ * ‖T‖ := by rw [mul_one]
+    have hFdEq (r : ℝ) :
+        fderiv ℝ (h r) x = (fderiv ℝ (fun p : ℝ × X => h p.1 p.2) (r, x)).comp (ContinuousLinearMap.inr ℝ ℝ X) := by
+      have h1 : HasFDerivAt (fun v : X => (r, v)) (ContinuousLinearMap.inr ℝ ℝ X) x :=
+        (hasFDerivAt_const r x).prodMk (hasFDerivAt_id x)
+      exact ((hhSm.contDiffAt.differentiableAt (by simp)).hasFDerivAt.comp x h1).fderiv
+    have hF2h : HasFDerivAt (fderiv ℝ (fun p : ℝ × X => h p.1 p.2))
+        (fderiv ℝ (fderiv ℝ (fun p : ℝ × X => h p.1 p.2)) (s, x)) (s, x) :=
+      ((hhSm.fderiv_right (m := ∞) (by simp)).contDiffAt.differentiableAt (by simp)).hasFDerivAt
+    have hLineR : HasDerivAt (fun r : ℝ => (r, x)) (ContinuousLinearMap.inl ℝ ℝ X 1) s :=
+      (hasDerivAt_id s).prodMk (hasDerivAt_const s x)
     have hDerCur : deriv (fun r => L_cur (fderiv ℝ (h r) x)) s =
-        L_cur (deriv (fun r => fderiv ℝ (h r) x) s) :=
-      (L_cur.hasFDerivAt.comp_hasDerivAt s hFdDeriv).deriv
-    rw [hEqR, hDerCur, deriv_fderiv_comm h hhSm s x, hSucc]
+        L_cur ((fderiv ℝ (fderiv ℝ (fun p : ℝ × X => h p.1 p.2)) (s, x)
+          (ContinuousLinearMap.inl ℝ ℝ X 1)).comp (ContinuousLinearMap.inr ℝ ℝ X)) := by
+      have hFun : (fun r => L_cur (fderiv ℝ (h r) x)) =
+          fun r => L_both (fderiv ℝ (fun p : ℝ × X => h p.1 p.2) (r, x)) :=
+        funext fun r => congrArg L_cur (hFdEq r)
+      rw [hFun]
+      exact ((L_both.hasFDerivAt.comp (s, x) hF2h).comp_hasDerivAt s hLineR).deriv
+    rw [hEqR, hDerCur, fderiv_deriv_eq_compL h hhSm s x, hSucc]
     congr 2
     funext u
     exact ih u
@@ -660,7 +666,7 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
       rw [hEq]
       exact hInl
     have hBil := JetBudget.bilinear isOpen_univ Subset.rfl
-      (ContinuousLinearMap.id ℝ (MarkParam J n →L[ℝ] ℝ)) ContinuousLinearMap.opNorm_id_le
+      (ContinuousLinearMap.id ℝ (MarkParam J n →L[ℝ] ℝ)) ContinuousLinearMap.norm_id_le
       ⟨hDfSm.contDiffOn.of_le (by simp), hDfPull⟩
       ⟨hDqSm.contDiffOn.of_le (by simp), hqDeriv s hs⟩
     exact (hBil.2.2 k hk x (mem_univ x)).trans_eq (by dsimp only [M_s, M_df]; ring)
@@ -671,9 +677,10 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
       (U.mark m).windowDifference χ coord (fun _ => 0) powers (eb i) (eb j) ρ y =
         (U.mark m).cutSlot χ coord (fun _ => 0) powers ρ y (eb i) (eb j) -
           U.fullSlot (eb i) (eb j) (m, y) := by
-    dsimp only [U, univGrowingMenu, GrowingPrimaryMenu.fullSlot, PolynomialMark.cutSlot,
-      PolynomialMark.chartAmplitude]
-    simp [PolynomialMark.windowDifference, plateauχ 0 (by simp), mul_sub]
+    unfold GrowingPrimaryMenu.fullSlot PolynomialMark.cutSlot PolynomialMark.chartAmplitude
+      PolynomialMark.windowDifference
+    dsimp only [U, univGrowingMenu]
+    simp only [↓reduceIte, zero_smul, plateauχ 0 (by simp), one_smul, mul_sub]
   let W_joint : (ℝ × MarkParam J n) × X → ℝ := fun p =>
     (U.mark p.1.2).windowDifference χ coord (fun _ => 0) powers (eb i) (eb j) p.1.1 p.2
   have hWjointSm : ContDiff ℝ ∞ W_joint := by
@@ -759,8 +766,10 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
       (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩ :
         JetBudget J_ord w univ univ t B_t)
       ⟨(hWmySm.comp (hqSm.comp (contDiff_const.prodMk contDiff_id))).contDiffOn.of_le (by simp), hWPull⟩).2
-    have hEqComp : g_tail y = fun v => (fun z => t z * W_joint ((h ^ ν, q 1 z), y)) (v - (d : ℝ) • y) := rfl
-    rw [hEqComp, iteratedFDeriv_comp_sub k ((d : ℝ) • y) u]
+    have hCompSub : iteratedFDeriv ℝ k (g_tail y) u =
+        iteratedFDeriv ℝ k (fun z => t z * W_joint ((h ^ ν, q 1 z), y)) (u - (d : ℝ) • y) :=
+      iteratedFDeriv_comp_sub (f := fun z => t z * W_joint ((h ^ ν, q 1 z), y)) k ((d : ℝ) • y) u
+    rw [hCompSub]
     exact (hBase.2 k hk (u - (d : ℝ) • y) (mem_univ _)).trans_eq (by dsimp only [envT, M_tail]; ring)
   let rowsT : MaterialIntegralRows J_ord w univ volume g_tail :=
     { openDomain := isOpen_univ

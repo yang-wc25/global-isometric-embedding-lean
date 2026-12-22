@@ -141,7 +141,7 @@ theorem canonical_whitened_material_smooth_any_open {n : ℕ} {κ ν Z : Type*}
     (fun p hp => reserve p (hU₀Ω hp)) j hj f hf
   exact ((hLoc i e).contDiffAt (opU₀.mem_nhds hp₀U)).contDiffWithinAt
 
-variable {n k : ℕ} {M S τ Θ : Type*}
+variable {n k : ℕ} {M τ Θ : Type*} {S : Type}
   [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
   [NormedAddCommGroup Θ] [NormedSpace ℝ Θ] [FiniteDimensional ℝ Θ]
