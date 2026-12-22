@@ -1031,9 +1031,9 @@ theorem ReachedGaussianPartition.grid_cover_with_data [DecidableEq L]
           (fun a _=>angleBound a) coord (mul_nonneg zero_le_two (Real.rpow_nonneg site.positive.le _)) «near»
       have paid:=primaryGridCountRate_pays S tags (2:ℝ≥0) 2 (δ:=site.δ) site.positive small par.beta_pos.le raw
       have hb := paid.bound
-      simp only [S,ForcingSeedRate.value,Nat.cast_zero,mul_zero,neg_zero,zero_div,Real.rpow_zero,mul_one] at hb
+      simp only [S,ForcingSeedRate.value,Nat.cast_zero,mul_zero,zero_div,Real.rpow_zero,mul_one] at hb
       have htau : (tau : ℝ) = par.β := rfl
-      rw [NNReal.coe_mul, htau]
+      rw [NNReal.coe_mul, htau, ← neg_mul]
       exact hb }
   exact ⟨cov,rfl,rfl,tgt,rfl,rfl⟩
 
