@@ -670,10 +670,13 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ((mul_le_mul_of_nonneg_right hEv1 (zero_le_one.trans hLhx)).trans_eq (one_mul _))
     have hEq : (fun q : E n × Ang => B (c₀ + (b : ℝ) • q.1, q.2) l) = fun q : E n × Ang => ev0 (bRight (c₀ + (b : ℝ) • q.1, q.2) 0) +
         ev1 (bRight (c₀ + (b : ℝ) • q.1, q.2) 1) := by
-      funext q; simp [B, nativeRightColumn, ev0, ev1, mul_comm Complex.I]
+      funext q; simp [B, nativeRightColumn, ev0, ev1, e₀, mul_comm Complex.I]
     refine ⟨jetBudget_congr opΩu Subset.rfl (jetBudget_increase (jetBudget_add opΩu Subset.rfl h0 h1)
       (le_of_eq (by dsimp only [M_B]; ring))) fun q _ => (congrFun hEq q).symm, fun d' hd1 hdQ q hq => ?_⟩
-    rw [hEq, iteratedFDeriv_add_apply ((ev0.contDiff.comp_contDiffOn (hBrSpec 0).1).contDiffAt (opΩu.mem_nhds hq) |>.of_le (by simp))
+    rw [hEq]
+    change ‖iteratedFDeriv ℝ d' ((⇑ev0 ∘ fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) 0) +
+        (⇑ev1 ∘ fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) 1)) q‖ ≤ _
+    rw [iteratedFDeriv_add_apply ((ev0.contDiff.comp_contDiffOn (hBrSpec 0).1).contDiffAt (opΩu.mem_nhds hq) |>.of_le (by simp))
       ((ev1.contDiff.comp_contDiffOn (hBrSpec 1).1).contDiffAt (opΩu.mem_nhds hq) |>.of_le (by simp))]
     have hA0 := (ev0.norm_iteratedFDeriv_comp_left (((hBrSpec 0).1.contDiffAt (opΩu.mem_nhds hq)).of_le (by simp)) le_rfl).trans
       ((mul_le_mul hEv0 ((hBrSpec 0).2.2 d' hd1 hdQ q hq) (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
@@ -681,7 +684,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ((mul_le_mul hEv1 ((hBrSpec 1).2.2 d' hd1 hdQ q hq) (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
     exact (norm_add_le _ _).trans ((add_le_add hA0 hA1).trans_eq (by dsimp only [D_B]; ring))
   -- Spatial `P_ker` and `graph.inclusion` slow jets
-  have hPFJ := hPFJw.change_width (k' := Q_quad) (v := w_big) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+  have hPFJ := hPFJw.change_width (k := Q_quad) (v := w_big) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
   have hPkerSlow := slowSpatial_unit_eval opObig opΩu hbw hMaps hCrat hgap hRatioGap
     (by simpa only [div_self w_big.property.ne', max_self, one_pow, one_mul] using hPFJ)
   have hInclSlow := slowSpatial_unit_eval opObig opΩu hbw hMaps hCrat hgap hRatioGap hInclw
