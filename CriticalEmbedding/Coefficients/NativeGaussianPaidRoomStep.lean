@@ -8,11 +8,11 @@ the heavy smooth/compact/jet steps). -/
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 250000
 set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
