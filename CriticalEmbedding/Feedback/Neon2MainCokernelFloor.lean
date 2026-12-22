@@ -613,11 +613,11 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
       · rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec,
           show star (fun a => v a) ᵥ* (Complex.I • car) = star ((Complex.I • car).conjTranspose *ᵥ (fun a => v a)) by
             rw [Matrix.star_mulVec, Matrix.conjTranspose_conjTranspose]]
-        simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.conj_mul', Complex.normSq_eq_norm_sq]
+        simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
       · rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec,
           show star (fun a => v a) ᵥ* L.conjTranspose = star (L *ᵥ (fun a => v a)) by
             rw [Matrix.star_mulVec]]
-        simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.conj_mul', Complex.normSq_eq_norm_sq]
+        simp only [dotProduct, Pi.star_apply, Complex.star_def, Complex.conj_mul', Complex.ofReal_pow]
     rw [hQ, Complex.add_re, Complex.re_sum, Complex.re_sum]
     have hCarTerm (i : Fin n) :
         (((‖((Complex.I • car).conjTranspose *ᵥ (fun a => v a)) i‖ ^ 2 : ℝ) : ℂ)).re =
@@ -644,7 +644,7 @@ theorem carrierCokernelGram_floor_of_intr_and_close {M : Type*}
       rw [hSumEq]
       simp only [Complex.mul_re, Complex.mul_im, Complex.neg_re, Complex.neg_im, Complex.I_re,
         Complex.I_im, zero_mul, sub_zero, zero_sub, neg_mul, one_mul, zero_add,
-        Complex.re_sum, Complex.im_sum, Complex.ofReal_re, Complex.ofReal_im, mul_zero]
+        Complex.re_sum, Complex.im_sum, Complex.ofReal_re, Complex.ofReal_im, add_zero]
       ring
     have hLTerm (r : Fin 2) :
         (((‖(L *ᵥ (fun a => v a)) r‖ ^ 2 : ℝ) : ℂ)).re =
