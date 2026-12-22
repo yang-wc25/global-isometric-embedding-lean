@@ -1213,6 +1213,7 @@ theorem manifold_transport_neumann_closure
       (D_step : ∀ (_m : Fin (K + 1)) (i : R_idx), NormalMeanChart S₀ (rank i) site.G (site.chart (owner i)) site.slope)
       (cost_step : ∀ (m : Fin (K + 1)) (i : R_idx), RealizedNormalMean.SourcePrices (D_step m i) J_out w),
       (∀ i a, ContDiffOn ℝ ∞ (σ_tot i a) (O i)) ∧
+      (∀ i a, WeightedJetBound (J_out + 1) w (O i) (σ_tot i a) (B_base + 2 * C_S * B₀)) ∧
       (∀ i a, ContDiffOn ℝ ∞ (amp i a) (O i)) ∧
       (∀ i a, ∀ x ∈ O i, (1 / 2 : ℝ) ≤ σ_tot i a x) ∧
       (∀ i a, ∀ x ∈ O i, amp i a x ^ 2 = guard i x ^ 2 * σ_tot i a x) ∧
@@ -1472,7 +1473,7 @@ theorem manifold_transport_neumann_closure
   have hB₀0 : 0 ≤ B₀ := by dsimp only [B₀]; positivity
   have hq0 : 0 ≤ q := by dsimp only [q]; positivity
   have hqLe1 : q ≤ 1 := hContr.trans (by norm_num)
-  obtain ⟨T_step, σ_tot, amp, M_steps, hM0, hMsucc, hTstep, hσSm, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet, hRes⟩ :=
+  obtain ⟨T_step, σ_tot, amp, M_steps, hM0, hMsucc, hTstep, hσSm, hσJet, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet, hRes⟩ :=
     manifold_guarded_neumann_solve O opO w K J_out hK BoundS
       hBoundS_mono_j hBoundS_mono_B hBoundS_neg hBoundS_add
       SmoothT hSmT_neg hSmT_add
@@ -1547,7 +1548,7 @@ theorem manifold_transport_neumann_closure
     exact Finset.sum_congr rfl fun m _ => hEach m
   have hΦtotEq : Φ₀ σ_tot + R_cont σ_tot = Φ_cut σ_tot := by
     dsimp only [R_cont]; abel
-  refine ⟨σ_tot, amp, V_step, D_step, cost_step, hσSm, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet,
+  refine ⟨σ_tot, amp, V_step, D_step, cost_step, hσSm, hσJet, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet,
     hΦcut_globSm σ_tot hσSm, ?_, ?_⟩
   · intro m i
     refine Fin.cases ?_ (fun k => ?_) m
@@ -1636,9 +1637,10 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
     (keyOf : Fin U.weight.count → Reg) (hKeyInj : Function.Injective keyOf)
     (hUlab : ∀ a, U.label a = Finsupp.single (keyOf a) 1)
     -- Multi-step placed normal means & continuum tensor from `manifold_transport_neumann_closure`
-    (owner : R_idx → «ι») (rank : R_idx → ℕ) (K J_out N_Y : ℕ)
-    (hObsOrd : quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 2 ≤ J_out)
-    (hNY : N_Y ≤ J_out)
+    (owner : R_idx → «ι») (rank : R_idx → ℕ) (K J_obs J_out N_Y : ℕ)
+    (hObsLeNeu : J_obs ≤ J_out)
+    (hObsOrd : quarticFeedbackBase m (nativeGridFeedbackDepth n r) 0 + 2 ≤ J_obs)
+    (hNY : N_Y ≤ J_obs)
     (V_step : Fin (K + 1) → R_idx → QuarticMeanField n M)
     (D_step : ∀ (_m : Fin (K + 1)) (i : R_idx),
       NormalMeanChart S₀ (rank i) site.G (site.chart (owner i)) site.slope)
@@ -1671,7 +1673,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
         (site.demand.val - ((∑ step : Fin (K + 1), ∑ i : R_idx,
           linearStrain (I := IM) site.slope site.G (V_step step i).field) + Φ_cut_tot.val)))
       err_neu)
-    (hQuadBd : ∀ b : «ι», WeightedJetBound J_out w_quad (site.obs b)
+    (hQuadBd : ∀ b : «ι», WeightedJetBound J_obs w_quad (site.obs b)
       (chartTensorField (site.chart b)
         (Φ_cut_tot.val - ∑ p : Fin U.weight.count,
           (1 / 2 : ℝ) • (inducedMetric (I := IM) (U.weight.realField p) +
@@ -1742,7 +1744,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
       (fun u => hVsupp (e_idx.symm u).1 (e_idx.symm u).2)
       (fun u => hVann (e_idx.symm u).1 (e_idx.symm u).2)
       (fun u => hVgerm (e_idx.symm u).1 (e_idx.symm u).2)
-      J_out N_Y hNY w hw1 hWider hδ1 cost_u B_pos hBpos
+      J_out N_Y (hNY.trans hObsLeNeu) w hw1 hWider hδ1 cost_u B_pos hBpos
       (fun u => hCostLe (e_idx.symm u).1 (e_idx.symm u).2)
       overlap hOverlapAll B_mean_hi τ hBoughtHi
   let B_room : ℝ := (normalMeanChartPrice site J_out : ℝ) * B_pos
@@ -1814,13 +1816,14 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
         (fun t => hVann (e_idx.symm t).1 (e_idx.symm t).2)
         (site.chart a) hChartA z hzTgt
     let continuum : X → ℝ := fun x => quarticPacketComponent (site.chart a) u v (site.demand.val - Φ_cut_tot.val) x
-    have hkJ : k ≤ J_out := hk.trans (by omega)
+    have hkJ_obs : k ≤ J_obs := hk.trans (by omega)
+    have hkJ_neu : k ≤ J_out := hkJ_obs.trans hObsLeNeu
     have hδ0 : 0 ≤ live.δ := (Real.rpow_pos_of_pos site.positive _).le
     -- Left jet: quadrature residual `Φ_cut_tot - H_tot`
     have hQuadSm : ContDiffOn ℝ ∞ (chartTensorField (site.chart a) (Φ_cut_tot.val - H_tot)) (site.chart a).target := by
       rw [chartTensorField_sub]; exact (hΦcutSm a).sub (hHtotSm a)
     have hLeftJet0 := weightedJetBound_chartTensorField_to_quarticComponentJet (site.chart a)
-      (Φ_cut_tot.val - H_tot) hQuadSm (hQuadBd a) hz hzTgt hkJ hδ0 hδq u v
+      (Φ_cut_tot.val - H_tot) hQuadSm (hQuadBd a) hz hzTgt hkJ_obs hδ0 hδq u v
     have hLeftEq : (fun x => (mixedChartLift live U V Z 0).formalMean a (live.chart a) u v x - continuum x) =
         fun x => quarticPacketComponent (site.chart a) u v (Φ_cut_tot.val - H_tot) x := by
       funext x
@@ -1850,7 +1853,7 @@ theorem transport_stage0_meanData_of_neumann_and_room_quadrature
       dsimp only [T_res]; rw [chartTensorField_sub, chartTensorField_add]
       exact (hDemandSm a).sub ((hMeanSumSm a).add (hΦcutSm a))
     have hRightJet0 := weightedJetBound_chartTensorField_to_quarticComponentJet (site.chart a)
-      T_res hResSm (hNeuBd a) hz hzTgt hkJ hδ0 hδw u v
+      T_res hResSm (hNeuBd a) hz hzTgt hkJ_neu hδ0 hδw u v
     have hRightEqOn : EqOn (fun x => continuum x - ∑ t : Fin count, read t u v x)
         (fun x => quarticPacketComponent (site.chart a) u v T_res x) O_obs := by
       intro x hxO

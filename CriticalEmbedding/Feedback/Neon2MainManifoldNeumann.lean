@@ -133,6 +133,7 @@ theorem manifold_guarded_neumann_solve
       (∀ k : Fin K, M_steps k.succ = (Solve_lin (T_step k)).2) ∧
       (∀ k : Fin K, SmoothT (T_step k) ∧ Bound (J_out + K - k.val) (q ^ k.val * B₀) (T_step k)) ∧
       (∀ i a, ContDiffOn ℝ ∞ (σ_tot i a) (O i)) ∧
+      (∀ i a, WeightedJetBound (J_out + 1) w (O i) (σ_tot i a) (B_base + 2 * C_S * B₀)) ∧
       (∀ i a, ContDiffOn ℝ ∞ (amp i a) (O i)) ∧
       (∀ i a, ∀ x ∈ O i, (1 / 2 : ℝ) ≤ σ_tot i a x) ∧
       (∀ i a, ∀ x ∈ O i, amp i a x ^ 2 = guard i x ^ 2 * σ_tot i a x) ∧
@@ -366,7 +367,7 @@ theorem manifold_guarded_neumann_solve
     have hK0 : J_out + K - K = J_out := by omega
     exact hK0 ▸ (hSeqProp K le_rfl).2
   exact ⟨fun k => seq k.val, σ_tot, amp, M_steps, rfl, fun _ => rfl,
-    fun k => hSeqProp k.val k.isLt.le, hσSm, fun i a => (hAmpSpec i a).1,
+    fun k => hSeqProp k.val k.isLt.le, hσSm, hσJet, fun i a => (hAmpSpec i a).1,
     hσPos, fun i a => (hAmpSpec i a).2.1, fun i a => (hAmpSpec i a).2.2.1,
     fun i a => (hAmpSpec i a).2.2.2, hRes⟩
 

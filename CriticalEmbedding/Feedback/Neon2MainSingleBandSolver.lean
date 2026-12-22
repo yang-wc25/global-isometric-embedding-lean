@@ -398,9 +398,9 @@ theorem solve_singleBand_transport_primary_and_mean
     (hWider : Real.sqrt site.δ ≤ (w : ℝ)) (hδ1 : site.δ ≤ 1)
     (hCoarseW : Real.sqrt (site.amplitude ^ blockExponent r_stage) ≤ (w : ℝ))
     (hwInvLe : (w : ℝ)⁻¹ ≤ (site.withMaterialPhases phase wave).δ ^ (-3 / 2 : ℝ))
-    (K J_out N_Y m_prim Q_ord : ℕ) (hK : 1 ≤ K)
-    (hObsOrd : quarticFeedbackBase m_grade (nativeGridFeedbackDepth n r_stage) 0 + 2 ≤ J_out)
-    (hNY : N_Y ≤ J_out)
+    (K J_obs J_out N_Y m_prim Q_ord : ℕ) (hK : 1 ≤ K) (hObsLeNeu : J_obs ≤ J_out)
+    (hObsOrd : quarticFeedbackBase m_grade (nativeGridFeedbackDepth n r_stage) 0 + 2 ≤ J_obs)
+    (hNY : N_Y ≤ J_obs)
     (hgJet : ∀ i, WeightedJetBound (J_out + K + 1) w (O i) (guard i) B_g)
     (hpJet : ∀ i, WeightedJetBound (J_out + K + 1) w (O i) (fun x => partSq i ((site.chart (owner i)).symm x)) B_p)
     -- Mean solver & demand prices
@@ -533,8 +533,14 @@ theorem solve_singleBand_transport_primary_and_mean
       (B_placed i a m l).body ⊆ closedBall (c_room i) ((R_g + R_pad_g) * (w : ℝ)))
     (err_room : ℝ) (hErrRoomNN : 0 ≤ err_room)
     (hRoomQuad :
+      let J_max := J_out + K + 1
+      let C_S := (2 : ℝ) ^ (2 * J_max) * B_p * C_gram * M_readInv
+      let C_R := (overlap_cut : ℝ) * C_ov * C_room
+      let B_base := C_scale * C_wt
+      let B₀ := B_demand + C_R * θ * B_base
       ∀ (i : R_idx) (σ_i amp_i : Fin (count i) → X → ℝ),
         (∀ a, ContDiffOn ℝ ∞ (σ_i a) (O i)) →
+        (∀ a, WeightedJetBound (J_out + 1) w (O i) (σ_i a) (B_base + 2 * C_S * B₀)) →
         (∀ a, ∀ x ∈ O i, (1 / 2 : ℝ) ≤ σ_i a x) →
         (∀ a, ∀ x ∈ O i, amp_i a x ^ 2 = guard i x ^ 2 * σ_i a x) →
         (∀ a x, guard i x = 0 → amp_i a x = 0) →
@@ -547,7 +553,7 @@ theorem solve_singleBand_transport_primary_and_mean
         let H_room : Tensor := ∑ a : Fin (count i), ∑ m : ↥sites_i, ∑ l : Fin L_at,
           scaledGaussianHermitianTensor (B_placed i a m l) (mag_i a m l)
         ContDiffOn ℝ ∞ (chartTensorField (site.chart (owner i)) H_room) (site.chart (owner i)).target ∧
-        WeightedJetBound J_out d (site.chart (owner i)).target
+        WeightedJetBound J_obs d (site.chart (owner i)).target
           (fun x => Φ_cut_chart i σ_i x - chartTensorField (site.chart (owner i)) H_room x) err_room)
     -- Global injective letter keys, phase/wave matching, occupancy & primary prices
     (keyOf : (Σ (i : R_idx) (a : Fin (count i))
@@ -664,7 +670,7 @@ theorem solve_singleBand_transport_primary_and_mean
   intro live meanRate₀_hi loss_cov M_mag Idx
   let Q_cut (i : R_idx) : Set X := closedBall (c_room i) ((R_g + R_pad_g) * (w : ℝ))
   -- 1. Multi-chart continuum Neumann closure
-  obtain ⟨σ_tot, amp, V_step, D_step, cost_step, hσSm, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet,
+  obtain ⟨σ_tot, amp, V_step, D_step, cost_step, hσSm, hσJet, hAmpSm, hσPos, hAmpSq, hAmpZero, hAmpJet,
       hΦcutSmAll, hStepSpec, hNeuBd⟩ :=
     manifold_transport_neumann_closure site owner count d_ker O opO hOobs guard B_g hBg0
       hgSm hgSupp hgWin partSq B_p hBp0 hpSum hpIcc hpSm hpInGuard hpOff rank D_at
@@ -719,7 +725,7 @@ theorem solve_singleBand_transport_primary_and_mean
       scaledGaussianHermitianTensor (B_placed i a m l) (mag_fn i a m l)
   let D_room (i : R_idx) : Tensor := Φ_cut_room i - H_room i
   have hQuadRoom (i : R_idx) :=
-    hRoomQuad i (σ_tot i) (amp i) (hσSm i) (hσPos i) (hAmpSq i) (hAmpZero i) (hAmpJet i)
+    hRoomQuad i (σ_tot i) (amp i) (hσSm i) (hσJet i) (hσPos i) (hAmpSq i) (hAmpZero i) (hAmpJet i)
   have hHroomSuppQ (i : R_idx) :
       closure {x : M | H_room i x ≠ 0} ⊆ closure ((site.chart (owner i)).symm '' Q_cut i) := by
     refine closure_minimal ?_ isClosed_closure
@@ -810,7 +816,7 @@ theorem solve_singleBand_transport_primary_and_mean
         (chartTensorField_inducedMetric_contDiffOn (site.chart b) hbA (contMDiff_const.smul B.imag_spec.1))).const_smul (1 / 2 : ℝ)
     exact (h1.sub h2).congr fun x _ => rfl
   have hDroomJetSrc (i : R_idx) :
-      WeightedJetBound J_out d (site.chart (owner i)).target
+      WeightedJetBound J_obs d (site.chart (owner i)).target
         (chartTensorField (site.chart (owner i)) (D_room i)) err_room := by
     refine ⟨(hQuadRoom i).2.1, fun k hk x hx => ?_⟩
     have hEv : chartTensorField (site.chart (owner i)) (D_room i) =ᶠ[𝓝 x]
@@ -822,7 +828,7 @@ theorem solve_singleBand_transport_primary_and_mean
     rw [(hEv.iteratedFDeriv ℝ k).eq_of_nhds]
     exact (hQuadRoom i).2.2 k hk x hx
   have hQuadObs (b : «ι») :
-      WeightedJetBound J_out d (site.obs b)
+      WeightedJetBound J_obs d (site.obs b)
         (chartTensorField (site.chart b)
           (Φ_cut_tot.val - ∑ u : Fin W.weight.count,
             (1 / 2 : ℝ) • (inducedMetric (I := IM) (W.weight.realField u) +
@@ -837,15 +843,15 @@ theorem solve_singleBand_transport_primary_and_mean
     rw [hSumDiff]
     exact multiRoom_window_tensor_overlap_bound site D_room
       (fun i => closure ((site.chart (owner i)).symm '' (Q_cut i ∪ tsupport (guard i))))
-      (fun _ => isClosed_closure) hDroomSupp hDroomSmAny J_out d C_ov err_room hCov hErrRoomNN
-      (fun i b' => hOverlapPrice_j J_out (by omega) (owner i) b' (D_room i)
+      (fun _ => isClosed_closure) hDroomSupp hDroomSmAny J_obs d C_ov err_room hCov hErrRoomNN
+      (fun i b' => hOverlapPrice_j J_obs (by omega) (owner i) b' (D_room i)
         (hDroomSmAny i (owner i)) (hDroomWin i) d hd1 err_room (hDroomJetSrc i))
       overlap_cut hOverlapCut b
   -- 4. Stage-0 `MaterialGridMeanData` & arbitrary-order `hMean0_hi`
   obtain ⟨md, hMean0Hi⟩ :=
     transport_stage0_meanData_of_neumann_and_room_quadrature (q := q) j_grid β_grid basis_grid
       site phase wave r_stage m_grade rawRates rawCost W V_aux Z_aux hMean0 hImagSm
-      (fun u => keyOf (idxOf u)) hKeyInjU hLabEq owner rank K J_out N_Y hObsOrd hNY
+      (fun u => keyOf (idxOf u)) hKeyInjU hLabEq owner rank K J_obs J_out N_Y hObsLeNeu hObsOrd hNY
       V_step D_step w d hw1 hδw hδd hWider hδ1 hCoarseW hwInvLe cost_step B_pos hBpos
       (fun step i => (hStepSpec step i).2.2.2.2.2.le.trans (hBposLe i))
       (fun step i => by

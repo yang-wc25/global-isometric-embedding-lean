@@ -216,7 +216,7 @@ theorem room_sheet_homotopy_and_projection
     [NormedAddCommGroup Ang] [NormedSpace ℝ Ang] [FiniteDimensional ℝ Ang]
     (full : Module.Basis τ ℝ S) (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (met : S ≃L[ℝ] StrongDual ℝ S) (hDimS : Module.finrank ℝ S = n + k)
-    (S_ord Q_ord Q_quad J_max m_proj N_cut : ℕ)
+    (S_ord Q_ord Q_quad Q_data J_max m_proj N_cut : ℕ)
     (χ : E n → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
     (plateauχ : ∀ y : E n, ‖y‖ < 1 → χ y = 1)
     (M_H c_pd M_ξ M_ll L_hx L_slow M_P M_dP M_incl C_ratio cG G₀ H₀ E₀
@@ -244,11 +244,11 @@ theorem room_sheet_homotopy_and_projection
     (hε2 : 288 * (M_ll ^ 2 + 1) * ε_cok ^ 2 ≤ c_intr)
     (hCloseCok : ∀ z ∈ O_big,
       ‖«D».row z - «D».row x₀‖ * ‖metricRowRightInverse («D».metric x₀) («D».row x₀)‖ ≤ ε_cok)
-    (hPFJ : ForcingJet (max (S_ord + 2 + Q_quad) (S_ord + m_proj)) w_big O_big O_big
+    (hPFJ : ForcingJet (max (S_ord + 2 + Q_data) (S_ord + m_proj)) w_big O_big O_big
       (fun x => metricKernelProjection met («D».row x)) M_P)
-    (hDFJ : ForcingJet (max (S_ord + 2 + Q_quad) (S_ord + m_proj)) w_big O_big O_big
+    (hDFJ : ForcingJet (max (S_ord + 2 + Q_data) (S_ord + m_proj)) w_big O_big O_big
       (fderiv ℝ (fun x => metricKernelProjection met («D».row x))) M_dP)
-    (hInclFJ : ForcingJet Q_quad w_big O_big O_big
+    (hInclFJ : ForcingJet Q_data w_big O_big O_big
       (purchasedGlobalKernelGraph «D» x₀ O_big opObig (hClEtaBig (subset_closure hx₀)) hObigSub
         (fun z hz => (hCloseCok z hz).trans_lt (by linarith only [hε1]))).inclusion M_incl)
     (hDualSpec : ∀ (z₀ : E n) (hz₀ : z₀ ∈ O_big) (basisZ : Module.Basis (Fin n) ℝ («D».row z₀).ker),
@@ -275,14 +275,14 @@ theorem room_sheet_homotopy_and_projection
     (hImm : ∀ x ∈ «D».domain, Function.Injective (fderiv ℝ (site.G ∘ ((site.chart i).symm : E n → M)) x))
     (R₀ R_B F₀ E₁ : ℝ)
     (hGeoHist : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
-      «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O_big O_big b b (S_ord + 2 + Q_quad) cG G₀ R₀ R_B F₀ E₁)
-    (hHessHist : ForcingJet (S_ord + 2 + Q_quad) b O_big O_big
+      «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O_big O_big b b (S_ord + 2 + Q_data) cG G₀ R₀ R_B F₀ E₁)
+    (hHessHist : ForcingJet (S_ord + 2 + Q_data) b O_big O_big
       (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
     (hGeoHom : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
-      «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O_big O_big b b (Q_ord + Q_quad) cG G₀ R₀ R_B F₀ E₁)
-    (hHessHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
+      «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O_big O_big b b (Q_ord + Q_data) cG G₀ R₀ R_B F₀ E₁)
+    (hHessHom : ForcingJet (Q_ord + Q_data) b O_big O_big
       (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
-    (hSynHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
+    (hSynHom : ForcingJet (Q_ord + Q_data) b O_big O_big
       (normalSynthesisMap j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
         (fun _ => ContinuousLinearMap.id ℝ (E k))) E₀)
     (Ω_ang K_ang : Set Ang) (opAng : IsOpen Ω_ang) (ckAng : IsCompact K_ang) (hKang : K_ang ⊆ Ω_ang)
@@ -314,20 +314,20 @@ theorem room_sheet_homotopy_and_projection
       (ContDiffOn ℝ ∞ (fun q : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u ∧
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u,
+        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
           ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang =>
             (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q'.1, q'.2) rc.1 rc.2),
              ξ (c₀ + (b : ℝ) • q'.1, q'.2))) q‖ ≤ L_slow * gap) ∧
       (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u,
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
           ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => bRight (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) ∧
       (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u,
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
           ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap))
     -- Pre-instantiated Stage-A/B specs from `exists_room_history_gradeMatched_jets`,
     -- `room_monomial_homotopy_from_taylorCoeff`, and `exists_room_sourceProjection_price`
@@ -366,7 +366,7 @@ theorem room_sheet_homotopy_and_projection
         (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ 3 * S_ord) ∧
         ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-          JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
             (fun q : E n × Ang =>
               polyCutVec (3 * S_ord) ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩)
                 (c₀ + (b : ℝ) • q.1, q.2) l))
@@ -391,7 +391,7 @@ theorem room_sheet_homotopy_and_projection
         (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ D₀) →
         (∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-          JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
             (fun q : E n × Ang =>
               polyCutVec D₀ ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l))
             (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val))) →
@@ -755,7 +755,7 @@ theorem room_sheet_homotopy_and_projection
       let tF : Fin (S_ord + 1) := ⟨u.val, by rw [← hFsLen]; exact u.isLt⟩
       have hqMem : invAff (z, p) ∈ Ω_u := hInvMaps hzpOm
       have hDeg := hFsDeg (invAff (z, p)) hqMem tF l
-      have hJ0 := (hFsJet tF l).2.2 0 (Nat.zero_le Q_quad) (invAff (z, p)) hqMem
+      have hJ0 := (hFsJet tF l).2.2 0 (Nat.zero_le Q_data) (invAff (z, p)) hqMem
       rw [pow_zero, one_mul, norm_iteratedFDeriv_zero, norm_polyCutVec] at hJ0
       have hEqPt : (c₀ + (b : ℝ) • (invAff (z, p)).1, (invAff (z, p)).2) = (z, p) := hInvCancel (z, p)
       rw [hEqPt] at hDeg hJ0
@@ -894,7 +894,7 @@ theorem room_subBall_transport_pack_of_trace
     {c_sub_min ρ_sub : ℝ} (hcSubPos : 0 < c_sub_min) (hcSubHalf : c_sub_min ≤ 1 / 2)
     (hρPos : 0 < ρ_sub) (hρLe : ρ_sub ≤ c_sub_min / 2)
     -- Fixed Stage-A/B parameters and pre-computed prices
-    {S_ord Q_ord Q_quad J_max k_tail m_proj N_cut N_raw : ℕ}
+    {S_ord Q_ord Q_quad Q_data J_max k_tail m_proj N_cut N_raw : ℕ}
     (χ : E n → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ)
     (plateauχ : ∀ y : E n, ‖y‖ < 1 → χ y = 1)
     (R_χ : ℝ) (hRχ : 0 ≤ R_χ) (hχSupp : tsupport χ ⊆ closedBall (0 : E n) R_χ)
@@ -925,22 +925,22 @@ theorem room_subBall_transport_pack_of_trace
     (hObigWin : O_big ⊆ R.packet.window) (hObigTarget : O_big ⊆ (site.chart i).target)
     (hObigSiteWin : (site.chart i).symm '' O_big ⊆ site.window i) (hObigConv : Convex ℝ O_big)
     (x₀ : E n) (hx₀ : x₀ ∈ O_eta) (c_room c₀ : E n)
-    (hRowJet : WeightedJetBound (max Q_quad N_raw) w_big O_big R.normal.row R_row₂)
-    (hRowDerivJet : WeightedJetBound (max Q_quad N_raw) w_big O_big (fderiv ℝ R.normal.row) R_row₂)
+    (hRowJet : WeightedJetBound (max Q_data N_raw) w_big O_big R.normal.row R_row₂)
+    (hRowDerivJet : WeightedJetBound (max Q_data N_raw) w_big O_big (fderiv ℝ R.normal.row) R_row₂)
     (hFrameJet : WeightedJetBound N_raw w_big O_big R.normal.frame 2)
     (hInvBd : ∀ x ∈ O_big, ‖metricRowRightInverse (registeredStressCoordinateMetric n) (R.normal.row x)‖ ≤ K_reader)
     (ε_cok : ℝ) (hε0 : 0 ≤ ε_cok) (hε1 : ε_cok ≤ 1 / 8)
     (hε2 : 288 * (M_ll ^ 2 + 1) * ε_cok ^ 2 ≤ c_intr)
     (hCloseCok : ∀ z ∈ O_big,
       ‖R.normal.row z - R.normal.row x₀‖ * ‖metricRowRightInverse (R.normal.metric x₀) (R.normal.row x₀)‖ ≤ ε_cok)
-    (hPFJ : ForcingJet (max (S_ord + 2 + Q_quad) (S_ord + m_proj)) w_big O_big O_big
+    (hPFJ : ForcingJet (max (S_ord + 2 + Q_data) (S_ord + m_proj)) w_big O_big O_big
       (fun x => metricKernelProjection (registeredStressCoordinateMetric n) (R.normal.row x)) M_P)
-    (hDFJ : ForcingJet (max (S_ord + 2 + Q_quad) (S_ord + m_proj)) w_big O_big O_big
+    (hDFJ : ForcingJet (max (S_ord + 2 + Q_data) (S_ord + m_proj)) w_big O_big O_big
       (fderiv ℝ (fun x => metricKernelProjection (registeredStressCoordinateMetric n) (R.normal.row x))) M_dP)
     (hInclFJ :
       let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
         (closure O_eta) hCompClEta hClEtaBig
-      ForcingJet Q_quad w_big O_big O_big
+      ForcingJet Q_data w_big O_big O_big
         (purchasedGlobalKernelGraph D_Obig x₀ O_big opObig (hClEtaBig (subset_closure hx₀)) Subset.rfl
           (fun z hz => (hCloseCok z hz).trans_lt (by linarith only [hε1]))).inclusion M_incl)
     (hDualSpec :
@@ -974,14 +974,14 @@ theorem room_subBall_transport_pack_of_trace
     (hImm : ∀ x ∈ O_big, Function.Injective (fderiv ℝ (site.G ∘ ((site.chart i).symm : E n → M)) x))
     (R₀ R_B F₀ E₁ : ℝ)
     (hGeoHist : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
-      R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big O_big b b (S_ord + 2 + Q_quad) cG G₀ R₀ R_B F₀ E₁)
-    (hHessHist : ForcingJet (S_ord + 2 + Q_quad) b O_big O_big
+      R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big O_big b b (S_ord + 2 + Q_data) cG G₀ R₀ R_B F₀ E₁)
+    (hHessHist : ForcingJet (S_ord + 2 + Q_data) b O_big O_big
       (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
     (hGeoHom : PhysicalSourceRowGeometry j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M))
-      R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big O_big b b (Q_ord + Q_quad) cG G₀ R₀ R_B F₀ E₁)
-    (hHessHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
+      R.normal.frame (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) O_big O_big b b (Q_ord + Q_data) cG G₀ R₀ R_B F₀ E₁)
+    (hHessHom : ForcingJet (Q_ord + Q_data) b O_big O_big
       (ShapeResponse.rawHessian (site.G ∘ ((site.chart i).symm : E n → M))) H₀)
-    (hSynHom : ForcingJet (Q_ord + Q_quad) b O_big O_big
+    (hSynHom : ForcingJet (Q_ord + Q_data) b O_big O_big
       (normalSynthesisMap j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) R.normal.frame
         (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n)))) E₀)
     (h ν : ℝ) (hh : h ∈ Ioc (0 : ℝ) 1) (hν : 0 ≤ ν)
@@ -1102,14 +1102,14 @@ theorem room_subBall_transport_pack_of_trace
             let ξ_q (q : E n × Ang) := (α₀ + L_α q.2) • src.chart (1, cell.angle (pt q))
             let hx_q (q : E n × Ang) : HessVec n × StrongDual ℝ (E n) :=
               (WithLp.toLp 2 (fun rc : Fin n × Fin n => H_q q rc.1 rc.2), ξ_q q)
-            (ContDiffOn ℝ ∞ hx_q Ω_u ∧ JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u hx_q L_hx ∧
-              ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
+            (ContDiffOn ℝ ∞ hx_q Ω_u ∧ JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u hx_q L_hx ∧
+              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
             (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.right (pt q) a) Ω_u ∧
-              JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.right (pt q) a) L_hx ∧
-              ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.right (pt q') a) q‖ ≤ L_slow * gap) ∧
+              JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.right (pt q) a) L_hx ∧
+              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.right (pt q') a) q‖ ≤ L_slow * gap) ∧
             (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.left (pt q) a) Ω_u ∧
-              JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
-              ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap))
+              JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
+              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap))
     (hCbkCol :
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
         let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
@@ -1160,20 +1160,20 @@ theorem room_subBall_transport_pack_of_trace
         ξ (c₀ + (b : ℝ) • q.1, q.2)) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ) →
       ContDiffOn ℝ ∞ (fun q : E n × Ang => (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
         ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-      JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+      JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
          ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
-      (∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u,
+      (∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
         ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q'.1, q'.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q'.1, q'.2))) q‖ ≤ L_slow * gap) →
       (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u,
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
           ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => bRight (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
       (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u,
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
           ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
       let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
         (closure O_eta) hCompClEta hClEtaBig
@@ -1210,7 +1210,7 @@ theorem room_subBall_transport_pack_of_trace
         (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ 3 * S_ord) ∧
         ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-          JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
             (fun q : E n × Ang =>
               polyCutVec (3 * S_ord) ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩)
                 (c₀ + (b : ℝ) • q.1, q.2) l))
@@ -1247,13 +1247,13 @@ theorem room_subBall_transport_pack_of_trace
         ContDiffOn ℝ ∞ (fun q : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
         (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ D₀) →
         (∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-          JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
             (fun q : E n × Ang =>
               polyCutVec D₀ ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l))
             (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val))) →
@@ -1717,7 +1717,7 @@ theorem room_subBall_transport_pack_of_trace
         exact ⟨hα.1, hα.2.trans (add_le_add_left (hRadLe j_r) 1)⟩)
     let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig hObigDom (closure O_eta) hCompClEta hClEtaBig
     exact room_sheet_homotopy_and_projection (Module.finBasis ℝ (StressCoordinateModel n)) j₀
-      (registeredStressCoordinateMetric n) hDimS S_ord Q_ord Q_quad J_max m_proj N_cut
+      (registeredStressCoordinateMetric n) hDimS S_ord Q_ord Q_quad Q_data J_max m_proj N_cut
       χ compactχ smoothχ plateauχ ((n : ℝ) * M_H_mat) c_pd M_ξ M_ll L_hx L_slow M_P M_dP M_incl C_ratio cG G₀ H₀ E₀
       c_intr c_U B_η B_g B_σ C_hist M_c_box L_q M_room R_pad C_env E_str hc hcIntr hMll hMP0 hMincl0 hChist1
       K_reader R_row₂ hKreader hRrow P₁_dual C₀_seg site i hm hm1 D_Obig R.tensor_eq b d w_big hb1 hdb hbw

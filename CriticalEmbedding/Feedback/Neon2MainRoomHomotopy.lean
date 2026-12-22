@@ -300,7 +300,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
     [NormedAddCommGroup Ang] [NormedSpace ℝ Ang] [FiniteDimensional ℝ Ang]
     (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
-    (S_ord Q_ord J_max Q_quad : ℕ) (hJQ : J_max + 1 ≤ Q_quad)
+    (S_ord Q_ord J_max Q_quad : ℕ)
     (M_H c_pd M_ξ L_hx C_hist B_η B_g B_σ : ℝ)
     (hMH : 0 ≤ M_H) (hc : 0 < c_pd) (hMξ : 0 ≤ M_ξ) (hLhx : 1 ≤ L_hx) (hChist : 1 ≤ C_hist)
     (hBη : 0 ≤ B_η) (hBg : 0 ≤ B_g) (hBσ : 0 ≤ B_σ)
@@ -311,6 +311,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
     let cap := n * (D₀ + 1)
     let Uidx := Fin (S_ord + 1) × Fin 3
     let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
+    let Q_data := max (J_max + 1) Q_quad
     ∃ M_c_box L_q M_room : ℝ, 0 ≤ M_c_box ∧ 1 ≤ L_q ∧ 0 ≤ M_room ∧
       let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
         (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc
@@ -322,9 +323,9 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         (hOOeta : O ⊆ O_eta) (hClEtaBig : closure O_eta ⊆ O_big) (hCompClEta : IsCompact (closure O_eta))
         (z₀ : E n) (hz₀ : z₀ ∈ O_eta),
       ∀ R₀ R_B F₀ E₁ : ℝ,
-        PhysicalSourceRowGeometry j μ «G» frame strength O_big O_big b b (Q_ord + Q_quad) cG G₀ R₀ R_B F₀ E₁ →
-      ForcingJet (Q_ord + Q_quad) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
-      ForcingJet (Q_ord + Q_quad) b O_big O_big (normalSynthesisMap j μ «G» frame strength) E₀ →
+        PhysicalSourceRowGeometry j μ «G» frame strength O_big O_big b b (Q_ord + Q_data) cG G₀ R₀ R_B F₀ E₁ →
+      ForcingJet (Q_ord + Q_data) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
+      ForcingJet (Q_ord + Q_data) b O_big O_big (normalSynthesisMap j μ «G» frame strength) E₀ →
       ∀ (Ω_ang K_ang : Set Ang), IsOpen Ω_ang → IsCompact K_ang → K_ang ⊆ Ω_ang →
       ∀ (p₀ : Ang), p₀ ∈ K_ang →
       ∀ (c₀ : E n) (h ν : ℝ), h ∈ Ioc (0 : ℝ) 1 → 0 ≤ ν →
@@ -348,13 +349,13 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       ContDiffOn ℝ ∞ (fun q : E n × Ang =>
         (WithLp.toLp 2 (fun idx : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) idx.1 idx.2),
          ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-      JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+      JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
         (WithLp.toLp 2 (fun idx : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) idx.1 idx.2),
          ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
       (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ i : Fin n,
         ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) i).totalDegree ≤ D₀) →
       (∀ t : Fin (S_ord + 1), ∀ i : Fin n,
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
           (fun q : E n × Ang =>
             polyCutVec D₀ ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) i))
           (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val))) →
@@ -381,9 +382,9 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
                   χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
             ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) := by
   classical
-  intro D₀ cap Uidx Slot
+  intro D₀ cap Uidx Slot Q_data
   obtain ⟨C_tc, hCtc0, hTcSpec⟩ := exists_markedReceiverRow_taylorCoeff_jet_bound (Ang := Ang)
-    basis j D₀ Q_ord Q_quad M_H c_pd M_ξ L_hx hc hLhx cG G₀ H₀ E₀ hcG hG₀ hH₀ hE₀
+    basis j D₀ Q_ord Q_data M_H c_pd M_ξ L_hx hc hLhx cG G₀ H₀ E₀ hcG hG₀ hH₀ hE₀
   let M_c_box : ℝ := C_tc * C_hist
   have hMc0 : 0 ≤ M_c_box := mul_nonneg hCtc0 (zero_le_one.trans hChist)
   let L_loc : ℝ := max 1 (max L_hx (((2 + Q_ord + S_ord : ℕ) : ℝ) * M_c_box))
@@ -454,7 +455,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       EuclideanSpace.basisFun_apply]
   have hSlotCoeffJet (u : Slot) (ri : Bool) :
       let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
-      JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+      JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => (b : ℝ) ^ v.1.2.val •
           (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
             channelRead ri (nativeTaylorCoefficient Q_ord cap rows Prod.fst (c₀ + (b : ℝ) • q.1, q.2) v a)) :
@@ -567,9 +568,9 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
     · funext u; rw [hW]; exact hPart false u
     · funext u; rw [hW]; exact hPart true u
   have hQlocUnitJet (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
-      JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+      JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => q_local s q.2 (c₀ + (b : ℝ) • q.1)) L_loc := by
-    have hHX' : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+    have hHX' : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => (WithLp.toLp 2 (fun rc => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
           ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx :=
       ⟨hHXJet.1.mono hΩu'Sub, hHXJet.2.1, fun k hk q hq => hHXJet.2.2 k hk q (hΩu'Sub hq)⟩
@@ -578,13 +579,13 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       have h1 : M_c_box ≤ ((2 + Q_ord + S_ord : ℕ) : ℝ) * M_c_box :=
         le_mul_of_one_le_left hMc0 (by exact_mod_cast (show 1 ≤ 2 + Q_ord + S_ord by omega))
       exact h1.trans ((le_max_right _ _).trans (le_max_right _ _))
-    have hWd : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ => s * (d : ℝ)) L_loc :=
+    have hWd : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ => s * (d : ℝ)) L_loc :=
       jetBudget_const _ (by
         rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg hs.1 d.property.le)]
         exact (mul_le_one₀ hs.2 d.property.le hd1).trans hLloc1)
-    have hWt : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ => (1 : ℝ)) L_loc :=
+    have hWt : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ => (1 : ℝ)) L_loc :=
       jetBudget_const _ (by simpa only [norm_one] using hLloc1)
-    have hFr : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+    have hFr : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => (InnerProductSpace.toDual ℝ (E n)).symm (ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc := by
       let L_fr : HessVec n × StrongDual ℝ (E n) →L[ℝ] E n :=
         (InnerProductSpace.toDual ℝ (E n)).symm.toContinuousLinearMap.comp (ContinuousLinearMap.snd ℝ _ _)
@@ -594,19 +595,19 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         rw [LinearIsometryEquiv.norm_map]; exact norm_snd_le p
       exact jetBudget_increase (jetBudget_clm opΩu' Subset.rfl L_fr hHX')
         (((mul_le_mul_of_nonneg_right hLfr (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
-    have hDp : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+    have hDp : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => hessPartCLM Complex.imCLM hImNorm
           (WithLp.toLp 2 (fun rc => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
       jetBudget_increase (jetBudget_clm opΩu' Subset.rfl (hessPartCLM Complex.imCLM hImNorm) hHX')
         (((mul_le_mul_of_nonneg_right (hHessPartNorm _ _) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
-    have hCh : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+    have hCh : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => hessPartCLM Complex.reCLM hReNorm
           (WithLp.toLp 2 (fun rc => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
       jetBudget_increase (jetBudget_clm opΩu' Subset.rfl (hessPartCLM Complex.reCLM hReNorm) hHX')
         (((mul_le_mul_of_nonneg_right (hHessPartNorm _ _) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
     have hCoeff (ri : Bool) (u : Slot) :
         let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
           (fun q : E n × Ang => (s ^ slotM u * slotAlpha u) • ((b : ℝ) ^ v.1.2.val •
             (WithLp.toLp 2 (fun a => channelRead ri (nativeTaylorCoefficient Q_ord cap rows Prod.fst (c₀ + (b : ℝ) • q.1, q.2) v a)) :
               E (criticalDim n)))) L_loc := by
@@ -626,21 +627,21 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       hWd hWt hFr hDp hCh (hCoeff false) (hCoeff true)
     exact jetBudget_congr opΩu' Subset.rfl hTot fun q hq => (hQlocFormula s _ hq.1 _ hq.2).symm
   have hQlocDerivJet (s : ℝ) (hs : s ∈ Icc (0 : ℝ) 1) :
-      JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+      JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => deriv (fun r => q_local r q.2 (c₀ + (b : ℝ) • q.1)) s) (L_loc * θ_tr) := by
     have hLθ0 : 0 ≤ L_loc * θ_tr := mul_nonneg (zero_le_one.trans hLloc1) hθ0
     have hdθ : (d : ℝ) ≤ θ_tr :=
       ((le_div_iff₀ b.property).mpr (mul_le_of_le_one_right d.property.le hb1)).trans (le_mul_of_one_le_right hdb0 hGap1)
-    have hWdD : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ => (d : ℝ)) (L_loc * θ_tr) :=
+    have hWdD : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ => (d : ℝ)) (L_loc * θ_tr) :=
       jetBudget_const _ (by
         rw [Real.norm_eq_abs, abs_of_pos d.property]
         exact hdθ.trans (le_mul_of_one_le_left hθ0 hLloc1))
     have hZero {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] :
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ : E n × Ang => (0 : V)) (L_loc * θ_tr) :=
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u' (fun _ : E n × Ang => (0 : V)) (L_loc * θ_tr) :=
       jetBudget_const 0 (by simpa only [norm_zero] using hLθ0)
     have hCoeffD (ri : Bool) (u : Slot) :
         let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u' Ω_u'
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
           (fun q : E n × Ang => (((slotM u : ℝ) * s ^ (slotM u - 1)) * slotAlpha u) • ((b : ℝ) ^ v.1.2.val •
             (WithLp.toLp 2 (fun a => channelRead ri (nativeTaylorCoefficient Q_ord cap rows Prod.fst (c₀ + (b : ℝ) • q.1, q.2) v a)) :
               E (criticalDim n)))) (L_loc * θ_tr) := by
@@ -806,8 +807,8 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         fun z : E n => deriv (fun r => q_local r p (c₀ + (b : ℝ) • ((b : ℝ)⁻¹ • (z - c₀)))) s := by
       funext z; simp only [smul_smul, mul_inv_cancel₀ b.property.ne', one_smul, add_sub_cancel]
     rw [hEq1, hEq2]
-    exact ⟨unit_jetBudget_to_spatial_weightedJetBound hJQ opOeta opAng' (hQlocUnitJet s hs) (hKang' hp),
-      unit_jetBudget_to_spatial_weightedJetBound (Nat.le_of_succ_le hJQ) opOeta opAng' (hQlocDerivJet s hs) (hKang' hp)⟩
+    exact ⟨unit_jetBudget_to_spatial_weightedJetBound (le_max_left (J_max + 1) Q_quad) opOeta opAng' (hQlocUnitJet s hs) (hKang' hp),
+      unit_jetBudget_to_spatial_weightedJetBound (Nat.le_of_succ_le (le_max_left (J_max + 1) Q_quad)) opOeta opAng' (hQlocDerivJet s hs) (hKang' hp)⟩
   have hQlocJoint (p : Ang) (hp : p ∈ K_ang) (u : E n) (hu : c₀ + (b : ℝ) • u ∈ O) (q : ℕ) (hq : q ≤ Q_quad) :
       ‖iteratedFDeriv ℝ q (fun trip : Ang × E n => q_local 1 trip.1 (c₀ + (b : ℝ) • trip.2)) (p, u)‖ ≤ L_loc := by
     let swapCLM : Ang × E n →L[ℝ] E n × Ang :=
@@ -817,8 +818,9 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       rw [one_mul]; change max ‖t.2‖ ‖t.1‖ ≤ max ‖t.1‖ ‖t.2‖; exact max_comm _ _
     have h1 := hQlocUnitJet 1 ⟨zero_le_one, le_rfl⟩
     have hMem : (u, p) ∈ Ω_u' := ⟨hOOeta hu, hKang' hp⟩
+    have hqData : q ≤ Q_data := hq.trans (le_max_right (J_max + 1) Q_quad)
     have hAt : ContDiffAt ℝ q (fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) (swapCLM (p, u)) :=
-      (h1.1.contDiffAt (opΩu'.mem_nhds hMem)).of_le (by exact_mod_cast hq)
+      (h1.1.contDiffAt (opΩu'.mem_nhds hMem)).of_le (by exact_mod_cast hqData)
     change ‖iteratedFDeriv ℝ q ((fun q' : E n × Ang => q_local 1 q'.2 (c₀ + (b : ℝ) • q'.1)) ∘ swapCLM) (p, u)‖ ≤ L_loc
     rw [swapCLM.iteratedFDeriv_comp_right hAt (p, u) (i := q)]
     have hOp := ContinuousMultilinearMap.norm_compContinuousLinearMap_le
@@ -826,7 +828,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       (fun _ : Fin q => swapCLM)
     have hP : (∏ _i : Fin q, ‖swapCLM‖) ≤ 1 :=
       Finset.prod_le_one (fun _ _ => norm_nonneg _) (fun _ _ => hSwapNorm)
-    have hBd := h1.2.2 q hq (u, p) hMem
+    have hBd := h1.2.2 q hqData (u, p) hMem
     rw [one_pow, one_mul] at hBd
     exact (hOp.trans ((mul_le_mul_of_nonneg_left hP (norm_nonneg _)).trans_eq (mul_one _))).trans hBd
   exact hPathSpec opAng' ckAng hKang' opO opOeta hOOeta (hKang' hp₀) hz₀ c₀ b d h ν θ_tr hh hν hθ0
