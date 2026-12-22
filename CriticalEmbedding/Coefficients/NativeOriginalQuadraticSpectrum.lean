@@ -113,14 +113,16 @@ local notation "Angles" => Torus (n/20)
 @[instance_reducible] def ordinaryPhysicalCotangentNorm (x : M) :
     NormedAddCommGroup (TangentSpace IM x →L[ℝ] ℝ) :=
   inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] ℝ))
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
 @[instance_reducible] def ordinaryPhysicalCotangentSpace (x : M) :
     NormedSpace ℝ (TangentSpace IM x →L[ℝ] ℝ) :=
   inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))
+attribute [local instance 2500] ordinaryPhysicalCotangentSpace
+set_option linter.defProp false in
 @[instance_reducible] def ordinaryPhysicalCotangentFinite (x : M) :
     FiniteDimensional ℝ (TangentSpace IM x →L[ℝ] ℝ) :=
   inferInstanceAs (FiniteDimensional ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))
-attribute [local instance 2500] ordinaryPhysicalCotangentNorm
-  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
+attribute [local instance 2500] ordinaryPhysicalCotangentFinite
 
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
@@ -298,7 +300,9 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryQuadraticReserveAt w hx j names (normal w.1.2) (basis w.1.2) := by
   classical
-  refine physicalQuadraticHost_upgrade (L.original_host_of_schur w hw hx j schur)
+  have hhost := L.original_host_of_schur w hw hx j schur
+  unfold MaterialKernelPatch.RawSignedProgram.originalHostAt at hhost
+  refine physicalQuadraticHost_upgrade hhost
     (nat₂ := Native w hx) (sq₂ := fun y t => originalSquare (I := IM) (k₀ w).1 y t.val)
     (fun y => congrArg (originalSquare (I := IM) (k₀ w).1 y)
       (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm _))
@@ -322,10 +326,11 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winn
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinaryQuadraticSpectrumAt w hx j names (normal w.1.2) (basis w.1.2) :=
-  exists2_and8_map_last
-    (L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good)
-    fun _ _ branch => L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) _ branch
+    L.ordinaryQuadraticSpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
+  have hres := L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
+  unfold MaterialKernelPatch.RawSignedProgram.ordinaryQuadraticReserveAt at hres
+  exact exists2_and8_map_last hres fun _ _ branch =>
+    L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) _ branch
 
 end Program
 end MaterialPatchProofs

@@ -187,16 +187,16 @@ theorem MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.movingOrdinaryQuadraticReserveAt w hx j names (normal w.1.2) (basis w.1.2) := by
   let σ := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
-  exact exists2_and8_map_last
-    (L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good)
-    fun _ _ branch =>
-      L.ordinaryReserveWhere_map_and_moving w hx j names (normal w.1.2) (basis w.1.2) branch
-        fun v _ normalized positive regular =>
-          P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
-            (L.u j w + (v : Cov)) σ sign normalized Tang inf_le_right regular
-            ((congrArg (fun t => 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
-              ((AtCot w hx) (L.u j w + (v : Cov))) t)
-              (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ)).mpr positive)
+  have hres := L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
+  unfold MaterialKernelPatch.RawSignedProgram.ordinaryQuadraticReserveAt at hres
+  exact exists2_and8_map_last hres fun _ _ branch =>
+    L.ordinaryReserveWhere_map_and_moving w hx j names (normal w.1.2) (basis w.1.2) branch
+      fun v _ normalized positive regular =>
+        P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
+          (L.u j w + (v : Cov)) σ sign normalized Tang inf_le_right regular
+          ((congrArg (fun t => 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
+            ((AtCot w hx) (L.u j w + (v : Cov))) t)
+            (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ)).mpr positive)
 
 end Program
 end MaterialPatchProofs

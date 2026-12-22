@@ -175,9 +175,9 @@ theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_gro
                 ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)) sign ∧
               P.originalMovingRows b w.1 hx imm y ξ r l) α := by
   intro u ordinary
-  exact exists2_and8_elim_open_last
-    (L.moving_quadratic_reserve_of_winning_group w hw hx j width spray hflag hsite hf names normal basis schur good)
-    fun gauge U _ _ branch => by
+  have hres := L.moving_quadratic_reserve_of_winning_group w hw hx j width spray hflag hsite hf names normal basis schur good
+  unfold MaterialKernelPatch.RawSignedProgram.movingOrdinaryQuadraticReserveAt at hres
+  exact exists2_and8_elim_open_last hres fun gauge U _ _ branch => by
       obtain ⟨ψ,r,l,d₂,hd₂,hres⟩ :=
         L.ordinaryReserveWhere_extract_moving_rows w hx j names (normal w.1.2) (basis w.1.2) branch
           (fun ψ r l y regular ref =>
