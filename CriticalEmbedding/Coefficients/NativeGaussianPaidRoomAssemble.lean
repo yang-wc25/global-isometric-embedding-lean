@@ -1,74 +1,5 @@
-import Lean
 import CriticalEmbedding.Coefficients.NativeOriginalGroupNorms
 import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
-
-open Lean Meta Elab Tactic in
-private def headTag (e : Expr) : String :=
-  match e.consumeMData.getAppFn.consumeMData with
-  | .const n _ => s!"{n}[{e.consumeMData.getAppNumArgs}]"
-  | .fvar _ => s!"fvar[{e.consumeMData.getAppNumArgs}]"
-  | .lam n _ _ _ => s!"lam({n})[{e.consumeMData.getAppNumArgs}]"
-  | .forallE n _ _ _ => s!"pi({n})[{e.consumeMData.getAppNumArgs}]"
-  | _ => "other"
-
-open Lean Meta Elab Tactic in
-private def runBoundedDefEq (label : String) (a b : Expr) : MetaM Unit := do
-  if a == b then
-    logInfo m!"CHECK {label}: SYNTACTIC_EQ {headTag a}"
-    return
-  logInfo m!"START {label}: L={headTag a} R={headTag b}"
-  let t0 ← IO.monoMsNow
-  let h0 ← IO.getNumHeartbeats
-  let ok ← withoutModifyingState do
-    withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 1000000 }) do
-      withTransparency .all do
-        isDefEq a b
-  let t1 ← IO.monoMsNow
-  let h1 ← IO.getNumHeartbeats
-  logInfo m!"DONE {label}: ok={ok} ({(h1 - h0) / 1000} khb, {t1 - t0} ms)"
-
-open Lean Meta Elab Tactic in
-elab "diag_apply_match " lbl:str t:tactic : tactic => do
-  let s := lbl.getString
-  let t0 ← IO.monoMsNow
-  let g0 ← getMainGoal
-  let origTy ← g0.withContext do instantiateMVars (← g0.getType)
-  evalTactic t
-  let t1 ← IO.monoMsNow
-  logInfo m!"AFTER_REFINE {s}: {t1 - t0} ms"
-  g0.withContext do
-    let val ← instantiateMVars (mkMVar g0)
-    let valTy ← inferType val
-    let oArgs := origTy.consumeMData.getAppArgs
-    let vArgs := valTy.consumeMData.getAppArgs
-    runBoundedDefEq (s ++ ".LHS.ty") vArgs[0]! oArgs[0]!
-    runBoundedDefEq (s ++ ".LHS.val") vArgs[1]! oArgs[1]!
-    runBoundedDefEq (s ++ ".RHS.ty") vArgs[2]! oArgs[2]!
-    runBoundedDefEq (s ++ ".RHS.val") vArgs[3]! oArgs[3]!
-
-open Lean Meta Elab Tactic in
-elab "diag_goals" : tactic => do
-  let gs ← getGoals
-  logInfo m!"DIAG_GOALS count={gs.length}"
-  let mut idx := 0
-  for g in gs do
-    let tag ← g.getTag
-    let name := s!"g{idx}:{tag}"
-    g.withContext do
-      let ty ← instantiateMVars (← g.getType)
-      let ty := ty.consumeMData
-      if ty.isAppOfArity ``Eq 3 then
-        let args := ty.getAppArgs
-        runBoundedDefEq name args[1]! args[2]!
-      else if ty.isAppOfArity ``HEq 4 then
-        let args := ty.getAppArgs
-        runBoundedDefEq (name ++ ".val") args[1]! args[3]!
-        runBoundedDefEq (name ++ ".ty") args[0]! args[2]!
-      else
-        logInfo m!"CHECK {name}: OTHER {headTag ty}"
-    idx := idx + 1
-  setGoals []
-  throwError "DIAG_7_DONE"
 
 /-! Combine `L.compact_original_group_norms`, pointwise Schur surjectivity, and the
 structured-target success ball into `L.gaussianCoreReadings` using `.choose`/`.choose_spec`
@@ -107,14 +38,6 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
-private theorem apply_dep_heq.{u, v, w}
-    {α : Type u} {P : α → Prop} {β : Type v} {γ : α → Type w}
-    (F : ∀ p, P p → β → γ p)
-    {p₁ p₂ : α} (hp : p₁ = p₂) {h₁ : P p₁} {h₂ : P p₂}
-    {x₁ x₂ : β} (hx : HEq x₁ x₂) :
-    HEq (F p₁ h₁ x₁) (F p₂ h₂ x₂) := by
-  subst hp; cases eq_of_heq hx; rfl
-
 private theorem prod_fst_heq.{u, v} {α : Type u} {β₁ β₂ : Type v} (hβ : β₁ = β₂)
     (w₁ : α × β₁) (w₂ : α × β₂) (hw : HEq w₁ w₂) : w₁.1 = w₂.1 := by
   subst hβ; cases eq_of_heq hw; rfl
@@ -127,12 +50,40 @@ private theorem cubicCoords_eq_of_group {Y : Type*}
     @CubicKernelCoordinates Y G₁ M₁ = @CubicKernelCoordinates Y G₂ M₂ := by
   subst hG; cases eq_of_heq hM; rfl
 
+private theorem mem_pred_heq.{u, v} {α₁ α₂ : Type u} {γ₁ γ₂ : Type v}
+    {inst₁ : Membership α₁ γ₁} {inst₂ : Membership α₂ γ₂} {s₁ : γ₁} {s₂ : γ₂}
+    (hα : α₁ = α₂) (hγ : γ₁ = γ₂) (hinst : HEq inst₁ inst₂) (hs : HEq s₁ s₂) :
+    HEq (fun x : α₁ => @Membership.mem α₁ γ₁ inst₁ s₁ x)
+        (fun x : α₂ => @Membership.mem α₂ γ₂ inst₂ s₂ x) := by
+  subst hα; subst hγ; cases eq_of_heq hinst; cases eq_of_heq hs; rfl
+
+private theorem subtype_val_heq.{u} {α₁ α₂ : Type u} {P₁ : α₁ → Prop} {P₂ : α₂ → Prop}
+    {a₁ : Subtype P₁} {a₂ : Subtype P₂}
+    (hα : α₁ = α₂) (hP : HEq P₁ P₂) (ha : HEq a₁ a₂) :
+    HEq a₁.val a₂.val := by
+  subst hα; cases eq_of_heq hP; cases eq_of_heq ha; rfl
+
 private theorem subtype_eq_of_mem.{u, v} {α₁ α₂ : Type u} {γ₁ γ₂ : Type v}
     {inst₁ : Membership α₁ γ₁} {inst₂ : Membership α₂ γ₂} {s₁ : γ₁} {s₂ : γ₂}
     (hα : α₁ = α₂) (hγ : γ₁ = γ₂) (hinst : HEq inst₁ inst₂) (hs : HEq s₁ s₂) :
     Subtype (fun x : α₁ => @Membership.mem α₁ γ₁ inst₁ s₁ x) =
     Subtype (fun x : α₂ => @Membership.mem α₂ γ₂ inst₂ s₂ x) := by
   subst hα; subst hγ; cases eq_of_heq hinst; cases eq_of_heq hs; rfl
+
+private theorem linearEquiv_app3_coe_heq.{u, v, w, uA, uB}
+    {α : Type u} {β : Type v} {P : α → β → Prop} {γ : Sort w}
+    {A : ∀ a b, P a b → γ → Type uA} {B : ∀ a b, P a b → γ → Type uB}
+    {MA : ∀ a b h c, AddCommMonoid (A a b h c)}
+    {MB : ∀ a b h c, AddCommMonoid (B a b h c)}
+    {ModA : ∀ a b h c, @Module ℝ (A a b h c) _ (MA a b h c)}
+    {ModB : ∀ a b h c, @Module ℝ (B a b h c) _ (MB a b h c)}
+    (f : ∀ a b (h : P a b) (c : γ), @LinearEquiv ℝ ℝ _ _ (RingHom.id ℝ) (RingHom.id ℝ) _ _
+      (A a b h c) (B a b h c) (MA a b h c) (MB a b h c) (ModA a b h c) (ModB a b h c))
+    {a₁ a₂ : α} {b₁ b₂ : β} {h₁ : P a₁ b₁} {h₂ : P a₂ b₂} {c : γ}
+    {x₁ : A a₁ b₁ h₁ c} {x₂ : A a₂ b₂ h₂ c}
+    (ha : a₁ = a₂) (hb : b₁ = b₂) (hx : HEq x₁ x₂) :
+    HEq (f a₁ b₁ h₁ c x₁) (f a₂ b₂ h₂ c x₂) := by
+  subst ha; subst hb; cases eq_of_heq hx; rfl
 
 private theorem submodule_module_heq.{u} {M₁ M₂ : Type u}
     {sr₁ sr₂ : Semiring ℝ}
@@ -319,20 +270,19 @@ theorem paid_room_core_from_group_norms
       have hsrc := sp.2.1 t ht
       refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
       intro i
-      diag_apply_match "apply_dep"
-        (refine apply_dep_heq
-          (fun (p : Parameter × ChartSpace) (h : p ∈ P.rawSource) (x : (Cmp P q a ha imm).ker) =>
-            (P.nativeStressAtMark b p.1 p.2 h imm
-              (P.varyingStressEquiv b q a ha p.1 p.2 h imm x)).val)
-          (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl) ?_)
-      diag_apply_match "cubicSymm"
-        (refine cubicSymm_from_submodule
-          (subtype_eq_of_mem ?hmα ?hmγ ?hminst ?hms)
-          ?hG
-          (submodule_module_heq ?hmodM ?hmodSR ?hmodAM ?hmodMod ?hmodS)
-          ?hS
-          ?hx)
-      diag_goals,
+      refine subtype_val_heq rfl (mem_pred_heq rfl rfl HEq.rfl HEq.rfl) ?_
+      refine linearEquiv_app3_coe_heq (P.nativeStressAtMark b)
+        (congrArg Prod.fst (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl))
+        (congrArg Prod.snd (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)) ?_
+      refine linearEquiv_app3_coe_heq (P.varyingStressEquiv b q a ha)
+        (congrArg Prod.fst (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl))
+        (congrArg Prod.snd (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl)) ?_
+      refine cubicSymm_from_submodule
+        (subtype_eq_of_mem rfl rfl HEq.rfl HEq.rfl)
+        HEq.rfl
+        (submodule_module_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl)
+        HEq.rfl
+        HEq.rfl,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
