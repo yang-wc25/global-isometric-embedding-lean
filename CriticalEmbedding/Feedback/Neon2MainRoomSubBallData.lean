@@ -722,13 +722,6 @@ theorem room_subBall_raw_and_cone
         (w_big : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun x => (raw_sub x).1 j) z‖ ≤ B_raw_col := by
       rw [compact_parameter_integral_jet μ (W_j j) (hOpenWj j) O opO (colFn j) (hColSm j)
         (keyParam j) (hKeyCont j) (hColIn j) k hz]
-      have hInt : Integrable (fun θ => ‖iteratedFDeriv ℝ k (fun x => colFn j (keyParam j θ, x)) z‖) μ := by
-        have hC := ((compactParameterObservation (W_j j) (hOpenWj j) O opO (colFn j) (hColSm j)
-          (keyParam j) (hKeyCont j) (hColIn j) k).joint k le_rfl).comp
-          ((continuous_const (y := z)).prodMk continuous_id).continuousOn
-          (fun θ _ => ⟨hz, mem_univ θ⟩)
-        exact (continuous_iff_continuousOn_univ.mpr hC).norm.integrable_of_hasCompactSupport
-          (HasCompactSupport.of_compactSpace _)
       have hPt (θ : radialMomentBody arity) :
           ‖iteratedFDeriv ℝ k (fun x => colFn j (keyParam j θ, x)) z‖ ≤ B_raw_col / (w_big : ℝ) ^ k :=
         (le_div_iff₀' (pow_pos w_big.property k)).mpr ((hColJet j θ).2 k hkN z hz)
