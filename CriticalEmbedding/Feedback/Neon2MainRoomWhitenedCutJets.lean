@@ -368,10 +368,11 @@ private def envelopePhaseCLM (d : ℕ) (i : Fin n) :
             (∑ r : Fin n, polyMulBilin 1 d
               (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H₂ (i, r)) * X r)) (v a))
         rw [← map_add, ← Finset.sum_add_distrib]
-        congr 1
+        refine congrArg (cutEmbed (show 1 + d ≤ d + 1 by omega)) ?_
         refine Finset.sum_congr rfl fun r _ => ?_
         rw [← ContinuousLinearMap.add_apply, ← map_add]
-        congr 1; ext e'; simp [mul_add, add_mul, polyCutVec_add]
+        refine congrArg (fun p => polyMulBilin 1 d p (v a)) ?_
+        ext e'; simp [mul_add, add_mul, polyCutVec_add]
       map_smul' := fun c H => by
         apply ContinuousLinearMap.ext; intro v; funext a
         change cutEmbed (show 1 + d ≤ d + 1 by omega)
@@ -381,10 +382,11 @@ private def envelopePhaseCLM (d : ℕ) (i : Fin n) :
             (∑ r : Fin n, polyMulBilin 1 d
               (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H (i, r)) * X r)) (v a))
         rw [← map_smul, Finset.smul_sum]
-        congr 1
+        refine congrArg (cutEmbed (show 1 + d ≤ d + 1 by omega)) ?_
         refine Finset.sum_congr rfl fun r _ => ?_
         rw [← ContinuousLinearMap.smul_apply, ← map_smul]
-        congr 1; ext e'
+        refine congrArg (fun p => polyMulBilin 1 d p (v a)) ?_
+        ext e'
         simp only [polyCutVec_apply, PiLp.smul_apply, Complex.real_smul]
         have hEq : C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * ((c : ℂ) * H (i, r))) * X r =
             C (c : ℂ) * (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H (i, r)) * X r) := by
@@ -438,7 +440,12 @@ private lemma envelopeCutOp_apply {d : ℕ} (i : Fin n) (H : Matrix (Fin n) (Fin
       exact (totalDegree_mul _ _).trans (Nat.add_le_add h1' (hf a))
     rw [hSumEq, cutEmbed_polyCutVec _ hTotDeg]
   unfold envelopeCutOp
-  change (Real.sqrt (2 * (1 : ℝ)) : ℂ) • _ + _ = _
+  change (Real.sqrt (2 * (1 : ℝ)) : ℂ) •
+      (cutEmbed (show 1 + d ≤ d + 1 by omega) (polyPderivIntoCLM d i (polyCutVec d (f a)))) +
+    cutEmbed (show 1 + d ≤ d + 1 by omega)
+      (∑ r : Fin n, polyMulBilin 1 d
+        (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H i r) * X r)) (polyCutVec d (f a))) =
+    polyCutVec (d + 1) (envelopeRow 1 H i (f a))
   rw [h1, h2, ← polyCutVec_add]
   rfl
 
@@ -524,12 +531,17 @@ private lemma continuousMultilinear_apply_sum_fin_clean {m : ℕ} {V W : Type*}
         · by_cases hEq : l = iK
           · subst hEq
             simp only [iK, lt_self_iff_false, ↓reduceDIte, Nat.lt_succ_self, Function.update_self]
-            congr 1; exact Fin.snoc_last r w
+            congr 1
+            change Fin.snoc (α := fun _ => Fin n) w r (Fin.last k) = r
+            rw [Fin.snoc_last]
           · have hNe : l.val ≠ k := fun h => hEq (Fin.ext h)
             have hNot1 : ¬ l.val < k + 1 := by omega
             simp [hlt, hNot1, Function.update_of_ne hEq]
       dsimp only [eSnoc, Equiv.coe_fn_mk]
-      change (∏ j : Fin (k + 1), c ⟨j.val, by omega⟩ (wSnoc j)) • _ = _
+      change ((c iK r * ∏ j : Fin k, c ⟨j.val, by omega⟩ (w j)) •
+          M (fun l : Fin m => if h : l.val < k then v (w ⟨l.val, h⟩) else Function.update g iK (v r) l)) =
+        (∏ j : Fin (k + 1), c ⟨j.val, by omega⟩ (wSnoc j)) •
+          M (fun l : Fin m => if h : l.val < k + 1 then v (wSnoc ⟨l.val, h⟩) else g l)
       rw [hProd, hArg]
   have hFull := hGen m le_rfl (fun _ => 0)
   simpa only [Fin.is_lt, ↓reduceIte, ↓reduceDIte] using hFull

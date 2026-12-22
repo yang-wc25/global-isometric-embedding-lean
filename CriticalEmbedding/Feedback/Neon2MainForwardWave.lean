@@ -612,6 +612,17 @@ theorem universal_marked_material_buffer_jet_price_of_raw
               (roomLowerStressRead j (H_sym q) q.2 (fun l => if l = i then (cutSpaceEquiv n D₀ v).val else 0) s))
         map_add' := fun v₁ v₂ => by
           ext w
+          let L_ext : MvPolynomial (Fin n) ℂ →ₗ[ℝ] ℝ :=
+            (primaryQuadrature ri).toLinearMap.comp
+              (((MvPolynomial.lcoeff ℂ (boundedMomentExponent cap t)).comp
+                (roomRebaseLinear (D₀ + 1) (normalizedPhysicalMatrix (H_sym q)))).restrictScalars ℝ)
+          change L_ext (roomLowerStressRead j (H_sym q) q.2
+              (fun l => if l = i then (cutSpaceEquiv n D₀ (v₁ + v₂)).val else 0) s w) =
+            L_ext (roomLowerStressRead j (H_sym q) q.2
+              (fun l => if l = i then (cutSpaceEquiv n D₀ v₁).val else 0) s w) +
+            L_ext (roomLowerStressRead j (H_sym q) q.2
+              (fun l => if l = i then (cutSpaceEquiv n D₀ v₂).val else 0) s w)
+          rw [← map_add]; congr 1
           have hAddV : (cutSpaceEquiv n D₀ (v₁ + v₂)).val =
               (cutSpaceEquiv n D₀ v₁).val + (cutSpaceEquiv n D₀ v₂).val := by
             rw [map_add, Submodule.coe_add]
@@ -619,41 +630,61 @@ theorem universal_marked_material_buffer_jet_price_of_raw
               PrimaryGaussianTransport.envelopeRow m Hm l (p₁ + p₂) =
                 PrimaryGaussianTransport.envelopeRow m Hm l p₁ + PrimaryGaussianTransport.envelopeRow m Hm l p₂ := by
             simp only [PrimaryGaussianTransport.envelopeRow, map_add, mul_add]; ring
+          have hEnv0 (l : Fin n) : PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l 0 = 0 := by
+            simp [PrimaryGaussianTransport.envelopeRow]
+          let T₀ := physicalStressArrays j (fun _ : X => (0 : Y)) (fun _ (_ : Unit) => w) q.2
           fin_cases s
-          · simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
-              _root_.add_apply, roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_zero, hAddV,
-              mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_add, map_add]
-          · simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
-              _root_.add_apply, roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_one, Matrix.head_cons, hAddV]
-            have hEnv0 (l : Fin n) : PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l 0 = 0 := by
-              simp [PrimaryGaussianTransport.envelopeRow]
-            simp only [apply_ite (PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) _),
+          · change MvPolynomial.C Complex.I * ∑ x, MvPolynomial.C (T₀.carrier 0 () x) * (if x = i then (cutSpaceEquiv n D₀ (v₁ + v₂)).val else 0) =
+              MvPolynomial.C Complex.I * ∑ x, MvPolynomial.C (T₀.carrier 0 () x) * (if x = i then (cutSpaceEquiv n D₀ v₁).val else 0) +
+              MvPolynomial.C Complex.I * ∑ x, MvPolynomial.C (T₀.carrier 0 () x) * (if x = i then (cutSpaceEquiv n D₀ v₂).val else 0)
+            simp only [hAddV, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_add]
+          · change ∑ l, ∑ x, MvPolynomial.C (directionChange (nativeRoot (H_sym q)) (fun t => T₀.direction t 0) l () x) *
+                PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l (if x = i then (cutSpaceEquiv n D₀ (v₁ + v₂)).val else 0) =
+              ∑ l, ∑ x, MvPolynomial.C (directionChange (nativeRoot (H_sym q)) (fun t => T₀.direction t 0) l () x) *
+                PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l (if x = i then (cutSpaceEquiv n D₀ v₁).val else 0) +
+              ∑ l, ∑ x, MvPolynomial.C (directionChange (nativeRoot (H_sym q)) (fun t => T₀.direction t 0) l () x) *
+                PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l (if x = i then (cutSpaceEquiv n D₀ v₂).val else 0)
+            simp only [hAddV, apply_ite (PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) _),
               hEnv0, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
-              hEnvAdd, mul_add, Finset.sum_add_distrib, map_add]
-          · simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
-              _root_.add_apply, roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_two, Matrix.tail_cons,
-              Matrix.head_cons, map_zero, add_zero]
+              hEnvAdd, mul_add, Finset.sum_add_distrib]
+          · change (0 : MvPolynomial (Fin n) ℂ) = 0 + 0
+            simp only [add_zero]
         map_smul' := fun c v => by
           ext w
+          let L_ext : MvPolynomial (Fin n) ℂ →ₗ[ℝ] ℝ :=
+            (primaryQuadrature ri).toLinearMap.comp
+              (((MvPolynomial.lcoeff ℂ (boundedMomentExponent cap t)).comp
+                (roomRebaseLinear (D₀ + 1) (normalizedPhysicalMatrix (H_sym q)))).restrictScalars ℝ)
+          change L_ext (roomLowerStressRead j (H_sym q) q.2
+              (fun l => if l = i then (cutSpaceEquiv n D₀ (c • v)).val else 0) s w) =
+            c • L_ext (roomLowerStressRead j (H_sym q) q.2
+              (fun l => if l = i then (cutSpaceEquiv n D₀ v).val else 0) s w)
+          rw [← map_smul]; congr 1
           have hC : (cutSpaceEquiv n D₀ (c • v)).val = (c : ℂ) • (cutSpaceEquiv n D₀ v).val := by
             rw [← Complex.coe_smul c v, map_smul, Submodule.coe_smul_of_tower]
+          have hSmulR (p' : MvPolynomial (Fin n) ℂ) : c • p' = (c : ℂ) • p' :=
+            (IsScalarTower.algebraMap_smul ℂ c p').symm
           have hEnv (m : ℝ) (Hm : Matrix (Fin n) (Fin n) ℂ) (l : Fin n) (p' : MvPolynomial (Fin n) ℂ) :
               PrimaryGaussianTransport.envelopeRow m Hm l ((c : ℂ) • p') =
                 (c : ℂ) • PrimaryGaussianTransport.envelopeRow m Hm l p' := by
             simp only [PrimaryGaussianTransport.envelopeRow, smul_eq_C_mul, pderiv_C_mul]; ring
-          fin_cases s <;>
-            simp only [RingHom.id_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply,
-              LinearMap.coe_mk, AddHom.coe_mk, _root_.smul_apply, smul_eq_mul,
-              roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_zero, Matrix.cons_val_one,
-              Matrix.cons_val_two, hC]
-          · simp only [apply_ite ((c : ℂ) • ·), smul_zero, mul_smul_comm, ← Finset.smul_sum,
-              rebasePolynomial_scale, coeff_smul, ← Complex.real_smul]
-            exact (primaryQuadrature ri).map_smul c _
-          · simp only [apply_ite ((c : ℂ) • ·), smul_zero, apply_ite (envelopeRow 1 (whitenedHessian (H_sym q)) _),
-              hEnv, mul_smul_comm, ← Finset.smul_sum, rebasePolynomial_scale, coeff_smul,
-              ← Complex.real_smul]
-            exact (primaryQuadrature ri).map_smul c _
-          · simp [rebasePolynomial, map_zero, mul_zero] }
+          have hEnv0 (l : Fin n) : PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l 0 = 0 := by
+            simp [PrimaryGaussianTransport.envelopeRow]
+          let T₀ := physicalStressArrays j (fun _ : X => (0 : Y)) (fun _ (_ : Unit) => w) q.2
+          fin_cases s
+          · change MvPolynomial.C Complex.I * ∑ x, MvPolynomial.C (T₀.carrier 0 () x) * (if x = i then (cutSpaceEquiv n D₀ (c • v)).val else 0) =
+              c • (MvPolynomial.C Complex.I * ∑ x, MvPolynomial.C (T₀.carrier 0 () x) * (if x = i then (cutSpaceEquiv n D₀ v).val else 0))
+            simp only [hC, hSmulR, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, smul_eq_C_mul]
+            ring
+          · change ∑ l, ∑ x, MvPolynomial.C (directionChange (nativeRoot (H_sym q)) (fun t => T₀.direction t 0) l () x) *
+                PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l (if x = i then (cutSpaceEquiv n D₀ (c • v)).val else 0) =
+              c • ∑ l, ∑ x, MvPolynomial.C (directionChange (nativeRoot (H_sym q)) (fun t => T₀.direction t 0) l () x) *
+                PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l (if x = i then (cutSpaceEquiv n D₀ v).val else 0)
+            simp only [hC, hSmulR, apply_ite (PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) _),
+              hEnv0, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
+              hEnv, mul_smul_comm, ← Finset.smul_sum]
+          · change (0 : MvPolynomial (Fin n) ℂ) = c • 0
+            simp only [smul_zero] }
   have hPhiCovSm (s : Fin 3) (t : Bx) (ri : Bool) (i : Fin n) : ContDiffOn ℝ ∞ (phi_cov s t ri i) W_hx := by
     apply contDiffOn_clm_apply.mpr; intro v
     apply contDiffOn_clm_apply.mpr; intro w
@@ -669,17 +700,34 @@ theorem universal_marked_material_buffer_jet_price_of_raw
             (fun q' => physicalKernelSymbol j rowW (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ q')) 0)
             r () l) W_hx :=
         ContDiffOn.sum fun q' _ => (Complex.ofRealCLM.contDiff.comp_contDiffOn (hRootSm r q')).mul contDiffOn_const
+      have hC1 (l : Fin n) : SmoothCoefficientsOn W_hx
+          (fun q : P_hx => MvPolynomial.C (physicalKernelSymbol j rowW q.2 0 () l)) := by
+        simpa only [smul_eq_C_mul, mul_one] using SmoothCoefficientsOn.scale (hCar l) (SmoothCoefficientsOn.const 1)
+      have hD1 (l r : Fin n) : SmoothCoefficientsOn W_hx
+          (fun q : P_hx => MvPolynomial.C (directionChange (nativeRoot (H_sym q))
+            (fun q' => physicalKernelSymbol j rowW (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ q')) 0)
+            r () l)) := by
+        simpa only [smul_eq_C_mul, mul_one] using SmoothCoefficientsOn.scale (hDir l r) (SmoothCoefficientsOn.const 1)
       fin_cases s
-      · exact (SmoothCoefficientsOn.const _).mul (SmoothCoefficientsOn.sum Finset.univ _ fun l _ =>
-          (SmoothCoefficientsOn.scale (hCar l) (SmoothCoefficientsOn.const 1) |> fun h => by
-            simpa only [smul_eq_C_mul, mul_one] using h).mul (SmoothCoefficientsOn.const _))
-      · exact SmoothCoefficientsOn.sum Finset.univ _ fun r _ =>
+      · change SmoothCoefficientsOn W_hx (fun q : P_hx => MvPolynomial.C Complex.I *
+          ∑ l : Fin n, MvPolynomial.C (physicalKernelSymbol j rowW q.2 0 () l) *
+            (if l = i then (cutSpaceEquiv n D₀ v).val else 0))
+        exact (SmoothCoefficientsOn.const _).mul (SmoothCoefficientsOn.sum Finset.univ _ fun l _ =>
+          (hC1 l).mul (SmoothCoefficientsOn.const _))
+      · change SmoothCoefficientsOn W_hx (fun q : P_hx =>
+          ∑ r : Fin n, ∑ l : Fin n,
+            MvPolynomial.C (directionChange (nativeRoot (H_sym q))
+              (fun q' => physicalKernelSymbol j rowW (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ q')) 0)
+              r () l) *
+            PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) r
+              (if l = i then (cutSpaceEquiv n D₀ v).val else 0))
+        exact SmoothCoefficientsOn.sum Finset.univ _ fun r _ =>
           SmoothCoefficientsOn.sum Finset.univ _ fun l _ =>
-            (SmoothCoefficientsOn.scale (hDir l r) (SmoothCoefficientsOn.const 1) |> fun h => by
-              simpa only [smul_eq_C_mul, mul_one] using h).mul
+            (hD1 l r).mul
               (materialEnvelope_regular W_hx (fun q => whitenedHessian (H_sym q)) _ hWhSm
                 (SmoothCoefficientsOn.const _) r)
-      · exact SmoothCoefficientsOn.const 0
+      · change SmoothCoefficientsOn W_hx (fun _ : P_hx => (0 : MvPolynomial (Fin n) ℂ))
+        exact SmoothCoefficientsOn.const 0
   have hSupA (p_idx : Bx × Bool) : ∃ B : ℝ, 0 ≤ B ∧ ∀ q ∈ K_hx, ‖phi_a p_idx.1 p_idx.2 q‖ ≤ B := by
     by_cases hne : K_hx.Nonempty
     · obtain ⟨q₀, _, hMax⟩ := hKhxComp.exists_isMaxOn hne ((hPhiASm p_idx.1 p_idx.2).continuousOn.mono hKhxSub).norm
@@ -721,7 +769,6 @@ theorem universal_marked_material_buffer_jet_price_of_raw
   have hColVal (i : Fin n) : (cutSpaceEquiv n D₀ (colVec i)).val = col p i := by
     simp [colVec]
   obtain ⟨hTanJet, hChrJet⟩ := hGeoTan b μ hμ hμ1 «G» frame strength O O opO Subset.rfl R₀ R_B F₀ E₁ hGeo hHess
-  have hApplyId : ‖ContinuousLinearMap.id ℝ (StrongDual ℝ S →L[ℝ] Y)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
   by_cases hs2 : s.val = 2
   · have hGvec (i : Fin n) : ForcingJet N b O O
         (fun x => normalSynthesisMap j μ «G» frame strength x (homogeneousStress j «G» (fun _ => e₀ i) x) +
@@ -730,7 +777,9 @@ theorem universal_marked_material_buffer_jet_price_of_raw
       have hC1 : ForcingJet N b O O (homogeneousStress j «G» (fun _ => e₀ i)) C_chr := by
         simpa only [he1, mul_one] using hChrJet (e₀ i)
       have hN1 := ForcingJet.bilinear opO Subset.rfl (ContinuousLinearMap.id ℝ (StrongDual ℝ S →L[ℝ] Y))
-        hApplyId hSyn hC1
+        (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun T => by
+          rw [one_mul]; exact ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg T) fun v => T.le_opNorm v)
+        hSyn hC1
       let evI : (X →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y (e₀ i)
       have hEvNorm : ‖evI‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun T => by
         simpa only [he1, mul_one, one_mul] using T.le_opNorm (e₀ i)
@@ -801,15 +850,24 @@ theorem universal_marked_material_buffer_jet_price_of_raw
         LinearMap.restrictScalars_apply, MvPolynomial.lcoeff_apply, roomRebaseLinear, hColVal, hHq]
       have hLinSum : roomLowerStressRead j (H p) (ξ p) (col p) s w =
           ∑ i : Fin n, roomLowerStressRead j (H p) (ξ p) (fun l => if l = i then col p i else 0) s w := by
+        let T₀ := physicalStressArrays j (fun _ : X => (0 : Y)) (fun _ (_ : Unit) => w) (ξ p)
         fin_cases s
-        · dsimp only [roomLowerStressRead, Matrix.cons_val_zero]
+        · change MvPolynomial.C Complex.I * ∑ i : Fin n, MvPolynomial.C (T₀.carrier 0 () i) * col p i =
+            ∑ i : Fin n, MvPolynomial.C Complex.I * ∑ l : Fin n, MvPolynomial.C (T₀.carrier 0 () l) *
+              (if l = i then col p i else 0)
           simp only [Finset.mul_sum]
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [Finset.sum_eq_single i]
           · simp
           · intro l _ hli; simp [hli]
           · intro hi; exact (hi (Finset.mem_univ i)).elim
-        · dsimp only [roomLowerStressRead, Matrix.cons_val_one]
+        · change ∑ l : Fin n, ∑ i : Fin n,
+              MvPolynomial.C (directionChange (nativeRoot (H p)) (fun t => T₀.direction t 0) l () i) *
+                PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H p)) l (col p i) =
+            ∑ i : Fin n, ∑ l : Fin n, ∑ r : Fin n,
+              MvPolynomial.C (directionChange (nativeRoot (H p)) (fun t => T₀.direction t 0) l () r) *
+                PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H p)) l
+                  (if r = i then col p i else 0)
           rw [Finset.sum_comm]
           refine Finset.sum_congr rfl fun l _ => ?_
           refine Finset.sum_congr rfl fun i _ => ?_

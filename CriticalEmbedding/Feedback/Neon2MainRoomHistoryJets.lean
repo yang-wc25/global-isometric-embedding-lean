@@ -533,6 +533,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
   obtain ⟨M_Q, hMQ0, hQspec⟩ := exists_room_whitenedOperator_cut_jet_bound (k := k) (M := M) (Ang := Ang)
     j S_ord Q_quad M_H c_pd M_ξ L_hx M_P M_dP M_incl cG G₀ H₀ hc hLhx hMP hMdP hMincl hcG hG₀ hH₀
   let C_mix : ℝ := ‖contractionKernelCovectorOperator j.toLinearMap‖
+  have hCmix0 : 0 ≤ C_mix := norm_nonneg (contractionKernelCovectorOperator j.toLinearMap)
   let K2 : ℝ := (2 : ℝ) ^ Q_quad
   let M_car0 : ℝ := K2 * (C_mix * L_hx) * (K2 * M_P * M_incl)
   let M_L : ℝ := M_P * L_hx
@@ -651,9 +652,9 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ((mul_le_mul hEv1 ((hBrSpec 1).2.2 d' hd1 hdQ q hq) (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
     exact (norm_add_le _ _).trans ((add_le_add hA0 hA1).trans_eq (by dsimp only [D_B]; ring))
   -- Spatial `P_ker` and `graph.inclusion` slow jets
+  have hPFJ := hPFJw.change_width (v := w_big) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
   have hPkerSlow := slowSpatial_unit_eval opObig opΩu hbw hMaps hCrat hgap hRatioGap
-    (hPFJw.change_width (v := w_big) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl |> fun h => by
-      simpa only [div_self w_big.property.ne', max_self, one_pow, one_mul] using h)
+    (by simpa only [div_self w_big.property.ne', max_self, one_pow, one_mul] using hPFJ)
   have hInclSlow := slowSpatial_unit_eval opObig opΩu hbw hMaps hCrat hgap hRatioGap hInclw
   have hInclA (a : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a)) M_incl ∧
@@ -675,7 +676,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ContinuousLinearMap.compL ℝ S S ℂ
         (Complex.ofRealCLM.comp (mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ r))
           (InnerProductSpace.toDual ℝ (E n) (e₀ i))))
-    have hLrNorm : ‖L_r‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun K => by
+    have hLrNorm : ‖L_r‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ hCmix0 fun K => by
       refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
       change ‖((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ r))
         (InnerProductSpace.toDual ℝ (E n) (e₀ i)) (K v) : ℝ) : ℂ)‖ ≤ _
@@ -685,12 +686,12 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       have h2 (t : Fin n) : ‖InnerProductSpace.toDual ℝ (E n) (e₀ t)‖ = 1 := by
         rw [LinearIsometryEquiv.norm_map]; simp [e₀]
       rw [h2 r, h2 i, mul_one, mul_one] at h1
-      exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul h1 (K.le_opNorm v) (norm_nonneg _) (norm_nonneg _))).trans_eq (by ring)
+      exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul h1 (K.le_opNorm v) (norm_nonneg _) hCmix0)).trans_eq (by ring)
     have hLP := jetBudget_increase (jetBudget_clm opΩu Subset.rfl L_r hPkerSlow.1) (mul_le_mul_of_nonneg_right hLrNorm hMP)
     have hLPd (d' : ℕ) (hd1 : 1 ≤ d') (hdQ : d' ≤ Q_quad) (q : E n × Ang) (hq : q ∈ Ω_u) :
         ‖iteratedFDeriv ℝ d' (fun q' => L_r (P_ker (c₀ + (b : ℝ) • q'.1))) q‖ ≤ (C_mix * M_P * C_ratio) * gap :=
       (L_r.norm_iteratedFDeriv_comp_left ((hPkerSlow.1.1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)) le_rfl).trans
-        ((mul_le_mul hLrNorm (hPkerSlow.2 d' hd1 hdQ q hq) (norm_nonneg _) (norm_nonneg _)).trans_eq (by ring))
+        ((mul_le_mul hLrNorm (hPkerSlow.2 d' hd1 hdQ q hq) (norm_nonneg _) hCmix0).trans_eq (by ring))
     have hEq : EqOn (fun q => (L_r (P_ker (c₀ + (b : ℝ) • q.1))) (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a)))
         (fun q => dir (c₀ + (b : ℝ) • q.1, q.2) r (c₀ + (b : ℝ) • q.1) a i) Ω_u := fun q hq => by
       change ((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ r))
@@ -713,13 +714,13 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ((ContinuousLinearMap.compL ℝ S (E n) ℝ).flip
         (contractionKernelCovectorOperator «D».stress.toLinearMap (InnerProductSpace.toDual ℝ (E n) (e₀ i)))).comp
         (ContinuousLinearMap.snd ℝ (HessVec n) (StrongDual ℝ (E n)))
-    have hLmNorm : ‖L_m‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun p => by
+    have hLmNorm : ‖L_m‖ ≤ C_mix := ContinuousLinearMap.opNorm_le_bound _ hCmix0 fun p => by
       change ‖mixedStressCovector «D».stress p.2 (InnerProductSpace.toDual ℝ (E n) (e₀ i))‖ ≤ C_mix * ‖p‖
       rw [hDj]
       have h1 := room_mixedStressCovector_norm_le j p.2 (InnerProductSpace.toDual ℝ (E n) (e₀ i))
       have h2 : ‖InnerProductSpace.toDual ℝ (E n) (e₀ i)‖ = 1 := by rw [LinearIsometryEquiv.norm_map]; simp [e₀]
       rw [h2, mul_one] at h1
-      exact h1.trans (mul_le_mul_of_nonneg_left (norm_snd_le p) (norm_nonneg _))
+      exact h1.trans (mul_le_mul_of_nonneg_left (norm_snd_le p) hCmix0)
     have hM1 := jetBudget_increase (jetBudget_clm opΩu Subset.rfl L_m hHXJet)
       (mul_le_mul_of_nonneg_right hLmNorm (zero_le_one.trans hLhx))
     have hVec := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (S →L[ℝ] S))
