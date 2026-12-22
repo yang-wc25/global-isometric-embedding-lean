@@ -328,7 +328,7 @@ theorem exists_room_kernelPart_graph_and_dual_jets {n k : ℕ} {M S : Type*}
     have hPreSubNorm : ‖preSubCLM‖ ≤ 1 :=
       ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun L =>
         (ContinuousLinearMap.opNorm_comp_le L _).trans
-          ((mul_le_mul_of_nonneg_left hSubNorm (norm_nonneg L)).trans_eq (mul_one _))
+          ((mul_le_mul_of_nonneg_left hSubNorm (norm_nonneg L)).trans_eq (mul_comm _ _))
     exact (ForcingJet.linear (P := («D».row x₀).ker →L[ℝ] S) opO Subset.rfl preSubCLM hPzFJ).increase
       ((mul_le_mul_of_nonneg_right hPreSubNorm hPzFJ.budget.2.1).trans_eq (one_mul _))
   refine ⟨hPFJ, hPslope.1, hGraphFJ, ?_⟩

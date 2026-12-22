@@ -1458,7 +1458,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
         unfold angularIntegral
         rw [map_smul, smul_eq_mul, ← Ev.integral_comp_comm hIntθ, ← integral_const_mul]
         refine integral_congr_ae (ae_of_all _ fun θ => ?_)
-        congr 1; exact cutSlotChartForm_apply _ χ coord powers (h ^ ν) _ (eb r_i) (eb c_j)
+        exact congrArg (t z * ·) (cutSlotChartForm_apply _ χ coord powers (h ^ ν) _ (eb r_i) (eb c_j))
       simp_rw [hInner]
       rw [← hSwap, ← integral_const_mul]
     have h0Eq : (t x • Φ₀_a x) (eb r_i) (eb c_j) = ∫ θ : Θ, Φ_0_ang θ x ∂μ := by
