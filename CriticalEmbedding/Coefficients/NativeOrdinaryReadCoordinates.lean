@@ -136,9 +136,9 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
     ∃ (u : ChartParam×T → Cov) (v : ChartParam×T → Fin 2 → Cov)
       (l : ChartParam×T → Fin 2 → LeftSpace c hc imm) (tab : ChartParam×T → ColumnPair×ColumnPair),
-      (∀ᶠ t in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
+      (∀ᶠ t : T in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
         tab (c,t)=P.openedReadTables b c.1 c.2 hc imm names (normal c.2) basis (ξ t) (r₀ t) (l₀ t)) ∧
-      ∀ᶠ y in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
+      ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
         let e := P.varyingStressEquiv b c.1 c.2 hc y.1.1 y.1.2 hp imm
         let left := fun i => (MarkRiesz y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))
         let coords := P.ordinaryMaterialBasis model y.1.2 (P.within_support _ hp)
@@ -166,7 +166,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
       LinearEquiv.apply_symm_apply,ht.1,ht.2.1,ht.2.2] using eq
   · have bought : ∀ᶠ y : (ChartParam×T) in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
       continuousAt_fst.tendsto.eventually onto
-    have membership : ∀ᶠ y in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
+    have membership : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
         ∀ i,v y i∈rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (u y) := by
       filter_upwards [hnear,bought] with y props got
       obtain ⟨hp,_,_,_,_,right,_,_⟩ := props
@@ -194,9 +194,9 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
     let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
     ∃ (u : ChartParam×T → Cov) (v : ChartParam×T → Fin 2 → Cov)
       (l : ChartParam×T → Fin 2 → LeftSpace c hc imm) (tab : ChartParam×T → ColumnPair×ColumnPair),
-      (∀ᶠ t in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
+      (∀ᶠ t : T in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
         tab (c,t)=P.openedReadTables b c.1 c.2 hc imm names (normal c.2) basis (ξ t) (r₀ t) (l₀ t)) ∧
-      ∀ᶠ y in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
+      ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
         let e := P.varyingStressEquiv b c.1 c.2 hc y.1.1 y.1.2 hp imm
         let left := fun i => (MarkRiesz y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))
         let coords := P.ordinaryMaterialBasis model y.1.2 (P.within_support _ hp)
