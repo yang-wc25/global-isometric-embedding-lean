@@ -408,9 +408,9 @@ theorem room_resonanceFree_subBall_and_openStrata
   have hDimLe : Module.finrank ℝ (radialMomentAmbient arity) ≤ D_max :=
     radialMomentAmbient_finrank_le arity hCntLe hArityLe
   have hRowSm : ContDiffOn ℝ ∞ R.normal.row (ball R.center t_room) :=
-    R.normal.smoothRow.mono (hBallWin.trans R.packet.inDomain)
+    R.normal.rowSmooth.mono (hBallWin.trans R.packet.inDomain)
   have hDRowSm : ContDiffOn ℝ ∞ (fderiv ℝ R.normal.row) (ball R.center t_room) := by
-    have h1 := R.normal.smoothRow.fderiv_right (m := ∞) (by simp)
+    have h1 := R.normal.rowSmooth.fderiv_right (m := ∞) (by simp)
     exact (h1.congr fun y hy => (fderivWithin_of_isOpen R.normal.openDomain hy)).mono
       (hBallWin.trans R.packet.inDomain)
   have hMat (j : Fin R.packet.count) :=
