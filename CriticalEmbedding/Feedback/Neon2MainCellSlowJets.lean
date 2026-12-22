@@ -611,12 +611,15 @@ theorem cell_halfRadius_groundStress_lip_and_jets
           (hFrJet : WeightedJetBound N_ord w_big O frame 2)
           (hInTube : ∀ x ∈ O, dist (stem, (row x, fderiv ℝ row x)) (nominal z.val) ≤ r / 2)
           (hInv : ∀ x ∈ O, ∃ R_inv : Out →L[ℝ] S, (row x).comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row),
+          let colAt (sh : NativeMarkSource 96 cell.d) (α : ℝ) (x : E n) : StrongDual ℝ S :=
+            let wx : Raw := (stem, (row x, fderiv ℝ row x))
+            let px := (wx, cell.sectionPoint wx + sh)
+            rawGroundColumn j met (frame x) (row x) (α • src.chart (1, cell.angle px)) (cell.right px) (α • cell.hessian px)
+          (∃ W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n),
+            IsOpen W_j ∧ (K_shift ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
+            ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 cell.d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
           ∀ sh ∈ K_shift, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-            let colAt (x : E n) : StrongDual ℝ S :=
-              let wx : Raw := (stem, (row x, fderiv ℝ row x))
-              let px := (wx, cell.sectionPoint wx + sh)
-              rawGroundColumn j met (frame x) (row x) (α • src.chart (1, cell.angle px)) (cell.right px) (α • cell.hessian px)
-            ContDiffOn ℝ ∞ colAt O ∧ WeightedJetBound N_ord w_big O colAt B_raw_col) := by
+            ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col) := by
   classical
   intro Out Stem Raw anchors nominal cell src L_k K_shift
   have hr : 0 < r := T.radius_pos
@@ -789,7 +792,29 @@ theorem cell_halfRadius_groundStress_lip_and_jets
       simp only [Prod.dist_eq, dist_self, Real.dist_eq]
       exact max_le (by positivity) (max_le (by positivity) (max_le (le_add_of_nonneg_right (abs_nonneg _)) (le_add_of_nonneg_left dist_nonneg)))
     exact hd.trans (mul_le_mul_of_nonneg_left hDistEq L_lip.coe_nonneg)
-  · intro z hz stem O opO w_big row frame hRowSm hFrSm hRowJet hRowDerivJet hFrJet hInTube hInv sh hsh α hα colAt
+  · intro z hz stem O opO w_big row frame hRowSm hFrSm hRowJet hRowDerivJet hFrJet hInTube hInv colAt
+    constructor
+    · let pullJ : (NativeMarkSource 96 cell.d × ℝ) × E n → P_col := fun q =>
+        (frame q.2, (stem, (row q.2, fderiv ℝ row q.2)), q.1)
+      have hPullSm : ContDiffOn ℝ ∞ pullJ (Set.univ ×ˢ O) :=
+        (hFrSm.comp contDiffOn_snd (fun _ h => h.2)).prodMk
+          ((contDiffOn_const.prodMk ((hRowSm.comp contDiffOn_snd (fun _ h => h.2)).prodMk
+            ((hRowSm.fderiv_right (by simp)).comp contDiffOn_snd (fun _ h => h.2)))).prodMk contDiffOn_fst)
+      let W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n) := {q | q.2 ∈ O ∧ pullJ q ∈ W_col}
+      have hOpenWj : IsOpen W_j := by
+        rw [isOpen_iff_mem_nhds]
+        rintro q ⟨hqO, hqW⟩
+        have hUO : Set.univ ×ˢ O ∈ 𝓝 q := (isOpen_univ.prod opO).mem_nhds ⟨mem_univ _, hqO⟩
+        have hUW : pullJ ⁻¹' W_col ∈ 𝓝 q := (hPullSm.contDiffAt hUO).continuousAt.preimage_mem_nhds (hWcolOp.mem_nhds hqW)
+        exact Filter.mem_of_superset (inter_mem hUO hUW) fun p hp => ⟨hp.1.2, hp.2⟩
+      have hSubWj : (K_shift ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j := by
+        rintro ⟨⟨sh, α⟩, x⟩ ⟨⟨hsh, hα⟩, hx⟩
+        have hFr0 : ‖frame x‖ ≤ 2 := by
+          simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hFrJet.2 0 (Nat.zero_le N_ord) x hx
+        exact ⟨hx, hKW ⟨by simpa [Metric.mem_closedBall, dist_zero_right] using hFr0,
+          ⟨hsum_mem z hz _ (hInTube x hx), hInv x hx⟩, hsh, hα⟩⟩
+      exact ⟨W_j, hOpenWj, hSubWj, hgColSm.comp (hPullSm.mono fun _ h => ⟨mem_univ _, h.1⟩) fun _ h => h.2⟩
+    intro sh hsh α hα
     let rawZ : E n → P_col := fun x => (frame x, (stem, (row x, fderiv ℝ row x)), (sh, α))
     have hRawK : MapsTo rawZ O K_col := fun x hx => by
       have hFr0 : ‖frame x‖ ≤ 2 := by
