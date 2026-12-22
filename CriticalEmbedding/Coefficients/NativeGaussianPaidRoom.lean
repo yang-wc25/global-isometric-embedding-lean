@@ -145,9 +145,21 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : Marks,Surjective (Hold k))
     (order : ℕ) (y : Moving radius B) (stable : Stable width.le radius B imm q sign y) :
     ∃ (O : Set (Moving radius B)) (κ price : ℝ),IsOpen O ∧ y∈O ∧ 0<κ ∧ 0<price ∧
-      Room width.le radius B imm q sign order O κ price := by
-  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,L,w0,h0,hit,j,_,_,rank,ind,⟨V,opV,atV,inReg,schur⟩,_⟩ := stable
-  exact paid_room_for_witness b «D» raw z m ρ sf θ d ds ε δ C code g width radius B spray imm q sign
-    hf hflag hsite hinner hsol gonto order y μ P a ha onto τ plane piv dim F L w0 h0 hit j rank ind V opV atV inReg schur
+      Room width.le radius B imm q sign order O κ price :=
+  Exists.elim stable fun μ h1 =>
+  Exists.elim h1 fun P h2 =>
+  Exists.elim h2 fun a h3 =>
+  Exists.elim h3 fun ha h4 =>
+  Exists.elim h4 fun onto h5 =>
+  Exists.elim h5 fun τ h6 =>
+  Exists.elim h6 fun plane h7 =>
+  Exists.elim h7 fun piv ⟨dim, h8⟩ =>
+  Exists.elim h8 fun F h9 =>
+  Exists.elim h9 fun L h10 =>
+  Exists.elim h10 fun w0 ⟨h0, hit, h11⟩ =>
+  Exists.elim h11 fun j ⟨_, _, rank, ind, hV, _⟩ =>
+  Exists.elim hV fun V ⟨opV, atV, inReg, schur⟩ =>
+    paid_room_for_witness b «D» raw z m ρ sf θ d ds ε δ C code g width radius B spray imm q sign
+      hf hflag hsite hinner hsol gonto order y μ P a ha onto τ plane piv dim F L w0 h0 hit j rank ind V opV atV inReg schur
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

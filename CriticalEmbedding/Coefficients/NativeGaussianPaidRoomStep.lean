@@ -182,27 +182,30 @@ theorem paid_room_for_witness
       Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j t')) ∧
       Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j t'))) :
     ∃ (O : Set (Moving radius B)) (κ price : ℝ), IsOpen O ∧ y ∈ O ∧ 0 < κ ∧ 0 < price ∧
-      Room width.le radius B imm q sign order O κ price := by
-  classical
-  obtain ⟨v,r,hr,all⟩ := paid_room_ball_for_witness b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j rank ind
-  have smooth := L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto
-  obtain ⟨O,K,op,member,kc,ks,inside,cover⟩ := paid_room_contDiff_core
+      Room width.le radius B imm q sign order O κ price :=
+  paid_room_combine_core
     (fun w : P.rawSource × CubicKernelCoordinates (Cmp P q a ha imm).ker => (w.1.val, w.2))
     ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
     w0 (P.movingStressMarkMap b q a ha imm) y hit
     (fun s hs => (P.moving_stress_mark_section b q a ha imm w0).image_mem_nhds hs)
     (P.continuedGaussianTarget b q a ha imm Names (NB imm μ) (TC μ) L.u L.right L.left)
-    L.region L.opened h0 smooth j V opV atV inReg hr
-  obtain ⟨a₀,ha₀,bounds⟩ := L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks
-  obtain ⟨price,hprice,paid⟩ := L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol
-    gonto order K kc ks
-  refine ⟨O,min a₀ (r/2),price,op,member,lt_min ha₀ (half_pos hr),hprice,
-    μ,P,a,ha,onto,τ,plane,piv,dim,F,L,j,v,K,kc,ks,?_,paid,cover⟩
-  intro w hw
-  obtain ⟨hx,floor,energy,sur,right,weak⟩ := bounds w hw
-  obtain ⟨_,two⟩ := schur w (inside w hw).1
-  have le : min a₀ (r/2) ≤ a₀ := min_le_left _ _
-  exact ⟨hx,paid_room_ball_transfer all (inside w hw).2,two.1,two.2,L.floorAt_mono le floor,
-    fun t ht => le.trans (energy t ht),sur,right,fun t ht => le.trans (weak t ht)⟩
+    L.region L.opened h0
+    (L.structured_smooth b P Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto)
+    j V opV atV inReg
+    (paid_room_ball_for_witness b «D» raw z m ρ sf θ d ds ε δ C code L Names (NB imm μ) (TC μ) w0 j rank ind)
+    schur
+    (fun K kc ks => L.compact_original_group_norms g width spray hf hflag hsite hinner hsol K kc ks)
+    (fun K kc ks => L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto order K kc ks)
+    (P_core := fun v K κ => L.gaussianCoreReadings g j v K κ)
+    (fun v K κ a₀ le hball hschur hbounds w hw =>
+      Exists.elim (hbounds w hw) fun hx ⟨floor, energy, hweak⟩ =>
+      Exists.elim hweak fun sur hright =>
+      Exists.elim hright fun right weak =>
+      Exists.elim (hschur w hw) fun _ two =>
+        ⟨hx, hball w hw, two.1, two.2, L.floorAt_mono le floor,
+          fun t ht => le.trans (energy t ht), sur, right, fun t ht => le.trans (weak t ht)⟩)
+    (fun O κ price v K op member hκ hprice kc ks core paid cover =>
+      ⟨O, κ, price, op, member, hκ, hprice,
+        μ, P, a, ha, onto, τ, plane, piv, dim, F, L, j, v, K, kc, ks, core, paid, cover⟩)
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

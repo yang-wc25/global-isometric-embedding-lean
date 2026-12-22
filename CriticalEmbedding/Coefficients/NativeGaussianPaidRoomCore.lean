@@ -143,6 +143,43 @@ theorem paid_room_abstract
   intro w hw
   exact ⟨(inside w hw).1, fun a₀ => paid_room_ball_transfer all (inside w hw).2⟩
 
+theorem paid_room_combine_core
+    {E Y W I : Type*} {Goal : Prop}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactSpace E]
+    [Fintype I] [TopologicalSpace Y] [TopologicalSpace W]
+    (strip : W → E) (hstrip : Continuous strip) (w0 : W)
+    (proj : W → Y) (y : Y) (hit : proj w0 = y)
+    (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
+    (F : E → I → CubicStructuredTarget) (reg : Set E) (opReg : IsOpen reg) (h0 : strip w0 ∈ reg)
+    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : I)
+    (V : Set E) (opV : IsOpen V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg)
+    (hball : ∃ (v : Fin 96 → ℝ) (r : ℝ), 0 < r ∧ Metric.closedBall (F (strip w0) j) r ⊆ gaussianSuccessWindow v)
+    {P_schur : E → Prop} (hschur : ∀ w ∈ V, P_schur w)
+    {P_bounds : E → ℝ → Prop}
+    (hbounds : ∀ K : Set E, IsCompact K → K ⊆ reg → ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ w ∈ K, P_bounds w a₀)
+    {P_jets : Set E → ℝ → Prop}
+    (hjets : ∀ K : Set E, IsCompact K → K ⊆ reg → ∃ price : ℝ, 0 < price ∧ P_jets K price)
+    {P_core : (Fin 96 → ℝ) → Set E → ℝ → Prop}
+    (hassemble : ∀ (v : Fin 96 → ℝ) (K : Set E) (κ a₀ : ℝ), κ ≤ a₀ →
+      (∀ w ∈ K, Metric.closedBall (F w j) κ ⊆ gaussianSuccessWindow v) →
+      (∀ w ∈ K, P_schur w) → (∀ w ∈ K, P_bounds w a₀) → P_core v K κ)
+    (mkGoal : ∀ (O : Set Y) (κ price : ℝ) (v : Fin 96 → ℝ) (K : Set E),
+      IsOpen O → y ∈ O → 0 < κ → 0 < price → IsCompact K → K ⊆ reg →
+      P_core v K κ → P_jets K price →
+      (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') → Goal) :
+    Goal := by
+  obtain ⟨v, r, hr, all⟩ := hball
+  obtain ⟨O, K, op, member, kc, ks, inside, cover⟩ :=
+    paid_room_contDiff_core strip hstrip w0 proj y hit hopen F reg opReg h0 hsmooth j V opV atV inReg hr
+  obtain ⟨a₀, ha₀, bounds⟩ := hbounds K kc ks
+  obtain ⟨price, hprice, paid⟩ := hjets K kc ks
+  exact mkGoal O (min a₀ (r / 2)) price v K op member (lt_min ha₀ (half_pos hr)) hprice kc ks
+    (hassemble v K (min a₀ (r / 2)) a₀ (min_le_left _ _)
+      (fun w hw => paid_room_ball_transfer all (inside w hw).2)
+      (fun w hw => hschur w (inside w hw).1)
+      bounds)
+    paid cover
+
 end PaidRoomCore
 
 private local instance compactAngle : CompactSpace Real.Angle := by
