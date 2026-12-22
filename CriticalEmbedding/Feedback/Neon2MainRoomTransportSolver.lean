@@ -601,7 +601,7 @@ theorem smooth_ang_space_extension_in_compactMarkBox
       filter_upwards [hUopen.mem_nhds hu] with v hv
       dsimp only [q_glob]; rw [if_pos hv]
     · have huOff : u ∉ tsupport cut := fun h => hu (hTsuppSub h)
-      refine contDiffAt_const.congr_of_eventuallyEq ?_
+      refine (contDiffAt_const (c := c₀)).congr_of_eventuallyEq ?_
       filter_upwards [notMem_tsupport_iff_eventuallyEq.mp huOff] with v hv
       dsimp only [q_glob]
       split_ifs <;> simp [hv]
@@ -642,7 +642,7 @@ theorem guardedSqExt_spec {O : Set X} (opO : IsOpen O) {guard : X → ℝ}
       filter_upwards [opO.mem_nhds hx] with y hy
       dsimp only [guardedSqExt]; rw [if_pos hy]
     · have hxOff : x ∉ tsupport guard := fun h => hx (hgSupp h)
-      refine contDiffAt_const.congr_of_eventuallyEq ?_
+      refine (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_
       filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hxOff] with y hy
       dsimp only [guardedSqExt]; split_ifs <;> simp [hy]
   have hSupp : tsupport (guardedSqExt O guard s) ⊆ tsupport guard := by
@@ -668,7 +668,7 @@ theorem guardedSqExt_weightedJetBound {O : Set X} (opO : IsOpen O) {guard : X �
       filter_upwards [opO.mem_nhds hx] with y hy
       dsimp only [guardedSqExt]; rw [if_pos hy, smul_eq_mul, smul_eq_mul, sq]
     rw [(hEq.iteratedFDeriv ℝ k).eq_of_nhds]
-    exact (hProd.2.2 k hk x hx).trans_eq (by rw [pow_mul', show (2 : ℝ) ^ 2 = 4 by norm_num, pow_mul]; ring)
+    exact (hProd.2.2 k hk x hx).trans_eq (by rw [pow_mul']; ring)
   · have hxOff : x ∉ tsupport guard := fun h => hx (hgSupp h)
     have hZ : guardedSqExt O guard s =ᶠ[𝓝 x] fun _ : X => (0 : ℝ) := by
       filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hxOff] with y hy
@@ -713,7 +713,7 @@ private theorem realRow_add {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X → E N) (
 private theorem realRow_smul {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X → E N) (d : ℝ) (y u : X) (c : ℝ) :
     realRow ξ a b d y (c • u) = c • realRow ξ a b d y u := by
   unfold realRow
-  rw [envelopeRow_smul, map_smul, smul_eq_mul, smul_sub, smul_comm, smul_smul]
+  rw [envelopeRow_smul, map_smul, smul_eq_mul, smul_sub, smul_comm d c, mul_smul]
 
 private theorem imagRow_add {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X → E N) (d : ℝ) (y u₁ u₂ : X) :
     imagRow ξ a b d y (u₁ + u₂) = imagRow ξ a b d y u₁ + imagRow ξ a b d y u₂ := by
@@ -724,7 +724,7 @@ private theorem imagRow_add {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X → E N) (
 private theorem imagRow_smul {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X → E N) (d : ℝ) (y u : X) (c : ℝ) :
     imagRow ξ a b d y (c • u) = c • imagRow ξ a b d y u := by
   unfold imagRow
-  rw [envelopeRow_smul, map_smul, smul_eq_mul, smul_add, smul_comm, smul_smul]
+  rw [envelopeRow_smul, map_smul, smul_eq_mul, smul_add, smul_comm d c, mul_smul]
 
 private theorem kernel_symm {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X → E N) (d : ℝ) (y u v : X) :
     kernel ξ a b d y u v = kernel ξ a b d y v u := by
@@ -737,7 +737,7 @@ private theorem kernel_eq_matToBilin {N : ℕ} (ξ : X →L[ℝ] ℝ) (a b : X �
       kernel ξ a b d y u v := by
   intro eb
   have hRowLin (r_fn : X → E N) (hAdd : ∀ u₁ u₂, r_fn (u₁ + u₂) = r_fn u₁ + r_fn u₂)
-      (hSmul : ∀ c u', r_fn (c • u') = c • r_fn u') (w : X) :
+      (hSmul : ∀ (c : ℝ) (u' : X), r_fn (c • u') = c • r_fn u') (w : X) :
       r_fn w = ∑ i : Fin n, w i • r_fn (eb i) := by
     have hw : w = ∑ i : Fin n, w i • eb i := by
       simpa only [eb, EuclideanSpace.basisFun_repr] using (eb.sum_repr w).symm
@@ -793,7 +793,7 @@ theorem cutSlotChartForm_apply (m : PolynomialMark J n (criticalDim n)) (χ : X 
           (m.chartAmplitude χ coord (fun _ => 0) powers true false ρ_cut)
           (m.chartAmplitude χ coord (fun _ => 0) powers true true ρ_cut) m.width y
           (EuclideanSpace.basisFun (Fin n) ℝ rc.1) (EuclideanSpace.basisFun (Fin n) ℝ rc.2)) := by
-    rw [← map_smul]; congr 1; apply PiLp.ext; intro rc; simp
+    rw [← map_smul]; rfl
   rw [hSmul, ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
     kernel_eq_matToBilin]
 
@@ -824,11 +824,52 @@ theorem cutSlotChartForm_eq_zero_of_notMem_tsupport (m : PolynomialMark J n (cri
   have hValF : m.chartAmplitude χ coord (fun _ => 0) powers true false ρ_cut y = 0 := (hAmpZ false).self_of_nhds
   have hValT : m.chartAmplitude χ coord (fun _ => 0) powers true true ρ_cut y = 0 := (hAmpZ true).self_of_nhds
   have hDerF : fderiv ℝ (m.chartAmplitude χ coord (fun _ => 0) powers true false ρ_cut) y = 0 := by
-    rw [(hAmpZ false).fderiv_eq, fderiv_const]; rfl
+    rw [(hAmpZ false).fderiv_eq, fderiv_const_apply (0 : Y)]
   have hDerT : fderiv ℝ (m.chartAmplitude χ coord (fun _ => 0) powers true true ρ_cut) y = 0 := by
-    rw [(hAmpZ true).fderiv_eq, fderiv_const]; rfl
+    rw [(hAmpZ true).fderiv_eq, fderiv_const_apply (0 : Y)]
   unfold kernel realRow imagRow envelopeRow
   simp [hValF, hValT, hDerF, hDerT]
+
+private theorem cutSlotChartForm_mark_smooth {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [FiniteDimensional ℝ P]
+    (χ : X → ℝ) (smoothχ : ContDiff ℝ ∞ χ)
+    (coord : Fin n → X →L[ℝ] ℝ) (powers : J → Fin n → ℕ)
+    (ρ_cut : ℝ) (q_map : P → MarkParam J n) (hqSm : ContDiff ℝ ∞ q_map) :
+    ContDiff ℝ ∞ (fun trip : P × X =>
+      cutSlotChartForm (markParamToPolynomialMark (q_map trip.1)) χ coord powers ρ_cut trip.2) := by
+  let basisQ := EuclideanSpace.basisFun (Fin n × Fin n) ℝ
+  have hEntry (rc : Fin n × Fin n) :
+      ContDiff ℝ ∞ (fun trip : P × X =>
+        (markParamToPolynomialMark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
+          (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
+          (EuclideanSpace.basisFun (Fin n) ℝ rc.2)) :=
+    PolynomialMark.cutSlot_joint (G := fun p : P => markParamToPolynomialMark (q_map p))
+      ⟨markParamToPolynomialMark_smooth.width.comp hqSm, markParamToPolynomialMark_smooth.weight.comp hqSm,
+        markParamToPolynomialMark_smooth.frequency.comp hqSm, markParamToPolynomialMark_smooth.damping.comp hqSm,
+        markParamToPolynomialMark_smooth.chirp.comp hqSm,
+        fun l => (markParamToPolynomialMark_smooth.realCoeff l).comp hqSm,
+        fun l => (markParamToPolynomialMark_smooth.imagCoeff l).comp hqSm⟩
+      χ smoothχ coord (fun _ => 0) powers
+      (fun _ => ρ_cut) contDiff_const _ _
+  have hVec : ContDiff ℝ ∞ (fun trip : P × X =>
+      (WithLp.toLp 2 fun rc : Fin n × Fin n =>
+        (markParamToPolynomialMark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
+          (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
+          (EuclideanSpace.basisFun (Fin n) ℝ rc.2) : EuclideanSpace ℝ (Fin n × Fin n))) := by
+    have hSumEq : (fun trip : P × X =>
+        (WithLp.toLp 2 fun rc : Fin n × Fin n =>
+          (markParamToPolynomialMark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
+            (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
+            (EuclideanSpace.basisFun (Fin n) ℝ rc.2) : EuclideanSpace ℝ (Fin n × Fin n))) =
+        fun trip => ∑ rc : Fin n × Fin n,
+          ((markParamToPolynomialMark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
+            (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
+            (EuclideanSpace.basisFun (Fin n) ℝ rc.2)) • basisQ rc := by
+      funext trip
+      simpa only [basisQ, EuclideanSpace.basisFun_repr] using (basisQ.sum_repr _).symm
+    rw [hSumEq]
+    exact ContDiff.sum fun rc _ => (hEntry rc).smul contDiff_const
+  exact (matToBilin n).contDiff.comp hVec
 
 theorem cutSlotChartForm_smooth {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     [FiniteDimensional ℝ P]
@@ -841,37 +882,7 @@ theorem cutSlotChartForm_smooth {P : Type*} [NormedAddCommGroup P] [NormedSpace 
     ContDiff ℝ ∞ (fun trip : P × X =>
       cutSlotChartForm (U.mark (q_map trip.1)) χ coord powers ρ_cut trip.2) := by
   intro U
-  let basisQ := EuclideanSpace.basisFun (Fin n × Fin n) ℝ
-  have hEntry (rc : Fin n × Fin n) :
-      ContDiff ℝ ∞ (fun trip : P × X =>
-        (U.mark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
-          (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
-          (EuclideanSpace.basisFun (Fin n) ℝ rc.2)) :=
-    PolynomialMark.cutSlot_joint (G := fun p : P => U.mark (q_map p))
-      ⟨U.smoothMark.width.comp hqSm, U.smoothMark.weight.comp hqSm, U.smoothMark.frequency.comp hqSm,
-        U.smoothMark.damping.comp hqSm, U.smoothMark.chirp.comp hqSm,
-        fun l => (U.smoothMark.realCoeff l).comp hqSm, fun l => (U.smoothMark.imagCoeff l).comp hqSm⟩
-      χ smoothχ coord (fun _ => 0) powers
-      (fun _ => ρ_cut) contDiff_const _ _
-  have hVec : ContDiff ℝ ∞ (fun trip : P × X =>
-      (WithLp.toLp 2 fun rc : Fin n × Fin n =>
-        (U.mark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
-          (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
-          (EuclideanSpace.basisFun (Fin n) ℝ rc.2) : EuclideanSpace ℝ (Fin n × Fin n))) := by
-    have hSumEq : (fun trip : P × X =>
-        (WithLp.toLp 2 fun rc : Fin n × Fin n =>
-          (U.mark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
-            (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
-            (EuclideanSpace.basisFun (Fin n) ℝ rc.2) : EuclideanSpace ℝ (Fin n × Fin n))) =
-        fun trip => ∑ rc : Fin n × Fin n,
-          ((U.mark (q_map trip.1)).cutSlot χ coord (fun _ => 0) powers ρ_cut trip.2
-            (EuclideanSpace.basisFun (Fin n) ℝ rc.1)
-            (EuclideanSpace.basisFun (Fin n) ℝ rc.2)) • basisQ rc := by
-      funext trip
-      simpa only [basisQ, EuclideanSpace.basisFun_repr] using (basisQ.sum_repr _).symm
-    rw [hSumEq]
-    exact ContDiff.sum fun rc _ => (hEntry rc).smul contDiff_const
-  exact (matToBilin n).contDiff.comp hVec
+  exact cutSlotChartForm_mark_smooth χ smoothχ coord powers ρ_cut q_map hqSm
 
 private def chartFormFlipCLE (n : ℕ) : ChartForm (E n) ≃L[ℝ] ChartForm (E n) :=
   LinearEquiv.toContinuousLinearEquiv
@@ -973,8 +984,8 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
   have hFsm : ContDiff ℝ ∞ F_a := by
     have hq1 : ContDiff ℝ ∞ (fun p : EuclideanSpace ℝ σ × X => q_a 1 p.1 p.2) :=
       hqSm.comp ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd)
-    exact cutSlotChartForm_smooth χ compactχ smoothχ coord powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      (h ^ ν) _ hq1
+    exact cutSlotChartForm_mark_smooth χ smoothχ coord powers (h ^ ν)
+      (fun p : EuclideanSpace ℝ σ × X => q_a 1 p.1 p.2) hq1
   have hContSm : ContDiff ℝ ∞ (angularSiteContinuum μ key t F_a (d : ℝ)) :=
     angularSiteContinuum_smooth_local μ key hKeyCont t htSm htComp F_a hFsm (d : ℝ)
   have htΦSm : ContDiff ℝ ∞ (fun x => t x • Φ₀_a x) := by
@@ -983,7 +994,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
     by_cases hx : x ∈ O
     · exact htSm.contDiffAt.smul (hΦ₀Sm.contDiffAt (opO.mem_nhds hx))
     · have hxOff : x ∉ tsupport t := fun h => hx (htSuppO h)
-      refine contDiffAt_const.congr_of_eventuallyEq ?_
+      refine (contDiffAt_const (c := (0 : ChartForm X))).congr_of_eventuallyEq ?_
       filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hxOff] with y hy
       simp [hy]
   have hDiffSm : ContDiff ℝ ∞ (fun x => angularSiteContinuum μ key t F_a (d : ℝ) x - t x • Φ₀_a x) :=
@@ -1034,7 +1045,8 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
           (hq0Sm.iteratedFDeriv_right (m := ∞) (i := l) (by simp)).continuous.norm.continuousOn)
       let L_loc : ℝ := max 1 M_q
       have hLq1' : 1 ≤ L_loc := le_max_left _ _
-      exact ⟨{ openDomain := isOpen_ball
+      exact ⟨{
+          openDomain := isOpen_ball
           regular := ae_of_all _ fun y => (hFfullSm.comp (hq0Sm.prodMk contDiff_const)).contDiffOn
           measurable := fun k _ u _ => by
             let F_loc : X × X → ℝ := fun p => U.fullSlot (eb r_i) (eb c_j) (q_a 0 (key θ) p.1, p.2)
@@ -1393,6 +1405,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
         ≤ (w : ℝ) ^ k * (B_entry / (w : ℝ) ^ k) := mul_le_mul_of_nonneg_left hNorm (pow_nonneg w.property.le k)
     _ = B_entry := mul_div_cancel₀ B_entry (pow_pos w.property k).ne'
 
+set_option maxHeartbeats 800000 in
 /-- **Single-Room Continuum Transport Operator Specification**:
 Given a room's `count` sheets, probability space `(Θ, μ)`, `key : Θ → Ang`, smooth paths
 `q_path : Fin count → ℝ → Ang → X → MarkParam J n` taking values in `U.parameters`, defines
@@ -1470,8 +1483,8 @@ theorem room_continuum_transport_spec {Θ σ : Type*}
   have hFsm (a : Fin count) : ContDiff ℝ ∞ (F_sheet a) := by
     have hq1 : ContDiff ℝ ∞ (fun p : EuclideanSpace ℝ σ × X => q_path a 1 p.1 p.2) :=
       (hqSm a).comp ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd)
-    exact cutSlotChartForm_smooth χ compactχ smoothχ coord powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      (h ^ ν) _ hq1
+    exact cutSlotChartForm_mark_smooth χ smoothχ coord powers (h ^ ν)
+      (fun p : EuclideanSpace ℝ σ × X => q_path a 1 p.1 p.2) hq1
   have hGuardComp : HasCompactSupport guard :=
     (isCompact_closedBall c (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport guard) hgSuppBall
   have hExtComp (s : X → ℝ) (hs : ContDiffOn ℝ ∞ s O) : HasCompactSupport (guardedSqExt O guard s) :=
@@ -1674,6 +1687,7 @@ theorem room_continuum_transport_spec {Θ σ : Type*}
             dsimp only [B_sheet, B_t]; ring
   exact ⟨hSymm, hAdd, hZero, hSm, hSupp, hDiff⟩
 
+set_option maxHeartbeats 800000 in
 /-- **Single-Room Discrete-to-Continuum Hermitian Quadrature Bridge (`room_hermitian_quadrature_error`)**:
 Identifies the discrete lattice-and-atom Hermitian tensor sum
 `∑ a, ∑ m : ↥sites, ∑ l, scaledGaussianHermitianTensor (B a m l) (mag a m l)` literally with
@@ -1762,8 +1776,8 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
     σ_tot amp hσSm hσPos hAmpSq hAmpZero q_ang hqSm hqWW F_sheet M_room hMroom hFjet
     hgComp sites L R R_def fit win key B_mat mag H_room Φ_cut_room
   have hFsm (a : Fin count) : ContDiff ℝ ∞ (F_sheet a) :=
-    cutSlotChartForm_smooth χ compactχ smoothχ coord powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      (ρ_cut : ℝ) (fun p => q_ang a p.1 p.2) (hqSm a)
+    cutSlotChartForm_mark_smooth χ smoothχ coord powers (ρ_cut : ℝ)
+      (fun p : EuclideanSpace ℝ σ × X => q_ang a p.1 p.2) (hqSm a)
   -- Exact support equality `tsupport (guardedSqExt O guard (σ_tot a)) = tsupport guard` (since `σ_tot ≥ 1/2` on `O`!)
   have hTsuppEq (a : Fin count) : tsupport (guardedSqExt O guard (σ_tot a)) = tsupport guard := by
     have hSuppEq : Function.support (guardedSqExt O guard (σ_tot a)) = Function.support guard := by

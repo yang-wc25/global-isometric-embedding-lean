@@ -491,12 +491,12 @@ end Helpers
 
 section CellSlowJets
 
+set_option maxHeartbeats 800000 in
 /-- **Half-Radius Cell Slow Pullback Jets (`cell_halfRadius_pullback_slow_jets`)**:
 Produces pure Stage-A/B `(L_hx, L_slow)` (`1 ≤ L_hx`, `0 ≤ L_slow`) certifying `ContDiffOn ℝ ∞`,
 `JetBudget Q_quad 1` (`≤ L_hx`), AND `gap`-scaled positive derivatives (`≤ L_slow * gap`) for
 `(H_α, ξ_α)`, `bRight`, and `lLeft` pulled back along `(row, fderiv row)` + affine angular
 `(shiftAng, αAng)`! -/
-set_option maxHeartbeats 800000 in
 theorem cell_halfRadius_pullback_slow_jets
     {n m h N : ℕ} {M A : Type*}
     [TopologicalSpace M] [ChartedSpace (E n) M]
@@ -683,7 +683,7 @@ theorem cell_halfRadius_pullback_slow_jets
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => (q.2.2 • cell.hessian (Φ_cell q)) rc.1 rc.2) : HessVec n)) W_cell :=
       matToHessVec.contDiff.comp_contDiffOn (hαSm.smul hHsm)
     have hξ0 : ContDiffOn ℝ ∞ (fun q : P_cell => src.chart ((1 : ℝ), cell.angle (Φ_cell q))) W_cell :=
-      src.chart.contDiff.comp_contDiffOn
+      src.chart.toContinuousLinearMap.contDiff.comp_contDiffOn
         ((contDiffOn_const (c := (1 : ℝ))).prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.1))
     have hξsm : ContDiffOn ℝ ∞ (fun q : P_cell => q.2.2 • src.chart (1, cell.angle (Φ_cell q))) W_cell :=
       hαSm.smul hξ0
@@ -832,12 +832,6 @@ theorem cell_halfRadius_groundStress_lip_and_jets
             ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col) := by
   classical
   intro Out Stem Raw anchors nominal cell src L_k K_shift
-  let _ : NormedAddCommGroup (Out →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
-  let _ : NormedAddCommGroup (S →L[ℝ] Out) := ContinuousLinearMap.toNormedAddCommGroup
-  let _ : NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] S →L[ℝ] Out) :=
-    ContinuousLinearMap.toNormedAddCommGroup
-  let _ : NormedAddCommGroup (Out →L[ℝ] E (criticalDim n)) :=
-    ContinuousLinearMap.toNormedAddCommGroup
   let _ : ProperSpace (Out →L[ℝ] Out) := FiniteDimensional.proper ℝ (Out →L[ℝ] Out)
   let _ : ProperSpace Stem := prod_properSpace
   let _ : ProperSpace (S →L[ℝ] Out) := FiniteDimensional.proper ℝ (S →L[ℝ] Out)
@@ -966,7 +960,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     have hαSm : ContDiffOn ℝ ∞ (fun q : P_col => q.2.2.2) W_col :=
       (contDiff_snd.comp (contDiff_snd.comp contDiff_snd)).contDiffOn
     have hξ0 : ContDiffOn ℝ ∞ (fun q : P_col => src.chart ((1 : ℝ), cell.angle (Φ_col q))) W_col :=
-      src.chart.contDiff.comp_contDiffOn
+      src.chart.toContinuousLinearMap.contDiff.comp_contDiffOn
         ((contDiffOn_const (c := (1 : ℝ))).prodMk (hsm_guard.2.2.2.comp hΦSmW fun _ h => h.2.2.1))
     have hξSm : ContDiffOn ℝ ∞ (fun q : P_col => q.2.2.2 • src.chart (1, cell.angle (Φ_col q))) W_col :=
       hαSm.smul hξ0
@@ -1036,7 +1030,7 @@ theorem cell_halfRadius_groundStress_lip_and_jets
     have hd := hLip.dist_le_mul _ hq₁ _ hq₂
     rw [dist_eq_norm] at hd
     have hDistEq : dist (F_fr, w, sh₁, α₁) (F_fr, w, sh₂, α₂) ≤ dist sh₁ sh₂ + |α₁ - α₂| := by
-      simp only [Prod.dist_eq, dist_self, Real.dist_eq]
+      rw [Prod.dist_eq, Prod.dist_eq, Prod.dist_eq, dist_self, dist_self, Real.dist_eq]
       exact max_le (by positivity) (max_le (by positivity) (max_le (le_add_of_nonneg_right (abs_nonneg _)) (le_add_of_nonneg_left dist_nonneg)))
     exact hd.trans (mul_le_mul_of_nonneg_left hDistEq L_lip.coe_nonneg)
   · intro z hz stem O opO w_big row frame hRowSm hFrSm hRowJet hRowDerivJet hFrJet hInTube hInv colAt
@@ -1060,6 +1054,9 @@ theorem cell_halfRadius_groundStress_lip_and_jets
           simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hFrJet.2 0 (Nat.zero_le N_ord) x hx
         exact ⟨hx, hKW ⟨by simpa [Metric.mem_closedBall, dist_zero_right] using hFr0,
           ⟨hsum_mem z hz _ (hInTube x hx), hInv x hx⟩, hsh, hα⟩⟩
+      have hEqPull : (fun q : (NativeMarkSource 96 cell.d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) = g_col ∘ pullJ :=
+        funext fun _ => rfl
+      rw [hEqPull]
       exact ⟨W_j, hOpenWj, hSubWj, hgColSm.comp (hPullSm.mono fun _ h => ⟨mem_univ _, h.1⟩) fun _ h => h.2⟩
     intro sh hsh α hα
     let rawZ : E n → P_col := fun x => (frame x, (stem, (row x, fderiv ℝ row x)), (sh, α))
@@ -1080,6 +1077,8 @@ theorem cell_halfRadius_groundStress_lip_and_jets
         hFrSm hRowSm (hRowSm.fderiv_of_isOpen opO (m := ∞) (by simp))
         hFrJet hRowJet hRowDerivJet (fun x hx => hMK0 (rawZ x) (hRawK hx))
     have hOut := hSpecCol w_big opO Subset.rfl rawZ hRawSm hRawW hRawK hRawJet
+    have hEqRaw : colAt sh α = g_col ∘ rawZ := funext fun _ => rfl
+    rw [hEqRaw]
     exact ⟨hgColSm.comp hRawSm hRawW, hOut.2⟩
 
 end CellSlowJets
