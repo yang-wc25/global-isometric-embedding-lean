@@ -554,15 +554,18 @@ theorem ReachedGaussianPartition.joint_radial_moment_grids [DecidableEq L]
     let row (t:Fin 2):Finset (Bank t):=Finset.univ.filter (fun b:Bank t=>
       dist (centers ⟨t,b⟩) (origin a (owner b.1.val))≤halo)
     have equal : zone a = (Finset.univ:Finset (Fin 2)).sigma row := by
-      ext z
-      rcases z with ⟨t,b⟩
-      simp only [zone, row, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sigma]
+      ext ⟨t, b⟩
+      change dist (centers ⟨t, b⟩) (origin a (owner b.1.val)) ≤ halo ↔
+        (⟨t, b⟩ : Σ t : Fin 2, Bank t) ∈ Finset.univ.sigma row
+      rw [Finset.mem_sigma]
+      simp only [Finset.mem_univ, true_and, row, Finset.mem_filter]
     have count (t:Fin 2) : ((row t).card:ℝ)≤
         ((roomCap*sheets*slots:ℕ):ℝ)*(2*(halo/(step t:ℝ))+5)^n :=
       grid w bumps widths sheets slots sheetBound (step t) (origin a) halo nonneg small
     exact (Nat.cast_le (α := ℝ)).mp (by
       calc
-        ((zone a).card : ℝ) = ∑t:Fin 2,((row t).card:ℝ) := by simp only [equal,Finset.card_sigma,Nat.cast_sum]
+        ((zone a).card : ℝ) = ∑t:Fin 2,((row t).card:ℝ) := by
+          rw [equal, show (Finset.univ.sigma row).card = ∑ t : Fin 2, (row t).card from Finset.card_sigma _ _, Nat.cast_sum]
         _ ≤ localBound := Finset.sum_le_sum (fun t _=>count t)
         _ ≤ (m:ℝ) := Nat.le_ceil _)
   refine ⟨bound,?_⟩
@@ -678,7 +681,10 @@ theorem exists_quartic_cluster_sampling_entry {stage:ℕ} (par:PhysicalFeedbackP
       _ = (((weight*ordinary:ℝ≥0):ℝ)*h^(par.η-par.β)+
           ((weight*mixed:ℝ≥0):ℝ)*h^(c*par.η-2*(dv:ℝ)*par.β))*
           (1+(dep:ℝ)*h^(-(12*(n:ℝ)*(par.β+par.β+par.β)))) := by
-        dsimp only [p,weight]; push_cast; ring
+        have hw : (weight : ℝ) = Real.exp 1 := rfl
+        dsimp only [p]
+        rw [NNReal.coe_mul, NNReal.coe_mul, hw]
+        ring
       _ ≤ 1/4 := reserve
   apply lt_of_le_of_lt _ (by norm_num:(1/4:ℝ)<1)
   refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le nonneg)).trans spend
@@ -738,7 +744,7 @@ theorem raw_stratum_rectangle_bound {I:Type*} [Fintype I] (X:I→Type*) [∀i,Me
       simpa only [Finset.prod_const,Finset.card_univ] using
         (Finset.prod_le_prod' (s:=Finset.univ) (fun i _=>floor i))
     calc
-      _ ≤ (∏i,μ i (U i))*(Measure.pi law) (read ⁻¹' A) := mul_le_mul_right' counted _
+      _ ≤ (∏i,μ i (U i))*(Measure.pi law) (read ⁻¹' A) := mul_le_mul' counted le_rfl
       _ = ((∏i,μ i (U i)) • (Measure.pi law).map read) A := by
         rw [Measure.smul_apply,smul_eq_mul,Measure.map_apply hread ha]
       _ = ((Measure.pi μ).restrict (Set.univ.pi U)) A := congrArg (fun ν:Measure ((i:I)→X i)=>ν A) eqn
@@ -762,8 +768,8 @@ theorem joint_sampled_section_bound {Key:Type*} [Fintype Key]
   let outer:=Measure.pi (fun i:{j:Key//¬j∈S}=>law i.val)
   let event:=e.symm ⁻¹' bad
   have eventMeas:MeasurableSet event:=e.symm.measurable meas
-  have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):=
-    measurePreserving_piEquivPiSubtypeProd law (·∈S)
+  have map:MeasurePreserving e (Measure.pi law) (inner.prod outer):= by
+    convert measurePreserving_piEquivPiSubtypeProd law (·∈S)
   have pair:(Measure.pi law) bad=(inner.prod outer) event:=by
     rw [←map.map_eq,Measure.map_apply e.measurable eventMeas]
     congr 1
@@ -808,7 +814,7 @@ theorem actual_raw_strata_sections {Key:Type*} [Fintype Key] (X:Key→Type*) [�
   have bound := joint_sampled_section_bound (fun i=>↥(U i)) law S (read ⁻¹' B)
     (hread badMeas) (price/reserve^S.card)
   apply bound
-  intro y
+  intro _eU y
   let test:Set ((i:↥S)→X i.val):={x | e.symm (x,fun i=>(y i).val)∈B}
   have testMeas:MeasurableSet test:=(e.symm.measurable.comp (measurable_id.prodMk measurable_const)) badMeas
   have fromRaw:=raw_stratum_rectangle_bound (fun i:↥S=>X i.val) (fun i=>μ i.val)
@@ -903,9 +909,9 @@ theorem genuine_radial_pair_remez {k n i j:ℕ} (Q:MvPolynomial (Fin (k+2)) ℝ)
     · intro hz
       exact ⟨hz.1.2,hz.2⟩
   have recast:{z:ℝ×ℝ| |MvPolynomial.eval (Fin.cons (α z.2) (Fin.cons (α z.1) tail)) Q|≤t}=smallSet:=by
-    ext z; change _ ↔ |F (move z)|≤t;rw [value]
+    ext z; change _ ↔ |F (move z)|≤t; rw [value]; rfl
   change _≤_
-  rw [recast,show ν.prod ν=mass.restrict box from Measure.prod_restrict _ _ _ _,
+  rw [recast,show ν.prod ν=mass.restrict box from Measure.prod_restrict _ _,
     Measure.restrict_apply ms,same,←Measure.restrict_apply (moveMeas me),←Measure.map_apply moveMeas me]
   calc
     _ ≤ ((ENNReal.ofReal (a⁻¹^2)) • mass) event := reg event
@@ -956,6 +962,7 @@ theorem registered_radial_determinant_price {I V S:Type*} [Fintype I] [Decidable
     (by omega) (by omega) hp scale positive small floor nonneg coeff (fun _:Fin 1=>1)
   have eval (x y:ℝ):MvPolynomial.eval (Fin.cons y (Fin.cons x (fun _:Fin 1=>1))) Q=
       p (shift+(x*c₁) • u+(y*c₂) • v):=by
+    dsimp only [p]
     rw [← read x y]
     congr 1
     funext a
@@ -1020,7 +1027,8 @@ theorem calibrated_joint_radial_stage_entry {Test BIdx F₁:Type*}
     min baseCap (min 1 joint),lt_min bp.1 (lt_min one_pos jpos),min_le_left _ _,
     (min_le_right _ _).trans (min_le_left _ _),?_⟩
   intro h hp within j
-  simpa only [NNReal.coe_div,NNReal.coe_pow,NNReal.coe_mk,denom] using
+  have hdenom : (denom : ℝ) = reserve := rfl
+  simpa only [NNReal.coe_div, NNReal.coe_pow, hdenom] using
     spend j h hp (((within.trans (min_le_right _ _)).trans (min_le_right _ _)).trans
       (below j (Finset.mem_univ j)))
 
