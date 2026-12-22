@@ -4,8 +4,8 @@ import CriticalEmbedding.Coefficients.NativeGaussianCoreReadings
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 40000
-set_option synthInstance.maxHeartbeats 30000
+set_option maxHeartbeats 100000
+set_option synthInstance.maxHeartbeats 60000
 set_option diagnostics true
 set_option diagnostics.threshold 500
 set_option synthInstance.maxSize 4096
@@ -101,9 +101,19 @@ theorem gaussianCoreReadings_eta_diag
       (plane := plane) (pivot := originalMaterialPivot (X := Model →L[ℝ] ℝ) piv) F)
     (j : Fin (n / (17 * 96))) (v : Fin 96 → ℝ)
     (K : Set ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker))
-    (κ : ℝ)
-    (hcore : L.gaussianCoreReadings g j v K κ) :
-    L.gaussianCoreReadings g j v K κ :=
-  fun w hw => ⟨(hcore w hw).choose, (hcore w hw).choose_spec⟩
+    (κ a₀ : ℝ) (le : κ ≤ a₀)
+    (hcore : L.gaussianCoreReadings g j v K a₀) :
+    L.gaussianCoreReadings g j v K κ := by
+  intro w hw
+  have hx := (hcore w hw).choose
+  have sp := (hcore w hw).choose_spec
+  have hweak := sp.2.2.2.2.2
+  have sur := hweak.choose
+  have hright := hweak.choose_spec
+  have right := hright.choose
+  have weak := hright.choose_spec
+  exact ⟨hx, (Metric.closedBall_subset_closedBall le).trans sp.1, sp.2.1, sp.2.2.1,
+    L.floorAt_mono le sp.2.2.2.1, fun t ht => le.trans (sp.2.2.2.2.1 t ht),
+    sur, right, fun t ht => le.trans (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
