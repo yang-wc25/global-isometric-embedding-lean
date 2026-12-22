@@ -12,6 +12,7 @@ with zero dependence on `NativeMeasuredSmoothedShape`, `NativePurchasedShapeHist
 noncomputable section
 
 set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096

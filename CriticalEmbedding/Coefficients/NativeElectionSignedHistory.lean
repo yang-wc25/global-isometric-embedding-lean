@@ -59,6 +59,7 @@ import Mathlib.Data.Nat.Choose.Sum
 noncomputable section
 
 set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
