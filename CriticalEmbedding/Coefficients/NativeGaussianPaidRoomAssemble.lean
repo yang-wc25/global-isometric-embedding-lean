@@ -38,6 +38,14 @@ open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
+private theorem apply_dep_heq.{u, v, w}
+    {α : Type u} {P : α → Prop} {β : Type v} {γ : α → Type w}
+    (F : ∀ p, P p → β → γ p)
+    {p₁ p₂ : α} (hp : p₁ = p₂) {h₁ : P p₁} {h₂ : P p₂}
+    {x₁ x₂ : β} (hx : HEq x₁ x₂) :
+    HEq (F p₁ h₁ x₁) (F p₂ h₂ x₂) := by
+  subst hp; cases eq_of_heq hx; rfl
+
 private theorem prod_fst_heq.{u, v} {α : Type u} {β₁ β₂ : Type v} (hβ : β₁ = β₂)
     (w₁ : α × β₁) (w₂ : α × β₂) (hw : HEq w₁ w₂) : w₁.1 = w₂.1 := by
   subst hβ; cases eq_of_heq hw; rfl
@@ -190,21 +198,6 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.RawSignedProgram.floorAt
   materialPencilRead
 
-private theorem native_eval_heq
-    {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
-    {μ : ChartSpace → UnitMark}
-    {P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ}
-    {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
-    {q : Parameter} {a : ChartSpace} {ha : (q,a) ∈ P.rawSource}
-    {p₁ p₂ : Parameter × ChartSpace} (hp : p₁ = p₂)
-    {hx₁ : p₁ ∈ P.rawSource} {hx₂ : p₂ ∈ P.rawSource}
-    {x₁ x₂ : (Cmp P q a ha imm).ker} (hx : HEq x₁ x₂) :
-    HEq ((P.nativeStressAtMark b p₁.1 p₁.2 hx₁ imm
-            (P.varyingStressEquiv b q a ha p₁.1 p₁.2 hx₁ imm x₁)).val)
-        ((P.nativeStressAtMark b p₂.1 p₂.2 hx₂ imm
-            (P.varyingStressEquiv b q a ha p₂.1 p₂.2 hx₂ imm x₂)).val) := by
-  subst hp; cases eq_of_heq hx; rfl
-
 theorem paid_room_core_from_group_norms
     (width : lo < hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
     (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) width.le radius B)
@@ -257,7 +250,11 @@ theorem paid_room_core_from_group_norms
       have hsrc := sp.2.1 t ht
       refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
       intro i
-      refine native_eval_heq (hp := prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl) ?_
+      refine apply_dep_heq
+        (fun (p : Parameter × ChartSpace) (h : p ∈ P.rawSource) (x : (Cmp P q a ha imm).ker) =>
+          (P.nativeStressAtMark b p.1 p.2 h imm
+            (P.varyingStressEquiv b q a ha p.1 p.2 h imm x)).val)
+        (prod_fst_heq (cubicCoords_eq_of_group rfl HEq.rfl) w w HEq.rfl) ?_
       refine cubicSymm_from_submodule ?_ HEq.rfl ?_ HEq.rfl HEq.rfl
       · exact subtype_eq_of_mem rfl rfl HEq.rfl HEq.rfl
       · exact submodule_module_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl,
