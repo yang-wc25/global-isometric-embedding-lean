@@ -81,6 +81,20 @@ theorem gaussianSuccessWindow_ball_pair {I : Type*} [Fintype I]
       Metric.closedBall (pairStructuredReading pair) r ⊆ gaussianSuccessWindow v :=
   gaussianSuccessWindow_ball _ _ rank ind
 
+theorem gaussianSuccessWindow_ball_of_eq {I : Type*} [Fintype I]
+    {target : CubicStructuredTarget}
+    (pair : (Fin 2 → Matrix I (Fin 96) ℝ) × (Fin 2 → Matrix I (Fin 96) ℝ))
+    (heq : target = pairStructuredReading pair)
+    (rank : 9 ≤ ((phaseRowGram (columnsOfRealImag (pair.1 0) (pair.1 1))
+      (columnsOfRealImag (pair.2 0) (pair.2 1))).map Complex.re).rank)
+    (ind : ∃ v : Fin 96 → ℝ, LinearIndependent ℝ (fun k =>
+      physicalReadingForms (columnsOfRealImag (pair.1 0) (pair.1 1))
+        (columnsOfRealImag (pair.2 0) (pair.2 1)) k v)) :
+    ∃ v : Fin 96 → ℝ, ∃ r > 0,
+      Metric.closedBall target r ⊆ gaussianSuccessWindow v := by
+  subst heq
+  exact gaussianSuccessWindow_ball _ _ rank ind
+
 theorem dite_apply_eq {p : Prop} [Decidable p] {α β : Type*}
     (f : α → β) (g : p → α) (a₀ : α) (b₀ : β) (hp : p) :
     (if h : p then f (g h) else b₀) = f (if h : p then g h else a₀) := by
@@ -245,6 +259,12 @@ theorem paid_room_target_eq
       w0.1.val.1 w0.1.val.2 hx (L.u j (w0.1.val, w0.2)) (L.right j (w0.1.val, w0.2)) (L.left j (w0.1.val, w0.2)))
     0 0 w0.1.property
 
+attribute [local irreducible]
+  pairStructuredReading
+  columnsOfRealImag phaseRowGram physicalReadingForms gaussianSuccessWindow
+  MaterialKernelPatch.RawSignedProgram.gaussianMatrices
+  MaterialKernelPatch.continuedGaussianTarget
+
 theorem paid_room_ball_for_witness
     {ord : lo ≤ hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → Arr}
     {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
@@ -280,9 +300,10 @@ theorem paid_room_ball_for_witness
     ∃ (v : Fin 96 → ℝ) (rad : ℝ), 0 < rad ∧
       Metric.closedBall
         (P.continuedGaussianTarget b q a ha imm names basis coords L.u L.right L.left (w0.1.val, w0.2) j) rad
-        ⊆ gaussianSuccessWindow v := by
-  obtain ⟨v, rad, hrad, all⟩ := gaussianSuccessWindow_ball_pair _ rank ind
-  rw [← paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L names basis coords w0 j] at all
-  exact ⟨v, rad, hrad, all⟩
+        ⊆ gaussianSuccessWindow v :=
+  gaussianSuccessWindow_ball_of_eq
+    (L.gaussianMatrices b P names basis coords (w0.1.val, w0.2) j)
+    (paid_room_target_eq b «D» raw z m ρ sf θ d ds ε δ C code L names basis coords w0 j)
+    rank ind
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
