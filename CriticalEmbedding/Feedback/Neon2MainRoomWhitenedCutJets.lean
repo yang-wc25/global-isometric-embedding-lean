@@ -31,7 +31,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 120000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -41,6 +41,31 @@ open Set Function Filter Metric Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology RealInnerProductSpace NNReal ComplexOrder MatrixOrder ComplexConjugate
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev wcjMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev wcjMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev wcjMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] wcjMapNorm wcjMapSeminorm wcjMapSpace
+
+private abbrev wcjMapOpNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : Norm (A →L[ℝ] B) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev wcjMapTopology (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : TopologicalSpace (A →L[ℝ] B) := by
+  letI : NormedAddCommGroup (A →L[ℝ] B) := wcjMapNorm A B
+  infer_instance
+
+attribute [local instance 2300] wcjMapOpNorm wcjMapTopology
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomWhitenedCutJets
 
@@ -873,7 +898,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
                 (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ)))
           (K2 * (K2 * B_bk) ^ (s + 2) * (K2 * (C_mix * L_hx) * (K2 * M_dP * M_incl))) := by
       have hDFJ' : ForcingJet ((s + 1) + Q_quad) b O_big O_big (fderiv ℝ P_ker) M_dP := by
-        have h := hDFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+        have h := hDFJ.change_width (k := (s + 1) + Q_quad) (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
         simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
       have hP1 := spatial_fderiv_forcingJet_unit_eval (s := s + 1) opObig opΩu hMaps hPFJ.smooth hDFJ' w'
       have hVec := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (S →L[ℝ] S))
@@ -929,7 +954,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
         (fun q : E n × Ang => dir (c₀ + (b : ℝ) • q.1, q.2) r (c₀ + (b : ℝ) • q.1) a i) M_dir0 := by
     have hPFJ0 : ForcingJet (0 + Q_quad) b O_big O_big P_ker M_P := by
-      have h := hPFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+      have h := hPFJ.change_width (k := 0 + Q_quad) (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
       simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
     have hP0 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := 0) hPFJ0 Fin.elim0
     let L_r : (S →L[ℝ] S) →L[ℝ] (S →L[ℝ] ℂ) :=
@@ -946,13 +971,13 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       have h2 (u : Fin n) : ‖InnerProductSpace.toDual ℝ (E n) (e₀ u)‖ = 1 := by
         rw [LinearIsometryEquiv.norm_map]; simp [e₀]
       rw [h2 r, h2 i, mul_one, mul_one] at h1
-      exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul h1 (K.le_opNorm v) (norm_nonneg _) (norm_nonneg _))).trans_eq (by ring)
+      exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul h1 (K.le_opNorm v) (norm_nonneg _) hCmix0)).trans_eq (by ring)
     have hLP := jetBudget_increase (jetBudget_clm opΩu Subset.rfl L_r hP0) (mul_le_mul_of_nonneg_right hLrNorm hMP)
     have hApp := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (S →L[ℝ] ℂ))
       ContinuousLinearMap.norm_id_le hLP (hInclUnit a)
     refine jetBudget_congr opΩu Subset.rfl hApp fun q hq => ?_
-    change ((mixedStressCovector «D».stress (InnerProductSpace.toDual ℝ (E n) (e₀ r))
-      (InnerProductSpace.toDual ℝ (E n) (e₀ i)) (P_ker (c₀ + (b : ℝ) • q.1) (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ) = _
+    simp only [pow_zero, one_smul, iteratedFDeriv_zero_apply, ContinuousLinearMap.id_apply, L_r,
+      ContinuousLinearMap.compL_apply, ContinuousLinearMap.comp_apply, Complex.ofRealCLM_apply]
     rw [← hKerEq _ (hMaps hq)]; rfl
   have hDir1Jet (l a i : Fin n) :
       JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
@@ -986,7 +1011,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
               ((iteratedFDeriv ℝ 1 P_ker (c₀ + (b : ℝ) • q.1) (fun _ => e₀ r))
                 (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ)) (K2 * B_bk * M_car1) := by
       have hDFJ0 : ForcingJet (0 + Q_quad) b O_big O_big (fderiv ℝ P_ker) M_dP := by
-        have h := hDFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+        have h := hDFJ.change_width (k := 0 + Q_quad) (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
         simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
       have hP1 := spatial_fderiv_forcingJet_unit_eval (s := 0) opObig opΩu hMaps hPFJ.smooth hDFJ0 (fun _ => r)
       simp only [pow_zero, one_smul] at hP1
@@ -1023,9 +1048,17 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         ((L_all.contDiff.comp_contDiffOn hPFJ.smooth).contDiffAt (opObig.mem_nhds (hMaps hq)))
           |>.congr_of_eventuallyEq hGerm
       have hPull := nativeSource_iteratedFDeriv_eq (H p) (hHsym q hq).1 (hHsym q hq).2 (m := 1) hAt (fun _ => l)
-      change _ = fderiv ℝ (nativeSource (H p) (fun y => fun (_ _ : Unit) => car p y a i) · () ())
-        (nativeForwardPoint (H p) p.1) ((fun _ : Fin 1 => e₀ l) 0)
-      rw [← iteratedFDeriv_one_apply, hPull]
+      have hF1 : fderiv ℝ (fun x => nativeSource (H p) (fun y _ _ => car p y a i) x () ())
+          (nativeForwardPoint (H p) p.1) (e₀ l) =
+          iteratedFDeriv ℝ 1 (fun x => nativeSource (H p) (fun y _ _ => car p y a i) x () ())
+            (nativeForwardPoint (H p) p.1) (fun _ => e₀ l) :=
+        (iteratedFDeriv_one_apply (𝕜 := ℝ) (fun _ => e₀ l)).symm
+      change ∑ r : Fin n, nativeBack (H p) r l •
+          ((mixedStressCovector «D».stress (ξ p) (InnerProductSpace.toDual ℝ (E n) (e₀ i))
+            ((iteratedFDeriv ℝ 1 P_ker p.1 (fun _ => e₀ r)) (graph.inclusion p.1 (basis a))) : ℝ) : ℂ) =
+        fderiv ℝ (fun x => nativeSource (H p) (fun y _ _ => car p y a i) x () ())
+          (nativeForwardPoint (H p) p.1) (e₀ l)
+      rw [hF1, hPull]
       let eFin1 : (Fin 1 → Fin n) ≃ Fin n := Equiv.funUnique (Fin 1) (Fin n)
       rw [← Equiv.sum_comp eFin1.symm]
       refine Finset.sum_congr rfl fun r _ => ?_
@@ -1080,7 +1113,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
                   (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))) : ℝ) : ℂ))
             (K2 * B_rt * (K2 * (C_mix * M_P) * M_incl)) := by
         have hPFJs : ForcingJet ((s + 1) + Q_quad) b O_big O_big P_ker M_P := by
-          have h := hPFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+          have h := hPFJ.change_width (k := (s + 1) + Q_quad) (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
           simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
         have hP1 := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := s + 1) hPFJs w'
         let L_u : (S →L[ℝ] S) →L[ℝ] (S →L[ℝ] ℂ) :=
@@ -1097,7 +1130,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           have h2 (t : Fin n) : ‖InnerProductSpace.toDual ℝ (E n) (e₀ t)‖ = 1 := by
             rw [LinearIsometryEquiv.norm_map]; simp [e₀]
           rw [h2 u, h2 i, mul_one, mul_one] at h1
-          exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul h1 (K.le_opNorm v) (norm_nonneg _) (norm_nonneg _))).trans_eq (by ring)
+          exact ((ContinuousLinearMap.le_opNorm _ _).trans (mul_le_mul h1 (K.le_opNorm v) (norm_nonneg _) hCmix0)).trans_eq (by ring)
         have hLP := jetBudget_increase (jetBudget_clm opΩu Subset.rfl L_u hP1) (mul_le_mul_of_nonneg_right hLuNorm hMP)
         have hVal := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (S →L[ℝ] ℂ))
           ContinuousLinearMap.norm_id_le hLP (hInclUnit a)
@@ -1148,7 +1181,8 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (InnerProductSpace.toDual ℝ (E n) (e₀ i))
             (((b : ℝ) ^ (s + 1) • iteratedFDeriv ℝ (s + 1) P_ker p.1 (fun l => e₀ (w' l)))
               (graph.inclusion p.1 (basis a))) : ℝ) : ℂ) := by
-      simp [L_dir, FunLike.coe_sum, smul_apply]
+      simp only [L_dir, _root_.sum_apply, _root_.smul_apply, ContinuousLinearMap.comp_apply,
+        ContinuousLinearMap.apply_apply, Complex.ofRealCLM_apply]
     rw [← hLdirApp, hC, map_smul]; rfl
   have hChrJet := (hGeoTan b μ hμ hμ1 «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
     O_big O_big opObig Subset.rfl R₀ R_B F₀ E₁ hGeo hHess).2
@@ -1170,19 +1204,24 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
     have hRawTerm (w' : Fin s → Fin n) :
         JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
           (fun q : E n × Ang => (∏ l : Fin s, nativeBack (H (c₀ + (b : ℝ) • q.1, q.2)) (w' l) (word l)) •
-            ((b : ℝ) • ((b : ℝ) ^ s • iteratedFDeriv ℝ s (fun y => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y).comp (P_ker y))
-              (c₀ + (b : ℝ) • q.1) (fun l => e₀ (w' l)) (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a)) : ℝ) : ℂ))
+            Complex.ofRealCLM ((b : ℝ) • ((b : ℝ) ^ s • iteratedFDeriv ℝ s (fun y => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y).comp (P_ker y))
+              (c₀ + (b : ℝ) • q.1) (fun l => e₀ (w' l)) (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a)))))
           (K2 * (K2 * B_bk) ^ s * (K2 * ((2 : ℝ) ^ (S_ord + 2 + Q_quad) * C_chr * M_P) * M_incl)) := by
       have hPairFJs : ForcingJet (s + Q_quad) b O_big O_big
           (fun y : E n => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y).comp (P_ker y))
           ((2 : ℝ) ^ (S_ord + 2 + Q_quad) * C_chr * M_P) := by
-        have h := hPairFJ.change_width (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
+        have h := hPairFJ.change_width (k := s + Q_quad) (v := b) (U' := O_big) (Z' := O_big) (by omega) Subset.rfl Subset.rfl
         simpa only [div_self b.property.ne', max_self, one_pow, one_mul] using h
       have hD := spatial_forcingJet_unit_eval opObig opΩu hMaps (kOrd := s) hPairFJs w'
       have hApp := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (StrongDual ℝ S))
         ContinuousLinearMap.norm_id_le hD (hInclUnit a)
-      have hSc := jetBudget_increase (JetBudget.const_smul opΩu Subset.rfl (b : ℝ) hApp)
-        (by rw [abs_of_pos b.property]; exact mul_le_of_le_one_left (by positivity) hb1)
+      have hSc : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
+          (fun q : E n × Ang => (b : ℝ) • ((b : ℝ) ^ s • iteratedFDeriv ℝ s
+            (fun y => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y).comp (P_ker y))
+            (c₀ + (b : ℝ) • q.1) (fun l => e₀ (w' l)) (graph.inclusion (c₀ + (b : ℝ) • q.1) (basis a))))
+          (K2 * ((2 : ℝ) ^ (S_ord + 2 + Q_quad) * C_chr * M_P) * M_incl) :=
+        jetBudget_increase (JetBudget.const_smul opΩu Subset.rfl (b : ℝ) hApp)
+          (by rw [abs_of_pos b.property]; exact mul_le_of_le_one_left (by positivity) hb1)
       have hC := jetBudget_increase (jetBudget_clm opΩu Subset.rfl Complex.ofRealCLM hSc)
         ((mul_le_mul_of_nonneg_right
           (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => by simp [Complex.norm_real])
@@ -1250,10 +1289,11 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (Finset.mem_univ i)).trans hSumE)⟩, hSumE⟩
         have he0 : cutExpToFinsupp e0 = eTot := by ext i; rfl
         rw [Finset.sum_eq_single e0]
-        · simp [mon, hP, he0, polyCutVec_apply, coeff_monomial]
+        · simp [mon, hP, he0, eTot, polyCutVec_apply, coeff_monomial]
         · intro e _ hne
-          have hne' : cutExpToFinsupp e ≠ eTot := fun h => hne (cutExpToFinsupp_injective (h.trans he0.symm))
-          simp [mon, hP, polyCutVec_apply, coeff_monomial, hne'.symm]
+          have hne' : (∑ l : Fin mOrd, Finsupp.single (word l) 1) ≠ cutExpToFinsupp e :=
+            fun h => hne (cutExpToFinsupp_injective (he0.trans h).symm)
+          simp [mon, hP, polyCutVec_apply, coeff_monomial, hne']
         · intro h; exact (h (Finset.mem_univ e0)).elim
       nlinarith [norm_nonneg (mon word)]
     let termL (word : Fin mOrd → Fin n) : ℂ →L[ℝ] CutSpace n mOrd :=
@@ -1316,10 +1356,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       M_each (⟨k', by omega⟩, ⟨d', by omega⟩) ≤ M_Q :=
     (le_max_right 0 _).trans (Finset.single_le_sum (fun _ _ => le_max_left 0 _)
       (Finset.mem_univ ((⟨k', by omega⟩, ⟨d', by omega⟩) : finIdx)))
-  match k with
-  | 0 => omega
-  | 1 =>
-    refine ⟨?_, fun q _ f hf => ?_⟩
+  rcases k with _ | _ | s
+  · omega
+  · refine ⟨?_, fun q _ f hf => ?_⟩
     · have hS1 := jetBudget_sum opΩu Subset.rfl Finset.univ
         (fun i q => constMatMulXCLM d i (drift (spatialEntries (nativeSource (H (c₀ + (b : ℝ) • q.1, q.2))
             (car (c₀ + (b : ℝ) • q.1, q.2))) (nativeForwardPoint (H (c₀ + (b : ℝ) • q.1, q.2)) (c₀ + (b : ℝ) • q.1)))
@@ -1329,16 +1368,18 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
         (fun i => ‖constMatMulXCLM (n := n) d i‖ * ((n : ℝ) ^ 2 * M_drift))
         (fun i _ => jetBudget_clm opΩu Subset.rfl (constMatMulXCLM d i)
           (jetBudget_increase (Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ ((n : ℝ) * M_drift) (by positivity)
-            fun a => Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ M_drift (by positivity) fun l => hDriftJet i a l)
-            (le_of_eq (by simp [sq, mul_assoc]))))
+            fun a => by simpa only [Fintype.card_fin] using
+              Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ M_drift (by positivity) fun l => hDriftJet i a l)
+            (le_of_eq (by simp [Fintype.card_fin, sq, mul_assoc]))))
       have hS2 := jetBudget_sum opΩu Subset.rfl Finset.univ
         (fun i q => constMatPderivCLM d i (nativeDirections (H (c₀ + (b : ℝ) • q.1, q.2))
           (dir (c₀ + (b : ℝ) • q.1, q.2)) i (nativeForwardPoint (H (c₀ + (b : ℝ) • q.1, q.2)) (c₀ + (b : ℝ) • q.1))))
         (fun i => ‖constMatPderivCLM (n := n) d i‖ * ((n : ℝ) ^ 2 * M_dir1))
         (fun i _ => jetBudget_clm opΩu Subset.rfl (constMatPderivCLM d i)
           (jetBudget_increase (Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ ((n : ℝ) * M_dir1) (by positivity)
-            fun a => Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ M_dir1 (by positivity) fun l => hDir1Jet i a l)
-            (le_of_eq (by simp [sq, mul_assoc]))))
+            fun a => by simpa only [Fintype.card_fin] using
+              Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ M_dir1 (by positivity) fun l => hDir1Jet i a l)
+            (le_of_eq (by simp [Fintype.card_fin, sq, mul_assoc]))))
       have hTot := jetBudget_add opΩu Subset.rfl hS1 hS2
       refine jetBudget_increase hTot ?_
       rw [← Finset.sum_add_distrib]
@@ -1352,26 +1393,30 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             polyApply (constMatrix _) (fun l => pderiv i (f l))) a).totalDegree ≤ 1 + d
         refine (totalDegree_add _ _).trans (max_le ?_ ?_)
         · rw [Finset.sum_apply]
-          refine (totalDegree_finset_sum _ _).trans (Finset.sup_le fun i _ => ?_)
+          refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun i _ => ?_)
           simp only [Pi.smul_apply, smul_eq_mul, polyApply, Matrix.mulVec, dotProduct, constMatrix]
           refine (totalDegree_mul _ _).trans (Nat.add_le_add
-            ((totalDegree_mul _ _).trans (by simp [totalDegree_X]))
-            ((totalDegree_finset_sum _ _).trans (Finset.sup_le fun l _ =>
+            ((totalDegree_mul _ _).trans (by simp [← map_mul, totalDegree_C, totalDegree_X]))
+            ((totalDegree_finsetSum _ _).trans (Finset.sup_le fun l _ =>
               (totalDegree_mul _ _).trans (by simpa only [totalDegree_C, zero_add] using hf l))))
         · rw [Finset.sum_apply]
-          refine (totalDegree_finset_sum _ _).trans (Finset.sup_le fun i _ => ?_)
+          refine (totalDegree_finsetSum _ _).trans (Finset.sup_le fun i _ => ?_)
           simp only [Pi.smul_apply, smul_eq_mul, polyApply, Matrix.mulVec, dotProduct, constMatrix]
           refine (totalDegree_mul _ _).trans (by
             simpa only [totalDegree_C, zero_add] using
-              ((totalDegree_finset_sum _ _).trans (Finset.sup_le fun l _ =>
+              ((totalDegree_finsetSum _ _).trans (Finset.sup_le fun l _ =>
                 (totalDegree_mul _ _).trans (by
                   simpa only [totalDegree_C, zero_add] using ((pderiv_totalDegree_le (f l) i).trans (hf l)).trans (by omega)))))
       refine ⟨hDeg1, fun a => ?_⟩
       dsimp only [Q_cut]
-      simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.sum_apply, Finset.sum_apply]
+      simp only [_root_.add_apply, _root_.sum_apply]
       change (∑ i : Fin n, constMatMulXCLM d i _ (fun l => polyCutVec d (f l)) a) +
           (∑ i : Fin n, constMatPderivCLM d i _ (fun l => polyCutVec d (f l)) a) =
-        polyCutVec (1 + d) ((∑ i : Fin n, _) a + (∑ i : Fin n, _) a)
+        polyCutVec (1 + d)
+          ((∑ i : Fin n, (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹) * X i) •
+              polyApply (constMatrix _) f) a +
+            (∑ i : Fin n, (C (Real.sqrt (2 * (1 : ℝ)) : ℂ) : MvPolynomial (Fin n) ℂ) •
+              polyApply (constMatrix _) (fun l => pderiv i (f l))) a)
       rw [polyCutVec_add, Finset.sum_apply, Finset.sum_apply, polyCutVec_sum, polyCutVec_sum]
       congr 1
       · refine Finset.sum_congr rfl fun i _ => ?_
@@ -1390,8 +1435,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           Matrix.mulVec, dotProduct, constMatrix, Finset.mul_sum, polyCutVec_sum]
         refine Finset.sum_congr rfl fun l _ => ?_
         rw [← polyCutVec_C_mul]; congr 1; rw [map_mul]; ring
-  | s + 2 =>
-    have hs : s ≤ S_ord := by omega
+  · have hs : s ≤ S_ord := by omega
     refine ⟨?_, fun q _ f hf => ?_⟩
     · have hJetA : JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u
           (fun q => matPolyApplyCLM (s + 2) d (fun a l => polyCutVec (s + 2)
@@ -1401,8 +1445,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
           (‖matPolyApplyCLM (n := n) (s + 2) d‖ * ((n : ℝ) ^ 2 * M_polyCar s)) := by
         refine jetBudget_clm opΩu Subset.rfl (matPolyApplyCLM (s + 2) d) ?_
         refine jetBudget_increase (Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ ((n : ℝ) * M_polyCar s) (by positivity)
-          fun a => Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyCar s) (by positivity) fun l => ?_)
-          (le_of_eq (by simp [sq, mul_assoc]))
+          fun a => by simpa only [Fintype.card_fin] using
+            Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyCar s) (by positivity) fun l => ?_)
+          (le_of_eq (by simp [Fintype.card_fin, sq, mul_assoc]))
         have hT := hTaylorCut (mOrd := s + 2) (fun word q => (b : ℝ) ^ (s + 1) •
             iteratedFDeriv ℝ (s + 2) (fun y => (Complex.I • nativeSource (H (c₀ + (b : ℝ) • q.1, q.2))
                 (car (c₀ + (b : ℝ) • q.1, q.2)) y) a l)
@@ -1427,7 +1472,8 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show (s + 1) + (d + 1) ≤ (s + 2) + d by omega)))
           (jetBudget_clm opΩu Subset.rfl (matPolyApplyCLM (s + 1) (d + 1))
             (jetBudget_increase (Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ ((n : ℝ) * M_polyDir s) (by positivity)
-              fun a => Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyDir s) (by positivity) fun l => by
+              fun a => by simpa only [Fintype.card_fin] using
+                Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyDir s) (by positivity) fun l => by
                 have hT := hTaylorCut (mOrd := s + 1) (fun word q => (b : ℝ) ^ (s + 1) •
                     iteratedFDeriv ℝ (s + 1) (fun y => nativeDirections (H (c₀ + (b : ℝ) • q.1, q.2))
                         (dir (c₀ + (b : ℝ) • q.1, q.2)) i y a l)
@@ -1438,7 +1484,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
                 simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
                   ← Complex.ofReal_pow, Finset.mul_sum]
                 rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring)
-              (le_of_eq (by simp [sq, mul_assoc]))))
+              (le_of_eq (by simp [Fintype.card_fin, sq, mul_assoc]))))
         have hCompNorm : ‖ContinuousLinearMap.compL ℝ (Fin n → CutSpace n (d + 1)) (Fin n → CutSpace n ((s + 1) + (d + 1)))
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show (s + 1) + (d + 1) ≤ (s + 2) + d by omega))‖ ≤
             ‖cutEmbedRowCLM (n := n) (show (s + 1) + (d + 1) ≤ (s + 2) + d by omega)‖ :=
@@ -1468,7 +1514,8 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show s + d ≤ (s + 2) + d by omega)))
           (jetBudget_clm opΩu Subset.rfl (matPolyApplyCLM s d)
             (jetBudget_increase (Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ ((n : ℝ) * M_polyCon s) (by positivity)
-              fun a => Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyCon s) (by positivity) fun l => by
+              fun a => by simpa only [Fintype.card_fin] using
+                Neon2TransportMenuJets.jetBudget_pi opΩu Subset.rfl _ (M_polyCon s) (by positivity) fun l => by
                 have hT := hTaylorCut (mOrd := s) (fun word q => (b : ℝ) ^ (s + 1) •
                     iteratedFDeriv ℝ s (fun y => nativeSource (H (c₀ + (b : ℝ) • q.1, q.2))
                         (con (c₀ + (b : ℝ) • q.1, q.2)) y a l)
@@ -1479,7 +1526,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
                 simp only [Matrix.smul_apply, matrixTaylor, entryTaylor, smul_eq_C_mul, Complex.real_smul,
                   ← Complex.ofReal_pow, Finset.mul_sum]
                 rw [Finset.mul_sum]; refine Finset.sum_congr rfl fun word _ => by rw [map_mul]; ring)
-              (le_of_eq (by simp [sq, mul_assoc]))))
+              (le_of_eq (by simp [Fintype.card_fin, sq, mul_assoc]))))
         have hCompNorm : ‖ContinuousLinearMap.compL ℝ (Fin n → CutSpace n d) (Fin n → CutSpace n (s + d))
             (Fin n → CutSpace n ((s + 2) + d)) (cutEmbedRowCLM (show s + d ≤ (s + 2) + d by omega))‖ ≤
             ‖cutEmbedRowCLM (n := n) (show s + d ≤ (s + 2) + d by omega)‖ :=

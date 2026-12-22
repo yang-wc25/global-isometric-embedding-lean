@@ -701,13 +701,15 @@ theorem universal_marked_material_buffer_jet_price_of_raw
             r () l) W_hx :=
         ContDiffOn.sum fun q' _ => (Complex.ofRealCLM.contDiff.comp_contDiffOn (hRootSm r q')).mul contDiffOn_const
       have hC1 (l : Fin n) : SmoothCoefficientsOn W_hx
-          (fun q : P_hx => MvPolynomial.C (physicalKernelSymbol j rowW q.2 0 () l)) := by
-        simpa only [smul_eq_C_mul, mul_one] using SmoothCoefficientsOn.scale (hCar l) (SmoothCoefficientsOn.const 1)
+          (fun q : P_hx => (MvPolynomial.C (physicalKernelSymbol j rowW q.2 0 () l) : MvPolynomial (Fin n) ℂ)) := by
+        simpa only [smul_eq_C_mul, mul_one] using
+          SmoothCoefficientsOn.scale (hCar l) (SmoothCoefficientsOn.const (1 : MvPolynomial (Fin n) ℂ))
       have hD1 (l r : Fin n) : SmoothCoefficientsOn W_hx
-          (fun q : P_hx => MvPolynomial.C (directionChange (nativeRoot (H_sym q))
+          (fun q : P_hx => (MvPolynomial.C (directionChange (nativeRoot (H_sym q))
             (fun q' => physicalKernelSymbol j rowW (InnerProductSpace.toDual ℝ X (EuclideanSpace.basisFun (Fin n) ℝ q')) 0)
-            r () l)) := by
-        simpa only [smul_eq_C_mul, mul_one] using SmoothCoefficientsOn.scale (hDir l r) (SmoothCoefficientsOn.const 1)
+            r () l) : MvPolynomial (Fin n) ℂ)) := by
+        simpa only [smul_eq_C_mul, mul_one] using
+          SmoothCoefficientsOn.scale (hDir l r) (SmoothCoefficientsOn.const (1 : MvPolynomial (Fin n) ℂ))
       fin_cases s
       · change SmoothCoefficientsOn W_hx (fun q : P_hx => MvPolynomial.C Complex.I *
           ∑ l : Fin n, MvPolynomial.C (physicalKernelSymbol j rowW q.2 0 () l) *
