@@ -60,7 +60,8 @@ theorem ordinaryReserveWitness_upgrade_germ_and
     have at₀ := w₀.hball (0, 0) (Metric.mem_ball_self w₀.hgr)
     have germ := hgerm w₀.ψ w₀.r (w₀.center 0).1 (w₀.center 0).2 at₀.1 at₀.2.1
     obtain ⟨ε', hε', hQ⟩ := Metric.mem_nhds_iff.mp germ
-    refine ⟨w₀.shrink_map_test hε' fun y inBall geom => ?_⟩
+    refine ⟨OrdinaryReserveWitness.shrink_map_test W C cot nat polar squareRead plane p u τ sign r₀ selected
+      w₀ hε' fun y inBall geom => ?_⟩
     have rank : finrank ℝ (rightAt W C (u + (w₀.ψ y : X))) = 2 :=
       ((rightAt W C (u + (w₀.ψ y : X))).equivMapOfInjective
         cot.toLinearMap cot.injective).finrank_eq.trans geom.2.2.2.2.1
@@ -79,7 +80,8 @@ theorem ordinaryReserveWitness_map_and_right
     Nonempty (OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
       selected tables (fun v g => P₁ v ∧ g)) := by
   exact Nonempty.elim paid fun w₀ =>
-    ⟨w₀.map_test fun y inside => by
+    ⟨OrdinaryReserveWitness.map_test W C cot nat polar squareRead plane p u τ sign r₀ selected
+      w₀ fun y inside => by
       have rank : finrank ℝ (rightAt W C (u + (w₀.ψ y : X))) = 2 :=
         ((rightAt W C (u + (w₀.ψ y : X))).equivMapOfInjective
           cot.toLinearMap cot.injective).finrank_eq.trans inside.2.2.2.2.1
@@ -97,7 +99,8 @@ theorem ordinaryReserveWitness_map_and_moving
     Nonempty (OrdinaryReserveWitness (I := I) W C cot nat polar squareRead plane p u τ sign r₀
       selected tables (fun v g => (P₀ v ∧ g) ∧ P₁ v)) := by
   exact Nonempty.elim paid fun w₀ =>
-    ⟨w₀.map_test fun y hy => by
+    ⟨OrdinaryReserveWitness.map_test W C cot nat polar squareRead plane p u τ sign r₀ selected
+      w₀ fun y hy => by
       obtain ⟨hP₀, _, hp₁, hpos, _, _, _, _, hsur⟩ := hy
       exact ⟨hy, hstep (w₀.ψ y) hP₀ hp₁ hpos hsur⟩⟩
 
@@ -112,7 +115,7 @@ theorem ordinaryReserveWitness_extract_moving_rows
       (∀ᶠ t in 𝓝 y, ContDiffAt ℝ ∞ ψ t ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) t) ∧
         (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) t) ∧
         (∀ i, cot (r t i) ∈ (rightAt W C (u + (ψ t : X))).map cot.toLinearMap) ∧
-        ∀ i η, polar (cot (u + (ψ t : X))) η (nat (R.symm (l t i))) = 0) →
+        ∀ i η, polar (cot (u + (ψ t : X))) η (nat ((R).symm (l t i))) = 0) →
       P₂ ψ r l y) :
     ∃ (ψ : ℝ × ℝ → ↥Tang) (r : ℝ × ℝ → Fin 2 → X) (l : ℝ × ℝ → Fin 2 → Y) (d₂ : Two),
       (d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1) ∧
@@ -129,7 +132,7 @@ theorem ordinaryReserveWitness_extract_moving_rows
       intro y small field
       have loc : Metric.ball ((0, 0) : ℝ × ℝ) w₀.gainRadius ∈ 𝓝 y :=
         Metric.isOpen_ball.mem_nhds (Metric.ball_subset_ball (min_le_right α w₀.gainRadius) small)
-      have ref := loc.mono fun t ht => w₀.hball t ht
+      have ref := Filter.mem_of_superset loc fun t ht => w₀.hball t ht
       obtain ⟨⟨hP₀, _, _, _, _, _, _, _, hsur⟩, hP₁⟩ := field
       exact ⟨hP₀, hP₁, hrow w₀.ψ w₀.r w₀.l y hsur ref⟩⟩
 
