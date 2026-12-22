@@ -221,17 +221,13 @@ theorem paid_room_core_from_group_norms
   have right := hright.choose
   have weak := hright.choose_spec
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
-    fun t ht => stress_quad_le_via_inst
-      (fun u u' => stressMetricForm g (sprayMark width.le (μ w.1.2)).1 u u')
-      (canonSqAddMonoid Model) (canonSqSMul Model)
-      t _ _ hle (sp.2.1 t ht)
-      rfl rfl rfl rfl
-      (fun i => congrArg (fun z => (P.nativeStressAtMark b w.1.1 w.1.2 hx imm
-          (P.varyingStressEquiv b q a ha w.1.1 w.1.2 hx imm z)).val)
-        (cubic_equiv_symm_via_canon
-          (canonKerAddCommGroup _ (Cmp P q a ha imm).ker)
-          (canonKerModule _ (Cmp P q a ha imm).ker)
-          _ _ rfl rfl HEq.rfl HEq.rfl HEq.rfl)),
+    fun t ht => by
+      have hsrc := sp.2.1 t ht
+      set_option pp.instances true in
+      set_option pp.proofs false in
+      set_option pp.maxSteps 20000 in
+      trace_state
+      exact (),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
