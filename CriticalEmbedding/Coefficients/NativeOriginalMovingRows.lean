@@ -11,6 +11,8 @@ set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
+set_option profiler true
+set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -87,7 +89,8 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
   intrinsicTerminalSchur MaterialKernelPatch.openedReadTables originalOpeningRiesz
-  cubicKernelCoordinatesEquiv OriginalOpeningReserve
+  cubicKernelCoordinatesEquiv OriginalOpeningReserve materialRawDecode
+  MaterialKernelPatch.originalMovingOrdinaryAt MaterialKernelPatch.originalMovingRows
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
 

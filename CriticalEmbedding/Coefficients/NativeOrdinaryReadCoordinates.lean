@@ -10,6 +10,8 @@ set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option quotPrecheck false
+set_option profiler true
+set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open Set Module Function Filter GlobalEmbedding.Paper GlobalEmbedding.Upgrade
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04

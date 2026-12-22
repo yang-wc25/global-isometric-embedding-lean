@@ -127,6 +127,7 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   physicalFastCovector OriginalOpeningReserve openingReadTable
 attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray materialCubicForm
+  materialRawDecode
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -272,6 +273,10 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
       (includeOrdinaryAngle plane pivot ⁻¹' U) small good)
     (fun v onSheet ord => ⟨⟨onSheet, ord⟩, (hosts (includeOrdinaryAngle plane pivot v) ⟨onSheet, ord⟩).2.2⟩)
 
+section QuadraticSpectrumOpaque
+attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
+  MaterialKernelPatch.RawSignedProgram.ordinarySpectrumWhere
+
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
     (j : G) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -286,18 +291,23 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winn
   exact ⟨gauge,U,opened,origin,closure,dim,signs,single,mixed,
     L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) _ branch⟩
 
+end QuadraticSpectrumOpaque
+
 end Program
 end MaterialPatchProofs
 
 section PhysicalMarks
 
 open CriticalEmbedding.SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.cotangentReindex intrinsicTerminalSchur
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
+  MaterialKernelPatch.RawSignedProgram.ordinaryQuadraticSpectrumAt
+  MaterialKernelPatch.RawSignedProgram.ordinaryQuadraticReserveAt
   phaseRowGram physicalReadingForms columnsOfRealImag
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}

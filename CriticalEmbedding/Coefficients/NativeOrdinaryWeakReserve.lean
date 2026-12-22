@@ -99,6 +99,7 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   physicalFastCovector OriginalOpeningReserve openingReadTable
 attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray materialCubicForm
+  materialRawDecode
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}

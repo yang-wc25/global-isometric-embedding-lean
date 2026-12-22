@@ -101,7 +101,7 @@ theorem ordinaryReserveWitness_map_and_moving
   exact Nonempty.elim paid fun w₀ =>
     ⟨OrdinaryReserveWitness.map_test W C cot nat polar squareRead plane p u τ sign r₀ selected
       w₀ fun y hy => by
-      obtain ⟨hP₀, _, hp₁, hpos, _, _, _, _, hsur⟩ := hy
+      have ⟨hP₀, _, hp₁, hpos, _, _, _, _, hsur⟩ := hy
       exact ⟨hy, hstep (w₀.ψ y) hP₀ hp₁ hpos hsur⟩⟩
 
 omit [FiniteDimensional ℝ E₀] in
