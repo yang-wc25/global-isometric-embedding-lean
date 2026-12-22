@@ -16,6 +16,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 120000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -35,8 +36,6 @@ open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2NormalizedHistoryBounds
 open CriticalEmbedding.Feedback.Neon2TransportMenuJets
 open CriticalEmbedding.Feedback.Neon2TransportRoomSolver
-open CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
-open CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 open CriticalEmbedding.Feedback.Neon2MainRoomGeometryJets
 open CriticalEmbedding.Feedback.Neon2MainRoomWhitenedCutJets
 
@@ -68,6 +67,62 @@ local notation "Pos" => {s : ℝ // 0 < s}
 /-! ## Section 2: `canonicalCarrierRightInverse` `JetBudget` (`M_R`) & Grade-Matched History Jets -/
 
 section HistoryGradeMatchedJets
+
+private theorem exists_compact_pullback_jetBudget {E_dom P Y : Type*}
+    [NormedAddCommGroup E_dom] [NormedSpace ℝ E_dom]
+    [NormedAddCommGroup P] [NormedSpace ℝ P]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (N : ℕ) {W K : Set P} (hOpenW : IsOpen W) (hCompK : IsCompact K) (hKW : K ⊆ W)
+    (g : P → Y) (hg : ContDiffOn ℝ ∞ g W) (L : ℝ) (hL : 1 ≤ L) :
+    ∃ fee : ℝ, 0 ≤ fee ∧ ∀ (w : Pos) {Ω Z : Set E_dom}, IsOpen Ω → Z ⊆ Ω →
+      ∀ raw : E_dom → P,
+      ContDiffOn ℝ ∞ raw Ω → MapsTo raw Ω W → MapsTo raw Z K →
+      JetBudget N w Ω Z raw L →
+      JetBudget N w Ω Z (g ∘ raw) fee := by
+  have hContSum : ContinuousOn (fun p : P => ∑ j ∈ Finset.range (N + 1), ‖iteratedFDeriv ℝ j g p‖) K := by
+    refine continuousOn_finset_sum _ fun j _ => ?_
+    refine ContinuousOn.norm ?_
+    intro p hp
+    exact ((hg.contDiffAt (hOpenW.mem_nhds (hKW hp))).iteratedFDeriv_right (m := ∞) (i := j) (by simp)).continuousAt.continuousWithinAt
+  obtain ⟨M_g, hMg⟩ := hCompK.exists_bound_of_continuousOn hContSum
+  let C_g : ℝ := max 0 M_g
+  have hCg0 : 0 ≤ C_g := le_max_left _ _
+  let fee : ℝ := (N.factorial : ℝ) * C_g * L ^ N
+  refine ⟨fee, by dsimp only [fee]; positivity, ?_⟩
+  intro w Ω Z opΩ hZΩ raw hRawSm hRawW hRawK hRawJet
+  have hCompSm : ContDiffOn ℝ ∞ (g ∘ raw) Ω := hg.comp hRawSm hRawW
+  refine ⟨hCompSm.of_le (by simp), by dsimp only [fee]; positivity, fun j hj x hx => ?_⟩
+  have hOut (l : ℕ) (hl : l ≤ j) : ‖iteratedFDeriv ℝ l g (raw x)‖ ≤ C_g := by
+    have h1 : ‖iteratedFDeriv ℝ l g (raw x)‖ ≤ ∑ m ∈ Finset.range (N + 1), ‖iteratedFDeriv ℝ m g (raw x)‖ :=
+      Finset.single_le_sum (fun _ _ => norm_nonneg _) (Finset.mem_range.mpr (Nat.lt_succ_of_le (hl.trans hj)))
+    exact (h1.trans (hMg (raw x) (hRawK hx))).trans (le_max_right 0 M_g)
+  have hIn (l : ℕ) (hl1 : 1 ≤ l) (hlj : l ≤ j) :
+      ‖iteratedFDeriv ℝ l raw x‖ ≤ (L * (w : ℝ)⁻¹) ^ l := by
+    have h1 := hRawJet.2.2 l (hlj.trans hj) x hx
+    have h2 : ‖iteratedFDeriv ℝ l raw x‖ ≤ L * ((w : ℝ)⁻¹) ^ l := by
+      rw [inv_pow, ← div_eq_mul_inv, le_div_iff₀ (pow_pos w.property l), mul_comm]
+      exact h1
+    have hLpow : L ≤ L ^ l := by simpa only [pow_one] using pow_le_pow_right₀ hL hl1
+    rw [mul_pow]
+    exact h2.trans (mul_le_mul_of_nonneg_right hLpow (pow_nonneg (inv_nonneg.mpr w.property.le) l))
+  have hChDirect := norm_iteratedFDerivWithin_comp_le hg hRawSm (n := j) (by simp)
+    hOpenW.uniqueDiffOn opΩ.uniqueDiffOn hRawW (hZΩ hx)
+    (fun l hl => by
+      rw [iteratedFDerivWithin_of_isOpen l hOpenW (hRawW (hZΩ hx))]
+      exact hOut l hl)
+    (fun l hl1 hlj => by
+      rw [iteratedFDerivWithin_of_isOpen l opΩ (hZΩ hx)]
+      exact hIn l hl1 hlj)
+  rw [iteratedFDerivWithin_of_isOpen j opΩ (hZΩ hx), mul_pow, inv_pow] at hChDirect
+  have hFac : (j.factorial : ℝ) ≤ (N.factorial : ℝ) := by exact_mod_cast Nat.factorial_le hj
+  have hPowL : L ^ j ≤ L ^ N := pow_le_pow_right₀ hL hj
+  calc
+    (w : ℝ) ^ j * ‖iteratedFDeriv ℝ j (g ∘ raw) x‖
+        ≤ (w : ℝ) ^ j * ((j.factorial : ℝ) * C_g * (L ^ j * ((w : ℝ) ^ j)⁻¹)) :=
+          mul_le_mul_of_nonneg_left hChDirect (pow_nonneg w.property.le j)
+    _ = (j.factorial : ℝ) * C_g * L ^ j := by field_simp [(pow_pos w.property j).ne']
+    _ ≤ (N.factorial : ℝ) * C_g * L ^ N := by
+          exact mul_le_mul (mul_le_mul_of_nonneg_right hFac hCg0) hPowL (by positivity) (by positivity)
 
 variable {n : ℕ}
 

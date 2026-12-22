@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 import CriticalEmbedding.Feedback.Neon2MainRoomHistoryJets
+import CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 import CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
 /-!

@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
+import CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 import CriticalEmbedding.Feedback.MovingProjectionJets
 
 /-!
@@ -33,6 +33,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 120000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -49,7 +50,6 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAcceler
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
 open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
-open CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 
 private abbrev rgjMapSeminorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : SeminormedAddCommGroup (A →L[ℝ] B) :=
