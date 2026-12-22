@@ -576,7 +576,7 @@ theorem manifold_depth0_solve_pack
     let Φ₀ : (∀ i : R_idx, Fin (count i) → X → ℝ) → symTensorSubmodule n M := fun s =>
       ∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ₀_chart i (s i)) (fun x u v => by
         dsimp only [Φ₀_chart]
-        simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, smul_eq_mul]
+        simp only [ContinuousLinearMap.smul_apply, _root_.sum_apply, smul_eq_mul]
         congr 1
         refine Finset.sum_congr rfl fun a _ => ?_
         congr 1
@@ -1254,7 +1254,7 @@ theorem manifold_transport_neumann_closure
   let Φ₀ : (∀ i : R_idx, Fin (count i) → X → ℝ) → symTensorSubmodule n M := fun s =>
     ∑ i : R_idx, symRoomChartFormLift (site.chart (owner i)) (Φ₀_chart i (s i)) (fun x u v => by
       dsimp only [Φ₀_chart]
-      simp only [ContinuousLinearMap.smul_apply, ContinuousLinearMap.sum_apply, smul_eq_mul]
+      simp only [ContinuousLinearMap.smul_apply, _root_.sum_apply, smul_eq_mul]
       congr 1; refine Finset.sum_congr rfl fun a _ => ?_; congr 1
       change (raw i x).1 a ((D_at i).stress.symm (symmetricSquareProduct X u v)) =
              (raw i x).1 a ((D_at i).stress.symm (symmetricSquareProduct X v u))
