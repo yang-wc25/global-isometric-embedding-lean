@@ -435,8 +435,8 @@ private theorem gaussian_mask_positions (ξ : StrongDual ℝ Model) (f g : Model
     abel
   have amp (a : Model → Target) : GaussianPrimary.positionAmplitude (m • a) c d z =
       mask z • GaussianPrimary.positionAmplitude a c d z := by
-    change ((d:ℝ)^2 * GaussianPrimary.envelope (GaussianPrimary.offset c d z)) •
-      (m (GaussianPrimary.offset c d z) • a (GaussianPrimary.offset c d z)) = _
+    change (d:ℝ)^2 • (GaussianPrimary.envelope (GaussianPrimary.offset c d z) •
+      (m (GaussianPrimary.offset c d z) • a (GaussianPrimary.offset c d z))) = _
     rw [show m (GaussianPrimary.offset c d z) = mask z by dsimp only [m]; rw [same]]
     simp only [GaussianPrimary.positionAmplitude, smul_smul]
     congr 1
@@ -1031,8 +1031,10 @@ theorem ReachedGaussianPartition.grid_cover_with_data [DecidableEq L]
           (fun a _=>angleBound a) coord (mul_nonneg zero_le_two (Real.rpow_nonneg site.positive.le _)) «near»
       have paid:=primaryGridCountRate_pays S tags (2:ℝ≥0) 2 (δ:=site.δ) site.positive small par.beta_pos.le raw
       have hb := paid.bound
-      simp only [S,rate,tags,ForcingSeedRate.value,Nat.cast_zero,mul_zero,neg_zero,zero_div,Real.rpow_zero,mul_one] at hb
-      simpa only [S,rate,tags,tau,NNReal.coe_mul,NNReal.coe_mk,neg_mul] using hb }
+      simp only [S,ForcingSeedRate.value,Nat.cast_zero,mul_zero,neg_zero,zero_div,Real.rpow_zero,mul_one] at hb
+      have htau : (tau : ℝ) = par.β := rfl
+      rw [NNReal.coe_mul, htau]
+      exact hb }
   exact ⟨cov,rfl,rfl,tgt,rfl,rfl⟩
 
 private theorem ReachedGaussianPartition.grid_cover_of_register [DecidableEq L]
