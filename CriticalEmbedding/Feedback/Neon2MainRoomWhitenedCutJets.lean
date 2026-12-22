@@ -299,18 +299,20 @@ private def constMatPderivCLM (d : ℕ) (i : Fin n) :
           ((Real.sqrt (2 * (1 : ℝ)) : ℂ) * M a l) • polyPderivIntoCLM d i (v l)
         map_add' := fun v₁ v₂ => by ext a e; simp [map_add, smul_add, Finset.sum_add_distrib]
         map_smul' := fun c v => by
-          ext a
+          funext a
           simp only [Pi.smul_apply, RingHom.id_apply, map_smul, Finset.smul_sum]
-          refine Finset.sum_congr rfl fun l _ => smul_comm _ _ _ }
+          refine Finset.sum_congr rfl fun l _ =>
+            smul_comm ((Real.sqrt (2 * (1 : ℝ)) : ℂ) * M a l) c (polyPderivIntoCLM d i (v l)) }
   LinearMap.toContinuousLinearMap
     { toFun := applyM
       map_add' := fun M₁ M₂ => by
         apply ContinuousLinearMap.ext; intro v; ext a e
         simp [applyM, mul_add, add_smul, Finset.sum_add_distrib]
       map_smul' := fun c M => by
-        apply ContinuousLinearMap.ext; intro v; ext a
-        simp only [applyM, RingHom.id_apply, _root_.smul_apply, Pi.smul_apply,
-          LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk, Finset.smul_sum]
+        apply ContinuousLinearMap.ext; intro v; funext a
+        change ∑ l : Fin n, ((Real.sqrt (2 * (1 : ℝ)) : ℂ) * (c • M a l)) • polyPderivIntoCLM d i (v l) =
+          c • ∑ l : Fin n, ((Real.sqrt (2 * (1 : ℝ)) : ℂ) * M a l) • polyPderivIntoCLM d i (v l)
+        rw [Finset.smul_sum]
         refine Finset.sum_congr rfl fun l _ => ?_
         rw [Complex.real_smul, ← Complex.coe_smul c, smul_smul]
         congr 1; ring }
@@ -330,9 +332,9 @@ private def envelopeCutOp (d : ℕ) (i : Fin n) (H : HessVec n) :
           (cutEmbed (show 1 + d ≤ d + 1 by omega) (polyPderivIntoCLM d i (v a)))
         map_add' := fun v₁ v₂ => by ext a e; simp [map_add, smul_add]
         map_smul' := fun c v => by
-          ext a
+          funext a
           simp only [Pi.smul_apply, RingHom.id_apply, map_smul]
-          exact smul_comm _ _ _ }
+          exact smul_comm (Real.sqrt (2 * (1 : ℝ)) : ℂ) c _ }
   let phasePart : (Fin n → CutSpace n d) →L[ℝ] (Fin n → CutSpace n (d + 1)) :=
     LinearMap.toContinuousLinearMap
       { toFun := fun v a =>
@@ -355,17 +357,30 @@ private def envelopePhaseCLM (d : ℕ) (i : Fin n) :
             map_add' := fun v₁ v₂ => by ext a e; simp [map_add, Finset.sum_add_distrib]
             map_smul' := fun c v => by ext a e; simp [map_smul, Finset.smul_sum] }
       map_add' := fun H₁ H₂ => by
-        apply ContinuousLinearMap.ext; intro v; ext a
-        simp only [_root_.add_apply, Pi.add_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk,
-          AddHom.coe_mk, ← map_add, ← Finset.sum_add_distrib]
+        apply ContinuousLinearMap.ext; intro v; funext a
+        change cutEmbed (show 1 + d ≤ d + 1 by omega)
+            (∑ r : Fin n, polyMulBilin 1 d
+              (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * (H₁ + H₂) (i, r)) * X r)) (v a)) =
+          cutEmbed (show 1 + d ≤ d + 1 by omega)
+            (∑ r : Fin n, polyMulBilin 1 d
+              (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H₁ (i, r)) * X r)) (v a)) +
+          cutEmbed (show 1 + d ≤ d + 1 by omega)
+            (∑ r : Fin n, polyMulBilin 1 d
+              (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H₂ (i, r)) * X r)) (v a))
+        rw [← map_add, ← Finset.sum_add_distrib]
         congr 1
         refine Finset.sum_congr rfl fun r _ => ?_
         rw [← ContinuousLinearMap.add_apply, ← map_add]
         congr 1; ext e'; simp [mul_add, add_mul, polyCutVec_add]
       map_smul' := fun c H => by
-        apply ContinuousLinearMap.ext; intro v; ext a
-        simp only [RingHom.id_apply, _root_.smul_apply, Pi.smul_apply, LinearMap.coe_toContinuousLinearMap',
-          LinearMap.coe_mk, AddHom.coe_mk, ← map_smul, Finset.smul_sum]
+        apply ContinuousLinearMap.ext; intro v; funext a
+        change cutEmbed (show 1 + d ≤ d + 1 by omega)
+            (∑ r : Fin n, polyMulBilin 1 d
+              (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * (c • H) (i, r)) * X r)) (v a)) =
+          c • cutEmbed (show 1 + d ≤ d + 1 by omega)
+            (∑ r : Fin n, polyMulBilin 1 d
+              (polyCutVec 1 (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H (i, r)) * X r)) (v a))
+        rw [← map_smul, Finset.smul_sum]
         congr 1
         refine Finset.sum_congr rfl fun r _ => ?_
         rw [← ContinuousLinearMap.smul_apply, ← map_smul]
@@ -413,7 +428,7 @@ private lemma envelopeCutOp_apply {d : ℕ} (i : Fin n) (H : Matrix (Fin n) (Fin
       rw [Finset.mul_sum, Finset.sum_mul, polyCutVec_sum]
       refine Finset.sum_congr rfl fun r _ => ?_
       have hDegX : (C (Complex.I * (Real.sqrt (2 * (1 : ℝ)) : ℂ)⁻¹ * H i r) * X r).totalDegree ≤ 1 :=
-        (totalDegree_mul _ _).trans (by simp [totalDegree_C, totalDegree_X])
+        (totalDegree_mul _ _).trans (by simp only [totalDegree_C, totalDegree_X, zero_add, le_refl])
       simp only [polyMulBilin, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk,
         cutSpaceEquiv_polyCutVec hDegX, cutSpaceEquiv_polyCutVec (hf a)]
       congr 1; rw [map_mul]; ring
@@ -486,13 +501,17 @@ private lemma continuousMultilinear_apply_sum_fin_clean {m : ℕ} {V W : Type*}
           right_inv := fun w => Fin.snoc_init_self w }
       rw [Finset.sum_comm, ← Fintype.sum_prod_type', ← Equiv.sum_comp eSnoc]
       refine Finset.sum_congr rfl fun ⟨w, r⟩ _ => ?_
-      have hProd : ∏ j : Fin (k + 1), c ⟨j.val, by omega⟩ (Fin.snoc w r j) =
+      let wSnoc : Fin (k + 1) → Fin n := Fin.snoc w r
+      have hProd : ∏ j : Fin (k + 1), c ⟨j.val, by omega⟩ (wSnoc j) =
           c iK r * ∏ j : Fin k, c ⟨j.val, by omega⟩ (w j) := by
         rw [Fin.prod_univ_castSucc, mul_comm]
         congr 1
-        · simp [iK, Fin.snoc]
-        · refine Finset.prod_congr rfl fun j _ => by simp [Fin.snoc]
-      have hArg : (fun l : Fin m => if h : l.val < k + 1 then v (Fin.snoc w r ⟨l.val, h⟩) else g l) =
+        · change c iK (Fin.snoc (α := fun _ => Fin n) w r (Fin.last k)) = c iK r
+          rw [Fin.snoc_last]
+        · refine Finset.prod_congr rfl fun j _ => ?_
+          change c ⟨j.val, _⟩ (Fin.snoc (α := fun _ => Fin n) w r j.castSucc) = c ⟨j.val, _⟩ (w j)
+          rw [Fin.snoc_castSucc]
+      have hArg : (fun l : Fin m => if h : l.val < k + 1 then v (wSnoc ⟨l.val, h⟩) else g l) =
           (fun l : Fin m => if h : l.val < k then v (w ⟨l.val, h⟩) else Function.update g iK (v r) l) := by
         funext l
         by_cases hlt : l.val < k
@@ -500,6 +519,7 @@ private lemma continuousMultilinear_apply_sum_fin_clean {m : ℕ} {V W : Type*}
           simp only [hlt, hlt1, ↓reduceDIte]
           congr 1
           have : (⟨l.val, hlt1⟩ : Fin (k + 1)) = (⟨l.val, hlt⟩ : Fin k).castSucc := rfl
+          change Fin.snoc (α := fun _ => Fin n) w r ⟨l.val, hlt1⟩ = w ⟨l.val, hlt⟩
           rw [this, Fin.snoc_castSucc]
         · by_cases hEq : l = iK
           · subst hEq
@@ -509,6 +529,7 @@ private lemma continuousMultilinear_apply_sum_fin_clean {m : ℕ} {V W : Type*}
             have hNot1 : ¬ l.val < k + 1 := by omega
             simp [hlt, hNot1, Function.update_of_ne hEq]
       dsimp only [eSnoc, Equiv.coe_fn_mk]
+      change (∏ j : Fin (k + 1), c ⟨j.val, by omega⟩ (wSnoc j)) • _ = _
       rw [hProd, hArg]
   have hFull := hGen m le_rfl (fun _ => 0)
   simpa only [Fin.is_lt, ↓reduceIte, ↓reduceDIte] using hFull
@@ -582,9 +603,8 @@ theorem spatial_fderiv_forcingJet_unit_eval {Ang V : Type*}
     (b : ℝ) ^ s • iteratedFDeriv ℝ (s + 1) f (c₀ + (b : ℝ) • q.1) (fun l => e₀ (word l))
   rw [map_smul]; congr 1
   change iteratedFDeriv ℝ s (fderiv ℝ f) (c₀ + (b : ℝ) • q.1) (fun l => e₀ (wInit l)) (e₀ (word (Fin.last s))) = _
-  rw [← iteratedFDeriv_succ_apply_right]
-  congr 1; funext l
-  exact Fin.lastCases (by simp [Fin.snoc]) (fun j => by simp [Fin.snoc, wInit]) l
+  rw [iteratedFDeriv_succ_apply_right]
+  rfl
 
 /-- **Pure Stage-A `Q_cut k d` & `M_Q` for `nativeWhitenedOperator`**:
 Constructs `Q_cut k d : E n × Ang → (Fin n → CutSpace n d) →L[ℝ] (Fin n → CutSpace n (k + d))`
@@ -690,7 +710,7 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
   obtain ⟨_, C_chr, _, hCchr0, hGeoTan⟩ :=
     PhysicalSourceRowGeometry.tangent_and_constant_stress_jets_of_raw (k := k) j (S_ord + 2 + Q_quad) cG G₀ H₀ hcG hG₀ hH₀
   let C_mix : ℝ := ‖contractionKernelCovectorOperator j.toLinearMap‖
-  have hCmix0 : 0 ≤ C_mix := norm_nonneg _
+  have hCmix0 : 0 ≤ C_mix := norm_nonneg (contractionKernelCovectorOperator j.toLinearMap)
   let K2 : ℝ := (2 : ℝ) ^ Q_quad
   -- Finite Stage-A constant covering all `1 ≤ k ≤ S_ord + 2`, `d ≤ 3 * S_ord`!
   let M_dir0 : ℝ := K2 * (C_mix * M_P) * M_incl
