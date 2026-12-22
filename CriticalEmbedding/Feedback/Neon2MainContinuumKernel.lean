@@ -461,17 +461,19 @@ theorem deriv_iteratedFDeriv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
       rw [iteratedFDeriv_succ_eq_comp_left]; rfl
     have hEqR : (fun r => iteratedFDeriv ℝ (k + 1) (g r) x) = fun r => L_cur (fderiv ℝ (h r) x) :=
       funext fun r => hSucc (g r) x
-    let L_both : (ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) →L[ℝ] (X [×(k + 1)]→L[ℝ] G) :=
+    let L_both :=
       LinearMap.mkContinuous
-        { toFun := fun (T : ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) =>
+        ({ toFun := fun (T : ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) =>
             e_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))
-          map_add' := fun T₁ T₂ => by
+           map_add' := fun T₁ T₂ => by
             rw [ContinuousLinearMap.add_comp, map_add]
-          map_smul' := fun c T => by
-            rw [ContinuousLinearMap.smul_comp, map_smul]; rfl }
+           map_smul' := fun c T => by
+            rw [ContinuousLinearMap.smul_comp, map_smul]; rfl } :
+          (ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) →ₗ[ℝ] (X [×(k + 1)]→L[ℝ] G))
         1 fun T => by
           have hInr : ‖ContinuousLinearMap.inr ℝ ℝ X‖ ≤ 1 :=
             ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp [Prod.norm_def]
+          change ‖e_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))‖ ≤ 1 * ‖T‖
           rw [one_mul, e_cur.norm_map]
           exact (ContinuousLinearMap.opNorm_comp_le T _).trans
             ((mul_le_mul_of_nonneg_left hInr (norm_nonneg T)).trans_eq (mul_one _))
