@@ -61,10 +61,10 @@ private theorem integrable_of_continuousOn_iteratedFDeriv0 {n : ℕ} {Θ : Type*
     hs.comp_continuous (continuous_const.prodMk continuous_id) (fun _ => ⟨hz, mem_univ _⟩)
   have cont : Continuous (fun θ : Θ => f θ z) := by
     have h1 := forget.continuous.comp atSite
-    have heq : (fun θ : Θ => forget (iteratedFDeriv ℝ 0 (f θ) z)) = fun θ => f θ z := by
+    have heq : (⇑forget ∘ fun θ : Θ => iteratedFDeriv ℝ 0 (f θ) z) = fun θ => f θ z := by
       funext θ
-      simp only [forget, iteratedFDeriv_zero_eq_comp, Function.comp_apply, LinearIsometryEquiv.apply_symm_apply]
-    rwa [heq] at h1
+      simp only [Function.comp_apply, forget, iteratedFDeriv_zero_eq_comp, LinearIsometryEquiv.apply_symm_apply]
+    exact heq ▸ h1
   exact cont.integrable_of_hasCompactSupport (isClosed_tsupport _).isCompact
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
