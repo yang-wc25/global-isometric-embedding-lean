@@ -9,6 +9,22 @@ private def shallowHead (e : Expr) : String :=
   s!"{fn} [{e.getAppNumArgs}]"
 
 open Lean Meta Elab Tactic in
+private partial def shallow2 (depth : Nat) (e : Expr) : String :=
+  let e := e.consumeMData
+  if depth == 0 then s!"{e.getAppFn}[{e.getAppNumArgs}]"
+  else match e with
+  | .app .. =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if args.size <= 6 then
+      let s := String.intercalate " " (args.toList.map (shallow2 (depth - 1)))
+      s!"({fn} {s})"
+    else
+      s!"({fn} [{args.size}])"
+  | .lam n _ b _ => s!"(fun {n} => {shallow2 (depth - 1) b})"
+  | _ => s!"{e.getAppFn}"
+
+open Lean Meta Elab Tactic in
 private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   if a == b then
     logInfo m!"CHECK {label}: SYNTACTIC_EQ L={shallowHead a}"
@@ -17,7 +33,7 @@ private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   let h0 ← IO.getNumHeartbeats
   let ok ← withoutModifyingState do
     try
-      withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 1000000 }) do
+      withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 2000000 }) do
         withTransparency .all do
           let res ← isDefEq a b
           pure (Except.ok res)
@@ -28,8 +44,8 @@ private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   let dh := (h1 - h0) / 1000
   match ok with
   | .ok true => logInfo m!"CHECK {label}: OK ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
-  | .ok false => logInfo m!"CHECK {label}: FALSE ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
-  | .error _ => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={shallowHead a} R={shallowHead b}"
+  | .ok false => logInfo m!"CHECK {label}: FALSE ({dh} khb, {t1 - t0} ms) L={shallow2 2 a} R={shallow2 2 b}"
+  | .error _ => logInfo m!"CHECK {label}: SLOW ({dh} khb, {t1 - t0} ms) L={shallow2 2 a} R={shallow2 2 b}"
 
 open Lean Meta Elab Tactic in
 elab "diag_all" : tactic => do
@@ -270,16 +286,12 @@ theorem paid_room_core_from_group_norms
   exact ⟨hx, hball w hw a₀, two.1, two.2, L.floorAt_mono hle sp.1,
     fun t ht => by
       have hsrc := sp.2.1 t ht
-      refine bilin_sum_mono t ?hFI ?hV ?hF ?hG ?hA ?hB ?hM ?hS ?hb ?hf hle hsrc
-      case hf =>
-        intro i
-        refine subtype_val_heq ?hα0 ?hP0 ?ha0
-        case ha0 =>
-          refine dfunLike_coe_heq ?hF1 ?hα1 ?hβ1 ?hinst1 ?hf1 ?ha1
-          case ha1 =>
-            refine dfunLike_coe_heq ?hF2 ?hα2 ?hβ2 ?hinst2 ?hf2 ?ha2
-            case ha2 =>
-              refine dfunLike_coe_heq ?hF3 ?hα3 ?hβ3 ?hinst3 ?hf3 ?ha3
+      refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
+      intro i
+      refine subtype_val_heq ?hα0 ?hP0
+        (dfunLike_coe_heq ?hF1 ?hα1 ?hβ1 ?hinst1 ?hf1
+          (dfunLike_coe_heq ?hF2 ?hα2 ?hβ2 ?hinst2 ?hf2
+            (dfunLike_coe_heq ?hF3 ?hα3 ?hβ3 ?hinst3 ?hf3 ?ha3)))
       diag_all,
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
