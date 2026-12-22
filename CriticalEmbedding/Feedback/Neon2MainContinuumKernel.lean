@@ -453,8 +453,9 @@ theorem deriv_iteratedFDeriv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
       have hFun : (fun p : ℝ × X => h p.1 p.2) = fun p => Lj (iteratedFDeriv ℝ k H p) := funext hhEq
       rw [hFun]
       exact Lj.contDiff.comp (hg.iteratedFDeriv_right (m := ∞) (i := k) (by simp))
+    let e_cur := (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => X) G).symm
     let L_cur : (X →L[ℝ] (X [×k]→L[ℝ] G)) →L[ℝ] (X [×(k + 1)]→L[ℝ] G) :=
-      (continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (k + 1) => X) G).symm.toContinuousLinearEquiv.toContinuousLinearMap
+      e_cur.toContinuousLinearEquiv.toContinuousLinearMap
     have hSucc (f : X → G) (u : X) :
         iteratedFDeriv ℝ (k + 1) f u = L_cur (fderiv ℝ (iteratedFDeriv ℝ k f) u) := by
       rw [iteratedFDeriv_succ_eq_comp_left]; rfl
@@ -462,22 +463,18 @@ theorem deriv_iteratedFDeriv_comm {G : Type*} [NormedAddCommGroup G] [NormedSpac
       funext fun r => hSucc (g r) x
     let L_both : (ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) →L[ℝ] (X [×(k + 1)]→L[ℝ] G) :=
       LinearMap.mkContinuous
-        { toFun := fun T => L_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))
+        { toFun := fun (T : ℝ × X →L[ℝ] (X [×k]→L[ℝ] G)) =>
+            e_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))
           map_add' := fun T₁ T₂ => by
             rw [ContinuousLinearMap.add_comp, map_add]
           map_smul' := fun c T => by
             rw [ContinuousLinearMap.smul_comp, map_smul]; rfl }
-        ‖L_cur‖ fun T => by
+        1 fun T => by
           have hInr : ‖ContinuousLinearMap.inr ℝ ℝ X‖ ≤ 1 :=
             ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by simp [Prod.norm_def]
-          calc
-            ‖L_cur (T.comp (ContinuousLinearMap.inr ℝ ℝ X))‖
-                ≤ ‖L_cur‖ * ‖T.comp (ContinuousLinearMap.inr ℝ ℝ X)‖ := L_cur.le_opNorm _
-            _ ≤ ‖L_cur‖ * (‖T‖ * ‖ContinuousLinearMap.inr ℝ ℝ X‖) :=
-                mul_le_mul_of_nonneg_left (ContinuousLinearMap.opNorm_comp_le _ _) (norm_nonneg _)
-            _ ≤ ‖L_cur‖ * (‖T‖ * 1) :=
-                mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hInr (norm_nonneg T)) (norm_nonneg _)
-            _ = ‖L_cur‖ * ‖T‖ := by rw [mul_one]
+          rw [one_mul, e_cur.norm_map]
+          exact (ContinuousLinearMap.opNorm_comp_le T _).trans
+            ((mul_le_mul_of_nonneg_left hInr (norm_nonneg T)).trans_eq (mul_one _))
     have hFdEq (r : ℝ) :
         fderiv ℝ (h r) x = (fderiv ℝ (fun p : ℝ × X => h p.1 p.2) (r, x)).comp (ContinuousLinearMap.inr ℝ ℝ X) := by
       have h1 : HasFDerivAt (fun v : X => (r, v)) (ContinuousLinearMap.inr ℝ ℝ X) x :=
@@ -537,6 +534,188 @@ private theorem pull_weightedJet_along_path {J : Type*} [Fintype J]
     _ ≤ (N_ord.factorial : ℝ) * A * L_q ^ N_ord :=
           mul_le_mul (mul_le_mul_of_nonneg_right (by exact_mod_cast Nat.factorial_le hk) hA)
             (pow_le_pow_right₀ hLq1 hk) (pow_nonneg hLq0 k) (mul_nonneg (Nat.cast_nonneg _) hA)
+
+/-- Helper: combine the uncut shift integral `Φ_uncut - Φ_0` and the tail integral `∫ y, g_tail y x`
+via `MaterialIntegralRows`, splitting `iteratedFDeriv ℝ k (Φ_cut - Φ_0) x` additively. -/
+private theorem continuum_transport_uncut_add_jet
+    {J_ord : ℕ} {c_pd M_F B_t : ℝ} (hcHalf : 0 < c_pd / 2) (hMF0 : 0 ≤ M_F) (hBt : 0 ≤ B_t)
+    {w d : Pos}
+    (H_unc : ℝ → X → X → ℝ) (hHuncSm : ContDiff ℝ ∞ (fun p : (ℝ × X) × X => H_unc p.1.1 p.1.2 p.2))
+    (t : X → ℝ) (htSm : ContDiff ℝ ∞ t)
+    (htJet : WeightedJetBound (J_ord + 1) w univ t B_t)
+    (hH1Bd : ∀ (y : X) (k : ℕ), k ≤ J_ord + 1 → ∀ x : X,
+      (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun u => H_unc 1 u y) x‖ ≤ M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2))
+    (hH0Bd : ∀ (y : X) (k : ℕ), k ≤ J_ord → ∀ x : X,
+      (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun u => H_unc 0 u y) x‖ ≤ M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2))
+    (g_tail : X → X → ℝ) (hgtSm : ∀ y : X, ContDiff ℝ ∞ (g_tail y))
+    (hgtCont : ∀ (k : ℕ) (u : X), Continuous (fun y : X => iteratedFDeriv ℝ k (g_tail y) u))
+    (rowsT : MaterialIntegralRows J_ord w univ volume g_tail)
+    (Φ_cut : X → ℝ)
+    (hSplitEq :
+      (fun x : X => Φ_cut x - t x * ∫ y : X, H_unc 0 x y) =
+        (fun x : X => ((d : ℝ) ^ n)⁻¹ * (∫ z : X, t z * H_unc 1 z (siteOffset d x z)) -
+          t x * ∫ y : X, H_unc 0 x y) +
+        (fun x : X => ∫ y : X, g_tail y x))
+    {k : ℕ} (hk : k ≤ J_ord) (x : X) :
+    iteratedFDeriv ℝ k (fun u => Φ_cut u - t u * ∫ y : X, H_unc 0 u y) x =
+      iteratedFDeriv ℝ k (fun u => ((d : ℝ) ^ n)⁻¹ * (∫ z : X, t z * H_unc 1 z (siteOffset d u z)) -
+        t u * ∫ y : X, H_unc 0 u y) x +
+      iteratedFDeriv ℝ k (fun u => ∫ y : X, g_tail y u) x := by
+  let Φ_uncut : X → ℝ := fun u => ((d : ℝ) ^ n)⁻¹ * ∫ z : X, t z * H_unc 1 z (siteOffset d u z)
+  let Φ_0 : X → ℝ := fun u => t u * ∫ y : X, H_unc 0 u y
+  let gU : X → X → ℝ := fun y u =>
+    t (u - (d : ℝ) • y) * H_unc 1 (u - (d : ℝ) • y) y - t u * H_unc 0 u y
+  have hgUSm (y : X) : ContDiff ℝ ∞ (gU y) :=
+    ((htSm.comp (contDiff_id.sub contDiff_const)).mul
+      ((hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).comp
+        (contDiff_id.sub contDiff_const))).sub
+      (htSm.mul (hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)))
+  have hgUCont (l : ℕ) (u : X) : Continuous (fun y : X => iteratedFDeriv ℝ l (gU y) u) := by
+    let F_u : X × X → ℝ := fun p =>
+      t (p.1 - (d : ℝ) • p.2) * H_unc 1 (p.1 - (d : ℝ) • p.2) p.2 - t p.1 * H_unc 0 p.1 p.2
+    have hSh : ContDiff ℝ ∞ (fun p : X × X => p.1 - (d : ℝ) • p.2) :=
+      contDiff_fst.sub (contDiff_snd.const_smul (d : ℝ))
+    have hFu : ContDiff ℝ ∞ F_u :=
+      ((htSm.comp hSh).mul (hHuncSm.comp ((contDiff_const.prodMk hSh).prodMk contDiff_snd))).sub
+        ((htSm.comp contDiff_fst).mul (hHuncSm.comp ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd)))
+    let Lj : ((X × X) [×l]→L[ℝ] ℝ) →L[ℝ] (X [×l]→L[ℝ] ℝ) :=
+      ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin l => ContinuousLinearMap.inl ℝ X X)
+    have hEq (y : X) : iteratedFDeriv ℝ l (gU y) u = Lj (iteratedFDeriv ℝ l F_u (u, y)) := by
+      have hSl := material_affine_slice_jet F_u hFu ((0 : X), y) (ContinuousLinearMap.inl ℝ X X) u l
+      have hArg : (fun v : X => F_u (((0 : X), y) + ContinuousLinearMap.inl ℝ X X v)) = gU y := by
+        funext v; simp [F_u, gU]
+      have hPt : ((0 : X), y) + ContinuousLinearMap.inl ℝ X X u = (u, y) := by simp
+      rw [hArg, hPt] at hSl; exact hSl
+    rw [funext hEq]
+    exact Lj.continuous.comp ((hFu.iteratedFDeriv_right (m := ∞) (i := l) (by simp)).continuous.comp
+      (continuous_const.prodMk continuous_id))
+  let envU : X → ℝ := fun y => 2 * ((2 : ℝ) ^ J_ord * B_t * M_F) * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)
+  have hgUBd (y : X) (l : ℕ) (hl : l ≤ J_ord) (u : X) :
+      (w : ℝ) ^ l * ‖iteratedFDeriv ℝ l (gU y) u‖ ≤ envU y := by
+    have hS1 := (JetBudget.smul isOpen_univ Subset.rfl
+      (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun m hm z _ => htJet.2 m (by omega) z (mem_univ z)⟩⟩ :
+        JetBudget J_ord w univ univ t B_t)
+      (⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
+        ⟨by positivity, fun m hm z _ => hH1Bd y m (by omega) z⟩⟩ :
+        JetBudget J_ord w univ univ (fun v => H_unc 1 v y) (M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))).2
+    have hS0 := (JetBudget.smul isOpen_univ Subset.rfl
+      (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun m hm z _ => htJet.2 m (by omega) z (mem_univ z)⟩⟩ :
+        JetBudget J_ord w univ univ t B_t)
+      (⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
+        ⟨by positivity, fun m hm z _ => hH0Bd y m hm z⟩⟩ :
+        JetBudget J_ord w univ univ (fun v => H_unc 0 v y) (M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))).2
+    have hSubD : iteratedFDeriv ℝ l (gU y) u =
+        iteratedFDeriv ℝ l (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y) -
+          iteratedFDeriv ℝ l (fun v => t v * H_unc 0 v y) u := by
+      have hf1 : ContDiff ℝ ∞ (fun v : X => t v * H_unc 1 v y) :=
+        htSm.mul (hHuncSm.comp (((contDiff_const (c := (1 : ℝ))).prodMk contDiff_id).prodMk (contDiff_const (c := y))))
+      have hf0 : ContDiff ℝ ∞ (fun v : X => t v * H_unc 0 v y) :=
+        htSm.mul (hHuncSm.comp (((contDiff_const (c := (0 : ℝ))).prodMk contDiff_id).prodMk (contDiff_const (c := y))))
+      have h1 : iteratedFDeriv ℝ l (gU y) u =
+          iteratedFDeriv ℝ l (fun v : X => (fun z => t z * H_unc 1 z y) (v - (d : ℝ) • y)) u -
+            iteratedFDeriv ℝ l (fun v : X => t v * H_unc 0 v y) u :=
+        iteratedFDeriv_sub_apply
+          ((hf1.comp (contDiff_id.sub (contDiff_const (c := (d : ℝ) • y)))).contDiffAt.of_le (by simp))
+          (hf0.contDiffAt.of_le (by simp))
+      exact h1.trans (congrArg (· - _)
+        (iteratedFDeriv_comp_sub (f := fun z => t z * H_unc 1 z y) l ((d : ℝ) • y) u))
+    rw [hSubD]
+    have hA := hS1.2 l hl (u - (d : ℝ) • y) (mem_univ _)
+    have hB := hS0.2 l hl u (mem_univ _)
+    calc
+      (w : ℝ) ^ l * ‖iteratedFDeriv ℝ l (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y) -
+          iteratedFDeriv ℝ l (fun v => t v * H_unc 0 v y) u‖
+          ≤ (w : ℝ) ^ l * (‖iteratedFDeriv ℝ l (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y)‖ +
+              ‖iteratedFDeriv ℝ l (fun v => t v * H_unc 0 v y) u‖) :=
+            mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg w.property.le l)
+      _ = (w : ℝ) ^ l * ‖iteratedFDeriv ℝ l (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y)‖ +
+            (w : ℝ) ^ l * ‖iteratedFDeriv ℝ l (fun v => t v * H_unc 0 v y) u‖ := mul_add _ _ _
+      _ ≤ _ := add_le_add hA hB
+      _ = envU y := by dsimp only [envU]; ring
+  let rowsU : MaterialIntegralRows J_ord w univ volume gU :=
+    { openDomain := isOpen_univ
+      regular := ae_of_all _ fun y => (hgUSm y).contDiffOn
+      measurable := fun l _ u _ => (hgUCont l u).aestronglyMeasurable
+      envelope := fun _ => envU
+      nonnegative := fun _ _ => ae_of_all _ fun y => by dsimp only [envU]; positivity
+      integrable := fun _ _ => (integrable_floor_gaussian n hcHalf).const_mul _
+      bound := fun l hl => ae_of_all _ fun y u _ => hgUBd y l hl u }
+  have hEqU : (fun u => Φ_uncut u - Φ_0 u) = fun u => ∫ y : X, gU y u := by
+    funext u
+    have hSh := shiftedBanachSource_original_volume
+      (fun p : X × X => t p.1 * H_unc 1 p.1 p.2) d.property u
+    have hInt1 : Integrable (fun y : X => t (u - (d : ℝ) • y) * H_unc 1 (u - (d : ℝ) • y) y) volume := by
+      have hShC : Continuous (fun y : X => u - (d : ℝ) • y) :=
+        continuous_const.sub (continuous_id.const_smul (d : ℝ))
+      refine ((integrable_floor_gaussian n hcHalf).const_mul (B_t * M_F)).mono'
+        ((htSm.continuous.comp hShC).mul
+          (hHuncSm.continuous.comp ((continuous_const.prodMk hShC).prodMk continuous_id))).aestronglyMeasurable
+        (ae_of_all _ fun y => ?_)
+      have ht0 : ‖t (u - (d : ℝ) • y)‖ ≤ B_t := by
+        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using htJet.2 0 (Nat.zero_le _) _ (mem_univ _)
+      have hH0 : ‖H_unc 1 (u - (d : ℝ) • y) y‖ ≤ M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
+        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hH1Bd y 0 (Nat.zero_le _) _
+      rw [norm_mul, mul_assoc]; exact mul_le_mul ht0 hH0 (norm_nonneg _) hBt
+    have hInt0 : Integrable (fun y : X => t u * H_unc 0 u y) volume := by
+      refine ((integrable_floor_gaussian n hcHalf).const_mul (B_t * M_F)).mono'
+        (continuous_const.mul (hHuncSm.continuous.comp
+          ((continuous_const.prodMk continuous_const).prodMk continuous_id))).aestronglyMeasurable
+        (ae_of_all _ fun y => ?_)
+      have ht0 : ‖t u‖ ≤ B_t := by
+        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using htJet.2 0 (Nat.zero_le _) u (mem_univ _)
+      have hH0 : ‖H_unc 0 u y‖ ≤ M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
+        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hH0Bd y 0 (Nat.zero_le _) u
+      rw [norm_mul, mul_assoc]; exact mul_le_mul ht0 hH0 (norm_nonneg _) hBt
+    dsimp only [Φ_uncut, Φ_0, gU]
+    rw [integral_sub hInt1 hInt0, integral_const_mul]
+    simpa only [shiftedBanachSource, smul_eq_mul] using congrArg (· - t u * ∫ y : X, H_unc 0 u y) hSh.symm
+  let gTot : X → X → ℝ := fun y u => gU y u + g_tail y u
+  have hgTotAdd (y : X) (l : ℕ) (u : X) :
+      iteratedFDeriv ℝ l (gTot y) u = iteratedFDeriv ℝ l (gU y) u + iteratedFDeriv ℝ l (g_tail y) u :=
+    iteratedFDeriv_add_apply ((hgUSm y).contDiffAt.of_le (by simp)) ((hgtSm y).contDiffAt.of_le (by simp))
+  let rowsTot : MaterialIntegralRows J_ord w univ volume gTot :=
+    { openDomain := isOpen_univ
+      regular := ae_of_all _ fun y => ((hgUSm y).add (hgtSm y)).contDiffOn
+      measurable := fun l _ u _ => by
+        rw [show (fun y => iteratedFDeriv ℝ l (gTot y) u) =
+            fun y => iteratedFDeriv ℝ l (gU y) u + iteratedFDeriv ℝ l (g_tail y) u from funext fun y => hgTotAdd y l u]
+        exact ((hgUCont l u).add (hgtCont l u)).aestronglyMeasurable
+      envelope := fun l y => envU y + rowsT.envelope l y
+      nonnegative := fun l hl => by
+        filter_upwards [rowsT.nonnegative l hl] with y hy
+        have hU0 : 0 ≤ envU y := by dsimp only [envU]; positivity
+        exact add_nonneg hU0 hy
+      integrable := fun l hl => (rowsU.integrable l hl).add (rowsT.integrable l hl)
+      bound := fun l hl => by
+        filter_upwards [rowsT.bound l hl] with y hy u hu
+        rw [hgTotAdd y l u]
+        calc
+          (w : ℝ) ^ l * ‖iteratedFDeriv ℝ l (gU y) u + iteratedFDeriv ℝ l (g_tail y) u‖
+              ≤ (w : ℝ) ^ l * (‖iteratedFDeriv ℝ l (gU y) u‖ + ‖iteratedFDeriv ℝ l (g_tail y) u‖) :=
+                mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg w.property.le l)
+          _ = (w : ℝ) ^ l * ‖iteratedFDeriv ℝ l (gU y) u‖ + (w : ℝ) ^ l * ‖iteratedFDeriv ℝ l (g_tail y) u‖ :=
+                mul_add _ _ _
+          _ ≤ envU y + rowsT.envelope l y := add_le_add (hgUBd y l hl u) (hy u hu) }
+  have hEqTot : (fun u => Φ_cut u - Φ_0 u) = fun u => ∫ y : X, gTot y u := by
+    funext u
+    have h1 := congrFun hSplitEq u
+    change Φ_cut u - Φ_0 u = (Φ_uncut u - Φ_0 u) + ∫ y : X, g_tail y u at h1
+    have hIntU : Integrable (fun y : X => gU y u) volume :=
+      (continuousMultilinearCurryFin0 ℝ X ℝ).toContinuousLinearEquiv.toContinuousLinearMap.integrable_comp
+        (rowsU.jet_integrable (Nat.zero_le _) (mem_univ u))
+    have hIntT : Integrable (fun y : X => g_tail y u) volume :=
+      (continuousMultilinearCurryFin0 ℝ X ℝ).toContinuousLinearEquiv.toContinuousLinearMap.integrable_comp
+        (rowsT.jet_integrable (Nat.zero_le _) (mem_univ u))
+    rw [h1, congrFun hEqU u]
+    exact (integral_add hIntU hIntT).symm
+  change iteratedFDeriv ℝ k (fun u => Φ_cut u - Φ_0 u) x =
+    iteratedFDeriv ℝ k (fun u => Φ_uncut u - Φ_0 u) x +
+      iteratedFDeriv ℝ k (fun u => ∫ y : X, g_tail y u) x
+  rw [hEqTot, rowsTot.integral_jet hk (mem_univ x)]
+  rw [show (fun y => iteratedFDeriv ℝ k (gTot y) x) =
+      fun y => iteratedFDeriv ℝ k (gU y) x + iteratedFDeriv ℝ k (g_tail y) x from funext fun y => hgTotAdd y k x]
+  rw [integral_add (rowsU.jet_integrable hk (mem_univ x)) (rowsT.jet_integrable hk (mem_univ x)),
+    ← rowsU.integral_jet hk (mem_univ x), ← rowsT.integral_jet hk (mem_univ x), ← hEqU]
 
 /-- **Pure Stage-A Continuum Transport Operator Price (`exists_univGrowingMenu_continuum_transport_price`)**:
 Combines `univGrowingMenu_cutSlot_and_tail_price`, `continuum_transport_shift_jet_split`, and
@@ -887,34 +1066,7 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
       rw [hSubEq]
       simpa only [shiftedBanachSource, g_tail, smul_eq_mul] using hSh.symm
     linarith only [hDiff]
-  -- Combine `Φ_uncut - Φ_0` and `∫ g_tail` via `MaterialIntegralRows.integral_jet` (matching `Neon2TransportSubBallKernels`)
-  let gU : X → X → ℝ := fun y u =>
-    t (u - (d : ℝ) • y) * H_unc 1 (u - (d : ℝ) • y) y - t u * H_unc 0 u y
-  have hgUSm (y : X) : ContDiff ℝ ∞ (gU y) :=
-    ((htSm.comp (contDiff_id.sub contDiff_const)).mul
-      ((hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).comp
-        (contDiff_id.sub contDiff_const))).sub
-      (htSm.mul (hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)))
-  have hgUCont (k : ℕ) (u : X) : Continuous (fun y : X => iteratedFDeriv ℝ k (gU y) u) := by
-    let F_u : X × X → ℝ := fun p =>
-      t (p.1 - (d : ℝ) • p.2) * H_unc 1 (p.1 - (d : ℝ) • p.2) p.2 - t p.1 * H_unc 0 p.1 p.2
-    have hSh : ContDiff ℝ ∞ (fun p : X × X => p.1 - (d : ℝ) • p.2) :=
-      contDiff_fst.sub (contDiff_snd.const_smul (d : ℝ))
-    have hFu : ContDiff ℝ ∞ F_u :=
-      ((htSm.comp hSh).mul (hHuncSm.comp ((contDiff_const.prodMk hSh).prodMk contDiff_snd))).sub
-        ((htSm.comp contDiff_fst).mul (hHuncSm.comp ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd)))
-    let Lj : ((X × X) [×k]→L[ℝ] ℝ) →L[ℝ] (X [×k]→L[ℝ] ℝ) :=
-      ContinuousMultilinearMap.compContinuousLinearMapL (fun _ : Fin k => ContinuousLinearMap.inl ℝ X X)
-    have hEq (y : X) : iteratedFDeriv ℝ k (gU y) u = Lj (iteratedFDeriv ℝ k F_u (u, y)) := by
-      have hSl := material_affine_slice_jet F_u hFu ((0 : X), y) (ContinuousLinearMap.inl ℝ X X) u k
-      have hArg : (fun v : X => F_u (((0 : X), y) + ContinuousLinearMap.inl ℝ X X v)) = gU y := by
-        funext v; simp [F_u, gU]
-      have hPt : ((0 : X), y) + ContinuousLinearMap.inl ℝ X X u = (u, y) := by simp
-      rw [hArg, hPt] at hSl; exact hSl
-    rw [funext hEq]
-    exact Lj.continuous.comp ((hFu.iteratedFDeriv_right (m := ∞) (i := k) (by simp)).continuous.comp
-      (continuous_const.prodMk continuous_id))
-  let envU : X → ℝ := fun y => 2 * ((2 : ℝ) ^ J_ord * B_t * M_F) * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)
+  -- Combine `Φ_uncut - Φ_0` and `∫ g_tail` via `continuum_transport_uncut_add_jet`
   have hH0Bd (y : X) (k : ℕ) (hk : k ≤ J_ord) (u : X) :
       (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun v => H_unc 0 v y) u‖ ≤
         M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
@@ -922,121 +1074,14 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
       hqBox hqSpace (F_m := fun m => F_slot (m, y)) (hFslotSm.comp (contDiff_id.prodMk contDiff_const))
       (mul_nonneg hCslotPos.le (Real.exp_pos _).le) (fun m hm l hl => hSliceBd y m hm l hl)
     exact (hP.2 k (by omega) u (mem_univ u)).trans_eq (by dsimp only [M_F]; ring)
-  have hgUBd (y : X) (k : ℕ) (hk : k ≤ J_ord) (u : X) :
-      (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (gU y) u‖ ≤ envU y := by
-    have hS1 := (JetBudget.smul isOpen_univ Subset.rfl
-      (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩ :
-        JetBudget J_ord w univ univ t B_t)
-      (⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
-        ⟨by positivity, fun l hl z _ => hH1Bd y l (by omega) z⟩⟩ :
-        JetBudget J_ord w univ univ (fun v => H_unc 1 v y) (M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))).2
-    have hS0 := (JetBudget.smul isOpen_univ Subset.rfl
-      (⟨htSm.contDiffOn.of_le (by simp), ⟨htJet.1, fun l hl z _ => htJet.2 l (by omega) z (mem_univ z)⟩⟩ :
-        JetBudget J_ord w univ univ t B_t)
-      (⟨(hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const)).contDiffOn.of_le (by simp),
-        ⟨by positivity, fun l hl z _ => hH0Bd y l hl z⟩⟩ :
-        JetBudget J_ord w univ univ (fun v => H_unc 0 v y) (M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))).2
-    have hSubD : iteratedFDeriv ℝ k (gU y) u =
-        iteratedFDeriv ℝ k (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y) -
-          iteratedFDeriv ℝ k (fun v => t v * H_unc 0 v y) u := by
-      have h1 := iteratedFDeriv_sub_apply
-        (((htSm.mul (hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const))).comp
-          (contDiff_id.sub contDiff_const)).contDiffAt.of_le (by simp))
-        ((htSm.mul (hHuncSm.comp ((contDiff_const.prodMk contDiff_id).prodMk contDiff_const))).contDiffAt.of_le (by simp))
-      exact h1.trans (congrArg (· - _) (iteratedFDeriv_comp_sub k ((d : ℝ) • y) u))
-    rw [hSubD]
-    have hA := hS1.2 k hk (u - (d : ℝ) • y) (mem_univ _)
-    have hB := hS0.2 k hk u (mem_univ _)
-    calc
-      (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y) -
-          iteratedFDeriv ℝ k (fun v => t v * H_unc 0 v y) u‖
-          ≤ (w : ℝ) ^ k * (‖iteratedFDeriv ℝ k (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y)‖ +
-              ‖iteratedFDeriv ℝ k (fun v => t v * H_unc 0 v y) u‖) :=
-            mul_le_mul_of_nonneg_left (norm_sub_le _ _) (pow_nonneg w.property.le k)
-      _ = (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun v => t v * H_unc 1 v y) (u - (d : ℝ) • y)‖ +
-            (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun v => t v * H_unc 0 v y) u‖ := mul_add _ _ _
-      _ ≤ _ := add_le_add hA hB
-      _ = envU y := by dsimp only [envU]; ring
-  let rowsU : MaterialIntegralRows J_ord w univ volume gU :=
-    { openDomain := isOpen_univ
-      regular := ae_of_all _ fun y => (hgUSm y).contDiffOn
-      measurable := fun k _ u _ => (hgUCont k u).aestronglyMeasurable
-      envelope := fun _ => envU
-      nonnegative := fun _ _ => ae_of_all _ fun y => by dsimp only [envU]; positivity
-      integrable := fun _ _ => (integrable_floor_gaussian n hcHalf).const_mul _
-      bound := fun k hk => ae_of_all _ fun y u _ => hgUBd y k hk u }
-  have hEqU : (fun x => Φ_uncut x - Φ_0 x) = fun x => ∫ y : X, gU y x := by
-    funext x
-    have hSh := shiftedBanachSource_original_volume
-      (fun p : X × X => t p.1 * H_unc 1 p.1 p.2) d.property x
-    have hInt1 : Integrable (fun y : X => t (x - (d : ℝ) • y) * H_unc 1 (x - (d : ℝ) • y) y) volume := by
-      have hShC : Continuous (fun y : X => x - (d : ℝ) • y) :=
-        continuous_const.sub ((continuous_const : Continuous fun _ : X => (d : ℝ)).smul continuous_id)
-      refine ((integrable_floor_gaussian n hcHalf).const_mul (B_t * M_F)).mono'
-        ((htSm.continuous.comp hShC).mul
-          (hHuncSm.continuous.comp ((continuous_const.prodMk hShC).prodMk continuous_id))).aestronglyMeasurable
-        (ae_of_all _ fun y => ?_)
-      have ht0 : ‖t (x - (d : ℝ) • y)‖ ≤ B_t := by
-        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using htJet.2 0 (Nat.zero_le _) _ (mem_univ _)
-      have hH0 : ‖H_unc 1 (x - (d : ℝ) • y) y‖ ≤ M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
-        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hH1Bd y 0 (Nat.zero_le _) _
-      rw [norm_mul, mul_assoc]; exact mul_le_mul ht0 hH0 (norm_nonneg _) hBt
-    have hInt0 : Integrable (fun y : X => t x * H_unc 0 x y) volume := by
-      refine ((integrable_floor_gaussian n hcHalf).const_mul (B_t * M_F)).mono'
-        (continuous_const.mul (hHuncSm.continuous.comp
-          ((continuous_const.prodMk continuous_const).prodMk continuous_id))).aestronglyMeasurable
-        (ae_of_all _ fun y => ?_)
-      have ht0 : ‖t x‖ ≤ B_t := by
-        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using htJet.2 0 (Nat.zero_le _) x (mem_univ _)
-      have hH0 : ‖H_unc 0 x y‖ ≤ M_F * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by
-        simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hH0Bd y 0 (Nat.zero_le _) x
-      rw [norm_mul, mul_assoc]; exact mul_le_mul ht0 hH0 (norm_nonneg _) hBt
-    dsimp only [Φ_uncut, Φ_0, gU]
-    rw [integral_sub hInt1 hInt0, integral_const_mul]
-    simpa only [shiftedBanachSource, smul_eq_mul] using congrArg (· - t x * ∫ y : X, H_unc 0 x y) hSh.symm
-  let gTot : X → X → ℝ := fun y u => gU y u + g_tail y u
-  have hgTotAdd (y : X) (k : ℕ) (u : X) :
-      iteratedFDeriv ℝ k (gTot y) u = iteratedFDeriv ℝ k (gU y) u + iteratedFDeriv ℝ k (g_tail y) u :=
-    iteratedFDeriv_add_apply ((hgUSm y).contDiffAt.of_le (by simp)) ((hgtSm y).contDiffAt.of_le (by simp))
-  let rowsTot : MaterialIntegralRows J_ord w univ volume gTot :=
-    { openDomain := isOpen_univ
-      regular := ae_of_all _ fun y => ((hgUSm y).add (hgtSm y)).contDiffOn
-      measurable := fun k _ u _ => by
-        rw [show (fun y => iteratedFDeriv ℝ k (gTot y) u) =
-            fun y => iteratedFDeriv ℝ k (gU y) u + iteratedFDeriv ℝ k (g_tail y) u from funext fun y => hgTotAdd y k u]
-        exact ((hgUCont k u).add (hgtCont k u)).aestronglyMeasurable
-      envelope := fun _ y => envU y + envT y
-      nonnegative := fun _ _ => ae_of_all _ fun y => by
-        dsimp only [envU, envT]
-        have hrp : 0 ≤ h ^ ((k_tail : ℝ) * ν) := Real.rpow_nonneg hh.1.le _
-        positivity
-      integrable := fun _ _ => (rowsU.integrable 0 (Nat.zero_le _)).add (rowsT.integrable 0 (Nat.zero_le _))
-      bound := fun k hk => ae_of_all _ fun y u _ => by
-        rw [hgTotAdd y k u]
-        calc
-          (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (gU y) u + iteratedFDeriv ℝ k (g_tail y) u‖
-              ≤ (w : ℝ) ^ k * (‖iteratedFDeriv ℝ k (gU y) u‖ + ‖iteratedFDeriv ℝ k (g_tail y) u‖) :=
-                mul_le_mul_of_nonneg_left (norm_add_le _ _) (pow_nonneg w.property.le k)
-          _ = (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (gU y) u‖ + (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (g_tail y) u‖ :=
-                mul_add _ _ _
-          _ ≤ envU y + envT y := add_le_add (hgUBd y k hk u) (hgtBd y k hk u) }
-  have hEqTot : (fun x => Φ_cut x - Φ_0 x) = fun x => ∫ y : X, gTot y x := by
-    funext x
-    have h1 := congrFun hSplitEq x
-    change Φ_cut x - Φ_0 x = (Φ_uncut x - Φ_0 x) + ∫ y : X, g_tail y x at h1
-    rw [h1, congrFun hEqU x]
-    exact (integral_add (rowsU.value_integrable (mem_univ x)) (rowsT.value_integrable (mem_univ x))).symm
   have hdw0 : 0 ≤ (d : ℝ) / (w : ℝ) := div_nonneg d.property.le w.property.le
   have hrp0 : 0 ≤ h ^ ((k_tail : ℝ) * ν) := Real.rpow_nonneg hh.1.le _
   refine ⟨by positivity, fun k hk x hx => ?_⟩
   have hAddD : iteratedFDeriv ℝ k (fun u => Φ_cut u - Φ_0 u) x =
       iteratedFDeriv ℝ k (fun u => Φ_uncut u - Φ_0 u) x +
-        iteratedFDeriv ℝ k (fun u => ∫ y : X, g_tail y u) x := by
-    rw [hEqTot, rowsTot.integral_jet hk hx]
-    rw [show (fun y => iteratedFDeriv ℝ k (gTot y) x) =
-        fun y => iteratedFDeriv ℝ k (gU y) x + iteratedFDeriv ℝ k (g_tail y) x from funext fun y => hgTotAdd y k x]
-    rw [integral_add (rowsU.jet_integrable hk hx) (rowsT.jet_integrable hk hx),
-      ← rowsU.integral_jet hk hx, ← rowsT.integral_jet hk hx, ← hEqU]
+        iteratedFDeriv ℝ k (fun u => ∫ y : X, g_tail y u) x :=
+    continuum_transport_uncut_add_jet hcHalf hMF0 hBt H_unc hHuncSm t htSm htJet hH1Bd hH0Bd
+      g_tail hgtSm hgtCont rowsT Φ_cut hSplitEq hk x
   rw [hAddD]
   have hB1 : (w : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun u => Φ_uncut u - Φ_0 u) x‖ ≤
       C_split * (M_F * ((d : ℝ) / (w : ℝ)) + M_s * θ_tr) * B_t := by

@@ -1017,21 +1017,19 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
       hqSm.comp ((contDiff_const.prodMk contDiff_const).prodMk contDiff_id)
     have hIntSm : ContDiff ℝ ∞ (fun x : X => ∫ y : X, U.fullSlot (eb r_i) (eb c_j) (q_a 0 (key θ) x, y)) := by
       have hcHalf : 0 < c_pd / 2 := half_pos hc_pd
-      rw [contDiff_infty]
-      intro m
+      rw [contDiff_iff_contDiffAt]
+      intro x₀
+      refine (materialIntegral_smooth isOpen_ball fun m => ?_).contDiffAt
+        (isOpen_ball.mem_nhds (mem_ball_self zero_lt_one))
       obtain ⟨C_m, _, hCmPos, _, hSlotM, _⟩ :=
         univGrowingMenu_cutSlot_and_tail_price χ compactχ smoothχ plateauχ coord (fun _ => 0) powers
           M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd m k_tail
-      rw [contDiff_iff_contDiffAt]
-      intro x₀
       obtain ⟨M_q, hMq⟩ := (isCompact_closedBall x₀ 1).exists_bound_of_continuousOn
         (continuousOn_finset_sum (Finset.range (m + 1)) fun l _ =>
           (hq0Sm.iteratedFDeriv_right (m := ∞) (i := l) (by simp)).continuous.norm.continuousOn)
       let L_loc : ℝ := max 1 M_q
       have hLq1' : 1 ≤ L_loc := le_max_left _ _
-      let rowsM : MaterialIntegralRows m ⟨1, one_pos⟩ (ball x₀ 1) volume
-          (fun y x => U.fullSlot (eb r_i) (eb c_j) (q_a 0 (key θ) x, y)) :=
-        { openDomain := isOpen_ball
+      exact ⟨{ openDomain := isOpen_ball
           regular := ae_of_all _ fun y => (hFfullSm.comp (hq0Sm.prodMk contDiff_const)).contDiffOn
           measurable := fun k _ u _ => by
             let F_loc : X × X → ℝ := fun p => U.fullSlot (eb r_i) (eb c_j) (q_a 0 (key θ) p.1, p.2)
@@ -1094,8 +1092,7 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
               (k.factorial : ℝ) * (C_m * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) * L_loc ^ k
                   ≤ (m.factorial : ℝ) * (C_m * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) * L_loc ^ m :=
                     mul_le_mul (mul_le_mul_of_nonneg_right hFac hA0) hPow (by positivity) (by positivity)
-              _ = (m.factorial : ℝ) * C_m * L_loc ^ m * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by ring }
-      exact rowsM.regular_integral.contDiffAt (isOpen_ball.mem_nhds (mem_ball_self zero_lt_one))
+              _ = (m.factorial : ℝ) * C_m * L_loc ^ m * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2) := by ring }⟩
     exact htSm.mul hIntSm
   have hgBound (θ : Θ) : WeightedJetBound J_max w univ (g_ang θ) B_entry :=
     hTrPrice (fun s x => q_a s (key θ) x)
@@ -1373,7 +1370,10 @@ theorem room_sheet_continuum_diff_bound {Θ σ : Type*}
       have hSub : (fun θ : Θ => Φ_0_ang θ x) = fun θ => Φ_cut_ang θ x - g_ang θ x := by
         funext θ; dsimp only [g_ang]; ring
       rw [hSub]
-      exact hIntCutAng.sub (rowsAng.value_integrable (mem_univ x))
+      have hIntG : Integrable (fun θ : Θ => g_ang θ x) μ :=
+        (continuousMultilinearCurryFin0 ℝ X ℝ).toContinuousLinearEquiv.toContinuousLinearMap.integrable_comp
+          (rowsAng.jet_integrable (Nat.zero_le _) (mem_univ x))
+      exact hIntCutAng.sub hIntG
     change angularSiteContinuum μ key t F_a (d : ℝ) x (eb r_i) (eb c_j) - (t x • Φ₀_a x) (eb r_i) (eb c_j) = _
     rw [hCutEq, h0Eq, ← integral_sub hIntCutAng hInt0Ang]
   refine ⟨hBentry0, fun k hk x hx => ?_⟩
