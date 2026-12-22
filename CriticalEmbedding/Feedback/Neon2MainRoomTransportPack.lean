@@ -1692,8 +1692,7 @@ theorem room_subBall_transport_pack_of_trace
           simp only [phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply,
             Matrix.conjTranspose_apply, Complex.real_smul, star_mul', Complex.star_def,
             Complex.conj_ofReal, smul_eq_mul]
-          rw [← mul_assoc, mul_sub]
-          simp only [Finset.mul_sum]
+          simp only [mul_sub, Finset.mul_sum]
           congr 1 <;> refine Finset.sum_congr rfl fun x _ => by ring
         rw [hGramId]; simpa only [ptOf, bRightOf, lLeftOf, hLs] using hG
       · intro u₁ hu₁ v₁ hv₁

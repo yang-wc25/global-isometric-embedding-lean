@@ -204,7 +204,7 @@ theorem exists_canonicalCarrierRightInverse_jet_bound {E_dom : Type*}
     ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun z => by
       rw [one_mul]; refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg z) fun v => ?_
       change ‖EuclideanSpace.single i (z * v k)‖ ≤ ‖z‖ * ‖v‖
-      rw [EuclideanSpace.norm_single, norm_mul]
+      rw [show ‖EuclideanSpace.single i (z * v k)‖ = ‖z * v k‖ by simp [EuclideanSpace.single, PiLp.norm_single], norm_mul]
       exact mul_le_mul_of_nonneg_left (PiLp.norm_apply_le v k) (norm_nonneg z)
   have hOpEq (x : E_dom) : cokGramOp (M x) (L x) =
       ∑ ik : Fin n × Fin n, basisCLM ik.1 ik.2 (carrierCokernelGram (M x) (L x) ik.1 ik.2) := by
@@ -248,7 +248,7 @@ theorem exists_canonicalCarrierRightInverse_jet_bound {E_dom : Type*}
         (ContinuousLinearMap.apply ℝ (EuclideanSpace ℂ (Fin n)) (EuclideanSpace.single k (1 : ℂ)))
     have hReadNorm : ‖readRK‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun T => by
       rw [one_mul]
-      exact (PiLp.norm_apply_le _ r).trans ((T.le_opNorm _).trans (by simp [EuclideanSpace.norm_single]))
+      exact (PiLp.norm_apply_le _ r).trans ((T.le_opNorm _).trans (by simp [EuclideanSpace.single, PiLp.norm_single]))
     have hJ : JetBudget K w Ω Ω (fun x => (cokGramOp (M x) (L x)).inverse) M_inv :=
       ⟨hInvSm.of_le (by simp), hInvWJB⟩
     have h1 := jetBudget_increase (jetBudget_clm opΩ Subset.rfl readRK hJ)
@@ -832,7 +832,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       ((ContinuousLinearMap.id ℂ ℂ).smulRight (EuclideanSpace.single ic (1 : ℂ))).restrictScalars ℝ
     have hInjNorm (ic : Fin n × Fin 2) : ‖inj ic‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun z => by
       rw [one_mul]; change ‖z • EuclideanSpace.single ic (1 : ℂ)‖ ≤ ‖z‖
-      rw [norm_smul, EuclideanSpace.norm_single, norm_one, mul_one]
+      rw [norm_smul, show ‖EuclideanSpace.single ic (1 : ℂ)‖ = 1 by simp [EuclideanSpace.single, PiLp.norm_single], mul_one]
     have hEqU : U_vec = fun q' => ∑ ic : Fin n × Fin 2, inj ic (U (c₀ + (b : ℝ) • q'.1, q'.2) ic.1 ic.2) := by
       funext q'; ext ic; simp [U_vec, inj, Finset.sum_apply, EuclideanSpace.single_apply]
     rw [hEqU, iteratedFDeriv_fun_sum_apply (fun ic _ =>
