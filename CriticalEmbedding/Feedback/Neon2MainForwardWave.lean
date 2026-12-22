@@ -77,8 +77,6 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -1352,8 +1350,10 @@ private lemma scaledGaussianHermitianTensor_chart_eval
   intro y Are Aim
   have hChartAtlas : B.chart ∈ IsManifold.maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart B.source) _ _
-  have hReSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeReal) := contMDiff_const.smul B.real_spec.1
-  have hImSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeImag) := contMDiff_const.smul B.imag_spec.1
+  have hReSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeReal) :=
+    (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B.real_spec.1
+  have hImSm : ContMDiff IM IY ∞ (c • B.onManifold B.nativeImag) :=
+    (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B.imag_spec.1
   have hReEq : (c • B.onManifold B.nativeReal) ∘ (B.chart.symm : X → M) =ᶠ[𝓝 x] (c • B.nativeReal) := by
     filter_upwards [B.real_spec.2.2 x hx] with t ht
     change c • B.onManifold B.nativeReal (B.chart.symm t) = c • B.nativeReal t; rw [ht]
@@ -1498,8 +1498,10 @@ theorem outerWave_hermitian_diff_jet
       (inducedMetric (I := IM) (c • B'.onManifold B'.nativeReal) +
        inducedMetric (I := IM) (c • B'.onManifold B'.nativeImag)))) B.chart.target
     rw [chartTensorField_smul, chartTensorField_add]
-    have h1 := (contMDiff_const.smul B'.real_spec.1 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeReal))
-    have h2 := (contMDiff_const.smul B'.imag_spec.1 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeImag))
+    have h1 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeReal) :=
+      (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B'.real_spec.1
+    have h2 : ContMDiff IM IY ∞ (c • B'.onManifold B'.nativeImag) :=
+      (show ContDiff ℝ ∞ (fun v : Y => c • v) from contDiff_id.const_smul c).contMDiff.comp B'.imag_spec.1
     exact (((h1.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas hAtlas)).contDiffOn.fderiv_of_isOpen
       B.chart.open_target (m := ∞) (by simp) |> nativeGram_contDiffOn).congr (fun z hz => by
         ext u v

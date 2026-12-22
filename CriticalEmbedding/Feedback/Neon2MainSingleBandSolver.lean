@@ -49,6 +49,7 @@ open CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
+open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
 open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
@@ -57,8 +58,6 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
-
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -202,7 +201,9 @@ theorem build_band_singleLetter_weight_and_cover
           realField := fun u => magAt (eIdx.symm u) • (B_at (eIdx.symm u)).onManifold (B_at (eIdx.symm u)).nativeReal
           imagField := fun u => magAt (eIdx.symm u) • (B_at (eIdx.symm u)).onManifold (B_at (eIdx.symm u)).nativeImag
           meanSmooth := contMDiff_const
-          realSmooth := fun u => contMDiff_const.smul (B_at (eIdx.symm u)).real_spec.1
+          realSmooth := fun u =>
+            (show ContDiff ℝ ∞ (fun v : Y => magAt (eIdx.symm u) • v) from
+              contDiff_id.const_smul _).contMDiff.comp (B_at (eIdx.symm u)).real_spec.1
           wavelength := fun _ => (d : ℝ) ^ 2 }
       label := fun u => Finsupp.single (keyOf (eIdx.symm u)) 1 }
   let live := site.withMaterialPhases phase wave
@@ -257,7 +258,9 @@ theorem build_band_singleLetter_weight_and_cover
     refine Finset.sum_congr rfl fun a _ => ?_
     rw [Fintype.sum_sigma]
   have _ := hPlacedW
-  exact ⟨W, cover, rfl, rfl, fun u => contMDiff_const.smul (B_at (eIdx.symm u)).imag_spec.1,
+  exact ⟨W, cover, rfl, rfl, fun u =>
+      (show ContDiff ℝ ∞ (fun v : Y => magAt (eIdx.symm u) • v) from
+        contDiff_id.const_smul _).contMDiff.comp (B_at (eIdx.symm u)).imag_spec.1,
     fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl,
     hKeyInj.comp eIdx.symm.injective, fun _ => rfl, fun _ => rfl, fun _ => rfl, rfl, rfl, hSumEq⟩
 
@@ -293,7 +296,7 @@ private theorem outer_nativePacketBound_scale {e : OpenPartialHomeomorph M X} {z
     have hAt : ContDiffAt ℝ (j + 1) (f ∘ (e.symm : X → M)) z :=
       ((hSm.comp_contMDiffOn (contMDiffOn_symm_of_mem_maximalAtlas he)).contDiffOn.contDiffAt
         (e.open_target.mem_nhds hz)).of_le (by simp)
-    have hEq : (c • f) ∘ (e.symm : X → M) = c • (f ∘ (e.symm : X → M)) := rfl
+    have hEq : (c • f) ∘ (e.symm : X → M) = fun x => c • (f ∘ (e.symm : X → M)) x := rfl
     change δ ^ j * ‖iteratedFDerivWithin ℝ (j + 1) ((c • f) ∘ (e.symm : X → M)) e.target z‖ ≤ |c| * B
     rw [iteratedFDerivWithin_of_isOpen (j + 1) e.open_target hz, hEq,
       iteratedFDeriv_const_smul_apply' hAt, norm_smul, Real.norm_eq_abs]
@@ -304,7 +307,7 @@ private theorem outer_nativePacketBound_scale {e : OpenPartialHomeomorph M X} {z
           = |c| * (δ ^ j * ‖iteratedFDeriv ℝ (j + 1) (f ∘ (e.symm : X → M)) z‖) := by ring
       _ ≤ |c| * B := mul_le_mul_of_nonneg_left hjB (abs_nonneg c)
 
-private theorem outer_quarticComponentJet_scale_linearStrain {site : MixedPhysicalSite Reg «ι» n M}
+private def outer_quarticComponentJet_scale_linearStrain {site : MixedPhysicalSite Reg «ι» n M}
     {f : M → Y} (hSm : ContMDiff IM IY ∞ f) (c : ℝ) {b : «ι»} {z : X} {k : ℕ} {fee : ℝ} {u v : X}
     (hJet : QuarticComponentJet (fun y =>
       quarticPacketComponent (site.chart b) u v (linearStrain (I := IM) site.σ site.reference f) y)
@@ -327,14 +330,17 @@ private theorem outer_quarticComponentJet_scale_linearStrain {site : MixedPhysic
                  (actualVelocity (I := IM) f ((site.chart b).symm y) (inverseChartTangent (site.chart b) y v)) +
          inner ℝ (actualVelocity (I := IM) f ((site.chart b).symm y) (inverseChartTangent (site.chart b) y u))
                  (actualVelocity (I := IM) site.reference ((site.chart b).symm y) (inverseChartTangent (site.chart b) y v))))
-    rw [ambientDerivative_const_rescale f hSm c ((site.chart b).symm y)]
+    have vel : actualVelocity (I := IM) (c • f) ((site.chart b).symm y) =
+        c • actualVelocity (I := IM) f ((site.chart b).symm y) :=
+      ambientDerivative_const_rescale f hSm c ((site.chart b).symm y)
+    rw [vel]
     simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
     ring
   refine
     { window := hJet.window
       isOpen := hJet.isOpen
       mem := hJet.mem
-      reg := (hJet.reg.const_smul c).congr (fun y _ => (hLin y).symm) (hLin z).symm
+      reg := (hJet.reg.const_smul c).congr (fun y _ => hLin y) (hLin z)
       bound := ?_ }
   rw [iteratedFDerivWithin_of_isOpen k hJet.isOpen hJet.mem]
   have hAt : ContDiffAt ℝ k (fun y => quarticPacketComponent (site.chart b) u v
@@ -342,8 +348,8 @@ private theorem outer_quarticComponentJet_scale_linearStrain {site : MixedPhysic
     hJet.reg.contDiffAt (hJet.isOpen.mem_nhds hJet.mem)
   have hFun : (fun y => quarticPacketComponent (site.chart b) u v
       (linearStrain (I := IM) site.σ site.reference (c • f)) y) =
-      c • (fun y => quarticPacketComponent (site.chart b) u v
-        (linearStrain (I := IM) site.σ site.reference f) y) := funext hLin
+      fun y => c • quarticPacketComponent (site.chart b) u v
+        (linearStrain (I := IM) site.σ site.reference f) y := funext hLin
   rw [hFun, iteratedFDeriv_const_smul_apply' hAt, norm_smul, Real.norm_eq_abs]
   have hB := hJet.bound
   rw [iteratedFDerivWithin_of_isOpen k hJet.isOpen hJet.mem] at hB
@@ -815,8 +821,12 @@ theorem solve_singleBand_transport_primary_and_mean
         ((1 / 2 : ℝ) • (inducedMetric (I := IM) (mag_fn i a m l • B.onManifold B.nativeReal) +
           inducedMetric (I := IM) (mag_fn i a m l • B.onManifold B.nativeImag)))) (site.chart b).target
       rw [chartTensorField_smul, chartTensorField_add]
-      exact ((chartTensorField_inducedMetric_contDiffOn (site.chart b) hbA (contMDiff_const.smul B.real_spec.1)).add
-        (chartTensorField_inducedMetric_contDiffOn (site.chart b) hbA (contMDiff_const.smul B.imag_spec.1))).const_smul (1 / 2 : ℝ)
+      have hReSm : ContMDiff IM IY ∞ (mag_fn i a m l • B.onManifold B.nativeReal) :=
+        (show ContDiff ℝ ∞ (fun v : Y => mag_fn i a m l • v) from contDiff_id.const_smul _).contMDiff.comp B.real_spec.1
+      have hImSm : ContMDiff IM IY ∞ (mag_fn i a m l • B.onManifold B.nativeImag) :=
+        (show ContDiff ℝ ∞ (fun v : Y => mag_fn i a m l • v) from contDiff_id.const_smul _).contMDiff.comp B.imag_spec.1
+      exact ((chartTensorField_inducedMetric_contDiffOn (site.chart b) hbA hReSm).add
+        (chartTensorField_inducedMetric_contDiffOn (site.chart b) hbA hImSm)).const_smul (1 / 2 : ℝ)
     exact (h1.sub h2).congr fun x _ => rfl
   have hDroomJetSrc (i : R_idx) :
       WeightedJetBound J_obs d (site.chart (owner i)).target
