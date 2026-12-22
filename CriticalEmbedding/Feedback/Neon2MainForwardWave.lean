@@ -612,9 +612,27 @@ theorem universal_marked_material_buffer_jet_price_of_raw
               (roomLowerStressRead j (H_sym q) q.2 (fun l => if l = i then (cutSpaceEquiv n D₀ v).val else 0) s))
         map_add' := fun v₁ v₂ => by
           ext w
-          fin_cases s <;>
-            simp [roomLowerStressRead, roomRebaseLinear, map_add, Submodule.coe_add, mul_add,
-              Finset.sum_add_distrib, PrimaryGaussianTransport.envelopeRow, apply_ite]
+          have hAddV : (cutSpaceEquiv n D₀ (v₁ + v₂)).val =
+              (cutSpaceEquiv n D₀ v₁).val + (cutSpaceEquiv n D₀ v₂).val := by
+            rw [map_add, Submodule.coe_add]
+          have hEnvAdd (m : ℝ) (Hm : Matrix (Fin n) (Fin n) ℂ) (l : Fin n) (p₁ p₂ : MvPolynomial (Fin n) ℂ) :
+              PrimaryGaussianTransport.envelopeRow m Hm l (p₁ + p₂) =
+                PrimaryGaussianTransport.envelopeRow m Hm l p₁ + PrimaryGaussianTransport.envelopeRow m Hm l p₂ := by
+            simp only [PrimaryGaussianTransport.envelopeRow, map_add, mul_add]; ring
+          fin_cases s
+          · simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
+              _root_.add_apply, roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_zero, hAddV,
+              mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, mul_add, map_add]
+          · simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
+              _root_.add_apply, roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_one, Matrix.head_cons, hAddV]
+            have hEnv0 (l : Fin n) : PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) l 0 = 0 := by
+              simp [PrimaryGaussianTransport.envelopeRow]
+            simp only [apply_ite (PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H_sym q)) _),
+              hEnv0, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
+              hEnvAdd, mul_add, Finset.sum_add_distrib, map_add]
+          · simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
+              _root_.add_apply, roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_two, Matrix.tail_cons,
+              Matrix.head_cons, map_zero, add_zero]
         map_smul' := fun c v => by
           ext w
           have hC : (cutSpaceEquiv n D₀ (c • v)).val = (c : ℂ) • (cutSpaceEquiv n D₀ v).val := by
@@ -625,17 +643,17 @@ theorem universal_marked_material_buffer_jet_price_of_raw
             simp only [PrimaryGaussianTransport.envelopeRow, smul_eq_C_mul, pderiv_C_mul]; ring
           fin_cases s <;>
             simp only [RingHom.id_apply, LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply,
-              LinearMap.coe_mk, AddHom.coe_mk, ContinuousLinearMap.smul_apply, smul_eq_mul,
+              LinearMap.coe_mk, AddHom.coe_mk, _root_.smul_apply, smul_eq_mul,
               roomLowerStressRead, roomRebaseLinear, Matrix.cons_val_zero, Matrix.cons_val_one,
               Matrix.cons_val_two, hC]
           · simp only [apply_ite ((c : ℂ) • ·), smul_zero, mul_smul_comm, ← Finset.smul_sum,
-              rebasePolynomial_scale, coeff_smul, Complex.real_smul, ← Complex.ofReal_eq_coe]
-            simpa only [← Complex.real_smul] using (primaryQuadrature ri).map_smul c _
+              rebasePolynomial_scale, coeff_smul, ← Complex.real_smul]
+            exact (primaryQuadrature ri).map_smul c _
           · simp only [apply_ite ((c : ℂ) • ·), smul_zero, apply_ite (envelopeRow 1 (whitenedHessian (H_sym q)) _),
               hEnv, mul_smul_comm, ← Finset.smul_sum, rebasePolynomial_scale, coeff_smul,
               ← Complex.real_smul]
             exact (primaryQuadrature ri).map_smul c _
-          · simp [rebasePolynomial] }
+          · simp [rebasePolynomial, map_zero, mul_zero] }
   have hPhiCovSm (s : Fin 3) (t : Bx) (ri : Bool) (i : Fin n) : ContDiffOn ℝ ∞ (phi_cov s t ri i) W_hx := by
     apply contDiffOn_clm_apply.mpr; intro v
     apply contDiffOn_clm_apply.mpr; intro w

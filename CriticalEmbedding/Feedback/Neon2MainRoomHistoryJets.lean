@@ -879,7 +879,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
           (prod_mono Subset.rfl hObigSub))
         hLsm (fun l => nativeRightColumn_smoothOn Ω_u (fun q => bRight (c₀ + (b : ℝ) • q.1, q.2))
           (fun a => (hBrSpec a).1) l) ic.1 ic.2
-    exact ((WithLp.linearIsometryEquiv 2 ℂ (Fin n × Fin 2 → ℂ)).symm.toContinuousLinearEquiv.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp_contDiffOn
+    exact ((EuclideanSpace.equiv (Fin n × Fin 2) ℂ).symm.toContinuousLinearMap.restrictScalars ℝ).contDiff.comp_contDiffOn
       (contDiffOn_pi.mpr hEnt)
   have hUvec0 (q : E n × Ang) (hq : q ∈ Ω_u) : ‖U_vec q‖ ≤ M_U := by
     have hSum : ‖U_vec q‖ ≤ ∑ ic : Fin n × Fin 2, ‖U (c₀ + (b : ℝ) • q.1, q.2) ic.1 ic.2‖ := by
