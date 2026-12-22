@@ -841,7 +841,7 @@ theorem vector_taylor_jet_at_offset (f : X → Y) (b d : Pos) (Q : ℕ) {O : Set
     have hF : ContDiffAt ℝ ∞ (fun v => f (z + v)) ((d : ℝ) • y) :=
       (hPaid.smooth.contDiffAt (opO.mem_nhds hMem)).comp _ (contDiffAt_const.add contDiffAt_id)
     exact (hF.sub (hPoly.contDiffAt)).of_le (by simp)
-  rw [hCompEq, L.iteratedFDeriv_comp_right hShiftAt le_rfl]
+  rw [hCompEq, L.iteratedFDeriv_comp_right hShiftAt y (i := m) le_rfl]
   have hLnorm : ‖L‖ ≤ (d : ℝ) := ContinuousLinearMap.opNorm_le_bound _ d.property.le fun v => by
     change ‖(d : ℝ) • v‖ ≤ (d : ℝ) * ‖v‖
     rw [norm_smul, Real.norm_of_nonneg d.property.le]

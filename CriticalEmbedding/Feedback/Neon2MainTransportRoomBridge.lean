@@ -230,7 +230,7 @@ private theorem roomRespMean_smooth (count d_ker : ℕ) (hPos : 0 < count) :
   refine (ContDiffOn.sum fun j _ => ?_).sub contDiffOn_const
   have hCol : ContDiffOn ℝ ∞ (fun κ : RoomCfg V count d_ker => κ.1 j) (roomSignedSet V count d_ker) :=
     (contDiff_pi.mp contDiff_fst j).contDiffOn
-  exact ((((ContinuousLinearMap.smulRightL ℝ V V).toLinearMap.toContinuousLinearMap).contDiff.comp_contDiffOn
+  exact (((ContinuousLinearMap.smulRightL ℝ V V).contDiff.comp_contDiffOn
     (roomGramMap_smooth (V := V) count d_ker hPos j)).clm_apply hCol).congr fun _ _ =>
       ContinuousLinearMap.ext fun _ => rfl
 

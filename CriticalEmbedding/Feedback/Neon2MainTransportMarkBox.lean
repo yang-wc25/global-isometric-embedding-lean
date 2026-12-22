@@ -438,7 +438,7 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
       have hAt : ContDiffAt ℝ ∞ f_vec (z p) := hCong.smooth.contDiffAt (opO.mem_nhds (hZO hzP))
       refine ⟨hAt, ?_⟩
       let pr : E (criticalDim n) →L[ℝ] ℝ := EuclideanSpace.proj a
-      have hComp := pr.iteratedFDeriv_comp_left (f := f_vec) (hAt.of_le (by simp)) (i := kOrd)
+      have hComp := pr.iteratedFDeriv_comp_left (f := f_vec) hAt (i := kOrd) (by simp)
       have hOp : ‖pr‖ ≤ 1 := EuclideanSpace.proj_norm_le a
       have hLe : ‖iteratedFDeriv ℝ kOrd (fun y => (f_vec y) a) (z p)‖ ≤ ‖iteratedFDeriv ℝ kOrd f_vec (z p)‖ := by
         change ‖iteratedFDeriv ℝ kOrd (pr ∘ f_vec) (z p)‖ ≤ _
@@ -461,7 +461,7 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
     have hImAt : ContDiffAt ℝ ∞ fIm (z p) :=
       ((EuclideanSpace.proj a : E (criticalDim n) →L[ℝ] ℝ).contDiff.contDiffAt.comp (z p) hIm.1)
     have hReD : ‖iteratedFDeriv ℝ kOrd (Complex.ofRealCLM ∘ fRe) (z p)‖ ≤ ((b : ℝ) ^ kOrd)⁻¹ * (M_u * W_u) := by
-      rw [Complex.ofRealCLM.iteratedFDeriv_comp_left (hReAt.of_le (by simp)) (i := kOrd)]
+      rw [Complex.ofRealCLM.iteratedFDeriv_comp_left hReAt (i := kOrd) (by simp)]
       have h1 : ‖Complex.ofRealCLM.compContinuousMultilinearMap (iteratedFDeriv ℝ kOrd fRe (z p))‖ ≤
           ‖iteratedFDeriv ℝ kOrd fRe (z p)‖ := by
         calc
@@ -472,14 +472,14 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
           _ = _ := one_mul _
       exact h1.trans ((le_inv_mul_iff₀ (pow_pos b.property kOrd)).mpr (by
         simpa only [fRe, primaryQuadrature, Bool.false_eq_true, ↓reduceIte] using hRe.2))
+    let L_im : ℝ →L[ℝ] ℂ := Complex.I • Complex.ofRealCLM
     have hImD : ‖iteratedFDeriv ℝ kOrd (fun x => Complex.I • Complex.ofRealCLM (fIm x)) (z p)‖ ≤
         ((b : ℝ) ^ kOrd)⁻¹ * (M_u * W_u) := by
-      let L_im : ℝ →L[ℝ] ℂ := Complex.I • Complex.ofRealCLM
       have hLnorm : ‖L_im‖ ≤ 1 := by
         refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => ?_
         simp [L_im]
       change ‖iteratedFDeriv ℝ kOrd (L_im ∘ fIm) (z p)‖ ≤ _
-      rw [L_im.iteratedFDeriv_comp_left (hImAt.of_le (by simp)) (i := kOrd)]
+      rw [L_im.iteratedFDeriv_comp_left hImAt (i := kOrd) (by simp)]
       have h1 : ‖L_im.compContinuousMultilinearMap (iteratedFDeriv ℝ kOrd fIm (z p))‖ ≤
           ‖iteratedFDeriv ℝ kOrd fIm (z p)‖ := by
         calc
@@ -489,9 +489,11 @@ theorem exists_universal_markedReceiver_frozenCoeff_price
           _ = _ := one_mul _
       exact h1.trans ((le_inv_mul_iff₀ (pow_pos b.property kOrd)).mpr (by
         simpa only [fIm, primaryQuadrature, ↓reduceIte] using hIm.2))
-    rw [hFunEq, iteratedFDeriv_add_apply
-      ((Complex.ofRealCLM.contDiff.contDiffAt.comp (z p) hReAt).of_le (by simp))
-      ((((contDiff_const (c := Complex.I)).smul Complex.ofRealCLM.contDiff).contDiffAt.comp (z p) hImAt).of_le (by simp))]
+    have hReAtK : ContDiffAt ℝ kOrd (Complex.ofRealCLM ∘ fRe) (z p) :=
+      (Complex.ofRealCLM.contDiff.contDiffAt.comp (z p) hReAt).of_le (by simp)
+    have hImAtK : ContDiffAt ℝ kOrd (fun x => Complex.I • Complex.ofRealCLM (fIm x)) (z p) :=
+      (L_im.contDiff.contDiffAt.comp (z p) hImAt).of_le (by simp)
+    rw [hFunEq, iteratedFDeriv_add_apply hReAtK hImAtK]
     calc
       ‖iteratedFDeriv ℝ kOrd (Complex.ofRealCLM ∘ fRe) (z p) +
           iteratedFDeriv ℝ kOrd (fun x => Complex.I • Complex.ofRealCLM (fIm x)) (z p)‖

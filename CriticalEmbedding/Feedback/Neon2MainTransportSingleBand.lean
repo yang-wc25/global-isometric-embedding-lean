@@ -1011,6 +1011,7 @@ local notation "IY" => 𝓘(ℝ, Y)
 
 private lemma iteratedFDeriv_finiteNormalMean_active_norm_le {count : ℕ}
     (means : Fin count → QuarticMeanField n M) (e : OpenPartialHomeomorph M X)
+    (he : e ∈ IsManifold.maximalAtlas IM ∞ M)
     (z : X) (hz : z ∈ e.target) (m : ℕ) :
     let active := Finset.univ.filter (fun u : Fin count => e.symm z ∈ tsupport (means u).field)
     ‖iteratedFDeriv ℝ m ((finiteNormalMean Finset.univ means).field ∘ (e.symm : X → M)) z‖ ≤
@@ -1018,16 +1019,15 @@ private lemma iteratedFDeriv_finiteNormalMean_active_norm_le {count : ℕ}
   classical
   intro active
   have hFun : (finiteNormalMean Finset.univ means).field ∘ (e.symm : X → M) =
-      ∑ u : Fin count, ((means u).field ∘ (e.symm : X → M)) := by
+      fun x => ∑ u : Fin count, ((means u).field ∘ (e.symm : X → M)) x := by
     funext x
-    change (∑ u : Fin count, (means u).field (e.symm x)) = _
-    simp [Finset.sum_apply]
+    rfl
   have hReg (u : Fin count) : ContDiffAt ℝ m ((means u).field ∘ (e.symm : X → M)) z := by
     have hSmooth : ContMDiffAt IM IY ∞ (means u).field (e.symm z) := (means u).smooth.contMDiffAt
     have hChart : ContMDiffAt IM IM ∞ (e.symm : X → M) z :=
-      contMDiffAt_symm_of_mem_maximalAtlas (IsManifold.chart_mem_maximalAtlas (I := IM) e) hz
+      contMDiffAt_symm_of_mem_maximalAtlas he hz
     exact ((hSmooth.comp z hChart).contDiffAt).of_le (by simp)
-  rw [hFun, iteratedFDeriv_sum (fun u _ => hReg u)]
+  rw [hFun, iteratedFDeriv_fun_sum_apply (fun u _ => hReg u)]
   have hSumZero : ∑ u : Fin count, iteratedFDeriv ℝ m ((means u).field ∘ (e.symm : X → M)) z =
       ∑ u ∈ active, iteratedFDeriv ℝ m ((means u).field ∘ (e.symm : X → M)) z := by
     rw [← Finset.sum_subset (Finset.filter_subset _ _)]
@@ -1134,7 +1134,9 @@ theorem placed_normalMeans_jets_and_hi
     have hzTgt : z ∈ (site.chart b).target :=
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff b) (site.center b) site.scale hz
     let active := Finset.univ.filter (fun u : Fin count => (site.chart b).symm z ∈ tsupport (summands u).field)
-    have hTri := iteratedFDeriv_finiteNormalMean_active_norm_le summands (site.chart b) z hzTgt k
+    have hChartB : site.chart b ∈ IsManifold.maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (site.atlas.smoothChart b) _ _
+    have hTri := iteratedFDeriv_finiteNormalMean_active_norm_le summands (site.chart b) hChartB z hzTgt k
     have hEach (u : Fin count) :
         (v : ℝ) ^ k * ‖iteratedFDeriv ℝ k ((summands u).field ∘ ((site.chart b).symm : X → M)) z‖ ≤ B_room := by
       cases k with
@@ -1175,7 +1177,9 @@ theorem placed_normalMeans_jets_and_hi
       simpa only [Finset.univ_unique, Finset.sum_singleton] using h1
     refine ⟨B_tot / (v : ℝ), hPays, fun k hk => ?_⟩
     let active := Finset.univ.filter (fun u : Fin count => (live.chart b).symm z ∈ tsupport (summands u).field)
-    have hTri := iteratedFDeriv_finiteNormalMean_active_norm_le summands (live.chart b) z hzTgt (k + 1)
+    have hChartB : live.chart b ∈ IsManifold.maximalAtlas IM ∞ M :=
+      nativeChart_mem_maximalAtlas (live.atlas.smoothChart b) _ _
+    have hTri := iteratedFDeriv_finiteNormalMean_active_norm_le summands (live.chart b) hChartB z hzTgt (k + 1)
     have hEach (u : Fin count) :
         (v : ℝ) ^ k * ‖iteratedFDeriv ℝ (k + 1) ((summands u).field ∘ ((live.chart b).symm : X → M)) z‖ ≤
           B_room / (v : ℝ) := by
