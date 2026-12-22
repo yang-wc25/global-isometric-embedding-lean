@@ -387,13 +387,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, _, hwindow, _, _, hfields⟩ := trace
   subst hnormal
   have hcP : c ∈ P_old.window := hwindow ▸ hc
-  let j_p : Fin P_old.count := labels.symm j_r
-  have hj_eq : labels j_p = j_r := labels.apply_symm_apply j_r
+  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
   obtain ⟨read, _, _, hratio_whole, _⟩ := hfields j_p
-  let θ_r' : nativeRadialBodies bodies (R.packet.sheet (labels j_p)) (R.packet.arity (labels j_p)) :=
-    hj_eq ▸ θ_r
-  have hθ_heq : HEq θ_r' θ_r := by subst hj_eq; rfl
-  let draw := read.symm θ_r'
+  let draw := read.symm θ_r
   let key_ang := nativeRadialAngularKey _ draw
   let α : ℝ := 1 + P_old.samplingRadius * ((nativeRadialSourceSplit _ draw.val).2 + 1 / 2)
   have hα_mem : α ∈ Icc (1 : ℝ) (1 + P_old.samplingRadius) := by
@@ -431,8 +427,8 @@ theorem slotConditioning_of_originalRadialRoomTrace
   let stem := (fz.mark, fz.action)
   let jet := frozen_mean_jet R.normal stem
   let offset := fun z => cell.sectionPoint (jet z)
-  obtain ⟨_, _, paidScale, _, op_g, sm_g, _⟩ := T.paid fz.center
-  have hscale_paid : P_old.samplingRadius ≤ paidScale := hscale_le.trans ((half_le_self hr.le).trans paidScale)
+  obtain ⟨_, _, hscale_r, _, op_g, sm_g, _⟩ := T.paid fz.center
+  have hscale_paid := hscale_le.trans ((half_le_self hr.le).trans hscale_r)
   obtain ⟨hrad, hdom, hprice⟩ := hbox
   have hyc : y ∈ Metric.ball y (paid.radius j_p) := Metric.mem_ball_self hrad
   let G_ang := frozen_purchased_angular_field (N := R.normal) (hy := hdom hyc)
@@ -502,17 +498,15 @@ theorem slotConditioning_of_originalRadialRoomTrace
       rw [hsm]
       exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • key_ang.val)
     exact heq_apply_eq (menu.arity_eq j_p) (menu.ratio_eq j_p c hmet_c) hshift_heq
-  have hratio_cell : P_cell.slotFieldRatio 0 c t_cell = R.packet.fieldRatio j_r c θ_r := by
+  have hratio_cell : P_cell.slotFieldRatio 0 c t_cell = R.packet.fieldRatio (labels j_p) c θ_r := by
     have h1 : P_cell.slotFieldRatio 0 c t_cell =
         fz.sheetRatioAtShift (registry := book) (N := R.normal) c (P_old.samplingRadius • t_cell.val) := by
       unfold MaterialHaarRoom.slotFieldRatio OriginalTerminalTemplates.Address.sheetRatioAtShift
       dsimp only [P_cell, G_ang, frozen_purchased_angular_field, frozen_mean_point]
       rw [R.tensor_eq, hmet_c]
-    have h2 : R.packet.fieldRatio (labels j_p) c θ_r' = P_old.fieldRatio j_p c key_ang :=
-      hratio_whole.1 c hcP θ_r'
-    have h3 : R.packet.fieldRatio (labels j_p) c θ_r' = R.packet.fieldRatio j_r c θ_r := by
-      subst hj_eq; rfl
-    rw [h1, ← hratio_old_fz, ← h2, h3]
+    have h2 : R.packet.fieldRatio (labels j_p) c θ_r = P_old.fieldRatio j_p c key_ang :=
+      hratio_whole.1 c hcP θ_r
+    rw [h1, ← hratio_old_fz, ← h2]
   -- 2. Frequency equality with `R.packet.original j_r`
   have hfreq_old : (P_old.original j_p).frequency
         (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) =
@@ -523,15 +517,10 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hfreq_eq : ((scaleMaterialHaarRoom P_cell α hα_pos).original 0).frequency
         (c, ((scaleMaterialHaarRoom P_cell α hα_pos).original 0).offset c +
           (scaleMaterialHaarRoom P_cell α hα_pos).samplingRadius • t_cell.val) =
-      (R.packet.original j_r).frequency
-        (c, (R.packet.original j_r).offset c + R.packet.samplingRadius • θ_r.val) := by
-    have h1 := hratio_whole.2.2 c hcP θ_r'
-    have h2 : (R.packet.original (labels j_p)).frequency
-          (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r'.val) =
-        (R.packet.original j_r).frequency
-          (c, (R.packet.original j_r).offset c + R.packet.samplingRadius • θ_r.val) := by
-      subst hj_eq; rfl
-    rw [← h2, h1, hfreq_old]
+      (R.packet.original (labels j_p)).frequency
+        (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) := by
+    have h1 := hratio_whole.2.2 c hcP θ_r
+    rw [h1, hfreq_old]
     rfl
   -- 3. Apply Stage-A & Stage-B/C half-radius conditioning bounds at `(fz.room, fz.center)`
   have hdist_c : dist (jet c) ((live.mark, live.action), live.nominalJetPair book) ≤ r / 2 :=
