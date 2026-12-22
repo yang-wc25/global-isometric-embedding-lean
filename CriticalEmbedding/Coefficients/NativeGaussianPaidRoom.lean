@@ -125,13 +125,18 @@ attribute [local irreducible]
   MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.movingGaussianMatrices
   materialPencilRead
   pairStructuredReading
+  columnsOfRealImag phaseRowGram physicalReadingForms physicalCubicTarget gaussianSuccessWindow
+  intrinsicTerminalSchur originalGaussianBasis originalGaussianTangent completeOutputOrder
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   MaterialKernelPatch.continuedGaussianTarget
   MaterialKernelPatch.RawSignedProgram.gaussianProduct
   MaterialKernelPatch.RawSignedProgram.gaussianJetBounds
+  MaterialKernelPatch.RawSignedProgram.gaussianCoreReadings
   MaterialKernelPatch.RawSignedProgram.floorAt
+  PaidGaussianRoom
   SmallEndpoint.weak
   NativePhysicalSprayAt
   originalIntegerHeld terminalSolvedScalars

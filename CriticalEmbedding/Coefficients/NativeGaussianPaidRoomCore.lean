@@ -39,6 +39,84 @@ attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewritten
 section PaidRoomCore
 open SignedPencils.P04 CriticalEmbedding.NewBatch06 CriticalEmbedding.ThirdBatch06
 
+theorem real_top_eq_normed :
+    (inferInstance : TopologicalSpace ℝ) =
+      (inferInstance : NormedAddCommGroup ℝ).toUniformSpace.toTopologicalSpace := rfl
+
+theorem euclidean_top_eq_normed (k : ℕ) :
+    (inferInstance : TopologicalSpace (EuclideanSpace ℝ (Fin k))) =
+      (inferInstance : NormedAddCommGroup (EuclideanSpace ℝ (Fin k))).toUniformSpace.toTopologicalSpace := rfl
+
+theorem pi_top_eq_normed_base {I : Type*} [Fintype I] {A : Type*}
+    [NormedAddCommGroup A] :
+    (@Pi.topologicalSpace I (fun _ => A) _ : TopologicalSpace (I → A)) =
+      (@Pi.normedAddCommGroup I (fun _ => A) _ _).toUniformSpace.toTopologicalSpace := by
+  let tN : TopologicalSpace (I → A) := (@Pi.normedAddCommGroup I (fun _ => A) _ _).toUniformSpace.toTopologicalSpace
+  apply le_antisymm
+  · intro s hs
+    have hball : ∀ a ∈ s, ∃ ε > 0, ∀ b, (∀ j, dist (b j) (a j) < ε) → b ∈ s := by
+      letI : NormedAddCommGroup (I → A) := Pi.normedAddCommGroup
+      intro a ha
+      obtain ⟨ε, hε, hsub⟩ := Metric.isOpen_iff.mp hs a ha
+      exact ⟨ε, hε, fun b hb => hsub ((dist_pi_lt_iff hε).mpr hb)⟩
+    exact (@isOpen_iff_forall_mem_open (I → A) Pi.topologicalSpace s).mpr fun a ha => by
+      obtain ⟨ε, hε, hsub⟩ := hball a ha
+      exact ⟨Set.univ.pi fun j => Metric.ball (a j) ε,
+        fun b hb => hsub b fun j => hb j (Set.mem_univ j),
+        isOpen_set_pi Set.finite_univ fun j _ => Metric.isOpen_ball,
+        fun j _ => Metric.mem_ball_self hε⟩
+  · change tN ≤ Pi.topologicalSpace
+    rw [← @continuous_id_iff_le (I → A) tN Pi.topologicalSpace]
+    letI : NormedAddCommGroup (I → A) := Pi.normedAddCommGroup
+    exact continuous_pi fun j =>
+      Metric.continuous_iff.mpr fun a ε hε =>
+        ⟨ε, hε, fun b hb => by
+          rw [dist_eq_norm]
+          exact (norm_le_pi_norm (b - a) j).trans_lt (by simpa only [dist_eq_norm] using hb)⟩
+
+theorem prod_top_eq_normed_base {A B : Type*} [NormedAddCommGroup A] [NormedAddCommGroup B] :
+    (@instTopologicalSpaceProd A B _ _ : TopologicalSpace (A × B)) =
+      (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace := by
+  let tN : TopologicalSpace (A × B) := (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace
+  apply le_antisymm
+  · intro s hs
+    have hball : ∀ p ∈ s, ∃ ε > 0, ∀ q, dist q.1 p.1 < ε → dist q.2 p.2 < ε → q ∈ s := by
+      letI : NormedAddCommGroup (A × B) := Prod.normedAddCommGroup
+      intro p hp
+      obtain ⟨ε, hε, hsub⟩ := Metric.isOpen_iff.mp hs p hp
+      exact ⟨ε, hε, fun q h1 h2 => hsub (by rw [Metric.mem_ball, Prod.dist_eq]; exact max_lt h1 h2)⟩
+    exact (@isOpen_iff_forall_mem_open (A × B) (@instTopologicalSpaceProd A B _ _) s).mpr fun p hp => by
+      obtain ⟨ε, hε, hsub⟩ := hball p hp
+      exact ⟨Metric.ball p.1 ε ×ˢ Metric.ball p.2 ε,
+        fun q hq => hsub q hq.1 hq.2,
+        Metric.isOpen_ball.prod Metric.isOpen_ball,
+        ⟨Metric.mem_ball_self hε, Metric.mem_ball_self hε⟩⟩
+  · change tN ≤ @instTopologicalSpaceProd A B _ _
+    rw [← @continuous_id_iff_le (A × B) tN (@instTopologicalSpaceProd A B _ _)]
+    change @Continuous (A × B) (A × B) tN (@instTopologicalSpaceProd A B _ _) (fun p => (p.1, p.2))
+    letI : NormedAddCommGroup (A × B) := Prod.normedAddCommGroup
+    refine Continuous.prodMk ?_ ?_
+    · exact Metric.continuous_iff.mpr fun p ε hε => ⟨ε, hε, fun q hq => by
+        rw [Prod.dist_eq] at hq; exact (le_max_left _ _).trans_lt hq⟩
+    · exact Metric.continuous_iff.mpr fun p ε hε => ⟨ε, hε, fun q hq => by
+        rw [Prod.dist_eq] at hq; exact (le_max_right _ _).trans_lt hq⟩
+
+theorem prod_top_eq_normed {A B : Type*}
+    [nA : NormedAddCommGroup A] [nB : NormedAddCommGroup B]
+    {tA : TopologicalSpace A} {tB : TopologicalSpace B}
+    (hA : tA = nA.toUniformSpace.toTopologicalSpace)
+    (hB : tB = nB.toUniformSpace.toTopologicalSpace) :
+    @instTopologicalSpaceProd A B tA tB =
+      (Prod.normedAddCommGroup (E := A) (F := B)).toUniformSpace.toTopologicalSpace := by
+  subst hA; subst hB; exact prod_top_eq_normed_base
+
+theorem pi_top_eq_normed {I : Type*} [Fintype I] {A : Type*}
+    [nA : NormedAddCommGroup A] {tA : TopologicalSpace A}
+    (hA : tA = nA.toUniformSpace.toTopologicalSpace) :
+    @Pi.topologicalSpace I (fun _ => A) (fun _ => tA) =
+      (@Pi.normedAddCommGroup I (fun _ => A) _ (fun _ => nA)).toUniformSpace.toTopologicalSpace := by
+  subst hA; exact pi_top_eq_normed_base
+
 theorem paid_room_contDiff_core
     {E S Y W I : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [LocallyCompactSpace E]
@@ -179,6 +257,38 @@ theorem paid_room_combine_core
       (fun w hw => hschur w (inside w hw).1)
       bounds)
     paid cover
+
+theorem paid_room_combine_core_eq
+    {E Y W I : Type*} {Goal : Prop}
+    [nE : NormedAddCommGroup E] [NormedSpace ℝ E]
+    (tE : TopologicalSpace E) (htE : tE = nE.toUniformSpace.toTopologicalSpace)
+    [lcE : @LocallyCompactSpace E tE]
+    [Fintype I] [TopologicalSpace Y] [TopologicalSpace W]
+    (strip : W → E) (hstrip : @Continuous W E _ tE strip) (w0 : W)
+    (proj : W → Y) (y : Y) (hit : proj w0 = y)
+    (hopen : ∀ t ∈ 𝓝 w0, proj '' t ∈ 𝓝 (proj w0))
+    (F : E → I → CubicStructuredTarget)
+    (reg : Set E) (opReg : @IsOpen E tE reg) (h0 : strip w0 ∈ reg)
+    (hsmooth : ContDiffOn ℝ ∞ F reg) (j : I)
+    (V : Set E) (opV : @IsOpen E tE V) (atV : strip w0 ∈ V) (inReg : V ⊆ reg)
+    (hball : ∃ (v : Fin 96 → ℝ) (r : ℝ), 0 < r ∧ Metric.closedBall (F (strip w0) j) r ⊆ gaussianSuccessWindow v)
+    {P_schur : E → Prop} (hschur : ∀ w ∈ V, P_schur w)
+    {P_bounds : E → ℝ → Prop}
+    (hbounds : ∀ K : Set E, @IsCompact E tE K → K ⊆ reg → ∃ a₀ : ℝ, 0 < a₀ ∧ ∀ w ∈ K, P_bounds w a₀)
+    {P_jets : Set E → ℝ → Prop}
+    (hjets : ∀ K : Set E, @IsCompact E tE K → K ⊆ reg → ∃ price : ℝ, 0 < price ∧ P_jets K price)
+    {P_core : (Fin 96 → ℝ) → Set E → ℝ → Prop}
+    (hassemble : ∀ (v : Fin 96 → ℝ) (K : Set E) (κ a₀ : ℝ), κ ≤ a₀ →
+      (∀ w ∈ K, Metric.closedBall (F w j) κ ⊆ gaussianSuccessWindow v) →
+      (∀ w ∈ K, P_schur w) → (∀ w ∈ K, P_bounds w a₀) → P_core v K κ)
+    (mkGoal : ∀ (O : Set Y) (κ price : ℝ) (v : Fin 96 → ℝ) (K : Set E),
+      IsOpen O → y ∈ O → 0 < κ → 0 < price → @IsCompact E tE K → K ⊆ reg →
+      P_core v K κ → P_jets K price →
+      (∀ y' ∈ O, ∃ w : W, strip w ∈ K ∧ proj w = y') → Goal) :
+    Goal := by
+  subst htE
+  exact paid_room_combine_core strip hstrip w0 proj y hit hopen F reg opReg h0 hsmooth j
+    V opV atV inReg hball hschur hbounds hjets hassemble mkGoal
 
 end PaidRoomCore
 
