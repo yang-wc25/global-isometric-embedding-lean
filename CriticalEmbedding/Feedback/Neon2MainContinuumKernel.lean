@@ -528,7 +528,7 @@ theorem exists_univGrowingMenu_continuum_transport_price {J : Type*} [Fintype J]
   refine ⟨C_tr, hCtr0, ?_⟩
   intro q hqSm t htSm w d hdw h ν θ_tr B_t hh hν hθ hBt hqBox hqSpace hqDeriv htJet i j Φ_cut Φ_0
   -- Helper: pull `iteratedFDeriv` bound through `q s : X → MarkParam J n`
-  have hPull {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+  have hPull {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
       {N_ord : ℕ} (hN : N_ord ≤ J_ord + 1) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
       {F_m : MarkParam J n → G} (hFsm : ContDiff ℝ ∞ F_m)
       {A : ℝ} (hA : 0 ≤ A) (hFBd : ∀ m ∈ U.parameters, ∀ l ≤ N_ord, ‖iteratedFDeriv ℝ l F_m m‖ ≤ A) :
