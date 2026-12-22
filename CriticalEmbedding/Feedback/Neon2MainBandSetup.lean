@@ -953,13 +953,20 @@ lemma weightedJetBound_mono_order_set {n : ℕ} {V : Type*}
     WeightedJetBound N₁ w S₁ f B :=
   ⟨h.1, fun k hk x hx => h.2 k (hk.trans hN) x (hS hx)⟩
 
-private lemma weightedJetBound_mono_width {n : ℕ} {V : Type*}
+lemma weightedJetBound_mono_width {n : ℕ} {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     {N : ℕ} {w₁ w₂ : Pos} (hw : (w₁ : ℝ) ≤ (w₂ : ℝ)) {S : Set (E n)}
     {f : E n → V} {B : ℝ} (h : WeightedJetBound N w₂ S f B) :
     WeightedJetBound N w₁ S f B :=
   ⟨h.1, fun k hk x hx =>
     (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ w₁.property.le hw k) (norm_nonneg _)).trans (h.2 k hk x hx)⟩
+
+lemma weightedJetBound_mono_order_scale {n : ℕ} {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N₁ N₂ : ℕ} (hN : N₁ ≤ N₂) {w₁ w₂ : Pos} (hw : (w₁ : ℝ) ≤ (w₂ : ℝ)) {S : Set (E n)}
+    {f : E n → V} {B : ℝ} (h : WeightedJetBound N₂ w₂ S f B) :
+    WeightedJetBound N₁ w₁ S f B :=
+  weightedJetBound_mono_width hw (weightedJetBound_mono_order_set hN Subset.rfl h)
 
 private lemma sheetLaw_mass_bounds_of_shape {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]

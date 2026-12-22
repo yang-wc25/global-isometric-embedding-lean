@@ -1277,7 +1277,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     have hRadLe0 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
         2 * A_cmp * materialGridRadius n coarse ≤ R_key0 := by
       have hGrid : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by
-        have h1 := materialGridRadius_le_add_one n coarse
+        have h1 : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := le_rfl
         have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := by positivity
         calc
           materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := h1
@@ -1503,7 +1503,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
             _ = (8 * R1 + 8 * R2) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by ring
         exact (mul_le_mul_of_nonneg_left h2 site.scale.property.le).trans hCollarGates.1.2.1
       have hGridLe : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by
-        have h1 := materialGridRadius_le_add_one n coarse
+        have h1 : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := le_rfl
         have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := by positivity
         calc
           materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := h1
@@ -1574,7 +1574,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       have hRadCrossR1 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
           2 * A_cmp * Real.sqrt (n : ℝ) * (coarse : ℝ) ≤ R_key1 := by
         have h1 : 2 * A_cmp * Real.sqrt (n : ℝ) * (coarse : ℝ) ≤ 2 * A_cmp * materialGridRadius n coarse := by
-          have := materialGridRadius_ge_sqrt n coarse
+          have : Real.sqrt (n : ℝ) * (coarse : ℝ) ≤ materialGridRadius n coarse := by
+            unfold materialGridRadius; linarith only [coarse.property]
           have h2A : 0 ≤ 2 * A_cmp := by linarith only [hA0]
           calc
             2 * A_cmp * Real.sqrt (n : ℝ) * (coarse : ℝ) = (2 * A_cmp) * (Real.sqrt (n : ℝ) * (coarse : ℝ)) := by ring

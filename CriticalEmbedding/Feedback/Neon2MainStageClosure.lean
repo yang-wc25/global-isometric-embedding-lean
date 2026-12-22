@@ -847,7 +847,7 @@ theorem exists_stage_twoBand_closure_pack
   obtain ⟨B_gram, B_comp, hBgramPos, hBcompPos, hCbkCondB⟩ := hCbkCondB_fn K_reader_st hIrow0
   obtain ⟨M_minus, c_U, M_U, hMminusPos, hcUPos, hMUPos, hCbkRatB⟩ := hCbkRatB_fn K_reader_st hIrow0
   let B_res : ℕ := max (3 * ord.S_ord_0 + n) (3 * ord.S_ord_1 + n)
-  have hBord : 0 < bank.ordinaryRatioBudget := bank.ordinaryRatioBudget_pos
+  have hBord : 0 < bank.ordinaryRatioBudget := zero_lt_one.trans_le bank.ordinaryRatioBudget_spec.1
   let hUnif := exists_uniform_sheet_subBall_constants n arityCap bank.ordinaryRatioBudget M_minus L_ratio B_res
     hBord hMminusPos hLrNN
   let c_sep_min := hUnif.choose
