@@ -25,13 +25,12 @@ private def testDefEqBounded (label : String) (a b : Expr) : MetaM Unit := do
   let t0 ← IO.monoMsNow
   let h0 ← IO.getNumHeartbeats
   let ok ← withoutModifyingState do
-    try
-      withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 2000000 }) do
+    MonadExcept.tryCatch
+      (withTheReader Core.Context (fun ctx => { ctx with initHeartbeats := h0, maxHeartbeats := 2000000 }) do
         withTransparency .all do
           let res ← isDefEq a b
-          pure (Except.ok res)
-    catch _ =>
-      pure (Except.error "MAXHB")
+          pure (Except.ok res))
+      (fun _ => pure (Except.error "MAXHB"))
   let t1 ← IO.monoMsNow
   let h1 ← IO.getNumHeartbeats
   let dh := (h1 - h0) / 1000
@@ -99,6 +98,14 @@ open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
+
+private theorem mem_pred_heq.{u, v} {α₁ α₂ : Type u} {γ₁ γ₂ : Type v}
+    {inst₁ : Membership α₁ γ₁} {inst₂ : Membership α₂ γ₂}
+    {s₁ : γ₁} {s₂ : γ₂}
+    (hα : α₁ = α₂) (hγ : γ₁ = γ₂) (hinst : HEq inst₁ inst₂) (hs : HEq s₁ s₂) :
+    HEq (fun x : α₁ => @Membership.mem α₁ γ₁ inst₁ s₁ x)
+        (fun x : α₂ => @Membership.mem α₂ γ₂ inst₂ s₂ x) := by
+  subst hα; subst hγ; cases eq_of_heq hinst; cases eq_of_heq hs; rfl
 
 private theorem subtype_val_heq.{u} {α₁ α₂ : Type u} {P₁ : α₁ → Prop} {P₂ : α₂ → Prop}
     {a₁ : Subtype P₁} {a₂ : Subtype P₂}
@@ -281,7 +288,7 @@ theorem paid_room_core_from_group_norms
       have hsrc := sp.2.1 t ht
       refine bilin_sum_mono t rfl rfl rfl rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl HEq.rfl ?_ hle hsrc
       intro i
-      refine subtype_val_heq ?hα0 ?hP0
+      refine subtype_val_heq ?hα0 (mem_pred_heq ?hmα ?hmγ ?hminst ?hms)
         (dfunLike_coe_heq ?hF1 ?hα1 ?hβ1 ?hinst1 ?hf1
           (dfunLike_coe_heq ?hF2 ?hα2 ?hβ2 ?hinst2 ?hf2
             (dfunLike_coe_heq ?hF3 ?hα3 ?hβ3 ?hinst3 ?hf3 ?ha3)))
