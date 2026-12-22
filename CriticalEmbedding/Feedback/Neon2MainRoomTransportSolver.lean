@@ -1705,7 +1705,7 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
           (isCompact_closedBall c (R_cut * (w : ℝ))).of_isClosed_subset (isClosed_tsupport guard) hgSuppBall
         let sites := physicalLatticeSites (tsupport guard) hgComp r_step
         ∀ (L : ℕ)
-          (R : ∀ _m : ↥sites, PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L)
+          (R : ∀ (_a : Fin count) (_m : ↥sites), PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L)
           (_R_def : PositiveMomentRule μ (polynomialMoments (polynomialMomentExponent (σ := σ) P) coords) L)
           (fit : ∀ (a : Fin count) (m : ↥sites) (l : Fin L),
             primaryCutoffBody (fun y => χ ((ρ_cut : ℝ) • y)) (physicalLatticeSite (r_step : ℝ) m.val) d ⊆
@@ -1715,10 +1715,10 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
               (physicalLatticeSite (r_step : ℝ) m.val) d ⊆ site.window s),
         let key := fun θ => a_ang + ρ • angularVector coords θ
         let B_mat := fun (a : Fin count) (m : ↥sites) (l : Fin L) =>
-          U.material site s (q_ang a (key ((R m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
+          U.material site s (q_ang a (key ((R a m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
             (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit a m l) (win a m l)
         let mag := fun (a : Fin count) (m : ↥sites) (l : Fin L) =>
-          Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * (R m).weight l) *
+          Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * (R a m).weight l) *
             amp a (physicalLatticeSite (r_step : ℝ) m.val)
         let H_room : TensorSection (I := IM) (M := M) :=
           ∑ a : Fin count, ∑ m : ↥sites, ∑ l : Fin L, scaledGaussianHermitianTensor (B_mat a m l) (mag a m l)
@@ -1728,7 +1728,7 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
         (ContDiffOn ℝ ∞ (chartTensorField (site.chart s) H_room) (site.chart s).target) ∧
         (∀ x ∈ (site.chart s).target,
           chartTensorField (site.chart s) H_room x =
-            ∑ a : Fin count, angularSiteSample sites (r_step : ℝ) (d : ℝ) R key
+            ∑ a : Fin count, angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key
               (guardedSqExt O guard (σ_tot a)) (F_sheet a) x) ∧
         WeightedJetBound J_out d (site.chart s).target
           (fun x => Φ_cut_room x - chartTensorField (site.chart s) H_room x)
@@ -1761,7 +1761,7 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
   have hAtomSpec (a : Fin count) (m : ↥sites) (l : Fin L) :=
     fixedGaussianMaterial_scaled_hermitian_tensor (n := n) (M := M) («ι» := «ι»)
       χ compactχ smoothχ coord powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd
-      site s (q_ang a (key ((R m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
+      site s (q_ang a (key ((R a m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
       (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit a m l) (win a m l)
       (hqWW a _ _).1 (hqWW a _ _).2 (mag a m l)
   -- 1. Support closure of `H_room` inside `site.window s`
@@ -1813,7 +1813,7 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
   -- 3. Exact source-chart equality with `∑ a, angularSiteSample`
   have hEvalH (x : X) (hx : x ∈ (site.chart s).target) :
       chartTensorField (site.chart s) H_room x =
-        ∑ a : Fin count, angularSiteSample sites (r_step : ℝ) (d : ℝ) R key
+        ∑ a : Fin count, angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key
           (guardedSqExt O guard (σ_tot a)) (F_sheet a) x := by
     ext u v
     dsimp only [H_room]
@@ -1831,8 +1831,8 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
     rw [hEv, cutSlotChartForm_apply]
     have hMagSq : mag a m l ^ 2 =
         ((r_step : ℝ) / (d : ℝ)) ^ n * (guardedSqExt O guard (σ_tot a) (physicalLatticeSite (r_step : ℝ) m.val) *
-          (R m).weight l) := by
-      have hW0 : 0 ≤ (R m).weight l := ((R m).positive l).le
+          (R a m).weight l) := by
+      have hW0 : 0 ≤ (R a m).weight l := ((R a m).positive l).le
       have hRat0 : 0 ≤ ((r_step : ℝ) / (d : ℝ)) ^ n := pow_nonneg (div_nonneg r_step.property.le d.property.le) n
       dsimp only [mag]
       rw [mul_pow, Real.sq_sqrt (mul_nonneg hRat0 hW0)]
@@ -1849,7 +1849,7 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
   have hQuadEach (a : Fin count) (x : X) (k : ℕ) (hk : k ≤ J_out) :
       (d : ℝ) ^ k * ‖iteratedFDeriv ℝ k (fun q =>
         angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
-        angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖ ≤
+        angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖ ≤
         A * M_room * ρ ^ (P + 1) + E_q * M_room * ((r_step : ℝ) / (d : ℝ)) ^ N := by
     have htSpec := guardedSqExt_spec opO hgSm hgSuppO (hσSm a)
     have htComp : HasCompactSupport (guardedSqExt O guard (σ_tot a)) :=
@@ -1861,12 +1861,12 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
       (guardedSqExt O guard (σ_tot a)) htSpec.1 htComp (htSpec.2.1.trans hgSuppBall)
       (F_sheet a) (hFsm a) M_room hMroom
       (fun p hp u hu y q hq => hFjet a p hp u (htSpec.2.1 hu) y q hq)
-      L (fun m => R ⟨m.val, hSitesEq ▸ m.property⟩) R_def x k hk
+      L (fun m => R a ⟨m.val, hSitesEq ▸ m.property⟩) R_def x k hk
     have hSampEq :
         angularSiteSample (physicalLatticeSites (tsupport (guardedSqExt O guard (σ_tot a))) htComp r_step)
-          (r_step : ℝ) (d : ℝ) (fun m => R ⟨m.val, hSitesEq ▸ m.property⟩) key
+          (r_step : ℝ) (d : ℝ) (fun m => R a ⟨m.val, hSitesEq ▸ m.property⟩) key
           (guardedSqExt O guard (σ_tot a)) (F_sheet a) =
-        angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) := by
+        angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) := by
       funext q
       unfold angularSiteSample
       congr 1
@@ -1878,8 +1878,8 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
     rw [hSampEq] at hRes
     have hNeg :
         (fun q => angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
-          angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) =
-        -(fun q => angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q -
+          angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) =
+        -(fun q => angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q -
           angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q) := by
       funext q; simp
     rw [hNeg, iteratedFDeriv_neg_apply, norm_neg]
@@ -1890,17 +1890,17 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
     have hck : Continuous key := continuous_const.add ((angularVector_continuous coords cc).const_smul ρ)
     have hTermSm (a : Fin count) : ContDiff ℝ ∞
         (fun q => angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
-          angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) := by
+          angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) := by
       have htSpec := guardedSqExt_spec opO hgSm hgSuppO (hσSm a)
       have htComp : HasCompactSupport (guardedSqExt O guard (σ_tot a)) :=
         hgComp.of_isClosed_subset (isClosed_tsupport _) htSpec.2.1
       exact (angularSiteContinuum_smooth_local μ key hck _ htSpec.1 htComp (F_sheet a) (hFsm a) (d : ℝ)).sub
-        (angularSiteSample_smooth_local sites (r_step : ℝ) (d : ℝ) R key _ (F_sheet a) (hFsm a))
+        (angularSiteSample_smooth_local sites (r_step : ℝ) (d : ℝ) (R a) key _ (F_sheet a) (hFsm a))
     refine ⟨by positivity, fun k hk x hx => ?_⟩
     have hEv : (fun q => Φ_cut_room q - chartTensorField (site.chart s) H_room q) =ᶠ[𝓝 x]
         fun q => ∑ a : Fin count,
           (angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
-           angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) := by
+           angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) := by
       filter_upwards [(site.chart s).open_target.mem_nhds hx] with q hq
       rw [hEvalH q hq]
       dsimp only [Φ_cut_room]
@@ -1910,14 +1910,14 @@ theorem room_hermitian_quadrature_error {M «ι» Θ σ : Type*}
     calc
       (d : ℝ) ^ k * ‖∑ a : Fin count, iteratedFDeriv ℝ k
           (fun q => angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
-            angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖
+            angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖
           ≤ (d : ℝ) ^ k * ∑ a : Fin count, ‖iteratedFDeriv ℝ k
               (fun q => angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
-                angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖ :=
+                angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖ :=
             mul_le_mul_of_nonneg_left (norm_sum_le _ _) (pow_nonneg d.property.le k)
       _ = ∑ a : Fin count, (d : ℝ) ^ k * ‖iteratedFDeriv ℝ k
             (fun q => angularSiteContinuum μ key (guardedSqExt O guard (σ_tot a)) (F_sheet a) (d : ℝ) q -
-              angularSiteSample sites (r_step : ℝ) (d : ℝ) R key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖ :=
+              angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key (guardedSqExt O guard (σ_tot a)) (F_sheet a) q) x‖ :=
             Finset.mul_sum _ _ _
       _ ≤ ∑ _a : Fin count, (A * M_room * ρ ^ (P + 1) + E_q * M_room * ((r_step : ℝ) / (d : ℝ)) ^ N) :=
             Finset.sum_le_sum fun a _ => hQuadEach a x k hk

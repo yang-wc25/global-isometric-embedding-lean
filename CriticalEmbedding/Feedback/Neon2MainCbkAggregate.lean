@@ -619,7 +619,7 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
             (isCompact_closedBall c (R_cut * (w : ℝ))).of_isClosed_subset (isClosed_tsupport guard) hgSuppBall
           let sites := physicalLatticeSites (tsupport guard) hgComp r_step
           ∀ (L_at : ℕ)
-            (R : ∀ _m : ↥sites, PositiveMomentRule μ
+            (R : ∀ (_a : Fin count) (_m : ↥sites), PositiveMomentRule μ
               (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient arity))) P) coords) L_at)
             (R_def : PositiveMomentRule μ
               (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient arity))) P) coords) L_at)
@@ -631,10 +631,10 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
                 (physicalLatticeSite (r_step : ℝ) m.val) d ⊆ site.window s),
           let key := fun θ => a_ang + ρ • angularVector coords θ
           let B_mat := fun (a : Fin count) (m : ↥sites) (l : Fin L_at) =>
-            U.material site s (q_ang a (key ((R m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
+            U.material site s (q_ang a (key ((R a m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
               (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit a m l) (win a m l)
           let mag := fun (a : Fin count) (m : ↥sites) (l : Fin L_at) =>
-            Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * (R m).weight l) *
+            Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * (R a m).weight l) *
               amp a (physicalLatticeSite (r_step : ℝ) m.val)
           let H_room : TensorSection (I := 𝓘(ℝ, E n)) (M := M) :=
             ∑ a : Fin count, ∑ m : ↥sites, ∑ l : Fin L_at, scaledGaussianHermitianTensor (B_mat a m l) (mag a m l)
@@ -644,7 +644,7 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
           (ContDiffOn ℝ ∞ (chartTensorField (site.chart s) H_room) (site.chart s).target) ∧
           (∀ x ∈ (site.chart s).target,
             chartTensorField (site.chart s) H_room x =
-              ∑ a : Fin count, angularSiteSample sites (r_step : ℝ) (d : ℝ) R key
+              ∑ a : Fin count, angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key
                 (guardedSqExt O guard (σ_tot a)) (F_sheet a) x) ∧
           WeightedJetBound J_out d (site.chart s).target
             (fun x => Φ_cut_room x - chartTensorField (site.chart s) H_room x)
@@ -704,7 +704,7 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
             (isCompact_closedBall c (R_cut * (w : ℝ))).of_isClosed_subset (isClosed_tsupport guard) hgSuppBall
           let sites := physicalLatticeSites (tsupport guard) hgComp r_step
           ∀ (L_at : ℕ)
-            (R : ∀ _m : ↥sites, PositiveMomentRule (samplingProbability (radialMomentHaar (arOf pr)))
+            (R : ∀ (_a : Fin pr.1.val) (_m : ↥sites), PositiveMomentRule (samplingProbability (radialMomentHaar (arOf pr)))
               (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient (arOf pr)))) P)
                 (radialMomentCoordinate (arOf pr))) L_at)
             (R_def : PositiveMomentRule (samplingProbability (radialMomentHaar (arOf pr)))
@@ -718,10 +718,10 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
                 (physicalLatticeSite (r_step : ℝ) m.val) d ⊆ site.window s),
           let key := fun θ => a_ang + ρ • angularVector (radialMomentCoordinate (arOf pr)) θ
           let B_mat := fun (a : Fin pr.1.val) (m : ↥sites) (l : Fin L_at) =>
-            U.material site s (q_ang a (key ((R m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
+            U.material site s (q_ang a (key ((R a m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
               (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit a m l) (win a m l)
           let mag := fun (a : Fin pr.1.val) (m : ↥sites) (l : Fin L_at) =>
-            Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * (R m).weight l) *
+            Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * (R a m).weight l) *
               amp a (physicalLatticeSite (r_step : ℝ) m.val)
           let H_room : TensorSection (I := 𝓘(ℝ, E n)) (M := M) :=
             ∑ a : Fin pr.1.val, ∑ m : ↥sites, ∑ l : Fin L_at, scaledGaussianHermitianTensor (B_mat a m l) (mag a m l)
@@ -732,7 +732,7 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
           (ContDiffOn ℝ ∞ (chartTensorField (site.chart s) H_room) (site.chart s).target) ∧
           (∀ x ∈ (site.chart s).target,
             chartTensorField (site.chart s) H_room x =
-              ∑ a : Fin pr.1.val, angularSiteSample sites (r_step : ℝ) (d : ℝ) R key
+              ∑ a : Fin pr.1.val, angularSiteSample sites (r_step : ℝ) (d : ℝ) (R a) key
                 (guardedSqExt O guard (σ_tot a)) (F_sheet a) x) ∧
           WeightedJetBound J_out d (site.chart s).target
             (fun x => Φ_cut_room x - chartTensorField (site.chart s) H_room x)

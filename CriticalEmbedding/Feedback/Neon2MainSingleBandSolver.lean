@@ -436,12 +436,12 @@ theorem solve_singleBand_transport_primary_and_mean
       Fin L_at → MarkParam J n)
     (hMarkMem : ∀ i a m l, markP i a m l ∈
       (univGrowingMenu J n χ compactχ smoothχ coord (fun _ => 0) powers M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd).parameters)
-    (wtRule : ∀ (i : R_idx),
+    (wtRule : ∀ (i : R_idx), Fin (count i) →
       ↥(physicalLatticeSites (tsupport (guard i))
         ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
         r_step) →
       Fin L_at → ℝ)
-    (hWtNN : ∀ i m l, 0 ≤ wtRule i m l) (hWtLe1 : ∀ i m l, wtRule i m l ≤ 1)
+    (hWtNN : ∀ i a m l, 0 ≤ wtRule i a m l) (hWtLe1 : ∀ i a m l, wtRule i a m l ≤ 1)
     (fit : ∀ (i : R_idx) (a : Fin (count i))
       (m : ↥(physicalLatticeSites (tsupport (guard i))
         ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
@@ -479,7 +479,7 @@ theorem solve_singleBand_transport_primary_and_mean
         let B_mat := fun (a : Fin (count i)) (m : ↥sites_i) (l : Fin L_at) =>
           U.material site (owner i) (markP i a m l) (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit i a m l) (win i a m l)
         let mag_i := fun (a : Fin (count i)) (m : ↥sites_i) (l : Fin L_at) =>
-          Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i m l) * amp_i a (physicalLatticeSite (r_step : ℝ) m.val)
+          Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) * amp_i a (physicalLatticeSite (r_step : ℝ) m.val)
         let H_room : Tensor := ∑ a : Fin (count i), ∑ m : ↥sites_i, ∑ l : Fin L_at,
           scaledGaussianHermitianTensor (B_mat a m l) (mag_i a m l)
         ContDiffOn ℝ ∞ (chartTensorField (site.chart (owner i)) H_room) (site.chart (owner i)).target ∧
@@ -626,7 +626,7 @@ theorem solve_singleBand_transport_primary_and_mean
     ((isCompact_closedBall (c_room i) (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport _) (hgSuppBall i))
     r_step
   let mag_fn (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at) : ℝ :=
-    Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i m l) * amp i a (physicalLatticeSite (r_step : ℝ) m.val)
+    Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) * amp i a (physicalLatticeSite (r_step : ℝ) m.val)
   have hLossEq : (loss_cov : ℝ) = 2 * (n : ℝ) * par.β := by
     dsimp only [loss_cov]; push_cast; ring
   have hOccCov : ∀ b z, z ∈ site.obs b →
@@ -811,14 +811,14 @@ theorem solve_singleBand_transport_primary_and_mean
         hgSupp ((mem_physicalLatticeSites (tsupport (guard i)) _ r_step m.val).mp m.property)
       have h0 := (hAmpJet i a).2 0 (Nat.zero_le _) _ hmIn
       simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs] using h0
-    have hSqrt : Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i m l) ≤
+    have hSqrt : Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) ≤
         site.amplitude ^ ((n : ℝ) * par.β / 2) := by
-      have hPowLe : ((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i m l ≤ (site.amplitude ^ par.β) ^ n := by
+      have hPowLe : ((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l ≤ (site.amplitude ^ par.β) ^ n := by
         have h1 : ((r_step : ℝ) / (d : ℝ)) ^ n ≤ (site.amplitude ^ par.β) ^ n :=
           pow_le_pow_left₀ (div_nonneg r_step.property.le d.property.le) hStepRatio n
         calc
-          ((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i m l
-              ≤ ((r_step : ℝ) / (d : ℝ)) ^ n * 1 := mul_le_mul_of_nonneg_left (hWtLe1 i m l) (by positivity)
+          ((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l
+              ≤ ((r_step : ℝ) / (d : ℝ)) ^ n * 1 := mul_le_mul_of_nonneg_left (hWtLe1 i a m l) (by positivity)
           _ = ((r_step : ℝ) / (d : ℝ)) ^ n := mul_one _
           _ ≤ (site.amplitude ^ par.β) ^ n := h1
       have hRhsEq : Real.sqrt ((site.amplitude ^ par.β) ^ n) = site.amplitude ^ ((n : ℝ) * par.β / 2) := by
