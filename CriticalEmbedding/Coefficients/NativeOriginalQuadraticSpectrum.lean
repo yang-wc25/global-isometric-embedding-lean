@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumInside
-import CriticalEmbedding.Coefficients.NativeOrdinaryReserveUpgrade
+import CriticalEmbedding.Coefficients.NativeOrdinaryReserveCombinators
 import CriticalEmbedding.Coefficients.NativeOriginalQuadraticHost
 
 /-! At one attained mark the opening curve meets the angular neighborhood
@@ -40,6 +40,67 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   change CompactSpace (AddCircle (2*Real.pi))
   infer_instance
 
+section Spectrum
+
+variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
+local notation "AngularTime" => (ℝ×ℝ)
+local notation "TwoRows" => (Fin 2 → ℝ)
+
+open CriticalEmbedding.NewBatch06
+open scoped Matrix.Norms.Elementwise
+
+/-- Keep the selected root, Hessian and time when strengthening its
+pointwise geometric interpretation. -/
+theorem OriginalOpeningSpectrum.map {P V : AngularTime → TwoRows →ₗ[ℝ] Matrix Idx (Fin 2) ℝ}
+    {b : Fin 2 → TwoRows} {g h : AngularTime → Prop} {α : ℝ}
+    (bought : OriginalOpeningSpectrum P V b g α) (keep : ∀ z,g z → h z) :
+    OriginalOpeningSpectrum P V b h α := by
+  obtain ⟨p,t,c,q,root,H,pp,pa,tp,ta,atHit,tail⟩ := bought
+  exact ⟨p,t,c,q,root,H,pp,pa,tp,ta,keep (p,t) atHit,tail⟩
+
+attribute [local instance] ordinaryFormAddGroup
+
+private theorem physicalQuadraticHost_upgrade
+    {X Y E₀ K₁ K₂ : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [AddCommGroup E₀] [Module ℝ E₀] [FiniteDimensional ℝ E₀]
+    {W : Submodule ℝ (LinearMap.BilinForm ℝ X)}
+    {C : W →ₗ[ℝ] E₀} {cot : X ≃L[ℝ] Y}
+    {nat₁ : C.ker → K₁} {polar : Y → Y → K₁ → ℝ} {sq₁ : Y → K₁ → ℝ}
+    {pivot : CubicWitnessPivot X ℝ} {u : X} {τ : C.ker} {sign : ℝ} {n : ℕ}
+    (host : physicalQuadraticHost W C cot nat₁ polar sq₁ pivot u τ sign n)
+    {nat₂ : C.ker → K₂} {sq₂ : Y → K₂ → ℝ}
+    (hsq : ∀ y : Y, sq₂ y (nat₂ τ) = sq₁ y (nat₁ τ))
+    {R : (gauge : pivot.read u = 1) → Set pivot.read.ker → Prop}
+    (hR : ∀ (gauge : pivot.read u = 1) (U : Set pivot.read.ker),
+      IsOpen U → 0 ∈ U →
+      (∀ x ∈ U ∩ {x : pivot.read.ker | finrank ℝ (rightAt W C (u + (x : X))) = 2},
+        OriginalOrdinaryJetAt 96 ((originalAngularChart pivot u gauge).trans cot)
+          {x : pivot.read.ker | finrank ℝ (rightAt W C (u + (x : X))) = 2} U x) →
+      R gauge U) :
+    let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt W C (u + (x : X))) = 2}
+    ∃ (gauge : pivot.read u = 1) (U : Set pivot.read.ker),
+      let chart := (originalAngularChart pivot u gauge).trans cot
+      let ang (x : pivot.read.ker) := chart (1, x)
+      IsOpen U ∧ 0 ∈ U ∧ (0 : pivot.read.ker) ∈ closure (U ∩ ordinary) ∧ finrank ℝ Y = n ∧
+        (∀ x ∈ U, 0 < sign * sq₂ (ang x) (nat₂ τ)) ∧
+        (∀ O : Set pivot.read.ker, IsOpen O → (O ∩ (U ∩ ordinary)).Nonempty →
+          ∀ Q : QuadraticForm ℝ Y, Q ≠ 0 → ∃ x ∈ O ∩ (U ∩ ordinary), Q (ang x) ≠ 0) ∧
+        (∀ O O' : Set pivot.read.ker, IsOpen O → IsOpen O' →
+          (O ∩ (U ∩ ordinary)).Nonempty → (O' ∩ (U ∩ ordinary)).Nonempty →
+          ∀ B : QuadraticMap ℝ Y (QuadraticForm ℝ Y), B ≠ 0 →
+            ∃ x ∈ O ∩ (U ∩ ordinary), ∃ x' ∈ O' ∩ (U ∩ ordinary), B (ang x) (ang x') ≠ 0) ∧
+        R gauge U := by
+  obtain ⟨gauge, U, openU, origin, acc, dim, signs, hosts, single, mixed⟩ := host
+  refine ⟨gauge, U, openU, origin, acc, dim, ?_, single, mixed,
+    hR gauge U openU origin fun x hx => (hosts x hx).2.2⟩
+  intro x hx
+  rw [hsq]
+  exact signs x hx
+
+end Spectrum
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0<n}
@@ -49,15 +110,17 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 
-private local instance (priority := 2500) physicalCotangentNorm (x : M) :
+@[instance_reducible] def ordinaryPhysicalCotangentNorm (x : M) :
     NormedAddCommGroup (TangentSpace IM x →L[ℝ] ℝ) :=
   inferInstanceAs (NormedAddCommGroup (CriticalEmbedding.E n →L[ℝ] ℝ))
-private local instance (priority := 2500) physicalCotangentSpace (x : M) :
+@[instance_reducible] def ordinaryPhysicalCotangentSpace (x : M) :
     NormedSpace ℝ (TangentSpace IM x →L[ℝ] ℝ) :=
   inferInstanceAs (NormedSpace ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))
-private local instance (priority := 2500) physicalCotangentFinite (x : M) :
+@[instance_reducible] def ordinaryPhysicalCotangentFinite (x : M) :
     FiniteDimensional ℝ (TangentSpace IM x →L[ℝ] ℝ) :=
   inferInstanceAs (FiniteDimensional ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
 
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
@@ -96,26 +159,6 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section Spectrum
-
-variable {ι : Type*} [Fintype ι] [DecidableEq ι]
-local notation "AngularTime" => (ℝ×ℝ)
-local notation "TwoRows" => (Fin 2 → ℝ)
-
-open CriticalEmbedding.NewBatch06
-open scoped Matrix.Norms.Elementwise
-
-/-- Keep the selected root, Hessian and time when strengthening its
-pointwise geometric interpretation. -/
-theorem OriginalOpeningSpectrum.map {P V : AngularTime → TwoRows →ₗ[ℝ] Matrix ι (Fin 2) ℝ}
-    {b : Fin 2 → TwoRows} {g h : AngularTime → Prop} {α : ℝ}
-    (bought : OriginalOpeningSpectrum P V b g α) (keep : ∀ z,g z → h z) :
-    OriginalOpeningSpectrum P V b h α := by
-  obtain ⟨p,t,c,q,root,H,pp,pa,tp,ta,atHit,tail⟩ := bought
-  exact ⟨p,t,c,q,root,H,pp,pa,tp,ta,keep (p,t) atHit,tail⟩
-
-end Spectrum
-
 section MaterialPatchProofs
 set_option backward.isDefEq.respectTransparency true
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
@@ -128,6 +171,8 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
 attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray materialCubicForm
   materialRawDecode
+  MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
+  MaterialKernelPatch.RawSignedProgram.ordinarySpectrumWhere
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -177,8 +222,8 @@ local notation:max "TrueCov" w:arg => (TangentSpace IM (μ (w).1.2).1.1 →L[ℝ
 /-- The flag-plane chart of the opening embeds in the full affine
 projective chart by retaining the same covector increment. -/
 private def includeOrdinaryAngle {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
-    (A : Submodule ℝ X) (piv : CubicWitnessPivot X ℝ) : (A⊓piv.read.ker) →L[ℝ] piv.read.ker :=
-  (Submodule.inclusion (show A⊓piv.read.ker≤piv.read.ker from inf_le_right)).toContinuousLinearMap
+    (A : Submodule ℝ X) (piv : CubicWitnessPivot X ℝ) : ↥(A ⊓ piv.read.ker) →L[ℝ] ↥piv.read.ker :=
+  (Submodule.inclusion (show A ⊓ piv.read.ker ≤ piv.read.ker from inf_le_right)).toContinuousLinearMap
 
 /-- The whole ambient menu is bought before either quadratic. The
 irrational spectral click has a chart through its very own angular
@@ -253,29 +298,21 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winni
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.ordinaryQuadraticReserveAt w hx j names (normal w.1.2) (basis w.1.2) := by
   classical
-  obtain ⟨gauge,U,openU,origin,acc,dim,signs,hosts,single,mixed⟩ := L.original_host_of_schur w hw hx j schur
+  refine physicalQuadraticHost_upgrade (L.original_host_of_schur w hw hx j schur)
+    (nat₂ := Native w hx) (sq₂ := fun y t => originalSquare (I := IM) (k₀ w).1 y t.val)
+    (fun y => congrArg (originalSquare (I := IM) (k₀ w).1 y)
+      (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm _))
+    fun gauge U openU origin hosts => ?_
   have atZero : (0:Tang) ∈ includeOrdinaryAngle plane pivot ⁻¹' U := by
     change includeOrdinaryAngle plane pivot 0 ∈ U
     rw [map_zero]
     exact origin
   have small : includeOrdinaryAngle plane pivot ⁻¹' U ∈ 𝓝 (0:Tang) :=
     (openU.preimage (includeOrdinaryAngle plane pivot).continuous).mem_nhds atZero
-  have signs' : ∀ x∈U,0<sign*originalSquare (I := IM) (k₀ w).1
-      (((originalAngularChart pivot (L.u j w) gauge).trans (Cot w hx).toContinuousLinearEquiv) (1,x))
-      ((Native w hx) ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2))).val := by
-    intro x hxU
-    exact (congrArg (fun t => 0 < sign * originalSquare (I := IM) (k₀ w).1
-      (((originalAngularChart pivot (L.u j w) gauge).trans (Cot w hx).toContinuousLinearEquiv) (1,x)) t)
-      (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm _)).mpr (signs x hxU)
-  refine ⟨gauge,U,openU,origin,acc,dim,signs',single,mixed,?_⟩
-  exact ordinaryReserveWitness_map_and_right
+  exact L.ordinaryReserveWhere_map_and_right w hx j names (normal w.1.2) (basis w.1.2)
     (L.ordinary_reserve_inside w hw hx j hf names normal basis schur
       (includeOrdinaryAngle plane pivot ⁻¹' U) small good)
-    (fun v onSheet ord => ⟨⟨onSheet, ord⟩, (hosts (includeOrdinaryAngle plane pivot v) ⟨onSheet, ord⟩).2.2⟩)
-
-section QuadraticSpectrumOpaque
-attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
-  MaterialKernelPatch.RawSignedProgram.ordinarySpectrumWhere
+    (fun v onSheet ord => ⟨⟨onSheet, ord⟩, hosts (includeOrdinaryAngle plane pivot v) ⟨onSheet, ord⟩⟩)
 
 theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F) (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
@@ -285,13 +322,10 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winn
     (basis : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
-    L.ordinaryQuadraticSpectrumAt w hx j names (normal w.1.2) (basis w.1.2) := by
-  obtain ⟨gauge,U,opened,origin,closure,dim,signs,single,mixed,branch⟩ :=
-    L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
-  exact ⟨gauge,U,opened,origin,closure,dim,signs,single,mixed,
-    L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) _ branch⟩
-
-end QuadraticSpectrumOpaque
+    L.ordinaryQuadraticSpectrumAt w hx j names (normal w.1.2) (basis w.1.2) :=
+  exists2_and8_map_last
+    (L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good)
+    fun _ _ branch => L.reserve_to_spectrum w hx j names (normal w.1.2) (basis w.1.2) _ branch
 
 end Program
 end MaterialPatchProofs
@@ -362,11 +396,5 @@ theorem OriginalGaussianUnitAt.ordinary_quadratic_reserve (y : At)
     L.ordinary_quadratic_reserve_of_winning_group (w.1.val,w.2) mem w.1.property j hf Names normal coords schur ⟨rank,ind⟩⟩
 
 end PhysicalMarks
-
-#print axioms OriginalOpeningSpectrum.map
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_spectrum_of_winning_group
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_quadratic_reserve_of_winning_group
-#print axioms OriginalGaussianUnitAt.ordinary_quadratic_spectrum
-#print axioms OriginalGaussianUnitAt.ordinary_quadratic_reserve
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

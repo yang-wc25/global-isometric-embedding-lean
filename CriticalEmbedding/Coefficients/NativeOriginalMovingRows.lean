@@ -47,6 +47,8 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
@@ -91,6 +93,7 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   intrinsicTerminalSchur MaterialKernelPatch.openedReadTables originalOpeningRiesz
   cubicKernelCoordinatesEquiv OriginalOpeningReserve materialRawDecode
   MaterialKernelPatch.originalMovingOrdinaryAt MaterialKernelPatch.originalMovingRows
+  MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
 
@@ -172,18 +175,20 @@ theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_gro
                 ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)) sign ∧
               P.originalMovingRows b w.1 hx imm y ξ r l) α := by
   intro u ordinary
-  obtain ⟨gauge,U,openU,origin,_,_,_,_,_,branch⟩ :=
-    L.moving_quadratic_reserve_of_winning_group w hw hx j width spray hflag hsite hf names normal basis schur good
-  obtain ⟨ψ,r,l,d₂,hd₂,hres⟩ := ordinaryReserveWitness_extract_moving_rows branch
-    (fun ψ r l y regular ref =>
-      P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y ψ r l regular
-        (ref.mono fun t ht => ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, fun i η =>
-          (congrArg (fun q => originalPolarRow (sprayMark ord (μ w.1.2)).1 ((AtCot w hx) (u + (ψ t : Cov))) η q = 0)
-            (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm ((RieszAt w hx).symm (l t i)))).mpr
-            (ht.2.2.2.2 i η)⟩))
-  exact ⟨gauge,U,openU,origin,ψ,r,l,d₂,hd₂,fun α hα =>
-    OriginalOpeningReserve.map_in_ball (hres α hα) fun y _ hy =>
-      ⟨hy.1.1, hy.1.2, hy.2.1, hy.2.2⟩⟩
+  exact exists2_and8_elim_open_last
+    (L.moving_quadratic_reserve_of_winning_group w hw hx j width spray hflag hsite hf names normal basis schur good)
+    fun gauge U _ _ branch => by
+      obtain ⟨ψ,r,l,d₂,hd₂,hres⟩ :=
+        L.ordinaryReserveWhere_extract_moving_rows w hx j names (normal w.1.2) (basis w.1.2) branch
+          (fun ψ r l y regular ref =>
+            P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y ψ r l regular
+              (ref.mono fun t ht => ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, fun i η =>
+                (congrArg (fun q => originalPolarRow (sprayMark ord (μ w.1.2)).1 ((AtCot w hx) (u + (ψ t : Cov))) η q = 0)
+                  (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm ((RieszAt w hx).symm (l t i)))).mpr
+                  (ht.2.2.2.2 i η)⟩))
+      exact ⟨ψ,r,l,d₂,hd₂,fun α hα =>
+        OriginalOpeningReserve.map_in_ball (hres α hα) fun y _ hy =>
+          ⟨hy.1.1, hy.1.2, hy.2.1, hy.2.2⟩⟩
 
 end Program
 end MaterialPatchProofs

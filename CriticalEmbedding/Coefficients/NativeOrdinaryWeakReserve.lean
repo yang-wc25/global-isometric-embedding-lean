@@ -1,6 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeOrdinarySpectrumInside
 import CriticalEmbedding.Coefficients.NativeOrdinaryWeakBasis
-import CriticalEmbedding.Coefficients.NativeOrdinaryReserveUpgrade
+import CriticalEmbedding.Coefficients.NativeOrdinaryReserveCombinators
 
 /-!
 # Weak right-separation upgrade on an ordinary reserve
@@ -99,7 +99,8 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   physicalFastCovector OriginalOpeningReserve openingReadTable
 attribute [local irreducible] materialCompression originalIntegerHeld
   retainedPlaneExponent originalSquare materialSpray materialCubicForm
-  materialRawDecode
+  materialRawDecode MaterialKernelPatch.weakRightSeparated
+  MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
@@ -150,7 +151,7 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_shrink_wea
       v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) := by
   classical
   obtain ⟨sur, _, _⟩ := (L.physical w hw).choose_spec.2.2.2.2
-  exact ordinaryReserveWitness_upgrade_germ_and paid
+  exact L.ordinaryReserveWhere_upgrade_germ_and w hx j names normal basis paid
     (fun v r => LinearIndependent ℝ (fun i : Fin 2 =>
       P.weakBasisValues b w.1.1 w.1.2 (L.u j w + (v : Cov)) (r i)))
     (fun ψ r hu hr hψ hsr =>
@@ -158,9 +159,6 @@ private theorem MaterialKernelPatch.RawSignedProgram.ordinary_reserve_shrink_wea
     (fun v r hsep rank right =>
       P.weakRightSeparated_of_basis b w.1.1 w.1.2 hx imm sur
         (L.u j w + (v : Cov)) r rank right hsep)
-
-section OpaqueReserve
-attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
 
 /-- At the first choice of ordinary centers the two weak readings of the
 winning group separate the complete physical right space all along the
@@ -179,8 +177,6 @@ theorem MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
       v∈U ∧ g ∧ P.weakRightSeparated b w.1.1 w.1.2 hx imm (L.u j w+(v:Cov))) :=
   L.ordinary_reserve_shrink_weak w hw hx j names (normal w.1.2) (basis w.1.2) U
     (L.ordinary_reserve_inside w hw hx j hf names normal basis schur U hU good)
-
-end OpaqueReserve
 
 end Program
 end MaterialPatchProofs

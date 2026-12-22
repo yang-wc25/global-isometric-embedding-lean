@@ -47,6 +47,8 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
@@ -92,6 +94,7 @@ attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   intrinsicTerminalSchur MaterialKernelPatch.openedReadTables originalOpeningRiesz
   cubicKernelCoordinatesEquiv OriginalOpeningReserve materialRawDecode
   MaterialKernelPatch.originalMovingOrdinaryAt
+  MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
   phaseRowGram physicalReadingForms columnsOfRealImag GoodGaussianPair
 
@@ -183,16 +186,17 @@ theorem MaterialKernelPatch.RawSignedProgram.moving_quadratic_reserve_of_winning
     (schur : Surjective (intrinsicTerminalSchur (W_at w) Tang (C_at w hx) (L.u j w)))
     (good : GoodGaussianPair (L.gaussianMatrices b P names normal basis w j)) :
     L.movingOrdinaryQuadraticReserveAt w hx j names (normal w.1.2) (basis w.1.2) := by
-  obtain ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,branch⟩ :=
-    L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good
   let σ := (AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
-  refine ⟨gauge,U,opened,origin,acc,dim,signs,single,mixed,?_⟩
-  exact ordinaryReserveWitness_map_and_moving branch fun v _ normalized positive regular =>
-    P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
-      (L.u j w + (v : Cov)) σ sign normalized Tang inf_le_right regular
-      ((congrArg (fun t => 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
-        ((AtCot w hx) (L.u j w + (v : Cov))) t)
-        (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ)).mpr positive)
+  exact exists2_and8_map_last
+    (L.ordinary_quadratic_reserve_of_winning_group w hw hx j hf names normal basis schur good)
+    fun _ _ branch =>
+      L.ordinaryReserveWhere_map_and_moving w hx j names (normal w.1.2) (basis w.1.2) branch
+        fun v _ normalized positive regular =>
+          P.original_moving_ordinary_at_of_schur b width spray w.1 hx imm hf hflag hsite pivot
+            (L.u j w + (v : Cov)) σ sign normalized Tang inf_le_right regular
+            ((congrArg (fun t => 0 < sign * originalSquare (I := IM) (sprayMark ord (μ w.1.2)).1
+              ((AtCot w hx) (L.u j w + (v : Cov))) t)
+              (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm σ)).mpr positive)
 
 end Program
 end MaterialPatchProofs

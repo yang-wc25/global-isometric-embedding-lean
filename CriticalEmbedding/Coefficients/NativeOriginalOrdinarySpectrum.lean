@@ -136,11 +136,6 @@ theorem OriginalGaussianUnitAt.ordinary_spectrum (y : At)
 
 end PhysicalMarks
 
-#print axioms OriginalOpeningReserve.map_in_ball
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_reserve_inside
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_weak_reserve_inside
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_inside
-#print axioms MaterialKernelPatch.RawSignedProgram.ordinary_spectrum_of_winning_group
 #print axioms OriginalGaussianUnitAt.ordinary_spectrum
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
