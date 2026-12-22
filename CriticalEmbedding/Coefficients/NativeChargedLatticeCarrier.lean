@@ -688,13 +688,16 @@ theorem ReachedGaussianPartition.charged_grid_det_from_first_center [DecidableEq
     simpa only [norm_iteratedFDeriv_one,pow_one] using trans.1 1 le_rfl (by decide)
   have smooth:ContMDiff IM 𝓘(ℝ,Target) ∞ site.G:=
     (show ContDiff ℝ ∞ (fun u:Target=>(site.scale:ℝ)⁻¹ • u) from contDiff_id.const_smul _).contMDiff.comp site.smooth
+  let Nd:=E₀.collarEquation R i
+  have roomInActive:Metric.closedBall (R i.val).center (E₀.width i.val)⊆Nd.domain:=
+    fun q hq => ((E₀.buffer i.val).2 hq).1
   have lower:0≤R₀:=(prices.unweighted_first ht roomIn).1
   have kNN:0≤K:=(norm_nonneg _).trans (prices.section_at (roomIn finish)).2
   have move:K*(R₀*‖back z-y‖)≤motion:=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bounded lower) kNN
   have read:=transfer site.G smooth obs own (original_mixed_chart_maximal (site:=site) o)
-    (original_mixed_chart_maximal (site:=site) (owner i.val)) h site.slope N (R i.val).tensor_eq metric
-    J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn (roomIn.trans domain)
+    (original_mixed_chart_maximal (site:=site) (owner i.val)) h site.slope Nd (R i.val).tensor_eq metric
+    J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn roomInActive
     y start z target inChart finish forward trans.2 (move.trans small) oldBasis gridBasis ξ η cap₁ cap₂ Δ
   apply read
   exact (mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl move) le_rfl) (zero_le_one.trans hV)).trans gap
