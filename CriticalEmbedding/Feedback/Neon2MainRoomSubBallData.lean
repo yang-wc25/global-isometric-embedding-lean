@@ -154,7 +154,9 @@ theorem rawGroundColumn_radial_invariance {n : ℕ} {S : Type*}
       (mass1 * (1 / 2 : ℝ) * (‖g0‖ ^ 2 + ‖g1‖ ^ 2)) • mixedStressCovector j₀ ξ ξ := by
   intro coords massα mass1
   have hSymα : (α • H).transpose = α • H := by
-    ext i l; simp [Matrix.transpose_apply, hSym.symm ▸ rfl]
+    ext i l
+    have hS0 := congrFun (congrFun hSym i) l
+    simpa only [Matrix.transpose_apply, Matrix.smul_apply] using congrArg (α • ·) hS0
   have hPosα : (phaseImaginaryWeight (α • H)).PosDef := phaseImaginaryWeight_smul_posDef hPos hα
   have hMass1 : mass1 = Real.pi ^ ((n : ℝ) / 2) / Real.sqrt (realDampingMatrix H).det :=
     nativeHessian_standard_mass H hSym hPos
@@ -515,8 +517,10 @@ theorem room_sheet_trace_cell_data
       obtain ⟨paid⟩ := receipt.1
       have hinto : x ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hxWin)).2 j_p
       obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := (paid.box j_p).2.2 x hinto |>.1
-      have hpt_g : pt₁ ∈ cell.guard := (hfib P_old.samplingRadius P_old.radius_pos
-        (by rw [menu.radius]; exact menu.scale_le.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1))).1 ht1Mem
+      have hpt_g : pt₁ ∈ cell.guard := by
+        dsimp only [pt₁]; rw [hRadEq]
+        exact (hfib P_old.samplingRadius P_old.radius_pos
+          (by rw [menu.radius]; exact menu.scale_le.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1))).1 ht1Mem
       exact (hph pt₁ hpt_g).1
     have hReal := (R.packet.original (labels j_p)).realizes x hxWin θ₁
     rw [hReal, R.normal.complexColumnMark_value]
