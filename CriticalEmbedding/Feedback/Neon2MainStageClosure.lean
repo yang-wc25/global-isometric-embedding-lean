@@ -101,8 +101,6 @@ open CriticalEmbedding.Feedback.Neon2MainStageOrders
 open CriticalEmbedding.Feedback.Neon2MainBandSetup
 open CriticalEmbedding.Feedback.Neon2MainTwoBandAssembly
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -207,7 +205,7 @@ theorem stage_geom_caps
   have hExpAdm : 0 < e / 640 - par.β := by linarith only [he, hfw]
   obtain ⟨c1, hc1, h1⟩ := rpow_absorb_cap_le (33 / 128 : ℝ) (e / 2 - e / 640) 1 hExpW one_pos
   obtain ⟨c2, hc2, h2⟩ := rpow_absorb_cap_le 1 (e / 640) (33 / 128 : ℝ) hExpD0W (by norm_num)
-  obtain ⟨c3, hc3, h3⟩ := rpow_absorb_cap_le (2 * Real.sqrt (n : ℝ)) (e / 2) atlasRad (half_pos he) hRad
+  obtain ⟨c3, hc3, h3⟩ := rpow_absorb_cap_le (2 * (Real.sqrt (n : ℝ) + 1)) (e / 2) atlasRad (half_pos he) hRad
   obtain ⟨c4, hc4, h4⟩ := rpow_absorb_cap_le 8 (e / 640 - par.β) (33 / 4 : ℝ) hExpAdm (by norm_num)
   obtain ⟨c5, hc5, h5⟩ := rpow_absorb_cap_le (Real.sqrt (n : ℝ)) (e / 640 + par.β) (33 / 8 : ℝ) (by positivity) (by norm_num)
   obtain ⟨c6, hc6, h6⟩ := rpow_absorb_cap_le (Real.sqrt (n : ℝ)) (2 * par.β) 16 (by positivity) (by norm_num)
@@ -251,7 +249,7 @@ theorem stage_geom_caps
     rw [hd1Eq, hd0Eq]
     exact Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβ])
   have hGridRad : 2 * materialGridRadius n d₀ ≤ atlasRad := by
-    have hEq : 2 * materialGridRadius n d₀ = (2 * Real.sqrt (n : ℝ)) * h ^ (e / 2) := by
+    have hEq : 2 * materialGridRadius n d₀ = (2 * (Real.sqrt (n : ℝ) + 1)) * h ^ (e / 2) := by
       unfold materialGridRadius; rw [hd0Eq]; ring
     rw [hEq]; exact h3 h hh hle3
   have hAdm0 : 8 * h ^ (e / 2 - par.β) ≤ t / 4 := by
@@ -276,7 +274,7 @@ theorem stage_geom_caps
     exact mul_le_mul_of_nonneg_right hA (Real.rpow_nonneg hh.le (e / 2))
   have hSep1 : c_sep_max * ((r / 2) * h ^ (par.β / 2)) ≤ 1 := by
     have hA := h7 h hh hle7
-    linarith only [hA]
+    rwa [mul_assoc] at hA
   exact ⟨hw0Le1, hd0Le1, hd0LeW0, hd1LeD0, hGridRad, hAdm0, hStep0Fit, hStep1Fit, hSep1⟩
 
 end Helpers
@@ -1208,10 +1206,10 @@ theorem exists_stage_twoBand_closure_pack
           (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
           (fun i Z hZ => jointCoefficientPrice_mono_fee (R i.val).packet (le_max_left _ _)
             (jointCoefficientPrice_mono_order_scale (R i.val).packet ord.hJ2root_pos (le_of_eq hw₀T)
-              ((hRawAll i.val).choose_spec.choose_spec.2.2.2.2.2 Z hZ)))
+              ((hRawAll i.val).choose_spec.choose_spec.2.2.2.2 Z hZ)))
           (fun j Z hZ => jointCoefficientPrice_mono_fee (R j.val).packet (le_max_left _ _)
             (jointCoefficientPrice_mono_order_scale (R j.val).packet ord.hJ2root_pos (le_of_eq hw₀T)
-              ((hRawAll j.val).choose_spec.choose_spec.2.2.2.2.2 Z hZ)))
+              ((hRawAll j.val).choose_spec.choose_spec.2.2.2.2 Z hZ)))
           (fun i => purchasedNormalRowBounds_mono ord.hJcar_le_J2 (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll i.val).2.2.1)
           (fun j => purchasedNormalRowBounds_mono ord.hJcar_le_J2 (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll j.val).2.2.1)
           hpartCarry arity₀ shape₀ arity₁ shape₁
@@ -1300,8 +1298,8 @@ theorem exists_stage_twoBand_closure_pack
   obtain ⟨U, coverU, md₀_raw, emb₀, hEmb₀Inj, hUmean, _hUimSm, hUmeta, hCovUcntEq, hCovUlossEq,
       hKeySuppU, hUprice0, _hUmarg0, _hMd0Val, hMean0_hi, hUattAll⟩ :=
     hBand0Pack site rim rfl rfl hsmallE hμ hμ1 hExpSite hAmpB0 φ_L tune_L rawRates K₁p
-      (by norm_num [K₁p, twoTierCost₁Padded, cost₁, twoTierBaseCost])
-      (by norm_num [K₁p, twoTierCost₁Padded, cost₁, twoTierBaseCost])
+      (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
+      (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
       (by
         change C_mean_coeff_0 ≤ ((C_mean0 : ℝ≥0) : ℝ)
         exact (le_max_left C_mean_coeff_0 C_mean_coeff_1).trans (Real.le_coe_toNNReal _))
@@ -1318,7 +1316,8 @@ theorem exists_stage_twoBand_closure_pack
       (fun i =>
         let hH := hG0Bds.2.2.2 (own i.val) (ball (R i.val).center (8 * (w₀ : ℝ))) isOpen_ball
           ((hBall8Win₀ i).trans (hRowGeomAll i.val).2.1)
-        ⟨hH.smooth, hH.budget.1, hH.budget.2.1, fun k hk z hz => hH.budget.2.2 k (hk.trans ord.hNgeo0_le_J2) z hz⟩)
+        ⟨hH.smooth, hH.budget.1.of_le (by exact_mod_cast ord.hNgeo0_le_J2), hH.budget.2.1,
+          fun k hk z hz => hH.budget.2.2 k (hk.trans ord.hNgeo0_le_J2) z hz⟩)
       (fun b => (hDem0All b).smooth) (fun b => (hDem0All b).budget.2)
       m₂_0 slots₂_0 hRawNorm0 hRawCone0
       (fun i => weightedJetBound_mono_order_scale (by have := ord.hNgeo0_neu; have := ord.hNgeo0_le_J2; omega)
@@ -1375,8 +1374,8 @@ theorem exists_stage_twoBand_closure_pack
     obtain ⟨P₀, coverP₀, mean₀, emb₁, hEmb₁Inj, hP₀mean, hP₀imSm, hP₀meta, _hCovPcnt, _hCovPloss,
         hKeySuppP₀, _hP0qp, hP0marg, hMean1Val, _hMean1Hi, hP0attAll⟩ :=
       hBand1Pack site rim rfl rfl hsmallE hμ hμ1 hExpSite hAmpB1 φ_both tune_both rawRates rawCost₀
-        (by norm_num [rawCost₀, twoTierBaseCost])
-        (by norm_num [rawCost₀, twoTierBaseCost])
+        (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
+        (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
         (by
           change C_mean_coeff_1 ≤ ((C_mean0 : ℝ≥0) : ℝ)
           exact (le_max_right C_mean_coeff_0 C_mean_coeff_1).trans (Real.le_coe_toNNReal _))
@@ -1393,7 +1392,8 @@ theorem exists_stage_twoBand_closure_pack
         (fun j =>
           let hH := hG1Bds.2.2.2 (own j.val) (ball (R₁ j.val).center (8 * (d₀ : ℝ))) isOpen_ball
             ((hBall8Win₁ j).trans (hRowGeomAll j.val).2.1)
-          ⟨hH.smooth, hH.budget.1, hH.budget.2.1, fun k hk z hz => hH.budget.2.2 k (hk.trans ord.hNgeo1_le_J2) z hz⟩)
+          ⟨hH.smooth, hH.budget.1.of_le (by exact_mod_cast ord.hNgeo1_le_J2), hH.budget.2.1,
+            fun k hk z hz => hH.budget.2.2 k (hk.trans ord.hNgeo1_le_J2) z hz⟩)
         (fun b => (hTunit b).smooth) (fun b => by rw [← ord.hJ2Tunit_eq]; exact (hTunit b).budget.2)
         m₂_1 slots₂_1 hRawNorm1 hRawCone1
         (fun j => weightedJetBound_mono_order_scale (by have := ord.hNgeo1_neu; have := ord.hNgeo1_le_J2; omega)

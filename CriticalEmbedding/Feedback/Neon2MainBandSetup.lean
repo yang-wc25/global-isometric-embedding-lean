@@ -71,8 +71,6 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2MainStageOrders
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -462,7 +460,7 @@ theorem exists_singleBand_transport_caps
   have hgap_le1 : gap ≤ 1 := by rw [hgap_eq]; exact h3 h hh hle3
   have h1pGapInv : 1 + gap⁻¹ ≤ C_gap_inv * h ^ (-(β / 2)) := by
     have hGe1 : (1 : ℝ) ≤ h ^ (-(β / 2)) := by
-      simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβ])
+      simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -(β / 2) ≤ 0 by linarith only [hβ])
     have hInv : gap⁻¹ = g_coeff⁻¹ * h ^ (-(β / 2)) := by
       rw [hgap_eq, mul_inv, Real.rpow_neg hh.le]
     rw [hInv]; dsimp only [C_gap_inv]; nlinarith only [hGe1]
@@ -516,7 +514,8 @@ theorem exists_singleBand_transport_caps
   have h8w_le_wbig : 8 * w_val ≤ w_big_val := by
     have ht_le_tbig : t ≤ t_big := by
       dsimp only [t, t_big]
-      exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [he])) (by norm_num)
+      exact mul_le_mul_of_nonneg_left
+        (Real.rpow_le_rpow_of_exponent_ge hh hh1 (show e / 2 - e / 512 ≤ e / 2 - e / 640 by linarith only [he])) (by norm_num)
     dsimp only [w_big_val]; linarith only [h8w_le_t, ht_le_tbig]
   have hw_le1 : w_val ≤ 1 := hw_le_wbig.trans hw_big_le1
   have hd_le1 : d_val ≤ 1 := hd_le_w.trans hw_le1
@@ -681,7 +680,7 @@ theorem exists_singleBand_transport_caps
     hTailProd.trans (h12 h hh hle12)
   have hRatio : d_val ^ 2 * (d_val / (w_val / (1 + gap⁻¹))) ^ S_ord ≤ h ^ (2 : ℝ) := by
     have hEqDiv : d_val / (w_val / (1 + gap⁻¹)) = (d_val / w_val) * (1 + gap⁻¹) := by
-      rw [div_div_eq_mul_div, mul_comm, ← div_mul_eq_mul_div]
+      rw [div_div_eq_mul_div, ← div_mul_eq_mul_div]
     have hd2_le1 : d_val ^ 2 ≤ 1 := by
       calc
         d_val ^ 2 ≤ (1 : ℝ) ^ 2 := pow_le_pow_left₀ hd_pos.le hd_le1 2
@@ -710,7 +709,7 @@ theorem exists_singleBand_transport_caps
     have hdw_le_β : d_val / w_val ≤ C_dw * h ^ (β / 2) := by
       rw [hdw_eq]
       exact mul_le_mul_of_nonneg_left
-        (Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hα_dw_sub])) (by positivity)
+        (Real.rpow_le_rpow_of_exponent_ge hh hh1 (show β / 2 ≤ α_dw by linarith only [hα_dw_sub])) (by positivity)
     have hpair_le_β : (d_val / w_val) * (1 + gap⁻¹) ≤ (C_dw * C_gap_inv) * h ^ (β / 2) :=
       hPairBound.trans (mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_exponent_ge hh hh1 hα_wb_ge) (by positivity))
@@ -771,7 +770,7 @@ theorem exists_singleBand_transport_caps
             ≤ ((quarticFeedbackBase m_grade (nativeGridFeedbackDepth n stage) 0 + 3 : ℕ) : ℝ) * B_tot_mean *
                 ((128 / 33) * h ^ (-(e / 2))) := mul_le_mul_of_nonneg_left hwInv_le (by positivity)
         _ = (C_mov * h ^ (e + 3 * β)) * δ_site ^ (-3 / 2 : ℝ) := by rw [hExpSplit]; dsimp only [C_mov]; ring
-        _ ≤ 1 * δ_site ^ (-3 / 2 : ℝ) := mul_le_mul_of_nonneg_right (h15 h hh hle15) (Real.rpow_nonneg (by positivity) _)
+        _ ≤ 1 * δ_site ^ (-3 / 2 : ℝ) := mul_le_mul_of_nonneg_right (h15 h hh hle15) (Real.rpow_nonneg (by dsimp only [δ_site]; positivity) _)
         _ = δ_site ^ (-3 / 2 : ℝ) := one_mul _
     rw [sub_zero, Real.rpow_one, one_mul]
     exact mul_le_mul_of_nonneg_left hInner hh.le
@@ -1010,7 +1009,7 @@ private lemma uniform_window_tensorSection_overlap_all {n : ℕ} {M : Type uM} {
       ∀ (s b : L) (T : TensorSection (I := 𝓘(ℝ, E n)) (M := M)),
         let es := nativeChart (atlas.chart s) (center s) scale
         let eb := nativeChart (atlas.chart b) (center b) scale
-        let obsB := tsupport (nativeOuterCutoff (atlas.supportCutoff b) (center b) scale)
+        let obsB := tsupport (nativeOuterCutoff (atlas.cutoff b) (center b) scale)
         ContDiffOn ℝ ∞ (chartTensorField es T) es.target →
         closure {x : M | T x ≠ 0} ⊆ geometry.window s →
         ∀ (δ : Pos), (δ : ℝ) ≤ 1 → ∀ (L_jet : ℝ),
@@ -1689,7 +1688,7 @@ theorem exists_singleBand_transport_pack
       let C_R := (physicalMaterialOverlap (n := n) M L : ℝ) * C_ov * C_room
       let θ_eff := (d : ℝ) / (w : ℝ) + ((d : ℝ) / (w : ℝ)) * (1 + gap⁻¹) + h ^ (((1 : ℕ) : ℝ) * (β / 2))
       C_R * θ_eff ≤ 1 := by
-    rw [hwVal, hdVal]; simpa only [Nat.cast_one] using hCRθ1'
+    rw [hwVal, hdVal]; exact hCRθ1'
   have hBposLe :
       let C_room := (sheetsCap : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) * C_tr
       let C_R := (physicalMaterialOverlap (n := n) M L : ℝ) * C_ov * C_room
@@ -1720,10 +1719,9 @@ theorem exists_singleBand_transport_pack
         (3 : ℝ) * (h ^ ((1 : ℝ) - 1 / 40) * (h ^ (e + 2 * β)) ^ (-3 / 2 : ℝ)) := by
       rw [hwVal]; exact hPaidPos0
     exact h1.trans (mul_le_mul_of_nonneg_right hCostMov (by positivity))
-  have hPaidErr' := by
-    have h1 := hPaidErr0
-    rw [← hwVal, ← hdVal] at h1
-    simpa only [Nat.cast_one] using h1.trans (mul_le_mul_of_nonneg_right hCostErr (Real.rpow_nonneg site.positive.le _))
+  have hPaidErr1 := hPaidErr0
+  rw [← hwVal, ← hdVal] at hPaidErr1
+  have hPaidErr' := hPaidErr1.trans (mul_le_mul_of_nonneg_right hCostErr (Real.rpow_nonneg site.positive.le _))
   obtain ⟨W, cover, md, emb, hEmbInj, hMean0, hImSm, hMeta, hCntEq, hLossEq, hKeySupp,
       hQP, hMarg, hMdVal, hMeanHi, hAtt⟩ :=
     run_band_transport_with_elected_rules (q := q) j₀ j_grid β_grid basis_grid site rim phase wave
@@ -1760,14 +1758,16 @@ theorem exists_singleBand_transport_pack
       (by rw [hwVal, hdVal]; exact hPadBig')
       (by rw [hwVal, hdVal]; exact hTailEnv1')
       (by
-        dsimp only [B_σ_cap, B_base, C_S]
+        dsimp only [B_σ_cap, B_base]
         have h1 : B_demand + ((physicalMaterialOverlap (n := n) M L : ℝ) * C_ov *
             ((sheetsCap : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_neu + K + 2)) * B_g ^ 2) * C_tr)) *
-            ((d : ℝ) / (w : ℝ) + (d : ℝ) / (w : ℝ) * (1 + gap⁻¹) + h ^ ((1 : ℝ) * (β / 2))) * (C_scale * C_wt) ≤
+            ((d : ℝ) / (w : ℝ) + (d : ℝ) / (w : ℝ) * (1 + gap⁻¹) + h ^ (((1 : ℕ) : ℝ) * (β / 2))) * (C_scale * C_wt) ≤
             B_demand + C_scale * C_wt := by
-          have h2 := mul_le_mul_of_nonneg_right (by simpa only [Nat.cast_one] using hCRθ1) (mul_nonneg hCscale0 hCwt0)
+          have h2 := mul_le_mul_of_nonneg_right hCRθ1 (mul_nonneg hCscale0 hCwt0)
           linarith only [h2]
-        nlinarith only [h1, hBp0, hCgram0, norm_nonneg (integerFeedbackStressRead j₀)])
+        have hCS0 : 0 ≤ (2 : ℝ) ^ (2 * (J_neu + K + 1)) * B_p * C_gram * ‖integerFeedbackStressRead j₀‖ := by positivity
+        dsimp only [C_S]
+        nlinarith only [h1, hCS0])
       hRoomPack
       (fun i σ_tot amp hσSm hσPos hAmpSq hAmpZ q_ang hqSm hqWW hFjet L_at R_m R_def fit win =>
         let hQ := (hQuadAll (R i.val).packet.count (hCntLe i) (arity i) (hArityLe i)).2
@@ -1790,14 +1790,14 @@ theorem exists_singleBand_transport_pack
         have hOv := hOvAll j hj site.center site.scale hScaleSmall s b T
         have hEqChart (o : L) : site.chart o = nativeChart (atlas.chart o) (site.center o) site.scale := by
           change nativeChart (site.atlas.chart o) _ _ = _; rw [hatlas]
-        have hObsEq : site.obs b = tsupport (nativeOuterCutoff (atlas.supportCutoff b) (site.center b) site.scale) := by
-          change tsupport (nativeOuterCutoff (site.atlas.supportCutoff b) _ _) = _; rw [hatlas]
+        have hObsEq : site.obs b = tsupport (nativeOuterCutoff (atlas.cutoff b) (site.center b) site.scale) := by
+          change tsupport (nativeOuterCutoff (site.atlas.cutoff b) _ _) = _; rw [hatlas]
         rw [hObsEq, hEqChart b]
         rw [hEqChart s] at hSm hL
         rw [hwin] at hSupp
         exact hOv hSm hSupp δ hδ1 L' hL)
-      (by rw [hwVal, hdVal]; simpa only [Nat.cast_one] using hContr')
-      (by rw [hwVal, hdVal]; simpa only [Nat.cast_one] using hPosCap')
+      (by rw [hwVal, hdVal]; exact hContr')
+      (by rw [hwVal, hdVal]; exact hPosCap')
       (fun i σ hSm hJet hFl => hSqrtAll (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) isOpen_ball w σ hSm hJet hFl)
       node_all pack_all hNodePull pack_def tag hTagInj src keyOwner keyCenter keyScale hSrcMatch
       (by rw [hwVal, hdVal]; exact hRatio')

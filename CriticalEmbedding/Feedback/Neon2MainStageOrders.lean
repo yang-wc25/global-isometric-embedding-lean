@@ -61,8 +61,6 @@ open CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
 open CriticalEmbedding.Feedback.Neon2MainStageA
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -99,7 +97,7 @@ theorem rpow_absorb_cap_le (C α δ : ℝ) (hα : 0 < α) (hδ : 0 < δ) :
       mul_le_mul_of_nonneg_right (le_max_right 0 C) (Real.rpow_nonneg hh.le _)
     _ ≤ max 0 C * B⁻¹ := mul_le_mul_of_nonneg_left hPow (le_max_left 0 C)
     _ ≤ (B * δ) * B⁻¹ := mul_le_mul_of_nonneg_right hCB (inv_nonneg.mpr hBpos.le)
-    _ = δ := by field_simp [hBpos.ne']
+    _ = δ := by rw [mul_right_comm, mul_inv_cancel₀ hBpos.ne', one_mul]
 
 end RpowHelpers
 
@@ -455,7 +453,7 @@ theorem exists_uniform_window_tensorSection_overlap_weightedJetBound
       ∀ (s b : L) (T : Tensor),
         let es := nativeChart (atlas.chart s) (center s) scale
         let eb := nativeChart (atlas.chart b) (center b) scale
-        let obsB := tsupport (nativeOuterCutoff (atlas.supportCutoff b) (center b) scale)
+        let obsB := tsupport (nativeOuterCutoff (atlas.cutoff b) (center b) scale)
         ContDiffOn ℝ ∞ (chartTensorField es T) es.target →
         closure {x : M | T x ≠ 0} ⊆ geometry.window s →
         ∀ (δ : Pos), (δ : ℝ) ≤ 1 → ∀ (L_jet : ℝ),
@@ -617,7 +615,9 @@ theorem stage_firstArray_G_bounds
     have hLow : α * ‖u‖ ≤ ‖fderiv ℝ (nativePosition (site.reference ∘ ((atlas.chart o).symm : X → M)) (c o) s) z u‖ :=
       ((hShape o).1 z hz).2 u
     have h1 := mul_self_le_mul_self (mul_nonneg hα.le (norm_nonneg u)) hLow
-    linarith only [h1]
+    have hL : α ^ 2 * ‖u‖ ^ 2 = (α * ‖u‖) * (α * ‖u‖) := by ring
+    rw [hL, sq]
+    exact h1
   have hPosG : ∀ o : L, ∀ k ≤ m, ∀ z ∈ site.obs o,
       (v : ℝ) ^ k * ‖iteratedFDeriv ℝ (k + 1) (site.G ∘ ((site.chart o).symm : X → M)) z‖ ≤ max L_an 1 := by
     intro o k hk z hz
@@ -631,7 +631,7 @@ theorem stage_firstArray_G_bounds
     intro u hu
     have h0 : fderiv ℝ (site.G ∘ ((site.chart o).symm : X → M)) z u = 0 := hu
     have hG := hGram o z hz u
-    rw [h0, norm_zero, zero_pow two_ne_zero] at hG
+    rw [h0, norm_zero, zero_pow (by norm_num : (2 : ℕ) ≠ 0)] at hG
     have hSq0 : ‖u‖ ^ 2 ≤ 0 := nonpos_of_mul_nonpos_right hG (sq_pos_of_pos hα)
     exact norm_eq_zero.mp (sq_eq_zero_iff.mp (le_antisymm hSq0 (sq_nonneg _)))
   have hHess : ∀ o : L, ∀ Ω : Set X, IsOpen Ω → Ω ⊆ site.obs o →
