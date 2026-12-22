@@ -251,7 +251,7 @@ instance symTensorSubmodule_addCommGroup {n : ℕ} {M : Type*}
   sub_eq_add_neg a b := by apply Subtype.ext; exact sub_eq_add_neg a.1 b.1
   zsmul z a := ⟨z • a.1, fun x u v => by
     have h : ∀ w₁ w₂, (z • a.1) x w₁ w₂ = (z : ℝ) * a.1 x w₁ w₂ := fun w₁ w₂ => by
-      rw [zsmul_eq_smul_cast ℝ z a.1]; rfl
+      rw [← Int.cast_smul_eq_zsmul ℝ z a.1]; rfl
     rw [h u v, h v u, a.2 x u v]⟩
   zsmul_zero' a := Subtype.ext (SubNegMonoid.zsmul_zero' a.1)
   zsmul_succ' k a := Subtype.ext (SubNegMonoid.zsmul_succ' k a.1)
@@ -285,7 +285,7 @@ instance smoothMeanSubmodule_addCommGroup {n : ℕ} {M R_idx : Type*}
   sub_eq_add_neg a b := by apply Subtype.ext; exact sub_eq_add_neg a.1 b.1
   zsmul z a := ⟨z • a.1, fun i => by
     have hEq : (z • a.1) i = (fun v : E (criticalDim n) => (z : ℝ) • v) ∘ (a.1 i) := by
-      funext x; exact zsmul_eq_smul_cast ℝ z (a.1 i x)
+      funext x; exact (Int.cast_smul_eq_zsmul ℝ z (a.1 i x)).symm
     rw [hEq]
     exact (show ContDiff ℝ ∞ (fun v : E (criticalDim n) => (z : ℝ) • v) from
       contDiff_id.const_smul (z : ℝ)).contMDiff.comp (a.2 i)⟩
@@ -1785,11 +1785,13 @@ theorem manifold_transport_neumann_closure
       WeightedJetBound (J_out + 1) w (D_step m i).domain (RealizedNormalMean.signedForm (D_step m i)) B_force_max := by
     refine Fin.cases ?_ (fun k => ?_) m
     · have hS := hHbaseSpec i
+      dsimp only [D_step, Fin.cases_zero]
       rw [hS.1]
       have hLe : B_force_base ≤ B_force_max := le_max_left _ _
       exact ⟨(hS.2.2.2.2.2.2.2.2.2.1).trans hLe,
         fun j hj z hz => (hS.2.2.2.2.2.2.2.2.2.2 j (by omega) z hz).trans hLe⟩
     · have hS := hHsolveSpec (T_step k) (hTstep k).1 i
+      dsimp only [D_step, Fin.cases_succ]
       rw [hS.1]
       have hOrd : J_out + 1 ≤ J_out + K - k.val := by have := k.isLt; omega
       have hBdJ1 : ∀ b : «ι», WeightedJetBound (J_out + 1) w (site.obs b)
