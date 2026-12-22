@@ -97,7 +97,7 @@ local notation "KP" => kernelProbe «D» raw z m ρ θ d ds δ C code ε g
 local notation "Proj" => heldProjection «D» raw z m ρ θ d ds δ C code ε g
 local notation "sol" => terminalSolvedScalars «D» raw z m ρ θ ds ε
 local notation "Read" => ambientRead «D» raw z sf ds
-local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+local notation "Endp" ε':arg => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (code := code) (f := f) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 
@@ -210,7 +210,7 @@ theorem elect_original_signed_regular_directions
     NativeExactHeldWindow.original_optional_floor (I := IM) (n := n) (M := M) (pos := pos) (Nmin := Nmin) «D» raw z sf ds b m ρ θ d g lo hi δ C code exactHeld
   obtain ⟨t₁,_,ht₁,_,signed⟩ :=
     original_material_signature_window b «D» raw z m ρ sf θ d ds δ C code g full
-  obtain ⟨_,_,pay⟩ := full
+  have ⟨_,_,pay⟩ := full
   obtain ⟨_,_,t₂,_,ht₂,_,_,_,_,_,solve,works⟩ := pay
   let limit := min upper (min t₀ (min t₁ t₂))
   have hlim : 0 < limit := lt_min hu (lt_min ht₀ (lt_min ht₁ ht₂))
@@ -248,7 +248,5 @@ theorem elect_original_signed_regular_directions
     (NativeStress.native_original_products «D» raw hf z m ρ θ d ds δ C code e k) (paid.1.1.2 k)
 
 end Elected
-
-#print axioms elect_original_signed_regular_directions
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
