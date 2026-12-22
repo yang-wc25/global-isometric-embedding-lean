@@ -740,7 +740,9 @@ theorem exists_room_stressArrays_segment_bound {n k : ℕ} {M S κ : Type*}
     have hPairR := ForcingJet.bilinear opO Subset.rfl (ContinuousLinearMap.id ℝ (StrongDual ℝ S))
       ContinuousLinearMap.norm_id_le hChrI hRowA
     have hPairC := (ForcingJet.linear opO Subset.rfl Complex.ofRealCLM hPairR).increase
-      (by rw [Complex.ofRealCLM_norm, one_mul])
+      ((mul_le_mul_of_nonneg_right
+        (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => by simp [Complex.norm_real])
+        hPairR.budget.2.1).trans_eq (one_mul _))
     have hGerm : (fun y : E n => Tw.connection y a i) =ᶠ[𝓝 (W (z + t • (x - z)))]
         ((fun y : E n => (homogeneousStress «D».stress «G» (fun _ => e₀ i) y (P_ker y (basisZ a : S)) : ℂ)) ∘ W.symm) := by
       filter_upwards [(opO.preimage W.symm.continuous).mem_nhds (by simpa only [mem_preimage, W.symm_apply_apply] using hyO)] with y hy

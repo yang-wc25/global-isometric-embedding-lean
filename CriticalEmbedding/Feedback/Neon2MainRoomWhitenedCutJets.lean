@@ -803,7 +803,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       have hReal := JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.id ℝ (StrongDual ℝ S))
         ContinuousLinearMap.norm_id_le (hMixXiJet i) hVec
       have hC := jetBudget_increase (jetBudget_clm opΩu Subset.rfl Complex.ofRealCLM hReal)
-        (by rw [Complex.ofRealCLM_norm, one_mul])
+        ((mul_le_mul_of_nonneg_right
+          (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => by simp [Complex.norm_real])
+          hReal.2.1).trans_eq (one_mul _))
       exact JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.lsmul ℝ ℝ)
         ContinuousLinearMap.opNorm_lsmul_le (hBkJet r l) hC
     have hSp := jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun r _ => hSpTerm r
@@ -967,7 +969,9 @@ theorem exists_room_whitenedOperator_cut_jet_bound {k : ℕ} {M S Ang : Type*}
       have hSc := jetBudget_increase (JetBudget.const_smul opΩu Subset.rfl (b : ℝ) hApp)
         (by rw [abs_of_pos b.property]; exact mul_le_of_le_one_left (by positivity) hb1)
       have hC := jetBudget_increase (jetBudget_clm opΩu Subset.rfl Complex.ofRealCLM hSc)
-        (by rw [Complex.ofRealCLM_norm, one_mul])
+        ((mul_le_mul_of_nonneg_right
+          (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun r => by simp [Complex.norm_real])
+          hSc.2.1).trans_eq (one_mul _))
       exact JetBudget.bilinear opΩu Subset.rfl (ContinuousLinearMap.lsmul ℝ ℝ)
         ContinuousLinearMap.opNorm_lsmul_le (hBkProdJet s w' word) hC
     have hSum := jetBudget_sum opΩu Subset.rfl Finset.univ _ _ fun w' _ => hRawTerm w'
