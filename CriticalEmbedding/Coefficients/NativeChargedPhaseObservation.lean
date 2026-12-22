@@ -299,7 +299,6 @@ theorem ChargedPhaseLayout.band_word_determinant {F₁ BIdx : Type*} [NormedAddC
       rw [←equal]
       simp only [chargedWaveRegister,if_pos a.isLt]
     rw [live,smul_smul,mul_comm]
-    dsimp only [ob]
   refine ⟨scaled,?_⟩
   let A : Matrix BIdx BIdx ℝ := fun i l=>coordinatePencilOperator tensor V (ContinuousLinearMap.id ℝ S)
     (dual l) (patch.kernel.inclusion z (kernel i))
@@ -309,7 +308,7 @@ theorem ChargedPhaseLayout.band_word_determinant {F₁ BIdx : Type*} [NormedAddC
     ext i l
     rfl
   change |Matrix.det _|=|w/d^2|^Fintype.card BIdx*|Matrix.det A|
-  simp only [matrix,Matrix.det_smul,smul_eq_mul,abs_mul,abs_pow]
+  simp only [matrix,Matrix.det_smul,abs_mul,abs_pow]
 
 /-- The support of the physical amplitude stays in the inner part of the original
 flight room.  The outer ball is available for extending one phase per lattice mark. -/

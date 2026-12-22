@@ -78,12 +78,11 @@ variable {L : Type*} [Fintype L] {h : ℕ}
 section FixedSiteMomentPacket
 
 variable (R₀:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
-    (fun _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ k=>nativeSamplingUnitBall k) r xm)
-    (E₁:ReachedGaussianPartition (H:=H) (law:=fun _ _ k=>(volume:Measure (NativeMarkSource 96 k))) (body:=fun _ _ k=>nativeSamplingUnitBall k) R₀)
+    (constMarkLaw H (owner xm)) (constMarkBody H (owner xm)) r xm)
+    (E₁:ReachedGaussianPartition R₀)
 variable (Rᵣ:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
-    (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
-    (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) r xm)
-    (Eᵣ:ReachedGaussianPartition (H:=H) (law:=fun _=>nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k)))) (body:=fun _=>nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) Rᵣ)
+    (constRadialLaw H (owner xm)) (constRadialBody H (owner xm)) r xm)
+    (Eᵣ:ReachedGaussianPartition Rᵣ)
 
 /-- At an occupied cell the footprint gives two distinct distances.
 One is to the center of the flight room and the other is to the

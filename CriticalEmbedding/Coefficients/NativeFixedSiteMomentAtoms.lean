@@ -12,6 +12,8 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
+set_option profiler true
+set_option profiler.threshold 500
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
@@ -99,7 +101,10 @@ private theorem angular_norm_from_slots (F:Model→ChartForm Model) (U:Set Model
     funext q
     apply chartForm_eq_of_slots
     intro a b
-    exact materialSlotForm_read _ a b
+    have hma : materialSlotAssembler (n := n) (fun c => read c q) = materialSlotForm (fun c => read c q) := by
+      simp only [materialSlotAssembler, LinearMap.coe_toContinuousLinearMap', LinearMap.coe_mk, AddHom.coe_mk]
+    rw [Function.comp_apply, hma]
+    exact materialSlotForm_read (fun c => read c q) a b
   rw [combine] at all
   intro k hk
   exact (all.2 k hk z (mem_singleton z)).trans_eq (by dsimp only [B];ring)
@@ -257,7 +262,8 @@ theorem ReachedGaussianPartition.observer_moment_price_from_charged_sites
         simpa only [pow_zero,one_mul,norm_iteratedFDeriv_zero,Real.norm_eq_abs]
           using rho.2.2.1.2 0 le_rfl (d,c) ⟨Set.mem_singleton _,hc⟩)
     let factor:=jac*r^(degree+1)*phi Y*rhoFee
-    have factorNN:0≤factor:=by dsimp only [factor,phi]; positivity
+    have factorNN:0≤factor:=
+      mul_nonneg (mul_nonneg (mul_nonneg jacNN (pow_nonneg rr _)) (Real.exp_pos _).le) rhoNN
     have slotsPaid (b:Fin n×Fin n)(k:ℕ)(hk:k≤N):
         (δ:ℝ)^k*‖iteratedFDeriv ℝ k (fun q=>F q (nativeSlotBasis n b.1) (nativeSlotBasis n b.2)) z‖≤
         factor*|basisFee b| := by
@@ -279,7 +285,8 @@ theorem ReachedGaussianPartition.observer_moment_price_from_charged_sites
       have maskNN:0≤2^N*msk:=by
         change 0≤(2:ℝ)^N*((max 1 (max ‖u‖ ‖v‖))^2*(2^N*amp*amp))
         rw [mul_assoc (2^N) amp amp,←sq amp]
-        positivity
+        exact mul_nonneg (pow_nonneg (by norm_num) _)
+          (mul_nonneg (sq_nonneg _) (mul_nonneg (pow_nonneg (by norm_num) _) (sq_nonneg _)))
       have Bpos:0≤Broom:=Finset.sum_nonneg fun _ _=>mul_nonneg maskNN (Finset.sum_nonneg fun _ _=>abs_nonneg _)
       have Bfit:Broom≤|basisFee b|:=by
         apply le_trans _ (le_abs_self _)
@@ -299,7 +306,8 @@ theorem ReachedGaussianPartition.observer_moment_price_from_charged_sites
       have common:0≤jac*r^(degree+1)*phi Y:=mul_nonneg (mul_nonneg jacNN (pow_nonneg rr _)) (Real.exp_pos _).le
       calc
         _≤(1:ℝ)*(jac*max 0 (E₀.actualStrength R order p C i a d c)*Broom*r^(degree+1)*phi Y):=
-          mul_le_mul_of_nonneg_right (pow_le_one₀ dd.le dOne) (by positivity)
+          mul_le_mul_of_nonneg_right (pow_le_one₀ dd.le dOne)
+            (mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg jacNN (le_max_left _ _)) Bpos) (pow_nonneg rr _)) (Real.exp_pos _).le)
         _=(jac*r^(degree+1)*phi Y)*(max 0 (E₀.actualStrength R order p C i a d c)*Broom):=by ring
         _≤(jac*r^(degree+1)*phi Y)*(rhoFee*|basisFee b|):=mul_le_mul_of_nonneg_left replacement common
         _=factor*|basisFee b|:=by dsimp only [factor];ring
@@ -310,15 +318,34 @@ theorem ReachedGaussianPartition.observer_moment_price_from_charged_sites
     step fine count counted (rate/2) (r^(degree+1)*localFee) (half_pos positive)
     (mul_nonneg (pow_nonneg rr _) priceNN) atoms each
   intro o
-  simpa only [total,mul_assoc,mul_comm,mul_left_comm] using totalBound o
+  have hEq : (physicalMaterialOverlap (n:=n) M L:ℝ)*(materialTensorPullbackPrice N A*((count:ℝ)*(r^(degree+1)*localFee)*lattice)) =
+      r^(degree+1)*total := by
+    dsimp only [total]
+    ring
+  rw [←hEq]
+  exact totalBound o
+
+abbrev constMarkLaw {L₀ : Type*} (H₀ : L₀ → Type*) :
+    ∀ i, H₀ i → ∀ k, Measure (NativeMarkSource 96 k) :=
+  fun _ _ k => (volume : Measure (NativeMarkSource 96 k))
+
+abbrev constMarkBody {L₀ : Type*} (H₀ : L₀ → Type*) :
+    ∀ i, H₀ i → ∀ k, Set (NativeMarkSource 96 k) :=
+  fun _ _ k => nativeSamplingUnitBall k
+
+abbrev constRadialLaw {L₀ : Type*} (H₀ : L₀ → Type*) :
+    ∀ i, H₀ i → ∀ k, Measure (NativeMarkSource 96 k) :=
+  fun _ => nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k)))
+
+abbrev constRadialBody {L₀ : Type*} (H₀ : L₀ → Type*) :
+    ∀ i, H₀ i → ∀ k, Set (NativeMarkSource 96 k) :=
+  fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)
 
 section FixedSiteMomentPacket
 
 variable (R₀:∀xm:M,OriginalSpatialSiteRoom (h:=h) (Hh:=H (owner xm)) site (owner xm) tensor metric
-    (fun _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ k=>nativeSamplingUnitBall k) r xm)
-    (E₁:ReachedGaussianPartition (H:=H)
-      (law:=fun _ _ k=>(volume:Measure (NativeMarkSource 96 k)))
-      (body:=fun _ _ k=>nativeSamplingUnitBall k) R₀)
+    (constMarkLaw H (owner xm)) (constMarkBody H (owner xm)) r xm)
+    (E₁:ReachedGaussianPartition R₀)
 
 /-- The selected polynomial rule is an atom table for precisely the Haar law used by
 the original Gaussian sheet, including its total mass. -/
@@ -699,7 +726,7 @@ private theorem incident_quartic_stratum_tests {Key : Type*} [Fintype Key]
 /-- Joint avoidance on the independent raw strata. A test may read the same raw point
 more than once. Only its distinct labels enter the dependency graph. -/
 theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
-    (Θ : Key → Type*) [∀ a, MeasurableSpace (Θ a)]
+    (Θ : Key → Type*) [mΘ : ∀ a, MeasurableSpace (Θ a)]
     (law : ∀ a, Measure (Θ a)) [∀ a, IsProbabilityMeasure (law a)]
     (tests : Finset (QuarticStratumTest Key)) (zone : Key → Finset Key)
     (within : ∀ e ∈ tests, ∀ j k, e.2 k ∈ zone (e.2 j))
@@ -715,7 +742,7 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
   let Ω := (a : Key) → Θ a
   let mu := Measure.pi law
   let source (a : Key) : MeasurableSpace Ω :=
-    MeasurableSpace.comap (fun ω₀ : Ω => ω₀ a) inferInstance
+    MeasurableSpace.comap (fun ω₀ : Ω => ω₀ a) (mΘ a)
   let leaves := @quarticStratumLeaves Key
   let hits (a : Key) := tests.filter (fun e => a ∈ leaves e)
   let A (e : QuarticStratumTest Key) : Set Ω := {ω₀ | (fun j => ω₀ (e.2 j)) ∈ bad e}
@@ -729,9 +756,10 @@ theorem quartic_stratum_joint_avoidance {Key : Type*} [Fintype Key]
       MeasurableSet[⨆ a ∈ (leaves e : Set Key), source a] (A e) := by
     let Z := ⨆ a ∈ (leaves e : Set Key), source a
     have single (a : Key) (ha : a ∈ leaves e) :
-        @Measurable Ω (Θ a) Z inferInstance (fun ω₀ => ω₀ a) :=
+        @Measurable Ω (Θ a) Z (mΘ a) (fun ω₀ => ω₀ a) :=
       measurable_iff_comap_le.mpr (le_iSup₂_of_le a ha le_rfl)
-    have tuple : @Measurable Ω ((j : Fin 4) → Θ (e.2 j)) Z inferInstance
+    have tuple : @Measurable Ω ((j : Fin 4) → Θ (e.2 j)) Z
+        (@MeasurableSpace.pi (Fin 4) (fun j => Θ (e.2 j)) (fun j => mΘ (e.2 j)))
         (fun ω₀ j => ω₀ (e.2 j)) :=
       measurable_pi_iff.mpr (fun j => single _ (Finset.mem_image_of_mem _ (Finset.mem_univ j)))
     exact tuple (meas e he)
@@ -785,9 +813,9 @@ theorem ReachedGaussianPartition.joint_fixed_moment_grids [DecidableEq L]
     let Sites:=fun t:Fin 2=>Σi:↥E₁.labels,E₁.chargedGridIndex R₀ i (step t)
     let Bank:=fun t:Fin 2=>Σi:↥E₁.labels,E₁.chargedGridIndex R₀ i (step t) × Fin slots
     let Key:=Σt:Fin 2,Bank t
-    let Θ:=fun (a:Key)=>nativeMomentBody (R₀ a.2.1.val).packet.arity
+    let Θ:=fun (a:Key)=>↥(nativeMomentBody (R₀ a.2.1.val).packet.arity)
     let roomCap:=materialClusterRoomPrice (n:=n) M L
-    ∃ windows:∀a:Key,Set (Θ a),
+    ∃ windows:∀a:Key,Set (nativeMomentBody (R₀ a.2.1.val).packet.arity),
       (∀a,IsOpen (windows a) ∧ 0 < nativeMomentHaar (R₀ a.2.1.val).packet.arity (windows a) ∧
         ENNReal.ofReal rejection<nativeMomentHaar (R₀ a.2.1.val).packet.arity (windows a)) ∧
       (∀a,IsProbabilityMeasure (nativeMomentStratumLaw (R₀ a.2.1.val).packet.arity (windows a))) ∧
@@ -813,7 +841,7 @@ theorem ReachedGaussianPartition.joint_fixed_moment_grids [DecidableEq L]
   intro Sites Bank Key Θ roomCap
   have grid:=E₁.enlarged_cluster_grid_count R₀
   choose U opened reject correct using strata
-  let windows (a:Key):Set (Θ a):=U a.2.1 a.2.2.2
+  let windows (a:Key):Set (nativeMomentBody (R₀ a.2.1.val).packet.arity):=U a.2.1 a.2.2.2
   have win (a:Key):IsOpen (windows a) ∧
       0<nativeMomentHaar (R₀ a.2.1.val).packet.arity (windows a) ∧
       ENNReal.ofReal rejection<nativeMomentHaar (R₀ a.2.1.val).packet.arity (windows a) := by
