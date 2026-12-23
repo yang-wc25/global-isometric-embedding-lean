@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeElectionFixedFlightInstallation
+import CriticalEmbedding.Coefficients.NativeElectionContinuousStages
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Feedback.RecordedPacketContinuation
 import CriticalEmbedding.Endpoint.ManifoldCases

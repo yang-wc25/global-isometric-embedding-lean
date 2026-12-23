@@ -1,4 +1,6 @@
-import CriticalEmbedding.Feedback.Neon2MainBandRoomPack
+import CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+import CriticalEmbedding.Feedback.Neon2MainBandUniformPrices
+import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 
 noncomputable section
 
@@ -38,9 +40,7 @@ open CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 open CriticalEmbedding.Feedback.Neon2MainRoomGeometryJets
 open CriticalEmbedding.Feedback.Neon2MainRoomHistoryJets
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
-open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
-open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
@@ -55,6 +55,24 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 section GenericBandExecutor
 
 universe uM uL
+
+lemma physicalSourceRowGeometry_mono_order {n q : ℕ} {S : Type*}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {μ : ℝ} {G : E n → E (criticalDim n)}
+    {frame : E n → E q →L[ℝ] E (criticalDim n)} {strength : E n → E q →L[ℝ] E q}
+    {Ω Z : Set (E n)} {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N₁ N₂ : ℕ} (hLe : N₁ ≤ N₂)
+    (h : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N₂ cG G₀ R₀ R_B F₀ E₀) :
+    PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N₁ cG G₀ R₀ R_B F₀ E₀ :=
+  { h with
+    position := fun i hi => h.position i (hi.trans hLe)
+    rows := fun d h1 h2 => h.rows d h1 (h2.trans hLe)
+    frameJets := fun d hd => h.frameJets d (hd.trans hLe) }
+
+lemma forcingJet_mono_order {X V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N₁ N₂ : ℕ} (hLe : N₁ ≤ N₂) {w : Pos} {Ω Z : Set X} {f : X → V} {B : ℝ}
+    (h : ForcingJet N₂ w Ω Z f B) : ForcingJet N₁ w Ω Z f B :=
+  ⟨h.smooth, h.budget.1, h.budget.2.1, fun k hk => h.budget.2.2 k (hk.trans hLe)⟩
 
 /-- **Generic Single-Band Transport Executor (`execute_transport_band_on_partition`)**:
 Invoked verbatim for BOTH Band 0 (`site` on `site.demand`, `w = t / 128`, `d = d₀`) and Band 1
@@ -989,7 +1007,7 @@ end GenericBandExecutor
 #print axioms room_outerWave_hermitian_diff_sum_jet
 #print axioms exists_uniform_angDim_transport_prices
 #print axioms room_base_sourcePrices_and_shapeSource
-#print axioms band_room_pack_of_uniform_prices
+
 #print axioms execute_transport_band_on_partition
 
 end CriticalEmbedding.Feedback.Neon2MainBandExecution
