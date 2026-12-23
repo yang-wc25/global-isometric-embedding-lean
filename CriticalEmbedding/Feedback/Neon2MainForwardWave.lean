@@ -61,6 +61,8 @@ open scoped BigOperators Classical ContDiff Topology NNReal RealInnerProductSpac
 
 namespace CriticalEmbedding.Feedback.Neon2MainForwardWave
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 private lemma eucl_sum_apply {𝕜 I α : Type*} [RCLike 𝕜] [Fintype I]
     (s : Finset α) (f : α → EuclideanSpace 𝕜 I) (i : I) :
     (∑ a ∈ s, f a) i = ∑ a ∈ s, f a i := by
@@ -576,6 +578,7 @@ theorem exists_exact_outer_fixedGaussianMaterial
   change incrementsCoordinateMetricVariation «G» T x u w = _ at hCut
   change incrementsCoordinateMetricVariation «G» (fun y => θ y • V false y - T y) x u w = _ at hAnn
   rw [hProjG, hNatRe, hSplit, hCut, hAnn, map_sub]
+  dsimp only [C, V, primaryMetricVariation]
   field_simp [hm.ne']
   ring
 
@@ -893,15 +896,16 @@ theorem universal_marked_material_buffer_jet_price_of_raw
         _ = (n : ℝ) * (M_fs * B_cov) := by simp [nsmul_eq_mul]
     have hLin : ForcingJet N b O O (fun x => normalSynthesisMap j μ «G» frame strength x cov_tot)
         ((n : ℝ) * (M_fs * B_cov) * E₀) := by
+      let ev : (StrongDual ℝ S →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y cov_tot
       have hEvSm : ContDiffOn ℝ ∞ (fun x => normalSynthesisMap j μ «G» frame strength x cov_tot) O :=
-        (ContinuousLinearMap.apply ℝ Y cov_tot).contDiff.comp_contDiffOn hSyn.smooth
+        ev.contDiff.comp_contDiffOn hSyn.smooth
       refine ⟨hEvSm, hEvSm.of_le (by simp), by positivity, fun m hm x hx => ?_⟩
       have hCdiff : ContDiffAt ℝ m (normalSynthesisMap j μ «G» frame strength) x :=
         (hSyn.smooth.contDiffAt (opO.mem_nhds hx)).of_le (by simp)
       have hOp : ‖iteratedFDeriv ℝ m (fun y => normalSynthesisMap j μ «G» frame strength y cov_tot) x‖ ≤
           ‖cov_tot‖ * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖ := by
-        have h1 := ((ContinuousLinearMap.apply ℝ Y cov_tot).norm_iteratedFDeriv_comp_left hCdiff le_rfl)
-        have hEvLe : ‖ContinuousLinearMap.apply ℝ Y cov_tot‖ ≤ ‖cov_tot‖ :=
+        have h1 := ev.norm_iteratedFDeriv_comp_left hCdiff le_rfl
+        have hEvLe : ‖ev‖ ≤ ‖cov_tot‖ :=
           ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg cov_tot) fun T =>
             (T.le_opNorm cov_tot).trans_eq (mul_comm _ _)
         exact h1.trans (mul_le_mul_of_nonneg_right hEvLe (norm_nonneg _))
@@ -917,9 +921,20 @@ theorem universal_marked_material_buffer_jet_price_of_raw
         (boundedMomentExponent cap t) (primaryQuadrature ri) x, if_neg hs2]
       change normalSynthesisMap j μ «G» frame strength x _ = normalSynthesisMap j μ «G» frame strength x cov_tot
       congr 1; ext w
-      simp only [cov_tot, ContinuousLinearMap.coe_sum', Finset.sum_apply, phi_cov,
-        LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
-        LinearMap.restrictScalars_apply, MvPolynomial.lcoeff_apply, roomRebaseLinear, hColVal, hHq]
+      have hCovEval : cov_tot w = ∑ i : Fin n,
+          (primaryQuadrature ri) ((rebasePolynomial (D₀ + 1) (normalizedPhysicalMatrix (H p))
+            (roomLowerStressRead j (H p) (ξ p) (fun l => if l = i then col p i else 0) s w)).coeff
+            (boundedMomentExponent cap t)) := by
+        dsimp only [cov_tot]
+        rw [ContinuousLinearMap.coe_sum', Finset.sum_apply]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        dsimp only [phi_cov]
+        simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk,
+          AddHom.coe_mk, LinearMap.restrictScalars_apply, MvPolynomial.lcoeff_apply, roomRebaseLinear,
+          hColVal i, hHq]
+      rw [hCovEval]
+      change (primaryQuadrature ri) ((rebasePolynomial (D₀ + 1) (normalizedPhysicalMatrix (H p))
+          (roomLowerStressRead j (H p) (ξ p) (col p) s w)).coeff (boundedMomentExponent cap t)) = _
       have hLinSum : roomLowerStressRead j (H p) (ξ p) (col p) s w =
           ∑ i : Fin n, roomLowerStressRead j (H p) (ξ p) (fun l => if l = i then col p i else 0) s w := by
         let T₀ := physicalStressArrays j (fun _ : X => (0 : Y)) (fun _ (_ : Unit) => w) (ξ p)
@@ -1331,19 +1346,18 @@ theorem exists_outer_minus_taylor_envelope_jet
         rw [hTermEval false false, hTermEval true true, hTermEval false true, hTermEval true false]
         let z₁ : ℂ := Complex.exp (((GaussianPrimary.phase (ξ p) (z p) x / (d : ℝ) ^ 2 : ℝ) : ℂ) * Complex.I) * slowK t w
         let z₂ : ℂ := (remV u t false w a : ℂ) + Complex.I * (remV u t true w a : ℂ)
-        change (((((d : ℝ) ^ 2 * mass' u) * (z₁.re * z₂.re) - ((d : ℝ) ^ 2 * mass' u) * (z₁.im * z₂.im)) : ℝ) : ℂ) +
-            Complex.I * (((((d : ℝ) ^ 2 * mass' u) * (z₁.re * z₂.im) + ((d : ℝ) ^ 2 * mass' u) * (z₁.im * z₂.re)) : ℝ) : ℂ) =
+        change (((((d : ℝ) ^ 2 * mass' u) * (z₁.re * remV u t false w a) : ℝ) : ℂ) -
+            ((((d : ℝ) ^ 2 * mass' u) * (z₁.im * remV u t true w a) : ℝ) : ℂ)) +
+            Complex.I * (((((d : ℝ) ^ 2 * mass' u) * (z₁.re * remV u t true w a) : ℝ) : ℂ) +
+              ((((d : ℝ) ^ 2 * mass' u) * (z₁.im * remV u t false w a) : ℝ) : ℂ)) =
           (Complex.exp (((GaussianPrimary.phase (ξ p) (z p) x / (d : ℝ) ^ 2 : ℝ) : ℂ) * Complex.I) * ((d : ℝ) ^ 2 : ℂ)) *
             (((mass' u : ℂ) * slowK t w) * z₂)
-        have hZ12 : ((((z₁.re * z₂.re - z₁.im * z₂.im : ℝ) : ℂ) + Complex.I * ((z₁.re * z₂.im + z₁.im * z₂.re : ℝ) : ℂ))) =
-            z₁ * z₂ := by
-          apply Complex.ext <;> simp [Complex.mul_re, Complex.mul_im]
-        calc
-          _ = (((d : ℝ) ^ 2 * mass' u : ℝ) : ℂ) *
-                (((z₁.re * z₂.re - z₁.im * z₂.im : ℝ) : ℂ) + Complex.I * ((z₁.re * z₂.im + z₁.im * z₂.re : ℝ) : ℂ)) := by
-              push_cast; ring
-          _ = (((d : ℝ) ^ 2 * mass' u : ℝ) : ℂ) * (z₁ * z₂) := by rw [hZ12]
-          _ = _ := by dsimp only [z₁]; push_cast; ring
+        have hEq1 : (Complex.exp (((GaussianPrimary.phase (ξ p) (z p) x / (d : ℝ) ^ 2 : ℝ) : ℂ) * Complex.I) * ((d : ℝ) ^ 2 : ℂ)) *
+            (((mass' u : ℂ) * slowK t w) * z₂) = (((d : ℝ) ^ 2 * mass' u : ℝ) : ℂ) * (z₁ * z₂) := by
+          dsimp only [z₁]; push_cast; ring
+        rw [hEq1]
+        apply Complex.ext <;> simp only [z₂, Complex.add_re, Complex.sub_re, Complex.mul_re, Complex.ofReal_re,
+          Complex.ofReal_im, Complex.I_re, Complex.I_im, Complex.add_im, Complex.sub_im, Complex.mul_im] <;> ring
       ext a
       have hP := hPairEq a
       cases im
@@ -1660,7 +1674,8 @@ theorem outerWave_hermitian_diff_jet
       inner ℝ (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₁)
         (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₂)) = 0
     rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
-    simp only [ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply, inner_zero_left, add_zero, mul_zero]
+    simp only [mfderiv_const, ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply,
+      inner_zero_left, add_zero, mul_zero]
   have hSupp : closure {x : M | ΔH x ≠ 0} ⊆ B.chart.symm '' B.body := by
     refine closure_minimal ?_ B.closedBody
     intro x hx
