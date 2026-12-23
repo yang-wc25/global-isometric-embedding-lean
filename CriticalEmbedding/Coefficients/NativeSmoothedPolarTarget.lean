@@ -328,7 +328,8 @@ theorem funded_smoothed_shape_on_state (a : M) (centers : «ι»→Model) (start
   have useRoom := early centers terminalWidth small αt μpos μone Fout state.position smooth state.smooth
     metric.relative (low.trans guarded) (blocks.block stage).grade β bufferOK.1 bufferOK.2.2 demand i V op obs
     baseJets (terminalCarrierFrame w frame) (terminalHeldStrength frame w.C) columnsAt
-  intro _ w₁ V₁ working localFrame width' nativeSlope demand' G' pair Fbar f₀ fbar moved shape model y hy target inside
+  -- OriginalSmoothedShapeAt reduces to the four binders below.
+  intro y hy target inside
   have reached := jetAt y hy
   have claim := useRoom y hy reached.1 target (reached.2.2.2 target inside).le
   -- Only the smoothed position enters this jet. Transport the assertion
