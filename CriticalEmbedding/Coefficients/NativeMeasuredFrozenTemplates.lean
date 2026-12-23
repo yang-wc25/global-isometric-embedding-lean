@@ -289,7 +289,7 @@ theorem FiniteGaussianChartRooms.original_signed_sampling_radius
 
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -371,13 +371,13 @@ theorem original_complete_first_pair_price_at (basis₀ : Basis (Fin n) ℝ Mode
     (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
     (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h))
     (K₁:ℝ)
-    (bought : ∀ (trm:Scale) (i:«ι») (x:M),x∈originalCutoffBody atlas chart i →
+    (bought : ∀ (trm:FiniteInstallationFamily.Scale) (i:«ι») (x:M),x∈originalCutoffBody atlas chart i →
       ∀ (t:ℝ) (frame:CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x),
         let w := ((extChartAt IM (chart i)) x,angleMark trm x,t)
         let T := completeObservationMap names (Nrm x) frame
         ‖T.comp ((nominalShape basis₀ (chart i)) w)‖≤K₁ ∧
         ‖((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) T).comp ((nominalJet basis₀ (chart i)) w)‖≤K₁) :
-    ∀ (trm:Scale) (a:M),let i:=rooms.chart a
+    ∀ (trm:FiniteInstallationFamily.Scale) (a:M),let i:=rooms.chart a
       ∀ (center y:Model),let point:=center+(trm:ℝ) • y
       point∈roomBase a →
       ‖(originalModel₀ trm i a center) y‖≤K₁ ∧ ‖originalFast₀ trm basis₀ (chart i) a center y‖≤K₁ := by
@@ -423,7 +423,7 @@ theorem original_complete_first_pair_price (basis₀ : Basis (Fin n) ℝ Model)
     (rot : OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
     (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h)) (hsf : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
     (hds : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h)) (hw : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight h)) :
-    ∃ K₁>0,∀ (trm:Scale) (a:M),let i:=rooms.chart a
+    ∃ K₁>0,∀ (trm:FiniteInstallationFamily.Scale) (a:M),let i:=rooms.chart a
       ∀ (center y:Model),let point:=center+(trm:ℝ) • y
       point∈roomBase a →
       ‖(originalModel₀ trm i a center) y‖≤K₁ ∧ ‖originalFast₀ trm basis₀ (chart i) a center y‖≤K₁ := by
@@ -485,7 +485,7 @@ theorem original_reference_cell_on_terminal_jet
        (completeObservationMap names (Nrm (base w)) (seeds.basis a (base w)))).comp (angular w.1)) at pair
   apply room.serves_late_jet tensor metric coords (fun z => packet z.1) (fun z => angular z.1)
     Prod.snd (fun _ => sg) law support r paidRoom w hit names (seeds.basis a (base w)) shape deriv
-  rw [←pair]
+  rw [pair] at «near»
   exact «near»
 
 include hh rawSmooth in
@@ -533,7 +533,7 @@ theorem original_reference_cell_on_terminal_jet_near
        (completeObservationMap names (Nrm (base w)) (seeds.basis a (base w)))).comp (angular w.1)) at pair
   apply room.servesNear_late_jet tensor metric coords (fun z => packet z.1) (fun z => angular z.1)
     Prod.snd (fun _ => sg) law support r paidRoom w hit names (seeds.basis a (base w)) shape deriv v stressNear
-  rw [←pair]
+  rw [pair] at «near»
   exact «near»
 
 local notation "materialBody" chart:arg i:arg => originalCutoffBody atlas chart i
@@ -773,20 +773,22 @@ theorem OriginalTerminalTemplates.Address.open_box (a:book.Address i side)
   have first := (N.rowSmooth.fderiv_of_isOpen N.openDomain (m:=∞) (by simp)).contDiffAt
     (N.openDomain.mem_nhds inside)
   have «near» : ∀ᶠ z in 𝓝 y,z∈N.domain ∧ jet z∈Metric.ball nominal r :=
-    (N.openDomain.mem_nhds inside).inter ((smooth.continuousAt.prodMk first.continuousAt)
+    Filter.inter_mem (N.openDomain.mem_nhds inside) ((smooth.continuousAt.prodMk first.continuousAt)
       (Metric.isOpen_ball.mem_nhds nearJet))
   obtain ⟨b₁,bpos,sub⟩ := Metric.mem_nhds_iff.mp «near»
   let d := min b₁ (r-‖v-a.mark.2‖)
   have hd : 0<d := lt_min bpos (sub_pos.mpr nearStress)
   have paid := (T.paid a.center).2.2.2.2.2.2 z₀ a.selected (stemₗ a)
-    (by simpa using T.positive.le)
+    (by
+      change _root_.Dist.dist (stemₗ a) (stemₗ a) ≤ r
+      simpa only [dist_self] using T.positive.le)
   have within : Metric.ball y d⊆Metric.ball y b₁ := Metric.ball_subset_ball (min_le_left _ _)
   refine ⟨d,hd,fun _ hz=>(sub (within hz)).1,?_⟩
   intro z hz sample
   have clos := max_lt_iff.mp (show max (_root_.Dist.dist (N.row z) nominal.1)
     (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)<r from (sub (within hz)).2)
   have test := paid (N.row z) (by simpa only [dist_eq_norm] using clos.1.le)
-    (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using clos.2.le)
+    (fderiv ℝ N.row z) (by exact (dist_eq_norm _ _).ge.trans clos.2.le)
   have applyTest (q:Fibre) (hq:‖q-a.mark.2‖≤r) :=
     test q (by
       change ‖q-(a.room.val.stress (shapeₗ i) Prod.snd T.null a.mark:Fibre)‖≤r
@@ -842,8 +844,9 @@ theorem OriginalTerminalTemplates.reached_box_with_frame
     rw [hC,hJ,←equation]
     exact «near»)
   refine ⟨addr,selected,?_,d,paid⟩
-  unfold OriginalTerminalTemplates.Address.readsFrame
-  simpa only [selected] using And.intro hC hJ
+  dsimp only [OriginalTerminalTemplates.Address.readsFrame]
+  rw [selected]
+  exact ⟨hC,hJ⟩
 
 include hh rawSmooth in
 /-- Forget the two explicit operator identities while keeping the same address and box. -/
@@ -946,7 +949,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_box_on_ball (l:anchors.Label i 
     (_root_.Dist.dist (N.row z) (outputOrbitShape (l.1.val.shape (shapeₗ i)) live.val))
     (_root_.Dist.dist (fderiv ℝ N.row z) (outputOrbitJet (l.1.val.jet (jetₗ i)) live.val))≤r from «near» z hz)
   have test := paid (N.row z) (by simpa only [dist_eq_norm] using clos.1)
-    (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using clos.2)
+    (fderiv ℝ N.row z) (by exact (dist_eq_norm _ _).ge.trans clos.2)
   have read (q:Fibre) (hq:‖q-live.val.1.2‖≤r) :=
     test q (by
       change ‖q-(l.1.val.stress (shapeₗ i) Prod.snd T.null live.val.1:Fibre)‖≤r
@@ -977,7 +980,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_open_box (l:anchors.Label i sid
   have first := (N.rowSmooth.fderiv_of_isOpen N.openDomain (m:=∞) (by simp)).contDiffAt
     (N.openDomain.mem_nhds atN)
   have close : ∀ᶠ z in 𝓝 y,z∈N.domain ∧ jet z∈Metric.ball nominal r :=
-    (N.openDomain.mem_nhds atN).inter
+    Filter.inter_mem (N.openDomain.mem_nhds atN)
       ((sm.continuousAt.prodMk first.continuousAt) (Metric.isOpen_ball.mem_nhds nearJet))
   obtain ⟨h,hpos,within⟩ := Metric.mem_nhds_iff.mp close
   let t := min h (r-‖v-z₀.val.1.2‖)
@@ -991,7 +994,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_open_box (l:anchors.Label i sid
   have «near» := max_lt_iff.mp (show max (_root_.Dist.dist (N.row z) nominal.1)
     (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)<r from (within (sub hz)).2)
   have test := gate (N.row z) (by simpa only [dist_eq_norm] using «near».1.le)
-    (fderiv ℝ N.row z) (by simpa only [dist_eq_norm] using «near».2.le)
+    (fderiv ℝ N.row z) (by exact (dist_eq_norm _ _).ge.trans «near».2.le)
   have read (q:Fibre) (hq:‖q-z₀.val.1.2‖≤r) :=
     test q (by
       change ‖q-(l.1.val.stress (shapeₗ i) Prod.snd T.null z₀.val.1:Fibre)‖≤r
@@ -1059,12 +1062,12 @@ theorem OriginalTerminalTemplates.Anchors.reached_hit
   have identity : (outputOrbitShape (l.1.val.shape (shapeₗ i)) z₀.val,
       outputOrbitJet (l.1.val.jet (jetₗ i)) z₀.val)=realPair adr.mark :=
     Prod.ext carried.1 carried.2
-  have matches := identity.trans ((congrArg realPair atOld).trans model.symm)
+  have samePair := identity.trans ((congrArg realPair atOld).trans model.symm)
   have close : ‖v-z₀.val.1.2‖<r := by
     change ‖v-adr.mark.2‖<r
     rw [atOld]
     exact stressNear
-  obtain ⟨t,box⟩ := anchors.frozen_open_box l z₀ mem N y atN v close (by rw [matches]; exact «near»)
+  obtain ⟨t,box⟩ := anchors.frozen_open_box l z₀ mem N y atN v close (by rw [samePair]; exact «near»)
   exact ⟨l,z₀,mem,⟨carried,old,unit,ker,atOld,stressNear⟩,t,box⟩
 
 end FixedIndexedStems
