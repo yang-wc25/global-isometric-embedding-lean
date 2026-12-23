@@ -201,8 +201,22 @@ theorem twoPartition_visible_radial_cell_words
         let waves := twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later
         let installed := site.withMaterialPhases (twoPartitionPhaseRegister src₀ phase₁ other) waves
         ∃ (cover₀ : MixedPrimaryCover installed U₀) (cover₁ : MixedPrimaryCover installed P₀),
-          E₀.ChargedBufferedLayout R₀ cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ ∧
-          E₁.ChargedBufferedLayout R₁ cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ ∧
+          ReachedGaussianPartition.ChargedBufferedLayout (H := H₀) (owner := owner₀)
+            (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+            R₀ E₀ cover₀ src₀
+            (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := owner₀)
+              (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+              (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+              R₀ E₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ ∧
+          ReachedGaussianPartition.ChargedBufferedLayout (H := H₁) (owner := owner₁)
+            (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+            R₁ E₁ cover₁ src₁
+            (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := owner₁)
+              (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+              (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+              R₁ E₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ ∧
           (∀ a, cover₀.body a ⊆ Metric.closedBall (src₀ a).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / h₀ ^ par.β)))) ∧
           (∀ k, cover₁.body k ⊆ Metric.closedBall (src₁ k).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / h₀ ^ par.β)))) ∧
           (∀ a, (src₀ a).center = centers (.inl (ticket₀.symm a)) ∧ ‖(src₀ a).frequency‖ ≤ value₀) ∧
@@ -240,7 +254,10 @@ theorem twoPartition_visible_radial_cell_words
   intro packets₀ packets₁ other later index₀ index₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁ room₀ room₁
     ticket₀ ticket₁ encode
   have hvel₀ :=
-    E₀.charged_sitewise_native_velocities_with_center_radius R₀ order₀ p₀ N₀ sheets₀ slots₀ C₀ par
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₀) (owner := owner₀)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+      R₀ E₀ order₀ p₀ N₀ sheets₀ slots₀ C₀ par
       (Or.inl rfl) small step₀ spacing₀ w₀ within₀ bumps₀ siteSmall sheetBound₀ cut₀ rate₀ value₀ pos₀
       early₀ admitted₀ atoms₀ (fun _ _ => le_rfl) other later
   refine Exists.elim hvel₀ fun rawCov₀ h0a => Exists.elim h0a.2.2 fun src₀ h0b => ?_
@@ -248,7 +265,10 @@ theorem twoPartition_visible_radial_cell_words
   have smallBody₀ := h0b.2.1
   have rows₀ := h0b.2.2
   have hvel₁ :=
-    E₁.charged_sitewise_native_velocities_with_center_radius R₁ order₁ p₁ N₁ sheets₁ slots₁ C₁ par
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₁) (owner := owner₁)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+      R₁ E₁ order₁ p₁ N₁ sheets₁ slots₁ C₁ par
       (Or.inr rfl) small step₁ spacing₁ w₁ within₁ bumps₁ siteSmall sheetBound₁ cut₁ rate₁ value₁ pos₁
       early₁ admitted₁ atoms₁ (fun _ _ => le_rfl) other later
   refine Exists.elim hvel₁ fun rawCov₁ h1a => Exists.elim h1a.2.2 fun src₁ h1b => ?_

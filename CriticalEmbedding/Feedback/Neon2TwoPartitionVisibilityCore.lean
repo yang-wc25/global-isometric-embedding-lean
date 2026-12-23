@@ -189,8 +189,22 @@ theorem twoPartition_visible_radial_cell_words_of_covers
         let waves := twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later
         let installed := site.withMaterialPhases (twoPartitionPhaseRegister src₀ phase₁ other) waves
         ∀ (cover₀ : MixedPrimaryCover installed U₀) (cover₁ : MixedPrimaryCover installed P₀),
-          E₀.ChargedBufferedLayout R₀ cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ →
-          E₁.ChargedBufferedLayout R₁ cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ →
+          ReachedGaussianPartition.ChargedBufferedLayout (H := H₀) (owner := owner₀)
+            (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+            R₀ E₀ cover₀ src₀
+            (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := owner₀)
+              (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+              (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+              R₀ E₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ →
+          ReachedGaussianPartition.ChargedBufferedLayout (H := H₁) (owner := owner₁)
+            (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+            R₁ E₁ cover₁ src₁
+            (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := owner₁)
+              (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+              (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+              R₁ E₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ →
           (∀ a, cover₀.body a ⊆ Metric.closedBall (src₀ a).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / h₀ ^ par.β)))) →
           (∀ k, cover₁.body k ⊆ Metric.closedBall (src₁ k).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / h₀ ^ par.β)))) →
           (∀ a, (src₀ a).center = centers (.inl (ticket₀.symm a))) →
@@ -301,13 +315,25 @@ theorem twoPartition_visible_radial_cell_words_of_covers
         simpa only [Equiv.symm_apply_apply] using hCenter₀ (ticket₀ a₀)
       have hroomEq : room₀ (ticket₀ a₀) = a₀.1 := by
         simp only [room₀, ticket₀, Equiv.coe_fn_mk, Equiv.symm_apply_apply]
-      have hLat := twoPartition_left_enlarged_lattice_letter_at R₀ E₀ (twoPartitionPhaseRegister src₀ phase₁ other) waves
-        cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
+      have hLat := twoPartition_left_enlarged_lattice_letter_at (Hh := H₀) (owner₀ := owner₀)
+        (laws := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (bodies := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+        R₀ E₀ (twoPartitionPhaseRegister src₀ phase₁ other) waves
+        cover₀ src₀
+        (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := owner₀)
+          (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+          (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+          R₀ E₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
         w₀ bumps₀ wide₀ δ A hA compare carried origins b o idx R_hit base.2.2.1 hMesh
         (ticket₀ a₀) hhit active observation z (Metric.mem_closedBall_self (materialGridRadius_pos n b).le)
         (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / h₀ ^ par.β)))
         (smallBody₀ (ticket₀ a₀))
-        (by rw [(layout₀.1 (ticket₀ a₀)).2.2.1]; exact E₀.charged_grid_phase_center_mem R₀ order₀ step₀ (d₀ : ℝ) atoms₀ (ticket₀ a₀))
+        (by
+          rw [(layout₀.1 (ticket₀ a₀)).2.2.1]
+          exact ReachedGaussianPartition.charged_grid_phase_center_mem (H := H₀) (owner := owner₀)
+            (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k))
+            R₀ E₀ order₀ step₀ (d₀ : ℝ) atoms₀ (ticket₀ a₀))
       rw [hroomEq, hce] at hLat
       exact hLat
     | inr a₁ =>
@@ -316,13 +342,25 @@ theorem twoPartition_visible_radial_cell_words_of_covers
         simpa only [Equiv.symm_apply_apply] using hCenter₁ (ticket₁ a₁)
       have hroomEq : room₁ (ticket₁ a₁) = a₁.1 := by
         simp only [room₁, ticket₁, Equiv.coe_fn_mk, Equiv.symm_apply_apply]
-      have hLat := twoPartition_right_lattice_letter_at R₁ E₁ (twoPartitionPhaseRegister src₀ phase₁ other) waves
-        cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
+      have hLat := twoPartition_right_lattice_letter_at (Hh := H₁) (owner₁ := owner₁)
+        (laws := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (bodies := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+        R₁ E₁ (twoPartitionPhaseRegister src₀ phase₁ other) waves
+        cover₁ src₁
+        (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := owner₁)
+          (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+          (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+          R₁ E₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
         w₀ w₁ hwLe bumps₁ coarseWin₁ δ A hA compare carried origins b o idx R_hit base.2.2.1 hMesh
         (ticket₁ a₁) hhit active observation z (Metric.mem_closedBall_self (materialGridRadius_pos n b).le)
         (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / h₀ ^ par.β)))
         (smallBody₁ (ticket₁ a₁))
-        (by rw [(layout₁.1 (ticket₁ a₁)).2.2.1]; exact E₁.charged_grid_phase_center_mem R₁ order₁ step₁ (d₁ : ℝ) atoms₁ (ticket₁ a₁))
+        (by
+          rw [(layout₁.1 (ticket₁ a₁)).2.2.1]
+          exact ReachedGaussianPartition.charged_grid_phase_center_mem (H := H₁) (owner := owner₁)
+            (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k))
+            R₁ E₁ order₁ step₁ (d₁ : ℝ) atoms₁ (ticket₁ a₁))
       rw [hroomEq, hce] at hLat
       exact hLat
   let bandOf : Node → ℝ := Sum.elim (fun _ => e) (fun _ => e + 2 * par.β)
