@@ -9,6 +9,7 @@ import CriticalEmbedding.Coefficients.NativeMeasuredNormalCalibration
 noncomputable section
 
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
@@ -422,11 +423,31 @@ theorem reached_polar_normal_frame_two_sided (a:M) (centers:«ι»→Model) (sta
   have atY : N.frame y=H.starProjection.comp (actual y) := by
     rw [frames]
     simp only [H,sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id]
+    rfl
   have same : N.frame y=actual y := by
     rw [atY]
-    ext v
+    apply ContinuousLinearMap.ext
+    intro v
     exact Submodule.starProjection_eq_self_iff.mpr (inH v)
-  have inj : Injective (actual y) := same ▸ physical_mean_frame_injective (N:=N) (hy:=yN)
+  have injN : Injective (N.frame y) := by
+    apply (injective_iff_map_eq_zero _).mpr
+    intro v hv
+    let l := InnerProductSpace.toDual ℝ ObsOut v
+    let p := (l.comp (N.row y)).toLinearMap.comp N.stress.symm.toLinearMap
+    have eq : p.comp (symmetricSquareQuotient Model) = 0 := by
+      apply TensorProduct.ext'
+      intro a₀ b₀
+      change inner ℝ v (N.row y (N.stress.symm (symmetricSquareProduct Model a₀ b₀))) = 0
+      rw [N.shape y yN,real_inner_smul_right,(N.frame y).adjoint_inner_right,hv,inner_zero_left,mul_zero]
+    have vanish (w₀ : SymmetricSquare Model) : p w₀ = 0 := by
+      induction w₀ using Submodule.Quotient.induction_on with
+      | _ t => exact DFunLike.congr_fun eq t
+    obtain ⟨t,ht⟩ := N.onto y yN v
+    have val := vanish (N.stress t)
+    change inner ℝ v (N.row y (N.stress.symm (N.stress t))) = 0 at val
+    rw [N.stress.symm_apply_apply,ht] at val
+    exact (inner_self_eq_zero (𝕜:=ℝ)).mp val
+  have inj : Injective (actual y) := same ▸ injN
   obtain ⟨strengthEq,one,old⟩ := paid
   obtain ⟨image,cut,mid⟩ := old y yV
   have bound := terminal_frame_from_funded_normals w frame f₀ f₁ y one image cut mid inj

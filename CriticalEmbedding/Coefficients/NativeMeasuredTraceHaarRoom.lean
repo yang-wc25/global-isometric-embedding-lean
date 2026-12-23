@@ -6,6 +6,7 @@ import CriticalEmbedding.Coefficients.NativeMeasuredFixedHaarColumns
 noncomputable section
 
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
