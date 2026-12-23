@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
 import CriticalEmbedding.Feedback.Neon2MainBandUniformPrices
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 
 noncomputable section
@@ -36,6 +37,8 @@ open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
 open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
+open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
+open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 open CriticalEmbedding.Feedback.Neon2MainRoomGeometryJets
@@ -45,7 +48,31 @@ open CriticalEmbedding.Feedback.Neon2MainForwardWave
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private abbrev bandMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev bandMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] bandMapNorm bandMapSpace
+
+private abbrev bandFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bandFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] bandFormNorm bandFormSpace
+
+private abbrev bandStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2400] bandStressReaderNorm
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
@@ -69,9 +96,9 @@ lemma physicalSourceRowGeometry_mono_order {n q : ℕ} {S : Type*}
     rows := fun d h1 h2 => h.rows d h1 (h2.trans hLe)
     frameJets := fun d hd => h.frameJets d (hd.trans hLe) }
 
-lemma forcingJet_mono_order {X V : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {N₁ N₂ : ℕ} (hLe : N₁ ≤ N₂) {w : Pos} {Ω Z : Set X} {f : X → V} {B : ℝ}
+lemma forcingJet_mono_order {n : ℕ} {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {N₁ N₂ : ℕ} (hLe : N₁ ≤ N₂) {w : Pos} {Ω Z : Set (E n)} {f : E n → V} {B : ℝ}
     (h : ForcingJet N₂ w Ω Z f B) : ForcingJet N₁ w Ω Z f B :=
   ⟨h.smooth, h.budget.1, h.budget.2.1, fun k hk => h.budget.2.2 k (hk.trans hLe)⟩
 
