@@ -531,11 +531,14 @@ theorem exists_uniform_window_tensorSection_overlap_weightedJetBound
       rw [hTy]; rfl
     rw [(hZeroC.iteratedFDeriv ℝ j).eq_of_nhds]
     rcases eq_or_ne j 0 with rfl | hj0
-    · calc
-        (δ : ℝ) ^ 0 * ‖iteratedFDeriv ℝ 0 (fun _ : X => (0 : ChartForm X)) z‖
-            = ‖(0 : ChartForm X)‖ := by rw [pow_zero, one_mul, norm_iteratedFDeriv_zero]
-        _ = 0 := norm_zero
-        _ ≤ C_ov * L_jet := mul_nonneg (zero_le_one.trans hCov1) hL.1
+    · rw [pow_zero, one_mul, norm_iteratedFDeriv_zero]
+      have h0nn : 0 ≤ C_ov * L_jet := mul_nonneg (zero_le_one.trans hCov1) hL.1
+      exact ContinuousLinearMap.opNorm_le_bound (0 : ChartForm X) h0nn (fun u =>
+        ContinuousLinearMap.opNorm_le_bound ((0 : ChartForm X) u) (mul_nonneg h0nn (norm_nonneg u))
+          (fun v => by
+            change ‖(0 : ℝ)‖ ≤ _
+            rw [norm_zero]
+            exact mul_nonneg (mul_nonneg h0nn (norm_nonneg u)) (norm_nonneg v)))
     · rw [iteratedFDeriv_const_of_ne hj0, Pi.zero_apply, norm_zero, mul_zero]
       exact mul_nonneg (zero_le_one.trans hCov1) hL.1
 
