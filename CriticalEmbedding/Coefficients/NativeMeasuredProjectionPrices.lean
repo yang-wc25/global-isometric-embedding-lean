@@ -49,21 +49,9 @@ open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMe
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-section HessianSpaces
-variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-
-end HessianSpaces
-attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -699,13 +687,13 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have eq₀ : N.row y=normRow y := by
     simpa only [A,sub_self,map_zero,add_zero,ContinuousLinearMap.id_comp] using eq hy
   have paid : FullMetricRowJetPrice metric 1 K (normRow y) := (value.symm.trans eq₀) ▸ early
-  have distance : ‖fderiv ℝ field y-fast‖≤tol := by
-    rw [←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
+  have distance : ‖fderiv ℝ field y-fast‖≤tol :=
+    (dist_eq_norm (fderiv ℝ field y) fast).ge.trans
+      ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le)
   have firstAt : (one:ℝ)*‖fderiv ℝ field y‖≤tol+Kfast := by
     rw [show (one:ℝ)=1 by rfl,one_mul]
     calc _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
-         _ ≤ _ := norm_add_le _ _
+         _ ≤ _ := ContinuousLinearMap.opNorm_add_le _ _
          _ ≤ _ := add_le_add distance (priced terminalWidth a (centers i) y inner).2
   have deriv := (eq.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq.symm.trans jet
   have finger : WeightedJetBound 1 one ({y}:Set Model) normRow R :=
@@ -1466,12 +1454,13 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
   have rowPaid : WeightedJetBound m₁ v S N.row Rrow :=
     ⟨actualCost.1.trans acc,fun k hk x hx => (actualCost.2 k hk x hx).trans acc⟩
   have drift : ‖fderiv ℝ N.row y-fast‖≤tol := by
-    rw [deriv,←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
+    rw [deriv]
+    exact (dist_eq_norm (fderiv ℝ field y) fast).ge.trans
+      ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le)
   have center : ‖fderiv ℝ N.row y‖≤tol+Kfast := by
     calc
       _ = ‖(fderiv ℝ N.row y-fast)+fast‖ := by rw [sub_add_cancel]
-      _ ≤ _ := norm_add_le _ _
+      _ ≤ _ := ContinuousLinearMap.opNorm_add_le _ _
       _ ≤ _ := add_le_add drift hfast
   refine ⟨center,rowPaid,?_,?_⟩
   · intro t ht

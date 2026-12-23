@@ -52,21 +52,9 @@ open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMe
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-section HessianSpaces
-variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-
-end HessianSpaces
-attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -593,14 +581,14 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
   have cap₁ : ‖actual y‖≤(qFrame:ℝ)*2 := by
     rw [same]
     simpa only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul] using through.2
-  have hDist : ‖fderiv ℝ field y-fast‖≤tol := by
-    rw [←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
+  have hDist : ‖fderiv ℝ field y-fast‖≤tol :=
+    (dist_eq_norm (fderiv ℝ field y) fast).ge.trans
+      ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le)
   have measuredCost : (v:ℝ)*‖fderiv ℝ field y‖≤tol+‖fast‖ := by
     calc
       _ ≤ ‖fderiv ℝ field y‖ := mul_le_of_le_one_left (ContinuousLinearMap.opNorm_nonneg _) unit
       _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
-      _ ≤ ‖fderiv ℝ field y-fast‖+‖fast‖ := norm_add_le _ _
+      _ ≤ ‖fderiv ℝ field y-fast‖+‖fast‖ := ContinuousLinearMap.opNorm_add_le _ _
       _ ≤ tol+‖fast‖ := add_le_add hDist le_rfl
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   exact purchased inject (fun z hz => (first z (inner hz).1).2) rows H hH
@@ -936,12 +924,12 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
     ((Metric.mem_ball.mp hz).le.trans smallRun)
   have wunit : O⊆Metric.closedBall y 1 := window.trans (Metric.closedBall_subset_closedBall bu)
   have fastCost : ‖fast‖≤Kfast := (priced terminalWidth a (centers i) y inner).2
-  have dnear : ‖fderiv ℝ field y-fast‖≤tol := by
-    rw [←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
+  have dnear : ‖fderiv ℝ field y-fast‖≤tol :=
+    (dist_eq_norm (fderiv ℝ field y) fast).ge.trans
+      ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le)
   have cost : ‖fderiv ℝ field y‖≤tol+Kfast := by
     calc _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
-         _ ≤ _ := norm_add_le _ _
+         _ ≤ _ := ContinuousLinearMap.opNorm_add_le _ _
          _ ≤ _ := add_le_add dnear fastCost
   have early₁ : FullMetricRowJetPrice metric 1 K (field y) :=
     ⟨early.1,early.2.1,early.2.2.1,fun j hj => early.2.2.2 j (by omega)⟩
@@ -970,11 +958,11 @@ theorem reached_affine_row_on_sampled_band (flight : Bool := true) (basis₀ : B
   have oldFee : ‖old‖≤Kfast := (priced terminalWidth a (centers i) y inner).1
   have atY : ‖N.row y‖≤tol+Kfast := by
     rw [value]
-    have d : ‖field y-old‖≤tol := by
-      rw [←dist_eq_norm]
-      exact (le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le
+    have d : ‖field y-old‖≤tol :=
+      (dist_eq_norm (field y) old).ge.trans
+        ((le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le)
     calc _ = ‖(field y-old)+old‖ := by rw [sub_add_cancel]
-         _ ≤ _ := norm_add_le _ _
+         _ ≤ _ := ContinuousLinearMap.opNorm_add_le _ _
          _ ≤ _ := add_le_add d oldFee
   have inO : Metric.closedBall y u⊆O := fun z hz=>show _root_.Dist.dist z y<4*u from
     lt_of_le_of_lt hz (by linarith only [uh])
