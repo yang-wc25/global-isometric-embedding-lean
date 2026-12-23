@@ -984,9 +984,9 @@ theorem room_subBall_transport_pack_of_trace
         hDeg hJet)
       (fun obs cut hobs hcut1 hCutAnn T fs hLen p hp hBallO hDegNorm basisZ hDimZ dual hDualExp hDualJet =>
         hProjPrice obs cut hobs hcut1 hCutAnn (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
-          T fs hLen p hp hBallO (hSample_j p (T.includes hp)).2.2.1 (hHXMem_j p (T.includes hp)) hDegNorm
-          basisZ hDimZ dual hDualExp hDualJet (hSample_j p (T.includes hp)) (hOrd_j p (T.includes hp))
-          (fun u₁ hu₁ v₁ hv₁ => abs_pos.mp (lt_of_lt_of_le hgap ((hUfloor_j p (T.includes hp)).2 u₁ hu₁ v₁ hv₁))))
+          T fs hLen p hp hBallO (hSample_j p ⟨hClEtaBig hp.1, hKang hp.2⟩).2.2.1 (hHXMem_j p ⟨hClEtaBig hp.1, hKang hp.2⟩) hDegNorm
+          basisZ hDimZ dual hDualExp hDualJet (hSample_j p ⟨hClEtaBig hp.1, hKang hp.2⟩) (hOrd_j p ⟨hClEtaBig hp.1, hKang hp.2⟩)
+          (fun u₁ hu₁ v₁ hv₁ => abs_pos.mp (lt_of_lt_of_le hgap ((hUfloor_j p ⟨hClEtaBig hp.1, hKang hp.2⟩).2 u₁ hu₁ v₁ hv₁))))
   choose q_path hqSm hqBox hqSpaceDeriv hqFunit hqZero hqProj hqFreq using hSheetPack
   -- Build `raw_sub` via `room_subBall_raw_and_cone`
   let P_param (j_r : Fin R.packet.count) := NativeMarkSource 96 (cellOf j_r).d × ℝ
