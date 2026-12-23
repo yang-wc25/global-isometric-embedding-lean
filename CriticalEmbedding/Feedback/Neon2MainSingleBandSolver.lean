@@ -708,8 +708,7 @@ theorem solve_singleBand_transport_primary_and_mean
   let mag_fn (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at) : ℝ :=
     Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) * amp i a (physicalLatticeSite (r_step : ℝ) m.val)
   have hLossEq : (loss_cov : ℝ) = 2 * (n : ℝ) * par.β := by
-    dsimp only [loss_cov]
-    simp only [NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat, NNReal.coe_mk]
+    change ((n : ℝ) * 2) * par.β = 2 * (n : ℝ) * par.β
     ring
   have hMmag0 : 0 ≤ M_mag := mul_nonneg (mul_nonneg (pow_nonneg (by norm_num) _) hBg0) hCsqrt
   have hOccCov : ∀ b z, z ∈ site.obs b →
@@ -868,7 +867,7 @@ theorem solve_singleBand_transport_primary_and_mean
           inducedMetric (I := IM) (W.weight.imagField u)) = ∑ i : R_idx, D_room i := by
       rw [hHermEq]
       dsimp only [Φ_cut_tot, Φ_cut_room, H_room, D_room]
-      rw [Submodule.coe_sum, Finset.sum_sub_distrib]
+      rw [Submodule.coe_sum, ← Finset.sum_sub_distrib]
     rw [hSumDiff]
     exact multiRoom_window_tensor_overlap_bound site D_room
       (fun i => closure ((site.chart (owner i)).symm '' (Q_cut i ∪ tsupport (guard i))))
@@ -1104,9 +1103,9 @@ theorem solve_singleBand_transport_primary_and_mean
           mul_le_mul_of_nonneg_left hm.2.2.2.1 (by positivity)
         linarith only [h1]
       have hCeq : c = unitVal / (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom := by
-        dsimp only [c, unitCost]
-        rw [hPW.2.1, hPW.2.2.1]
-        simp only [NNReal.coe_zero, NNReal.coe_mk, neg_zero, zero_mul, Real.rpow_zero, one_mul]
+        change site.amplitude ^ (-(0 : ℝ) * τ) * unitVal /
+          (1 + dist p (keyCenter (keyOf (idxOf u))) / (keyScale (keyOf (idxOf u)) : ℝ)) ^ P_mom = _
+        rw [hPW.2.1, hPW.2.2.1, neg_zero, zero_mul, Real.rpow_zero, one_mul]
       rw [hCeq, hm.2.1, hm.2.2.1]
       have hLhsEq : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
           (C_att_fn N_att P_mom / (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom) *
