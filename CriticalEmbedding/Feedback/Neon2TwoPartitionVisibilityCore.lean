@@ -96,8 +96,11 @@ theorem twoPartition_visible_radial_cell_words_of_covers
     (w₀ w₁ : {s : ℝ // 0 < s})
     (widthEq₀ : (w₀ : ℝ) = 33 * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128)
     (hwLe : (w₁ : ℝ) ≤ (w₀ : ℝ))
-    (bumps₀ : E₀.PhysicalBumps R₀ w₀) (wide₀ : ∀ i : ↥E₀.labels, 8 * (w₀ : ℝ) ≤ E₀.width i.val)
-    (bumps₁ : E₁.PhysicalBumps R₁ w₁)
+    (bumps₀ : ReachedGaussianPartition.PhysicalBumps (H := H₀) (owner := owner₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ (w₀ : ℝ))
+    (wide₀ : ∀ i : ↥E₀.labels, 8 * (w₀ : ℝ) ≤ E₀.width i.val)
+    (bumps₁ : ReachedGaussianPartition.PhysicalBumps (H := H₁) (owner := owner₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ (w₁ : ℝ))
     (coarseWin₁ : ∀ j : ↥E₁.labels,
       Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆ (R₁ j.val).packet.window ∧
       (site.chart (owner₁ j.val)).symm '' Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆
@@ -172,7 +175,12 @@ theorem twoPartition_visible_radial_cell_words_of_covers
           invFun := fun l =>
             let q := (Fintype.equivFin lay₀).symm l
             ⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩
-          left_inv := fun ⟨i, p, s⟩ => by simp [index₀]
+          left_inv := fun ⟨i, p, s⟩ => by
+            have hq : ∀ q : lay₀, q = ⟨⟨i, Fintype.equivFin (grid₀ i) p⟩, 0, s⟩ →
+                (⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩ : Bank₀) = ⟨i, p, s⟩ := by
+              rintro _ rfl
+              simp only [index₀, Equiv.symm_apply_apply]
+            exact hq _ ((Fintype.equivFin lay₀).symm_apply_apply _)
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₀).symm l
             have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₀ q.1.1) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
@@ -185,7 +193,12 @@ theorem twoPartition_visible_radial_cell_words_of_covers
           invFun := fun l =>
             let q := (Fintype.equivFin lay₁).symm l
             ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
-          left_inv := fun ⟨i, p, s⟩ => by simp [index₁]
+          left_inv := fun ⟨i, p, s⟩ => by
+            have hq : ∀ q : lay₁, q = ⟨⟨i, Fintype.equivFin (grid₁ i) p⟩, 0, s⟩ →
+                (⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩ : Bank₁) = ⟨i, p, s⟩ := by
+              rintro _ rfl
+              simp only [index₁, Equiv.symm_apply_apply]
+            exact hq _ ((Fintype.equivFin lay₁).symm_apply_apply _)
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₁).symm l
             have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₁ q.1.1) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by

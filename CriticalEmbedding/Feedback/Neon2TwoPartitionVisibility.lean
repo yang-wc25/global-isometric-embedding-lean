@@ -98,8 +98,11 @@ theorem twoPartition_visible_radial_cell_words
     (hwLe : (w₁ : ℝ) ≤ (w₀ : ℝ))
     (within₀ : Real.sqrt (site.amplitude ^ blockExponent stage) ≤ (w₀ : ℝ))
     (within₁ : Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)) ≤ (w₁ : ℝ))
-    (bumps₀ : E₀.PhysicalBumps R₀ w₀) (wide₀ : ∀ i : ↥E₀.labels, 8 * (w₀ : ℝ) ≤ E₀.width i.val)
-    (bumps₁ : E₁.PhysicalBumps R₁ w₁)
+    (bumps₀ : ReachedGaussianPartition.PhysicalBumps (H := H₀) (owner := owner₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ (w₀ : ℝ))
+    (wide₀ : ∀ i : ↥E₀.labels, 8 * (w₀ : ℝ) ≤ E₀.width i.val)
+    (bumps₁ : ReachedGaussianPartition.PhysicalBumps (H := H₁) (owner := owner₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ (w₁ : ℝ))
     (coarseWin₁ : ∀ j : ↥E₁.labels,
       Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆ (R₁ j.val).packet.window ∧
       (site.chart (owner₁ j.val)).symm '' Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆
@@ -113,8 +116,10 @@ theorem twoPartition_visible_radial_cell_words
     (early₀ : ∀ i : ↥E₀.labels, (R₀ i.val).packet.PolynomialGaussianBounds r₀ rate₀ value₀)
     (rate₁ value₁ : ℝ) (pos₁ : 0 < rate₁)
     (early₁ : ∀ i : ↥E₁.labels, (R₁ i.val).packet.PolynomialGaussianBounds r₁ rate₁ value₁)
-    (admitted₀ : ∀ i a, E₀.admitsBand R₀ order₀ par (blockExponent stage) site.amplitude i a)
-    (admitted₁ : ∀ i a, E₁.admitsBand R₁ order₁ par (blockExponent stage + 2 * par.β) site.amplitude i a)
+    (admitted₀ : ∀ i a, ReachedGaussianPartition.admitsBand (H := H₀) (owner := owner₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ order₀ par (blockExponent stage) site.amplitude i a)
+    (admitted₁ : ∀ i a, ReachedGaussianPartition.admitsBand (H := H₁) (owner := owner₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ order₁ par (blockExponent stage + 2 * par.β) site.amplitude i a)
     (arity₀ : ∀ i : ↥E₀.labels, Fin (R₀ i.val).packet.count → ℕ)
     (selected₀ : ∀ i, (R₀ i.val).packet.arity = fun j => arity₀ i j + 1)
     (arity₁ : ∀ i : ↥E₁.labels, Fin (R₁ i.val).packet.count → ℕ)
@@ -184,7 +189,12 @@ theorem twoPartition_visible_radial_cell_words
           invFun := fun l =>
             let q := (Fintype.equivFin lay₀).symm l
             ⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩
-          left_inv := fun ⟨i, p, s⟩ => by simp [index₀]
+          left_inv := fun ⟨i, p, s⟩ => by
+            have hq : ∀ q : lay₀, q = ⟨⟨i, Fintype.equivFin (grid₀ i) p⟩, 0, s⟩ →
+                (⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩ : Bank₀) = ⟨i, p, s⟩ := by
+              rintro _ rfl
+              simp only [index₀, Equiv.symm_apply_apply]
+            exact hq _ ((Fintype.equivFin lay₀).symm_apply_apply _)
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₀).symm l
             have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₀ q.1.1) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
@@ -197,7 +207,12 @@ theorem twoPartition_visible_radial_cell_words
           invFun := fun l =>
             let q := (Fintype.equivFin lay₁).symm l
             ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
-          left_inv := fun ⟨i, p, s⟩ => by simp [index₁]
+          left_inv := fun ⟨i, p, s⟩ => by
+            have hq : ∀ q : lay₁, q = ⟨⟨i, Fintype.equivFin (grid₁ i) p⟩, 0, s⟩ →
+                (⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩ : Bank₁) = ⟨i, p, s⟩ := by
+              rintro _ rfl
+              simp only [index₁, Equiv.symm_apply_apply]
+            exact hq _ ((Fintype.equivFin lay₁).symm_apply_apply _)
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₁).symm l
             have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₁ q.1.1) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by
@@ -255,7 +270,8 @@ theorem twoPartition_visible_radial_cell_words
   have spec := (exists_enlarged_lattice_reference_entry_with_span par A δ fee tolerance C_hit
     hA hδ feeNN tol hC_hit).choose_spec
   have small := low.trans spec.2.1
-  have hCore := twoPartition_visible_radial_cell_words_of_covers R₀ E₀ R₁ E₁
+  have hCore := twoPartition_visible_radial_cell_words_of_covers (H₀ := H₀) (H₁ := H₁)
+    (owner₀ := owner₀) (owner₁ := owner₁) R₀ E₀ R₁ E₁
     order₀ p₀ degree₀ slots₀ C₀ order₁ p₁ degree₁ slots₁ C₁ par step₀ step₁ w₀ w₁ widthEq₀ hwLe
     bumps₀ wide₀ bumps₁ coarseWin₁ siteSmall arity₀ selected₀ arity₁ selected₁
     A δ fee tolerance C_cell_0 C_cell_1 hA hδ feeNN tol hC0 hC1 compare carried low
