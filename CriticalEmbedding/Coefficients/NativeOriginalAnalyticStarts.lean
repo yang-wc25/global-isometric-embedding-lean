@@ -12,8 +12,6 @@ embedded graph. -/
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option cleanup.letToHave false
-set_option linter.all false
 
 open Set Function Filter Manifold Bundle GlobalEmbedding.Paper
 open scoped Classical BigOperators ContDiff Topology NNReal
@@ -227,7 +225,7 @@ one invocation of the original prescribed-metric response. -/
 theorem original_metric_buffered_reference_starts
     (hn : max originalFourThreshold physicalSchurThreshold≤n)
     (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
@@ -279,7 +277,7 @@ height and reserve metric. -/
 theorem original_metric_preferred_buffered_starts
     (hn : max originalFourThreshold physicalSchurThreshold≤n)
     (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
@@ -324,7 +322,7 @@ and the smooth reference are retained as distinct, fixed maps. -/
 theorem original_metric_preferred_buffered_starts_of_horizontalStart
     (hn : max originalFourThreshold physicalSchurThreshold≤n)
     (g : Draft.Metric n M) (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
