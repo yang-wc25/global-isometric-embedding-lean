@@ -332,13 +332,17 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
     funext fun i => Real.Angle.coe_add _ _
   have read := nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
     baseField spray parameter bounded c j x hx hf solved (arc h) t Q
+  have step1 : completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q) =
+      (EuclideanSpace.equiv (Fin h) ℝ).symm
+        (packetStratumRows names frame (Hold (x,torusLine φ ω₀ h,pulseMark x t)).toLinearMap
+          (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ h)) T) := by
+    rw [read,angle]
+    exact completeObservationMap_on_packet names (Nrm x) frame (Hold (x,torusLine φ ω₀ h,pulseMark x t)).toLinearMap
+      (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ h)) T
   change chartOutputCovector e (completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q))=_
-  rw [read,angle]
-  rw [completeObservationMap_on_packet names (Nrm x) frame (Hold (x,torusLine φ ω₀ h,pulseMark x t)).toLinearMap
-    (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ h)) T]
-  rw [chartOutputCovector_apply,
+  rw [step1,chartOutputCovector_apply,
     show ω₀=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v]
-  exact Finset.sum_congr rfl fun _ _ => rfl
+  rfl
 
 end OriginalNominalPacket
 end ReachedTime

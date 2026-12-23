@@ -227,10 +227,13 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
     rw [completePacketOperator_ker]
     exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
       (materialPulseInterval 4).2.1 spray (materialRawDecode parameter) (fun z₀ => pulseMark z₀ t) x φ
+  have step1 : completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v) =
+      (EuclideanSpace.equiv (Fin h) ℝ).symm (packetStratumRows labels frame G R Q) := by
+    rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+      spray parameter bounded c j x hx hf solved a t v]
+    exact completeObservationMap_on_packet labels (Nrm x) frame G R Q
   change completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v)=0 ↔ _
-  rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
-    spray parameter bounded c j x hx hf solved a t v]
-  rw [completeObservationMap_on_packet labels (Nrm x) frame G R Q,←kg]
+  rw [step1,←kg]
   change (EuclideanSpace.equiv (Fin h) ℝ).symm (old Q)=0 ↔ old Q=0
   constructor
   · intro h₀

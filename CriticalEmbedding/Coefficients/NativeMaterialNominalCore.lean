@@ -182,15 +182,20 @@ private theorem nominalPacketShape_eq_chartNamedShape
         (originalFourierResidual «D» raw z sf ds x
           (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2)
         (T.symm Q) i := by
-    change (completeObservationMap labels (Nrm x) basis (C₀ z₀ Q)) i = _
-    rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray
-      parameter bounded c j x hx hf solved a t Q, angular, ←pulse, cols]
-    rw [completeObservationMap_on_packet labels (Nrm x) basis
-      (Hold (x,mark.2,sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ mark.1.2)).toLinearMap
-      (originalFourierResidual «D» raw z sf ds x
-        (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2)
-      (T.symm Q)]
-    rfl
+    have step1 : completeObservationMap labels (Nrm x) basis (C₀ z₀ Q) =
+        (EuclideanSpace.equiv (Fin h) ℝ).symm
+          (packetStratumRows labels basis (Hold (sprayMark ord₄ mark)).toLinearMap
+            (originalFourierResidual «D» raw z sf ds x
+              (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2)
+            (T.symm Q)) := by
+      rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray
+        parameter bounded c j x hx hf solved a t Q, angular, ←pulse, cols]
+      exact completeObservationMap_on_packet labels (Nrm x) basis
+        (Hold (sprayMark ord₄ mark)).toLinearMap
+        (originalFourierResidual «D» raw z sf ds x
+          (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2)
+        (T.symm Q)
+    exact congrArg (fun v : CriticalEmbedding.E h => v i) step1
   have h2 : (chartNamedShape j hx packet.toLinearMap Q) i = packet (T.symm Q) i :=
     (congrArg (fun R : Fibre => chartNamedShape j hx packet.toLinearMap R i) (T.apply_symm_apply Q).symm).trans
       (chartNamedShape_apply j hx packet.toLinearMap (T.symm Q) i)
