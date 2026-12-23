@@ -1,4 +1,6 @@
-import CriticalEmbedding.Feedback.Neon2MainStageOrders
+import CriticalEmbedding.Feedback.Neon2FirstArrayBudget
+import CriticalEmbedding.Feedback.Neon2MainStageA
+import CriticalEmbedding.Feedback.Neon2MainForwardWave
 
 /-!
 # Generic Single-Band Pre-State Transport Setup & Post-State Runner (`Neon2MainBandSetup`)
