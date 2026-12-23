@@ -395,6 +395,45 @@ where
             modify fun st => { st with localCache := baseLocalCache, localBinds := #[], localFVars := baseLocalFVars }
             let hfBody ← mkBridgeHEq e1' e2'
             let bodyBinds := (← get).localBinds
+            if n1.toString == "i" then
+              let gBinds := (← get).globalBinds
+              let origGFVs := gBinds.map (fun (id, _, _) => Expr.fvar id)
+              let origLFVs := bodyBinds.map (fun (id, _, _) => Expr.fvar id)
+              say s!"LAMI_DIAG bodyBinds={bodyBinds.size} globalBinds={origGFVs.size}"
+              let rec chkG (gk : Nat) (gfvs : Array Expr) : MetaM Unit := do
+                if gk >= origGFVs.size then
+                  let rec chkL (lk : Nat) (lfvs : Array Expr) : MetaM Unit := do
+                    if lk >= bodyBinds.size then
+                      say "LAMI_DIAG_DONE"
+                      return
+                    let (_, ty, pf) := bodyBinds[lk]!
+                    let args := ty.getAppArgs
+                    let ea := if args.size >= 4 then args[1]! else ty
+                    let eb := if args.size >= 4 then args[3]! else ty
+                    let pf1 := pf.replaceFVars origGFVs gfvs
+                    let pfRep := pf1.replaceFVars (origLFVs.extract 0 lk) lfvs
+                    say s!"LAMI[{lk}] {headDesc ea} vs {headDesc eb} pfHead={headDesc pfRep}"
+                    try
+                      let t0 ← IO.monoMsNow
+                      let hb0 ← IO.getNumHeartbeats
+                      withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
+                        let ta0 ← IO.monoMsNow; check ea; let dta := (← IO.monoMsNow) - ta0
+                        let tb0 ← IO.monoMsNow; check eb; let dtb := (← IO.monoMsNow) - tb0
+                        let tp0 ← IO.monoMsNow; check pfRep; let dtp := (← IO.monoMsNow) - tp0
+                        let ti0 ← IO.monoMsNow; let pTy ← inferType pfRep; let ok ← isDefEq pTy ty; let dti := (← IO.monoMsNow) - ti0
+                        say s!"LAMI[{lk}] OK a={dta}ms b={dtb}ms pf={dtp}ms eq={dti}ms ok={ok} tot={(← IO.monoMsNow) - t0}ms"
+                    catch e =>
+                      say s!"LAMI[{lk}] ERR: {← e.toMessageData.toString}"
+                    withLocalDeclD (Name.mkSimple s!"lh_{lk}") ty fun hfv =>
+                      chkL (lk + 1) (lfvs.push hfv)
+                  termination_by bodyBinds.size - lk
+                  chkL 0 #[]
+                  return
+                let (_, ty, _) := gBinds[gk]!
+                withLocalDeclD (Name.mkSimple s!"gh_{gk}") ty fun hfv =>
+                  chkG (gk + 1) (gfvs.push hfv)
+              termination_by origGFVs.size - gk
+              chkG 0 #[]
             let hfWrapped := wrapHaves bodyBinds hfBody
             modify fun st => { st with localCache := savedLocalCache, localBinds := savedLocalBinds, localFVars := savedLocalFVars }
             let β₁ := Expr.lam n1 α₁ (tb1.abstract #[x1]) .default
@@ -742,46 +781,61 @@ elab "bridge_le " hleId:ident hsrcId:ident : tactic => do
         let ea := if args.size >= 4 then args[1]! else ty
         let eb := if args.size >= 4 then args[3]! else ty
         let pfRep := pf.replaceFVars (origFVs.extract 0 k) fvs
-        say s!"FINAL[{k}/{nB}] START {headDesc ea} vs {headDesc eb}"
-        let t0 ← IO.monoMsNow
-        let hb0 ← IO.getNumHeartbeats
-        withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
-          check pfRep
-          let pTy ← inferType pfRep
-          let ok ← isDefEq pTy ty
-          say s!"FINAL[{k}/{nB}] OK isDefEq={ok} ({(← IO.monoMsNow) - t0}ms)"
+        say s!"FINAL[{k}/{nB}] START {headDesc ea} vs {headDesc eb} pfHead={headDesc pfRep}"
+        try
+          let t0 ← IO.monoMsNow
+          let hb0 ← IO.getNumHeartbeats
+          withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
+            check pfRep
+            let pTy ← inferType pfRep
+            let ok ← isDefEq pTy ty
+            say s!"FINAL[{k}/{nB}] OK isDefEq={ok} ({(← IO.monoMsNow) - t0}ms)"
+        catch e =>
+          say s!"FINAL[{k}/{nB}] ERR: {← e.toMessageData.toString}"
       withLocalDeclD (Name.mkSimple s!"h_{k}") ty fun hfv =>
         chkTail (k + 1) (fvs.push hfv)
     termination_by nB - k
     chkTail 0 #[]
     say "CHK_H1_START"
-    let t1 ← IO.monoMsNow
-    let hb1 ← IO.getNumHeartbeats
-    withTheReader Core.Context (fun c => { c with initHeartbeats := hb1, maxHeartbeats := 80000 * 1000 }) do
-      check h1
-    say s!"CHK_H1_OK ({(← IO.monoMsNow) - t1}ms)"
+    try
+      let t1 ← IO.monoMsNow
+      let hb1 ← IO.getNumHeartbeats
+      withTheReader Core.Context (fun c => { c with initHeartbeats := hb1, maxHeartbeats := 80000 * 1000 }) do
+        check h1
+      say s!"CHK_H1_OK ({(← IO.monoMsNow) - t1}ms)"
+    catch e =>
+      say s!"CHK_H1_ERR: {← e.toMessageData.toString}"
     say "CHK_H2_START"
-    let t2 ← IO.monoMsNow
-    let hb2 ← IO.getNumHeartbeats
-    withTheReader Core.Context (fun c => { c with initHeartbeats := hb2, maxHeartbeats := 80000 * 1000 }) do
-      check h2
-    say s!"CHK_H2_OK ({(← IO.monoMsNow) - t2}ms)"
+    try
+      let t2 ← IO.monoMsNow
+      let hb2 ← IO.getNumHeartbeats
+      withTheReader Core.Context (fun c => { c with initHeartbeats := hb2, maxHeartbeats := 80000 * 1000 }) do
+        check h2
+      say s!"CHK_H2_OK ({(← IO.monoMsNow) - t2}ms)"
+    catch e =>
+      say s!"CHK_H2_ERR: {← e.toMessageData.toString}"
     let hHEq := wrapHaves st.globalBinds hHEqCore
     let hm := mkAppN (.const ``eq_of_heq [Level.one]) #[mkConst ``Real, rhs1, rhs2, hHEq]
     let pf := mkAppN (.const ``le_trans_of_three_eq [])
       #[κ, a₀, rhs1Raw, rhs1, rhs2, rhs2Raw, mkFVar dhle.fvarId, h1, hm, h2, mkFVar dsrc.fvarId]
     say "CHK_HHEQ_START"
-    let t3 ← IO.monoMsNow
-    let hb3 ← IO.getNumHeartbeats
-    withTheReader Core.Context (fun c => { c with initHeartbeats := hb3, maxHeartbeats := 120000 * 1000 }) do
-      check hHEq
-    say s!"CHK_HHEQ_OK ({(← IO.monoMsNow) - t3}ms)"
+    try
+      let t3 ← IO.monoMsNow
+      let hb3 ← IO.getNumHeartbeats
+      withTheReader Core.Context (fun c => { c with initHeartbeats := hb3, maxHeartbeats := 150000 * 1000 }) do
+        check hHEq
+      say s!"CHK_HHEQ_OK ({(← IO.monoMsNow) - t3}ms)"
+    catch e =>
+      say s!"CHK_HHEQ_ERR: {← e.toMessageData.toString}"
     say "CHK_PF_START"
-    let t4 ← IO.monoMsNow
-    let hb4 ← IO.getNumHeartbeats
-    withTheReader Core.Context (fun c => { c with initHeartbeats := hb4, maxHeartbeats := 120000 * 1000 }) do
-      check pf
-    say s!"CHK_PF_OK ({(← IO.monoMsNow) - t4}ms)"
+    try
+      let t4 ← IO.monoMsNow
+      let hb4 ← IO.getNumHeartbeats
+      withTheReader Core.Context (fun c => { c with initHeartbeats := hb4, maxHeartbeats := 150000 * 1000 }) do
+        check pf
+      say s!"CHK_PF_OK ({(← IO.monoMsNow) - t4}ms)"
+    catch e =>
+      say s!"CHK_PF_ERR: {← e.toMessageData.toString}"
     throwError "TIMING_DONE"
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
