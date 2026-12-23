@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
 import CriticalEmbedding.Feedback.Neon2MainBandUniformPrices
 import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 
@@ -1004,10 +1004,6 @@ theorem execute_transport_band_on_partition
 
 end GenericBandExecutor
 
-#print axioms compactMarkBox_mono
-#print axioms room_outerWave_hermitian_diff_sum_jet
-#print axioms exists_uniform_angDim_transport_prices
-#print axioms room_base_sourcePrices_and_shapeSource
 #print axioms execute_transport_band_on_partition
 
 end CriticalEmbedding.Feedback.Neon2MainBandExecution
