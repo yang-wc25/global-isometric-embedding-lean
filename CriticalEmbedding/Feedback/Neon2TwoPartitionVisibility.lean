@@ -62,6 +62,12 @@ universe u v
 
 section TwoPartitionVisibilityAndDet
 
+private lemma equivFin_symm_eq_of_val {α : Type*} (i₁ i₂ : Fintype α)
+    (x : Fin (@Fintype.card α i₁)) (y : Fin (@Fintype.card α i₂)) (h : x.val = y.val) :
+    (@Fintype.equivFin α i₁).symm x = (@Fintype.equivFin α i₂).symm y := by
+  cases Subsingleton.elim i₁ i₂
+  exact congrArg (@Fintype.equivFin α i₁).symm (Fin.ext h)
+
 /-- **Two-Partition Visible Radial Cell Words (Enlarged 1-Hop / 2-Hop Windows)**:
 Generalizes `ReachedGaussianPartition.charged_visible_radial_cell_words` to TWO INDEPENDENT PARTITIONS
 Band 0 `(R₀, E₀, w₀)` on `Sum.inl` ⊕ Band 1 `(R₁, E₁, w₁)` on `Sum.inr` with arbitrary pre-state
@@ -298,7 +304,18 @@ theorem twoPartition_visible_radial_cell_words
   have layoutRaw₁ := h1b.1
   have smallBody₁ := h1b.2.1
   have rows₁ := h1b.2.2
-  have hSrc₁ : ∀ k, (src₁ k).source = owner₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
+  have hRoom₀Eq (a : Fin U₀.weight.count) :
+      ReachedGaussianPartition.chargedGridRoom (H := H₀) (owner := owner₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ order₀ step₀ atoms₀ a = room₀ a := by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    exact congrArg (fun q : lay₀ => q.1.1) (equivFin_symm_eq_of_val (α := lay₀) _ _ a a rfl)
+  have hRoom₁Eq (k : Fin P₀.weight.count) :
+      ReachedGaussianPartition.chargedGridRoom (H := H₁) (owner := owner₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ order₁ step₁ atoms₁ k = room₁ k := by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    exact congrArg (fun q : lay₁ => q.1.1) (equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
+  have hSrc₁ : ∀ k, (src₁ k).source = owner₁ (room₁ k).val := fun k => by
+    rw [← hRoom₁Eq k]; exact (layoutRaw₁.2 k).1
   refine ⟨src₀, src₁, hSrc₁, ?_⟩
   intro phase₁ waves installed
   let cover₀ : MixedPrimaryCover installed U₀ :=
@@ -307,19 +324,57 @@ theorem twoPartition_visible_radial_cell_words
   let cover₁ : MixedPrimaryCover installed P₀ :=
     ⟨rawCov₁.source, rawCov₁.body, fun k => .inr k.val, rawCov₁.closed, rawCov₁.realBody, rawCov₁.imagBody,
       fun _ => Or.inl rfl, rawCov₁.countRate, rawCov₁.loss, rawCov₁.count⟩
-  have hCenter₀ (a : Fin U₀.weight.count) : (src₀ a).center = centers (.inl (ticket₀.symm a)) := (rows₀ a).2.2.1
-  have hCenter₁ (k : Fin P₀.weight.count) : (src₁ k).center = centers (.inr (ticket₁.symm k)) := (rows₁ k).2.2.1
+  have layout₀ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₀) (owner := owner₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ cover₀ src₀
+      (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := owner₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ := by
+    refine ⟨fun a => ⟨(layoutRaw₀.1 a).1, (layoutRaw₀.1 a).2.1, (layoutRaw₀.1 a).2.2.1,
+      (layoutRaw₀.1 a).2.2.2.1, (layoutRaw₀.1 a).2.2.2.2⟩, fun a => ?_⟩
+    rw [← hRoom₀Eq a]
+    exact layoutRaw₀.2 a
+  have layout₁ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₁) (owner := owner₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ cover₁ src₁
+      (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := owner₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ := by
+    refine ⟨fun k => ⟨(layoutRaw₁.1 k).1, (layoutRaw₁.1 k).2.1, (layoutRaw₁.1 k).2.2.1,
+      (layoutRaw₁.1 k).2.2.2.1, (layoutRaw₁.1 k).2.2.2.2⟩, fun k => ?_⟩
+    rw [← hRoom₁Eq k]
+    exact layoutRaw₁.2 k
+  have hCenter₀ (a : Fin U₀.weight.count) : (src₀ a).center = centers (.inl (ticket₀.symm a)) := by
+    refine (rows₀ a).2.2.1.trans ?_
+    dsimp only [centers, Sum.elim_inl, ticket₀, Equiv.coe_fn_symm_mk, index₀]
+    refine congrArg (fun g : Sites₀ => physicalLatticeSite (step₀ : ℝ) g.2.2.val) ?_
+    have hq := equivFin_symm_eq_of_val (α := lay₀) _ _ a a rfl
+    have hStep : ∀ (q₁ q₂ : lay₀), q₁ = q₂ →
+        ∀ (j₁ : Fintype (grid₀ q₁.1.1)) (j₂ : Fintype (grid₀ q₂.1.1)),
+          (⟨q₁.1.1, (@Fintype.equivFin (grid₀ q₁.1.1) j₁).symm q₁.1.2⟩ : Sites₀) =
+            ⟨q₂.1.1, (@Fintype.equivFin (grid₀ q₂.1.1) j₂).symm q₂.1.2⟩ := by
+      rintro q _ rfl j₁ j₂
+      exact congrArg (Sigma.mk q.1.1) (equivFin_symm_eq_of_val j₁ j₂ q.1.2 q.1.2 rfl)
+    exact hStep _ _ hq _ _
+  have hCenter₁ (k : Fin P₀.weight.count) : (src₁ k).center = centers (.inr (ticket₁.symm k)) := by
+    refine (rows₁ k).2.2.1.trans ?_
+    dsimp only [centers, Sum.elim_inr, ticket₁, Equiv.coe_fn_symm_mk, index₁]
+    refine congrArg (fun g : Sites₁ => physicalLatticeSite (step₁ : ℝ) g.2.2.val) ?_
+    have hq := equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl
+    have hStep : ∀ (q₁ q₂ : lay₁), q₁ = q₂ →
+        ∀ (j₁ : Fintype (grid₁ q₁.1.1)) (j₂ : Fintype (grid₁ q₂.1.1)),
+          (⟨q₁.1.1, (@Fintype.equivFin (grid₁ q₁.1.1) j₁).symm q₁.1.2⟩ : Sites₁) =
+            ⟨q₂.1.1, (@Fintype.equivFin (grid₁ q₂.1.1) j₂).symm q₂.1.2⟩ := by
+      rintro q _ rfl j₁ j₂
+      exact congrArg (Sigma.mk q.1.1) (equivFin_symm_eq_of_val j₁ j₂ q.1.2 q.1.2 rfl)
+    exact hStep _ _ hq _ _
   have hSmall₀ (a : Fin U₀.weight.count) :
       cover₀.body a ⊆ Metric.closedBall (src₀ a).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / h₀ ^ par.β))) := by
-    rw [hCenter₀ a]; exact smallBody₀ a
+    rw [(rows₀ a).2.2.1]; exact smallBody₀ a
   have hSmall₁ (k : Fin P₀.weight.count) :
       cover₁.body k ⊆ Metric.closedBall (src₁ k).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / h₀ ^ par.β))) := by
-    rw [hCenter₁ k]; exact smallBody₁ k
-  exact ⟨cover₀, cover₁, layoutRaw₀, layoutRaw₁, hSmall₀, hSmall₁,
+    rw [(rows₁ k).2.2.1]; exact smallBody₁ k
+  exact ⟨cover₀, cover₁, layout₀, layout₁, hSmall₀, hSmall₁,
     fun a => ⟨hCenter₀ a, (rows₀ a).2.2.2.2.1⟩,
     fun k => ⟨hCenter₁ k, (rows₁ k).2.2.2.2.1⟩,
     hCore.2.2 packets₀ packets₁ other later src₀ src₁ hSrc₁ cover₀ cover₁
-      layoutRaw₀ layoutRaw₁ hSmall₀ hSmall₁ hCenter₀ hCenter₁⟩
+      layout₀ layout₁ hSmall₀ hSmall₁ hCenter₀ hCenter₁⟩
 
 end TwoPartitionVisibilityAndDet
 
