@@ -922,7 +922,9 @@ theorem universal_marked_material_buffer_jet_price_of_raw
               mul_le_mul_of_nonneg_left hOp (pow_nonneg b.property.le m)
         _ = ‖cov_tot‖ * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖) := by ring
         _ ≤ ((n : ℝ) * (M_fs * B_cov)) * E₀ :=
-              mul_le_mul hCovNorm (hSyn.budget.2.2 m hm x hx) (by positivity) (by positivity)
+              mul_le_mul hCovNorm (hSyn.budget.2.2 m hm x hx)
+                (mul_nonneg (pow_nonneg b.property.le m) (norm_nonneg _))
+                (mul_nonneg (Nat.cast_nonneg n) (mul_nonneg hMfs hBcovNN))
     refine (ForcingJet.congr opO Subset.rfl hLin fun x _ => ?_).increase ?_
     · rw [room_markedReceiverRow_separated basis j μ «G» frame strength H ξ col D₀ p s
         (boundedMomentExponent cap t) (primaryQuadrature ri) x, if_neg hs2]
@@ -964,11 +966,13 @@ theorem universal_marked_material_buffer_jet_price_of_raw
                 PrimaryGaussianTransport.envelopeRow 1 (whitenedHessian (H p)) l
                   (if r = i then col p i else 0)
           rw [Finset.sum_comm]
-          refine Finset.sum_congr rfl fun l _ => ?_
           refine Finset.sum_congr rfl fun i _ => ?_
+          refine Finset.sum_congr rfl fun l _ => ?_
           rw [Finset.sum_eq_single i]
           · simp
-          · intro l' _ hl'; simp [hl', PrimaryGaussianTransport.envelopeRow]
+          · intro r _ hri
+            rw [if_neg hri]
+            simp [PrimaryGaussianTransport.envelopeRow]
           · intro hi; exact (hi (Finset.mem_univ i)).elim
         · exact (hs2 rfl).elim
       rw [hLinSum]
