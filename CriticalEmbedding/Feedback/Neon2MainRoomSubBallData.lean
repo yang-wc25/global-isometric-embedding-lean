@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
 import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
@@ -210,6 +211,13 @@ private lemma heq_apply_eq'' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ}
     {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
   cases hk; cases hf; cases hx; rfl
 
+private lemma castMarkSource_mem_nativeRadialBodies' {Host : Type*} {s : Host} {d l : ℕ}
+    (hEq : d + 1 = l) {u : NativeMarkSource 96 (d + 1)}
+    (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall d)) :
+    castMarkSource hEq u ∈
+      nativeRadialBodies (fun (_ : Host) k => nativeSamplingUnitBall k) s l := by
+  cases hEq; exact hu
+
 /-- **Per-Sheet Trace Unpacking (`room_sheet_trace_cell_data`)**:
 Unpacks `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true` on sheet `j_r : Fin R.packet.count`
 into explicit cell coordinates `(room, k_cell, z_anc, stem)` and affine angular maps `(L_s, α₀, L_α)`
@@ -307,7 +315,8 @@ theorem room_sheet_trace_cell_data
                       (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
                       (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
                   (R.packet.sheet j_r) (R.packet.arity j_r) :=
-                ⟨castMarkSource hj ((e_ang p) j_r), by cases hj; exact ‹e_ang p ∈ radialMomentBody arity› j_r (mem_univ j_r)⟩
+                ⟨castMarkSource hj ((e_ang p) j_r),
+                  castMarkSource_mem_nativeRadialBodies' hj (‹e_ang p ∈ radialMomentBody arity› j_r (mem_univ j_r))⟩
               let field := R.packet.original j_r
               let p_r := (x, field.offset x + R.packet.samplingRadius • θ_u.val)
               let pair_r := nativePhysicalPair R.normal.stress (R.normal.metric x) R.packet.basis
@@ -407,7 +416,8 @@ theorem room_sheet_trace_cell_data
             (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet (labels j_p)) (R.packet.arity (labels j_p)) :=
-      ⟨castMarkSource hj ((e_ang p) (labels j_p)), by cases hj; exact hpMem (labels j_p) (mem_univ _)⟩
+      ⟨castMarkSource hj ((e_ang p) (labels j_p)),
+        castMarkSource_mem_nativeRadialBodies' hj (hpMem (labels j_p) (mem_univ _))⟩
     have hPullEq : pullJ p = change.symm θ_u.val := by
       change change.symm (castCLM ((e_ang p) (labels j_p))) = change.symm (castMarkSource hj ((e_ang p) (labels j_p)))
       rw [hCastEq]
@@ -633,8 +643,8 @@ theorem room_subBall_raw_and_cone
     (∀ z ∈ O, ∀ w : StrongDual ℝ (StressCoordinateModel n), (raw_sub z).2 w = 0 →
       ∀ q ∈ (R.normal.row z).ker, w q = 0) := by
   classical
-  have hSpec := radialMomentBody_and_haar_spec arity
-  intro μ raw_sub
+  intro hSpec μ raw_sub
+  letI : IsFiniteMeasure (radialMomentHaar arity) := hSpec.2.2.2.1
   letI : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hSpec.1
   letI : IsProbabilityMeasure μ := samplingProbability_univ _ hSpec.2.2.2.2.1
   have hColIntSm (j : Fin R.packet.count) :

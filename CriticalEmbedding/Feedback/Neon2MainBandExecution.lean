@@ -47,7 +47,7 @@ open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
-open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+open CriticalEmbedding.Feedback.Neon2TwoScale
 
 private abbrev bandMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
@@ -1033,7 +1033,5 @@ theorem execute_transport_band_on_partition
     hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩
 
 end GenericBandExecutor
-
-#print axioms execute_transport_band_on_partition
 
 end CriticalEmbedding.Feedback.Neon2MainBandExecution
