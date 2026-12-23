@@ -88,12 +88,59 @@ private theorem module_heq_of_smul_same.{u, v} {R : Type u} {S₁ S₂ : Semirin
   subst hS; subst hA
   exact heq_of_eq (Module.ext (funext fun r => funext fun x => hsmul r x))
 
+private theorem dfunLike_coe_heq.{u, v, w}
+    {F₁ F₂ : Sort u} {α₁ α₂ : Sort v}
+    {β₁ : α₁ → Sort w} {β₂ : α₂ → Sort w}
+    {inst₁ : DFunLike F₁ α₁ β₁} {inst₂ : DFunLike F₂ α₂ β₂}
+    {f₁ : F₁} {f₂ : F₂} {a₁ : α₁} {a₂ : α₂}
+    (hF : F₁ = F₂) (hα : α₁ = α₂) (hβ : HEq β₁ β₂)
+    (hinst : HEq inst₁ inst₂) (hf : HEq f₁ f₂) (ha : HEq a₁ a₂) :
+    HEq (@DFunLike.coe F₁ α₁ β₁ inst₁ f₁ a₁) (@DFunLike.coe F₂ α₂ β₂ inst₂ f₂ a₂) := by
+  subst hF; subst hα; cases eq_of_heq hβ; cases eq_of_heq hinst; cases eq_of_heq hf; cases eq_of_heq ha; rfl
+
+private theorem subtype_val_heq.{u} {α₁ α₂ : Sort u} {P₁ : α₁ → Prop} {P₂ : α₂ → Prop}
+    {a₁ : Subtype P₁} {a₂ : Subtype P₂}
+    (hα : α₁ = α₂) (hP : HEq P₁ P₂) (ha : HEq a₁ a₂) :
+    HEq (@Subtype.val α₁ P₁ a₁) (@Subtype.val α₂ P₂ a₂) := by
+  subst hα; cases eq_of_heq hP; cases eq_of_heq ha; rfl
+
+private theorem hsmul_heq.{u, v, w}
+    {α₁ α₂ : Type u} {β₁ β₂ : Type v} {γ₁ γ₂ : Type w}
+    {inst₁ : HSMul α₁ β₁ γ₁} {inst₂ : HSMul α₂ β₂ γ₂}
+    {a₁ : α₁} {a₂ : α₂} {b₁ : β₁} {b₂ : β₂}
+    (hα : α₁ = α₂) (hβ : β₁ = β₂) (hγ : γ₁ = γ₂)
+    (hinst : HEq inst₁ inst₂) (ha : HEq a₁ a₂) (hb : HEq b₁ b₂) :
+    HEq (@HSMul.hSMul α₁ β₁ γ₁ inst₁ a₁ b₁) (@HSMul.hSMul α₂ β₂ γ₂ inst₂ a₂ b₂) := by
+  subst hα; subst hβ; subst hγ; cases eq_of_heq hinst; cases eq_of_heq ha; cases eq_of_heq hb; rfl
+
+private theorem finset_sum_heq.{u, v}
+    {ι₁ ι₂ : Type u} {β₁ β₂ : Type v}
+    {M₁ : AddCommMonoid β₁} {M₂ : AddCommMonoid β₂}
+    {s₁ : Finset ι₁} {s₂ : Finset ι₂}
+    {f₁ : ι₁ → β₁} {f₂ : ι₂ → β₂}
+    (hι : ι₁ = ι₂) (hβ : β₁ = β₂) (hM : HEq M₁ M₂)
+    (hs : HEq s₁ s₂) (hf : HEq f₁ f₂) :
+    HEq (@Finset.sum ι₁ β₁ M₁ s₁ f₁) (@Finset.sum ι₂ β₂ M₂ s₂ f₂) := by
+  subst hι; subst hβ; cases eq_of_heq hM; cases eq_of_heq hs; cases eq_of_heq hf; rfl
+
+private theorem cubicEquiv_heq.{u}
+    {Y₁ Y₂ : Type u}
+    {G₁ : AddCommGroup Y₁} {G₂ : AddCommGroup Y₂}
+    {M₁ : @Module ℝ Y₁ _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y₂ _ G₂.toAddCommMonoid}
+    {F₁ : @Module.Finite ℝ Y₁ _ G₁.toAddCommMonoid M₁}
+    {F₂ : @Module.Finite ℝ Y₂ _ G₂.toAddCommMonoid M₂}
+    (hY : Y₁ = Y₂) (hG : HEq G₁ G₂) (hM : HEq M₁ M₂) :
+    HEq (@cubicKernelCoordinatesEquiv Y₁ G₁ M₁ F₁)
+        (@cubicKernelCoordinatesEquiv Y₂ G₂ M₂ F₂) := by
+  subst hY
+  have hGeq : G₁ = G₂ := eq_of_heq hG; subst hGeq
+  have hMeq : M₁ = M₂ := eq_of_heq hM; subst hMeq
+  rfl
+
 open Lean Meta Elab Tactic in
-private def say (s : String) : MetaM Unit := do
-  logInfo s
-  let out ← IO.getStdout
-  out.putStrLn s
-  out.flush
+private def decLevel (l : Level) : Level :=
+  match l with | .succ w => w | w => w
 
 open Lean Meta Elab Tactic in
 private def headDesc (e : Expr) : String :=
@@ -247,6 +294,63 @@ where
       let p := a.getAppArgs[2]!
       let u ← getLevel α
       return mkAppN (.const ``HEq.refl [u]) #[α, .proj ``Prod 0 p]
+    -- 2c. 1-step congruence lemmas for hot outer spines (avoids multi-level heq_rec_step motives!)
+    if a.isAppOfArity ``DFunLike.coe 6 && b.isAppOfArity ``DFunLike.coe 6 then
+      let a1 := a.getAppArgs; let a2 := b.getAppArgs
+      let hF ← mkBridgeEq a1[0]! a2[0]!
+      let hα ← mkBridgeEq a1[1]! a2[1]!
+      let hβ ← mkBridgeHEq a1[2]! a2[2]!
+      let hinst ← mkBridgeHEq a1[3]! a2[3]!
+      let hf ← mkBridgeHEq a1[4]! a2[4]!
+      let ha ← mkBridgeHEq a1[5]! a2[5]!
+      let u ← getLevel a1[0]!
+      let v ← getLevel a1[1]!
+      let w ← getLevel ta
+      return mkAppN (.const ``dfunLike_coe_heq [u, v, w])
+        #[a1[0]!, a2[0]!, a1[1]!, a2[1]!, a1[2]!, a2[2]!, a1[3]!, a2[3]!,
+          a1[4]!, a2[4]!, a1[5]!, a2[5]!, hF, hα, hβ, hinst, hf, ha]
+    if a.isAppOfArity ``Subtype.val 3 && b.isAppOfArity ``Subtype.val 3 then
+      let a1 := a.getAppArgs; let a2 := b.getAppArgs
+      let hα ← mkBridgeEq a1[0]! a2[0]!
+      let hP ← mkBridgeHEq a1[1]! a2[1]!
+      let ha ← mkBridgeHEq a1[2]! a2[2]!
+      let u ← getLevel a1[0]!
+      return mkAppN (.const ``subtype_val_heq [u])
+        #[a1[0]!, a2[0]!, a1[1]!, a2[1]!, a1[2]!, a2[2]!, hα, hP, ha]
+    if a.isAppOfArity ``HSMul.hSMul 6 && b.isAppOfArity ``HSMul.hSMul 6 then
+      let a1 := a.getAppArgs; let a2 := b.getAppArgs
+      let hα ← mkBridgeEq a1[0]! a2[0]!
+      let hβ ← mkBridgeEq a1[1]! a2[1]!
+      let hγ ← mkBridgeEq a1[2]! a2[2]!
+      let hinst ← mkBridgeHEq a1[3]! a2[3]!
+      let ha ← mkBridgeHEq a1[4]! a2[4]!
+      let hb ← mkBridgeHEq a1[5]! a2[5]!
+      let u := decLevel (← getLevel a1[0]!)
+      let v := decLevel (← getLevel a1[1]!)
+      let w := decLevel (← getLevel a1[2]!)
+      return mkAppN (.const ``hsmul_heq [u, v, w])
+        #[a1[0]!, a2[0]!, a1[1]!, a2[1]!, a1[2]!, a2[2]!, a1[3]!, a2[3]!,
+          a1[4]!, a2[4]!, a1[5]!, a2[5]!, hα, hβ, hγ, hinst, ha, hb]
+    if a.isAppOfArity ``Finset.sum 5 && b.isAppOfArity ``Finset.sum 5 then
+      let a1 := a.getAppArgs; let a2 := b.getAppArgs
+      let hι ← mkBridgeEq a1[0]! a2[0]!
+      let hβ ← mkBridgeEq a1[1]! a2[1]!
+      let hM ← mkBridgeHEq a1[2]! a2[2]!
+      let hs ← mkBridgeHEq a1[3]! a2[3]!
+      let hf ← mkBridgeHEq a1[4]! a2[4]!
+      let u := decLevel (← getLevel a1[0]!)
+      let v := decLevel (← getLevel a1[1]!)
+      return mkAppN (.const ``finset_sum_heq [u, v])
+        #[a1[0]!, a2[0]!, a1[1]!, a2[1]!, a1[2]!, a2[2]!, a1[3]!, a2[3]!,
+          a1[4]!, a2[4]!, hι, hβ, hM, hs, hf]
+    if a.isAppOfArity ``cubicKernelCoordinatesEquiv 4 && b.isAppOfArity ``cubicKernelCoordinatesEquiv 4 then
+      let a1 := a.getAppArgs; let a2 := b.getAppArgs
+      let hY ← mkBridgeEq a1[0]! a2[0]!
+      let hG ← mkBridgeHEq a1[1]! a2[1]!
+      let hM ← mkBridgeHEq a1[2]! a2[2]!
+      let u := decLevel (← getLevel a1[0]!)
+      return mkAppN (.const ``cubicEquiv_heq [u])
+        #[a1[0]!, a2[0]!, a1[1]!, a2[1]!, a1[2]!, a2[2]!, a1[3]!, a2[3]!, hY, hG, hM]
     -- 3. Structural recursion
     match a, b with
     | .app _ _, .app _ _ =>
@@ -285,39 +389,6 @@ where
             let hfBody ← mkBridgeHEq e1' e2'
             let bodyBinds := (← get).localBinds
             let hfWrapped := wrapHaves bodyBinds hfBody
-            if n1.toString == "i" && (← get).globalBinds.size > 600 then
-              say s!"LAMI_START bodyBinds={bodyBinds.size} globalSoFar={(← get).globalBinds.size}"
-              let stNow ← get
-              let gOrigFVs := stNow.globalBinds.map (fun (id, _, _) => Expr.fvar id)
-              let lOrigFVs := bodyBinds.map (fun (id, _, _) => Expr.fvar id)
-              let rec addGlobals (gIdx : Nat) (gfvs : Array Expr) : MetaM Unit := do
-                if gIdx < stNow.globalBinds.size then
-                  let (_, gty, _) := stNow.globalBinds[gIdx]!
-                  withLocalDeclD (Name.mkSimple s!"g_{gIdx}") gty fun gfv =>
-                    addGlobals (gIdx + 1) (gfvs.push gfv)
-                else
-                  let rec checkLocals (lIdx : Nat) (lfvs : Array Expr) : MetaM Unit := do
-                    if lIdx >= bodyBinds.size then
-                      say "LAMI_ALL_LOCALS_OK"
-                      return
-                    let (_, lty, lpf) := bodyBinds[lIdx]!
-                    if lIdx >= 4 then
-                      let lpf1 := lpf.replaceFVars gOrigFVs gfvs
-                      let lpf2 := lpf1.replaceFVars (lOrigFVs.extract 0 lIdx) lfvs
-                      let args := lty.getAppArgs
-                      let ba := args[1]!; let bb := args[3]!
-                      say s!"LAMI_CHK[{lIdx}] START {headDesc ba} vs {headDesc bb}"
-                      let t0 ← IO.monoMsNow
-                      let hb0 ← IO.getNumHeartbeats
-                      withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
-                        check lpf2
-                        let pTy ← inferType lpf2
-                        let ok ← isDefEq pTy lty
-                        say s!"LAMI_CHK[{lIdx}] OK isDefEq={ok} ({(← IO.monoMsNow) - t0}ms)"
-                    withLocalDeclD (Name.mkSimple s!"l_{lIdx}") lty fun lfv =>
-                      checkLocals (lIdx + 1) (lfvs.push lfv)
-                  checkLocals 0 #[]
-              addGlobals 0 #[]
             modify fun st => { st with localCache := savedLocalCache, localBinds := savedLocalBinds, localFVars := savedLocalFVars }
             let β₁ := Expr.lam n1 α₁ (tb1.abstract #[x1]) .default
             let β₂ := Expr.lam n2 α₂ (tb2.abstract #[x2]) .default
@@ -650,46 +721,13 @@ elab "bridge_le " hleId:ident hsrcId:ident : tactic => do
     let some rhs2Raw := tgt.getAppArgs[3]? | throwError "tgt no rhs"
     let (rhs1, h1) ← proveReduceSignedLeft rhs1Raw
     let (rhs2, h2) ← proveReduceSignedLeft rhs2Raw
-    say s!"REDUCE_DONE same1={rhs1 == rhs1Raw} same2={rhs2 == rhs2Raw}"
-    let (_, st) ← (mkBridgeHEq rhs1 rhs2).run {}
-    say s!"BRIDGE_BUILT globalBinds={st.globalBinds.size}"
-    let origFVs := st.globalBinds.map (fun (id, _, _) => Expr.fvar id)
-    let rec chkFinal (k : Nat) (fvs : Array Expr) : MetaM Unit := do
-      if k >= st.globalBinds.size then
-        say "ALL_FINAL_OK"
-        return
-      let (_, ty, pf) := st.globalBinds[k]!
-      if k >= 634 then
-        let args := ty.getAppArgs
-        let ea := if args.size >= 4 then args[1]! else ty
-        let eb := if args.size >= 4 then args[3]! else ty
-        let pfRep := pf.replaceFVars (origFVs.extract 0 k) fvs
-        say s!"FINAL[{k}/{st.globalBinds.size}] START {headDesc ea} vs {headDesc eb}"
-        let t0 ← IO.monoMsNow
-        let hb0 ← IO.getNumHeartbeats
-        withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
-          check pfRep
-          let pTy ← inferType pfRep
-          let ok ← isDefEq pTy ty
-          say s!"FINAL[{k}/{st.globalBinds.size}] OK isDefEq={ok} ({(← IO.monoMsNow) - t0}ms)"
-      withLocalDeclD (Name.mkSimple s!"h_{k}") ty fun hfv =>
-        chkFinal (k + 1) (fvs.push hfv)
-    termination_by st.globalBinds.size - k
-    chkFinal 0 #[]
-    say "CHECK_H1_START"
-    let t1 ← IO.monoMsNow
-    let hb1 ← IO.getNumHeartbeats
-    withTheReader Core.Context (fun c => { c with initHeartbeats := hb1, maxHeartbeats := 80000 * 1000 }) do
-      check h1
-    say s!"CHECK_H1_OK ({(← IO.monoMsNow) - t1}ms)"
-    say "CHECK_H2_START"
-    let t2 ← IO.monoMsNow
-    let hb2 ← IO.getNumHeartbeats
-    withTheReader Core.Context (fun c => { c with initHeartbeats := hb2, maxHeartbeats := 80000 * 1000 }) do
-      check h2
-    say s!"CHECK_H2_OK ({(← IO.monoMsNow) - t2}ms)"
-    let _ := (dhle, a₀, κ)
-    throwError "DIAG_COMPLETE"
+    let (hHEqCore, st) ← (mkBridgeHEq rhs1 rhs2).run {}
+    let hHEq := wrapHaves st.globalBinds hHEqCore
+    let hm := mkAppN (.const ``eq_of_heq [Level.one]) #[mkConst ``Real, rhs1, rhs2, hHEq]
+    let pf := mkAppN (.const ``le_trans_of_three_eq [])
+      #[κ, a₀, rhs1Raw, rhs1, rhs2, rhs2Raw, mkFVar dhle.fvarId, h1, hm, h2, mkFVar dsrc.fvarId]
+    g.assign pf
+    replaceMainGoal []
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
