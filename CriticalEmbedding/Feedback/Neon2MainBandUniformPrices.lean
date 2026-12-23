@@ -666,60 +666,51 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
               ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
                 ((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
                   ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z) ≠ 0),
-          have hPos : (phaseImaginaryWeight (H p)).PosDef := by
-            have hMem := compactHessXi_subset_omegaHess n hc hHX
-            simpa only [omegaHess, mem_ofPred_eq, hessVecToSymMatrix_of_symm (H p) hSymm] using hMem.1
-          let rowsZ := materialKernelRows «D» (z p) basisZ
-          let L_z : Matrix (Fin 2) (Fin n) ℂ := fun r a =>
-            (actualLeftCoordinates («D».row (z p)) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)
-          let T_z := physicalStressArrays «D».stress «G» rowsZ (ξ p)
-          let W_z := physicalCoframe (H p) hSymm hPos
-          let Tw_z := T_z.inCoframe W_z (nativeRoot (H p))
-          let pair_z := nativePhysicalPair «D».stress («D».metric (z p)) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-            («D».row (z p)) (fderiv ℝ «D».row (z p)) (ξ p) b₀ l
-          let vs := transportCoefficients (Tw_z.operators 1 (whitenedHessian (H p)) (W_z (z p)))
-            (Complex.I • T_z.carrier (z p)) L_z (nativeRightColumn b₀) 1
-            (realMatrixC (nativeRoot (H p)) * pair_z.1) S_ord
-            (canonicalCarrierRightInverse (Complex.I • T_z.carrier (z p)) L_z)
-          fs.map (fun f => f p) = normalizeHistory (buf p : ℂ) vs →
-          (∀ x ∈ O, Tw_z.Segment m_proj S_ord 1 (W_z (z p)) (primaryNormalized 1 (W_z (z p)) d (W_z x)) d b C₀_seg) →
-          let Ufs := Fin fs.length × Fin 3
-          let SlotFs := Fin (Fintype.card (NativeFrozenSlot Ufs n cap Q_ord))
-          let rowsFs := fun (u : Ufs) a =>
-            markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-              H ξ (fs.get u.1) D₀ a u.2
-          let gradeFs := fun u : Ufs => positiveGrade fs u.1
-          let shiftFs := fun u : Ufs => u.2.val
-          ∀ A : GrowingPrimaryMenu SlotFs (ℝ × P₀) n,
-            A.mark = globalNativeTaylorMark Q_ord cap T rowsFs z gradeFs buf weight ξ H →
+          fs.map (fun f => f p) = normalizeHistory (buf p : ℂ)
+            (roomSourceVs hc site i «D» S_ord (H p) (ξ p) (z p) hSymm hHX basisZ b₀ l sample) →
+          (∀ x ∈ O,
+            (roomSourceTw hc site i «D» (H p) (ξ p) (z p) hSymm hHX basisZ).Segment m_proj S_ord 1
+              (compactHessCoframe hc (H p) (ξ p) hSymm hHX (z p))
+              (primaryNormalized 1 (compactHessCoframe hc (H p) (ξ p) hSymm hHX (z p)) d
+                (compactHessCoframe hc (H p) (ξ p) hSymm hHX x)) d b C₀_seg) →
+          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n S_ord Q_ord fs.length) (ℝ × P₀) n,
+            A.mark = globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T
+              (fun (u : Fin fs.length × Fin 3) a =>
+                markedReceiverRow basis j site.slope (roomSourceG site i) «D».frame
+                  (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (fs.get u.1) (3 * S_ord) a u.2)
+              z (fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1) buf weight ξ H →
             A.cutoff = χ → A.coordinate = frozenCoordinate →
-            A.grade = nativeSlotGrade (n := n) cap Q_ord shiftFs →
-            A.powers = nativeSlotPowers (J := Ufs) cap Q_ord →
-          let rowsU := fun (u : Uidx) a =>
-            markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-              H ξ (fs.get ⟨u.1.val, by rw [hLen]; exact u.1.isLt⟩) D₀ a u.2
-          let gradeU := fun u : Uidx => S_ord - u.1.val
-          let shiftU := fun u : Uidx => u.2.val
-          let mFlat : MarkParam Slot n :=
-            polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shiftU)
-              (globalNativeTaylorMark Q_ord cap T rowsU z gradeU buf weight ξ H ((d : ℝ) / (b : ℝ), p)))
+            A.grade = nativeSlotGrade (n := n) (roomSourceCap n S_ord) Q_ord (fun u : Fin fs.length × Fin 3 => u.2.val) →
+            A.powers = nativeSlotPowers (J := Fin fs.length × Fin 3) (roomSourceCap n S_ord) Q_ord →
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ site.window i,
-          let B := U.material site i mFlat (z p) d cut target window
-          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z p ∧ B_outer.width = d ∧
-            B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+            B_outer.frequency =
+              ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                (z p) d cut target window).frequency ∧
+            B_outer.cutoff =
+              ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                (z p) d cut target window).cutoff ∧
             (∀ x ∈ B_outer.body, ∀ u v : E n,
               ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
                 ForcingJet m_proj obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
-                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+                  (((B_outer.width : ℝ) ^ 2 *
+                    ((B_outer.width : ℝ) / ((b : ℝ) / (1 + gap⁻¹))) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
             (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
               ForcingJet N oneWidth univ {y}
-                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w •
+                  ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                    (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                    (z p) d cut target window).realShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
               ForcingJet N oneWidth univ {y}
-                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w •
+                  ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                    (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                    (z p) d cut target window).imagShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
       -- 4. Uniform continuum transport error for all `d_ang ≤ D_ang_max`
       (∀ d_ang : ℕ, d_ang ≤ D_ang_max →
@@ -873,9 +864,8 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
     intro d_ang hdAng P₀ site i hm hμ1 b d obs cut gap hb1 hdb hobs hcut1 hgap hCutAnn «D» hDj
       O opO hOsub hOtarget hOwin α «G» hShape hImm R₀ R_B F₀ E₁ hGeo hHess hSyn
       K Ω T H ξ fs hLen z buf weight p hp hBallO hBuf hSymm hHX hDegNorm
-      basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes hPos
-      rowsZ L_z T_z W_z Tw_z pair_z vs hSame hSeg Ufs SlotFs rowsFs gradeFs shiftFs
-      A hMark hCut hCoord hGrade hPow rowsU gradeU shiftU mFlat target window B buffer_eff
+      basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes
+      hSame hSeg A hMark hCut hCoord hGrade hPow target window
     let dF : Fin (D_ang_max + 1) := ⟨d_ang, Nat.lt_succ_of_le hdAng⟩
     have hRpadLe : Rpad_at dF ≤ R_pad := Finset.le_sup' Rpad_at (Finset.mem_univ dF)
     have hBallAt : closedBall (z p) ((d : ℝ) / (cut : ℝ) * Rpad_at dF) ⊆ O :=
