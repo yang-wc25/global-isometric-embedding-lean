@@ -73,7 +73,7 @@ theorem band1EnlargedHaloFactor_nonneg (n : ℕ) {A_cmp : ℝ} (hA : 0 ≤ A_cmp
 
 /-- Pre-state `ℝ≥0` Band-0 enlarged palette coefficient uniformly bounding `G₀`, `G₁`, and `G₂`. -/
 def band0EnlargedPaletteCoeff (M : Type uM) (L : Type uL)
-    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     (A_cmp : ℝ) (hA : 0 ≤ A_cmp) (sheets angles : ℕ) : ℝ≥0 :=
   ⟨((materialClusterRoomPriceAt (n := n) M L (band0EnlargedHaloWidthFactor A_cmp) * sheets * angles : ℕ) : ℝ) *
       (2 * band0EnlargedHaloStepFactor n A_cmp + 5) ^ n,
@@ -81,7 +81,7 @@ def band0EnlargedPaletteCoeff (M : Type uM) (L : Type uL)
 
 /-- Pre-state `ℝ≥0` Band-1 enlarged palette coefficient bounding `G₂` Band-1 (`P` & `R`). -/
 def band1EnlargedPaletteCoeff (M : Type uM) (L : Type uL)
-    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     (A_cmp : ℝ) (hA : 0 ≤ A_cmp) (sheets angles : ℕ) : ℝ≥0 :=
   ⟨((materialClusterRoomPriceAt (n := n) M L (band1EnlargedHaloFactor n A_cmp) * sheets * angles : ℕ) : ℝ) *
       (2 * band1EnlargedHaloFactor n A_cmp + 5) ^ n,
