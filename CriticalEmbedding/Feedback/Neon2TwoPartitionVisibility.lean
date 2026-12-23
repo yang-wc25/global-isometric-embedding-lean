@@ -214,7 +214,7 @@ theorem twoPartition_visible_radial_cell_words
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
               simp [index₀]
-            simpa only [q] using (congrArg (Fintype.equivFin lay₀) hq).trans ((Fintype.equivFin lay₀).apply_symm_apply l) }
+            exact Fin.ext (congrArg Fin.val ((congrArg (Fintype.equivFin lay₀) hq).trans ((Fintype.equivFin lay₀).apply_symm_apply l))) }
       let ticket₁ : Bank₁ ≃ Fin P₀.weight.count :=
         { toFun := fun a => Fintype.equivFin lay₁ ⟨⟨a.1, Fintype.equivFin (grid₁ a.1) a.2.1⟩, 0, a.2.2⟩
           invFun := fun l =>
@@ -232,7 +232,7 @@ theorem twoPartition_visible_radial_cell_words
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
               simp [index₁]
-            simpa only [q] using (congrArg (Fintype.equivFin lay₁) hq).trans ((Fintype.equivFin lay₁).apply_symm_apply l) }
+            exact Fin.ext (congrArg Fin.val ((congrArg (Fintype.equivFin lay₁) hq).trans ((Fintype.equivFin lay₁).apply_symm_apply l))) }
       let encode : Node → (ℕ ⊕ ℕ) := Sum.elim (fun a => .inl (ticket₀ a).val) (fun k => .inr (ticket₁ k).val)
       ∃ (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
         (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
@@ -296,7 +296,8 @@ theorem twoPartition_visible_radial_cell_words
       R₀ E₀ order₀ p₀ N₀ sheets₀ slots₀ C₀ par
       (Or.inl rfl) small step₀ spacing₀ w₀ within₀ bumps₀ siteSmall sheetBound₀ cut₀ rate₀ value₀ pos₀
       early₀ admitted₀ atoms₀ (fun _ _ => le_rfl) other later
-  refine Exists.elim hvel₀ fun rawCov₀ h0a => Exists.elim h0a.2.2 fun src₀ h0b => ?_
+  apply Exists.elim hvel₀; intro rawCov₀ h0a
+  apply Exists.elim h0a.2.2; intro src₀ h0b
   have layoutRaw₀ := h0b.1
   have smallBody₀ := h0b.2.1
   have rows₀ := h0b.2.2
@@ -306,7 +307,8 @@ theorem twoPartition_visible_radial_cell_words
       R₁ E₁ order₁ p₁ N₁ sheets₁ slots₁ C₁ par
       (Or.inr rfl) small step₁ spacing₁ w₁ within₁ bumps₁ siteSmall sheetBound₁ cut₁ rate₁ value₁ pos₁
       early₁ admitted₁ atoms₁ (fun _ _ => le_rfl) other later
-  refine Exists.elim hvel₁ fun rawCov₁ h1a => Exists.elim h1a.2.2 fun src₁ h1b => ?_
+  apply Exists.elim hvel₁; intro rawCov₁ h1a
+  apply Exists.elim h1a.2.2; intro src₁ h1b
   have layoutRaw₁ := h1b.1
   have smallBody₁ := h1b.2.1
   have rows₁ := h1b.2.2
