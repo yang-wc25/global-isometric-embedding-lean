@@ -635,6 +635,179 @@ private theorem stage1_complete_split_zeroMean_of_par_eq
   exact ⟨A₁, hspec, hcnt, huses hsupp₁, hfine, hret⟩
 
 set_option linter.constructorNameAsVariable false in
+/-- Split helper 1/2 for `stage0_build_of_opaque_spectrum`: single-letter package + carrier blanks. -/
+private theorem stage0_harmonic_and_blanks_opaque
+    {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
+    (kernels : Fin 3 → MaterialGridKernelCosts)
+    (hstable0 : MaterialGridKernelCosts.rates basis (rawRates 0) = rawRates 0)
+    (K₁p : NativeGridSeedCosts) (samp : PhysicalFeedbackParameters n r)
+    (hparEq0 : parₛ K₁p = samp)
+    {fee : ℝ} (hfee : 1 ≤ fee) (hdet0 : 2 * fee ≤ (K₁p.det 0 : ℝ))
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (coarse : Pos)
+    (hcollar : 2 * materialGridRadius n coarse ≤ site.atlas.radius)
+    (hdetAll : ∀ Δ : ℝ,
+      site.amplitude ^ samp.detLoss ≤ (commonMaterialDeterminantPrice K₁p.determinant : ℝ) * Δ →
+      materialGridRadius n coarse ≤
+        (commonMaterialSpectralFraction
+          (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)) : ℝ) * Δ)
+    (origin : «ι» → X) (idx : Cut → Fin n → ℤ)
+    {U : Weight} (G₀ : RegisteredGridSpectrum (live) U U U 0 Cut)
+    (cover : MixedPrimaryCover (live) U)
+    (hrooms₀ : roomPaletteBound site phase wave G₀ cover)
+    (hinj₀ : Injective (fun c : Cut => (G₀.origin c, idx c)))
+    (hbody₀ : ∀ c : Cut, G₀.body c = site.chart (G₀.origin c) '' tsupport (G₀.partition c))
+    (hcells₀ : ∀ c : Cut, G₀.body c = physicalGridSourceBody site.atlas site.center site.scale origin coarse (G₀.origin c) (idx c))
+    (hmasks₀ : ∀ c : Cut, (G₀.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin coarse (G₀.origin c) (idx c))
+    (hmanyK1p : cover.countRate ≤ K₁p.primaryCount.coefficient)
+    (hlossK1p : (cover.loss : ℝ) ≤ (K₁p.primaryCount.loss : ℝ) * (samp.β + samp.η))
+    (hcarrierG : ∀ c : Cut,
+      let z := nativeGridCenter (origin (G₀.origin c)) coarse (idx c)
+      closedBall z (materialGridRadius n coarse) ⊆ site.obs (G₀.origin c) →
+      ∀ l ∈ G₀.labels c, 2 ≤ l.support.card →
+      Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 0) (kernels 0)
+        (quarticFeedbackSourceOrder m₀ depthₛ 0) (G₀.origin c) l z (materialGridRadius n coarse)
+        (blockExponent r + 2 * samp.β) (materialCenterReserve site.amplitude samp.detLoss fee)))
+    (hmov0 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 0
+      let src := ((bookₛ K₁p).1 0).positiveRate
+      let cntRate := historyFineCellRate «ι» n (pricesₛ K₁p).primaryCount
+      let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+      ((cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
+    (herr0 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 0
+      let cntRate := historyFineCellRate «ι» n (pricesₛ K₁p).primaryCount
+      let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+      ((cntRate.coefficient : ℝ) * C_tr * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1)
+    (solves₀ : ∀ a : Fin G₀.count, (mixedGridLabel G₀.labels a).support.card ≤ 1 →
+      SingleLetterOwnerSolve (q := q) j β basis site phase wave G₀ r m₀ rawRates K₁p
+        origin coarse idx freq K_slow C_err γ_err a)
+    (hroomLoc₀ : ∀ a ha, (solves₀ a ha).room ⊆ closure (localSourceSet site phase wave G₀ a)) :
+    ∃ (harm₀ : QuarticComponentData n «ι» G₀.count) (p₀ : Fin G₀.count → QuarticModeField n M),
+      (∀ a (ha : (mixedGridLabel G₀.labels a).support.card ≤ 1), p₀ a = (solves₀ a ha).orientedMode) ∧
+      (∀ a, (mixedGridLabel G₀.labels a).support.card ≤ 1 →
+        G₀.reads harm₀ a ∧ harm₀.ModeReady site.chart site.obs site.reference site.σ site.δ
+          (quarticFeedbackBase m₀ depthₛ 0) a (p₀ a)) ∧
+      quarticModeBill (live) 1 (quarticFeedbackBase m₀ depthₛ 0) harm₀
+        (fun a => (mixedGridLabel G₀.labels a).support.card ≤ 1) ∧
+      (∀ a, (mixedGridLabel G₀.labels a).support.card ≤ 1 →
+        tsupport (p₀ a).realField ∪ tsupport (p₀ a).imagField ⊆
+          closure (localSourceSet site phase wave G₀ a)) ∧
+      (let keep := fun a : Fin G₀.count => 2 ≤ (mixedGridLabel G₀.labels a).support.card
+      (∀ a, (mixedGridLabel G₀.labels a).support.card ≤ 1) ∨
+      ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
+        let W := mixedGridWord (live) G₀.labels G₀.origin geometry a
+        let maskAt := fun y : X => G₀.partition (mixedGridCell G₀.labels a)
+          (((live).chart (G₀.origin (mixedGridCell G₀.labels a))).symm y)
+        (rawRates 0).buffered.words j β basis ({W.blank with seed := 1})
+          (site.chart W.source) site.G site.slope site.amplitude
+          (quarticFeedbackSourceOrder m₀ depthₛ 0) ∧
+        W.domain ∩ tsupport maskAt ⊆ W.outerBody ∧
+        G₀.body (mixedGridCell G₀.labels a) ⊆ W.domain ∧
+        (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
+        W.exponent = blockExponent r + 2 * samp.β ∧
+        site.amplitude ^ samp.detLoss ≤ (K₁p.buffered.det 0 : ℝ) * W.determinant ∧
+        W.samples = G₀.body (mixedGridCell G₀.labels a)) :=
+  Exists.elim (single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
+    G₀ cover hrooms₀ origin coarse idx hinj₀ hbody₀ hmanyK1p hlossK1p freq K_slow C_err γ_err hmov0 herr0 solves₀)
+  fun harm₀ hPkg1 =>
+  Exists.elim hPkg1 fun p₀ hPkg2 =>
+  have hblanks₀ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
+    kernels hstable0 K₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 0) origin coarse idx G₀
+    hcells₀ hmasks₀ hcarry hcollar hdetAll hfee hdet0 le_rfl hcarrierG
+  ⟨harm₀, p₀, hPkg2.1, hPkg2.2.1, hPkg2.2.2.1, hPkg2.2.2.2 hroomLoc₀, hblanks₀⟩
+
+set_option linter.constructorNameAsVariable false in
+/-- Split helper 2/2 for `stage0_build_of_opaque_spectrum`: complete split + harmonic receipts. -/
+private theorem stage0_split_of_harmonic_and_blanks_opaque
+    {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
+    (K₁p : NativeGridSeedCosts) (samp : PhysicalFeedbackParameters n r)
+    (hparEq0 : parₛ K₁p = samp)
+    (hmove0 : (K₁p.meanMovement 0 : ℝ) ≤ 3) (herr0_c : (K₁p.meanError 0 : ℝ) ≤ 3)
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (coarse : Pos) (hmeshSize : (coarse : ℝ) ≤ 1)
+    (hfitsFine : Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)) ≤ (coarse : ℝ))
+    {cap : ℝ} (hGate : ∀ coeff gain : ℝ, coeff ≤ cap → 1 / 40 ≤ gain → coeff * site.amplitude ^ gain ≤ 1)
+    (hAK1p : historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates K₁p ≤ cap)
+    (hwidth : site.exponent = blockExponent r + 2 * samp.β)
+    (fraction : Pos)
+    (hsmall0 : site.amplitude ≤ pricedGridAmplitudeCap (κ := Reg) (q := q) j β basis site.atlas
+      winₛ r m₀ rawRates K₁p fraction)
+    (origin : «ι» → X) (idx : Cut → Fin n → ℤ)
+    {U : Weight} (G₀ : RegisteredGridSpectrum (live) U U U 0 Cut)
+    (cover : MixedPrimaryCover (live) U)
+    (hrooms₀ : roomPaletteBound site phase wave G₀ cover)
+    (hinj₀ : Injective (fun c : Cut => (G₀.origin c, idx c)))
+    (hov₀ : ∀ x, (G₀.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n)
+    (hbody₀ : ∀ c : Cut, G₀.body c = site.chart (G₀.origin c) '' tsupport (G₀.partition c))
+    (hcells₀ : ∀ c : Cut, G₀.body c = physicalGridSourceBody site.atlas site.center site.scale origin coarse (G₀.origin c) (idx c))
+    (hmasks₀ : ∀ c : Cut, (G₀.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin coarse (G₀.origin c) (idx c))
+    (hmanyK1p : cover.countRate ≤ K₁p.primaryCount.coefficient)
+    (hlossK1p : (cover.loss : ℝ) ≤ (K₁p.primaryCount.loss : ℝ) * (samp.β + samp.η))
+    (hvelU₀_K1p : ∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow U a (quarticFeedbackSourceOrder m₀ depthₛ 0)
+        ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        ((bookₛ K₁p).2 0) (samp.β + samp.η) 0 z)
+    (mean₀_stage0 : MaterialGridMeanData (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0)
+    (solves₀ : ∀ a : Fin G₀.count, (mixedGridLabel G₀.labels a).support.card ≤ 1 →
+      SingleLetterOwnerSolve (q := q) j β basis site phase wave G₀ r m₀ rawRates K₁p
+        origin coarse idx freq K_slow C_err γ_err a)
+    (harm₀ : QuarticComponentData n «ι» G₀.count) (p₀ : Fin G₀.count → QuarticModeField n M)
+    (hp₀Eq : ∀ a (ha : (mixedGridLabel G₀.labels a).support.card ≤ 1), p₀ a = (solves₀ a ha).orientedMode)
+    (hsingle₀ : ∀ a, (mixedGridLabel G₀.labels a).support.card ≤ 1 →
+      G₀.reads harm₀ a ∧ harm₀.ModeReady site.chart site.obs site.reference site.σ site.δ
+        (quarticFeedbackBase m₀ depthₛ 0) a (p₀ a))
+    (hone₀ : quarticModeBill (live) 1 (quarticFeedbackBase m₀ depthₛ 0) harm₀
+      (fun a => (mixedGridLabel G₀.labels a).support.card ≤ 1))
+    (hsupp₀ : ∀ a, (mixedGridLabel G₀.labels a).support.card ≤ 1 →
+      tsupport (p₀ a).realField ∪ tsupport (p₀ a).imagField ⊆
+        closure (localSourceSet site phase wave G₀ a))
+    (hblanks₀ :
+      let keep := fun a : Fin G₀.count => 2 ≤ (mixedGridLabel G₀.labels a).support.card
+      (∀ a, (mixedGridLabel G₀.labels a).support.card ≤ 1) ∨
+      ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
+        let W := mixedGridWord (live) G₀.labels G₀.origin geometry a
+        let maskAt := fun y : X => G₀.partition (mixedGridCell G₀.labels a)
+          (((live).chart (G₀.origin (mixedGridCell G₀.labels a))).symm y)
+        (rawRates 0).buffered.words j β basis ({W.blank with seed := 1})
+          (site.chart W.source) site.G site.slope site.amplitude
+          (quarticFeedbackSourceOrder m₀ depthₛ 0) ∧
+        W.domain ∩ tsupport maskAt ⊆ W.outerBody ∧
+        G₀.body (mixedGridCell G₀.labels a) ⊆ W.domain ∧
+        (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
+        W.exponent = blockExponent r + 2 * samp.β ∧
+        site.amplitude ^ samp.detLoss ≤ (K₁p.buffered.det 0 : ℝ) * W.determinant ∧
+        W.samples = G₀.body (mixedGridCell G₀.labels a)) :
+    ∃ A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0 Cut,
+      A₀.spectrum = G₀ ∧
+      (live).uses A₀.output ((live).forcing U U U 0) ∧
+      HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates K₁p A₀ ∧
+      roomPaletteBound site phase wave A₀.spectrum cover ∧
+      (∀ x, (A₀.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) ∧
+      Injective (fun c : Cut => (A₀.spectrum.origin c, idx c)) ∧
+      (∀ c : Cut, A₀.spectrum.body c = site.chart (A₀.spectrum.origin c) '' tsupport (A₀.spectrum.partition c)) ∧
+      HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
+        K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
+  Exists.elim (stage0_complete_split_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
+    G₀ mean₀_stage0 hmove0 herr0_c harm₀ p₀ hsingle₀ hone₀ hsupp₀ cover hrooms₀
+    hmanyK1p hlossK1p hGate hAK1p hwidth fraction hsmall0 hov₀ origin coarse idx hcells₀ hmasks₀
+    hmeshSize hfitsFine hblanks₀ hvelU₀_K1p)
+  fun A₀ hSp =>
+  have hA₀spec := hSp.1
+  have hharm₀ : HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
+      K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
+    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
+      K₁p A₀ G₀ harm₀ p₀ hA₀spec hSp.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₀ hp₀Eq
+  ⟨A₀, hA₀spec, hSp.2.1, hSp.2.2.1,
+    by rw [hA₀spec]; exact hrooms₀,
+    fun x => by rw [hA₀spec]; exact hov₀ x,
+    by rw [hA₀spec]; exact hinj₀,
+    fun c => by rw [hA₀spec]; exact hbody₀ c, hharm₀⟩
+
+set_option linter.constructorNameAsVariable false in
 /-- Purely opaque-spectrum Stage-0 builder (free `Cut`, `G₀`, `cover`, `K₁p`, `samp`) so `obtain`
 never unfolds `historyMixedSpectrum`, `enlargePrimaryCover`, or `Finset.univ ×ˢ box`. -/
 private theorem stage0_build_of_opaque_spectrum
@@ -713,28 +886,16 @@ private theorem stage0_build_of_opaque_spectrum
       HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
         K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
   Exists.elim hsolves0 fun solves₀ hroomLoc₀ =>
-  Exists.elim (single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
-    G₀ cover hrooms₀ origin coarse idx hinj₀ hbody₀ hmanyK1p hlossK1p freq K_slow C_err γ_err hmov0 herr0 solves₀)
-  fun harm₀ hPkg1 =>
-  Exists.elim hPkg1 fun p₀ hPkg2 =>
-  have hblanks₀ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
-    kernels hstable0 K₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 0) origin coarse idx G₀
-    hcells₀ hmasks₀ hcarry hcollar hdetAll hfee hdet0 le_rfl hcarrierG
-  Exists.elim (stage0_complete_split_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
-    G₀ mean₀_stage0 hmove0 herr0_c harm₀ p₀ hPkg2.2.1 hPkg2.2.2.1 (hPkg2.2.2.2 hroomLoc₀) cover hrooms₀
-    hmanyK1p hlossK1p hGate hAK1p hwidth fraction hsmall0 hov₀ origin coarse idx hcells₀ hmasks₀
-    hmeshSize hfitsFine hblanks₀ hvelU₀_K1p)
-  fun A₀ hSp =>
-  have hA₀spec := hSp.1
-  have hharm₀ : HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
-      K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
-    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
-      K₁p A₀ G₀ harm₀ p₀ hA₀spec hSp.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₀ hPkg2.1
-  ⟨A₀, hA₀spec, hSp.2.1, hSp.2.2.1,
-    by rw [hA₀spec]; exact hrooms₀,
-    fun x => by rw [hA₀spec]; exact hov₀ x,
-    by rw [hA₀spec]; exact hinj₀,
-    fun c => by rw [hA₀spec]; exact hbody₀ c, hharm₀⟩
+  Exists.elim (stage0_harmonic_and_blanks_opaque (q := q) j β basis site phase wave r m₀ rawRates
+    kernels hstable0 K₁p samp hparEq0 hfee hdet0 freq K_slow C_err γ_err hcarry coarse hcollar hdetAll
+    origin idx G₀ cover hrooms₀ hinj₀ hbody₀ hcells₀ hmasks₀ hmanyK1p hlossK1p hcarrierG hmov0 herr0
+    solves₀ hroomLoc₀)
+  fun harm₀ h1 =>
+  Exists.elim h1 fun p₀ h2 =>
+  stage0_split_of_harmonic_and_blanks_opaque (q := q) j β basis site phase wave r m₀ rawRates
+    K₁p samp hparEq0 hmove0 herr0_c freq K_slow C_err γ_err coarse hmeshSize hfitsFine
+    hGate hAK1p hwidth fraction hsmall0 origin idx G₀ cover hrooms₀ hinj₀ hov₀ hbody₀ hcells₀ hmasks₀
+    hmanyK1p hlossK1p hvelU₀_K1p mean₀_stage0 solves₀ harm₀ p₀ h2.1 h2.2.1 h2.2.2.1 h2.2.2.2.1 h2.2.2.2.2
 
 set_option linter.constructorNameAsVariable false in
 /-- Opaque-book Stage-0 builder producing `A₀` and `hharm₀` via `stage0_build_of_opaque_spectrum`. -/
@@ -993,6 +1154,186 @@ private theorem twoTier_atomic_stage0_bridge
   exact ⟨A₀, hA₀spec, husesY, hfine₀, hroomsA₀, hovA₀, hharm₀, hvelY₁_mid1p⟩
 
 set_option linter.constructorNameAsVariable false in
+/-- Split helper 1/2 for `stage1_build_of_opaque_spectrum`: single-letter package + carrier blanks. -/
+private theorem stage1_harmonic_and_blanks_opaque
+    {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
+    (kernels : Fin 3 → MaterialGridKernelCosts)
+    (hstable1 : MaterialGridKernelCosts.rates basis (rawRates 1) = rawRates 1)
+    (K₁p mid₁p : NativeGridSeedCosts) (samp : PhysicalFeedbackParameters n r)
+    (hparEq1 : parₛ mid₁p = samp)
+    {fee : ℝ} (hfee : 1 ≤ fee) (hdet1 : 2 * fee ≤ (mid₁p.det 1 : ℝ))
+    (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (coarse : Pos)
+    (hcollar : 2 * materialGridRadius n coarse ≤ site.atlas.radius)
+    (hdetAll : ∀ Δ : ℝ,
+      site.amplitude ^ samp.detLoss ≤ (commonMaterialDeterminantPrice mid₁p.determinant : ℝ) * Δ →
+      materialGridRadius n coarse ≤
+        (commonMaterialSpectralFraction
+          (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)) : ℝ) * Δ)
+    (origin : «ι» → X) (idx : Cut → Fin n → ℤ)
+    {U : Weight}
+    (A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0 Cut)
+    (G₁ : RegisteredGridSpectrum (live) U A₀.output U 1 Cut)
+    (cover : MixedPrimaryCover (live) U)
+    (hrooms₁ : roomPaletteBound site phase wave G₁ cover)
+    (hinj₁ : Injective (fun c : Cut => (G₁.origin c, idx c)))
+    (hbody₁ : ∀ c : Cut, G₁.body c = site.chart (G₁.origin c) '' tsupport (G₁.partition c))
+    (hcells₁ : ∀ c : Cut, G₁.body c = physicalGridSourceBody site.atlas site.center site.scale origin coarse (G₁.origin c) (idx c))
+    (hmasks₁ : ∀ c : Cut, (G₁.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin coarse (G₁.origin c) (idx c))
+    (hmany : cover.countRate ≤ mid₁p.primaryCount.coefficient)
+    (hloss : (cover.loss : ℝ) ≤ (mid₁p.primaryCount.loss : ℝ) * (samp.β + samp.η))
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (hmov1 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 1
+      let src := ((bookₛ mid₁p).1 1).positiveRate
+      let cntRate := historyFineCellRate «ι» n (pricesₛ mid₁p).primaryCount
+      let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+      ((cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
+    (herr1 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 1
+      let cntRate := historyFineCellRate «ι» n (pricesₛ mid₁p).primaryCount
+      let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+      ((cntRate.coefficient : ℝ) * C_tr * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1)
+    (hcarrierG : ∀ c : Cut,
+      let z := nativeGridCenter (origin (G₁.origin c)) coarse (idx c)
+      closedBall z (materialGridRadius n coarse) ⊆ site.obs (G₁.origin c) →
+      ∀ l ∈ G₁.labels c, 2 ≤ l.support.card →
+      Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 1) (kernels 1)
+        (quarticFeedbackSourceOrder m₀ depthₛ 1) (G₁.origin c) l z (materialGridRadius n coarse)
+        (blockExponent r + 2 * samp.β) (materialCenterReserve site.amplitude samp.detLoss fee)))
+    (solves₁ : ∀ a : Fin G₁.count, (mixedGridLabel G₁.labels a).support.card ≤ 1 →
+      SingleLetterOwnerSolve (q := q) j β basis site phase wave G₁ r m₀ rawRates mid₁p
+        origin coarse idx freq K_slow C_err γ_err a)
+    (hroomLoc₁ : ∀ a ha, (solves₁ a ha).room ⊆ closure (localSourceSet site phase wave G₁ a)) :
+    ∃ (harm₁ : QuarticComponentData n «ι» G₁.count) (p₁ : Fin G₁.count → QuarticModeField n M),
+      (∀ a (ha : (mixedGridLabel G₁.labels a).support.card ≤ 1), p₁ a = (solves₁ a ha).orientedMode) ∧
+      (∀ a, (mixedGridLabel G₁.labels a).support.card ≤ 1 →
+        G₁.reads harm₁ a ∧ harm₁.ModeReady site.chart site.obs site.reference site.σ site.δ
+          (quarticFeedbackBase m₀ depthₛ 1) a (p₁ a)) ∧
+      quarticModeBill (live) 2 (quarticFeedbackBase m₀ depthₛ 1) harm₁
+        (fun a => (mixedGridLabel G₁.labels a).support.card ≤ 1) ∧
+      (∀ a, (mixedGridLabel G₁.labels a).support.card ≤ 1 →
+        tsupport (p₁ a).realField ∪ tsupport (p₁ a).imagField ⊆
+          closure (localSourceSet site phase wave G₁ a)) ∧
+      (let keep := fun a : Fin G₁.count => 2 ≤ (mixedGridLabel G₁.labels a).support.card
+      (∀ a, (mixedGridLabel G₁.labels a).support.card ≤ 1) ∨
+      ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
+        let W := mixedGridWord (live) G₁.labels G₁.origin geometry a
+        let maskAt := fun y : X => G₁.partition (mixedGridCell G₁.labels a)
+          (((live).chart (G₁.origin (mixedGridCell G₁.labels a))).symm y)
+        (rawRates 1).buffered.words j β basis ({W.blank with seed := 1})
+          (site.chart W.source) site.G site.slope site.amplitude
+          (quarticFeedbackSourceOrder m₀ depthₛ 1) ∧
+        W.domain ∩ tsupport maskAt ⊆ W.outerBody ∧
+        G₁.body (mixedGridCell G₁.labels a) ⊆ W.domain ∧
+        (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
+        W.exponent = blockExponent r + 2 * samp.β ∧
+        site.amplitude ^ samp.detLoss ≤ (mid₁p.buffered.det 1 : ℝ) * W.determinant ∧
+        W.samples = G₁.body (mixedGridCell G₁.labels a)) :=
+  Exists.elim (single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates mid₁p samp hparEq1
+    G₁ cover hrooms₁ origin coarse idx hinj₁ hbody₁ hmany hloss freq K_slow C_err γ_err hmov1 herr1 solves₁)
+  fun harm₁ hPkg1 =>
+  Exists.elim hPkg1 fun p₁ hPkg2 =>
+  have hblanks₁ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
+    kernels hstable1 mid₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 1) origin coarse idx G₁
+    hcells₁ hmasks₁ hcarry hcollar hdetAll hfee hdet1 le_rfl hcarrierG
+  ⟨harm₁, p₁, hPkg2.1, hPkg2.2.1, hPkg2.2.2.1, hPkg2.2.2.2 hroomLoc₁, hblanks₁⟩
+
+set_option linter.constructorNameAsVariable false in
+/-- Split helper 2/2 for `stage1_build_of_opaque_spectrum`: zero-mean split + harmonic receipts. -/
+private theorem stage1_split_of_harmonic_and_blanks_opaque
+    {Cut : Type*} [DecidableEq Cut] [Fintype Cut]
+    (K₁p mid₁p : NativeGridSeedCosts) (samp : PhysicalFeedbackParameters n r)
+    (hparEq1 : parₛ mid₁p = samp)
+    (hmove1 : (mid₁p.meanMovement 1 : ℝ) ≤ 3) (herr1_c : (mid₁p.meanError 1 : ℝ) ≤ 3)
+    (coarse : Pos) (hmeshSize : (coarse : ℝ) ≤ 1)
+    (hfitsFine : Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)) ≤ (coarse : ℝ))
+    {cap : ℝ} (hGate : ∀ coeff gain : ℝ, coeff ≤ cap → 1 / 40 ≤ gain → coeff * site.amplitude ^ gain ≤ 1)
+    (hAmid1p : historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates mid₁p ≤ cap)
+    (hwidth : site.exponent = blockExponent r + 2 * samp.β)
+    (fraction : Pos)
+    (hsmall1 : site.amplitude ≤ pricedGridAmplitudeCap (κ := Reg) (q := q) j β basis site.atlas
+      winₛ r m₀ rawRates mid₁p fraction)
+    (origin : «ι» → X) (idx : Cut → Fin n → ℤ)
+    {U : Weight} (hzeroU : U.weight.mean = 0)
+    (A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0 Cut)
+    (G₁ : RegisteredGridSpectrum (live) U A₀.output U 1 Cut)
+    (cover : MixedPrimaryCover (live) U)
+    (hrooms₁ : roomPaletteBound site phase wave G₁ cover)
+    (hinj₁ : Injective (fun c : Cut => (G₁.origin c, idx c)))
+    (hov₁ : ∀ x, (G₁.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n)
+    (hbody₁ : ∀ c : Cut, G₁.body c = site.chart (G₁.origin c) '' tsupport (G₁.partition c))
+    (hcells₁ : ∀ c : Cut, G₁.body c = physicalGridSourceBody site.atlas site.center site.scale origin coarse (G₁.origin c) (idx c))
+    (hmasks₁ : ∀ c : Cut, (G₁.partition c : M → ℝ) = physicalGridMask site.atlas site.center site.scale origin coarse (G₁.origin c) (idx c))
+    (hmany : cover.countRate ≤ mid₁p.primaryCount.coefficient)
+    (hloss : (cover.loss : ℝ) ≤ (mid₁p.primaryCount.loss : ℝ) * (samp.β + samp.η))
+    (hvelU₁' : ∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow U a (quarticFeedbackSourceOrder m₀ depthₛ 1)
+        ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ ((bookₛ mid₁p).2 0) (samp.β + samp.η) 0 z)
+    (hvelY₁' : ∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow A₀.output a (quarticFeedbackSourceOrder m₀ depthₛ 1)
+        ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ ((bookₛ mid₁p).2 1) (samp.β + samp.η) 1 z)
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (solves₁ : ∀ a : Fin G₁.count, (mixedGridLabel G₁.labels a).support.card ≤ 1 →
+      SingleLetterOwnerSolve (q := q) j β basis site phase wave G₁ r m₀ rawRates mid₁p
+        origin coarse idx freq K_slow C_err γ_err a)
+    (harm₁ : QuarticComponentData n «ι» G₁.count) (p₁ : Fin G₁.count → QuarticModeField n M)
+    (hp₁Eq : ∀ a (ha : (mixedGridLabel G₁.labels a).support.card ≤ 1), p₁ a = (solves₁ a ha).orientedMode)
+    (hsingle₁ : ∀ a, (mixedGridLabel G₁.labels a).support.card ≤ 1 →
+      G₁.reads harm₁ a ∧ harm₁.ModeReady site.chart site.obs site.reference site.σ site.δ
+        (quarticFeedbackBase m₀ depthₛ 1) a (p₁ a))
+    (hone₁ : quarticModeBill (live) 2 (quarticFeedbackBase m₀ depthₛ 1) harm₁
+      (fun a => (mixedGridLabel G₁.labels a).support.card ≤ 1))
+    (hsupp₁ : ∀ a, (mixedGridLabel G₁.labels a).support.card ≤ 1 →
+      tsupport (p₁ a).realField ∪ tsupport (p₁ a).imagField ⊆
+        closure (localSourceSet site phase wave G₁ a))
+    (hblanks₁ :
+      let keep := fun a : Fin G₁.count => 2 ≤ (mixedGridLabel G₁.labels a).support.card
+      (∀ a, (mixedGridLabel G₁.labels a).support.card ≤ 1) ∨
+      ∃ geometry : Cut → (Reg →₀ ℤ) → MixedIntegerWord Reg «ι» S X n q, ∀ a, keep a →
+        let W := mixedGridWord (live) G₁.labels G₁.origin geometry a
+        let maskAt := fun y : X => G₁.partition (mixedGridCell G₁.labels a)
+          (((live).chart (G₁.origin (mixedGridCell G₁.labels a))).symm y)
+        (rawRates 1).buffered.words j β basis ({W.blank with seed := 1})
+          (site.chart W.source) site.G site.slope site.amplitude
+          (quarticFeedbackSourceOrder m₀ depthₛ 1) ∧
+        W.domain ∩ tsupport maskAt ⊆ W.outerBody ∧
+        G₁.body (mixedGridCell G₁.labels a) ⊆ W.domain ∧
+        (site.chart W.source).symm '' W.outerBody ⊆ site.window W.source ∧
+        W.exponent = blockExponent r + 2 * samp.β ∧
+        site.amplitude ^ samp.detLoss ≤ (mid₁p.buffered.det 1 : ℝ) * W.determinant ∧
+        W.samples = G₁.body (mixedGridCell G₁.labels a)) :
+    ∃ A₁ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates mid₁p U A₀.output U 1 Cut,
+      A₁.mean.count = 0 ∧
+      (live).uses A₁.output ((live).forcing U A₀.output U 1) ∧
+      HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates mid₁p A₁ ∧
+      roomPaletteBound site phase wave A₁.spectrum cover ∧
+      (∀ x, (A₁.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) ∧
+      (∀ c : Cut, A₁.spectrum.body c = site.chart (A₁.spectrum.origin c) '' tsupport (A₁.spectrum.partition c)) ∧
+      Injective (fun c : Cut => (A₁.spectrum.origin c, idx c)) ∧
+      HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
+        mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth :=
+  Exists.elim (stage1_complete_split_zeroMean_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates
+    K₁p mid₁p samp hparEq1 hzeroU A₀ G₁ hmove1 herr1_c
+    harm₁ p₁ hsingle₁ hone₁ hsupp₁ cover hrooms₁ hmany hloss
+    hGate hAmid1p hwidth fraction hsmall1 hov₁ origin coarse idx hcells₁ hmasks₁
+    hmeshSize hfitsFine hblanks₁ hvelU₁' hvelY₁')
+  fun A₁ hSp =>
+  have hA₁spec := hSp.1
+  have hharm₁ : HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
+      mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth :=
+    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
+      mid₁p A₁ G₁ harm₁ p₁ hA₁spec hSp.2.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₁ hp₁Eq
+  ⟨A₁, hSp.2.1, hSp.2.2.1, hSp.2.2.2.1,
+    by rw [hA₁spec]; exact hrooms₁,
+    fun x => by rw [hA₁spec]; exact hov₁ x,
+    fun c => by rw [hA₁spec]; exact hbody₁ c,
+    by rw [hA₁spec]; exact hinj₁, hharm₁⟩
+
+set_option linter.constructorNameAsVariable false in
 /-- Purely opaque-spectrum Stage-1 builder (free `Cut`, `G₁`, `cover`, `K₁p`, `mid₁p`, `samp`) so
 `obtain` never unfolds `historyMixedSpectrum`, `enlargePrimaryCover`, or `Finset.univ ×ˢ box`. -/
 private theorem stage1_build_of_opaque_spectrum
@@ -1075,29 +1416,17 @@ private theorem stage1_build_of_opaque_spectrum
       HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
         mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth :=
   Exists.elim hsolves1 fun solves₁ hroomLoc₁ =>
-  Exists.elim (single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates mid₁p samp hparEq1
-    G₁ cover hrooms₁ origin coarse idx hinj₁ hbody₁ hmany hloss freq K_slow C_err γ_err hmov1 herr1 solves₁)
-  fun harm₁ hPkg1 =>
-  Exists.elim hPkg1 fun p₁ hPkg2 =>
-  have hblanks₁ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
-    kernels hstable1 mid₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 1) origin coarse idx G₁
-    hcells₁ hmasks₁ hcarry hcollar hdetAll hfee hdet1 le_rfl hcarrierG
-  Exists.elim (stage1_complete_split_zeroMean_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates
-    K₁p mid₁p samp hparEq1 hzeroU A₀ G₁ hmove1 herr1_c
-    harm₁ p₁ hPkg2.2.1 hPkg2.2.2.1 (hPkg2.2.2.2 hroomLoc₁) cover hrooms₁ hmany hloss
-    hGate hAmid1p hwidth fraction hsmall1 hov₁ origin coarse idx hcells₁ hmasks₁
-    hmeshSize hfitsFine hblanks₁ hvelU₁' hvelY₁')
-  fun A₁ hSp =>
-  have hA₁spec := hSp.1
-  have hharm₁ : HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
-      mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth :=
-    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
-      mid₁p A₁ G₁ harm₁ p₁ hA₁spec hSp.2.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₁ hPkg2.1
-  ⟨A₁, hSp.2.1, hSp.2.2.1, hSp.2.2.2.1,
-    by rw [hA₁spec]; exact hrooms₁,
-    fun x => by rw [hA₁spec]; exact hov₁ x,
-    fun c => by rw [hA₁spec]; exact hbody₁ c,
-    by rw [hA₁spec]; exact hinj₁, hharm₁⟩
+  Exists.elim (stage1_harmonic_and_blanks_opaque (q := q) j β basis site phase wave r m₀ rawRates
+    kernels hstable1 K₁p mid₁p samp hparEq1 hfee hdet1 hcarry coarse hcollar hdetAll
+    origin idx A₀ G₁ cover hrooms₁ hinj₁ hbody₁ hcells₁ hmasks₁ hmany hloss freq K_slow C_err γ_err
+    hmov1 herr1 hcarrierG solves₁ hroomLoc₁)
+  fun harm₁ h1 =>
+  Exists.elim h1 fun p₁ h2 =>
+  stage1_split_of_harmonic_and_blanks_opaque (q := q) j β basis site phase wave r m₀ rawRates
+    K₁p mid₁p samp hparEq1 hmove1 herr1_c coarse hmeshSize hfitsFine
+    hGate hAmid1p hwidth fraction hsmall1 origin idx hzeroU A₀ G₁ cover hrooms₁ hinj₁ hov₁ hbody₁
+    hcells₁ hmasks₁ hmany hloss hvelU₁' hvelY₁' freq K_slow C_err γ_err solves₁ harm₁ p₁
+    h2.1 h2.2.1 h2.2.2.1 h2.2.2.2.1 h2.2.2.2.2
 
 set_option linter.constructorNameAsVariable false in
 /-- Opaque-book Stage-1 bridge building zero-mean `A₁` and `hharm₁` via `stage1_build_of_opaque_spectrum`. -/
