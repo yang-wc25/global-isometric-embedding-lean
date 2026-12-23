@@ -258,7 +258,10 @@ theorem twoPartition_visible_radial_cell_words_of_covers
     hA hδ feeNN tol hC_hit).choose_spec
   have paid := spec.2.2 h₀ site.positive low (site.scale : ℝ) site.scale.property.le siteSmall
   have base := paid e e (Or.inl rfl) (Or.inl rfl)
-  have nonneg : 0 ≤ halo := by dsimp only [halo, span, twoPartitionEnlargedSpan]; positivity
+  have nonneg : 0 ≤ halo := by
+    have hh₀ : 0 ≤ h₀ := site.positive.le
+    dsimp only [halo, span, twoPartitionEnlargedSpan]
+    positivity
   refine ⟨nonneg, by rw [widthEq₀]; exact base.1, ?_⟩
   intro packets₀ packets₁ other later index₀ index₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁ room₀ room₁
     ticket₀ ticket₁ encode src₀ src₁ hSrc₁ phase₁ waves installed cover₀ cover₁ layout₀ layout₁
@@ -285,19 +288,20 @@ theorem twoPartition_visible_radial_cell_words_of_covers
     ext l
     by_cases hl : l ∈ m.support
     · obtain ⟨a, rfl⟩ := hInRange l hl
-      rw [Finsupp.mapDomain_apply hEncInj, hNodeApply]
+      rw [Finsupp.mapDomain_apply_of_injective hEncInj, hNodeApply]
     · have hm0 : m l = 0 := Finsupp.notMem_support_iff.mp hl
       rw [hm0]
       by_cases hEx : ∃ a : Node, encode a = l
       · obtain ⟨a, rfl⟩ := hEx
-        rw [Finsupp.mapDomain_apply hEncInj, hNodeApply, hm0]
+        rw [Finsupp.mapDomain_apply_of_injective hEncInj, hNodeApply, hm0]
       · exact Finsupp.mapDomain_notin_range mNode l hEx
-  have hHitNode (a : Node) (ha : a ∈ mNode.support) :
+  have hHitNode (a : Node) : a ∈ mNode.support →
       match a with
       | .inl a₀ => ∃ y ∈ twoPartitionEnlargedWindow site origins b o idx R_hit,
           (site.chart o).symm y ∈ (site.chart (cover₀.source (ticket₀ a₀))).symm '' cover₀.body (ticket₀ a₀)
       | .inr a₁ => ∃ y ∈ twoPartitionEnlargedWindow site origins b o idx R_hit,
           (site.chart o).symm y ∈ (site.chart (cover₁.source (ticket₁ a₁))).symm '' cover₁.body (ticket₁ a₁) := by
+    intro ha
     have hl : encode a ∈ m.support := (hNodeSupp a).mp ha
     cases a with
     | inl a₀ =>
