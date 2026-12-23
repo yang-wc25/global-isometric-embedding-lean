@@ -63,6 +63,7 @@ open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
 open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2NormalizedHistoryBounds
 open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
+open CriticalEmbedding.Feedback.Neon2TransportMenuJets
 open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
@@ -75,7 +76,25 @@ open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private abbrev bandMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev bandMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] bandMapNorm bandMapSpace
+
+private abbrev bandFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bandFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] bandFormNorm bandFormSpace
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
@@ -132,7 +151,7 @@ private lemma active_latticeSites_ball_card_le {n : ℕ} (sites : Finset (Fin n 
       rw [div_le_iff₀ r_step.property]; linarith only [hCoord.1]
     have hHi : (m j : ℝ) ≤ (-x j + R) / (r_step : ℝ) := by
       rw [le_div_iff₀ r_step.property]; linarith only [hCoord.2]
-    exact ⟨Int.floor_le_iff.mpr hLo, Int.le_ceil_iff.mpr (by
+    exact ⟨Int.floor_le_iff.mpr (by linarith only [hLo]), Int.le_ceil_iff.mpr (by
       have hlt : (m j : ℝ) - 1 < (-x j + R) / (r_step : ℝ) := by linarith only [hHi]
       exact_mod_cast hlt)⟩
   have hCardLe : (sites.filter (fun m => dist x (physicalLatticeSite (r_step : ℝ) m) ≤ R)).card ≤ box.card :=
@@ -144,7 +163,7 @@ private lemma active_latticeSites_ball_card_le {n : ℕ} (sites : Finset (Fin n 
         ≤ (box.card : ℝ) := Nat.cast_le.mpr hCardLe
     _ = ∏ j : Fin n, ((Finset.Icc (lo j) (hi j)).card : ℝ) := hBoxCard
     _ ≤ ∏ _j : Fin n, (2 * (R / (r_step : ℝ)) + 3) := by
-          refine Finset.prod_le_prod (fun j _ => Nat.cast_nonneg _) fun j _ => ?_
+          refine Finset.prod_le_prod₀ (fun j _ => Nat.cast_nonneg _) (fun j _ => ?_)
           have hab : (-x j - R) / (r_step : ℝ) ≤ (-x j + R) / (r_step : ℝ) :=
             div_le_div_of_nonneg_right (by linarith only [hR]) r_step.property.le
           have h1 := int_icc_card_le_real ((-x j - R) / (r_step : ℝ)) ((-x j + R) / (r_step : ℝ)) hab
@@ -154,7 +173,7 @@ private lemma active_latticeSites_ball_card_le {n : ℕ} (sites : Finset (Fin n 
     _ = (2 * (R / (r_step : ℝ)) + 3) ^ n := by simp
 
 lemma primaryCutoffBody_subset_closedBall_ex {n : ℕ} {χ : E n → ℝ} {R_χ : ℝ}
-    (hRχ : 0 ≤ R_χ) (hχSupp : tsupport χ ⊆ closedBall (0 : E n) R_χ) (z : E n) (d ρ_cut : Pos) :
+    (_hRχ : 0 ≤ R_χ) (hχSupp : tsupport χ ⊆ closedBall (0 : E n) R_χ) (z : E n) (d ρ_cut : Pos) :
     primaryCutoffBody (fun y => χ ((ρ_cut : ℝ) • y)) z d ⊆ closedBall z ((d : ℝ) / (ρ_cut : ℝ) * R_χ) := by
   intro x hx
   rw [primaryCutoffBody_offset] at hx
@@ -173,6 +192,20 @@ lemma primaryCutoffBody_subset_closedBall_ex {n : ℕ} {χ : E n → ℝ} {R_χ 
   have hMul := mul_le_mul_of_nonneg_left hOff d.property.le
   rw [← mul_assoc, mul_inv_cancel₀ d.property.ne', one_mul] at hMul
   exact hMul.trans_eq (by ring)
+
+private lemma chartTensorField_finset_sum {n : ℕ} {M «α» : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M]
+    (e : OpenPartialHomeomorph M (E n)) (s : Finset «α»)
+    (T : «α» → TensorSection (I := 𝓘(ℝ, E n)) (M := M)) :
+    chartTensorField e (∑ a ∈ s, T a) = fun z => ∑ a ∈ s, chartTensorField e (T a) z := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    funext z; ext u v; rfl
+  | @insert a s ha ih =>
+    rw [Finset.sum_insert ha, chartTensorField_add, ih]
+    funext z
+    simp only [Pi.add_apply, Finset.sum_insert ha]
 
 /-- **Single-Room Outer-Minus-Taylor Hermitian Sum Bound (`room_outerWave_hermitian_diff_sum_jet`)**:
 Sums `outerWave_hermitian_diff_jet` over all `(a, m, l)` in one room, collapsing at each point
@@ -209,7 +242,7 @@ theorem room_outerWave_hermitian_diff_sum_jet {n : ℕ} {M «ι» : Type*}
           GaussianPrimary.envelope y • (B_ref a m l).imagShape y) E_diff)
     (wtRule : Fin count → ↥sites → Fin L_at → ℝ)
     (hWtNN : ∀ a m l, 0 ≤ wtRule a m l) (hWtSum : ∀ a m, ∑ l : Fin L_at, wtRule a m l = 1)
-    (amp : Fin count → E n → ℝ) (M_mag : ℝ) (hMmag : 0 ≤ M_mag)
+    (amp : Fin count → E n → ℝ) (M_mag : ℝ) (_hMmag : 0 ≤ M_mag)
     (hAmpBd : ∀ a (m : ↥sites), |amp a (physicalLatticeSite (r_step : ℝ) m.val)| ≤ M_mag) :
     let mag := fun (a : Fin count) (m : ↥sites) (l : Fin L_at) =>
       Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule a m l) * amp a (physicalLatticeSite (r_step : ℝ) m.val)
@@ -238,25 +271,27 @@ theorem room_outerWave_hermitian_diff_sum_jet {n : ℕ} {M «ι» : Type*}
     dsimp only [FixedGaussianMaterial.body]
     rw [(hRefMeta a m l).2.1, (hRefMeta a m l).2.2.1, (hRefMeta a m l).2.2.2.2]
     exact primaryCutoffBody_subset_closedBall_ex hRχ hχSupp _ d ρ_cut
-  have hSumEq : H_outer - H_ref = ∑ a : Fin count, ∑ m : ↥sites, ∑ l : Fin L_at, Δ a m l := by
-    dsimp only [H_outer, H_ref, Δ]
-    rw [← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun m _ => ?_
-    rw [← Finset.sum_sub_distrib]
   have hChartSum : chartTensorField (site.chart s) (H_outer - H_ref) =
       fun x => ∑ a : Fin count, ∑ m : ↥sites, ∑ l : Fin L_at, chartTensorField (site.chart s) (Δ a m l) x := by
-    rw [hSumEq]
+    rw [chartTensorField_sub]
     funext x
-    simp only [chartTensorField_sum, Finset.sum_apply]
+    simp only [Pi.sub_apply, H_outer, H_ref, chartTensorField_finset_sum,
+      ← Finset.sum_sub_distrib, Δ, chartTensorField_sub]
   have hTermSm (a : Fin count) (m : ↥sites) (l : Fin L_at) :
       ContDiffOn ℝ ∞ (chartTensorField (site.chart s) (Δ a m l)) (site.chart s).target := by
     have h1 := (hEach a m l).2.1; rwa [hChartEq a m l] at h1
   have hSm : ContDiffOn ℝ ∞ (chartTensorField (site.chart s) (H_outer - H_ref)) (site.chart s).target := by
     rw [hChartSum]
     exact ContDiffOn.sum fun a _ => ContDiffOn.sum fun m _ => ContDiffOn.sum fun l _ => hTermSm a m l
-  refine ⟨hSm, by positivity, fun k hk x hx => ?_⟩
+  have hOutNN : 0 ≤ (count : ℝ) * (2 * R_χ + 3) ^ n * ((ρ_cut : ℝ)⁻¹) ^ n * M_mag ^ 2 * unitDiff :=
+    mul_nonneg
+      (mul_nonneg
+        (mul_nonneg
+          (mul_nonneg (Nat.cast_nonneg count) (pow_nonneg (by linarith only [hRχ]) n))
+          (pow_nonneg (inv_nonneg.mpr ρ_cut.property.le) n))
+        (sq_nonneg M_mag))
+      hUnitNN
+  refine ⟨hSm, hOutNN, fun k hk x hx => ?_⟩
   let R_rad : ℝ := (d : ℝ) / (ρ_cut : ℝ) * R_χ
   let activeM : Finset (↥sites) :=
     Finset.univ.filter (fun m : ↥sites => dist x (physicalLatticeSite (r_step : ℝ) m.val) ≤ R_rad)
@@ -268,10 +303,11 @@ theorem room_outerWave_hermitian_diff_sum_jet {n : ℕ} {M «ι» : Type*}
       rintro ⟨y, hy, hEq⟩
       rw [hChartEq a m l] at hEq
       have hyT : y ∈ (site.chart s).target := by
-        have h1 := (B_ref a m l).target hy; rwa [hChartEq a m l] at h1
+        have h1 := (B_ref a m l).target hy; rwa [(hRefMeta a m l).1] at h1
       have hxy : x = y := by
         have h1 := congrArg (site.chart s) hEq
-        rwa [(site.chart s).right_inv hyT, (site.chart s).right_inv hx] at h1
+        rw [(site.chart s).right_inv hyT, (site.chart s).right_inv hx] at h1
+        exact h1.symm
       exact hNotBall (hxy ▸ hBodySub a m l hy)
     have hNotCl : (site.chart s).symm x ∉ closure {p : M | Δ a m l p ≠ 0} :=
       fun h => hNotBody ((hEach a m l).1 h)
@@ -316,7 +352,7 @@ theorem room_outerWave_hermitian_diff_sum_jet {n : ℕ} {M «ι» : Type*}
     simp_rw [hSq, ← Finset.sum_mul, ← Finset.mul_sum, hWtSum a m, mul_one]
     have hAmpSq : (amp a (physicalLatticeSite (r_step : ℝ) m.val)) ^ 2 ≤ M_mag ^ 2 := by
       rw [← sq_abs]; exact pow_le_pow_left₀ (abs_nonneg _) (hAmpBd a m) 2
-    exact mul_le_mul_of_nonneg_left hAmpSq (by positivity)
+    exact mul_le_mul_of_nonneg_left hAmpSq (pow_nonneg (div_nonneg r_step.property.le d.property.le) n)
   have hCardAct : (activeM.card : ℝ) ≤ (2 * R_χ + 3) ^ n * ((ρ_cut : ℝ)⁻¹) ^ n * ((d : ℝ) / (r_step : ℝ)) ^ n := by
     have hCardEq : activeM.card = (sites.filter (fun m => dist x (physicalLatticeSite (r_step : ℝ) m) ≤ R_rad)).card := by
       refine Finset.card_bij (fun m _ => m.val)
@@ -325,7 +361,8 @@ theorem room_outerWave_hermitian_diff_sum_jet {n : ℕ} {M «ι» : Type*}
         (fun m hm => ⟨⟨m, (Finset.mem_filter.mp hm).1⟩,
           Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hm).2⟩, rfl⟩)
     rw [hCardEq]
-    have hRaw := active_latticeSites_ball_card_le sites r_step x (by dsimp only [R_rad]; positivity)
+    have hRradNN : 0 ≤ R_rad := mul_nonneg (div_nonneg d.property.le ρ_cut.property.le) hRχ
+    have hRaw := active_latticeSites_ball_card_le sites r_step x hRradNN
     have h1Le : (1 : ℝ) ≤ (ρ_cut : ℝ)⁻¹ * ((d : ℝ) / (r_step : ℝ)) :=
       one_le_mul_of_one_le_of_one_le ((one_le_inv₀ ρ_cut.property).mpr hρ1) ((one_le_div r_step.property).mpr hrd)
     have hBase : 2 * (R_rad / (r_step : ℝ)) + 3 ≤ (2 * R_χ + 3) * ((ρ_cut : ℝ)⁻¹ * ((d : ℝ) / (r_step : ℝ))) := by
@@ -337,12 +374,12 @@ theorem room_outerWave_hermitian_diff_sum_jet {n : ℕ} {M «ι» : Type*}
     calc
       (2 * (R_rad / (r_step : ℝ)) + 3) ^ n
           ≤ ((2 * R_χ + 3) * ((ρ_cut : ℝ)⁻¹ * ((d : ℝ) / (r_step : ℝ)))) ^ n :=
-            pow_le_pow_left₀ (by dsimp only [R_rad]; positivity) hBase n
+            pow_le_pow_left₀ (by linarith only [div_nonneg hRradNN r_step.property.le]) hBase n
       _ = (2 * R_χ + 3) ^ n * ((ρ_cut : ℝ)⁻¹) ^ n * ((d : ℝ) / (r_step : ℝ)) ^ n := by
             rw [mul_pow, mul_pow, mul_assoc]
   rw [hDerivSum]
   have hCancel : ((d : ℝ) / (r_step : ℝ)) ^ n * ((r_step : ℝ) / (d : ℝ)) ^ n = 1 := by
-    rw [← mul_pow, div_mul_div_cancel₀ d.property.ne', div_self r_step.property.ne', one_pow]
+    rw [← mul_pow, div_mul_div_cancel₀ r_step.property.ne', div_self d.property.ne', one_pow]
   calc
     (d : ℝ) ^ k * ‖∑ a : Fin count, ∑ m ∈ activeM, ∑ l : Fin L_at,
         iteratedFDeriv ℝ k (chartTensorField (site.chart s) (Δ a m l)) x‖
@@ -362,7 +399,8 @@ theorem room_outerWave_hermitian_diff_sum_jet {n : ℕ} {M «ι» : Type*}
           simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]; ring
     _ ≤ (count : ℝ) * ((2 * R_χ + 3) ^ n * ((ρ_cut : ℝ)⁻¹) ^ n * ((d : ℝ) / (r_step : ℝ)) ^ n) *
           (((r_step : ℝ) / (d : ℝ)) ^ n * M_mag ^ 2 * unitDiff) :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hCardAct (Nat.cast_nonneg count)) (by positivity)
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hCardAct (Nat.cast_nonneg count))
+            (mul_nonneg (mul_nonneg (pow_nonneg (div_nonneg r_step.property.le d.property.le) n) (sq_nonneg M_mag)) hUnitNN)
     _ = (count : ℝ) * (2 * R_χ + 3) ^ n * ((ρ_cut : ℝ)⁻¹) ^ n *
           (((d : ℝ) / (r_step : ℝ)) ^ n * ((r_step : ℝ) / (d : ℝ)) ^ n) * M_mag ^ 2 * unitDiff := by ring
     _ = (count : ℝ) * (2 * R_χ + 3) ^ n * ((ρ_cut : ℝ)⁻¹) ^ n * M_mag ^ 2 * unitDiff := by
@@ -372,10 +410,12 @@ private lemma fUnit_scale_sigma {n : ℕ} {Ang : Type*}
     [NormedAddCommGroup Ang] [NormedSpace ℝ Ang]
     {O : Set (E n)} {b : Pos} {c₀ : E n} {Q_quad : ℕ}
     {guard σ_s : E n → ℝ} {B_σ M_room c_pd : ℝ}
+    {K_form : ((Ang × E n) × E n) → ChartForm (E n)}
+    (opO : IsOpen O) (hgSm : ContDiff ℝ ∞ guard) (hgSupp : tsupport guard ⊆ O)
+    (hKsm : ContDiff ℝ ∞ K_form)
     (hBσ : 0 ≤ B_σ)
     (hσSm : ContDiffOn ℝ ∞ σ_s O)
     (hσJet : WeightedJetBound Q_quad b O σ_s B_σ)
-    {K_form : ((Ang × E n) × E n) → ChartForm (E n)}
     (p : Ang) (u y : E n) (q : ℕ)
     (hUnit : ∀ σ₁ : E n → ℝ, ContDiffOn ℝ ∞ σ₁ O → WeightedJetBound Q_quad b O σ₁ 1 →
       ‖iteratedFDeriv ℝ q (fun trip : (Ang × E n) × E n =>
@@ -396,7 +436,7 @@ private lemma fUnit_scale_sigma {n : ℕ} {Ang : Type*}
           have hσ0 : σ_s (c₀ + (b : ℝ) • trip.1.2) = 0 := abs_nonpos_iff.mp h0
           rw [hσ0, mul_zero]
         · rfl
-      rw [hG0, zero_smul]
+      rw [hG0, zero_smul ℝ (K_form trip)]
     rw [hEq0]
     have hZ : iteratedFDeriv ℝ q (fun _ : (Ang × E n) × E n => (0 : ChartForm (E n))) ((p, u), y) = 0 := by
       rcases eq_or_ne q 0 with rfl | hq0
@@ -407,9 +447,9 @@ private lemma fUnit_scale_sigma {n : ℕ} {Ang : Type*}
     have hσ₁Sm : ContDiffOn ℝ ∞ σ₁ O := contDiffOn_const.mul hσSm
     have hσ₁Jet : WeightedJetBound Q_quad b O σ₁ 1 := by
       refine ⟨zero_le_one, fun k hk x hx => ?_⟩
-      have hSc : σ₁ = B_σ⁻¹ • σ_s := rfl
-      rw [hSc, iteratedFDeriv_const_smul_apply', norm_smul, Real.norm_eq_abs,
-        abs_of_pos (inv_pos.mpr hBpos)]
+      have hSc : σ₁ = fun y => B_σ⁻¹ • σ_s y := rfl
+      rw [hSc, iteratedFDeriv_const_smul_apply' ((hσSm.contDiffAt (opO.mem_nhds hx)).of_le (by simp)),
+        norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hBpos)]
       have h1 := hσJet.2 k hk x hx
       calc
         (b : ℝ) ^ k * (B_σ⁻¹ * ‖iteratedFDeriv ℝ k σ_s x‖)
@@ -418,18 +458,27 @@ private lemma fUnit_scale_sigma {n : ℕ} {Ang : Type*}
         _ = 1 := inv_mul_cancel₀ hBpos.ne'
     have hFunEq : (fun trip : (Ang × E n) × E n =>
           guardedSqExt O guard σ_s (c₀ + (b : ℝ) • trip.1.2) • K_form trip) =
-        B_σ • (fun trip : (Ang × E n) × E n =>
-          guardedSqExt O guard σ₁ (c₀ + (b : ℝ) • trip.1.2) • K_form trip) := by
+        fun trip : (Ang × E n) × E n =>
+          B_σ • (guardedSqExt O guard σ₁ (c₀ + (b : ℝ) • trip.1.2) • K_form trip) := by
       funext trip
-      change guardedSqExt O guard σ_s (c₀ + (b : ℝ) • trip.1.2) • K_form trip =
-        B_σ • (guardedSqExt O guard σ₁ (c₀ + (b : ℝ) • trip.1.2) • K_form trip)
       rw [smul_smul]
       congr 1
       dsimp only [guardedSqExt, σ₁]
       split_ifs with hx
       · field_simp [hBpos.ne']
       · ring
-    rw [hFunEq, iteratedFDeriv_const_smul_apply', norm_smul, Real.norm_eq_abs, abs_of_pos hBpos, mul_assoc]
+    have hArgSm : ContDiff ℝ ∞ (fun trip : (Ang × E n) × E n => c₀ + (b : ℝ) • trip.1.2) := by
+      have h1 : ContDiff ℝ ∞ (fun trip : (Ang × E n) × E n => trip.1) := contDiff_fst
+      have h2 : ContDiff ℝ ∞ (fun p : Ang × E n => p.2) := contDiff_snd
+      exact contDiff_const.add ((h2.comp h1).const_smul (b : ℝ))
+    have hGSm : ContDiff ℝ ∞ (fun trip : (Ang × E n) × E n =>
+        guardedSqExt O guard σ₁ (c₀ + (b : ℝ) • trip.1.2)) :=
+      (guardedSqExt_spec opO hgSm hgSupp hσ₁Sm).1.comp hArgSm
+    have hF₁Sm : ContDiff ℝ ∞ (fun trip : (Ang × E n) × E n =>
+        guardedSqExt O guard σ₁ (c₀ + (b : ℝ) • trip.1.2) • K_form trip) :=
+      hGSm.smul hKsm
+    rw [hFunEq, iteratedFDeriv_const_smul_apply' (hF₁Sm.contDiffAt.of_le (by simp)),
+      norm_smul, Real.norm_eq_abs, abs_of_pos hBpos, mul_assoc]
     exact mul_le_mul_of_nonneg_left (hUnit σ₁ hσ₁Sm hσ₁Jet) hBpos.le
 
 /-- **Pure Stage-A Uniform-Dimension Transport Prices (`exists_uniform_angDim_transport_prices`)**:
@@ -456,19 +505,12 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hH₀ : 0 ≤ H₀) (hEsyn : 0 ≤ E_syn)
     (hC₀ : 0 ≤ C₀_seg) (hP₁ : 0 ≤ P₁_dual) (hcIntr : 0 < c_intr) (hcU : 0 < c_U)
     (hBη : 0 ≤ B_η) (hBg : 0 ≤ B_g) :
-    let D₀ := 3 * S_ord
-    let cap := n * (D₀ + 1)
-    let Uidx := Fin (S_ord + 1) × Fin 3
-    let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-    let Q_data := max (J_max + 1) Q_quad
     ∃ (C_hist M_c_box L_q M_room_1 : ℝ) (E_str : ℝ≥0) (R_pad : ℝ)
       (C_env : ℕ → ℕ → ℝ) (C_tr P_prof_B : ℝ) (C_att_B : ℕ → ℕ → ℝ),
       1 ≤ C_hist ∧ 0 ≤ M_c_box ∧ 1 ≤ L_q ∧ 0 ≤ M_room_1 ∧ 0 < R_pad ∧
       (∀ N ≤ Q_ord, ∀ P_mom : ℕ, 0 ≤ C_env N P_mom) ∧
       0 ≤ C_tr ∧ 0 < P_prof_B ∧ (∀ N_att P_mom : ℕ, 0 < C_att_B N_att P_mom) ∧
-      let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-        (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc
-      -- 1. Uniform grade-matched history jets for all `d_ang ≤ D_ang_max` (at `Q_data`)
+      -- 1. Uniform grade-matched history jets for all `d_ang ≤ D_ang_max` (at `max (J_max + 1) Q_quad`)
       (∀ d_ang : ℕ, d_ang ≤ D_ang_max →
         let Ang := EuclideanSpace ℝ (Fin d_ang)
         ∀ {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {μ : ℝ}
@@ -489,11 +531,11 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           let «G» := F ∘ (e.symm : E n → M)
           let graph := purchasedGlobalKernelGraph «D» x₀ O_big opObig hx₀ hObigSub hSmall
           PhysicalSourceRowGeometry j μ «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-            O_big O_big b b (S_ord + 2 + Q_data) cG G₀ R₀ R_B F₀ E₁ →
-          ForcingJet (S_ord + 2 + Q_data) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
-          ForcingJet (S_ord + 2 + Q_data) w_big O_big O_big (fun y => metricKernelProjection met («D».row y)) M_P →
-          ForcingJet (S_ord + 2 + Q_data) w_big O_big O_big (fderiv ℝ (fun y => metricKernelProjection met («D».row y))) M_dP →
-          ForcingJet Q_data w_big O_big O_big graph.inclusion M_incl →
+            O_big O_big b b (S_ord + 2 + max (J_max + 1) Q_quad) cG G₀ R₀ R_B F₀ E₁ →
+          ForcingJet (S_ord + 2 + max (J_max + 1) Q_quad) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
+          ForcingJet (S_ord + 2 + max (J_max + 1) Q_quad) w_big O_big O_big (fun y => metricKernelProjection met («D».row y)) M_P →
+          ForcingJet (S_ord + 2 + max (J_max + 1) Q_quad) w_big O_big O_big (fderiv ℝ (fun y => metricKernelProjection met («D».row y))) M_dP →
+          ForcingJet (max (J_max + 1) Q_quad) w_big O_big O_big graph.inclusion M_incl →
           ∀ (c₀ : E n) (Ω_u : Set (E n × Ang)) (_opΩu : IsOpen Ω_u)
             (_hMaps : MapsTo (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) Ω_u O_big)
             (H : E n × Ang → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Ang → StrongDual ℝ (E n))
@@ -506,20 +548,20 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           ContDiffOn ℝ ∞ (fun q : E n × Ang =>
             (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
              ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-          JetBudget Q_data oneWidth Ω_u Ω_u (fun q : E n × Ang =>
+          JetBudget (max (J_max + 1) Q_quad) oneWidth Ω_u Ω_u (fun q : E n × Ang =>
             (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
              ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
-          (∀ r, 1 ≤ r → r ≤ Q_data → ∀ q ∈ Ω_u,
+          (∀ r, 1 ≤ r → r ≤ max (J_max + 1) Q_quad → ∀ q ∈ Ω_u,
             ‖iteratedFDeriv ℝ r (fun q' : E n × Ang =>
               (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q'.1, q'.2) rc.1 rc.2),
                ξ (c₀ + (b : ℝ) • q'.1, q'.2))) q‖ ≤ L_slow * gap) →
           (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-            JetBudget Q_data oneWidth Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-            ∀ r, 1 ≤ r → r ≤ Q_data → ∀ q ∈ Ω_u,
+            JetBudget (max (J_max + 1) Q_quad) oneWidth Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+            ∀ r, 1 ≤ r → r ≤ max (J_max + 1) Q_quad → ∀ q ∈ Ω_u,
               ‖iteratedFDeriv ℝ r (fun q' : E n × Ang => bRight (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
           (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-            JetBudget Q_data oneWidth Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-            ∀ r, 1 ≤ r → r ≤ Q_data → ∀ q ∈ Ω_u,
+            JetBudget (max (J_max + 1) Q_quad) oneWidth Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+            ∀ r, 1 ≤ r → r ≤ max (J_max + 1) Q_quad → ∀ q ∈ Ω_u,
               ‖iteratedFDeriv ℝ r (fun q' : E n × Ang => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
           ‖graph.coordinates‖ ≤ M_P →
           let rows := fun p : E n × Ang => nativeGraphRows «D» graph basK p.1
@@ -547,14 +589,15 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
                 (gramDet (Ucol (c₀ + (b : ℝ) • q.1, q.2)))|) →
           let fs := materialCoefficients Qop R_inv L B 1 Ucol (fun _ => (b : ℂ)) S_ord
           (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-            ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ D₀) ∧
+            (listGetByLen fs (materialCoefficients_length Qop R_inv L B 1 Ucol (fun _ => (b : ℂ)) S_ord) t
+              (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ 3 * S_ord) ∧
           ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-            JetBudget Q_data oneWidth Ω_u Ω_u
+            JetBudget (max (J_max + 1) Q_quad) oneWidth Ω_u Ω_u
               (fun q : E n × Ang =>
-                polyCutVec D₀ ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩)
+                polyCutVec (3 * S_ord) (listGetByLen fs (materialCoefficients_length Qop R_inv L B 1 Ucol (fun _ => (b : ℂ)) S_ord) t
                   (c₀ + (b : ℝ) • q.1, q.2) l))
               (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val))) ∧
-      -- 2. Uniform monomial homotopy path for all `d_ang ≤ D_ang_max` into ONE box `U.parameters`
+      -- 2. Uniform monomial homotopy path for all `d_ang ≤ D_ang_max` into ONE box `roomSourceMenu.parameters`
       (∀ d_ang : ℕ, d_ang ≤ D_ang_max →
         let Ang := EuclideanSpace ℝ (Fin d_ang)
         ∀ (b d : Pos) (μ gap : ℝ), 0 < μ → μ ≤ 1 → (b : ℝ) ≤ 1 → (d : ℝ) ≤ (b : ℝ) →
@@ -565,9 +608,9 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           O ⊆ O_eta → closure O_eta ⊆ O_big → IsCompact (closure O_eta) →
         ∀ (z₀ : E n), z₀ ∈ O_eta →
         ∀ R₀ R_B F₀ E₁ : ℝ,
-          PhysicalSourceRowGeometry j μ «G» frame strength O_big O_big b b (Q_ord + Q_data) cG G₀ R₀ R_B F₀ E₁ →
-          ForcingJet (Q_ord + Q_data) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
-          ForcingJet (Q_ord + Q_data) b O_big O_big (normalSynthesisMap j μ «G» frame strength) E_syn →
+          PhysicalSourceRowGeometry j μ «G» frame strength O_big O_big b b (Q_ord + max (J_max + 1) Q_quad) cG G₀ R₀ R_B F₀ E₁ →
+          ForcingJet (Q_ord + max (J_max + 1) Q_quad) b O_big O_big (ShapeResponse.rawHessian «G») H₀ →
+          ForcingJet (Q_ord + max (J_max + 1) Q_quad) b O_big O_big (normalSynthesisMap j μ «G» frame strength) E_syn →
         ∀ (Ω_ang K_ang : Set Ang), IsOpen Ω_ang → IsCompact K_ang → K_ang ⊆ Ω_ang →
         ∀ (p₀ : Ang), p₀ ∈ K_ang →
         ∀ (c₀ : E n) (h ν : ℝ), h ∈ Ioc (0 : ℝ) 1 → 0 ≤ ν →
@@ -576,35 +619,35 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
         ∀ (H : E n × Ang → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Ang → StrongDual ℝ (E n))
           (fs : List (E n × Ang → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
           (T : NativeMaterialBuffer (closure O_eta ×ˢ K_ang) (O_big ×ˢ Ω_ang)),
-          let rows := fun (u : Uidx) a =>
-            markedReceiverRow basis j μ «G» frame strength H ξ (fs.get ⟨u.1.val, by rw [hLen]; exact u.1.isLt⟩) D₀ a u.2
-          let grade := fun u : Uidx => S_ord - u.1.val
-          let shift := fun u : Uidx => u.2.val
+          let rows := fun (u : roomSourceUidx S_ord) a =>
+            markedReceiverRow basis j μ «G» frame strength H ξ (listGetByLen fs hLen u.1) (3 * S_ord) a u.2
+          let grade := fun u : roomSourceUidx S_ord => S_ord - u.1.val
+          let shift := fun u : roomSourceUidx S_ord => u.2.val
           let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
-          PolynomialMarkSmooth (globalNativeTaylorMark Q_ord cap T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H) →
+          PolynomialMarkSmooth (globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H) →
           (∀ q ∈ Ω_u, (H (c₀ + (b : ℝ) • q.1, q.2)).transpose = H (c₀ + (b : ℝ) • q.1, q.2) ∧
             (phaseImaginaryWeight (H (c₀ + (b : ℝ) • q.1, q.2))).PosDef) →
           (∀ q ∈ Ω_u, (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
             ξ (c₀ + (b : ℝ) • q.1, q.2)) ∈ compactHessXi n M_H c_pd M_ξ) →
           ContDiffOn ℝ ∞ (fun q : E n × Ang => (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
             ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-          JetBudget Q_data oneWidth Ω_u Ω_u (fun q : E n × Ang =>
+          JetBudget (max (J_max + 1) Q_quad) oneWidth Ω_u Ω_u (fun q : E n × Ang =>
             (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
              ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
           (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-            ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ D₀) →
+            (listGetByLen fs hLen t (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ 3 * S_ord) →
           (∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-            JetBudget Q_data oneWidth Ω_u Ω_u
-              (fun q : E n × Ang => polyCutVec D₀ ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l))
+            JetBudget (max (J_max + 1) Q_quad) oneWidth Ω_u Ω_u
+              (fun q : E n × Ang => polyCutVec (3 * S_ord) (listGetByLen fs hLen t (c₀ + (b : ℝ) • q.1, q.2) l))
               (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val))) →
-          let markOf (r : ℝ) (p : Ang) (z : E n) : MarkParam Slot n :=
-            polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shift)
-              (globalNativeTaylorMark Q_ord cap T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H (r, (z, p))))
+          let markOf (r : ℝ) (p : Ang) (z : E n) : MarkParam (roomSourceSlot n S_ord Q_ord) n :=
+            polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) (roomSourceCap n S_ord) Q_ord shift)
+              (globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H (r, (z, p))))
           let θ_tr : ℝ := ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
-          ∃ q_path : ℝ → Ang → E n → MarkParam Slot n,
+          ∃ q_path : ℝ → Ang → E n → MarkParam (roomSourceSlot n S_ord Q_ord) n,
             ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path p.1.1 p.1.2 p.2) ∧
             (∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ z : E n,
-              q_path s p z ∈ U.parameters ∧
+              q_path s p z ∈ (roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters ∧
               (markParamToPolynomialMark (q_path s p z)).width = s * (d : ℝ) ∧
               (markParamToPolynomialMark (q_path s p z)).weight = 1) ∧
             (∀ s : ℝ, ∀ p ∈ K_ang, ∀ z ∈ O, q_path s p z = markOf (s * ((d : ℝ) / (b : ℝ))) p z) ∧
@@ -616,13 +659,14 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
               ∀ p ∈ K_ang, ∀ u : E n, c₀ + (b : ℝ) • u ∈ tsupport guard → ∀ y : E n, ∀ q ≤ Q_quad,
                 let F_unit : ((Ang × E n) × E n) → ChartForm (E n) := fun trip =>
                   guardedSqExt O guard σ_s (c₀ + (b : ℝ) • trip.1.2) •
-                    cutSlotChartForm (U.mark (q_path 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
-                      χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
+                    cutSlotChartForm ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark
+                        (q_path 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
+                      χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (h ^ ν) trip.2
                 ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ (B_σ * M_room_1) * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2))) ∧
       -- 3. Uniform exact outer wave `sourceProjection` & slow-envelope difference for all `d_ang ≤ D_ang_max`
       (∀ d_ang : ℕ, d_ang ≤ D_ang_max →
         let P₀ := E n × EuclideanSpace ℝ (Fin d_ang)
-        ∀ (site : MixedPhysicalSite Reg «ι» n M) (i : «ι») (hm : 0 < site.slope) (hμ1 : site.slope ≤ 1)
+        ∀ (site : MixedPhysicalSite Reg «ι» n M) (i : «ι») (_hm : 0 < site.slope) (_hμ1 : site.slope ≤ 1)
           (b d obs cut : Pos) (gap : ℝ), (b : ℝ) ≤ 1 → (d : ℝ) ≤ (b : ℝ) →
           (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 → 0 < gap →
           (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
@@ -642,12 +686,12 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
         ∀ (K Ω : Set P₀) (T : NativeMaterialBuffer K Ω)
           (H : P₀ → Matrix (Fin n) (Fin n) ℂ) (ξ : P₀ → StrongDual ℝ (E n))
           (fs : List (P₀ → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
-          (z : P₀ → E n) (buf weight : P₀ → ℝ) (p : P₀) (hp : p ∈ K),
+          (z : P₀ → E n) (buf weight : P₀ → ℝ) (p : P₀) (_hp : p ∈ K),
           closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O → buf p = (b : ℝ) →
           (hSymm : (H p).transpose = H p) →
           (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H p rc.1 rc.2), ξ p) ∈ compactHessXi n M_H c_pd M_ξ) →
           (∀ u : Fin fs.length, ∀ l : Fin n,
-            ((fs.get u p) l).totalDegree ≤ D₀ ∧ polyCutNorm D₀ ((fs.get u p) l) ≤ C_hist * (1 + gap⁻¹) ^ S_ord) →
+            ((fs.get u p) l).totalDegree ≤ 3 * S_ord ∧ polyCutNorm (3 * S_ord) ((fs.get u p) l) ≤ C_hist * (1 + gap⁻¹) ^ S_ord) →
           ∀ (basisZ : Module.Basis (Fin n) ℝ («D».row (z p)).ker)
             (_hDim : Module.finrank ℝ («D».row (z p)).ker = n)
             (dual : Fin n → E n → StrongDual ℝ S)
@@ -725,9 +769,10 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           WeightedJetBound (J_max + 1) w O guard B_g →
         ∀ (h ν θ_tr : ℝ), h ∈ Ioc (0 : ℝ) 1 → 0 ≤ ν → 0 ≤ θ_tr →
           R_χ * ((d : ℝ) / h ^ ν) ≤ R_pad_g * (w : ℝ) →
-        ∀ (q_path : Fin count → ℝ → EuclideanSpace ℝ (Fin d_ang) → E n → MarkParam Slot n),
+        ∀ (q_path : Fin count → ℝ → EuclideanSpace ℝ (Fin d_ang) → E n → MarkParam (roomSourceSlot n S_ord Q_ord) n),
           (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × EuclideanSpace ℝ (Fin d_ang)) × E n => q_path a p.1.1 p.1.2 p.2)) →
-          (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : EuclideanSpace ℝ (Fin d_ang), ∀ x : E n, q_path a s p x ∈ U.parameters) →
+          (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : EuclideanSpace ℝ (Fin d_ang), ∀ x : E n,
+            q_path a s p x ∈ (roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters) →
           (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ θ : Θ, ∀ k', 1 ≤ k' → k' ≤ J_max + 1 → ∀ x : E n,
             (w : ℝ) ^ k' * ‖iteratedFDeriv ℝ k' (fun z => q_path a s (key θ) z) x‖ ≤ L_q) →
           (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ θ : Θ,
@@ -736,11 +781,12 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           (∀ a, ContDiffOn ℝ ∞ (Φ₀_col a) O) →
           (∀ a, ∀ x ∈ O, ∀ r_i c_j,
             Φ₀_col a x (EuclideanSpace.basisFun (Fin n) ℝ r_i) (EuclideanSpace.basisFun (Fin n) ℝ c_j) =
-              ∫ θ : Θ, (∫ y : E n, U.fullSlot (EuclideanSpace.basisFun (Fin n) ℝ r_i)
+              ∫ θ : Θ, (∫ y : E n, (roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).fullSlot
+                (EuclideanSpace.basisFun (Fin n) ℝ r_i)
                 (EuclideanSpace.basisFun (Fin n) ℝ c_j) (q_path a 0 (key θ) x, y)) ∂μ) →
         let F_sheet : Fin count → ((EuclideanSpace ℝ (Fin d_ang) × E n) × E n) → ChartForm (E n) := fun a trip =>
-          cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
-            (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
+          cutSlotChartForm ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 trip.1.1 trip.1.2))
+            χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (h ^ ν) trip.2
         let Φ_cut_chart : (Fin count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
           ∑ a : Fin count, angularSiteContinuum μ key (guardedSqExt O guard (s_i a)) (F_sheet a) (d : ℝ) x
         let Φ₀_chart : (Fin count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
@@ -757,11 +803,12 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           WeightedJetBound j w univ (fun x => Φ_cut_chart s_i x - Φ₀_chart s_i x)
             ((count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) *
               C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s))) ∧
-      -- 5. Uniform profile & pointwise attenuated profile bounds for `B = U.material`
-      (∀ (site : MixedPhysicalSite Reg «ι» n M) (s : «ι») (m : MarkParam Slot n), m ∈ U.parameters →
+      -- 5. Uniform profile & pointwise attenuated profile bounds for `B = roomSourceMenu.material`
+      (∀ (site : MixedPhysicalSite Reg «ι» n M) (s : «ι») (m : MarkParam (roomSourceSlot n S_ord Q_ord) n),
+        m ∈ (roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters →
         ∀ (center : E n) (d ρ_cut : Pos), (ρ_cut : ℝ) ≤ 1 →
         ∀ target window,
-        let B := U.material site s m center d ρ_cut target window
+        let B := (roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site s m center d ρ_cut target window
         ForcingJet (N_prof + 1) oneWidth univ univ (fun y => GaussianPrimary.envelope y • B.realShape y) P_prof_B ∧
         ForcingJet (N_prof + 1) oneWidth univ univ (fun y => GaussianPrimary.envelope y • B.imagShape y) P_prof_B ∧
         ∀ (N_att P_mom : ℕ) (y : E n),
@@ -769,8 +816,11 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
             (C_att_B N_att P_mom / (1 + ‖y‖) ^ P_mom) ∧
           ForcingJet (N_att + 1) oneWidth univ {y} (fun u => GaussianPrimary.envelope u • B.imagShape u)
             (C_att_B N_att P_mom / (1 + ‖y‖) ^ P_mom)) := by
-  classical
-  intro D₀ cap Uidx Slot Q_data
+  let D₀ := 3 * S_ord
+  let cap := roomSourceCap n S_ord
+  let Uidx := roomSourceUidx S_ord
+  let Slot := roomSourceSlot n S_ord Q_ord
+  let Q_data := max (J_max + 1) Q_quad
   have hneD : (Finset.univ : Finset (Fin (D_ang_max + 1))).Nonempty := ⟨⟨0, Nat.succ_pos _⟩, Finset.mem_univ _⟩
   -- Step 1: Aggregate `C_hist` across `d_ang : Fin (D_ang_max + 1)` at `Q_data`
   choose Ch_at hCh1_at hHist_at using fun d_ang : Fin (D_ang_max + 1) =>
@@ -852,12 +902,27 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
     have hMcLe : Mc_at dF ≤ M_c_box := Finset.le_sup' Mc_at (Finset.mem_univ dF)
     have hLqLe : Lq_at dF ≤ L_q := Finset.le_sup' Lq_at (Finset.mem_univ dF)
     have hMrLe : Mr_at dF ≤ M_room_1 := Finset.le_sup' Mr_at (Finset.mem_univ dF)
+    have hθtr0 : 0 ≤ θ_tr :=
+      mul_nonneg (div_nonneg d.property.le b.property.le) (by linarith only [inv_pos.mpr hgap])
     refine ⟨q_path, hqSm, fun s hs p z => ⟨compactMarkBox_mono hMcLe (hqBox s hs p z).1, (hqBox s hs p z).2⟩,
       hqEq, fun s hs p hp => ⟨⟨zero_le_one.trans hLq1, fun k' hk' z hz => ((hqSpaceDeriv s hs p hp).1.2 k' hk' z hz).trans hLqLe⟩,
-        ⟨by dsimp only [θ_tr]; positivity, fun k' hk' z hz =>
-          ((hqSpaceDeriv s hs p hp).2.2 k' hk' z hz).trans (mul_le_mul_of_nonneg_right hLqLe (by dsimp only [θ_tr]; positivity))⟩⟩,
+        ⟨mul_nonneg (zero_le_one.trans hLq1) hθtr0, fun k' hk' z hz =>
+          ((hqSpaceDeriv s hs p hp).2.2 k' hk' z hz).trans (mul_le_mul_of_nonneg_right hLqLe hθtr0)⟩⟩,
       fun B_σ hBσ guard σ_s hgSm hgSupp hσSm hgJet hσJet p hp u hu y q hq => ?_⟩
-    exact fUnit_scale_sigma hBσ hσSm hσJet p u y q fun σ₁ hσ₁Sm hσ₁Jet =>
+    have hKsm : ContDiff ℝ ∞ (fun trip : (Ang × E n) × E n =>
+        cutSlotChartForm ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark
+            (q_path 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
+          χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2) := by
+      have hArg : ContDiff ℝ ∞ (fun p : Ang × E n => ((1 : ℝ), p.1)) :=
+        contDiff_const.prodMk (contDiff_fst : ContDiff ℝ ∞ (fun p : Ang × E n => p.1))
+      have hPos : ContDiff ℝ ∞ (fun p : Ang × E n => c₀ + (b : ℝ) • p.2) :=
+        contDiff_const.add ((contDiff_snd : ContDiff ℝ ∞ (fun p : Ang × E n => p.2)).const_smul (b : ℝ))
+      have hQmap : ContDiff ℝ ∞ (fun p : Ang × E n => q_path 1 p.1 (c₀ + (b : ℝ) • p.2)) :=
+        hqSm.comp (hArg.prodMk hPos)
+      exact cutSlotChartForm_smooth (P := Ang × E n) χ compactχ smoothχ frozenCoordinate
+        (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc (h ^ ν)
+        (fun p : Ang × E n => q_path 1 p.1 (c₀ + (b : ℝ) • p.2)) hQmap
+    exact fUnit_scale_sigma opO hgSm hgSupp hKsm hBσ hσSm hσJet p u y q fun σ₁ hσ₁Sm hσ₁Jet =>
       (hqFunit guard σ₁ hgSm hgSupp hσ₁Sm hgJet hσ₁Jet p hp u hu y q hq).trans
         (mul_le_mul_of_nonneg_right hMrLe (Real.exp_pos _).le)
   · -- 3. Exact outer wave `sourceProjection` & slow-envelope difference
@@ -881,15 +946,22 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
     refine ⟨B_outer, hBoSrc, hBoCtr, hBoW, hBoFreq, hBoCut, fun x hxB u v => ?_, fun N hN P_mom y => ?_⟩
     · obtain ⟨V, opV, hxV, hJ⟩ := hBoProj x hxB u v
       refine ⟨V, opV, hxV, hJ.increase ?_⟩
+      have hW0 : 0 ≤ (B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / ((b : ℝ) / (1 + gap⁻¹))) ^ S_ord :=
+        mul_nonneg (sq_nonneg _)
+          (pow_nonneg (div_nonneg B_outer.width.property.le
+            (div_nonneg b.property.le (by linarith only [inv_pos.mpr hgap]))) S_ord)
       exact mul_le_mul_of_nonneg_left
         (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hEstrLe (norm_nonneg u)) (norm_nonneg v))
-        (by positivity)
+        hW0
     · have hCenvLe : Cenv_at dF N P_mom ≤ C_env N P_mom :=
         Finset.le_sup' (fun u => Cenv_at u N P_mom) (Finset.mem_univ dF)
       have hUp : Cenv_at dF N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom ≤
           C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom := by
-        refine div_le_div_of_nonneg_right ?_ (by positivity)
-        exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCenvLe (by positivity)) (by positivity)
+        refine div_le_div_of_nonneg_right ?_ (pow_nonneg (by linarith only [norm_nonneg y]) P_mom)
+        exact mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_right hCenvLe
+            (mul_nonneg (zero_le_one.trans hChist1) (pow_nonneg (by linarith only [inv_pos.mpr hgap]) S_ord)))
+          (pow_nonneg (div_nonneg d.property.le b.property.le) (Q_ord + 1))
       exact ⟨(hBoEnv N hN P_mom y).1.increase hUp, (hBoEnv N hN P_mom y).2.increase hUp⟩
   · -- 4. Continuum transport via `room_continuum_transport_spec` (re-proved directly using `C_tr_j`)
     intro d_ang _ Θ _ _ _ _ μ _ key hKeyCont count O opO c w d hdw R_g R_pad_g hRg hRpadg
@@ -910,16 +982,13 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
     have hBt0 : 0 ≤ B_t := by dsimp only [B_t]; positivity
     have hdw0 : 0 ≤ (d : ℝ) / (w : ℝ) := div_nonneg d.property.le w.property.le
     have hPow0 : 0 ≤ h ^ ((k_tail : ℝ) * ν) := Real.rpow_nonneg hh.1.le _
+    have hSum0 : 0 ≤ (d : ℝ) / (w : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν) := by linarith only [hdw0, hθtr, hPow0]
     let B_sheet : ℝ := (n : ℝ) ^ 2 * (C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_t)
-    have hBsheet0 : 0 ≤ B_sheet := by dsimp only [B_sheet]; positivity
+    have hBsheet0 : 0 ≤ B_sheet := mul_nonneg (sq_nonneg (n : ℝ)) (mul_nonneg (mul_nonneg hCtr0 hSum0) hBt0)
     have hGuardComp : HasCompactSupport guard :=
       (isCompact_closedBall c (R_g * (w : ℝ))).of_isClosed_subset (isClosed_tsupport guard) hgSuppBall
     have hExtComp (s : E n → ℝ) (hs' : ContDiffOn ℝ ∞ s O) : HasCompactSupport (guardedSqExt O guard s) :=
       hGuardComp.of_isClosed_subset (isClosed_tsupport _) (guardedSqExt_spec opO hgSm hgSuppO hs').2.1
-    have hFsm (a : Fin count) : ContDiff ℝ ∞ (F_sheet a) :=
-      cutSlotChartForm_smooth χ compactχ smoothχ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord)
-        1 1 M_ξ M_H c_pd M_H M_c_box hc (h ^ ν) _
-        ((hqSm a).comp ((contDiff_const.prodMk contDiff_fst).prodMk contDiff_snd))
     have hEach (a : Fin count) :
         WeightedJetBound j w univ
           (fun x => angularSiteContinuum μ key (guardedSqExt O guard (s_i a)) (F_sheet a) (d : ℝ) x -
@@ -943,7 +1012,7 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
         (Φ₀_col a) (hΦ₀Sm a) (hΦ₀Eq a)
       have hCle : C_tr_j jF ≤ C_tr := Finset.le_sup' C_tr_j (Finset.mem_univ jF)
       exact ⟨hBsheet0, fun l hl x hx => (hS.2 l hl x hx).trans
-        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCle (by positivity)) hBt0)
+        (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCle hSum0) hBt0)
           (sq_nonneg _))⟩
     have hDiffEq : (fun x => Φ_cut_chart s_i x - Φ₀_chart s_i x) =
         fun x => ∑ a : Fin count,
@@ -974,7 +1043,7 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           · simp [e_a]
           · intro b _ hba
             have hZ (z : E n) : guardedSqExt O guard (e_a b) z = 0 := by
-              dsimp only [guardedSqExt, e_a]; split_ifs <;> simp [hba]
+              dsimp only [guardedSqExt, e_a]; split_ifs <;> simp
             unfold angularSiteContinuum; simp_rw [hZ, zero_smul, integral_zero, smul_zero]
           · intro ha; exact (ha (Finset.mem_univ a)).elim
         rw [hEqA]; exact hBase.2.2.2.1 e_a heSm
@@ -985,10 +1054,16 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
             ((hΦ₀Sm a).contDiffAt (opO.mem_nhds hx))
         · refine (contDiffAt_const (c := (0 : ChartForm (E n)))).congr_of_eventuallyEq ?_
           filter_upwards [notMem_tsupport_iff_eventuallyEq.mp (fun h => hx (hgSuppO h))] with y hy
-          rw [(guardedSqExt_spec opO hgSm hgSuppO (hs a)).2.2.2 y hy, zero_smul]
+          rw [(guardedSqExt_spec opO hgSm hgSuppO (hs a)).2.2.2 y hy, zero_smul ℝ (Φ₀_col a y)]
       exact h1.sub h2
     rw [hDiffEq]
-    refine ⟨by positivity, fun k' hk' x hx => ?_⟩
+    have hOut4 : 0 ≤ (count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) *
+        C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s := by
+      have hEq4 : (count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) *
+          C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s = (count : ℝ) * B_sheet := by
+        dsimp only [B_sheet, B_t]; ring
+      rw [hEq4]; exact mul_nonneg (Nat.cast_nonneg count) hBsheet0
+    refine ⟨hOut4, fun k' hk' x hx => ?_⟩
     rw [iteratedFDeriv_fun_sum_apply (fun a _ => (hEachSm a).contDiffAt.of_le (by simp))]
     calc
       (w : ℝ) ^ k' * ‖∑ a : Fin count, iteratedFDeriv ℝ k'
@@ -1010,23 +1085,29 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
       (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc
     have hFields := growingPrimary_material_fields (U.mark m) χ compactχ smoothχ frozenCoordinate (fun _ => 0)
       (nativeSlotPowers (J := Uidx) cap Q_ord) site s center d ρ_cut target window
+    have hEqRe : (fun u => GaussianPrimary.envelope u • B.realShape u) =
+        growingPrimaryProfile (U.mark m) χ frozenCoordinate (fun _ => 0)
+          (nativeSlotPowers (J := Uidx) cap Q_ord) true false (ρ_cut : ℝ) := by
+      funext u; rw [show B.realShape = _ from hFields.1]; rfl
+    have hEqIm : (fun u => GaussianPrimary.envelope u • B.imagShape u) =
+        growingPrimaryProfile (U.mark m) χ frozenCoordinate (fun _ => 0)
+          (nativeSlotPowers (J := Uidx) cap Q_ord) true true (ρ_cut : ℝ) := by
+      funext u; rw [show B.imagShape = _ from hFields.2]; rfl
     have hRe0 (y : E n) : ForcingJet (N_prof + 1) oneWidth univ {y}
         (fun u => GaussianPrimary.envelope u • B.realShape u) P_prof_B := by
       have h1 := hProfSpec true false (ρ_cut : ℝ) ⟨ρ_cut.property.le, hρ1⟩ m hm y
       rw [pow_zero, div_one] at h1
-      simpa only [show B.realShape = _ from hFields.1] using h1
+      rw [hEqRe]; exact h1
     have hIm0 (y : E n) : ForcingJet (N_prof + 1) oneWidth univ {y}
         (fun u => GaussianPrimary.envelope u • B.imagShape u) P_prof_B := by
       have h1 := hProfSpec true true (ρ_cut : ℝ) ⟨ρ_cut.property.le, hρ1⟩ m hm y
       rw [pow_zero, div_one] at h1
-      simpa only [show B.imagShape = _ from hFields.2] using h1
+      rw [hEqIm]; exact h1
     refine ⟨⟨(hRe0 0).smooth, (hRe0 0).budget.1, hPprofPos.le, fun k' hk' y _ => (hRe0 y).budget.2.2 k' hk' y (mem_singleton y)⟩,
       ⟨(hIm0 0).smooth, (hIm0 0).budget.1, hPprofPos.le, fun k' hk' y _ => (hIm0 y).budget.2.2 k' hk' y (mem_singleton y)⟩,
       fun N_att P_mom y => ?_⟩
-    exact ⟨by simpa only [show B.realShape = _ from hFields.1] using
-        hAttSpec N_att P_mom true false (ρ_cut : ℝ) ⟨ρ_cut.property.le, hρ1⟩ m hm y,
-      by simpa only [show B.imagShape = _ from hFields.2] using
-        hAttSpec N_att P_mom true true (ρ_cut : ℝ) ⟨ρ_cut.property.le, hρ1⟩ m hm y⟩
+    exact ⟨by rw [hEqRe]; exact hAttSpec N_att P_mom true false (ρ_cut : ℝ) ⟨ρ_cut.property.le, hρ1⟩ m hm y,
+      by rw [hEqIm]; exact hAttSpec N_att P_mom true true (ρ_cut : ℝ) ⟨ρ_cut.property.le, hρ1⟩ m hm y⟩
 
 end UniformPricesAndDiffSum
 
@@ -1034,8 +1115,19 @@ end UniformPricesAndDiffSum
 
 section RoomBaseGeometry
 
+private local instance rowMapNorm {k : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (S →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rowMapSpace {k : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (S →L[ℝ] E k) := inferInstance
+private local instance rowDerivNorm {n k : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (E n →L[ℝ] S →L[ℝ] E k) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+private local instance rowDerivSpace {n k : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedSpace ℝ (E n →L[ℝ] S →L[ℝ] E k) := inferInstance
+
 variable {n k : ℕ} {M «ι» : Type*} {S : Type}
-  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
+  [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
   [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
 
 local notation "X" => E n
@@ -1184,7 +1276,9 @@ theorem room_base_sourcePrices_and_shapeSource
     ⟨hαPos, fun x hx => hLocSm.contDiffAt (opObig.mem_nhds hx), hFloor⟩
   -- 2. `PhysicalSourceRowGeometry` at `(b, b)` on `O_big` + zero-`H₂` `normalSynthesisMap` `ForcingJet`
   obtain ⟨hRowW_b, hDerW_b, hFrameW_b⟩ := paid.2 b hbLe O_big hObigRoom
+  have hRowEq : D_Obig.row = N₁.row := rfl
   have hRowLow : WeightedJetBound 1 oneWidth O_big D_Obig.row B_row := by
+    rw [hRowEq]
     refine ⟨hRowW_b.1, fun m hm z hz => ?_⟩
     have hm01 : m = 0 ∨ m = 1 := by omega
     rcases hm01 with rfl | rfl
@@ -1197,11 +1291,68 @@ theorem room_base_sourcePrices_and_shapeSource
   have hGeoRaw := (geometry_of_measured_sections D_Obig O_big O_big opObig Subset.rfl Subset.rfl
     N_geo b (b : ℝ) 1 cG G₀ B_row B_row 2 I_row b.property.le le_rfl (by rw [div_self b.property.ne'])
     hRowLow hRowW_b hFrameW_b hInv hLocSm hInj hGram hPosG).2.2
+  have hS_Obig : D_Obig.stress = j₀ := hStress
+  have hGeoS : PhysicalSourceRowGeometry j₀ site.slope localG N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k))
+      O_big O_big (b : ℝ) 1 N_geo cG G₀ R₀ (1 + I_row) 2 1 := by
+    rw [hS_Obig] at hGeoRaw
+    exact hGeoRaw
   have hGeo : PhysicalSourceRowGeometry j₀ site.slope localG N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k))
       O_big O_big b b N_geo cG G₀ R₀ (1 + I_row) 2 1 := by
-    have hS : D_Obig.stress = j₀ := hStress
-    simpa only [hS, R₀] using hGeoRaw
+    refine { hGeoS with rows := ?_ }
+    intro d hd1 hdN z hz
+    rcases Nat.exists_eq_succ_of_ne_zero (by omega : d ≠ 0) with ⟨m, rfl⟩
+    have hDerM : (b : ℝ) ^ m * ‖iteratedFDeriv ℝ m (fderiv ℝ N₁.row) z‖ ≤ B_row :=
+      hDerW_b.2 m (by omega) z hz
+    have hRowAt : ContDiffAt ℝ ∞ N₁.row z :=
+      (N₁.rowSmooth.mono hObigDom).contDiffAt (opObig.mem_nhds hz)
+    have hTerm (l : Fin k) :
+        (b : ℝ) ^ (m + 1) * ‖iteratedFDeriv ℝ (m + 1)
+          (normalizedNormalShapeRow site.slope localG
+            (physicalShapeColumns N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k)) l)) z‖ ≤
+          ‖physicalNormalColumnRead j₀ l‖ * B_row * (b : ℝ) := by
+      let L := physicalNormalColumnRead j₀ l
+      have hEv : normalizedNormalShapeRow site.slope localG
+          (physicalShapeColumns N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k)) l) =ᶠ[𝓝 z]
+          (fun y => L (N₁.row y)) := by
+        filter_upwards [opObig.mem_nhds hz] with y hy
+        ext u v
+        have hRead := normalizedNormalShapeRow_frame_apply site.slope localG D_Obig.frame
+          (fun _ => ContinuousLinearMap.id ℝ (E k)) l y u v
+        change normalizedNormalShapeRow site.slope localG
+            (fun y' => D_Obig.frame y' (ContinuousLinearMap.id ℝ (E k) (EuclideanSpace.single l 1))) y u v =
+          (D_Obig.row y (j₀.symm (symmetricSquareProduct X u v))) l
+        rw [hRead, ← hS_Obig, D_Obig.shape y hy,
+          show (ContinuousLinearMap.id ℝ (E k)).adjoint = ContinuousLinearMap.id ℝ (E k) by
+            simp only [ContinuousLinearMap.adjoint_id]]
+        change (((D_Obig.frame y).adjoint (nativeSecondFormArray localG y u v)) l) / site.slope =
+          site.slope⁻¹ * (((D_Obig.frame y).adjoint (nativeSecondFormArray localG y u v)) l)
+        rw [div_eq_mul_inv, mul_comm]
+      rw [(hEv.iteratedFDeriv ℝ (m + 1)).eq_of_nhds]
+      have hComp : ‖iteratedFDeriv ℝ (m + 1) (L ∘ N₁.row) z‖ ≤
+          ‖L‖ * ‖iteratedFDeriv ℝ (m + 1) N₁.row z‖ :=
+        L.norm_iteratedFDeriv_comp_left hRowAt (by simp)
+      rw [← norm_iteratedFDeriv_fderiv (f := N₁.row)] at hComp
+      have hComp' : (b : ℝ) ^ (m + 1) * ‖iteratedFDeriv ℝ (m + 1) (fun y => L (N₁.row y)) z‖ ≤
+          ‖L‖ * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ m (fderiv ℝ N₁.row) z‖) * (b : ℝ) := by
+        calc
+          (b : ℝ) ^ (m + 1) * ‖iteratedFDeriv ℝ (m + 1) (fun y => L (N₁.row y)) z‖
+              ≤ (b : ℝ) ^ (m + 1) * (‖L‖ * ‖iteratedFDeriv ℝ m (fderiv ℝ N₁.row) z‖) :=
+                mul_le_mul_of_nonneg_left hComp (pow_nonneg b.property.le _)
+          _ = ‖L‖ * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ m (fderiv ℝ N₁.row) z‖) * (b : ℝ) := by
+                rw [pow_succ]; ring
+      exact hComp'.trans (mul_le_mul_of_nonneg_right
+        (mul_le_mul_of_nonneg_left hDerM (norm_nonneg L)) b.property.le)
+    calc
+      ∑ l : Fin k, (b : ℝ) ^ (m + 1) * ‖iteratedFDeriv ℝ (m + 1)
+          (normalizedNormalShapeRow site.slope localG
+            (physicalShapeColumns N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k)) l)) z‖
+          ≤ ∑ l : Fin k, ‖physicalNormalColumnRead j₀ l‖ * B_row * (b : ℝ) :=
+            Finset.sum_le_sum fun l _ => hTerm l
+      _ = R₀ * (b : ℝ) := by
+            dsimp only [R₀]
+            rw [← Finset.sum_mul, ← Finset.sum_mul]
   have hRow0Bd (x : X) (hx : x ∈ O_big) : ‖D_Obig.row x‖ ≤ B_row := by
+    rw [hRowEq]
     simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using hRowW_b.2 0 (Nat.zero_le _) x hx
   have hSynFJ : ForcingJet N_geo b O_big O_big
       (normalSynthesisMap j₀ site.slope localG N₁.frame (fun _ => ContinuousLinearMap.id ℝ (E k))) E_syn :=
@@ -1217,7 +1368,9 @@ theorem room_base_sourcePrices_and_shapeSource
       (‖physicalNormalColumnRead j₀ l‖ * B_row) := by
     have h1 := measured_column_jet_on D_O opO Subset.rfl Subset.rfl w (J_out + 1) hRowW_J l
     have hS : D_O.stress = j₀ := hStress
-    simpa only [hS, physicalShapeColumns, ContinuousLinearMap.id_apply] using h1.budget.2
+    have h2 := h1.budget.2
+    rw [hS] at h2
+    exact h2
   have hUpper (x : X) (hx : x ∈ O) :
       ‖normalRowSynthesis site.slope localG (fun i y => D_O.frame y (EuclideanSpace.single i 1)) x‖ ≤ R₀ := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by dsimp only [R₀]; positivity) fun v => ?_
@@ -1244,7 +1397,9 @@ theorem room_base_sourcePrices_and_shapeSource
     exact bilinearEntries_comp_mem_firstJets n _ R₀ α_src hMemS
   have hForceZero : WeightedJetBound (J_out + 1) w D_O.domain (RealizedNormalMean.signedForm D_O) 0 := by
     have hEq0 : RealizedNormalMean.signedForm D_O = fun _ => 0 := by
-      funext x; ext u v; change -(D_O.forcing x _) = 0; simp [D_O, restrictNormalMeanChartToSiteG]
+      funext x
+      dsimp only [RealizedNormalMean.signedForm]
+      rw [show D_O.forcing x = 0 from rfl, map_zero, neg_zero]
     rw [hEq0]
     refine ⟨le_rfl, fun m _ z _ => ?_⟩
     rcases eq_or_ne m 0 with rfl | hm0
