@@ -143,6 +143,13 @@ private def decLevel (l : Level) : Level :=
   match l with | .succ w => w | w => w
 
 open Lean Meta Elab Tactic in
+private def say (s : String) : MetaM Unit := do
+  logInfo s
+  let out ← IO.getStdout
+  out.putStrLn s
+  out.flush
+
+open Lean Meta Elab Tactic in
 private def headDesc (e : Expr) : String :=
   let c := e.consumeMData
   match c.getAppFn with
@@ -722,12 +729,60 @@ elab "bridge_le " hleId:ident hsrcId:ident : tactic => do
     let (rhs1, h1) ← proveReduceSignedLeft rhs1Raw
     let (rhs2, h2) ← proveReduceSignedLeft rhs2Raw
     let (hHEqCore, st) ← (mkBridgeHEq rhs1 rhs2).run {}
+    let nB := st.globalBinds.size
+    say s!"BUILT globalBinds={nB}"
+    let origFVs := st.globalBinds.map (fun (id, _, _) => Expr.fvar id)
+    let rec chkTail (k : Nat) (fvs : Array Expr) : MetaM Unit := do
+      if k >= nB then
+        say "TAIL_OK"
+        return
+      let (_, ty, pf) := st.globalBinds[k]!
+      if k + 6 >= nB then
+        let args := ty.getAppArgs
+        let ea := if args.size >= 4 then args[1]! else ty
+        let eb := if args.size >= 4 then args[3]! else ty
+        let pfRep := pf.replaceFVars (origFVs.extract 0 k) fvs
+        say s!"FINAL[{k}/{nB}] START {headDesc ea} vs {headDesc eb}"
+        let t0 ← IO.monoMsNow
+        let hb0 ← IO.getNumHeartbeats
+        withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
+          check pfRep
+          let pTy ← inferType pfRep
+          let ok ← isDefEq pTy ty
+          say s!"FINAL[{k}/{nB}] OK isDefEq={ok} ({(← IO.monoMsNow) - t0}ms)"
+      withLocalDeclD (Name.mkSimple s!"h_{k}") ty fun hfv =>
+        chkTail (k + 1) (fvs.push hfv)
+    termination_by nB - k
+    chkTail 0 #[]
+    say "CHK_H1_START"
+    let t1 ← IO.monoMsNow
+    let hb1 ← IO.getNumHeartbeats
+    withTheReader Core.Context (fun c => { c with initHeartbeats := hb1, maxHeartbeats := 80000 * 1000 }) do
+      check h1
+    say s!"CHK_H1_OK ({(← IO.monoMsNow) - t1}ms)"
+    say "CHK_H2_START"
+    let t2 ← IO.monoMsNow
+    let hb2 ← IO.getNumHeartbeats
+    withTheReader Core.Context (fun c => { c with initHeartbeats := hb2, maxHeartbeats := 80000 * 1000 }) do
+      check h2
+    say s!"CHK_H2_OK ({(← IO.monoMsNow) - t2}ms)"
     let hHEq := wrapHaves st.globalBinds hHEqCore
     let hm := mkAppN (.const ``eq_of_heq [Level.one]) #[mkConst ``Real, rhs1, rhs2, hHEq]
     let pf := mkAppN (.const ``le_trans_of_three_eq [])
       #[κ, a₀, rhs1Raw, rhs1, rhs2, rhs2Raw, mkFVar dhle.fvarId, h1, hm, h2, mkFVar dsrc.fvarId]
-    g.assign pf
-    replaceMainGoal []
+    say "CHK_HHEQ_START"
+    let t3 ← IO.monoMsNow
+    let hb3 ← IO.getNumHeartbeats
+    withTheReader Core.Context (fun c => { c with initHeartbeats := hb3, maxHeartbeats := 120000 * 1000 }) do
+      check hHEq
+    say s!"CHK_HHEQ_OK ({(← IO.monoMsNow) - t3}ms)"
+    say "CHK_PF_START"
+    let t4 ← IO.monoMsNow
+    let hb4 ← IO.getNumHeartbeats
+    withTheReader Core.Context (fun c => { c with initHeartbeats := hb4, maxHeartbeats := 120000 * 1000 }) do
+      check pf
+    say s!"CHK_PF_OK ({(← IO.monoMsNow) - t4}ms)"
+    throwError "TIMING_DONE"
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
