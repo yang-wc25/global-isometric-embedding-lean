@@ -235,16 +235,21 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
         physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x) :=
       congrArg (physicalPulseCoordinate (materialPulseInterval 4).2.1)
         (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
-    apply ContinuousLinearMap.ext
-    intro t
-    apply Subtype.ext
-    rw [SliceCoordinates.electedSliceColumn_value, SliceCoordinates.electedSliceColumn_value, hpt]
+    have hfn : ∀ (p₁ p₂ : M → Pulse), p₁ x = p₂ x →
+        SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
+          spray (materialRawDecode q) p₁ l x =
+        SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
+          spray (materialRawDecode q) p₂ l x := by
+      intro p₁ p₂ hp
+      unfold SliceCoordinates.electedSliceColumn
+      rw [hp]
+    exact hfn _ _ hpt
   have sameHeld :
       (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε (sprayMark orderₚ (groupedUnitMark mark))).toLinearMap=held := by
-    exact congrArg (fun v : Icc lowerₚ upperₚ =>
-      (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x,angle,v) :
-        Old x →ₗ[ℝ] (Fin (bCount+1) → ℝ)))
-      (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
+    change nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
+      (x, angle, sprayPulse lowerₚ upperₚ orderₚ (physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))) =
+      nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x, angle, pulse x)
+    rw [sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x)]
   have sameResidual :
       originalFourierResidual «D» raw z sf ds x (fun l =>
         (materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l).toLinearMap) angle=residual :=
@@ -254,11 +259,11 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
   exact congrArg₂ (completePacketOperator order basis) sameHeld sameResidual
 
 private theorem fundedCarriedMainPacket_eq_carriedMainPacket
-    {n N m : ℕ} {Reg Res Ord Ax Mode Site : Type*} [Fintype Reg]
+    {n N m : ℕ} {Reg Res Ord Ax Mode SiteT : Type*} [Fintype Reg]
     {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
     [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
     (T : TerminalFourierData Reg Res Mode (EuclideanSpace ℝ (Fin n)) W)
-    (data : SlowDebit.FourPartData Ord Res Ax Mode Site (EuclideanSpace ℝ (Fin n)))
+    (data : SlowDebit.FourPartData Ord Res Ax Mode SiteT (EuclideanSpace ℝ (Fin n)))
     (L : ∀ x, WithLp 2 (EuclideanSpace ℝ (Fin (m+1)) × W x) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin N))
     (receive : Ax → Fin (m+1)) :
     fundedCarriedMainPacket T data L receive = carriedMainPacket T data L receive := by
@@ -309,9 +314,43 @@ theorem purchased_polar_nominal_value
   apply ContinuousLinearMap.ext
   intro Q₀
   ext h
-  dsimp only [originalPolarTerminalModel]
-  rw [invEq, fundedCarriedMainPacket_eq_carriedMainPacket]
-  exact rows Q₀ h
+  have hfn : ∀ (inv₁ inv₂ : Model → M), inv₁ = inv₂ →
+    (let point := fun v : Model => center+(terminalWidth:ℝ) • v
+     let frame₁ := recipeTerminalFrame names innerData
+       (fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc)
+       inv₁ point
+       (fun v => recipeCarriedAxes initialRef (selectedSeeds.original a) (stRun (bCount+1))
+         (realize_carries innerData graphCols initialRef width alphaRatios pulseWidth αp graphColsValid doors (bCount+1))
+         (inv₁ (point v)))
+       (fun z₀ : M => pulseK innerData graphCols prior (z₀, (pulseWidth:ℝ)⁻¹ * (innerData).pulsePhase z₀))
+     let packet₁ := fundedCarriedMainPacket (terminalFourierChartData table₀ inv₁)
+       (terminalDebitChartData H₁ inv₁)
+       (fun v => realizedTerminalSplit innerData f u physicalHeight s place.smooth
+         (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
+         (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors (inv₁ v)) id
+     terminalTensorStressRead tensor
+       (frame₁.model strength point y + readTensor (frame₁.reader strength y)
+         (packetAcceleration packet₁ center terminalWidth y)) Q₀ h) =
+    (let point := fun v : Model => center+(terminalWidth:ℝ) • v
+     let frame₂ := recipeTerminalFrame names innerData
+       (fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc)
+       inv₂ point
+       (fun v => recipeCarriedAxes initialRef (selectedSeeds.original a) (stRun (bCount+1))
+         (realize_carries innerData graphCols initialRef width alphaRatios pulseWidth αp graphColsValid doors (bCount+1))
+         (inv₂ (point v)))
+       (fun z₀ : M => pulseK innerData graphCols prior (z₀, (pulseWidth:ℝ)⁻¹ * (innerData).pulsePhase z₀))
+     let packet₂ := carriedMainPacket (terminalFourierChartData table₀ inv₂)
+       (terminalDebitChartData H₁ inv₂)
+       (fun v => realizedTerminalSplit innerData f u physicalHeight s place.smooth
+         (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
+         (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors (inv₂ v)) id
+     terminalTensorStressRead tensor
+       (frame₂.model strength point y + readTensor (frame₂.reader strength y)
+         (packetAcceleration packet₂ center terminalWidth y)) Q₀ h) := by
+    rintro inv₁ _ rfl
+    dsimp only
+    rw [fundedCarriedMainPacket_eq_carriedMainPacket]
+  exact (hfn (pull i) (extChartAt IM c).symm invEq).trans (rows Q₀ h)
 
 
 include rawSmooth in
