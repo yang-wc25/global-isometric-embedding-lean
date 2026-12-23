@@ -148,7 +148,6 @@ private lemma cluster_image_card_of_halo_ratio
     (P.card : ℝ) ≤
       (((materialClusterRoomPriceAt (n := n) M L R_rad * sheets * angles : ℕ) : ℝ) *
         (2 * C_ratio + 5) ^ n) * site.amplitude ^ (-(LU : ℝ)) := by
-  classical
   intro P LU
   let layout := Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))),
     Fin 1 × Fin (atoms j.1 j.2).count
@@ -170,17 +169,27 @@ private lemma cluster_image_card_of_halo_ratio
     · intro a₁ _ a₂ _ hEq
       exact Fin.cast_injective hCountEq hEq
     · intro b hb
-      refine ⟨Fin.cast hCountEq.symm b, ?_, by simp⟩
+      let a₀ : Fin W.weight.count := Fin.cast hCountEq.symm b
+      have hCastEq : Fin.cast hCountEq a₀ = b := by
+        dsimp only [a₀]; rw [Fin.cast_trans, Fin.cast_refl]
+      refine ⟨a₀, ?_, hCastEq⟩
       have hdb : dist (ctr b) (origin (owner (room b).val)) ≤ halo := (Finset.mem_filter.mp hb).2
       refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
-      rw [hCenter _, hSource _]
-      simpa only [Fin.cast_trans, Fin.cast_refl] using hdb
+      rw [hCenter a₀, hSource a₀]
+      change dist (ctr (Fin.cast hCountEq a₀)) (origin (owner (room (Fin.cast hCountEq a₀)).val)) ≤ halo
+      rw [hCastEq]
+      exact hdb
   have hImgLe : (P.card : ℝ) ≤ (S_lat.card : ℝ) := by
     have h1 : P.card ≤ S_orig.card := Finset.card_image_le
     rw [hCardEq] at h1
     exact_mod_cast h1
   have hCnt := twoBand_enlarged_cluster_grid_count E₀ order w bumps widths sheets angles sheetBound
     step atoms angleBound origin R_rad halo hR haloNN haloSmall
+  have hSlatLe : (S_lat.card : ℝ) ≤
+      ((materialClusterRoomPriceAt (n := n) M L R_rad * sheets * angles : ℕ) : ℝ) *
+        (2 * (halo / (step : ℝ)) + 5) ^ n := by
+    refine le_trans (le_of_eq ?_) hCnt
+    exact congrArg (Nat.cast (R := ℝ)) (congrArg Finset.card (Finset.filter_congr_decidable _ _ _))
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-(2 : ℝ) * par.β) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small
       (show -(2 : ℝ) * par.β ≤ 0 by linarith only [par.beta_pos])
@@ -198,7 +207,7 @@ private lemma cluster_image_card_of_halo_ratio
   calc
     (P.card : ℝ) ≤ (S_lat.card : ℝ) := hImgLe
     _ ≤ ((materialClusterRoomPriceAt (n := n) M L R_rad * sheets * angles : ℕ) : ℝ) *
-          (2 * (halo / (step : ℝ)) + 5) ^ n := hCnt
+          (2 * (halo / (step : ℝ)) + 5) ^ n := hSlatLe
     _ ≤ ((materialClusterRoomPriceAt (n := n) M L R_rad * sheets * angles : ℕ) : ℝ) *
           ((2 * C_ratio + 5) ^ n * site.amplitude ^ (-(LU : ℝ))) :=
         mul_le_mul_of_nonneg_left hPowLe (Nat.cast_nonneg _)

@@ -1,6 +1,12 @@
+import CriticalEmbedding.Feedback.Neon2FirstArrayBudget
+import CriticalEmbedding.Coefficients.PhysicalCoefficientWindow
+import CriticalEmbedding.Convergence.PhysicalComparisonFirstArray
+import CriticalEmbedding.Convergence.BufferedPairMoments
+import CriticalEmbedding.Convergence.PhysicalAnalyticClass
+import CriticalEmbedding.Installation.Bridges
+import CriticalEmbedding.Installation.FirstJetClass
 import CriticalEmbedding.Feedback.Neon2MainStageA
 import CriticalEmbedding.Feedback.Neon2MainForwardWave
-import CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
 import CriticalEmbedding.Feedback.ExecutedDemandDecay
 import CriticalEmbedding.Convergence.Smoothing.CompactNativeTransitions
 import CriticalEmbedding.NewBatch09.Normal.PhysicalOverlapBudget
@@ -40,7 +46,9 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -48,12 +56,14 @@ open Set Function Metric Filter Manifold IsManifold Bundle
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology NNReal
 
+
+
 namespace CriticalEmbedding.Feedback.Neon2MainStageOrders
 
 open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.NewBatch09
+open CriticalEmbedding.NewBatch09 CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
@@ -64,42 +74,7 @@ open CriticalEmbedding.Feedback.Neon2MainForwardWave
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
-/-! ## Section 1: Elementary `rpow` Absorption Helper -/
 
-section RpowHelpers
-
-/-- Elementary pre-state `rpow` absorption cap: for any `C : ℝ`, `α > 0`, `δ > 0`,
-produces `cap : Pos` with `(cap : ℝ) < 1` such that `∀ 0 < h ≤ cap, C * h ^ α ≤ δ`. -/
-theorem rpow_absorb_cap_le (C α δ : ℝ) (hα : 0 < α) (hδ : 0 < δ) :
-    ∃ cap : Pos, (cap : ℝ) < 1 ∧ ∀ h : ℝ, 0 < h → h ≤ (cap : ℝ) → C * h ^ α ≤ δ := by
-  let B : ℝ := max 2 (max 0 C / δ + 1)
-  have hB2 : 2 ≤ B := le_max_left _ _
-  have hBpos : 0 < B := by linarith only [hB2]
-  have hBgt1 : 1 < B := by linarith only [hB2]
-  let cVal : ℝ := B⁻¹ ^ (α⁻¹)
-  have hcPos : 0 < cVal := Real.rpow_pos_of_pos (inv_pos.mpr hBpos) _
-  have hcLt1 : cVal < 1 :=
-    Real.rpow_lt_one (inv_nonneg.mpr hBpos.le) ((inv_lt_one₀ hBpos).mpr hBgt1) (inv_pos.mpr hα)
-  refine ⟨⟨cVal, hcPos⟩, hcLt1, fun h hh hle => ?_⟩
-  have hPow : h ^ α ≤ B⁻¹ := by
-    calc
-      h ^ α ≤ cVal ^ α := Real.rpow_le_rpow hh.le hle hα.le
-      _ = (B⁻¹) ^ (α⁻¹ * α) := by dsimp only [cVal]; rw [← Real.rpow_mul (inv_nonneg.mpr hBpos.le)]
-      _ = B⁻¹ := by rw [inv_mul_cancel₀ hα.ne', Real.rpow_one]
-  have hCB : max 0 C ≤ B * δ := by
-    have h1 : max 0 C / δ + 1 ≤ B := le_max_right _ _
-    have h2 : max 0 C + δ ≤ B * δ := by
-      have hm := mul_le_mul_of_nonneg_right h1 hδ.le
-      rwa [add_mul, one_mul, div_mul_cancel₀ _ hδ.ne'] at hm
-    linarith only [h2, hδ]
-  calc
-    C * h ^ α ≤ max 0 C * h ^ α :=
-      mul_le_mul_of_nonneg_right (le_max_right 0 C) (Real.rpow_nonneg hh.le _)
-    _ ≤ max 0 C * B⁻¹ := mul_le_mul_of_nonneg_left hPow (le_max_left 0 C)
-    _ ≤ (B * δ) * B⁻¹ := mul_le_mul_of_nonneg_right hCB (inv_nonneg.mpr hBpos.le)
-    _ = δ := by rw [mul_right_comm, mul_inv_cancel₀ hBpos.ne', one_mul]
-
-end RpowHelpers
 
 /-! ## Section 2: Complete Acyclic Stage-A Two-Band Order Ladder -/
 
@@ -245,7 +220,7 @@ def mkStageATwoBandOrders (n stage dv : ℕ) (c_exp : Pos)
     N_geo_1 := N_geo_1
     J_car := J_car
     J₂_root := J₂_root
-    hK_pos := by dsimp only [K_neu]; omega
+    hK_pos := Nat.le_add_left 1 _
     hm_prim := rfl
     hJ2Tunit_eq := rfl
     hL_J2 := rfl
@@ -262,9 +237,9 @@ def mkStageATwoBandOrders (n stage dv : ℕ) (c_exp : Pos)
     hQquad0_eq := rfl
     hQquad0_le_neu := (le_max_right _ _).trans (Nat.le_succ _)
     hQord0_lo := le_max_left _ _
-    hQord0_NU := by dsimp only [Q_ord_0]; omega
-    hQord0_L20 := by dsimp only [Q_ord_0]; omega
-    hQord0_L21 := by dsimp only [Q_ord_0]; omega
+    hQord0_NU := (Nat.add_le_add_right (le_max_left _ _) 1).trans ((le_max_right _ _).trans (le_max_right _ _))
+    hQord0_L20 := (Nat.add_le_add_right ((le_max_left _ _).trans (le_max_right _ _)) 1).trans ((le_max_right _ _).trans (le_max_right _ _))
+    hQord0_L21 := (Nat.add_le_add_right ((le_max_right _ _).trans (le_max_right _ _)) 1).trans ((le_max_right _ _).trans (le_max_right _ _))
     hQdata0_eq := rfl
     hQdata1_eq := rfl
     hNgeo0_hist := (le_max_left _ _).trans (le_max_left _ _)
@@ -276,15 +251,17 @@ def mkStageATwoBandOrders (n stage dv : ℕ) (c_exp : Pos)
     hNgeo1_seg := (le_max_left _ _).trans (le_max_right _ _)
     hNgeo1_neu := (le_max_right _ _).trans (le_max_right _ _)
     hJcar_pos := le_max_left _ _
-    hJcar_0 := by dsimp only [J_car]; omega
-    hJcar_1 := by dsimp only [J_car]; omega
-    hJcar_R := by dsimp only [J_car]; omega
-    hJcar_2 := by dsimp only [J_car]; omega
-    hJ2root_pos := by dsimp only [J₂_root]; omega
-    hLroot_le_J2 := by dsimp only [J₂_root]; omega
-    hJcar_le_J2 := by dsimp only [J₂_root]; omega
-    hNgeo0_le_J2 := by dsimp only [J₂_root]; omega
-    hNgeo1_le_J2 := by dsimp only [J₂_root]; omega }
+    hJcar_0 := (le_max_left _ _).trans (le_max_right _ _)
+    hJcar_1 := ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _)
+    hJcar_R := max_le
+      ((((le_max_left L.order₁ L.N_in1).trans (le_max_left _ _)).trans (le_max_right _ _)).trans (le_max_right _ _))
+      ((((le_max_left L.N_inR L.order₂).trans (le_max_right _ _)).trans (le_max_right _ _)).trans (le_max_right _ _))
+    hJcar_2 := (((le_max_right L.N_inR L.order₂).trans (le_max_right _ _)).trans (le_max_right _ _)).trans (le_max_right _ _)
+    hJ2root_pos := (Nat.le_succ 1).trans (Nat.le_add_left 2 _)
+    hLroot_le_J2 := ((le_max_left L.J_root J_car).trans (le_max_left _ _)).trans (Nat.le_add_right _ 2)
+    hJcar_le_J2 := ((le_max_right L.J_root J_car).trans (le_max_left _ _)).trans (Nat.le_add_right _ 2)
+    hNgeo0_le_J2 := ((le_max_left N_geo_0 N_geo_1).trans (le_max_right _ _)).trans (Nat.le_add_right _ 2)
+    hNgeo1_le_J2 := ((le_max_right N_geo_0 N_geo_1).trans (le_max_right _ _)).trans (Nat.le_add_right _ 2) }
 
 /-- Quantitative real inequalities guaranteed by `mkStageATwoBandOrders` for Band-0 & Band-1
 exponents (used by `Neon2MainBandSetup` to build pure pre-state `rpow` absorption caps). -/
@@ -477,7 +454,8 @@ theorem exists_uniform_window_tensorSection_overlap_weightedJetBound
     tensorAtlasGainCost_nonneg j 1 zero_le_one (zero_le_one.trans hB1) zero_le_one
   let C_ov : ℝ := 1 + ∑ j ∈ Finset.range (J + 1), price j
   have hCov1 : 1 ≤ C_ov := le_add_of_nonneg_right (Finset.sum_nonneg fun j _ => hprice j)
-  refine ⟨C_ov, hCov1, fun center scale hsc s b T es eb obsB hf hSupp δ hδ1 L_jet hL => ?_⟩
+  refine ⟨C_ov, hCov1, fun center scale hsc s b T => ?_⟩
+  intro es eb obsB hf hSupp δ hδ1 L_jet hL
   have hes : es ∈ IsManifold.maximalAtlas IM ∞ M :=
     nativeChart_mem_maximalAtlas (atlas.smoothChart s) (center s) scale
   have heb : eb ∈ IsManifold.maximalAtlas IM ∞ M :=
@@ -605,9 +583,9 @@ theorem stage_firstArray_G_bounds
         fderiv ℝ (nativePosition (site.reference ∘ ((atlas.chart o).symm : X → M)) (c o) s) z := by
     rw [hEqRef o]
     have h1 := nativeReferenceMap_eq_centered_jet atlas c s site.reference hFbarSm o z hz 1 one_ne_zero
-    ext u
+    refine ContinuousLinearMap.ext fun u => ?_
     have h2 := congrArg (fun L' => L' ![u]) h1
-    simpa only [iteratedFDeriv_one_apply] using h2
+    simpa only [iteratedFDeriv_one_apply, Matrix.cons_val_zero] using h2
   have hGram : ∀ o : L, ∀ z ∈ site.obs o, ∀ u : X,
       α ^ 2 * ‖u‖ ^ 2 ≤ ‖fderiv ℝ (site.G ∘ ((site.chart o).symm : X → M)) z u‖ ^ 2 := by
     intro o z hz u
@@ -663,7 +641,8 @@ theorem stage_standard_demand_jet
         ∀ o : L, ForcingJet N d (site.chart o).target (site.obs o)
           (chartTensorField (site.chart o) site.demand.val) C_dem := by
   obtain ⟨C_dem, hCpos, hPrice⟩ := atlas.exists_pair_demand_price (Checks.outputGrade (blockExponent stage)) N
-  refine ⟨C_dem, hCpos, fun c s hs blocks hGrade g F hFsm μ hμ hμ1 par state hStd phase wave d hdFit hBuf site o => ?_⟩
+  refine ⟨C_dem, hCpos, fun c s hs blocks hGrade g F hFsm μ hμ hμ1 par state hStd phase wave d hdFit hBuf => ?_⟩
+  intro site o
   let b : ℝ := state.width * state.amplitude ^ (blocks stage).ε
   have hbPos : 0 < b := mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)
   have hb1 : b ≤ 1 :=

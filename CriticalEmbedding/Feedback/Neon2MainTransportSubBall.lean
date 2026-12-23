@@ -1,7 +1,9 @@
+import CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
+import CriticalEmbedding.Feedback.Neon2MainDrivenStages
 import CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-import CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
-import CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 /-!
 # Trace-to-SubBall Resonance Gap & Open-Strata Pushforward (`Neon2MainTransportSubBall`)
@@ -65,7 +67,6 @@ open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -76,59 +77,7 @@ section GeometryAndAggregation
 
 universe uM uL
 
-/-- Isometric cast between `NativeMarkSource 96 l` and `NativeMarkSource 96 k` along `l = k`. -/
-def castMarkSource {l k : ℕ} (h : l = k) :
-    NativeMarkSource 96 l ≃ₗᵢ[ℝ] NativeMarkSource 96 k := by
-  cases h
-  exact LinearIsometryEquiv.refl ℝ _
 
-theorem castMarkSource_heq {l k : ℕ} (h : l = k) (x : NativeMarkSource 96 l) :
-    HEq x (castMarkSource h x) := by
-  cases h; rfl
-
-theorem norm_nativeRadialSourceSplit_fst_le (d : ℕ) (p : NativeMarkSource 96 (d + 1)) :
-    ‖(nativeRadialSourceSplit d p).1‖ ≤ ‖p‖ := by
-  change max ‖p.1‖ ‖(fun i : Fin d => p.2 i.succ)‖ ≤ max ‖p.1‖ ‖p.2‖
-  refine max_le_max_left ‖p.1‖ ?_
-  rw [pi_norm_le_iff_of_nonneg (norm_nonneg p.2)]
-  intro i
-  exact norm_le_pi_norm p.2 i.succ
-
-/-- Compactness, convexity, `0 ∈ interior`, and unit-ball norm bound `‖u‖ ≤ 1` for
-`nativeRadialBody (nativeSamplingUnitBall d)`. -/
-theorem nativeRadialBody_unitBall_geometry (d : ℕ) :
-    let K := nativeRadialBody (nativeSamplingUnitBall d)
-    IsCompact K ∧ Convex ℝ K ∧ (0 : NativeMarkSource 96 (d + 1)) ∈ interior K ∧
-      ∀ u ∈ K, ‖u‖ ≤ 1 := by
-  intro K
-  have hComp : IsCompact K := nativeRadialBody_compact (nativeSamplingUnitBall_compact d)
-  have hConv : Convex ℝ K :=
-    ((convex_closedBall (0 : NativeMarkSource 96 d) 1).prod
-      (convex_Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ))).linear_preimage (nativeRadialSourceSplit d).toLinearMap
-  have hZero : (0 : NativeMarkSource 96 (d + 1)) ∈ interior K := by
-    apply mem_interior_iff_mem_nhds.mpr
-    have op := (Metric.isOpen_ball (x := (0 : NativeMarkSource 96 d)) (ε := 1)).prod
-      (isOpen_Ioo (a := (-(1 / 2 : ℝ))) (b := (1 / 2 : ℝ)))
-    have h0 : nativeRadialSourceSplit d 0 ∈
-        Metric.ball (0 : NativeMarkSource 96 d) 1 ×ˢ Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ) := by
-      simp only [map_zero, mem_prod, Metric.mem_ball, dist_self, zero_lt_one, true_and, mem_Ioo]
-      constructor <;> norm_num
-    filter_upwards [(nativeRadialSourceSplit d).continuous.continuousAt.eventually (op.mem_nhds h0)] with t ht
-    exact ⟨Metric.ball_subset_closedBall ht.1, ht.2.1.le, ht.2.2.le⟩
-  refine ⟨hComp, hConv, hZero, fun u hu => ?_⟩
-  have h1 : ‖(nativeRadialSourceSplit d u).1‖ ≤ 1 := by
-    simpa only [nativeSamplingUnitBall, Metric.mem_closedBall, dist_zero_right] using hu.1
-  have h2 : |(nativeRadialSourceSplit d u).2| ≤ 1 / 2 := abs_le.mpr hu.2
-  have hu1 : ‖u.1‖ ≤ 1 := (le_max_left _ _).trans h1
-  have husucc : ‖(fun i : Fin d => u.2 i.succ)‖ ≤ 1 := (le_max_right _ _).trans h1
-  have hu2 : ‖u.2‖ ≤ 1 := by
-    rw [pi_norm_le_iff_of_nonneg zero_le_one]
-    intro i
-    refine Fin.cases ?_ (fun j => ?_) i
-    · change ‖(nativeRadialSourceSplit d u).2‖ ≤ 1
-      rw [Real.norm_eq_abs]; linarith
-    · exact (norm_le_pi_norm (fun j : Fin d => u.2 j.succ) j).trans husucc
-  exact max_le hu1 hu2
 
 /-- Uniform ambient dimension ceiling for `radialMomentAmbient arity` whenever `k ≤ sheets`
 and `∀ j, arity j ≤ arityCap`. -/

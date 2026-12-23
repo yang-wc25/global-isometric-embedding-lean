@@ -1,6 +1,12 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
+import CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
+import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
+import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
+import CriticalEmbedding.Feedback.Neon2MainDrivenStages
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
+import CriticalEmbedding.Feedback.RadialSamplingPrice
 import CriticalEmbedding.Feedback.Neon2MainCokernelFloor
 import CriticalEmbedding.Feedback.Neon2MainCellSlowJets
-import CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 import CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 
 /-!
@@ -43,16 +49,102 @@ open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace
 open scoped ComplexConjugate MatrixOrder ComplexOrder
 
+namespace CriticalEmbedding.Feedback.Neon2MainTransportSubBall
+
+open CriticalEmbedding.Phase1
+open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Incidence.OldRows
+open CriticalEmbedding.Incidence.FundedInventory
+open CriticalEmbedding.Incidence.MasterGroup
+open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch06
+open CriticalEmbedding.Coefficients
+open CriticalEmbedding.Coefficients.FlagStarRows
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
+open CriticalEmbedding.Feedback.Neon2SlotConditioningAlgebra
+open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
+open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
+open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
+open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
+
+section GeometryAndAggregation
+
+/-- Isometric cast between `NativeMarkSource 96 l` and `NativeMarkSource 96 k` along `l = k`. -/
+def castMarkSource {l k : ℕ} (h : l = k) :
+    NativeMarkSource 96 l ≃ₗᵢ[ℝ] NativeMarkSource 96 k := by
+  cases h
+  exact LinearIsometryEquiv.refl ℝ _
+
+theorem castMarkSource_heq {l k : ℕ} (h : l = k) (x : NativeMarkSource 96 l) :
+    HEq x (castMarkSource h x) := by
+  cases h; rfl
+
+theorem norm_nativeRadialSourceSplit_fst_le (d : ℕ) (p : NativeMarkSource 96 (d + 1)) :
+    ‖(nativeRadialSourceSplit d p).1‖ ≤ ‖p‖ := by
+  change max ‖p.1‖ ‖(fun i : Fin d => p.2 i.succ)‖ ≤ max ‖p.1‖ ‖p.2‖
+  refine max_le_max_left ‖p.1‖ ?_
+  rw [pi_norm_le_iff_of_nonneg (norm_nonneg p.2)]
+  intro i
+  exact norm_le_pi_norm p.2 i.succ
+
+/-- Compactness, convexity, `0 ∈ interior`, and unit-ball norm bound `‖u‖ ≤ 1` for
+`nativeRadialBody (nativeSamplingUnitBall d)`. -/
+theorem nativeRadialBody_unitBall_geometry (d : ℕ) :
+    let K := nativeRadialBody (nativeSamplingUnitBall d)
+    IsCompact K ∧ Convex ℝ K ∧ (0 : NativeMarkSource 96 (d + 1)) ∈ interior K ∧
+      ∀ u ∈ K, ‖u‖ ≤ 1 := by
+  intro K
+  have hComp : IsCompact K := nativeRadialBody_compact (nativeSamplingUnitBall_compact d)
+  have hConv : Convex ℝ K :=
+    ((convex_closedBall (0 : NativeMarkSource 96 d) 1).prod
+      (convex_Icc (-(1 / 2 : ℝ)) (1 / 2 : ℝ))).linear_preimage (nativeRadialSourceSplit d).toLinearMap
+  have hZero : (0 : NativeMarkSource 96 (d + 1)) ∈ interior K := by
+    apply mem_interior_iff_mem_nhds.mpr
+    have op := (Metric.isOpen_ball (x := (0 : NativeMarkSource 96 d)) (ε := 1)).prod
+      (isOpen_Ioo (a := (-(1 / 2 : ℝ))) (b := (1 / 2 : ℝ)))
+    have h0 : nativeRadialSourceSplit d 0 ∈
+        Metric.ball (0 : NativeMarkSource 96 d) 1 ×ˢ Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ) := by
+      simp only [map_zero, mem_prod, Metric.mem_ball, dist_self, zero_lt_one, true_and, mem_Ioo]
+      constructor <;> norm_num
+    filter_upwards [(nativeRadialSourceSplit d).continuous.continuousAt.eventually (op.mem_nhds h0)] with t ht
+    exact ⟨Metric.ball_subset_closedBall ht.1, ht.2.1.le, ht.2.2.le⟩
+  refine ⟨hComp, hConv, hZero, fun u hu => ?_⟩
+  have h1 : ‖(nativeRadialSourceSplit d u).1‖ ≤ 1 := by
+    simpa only [nativeSamplingUnitBall, Metric.mem_closedBall, dist_zero_right] using hu.1
+  have h2 : |(nativeRadialSourceSplit d u).2| ≤ 1 / 2 := abs_le.mpr hu.2
+  have hu1 : ‖u.1‖ ≤ 1 := (le_max_left _ _).trans h1
+  have husucc : ‖(fun i : Fin d => u.2 i.succ)‖ ≤ 1 := (le_max_right _ _).trans h1
+  have hu2 : ‖u.2‖ ≤ 1 := by
+    rw [pi_norm_le_iff_of_nonneg zero_le_one]
+    intro i
+    refine Fin.cases ?_ (fun j => ?_) i
+    · change ‖(nativeRadialSourceSplit d u).2‖ ≤ 1
+      rw [Real.norm_eq_abs]; linarith
+    · exact (norm_le_pi_norm (fun j : Fin d => u.2 j.succ) j).trans husucc
+  exact max_le hu1 hu2
+
+end GeometryAndAggregation
+
+end CriticalEmbedding.Feedback.Neon2MainTransportSubBall
+
 namespace CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 
 open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Installation
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
+open CriticalEmbedding.Incidence.MasterGroup
 open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
+open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
+open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 open CriticalEmbedding.Feedback.Neon2MainCokernelFloor
 open CriticalEmbedding.Feedback.Neon2MainCellSlowJets
@@ -61,6 +153,18 @@ open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
+  unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+  infer_instance
+
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
+private local instance nativeRadialLaw_volume_haar (k : ℕ) :
+    (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
+  nativeRadialLaw_haar _
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -73,7 +177,7 @@ section MeasureAndCoordHelpers
 differ in norm by at most `δ`. -/
 theorem prob_integral_sub_norm_le {X₁ X₂ Y : Type*}
     [MeasurableSpace X₁] [MeasurableSpace X₂]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
     (ν₁ : Measure X₁) (ν₂ : Measure X₂) [IsProbabilityMeasure ν₁] [IsProbabilityMeasure ν₂]
     {f₁ : X₁ → Y} {f₂ : X₂ → Y} (hf1 : Integrable f₁ ν₁) (hf2 : Integrable f₂ ν₂)
     {δ : ℝ} (hBd : ∀ x₁ x₂, ‖f₁ x₁ - f₂ x₂‖ ≤ δ) :
@@ -136,7 +240,7 @@ theorem nativeRadialHaar_sheet_spec (d : ℕ) :
     IsCompact K ∧ IsFiniteMeasure μ ∧ μ Set.univ ≠ 0 ∧ 0 < μ.real Set.univ := by
   intro K μ
   letI : (nativeRadialLaw (volume : Measure (NativeMarkSource 96 d))).IsAddHaarMeasure :=
-    nativeRadialLaw_haar d
+    nativeRadialLaw_haar (volume : Measure (NativeMarkSource 96 d))
   have hG := nativeRadialBody_unitBall_geometry d
   have hSpec := compactMaterialHaar_spec K (nativeRadialLaw (volume : Measure (NativeMarkSource 96 d))) hG.1
   letI : IsFiniteMeasure μ := hSpec.1
@@ -765,8 +869,8 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
     let pr : Profile := ⟨⟨count, Nat.lt_succ_of_le hcount⟩, fun j => ⟨arity j, Nat.lt_succ_of_le (harity j)⟩⟩
     have harEq : arOf pr = arity := rfl
     refine ⟨(Finset.single_le_sum (fun u _ => norm_nonneg _) (Finset.mem_univ pr)).trans (le_max_right 1 _), ?_⟩
-    intro site s a_ang ρ hρ O opO c w d r_step ρ_cut hrd hdw guard hgSm hgSuppO hgSuppBall
-      σ_tot amp hσSm hσPos hAmpSq hAmpZero q_ang hqSm hqWW M_room hMroom hFjet L_at R R_def fit win
+    intro hSpec _ _ _ μ coords site s a_ang ρ hρ O opO c w d r_step ρ_cut hrd hdw guard hgSm hgSuppO hgSuppBall
+      σ_tot amp hσSm hσPos hAmpSq hAmpZero q_ang hqSm hqWW F_sheet M_room hMroom hFjet hgComp sites L_at R R_def fit win
     obtain ⟨h1, h2, h3, h4⟩ := hRunPr pr site s a_ang ρ hρ O opO c w d r_step ρ_cut hrd hdw
       guard hgSm hgSuppO hgSuppBall σ_tot amp hσSm hσPos hAmpSq hAmpZero q_ang hqSm hqWW M_room hMroom hFjet
       L_at R R_def fit win
