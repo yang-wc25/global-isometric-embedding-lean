@@ -272,17 +272,18 @@ theorem nominalUnitChartCore_compact
   have cv : Continuous (fun w : X => w.1.val) := continuous_subtype_val.comp continuous_fst
   have ct : Continuous tensor := cv.snd.fst
   have cf : Continuous foot := (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp ct
-  have ca : Continuous torus := continuous_pi fun i => by
-    change Continuous (fun w : X => ((w.2.1 i : ℝ) : Real.Angle))
-    fun_prop
+  have ca : Continuous torus := continuous_pi fun i =>
+    Real.Angle.continuous_coe.comp ((continuous_apply i).comp (continuous_fst.comp continuous_snd))
   have cp : Continuous (fun w : X => pulseMark (foot w) w.2.2) :=
-    (nominal_pulse_continuous weight bounded smooth).comp (cf.prodMk continuous_snd.snd)
+    (nominal_pulse_continuous weight bounded smooth).comp (cf.prodMk (continuous_snd.comp continuous_snd))
   let box : Set X := S ×ˢ (Metric.closedBall (0:Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi)
   let H := ((box ∩ foot ⁻¹' materialCore) ∩ {w | torus w=angle w}) ∩
     {w : X | pulseMark (foot w) w.2.2=pulse w}
-  have cb : IsCompact box := cs.prod ((isCompact_closedBall _ _).prod isCompact_Icc)
-  have ch : IsCompact H := ((cb.inter_right (compactCore.isClosed.preimage cf)).inter_right
-      (isClosed_eq ca cv.snd.snd.fst)).inter_right (isClosed_eq cp cv.snd.snd.snd)
+  have cb : IsCompact box := cs.prod ((isCompact_closedBall (0:Vel) Real.pi).prod isCompact_Icc)
+  have ch₁ : IsCompact (box ∩ foot ⁻¹' materialCore) := cb.inter_right (compactCore.isClosed.preimage cf)
+  have ch₂ : IsCompact ((box ∩ foot ⁻¹' materialCore) ∩ {w | torus w=angle w}) :=
+    ch₁.inter_right (isClosed_eq ca cv.snd.snd.fst)
+  have ch : IsCompact H := ch₂.inter_right (isClosed_eq cp cv.snd.snd.snd)
   let output (w : X) : Host₀×Fibre :=
     ((chart₀ (foot w),w.2.1,w.2.2),nominalStressCoordinate b c j (tensor w))
   have image : output '' H=chartShell g materialCore := by
@@ -299,7 +300,8 @@ theorem nominalUnitChartCore_compact
     (nominalStressCoordinate_continuousOn b c j).comp ct.continuousOn
       (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
   rw [←image]
-  exact ch.image_of_continuousOn ((csp.prodMk continuous_snd.continuousOn).prodMk sc)
+  exact ch.image_of_continuousOn
+    ((csp.prodMk ((continuous_fst.comp continuous_snd).continuousOn.prodMk (continuous_snd.comp continuous_snd).continuousOn)).prodMk sc)
 
 theorem nominalUnitChartCore_in_target
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) {materialCore : Set M}
@@ -309,7 +311,7 @@ theorem nominalUnitChartCore_in_target
   exact (chart₀).map_source (inside foot)
 
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
-  MaterialKernelPatch.movingStressMarkMap MaterialKernelPatch.originalStressMarkMap
+  MaterialKernelPatch.originalStressMarkMap
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
   MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.rawSignedCubic
