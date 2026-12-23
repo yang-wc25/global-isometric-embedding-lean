@@ -121,28 +121,43 @@ private theorem dfunLike_coe_heq.{u, v, w}
     HEq (@DFunLike.coe F₁ α₁ β₁ inst₁ f₁ a₁) (@DFunLike.coe F₂ α₂ β₂ inst₂ f₂ a₂) := by
   subst hF; subst hα; cases eq_of_heq hβ; cases eq_of_heq hinst; cases eq_of_heq hf; cases eq_of_heq ha; rfl
 
-private theorem cubicSymm_congr_heq.{u}
-    {Y : Type u}
-    {G₁ G₂ : AddCommGroup Y}
-    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
-    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
-    {F₁ : @Module.Finite ℝ Y _ G₁.toAddCommMonoid M₁}
-    {F₂ : @Module.Finite ℝ Y _ G₂.toAddCommMonoid M₂}
-    {x₁ : @CubicKernelCoordinates Y G₁ M₁}
-    {x₂ : @CubicKernelCoordinates Y G₂ M₂}
+private theorem addCommGroup_eq_of_add {Y : Type*} {G₁ G₂ : AddCommGroup Y}
     (hadd : ∀ a b : Y,
       @HAdd.hAdd Y Y Y (@instHAdd Y G₁.toAdd) a b =
-      @HAdd.hAdd Y Y Y (@instHAdd Y G₂.toAdd) a b)
+      @HAdd.hAdd Y Y Y (@instHAdd Y G₂.toAdd) a b) : G₁ = G₂ := by
+  ext a b
+  exact hadd a b
+
+private theorem module_heq_of_smul {Y : Type*}
+    {G₁ G₂ : AddCommGroup Y} (hG : G₁ = G₂)
+    {M₁ : @Module ℝ Y _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y _ G₂.toAddCommMonoid}
     (hsmul : ∀ (r : ℝ) (a : Y),
       @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₁.toSMul) r a =
-      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₂.toSMul) r a)
-    (hx : HEq x₁ x₂) :
-    HEq ((@cubicKernelCoordinatesEquiv Y G₁ M₁ F₁).symm x₁)
-        ((@cubicKernelCoordinatesEquiv Y G₂ M₂ F₂).symm x₂) := by
-  have hG : G₁ = G₂ := by ext a b; exact hadd a b
+      @HSMul.hSMul ℝ Y Y (@instHSMul ℝ Y M₂.toSMul) r a) :
+    HEq M₁ M₂ := by
   subst hG
-  have hM : M₁ = M₂ := by ext r a; exact hsmul r a
-  subst hM
+  apply heq_of_eq
+  ext r a
+  exact hsmul r a
+
+private theorem cubicSymm_congr_heq.{u}
+    {Y₁ Y₂ : Type u}
+    {G₁ : AddCommGroup Y₁} {G₂ : AddCommGroup Y₂}
+    {M₁ : @Module ℝ Y₁ _ G₁.toAddCommMonoid}
+    {M₂ : @Module ℝ Y₂ _ G₂.toAddCommMonoid}
+    {F₁ : @Module.Finite ℝ Y₁ _ G₁.toAddCommMonoid M₁}
+    {F₂ : @Module.Finite ℝ Y₂ _ G₂.toAddCommMonoid M₂}
+    {x₁ : @CubicKernelCoordinates Y₁ G₁ M₁}
+    {x₂ : @CubicKernelCoordinates Y₂ G₂ M₂}
+    (hY : Y₁ = Y₂) (hG : HEq G₁ G₂) (hM : HEq M₁ M₂) (hx : HEq x₁ x₂) :
+    HEq ((@cubicKernelCoordinatesEquiv Y₁ G₁ M₁ F₁).symm x₁)
+        ((@cubicKernelCoordinatesEquiv Y₂ G₂ M₂ F₂).symm x₂) := by
+  subst hY
+  have hGeq : G₁ = G₂ := eq_of_heq hG
+  subst hGeq
+  have hMeq : M₁ = M₂ := eq_of_heq hM
+  subst hMeq
   have hxeq : x₁ = x₂ := eq_of_heq hx
   subst hxeq
   rfl
@@ -308,9 +323,12 @@ theorem paid_room_core_from_group_norms
       refine subtype_val_heq rfl (mem_pred_heq rfl rfl HEq.rfl HEq.rfl)
         (dfunLike_coe_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl
           (dfunLike_coe_heq rfl rfl HEq.rfl HEq.rfl HEq.rfl ?_))
-      refine cubicSymm_congr_heq ?_ ?_ HEq.rfl
-      · intro a b; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl))
-      · intro r a; exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)),
+      refine cubicSymm_congr_heq rfl ?_ ?_ HEq.rfl
+      · refine heq_of_eq (addCommGroup_eq_of_add fun a b => ?_)
+        exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl))
+      · refine module_heq_of_smul (addCommGroup_eq_of_add fun a b => ?_) (fun r a => ?_)
+        · exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl))
+        · exact Subtype.ext (Subtype.ext (LinearMap.ext fun u => LinearMap.ext fun v => rfl)),
     sur, right, fun t ht => clm_norm_le_op_to_normed hle _ (weak t ht)⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
