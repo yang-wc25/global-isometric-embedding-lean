@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
@@ -63,6 +63,14 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_dist_le_of_norm_sub_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : ‖x - y‖ ≤ a) :
+    _root_.Dist.dist x y ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.le.trans hxy
 
 private theorem clm_norm_sub_le_of_dist_le
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -1234,9 +1242,8 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
     terminalWidth a (centers i) y hy
   have centerClose : _root_.Dist.dist (field y) old<tol :=
     (le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans_lt close
-  have early:=centerData (field y) (by
-    rw [←dist_eq_norm]
-    exact centerClose.le.trans (by linarith only [hη,enough]))
+  have early:=centerData (field y)
+    (clm_norm_sub_le_of_dist_le (centerClose.le.trans (by linarith only [hη,enough])))
   have hyTarget:y∈e.target:=by
     obtain ⟨gap,positiveGap,collars⟩:=rooms.native_interpolation_collars
     obtain ⟨_,_,inTarget,around⟩:=collars a ha centers terminalWidth small
@@ -1257,17 +1264,16 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
   have nearAll (z:Model) (hz:z∈Metric.closedBall y (2*t)) :
       _root_.Dist.dist (N₀.row z,fderiv ℝ N₀.row z) (old,fast)<δ₁ := by
     have hz':z∈Metric.closedBall y ((2*b)*Real.sqrt (state.amplitude^x)):=by simpa only [scale₂] using hz
-    have sh:_root_.Dist.dist (N₀.row z) (N₀.row y)≤η:=by simpa only [dist_eq_norm] using (move z hz').trans capη
-    have dh:_root_.Dist.dist (fderiv ℝ N₀.row z) (fderiv ℝ N₀.row y)≤η:=by
-      simpa only [dist_eq_norm] using (moveJet z hz').trans capη
+    have sh:_root_.Dist.dist (N₀.row z) (N₀.row y)≤η:=clm_dist_le_of_norm_sub_le ((move z hz').trans capη)
+    have dh:_root_.Dist.dist (fderiv ℝ N₀.row z) (fderiv ℝ N₀.row y)≤η:=
+      clm_dist_le_of_norm_sub_le ((moveJet z hz').trans capη)
     have step:_root_.Dist.dist (N₀.row z,fderiv ℝ N₀.row z) (N₀.row y,fderiv ℝ N₀.row y)≤η:=max_le sh dh
     have mid:_root_.Dist.dist (N₀.row y,fderiv ℝ N₀.row y) (old,fast)<tol:=by
       simpa only [val,deriv] using close
     exact (dist_triangle _ _ _).trans_lt ((add_lt_add_of_le_of_lt step mid).trans_le enough)
   have atRow (z:Model) (hz:z∈Metric.closedBall y (2*t)) :=
-    centerData (N₀.row z) (by
-      rw [←dist_eq_norm]
-      exact (le_max_left _ (_root_.Dist.dist (fderiv ℝ N₀.row z) fast)).trans (nearAll z hz).le)
+    centerData (N₀.row z)
+      (clm_norm_sub_le_of_dist_le ((le_max_left _ (_root_.Dist.dist (fderiv ℝ N₀.row z) fast)).trans (nearAll z hz).le))
   obtain ⟨N,domain',stress',met',row',frame',fit,agrees⟩ := N₀.forcingPlateau_rank_ball domain
     source smoothSource y t ht (fun z hz=>(body hz).2) (fun z hz=>(atRow z hz).1.1)
   have budget:tol+Kfast+motionCap≤tol+Kfast+η:=add_le_add le_rfl capη

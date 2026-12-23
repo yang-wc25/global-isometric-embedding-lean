@@ -8,7 +8,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
@@ -64,6 +64,19 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_norm_le_of_sub_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a b : ℝ} (hxy : ‖x - y‖ ≤ a) (hy : ‖y‖ ≤ b) :
+    ‖x‖ ≤ a + b := by
+  have hx : x = (x - y) + y := by
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (sub_add_cancel (x v) (y v)).symm
+  calc ‖x‖ = ‖(x - y) + y‖ := congrArg (fun f : E →L[ℝ] F => ‖f‖) hx
+       _ ≤ ‖x - y‖ + ‖y‖ := ContinuousLinearMap.opNorm_add_le (x - y) y
+       _ ≤ a + b := add_le_add hxy hy
 
 private theorem clm_norm_le_of_dist_le_and_norm_le
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -864,9 +877,7 @@ theorem reached_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Model)
   have osc : ‖N.frame z-N.frame y‖≤η :=
     (lip z hz).trans ((mul_le_mul_of_nonneg_left (Metric.mem_closedBall.mp hz) hQ.le).trans fee)
   refine ⟨osc,?_,?_⟩
-  · calc _ = ‖(N.frame z-N.frame y)+N.frame y‖ := by rw [sub_add_cancel]
-         _ ≤ _ := norm_add_le _ _
-         _ ≤ _ := by linarith only [osc]
+  · linarith only [clm_norm_le_of_sub_le osc (le_rfl : ‖N.frame y‖ ≤ ‖N.frame y‖)]
   · intro v
     have close : ‖N.frame z v-N.frame y v‖≤η*‖v‖ :=
       ((N.frame z-N.frame y).le_opNorm v).trans (mul_le_mul_of_nonneg_right osc (norm_nonneg _))
@@ -1093,9 +1104,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     (tensor:=tensor) a centers start Fbar facts.1 facts.2.1 small y initial inner σ N yN affine
   have ceiling (z:Model) (hz:z∈Z) : ‖N.frame z‖≤2 := by
-    have tri:=norm_add_le (N.frame z-N.frame y) (N.frame y)
-    rw [sub_add_cancel] at tri
-    linarith only [tri,centerUpper,(osc z hz).trans (min_le_left _ _)]
+    linarith only [clm_norm_le_of_sub_le ((osc z hz).trans (min_le_left _ _)) centerUpper]
   have high (k:ℕ) (hk:k≤J) (positive:0<k) (z:Model) (hz:z∈Z) :
       d^k*‖iteratedFDeriv ℝ k N.frame z‖≤min 1 η := by
     have h : β^k*‖iteratedFDeriv ℝ k N.frame z‖≤W := by

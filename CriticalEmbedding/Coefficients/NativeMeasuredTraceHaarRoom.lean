@@ -8,7 +8,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
@@ -64,6 +64,14 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -732,14 +740,14 @@ theorem OriginalTerminalTemplates.tested_angular_haar_floor_of_gaussian
   let μ:=laws i l cell.d
   letI:μ.IsAddHaarMeasure:=haar i l cell.d
   let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-  have hC:‖row-(a.nominalJetPair book).1‖≤r:=by
-    rw [←dist_eq_norm]
-    exact (le_max_left (_root_.Dist.dist row (a.nominalJetPair book).1)
-      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
-  have hD:‖jet-(a.nominalJetPair book).2‖≤r:=by
-    rw [←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
-      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
+  have hC:‖row-(a.nominalJetPair book).1‖≤r:=
+    clm_norm_sub_le_of_dist_le
+      ((le_max_left (_root_.Dist.dist row (a.nominalJetPair book).1)
+        (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small))
+  have hD:‖jet-(a.nominalJetPair book).2‖≤r:=
+    clm_norm_sub_le_of_dist_le
+      ((le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
+        (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small))
   let sg:ℝ:=if side then 1 else -1
   have node:=T.haar_box a.center live a.selected stem (move.trans small) row hC jet hD q₀ qNear
     sg (by simpa only [sg,sub_self,abs_zero] using T.positive.le)
@@ -803,14 +811,14 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
   let μ:=laws i l cell.d
   letI:μ.IsAddHaarMeasure:=haar i l cell.d
   let live:a.room.val.core ×ˢ orthogonalOutputActions ObsOut:=⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-  have hC:‖row-(a.nominalJetPair book).1‖≤r:=by
-    rw [←dist_eq_norm]
-    exact (le_max_left (_root_.Dist.dist row (a.nominalJetPair book).1)
-      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
-  have hD:‖jet-(a.nominalJetPair book).2‖≤r:=by
-    rw [←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
-      (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small)
+  have hC:‖row-(a.nominalJetPair book).1‖≤r:=
+    clm_norm_sub_le_of_dist_le
+      ((le_max_left (_root_.Dist.dist row (a.nominalJetPair book).1)
+        (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small))
+  have hD:‖jet-(a.nominalJetPair book).2‖≤r:=
+    clm_norm_sub_le_of_dist_le
+      ((le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
+        (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small))
   have stressNear:‖q₀-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r:=by
     rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
     exact qNear

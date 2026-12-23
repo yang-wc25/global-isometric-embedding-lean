@@ -7,7 +7,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
@@ -63,6 +63,14 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -838,7 +846,7 @@ theorem OriginalTerminalTemplates.Address.gaussian_guard_domain {side:Bool} (a:b
       (show _root_.Dist.dist w ((a.mark,a.action),a.nominalJetPair book)<r from hw.2)
     obtain ⟨row,jet⟩:=max_lt_iff.mp pair
     have owns:=gate live a.selected w.1 move.le w.2.1
-      (by simpa only [dist_eq_norm] using row.le) w.2.2 (by simpa only [dist_eq_norm] using jet.le)
+      (clm_norm_sub_le_of_dist_le row.le) w.2.2 (clm_norm_sub_le_of_dist_le jet.le)
     have atStress:‖a.mark.2-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r:=by
       rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
@@ -982,8 +990,8 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_at_scale {side:Bo
     obtain ⟨move,rowJet⟩ := max_lt_iff.mp hraw
     obtain ⟨rowClose,jetClose⟩ := max_lt_iff.mp rowJet
     let owns := gate live a.selected z.1.1 move.le z.1.2.1
-      (by simpa only [dist_eq_norm] using rowClose.le) z.1.2.2
-      (by simpa only [dist_eq_norm] using jetClose.le)
+      (clm_norm_sub_le_of_dist_le rowClose.le) z.1.2.2
+      (clm_norm_sub_le_of_dist_le jetClose.le)
     have stressNear : ‖a.mark.2-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r := by
       rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
