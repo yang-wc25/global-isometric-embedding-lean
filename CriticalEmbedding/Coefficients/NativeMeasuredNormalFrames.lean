@@ -86,11 +86,11 @@ private theorem clm_norm_le_of_dist_le_and_norm_le
        _ ≤ ‖x - y‖ + ‖y‖ := ContinuousLinearMap.opNorm_add_le (x - y) y
        _ ≤ a + b := add_le_add h1 hy
 
-private theorem window_point_preimage_ball_isOpen {n d N : ℕ} {Reg ι κ G : Type*}
-    (w : Window Reg ι κ G n d N) (c : CriticalEmbedding.E n) (r : ℝ) :
+private theorem window_point_preimage_ball_isOpen {n d N : ℕ} {Reg Lab Donor Copy : Type*}
+    (w : Window Reg Lab Donor Copy n d N) (c : CriticalEmbedding.E n) (r : ℝ) :
     IsOpen (w.point ⁻¹' Metric.ball c r) := by
-  have hcont : Continuous w.point :=
-    (continuous_const (y := w.center)).add (continuous_id.const_smul (w.scale : ℝ))
+  have hcont : Continuous (fun y : CriticalEmbedding.E n => w.center + (w.scale : ℝ) • y) :=
+    continuous_const.add (continuous_id.const_smul (w.scale : ℝ))
   exact Metric.isOpen_ball.preimage hcont
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]

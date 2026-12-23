@@ -64,11 +64,11 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
-private theorem window_point_preimage_ball_isOpen {n d N : ℕ} {Reg ι κ G : Type*}
-    (w : Window Reg ι κ G n d N) (c : CriticalEmbedding.E n) (r : ℝ) :
+private theorem window_point_preimage_ball_isOpen {n d N : ℕ} {Reg Lab Donor Copy : Type*}
+    (w : Window Reg Lab Donor Copy n d N) (c : CriticalEmbedding.E n) (r : ℝ) :
     IsOpen (w.point ⁻¹' Metric.ball c r) := by
-  have hcont : Continuous w.point :=
-    (continuous_const (y := w.center)).add (continuous_id.const_smul (w.scale : ℝ))
+  have hcont : Continuous (fun y : CriticalEmbedding.E n => w.center + (w.scale : ℝ) • y) :=
+    continuous_const.add (continuous_id.const_smul (w.scale : ℝ))
   exact Metric.isOpen_ball.preimage hcont
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
@@ -513,7 +513,7 @@ theorem reached_finite_normal_mean_prices_all_affine (basis₀ : Basis (Fin n) �
   exact finite_signed_normal_mean_prices_all (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors)
     (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray)
     tensor basis₀ metric coords chart preferred law support r i x hx N y atN coord
-    ((continuous_const (y := centers i)).add (continuous_id.const_smul (terminalWidth : ℝ))).continuousOn maps
+    ((continuous_const : Continuous fun _ : Model => centers i).add (continuous_id.const_smul (terminalWidth : ℝ))).continuousOn maps
     (atPoint.trans (congrFun changes x)) hits forcing force
 
 include hh in
