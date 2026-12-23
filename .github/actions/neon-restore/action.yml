@@ -1,0 +1,12 @@
+name: Restore Lean caches
+description: Restore independent toolchain, package and project directories concurrently
+outputs:
+  elan:
+    description: Exact toolchain cache hit
+  packages:
+    description: Exact package cache hit
+  build:
+    description: Project cache restored
+runs:
+  using: node24
+  main: restore.mjs
