@@ -709,7 +709,7 @@ theorem solve_singleBand_transport_primary_and_mean
     Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) * amp i a (physicalLatticeSite (r_step : ℝ) m.val)
   have hLossEq : (loss_cov : ℝ) = 2 * (n : ℝ) * par.β := by
     dsimp only [loss_cov]
-    simp only [NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat, Subtype.coe_mk]
+    simp only [NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat, NNReal.coe_mk]
     ring
   have hMmag0 : 0 ≤ M_mag := mul_nonneg (mul_nonneg (pow_nonneg (by norm_num) _) hBg0) hCsqrt
   have hOccCov : ∀ b z, z ∈ site.obs b →
@@ -852,7 +852,7 @@ theorem solve_singleBand_transport_primary_and_mean
       filter_upwards [(site.chart (owner i)).open_target.mem_nhds hx] with y hy
       change chartTensorField (site.chart (owner i)) (Φ_cut_room i) y -
           chartTensorField (site.chart (owner i)) (H_room i) y = _
-      dsimp only [Φ_cut_room]
+      dsimp only [Φ_cut_room, symRoomChartFormLift]
       rw [(hPhiRoomSpec i).2.2 hy]
     rw [(hEv.iteratedFDeriv ℝ k).eq_of_nhds]
     exact (hQuadRoom i).2.2 k hk x hx
@@ -867,8 +867,8 @@ theorem solve_singleBand_transport_primary_and_mean
         (1 / 2 : ℝ) • (inducedMetric (I := IM) (W.weight.realField u) +
           inducedMetric (I := IM) (W.weight.imagField u)) = ∑ i : R_idx, D_room i := by
       rw [hHermEq]
-      dsimp only [Φ_cut_tot, H_room, D_room]
-      rw [Finset.sum_sub_distrib]
+      dsimp only [Φ_cut_tot, Φ_cut_room, H_room, D_room]
+      rw [Submodule.coe_sum, Finset.sum_sub_distrib]
     rw [hSumDiff]
     exact multiRoom_window_tensor_overlap_bound site D_room
       (fun i => closure ((site.chart (owner i)).symm '' (Q_cut i ∪ tsupport (guard i))))
@@ -926,7 +926,8 @@ theorem solve_singleBand_transport_primary_and_mean
     exact mul_le_mul hAmp0 hSqrt (Real.sqrt_nonneg _) hMmag0
   have hMagLeM (u : Fin W.weight.count) : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| ≤ M_mag := by
     have hPow1 : site.amplitude ^ ((n : ℝ) * par.β / 2) ≤ 1 :=
-      Real.rpow_le_one site.positive.le site.small (by positivity)
+      Real.rpow_le_one site.positive.le site.small
+        (div_nonneg (mul_nonneg (Nat.cast_nonneg n) par.beta_pos.le) (by norm_num))
     exact (hMagAmpBd _ _ _ _).trans ((mul_le_mul_of_nonneg_left hPow1 hMmag0).trans_eq (mul_one _))
   let T_tr := site.atlas.integerPacketTransitionCost site.window site.closed site.inside (m_prim + 2)
   let P_tr := packetTransitionPrice T_tr (m_prim + 2) * spatialPrimaryNativePrice (m_prim + 2) M_ξ (P_prof : ℝ)
@@ -935,7 +936,9 @@ theorem solve_singleBand_transport_primary_and_mean
       (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside (m_prim + 2)).1
     dsimp only [P_tr]; unfold packetTransitionPrice spatialPrimaryNativePrice; positivity
   let Q_str : ℝ := (gaussianProjectionFactor site.atlas site.window site.closed site.inside m_prim : ℝ) * (E_str : ℝ)
-  have hQstrNN : 0 ≤ Q_str := mul_nonneg (NNReal.coe_nonneg _) (NNReal.coe_nonneg _)
+  have hQstrNN : 0 ≤ Q_str :=
+    mul_nonneg (gaussianProjectionFactor_spec site.atlas site.window site.closed site.inside m_prim).2.1
+      (NNReal.coe_nonneg _)
   have hStage0Both (b : «ι») (z : X) (hz : z ∈ site.obs b) :
       Nonempty (QuarticWeightPrices 0 (0 : Tensor) W.weight site.reference (site.chart b) z m_prim
         (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1) ∧
@@ -959,9 +962,10 @@ theorem solve_singleBand_transport_primary_and_mean
           (fun u₁ _ u₂ _ h => Fin.ext (by simpa using congrArg Fin.val (eIdx.symm.injective h)))
           (fun idx hidx => ⟨⟨(eIdx idx).val, hCnt.symm ▸ (eIdx idx).isLt⟩,
             Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
-              dsimp only [B_u, idxOf]
-              simpa only [Equiv.symm_apply_apply] using (Finset.mem_filter.mp hidx).2⟩,
-            by dsimp only [idxOf]; exact eIdx.symm_apply_apply idx⟩)
+              have hId : idxOf ⟨(eIdx idx).val, hCnt.symm ▸ (eIdx idx).isLt⟩ = idx := by
+                dsimp only [idxOf]; simpa only [Fin.eta] using eIdx.symm_apply_apply idx
+              dsimp only [B_u]; rw [hId]; exact (Finset.mem_filter.mp hidx).2⟩,
+            by dsimp only [idxOf]; simpa only [Fin.eta] using eIdx.symm_apply_apply idx⟩)
       rw [hCard]; exact hOcc b z hz
     have hNat (u : Fin W.weight.count) :
         NativePacketBound (site.chart b) z (m_prim + 2) site.δ (W.weight.realField u) (pPrice u) := by
@@ -1079,7 +1083,7 @@ theorem solve_singleBand_transport_primary_and_mean
       (fun y => (hPlacedAtt N_att P_mom hNattQ _ _ _ _ y).1)
       (fun y => (hPlacedAtt N_att P_mom hNattQ _ _ _ _ y).2)
       W.weight u (keyOf (idxOf u)) T (live.phase (cover.source u)) (live.wavelength (cover.source u))
-      Ω opΩ hBodyΩ (by rw [hBchart, hCovSrc u]; exact hΩTgt)
+      Ω opΩ hBodyΩ (by rw [hBchart]; dsimp only [e]; change Ω ⊆ (site.chart (cover.source u)).target; rw [hCovSrc u]; exact hΩTgt)
       (by
         change materialIntegerPhase (W.label u) (live.phase (cover.source u)) (live.wavelength (cover.source u)) = _
         rw [hLabEq u])
@@ -1093,7 +1097,8 @@ theorem solve_singleBand_transport_primary_and_mean
     have hFeeLe : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
         (C_att_fn N_att P_mom / (1 + dist p (B_u u).center / ((B_u u).width : ℝ)) ^ P_mom) *
         (1 + (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖) ≤ c := by
-      have hDenPos : 0 < (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom := by positivity
+      have hDenPos : 0 < (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom :=
+        pow_pos (add_pos_of_pos_of_nonneg one_pos (div_nonneg dist_nonneg d.property.le)) P_mom
       have hFac : 1 + (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖ ≤ 1 + (2 : ℝ) ^ N_att * M_ξ := by
         have h1 : (2 : ℝ) ^ N_att * ‖(B_u u).frequency‖ ≤ (2 : ℝ) ^ N_att * M_ξ :=
           mul_le_mul_of_nonneg_left hm.2.2.2.1 (by positivity)
@@ -1101,7 +1106,7 @@ theorem solve_singleBand_transport_primary_and_mean
       have hCeq : c = unitVal / (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom := by
         dsimp only [c, unitCost]
         rw [hPW.2.1, hPW.2.2.1]
-        simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, one_mul]
+        simp only [NNReal.coe_zero, NNReal.coe_mk, neg_zero, zero_mul, Real.rpow_zero, one_mul]
       rw [hCeq, hm.2.1, hm.2.2.1]
       have hLhsEq : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| *
           (C_att_fn N_att P_mom / (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom) *
@@ -1133,7 +1138,7 @@ theorem solve_singleBand_transport_primary_and_mean
     rw [hLossEq']
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hCoeff' (Real.rpow_nonneg site.positive.le _))
       (Real.rpow_nonneg (Real.rpow_pos_of_pos site.positive _).le _)
-  refine ⟨O_obs, fees, opObs, hzObs, hObsTgt, hTab, hPays.down hPays.1 (hPays.2.trans hRateLe), ?_⟩
+  refine ⟨O_obs, fees, opObs, hzObs, hObsTgt, hTab, ⟨hPays.1, hPays.2.trans hRateLe⟩, ?_⟩
   have h1 := hAttBound key
   simp only [NNReal.coe_zero, neg_zero, zero_mul, Real.rpow_zero, mul_one] at h1
   refine h1.trans ?_
@@ -1143,25 +1148,19 @@ theorem solve_singleBand_transport_primary_and_mean
       linarith only [h0, hLoss, hCovLoss]
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small hExp
   dsimp only [ForcingSeedRate.value]
-  simp only [Nat.cast_zero, mul_zero, zero_div, neg_zero, Real.rpow_zero, mul_one]
+  simp only [Nat.cast_zero, mul_zero, zero_div, Real.rpow_zero, mul_one]
   calc
     ((chart * unitCost : ℝ≥0) : ℝ) = (chart : ℝ) * unitVal := by push_cast; rfl
     _ ≤ C_att * (rate_target.coefficient : ℝ) := hAtt
     _ = C_att * ((rate_target.coefficient : ℝ) * 1) := by ring
     _ ≤ C_att * ((rate_target.coefficient : ℝ) * site.amplitude ^ (-(rate_target.loss : ℝ) * τ)) := by
-          have hCatt0 : 0 ≤ C_att := by
-            by_contra hNeg
-            push_neg at hNeg
+          by_cases hrc : (rate_target.coefficient : ℝ) = 0
+          · rw [hrc]; simp
+          · have hrcPos : 0 < (rate_target.coefficient : ℝ) :=
+              lt_of_le_of_ne rate_target.coefficient.property (Ne.symm hrc)
             have hLhs : 0 ≤ (chart : ℝ) * unitVal := mul_nonneg chart.property hUnitNN
-            have hRhs : C_att * (rate_target.coefficient : ℝ) ≤ 0 :=
-              mul_nonpos_of_nonpos_of_nonneg hNeg.le rate_target.coefficient.property
-            have hZero : (chart : ℝ) * unitVal = 0 := le_antisymm (hAtt.trans hRhs) hLhs
-            have hRhs0 : C_att * (rate_target.coefficient : ℝ) = 0 := le_antisymm hRhs (hZero ▸ hAtt)
-            rcases mul_eq_zero.mp hRhs0 with hc | hr
-            · exact hNeg.ne hc
-            · have : 0 ≤ C_att * (rate_target.coefficient : ℝ) := by rw [hr, mul_zero]
-              linarith
-          exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hPow1 rate_target.coefficient.property) hCatt0
+            have hCatt0 : 0 ≤ C_att := nonneg_of_mul_nonneg_left (hLhs.trans hAtt) hrcPos
+            exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hPow1 rate_target.coefficient.property) hCatt0
 
 end SingleBandTransportSolver
 

@@ -201,12 +201,12 @@ private lemma polynomialMarkToParam_flatten_smooth {n : ℕ} {J P : Type*} [Fint
   have h2 : ContDiff ℝ ∞ (fun p : P => (m p).weight) := hm.weight
   have h3 : ContDiff ℝ ∞ (fun p : P => (InnerProductSpace.toDual ℝ (E n)).symm (m p).frequency) :=
     (InnerProductSpace.toDual ℝ (E n)).symm.toContinuousLinearMap.contDiff.comp hm.frequency
-  have h4 : ContDiff ℝ ∞ (fun p : P => bilinToMat (m p).damping) :=
-    show ContDiff ℝ ∞ (fun p : P => bilinToMatCLM n (m p).damping) from
-      (bilinToMatCLM n).contDiff.comp hm.damping
-  have h5 : ContDiff ℝ ∞ (fun p : P => bilinToMat (m p).chirp) :=
-    show ContDiff ℝ ∞ (fun p : P => bilinToMatCLM n (m p).chirp) from
-      (bilinToMatCLM n).contDiff.comp hm.chirp
+  have h4 : ContDiff ℝ ∞ (fun p : P => bilinToMat (m p).damping) := by
+    change ContDiff ℝ ∞ ((bilinToMatCLM n) ∘ fun p : P => (m p).damping)
+    exact (bilinToMatCLM n).contDiff.comp hm.damping
+  have h5 : ContDiff ℝ ∞ (fun p : P => bilinToMat (m p).chirp) := by
+    change ContDiff ℝ ∞ ((bilinToMatCLM n) ∘ fun p : P => (m p).chirp)
+    exact (bilinToMatCLM n).contDiff.comp hm.chirp
   have h6 : ContDiff ℝ ∞ (fun p : P => fun u : J => (m p).width ^ g u • (m p).realCoeff u) :=
     contDiff_pi.mpr fun u => (h1.pow (g u)).smul (hm.realCoeff u)
   have h7 : ContDiff ℝ ∞ (fun p : P => fun u : J => (m p).width ^ g u • (m p).imagCoeff u) :=
@@ -226,7 +226,7 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
   refine ⟨hf.2.1, fun j hj z hz => ?_⟩
   let Ω_u' : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_eta ∧ q.2 ∈ Ω_ang'}
   have hMapCont : Continuous (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) :=
-    continuous_const.add (continuous_const.smul continuous_fst)
+    continuous_const.add (continuous_fst.const_smul (b : ℝ))
   have opΩu' : IsOpen Ω_u' :=
     (opOeta.preimage hMapCont).inter (opAng'.preimage continuous_snd)
   let q₀ : E n × Ang := ((b : ℝ)⁻¹ • (z - c₀), p)
@@ -422,7 +422,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
   have hMapsΩu : MapsTo (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) Ω_u O_big := fun _ hq => hq.1
   let Ω_u' : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_eta ∧ q.2 ∈ Ω_ang'}
   have hMapCont : Continuous (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) :=
-    continuous_const.add (continuous_const.smul continuous_fst)
+    continuous_const.add (continuous_fst.const_smul (b : ℝ))
   have opΩu' : IsOpen Ω_u' :=
     (opOeta.preimage hMapCont).inter (opAng'.preimage continuous_snd)
   have hΩu'Sub : Ω_u' ⊆ Ω_u := fun q hq => ⟨hClEtaBig (subset_closure hq.1), hq.2.1⟩
@@ -927,7 +927,7 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
       let e := boundedMomentExponent (D₀ + 1) v
       have hSq2 : (2 * (1 : ℝ)) = 2 := mul_one 2
       unfold PrimaryGaussianTransport.envelopeRow
-      rw [hSq2, coeff_add, coeff_C_mul, coeff_C_mul]
+      rw [hSq2, MvPolynomial.coeff_add, coeff_C_mul, coeff_C_mul]
       have hTerm1 : ‖(Real.sqrt 2 : ℂ) * (pderiv l (p j)).coeff e‖ ≤
           Real.sqrt 2 * ((D₀ : ℝ) + 1) * M_fs := by
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2), coeff_pderiv, norm_mul,
@@ -1119,7 +1119,7 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
             H a b * (∑ i : Fin n, (nativeBack H a i : ℂ) * (u i : ℂ)) *
               (∑ j : Fin n, (nativeBack H b j : ℂ) * (v j : ℂ)) := by
             refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-            simp_rw [Finset.mul_sum, Finset.sum_mul]
+            simp_rw [Finset.mul_sum, Finset.sum_mul, Finset.mul_sum]
   have hPH'Norm : ‖primaryHessian H'‖ ≤ M_H / c_pd := by
     refine ContinuousLinearMap.opNorm_le_bound _ (div_nonneg hMH hc.le) fun u => ?_
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -1159,32 +1159,18 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
       (mul_le_mul hHX.2.1 hWinvNorm (norm_nonneg _) hMξ)
   exact ⟨hWnorm, hWinvNorm, hH'Entry, by linarith only [hξ'Norm, hPH'Norm], hDampLow⟩
 
+private def symmSquareBilin {n : ℕ} {S : Type*}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) : E n →L[ℝ] E n →L[ℝ] S :=
+  (TensorProduct.curry (j.symm.toLinearMap.comp (symmetricSquareQuotient (E n)))).toContinuousBilinearMap
+
 private lemma norm_symmSquare_le {n : ℕ} {S : Type*}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (j : S ≃ₗ[ℝ] SymmetricSquare (E n)) (u v : E n) :
-    ‖j.symm (symmetricSquareProduct (E n) u v)‖ ≤ ‖normalMeanStressReader j‖ * ‖u‖ * ‖v‖ := by
-  let w : S := j.symm (symmetricSquareProduct (E n) u v)
-  by_cases hw : w = 0
-  · rw [hw, norm_zero]; positivity
-  · have hwPos : 0 < ‖w‖ := norm_pos_iff.mpr hw
-    have hSq : ‖w‖ ^ 2 ≤ (‖normalMeanStressReader j‖ * ‖u‖ * ‖v‖) * ‖w‖ := by
-      have hRead : normalMeanStressReader j (InnerProductSpace.toDual ℝ S w) u v = ‖w‖ ^ 2 := by
-        change inner ℝ w w = ‖w‖ ^ 2
-        exact real_inner_self_eq_norm_sq w
-      rw [← hRead]
-      calc
-        normalMeanStressReader j (InnerProductSpace.toDual ℝ S w) u v
-            ≤ ‖normalMeanStressReader j (InnerProductSpace.toDual ℝ S w) u v‖ := le_abs_self _
-        _ ≤ ‖normalMeanStressReader j (InnerProductSpace.toDual ℝ S w) u‖ * ‖v‖ :=
-              ContinuousLinearMap.le_opNorm _ _
-        _ ≤ (‖normalMeanStressReader j (InnerProductSpace.toDual ℝ S w)‖ * ‖u‖) * ‖v‖ :=
-              mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg v)
-        _ ≤ ((‖normalMeanStressReader j‖ * ‖InnerProductSpace.toDual ℝ S w‖) * ‖u‖) * ‖v‖ :=
-              mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg u))
-                (norm_nonneg v)
-        _ = (‖normalMeanStressReader j‖ * ‖u‖ * ‖v‖) * ‖w‖ := by
-              rw [LinearIsometryEquiv.norm_map]; ring
-    nlinarith [hwPos]
+    ‖j.symm (symmetricSquareProduct (E n) u v)‖ ≤ ‖symmSquareBilin j‖ * ‖u‖ * ‖v‖ := by
+  change ‖symmSquareBilin j u v‖ ≤ ‖symmSquareBilin j‖ * ‖u‖ * ‖v‖
+  exact (ContinuousLinearMap.le_opNorm _ v).trans
+    (mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ u) (norm_nonneg v))
 
 omit [T2Space M] in
 /-- Single-width refinement of `canonical_transport_outer_metric_jet`: requires `hDualJet` ONLY
@@ -1498,7 +1484,7 @@ theorem exists_room_sourceProjection_price
               ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
                 ((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
                   ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z) ≠ 0),
-          have hPos : (phaseImaginaryWeight (H p)).PosDef := compactHessXi_posDef hc hSymm hHX
+          let hPos : (phaseImaginaryWeight (H p)).PosDef := compactHessXi_posDef hc hSymm hHX
           let rowsZ := materialKernelRows «D» (z p) basisZ
           let L_z : Matrix (Fin 2) κ ℂ := fun r a =>
             (actualLeftCoordinates («D».row (z p)) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)
@@ -1527,7 +1513,7 @@ theorem exists_room_sourceProjection_price
             A.powers = nativeSlotPowers (J := Ufs) capD Q_ord →
           let rowsU := fun (u : Uidx) a =>
             markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-              H ξ (fs.get ⟨u.1.val, by rw [hLen]; exact u.1.isLt⟩) D₀ a u.2
+              H ξ (fs.get ⟨u.1.val, hLen.symm ▸ u.1.isLt⟩) D₀ a u.2
           let gradeU := fun u : Uidx => S_ord - u.1.val
           let shiftU := fun u : Uidx => u.2.val
           let mFlat : MarkParam Slot n :=
@@ -1582,7 +1568,7 @@ theorem exists_room_sourceProjection_price
     exists_whitened_cut_stress K_hx (isCompact_compactHessXi n M_H c_pd M_ξ) H_k Prod.snd
       hHkCont continuous_snd.continuousOn (fun q _ => hessVecToSymMatrix_transpose q.1)
       (fun q hq => (compactHessXi_subset_omegaHess n hc hq).1) j χ compactχ smoothχ plateauχ m N_cut (D₀ + 1)
-  let C_sym : ℝ := ‖normalMeanStressReader j‖
+  let C_sym : ℝ := ‖symmSquareBilin j‖
   let C_main : ℝ := (2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual * ((max 1 wCap) ^ m * Z_st)))
   let C_tail : ℝ := 2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
     (2 : ℝ) ^ m * B_ann * (max 1 wCap) ^ m * ((S_ord + 1 : ℕ) : ℝ) * (max 1 (Real.sqrt (2 * (1 : ℝ)))) ^ m *
