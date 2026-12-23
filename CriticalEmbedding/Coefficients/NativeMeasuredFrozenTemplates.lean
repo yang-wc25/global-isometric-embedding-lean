@@ -23,7 +23,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -194,7 +194,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -258,8 +258,8 @@ theorem FiniteGaussianChartRooms.original_signed_sampling_radius
     (supports : ∀ i x d,IsCompact (support i x d)) :
     let shell := fun i => unitShell basis₀ (chart i) (cores i)
     let base := fun (i : «ι») (w : ObsHost) => (extChartAt IM (chart i)).symm w.1.1
-    let value := fun (i : «ι») (w : ObsHost) => nominalShape basis₀ (chart i) w.1
-    let jet := fun (i : «ι») (w : ObsHost) => nominalJet basis₀ (chart i) w.1
+    let value := fun (i : «ι») (w : ObsHost) => (nominalShape basis₀ (chart i)) w.1
+    let jet := fun (i : «ι») (w : ObsHost) => (nominalJet basis₀ (chart i)) w.1
     ∃ R>0,∀ i (sg : ℝ),sg=1 ∨ sg= -1 →
       ∃ rooms : Finset (ReferenceOutputRoom f (shell i) (base i) names),
         (∀ w∈shell i,∃ room∈rooms,w∈room.core) ∧ ∀ r,0<r → r≤R → ∀ room∈rooms,
@@ -271,7 +271,7 @@ theorem FiniteGaussianChartRooms.original_signed_sampling_radius
   | inl empty =>
     exact ⟨1,zero_lt_one,fun i => (empty.false (chart i)).elim⟩
   | inr nonempty =>
-    have data (i : «ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields
+    have data (i : «ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields (seed:=seed)
       (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
       (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
       (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
@@ -327,9 +327,9 @@ theorem original_reference_terminal_pair
     : let w : ObsHost := (terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested)
       let x₁ := (extChartAt IM c).symm w.1.1
       let carrier := completeObservationMap names (Nrm x₁) (seeds.basis a x₁)
-      (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ c a center y)=
-        (carrier.comp (nominalShape basis₀ c w.1),
-          ((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) carrier).comp (nominalJet basis₀ c w.1)) := by
+      ((originalModel₀ terminalWidth i a center) y,originalFast₀ terminalWidth basis₀ c a center y)=
+        (carrier.comp ((nominalShape basis₀ c) w.1),
+          ((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) carrier).comp ((nominalJet basis₀ c) w.1)) := by
 
   intro w x₁ fr
   let base := fun v : ObsHost => (extChartAt IM c).symm v.1.1
@@ -345,7 +345,7 @@ theorem original_reference_terminal_pair
   have frozen := original_polar_frozen_packet (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     tensor basis₀ i c a chart center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
-  have pair : (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ c a center y)=
+  have pair : ((originalModel₀ terminalWidth i a center) y,originalFast₀ terminalWidth basis₀ c a center y)=
       ((carrier (base w)).comp (packet w.1),
         ((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) (carrier (base w))).comp (angular w.1)) := by
     have valueEq : packet w.1=packet canonical := congrArg Prod.fst same
@@ -375,12 +375,12 @@ theorem original_complete_first_pair_price_at (basis₀ : Basis (Fin n) ℝ Mode
       ∀ (t:ℝ) (frame:CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x),
         let w := ((extChartAt IM (chart i)) x,angleMark trm x,t)
         let T := completeObservationMap names (Nrm x) frame
-        ‖T.comp (nominalShape basis₀ (chart i) w)‖≤K₁ ∧
-        ‖((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) T).comp (nominalJet basis₀ (chart i) w)‖≤K₁) :
+        ‖T.comp ((nominalShape basis₀ (chart i)) w)‖≤K₁ ∧
+        ‖((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) T).comp ((nominalJet basis₀ (chart i)) w)‖≤K₁) :
     ∀ (trm:Scale) (a:M),let i:=rooms.chart a
       ∀ (center y:Model),let point:=center+(trm:ℝ) • y
       point∈roomBase a →
-      ‖originalModel₀ trm i a center y‖≤K₁ ∧ ‖originalFast₀ trm basis₀ (chart i) a center y‖≤K₁ := by
+      ‖(originalModel₀ trm i a center) y‖≤K₁ ∧ ‖originalFast₀ trm basis₀ (chart i) a center y‖≤K₁ := by
   have cut (i:«ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
     simpa only [←charts i] using atlas.supportCutoff i
   let body := originalCutoffBody atlas chart
@@ -400,10 +400,10 @@ theorem original_complete_first_pair_price_at (basis₀ : Basis (Fin n) ℝ Mode
     (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=trm)
     tensor basis₀ i c a (charts i) (body i) (inside i) center y hy solve hs rangeχ marked imm rad geom rot
     hd hsf hds hw x rfl mx (0:Old x)
-  change (originalModel₀ trm i a center y,originalFast₀ trm basis₀ c a center y)=
-    ((carrier ((extChartAt IM c).symm ((extChartAt IM c) x))).comp (nominalShape basis₀ c p),
+  change ((originalModel₀ trm i a center) y,originalFast₀ trm basis₀ c a center y)=
+    ((carrier ((extChartAt IM c).symm ((extChartAt IM c) x))).comp ((nominalShape basis₀ c) p),
       ((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut) (carrier ((extChartAt IM c).symm ((extChartAt IM c) x)))).comp
-        (nominalJet basis₀ c p)) at both
+        ((nominalJet basis₀ c) p)) at both
   rw [(extChartAt IM c).left_inv (inside i mx)] at both
   have costs := bought trm i x mx (nominalPulseRepresentative (realPhase x)) (seeds.basis a x)
   exact ⟨(congrArg (fun v : (Fibre→L[ℝ]ObsOut)×(Model→L[ℝ]Fibre→L[ℝ]ObsOut) => ‖v.1‖) both).le.trans costs.1,
@@ -426,7 +426,7 @@ theorem original_complete_first_pair_price (basis₀ : Basis (Fin n) ℝ Model)
     ∃ K₁>0,∀ (trm:Scale) (a:M),let i:=rooms.chart a
       ∀ (center y:Model),let point:=center+(trm:ℝ) • y
       point∈roomBase a →
-      ‖originalModel₀ trm i a center y‖≤K₁ ∧ ‖originalFast₀ trm basis₀ (chart i) a center y‖≤K₁ := by
+      ‖(originalModel₀ trm i a center) y‖≤K₁ ∧ ‖originalFast₀ trm basis₀ (chart i) a center y‖≤K₁ := by
   have cut (i:«ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
     simpa only [←charts i] using atlas.supportCutoff i
   let body := originalCutoffBody atlas chart
@@ -462,14 +462,14 @@ theorem original_reference_cell_on_terminal_jet
     (room : ReferenceOutputRoom f (unitShell basis₀ c materialCore)
       (fun w : ObsHost => (extChartAt IM c).symm w.1.1) names)
     (hit : ((terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested):ObsHost)∈room.core)
-    (paidRoom : room.sampled tensor metric coords (fun w => nominalShape basis₀ c w.1)
-      (fun w => nominalJet basis₀ c w.1) Prod.snd (fun _ => sg) law support r)
+    (paidRoom : room.sampled tensor metric coords (fun w => (nominalShape basis₀ c) w.1)
+      (fun w => (nominalJet basis₀ c) w.1) Prod.snd (fun _ => sg) law support r)
     (shape : Fibre →L[ℝ] ObsOut) (deriv : Model →L[ℝ] Fibre →L[ℝ] ObsOut)
-    («near» : _root_.Dist.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
+    («near» : _root_.Dist.dist (shape,deriv) ((originalModel₀ terminalWidth i a center) y,
       originalFast₀ terminalWidth basis₀ c a center y)≤r) :
     let w : ObsHost := (terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested)
     room.serves tensor metric coords
-      (fun v => nominalShape basis₀ c v.1) (fun v => nominalJet basis₀ c v.1)
+      (fun v => (nominalShape basis₀ c) v.1) (fun v => (nominalJet basis₀ c) v.1)
       Prod.snd (fun _ => sg) law support r w shape deriv := by
   intro w
   let base := fun v : ObsHost => (extChartAt IM c).symm v.1.1
@@ -479,7 +479,7 @@ theorem original_reference_cell_on_terminal_jet
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     tensor basis₀ i c a chart materialCore inside center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite
     smooth x actual mx tested
-  change (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ c a center y)=
+  change ((originalModel₀ terminalWidth i a center) y,originalFast₀ terminalWidth basis₀ c a center y)=
     ((completeObservationMap names (Nrm (base w)) (seeds.basis a (base w))).comp (packet w.1),
      ((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut)
        (completeObservationMap names (Nrm (base w)) (seeds.basis a (base w)))).comp (angular w.1)) at pair
@@ -509,15 +509,15 @@ theorem original_reference_cell_on_terminal_jet_near
     (room : ReferenceOutputRoom f (unitShell basis₀ c materialCore)
       (fun w : ObsHost => (extChartAt IM c).symm w.1.1) names)
     (hit : ((terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested):ObsHost)∈room.core)
-    (paidRoom : room.sampled tensor metric coords (fun w => nominalShape basis₀ c w.1)
-      (fun w => nominalJet basis₀ c w.1) Prod.snd (fun _ => sg) law support r)
+    (paidRoom : room.sampled tensor metric coords (fun w => (nominalShape basis₀ c) w.1)
+      (fun w => (nominalJet basis₀ c) w.1) Prod.snd (fun _ => sg) law support r)
     (shape : Fibre →L[ℝ] ObsOut) (deriv : Model →L[ℝ] Fibre →L[ℝ] ObsOut)
     (v : Fibre) (stressNear : ‖v-originalChartTensorEquiv tensor (inside mx) tested‖<r)
-    («near» : _root_.Dist.dist (shape,deriv) (originalModel₀ terminalWidth i a center y,
+    («near» : _root_.Dist.dist (shape,deriv) ((originalModel₀ terminalWidth i a center) y,
       originalFast₀ terminalWidth basis₀ c a center y)<r) :
     let w : ObsHost := (terminalMark c terminalWidth x,originalChartTensorEquiv tensor (inside mx) tested)
     room.servesNear tensor metric coords
-      (fun v => nominalShape basis₀ c v.1) (fun v => nominalJet basis₀ c v.1)
+      (fun v => (nominalShape basis₀ c) v.1) (fun v => (nominalJet basis₀ c) v.1)
       Prod.snd (fun _ => sg) law support r w shape deriv v := by
   intro w
   let base := fun v : ObsHost => (extChartAt IM c).symm v.1.1
@@ -527,7 +527,7 @@ theorem original_reference_cell_on_terminal_jet_near
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     tensor basis₀ i c a chart materialCore inside center y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite
     smooth x actual mx tested
-  change (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ c a center y)=
+  change ((originalModel₀ terminalWidth i a center) y,originalFast₀ terminalWidth basis₀ c a center y)=
     ((completeObservationMap names (Nrm (base w)) (seeds.basis a (base w))).comp (packet w.1),
      ((ContinuousLinearMap.compL ℝ Fibre ObsRaw ObsOut)
        (completeObservationMap names (Nrm (base w)) (seeds.basis a (base w)))).comp (angular w.1)) at pair
@@ -549,8 +549,8 @@ def originalTerminalOrbitBook (basis₀ : Basis (Fin n) ℝ Model) (chart : «ι
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ) : Prop :=
   ∀ i (sg : ℝ),sg=1 ∨ sg= -1 → ∃ J : Finset (outputRoom basis₀ chart i),
     (∀ w∈roomShell basis₀ chart i,∃ room∈J,w∈room.core) ∧ ∀ room∈J,r≤room.margin ∧
-      room.sampled tensor metric coords (fun w => nominalShape basis₀ (chart i) w.1)
-        (fun w => nominalJet basis₀ (chart i) w.1) Prod.snd (fun _ => sg) (law i) (support i) r
+      room.sampled tensor metric coords (fun w => (nominalShape basis₀ (chart i)) w.1)
+        (fun w => (nominalJet basis₀ (chart i)) w.1) Prod.snd (fun _ => sg) (law i) (support i) r
 
 /-- The original chart and the two signs each have a finite set of rooms.
 The source, Haar law, angular arity and perturbation window of every
@@ -563,7 +563,7 @@ structure OriginalTerminalTemplates (basis₀ : Basis (Fin n) ℝ Model) (chart 
   cover : ∀ i s w,w∈roomShell basis₀ chart i → ∃ R∈rooms i s,w∈R.core
   margin : ∀ i s (R:rooms i s),r≤R.val.margin
   template : ∀ i s (R:rooms i s),ReferenceOutputRoom.SamplingTemplate R.val tensor metric coords
-    (fun w => nominalShape basis₀ (chart i) w.1) (fun w => nominalJet basis₀ (chart i) w.1)
+    (fun w => (nominalShape basis₀ (chart i)) w.1) (fun w => (nominalJet basis₀ (chart i)) w.1)
     Prod.snd (fun _ => if s then (1:ℝ) else -1) (law i) (support i) r
 
 /-- Forget the extra tests while retaining the precise sources, centers, signed
@@ -581,7 +581,7 @@ theorem OriginalTerminalTemplates.orbitBook
       ∃ J:Finset (outputRoom basis₀ chart i),
         (∀ w∈roomShell basis₀ chart i,∃ room∈J,w∈room.core) ∧
         ∀ room∈J,r≤room.margin ∧ room.sampled tensor metric coords
-          (fun w=>nominalShape basis₀ (chart i) w.1) (fun w=>nominalJet basis₀ (chart i) w.1)
+          (fun w=>(nominalShape basis₀ (chart i)) w.1) (fun w=>(nominalJet basis₀ (chart i)) w.1)
           Prod.snd (fun _=>if side then (1:ℝ) else -1) (law i) (support i) r := by
     refine ⟨book.rooms i side,book.cover i side,?_⟩
     intro room hr
@@ -609,22 +609,22 @@ theorem originalTerminalOrbitBook.templates (basis₀ : Basis (Fin n) ℝ Model)
   refine ⟨⟨rooms,cover,fun i s R => (paid i s R.val R.property).1,?_⟩⟩
   intro i s R
   exact Classical.choice (R.val.sampling_template tensor metric coords
-    (fun w => nominalShape basis₀ (chart i) w.1) (fun w => nominalJet basis₀ (chart i) w.1)
+    (fun w => (nominalShape basis₀ (chart i)) w.1) (fun w => (nominalJet basis₀ (chart i)) w.1)
     Prod.snd (fun _ => sign s) (law i) (support i) r (paid i s R.val R.property).2)
 
 section IndexedTerminalCells
 
-variable {atlas names tensor}
+variable {names tensor}
 
 variable {basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart : «ι»→M}
   {metric : Fibre≃L[ℝ] StrongDual ℝ Fibre} {coords : Basis (Fin n) ℝ (CriticalEmbedding.E n)}
-  {laws : (i:«ι»)→(nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) tensor g (originalCutoffBody atlas chart i))→∀ d,Measure (NativeMarkSource 96 d)}
-  {bodies : (i:«ι»)→(nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) tensor g (originalCutoffBody atlas chart i))→∀ d,Set (NativeMarkSource 96 d)} {r:ℝ}
+  {laws : (i:«ι»)→(nominalUnitChartCore (f:=f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) tensor g (originalCutoffBody atlas chart i))→∀ d,Measure (NativeMarkSource 96 d)}
+  {bodies : (i:«ι»)→(nominalUnitChartCore (f:=f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) tensor g (originalCutoffBody atlas chart i))→∀ d,Set (NativeMarkSource 96 d)} {r:ℝ}
   (book : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) tensor basis₀ chart metric coords laws bodies r)
 
-local notation "shapeₗ" i:arg => (fun w : ObsHost => nominalShape basis₀ (chart i) w.1)
-local notation "jetₗ" i:arg => (fun w : ObsHost => nominalJet basis₀ (chart i) w.1)
+local notation "shapeₗ" i:arg => (fun w : ObsHost => (nominalShape basis₀ (chart i)) w.1)
+local notation "jetₗ" i:arg => (fun w : ObsHost => (nominalJet basis₀ (chart i)) w.1)
 local notation "signₗ" s:arg => (if s then (1:ℝ) else -1)
 
 /-- A finite template index together with the actual late material mark and
@@ -826,7 +826,7 @@ theorem OriginalTerminalTemplates.reached_box_with_frame
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor (inside mx) old‖<r)
     («near» : _root_.Dist.dist (N.row y,fderiv ℝ N.row y)
-      (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
+      ((originalModel₀ terminalWidth i a center) y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ addr:book.Address i side,addr.mark=(terminalMark (chart i) terminalWidth x,
       originalChartTensorEquiv tensor (inside mx) old) ∧ addr.readsFrame book (seeds.basis a) ∧
       ∃ d:ℝ,addr.Box book N y v d := by
@@ -867,7 +867,7 @@ theorem OriginalTerminalTemplates.reached_box
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor (inside mx) old‖<r)
     («near» : _root_.Dist.dist (N.row y,fderiv ℝ N.row y)
-      (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
+      ((originalModel₀ terminalWidth i a center) y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ addr:book.Address i side,addr.mark=(terminalMark (chart i) terminalWidth x,
       originalChartTensorEquiv tensor (inside mx) old) ∧ ∃ d:ℝ,addr.Box book N y v d := by
   obtain ⟨addr,hw,_,d₁,box⟩ := book.reached_box_with_frame (side:=side) (terminalWidth:=terminalWidth)
@@ -1038,7 +1038,7 @@ theorem OriginalTerminalTemplates.Anchors.reached_hit
       ∈roomShell basis₀ chart i)
     (stressNear:‖v-originalChartTensorEquiv tensor hx old‖<r)
     («near»:_root_.Dist.dist (N.row y,fderiv ℝ N.row y)
-      (originalModel₀ terminalWidth i a center y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
+      ((originalModel₀ terminalWidth i a center) y,originalFast₀ terminalWidth basis₀ (chart i) a center y)<r) :
     ∃ l:anchors.Label i side,anchors.Hit l N y x hx (terminalMark (chart i) terminalWidth x)
       (actualAngularKernel terminalWidth x:Set (Old x)) (seeds.basis a) v := by
   let w:ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
