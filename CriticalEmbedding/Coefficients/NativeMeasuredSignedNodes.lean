@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
+import CriticalEmbedding.Coefficients.NativeMeasuredNormalCalibration
 
 /-! Modular slice `NativeMeasuredSignedNodes` extracted from `NativeMeasuredSmoothedShape.lean`. -/
 
@@ -671,9 +672,9 @@ theorem FiniteGaussianChartRooms.original_rank_recovery_and_sampling
     (fun i => originalCutoffBody_source atlas chart i (cut i)) menus geom smooth hf hd hsf hds solved
     names metric positive coords r positiveR
   refine ⟨r,positiveR,min r δ₁,lt_min positiveR hδ,min_le_left _ _,book r positiveR le_rfl,?_,?_⟩
-  · intro i w hwin late basis F «near» v null unit
+  · intro i w hwin x late basis C₁ F «near» v null unit
     exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
-  · intro i w hwin late basis F «near»
+  · intro i w hwin x late basis C₁ F «near»
     exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
 
 theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
@@ -725,9 +726,9 @@ theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
     names metric positive coords r positiveR
   obtain ⟨chosen,weak,quadratics⟩:=book r positiveR le_rfl
   refine ⟨r,positiveR,chosen,weak,quadratics,min r δ₁,lt_min positiveR hδ,min_le_left _ _,?_,?_⟩
-  · intro i w hwin late basis F «near» v null unit
+  · intro i w hwin x late basis C₁ F «near» v null unit
     exact (keep i).2 w hwin late basis F («near».trans (min_le_right _ _)) v null unit
-  · intro i w hwin late basis F «near»
+  · intro i w hwin x late basis C₁ F «near»
     exact (keep i).1 w hwin late basis F («near».trans (min_le_right _ _))
 
 theorem FiniteGaussianChartRooms.original_weak_rank_recovery_and_sampling
@@ -800,40 +801,6 @@ theorem FiniteGaussianChartRooms.original_recovery_and_sampling
       basis₀ href imm old regular order rawRadius κ jets total geometry hr hk chart charts menus
       geom smooth hf hd hsf hds solved metric positive coords law haar support supports
   exact ⟨r,hr₁,tol,htol,le,book,allowance⟩
-
-/-- A node uses the two null rows and the phase Hessian of the actual smoothed operator. -/
-def OriginalMeasuredSignedNode (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (coords : Basis (Fin n) ℝ Model)
-    (rowOp : Fibre→L[ℝ] ObsOut) (rowJet : Model→L[ℝ] Fibre→L[ℝ] ObsOut)
-    (v : Fibre) (sg r : ℝ) : Prop :=
-  ∃ angle : StrongDual ℝ Model,∃ right : Fin 2→StrongDual ℝ Model,∃ left : Fin 2→Fibre,
-    ∃ H : Matrix (Fin n) (Fin n) ℂ,
-      let samplePair := nativePhysicalPair tensor metric coords rowOp rowJet angle right left
-      let rate := nativePhysicalRatio tensor metric coords rowOp rowJet angle right left H
-      r<sg*mixedStressCovector tensor angle angle v ∧ finrank ℝ (mixedStressPencil tensor rowOp angle).ker=2 ∧
-      NativePhysicalSampleAt tensor metric coords rowOp rowJet angle right left H ∧ (phaseImaginaryWeight H).PosDef ∧
-      (phaseRowGram samplePair.1 samplePair.2).PosDef ∧ Irrational rate ∧ OpenedScalarCorrection coords angle H samplePair.1 samplePair.2
-
-/-- The nominal witness is recovered from the measured kernel. Both signed cells
-refer to the same prescribed-unit stress, full shape, and spatial derivative. -/
-def OriginalTrueKernelNodes (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
-    (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
-    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
-    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
-    (i : «ι») (x : M) (hx : x∈(extChartAt IM (chart i)).source)
-    (rowOp : Fibre→L[ℝ] ObsOut) (rowJet : Model→L[ℝ] Fibre→L[ℝ] ObsOut) : Prop :=
-  ∀ v∈rowOp.ker,let original := (originalChartTensorEquiv tensor hx).symm v
-    stressMetricForm g x original original=1 →
-      ∃ old : Old x,stressMetricForm g x old old=1 ∧ old∈actualAngularKernel terminalWidth x ∧
-      let w : ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
-      ‖v-w.2‖<r ∧ ∀ sg : ℝ,sg=1 ∨ sg= -1 →
-        ∃ room : outputRoom basis₀ chart i,w∈room.core ∧ r≤room.margin ∧
-          room.sampled tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
-            (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r ∧
-          room.serves tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
-            (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r w
-            rowOp rowJet ∧ OriginalMeasuredSignedNode tensor metric coords rowOp rowJet v sg r ∧
-          room.servesNear tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
-            (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r w rowOp rowJet v
 
 /-- Material tangent and stress slots of a measured node for an unnormalized tensor. -/
 def OriginalMaterialConeNode (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (coords : Basis (Fin n) ℝ Model)
