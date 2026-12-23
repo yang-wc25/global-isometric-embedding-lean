@@ -660,10 +660,14 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     rw [← (layout₁.1 k).2.2.2.1]; exact (srcInfo₁ k).2
   have hΔReserve : state.amplitude ^ par.detLoss ≤ (Cdet : ℝ) * Δ := by
     dsimp only [Δ]; rw [mul_div_cancel₀ _ Cdet.property.ne']
-  have hRowAnchor : PurchasedNormalRowBounds
-      (match anchor with
-        | .inl u => (R₀ (room₀ u).val).normal
-        | .inr k => (R₁ (room₁ k).val).normal)
+  let chosenChart : Σ o : L, NormalMeanChart S qFrame site.G (site.chart o) site.slope :=
+    Sum.elim
+      (fun u : Fin U₀.weight.count => ⟨own₀ (room₀ u).val, E₀.collarEquation R₀ (room₀ u)⟩)
+      (fun k : Fin P₀.weight.count => ⟨own₁ (room₁ k).val, E₁.collarEquation R₁ (room₁ k)⟩)
+      anchor
+  let ownIdx := chosenChart.1
+  let N_anc := chosenChart.2
+  have hRowAnchor : PurchasedNormalRowBounds N_anc
       met J
       (match anchor with
         | .inl u => (R₀ (room₀ u).val).packet.window
@@ -672,20 +676,14 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     cases a with
     | inl a₀ => exact rowBd₀ (room₀ (ticket₀ a₀))
     | inr a₁ => exact rowBd₁ (room₁ (ticket₁ a₁))
-  let ownIdx : L := match anchor with
-    | .inl u => own₀ (room₀ u).val
-    | .inr k => own₁ (room₁ k).val
   have hOwnEq : ownIdx = owner a := by
     cases a with
     | inl a₀ =>
       have hr : room₀ (ticket₀ a₀) = a₀.1 := by simp [room₀, ticket₀, lay₀]
-      simp only [ownIdx, anchor, owner, Sum.elim_inl, hr]
+      simp only [ownIdx, chosenChart, anchor, owner, Sum.elim_inl, hr]
     | inr a₁ =>
       have hr : room₁ (ticket₁ a₁) = a₁.1 := by simp [room₁, ticket₁, lay₁]
-      simp only [ownIdx, anchor, owner, Sum.elim_inr, hr]
-  let N_anc : NormalMeanChart S qFrame site.G (site.chart ownIdx) site.slope := match anchor with
-    | .inl u => (R₀ (room₀ u).val).normal
-    | .inr k => (R₁ (room₁ k).val).normal
+      simp only [ownIdx, chosenChart, anchor, owner, Sum.elim_inr, hr]
   let obs := site.chart o
   let back : E n → E n := (site.chart ownIdx : M → E n) ∘ (obs.symm : E n → M)
   let frame := N_anc.frame ∘ back

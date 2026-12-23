@@ -424,7 +424,10 @@ theorem twoPartition_material_grid_source
         intro l hl
         have positive := posWeight.trans_le (fastest l hl)
         have ratio := (div_le_one positive).mpr (fastest l hl)
-        have cov : ‖ξ l‖ ≤ value * T := by rw [← ((jets l hl).2 c center).1]; exact firstJet l hl c center
+        have cov : ‖ξ l‖ ≤ value * T := by
+          have lineEq : fderiv ℝ (installed.phase o l) c = ξ l := ((jets l hl).2 c center).1
+          rw [← lineEq]
+          exact firstJet l hl c center
         rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg (div_nonneg posWeight.le positive.le)]
         exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) ratio) cov (norm_nonneg _) (abs_nonneg _)
       _ = (∑ l ∈ m.support, |(m l : ℝ)|) * (value * T) := (Finset.sum_mul ..).symm
@@ -647,12 +650,13 @@ theorem twoPartition_grid_carrier_from_paid_rows
                   (site.chart o).symm z ∈ (site.chart (cover₀.source a)).symm '' cover₀.body a
               | .inr k => ∃ z ∈ twoPartitionEnlargedWindow site origins b o idx R_hit,
                   (site.chart o).symm z ∈ (site.chart (cover₁.source k)).symm '' cover₁.body k) →
-          let ownIdx : L₁ := match anchor with
-            | .inl a => owner₀ (room₀ a).val
-            | .inr k => owner₁ (room₁ k).val
-          let N : NormalMeanChart S₁ h site.G (site.chart ownIdx) site.slope := match anchor with
-            | .inl a => (R₀ (room₀ a).val).normal
-            | .inr k => (R₁ (room₁ k).val).normal
+          let chosenChart : Σ i : L₁, NormalMeanChart S₁ h site.G (site.chart i) site.slope :=
+            Sum.elim
+              (fun a : Fin U₀.weight.count => ⟨owner₀ (room₀ a).val, E₀.collarEquation R₀ (room₀ a)⟩)
+              (fun k : Fin P.weight.count => ⟨owner₁ (room₁ k).val, E₁.collarEquation R₁ (room₁ k)⟩)
+              anchor
+          let ownIdx := chosenChart.1
+          let N := chosenChart.2
           let winAnchor : Set (E n) := match anchor with
             | .inl a => (R₀ (room₀ a).val).packet.window
             | .inr k => (R₁ (room₁ k).val).packet.window
@@ -687,7 +691,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
     owner₀ owner₁ H₀ H₁ laws₀ bodies₀ r₀ laws₁ bodies₁ r₁ R₀ E₀ R₁ E₁ U₀ P src₀ geom₀ room₀ src₁ geom₁ room₁
     w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other later exp₀ d₀ d₁ waves phase₁ installed
     cover₀ layout₀ named₀ cover₁ layout₁ named₁ bounded₀ bounded₁ δ B hB compare carried
-    origins b o idx R_hit collar mesh occupied seen anchor hit ownIdx N winAnchor obs back frame ident center
+    origins b o idx R_hit collar mesh occupied seen anchor hit chosenChart ownIdx N winAnchor obs back frame ident center
     row pal₀ pal₁ t ht fit prices m hSupp hMass x band widthBand Δ reserve ξ nominal ref refCap close e det
   let ell := Real.sqrt (state.amplitude ^ x)
   have windows₀ := std.feedback_windows exp par C.property reserve band
@@ -734,7 +738,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
         have hInWidth : back z ∈ Metric.closedBall (R₀ i.val).center (E₀.width i.val) := by
           have hBdy := anc.2.1
           rw [(layout₀.2 a).2.1] at hBdy
-          simpa only [FixedGaussianMaterial.chart, (layout₀.2 a).1, back, ownIdx, own, i, Function.comp_apply] using hBdy
+          simpa only [FixedGaussianMaterial.chart, (layout₀.2 a).1, back, ownIdx, chosenChart, Sum.elim_inl, own, i, Function.comp_apply] using hBdy
         have hInWinP : back z ∈ winAnchor := (R₀ i.val).subset ((E₀.buffer i.val).2 hInWidth).1
         have hInDom : back z ∈ N.domain := (R₀ i.val).packet.inDomain hInWinP
         exact ⟨⟨⟨hVis, hInSrc⟩, hInDom⟩, hInWinP, anc.2.2.1⟩
@@ -763,7 +767,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
         have hInSrc : obs.symm z ∈ own.source := by
           simpa only [FixedGaussianMaterial.chart, hSrc₁ k, own, j] using anc.1
         have hInBall8 : back z ∈ Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) := by
-          simpa only [FixedGaussianMaterial.chart, hSrc₁ k, back, ownIdx, own, j, Function.comp_apply] using anc.2.1
+          simpa only [FixedGaussianMaterial.chart, hSrc₁ k, back, ownIdx, chosenChart, Sum.elim_inr, own, j, Function.comp_apply] using anc.2.1
         have hInWinP : back z ∈ winAnchor := (coarseWin₁ j).1 hInBall8
         have hInDom : back z ∈ N.domain := (R₁ j.val).packet.inDomain hInWinP
         exact ⟨⟨⟨hVis, hInSrc⟩, hInDom⟩, hInWinP, anc.2.2.1⟩
@@ -775,7 +779,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
   obtain ⟨V, opV, entV, overlapV, domV, winZ, metZ, visitZ, hStress⟩ := hDomainData
   obtain ⟨O, op, entry, sub, _, slope, full⟩ := paidGeo c s small o ownIdx site.G regG site.slope h N
     metric hStress winAnchor V Z t Rrow K ht prices opV entV overlapV domV winZ metZ hSeenZ visitZ
-    w₀ ell (Δ / 2) limits.2.1 fit (Real.sqrt_nonneg _) limits.2.2.1 limits.2.2.2 α₀.property
+    w₀ ell (Δ / 2) α₀ (max L₀ 1) limits.2.1 fit (Real.sqrt_nonneg _) limits.2.2.1 limits.2.2.2 α₀.property
     mapPrice.2.2.1 mapPrice.2.2.2
   have hOtarget : O ⊆ obs.target := sub.trans (overlapV.trans inter_subset_left)
   obtain ⟨p₁, p₂, pN, pθ, pr, physical⟩ := measured_grid_carrier_rates tensor site.slope
