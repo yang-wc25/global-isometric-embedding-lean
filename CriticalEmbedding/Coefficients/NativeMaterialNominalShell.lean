@@ -254,6 +254,55 @@ private theorem nominalUnitChartCore_nsc_cont :
   (chartMaterialStressFrame j b c).toContinuousLinearEquiv.continuous.comp_continuousOn
     ((NativeStress.coordinateEquiv b).continuous.comp_continuousOn (Tr₀).continuousOn.snd)
 
+/-- Compact incidence of a marked fibre with bounded representatives for
+the angle and the pulse. Only the projection to the base enters the pulse. -/
+private theorem compact_phase_incidence
+    {Par₁ Fib Base Ang Time₁ Rep Tick : Type*}
+    [TopologicalSpace Par₁] [TopologicalSpace Fib] [TopologicalSpace Base]
+    [TopologicalSpace Ang] [TopologicalSpace Time₁]
+    [TopologicalSpace Rep] [TopologicalSpace Tick] [T2Space Ang] [T2Space Time₁]
+    {shell : Set (Par₁ × (Fib × Ang × Time₁))} {baseSet : Set Base}
+    {reps : Set Rep} {ticks : Set Tick}
+    (hs : IsCompact shell) (hk : IsClosed baseSet)
+    (hr : IsCompact reps) (ht : IsCompact ticks)
+    (foot : Fib → Base) (hf : Continuous foot)
+    (angle : Rep → Ang) (ha : Continuous angle)
+    (pulse : Base × Tick → Time₁) (hp : Continuous pulse) :
+    IsCompact
+      ((((shell ×ˢ (reps ×ˢ ticks)) ∩
+        (fun w : (Par₁ × (Fib × Ang × Time₁)) × (Rep × Tick) => foot w.1.2.1) ⁻¹' baseSet) ∩
+        {w | angle w.2.1 = w.1.2.2.1}) ∩
+        {w | pulse (foot w.1.2.1, w.2.2) = w.1.2.2.2}) := by
+  have hπ : Continuous (fun w : (Par₁ × (Fib × Ang × Time₁)) × (Rep × Tick) =>
+      foot w.1.2.1) := hf.comp (continuous_fst.comp (continuous_snd.comp continuous_fst))
+  have harg : Continuous (fun w : (Par₁ × (Fib × Ang × Time₁)) × (Rep × Tick) =>
+      (foot w.1.2.1, w.2.2)) := hπ.prodMk (continuous_snd.comp continuous_snd)
+  have hphase : Continuous (fun w : (Par₁ × (Fib × Ang × Time₁)) × (Rep × Tick) =>
+      w.1.2.2) := continuous_snd.comp (continuous_snd.comp continuous_fst)
+  exact (((hs.prod (hr.prod ht)).inter_right (hk.preimage hπ)).inter_right
+    (isClosed_eq (ha.comp (continuous_fst.comp continuous_snd)) (continuous_fst.comp hphase))).inter_right
+    (isClosed_eq (hp.comp harg) (continuous_snd.comp hphase))
+
+/-- Read the chart and tensor over the same restricted base, leaving
+both representative coordinates unchanged. -/
+private theorem continuousOn_phase_output
+    {Par₁ Fib Base Ang Time₁ Rep Tick Chart Fibre₁ : Type*}
+    [TopologicalSpace Par₁] [TopologicalSpace Fib] [TopologicalSpace Base]
+    [TopologicalSpace Ang] [TopologicalSpace Time₁] [TopologicalSpace Rep]
+    [TopologicalSpace Tick] [TopologicalSpace Chart] [TopologicalSpace Fibre₁]
+    (foot : Fib → Base) (hf : Continuous foot)
+    (chart : Base → Chart) (stress : Fib → Fibre₁)
+    {baseSet : Set Base} (hc : ContinuousOn chart baseSet)
+    (hs : ContinuousOn stress (foot ⁻¹' baseSet)) :
+    ContinuousOn (fun w : (Par₁ × (Fib × Ang × Time₁)) × (Rep × Tick) =>
+      ((chart (foot w.1.2.1), w.2.1, w.2.2), stress w.1.2.1))
+      ((fun w => foot w.1.2.1) ⁻¹' baseSet) := by
+  have hφ : Continuous (fun w : (Par₁ × (Fib × Ang × Time₁)) × (Rep × Tick) =>
+      w.1.2.1) := continuous_fst.comp (continuous_snd.comp continuous_fst)
+  exact ((hc.comp (hf.comp hφ).continuousOn (fun _ hw => hw)).prodMk
+    continuous_snd.continuousOn).prodMk (hs.comp hφ.continuousOn (fun _ hw => hw))
+
+set_option maxHeartbeats 2400000 in
 private theorem nominalUnitChartCore_H_compact
     {P₀ : Type*} [TopologicalSpace P₀]
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
@@ -264,45 +313,31 @@ private theorem nominalUnitChartCore_H_compact
         (fun w : (P₀ × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))) × (Vel × ℝ) => w.1.2.1.proj) ⁻¹' materialCore) ∩
         {w | (fun i => (w.2.1 i : Real.Angle)) = w.1.2.2.1}) ∩
         {w | pulseMark w.1.2.1.proj w.2.2 = w.1.2.2.2}) := by
-  let A := P₀ × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))
-  let tensorA (v : A) : TS₀ := v.2.1
-  let footA (v : A) : M := v.2.1.proj
-  let angleA (v : A) : Angles := v.2.2.1
-  let pulseA (v : A) : Icc (materialPulseLower 4) (materialPulseUpper 4) := v.2.2.2
-  have htensorA : Continuous tensorA := continuous_fst.comp continuous_snd
-  have hfootA : Continuous footA := (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp htensorA
-  have hangleA : Continuous angleA := continuous_fst.comp (continuous_snd.comp continuous_snd)
-  have hpulseA : Continuous pulseA := continuous_snd.comp (continuous_snd.comp continuous_snd)
-  have hangleB : Continuous (fun vt : Vel × ℝ => (fun i => (vt.1 i : Real.Angle))) :=
-    continuous_pi fun i => Real.Angle.continuous_coe.comp ((continuous_apply i).comp continuous_fst)
-  have hpulseB : Continuous (fun w : A × (Vel × ℝ) => pulseMark (footA w.1) w.2.2) :=
-    (nominal_pulse_continuous weight bounded smooth).comp
-      ((hfootA.comp continuous_fst).prodMk (continuous_snd.comp continuous_snd))
-  have hB : IsCompact (Metric.closedBall (0:Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi) :=
-    (isCompact_closedBall (0:Vel) Real.pi).prod isCompact_Icc
-  exact (((hS'.prod hB).inter_right (compactCore.isClosed.preimage (hfootA.comp continuous_fst))).inter_right
-    (isClosed_eq (hangleB.comp continuous_snd) (hangleA.comp continuous_fst))).inter_right
-    (isClosed_eq hpulseB (hpulseA.comp continuous_fst))
+  exact compact_phase_incidence hS' compactCore.isClosed
+    (isCompact_closedBall (0:Vel) Real.pi) (show IsCompact (Icc (-Real.pi) Real.pi) from isCompact_Icc)
+    (fun z : TS₀ => z.proj)
+    (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x))
+    (fun v : Vel => fun i => (v i : Real.Angle))
+    (continuous_pi fun i => Real.Angle.continuous_coe.comp (continuous_apply i))
+    (fun e : M × ℝ => pulseMark e.1 e.2)
+    (nominal_pulse_continuous weight bounded smooth)
 
+set_option maxHeartbeats 2400000 in
 private theorem nominalUnitChartCore_out_cont
     {P₀ : Type*} [TopologicalSpace P₀]
     (materialCore : Set M) (inside : materialCore⊆(chart₀).source) :
     let A := P₀ × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))
     ContinuousOn (fun w : A × (Vel × ℝ) => ((chart₀ w.1.2.1.proj,w.2.1,w.2.2),nominalStressCoordinate b c j w.1.2.1))
       ((fun w : A × (Vel × ℝ) => w.1.2.1.proj) ⁻¹' materialCore) := by
-  intro A
-  let D := (fun w : A × (Vel × ℝ) => w.1.2.1.proj) ⁻¹' materialCore
-  have htensorA : Continuous (fun v : A => v.2.1) := continuous_fst.comp continuous_snd
-  have hfootA : Continuous (fun v : A => v.2.1.proj) :=
-    (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp htensorA
-  have domain (w : A × (Vel × ℝ)) (hw : w∈D) : w.1.2.1.proj∈(chart₀).source := inside hw
-  have csp : ContinuousOn (fun w : A × (Vel × ℝ) => chart₀ w.1.2.1.proj) D :=
-    (continuousOn_extChartAt (I:=IM) c).comp (hfootA.comp continuous_fst).continuousOn domain
-  have sc : ContinuousOn (fun w : A × (Vel × ℝ) => nominalStressCoordinate b c j w.1.2.1) D :=
-    (nominalUnitChartCore_nsc_cont b c j).comp (htensorA.comp continuous_fst).continuousOn
-      (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
-  exact (csp.prodMk ((continuous_fst.comp continuous_snd).continuousOn.prodMk
-    (continuous_snd.comp continuous_snd).continuousOn)).prodMk sc
+  intro Ambient
+  exact continuousOn_phase_output (Par₁:=P₀) (Ang:=Angles)
+    (Time₁:=Icc (materialPulseLower 4) (materialPulseUpper 4)) (Rep:=Vel) (Tick:=ℝ)
+    (fun z : TS₀ => z.proj)
+    (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x))
+    (chart₀ : M → Model) (nominalStressCoordinate b c j)
+    ((continuousOn_extChartAt (I:=IM) c).mono inside)
+    ((nominalUnitChartCore_nsc_cont b c j).mono
+      (fun _ hw => (Tr₀).mem_source.mpr (spectral_stress_base (inside hw))))
 
 /-- The charted shell is the continuous image of the closed incidence
 conditions on the compact physical unit shell and the two closed phase
