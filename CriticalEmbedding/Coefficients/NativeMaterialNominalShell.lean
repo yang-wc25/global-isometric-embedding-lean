@@ -724,9 +724,9 @@ theorem nominalPacket_complete_first_price
   have fc : ‖carrier‖≤cap := (completeObservationMap_norm_le names (Nrm x) frame).trans_eq
     (completeObservationBound_eq_output names)
   let post := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h)) carrier
-  have pc : ‖post‖≤‖carrier‖ := post.opNorm_le_bound (norm_nonneg _) (fun T => carrier.opNorm_comp_le T)
-  exact ⟨(carrier.opNorm_comp_le _).trans (mul_le_mul fc base.1 (norm_nonneg _) pos₂.le),
-    (post.opNorm_comp_le _).trans (mul_le_mul (pc.trans fc) base.2 (norm_nonneg _) pos₂.le)⟩
+  have pc : ‖post‖≤‖carrier‖ := post.opNorm_le_bound (ContinuousLinearMap.opNorm_nonneg carrier) (fun T => carrier.opNorm_comp_le T)
+  exact ⟨(carrier.opNorm_comp_le _).trans (mul_le_mul fc base.1 (ContinuousLinearMap.opNorm_nonneg (A i w)) pos₂.le),
+    (post.opNorm_comp_le _).trans (mul_le_mul (pc.trans fc) base.2 (ContinuousLinearMap.opNorm_nonneg (P i w)) pos₂.le)⟩
 
 /-- At the actual terminal angle and the unwrapped phase of the original
 inner pulse, one coefficient price applies before either width and before

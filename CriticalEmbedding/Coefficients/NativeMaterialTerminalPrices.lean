@@ -248,7 +248,7 @@ theorem elected_terminal_packet_value_bound
       change ‖(Q₁ x).toContinuousLinearMap.comp (Q₁ x).toContinuousLinearMap.adjoint‖≤1
       apply ((Q₁ x).toContinuousLinearMap.opNorm_comp_le _).trans
       rw [LinearIsometryEquiv.norm_map]
-      exact (mul_le_mul p p (norm_nonneg _) zero_le_one).trans_eq (one_mul 1)
+      exact (mul_le_mul p p (ContinuousLinearMap.opNorm_nonneg _) zero_le_one).trans_eq (one_mul 1)
     have ene:(1/2:ℝ)*∑ k:Fin 2,(‖T.cosAccel a (inv x) k‖^2+‖T.sinAccel a (inv x) k‖^2)/
           (TerminalFourierData.harmonicOrder k:ℝ)^2=1:=by
       simpa only [one_pow] using electedSliceColumn_energy «D» raw z m ρ sf θ d ds ε δ C code

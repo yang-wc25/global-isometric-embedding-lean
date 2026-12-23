@@ -518,9 +518,8 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     exact left.trans (equal.trans right.symm)
   have sameOriginal : P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
       (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
-      L.u L.right L.left w group=pairStructuredReading original := by
-    simp only [original,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
-      MaterialKernelPatch.continuedGaussianTarget,dif_pos hp]
+      L.u L.right L.left w group=pairStructuredReading original :=
+    (dite_eq_left hp).trans (congrArg pairStructuredReading (dite_eq_left hp).symm)
   have same : L.terminalGroupTarget w hp group labels basis j metric coords hx des=pairStructuredReading original := by
     change pairStructuredReading (fun i => (table i).1,fun i => (table i).2)=_
     rw [pairStructuredReading_prod,pairStructuredReading_prod]

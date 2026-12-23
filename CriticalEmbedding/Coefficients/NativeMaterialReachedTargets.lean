@@ -301,12 +301,15 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
     (baseField:=baseField) (spray:=spray) (parameter:=parameter) (ord:=ord)
     (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) (b:=b) j c center s y hy e cap
     (reads row) mark loc source (Y k) tangent
-  change ‖((table ν).1.transpose*(table row).2) i k-((original.1 ν).transpose*original.2 row) i k‖≤_
-  rw [show ((table ν).1.transpose*(table row).2) i k=_ from left,
-    show ((original.1 ν).transpose*original.2 row) i k=_ from right]
-  exact measured
+  exact (congrArg norm (congrArg₂ (· - ·) left right)).trans_le measured
 
 set_option backward.isDefEq.respectTransparency false in
+private abbrev cubicReadingOpNorm : ℝ := ‖cubicStructuredReading‖
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem cubicReadingOpNorm_nonneg : 0 ≤ cubicReadingOpNorm :=
+  norm_nonneg cubicStructuredReading
+
 /-- The complete structured-target distance for the actual terminal model.
 The scalar geometry factor retains all 96 tensors and both true tangents. -/
 theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
@@ -345,13 +348,14 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     dist (L.terminalGroupTarget w hp group names (basis mark.1.1) j metric coords source (ActualJet j c center s y))
       (P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
-        L.u L.right L.left w group) ≤ ‖cubicStructuredReading‖*(cap*cost) := by
-  obtain ⟨source,entry⟩ := L.reached_contraction_error (seed:=seed) (σ:=σ) (strength:=strength)
+        L.u L.right L.left w group) ≤ cubicReadingOpNorm*(cap*cost) := by
+  refine Exists.elim (L.reached_contraction_error (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
     (parameter:=parameter) (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
-    a ξ group mem hp gonto hf j c center s y hy cap loc reads metric posMetric coords
+    a ξ group mem hp gonto hf j c center s y hy cap loc reads metric posMetric coords)
+    fun source entry => ?_
   refine ⟨source,?_⟩
   intro mark w hs cot change packet shape Y T original table cost
   let U (ν : Fin 2) (i : Fin 96) := ‖(chart_tangent_equiv source).choose
@@ -367,13 +371,11 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     (Finset.sum_nonneg fun _ _ => norm_nonneg _)
   have originalAt : P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
-        L.u L.right L.left w group=pairStructuredReading original := by
-    simp only [original,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
-      MaterialKernelPatch.continuedGaussianTarget,dif_pos hp]
-  rw [originalAt]
-  change dist (pairStructuredReading (fun ν => (table ν).1,fun σ => (table σ).2))
-    (pairStructuredReading original)≤_
-  apply pairStructuredReading_dist_of_contraction_bound _ _ original.1 original.2 _ (mul_nonneg capNonneg hc)
+        L.u L.right L.left w group=pairStructuredReading original :=
+    (dite_eq_left hp).trans (congrArg pairStructuredReading (dite_eq_left hp).symm)
+  refine (congrArg (dist (L.terminalGroupTarget w hp group names (basis mark.1.1) j metric coords source (ActualJet j c center s y))) originalAt).trans_le ?_
+  refine pairStructuredReading_dist_of_contraction_bound
+    (fun ν => (table ν).1) (fun σ => (table σ).2) original.1 original.2 (cap*cost) (mul_nonneg capNonneg hc) ?_
   intro ν row i k
   have per : U ν i*A k≤cost := mul_le_mul (hu ν i) (hA k) (norm_nonneg _)
     (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
@@ -497,7 +499,7 @@ theorem FiniteGaussianChartRooms.installed_reached_target
     congrArg (fun z : MovingMark => (z.val.2.1.proj,z.val.2.2)) elected
   have image : (μ a).1.1∈cores i := (congrArg Prod.fst place).symm ▸ inCore
   have priceAt : L.originalReaderBoundAt w group total := by
-    obtain ⟨source,all⟩ := read w member
+    refine Exists.elim (read w member) fun source all => ?_
     refine ⟨source,?_⟩
     intro l t z names frame e J equal
     have each := all l names frame
@@ -509,7 +511,7 @@ theorem FiniteGaussianChartRooms.installed_reached_target
   have hf₀ : 0≤fee := mul_nonneg htotal (add_nonneg (mul_nonneg hprice (add_nonneg s.property.le
     (div_nonneg s.property.le rp.property.le))) (mul_nonneg (mul_nonneg s.property.le hframe) hval))
   have ontoHeld : Surjective (Hold (sprayMark ord₄ (μ a))) := ((geom.choose_spec.2.2.1 _).1).1.1
-  obtain ⟨_,rows⟩ := MaterialKernelPatch.RawSignedProgram.priced_reached_rows (prog:=L) (b:=b) («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+  refine Exists.elim (MaterialKernelPatch.RawSignedProgram.priced_reached_rows (prog:=L) (b:=b) («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -518,17 +520,17 @@ theorem FiniteGaussianChartRooms.installed_reached_target
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
     tensor (chart i) center s y hy price valPrice framePrice total hprice hval hframe full a ξ group
-    priceAt (place.trans physical)
-  obtain ⟨src,distance⟩ := L.reached_structured_distance (seed:=seed) (σ:=σ) (strength:=strength)
+    priceAt (place.trans physical)) fun _ rows => ?_
+  refine Exists.elim (L.reached_structured_distance (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
     (parameter:=parameter) (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
     a ξ group (sub member) hp ontoHeld hf tensor (chart i) center s y hy fee hf₀
-    (place.trans physical) rows metric posMetric coords
+    (place.trans physical) rows metric posMetric coords) fun src distance => ?_
   have geometryAt := charts i w member image hp
   have estimate := distance.trans
-    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left geometryAt hf₀) (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left geometryAt hf₀) cubicReadingOpNorm_nonneg)
   have half := estimate.trans_lt (structured_fee_lt_half hgeo hf₀ paid)
   have reserve : κ/2≤low := (by linarith only [hk] : κ/2≤κ).trans lower
   have installed := L.installed_at_core_of_jet_distance (g:=g) (materialPulseInterval 4).2.1 spray
