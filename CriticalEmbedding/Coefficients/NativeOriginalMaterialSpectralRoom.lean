@@ -77,7 +77,7 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
 
-section Patch
+section PatchRoom
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.cotangentReindex MaterialKernelPatch.openedReadTables
@@ -87,7 +87,7 @@ variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
-local notation "Forms" b:arg P:arg s:arg => materialCubicHeld (P.cubicOperator b s)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
 
 attribute [local instance] SpectralRoomShared.formAddGroup
 
@@ -118,12 +118,17 @@ theorem MaterialKernelPatch.original_moving_ordinary_center_values
     (moving : P.originalMovingOrdinaryAt b c hc imm piv ξ σ sign) :
     piv.read ξ=1 ∧ 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
       ((MarkTensor c hc imm) σ).val := by
-  obtain ⟨θ,fixed,«near»⟩ := moving
-  have f₀ : θ (c,0)=0 := fixed.self_of_nhds
-  obtain ⟨_,_,_,projective,_,positive⟩ := «near».self_of_nhds
-  constructor
-  · simpa only [f₀,Submodule.coe_zero,add_zero] using projective
-  · simpa only [f₀,Submodule.coe_zero,add_zero,LinearEquiv.symm_apply_apply,P.varyingStressEquiv_self] using positive
+  refine Exists.elim moving fun θ hθ => ?_
+  have f₀ : θ (c,0) = 0 := hθ.1.self_of_nhds
+  refine Exists.elim hθ.2.self_of_nhds fun h hx => ?_
+  have h1 : piv.read (ξ + (θ (c,0) : Cov)) = 1 := hx.2.2.1
+  have h2 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1
+      ((MarkCot c h) (ξ + (θ (c,0) : Cov)))
+      ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
+        ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val := hx.2.2.2.2
+  rw [f₀, Submodule.coe_zero, add_zero] at h1 h2
+  rw [LinearEquiv.symm_apply_apply, P.varyingStressEquiv_self] at h2
+  exact ⟨h1, h2⟩
 
 /-- Preserve the strict signed inequality for the actual stress represented
 by arbitrary nearby coordinates in its own moving kernel. -/
@@ -132,16 +137,16 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
     (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
     (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    {V : Type*} [TopologicalSpace V] (π : V → ChartParam) (ξ : V → Cov) (σ : V → Sig c hc imm)
-    (x : V) (hπ : π x=c) (sπ : ContinuousAt π x) (sξ : ContinuousAt ξ x) (sσ : ContinuousAt σ x)
+    {V : Type*} [TopologicalSpace V] (proj : V → ChartParam) (ξ : V → Cov) (σ : V → Sig c hc imm)
+    (x : V) (hproj : proj x=c) (sproj : ContinuousAt proj x) (sξ : ContinuousAt ξ x) (sσ : ContinuousAt σ x)
     (sign : ℝ) (positive : 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x))
       ((MarkTensor c hc imm) ((Enc c hc imm).symm (σ x))).val) :
-    ∀ᶠ y : V in 𝓝 x,∃ h : π y∈P.rawSource,
-      let Q := P.varyingStressEquiv b c.1 c.2 hc (π y).1 (π y).2 h imm ((Enc c hc imm).symm (σ y))
-      0<sign*originalSquare (I := IM) (μ (π y).2).1.1 ((MarkCot (π y) h) (ξ y))
-        ((MarkTensor (π y) h imm) Q).val := by
+    ∀ᶠ y : V in 𝓝 x,∃ h : proj y∈P.rawSource,
+      let Q := P.varyingStressEquiv b c.1 c.2 hc (proj y).1 (proj y).2 h imm ((Enc c hc imm).symm (σ y))
+      0<sign*originalSquare (I := IM) (μ (proj y).2).1.1 ((MarkCot (proj y) h) (ξ y))
+        ((MarkTensor (proj y) h imm) Q).val := by
   obtain ⟨A,sA,_,read,_⟩ := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
-  let score (y : V) := sign*coefficientPair (MarkCmp c hc imm).ker (A (π y) (ξ y) (ξ y)) (σ y)
+  let score (y : V) := sign*coefficientPair (MarkCmp c hc imm).ker (A (proj y) (ξ y) (ξ y)) (σ y)
   have spec (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (σ' : Sig c hc imm) :
       0<sign*coefficientPair (MarkCmp c hc imm).ker (A p v v) σ' ↔
         0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v)
@@ -154,16 +159,16 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
     rw [(MarkTensor p hp imm).symm_apply_apply] at t
     rw [coefficientPair_apply,(read p.1 p.2 hp v).2]
     exact t
-  have inside : π x∈P.rawSource := by rwa [hπ]
+  have inside : proj x∈P.rawSource := by rwa [hproj]
   have atX : 0<score x := by
-    change 0<sign*coefficientPair (MarkCmp c hc imm).ker (A (π x) (ξ x) (ξ x)) (σ x)
-    rw [hπ]
+    change 0<sign*coefficientPair (MarkCmp c hc imm).ker (A (proj x) (ξ x) (ξ x)) (σ x)
+    rw [hproj]
     exact (spec c hc _ _).mpr (by simpa only [P.varyingStressEquiv_self] using positive)
-  have op := (sA.continuousOn.continuousAt (P.raw_submersion.1.mem_nhds inside)).comp sπ
+  have op := (sA.continuousOn.continuousAt (P.raw_submersion.1.mem_nhds inside)).comp sproj
   have sc : ContinuousAt score x :=
     continuousAt_const.mul (((coefficientPair (MarkCmp c hc imm).ker).continuousAt.comp
       ((op.clm_apply sξ).clm_apply sξ)).clm_apply sσ)
-  filter_upwards [sπ.eventually (P.raw_submersion.1.mem_nhds inside),sc.eventually (Ioi_mem_nhds atX)] with y hp pos
+  filter_upwards [sproj.eventually (P.raw_submersion.1.mem_nhds inside),sc.eventually (Ioi_mem_nhds atX)] with y hp pos
   exact ⟨hp,(spec _ hp _ _).mp pos⟩
 
 /-- Exact original table and both original null equations at a single member
@@ -258,9 +263,9 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
         P.originalMovingOrdinaryAt b c hc imm pivot (ξ t) σ sign ∧ P.originalMovingRows b c hc imm t ξ r₀ l₀) α) :
     P.OriginalSignedMaterialTime b c hc imm σ sign pivot basis names normal ξ r₀ l₀ β α seedWhere := by
   classical
-  obtain ⟨p,L,t,R,slope,gap,low,upper,price,q,s₀,H₀,hp,pα,hL,lt,tr,Rα,hslope,_,_,_,_,_,_,hit,_,_,_,on,_⟩ := reserve
+  obtain ⟨p,L,t,R,slope,gap,low,upper,price,q,s₀,H₀,hp,pα,hL,lt,tr,Rα,hslope,_,_,_,_,_,_,hit,_,_,_,hOn,_⟩ := reserve
   let old (w : AngularTime) := P.openedReadTables b c.1 c.2 hc imm names (normal c.2) basis (ξ w) (r₀ w) (l₀ w)
-  have center := on t ⟨lt.le,tr.le⟩
+  have center := hOn t ⟨lt.le,tr.le⟩
   let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
   have hgerm := P.ordinary_moving_read_germ_with_frames b c hc imm (p,t) ξ r₀ l₀
     center.1.2.2.2 onto basis names normal href width spray hf hflag hsite hinner hsol gonto
@@ -317,7 +322,7 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
     filter_upwards [atPoint,signed,readPositive,inTime] with w hw hs hproj htime
     obtain ⟨hx,hrow,dim,hr,left,_⟩ := hw
     obtain ⟨_,hpos⟩ := hs
-    exact ⟨hx,hrow,hproj,hpos,dim.trans (on w.2 htime).1.2.1,hr,left⟩
+    exact ⟨hx,hrow,hproj,hpos,dim.trans (hOn w.2 htime).1.2.1,hr,left⟩
   let saved (s : ℝ) := rightChartColumns (physicalRightColumns (old (p,s)).1 β) (s₀ (p,s))
   let savedV (s : ℝ) := rightChartColumns (physicalRightColumns (old (p,s)).2 β) (s₀ (p,s))
   let seedZ (s : ℝ) := sqrtWeightedColumns (phaseImaginaryWeight (H₀ (p,s))) (saved s)
@@ -332,19 +337,22 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
   obtain ⟨root,H,_,room⟩ := original_phase_material_time_price X F (fun s => s₀ (p,s)) (fun s => H₀ (p,s)) base t
     good eligible joint (by
       filter_upwards [timeMem] with s hs
-      exact ((on s hs).2.2.2.1.comp s (contDiffAt_const.prodMk contDiffAt_id)))
+      exact ((hOn s hs).2.2.2.1.comp s (contDiffAt_const.prodMk contDiffAt_id)))
     center.2.2.2.2.1 (by
       filter_upwards [atRef,timeMem] with s hh hs
       have eq := trace s hh.2.2.2
       dsimp only
       rw [eq.1,eq.2]
-      obtain ⟨_,_,_,_,_,_,_,compat,_,_,_,_,_,gpos,gEq,_⟩ := on s hs
-      exact ⟨compat,gpos,gEq⟩) q lt tr hslope f₀ (fun s hs => (on s hs).2.1.le) hit (by
+      obtain ⟨_,_,_,_,_,_,_,compat,_,_,_,_,_,gpos,gEq,_⟩ := hOn s hs
+      exact ⟨compat,gpos,gEq⟩) q lt tr hslope f₀ (fun s hs => (hOn s hs).2.1.le) hit (by
       filter_upwards [atRef] with s hh
       simpa only [f₀,seedZ,(trace s hh.2.2.2).1])
   exact ⟨p,L,t,R,q,u,v,l,table,root,H,hp,pα,hL,lt,tr,Rα,center.1.1,atRef,room⟩
 
 section ElectedGroup
+
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
 
 variable {q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
   {a : CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))} {ha : (q,a)∈P.rawSource}
@@ -357,7 +365,7 @@ variable {q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] Refere
     (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 local notation "C₀" => AtCompression q a ha imm
 local notation "Z" => (ChartParam×CubicKernelCoordinates (C₀).ker)
-local notation "Tang" => plane⊓pivot.read.ker
+local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 variable {b P}
 
 /-- From the already winning group on the original spray, obtain the
@@ -385,7 +393,7 @@ theorem MaterialKernelPatch.RawSignedProgram.winning_original_material_time
     let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
     let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt (MarkForms c) (MarkCmp c hx imm) (u+(x:Cov)))=2}
     ∃ (gauge : pivot.read u=1) (U : Set pivot.read.ker),IsOpen U ∧ 0∈U ∧
-      ∃ (ψ : AngularTime → Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
+      ∃ (ψ : AngularTime → ↥Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
         (d₂ : Fin 2 → ℝ), (d₂=Pi.single 1 1 ∨ d₂= -Pi.single 1 1) ∧
         let chart := (originalAngularChart pivot u gauge).trans (MarkCot c hx).toContinuousLinearEquiv
         ∀ α : ℝ,0<α → P.OriginalSignedMaterialTime b c hx imm σ sign pivot (basis c.2) names normal
@@ -418,7 +426,7 @@ def MaterialKernelPatch.RawSignedProgram.originalTimeBracket
     let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
     let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt (MarkForms c) (MarkCmp c hx imm) (u+(x:Cov)))=2}
     ∃ (gauge : pivot.read u=1) (U : Set pivot.read.ker),IsOpen U ∧ 0∈U ∧
-      ∃ (ψ : AngularTime → Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
+      ∃ (ψ : AngularTime → ↥Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
         (d₂ : Fin 2 → ℝ), (d₂=Pi.single 1 1 ∨ d₂= -Pi.single 1 1) ∧
         let chart := (originalAngularChart pivot u gauge).trans (MarkCot c hx).toContinuousLinearEquiv
         ∀ α : ℝ,0<α → P.OriginalSignedMaterialTime b c hx imm σ sign pivot (originalGaussianTangent b (μ c.2).1.1) (completeOutputOrder «D».beforePulse (n-1))
@@ -428,7 +436,7 @@ def MaterialKernelPatch.RawSignedProgram.originalTimeBracket
             x∈U∩ordinary ∧ OriginalOrdinaryJetAt 96 chart ordinary U x)
 
 end ElectedGroup
-end Patch
+end PatchRoom
 
 section UnitMarkTime
 
@@ -436,6 +444,8 @@ open CriticalEmbedding.ThirdBatch06
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 attribute [local instance] SpectralRoomShared.formAddGroup
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
 
 local notation "sitePoint" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
 local notation "siteForms" P:arg p:arg a:arg => materialCubicHeld ((P).cubicOperator b (sitePoint P p a))
@@ -486,7 +496,18 @@ theorem OriginalGaussianUnitAt.material_time
                   ![Pi.single 0 (1:ℝ),d₂] α (fun v =>
                     let x : pivot.read.ker := ⟨(ψ v:Cov),(ψ v).property.2⟩
                     x∈U∩ordinary ∧ OriginalOrdinaryJetAt 96 chart ordinary U x) := by
-  obtain ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,prog,w,mem,hit,j,schur,_,rank,ind,_⟩ := success
+  refine Exists.elim success fun μ h1 => Exists.elim h1 fun P h2 =>
+    Exists.elim h2 fun a h3 => Exists.elim h3 fun ha h4 =>
+    Exists.elim h4 fun onto h5 => Exists.elim h5 fun τ h6 =>
+    Exists.elim h6 fun plane h7 => Exists.elim h7 fun piv h8 =>
+    Exists.elim h8.2 fun F h9 => Exists.elim h9 fun prog h10 =>
+    Exists.elim h10 fun w hw => Exists.elim hw.2.2 fun j hj => ?_
+  have dim := h8.1
+  have mem := hw.1
+  have hit := hw.2.1
+  have schur := hj.1
+  have rank := hj.2.2.1
+  have ind := hj.2.2.2.1
   have rawAt : w.1.val.1=y.val.1 := congrArg (fun v : markedSpace radius B => v.val.1) hit
   refine ⟨μ,P,a,ha,onto,τ,plane,piv,dim,F,prog,w,mem,hit,rawAt,j,?_⟩
   exact prog.winning_original_material_time (w.1.val,w.2) mem w.1.property j href width spray
@@ -510,6 +531,8 @@ local notation "Names" => completeOutputOrder «D».beforePulse (n-1)
 local notation "NB" imm:arg μ:arg => (fun x => originalGaussianBasis (f := f) imm (μ x).1.1)
 local notation "TC" μ:arg => (fun x => originalGaussianTangent b (μ x).1.1)
 attribute [local instance] SpectralRoomShared.formAddGroup
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
 
 variable {«D» raw z m ρ sf θ d ds ε δ C code} {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ}
   {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
@@ -537,7 +560,6 @@ variable {b}
   {g : ContMDiffRiemannianMetric 𝓘(ℝ,CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n) (TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) : M → Type _)}
 
 
-set_option backward.isDefEq.respectTransparency false in
 /-- Every point of the paid compact core has a spectral bracket for the original
 rows. The vector nominating the three independent forms comes from that core. -/
 theorem MaterialKernelPatch.RawSignedProgram.material_time_of_gaussian_core
@@ -550,13 +572,15 @@ theorem MaterialKernelPatch.RawSignedProgram.material_time_of_gaussian_core
     (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (hinner : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i))
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : PaidMark n M lo hi,Surjective (Hold k)) :
     L.originalTimeBracket w hp j := by
-  obtain ⟨_,ball,normal,_⟩ := core w hw
+  have hcore := core w hw
+  have ball := hcore.2.1
+  have normal := hcore.2.2.1
   let pair := L.gaussianMatrices b P Names (NB imm μ) (TC μ) w j
   let X := columnsOfRealImag (pair.1 0) (pair.1 1)
   let V := columnsOfRealImag (pair.2 0) (pair.2 1)
-  have target : Target L w j=physicalCubicTarget X V := by
+  have target : (Target L) w j=physicalCubicTarget X V := by
     simp only [X,V,pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
-      MaterialKernelPatch.continuedGaussianTarget,dite_eq_left hp,pairStructuredReading]
+      MaterialKernelPatch.continuedGaussianTarget,dif_pos hp,pairStructuredReading]
   have physical : physicalCubicTarget X V∈gaussianSuccessWindow v := by
     rw [←target]
     exact ball (Metric.mem_closedBall.mpr ((dist_self _).trans_le low))
@@ -570,10 +594,22 @@ end BufferedCoreTime
 section ReachedTime
 
 open _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing SliceCoordinates NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
-open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Installation.FiniteInstallationFamily hiding Scale
+open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.FiniteInstallationFamily
+open Installation.TerminalMetricBudget hiding Scale
 open CriticalEmbedding.ThirdBatch06
+set_option warn.classDefReducibility false in
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype SpectralRoomShared.formAddGroup
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
+attribute [local irreducible] MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.cotangentReindex MaterialKernelPatch.openedReadTables
+  originalOpeningRiesz cubicKernelCoordinatesEquiv materialRawDecode
+  originalPolarRow originalSquare Stress.referenceNormalSprayStressQuadratic
+  MaterialKernelPatch.RawSignedProgram.originalTimeBracket
+  MaterialKernelPatch.RawSignedProgram.gaussianCoreReadings
+  MaterialKernelPatch.RawSignedProgram.gaussianJetBounds
+  MaterialKernelPatch.movingStressMarkMap ElectedPricedJetReadAt
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
 local notation "Rest" => Fin ((2*n-1)-n)
@@ -656,7 +692,6 @@ local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C 
 local notation "Par" => Parameter
 
 
-set_option backward.isDefEq.respectTransparency false in
 /-- A reached mark carries the two priced full jet readings and the ordinary
 signed time bracket for those same physical rows, based at that stress. -/
 theorem FiniteGaussianReaderRooms.reached_material_time
@@ -701,8 +736,7 @@ theorem FiniteGaussianReaderRooms.reached_material_time
           let e := P.gaussianNormalRead parameter w.1.val.2 hp names (basis (μ w.1.val.2).1.1)
             (L.u i z₁) (L.right i z₁ l)
           paidAt j b c center s y hy e (total*(price*((s:ℝ)+(s:ℝ)/(rp:ℝ))+(s:ℝ)*framePrice*valPrice)) := by
-  obtain ⟨μ,P,a₀,ha₀,onto,τ₀,plane,pivot,dim,F,L,i,v,K,low,high,w,
-      lower,upper,compact,sub,core,jetBounds,within,hit,read⟩ :=
+  have hpair :=
     FiniteGaussianReaderRooms.reached_pair («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (b:=b) (σ:=σ) (strength:=strength)
       (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi)
@@ -712,6 +746,24 @@ theorem FiniteGaussianReaderRooms.reached_material_time
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
       g imm old sign order r κ jets total hr menu j c center s y hy price valPrice framePrice
       hprice hval hframe full Y₀ unit rawEq physical
+  refine Exists.elim hpair fun μ h1 => Exists.elim h1 fun P h2 =>
+    Exists.elim h2 fun a₀ h3 => Exists.elim h3 fun ha₀ h4 =>
+    Exists.elim h4 fun onto h5 => Exists.elim h5 fun τ₀ h6 =>
+    Exists.elim h6 fun plane h7 => Exists.elim h7 fun pivot h8 =>
+    Exists.elim h8.2 fun F h9 => Exists.elim h9 fun L h10 =>
+    Exists.elim h10 fun i h11 => Exists.elim h11 fun v h12 =>
+    Exists.elim h12 fun K h13 => Exists.elim h13 fun low h14 =>
+    Exists.elim h14 fun high h15 => Exists.elim h15 fun w hw => ?_
+  have dim := h8.1
+  have lower := hw.1
+  have upper := hw.2.1
+  have compact := hw.2.2.1
+  have sub := hw.2.2.2.1
+  have core := hw.2.2.2.2.1
+  have jetBounds := hw.2.2.2.2.2.1
+  have within := hw.2.2.2.2.2.2.1
+  have hit := hw.2.2.2.2.2.2.2.1
+  have read := hw.2.2.2.2.2.2.2.2
   have allHeld (k : PaidMark n M (materialPulseLower 4) (materialPulseUpper 4)) :
       Surjective (Hold k) := ((geom.choose_spec.2.2.1 k).1).1.1
   have bracket := L.material_time_of_gaussian_core i core sub (positive.le.trans lower)
