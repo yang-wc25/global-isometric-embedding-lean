@@ -859,7 +859,15 @@ theorem room_sheet_homotopy_and_projection
     have hProjOut := hProjPrice obs cut hobs hcut1 hCutAnn T fs hFsLen (z, p) hzpK hBallO hDegNorm
       basisZ hDimZ dual hDualExp (hDualJetW obs hObsLeW) hSameZ hSegZ A hAmark
       hAcut hAcoord hAgrade hApow target window
-    simpa only [hq1] using hProjOut
+    have hGeq : site.G ∘ ((site.chart i).symm : E n → M) = roomSourceG site i := by
+      funext y; rfl
+    have hFlatEq : roomSourceFlatMark full «D».stress S_ord Q_ord site i «D» T H ξ fs hFsLen Prod.fst
+        (fun _ => (b : ℝ)) (fun _ => 1) (z, p) b d = q_path 1 p z := by
+      rw [hq1]
+      dsimp only [roomSourceFlatMark, rowsU, gradeU, shiftU, cap, D₀]
+      rw [hGeq]
+    rw [hFlatEq] at hProjOut
+    exact hProjOut
   · -- 7. Exact `s = 1` frequency match `(U.mark (q_path 1 p z)).frequency = ξ (z, p)` on `O ×ˢ K_ang`
     intro z hz p hp
     have hq1 : q_path 1 p z = polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shiftU)
