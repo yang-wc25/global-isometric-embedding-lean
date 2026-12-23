@@ -197,7 +197,7 @@ local notation "TS₀" => TotalSpace (SymmetricSquare Model) (fun x : M => Old x
 local notation "Tr₀" => trivializationAt (SymmetricSquare Model) (fun x : M => Old x) c
 local notation "Unit₀" g₀:arg => movingUnitStressMarks «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
   (lo:=materialPulseLower 4) (hi:=materialPulseUpper 4) g₀ materialRad baseField
-local notation "chartShell" g:arg core:arg => nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+local notation "chartShell" g:arg core:arg => nominalUnitChartCore (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
   weight Radii baseField parameter bounded c j (g) (core)
 
 section PhysicalEnergyTransport
@@ -228,7 +228,7 @@ private theorem original_terminal_property_at
   have dim := nominalNativeOutputDimension b «D» j x late
   have dn : finrank ℝ Model=n := by simpa using b.equivFun.finrank_eq
   have fewer : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre := by omega
-  have ha : angle∈Metric.closedBall 0 Real.pi := by
+  have ha : angle∈Metric.closedBall (0:Vel) Real.pi := by
     simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound Φ (s:ℝ) x
   obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber b «D» raw z m ρ sf θ d ds ε δ C code
     weight Radii baseField spray parameter bounded c j g materialCore inside x hc angle
@@ -493,14 +493,14 @@ theorem original_terminal_kernel_recovery_at
           ∃ Q : Old x,stressMetricForm g x Q Q=1 ∧
             Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
               (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x) ∧
-            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
               weight Radii baseField parameter bounded c j g materialCore ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro x hc hx s angle t pt canonical late frame F close v null V unit
   have dim := nominalNativeOutputDimension b «D» j x late
   have dn : finrank ℝ Model=n := by simpa using b.equivFun.finrank_eq
   have fewer : finrank ℝ (CriticalEmbedding.E h)<finrank ℝ Fibre := by omega
-  have ha : angle∈Metric.closedBall 0 Real.pi := by
+  have ha : angle∈Metric.closedBall (0:Vel) Real.pi := by
     simpa only [Metric.mem_closedBall,dist_zero_right] using centeredMaterialAngle_bound Φ (s:ℝ) x
   obtain ⟨anchor,mem⟩ := nominalUnitChartCore_has_fiber b «D» raw z m ρ sf θ d ds ε δ C code
     weight Radii baseField spray parameter bounded c j g materialCore inside x hc angle
@@ -518,7 +518,7 @@ theorem original_terminal_kernel_recovery_at
          ∀ F : Fibre→L[ℝ] CriticalEmbedding.E h,‖F-C₁‖≤δ₁ →
            ∀ v∈F.ker,nominalChartEnergy b c j g (chart₀ x,v)=1 →
            ∃ u∈C₁.ker,nominalChartEnergy b c j g (chart₀ x,u)=1 ∧
-             (pt,u)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
+             (pt,u)∈nominalUnitChartCore (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
                parameter bounded c j g materialCore ∧ ‖v-u‖<tolerance at step
   rw [(chart₀).left_inv hx] at step
   have close' : ‖F-(completeObservationMap late (Nrm x) frame).comp (C₀ pt)‖≤δ₁ := by rwa [same]
@@ -582,13 +582,13 @@ theorem FiniteGaussianChartRooms.original_terminal_kernel_recovery
           ∃ Q : Old x,stressMetricForm g x Q Q=1 ∧
             Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
               (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x) ∧
-            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore b «D» raw z m ρ sf θ d ds ε δ C code
+            (pt,originalChartTensorEquiv j hx Q)∈nominalUnitChartCore (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
               weight Radii baseField parameter bounded c j g (cores i) ∧
             ‖v-originalChartTensorEquiv j hx Q‖<tolerance := by
   intro c A
   obtain ⟨δ₁,hδ,all⟩ := FiniteGaussianChartRooms.nominal_unit_kernel_recovery
     (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
-    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) (bounded:=bounded) (j:=j) g imm old href regular order
     r κ jets total geometry hr hk chart cores compactCores inside menus i geom smooth hf hd hsf hds solved
     labels metric positive coords tolerance htol
