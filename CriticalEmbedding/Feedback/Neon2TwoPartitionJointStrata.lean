@@ -365,10 +365,12 @@ theorem twoPartition_registered_radial_moment_subzones
     (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+    let grid₀ : ↥E₀.labels → Type := fun i => E₀.chargedGridIndex R₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i => E₁.chargedGridIndex R₁ i step₁
+    let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
+    let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
+    let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
+    let Bank₁ := Σ i : ↥E₁.labels, grid₁ i × Fin slots₁
     let Key := Bank₀ ⊕ Bank₁
     let arityAt : Key → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
       (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
@@ -426,7 +428,7 @@ theorem twoPartition_registered_radial_moment_subzones
             mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
   classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner reserve
+  intro grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner reserve
     origin halo haloNN haloSmall₀ parent zone hSub bound₀ bound₁ cap basis rows ratio freq wave fast
     ordinary mixed one two freqMeas ordPaid mixedPaid numeric
   have hResPos : 0 < reserve := lt_min pos₀ pos₁
@@ -599,10 +601,12 @@ theorem twoPartition_registered_visible_radial_moment_grids
     (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+    let grid₀ : ↥E₀.labels → Type := fun i => E₀.chargedGridIndex R₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i => E₁.chargedGridIndex R₁ i step₁
+    let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
+    let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
+    let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
+    let Bank₁ := Σ i : ↥E₁.labels, grid₁ i × Fin slots₁
     let Key := Bank₀ ⊕ Bank₁
     let arityAt : Key → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
       (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
@@ -661,7 +665,7 @@ theorem twoPartition_registered_visible_radial_moment_grids
             mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
   classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner window reserve
+  intro grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner window reserve
     halo haloNN haloSmall₀ zone
   let origin (a : Key) (l : L) : E n := site.chart l ((site.chart (owner a)).symm (centers a))
   exact twoPartition_registered_radial_moment_subzones R₀ E₀ R₁ E₁

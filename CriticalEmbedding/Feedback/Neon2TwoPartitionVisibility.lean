@@ -62,6 +62,20 @@ universe u v
 
 section TwoPartitionVisibilityAndDet
 
+/-- A finite buffered atlas covers the manifold by compact observation bodies. -/
+private theorem compact_window_of_buffer {n : ℕ} {L M : Type*} [Fintype L]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (atlas : BufferedScalarAtlas L n M) {V : Set M} (closed : IsClosed V) : IsCompact V := by
+  classical
+  apply (isCompact_iUnion (fun i => atlas.compact_observationBody i)).of_isClosed_subset closed
+  intro x _
+  obtain ⟨i,pos⟩ := atlas.part.exists_pos_of_mem (Set.mem_univ x)
+  have live : x ∈ tsupport (atlas.part i) := subset_tsupport _ pos.ne'
+  have atX : atlas.cutoff i (atlas.chart i x) = 1 :=
+    atlas.plateau i x live (Metric.mem_ball_self atlas.radius_pos)
+  exact Set.mem_iUnion.mpr ⟨i,atlas.chart i x,subset_tsupport _ (atX.trans_ne one_ne_zero),
+    (atlas.chart i).left_inv (atlas.subordinate i live)⟩
+
 /-- Pre-state two-partition atlas transition price (order `2` on `atlas.observationBody i ∪ windows.window i`),
 bounding BOTH 1st derivatives (observer ↔ owner, owner ↔ owner) AND 2nd derivatives (owner ↔ owner). -/
 def twoPartitionTransitionPrice {n : ℕ} {L M : Type*} [Fintype L]
@@ -69,7 +83,7 @@ def twoPartitionTransitionPrice {n : ℕ} {L M : Type*} [Fintype L]
     (atlas : BufferedScalarAtlas L n M) (windows : MixedPriceGeometry atlas) : ℝ :=
   (compact_material_native_transition_price atlas.chart atlas.smoothChart
     (fun i => atlas.observationBody i ∪ windows.window i)
-    (fun i => (atlas.compact_observationBody i).union (windows.closed i).isCompact)
+    (fun i => (atlas.compact_observationBody i).union (compact_window_of_buffer atlas (windows.closed i)))
     (fun i => union_subset (atlas.observationBody_subset_source i) (windows.inside i)) 2).choose
 
 theorem twoPartitionTransitionPrice_spec {n : ℕ} {L M : Type*} [Fintype L]
@@ -86,7 +100,7 @@ theorem twoPartitionTransitionPrice_spec {n : ℕ} {L M : Type*} [Fintype L]
   classical
   have h := (compact_material_native_transition_price atlas.chart atlas.smoothChart
     (fun i => atlas.observationBody i ∪ windows.window i)
-    (fun i => (atlas.compact_observationBody i).union (windows.closed i).isCompact)
+    (fun i => (atlas.compact_observationBody i).union (compact_window_of_buffer atlas (windows.closed i)))
     (fun i => union_subset (atlas.observationBody_subset_source i) (windows.inside i)) 2).choose_spec
   refine ⟨h.1, fun i l ci cl scale small k hk1 hk2 z hz hcores => ?_⟩
   by_cases hil : i = l
@@ -110,7 +124,7 @@ theorem twoPartition_transition_bound {n : ℕ} {L M : Type*} [Fintype L]
       twoPartitionTransitionPrice site.atlas ⟨site.window, site.closed, site.inside⟩ ^ k := by
   have h := (compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart
     (fun j => site.atlas.observationBody j ∪ site.window j)
-    (fun j => (site.atlas.compact_observationBody j).union (site.closed j).isCompact)
+    (fun j => (site.atlas.compact_observationBody j).union (compact_window_of_buffer site.atlas (site.closed j)))
     (fun j => union_subset (site.atlas.observationBody_subset_source j) (site.inside j)) 2).choose_spec
   exact h.2 i l (site.center i) (site.center l) site.scale site.smallScale k hk1 hk2 z hz ⟨hi, hl⟩
 
@@ -316,7 +330,7 @@ theorem twoPartition_grid_det_from_first_center
   have lower : 0 ≤ R₀ := (prices.unweighted_first ht hBallWin).1
   have kNN : 0 ≤ K := (norm_nonneg _).trans (prices.section_at (hBallWin hBackZ)).2
   have move : K * (R₀ * ‖back z - y‖) ≤ motion :=
-    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by simpa only [dist_eq_norm] using hDist) lower) kNN
+    mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (show ‖back z - y‖ ≤ cut from (dist_eq_norm (back z) y).ge.trans hDist) lower) kNN
   have maxOb : obs ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
   have maxOwn : own ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
@@ -676,11 +690,15 @@ theorem twoPartition_visible_radial_cell_words_of_covers
     (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h) (Hh := H₀ (owner₀ xm)) site (owner₀ xm) tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := owner₀)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h) (Hh := H₁ (owner₁ xm)) site (owner₁ xm) tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := owner₁)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁)
     (order₀ p₀ degree₀ slots₀ : ℕ) (C₀ : ℝ)
     (order₁ p₁ degree₁ slots₁ : ℕ) (C₁ : ℝ)
     {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -715,10 +733,12 @@ theorem twoPartition_visible_radial_cell_words_of_covers
     let b : {s : ℝ // 0 < s} := ⟨Real.sqrt (h₀ ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let d₀ : {s : ℝ // 0 < s} := ⟨Real.sqrt (h₀ ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let d₁ : {s : ℝ // 0 < s} := ⟨Real.sqrt (h₀ ^ (e + 2 * par.β)), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+    let grid₀ : ↥E₀.labels → Type := fun i => E₀.chargedGridIndex R₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i => E₁.chargedGridIndex R₁ i step₁
+    let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
+    let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
+    let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
+    let Bank₁ := Σ i : ↥E₁.labels, grid₁ i × Fin slots₁
     let Node := Bank₀ ⊕ Bank₁
     let centers : Node → E n := Sum.elim
       (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
@@ -730,8 +750,10 @@ theorem twoPartition_visible_radial_cell_words_of_covers
     ∀ (packets₀ : ∀ v : Sites₀, RadialFixedMomentPacket (arity₀ v.1) degree₀ slots₀)
       (packets₁ : ∀ v : Sites₁, RadialFixedMomentPacket (arity₁ v.1) degree₁ slots₁)
       (other : (ℕ ⊕ ℕ) → M → ℝ) (later : (ℕ ⊕ ℕ) → ℝ),
-      let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm
-      let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
+      let index₀ := fun (i : ↥E₀.labels) (l : Fin (Fintype.card (grid₀ i))) =>
+        (Fintype.equivFin (grid₀ i)).symm l
+      let index₁ := fun (i : ↥E₁.labels) (l : Fin (Fintype.card (grid₁ i))) =>
+        (Fintype.equivFin (grid₁ i)).symm l
       let atoms₀ := fun i l => E₀.radialSiteMomentAtoms R₀ order₀ i (arity₀ i) (selected₀ i) (packets₀ ⟨i, index₀ i l⟩)
       let atoms₁ := fun i l => E₁.radialSiteMomentAtoms R₁ order₁ i (arity₁ i) (selected₁ i) (packets₁ ⟨i, index₁ i l⟩)
       let prim₀ := fun i => E₀.chargedGridPrimary R₀ order₀ p₀ C₀ par (Or.inl rfl) i d₀ step₀
@@ -739,32 +761,32 @@ theorem twoPartition_visible_radial_cell_words_of_covers
       let U₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
       let P₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2),
         fun k => Finsupp.single (.inr k.val) 1⟩
-      let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
-      let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
+      let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (grid₀ i))), Fin 1 × Fin slots₀
+      let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (grid₁ i))), Fin 1 × Fin slots₁
       let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
       let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
       let ticket₀ : Bank₀ ≃ Fin U₀.weight.count :=
-        { toFun := fun a => Fintype.equivFin lay₀ ⟨⟨a.1, Fintype.equivFin (E₀.chargedGridIndex R₀ a.1 step₀) a.2.1⟩, 0, a.2.2⟩
+        { toFun := fun a => Fintype.equivFin lay₀ ⟨⟨a.1, Fintype.equivFin (grid₀ a.1) a.2.1⟩, 0, a.2.2⟩
           invFun := fun l =>
             let q := (Fintype.equivFin lay₀).symm l
             ⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩
           left_inv := fun ⟨i, p, s⟩ => by simp [index₀]
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₀).symm l
-            have hq : (⟨⟨q.1.1, Fintype.equivFin (E₀.chargedGridIndex R₀ q.1.1 step₀) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
+            have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₀ q.1.1) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
               simp [index₀]
             simpa only [q] using (congrArg (Fintype.equivFin lay₀) hq).trans ((Fintype.equivFin lay₀).apply_symm_apply l) }
       let ticket₁ : Bank₁ ≃ Fin P₀.weight.count :=
-        { toFun := fun a => Fintype.equivFin lay₁ ⟨⟨a.1, Fintype.equivFin (E₁.chargedGridIndex R₁ a.1 step₁) a.2.1⟩, 0, a.2.2⟩
+        { toFun := fun a => Fintype.equivFin lay₁ ⟨⟨a.1, Fintype.equivFin (grid₁ a.1) a.2.1⟩, 0, a.2.2⟩
           invFun := fun l =>
             let q := (Fintype.equivFin lay₁).symm l
             ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
           left_inv := fun ⟨i, p, s⟩ => by simp [index₁]
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₁).symm l
-            have hq : (⟨⟨q.1.1, Fintype.equivFin (E₁.chargedGridIndex R₁ q.1.1 step₁) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by
+            have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₁ q.1.1) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
               simp [index₁]
@@ -803,7 +825,7 @@ theorem twoPartition_visible_radial_cell_words_of_covers
                   (some sign, ℓ) ∈ registeredClusterTests zone ∧
                   quarticOccurrenceWord sign ℓ = mNode ∧ ∀ j, ℓ j ∈ mNode.support) := by
   classical
-  intro C_hit entry e h₀ span halo R_hit b d₀ d₁ Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner winOf zone low
+  intro C_hit entry e h₀ span halo R_hit b d₀ d₁ grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner winOf zone low
   have hC_hit : 0 ≤ C_hit := le_trans (by positivity) (le_max_left _ _)
   have hANN : 0 ≤ A := zero_le_one.trans hA
   have spec := (exists_enlarged_lattice_reference_entry_with_span par A δ fee tolerance C_hit
@@ -973,11 +995,15 @@ theorem twoPartition_visible_radial_cell_words
     (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h) (Hh := H₀ (owner₀ xm)) site (owner₀ xm) tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := owner₀)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h) (Hh := H₁ (owner₁ xm)) site (owner₁ xm) tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := owner₁)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁)
     (order₀ p₀ N₀ sheets₀ degree₀ slots₀ : ℕ) (C₀ : ℝ)
     (order₁ p₁ N₁ sheets₁ degree₁ slots₁ : ℕ) (C₁ : ℝ)
     {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
@@ -1026,10 +1052,12 @@ theorem twoPartition_visible_radial_cell_words
     let b : {s : ℝ // 0 < s} := ⟨Real.sqrt (h₀ ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let d₀ : {s : ℝ // 0 < s} := ⟨Real.sqrt (h₀ ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let d₁ : {s : ℝ // 0 < s} := ⟨Real.sqrt (h₀ ^ (e + 2 * par.β)), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+    let grid₀ : ↥E₀.labels → Type := fun i => E₀.chargedGridIndex R₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i => E₁.chargedGridIndex R₁ i step₁
+    let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
+    let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
+    let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
+    let Bank₁ := Σ i : ↥E₁.labels, grid₁ i × Fin slots₁
     let Node := Bank₀ ⊕ Bank₁
     let centers : Node → E n := Sum.elim
       (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
@@ -1041,8 +1069,10 @@ theorem twoPartition_visible_radial_cell_words
     ∀ (packets₀ : ∀ v : Sites₀, RadialFixedMomentPacket (arity₀ v.1) degree₀ slots₀)
       (packets₁ : ∀ v : Sites₁, RadialFixedMomentPacket (arity₁ v.1) degree₁ slots₁)
       (other : (ℕ ⊕ ℕ) → M → ℝ) (later : (ℕ ⊕ ℕ) → ℝ),
-      let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm
-      let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
+      let index₀ := fun (i : ↥E₀.labels) (l : Fin (Fintype.card (grid₀ i))) =>
+        (Fintype.equivFin (grid₀ i)).symm l
+      let index₁ := fun (i : ↥E₁.labels) (l : Fin (Fintype.card (grid₁ i))) =>
+        (Fintype.equivFin (grid₁ i)).symm l
       let atoms₀ := fun i l => E₀.radialSiteMomentAtoms R₀ order₀ i (arity₀ i) (selected₀ i) (packets₀ ⟨i, index₀ i l⟩)
       let atoms₁ := fun i l => E₁.radialSiteMomentAtoms R₁ order₁ i (arity₁ i) (selected₁ i) (packets₁ ⟨i, index₁ i l⟩)
       let prim₀ := fun i => E₀.chargedGridPrimary R₀ order₀ p₀ C₀ par (Or.inl rfl) i d₀ step₀
@@ -1050,32 +1080,32 @@ theorem twoPartition_visible_radial_cell_words
       let U₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
       let P₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2),
         fun k => Finsupp.single (.inr k.val) 1⟩
-      let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
-      let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
+      let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (grid₀ i))), Fin 1 × Fin slots₀
+      let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (grid₁ i))), Fin 1 × Fin slots₁
       let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
       let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
       let ticket₀ : Bank₀ ≃ Fin U₀.weight.count :=
-        { toFun := fun a => Fintype.equivFin lay₀ ⟨⟨a.1, Fintype.equivFin (E₀.chargedGridIndex R₀ a.1 step₀) a.2.1⟩, 0, a.2.2⟩
+        { toFun := fun a => Fintype.equivFin lay₀ ⟨⟨a.1, Fintype.equivFin (grid₀ a.1) a.2.1⟩, 0, a.2.2⟩
           invFun := fun l =>
             let q := (Fintype.equivFin lay₀).symm l
             ⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩
           left_inv := fun ⟨i, p, s⟩ => by simp [index₀]
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₀).symm l
-            have hq : (⟨⟨q.1.1, Fintype.equivFin (E₀.chargedGridIndex R₀ q.1.1 step₀) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
+            have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₀ q.1.1) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
               simp [index₀]
             simpa only [q] using (congrArg (Fintype.equivFin lay₀) hq).trans ((Fintype.equivFin lay₀).apply_symm_apply l) }
       let ticket₁ : Bank₁ ≃ Fin P₀.weight.count :=
-        { toFun := fun a => Fintype.equivFin lay₁ ⟨⟨a.1, Fintype.equivFin (E₁.chargedGridIndex R₁ a.1 step₁) a.2.1⟩, 0, a.2.2⟩
+        { toFun := fun a => Fintype.equivFin lay₁ ⟨⟨a.1, Fintype.equivFin (grid₁ a.1) a.2.1⟩, 0, a.2.2⟩
           invFun := fun l =>
             let q := (Fintype.equivFin lay₁).symm l
             ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
           left_inv := fun ⟨i, p, s⟩ => by simp [index₁]
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₁).symm l
-            have hq : (⟨⟨q.1.1, Fintype.equivFin (E₁.chargedGridIndex R₁ q.1.1 step₁) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by
+            have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₁ q.1.1) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
               simp [index₁]
@@ -1114,7 +1144,7 @@ theorem twoPartition_visible_radial_cell_words
                   (some sign, ℓ) ∈ registeredClusterTests zone ∧
                   quarticOccurrenceWord sign ℓ = mNode ∧ ∀ j, ℓ j ∈ mNode.support) := by
   classical
-  intro C_hit entry e h₀ span halo R_hit b d₀ d₁ Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner winOf zone low
+  intro C_hit entry e h₀ span halo R_hit b d₀ d₁ grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner winOf zone low
   have hC_hit : 0 ≤ C_hit := le_trans (by positivity) (le_max_left _ _)
   have spec := (exists_enlarged_lattice_reference_entry_with_span par A δ fee tolerance C_hit
     hA hδ feeNN tol hC_hit).choose_spec
