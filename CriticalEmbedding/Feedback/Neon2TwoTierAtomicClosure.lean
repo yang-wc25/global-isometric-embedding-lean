@@ -799,13 +799,13 @@ private theorem stage0_split_of_harmonic_and_blanks_opaque
   have hA₀spec := hSp.1
   have hharm₀ : HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
       K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
-    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
+    single_letter_harmonic_receipts_of_owner_solves (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
       K₁p A₀ G₀ harm₀ p₀ hA₀spec hSp.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₀ hp₀Eq
   ⟨A₀, hA₀spec, hSp.2.1, hSp.2.2.1,
-    by rw [hA₀spec]; exact hrooms₀,
-    fun x => by rw [hA₀spec]; exact hov₀ x,
-    by rw [hA₀spec]; exact hinj₀,
-    fun c => by rw [hA₀spec]; exact hbody₀ c, hharm₀⟩
+    hA₀spec ▸ hrooms₀,
+    hA₀spec ▸ hov₀,
+    hA₀spec ▸ hinj₀,
+    hA₀spec ▸ hbody₀, hharm₀⟩
 
 set_option linter.constructorNameAsVariable false in
 /-- Purely opaque-spectrum Stage-0 builder (free `Cut`, `G₀`, `cover`, `K₁p`, `samp`) so `obtain`
@@ -1325,13 +1325,13 @@ private theorem stage1_split_of_harmonic_and_blanks_opaque
   have hA₁spec := hSp.1
   have hharm₁ : HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
       mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth :=
-    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
+    single_letter_harmonic_receipts_of_owner_solves (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
       mid₁p A₁ G₁ harm₁ p₁ hA₁spec hSp.2.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₁ hp₁Eq
   ⟨A₁, hSp.2.1, hSp.2.2.1, hSp.2.2.2.1,
-    by rw [hA₁spec]; exact hrooms₁,
-    fun x => by rw [hA₁spec]; exact hov₁ x,
-    fun c => by rw [hA₁spec]; exact hbody₁ c,
-    by rw [hA₁spec]; exact hinj₁, hharm₁⟩
+    hA₁spec ▸ hrooms₁,
+    hA₁spec ▸ hov₁,
+    hA₁spec ▸ hbody₁,
+    hA₁spec ▸ hinj₁, hharm₁⟩
 
 set_option linter.constructorNameAsVariable false in
 /-- Purely opaque-spectrum Stage-1 builder (free `Cut`, `G₁`, `cover`, `K₁p`, `mid₁p`, `samp`) so
