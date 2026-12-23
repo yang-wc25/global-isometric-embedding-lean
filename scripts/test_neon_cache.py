@@ -134,5 +134,49 @@ class CacheTest(unittest.TestCase):
             self.assertFalse(r.trusted({**run, **edit}, "main"))
 
 
+    def test_exclude_leaf_and_bad_digest(self):
+        raw = self.archive()
+        path = b.ROOT / (STEM + ".olean")
+        path.write_bytes(b"old")
+        repo = dict(full_name="test/lean")
+        run = dict(id=9, head_sha="e"*40, head_repository=repo, repository=repo, event="workflow_dispatch",
+                   conclusion="success", path=r.VERIFY, head_branch="main")
+        meta = dict(id=8, name=b.PREFIX+"9-1", size_in_bytes=len(raw),
+                    workflow_run=dict(id=9, head_sha="e"*40), digest="sha256:wrong")
+        def api(path):
+            return run if path=="runs/9" else {"artifacts":[meta]}
+        keys = {PARENT:"one", LEAF:"two"}
+        with patch.dict(os.environ, GITHUB_REF_NAME="main"), patch.object(r, "api", api), \
+                patch.object(r, "request", lambda path: io.BytesIO(raw)):
+            r.restore(keys, LEAF)
+            self.assertEqual(path.read_bytes(), b"old")
+            meta["digest"] = "sha256:" + r.hashlib.sha256(raw).hexdigest()
+            r.restore(keys, PARENT)
+            self.assertEqual(path.read_bytes(), b"old")
+            r.restore(keys, LEAF)
+            self.assertEqual(path.read_bytes(), b"new")
+
+    def test_hints_allow_shared_parent(self):
+        art = dict(id=71, name=b.PREFIX+"17-1-aaaabbbbcc", workflow_run=dict(id=17))
+        self.assertFalse(list(r.select([art], {PARENT:"ccccaaaaaa"})))
+        self.assertEqual(list(r.select([art], {PARENT:"aaaabbbbccdddd"})), [art])
+        self.assertEqual(list(r.select([dict(art, name=b.PREFIX+"17-1-all")],
+                                       {PARENT:"ccccaaaaaa"}))[0]["id"], 71)
+
+    def test_backup_restored_if_file_move_fails(self):
+        raw = self.archive()
+        dest = b.ROOT / (STEM+".olean")
+        dest.write_bytes(b"old")
+        original = Path.replace
+        def fail_after_first(path, target):
+            if str(target).endswith(".olean.hash") and "previous" not in str(path) and "previous" not in str(target):
+                raise PermissionError("test rollback")
+            return original(path, target)
+        with zipfile.ZipFile(io.BytesIO(raw)) as z, patch.object(Path, "replace", fail_after_first):
+            with self.assertRaises(PermissionError):
+                r.install(z, {PARENT:"one"})
+        self.assertEqual(dest.read_bytes(), b"old")
+
+
 if __name__ == "__main__":
     unittest.main()

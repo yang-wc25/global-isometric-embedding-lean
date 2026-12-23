@@ -17,7 +17,9 @@ import zipfile
 from neon_bundle import MAX_BYTES, PREFIX, ROOT, SUFFIX, module_files, plan, save_state
 
 PILOT = "codex/neon-cache-pilot"
-SEED = "1839b8c6ec9618a23addf1371c970b27269ad187"
+# Only the two reviewed, read-only seed workflows can prime the new layer.
+SEEDS = {"1839b8c6ec9618a23addf1371c970b27269ad187",
+         "dfdcb56d3cc618156de8abc77da390dc84da4856"}
 VERIFY = ".github/workflows/lean-verify.yml"
 BENCH = ".github/workflows/lean-cache-sync.yml"
 MAX_DOWNLOAD = 384 * 1024 * 1024
@@ -33,7 +35,7 @@ def trusted(run, ref):
             or run.get("conclusion") != "success"):
         return False
     if run["path"] == BENCH and run["head_branch"] == PILOT:
-        return run["head_sha"] == SEED and ref in {"main", "codex/neon-shared-cache", PILOT}
+        return run["head_sha"] in SEEDS and ref in {"main", "codex/neon-shared-cache", PILOT}
     return (run["path"] == VERIFY and run["head_branch"] == "main"
             and ref in {"main", "codex/neon-shared-cache"})
 
@@ -140,16 +142,18 @@ def restore(keys, target):
         return
     entries = api("artifacts?per_page=100")["artifacts"]
     limit = time.monotonic() + 90
-    used = downloaded = total = 0
+    attempts = used = downloaded = total = 0
     for art in select(entries, wanted):
-        if used >= MAX_ARCHIVES or time.monotonic() >= limit:
+        if not wanted or attempts >= 20 or used >= MAX_ARCHIVES or time.monotonic() >= limit:
             break
         size = art["size_in_bytes"]
         if downloaded + size > MAX_DOWNLOAD:
             continue
         try:
+            attempts += 1
             run = api("runs/" + str(art["workflow_run"]["id"]))
-            if not trusted(run, os.environ["GITHUB_REF_NAME"]):
+            if (run["head_sha"] != art["workflow_run"]["head_sha"]
+                    or not trusted(run, os.environ["GITHUB_REF_NAME"])):
                 continue
             used += 1
             downloaded += size
