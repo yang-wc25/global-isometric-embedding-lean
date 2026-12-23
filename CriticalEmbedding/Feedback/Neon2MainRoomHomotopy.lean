@@ -1539,6 +1539,7 @@ exact forward outer wave `B_outer : FixedGaussianMaterial site` with the **EXACT
 1. EXACT `ForcingJet m obs` `sourceProjection` estimate with effective buffer `b / (1 + gap⁻¹)`, AND
 2. Phase-free slow-envelope difference `ForcingJet N oneWidth univ {y}` between `B_outer` and `B`
    for EVERY `N ≤ Q_ord`, `P_mom : ℕ`, and `y : E n`! -/
+set_option maxHeartbeats 600000 in
 theorem exists_room_sourceProjection_price
     {n k : ℕ} {M S τ «ι» P₀ κ : Type*}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
@@ -1758,8 +1759,9 @@ theorem exists_room_sourceProjection_price
   have hRowEq (u : Ufs) (a : Fin (criticalDim n)) : rowsU (eU u) a = rowsFs u a := by
     funext q; dsimp only [rowsU, rowsFs, eU]; rfl
   have hGradeEq (u : Ufs) : gradeU (eU u) = gradeFs u := by
-    simp only [gradeU, gradeFs, positiveGrade, eU, Equiv.prodCongr_apply, Prod.map_apply,
-      finCongr_apply, Fin.val_cast]
+    have hVal : (eU u).1.val = u.1.val := rfl
+    change S_ord - (eU u).1.val = fs.length - 1 - u.1.val
+    rw [hVal, hLen]
     omega
   have hShiftEq (u : Ufs) : shiftU (eU u) = shiftFs u := rfl
   have hMatEq : B = A.material site i ((d : ℝ) / buf p, p) (z p) d cut hTargetA hWindowA := by
@@ -1931,7 +1933,7 @@ theorem exists_room_sourceProjection_price
         hVwh (fun y => by rw [whitened_primary_damping (H p) hSymm hPos y]; linarith)
         (W_z (z p)) (W_z x) d obs b hd1 hobs
       have hExp1 : Real.exp (-(1 / 2 / 2 : ℝ) * ‖siteOffset d (W_z x) (W_z (z p))‖ ^ 2) ≤ 1 :=
-        Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg ‖siteOffset d (W_z x) (W_z (z p))‖])
+        Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (by norm_num) (sq_nonneg _))
       have hSt1 : physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
             ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
             ((C_pcj * C_hist) * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (3 * S_ord + 1)) ≤
@@ -1959,7 +1961,7 @@ theorem exists_room_sourceProjection_price
         C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
       rw [whitenedCutStressPrice_factor, hVsLen, hDj]
       have hExp1 : Real.exp (-c_ann * ‖primaryOffset (z p) d x‖ ^ 2) ≤ 1 :=
-        Real.exp_le_one_iff.mpr (by nlinarith [sq_nonneg ‖primaryOffset (z p) d x‖, hcAnnPos])
+        Real.exp_le_one_iff.mpr (mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hcAnnPos.le) (sq_nonneg _))
       have hPowD : (d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1) ≤ (d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord := by
         have h1 : (cut : ℝ) ^ (N_cut + 1) ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord := by
           rw [pow_succ]
