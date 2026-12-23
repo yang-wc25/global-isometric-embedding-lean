@@ -1530,6 +1530,7 @@ abbrev roomSourceFlatMark {n k : ℕ} {M S τ «ι» P₀ : Type*}
           (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (listGetByLen fs hLen u.1) (3 * S_ord) a u.2)
       z (fun u : roomSourceUidx S_ord => S_ord - u.1.val) buf weight ξ H ((d : ℝ) / (b : ℝ), p)))
 
+set_option maxHeartbeats 600000 in
 /-- **Pure Stage-A Zero-`H₂` Outer-Wave `sourceProjection` & Envelope-Difference Price**:
 Delivers ONE pure Stage-A constant `E_str : ℝ≥0` (ZERO `H₀`, ZERO `H₂`!), ONE Stage-A cutoff
 radius `R_pad > 0`, and ONE pure Stage-A envelope-difference price family `C_env : ℕ → ℕ → ℝ`
@@ -1539,7 +1540,6 @@ exact forward outer wave `B_outer : FixedGaussianMaterial site` with the **EXACT
 1. EXACT `ForcingJet m obs` `sourceProjection` estimate with effective buffer `b / (1 + gap⁻¹)`, AND
 2. Phase-free slow-envelope difference `ForcingJet N oneWidth univ {y}` between `B_outer` and `B`
    for EVERY `N ≤ Q_ord`, `P_mom : ℕ`, and `y : E n`! -/
-set_option maxHeartbeats 600000 in
 theorem exists_room_sourceProjection_price
     {n k : ℕ} {M S τ «ι» P₀ κ : Type*}
     [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
@@ -1761,7 +1761,7 @@ theorem exists_room_sourceProjection_price
   have hGradeEq (u : Ufs) : gradeU (eU u) = gradeFs u := by
     have hVal : (eU u).1.val = u.1.val := rfl
     change S_ord - (eU u).1.val = fs.length - 1 - u.1.val
-    rw [hVal, hLen]
+    rw [hVal]
     omega
   have hShiftEq (u : Ufs) : shiftU (eU u) = shiftFs u := rfl
   have hMatEq : B = A.material site i ((d : ℝ) / buf p, p) (z p) d cut hTargetA hWindowA := by
