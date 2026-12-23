@@ -201,6 +201,62 @@ theorem globalNativeTaylorMark_zero_fullSlot_integral_eq_fixedLen {n k : ℕ} {M
   fullSlot_zero_eq_of_len basis «D» T H ξ fs hLen (Nat.succ_pos S_ord) z buf weight q dDeg
     p hp hz hG b hb hLast χ compactχ smoothχ hχ0 M_w M_wt M_ξ M_d c_pd M_ch M_c hc_pd u v
 
+private lemma polynomialMarkSmooth_reindex_len
+    {n S_ord Q_ord cap len : ℕ} {P₀ : Type*}
+    [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
+    {K Ω : Set P₀} (T : NativeMaterialBuffer K Ω)
+    (hLen : len = S_ord + 1)
+    (rowsU : (Fin (S_ord + 1) × Fin 3) → Fin (criticalDim n) → P₀ × E n → MvPolynomial (Fin n) ℂ)
+    (z : P₀ → E n) (buf weight : P₀ → ℝ)
+    (ξ : P₀ → StrongDual ℝ (E n)) (H : P₀ → Matrix (Fin n) (Fin n) ℂ)
+    (gradeFs : (Fin len × Fin 3) → ℕ) (gradeU : (Fin (S_ord + 1) × Fin 3) → ℕ)
+    (hGradeEq : ∀ v : Fin len × Fin 3,
+      gradeU (((finCongr hLen).prodCongr (Equiv.refl (Fin 3))) v) = gradeFs v)
+    (hSm : PolynomialMarkSmooth (globalNativeTaylorMark Q_ord cap T
+      (fun v a => rowsU (((finCongr hLen).prodCongr (Equiv.refl (Fin 3))) v) a) z gradeFs buf weight ξ H)) :
+    PolynomialMarkSmooth (globalNativeTaylorMark Q_ord cap T rowsU z gradeU buf weight ξ H) := by
+  let Ufs := Fin len × Fin 3
+  let Uidx := Fin (S_ord + 1) × Fin 3
+  let eU : Ufs ≃ Uidx := (finCongr hLen).prodCongr (Equiv.refl (Fin 3))
+  let eSlot : NativeFrozenSlot Ufs n cap Q_ord ≃ NativeFrozenSlot Uidx n cap Q_ord :=
+    (eU.prodCongr (Equiv.refl _)).prodCongr (Equiv.refl _)
+  let eFin : Fin (Fintype.card (NativeFrozenSlot Ufs n cap Q_ord)) ≃
+      Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord)) :=
+    (Fintype.equivFin _).symm.trans (eSlot.trans (Fintype.equivFin _))
+  have hSlotSymm (u : Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))) :
+      (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u =
+        let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
+        ((eU v.1.1, v.1.2), v.2) := by
+    have h : eSlot ((Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)) =
+        (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u := by
+      dsimp only [eFin]
+      rw [Equiv.symm_trans_apply, Equiv.symm_trans_apply, Equiv.symm_symm,
+        Equiv.symm_apply_apply, Equiv.apply_symm_apply]
+    exact h.symm
+  refine ⟨hSm.width, hSm.weight, hSm.frequency, hSm.damping, hSm.chirp, fun u => ?_, fun u => ?_⟩
+  · exact (hSm.realCoeff (eFin.symm u)).congr fun p => by
+      let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
+      change p.1 ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u).1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead false (nativeTaylorCoefficient Q_ord cap rowsU z m'
+              ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u) a)) : E (criticalDim n))) p.2 =
+        p.1 ^ (gradeFs v.1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead false (nativeTaylorCoefficient Q_ord cap (fun w a => rowsU (eU w) a) z m' v a)) :
+              E (criticalDim n))) p.2
+      rw [hSlotSymm u, hGradeEq v.1.1]
+  · exact (hSm.imagCoeff (eFin.symm u)).congr fun p => by
+      let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
+      change p.1 ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u).1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead true (nativeTaylorCoefficient Q_ord cap rowsU z m'
+              ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u) a)) : E (criticalDim n))) p.2 =
+        p.1 ^ (gradeFs v.1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead true (nativeTaylorCoefficient Q_ord cap (fun w a => rowsU (eU w) a) z m' v a)) :
+              E (criticalDim n))) p.2
+      rw [hSlotSymm u, hGradeEq v.1.1]
+
 set_option maxHeartbeats 800000 in
 /-- **Zero-`cbk` Per-Sheet Homotopy, `s = 0` Ground Identity & `s = 1` `sourceProjection` Price**:
 Wires ONE sheet `(H, ξ, bRight, lLeft)` through `exists_room_transport_menu_open`,
@@ -677,58 +733,13 @@ theorem room_sheet_homotopy_and_projection
       (globalNativeTaylorMark Q_ord cap T rowsU Prod.fst gradeU (fun _ => (b : ℝ)) (fun _ => 1) ξ H) := by
     have hAs : PolynomialMarkSmooth A.mark := A.smoothMark
     rw [hAmark, hDj] at hAs
-    let Ufs := Fin fs.length × Fin 3
-    let rowsFs := fun (u : Ufs) a =>
-      markedReceiverRow full j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
-        (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (fs.get u.1) D₀ a u.2
-    let gradeFs := fun u : Ufs => positiveGrade fs u.1
-    let eU : Ufs ≃ Uidx := (finCongr hFsLen).prodCongr (Equiv.refl (Fin 3))
-    let eSlot : NativeFrozenSlot Ufs n cap Q_ord ≃ NativeFrozenSlot Uidx n cap Q_ord :=
-      (eU.prodCongr (Equiv.refl _)).prodCongr (Equiv.refl _)
-    let eFin : Fin (Fintype.card (NativeFrozenSlot Ufs n cap Q_ord)) ≃ Slot :=
-      (Fintype.equivFin _).symm.trans (eSlot.trans (Fintype.equivFin _))
-    have hSlotSymm (u : Slot) :
-        (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u =
-          let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
-          ((eU v.1.1, v.1.2), v.2) := by
-      dsimp only [eFin, eSlot]
-      rw [Equiv.symm_trans_apply, Equiv.symm_trans_apply, Equiv.symm_symm,
-        Equiv.symm_apply_apply, Equiv.apply_symm_apply]
-      rfl
-    have hGradeEq (v : Ufs) : gradeU (eU v) = gradeFs v := by
-      have hVal : (eU v).1.val = v.1.val := rfl
-      change S_ord - (eU v).1.val = fs.length - 1 - v.1.val
-      rw [hVal]; omega
-    have hCoeffEq (ri : Bool) (u : Slot) :
-        let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
-        (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
-          channelRead ri (nativeTaylorCoefficient Q_ord cap rowsU Prod.fst m' ((eU v.1.1, v.1.2), v.2) a)) :
-            E (criticalDim n))) =
-        (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
-          channelRead ri (nativeTaylorCoefficient Q_ord cap rowsFs Prod.fst m' v a)) :
-            E (criticalDim n))) := by
-      intro v; rfl
-    refine ⟨hAs.width, hAs.weight, hAs.frequency, hAs.damping, hAs.chirp, fun u => ?_, fun u => ?_⟩
-    · exact (hAs.realCoeff (eFin.symm u)).congr fun p => by
-        let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
-        change p.1 ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u).1.1) •
-            T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
-              channelRead false (nativeTaylorCoefficient Q_ord cap rowsU Prod.fst m'
-                ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u) a)) : E (criticalDim n))) p.2 =
-          p.1 ^ (gradeFs v.1.1) •
-            T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
-              channelRead false (nativeTaylorCoefficient Q_ord cap rowsFs Prod.fst m' v a)) : E (criticalDim n))) p.2
-        rw [hSlotSymm u, hGradeEq v.1.1, hCoeffEq false u]
-    · exact (hAs.imagCoeff (eFin.symm u)).congr fun p => by
-        let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
-        change p.1 ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u).1.1) •
-            T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
-              channelRead true (nativeTaylorCoefficient Q_ord cap rowsU Prod.fst m'
-                ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u) a)) : E (criticalDim n))) p.2 =
-          p.1 ^ (gradeFs v.1.1) •
-            T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
-              channelRead true (nativeTaylorCoefficient Q_ord cap rowsFs Prod.fst m' v a)) : E (criticalDim n))) p.2
-        rw [hSlotSymm u, hGradeEq v.1.1, hCoeffEq true u]
+    exact polynomialMarkSmooth_reindex_len T hFsLen rowsU Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) ξ H
+      (fun u => positiveGrade fs u.1) gradeU
+      (fun v => by
+        have hLen : fs.length = S_ord + 1 := hFsLen
+        change S_ord - v.1.val = fs.length - 1 - v.1.val
+        omega)
+      hAs
   -- 4. Build the flattened pure-monomial homotopy `q_path`
   obtain ⟨q_path, hqSm, hqBox, hqEq, hqSpaceDeriv, hqFunit⟩ :=
     hHomPrice fs hFsLen T hMarkSmU hFsDeg hFsJet
