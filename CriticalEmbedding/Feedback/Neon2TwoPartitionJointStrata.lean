@@ -47,7 +47,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 7600000
 set_option synthInstance.maxHeartbeats 250000
 set_option synthInstance.maxSize 4096
 
@@ -453,34 +453,23 @@ theorem twoPartition_registered_radial_moment_subzones
     cases a with
     | inl a =>
       have h0 : (reserve₀ : ℝ≥0∞) ≤ μ (.inl a) (windows (.inl a)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (lower₀ a.1 a.2.2).2
+        simpa only [ENNReal.ofReal_coe_nnreal] using! (lower₀ a.1 a.2.2).2
       exact (ENNReal.coe_le_coe.mpr (min_le_left reserve₀ reserve₁)).trans h0
     | inr b =>
       have h1 : (reserve₁ : ℝ≥0∞) ≤ μ (.inr b) (windows (.inr b)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (lower₁ b.1 b.2.2).2
+        simpa only [ENNReal.ofReal_coe_nnreal] using! (lower₁ b.1 b.2.2).2
       exact (ENNReal.coe_le_coe.mpr (min_le_right reserve₀ reserve₁)).trans h1
   have hPosMass (a : Key) : 0 < μ a (windows a) :=
     (show (0 : ℝ≥0∞) < reserve by exact_mod_cast hResPos).trans_le (hFloor a)
   letI (a : Key) : IsFiniteMeasure (μ a) := by
-    cases a with
-    | inl a =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₀ a.1 j)))).1
-    | inr b =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₁ b.1 j)))).1
+    letI (j : Fin (arityAt a).1) :
+        (nativeRadialLaw (volume : Measure (NativeMarkSource 96 ((arityAt a).2 j)))).IsAddHaarMeasure :=
+      nativeRadialLaw_haar _
+    exact (compactMaterialHaar_spec _ _ (radial_moment_body_geometry (arityAt a).2).1).1
   let law (a : Key) : Measure ↥(windows a) :=
-    samplingProbability ((μ a).comap ((↑) : windows a → Θ a))
-  letI (a : Key) : IsProbabilityMeasure (law a) := by
-    cases a with
-    | inl a =>
-      exact radialMomentStratumLaw_probability (arity₀ a.1) (U₀ a.1 a.2.2)
-        (hWinOpen (.inl a)) (hPosMass (.inl a))
-    | inr b =>
-      exact radialMomentStratumLaw_probability (arity₁ b.1) (U₁ b.1 b.2.2)
-        (hWinOpen (.inr b)) (hPosMass (.inr b))
+    radialMomentStratumLaw (arityAt a).2 (windows a)
+  letI (a : Key) : IsProbabilityMeasure (law a) :=
+    radialMomentStratumLaw_probability (arityAt a).2 (windows a) (hWinOpen a) (hPosMass a)
   have hCapBound (a : Key) : (parent a).card ≤ cap := by
     let z₀ : Finset Bank₀ := Finset.univ.filter fun b => Sum.inl b ∈ parent a
     let z₁ : Finset Bank₁ := Finset.univ.filter fun b => Sum.inr b ∈ parent a
