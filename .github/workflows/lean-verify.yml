@@ -27,6 +27,11 @@ on:
         type: boolean
         required: false
         default: false
+      neon_cache:
+        description: "Reuse matching upstream Lean modules on standard builds"
+        type: boolean
+        required: false
+        default: true
       comment_id:
         description: "Optional queue comment id to reply to"
         required: false
@@ -188,13 +193,35 @@ jobs:
       - name: Fetch target commit and execute native Lean 4.35 build + publish receipt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEON_CACHE: ${{ github.event_name != 'issues' && github.event.inputs.neon_cache != 'false' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/neon-shared-cache') }}
           GH_EXTENDED_BUILD: ${{ github.event_name == 'workflow_dispatch' && inputs.extended && 'true' || 'false' }}
           GH_BUDGET_SEC: ${{ github.event_name == 'issues' && '12600' || (github.event_name == 'workflow_dispatch' && inputs.extended && '9600') || '2700' }}
         working-directory: /content/repo
         run: |
           SHA="${{ needs.route.outputs.commit_sha }}"
           git fetch --depth=1 origin "$SHA" || git fetch origin "+refs/heads/*:refs/remotes/origin/*" "+refs/pull/*/head:refs/remotes/origin/pr/*"
+          if [ "$NEON_CACHE" = true ]; then
+            python3 scripts/neon_restore.py || echo "::warning::Neon cache unavailable; running the native build"
+          fi
           python3 scripts/gh_lean_worker.py build --repo /content/repo --spec /tmp/spec.json
+
+      - name: Package newly built Lean modules
+        if: success() && github.event_name != 'issues' && github.event.inputs.neon_cache != 'false' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/neon-shared-cache')
+        id: neon_pack
+        continue-on-error: true
+        working-directory: /content/repo
+        run: python3 scripts/neon_bundle.py
+
+      - name: Publish immutable Neon delta
+        if: steps.neon_pack.outputs.packed == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: neon-lean435-v1-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.neon_pack.outputs.hints }}
+          path: ${{ runner.temp }}/neon-v1/publish
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 3
 
       - name: Unmount /content/repo cleanly
         if: always()
