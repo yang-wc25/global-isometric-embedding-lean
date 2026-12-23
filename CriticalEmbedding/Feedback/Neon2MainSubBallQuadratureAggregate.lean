@@ -263,7 +263,7 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
     have harEq : arOf pr = arity := rfl
     refine ⟨(Finset.single_le_sum (f := fun u : Profile => ‖(radialMomentCoordEquiv (arOf u)).toContinuousLinearMap‖)
       (fun u _ => norm_nonneg _) (Finset.mem_univ pr)).trans (le_max_right 1 _), ?_⟩
-    intro _hSpec _ _ _ _μ _coords site s a_ang ρ hρ O opO c w d r_step ρ_cut hrd hdw
+    intro _μ _coords site s a_ang ρ hρ O opO c w d r_step ρ_cut hrd hdw
       guard hgSm hgSuppO hgSuppBall σ_tot amp hσSm hσPos hAmpSq hAmpZero q_ang hqSm hqWW
       _F_sheet M_room hMroom hFjet _hgComp _sites L_at R R_def fit win
       _key _B_mat _mag _H_room _Φ_cut_room
