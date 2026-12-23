@@ -187,7 +187,6 @@ local notation "join₀" => joinPacketOperators (P₀:=Paid₀) (W₀:=Amb)
   (chartMaterialStressFrame j b c).symm.toContinuousLinearMap
 local notation "Ω₀" => (chart₀).target ×ˢ (univ : Set (Vel×ℝ))
 local notation "C₀" => nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
-local notation "D₀" => nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
 local notation "pulseMark" x:arg t:arg => weightPulseMark (fun i => weight i (x)) (fun i => bounded i (x)) (t)
 
 
@@ -357,7 +356,7 @@ theorem original_terminal_spatial_position_at
       width^k*spatialNormalPositionFee row demand frame y order (k+1) price := by
   intro coeff pos
   obtain ⟨hR,hP⟩ := original_terminal_mean_reader_jets_at
-    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=_) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (strength:=strength) (weight:=weight) (rp:=rp)
     (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded)
     (c:=c) (j:=j) g materialCore inside hf solved metric order δ₁ price bought
@@ -405,7 +404,7 @@ theorem original_terminal_weighted_demand_at
       ‖iteratedFDeriv ℝ k a y‖≤fee ∧ ‖iteratedFDeriv ℝ k b y‖≤fee := by
   intro T F rowPart kernelPart
   obtain ⟨hR,hP⟩ := original_terminal_mean_reader_jets_at
-    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=_) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (strength:=strength) (weight:=weight) (rp:=rp)
     (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded)
     (c:=c) (j:=j) g materialCore inside hf solved metric order δ₁ price bought
@@ -455,7 +454,7 @@ theorem original_terminal_dilated_demand_at
       (v:ℝ)^k*‖iteratedFDeriv ℝ k a y‖≤fee ∧ (v:ℝ)^k*‖iteratedFDeriv ℝ k b y‖≤fee := by
   intro T F rowPart kernelPart
   obtain ⟨hR,hP⟩ := original_terminal_mean_reader_jets_at
-    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=_) (θ:=θ) (d:=d) (ds:=ds)
     (ε:=ε) (δ:=δ) (C:=C) (code:=code) (σ:=σ) (strength:=strength) (weight:=weight) (rp:=rp)
     (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter) (bounded:=bounded)
     (c:=c) (j:=j) g materialCore inside hf solved metric order δ₁ price bought
@@ -612,6 +611,9 @@ end ReachedTime
 section ElectedNamedTranspose
 
 attribute [local irreducible] MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.rawSignedCubic
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.gaussianLeftTensor
+  cubicKernelCoordinatesEquiv
 
 open CriticalEmbedding.ThirdBatch06
 local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
@@ -651,6 +653,7 @@ variable {b}
 
 
 
+set_option maxHeartbeats 2400000 in
 /-- For an actual elected room, the coordinates obtained by solving the full
 transpose agree, row by row, with the original Gaussian reader. The four
 contractions of the terminal target use these two named readers on all 96
@@ -692,36 +695,66 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_group_named_transpose
   have reads (k : Fin 2) :=
     P.gaussian_full_shape_tables b width spray p x hp imm onto' gonto names frame j metric positive chart
       angle (rights k) (members group k) Q coords jet
+  have hcot : cot = (originalChartCotangentEquiv (P.material_source x (P.within_support (materialRawDecode p,x) hp))).symm :=
+    LinearEquiv.ext fun _ => rfl
+  have hchange : change = (originalChartCotangentEquiv (P.material_source x (P.within_support (materialRawDecode p,x) hp))).symm.trans
+      (originalChartCotangentEquiv chart) :=
+    congrArg (fun e₀ => e₀.trans (originalChartCotangentEquiv chart)) hcot
+  have hreadEq (k : Fin 2) :
+      metricRowCoefficient metric shape (mixedStressCovector j (change angle) (change (rights k))) =
+        chartOutputCovector (e k) := by
+    rw [hchange]
+    exact (reads k).2.1
+  have hker (k : Fin 2) :
+      mixedStressPencil j shape (change angle) (change (rights k)) = 0 := by
+    rw [hchange]
+    exact (reads k).1
   have names_eq (k : Fin 2) :
       namedMixedStressRow j metric shape (change angle) (change (rights k))=e k := by
     funext l
     change metricRowCoefficient metric shape (mixedStressCovector j (change angle) (change (rights k)))
       ((EuclideanSpace.basisFun (Fin h) ℝ) l)=e k l
-    rw [(reads k).2.1,chartOutputCovector_coordinates]
+    rw [hreadEq k,chartOutputCovector_coordinates]
   have ontoShape : Surjective shape :=
     (P.gaussian_full_shape_pencil b width spray p x hp imm onto' gonto names frame j chart).1
-  let E := (chart_tangent_equiv chart).choose
-  have back (u : Cov) : (change u).comp E.toContinuousLinearMap=cot u := by
-    ext v
-    change cot u (E.symm (E v))=cot u v
-    rw [E.symm_apply_apply]
+  have back (u : Cov) : (change u).comp (chart_tangent_equiv chart).choose.toContinuousLinearMap=cot u :=
+    ContinuousLinearMap.ext fun v => congrArg (cot u) ((chart_tangent_equiv chart).choose.symm_apply_apply v)
   have on_original (A : Old mark.1.1) (i : Fin h) :
       shape (originalChartTensorEquiv j chart A) i=packet A i :=
     chartNamedShape_apply j chart packet.toLinearMap A i
   let left := fun i => originalChartTensorEquiv j chart (Q i)
   let tab := fun k => fullShapeJetTableFor j metric coords (shape,jet) (change angle) (change (rights k)) left
-  have table (k : Fin 2) : tab k=t k := by
-    have same := fullShapeJetTableFor_named j chart metric coords shape jet (change angle) (change (rights k)) Q
-    rw [names_eq k] at same
-    exact same
+  have table (k : Fin 2) : tab k=t k :=
+    (fullShapeJetTableFor_named j chart metric coords shape jet (change angle) (change (rights k)) Q).trans
+      (congrArg (namedOriginalJetTable j chart coords jet (change (rights k)) Q) (names_eq k))
   refine ⟨names_eq,?_,?_⟩
   · intro k f₁
     have whole := named_full_transpose_iff j chart metric positive shape ontoShape (change angle)
-      (change (rights k)) (reads k).1 f₁
-    simpa only [back,on_original,names_eq] using whole
-  · change pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2)=_
-    rw [pairStructuredReading_prod]
-    simp only [table]
+      (change (rights k)) (hker k) f₁
+    have hsum (A : Old mark.1.1) :
+        ∑ l, f₁ l*(packet A) l = ∑ i, f₁ i*(shape (originalChartTensorEquiv j chart A)) i :=
+      Finset.sum_congr rfl fun i _ => congrArg (f₁ i * ·) (on_original A i).symm
+    have hrhs (A : Old mark.1.1) :
+        originalPolarRow mark.1.1 (cot angle) (cot (rights k)) A =
+        originalPolarRow mark.1.1
+          ((change angle).comp (chart_tangent_equiv chart).choose.toContinuousLinearMap)
+          ((change (rights k)).comp (chart_tangent_equiv chart).choose.toContinuousLinearMap) A :=
+      congrArg₂ (fun u v => originalPolarRow mark.1.1 u v A) (back angle).symm (back (rights k)).symm
+    constructor
+    · intro h
+      exact (whole.mp fun A => ((hsum A).symm.trans (h A)).trans (hrhs A)).trans (names_eq k)
+    · intro h A
+      exact ((hsum A).trans (whole.mpr (h.trans (names_eq k).symm) A)).trans (hrhs A).symm
+  · have htarget : L.terminalGroupTarget w hp group names frame j metric coords chart jet =
+        pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2) := rfl
+    have hprod : pairStructuredReading (fun k => (tab k).1,fun k => (tab k).2) =
+        cubicStructuredReading (fun ν σ => (tab ν).1.transpose*(tab σ).2) :=
+      pairStructuredReading_prod (fun k => (tab k).1) (fun k => (tab k).2)
+    have htabEq : (fun ν σ => (tab ν).1.transpose*(tab σ).2) =
+        (fun ν σ => (t ν).1.transpose*(t σ).2) := by
+      funext ν σ
+      exact congrArg₂ (fun a b => a.1.transpose*b.2) (table ν) (table σ)
+    exact htarget.trans (hprod.trans (congrArg cubicStructuredReading htabEq))
 
 end ElectedNamedTranspose
 

@@ -215,8 +215,8 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
     let φ : Angles := fun i => (a i:Real.Angle)
     let mark := (x,φ,pulseMark x t)
     (completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t)) v=0 ↔
-      (originalChartTensorEquiv j hx).symm v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
-        materialRad baseField (materialRawDecode parameter) mark := by
+      (originalChartTensorEquiv j hx).symm v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code
+        (f:=f) materialRad baseField (materialRawDecode parameter) mark := by
   intro φ mark
   let Q := (originalChartTensorEquiv j hx).symm v
   let G := (Hold mark).toLinearMap
@@ -225,7 +225,7 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
   have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
       (materialRawDecode parameter) mark := by
     rw [completePacketOperator_ker]
-    exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+    exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
       (materialPulseInterval 4).2.1 spray (materialRawDecode parameter) (fun z₀ => pulseMark z₀ t) x φ
   have step1 : completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v) =
       (EuclideanSpace.equiv (Fin h) ℝ).symm (packetStratumRows labels frame G R Q) := by
