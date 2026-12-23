@@ -1,0 +1,60 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51402544957",
+  "timestamp_utc": "2026-12-23T18:09:24Z",
+  "commit_sha": "4d4a35678289c68553ed23789c5fe5d87255eed8",
+  "worker_session": "gh-actions-51402544957",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 302,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierSource"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration.twoPartition_closed_ball_phase_jets",
+    "CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration.twoPartition_material_grid_source",
+    "CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration.twoPartition_grid_carrier_from_paid_rows"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2TwoPartitionCarrierSource.lean": {
+      "bytes": 55962,
+      "git_blob_sha": "6ddeea706eef620d73ba6de8ef8fce5dd09c6289"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 40.86,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierSource",
+      "exit_code": 1,
+      "duration_sec": 39.11,
+      "output_bytes": 4732626
+    }
+  ]
+}
