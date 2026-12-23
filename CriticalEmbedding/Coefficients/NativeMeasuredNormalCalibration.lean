@@ -256,12 +256,12 @@ local notation "funded" i:arg y:arg start:arg => jetWithNativeTangentLift
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (pull i))
@@ -429,7 +429,7 @@ theorem OriginalMeasuredSignedNode.differentiableAt
       (Fintype.linearCombination ℝ tab (Pi.single 1 1))=0
     simp only [Fintype.linearCombination_apply_single,one_smul,zero]
     ext i j
-    simp [columnsOfRealImag]
+    apply Complex.ext <;> simp [columnsOfRealImag]
   change (phaseRowGram T.1 T.2).PosDef at gram
   have eq : phaseRowGram T.1 T.2=0 := by rw [second]; simp [phaseRowGram]
   rw [eq] at gram
@@ -607,7 +607,7 @@ theorem smooth_normal_projector (F : Model→Target) {O : Set Model}
       rintro K _ _ _ rfl
       rfl
     exact (hproj _ _ (A z).orthogonal_range).trans
-      (metricKernelProjection_eq_starProjection met read _ (onto z hz))
+      (metricKernelProjection_eq_starProjection met read _ (onto z hz)).symm
 
 theorem smooth_physical_shape_row (σ : ℝ) (F : Model→Target) {O : Set Model}
     (opened : IsOpen O) (hF : ContDiffOn ℝ ∞ F O) (frame : Model→ObsOut→L[ℝ] Target)
@@ -727,7 +727,7 @@ theorem relative_frame_gain_on_ball
     strength₀⁻¹ (inv_nonneg.mpr hs.le) fixed (fun v=>by simpa only [←same] using lower v)
     ((project z hz).trans smallP) cost u
   rw [congrFun shape z]
-  simpa only [mul_inv_rev,div_eq_mul_inv] using real
+  simpa only [_root_.mul_inv_rev,div_eq_mul_inv] using real
 
 /-- At the calibration center the output change is the identity. The
 projection of the actual frame therefore gives a direct bound there. -/
@@ -1009,6 +1009,7 @@ theorem scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O)
       refine ⟨s • v,?_⟩
       change s⁻¹ • (fderiv ℝ F z) (s • v)=_
       rw [map_smul,smul_smul,inv_mul_cancel₀ hs.ne',one_smul]
+      rfl
   refine ⟨same,?_⟩
   intro v w
   rw [physicalMaterialShapeRow_read tensor μ f₁ frame strength (smooth.contDiffAt (opened.mem_nhds hz)) v w]
@@ -1016,8 +1017,11 @@ theorem scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O)
       (fderiv ℝ (fderiv ℝ f₁) z v w)) =
     (s*μ)⁻¹ • ((combined z).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
       ((firstJetNormal (fderiv ℝ F z)).starProjection (fderiv ℝ (fderiv ℝ F) z v w))
-  rw [same,two]
-  simp only [ContinuousLinearMap.comp_id,_root_.smul_apply,map_smul,smul_smul,mul_inv_rev]
+  have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+      K₁ = K₂ → ∀ u : Target, K₁.starProjection u = K₂.starProjection u := by
+    rintro K _ _ _ rfl u; rfl
+  rw [hproj _ _ same, two]
+  simp only [ContinuousLinearMap.comp_id,_root_.smul_apply,ContinuousLinearMap.smul_apply,map_smul,smul_smul,_root_.mul_inv_rev]
 
 /-- On the actual selected affine chart the early first-jet floor is imposed
 on the centered normalized map. This keeps the terminal width out of the
