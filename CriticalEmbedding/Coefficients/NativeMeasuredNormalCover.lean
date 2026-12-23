@@ -68,20 +68,13 @@ private local instance oldFinite (x : M) :
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 section HessianSpaces
-private def firstRowGroup (E₁ E₂ : Type*) [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] : NormedAddCommGroup (E₁ →L[ℝ] E₂) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private def firstRowSpace (E₁ E₂ : Type*) [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] : NormedSpace ℝ (E₁ →L[ℝ] E₂) :=
-  ContinuousLinearMap.toNormedSpace
-private def secondRowGroup (E₁ E₂ E₃ : Type*) [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] :
-    NormedAddCommGroup (E₁ →L[ℝ] E₂ →L[ℝ] E₃) :=
-  ContinuousLinearMap.toNormedAddCommGroup
-private def secondRowSpace (E₁ E₂ E₃ : Type*) [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
-    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [NormedAddCommGroup E₃] [NormedSpace ℝ E₃] :
-    NormedSpace ℝ (E₁ →L[ℝ] E₂ →L[ℝ] E₃) :=
-  ContinuousLinearMap.toNormedSpace
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
 end HessianSpaces
 
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
