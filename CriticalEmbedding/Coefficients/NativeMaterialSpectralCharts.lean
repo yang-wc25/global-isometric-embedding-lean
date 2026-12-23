@@ -216,6 +216,12 @@ private theorem MaterialKernelPatch.gaussian_anchor_tangent
   rw [originalStressTangent_read]
   exact (P.gaussianPrimitivePolar b point.2 hs A (b.coord i).toContinuousLinearMap η).symm
 
+private theorem bddAbove_image_exists {X : Type*} [TopologicalSpace X] {s : Set X} {f : X → ℝ}
+    (hs : IsCompact s) (hf : ContinuousOn f s) : ∃ lim : ℝ, ∀ x ∈ s, f x ≤ lim :=
+  let ⟨lim, hlim⟩ := hs.bddAbove_image hf
+  ⟨lim, fun x hx => hlim ⟨x, hx, rfl⟩⟩
+
+set_option maxHeartbeats 2400000 in
 /-- Before any rotation widths are chosen, price the chart coordinates of
 all actual left tensors and both right contractions on the overlap of the
 elected compact core with a compact material chart core. The latter uses
@@ -288,7 +294,7 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
     exact (continuous_finsetSum _ (fun ν _ => continuous_finsetSum _ (fun i _ =>
       (cv.domRestrict.clm_apply ((ctv ν i).comp continuous_subtype_val)).norm))).mul
       (continuous_finsetSum _ (fun i _ => (cstress i).domRestrict.norm))
-  obtain ⟨lim,paid⟩ := compA.bddAbove_image continuousCost
+  refine Exists.elim (bddAbove_image_exists compA continuousCost) fun lim paid => ?_
   refine ⟨max lim 1,zero_lt_one.trans_le (le_max_right _ _),?_⟩
   intro w hw base hp hs cot mark source Y
   let t : K := ⟨w,hw⟩
@@ -316,9 +322,10 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
     rw [←frame]
     exact spectral_stress_change b tensor h₀ source v
   simp only [tangent,chartStress]
-  exact (paid ⟨t,base,rfl⟩).trans (le_max_left _ _)
+  exact (paid t base).trans (le_max_left _ _)
 
 
+set_option maxHeartbeats 2400000 in
 theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
     (L : P.RawSignedProgram b q a ha imm F) (w : Z) (hw : w∈L.region) (hp : w.1∈P.rawSource)
     (j : Groups) (ν σ : Fin 2) (i k : Fin 96)
@@ -349,7 +356,7 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
   have hmem : speed ∈ (P.gaussianJointPacket b w.1).range :=
     (P.gaussianJointPacket_image b width spray w.1 hp imm onto' gonto speed).mpr
       (P.gaussianSpeedPacket_normal b w.1 (A i) (A k) (L.right j w ν))
-  obtain ⟨Q,hQ⟩ := LinearMap.mem_range.mp hmem
+  refine Exists.elim (LinearMap.mem_range.mp hmem) fun Q hQ => ?_
   have tensor (l : Fin 96) : co.symm (A l)=Y l := by
     rw [show A l=co (Y l) from P.gaussianLeftPrimitive_original b q a ha imm w.1 hp _]
     exact co.symm_apply_apply _
@@ -367,6 +374,7 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
     MaterialKernelPatch.movingGaussianMatrices,position_covector_matrix]
   exact (sameRead Names (originalGaussianBasis (f := f) imm mark.1.1)).trans (sameRead later normal).symm
 
+set_option maxHeartbeats 2400000 in
 /-- The four real matrix contractions for the complete shape jet in a reached
 chart. Both matrix bases cancel from each entry, leaving the original named
 row applied to the actual chart tensor and the actual tangent. -/
@@ -417,7 +425,10 @@ theorem MaterialKernelPatch.RawSignedProgram.terminal_contraction_apply
     change (table σ).2 h l=chartOutputCovector e (jet (coords h) (T (Y l)))
     rw [chartOutputCovector_apply]
     exact (readings σ).2.2.2 h l
-  rw [pos,dual,position_covector_matrix] <;> rfl
+  have hmul : ((table ν).1.transpose * (table σ).2) i k =
+      ((positionColumns coords V).transpose * covectorColumns coords row) i k := by
+    rw [pos, dual]
+  exact hmul.trans (position_covector_matrix coords V row i k)
 
 
 /-- The geometry cost for this particular group in an actual preferred chart
