@@ -294,8 +294,8 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_abstract [De
     rw [hImag a, (pack a).imagEq]
     exact congrArg (fun y : PacketTarget => magnitude a • y) (F.imagPosition hz)
   have smallD : (F.spatial : ℝ) ≤ 1 := (congrArg Subtype.val (pack a).dataWidth).le.trans (admitted (room a) (pick a).1).1
-  have phase := F.phase
-  rw [← tagged] at phase
+  have phase : EqOn (φ (.inl a.val)) (GaussianPrimary.phase F.frequency F.center) F.native :=
+    fun z hz => (congrFun tagged z).trans (F.phase hz)
   have wkey : waveReg (.inl a.val) = (F.spatial : ℝ) ^ 2 := (hwReg a).trans F.width
   have sameKey : tab.phase a = materialIntegerPhase (Finsupp.single (.inl a.val) 1) φ waveReg :=
     congrArg (fun m => materialIntegerPhase m φ waveReg) (hLabel a)
