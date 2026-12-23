@@ -1,13 +1,15 @@
 """A Lean 4.35 notebook client. Runs inside the Colab kernel, no network listener.
 Reuse one instance per file and session, after building its imports in the same tree.
-Use only trusted sources. This is editing feedback, not an acceptance check.
+The default uses the direct Lean .olean search path, without replaying Lake.
+Pass snapshot=False to require a trace-checked Lake setup. Reopen after
+dependency changes. Use only trusted sources. Editing feedback only.
 """
 from pathlib import Path
-import json, os, signal, subprocess, threading, time
+import json, os, signal, subprocess, threading, time, tempfile, shutil, sys
 from collections import deque
 
 class LeanLive:
-    def __init__(self, path, root="/content/repo", threads=2, timeout=90):
+    def __init__(self, path, root="/content/repo", threads=2, timeout=90, *, search_path=None, snapshot=True):
         self.root = Path(root).resolve()
         file = (self.root / path).resolve()
         if file.suffix != ".lean" or not file.is_relative_to(self.root):
@@ -26,13 +28,39 @@ class LeanLive:
         self.progress = []
         env = {**os.environ, "LEAN_NUM_THREADS":str(threads),
                "PATH":str(Path.home()/".elan/bin")+":"+os.environ.get("PATH","")}
-        self.proc = subprocess.Popen(["lake","env","lean","--server"],cwd=self.root,
+        # A raw lean -o hot tree has no Lake trace for most edited modules.
+        # Keep this editor process away from Lake's build graph. Use exactly
+        # the same package search path as direct Lean, including project oleans.
+        self.workspace = self.root
+        self.tmp = None
+        self.mode = "lake"
+        cmd = ["lake","env","lean","--server"]
+        if snapshot:
+            if not search_path:
+                search_path = subprocess.check_output(
+                    ["lake","env","printenv","LEAN_PATH"], cwd=self.root,
+                    env=env, text=True, timeout=min(timeout,35)).strip()
+            if not search_path:
+                raise RuntimeError("Missing LEAN_PATH")
+            env["LEAN_PATH"] = os.pathsep.join(str((self.root / part).resolve())
+                             for part in search_path.split(os.pathsep) if part)
+            version=(self.root/"lean-toolchain").read_text().strip()
+            binary=Path.home()/".elan/toolchains"/version.replace("/","--").replace(":","---")/"bin/lean"
+            if not binary.is_file():
+                binary=Path(subprocess.check_output(["elan","which","lean"],cwd=self.root,env=env,text=True,timeout=10).strip())
+            self.tmp=tempfile.TemporaryDirectory(prefix="ce-live-")
+            self.workspace=Path(self.tmp.name)
+            self.uri=(self.workspace / file.relative_to(self.root)).as_uri()
+            self.mode="hot-olean"
+            cmd=[str(binary),"--server"]
+            env["PATH"]=str(binary.parent)+":"+env["PATH"]
+        self.proc = subprocess.Popen(cmd,cwd=self.workspace,
                   env=env, stdin=subprocess.PIPE,stdout=subprocess.PIPE,
                   stderr=subprocess.PIPE,start_new_session=True)
         threading.Thread(target=self._listen, daemon=True).start()
         threading.Thread(target=self._log, daemon=True).start()
         try:
-            self._rpc("initialize",{"processId":os.getpid(), "rootUri":self.root.as_uri(),
+            self._rpc("initialize",{"processId":os.getpid(), "rootUri":self.workspace.as_uri(),
                       "capabilities":{"textDocument":{"publishDiagnostics":{"versionSupport":True}}},
                       "clientInfo":{"name":"LeanLive","version":"1"}} ,timeout)
             self._send(method="initialized",params={})
@@ -169,7 +197,7 @@ class LeanLive:
             state=("disconnected" if self.ended else "setup-failed" if fatal else
                    "checking" if not self.final else "no-report" if not self.seen else
                    "errors" if errors else "diagnostics-complete")
-            return dict(version=self.version,state=state,errors=len(errors),
+            return dict(version=self.version,state=state,errors=len(errors),mode=self.mode,
                         warnings=sum(d.get("severity")==2 for d in self.diags),
                         locations=[(d["range"]["start"]["line"]+1,
                            self._column(d["range"]["start"]),d["message"][:chars]) for d in errors[:limit]])
@@ -288,6 +316,12 @@ class LeanLive:
         return editor
 
     def close(self):
+        try:
+            self._stop()
+        finally:
+            if self.tmp: self.tmp.cleanup()
+
+    def _stop(self):
         if self.proc.poll() is not None: return
         try:
             self._rpc("shutdown",None,2)
