@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+import CriticalEmbedding.Coefficients.NativeVisibleRadialMomentGrids
 
 /-!
 # Two-Partition Band-0 ⊕ Band-1 Joint LLL Packet Selection (`Neon2TwoPartitionJointLLL`)
@@ -47,7 +47,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 7600000
 set_option synthInstance.maxHeartbeats 250000
 set_option synthInstance.maxSize 4096
 
@@ -110,7 +110,7 @@ private theorem active_grid_count_of_rooms {n : ℕ} {A Room : Type*} [Fintype R
     (active : ∀ a ∈ S, room a ∈ kept)
     (hs : ∀ a ∈ S, sheet a < sheets) (ha : ∀ a ∈ S, angle a < angles)
     (coord : Room → Fin n → ℝ) {radius : ℝ} (hr : 0 ≤ radius)
-    (near : ∀ a ∈ S, ∀ k, |coord (room a) k - (index a k : ℝ)| ≤ radius) :
+    (closeIndex : ∀ a ∈ S, ∀ k, |coord (room a) k - (index a k : ℝ)| ≤ radius) :
     (S.card : ℝ) ≤ ((rooms * sheets * angles : ℕ) : ℝ) * (2 * radius + 5) ^ n := by
   classical
   let tag (a : ↥S) : ↥kept × Fin sheets × Fin angles :=
@@ -120,13 +120,15 @@ private theorem active_grid_count_of_rooms {n : ℕ} {A Room : Type*} [Fintype R
     intro a b e
     apply Subtype.ext
     apply unique
+    have indexEq : index a.val = index b.val :=
+      congrArg (fun p : (↥kept × Fin sheets × Fin angles) × (Fin n → ℤ) => p.2) e
     exact Prod.ext (congrArg (fun p => p.1.1.val) e)
       (Prod.ext (congrArg (fun p => p.1.2.1.val) e)
-        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) (congrArg Prod.snd e)))
+        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) indexEq))
   let J := ↥kept × Fin sheets × Fin angles
   have counted := primary_grid_card_of_real_coordinate_bounds (Finset.univ : Finset ↥S)
     tag (fun a => index a.val) inj (fun a : J => coord a.1.val) hr
-    (fun a _ k => near a.val a.property k)
+    (fun a _ k => closeIndex a.val a.property k)
   have cap : Fintype.card J ≤ rooms * sheets * angles := by
     simpa [J, Nat.mul_assoc] using Nat.mul_le_mul_right angles (Nat.mul_le_mul_right sheets size)
   rw [Finset.card_univ, Fintype.card_coe] at counted
@@ -294,7 +296,8 @@ theorem enlarged_cluster_grid_count_any_halo
         rw [← dist_eq_norm, dist_comm]; exact hDist
       calc
         |((R a.1.val).center - center a) j|
-            ≤ ‖(R a.1.val).center - center a‖ := PiLp.norm_apply_le _ _
+            ≤ ‖(R a.1.val).center - center a‖ := by
+              simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le ((R a.1.val).center - center a) j
         _ ≤ 16 * w := hNorm
         _ = (step : ℝ) * (16 * w / (step : ℝ)) := by field_simp [step.property.ne'])
   have hRboxLe : (2 * (Rbox : ℝ) + 3) ^ n ≤ (2 * Rreal + 5) ^ n := by
@@ -308,7 +311,11 @@ theorem enlarged_cluster_grid_count_any_halo
       push_cast; ring
     rw [hEq]
     exact mul_le_mul_of_nonneg_left hRboxLe (Nat.cast_nonneg _)
-  exact hCount.trans (mul_le_mul_of_nonneg_right hRoomCast (by positivity))
+  have latticeNN : 0 ≤ (2 * (16 * w / (step : ℝ)) + 5) ^ n := by
+    have hstep := step.property
+    positivity
+  simpa only [K, Rreal, mul_assoc] using
+    hCount.trans (mul_le_mul_of_nonneg_right hRoomCast latticeNN)
 
 end ArbitraryHaloCount
 
@@ -336,14 +343,22 @@ theorem twoPartition_registered_radial_moment_subzones
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := owner₀)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) (Hh := H₁ (owner₁ xm)) site (owner₁ xm)
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
-    (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
-    (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := owner₁)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁)
+    (w₀ : ℝ) (bumps₀ : ReachedGaussianPartition.PhysicalBumps (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
+    (w₁ : ℝ) (bumps₁ : ReachedGaussianPartition.PhysicalBumps (H := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
     (step₀ step₁ : {s : ℝ // 0 < s})
     (degree₀ slots₀ sheets₀ : ℕ) (reserve₀ : ℝ≥0)
     (degree₁ slots₁ sheets₁ : ℕ) (reserve₁ : ℝ≥0)
@@ -354,17 +369,23 @@ theorem twoPartition_registered_radial_moment_subzones
     (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+    let grid₀ : ↥E₀.labels → Type := fun i =>
+      ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i =>
+      ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ i step₁
+    let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
+    let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
+    let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
+    let Bank₁ := Σ i : ↥E₁.labels, grid₁ i × Fin slots₁
     let Key := Bank₀ ⊕ Bank₁
-    let Θ : Key → Type _ := fun a => match a with
-      | .inl a => radialMomentBody (arity₀ a.1)
-      | .inr b => radialMomentBody (arity₁ b.1)
-    let μ : ∀ a : Key, Measure (Θ a) := fun a => match a with
-      | .inl a => radialMomentHaar (arity₀ a.1)
-      | .inr b => radialMomentHaar (arity₁ b.1)
+    let arityAt : Key → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+      (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+    let Θ : Key → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+    let μ : ∀ a : Key, Measure (Θ a) := fun a => radialMomentHaar (arityAt a).2
     let roomCap₀ := materialClusterRoomPrice (n := n) M L
     let roomBase₁ := Fintype.card L * physicalMaterialOverlap (n := n) M L
     let centers : Key → E n := Sum.elim
@@ -401,9 +422,9 @@ theorem twoPartition_registered_radial_moment_subzones
         ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 →
       ∃ (packets₀ : ∀ v : Sites₀, RadialFixedMomentPacket (arity₀ v.1) degree₀ slots₀)
         (packets₁ : ∀ v : Sites₁, RadialFixedMomentPacket (arity₁ v.1) degree₁ slots₁),
-        let draw : ∀ a : Key, Θ a := fun a => match a with
-          | .inl a => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2
-          | .inr b => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2
+        let draw : ∀ a : Key, Θ a := Sum.rec (motive := fun k => Θ k)
+          (fun a : Bank₀ => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2)
+          (fun b : Bank₁ => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2)
         (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) ordinary) ∧
         (∀ (s : Fin 4 → Fin 3) (l : Fin 4 → Key), (some s, l) ∈ registeredClusterTests zone →
           let e : QuarticStratumTest Key := (some s, l)
@@ -417,15 +438,15 @@ theorem twoPartition_registered_radial_moment_subzones
             mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
   classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key Θ μ roomCap₀ roomBase₁ centers owner reserve
+  intro grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner reserve
     origin halo haloNN haloSmall₀ parent zone hSub bound₀ bound₁ cap basis rows ratio freq wave fast
     ordinary mixed one two freqMeas ordPaid mixedPaid numeric
   have hResPos : 0 < reserve := lt_min pos₀ pos₁
   choose U₀ lower₀ correct₀ using strata₀
   choose U₁ lower₁ correct₁ using strata₁
-  let windows : ∀ a : Key, Set (Θ a) := fun a => match a with
-    | .inl a => U₀ a.1 a.2.2
-    | .inr b => U₁ b.1 b.2.2
+  let windows : ∀ a : Key, Set (Θ a) := Sum.rec (motive := fun k => Set (Θ k))
+    (fun a : Bank₀ => U₀ a.1 a.2.2)
+    (fun b : Bank₁ => U₁ b.1 b.2.2)
   have hWinOpen (a : Key) : IsOpen (windows a) := by
     cases a with
     | inl a => exact (lower₀ a.1 a.2.2).1
@@ -434,34 +455,25 @@ theorem twoPartition_registered_radial_moment_subzones
     cases a with
     | inl a =>
       have h0 : (reserve₀ : ℝ≥0∞) ≤ μ (.inl a) (windows (.inl a)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (lower₀ a.1 a.2.2).2
+        simpa only [ENNReal.ofReal_coe_nnreal] using! (lower₀ a.1 a.2.2).2
       exact (ENNReal.coe_le_coe.mpr (min_le_left reserve₀ reserve₁)).trans h0
     | inr b =>
       have h1 : (reserve₁ : ℝ≥0∞) ≤ μ (.inr b) (windows (.inr b)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (lower₁ b.1 b.2.2).2
+        simpa only [ENNReal.ofReal_coe_nnreal] using! (lower₁ b.1 b.2.2).2
       exact (ENNReal.coe_le_coe.mpr (min_le_right reserve₀ reserve₁)).trans h1
   have hPosMass (a : Key) : 0 < μ a (windows a) :=
     (show (0 : ℝ≥0∞) < reserve by exact_mod_cast hResPos).trans_le (hFloor a)
   letI (a : Key) : IsFiniteMeasure (μ a) := by
-    cases a with
-    | inl a =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₀ a.1 j)))).1
-    | inr b =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₁ b.1 j)))).1
+    letI (k : ℕ) : (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+      nativeMark_volume_haar k
+    letI (j : Fin (arityAt a).1) :
+        (nativeRadialLaw (volume : Measure (NativeMarkSource 96 ((arityAt a).2 j)))).IsAddHaarMeasure :=
+      nativeRadialLaw_haar _
+    exact (compactMaterialHaar_spec _ _ (radial_moment_body_geometry (arityAt a).2).1).1
   let law (a : Key) : Measure ↥(windows a) :=
-    samplingProbability ((μ a).comap ((↑) : windows a → Θ a))
-  letI (a : Key) : IsProbabilityMeasure (law a) := by
-    cases a with
-    | inl a =>
-      exact radialMomentStratumLaw_probability (arity₀ a.1) (U₀ a.1 a.2.2)
-        (hWinOpen (.inl a)) (hPosMass (.inl a))
-    | inr b =>
-      exact radialMomentStratumLaw_probability (arity₁ b.1) (U₁ b.1 b.2.2)
-        (hWinOpen (.inr b)) (hPosMass (.inr b))
+    radialMomentStratumLaw (arityAt a).2 (windows a)
+  letI (a : Key) : IsProbabilityMeasure (law a) :=
+    radialMomentStratumLaw_probability (arityAt a).2 (windows a) (hWinOpen a) (hPosMass a)
   have hCapBound (a : Key) : (parent a).card ≤ cap := by
     let z₀ : Finset Bank₀ := Finset.univ.filter fun b => Sum.inl b ∈ parent a
     let z₁ : Finset Bank₁ := Finset.univ.filter fun b => Sum.inr b ∈ parent a
@@ -485,7 +497,9 @@ theorem twoPartition_registered_radial_moment_subzones
         ext b
         simp [z₀, parent, centers, owner]
       rw [hz0Eq]
-      exact E₀.enlarged_cluster_grid_count R₀ w₀ bumps₀ widths₀ sheets₀ slots₀ sheetBound₀
+      exact ReachedGaussianPartition.enlarged_cluster_grid_count (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ w₀ bumps₀ widths₀ sheets₀ slots₀ sheetBound₀
         step₀ (origin a) halo haloNN haloSmall₀
     have hCard1 : (z₁.card : ℝ) ≤ bound₁ := by
       have hz1Eq : z₁ = Finset.univ.filter (fun b : Bank₁ =>
@@ -493,7 +507,9 @@ theorem twoPartition_registered_radial_moment_subzones
         ext b
         simp [z₁, parent, centers, owner]
       rw [hz1Eq]
-      exact enlarged_cluster_grid_count_any_halo R₁ E₁ w₁ bumps₁ widths₁ sheets₁ slots₁ sheetBound₁
+      exact enlarged_cluster_grid_count_any_halo (Hh := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (laws := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (bodies := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ w₁ bumps₁ widths₁ sheets₁ slots₁ sheetBound₁
         step₁ (origin a) halo haloNN
     apply (Nat.cast_le (α := ℝ)).mp
     calc
@@ -568,14 +584,22 @@ theorem twoPartition_registered_visible_radial_moment_grids
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := owner₀)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) (Hh := H₁ (owner₁ xm)) site (owner₁ xm)
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
-    (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
-    (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := owner₁)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁)
+    (w₀ : ℝ) (bumps₀ : ReachedGaussianPartition.PhysicalBumps (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
+    (w₁ : ℝ) (bumps₁ : ReachedGaussianPartition.PhysicalBumps (H := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
     (step₀ step₁ : {s : ℝ // 0 < s})
     (degree₀ slots₀ sheets₀ : ℕ) (reserve₀ : ℝ≥0)
     (degree₁ slots₁ sheets₁ : ℕ) (reserve₁ : ℝ≥0)
@@ -586,17 +610,23 @@ theorem twoPartition_registered_visible_radial_moment_grids
     (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+    let grid₀ : ↥E₀.labels → Type := fun i =>
+      ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i =>
+      ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ i step₁
+    let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
+    let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
+    let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
+    let Bank₁ := Σ i : ↥E₁.labels, grid₁ i × Fin slots₁
     let Key := Bank₀ ⊕ Bank₁
-    let Θ : Key → Type _ := fun a => match a with
-      | .inl a => radialMomentBody (arity₀ a.1)
-      | .inr b => radialMomentBody (arity₁ b.1)
-    let μ : ∀ a : Key, Measure (Θ a) := fun a => match a with
-      | .inl a => radialMomentHaar (arity₀ a.1)
-      | .inr b => radialMomentHaar (arity₁ b.1)
+    let arityAt : Key → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+      (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+    let Θ : Key → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+    let μ : ∀ a : Key, Measure (Θ a) := fun a => radialMomentHaar (arityAt a).2
     let roomCap₀ := materialClusterRoomPrice (n := n) M L
     let roomBase₁ := Fintype.card L * physicalMaterialOverlap (n := n) M L
     let centers : Key → E n := Sum.elim
@@ -634,9 +664,9 @@ theorem twoPartition_registered_visible_radial_moment_grids
         ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 →
       ∃ (packets₀ : ∀ v : Sites₀, RadialFixedMomentPacket (arity₀ v.1) degree₀ slots₀)
         (packets₁ : ∀ v : Sites₁, RadialFixedMomentPacket (arity₁ v.1) degree₁ slots₁),
-        let draw : ∀ a : Key, Θ a := fun a => match a with
-          | .inl a => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2
-          | .inr b => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2
+        let draw : ∀ a : Key, Θ a := Sum.rec (motive := fun k => Θ k)
+          (fun a : Bank₀ => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2)
+          (fun b : Bank₁ => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2)
         (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) ordinary) ∧
         (∀ (s : Fin 4 → Fin 3) (l : Fin 4 → Key), (some s, l) ∈ registeredClusterTests zone →
           let e : QuarticStratumTest Key := (some s, l)
@@ -650,7 +680,7 @@ theorem twoPartition_registered_visible_radial_moment_grids
             mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
   classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key Θ μ roomCap₀ roomBase₁ centers owner window reserve
+  intro grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner window reserve
     halo haloNN haloSmall₀ zone
   let origin (a : Key) (l : L) : E n := site.chart l ((site.chart (owner a)).symm (centers a))
   exact twoPartition_registered_radial_moment_subzones R₀ E₀ R₁ E₁

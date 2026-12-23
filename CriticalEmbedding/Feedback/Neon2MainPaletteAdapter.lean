@@ -30,7 +30,7 @@ set_option maxHeartbeats 400000
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Metric Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
+open Set Function Metric Manifold IsManifold Bundle MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
@@ -41,6 +41,8 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
@@ -92,7 +94,7 @@ theorem band1EnlargedHaloFactor_nonneg (n : ℕ) {A_cmp : ℝ} (hA : 0 ≤ A_cmp
 
 /-- Pre-state `ℝ≥0` Band-0 enlarged palette coefficient uniformly bounding `G₀`, `G₁`, and `G₂`. -/
 def band0EnlargedPaletteCoeff (M : Type uM) (L : Type uL)
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     (A_cmp : ℝ) (hA : 0 ≤ A_cmp) (sheets angles : ℕ) : ℝ≥0 :=
   ⟨((materialClusterRoomPriceAt (n := n) M L (band0EnlargedHaloWidthFactor A_cmp) * sheets * angles : ℕ) : ℝ) *
       (2 * band0EnlargedHaloStepFactor n A_cmp + 5) ^ n,
@@ -100,7 +102,7 @@ def band0EnlargedPaletteCoeff (M : Type uM) (L : Type uL)
 
 /-- Pre-state `ℝ≥0` Band-1 enlarged palette coefficient bounding `G₂` Band-1 (`P` & `R`). -/
 def band1EnlargedPaletteCoeff (M : Type uM) (L : Type uL)
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     (A_cmp : ℝ) (hA : 0 ≤ A_cmp) (sheets angles : ℕ) : ℝ≥0 :=
   ⟨((materialClusterRoomPriceAt (n := n) M L (band1EnlargedHaloFactor n A_cmp) * sheets * angles : ℕ) : ℝ) *
       (2 * band1EnlargedHaloFactor n A_cmp + 5) ^ n,
@@ -455,7 +457,9 @@ theorem stage0_roomPaletteBound_enlarged
     linarith only [h1, h2]
   let halo0 := Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
     A_cmp * (2 * Real.sqrt (n : ℝ) * (coarse : ℝ))
-  have hHalo0NN : 0 ≤ halo0 := by dsimp only [halo0]; positivity
+  have hHalo0NN : 0 ≤ halo0 := by
+    have hc : 0 < (coarse : ℝ) := coarse.property
+    dsimp only [halo0]; positivity
   have hHalo0Le : halo0 ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
       A_cmp * ((2 * A_cmp * (A_cmp + 1) + 2) *
         ((twoBandHarmCoeff n A_cmp : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β))) := by
@@ -562,7 +566,9 @@ theorem stage1_roomPaletteBound_enlarged
     A_cmp * ((2 * A_cmp + 2) * R_eff)
   have hR_effNN : 0 ≤ R_eff :=
     mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le _)
-  have hHalo1NN : 0 ≤ halo1 := by dsimp only [halo1]; positivity
+  have hHalo1NN : 0 ≤ halo1 := by
+    have hc : 0 < (coarse : ℝ) := coarse.property
+    dsimp only [halo1]; positivity
   have hHalo1Le : halo1 ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
       A_cmp * ((2 * A_cmp * (A_cmp + 1) + 2) * R_eff) := by
     have hc : 2 * A_cmp + 2 ≤ 2 * A_cmp * (A_cmp + 1) + 2 := by nlinarith only [hA]
@@ -708,6 +714,7 @@ theorem stage2_roomPaletteBound_enlarged
   let haloP := Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / site.amplitude ^ par.β)) +
     A_cmp * ((2 * A_cmp + 2) * Real.sqrt (n : ℝ) * (coarse : ℝ))
   have hHaloUNN : 0 ≤ haloU := by
+    have hc : 0 < (coarse : ℝ) := coarse.property
     have h1 : 0 ≤ R_eff := mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le _)
     dsimp only [haloU]; positivity
   refine roomPaletteBound_of_union G₂ coverXP _ _ _ _ hCsum hLU hLU fun x => ?_
