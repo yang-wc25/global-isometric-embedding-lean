@@ -46,10 +46,6 @@ set_option synthInstance.maxHeartbeats 160000
 set_option profiler true
 set_option profiler.threshold 500
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-@[reducible] private local instance rmhChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
-  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
-@[reducible] private local instance rmhChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
-  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
 open Set Function Filter Metric MeasureTheory Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -79,6 +75,11 @@ open CriticalEmbedding.Feedback.Neon2MainRoomMarkPath
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
 
 local notation "Pos" => {s : ℝ // 0 < s}
+
+@[reducible] private local instance rmhChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance rmhChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
 private lemma iteratedFDeriv_comp_clm_right_at
     {E₁ E₂ F : Type*}
@@ -1751,12 +1752,13 @@ theorem exists_room_sourceProjection_price
       (Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u) =
         let v := (Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u
         ((eU v.1.1, v.1.2), v.2) := by
-    simp only [eSlot, Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.prodCongr_apply,
-      Equiv.refl_apply, Prod.map_apply]
+    dsimp only [eSlot]
+    rw [Equiv.trans_apply, Equiv.trans_apply, Equiv.symm_apply_apply]
+    rfl
   have hRowEq (u : Ufs) (a : Fin (criticalDim n)) : rowsU (eU u) a = rowsFs u a := by
     funext q; dsimp only [rowsU, rowsFs, eU]; rfl
   have hGradeEq (u : Ufs) : gradeU (eU u) = gradeFs u := by
-    dsimp only [gradeU, gradeFs, positiveGrade, eU, Equiv.prodCongr_apply, Prod.map_apply,
+    simp only [gradeU, gradeFs, positiveGrade, eU, Equiv.prodCongr_apply, Prod.map_apply,
       finCongr_apply, Fin.val_cast]
     omega
   have hShiftEq (u : Ufs) : shiftU (eU u) = shiftFs u := rfl
@@ -1772,9 +1774,11 @@ theorem exists_room_sourceProjection_price
       (nativeSlotPowers (J := Uidx) capD Q_ord)
       (fun u => by
         rw [hPow]
-        change ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u)).2 =
-          ((Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u).2
-        rw [hSlotSymm u])
+        funext l
+        change frozenPower ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u)) l =
+          frozenPower ((Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u) l
+        rw [hSlotSymm u]
+        rfl)
       1 1 M_ξ M_H c_pd M_H M_c_box hc site i ((d : ℝ) / buf p, p) mFlat
       (by rw [markParamToPolynomialMark_polynomialMarkToParam, hMark, hBuf]; rfl)
       (by rw [markParamToPolynomialMark_polynomialMarkToParam, hMark, hBuf]; rfl)
