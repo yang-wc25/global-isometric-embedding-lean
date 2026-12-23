@@ -204,7 +204,7 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo ≤ hi} {radius : OldLine n → M × ℝ → ℝ}
   {B : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
-  {μ : ChartSpace → UnitMark}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
 
 local notation "Groups" => Fin (n / (17 * 96))
@@ -246,16 +246,22 @@ private theorem coreLeftTensorEnergy_mk (x : M) (v : Old x) :
 
 section CoreLeftProgram
 
-variable {q : Parameter} {a : ChartSpace} {ha : (q, a) ∈ P.rawSource}
-  {imm : ∀ x, Injective (mfderiv IM 𝓘(ℝ, Amb) f x)}
-  {onto : Surjective (Cmp P q a ha imm)} {τ : (Cmp P q a ha imm).ker}
-  {plane : Submodule ℝ (Model →L[ℝ] ℝ)} {pivot : Fin (finrank ℝ (Model →L[ℝ] ℝ))} {sign : ℝ}
-  {F : RegularSignedGroupFamily (X := Model →L[ℝ] ℝ) (E := Fin (n - 1) → ℝ) (J := Label)
-    (materialCubicHeld (P.cubicOperator b (SiteAt P q a))) (Cmp P q a ha imm) onto τ sign plane
-    (Submodule.span ℝ (Set.range (P.cubicBeta (SiteAt P q a)))) (originalMaterialPivot pivot)
-    (P.cubicBeta (SiteAt P q a)) (P.cubicMask (SiteAt P q a)) n}
+variable {q : (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)}
+  {a : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))}
+  {ha : (q, a) ∈ P.rawSource}
+  {imm : ∀ x, Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)}
+  {onto : Surjective (P.cubicCompression b q (a, (P.rawRead (q, a)).2) (P.within_support (materialRawDecode (n := n) q, a) ha) imm)}
+  {τ : (P.cubicCompression b q (a, (P.rawRead (q, a)).2) (P.within_support (materialRawDecode (n := n) q, a) ha) imm).ker}
+  {plane : Submodule ℝ (CriticalEmbedding.E n →L[ℝ] ℝ)}
+  {pivot : Fin (finrank ℝ (CriticalEmbedding.E n →L[ℝ] ℝ))} {sign : ℝ}
+  {F : RegularSignedGroupFamily (X := CriticalEmbedding.E n →L[ℝ] ℝ) (E := Fin (n - 1) → ℝ) (J := Fin (4*n))
+    (materialCubicHeld (P.cubicOperator b (a, (P.rawRead (q, a)).2)))
+    (P.cubicCompression b q (a, (P.rawRead (q, a)).2) (P.within_support (materialRawDecode (n := n) q, a) ha) imm)
+    onto τ sign plane
+    (Submodule.span ℝ (Set.range (P.cubicBeta (a, (P.rawRead (q, a)).2)))) (originalMaterialPivot pivot)
+    (P.cubicBeta (a, (P.rawRead (q, a)).2)) (P.cubicMask (a, (P.rawRead (q, a)).2)) n}
 
-local notation "Zcore" => ((Parameter × ChartSpace) × CubicKernelCoordinates (Cmp P q a ha imm).ker)
+local notation "Zcore" => ((Parameter × ChartSpace) × CubicKernelCoordinates (P.cubicCompression b q (a, (P.rawRead (q, a)).2) (P.within_support (materialRawDecode (n := n) q, a) ha) imm).ker)
 variable {b P}
 
 section CoreLeftValues
