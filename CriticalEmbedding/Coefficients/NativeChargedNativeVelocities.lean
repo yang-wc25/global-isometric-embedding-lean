@@ -70,30 +70,6 @@ variable {L : Type*} [Fintype L] {h : ℕ}
   (R : ∀ x:M,OriginalSpatialSiteRoom (h:=h) site (owner x) tensor metric (law (owner x)) (body (owner x)) r x)
   (E₀ : ReachedGaussianPartition R)
 
-private lemma originalSiteLatticeWeight_realField_apply {I₁ : Type*} [Fintype I₁] {angle : I₁ → Type*}
-    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
-    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
-    (prim : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
-    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
-    (a : Fin (originalSiteLatticeWeight atoms prim waves).count) :
-    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
-    let enum : Fin (originalSiteLatticeWeight atoms prim waves).count ≃ layout := (Fintype.equivFin layout).symm
-    (originalSiteLatticeWeight atoms prim waves).realField a =
-      ((atoms (enum a).1.1 (enum a).1.2).positions (prim (enum a).1.1 (enum a).1.2)).realPosition (enum a).2.2 :=
-  rfl
-
-private lemma originalSiteLatticeWeight_imagField_apply {I₁ : Type*} [Fintype I₁] {angle : I₁ → Type*}
-    [∀ i, MeasurableSpace (angle i)] {law₁ : ∀ i, Measure (angle i)} {points : I₁ → ℕ}
-    (atoms : ∀ i, Fin (points i) → OriginalAngularAtoms (law₁ i))
-    (prim : ∀ i, Fin (points i) → GlobalSamplingPrimary (angle i) n M)
-    (waves : (Σ j : (Σ i : I₁, Fin (points i)), Fin (atoms j.1 j.2).count) → ℝ)
-    (a : Fin (originalSiteLatticeWeight atoms prim waves).count) :
-    let layout := Σ j : (Σ i : I₁, Fin (points i)), Fin 1 × Fin (atoms j.1 j.2).count
-    let enum : Fin (originalSiteLatticeWeight atoms prim waves).count ≃ layout := (Fintype.equivFin layout).symm
-    (originalSiteLatticeWeight atoms prim waves).imagField a =
-      ((atoms (enum a).1.1 (enum a).1.2).positions (prim (enum a).1.1 (enum a).1.2)).imagPosition (enum a).2.2 :=
-  rfl
-
 /-- The same support register and both native velocity operators of each elected
 physical letter. Each price retains its original positive angular weight and
 spatial density. The phases outside the registered primary letters are free. -/
@@ -145,17 +121,40 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_
   have inj : Injective (fun a : Fin U.weight.count => (room a, (pick a).1.val, (enum a).2.2.val, -(pick a).2.val)) :=
     (gaussian_site_register_injective (fun i : ↥E₀.labels => (R i.val).packet.count)
       sites (fun i l => (atoms i l).count)).comp enum.injective
-  exact E₀.charged_sitewise_native_velocities_abstract R order p N sheets angles C par band
+  have hPick : ∀ a : Fin U.weight.count,
+      pick a = (Fintype.equivFin (E₀.chargedGridIndex R (enum a).1.1 step)).symm (enum a).1.2 := fun _ => rfl
+  have hPrim : ∀ a : Fin U.weight.count,
+      prim (enum a).1.1 (enum a).1.2 = E₀.chargedBandPrimary R order p C par band (enum a).1.1 (pick a).1
+        (Real.sqrt (site.amplitude ^ x)) (((step : ℝ) / Real.sqrt (site.amplitude ^ x)) ^ n)
+        (physicalLatticeSite (step : ℝ) (pick a).2.val) :=
+    fun a => E₀.chargedGridPrimary_eq R order p C par band (enum a).1.1 (d : ℝ) step (enum a).1.2 (pick a) (hPick a)
+  have hRoomData : ∀ a : Fin U.weight.count, E₀.chargedGridRoom R order step atoms a = (enum a).1.1 := fun a => by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    refine congrArg (fun nd : layout => nd.1.1) ?_
+    rfl
+  have hLabel : ∀ a : Fin U.weight.count, U.label a = Finsupp.single (Sum.inl a.val) 1 := fun _ => rfl
+  have hReal : ∀ a : Fin U.weight.count, U.weight.realField a = siteRealAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_realField_eq_siteRealAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteRealAt atoms prim) ?_)
+    rfl
+  have hImag : ∀ a : Fin U.weight.count, U.weight.imagField a = siteImagAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_imagField_eq_siteImagAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteImagAt atoms prim) ?_)
+    rfl
+  have hPhase : ∀ a : Fin U.weight.count,
+      E₀.chargedGridPhaseData R order step (d : ℝ) atoms a =
+        E₀.chargedGridPhaseAt R order step (d : ℝ) atoms (enum a) := fun a => by
+    unfold ReachedGaussianPartition.chargedGridPhaseData
+    refine congrArg (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms) ?_
+    rfl
+  have hwReg : ∀ a : Fin U.weight.count,
+      chargedWaveRegister U.weight.count d later (.inl a.val) = (Real.sqrt (site.amplitude ^ x)) ^ 2 :=
+    fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte]; rfl
+  exact E₀.charged_sitewise_native_velocities_of_node R order p N sheets angles C par band
     small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted atoms
-    angleBound other (chargedWaveRegister U.weight.count d later) U room (fun a => (enum a).1.2) pick
-    (fun a => (enum a).2.2) (E₀.chargedGridPhaseData R order step d atoms)
-    (E₀.chargedGridRoom R order step atoms) (fun _ => rfl) inj (fun _ => rfl)
-    (fun a => originalSiteLatticeWeight_realField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-    (fun a => originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-    (fun a => by
-      rw [originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a]
-      exact ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (enum a).2.2)
-    (fun _ => rfl) (fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte])
+    angleBound other (chargedWaveRegister U.weight.count d later) prim U enum pick hPick hPrim
+    (E₀.chargedGridPhaseData R order step d atoms)
+    (E₀.chargedGridRoom R order step atoms) hRoomData inj hLabel hReal hImag hPhase hwReg
 
 theorem ReachedGaussianPartition.charged_sitewise_native_velocities_on_buffer [DecidableEq L]
     (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
@@ -203,18 +202,41 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_on_buffer [D
   have inj : Injective (fun a : Fin U.weight.count => (room a, (pick a).1.val, (enum a).2.2.val, -(pick a).2.val)) :=
     (gaussian_site_register_injective (fun i : ↥E₀.labels => (R i.val).packet.count)
       sites (fun i l => (atoms i l).count)).comp enum.injective
+  have hPick : ∀ a : Fin U.weight.count,
+      pick a = (Fintype.equivFin (E₀.chargedGridIndex R (enum a).1.1 step)).symm (enum a).1.2 := fun _ => rfl
+  have hPrim : ∀ a : Fin U.weight.count,
+      prim (enum a).1.1 (enum a).1.2 = E₀.chargedBandPrimary R order p C par band (enum a).1.1 (pick a).1
+        (Real.sqrt (site.amplitude ^ x)) (((step : ℝ) / Real.sqrt (site.amplitude ^ x)) ^ n)
+        (physicalLatticeSite (step : ℝ) (pick a).2.val) :=
+    fun a => E₀.chargedGridPrimary_eq R order p C par band (enum a).1.1 (d : ℝ) step (enum a).1.2 (pick a) (hPick a)
+  have hRoomData : ∀ a : Fin U.weight.count, E₀.chargedGridRoom R order step atoms a = (enum a).1.1 := fun a => by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    refine congrArg (fun nd : layout => nd.1.1) ?_
+    rfl
+  have hLabel : ∀ a : Fin U.weight.count, U.label a = Finsupp.single (Sum.inl a.val) 1 := fun _ => rfl
+  have hReal : ∀ a : Fin U.weight.count, U.weight.realField a = siteRealAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_realField_eq_siteRealAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteRealAt atoms prim) ?_)
+    rfl
+  have hImag : ∀ a : Fin U.weight.count, U.weight.imagField a = siteImagAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_imagField_eq_siteImagAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteImagAt atoms prim) ?_)
+    rfl
+  have hPhase : ∀ a : Fin U.weight.count,
+      E₀.chargedGridPhaseData R order step (d : ℝ) atoms a =
+        E₀.chargedGridPhaseAt R order step (d : ℝ) atoms (enum a) := fun a => by
+    unfold ReachedGaussianPartition.chargedGridPhaseData
+    refine congrArg (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms) ?_
+    rfl
+  have hwReg : ∀ a : Fin U.weight.count,
+      chargedWaveRegister U.weight.count d later (.inl a.val) = (Real.sqrt (site.amplitude ^ x)) ^ 2 :=
+    fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte]; rfl
   obtain ⟨cover, countEq, lossEq, src, hBuf, _, rows⟩ :=
-    E₀.charged_sitewise_native_velocities_abstract R order p N sheets angles C par band
+    E₀.charged_sitewise_native_velocities_of_node R order p N sheets angles C par band
       small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted atoms
-      angleBound other (chargedWaveRegister U.weight.count d later) U room (fun a => (enum a).1.2) pick
-      (fun a => (enum a).2.2) (E₀.chargedGridPhaseData R order step d atoms)
-      (E₀.chargedGridRoom R order step atoms) (fun _ => rfl) inj (fun _ => rfl)
-      (fun a => originalSiteLatticeWeight_realField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => by
-        rw [originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a]
-        exact ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (enum a).2.2)
-      (fun _ => rfl) (fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte])
+      angleBound other (chargedWaveRegister U.weight.count d later) prim U enum pick hPick hPrim
+      (E₀.chargedGridPhaseData R order step d atoms)
+      (E₀.chargedGridRoom R order step atoms) hRoomData inj hLabel hReal hImag hPhase hwReg
   exact ⟨cover, countEq, lossEq, src, hBuf, rows⟩
 
 theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_mark [DecidableEq L]
@@ -263,18 +285,41 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_mark [D
   have inj : Injective (fun a : Fin U.weight.count => (room a, (pick a).1.val, (enum a).2.2.val, -(pick a).2.val)) :=
     (gaussian_site_register_injective (fun i : ↥E₀.labels => (R i.val).packet.count)
       sites (fun i l => (atoms i l).count)).comp enum.injective
+  have hPick : ∀ a : Fin U.weight.count,
+      pick a = (Fintype.equivFin (E₀.chargedGridIndex R (enum a).1.1 step)).symm (enum a).1.2 := fun _ => rfl
+  have hPrim : ∀ a : Fin U.weight.count,
+      prim (enum a).1.1 (enum a).1.2 = E₀.chargedBandPrimary R order p C par band (enum a).1.1 (pick a).1
+        (Real.sqrt (site.amplitude ^ x)) (((step : ℝ) / Real.sqrt (site.amplitude ^ x)) ^ n)
+        (physicalLatticeSite (step : ℝ) (pick a).2.val) :=
+    fun a => E₀.chargedGridPrimary_eq R order p C par band (enum a).1.1 (d : ℝ) step (enum a).1.2 (pick a) (hPick a)
+  have hRoomData : ∀ a : Fin U.weight.count, E₀.chargedGridRoom R order step atoms a = (enum a).1.1 := fun a => by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    refine congrArg (fun nd : layout => nd.1.1) ?_
+    rfl
+  have hLabel : ∀ a : Fin U.weight.count, U.label a = Finsupp.single (Sum.inl a.val) 1 := fun _ => rfl
+  have hReal : ∀ a : Fin U.weight.count, U.weight.realField a = siteRealAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_realField_eq_siteRealAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteRealAt atoms prim) ?_)
+    rfl
+  have hImag : ∀ a : Fin U.weight.count, U.weight.imagField a = siteImagAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_imagField_eq_siteImagAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteImagAt atoms prim) ?_)
+    rfl
+  have hPhase : ∀ a : Fin U.weight.count,
+      E₀.chargedGridPhaseData R order step (d : ℝ) atoms a =
+        E₀.chargedGridPhaseAt R order step (d : ℝ) atoms (enum a) := fun a => by
+    unfold ReachedGaussianPartition.chargedGridPhaseData
+    refine congrArg (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms) ?_
+    rfl
+  have hwReg : ∀ a : Fin U.weight.count,
+      chargedWaveRegister U.weight.count d later (.inl a.val) = (Real.sqrt (site.amplitude ^ x)) ^ 2 :=
+    fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte]; rfl
   obtain ⟨cover, hc, hl, src, geometry, _, prices⟩ :=
-    E₀.charged_sitewise_native_velocities_abstract R order p N sheets angles C par band
+    E₀.charged_sitewise_native_velocities_of_node R order p N sheets angles C par band
       small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted atoms
-      angleBound other (chargedWaveRegister U.weight.count d later) U room (fun a => (enum a).1.2) pick
-      (fun a => (enum a).2.2) (E₀.chargedGridPhaseData R order step d atoms)
-      (E₀.chargedGridRoom R order step atoms) (fun _ => rfl) inj (fun _ => rfl)
-      (fun a => originalSiteLatticeWeight_realField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => by
-        rw [originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a]
-        exact ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (enum a).2.2)
-      (fun _ => rfl) (fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte])
+      angleBound other (chargedWaveRegister U.weight.count d later) prim U enum pick hPick hPrim
+      (E₀.chargedGridPhaseData R order step d atoms)
+      (E₀.chargedGridRoom R order step atoms) hRoomData inj hLabel hReal hImag hPhase hwReg
   exact ⟨cover, hc, hl, src, geometry.1, prices⟩
 
 theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_waves [DecidableEq L]
@@ -321,21 +366,41 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_with_waves [
   have inj : Injective (fun a : Fin U.weight.count => (room a, (pick a).1.val, (enum a).2.2.val, -(pick a).2.val)) :=
     (gaussian_site_register_injective (fun i : ↥E₀.labels => (R i.val).packet.count)
       sites (fun i l => (atoms i l).count)).comp enum.injective
+  have hPick : ∀ a : Fin U.weight.count,
+      pick a = (Fintype.equivFin (E₀.chargedGridIndex R (enum a).1.1 step)).symm (enum a).1.2 := fun _ => rfl
+  have hPrim : ∀ a : Fin U.weight.count,
+      prim (enum a).1.1 (enum a).1.2 = E₀.chargedBandPrimary R order p C par band (enum a).1.1 (pick a).1
+        (Real.sqrt (site.amplitude ^ x)) (((step : ℝ) / Real.sqrt (site.amplitude ^ x)) ^ n)
+        (physicalLatticeSite (step : ℝ) (pick a).2.val) :=
+    fun a => E₀.chargedGridPrimary_eq R order p C par band (enum a).1.1 (d : ℝ) step (enum a).1.2 (pick a) (hPick a)
+  have hRoomData : ∀ a : Fin U.weight.count, E₀.chargedGridRoom R order step atoms a = (enum a).1.1 := fun a => by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    refine congrArg (fun nd : layout => nd.1.1) ?_
+    rfl
+  have hLabel : ∀ a : Fin U.weight.count, U.label a = Finsupp.single (Sum.inl a.val) 1 := fun _ => rfl
+  have hReal : ∀ a : Fin U.weight.count, U.weight.realField a = siteRealAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_realField_eq_siteRealAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteRealAt atoms prim) ?_)
+    rfl
+  have hImag : ∀ a : Fin U.weight.count, U.weight.imagField a = siteImagAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_imagField_eq_siteImagAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteImagAt atoms prim) ?_)
+    rfl
+  have hPhase : ∀ a : Fin U.weight.count,
+      E₀.chargedGridPhaseData R order step (d : ℝ) atoms a =
+        E₀.chargedGridPhaseAt R order step (d : ℝ) atoms (enum a) := fun a => by
+    unfold ReachedGaussianPartition.chargedGridPhaseData
+    refine congrArg (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms) ?_
+    rfl
+  have hwReg : ∀ a : Fin U.weight.count,
+      chargedWaveRegister U.weight.count d later (.inl a.val) = (Real.sqrt (site.amplitude ^ x)) ^ 2 :=
+    fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte]; rfl
   obtain ⟨cover, hc, hl, src, _, _, vel⟩ :=
-    E₀.charged_sitewise_native_velocities_abstract R order p N sheets angles C par band
+    E₀.charged_sitewise_native_velocities_of_node R order p N sheets angles C par band
       small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted atoms
-      angleBound other (chargedWaveRegister U.weight.count d later) U room (fun a => (enum a).1.2) pick
-      (fun a => (enum a).2.2)
-      (fun a => ⟨owner (room a).val, center a,
-        (((E₀.gaussian R order (room a)).menu (pick a).1).mark ((atoms (room a) (enum a).1.2).point (enum a).2.2)
-          ((d : ℝ), center a)).frequency⟩)
-      room (fun _ => rfl) inj (fun _ => rfl)
-      (fun a => originalSiteLatticeWeight_realField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => by
-        rw [originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a]
-        exact ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (enum a).2.2)
-      (fun _ => rfl) (fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte])
+      angleBound other (chargedWaveRegister U.weight.count d later) prim U enum pick hPick hPrim
+      (E₀.chargedGridPhaseData R order step d atoms)
+      (E₀.chargedGridRoom R order step atoms) hRoomData inj hLabel hReal hImag hPhase hwReg
   exact ⟨cover, hc, hl, src, vel⟩
 
 /-- The same support register and both native velocity operators of each elected
@@ -385,21 +450,38 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities [DecidableEq
   have inj : Injective (fun a : Fin U.weight.count => (room a, (pick a).1.val, (enum a).2.2.val, -(pick a).2.val)) :=
     (gaussian_site_register_injective (fun i : ↥E₀.labels => (R i.val).packet.count)
       sites (fun i l => (atoms i l).count)).comp enum.injective
+  have hPick : ∀ a : Fin U.weight.count,
+      pick a = (Fintype.equivFin (E₀.chargedGridIndex R (enum a).1.1 step)).symm (enum a).1.2 := fun _ => rfl
+  have hPrim : ∀ a : Fin U.weight.count,
+      prim (enum a).1.1 (enum a).1.2 = E₀.chargedBandPrimary R order p C par band (enum a).1.1 (pick a).1
+        (Real.sqrt (site.amplitude ^ x)) (((step : ℝ) / Real.sqrt (site.amplitude ^ x)) ^ n)
+        (physicalLatticeSite (step : ℝ) (pick a).2.val) :=
+    fun a => E₀.chargedGridPrimary_eq R order p C par band (enum a).1.1 (d : ℝ) step (enum a).1.2 (pick a) (hPick a)
+  have hRoomData : ∀ a : Fin U.weight.count, E₀.chargedGridRoom R order step atoms a = (enum a).1.1 := fun a => by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    refine congrArg (fun nd : layout => nd.1.1) ?_
+    rfl
+  have hLabel : ∀ a : Fin U.weight.count, U.label a = Finsupp.single (Sum.inl a.val) 1 := fun _ => rfl
+  have hReal : ∀ a : Fin U.weight.count, U.weight.realField a = siteRealAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_realField_eq_siteRealAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteRealAt atoms prim) ?_)
+    rfl
+  have hImag : ∀ a : Fin U.weight.count, U.weight.imagField a = siteImagAt atoms prim (enum a) := fun a => by
+    have h1 := originalSiteLatticeWeight_imagField_eq_siteImagAt atoms prim (fun _ => (d : ℝ) ^ 2) a
+    refine h1.trans (congrArg (siteImagAt atoms prim) ?_)
+    rfl
+  have hPhase : ∀ a : Fin U.weight.count,
+      E₀.chargedGridPhaseData R order step (d : ℝ) atoms a =
+        E₀.chargedGridPhaseAt R order step (d : ℝ) atoms (enum a) := fun a => by
+    unfold ReachedGaussianPartition.chargedGridPhaseData
+    refine congrArg (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms) ?_
+    rfl
   obtain ⟨cover, hc, hl, src, _, _, vel⟩ :=
-    E₀.charged_sitewise_native_velocities_abstract R order p N sheets angles C par band
+    E₀.charged_sitewise_native_velocities_of_node R order p N sheets angles C par band
       small step spacing w within bumps siteSmall sheetBound cut rate value positive early admitted atoms
-      angleBound other (fun _ => (d : ℝ) ^ 2) U room (fun a => (enum a).1.2) pick
-      (fun a => (enum a).2.2)
-      (fun a => ⟨owner (room a).val, center a,
-        (((E₀.gaussian R order (room a)).menu (pick a).1).mark ((atoms (room a) (enum a).1.2).point (enum a).2.2)
-          ((d : ℝ), center a)).frequency⟩)
-      room (fun _ => rfl) inj (fun _ => rfl)
-      (fun a => originalSiteLatticeWeight_realField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a)
-      (fun a => by
-        rw [originalSiteLatticeWeight_imagField_apply atoms prim (fun _ => (d : ℝ) ^ 2) a]
-        exact ((atoms (room a) (enum a).1.2).positions (prim (room a) (enum a).1.2)).imagSmooth (enum a).2.2)
-      (fun _ => rfl) (fun _ => rfl)
+      angleBound other (fun _ => (d : ℝ) ^ 2) prim U enum pick hPick hPrim
+      (E₀.chargedGridPhaseData R order step d atoms)
+      (E₀.chargedGridRoom R order step atoms) hRoomData inj hLabel hReal hImag hPhase (fun _ => rfl)
   exact ⟨cover, hc, hl, src, vel⟩
 
 end ReachedPhysicalCoefficients

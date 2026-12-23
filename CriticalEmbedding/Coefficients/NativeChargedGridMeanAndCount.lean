@@ -1215,19 +1215,25 @@ theorem ReachedGaussianPartition.charged_sitewise_spatial_seed_cover [DecidableE
   rw [hl,NNReal.coe_mul]
   exact mul_le_mul_of_nonneg_left (le_add_of_nonneg_right par.eta_pos.le) raw.primaryCount.loss.property
 
+/-- Physical source, center and covector of the elected node at an opaque layout entry,
+avoiding DAG expansion on `(Fintype.equivFin layout).symm k`. -/
+def ReachedGaussianPartition.chargedGridPhaseAt (order : ℕ) (step : {t : ℝ // 0 < t}) (d : ℝ)
+    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) → OriginalAngularAtoms (E₀.gaussian R order i).law₀)
+    (node : Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))), Fin 1 × Fin (atoms q.1 q.2).count) :
+    L × Model × StrongDual ℝ Model :=
+  let i := node.1.1
+  let l := node.1.2
+  let pick := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
+  let center := physicalLatticeSite (step : ℝ) pick.2.val
+  let θ := (atoms i l).point node.2.2
+  ⟨owner i.val, center, (((E₀.gaussian R order i).menu pick.1).mark θ (d, center)).frequency⟩
+
 /-- Physical source, center and covector of the elected node at each lattice letter. -/
 def ReachedGaussianPartition.chargedGridPhaseData (order : ℕ) (step:{t:ℝ//0<t}) (d:ℝ)
     (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀) :
     let layout := Σq:(Σi:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))),Fin 1 × Fin (atoms q.1 q.2).count
-    Fin (Fintype.card layout)→L × Model × StrongDual ℝ Model := by
-  intro layout k
-  let node := (Fintype.equivFin layout).symm k
-  let i := node.1.1
-  let l := node.1.2
-  let pick := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
-  let center := physicalLatticeSite (step:ℝ) pick.2.val
-  let θ := (atoms i l).point node.2.2
-  exact ⟨owner i.val,center,(((E₀.gaussian R order i).menu pick.1).mark θ (d,center)).frequency⟩
+    Fin (Fintype.card layout)→L × Model × StrongDual ℝ Model :=
+  fun k => E₀.chargedGridPhaseAt R order step d atoms ((Fintype.equivFin _).symm k)
 
 def ReachedGaussianPartition.chargedGridRoom (order:ℕ) (step:{t:ℝ//0<t})
     (atoms:∀i:↥E₀.labels,Fin (Fintype.card (E₀.chargedGridIndex R i step))→OriginalAngularAtoms (E₀.gaussian R order i).law₀) :
