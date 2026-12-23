@@ -114,14 +114,16 @@ theorem exists_roomEtaBump_price (n J : ℕ) :
     apply (roomEtaBump n).one_of_mem_closedBall
     rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos w.property,
       ← div_eq_inv_mul, div_le_iff₀ w.property]
-    exact (mem_ball.mp hx).le.trans_eq (by rw [dist_eq_norm])
+    rw [mem_ball, dist_eq_norm] at hx
+    exact hx.le
   have hSupp : tsupport η ⊆ ball c (4 * (w : ℝ)) := by
     have hSub : Function.support η ⊆ ball c ((15 / 4 : ℝ) * (w : ℝ)) := by
       intro x hx
       change (w : ℝ)⁻¹ • (x - c) ∈ Function.support (roomEtaBump n) at hx
       rw [(roomEtaBump n).support_eq, mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
         abs_inv, abs_of_pos w.property, ← div_eq_inv_mul, div_lt_iff₀ w.property] at hx
-      simpa only [mem_ball, dist_eq_norm] using hx
+      rw [mem_ball, dist_eq_norm]
+      exact hx
     exact (closure_minimal (hSub.trans ball_subset_closedBall) isClosed_closedBall).trans
       (closedBall_subset_ball (by linarith only [w.property]))
   have hJet : WeightedJetBound J w univ η B_η := by
