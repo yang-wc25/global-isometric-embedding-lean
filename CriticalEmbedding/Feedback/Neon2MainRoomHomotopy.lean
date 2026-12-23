@@ -263,7 +263,8 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
     have hEq : (fun x : E n => f (q₀ + L_x (x - z))) =
         fun x : E n => (fun y : E n => f (q₀ + L_x y)) ((-z) + x) := by
       funext x; simp only [sub_eq_add_neg, add_comm]
-    rw [hEq, iteratedFDeriv_comp_add_left, neg_add_cancel]
+    rw [hEq]
+    simpa only [neg_add_cancel] using iteratedFDeriv_comp_add_left j (fun y : E n => f (q₀ + L_x y)) (-z) z
   have hCLM : iteratedFDeriv ℝ j (fun y : E n => f (q₀ + L_x y)) 0 =
       (iteratedFDeriv ℝ j f q₀).compContinuousLinearMap (fun _ : Fin j => L_x) := by
     have h1 : (fun y : E n => f (q₀ + L_x y)) = (fun w : E n × Ang => f (q₀ + w)) ∘ L_x := rfl
@@ -621,12 +622,12 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         (fun q : E n × Ang => hessPartCLM Complex.imCLM hImNorm
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
       jetBudget_increase (jetBudget_clm opΩu' Subset.rfl (hessPartCLM Complex.imCLM hImNorm) hHX')
-        (((mul_le_mul_of_nonneg_right (hHessPartNorm _ _) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
+        (((mul_le_mul_of_nonneg_right (hHessPartNorm Complex.imCLM hImNorm) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
     have hCh : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => hessPartCLM Complex.reCLM hReNorm
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
       jetBudget_increase (jetBudget_clm opΩu' Subset.rfl (hessPartCLM Complex.reCLM hReNorm) hHX')
-        (((mul_le_mul_of_nonneg_right (hHessPartNorm _ _) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
+        (((mul_le_mul_of_nonneg_right (hHessPartNorm Complex.reCLM hReNorm) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
     have hCoeff (ri : Bool) (u : Slot) :
         let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
         JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
@@ -938,18 +939,20 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2), coeff_pderiv, norm_mul,
           show ((e l : ℂ) + 1) = ((e l + 1 : ℕ) : ℂ) by push_cast; rfl, Complex.norm_natCast]
         have hCnt : ((e l + 1 : ℕ) : ℝ) * ‖(p j).coeff (e + Finsupp.single l 1)‖ ≤ ((D₀ : ℝ) + 1) * M_fs := by
-          by_cases hNz : (p j).coeff (e + Finsupp.single l 1) = 0
-          · rw [hNz, norm_zero, mul_zero]; positivity
-          · have hDegE : (e + Finsupp.single l 1).sum (fun _ m => m) ≤ D₀ :=
+          let e' : Fin n →₀ ℕ := e + Finsupp.single l 1
+          by_cases hNz : (p j).coeff e' = 0
+          · change ((e l + 1 : ℕ) : ℝ) * ‖(p j).coeff e'‖ ≤ _
+            rw [hNz, norm_zero, mul_zero]; positivity
+          · have hDegE : e'.sum (fun _ m => m) ≤ D₀ :=
               (le_totalDegree (Finsupp.mem_support_iff.mpr hNz)).trans hDeg
             have hEl : e l + 1 ≤ D₀ := by
-              have h1 : (e + Finsupp.single l 1) l ≤ (e + Finsupp.single l 1).sum (fun _ m => m) :=
-                Finsupp.single_le_sum (fun _ _ => Nat.zero_le _) (by
-                  rw [Finsupp.mem_support_iff]; simp)
-              simp only [Finsupp.add_apply, Finsupp.single_eq_same] at h1
+              have h1 : e' l ≤ e'.sum (fun _ m => m) := by
+                rw [Finsupp.sum_fintype _ _ (fun _ => rfl)]
+                exact Finset.single_le_sum (f := fun k => e' k) (fun _ _ => Nat.zero_le _) (Finset.mem_univ l)
+              have h2 : e' l = e l + 1 := by simp only [e', Finsupp.add_apply, Finsupp.single_eq_same]
               omega
             exact mul_le_mul (by exact_mod_cast (show e l + 1 ≤ D₀ + 1 by omega))
-              (hCoeffLe (p j) hDeg hCut _) (norm_nonneg _) (by positivity)
+              (hCoeffLe (p j) hDeg hCut e') (norm_nonneg _) (by positivity)
         calc
           Real.sqrt 2 * (‖(p j).coeff (e + Finsupp.single l 1)‖ * ((e l + 1 : ℕ) : ℝ))
               = Real.sqrt 2 * (((e l + 1 : ℕ) : ℝ) * ‖(p j).coeff (e + Finsupp.single l 1)‖) := by ring
@@ -967,19 +970,18 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
           rw [mul_assoc, coeff_C_mul]
         have hNormSum : ‖(linearPhaseRow (H l) * p j).coeff e‖ ≤ (n : ℝ) * M_H * M_fs := by
           rw [hLin]
-          calc
-            ‖∑ r : Fin n, H l r * (X r * p j).coeff e‖
-                ≤ ∑ r : Fin n, ‖H l r * (X r * p j).coeff e‖ := norm_sum_le _ _
-            _ ≤ ∑ _r : Fin n, M_H * M_fs := by
-                  refine Finset.sum_le_sum fun r _ => ?_
-                  rw [norm_mul]
-                  have hXr : ‖(X r * p j).coeff e‖ ≤ M_fs := by
-                    rw [MvPolynomial.X, coeff_monomial_mul']
-                    split_ifs with hle
-                    · rw [one_mul]; exact hCoeffLe (p j) hDeg hCut _
-                    · rw [norm_zero]; exact hMfs
-                  exact mul_le_mul (hH l r) hXr (norm_nonneg _) hMH
-            _ = (n : ℝ) * M_H * M_fs := by simp [nsmul_eq_mul, mul_assoc]
+          have hStep : ∑ r : Fin n, ‖H l r * (X r * p j).coeff e‖ ≤ ∑ _r : Fin n, M_H * M_fs := by
+            refine Finset.sum_le_sum fun r _ => ?_
+            rw [norm_mul]
+            have hXr : ‖(X r * p j).coeff e‖ ≤ M_fs := by
+              rw [MvPolynomial.X, coeff_monomial_mul']
+              split_ifs with hle
+              · rw [one_mul]; exact hCoeffLe (p j) hDeg hCut _
+              · rw [norm_zero]; exact hMfs
+            exact mul_le_mul (hH l r) hXr (norm_nonneg _) hMH
+          have hSumEq : (∑ _r : Fin n, M_H * M_fs) = (n : ℝ) * M_H * M_fs := by
+            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_assoc]
+          exact (norm_sum_le _ _).trans (hStep.trans_eq hSumEq)
         calc
           (Real.sqrt 2)⁻¹ * ‖(linearPhaseRow (H l) * p j).coeff e‖
               ≤ (Real.sqrt 2)⁻¹ * ((n : ℝ) * M_H * M_fs) :=
@@ -1420,6 +1422,16 @@ private lemma compactHessXi_posDef {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_p
   have hMem := compactHessXi_subset_omegaHess n hc hHX
   simpa only [omegaHess, mem_ofPred_eq, hessVecToSymMatrix_of_symm H hSymm] using hMem.1
 
+private def compactHessCoframe {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
+    (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ (E n))
+    (hSymm : H.transpose = H)
+    (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2), ξ) ∈ compactHessXi n M_H c_pd M_ξ) :
+    E n ≃L[ℝ] E n :=
+  physicalCoframe H hSymm (compactHessXi_posDef hc hSymm hHX)
+
+private def listGetByLen {α : Type*} (fs : List α) {m : ℕ} (hLen : fs.length = m) (u : Fin m) : α :=
+  fs.get ⟨u.val, hLen.symm ▸ u.isLt⟩
+
 /-- **Pure Stage-A Zero-`H₂` Outer-Wave `sourceProjection` & Envelope-Difference Price**:
 Delivers ONE pure Stage-A constant `E_str : ℝ≥0` (ZERO `H₀`, ZERO `H₂`!), ONE Stage-A cutoff
 radius `R_pad > 0`, and ONE pure Stage-A envelope-difference price family `C_env : ℕ → ℕ → ℝ`
@@ -1429,6 +1441,7 @@ exact forward outer wave `B_outer : FixedGaussianMaterial site` with the **EXACT
 1. EXACT `ForcingJet m obs` `sourceProjection` estimate with effective buffer `b / (1 + gap⁻¹)`, AND
 2. Phase-free slow-envelope difference `ForcingJet N oneWidth univ {y}` between `B_outer` and `B`
    for EVERY `N ≤ Q_ord`, `P_mom : ℕ`, and `y : E n`! -/
+omit [T2Space M] in
 theorem exists_room_sourceProjection_price
     (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (S_ord Q_ord m N_cut : ℕ)
@@ -1495,7 +1508,7 @@ theorem exists_room_sourceProjection_price
           let L_z : Matrix (Fin 2) κ ℂ := fun r a =>
             (actualLeftCoordinates («D».row (z p)) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)
           let T_z := physicalStressArrays «D».stress «G» rowsZ (ξ p)
-          let W_z := physicalCoframe (H p) hSymm (compactHessXi_posDef hc hSymm hHX)
+          let W_z := compactHessCoframe hc (H p) (ξ p) hSymm hHX
           let Tw_z := T_z.inCoframe W_z (nativeRoot (H p))
           let pair_z := nativePhysicalPair «D».stress («D».metric (z p)) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
             («D».row (z p)) (fderiv ℝ «D».row (z p)) (ξ p) b₀ l
@@ -1519,7 +1532,7 @@ theorem exists_room_sourceProjection_price
             A.powers = nativeSlotPowers (J := Ufs) capD Q_ord →
           let rowsU := fun (u : Uidx) a =>
             markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-              H ξ (fs.get ⟨u.1.val, hLen.symm ▸ u.1.isLt⟩) D₀ a u.2
+              H ξ (listGetByLen fs hLen u.1) D₀ a u.2
           let gradeU := fun u : Uidx => S_ord - u.1.val
           let shiftU := fun u : Uidx => u.2.val
           let mFlat : MarkParam Slot n :=
@@ -1528,14 +1541,14 @@ theorem exists_room_sourceProjection_price
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ site.window i,
           let B := U.material site i mFlat (z p) d cut target window
-          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
+          let buffer_eff : ℝ := (b : ℝ) / (1 + gap⁻¹)
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z p ∧ B_outer.width = d ∧
             B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
             (∀ x ∈ B_outer.body, ∀ u v : E n,
               ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
                 ForcingJet m obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
-                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / buffer_eff) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
             (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
               ForcingJet N ⟨1, one_pos⟩ univ {y}
                 (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
@@ -1830,7 +1843,7 @@ theorem exists_room_sourceProjection_price
         2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
           whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
             (C_pcj * M_fs) cut_p (primaryOffset (z p) d x)) ≤
-        ((d : ℝ) ^ 2 * ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by
+        ((d : ℝ) ^ 2 * ((d : ℝ) / buffer_eff) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by
       have hTnorm : ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ ≤ C_sym * ‖u‖ * ‖v‖ := by
         rw [hDj]; exact norm_symmSquare_le j u v
       have hSumEq : ∑ _a : κ, (2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
@@ -1868,7 +1881,7 @@ theorem exists_room_sourceProjection_price
                 mul_le_mul_of_nonneg_left hTailLe (norm_nonneg _)
           _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_tail *
                 ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
-      have hBufEq : ((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac = ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord := by
+      have hBufEq : ((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac = ((d : ℝ) / buffer_eff) ^ S_ord := by
         dsimp only [gapFac, buffer_eff]
         rw [← mul_pow, div_div_eq_mul_div, mul_comm (d : ℝ), mul_div_assoc]
       calc
@@ -1880,7 +1893,7 @@ theorem exists_room_sourceProjection_price
                 (mul_le_mul_of_nonneg_right hTnorm (add_nonneg hCmain0 hCtail0)) (by positivity)) (by positivity)
         _ = (d : ℝ) ^ 2 * (((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac) * (prev₀ * ‖u‖ * ‖v‖) := by
               dsimp only [prev₀]; ring
-        _ = ((d : ℝ) ^ 2 * ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by rw [hBufEq]
+        _ = ((d : ℝ) ^ 2 * ((d : ℝ) / buffer_eff) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by rw [hBufEq]
     refine ⟨O, opO, hxO, ?_⟩
     have hOuterJ := hOuterRaw.increase hOuterPrice
     rw [hDj] at hOuterJ
