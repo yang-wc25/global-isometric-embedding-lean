@@ -77,9 +77,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy
 
 section ReachedTime
 
-open _root_.CriticalEmbedding.Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
+open _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing SliceCoordinates NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch06
+open Installation.FiniteInstallationFamily hiding Scale
+open CriticalEmbedding.ThirdBatch06
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype SpectralRoomShared.formAddGroup
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
@@ -149,7 +150,7 @@ local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := si
 local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
 local notation "fullFrame" inv₀:arg point₀:arg => recipeTerminalFrame names data₁ fraction inv₀ point₀
   (fun y => carried (inv₀ (point₀ y))) pulseVector
 
@@ -164,7 +165,7 @@ local notation "Par" => Parameter
 
 section OriginalNominalPacket
 
-open Installation.FiniteInstallationFamily
+open Installation.FiniteInstallationFamily hiding Scale
 
 local notation "Vel" => (Fin (n/20)→ℝ)
 local notation "Host₀" => HeldChartMark Model (n/20)
@@ -181,7 +182,7 @@ local notation "free₀" => freeMaterialPacket b «D» raw z m ρ sf θ d ds ε 
   weight bounded materialRad baseField spray parameter c
 local notation "join₀" => joinPacketOperators (P₀:=Paid₀) (W₀:=Amb)
   (chartMaterialStressFrame j b c).symm.toContinuousLinearMap
-local notation "Ω₀" => chart₀.target ×ˢ (univ : Set (Vel×ℝ))
+local notation "Ω₀" => (chart₀).target ×ˢ (univ : Set (Vel×ℝ))
 
 /-- The entire nominal value uses no terminal history, correction scale or
 choice of output coordinates in the material normal fiber. -/
@@ -191,8 +192,8 @@ def nominalPacketShape (p : Host₀) : Fibre →L[ℝ] Obs₀ := join₀ (free�
 material tangents and all stress coordinates. -/
 def nominalPacketDerivative (p : Host₀) : Model →L[ℝ] Fibre →L[ℝ] Obs₀ :=
   let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
-  let speed := fderiv ℝ (Φ ∘ chart₀.symm) p.1
-  join₀.comp ((fderiv ℝ free₀ p).comp (insert.comp speed))
+  let speed := fderiv ℝ (Φ ∘ (chart₀).symm) p.1
+  (join₀).comp ((fderiv ℝ free₀ p).comp (insert.comp speed))
 
 local notation "C₀" => nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
 local notation "D₀" => nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
@@ -206,13 +207,13 @@ theorem nominalPacket_smooth
     baseField spray parameter c smooth hf hd hsf hds solved
   have oo : IsOpen Ω₀ := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
   have ds₀ : ContDiffOn ℝ ∞ (fderiv ℝ free₀) Ω₀ := ss.fderiv_of_isOpen oo (by simp)
-  have phi : ContDiffOn ℝ ∞ (Φ ∘ chart₀.symm) chart₀.target :=
+  have phi : ContDiffOn ℝ ∞ (Φ ∘ (chart₀).symm) (chart₀).target :=
     ((masterSlowMap_smooth (fundedTorusAxis n) raw hf).comp_contMDiffOn (contMDiffOn_extChartAt_symm c)).contDiffOn
-  have pull : MapsTo (Prod.fst : Host₀→Model) Ω₀ chart₀.target := fun _ hz => hz.1
-  have dphi : ContDiffOn ℝ ∞ (fun p : Host₀ => fderiv ℝ (Φ ∘ chart₀.symm) p.1) Ω₀ :=
+  have pull : MapsTo (Prod.fst : Host₀→Model) Ω₀ (chart₀).target := fun _ hz => hz.1
+  have dphi : ContDiffOn ℝ ∞ (fun p : Host₀ => fderiv ℝ (Φ ∘ (chart₀).symm) p.1) Ω₀ :=
     (phi.fderiv_of_isOpen (isOpen_extChartAt_target (I:=IM) c) (by simp)).comp contDiff_fst.contDiffOn pull
   constructor
-  · exact join₀.contDiff.comp_contDiffOn ss
+  · exact (join₀).contDiff.comp_contDiffOn ss
   · exact contDiffOn_const.clm_comp (ds₀.clm_comp (contDiffOn_const.clm_comp dphi))
 
 /-- The whole ambient full shape and the unscaled angular derivative have one
@@ -321,7 +322,7 @@ local notation "res₀" => rotatedChartResidual «D» raw z m ρ sf θ d ds ε �
 
 /-- The nominal value evaluates the elected held and Fourier operators
 on the same original tensor at a free angle and pulse phase. -/
-theorem nominalPacketShape_original (x : M) (hx : x∈chart₀.source)
+theorem nominalPacketShape_original (x : M) (hx : x∈(chart₀).source)
     (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
     (a : Vel) (t : ℝ) (Q : Fibre) :
@@ -336,8 +337,8 @@ theorem nominalPacketShape_original (x : M) (hx : x∈chart₀.source)
   have original : free₀ (chart₀ x,a,t) =
       (held₀ (chart₀ x,a,(pulseMark x t).val),res₀ (time₀ t) b c (chart₀ x,a,0)) := by
     apply Prod.ext
-    · change held₀ (chart₀ x,a,(pulseMark (chart₀.symm (chart₀ x)) t).val)=_
-      rw [chart₀.left_inv hx]
+    · change held₀ (chart₀ x,a,(pulseMark ((chart₀).symm (chart₀ x)) t).val)=_
+      rw [(chart₀).left_inv hx]
     · apply Finset.sum_congr rfl
       intro l _
       rfl
@@ -351,7 +352,7 @@ theorem nominalPacketShape_original (x : M) (hx : x∈chart₀.source)
 
 /-- The full nominal derivative reads the exact angular speed covector
 at every free mark. Its equality holds for every physical output row. -/
-theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
+theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (hd : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hsf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
     (hds : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
@@ -364,14 +365,14 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈chart₀.source)
     chartOutputCovector e (completeObservationMap names (Nrm x) frame (D₀ at₀ v Q)) =
       physicalFastCovector «D» raw z sf d ds δ C code x T φ (cols₀ t x) names frame e tangent := by
   intro at₀ φ T tangent
-  let ω₀ := fderiv ℝ (Φ ∘ chart₀.symm) (chart₀ x) v
+  let ω₀ := fderiv ℝ (Φ ∘ (chart₀).symm) (chart₀ x) v
   let arc := fun h : ℝ => a+h • ω₀
   let ins := fun a' : Vel => (chart₀ x,a',t)
   let reader := (chartOutputCovector e).comp (completeObservationMap names (Nrm x) frame)
   let evaluate : Val₀ →L[ℝ] ℝ := reader.comp ((ContinuousLinearMap.apply ℝ Obs₀ Q).comp join₀)
   have ss := freeMaterialPacket_smooth b «D» raw z m ρ sf θ d ds ε δ C code weight bounded materialRad
     baseField spray parameter c smooth hf hd hsf hds solved
-  have inΩ : at₀∈Ω₀ := ⟨chart₀.map_source hx,mem_univ _⟩
+  have inΩ : at₀∈Ω₀ := ⟨(chart₀).map_source hx,mem_univ _⟩
   have oo : IsOpen Ω₀ := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
   have base := (ss.contDiffAt (oo.mem_nhds inΩ)).differentiableAt (by simp)
   have vins := (hasFDerivAt_const (𝕜:=ℝ) a (chart₀ x)).prodMk
@@ -434,11 +435,11 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (group : Fin (n/(17*96))) (v : Fin 96→ℝ)
-    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp₀.ker)) (low : ℝ)
+    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates (cmp₀).ker)) (low : ℝ)
     (core : L.gaussianCoreReadings g group v K low) (hlow : 0≤low) (sub : K⊆L.region)
-    (u : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
+    (u : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ u))))
-    (hx : (μ u).1.1∈chart₀.source) (a : Vel) (t : ℝ)
+    (hx : (μ u).1.1∈(chart₀).source) (a : Vel) (t : ℝ)
     (angular : (fun i => (a i:Real.Angle))=(μ u).2)
     (pulse : sprayPulse lo₄ hi₄ ord₄ (μ u).1.2=pulseMark (μ u).1.1 t)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -454,7 +455,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     let fr := completeObservationMap labels (Nrm x) basis
     let des := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₀ z₀)
     let σ₀ := (P.nativeStressAtMark b parameter u hp imm
-      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ))).val
+      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ))).val
     L.terminalGroupTarget (w₀ u ξ) hp group labels basis j metric coords hx des =
       P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
@@ -480,14 +481,16 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     rw [←pulse]
     apply Subtype.ext
     change (lo₄+(hi₄-lo₄)*(mark.1.2:ℝ)-lo₄)/(hi₄-lo₄)=(mark.1.2:ℝ)
-    field_simp [width₄.ne'] <;> ring
+    field_simp [(width₄).ne'] <;> ring
   have cols : cols₀ t x=materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter := by
     funext l
     rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width₄ materialRad baseField spray]
     apply ContinuousLinearMap.ext
     intro h
     apply Subtype.ext
-    simp only [electedSliceColumn_value,timeEq]
+    have hpt : time₀ t x = physicalPulseCoordinate width₄ (sprayPulse lo₄ hi₄ ord₄ mark.1.2) :=
+      congrArg (physicalPulseCoordinate width₄) pulse.symm
+    simp only [SliceCoordinates.electedSliceColumn,ContinuousLinearMap.coe_codRestrict_apply,hpt]
   have named : fr.comp (C₀ z₀)=shape := by
     apply ContinuousLinearMap.ext
     intro Q
@@ -532,10 +535,10 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     have weak := L.high_named_weak_independent w (sub hw) hp group width₄ spray gonto labels basis j metric positive hx
     exact ⟨move (L.u group w),fun i => move (L.right group w i),fun i => T (Y i),stored,weak⟩
   · let X := P.cubicCompression b parameter (site₀ parameter u) hs imm
-    let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ)
+    let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ)
     let N := P.nativeStressAtMark b parameter u hp imm
     obtain ⟨_,_,_,_,_,_,onto,_,_⟩ := core w hw
-    obtain ⟨_,lift,carried,_⟩ := P.gaussian_full_shape_pencil b width₄ spray parameter u hp imm onto gonto labels basis j hx
+    obtain ⟨_,lift,hcarried,_⟩ := P.gaussian_full_shape_pencil b width₄ spray parameter u hp imm onto gonto labels basis j hx
     have mat := (L.physical w (sub hw)).choose_spec.1
     have rep : (N moved).val=P.heldTensor b (site₀ parameter u) hs moved.val := by
       apply original_polar_ext j hx
@@ -543,7 +546,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
       obtain ⟨k,rfl⟩ := cot.surjective l
       exact (mat.2.1 moved k k).symm.trans (P.heldTensor_read b (site₀ parameter u) hs moved.val k k)
     have eqv : (lift moved).val=originalChartTensorEquiv j hx σ₀ :=
-      (carried moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
+      (hcarried moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
     rw [named,←eqv]
     exact (lift moved).property
 
@@ -551,11 +554,11 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (group : Fin (n/(17*96))) (v : Fin 96→ℝ)
-    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp₀.ker)) (low : ℝ)
+    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates (cmp₀).ker)) (low : ℝ)
     (core : L.gaussianCoreReadings g group v K low) (hlow : 0≤low) (sub : K⊆L.region)
-    (u : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
+    (u : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ u))))
-    (hx : (μ u).1.1∈chart₀.source) (a : Vel) (t : ℝ)
+    (hx : (μ u).1.1∈(chart₀).source) (a : Vel) (t : ℝ)
     (angular : (fun i => (a i:Real.Angle))=(μ u).2)
     (pulse : sprayPulse lo₄ hi₄ ord₄ (μ u).1.2=pulseMark (μ u).1.1 t)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -571,7 +574,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
     let fr := completeObservationMap labels (Nrm x) basis
     let des := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₀ z₀)
     let σ₀ := (P.nativeStressAtMark b parameter u hp imm
-      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ))).val
+      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ))).val
     L.terminalGroupTarget (w₀ u ξ) hp group labels basis j metric coords hx des =
       P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
@@ -587,11 +590,11 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
     (group : Fin (n/(17*96))) (v : Fin 96→ℝ)
-    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates cmp₀.ker)) (low : ℝ)
+    (K : Set ((Par×ChartSpace)×CubicKernelCoordinates (cmp₀).ker)) (low : ℝ)
     (core : L.gaussianCoreReadings g group v K low) (hlow : 0≤low) (sub : K⊆L.region)
-    (u : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
+    (u : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (hw : w₀ u ξ∈K) (hp : (parameter,u)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ u))))
-    (hx : (μ u).1.1∈chart₀.source) (a : Vel) (t : ℝ)
+    (hx : (μ u).1.1∈(chart₀).source) (a : Vel) (t : ℝ)
     (angular : (fun i => (a i:Real.Angle))=(μ u).2)
     (pulse : sprayPulse lo₄ hi₄ ord₄ (μ u).1.2=pulseMark (μ u).1.1 t)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
@@ -607,7 +610,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed
     let fr := completeObservationMap labels (Nrm x) basis
     let des := (ContinuousLinearMap.compL ℝ Fibre Obs₀ (CriticalEmbedding.E h) fr).comp (D₀ z₀)
     let σ₀ := (P.nativeStressAtMark b parameter u hp imm
-      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv cmp₀.ker).symm ξ))).val
+      (P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ))).val
     L.terminalGroupTarget (w₀ u ξ) hp group labels basis j metric coords hx des =
       P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)

@@ -77,9 +77,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy
 
 section ReachedTime
 
-open _root_.CriticalEmbedding.Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
+open _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing SliceCoordinates NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch06
+open Installation.FiniteInstallationFamily hiding Scale
+open CriticalEmbedding.ThirdBatch06
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype SpectralRoomShared.formAddGroup
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
@@ -149,7 +150,7 @@ local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := si
 local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
 local notation "fullFrame" inv₀:arg point₀:arg => recipeTerminalFrame names data₁ fraction inv₀ point₀
   (fun y => carried (inv₀ (point₀ y))) pulseVector
 
@@ -165,7 +166,7 @@ local notation "Par" => Parameter
 
 section OriginalNominalPacket
 
-open Installation.FiniteInstallationFamily
+open Installation.FiniteInstallationFamily hiding Scale
 
 local notation "Vel" => (Fin (n/20)→ℝ)
 local notation "Host₀" => HeldChartMark Model (n/20)
@@ -182,9 +183,10 @@ local notation "free₀" => freeMaterialPacket b «D» raw z m ρ sf θ d ds ε 
   weight bounded materialRad baseField spray parameter c
 local notation "join₀" => joinPacketOperators (P₀:=Paid₀) (W₀:=Amb)
   (chartMaterialStressFrame j b c).symm.toContinuousLinearMap
-local notation "Ω₀" => chart₀.target ×ˢ (univ : Set (Vel×ℝ))
+local notation "Ω₀" => (chart₀).target ×ˢ (univ : Set (Vel×ℝ))
 local notation "C₀" => nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
 local notation "D₀" => nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
+local notation "pulseMark" x:arg t:arg => weightPulseMark (fun i => weight i (x)) (fun i => bounded i (x)) (t)
 
 section NominalUnitShell
 
@@ -253,7 +255,7 @@ theorem nominalUnitChartCore_compact
     (regular : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord₄
       materialRad baseField imm parameter)
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (materialCore : Set M)
-    (compactCore : IsCompact materialCore) (inside : materialCore⊆chart₀.source) :
+    (compactCore : IsCompact materialCore) (inside : materialCore⊆(chart₀).source) :
     IsCompact (chartShell g materialCore) := by
   classical
   let S := Unit₀ g ∩ (fun y : MovingMark => y.val.1) ⁻¹' {parameter}
@@ -288,21 +290,21 @@ theorem nominalUnitChartCore_compact
       exact ⟨y,hy.1,hy.2,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
     · rintro ⟨y,hy,hp,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
       exact ⟨(y,a,t),⟨⟨⟨⟨⟨hy,hp⟩,ha,ht⟩,footAt⟩,angleAt⟩,pulseAt⟩,rfl⟩
-  have domain (w : X) (h : w∈H) : foot w∈chart₀.source := inside h.1.1.2
+  have domain (w : X) (h : w∈H) : foot w∈(chart₀).source := inside h.1.1.2
   have csp : ContinuousOn (fun w => chart₀ (foot w)) H :=
     (continuousOn_extChartAt (I:=IM) c).comp cf.continuousOn domain
   have sc : ContinuousOn (fun w => nominalStressCoordinate b c j (tensor w)) H :=
     (nominalStressCoordinate_continuousOn b c j).comp ct.continuousOn
-      (fun w hw => Tr₀.mem_source.mpr (spectral_stress_base (domain w hw)))
+      (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
   rw [←image]
   exact ch.image_of_continuousOn ((csp.prodMk continuous_snd.continuousOn).prodMk sc)
 
 theorem nominalUnitChartCore_in_target
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) {materialCore : Set M}
-    (inside : materialCore⊆chart₀.source) :
-    ∀ w∈chartShell g materialCore,w.1.1∈chart₀.target := by
+    (inside : materialCore⊆(chart₀).source) :
+    ∀ w∈chartShell g materialCore,w.1.1∈(chart₀).target := by
   rintro _ ⟨y,_,_,foot,a,t,_,_,_,_,rfl⟩
-  exact chart₀.map_source (inside foot)
+  exact (chart₀).map_source (inside foot)
 
 /-- At every point of the compact charted shell the elected signed
 Gaussian room represents the *same* original stress. The chosen sign's
@@ -602,8 +604,8 @@ theorem nominalPacket_on_closed_representative (u : Model) (a : Vel) (t : ℝ) :
   apply Prod.ext
   · exact congrArg join₀ A
   · let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
-    let speed := fderiv ℝ (Φ ∘ chart₀.symm) u
-    exact congrArg (fun T : Host₀→L[ℝ] Val₀ => join₀.comp (T.comp (insert.comp speed))) D₁
+    let speed := fderiv ℝ (Φ ∘ (chart₀).symm) u
+    exact congrArg (fun T : Host₀→L[ℝ] Val₀ => (join₀).comp (T.comp (insert.comp speed))) D₁
 
 /-- Derivatives of every order agree after moving the pulse by its full
 integer period. The argument translates the whole ambient domain, including
@@ -626,9 +628,9 @@ theorem nominalPacket_pulse_jet_eq (k : ℕ) (u : Model) (a : Vel) (t : ℝ) :
   have vShift (y : Host₀) : C₀ (y+shift)=C₀ y := congrArg join₀ (free y)
   let insert := (ContinuousLinearMap.inr ℝ Model (Vel×ℝ)).comp (ContinuousLinearMap.inl ℝ Vel ℝ)
   have jShift (y : Host₀) : D₀ (y+shift)=D₀ y := by
-    change join₀.comp ((fderiv ℝ free₀ (y+shift)).comp (insert.comp
-      (fderiv ℝ (Φ ∘ chart₀.symm) (y.1+0))))=
-      join₀.comp ((fderiv ℝ free₀ y).comp (insert.comp (fderiv ℝ (Φ ∘ chart₀.symm) y.1)))
+    change (join₀).comp ((fderiv ℝ free₀ (y+shift)).comp (insert.comp
+      (fderiv ℝ (Φ ∘ (chart₀).symm) (y.1+0))))=
+      (join₀).comp ((fderiv ℝ free₀ y).comp (insert.comp (fderiv ℝ (Φ ∘ (chart₀).symm) y.1)))
     rw [add_zero,dFree]
   have move : (u,a,t₀)+shift=(u,a,t) := by
     change (u+0,a+0,t₀+(l:ℝ)*(2*Real.pi))=(u,a,t)
@@ -742,7 +744,7 @@ theorem nominalPacket_historical_jets (order : ℕ)
       spray parameter bounded (chart i) j
     ∃ price>0,∀ s rp : Scale,∀ i (x : M),x∈K i → ∀ k≤order,
       let angle := centeredMaterialAngle Φ (s:ℝ) x
-      let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+      let t := (rp:ℝ)⁻¹*(data₁).pulsePhase x
       let w : Host₀ := ((extChartAt IM (chart i)) x,angle,t)
       ∀ {h : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n)))
         (frame : CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x) (dirs : Fin k→Host₀)
@@ -765,13 +767,13 @@ actual point in the previously purchased charted unit shell. The point
 uses the very same material tensor as the terminal row. -/
 theorem nominalUnitChartCore_contains_terminal
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _))
-    (materialCore : Set M) (inside : materialCore⊆chart₀.source) (x : M) (hx : x∈materialCore)
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source) (x : M) (hx : x∈materialCore)
     (s : Scale) (Q : Old x)
     (unit : stressMetricForm g x Q Q=1)
     (kernel : Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
       (materialRawDecode parameter) (x,angles₀ s x,pulse₁ x)) :
     let a := centeredMaterialAngle Φ (s:ℝ) x
-    let t := (rp:ℝ)⁻¹*data₁.pulsePhase x
+    let t := (rp:ℝ)⁻¹*(data₁).pulsePhase x
     let h := (chart₀ x,a,nominalPulseRepresentative t)
     let k := (chart₀ x,a,t)
     (h,originalChartTensorEquiv j (inside hx) Q)∈chartShell g materialCore ∧
@@ -788,7 +790,7 @@ theorem nominalUnitChartCore_contains_terminal
   have actualPulse : pulse₁ x=pulseMark x t := by
     exact congrFun (incomingPulseMark_eq_weights data₁ graphCols graph₀ prior graphValid
       (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
-        graphValid.weight_abs) x
+        (graphValid).weight_abs) x
   have pt : pulseMark x (nominalPulseRepresentative t)=pulse₁ x :=
     (nominalPulseRepresentative_mark weight bounded x t).trans actualPulse.symm
   refine ⟨?_,pt,nominalPacket_on_closed_representative b «D» raw z m ρ sf θ d ds ε δ C code

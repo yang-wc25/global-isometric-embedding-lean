@@ -77,9 +77,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy
 
 section ReachedTime
 
-open _root_.CriticalEmbedding.Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
+open _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing SliceCoordinates NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch06
+open Installation.FiniteInstallationFamily hiding Scale
+open CriticalEmbedding.ThirdBatch06
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype SpectralRoomShared.formAddGroup
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
@@ -149,7 +150,7 @@ local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := si
 local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
 local notation "fullFrame" inv₀:arg point₀:arg => recipeTerminalFrame names data₁ fraction inv₀ point₀
   (fun y => carried (inv₀ (point₀ y))) pulseVector
 
@@ -165,7 +166,7 @@ local notation "Par" => Parameter
 
 section OriginalNominalPacket
 
-open Installation.FiniteInstallationFamily
+open Installation.FiniteInstallationFamily hiding Scale
 
 local notation "Vel" => (Fin (n/20)→ℝ)
 local notation "Host₀" => HeldChartMark Model (n/20)
@@ -182,14 +183,14 @@ local notation "free₀" => freeMaterialPacket b «D» raw z m ρ sf θ d ds ε 
   weight bounded materialRad baseField spray parameter c
 local notation "join₀" => joinPacketOperators (P₀:=Paid₀) (W₀:=Amb)
   (chartMaterialStressFrame j b c).symm.toContinuousLinearMap
-local notation "Ω₀" => chart₀.target ×ˢ (univ : Set (Vel×ℝ))
+local notation "Ω₀" => (chart₀).target ×ˢ (univ : Set (Vel×ℝ))
 local notation "C₀" => nominalPacketShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
 local notation "D₀" => nominalPacketDerivative b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray parameter bounded c j
 
 section TerminalRadiusCancellation
 
-open CriticalEmbedding.Installation CriticalEmbedding.Installation.FiniteInstallationFamily
-  CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation CriticalEmbedding.Convergence CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation.FiniteInstallationFamily hiding Scale
 
 section TerminalPacketPrices
 
@@ -312,9 +313,9 @@ private theorem common_terminal_cap {I:Type*} [Fintype I] (p:I→ℝ) (pos:∀ i
       obtain ⟨u,hu,small⟩:=ih
       refine ⟨min (p a) u,lt_min (pos a) hu,?_⟩
       intro i hi
-      rcases Finset.mem_insert.mp hi with rfl | prior
+      rcases Finset.mem_insert.mp hi with rfl | hprior
       · exact min_le_left _ _
-      · exact (min_le_right _ _).trans (small i prior)
+      · exact (min_le_right _ _).trans (small i hprior)
   obtain ⟨u,hu,small⟩:=finite Finset.univ
   exact ⟨u,hu,fun i=>small i (Finset.mem_univ i)⟩
 

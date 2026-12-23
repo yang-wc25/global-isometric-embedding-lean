@@ -77,9 +77,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy
 
 section ReachedTime
 
-open _root_.CriticalEmbedding.Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
+open _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing SliceCoordinates NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch06
+open Installation.FiniteInstallationFamily hiding Scale
+open CriticalEmbedding.ThirdBatch06
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype SpectralRoomShared.formAddGroup
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
@@ -149,7 +150,7 @@ local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := si
 local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
 local notation "fullFrame" inv₀:arg point₀:arg => recipeTerminalFrame names data₁ fraction inv₀ point₀
   (fun y => carried (inv₀ (point₀ y))) pulseVector
 
@@ -160,8 +161,6 @@ local notation "chartFourier" π₀:arg => electedChartFourier «D» raw z m ρ 
   ord₄ materialRad baseField spray (materialRawDecode parameter) time₁ π₀
 local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   Radii ord pulseRatio terminalRatio strength
-local notation "Par" => Parameter
-
 local notation "Par" => Parameter
 /-- The actual scaled terminal model whose derivative enters the two funded
 reads. Its value includes the registered model and the packet acceleration. -/
@@ -196,7 +195,7 @@ theorem ElectedPricedJetReadAt.original_tensor_direction
     let A := originalChartTensorEquiv j source Q
     let val := physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 Q mark.2
       (materialMarkColumn (f := f) ord₄ materialRad baseField mark parameter) names (basis mark.1.1) e v
-    ‖chartOutputCovector e (ActualJet j c center s y X A)-val‖≤cap*‖X‖*‖A‖ := by
+    ‖chartOutputCovector e ((ActualJet j c center s y) X A)-val‖≤cap*‖X‖*‖A‖ := by
   rcases mark with ⟨⟨x,t⟩,a⟩
   have pointEq : x=(extChartAt IM c).symm (center+(s:ℝ) • y) := congrArg Prod.fst loc
   subst x
@@ -214,11 +213,11 @@ theorem ElectedPricedJetReadAt.original_tensor_direction
     apply ContinuousLinearMap.ext
     intro h
     apply Subtype.ext
-    simp only [electedSliceColumn_value,te]
+    simp only [SliceCoordinates.electedSliceColumn,ContinuousLinearMap.coe_codRestrict_apply,te]
   let X := (chart_tangent_equiv source).choose v
   let A := originalChartTensorEquiv j source Q
   have amount := (read A X).2
-  change ‖chartOutputCovector e (ActualJet j c center s y X A)-
+  change ‖chartOutputCovector e ((ActualJet j c center s y) X A)-
     physicalFastCovector «D» raw z sf d ds δ C code x ((originalChartTensorEquiv j source).symm A)
       (fun i => ((centeredMaterialAngle Φ (s:ℝ) x) i : Real.Angle))
       (fun i => electedField i x) names (basis x) e ((chart_tangent_equiv source).choose.symm X)‖≤_ at amount
@@ -251,7 +250,7 @@ the original core's contracted Gaussian matrix, the installed spatial jet,
 and the price of the two specific original tensors in this chart. -/
 theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
-    (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
+    (a : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (group : Fin (n/(17*96)))
     (mem : ((parameter,a),ξ)∈L.region) (hp : (parameter,a)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ a)))) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Scale) (y : Model)
@@ -312,7 +311,7 @@ set_option backward.isDefEq.respectTransparency false in
 The scalar geometry factor retains all 96 tensors and both true tangents. -/
 theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
-    (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
+    (a : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (group : Fin (n/(17*96)))
     (mem : ((parameter,a),ξ)∈L.region) (hp : (parameter,a)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ a)))) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Scale) (y : Model)

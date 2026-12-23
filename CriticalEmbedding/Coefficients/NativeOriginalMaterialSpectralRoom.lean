@@ -356,7 +356,7 @@ variable {q : Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy →L[ℝ] Refere
     (P.cubicCompression b q (a,(P.rawRead (q,a)).2) (P.within_support (materialRawDecode q,a) ha) imm) onto τ sign plane
     (Submodule.span ℝ (Set.range (P.cubicBeta (a,(P.rawRead (q,a)).2)))) pivot (P.cubicBeta (a,(P.rawRead (q,a)).2)) (P.cubicMask (a,(P.rawRead (q,a)).2)) n}
 local notation "C₀" => AtCompression q a ha imm
-local notation "Z" => (ChartParam×CubicKernelCoordinates C₀.ker)
+local notation "Z" => (ChartParam×CubicKernelCoordinates (C₀).ker)
 local notation "Tang" => plane⊓pivot.read.ker
 variable {b P}
 
@@ -382,7 +382,7 @@ theorem MaterialKernelPatch.RawSignedProgram.winning_original_material_time
         ∃ v : Fin 96 → ℝ,LinearIndependent ℝ (fun i => physicalReadingForms X V i v)) :
     let c := w.1
     let u := L.u j w
-    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv C₀.ker).symm w.2)
+    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
     let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt (MarkForms c) (MarkCmp c hx imm) (u+(x:Cov)))=2}
     ∃ (gauge : pivot.read u=1) (U : Set pivot.read.ker),IsOpen U ∧ 0∈U ∧
       ∃ (ψ : AngularTime → Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
@@ -415,7 +415,7 @@ def MaterialKernelPatch.RawSignedProgram.originalTimeBracket
     (j : Fin (n/(17*96))) : Prop :=
     let c := w.1
     let u := L.u j w
-    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv C₀.ker).symm w.2)
+    let σ := P.varyingStressEquiv b q a ha c.1 c.2 hx imm ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)
     let ordinary := {x : pivot.read.ker | finrank ℝ (rightAt (MarkForms c) (MarkCmp c hx imm) (u+(x:Cov)))=2}
     ∃ (gauge : pivot.read u=1) (U : Set pivot.read.ker),IsOpen U ∧ 0∈U ∧
       ∃ (ψ : AngularTime → Tang) (r : AngularTime → Fin 2 → Cov) (l : AngularTime → Fin 2 → LeftSpace c hx imm)
@@ -572,9 +572,10 @@ end BufferedCoreTime
 
 section ReachedTime
 
-open _root_.CriticalEmbedding.Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
+open _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing SliceCoordinates NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch06
+open Installation.FiniteInstallationFamily hiding Scale
+open CriticalEmbedding.ThirdBatch06
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype SpectralRoomShared.formAddGroup
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
@@ -644,7 +645,7 @@ local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := si
 local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
 local notation "fullFrame" inv₀:arg point₀:arg => recipeTerminalFrame names data₁ fraction inv₀ point₀
   (fun y => carried (inv₀ (point₀ y))) pulseVector
 
