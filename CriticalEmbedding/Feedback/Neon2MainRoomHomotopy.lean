@@ -2057,7 +2057,9 @@ theorem exists_room_sourceProjection_price
                 ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
       have hBufEq : ((d : ℝ) / (b : ℝ)) ^ S_ord * gapFac = ((d : ℝ) / buffer_eff) ^ S_ord := by
         dsimp only [gapFac, buffer_eff]
-        rw [← mul_pow, div_div_eq_mul_div, mul_comm (d : ℝ), mul_div_assoc]
+        rw [← mul_pow]
+        congr 1
+        rw [div_div_eq_mul_div, div_mul_eq_mul_div]
       calc
         _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * (C_main + C_tail) *
               ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by linarith only [hPart1, hPart2]
