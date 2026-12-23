@@ -1,7 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedMetricUnitsCore
-import CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts
 import CriticalEmbedding.Coefficients.NativeMaterialSpectralCharts
-/-! Purchased polar nominal values, grouped values, and smooth grouped germs (Chain-B-independent). -/
+/-! Purchased polar nominal values, grouped values, and smooth grouped germs (independent of the analytic starts). -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -10,10 +9,10 @@ set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
-set_option linter.all false
+set_option linter.unusedSectionVars false
 
 open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Coefficients.RewrittenPrefix
@@ -210,6 +209,7 @@ theorem OriginalInstalledHeight.measured_embedded_start
   exact ⟨installed, len.symm ▸ (Nat.le_add_left 2 bCount)⟩
 
 
+set_option maxHeartbeats 1200000 in
 /-- At a true pulse field the angle, held operator and every one of the
 residual columns of the named Gaussian packet agree with the installed
 table. This equality holds for the full stress space. -/
@@ -228,31 +228,17 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
   intro mark held cols residual
   have column (l : OldLine n) :
       materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l=cols l x := by
-    rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code
-      (materialPulseInterval 4).2.1 radius₁ B spray]
-    have hpt : physicalPulseCoordinate (materialPulseInterval 4).2.1
-        (sprayPulse lowerₚ upperₚ orderₚ (groupedUnitMark mark).1.2) =
-        physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x) :=
-      congrArg (physicalPulseCoordinate (materialPulseInterval 4).2.1)
-        (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
-    have hfn : ∀ (t₁ t₂ : Pulse), t₁ = t₂ →
-        SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
-          spray (materialRawDecode q) (fun _ => t₁) l x =
-        SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
-          spray (materialRawDecode q) (fun _ => t₂) l x := by
-      rintro _ _ rfl
-      rfl
-    have hbeta :
-        SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
-          spray (materialRawDecode q) (fun _ => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x)) l x =
-        cols l x := rfl
-    exact (hfn _ _ hpt).trans hbeta
+    -- At the actual mark the affine coordinate is already the pulse used
+    -- in cols.  Projecting the corresponding normal column fixes it.
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (cols l x v)
   have sameHeld :
       (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε (sprayMark orderₚ (groupedUnitMark mark))).toLinearMap=held := by
-    change nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
-      (x, angle, sprayPulse lowerₚ upperₚ orderₚ (physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))) =
-      nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x, angle, pulse x)
-    rw [sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x)]
+    let atPulse : Icc lowerₚ upperₚ → (Old x →ₗ[ℝ] (Fin (bCount+1) → ℝ)) :=
+      fun v => nativeOriginalHeldOperator «D» raw z m ρ θ d ds (lo:=lowerₚ) (hi:=upperₚ)
+        δ C code ε (x,angle,v)
+    exact congrArg atPulse (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
   have sameResidual :
       originalFourierResidual «D» raw z sf ds x (fun l =>
         (materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l).toLinearMap) angle=residual :=
@@ -261,21 +247,20 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
   apply congrArg (chartNamedShape tensor chart)
   exact congrArg₂ (completePacketOperator order basis) sameHeld sameResidual
 
-private theorem fundedCarriedMainPacket_eq_carriedMainPacket
-    {n N m : ℕ} {Reg Res Ord Ax Mode SiteT : Type*} [Fintype Reg]
-    {W : EuclideanSpace ℝ (Fin n) → Type*} [∀ x, NormedAddCommGroup (W x)]
-    [∀ x, InnerProductSpace ℝ (W x)] [∀ x, CompleteSpace (W x)]
-    (T : TerminalFourierData Reg Res Mode (EuclideanSpace ℝ (Fin n)) W)
-    (data : SlowDebit.FourPartData Ord Res Ax Mode SiteT (EuclideanSpace ℝ (Fin n)))
-    (L : ∀ x, WithLp 2 (EuclideanSpace ℝ (Fin (m+1)) × W x) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin N))
-    (receive : Ax → Fin (m+1)) :
-    fundedCarriedMainPacket T data L receive = carriedMainPacket T data L receive := by
-  unfold fundedCarriedMainPacket carriedMainPacket
-  congr 1
-
 variable (selectedSeeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names)
 
+open SliceCoordinates Installation.FiniteStageMetricBudget
+local notation "polarFraction" => (fun j : Fin bCount => donorFraction χ
+  (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (Fin.castSucc j))
+local notation "polarCarry" => realize_carries innerData graphCols initialRef width alphaRatios pulseWidth αp graphColsValid doors (bCount+1)
+local notation "polarSplit" => HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth
+  (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
+  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors
+local notation "polarPulse" => fun x : M =>
+  pulseK innerData graphCols prior (x,(pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x)
+
+set_option maxHeartbeats 3200000 in
 include rawSmooth b in
 /-- Evaluate the purchased model on the exact Gaussian nominal row at a
 positive-scale observation. Both coordinate bases come from its selected
@@ -312,46 +297,22 @@ theorem purchased_polar_nominal_value
     (horizontal:=selectedSeeds.horizontal_read a) (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray)
     (rotation:=materialRawDecode q) (ord:=ratios) (pulseRatio:=rp) (terminalRatio:=rt)
     tensor rawSmooth solved.2.1 hs ranged marked b c center terminalWidth y hy
+  -- Transport the inverse chart once, leaving the funded packet opaque to simp.
+  let modelFor (inv : Model → M) : Fibre →L[ℝ] CriticalEmbedding.E qFrame :=
+    let point := fun v : Model => center+(terminalWidth:ℝ) • v
+    let frame := recipeTerminalFrame names innerData polarFraction inv point
+      (fun v => recipeCarriedAxes initialRef (selectedSeeds.original a) (stRun (bCount+1)) polarCarry (inv (point v)))
+      polarPulse
+    let packet := fundedCarriedMainPacket (terminalFourierChartData table₀ inv)
+      (terminalDebitChartData H₁ inv) (fun v => polarSplit (inv v)) id
+    terminalTensorStressRead tensor
+      (frame.model strength point y+readTensor (frame.reader strength y)
+        (packetAcceleration packet center terminalWidth y))
+  refine (congrArg modelFor invEq).trans ?_
   apply ContinuousLinearMap.ext
   intro Q₀
   ext h
-  have hfn : ∀ (inv₁ inv₂ : Model → M), inv₁ = inv₂ →
-    (let point := fun v : Model => center+(terminalWidth:ℝ) • v
-     let frame₁ := recipeTerminalFrame names innerData
-       (fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc)
-       inv₁ point
-       (fun v => recipeCarriedAxes initialRef (selectedSeeds.original a) (stRun (bCount+1))
-         (realize_carries innerData graphCols initialRef width alphaRatios pulseWidth αp graphColsValid doors (bCount+1))
-         (inv₁ (point v)))
-       (fun z₀ : M => pulseK innerData graphCols prior (z₀, (pulseWidth:ℝ)⁻¹ * (innerData).pulsePhase z₀))
-     let packet₁ := fundedCarriedMainPacket (terminalFourierChartData table₀ inv₁)
-       (terminalDebitChartData H₁ inv₁)
-       (fun v => realizedTerminalSplit innerData f u physicalHeight s place.smooth
-         (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-         (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors (inv₁ v)) id
-     terminalTensorStressRead tensor
-       (frame₁.model strength point y + readTensor (frame₁.reader strength y)
-         (packetAcceleration packet₁ center terminalWidth y)) Q₀ h) =
-    (let point := fun v : Model => center+(terminalWidth:ℝ) • v
-     let frame₂ := recipeTerminalFrame names innerData
-       (fun j : Fin bCount => donorFraction χ upperSiteLabel j.castSucc)
-       inv₂ point
-       (fun v => recipeCarriedAxes initialRef (selectedSeeds.original a) (stRun (bCount+1))
-         (realize_carries innerData graphCols initialRef width alphaRatios pulseWidth αp graphColsValid doors (bCount+1))
-         (inv₂ (point v)))
-       (fun z₀ : M => pulseK innerData graphCols prior (z₀, (pulseWidth:ℝ)⁻¹ * (innerData).pulsePhase z₀))
-     let packet₂ := carriedMainPacket (terminalFourierChartData table₀ inv₂)
-       (terminalDebitChartData H₁ inv₂)
-       (fun v => realizedTerminalSplit innerData f u physicalHeight s place.smooth
-         (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
-         (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors (inv₂ v)) id
-     terminalTensorStressRead tensor
-       (frame₂.model strength point y + readTensor (frame₂.reader strength y)
-         (packetAcceleration packet₂ center terminalWidth y)) Q₀ h) := by
-    rintro inv₁ _ rfl
-    dsimp only
-    rw [fundedCarriedMainPacket_eq_carriedMainPacket]
-  exact (hfn (pull i) (extChartAt IM c).symm invEq).trans (rows Q₀ h)
+  exact rows Q₀ h
 
 
 include rawSmooth in
@@ -376,7 +337,9 @@ theorem purchased_polar_grouped_value
     let nominal := fun (k : PaidMark n M lowerₚ upperₚ) (atX : k.1=x) =>
       groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
         (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q) k names
-        (selectedSeeds.basis a k.1) tensor (atX.symm ▸ (show x ∈ (extChartAt IM c).source from (extChartAt IM c).map_target hy))
+        (selectedSeeds.basis a k.1) tensor (Eq.mpr
+          (congrArg (fun z : M => z ∈ (extChartAt IM c).source) atX)
+          ((extChartAt IM c).map_target hy))
     ∃ (j : T.ids) (v : HeldChartMark Model (n/20)) (atMark : T.decode j v=mark),
       v∈T.K j ∧ model=nominal (T.decode j v) (congrArg Prod.fst atMark) ∧ Surjective model := by
   classical
@@ -390,7 +353,7 @@ theorem purchased_polar_grouped_value
     (nativeLiftDecode_coordinates (I:=IM) (T.center j:M) j.val.2.2 seed₀ (T.source j seed₀ hK)).trans rep
   have modelEq : model=nominal mark rfl := purchased_polar_nominal_value
     (b:=b) (rawSmooth:=rawSmooth) (width:=width) (pulseWidth:=pulseWidth)
-    (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
+      (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
     (selectedSeeds:=selectedSeeds) (terminalWidth:=terminalWidth) i c a preferred tensor center y
     hy solved hs ranged marked
   have onto : Surjective (nominal mark rfl) := groupedNominalRow_surjective
@@ -458,7 +421,7 @@ theorem purchased_polar_grouped_germ
       T j names (fixedSeeds.basis a) tensor c (t v)
     unfold groupedSectorNominal
     rw [hv.2.2]
-    simp only [hsource, ↓reduceDIte]
+    simp only [dif_pos hsource]
     exact read
   exact ⟨inK,actual,regular,nearby,same,same.fderiv_eq⟩
 
