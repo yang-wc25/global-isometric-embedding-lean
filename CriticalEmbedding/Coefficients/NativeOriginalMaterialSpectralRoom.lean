@@ -564,9 +564,6 @@ theorem MaterialKernelPatch.RawSignedProgram.material_time_of_gaussian_core
   exact L.winning_original_material_time w (sub hw) hp j href width spray hf hflag hsite hinner
     hsol gonto Names (NB imm μ) (TC μ) normal ⟨rank,v,ind⟩
 
-/-- A Gaussian contraction in the coordinates that bought the room equals
-the actual fast covector in any later paid-row order and normal frame. -/
-
 end BufferedCoreTime
 
 

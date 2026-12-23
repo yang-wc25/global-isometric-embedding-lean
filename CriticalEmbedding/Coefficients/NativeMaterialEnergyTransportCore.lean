@@ -756,9 +756,6 @@ theorem FiniteGaussianChartRooms.finite_nominal_unit_kernel_recovery
     labels metric positive coords tolerance htol
   exact ⟨δ₁,hδ,fun i => (all i).2⟩
 
-/-- The early uniform full-rank reserve applies at the actual material
-point, closed pulse representative, and complete named output frame. -/
-
 end PhysicalEnergyTransport
 end NominalUnitShell
 end OriginalNominalPacket
