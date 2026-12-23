@@ -339,7 +339,8 @@ theorem nominalPacketShape_original (x : M) (hx : x∈(chart₀).source)
     apply Prod.ext
     · change held₀ (chart₀ x,a,(pulseMark ((chart₀).symm (chart₀ x)) t).val)=_
       rw [(chart₀).left_inv hx]
-    · apply Finset.sum_congr rfl
+    · dsimp only [freeMaterialPacket,rotatedChartResidual]
+      apply Finset.sum_congr rfl
       intro l _
       rfl
   change join₀ (free₀ (chart₀ x,a,t)) Q=_
@@ -375,8 +376,8 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
   have inΩ : at₀∈Ω₀ := ⟨(chart₀).map_source hx,mem_univ _⟩
   have oo : IsOpen Ω₀ := (isOpen_extChartAt_target (I:=IM) c).prod isOpen_univ
   have base := (ss.contDiffAt (oo.mem_nhds inΩ)).differentiableAt (by simp)
-  have vins := (hasFDerivAt_const (𝕜:=ℝ) a (chart₀ x)).prodMk
-    ((hasFDerivAt_id (𝕜:=ℝ) a).prodMk (hasFDerivAt_const (𝕜:=ℝ) a t))
+  have vins := (hasFDerivAt_const (𝕜:=ℝ) (chart₀ x) a).prodMk
+    ((hasFDerivAt_id (𝕜:=ℝ) a).prodMk (hasFDerivAt_const (𝕜:=ℝ) t a))
   have derivative := evaluate.hasFDerivAt.comp a (base.hasFDerivAt.comp a vins)
   have ds₀ : HasDerivAt arc ω₀ 0 := by
     apply hasDerivAt_pi.mpr
@@ -481,14 +482,14 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     rw [←pulse]
     apply Subtype.ext
     change (lo₄+(hi₄-lo₄)*(mark.1.2:ℝ)-lo₄)/(hi₄-lo₄)=(mark.1.2:ℝ)
-    field_simp [(width₄).ne'] <;> ring
+    field_simp [(sub_pos.mpr width₄).ne'] <;> ring
   have cols : cols₀ t x=materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter := by
     funext l
     rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code width₄ materialRad baseField spray]
     apply ContinuousLinearMap.ext
     intro h
     apply Subtype.ext
-    have hpt : time₀ t x = physicalPulseCoordinate width₄ (sprayPulse lo₄ hi₄ ord₄ mark.1.2) :=
+    have hpt : (time₀ t) x = physicalPulseCoordinate width₄ (sprayPulse lo₄ hi₄ ord₄ mark.1.2) :=
       congrArg (physicalPulseCoordinate width₄) pulse.symm
     simp only [SliceCoordinates.electedSliceColumn,ContinuousLinearMap.coe_codRestrict_apply,hpt]
   have named : fr.comp (C₀ z₀)=shape := by
@@ -536,16 +537,19 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
   · let X := P.cubicCompression b parameter (site₀ parameter u) hs imm
     let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ)
     let N := P.nativeStressAtMark b parameter u hp imm
-    obtain ⟨_,_,_,_,_,_,onto,_,_⟩ := core w hw
-    obtain ⟨_,lift,hcarried,_⟩ := P.gaussian_full_shape_pencil b width₄ spray parameter u hp imm onto gonto labels basis j hx
-    have mat := (L.physical w (sub hw)).choose_spec.1
+    have hphys := L.physical w (sub hw)
+    have onto := hphys.choose_spec.2.2.2.2.choose
+    have hpen := P.gaussian_full_shape_pencil b width₄ spray parameter u hp imm onto gonto labels basis j hx
+    refine Exists.elim hpen.2 fun lift hlift => ?_
+    have mat := hphys.choose_spec.1
     have rep : (N moved).val=P.heldTensor b (site₀ parameter u) hs moved.val := by
       apply original_polar_ext j hx
       intro l
-      obtain ⟨k,rfl⟩ := cot.surjective l
+      refine Exists.elim (cot.surjective l) fun k hk => ?_
+      rw [←hk]
       exact (mat.2.1 moved k k).symm.trans (P.heldTensor_read b (site₀ parameter u) hs moved.val k k)
     have eqv : (lift moved).val=originalChartTensorEquiv j hx σ₀ :=
-      (hcarried moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
+      (hlift.1 moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
     rw [named,←eqv]
     exact (lift moved).property
 
@@ -580,8 +584,11 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
         L.u L.right L.left (w₀ u ξ) group ∧
       InstalledCubicSuccess j metric coords (fr.comp (C₀ z₀)) des (originalChartTensorEquiv j hx σ₀) sign ∧
       (fr.comp (C₀ z₀)) (originalChartTensorEquiv j hx σ₀)=0 := by
-  have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
-    g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
+  have ans := MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε)
+    (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+    L g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
     labels basis metric positive coords
   exact ⟨ans.1,ans.2.1.forget,ans.2.2⟩
 
@@ -615,8 +622,11 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed
         (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
         L.u L.right L.left (w₀ u ξ) group ∧
       InstalledCubicSuccess j metric coords (fr.comp (C₀ z₀)) des (originalChartTensorEquiv j hx σ₀) sign := by
-  let h := L.nominal_core_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
-    g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
+  let h := MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε)
+    (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+    L g group v K low core hlow sub u ξ hw hp gonto hx a t angular pulse smooth hf hd hsf hds solved
     labels basis metric positive coords
   exact ⟨h.1,h.2.1⟩
 

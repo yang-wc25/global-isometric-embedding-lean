@@ -349,12 +349,14 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
       (P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
         L.u L.right L.left w group) ≤ cubicReadingOpNorm*(cap*cost) := by
-  refine Exists.elim (L.reached_contraction_error (seed:=seed) (σ:=σ) (strength:=strength)
+  refine Exists.elim (MaterialKernelPatch.RawSignedProgram.reached_contraction_error
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε)
+    (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
     (parameter:=parameter) (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
-    a ξ group mem hp gonto hf j c center s y hy cap loc reads metric posMetric coords)
+    L a ξ group mem hp gonto hf j c center s y hy cap loc reads metric posMetric coords)
     fun source entry => ?_
   refine ⟨source,?_⟩
   intro mark w hs cot change packet shape Y T original table cost
@@ -521,12 +523,14 @@ theorem FiniteGaussianChartRooms.installed_reached_target
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
     tensor (chart i) center s y hy price valPrice framePrice total hprice hval hframe full a ξ group
     priceAt (place.trans physical)) fun _ rows => ?_
-  refine Exists.elim (L.reached_structured_distance (seed:=seed) (σ:=σ) (strength:=strength)
+  refine Exists.elim (MaterialKernelPatch.RawSignedProgram.reached_structured_distance
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε)
+    (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
     (parameter:=parameter) (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
-    a ξ group (sub member) hp ontoHeld hf tensor (chart i) center s y hy fee hf₀
+    L a ξ group (sub member) hp ontoHeld hf tensor (chart i) center s y hy fee hf₀
     (place.trans physical) rows metric posMetric coords) fun src distance => ?_
   have geometryAt := charts i w member image hp
   have estimate := distance.trans
@@ -621,7 +625,11 @@ theorem OriginalPolarSeeds.installed_signed_targets
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
               g imm old sign order κ jets tensor metric coords (chart i) (center i) s y Y₀ := by
   intro valid cores inside η early menus
-  have hwidth := seeds.original_terminal_width (Radii:=Radii) (baseField:=baseField)
+  have hwidth := OriginalPolarSeeds.original_terminal_width («D»:=«D») (raw:=raw) (z:=z) (m:=m)
+    (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀) (h₇:=h₇)
+    (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
+    (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) tensor b href imm hf hd hflag hsite solved smoothWeight
     chart charts total η htotal (originalStructuredTolerance_pos hk hgeo)
   obtain ⟨hratio,last,hlast,small⟩ := hwidth

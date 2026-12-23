@@ -228,7 +228,7 @@ private theorem nominal_pulse_continuous (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,�
   apply Continuous.subtype_mk
   have eq (z : M×ℝ) : ((pulseMark z.1 z.2):ℝ)=lo+(hi-lo)*(norm z:ℝ) := by
     change _=lo+(hi-lo)*((((pulseMark z.1 z.2):ℝ)-lo)/(hi-lo))
-    field_simp [sub_ne_zero.mpr (materialPulseInterval 4).2.1.ne'] <;> ring
+    field_simp [(sub_pos.mpr (materialPulseInterval 4).2.1).ne'] <;> ring
   have same : (fun z : M×ℝ => ((pulseMark z.1 z.2):ℝ)) = fun z => lo+(hi-lo)*(norm z:ℝ) := funext eq
   rw [same]
   exact continuous_const.add (continuous_const.mul (continuous_subtype_val.comp cn))
@@ -355,8 +355,11 @@ theorem FiniteGaussianChartRooms.nominal_weak_success_on_unit_core
   have pt : sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ (μ u).1.2=pulseMark x t := pulse.symm
   let lift := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv _).symm ξ)
   let σ₀ := (P.nativeStressAtMark b parameter u hp imm lift).val
-  have ans := L.nominal_core_weak_installed_and_kernel (spray:=spray) (bounded:=bounded) (c:=c) (j:=j)
-    g group v K low core (hk.trans hlow) sub u ξ within hp (gonto _) hx a t ae pt smooth hf hd hsf hds solved
+  have ans := MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_kernel
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε)
+    (δ:=δ) (C:=C) (code:=code) (weight:=weight) (Radii:=Radii) (baseField:=baseField)
+    (spray:=spray) (parameter:=parameter) (bounded:=bounded) (c:=c) (j:=j)
+    L g group v K low core (hk.trans hlow) sub u ξ within hp (gonto _) hx a t ae pt smooth hf hd hsf hds solved
     labels (frame x) metric positive coords
   let z₀ : Host₀ := ((extChartAt IM c) x,a,t)
   change let x' := (extChartAt IM c).symm ((extChartAt IM c) x)
