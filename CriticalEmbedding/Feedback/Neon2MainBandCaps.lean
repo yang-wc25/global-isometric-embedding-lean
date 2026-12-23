@@ -1,7 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2MainBandExecution
-import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 import CriticalEmbedding.Feedback.Neon2MainStageOrders
-import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 
 /-!
 # Generic Single-Band Pre-State Transport Setup & Post-State Runner (`Neon2MainBandSetup`)
@@ -54,21 +51,8 @@ open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
-open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
-open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2MainStageA
-open CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
-open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
-open CriticalEmbedding.Feedback.Neon2MainRoomGeometryJets
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
-open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
-open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
-open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
-open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
-open CriticalEmbedding.Feedback.Neon2MainBandExecution
-open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
-open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2MainStageOrders
 
 local notation "Pos" => {s : ℝ // 0 < s}

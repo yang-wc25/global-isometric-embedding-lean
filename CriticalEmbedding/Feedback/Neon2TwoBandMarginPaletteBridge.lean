@@ -1,4 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeElectionDensityWindows
+import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
+import CriticalEmbedding.Coefficients.NativeChargedPhaseObservation
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Feedback.RecordedPacketContinuation
 import CriticalEmbedding.Endpoint.ManifoldCases

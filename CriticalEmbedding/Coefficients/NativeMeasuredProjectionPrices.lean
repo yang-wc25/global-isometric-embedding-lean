@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
 import CriticalEmbedding.Coefficients.NativeMeasuredNormalFrames
 
 /-! Modular slice `NativeMeasuredProjectionPrices` extracted from `NativeMeasuredSmoothedShape.lean`. -/
@@ -865,21 +866,7 @@ def PaidMaterialGrades.fixedFlight (n : ℕ) : PaidMaterialGrades n where
     dsimp only [J]
     omega
 
-/-- The displacement test accepts the quantitative interpolation interval;
-the original two-band test remains available with its original loss. -/
-def materialWindowLoss {n stage : ℕ} (interpolation : Bool)
-    (par : PhysicalFeedbackParameters n stage) (band loss : ℝ) : Prop :=
-  if interpolation then sampledFeedbackBand true par (band-2*par.β-2*loss)
-  else loss≤2*par.η
 
-theorem materialWindowLoss.band {n stage : ℕ} {interpolation : Bool}
-    (par : PhysicalFeedbackParameters n stage) {band loss : ℝ}
-    (choice : band=blockExponent stage ∨ band=blockExponent stage+2*par.β)
-    (paid : materialWindowLoss interpolation par band loss) :
-    sampledFeedbackBand true par (band-2*par.β-2*loss) := by
-  cases interpolation with
-  | false => exact gaussian_flight_exponent par choice paid
-  | true => exact paid
 
 include hh rawSmooth in
 /-- The initial-normal receipt and the same affine frame yield the uniform
