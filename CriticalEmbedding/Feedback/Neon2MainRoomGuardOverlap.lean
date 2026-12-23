@@ -691,6 +691,7 @@ theorem enlarge_chargedBufferedCover_for_transport
     fun _ => rfl, fun _ => rfl, fun _ => subset_union_right⟩
   · obtain ⟨h1, h2, h3, h4, h5⟩ := layout_std.1 a
     refine ⟨h1, h2, h3, h4, union_subset h5 ?_⟩
+    change extraBody a ⊆ (src a).body
     rw [(layout_std.2 a).2.1]
     exact (hExtraIn4 a).trans (closedBall_subset_closedBall (hWide (room a)))
   · obtain ⟨hSrc, hBody, hSupp⟩ := layout_std.2 a
