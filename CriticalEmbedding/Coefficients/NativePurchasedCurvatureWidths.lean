@@ -1,7 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedMetricUnitsCore
-import CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts
 import CriticalEmbedding.Coefficients.NativeMaterialTerminalPrices
-/-! Purchased terminal curvature widths and fixed-collar purchases (Chain-B-independent). -/
+/-! Purchased terminal curvature widths and fixed-collar purchases (independent of the analytic starts). -/
 
 noncomputable section
 set_option quotPrecheck false

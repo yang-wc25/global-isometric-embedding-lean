@@ -11,7 +11,7 @@ set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
@@ -159,7 +159,7 @@ open Module SignedPencils.P04
 
 local notation "matrixNames" => inventoryMeasuredRowNames «D»
 local notation "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
-local notation "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
+local notation "criticalColumns" pulse:arg => SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ
   radius₁ B spray (materialRawDecode q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
 
 /-- The explicit matrix of the full original held and Fourier packet in the
@@ -170,7 +170,7 @@ def OriginalCriticalPacketRows
     let mark := criticalMark x angle pulse
     let co := originalStressCoordinates b chart
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-    let R := originalFourierResidual «D» raw z sf ds x (fun i => (criticalColumns pulse i x).toLinearMap) angle
+    let R := originalFourierResidual (I:=IM) «D» raw z sf ds x (fun i => ((criticalColumns pulse) i x).toLinearMap) angle
     let full := completePacketOperator matrixNames frame G R
     let F := originalReadingMatrix co full
     let physical := groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
@@ -188,7 +188,7 @@ registered coordinates of the original stress. Its matrix has the
 critical codimension, an n-dimensional kernel, and the same action as
 the purchased chart on every original stress. -/
 theorem ElectedPulseGeometry.complete_registered_rows
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (rad : ℝ) (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (rot : OriginalFourRotation b «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
     (pulse : M→Icc lowerₚ upperₚ) (x : M) (angle : Angles)
@@ -199,7 +199,7 @@ theorem ElectedPulseGeometry.complete_registered_rows
   let mark := criticalMark x angle pulse
   let co := originalStressCoordinates b chart
   let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε mark
-  let R := originalFourierResidual «D» raw z sf ds x (fun i => (criticalColumns pulse i x).toLinearMap) angle
+  let R := originalFourierResidual (I:=IM) «D» raw z sf ds x (fun i => ((criticalColumns pulse) i x).toLinearMap) angle
   let full := completePacketOperator matrixNames frame G R
   let F := originalReadingMatrix co full
   let physical := groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
@@ -222,8 +222,10 @@ theorem ElectedPulseGeometry.complete_registered_rows
     groupedNominalRow_at_pulse («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
       (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q) (spray:=spray)
       pulse x angle matrixNames frame (registeredMaterialTensor n) chart
-  refine ⟨rows,rows.rowRank,by omega,?_,?_⟩
+  have dim : finrank ℝ F.mulVecLin.ker = n := by omega
+  refine ⟨rows,rows.rowRank,dim,?_,?_⟩
   · intro Q i
+    change F.mulVec (co Q) i = physical (originalChartTensorEquiv (registeredMaterialTensor n) chart Q) i
     rw [chartRead]
     exact (congrFun (originalReadingMatrix_apply co full Q) i).trans
       (chartNamedShape_apply (registeredMaterialTensor n) chart full Q i).symm
@@ -237,7 +239,7 @@ critical register. Matrix statements and all tolerances are properties
 of this single selected rotation and spray. -/
 def RegisteredPreferredGaussianProgram
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) : Prop :=
     let cut (i : «ι») : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
       simpa only [←charts i] using atlas.supportCutoff i
     let inChart (i : «ι») := originalCutoffBody_source atlas chart i (cut i)
@@ -282,7 +284,7 @@ def RegisteredPreferredGaussianProgram
 
 theorem PreferredMeasuredGaussianProgram.registered_menus
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (rad : ℝ) (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code b g weight rad)
     (source : PreferredMeasuredGaussianProgram (hh:=hh) (seed:=seed) (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
       (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (g:=g) (g₀:=g₀) (h₇:=h₇)
@@ -311,7 +313,7 @@ registered matrices together with every price of their selected pulse. -/
 def FundedRegisteredCriticalFiber
     (chart : «ι»→M)
     (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
     (f₀ : «D».Inputs → M → ℝ) (hf₀ : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j))
     (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
     (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
@@ -367,7 +369,7 @@ def FundedRegisteredCriticalFiber
 theorem FundedPreferredGaussianFiber.registered_candidate
     (chart : «ι»→M)
     (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (r : ℝ) (Nmin : Fin 2 → ℕ)
     (f₀ : «D».Inputs → M → ℝ) (hf₀ : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (f₀ j))
     (t : Fin (Module.finrank ℝ (FiniteJetParameters «D».atlas «D».Inputs)) → ℝ)
     (old : Set (OldLine n → M → ℝ)) (bank : Set (Fin 2 → M → ℝ))
@@ -405,10 +407,10 @@ theorem FundedPreferredGaussianFiber.registered_candidate
 /-- The original preferred atlas with its canonical material coordinates,
 held matrix and full critical matrix at the winning Gaussian rotation. -/
 def OriginalRegisteredCriticalMaterial
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (g : Reference.Draft.Metric n M)
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (g : Reference.Draft.Metric n M)
     (neighborhoods : M→Set M) (Nmin : Fin 2→ℕ)
-    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E Q)
-    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height)
+    (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n) (height : M→CriticalEmbedding.E ((n-2)*(n-1)/2))
+    (hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
     (s : ℝ) (dist : M→M→ℝ) (cb db : ℝ) (lim : M→Amb)
     {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i)) : Prop :=
@@ -435,7 +437,7 @@ def OriginalRegisteredCriticalMaterial
           t old bank w (Metric.ball 0 1)
 
 theorem OriginalPreferredGaussianMaterial.registered_critical_material
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (neighborhoods : M→Set M) (Nmin : Fin 2→ℕ)
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (source : OriginalPreferredGaussianMaterial imm g neighborhoods Nmin g₀ h₇ height hh s dist cb db lim atlas chart charts) :
@@ -449,22 +451,24 @@ theorem OriginalPreferredGaussianMaterial.registered_critical_material
     (atlas:=atlas) chart charts imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const)
     t old bank w (Metric.ball 0 1) chosen
 
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
+
 /-- Choose the absolute dimension first, the prescribed metric and original
 horizontal start next, and the raw material, coupling and rotation once. -/
 theorem original_metric_registered_critical_starts
     (large : originalCriticalMeasurementThreshold≤n)
     (g : Draft.Metric n M) (U : M→Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2→ℕ)
     (horizontal : Draft.horizontalStart n M) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans (originalMeasuredThreshold_spec (originalCriticalMeasurementThreshold_spec large).1).1))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
       ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
-      (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
+      (∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
-      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
-        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x)) ∧
+      ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height,
+        Function.Injective height ∧ (∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) height x)) ∧
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
@@ -474,7 +478,7 @@ theorem original_metric_registered_critical_starts
           referenceGraph u height s=(fun x => s • height x)) ∧
         ∃ f : M → Amb,Draft.c1Realizes g₀ f ∧ Draft.approximationContract g₀ f ∧
           ∃ (refF : M → Amb) (a : ℝ),0<a ∧ a≤1/16 ∧ ContMDiff IM 𝓘(ℝ,Amb) ∞ refF ∧
-          ∃ imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) refF x),
+          ∃ imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) refF x),
             (∀ x,‖refF x-f x‖≤a) ∧ referenceDerivativeBound g₀ f refF a ∧
             ∃ (indices : Finset M) (atlas : BufferedScalarAtlas indices n M),
               (∀ i w,|atlas.cutoff i w|≤1) ∧
@@ -514,9 +518,9 @@ theorem OriginalCriticalPacketRows.unit_kernel
     let k : PaidMark n M lowerₚ upperₚ := (x,angle,pulse x)
     let co := originalStressCoordinates b chart
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε k
-    let cols := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
+    let cols := SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
       (materialRawDecode q) (fun y => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse y))
-    let R := originalFourierResidual «D» raw z sf ds x (fun l => (cols l x).toLinearMap) angle
+    let R := originalFourierResidual (I:=IM) «D» raw z sf ds x (fun l => (cols l x).toLinearMap) angle
     let full := completePacketOperator (inventoryMeasuredRowNames «D») frame G R
     let A := originalReadingMatrix co full
     let gram := originalRegisteredMetricGram (g:=g) b x chart
@@ -532,7 +536,7 @@ theorem OriginalCriticalPacketRows.unit_kernel
     registeredUnitKernel_exists (g:=g) b x chart full (by rw [oldDim]; exact pos),?_,?_⟩
   · intro v
     have eq := registeredUnitKernel_mem co full (stressMetricCLM g x) v
-    rw [show full.ker=G.ker⊓R.ker from completePacketOperator_ker _ _ _ _] at eq
+    rw [show full.ker=G.ker⊓R.ker from packetStratumRows_ker (inventoryMeasuredRowNames «D») frame G R] at eq
     exact eq
   · exact ⟨registeredUnitKernelHomeomorph co full (stressMetricCLM g x),fun _ => rfl,fun _ => rfl⟩
 
@@ -541,7 +545,7 @@ theorem OriginalCriticalPacketRows.unit_kernel
 and the entire terminal purchase of this same rotation. -/
 theorem RegisteredPreferredGaussianProgram.to_preferred
     (chart : «ι»→M) (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (imm : ∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (source : RegisteredPreferredGaussianProgram (hh:=hh) (seed:=seed) (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf)
       (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (g:=g) (g₀:=g₀) (h₇:=h₇)
       (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim)
