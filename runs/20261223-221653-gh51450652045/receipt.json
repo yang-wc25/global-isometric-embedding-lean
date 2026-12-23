@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51450652045",
+  "timestamp_utc": "2026-12-23T22:17:26Z",
+  "commit_sha": "266c4507ab77c58333e782505bf61c32b6a10423",
+  "worker_session": "gh-actions-51450652045",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 303,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2TwoPartitionVisibilityCore"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration.twoPartition_visible_radial_cell_words_of_covers"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2TwoPartitionVisibilityCore.lean": {
+      "bytes": 29515,
+      "git_blob_sha": "cba310f9da3fd59430061b8d8a31e07d66f1fc1a"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 32.37,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2TwoPartitionVisibilityCore",
+      "exit_code": 0,
+      "duration_sec": 27.11,
+      "output_bytes": 4731624
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 3.08,
+      "output_bytes": 4020
+    }
+  ]
+}
