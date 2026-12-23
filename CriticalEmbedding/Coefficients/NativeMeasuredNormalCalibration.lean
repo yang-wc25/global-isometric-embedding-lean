@@ -727,7 +727,7 @@ theorem relative_frame_gain_on_ball
     strength₀⁻¹ (inv_nonneg.mpr hs.le) fixed (fun v=>by simpa only [←same] using lower v)
     ((project z hz).trans smallP) cost u
   rw [congrFun shape z]
-  simpa only [_root_.mul_inv_rev,div_eq_mul_inv] using real
+  simpa only [_root_.mul_inv_rev,div_eq_mul_inv,ContinuousLinearMap.comp_apply] using real
 
 /-- At the calibration center the output change is the identity. The
 projection of the actual frame therefore gives a direct bound there. -/
