@@ -232,7 +232,7 @@ theorem registeredUnitKernel_exists (b₀ : Basis (Fin n) ℝ Model) (x : M) {c 
     ⟨by simpa only [co.symm_apply_apply] using ker,
      by rw [co.symm_apply_apply]; exact unit⟩⟩
 
-/-- `registeredStressCoordinateMetric` and `registeredStressCoordinateMetric_positive` are imported
+/- `registeredStressCoordinateMetric` and `registeredStressCoordinateMetric_positive` are imported
 from `CriticalEmbedding.Feedback.PositiveProjectionPrice`. -/
 
 section ReachedUnitStress
