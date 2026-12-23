@@ -632,6 +632,216 @@ private theorem stage1_complete_split_zeroMean_of_par_eq
   have hcnt : A₁.mean.count = 0 := by rw [hmeanEq]; rfl
   exact ⟨A₁, hspec, hcnt, huses hsupp₁, hfine, hret⟩
 
+set_option linter.constructorNameAsVariable false in
+/-- Opaque-book Stage-2 auxiliary bridge converting the pointwise `SingleLetterOwnerSolve`
+hypothesis on `coverU` into the existential `(P₀, V₀, Z₀, ..., harm₂, pm₂)` package expected
+by `physicalQuarticPacketSolve_of_twoTier_unified_closure` on `enlargePrimaryCover coverU`,
+keeping `site, samp, K₂f, cost₁, A_tight` completely opaque so `refine` never unfolds
+`twoTierSampling` or `twoTierCost₂Final`. -/
+private theorem twoTier_atomic_stage2_bridge
+    (kernels : Fin 3 → MaterialGridKernelCosts)
+    (K₂f : NativeGridSeedCosts) (samp : PhysicalFeedbackParameters n r)
+    (hparEq : parₛ K₂f = samp)
+    (cost₁ rawCost₀ : NativeGridSeedCosts) (C_P C_M : ℝ≥0) (fee A_tight : ℝ)
+    (coarse meshFine : Pos) (gradeNext : ℕ)
+    (origin : «ι» → X) (box : Finset (Fin n → ℤ))
+    (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
+      gridCardinalStencil (nativeChart (site.chart a) (origin a) coarse x) ⊆ box)
+    (U : Weight) (coverU : MixedPrimaryCover (live) U)
+    (CU CP LU LP C L' : ℝ≥0)
+    (hCU : coverU.countRate ≤ C) (hLU : coverU.loss ≤ L')
+    (hCsum : CU + CP ≤ C) (hLU' : LU ≤ L') (hLP' : LP ≤ L')
+    (hmany : C ≤ K₂f.primaryCount.coefficient)
+    (hloss : (L' : ℝ) ≤ (K₂f.primaryCount.loss : ℝ) * (samp.β + samp.η))
+    (hroomU :
+      let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+      ∀ x : M, ∃ PU : Finset Reg,
+        (PU.card : ℝ) ≤ (CU : ℝ) * site.amplitude ^ (-(LU : ℝ)) ∧
+        ∀ t : Cuts,
+          x ∈ tsupport (physicalGridPartition site.atlas site.center site.scale origin coarse box enough t) →
+          fourierCellPrimaryPalette (live) U coverU t.val.1
+            (nativeGridPaletteWindow (live) origin coarse t.val.1 t.val.2) ⊆ PU)
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (hmov2 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 2
+      let src := ((bookₛ K₂f).1 2).positiveRate
+      let cntRate := historyFineCellRate «ι» n (pricesₛ K₂f).primaryCount
+      let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+      ((cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
+    (herr2 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 2
+      let cntRate := historyFineCellRate «ι» n (pricesₛ K₂f).primaryCount
+      let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+      ((cntRate.coefficient : ℝ) * C_tr * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1)
+    (Y_w Z_w : Weight)
+    (husesY : (live).uses Y_w ((live).forcing U U U 0))
+    (husesZ : (live).uses Z_w ((live).forcing U Y_w U 1))
+    (hord21 : quarticFeedbackSourceOrder m₀ depthₛ 2 ≤ quarticFeedbackSourceOrder m₀ depthₛ 1)
+    (haux :
+      let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+      let order₁ := quarticFeedbackSourceOrder m₀ depthₛ 1
+      let order₂ := quarticFeedbackSourceOrder m₀ depthₛ 2
+      let fine := blockExponent r + 2 * samp.β
+      let τ := samp.β + samp.η
+      let T := mixedFourthZeroTensor (live) U Y_w Z_w
+      PhysicalBand.Priced site (PhysicalBand.renormalize T A_tight) order₂ coarse 1 →
+      PhysicalBand.Priced site (negSymmetricTensor (PhysicalBand.renormalize T A_tight)) order₂ coarse 1 →
+      PhysicalBand.Priced site (PhysicalBand.renormalize T A_tight) order₂ meshFine 1 →
+      PhysicalBand.Priced site (negSymmetricTensor (PhysicalBand.renormalize T A_tight)) order₂ meshFine 1 →
+      ∃ (P₀ V₀ Z₀ : Weight) (coverP₀ : MixedPrimaryCover (live) P₀) (K_P0 L_P0 ε₀ : ℝ),
+        0 ≤ K_P0 ∧ K_P0 ≤ 11 ∧ 0 ≤ L_P0 ∧ L_P0 ≤ 11 ∧ ε₀ ≤ 1 / 80 ∧
+        P₀.weight.mean = 0 ∧
+        (∀ l, ContMDiff IM IY ∞ (P₀.weight.imagField l)) ∧
+        Neon2TwoScale.HasSomeRightLabel P₀ ∧
+        (∀ b, ∃ j', coverP₀.primary b = Sum.inr j') ∧
+        (∀ x : M, ∃ PP : Finset Reg,
+          (PP.card : ℝ) ≤ (CP : ℝ) * site.amplitude ^ (-(LP : ℝ)) ∧
+          ∀ t : Cuts,
+            x ∈ tsupport (physicalGridPartition site.atlas site.center site.scale origin coarse box enough t) →
+            fourierCellPrimaryPalette (live) P₀ coverP₀ t.val.1
+              (nativeGridPaletteWindow (live) origin coarse t.val.1 t.val.2) ⊆ PP) ∧
+        (∀ a z, z ∈ site.obs a →
+          Nonempty (Stage0MarginPrices P₀.weight site.reference (site.chart a) z gradeNext
+            site.σ site.amplitude site.δ K_P0 L_P0 ε₀)) ∧
+        (∀ a z, z ∈ site.obs a →
+          (live).observedVelocityWindow P₀ a order₁ meshFine ⟨C_P, cost₁.primary.loss⟩ τ 0 z) ∧
+        ∃ (mean₀ : MaterialGridMeanData (q := q) j β basis
+            { site with demand := smulSymTensor A_tight⁻¹ T }
+            phase wave r m₀ rawRates rawCost₀ P₀ V₀ Z₀ 0),
+          (∀ a z, z ∈ (live).obs a →
+            site.amplitude * mean₀.value a z ≤
+              (C_M : ℝ) * (site.amplitude ^ (1 - (0 : ℝ)) * site.δ ^ (-3 / 2 : ℝ))) ∧
+          let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
+          let coverP := scalePrimaryCover (live) coverP₀ (Real.sqrt A_tight)
+          (∀ (o : «ι») (idx : Fin n → ℤ),
+            let z := nativeGridCenter (origin o) coarse idx
+            let mask := physicalGridSourceBody site.atlas site.center site.scale origin coarse o idx
+            let sec := nativeGridPaletteWindow (live) origin coarse o idx
+            let pal := fourierCellPrimaryPalette (live) U coverU o sec ∪
+              fourierCellPrimaryPalette (live) P coverP o sec
+            closedBall z (materialGridRadius n coarse) ⊆ site.obs o →
+            ∀ l ∈ selectedReturnWordSet pal 3 mask ((live).forcing U P U 1 o),
+            2 ≤ l.support.card →
+            Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 1) (kernels 1)
+              order₁ o l z (materialGridRadius n coarse) fine
+              (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
+          ∀ (R : Weight) (husesR : (live).uses R ((live).forcing U P U 1)),
+            (∀ (o : «ι») (idx : Fin n → ℤ),
+              let z := nativeGridCenter (origin o) coarse idx
+              let mask := physicalGridSourceBody site.atlas site.center site.scale origin coarse o idx
+              let sec := nativeGridPaletteWindow (live) origin coarse o idx
+              let pal := fourierCellPrimaryPalette (live) U coverU o sec ∪
+                fourierCellPrimaryPalette (live) P coverP o sec
+              closedBall z (materialGridRadius n coarse) ⊆ site.obs o →
+              ∀ l ∈ selectedReturnWordSet pal 4 mask
+                ((live).forcing U (appendMixedWeight Y_w P) (appendMixedWeight Z_w R) 2 o),
+              2 ≤ l.support.card →
+              Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 2) (kernels 2)
+                order₂ o l z (materialGridRadius n coarse) fine
+                (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
+            (let G₂ := twoScaleStage2Spectrum (live) origin coarse box enough U Y_w P Z_w R
+               coverU coverP husesY husesZ husesR
+             Nonempty (∀ a : Fin G₂.count, (mixedGridLabel G₂.labels a).support.card ≤ 1 →
+               SingleLetterOwnerSolve (q := q) j β basis site phase wave G₂ r m₀ rawRates K₂f
+                 origin coarse (fun c : Cuts => c.val.2) freq K_slow C_err γ_err a))) :
+    let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+    let order₁ := quarticFeedbackSourceOrder m₀ depthₛ 1
+    let order₂ := quarticFeedbackSourceOrder m₀ depthₛ 2
+    let fine := blockExponent r + 2 * samp.β
+    let τ := samp.β + samp.η
+    let coverXP := enlargePrimaryCover (live) coverU C L' hCU hLU
+    let T := mixedFourthZeroTensor (live) U Y_w Z_w
+    PhysicalBand.Priced site (PhysicalBand.renormalize T A_tight) order₂ coarse 1 →
+    PhysicalBand.Priced site (negSymmetricTensor (PhysicalBand.renormalize T A_tight)) order₂ coarse 1 →
+    PhysicalBand.Priced site (PhysicalBand.renormalize T A_tight) order₂ meshFine 1 →
+    PhysicalBand.Priced site (negSymmetricTensor (PhysicalBand.renormalize T A_tight)) order₂ meshFine 1 →
+    ∃ (P₀ V₀ Z₀ : Weight) (coverP₀ : MixedPrimaryCover (live) P₀) (K_P0 L_P0 ε₀ : ℝ),
+      0 ≤ K_P0 ∧ K_P0 ≤ 11 ∧ 0 ≤ L_P0 ∧ L_P0 ≤ 11 ∧ ε₀ ≤ 1 / 80 ∧
+      P₀.weight.mean = 0 ∧
+      (∀ l, ContMDiff IM IY ∞ (P₀.weight.imagField l)) ∧
+      Neon2TwoScale.HasSomeRightLabel P₀ ∧
+      (∀ b, ∃ j', coverP₀.primary b = Sum.inr j') ∧
+      (∀ x : M, ∃ PP : Finset Reg,
+        (PP.card : ℝ) ≤ (CP : ℝ) * site.amplitude ^ (-(LP : ℝ)) ∧
+        ∀ t : Cuts,
+          x ∈ tsupport (physicalGridPartition site.atlas site.center site.scale origin coarse box enough t) →
+          fourierCellPrimaryPalette (live) P₀ coverP₀ t.val.1
+            (nativeGridPaletteWindow (live) origin coarse t.val.1 t.val.2) ⊆ PP) ∧
+      (∀ a z, z ∈ site.obs a →
+        Nonempty (Stage0MarginPrices P₀.weight site.reference (site.chart a) z gradeNext
+          site.σ site.amplitude site.δ K_P0 L_P0 ε₀)) ∧
+      (∀ a z, z ∈ site.obs a →
+        (live).observedVelocityWindow P₀ a order₁ meshFine ⟨C_P, cost₁.primary.loss⟩ τ 0 z) ∧
+      (∀ a z, z ∈ site.obs a →
+        (live).observedVelocityWindow P₀ a order₂ meshFine ⟨C_P, cost₁.primary.loss⟩ τ 0 z) ∧
+      ∃ (mean₀ : MaterialGridMeanData (q := q) j β basis
+          { site with demand := smulSymTensor A_tight⁻¹ T }
+          phase wave r m₀ rawRates rawCost₀ P₀ V₀ Z₀ 0),
+        (∀ a z, z ∈ (live).obs a →
+          site.amplitude * mean₀.value a z ≤
+            (C_M : ℝ) * (site.amplitude ^ (1 - (0 : ℝ)) * site.δ ^ (-3 / 2 : ℝ))) ∧
+        let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
+        let coverP := scalePrimaryCover (live) coverP₀ (Real.sqrt A_tight)
+        (∀ (o : «ι») (idx : Fin n → ℤ),
+          let z := nativeGridCenter (origin o) coarse idx
+          let mask := physicalGridSourceBody site.atlas site.center site.scale origin coarse o idx
+          let sec := nativeGridPaletteWindow (live) origin coarse o idx
+          let pal := fourierCellPrimaryPalette (live) U coverXP o sec ∪
+            fourierCellPrimaryPalette (live) P coverP o sec
+          closedBall z (materialGridRadius n coarse) ⊆ site.obs o →
+          ∀ l ∈ selectedReturnWordSet pal 3 mask ((live).forcing U P U 1 o),
+          2 ≤ l.support.card →
+          Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 1) (kernels 1)
+            order₁ o l z (materialGridRadius n coarse) fine
+            (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
+        ∀ (R : Weight) (husesR : (live).uses R ((live).forcing U P U 1)),
+          (∀ (o : «ι») (idx : Fin n → ℤ),
+            let z := nativeGridCenter (origin o) coarse idx
+            let mask := physicalGridSourceBody site.atlas site.center site.scale origin coarse o idx
+            let sec := nativeGridPaletteWindow (live) origin coarse o idx
+            let pal := fourierCellPrimaryPalette (live) U coverXP o sec ∪
+              fourierCellPrimaryPalette (live) P coverP o sec
+            closedBall z (materialGridRadius n coarse) ⊆ site.obs o →
+            ∀ l ∈ selectedReturnWordSet pal 4 mask
+              ((live).forcing U (appendMixedWeight Y_w P) (appendMixedWeight Z_w R) 2 o),
+            2 ≤ l.support.card →
+            Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 2) (kernels 2)
+              order₂ o l z (materialGridRadius n coarse) fine
+              (materialCenterReserve site.amplitude samp.detLoss fee))) ∧
+          (let G₂ := twoScaleStage2Spectrum (live) origin coarse box enough U Y_w P Z_w R
+             coverXP coverP husesY husesZ husesR
+           ∃ (harm₂ : QuarticComponentData n «ι» G₂.count) (pm₂ : Fin G₂.count → QuarticModeField n M),
+             (∀ a, (mixedGridLabel G₂.labels a).support.card ≤ 1 →
+               G₂.reads harm₂ a ∧ harm₂.ModeReady site.chart site.obs site.reference site.σ site.δ
+                 (quarticFeedbackBase m₀ depthₛ 2) a (pm₂ a)) ∧
+             quarticModeBill (live) 3 (quarticFeedbackBase m₀ depthₛ 2) harm₂
+               (fun a => (mixedGridLabel G₂.labels a).support.card ≤ 1)) := by
+  intro Cuts order₁ order₂ fine τ coverXP T hPCp hPCn hPFp hPFn
+  obtain ⟨P₀, V₀, Z₀, coverP₀, K_P0, L_P0, ε₀, hKP0, hKP0_11, hLP0, hLP0_11, hε₀,
+    hP₀mean, hP₀imag, hP₀right, hrightP₀, hroomP₀, hMarginP₀, hvelP₀_1,
+    mean₀, hval₀, hcarrierR, hstage2⟩ := haux hPCp hPCn hPFp hPFn
+  refine ⟨P₀, V₀, Z₀, coverP₀, K_P0, L_P0, ε₀, hKP0, hKP0_11, hLP0, hLP0_11, hε₀,
+    hP₀mean, hP₀imag, hP₀right, hrightP₀, hroomP₀, hMarginP₀, hvelP₀_1,
+    fun a z hz => observedVelocityWindow_lower_order hord21 (hvelP₀_1 a z hz),
+    mean₀, hval₀, hcarrierR, ?_⟩
+  intro R husesR
+  obtain ⟨hcarrierU4, ⟨solves₂⟩⟩ := hstage2 R husesR
+  let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
+  let coverP := scalePrimaryCover (live) coverP₀ (Real.sqrt A_tight)
+  let G₂ := twoScaleStage2Spectrum (live) origin coarse box enough U Y_w P Z_w R
+    coverXP coverP husesY husesZ husesR
+  have hG₂spec := twoScaleStage2Spectrum_spec (live) origin coarse box enough U Y_w P Z_w R
+    coverXP coverP husesY husesZ husesR
+  have hrooms₂ : roomPaletteBound site phase wave G₂ coverXP :=
+    twoScaleStage2_roomPaletteBound site phase wave origin coarse box enough U Y_w P Z_w R
+      coverXP coverP husesY husesZ husesR CU CP LU LP hroomU hroomP₀ le_rfl le_rfl hCsum hLU' hLP'
+  obtain ⟨harm₂, p₂, _, hsingle₂, hbill₂, _⟩ :=
+    single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₂f samp
+      hparEq G₂ coverXP hrooms₂ origin coarse (fun c : Cuts => c.val.2)
+      hG₂spec.1 (fun c => (hG₂spec.2.2 c).1) hmany hloss freq K_slow C_err γ_err hmov2 herr2 solves₂
+  exact ⟨hcarrierU4, harm₂, p₂, hsingle₂, hbill₂⟩
+
 end OpaqueStageBuilders
 
 /-! ## Section 3: Unified Atomic Pre-State Entry Limit & Atomic `PhysicalQuarticPacketSolve` -/
@@ -1189,30 +1399,11 @@ theorem physicalQuarticPacketSolve_of_twoTier_atomic_inputs
     phase wave hsiteFull origin box enough U coverXP hzeroU hleftLabelsU hleftU hpriceU hvelU₂ hvelU₁_K2
     CU CP LU LP C L' le_rfl le_rfl hCsum hLU' hLP' hmany hloss hroomU
     A₀ A₁ hA₀spec hA₁cnt husesY husesZ hfine₀ hfine₁ hroomsA₀ hroomsA₁ hovA₀ hovA₁ hbodyA₁ hinjA₁
-    hharm₀ hharm₁ (fun hPCp hPCn hPFp hPFn => by
-      obtain ⟨P₀, V₀, Z₀, coverP₀, K_P0, L_P0, ε₀, hKP0, hKP0_11, hLP0, hLP0_11, hε₀,
-        hP₀mean, hP₀imag, hP₀right, hrightP₀, hroomP₀, hMarginP₀, hvelP₀_1,
-        mean₀, hval₀, hcarrierR, hstage2⟩ := hauxAll A₀.output A₁.output husesY husesZ hPCp hPCn hPFp hPFn
-      refine ⟨P₀, V₀, Z₀, coverP₀, K_P0, L_P0, ε₀, hKP0, hKP0_11, hLP0, hLP0_11, hε₀,
-        hP₀mean, hP₀imag, hP₀right, hrightP₀, hroomP₀, hMarginP₀, hvelP₀_1,
-        fun a z hz => observedVelocityWindow_lower_order hord21 (hvelP₀_1 a z hz),
-        mean₀, hval₀, hcarrierR, ?_⟩
-      intro R husesR
-      obtain ⟨hcarrierU4, ⟨solves₂⟩⟩ := hstage2 R husesR
-      let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
-      let coverP := scalePrimaryCover live coverP₀ (Real.sqrt A_tight)
-      let G₂ := twoScaleStage2Spectrum live origin coarse box enough U A₀.output P A₁.output R
-        coverXP coverP husesY husesZ husesR
-      have hG₂spec := twoScaleStage2Spectrum_spec live origin coarse box enough U A₀.output P A₁.output R
-        coverXP coverP husesY husesZ husesR
-      have hrooms₂ : roomPaletteBound site phase wave G₂ coverXP :=
-        twoScaleStage2_roomPaletteBound site phase wave origin coarse box enough U A₀.output P A₁.output R
-          coverXP coverP husesY husesZ husesR CU CP LU LP hroomU hroomP₀ le_rfl le_rfl hCsum hLU' hLP'
-      obtain ⟨harm₂, p₂, _, hsingle₂, hbill₂, _⟩ :=
-        single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₂f samp
-          hparEq.2.2.2.2 G₂ coverXP hrooms₂ origin coarse (fun c : Cuts => c.val.2)
-          hG₂spec.1 (fun c => (hG₂spec.2.2 c).1) hmany hloss freq K_slow C_err γ_err hmov2 herr2 solves₂
-      exact ⟨hcarrierU4, harm₂, p₂, hsingle₂, hbill₂⟩)
+    hharm₀ hharm₁ (twoTier_atomic_stage2_bridge (q := q) j β basis site phase wave r m₀ rawRates
+      kernels K₂f samp hparEq.2.2.2.2 cost₁ rawCost₀ C_P C_M fee A_tight coarse meshFine
+      (B.block (r + 1)).grade origin box enough U coverU CU CP LU LP C L' hCU hLU
+      hCsum hLU' hLP' hmany hloss hroomU freq K_slow C_err γ_err hmov2 herr2
+      A₀.output A₁.output husesY husesZ hord21 (hauxAll A₀.output A₁.output husesY husesZ))
 
 end AtomicClosure
 
