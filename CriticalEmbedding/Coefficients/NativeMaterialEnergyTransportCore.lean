@@ -229,7 +229,8 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
       (materialPulseInterval 4).2.1 spray (materialRawDecode parameter) (fun z₀ => pulseMark z₀ t) x φ
   change completeObservationMap labels (Nrm x) frame (C₀ (chart₀ x,a,t) v)=0 ↔ _
   rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField
-    spray parameter bounded c j x hx hf solved a t v,completeObservationMap_on_packet,←kg]
+    spray parameter bounded c j x hx hf solved a t v]
+  rw [completeObservationMap_on_packet labels (Nrm x) frame G R Q,←kg]
   change (EuclideanSpace.equiv (Fin h) ℝ).symm (old Q)=0 ↔ old Q=0
   constructor
   · intro h₀

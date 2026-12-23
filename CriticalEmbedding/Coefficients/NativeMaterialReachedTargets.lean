@@ -371,10 +371,13 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     (fun t _ => norm_nonneg _) (Finset.mem_univ k)
   have hc : 0≤cost := mul_nonneg (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
     (Finset.sum_nonneg fun _ _ => norm_nonneg _)
+  have horg : original = P.movingGaussianMatrices b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
+        (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
+        parameter a hp (L.u group w) (L.right group w) (L.left group w) := dite_eq_left hp
   have originalAt : P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
         L.u L.right L.left w group=pairStructuredReading original :=
-    (dite_eq_left hp).trans (congrArg pairStructuredReading (dite_eq_left hp).symm)
+    (dite_eq_left hp).trans (congrArg pairStructuredReading horg.symm)
   refine (congrArg (dist (L.terminalGroupTarget w hp group names (basis mark.1.1) j metric coords source (ActualJet j c center s y))) originalAt).trans_le ?_
   refine pairStructuredReading_dist_of_contraction_bound
     (fun ν => (table ν).1) (fun σ => (table σ).2) original.1 original.2 (cap*cost) (mul_nonneg capNonneg hc) ?_
@@ -637,7 +640,7 @@ theorem OriginalPolarSeeds.installed_signed_targets
   intro s ratio narrow x
   obtain ⟨a,ha,pay⟩ := funded_polar_material_full_jet («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀)
+    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀) (h₇:=h₇)
     (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
     (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (polarGap:=polarGap)
     (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=Radii) (baseField:=baseField) (spray:=spray)

@@ -403,7 +403,10 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
   have read := nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
     baseField spray parameter bounded c j x hx hf solved (arc h) t Q
   change chartOutputCovector e (completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q))=_
-  rw [read,angle,completeObservationMap_on_packet,chartOutputCovector_apply,
+  rw [read,angle]
+  rw [completeObservationMap_on_packet names (Nrm x) frame (Hold (x,torusLine φ ω₀ h,pulseMark x t)).toLinearMap
+    (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ h)) T]
+  rw [chartOutputCovector_apply,
     show ω₀=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v]
   rfl
 
@@ -492,12 +495,17 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
     have hpt : (time₀ t) x = physicalPulseCoordinate width₄ (sprayPulse lo₄ hi₄ ord₄ mark.1.2) :=
       congrArg (physicalPulseCoordinate width₄) pulse.symm
     simp only [SliceCoordinates.electedSliceColumn,ContinuousLinearMap.coe_codRestrict_apply,hpt]
+    rfl
   have named : fr.comp (C₀ z₀)=shape := by
     apply ContinuousLinearMap.ext
     intro Q
     change completeObservationMap labels (Nrm x) basis (C₀ z₀ Q)=_
     rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray
-      parameter bounded c j x hx hf solved a t Q,angular,←pulse,cols,completeObservationMap_on_packet]
+      parameter bounded c j x hx hf solved a t Q,angular,←pulse,cols]
+    rw [completeObservationMap_on_packet labels (Nrm x) basis
+      (Hold (x,(μ u).2,sprayPulse lo₄ hi₄ ord₄ (μ u).1.2)).toLinearMap
+      (originalFourierResidual «D» raw z sf ds x (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) (μ u).2)
+      ((originalChartTensorEquiv j hx).symm Q)]
     rfl
   have matchEntry (ν row : Fin 2) (i k : Fin 96) :
       ((table ν).1.transpose*(table row).2) i k=((original.1 ν).transpose*original.2 row) i k := by
@@ -517,10 +525,13 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
       (chart_tangent_equiv hx).choose.symm_apply_apply tangent
     rw [vv] at equal
     exact left.trans (equal.trans right.symm)
+  have horg : original = P.movingGaussianMatrices b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
+      (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
+      parameter u hp (L.u group w) (L.right group w) (L.left group w) := dite_eq_left hp
   have sameOriginal : P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
       (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
       L.u L.right L.left w group=pairStructuredReading original :=
-    (dite_eq_left hp).trans (congrArg pairStructuredReading (dite_eq_left hp).symm)
+    (dite_eq_left hp).trans (congrArg pairStructuredReading horg.symm)
   have same : L.terminalGroupTarget w hp group labels basis j metric coords hx des=pairStructuredReading original := by
     change pairStructuredReading (fun i => (table i).1,fun i => (table i).2)=_
     rw [pairStructuredReading_prod,pairStructuredReading_prod]
