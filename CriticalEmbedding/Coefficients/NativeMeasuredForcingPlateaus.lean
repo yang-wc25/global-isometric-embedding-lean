@@ -48,9 +48,56 @@ open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMe
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+section HessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
+end HessianSpaces
+attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
+
+private theorem clm_norm_le_of_dist_le_and_norm_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a b : ℝ} (hxy : _root_.Dist.dist x y ≤ a) (hy : ‖y‖ ≤ b) :
+    ‖x‖ ≤ a + b := by
+  have h1 : ‖x - y‖ ≤ a := clm_norm_sub_le_of_dist_le hxy
+  have hx : x = (x - y) + y := by
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (sub_add_cancel (x v) (y v)).symm
+  calc ‖x‖ = ‖(x - y) + y‖ := congrArg (fun f : E →L[ℝ] F => ‖f‖) hx
+       _ ≤ ‖x - y‖ + ‖y‖ := ContinuousLinearMap.opNorm_add_le (x - y) y
+       _ ≤ a + b := add_le_add h1 hy
+
+private theorem clm_norm_sub_triangle
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y z : E →L[ℝ] F} {a b : ℝ} (hxy : ‖x - y‖ ≤ a) (hyz : ‖y - z‖ ≤ b) :
+    ‖x - z‖ ≤ a + b := by
+  have hxz : x - z = (x - y) + (y - z) := by
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (sub_add_sub_cancel (x v) (y v) (z v)).symm
+  calc ‖x - z‖ = ‖(x - y) + (y - z)‖ := congrArg (fun f : E →L[ℝ] F => ‖f‖) hxz
+       _ ≤ ‖x - y‖ + ‖y - z‖ := ContinuousLinearMap.opNorm_add_le (x - y) (y - z)
+       _ ≤ a + b := add_le_add hxy hyz
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -444,15 +491,11 @@ theorem reached_spatial_row_pair_at_length (basis₀ : Basis (Fin n) ℝ Model)
     (Metric.closedBall y d₀) y center withinNative (Metric.closedBall_subset_closedBall dw)
     N affine value deriv metric K early tol «near»
   have modelBound : ‖old‖≤Kvalue := (measuredPair terminalWidth a (centers i) y (keep center).2).1
-  have valueDrift : ‖N.row y-old‖≤tol := by
-    rw [value]
-    exact (dist_eq_norm (field y) old).ge.trans
-      ((le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le)
   have valueCenter : ‖N.row y‖≤tol+max Kvalue Kfast := by
-    calc
-      _ = ‖(N.row y-old)+old‖ := by rw [sub_add_cancel]
-      _ ≤ _ := ContinuousLinearMap.opNorm_add_le _ _
-      _ ≤ _ := add_le_add valueDrift (modelBound.trans (le_max_left _ _))
+    rw [value]
+    exact clm_norm_le_of_dist_le_and_norm_le
+      ((le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le)
+      (modelBound.trans (le_max_left _ _))
   have fastCenter : ‖fderiv ℝ N.row y‖≤tol+max Kvalue Kfast :=
     actualJet.1.trans (add_le_add le_rfl (le_max_right _ _))
   have smooth₀ (x:Model) (hx:x∈Metric.closedBall y d₀) : DifferentiableAt ℝ N.row x :=
@@ -565,14 +608,13 @@ theorem reached_normal_row_on_purchased_subball (basis₀ : Basis (Fin n) ℝ Mo
     (N.rowSmooth.contDiffAt (N.openDomain.mem_nhds (keep hz).1)).differentiableAt (by simp)
   have first : ‖N.row y-old‖≤tol := by
     rw [value]
-    exact (dist_eq_norm (field y) old).ge.trans
+    exact clm_norm_sub_le_of_dist_le
       ((le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le)
   have costVal : ‖old‖≤Kvalue := (measuredPair terminalWidth a (centers i) y yV).1
   have center : ‖N.row y‖≤tol+Kvalue := by
-    calc
-      _ = ‖(N.row y-old)+old‖ := by rw [sub_add_cancel]
-      _ ≤ ‖N.row y-old‖+‖old‖ := ContinuousLinearMap.opNorm_add_le _ _
-      _ ≤ _ := add_le_add first costVal
+    rw [value]
+    exact clm_norm_le_of_dist_le_and_norm_le
+      ((le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le) costVal
   have dd : rad₀≤d₀ := (min_le_right _ _).trans (min_le_left _ _)
   obtain ⟨pos,serve⟩ := normal_row_price_on_refined_ball N.row y d₁ w₁ rad₀ pos₀ _ rowPrice
     diff (tol+Kvalue) η center hη
@@ -582,10 +624,7 @@ theorem reached_normal_row_on_purchased_subball (basis₀ : Basis (Fin n) ℝ Mo
   intro v hv
   obtain ⟨cost,all⟩ := serve v hv
   refine ⟨fun z hz=>⟨cost z hz,?_⟩,all⟩
-  calc
-    ‖N.row z-old‖ = ‖(N.row z-N.row y)+(N.row y-old)‖ := congrArg norm (by abel)
-    _ ≤ ‖N.row z-N.row y‖+‖N.row y-old‖ := norm_add_le _ _
-    _ ≤ η+tol := add_le_add (cost z hz) first
+  exact clm_norm_sub_triangle (cost z hz) first
 
 open GlobalEmbedding.Offline CriticalEmbedding.NewBatch09 Installation.NativeAccelerationJets in
 include hh in
@@ -850,7 +889,7 @@ theorem reached_partitioned_mean_forcing_price (basis₀ : Basis (Fin n) ℝ Mod
     (seeds:=seeds) (rawSmooth:=rawSmooth) (tensor:=tensor) basis₀ chart charts solve hs rangeχ marked
     imm rad geom rot hd hsf hds hw metric m₁ δ₁ K bought terminalWidth a (centers i) y yV
   have at₀ : ‖field y-old‖≤tol :=
-    (dist_eq_norm (field y) old).ge.trans
+    clm_norm_sub_le_of_dist_le
       ((le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans «near».le)
   have atCenter := tube (field y) (at₀.trans (by linarith only [hη,margin]))
   obtain ⟨δR,hR,capR,_,βR,domR,rj⟩ := rows a centers start small stage state low analytic grade column
