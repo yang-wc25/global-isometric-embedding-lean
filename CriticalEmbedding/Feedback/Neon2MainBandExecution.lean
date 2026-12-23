@@ -240,11 +240,6 @@ theorem execute_transport_band_on_partition
       let θ_tr : ℝ := ((d : ℝ) / (w : ℝ)) * (1 + gap⁻¹)
       let Q_quad := max (P_quad + 1 + J_obs) (J_obs + N_quad + n + 1)
       ∀ i : ↥E₀.labels,
-        let hSp := radialMomentBody_and_haar_spec (arity i)
-        letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-        letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-        letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-          samplingProbability_univ _ hSp.2.2.2.2.1
         let μ := samplingProbability (radialMomentHaar (arity i))
         let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))
         let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
@@ -328,11 +323,6 @@ theorem execute_transport_band_on_partition
       let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
         (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       ∀ (i : ↥E₀.labels),
-        let hSp := radialMomentBody_and_haar_spec (arity i)
-        letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-        letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-        letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-          samplingProbability_univ _ hSp.2.2.2.2.1
         let μ := samplingProbability (radialMomentHaar (arity i))
         let coords := radialMomentCoordinate (arity i)
         let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
@@ -464,20 +454,10 @@ theorem execute_transport_band_on_partition
       (_m : ↥(physicalLatticeSites (tsupport (guard i))
         ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
           (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step)),
-      let hSp := radialMomentBody_and_haar_spec (arity i)
-      letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-      letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-      letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-        samplingProbability_univ _ hSp.2.2.2.2.1
       PositiveMomentRule (samplingProbability (radialMomentHaar (arity i)))
         (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) P_quad)
           (radialMomentCoordinate (arity i))) L_at)
     (rule_def : ∀ i : ↥E₀.labels,
-      let hSp := radialMomentBody_and_haar_spec (arity i)
-      letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-      letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-      letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-        samplingProbability_univ _ hSp.2.2.2.2.1
       PositiveMomentRule (samplingProbability (radialMomentHaar (arity i)))
         (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) P_quad)
           (radialMomentCoordinate (arity i))) L_at)
@@ -779,11 +759,6 @@ theorem execute_transport_band_on_partition
   let θ_eff : ℝ := (d : ℝ) / (w : ℝ) + θ_tr + site.amplitude ^ ((k_tail : ℝ) * ν)
   let C_room : ℝ := (sheetsCap : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_neu + K + 2)) * B_g ^ 2) * C_tr
   let Φ_cut_chart (i : ↥E₀.labels) : (Fin (R i.val).packet.count → E n → ℝ) → E n → ChartForm (E n) :=
-    let hSp := radialMomentBody_and_haar_spec (arity i)
-    letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-    letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-    letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-      samplingProbability_univ _ hSp.2.2.2.2.1
     fun s_i x => ∑ a : Fin (R i.val).packet.count,
       angularSiteContinuum (samplingProbability (radialMomentHaar (arity i))) (keyAng i)
         (guardedSqExt (O i) (guard i) (s_i a))
