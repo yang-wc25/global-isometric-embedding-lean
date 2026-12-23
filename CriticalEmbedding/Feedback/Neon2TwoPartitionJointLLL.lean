@@ -333,12 +333,10 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     · rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right less feePos.le).trans
         (Real.le_coe_toNNReal _)) p₂
-  let ΘMatch : Node → Type _ := fun a => match a with
-    | .inl a => radialMomentBody (arity₀ a.1)
-    | .inr b => radialMomentBody (arity₁ b.1)
-  let μMatch : ∀ a : Node, Measure (ΘMatch a) := fun a => match a with
-    | .inl a => radialMomentHaar (arity₀ a.1)
-    | .inr b => radialMomentHaar (arity₁ b.1)
+  let arityAt : Node → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+    (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+  let ΘMatch : Node → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+  let μMatch : ∀ a : Node, Measure (ΘMatch a) := fun a => radialMomentHaar (arityAt a).2
   let fromMatch : ∀ a : Node, ΘMatch a → radialMomentBody (arityOf a) := fun a => match a with
     | .inl _ => id
     | .inr _ => id
@@ -411,9 +409,9 @@ theorem exists_twoPartition_charged_mixed_grid_packets
       dsimp only [stress]
       rw [fixed]
       simp only [visible, ↓reduceDIte, frame]
-    let drawMatch : ∀ k : Node, ΘMatch k := fun k => match k with
-      | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
-      | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
+    let drawMatch : ∀ k : Node, ΘMatch k := Sum.rec (motive := fun k => ΘMatch k)
+      (fun k : Bank₀ => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2)
+      (fun k : Bank₁ => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2)
     let drawGoal : ∀ k : Node, radialMomentBody (arityOf k) := fun k => match k with
       | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
       | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2

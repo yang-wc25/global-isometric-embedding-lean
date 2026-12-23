@@ -110,7 +110,7 @@ private theorem active_grid_count_of_rooms {n : ℕ} {A Room : Type*} [Fintype R
     (active : ∀ a ∈ S, room a ∈ kept)
     (hs : ∀ a ∈ S, sheet a < sheets) (ha : ∀ a ∈ S, angle a < angles)
     (coord : Room → Fin n → ℝ) {radius : ℝ} (hr : 0 ≤ radius)
-    (near : ∀ a ∈ S, ∀ k, |coord (room a) k - (index a k : ℝ)| ≤ radius) :
+    (closeIndex : ∀ a ∈ S, ∀ k, |coord (room a) k - (index a k : ℝ)| ≤ radius) :
     (S.card : ℝ) ≤ ((rooms * sheets * angles : ℕ) : ℝ) * (2 * radius + 5) ^ n := by
   classical
   let tag (a : ↥S) : ↥kept × Fin sheets × Fin angles :=
@@ -126,7 +126,7 @@ private theorem active_grid_count_of_rooms {n : ℕ} {A Room : Type*} [Fintype R
   let J := ↥kept × Fin sheets × Fin angles
   have counted := primary_grid_card_of_real_coordinate_bounds (Finset.univ : Finset ↥S)
     tag (fun a => index a.val) inj (fun a : J => coord a.1.val) hr
-    (fun a _ k => near a.val a.property k)
+    (fun a _ k => closeIndex a.val a.property k)
   have cap : Fintype.card J ≤ rooms * sheets * angles := by
     simpa [J, Nat.mul_assoc] using Nat.mul_le_mul_right angles (Nat.mul_le_mul_right sheets size)
   rw [Finset.card_univ, Fintype.card_coe] at counted
@@ -359,12 +359,10 @@ theorem twoPartition_registered_radial_moment_subzones
     let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
     let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
     let Key := Bank₀ ⊕ Bank₁
-    let Θ : Key → Type _ := fun a => match a with
-      | .inl a => radialMomentBody (arity₀ a.1)
-      | .inr b => radialMomentBody (arity₁ b.1)
-    let μ : ∀ a : Key, Measure (Θ a) := fun a => match a with
-      | .inl a => radialMomentHaar (arity₀ a.1)
-      | .inr b => radialMomentHaar (arity₁ b.1)
+    let arityAt : Key → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+      (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+    let Θ : Key → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+    let μ : ∀ a : Key, Measure (Θ a) := fun a => radialMomentHaar (arityAt a).2
     let roomCap₀ := materialClusterRoomPrice (n := n) M L
     let roomBase₁ := Fintype.card L * physicalMaterialOverlap (n := n) M L
     let centers : Key → E n := Sum.elim
@@ -401,9 +399,9 @@ theorem twoPartition_registered_radial_moment_subzones
         ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 →
       ∃ (packets₀ : ∀ v : Sites₀, RadialFixedMomentPacket (arity₀ v.1) degree₀ slots₀)
         (packets₁ : ∀ v : Sites₁, RadialFixedMomentPacket (arity₁ v.1) degree₁ slots₁),
-        let draw : ∀ a : Key, Θ a := fun a => match a with
-          | .inl a => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2
-          | .inr b => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2
+        let draw : ∀ a : Key, Θ a := Sum.rec (motive := fun k => Θ k)
+          (fun a : Bank₀ => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2)
+          (fun b : Bank₁ => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2)
         (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) ordinary) ∧
         (∀ (s : Fin 4 → Fin 3) (l : Fin 4 → Key), (some s, l) ∈ registeredClusterTests zone →
           let e : QuarticStratumTest Key := (some s, l)
@@ -417,15 +415,15 @@ theorem twoPartition_registered_radial_moment_subzones
             mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
   classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key Θ μ roomCap₀ roomBase₁ centers owner reserve
+  intro Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner reserve
     origin halo haloNN haloSmall₀ parent zone hSub bound₀ bound₁ cap basis rows ratio freq wave fast
     ordinary mixed one two freqMeas ordPaid mixedPaid numeric
   have hResPos : 0 < reserve := lt_min pos₀ pos₁
   choose U₀ lower₀ correct₀ using strata₀
   choose U₁ lower₁ correct₁ using strata₁
-  let windows : ∀ a : Key, Set (Θ a) := fun a => match a with
-    | .inl a => U₀ a.1 a.2.2
-    | .inr b => U₁ b.1 b.2.2
+  let windows : ∀ a : Key, Set (Θ a) := Sum.rec (motive := fun k => Set (Θ k))
+    (fun a : Bank₀ => U₀ a.1 a.2.2)
+    (fun b : Bank₁ => U₁ b.1 b.2.2)
   have hWinOpen (a : Key) : IsOpen (windows a) := by
     cases a with
     | inl a => exact (lower₀ a.1 a.2.2).1
@@ -591,12 +589,10 @@ theorem twoPartition_registered_visible_radial_moment_grids
     let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
     let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
     let Key := Bank₀ ⊕ Bank₁
-    let Θ : Key → Type _ := fun a => match a with
-      | .inl a => radialMomentBody (arity₀ a.1)
-      | .inr b => radialMomentBody (arity₁ b.1)
-    let μ : ∀ a : Key, Measure (Θ a) := fun a => match a with
-      | .inl a => radialMomentHaar (arity₀ a.1)
-      | .inr b => radialMomentHaar (arity₁ b.1)
+    let arityAt : Key → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+      (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+    let Θ : Key → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+    let μ : ∀ a : Key, Measure (Θ a) := fun a => radialMomentHaar (arityAt a).2
     let roomCap₀ := materialClusterRoomPrice (n := n) M L
     let roomBase₁ := Fintype.card L * physicalMaterialOverlap (n := n) M L
     let centers : Key → E n := Sum.elim
@@ -634,9 +630,9 @@ theorem twoPartition_registered_visible_radial_moment_grids
         ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 →
       ∃ (packets₀ : ∀ v : Sites₀, RadialFixedMomentPacket (arity₀ v.1) degree₀ slots₀)
         (packets₁ : ∀ v : Sites₁, RadialFixedMomentPacket (arity₁ v.1) degree₁ slots₁),
-        let draw : ∀ a : Key, Θ a := fun a => match a with
-          | .inl a => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2
-          | .inr b => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2
+        let draw : ∀ a : Key, Θ a := Sum.rec (motive := fun k => Θ k)
+          (fun a : Bank₀ => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2)
+          (fun b : Bank₁ => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2)
         (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) ordinary) ∧
         (∀ (s : Fin 4 → Fin 3) (l : Fin 4 → Key), (some s, l) ∈ registeredClusterTests zone →
           let e : QuarticStratumTest Key := (some s, l)
@@ -650,7 +646,7 @@ theorem twoPartition_registered_visible_radial_moment_grids
             mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
   classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key Θ μ roomCap₀ roomBase₁ centers owner window reserve
+  intro Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner window reserve
     halo haloNN haloSmall₀ zone
   let origin (a : Key) (l : L) : E n := site.chart l ((site.chart (owner a)).symm (centers a))
   exact twoPartition_registered_radial_moment_subzones R₀ E₀ R₁ E₁
