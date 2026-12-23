@@ -6,7 +6,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -15,7 +15,7 @@ set_option linter.style.haveILetI false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle ComplexOrder
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
@@ -40,8 +40,9 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 open CategoryTheory MeasureTheory NativeStress
 open scoped Manifold MeasureTheory
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
-  Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies
+  Installation.FiniteInstallationFamily
+open Installation.TerminalMetricBudget hiding Scale
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
 open SignedPencils.P04 Installation.TerminalShapeBudget
@@ -158,7 +159,7 @@ local notation "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (
 local notation "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇ place.smooth hh place.immersive place.door rooms names seeds width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors a (pull i) (w).point
 local notation "Fout" =>
   terminalInstalledMap
-    (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+    (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
       (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -185,7 +186,7 @@ local notation "Fout" =>
         place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)) i)
     (nativeFundedMaterials (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw rawSmooth ε ψ
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -206,7 +207,7 @@ local notation "Fout" =>
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
           width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
+      (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -232,7 +233,7 @@ local notation "Fout" =>
 local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
   (carriedTerminalWindow
     (terminalFourierChartData
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -241,12 +242,12 @@ local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (pull i))
@@ -256,7 +257,7 @@ local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
         place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors ((pull i) y₀)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ (pull i))
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase k) j ∘ (pull i))
     (fun j => paidHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -314,7 +315,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -324,7 +325,7 @@ local notation "nominalJet" b₀:arg c:arg =>
     (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*(innerData).pulsePhase x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -388,11 +389,11 @@ theorem measured_signed_height_data
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (requireRank : Bool)
     (rankBought : requireRank=true → originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas)
-      (spray:=spray) (g:=g) (fields:=fields) tensor basis₀ chart tol)
+      (spray:=spray) (q:=q) (g:=g) (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
     (L α₀ cap₂ axisCost initialCost : ℝ) (shapeOrder paidGrade : ℕ)
@@ -430,7 +431,7 @@ theorem measured_signed_height_data
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -481,9 +482,9 @@ theorem MeasuredTerminalRunFor.full_rank_signed_iteration_with_initial_normals
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (q:=q) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -522,7 +523,7 @@ theorem MeasuredTerminalRunFor.full_rank_signed_iteration_with_initial_normals
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -579,9 +580,9 @@ theorem MeasuredQuarticTerminalRun.full_rank_quartic_iteration
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (q:=q) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -622,7 +623,7 @@ theorem MeasuredQuarticTerminalRun.full_rank_quartic_iteration
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -690,9 +691,9 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration_with_columns
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (q:=q) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -731,7 +732,7 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration_with_columns
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -774,9 +775,9 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (q:=q) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -815,7 +816,7 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -864,7 +865,7 @@ theorem MeasuredTerminalRun.signed_iteration_with_height
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -903,7 +904,7 @@ theorem MeasuredTerminalRun.signed_iteration_with_height
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -954,7 +955,7 @@ theorem MeasuredTerminalRun.signed_iteration
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -979,7 +980,7 @@ theorem MeasuredTerminalRun.signed_iteration
        (terminalWidth:ℝ)*(chosenSeeds.framePrice href imm chart charts a)*(rates (rooms.chart a)).2)<tol/4) →
     ∃ runDoors : ∀ k≤bCount,ProjectionDoor (n:=n) (runTrajectory k).F (runTrajectory (k+1)).F,
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,
+      ∃ starts : «ι»→Model → runLocal,
         OriginalSignedIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=pl) (doors:=runDoors) (spray:=spray) (q:=q)
           (seeds:=chosenSeeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
           (fund:=fund) (cap:=savedCap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -1021,7 +1022,7 @@ def FullRankQuarticRunAt
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -1063,9 +1064,9 @@ theorem PricedQuarticTerminalHistory.full_rank_quartic_windows
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (q:=q) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i u k,IsCompact (support i u k)) (mass : ∀ i u k,0<law i u k (support i u k))
     (requestCaps : ℕ→ℝ) (initialCaps : ∀ k,0<requestCaps k) (guard : ℝ) (positive : 0<guard)
@@ -1097,7 +1098,7 @@ theorem PricedQuarticTerminalHistory.full_rank_quartic_windows
           FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             tensor basis₀ metric coords chart law support r tol requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps := by
   obtain ⟨seeds₁,last,lastPos,buy⟩:=source
@@ -1109,7 +1110,7 @@ theorem PricedQuarticTerminalHistory.full_rank_quartic_windows
   exact MeasuredQuarticTerminalRun.full_rank_quartic_iteration (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
     tensor basis₀ metric coords href solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
     chart charts law support r tol fits book allowance rankBought supports mass requestCaps initialCaps
     guard positive L α₀ cap₂ axisCost initialCost shapeOrder paidGrade upper lower stageCost columnCost
@@ -1141,7 +1142,7 @@ def FullRankQuarticWindows
           FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             tensor basis₀ metric coords chart law support r tol requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
