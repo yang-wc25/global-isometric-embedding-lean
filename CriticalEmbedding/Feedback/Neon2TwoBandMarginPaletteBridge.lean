@@ -1,5 +1,9 @@
+import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
+import CriticalEmbedding.Coefficients.NativeChargedPhaseObservation
+import CriticalEmbedding.Reference.C1Realization
+import CriticalEmbedding.Feedback.RecordedPacketContinuation
+import CriticalEmbedding.Endpoint.ManifoldCases
 import CriticalEmbedding.Feedback.Neon2PrimaryMarginAndSplitGlue
-import CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 import CriticalEmbedding.Convergence.PhysicalPrimaryPaletteCounts
 
 /-!
@@ -79,8 +83,6 @@ open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2PrimarySplitGlue
-open CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
-open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 
 universe u v
 
@@ -149,9 +151,11 @@ private theorem twoBand_active_grid_count {n : ℕ} {A Room : Type*} [Fintype Ro
     intro a b e
     apply Subtype.ext
     apply unique
+    have idxEq : index a.val = index b.val :=
+      congrArg (fun p : (↥kept × Fin sheets × Fin angles) × (Fin n → ℤ) => p.2) e
     exact Prod.ext (congrArg (fun p => p.1.1.val) e)
       (Prod.ext (congrArg (fun p => p.1.2.1.val) e)
-        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) (congrArg Prod.snd e)))
+        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) idxEq))
   let J := ↥kept × Fin sheets × Fin angles
   have counted := primary_grid_card_of_real_coordinate_bounds (Finset.univ : Finset ↥S)
     tag (fun a => index a.val) inj (fun a : J => coord a.1.val) hr
@@ -290,7 +294,8 @@ theorem twoBand_enlarged_cluster_grid_count {n h : ℕ} {M : Type u} {L : Type v
     rw [← dist_eq_norm, dist_comm]; exact close
   calc
     |(origin (owner (room a).val) - center a) j|
-        ≤ ‖origin (owner (room a).val) - center a‖ := PiLp.norm_apply_le _ _
+        ≤ ‖origin (owner (room a).val) - center a‖ := by
+          simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le (origin (owner (room a).val) - center a) j
     _ ≤ halo := normB
     _ = (step : ℝ) * (halo / (step : ℝ)) := by field_simp [step.property.ne']
 
@@ -441,7 +446,7 @@ theorem visible_room_palette_bound_of_charged_cover {n h : ℕ} {M : Type u} {L 
       _ ≤ ((materialClusterRoomPriceAt (n := n) M L R_rad * sheets * angles : ℕ) : ℝ) *
             ((2 * M_rad + 5) * site.amplitude ^ (-(2 : ℝ) * par.β)) ^ n := by
           apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg _)
-          exact pow_le_pow_left₀ (by positivity) hInner n
+          exact pow_le_pow_left₀ (by have hs := step.property; positivity) hInner n
       _ = ((materialClusterRoomPriceAt (n := n) M L R_rad * sheets * angles : ℕ) : ℝ) *
             (2 * M_rad + 5) ^ n * site.amplitude ^ (-(2 * (n : ℝ) * par.β)) := by
           rw [mul_pow, hPowN]; ring
@@ -500,9 +505,14 @@ theorem visible_room_palette_bound_of_charged_cover {n h : ℕ} {M : Type u} {L 
       rw [hEqDist] at hJump
       exact hJump.trans (mul_le_mul_of_nonneg_left hDistZY hAnn)
     have hOwnEqQ : own ((site.chart o).symm y) = q := by
-      have hTargetQ : q ∈ own.target := hSrcA ▸ hTarget a hqBody
+      have hTargetQ : q ∈ own.target := by
+        have t := hTarget a hqBody
+        rw [hSrcA] at t
+        exact t
       have hEqSymm : own.symm q = (site.chart o).symm y := by
-        simpa only [own, hSrcA] using hqEq
+        change (site.chart (cover.source a)).symm q = (site.chart o).symm y at hqEq
+        rw [hSrcA] at hqEq
+        exact hqEq
       rw [← hEqSymm, own.right_inv hTargetQ]
     have hDistQCenter : dist (center a') q ≤ reach := by
       rw [dist_comm]
@@ -513,7 +523,7 @@ theorem visible_room_palette_bound_of_charged_cover {n h : ℕ} {M : Type u} {L 
       dist (center a') (own x)
           ≤ dist (center a') q + dist q (own x) := dist_triangle _ _ _
       _ = dist (center a') q + dist (own x) (own ((site.chart o).symm y)) := by
-          rw [hOwnEqQ, dist_comm]
+          rw [hOwnEqQ, dist_comm q (own x)]
       _ ≤ reach + A_cmp * ((2 * ((n : ℝ) + 1)) * (coarse : ℝ)) :=
           add_le_add hDistQCenter hJumpBound
 
@@ -596,7 +606,7 @@ theorem band0_roomPaletteBound {n h : ℕ} {M : Type u} {L : Type v}
       twoBandPaletteRadius n A_cmp * site.amplitude ^ (blockExponent stage / 2 - par.β) := by
     have hDiv : (coarse : ℝ) * (2 / site.amplitude ^ par.β) =
         2 * site.amplitude ^ (blockExponent stage / 2 - par.β) := by
-      rw [hCoarsePow, div_eq_mul_inv, ← Real.rpow_neg hPos.le]
+      rw [hCoarsePow, div_eq_mul_inv (2:ℝ) (site.amplitude ^ par.β), ← Real.rpow_neg hPos.le]
       have hAdd : site.amplitude ^ (blockExponent stage / 2) * site.amplitude ^ (-par.β) =
           site.amplitude ^ (blockExponent stage / 2 - par.β) := by
         rw [← Real.rpow_add hPos, sub_eq_add_neg]
@@ -685,7 +695,7 @@ theorem band0_roomPaletteBound {n h : ℕ} {M : Type u} {L : Type v}
   obtain ⟨PU, hCard, hSub⟩ := hMain x
   refine ⟨PU, ?_, hSub⟩
   have hExpEq : -(2 * (n : ℝ) * par.β) = -(LU : ℝ) := by
-    dsimp only [LU]
+    change -(2 * (n : ℝ) * par.β) = -((((n : ℝ≥0) * 2 : ℝ≥0) : ℝ) * par.β)
     push_cast
     ring
   rw [← hExpEq]
@@ -761,8 +771,10 @@ theorem band1_roomPaletteBound {n h : ℕ} {M : Type u} {L : Type v}
   have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hd₁Eq : (d₁ : ℝ) = (coarse : ℝ) * site.amplitude ^ par.β := by
     rw [hFine, hCoarse, Real.rpow_add hPos,
-      Real.sqrt_mul (Real.rpow_nonneg hPos.le _), Real.sqrt_eq_rpow, ← Real.rpow_mul hPos.le]
-    congr 2; ring
+      Real.sqrt_mul (Real.rpow_nonneg hPos.le _)]
+    congr 1
+    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hPos.le]
+    congr 1; ring
   have hStep₁Eq : (step₁ : ℝ) = (coarse : ℝ) * site.amplitude ^ ((2 : ℝ) * par.β) := by
     rw [hStep₁, hd₁Eq, mul_assoc, ← Real.rpow_add hPos]
     congr 2; ring
@@ -800,7 +812,7 @@ theorem band1_roomPaletteBound {n h : ℕ} {M : Type u} {L : Type v}
   obtain ⟨PP, hCard, hSub⟩ := hMain x
   refine ⟨PP, ?_, hSub⟩
   have hExpEq : -(2 * (n : ℝ) * par.β) = -(LP : ℝ) := by
-    dsimp only [LP]
+    change -(2 * (n : ℝ) * par.β) = -((((n : ℝ≥0) * 2 : ℝ≥0) : ℝ) * par.β)
     push_cast
     ring
   rw [← hExpEq]
@@ -825,7 +837,7 @@ theorem twoBand_palette_rate_budget {n stage : ℕ}
   intro LU LP C L'
   refine ⟨le_max_left _ _, hCoverLoss.le, le_max_right _ _, le_rfl, le_rfl, hCcnt, ?_⟩
   have h1 : (L' : ℝ) = ((n : ℝ≥0) * 2 : ℝ≥0) * par.β := by
-    dsimp only [L']; simp [NNReal.coe_mul]
+    rfl
   have h2 : (((n : ℝ≥0) * 2 : ℝ≥0) : ℝ) ≤ (L_cnt : ℝ) := hLcnt
   rw [h1]
   calc
@@ -871,8 +883,8 @@ theorem nativePacketBound_const_smul {n : ℕ} {M : Type*} [TopologicalSpace M]
     exact mul_le_mul_of_nonneg_left hP.1 hc
   · intro j hj
     have hsm : ContDiffAt ℝ ∞ (f ∘ (e.symm : E n → M)) z :=
-      (hf.contMDiffOn.comp_contDiffOn_symm he).contDiffAt (e.open_target.mem_nhds hz)
-    have hEq : (c • f) ∘ (e.symm : E n → M) = c • (f ∘ (e.symm : E n → M)) := rfl
+      ((hf (e.symm z)).comp z (contMDiffAt_symm_of_mem_maximalAtlas he hz)).contDiffAt
+    have hEq : (c • f) ∘ (e.symm : E n → M) = (fun v => c • (f ∘ (e.symm : E n → M)) v) := rfl
     rw [hEq, iteratedFDerivWithin_of_isOpen _ e.open_target hz,
       iteratedFDeriv_const_smul_apply' (hsm.of_le (by simp)),
       norm_smul, Real.norm_eq_abs, abs_of_nonneg hc]
@@ -943,23 +955,23 @@ def twoBandNativeVelocityCoeff {n : ℕ} {M L : Type*} [TopologicalSpace M] [T2S
     [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [BoundarylessManifold 𝓘(ℝ, E n) M] [Fintype L]
     (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
-    (g : ℕ) (rate value : ℝ) (hλPos : 0 < rate) (sheets angles : ℕ)
+    (g : ℕ) (rate value : ℝ) (hRatePos : 0 < rate) (sheets angles : ℕ)
     (mass strengthCap : ℝ) : ℝ :=
   let countRate := (primaryGridCountRate n (physicalMaterialOverlap (n := n) M L * sheets * angles) 2 2).coefficient
   let T := atlas.integerPacketTransitionCost geometry.window geometry.closed geometry.inside g
   let fee := (2 : ℝ) ^ (g + 1) * materialNativeAmplitudePrice atlas geometry (g + 1) *
-    ((groundParameterMenu n rate value hλPos).positionPrice (g + 1) : ℝ)
+    ((groundParameterMenu n rate value hRatePos).positionPrice (g + 1) : ℝ)
   let P_tr := packetTransitionPrice T g * spatialPrimaryNativePrice g value fee
   let M_mag := Real.sqrt (max 0 mass) * Real.sqrt (max 0 mass * max 0 strengthCap)
   (countRate : ℝ) * (M_mag * P_tr)
 
-theorem twoBandNativeVelocityCoeff_nonneg {n : ℕ} {M L : Type*} [TopologicalSpace M] [T2Space M]
+theorem twoBandNativeVelocityCoeff_nonneg {n : ℕ} {M : Type u} {L : Type v} [TopologicalSpace M] [T2Space M]
     [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [BoundarylessManifold 𝓘(ℝ, E n) M] [Fintype L]
     (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
-    (g : ℕ) (rate value : ℝ) (hλPos : 0 < rate) (sheets angles : ℕ)
+    (g : ℕ) (rate value : ℝ) (hRatePos : 0 < rate) (sheets angles : ℕ)
     (mass strengthCap : ℝ) :
-    0 ≤ twoBandNativeVelocityCoeff atlas geometry g rate value hλPos sheets angles mass strengthCap := by
+    0 ≤ twoBandNativeVelocityCoeff atlas geometry g rate value hRatePos sheets angles mass strengthCap := by
   unfold twoBandNativeVelocityCoeff
   have hT : 0 ≤ atlas.integerPacketTransitionCost geometry.window geometry.closed geometry.inside g :=
     zero_le_one.trans (atlas.integerPacketTransitionCost_spec geometry.window geometry.closed geometry.inside g).1
@@ -967,14 +979,15 @@ theorem twoBandNativeVelocityCoeff_nonneg {n : ℕ} {M L : Type*} [TopologicalSp
       (atlas.integerPacketTransitionCost geometry.window geometry.closed geometry.inside g) g := by
     unfold packetTransitionPrice; positivity
   have hAmp : 0 ≤ materialNativeAmplitudePrice atlas geometry (g + 1) := by
-    unfold materialNativeAmplitudePrice
-    exact (quantitative_material_amplitude_observer_prices (n := n) (M := M) (g + 1)
-      (physicalMaterialOverlap (n := n) M L) _ _).choose_spec.1.le
+    let transitions := compact_material_native_transition_price atlas.chart atlas.smoothChart geometry.window
+      (fun j => (geometry.closed j).isCompact) geometry.inside (g + 1)
+    exact (quantitative_material_amplitude_observer_prices.{u, u} (n := n) (M := M) (g + 1)
+      (physicalMaterialOverlap (n := n) M L) transitions.choose transitions.choose_spec.1).choose_spec.1.le
   have hFee : 0 ≤ (2 : ℝ) ^ (g + 1) * materialNativeAmplitudePrice atlas geometry (g + 1) *
-      ((groundParameterMenu n rate value hλPos).positionPrice (g + 1) : ℝ) := by positivity
+      ((groundParameterMenu n rate value hRatePos).positionPrice (g + 1) : ℝ) := by positivity
   have hP : 0 ≤ spatialPrimaryNativePrice g value
       ((2 : ℝ) ^ (g + 1) * materialNativeAmplitudePrice atlas geometry (g + 1) *
-        ((groundParameterMenu n rate value hλPos).positionPrice (g + 1) : ℝ)) := by
+        ((groundParameterMenu n rate value hRatePos).positionPrice (g + 1) : ℝ)) := by
     unfold spatialPrimaryNativePrice; positivity
   positivity
 
@@ -1002,7 +1015,7 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
     (w : Pos) (hWithin : Real.sqrt (site.amplitude ^ x) ≤ (w : ℝ)) (hBumps : E₀.PhysicalBumps R w)
     (sheets angles : ℕ) (sheetBound : ∀ i : ↥E₀.labels, (R i.val).packet.count ≤ sheets)
     (cut : ∀ i : ↥E₀.labels, (R i.val).ground.cut = physicalGroundCutoff n)
-    (rate value : ℝ) (hλPos : 0 < rate)
+    (rate value : ℝ) (hRatePos : 0 < rate)
     (early : ∀ i : ↥E₀.labels, (R i.val).packet.PolynomialGaussianBounds r rate value)
     (admitted : ∀ i a, E₀.admitsBand R order par x site.amplitude i a)
     (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
@@ -1013,14 +1026,14 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
     (hDensity : ∀ (i : ↥E₀.labels) a, ((R i.val).packet.density a : ℝ) ≤ mass)
     (hStrength : ∀ (i : ↥E₀.labels) a c, c ∈ (E₀.equation R i).domain →
       E₀.actualStrength R order p C i a
-        ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ c ≤
+        (Real.sqrt (site.amplitude ^ x)) c ≤
         strengthCap) :
     let d : Pos := ⟨Real.sqrt (site.amplitude ^ x),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let prim := fun i => E₀.chargedGridPrimary R order p C par band i d step
     let W : QuarticWeight n M := originalSiteLatticeWeight atoms prim (fun _ => (d : ℝ) ^ 2)
     let C_nat := twoBandNativeVelocityCoeff site.atlas ⟨site.window, site.closed, site.inside⟩
-      g rate value hλPos sheets angles mass strengthCap
+      g rate value hRatePos sheets angles mass strengthCap
     ∀ (b : L) (z : E n), z ∈ site.obs b →
       ∃ packetPrice : Fin W.count → ℝ,
         (∀ a, NativePacketBound (site.chart b) z g site.δ (W.realField a) (packetPrice a) ∧
@@ -1050,15 +1063,17 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
   let T := site.atlas.integerPacketTransitionCost site.window site.closed site.inside g
   let fee := (2 : ℝ) ^ (g + 1) *
     materialNativeAmplitudePrice site.atlas ⟨site.window, site.closed, site.inside⟩ (g + 1) *
-    ((groundParameterMenu n rate value hλPos).positionPrice (g + 1) : ℝ)
+    ((groundParameterMenu n rate value hRatePos).positionPrice (g + 1) : ℝ)
   let P_tr := packetTransitionPrice T g * spatialPrimaryNativePrice g value fee
   have hT0 : 0 ≤ T :=
     zero_le_one.trans (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside g).1
   have hTr0 : 0 ≤ packetTransitionPrice T g := by unfold packetTransitionPrice; positivity
   have hAmp0 : 0 ≤ materialNativeAmplitudePrice site.atlas ⟨site.window, site.closed, site.inside⟩ (g + 1) := by
-    unfold materialNativeAmplitudePrice
-    exact (quantitative_material_amplitude_observer_prices (n := n) (M := M) (g + 1)
-      (physicalMaterialOverlap (n := n) M L) _ _).choose_spec.1.le
+    let geom : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let transitions := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart geom.window
+      (fun j => (geom.closed j).isCompact) geom.inside (g + 1)
+    exact (quantitative_material_amplitude_observer_prices.{u, u} (n := n) (M := M) (g + 1)
+      (physicalMaterialOverlap (n := n) M L) transitions.choose transitions.choose_spec.1).choose_spec.1.le
   have hFee0 : 0 ≤ fee := by dsimp only [fee]; positivity
   have hP0 : 0 ≤ spatialPrimaryNativePrice g value fee := by
     unfold spatialPrimaryNativePrice; positivity
@@ -1103,6 +1118,7 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
     have hNear (a : Fin W.count) (ha : a ∈ occ) : ∀ k, |coord (room a) k - (idx a k : ℝ)| ≤ radius := by
       obtain ⟨y, hy, back⟩ := (Finset.mem_filter.mp ha).2
       have chartEq : (site.chart (srcIdx a)) point = y := by
+        unfold point
         rw [← back]
         exact (site.chart (srcIdx a)).right_inv ((hBodies a).2.1 hy)
       have cutB : ∀ y ∈ tsupport ((E₀.gaussian R order (room a)).menu (pick a).1).cutoff,
@@ -1132,13 +1148,13 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
         idx inj (physicalMaterialOverlap (n := n) M L) sheets angles (overlap point) hKeeps
         (fun a _ => (pick a).1.isLt.trans_le (sheetBound (room a)))
         (fun a _ => (angle a).isLt.trans_le (angleBound (room a) (enum a).1.2))
-        coord (by dsimp only [radius]; positivity) hNear
+        coord (mul_nonneg (by norm_num) (Real.rpow_nonneg site.positive.le _)) hNear
     have hPaid := primaryGridCountRate_pays occ (physicalMaterialOverlap (n := n) M L * sheets * angles)
       (2 : ℝ≥0) 2 (δ := site.δ) site.positive site.small par.beta_pos.le hRaw
     have hBound := hPaid.bound
     have hExpEq : -(((primaryGridCountRate n (physicalMaterialOverlap (n := n) M L * sheets * angles) 2 2).loss : ℝ)) *
         par.β = -(2 * (n : ℝ) * par.β) := by
-      simp [primaryGridCountRate]; ring
+      simp only [primaryGridCountRate, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat]; ring
     simpa only [ForcingSeedRate.value, Nat.cast_zero, mul_zero, zero_div, Real.rpow_zero, mul_one,
       hExpEq] using hBound
   -- Per-mode `NativePacketBound` price.
@@ -1146,7 +1162,7 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
   refine ⟨price, ?_, ?_⟩
   · intro a
     have hRec := E₀.charged_site_sampled_material_with_buffer R order p g C
-      (room a) (pick a).1 (cut _) rate value hλPos (early _) par band site.positive site.small
+      (room a) (pick a).1 (cut _) rate value hRatePos (early _) par band site.positive site.small
       (admitted _ _) w hWithin hBumps site.smallScale (center a) (hc a) jac
       (atoms (room a) (enum a).1.2) (angle a)
     obtain ⟨_, _, _, _, _, _, _, hCarried, data, _, hDataWidth, _, hFreqCap, hProfEq, hRealEq, hImagEq⟩ := hRec
@@ -1277,7 +1293,8 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
       _ ≤ (((primaryGridCountRate n (physicalMaterialOverlap (n := n) M L * sheets * angles) 2 2).coefficient : ℝ) *
             site.amplitude ^ (-(2 * (n : ℝ) * par.β))) *
             ((M_mag * P_tr) * site.amplitude ^ ((n : ℝ) * par.β / 2)) :=
-            mul_le_mul_of_nonneg_right hOccCard (by positivity)
+            mul_le_mul_of_nonneg_right hOccCard (mul_nonneg (mul_nonneg hMmagNN hPtr0)
+              (Real.rpow_nonneg site.positive.le _))
       _ = C_nat * (site.amplitude ^ (-(2 * (n : ℝ) * par.β)) *
             site.amplitude ^ ((n : ℝ) * par.β / 2)) := by
             dsimp only [C_nat, twoBandNativeVelocityCoeff, T, fee, P_tr, M_mag]
@@ -1294,6 +1311,7 @@ theorem band0_native_degree_margin {n stage : ℕ} {h δ C_nat S_sum : ℝ}
   have hExp := (physicalFeedback_three_halves_beta_bounds par).2.1
   rw [zero_add, pow_one, abs_of_nonneg (Real.sqrt_nonneg h), zero_add, mul_zero, zero_div,
     Real.rpow_zero, mul_one, one_mul]
+  simp only [zero_add]
   have hPowGe : h ^ ((1 : ℝ) / 2 - ((3 / 2 : ℝ) * (n : ℝ) * par.β + 1 / 100)) ≤
       h ^ ((1 : ℝ) / 2 - 1 / 40) :=
     Real.rpow_le_rpow_of_exponent_ge hh h1 (by linarith only [hExp])
@@ -1428,7 +1446,7 @@ private def twoBand_homogeneous_slot {n : ℕ} {M «ι» : Type*} [TopologicalSp
   let P : QuarticMeanField n M := ⟨W.mean, W.meanSmooth⟩
   let V : Fin W.count → QuarticModeField n M := fun a =>
     ⟨W.realField a, W.imagField a, W.realSmooth a⟩
-  let D : QuarticComponentData n «ι» W.count :=
+  let componentData : QuarticComponentData n «ι» W.count :=
     { wavelength := W.wavelength
       carrier := fun _ _ _ => (1 : ℂ)
       principal := fun _ _ _ _ _ => 0
@@ -1436,18 +1454,18 @@ private def twoBand_homogeneous_slot {n : ℕ} {M «ι» : Type*} [TopologicalSp
       packetValue := fun _ _ _ => 0
       meanError := fun _ _ _ => 0
       packetError := fun _ _ _ a => err a }
-  have hFromEq : QuarticWeight.fromComponents D.wavelength P V = W := by
+  have hFromEq : QuarticWeight.fromComponents componentData.wavelength P V = W := by
     cases W; rfl
   have hMeanJet : QuarticComponentJet (fun y =>
       quarticPacketComponent (site.chart b) u v (0 : TensorSection (I := 𝓘(ℝ, E n)) (M := M)) y -
       quarticPacketComponent (site.chart b) u v
         (linearStrain (I := 𝓘(ℝ, E n)) site.σ site.reference P.field) y -
-      ∑ a, (D.carrier b a y * D.principal b a u v y).re) z k site.δ (D.meanError b z k * (‖u‖ * ‖v‖)) := by
+      ∑ a, (componentData.carrier b a y * componentData.principal b a u v y).re) z k site.δ (componentData.meanError b z k * (‖u‖ * ‖v‖)) := by
     have hEq : (fun y =>
         quarticPacketComponent (site.chart b) u v (0 : TensorSection (I := 𝓘(ℝ, E n)) (M := M)) y -
         quarticPacketComponent (site.chart b) u v
           (linearStrain (I := 𝓘(ℝ, E n)) site.σ site.reference P.field) y -
-        ∑ a, (D.carrier b a y * D.principal b a u v y).re) = fun _ : E n => (0 : ℝ) := by
+        ∑ a, (componentData.carrier b a y * componentData.principal b a u v y).re) = fun _ : E n => (0 : ℝ) := by
       funext y
       change quarticPacketComponent (site.chart b) u v 0 y -
         quarticPacketComponent (site.chart b) u v
@@ -1456,18 +1474,18 @@ private def twoBand_homogeneous_slot {n : ℕ} {M «ι» : Type*} [TopologicalSp
       rw [hMean, twoBand_zero_strain site.reference site.smooth site.σ]
       simp [quarticPacketComponent]
     rw [hEq]
-    simpa only [D, zero_mul] using (twoBand_zero_jet z k site.δ).some
+    simpa only [componentData, zero_mul] using (twoBand_zero_jet z k site.δ).some
   have hσNe : site.σ ≠ 0 := mul_ne_zero site.scale.property.ne' site.slope_ne
   have hModes (a : Fin W.count) :
-      QuarticModeGerm (V a) site.reference (site.chart b) u v z k site.σ site.δ (D.wavelength a)
-        (D.packetError b z k a * (‖u‖ * ‖v‖)) (D.carrier b a) (D.principal b a u v) :=
+      QuarticModeGerm (V a) site.reference (site.chart b) u v z k site.σ site.δ (componentData.wavelength a)
+        (componentData.packetError b z k a * (‖u‖ * ‖v‖)) (componentData.carrier b a) (componentData.principal b a u v) :=
     (primaryModeGerm_of_homogeneous_strain (V a) site.reference site.smooth (site.chart b) u v z k
       site.σ site.δ (W.wavelength a) (err a * (‖u‖ * ‖v‖)) hσNe (hWaveNe a)
       (fun _ => (1 : ℂ)) (fun _ => one_ne_zero) (hStrain a u v).some).some
-  have hSlot := quarticWeightSlot_of_componentGerms D b (0 : TensorSection (I := 𝓘(ℝ, E n)) (M := M))
+  have hSlot := quarticWeightSlot_of_componentGerms componentData b (0 : TensorSection (I := 𝓘(ℝ, E n)) (M := M))
     site.reference (site.chart b) site.σ site.δ u v z k P V hMeanJet hModes
   rw [hFromEq] at hSlot
-  simpa only [D, zero_add] using hSlot
+  simpa only [componentData, zero_add] using hSlot
 
 /-- **Obligation 1b (Band-0 `U₀` `QuarticWeightPrices 0 0 ... 1 1` Assembler)**:
 Builds exact `QuarticWeightPrices 0 0 W site.reference (site.chart b) z m (√h) site.σ h site.δ 1 1`
@@ -1495,9 +1513,11 @@ def quarticWeightPrices_stage0_of_native_and_strain {n stage : ℕ} {M «ι» : 
   errorPrice := fun k => ∑ a, err k a
   mean := by rw [hMean]; exact twoBand_zero_native (site.chart b) z (m + 2) site.δ
   packet := hNative
-  degree := band0_native_degree_margin par site.positive site.small hVelSum hVelAbsorb
+  degree := by
+    simpa only [Fin.val_zero, Nat.cast_zero] using
+      (band0_native_degree_margin (δ:=site.δ) par site.positive site.small hVelSum hVelAbsorb)
   error := fun k hk => by
-    rw [zero_add, pow_one, abs_of_nonneg (Real.sqrt_nonneg _)]
+    simp only [Fin.val_zero, zero_add, pow_one, abs_of_nonneg (Real.sqrt_nonneg _)]
     exact twoBand_strain_error_absorb par site.positive site.small (hErrSum k hk) hErrAbsorb
   slot := fun k hk u v => ⟨twoBand_homogeneous_slot site W hMean hWaveNe b z k (err k) (hStrain k hk) u v⟩
 
@@ -1592,6 +1612,44 @@ private theorem exists_rpow_le_one_cap (C α : ℝ) (hα : 0 < α) :
     _ ≤ B * B⁻¹ := mul_le_mul_of_nonneg_left hPow hBpos.le
     _ = 1 := mul_inv_cancel₀ hBpos.ne'
 
+open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint CriticalEmbedding.Reference
+section FiniteWindowAtlas
+
+variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+
+private theorem bufferedAtlasSeparation (A : BufferedScalarAtlas L n M) : T2Space M := by
+  classical
+  constructor
+  intro x y hxy
+  obtain ⟨i,hpos⟩ := A.part.exists_pos_of_mem (Set.mem_univ x)
+  have live : x ∈ tsupport (A.part i) := subset_tsupport _ hpos.ne'
+  have hx := A.subordinate i live
+  let e := A.chart i
+  by_cases hy : y ∈ e.source
+  · obtain ⟨U,V,hu,hv,ux,vy,disj⟩ := t2_separation (mt (e.injOn hx hy) hxy)
+    exact ⟨_,_, e.isOpen_inter_preimage hu, e.isOpen_inter_preimage hv,
+      ⟨hx,ux⟩, ⟨hy,vy⟩, Set.disjoint_left.mpr fun _ a b => Set.disjoint_left.mp disj a.2 b.2⟩
+  · have co : y ∉ tsupport (A.part i) := fun h => hy (A.subordinate i h)
+    refine ⟨Function.support (A.part i), (tsupport (A.part i))ᶜ, ?_,
+      (isClosed_tsupport _).isOpen_compl, hpos.ne', co, ?_⟩
+    · exact isOpen_ne_fun (A.part i).property.continuous continuous_const
+    · exact Set.disjoint_left.mpr fun _ a b => b (subset_tsupport _ a)
+
+private theorem bufferedAtlasCompact [T2Space M] (A : BufferedScalarAtlas L n M) :
+    CompactSpace M := by
+  constructor
+  apply (isCompact_iUnion (fun i => A.compact_observationBody i)).of_isClosed_subset isClosed_univ
+  intro x _
+  obtain ⟨i,hpos⟩ := A.part.exists_pos_of_mem (Set.mem_univ x)
+  have live : x ∈ tsupport (A.part i) := subset_tsupport _ hpos.ne'
+  have atX : A.cutoff i (A.chart i x) = 1 :=
+    A.plateau i x live (Metric.mem_ball_self A.radius_pos)
+  exact Set.mem_iUnion.mpr ⟨i, A.chart i x, subset_tsupport _ (atX.trans_ne one_ne_zero),
+    (A.chart i).left_inv (A.subordinate i live)⟩
+
+end FiniteWindowAtlas
+
 /-- **Obligation 4 (Unified Pre-State Amplitude Cap)**:
 Produces ONE positive pre-state amplitude cap `cap ≤ 1` (depending ONLY on `atlas, geometry, stage,
 par, C_nat0, C_err0, C_nat1, C_err1` — ZERO failed-state dependence!) simultaneously paying:
@@ -1607,6 +1665,8 @@ theorem exists_twoBand_margin_palette_cap {n : ℕ} {M L : Type*} [TopologicalSp
     (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
     (stage : ℕ) (par : PhysicalFeedbackParameters n stage)
     (C_nat0 C_err0 C_nat1 C_err1 : ℝ) :
+    letI : T2Space M := bufferedAtlasSeparation atlas
+    letI : CompactSpace M := bufferedAtlasCompact atlas
     let cmp := original_charged_chart_displacement atlas geometry
     let δ_cmp := cmp.choose
     let A_cmp := cmp.choose_spec.2.choose
@@ -1618,6 +1678,8 @@ theorem exists_twoBand_margin_palette_cap {n : ℕ} {M L : Type*} [TopologicalSp
         C_err0 * h ^ (1 / 4 : ℝ) ≤ 1 ∧
         C_nat1 * h ^ (1 / 100 : ℝ) ≤ 1 ∧
         C_err1 * h ^ (1 / 4 : ℝ) ≤ 1 := by
+  letI : T2Space M := bufferedAtlasSeparation atlas
+  letI : CompactSpace M := bufferedAtlasCompact atlas
   intro cmp δ_cmp A_cmp
   have hCmp := originalChargedMeshCap_spec atlas geometry stage
   have hδPos : 0 < δ_cmp := cmp.choose_spec.1
