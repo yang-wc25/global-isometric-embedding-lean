@@ -42,9 +42,10 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option synthInstance.maxHeartbeats 160000
 set_option profiler true
 set_option profiler.threshold 500
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 open Set Function Filter Metric MeasureTheory Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -201,9 +202,11 @@ private lemma polynomialMarkToParam_flatten_smooth {n : ℕ} {J P : Type*} [Fint
   have h3 : ContDiff ℝ ∞ (fun p : P => (InnerProductSpace.toDual ℝ (E n)).symm (m p).frequency) :=
     (InnerProductSpace.toDual ℝ (E n)).symm.toContinuousLinearMap.contDiff.comp hm.frequency
   have h4 : ContDiff ℝ ∞ (fun p : P => bilinToMat (m p).damping) :=
-    (bilinToMatCLM n).contDiff.comp hm.damping
+    show ContDiff ℝ ∞ (fun p : P => bilinToMatCLM n (m p).damping) from
+      (bilinToMatCLM n).contDiff.comp hm.damping
   have h5 : ContDiff ℝ ∞ (fun p : P => bilinToMat (m p).chirp) :=
-    (bilinToMatCLM n).contDiff.comp hm.chirp
+    show ContDiff ℝ ∞ (fun p : P => bilinToMatCLM n (m p).chirp) from
+      (bilinToMatCLM n).contDiff.comp hm.chirp
   have h6 : ContDiff ℝ ∞ (fun p : P => fun u : J => (m p).width ^ g u • (m p).realCoeff u) :=
     contDiff_pi.mpr fun u => (h1.pow (g u)).smul (hm.realCoeff u)
   have h7 : ContDiff ℝ ∞ (fun p : P => fun u : J => (m p).width ^ g u • (m p).imagCoeff u) :=
@@ -222,9 +225,10 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
     WeightedJetBound J_ord b O_eta (fun z : E n => f ((b : ℝ)⁻¹ • (z - c₀), p)) M := by
   refine ⟨hf.2.1, fun j hj z hz => ?_⟩
   let Ω_u' : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_eta ∧ q.2 ∈ Ω_ang'}
+  have hMapCont : Continuous (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) :=
+    continuous_const.add (continuous_const.smul continuous_fst)
   have opΩu' : IsOpen Ω_u' :=
-    (opOeta.preimage (continuous_const.add (continuous_const.smul continuous_fst))).inter
-      (opAng'.preimage continuous_snd)
+    (opOeta.preimage hMapCont).inter (opAng'.preimage continuous_snd)
   let q₀ : E n × Ang := ((b : ℝ)⁻¹ • (z - c₀), p)
   have hq₀ : q₀ ∈ Ω_u' := by
     refine ⟨?_, hp⟩
@@ -237,7 +241,7 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
     refine ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.mpr b.property.le) fun v => ?_
     change max ‖(b : ℝ)⁻¹ • v‖ ‖(0 : Ang)‖ ≤ (b : ℝ)⁻¹ * ‖v‖
     rw [norm_zero, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr b.property.le)]
-    exact max_le le_rfl (by positivity)
+    exact max_le le_rfl (mul_nonneg (inv_nonneg.mpr b.property.le) (norm_nonneg v))
   have hAt : ContDiffAt ℝ j f q₀ :=
     (hf.1.contDiffAt (opΩu'.mem_nhds hq₀)).of_le (by exact_mod_cast (hj.trans hJQ))
   have hShift : (fun x : E n => f ((b : ℝ)⁻¹ • (x - c₀), p)) =
@@ -250,13 +254,15 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
   have hAtComp : ContDiffAt ℝ j (fun y : E n => f (q₀ + L_x y)) 0 := by
     have hLin : ContDiffAt ℝ j (fun y : E n => q₀ + L_x y) 0 :=
       (contDiff_const.add L_x.contDiff).contDiffAt
-    exact hAt.comp 0 (by simpa only [map_zero, add_zero] using hLin)
+    have hAt' : ContDiffAt ℝ j f (q₀ + L_x 0) := by
+      simpa only [map_zero, add_zero] using hAt
+    exact hAt'.comp 0 hLin
   have hD0 : iteratedFDeriv ℝ j (fun x : E n => f ((b : ℝ)⁻¹ • (x - c₀), p)) z =
       iteratedFDeriv ℝ j (fun y : E n => f (q₀ + L_x y)) 0 := by
     rw [hShift]
     have hEq : (fun x : E n => f (q₀ + L_x (x - z))) =
-        (fun y : E n => f (q₀ + L_x y)) ∘ (fun x : E n => (-z) + x) := by
-      funext x; simp [sub_eq_add_neg, add_comm]
+        fun x : E n => (fun y : E n => f (q₀ + L_x y)) ((-z) + x) := by
+      funext x; simp only [sub_eq_add_neg, add_comm]
     rw [hEq, iteratedFDeriv_comp_add_left, neg_add_cancel]
   have hCLM : iteratedFDeriv ℝ j (fun y : E n => f (q₀ + L_x y)) 0 =
       (iteratedFDeriv ℝ j f q₀).compContinuousLinearMap (fun _ : Fin j => L_x) := by
@@ -264,7 +270,11 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
     rw [h1]
     have hAtShift : ContDiffAt ℝ j (fun w : E n × Ang => f (q₀ + w)) (L_x 0) := by
       rw [map_zero]
-      exact hAt.comp 0 (by simpa only [add_zero] using (contDiff_const.add contDiff_id).contDiffAt)
+      have hLin : ContDiffAt ℝ j (fun w : E n × Ang => q₀ + w) 0 :=
+        (contDiff_const.add contDiff_id).contDiffAt
+      have hAt' : ContDiffAt ℝ j f (q₀ + (0 : E n × Ang)) := by
+        simpa only [add_zero] using hAt
+      exact hAt'.comp 0 hLin
     rw [iteratedFDeriv_comp_clm_right_at L_x (k := j) hAtShift, map_zero,
       iteratedFDeriv_comp_add_left, add_zero]
   rw [hD0, hCLM]
@@ -411,9 +421,10 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
   let q_local : ℝ → Ang → E n → MarkParam Slot n := fun s p z => markOf (s * ((d : ℝ) / (b : ℝ))) p z
   have hMapsΩu : MapsTo (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) Ω_u O_big := fun _ hq => hq.1
   let Ω_u' : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_eta ∧ q.2 ∈ Ω_ang'}
+  have hMapCont : Continuous (fun q : E n × Ang => c₀ + (b : ℝ) • q.1) :=
+    continuous_const.add (continuous_const.smul continuous_fst)
   have opΩu' : IsOpen Ω_u' :=
-    (opOeta.preimage (continuous_const.add (continuous_const.smul continuous_fst))).inter
-      (opAng'.preimage continuous_snd)
+    (opOeta.preimage hMapCont).inter (opAng'.preimage continuous_snd)
   have hΩu'Sub : Ω_u' ⊆ Ω_u := fun q hq => ⟨hClEtaBig (subset_closure hq.1), hq.2.1⟩
   have hdb0 : 0 ≤ (d : ℝ) / (b : ℝ) := div_nonneg d.property.le b.property.le
   have hdb1 : (d : ℝ) / (b : ℝ) ≤ 1 := (div_le_one b.property).mpr hdb
@@ -424,8 +435,8 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       HessVec n × StrongDual ℝ (E n) →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n) :=
     LinearMap.toContinuousLinearMap
       { toFun := fun p => WithLp.toLp 2 (fun rc : Fin n × Fin n => read (p.1 rc))
-        map_add' := fun p₁ p₂ => by ext rc; simp
-        map_smul' := fun c p => by ext rc; simp }
+        map_add' := fun p₁ p₂ => by ext rc; exact read.map_add (p₁.1 rc) (p₂.1 rc)
+        map_smul' := fun c p => by ext rc; exact read.map_smul c (p.1 rc) }
   have hHessPartNorm (read : ℂ →L[ℝ] ℝ) (hR : ‖read‖ ≤ 1) : ‖hessPartCLM read hR‖ ≤ 1 := by
     refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun p => ?_
     rw [one_mul]
@@ -435,7 +446,8 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       have h1 : ‖read (p.1 rc)‖ ≤ ‖p.1 rc‖ :=
         (read.le_opNorm _).trans ((mul_le_mul_of_nonneg_right hR (norm_nonneg _)).trans_eq (one_mul _))
       exact pow_le_pow_left₀ (norm_nonneg _) h1 2
-    have h1 : ‖hessPartCLM read hR p‖ ≤ ‖p.1‖ := by nlinarith [norm_nonneg (hessPartCLM read hR p), norm_nonneg p.1]
+    have h1 : ‖hessPartCLM read hR p‖ ≤ ‖p.1‖ :=
+      (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hSq
     exact h1.trans (norm_fst_le p)
   have hReNorm : ‖Complex.reCLM‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun c => by
     simpa only [Complex.reCLM_apply, Real.norm_eq_abs, one_mul] using Complex.abs_re_le_norm c
@@ -445,8 +457,20 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       bilinToMat (materialHessianPart H read p) =
         hessPartCLM read hR (WithLp.toLp 2 (fun rc : Fin n × Fin n => H p rc.1 rc.2), ξ p) := by
     ext rc
-    simp [bilinToMat, materialHessianPart, markHessianForm, materialPhaseBilinear, hessPartCLM,
-      EuclideanSpace.basisFun_apply]
+    change read (materialPhaseBilinear (H p)
+        (EuclideanSpace.equiv (Fin n) ℝ (EuclideanSpace.basisFun (Fin n) ℝ rc.1))
+        (EuclideanSpace.equiv (Fin n) ℝ (EuclideanSpace.basisFun (Fin n) ℝ rc.2))) =
+      read (H p rc.1 rc.2)
+    congr 1
+    rw [materialPhaseBilinear_apply]
+    simp only [Matrix.mulVec, dotProduct, EuclideanSpace.equiv_apply, EuclideanSpace.basisFun_apply]
+    rw [Finset.sum_eq_single rc.1]
+    · rw [Finset.sum_eq_single rc.2]
+      · simp
+      · intro j _ hj; simp [hj, Ne.symm hj]
+      · intro hj; exact (hj (Finset.mem_univ rc.2)).elim
+    · intro i _ hi; simp [hi, Ne.symm hi]
+    · intro hi; exact (hi (Finset.mem_univ rc.1)).elim
   have hSlotCoeffJet (u : Slot) (ri : Bool) :
       let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
       JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
@@ -475,7 +499,8 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
   let slotAlpha (u : Slot) : ℝ :=
     let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
     (d : ℝ) ^ shift v.1.1 * ((d : ℝ) / (b : ℝ)) ^ (v.1.2.val + grade v.1.1)
-  have hAlphaNN (u : Slot) : 0 ≤ slotAlpha u := by dsimp only [slotAlpha]; positivity
+  have hAlphaNN (u : Slot) : 0 ≤ slotAlpha u :=
+    mul_nonneg (pow_nonneg d.property.le _) (pow_nonneg hdb0 _)
   have hAlphaLeOne (u : Slot) :
       let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
       slotAlpha u * (1 + gap⁻¹) ^ grade v.1.1 ≤ 1 := by
@@ -500,7 +525,9 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         (d : ℝ) ^ shift v.1.1 * ((d : ℝ) / (b : ℝ)) ^ v.1.2.val * θ_tr ^ grade v.1.1 := by
       dsimp only [slotAlpha, θ_tr]; rw [pow_add, mul_pow]; ring
     rw [hEq]
-    have hCases : 1 ≤ shift v.1.1 ∨ 1 ≤ v.1.2.val ∨ 1 ≤ grade v.1.1 := by dsimp only [slotM] at hm; omega
+    have hCases : 1 ≤ shift v.1.1 ∨ 1 ≤ v.1.2.val ∨ 1 ≤ grade v.1.1 := by
+      change 1 ≤ shift v.1.1 + v.1.2.val + grade v.1.1 at hm
+      omega
     rcases hCases with hs1 | hk1 | hg1
     · have hdθ : (d : ℝ) ≤ θ_tr := by
         have hdbLe : (d : ℝ) ≤ (d : ℝ) / (b : ℝ) := by
@@ -515,18 +542,18 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       have hkLe : ((d : ℝ) / (b : ℝ)) ^ v.1.2.val ≤ θ_tr :=
         ((pow_le_pow_of_le_one hdb0 hdb1 hk1).trans_eq (pow_one _)).trans hdbθ
       calc
-        _ ≤ 1 * θ_tr * 1 := mul_le_mul (mul_le_mul h1 hkLe (pow_nonneg hdb0 _) zero_le_one) h3 (pow_nonneg hθ0 _) hθ0
+        _ ≤ 1 * θ_tr * 1 := mul_le_mul (mul_le_mul h1 hkLe (pow_nonneg hdb0 _) zero_le_one) h3 (pow_nonneg hθ0 _) (by linarith)
         _ = θ_tr := by ring
     · have hgLe : θ_tr ^ grade v.1.1 ≤ θ_tr :=
         (pow_le_pow_of_le_one hθ0 hPair hg1).trans_eq (pow_one _)
       calc
-        _ ≤ 1 * 1 * θ_tr := mul_le_mul (mul_le_mul h1 h2 (pow_nonneg hdb0 _) zero_le_one) hgLe (pow_nonneg hθ0 _) zero_le_one
+        _ ≤ 1 * 1 * θ_tr := mul_le_mul (mul_le_mul h1 h2 (pow_nonneg hdb0 _) zero_le_one) hgLe (pow_nonneg hθ0 _) (by norm_num)
         _ = θ_tr := by ring
   have hQlocFormula (s : ℝ) (z : E n) (hz : z ∈ O_eta) (p : Ang) (hp : p ∈ Ω_ang') :
       q_local s p z =
         (((s * (d : ℝ), (1 : ℝ), (InnerProductSpace.toDual ℝ (E n)).symm (ξ (z, p))),
-          (hessPartCLM Complex.imCLM hImNorm (WithLp.toLp 2 (fun rc => H (z, p) rc.1 rc.2), ξ (z, p)),
-           hessPartCLM Complex.reCLM hReNorm (WithLp.toLp 2 (fun rc => H (z, p) rc.1 rc.2), ξ (z, p))),
+          (hessPartCLM Complex.imCLM hImNorm (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (z, p) rc.1 rc.2), ξ (z, p)),
+           hessPartCLM Complex.reCLM hReNorm (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (z, p) rc.1 rc.2), ξ (z, p))),
           (fun u : Slot =>
             let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
             (s ^ slotM u * slotAlpha u) • ((b : ℝ) ^ v.1.2.val •
@@ -552,8 +579,9 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       rw [hExtBody _ hz hp, smul_smul, smul_smul]
       congr 1
       dsimp only [slotM, slotAlpha]
-      rw [mul_pow, mul_pow, pow_add, pow_add, pow_add, div_pow]
-      field_simp [(pow_pos b.property v.1.2.val).ne']
+      simp only [mul_pow, div_pow, pow_add]
+      field_simp [b.property.ne']
+      ring
     dsimp only [q_local, markOf, polynomialMarkToParam, flattenPolynomialMark, globalNativeTaylorMark]
     refine Prod.ext (Prod.ext hW (Prod.ext (hExtBody (fun _ => (1 : ℝ)) hz hp) ?_)) (Prod.ext (Prod.ext ?_ ?_) (Prod.ext ?_ ?_))
     · rw [hExtBody ξ hz hp]
@@ -565,7 +593,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => q_local s q.2 (c₀ + (b : ℝ) • q.1)) L_loc := by
     have hHX' : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
-        (fun q : E n × Ang => (WithLp.toLp 2 (fun rc => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
+        (fun q : E n × Ang => (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
           ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx :=
       ⟨hHXJet.1.mono hΩu'Sub, hHXJet.2.1, fun k hk q hq => hHXJet.2.2 k hk q (hΩu'Sub hq)⟩
     have hLhxLe : L_hx ≤ L_loc := (le_max_left _ _).trans (le_max_right _ _)
@@ -591,12 +619,12 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         (((mul_le_mul_of_nonneg_right hLfr (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
     have hDp : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => hessPartCLM Complex.imCLM hImNorm
-          (WithLp.toLp 2 (fun rc => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
+          (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
       jetBudget_increase (jetBudget_clm opΩu' Subset.rfl (hessPartCLM Complex.imCLM hImNorm) hHX')
         (((mul_le_mul_of_nonneg_right (hHessPartNorm _ _) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
     have hCh : JetBudget Q_data ⟨1, one_pos⟩ Ω_u' Ω_u'
         (fun q : E n × Ang => hessPartCLM Complex.reCLM hReNorm
-          (WithLp.toLp 2 (fun rc => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
+          (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2), ξ (c₀ + (b : ℝ) • q.1, q.2))) L_loc :=
       jetBudget_increase (jetBudget_clm opΩu' Subset.rfl (hessPartCLM Complex.reCLM hReNorm) hHX')
         (((mul_le_mul_of_nonneg_right (hHessPartNorm _ _) (zero_le_one.trans hLhx)).trans_eq (one_mul _)).trans hLhxLe)
     have hCoeff (ri : Bool) (u : Slot) :
@@ -898,7 +926,7 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
         ‖(envelopeRow 1 H l (p j)).coeff (boundedMomentExponent (D₀ + 1) v)‖ ≤ envScale * M_fs := by
       let e := boundedMomentExponent (D₀ + 1) v
       have hSq2 : (2 * (1 : ℝ)) = 2 := mul_one 2
-      unfold envelopeRow
+      unfold PrimaryGaussianTransport.envelopeRow
       rw [hSq2, coeff_add, coeff_C_mul, coeff_C_mul]
       have hTerm1 : ‖(Real.sqrt 2 : ℂ) * (pderiv l (p j)).coeff e‖ ≤
           Real.sqrt 2 * ((D₀ : ℝ) + 1) * M_fs := by
@@ -998,18 +1026,19 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
         refine Finset.sum_congr rfl fun i _ => ?_
         rw [Finset.mul_sum]
         refine Finset.sum_congr rfl fun j _ => ?_
-        simp only [vecUV, WithLp.ofLp_toLp, Real.norm_eq_abs, abs_mul, abs_norm]; ring
-      nlinarith [norm_nonneg vecUV, norm_nonneg u, norm_nonneg v]
+        change ‖‖u i‖ * ‖v j‖‖ ^ 2 = ‖u i‖ ^ 2 * ‖v j‖ ^ 2
+        rw [norm_mul, norm_norm, norm_norm, mul_pow]
+      exact (sq_eq_sq₀ (norm_nonneg vecUV) (mul_nonneg (norm_nonneg u) (norm_nonneg v))).mp hSq
     have hHvec : ‖vecH‖ ≤ M_H := by
       have hEq : ‖vecH‖ ^ 2 = ‖WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2)‖ ^ 2 := by
         rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
         refine Finset.sum_congr rfl fun rc _ => by simp [vecH]
-      nlinarith [norm_nonneg vecH, hHnorm, hMH]
+      exact ((sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hEq).le.trans hHnorm
     have hCS := real_inner_le_norm vecH vecUV
     have hInn : inner ℝ vecH vecUV = ∑ i : Fin n, ∑ j : Fin n, ‖H i j‖ * ‖u i‖ * ‖v j‖ := by
       rw [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fintype.sum_prod_type]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-      simp only [vecH, vecUV, Pi.star_apply, star_trivial, WithLp.ofLp_toLp]; ring
+      simp only [vecH, vecUV, Pi.star_apply, star_trivial]; ring
     calc
       ‖∑ i : Fin n, ∑ j : Fin n, H i j * (u i : ℂ) * (v j : ℂ)‖
           ≤ ∑ i : Fin n, ‖∑ j : Fin n, H i j * (u i : ℂ) * (v j : ℂ)‖ := norm_sum_le _ _
@@ -1017,7 +1046,7 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
             Finset.sum_le_sum fun i _ => norm_sum_le _ _
       _ = inner ℝ vecH vecUV := by
             rw [hInn]; refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-            simp [norm_mul, Complex.norm_real]
+            simp [Complex.norm_real]
       _ ≤ ‖vecH‖ * ‖vecUV‖ := hCS
       _ ≤ M_H * (‖u‖ * ‖v‖) := mul_le_mul_of_nonneg_right hHvec (norm_nonneg vecUV) |>.trans_eq (by rw [hUVnorm])
       _ = M_H * ‖u‖ * ‖v‖ := by ring
@@ -1033,7 +1062,7 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
       rw [mul_div_cancel₀ _ two_ne_zero, primaryHessian_apply]
       simp only [Matrix.mulVec, dotProduct, phaseImaginaryWeight, u, Pi.star_apply, Complex.star_def,
         Complex.conj_ofReal, Finset.mul_sum, Complex.im_sum, Complex.re_sum, Complex.mul_im, Complex.mul_re,
-        Complex.ofReal_re, Complex.ofReal_im, mul_zero, add_zero, sub_zero]
+        Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero]
       refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
     linarith [hLow, hEq]
   have hWnorm : ‖W.toContinuousLinearMap‖ ≤ Real.sqrt M_H := by
@@ -1045,7 +1074,7 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
         rw [mul_div_cancel₀ _ two_ne_zero]
         exact (le_abs_self _).trans (Complex.abs_im_le_norm _)
       exact h1.trans ((hPHBilin y y).trans_eq (by ring))
-    nlinarith [norm_nonneg (W y), mul_nonneg (Real.sqrt_nonneg M_H) (norm_nonneg y)]
+    exact (sq_le_sq₀ (norm_nonneg (W y)) (mul_nonneg (Real.sqrt_nonneg M_H) (norm_nonneg y))).mp hSq
   have hWinvNorm : ‖W.symm.toContinuousLinearMap‖ ≤ (Real.sqrt c_pd)⁻¹ := by
     refine ContinuousLinearMap.opNorm_le_bound _ (inv_nonneg.mpr (Real.sqrt_nonneg c_pd)) fun y => ?_
     have hSq : c_pd * ‖W.symm y‖ ^ 2 ≤ ‖y‖ ^ 2 := by
@@ -1057,7 +1086,7 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
     have hSq2 : ‖W.symm y‖ ^ 2 ≤ ((Real.sqrt c_pd)⁻¹ * ‖y‖) ^ 2 := by
       rw [mul_pow, inv_pow, Real.sq_sqrt hc.le, inv_mul_eq_div, le_div_iff₀ hc, mul_comm]
       exact hSq
-    nlinarith [norm_nonneg (W.symm y), mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg c_pd)) (norm_nonneg y)]
+    exact (sq_le_sq₀ (norm_nonneg (W.symm y)) (mul_nonneg (inv_nonneg.mpr (Real.sqrt_nonneg c_pd)) (norm_nonneg y))).mp hSq2
   have hPH' (u v : E n) : primaryHessian H' u v = primaryHessian H (W.symm u) (W.symm v) := by
     rw [primaryHessian_apply, primaryHessian_apply]
     have hBack (x : E n) (a : Fin n) : (W.symm x) a = ∑ b : Fin n, nativeBack H a b * x b := by
@@ -1065,19 +1094,32 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
       simpa only [Matrix.mulVec, dotProduct] using h
     have hWh (i j : Fin n) : H' i j = ∑ a : Fin n, ∑ b : Fin n, (nativeBack H a i : ℂ) * H a b * (nativeBack H b j : ℂ) := by
       change ((realMatrixC (nativeBack H)).transpose * H * realMatrixC (nativeBack H)) i j = _
-      simp only [Matrix.mul_apply, Matrix.transpose_apply, realMatrixC, Finset.sum_mul]
+      simp only [Matrix.mul_apply, Matrix.transpose_apply, realMatrixC, Matrix.map_apply,
+        Complex.ofRealHom_eq_coe, Finset.sum_mul]
       rw [Finset.sum_comm]
-      refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => by ring
-    simp_rw [hWh, hBack]
-    simp only [Complex.ofReal_sum, Complex.ofReal_mul, Finset.sum_mul, Finset.mul_sum]
-    conv_lhs =>
-      rw [Finset.sum_comm]; arg 2; ext j; rw [Finset.sum_comm]; arg 2; ext a; rw [Finset.sum_comm]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun b _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => by ring
+    simp_rw [hWh, hBack, Complex.ofReal_sum, Complex.ofReal_mul]
+    calc
+      ∑ i : Fin n, ∑ j : Fin n,
+          (∑ a : Fin n, ∑ b : Fin n, (nativeBack H a i : ℂ) * H a b * (nativeBack H b j : ℂ)) * (u i : ℂ) * (v j : ℂ)
+          = ∑ i : Fin n, ∑ a : Fin n, ∑ j : Fin n, ∑ b : Fin n,
+              H a b * ((nativeBack H a i : ℂ) * (u i : ℂ)) * ((nativeBack H b j : ℂ) * (v j : ℂ)) := by
+            refine Finset.sum_congr rfl fun i _ => ?_
+            simp_rw [Finset.sum_mul]
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun j _ =>
+              Finset.sum_congr rfl fun b _ => by ring
+      _ = ∑ a : Fin n, ∑ i : Fin n, ∑ b : Fin n, ∑ j : Fin n,
+            H a b * ((nativeBack H a i : ℂ) * (u i : ℂ)) * ((nativeBack H b j : ℂ) * (v j : ℂ)) := by
+            rw [Finset.sum_comm]
+            refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun i _ => Finset.sum_comm
+      _ = ∑ a : Fin n, ∑ b : Fin n, ∑ i : Fin n, ∑ j : Fin n,
+            H a b * ((nativeBack H a i : ℂ) * (u i : ℂ)) * ((nativeBack H b j : ℂ) * (v j : ℂ)) := by
+            refine Finset.sum_congr rfl fun a _ => Finset.sum_comm
+      _ = ∑ a : Fin n, ∑ b : Fin n,
+            H a b * (∑ i : Fin n, (nativeBack H a i : ℂ) * (u i : ℂ)) *
+              (∑ j : Fin n, (nativeBack H b j : ℂ) * (v j : ℂ)) := by
+            refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+            simp_rw [Finset.mul_sum, Finset.sum_mul]
   have hPH'Norm : ‖primaryHessian H'‖ ≤ M_H / c_pd := by
     refine ContinuousLinearMap.opNorm_le_bound _ (div_nonneg hMH hc.le) fun u => ?_
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -1091,7 +1133,7 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
       ‖primaryHessian H (W.symm u) (W.symm v)‖
           ≤ M_H * ((Real.sqrt c_pd)⁻¹ * ‖u‖) * ((Real.sqrt c_pd)⁻¹ * ‖v‖) :=
             h1.trans (mul_le_mul (mul_le_mul_of_nonneg_left h2 hMH) h3 (norm_nonneg _) (by positivity))
-      _ = M_H * ((Real.sqrt c_pd) ^ 2)⁻¹ * ‖u‖ * ‖v‖ := by rw [inv_pow]; ring
+      _ = M_H * ((Real.sqrt c_pd) ^ 2)⁻¹ * ‖u‖ * ‖v‖ := by rw [sq, mul_inv]; ring
       _ = M_H / c_pd * ‖u‖ * ‖v‖ := by rw [Real.sq_sqrt hc.le, div_eq_mul_inv]
   have hH'Entry (i l : Fin n) : ‖H' i l‖ ≤ M_H / c_pd := by
     let e₀ := EuclideanSpace.basisFun (Fin n) ℝ
@@ -1292,7 +1334,7 @@ theorem canonical_transport_outer_metric_jet_at_v
   rw [abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hTot
   exact ForcingJet.congr opO hInside hTot (fun _ _ => rfl)
 
-private lemma primaryCutoffBody_subset_closedBall {n : ℕ} {η : E n → ℝ} {R : ℝ} (hR : 0 ≤ R)
+private lemma primaryCutoffBody_subset_closedBall {n : ℕ} {η : E n → ℝ} {R : ℝ} (_hR : 0 ≤ R)
     (hTsupp : tsupport η ⊆ closedBall (0 : E n) R) (z : E n) (d cut : Pos) :
     primaryCutoffBody (fun y => η ((cut : ℝ) • y)) z d ⊆ closedBall z ((d : ℝ) / (cut : ℝ) * R) := by
   intro x hx
@@ -1367,17 +1409,23 @@ theorem univGrowingMenu_flat_material_eq_of_equiv {J₁ J₂ P : Type*} [Fintype
       (fun y => (A.mark p).chartAmplitude A.cutoff A.coordinate A.grade A.powers false im (ρ : ℝ) y) := by
     funext y
     unfold PolynomialMark.chartAmplitude PolynomialMark.chirped
-    rw [hCut, hWeight, hDamp, hChirp,
+    rw [hCut, hDamp, hChirp,
       hPoly (A.mark p).realCoeff (markParamToPolynomialMark m₂).realCoeff hRe y,
       hPoly (A.mark p).imagCoeff (markParamToPolynomialMark m₂).imagCoeff hIm y]
   have hCutFn : (fun y : E n => χ₂ ((ρ : ℝ) • y)) = fun y => A.cutoff ((ρ : ℝ) • y) := by
     funext y; rw [hCut]
+  have hCos := hAmp false
+  have hSin := hAmp true
   dsimp only [GrowingPrimaryMenu.material, univGrowingMenu, growingPrimary_material]
   congr 1
-  · exact hFreq
-  · exact hCutFn
-  · exact hAmp false
-  · exact hAmp true
+
+private lemma compactHessXi_posDef {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
+    {H : Matrix (Fin n) (Fin n) ℂ} {ξ : StrongDual ℝ (E n)}
+    (hSymm : H.transpose = H)
+    (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2), ξ) ∈ compactHessXi n M_H c_pd M_ξ) :
+    (phaseImaginaryWeight H).PosDef := by
+  have hMem := compactHessXi_subset_omegaHess n hc hHX
+  simpa only [omegaHess, mem_ofPred_eq, hessVecToSymMatrix_of_symm H hSymm] using hMem.1
 
 /-- **Pure Stage-A Zero-`H₂` Outer-Wave `sourceProjection` & Envelope-Difference Price**:
 Delivers ONE pure Stage-A constant `E_str : ℝ≥0` (ZERO `H₀`, ZERO `H₂`!), ONE Stage-A cutoff
@@ -1450,9 +1498,7 @@ theorem exists_room_sourceProjection_price
               ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
                 ((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
                   ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z) ≠ 0),
-          have hPos : (phaseImaginaryWeight (H p)).PosDef := by
-            have hMem := compactHessXi_subset_omegaHess n hc hHX
-            simpa only [omegaHess, mem_ofPred_eq, hessVecToSymMatrix_of_symm (H p) hSymm] using hMem.1
+          have hPos : (phaseImaginaryWeight (H p)).PosDef := compactHessXi_posDef hc hSymm hHX
           let rowsZ := materialKernelRows «D» (z p) basisZ
           let L_z : Matrix (Fin 2) κ ℂ := fun r a =>
             (actualLeftCoordinates («D».row (z p)) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)

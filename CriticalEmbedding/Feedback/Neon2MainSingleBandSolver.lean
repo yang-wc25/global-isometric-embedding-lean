@@ -48,10 +48,13 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.NewBatch09
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2TwoScale
+open CriticalEmbedding.Feedback.Neon2TransportPacketAssembly
 open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
+open CriticalEmbedding.Feedback.Neon2TransportRoomSolver
 open CriticalEmbedding.Feedback.Neon2MainTransportMarkBox
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
@@ -226,10 +229,10 @@ theorem build_band_singleLetter_weight_and_cover
         have hC := (B_at (eIdx.symm u)).closedBody
         rwa [hBchartEq] at hC
       realBody := fun u => by
-        have hR := (tsupport_smul_subset_right _ _).trans (B_at (eIdx.symm u)).real_spec.2.1
+        have hR := (tsupport_smul_subset_right (fun _ : M => magAt (eIdx.symm u)) _).trans (B_at (eIdx.symm u)).real_spec.2.1
         rwa [hBchartEq] at hR
       imagBody := fun u => by
-        have hI := (tsupport_smul_subset_right _ _).trans (B_at (eIdx.symm u)).imag_spec.2.1
+        have hI := (tsupport_smul_subset_right (fun _ : M => magAt (eIdx.symm u)) _).trans (B_at (eIdx.symm u)).imag_spec.2.1
         rwa [hBchartEq] at hI
       label := fun _ => Or.inl rfl
       countRate := countRate
@@ -705,7 +708,10 @@ theorem solve_singleBand_transport_primary_and_mean
   let mag_fn (i : R_idx) (a : Fin (count i)) (m : ↥(sites i)) (l : Fin L_at) : ℝ :=
     Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) * amp i a (physicalLatticeSite (r_step : ℝ) m.val)
   have hLossEq : (loss_cov : ℝ) = 2 * (n : ℝ) * par.β := by
-    dsimp only [loss_cov]; push_cast; ring
+    dsimp only [loss_cov]
+    simp only [NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat, Subtype.coe_mk]
+    ring
+  have hMmag0 : 0 ≤ M_mag := mul_nonneg (mul_nonneg (pow_nonneg (by norm_num) _) hBg0) hCsqrt
   have hOccCov : ∀ b z, z ∈ site.obs b →
       let occ := Finset.univ.filter (fun idx : Idx =>
         let B := B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
@@ -778,8 +784,7 @@ theorem solve_singleBand_transport_primary_and_mean
         have h1 := hBsupp (subset_closure hNe)
         rwa [hChartEqB i a m l] at h1
       exact hNot (subset_closure (Set.image_mono (hAtomInQ i a m l) hxInB))
-    change (∑ a : Fin (count i), ∑ m : ↥(sites i), ∑ l : Fin L_at,
-        scaledGaussianHermitianTensor _ (mag_fn i a m l) x) = 0
+    simp only [Finset.sum_apply]
     refine Finset.sum_eq_zero fun a _ => Finset.sum_eq_zero fun m _ => Finset.sum_eq_zero fun l _ => hZeroTerm a m l
   have hPhiRoomSpec (i : R_idx) :=
     room_chartForm_lift_tensorSection_spec (site.chart (owner i))
@@ -847,6 +852,7 @@ theorem solve_singleBand_transport_primary_and_mean
       filter_upwards [(site.chart (owner i)).open_target.mem_nhds hx] with y hy
       change chartTensorField (site.chart (owner i)) (Φ_cut_room i) y -
           chartTensorField (site.chart (owner i)) (H_room i) y = _
+      dsimp only [Φ_cut_room]
       rw [(hPhiRoomSpec i).2.2 hy]
     rw [(hEv.iteratedFDeriv ℝ k).eq_of_nhds]
     exact (hQuadRoom i).2.2 k hk x hx
@@ -861,7 +867,7 @@ theorem solve_singleBand_transport_primary_and_mean
         (1 / 2 : ℝ) • (inducedMetric (I := IM) (W.weight.realField u) +
           inducedMetric (I := IM) (W.weight.imagField u)) = ∑ i : R_idx, D_room i := by
       rw [hHermEq]
-      change (∑ i : R_idx, Φ_cut_room i) - (∑ i : R_idx, H_room i) = ∑ i : R_idx, (Φ_cut_room i - H_room i)
+      dsimp only [Φ_cut_tot, H_room, D_room]
       rw [Finset.sum_sub_distrib]
     rw [hSumDiff]
     exact multiRoom_window_tensor_overlap_bound site D_room
@@ -895,7 +901,7 @@ theorem solve_singleBand_transport_primary_and_mean
       |mag_fn i a m l| ≤ M_mag * site.amplitude ^ ((n : ℝ) * par.β / 2) := by
     have hAmp0 : |amp i a (physicalLatticeSite (r_step : ℝ) m.val)| ≤ M_mag := by
       have hmIn : physicalLatticeSite (r_step : ℝ) m.val ∈ O i :=
-        hgSupp ((mem_physicalLatticeSites (tsupport (guard i)) _ r_step m.val).mp m.property)
+        hgSupp i ((mem_physicalLatticeSites (tsupport (guard i)) _ r_step m.val).mp m.property)
       have h0 := (hAmpJet i a).2 0 (Nat.zero_le _) _ hmIn
       simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero, Real.norm_eq_abs] using h0
     have hSqrt : Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l) ≤
@@ -905,7 +911,8 @@ theorem solve_singleBand_transport_primary_and_mean
           pow_le_pow_left₀ (div_nonneg r_step.property.le d.property.le) hStepRatio n
         calc
           ((r_step : ℝ) / (d : ℝ)) ^ n * wtRule i a m l
-              ≤ ((r_step : ℝ) / (d : ℝ)) ^ n * 1 := mul_le_mul_of_nonneg_left (hWtLe1 i a m l) (by positivity)
+              ≤ ((r_step : ℝ) / (d : ℝ)) ^ n * 1 :=
+                mul_le_mul_of_nonneg_left (hWtLe1 i a m l) (pow_nonneg (div_nonneg r_step.property.le d.property.le) n)
           _ = ((r_step : ℝ) / (d : ℝ)) ^ n := mul_one _
           _ ≤ (site.amplitude ^ par.β) ^ n := h1
       have hRhsEq : Real.sqrt ((site.amplitude ^ par.β) ^ n) = site.amplitude ^ ((n : ℝ) * par.β / 2) := by
@@ -916,11 +923,11 @@ theorem solve_singleBand_transport_primary_and_mean
       exact Real.sqrt_le_sqrt hPowLe
     dsimp only [mag_fn]
     rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _), mul_comm]
-    exact mul_le_mul hAmp0 hSqrt (Real.sqrt_nonneg _) (by dsimp only [M_mag]; positivity)
+    exact mul_le_mul hAmp0 hSqrt (Real.sqrt_nonneg _) hMmag0
   have hMagLeM (u : Fin W.weight.count) : |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2| ≤ M_mag := by
     have hPow1 : site.amplitude ^ ((n : ℝ) * par.β / 2) ≤ 1 :=
       Real.rpow_le_one site.positive.le site.small (by positivity)
-    exact (hMagAmpBd _ _ _ _).trans ((mul_le_mul_of_nonneg_left hPow1 (by dsimp only [M_mag]; positivity)).trans_eq (mul_one _))
+    exact (hMagAmpBd _ _ _ _).trans ((mul_le_mul_of_nonneg_left hPow1 hMmag0).trans_eq (mul_one _))
   let T_tr := site.atlas.integerPacketTransitionCost site.window site.closed site.inside (m_prim + 2)
   let P_tr := packetTransitionPrice T_tr (m_prim + 2) * spatialPrimaryNativePrice (m_prim + 2) M_ξ (P_prof : ℝ)
   have hPtrNN : 0 ≤ P_tr := by
@@ -928,7 +935,7 @@ theorem solve_singleBand_transport_primary_and_mean
       (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside (m_prim + 2)).1
     dsimp only [P_tr]; unfold packetTransitionPrice spatialPrimaryNativePrice; positivity
   let Q_str : ℝ := (gaussianProjectionFactor site.atlas site.window site.closed site.inside m_prim : ℝ) * (E_str : ℝ)
-  have hQstrNN : 0 ≤ Q_str := by dsimp only [Q_str]; positivity
+  have hQstrNN : 0 ≤ Q_str := mul_nonneg (NNReal.coe_nonneg _) (NNReal.coe_nonneg _)
   have hStage0Both (b : «ι») (z : X) (hz : z ∈ site.obs b) :
       Nonempty (QuarticWeightPrices 0 (0 : Tensor) W.weight site.reference (site.chart b) z m_prim
         (Real.sqrt site.amplitude) site.σ site.amplitude site.δ 1 1) ∧
@@ -949,9 +956,11 @@ theorem solve_singleBand_transport_primary_and_mean
           (site.chart b).symm z ∈ (B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).chart.symm ''
             (B_placed idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).body).card := by
         refine Finset.card_bij (fun u _ => idxOf u) (fun u hu => Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2⟩)
-          (fun u₁ _ u₂ _ h => Fin.ext (congrArg Fin.val (eIdx.symm.injective h)))
+          (fun u₁ _ u₂ _ h => Fin.ext (by simpa using congrArg Fin.val (eIdx.symm.injective h)))
           (fun idx hidx => ⟨⟨(eIdx idx).val, hCnt.symm ▸ (eIdx idx).isLt⟩,
-            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa only [idxOf, Equiv.symm_apply_apply] using (Finset.mem_filter.mp hidx).2⟩,
+            Finset.mem_filter.mpr ⟨Finset.mem_univ _, by
+              dsimp only [B_u, idxOf]
+              simpa only [Equiv.symm_apply_apply] using (Finset.mem_filter.mp hidx).2⟩,
             by dsimp only [idxOf]; exact eIdx.symm_apply_apply idx⟩)
       rw [hCard]; exact hOcc b z hz
     have hNat (u : Fin W.weight.count) :
@@ -988,7 +997,7 @@ theorem solve_singleBand_transport_primary_and_mean
               rw [Finset.sum_const, nsmul_eq_mul]; ring
         _ ≤ ((countRate : ℝ) * site.amplitude ^ (-(2 * (n : ℝ) * par.β))) *
               ((M_mag * P_tr) * site.amplitude ^ ((n : ℝ) * par.β / 2)) :=
-              mul_le_mul_of_nonneg_right hOccU (by positivity)
+              mul_le_mul_of_nonneg_right hOccU (mul_nonneg (mul_nonneg hMmag0 hPtrNN) (Real.rpow_nonneg site.positive.le _))
         _ = ((countRate : ℝ) * M_mag * P_tr) *
               (site.amplitude ^ (-(2 * (n : ℝ) * par.β)) * site.amplitude ^ ((n : ℝ) * par.β / 2)) := by ring
         _ = ((countRate : ℝ) * M_mag * P_tr) * site.amplitude ^ (-((3 / 2 : ℝ) * (n : ℝ) * par.β)) := by rw [hPow]
@@ -1018,7 +1027,7 @@ theorem solve_singleBand_transport_primary_and_mean
         simpa only [hNot, ↓reduceIte, zero_mul, mul_zero] using hSc
     have hErrSum (k : ℕ) (_ : k ≤ m_prim) : ∑ u : Fin W.weight.count, ePrice k u ≤
         ((countRate : ℝ) * M_mag * Q_str) * site.amplitude ^ (2 - (3 / 2 : ℝ) * (n : ℝ) * par.β) :=
-      transport_active_strain_sum_of_mode_bound par site.positive (by dsimp only [M_mag]; positivity)
+      transport_active_strain_sum_of_mode_bound par site.positive hMmag0
         hQstrNN occ hOccU (fun u => |mag_fn (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2|)
         (fun u => hMagAmpBd _ _ _ _)
     exact ⟨⟨transport_quarticWeightPrices_stage0 site par W.weight m_prim b z hMean0
@@ -1034,19 +1043,21 @@ theorem solve_singleBand_transport_primary_and_mean
     fun u => ⟨hLabEq u, hCovPrim u, hCovSrc u, (hCovBody u).trans (hBodyEq _ _ _ _)⟩,
     hCovRate, hCovLoss, fun b z hz => (hStage0Both b z hz).1, fun b z hz => (hStage0Both b z hz).2, hMdVal, hMean0Hi, ?_⟩
   -- 6. Arbitrary-`(N_att, P_mom)` `LetterAttenuatedVelocityWindow` (for `N_att + 1 ≤ Q_ord`)
-  intro N_att P_mom hNattQ rate_target C_att hCoeff hLoss hAtt key b z hz
-  let chart : ℝ≥0 := returnedVelocityChartPrice
-    (site.atlas.returnedVelocityTransition site.window site.closed site.inside N_att) N_att
-  let unitVal : ℝ := M_mag * C_att_fn N_att P_mom * (1 + (2 : ℝ) ^ N_att * M_ξ)
+  intro N_att P_mom hNattQ rate_target C_att chart unitVal hCoeff hLoss hAtt key b z hz
   have hUnitNN : 0 ≤ unitVal := by
-    have h1 := hCattNN N_att P_mom hNattQ; dsimp only [unitVal, M_mag]; positivity
+    have h1 := hCattNN N_att P_mom hNattQ
+    have h2 : 0 ≤ 1 + (2 : ℝ) ^ N_att * M_ξ := add_nonneg zero_le_one (mul_nonneg (pow_nonneg (by norm_num) _) hMξ)
+    exact mul_nonneg (mul_nonneg hMmag0 h1) h2
   let unitCost : ℝ≥0 := ⟨unitVal, hUnitNN⟩
   let countRateF : ForcingSeedRate := ⟨cover.countRate, rate_target.loss⟩
   have hInWin (u : Fin W.weight.count) :
       (live.chart (cover.source u)).symm '' cover.body u ⊆ site.window (cover.source u) := by
     rw [hCovSrc u, hCovBody u]
     have h1 := (B_u u).window
-    rwa [hChartEqB _ _ _ _] at h1
+    have hSrcB := (hPlacedMeta (idxOf u).1 (idxOf u).2.1 (idxOf u).2.2.1 (idxOf u).2.2.2).1
+    change (site.chart (B_u u).source).symm '' (B_u u).body ⊆ site.window (B_u u).source at h1
+    rw [hSrcB] at h1
+    exact h1
   have hNative (u : Fin W.weight.count) (p : X) (hp : p ∈ cover.body u) :
       let e := live.chart (cover.source u)
       let T := WeightCarrierTable.integer W.weight W.label (live.phase (cover.source u)) (live.wavelength (cover.source u))
@@ -1100,8 +1111,10 @@ theorem solve_singleBand_transport_primary_and_mean
             (1 + dist p (physicalLatticeSite (r_step : ℝ) (idxOf u).2.2.1.val) / (d : ℝ)) ^ P_mom := by ring
       rw [hLhsEq]
       refine div_le_div_of_nonneg_right ?_ hDenPos.le
-      exact mul_le_mul (mul_le_mul_of_nonneg_right (hMagLeM u) (hCattNN N_att P_mom hNattQ)) hFac (by positivity) (by positivity)
-    refine ⟨Ω, opΩ, hBodyΩ hpB, by rw [← hBchart]; exact hBchart.symm ▸ (by rw [hCovSrc u]; exact hΩTgt), ?_, ?_⟩
+      exact mul_le_mul (mul_le_mul_of_nonneg_right (hMagLeM u) (hCattNN N_att P_mom hNattQ)) hFac
+        (add_nonneg zero_le_one (mul_nonneg (pow_nonneg (by norm_num) _) (norm_nonneg _)))
+        (mul_nonneg hMmag0 (hCattNN N_att P_mom hNattQ))
+    refine ⟨Ω, opΩ, hBodyΩ hpB, by dsimp only [e]; change Ω ⊆ (site.chart (cover.source u)).target; rw [hCovSrc u]; exact hΩTgt, ?_, ?_⟩
     · rw [← hBchart, ← hm.2.2.1]; exact hJets.1.increase hFeeLe
     · rw [← hBchart, ← hm.2.2.1]; exact hJets.2.increase hFeeLe
   obtain ⟨O_obs, fees, opObs, hzObs, hObsTgt, hTab, hPays, hAttBound⟩ :=
