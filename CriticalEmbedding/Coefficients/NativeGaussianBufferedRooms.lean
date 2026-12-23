@@ -7,14 +7,13 @@ import CriticalEmbedding.Coefficients.NativeElectedSchurGroups
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1200000
 set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency true
 set_option cleanup.letToHave false
-set_option profiler true
-set_option profiler.threshold 500
+set_option linter.all false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -110,6 +109,13 @@ local notation:max "Stable" ord:arg radius:arg B:arg imm:arg q:arg sign:arg y:ar
 local notation:max "Atlas" ord:arg radius:arg B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg low:arg high:arg => FiniteGaussianRooms b «D» raw z m ρ sf θ d ds ε δ C code
   g ord radius B imm q p sign order r low high
 
+private theorem originalRegularSignedGroupRotation_to_stressMark
+    (ord : lo≤hi) (radius : OldLine n → M×ℝ → ℝ) (B : M×ℝ → Arr)
+    (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)) (p : Parameter)
+    (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm p) :
+    StressMarkRotation b «D» raw z m ρ sf θ d ds ε δ C code ord radius B imm p :=
+  elected
+
 attribute [local irreducible]
   nativeGoodPairArrow NativePhysicalSprayAt
   NativeMainlineWindow NativeMainlineGeometry
@@ -127,7 +133,8 @@ theorem finite_gaussian_rooms_at_rotation
     (elected : OriginalRegularSignedGroupRotation b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm p)
     (order : ℕ) (success : ∀ y∈UnitAt radius B,y.val.1=p → Stable width.le radius B imm q sign y) :
     ∃ r κ price : ℝ,0<r ∧ 0<κ ∧ 0<price ∧ Atlas width.le radius B imm q p sign order r κ price := by
-  apply finiteGaussianRooms_of_local b «D» raw z m ρ sf θ d ds ε δ C code g width radius B imm q p sign elected order
+  apply finiteGaussianRooms_of_local b «D» raw z m ρ sf θ d ds ε δ C code g width radius B imm q p sign
+    (originalRegularSignedGroupRotation_to_stressMark b «D» raw z m ρ sf θ d ds ε δ C code width.le radius B imm p elected) order
   intro y hy atP
   exact OriginalGaussianNeighborhoodAt.paid_room b «D» raw z m ρ sf θ d ds ε δ C code g
     width radius B spray imm q sign hf hflag hsite hinner hsol gonto order y (success y hy atP)
@@ -245,20 +252,32 @@ theorem elect_original_buffered_gaussian_rooms
                 OriginalGaussianNeighborhoodAt b «D» raw z m ρ sf θ d ds e δ C code width.le radius B imm q sign y) ∧
               ∀ order : ℕ, ∃ r κ price : ℝ, 0<r ∧ 0<κ ∧ 0<price ∧ ∀ sign : ℝ, sign=1 ∨ sign= -1 →
                 FiniteGaussianRooms b «D» raw z m ρ sf θ d ds e δ C code g width.le radius B imm q p
-                  sign order r κ price :=
-  let ⟨hslack, h1⟩ := elect_original_signed_regular_directions b «D» raw z m ρ sf θ d ds δ C code seed g hn width.le
+                  sign order r κ price := by
+  have hdir := elect_original_signed_regular_directions b «D» raw z m ρ sf θ d ds δ C code seed g hn width.le
     href imm hf hflag hsite hinner full numeric sw K O η installed upper hu
-  ⟨hslack,
-    Exists.elim h1 fun e ⟨he, h2⟩ =>
-    ⟨e, he,
-      Exists.elim h2 fun κ h3 =>
-      ⟨κ,
-        Exists.elim h3 fun E ⟨hκ, geom, hs, held, fields⟩ =>
-        ⟨E, hκ, geom, hs, held, fun radius rad hr =>
-          Exists.elim (fields radius rad hr) fun V hV =>
-          Exists.elim hV fun B ⟨op, slab, sm, norm, compare, spray, draw⟩ =>
-          ⟨V, B, op, slab, sm, norm, compare, spray,
-            buffered_rooms_inner b «D» raw z m ρ sf θ d ds δ C code g ((le_max_right _ _).trans hn)
-              width imm hf hflag hsite hinner e hs held radius B spray draw⟩⟩⟩⟩⟩
+  refine ⟨hdir.1, ?_⟩
+  refine Exists.elim hdir.2 fun e h1 => ?_
+  refine ⟨e, h1.1, ?_⟩
+  refine Exists.elim h1.2 fun κ h2 => ?_
+  refine ⟨κ, ?_⟩
+  refine Exists.elim h2 fun E h3 => ?_
+  have hκ := h3.1
+  have geom := h3.2.1
+  have hs := h3.2.2.1
+  have held := h3.2.2.2.1
+  have fields := h3.2.2.2.2
+  refine ⟨E, hκ, geom, hs, held, fun radius rad hr => ?_⟩
+  refine Exists.elim (fields radius rad hr) fun V hV => ?_
+  refine Exists.elim hV fun B hB => ?_
+  have op := hB.1
+  have slab := hB.2.1
+  have sm := hB.2.2.1
+  have norm := hB.2.2.2.1
+  have compare := hB.2.2.2.2.1
+  have spray := hB.2.2.2.2.2.1
+  have draw := hB.2.2.2.2.2.2
+  exact ⟨V, B, op, slab, sm, norm, compare, spray,
+    buffered_rooms_inner b «D» raw z m ρ sf θ d ds δ C code g ((le_max_right _ _).trans hn)
+      width imm hf hflag hsite hinner e hs held radius B spray draw⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

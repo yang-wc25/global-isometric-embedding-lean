@@ -5,14 +5,13 @@ with simultaneous lower group-norm bounds and upper jet prices on the same progr
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency true
 set_option cleanup.letToHave false
-set_option profiler true
-set_option profiler.threshold 500
+set_option linter.all false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -150,21 +149,30 @@ theorem OriginalGaussianNeighborhoodAt.paid_room
     (hsol : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1) → ℝ) ∞ Sol) (gonto : ∀ k : Marks,Surjective (Hold k))
     (order : ℕ) (y : Moving radius B) (stable : Stable width.le radius B imm q sign y) :
     ∃ (O : Set (Moving radius B)) (κ price : ℝ),IsOpen O ∧ y∈O ∧ 0<κ ∧ 0<price ∧
-      Room width.le radius B imm q sign order O κ price :=
-  Exists.elim stable fun μ h1 =>
-  Exists.elim h1 fun P h2 =>
-  Exists.elim h2 fun a h3 =>
-  Exists.elim h3 fun ha h4 =>
-  Exists.elim h4 fun onto h5 =>
-  Exists.elim h5 fun τ h6 =>
-  Exists.elim h6 fun plane h7 =>
-  Exists.elim h7 fun piv ⟨dim, h8⟩ =>
-  Exists.elim h8 fun F h9 =>
-  Exists.elim h9 fun L h10 =>
-  Exists.elim h10 fun w0 ⟨h0, hit, h11⟩ =>
-  Exists.elim h11 fun j ⟨_, _, rank, ind, hV, _⟩ =>
-  Exists.elim hV fun V ⟨opV, atV, inReg, schur⟩ =>
-    paid_room_for_witness b «D» raw z m ρ sf θ d ds ε δ C code g width radius B spray imm q sign
-      hf hflag hsite hinner hsol gonto order y μ P a ha onto τ plane piv dim F L w0 h0 hit j rank ind V opV atV inReg schur
+      Room width.le radius B imm q sign order O κ price := by
+  refine Exists.elim stable fun μ h1 => ?_
+  refine Exists.elim h1 fun P h2 => ?_
+  refine Exists.elim h2 fun a h3 => ?_
+  refine Exists.elim h3 fun ha h4 => ?_
+  refine Exists.elim h4 fun onto h5 => ?_
+  refine Exists.elim h5 fun τ h6 => ?_
+  refine Exists.elim h6 fun plane h7 => ?_
+  refine Exists.elim h7 fun piv h7' => ?_
+  have dim := h7'.1
+  refine Exists.elim h7'.2 fun F h9 => ?_
+  refine Exists.elim h9 fun L h10 => ?_
+  refine Exists.elim h10 fun w0 h10' => ?_
+  have h0 := h10'.1
+  have hit := h10'.2.1
+  refine Exists.elim h10'.2.2 fun j h11' => ?_
+  have rank := h11'.2.2.1
+  have ind := h11'.2.2.2.1
+  refine Exists.elim h11'.2.2.2.2.1 fun V hV' => ?_
+  have opV := hV'.1
+  have atV := hV'.2.1
+  have inReg := hV'.2.2.1
+  have schur := hV'.2.2.2
+  exact paid_room_for_witness b «D» raw z m ρ sf θ d ds ε δ C code g width radius B spray imm q sign
+    hf hflag hsite hinner hsol gonto order y μ P a ha onto τ plane piv dim F L w0 h0 hit j rank ind V opV atV inReg schur
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
