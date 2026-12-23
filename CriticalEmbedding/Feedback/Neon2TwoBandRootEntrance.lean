@@ -1666,6 +1666,5 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     hAmpExtra hLowLt hChargeCapAt hRowReturnAt hPrimaryAt ⟨hActualWidthOuter, hWidthArmsOuter.1⟩
     hStage0CurvBound hRoomsTwoBand)
 
-#print axioms prescribedMetricTarget_of_twoBand_radial_step
 
 end CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance

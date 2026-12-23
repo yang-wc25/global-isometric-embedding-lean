@@ -90,7 +90,7 @@ private theorem twoPartition_graph_to_material_grid_det_price
       exact contDiffAt_const.sub (contDiffAt_const.clm_comp (inv.clm_comp (rankQBlockN_contDiff base).contDiffAt))
     exact (smooth.continuousAt.clm_apply continuousAt_const).continuousWithinAt
   obtain ⟨bound, hbound⟩ := compact.bddAbove_image reg
-  let bound₊ := max 0 bound
+  let boundPos := max 0 bound
   let A := fun (v : Idx → F) =>
     (fun i k => (basis.coord k).toContinuousLinearMap (v i) : Matrix Idx Idx ℝ)
   let T : Matrix Idx Idx ℝ := fun k l => dual.repr (registeredDual l) k
@@ -99,7 +99,7 @@ private theorem twoPartition_graph_to_material_grid_det_price
     apply Continuous.mul _ continuous_const
     simp only [A, Matrix.det_apply']
     fun_prop
-  obtain ⟨price, cap⟩ := (isCompact_closedBall (0 : Idx → F) bound₊).bddAbove_image
+  obtain ⟨price, cap⟩ := (isCompact_closedBall (0 : Idx → F) boundPos).bddAbove_image
     continuousPrice.continuousOn
   refine ⟨max 1 price, le_max_left _ _, ?_⟩
   intro B hB frame ξ
@@ -110,8 +110,8 @@ private theorem twoPartition_graph_to_material_grid_det_price
     have vanishes := orth.le (rankQSchur base B (registeredRows l)).property
     simpa using vanishes
   let coords := fun l => frame ⟨rows B l, inKernel l⟩
-  have actualNorm : ‖rows B‖ ≤ bound₊ := (hbound ⟨B, hB, rfl⟩).trans (le_max_right _ _)
-  have close : coords ∈ Metric.closedBall (0 : Idx → F) bound₊ := by
+  have actualNorm : ‖rows B‖ ≤ boundPos := (hbound ⟨B, hB, rfl⟩).trans (le_max_right _ _)
+  have close : coords ∈ Metric.closedBall (0 : Idx → F) boundPos := by
     rw [Metric.mem_closedBall, dist_zero_right, pi_norm_le_iff_of_nonneg (le_max_left 0 bound)]
     intro l
     change ‖frame ⟨rows B l, inKernel l⟩‖ ≤ _
@@ -225,7 +225,7 @@ private theorem twoPartition_registered_material_center_price
     obtain ⟨z, hz, rfl⟩ := ha
     obtain ⟨_, _, _, _, _, _, pivot⟩ := windows cell
     exact (pivot (z.val, (B, jet z.val)) ⟨z, hz, by simp [T.positive.le],
-      by simpa only [Metric.mem_closedBall, dist_eq_norm, C] using close, by simp [T.positive.le]⟩).1
+      by simpa only [Metric.mem_closedBall, dist_eq_norm, C] using close, by simp [jet, T.positive.le]⟩).1
   obtain ⟨fee, one, bound⟩ := twoPartition_graph_tube_det_price j dual registeredDual basis
     (T.nominatedShape cell) onto registeredRows image shell contains compact r T.positive guards
   exact ⟨fee, one, fun z hz B close => bound (C z.val) ⟨z, hz, rfl⟩ B

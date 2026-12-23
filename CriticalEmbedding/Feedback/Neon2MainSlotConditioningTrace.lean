@@ -767,9 +767,5 @@ theorem keySlotConditioningWitness_of_radialRoom
 
 end ConditioningTraceBridge
 
-#print axioms cbk_halfRadius_conditioning_bounds
-#print axioms slotConditioning_of_originalRadialRoomTrace
-#print axioms localPhaseExtension_eqOn_rim_affine
-#print axioms keySlotConditioningWitness_of_radialRoom
 
 end CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace

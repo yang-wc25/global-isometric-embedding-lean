@@ -543,8 +543,5 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
     hsmallE μpos μone hinitPos hcapsPos hcapsLe hStd hAmpInit hAmpCap hLowLt
     hChargeAndPrimary.1 hChargeAndPrimary.2.1 hChargeAndPrimary.2.2 hGeomRooms)
 
-#print axioms reached_amplitude_le_initial
-#print axioms exists_unconditional_radial_registered_installation
-#print axioms prescribedMetricTarget_of_radial_registered_room_packet_solve
 
 end CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance

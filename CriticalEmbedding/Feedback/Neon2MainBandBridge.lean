@@ -672,11 +672,6 @@ theorem run_band_transport_with_elected_rules
       let θ_tr : ℝ := ((d : ℝ) / (w : ℝ)) * (1 + gap⁻¹)
       let Q_quad := max (P_quad + 1 + J_obs) (J_obs + N_quad + n + 1)
       ∀ i : ↥E₀.labels,
-        let hSp := radialMomentBody_and_haar_spec (arity i)
-        letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-        letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-        letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-          samplingProbability_univ _ hSp.2.2.2.2.1
         let μ := samplingProbability (radialMomentHaar (arity i))
         let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))
         let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
@@ -760,11 +755,6 @@ theorem run_band_transport_with_elected_rules
       let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
         (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       ∀ (i : ↥E₀.labels),
-        let hSp := radialMomentBody_and_haar_spec (arity i)
-        letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-        letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-        letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-          samplingProbability_univ _ hSp.2.2.2.2.1
         let μ := samplingProbability (radialMomentHaar (arity i))
         let coords := radialMomentCoordinate (arity i)
         let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
@@ -1257,13 +1247,5 @@ theorem run_band_transport_with_elected_rules
 
 end SingleBandAdapter
 
-#print axioms materialGridCarrierSource_to_stable_lower_order
-#print axioms stage0_carrier_of_enlarged_oracle
-#print axioms stage1_carrier_of_enlarged_oracle
-#print axioms cross_carrier_of_enlarged_oracle
-#print axioms stage2_carrier_of_enlarged_oracle
-#print axioms keyCenteredSupport_of_stage_single_multi
-#print axioms keyCenteredSupport_of_carried_nativeGridPalette
-#print axioms run_band_transport_with_elected_rules
 
 end CriticalEmbedding.Feedback.Neon2MainBandBridge

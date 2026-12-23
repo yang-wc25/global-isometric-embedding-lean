@@ -810,7 +810,5 @@ theorem elect_twoBand_subBall_rules_and_carriers
 
 end TwoBandSubBallElection
 
-#print axioms self_mem_chargedVisibleClusterZone
-#print axioms elect_twoBand_subBall_rules_and_carriers
 
 end CriticalEmbedding.Feedback.Neon2MainSubBallElectionBridge

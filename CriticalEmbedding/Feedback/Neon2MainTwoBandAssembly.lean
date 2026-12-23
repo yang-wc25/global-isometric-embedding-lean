@@ -1625,14 +1625,5 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
 
 end TwoBandPacketSolveAssembly
 
-#print axioms emptyPrimaryCover
-#print axioms keyCenteredSupport_mono_radius
-#print axioms keyCenteredSupport_scale
-#print axioms keyCenteredSupport_append
-#print axioms keyCenteredSupport_mergeLeftRight_left
-#print axioms hasOnlyRightLabels_of_primary_inr
-#print axioms keyBall_target_and_window_of_witness
-#print axioms physicalGridPartition_subset_enlarged_win₀
-#print axioms assemble_twoBand_physicalQuarticPacketSolve
 
 end CriticalEmbedding.Feedback.Neon2MainTwoBandAssembly

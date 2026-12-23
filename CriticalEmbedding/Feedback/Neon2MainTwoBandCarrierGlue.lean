@@ -1429,22 +1429,5 @@ theorem totalize_twoBand_keySlotConditioning
 
 end TotalizedKeyWitness
 
-#print axioms transport_idx_filter_card_of_halo_ratio
-#print axioms transport_pointwise_occ_bound
-#print axioms transport_band0_cluster_image_card_le
-#print axioms transport_band1_cluster_image_card_le
-#print axioms transport_stage0_roomPaletteBound
-#print axioms transport_stage1_roomPaletteBound
-#print axioms transport_stage2_roomPaletteBound
-#print axioms transport_nativeGridPalette_band0_card_le
-#print axioms transport_nativeGridPalette_band1_card_le
-#print axioms rimAffineOfMat_eqOn_window
-#print axioms rimAffineOfMat_eqOn_open_of_window
-#print axioms rimAffineOfMat_germ_eq_affine
-#print axioms materialGridCarrierSource_restrict_domain
-#print axioms transport_twoBand_carriers_on_rim_affine
-#print axioms keySlotConditioningWitness_congr_key
-#print axioms totalize_left_keySlotConditioning
-#print axioms totalize_twoBand_keySlotConditioning
 
 end CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue

@@ -1239,10 +1239,5 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
 
 end Band0Stage0
 
-#print axioms quarticComponentJet_mono_scale
-#print axioms observedVelocityWindow_mono_rate
-#print axioms materialGridMeanData_reprice_book
-#print axioms triangle_normal_sources_of_material_prices_at_scale
-#print axioms band0_calibrated_primary_and_mean_of_radial_rooms
 
 end CriticalEmbedding.Feedback.Neon2Band0Stage0Closure

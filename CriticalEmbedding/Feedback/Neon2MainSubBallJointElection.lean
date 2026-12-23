@@ -1137,11 +1137,5 @@ theorem twoBand_totalized_keySlotConditioning_of_subBall_nodes
 
 end TotalizedTwoBandConditioning
 
-#print axioms room_admitsBand_of_window_ball
-#print axioms physicalLatticeSites_closedBall_nonempty
-#print axioms room_gaussian_menu_frequency_eq
-#print axioms room_resonanceFree_subBall_and_openStrata
-#print axioms build_twoBand_enlarged_covers_and_rim_carriers
-#print axioms twoBand_totalized_keySlotConditioning_of_subBall_nodes
 
 end CriticalEmbedding.Feedback.Neon2MainSubBallJointElection

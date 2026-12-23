@@ -211,12 +211,17 @@ private lemma heq_apply_eq'' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ}
     {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
   cases hk; cases hf; cases hx; rfl
 
-private lemma castMarkSource_mem_nativeRadialBodies' {Host : Type*} {s : Host} {d l : ℕ}
+lemma castMarkSource_mem_nativeRadialBodies' {Host : Type*} {s : Host} {d l : ℕ}
     (hEq : d + 1 = l) {u : NativeMarkSource 96 (d + 1)}
     (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall d)) :
     castMarkSource hEq u ∈
       nativeRadialBodies (fun (_ : Host) k => nativeSamplingUnitBall k) s l := by
   cases hEq; exact hu
+
+private lemma castCLM_eq_castMarkSource' {a b : ℕ} (hEq : a = b) (v : NativeMarkSource 96 a) :
+    ((LinearIsometryEquiv.ofEq _ _ (by rw [hEq])).toContinuousLinearEquiv.toContinuousLinearMap) v =
+      castMarkSource hEq v := by
+  cases hEq; rfl
 
 /-- **Per-Sheet Trace Unpacking (`room_sheet_trace_cell_data`)**:
 Unpacks `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true` on sheet `j_r : Fin R.packet.count`
@@ -365,10 +370,10 @@ theorem room_sheet_trace_cell_data
   let stem : Stem := (fz.mark, fz.action)
   let castCLM : NativeMarkSource 96 (arity (labels j_p) + 1) →L[ℝ] NativeMarkSource 96 (R.packet.arity (labels j_p)) :=
     (LinearIsometryEquiv.ofEq _ _ (by rw [hj])).toContinuousLinearEquiv.toContinuousLinearMap
-  have hCastEq (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : castCLM v = castMarkSource hj v := by
-    cases hj; rfl
-  have hCastNorm (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : ‖castCLM v‖ = ‖v‖ := by
-    cases hj; rfl
+  have hCastEq (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : castCLM v = castMarkSource hj v :=
+    castCLM_eq_castMarkSource' hj v
+  have hCastNorm (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : ‖castCLM v‖ = ‖v‖ :=
+    (LinearIsometryEquiv.ofEq _ _ (by rw [hj])).norm_map v
   let splitFst : NativeMarkSource 96 (P_old.arity j_p + 1) →L[ℝ] NativeMarkSource 96 (P_old.arity j_p) :=
     (ContinuousLinearMap.fst ℝ _ _).comp (nativeRadialSourceSplit (P_old.arity j_p)).toContinuousLinearEquiv.toContinuousLinearMap
   let splitSnd : NativeMarkSource 96 (P_old.arity j_p + 1) →L[ℝ] ℝ :=

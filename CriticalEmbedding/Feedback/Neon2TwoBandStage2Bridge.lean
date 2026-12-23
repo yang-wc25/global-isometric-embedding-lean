@@ -1820,17 +1820,5 @@ theorem stage2_band1_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
 
 end Stage2Band1
 
-#print axioms originalSiteLatticeWeight_imagSmooth
-#print axioms materialGridMeanData_relabel_to_right
-#print axioms observedVelocityWindow_relabel_to_right
-#print axioms materialGridMeanData_phase_wave_congr_left
-#print axioms originalSpatialSiteRoom_shrinkRadius
-#print axioms originalRadialRoomTrace_shrinkRadius
-#print axioms originalSpatialSiteRoom_withDemand
-#print axioms reachedGaussianPartition_withDemand
-#print axioms chargedGridPhaseData_withDemand_eq
-#print axioms stage2_zero_intensity_floor
-#print axioms stage2_band1_density_floor_and_jets
-#print axioms stage2_band1_primary_and_mean_of_radial_rooms
 
 end CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge

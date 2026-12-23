@@ -196,11 +196,11 @@ theorem band_room_pack_of_uniform_prices
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ g_i
               (originalCutoffBody atlas chart (own i.val))) k => nativeSamplingUnitBall k)
           ((R i.val).packet.sheet j_r) ((R i.val).packet.arity j_r) :=
-        ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r), by
-          cases hj
-          exact (convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
-            (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (ht₀ i) hcSubPos hcSubHalf).1
-            hu j_r (mem_univ j_r)⟩
+        ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r),
+          castMarkSource_mem_nativeRadialBodies' hj
+            ((convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
+              (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (ht₀ i) hcSubPos hcSubHalf).1
+              hu j_r (mem_univ j_r))⟩
       let field := (R i.val).packet.original j_r
       let p_r := (z, field.offset z + a_scale • θ_u.val)
       let pair_r := nativePhysicalPair (R i.val).normal.stress ((R i.val).normal.metric z) (R i.val).packet.basis
@@ -730,11 +730,6 @@ theorem band_room_pack_of_uniform_prices
     let Q_quad := max (P_quad + 1 + J_obs) (J_obs + N_quad + n + 1)
     let M_room : ℝ := B_σ_cap * M_room_1
     ∀ i : ↥E₀.labels,
-      let hSp := radialMomentBody_and_haar_spec (arity i)
-      letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-      letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-      letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-        samplingProbability_univ _ hSp.2.2.2.2.1
       let μ := samplingProbability (radialMomentHaar (arity i))
       let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))
       let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
@@ -813,7 +808,7 @@ theorem band_room_pack_of_uniform_prices
                   ((R i.val).packet.key a (radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity
                     (arity i) (hShape i) t_sub)).val)) := by
   classical
-  intro D₀ cap Uidx Slot U θ_tr Q_quad M_room i hSp _ _ _ μ Ang a_ang K_ang key O m₀ c₀
+  intro D₀ cap Uidx Slot U θ_tr Q_quad M_room i μ Ang a_ang K_ang key O m₀ c₀
   let Q_data := max (J_neu + K + 2) Q_quad
   let O_eta : Set (E n) := ball (R i.val).center (4 * (w : ℝ))
   let O_big : Set (E n) := ball (R i.val).center (8 * (w : ℝ))
@@ -936,6 +931,5 @@ theorem band_room_pack_of_uniform_prices
 
 end GenericBandExecutor
 
-#print axioms band_room_pack_of_uniform_prices
 
 end CriticalEmbedding.Feedback.Neon2MainBandExecution

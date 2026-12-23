@@ -383,11 +383,11 @@ theorem exists_singleBand_transport_pack
                   (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ g_i
                   (originalCutoffBody atlas chart (own i.val))) k => nativeSamplingUnitBall k)
               ((R i.val).packet.sheet j_r) ((R i.val).packet.arity j_r) :=
-            ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r), by
-              cases hj
-              exact (convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
-                (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (‹∀ i, t₀ i ∈ _› i) hcSub hcSubHalf).1
-                u ‹u ∈ _› j_r (mem_univ j_r)⟩
+            ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r),
+              castMarkSource_mem_nativeRadialBodies' hj
+                ((convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
+                  (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (‹∀ i, t₀ i ∈ _› i) hcSub hcSubHalf).1
+                  u ‹u ∈ _› j_r (mem_univ j_r))⟩
           let field := (R i.val).packet.original j_r
           let p_r := (z, field.offset z + ((r / 2) * h ^ (β / 2)) • θ_u.val)
           let pair_r := nativePhysicalPair (R i.val).normal.stress ((R i.val).normal.metric z) (R i.val).packet.basis
@@ -978,9 +978,5 @@ theorem exists_singleBand_transport_pack
 
 end SingleBandPack
 
-#print axioms stageCutoffBump_spec
-#print axioms exists_roomEtaBump_price
-#print axioms exists_singleBand_transport_caps
-#print axioms exists_singleBand_transport_pack
 
 end CriticalEmbedding.Feedback.Neon2MainBandSetup

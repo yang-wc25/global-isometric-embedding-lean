@@ -898,15 +898,5 @@ theorem room_sheet_failure_bound_on_unitBall
 
 end TraceAndSubBall
 
-#print axioms castMarkSource
-#print axioms norm_nativeRadialSourceSplit_fst_le
-#print axioms nativeRadialBody_unitBall_geometry
-#print axioms radialMomentAmbient_finrank_le
-#print axioms norm_vecOfMat2_eq_sqrt_trace
-#print axioms cbk_halfRadius_ratio_and_transport_bounds
-#print axioms radialRoom_transport_matrix_and_lip_of_trace
-#print axioms exists_uniform_sheet_subBall_constants
-#print axioms subBall_pushforward_radialMomentStrata
-#print axioms room_sheet_failure_bound_on_unitBall
 
 end CriticalEmbedding.Feedback.Neon2MainTransportSubBall

@@ -1526,12 +1526,5 @@ theorem exists_stage_twoBand_closure_pack
 
 end StageClosurePack
 
-#print axioms materialGridMeanData_stage0_change_aux
-#print axioms purchasedNormalRowBounds_mono
-#print axioms jointCoefficientPrice_mono_fee
-#print axioms stressCoordinateModel_finrank_eq
-#print axioms stage_geom_caps
-#print axioms stage_twoBand_room_partitions
-#print axioms exists_stage_twoBand_closure_pack
 
 end CriticalEmbedding.Feedback.Neon2MainStageClosure

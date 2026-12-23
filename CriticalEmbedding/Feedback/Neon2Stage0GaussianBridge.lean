@@ -627,11 +627,5 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
 
 end Stage0Closure
 
-#print axioms weightedJetBound_pow_downscale
-#print axioms weightedJetBound_unscale_to_smaller
-#print axioms fixedFlight_grade_inequalities
-#print axioms calibrated_twoTier_seedCosts_losses
-#print axioms exists_radial_moment_strata_for_rooms
-#print axioms stage0_calibrated_primary_and_mean_of_radial_rooms
 
 end CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge

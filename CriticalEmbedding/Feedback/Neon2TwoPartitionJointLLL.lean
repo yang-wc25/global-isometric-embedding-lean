@@ -707,16 +707,5 @@ theorem calibrated_twoPartition_cluster_entry
 
 end TwoPartitionSamplingEntry
 
-#print axioms enlarged_cluster_grid_count_any_halo
-#print axioms twoPartition_registered_radial_moment_subzones
-#print axioms twoPartition_registered_visible_radial_moment_grids
-#print axioms twoPartitionMomentFrequency_measurable
-#print axioms twoPartition_registered_material_moment_word_cost
-#print axioms twoPartition_charged_mixed_test_price
-#print axioms twoPartition_registered_material_moment_word_cost_halfRadius
-#print axioms twoPartition_charged_mixed_test_price_halfRadius
-#print axioms exists_twoPartition_charged_mixed_grid_packets
-#print axioms exists_twoPartition_sampling_entry
-#print axioms calibrated_twoPartition_cluster_entry
 
 end CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
