@@ -76,8 +76,9 @@ theorem stageCutoffBump_spec (n : ℕ) :
     tsupport χ ⊆ closedBall (0 : E n) 2 := by
   intro χ
   refine ⟨(stageCutoffBump n).hasCompactSupport, (stageCutoffBump n).contDiff, fun y hy => ?_, ?_⟩
-  · exact (stageCutoffBump n).one_of_mem_closedBall (by simpa only [mem_closedBall, dist_zero_right] using hy.le)
-  · rw [tsupport, (stageCutoffBump n).support_eq, closure_ball (0 : E n) (by norm_num)]
+  · exact (stageCutoffBump n).one_of_mem_closedBall (by rw [mem_closedBall, dist_zero_right]; exact hy.le)
+  · rw [tsupport, (stageCutoffBump n).support_eq, closure_ball (0 : E n) (by change (2 : ℝ) ≠ 0; norm_num)]
+    exact Set.Subset.rfl
 
 /-- Scaled room bump profile (`rIn = 7 / 2, rOut = 15 / 4`), so `tsupport ⊆ closedBall c ((15/4)*w) ⊆ ball c (4*w)`. -/
 def roomEtaBump (n : ℕ) : ContDiffBump (0 : E n) :=
@@ -103,7 +104,8 @@ theorem exists_roomEtaBump_price (n J : ℕ) :
   choose bnd hBnd0 hPaid using hBd
   let B_η : ℝ := (∑ k : Fin (J + 1), bnd k) + 1
   have hBpos : 0 < B_η := add_pos_of_nonneg_of_pos (Finset.sum_nonneg fun k _ => hBnd0 k) zero_lt_one
-  refine ⟨B_η, hBpos.le, fun c w η => ?_⟩
+  refine ⟨B_η, hBpos.le, ?_⟩
+  intro c w η
   have hSm : ContDiff ℝ ∞ η :=
     (roomEtaBump n).contDiff.comp ((contDiff_id.sub contDiff_const).const_smul (w : ℝ)⁻¹)
   have h0 (x : E n) : 0 ≤ η x := (roomEtaBump n).nonneg
@@ -292,15 +294,15 @@ theorem exists_singleBand_transport_caps
   let α_wb : ℝ := if isBand1 then e / 512 else e / 2560
   let g_coeff : ℝ := c_gap_min * (r / 2)
   have hgPos : 0 < g_coeff := mul_pos hcGap (half_pos hr)
-  have hα_dw : 0 < α_dw := by cases isBand1 <;> dsimp only [α_dw] <;> linarith only [he, hβ]
+  have hα_dw : 0 < α_dw := by cases isBand1 <;> simp only [Bool.false_eq_true, ↓reduceIte, α_dw] <;> linarith only [he, hβ]
   have hCdw1 : 1 ≤ C_dw := by cases isBand1 <;> dsimp only [C_dw] <;> norm_num
-  have hα_wb : 0 < α_wb := by cases isBand1 <;> dsimp only [α_wb] <;> linarith only [he]
-  have hα_dw_sub : 0 < α_dw - β / 2 := by cases isBand1 <;> dsimp only [α_dw] <;> linarith only [he, hβ, hfw]
-  have hα_wb_sub : 0 < α_wb - β / 2 := by cases isBand1 <;> dsimp only [α_wb] <;> linarith only [he, hβ, hfw]
+  have hα_wb : 0 < α_wb := by cases isBand1 <;> simp only [Bool.false_eq_true, ↓reduceIte, α_wb] <;> linarith only [he]
+  have hα_dw_sub : 0 < α_dw - β / 2 := by cases isBand1 <;> simp only [Bool.false_eq_true, ↓reduceIte, α_dw] <;> linarith only [he, hβ, hfw]
+  have hα_wb_sub : 0 < α_wb - β / 2 := by cases isBand1 <;> simp only [Bool.false_eq_true, ↓reduceIte, α_wb] <;> linarith only [he, hβ, hfw]
   have hα_wb_ge : β / 2 ≤ α_dw - β / 2 := by
     cases isBand1
-    · dsimp only [α_dw]; linarith only [he, hβ, hfw]
-    · dsimp only [α_dw]; linarith only [hβ]
+    · simp only [Bool.false_eq_true, ↓reduceIte, α_dw]; linarith only [he, hβ, hfw]
+    · simp only [Bool.false_eq_true, ↓reduceIte, α_dw]; linarith only [hβ]
   -- Useful composite constants
   let J_max := J_neu + K + 1
   let C_S := (2 : ℝ) ^ (2 * J_max) * B_p * C_gram * jNorm
@@ -331,19 +333,19 @@ theorem exists_singleBand_transport_caps
     (min (β / 2) (α_dw - β / 2)) 1 (lt_min (half_pos hβ) hα_dw_sub) zero_lt_one
   have hCutDiffPos : 0 < if isBand1 then (1 : ℝ) else (N_cut : ℝ) * (β / 2) - (S_ord : ℝ) * (e / 640) := by
     cases isBand1
-    · dsimp only at hCutExp ⊢; linarith only [hCutExp]
+    · simp only [Bool.false_eq_true, ↓reduceIte] at hCutExp ⊢; linarith only [hCutExp]
     · norm_num
   obtain ⟨c11, hc11, h11⟩ := rpow_absorb_cap_le ((C_dw) ^ S_ord)
     (if isBand1 then (1 : ℝ) else (N_cut : ℝ) * (β / 2) - (S_ord : ℝ) * (e / 640)) 1 hCutDiffPos zero_lt_one
   have hTailExp : 0 < ((Q_ord + 1 : ℕ) : ℝ) * α_dw - (S_ord : ℝ) * (β / 2) := by
     have hn0 : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     cases isBand1
-    · dsimp only [α_dw] at hQexp ⊢; push_cast at hQexp; nlinarith only [hQexp, hn0, hβ]
-    · dsimp only [α_dw] at hQexp ⊢; push_cast at hQexp; nlinarith only [hQexp, hn0, hβ]
+    · simp only [Bool.false_eq_true, ↓reduceIte, α_dw] at hQexp ⊢; push_cast at hQexp ⊢; nlinarith only [hQexp, hn0, hβ]
+    · simp only [Bool.false_eq_true, ↓reduceIte, α_dw] at hQexp ⊢; push_cast at hQexp ⊢; nlinarith only [hQexp, hn0, hβ]
   obtain ⟨c12, hc12, h12⟩ := rpow_absorb_cap_le (C_hist * C_gap_inv ^ S_ord * C_dw ^ (Q_ord + 1))
     (((Q_ord + 1 : ℕ) : ℝ) * α_dw - (S_ord : ℝ) * (β / 2)) 1 hTailExp zero_lt_one
   have hRatioExp : 0 < (S_ord : ℝ) * (α_dw - β / 2) - 2 := by
-    cases isBand1 <;> dsimp only [α_dw] at hSexp ⊢ <;> linarith only [hSexp]
+    cases isBand1 <;> simp only [Bool.false_eq_true, ↓reduceIte, α_dw] at hSexp ⊢ <;> linarith only [hSexp]
   obtain ⟨c13, hc13, h13⟩ := rpow_absorb_cap_le ((C_dw * C_gap_inv) ^ S_ord)
     ((S_ord : ℝ) * (α_dw - β / 2) - 2) 1 hRatioExp zero_lt_one
   -- Contraction & positivity caps (since `θ_eff ≤ C_θ * h^(β/2)`)
@@ -362,10 +364,10 @@ theorem exists_singleBand_transport_caps
     have hm := mul_le_mul_of_nonneg_right hc hγ₀.le
     rw [div_mul_cancel₀ _ hγ₀.ne'] at hm
     have hGe : (Nat.ceil ((9 / 4 : ℝ) / γ₀) : ℝ) ≤ ((twoBandStageASubBallDegree n stage dv D_max c_exp + 1 : ℕ) : ℝ) := by
-      unfold twoBandStageASubBallDegree; dsimp only; push_cast; linarith
+      exact_mod_cast (show Nat.ceil ((9 / 4 : ℝ) / γ₀) ≤ Nat.ceil ((9 / 4 : ℝ) / γ₀) + 1 + 1 from (Nat.le_succ _).trans (Nat.le_succ _))
     exact hm.trans (mul_le_mul_of_nonneg_right hGe hγ₀.le)
   have hDiffExp : 0 < (((Q_ord + 1 : ℕ) : ℝ) * α_dw - ((S_ord + n : ℕ) : ℝ) * (β / 2)) - (9 / 8 : ℝ) := by
-    cases isBand1 <;> dsimp only [α_dw] at hQexp ⊢ <;> linarith only [hQexp]
+    cases isBand1 <;> simp only [Bool.false_eq_true, ↓reduceIte, α_dw] at hQexp ⊢ <;> linarith only [hQexp]
   let C_q1 : ℝ := (overlap : ℝ) * C_ov * (sheetsCap : ℝ) * A_quad * M_room
   let C_q2 : ℝ := (overlap : ℝ) * C_ov * (sheetsCap : ℝ) * E_quad * M_room
   let C_df : ℝ := (overlap : ℝ) * C_ov * ((sheetsCap : ℝ) * (2 * (2 : ℝ) + 3) ^ n * M_mag ^ 2 *
@@ -452,16 +454,16 @@ theorem exists_singleBand_transport_caps
     rw [hInv]; dsimp only [C_gap_inv]; nlinarith only [hGe1]
   have hdw_eq : d_val / w_val = C_dw * h ^ α_dw := by
     cases isBand1
-    · dsimp only [d_val, w_val, C_dw, α_dw]
+    · simp only [Bool.false_eq_true, ↓reduceIte, d_val, w_val, C_dw, α_dw]
       rw [hd0_eq]
       have hdiv : h ^ (e / 2) / (33 * h ^ (e / 2 - e / 640) / 128) =
           (128 / 33) * (h ^ (e / 2) / h ^ (e / 2 - e / 640)) := by ring
       rw [hdiv, ← Real.rpow_sub hh]; congr 2; ring
-    · dsimp only [d_val, w_val, C_dw, α_dw]
+    · simp only [Bool.false_eq_true, ↓reduceIte, d_val, w_val, C_dw, α_dw]
       rw [hd1_eq, hd0_eq, one_mul, ← Real.rpow_sub hh]; congr 1; ring
   have hwb_le : w_val / w_big_val ≤ h ^ α_wb := by
     cases isBand1
-    · dsimp only [w_val, α_wb]; rw [hw_big_eq]
+    · simp only [Bool.false_eq_true, ↓reduceIte, w_val, α_wb]; rw [hw_big_eq]
       have hEq : (33 * h ^ (e / 2 - e / 640) / 128) / (66 * h ^ (e / 2 - e / 512)) =
           (1 / 256) * (h ^ (e / 2 - e / 640) / h ^ (e / 2 - e / 512)) := by ring
       rw [hEq, ← Real.rpow_sub hh]
@@ -469,7 +471,7 @@ theorem exists_singleBand_transport_caps
       rw [hE]
       have hPow : 0 ≤ h ^ (e / 2560) := Real.rpow_nonneg hh.le _
       linarith only [hPow]
-    · dsimp only [w_val, α_wb]; rw [hd0_eq, hw_big_eq]
+    · simp only [Bool.false_eq_true, ↓reduceIte, w_val, α_wb]; rw [hd0_eq, hw_big_eq]
       have hEq : h ^ (e / 2) / (66 * h ^ (e / 2 - e / 512)) =
           (1 / 66) * (h ^ (e / 2) / h ^ (e / 2 - e / 512)) := by ring
       rw [hEq, ← Real.rpow_sub hh]
@@ -483,8 +485,8 @@ theorem exists_singleBand_transport_caps
   have hdw_le1 : d_val / w_val ≤ 1 := by
     rw [hdw_eq]
     cases isBand1
-    · dsimp only [C_dw, α_dw]; exact h2 h hh hle2
-    · dsimp only [C_dw, α_dw]; rw [one_mul]; exact Real.rpow_le_one hh.le hh1 hβ.le
+    · simp only [Bool.false_eq_true, ↓reduceIte, C_dw, α_dw]; exact h2 h hh hle2
+    · simp only [Bool.false_eq_true, ↓reduceIte, C_dw, α_dw]; rw [one_mul]; exact Real.rpow_le_one hh.le hh1 hβ.le
   have hd_le_w : d_val ≤ w_val := (div_le_one hw_pos).mp hdw_le1
   have hCoarseW : Real.sqrt (h ^ e) ≤ w_val := by
     cases isBand1
@@ -492,7 +494,7 @@ theorem exists_singleBand_transport_caps
     · exact le_rfl
   have h8w_le_t : 8 * w_val ≤ t := by
     cases isBand1
-    · dsimp only [w_val, t]; linarith only [Real.rpow_nonneg hh.le (e / 2 - e / 640)]
+    · simp only [Bool.false_eq_true, ↓reduceIte, w_val, t]; linarith only [Real.rpow_nonneg hh.le (e / 2 - e / 640)]
     · calc
         8 * Real.sqrt (h ^ e) ≤ 8 * (33 * h ^ (e / 2 - e / 640) / 128) :=
           mul_le_mul_of_nonneg_left hCoarseLeW0 (by norm_num)
@@ -502,7 +504,7 @@ theorem exists_singleBand_transport_caps
       dsimp only [t, t_big]
       exact mul_le_mul_of_nonneg_left
         (Real.rpow_le_rpow_of_exponent_ge hh hh1 (show e / 2 - e / 512 ≤ e / 2 - e / 640 by linarith only [he])) (by norm_num)
-    dsimp only [w_big_val]; linarith only [h8w_le_t, ht_le_tbig]
+    exact (h8w_le_t.trans ht_le_tbig).trans (le_mul_of_one_le_left ((mul_pos (by norm_num : (0 : ℝ) < 8) hw_pos).le.trans (h8w_le_t.trans ht_le_tbig)) (by norm_num))
   have hw_le1 : w_val ≤ 1 := hw_le_wbig.trans hw_big_le1
   have hd_le1 : d_val ≤ 1 := hd_le_w.trans hw_le1
   have hstep_le_d : step_val ≤ d_val :=
@@ -510,10 +512,10 @@ theorem exists_singleBand_transport_caps
   have hδ_le1 : δ_site ≤ 1 := Real.rpow_le_one hh.le hh1 (by linarith only [he, hβ])
   have hδ_le_d2 : δ_site ≤ d_val ^ 2 := by
     cases isBand1
-    · dsimp only [δ_site, d_val]
+    · simp only [Bool.false_eq_true, ↓reduceIte, δ_site, d_val]
       rw [Real.sq_sqrt (Real.rpow_nonneg hh.le e)]
       exact Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβ])
-    · dsimp only [δ_site, d_val]
+    · simp only [Bool.false_eq_true, ↓reduceIte, δ_site, d_val]
       rw [Real.sq_sqrt (Real.rpow_nonneg hh.le (e + 2 * β))]
   have hδ_le_d : δ_site ≤ d_val := by
     calc
@@ -558,7 +560,7 @@ theorem exists_singleBand_transport_caps
         mul_le_mul_of_nonneg_left h1pGapInv (by positivity)
       _ = (C_dw * C_gap_inv) * (h ^ α_dw * h ^ (-(β / 2))) := by ring
       _ = (C_dw * C_gap_inv) * h ^ (α_dw - β / 2) := by
-        rw [← Real.rpow_add hh]; congr 2; ring
+        rw [← Real.rpow_add hh]; congr 2 <;> ring
   have hPair : (d_val / w_val) * (1 + gap⁻¹) ≤ 1 := hPairBound.trans (h7 h hh hle7)
   have hRatioGap : w_val / w_big_val ≤ C_ratio * gap := by
     have hSplit : h ^ α_wb = h ^ (α_wb - β / 2) * h ^ (β / 2) := by rw [← Real.rpow_add hh]; congr 1; ring
@@ -601,7 +603,7 @@ theorem exists_singleBand_transport_caps
   have hCutAnn : (h ^ ν) ^ N_cut ≤ (d_val / w_val) ^ S_ord := by
     rw [hdw_eq, rpow_pos_pow_eq hh N_cut, mul_pow, rpow_pos_pow_eq hh S_ord]
     cases isBand1
-    · dsimp only [α_dw, C_dw, ν] at hCutExp ⊢
+    · simp only [Bool.false_eq_true, ↓reduceIte, α_dw, C_dw, ν] at hCutExp ⊢
       have hPowLe : h ^ ((N_cut : ℝ) * (β / 2)) ≤ h ^ ((S_ord : ℝ) * (e / 640)) :=
         Real.rpow_le_rpow_of_exponent_ge hh hh1 hCutExp.le
       have hCge1 : (1 : ℝ) ≤ (128 / 33 : ℝ) ^ S_ord := one_le_pow₀ (by norm_num)
@@ -609,7 +611,7 @@ theorem exists_singleBand_transport_caps
         h ^ ((N_cut : ℝ) * (β / 2)) ≤ 1 * h ^ ((S_ord : ℝ) * (e / 640)) := by linarith only [hPowLe]
         _ ≤ (128 / 33 : ℝ) ^ S_ord * h ^ ((S_ord : ℝ) * (e / 640)) :=
           mul_le_mul_of_nonneg_right hCge1 (Real.rpow_nonneg hh.le _)
-    · dsimp only [α_dw, C_dw, ν] at hCutExp ⊢
+    · simp only [Bool.false_eq_true, ↓reduceIte, α_dw, C_dw, ν] at hCutExp ⊢
       rw [hCutExp, one_pow, one_mul]
       push_cast
       exact le_of_eq (by congr 1; ring)
@@ -874,7 +876,7 @@ theorem exists_singleBand_transport_caps
       rw [hEq, hQuadSplit]
       linarith only [hT1, hT2, hT3, hT4]
     have hMulH : h * h ^ (9 / 8 : ℝ) = h ^ (2 + 1 / 8 : ℝ) := by
-      conv_lhs => rw [← Real.rpow_one h]
+      conv_lhs => lhs; rw [← Real.rpow_one h]
       rw [← Real.rpow_add hh]; congr 1; ring
     calc
       h * ((overlap : ℝ) * (C_ov * (err_quad + err_diff)) + q_n ^ K * B₀)
