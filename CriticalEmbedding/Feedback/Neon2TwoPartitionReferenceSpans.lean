@@ -108,11 +108,11 @@ theorem twoPartitionTransitionPrice_spec {n : ℕ} {L M : Type*} [Fintype L]
     have h1 := h.2 i i cl cl scale small k hk1 hk2 z
       (by simpa [BufferedScalarAtlas.nativeCharts] using hz)
       (by simpa [BufferedScalarAtlas.nativeCharts] using hcores)
-    simpa [BufferedScalarAtlas.nativeCharts] using h1
+    simpa [BufferedScalarAtlas.nativeCharts, twoPartitionTransitionPrice] using! h1
   · have h1 := h.2 i l ci cl scale small k hk1 hk2 z
       (by simpa [BufferedScalarAtlas.nativeCharts] using hz)
       (by simpa [BufferedScalarAtlas.nativeCharts] using hcores)
-    simpa [BufferedScalarAtlas.nativeCharts, hil] using h1
+    simpa [BufferedScalarAtlas.nativeCharts, twoPartitionTransitionPrice, hil] using! h1
 
 theorem twoPartition_transition_bound {n : ℕ} {L M : Type*} [Fintype L]
     [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
