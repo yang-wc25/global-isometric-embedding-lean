@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMaterialNominalPacket
+import CriticalEmbedding.Coefficients.NativeMaterialNominalCore
 
 noncomputable section
 set_option quotPrecheck false
