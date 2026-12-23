@@ -120,9 +120,11 @@ private theorem active_grid_count_of_rooms {n : ℕ} {A Room : Type*} [Fintype R
     intro a b e
     apply Subtype.ext
     apply unique
+    have indexEq : index a.val = index b.val :=
+      congrArg (fun p : (↥kept × Fin sheets × Fin angles) × (Fin n → ℤ) => p.2) e
     exact Prod.ext (congrArg (fun p => p.1.1.val) e)
       (Prod.ext (congrArg (fun p => p.1.2.1.val) e)
-        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) (congrArg Prod.snd e)))
+        (Prod.ext (congrArg (fun p => p.1.2.2.val) e) indexEq))
   let J := ↥kept × Fin sheets × Fin angles
   have counted := primary_grid_card_of_real_coordinate_bounds (Finset.univ : Finset ↥S)
     tag (fun a => index a.val) inj (fun a : J => coord a.1.val) hr
@@ -294,7 +296,8 @@ theorem enlarged_cluster_grid_count_any_halo
         rw [← dist_eq_norm, dist_comm]; exact hDist
       calc
         |((R a.1.val).center - center a) j|
-            ≤ ‖(R a.1.val).center - center a‖ := PiLp.norm_apply_le _ _
+            ≤ ‖(R a.1.val).center - center a‖ := by
+              simpa only [Real.norm_eq_abs] using PiLp.norm_apply_le ((R a.1.val).center - center a) j
         _ ≤ 16 * w := hNorm
         _ = (step : ℝ) * (16 * w / (step : ℝ)) := by field_simp [step.property.ne'])
   have hRboxLe : (2 * (Rbox : ℝ) + 3) ^ n ≤ (2 * Rreal + 5) ^ n := by
@@ -308,7 +311,11 @@ theorem enlarged_cluster_grid_count_any_halo
       push_cast; ring
     rw [hEq]
     exact mul_le_mul_of_nonneg_left hRboxLe (Nat.cast_nonneg _)
-  exact hCount.trans (mul_le_mul_of_nonneg_right hRoomCast (by positivity))
+  have latticeNN : 0 ≤ (2 * (16 * w / (step : ℝ)) + 5) ^ n := by
+    have hstep := step.property
+    positivity
+  simpa only [K, Rreal, mul_assoc] using
+    hCount.trans (mul_le_mul_of_nonneg_right hRoomCast latticeNN)
 
 end ArbitraryHaloCount
 
@@ -336,12 +343,16 @@ theorem twoPartition_registered_radial_moment_subzones
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := owner₀)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) (Hh := H₁ (owner₁ xm)) site (owner₁ xm)
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := owner₁)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁)
     (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
     (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
     (step₀ step₁ : {s : ℝ // 0 < s})
@@ -566,12 +577,16 @@ theorem twoPartition_registered_visible_radial_moment_grids
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := owner₀)
+      (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) (Hh := H₁ (owner₁ xm)) site (owner₁ xm)
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := owner₁)
+      (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁)
     (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
     (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
     (step₀ step₁ : {s : ℝ // 0 < s})
