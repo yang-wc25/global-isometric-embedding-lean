@@ -46,6 +46,10 @@ set_option synthInstance.maxHeartbeats 160000
 set_option profiler true
 set_option profiler.threshold 500
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+@[reducible] private local instance rmhChartFormNorm (n : ℕ) : NormedAddCommGroup (ChartForm (E n)) :=
+  inferInstanceAs (NormedAddCommGroup (E n →L[ℝ] StrongDual ℝ (E n)))
+@[reducible] private local instance rmhChartFormSpace (n : ℕ) : NormedSpace ℝ (ChartForm (E n)) :=
+  inferInstanceAs (NormedSpace ℝ (E n →L[ℝ] StrongDual ℝ (E n)))
 
 open Set Function Filter Metric MeasureTheory Matrix MvPolynomial Manifold IsManifold
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -1694,6 +1698,10 @@ theorem exists_room_sourceProjection_price
     K Ω T H ξ fs hLen z buf weight p hp hBallO hBuf hSymm hHX hDegNorm
     basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes hSame hSeg
     A hMark hCut hCoord hGrade hPow target window
+  have hdPos : 0 < (d : ℝ) := d.property
+  have hbPos : 0 < (b : ℝ) := b.property
+  have hobsPos : 0 < (obs : ℝ) := obs.property
+  have hcutPos : 0 < (cut : ℝ) := cut.property
   let «G» := roomSourceG site i
   let rowsZ := materialKernelRows «D» (z p) basisZ
   let L_z : Matrix (Fin 2) κ ℂ := fun r a =>
@@ -1742,11 +1750,15 @@ theorem exists_room_sourceProjection_price
   have hSlotSymm (u : SlotFs) :
       (Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u) =
         let v := (Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u
-        ((eU v.1.1, v.1.2), v.2) := by simp [eSlot]
+        ((eU v.1.1, v.1.2), v.2) := by
+    simp only [eSlot, Equiv.trans_apply, Equiv.symm_apply_apply, Equiv.prodCongr_apply,
+      Equiv.refl_apply, Prod.map_apply]
   have hRowEq (u : Ufs) (a : Fin (criticalDim n)) : rowsU (eU u) a = rowsFs u a := by
     funext q; dsimp only [rowsU, rowsFs, eU]; rfl
   have hGradeEq (u : Ufs) : gradeU (eU u) = gradeFs u := by
-    dsimp only [gradeU, gradeFs, positiveGrade, eU]; rw [hLen]; omega
+    dsimp only [gradeU, gradeFs, positiveGrade, eU, Equiv.prodCongr_apply, Prod.map_apply,
+      finCongr_apply, Fin.val_cast]
+    omega
   have hShiftEq (u : Ufs) : shiftU (eU u) = shiftFs u := rfl
   have hMatEq : B = A.material site i ((d : ℝ) / buf p, p) (z p) d cut hTargetA hWindowA := by
     have hCoeffEq (ri : Bool) (u : SlotFs) :
@@ -1755,14 +1767,14 @@ theorem exists_room_sourceProjection_price
           channelRead ri (nativeTaylorCoefficient Q_ord capD rowsU z m' ((eU v.1.1, v.1.2), v.2) a)) : E (criticalDim n))) =
         (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
           channelRead ri (nativeTaylorCoefficient Q_ord capD rowsFs z m' v a)) : E (criticalDim n))) := by
-      intro v; funext m'; congr 1; funext a; congr 1
-      dsimp only [nativeTaylorCoefficient]
-      have hRx : (fun x' => rowsU (eU v.1.1) a (m', x')) = fun x' => rowsFs v.1.1 a (m', x') :=
-        funext fun x' => congrFun (hRowEq v.1.1 a) (m', x')
-      rw [hRx]
+      intro v; rfl
     exact univGrowingMenu_flat_material_eq_of_equiv A eSlot χ compactχ smoothχ hCut frozenCoordinate hCoord
       (nativeSlotPowers (J := Uidx) capD Q_ord)
-      (fun u => by rw [hPow]; dsimp only [nativeSlotPowers]; rw [hSlotSymm u])
+      (fun u => by
+        rw [hPow]
+        change ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u)).2 =
+          ((Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u).2
+        rw [hSlotSymm u])
       1 1 M_ξ M_H c_pd M_H M_c_box hc site i ((d : ℝ) / buf p, p) mFlat
       (by rw [markParamToPolynomialMark_polynomialMarkToParam, hMark, hBuf]; rfl)
       (by rw [markParamToPolynomialMark_polynomialMarkToParam, hMark, hBuf]; rfl)
@@ -1771,12 +1783,38 @@ theorem exists_room_sourceProjection_price
       (by rw [markParamToPolynomialMark_polynomialMarkToParam, hMark, hBuf]; rfl)
       (fun u => by
         rw [markParamToPolynomialMark_polynomialMarkToParam, hMark, hGrade, hBuf]
-        dsimp only [flattenPolynomialMark, globalNativeTaylorMark, nativeSlotGrade]
-        rw [hSlotSymm u, hGradeEq, hShiftEq, hCoeffEq false u])
+        let v := (Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u
+        change ((d : ℝ) / (b : ℝ) * T.extend buf p) ^ (frozenGrade shiftU
+            ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u))) •
+          ((d : ℝ) / (b : ℝ)) ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u)).1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead false (nativeTaylorCoefficient Q_ord capD rowsU z m'
+              ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u)) a)) : E (criticalDim n))) p =
+          ((d : ℝ) / (b : ℝ) * T.extend buf p) ^ (frozenGrade shiftFs v) •
+          ((d : ℝ) / (b : ℝ)) ^ (gradeFs v.1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead false (nativeTaylorCoefficient Q_ord capD rowsFs z m' v a)) : E (criticalDim n))) p
+        rw [hSlotSymm u]
+        have hGr : gradeU (eU v.1.1) = gradeFs v.1.1 := hGradeEq v.1.1
+        have hFGr : frozenGrade shiftU ((eU v.1.1, v.1.2), v.2) = frozenGrade shiftFs v := rfl
+        rw [hGr, hFGr, hCoeffEq false u])
       (fun u => by
         rw [markParamToPolynomialMark_polynomialMarkToParam, hMark, hGrade, hBuf]
-        dsimp only [flattenPolynomialMark, globalNativeTaylorMark, nativeSlotGrade]
-        rw [hSlotSymm u, hGradeEq, hShiftEq, hCoeffEq true u])
+        let v := (Fintype.equivFin (NativeFrozenSlot Ufs n capD Q_ord)).symm u
+        change ((d : ℝ) / (b : ℝ) * T.extend buf p) ^ (frozenGrade shiftU
+            ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u))) •
+          ((d : ℝ) / (b : ℝ)) ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u)).1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead true (nativeTaylorCoefficient Q_ord capD rowsU z m'
+              ((Fintype.equivFin (NativeFrozenSlot Uidx n capD Q_ord)).symm (eSlot u)) a)) : E (criticalDim n))) p =
+          ((d : ℝ) / (b : ℝ) * T.extend buf p) ^ (frozenGrade shiftFs v) •
+          ((d : ℝ) / (b : ℝ)) ^ (gradeFs v.1.1) •
+          T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
+            channelRead true (nativeTaylorCoefficient Q_ord capD rowsFs z m' v a)) : E (criticalDim n))) p
+        rw [hSlotSymm u]
+        have hGr : gradeU (eU v.1.1) = gradeFs v.1.1 := hGradeEq v.1.1
+        have hFGr : frozenGrade shiftU ((eU v.1.1, v.1.2), v.2) = frozenGrade shiftFs v := rfl
+        rw [hGr, hFGr, hCoeffEq true u])
       (z p) d cut target window hTargetA hWindowA
   have hBfreqEq : B.frequency = ξ p := by
     rw [hMatEq]
@@ -1785,9 +1823,10 @@ theorem exists_room_sourceProjection_price
     exact (T.extend_germ ξ (T.includes hp)).eq_of_nhds
   have hBcutEq : B.cutoff = fun y => χ ((cut : ℝ) • y) := rfl
   have hChiTsupp : tsupport χ ⊆ closedBall (0 : E n) R_pad := fun y hy =>
-    hη₂Tsupp (subset_tsupport η₂ (by
-      have h1 : y ∈ tsupport η₁ := subset_tsupport η₁ (by rw [hη₁Ball y (hChiBall hy)]; exact one_ne_zero)
-      rw [hη₂One y h1]; exact one_ne_zero))
+    hη₂Tsupp (subset_tsupport η₂ (Function.mem_support.mpr (by
+      have h1 : y ∈ tsupport η₁ := subset_tsupport η₁ (Function.mem_support.mpr (by
+        rw [hη₁Ball y (hChiBall hy)]; exact one_ne_zero))
+      rw [hη₂One y h1]; exact one_ne_zero)))
   have hChiBodySub : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ closedBall (z p) ((d : ℝ) / (cut : ℝ) * R_pad) :=
     primaryCutoffBody_subset_closedBall hRpadPos.le hChiTsupp (z p) d cut
   have hBoBodyEq : B_outer.body = primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d := by
@@ -1795,8 +1834,10 @@ theorem exists_room_sourceProjection_price
   -- 2. Common `M_fs` and `vs` degree bounds
   let gapFac : ℝ := (1 + gap⁻¹) ^ S_ord
   have hGapFac1 : 1 ≤ gapFac := one_le_pow₀ (by linarith only [inv_pos.mpr hgap])
+  have hGapFac0 : 0 ≤ gapFac := zero_le_one.trans hGapFac1
   let M_fs : ℝ := C_hist * gapFac
   have hMfs1 : 1 ≤ M_fs := one_le_mul_of_one_le_of_one_le hChist hGapFac1
+  have hMfs0 : 0 ≤ M_fs := zero_le_one.trans hMfs1
   have hNormDeg : ∀ q ∈ normalizeHistory ((b : ℝ) : ℂ) vs, ∀ l : Fin n,
       (q l).totalDegree ≤ D₀ ∧ polyCutNorm D₀ (q l) ≤ M_fs := by
     intro q hq l
@@ -1819,7 +1860,12 @@ theorem exists_room_sourceProjection_price
     rw [hEq] at hD1
     have hNe : (((b : ℝ) : ℂ) ^ positiveGrade vs uIdx) ≠ 0 :=
       pow_ne_zero _ (Complex.ofReal_ne_zero.mpr b.property.ne')
-    rwa [totalDegree_C_mul hNe] at hD1
+    have hInv : vs.get uIdx a =
+        C ((((b : ℝ) : ℂ) ^ positiveGrade vs uIdx)⁻¹) *
+          (C (((b : ℝ) : ℂ) ^ positiveGrade vs uIdx) * vs.get uIdx a) := by
+      rw [← mul_assoc, ← map_mul, inv_mul_cancel₀ hNe, map_one, one_mul]
+    rw [hInv]
+    exact (totalDegree_mul _ _).trans (by rw [totalDegree_C, zero_add]; exact hD1)
   refine ⟨B_outer, hBoSrc, hBoCtr, hBoW, hBoFreq.trans hBfreqEq.symm, hBoCut.trans hBcutEq.symm, ?_, ?_⟩
   · -- 3. Exact `sourceProjection` `ForcingJet` on `B_outer` (literally `hOuterRaw`, ZERO `H₀`!)
     intro x hxB u v
@@ -1862,7 +1908,8 @@ theorem exists_room_sourceProjection_price
       hC₀ (by positivity) χ (cut : ℝ) cut_p _ hCutO (hSeg x hxO) hColJet hTailO u v
     have hVsLen : vs.length = S_ord + 1 := by
       have h1 : (fs.map (fun f => f p)).length = (normalizeHistory (buf p : ℂ) vs).length := congrArg List.length hSame
-      rwa [List.length_map, normalizeHistory_length, hLen] at h1
+      rw [List.length_map, normalizeHistory_length, hLen] at h1
+      exact h1.symm
     have hCostLe :
         (max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
           physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
@@ -1898,8 +1945,9 @@ theorem exists_room_sourceProjection_price
       calc
         (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * (gapFac * _)
             ≤ (max 1 wCap) ^ m * (gapFac * (((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * Z_st)) :=
-              mul_le_mul hWpow (mul_le_mul_of_nonneg_left hSt1 (by positivity))
-                (by unfold physicalPrimaryStressPrice; positivity) (by positivity)
+              mul_le_mul hWpow (mul_le_mul_of_nonneg_left hSt1 hGapFac0)
+                (mul_nonneg hGapFac0 (by unfold physicalPrimaryStressPrice observerGrowth carrierJetRadius; positivity))
+                (by positivity)
         _ = ((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
     have hTailLe :
         2 * whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
@@ -1920,6 +1968,7 @@ theorem exists_room_sourceProjection_price
       have hCgPow : (coframeGrowth W_z) ^ (D₀ + 1) ≤ (max 1 (Real.sqrt 2 * wCap)) ^ (D₀ + 1) :=
         pow_le_pow_left₀ (le_max_of_le_left zero_le_one)
           (max_le_max_left 1 (mul_le_mul_of_nonneg_left hWbd (Real.sqrt_nonneg 2))) (D₀ + 1)
+      have hCg0 : 0 ≤ coframeGrowth W_z := le_max_of_le_left zero_le_one
       have hFac :
           2 * (‖integerFeedbackStressRead j‖ * (2 : ℝ) ^ m * cut_p * channelBasisPrice n false *
             (2 : ℝ) ^ m * B_ann * (max 1 ‖W_z.toContinuousLinearMap‖) ^ m * ((S_ord + 1 : ℕ) : ℝ) *
@@ -1939,14 +1988,14 @@ theorem exists_room_sourceProjection_price
           dsimp only [C_tail]; ring
         rw [hEqL, hEqR]
         refine mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-          (mul_le_mul hWpow hCgPow (by positivity) (by positivity)) (by positivity)) (by positivity)
+          (mul_le_mul hWpow hCgPow (pow_nonneg hCg0 _) (by positivity)) (by positivity)) (zero_le_one.trans hGapFac1)
       calc
         2 * (_ * ((d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1)) * Real.exp (-c_ann * ‖primaryOffset (z p) d x‖ ^ 2))
             ≤ (2 * _) * ((d : ℝ) ^ 3 * (cut : ℝ) ^ (N_cut + 1)) * 1 := by
               rw [← mul_assoc, ← mul_assoc]
               exact mul_le_mul_of_nonneg_left hExp1 (by positivity)
         _ ≤ (C_tail * gapFac) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * 1 :=
-              mul_le_mul_of_nonneg_right (mul_le_mul hFac hPowD (by positivity) (by positivity)) zero_le_one
+              mul_le_mul_of_nonneg_right (mul_le_mul hFac hPowD (by positivity) (mul_nonneg hCtail0 (zero_le_one.trans hGapFac1))) zero_le_one
         _ = C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by ring
     have hOuterPrice :
         (2 : ℝ) ^ m * cut_p * (2 * ∑ _a : κ, (2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
@@ -2010,7 +2059,7 @@ theorem exists_room_sourceProjection_price
         _ = ((d : ℝ) ^ 2 * ((d : ℝ) / buffer_eff) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by rw [hBufEq]
     refine ⟨O, opO, hxO, ?_⟩
     have hOuterJ := hOuterRaw.increase hOuterPrice
-    rw [hDj] at hOuterJ
+    rw [← hDj] at hBoProj
     rw [hBoW]
     exact ForcingJet.congr opO (singleton_subset_iff.mpr hxO) hOuterJ (fun y hy => hBoProj y hy u v)
   · -- 4. Slow-envelope difference `ForcingJet N oneWidth univ {y}` for ALL `N ≤ Q_ord`, `P_mom`, `y`
@@ -2030,7 +2079,12 @@ theorem exists_room_sourceProjection_price
       K Ω T H ξ fs hLen z buf weight p hp hBuf hSymm hHX M_fs (zero_le_one.trans hMfs1) hDegNorm
       vs hSame hVsDeg A hMark hCut hCoord hGrade hPow hTargetA hWindowA B_outer
       hBoSrc hBoCtr hBoW hBoFreq hBoCut hBoRe hBoIm hSegIn y
-    simp only [C_env, dif_pos hN, ← hMatEq]
+    have hB_eq : (roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material
+        site i (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+        (z p) d cut target window =
+        A.material site i ((d : ℝ) / buf p, p) (z p) d cut hTargetA hWindowA := hMatEq
+    rw [hB_eq]
+    simp only [C_env, dif_pos hN]
     exact hEnv
 
 #print axioms room_monomial_homotopy_from_taylorCoeff
