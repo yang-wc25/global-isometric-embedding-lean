@@ -1,7 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedMetricUnitsCore
-import CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts
 import CriticalEmbedding.Coefficients.NativeMaterialSpectralCharts
-/-! Purchased polar nominal values, grouped values, and smooth grouped germs (Chain-B-independent). -/
+/-! Purchased polar nominal values, grouped values, and smooth grouped germs (independent of the analytic starts). -/
 
 noncomputable section
 set_option quotPrecheck false
