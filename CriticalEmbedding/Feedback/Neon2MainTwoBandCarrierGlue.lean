@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
 import CriticalEmbedding.Feedback.Neon2PhaseAndCarrierGlue
