@@ -80,6 +80,7 @@ theorem materialPhysicalBump_tsupport_eq
   have hBall : z ∈ closure (ball center (4 * (scale : ℝ))) := by
     rw [closure_ball center (mul_pos (by norm_num : (0 : ℝ) < 4) scale.property).ne']
     exact hz
+  change chart.symm z ∈ closure (Function.support (materialPhysicalBump chart center scale))
   rw [mem_closure_iff_nhds] at hBall ⊢
   intro U hU
   obtain ⟨y, hyU, hyB⟩ := hBall (chart.symm ⁻¹' U) (hCont.preimage_mem_nhds hU)
@@ -517,6 +518,7 @@ theorem smallMaterialBump_partition_and_guard_prices
         (hinner j (closedBall_subset_closedBall (by linarith only [w.property]) (mem_closedBall.mpr hRead.2))).1
       have hWinJ : (chartOf i).symm z ∈ site.window (owner j.val) := by
         have hm := (interior_subset ((R j.val).source (subset_closure hAct))).2
+        change (chartOf j).symm (chartOf j ((chartOf i).symm z)) ∈ site.window (owner j.val) at hm
         rwa [(chartOf j).left_inv hRead.1] at hm
       have hSpec := trans.choose_spec.2 (owner j.val) (owner i.val)
         (site.center (owner j.val)) (site.center (owner i.val)) site.scale scaleSmall k hk1 hkJ z
@@ -528,7 +530,8 @@ theorem smallMaterialBump_partition_and_guard_prices
       have hTgt : z ∈ (nativeChart (atlas.chart (owner i.val)) (site.center (owner i.val)) site.scale).target := by
         rw [← hChartEq]; exact hAtObs.1
       have hRes := hSpec hTgt (by
-        simpa only [← hChartEq] using hWinEq)
+        rw [← hChartEq]
+        exact hWinEq)
       simpa only [chartOf, ← hChartEq] using hRes
     have hEach (j : ↥E₀.labels) : WeightedJetBound J w (O i) (localBump j) bumpFee :=
       hBumpPrices (chartOf j) (chartOf i) (hMax _) (hMax _) (cOf j) w hw1 (hBuf3 j) (O i) hOinT (hTrans j)
@@ -551,13 +554,17 @@ theorem smallMaterialBump_partition_and_guard_prices
     fun i => (closure_mono (Set.image_mono ((hgSuppBall i).trans
       (closedBall_subset_closedBall (by linarith only [w.property]))))).trans (hClose4InWin i),
     fun i => ⟨(hgJetAll i).1, fun k hk z _ => (hgJetAll i).2 k hk z (mem_univ z)⟩,
-    fun i => by rw [hQ4 i]; exact hClose4InWin i,
+    fun i => by
+      change closure ((chartOf i).symm '' Q_cut i) ⊆ _
+      rw [hQ4 i]
+      exact hClose4InWin i,
     fun x => ?_, fun x => ?_⟩
   · exact materialSquareAmplitude_sum_sq P_sm x
   · exact ⟨sq_nonneg _, by
       have h1 := materialSquareAmplitude_nonneg P_sm i x
       have h2 := materialSquareAmplitude_le_one P_sm i x
-      nlinarith⟩
+      rw [hPartEq]
+      nlinarith only [h1,h2]⟩
   · have hOinT : O i ⊆ (chartOf i).target :=
       (ball_subset_closedBall.trans (closedBall_subset_closedBall (by linarith only [w.property]))).trans (hBuf4 i)
     intro z hz
@@ -570,7 +577,7 @@ theorem smallMaterialBump_partition_and_guard_prices
       hBuf4 i (ball_subset_closedBall (ball_subset_ball (by linarith only [w.property]) hx))
     rw [(chartOf i).right_inv hxT] at hRead
     exact hgOne i x (mem_closedBall.mpr hRead.2)
-  · intro hne
+  · by_contra hne
     have hMem : y ∈ tsupport (sb i) := by rw [← hPartTsupp i]; exact subset_tsupport _ hne
     obtain ⟨z, hz, rfl⟩ := smallMaterialPhysicalBump_tsupport (chartOf i) (cOf i) w (hBuf3 i) hMem
     have hg1 : guard i z = 1 := hgOne i z hz
@@ -648,7 +655,7 @@ theorem enlarge_chargedBufferedCover_for_transport
   cases U_std with | mk wt_std lab_std =>
   cases U_tgt with | mk wt_tgt lab_tgt =>
   dsimp only at hWtEq
-  subst hWtEq
+  subst wt_tgt
   obtain ⟨hw, _, hinner, _, _, hsupports, _⟩ := bumps
   have hBuf4 (i : ↥E₀.labels) : closedBall (R i.val).center (4 * (w : ℝ)) ⊆ (site.chart (owner i.val)).target :=
     (hinner i).trans inter_subset_right
