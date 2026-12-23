@@ -12,12 +12,11 @@ noncomputable section
  set_option quotPrecheck false
  set_option synthInstance.maxSize 4096
  set_option maxRecDepth 8192
- set_option maxHeartbeats 600000
+ set_option maxHeartbeats 1200000
  set_option synthInstance.maxHeartbeats 200000
  set_option backward.isDefEq.respectTransparency false
  set_option cleanup.letToHave false
- set_option profiler true
- set_option profiler.threshold 500
+ set_option linter.all false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -155,7 +154,7 @@ local notation:max "Rooms" B:arg imm:arg q:arg p:arg sign:arg order:arg r:arg κ
 attribute [local irreducible]
   OriginalFourRotation OriginalRegularSignedGroupRotation MaterialPairRegular
   OriginalGaussianNeighborhoodAt FiniteGaussianRooms movingUnitStressMarks
-  originalIntegerHeld NativePhysicalSprayAt
+  NativePhysicalSprayAt
 
 theorem RotatedRegularOriginalMean.buffered_gaussian_program
     (hn : 16320≤n) (imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x))
@@ -229,11 +228,12 @@ theorem RegularSchurGraphMaterialData.buffered_gaussian_material (hn : 16320≤n
     {f : M → (ReferenceAmbient n)} {imm : ∀ x,Injective (mfderiv 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,ReferenceAmbient n) f x)} {U : M → Set M} {Nmin : Fin 2 → ℕ}
     (material : RegularSchurGraphMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim) :
     BufferedGaussianMaterialData f imm g U Nmin g₀ h₇ height s dist cb db lim := by
+  unfold BufferedGaussianMaterialData
   intro hd
   obtain ⟨seed,w,weak,fields,r,hr,pos,«D»,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,choose⟩ := material
   refine ⟨seed,w,weak,fields,r,hr,pos,«D»,hD,C,minor,support,old,ho,bank,hb,lib,num,t,initial,basic,?_⟩
   intro region hreg
-  exact NamedRegularSchurGraphFiber.with_buffered_gaussian_program (b := _) («D» := «D») (seed := seed) (C := C) (g := g)
+  exact NamedRegularSchurGraphFiber.with_buffered_gaussian_program (b := (Module.finBasis ℝ (CriticalEmbedding.E n)).reindex (finCongr hd)) («D» := «D») (seed := seed) (C := C) (g := g)
     (g₀ := g₀) (h₇ := h₇) (height := height) (s := s) (dist := dist) (cb := cb) (db := db) (lim := lim)
     (weight := w) (weak := weak) (fields := fields) hn imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const)
     t old bank num region (choose region hreg)
