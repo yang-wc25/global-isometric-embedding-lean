@@ -965,7 +965,7 @@ def twoBandNativeVelocityCoeff {n : ℕ} {M L : Type*} [TopologicalSpace M] [T2S
   let M_mag := Real.sqrt (max 0 mass) * Real.sqrt (max 0 mass * max 0 strengthCap)
   (countRate : ℝ) * (M_mag * P_tr)
 
-theorem twoBandNativeVelocityCoeff_nonneg {n : ℕ} {M L : Type*} [TopologicalSpace M] [T2Space M]
+theorem twoBandNativeVelocityCoeff_nonneg {n : ℕ} {M : Type u} {L : Type v} [TopologicalSpace M] [T2Space M]
     [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [BoundarylessManifold 𝓘(ℝ, E n) M] [Fintype L]
     (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas)
@@ -979,9 +979,10 @@ theorem twoBandNativeVelocityCoeff_nonneg {n : ℕ} {M L : Type*} [TopologicalSp
       (atlas.integerPacketTransitionCost geometry.window geometry.closed geometry.inside g) g := by
     unfold packetTransitionPrice; positivity
   have hAmp : 0 ≤ materialNativeAmplitudePrice atlas geometry (g + 1) := by
-    unfold materialNativeAmplitudePrice
-    exact (quantitative_material_amplitude_observer_prices (n := n) (M := M) (g + 1)
-      (physicalMaterialOverlap (n := n) M L) _ _).choose_spec.1.le
+    let transitions := compact_material_native_transition_price atlas.chart atlas.smoothChart geometry.window
+      (fun j => (geometry.closed j).isCompact) geometry.inside (g + 1)
+    exact (quantitative_material_amplitude_observer_prices.{u, u} (n := n) (M := M) (g + 1)
+      (physicalMaterialOverlap (n := n) M L) transitions.choose transitions.choose_spec.1).choose_spec.1.le
   have hFee : 0 ≤ (2 : ℝ) ^ (g + 1) * materialNativeAmplitudePrice atlas geometry (g + 1) *
       ((groundParameterMenu n rate value hRatePos).positionPrice (g + 1) : ℝ) := by positivity
   have hP : 0 ≤ spatialPrimaryNativePrice g value
@@ -1025,7 +1026,7 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
     (hDensity : ∀ (i : ↥E₀.labels) a, ((R i.val).packet.density a : ℝ) ≤ mass)
     (hStrength : ∀ (i : ↥E₀.labels) a c, c ∈ (E₀.equation R i).domain →
       E₀.actualStrength R order p C i a
-        ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ c ≤
+        (Real.sqrt (site.amplitude ^ x)) c ≤
         strengthCap) :
     let d : Pos := ⟨Real.sqrt (site.amplitude ^ x),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
@@ -1068,9 +1069,11 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
     zero_le_one.trans (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside g).1
   have hTr0 : 0 ≤ packetTransitionPrice T g := by unfold packetTransitionPrice; positivity
   have hAmp0 : 0 ≤ materialNativeAmplitudePrice site.atlas ⟨site.window, site.closed, site.inside⟩ (g + 1) := by
-    unfold materialNativeAmplitudePrice
-    exact (quantitative_material_amplitude_observer_prices (n := n) (M := M) (g + 1)
-      (physicalMaterialOverlap (n := n) M L) _ _).choose_spec.1.le
+    let geom : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
+    let transitions := compact_material_native_transition_price site.atlas.chart site.atlas.smoothChart geom.window
+      (fun j => (geom.closed j).isCompact) geom.inside (g + 1)
+    exact (quantitative_material_amplitude_observer_prices.{u, u} (n := n) (M := M) (g + 1)
+      (physicalMaterialOverlap (n := n) M L) transitions.choose transitions.choose_spec.1).choose_spec.1.le
   have hFee0 : 0 ≤ fee := by dsimp only [fee]; positivity
   have hP0 : 0 ≤ spatialPrimaryNativePrice g value fee := by
     unfold spatialPrimaryNativePrice; positivity
@@ -1115,6 +1118,7 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
     have hNear (a : Fin W.count) (ha : a ∈ occ) : ∀ k, |coord (room a) k - (idx a k : ℝ)| ≤ radius := by
       obtain ⟨y, hy, back⟩ := (Finset.mem_filter.mp ha).2
       have chartEq : (site.chart (srcIdx a)) point = y := by
+        unfold point
         rw [← back]
         exact (site.chart (srcIdx a)).right_inv ((hBodies a).2.1 hy)
       have cutB : ∀ y ∈ tsupport ((E₀.gaussian R order (room a)).menu (pick a).1).cutoff,
@@ -1144,13 +1148,13 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
         idx inj (physicalMaterialOverlap (n := n) M L) sheets angles (overlap point) hKeeps
         (fun a _ => (pick a).1.isLt.trans_le (sheetBound (room a)))
         (fun a _ => (angle a).isLt.trans_le (angleBound (room a) (enum a).1.2))
-        coord (by dsimp only [radius]; positivity) hNear
+        coord (mul_nonneg (by norm_num) (Real.rpow_nonneg site.positive.le _)) hNear
     have hPaid := primaryGridCountRate_pays occ (physicalMaterialOverlap (n := n) M L * sheets * angles)
       (2 : ℝ≥0) 2 (δ := site.δ) site.positive site.small par.beta_pos.le hRaw
     have hBound := hPaid.bound
     have hExpEq : -(((primaryGridCountRate n (physicalMaterialOverlap (n := n) M L * sheets * angles) 2 2).loss : ℝ)) *
         par.β = -(2 * (n : ℝ) * par.β) := by
-      simp [primaryGridCountRate]; ring
+      simp only [primaryGridCountRate, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat]; ring
     simpa only [ForcingSeedRate.value, Nat.cast_zero, mul_zero, zero_div, Real.rpow_zero, mul_one,
       hExpEq] using hBound
   -- Per-mode `NativePacketBound` price.
@@ -1289,7 +1293,8 @@ theorem charged_lattice_native_packet_bounds {n h : ℕ} {M : Type u} {L : Type 
       _ ≤ (((primaryGridCountRate n (physicalMaterialOverlap (n := n) M L * sheets * angles) 2 2).coefficient : ℝ) *
             site.amplitude ^ (-(2 * (n : ℝ) * par.β))) *
             ((M_mag * P_tr) * site.amplitude ^ ((n : ℝ) * par.β / 2)) :=
-            mul_le_mul_of_nonneg_right hOccCard (by positivity)
+            mul_le_mul_of_nonneg_right hOccCard (mul_nonneg (mul_nonneg hMmagNN hPtr0)
+              (Real.rpow_nonneg site.positive.le _))
       _ = C_nat * (site.amplitude ^ (-(2 * (n : ℝ) * par.β)) *
             site.amplitude ^ ((n : ℝ) * par.β / 2)) := by
             dsimp only [C_nat, twoBandNativeVelocityCoeff, T, fee, P_tr, M_mag]
@@ -1673,9 +1678,9 @@ theorem exists_twoBand_margin_palette_cap {n : ℕ} {M L : Type*} [TopologicalSp
         C_err0 * h ^ (1 / 4 : ℝ) ≤ 1 ∧
         C_nat1 * h ^ (1 / 100 : ℝ) ≤ 1 ∧
         C_err1 * h ^ (1 / 4 : ℝ) ≤ 1 := by
-  intro t₂ cmpM cmp δ_cmp A_cmp
-  letI : T2Space M := t₂
-  letI : CompactSpace M := cmpM
+  letI : T2Space M := bufferedAtlasSeparation atlas
+  letI : CompactSpace M := bufferedAtlasCompact atlas
+  intro cmp δ_cmp A_cmp
   have hCmp := originalChargedMeshCap_spec atlas geometry stage
   have hδPos : 0 < δ_cmp := cmp.choose_spec.1
   have hAGe1 : 1 ≤ A_cmp := cmp.choose_spec.2.choose_spec.1
