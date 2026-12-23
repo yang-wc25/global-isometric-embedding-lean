@@ -1098,7 +1098,7 @@ theorem PricedQuarticTerminalHistory.full_rank_quartic_windows
           FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             tensor basis₀ metric coords chart law support r tol requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps := by
   obtain ⟨seeds₁,last,lastPos,buy⟩:=source
@@ -1110,7 +1110,7 @@ theorem PricedQuarticTerminalHistory.full_rank_quartic_windows
   exact MeasuredQuarticTerminalRun.full_rank_quartic_iteration (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
     tensor basis₀ metric coords href solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
     chart charts law support r tol fits book allowance rankBought supports mass requestCaps initialCaps
     guard positive L α₀ cap₂ axisCost initialCost shapeOrder paidGrade upper lower stageCost columnCost
@@ -1142,7 +1142,7 @@ def FullRankQuarticWindows
           FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
         (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-        (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+        (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
             tensor basis₀ metric coords chart law support r tol requestCaps initialCaps guard positive
             L α₀ shapeOrder paidGrade fixedCost history componentCaps
 
