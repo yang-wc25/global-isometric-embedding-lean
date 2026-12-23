@@ -315,6 +315,14 @@ def ReachedGaussianPartition.radialSiteMomentAtoms
     change ((radialMomentHaar arity) univ).toReal = (((Eᵣ.gaussian Rᵣ order i).law₀) univ).toReal
     rw [← same.map_eq, Measure.map_apply same.measurable MeasurableSet.univ, Set.preimage_univ])
 
+private lemma equivFin_symm_eq_of_val {α : Type*} (i₁ i₂ : Fintype α)
+    (ℓ₁ : Fin (@Fintype.card α i₁)) (ℓ₂ : Fin (@Fintype.card α i₂))
+    (hVal : ℓ₁.val = ℓ₂.val) :
+    (@Fintype.equivFin α i₁).symm ℓ₁ = (@Fintype.equivFin α i₂).symm ℓ₂ := by
+  have hI : i₁ = i₂ := Subsingleton.elim i₁ i₂
+  subst hI
+  exact congrArg (@Fintype.equivFin α i₁).symm (Fin.ext hVal)
+
 /-- The finite register of a chosen band embeds into the very product on
 which the two-mesh tests were made. The Gaussian menu and the physical
 letter read exactly the corrected node in that product. -/
@@ -363,7 +371,26 @@ theorem ReachedGaussianPartition.radial_grid_register_keys
     intro l m same
     exact Option.some.inj ((recover l).symm.trans ((congrArg decode same).trans (recover m)))
   · intro ℓ e i k node P θ c
-    exact ⟨rfl,rfl⟩
+    have hAt : ∀ nd : layout,
+        Eᵣ.chargedGridPhaseAt Rᵣ order (step band) d atoms nd =
+          (owner nd.1.1.val,
+            physicalLatticeSite (step band : ℝ) (index nd.1.1 nd.1.2).2.val,
+            (((Eᵣ.gaussian Rᵣ order nd.1.1).menu (index nd.1.1 nd.1.2).1).mark
+              (radialMomentCommonRead (Rᵣ nd.1.1.val).packet.sheet (Rᵣ nd.1.1.val).packet.arity
+                (arity nd.1.1) (selected nd.1.1)
+                ((packets band ⟨nd.1.1, index nd.1.1 nd.1.2⟩).rule.node nd.2.2))
+              (d, physicalLatticeSite (step band : ℝ) (index nd.1.1 nd.1.2).2.val)).frequency) :=
+      fun _ => rfl
+    have hNode : Eᵣ.chargedGridPhaseData Rᵣ order (step band) d atoms ℓ =
+        Eᵣ.chargedGridPhaseAt Rᵣ order (step band) d atoms e :=
+      congrArg (Eᵣ.chargedGridPhaseAt Rᵣ order (step band) d atoms)
+        (equivFin_symm_eq_of_val (α := layout) _ _ ℓ ℓ rfl)
+    have hWt : ∀ nd : layout,
+        (atoms nd.1.1 nd.1.2).weight nd.2.2 =
+          (radialMomentHaar (arity nd.1.1)).real univ *
+            (packets band ⟨nd.1.1, index nd.1.1 nd.1.2⟩).rule.weight nd.2.2 :=
+      fun _ => rfl
+    exact ⟨hNode.trans (hAt e), hWt e⟩
 
 
 

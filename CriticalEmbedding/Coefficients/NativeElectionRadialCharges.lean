@@ -28,7 +28,8 @@ namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.GaussianPrimary
   _root_.CriticalEmbedding.Convergence _root_.CriticalEmbedding.Convergence.Smoothing
   _root_.CriticalEmbedding.Correction.Phase1
-  GlobalEmbedding.Offline GlobalEmbedding.Upgrade _root_.CriticalEmbedding.NewBatch09
+  GlobalEmbedding.Offline GlobalEmbedding.Upgrade _root_.CriticalEmbedding.Installation
+  _root_.CriticalEmbedding.NewBatch09 _root_.CriticalEmbedding.SignedPencils.P04
 open IsManifold
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule

@@ -295,7 +295,7 @@ theorem ReachedGaussianPartition.charged_reference_jacobians
   have hess (q:Model) (hq:q∈K) : ‖fderiv ℝ (fderiv ℝ cross) q‖≤B^2:=by
     have iq:=paid q hq
     have secondJet:=ownerJets.choose_spec.2 (owner j.val) (owner i.val)
-      (site.center _) (site.center _) site.scale site.smallScale 2 (by decide) le_rfl q iq.1.1 iq.2
+      (site.center (owner j.val)) (site.center (owner i.val)) site.scale site.smallScale 2 (by decide) le_rfl q iq.1.1 iq.2
     have eq:‖fderiv ℝ (fderiv ℝ cross) q‖=‖iteratedFDeriv ℝ 2 cross q‖:=by
       rw [←norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
     exact eq.trans_le (secondJet.trans (pow_le_pow_left₀ (zero_le_one.trans ownerJets.choose_spec.1) b₂ 2))
@@ -337,6 +337,12 @@ theorem ReachedGaussianPartition.charged_reference_jacobians
     (((ξ-η).opNorm_comp_le C).trans (mul_le_mul_of_nonneg_left dcost (norm_nonneg _)))
     ((η.opNorm_comp_le (C-Z)).trans (mul_le_mul_of_nonneg_left drift (norm_nonneg _))))
 
+
+private lemma equivFin_symm_eq_of_val {α : Type*} (i₁ i₂ : Fintype α)
+    (x : Fin (@Fintype.card α i₁)) (y : Fin (@Fintype.card α i₂)) (h : x.val = y.val) :
+    (@Fintype.equivFin α i₁).symm x = (@Fintype.equivFin α i₂).symm y := by
+  cases Subsingleton.elim i₁ i₂
+  exact congrArg (@Fintype.equivFin α i₁).symm (Fin.ext h)
 
 theorem ReachedGaussianPartition.charged_registered_lattice_letters [DecidableEq L]
     (order p N sheets angles : ℕ) (C : ℝ) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
@@ -413,18 +419,16 @@ theorem ReachedGaussianPartition.charged_registered_lattice_letters [DecidableEq
   have hLabel : ∀ a : Fin U.weight.count, U.label a = Finsupp.single (Sum.inl a.val) 1 := fun _ => rfl
   have hReal : ∀ a : Fin U.weight.count, U.weight.realField a = siteRealAt atoms prim (enum a) := fun a => by
     have h1 := originalSiteLatticeWeight_realField_eq_siteRealAt atoms prim (fun _ => (d : ℝ) ^ 2) a
-    refine h1.trans (congrArg (siteRealAt atoms prim) ?_)
-    rfl
+    exact h1.trans (congrArg (siteRealAt atoms prim) (equivFin_symm_eq_of_val (α := layout) _ _ a a rfl))
   have hImag : ∀ a : Fin U.weight.count, U.weight.imagField a = siteImagAt atoms prim (enum a) := fun a => by
     have h1 := originalSiteLatticeWeight_imagField_eq_siteImagAt atoms prim (fun _ => (d : ℝ) ^ 2) a
-    refine h1.trans (congrArg (siteImagAt atoms prim) ?_)
-    rfl
+    exact h1.trans (congrArg (siteImagAt atoms prim) (equivFin_symm_eq_of_val (α := layout) _ _ a a rfl))
   have hPhase : ∀ a : Fin U.weight.count,
       E₀.chargedGridPhaseData R order step (d : ℝ) atoms a =
         E₀.chargedGridPhaseAt R order step (d : ℝ) atoms (enum a) := fun a => by
     unfold ReachedGaussianPartition.chargedGridPhaseData
-    refine congrArg (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms) ?_
-    rfl
+    exact congrArg (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms)
+      (equivFin_symm_eq_of_val (α := layout) _ _ a a rfl)
   have hwReg : ∀ a : Fin U.weight.count,
       chargedWaveRegister U.weight.count d later (.inl a.val) = (Real.sqrt (site.amplitude ^ x)) ^ 2 :=
     fun a => by simp only [chargedWaveRegister, a.isLt, ↓reduceIte]; rfl
@@ -442,8 +446,20 @@ theorem ReachedGaussianPartition.charged_registered_lattice_letters [DecidableEq
   refine ⟨cover,countEq,lossEq,receipt,rows,?_⟩
   intro wide δ A hA compare carried origins b o idx diam collar mesh live observation a hit z hz
   have centerEq : (src a).center=center a := (rows a).2.2.1
-  have atCenter : center a∈Metric.closedBall (R (room a).val).center (E₀.width (room a).val) :=
-    E₀.charged_grid_phase_center_mem R order step d atoms a
+  have hRoomAt : E₀.chargedGridRoom R order step atoms a = room a :=
+    congrArg (fun nd : layout => nd.1.1) (equivFin_symm_eq_of_val (α := layout) _ _ a a rfl)
+  have hAtCenter (nd : layout) :
+      (E₀.chargedGridPhaseAt R order step (d : ℝ) atoms nd).2.1 =
+        physicalLatticeSite (step : ℝ)
+          ((Fintype.equivFin (E₀.chargedGridIndex R nd.1.1 step)).symm nd.1.2).2.val :=
+    congrArg (fun q : E₀.chargedGridIndex R nd.1.1 step => physicalLatticeSite (step : ℝ) q.2.val)
+      (equivFin_symm_eq_of_val (α := E₀.chargedGridIndex R nd.1.1 step) _ _ nd.1.2 nd.1.2 rfl)
+  have hCenterAt : (E₀.chargedGridPhaseData R order step d atoms a).2.1 = center a :=
+    (congrArg (fun q => q.2.1) (hPhase a)).trans (hAtCenter (enum a))
+  have atCenter : center a ∈ Metric.closedBall (R (room a).val).center (E₀.width (room a).val) := by
+    have hMem := E₀.charged_grid_phase_center_mem R order step d atoms a
+    rw [hCenterAt, hRoomAt] at hMem
+    exact hMem
   have registered:=E₀.charged_lattice_letter_at R phase wave cover src (E₀.chargedGridPhaseData R order step d atoms)
     room receipt w bumps wide δ A hA compare carried origins b o idx collar mesh a hit live observation z hz
     (Real.sqrt (n:ℝ)*((d:ℝ)*(2/site.amplitude^par.β)))
@@ -570,6 +586,47 @@ theorem exists_charged_lattice_reference_entry {stage:ℕ} (par:PhysicalFeedback
   exact (works h hh low s hs ss x y xb yb).2.2
 
 
+abbrev chargedVisibleBandWidth (x : Fin 2 → ℝ) (t : Fin 2) : {s : ℝ // 0 < s} :=
+  ⟨Real.sqrt (site.amplitude ^ (x t)), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+
+abbrev chargedVisibleSites (step : Fin 2 → {s : ℝ // 0 < s}) (t : Fin 2) :=
+  Σ i : ↥Eᵣ.labels, Eᵣ.chargedGridIndex Rᵣ i (step t)
+
+abbrev chargedVisibleKey (step : Fin 2 → {s : ℝ // 0 < s}) (slots : ℕ) :=
+  Σ t : Fin 2, Σ i : ↥Eᵣ.labels, Eᵣ.chargedGridIndex Rᵣ i (step t) × Fin slots
+
+abbrev chargedVisibleLay (step : Fin 2 → {s : ℝ // 0 < s}) (slots : ℕ) (t : Fin 2) :=
+  Σ p : (Σ i : ↥Eᵣ.labels, Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))), Fin 1 × Fin slots
+
+abbrev chargedVisibleAtoms (order degree slots : ℕ)
+    (step : Fin 2 → {s : ℝ // 0 < s})
+    (arity : ∀ i : ↥Eᵣ.labels, Fin (Rᵣ i.val).packet.count → ℕ)
+    (selected : ∀ i, (Rᵣ i.val).packet.arity = fun j => arity i j + 1)
+    (packets : ∀ t : Fin 2, ∀ v : chargedVisibleSites Rᵣ Eᵣ step t, RadialFixedMomentPacket (arity v.1) degree slots)
+    (t : Fin 2) (i : ↥Eᵣ.labels) (l : Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))) :=
+  Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i)
+    (packets t ⟨i, (Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t))).symm l⟩)
+
+abbrev chargedVisiblePrim [DecidableEq L] (order p : ℕ) (C : ℝ) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (x : Fin 2 → ℝ)
+    (band : ∀ t, x t = blockExponent stage ∨ x t = blockExponent stage + 2 * par.β)
+    (step : Fin 2 → {s : ℝ // 0 < s}) (t : Fin 2) (i : ↥Eᵣ.labels) :=
+  Eᵣ.chargedGridPrimary Rᵣ order p C par (band t) i (chargedVisibleBandWidth (site := site) x t) (step t)
+
+abbrev chargedVisibleWeight [DecidableEq L] (order p degree slots : ℕ) (C : ℝ) {stage : ℕ}
+    (par : PhysicalFeedbackParameters n stage) (x : Fin 2 → ℝ)
+    (band : ∀ t, x t = blockExponent stage ∨ x t = blockExponent stage + 2 * par.β)
+    (step : Fin 2 → {s : ℝ // 0 < s})
+    (arity : ∀ i : ↥Eᵣ.labels, Fin (Rᵣ i.val).packet.count → ℕ)
+    (selected : ∀ i, (Rᵣ i.val).packet.arity = fun j => arity i j + 1)
+    (packets : ∀ t : Fin 2, ∀ v : chargedVisibleSites Rᵣ Eᵣ step t, RadialFixedMomentPacket (arity v.1) degree slots)
+    (t : Fin 2) : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
+  ⟨originalSiteLatticeWeight
+      (chargedVisibleAtoms Rᵣ Eᵣ order degree slots step arity selected packets t)
+      (chargedVisiblePrim Rᵣ Eᵣ order p C par x band step t)
+      (fun _ => (chargedVisibleBandWidth (site := site) x t : ℝ) ^ 2),
+    sampledPrimaryLabel⟩
+
 /-- Read the word of an occupied solving cell on the two actual primary
 registers. The first point is the fixed lattice center of its letter.
 Every letter of that word sees this point in its own packet window. -/
@@ -592,86 +649,140 @@ theorem ReachedGaussianPartition.charged_visible_radial_cell_words [DecidableEq 
     (A δ fee tolerance:ℝ) (hA:1≤A) (hδ:0<δ) (feeNN:0≤fee) (tol:0<tolerance)
     (compare:ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
     (carried:∀o:L,tsupport (site.atlas.part o)⊆site.window o) :
-    let entry:=(exists_charged_lattice_reference_entry_with_span par A δ fee tolerance hA hδ feeNN tol).choose
-    let e:=blockExponent stage
-    let h₀:=site.amplitude
-    let span:=(A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
-    let halo:=span*h₀^(e/2-par.β)
-    let b:{s:ℝ//0<s}:=⟨Real.sqrt (h₀^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let d:=fun t:Fin 2=>(⟨Real.sqrt (h₀^(x t)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩:{s:ℝ//0<s})
-    let Sites:=fun t:Fin 2=>Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)
-    let Key:=Σt:Fin 2,Σi:↥Eᵣ.labels,Eᵣ.chargedGridIndex Rᵣ i (step t)×Fin slots
-    let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
-    let zone:=chargedVisibleClusterZone site.chart (fun a:Key=>owner a.2.1.val) center
-      (fun a:Key=>(Rᵣ a.2.1.val).packet.window) halo
-    h₀≤entry → 0≤halo ∧ halo≤(w:ℝ) ∧
-    ∀ (packets:∀t:Fin 2,∀v:Sites t,RadialFixedMomentPacket (arity v.1) degree slots)
+    site.amplitude ≤ (exists_charged_lattice_reference_entry_with_span par A δ fee tolerance hA hδ feeNN tol).choose →
+    0 ≤ ((A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ)))*site.amplitude^(blockExponent stage/2-par.β) ∧
+    ((A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ)))*site.amplitude^(blockExponent stage/2-par.β) ≤ (w:ℝ) ∧
+    ∀ (packets:∀t:Fin 2,∀v:chargedVisibleSites Rᵣ Eᵣ step t,RadialFixedMomentPacket (arity v.1) degree slots)
       (other:Fin 2→(ℕ⊕ℕ)→M→ℝ) (later:Fin 2→(ℕ⊕ℕ)→ℝ),
-      let index:=fun (t:Fin 2) (i:↥Eᵣ.labels)=>(Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t))).symm
-      let atoms:=fun t i l=>Eᵣ.radialSiteMomentAtoms Rᵣ order i (arity i) (selected i) (packets t ⟨i,index t i l⟩)
-      let prim:=fun t i=>Eᵣ.chargedGridPrimary Rᵣ order p C par (band t) i (d t) (step t)
-      let U:=fun t:Fin 2=>(⟨originalSiteLatticeWeight (atoms t) (prim t) (fun _=>(d t:ℝ)^2),
-        sampledPrimaryLabel⟩:MixedPhysicalWeight (ℕ⊕ℕ) n M)
-      let lay:=fun t:Fin 2=>Σp:(Σi:↥Eᵣ.labels,Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),
-        Fin 1×Fin slots
-      let room:=fun (t:Fin 2) (l:Fin (U t).weight.count)=>((Fintype.equivFin (lay t)).symm l).1.1
-      let ticket:=fun a:Key=>Fintype.equivFin (lay a.1)
-        ⟨⟨a.2.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.2.1 (step a.1)) a.2.2.1⟩,0,a.2.2.2⟩
-      ∃(src:∀t:Fin 2,Fin (U t).weight.count→FixedGaussianMaterial site)
+      ∃(src:∀t:Fin 2,Fin (chargedVisibleWeight Rᵣ Eᵣ order p degree slots C par x band step arity selected packets t).weight.count→FixedGaussianMaterial site)
         (cover:∀t:Fin 2,MixedPrimaryCover (site.withMaterialPhases (chargedPhaseRegister (src t) (other t))
-          (chargedWaveRegister (U t).weight.count (d t) (later t))) (U t)),
+          (chargedWaveRegister (chargedVisibleWeight Rᵣ Eᵣ order p degree slots C par x band step arity selected packets t).weight.count
+            (chargedVisibleBandWidth (site := site) x t) (later t)))
+          (chargedVisibleWeight Rᵣ Eᵣ order p degree slots C par x band step arity selected packets t)),
         (∀t,(cover t).countRate=(primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2).coefficient ∧
           (cover t).loss=(primaryGridCountRate n (physicalMaterialOverlap (n:=n) M L*sheets*slots) 2 2).loss*
             ⟨par.β,par.beta_pos.le⟩ ∧ Eᵣ.ChargedBufferedLayout Rᵣ (cover t) (src t)
-              (Eᵣ.chargedGridPhaseData Rᵣ order (step t) (d t) (atoms t)) (room t)) ∧
+              (Eᵣ.chargedGridPhaseData Rᵣ order (step t) (chargedVisibleBandWidth (site := site) x t)
+                (chargedVisibleAtoms Rᵣ Eᵣ order degree slots step arity selected packets t))
+              (fun l => ((Fintype.equivFin (chargedVisibleLay Rᵣ Eᵣ step slots t)).symm l).1.1)) ∧
         ∀(origins:L→Model) (o:L) (idx:Fin n→ℤ),
-          (physicalGridSourceBody site.atlas site.center site.scale origins b o idx).Nonempty →
-          2*materialGridRadius n b≤site.atlas.radius →
-          let occupied:=Finset.univ.filter fun a:Key=>∃z∈nativeGridPaletteWindow site origins b o idx,
-            (site.chart o).symm z∈(site.chart ((cover a.1).source (ticket a))).symm '' (cover a.1).body (ticket a)
-          ∀m:Key→₀ℤ,m∈integerPrimaryWords occupied 4 →
-            (∀a∈m.support,∀l∈m.support,l∈zone a) ∧
-            (2≤m.support.card → ∃sign:Fin 4→Fin 3,∃ℓ:Fin 4→Key,
-              (some sign,ℓ)∈registeredClusterTests zone ∧ quarticOccurrenceWord sign ℓ=m ∧ ∀j,ℓ j∈m.support) := by
+          (physicalGridSourceBody site.atlas site.center site.scale origins
+            ⟨Real.sqrt (site.amplitude^(blockExponent stage)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ o idx).Nonempty →
+          2*materialGridRadius n ⟨Real.sqrt (site.amplitude^(blockExponent stage)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ ≤ site.atlas.radius →
+          ∀m:chargedVisibleKey Rᵣ Eᵣ step slots →₀ ℤ,
+            m ∈ integerPrimaryWords
+              (Finset.univ.filter fun a:chargedVisibleKey Rᵣ Eᵣ step slots =>
+                ∃z∈nativeGridPaletteWindow site origins
+                    ⟨Real.sqrt (site.amplitude^(blockExponent stage)),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ o idx,
+                  (site.chart o).symm z ∈
+                    (site.chart ((cover a.1).source (Fintype.equivFin (chargedVisibleLay Rᵣ Eᵣ step slots a.1)
+                      ⟨⟨a.2.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.2.1 (step a.1)) a.2.2.1⟩,0,a.2.2.2⟩))).symm ''
+                    (cover a.1).body (Fintype.equivFin (chargedVisibleLay Rᵣ Eᵣ step slots a.1)
+                      ⟨⟨a.2.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.2.1 (step a.1)) a.2.2.1⟩,0,a.2.2.2⟩)) 4 →
+            (∀a∈m.support,∀l∈m.support,
+              l ∈ chargedVisibleClusterZone site.chart (fun a:chargedVisibleKey Rᵣ Eᵣ step slots => owner a.2.1.val)
+                (fun a:chargedVisibleKey Rᵣ Eᵣ step slots => physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val)
+                (fun a:chargedVisibleKey Rᵣ Eᵣ step slots => (Rᵣ a.2.1.val).packet.window)
+                (((A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ)))*site.amplitude^(blockExponent stage/2-par.β)) a) ∧
+            (2≤m.support.card → ∃sign:Fin 4→Fin 3,∃ℓ:Fin 4→chargedVisibleKey Rᵣ Eᵣ step slots,
+              (some sign,ℓ) ∈ registeredClusterTests
+                (chargedVisibleClusterZone site.chart (fun a:chargedVisibleKey Rᵣ Eᵣ step slots => owner a.2.1.val)
+                  (fun a:chargedVisibleKey Rᵣ Eᵣ step slots => physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val)
+                  (fun a:chargedVisibleKey Rᵣ Eᵣ step slots => (Rᵣ a.2.1.val).packet.window)
+                  (((A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ)))*site.amplitude^(blockExponent stage/2-par.β))) ∧
+              quarticOccurrenceWord sign ℓ=m ∧ ∀j,ℓ j∈m.support) := by
   classical
-  intro entry e h₀ span halo b d Sites Key center zone low
+  intro low
+  let entry:=(exists_charged_lattice_reference_entry_with_span par A δ fee tolerance hA hδ feeNN tol).choose
+  let e:=blockExponent stage
+  let h₀:=site.amplitude
+  let span:=(A+1)*(A*(2*(n+1:ℝ))+2*Real.sqrt (n:ℝ))
+  let halo:=span*h₀^(e/2-par.β)
+  let b:{s:ℝ//0<s}:=⟨Real.sqrt (h₀^e),Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+  let d:=chargedVisibleBandWidth (site := site) x
+  let Sites:=chargedVisibleSites Rᵣ Eᵣ step
+  let Key:=chargedVisibleKey Rᵣ Eᵣ step slots
+  let center:=fun a:Key=>physicalLatticeSite (step a.1:ℝ) a.2.2.1.2.val
+  let zone:=chargedVisibleClusterZone site.chart (fun a:Key=>owner a.2.1.val) center
+    (fun a:Key=>(Rᵣ a.2.1.val).packet.window) halo
   have spec:=(exists_charged_lattice_reference_entry_with_span par A δ fee tolerance hA hδ feeNN tol).choose_spec
   have small:=low.trans spec.2.1
   have paid:=spec.2.2 h₀ site.positive low (site.scale:ℝ) site.scale.property.le siteSmall
   have base:=paid e e (Or.inl rfl) (Or.inl rfl)
-  have nonneg:0≤halo:=by dsimp only [halo,span]; positivity
+  have nonneg : 0 ≤ halo :=
+    mul_nonneg (mul_nonneg (by linarith only [hA])
+      (add_nonneg (mul_nonneg (by linarith only [hA]) (by positivity)) (by positivity)))
+      (Real.rpow_nonneg site.positive.le _)
   refine ⟨nonneg,(by rw [widthEq]; exact base.1),?_⟩
-  intro packets other later index atoms prim U lay room ticket
-  have buy (t:Fin 2):=Eᵣ.charged_registered_lattice_letters Rᵣ order p N sheets slots C par (band t)
-    small (step t) (spacing t) w (within t) bumps siteSmall sheetBound cut rate value positive early
-    (admitted t) (atoms t) (fun _ _=>le_rfl) (other t) (later t)
-  let src:=fun t:Fin 2=> (buy t).choose
-  let cover:=fun t:Fin 2=> (buy t).choose_spec.choose
-  have result (t:Fin 2):=(buy t).choose_spec.choose_spec
-  refine ⟨src,cover,fun t=>⟨(result t).1,(result t).2.1,(result t).2.2.1⟩,?_⟩
-  intro origins o idx active observation occupied m hm
+  intro packets other later
+  let index:=fun (t:Fin 2) (i:↥Eᵣ.labels)=>(Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t))).symm
+  let atoms:=chargedVisibleAtoms Rᵣ Eᵣ order degree slots step arity selected packets
+  let prim:=chargedVisiblePrim Rᵣ Eᵣ order p C par x band step
+  let U:=chargedVisibleWeight Rᵣ Eᵣ order p degree slots C par x band step arity selected packets
+  let lay:=chargedVisibleLay Rᵣ Eᵣ step slots
+  let room:=fun (t:Fin 2) (l:Fin (U t).weight.count)=>((Fintype.equivFin (lay t)).symm l).1.1
+  let ticket:=fun a:Key=>Fintype.equivFin (lay a.1)
+    ⟨⟨a.2.1,Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ a.2.1 (step a.1)) a.2.2.1⟩,0,a.2.2.2⟩
+  let layA := fun t : Fin 2 =>
+    Σ j : (Σ i : ↥Eᵣ.labels, Fin (Fintype.card (Eᵣ.chargedGridIndex Rᵣ i (step t)))),
+      Fin 1 × Fin (atoms t j.1 j.2).count
+  have hEnumEq (t : Fin 2) (l : Fin (U t).weight.count) :
+      (Fintype.equivFin (layA t)).symm l = (Fintype.equivFin (lay t)).symm l :=
+    equivFin_symm_eq_of_val (α := lay t) _ _ l l rfl
+  have hRoomEq (t : Fin 2) :
+      (fun l : Fin (U t).weight.count => ((Fintype.equivFin (layA t)).symm l).1.1) = room t :=
+    funext fun l => congrArg (fun nd : lay t => nd.1.1) (hEnumEq t l)
+  choose src cover hCnt hLoss hBuf _hRows hLet using fun t : Fin 2 =>
+    Eᵣ.charged_registered_lattice_letters Rᵣ order p N sheets slots C par (band t)
+      small (step t) (spacing t) w (within t) bumps siteSmall sheetBound cut rate value positive early
+      (admitted t) (atoms t) (fun _ _ => le_rfl) (other t) (later t)
+  refine ⟨src, cover, fun t => ⟨hCnt t, hLoss t, hRoomEq t ▸ hBuf t⟩, ?_⟩
+  intro origins o idx active observation m hm
   let z:=nativeGridCenter (origins o) b idx
   let diameter:=(2*(n+1:ℝ))*(b:ℝ)
   let leg:=A*diameter
   let reach:=fun t:Fin 2=>Real.sqrt (n:ℝ)*((d t:ℝ)*(2/h₀^par.β))
   have mesh:leg≤4*(w:ℝ):=by rw [widthEq]; exact base.2.2.2.1
-  have hits (a:Key) (ha:a∈occupied) :
+  obtain ⟨inside,mass⟩:=integerPrimaryWords_support_mass hm
+  have hits (a:Key) (ha:a∈m.support) :
       ChargedLatticeLetterAt site (owner a.2.1.val) (Rᵣ a.2.1.val).center (center a)
         (w:ℝ) leg (reach a.1) ((site.chart o).symm z) := by
+    have hit := (Finset.mem_filter.mp (inside ha)).2
     obtain ⟨t,i,k,j⟩:=a
     let a:Key:=⟨t,i,k,j⟩
-    have hit:∃q∈nativeGridPaletteWindow site origins b o idx,
-        (site.chart o).symm q∈(site.chart ((cover t).source (ticket a))).symm '' (cover t).body (ticket a):=
-      (Finset.mem_filter.mp ha).2
-    have found:=(result t).2.2.2.2 wide δ A hA compare carried origins b o idx base.2.2.1 mesh
+    have found:=hLet t wide δ A hA compare carried origins b o idx base.2.2.1 mesh
       active observation (ticket a) hit z (Metric.mem_closedBall_self (materialGridRadius_pos n b).le)
-    simpa only [ticket,a,lay,index,Equiv.symm_apply_apply,center,reach,leg,diameter] using found.2
-  obtain ⟨inside,mass⟩:=integerPrimaryWords_support_mass hm
+    let nd : lay t := ⟨⟨i, Fintype.equivFin (Eᵣ.chargedGridIndex Rᵣ i (step t)) k⟩, 0, j⟩
+    have hNd : (Fintype.equivFin (layA t)).symm (ticket a) = nd :=
+      (hEnumEq t (ticket a)).trans ((Fintype.equivFin (lay t)).symm_apply_apply nd)
+    have hLetter : ∀ (i' : ↥Eᵣ.labels) (c' : Model),
+        ChargedLatticeLetterAt site (owner i'.val) (Rᵣ i'.val).center c'
+          (w : ℝ) leg (reach t) ((site.chart o).symm z) →
+        i' = i → c' = center a →
+        ChargedLatticeLetterAt site (owner a.2.1.val) (Rᵣ a.2.1.val).center (center a)
+          (w : ℝ) leg (reach a.1) ((site.chart o).symm z) := by
+      intro i' c' he hi' hc'
+      subst hi'; subst hc'; exact he
+    have hR : ((Fintype.equivFin (layA t)).symm (ticket a)).1.1 = i :=
+      congrArg (fun x : lay t => x.1.1) hNd
+    have hV : (((Fintype.equivFin (layA t)).symm (ticket a)).1.2).val = nd.1.2.val :=
+      congrArg (fun x : lay t => x.1.2.val) hNd
+    have hCenterEq : ∀ (i' : ↥Eᵣ.labels) (i₁ : Fintype (Eᵣ.chargedGridIndex Rᵣ i' (step t)))
+        (v : Fin (@Fintype.card _ i₁)) (i₂ : Fintype (Eᵣ.chargedGridIndex Rᵣ i (step t))),
+        i' = i → v.val = (@Fintype.equivFin _ i₂ k).val →
+        physicalLatticeSite (step t : ℝ) ((@Fintype.equivFin _ i₁).symm v).2.val = center a := by
+      intro i' i₁ v i₂ hi' hv
+      subst hi'
+      have hBack : (@Fintype.equivFin _ i₁).symm v = k :=
+        (equivFin_symm_eq_of_val i₁ i₂ v (@Fintype.equivFin _ i₂ k) hv).trans
+          ((@Fintype.equivFin _ i₂).symm_apply_apply k)
+      rw [hBack]
+    exact hLetter _ _ found.2 hR (hCenterEq _ _ _ _ hR hV)
   have close (a:Key) (ha:a∈m.support) (l:Key) (hl:l∈m.support):l∈zone a:=by
     have gates:=paid (x a.1) (x l.1) (band a.1) (band l.1)
     have fit:A*(leg+reach a.1)+leg≤4*(w:ℝ):=by rw [widthEq]; exact gates.2.2.2.2.2.1
     obtain ⟨source,_,_,window,_,motion⟩:=Eᵣ.charged_lattice_reference_window Rᵣ
-      (hits a (inside ha)) (hits l (inside hl)) (zero_le_one.trans hA) compare gates.2.2.2.2.1 fit (wide l.2.1)
+      (hits a ha) (hits l hl) (zero_le_one.trans hA) compare gates.2.2.2.2.1 fit (wide l.2.1)
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_univ _,source,window,?_⟩
     rw [dist_comm]
