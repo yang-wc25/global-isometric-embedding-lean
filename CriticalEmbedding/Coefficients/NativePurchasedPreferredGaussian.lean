@@ -10,10 +10,10 @@ set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
-set_option linter.unusedSectionVars false
+set_option linter.all false
 
 open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Coefficients.RewrittenPrefix
@@ -30,6 +30,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance 2100] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
   SpectralRoomShared.relClosed SpectralRoomShared.sqNorm SpectralRoomShared.compactAngle
@@ -95,7 +96,7 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
 
 local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B spray (materialRawDecode q) pulse
 
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
@@ -163,7 +164,7 @@ theorem original_metric_canonical_measured_starts
     (large : originalMeasuredThreshold≤n)
     (g : Draft.Metric n M) (U : M→Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2→ℕ)
     (horizontal : Draft.horizontalStart n M) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans (originalMeasuredThreshold_spec large).1))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
@@ -195,7 +196,7 @@ theorem original_metric_canonical_measured_starts
     readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,buffered⟩ :=
     original_metric_preferred_buffered_starts_of_horizontalStart
-      (originalMeasuredThreshold_spec large).1 g U hU Nmin horizontal
+      (originalMeasuredThreshold_spec large).1 g U hU Nmin
   refine ⟨b₀,smooth,embed,injb,hh,inject,immersion,s,hs,g₀,cb,db,reserved,half,margins,
     readBound,readGraph,f,realizes,contract,refF,a,pa,small,smoothRef,immRef,«near»,der,
     indices,atlas,unit,charted,responding,?_⟩
@@ -452,7 +453,7 @@ theorem CanonicalGroupedMeasuredMaterial.preferred_gaussian_histories
     old,oldCount,bank,bankCount,library,w,t,initial,basic,?_⟩
   let region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ) := Metric.ball 0 1
   have positiveVolume : 0 < volume region :=
-    measure_ball_pos volume (0 : Fin ((«D».beforePulse+1)*colors n) → ℝ) zero_lt_one
+    Metric.measure_ball_pos volume (0 : Fin ((«D».beforePulse+1)*colors n) → ℝ) zero_lt_one
   exact FundedGroupedPencilFiber.preferred_gaussian_fiber (hh:=hh) (seed:=seed)
     (atlas:=atlas) (names:=inventoryMeasuredRowNames «D») (registeredMaterialTensor n)
     chart charts href imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const)
@@ -464,7 +465,7 @@ theorem original_metric_preferred_gaussian_histories
     (large : originalMeasuredThreshold≤n)
     (g : Draft.Metric n M) (U : M→Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2→ℕ)
     (horizontal : Draft.horizontalStart n M) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans (originalMeasuredThreshold_spec large).1))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
