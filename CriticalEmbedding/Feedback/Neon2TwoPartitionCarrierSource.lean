@@ -135,7 +135,7 @@ theorem twoPartition_closed_ball_phase_jets
   intro phase₁ installed cover₀ layout₀ named₀ cover₁ layout₁ named₁ δ A hA compare carried
     origins b o idx R_hit collar mesh liveCell observation N value bounded₀ bounded₁ obs O pal₀ pal₁ c T ξ m hSupp l hl
   have hTnn : 0 ≤ T := zero_le_one.trans (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N).1
-  have maximal (i : L) : site.chart i ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have maximal (i : L) : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
   rcases Finset.mem_union.mp (hSupp hl) with hl₀ | hl₁
   · change l ∈ ((Finset.univ : Finset (Fin U₀.weight.count)).filter (fun a =>
@@ -718,7 +718,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
       let V₀ := obs.target ∩ (obs.symm : E n → M) ⁻¹' own.source
       let V := V₀ ∩ back ⁻¹' N.domain
       have hV₀ : IsOpen V₀ := obs.isOpen_inter_preimage_symm own.open_source
-      have maximal (l : L₁) : site.chart l ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+      have maximal (l : L₁) : site.chart l ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
         nativeChart_mem_maximalAtlas (site.atlas.smoothChart l) (site.center l) site.scale
       have hSmoothBack : ContDiffOn ℝ ∞ back V₀ := maximalTransition_contDiffOn (maximal _) (maximal _)
       have hZ_sub : ∀ z ∈ Z, z ∈ V ∧ back z ∈ winAnchor ∧ obs.symm z ∈ windows.window ownIdx := by
@@ -749,7 +749,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
       let V₀ := obs.target ∩ (obs.symm : E n → M) ⁻¹' own.source
       let V := V₀ ∩ back ⁻¹' N.domain
       have hV₀ : IsOpen V₀ := obs.isOpen_inter_preimage_symm own.open_source
-      have maximal (i : L₁) : site.chart i ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+      have maximal (i : L₁) : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
         nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
       have hSmoothBack : ContDiffOn ℝ ∞ back V₀ := maximalTransition_contDiffOn (maximal _) (maximal _)
       have hZ_sub : ∀ z ∈ Z, z ∈ V ∧ back z ∈ winAnchor ∧ obs.symm z ∈ windows.window ownIdx := by

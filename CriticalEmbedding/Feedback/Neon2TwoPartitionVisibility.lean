@@ -157,11 +157,11 @@ theorem twoPartition_reference_jacobians {n : ℕ} {L M : Type*} [Fintype L]
       rwa [nativeOuterCutoff_tsupport] at seen
     exact ⟨_, nativeCut, rfl⟩
   have ps₁ : p ∈ e₁.source := site.inside i₁ first.ownerWindow
-  have maxOb : ob ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have maxOb : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
-  have max₁ : e₁ ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have max₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i₁) (site.center i₁) site.scale
-  have max₂ : e₂ ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have max₂ : e₂ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i₂) (site.center i₂) site.scale
   have fcost : ‖fderiv ℝ firstLeg z‖ ≤ B := by
     have h1 := twoPartition_transition_bound site i₁ o 1 le_rfl (by decide) z hz
@@ -317,9 +317,9 @@ theorem twoPartition_grid_det_from_first_center
   have kNN : 0 ≤ K := (norm_nonneg _).trans (prices.section_at (hBallWin hBackZ)).2
   have move : K * (R₀ * ‖back z - y‖) ≤ motion :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by simpa only [dist_eq_norm] using hDist) lower) kNN
-  have maxOb : obs ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have maxOb : obs ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart o) (site.center o) site.scale
-  have maxOwn : own ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have maxOwn : own ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
   have read := transfer site.G smooth obs own maxOb maxOwn h site.slope N hStress metric J win t R₀ K ht prices
     roomCenter (8 * w₀) hBallWin (hBallWin.trans hWinDom) y hy z target inChart hBackZ forward backward
@@ -330,7 +330,7 @@ theorem twoPartition_grid_det_from_first_center
 private theorem twoPartition_chart_jacobian_right_inverse {n : ℕ} {M : Type*}
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     (ob own : OpenPartialHomeomorph M (E n))
-    (hb : ob ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M) (ho : own ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (hb : ob ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M) (ho : own ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
     (z : E n) (hz : z ∈ ob.target) (hx : ob.symm z ∈ own.source) :
     let f : E n → E n := (own : M → E n) ∘ (ob.symm : E n → M)
     let g : E n → E n := (ob : M → E n) ∘ (own.symm : E n → M)
@@ -374,9 +374,9 @@ def twoPartitionCoordPullback {n : ℕ} {L M : Type*} [Fintype L]
     let g : E n → E n := (e₁ : M → E n) ∘ (e₂.symm : E n → M)
     let A : E n →L[ℝ] E n := fderiv ℝ f c
     let B : E n →L[ℝ] E n := fderiv ℝ g (f c)
-    have max₁ : e₁ ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+    have max₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
       nativeChart_mem_maximalAtlas (site.atlas.smoothChart i₁) (site.center i₁) site.scale
-    have max₂ : e₂ ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+    have max₂ : e₂ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
       nativeChart_mem_maximalAtlas (site.atlas.smoothChart i₂) (site.center i₂) site.scale
     have hfg : A.comp B = ContinuousLinearMap.id ℝ (E n) :=
       twoPartition_chart_jacobian_right_inverse e₁ e₂ max₁ max₂ c h.1 h.2
