@@ -316,20 +316,12 @@ theorem twoPartition_visible_radial_cell_words
       ReachedGaussianPartition.chargedGridRoom (H := H₀) (owner := owner₀)
         (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ order₀ step₀ atoms₀ a = room₀ a := by
     unfold ReachedGaussianPartition.chargedGridRoom
-    have hR : ∀ (i₁ i₂ : Fintype lay₀) (x : Fin (@Fintype.card lay₀ i₁)) (y : Fin (@Fintype.card lay₀ i₂)),
-        x.val = y.val → ((@Fintype.equivFin lay₀ i₁).symm x).1.1 = ((@Fintype.equivFin lay₀ i₂).symm y).1.1 := by
-      intro i₁ i₂ x y hxy
-      exact congrArg (fun q : lay₀ => q.1.1) (equivFin_symm_eq_of_val i₁ i₂ x y hxy)
-    exact hR _ _ a a rfl
+    exact congrArg (fun q : lay₀ => q.1.1) (equivFin_symm_eq_of_val (α := lay₀) _ _ a a rfl)
   have hRoom₁Eq (k : Fin P₀.weight.count) :
       ReachedGaussianPartition.chargedGridRoom (H := H₁) (owner := owner₁)
         (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ order₁ step₁ atoms₁ k = room₁ k := by
     unfold ReachedGaussianPartition.chargedGridRoom
-    have hR : ∀ (i₁ i₂ : Fintype lay₁) (x : Fin (@Fintype.card lay₁ i₁)) (y : Fin (@Fintype.card lay₁ i₂)),
-        x.val = y.val → ((@Fintype.equivFin lay₁ i₁).symm x).1.1 = ((@Fintype.equivFin lay₁ i₂).symm y).1.1 := by
-      intro i₁ i₂ x y hxy
-      exact congrArg (fun q : lay₁ => q.1.1) (equivFin_symm_eq_of_val i₁ i₂ x y hxy)
-    exact hR _ _ k k rfl
+    exact congrArg (fun q : lay₁ => q.1.1) (equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
   have hSrc₁ : ∀ k, (src₁ k).source = owner₁ (room₁ k).val := fun k => by
     rw [← hRoom₁Eq k]; exact (layoutRaw₁.2 k).1
   refine ⟨src₀, src₁, hSrc₁, ?_⟩
@@ -359,35 +351,13 @@ theorem twoPartition_visible_radial_cell_words
   have hCenter₀ (a : Fin U₀.weight.count) : (src₀ a).center = centers (.inl (ticket₀.symm a)) := by
     refine (rows₀ a).2.2.1.trans ?_
     dsimp only [centers, Sum.elim_inl, ticket₀, Equiv.coe_fn_symm_mk, index₀]
-    have hStep : ∀ (i₁ i₂ : Fintype lay₀) (x : Fin (@Fintype.card lay₀ i₁)) (y : Fin (@Fintype.card lay₀ i₂)),
-        x.val = y.val →
-        ∀ (j₁ : Fintype (grid₀ ((@Fintype.equivFin lay₀ i₁).symm x).1.1))
-          (j₂ : Fintype (grid₀ ((@Fintype.equivFin lay₀ i₂).symm y).1.1)),
-          physicalLatticeSite (step₀ : ℝ) ((@Fintype.equivFin _ j₁).symm ((@Fintype.equivFin lay₀ i₁).symm x).1.2).2.val =
-            physicalLatticeSite (step₀ : ℝ) ((@Fintype.equivFin _ j₂).symm ((@Fintype.equivFin lay₀ i₂).symm y).1.2).2.val := by
-      intro i₁ i₂ x y hxy
-      cases Subsingleton.elim i₁ i₂
-      obtain rfl : x = y := Fin.ext hxy
-      intro j₁ j₂
-      exact congrArg (fun g : grid₀ ((@Fintype.equivFin lay₀ i₁).symm x).1.1 => physicalLatticeSite (step₀ : ℝ) g.2.val)
-        (equivFin_symm_eq_of_val j₁ j₂ _ _ rfl)
-    exact hStep _ _ a a rfl _ _
+    exact congrArg (fun q : lay₀ => physicalLatticeSite (step₀ : ℝ) ((Fintype.equivFin (grid₀ q.1.1)).symm q.1.2).2.val)
+      (equivFin_symm_eq_of_val (α := lay₀) _ _ a a rfl)
   have hCenter₁ (k : Fin P₀.weight.count) : (src₁ k).center = centers (.inr (ticket₁.symm k)) := by
     refine (rows₁ k).2.2.1.trans ?_
     dsimp only [centers, Sum.elim_inr, ticket₁, Equiv.coe_fn_symm_mk, index₁]
-    have hStep : ∀ (i₁ i₂ : Fintype lay₁) (x : Fin (@Fintype.card lay₁ i₁)) (y : Fin (@Fintype.card lay₁ i₂)),
-        x.val = y.val →
-        ∀ (j₁ : Fintype (grid₁ ((@Fintype.equivFin lay₁ i₁).symm x).1.1))
-          (j₂ : Fintype (grid₁ ((@Fintype.equivFin lay₁ i₂).symm y).1.1)),
-          physicalLatticeSite (step₁ : ℝ) ((@Fintype.equivFin _ j₁).symm ((@Fintype.equivFin lay₁ i₁).symm x).1.2).2.val =
-            physicalLatticeSite (step₁ : ℝ) ((@Fintype.equivFin _ j₂).symm ((@Fintype.equivFin lay₁ i₂).symm y).1.2).2.val := by
-      intro i₁ i₂ x y hxy
-      cases Subsingleton.elim i₁ i₂
-      obtain rfl : x = y := Fin.ext hxy
-      intro j₁ j₂
-      exact congrArg (fun g : grid₁ ((@Fintype.equivFin lay₁ i₁).symm x).1.1 => physicalLatticeSite (step₁ : ℝ) g.2.val)
-        (equivFin_symm_eq_of_val j₁ j₂ _ _ rfl)
-    exact hStep _ _ k k rfl _ _
+    exact congrArg (fun q : lay₁ => physicalLatticeSite (step₁ : ℝ) ((Fintype.equivFin (grid₁ q.1.1)).symm q.1.2).2.val)
+      (equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
   have hSmall₀ (a : Fin U₀.weight.count) :
       cover₀.body a ⊆ Metric.closedBall (src₀ a).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / h₀ ^ par.β))) := by
     rw [(rows₀ a).2.2.1]; exact smallBody₀ a
