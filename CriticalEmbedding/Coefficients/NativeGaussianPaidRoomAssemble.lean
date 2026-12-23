@@ -89,6 +89,13 @@ private theorem module_heq_of_smul_same.{u, v} {R : Type u} {S₁ S₂ : Semirin
   exact heq_of_eq (Module.ext (funext fun r => funext fun x => hsmul r x))
 
 open Lean Meta Elab Tactic in
+private def say (s : String) : MetaM Unit := do
+  logInfo s
+  let out ← IO.getStdout
+  out.putStrLn s
+  out.flush
+
+open Lean Meta Elab Tactic in
 private def headDesc (e : Expr) : String :=
   let c := e.consumeMData
   match c.getAppFn with
@@ -278,6 +285,39 @@ where
             let hfBody ← mkBridgeHEq e1' e2'
             let bodyBinds := (← get).localBinds
             let hfWrapped := wrapHaves bodyBinds hfBody
+            if n1.toString == "i" && (← get).globalBinds.size > 600 then
+              say s!"LAMI_START bodyBinds={bodyBinds.size} globalSoFar={(← get).globalBinds.size}"
+              let stNow ← get
+              let gOrigFVs := stNow.globalBinds.map (fun (id, _, _) => Expr.fvar id)
+              let lOrigFVs := bodyBinds.map (fun (id, _, _) => Expr.fvar id)
+              let rec addGlobals (gIdx : Nat) (gfvs : Array Expr) : MetaM Unit := do
+                if gIdx < stNow.globalBinds.size then
+                  let (_, gty, _) := stNow.globalBinds[gIdx]!
+                  withLocalDeclD (Name.mkSimple s!"g_{gIdx}") gty fun gfv =>
+                    addGlobals (gIdx + 1) (gfvs.push gfv)
+                else
+                  let rec checkLocals (lIdx : Nat) (lfvs : Array Expr) : MetaM Unit := do
+                    if lIdx >= bodyBinds.size then
+                      say "LAMI_ALL_LOCALS_OK"
+                      return
+                    let (_, lty, lpf) := bodyBinds[lIdx]!
+                    if lIdx >= 4 then
+                      let lpf1 := lpf.replaceFVars gOrigFVs gfvs
+                      let lpf2 := lpf1.replaceFVars (lOrigFVs.extract 0 lIdx) lfvs
+                      let args := lty.getAppArgs
+                      let ba := args[1]!; let bb := args[3]!
+                      say s!"LAMI_CHK[{lIdx}] START {headDesc ba} vs {headDesc bb}"
+                      let t0 ← IO.monoMsNow
+                      let hb0 ← IO.getNumHeartbeats
+                      withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
+                        check lpf2
+                        let pTy ← inferType lpf2
+                        let ok ← isDefEq pTy lty
+                        say s!"LAMI_CHK[{lIdx}] OK isDefEq={ok} ({(← IO.monoMsNow) - t0}ms)"
+                    withLocalDeclD (Name.mkSimple s!"l_{lIdx}") lty fun lfv =>
+                      checkLocals (lIdx + 1) (lfvs.push lfv)
+                  checkLocals 0 #[]
+              addGlobals 0 #[]
             modify fun st => { st with localCache := savedLocalCache, localBinds := savedLocalBinds, localFVars := savedLocalFVars }
             let β₁ := Expr.lam n1 α₁ (tb1.abstract #[x1]) .default
             let β₂ := Expr.lam n2 α₂ (tb2.abstract #[x2]) .default
@@ -610,13 +650,46 @@ elab "bridge_le " hleId:ident hsrcId:ident : tactic => do
     let some rhs2Raw := tgt.getAppArgs[3]? | throwError "tgt no rhs"
     let (rhs1, h1) ← proveReduceSignedLeft rhs1Raw
     let (rhs2, h2) ← proveReduceSignedLeft rhs2Raw
-    let (hHEqCore, st) ← (mkBridgeHEq rhs1 rhs2).run {}
-    let hHEq := wrapHaves st.globalBinds hHEqCore
-    let hm := mkAppN (.const ``eq_of_heq [Level.one]) #[mkConst ``Real, rhs1, rhs2, hHEq]
-    let pf := mkAppN (.const ``le_trans_of_three_eq [])
-      #[κ, a₀, rhs1Raw, rhs1, rhs2, rhs2Raw, mkFVar dhle.fvarId, h1, hm, h2, mkFVar dsrc.fvarId]
-    g.assign pf
-    replaceMainGoal []
+    say s!"REDUCE_DONE same1={rhs1 == rhs1Raw} same2={rhs2 == rhs2Raw}"
+    let (_, st) ← (mkBridgeHEq rhs1 rhs2).run {}
+    say s!"BRIDGE_BUILT globalBinds={st.globalBinds.size}"
+    let origFVs := st.globalBinds.map (fun (id, _, _) => Expr.fvar id)
+    let rec chkFinal (k : Nat) (fvs : Array Expr) : MetaM Unit := do
+      if k >= st.globalBinds.size then
+        say "ALL_FINAL_OK"
+        return
+      let (_, ty, pf) := st.globalBinds[k]!
+      if k >= 634 then
+        let args := ty.getAppArgs
+        let ea := if args.size >= 4 then args[1]! else ty
+        let eb := if args.size >= 4 then args[3]! else ty
+        let pfRep := pf.replaceFVars (origFVs.extract 0 k) fvs
+        say s!"FINAL[{k}/{st.globalBinds.size}] START {headDesc ea} vs {headDesc eb}"
+        let t0 ← IO.monoMsNow
+        let hb0 ← IO.getNumHeartbeats
+        withTheReader Core.Context (fun c => { c with initHeartbeats := hb0, maxHeartbeats := 80000 * 1000 }) do
+          check pfRep
+          let pTy ← inferType pfRep
+          let ok ← isDefEq pTy ty
+          say s!"FINAL[{k}/{st.globalBinds.size}] OK isDefEq={ok} ({(← IO.monoMsNow) - t0}ms)"
+      withLocalDeclD (Name.mkSimple s!"h_{k}") ty fun hfv =>
+        chkFinal (k + 1) (fvs.push hfv)
+    termination_by st.globalBinds.size - k
+    chkFinal 0 #[]
+    say "CHECK_H1_START"
+    let t1 ← IO.monoMsNow
+    let hb1 ← IO.getNumHeartbeats
+    withTheReader Core.Context (fun c => { c with initHeartbeats := hb1, maxHeartbeats := 80000 * 1000 }) do
+      check h1
+    say s!"CHECK_H1_OK ({(← IO.monoMsNow) - t1}ms)"
+    say "CHECK_H2_START"
+    let t2 ← IO.monoMsNow
+    let hb2 ← IO.getNumHeartbeats
+    withTheReader Core.Context (fun c => { c with initHeartbeats := hb2, maxHeartbeats := 80000 * 1000 }) do
+      check h2
+    say s!"CHECK_H2_OK ({(← IO.monoMsNow) - t2}ms)"
+    let _ := (dhle, a₀, κ)
+    throwError "DIAG_COMPLETE"
 
 private theorem clm_norm_le_op_to_normed {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E]
