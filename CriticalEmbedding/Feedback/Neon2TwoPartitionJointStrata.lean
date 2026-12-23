@@ -365,8 +365,12 @@ theorem twoPartition_registered_radial_moment_subzones
     (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
-    let grid₀ : ↥E₀.labels → Type := fun i => E₀.chargedGridIndex R₀ i step₀
-    let grid₁ : ↥E₁.labels → Type := fun i => E₁.chargedGridIndex R₁ i step₁
+    let grid₀ : ↥E₀.labels → Type := fun i =>
+      Fin (R₀ i.val).packet.count × ↥(physicalLatticeSites
+        (Metric.closedBall (R₀ i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step₀)
+    let grid₁ : ↥E₁.labels → Type := fun i =>
+      Fin (R₁ i.val).packet.count × ↥(physicalLatticeSites
+        (Metric.closedBall (R₁ i.val).center (E₁.width i.val)) (isCompact_closedBall _ _) step₁)
     let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
     let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
     let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
@@ -601,8 +605,12 @@ theorem twoPartition_registered_visible_radial_moment_grids
     (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
-    let grid₀ : ↥E₀.labels → Type := fun i => E₀.chargedGridIndex R₀ i step₀
-    let grid₁ : ↥E₁.labels → Type := fun i => E₁.chargedGridIndex R₁ i step₁
+    let grid₀ : ↥E₀.labels → Type := fun i =>
+      Fin (R₀ i.val).packet.count × ↥(physicalLatticeSites
+        (Metric.closedBall (R₀ i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step₀)
+    let grid₁ : ↥E₁.labels → Type := fun i =>
+      Fin (R₁ i.val).packet.count × ↥(physicalLatticeSites
+        (Metric.closedBall (R₁ i.val).center (E₁.width i.val)) (isCompact_closedBall _ _) step₁)
     let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
     let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
     let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
