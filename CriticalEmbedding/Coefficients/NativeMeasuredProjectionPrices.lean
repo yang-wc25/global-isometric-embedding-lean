@@ -471,7 +471,7 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
     have hdG:=((smooth.contDiffAt (opened.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
     have dEq:fderiv ℝ f₁ z=(terminalWidth:ℝ)⁻¹ • fderiv ℝ G z:=by
       rw [show f₁=(fun z=>(terminalWidth:ℝ)⁻¹ • G z-off) from funext centered]
-      exact ((hdG.const_smul _).sub_const off).fderiv
+      exact ((hdG.const_smul (terminalWidth:ℝ)⁻¹).sub_const off).fderiv
     have same:firstJetNormal (fderiv ℝ f₁ z)=firstJetNormal (fderiv ℝ G z):=by
       unfold firstJetNormal
       congr 1
@@ -491,7 +491,9 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
       rfl
     exact hproj _ _ same
   have fee (z:Model) (hz:z∈Metric.closedBall y d):‖fderiv ℝ fn z‖≤Cproj:=by
-    simpa only [fn,one,one_pow,one_mul,norm_iteratedFDeriv_one] using paid.2.2 1 le_rfl z (stay hz)
+    have h := paid.2.2 1 le_rfl z (stay hz)
+    simp only [fn,one,one_pow,one_mul,norm_iteratedFDeriv_one] at h
+    exact h
   have base:y∈Metric.closedBall y d:=Metric.mem_closedBall_self hd
   intro z hz
   rw [←agree (stay hz),←agree (stay base)]
@@ -561,7 +563,7 @@ theorem reached_relative_frame_on_flight (L α₀ Λ b:ℝ) (hα:0<α₀) (hb:0<
   obtain ⟨positive,ps,ls⟩:=(firstRelativeFrameEntry_spec n (criticalDim n) L α₀ Λ b hα hb).2
     state.amplitude z₀ state.positive state.small.le budget band
   have change:=reached_normal_projection_price (atlas:=atlas) (blocks:=blocks) (terminalWidth:=terminalWidth)
-    (width:=width) (pulseWidth:=pulseWidth) (place:=place) (doors:=doors) (core:=core) (copies:=copies)
+    (width:=width) (pulseWidth:=pulseWidth) (hh:=hh) (place:=place) (doors:=doors) (core:=core) (copies:=copies)
     (rawSmooth:=rawSmooth) L α₀ hα centers small 0 state low analytic i O opened inside y d positive.le stay
   exact relative_frame_gain_on_ball Fbar e σ y actual N l _ Λ d H positive.le hH same slope atY
     shape change ps ls
@@ -1100,7 +1102,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
     ((mul_le_of_le_one_left (ContinuousLinearMap.opNorm_nonneg l) bu).trans slope)
   obtain ⟨_,centerUpper,centerLower⟩ := reached_polar_normal_frame_two_sided
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
-    (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth)
+    (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     (tensor:=tensor) a centers start Fbar facts.1 facts.2.1 small y initial inner σ N yN affine
   have ceiling (z:Model) (hz:z∈Z) : ‖N.frame z‖≤2 := by
@@ -1381,9 +1383,12 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (ContinuousLinearMap.opNorm_nonneg (materialRowInsertion tensor k)) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
-  have acc := mul_le_mul_of_nonneg_right
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1))) hR
+  have hcost : (tol + ‖fast‖ + R) * K ≤ (tol + Kfast + R) * K :=
+    mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
+  have acc : (1 + ((d₁ : ℝ) + 1) * ((tol + ‖fast‖ + R) * K)) * R ≤
+      (1 + ((d₁ : ℝ) + 1) * ((tol + Kfast + R) * K)) * R :=
+    mul_le_mul_of_nonneg_right
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1))) hR
   refine ⟨actualCost.1.trans acc,?_⟩
   intro k hk z hz
   exact (actualCost.2 k hk z hz).trans acc
@@ -1482,9 +1487,11 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
   have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (ContinuousLinearMap.opNorm_nonneg (materialRowInsertion tensor k)) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
-  have acc := mul_le_mul_of_nonneg_right
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1))) hR
+  have hcost : (tol + ‖fast‖ + R) * K ≤ (tol + Kfast + R) * K :=
+    mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
+  have acc : (1 + ((m₁ : ℝ) + 1) * ((tol + ‖fast‖ + R) * K)) * R ≤ Rrow :=
+    mul_le_mul_of_nonneg_right
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1))) hR
   have rowPaid : WeightedJetBound m₁ v S N.row Rrow :=
     ⟨actualCost.1.trans acc,fun k hk x hx => (actualCost.2 k hk x hx).trans acc⟩
   have center : ‖fderiv ℝ N.row y‖≤tol+Kfast := by
