@@ -1,0 +1,222 @@
+import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
+import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
+import CriticalEmbedding.Feedback.Neon2MainCellSlowJets
+
+/-!
+# Finite `cbk` Half-Radius Ground-Stress Column Aggregation (`Neon2MainCbkGroundStressAggregate`)
+
+Lightweight slice split from `Neon2MainCbkAggregate`:
+aggregates `Neon2MainCellSlowJets.cell_halfRadius_groundStress_lip_and_jets` across
+`cbk : OriginalTerminalTemplates` via an abstract finite-index combinator
+(preventing exponential `Classical.choose` term blowup on `OriginalTerminalTemplates`).
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option quotPrecheck false
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 300000
+set_option synthInstance.maxSize 4096
+set_option profiler true
+set_option profiler.threshold 500
+
+open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory Module Submodule Matrix
+open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
+open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace
+open scoped ComplexConjugate MatrixOrder ComplexOrder
+
+namespace CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+
+open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
+open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Installation
+open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
+open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
+open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
+open CriticalEmbedding.Feedback.Neon2MainCellSlowJets
+
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+local notation "Pos" => {s : ℝ // 0 < s}
+
+section CbkGroundStressAggregation
+
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
+
+private theorem finite_two_nonneg_bounds {Idx : Type*} [Fintype Idx]
+    (P : Idx → ℝ → ℝ → Prop)
+    (hmono : ∀ idx a₁ a₂ b₁ b₂, 0 ≤ a₁ → 0 ≤ b₁ → a₁ ≤ a₂ → b₁ ≤ b₂ → P idx a₁ b₁ → P idx a₂ b₂)
+    (hEach : ∀ idx : Idx, ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ P idx a b) :
+    ∃ A B : ℝ, 0 ≤ A ∧ 0 ≤ B ∧ ∀ idx : Idx, P idx A B := by
+  classical
+  choose a b ha hb hP using hEach
+  refine ⟨∑ u : Idx, a u, ∑ u : Idx, b u,
+    Finset.sum_nonneg fun u _ => ha u,
+    Finset.sum_nonneg fun u _ => hb u,
+    fun idx =>
+      hmono idx (a idx) _ (b idx) _ (ha idx) (hb idx)
+        (Finset.single_le_sum (fun u _ => ha u) (Finset.mem_univ idx))
+        (Finset.single_le_sum (fun u _ => hb u) (Finset.mem_univ idx)) (hP idx)⟩
+
+universe uM uL
+
+/-- Finite `cbk` aggregation of `Neon2MainCellSlowJets.cell_halfRadius_groundStress_lip_and_jets`. -/
+theorem cbk_halfRadius_groundStress_lip_and_jets
+    {n : ℕ} {M : Type uM} {L : Type uL}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L] [DecidableEq L]
+    {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
+    {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
+    {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
+    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
+    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
+    {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
+    {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}
+    {weak : Fin 4 → M → ReferenceAmbient n} {fields : ReferencePulseFields (f := f) weight weak}
+    {g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _)}
+    {B : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
+    {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f := f)
+      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) B}
+    {parameter : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
+    {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n))}
+    {atlas : BufferedScalarAtlas L n M}
+    {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n)}
+    {basis₀ : Module.Basis (Fin n) ℝ (E n)} {chart : L → M} {r : ℝ}
+    (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
+      (spray := spray) (fields := fields) j₀ basis₀ chart (registeredStressCoordinateMetric n)
+      (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
+    (hsmoothShape : ∀ i : L, ContinuousOn
+      (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+      (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+        B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
+    (hsmoothJet : ∀ i : L, ContinuousOn
+      (fun p => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+      (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+        B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
+    (I_row R_row₂ : ℝ) (hI : 0 ≤ I_row) (hR : 0 ≤ R_row₂) (N_ord : ℕ) :
+    let Out := E qFrame
+    let met := registeredStressCoordinateMetric n
+    let Stem := (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out)
+    let Raw := Stem × ((StressCoordinateModel n →L[ℝ] Out) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] Out))
+    ∃ C_osc B_raw_col : ℝ, 0 ≤ C_osc ∧ 0 ≤ B_raw_col ∧
+      ∀ (i : L) (side : Bool) (room : cbk.rooms i side) (k : (cbk.template i side room).centers),
+        let T := cbk.template i side room
+        let cell := T.cell k
+        let src := T.source k.val
+        let K_shift : Set (NativeMarkSource 96 cell.d) :=
+          (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
+        let nominal : Stem → Raw := fun q =>
+          (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+               outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+          ∀ w : Raw, dist w (nominal z_anc.val) ≤ r / 2 →
+            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
+            ∀ F_fr : Out →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
+            ∀ sh₁ ∈ K_shift, ∀ sh₂ ∈ K_shift, ∀ α₁ ∈ Icc (1 : ℝ) (1 + r / 2), ∀ α₂ ∈ Icc (1 : ℝ) (1 + r / 2),
+              let p₁ := (w, cell.sectionPoint w + sh₁)
+              let p₂ := (w, cell.sectionPoint w + sh₂)
+              ‖rawGroundColumn j₀ met F_fr w.2.1 (α₁ • src.chart (1, cell.angle p₁)) (cell.right p₁) (α₁ • cell.hessian p₁) -
+               rawGroundColumn j₀ met F_fr w.2.1 (α₂ • src.chart (1, cell.angle p₂)) (cell.right p₂) (α₂ • cell.hessian p₂)‖ ≤
+                C_osc * (dist sh₁ sh₂ + |α₁ - α₂|)) ∧
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+          ∀ (stem : Stem) (O : Set (E n)) (opO : IsOpen O) (w_big : Pos)
+            (row : E n → (StressCoordinateModel n →L[ℝ] Out)) (frame : E n → (Out →L[ℝ] E (criticalDim n)))
+            (hRowSm : ContDiffOn ℝ ∞ row O) (hFrSm : ContDiffOn ℝ ∞ frame O)
+            (hRowJet : WeightedJetBound N_ord w_big O row R_row₂)
+            (hRowDerivJet : WeightedJetBound N_ord w_big O (fderiv ℝ row) R_row₂)
+            (hFrJet : WeightedJetBound N_ord w_big O frame 2)
+            (hInTube : ∀ x ∈ O, dist (stem, (row x, fderiv ℝ row x)) (nominal z_anc.val) ≤ r / 2)
+            (hInv : ∀ x ∈ O, ∃ R_inv : Out →L[ℝ] StressCoordinateModel n, (row x).comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row),
+            let colAt (sh : NativeMarkSource 96 cell.d) (α : ℝ) (x : E n) : StrongDual ℝ (StressCoordinateModel n) :=
+              let wx : Raw := (stem, (row x, fderiv ℝ row x))
+              let px := (wx, cell.sectionPoint wx + sh)
+              rawGroundColumn j₀ met (frame x) (row x) (α • src.chart (1, cell.angle px)) (cell.right px) (α • cell.hessian px)
+            (∃ W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n),
+              IsOpen W_j ∧ (K_shift ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
+              ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 cell.d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
+            ∀ sh ∈ K_shift, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col) := by
+  classical
+  intro Out met Stem Raw
+  let Idx := Σ (i : L) (side : Bool) (room : cbk.rooms i side), (cbk.template i side room).centers
+  let P_pred : Idx → ℝ → ℝ → Prop := fun idx C_osc B_raw_col =>
+    let i := idx.1; let side := idx.2.1; let room := idx.2.2.1; let k := idx.2.2.2
+    let T := cbk.template i side room
+    let cell := T.cell k
+    let src := T.source k.val
+    let K_shift : Set (NativeMarkSource 96 cell.d) :=
+      (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
+    let nominal : Stem → Raw := fun q =>
+      (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+           outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+    (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+      ∀ w : Raw, dist w (nominal z_anc.val) ≤ r / 2 →
+        (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
+        ∀ F_fr : Out →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
+        ∀ sh₁ ∈ K_shift, ∀ sh₂ ∈ K_shift, ∀ α₁ ∈ Icc (1 : ℝ) (1 + r / 2), ∀ α₂ ∈ Icc (1 : ℝ) (1 + r / 2),
+          let p₁ := (w, cell.sectionPoint w + sh₁)
+          let p₂ := (w, cell.sectionPoint w + sh₂)
+          ‖rawGroundColumn j₀ met F_fr w.2.1 (α₁ • src.chart (1, cell.angle p₁)) (cell.right p₁) (α₁ • cell.hessian p₁) -
+           rawGroundColumn j₀ met F_fr w.2.1 (α₂ • src.chart (1, cell.angle p₂)) (cell.right p₂) (α₂ • cell.hessian p₂)‖ ≤
+            C_osc * (dist sh₁ sh₂ + |α₁ - α₂|)) ∧
+    (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+      ∀ (stem : Stem) (O : Set (E n)) (opO : IsOpen O) (w_big : Pos)
+        (row : E n → (StressCoordinateModel n →L[ℝ] Out)) (frame : E n → (Out →L[ℝ] E (criticalDim n)))
+        (hRowSm : ContDiffOn ℝ ∞ row O) (hFrSm : ContDiffOn ℝ ∞ frame O)
+        (hRowJet : WeightedJetBound N_ord w_big O row R_row₂)
+        (hRowDerivJet : WeightedJetBound N_ord w_big O (fderiv ℝ row) R_row₂)
+        (hFrJet : WeightedJetBound N_ord w_big O frame 2)
+        (hInTube : ∀ x ∈ O, dist (stem, (row x, fderiv ℝ row x)) (nominal z_anc.val) ≤ r / 2)
+        (hInv : ∀ x ∈ O, ∃ R_inv : Out →L[ℝ] StressCoordinateModel n, (row x).comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row),
+        let colAt (sh : NativeMarkSource 96 cell.d) (α : ℝ) (x : E n) : StrongDual ℝ (StressCoordinateModel n) :=
+          let wx : Raw := (stem, (row x, fderiv ℝ row x))
+          let px := (wx, cell.sectionPoint wx + sh)
+          rawGroundColumn j₀ met (frame x) (row x) (α • src.chart (1, cell.angle px)) (cell.right px) (α • cell.hessian px)
+        (∃ W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n),
+          IsOpen W_j ∧ (K_shift ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
+          ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 cell.d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
+        ∀ sh ∈ K_shift, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+          ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col)
+  have hMono : ∀ idx a₁ a₂ b₁ b₂, 0 ≤ a₁ → 0 ≤ b₁ → a₁ ≤ a₂ → b₁ ≤ b₂ → P_pred idx a₁ b₁ → P_pred idx a₂ b₂ := by
+    intro idx a₁ a₂ b₁ b₂ _ hb₁ ha hb hP
+    refine ⟨fun z_anc hz w hw hinv F_fr hFr sh₁ hsh₁ sh₂ hsh₂ α₁ hα₁ α₂ hα₂ =>
+        (hP.1 z_anc hz w hw hinv F_fr hFr sh₁ hsh₁ sh₂ hsh₂ α₁ hα₁ α₂ hα₂).trans
+          (mul_le_mul_of_nonneg_right ha (add_nonneg dist_nonneg (abs_nonneg _))),
+      fun z_anc hz stem O opO w_big row frame hRowSm hFrSm hRowJet hRowDerivJet hFrJet hInTube hInv => ?_⟩
+    obtain ⟨hWj, hPt⟩ := hP.2 z_anc hz stem O opO w_big row frame hRowSm hFrSm
+      hRowJet hRowDerivJet hFrJet hInTube hInv
+    refine ⟨hWj, fun sh hsh α hα => ?_⟩
+    obtain ⟨hSm, hJb⟩ := hPt sh hsh α hα
+    exact ⟨hSm, hb₁.trans hb, fun j hj x hx => (hJb.2 j hj x hx).trans hb⟩
+  have hEach : ∀ idx : Idx, ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ P_pred idx a b := by
+    rintro ⟨i, side, room, k⟩
+    exact cell_halfRadius_groundStress_lip_and_jets (registeredStressCoordinateMetric_positive n)
+      (cbk.template i side room) (hsmoothShape i) (hsmoothJet i)
+      (fun _ d => nativeSamplingUnitBall_compact d) k I_row R_row₂ hI hR N_ord
+  obtain ⟨C_osc, B_raw_col, hco0, hbr0, hAll⟩ := finite_two_nonneg_bounds P_pred hMono hEach
+  exact ⟨C_osc, B_raw_col, hco0, hbr0, fun i side room k => hAll ⟨i, side, room, k⟩⟩
+
+end CbkGroundStressAggregation
+
+end CriticalEmbedding.Feedback.Neon2MainCbkAggregate
