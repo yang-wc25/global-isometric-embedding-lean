@@ -164,10 +164,10 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     have eq := identity (c,t) hc
     simpa only [tab,model,P.ordinaryMaterialBasis_center,P.varyingStressEquiv_self,
       LinearEquiv.apply_symm_apply,ht.1,ht.2.1,ht.2.2] using eq
-  · have bought : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
-      @Filter.Tendsto.eventually (ChartParam×T) ChartParam (𝓝 (c,time)) (𝓝 c) Prod.fst
-        (fun p => ∃ h : p∈P.rawSource,Surjective (MarkCmp p h imm))
-        (continuousAt_fst (x := (c,time))).tendsto onto
+  · have hfst : Filter.Tendsto (Prod.fst : ChartParam×T → ChartParam) (𝓝 (c,time)) (𝓝 c) :=
+      (continuousAt_fst (p := (c,time))).tendsto
+    have bought : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
+      Filter.Tendsto.eventually hfst (p := fun p : ChartParam => ∃ h : p∈P.rawSource,Surjective (MarkCmp p h imm)) onto
     have membership : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
         ∀ i,v y i∈rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (u y) := by
       filter_upwards [hnear,bought] with y props got
