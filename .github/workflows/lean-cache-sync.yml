@@ -1,201 +1,69 @@
-name: Neon incremental cache test
+name: Warm the Neon editor from the existing CI baseline
 on:
   workflow_dispatch:
-    inputs:
-      targets:
-        type: string
-        required: true
-      commit:
-        type: string
-        default: '96b7f701eee34350200a0801e45417fd17376220'
-      cold:
-        type: boolean
-        default: false
 permissions:
   contents: read
   actions: read
-
 jobs:
-  sync-cache:
+  editor:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 20
     steps:
-      - name: Check runner disk before restoring Lean caches
-        id: space
-        run: |
-          free_kib=$(df -Pk "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')
-          echo "NEON free_kib=$free_kib"
-          if [[ "$free_kib" =~ ^[0-9]+$ ]] && (( free_kib >= 45 * 1024 * 1024 )); then
-            echo "parallel=true" >> "$GITHUB_OUTPUT"
-            echo "NEON sufficient space; skipping tool removal"
-          else
-            echo "parallel=false" >> "$GITHUB_OUTPUT"
-            sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/share/swift || true
-            df -h /
-          fi
-
-      - name: Checkout cache tooling
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
-
-      - name: Bind-mount workspace at /content/repo for Colab-compatible Lake traces
-        run: |
-          sudo mkdir -p /content/repo
-          sudo mount --bind "$GITHUB_WORKSPACE" /content/repo
-          git config --global --add safe.directory /content/repo
-
-      - name: Cache elan Lean 4.35.0 toolchain
-        id: cache-elan
-        uses: actions/cache@v4
-        with:
-          path: ~/.elan
-          key: elan-v4.35.0-${{ hashFiles('lean-toolchain') }}
-
-      - name: Install elan if miss
-        if: steps.cache-elan.outputs.cache-hit != 'true'
-        run: |
-          TC="$(cat lean-toolchain | tr -d '[:space:]')"
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TC"
-          export PATH="$HOME/.elan/bin:$PATH"
-          elan toolchain install "$TC"
-          lean --version
-          lake --version
-
-      - name: Ensure elan on PATH
-        run: echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Cache .lake/packages (Mathlib + globalEmbedding)
-        id: cache-pkgs
-        uses: actions/cache@v4
-        with:
-          path: .lake/packages
-          key: lake-pkgs-v1-${{ hashFiles('lake-manifest.json') }}
-
-      - name: Fetch Mathlib cache & restore globalEmbedding build if miss
-        if: steps.cache-pkgs.outputs.cache-hit != 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        working-directory: /content/repo
-        run: |
-          lake exe cache get
-          sudo apt-get -qq update && sudo apt-get -qq install -y zstd
-          if python3 scripts/gh_lean_worker.py download-release --tag olean-cache-unified --asset ge_build_unified.tar.zst --out /tmp/ge_build_unified.tar.zst; then
-            tar -I 'zstd -d -T0' -xf /tmp/ge_build_unified.tar.zst -C /content/repo
-            rm -f /tmp/ge_build_unified.tar.zst
-            echo "Restored globalEmbedding .oleans: $(find .lake/packages/globalEmbedding/.lake/build -name '*.olean' | wc -l)"
-          else
-            GE_MODS=$(grep -rh --include='*.lean' '^import ' CriticalEmbedding CriticalEmbedding.lean | awk '{print $2}' | grep -vE '^(CriticalEmbedding|Mathlib|Lean|Std|Lake)(\.|$)' | sort -u | tr '\n' ' ')
-            if [ -n "$GE_MODS" ]; then
-              lake build $GE_MODS
-            fi
-          fi
-
-      - name: Restore latest CriticalEmbedding .lake/build
-        id: baseline
+      - uses: actions/checkout@v4
+      - name: Load main Lean artifacts
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: neon-pilot-compact-a1
+          key: ce-build-v1-f2acb68327036a4be65cda3ec7ddd2ad4ca84bde
           restore-keys: |
             ce-build-v1-
-
-      - name: Seed from unified Draft Release if cold
+          fail-on-cache-miss: true
+      - name: Filter for the active candidate and export editor-only files
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        working-directory: /content/repo
         run: |
-          CNT=$(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l || echo 0)
-          echo "Existing .olean count: $CNT"
-          if [ "$CNT" -lt 1000 ]; then
-            sudo apt-get -qq update && sudo apt-get -qq install -y zstd
-            python3 scripts/gh_lean_worker.py download-release --tag olean-cache-unified --asset ce_build_unified.tar.zst --out /tmp/ce_build_unified.tar.zst
-            tar -I 'zstd -d -T0' -xf /tmp/ce_build_unified.tar.zst -C /content/repo
-            rm -f /tmp/ce_build_unified.tar.zst
-            echo "After release restore .olean count: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
-          fi
-
-
-      - name: Omit per-module Lean setup scratch files from the project cache
-        working-directory: /content/repo
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          root = Path('.lake/build/ir')
-          files = [p for p in root.rglob('*.setup.json') if p.is_file() and not p.is_symlink()]
-          print('NEON transient files', len(files), 'bytes', sum(p.stat().st_size for p in files))
-          for p in files:
-              p.unlink()
-          PY
-
-      - name: Save isolated compact baseline
-        if: steps.baseline.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .lake/build
-          key: neon-pilot-compact-a1
-
-      - name: Sync one pinned target
-        working-directory: /content/repo
-        env:
-          SHA: ${{ inputs.commit }}
-          TARGET: ${{ inputs.targets }}
-        run: |
-          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
-          git fetch --no-tags --depth=1 origin "$SHA"
+          git fetch --no-tags --depth=1 origin 6f1be2b9a026778487628c877393ea00e3f2276b
           PYTHONPATH=scripts python3 - <<'PY'
-          import os, json
+          import json, os, shutil, subprocess
           from pathlib import Path
-          from gh_lean_worker import checkout_source_preserving_lake
-          from neon_bundle import plan,save_state
-          sha = os.environ["SHA"]
-          req = dict(targets=[os.environ["TARGET"]],files=[],overlays=[],axioms=[],allow_top=False)
-          spec = dict(commit_sha=sha,req=req)
-          keys = plan(spec)
-          assert keys
-          checkout_source_preserving_lake(Path.cwd(),sha)
-          Path("/tmp/spec.json").write_text(json.dumps(spec))
-          save_state(spec,keys)
-          print("NEON input",sha,len(keys))
+          import neon_restore as r
+          from neon_bundle import plan, module_files
+          candidate = '6f1be2b9a026778487628c877393ea00e3f2276b'
+          root = 'CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates'
+          keys = plan(dict(commit_sha=candidate,req=dict(targets=[root],files=[],overlays=[],allow_top=False)))
+          missing = set(json.loads(Path('editor-inputs.json').read_text()))
+          assert len(keys) > 2000 and missing <= keys.keys()
+          changed = set(subprocess.check_output(['git','diff','--name-only','HEAD',candidate,'--','CriticalEmbedding'],text=True).splitlines())
+          installed = set()
+          original = r.install
+          def track(archive, wanted):
+              hit = original(archive,wanted)
+              installed.update(hit)
+              return hit
+          r.install=track
+          r.restore(keys,root)
+          out = Path('editor')
+          seen = []
+          for name in sorted(missing):
+              stem = name.replace('.', '/')
+              files = dict(module_files(name))
+              if 'lib/lean/' + stem + '.olean' not in files:
+                  continue
+              if stem + '.lean' in changed and name not in installed:
+                  continue
+              for rel, src in files.items():
+                  if not rel.startswith("lib/lean/"):
+                      continue
+                  dest = out / rel
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copyfile(src,dest)
+              seen.append(name)
+          print("Editor only:",len(seen),"of",len(missing),"available. Still missing:",sorted(missing-set(seen)))
+          (out/'index.json').write_text(json.dumps(dict(source=candidate,modules={n:keys[n]for n in seen})))
           PY
-
-      - name: Reuse compatible modules
-        if: inputs.cold != true
-        working-directory: /content/repo
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/neon_restore.py
-
-      - name: Measure Lake without publishing proof receipts
-        working-directory: /content/repo
-        env:
-          TARGET: ${{ inputs.targets }}
-        run: |
-          set -eo pipefail
-          start=$SECONDS
-          lake build "$TARGET" > /tmp/bench.log 2>&1 || { tail -80 /tmp/bench.log; exit 1; }
-          echo "NEON bench $TARGET seconds=$((SECONDS-start))"
-          grep -E '(Built|Building) CriticalEmbedding\.' /tmp/bench.log | tail -80 || true
-          tail -2 /tmp/bench.log
-          if grep -Eq "declaration uses .sorry.|sorryAx" /tmp/bench.log; then exit 1; fi
-
-      - name: Package newly built Lean modules
-        id: neon_pack
-        continue-on-error: true
-        working-directory: /content/repo
-        run: python3 scripts/neon_bundle.py
-
-      - name: Publish immutable Neon delta
-        if: steps.neon_pack.outputs.packed == 'true'
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: neon-lean435-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/neon-v1/publish
-          if-no-files-found: error
-          retention-days: 3
-          compression-level: 3
-
-      - name: Unmount /content/repo cleanly
-        if: always()
-        run: sudo umount -l /content/repo || true
+          name: neon-editor-6f1be2b9a
+          path: editor
+          retention-days: 1
+          compression-level: 2

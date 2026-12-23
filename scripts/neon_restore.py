@@ -9,7 +9,6 @@ import os
 from pathlib import Path
 import re
 import shutil
-import sys
 import tempfile
 import time
 import urllib.request
@@ -18,7 +17,9 @@ import zipfile
 from neon_bundle import MAX_BYTES, PREFIX, ROOT, SUFFIX, module_files, plan, save_state
 
 PILOT = "codex/neon-cache-pilot"
-SEED = "1839b8c6ec9618a23addf1371c970b27269ad187"
+# Only the two reviewed, read-only seed workflows can prime the new layer.
+SEEDS = {"1839b8c6ec9618a23addf1371c970b27269ad187",
+         "dfdcb56d3cc618156de8abc77da390dc84da4856"}
 VERIFY = ".github/workflows/lean-verify.yml"
 BENCH = ".github/workflows/lean-cache-sync.yml"
 MAX_DOWNLOAD = 384 * 1024 * 1024
@@ -34,9 +35,9 @@ def trusted(run, ref):
             or run.get("conclusion") != "success"):
         return False
     if run["path"] == BENCH and run["head_branch"] == PILOT:
-        return run["head_sha"] == SEED
-    return (run["path"] == VERIFY and run["head_branch"] == ref
-            and ref in {"main", "codex/neon-shared-cache"})
+        return run["head_sha"] in SEEDS and ref in {"main", "codex/neon-shared-cache", PILOT}
+    return (run["path"] == VERIFY and run["head_branch"] == "main"
+            and ref in {"main", "codex/neon-shared-cache", PILOT})
 
 
 def request(path):
@@ -53,7 +54,6 @@ def api(path):
 
 
 def select(entries, keys):
-    hints = {key[:10] for key in keys.values()}
     ordered = sorted(entries, key=lambda a: a["id"], reverse=True)
     for art in ordered:
         if art.get("expired") or not art["name"].startswith(PREFIX):
@@ -61,7 +61,7 @@ def select(entries, keys):
         prefix = art["name"][len(PREFIX):].split("-")
         if len(prefix) < 2 or not all(x.isdecimal() for x in prefix[:2]):
             continue
-        if len(prefix) > 2 and "all" not in prefix[2:] and hints.isdisjoint(prefix[2:]):
+        if len(prefix) > 2 and "all" not in prefix[2:] and not any(key[:10] in prefix[2:] for key in keys.values()):
             continue
         if int(prefix[0]) != art["workflow_run"]["id"]:
             continue
@@ -142,16 +142,18 @@ def restore(keys, target):
         return
     entries = api("artifacts?per_page=100")["artifacts"]
     limit = time.monotonic() + 90
-    used = downloaded = total = 0
+    attempts = used = downloaded = total = 0
     for art in select(entries, wanted):
-        if used >= MAX_ARCHIVES or time.monotonic() >= limit:
+        if not wanted or attempts >= 20 or used >= MAX_ARCHIVES or time.monotonic() >= limit:
             break
         size = art["size_in_bytes"]
         if downloaded + size > MAX_DOWNLOAD:
             continue
         try:
+            attempts += 1
             run = api("runs/" + str(art["workflow_run"]["id"]))
-            if not trusted(run, os.environ["GITHUB_REF_NAME"]):
+            if (run["head_sha"] != art["workflow_run"]["head_sha"]
+                    or not trusted(run, os.environ["GITHUB_REF_NAME"])):
                 continue
             used += 1
             downloaded += size
