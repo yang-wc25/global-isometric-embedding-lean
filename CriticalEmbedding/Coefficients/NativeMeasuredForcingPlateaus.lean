@@ -314,7 +314,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -324,7 +324,7 @@ local notation "nominalJet" b₀:arg c:arg =>
     (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -402,20 +402,20 @@ theorem reached_spatial_row_pair_at_length (basis₀ : Basis (Fin n) ℝ Model)
         (hh:=hh) (place:=place) (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors)
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
-      ∀ (w₁:Scale),(w₁:ℝ)≤1 → (w₁:ℝ)≤β → ∀ (y:Model) (d₀:ℝ),0<d₀ → d₀≤(w₁:ℝ) →
+      ∀ (w₁:FiniteInstallationFamily.Scale),(w₁:ℝ)≤1 → (w₁:ℝ)≤β → ∀ (y:Model) (d₀:ℝ),0<d₀ → d₀≤(w₁:ℝ) →
       ∀ (N:NormalMeanChart Fibre qFrame Fbar e σ),Metric.closedBall y d₀⊆N.domain∩V →
       AffineMeasuredShapeChart tensor Fbar e σ y actual N →
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric m₁ K (field y) →
       ∀ tol:ℝ,
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
       let R := ∑ k:Fin qFrame, ‖materialRowInsertion tensor k‖*
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       let Rrow := (1+((m₁:ℝ)+1)*((tol+Kfast+R)*K))*R
-      ∀ η:ℝ,0<η → ∀ t:Scale,(t:ℝ)≤d₀ → (t:ℝ)≤w₁ →
+      ∀ η:ℝ,0<η → ∀ t:FiniteInstallationFamily.Scale,(t:ℝ)≤d₀ → (t:ℝ)≤w₁ →
         (t:ℝ)*(1+Rrow/(w₁:ℝ))≤η*(w₁:ℝ) →
         let Rjoint := tol+max Kvalue Kfast+η
         (∀ x∈Metric.closedBall y (t:ℝ),‖N.row x-N.row y‖≤η ∧
@@ -511,7 +511,7 @@ theorem reached_normal_row_on_purchased_subball (basis₀ : Basis (Fin n) ℝ Mo
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric m₁ K (field y) →
       ∀ tol:ℝ,
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (η d₀:ℝ),0<η → 0<d₀ →
@@ -540,7 +540,7 @@ theorem reached_normal_row_on_purchased_subball (basis₀ : Basis (Fin n) ℝ Mo
     have ampl := state.positive
     have size := state.width_pos
     positivity
-  let w₁ : Scale := ⟨min 1 β,lt_min zero_lt_one βpos⟩
+  let w₁ : FiniteInstallationFamily.Scale := ⟨min 1 β,lt_min zero_lt_one βpos⟩
   have unit : (w₁:ℝ)≤1 := min_le_left _ _
   have fit : (w₁:ℝ)≤β := min_le_right _ _
   have opV : IsOpen V := Metric.isOpen_ball.preimage
@@ -613,7 +613,7 @@ theorem reached_normal_forcing_price_on_subball
       N.forcing=ᶠ[𝓝 y] read ∘ source → ∀ d₀>0,∃ radius>0,radius≤d₀ ∧
       Metric.closedBall y radius⊆N.domain∩V ∧
       (∀ z∈Metric.closedBall y radius,N.forcing=ᶠ[𝓝 z] read ∘ source) ∧
-      ∀ (v:Scale),(v:ℝ)≤β → ∀ J≤(blocks.block (stage+1)).grade,
+      ∀ (v:FiniteInstallationFamily.Scale),(v:ℝ)≤β → ∀ J≤(blocks.block (stage+1)).grade,
         WeightedJetBound J v (Metric.closedBall y radius) source gain ∧
         WeightedJetBound J v (Metric.closedBall y radius) N.forcing (‖read‖*gain) := by
   intro i native e β σ Fn Din pair Fbar w₀ V source read gain N y atN atV forcing d₀ hd₀
@@ -685,7 +685,7 @@ theorem finite_material_part_weight_scale {I:Type*} [Fintype I]
     (sub:∀ i,tsupport (P i:M→ℝ)⊆(es i).source∩(es i) ⁻¹' Metric.ball (c i) (r i/2))
     (inside:∀ i,Metric.closedBall (c i) (r i)⊆(es i).target∩A i) (J:ℕ) :
     let part:=fun i=>materialChartPart (es i) (P i)
-    ∃ δ>0,∀ (v:Scale),(v:ℝ)≤δ →
+    ∃ δ>0,∀ (v:FiniteInstallationFamily.Scale),(v:ℝ)≤δ →
       ∀ i,WeightedJetBound J v (univ:Set Model) (part i) 1 ∧
         EqOn (part i) ((P i:M→ℝ) ∘ ((es i).symm:Model→M)) (es i).target := by
   intro part
@@ -725,9 +725,9 @@ theorem original_mean_reader_at_reached_row (basis₀ : Basis (Fin n) ℝ Model)
     (bought:∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) tensor g
       (originalCutoffBody atlas chart i) qFrame metric order δ₁ K) :
-    ∀ (trm:Scale) (a:M),let i:=rooms.chart a
+    ∀ (trm:FiniteInstallationFamily.Scale) (a:M),let i:=rooms.chart a
       ∀ center y:Model,let point:=center+(trm:ℝ) • y
-      point∈roomBase a → ∀ F:Fibre→L[ℝ]ObsOut,‖F-originalModel₀ trm i a center y‖≤δ₁ →
+      point∈roomBase a → ∀ F:Fibre→L[ℝ]ObsOut,‖F-(originalModel₀ trm i a center) y‖≤δ₁ →
         FullMetricRowJetPrice metric order K F ∧ FullMeanReaderJetPrice metric order K F := by
   intro trm a i center y point inner F «near»
   have cut : tsupport (atlas.cutoff i)⊆(extChartAt IM (chart i)).target := by
@@ -742,7 +742,7 @@ theorem original_mean_reader_at_reached_row (basis₀ : Basis (Fin n) ℝ Model)
   have source:=originalCutoffBody_source atlas chart i cut
   let p:=((extChartAt IM (chart i)) x,angleMark trm x,realPhase x)
   let carrier:=completeObservationMap names (Nrm x) (seeds.basis a x)
-  have zero : originalModel₀ trm i a center y=carrier.comp (nominalShape basis₀ (chart i) p) :=
+  have zero : (originalModel₀ trm i a center) y=carrier.comp ((nominalShape basis₀ (chart i)) p) :=
     (original_polar_frozen_packet (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
       (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=trm)
@@ -753,7 +753,7 @@ theorem original_mean_reader_at_reached_row (basis₀ : Basis (Fin n) ℝ Model)
     (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q) (bounded:=fun h x=>(fields.2.1 h x).2)
     (c:=chart i) (j:=tensor) g (originalCutoffBody atlas chart i) source rawSmooth solve.2.1
     metric order δ₁ K (bought i) x mx (source mx) trm names (seeds.basis a x) F
-  change ‖F-carrier.comp (nominalShape basis₀ (chart i) p)‖≤δ₁
+  change ‖F-carrier.comp ((nominalShape basis₀ (chart i)) p)‖≤δ₁
   rwa [←zero]
 
 open GlobalEmbedding.Offline in
@@ -812,7 +812,7 @@ theorem reached_partitioned_mean_forcing_price (basis₀ : Basis (Fin n) ℝ Mod
       N.metric=(fun _=>metric) →
       N.forcing=ᶠ[𝓝 y] integerFeedbackStressRead tensor ∘ chartTensorField e pair.2.val →
       ∀ tol:ℝ,
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (η d₀:ℝ),0<η → 0<d₀ → η+tol≤δ₁ →
@@ -828,7 +828,7 @@ theorem reached_partitioned_mean_forcing_price (basis₀ : Basis (Fin n) ℝ Mod
       let H:=1+((d₁:ℝ)+1)*(tol+Kvalue+η)
       let fee:=cost*(2^d₁+K*(d₁.factorial:ℝ)*(2+H)^d₁)
       ∃ δloc>0,δloc≤d₀ ∧ δloc≤β ∧ Metric.closedBall y δloc⊆N.domain ∧
-        ∀ (v:Scale),(v:ℝ)≤δloc → ∀ ξ∈Metric.closedBall y (v:ℝ),∀ k≤d₁,
+        ∀ (v:FiniteInstallationFamily.Scale),(v:ℝ)≤δloc → ∀ ξ∈Metric.closedBall y (v:ℝ),∀ k≤d₁,
           (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun z=>part z • fullRowDemand ((N.metric) z) (N.row z) (N.forcing z)) ξ‖≤fee ∧
           (v:ℝ)^k*‖iteratedFDeriv ℝ k (fun z=>part z • fullKernelDemand ((N.metric) z) (N.row z) (N.forcing z)) ξ‖≤fee := by
   intro m₁
@@ -1137,7 +1137,7 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
@@ -1313,7 +1313,7 @@ theorem reached_forcing_plateau_at_source_order_with_motion (basis₀ : Basis (F
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
@@ -1397,7 +1397,7 @@ theorem reached_forcing_plateau_at_source_order (basis₀ : Basis (Fin n) ℝ Mo
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),

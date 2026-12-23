@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
 import CriticalEmbedding.Coefficients.NativeMeasuredNormalFrames
 
 /-! Modular slice `NativeMeasuredProjectionPrices` extracted from `NativeMeasuredSmoothedShape.lean`. -/
@@ -314,7 +315,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -324,7 +325,7 @@ local notation "nominalJet" b₀:arg c:arg =>
     (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -414,7 +415,7 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
     have bound:=lower z hz (u-v)
     rw [map_sub,eq,sub_self,norm_zero] at bound
     exact (not_lt_of_ge bound) (mul_pos hα (norm_pos_iff.mpr (sub_ne_zero.mpr ne)))
-  let one:Scale:=⟨1,zero_lt_one⟩
+  let one:FiniteInstallationFamily.Scale:=⟨1,zero_lt_one⟩
   have slopes:WeightedJetBound 1 one O (fderiv ℝ f₁) B₀:=by
     refine ⟨hB,?_⟩
     intro k hk z hz
@@ -568,7 +569,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -620,7 +621,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
     change α₀*‖u-v‖≤‖fderiv ℝ f₁ z (u-v)‖ at bound
     rw [map_sub,eq,sub_self,norm_zero] at bound
     exact (not_lt_of_ge bound) (mul_pos hα (norm_pos_iff.mpr (sub_ne_zero.mpr ne)))
-  let one : Scale := ⟨1,zero_lt_one⟩
+  let one : FiniteInstallationFamily.Scale := ⟨1,zero_lt_one⟩
   have slopes : WeightedJetBound 1 one O (fderiv ℝ f₁) P :=
     ⟨hP,fun k hk z hz=>by simpa only [one,one_pow,one_mul] using lowJets k (by omega) z hz⟩
   have curves (k:ℕ) (hk:k≤1) (z:Model) (hz:z∈O) :
@@ -772,7 +773,7 @@ theorem reached_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Model)
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -865,21 +866,7 @@ def PaidMaterialGrades.fixedFlight (n : ℕ) : PaidMaterialGrades n where
     dsimp only [J]
     omega
 
-/-- The displacement test accepts the quantitative interpolation interval;
-the original two-band test remains available with its original loss. -/
-def materialWindowLoss {n stage : ℕ} (interpolation : Bool)
-    (par : PhysicalFeedbackParameters n stage) (band loss : ℝ) : Prop :=
-  if interpolation then sampledFeedbackBand true par (band-2*par.β-2*loss)
-  else loss≤2*par.η
 
-theorem materialWindowLoss.band {n stage : ℕ} {interpolation : Bool}
-    (par : PhysicalFeedbackParameters n stage) {band loss : ℝ}
-    (choice : band=blockExponent stage ∨ band=blockExponent stage+2*par.β)
-    (paid : materialWindowLoss interpolation par band loss) :
-    sampledFeedbackBand true par (band-2*par.β-2*loss) := by
-  cases interpolation with
-  | false => exact gaussian_flight_exponent par choice paid
-  | true => exact paid
 
 include hh rawSmooth in
 /-- The initial-normal receipt and the same affine frame yield the uniform
@@ -941,7 +928,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -1153,7 +1140,7 @@ theorem reached_mtj_frame_on_sampled_band (flight : Bool := true) (basis₀ : Ba
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -1235,7 +1222,7 @@ theorem reached_mtj_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Mode
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -1311,7 +1298,7 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric d₁ K (field y) →
       ∀ tol:ℝ,
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
@@ -1399,7 +1386,7 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric m₁ K (field y) →
       ∀ tol:ℝ,
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
@@ -1407,13 +1394,13 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       let Rrow := (1+((m₁:ℝ)+1)*((tol+Kfast+R)*K))*R
       ‖fderiv ℝ N.row y‖≤tol+Kfast ∧ WeightedJetBound m₁ v S N.row Rrow ∧
-        (∀ t:Scale,(t:ℝ)≤v → WeightedJetBound J t S N.row Rrow ∧
+        (∀ t:FiniteInstallationFamily.Scale,(t:ℝ)≤v → WeightedJetBound J t S N.row Rrow ∧
           WeightedJetBound J t S (fderiv ℝ N.row) (Rrow/(v:ℝ)) ∧
           ∀ k≤J,∀ x∈S,(t:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ N.row) x‖≤
             ((t:ℝ)/(v:ℝ))^k*(Rrow/(v:ℝ))) ∧
         ∀ d₀:ℝ,0<d₀ → Metric.closedBall y d₀⊆S∩N.domain → ∀ η:ℝ,0<η → 1≤J →
           let δloc := min d₀ (min (v:ℝ) (η*(v:ℝ)/(1+Rrow/(v:ℝ))))
-          0<δloc ∧ ∀ t:Scale,(t:ℝ)≤δloc →
+          0<δloc ∧ ∀ t:FiniteInstallationFamily.Scale,(t:ℝ)≤δloc →
             (∀ x∈Metric.closedBall y (t:ℝ),‖fderiv ℝ N.row x-fderiv ℝ N.row y‖≤η) ∧
             WeightedJetBound J t (Metric.closedBall y (t:ℝ)) (fderiv ℝ N.row) (tol+Kfast+η) := by
   intro m₁ P

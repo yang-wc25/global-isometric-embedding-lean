@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredNormalCover
+import CriticalEmbedding.Coefficients.NativeMeasuredNormalBoxes
 
 /-! Modular slice `NativeMeasuredFixedHaarColumns` extracted from `NativeMeasuredSmoothedShape.lean`. -/
 
