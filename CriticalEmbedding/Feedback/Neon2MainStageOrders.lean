@@ -335,10 +335,11 @@ theorem mkStageATwoBandOrders_exponents (n stage dv : ℕ) (c_exp : Pos)
       exact (le_max_left _ _).trans (le_max_right _ _)
     have hc : num0 / (e / 640) ≤ (Nat.ceil (num0 / (e / 640)) : ℝ) := Nat.le_ceil _
     have h1 : num0 ≤ (Nat.ceil (num0 / (e / 640)) : ℝ) * (e / 640) := (div_le_iff₀ hE640).mp hc
+    have h1' : 4 + ((ord.S_ord_0 + n : ℕ) : ℝ) * (β / 2) ≤
+        (Nat.ceil (num0 / (e / 640)) : ℝ) * (e / 640) := h1
     have hGeR : (Nat.ceil (num0 / (e / 640)) : ℝ) + 2 ≤ (ord.Q_ord_0 : ℝ) := by exact_mod_cast hGe
-    push_cast at h1 ⊢
-    dsimp only [num0] at h1
-    nlinarith only [h1, hGeR, hE640]
+    push_cast at h1' ⊢
+    nlinarith only [h1', hGeR, hE640]
   have hS1 : (2 : ℝ) < (ord.S_ord_1 : ℝ) * (β / 2) := by
     have hc : (5 : ℝ) / β ≤ (Nat.ceil ((5 : ℝ) / β) : ℝ) := Nat.le_ceil _
     have h1 : (5 : ℝ) ≤ (Nat.ceil ((5 : ℝ) / β) : ℝ) * β := (div_le_iff₀ hβ).mp hc
@@ -530,9 +531,11 @@ theorem exists_uniform_window_tensorSection_overlap_weightedJetBound
       rw [hTy]; rfl
     rw [(hZeroC.iteratedFDeriv ℝ j).eq_of_nhds]
     rcases eq_or_ne j 0 with rfl | hj0
-    · simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero]
-      rw [norm_zero]
-      exact mul_nonneg (zero_le_one.trans hCov1) hL.1
+    · calc
+        (δ : ℝ) ^ 0 * ‖iteratedFDeriv ℝ 0 (fun _ : X => (0 : ChartForm X)) z‖
+            = ‖(0 : ChartForm X)‖ := by rw [pow_zero, one_mul, norm_iteratedFDeriv_zero]
+        _ = 0 := norm_zero
+        _ ≤ C_ov * L_jet := mul_nonneg (zero_le_one.trans hCov1) hL.1
     · rw [iteratedFDeriv_const_of_ne hj0, Pi.zero_apply, norm_zero, mul_zero]
       exact mul_nonneg (zero_le_one.trans hCov1) hL.1
 
