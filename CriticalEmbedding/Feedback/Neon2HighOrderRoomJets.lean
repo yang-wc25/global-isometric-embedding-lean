@@ -1,4 +1,6 @@
-import CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourthBridge
+import CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
+import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
+import CriticalEmbedding.Feedback.Neon2CoarseFourthJet
 
 /-!
 # Arbitrary-Order Room Geometry, First-Array Row/Frame Jets, and Template/Gaussian Jets
@@ -62,11 +64,9 @@ open CriticalEmbedding.Installation.FirstJetClass
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
 open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 open CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
-open CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth
 
 universe u v
 

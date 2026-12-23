@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierSource
+import CriticalEmbedding.Feedback.Neon2TwoPartitionWidePhase
 
 noncomputable section
 
@@ -49,7 +49,6 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup

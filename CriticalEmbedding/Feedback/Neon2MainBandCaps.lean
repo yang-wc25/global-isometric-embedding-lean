@@ -1,5 +1,6 @@
+import CriticalEmbedding.Feedback.Neon2MainBandExecution
+import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 import CriticalEmbedding.Feedback.Neon2MainStageOrders
-import CriticalEmbedding.Feedback.Neon2MainBandBridge
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 
 /-!
@@ -65,7 +66,6 @@ open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2MainBandExecution
-open CriticalEmbedding.Feedback.Neon2MainBandBridge
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL

@@ -57,7 +57,6 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
 open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 
 universe u v

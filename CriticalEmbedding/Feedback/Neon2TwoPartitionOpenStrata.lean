@@ -1,5 +1,5 @@
-import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
-import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2TwoPartitionWidePhase
 
 /-!
 # Two-Partition Sub-Ball Quadrature & Open-Strata Joint-LLL Bridge

@@ -1,6 +1,6 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
 import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 import CriticalEmbedding.Feedback.Neon2MainDrivenStages
-import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 /-!
 # Radial-Room Trace to `SlotInverseConditioning` & `KeySlotConditioningWitness` Bridge (`Neon2MainSlotConditioningTrace`)

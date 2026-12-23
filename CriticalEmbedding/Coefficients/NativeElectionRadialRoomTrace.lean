@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeElectionRegisteredPairs
+import CriticalEmbedding.Coefficients.NativeElectionAnchorPrices
 
 /-! Modular slice `NativeElectionRadialRoomTrace` extracted from `NativeSmoothedShapeElection.lean`. -/
 

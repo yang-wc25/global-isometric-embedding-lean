@@ -1,4 +1,7 @@
-import CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
+import CriticalEmbedding.Coefficients.NativeElectionFixedFlightInstallation
+import CriticalEmbedding.Reference.C1Realization
+import CriticalEmbedding.Feedback.RecordedPacketContinuation
+import CriticalEmbedding.Endpoint.ManifoldCases
 
 /-!
 # Unconditional Stage-0 Calibrated Gaussian Primary, Mean & Receiver Bridge
@@ -60,7 +63,6 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
 
 universe u v
 

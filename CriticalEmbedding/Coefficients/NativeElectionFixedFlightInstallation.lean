@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeElectionRegisteredPairs
 import CriticalEmbedding.Coefficients.NativeElectionDensityWindows
 
 /-! Modular slice `NativeElectionFixedFlightInstallation` extracted from `NativeSmoothedShapeElection.lean`. -/

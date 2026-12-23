@@ -1,7 +1,8 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
+import CriticalEmbedding.Feedback.Neon2MainDrivenStages
 import CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-import CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
-import CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 /-!
 # Trace-to-SubBall Resonance Gap & Open-Strata Pushforward (`Neon2MainTransportSubBall`)
@@ -65,7 +66,6 @@ open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)

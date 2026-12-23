@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredQuarticStageWindows
 import CriticalEmbedding.Coefficients.NativeElectionReachedDensities
 
 /-! Modular slice `NativeElectionDensityWindows` extracted from `NativeSmoothedShapeElection.lean`. -/

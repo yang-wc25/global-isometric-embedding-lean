@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2MainBandBridge
 import CriticalEmbedding.Feedback.Neon2MainBandCaps
 
 noncomputable section

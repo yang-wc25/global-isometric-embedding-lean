@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredTerminalRun
+import CriticalEmbedding.Coefficients.NativeMeasuredSignedNodes
 
 /-! Modular slice `NativeMeasuredNormalCalibration` extracted from `NativeMeasuredSmoothedShape.lean`. -/
 

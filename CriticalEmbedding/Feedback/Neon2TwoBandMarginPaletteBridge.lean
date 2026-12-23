@@ -1,5 +1,8 @@
+import CriticalEmbedding.Coefficients.NativeElectionDensityWindows
+import CriticalEmbedding.Reference.C1Realization
+import CriticalEmbedding.Feedback.RecordedPacketContinuation
+import CriticalEmbedding.Endpoint.ManifoldCases
 import CriticalEmbedding.Feedback.Neon2PrimaryMarginAndSplitGlue
-import CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 import CriticalEmbedding.Convergence.PhysicalPrimaryPaletteCounts
 
 /-!
@@ -79,8 +82,6 @@ open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2PrimarySplitGlue
-open CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
-open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 
 universe u v
 
