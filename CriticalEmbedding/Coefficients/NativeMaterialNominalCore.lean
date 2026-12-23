@@ -304,7 +304,9 @@ private theorem nominal_core_kernel_zero
   refine Exists.elim hpen.2 fun lift hlift => ?_
   have eqv : (lift moved).val = originalChartTensorEquiv j hx σ₀ :=
     (hlift.1 moved).trans (congrArg (originalChartTensorEquiv j hx) (P.heldTensor_eq_native_at_mark b (parameter,u) hp imm moved))
-  exact ((ContinuousLinearMap.congr_fun named (T σ₀)).trans (congrArg shape eqv.symm)).trans (lift moved).property
+  have hzero : shape (lift moved).val = 0 := (lift moved).property
+  exact (congrArg (fun S : Fibre →L[ℝ] CriticalEmbedding.E h => S (T σ₀)) named).trans
+    ((congrArg shape eqv.symm).trans hzero)
 
 /-- The signed point on the nominal full jet is purchased on the original
 Gaussian core. All four contraction matrices are literally the elected
