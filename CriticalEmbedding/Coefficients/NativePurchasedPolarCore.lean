@@ -235,15 +235,18 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
         physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x) :=
       congrArg (physicalPulseCoordinate (materialPulseInterval 4).2.1)
         (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
-    have hfn : ∀ (p₁ p₂ : M → Pulse), p₁ x = p₂ x →
+    have hfn : ∀ (t₁ t₂ : Pulse), t₁ = t₂ →
         SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
-          spray (materialRawDecode q) p₁ l x =
+          spray (materialRawDecode q) (fun _ => t₁) l x =
         SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
-          spray (materialRawDecode q) p₂ l x := by
-      intro p₁ p₂ hp
-      unfold SliceCoordinates.electedSliceColumn
-      rw [hp]
-    exact hfn _ _ hpt
+          spray (materialRawDecode q) (fun _ => t₂) l x := by
+      rintro _ _ rfl
+      rfl
+    have hbeta :
+        SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B
+          spray (materialRawDecode q) (fun _ => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x)) l x =
+        cols l x := rfl
+    exact (hfn _ _ hpt).trans hbeta
   have sameHeld :
       (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε (sprayMark orderₚ (groupedUnitMark mark))).toLinearMap=held := by
     change nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε
@@ -269,8 +272,6 @@ private theorem fundedCarriedMainPacket_eq_carriedMainPacket
     fundedCarriedMainPacket T data L receive = carriedMainPacket T data L receive := by
   unfold fundedCarriedMainPacket carriedMainPacket
   congr 1
-  funext x
-  exact LinearIsometry.ext fun _ => rfl
 
 variable (selectedSeeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names)

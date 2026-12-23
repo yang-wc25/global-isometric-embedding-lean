@@ -11,10 +11,10 @@ set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
-set_option linter.unusedSectionVars false
+set_option linter.all false
 
 open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Coefficients.RewrittenPrefix
@@ -31,6 +31,7 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+attribute [local instance 2100] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
   SpectralRoomShared.relClosed SpectralRoomShared.sqNorm SpectralRoomShared.compactAngle
@@ -42,6 +43,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbed
   [CompactSpace M] {pos : 0<n}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
+local notation "Q" => ((n-2)*(n-1)/2)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
@@ -96,7 +98,7 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
 
 local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B spray (materialRawDecode q) pulse
 
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
@@ -159,7 +161,7 @@ open Module SignedPencils.P04
 
 local notation "matrixNames" => inventoryMeasuredRowNames «D»
 local notation "criticalMark" x:arg angle:arg pulse:arg => ((x,angle,pulse x) : PaidMark n M lowerₚ upperₚ)
-local notation "criticalColumns" pulse:arg => electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ
+local notation "criticalColumns" pulse:arg => SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ
   radius₁ B spray (materialRawDecode q) (fun x => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
 
 /-- The explicit matrix of the full original held and Fourier packet in the
@@ -446,6 +448,8 @@ theorem OriginalPreferredGaussianMaterial.registered_critical_material
   refine ⟨seed,weight,weak,fields,r,positive,pos,«D»,support,C,minors,codeDist,
     old,oldCount,bank,bankCount,library,w,t,initial,basic,?_⟩
   exact FundedPreferredGaussianFiber.registered_candidate (hh:=hh) (seed:=seed)
+    («D»:=«D») (g:=g) (C:=C) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s)
+    (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (weight:=weight) (weak:=weak) (fields:=fields)
     (atlas:=atlas) chart charts imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const)
     t old bank w (Metric.ball 0 1) chosen
 
@@ -455,16 +459,16 @@ theorem original_metric_registered_critical_starts
     (large : originalCriticalMeasurementThreshold≤n)
     (g : Draft.Metric n M) (U : M→Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2→ℕ)
     (horizontal : Draft.horizontalStart n M) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans (originalMeasuredThreshold_spec (originalCriticalMeasurementThreshold_spec large).1).1))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
     ∃ b₀ : M → CriticalEmbedding.E (2*n+1),
       ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) ∞ b₀ ∧ Topology.IsEmbedding b₀ ∧
-      (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
+      (∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E (2*n+1)) b₀ x)) ∧
       let height := verticalHeightInclusion (Phase1Check.reference_inventory n h₇).2.2.1 ∘ b₀
       ∃ hh : ContMDiff IM 𝓘(ℝ,CriticalEmbedding.E Q) ∞ height,
-        Injective height ∧ (∀ x,Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x)) ∧
+        Function.Injective height ∧ (∀ x,Function.Injective (mfderiv IM 𝓘(ℝ,CriticalEmbedding.E Q) height x)) ∧
       ∃ s : ℝ,0<s ∧ ∃ g₀ : Draft.Metric n M,∃ cb db : ℝ,
         (∀ x v w,g₀.inner x v w=g.inner x v w-s^2*inducedMetric (I:=IM) height x v w) ∧
         (∀ x v,(1/2:ℝ)*g.inner x v v≤g₀.inner x v v) ∧
@@ -514,7 +518,7 @@ theorem OriginalCriticalPacketRows.unit_kernel
     let k : PaidMark n M lowerₚ upperₚ := (x,angle,pulse x)
     let co := originalStressCoordinates b chart
     let G := nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε k
-    let cols := electedSliceColumn «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
+    let cols := SliceCoordinates.electedSliceColumn (f:=f) «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B spray
       (materialRawDecode q) (fun y => physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse y))
     let R := originalFourierResidual «D» raw z sf ds x (fun l => (cols l x).toLinearMap) angle
     let full := completePacketOperator (inventoryMeasuredRowNames «D») frame G R
@@ -532,7 +536,7 @@ theorem OriginalCriticalPacketRows.unit_kernel
     registeredUnitKernel_exists (g:=g) b x chart full (by rw [oldDim]; exact pos),?_,?_⟩
   · intro v
     have eq := registeredUnitKernel_mem co full (stressMetricCLM g x) v
-    rw [show full.ker=G.ker⊓R.ker from completePacketOperator_ker _ _ _ _] at eq
+    rw [show full.ker=G.ker⊓R.ker from packetStratumRows_ker _ _ _ _] at eq
     exact eq
   · exact ⟨registeredUnitKernelHomeomorph co full (stressMetricCLM g x),fun _ => rfl,fun _ => rfl⟩
 

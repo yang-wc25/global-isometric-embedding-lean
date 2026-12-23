@@ -6,8 +6,8 @@ set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
 set_option linter.unusedSectionVars false
 
@@ -77,9 +77,10 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy
 
 section ReachedTime
 
-open _root_.CriticalEmbedding.Endpoint Convergence NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
+open _root_.CriticalEmbedding.Endpoint Convergence Convergence.Smoothing SliceCoordinates NewBatch01 NewBatch06 NewBatch09 Correction.IntegerCarriers Reference
 open Installation.NativeAccelerationJets Installation.TerminalShapeBudget Installation.TerminalMetricBudget
-open Installation.FiniteInstallationFamily CriticalEmbedding.ThirdBatch06
+open Installation.FiniteInstallationFamily hiding Scale
+open CriticalEmbedding.ThirdBatch06
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype SpectralRoomShared.formAddGroup
 
 variable (seed : UnitReferenceSeed (E := CriticalEmbedding.E n) f)
@@ -149,7 +150,7 @@ local notation "target₀" => upperSiteLabel (p := «D».beforePulse+1) (d := si
 local notation "fraction" => fun i : Fin «D».beforePulse => donorFraction σ target₀ i.castSucc
 
 local notation "carried" => recipeCarriedAxes graph₀ S endState endCarry
-local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*data₁.pulsePhase x)
+local notation "pulseVector" => fun x => pulseK data₁ graphCols prior (x,(rp:ℝ)⁻¹*(data₁).pulsePhase x)
 local notation "fullFrame" inv₀:arg point₀:arg => recipeTerminalFrame names data₁ fraction inv₀ point₀
   (fun y => carried (inv₀ (point₀ y))) pulseVector
 
@@ -160,8 +161,6 @@ local notation "chartFourier" π₀:arg => electedChartFourier «D» raw z m ρ 
   ord₄ materialRad baseField spray (materialRawDecode parameter) time₁ π₀
 local notation "debit" => electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code σ weight weak fields
   Radii ord pulseRatio terminalRatio strength
-local notation "Par" => Parameter
-
 local notation "Par" => Parameter
 /-- The actual scaled terminal model whose derivative enters the two funded
 reads. Its value includes the registered model and the packet acceleration. -/
@@ -196,7 +195,7 @@ theorem ElectedPricedJetReadAt.original_tensor_direction
     let A := originalChartTensorEquiv j source Q
     let val := physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 Q mark.2
       (materialMarkColumn (f := f) ord₄ materialRad baseField mark parameter) names (basis mark.1.1) e v
-    ‖chartOutputCovector e (ActualJet j c center s y X A)-val‖≤cap*‖X‖*‖A‖ := by
+    ‖chartOutputCovector e ((ActualJet j c center s y) X A)-val‖≤cap*‖X‖*‖A‖ := by
   rcases mark with ⟨⟨x,t⟩,a⟩
   have pointEq : x=(extChartAt IM c).symm (center+(s:ℝ) • y) := congrArg Prod.fst loc
   subst x
@@ -214,11 +213,11 @@ theorem ElectedPricedJetReadAt.original_tensor_direction
     apply ContinuousLinearMap.ext
     intro h
     apply Subtype.ext
-    simp only [electedSliceColumn_value,te]
+    simp only [SliceCoordinates.electedSliceColumn,ContinuousLinearMap.coe_codRestrict_apply,te]
   let X := (chart_tangent_equiv source).choose v
   let A := originalChartTensorEquiv j source Q
   have amount := (read A X).2
-  change ‖chartOutputCovector e (ActualJet j c center s y X A)-
+  change ‖chartOutputCovector e ((ActualJet j c center s y) X A)-
     physicalFastCovector «D» raw z sf d ds δ C code x ((originalChartTensorEquiv j source).symm A)
       (fun i => ((centeredMaterialAngle Φ (s:ℝ) x) i : Real.Angle))
       (fun i => electedField i x) names (basis x) e ((chart_tangent_equiv source).choose.symm X)‖≤_ at amount
@@ -251,7 +250,7 @@ the original core's contracted Gaussian matrix, the installed spatial jet,
 and the price of the two specific original tensors in this chart. -/
 theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
-    (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
+    (a : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (group : Fin (n/(17*96)))
     (mem : ((parameter,a),ξ)∈L.region) (hp : (parameter,a)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ a)))) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Scale) (y : Model)
@@ -302,16 +301,20 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_contraction_error
     (baseField:=baseField) (spray:=spray) (parameter:=parameter) (ord:=ord)
     (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio) (b:=b) j c center s y hy e cap
     (reads row) mark loc source (Y k) tangent
-  change ‖((table ν).1.transpose*(table row).2) i k-((original.1 ν).transpose*original.2 row) i k‖≤_
-  rw [show ((table ν).1.transpose*(table row).2) i k=_ from left,
-    show ((original.1 ν).transpose*original.2 row) i k=_ from right]
-  exact measured
+  exact (congrArg norm (congrArg₂ (· - ·) left right)).trans_le measured
+
+set_option backward.isDefEq.respectTransparency false in
+private abbrev cubicReadingOpNorm : ℝ := ‖cubicStructuredReading‖
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem cubicReadingOpNorm_nonneg : 0 ≤ cubicReadingOpNorm :=
+  norm_nonneg cubicStructuredReading
 
 /-- The complete structured-target distance for the actual terminal model.
 The scalar geometry factor retains all 96 tensors and both true tangents. -/
 theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)
-    (a : ChartSpace) (ξ : CubicKernelCoordinates cmp₀.ker) (group : Fin (n/(17*96)))
+    (a : ChartSpace) (ξ : CubicKernelCoordinates (cmp₀).ker) (group : Fin (n/(17*96)))
     (mem : ((parameter,a),ξ)∈L.region) (hp : (parameter,a)∈P.rawSource)
     (gonto : Surjective (Hold (sprayMark ord₄ (μ a)))) (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
     (j : Fibre ≃ₗ[ℝ] SymmetricSquare Model) (c : M) (center : Model) (s : Scale) (y : Model)
@@ -345,13 +348,16 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     dist (L.terminalGroupTarget w hp group names (basis mark.1.1) j metric coords source (ActualJet j c center s y))
       (P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
-        L.u L.right L.left w group) ≤ ‖cubicStructuredReading‖*(cap*cost) := by
-  obtain ⟨source,entry⟩ := L.reached_contraction_error (seed:=seed) (σ:=σ) (strength:=strength)
+        L.u L.right L.left w group) ≤ cubicReadingOpNorm*(cap*cost) := by
+  refine Exists.elim (MaterialKernelPatch.RawSignedProgram.reached_contraction_error
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε)
+    (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
     (parameter:=parameter) (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
-    a ξ group mem hp gonto hf j c center s y hy cap loc reads metric posMetric coords
+    L a ξ group mem hp gonto hf j c center s y hy cap loc reads metric posMetric coords)
+    fun source entry => ?_
   refine ⟨source,?_⟩
   intro mark w hs cot change packet shape Y T original table cost
   let U (ν : Fin 2) (i : Fin 96) := ‖(chart_tangent_equiv source).choose
@@ -365,15 +371,16 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
     (fun t _ => norm_nonneg _) (Finset.mem_univ k)
   have hc : 0≤cost := mul_nonneg (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
     (Finset.sum_nonneg fun _ _ => norm_nonneg _)
+  have horg : original = P.movingGaussianMatrices b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
+        (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
+        parameter a hp (L.u group w) (L.right group w) (L.left group w) := dite_eq_left hp
   have originalAt : P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
         (fun x => originalGaussianBasis (f:=f) imm (μ x).1.1) (fun x => originalGaussianTangent b (μ x).1.1)
-        L.u L.right L.left w group=pairStructuredReading original := by
-    simp only [original,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,
-      MaterialKernelPatch.continuedGaussianTarget,dif_pos hp]
-  rw [originalAt]
-  change dist (pairStructuredReading (fun ν => (table ν).1,fun σ => (table σ).2))
-    (pairStructuredReading original)≤_
-  apply pairStructuredReading_dist_of_contraction_bound _ _ original.1 original.2 _ (mul_nonneg capNonneg hc)
+        L.u L.right L.left w group=pairStructuredReading original :=
+    (dite_eq_left hp).trans (congrArg pairStructuredReading horg.symm)
+  refine (congrArg (dist (L.terminalGroupTarget w hp group names (basis mark.1.1) j metric coords source (ActualJet j c center s y))) originalAt).trans_le ?_
+  refine pairStructuredReading_dist_of_contraction_bound
+    (fun ν => (table ν).1) (fun σ => (table σ).2) original.1 original.2 (cap*cost) (mul_nonneg capNonneg hc) ?_
   intro ν row i k
   have per : U ν i*A k≤cost := mul_le_mul (hu ν i) (hA k) (norm_nonneg _)
     (Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
@@ -382,15 +389,18 @@ theorem MaterialKernelPatch.RawSignedProgram.reached_structured_distance
 
 end WinningTable
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The tolerance uses the original chart geometry before choosing polar widths. -/
 def originalStructuredTolerance (κ geometry : ℝ) : ℝ :=
   κ / (2*(1+‖cubicStructuredReading‖*geometry))
 
+set_option backward.isDefEq.respectTransparency false in
 theorem originalStructuredTolerance_pos {κ geometry : ℝ} (hk : 0<κ) (hg : 0≤geometry) :
     0<originalStructuredTolerance κ geometry := by
   unfold originalStructuredTolerance
   positivity
 
+set_option backward.isDefEq.respectTransparency false in
 private theorem structured_fee_lt_half {κ geometry fee : ℝ} (hg : 0≤geometry) (hf : 0≤fee)
     (small : fee<originalStructuredTolerance κ geometry) :
     ‖cubicStructuredReading‖*(fee*geometry)<κ/2 := by
@@ -494,7 +504,7 @@ theorem FiniteGaussianChartRooms.installed_reached_target
     congrArg (fun z : MovingMark => (z.val.2.1.proj,z.val.2.2)) elected
   have image : (μ a).1.1∈cores i := (congrArg Prod.fst place).symm ▸ inCore
   have priceAt : L.originalReaderBoundAt w group total := by
-    obtain ⟨source,all⟩ := read w member
+    refine Exists.elim (read w member) fun source all => ?_
     refine ⟨source,?_⟩
     intro l t z names frame e J equal
     have each := all l names frame
@@ -506,7 +516,7 @@ theorem FiniteGaussianChartRooms.installed_reached_target
   have hf₀ : 0≤fee := mul_nonneg htotal (add_nonneg (mul_nonneg hprice (add_nonneg s.property.le
     (div_nonneg s.property.le rp.property.le))) (mul_nonneg (mul_nonneg s.property.le hframe) hval))
   have ontoHeld : Surjective (Hold (sprayMark ord₄ (μ a))) := ((geom.choose_spec.2.2.1 _).1).1.1
-  obtain ⟨_,rows⟩ := MaterialKernelPatch.RawSignedProgram.priced_reached_rows (prog:=L) (b:=b) («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
+  refine Exists.elim (MaterialKernelPatch.RawSignedProgram.priced_reached_rows (prog:=L) (b:=b) («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=height) (h₀:=h₀)
       (hu:=hu) (hh:=hh) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
@@ -515,17 +525,19 @@ theorem FiniteGaussianChartRooms.installed_reached_target
       (Radii:=Radii) (baseField:=baseField) (spray:=spray) (parameter:=parameter)
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
     tensor (chart i) center s y hy price valPrice framePrice total hprice hval hframe full a ξ group
-    priceAt (place.trans physical)
-  obtain ⟨src,distance⟩ := L.reached_structured_distance (seed:=seed) (σ:=σ) (strength:=strength)
+    priceAt (place.trans physical)) fun _ rows => ?_
+  refine Exists.elim (MaterialKernelPatch.RawSignedProgram.reached_structured_distance
+    (b:=b) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε)
+    (δ:=δ) (C:=C) (code:=code) (seed:=seed) (σ:=σ) (strength:=strength)
     (weight:=weight) (u:=u) (height:=height) (h₀:=h₀) (hu:=hu) (hh:=hh) (hi:=hi) (door:=door)
     (weak:=weak) (fields:=fields) (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (gap:=gap)
     (names:=names) (S:=S) (basis:=basis) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
     (parameter:=parameter) (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
-    a ξ group (sub member) hp ontoHeld hf tensor (chart i) center s y hy fee hf₀
-    (place.trans physical) rows metric posMetric coords
+    L a ξ group (sub member) hp ontoHeld hf tensor (chart i) center s y hy fee hf₀
+    (place.trans physical) rows metric posMetric coords) fun src distance => ?_
   have geometryAt := charts i w member image hp
   have estimate := distance.trans
-    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left geometryAt hf₀) (norm_nonneg _))
+    (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left geometryAt hf₀) cubicReadingOpNorm_nonneg)
   have half := estimate.trans_lt (structured_fee_lt_half hgeo hf₀ paid)
   have reserve : κ/2≤low := (by linarith only [hk] : κ/2≤κ).trans lower
   have installed := L.installed_at_core_of_jet_distance (g:=g) (materialPulseInterval 4).2.1 spray
@@ -616,7 +628,11 @@ theorem OriginalPolarSeeds.installed_signed_targets
       (ord:=ord) (pulseRatio:=pulseRatio) (terminalRatio:=terminalRatio)
               g imm old sign order κ jets tensor metric coords (chart i) (center i) s y Y₀ := by
   intro valid cores inside η early menus
-  have hwidth := seeds.original_terminal_width (Radii:=Radii) (baseField:=baseField)
+  have hwidth := OriginalPolarSeeds.original_terminal_width («D»:=«D») (raw:=raw) (z:=z) (m:=m)
+    (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
+    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀) (h₇:=h₇)
+    (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
+    (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=Radii) (baseField:=baseField)
     (spray:=spray) (parameter:=parameter) tensor b href imm hf hd hflag hsite solved smoothWeight
     chart charts total η htotal (originalStructuredTolerance_pos hk hgeo)
   obtain ⟨hratio,last,hlast,small⟩ := hwidth
@@ -624,7 +640,7 @@ theorem OriginalPolarSeeds.installed_signed_targets
   intro s ratio narrow x
   obtain ⟨a,ha,pay⟩ := funded_polar_material_full_jet («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
     (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
-    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀)
+    (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (materialHeight:=materialHeight) (h₀:=h₀) (h₇:=h₇)
     (hu:=hu) (heightSmooth:=heightSmooth) (hi:=hi) (door:=door) (weak:=weak) (fields:=fields)
     (radii:=radii) (slopes:=slopes) (rp:=rp) (up:=up) (polarGap:=polarGap)
     (names:=names) (rooms:=rooms) (seeds:=seeds) (Radii:=Radii) (baseField:=baseField) (spray:=spray)
@@ -651,12 +667,13 @@ theorem OriginalPolarSeeds.installed_signed_targets
     refine ⟨atlas.chart i x,subset_tsupport _ (within.2.1.trans_ne one_ne_zero),?_⟩
     rw [←value]
     exact src
-  have base : Y₀.val.2.1.proj∈cores i := (congrArg Prod.fst physical).symm ▸ point
+  have hfst : Y₀.val.2.1.proj = x := congrArg Prod.fst physical
+  have base : Y₀.val.2.1.proj∈cores i := hfst.symm ▸ point
   have reached : (Y₀.val.2.1.proj,Y₀.val.2.2)=
       ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y),
         angles₀ s ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y)),
-        polarPulse ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y))) := by
-    simpa only [src] using physical
+        polarPulse ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y))) :=
+    physical.trans (congrArg (fun u : M => (u, angles₀ s u, polarPulse u)) src.symm)
   exact FiniteGaussianChartRooms.installed_reached_target (b:=b) («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=materialHeight₀) (h₀:=h₀)
