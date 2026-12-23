@@ -50,6 +50,7 @@ private def headTag (e : Expr) : String :=
   | .letE n _ _ _ _ => s!"let({n})[{e.getAppNumArgs}]"
   | .lit l => match l with | .natVal k => s!"nat({k})" | .strVal s => s!"str({s})"
   | .proj n i _ => s!"proj({n}.{i})[{e.getAppNumArgs}]"
+  | _ => "other"
 
 open Lean Meta Elab Tactic in
 private partial def collectDiffs (maxDiffs : Nat) (e1 e2 : Expr) : MetaM (Array (String × Expr × Expr)) := do
@@ -72,6 +73,16 @@ where
       if f1 == f2 && a1.size == a2.size then
         for i in [:a1.size] do
           go s!"{path}.{headTag f1}[{i}]" a1[i]! a2[i]!
+        return
+      if f1.isLambda && f2.isLambda && a1.size == a2.size then
+        go s!"{path}.appLamFn" f1 f2
+        for i in [:a1.size] do
+          go s!"{path}.appLamArg[{i}]" a1[i]! a2[i]!
+        return
+      if f1.isConst && f2.isConst && a1.size == a2.size then
+        modify fun (v, d) => (v, d.push (path ++ ".HEAD_DIFF", e1, e2))
+        for i in [:a1.size] do
+          go s!"{path}.{f1.constName!}_vs_{f2.constName!}[{i}]" a1[i]! a2[i]!
         return
     match e1, e2 with
     | .lam n1 t1 b1 _, .lam _ t2 b2 _ =>
@@ -104,7 +115,7 @@ elab "diff_hsrc " hId:ident : tactic => do
     let rhs2 := tgt.consumeMData.getAppArgs[3]!
     logInfo m!"DIFF_ROOT rhs1={headTag rhs1} rhs2={headTag rhs2}"
     let t0 ← IO.monoMsNow
-    let diffs ← collectDiffs 60 rhs1 rhs2
+    let diffs ← collectDiffs 120 rhs1 rhs2
     let t1 ← IO.monoMsNow
     logInfo m!"DIFF_COUNT={diffs.size} time={t1 - t0}ms"
     for i in [:diffs.size] do
