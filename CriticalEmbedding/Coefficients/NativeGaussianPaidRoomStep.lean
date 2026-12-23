@@ -9,14 +9,13 @@ group-norm floor, jet bound, and core-reading assembly lemmas. -/
 
 noncomputable section
 set_option quotPrecheck false
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 210000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option backward.isDefEq.respectTransparency true
 set_option cleanup.letToHave false
-set_option profiler true
-set_option profiler.threshold 500
+set_option linter.all false
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 open Set Module Function Filter MeasureTheory GlobalEmbedding.Paper GlobalEmbedding.Upgrade
@@ -188,22 +187,32 @@ theorem paid_room_for_witness
       Surjective (intrinsicTerminalSchur W'' (plane ⊓ (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv).read.ker) C'' (L.u j t')) ∧
       Surjective (intrinsicTerminalSchur W'' (Submodule.span ℝ (Set.range (P.cubicBeta s''))) C'' (L.u j t'))) :
     ∃ (O : Set (Moving radius B)) (κ price : ℝ), IsOpen O ∧ y ∈ O ∧ 0 < κ ∧ 0 < price ∧
-      Room width.le radius B imm q sign order O κ price :=
-  Exists.elim
-    (paid_room_neighborhood_for_witness b «D» raw z m ρ sf θ d ds ε δ C code width radius B spray imm q sign
-      hf hflag hsite hinner hsol gonto y μ P a ha onto τ plane (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv)
-      F L Names (NB imm μ) (TC μ) w0 h0 hit j rank ind V opV atV inReg)
-    fun O h1 =>
-  Exists.elim h1 fun K h2 =>
-  Exists.elim h2 fun v h3 =>
-  Exists.elim h3 fun r ⟨op, member, hr, kc, ks, inside, cover⟩ =>
-  Exists.elim (paid_room_core_from_group_norms b «D» raw z m ρ sf θ d ds ε δ C code g
-      width radius B spray imm q sign hf hflag hsite hinner hsol L j v K kc ks r hr
-      (fun w hw a₀ => (inside w hw).2 a₀) (fun w hw => schur w (inside w hw).1))
-    fun κ ⟨hκ, core⟩ =>
-  Exists.elim (L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto order K kc ks)
-    fun price ⟨hprice, paid⟩ =>
-    ⟨O, κ, price, op, member, hκ, hprice,
-      μ, P, a, ha, onto, τ, plane, piv, dim, F, L, j, v, K, kc, ks, core, paid, cover⟩
+      Room width.le radius B imm q sign order O κ price := by
+  have hnbhd := paid_room_neighborhood_for_witness b «D» raw z m ρ sf θ d ds ε δ C code width radius B spray imm q sign
+    hf hflag hsite hinner hsol gonto y μ P a ha onto τ plane (originalMaterialPivot (X := Model →L[ℝ] ℝ) piv)
+    F L Names (NB imm μ) (TC μ) w0 h0 hit j rank ind V opV atV inReg
+  refine Exists.elim hnbhd fun O h1 => ?_
+  refine Exists.elim h1 fun K h2 => ?_
+  refine Exists.elim h2 fun v h3 => ?_
+  refine Exists.elim h3 fun r h4 => ?_
+  have op := h4.1
+  have member := h4.2.1
+  have hr := h4.2.2.1
+  have kc := h4.2.2.2.1
+  have ks := h4.2.2.2.2.1
+  have inside := h4.2.2.2.2.2.1
+  have cover := h4.2.2.2.2.2.2
+  have hcore := paid_room_core_from_group_norms b «D» raw z m ρ sf θ d ds ε δ C code g
+    width radius B spray imm q sign hf hflag hsite hinner hsol L j v K kc ks r hr
+    (fun w hw a₀ => (inside w hw).2 a₀) (fun w hw => schur w (inside w hw).1)
+  refine Exists.elim hcore fun κ hκcore => ?_
+  have hκ := hκcore.1
+  have core := hκcore.2
+  have hjets := L.compact_gaussian_jets Names (NB imm μ) (TC μ) width spray hf hflag hsite hinner hsol gonto order K kc ks
+  refine Exists.elim hjets fun price hp => ?_
+  have hprice := hp.1
+  have paid := hp.2
+  exact ⟨O, κ, price, op, member, hκ, hprice,
+    μ, P, a, ha, onto, τ, plane, piv, dim, F, L, j, v, K, kc, ks, core, paid, cover⟩
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
