@@ -39,8 +39,9 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 300000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -138,10 +139,12 @@ open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Installation
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
-open CriticalEmbedding.Incidence.MasterGroup
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
 open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
-open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
 open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
@@ -208,30 +211,21 @@ theorem radialMomentBody_and_haar_spec {k : ℕ} (arity : Fin k → ℕ) :
     radialMomentHaar arity Set.univ ≠ 0 ∧
     0 < (radialMomentHaar arity).real Set.univ := by
   let K := radialMomentBody arity
-  let law : ∀ j : Fin k, Measure (NativeMarkSource 96 (arity j + 1)) :=
-    fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
-  letI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
-  have hComp : IsCompact K := isCompact_univ_pi fun j => (nativeRadialBody_unitBall_geometry (arity j)).1
-  have hConv : Convex ℝ K := convex_pi fun j _ => (nativeRadialBody_unitBall_geometry (arity j)).2.1
-  have hZero : (0 : radialMomentAmbient arity) ∈ interior K := by
-    rw [interior_pi_set Set.finite_univ]
-    exact fun j _ => (nativeRadialBody_unitBall_geometry (arity j)).2.2.1
-  have hSpec := compactMaterialHaar_spec K (Measure.pi law) hComp
-  letI : IsFiniteMeasure (radialMomentHaar arity) := hSpec.1
-  have hPos : radialMomentHaar arity Set.univ ≠ 0 := by
-    have hPush := congrArg (fun ν : Measure (radialMomentAmbient arity) => ν (interior K)) hSpec.2
-    rw [Measure.map_apply measurable_subtype_coe isOpen_interior.measurableSet,
-      Measure.restrict_apply isOpen_interior.measurableSet] at hPush
-    have hIntPos : 0 < Measure.pi law (interior K) :=
-      isOpen_interior.measure_pos (Measure.pi law) ⟨0, hZero⟩
-    have hEq : interior K ∩ K = interior K := inter_eq_left.mpr interior_subset
-    rw [hEq] at hPush
-    have hSub : radialMomentHaar arity (((↑) : K → radialMomentAmbient arity) ⁻¹' interior K) ≤
-        radialMomentHaar arity Set.univ := measure_mono (subset_univ _)
-    exact (hIntPos.trans_le (hPush ▸ hSub)).ne'
+  let laws := fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
+  letI (j : Fin k) := nativeMark_volume_haar (arity j)
+  letI (j : Fin k) : (laws j).IsAddHaarMeasure := nativeRadialLaw_haar (k := arity j)
+    (volume : Measure (NativeMarkSource 96 (arity j)))
+  obtain ⟨hComp, hConv, hZero⟩ := radial_moment_body_geometry arity
+  letI : Nonempty K := ⟨⟨0, interior_subset hZero⟩⟩
+  have hFin : IsFiniteMeasure (radialMomentHaar arity) :=
+    (compactMaterialHaar_spec K (Measure.pi laws) hComp).1
+  letI : IsFiniteMeasure (radialMomentHaar arity) := hFin
+  letI : (radialMomentHaar arity).IsOpenPosMeasure := radial_moment_open_pos arity
+  have hPos : radialMomentHaar arity Set.univ ≠ 0 :=
+    isOpen_univ.measure_ne_zero (radialMomentHaar arity) univ_nonempty
   have hRealPos : 0 < (radialMomentHaar arity).real Set.univ :=
     ENNReal.toReal_pos hPos (measure_ne_top _ _)
-  exact ⟨hComp, hConv, hZero, hSpec.1, hPos, hRealPos⟩
+  exact ⟨hComp, hConv, hZero, hFin, hPos, hRealPos⟩
 
 /-- Single-sheet radial Haar measure is finite and strictly positive. -/
 theorem nativeRadialHaar_sheet_spec (d : ℕ) :
@@ -868,7 +862,8 @@ theorem exists_uniform_subBall_quadrature_and_angNorm_prices
   · intro count hcount arity harity
     let pr : Profile := ⟨⟨count, Nat.lt_succ_of_le hcount⟩, fun j => ⟨arity j, Nat.lt_succ_of_le (harity j)⟩⟩
     have harEq : arOf pr = arity := rfl
-    refine ⟨(Finset.single_le_sum (fun u _ => norm_nonneg _) (Finset.mem_univ pr)).trans (le_max_right 1 _), ?_⟩
+    refine ⟨(Finset.single_le_sum (f := fun u : Profile => ‖(radialMomentCoordEquiv (arOf u)).toContinuousLinearMap‖)
+      (fun u _ => norm_nonneg _) (Finset.mem_univ pr)).trans (le_max_right 1 _), ?_⟩
     intro hSpec _ _ _ μ coords site s a_ang ρ hρ O opO c w d r_step ρ_cut hrd hdw guard hgSm hgSuppO hgSuppBall
       σ_tot amp hσSm hσPos hAmpSq hAmpZero q_ang hqSm hqWW F_sheet M_room hMroom hFjet hgComp sites L_at R R_def fit win
     obtain ⟨h1, h2, h3, h4⟩ := hRunPr pr site s a_ang ρ hρ O opO c w d r_step ρ_cut hrd hdw
