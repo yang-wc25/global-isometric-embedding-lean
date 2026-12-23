@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
 
 /-! Modular slice `NativeMeasuredSignedNodes` extracted from `NativeMeasuredSmoothedShape.lean`. -/
