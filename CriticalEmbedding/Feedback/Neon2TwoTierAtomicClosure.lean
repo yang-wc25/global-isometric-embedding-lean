@@ -711,24 +711,27 @@ private theorem stage0_build_of_opaque_spectrum
       Injective (fun c : Cut => (A₀.spectrum.origin c, idx c)) ∧
       (∀ c : Cut, A₀.spectrum.body c = site.chart (A₀.spectrum.origin c) '' tsupport (A₀.spectrum.partition c)) ∧
       HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
-        K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth := by
-  rcases hsolves0 with ⟨solves₀, hroomLoc₀⟩
-  have hPkg₀ := single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
-    G₀ cover hrooms₀ origin coarse idx hinj₀ hbody₀ hmanyK1p hlossK1p freq K_slow C_err γ_err hmov0 herr0 solves₀
-  rcases hPkg₀ with ⟨harm₀, p₀, hp₀, hsingle₀, hbill₀, hloc₀⟩
+        K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
+  Exists.elim hsolves0 fun solves₀ hroomLoc₀ =>
+  Exists.elim (single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
+    G₀ cover hrooms₀ origin coarse idx hinj₀ hbody₀ hmanyK1p hlossK1p freq K_slow C_err γ_err hmov0 herr0 solves₀)
+  fun harm₀ hPkg1 =>
+  Exists.elim hPkg1 fun p₀ hPkg2 =>
   have hblanks₀ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
     kernels hstable0 K₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 0) origin coarse idx G₀
     hcells₀ hmasks₀ hcarry hcollar hdetAll hfee hdet0 le_rfl hcarrierG
-  have hSplit₀ := stage0_complete_split_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
-    G₀ mean₀_stage0 hmove0 herr0_c harm₀ p₀ hsingle₀ hbill₀ (hloc₀ hroomLoc₀) cover hrooms₀ hmanyK1p hlossK1p
-    hGate hAK1p hwidth fraction hsmall0 hov₀ origin coarse idx hcells₀ hmasks₀
-    hmeshSize hfitsFine hblanks₀ hvelU₀_K1p
-  rcases hSplit₀ with ⟨A₀, hA₀spec, husesY, hfine₀, hret₀⟩
+  Exists.elim (stage0_complete_split_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
+    G₀ mean₀_stage0 hmove0 herr0_c harm₀ p₀ hPkg2.2.1 hPkg2.2.2.1 (hPkg2.2.2.2 hroomLoc₀) cover hrooms₀
+    hmanyK1p hlossK1p hGate hAK1p hwidth fraction hsmall0 hov₀ origin coarse idx hcells₀ hmasks₀
+    hmeshSize hfitsFine hblanks₀ hvelU₀_K1p)
+  fun A₀ hSp =>
+  have hA₀spec := hSp.1
   have hharm₀ : HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
       K₁p A₀ origin coarse idx (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
     single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
-      K₁p A₀ G₀ harm₀ p₀ hA₀spec hret₀ origin coarse idx freq K_slow C_err γ_err solves₀ hp₀
-  exact ⟨A₀, hA₀spec, husesY, hfine₀, by rw [hA₀spec]; exact hrooms₀,
+      K₁p A₀ G₀ harm₀ p₀ hA₀spec hSp.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₀ hPkg2.1
+  ⟨A₀, hA₀spec, hSp.2.1, hSp.2.2.1,
+    by rw [hA₀spec]; exact hrooms₀,
     fun x => by rw [hA₀spec]; exact hov₀ x,
     by rw [hA₀spec]; exact hinj₀,
     fun c => by rw [hA₀spec]; exact hbody₀ c, hharm₀⟩
@@ -1070,25 +1073,28 @@ private theorem stage1_build_of_opaque_spectrum
       (∀ c : Cut, A₁.spectrum.body c = site.chart (A₁.spectrum.origin c) '' tsupport (A₁.spectrum.partition c)) ∧
       Injective (fun c : Cut => (A₁.spectrum.origin c, idx c)) ∧
       HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
-        mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth := by
-  rcases hsolves1 with ⟨solves₁, hroomLoc₁⟩
-  have hPkg₁ := single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates mid₁p samp hparEq1
-    G₁ cover hrooms₁ origin coarse idx hinj₁ hbody₁ hmany hloss freq K_slow C_err γ_err hmov1 herr1 solves₁
-  rcases hPkg₁ with ⟨harm₁, p₁, hp₁, hsingle₁, hbill₁, hloc₁⟩
+        mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth :=
+  Exists.elim hsolves1 fun solves₁ hroomLoc₁ =>
+  Exists.elim (single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates mid₁p samp hparEq1
+    G₁ cover hrooms₁ origin coarse idx hinj₁ hbody₁ hmany hloss freq K_slow C_err γ_err hmov1 herr1 solves₁)
+  fun harm₁ hPkg1 =>
+  Exists.elim hPkg1 fun p₁ hPkg2 =>
   have hblanks₁ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
     kernels hstable1 mid₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 1) origin coarse idx G₁
     hcells₁ hmasks₁ hcarry hcollar hdetAll hfee hdet1 le_rfl hcarrierG
-  have hSplit₁ := stage1_complete_split_zeroMean_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates
+  Exists.elim (stage1_complete_split_zeroMean_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates
     K₁p mid₁p samp hparEq1 hzeroU A₀ G₁ hmove1 herr1_c
-    harm₁ p₁ hsingle₁ hbill₁ (hloc₁ hroomLoc₁) cover hrooms₁ hmany hloss
+    harm₁ p₁ hPkg2.2.1 hPkg2.2.2.1 (hPkg2.2.2.2 hroomLoc₁) cover hrooms₁ hmany hloss
     hGate hAmid1p hwidth fraction hsmall1 hov₁ origin coarse idx hcells₁ hmasks₁
-    hmeshSize hfitsFine hblanks₁ hvelU₁' hvelY₁'
-  rcases hSplit₁ with ⟨A₁, hA₁spec, hA₁cnt, husesZ, hfine₁, hret₁⟩
+    hmeshSize hfitsFine hblanks₁ hvelU₁' hvelY₁')
+  fun A₁ hSp =>
+  have hA₁spec := hSp.1
   have hharm₁ : HistoryHarmonicReceipts (q := q) (t := (1 : Fin 2)) j β basis site phase wave r m₀ rawRates
       mid₁p A₁ origin coarse idx (prestateHarmonicFixed n r m₀ 1 freq K_slow) prestateDrivenGrowth :=
     single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
-      mid₁p A₁ G₁ harm₁ p₁ hA₁spec hret₁ origin coarse idx freq K_slow C_err γ_err solves₁ hp₁
-  exact ⟨A₁, hA₁cnt, husesZ, hfine₁, by rw [hA₁spec]; exact hrooms₁,
+      mid₁p A₁ G₁ harm₁ p₁ hA₁spec hSp.2.2.2.2 origin coarse idx freq K_slow C_err γ_err solves₁ hPkg2.1
+  ⟨A₁, hSp.2.1, hSp.2.2.1, hSp.2.2.2.1,
+    by rw [hA₁spec]; exact hrooms₁,
     fun x => by rw [hA₁spec]; exact hov₁ x,
     fun c => by rw [hA₁spec]; exact hbody₁ c,
     by rw [hA₁spec]; exact hinj₁, hharm₁⟩
