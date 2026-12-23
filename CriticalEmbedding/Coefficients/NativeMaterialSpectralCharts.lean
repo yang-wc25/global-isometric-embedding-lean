@@ -301,29 +301,90 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
   let h₀ := P.material_source w.1.2 hs
   let e₀ := (chart_tangent_equiv h₀).choose
   let co := originalStressCoordinates b h₀
-  have primitive (i : Fin 96) : co.symm (U i w)=Y i := by
-    have id₀ := P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i)
-    change U i w=co (Y i) at id₀
-    rw [id₀,co.symm_apply_apply]
+  have primitive (i : Fin 96) : co.symm (U i w)=Y i :=
+    (congrArg co.symm (P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))).trans
+      (co.symm_apply_apply (Y i))
   have tangent (ν : Fin 2) (i : Fin 96) : (chart_tangent_equiv source).choose
-      (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))=dv t (tv ν i t) := by
-    rw [spectral_tangent_change h₀ source]
-    apply congrArg (dv t)
-    have id₀ := P.gaussian_anchor_tangent (b:=b) w.1 hs (U i w) (L.right j w ν)
-    rw [primitive i] at id₀
-    exact id₀
+      (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))=dv t (tv ν i t) :=
+    (spectral_tangent_change h₀ source _).trans
+      (congrArg (dv t)
+        ((congrArg (fun Q => e₀ (originalStressTangent mark.1.1 Q (cot (L.right j w ν))))
+          (primitive i).symm).trans
+          (P.gaussian_anchor_tangent (b := b) w.1 hs (U i w) (L.right j w ν))))
   have chartStress (i : Fin 96) : originalChartTensorEquiv tensor source (Y i)=stress i t := by
     let v := model.symm (U i w)
-    have frame : originalStressFrame b P.anchor mark.1.1 h₀ v=Y i := by
-      apply co.injective
-      rw [←modelPrimitiveCoordinates_original b h₀ v]
-      exact (model.apply_symm_apply (U i w)).trans
-        (P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))
-    rw [←frame]
-    exact spectral_stress_change b tensor h₀ source v
-  simp only [tangent,chartStress]
-  exact (paid t base).trans (le_max_left _ _)
+    have frame : originalStressFrame b P.anchor mark.1.1 h₀ v=Y i :=
+      co.injective ((modelPrimitiveCoordinates_original b h₀ v).symm.trans
+        ((model.apply_symm_apply (U i w)).trans
+          (P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w i))))
+    exact (congrArg (originalChartTensorEquiv tensor source) frame.symm).trans
+      (spectral_stress_change b tensor h₀ source v)
+  have hsum₁ : (∑ ν : Fin 2,∑ i : Fin 96,‖(chart_tangent_equiv source).choose
+      (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν)))‖) =
+      ∑ ν : Fin 2,∑ i : Fin 96,‖dv t (tv ν i t)‖ :=
+    Finset.sum_congr rfl fun ν _ => Finset.sum_congr rfl fun i _ => congrArg norm (tangent ν i)
+  have hsum₂ : (∑ k : Fin 96,‖originalChartTensorEquiv tensor source (Y k)‖) =
+      ∑ k : Fin 96,‖stress k t‖ :=
+    Finset.sum_congr rfl fun k _ => congrArg norm (chartStress k)
+  exact (congrArg₂ (· * ·) hsum₁ hsum₂).trans_le ((paid t base).trans (le_max_left _ _))
 
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem gaussianSpeedPacket_lift_reads_material
+    (b : Module.Basis (Fin n) ℝ Model) (P : Patch ord radius B μ)
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j))
+    (w1 : Parameter×ChartSpace) (hp : w1∈P.rawSource) (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (onto' : Surjective (P.cubicCompression b w1.1 (w1.2,(P.rawRead w1).2)
+      (P.within_support (materialRawDecode (n := n) w1.1,w1.2) hp) imm))
+    (gonto : Surjective (Hold (sprayMark ord (μ w1.2))))
+    {t' r' : ℕ} (names : Fin t' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
+    (frame : CriticalEmbedding.E r' ≃ₗᵢ[ℝ] Nrm (μ w1.2).1.1) (u rσ rν : Cov)
+    (member : rσ ∈ rightAt (materialCubicHeld (P.cubicOperator b (w1.2,(P.rawRead w1).2)))
+      (P.cubicCompression b w1.1 (w1.2,(P.rawRead w1).2)
+        (P.within_support (materialRawDecode (n := n) w1.1,w1.2) hp) imm) u)
+    (Ai Ak Q : Primitives) (hQ : P.gaussianJointPacket b w1 Q = P.gaussianSpeedPacket b w1 Ai Ak rν) :
+    let p := w1.1
+    let x := w1.2
+    let hs := P.within_support (materialRawDecode (n := n) p,x) hp
+    let co := originalStressCoordinates b (P.material_source x hs)
+    let cot := P.cotangentReindex (x,(P.rawRead (p,x)).2) hs
+    let mark := μ x
+    let read := P.gaussianNormalRead p x hp names frame u rσ
+    physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (co.symm Ak) mark.2
+      (materialMarkColumn (f := f) ord radius B mark p) names frame read
+      (originalStressTangent mark.1.1 (co.symm Ai) (cot rν)) =
+      materialPencilRead b Q u rσ :=
+  P.gaussianSpeedPacket_lift_reads b width spray hf w1 hp imm onto' gonto names frame
+    u rσ rν member Ai Ak Q hQ
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem movingGaussianMatrices_product_entry
+    (b : Module.Basis (Fin n) ℝ Model) (P : Patch ord radius B μ)
+    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
+    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    {t' r' : ℕ} (names : Fin t' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
+    (basis : (x : ChartSpace) → CriticalEmbedding.E r' ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
+    (coords : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (u : Cov) (right : Fin 2 → Cov)
+    (left : Fin 96 → CubicKernelCoordinates (Cmp P q a ha imm).ker)
+    (ν σ : Fin 2) (i k : Fin 96) :
+    let pair := P.movingGaussianMatrices b q a ha imm names basis coords p x hx u right left
+    let hs := P.within_support (materialRawDecode (n := n) p,x) hx
+    let cot := P.cotangentReindex (x,(P.rawRead (p,x)).2) hs
+    let mark := μ x
+    let Y := fun l => P.gaussianLeftTensor b q a ha imm p x hx (left l)
+    let read := P.gaussianNormalRead p x hx names (basis x) u (right σ)
+    (((pair.1 ν).transpose*(pair.2 σ)) i k) =
+      physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y k) mark.2
+        (materialMarkColumn (f := f) ord radius B mark p) names (basis x) read
+        (originalStressTangent mark.1.1 (Y i) (cot (right ν))) := by
+  intro pair hs cot mark Y read
+  exact position_covector_matrix (coords x)
+    (fun l => originalStressTangent mark.1.1 (Y l) (cot (right ν)))
+    (fun l => physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y l) mark.2
+      (materialMarkColumn (f := f) ord radius B mark p) names (basis x) read) i k
 
 set_option maxHeartbeats 2400000 in
 theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
@@ -357,9 +418,9 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
     (P.gaussianJointPacket_image b width spray w.1 hp imm onto' gonto speed).mpr
       (P.gaussianSpeedPacket_normal b w.1 (A i) (A k) (L.right j w ν))
   refine Exists.elim (LinearMap.mem_range.mp hmem) fun Q hQ => ?_
-  have tensor (l : Fin 96) : co.symm (A l)=Y l := by
-    rw [show A l=co (Y l) from P.gaussianLeftPrimitive_original b q a ha imm w.1 hp _]
-    exact co.symm_apply_apply _
+  have tensor (l : Fin 96) : co.symm (A l)=Y l :=
+    (congrArg co.symm (P.gaussianLeftPrimitive_original b q a ha imm w.1 hp (L.left j w l))).trans
+      (co.symm_apply_apply (Y l))
   have sameRead {t' r' : ℕ} (names : Fin t' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
       (frame : CriticalEmbedding.E r' ≃ₗᵢ[ℝ] Nrm mark.1.1) :
       let read := P.gaussianNormalRead p x hp names frame (L.u j w) (L.right j w σ)
@@ -367,12 +428,30 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
         (materialMarkColumn (f := f) ord radius B mark p) names frame read
         (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν))) =
         materialPencilRead b Q (L.u j w) (L.right j w σ) := by
-    simpa only [tensor] using
-      P.gaussianSpeedPacket_lift_reads b width spray hf w.1 hp imm onto' gonto names frame
-        (L.u j w) (L.right j w σ) (L.right j w ν) (members j σ) (A i) (A k) Q hQ
-  simp only [pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,dite_eq_left hp,
-    MaterialKernelPatch.movingGaussianMatrices,position_covector_matrix]
-  exact (sameRead Names (originalGaussianBasis (f := f) imm mark.1.1)).trans (sameRead later normal).symm
+    intro read
+    have hlift := gaussianSpeedPacket_lift_reads_material b P width spray hf w.1 hp imm onto' gonto
+      names frame (L.u j w) (L.right j w σ) (L.right j w ν) (members j σ) (A i) (A k) Q hQ
+    have hsub : physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y k) mark.2
+        (materialMarkColumn (f := f) ord radius B mark p) names frame read
+        (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν))) =
+        physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (co.symm (A k)) mark.2
+          (materialMarkColumn (f := f) ord radius B mark p) names frame read
+          (originalStressTangent mark.1.1 (co.symm (A i)) (cot (L.right j w ν))) :=
+      congrArg₂ (fun Qk Qi => physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 Qk mark.2
+        (materialMarkColumn (f := f) ord radius B mark p) names frame read
+        (originalStressTangent mark.1.1 Qi (cot (L.right j w ν)))) (tensor k).symm (tensor i).symm
+    exact hsub.trans hlift
+  have hpair : pair = P.movingGaussianMatrices b q a ha imm Names (NB imm μ) (TC μ) p x hp
+      (L.u j w) (L.right j w) (L.left j w) := dif_pos hp
+  have hlhs : (((pair.1 ν).transpose*(pair.2 σ)) i k) =
+      physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y k) mark.2
+        (materialMarkColumn (f := f) ord radius B mark p) Names (NB imm μ x)
+        (P.gaussianNormalRead p x hp Names (NB imm μ x) (L.u j w) (L.right j w σ))
+        (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν))) :=
+    (congrArg (fun M => ((M.1 ν).transpose*(M.2 σ)) i k) hpair).trans
+      (movingGaussianMatrices_product_entry b P q a ha imm Names (NB imm μ) (TC μ) p x hp
+        (L.u j w) (L.right j w) (L.left j w) ν σ i k)
+  exact hlhs.trans ((sameRead Names (NB imm μ x)).trans (sameRead later normal).symm)
 
 set_option maxHeartbeats 2400000 in
 /-- The four real matrix contractions for the complete shape jet in a reached
