@@ -327,19 +327,19 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
   have true₀ := physicalFastCovector_hasDerivAt «D» raw z m ρ sf θ d ds ε δ C code hf ord₄
     x (pulseMark x t) tangent φ T (cols₀ t x) names frame e
   apply true₀.congr_of_eventuallyEq
-  filter_upwards with h
-  have angle : (fun i => (((arc h) i:ℝ):Real.Angle))=torusLine φ ω₀ h :=
+  filter_upwards with s
+  have angle : (fun i => (((arc s) i:ℝ):Real.Angle))=torusLine φ ω₀ s :=
     funext fun i => Real.Angle.coe_add _ _
   have read := nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
-    baseField spray parameter bounded c j x hx hf solved (arc h) t Q
-  have step1 : completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q) =
+    baseField spray parameter bounded c j x hx hf solved (arc s) t Q
+  have step1 : completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc s,t) Q) =
       (EuclideanSpace.equiv (Fin h) ℝ).symm
-        (packetStratumRows names frame (Hold (x,torusLine φ ω₀ h,pulseMark x t)).toLinearMap
-          (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ h)) T) := by
+        (packetStratumRows names frame (Hold (x,torusLine φ ω₀ s,pulseMark x t)).toLinearMap
+          (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ s)) T) := by
     rw [read,angle]
-    exact completeObservationMap_on_packet names (Nrm x) frame (Hold (x,torusLine φ ω₀ h,pulseMark x t)).toLinearMap
-      (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ h)) T
-  change chartOutputCovector e (completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc h,t) Q))=_
+    exact completeObservationMap_on_packet names (Nrm x) frame (Hold (x,torusLine φ ω₀ s,pulseMark x t)).toLinearMap
+      (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ s)) T
+  change chartOutputCovector e (completeObservationMap names (Nrm x) frame (C₀ (chart₀ x,arc s,t) Q))=_
   rw [step1,chartOutputCovector_apply,
     show ω₀=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v]
   rfl
