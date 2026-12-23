@@ -38,7 +38,7 @@ print(live.replace("exact Nat.zero", "rfl", version=v, seconds=3))
 
 - `checking` 期间错误数可能为零。不要当作通过。`no-report`、`setup-failed`、`disconnected` 都要检查会话和依赖。
 - `diagnostics-complete` 仅表示该版本的编辑器诊断收齐且没有错误。核对警告和实际保存的版本后，仍要做正式构建和独立的公理查询。
-- 如果导入报错或提示过期，核对工作树、同一提交的传递依赖及其 .olean。先构建直接前置。该工具设置 `dependencyBuildMode=never`，避免一次编辑触发整条依赖重建。
+- 如果导入报错或提示过期，核对工作树、同一提交的传递依赖及其 .olean。先构建直接前置。该工具默认使用 `snapshot=True`，按 `lake env printenv LEAN_PATH` 取得现有 .olean，在独立编辑工作区检查内存文本，不依赖每个模块都具有 Lake 构建记录。这个模式没有证明依赖是最新的。需要 Lake 检查构建记录时，创建实例加 `snapshot=False`。两种模式都不会自动重建上游。
 - 超大文件可在内存里截到一个完整声明的结尾，先检查该段。合入前还原后文并验证全文件。不要修改主定理的假设，也不要提交试验占位符。
 
 ### 在笔记本里输入
@@ -57,6 +57,15 @@ with Path("/content/my_draft.lean").open("x", encoding="utf-8") as out:
     out.write(editor.value)  # 仅使用 API 时改成 live.source
 live.close()
 ```
+
+## 已接入的 Colab 启动器
+
+以下命令针对已经安装补丁的协作环境。单独下载本文件夹的客户端时可直接使用上面的 Python API。
+
+- `hotcheck.py lean` 默认查询内存中的诊断。首次返回 `checking` 时服务仍在继续。用 `hotcheck.py lsp <session> --wait 10` 等下一批，或追加 `--line 68 --column 3 --kind goal` 查询光标状态。用 `hotcheck.py lsp <session> --close` 关闭自动检查器。
+- `hot_lean.py` 对明确请求的目标做限时诊断，生成 .olean 和 .ilean 仍调用原生 Lean。两种入口均可用 `--native` 关闭预检。环境变量 `CE_LSP=0` 可以临时关闭启动器的自动接入。
+- `lsp_ctl.py open/edit` 复用同一路径且前置未变的服务。用 `--restart` 强制重启。手动控制器收工用 `lsp_ctl.py close <session>`。
+- 输出里 `[CE-LSP]` 带进程号、文本版本与状态。若前置变化，先重建再打开。`/content/ce_live_events.jsonl` 仅含调用元数据，`origin=selftest` 是自测，`origin=workflow` 是普通启动器调用。绕开这些启动器的任意 shell 命令不会被拦截。
 
 ## 正式验收
 
