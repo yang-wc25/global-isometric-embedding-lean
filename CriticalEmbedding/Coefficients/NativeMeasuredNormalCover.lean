@@ -64,6 +64,13 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
+private theorem window_point_preimage_ball_isOpen {n d N : ℕ} {Reg ι κ G : Type*}
+    (w : Window Reg ι κ G n d N) (c : CriticalEmbedding.E n) (r : ℝ) :
+    IsOpen (w.point ⁻¹' Metric.ball c r) := by
+  have hcont : Continuous w.point :=
+    (continuous_const (y := w.center)).add (continuous_id.const_smul (w.scale : ℝ))
+  exact Metric.isOpen_ball.preimage hcont
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
@@ -506,7 +513,7 @@ theorem reached_finite_normal_mean_prices_all_affine (basis₀ : Basis (Fin n) �
   exact finite_signed_normal_mean_prices_all (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors)
     (hh:=hh) (g:=g) (atlas:=atlas) (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray)
     tensor basis₀ metric coords chart preferred law support r i x hx N y atN coord
-    (continuous_const.add (continuous_id.const_smul _)).continuousOn maps
+    ((continuous_const (y := centers i)).add (continuous_id.const_smul (terminalWidth : ℝ))).continuousOn maps
     (atPoint.trans (congrFun changes x)) hits forcing force
 
 include hh in
@@ -591,8 +598,7 @@ theorem reached_priced_normal_mean_buffer (basis₀ : Basis (Fin n) ℝ Model) (
     change centers i+(terminalWidth:ℝ) • y∈roomBase a
     rw [coord]
     exact inner
-  have opV : IsOpen V := Metric.isOpen_ball.preimage
-    (continuous_const.add (continuous_id.const_smul _))
+  have opV : IsOpen V := window_point_preimage_ball_isOpen w₀ _ _
   have ye := (reached_preferred_material_coordinate (atlas:=atlas) chart preferred centers
     terminalWidth small i x hx y coord).1
   let O := (V∩e.target)∩(N.domain∩{z | N.forcing z=forcing z})

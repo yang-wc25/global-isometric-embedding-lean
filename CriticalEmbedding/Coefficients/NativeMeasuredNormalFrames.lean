@@ -86,6 +86,13 @@ private theorem clm_norm_le_of_dist_le_and_norm_le
        _ ≤ ‖x - y‖ + ‖y‖ := ContinuousLinearMap.opNorm_add_le (x - y) y
        _ ≤ a + b := add_le_add h1 hy
 
+private theorem window_point_preimage_ball_isOpen {n d N : ℕ} {Reg ι κ G : Type*}
+    (w : Window Reg ι κ G n d N) (c : CriticalEmbedding.E n) (r : ℝ) :
+    IsOpen (w.point ⁻¹' Metric.ball c r) := by
+  have hcont : Continuous w.point :=
+    (continuous_const (y := w.center)).add (continuous_id.const_smul (w.scale : ℝ))
+  exact Metric.isOpen_ball.preimage hcont
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
@@ -762,20 +769,22 @@ theorem reached_affine_normal_row_price (d₁ : ℕ) (L α₀ : ℝ) (hα : 0<α
     (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
     (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (tensor:=tensor) (blocks:=blocks)
     d₁ L α₀ hα
-  refine ⟨Cproj,positive,?_⟩
-  intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar
-    w₀ V w frame f₀ f₁ base strength₁ moved actual field column v unit fit S y hy inner window
-    N affine value deriv metric K early basis₀ chart tol old fast «near» H R
-  have observed : V⊆atlas.observationSet centers terminalWidth i :=
-    polar_native_room_observed (U:=U) rooms a centers terminalWidth
-  have opV : IsOpen V := Metric.isOpen_ball.preimage
-    (continuous_const.add (continuous_id.const_smul _))
-  have normBound : ‖fderiv ℝ field y‖ ≤ tol + ‖fast‖ :=
-    clm_norm_le_of_dist_le_and_norm_le
-      ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le) (le_rfl : ‖fast‖ ≤ ‖fast‖)
-  exact buy a centers start small stage state low analytic grade column v unit (Or.inr fit)
-    (V ∩ e.target) S y (opV.inter e.open_target) (fun _ hz => ⟨observed hz.1, hz.2⟩)
-    (inner hy).1 hy inner window N affine value deriv metric K early (tol + ‖fast‖) normBound
+  apply Exists.intro Cproj
+  constructor
+  · exact positive
+  · intro a centers start small stage state low analytic grade i native e β σ Fn Din pair Fbar
+      w₀ V w frame f₀ f₁ base strength₁ moved actual field column v unit fit S y hy inner window
+      N affine value deriv metric K early basis₀ chart tol old fast «near» H R
+    have observed : V⊆atlas.observationSet centers terminalWidth i :=
+      polar_native_room_observed (U:=U) rooms a centers terminalWidth
+    have opV : IsOpen V := window_point_preimage_ball_isOpen w₀ _ _
+    have hfast : ‖fast‖ ≤ ‖fast‖ := le_rfl
+    have normBound : ‖fderiv ℝ field y‖ ≤ tol + ‖fast‖ :=
+      clm_norm_le_of_dist_le_and_norm_le
+        ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le) hfast
+    exact buy a centers start small stage state low analytic grade column v unit (Or.inr fit)
+      (V ∩ e.target) S y (opV.inter e.open_target) (fun _ hz => ⟨observed hz.1, hz.2⟩)
+      (inner hy).1 hy inner window N affine value deriv metric K early (tol + ‖fast‖) normBound
 
 open MeasureTheory GlobalEmbedding.Offline in
 include hh rawSmooth in

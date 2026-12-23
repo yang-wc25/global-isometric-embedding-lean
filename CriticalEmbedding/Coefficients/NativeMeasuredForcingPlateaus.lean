@@ -107,6 +107,13 @@ private theorem clm_norm_sub_triangle
        _ ≤ ‖x - y‖ + ‖y - z‖ := ContinuousLinearMap.opNorm_add_le (x - y) (y - z)
        _ ≤ a + b := add_le_add hxy hyz
 
+private theorem window_point_preimage_ball_isOpen {n d N : ℕ} {Reg ι κ G : Type*}
+    (w : Window Reg ι κ G n d N) (c : CriticalEmbedding.E n) (r : ℝ) :
+    IsOpen (w.point ⁻¹' Metric.ball c r) := by
+  have hcont : Continuous w.point :=
+    (continuous_const (y := w.center)).add (continuous_id.const_smul (w.scale : ℝ))
+  exact Metric.isOpen_ball.preimage hcont
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
@@ -596,8 +603,7 @@ theorem reached_normal_row_on_purchased_subball (basis₀ : Basis (Fin n) ℝ Mo
   let w₁ : FiniteInstallationFamily.Scale := ⟨min 1 β,lt_min zero_lt_one βpos⟩
   have unit : (w₁:ℝ)≤1 := min_le_left _ _
   have fit : (w₁:ℝ)≤β := min_le_right _ _
-  have opV : IsOpen V := Metric.isOpen_ball.preimage
-    (continuous_const.add (continuous_id.const_smul _))
+  have opV : IsOpen V := window_point_preimage_ball_isOpen w₀ _ _
   obtain ⟨t,ht,ball⟩ := Metric.isOpen_iff.mp (N.openDomain.inter opV) y ⟨yN,yV⟩
   let rad₀ := min (t/2) (min d₀ (w₁:ℝ))
   have pos₀ : 0<rad₀ := lt_min (half_pos ht) (lt_min hd₀ w₁.property)
@@ -667,8 +673,7 @@ theorem reached_normal_forcing_price_on_subball
         WeightedJetBound J v (Metric.closedBall y radius) source gain ∧
         WeightedJetBound J v (Metric.closedBall y radius) N.forcing (‖read‖*gain) := by
   intro i native e β σ Fn Din pair Fbar w₀ V source read gain N y atN atV forcing d₀ hd₀
-  have opV : IsOpen V := Metric.isOpen_ball.preimage
-    (continuous_const.add (continuous_id.const_smul _))
+  have opV : IsOpen V := window_point_preimage_ball_isOpen w₀ _ _
   have obs : V⊆atlas.observationSet centers terminalWidth i :=
     polar_native_room_observed (U:=U) rooms a centers terminalWidth
   obtain ⟨O,sub,opened,mem⟩ := mem_nhds_iff.mp
