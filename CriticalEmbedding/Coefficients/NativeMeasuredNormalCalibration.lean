@@ -30,6 +30,8 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
 open scoped AtlasParameterInstances
+open CriticalEmbedding.Endpoint.InvoicePrimitives SliceCoordinates
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -209,7 +211,7 @@ local notation "Fout" =>
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
           width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
+      (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -259,7 +261,7 @@ local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
         place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors ((pull i) y₀)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ (pull i))
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase k) j ∘ (pull i))
     (fun j => paidHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -348,6 +350,7 @@ local notation "roomShell" basis₀:arg chart:arg i:arg => unitShell basis₀ (c
 local notation "outputRoom" basis₀:arg chart:arg i:arg =>
   ReferenceOutputRoom f (roomShell basis₀ chart i) (fun w : ObsHost => (extChartAt IM (chart i)).symm w.1.1) names
 
+open scoped ComplexOrder MatrixOrder in
 /-- A node uses the two null rows and the phase Hessian of the actual smoothed operator. -/
 def OriginalMeasuredSignedNode (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (coords : Basis (Fin n) ℝ Model)
     (rowOp : Fibre→L[ℝ] ObsOut) (rowJet : Model→L[ℝ] Fibre→L[ℝ] ObsOut)
@@ -481,7 +484,7 @@ theorem smooth_measured_row_calibration_affine {X E₀ Y : Type*}
   · calc
       fderiv ℝ (fun z => (change z).comp (ref z)) y
           = fderiv ℝ (fun z => (T z).comp (ref z)) y := by
-            rw [hd₁.fderiv,hd₂.fderiv,hval]
+            rw [hd₁.fderiv, hd₂.fderiv, sub_self, map_zero, add_zero]
       _ = fderiv ℝ measured y := eq.fderiv_eq
 
   · funext z
@@ -551,6 +554,7 @@ theorem shape_frame_kernel (F : Model→Target) (σ : ℝ)
   apply ext_inner_left ℝ
   intro v
   obtain ⟨u,hu⟩ := spans v
+  change ref z u = actual z v at hu
   let l := InnerProductSpace.toDual ℝ ObsOut v
   let k := InnerProductSpace.toDual ℝ ObsOut u
   have eq : l.comp (src z)=k.comp (row z) := by
@@ -587,7 +591,9 @@ theorem smooth_normal_projector (F : Model→Target) {O : Set Model}
     contDiffOn_const hB (fun _ _ => positive) onto
   exact h.congr fun z hz => by
     change (A z).rangeᗮ.starProjection=metricKernelProjection met (B z)
-    rw [(A z).orthogonal_range,metricKernelProjection_eq_starProjection met read _ (onto z hz)]
+    have equality : (A z).rangeᗮ = (B z).ker := (A z).orthogonal_range
+    exact (congrArg (fun L : Submodule ℝ Target => L.starProjection) equality).trans
+      (metricKernelProjection_eq_starProjection met read (B z) (onto z hz)).symm
 
 theorem smooth_physical_shape_row (σ : ℝ) (F : Model→Target) {O : Set Model}
     (opened : IsOpen O) (hF : ContDiffOn ℝ ∞ F O) (frame : Model→ObsOut→L[ℝ] Target)
@@ -667,7 +673,7 @@ theorem AffineMeasuredShapeChart.relative_frame_floor
   obtain ⟨l,_,frames⟩:=affine
   have atY:N.frame y=(P y).comp (actual y):=by
     rw [frames]
-    simp only [sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id,P]
+    simp only [H,sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id,P]
   have fixed (u:ObsOut):P y (actual y u)=actual y u:=by
     exact congrArg (fun T:ObsOut→L[ℝ]Target=>T u) (atY.symm.trans same)
   refine ⟨l,fun z=>congrFun frames z,?_⟩
@@ -698,7 +704,7 @@ theorem relative_frame_gain_on_ball
     simp only [sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id]
   have fixed (v:ObsOut):proj y (actual y v)=actual y v:=
     congrArg (fun F₁:ObsOut→L[ℝ]Target=>F₁ v) (atBase.symm.trans same)
-  have hΛ:0≤Λ:=(norm_nonneg _).trans slope
+  have hΛ:0≤Λ:=(norm_nonneg l).trans slope
   intro z hz u
   have diff:‖z-y‖≤d:=by simpa only [dist_eq_norm] using (show _root_.Dist.dist z y≤d from hz)
   have cost:‖l (z-y)‖≤(1:ℝ)/2:=(l.le_opNorm _).trans
@@ -918,7 +924,7 @@ theorem NormalMeanChart.forcingPlateau_germ {F:M→Target} {e:OpenPartialHomeomo
     (N:NormalMeanChart Fibre qFrame F e σ) (forcing:Model→StrongDual ℝ Fibre)
     (regular:ContDiffOn ℝ ∞ forcing N.domain) (y:Model) (t:ℝ) (ht:0<t)
     (body:Metric.closedBall y (2*t)⊆N.domain) (z:Model) (hz:z∈Metric.closedBall y t) :
-    (N.forcingPlateau forcing regular y t ht body).forcing=ᶠ[𝓝 z] forcing := by
+    (NormalMeanChart.forcingPlateau N forcing regular y t ht body).forcing=ᶠ[𝓝 z] forcing := by
   let bump:ContDiffBump y:=⟨3*t/2,2*t,by positivity,by linarith⟩
   have fits:z∈Metric.ball y bump.rIn:=(Metric.mem_closedBall.mp hz).trans_lt (by dsimp [bump];linarith)
   filter_upwards [bump.eventuallyEq_one_of_mem_ball fits] with p hp
@@ -938,8 +944,8 @@ theorem NormalMeanChart.forcingPlateau_rank_ball {F:M→Target} {e:OpenPartialHo
     rw [rankDomain]
     exact fun z hz=>⟨inChart hz,rank z hz⟩
   let smooth:=regular.mono N.inside
-  exact ⟨N.forcingPlateau forcing smooth y t ht fit,rfl,rfl,rfl,rfl,rfl,fit,
-    N.forcingPlateau_germ forcing smooth y t ht fit⟩
+  exact ⟨NormalMeanChart.forcingPlateau N forcing smooth y t ht fit,rfl,rfl,rfl,rfl,rfl,fit,
+    NormalMeanChart.forcingPlateau_germ N forcing smooth y t ht fit⟩
 
 theorem native_terminal_ambient_dimension (h : 7≤n)
     (labels : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2*n-1)-n))) :
@@ -972,7 +978,9 @@ theorem scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O)
     exact ((hd.const_smul s⁻¹).sub_const offset).fderiv
   have secondReg : ContDiffOn ℝ ∞ (fderiv ℝ F) O := hF.fderiv_of_isOpen opened (m:=∞) (by simp)
   intro z hz
-  have second := (first.eventuallyEq_of_mem (opened.mem_nhds hz)).fderiv_eq
+  have second : fderiv ℝ (fderiv ℝ f₁) z =
+      fderiv ℝ (fun p => s⁻¹ • fderiv ℝ F p) z :=
+    (first.eventuallyEq_of_mem (opened.mem_nhds hz)).fderiv_eq
   have hd := ((secondReg.contDiffAt (opened.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
   have two : fderiv ℝ (fderiv ℝ f₁) z=s⁻¹ • fderiv ℝ (fderiv ℝ F) z :=
     second.trans (hd.const_smul s⁻¹).fderiv
@@ -1391,7 +1399,7 @@ theorem initial_elected_affine_row_frame_prices
     have p:=weighted_affine_slope_from_measured_jet metric normRow N.row y change opened smoothNorm
       one 1 hy sub ball₁ bounds₁ (N0 ▸ inverse) (by simpa only [one,one_mul] using firstAt) jets
     simpa only [one,one_mul,Λ] using p
-  have slopeJ:(scale:ℝ)*‖change‖≤Λ:=(mul_le_of_le_one_left (norm_nonneg _) bu).trans calibrated
+  have slopeJ:(scale:ℝ)*‖change‖≤Λ:=(mul_le_of_le_one_left (norm_nonneg change) bu).trans calibrated
   have slope₁:(one:ℝ)*‖change‖≤Λ:=by simpa only [one,one_mul] using calibrated
   have lower (z:Model) (hz:z∈B₁) (v:Model):a₀*‖v‖≤‖fderiv ℝ fn z v‖:=(clsB z hz).2 v
   have fr₁:=frame₁ one Ω B₁ opened sub fn normReg inj lower slopes₁ (actual y) U₀ column y ball₁ change Λ slope₁
