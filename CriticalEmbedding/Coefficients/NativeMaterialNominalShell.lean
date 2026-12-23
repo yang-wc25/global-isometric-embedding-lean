@@ -248,31 +248,62 @@ def nominalUnitChartCore
 local notation "chartShell" g:arg core:arg => nominalUnitChartCore (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
   weight Radii baseField parameter bounded c j (g) (core)
 
-private theorem compact_shell_image
-    {Y E V T A P H F : Type*} [TopologicalSpace Y] [TopologicalSpace E]
-    [TopologicalSpace V] [TopologicalSpace T] [TopologicalSpace A]
-    [TopologicalSpace P] [TopologicalSpace H] [TopologicalSpace F]
-    [T2Space A] [T2Space P]
-    {S : Set Y} (hS : IsCompact S)
-    {B : Set (V × T)} (hB : IsCompact B)
-    (foot : Y → E) (hfoot : Continuous foot)
-    {K : Set E} (hK : IsClosed K)
-    (angleY : Y → A) (hangleY : Continuous angleY)
-    (angleB : V × T → A) (hangleB : Continuous angleB)
-    (pulseY : Y → P) (hpulseY : Continuous pulseY)
-    (pulseB : Y × (V × T) → P) (hpulseB : Continuous pulseB)
-    (out : Y × (V × T) → H × F)
-    (hout : ContinuousOn out
-      ((((S ×ˢ B) ∩ (fun w : Y × (V × T) => foot w.1) ⁻¹' K) ∩
-        {w | angleB w.2 = angleY w.1}) ∩ {w | pulseB w = pulseY w.1})) :
-    IsCompact (out ''
-      ((((S ×ˢ B) ∩ (fun w : Y × (V × T) => foot w.1) ⁻¹' K) ∩
-        {w | angleB w.2 = angleY w.1}) ∩ {w | pulseB w = pulseY w.1})) :=
-  ((((hS.prod hB).inter_right (hK.preimage (hfoot.comp continuous_fst))).inter_right
-      (isClosed_eq (hangleB.comp continuous_snd) (hangleY.comp continuous_fst))).inter_right
-    (isClosed_eq hpulseB (hpulseY.comp continuous_fst))).image_of_continuousOn hout
-
 set_option backward.isDefEq.respectTransparency false in
+private theorem nominalUnitChartCore_nsc_cont :
+    ContinuousOn (nominalStressCoordinate b c j) (Tr₀).source :=
+  (chartMaterialStressFrame j b c).toContinuousLinearEquiv.continuous.comp_continuousOn
+    ((NativeStress.coordinateEquiv b).continuous.comp_continuousOn (Tr₀).continuousOn.snd)
+
+private theorem nominalUnitChartCore_H_compact
+    {P₀ : Type*} [TopologicalSpace P₀]
+    (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i))
+    (S' : Set (P₀ × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))))
+    (hS' : IsCompact S') (materialCore : Set M) (compactCore : IsCompact materialCore) :
+    IsCompact
+      ((((S' ×ˢ (Metric.closedBall (0:Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi)) ∩
+        (fun w : (P₀ × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))) × (Vel × ℝ) => w.1.2.1.proj) ⁻¹' materialCore) ∩
+        {w | (fun i => (w.2.1 i : Real.Angle)) = w.1.2.2.1}) ∩
+        {w | pulseMark w.1.2.1.proj w.2.2 = w.1.2.2.2}) := by
+  let A := P₀ × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))
+  let tensorA (v : A) : TS₀ := v.2.1
+  let footA (v : A) : M := v.2.1.proj
+  let angleA (v : A) : Angles := v.2.2.1
+  let pulseA (v : A) : Icc (materialPulseLower 4) (materialPulseUpper 4) := v.2.2.2
+  have htensorA : Continuous tensorA := continuous_fst.comp continuous_snd
+  have hfootA : Continuous footA := (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp htensorA
+  have hangleA : Continuous angleA := continuous_fst.comp (continuous_snd.comp continuous_snd)
+  have hpulseA : Continuous pulseA := continuous_snd.comp (continuous_snd.comp continuous_snd)
+  have hangleB : Continuous (fun vt : Vel × ℝ => (fun i => (vt.1 i : Real.Angle))) :=
+    continuous_pi fun i => Real.Angle.continuous_coe.comp ((continuous_apply i).comp continuous_fst)
+  have hpulseB : Continuous (fun w : A × (Vel × ℝ) => pulseMark (footA w.1) w.2.2) :=
+    (nominal_pulse_continuous weight bounded smooth).comp
+      ((hfootA.comp continuous_fst).prodMk (continuous_snd.comp continuous_snd))
+  have hB : IsCompact (Metric.closedBall (0:Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi) :=
+    (isCompact_closedBall (0:Vel) Real.pi).prod isCompact_Icc
+  exact (((hS'.prod hB).inter_right (compactCore.isClosed.preimage (hfootA.comp continuous_fst))).inter_right
+    (isClosed_eq (hangleB.comp continuous_snd) (hangleA.comp continuous_fst))).inter_right
+    (isClosed_eq hpulseB (hpulseA.comp continuous_fst))
+
+private theorem nominalUnitChartCore_out_cont
+    {P₀ : Type*} [TopologicalSpace P₀]
+    (materialCore : Set M) (inside : materialCore⊆(chart₀).source) :
+    let A := P₀ × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))
+    ContinuousOn (fun w : A × (Vel × ℝ) => ((chart₀ w.1.2.1.proj,w.2.1,w.2.2),nominalStressCoordinate b c j w.1.2.1))
+      ((fun w : A × (Vel × ℝ) => w.1.2.1.proj) ⁻¹' materialCore) := by
+  intro A
+  let D := (fun w : A × (Vel × ℝ) => w.1.2.1.proj) ⁻¹' materialCore
+  have htensorA : Continuous (fun v : A => v.2.1) := continuous_fst.comp continuous_snd
+  have hfootA : Continuous (fun v : A => v.2.1.proj) :=
+    (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp htensorA
+  have domain (w : A × (Vel × ℝ)) (hw : w∈D) : w.1.2.1.proj∈(chart₀).source := inside hw
+  have csp : ContinuousOn (fun w : A × (Vel × ℝ) => chart₀ w.1.2.1.proj) D :=
+    (continuousOn_extChartAt (I:=IM) c).comp (hfootA.comp continuous_fst).continuousOn domain
+  have sc : ContinuousOn (fun w : A × (Vel × ℝ) => nominalStressCoordinate b c j w.1.2.1) D :=
+    (nominalUnitChartCore_nsc_cont b c j).comp (htensorA.comp continuous_fst).continuousOn
+      (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
+  exact (csp.prodMk ((continuous_fst.comp continuous_snd).continuousOn.prodMk
+    (continuous_snd.comp continuous_snd).continuousOn)).prodMk sc
+
 /-- The charted shell is the continuous image of the closed incidence
 conditions on the compact physical unit shell and the two closed phase
 domains, also at the endpoints of the pulse. -/
@@ -284,35 +315,19 @@ theorem nominalUnitChartCore_compact
     (smooth : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight i)) (materialCore : Set M)
     (compactCore : IsCompact materialCore) (inside : materialCore⊆(chart₀).source) :
     IsCompact (chartShell g materialCore) := by
-  classical
   let Ambient := Par × (TS₀ × Angles × Icc (materialPulseLower 4) (materialPulseUpper 4))
   let S : Set MovingMark := Unit₀ g ∩ (fun y : MovingMark => y.val.1) ⁻¹' {parameter}
   have cs : IsCompact S := nominal_fixed_unit_shell_compact b «D» raw z m ρ sf θ d ds ε δ C code
     Radii baseField parameter g imm regular
   let S' : Set Ambient := Subtype.val '' S
   have cs' : IsCompact S' := cs.image continuous_subtype_val
-  let B : Set (Vel × ℝ) := Metric.closedBall (0:Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi
-  have hB : IsCompact B := (isCompact_closedBall (0:Vel) Real.pi).prod isCompact_Icc
-  let tensorA (v : Ambient) : TS₀ := v.2.1
-  let footA (v : Ambient) : M := v.2.1.proj
-  let angleA (v : Ambient) : Angles := v.2.2.1
-  let pulseA (v : Ambient) : Icc (materialPulseLower 4) (materialPulseUpper 4) := v.2.2.2
-  have htensorA : Continuous tensorA := continuous_fst.comp continuous_snd
-  have hfootA : Continuous footA := (FiberBundle.continuous_proj (SymmetricSquare Model) (fun x : M => Old x)).comp htensorA
-  have hangleA : Continuous angleA := continuous_fst.comp (continuous_snd.comp continuous_snd)
-  have hpulseA : Continuous pulseA := continuous_snd.comp (continuous_snd.comp continuous_snd)
-  let angleB (vt : Vel × ℝ) : Angles := fun i => (vt.1 i : Real.Angle)
-  have hangleB : Continuous angleB := continuous_pi fun i =>
-    Real.Angle.continuous_coe.comp ((continuous_apply i).comp continuous_fst)
-  let pulseB (w : Ambient × (Vel × ℝ)) : Icc (materialPulseLower 4) (materialPulseUpper 4) :=
-    pulseMark (footA w.1) w.2.2
-  have hpulseB : Continuous pulseB :=
-    (nominal_pulse_continuous weight bounded smooth).comp
-      ((hfootA.comp continuous_fst).prodMk (continuous_snd.comp continuous_snd))
-  let H := (((S' ×ˢ B) ∩ (fun w : Ambient × (Vel × ℝ) => footA w.1) ⁻¹' materialCore) ∩
-    {w | angleB w.2 = angleA w.1}) ∩ {w | pulseB w = pulseA w.1}
+  let H : Set (Ambient × (Vel × ℝ)) :=
+    (((S' ×ˢ (Metric.closedBall (0:Vel) Real.pi ×ˢ Icc (-Real.pi) Real.pi)) ∩
+      (fun w : Ambient × (Vel × ℝ) => w.1.2.1.proj) ⁻¹' materialCore) ∩
+      {w | (fun i => (w.2.1 i : Real.Angle)) = w.1.2.2.1}) ∩
+      {w | pulseMark w.1.2.1.proj w.2.2 = w.1.2.2.2}
   let output (w : Ambient × (Vel × ℝ)) : Host₀ × Fibre :=
-    ((chart₀ (footA w.1), w.2.1, w.2.2), nominalStressCoordinate b c j (tensorA w.1))
+    ((chart₀ w.1.2.1.proj, w.2.1, w.2.2), nominalStressCoordinate b c j w.1.2.1)
   have image : output '' H = chartShell g materialCore := by
     ext point
     constructor
@@ -320,19 +335,12 @@ theorem nominalUnitChartCore_compact
       exact ⟨y,hy.1,hy.2,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
     · rintro ⟨y,hy,hp,footAt,a,t,ha,ht,angleAt,pulseAt,rfl⟩
       exact ⟨(y.val,a,t),⟨⟨⟨⟨⟨y,⟨hy,hp⟩,rfl⟩,ha,ht⟩,footAt⟩,angleAt⟩,pulseAt⟩,rfl⟩
-  have domain (w : Ambient × (Vel × ℝ)) (hw : w ∈ H) : footA w.1 ∈ (chart₀).source := inside hw.1.1.2
-  have csp : ContinuousOn (fun w : Ambient × (Vel × ℝ) => chart₀ (footA w.1)) H :=
-    (continuousOn_extChartAt (I:=IM) c).comp (hfootA.comp continuous_fst).continuousOn domain
-  have nsc : ContinuousOn (nominalStressCoordinate b c j) (Tr₀).source :=
-    (chartMaterialStressFrame j b c).toContinuousLinearEquiv.continuous.comp_continuousOn
-      ((NativeStress.coordinateEquiv b).continuous.comp_continuousOn (Tr₀).continuousOn.snd)
-  have sc : ContinuousOn (fun w : Ambient × (Vel × ℝ) => nominalStressCoordinate b c j (tensorA w.1)) H :=
-    nsc.comp (htensorA.comp continuous_fst).continuousOn
-      (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
+  have hH : IsCompact H :=
+    nominalUnitChartCore_H_compact (P₀:=Par) weight bounded smooth S' cs' materialCore compactCore
   have hout : ContinuousOn output H :=
-    (csp.prodMk ((continuous_fst.comp continuous_snd).continuousOn.prodMk (continuous_snd.comp continuous_snd).continuousOn)).prodMk sc
+    (nominalUnitChartCore_out_cont (P₀:=Par) b c j materialCore inside).mono (fun _ hw => hw.1.1.2)
   rw [← image]
-  exact compact_shell_image cs' hB footA hfootA compactCore.isClosed angleA hangleA angleB hangleB pulseA hpulseA pulseB hpulseB output hout
+  exact hH.image_of_continuousOn hout
 
 theorem nominalUnitChartCore_in_target
     (g : ContMDiffRiemannianMetric IM ∞ Model (TangentSpace IM : M→Type _)) {materialCore : Set M}
