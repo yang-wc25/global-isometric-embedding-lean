@@ -6,7 +6,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -314,7 +314,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q

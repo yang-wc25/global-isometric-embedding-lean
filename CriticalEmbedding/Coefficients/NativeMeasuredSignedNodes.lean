@@ -7,7 +7,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -315,7 +315,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -516,7 +516,7 @@ theorem FiniteGaussianChartRooms.original_preferred_weak_quadratic_templates
     simpa only [←charts i] using atlas.supportCutoff i
   have data (i:«ι») := FiniteGaussianChartRooms.nominal_weak_unit_sampling_fields
     (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight)
     (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
     (bounded:=fun h x=>(fields.2.1 h x).2) (j:=tensor) g imm old regular order rawRadius κ
     jets total geometry hr hk chart (originalCutoffBody atlas chart)
@@ -658,7 +658,7 @@ theorem FiniteGaussianChartRooms.original_rank_recovery_and_sampling
     simpa only [←charts i] using atlas.supportCutoff i
   obtain ⟨δ₁,hδ,keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
     (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight)
     (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
     (bounded:=fun h x => (fields.2.1 h x).2) (j:=tensor) g imm old href regular order rawRadius κ
     jets total geometry hr hk chart (originalCutoffBody atlas chart)
@@ -711,7 +711,7 @@ theorem FiniteGaussianChartRooms.original_quadratic_rank_recovery_and_sampling
     simpa only [←charts i] using atlas.supportCutoff i
   obtain ⟨δ₁,hδ,keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
     (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight)
     (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray) (parameter:=q)
     (bounded:=fun h x => (fields.2.1 h x).2) (j:=tensor) g imm old href regular order rawRadius κ
     jets total geometry hr hk chart (originalCutoffBody atlas chart)
@@ -932,7 +932,7 @@ theorem funded_signed_kernel_data
         (stage : ℕ) (state : State),shapeAt₀ terminalWidth a centers start small stage state tol →
         let measured := physicalShapeJetAt (smoothed₀ terminalWidth a centers start small stage state) y
         rankedKernelData requireRank measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured ((originalModel₀ terminalWidth i a (centers i)) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol := by
   intro validCutoff rates allFees x
   obtain ⟨a,ha,arrives⟩ := funded_polar_smoothed_target (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
@@ -962,7 +962,7 @@ theorem funded_signed_kernel_data
   have frozen := original_polar_frozen_packet (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
     (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
     tensor basis₀ i (chart i) a (charts i) (centers i) y hy solve hs rangeχ marked imm rad geom rot hd hflag hsite smooth
-  have zeroEq : originalModel₀ terminalWidth i a (centers i) y=fixedAt x :=
+  have zeroEq : (originalModel₀ terminalWidth i a (centers i)) y=fixedAt x :=
     frozen.1.trans (congrArg fixedAt atPoint)
   have close : ‖measured.1-fixedAt x‖≤tol := by
     rw [←zeroEq,←dist_eq_norm]
@@ -1114,7 +1114,7 @@ def OriginalRoomSignedIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : F
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small stage state) y
           rankedKernelData requireRank measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured ((originalModel₀ terminalWidth i a (centers i)) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol
 
 /-- The full source order, true kernel and distance to the frozen jet
@@ -1147,7 +1147,7 @@ def OriginalRoomQuarticIteration (basis₀ : Basis (Fin n) ℝ Model) (metric : 
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small stage state) y
           rankedKernelData true measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured ((originalModel₀ terminalWidth i a (centers i)) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol
 
 include hh in
@@ -1192,7 +1192,7 @@ theorem OriginalRoomQuarticIteration.installed_first_state (basis₀ : Basis (Fi
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small 0 state) y
           rankedKernelData true measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured ((originalModel₀ terminalWidth i a (centers i)) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol := by
   intro h₀ firstBounds state
   obtain ⟨slot,material,atCenters⟩:=gaussian
@@ -1299,7 +1299,7 @@ theorem OriginalRoomQuarticIteration.with_successor_entries
           let measured := physicalShapeJetAt
             (smoothed₀ terminalWidth a centers (starts i (centers i)) small stage state) y
           rankedKernelData true measured.1 (trueNodes basis₀ metric coords chart law support r i x hx measured.1 measured.2) ∧
-          _root_.Dist.dist measured (originalModel₀ terminalWidth i a (centers i) y,
+          _root_.Dist.dist measured ((originalModel₀ terminalWidth i a (centers i)) y,
             originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y)<tol := by
   obtain ⟨slot,member,serve⟩:=paid
   refine ⟨slot,member,?_⟩
