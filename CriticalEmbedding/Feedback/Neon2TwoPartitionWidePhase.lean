@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
+import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
 
 /-!
 # Two-Partition Band-0 ⊕ Band-1 Carrier & Four-Stage Integration Bridge (`Neon2TwoPartitionCarrierIntegration`)
@@ -114,7 +114,6 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -170,7 +169,7 @@ theorem wideGaussianLocalPhase_live_phase_jet {n : ℕ} {L M : Type*} [Fintype L
   have target : x ∈ ob.target :=
     nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ obs
   let g := (mat.chart : M → E n) ∘ (ob.symm : E n → M)
-  have maximal (i : L) : site.chart i ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have maximal (i : L) :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
   have smooth : ContDiffAt ℝ ∞ g x :=
     (maximalTransition_contDiffOn (maximal mat.source) (maximal o)).contDiffAt
@@ -338,9 +337,31 @@ theorem nativeGridPaletteWindow_subset_enlarged {n : ℕ} {L M : Type*} [Fintype
     (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M) (origins : L → E n) (b : {t : ℝ // 0 < t})
     (o : L) (idx : Fin n → ℤ) {R_hit : ℝ} (hR : ((n : ℝ) + 1) * (b : ℝ) ≤ R_hit) :
     nativeGridPaletteWindow site origins b o idx ⊆
-      twoPartitionEnlargedWindow site origins b o idx R_hit := fun _ hy =>
-  ⟨hy.1, Metric.mem_closedBall.mpr
-    ((original_charged_palette_center_radius site origins b o idx hy).trans hR)⟩
+      twoPartitionEnlargedWindow site origins b o idx R_hit := by
+  intro p hy
+  refine ⟨hy.1, Metric.mem_closedBall.mpr (le_trans ?_ hR)⟩
+  -- This estimate uses only the chart inverse at p and the coordinate box.
+  let e:=site.chart o
+  let c:=nativeGridCenter (origins o) b idx
+  let v:=nativeChart e c b (e.symm p)
+  have q (j:Fin n):|v j|≤1:=(hy.2.2 j).le
+  have sq:‖v‖^2≤(n:ℝ):=by
+    rw [EuclideanSpace.norm_sq_eq]
+    calc
+      ∑j:Fin n,‖v j‖^2 ≤ ∑_j:Fin n,(1:ℝ)^2:=by
+        apply Finset.sum_le_sum
+        intro j _
+        exact pow_le_pow_left₀ (norm_nonneg _) (by simpa only [Real.norm_eq_abs] using q j) _
+      _=(n:ℝ):=by simp
+  have vBound:‖v‖≤(n+1:ℝ):=by
+    by_contra! bad
+    have large:=mul_self_lt_mul_self (show 0≤(n+1:ℝ) by positivity) bad
+    nlinarith [sq_nonneg (n:ℝ)]
+  have iden:p-c=(b:ℝ) • v:=by
+    change p-c=(b:ℝ) • ((b:ℝ)⁻¹ • (e (e.symm p)-c))
+    rw [e.right_inv hy.1,smul_smul,mul_inv_cancel₀ b.property.ne',one_smul]
+  rw [dist_eq_norm,iden,norm_smul,Real.norm_eq_abs,abs_of_pos b.property,mul_comm (n+1:ℝ)]
+  exact mul_le_mul_of_nonneg_left vBound b.property.le
 
 theorem mem_twoPartitionEnlargedWindow_of_source_ball {n : ℕ} {L M : Type*}
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
@@ -475,7 +496,11 @@ theorem twoPartition_left_enlarged_support_anchor
   have ownerJump : dist (own (obs.symm z)) (own (obs.symm y)) ≤ A * (((n : ℝ) + 1) * (b : ℝ) + R_hit) := by
     have bound : A * dist z y ≤ A * (((n : ℝ) + 1) * (b : ℝ) + R_hit) :=
       mul_le_mul_of_nonneg_left d (zero_le_one.trans hA)
-    exact jump.trans (by simpa only [obs.right_inv visible, obs.right_inv seen.1] using bound)
+    have onChart : A * dist (obs (obs.symm z)) (obs (obs.symm y)) ≤
+        A * (((n : ℝ) + 1) * (b : ℝ) + R_hit) := by
+      rw [obs.right_inv visible, obs.right_inv seen.1]
+      exact bound
+    exact jump.trans onChart
   have inEight : dist (own (obs.symm z)) (R₀ i.val).center ≤ 8 * (w₀ : ℝ) := by
     have tri := dist_triangle (own (obs.symm z)) (own (obs.symm y)) (R₀ i.val).center
     linarith only [tri, ownerJump, mesh, inFour]
@@ -695,7 +720,11 @@ theorem twoPartition_right_letter_support_anchor
   have ownerJump : dist (own (obs.symm z)) (own (obs.symm y)) ≤ A * (((n : ℝ) + 1) * (b : ℝ) + R_hit) := by
     have bound : A * dist z y ≤ A * (((n : ℝ) + 1) * (b : ℝ) + R_hit) :=
       mul_le_mul_of_nonneg_left d (zero_le_one.trans hA)
-    exact jump.trans (by simpa only [obs.right_inv visible, obs.right_inv seen.1] using bound)
+    have onChart : A * dist (obs (obs.symm z)) (obs (obs.symm y)) ≤
+        A * (((n : ℝ) + 1) * (b : ℝ) + R_hit) := by
+      rw [obs.right_inv visible, obs.right_inv seen.1]
+      exact bound
+    exact jump.trans onChart
   have inEight : dist (own (obs.symm z)) (R₁ j.val).center ≤ 8 * (w₀ : ℝ) := by
     have tri := dist_triangle (own (obs.symm z)) (own (obs.symm y)) (R₁ j.val).center
     linarith only [tri, ownerJump, mesh, inFour, hwLe]
