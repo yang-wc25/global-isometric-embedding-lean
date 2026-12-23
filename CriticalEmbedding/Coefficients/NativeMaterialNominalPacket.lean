@@ -408,7 +408,74 @@ theorem nominalPacketDerivative_original (x : M) (hx : x∈(chart₀).source)
     (originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) (torusLine φ ω₀ h)) T]
   rw [chartOutputCovector_apply,
     show ω₀=mvfderiv IM Φ x tangent from masterSpeed_in_chart «D» raw hf c x hx v]
-  rfl
+  exact Finset.sum_congr rfl fun _ _ => rfl
+
+private theorem gaussianValuePacket_apply_eq
+    (mark : UnitMark) {h r : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm mark.1.1) (A : Old mark.1.1) :
+    gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord := ord₄)
+      materialRad baseField mark labels basis parameter A =
+      packetStratumRows labels basis (Hold (sprayMark ord₄ mark)).toLinearMap
+        (originalFourierResidual «D» raw z sf ds mark.1.1
+          (fun l => (materialMarkColumn (f := f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2) A := by
+  have hcol : (fun l => (gaussianValueColumn (f := f) ord₄ materialRad baseField mark parameter l).toLinearMap) =
+      (fun l => (materialMarkColumn (f := f) ord₄ materialRad baseField mark parameter l).toLinearMap) :=
+    funext fun l => congrArg (fun T : FourEnergy →L[ℝ] Amb => ((Nrm mark.1.1).orthogonalProjectionOnto.comp T).toLinearMap)
+      (materialSpray_pullback (f := f) ord₄ materialRad baseField (materialRawDecode (n := n) parameter) mark.1 ((sprayLabel n).symm l))
+  change packetStratumRows labels basis (Hold (sprayMark ord₄ mark)).toLinearMap
+      (originalFourierResidual «D» raw z sf ds mark.1.1
+        (fun l => (gaussianValueColumn (f := f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2) A = _
+  rw [hcol]
+
+private theorem nominalPacketShape_eq_chartNamedShape
+    (mark : UnitMark) (hx : mark.1.1∈(chart₀).source) (a : Vel) (t : ℝ)
+    (angular : (fun i => (a i:Real.Angle))=mark.2)
+    (pulse : sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ mark.1.2=pulseMark mark.1.1 t)
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i))
+    (solved : ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ Sol)
+    {h r : ℕ} (labels : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
+    (basis : CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm mark.1.1) :
+    let x := mark.1.1
+    let z₀ := (chart₀ x,a,t)
+    let fr := completeObservationMap labels (Nrm x) basis
+    let packet := gaussianValuePacket «D» raw z m ρ sf θ d ds ε δ C code (ord:=ord₄)
+      materialRad baseField mark labels basis parameter
+    fr.comp (C₀ z₀) = chartNamedShape j hx packet.toLinearMap := by
+  intro x z₀ fr packet
+  let T := originalChartTensorEquiv j hx
+  have cols : cols₀ t x=materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter := by
+    funext l
+    rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code (materialPulseInterval 4).2.1 materialRad baseField spray]
+    apply ContinuousLinearMap.ext
+    intro h
+    apply Subtype.ext
+    have hpt : (time₀ t) x = physicalPulseCoordinate (materialPulseInterval 4).2.1
+        (sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ mark.1.2) :=
+      congrArg (physicalPulseCoordinate (materialPulseInterval 4).2.1) pulse.symm
+    simp only [SliceCoordinates.electedSliceColumn,ContinuousLinearMap.coe_codRestrict_apply,hpt]
+    rfl
+  apply ContinuousLinearMap.ext
+  intro Q
+  ext i
+  have h1 : (fr.comp (C₀ z₀) Q) i =
+      packetStratumRows labels basis (Hold (sprayMark ord₄ mark)).toLinearMap
+        (originalFourierResidual «D» raw z sf ds x
+          (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2)
+        (T.symm Q) i := by
+    change (completeObservationMap labels (Nrm x) basis (C₀ z₀ Q)) i = _
+    rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray
+      parameter bounded c j x hx hf solved a t Q, angular, ←pulse, cols]
+    rw [completeObservationMap_on_packet labels (Nrm x) basis
+      (Hold (x,mark.2,sprayPulse (materialPulseLower 4) (materialPulseUpper 4) ord₄ mark.1.2)).toLinearMap
+      (originalFourierResidual «D» raw z sf ds x
+        (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) mark.2)
+      (T.symm Q)]
+    rfl
+  have h2 : (chartNamedShape j hx packet.toLinearMap Q) i = packet (T.symm Q) i :=
+    (congrArg (fun R : Fibre => chartNamedShape j hx packet.toLinearMap R i) (T.apply_symm_apply Q).symm).trans
+      (chartNamedShape_apply j hx packet.toLinearMap (T.symm Q) i)
+  exact h1.trans ((congrFun (gaussianValuePacket_apply_eq «D» raw z m ρ sf θ d ds ε δ C code
+    Radii baseField parameter mark labels basis (T.symm Q)) i).symm.trans h2.symm)
 
 section Core
 
@@ -496,17 +563,9 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
       congrArg (physicalPulseCoordinate width₄) pulse.symm
     simp only [SliceCoordinates.electedSliceColumn,ContinuousLinearMap.coe_codRestrict_apply,hpt]
     rfl
-  have named : fr.comp (C₀ z₀)=shape := by
-    apply ContinuousLinearMap.ext
-    intro Q
-    change completeObservationMap labels (Nrm x) basis (C₀ z₀ Q)=_
-    rw [nominalPacketShape_original b «D» raw z m ρ sf θ d ds ε δ C code weight Radii baseField spray
-      parameter bounded c j x hx hf solved a t Q,angular,←pulse,cols]
-    rw [completeObservationMap_on_packet labels (Nrm x) basis
-      (Hold (x,(μ u).2,sprayPulse lo₄ hi₄ ord₄ (μ u).1.2)).toLinearMap
-      (originalFourierResidual «D» raw z sf ds x (fun l => (materialMarkColumn (f:=f) ord₄ materialRad baseField mark parameter l).toLinearMap) (μ u).2)
-      ((originalChartTensorEquiv j hx).symm Q)]
-    rfl
+  have named : fr.comp (C₀ z₀)=shape :=
+    nominalPacketShape_eq_chartNamedShape b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
+      baseField spray parameter bounded c j mark hx a t angular pulse hf solved labels basis
   have matchEntry (ν row : Fin 2) (i k : Fin 96) :
       ((table ν).1.transpose*(table row).2) i k=((original.1 ν).transpose*original.2 row) i k := by
     let e := P.gaussianNormalRead parameter u hp labels basis (L.u group w) (L.right group w row)
@@ -532,19 +591,23 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
       (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
       L.u L.right L.left w group=pairStructuredReading original :=
     (dite_eq_left hp).trans (congrArg pairStructuredReading horg.symm)
-  have same : L.terminalGroupTarget w hp group labels basis j metric coords hx des=pairStructuredReading original := by
-    change pairStructuredReading (fun i => (table i).1,fun i => (table i).2)=_
-    rw [pairStructuredReading_prod,pairStructuredReading_prod]
-    apply congrArg cubicStructuredReading
-    funext ν row
-    exact Matrix.ext (matchEntry ν row)
+  have same : L.terminalGroupTarget w hp group labels basis j metric coords hx des=pairStructuredReading original :=
+    (pairStructuredReading_prod (fun i => (table i).1) (fun i => (table i).2)).trans
+      ((congrArg cubicStructuredReading (funext fun ν => funext fun row => Matrix.ext (matchEntry ν row))).trans
+        (pairStructuredReading_prod original.1 original.2).symm)
   have eqTarget := same.trans sameOriginal.symm
   refine ⟨eqTarget,?_,?_⟩
-  · rw [named]
+  · have hdist : dist (L.terminalGroupTarget w hp group labels basis j metric coords hx des)
+        (P.continuedGaussianTarget b old a₀ ha₀ imm (completeOutputOrder «D».beforePulse (n-1))
+          (fun y => originalGaussianBasis (f:=f) imm (μ y).1.1) (fun y => originalGaussianTangent b (μ y).1.1)
+          L.u L.right L.left w group) ≤ low :=
+      (congrArg (fun z => dist z _) eqTarget).trans_le ((dist_self _).trans_le hlow)
     have stored := L.installed_rows_at_core_of_jet_distance (g:=g) width₄ spray group v K low core sub w hw hp gonto
-      labels basis j metric coords hx des (by rw [eqTarget,dist_self]; exact hlow)
+      labels basis j metric coords hx des hdist
     have weak := L.high_named_weak_independent w (sub hw) hp group width₄ spray gonto labels basis j metric positive hx
-    exact ⟨move (L.u group w),fun i => move (L.right group w i),fun i => T (Y i),stored,weak⟩
+    have hinst : InstalledWeakCubicSuccess labels j metric coords shape des (T σ₀) sign :=
+      ⟨move (L.u group w),fun i => move (L.right group w i),fun i => T (Y i),stored,weak⟩
+    exact Eq.subst (motive := fun S => InstalledWeakCubicSuccess labels j metric coords S des (T σ₀) sign) named.symm hinst
   · let X := P.cubicCompression b parameter (site₀ parameter u) hs imm
     let moved := P.varyingStressEquiv b old a₀ ha₀ parameter u hp imm ((cubicKernelCoordinatesEquiv (cmp₀).ker).symm ξ)
     let N := P.nativeStressAtMark b parameter u hp imm
@@ -561,8 +624,7 @@ theorem MaterialKernelPatch.RawSignedProgram.nominal_core_weak_installed_and_ker
       exact (mat.2.1 moved k k).symm.trans (P.heldTensor_read b (site₀ parameter u) hs moved.val k k)
     have eqv : (lift moved).val=originalChartTensorEquiv j hx σ₀ :=
       (hlift.1 moved).trans (congrArg (originalChartTensorEquiv j hx) rep.symm)
-    rw [named,←eqv]
-    exact (lift moved).property
+    exact ((ContinuousLinearMap.congr_fun named (T σ₀)).trans (congrArg shape eqv.symm)).trans (lift moved).property
 
 theorem MaterialKernelPatch.RawSignedProgram.nominal_core_installed_and_kernel
     (L : P.RawSignedProgram b old a₀ ha₀ imm F)

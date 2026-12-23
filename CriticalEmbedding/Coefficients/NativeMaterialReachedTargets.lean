@@ -667,12 +667,13 @@ theorem OriginalPolarSeeds.installed_signed_targets
     refine ⟨atlas.chart i x,subset_tsupport _ (within.2.1.trans_ne one_ne_zero),?_⟩
     rw [←value]
     exact src
-  have base : Y₀.val.2.1.proj∈cores i := (congrArg Prod.fst physical).symm ▸ point
+  have hfst : Y₀.val.2.1.proj = x := congrArg Prod.fst physical
+  have base : Y₀.val.2.1.proj∈cores i := hfst.symm ▸ point
   have reached : (Y₀.val.2.1.proj,Y₀.val.2.2)=
       ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y),
         angles₀ s ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y)),
-        polarPulse ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y))) := by
-    simpa only [src] using physical
+        polarPulse ((extChartAt IM (chart i)).symm (center i+(s:ℝ) • y))) :=
+    physical.trans (congrArg (fun u : M => (u, angles₀ s u, polarPulse u)) src.symm)
   exact FiniteGaussianChartRooms.installed_reached_target (b:=b) («D»:=«D») (raw:=raw) (z:=z) (seed:=seed) (m:=m)
       (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code)
       (σ:=σ) (strength:=strength) (weight:=weight) (u:=u) (height:=materialHeight₀) (h₀:=h₀)
