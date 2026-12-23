@@ -49,7 +49,6 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
@@ -60,6 +59,102 @@ universe u v
 /-! ## Section 1: Wide-Body Phase Extension & Two-Register Maps -/
 
 /-! ## Section 2: Two-Partition Closed-Ball Phase Jets & Union-Palette `MaterialGridCarrierSource` -/
+
+section FullDomainRescaling
+
+open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation.FirstJetClass
+open CriticalEmbedding.Installation.PolarGap
+variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [CompactSpace M] [Fintype L]
+  {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {idx : L}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ, Model)
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+
+-- The normalized derivative and second derivative on the full chart.
+private theorem transport_chart_divided_jets :
+    let e := site.chart idx
+    let F := site.reference ∘ (e.symm:Model→M)
+    let B := site.G ∘ (e.symm:Model→M)
+    ∀ z∈e.target, firstJetNormal (fderiv ℝ B z)=firstJetNormal (fderiv ℝ F z) ∧
+      ∀ u v,fderiv ℝ (fderiv ℝ B) z u v=(site.scale:ℝ)⁻¹ • fderiv ℝ (fderiv ℝ F) z u v := by
+  intro e F B
+  have atlas : e∈IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart idx) (site.center idx) site.scale
+  have smooth : ContDiffOn ℝ ∞ F e.target := fun y hy =>
+    (((site.smooth (e.symm y)).comp y
+      (contMDiffAt_symm_of_mem_maximalAtlas atlas hy)).contDiffAt).contDiffWithinAt
+  have diff := smooth.fderiv_of_isOpen e.open_target (m:=∞) (by simp)
+  have first : EqOn (fderiv ℝ B) (fun y=>(site.scale:ℝ)⁻¹ • fderiv ℝ F y) e.target := by
+    intro y hy
+    have hd := ((smooth.contDiffAt (e.open_target.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
+    exact (hd.const_smul ((site.scale:ℝ)⁻¹)).fderiv
+  intro z hz
+  have hd := ((diff.contDiffAt (e.open_target.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
+  have second : fderiv ℝ (fderiv ℝ B) z=(site.scale:ℝ)⁻¹ • fderiv ℝ (fderiv ℝ F) z :=
+    ((first.eventuallyEq_of_mem (e.open_target.mem_nhds hz)).fderiv_eq).trans
+      (hd.const_smul ((site.scale:ℝ)⁻¹)).fderiv
+  refine ⟨?_, fun u v => by
+    rw [second, ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]⟩
+  unfold firstJetNormal
+  congr 1
+  rw [first hz]
+  ext w
+  constructor
+  · rintro ⟨v,rfl⟩
+    exact ⟨(site.scale:ℝ)⁻¹ • v,map_smul _ _ _⟩
+  · rintro ⟨v,rfl⟩
+    refine ⟨(site.scale:ℝ) • v,?_⟩
+    change (site.scale:ℝ)⁻¹ • (fderiv ℝ F z) ((site.scale:ℝ) • v)=_
+    rw [map_smul,smul_smul,inv_mul_cancel₀ site.scale.property.ne',one_smul]; rfl
+
+/-- Change to the divided reference map without restricting to the active
+partition collar. This keeps the original packet's full domain, row, frame,
+metric and stress, including on a wide second-band window. -/
+def wholePacketChart {S₀ : Type} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀]
+    [FiniteDimensional ℝ S₀] {h : ℕ}
+    (N : NormalMeanChart S₀ h site.reference (site.chart idx) site.σ) : NormalMeanChart S₀ h site.G (site.chart idx) site.slope where
+  domain:=N.domain
+  openDomain:=N.openDomain
+  inside:=N.inside
+  support:=N.support
+  compact:=N.compact
+  buffered:=N.buffered
+  stress:=N.stress
+  metric:=N.metric
+  row:=N.row
+  frame:=N.frame
+  forcing:=N.forcing
+  metricSmooth:=N.metricSmooth
+  rowSmooth:=N.rowSmooth
+  frameSmooth:=N.frameSmooth
+  forcingSmooth:=N.forcingSmooth
+  positive:=N.positive
+  onto:=N.onto
+  vanishes:=N.vanishes
+  normal:=by
+    intro z hz b
+    change N.frame z b∈firstJetNormal (fderiv ℝ (site.G ∘ ((site.chart idx).symm:Model→M)) z)
+    rw [(transport_chart_divided_jets (site:=site) (idx:=idx) z (N.inside hz)).1]
+    exact N.normal z hz b
+  shape:=by
+    intro z hz u v
+    let e := site.chart idx
+    let B := site.G ∘ (e.symm:Model→M)
+    let F := site.reference ∘ (e.symm:Model→M)
+    have jets := transport_chart_divided_jets (site:=site) (idx:=idx) z (N.inside hz)
+    have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+        K₁ = K₂ → ∀ w : Target, K₁.starProjection w = K₂.starProjection w := by
+      rintro K _ _ _ rfl w; rfl
+    change N.row z (N.stress.symm (symmetricSquareProduct Model u v))=
+      site.slope⁻¹ • (N.frame z).adjoint
+        ((firstJetNormal (fderiv ℝ B z)).starProjection (fderiv ℝ (fderiv ℝ B) z u v))
+    rw [N.shape z hz u v,hproj _ _ jets.1,jets.2 u v]
+    change ((site.scale:ℝ)*site.slope)⁻¹ • _=_
+    simp only [map_smul,smul_smul,_root_.mul_inv_rev]
+
+end FullDomainRescaling
 
 section TwoPartitionCarrierSource
 
@@ -136,7 +231,7 @@ theorem twoPartition_closed_ball_phase_jets
   intro phase₁ installed cover₀ layout₀ named₀ cover₁ layout₁ named₁ δ A hA compare carried
     origins b o idx R_hit collar mesh liveCell observation N value bounded₀ bounded₁ obs O pal₀ pal₁ c T ξ m hSupp l hl
   have hTnn : 0 ≤ T := zero_le_one.trans (site.atlas.integerPacketTransitionCost_spec site.window site.closed site.inside N).1
-  have maximal (i : L) : site.chart i ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+  have maximal (i : L) : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
     nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
   rcases Finset.mem_union.mp (hSupp hl) with hl₀ | hl₁
   · change l ∈ ((Finset.univ : Finset (Fin U₀.weight.count)).filter (fun a =>
@@ -425,7 +520,10 @@ theorem twoPartition_material_grid_source
         intro l hl
         have positive := posWeight.trans_le (fastest l hl)
         have ratio := (div_le_one positive).mpr (fastest l hl)
-        have cov : ‖ξ l‖ ≤ value * T := by rw [← ((jets l hl).2 c center).1]; exact firstJet l hl c center
+        have cov : ‖ξ l‖ ≤ value * T := by
+          have lineEq : fderiv ℝ (installed.phase o l) c = ξ l := ((jets l hl).2 c center).1
+          rw [← lineEq]
+          exact firstJet l hl c center
         rw [norm_smul, Real.norm_eq_abs, abs_mul, abs_of_nonneg (div_nonneg posWeight.le positive.le)]
         exact mul_le_mul (mul_le_of_le_one_right (abs_nonneg _) ratio) cov (norm_nonneg _) (abs_nonneg _)
       _ = (∑ l ∈ m.support, |(m l : ℝ)|) * (value * T) := (Finset.sum_mul ..).symm
@@ -648,12 +746,13 @@ theorem twoPartition_grid_carrier_from_paid_rows
                   (site.chart o).symm z ∈ (site.chart (cover₀.source a)).symm '' cover₀.body a
               | .inr k => ∃ z ∈ twoPartitionEnlargedWindow site origins b o idx R_hit,
                   (site.chart o).symm z ∈ (site.chart (cover₁.source k)).symm '' cover₁.body k) →
-          let ownIdx : L₁ := match anchor with
-            | .inl a => owner₀ (room₀ a).val
-            | .inr k => owner₁ (room₁ k).val
-          let N : NormalMeanChart S₁ h site.G (site.chart ownIdx) site.slope := match anchor with
-            | .inl a => (R₀ (room₀ a).val).normal
-            | .inr k => (R₁ (room₁ k).val).normal
+          let chosenChart : Σ i : L₁, NormalMeanChart S₁ h site.G (site.chart i) site.slope :=
+            Sum.elim
+              (fun a : Fin U₀.weight.count => ⟨owner₀ (room₀ a).val, wholePacketChart (site:=site) (R₀ (room₀ a).val).normal⟩)
+              (fun k : Fin P.weight.count => ⟨owner₁ (room₁ k).val, wholePacketChart (site:=site) (R₁ (room₁ k).val).normal⟩)
+              anchor
+          let ownIdx := chosenChart.1
+          let N := chosenChart.2
           let winAnchor : Set (E n) := match anchor with
             | .inl a => (R₀ (room₀ a).val).packet.window
             | .inr k => (R₁ (room₁ k).val).packet.window
@@ -688,7 +787,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
     owner₀ owner₁ H₀ H₁ laws₀ bodies₀ r₀ laws₁ bodies₁ r₁ R₀ E₀ R₁ E₁ U₀ P src₀ geom₀ room₀ src₁ geom₁ room₁
     w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other later exp₀ d₀ d₁ waves phase₁ installed
     cover₀ layout₀ named₀ cover₁ layout₁ named₁ bounded₀ bounded₁ δ B hB compare carried
-    origins b o idx R_hit collar mesh occupied seen anchor hit ownIdx N winAnchor obs back frame ident center
+    origins b o idx R_hit collar mesh occupied seen anchor hit chosenChart ownIdx N winAnchor obs back frame ident center
     row pal₀ pal₁ t ht fit prices m hSupp hMass x band widthBand Δ reserve ξ nominal ref refCap close e det
   let ell := Real.sqrt (state.amplitude ^ x)
   have windows₀ := std.feedback_windows exp par C.property reserve band
@@ -719,7 +818,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
       let V₀ := obs.target ∩ (obs.symm : E n → M) ⁻¹' own.source
       let V := V₀ ∩ back ⁻¹' N.domain
       have hV₀ : IsOpen V₀ := obs.isOpen_inter_preimage_symm own.open_source
-      have maximal (l : L₁) : site.chart l ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+      have maximal (l : L₁) : site.chart l ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
         nativeChart_mem_maximalAtlas (site.atlas.smoothChart l) (site.center l) site.scale
       have hSmoothBack : ContDiffOn ℝ ∞ back V₀ := maximalTransition_contDiffOn (maximal _) (maximal _)
       have hZ_sub : ∀ z ∈ Z, z ∈ V ∧ back z ∈ winAnchor ∧ obs.symm z ∈ windows.window ownIdx := by
@@ -735,7 +834,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
         have hInWidth : back z ∈ Metric.closedBall (R₀ i.val).center (E₀.width i.val) := by
           have hBdy := anc.2.1
           rw [(layout₀.2 a).2.1] at hBdy
-          simpa only [FixedGaussianMaterial.chart, (layout₀.2 a).1, back, ownIdx, own, i, Function.comp_apply] using hBdy
+          simpa only [FixedGaussianMaterial.chart, (layout₀.2 a).1, back, ownIdx, chosenChart, Sum.elim_inl, own, i, Function.comp_apply] using hBdy
         have hInWinP : back z ∈ winAnchor := (R₀ i.val).subset ((E₀.buffer i.val).2 hInWidth).1
         have hInDom : back z ∈ N.domain := (R₀ i.val).packet.inDomain hInWinP
         exact ⟨⟨⟨hVis, hInSrc⟩, hInDom⟩, hInWinP, anc.2.2.1⟩
@@ -750,7 +849,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
       let V₀ := obs.target ∩ (obs.symm : E n → M) ⁻¹' own.source
       let V := V₀ ∩ back ⁻¹' N.domain
       have hV₀ : IsOpen V₀ := obs.isOpen_inter_preimage_symm own.open_source
-      have maximal (i : L₁) : site.chart i ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M :=
+      have maximal (i : L₁) : site.chart i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M :=
         nativeChart_mem_maximalAtlas (site.atlas.smoothChart i) (site.center i) site.scale
       have hSmoothBack : ContDiffOn ℝ ∞ back V₀ := maximalTransition_contDiffOn (maximal _) (maximal _)
       have hZ_sub : ∀ z ∈ Z, z ∈ V ∧ back z ∈ winAnchor ∧ obs.symm z ∈ windows.window ownIdx := by
@@ -764,7 +863,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
         have hInSrc : obs.symm z ∈ own.source := by
           simpa only [FixedGaussianMaterial.chart, hSrc₁ k, own, j] using anc.1
         have hInBall8 : back z ∈ Metric.closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) := by
-          simpa only [FixedGaussianMaterial.chart, hSrc₁ k, back, ownIdx, own, j, Function.comp_apply] using anc.2.1
+          simpa only [FixedGaussianMaterial.chart, hSrc₁ k, back, ownIdx, chosenChart, Sum.elim_inr, own, j, Function.comp_apply] using anc.2.1
         have hInWinP : back z ∈ winAnchor := (coarseWin₁ j).1 hInBall8
         have hInDom : back z ∈ N.domain := (R₁ j.val).packet.inDomain hInWinP
         exact ⟨⟨⟨hVis, hInSrc⟩, hInDom⟩, hInWinP, anc.2.2.1⟩
@@ -776,7 +875,7 @@ theorem twoPartition_grid_carrier_from_paid_rows
   obtain ⟨V, opV, entV, overlapV, domV, winZ, metZ, visitZ, hStress⟩ := hDomainData
   obtain ⟨O, op, entry, sub, _, slope, full⟩ := paidGeo c s small o ownIdx site.G regG site.slope h N
     metric hStress winAnchor V Z t Rrow K ht prices opV entV overlapV domV winZ metZ hSeenZ visitZ
-    w₀ ell (Δ / 2) limits.2.1 fit (Real.sqrt_nonneg _) limits.2.2.1 limits.2.2.2 α₀.property
+    w₀ ell (Δ / 2) α₀ (max L₀ 1) limits.2.1 fit (Real.sqrt_nonneg _) limits.2.2.1 limits.2.2.2 α₀.property
     mapPrice.2.2.1 mapPrice.2.2.2
   have hOtarget : O ⊆ obs.target := sub.trans (overlapV.trans inter_subset_left)
   obtain ⟨p₁, p₂, pN, pθ, pr, physical⟩ := measured_grid_carrier_rates tensor site.slope
