@@ -1,4 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
+import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
 import CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 import CriticalEmbedding.Feedback.Neon2MainCokernelFloor
@@ -36,14 +38,15 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 300000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
 open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory Module Submodule Matrix
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
-open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace
+open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace Pointwise
 open scoped ComplexConjugate MatrixOrder ComplexOrder
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
@@ -52,9 +55,13 @@ open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Installation
 open CriticalEmbedding.Installation.NativeAccelerationJets CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
 open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
-open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
@@ -175,7 +182,7 @@ theorem rawGroundColumn_radial_invariance {n : ℕ} {S : Type*}
     rw [hDamp, Matrix.det_smul, Fintype.card_fin]
   have hDetPos : 0 < (realDampingMatrix H).det := (realDampingMatrix_pos H hSym hPos).det_pos
   have hMassRel : massα = mass1 / Real.sqrt (α ^ n) := by
-    rw [hMassα, hMass1, hDet, Real.sqrt_mul (pow_nonneg hα.le n), div_div]
+    rw [hMassα, hMass1, hDet, Real.sqrt_mul (pow_nonneg hα.le n), div_div, mul_comm]
   have hGainSq : (radialGroundGain n α) ^ 2 = Real.sqrt (α ^ n) / α ^ 2 := by
     unfold radialGroundGain
     rw [div_pow, Real.sq_sqrt (Real.sqrt_nonneg _)]
@@ -193,6 +200,8 @@ end SubBallOpenAndRadial
 /-! ## Section 2: Trace-Unpacked Sheet Cell Maps & Sub-Ball Averaged `RoomCfg` -/
 
 section TraceCellUnpackAndRaw
+
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
 
 universe uM uL
 
@@ -624,7 +633,8 @@ theorem room_subBall_raw_and_cone
     (∀ z ∈ O, ∀ w : StrongDual ℝ (StressCoordinateModel n), (raw_sub z).2 w = 0 →
       ∀ q ∈ (R.normal.row z).ker, w q = 0) := by
   classical
-  intro hSpec _ μ raw_sub
+  have hSpec := radialMomentBody_and_haar_spec arity
+  intro μ raw_sub
   letI : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hSpec.1
   letI : IsProbabilityMeasure μ := samplingProbability_univ _ hSpec.2.2.2.2.1
   have hColIntSm (j : Fin R.packet.count) :
@@ -794,10 +804,5 @@ theorem room_subBall_raw_and_cone
     exact R.normal.annihilates_of_projectMean_zero z (R.packet.inDomain (hOwin hz)) w hProj0 q hq
 
 end TraceCellUnpackAndRaw
-
-#print axioms room_subBall_ang_open_nbhd
-#print axioms rawGroundColumn_radial_invariance
-#print axioms room_sheet_trace_cell_data
-#print axioms room_subBall_raw_and_cone
 
 end CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
