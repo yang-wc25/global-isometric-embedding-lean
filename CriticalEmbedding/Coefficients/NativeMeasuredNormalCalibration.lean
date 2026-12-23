@@ -9,7 +9,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 2800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -55,6 +55,17 @@ open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCa
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+section HessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
+end HessianSpaces
+attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -172,22 +183,22 @@ local notation "Fout" =>
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
             (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
           (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-            place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+            place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
           (realize_carries innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
             (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
             doors bCount)
           pulseWidth x)))
     (Hdebit ε ratios rp rt strength)
     (fun x => terminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
       (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-        place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
+        place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)))
     (fun i x => terminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
       (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-        place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
+        place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)) i)
     (nativeFundedMaterials (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw rawSmooth ε ψ
       (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
@@ -199,17 +210,17 @@ local notation "Fout" =>
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (fun x => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-          place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
+          place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1
           width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x))
       (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
@@ -220,12 +231,12 @@ local notation "Fout" =>
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
             (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
           (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-            place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+            place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
           (realize_carries innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
             (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
             doors bCount)
           pulseWidth x).val)))
     (historyMap (n := n) innerData
@@ -246,12 +257,12 @@ local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (pull i))
@@ -339,11 +350,11 @@ local notation "actualAngularKernel" e:arg x:arg =>
         (realize (n:=n) innerData (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
           (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
         (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-          place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+          place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1)
         (realize_carries innerData (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
           (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
           (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-            place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1) doors bCount) pulseWidth x)
+            place.immersive place.door weak member₄ (fun k z₁ => (fields.2.1 k z₁).2) fields.2.2.2.2.1) doors bCount) pulseWidth x)
 
 local notation "materialBody" chart:arg i:arg => originalCutoffBody atlas chart i
 local notation "roomShell" basis₀:arg chart:arg i:arg => unitShell basis₀ (chart i) (materialBody chart i)
@@ -673,7 +684,7 @@ theorem AffineMeasuredShapeChart.relative_frame_floor
   obtain ⟨l,_,frames⟩:=affine
   have atY:N.frame y=(P y).comp (actual y):=by
     rw [frames]
-    simp only [H,sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id,P]
+    simp only [sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id,P]
   have fixed (u:ObsOut):P y (actual y u)=actual y u:=by
     exact congrArg (fun T:ObsOut→L[ℝ]Target=>T u) (atY.symm.trans same)
   refine ⟨l,fun z=>congrFun frames z,?_⟩
@@ -713,7 +724,7 @@ theorem relative_frame_gain_on_ball
     strength₀⁻¹ (inv_nonneg.mpr hs.le) fixed (fun v=>by simpa only [←same] using lower v)
     ((project z hz).trans smallP) cost u
   rw [congrFun shape z]
-  simpa only [mul_inv_rev,div_eq_mul_inv] using real
+  simpa only [_root_.mul_inv_rev,div_eq_mul_inv,ContinuousLinearMap.comp_apply] using real
 
 /-- At the calibration center the output change is the identity. The
 projection of the actual frame therefore gives a direct bound there. -/
@@ -726,7 +737,7 @@ theorem AffineMeasuredShapeChart.frame_bound_at
   let H := firstJetNormal (fderiv ℝ (F ∘ (e.symm:Model→M)) y)
   have atY : N.frame y=H.starProjection.comp (actual y) := by
     rw [frames]
-    simp only [sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id]
+    simp only [H,sub_self,map_zero,add_zero,ContinuousLinearMap.adjoint_id,ContinuousLinearMap.comp_id]
   rw [atY]
   calc
     _ ≤ ‖H.starProjection‖*‖actual y‖ := ContinuousLinearMap.opNorm_comp_le _ _
@@ -996,6 +1007,7 @@ theorem scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O)
       refine ⟨s • v,?_⟩
       change s⁻¹ • (fderiv ℝ F z) (s • v)=_
       rw [map_smul,smul_smul,inv_mul_cancel₀ hs.ne',one_smul]
+      rfl
   refine ⟨same,?_⟩
   intro v w
   rw [physicalMaterialShapeRow_read tensor μ f₁ frame strength (smooth.contDiffAt (opened.mem_nhds hz)) v w]
@@ -1003,8 +1015,9 @@ theorem scaled_terminal_shape_reading {O : Set Model} (opened : IsOpen O)
       (fderiv ℝ (fderiv ℝ f₁) z v w)) =
     (s*μ)⁻¹ • ((combined z).comp (ContinuousLinearMap.id ℝ ObsOut)).adjoint
       ((firstJetNormal (fderiv ℝ F z)).starProjection (fderiv ℝ (fderiv ℝ F) z v w))
-  rw [same,two]
-  simp only [ContinuousLinearMap.comp_id,_root_.smul_apply,map_smul,smul_smul,mul_inv_rev]
+  have project := congrArg (fun P : Submodule ℝ Target => P.starProjection) same
+  rw [project,two]
+  simp only [ContinuousLinearMap.comp_id,_root_.smul_apply,map_smul,smul_smul,_root_.mul_inv_rev]
 
 /-- On the actual selected affine chart the early first-jet floor is imposed
 on the centered normalized map. This keeps the terminal width out of the

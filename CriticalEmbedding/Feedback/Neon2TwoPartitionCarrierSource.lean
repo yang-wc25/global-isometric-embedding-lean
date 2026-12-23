@@ -63,6 +63,7 @@ universe u v
 section FullDomainRescaling
 
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation.FirstJetClass
+open CriticalEmbedding.Installation.PolarGap
 variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
   [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [CompactSpace M] [Fintype L]
