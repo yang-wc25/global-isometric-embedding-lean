@@ -25,7 +25,7 @@ jobs:
         run: |
           free_kib=$(df -Pk "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')
           echo "NEON free_kib=$free_kib"
-          if [[ "$GITHUB_EVENT_NAME" != issues && "$free_kib" =~ ^[0-9]+$ ]] && (( free_kib >= 45 * 1024 * 1024 )); then
+          if [[ "$free_kib" =~ ^[0-9]+$ ]] && (( free_kib >= 45 * 1024 * 1024 )); then
             echo "parallel=true" >> "$GITHUB_OUTPUT"
             echo "NEON sufficient space; skipping tool removal"
           else
@@ -45,35 +45,15 @@ jobs:
           sudo mount --bind "$GITHUB_WORKSPACE" /content/repo
           git config --global --add safe.directory /content/repo
 
-      - name: Install pinned cache client
-        id: client
-        if: steps.space.outputs.parallel == 'true' && github.event_name != 'issues' && github.event.inputs.neon_cache != 'false'
-        continue-on-error: true
-        timeout-minutes: 1
-        working-directory: .github/actions/neon-restore
-        run: npm ci --ignore-scripts --no-audit --no-fund --fetch-retries=1 --fetch-timeout=12000
-
-      - name: Restore toolchain, packages and project concurrently
-        if: steps.client.outcome == 'success'
-        id: parallel
-        continue-on-error: true
-        timeout-minutes: 7
-        uses: ./.github/actions/neon-restore
-        env:
-          ELAN_KEY: elan-v4.35.0-${{ hashFiles('lean-toolchain') }}
-          PACKAGES_KEY: lake-pkgs-v1-${{ hashFiles('lake-manifest.json') }}
-          BUILD_KEY: ce-build-v1-${{ github.sha }}
-
       - name: Cache elan Lean 4.35.0 toolchain
         id: cache-elan
-        if: steps.parallel.outputs.elan != 'true'
         uses: actions/cache@v4
         with:
           path: ~/.elan
           key: elan-v4.35.0-${{ hashFiles('lean-toolchain') }}
 
       - name: Install elan if miss
-        if: steps.parallel.outputs.elan != 'true' && steps.cache-elan.outputs.cache-hit != 'true'
+        if: steps.cache-elan.outputs.cache-hit != 'true'
         run: |
           TC="$(cat lean-toolchain | tr -d '[:space:]')"
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain "$TC"
@@ -87,14 +67,13 @@ jobs:
 
       - name: Cache .lake/packages (Mathlib + globalEmbedding)
         id: cache-pkgs
-        if: steps.parallel.outputs.packages != 'true'
         uses: actions/cache@v4
         with:
           path: .lake/packages
           key: lake-pkgs-v1-${{ hashFiles('lake-manifest.json') }}
 
       - name: Fetch Mathlib cache & restore globalEmbedding build if miss
-        if: steps.parallel.outputs.packages != 'true' && steps.cache-pkgs.outputs.cache-hit != 'true'
+        if: steps.cache-pkgs.outputs.cache-hit != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         working-directory: /content/repo
@@ -113,11 +92,11 @@ jobs:
           fi
 
       - name: Restore latest CriticalEmbedding .lake/build
-        if: steps.parallel.outputs.build != 'true'
+        id: baseline
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: ce-build-v1-${{ github.sha }}
+          key: neon-pilot-compact-a1
           restore-keys: |
             ce-build-v1-
 
@@ -136,6 +115,25 @@ jobs:
             echo "After release restore .olean count: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
           fi
 
+
+      - name: Omit per-module Lean setup scratch files from the project cache
+        working-directory: /content/repo
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path('.lake/build/ir')
+          files = [p for p in root.rglob('*.setup.json') if p.is_file() and not p.is_symlink()]
+          print('NEON transient files', len(files), 'bytes', sum(p.stat().st_size for p in files))
+          for p in files:
+              p.unlink()
+          PY
+
+      - name: Save isolated compact baseline
+        if: steps.baseline.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .lake/build
+          key: neon-pilot-compact-a1
 
       - name: Sync one pinned target
         working-directory: /content/repo
