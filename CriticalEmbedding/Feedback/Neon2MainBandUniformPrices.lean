@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
+import CriticalEmbedding.Feedback.Neon2MainRoomSheetPack
 import CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 import CriticalEmbedding.NewBatch09.Normal.ShapeEntryReserve
 
@@ -70,8 +70,6 @@ open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 open CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 open CriticalEmbedding.Feedback.Neon2MainRoomGeometryJets
 open CriticalEmbedding.Feedback.Neon2MainRoomHistoryJets
-open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
-open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
