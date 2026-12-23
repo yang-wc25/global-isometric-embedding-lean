@@ -949,7 +949,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
       nlinarith [norm_nonneg (U_vec q),
         Finset.sum_nonneg (s := (Finset.univ : Finset (Fin n × Fin 2))) fun ic _ =>
           norm_nonneg (U (c₀ + (b : ℝ) • q.1, q.2) ic.1 ic.2)]
-    refine hSum.trans ((Finset.sum_le_sum fun ic _ => ?_).trans_eq ?_)
+    refine hSum.trans ((Finset.sum_le_sum (g := fun _ : Fin n × Fin 2 => M_U1) fun ic _ => ?_).trans_eq ?_)
     · have h0 := (hUentry ic.1 ic.2).1.2.2 0 (Nat.zero_le _) q hq
       simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using h0
     · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul,
