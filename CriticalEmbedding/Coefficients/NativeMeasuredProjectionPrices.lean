@@ -725,8 +725,13 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have sameFrame : EqOn N.frame (fun z=>(normRef z).comp (A z).adjoint) O := by
     intro z hz
     rw [framesEq]
+    have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+        K₁ = K₂ → K₁.starProjection = K₂.starProjection := by
+      rintro K _ _ _ rfl
+      rfl
+    have href : physRef z = normRef z := congrArg (fun P => P.comp (actual y)) (hproj _ _ (aligned z hz).1.symm)
     change (physRef z).comp (A z).adjoint=(normRef z).comp (A z).adjoint
-    simp only [physRef,normRef,(aligned z hz).1]
+    rw [href]
   have hA : ContDiff ℝ ∞ A :=
     contDiff_const.add (l.contDiff.comp (contDiff_id.sub contDiff_const))
   let adj : (ObsOut→L[ℝ]ObsOut)≃ₗᵢ[ℝ](ObsOut→L[ℝ]ObsOut) := ContinuousLinearMap.adjoint
