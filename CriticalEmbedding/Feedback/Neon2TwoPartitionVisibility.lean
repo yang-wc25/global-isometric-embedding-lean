@@ -351,26 +351,26 @@ theorem twoPartition_visible_radial_cell_words
   have hCenter₀ (a : Fin U₀.weight.count) : (src₀ a).center = centers (.inl (ticket₀.symm a)) := by
     refine (rows₀ a).2.2.1.trans ?_
     dsimp only [centers, Sum.elim_inl, ticket₀, Equiv.coe_fn_symm_mk, index₀]
-    refine congrArg (fun g : Sites₀ => physicalLatticeSite (step₀ : ℝ) g.2.2.val) ?_
     have hq := equivFin_symm_eq_of_val (α := lay₀) _ _ a a rfl
     have hStep : ∀ (q₁ q₂ : lay₀), q₁ = q₂ →
         ∀ (j₁ : Fintype (grid₀ q₁.1.1)) (j₂ : Fintype (grid₀ q₂.1.1)),
-          (⟨q₁.1.1, (@Fintype.equivFin (grid₀ q₁.1.1) j₁).symm q₁.1.2⟩ : Sites₀) =
-            ⟨q₂.1.1, (@Fintype.equivFin (grid₀ q₂.1.1) j₂).symm q₂.1.2⟩ := by
+          physicalLatticeSite (step₀ : ℝ) ((@Fintype.equivFin (grid₀ q₁.1.1) j₁).symm q₁.1.2).2.val =
+            physicalLatticeSite (step₀ : ℝ) ((@Fintype.equivFin (grid₀ q₂.1.1) j₂).symm q₂.1.2).2.val := by
       rintro q _ rfl j₁ j₂
-      exact congrArg (Sigma.mk q.1.1) (equivFin_symm_eq_of_val j₁ j₂ q.1.2 q.1.2 rfl)
+      exact congrArg (fun g : grid₀ q.1.1 => physicalLatticeSite (step₀ : ℝ) g.2.val)
+        (equivFin_symm_eq_of_val j₁ j₂ q.1.2 q.1.2 rfl)
     exact hStep _ _ hq _ _
   have hCenter₁ (k : Fin P₀.weight.count) : (src₁ k).center = centers (.inr (ticket₁.symm k)) := by
     refine (rows₁ k).2.2.1.trans ?_
     dsimp only [centers, Sum.elim_inr, ticket₁, Equiv.coe_fn_symm_mk, index₁]
-    refine congrArg (fun g : Sites₁ => physicalLatticeSite (step₁ : ℝ) g.2.2.val) ?_
     have hq := equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl
     have hStep : ∀ (q₁ q₂ : lay₁), q₁ = q₂ →
         ∀ (j₁ : Fintype (grid₁ q₁.1.1)) (j₂ : Fintype (grid₁ q₂.1.1)),
-          (⟨q₁.1.1, (@Fintype.equivFin (grid₁ q₁.1.1) j₁).symm q₁.1.2⟩ : Sites₁) =
-            ⟨q₂.1.1, (@Fintype.equivFin (grid₁ q₂.1.1) j₂).symm q₂.1.2⟩ := by
+          physicalLatticeSite (step₁ : ℝ) ((@Fintype.equivFin (grid₁ q₁.1.1) j₁).symm q₁.1.2).2.val =
+            physicalLatticeSite (step₁ : ℝ) ((@Fintype.equivFin (grid₁ q₂.1.1) j₂).symm q₂.1.2).2.val := by
       rintro q _ rfl j₁ j₂
-      exact congrArg (Sigma.mk q.1.1) (equivFin_symm_eq_of_val j₁ j₂ q.1.2 q.1.2 rfl)
+      exact congrArg (fun g : grid₁ q.1.1 => physicalLatticeSite (step₁ : ℝ) g.2.val)
+        (equivFin_symm_eq_of_val j₁ j₂ q.1.2 q.1.2 rfl)
     exact hStep _ _ hq _ _
   have hSmall₀ (a : Fin U₀.weight.count) :
       cover₀.body a ⊆ Metric.closedBall (src₀ a).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / h₀ ^ par.β))) := by
