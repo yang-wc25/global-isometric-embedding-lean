@@ -2015,36 +2015,41 @@ theorem exists_room_sourceProjection_price
         ((d : ℝ) ^ 2 * ((d : ℝ) / buffer_eff) ^ S_ord) * (prev₀ * ‖u‖ * ‖v‖) := by
       have hTnorm : ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ ≤ C_sym * ‖u‖ * ‖v‖ := by
         rw [hDj]; exact norm_symmSquare_le j u v
+      let innerCost : ℝ :=
+        (max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
+          physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
+            ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
+            (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1))
+      let tailCost : ℝ :=
+        whitenedCutStressPrice «D».stress W_z m N_cut (D₀ + 1) vs.length false d (cut : ℝ) B_ann c_ann
+          (C_pcj * M_fs) cut_p (primaryOffset (z p) d x)
       have hSumEq : ∑ _a : κ, (2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
-          ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
-            physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-              ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-              (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1))) =
+          innerCost =
           (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) *
-            ((max 1 ‖W_z.toContinuousLinearMap‖) ^ m *
-              physicalPrimaryStressPrice m S_ord 1 (whitenedHessian (H p))
-                ((ξ p).comp W_z.symm.toContinuousLinearMap) (W_z (z p)) (W_z x) d obs b C_arr C₀_seg
-                (C_pcj * M_fs * (1 + ‖primaryNormalized 1 (W_z (z p)) d (W_z x)‖) ^ (D₀ + 1)))) := by
+            innerCost) := by
         simp [nsmul_eq_mul]
+      change (2 : ℝ) ^ m * cut_p * (2 * ∑ _a : κ, (2 : ℝ) ^ m *
+          (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) * innerCost) +
+          2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * tailCost) ≤ _
       rw [hSumEq]
       have hPart1 : (2 : ℝ) ^ m * cut_p * (2 * ((Fintype.card κ : ℝ) * ((2 : ℝ) ^ m *
-          (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) * _))) ≤
+          (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * P₁_dual) * innerCost))) ≤
           ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_main *
             ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
         calc
           _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
-                ((2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual))) * _ := by ring
+                ((2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual))) * innerCost := by ring
           _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
                 ((2 : ℝ) ^ m * cut_p * (2 * (Fintype.card κ : ℝ) * ((2 : ℝ) ^ m * P₁_dual))) *
                 (((max 1 wCap) ^ m * Z_st) * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac) :=
                 mul_le_mul_of_nonneg_left hCostLe (by positivity)
           _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_main *
                 ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by dsimp only [C_main]; ring
-      have hPart2 : 2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * _) ≤
+      have hPart2 : 2 * (‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * tailCost) ≤
           ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * C_tail *
             ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac := by
         calc
-          _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * (2 * _) := by ring
+          _ = ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ * (2 * tailCost) := by ring
           _ ≤ ‖«D».stress.symm (symmetricSquareProduct (E n) u v)‖ *
                 (C_tail * ((d : ℝ) ^ 2 * ((d : ℝ) / (b : ℝ)) ^ S_ord) * gapFac) :=
                 mul_le_mul_of_nonneg_left hTailLe (norm_nonneg _)
