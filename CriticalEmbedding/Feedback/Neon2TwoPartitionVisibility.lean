@@ -3,7 +3,8 @@ import CriticalEmbedding.Feedback.Neon2TwoPartitionVisibilityCore
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option profiler true
 set_option profiler.threshold 500
@@ -55,6 +56,12 @@ open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+attribute [local irreducible] twoPartitionEnlargedSpan twoPartitionEnlargedWindow
+  chargedVisibleClusterZone twoPartitionWideBand1Phase twoPartitionWaveRegister
+  twoPartitionPhaseRegister fourierCellPrimaryPalette registeredClusterTests
+  quarticOccurrenceWord physicalGridSourceBody materialGridRadius physicalLatticeSite
+  ReachedGaussianPartition.chargedGridPhaseData ReachedGaussianPartition.chargedGridPrimary
 
 universe u v
 
@@ -270,7 +277,6 @@ theorem twoPartition_visible_radial_cell_words
                 (2 ≤ m.support.card → ∃ sign : Fin 4 → Fin 3, ∃ ℓ : Fin 4 → Node,
                   (some sign, ℓ) ∈ registeredClusterTests zone ∧
                   quarticOccurrenceWord sign ℓ = mNode ∧ ∀ j, ℓ j ∈ mNode.support) := by
-  classical
   intro C_hit entry e h₀ span halo R_hit b d₀ d₁ grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner winOf zone low
   have hC_hit : 0 ≤ C_hit := le_trans (by positivity) (le_max_left _ _)
   have spec := (exists_enlarged_lattice_reference_entry_with_span par A δ fee tolerance C_hit
