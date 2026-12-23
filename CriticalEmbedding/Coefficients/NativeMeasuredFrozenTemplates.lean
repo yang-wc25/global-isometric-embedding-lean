@@ -788,7 +788,7 @@ theorem OriginalTerminalTemplates.Address.open_box (a:book.Address i side)
   have clos := max_lt_iff.mp (show max (_root_.Dist.dist (N.row z) nominal.1)
     (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)<r from (sub (within hz)).2)
   have test := paid (N.row z) (by simpa only [dist_eq_norm] using clos.1.le)
-    (fderiv ℝ N.row z) (by exact (dist_eq_norm _ _).ge.trans clos.2.le)
+    (fderiv ℝ N.row z) (by exact (dist_eq_norm (fderiv ℝ N.row z) nominal.2).ge.trans clos.2.le)
   have applyTest (q:Fibre) (hq:‖q-a.mark.2‖≤r) :=
     test q (by
       change ‖q-(a.room.val.stress (shapeₗ i) Prod.snd T.null a.mark:Fibre)‖≤r
@@ -845,7 +845,7 @@ theorem OriginalTerminalTemplates.reached_box_with_frame
     exact «near»)
   refine ⟨addr,selected,?_,d,paid⟩
   dsimp only [OriginalTerminalTemplates.Address.readsFrame]
-  rw [selected]
+  rw [selected] at hC hJ ⊢
   exact ⟨hC,hJ⟩
 
 include hh rawSmooth in
@@ -949,7 +949,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_box_on_ball (l:anchors.Label i 
     (_root_.Dist.dist (N.row z) (outputOrbitShape (l.1.val.shape (shapeₗ i)) live.val))
     (_root_.Dist.dist (fderiv ℝ N.row z) (outputOrbitJet (l.1.val.jet (jetₗ i)) live.val))≤r from «near» z hz)
   have test := paid (N.row z) (by simpa only [dist_eq_norm] using clos.1)
-    (fderiv ℝ N.row z) (by exact (dist_eq_norm _ _).ge.trans clos.2)
+    (fderiv ℝ N.row z) (by exact (dist_eq_norm (fderiv ℝ N.row z) (outputOrbitJet (l.1.val.jet (jetₗ i)) live.val)).ge.trans clos.2)
   have read (q:Fibre) (hq:‖q-live.val.1.2‖≤r) :=
     test q (by
       change ‖q-(l.1.val.stress (shapeₗ i) Prod.snd T.null live.val.1:Fibre)‖≤r
@@ -994,7 +994,7 @@ theorem OriginalTerminalTemplates.Anchors.frozen_open_box (l:anchors.Label i sid
   have «near» := max_lt_iff.mp (show max (_root_.Dist.dist (N.row z) nominal.1)
     (_root_.Dist.dist (fderiv ℝ N.row z) nominal.2)<r from (within (sub hz)).2)
   have test := gate (N.row z) (by simpa only [dist_eq_norm] using «near».1.le)
-    (fderiv ℝ N.row z) (by exact (dist_eq_norm _ _).ge.trans «near».2.le)
+    (fderiv ℝ N.row z) (by exact (dist_eq_norm (fderiv ℝ N.row z) nominal.2).ge.trans «near».2.le)
   have read (q:Fibre) (hq:‖q-z₀.val.1.2‖≤r) :=
     test q (by
       change ‖q-(l.1.val.stress (shapeₗ i) Prod.snd T.null z₀.val.1:Fibre)‖≤r
