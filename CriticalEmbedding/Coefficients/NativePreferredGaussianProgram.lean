@@ -407,7 +407,7 @@ theorem CanonicalGroupedMeasuredMaterial.preferred_gaussian_histories
     old,oldCount,bank,bankCount,library,w,t,initial,basic,?_⟩
   let region : Set (Fin ((«D».beforePulse+1)*colors n) → ℝ) := Metric.ball 0 1
   have positiveVolume : 0 < volume region :=
-    measure_ball_pos volume (0 : Fin ((«D».beforePulse+1)*colors n) → ℝ) zero_lt_one
+    Metric.measure_ball_pos volume (0 : Fin ((«D».beforePulse+1)*colors n) → ℝ) zero_lt_one
   exact FundedGroupedPencilFiber.preferred_gaussian_fiber (hh:=hh) (seed:=seed)
     (atlas:=atlas) (names:=inventoryMeasuredRowNames «D») (registeredMaterialTensor n)
     chart charts href imm r Nmin (fun _ _ => 0) (fun _ => contMDiff_const)

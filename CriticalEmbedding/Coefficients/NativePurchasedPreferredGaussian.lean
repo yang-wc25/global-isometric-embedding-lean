@@ -44,6 +44,7 @@ local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M)
 local notation "Amb" => ReferenceAmbient n
 open CriticalEmbedding.Reference
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 section CanonicalMeasuredMaterial
 
@@ -56,7 +57,7 @@ theorem original_metric_canonical_measured_starts
     (large : originalMeasuredThreshold≤n)
     (g : Draft.Metric n M) (U : M→Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2→ℕ)
     (horizontal : Draft.horizontalStart n M) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans (originalMeasuredThreshold_spec large).1))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
@@ -107,7 +108,7 @@ theorem original_metric_preferred_gaussian_histories
     (large : originalMeasuredThreshold≤n)
     (g : Draft.Metric n M) (U : M→Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2→ℕ)
     (horizontal : Draft.horizontalStart n M) :
-    let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
+    have h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans
       ((le_max_right _ _).trans ((le_max_left _ _).trans (originalMeasuredThreshold_spec large).1))
     letI : RiemannianBundle (TangentSpace IM : M → Type _) := ⟨g.toRiemannianMetric⟩
     let dist := fun x y : M => (riemannianEDist IM x y).toReal
