@@ -55,7 +55,6 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
-/-- Rescale a `NormalMeanChart` from `(site.reference, site.σ)` to `(site.G, site.slope)` and
 /-! ## Section 2: Full-Room Sub-Ball Transport Pack from `OriginalRadialRoomTrace` -/
 
 section TraceRoomTransportPack

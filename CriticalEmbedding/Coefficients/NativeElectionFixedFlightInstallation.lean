@@ -1567,10 +1567,6 @@ theorem OriginalFixedMomentSamplingAt.fixed_angular_spatial_installation
     fullOrder G upper lower stages column bill hist fees comparison velocity prices (numeric.2.2.2.1.trans (min_le_left _ _))
     (fun h hh bound x band=>(actual h hh (bound.trans (numeric.2.2.2.1.trans (min_le_right _ _))) x band).2) windows
 
-/-- The installed history with the augmented angular and radial source at every material point.
-For each prescribed degree, the positive strata and their velocity allowance precede the first
-amplitude. The density entry uses the actual radial Gaussian costs on both bands. -/
-
 end FirstReachedDensity
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
