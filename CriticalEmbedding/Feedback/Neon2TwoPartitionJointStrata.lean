@@ -370,11 +370,13 @@ theorem twoPartition_registered_radial_moment_subzones
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
     let grid₀ : ↥E₀.labels → Type := fun i =>
-      Fin (R₀ i.val).packet.count × ↥(physicalLatticeSites
-        (Metric.closedBall (R₀ i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step₀)
+      ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ i step₀
     let grid₁ : ↥E₁.labels → Type := fun i =>
-      Fin (R₁ i.val).packet.count × ↥(physicalLatticeSites
-        (Metric.closedBall (R₁ i.val).center (E₁.width i.val)) (isCompact_closedBall _ _) step₁)
+      ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ i step₁
     let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
     let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
     let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
@@ -462,6 +464,8 @@ theorem twoPartition_registered_radial_moment_subzones
   have hPosMass (a : Key) : 0 < μ a (windows a) :=
     (show (0 : ℝ≥0∞) < reserve by exact_mod_cast hResPos).trans_le (hFloor a)
   letI (a : Key) : IsFiniteMeasure (μ a) := by
+    letI (k : ℕ) : (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+      nativeMark_volume_haar k
     letI (j : Fin (arityAt a).1) :
         (nativeRadialLaw (volume : Measure (NativeMarkSource 96 ((arityAt a).2 j)))).IsAddHaarMeasure :=
       nativeRadialLaw_haar _
@@ -493,7 +497,9 @@ theorem twoPartition_registered_radial_moment_subzones
         ext b
         simp [z₀, parent, centers, owner]
       rw [hz0Eq]
-      exact E₀.enlarged_cluster_grid_count R₀ w₀ bumps₀ widths₀ sheets₀ slots₀ sheetBound₀
+      exact ReachedGaussianPartition.enlarged_cluster_grid_count (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ w₀ bumps₀ widths₀ sheets₀ slots₀ sheetBound₀
         step₀ (origin a) halo haloNN haloSmall₀
     have hCard1 : (z₁.card : ℝ) ≤ bound₁ := by
       have hz1Eq : z₁ = Finset.univ.filter (fun b : Bank₁ =>
@@ -501,7 +507,9 @@ theorem twoPartition_registered_radial_moment_subzones
         ext b
         simp [z₁, parent, centers, owner]
       rw [hz1Eq]
-      exact enlarged_cluster_grid_count_any_halo R₁ E₁ w₁ bumps₁ widths₁ sheets₁ slots₁ sheetBound₁
+      exact enlarged_cluster_grid_count_any_halo (Hh := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (laws := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (bodies := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ w₁ bumps₁ widths₁ sheets₁ slots₁ sheetBound₁
         step₁ (origin a) halo haloNN
     apply (Nat.cast_le (α := ℝ)).mp
     calc
@@ -603,11 +611,13 @@ theorem twoPartition_registered_visible_radial_moment_grids
     (strata₀ : ∀ i : ↥E₀.labels, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀)
     (strata₁ : ∀ i : ↥E₁.labels, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) :
     let grid₀ : ↥E₀.labels → Type := fun i =>
-      Fin (R₀ i.val).packet.count × ↥(physicalLatticeSites
-        (Metric.closedBall (R₀ i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step₀)
+      ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ i step₀
     let grid₁ : ↥E₁.labels → Type := fun i =>
-      Fin (R₁ i.val).packet.count × ↥(physicalLatticeSites
-        (Metric.closedBall (R₁ i.val).center (E₁.width i.val)) (isCompact_closedBall _ _) step₁)
+      ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ i step₁
     let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
     let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
     let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
