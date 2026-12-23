@@ -184,32 +184,33 @@ theorem twoPartition_visible_radial_cell_words
           invFun := fun l =>
             let q := (Fintype.equivFin lay₀).symm l
             ⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩
-          left_inv := fun ⟨i, p, s⟩ => by simp only [index₀, Equiv.symm_apply_apply]
+          left_inv := fun ⟨i, p, s⟩ => by simp [index₀]
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₀).symm l
             have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₀ q.1.1) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
-              simp only [index₀, Equiv.apply_symm_apply]
+              simp [index₀]
             simpa only [q] using (congrArg (Fintype.equivFin lay₀) hq).trans ((Fintype.equivFin lay₀).apply_symm_apply l) }
       let ticket₁ : Bank₁ ≃ Fin P₀.weight.count :=
         { toFun := fun a => Fintype.equivFin lay₁ ⟨⟨a.1, Fintype.equivFin (grid₁ a.1) a.2.1⟩, 0, a.2.2⟩
           invFun := fun l =>
             let q := (Fintype.equivFin lay₁).symm l
             ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
-          left_inv := fun ⟨i, p, s⟩ => by simp only [index₁, Equiv.symm_apply_apply]
+          left_inv := fun ⟨i, p, s⟩ => by simp [index₁]
           right_inv := fun l => by
             let q := (Fintype.equivFin lay₁).symm l
             have hq : (⟨⟨q.1.1, Fintype.equivFin (grid₁ q.1.1) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by
               rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩
               fin_cases f
-              simp only [index₁, Equiv.apply_symm_apply]
+              simp [index₁]
             simpa only [q] using (congrArg (Fintype.equivFin lay₁) hq).trans ((Fintype.equivFin lay₁).apply_symm_apply l) }
       let encode : Node → (ℕ ⊕ ℕ) := Sum.elim (fun a => .inl (ticket₀ a).val) (fun k => .inr (ticket₁ k).val)
       ∃ (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
         (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
         (hSrc₁ : ∀ k, (src₁ k).source = owner₁ (room₁ k).val),
-        let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ coarseWin₁ hSrc₁
+        let phase₁ := twoPartitionWideBand1Phase (Hh := H₁) (owner₁ := owner₁)
+          (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ src₁ room₁ w₀ coarseWin₁ hSrc₁
         let waves := twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later
         let installed := site.withMaterialPhases (twoPartitionPhaseRegister src₀ phase₁ other) waves
         ∃ (cover₀ : MixedPrimaryCover installed U₀) (cover₁ : MixedPrimaryCover installed P₀),
