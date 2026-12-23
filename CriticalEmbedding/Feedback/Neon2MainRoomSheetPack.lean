@@ -254,6 +254,7 @@ private lemma polynomialMarkSmooth_reindex_len
             channelRead false (nativeTaylorCoefficient Q_ord cap (fun w a => rowsU (eU w) a) z m' v a)) :
               E (criticalDim n))) p.2
       rw [hSlotSymm u, hGradeEq v.1.1]
+      rfl
     rw [hEq]
     exact hSm.realCoeff (eFin.symm u)
   · have hEq :
@@ -271,6 +272,7 @@ private lemma polynomialMarkSmooth_reindex_len
             channelRead true (nativeTaylorCoefficient Q_ord cap (fun w a => rowsU (eU w) a) z m' v a)) :
               E (criticalDim n))) p.2
       rw [hSlotSymm u, hGradeEq v.1.1]
+      rfl
     rw [hEq]
     exact hSm.imagCoeff (eFin.symm u)
 
@@ -615,6 +617,7 @@ theorem room_sheet_homotopy_and_projection
               (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
       (∀ z ∈ O, ∀ p ∈ K_ang, (U.mark (q_path 1 p z)).frequency = ξ (z, p)) := by
   classical
+  subst hDj
   intro D₀ cap Uidx Slot U eb θ_tr
   have hx₀Big : x₀ ∈ O_big := hClEtaBig (subset_closure hx₀)
   have hSmall : ∀ z ∈ O_big,
@@ -742,17 +745,17 @@ theorem room_sheet_homotopy_and_projection
       exact (hUfloor _ hp).2 u hu v hv)
   -- 3. Smoothness of `globalNativeTaylorMark` at fixed `Uidx := Fin (S_ord + 1) × Fin 3` from `A.smooth`
   let rowsU := fun (u : Uidx) a =>
-    markedReceiverRow full j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
+    markedReceiverRow full «D».stress site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
       (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (fs.get ⟨u.1.val, by rw [hFsLen]; exact u.1.isLt⟩) D₀ a u.2
   let gradeU := fun u : Uidx => S_ord - u.1.val
   let shiftU := fun u : Uidx => u.2.val
   have hMarkSmU : PolynomialMarkSmooth
       (globalNativeTaylorMark Q_ord cap T rowsU Prod.fst gradeU (fun _ => (b : ℝ)) (fun _ => 1) ξ H) := by
     have hAs : PolynomialMarkSmooth A.mark := A.smoothMark
-    rw [hAmark, hDj] at hAs
+    rw [hAmark] at hAs
     exact polynomialMarkSmooth_reindex_len T hFsLen
       (fun (u : Fin fs.length × Fin 3) a =>
-        markedReceiverRow full j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
+        markedReceiverRow full «D».stress site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
           (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (fs.get u.1) D₀ a u.2)
       rowsU Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) ξ H
       (fun u => positiveGrade fs u.1) gradeU
@@ -789,12 +792,11 @@ theorem room_sheet_homotopy_and_projection
           («D».complexColumnMark z (ξ (z, p)) (bRight (z, p) 0) (bRight (z, p) 1)
             (nativeGaussianMass (materialHessianPart H Complex.imCLM (z, p)) * 1))
           («D».stress.symm (symmetricSquareProduct (E n) (eb r_i) (eb c_j))) := by
-      simpa only [rowsU, gradeU, hDj] using hIntEq
+      simpa only [rowsU, gradeU] using hIntEq
     rw [hIntEq', mul_one]
     have hRawEq := rawGroundColumn_eq_primaryIntegrand «D» met z (hMetEq z hzBig) (ξ (z, p)) (bRight (z, p)) (H (z, p))
-    rw [hDj] at hRawEq
     change «D».primaryIntegrand z _ («D».stress.symm (symmetricSquareProduct (E n) (eb r_i) (eb c_j))) =
-      (rawGroundColumn j₀ met («D».frame z) («D».row z) (ξ (z, p)) (bRight (z, p)) (H (z, p)))
+      (rawGroundColumn «D».stress met («D».frame z) («D».row z) (ξ (z, p)) (bRight (z, p)) (H (z, p)))
         («D».stress.symm (symmetricSquareProduct (E n) (eb r_i) (eb c_j)))
     rw [hRawEq]
     rfl
@@ -855,7 +857,7 @@ theorem room_sheet_homotopy_and_projection
       (hSample (z, p) hzpOm).2.2.2.2.1 (ξ (z, p)) (hHXMem (z, p) hzpOm)
     have hSameZ : fs.map (fun f => f (z, p)) = normalizeHistory (b : ℂ) _ := (hSameAt (z, p) hzpOm).1
     have hProjOut := hProjPrice obs cut hobs hcut1 hCutAnn T fs hFsLen (z, p) hzpK hBallO hDegNorm
-      basisZ hDimZ dual hDualExp (hDualJetW obs hObsLeW) hSameZ hSegZ A (by rw [hAmark, hDj])
+      basisZ hDimZ dual hDualExp (hDualJetW obs hObsLeW) hSameZ hSegZ A hAmark
       hAcut hAcoord hAgrade hApow target window
     simpa only [hq1] using hProjOut
   · -- 7. Exact `s = 1` frequency match `(U.mark (q_path 1 p z)).frequency = ξ (z, p)` on `O ×ˢ K_ang`
