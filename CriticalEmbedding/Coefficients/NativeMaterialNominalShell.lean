@@ -248,6 +248,7 @@ def nominalUnitChartCore
 local notation "chartShell" g:arg core:arg => nominalUnitChartCore (f:=f) b «D» raw z m ρ sf θ d ds ε δ C code
   weight Radii baseField parameter bounded c j (g) (core)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- The charted shell is the continuous image of the closed incidence
 conditions on the compact physical unit shell and the two closed phase
 domains, also at the endpoints of the pulse. -/
@@ -296,8 +297,11 @@ theorem nominalUnitChartCore_compact
   have domain (w : X) (h : w∈H) : foot w∈(chart₀).source := inside h.1.1.2
   have csp : ContinuousOn (fun w => chart₀ (foot w)) H :=
     (continuousOn_extChartAt (I:=IM) c).comp cf.continuousOn domain
+  have nsc : ContinuousOn (nominalStressCoordinate b c j) (Tr₀).source :=
+    (chartMaterialStressFrame j b c).toContinuousLinearEquiv.continuous.comp_continuousOn
+      ((NativeStress.coordinateEquiv b).continuous.comp_continuousOn (Tr₀).continuousOn.snd)
   have sc : ContinuousOn (fun w => nominalStressCoordinate b c j (tensor w)) H :=
-    (nominalStressCoordinate_continuousOn b c j).comp ct.continuousOn
+    nsc.comp ct.continuousOn
       (fun w hw => (Tr₀).mem_source.mpr (spectral_stress_base (domain w hw)))
   rw [←image]
   exact ch.image_of_continuousOn
@@ -310,10 +314,9 @@ theorem nominalUnitChartCore_in_target
   rintro _ ⟨y,_,_,foot,a,t,_,_,_,_,rfl⟩
   exact (chart₀).map_source (inside foot)
 
-attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
-  MaterialKernelPatch.originalStressMarkMap
+attribute [local irreducible] MaterialKernelPatch.originalStressMarkMap
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
-  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  MaterialKernelPatch.cotangentReindex
   MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.rawSignedCubic
 
 /-- At every point of the compact charted shell the elected signed
