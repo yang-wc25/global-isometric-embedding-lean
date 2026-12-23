@@ -358,29 +358,30 @@ private theorem gaussianSpeedPacket_lift_reads_material
   P.gaussianSpeedPacket_lift_reads b width spray hf w1 hp imm onto' gonto names frame
     u rσ rν member Ai Ak Q hQ
 
-set_option backward.isDefEq.respectTransparency false in
 private theorem movingGaussianMatrices_product_entry
-    (b : Module.Basis (Fin n) ℝ Model) (P : Patch ord radius B μ)
-    (q : Parameter) (a : ChartSpace) (ha : (q,a)∈P.rawSource)
-    (imm : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
+    (b₀ : Module.Basis (Fin n) ℝ Model) (P₀ : Patch ord radius B μ)
+    (q₀ : Parameter) (a₀ : ChartSpace) (ha₀ : (q₀,a₀)∈P₀.rawSource)
+    (imm₀ : ∀ y,Injective (mfderiv IM 𝓘(ℝ,Amb) f y))
     {t' r' : ℕ} (names : Fin t' ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r'))
     (basis : (x : ChartSpace) → CriticalEmbedding.E r' ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
     (coords : (x : ChartSpace) → Module.Basis (Fin n) ℝ (TangentSpace IM (μ x).1.1))
-    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P.rawSource)
+    (p : Parameter) (x : ChartSpace) (hx : (p,x)∈P₀.rawSource)
     (u : Cov) (right : Fin 2 → Cov)
-    (left : Fin 96 → CubicKernelCoordinates (Cmp P q a ha imm).ker)
+    (left : Fin 96 → CubicKernelCoordinates (P₀.cubicCompression b₀ q₀ (a₀,(P₀.rawRead (q₀,a₀)).2)
+      (P₀.within_support (materialRawDecode (n := n) q₀,a₀) ha₀) imm₀).ker)
     (ν σ : Fin 2) (i k : Fin 96) :
-    let pair := P.movingGaussianMatrices b q a ha imm names basis coords p x hx u right left
-    let hs := P.within_support (materialRawDecode (n := n) p,x) hx
-    let cot := P.cotangentReindex (x,(P.rawRead (p,x)).2) hs
+    let pair := P₀.movingGaussianMatrices b₀ q₀ a₀ ha₀ imm₀ names basis coords p x hx u right left
+    let hs := P₀.within_support (materialRawDecode (n := n) p,x) hx
+    let cot := P₀.cotangentReindex (x,(P₀.rawRead (p,x)).2) hs
     let mark := μ x
-    let Y := fun l => P.gaussianLeftTensor b q a ha imm p x hx (left l)
-    let read := P.gaussianNormalRead p x hx names (basis x) u (right σ)
+    let Y := fun l => P₀.gaussianLeftTensor b₀ q₀ a₀ ha₀ imm₀ p x hx (left l)
+    let read := P₀.gaussianNormalRead p x hx names (basis x) u (right σ)
     (((pair.1 ν).transpose*(pair.2 σ)) i k) =
       physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y k) mark.2
         (materialMarkColumn (f := f) ord radius B mark p) names (basis x) read
         (originalStressTangent mark.1.1 (Y i) (cot (right ν))) := by
   intro pair hs cot mark Y read
+  set_option backward.isDefEq.respectTransparency false in
   exact position_covector_matrix (coords x)
     (fun l => originalStressTangent mark.1.1 (Y l) (cot (right ν)))
     (fun l => physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y l) mark.2
@@ -442,16 +443,16 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
         (originalStressTangent mark.1.1 Qi (cot (L.right j w ν)))) (tensor k).symm (tensor i).symm
     exact hsub.trans hlift
   have hpair : pair = P.movingGaussianMatrices b q a ha imm Names (NB imm μ) (TC μ) p x hp
-      (L.u j w) (L.right j w) (L.left j w) := dif_pos hp
+      (L.u j w) (L.right j w) (L.left j w) := dite_eq_left hp
   have hlhs : (((pair.1 ν).transpose*(pair.2 σ)) i k) =
       physicalFastCovector «D» raw z sf d ds δ C code mark.1.1 (Y k) mark.2
-        (materialMarkColumn (f := f) ord radius B mark p) Names (NB imm μ x)
-        (P.gaussianNormalRead p x hp Names (NB imm μ x) (L.u j w) (L.right j w σ))
+        (materialMarkColumn (f := f) ord radius B mark p) Names (originalGaussianBasis (f := f) imm mark.1.1)
+        (P.gaussianNormalRead p x hp Names (originalGaussianBasis (f := f) imm mark.1.1) (L.u j w) (L.right j w σ))
         (originalStressTangent mark.1.1 (Y i) (cot (L.right j w ν))) :=
     (congrArg (fun M => ((M.1 ν).transpose*(M.2 σ)) i k) hpair).trans
       (movingGaussianMatrices_product_entry b P q a ha imm Names (NB imm μ) (TC μ) p x hp
         (L.u j w) (L.right j w) (L.left j w) ν σ i k)
-  exact hlhs.trans ((sameRead Names (NB imm μ x)).trans (sameRead later normal).symm)
+  exact hlhs.trans ((sameRead Names (originalGaussianBasis (f := f) imm mark.1.1)).trans (sameRead later normal).symm)
 
 set_option maxHeartbeats 2400000 in
 /-- The four real matrix contractions for the complete shape jet in a reached
