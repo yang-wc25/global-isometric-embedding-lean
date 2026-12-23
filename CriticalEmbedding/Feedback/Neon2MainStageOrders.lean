@@ -336,7 +336,7 @@ theorem mkStageATwoBandOrders_exponents (n stage dv : ℕ) (c_exp : Pos)
     have hc : num0 / (e / 640) ≤ (Nat.ceil (num0 / (e / 640)) : ℝ) := Nat.le_ceil _
     have h1 : num0 ≤ (Nat.ceil (num0 / (e / 640)) : ℝ) * (e / 640) := (div_le_iff₀ hE640).mp hc
     have hGeR : (Nat.ceil (num0 / (e / 640)) : ℝ) + 2 ≤ (ord.Q_ord_0 : ℝ) := by exact_mod_cast hGe
-    push_cast
+    push_cast at h1 ⊢
     dsimp only [num0] at h1
     nlinarith only [h1, hGeR, hE640]
   have hS1 : (2 : ℝ) < (ord.S_ord_1 : ℝ) * (β / 2) := by
@@ -473,6 +473,7 @@ theorem exists_uniform_window_tensorSection_overlap_weightedJetBound
     have hzU : z ∈ U := ⟨hzTgt, geometry.inside s hzWin⟩
     have hzCoreB : eb.symm z ∈ cores b := by
       refine Or.inr ⟨center b + (scale : ℝ) • z, ?_, rfl⟩
+      dsimp only [obsB] at hz
       rw [nativeOuterCutoff_tsupport] at hz
       exact hz
     have hzCores : eb.symm z ∈ cores s ∩ cores b := ⟨Or.inl hzWin, hzCoreB⟩
@@ -529,7 +530,8 @@ theorem exists_uniform_window_tensorSection_overlap_weightedJetBound
       rw [hTy]; rfl
     rw [(hZeroC.iteratedFDeriv ℝ j).eq_of_nhds]
     rcases eq_or_ne j 0 with rfl | hj0
-    · simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero, norm_zero]
+    · simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero]
+      rw [norm_zero]
       exact mul_nonneg (zero_le_one.trans hCov1) hL.1
     · rw [iteratedFDeriv_const_of_ne hj0, Pi.zero_apply, norm_zero, mul_zero]
       exact mul_nonneg (zero_le_one.trans hCov1) hL.1
@@ -657,7 +659,8 @@ theorem stage_standard_demand_jet
   have hZeroBd (i : L) (w : X) (hw : w ∈ atlasTaylorWindow atlas.part (atlas.nativeCharts c s) i atlas.radius) :
       ‖chartTensorField (atlas.nativeCharts c s i) Din.val w‖ ≤ 1 := by
     have h0 := hStd.1.tensor i w hw 0 (Nat.zero_le _)
-    simpa only [pow_zero, one_mul, norm_iteratedFDeriv_zero] using h0
+    simp only [pow_zero, one_mul, norm_iteratedFDeriv_zero] at h0
+    exact h0
   have hFJ := hPrice hcut c s hs b hbPos hb1 hBuf state.position state.smooth Din hDinReg 1 zero_le_one hZeroBd d hdFit o
   have hSame : site.demand =
       (smoothedCorrectionPair (Checks.outputGrade (blockExponent stage)) b
@@ -666,7 +669,8 @@ theorem stage_standard_demand_jet
         atlas.part (atlas.nativeCharts c s) (atlas.nativeCutoffs c s) state.position Din).2 = _
     rw [hGrade]
   rw [hSame]
-  simpa only [mul_one] using hFJ
+  rw [mul_one] at hFJ
+  exact hFJ
 
 end FirstArrayAndDemand
 
