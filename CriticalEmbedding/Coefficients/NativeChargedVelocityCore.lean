@@ -110,18 +110,18 @@ private structure ChargedSiteReceipt
     (2 : ℝ) ^ (N + 1) * materialNativeAmplitudePrice site.atlas ⟨site.window, site.closed, site.inside⟩ (N + 1) *
       ((groundParameterMenu n rate value positive).positionPrice (N + 1) : ℝ)
   realEq : (atoms.positions (E₀.chargedBandPrimary R order p C par band i a
-      ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ jac c)).realPosition j =
+      (Real.sqrt (site.amplitude ^ x)) jac c)).realPosition j =
     (Real.sqrt (atoms.weight j) *
       Real.sqrt (jac * ((R i.val).packet.density a : ℝ) *
         max 0 (E₀.actualStrength R order p C i a
-          ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ c))) •
+          (Real.sqrt (site.amplitude ^ x)) c))) •
       realField0
   imagEq : (atoms.positions (E₀.chargedBandPrimary R order p C par band i a
-      ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ jac c)).imagPosition j =
+      (Real.sqrt (site.amplitude ^ x)) jac c)).imagPosition j =
     (Real.sqrt (atoms.weight j) *
       Real.sqrt (jac * ((R i.val).packet.density a : ℝ) *
         max 0 (E₀.actualStrength R order p C i a
-          ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ c))) •
+          (Real.sqrt (site.amplitude ^ x)) c))) •
       imagField0
 
 private theorem ReachedGaussianPartition.charged_site_receipt_nonempty
@@ -168,13 +168,13 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_abstract [De
     (hReal : ∀ a : Fin U.weight.count, U.weight.realField a =
       ((atoms (room a) (slot a)).positions
         (E₀.chargedBandPrimary R order p C par band (room a) (pick a).1
-          ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          (Real.sqrt (site.amplitude ^ x))
           (((step : ℝ) / Real.sqrt (site.amplitude ^ x)) ^ n)
           (physicalLatticeSite (step : ℝ) (pick a).2.val))).realPosition (angle a))
     (hImag : ∀ a : Fin U.weight.count, U.weight.imagField a =
       ((atoms (room a) (slot a)).positions
         (E₀.chargedBandPrimary R order p C par band (room a) (pick a).1
-          ⟨Real.sqrt (site.amplitude ^ x), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+          (Real.sqrt (site.amplitude ^ x))
           (((step : ℝ) / Real.sqrt (site.amplitude ^ x)) ^ n)
           (physicalLatticeSite (step : ℝ) (pick a).2.val))).imagPosition (angle a))
     (hImagSmooth : ∀ a : Fin U.weight.count, ContMDiff IM 𝓘(ℝ, PacketTarget) ∞ (U.weight.imagField a))
@@ -272,8 +272,8 @@ theorem ReachedGaussianPartition.charged_sitewise_native_velocities_abstract [De
     simpa only [dist_eq_norm, Real.sqrt_sq (norm_nonneg (z - center a)),
       Real.sqrt_mul (Nat.cast_nonneg n : (0 : ℝ) ≤ n), Real.sqrt_sq nonnegative] using Real.sqrt_le_sqrt squared
   intro a d' e φ tab fee
-  dsimp only [d', e, φ, tab]
-  clear d' e φ tab
+  dsimp only [e, φ, tab]
+  clear e φ tab
   rw [sourceId, bodyId]
   let e := site.chart (owner (room a).val)
   let φ := fun key => (chargedPhaseRegister src other key) ∘ (e.symm : Model → M)

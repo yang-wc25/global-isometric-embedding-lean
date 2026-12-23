@@ -89,7 +89,7 @@ private lemma iteratedFDeriv_comp_clm_right_at
   have openU : IsOpen (L ⁻¹' O) := openO.preimage L.continuous
   have pointU : x ∈ L ⁻¹' O := pointO
   have chain := L.iteratedFDerivWithin_comp_right (reg.mono hO) openO.uniqueDiffOn
-    openU.uniqueDiffOn pointO (i := k) le_rfl
+    openU.uniqueDiffOn pointU (i := k) le_rfl
   rwa [iteratedFDerivWithin_of_isOpen k openU pointU,
     iteratedFDerivWithin_of_isOpen k openO pointO] at chain
 

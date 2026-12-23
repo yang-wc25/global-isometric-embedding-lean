@@ -770,7 +770,9 @@ theorem solve_singleBand_transport_primary_and_mean
                      (mfderiv IM IY (mag_fn i a m l • B.onManifold B.nativeReal) y v₂) +
              inner ℝ (mfderiv IM IY (mag_fn i a m l • B.onManifold B.nativeImag) y v₁)
                      (mfderiv IM IY (mag_fn i a m l • B.onManifold B.nativeImag) y v₂)) = 0
-        rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]; simp
+        rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
+        simp only [mfderiv_const, ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply,
+          inner_zero_left, add_zero, mul_zero]
       have hxInB : x ∈ (site.chart (owner i)).symm '' B.body := by
         have h1 := hBsupp (subset_closure hNe)
         rwa [hChartEqB i a m l] at h1
@@ -793,7 +795,7 @@ theorem solve_singleBand_transport_primary_and_mean
       · exact hPhiRoomSpec i |>.1 (subset_closure h1)
       · push_neg at h1
         have h2 : H_room i x ≠ 0 := by
-          intro h2; apply hx; change Φ_cut_room i x - H_room i x = 0; rw [h1, h2, sub_self]
+          intro h2; apply hx; change Φ_cut_room i x - H_room i x = 0; rw [h1, h2]; ext v₁ v₂; simp
         exact hHroomSuppQ i (subset_closure h2)
     exact hSub.trans (closure_mono (Set.image_mono subset_union_left))
   have hDroomWin (i : R_idx) : closure {x : M | D_room i x ≠ 0} ⊆ site.window (owner i) := by
@@ -803,7 +805,7 @@ theorem solve_singleBand_transport_primary_and_mean
     · exact hQwin i ((hPhiRoomSpec i).1 (subset_closure h1))
     · push_neg at h1
       have h2 : H_room i x ≠ 0 := by
-        intro h2; apply hx; change Φ_cut_room i x - H_room i x = 0; rw [h1, h2, sub_self]
+        intro h2; apply hx; change Φ_cut_room i x - H_room i x = 0; rw [h1, h2]; ext v₁ v₂; simp
       exact hQwin i (hHroomSuppQ i (subset_closure h2))
   have hDroomSmAny (i : R_idx) (b : «ι») :
       ContDiffOn ℝ ∞ (chartTensorField (site.chart b) (D_room i)) (site.chart b).target := by

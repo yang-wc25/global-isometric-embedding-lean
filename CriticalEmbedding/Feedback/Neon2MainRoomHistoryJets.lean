@@ -968,7 +968,7 @@ theorem exists_room_history_gradeMatched_jets {k : ℕ} {M S Ang : Type*}
         ContDiffAt ℝ d' (fun q' : E n × Ang => inj ic (U (c₀ + (b : ℝ) • q'.1, q'.2) ic.1 ic.2)) q :=
       ((inj ic).contDiff.comp_contDiffOn (hUentry ic.1 ic.2).1.1).contDiffAt (opΩu.mem_nhds hq) |>.of_le (by exact_mod_cast hdQ)
     rw [hEqU, iteratedFDeriv_fun_sum_apply (fun ic _ => hInjSm ic)]
-    refine (norm_sum_le _ _).trans ((Finset.sum_le_sum fun ic _ => ?_).trans_eq ?_)
+    refine (norm_sum_le _ _).trans ((Finset.sum_le_sum (g := fun _ : Fin n × Fin 2 => D_U1 * gap) fun ic _ => ?_).trans_eq ?_)
     · exact ((inj ic).norm_iteratedFDeriv_comp_left (((hUentry ic.1 ic.2).1.1.contDiffAt (opΩu.mem_nhds hq)).of_le (by exact_mod_cast hdQ)) le_rfl).trans
         ((mul_le_mul (hInjNorm ic) ((hUentry ic.1 ic.2).2 d' hd1 hdQ q hq) (norm_nonneg _) zero_le_one).trans_eq (one_mul _))
     · simp only [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul,

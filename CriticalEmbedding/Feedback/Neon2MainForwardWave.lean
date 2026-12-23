@@ -552,7 +552,6 @@ theorem exists_exact_outer_fixedGaussianMaterial
     rw [hσEq]
     simp only [ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right]
     field_simp [site.scale.property.ne', hm.ne']
-    ring
   let T := reconstructedPosition j site.slope «G» (fun y => θ y • C y) frame str
   have hTdiff : DifferentiableAt ℝ T x :=
     ((original_primary_metric_projection j site.slope α hm.ne' «G» (fun y => θ y • C y) frame str opO
@@ -574,6 +573,8 @@ theorem exists_exact_outer_fixedGaussianMaterial
     hθsm hCsm hFrameSm hStrSm hNormal x hxO u w
   have hAnn := reconstructed_cutoff_outer_strain j site.slope α hm.ne' «G» frame str O opO hShape hImm
     hFrameSm hStrSm hNormal θ C hθsm hCsm x hxO u w
+  change incrementsCoordinateMetricVariation «G» T x u w = _ at hCut
+  change incrementsCoordinateMetricVariation «G» (fun y => θ y • V false y - T y) x u w = _ at hAnn
   rw [hProjG, hNatRe, hSplit, hCut, hAnn, map_sub]
   field_simp [hm.ne']
   ring
@@ -890,12 +891,27 @@ theorem universal_marked_material_buffer_jet_price_of_raw
               _ ≤ B_cov * M_fs := mul_le_mul (hBcLe i) (hColNorm i) (norm_nonneg _) hBcovNN
               _ = M_fs * B_cov := mul_comm _ _
         _ = (n : ℝ) * (M_fs * B_cov) := by simp [nsmul_eq_mul]
-    letI : NormedAddCommGroup ((StrongDual ℝ S →L[ℝ] Y) →L[ℝ] Y) := ContinuousLinearMap.toNormedAddCommGroup
-    let evC : (StrongDual ℝ S →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y cov_tot
-    have hEvNorm : ‖evC‖ ≤ (n : ℝ) * (M_fs * B_cov) := ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun T =>
-      (T.le_opNorm cov_tot).trans (mul_le_mul_of_nonneg_left hCovNorm (norm_nonneg T)) |>.trans_eq (mul_comm _ _)
-    have hLin := (ForcingJet.linear opO Subset.rfl evC hSyn).increase
-      (mul_le_mul_of_nonneg_right hEvNorm hE₀)
+    have hLin : ForcingJet N b O O (fun x => normalSynthesisMap j μ «G» frame strength x cov_tot)
+        ((n : ℝ) * (M_fs * B_cov) * E₀) := by
+      have hEvSm : ContDiffOn ℝ ∞ (fun x => normalSynthesisMap j μ «G» frame strength x cov_tot) O :=
+        (ContinuousLinearMap.apply ℝ Y cov_tot).contDiff.comp_contDiffOn hSyn.smooth
+      refine ⟨hEvSm, hEvSm.of_le (by simp), by positivity, fun m hm x hx => ?_⟩
+      have hCdiff : ContDiffAt ℝ m (normalSynthesisMap j μ «G» frame strength) x :=
+        (hSyn.smooth.contDiffAt (opO.mem_nhds hx)).of_le (by simp)
+      have hOp : ‖iteratedFDeriv ℝ m (fun y => normalSynthesisMap j μ «G» frame strength y cov_tot) x‖ ≤
+          ‖cov_tot‖ * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖ := by
+        have h1 := ((ContinuousLinearMap.apply ℝ Y cov_tot).norm_iteratedFDeriv_comp_left hCdiff le_rfl)
+        have hEvLe : ‖ContinuousLinearMap.apply ℝ Y cov_tot‖ ≤ ‖cov_tot‖ :=
+          ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg cov_tot) fun T =>
+            (T.le_opNorm cov_tot).trans_eq (mul_comm _ _)
+        exact h1.trans (mul_le_mul_of_nonneg_right hEvLe (norm_nonneg _))
+      calc
+        (b : ℝ) ^ m * ‖iteratedFDeriv ℝ m (fun y => normalSynthesisMap j μ «G» frame strength y cov_tot) x‖
+            ≤ (b : ℝ) ^ m * (‖cov_tot‖ * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖) :=
+              mul_le_mul_of_nonneg_left hOp (pow_nonneg b.property.le m)
+        _ = ‖cov_tot‖ * ((b : ℝ) ^ m * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖) := by ring
+        _ ≤ ((n : ℝ) * (M_fs * B_cov)) * E₀ :=
+              mul_le_mul hCovNorm (hSyn.budget.2.2 m hm x hx) (by positivity) (by positivity)
     refine (ForcingJet.congr opO Subset.rfl hLin fun x _ => ?_).increase ?_
     · rw [room_markedReceiverRow_separated basis j μ «G» frame strength H ξ col D₀ p s
         (boundedMomentExponent cap t) (primaryQuadrature ri) x, if_neg hs2]
@@ -1287,7 +1303,7 @@ theorem exists_outer_minus_taylor_envelope_jet
         rw [hSubRe, hSubIm]
         have hRcoord := congrArg (fun v : Y => v a) hReEq
         have hIcoord := congrArg (fun v : Y => v a) hImEq
-        simp only [PiLp.sub_apply, PiLp.neg_apply, eucl_sum_apply] at hRcoord hIcoord
+        simp only [PiLp.add_apply, PiLp.sub_apply, PiLp.neg_apply, eucl_sum_apply] at hRcoord hIcoord
         rw [hRcoord, hIcoord]
         simp only [neg_neg, Complex.ofReal_sum, Finset.mul_sum, Complex.ofReal_sub, Complex.ofReal_add]
         rw [← Finset.sum_add_distrib]
@@ -1644,8 +1660,7 @@ theorem outerWave_hermitian_diff_jet
       inner ℝ (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₁)
         (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₂)) = 0
     rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
-    simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.zero_apply, map_zero,
-      inner_zero_left, add_zero, mul_zero]
+    simp only [ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply, inner_zero_left, add_zero, mul_zero]
   have hSupp : closure {x : M | ΔH x ≠ 0} ⊆ B.chart.symm '' B.body := by
     refine closure_minimal ?_ B.closedBody
     intro x hx
