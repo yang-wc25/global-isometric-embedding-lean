@@ -71,6 +71,18 @@ private lemma eucl_sum_apply {𝕜 I α : Type*} [RCLike 𝕜] [Fintype I]
   | empty => simp
   | insert a s ha ih => simp [Finset.sum_insert ha, ih]
 
+private lemma norm_iteratedFDeriv_clm_apply_const {E₁ E₂ E₃ : Type*}
+    [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
+    [NormedAddCommGroup E₂] [NormedSpace ℝ E₂]
+    [NormedAddCommGroup E₃] [NormedSpace ℝ E₃]
+    {f : E₁ → E₂ →L[ℝ] E₃} {v : E₂} {x : E₁} {m : ℕ} (hf : ContDiffAt ℝ m f x) :
+    ‖iteratedFDeriv ℝ m (fun y => f y v) x‖ ≤ ‖v‖ * ‖iteratedFDeriv ℝ m f x‖ := by
+  let ev : (E₂ →L[ℝ] E₃) →L[ℝ] E₃ := ContinuousLinearMap.apply ℝ E₃ v
+  have h1 := ev.norm_iteratedFDeriv_comp_left hf le_rfl
+  have hEvLe : ‖ev‖ ≤ ‖v‖ := ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg v) fun T =>
+    (T.le_opNorm v).trans_eq (mul_comm _ _)
+  exact h1.trans (mul_le_mul_of_nonneg_right hEvLe (norm_nonneg _))
+
 open CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary
@@ -896,19 +908,14 @@ theorem universal_marked_material_buffer_jet_price_of_raw
         _ = (n : ℝ) * (M_fs * B_cov) := by simp [nsmul_eq_mul]
     have hLin : ForcingJet N b O O (fun x => normalSynthesisMap j μ «G» frame strength x cov_tot)
         ((n : ℝ) * (M_fs * B_cov) * E₀) := by
-      let ev : (StrongDual ℝ S →L[ℝ] Y) →L[ℝ] Y := ContinuousLinearMap.apply ℝ Y cov_tot
       have hEvSm : ContDiffOn ℝ ∞ (fun x => normalSynthesisMap j μ «G» frame strength x cov_tot) O :=
-        ev.contDiff.comp_contDiffOn hSyn.smooth
+        hSyn.smooth.clm_apply contDiffOn_const
       refine ⟨hEvSm, hEvSm.of_le (by simp), by positivity, fun m hm x hx => ?_⟩
       have hCdiff : ContDiffAt ℝ m (normalSynthesisMap j μ «G» frame strength) x :=
         (hSyn.smooth.contDiffAt (opO.mem_nhds hx)).of_le (by simp)
       have hOp : ‖iteratedFDeriv ℝ m (fun y => normalSynthesisMap j μ «G» frame strength y cov_tot) x‖ ≤
-          ‖cov_tot‖ * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖ := by
-        have h1 := ev.norm_iteratedFDeriv_comp_left hCdiff le_rfl
-        have hEvLe : ‖ev‖ ≤ ‖cov_tot‖ :=
-          ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg cov_tot) fun T =>
-            (T.le_opNorm cov_tot).trans_eq (mul_comm _ _)
-        exact h1.trans (mul_le_mul_of_nonneg_right hEvLe (norm_nonneg _))
+          ‖cov_tot‖ * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖ :=
+        norm_iteratedFDeriv_clm_apply_const hCdiff
       calc
         (b : ℝ) ^ m * ‖iteratedFDeriv ℝ m (fun y => normalSynthesisMap j μ «G» frame strength y cov_tot) x‖
             ≤ (b : ℝ) ^ m * (‖cov_tot‖ * ‖iteratedFDeriv ℝ m (normalSynthesisMap j μ «G» frame strength) x‖) :=
@@ -926,12 +933,13 @@ theorem universal_marked_material_buffer_jet_price_of_raw
             (roomLowerStressRead j (H p) (ξ p) (fun l => if l = i then col p i else 0) s w)).coeff
             (boundedMomentExponent cap t)) := by
         dsimp only [cov_tot]
-        rw [ContinuousLinearMap.coe_sum', Finset.sum_apply]
+        rw [FunLike.coe_sum, Finset.sum_apply]
         refine Finset.sum_congr rfl fun i _ => ?_
-        dsimp only [phi_cov]
-        simp only [LinearMap.coe_toContinuousLinearMap', LinearMap.comp_apply, LinearMap.coe_mk,
-          AddHom.coe_mk, LinearMap.restrictScalars_apply, MvPolynomial.lcoeff_apply, roomRebaseLinear,
-          hColVal i, hHq]
+        change (primaryQuadrature ri) ((rebasePolynomial (D₀ + 1) (normalizedPhysicalMatrix (H_sym q_hx))
+            (roomLowerStressRead j (H_sym q_hx) (ξ p)
+              (fun l => if l = i then (cutSpaceEquiv n D₀ (colVec i)).val else 0) s w)).coeff
+            (boundedMomentExponent cap t)) = _
+        rw [hHq, hColVal i]
       rw [hCovEval]
       change (primaryQuadrature ri) ((rebasePolynomial (D₀ + 1) (normalizedPhysicalMatrix (H p))
           (roomLowerStressRead j (H p) (ξ p) (col p) s w)).coeff (boundedMomentExponent cap t)) = _
@@ -1674,8 +1682,9 @@ theorem outerWave_hermitian_diff_jet
       inner ℝ (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₁)
         (mfderiv IM IY (c • B'.onManifold B'.nativeImag) x v₂)) = 0
     rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
-    simp only [mfderiv_const, ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply,
-      inner_zero_left, add_zero, mul_zero]
+    simp only [mfderiv_const, ContinuousLinearMap.zero_apply]
+    change (1 / 2 : ℝ) * (inner ℝ (0 : Y) (0 : Y) + inner ℝ (0 : Y) (0 : Y)) = 0
+    simp
   have hSupp : closure {x : M | ΔH x ≠ 0} ⊆ B.chart.symm '' B.body := by
     refine closure_minimal ?_ B.closedBody
     intro x hx

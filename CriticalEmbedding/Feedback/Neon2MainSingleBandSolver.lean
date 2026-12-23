@@ -771,8 +771,9 @@ theorem solve_singleBand_transport_primary_and_mean
              inner ℝ (mfderiv IM IY (mag_fn i a m l • B.onManifold B.nativeImag) y v₁)
                      (mfderiv IM IY (mag_fn i a m l • B.onManifold B.nativeImag) y v₂)) = 0
         rw [hReZ.mfderiv_eq, hImZ.mfderiv_eq]
-        simp only [mfderiv_const, ContinuousLinearMap.comp_zero, ContinuousLinearMap.zero_apply,
-          inner_zero_left, add_zero, mul_zero]
+        simp only [mfderiv_const, ContinuousLinearMap.zero_apply]
+        change (1 / 2 : ℝ) * (inner ℝ (0 : Y) (0 : Y) + inner ℝ (0 : Y) (0 : Y)) = 0
+        simp
       have hxInB : x ∈ (site.chart (owner i)).symm '' B.body := by
         have h1 := hBsupp (subset_closure hNe)
         rwa [hChartEqB i a m l] at h1
