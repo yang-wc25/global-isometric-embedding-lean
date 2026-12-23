@@ -20,10 +20,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - name: Free runner disk space (~25 GB)
+      - name: Check runner disk before restoring Lean caches
+        id: space
         run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/share/swift || true
-          df -h /
+          free_kib=$(df -Pk "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')
+          echo "NEON free_kib=$free_kib"
+          if [[ "$free_kib" =~ ^[0-9]+$ ]] && (( free_kib >= 45 * 1024 * 1024 )); then
+            echo "parallel=true" >> "$GITHUB_OUTPUT"
+            echo "NEON sufficient space; skipping tool removal"
+          else
+            echo "parallel=false" >> "$GITHUB_OUTPUT"
+            sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/share/swift || true
+            df -h /
+          fi
 
       - name: Checkout cache tooling
         uses: actions/checkout@v4
