@@ -431,7 +431,7 @@ theorem measured_signed_height_data
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -523,7 +523,7 @@ theorem MeasuredTerminalRunFor.full_rank_signed_iteration_with_initial_normals
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -623,7 +623,7 @@ theorem MeasuredQuarticTerminalRun.full_rank_quartic_iteration
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -732,7 +732,7 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration_with_columns
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -816,7 +816,7 @@ theorem MeasuredTerminalRun.full_rank_signed_iteration
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -904,7 +904,7 @@ theorem MeasuredTerminalRun.signed_iteration_with_height
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -980,7 +980,7 @@ theorem MeasuredTerminalRun.signed_iteration
        (terminalWidth:ℝ)*(chosenSeeds.framePrice href imm chart charts a)*(rates (rooms.chart a)).2)<tol/4) →
     ∃ runDoors : ∀ k≤bCount,ProjectionDoor (n:=n) (runTrajectory k).F (runTrajectory (k+1)).F,
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,
+      ∃ starts : «ι»→Model → runLocal,
         OriginalSignedIteration (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=pl) (doors:=runDoors) (spray:=spray) (q:=q)
           (seeds:=chosenSeeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
           (fund:=fund) (cap:=savedCap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
@@ -1022,7 +1022,7 @@ def FullRankQuarticRunAt
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model → runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
