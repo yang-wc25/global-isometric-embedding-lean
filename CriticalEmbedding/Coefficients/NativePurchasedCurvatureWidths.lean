@@ -1,7 +1,6 @@
 import CriticalEmbedding.Coefficients.NativePurchasedMetricUnitsCore
-import CriticalEmbedding.Coefficients.NativeOriginalAnalyticStarts
 import CriticalEmbedding.Coefficients.NativeMaterialTerminalPrices
-/-! Purchased terminal curvature widths and fixed-collar purchases (Chain-B-independent). -/
+/-! Purchased terminal curvature widths and fixed-collar purchases (independent of the analytic starts). -/
 
 noncomputable section
 set_option quotPrecheck false
@@ -95,7 +94,7 @@ variable (g₀ : Reference.Draft.Metric n M) (h₇ : 7≤n)
 
 local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
-local notation "Tread" B:arg spray:arg q:arg pulse:arg => electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
+local notation "Tread" B:arg spray:arg q:arg pulse:arg => SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code
   seed (le_of_lt (And.left (And.right (materialPulseInterval 4)))) (fun (_ : OldLine n) (_ : M×ℝ) => (1:ℝ)) B spray (materialRawDecode q) pulse
 
 variable (hh : ContMDiff 𝓘(ℝ,CriticalEmbedding.E n) 𝓘(ℝ,CriticalEmbedding.E ((n-2)*(n-1)/2)) ∞ height)
@@ -230,14 +229,14 @@ theorem original_measured_reference_curvature_purchase_before_request (J:ℕ) (c
   refine ⟨early,earlyPos,?_⟩
   intro blocks₁ analytic₁ hα₁ guard₁ hg₁ held upper lower initPrice stages lo iniNN stNN hist
   have ph:=contMDiff_pi_module_iff.mp solved.2.1
-  obtain ⟨H,hH,r₁,hr₁,prefix⟩:=original_prefix_window_before_chart_grade U (recipe held)
+  obtain ⟨H,hH,r₁,hr₁,prefixWindow⟩:=original_prefix_window_before_chart_grade U (recipe held)
     (fun i=>ph i.castSucc) (ph (Fin.last bCount)) J upper lower initPrice stages lo iniNN stNN
   obtain ⟨r₂,hr₂,s₂,hs₂,terminal⟩:=chartPrices hist
   refine ⟨H,hH,min r₁ r₂,lt_min hr₁ hr₂,s₂,hs₂,?_⟩
   intro τ t ht under rates A fee η aSmall amp u pl
   let bank:=criticalHistoryColumns «D» h₇ (col held u pl)
   let F:=criticalF u
-  obtain ⟨bmax,hbmax,graph⟩:=prefix A τ t aSmall ht (under.trans (min_le_left _ _))
+  obtain ⟨bmax,hbmax,graph⟩:=prefixWindow A τ t aSmall ht (under.trans (min_le_left _ _))
     rates bank F pl.graph_smooth
   refine ⟨bmax,hbmax,?_⟩
   intro seeds base width p e bsmall unitBase radius L₀ α₀ axes shapeOrder G fund column oldBill fees
@@ -500,7 +499,8 @@ theorem original_fixed_collar_terminal_purchase
   let K (a:Idx):=Metric.closedBall ((ec a) a.1) (rooms.radius a.1/8)
   let Ω (a:Idx):=Metric.ball ((ec a) a.1) (rooms.radius a.1/4)
   have nested (a:Idx):K a⊆Ω a:=
-    Metric.closedBall_subset_ball (by dsimp only [K,Ω]; linarith [rooms.positive a.1])
+    Metric.closedBall_subset_ball (show rooms.radius a.1/8 < rooms.radius a.1/4 by
+      linarith only [rooms.positive a.1])
   have target (a:Idx):Ω a⊆(ec a).target:=by
     intro x hx
     have hr:=rooms.positive a.1
