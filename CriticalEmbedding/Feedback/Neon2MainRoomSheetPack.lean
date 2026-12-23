@@ -276,6 +276,31 @@ private lemma polynomialMarkSmooth_reindex_len
     rw [hEq]
     exact hSm.imagCoeff (eFin.symm u)
 
+private lemma roomSourceFlatMark_eq_globalNativeTaylorMark
+    {n k : ℕ} {M S τ «ι» P₀ : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
+    [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (S_ord Q_ord : ℕ) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι»)
+    («D» : NormalMeanChart S k site.G (site.chart i) site.slope)
+    {K Ω : Set P₀} (T : NativeMaterialBuffer K Ω)
+    (H : P₀ → Matrix (Fin n) (Fin n) ℂ) (ξ : P₀ → StrongDual ℝ (E n))
+    (fs : List (P₀ → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
+    (z : P₀ → E n) (buf weight : P₀ → ℝ) (p : P₀) (b d : Pos) :
+    roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d =
+    polynomialMarkToParam (flattenPolynomialMark
+      (nativeSlotGrade (n := n) (n * (3 * S_ord + 1)) Q_ord (fun u : Fin (S_ord + 1) × Fin 3 => u.2.val))
+      (globalNativeTaylorMark Q_ord (n * (3 * S_ord + 1)) T
+        (fun (u : Fin (S_ord + 1) × Fin 3) a =>
+          markedReceiverRow basis j site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
+            (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (fs.get ⟨u.1.val, by rw [hLen]; exact u.1.isLt⟩)
+            (3 * S_ord) a u.2)
+        z (fun u : Fin (S_ord + 1) × Fin 3 => S_ord - u.1.val) buf weight ξ H ((d : ℝ) / (b : ℝ), p))) := by
+  have hGeq : roomSourceG site i = site.G ∘ ((site.chart i).symm : E n → M) := funext fun _ => rfl
+  dsimp only [roomSourceFlatMark]
+  rw [hGeq]
+
 set_option maxHeartbeats 800000 in
 /-- **Zero-`cbk` Per-Sheet Homotopy, `s = 0` Ground Identity & `s = 1` `sourceProjection` Price**:
 Wires ONE sheet `(H, ξ, bRight, lLeft)` through `exists_room_transport_menu_open`,
@@ -859,13 +884,10 @@ theorem room_sheet_homotopy_and_projection
     have hProjOut := hProjPrice obs cut hobs hcut1 hCutAnn T fs hFsLen (z, p) hzpK hBallO hDegNorm
       basisZ hDimZ dual hDualExp (hDualJetW obs hObsLeW) hSameZ hSegZ A hAmark
       hAcut hAcoord hAgrade hApow target window
-    have hGeq : site.G ∘ ((site.chart i).symm : E n → M) = roomSourceG site i := by
-      funext y; rfl
     have hFlatEq : roomSourceFlatMark full «D».stress S_ord Q_ord site i «D» T H ξ fs hFsLen Prod.fst
-        (fun _ => (b : ℝ)) (fun _ => 1) (z, p) b d = q_path 1 p z := by
-      rw [hq1]
-      dsimp only [roomSourceFlatMark, rowsU, gradeU, shiftU, cap, D₀]
-      rw [hGeq]
+        (fun _ => (b : ℝ)) (fun _ => 1) (z, p) b d = q_path 1 p z :=
+      (roomSourceFlatMark_eq_globalNativeTaylorMark full «D».stress S_ord Q_ord site i «D» T H ξ
+        fs hFsLen Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) (z, p) b d).trans hq1.symm
     rw [hFlatEq] at hProjOut
     exact hProjOut
   · -- 7. Exact `s = 1` frequency match `(U.mark (q_path 1 p z)).frequency = ξ (z, p)` on `O ×ˢ K_ang`
