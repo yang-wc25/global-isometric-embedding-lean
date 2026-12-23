@@ -43,6 +43,7 @@ namespace CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
+open CriticalEmbedding.Installation
 open CriticalEmbedding.Feedback.Neon2MainStageA
 open CriticalEmbedding.Feedback.Neon2MainStageCSetup
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
@@ -78,7 +79,7 @@ private theorem subBall_strict_rpow_absorb_cap (C α δ : ℝ) (hα : 0 < α) (h
     C * h ^ α ≤ max 0 C * h ^ α := mul_le_mul_of_nonneg_right (le_max_right 0 C) (Real.rpow_nonneg hh.le _)
     _ ≤ max 0 C * B⁻¹ := mul_le_mul_of_nonneg_left hPow (le_max_left 0 C)
     _ < (B * δ) * B⁻¹ := mul_lt_mul_of_pos_right hCB (inv_pos.mpr hBpos)
-    _ = δ := by field_simp [hBpos.ne']
+    _ = δ := by rw [mul_right_comm, mul_inv_cancel₀ hBpos.ne', one_mul]
 
 /-- **Sub-Ball-Scaled Pre-State Joint-LLL Amplitude Cap (`exists_twoPartition_subBall_jointLLL_cap`)**:
 With `reserve_h := r_sub * h ^ (par.β / 4)` (from `subBall_exponent_reserve`), produces ONE positive
@@ -94,7 +95,7 @@ theorem exists_twoPartition_subBall_jointLLL_cap
     (roomCap₀ roomBase₁ sheets₀ sheets₁ slots₀ slots₁ : ℕ) :
     let par := twoBandStageAPar n stage dv c_exp
     ∃ cap : Pos, (cap : ℝ) < 1 ∧
-      ∀ (h : ℝ) (hh : 0 < h), h ≤ (cap : ℝ) →
+      ∀ (h : ℝ), 0 < h → h ≤ (cap : ℝ) →
         let e := blockExponent stage
         let d₀ : ℝ := Real.sqrt (h ^ e)
         let d₁ : ℝ := Real.sqrt (h ^ (e + 2 * par.β))
@@ -187,13 +188,15 @@ theorem exists_twoPartition_subBall_jointLLL_cap
   have hRatio1 : 16 * d₀ / step₁ = 16 * h ^ (-(2 * par.β)) := by
     rw [hd₀Eq, hstep₁Eq, mul_div_assoc, ← Real.rpow_sub hh]; congr 2; ring
   have hGe1_1 : (1 : ℝ) ≤ h ^ (-par.β) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -par.β ≤ 0 by linarith only [hβPos])
   have hGe1_2 : (1 : ℝ) ≤ h ^ (-(2 * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by linarith only [hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (show -(2 * par.β) ≤ 0 by linarith only [hβPos])
   have hGe1_3n : (1 : ℝ) ≤ h ^ (-(3 * (n : ℝ) * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by nlinarith only [hn1, hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
+      (show -(3 * (n : ℝ) * par.β) ≤ 0 by nlinarith only [hn1, hβPos])
   have hGe1_12n : (1 : ℝ) ≤ h ^ (-(12 * (n : ℝ) * par.β)) := by
-    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1 (by nlinarith only [hn1, hβPos])
+    simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hh hh1
+      (show -(12 * (n : ℝ) * par.β) ≤ 0 by nlinarith only [hn1, hβPos])
   have hBound0Le : bound₀ ≤ B₀ * h ^ (-(3 * (n : ℝ) * par.β)) := by
     have hBase : 2 * (halo / step₀) + 5 ≤ (2 * C_span + 5) * h ^ (-(2 * par.β)) := by
       rw [hRatio0]; nlinarith only [hGe1_2]
@@ -255,6 +258,7 @@ theorem exists_twoPartition_subBall_jointLLL_cap
       (by dsimp only [bound₁]; rw [hRatioD0, hRatio1]; positivity)
     have hCeil : (cap_deg : ℝ) < bound₀ + bound₁ + 1 := Nat.ceil_lt_add_one hBoundSumNN
     dsimp only [B_deg]
+    rw [add_mul, add_mul, one_mul]
     linarith only [hCeil, hBound0Le, hBound1Le, hGe1_3n]
   have hCap4Le : (cap_deg : ℝ) ^ 4 ≤ B_deg ^ 4 * h ^ (-(12 * (n : ℝ) * par.β)) := by
     have h1 := pow_le_pow_left₀ (Nat.cast_nonneg cap_deg) hCapLe 4
@@ -267,6 +271,12 @@ theorem exists_twoPartition_subBall_jointLLL_cap
     dsimp only [B_tot]
     have hCardNN : (0 : ℝ) ≤ 4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ) := by positivity
     have hMain := mul_le_mul_of_nonneg_left hCap4Le hCardNN
+    have hEqL : 4 * ((Fintype.card (Option (Fin 4 → Fin 3)) : ℝ) * (cap_deg : ℝ) ^ 4) =
+        (4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ)) * (cap_deg : ℝ) ^ 4 := by ring
+    have hEqR : (4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ) * B_deg ^ 4 + 1) * h ^ (-(12 * (n : ℝ) * par.β)) =
+        (4 * (Fintype.card (Option (Fin 4 → Fin 3)) : ℝ)) * (B_deg ^ 4 * h ^ (-(12 * (n : ℝ) * par.β))) +
+        h ^ (-(12 * (n : ℝ) * par.β)) := by ring
+    rw [hEqL, hEqR]
     linarith only [hMain, hGe1_12n]
   have hTerm1 : Real.exp 1 * (cost₁ / reserve_h) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap_deg ^ 4) : ℕ) + 1 : ℝ) < 1 / 2 := by
@@ -294,7 +304,8 @@ theorem exists_twoPartition_subBall_jointLLL_cap
     have hRes2Eq : reserve_h ^ 2 = (r_sub : ℝ) ^ 2 * h ^ (par.β / 2) := by
       dsimp only [reserve_h]
       rw [mul_pow, ← Real.rpow_mul_natCast hh.le]
-      congr 2; push_cast; ring
+      have h2 : par.β / 4 * ((2 : ℕ) : ℝ) = par.β / 2 := by push_cast; ring
+      rw [h2]
     have hDivEq : cost₂ / reserve_h ^ 2 =
         ((pair : ℝ) / (r_sub : ℝ) ^ 2) * h ^ ((c_exp : ℝ) * par.η - 2 * (dv : ℝ) * par.β - par.β / 2) := by
       rw [hRes2Eq]
@@ -320,7 +331,13 @@ theorem exists_twoPartition_subBall_jointLLL_cap
             rw [hPowEq]
       _ < 1 / 2 := h4 h hh hle4
   refine ⟨hThin, hHaloW0, ?_⟩
-  linarith only [hTerm1, hTerm2]
+  have hSum : Real.exp 1 * (cost₁ / reserve_h + cost₂ / reserve_h ^ 2) *
+      ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap_deg ^ 4) : ℕ) + 1 : ℝ) =
+      Real.exp 1 * (cost₁ / reserve_h) *
+        ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap_deg ^ 4) : ℕ) + 1 : ℝ) +
+      Real.exp 1 * (cost₂ / reserve_h ^ 2) *
+        ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap_deg ^ 4) : ℕ) + 1 : ℝ) := by ring
+  linarith only [hSum, hTerm1, hTerm2]
 
 /-- **Pre-State Spatial Lipschitz Cap for `exists_fullRadial_resonanceFree_subBall`**:
 Delivers ONE ceiling `cap_lip ≤ 1` ensuring that for `t_room = 33 * h^(e/2 - e/640)`,
@@ -330,7 +347,7 @@ Delivers ONE ceiling `cap_lip ≤ 1` ensuring that for `t_room = 33 * h^(e/2 - e
 3. `L_w * R_row₂ * (t_room / (2 * t_big)) ≤ (c_sep * a) / (4 * (B_res + 1)^3)`, AND
 4. `L_w * R_row₂ * t_room ≤ (c_sep * a) / (4 * (B_res + 1)^3)`. -/
 theorem exists_subBall_spatial_lip_cap (n stage B_res : ℕ) (par : PhysicalFeedbackParameters n stage)
-    (r c_sep L_w R_row₂ : ℝ) (hr : 0 < r) (hcsep : 0 < c_sep) (hLw : 0 ≤ L_w) (hR : 0 ≤ R_row₂) :
+    (r c_sep L_w R_row₂ : ℝ) (hr : 0 < r) (hcsep : 0 < c_sep) (_hLw : 0 ≤ L_w) (_hR : 0 ≤ R_row₂) :
     ∃ cap_lip : Pos, (cap_lip : ℝ) ≤ 1 ∧
       ∀ h : ℝ, 0 < h → h ≤ (cap_lip : ℝ) →
         let e := blockExponent stage
@@ -370,14 +387,13 @@ theorem exists_subBall_spatial_lip_cap (n stage B_res : ℕ) (par : PhysicalFeed
     dsimp only [t_room, t_big, e']
     have hSub : h ^ (e / 2 - e / 640) = h ^ (e / 2560) * h ^ (e / 2 - e / 512) := by
       rw [← Real.rpow_add hh]; congr 1; ring
-    rw [hSub]
-    field_simp [(Real.rpow_pos_of_pos hh (e / 2 - e / 512)).ne']
+    rw [hSub, div_eq_iff (by positivity)]
     ring
   have htLe : t_room ≤ 2 * t_big := by
     have h2tbPos : 0 < 2 * t_big := by dsimp only [t_big]; positivity
     have h1 : t_room / (2 * t_big) ≤ 1 := by
       rw [htRatio]
-      have hP := Real.rpow_le_one hh.le hh1 (show 0 ≤ e / 2560 by positivity)
+      have hP : h ^ (e / 2560) ≤ 1 := Real.rpow_le_one hh.le hh1 (by linarith only [hePos])
       linarith only [hP]
     exact (div_le_one h2tbPos).mp h1
   have hRhsEq : (c_sep * a) / (4 * ((B_res : ℝ) + 1) ^ 3) = target * h ^ par.β := by
@@ -417,7 +433,7 @@ theorem dist_le_of_weightedJetBound_closedBall {n : ℕ} {B : Type*}
   have hSlope : ∀ x ∈ closedBall z₀ R, ‖fderiv ℝ f x‖ ≤ M / R := fun x hx => by
     have h1 := hJet.2 1 le_rfl x hx
     rw [pow_one, norm_iteratedFDeriv_one] at h1
-    exact (le_div_iff₀ hR).mpr (by linarith only [h1])
+    exact (le_div_iff₀ hR).mpr (by rw [mul_comm]; exact h1)
   have hMvt := Convex.norm_image_sub_le_of_norm_fderiv_le hDiff hSlope (convex_closedBall z₀ R) hz₀Cb hzCb
   rw [dist_eq_norm]
   have hDistLe : ‖z - z₀‖ ≤ t := by
@@ -448,7 +464,7 @@ Delivers ONE ceiling `cap_cone ≤ 1` ensuring that `M_P * (2 * L_osc * ((r / 2)
 so `subBall_average_perturbation_le` + `subBall_cone_margin_of_perturbation` preserve the
 cone-spanning margin `γ / 2 → γ / 4` uniformly on every resonance-free sub-ball! -/
 theorem exists_subBall_cone_perturbation_cap (n stage : ℕ) (par : PhysicalFeedbackParameters n stage)
-    (r γ_old M_P L_osc : ℝ) (hr : 0 < r) (hγ : 0 < γ_old) (_hMP : 0 ≤ M_P) (_hL : 0 ≤ L_osc) :
+    (r γ_old M_P L_osc : ℝ) (_hr : 0 < r) (hγ : 0 < γ_old) (_hMP : 0 ≤ M_P) (_hL : 0 ≤ L_osc) :
     ∃ cap_cone : Pos, (cap_cone : ℝ) ≤ 1 ∧
       ∀ h : ℝ, 0 < h → h ≤ (cap_cone : ℝ) →
         M_P * (2 * L_osc * ((r / 2) * h ^ par.β)) ≤ γ_old / 2 := by

@@ -163,7 +163,7 @@ theorem transport_idx_filter_card_of_halo_ratio
     step atoms angleBound origin R_rad halo hR haloNN haloSmall
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-(2 : ℝ) * par.β) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-      (by linarith only [par.beta_pos])
+      (show -(2 : ℝ) * par.β ≤ 0 by linarith only [par.beta_pos])
   have hBaseLe : 2 * (halo / (step : ℝ)) + 5 ≤ (2 * C_ratio + 5) * site.amplitude ^ (-(2 : ℝ) * par.β) := by
     nlinarith only [haloRatio, hPowGe1]
   have hPowLe : (2 * (halo / (step : ℝ)) + 5) ^ n ≤
@@ -420,7 +420,9 @@ theorem transport_band1_cluster_image_card_le
   have hHaloEq : halo = band1EnlargedHaloFactor n A_cmp * (coarse : ℝ) := by
     dsimp only [halo]; unfold band1EnlargedHaloFactor
     rw [hd1Eq]
-    field_simp [hBetaPos.ne']
+    rw [show (coarse : ℝ) * site.amplitude ^ par.β * (2 / site.amplitude ^ par.β) =
+        2 * (coarse : ℝ) * (site.amplitude ^ par.β / site.amplitude ^ par.β) by ring,
+      div_self hBetaPos.ne', mul_one]
     ring
   have hHaloNN : 0 ≤ halo := by rw [hHaloEq]; exact mul_nonneg (band1EnlargedHaloFactor_nonneg n hAnn) coarse.property.le
   have hHaloRatio : halo / (step₁ : ℝ) ≤ band1EnlargedHaloFactor n A_cmp * site.amplitude ^ (-(2 : ℝ) * par.β) := by

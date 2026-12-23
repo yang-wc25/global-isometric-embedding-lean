@@ -34,6 +34,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -152,7 +153,7 @@ theorem nativeRadialHaar_sheet_spec (d : ℕ) :
 matching `radialMomentCoordinate arity` literally. -/
 def radialMomentCoordEquiv {k : ℕ} (arity : Fin k → ℕ) :
     EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) ≃L[ℝ] radialMomentAmbient arity :=
-  (WithLp.linearIsometryEquiv 2 ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)) → ℝ)).toContinuousLinearEquiv.trans
+  (EuclideanSpace.equiv (Fin (Module.finrank ℝ (radialMomentAmbient arity))) ℝ).trans
     (Module.finBasis ℝ (radialMomentAmbient arity)).equivFun.symm.toContinuousLinearEquiv
 
 theorem radialMomentCoordEquiv_angularVector {k : ℕ} (arity : Fin k → ℕ)

@@ -14,7 +14,7 @@ set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option profiler true
 set_option profiler.threshold 500
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -45,6 +45,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -97,7 +98,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_primary_receivers_on_buffer
     let start := spatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 1 1 1 1
     let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
     let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
-    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
       (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
       (nativeGridCountRate L n)
     actual=fixed ∧ ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*fixed.β,
@@ -158,7 +159,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_primary_receivers_with_mark
     let start := spatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 1 1 1 1
     let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
     let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
-    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
       (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
       (nativeGridCountRate L n)
     actual=fixed ∧ ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*fixed.β,
@@ -212,7 +213,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_primary_receivers {codim₁
     let start := spatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 1 1 1 1
     let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
     let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
-    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
       (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
       (nativeGridCountRate L n)
     actual=fixed ∧ ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*fixed.β,
@@ -271,7 +272,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_on_buffer
     let start := spatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 1 1 1 1
     let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
     let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
-    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
       (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
       (nativeGridCountRate L n)
     let grade:=quarticFeedbackBase m depth (0:Fin 2).castSucc
@@ -351,7 +352,8 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_on_buffer
   obtain ⟨sources⟩ := E₀.triangle_normal_sources_of_material_prices (q:=codim₁) R dual normal phase wave
     stage m order p ν C rates raw w bumps siteSmall rowFee frameFee inverseFee inverseNonnegative
     targetFee primaryFee fee nonnegative within fit small loss rows frames inverses targets primaries charge bought
-  have realFine : site.exponent=blockExponent stage+2*actual.β := by rw [eqn];exact fine
+  have realFine : site.exponent=blockExponent stage+2*actual.β :=
+    fine.trans (congrArg (fun p : PhysicalFeedbackParameters n stage => blockExponent stage + 2 * p.β) eqn.symm)
   have mean := E₀.charged_grid_sitewise_mean_data_by_room_at_grade (q:=codim₁) R dual normal phase wave
     stage m order p grade C rates raw fixed band step atoms leftFee rightFee realFine loss movement le_rfl
     budget obs sources components (fun _=>(d:ℝ)^2)
@@ -384,7 +386,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers {codim₁
     let start := spatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 1 1 1 1
     let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
     let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
-    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
       (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
       (nativeGridCountRate L n)
     let grade:=quarticFeedbackBase m depth (0:Fin 2).castSucc
@@ -488,7 +490,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_primary_receivers_calibrate
     let start := calibratedSpatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 dimension exponent 1 1 1 1
     let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
     let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
-    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
       (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
       (nativeGridCountRate L n)
     actual=fixed ∧ ∀x:ℝ,∀band:x=blockExponent stage ∨ x=blockExponent stage+2*fixed.β,
@@ -524,7 +526,7 @@ theorem ReachedGaussianPartition.charged_grid_priced_primary_receivers_calibrate
   let spatial := sampledPrimarySeedRate count (mass*intensity) tariff.toNNReal value.toNNReal chart H₀
   have widen : count.loss≤raw.primaryCount.loss := by
     change (n:ℝ≥0)*2≤(n:ℝ≥0)*2+finiteSpectralCalibration n dimension exponent
-    exact le_add_of_nonneg_right (zero_le _)
+    exact le_add_of_nonneg_right zero_le
   have primaryLoss : spatial.loss≤raw.primary.loss := add_le_add widen le_rfl
   have tau : 0≤fixed.β+fixed.η := add_nonneg fixed.beta_pos.le fixed.eta_pos.le
   have counted : (cover.loss:ℝ)≤(raw.primaryCount.loss:ℝ)*(fixed.β+fixed.η) := by
@@ -577,7 +579,7 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrate
     let start := calibratedSpatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 dimension exponent 1 1 1 1
     let actual := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates raw
     let fixed := pricedGridParameters (κ:=ℕ⊕ℕ) (q:=codim₁) tensor dual normal site.atlas geometry stage m rates start
-    let book := prepaidGridBook (κ:=ℕ⊕ℕ) (ι:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
+    let book := prepaidGridBook (κ:=ℕ⊕ℕ) («ι»:=L) (q:=codim₁) (M:=M) tensor dual normal m depth
       (fun j=>(rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
       (nativeGridCountRate L n)
     let grade:=quarticFeedbackBase m depth (0:Fin 2).castSucc
@@ -661,7 +663,8 @@ theorem ReachedGaussianPartition.charged_grid_first_mean_and_receivers_calibrate
   obtain ⟨sources⟩ := E₀.triangle_normal_sources_of_material_prices (q:=codim₁) R dual normal phase wave
     stage m order p ν C rates raw w bumps siteSmall rowFee frameFee inverseFee inverseNonnegative
     targetFee primaryFee fee nonnegative within fit small loss rows frames inverses targets primaries charge bought
-  have realFine : site.exponent=blockExponent stage+2*actual.β := by rw [eqn];exact fine
+  have realFine : site.exponent=blockExponent stage+2*actual.β :=
+    fine.trans (congrArg (fun p : PhysicalFeedbackParameters n stage => blockExponent stage + 2 * p.β) eqn.symm)
   have mean := E₀.charged_grid_sitewise_mean_data_by_room_at_grade (q:=codim₁) R dual normal phase wave
     stage m order p grade C rates raw fixed band step atoms leftFee rightFee realFine loss movement le_rfl
     budget obs sources components (fun _=>(d:ℝ)^2)

@@ -133,7 +133,7 @@ private theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
           (∀ i, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (sf i)) ∧
           (∀ i, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (ds i)) ∧
           (∀ i, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (χ i)) ∧
-          (∀ i, Set.range (χ i) ⊆ Icc 0 1) ∧
+          (∀ i, Set.range (χ i) ⊆ Icc (0 : ℝ) 1) ∧
           (∀ i, tsupport (d i) ⊆ interior {x | ds i x = 1}) ∧
           (∀ i, tsupport (d i) ⊆ interior {x | χ i x = 1} ∧ tsupport (χ i) ⊆ interior {x | ds i x = 1}) ∧
           WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code (originalPaidCopyWeight K copies) ε

@@ -22,6 +22,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -1182,7 +1183,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         coarse step₀ hStep₀ atoms₀ (fun i l => (hAtomsCnt₀ i l).le) coverU coverXP_L centerU emb₀ hEmb₀Inj
         (fun u => (hUmeta u).2.2.1) (fun u => hSrcCtr₀ (emb₀ u))
         (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1) hBodyBallU
-        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2)
+        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
         origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) G₀ (fun _ => rfl) hG₀pal
         (le_add_of_nonneg_right bot_le |>.trans hCntSumLe) le_rfl
     have hPartWin₀ : ∀ c : Cuts, tsupport (part c) ⊆ win₀ c :=
@@ -1229,7 +1230,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         coarse step₀ hStep₀ atoms₀ (fun i l => (hAtomsCnt₀ i l).le) coverU coverXP_L centerU emb₀ hEmb₀Inj
         (fun u => (hUmeta u).2.2.1) (fun u => hSrcCtr₀ (emb₀ u))
         (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1) hBodyBallU
-        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2)
+        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
         origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) hYcarRaw G₁ (fun _ => rfl) hG₁pal
         (le_add_of_nonneg_right bot_le |>.trans hCntSumLe) le_rfl
     have hRhitStage1 : ((2 * A_cmp + 2) * (R_harm : ℝ) + Real.sqrt (n : ℝ)) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ R_hit := by
@@ -1293,7 +1294,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) + 2 * A_cmp * materialGridRadius n coarse
             ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
                 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β)) :=
-              add_le_add_left (mul_le_mul_of_nonneg_left hGrid (by linarith only [hA0])) _
+              add_le_add le_rfl (mul_le_mul_of_nonneg_left hGrid (by linarith only [hA0]))
         _ = (2 * Real.sqrt (n : ℝ) + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1)) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) := by ring
         _ ≤ (8 * R0) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) :=
               mul_le_mul_of_nonneg_right hLadder0 (mul_nonneg hCoarsePos.le hPowPos.le)
@@ -1309,31 +1310,15 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         Y_w hYsingle hYmulti
     have hPalHit₁ := stage1_palette_hit_of_keyCenteredSupport site G₁ hG₁pal keyOwner_L keyCenter_L R_key0
       (keyCenteredSupport_mono_radius h2sqLeR0 hKeySuppU) hKeySuppY
-    have hPYLossMid :
-        (attenuatedStage0RatePre (q := q) j₀ dual basis A windows.geometry r m₀ rawRates _ R_harm N_Y fixed₀_hi meanRate₀_hi P₁_hi).loss ≤
-          ((prepaidGridBook (κ := Reg) («ι» := L) (q := q) (M := M) j₀ dual basis m₀ depthₛ
-            (fun t => (rawRates t).buffered)
-            ((twoTierMiddle₁Padded (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁ _ _ C_P).physicalAtlasPrices
-              A windows.geometry.window windows.geometry.closed windows.geometry.inside r m₀)
-            (nativeGridCountRate L n)).2 1).loss := by
-      have hEqMid := (twoTier_slot1_and_slot2_dominance (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁ _ _ C_P).2.2.2.1
-      have hEqMid1 := (att_historyFineReturnBook_loss_eq (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁ 0 _ 1).2
-      have hMidSame :
-          ((prepaidGridBook (κ := Reg) («ι» := L) (q := q) (M := M) j₀ dual basis m₀ depthₛ
-            (fun t => (rawRates t).buffered)
-            ((twoTierMiddle₁Padded (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁ _ _ C_P).physicalAtlasPrices
-              A windows.geometry.window windows.geometry.closed windows.geometry.inside r m₀)
-            (nativeGridCountRate L n)).2 1).loss =
-          ((prepaidGridBook (κ := Reg) («ι» := L) (q := q) (M := M) j₀ dual basis m₀ depthₛ
-            (fun t => (rawRates t).buffered)
-            (cost₁.physicalAtlasPrices A windows.geometry.window windows.geometry.closed windows.geometry.inside r m₀)
-            (nativeGridCountRate L n)).2 1).loss := by
-        rw [hEqMid, hEqMid1]
-      rw [hMidSame]; exact hPYLoss
     have hPkg₁ := hS1 rim φ_L tune_L G₁ coverXP_L hRooms₁ origin (fun c : Cuts => c.val.2)
       (fun c₁ c₂ h => Subtype.ext (Prod.ext (congrArg Prod.fst h) (congrArg Prod.snd h)))
       (fun _ => rfl) (fun _ => rfl) hcarry hObsWin le_rfl hLcovLe w₀ hw₀Eq
-      keyOwner_L keyCenter_L keyScale_L hOrd1 hNZgr1 hTuneL hPalHit₁ hKeyWit_L hPYLossMid
+      keyOwner_L keyCenter_L keyScale_L hOrd1 hNZgr1 hTuneL hPalHit₁ hKeyWit_L
+      (by
+        rw [congrArg ForcingSeedRate.loss
+          (twoTier_padded_preserves_early_stages (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁ _ _ C_P).2.2.2.2.2.1]
+        rw [(att_historyFineReturnBook_loss_eq (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁ 0 _ 1).2]
+        exact hPYLoss)
       (fun key o z hz => by rw [hKeyScaleL_eq key]; exact hUatt_S1 key o z hz)
       (fun key o z hz => by
         rw [hKeyScaleL_eq key]
@@ -1363,7 +1348,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         coarse step₀ hStep₀ atoms₀ (fun i l => (hAtomsCnt₀ i l).le) coverU_both centerU emb₀ hEmb₀Inj
         (fun u => (hUmeta u).2.2.1) (fun u => hSrcCtr₀ (emb₀ u))
         (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1) hBodyBallU
-        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2)
+        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
         origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) (fun c => (part c : M → ℝ)) (fun _ => rfl) x
     · -- Band-1 `PP` `fourierCellPrimaryPalette` cardinality
       intro x
@@ -1444,7 +1429,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
           centerP emb₁ hEmb₁Inj
           (fun v => (hP₀meta v).2.2.1) (fun v => hSrcCtr₁ (emb₁ v))
           (fun v => (hP₀meta v).2.2.2.1) (fun v => (hP₀meta v).2.2.2.2.1) hBodyBallP
-          hA1 hCmpSite hcarry hCollarGates.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2)
+          hA1 hCmpSite hcarry hCollarGates.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
           origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) hYcarRaw hZcarRaw hRcar
           G₂ (fun _ => rfl) hG₂pal hCntSumLe le_rfl
       have hTwoBandOracle : ∀ (o' : L) (idx' : Fin n → ℤ),
@@ -1520,7 +1505,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         calc
           _ ≤ 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
                 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β)) :=
-              add_le_add_left (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0])) _
+              add_le_add le_rfl (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0]))
           _ = (2 * Real.sqrt (n : ℝ) + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1)) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) := by ring
           _ ≤ (8 * R0) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) :=
               mul_le_mul_of_nonneg_right hLadder0 (mul_nonneg hCoarsePos.le hPowPos.le)
@@ -1532,7 +1517,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         calc
           _ ≤ 8 * R0 * (coarse : ℝ) * site.amplitude ^ (-par.β) +
                 2 * A_cmp * ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β)) :=
-              add_le_add_left (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0])) _
+              add_le_add le_rfl (mul_le_mul_of_nonneg_left hGridLe (by linarith only [hA0]))
           _ = (8 * R0 + 2 * A_cmp * (Real.sqrt (n : ℝ) + 1)) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) := by ring
           _ ≤ (8 * R1) * ((coarse : ℝ) * site.amplitude ^ (-par.β)) :=
               mul_le_mul_of_nonneg_right hLadder1 (mul_nonneg hCoarsePos.le hPowPos.le)
@@ -1580,14 +1565,14 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
           calc
             2 * A_cmp * Real.sqrt (n : ℝ) * (coarse : ℝ) = (2 * A_cmp) * (Real.sqrt (n : ℝ) * (coarse : ℝ)) := by ring
             _ ≤ (2 * A_cmp) * materialGridRadius n coarse := mul_le_mul_of_nonneg_left this h2A
-        exact (add_le_add_left h1 _).trans (hRadLe0.trans hR0LeR1)
+        exact (add_le_add le_rfl h1).trans (hRadLe0.trans hR0LeR1)
       have hDivEq (x : ℝ) : Real.sqrt (n : ℝ) * (x * (2 / site.amplitude ^ par.β)) =
           2 * Real.sqrt (n : ℝ) * x * site.amplitude ^ (-par.β) := by
         rw [Real.rpow_neg site.positive.le]; ring
       have hKeySuppR_B : KeyCenteredSupport site keyOwner_both keyCenter_both R_key1 R_w :=
         keyCenteredSupport_of_carried_nativeGridPalette site φ_both tune_both origin coarse
           (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) (fun c => (part c : M → ℝ)) (fun _ => rfl)
-          keyOwner_both keyCenter_both _ R_key1 hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.1 hRadCrossR1
+          keyOwner_both keyCenter_both _ R_key1 hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.2.1 hRadCrossR1
           coverU_both coverP
           (fun u => by
             change keyOwner_both (coverU.primary u) = coverU.source u

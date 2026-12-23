@@ -94,7 +94,7 @@ for EVERY `key : Reg`, `o : L`, and `z ∈ site.obs o`! -/
 theorem charged_primary_letterAttenuatedVelocityWindow
     {n h_dim : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) ∞ M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
     [Fintype L] [DecidableEq L]
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {Hh : L → Type*}

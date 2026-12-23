@@ -355,9 +355,9 @@ section MeasuredNormalMean
 
 open CriticalEmbedding.Endpoint
 
+open scoped ComplexOrder MatrixOrder in
 /-- The second physical phase matrix contains only first shape derivatives.
 Its Hermitian Gram excludes a zero derivative at an actual sampled node. -/
-open scoped ComplexOrder MatrixOrder in
 theorem OriginalMeasuredSignedNode.differentiableAt
     (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (coords : Basis (Fin n) ℝ Model)
     (field : Model→Fibre→L[ℝ] ObsOut) (y : Model) (v : Fibre) (sg r : ℝ)

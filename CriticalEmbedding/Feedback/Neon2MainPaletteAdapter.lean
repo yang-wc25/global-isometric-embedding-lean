@@ -181,7 +181,7 @@ private lemma cluster_image_card_of_halo_ratio
     step atoms angleBound origin R_rad halo hR haloNN haloSmall
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-(2 : ℝ) * par.β) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge site.positive site.small
-      (by linarith only [par.beta_pos])
+      (show -(2 : ℝ) * par.β ≤ 0 by linarith only [par.beta_pos])
   have hBaseLe : 2 * (halo / (step : ℝ)) + 5 ≤ (2 * C_ratio + 5) * site.amplitude ^ (-(2 : ℝ) * par.β) := by
     nlinarith only [haloRatio, hPowGe1]
   have hPowLe : (2 * (halo / (step : ℝ)) + 5) ^ n ≤
@@ -268,7 +268,11 @@ theorem enlarged_band0_cluster_image_card_le
     rw [hReachEq]
     have h1 := mul_le_mul_of_nonneg_right hSqLeRh
       (mul_nonneg coarse.property.le (Real.rpow_nonneg hPos.le _))
-    linarith only [h1]
+    have hL : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) =
+        2 * (Real.sqrt (n : ℝ) * ((coarse : ℝ) * site.amplitude ^ (-par.β))) := by ring
+    have hR : 2 * ((twoBandHarmCoeff n A_cmp : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β)) =
+        2 * ((twoBandHarmCoeff n A_cmp : ℝ) * ((coarse : ℝ) * site.amplitude ^ (-par.β))) := by ring
+    linarith only [h1, hL, hR]
   have hHaloW : halo ≤ band0EnlargedHaloWidthFactor A_cmp * w₀ := by
     unfold band0EnlargedHaloWidthFactor
     have hcNN : 0 ≤ A_cmp * (2 * A_cmp * (A_cmp + 1) + 2) := by positivity
@@ -286,7 +290,7 @@ theorem enlarged_band0_cluster_image_card_le
     have hNum : halo ≤ (coarse : ℝ) * (band0EnlargedHaloStepFactor n A_cmp * site.amplitude ^ (-par.β)) := by
       unfold band0EnlargedHaloStepFactor
       rw [hReachEq] at hHaloLe
-      linarith only [hHaloLe]
+      exact hHaloLe.trans_eq (by ring)
     have hDivEq : ((coarse : ℝ) * (band0EnlargedHaloStepFactor n A_cmp * site.amplitude ^ (-par.β))) /
         ((coarse : ℝ) * site.amplitude ^ par.β) =
         band0EnlargedHaloStepFactor n A_cmp * site.amplitude ^ (-(2 : ℝ) * par.β) := by
@@ -350,17 +354,23 @@ theorem enlarged_band1_cluster_image_card_le
   have hPos := site.positive
   have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hd₁Eq : (d₁ : ℝ) = (coarse : ℝ) * site.amplitude ^ par.β := by
-    rw [hFine, hCoarse, Real.rpow_add hPos,
-      Real.sqrt_mul (Real.rpow_nonneg hPos.le _), Real.sqrt_eq_rpow, ← Real.rpow_mul hPos.le]
-    congr 2; ring
+    have hsq : Real.sqrt (site.amplitude ^ (2 * par.β)) = site.amplitude ^ par.β := by
+      rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hPos.le]
+      have h2 : 2 * par.β * (1 / 2 : ℝ) = par.β := by ring
+      rw [h2]
+    rw [hFine, hCoarse, Real.rpow_add hPos, Real.sqrt_mul (Real.rpow_nonneg hPos.le _), hsq]
   have hStep₁Eq : (step₁ : ℝ) = (coarse : ℝ) * site.amplitude ^ ((2 : ℝ) * par.β) := by
-    rw [hStep₁, hd₁Eq, mul_assoc, ← Real.rpow_add hPos]; congr 2; ring
+    have h2b : par.β + par.β = (2 : ℝ) * par.β := by ring
+    rw [hStep₁, hd₁Eq, mul_assoc, ← Real.rpow_add hPos, h2b]
   have hHaloExact : halo = band1EnlargedHaloFactor n A_cmp * (coarse : ℝ) := by
     dsimp only [halo]
     unfold band1EnlargedHaloFactor
     rw [hd₁Eq]
     have hCancel : ((coarse : ℝ) * site.amplitude ^ par.β) * (2 / site.amplitude ^ par.β) =
-        2 * (coarse : ℝ) := by field_simp [hBetaPos.ne']
+        2 * (coarse : ℝ) := by
+      rw [show ((coarse : ℝ) * site.amplitude ^ par.β) * (2 / site.amplitude ^ par.β) =
+        (2 * (coarse : ℝ)) * (site.amplitude ^ par.β / site.amplitude ^ par.β) by ring,
+        div_self hBetaPos.ne', mul_one]
     rw [hCancel]; ring
   have hHaloNN : 0 ≤ halo := by
     rw [hHaloExact]; exact mul_nonneg (band1EnlargedHaloFactor_nonneg n hAnn) coarse.property.le
@@ -368,7 +378,9 @@ theorem enlarged_band1_cluster_image_card_le
       band1EnlargedHaloFactor n A_cmp * site.amplitude ^ (-(2 : ℝ) * par.β) := by
     rw [hHaloExact, hStep₁Eq]
     have hNeg : (site.amplitude ^ ((2 : ℝ) * par.β))⁻¹ = site.amplitude ^ (-(2 : ℝ) * par.β) := by
-      rw [← Real.rpow_neg hPos.le]; congr 1; ring
+      rw [← Real.rpow_neg hPos.le]
+      have h2n : -((2 : ℝ) * par.β) = -(2 : ℝ) * par.β := by ring
+      rw [h2n]
     rw [mul_comm (band1EnlargedHaloFactor n A_cmp) (coarse : ℝ),
       mul_div_mul_left _ _ coarse.property.ne', div_eq_mul_inv, hNeg]
   exact cluster_image_card_of_halo_ratio E₀₂ order stage par (coarse : ℝ) bumps widths sheets angles
@@ -432,7 +444,6 @@ theorem stage0_roomPaletteBound_enlarged
     roomPaletteBound site φ tune G₀ coverXP := by
   have hPos := site.positive
   have hAnn : 0 ≤ A_cmp := zero_le_one.trans hA
-  have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-par.β) := by
     simpa only [Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hPos site.small (neg_nonpos.mpr par.beta_pos.le)
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (twoBandHarmCoeff n A_cmp : ℝ) := by
@@ -470,7 +481,8 @@ theorem stage0_roomPaletteBound_enlarged
     sheetBound coarse step₀ hStep₀ atoms angleBound hCountEq coverU hSource centerU hCenter hA hRhLeW
     (chartAnchorOrigin site x) halo0 hHalo0NN hHalo0Le, ?_⟩
   intro c hx
-  rw [hpal c, hmask c] at hx ⊢
+  rw [hmask c] at hx
+  rw [hpal c, hmask c]
   exact enlarged_stage0_palette_subset_neighbors site hA hcmp hcarry gridOrigin coarse hδ0
     coverU centerU hbodyTargetU hbodyWinU hbodyBallU hx
 
@@ -538,7 +550,6 @@ theorem stage1_roomPaletteBound_enlarged
     roomPaletteBound site φ tune G₁ coverXP := by
   have hPos := site.positive
   have hAnn : 0 ≤ A_cmp := zero_le_one.trans hA
-  have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (twoBandHarmCoeff n A_cmp : ℝ) := by
     have h1 := (twoBandRadiusLadder_spec n hA).2.2.2
     have h2 : 0 ≤ A_cmp * (8 * twoBandSuppCoeff1 n A_cmp + 8 * twoBandSuppCoeff2 n A_cmp) := by
@@ -564,7 +575,8 @@ theorem stage1_roomPaletteBound_enlarged
     sheetBound coarse step₀ hStep₀ atoms angleBound hCountEq coverU hSource centerU hCenter hA hRhLeW
     (chartAnchorOrigin site x) halo1 hHalo1NN hHalo1Le, ?_⟩
   intro c hx
-  rw [hpal c, hmask c] at hx ⊢
+  rw [hmask c] at hx
+  rw [hpal c, hmask c]
   exact enlarged_stage1_palette_subset_neighbors site hA hcmp hcarry gridOrigin coarse orig cellIdx
     (twoBandHarmCoeff n A_cmp : ℝ) par.β hSqLeRh par.beta_pos.le hδ1
     coverU centerU hbodyTargetU hbodyWinU hbodyBallU hYcar c hx
@@ -683,7 +695,6 @@ theorem stage2_roomPaletteBound_enlarged
     roomPaletteBound site φ tune G₂ coverXP := by
   have hPos := site.positive
   have hAnn : 0 ≤ A_cmp := zero_le_one.trans hA
-  have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (twoBandHarmCoeff n A_cmp : ℝ) := by
     have h1 := (twoBandRadiusLadder_spec n hA).2.2.2
     have h2 : 0 ≤ A_cmp * (8 * twoBandSuppCoeff1 n A_cmp + 8 * twoBandSuppCoeff2 n A_cmp) := by
@@ -712,7 +723,8 @@ theorem stage2_roomPaletteBound_enlarged
       bumps₁ widths₁ sheets₁ angles₁ sheetBound₁ atoms₁ angleBound₁ hCountEqP coverP hSourceP centerP hCenterP
       hA (chartAnchorOrigin site x), ?_⟩
   intro c hx
-  rw [hpal c, hmask c] at hx ⊢
+  rw [hmask c] at hx
+  rw [hpal c, hmask c]
   exact enlarged_stage2_palette_subset_neighbors site hA hcmp hcarry gridOrigin coarse orig cellIdx
     (twoBandHarmCoeff n A_cmp : ℝ) par.β hSqLeRh par.beta_pos.le hδ2
     coverU coverP centerU hbodyTargetU hbodyWinU hbodyBallU centerP hbodyTargetP hbodyWinP hbodyBallP

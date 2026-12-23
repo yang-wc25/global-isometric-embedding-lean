@@ -39,6 +39,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
+set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 
 open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory
@@ -1038,9 +1039,10 @@ theorem run_band_transport_with_elected_rules
   have hSiteInGrid (i : ↥E₀.labels) (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) :
       m.val ∈ physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val))
         (isCompact_closedBall _ _) r_step := by
-    rw [mem_physicalLatticeSites] at m ⊢
+    have hm := (mem_physicalLatticeSites _ (hgComp i) r_step m.val).mp m.property
+    rw [mem_physicalLatticeSites]
     exact closedBall_subset_closedBall (by linarith only [hWidthGe i, w.property])
-      (hPartSpec.2.2.2.2.2.2.2.2.1 i m.property)
+      (hPartSpec.2.2.2.2.2.2.2.2.1 i hm)
   let toGrid (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
       (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) :
       E₀.chargedGridIndex R i r_step :=
@@ -1103,7 +1105,7 @@ theorem run_band_transport_with_elected_rules
       have hIn := hχSupp (subset_tsupport χ (Function.mem_support.mp hu))
       rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg hρPos.le] at hIn
       rw [mem_closedBall, dist_zero_right]
-      exact (le_div_iff₀ hρPos).mpr (by linarith only [hIn])
+      exact (le_div_iff₀ hρPos).mpr (by rw [mul_comm]; exact hIn)
     have hyBall := hSub hy
     rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr d.property.le)] at hyBall
     rw [mem_closedBall, dist_eq_norm]

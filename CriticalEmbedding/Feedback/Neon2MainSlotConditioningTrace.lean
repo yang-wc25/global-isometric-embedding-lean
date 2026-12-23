@@ -393,14 +393,10 @@ theorem slotConditioning_of_originalRadialRoomTrace
   let key_ang := nativeRadialAngularKey _ draw
   let α : ℝ := 1 + P_old.samplingRadius * ((nativeRadialSourceSplit _ draw.val).2 + 1 / 2)
   have hα_mem : α ∈ Icc (1 : ℝ) (1 + P_old.samplingRadius) := by
-    have hsplit := (nativeRadialSourceSplit_mem_iff (bodies (P_old.sheet j_p) (P_old.arity j_p)) draw.val).mp draw.property
-    have h2 := hsplit.2
+    have hlo : -(1 / 2 : ℝ) ≤ (nativeRadialSourceSplit _ draw.val).2 := draw.property.2.1
+    have hhi : (nativeRadialSourceSplit _ draw.val).2 ≤ 1 / 2 := draw.property.2.2
     have h01 : (0 : ℝ) ≤ (nativeRadialSourceSplit _ draw.val).2 + 1 / 2 ∧
         (nativeRadialSourceSplit _ draw.val).2 + 1 / 2 ≤ 1 := by
-      have habs : |(nativeRadialSourceSplit _ draw.val).2| ≤ 1 / 2 := by
-        simpa [Real.norm_eq_abs] using h2
-      have hlo := (abs_le.mp habs).1
-      have hhi := (abs_le.mp habs).2
       constructor <;> linarith
     constructor
     · dsimp only [α]; nlinarith [P_old.radius_pos]
@@ -490,7 +486,6 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hratio_old_fz : P_old.fieldRatio j_p c key_ang =
       fz.sheetRatioAtShift (registry := book) (N := R.normal) c (P_old.samplingRadius • t_cell.val) := by
     have hshift_heq : HEq (P_old.samplingRadius • key_ang.val) (P_old.samplingRadius • t_cell.val) := by
-      have hm := matchingAngularSpace_heq (menu.arity_eq j_p) key_ang.val
       have hsm : P_old.samplingRadius • t_cell.val =
           matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • key_ang.val) := by
         dsimp only [t_cell, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]

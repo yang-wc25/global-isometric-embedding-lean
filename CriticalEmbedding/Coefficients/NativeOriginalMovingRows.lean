@@ -22,7 +22,7 @@ open scoped Classical ContDiff BigOperators InnerProductSpace MeasureTheory Topo
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
-open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle Manifold
 
 open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
@@ -33,6 +33,37 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Installation.MasterSeparationWindow Continuation
 open Incidence.FundedGraph hiding leftAt rightAt
 open scoped AtlasParameterInstances
+
+section Helpers
+
+private theorem exists4_and_reserve_reassoc
+    {A B C I : Type*} [Fintype I] [DecidableEq I]
+    {tab1 tab2 : A → B → C → (ℝ × ℝ) → (Fin 2 → ℝ) →ₗ[ℝ] Matrix I (Fin 2) ℝ}
+    {P₀a P₀b P₁ : A → ℝ × ℝ → Prop} {P₂ : A → B → C → ℝ × ℝ → Prop}
+    (h : ∃ (ψ : A) (r : B) (l : C) (d₂ : Fin 2 → ℝ),
+      (d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1) ∧
+      ∀ α : ℝ, 0 < α → OriginalOpeningReserve (tab1 ψ r l) (tab2 ψ r l) ![Pi.single 0 (1 : ℝ), d₂]
+        (fun y => (P₀a ψ y ∧ P₀b ψ y) ∧ P₁ ψ y ∧ P₂ ψ r l y) α) :
+    ∃ (ψ : A) (r : B) (l : C) (d₂ : Fin 2 → ℝ),
+      (d₂ = Pi.single 1 1 ∨ d₂ = -Pi.single 1 1) ∧
+      ∀ α : ℝ, 0 < α → OriginalOpeningReserve (tab1 ψ r l) (tab2 ψ r l) ![Pi.single 0 (1 : ℝ), d₂]
+        (fun y => P₀a ψ y ∧ P₀b ψ y ∧ P₁ ψ y ∧ P₂ ψ r l y) α :=
+  let ⟨ψ, r, l, d₂, hd₂, hres⟩ := h
+  ⟨ψ, r, l, d₂, hd₂, fun α hα => (hres α hα).map fun _ hy => ⟨hy.1.1, hy.1.2, hy.2.1, hy.2.2⟩⟩
+
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem originalPolarRow_eq_packetPolarRow {n : ℕ} {M : Type*}
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+    [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M]
+    (x : M) (ξ η : TangentSpace 𝓘(ℝ,CriticalEmbedding.E n) x →L[ℝ] ℝ)
+    (q : VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M) x) :
+    originalPolarRow (n := n) (M := M) x ξ η q =
+      packetPolarRow (n := n) (M := M) x ξ η q := rfl
+
+end Helpers
 
 private local instance compactAngle : CompactSpace Real.Angle := by
   let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
@@ -47,14 +78,13 @@ local notation "IM" => 𝓘(ℝ,Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
-attribute [local instance 2500] ordinaryPhysicalCotangentNorm
-  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency true
+set_option warn.classDefReducibility false in
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -66,8 +96,6 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeI
   {lo hi : ℝ} {f : M → (ReferenceAmbient n)}
 
 local notation "Nrm" => normalSpace (I := IM) f
-
-open scoped Manifold
 
 local notation "Pulse" => Icc (0:ℝ) 1
 local notation "UnitSlow" => M × Pulse
@@ -86,12 +114,73 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-section MaterialPatchProofs
+section PacketRefBridge
 attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
   MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
   MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
   intrinsicTerminalSchur MaterialKernelPatch.openedReadTables originalOpeningRiesz
   cubicKernelCoordinatesEquiv OriginalOpeningReserve materialRawDecode
+  MaterialKernelPatch.originalMovingOrdinaryAt MaterialKernelPatch.originalMovingRows
+  Stress.referenceNormalSprayStressQuadratic originalPolarRow
+
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation:max "Forms" basisArg:arg patchData:arg s:arg =>
+  materialCubicHeld (MaterialKernelPatch.cubicOperator (b := basisArg) (P := patchData) s)
+local notation:max "MarkAt" q:arg x:arg => (x,Prod.snd (P.rawRead (q,x)))
+local notation:max "AtCompression" q:arg x:arg hx:arg imm:arg =>
+  P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
+local notation "ChartParam" => (Parameter × ChartSpace)
+local notation:max "MarkCmp" c:arg hc:arg im:arg => AtCompression (c).1 (c).2 hc im
+local notation:max "LeftSpace" c:arg h:arg im:arg => CubicKernelCoordinates (Module.Dual ℝ (MarkCmp c h im).ker)
+local notation:max "MarkCot" c:arg hc:arg =>
+  P.cotangentReindex (MarkAt (c).1 (c).2) (P.within_support (materialRawDecode (n := n) (c).1,(c).2) hc)
+local notation:max "MarkForms" c:arg => Forms b P (MarkAt (c).1 (c).2)
+local notation:max "MarkRiesz" c:arg h:arg im:arg => originalOpeningRiesz (MarkForms c) (MarkCmp c h im)
+
+set_option backward.isDefEq.respectTransparency false in
+private theorem MaterialKernelPatch.original_moving_rows_of_packet_ref
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (hf : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw i)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i)) (K : Submodule ℝ Cov) (u : Cov)
+    (ψ : ℝ × ℝ → ↥K) (r : ℝ × ℝ → Fin 2 → Cov) (l : ℝ × ℝ → Fin 2 → LeftSpace c hc imm) (y : ℝ × ℝ)
+    (regular : Surjective (intrinsicTerminalSchur (MarkForms c) K (MarkCmp c hc imm) (u + (ψ y : Cov))))
+    (ref : ∀ᶠ t in 𝓝 y, ContDiffAt ℝ ∞ ψ t ∧ (∀ i, ContDiffAt ℝ ∞ (fun v => r v i) t) ∧
+      (∀ i, ContDiffAt ℝ ∞ (fun v => l v i) t) ∧
+      (∀ i, (MarkCot c hc) (r t i) ∈ (rightAt (MarkForms c) (MarkCmp c hc imm) (u + (ψ t : Cov))).map (MarkCot c hc).toLinearMap) ∧
+      ∀ i η, packetPolarRow (n := n) (M := M) (sprayMark ord (μ c.2)).1 ((MarkCot c hc) (u + (ψ t : Cov))) η
+        ((P.intrinsicStressAtMark b c.1 c.2 hc imm) ((MarkRiesz c hc imm).symm (l t i))).val = 0) :
+    P.originalMovingRows b c hc imm y (fun t => u + (ψ t : Cov)) r l := by
+  refine P.original_moving_rows_of_reference_of_schur b width spray c hc imm hf hflag hsite K u y ψ r l regular ?_
+  filter_upwards [ref] with t ht
+  refine ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, fun i η => ?_⟩
+  have hnat : (P.nativeStressAtMark b c.1 c.2 hc imm ((MarkRiesz c hc imm).symm (l t i))).val =
+      (P.intrinsicStressAtMark b c.1 c.2 hc imm ((MarkRiesz c hc imm).symm (l t i))).val :=
+    P.ordinary_native_stress_eq_intrinsic b c hc imm ((MarkRiesz c hc imm).symm (l t i))
+  exact (congrArg (fun q => originalPolarRow (n := n) (M := M) (sprayMark ord (μ c.2)).1
+      ((MarkCot c hc) (u + (ψ t : Cov))) η q) hnat).trans
+    ((originalPolarRow_eq_packetPolarRow (n := n) (M := M) (sprayMark ord (μ c.2)).1
+      ((MarkCot c hc) (u + (ψ t : Cov))) η
+      ((P.intrinsicStressAtMark b c.1 c.2 hc imm) ((MarkRiesz c hc imm).symm (l t i))).val).trans
+      (ht.2.2.2.2 i η))
+
+end PacketRefBridge
+
+section MaterialPatchProofs
+attribute [local instance 2500] ordinaryPhysicalCotangentNorm
+  ordinaryPhysicalCotangentSpace ordinaryPhysicalCotangentFinite
+attribute [local irreducible] MaterialKernelPatch.markTensorEquiv
+  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
+  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex
+  intrinsicTerminalSchur MaterialKernelPatch.openedReadTables originalOpeningRiesz
+  cubicKernelCoordinatesEquiv OriginalOpeningReserve OriginalOrdinaryJetAt
+  materialRawDecode originalSquare originalPolarRow
+  Stress.referenceNormalSprayStressQuadratic
+  materialCompression originalIntegerHeld retainedPlaneExponent
+  materialSpray materialCubicForm physicalFastCovector
   MaterialKernelPatch.originalMovingOrdinaryAt MaterialKernelPatch.originalMovingRows
   MaterialKernelPatch.RawSignedProgram.ordinaryReserveWhere
   MaterialKernelPatch.RawSignedProgram.gaussianMatrices
@@ -139,14 +228,12 @@ variable {b P}
 
 local notation "Tang" => (plane⊓pivot.read.ker : Submodule ℝ Cov)
 local notation:max "AtStress" w:arg hx:arg => P.varyingStressEquiv b q a ha (w).1.1 (w).1.2 hx imm
-local notation:max "RieszAt" w:arg hx:arg => originalOpeningRiesz (W_at w) (C_at w hx)
 local notation:max "AtCot" w:arg hx:arg => P.cotangentReindex (mark₀ w) (P.within_support (materialRawDecode (n := n) (w).1.1,(w).1.2) hx)
 
 /-- For every angular radius, keep the newly transported rows, the
 full projective chart and the old spectral eigenvalues at the very same
 positive opening and time. The right and left frames on the reference
 slice agree as functions of both reference variables. -/
-set_option backward.isDefEq.respectTransparency false in
 theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_group
     (L : P.RawSignedProgram b q a ha imm (onto := onto) (τ := τ) (sign := sign) (plane := plane) (pivot := pivot) F)
     (w : Z) (hw : w∈L.region) (hx : w.1∈P.rawSource)
@@ -177,18 +264,36 @@ theorem MaterialKernelPatch.RawSignedProgram.original_row_reserve_of_winning_gro
   intro u ordinary
   have hres := L.moving_quadratic_reserve_of_winning_group w hw hx j width spray hflag hsite hf names normal basis schur good
   unfold MaterialKernelPatch.RawSignedProgram.movingOrdinaryQuadraticReserveAt at hres
-  exact exists2_and8_elim_open_last hres fun gauge U _ _ branch => by
-      obtain ⟨ψ,r,l,d₂,hd₂,hres⟩ :=
-        L.ordinaryReserveWhere_extract_moving_rows w hx j names (normal w.1.2) (basis w.1.2) branch
-          (fun ψ r l y regular ref =>
-            P.original_moving_rows_of_reference_of_schur b width spray w.1 hx imm hf hflag hsite Tang u y ψ r l regular
-              (ref.mono fun t ht => ⟨ht.1, ht.2.1, ht.2.2.1, ht.2.2.2.1, fun i η =>
-                (congrArg (fun q => originalPolarRow (sprayMark ord (μ w.1.2)).1 ((AtCot w hx) (u + (ψ t : Cov))) η q = 0)
-                  (P.ordinary_native_stress_eq_intrinsic b w.1 hx imm ((RieszAt w hx).symm (l t i)))).mpr
-                  (ht.2.2.2.2 i η)⟩))
-      exact ⟨ψ,r,l,d₂,hd₂,fun α hα =>
-        OriginalOpeningReserve.map_in_ball (hres α hα) fun y _ hy =>
-          ⟨hy.1.1, hy.1.2, hy.2.1, hy.2.2⟩⟩
+  exact Exists.elim hres fun gauge hres1 =>
+    Exists.elim hres1 fun U hres2 =>
+      ⟨gauge, U, hres2.1, hres2.2.1,
+        let chart := (originalAngularChart pivot u gauge).trans (AtCot w hx).toContinuousLinearEquiv
+        let P₀a : ↥Tang → Prop := fun v => (⟨(v : Cov), v.property.2⟩ : pivot.read.ker) ∈ U ∩ ordinary
+        let P₀b : ↥Tang → Prop := fun v =>
+          OriginalOrdinaryJetAt 96 chart ordinary U ⟨(v : Cov), v.property.2⟩
+        let P₁ : ↥Tang → Prop := fun v =>
+          P.originalMovingOrdinaryAt b w.1 hx imm pivot (u + (v : Cov))
+            ((AtStress w hx) ((cubicKernelCoordinatesEquiv (C₀).ker).symm w.2)) sign
+        let P₂ : (ℝ × ℝ → ↥Tang) → (ℝ × ℝ → Fin 2 → Cov) → (ℝ × ℝ → Fin 2 → LeftSpace w.1 hx imm) → ℝ × ℝ → Prop :=
+          fun ψ r l y => P.originalMovingRows b w.1 hx imm y (fun t => u + (ψ t : Cov)) r l
+        let tab1 : (ℝ × ℝ → ↥Tang) → (ℝ × ℝ → Fin 2 → Cov) → (ℝ × ℝ → Fin 2 → LeftSpace w.1 hx imm) →
+            (ℝ × ℝ) → (Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ :=
+          fun ψ r l y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+            (u + (ψ y : Cov)) (r y) (l y)).1
+        let tab2 : (ℝ × ℝ → ↥Tang) → (ℝ × ℝ → Fin 2 → Cov) → (ℝ × ℝ → Fin 2 → LeftSpace w.1 hx imm) →
+            (ℝ × ℝ) → (Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ :=
+          fun ψ r l y => (P.openedReadTables b w.1.1 w.1.2 hx imm names (normal w.1.2) (basis w.1.2)
+            (u + (ψ y : Cov)) (r y) (l y)).2
+        exists4_and_reserve_reassoc
+          (tab1 := tab1) (tab2 := tab2)
+          (P₀a := fun ψ y => P₀a (ψ y))
+          (P₀b := fun ψ y => P₀b (ψ y))
+          (P₁ := fun ψ y => P₁ (ψ y))
+          (P₂ := P₂)
+          (L.ordinaryReserveWhere_extract_moving_rows w hx j names (normal w.1.2) (basis w.1.2)
+            (P₀ := fun v => P₀a v ∧ P₀b v) (P₁ := P₁) (P₂ := P₂)
+            hres2.2.2.2.2.2.2.2
+            (P.original_moving_rows_of_packet_ref b width spray w.1 hx imm hf hflag hsite Tang u))⟩
 
 end Program
 end MaterialPatchProofs

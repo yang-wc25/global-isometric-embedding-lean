@@ -6,10 +6,11 @@ import CriticalEmbedding.Coefficients.NativeOriginalMovingRows
 noncomputable section
 set_option cleanup.letToHave false
 set_option maxRecDepth 8192
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 280000
+set_option maxHeartbeats 3600000
+set_option synthInstance.maxHeartbeats 340000
 set_option synthInstance.maxSize 4096
 set_option quotPrecheck false
+set_option backward.isDefEq.respectTransparency true
 set_option profiler true
 set_option profiler.threshold 50
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -83,6 +84,11 @@ open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
 section ReadCoordinates
+attribute [local irreducible] MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.cotangentReindex MaterialKernelPatch.openedReadTables
+  originalOpeningRiesz cubicKernelCoordinatesEquiv materialRawDecode
+  originalPolarRow Stress.referenceNormalSprayStressQuadratic
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)} {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
 variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
@@ -118,7 +124,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (time : T) (ξ : T → Cov) (r₀ : T → Fin 2 → Cov) (l₀ : T → Fin 2 → LeftSpace c hc imm)
     (moving : P.originalMovingRows b c hc imm time ξ r₀ l₀)
-    (onto : ∀ᶠ p in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
+    (onto : ∀ᶠ p : ChartParam in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ c.2).1.1))
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
@@ -130,9 +136,9 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
     ∃ (u : ChartParam×T → Cov) (v : ChartParam×T → Fin 2 → Cov)
       (l : ChartParam×T → Fin 2 → LeftSpace c hc imm) (tab : ChartParam×T → ColumnPair×ColumnPair),
-      (∀ᶠ t in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
+      (∀ᶠ t : T in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
         tab (c,t)=P.openedReadTables b c.1 c.2 hc imm names (normal c.2) basis (ξ t) (r₀ t) (l₀ t)) ∧
-      ∀ᶠ y in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
+      ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
         let e := P.varyingStressEquiv b c.1 c.2 hc y.1.1 y.1.2 hp imm
         let left := fun i => (MarkRiesz y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))
         let coords := P.ordinaryMaterialBasis model y.1.2 (P.within_support _ hp)
@@ -146,7 +152,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
         (∀ j,ContDiffAt ℝ ∞ (fun z => l z j) y) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
-  obtain ⟨u,v,l,fixed,near⟩ := moving
+  obtain ⟨u,v,l,fixed,hnear⟩ := moving
   let tab := P.ordinaryMaterialTables b c hc imm model (Prod.fst : ChartParam×T → ChartParam)
     names (fun y => normal y.1.2) u v l
   have identity (y : ChartParam×T) (hp : y.1∈P.rawSource) :=
@@ -158,14 +164,16 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ_with_frames
     have eq := identity (c,t) hc
     simpa only [tab,model,P.ordinaryMaterialBasis_center,P.varyingStressEquiv_self,
       LinearEquiv.apply_symm_apply,ht.1,ht.2.1,ht.2.2] using eq
-  · have bought : ∀ᶠ y : (ChartParam×T) in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
-      continuousAt_fst.tendsto.eventually onto
-    have membership : ∀ᶠ y in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
+  · have hfst : Filter.Tendsto (Prod.fst : ChartParam×T → ChartParam) (𝓝 (c,time)) (𝓝 c) :=
+      (continuousAt_fst (p := (c,time))).tendsto
+    have bought : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) :=
+      Filter.Tendsto.eventually hfst (p := fun p : ChartParam => ∃ h : p∈P.rawSource,Surjective (MarkCmp p h imm)) onto
+    have membership : ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ h : y.1∈P.rawSource,Surjective (MarkCmp y.1 h imm) ∧
         ∀ i,v y i∈rightAt (MarkForms y.1) (MarkCmp y.1 h imm) (u y) := by
-      filter_upwards [near,bought] with y props got
+      filter_upwards [hnear,bought] with y props got
       obtain ⟨hp,_,_,_,_,right,_,_⟩ := props
       exact ⟨hp,got.choose_spec,right⟩
-    filter_upwards [near,eventually_eventually_nhds.mpr membership] with y props whole
+    filter_upwards [hnear,eventually_eventually_nhds.mpr membership] with y props whole
     obtain ⟨hp,su,sv,sl,dim,rv,_,lv⟩ := props
     refine ⟨hp,identity y hp,dim,rv,lv,su,sv,sl,?_⟩
     intro β i k
@@ -176,7 +184,7 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
     (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ t,Injective (mfderiv IM 𝓘(ℝ,Amb) f t))
     (time : T) (ξ : T → Cov) (r₀ : T → Fin 2 → Cov) (l₀ : T → Fin 2 → LeftSpace c hc imm)
     (moving : P.originalMovingRows b c hc imm time ξ r₀ l₀)
-    (onto : ∀ᶠ p in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
+    (onto : ∀ᶠ p : ChartParam in 𝓝 c,∃ hp : p∈P.rawSource,Surjective (MarkCmp p hp imm))
     (basis : Basis (Fin n) ℝ (TangentSpace IM (μ c.2).1.1))
     {h r : ℕ} (names : Fin h ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin r))
     (normal : (x : ChartSpace) → CriticalEmbedding.E r ≃ₗᵢ[ℝ] Nrm (μ x).1.1)
@@ -188,9 +196,9 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
     let model := basis.map (chart_tangent_equiv (P.material_source c.2 (P.within_support _ hc))).choose.toLinearEquiv
     ∃ (u : ChartParam×T → Cov) (v : ChartParam×T → Fin 2 → Cov)
       (l : ChartParam×T → Fin 2 → LeftSpace c hc imm) (tab : ChartParam×T → ColumnPair×ColumnPair),
-      (∀ᶠ t in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
+      (∀ᶠ t : T in 𝓝 time,u (c,t)=ξ t ∧ v (c,t)=r₀ t ∧ l (c,t)=l₀ t ∧
         tab (c,t)=P.openedReadTables b c.1 c.2 hc imm names (normal c.2) basis (ξ t) (r₀ t) (l₀ t)) ∧
-      ∀ᶠ y in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
+      ∀ᶠ y : ChartParam×T in 𝓝 (c,time),∃ hp : y.1∈P.rawSource,
         let e := P.varyingStressEquiv b c.1 c.2 hc y.1.1 y.1.2 hp imm
         let left := fun i => (MarkRiesz y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))
         let coords := P.ordinaryMaterialBasis model y.1.2 (P.within_support _ hp)
@@ -202,13 +210,16 @@ theorem MaterialKernelPatch.ordinary_moving_read_germ
           ((MarkTensor y.1 hp imm) (e ((MarkRiesz c hc imm).symm (l y i)))).val=0) ∧
         ∀ β i k,ContDiffAt ℝ ∞ (fun w => ((tab w).1 β i k,(tab w).2 β i k)) y := by
   intro model
-  obtain ⟨u,v,l,tab,base,near⟩ := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
+  have hgerm := P.ordinary_moving_read_germ_with_frames b c hc imm time ξ r₀ l₀
     moving onto basis names normal href width spray hf hflag hsite hinner hsol gonto
-  refine ⟨u,v,l,tab,base,?_⟩
-  filter_upwards [near] with y h
-  obtain ⟨hp,eq,dim,vr,left,_,_,_,st⟩ := h
-  exact ⟨hp,eq,dim,vr,left,st⟩
+  exact Exists.elim hgerm fun u hu => Exists.elim hu fun v hv => Exists.elim hv fun l hl =>
+    Exists.elim hl fun tab htab =>
+      ⟨u,v,l,tab,htab.1,htab.2.mono fun y h =>
+        Exists.elim h fun hp hh => ⟨hp,hh.1,hh.2.1,hh.2.2.1,hh.2.2.2.1,hh.2.2.2.2.2.2.2⟩⟩
 
 end ReadCoordinates
+
+#print axioms MaterialKernelPatch.ordinary_moving_read_germ_with_frames
+#print axioms MaterialKernelPatch.ordinary_moving_read_germ
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

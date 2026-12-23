@@ -43,6 +43,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -171,7 +172,7 @@ theorem charged_grid_carrier_from_registered_bands
     exact (originalChargedGridRowCap_spec par C).2.2 state.amplitude state.positive cap Δ x reserve band
   have leΔ:ell≤Δ:=by
     have first:= (div_le_iff₀ w.property).mp limits.2.2.2
-    exact first.trans ((mul_le_of_le_one_right (half_nonneg hpΔ.le) limits.2.1).trans
+    exact first.trans ((mul_le_of_le_one_right (div_nonneg hpΔ.le zero_le_two) limits.2.1).trans
       (half_le_self hpΔ.le))
   obtain ⟨O,op,entry,domain,_,_,slope,full⟩:=geo c s small blocks stage g₁ F regular μ L₀ α₀ low hμ one
     α₀.property par.β par.beta_pos.le par.fine_width state source ph wv h owner H laws bodies r R E₀ U
@@ -301,10 +302,19 @@ private theorem material_pencil_det_lipschitz
   let Z := (F →L[ℝ] H) × StrongDual ℝ Model
   let det (z : Z) := (nativeRegisteredPencilMatrix tensor β (fun j => z.1 (u j)) z.2).det
   have smooth : ContDiff ℝ ∞ det := by
-    dsimp [det,nativeRegisteredPencilMatrix,Matrix.det_apply']
-    simp only [coordinatePencilOperator_apply,mixedStressCovector,ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply]
-    fun_prop
+    have entry (i l : Idx) : ContDiff ℝ ∞ (fun z : Z => nativeRegisteredPencilMatrix tensor β (fun j => z.1 (u j)) z.2 i l) := by
+      let col : H →L[ℝ] Model := contractionKernelCovectorOperator tensor.toLinearMap (β l)
+      change ContDiff ℝ ∞ (fun z : Z => z.2 (col (z.1 (u i))))
+      exact (contDiff_snd : ContDiff ℝ ∞ (fun z : Z => z.2)).clm_apply
+        (col.contDiff.comp ((contDiff_fst : ContDiff ℝ ∞ (fun z : Z => z.1)).clm_apply contDiff_const))
+    have smoothProd (σ : Equiv.Perm Idx) (s : Finset Idx) :
+        ContDiff ℝ ∞ (fun z : Z => ∏ i ∈ s, nativeRegisteredPencilMatrix tensor β (fun j => z.1 (u j)) z.2 (σ i) i) := by
+      induction s using Finset.induction_on with
+      | empty => simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : Z => (1 : ℝ)))
+      | insert i s hi ih => simpa only [Finset.prod_insert hi] using (entry (σ i) i).mul ih
+    dsimp only [det]
+    simp_rw [Matrix.det_apply']
+    exact ContDiff.sum fun σ _ => contDiff_const.mul (smoothProd σ Finset.univ)
   let ball := Metric.closedBall (0 : Z) (max 2 cap)
   obtain ⟨A,upper⟩ := (isCompact_closedBall (0 : Z) (max 2 cap)).bddAbove_image
     ((smooth.continuous_fderiv (by simp)).norm.continuousOn)
@@ -343,7 +353,7 @@ private theorem material_pencil_det_at_two_rows
         (nativeRegisteredPencilMatrix tensor β (fun j => L₁ (u j)) ξ₁).det| ≤
         D₀ * (‖L₀-L₁‖ + ‖ξ₀-ξ₁‖))
     (coordFee : ∀ L : F →L[ℝ] F, ‖L‖ ≤ 2 →
-      |(fun i j => (u.coord i).toContinuousLinearMap (L (u j)) : Matrix Idx Idx ℝ).det| ≤ V) :
+      |Matrix.det (fun i j => (u.coord i).toContinuousLinearMap (L (u j)) : Matrix Idx Idx ℝ)| ≤ V) :
     ∀ (B₀ B₁ : H →L[ℝ] CriticalEmbedding.E q₁) (inv : CriticalEmbedding.E q₁ →L[ℝ] H), Function.RightInverse inv B₁ →
       ∀ (e₀ : B₀.ker ≃ₗᵢ[ℝ] F) (e₁ : B₁.ker ≃ₗᵢ[ℝ] F) (ξ₀ ξ₁ : StrongDual ℝ Model),
       ‖ξ₀‖ ≤ cap → ‖ξ₁‖ ≤ cap → ‖inv‖ * ‖B₁-B₀‖ ≤ 1 →
@@ -386,7 +396,10 @@ private theorem material_pencil_det_at_two_rows
     have back : lift₁ (changeFrame (u i)) = moved (u i) :=
       congrArg (fun v : B₁.ker => (v : H)) (e₁.symm_apply_apply (inner (u i)))
     rw [back,map_sum] at h
-    simpa only [A,map_smul] using h
+    refine h.trans (Finset.sum_congr rfl fun k _ => ?_)
+    rw [map_smul]
+    have hAK : A i k = (u.repr (changeFrame (u i))) k := rfl
+    rw [hAK]
   have identity (l : Idx) : β l = ∑ k, (1 : Matrix Idx Idx ℝ) k l • β k := by
     simp [Matrix.one_apply]
   have det := nativeRegisteredPencilMatrix_change tensor β β (fun k => lift₁ (u k))
@@ -568,6 +581,7 @@ theorem purchased_grid_det_from_owner_reference
   have transfer (Q : H) (hQ : Q ∈ atZ.ker) :
       meanObserverStressMap tensor tensor (fderiv ℝ inv (back z)) Q ∈ row.ker := by
     change row _ = 0
+    dsimp only [row, back]
     rw [common,ContinuousLinearMap.comp_apply,stress]
     exact hQ
   have measured := chart (fderiv ℝ back z) (fderiv ℝ inv (back z)) cancel forward backward
@@ -666,7 +680,7 @@ theorem ReachedGaussianPartition.charged_grid_det_from_first_center [DecidableEq
     simpa only [FixedGaussianMaterial.chart,sourceEq,back,own,i,y,dist_eq_norm,Function.comp_apply] using distance
   have visit:obs.symm z∈site.window (owner i.val):=by
     have temp:= (interior_subset ((R i.val).source (subset_closure (((E₀.buffer i.val).2 finish).1)))).2
-    simpa only [back,own,Function.comp_apply,own.left_inv inChart] using temp
+    simpa only [Set.mem_preimage,back,own,Function.comp_apply,own.left_inv inChart] using temp
   have visible:z∈site.obs o:=physicalGrid_closedBall_observed site origins b o idx occupied seen resident
   have target:z∈obs.target:=nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff o) _ _ visible
   have trans:=transitions site.center site.scale site.smallScale o (owner i.val) z visible target visit
@@ -675,13 +689,15 @@ theorem ReachedGaussianPartition.charged_grid_det_from_first_center [DecidableEq
   have smooth:ContMDiff IM 𝓘(ℝ,Target) ∞ site.G:=
     (show ContDiff ℝ ∞ (fun u:Target=>(site.scale:ℝ)⁻¹ • u) from contDiff_id.const_smul _).contMDiff.comp site.smooth
   let Nd:=E₀.collarEquation R i
+  have roomInActive:Metric.closedBall (R i.val).center (E₀.width i.val)⊆Nd.domain:=
+    fun q hq => ((E₀.buffer i.val).2 hq).1
   have lower:0≤R₀:=(prices.unweighted_first ht roomIn).1
   have kNN:0≤K:=(norm_nonneg _).trans (prices.section_at (roomIn finish)).2
   have move:K*(R₀*‖back z-y‖)≤motion:=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bounded lower) kNN
   have read:=transfer site.G smooth obs own (original_mixed_chart_maximal (site:=site) o)
     (original_mixed_chart_maximal (site:=site) (owner i.val)) h site.slope Nd (R i.val).tensor_eq metric
-    J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn (roomIn.trans domain)
+    J _ t R₀ K ht prices (R i.val).center (E₀.width i.val) roomIn roomInActive
     y start z target inChart finish forward trans.2 (move.trans small) oldBasis gridBasis ξ η cap₁ cap₂ Δ
   apply read
   exact (mul_le_mul_of_nonneg_left (add_le_add (add_le_add le_rfl move) le_rfl) (zero_le_one.trans hV)).trans gap

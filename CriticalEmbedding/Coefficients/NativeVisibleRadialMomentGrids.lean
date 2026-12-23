@@ -44,6 +44,7 @@ private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProduc
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
 private local instance sqNorm {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     NormedAddCommGroup (SymmetricSquare V) := Submodule.Quotient.normedAddCommGroup _
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -101,6 +102,7 @@ private theorem registered_single_raw_section {Key:Type*} [Fintype Key] [Decidab
   have bound:=actual_raw_strata_sections Θ μ U opened reserve rp floor S allBad hm cost
   have card:S.card=1:=Finset.card_singleton _
   rw [card,pow_one] at bound
+  dsimp only at bound
   apply bound
   intro y
   let read:=MeasurableEquiv.piUnique (fun i:↥S=>Θ i.val)
@@ -110,6 +112,7 @@ private theorem registered_single_raw_section {Key:Type*} [Fintype Key] [Decidab
     ext x
     simp [allBad,Function.eval,MeasurableEquiv.piEquivPiSubtypeProd,
       Equiv.piEquivPiSubtypeProd,read,MeasurableEquiv.piUnique,Equiv.piUnique,S,singleton]
+    rfl
   rw [same,measureReal_def,←Measure.map_apply pres.measurable meas,pres.map_eq]
   exact unrestricted
 
@@ -156,7 +159,9 @@ theorem registered_quartic_test_prices {Key V I S₀:Type*} [Fintype Key] [Decid
       · simp only [enough,true_and]
         apply measurableSet_le _ measurable_const
         exact continuous_abs.measurable.comp ((smooth e).continuous.measurable.comp (Finset.measurable_sum _ (fun i _=>
-          ((mf e (letters i)).comp (measurable_subtype_coe.comp (measurable_pi_apply i))).const_smul _)))
+          ((mf (some s,letters) (letters i)).comp (measurable_subtype_coe.comp
+            (measurable_pi_apply i : Measurable (fun v : (j : Fin 4) → ↥(U (letters j)) => v i)))).const_smul
+            ((quarticOccurrenceSign (s i) : ℝ) * (fast (some s,letters) / wave (letters i))))))
       · simp [enough]
   · rintro ⟨tag,letters⟩ inside
     cases tag with
@@ -254,11 +259,11 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
     simpa only [ENNReal.ofReal_coe_nnreal] using (openU a).2.2
   let tests:=registeredClusterTests zone
   let bad:=fun e:QuarticStratumTest Key=> (fun x:(j:Fin 4)→↥(U (e.2 j))=>fun j=>(x j).val) ⁻¹'
-    registeredQuarticFailure Θ tensor basis rows ratio freq wave fast ordinary mixed e
+    registeredQuarticFailure (fun a => ↥(Θ a)) tensor basis rows ratio freq wave fast ordinary mixed e
       (fun a=>toMeasurable (μ a) (spectralFailure (ratio a) ordinary))
   have within:∀e∈tests,∀j k,e.2 k∈parent (e.2 j):=fun e he j k=>
     sub _ ((Finset.mem_filter.mp he).2.1 j k)
-  have prices:=registered_quartic_test_prices Θ μ U (fun a=>(openU a).1.measurableSet) reserve positive
+  have prices:=registered_quartic_test_prices (fun a => ↥(Θ a)) μ U (fun a=>(openU a).1.measurableSet) reserve positive
     floor tensor basis rows ratio freq wave fast ordinary mixed zone freqMeas one two ordPaid mixedPaid
   obtain ⟨packet,raw,nodes,avoid⟩:=(localGrid origin halo zero small).2 tests within bad
     (fun e _=>prices.1 e) _ prices.2 numeric
@@ -274,7 +279,7 @@ private theorem ReachedGaussianPartition.registered_radial_moment_subzones [Deci
     apply lt_of_not_ge
     intro failure
     apply avoid e tested
-    apply (registeredQuarticFailure_word Θ tensor basis rows ratio freq wave fast ordinary mixed s l
+    apply (registeredQuarticFailure_word (fun a => ↥(Θ a)) tensor basis rows ratio freq wave fast ordinary mixed s l
       (fun a=>(raw a).val)).mpr
     refine ⟨(Finset.mem_filter.mp tested).2.2,?_⟩
     simpa only [same] using failure
@@ -480,14 +485,24 @@ theorem material_registered_basis_det_price
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx] (b : Module.Basis Idx ℝ V) (M₀ : ℝ) :
     ∃ cost : ℝ, 1 ≤ cost ∧ ∀ L : V →L[ℝ] V, ‖L‖ ≤ M₀ →
-      |(fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)) : Matrix Idx Idx ℝ).det| ≤ cost := by
+      |Matrix.det (fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)) : Matrix Idx Idx ℝ)| ≤ cost := by
   classical
   let val := fun L : V →L[ℝ] V ↦
-    (fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)) : Matrix Idx Idx ℝ).det
+    Matrix.det (fun i j ↦ (b.coord i).toContinuousLinearMap (L (b j)) : Matrix Idx Idx ℝ)
   have reg : Continuous (fun L ↦ |val L|) := by
-    apply Continuous.abs
-    simp only [val,Matrix.det_apply']
-    fun_prop
+    have entry (i j : Idx) : ContDiff ℝ ∞ (fun L : V →L[ℝ] V ↦ (b.coord i).toContinuousLinearMap (L (b j))) :=
+      (b.coord i).toContinuousLinearMap.contDiff.comp
+        ((contDiff_id : ContDiff ℝ ∞ (fun L : V →L[ℝ] V ↦ L)).clm_apply contDiff_const)
+    have smoothProd (σ : Equiv.Perm Idx) (s : Finset Idx) :
+        ContDiff ℝ ∞ (fun L : V →L[ℝ] V ↦ ∏ j ∈ s, (b.coord (σ j)).toContinuousLinearMap (L (b j))) := by
+      induction s using Finset.induction_on with
+      | empty => simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : V →L[ℝ] V ↦ (1 : ℝ)))
+      | insert j s hj ih => simpa only [Finset.prod_insert hj] using (entry (σ j) j).mul ih
+    have smoothVal : ContDiff ℝ ∞ val := by
+      dsimp only [val]
+      simp_rw [Matrix.det_apply']
+      exact ContDiff.sum fun σ _ => contDiff_const.mul (smoothProd σ Finset.univ)
+    exact continuous_abs.comp smoothVal.continuous
   obtain ⟨B,bound⟩ := (isCompact_closedBall (0 : V →L[ℝ] V) M₀).bddAbove_image reg.continuousOn
   refine ⟨max 1 B,le_max_left _ _,?_⟩
   intro L cap
@@ -499,10 +514,12 @@ private theorem material_symmetric_transport_price
     (own obs : H ≃ₗ[ℝ] SymmetricSquare Model) (M₀ : ℝ) :
     ∃ bound : ℝ, 0 ≤ bound ∧ ∀ A : Model →L[ℝ] Model, ‖A‖ ≤ M₀ →
       ‖meanObserverStressMap own obs A‖ ≤ bound := by
-  have reg : Continuous (fun A : Model →L[ℝ] Model ↦ ‖meanObserverStressMap own obs A‖) := by
-    apply Continuous.norm
-    exact continuous_const.clm_comp
-      ((smooth_symmetric_square_transport (E:=Model) (F:=Model) (n:=∞)).continuous.clm_comp continuous_const)
+  have smoothReg : ContDiff ℝ ∞ (fun A : Model →L[ℝ] Model ↦ meanObserverStressMap own obs A) :=
+    (contDiff_const (c := obs.symm.toContinuousLinearEquiv.toContinuousLinearMap)).clm_comp
+      ((smooth_symmetric_square_transport (E := Model) (F := Model) (n := ∞)).clm_comp
+        (contDiff_const (c := own.toContinuousLinearEquiv.toContinuousLinearMap)))
+  have reg : Continuous (fun A : Model →L[ℝ] Model ↦ ‖meanObserverStressMap own obs A‖) :=
+    continuous_norm.comp smoothReg.continuous
   obtain ⟨B,cap⟩ := (isCompact_closedBall (0 : Model →L[ℝ] Model) M₀).bddAbove_image reg.continuousOn
   exact ⟨max 0 B,le_max_left _ _,fun A hA ↦
     (cap ⟨A,by simpa only [Metric.mem_closedBall,dist_zero_right] using hA,rfl⟩).trans (le_max_right _ _)⟩
@@ -555,7 +572,11 @@ theorem material_registered_kernel_det_price
     have exactLift : lift (kernelMap (u i)) = push (eOwn.symm (u i) : H) := by
       exact congrArg (fun b : Kobs ↦ (b : H)) (eObs.symm_apply_apply (between (eOwn.symm (u i))))
     rw [exactLift,map_sum] at up
-    simpa only [R,map_smul] using up
+    refine up.trans (Finset.sum_congr rfl fun k _ => ?_)
+    rw [map_smul]
+    have hLiftK : lift (u k) = (eObs.symm (u k) : H) := rfl
+    have hRK : R i k = (u.repr (kernelMap (u i))) k := rfl
+    rw [hLiftK, hRK]
   have bchange (i : Idx) : (β i).comp A = ∑ k, B k i • β k :=
     (β.sum_repr (dualMap (β i))).symm
   have back (a : StrongDual ℝ Model) : (a.comp A).comp Ainv = a := by
@@ -732,7 +753,9 @@ private theorem measured_grid_observer_columns
         (physicalShapeColumns (N.frame ∘ back) ident l) y a b =
       normalizedNormalShapeRow σ (F ∘ (own.symm : Model→M))
         (physicalShapeColumns N.frame ident l) (back y) (fderiv ℝ back y a) (fderiv ℝ back y b)
-    simp only [normalizedNormalShapeRow_frame_apply,geom.2 a b,Function.comp_apply]
+    unfold physicalShapeColumns
+    rw [normalizedNormalShapeRow_frame_apply, normalizedNormalShapeRow_frame_apply,
+      Function.comp_apply, geom.2 a b]
   intro l
   let pull := fun y ↦ (orig l (back y)).bilinearComp (fderiv ℝ back y) (fderiv ℝ back y)
   have originalSmooth : ContDiffOn ℝ ∞ (orig l) N.domain := (owned l).smooth
@@ -1050,7 +1073,7 @@ theorem measured_grid_carrier_rates
   exact { geometry with
     position:=fun k hk z hz ↦ (geometry.position k hk z hz).trans (Real.le_coe_toNNReal _)
     rows:=fun k hk hN z hz ↦ (geometry.rows k hk hN z hz).trans
-      (mul_le_mul_of_nonneg_right pay (half_nonneg positive))
+      (mul_le_mul_of_nonneg_right pay (div_nonneg positive zero_le_two))
     inverse:=fun z hz ↦ (geometry.inverse z hz).trans (Real.le_coe_toNNReal _)
     frameJets:=fun k hk z hz ↦ ⟨((geometry.frameJets k hk z hz).1).trans (Real.le_coe_toNNReal _),
       (geometry.frameJets k hk z hz).2⟩ }
@@ -1142,7 +1165,7 @@ theorem charged_grid_carrier_from_paid_rows
     exact (originalChargedGridRowCap_spec par C).2.2 state.amplitude state.positive cap Δ x reserve band
   have leΔ:ell≤Δ:=by
     have first:= (div_le_iff₀ w.property).mp limits.2.2.2
-    exact first.trans ((mul_le_of_le_one_right (half_nonneg hpΔ.le) limits.2.1).trans
+    exact first.trans ((mul_le_of_le_one_right (div_nonneg hpΔ.le zero_le_two) limits.2.1).trans
       (half_le_self hpΔ.le))
   obtain ⟨O,op,entry,domain,_,_,slope,full⟩:=geo c s small blocks stage g₁ F regular μ L₀ α₀ low hμ one
     α₀.property par.β par.beta_pos.le par.fine_width state source ph wv h owner H laws bodies r R E₀ U
