@@ -1,0 +1,67 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51454230741",
+  "timestamp_utc": "2026-12-23T22:36:55Z",
+  "commit_sha": "e7718294f5a4a00e4aebd1655f68b9f10f7029d8",
+  "worker_session": "gh-actions-51454230741",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 304,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2MainSubBallQuadratureAggregate"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2MainCbkAggregate.exists_uniform_subBall_quadrature_and_angNorm_prices",
+    "CriticalEmbedding.Feedback.Neon2MainCbkAggregate.radialMomentBody_and_haar_spec",
+    "CriticalEmbedding.Feedback.Neon2MainCbkAggregate.nativeRadialHaar_sheet_spec",
+    "CriticalEmbedding.Feedback.Neon2MainCbkAggregate.prob_integral_sub_norm_le"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2MainSubBallQuadratureAggregate.lean": {
+      "bytes": 20297,
+      "git_blob_sha": "20ca19f983019b74fec9c9c7d0a40dcf3e39c28b"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 32.95,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2MainSubBallQuadratureAggregate",
+      "exit_code": 0,
+      "duration_sec": 27.72,
+      "output_bytes": 3926649
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 2.88,
+      "output_bytes": 6049
+    }
+  ]
+}
