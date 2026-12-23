@@ -1,33 +1,19 @@
-name: Lean 4.35 Unified .olean Cache Sync
-
+name: Neon incremental cache test
 on:
-  push:
-    branches: [main]
-    paths:
-      - "CriticalEmbedding/**/*.lean"
-      - "CriticalEmbedding.lean"
   workflow_dispatch:
     inputs:
       targets:
-        description: "Optional extra modules to warm into cache (space-separated)"
-        required: false
-        default: ""
-      publish_release:
-        description: "Also update olean-cache-unified Draft Release asset (true/false)"
-        required: false
-        default: "false"
-      seed_from_release:
-        description: "Force overlay from olean-cache-unified Draft Release tarball (true/false)"
-        required: false
-        default: "false"
-
+        type: string
+        required: true
+      commit:
+        type: string
+        default: '96b7f701eee34350200a0801e45417fd17376220'
+      cold:
+        type: boolean
+        default: false
 permissions:
-  contents: write
-  actions: write
-
-concurrency:
-  group: lean-cache-sync-${{ github.event_name }}-v3
-  cancel-in-progress: false
+  contents: read
+  actions: read
 
 jobs:
   sync-cache:
@@ -39,10 +25,10 @@ jobs:
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/share/swift || true
           df -h /
 
-      - name: Checkout main
+      - name: Checkout cache tooling
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 1
 
       - name: Bind-mount workspace at /content/repo for Colab-compatible Lake traces
         run: |
@@ -111,7 +97,7 @@ jobs:
         run: |
           CNT=$(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l || echo 0)
           echo "Existing .olean count: $CNT"
-          if [ "$CNT" -lt 1000 ] || [ "${{ inputs.seed_from_release }}" = "true" ]; then
+          if [ "$CNT" -lt 1000 ]; then
             sudo apt-get -qq update && sudo apt-get -qq install -y zstd
             python3 scripts/gh_lean_worker.py download-release --tag olean-cache-unified --asset ce_build_unified.tar.zst --out /tmp/ce_build_unified.tar.zst
             tar -I 'zstd -d -T0' -xf /tmp/ce_build_unified.tar.zst -C /content/repo
@@ -119,55 +105,67 @@ jobs:
             echo "After release restore .olean count: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
           fi
 
-      - name: Compile newly merged main module(s) into cache
+
+      - name: Sync one pinned target
         working-directory: /content/repo
         env:
-          REQUEST_TARGETS: ${{ inputs.targets }}
+          SHA: ${{ inputs.commit }}
+          TARGET: ${{ inputs.targets }}
         run: |
-          if [ -n "$REQUEST_TARGETS" ]; then
-            TARGETS="$REQUEST_TARGETS"
-          elif [ "$GITHUB_EVENT_NAME" = push ]; then
-            TARGETS=$(python3 scripts/cache_warm_targets.py)
-          else
-            TARGETS=$(git diff --diff-filter=ACMR --name-only HEAD~1 HEAD -- 'CriticalEmbedding.lean' 'CriticalEmbedding/*.lean' | sed -e 's/\.lean$//' -e 's/\//./g' -e 's/^CriticalEmbedding$/+CriticalEmbedding/' | tr '\n' ' ')
-          fi
-          if [ -z "$TARGETS" ]; then
-            TARGETS="CriticalEmbedding.Foundations.Target"
-          fi
-          echo "Warming targets: $TARGETS"
-          read -r -a modules <<< "$TARGETS"
-          python3 scripts/lean_targets.py "${modules[@]}" > /tmp/warm-targets
-          mapfile -t specs < /tmp/warm-targets
-          test "${#specs[@]}" -gt 0
-          timeout 2700 lake build "${specs[@]}"
-          echo "Total .olean count now: $(find .lake/build/lib/lean/CriticalEmbedding -name '*.olean' 2>/dev/null | wc -l)"
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]]
+          git fetch --no-tags --depth=1 origin "$SHA"
+          PYTHONPATH=scripts python3 - <<'PY'
+          import os, json
+          from pathlib import Path
+          from gh_lean_worker import checkout_source_preserving_lake
+          from neon_bundle import plan,save_state
+          sha = os.environ["SHA"]
+          req = dict(targets=[os.environ["TARGET"]],files=[],overlays=[],axioms=[],allow_top=False)
+          spec = dict(commit_sha=sha,req=req)
+          keys = plan(spec)
+          assert keys
+          checkout_source_preserving_lake(Path.cwd(),sha)
+          Path("/tmp/spec.json").write_text(json.dumps(spec))
+          save_state(spec,keys)
+          print("NEON input",sha,len(keys))
+          PY
 
-      - name: Save updated .lake/build to Actions Cache
-        uses: actions/cache/save@v4
-        if: success()
+      - name: Reuse compatible modules
+        if: inputs.cold != true
+        working-directory: /content/repo
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/neon_restore.py
+
+      - name: Measure Lake without publishing proof receipts
+        working-directory: /content/repo
+        env:
+          TARGET: ${{ inputs.targets }}
+        run: |
+          set -eo pipefail
+          start=$SECONDS
+          lake build "$TARGET" > /tmp/bench.log 2>&1 || { tail -80 /tmp/bench.log; exit 1; }
+          echo "NEON bench $TARGET seconds=$((SECONDS-start))"
+          grep -E '(Built|Building) CriticalEmbedding\.' /tmp/bench.log | tail -80 || true
+          tail -2 /tmp/bench.log
+          if grep -Eq "declaration uses .sorry.|sorryAx" /tmp/bench.log; then exit 1; fi
+
+      - name: Package newly built Lean modules
+        id: neon_pack
+        continue-on-error: true
+        working-directory: /content/repo
+        run: python3 scripts/neon_bundle.py
+
+      - name: Publish immutable Neon delta
+        if: steps.neon_pack.outputs.packed == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
         with:
-          path: .lake/build
-          key: ce-build-v1-${{ github.sha }}-${{ github.run_id }}
-
-      - name: Prune old ce-build-v1-* Actions Caches (keep latest 2)
-        if: success()
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        working-directory: /content/repo
-        run: |
-          python3 scripts/gh_lean_worker.py prune-caches --prefix ce-build-v1- --keep 2 || true
-
-      - name: Optionally refresh unified Draft Release tarball
-        if: inputs.publish_release == 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        working-directory: /content/repo
-        run: |
-          sudo apt-get -qq update && sudo apt-get -qq install -y zstd
-          tar -I 'zstd -3 -T0' -cf /tmp/ce_build_unified.tar.zst -C /content/repo .lake/build
-          ls -lh /tmp/ce_build_unified.tar.zst
-          python3 scripts/gh_lean_worker.py upload-release --tag olean-cache-unified --asset ce_build_unified.tar.zst --file /tmp/ce_build_unified.tar.zst
-          rm -f /tmp/ce_build_unified.tar.zst
+          name: neon-lean435-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/neon-v1/publish
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 3
 
       - name: Unmount /content/repo cleanly
         if: always()
