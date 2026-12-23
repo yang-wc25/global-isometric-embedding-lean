@@ -550,7 +550,7 @@ theorem run_band_transport_with_elected_rules
     (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (r_stage m_grade : ℕ) (par : PhysicalFeedbackParameters n r_stage)
     (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
-    (T_dem : symTensorSubmodule n M)
+    (T_dem : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
     (V_aux Z_aux : Weight)
     {own : M → L} {a_scale : ℝ}
     {Hh : L → Type*}
@@ -558,7 +558,9 @@ theorem run_band_transport_with_elected_rules
       (registeredStressCoordinateMetric n)
       (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm)
-    (E₀ : ReachedGaussianPartition R)
+    (E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
+      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
     (sheetsCap slots : ℕ) (hslots : 0 < slots)

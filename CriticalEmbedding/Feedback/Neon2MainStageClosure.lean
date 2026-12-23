@@ -1339,7 +1339,7 @@ theorem exists_stage_twoBand_closure_pack
       let order₁ := quarticFeedbackSourceOrder m₀ depthₛ 1
       let N_inR := ord.L.L₂_stage2 + 3 + depthₛ
       let N_P := max order₁ N_inR
-      ∀ (T_unit : symTensorSubmodule n M),
+      ∀ (T_unit : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)),
         (∀ o : L, ForcingJet ord.J₂_Tunit d₀ (site.chart o).target (site.obs o)
           (chartTensorField (site.chart o) T_unit.val) 1) →
         ∃ (P₀ : MixedPhysicalWeight Reg n M) (coverP₀ : MixedPrimaryCover live_both P₀)

@@ -47,6 +47,7 @@ open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
+open CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
 
 private abbrev bandMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
     [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
@@ -100,7 +101,7 @@ lemma forcingJet_mono_order {n : ℕ} {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
     {N₁ N₂ : ℕ} (hLe : N₁ ≤ N₂) {w : Pos} {Ω Z : Set (E n)} {f : E n → V} {B : ℝ}
     (h : ForcingJet N₂ w Ω Z f B) : ForcingJet N₁ w Ω Z f B :=
-  ⟨h.smooth, h.budget.1, h.budget.2.1, fun k hk => h.budget.2.2 k (hk.trans hLe)⟩
+  ⟨h.smooth, h.budget.1.of_le (by exact_mod_cast hLe), h.budget.2.1, fun k hk => h.budget.2.2 k (hk.trans hLe)⟩
 
 /-- **Generic Single-Band Transport Executor (`execute_transport_band_on_partition`)**:
 Invoked verbatim for BOTH Band 0 (`site` on `site.demand`, `w = t / 128`, `d = d₀`) and Band 1
@@ -123,7 +124,7 @@ theorem execute_transport_band_on_partition
     (site : MixedPhysicalSite Reg L n M) (phase : Reg → M → ℝ) (wave : Reg → ℝ)
     (r_stage m_grade : ℕ) (par : PhysicalFeedbackParameters n r_stage)
     (rawRates : Fin 3 → MixedInverseRates) (rawCost : NativeGridSeedCosts)
-    (T_dem : symTensorSubmodule n M)
+    (T_dem : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
     (V_aux Z_aux : MixedPhysicalWeight Reg n M)
     {own : M → L} {a_scale : ℝ}
     {Hh : L → Type*}
@@ -131,7 +132,9 @@ theorem execute_transport_band_on_partition
       (registeredStressCoordinateMetric n)
       (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm)
-    (E₀ : ReachedGaussianPartition R)
+    (E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
+      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
     (sheetsCap : ℕ)

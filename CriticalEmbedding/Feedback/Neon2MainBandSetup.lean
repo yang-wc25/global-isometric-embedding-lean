@@ -309,7 +309,7 @@ theorem exists_singleBand_transport_pack
         (hCostMov : (3 : ℝ) ≤ (rawCost.meanMovement 0 : ℝ))
         (hCostErr : (3 : ℝ) ≤ (rawCost.meanError 0 : ℝ))
         (hCostMean : C_mean_coeff ≤ ((rawCost.mean 0).coefficient : ℝ))
-        (T_dem : symTensorSubmodule n M)
+        (T_dem : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
         (V_aux Z_aux : MixedPhysicalWeight Reg n M)
         {own : M → L}
         (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀

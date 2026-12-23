@@ -720,7 +720,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))),
         Fin 1 × Fin (atoms₁ q.1 q.2).count
       let room₁ := fun v : Fin (Fintype.card lay₁) => ((Fintype.equivFin lay₁).symm v).1.1
-      ∀ (T_unit : symTensorSubmodule n M),
+      ∀ (T_unit : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M)),
         (∀ o : L, ForcingJet J₂ coarse (site.chart o).target (site.obs o)
           (chartTensorField (site.chart o) T_unit.val) 1) →
         ∃ (P₀ : Weight) (coverP₀ : MixedPrimaryCover live_both P₀)
