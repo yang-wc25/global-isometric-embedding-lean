@@ -1,4 +1,7 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredSignedNodes
+import CriticalEmbedding.Coefficients.NativeMaterialNominalShell
+import CriticalEmbedding.Coefficients.NativeSmoothedPolarTarget
+import CriticalEmbedding.Coefficients.NativePurchasedPolarCore
+import CriticalEmbedding.Convergence.Smoothing.FrozenAffineFramePrice
 
 /-! Modular slice `NativeMeasuredNormalCalibration` extracted from `NativeMeasuredSmoothedShape.lean`. -/
 
@@ -6,7 +9,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -314,7 +317,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -324,7 +327,7 @@ local notation "nominalJet" b₀:arg c:arg =>
     (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -344,6 +347,40 @@ local notation "materialBody" chart:arg i:arg => originalCutoffBody atlas chart 
 local notation "roomShell" basis₀:arg chart:arg i:arg => unitShell basis₀ (chart i) (materialBody chart i)
 local notation "outputRoom" basis₀:arg chart:arg i:arg =>
   ReferenceOutputRoom f (roomShell basis₀ chart i) (fun w : ObsHost => (extChartAt IM (chart i)).symm w.1.1) names
+
+/-- A node uses the two null rows and the phase Hessian of the actual smoothed operator. -/
+def OriginalMeasuredSignedNode (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre) (coords : Basis (Fin n) ℝ Model)
+    (rowOp : Fibre→L[ℝ] ObsOut) (rowJet : Model→L[ℝ] Fibre→L[ℝ] ObsOut)
+    (v : Fibre) (sg r : ℝ) : Prop :=
+  ∃ angle : StrongDual ℝ Model,∃ right : Fin 2→StrongDual ℝ Model,∃ left : Fin 2→Fibre,
+    ∃ H : Matrix (Fin n) (Fin n) ℂ,
+      let samplePair := nativePhysicalPair tensor metric coords rowOp rowJet angle right left
+      let rate := nativePhysicalRatio tensor metric coords rowOp rowJet angle right left H
+      r<sg*mixedStressCovector tensor angle angle v ∧ finrank ℝ (mixedStressPencil tensor rowOp angle).ker=2 ∧
+      NativePhysicalSampleAt tensor metric coords rowOp rowJet angle right left H ∧ (phaseImaginaryWeight H).PosDef ∧
+      (phaseRowGram samplePair.1 samplePair.2).PosDef ∧ Irrational rate ∧ OpenedScalarCorrection coords angle H samplePair.1 samplePair.2
+
+/-- The nominal witness is recovered from the measured kernel. Both signed cells
+refer to the same prescribed-unit stress, full shape, and spatial derivative. -/
+def OriginalTrueKernelNodes (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ] StrongDual ℝ Fibre)
+    (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
+    (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
+    (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d)) (r : ℝ)
+    (i : «ι») (x : M) (hx : x∈(extChartAt IM (chart i)).source)
+    (rowOp : Fibre→L[ℝ] ObsOut) (rowJet : Model→L[ℝ] Fibre→L[ℝ] ObsOut) : Prop :=
+  ∀ v∈rowOp.ker,let original := (originalChartTensorEquiv tensor hx).symm v
+    stressMetricForm g x original original=1 →
+      ∃ old : Old x,stressMetricForm g x old old=1 ∧ old∈actualAngularKernel terminalWidth x ∧
+      let w : ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
+      ‖v-w.2‖<r ∧ ∀ sg : ℝ,sg=1 ∨ sg= -1 →
+        ∃ room : outputRoom basis₀ chart i,w∈room.core ∧ r≤room.margin ∧
+          room.sampled tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
+            (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r ∧
+          room.serves tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
+            (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r w
+            rowOp rowJet ∧ OriginalMeasuredSignedNode tensor metric coords rowOp rowJet v sg r ∧
+          room.servesNear tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
+            (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r w rowOp rowJet v
 
 local notation "trueNodes" b₀:arg metric₀:arg coordinates:arg chart₀:arg sourceLaw:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg row₀:arg jet₀:arg =>
   OriginalTrueKernelNodes (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas)
@@ -1104,7 +1141,7 @@ theorem positive_row_jets_with_center
     {Ω B:Set X} (opened:IsOpen Ω) (sub:B⊆Ω) (conv:Convex ℝ B)
     (reg:ContDiffOn ℝ ∞ f Ω) {y:X} (center:y∈B) (unit:B⊆Metric.closedBall y 1)
     {baseBound firstBound highBound:ℝ} (atCenter:‖f y‖≤baseBound)
-    (first:∀z∈B,‖fderiv ℝ f z‖≤firstBound) (J:ℕ) (v:Scale)
+    (first:∀z∈B,‖fderiv ℝ f z‖≤firstBound) (J:ℕ) (v:FiniteInstallationFamily.Scale)
     (positiveJets:∀k,0<k → k≤J → ∀z∈B,(v:ℝ)^k*‖iteratedFDeriv ℝ k f z‖≤highBound) :
     WeightedJetBound J v B f (max (baseBound+firstBound) highBound) := by
   have hbase:0≤baseBound:=(norm_nonneg _).trans atCenter
@@ -1135,7 +1172,7 @@ def InitialAffineFlightPrices
     let I:=max 1 J
     ∀ H:ℝ,0≤H → ∃ amplitudeCap>0,
     ∀ (block:ℕ→TransferBlock) (stage order:ℕ), (block stage).grade=m₀ → I+1≤order →
-    ∀ (centers:«ι»→Model) (s₀:Scale) (small:(s₀:ℝ)≤1) (μ:ℝ),0<μ → μ≤amplitudeCap →
+    ∀ (centers:«ι»→Model) (s₀:FiniteInstallationFamily.Scale) (small:(s₀:ℝ)≤1) (μ:ℝ),0<μ → μ≤amplitudeCap →
     ∀ (g₁:Reference.Draft.Metric n M) (F:M→Target),
     ContMDiff IM 𝓘(ℝ,Target) ∞ F →
     ∀ (state:State) (lowCheck:ℝ),
@@ -1173,7 +1210,7 @@ def InitialAffineFlightPrices
 
 theorem initial_affine_jet_bound_of_eqOn {Y:Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
-    {Ω Z:Set Model} {f₁ f₂:Model→Y} {v:Scale} {order:ℕ} {price:ℝ}
+    {Ω Z:Set Model} {f₁ f₂:Model→Y} {v:FiniteInstallationFamily.Scale} {order:ℕ} {price:ℝ}
     (opened:IsOpen Ω) (inside:Z⊆Ω) (agree:EqOn f₁ f₂ Ω)
     (bound:WeightedJetBound order v Z f₂ price) :
     WeightedJetBound order v Z f₁ (1+price) := by
@@ -1194,7 +1231,7 @@ theorem initial_elected_affine_row_frame_prices
     ∃ rowLow>0,∃ rowHigh>0,∃ frameLow>0,∃ frameHigh>0,∃ Λ≥0,
     ∀ H:ℝ,0≤H → ∃ amplitudeCap>0,
     ∀ (block:ℕ→TransferBlock) (stage order:ℕ), (block stage).grade=m₀ → I+1≤order →
-    ∀ (centers:«ι»→Model) (s₀:Scale) (small:(s₀:ℝ)≤1) (μ:ℝ),0<μ → μ≤amplitudeCap →
+    ∀ (centers:«ι»→Model) (s₀:FiniteInstallationFamily.Scale) (small:(s₀:ℝ)≤1) (μ:ℝ),0<μ → μ≤amplitudeCap →
     ∀ (g₁:Reference.Draft.Metric n M) (F:M→Target),
     ContMDiff IM 𝓘(ℝ,Target) ∞ F →
     ∀ (state:State) (lowCheck:ℝ),
@@ -1260,8 +1297,8 @@ theorem initial_elected_affine_row_frame_prices
   intro block stage order gradeEq grade centers s₀ small μ posμ amp g₁ F baseSmooth state lowCheck
     source reached β bp bu buffer native σ current demand pair Fbar i Ω B₁ opened sub convex e
     obs f₀ frozen y hy window actual column N affine metric inverse atCenter firstAt G₁ ref rawRow
-  let one:Scale:=⟨1,zero_lt_one⟩
-  let scale:Scale:=⟨β,bp⟩
+  let one:FiniteInstallationFamily.Scale:=⟨1,zero_lt_one⟩
+  let scale:FiniteInstallationFamily.Scale:=⟨β,bp⟩
   let target₁:=Fbar ∘ (e.symm:Model→M)
   let offset:=(s₀:ℝ)⁻¹ • Fbar ((atlas.chart i).symm (centers i))
   let fn:=nativePosition (Fbar ∘ ((atlas.chart i).symm:Model→M)) (centers i) s₀

@@ -314,7 +314,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -324,7 +324,7 @@ local notation "nominalJet" b₀:arg c:arg =>
     (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -408,7 +408,7 @@ theorem reached_forcing_plateau_on_feedback_lengths (basis₀ : Basis (Fin n) �
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
@@ -501,7 +501,7 @@ theorem reached_mtj_forcing_plateau (basis₀ : Basis (Fin n) ℝ Model)
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
@@ -594,7 +594,7 @@ theorem reached_mtj_forcing_plateau_on_sampled_band_with_orders (grades : PaidMa
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
@@ -689,7 +689,7 @@ theorem reached_mtj_forcing_plateau_on_sampled_band (flight : Bool := true) (bas
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
@@ -775,7 +775,7 @@ theorem reached_mtj_forcing_plateau_with_motion (basis₀ : Basis (Fin n) ℝ Mo
         (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) i a (centers i) start →
       ∀ y:Model,y∈V → ∀ v:Fibre,∀ sg radius:ℝ,
       OriginalMeasuredSignedNode tensor metric coords (field y) (fderiv ℝ field y) v sg radius →
-      let old:=originalModel₀ terminalWidth i a (centers i) y
+      let old:=(originalModel₀ terminalWidth i a (centers i)) y
       let fast:=originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       ∀ (par:PhysicalFeedbackParameters n stage) (x:ℝ),
@@ -870,8 +870,8 @@ def OriginalNormalMeanRooms (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre
       let w : ObsHost := (terminalMark (chart i) terminalWidth x,originalChartTensorEquiv tensor hx old)
       ‖v-w.2‖<r ∧ ∀ sg : ℝ,sg=1 ∨ sg= -1 →
         ∃ R : outputRoom basis₀ chart i,w∈R.core ∧ r≤R.margin ∧
-          R.servesNear tensor metric coords (fun z₀ => nominalShape basis₀ (chart i) z₀.1)
-            (fun z₀ => nominalJet basis₀ (chart i) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r w
+          R.servesNear tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
+            (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _ => sg) (law i) (support i) r w
               (N.row y) (fderiv ℝ N.row y) v ∧ NormalMeanNodeReadings N coords hx y v sg r
 
 local notation "meanRooms" b₀:arg metric₀:arg coords₀:arg chart₀:arg law₀:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg chartN:arg y₀:arg =>
@@ -1011,11 +1011,11 @@ theorem normal_mean_room_open_patch
     (N : NormalMeanChart Fibre qFrame F e σ) (y : Model) (hy : y∈N.domain)
     (p : Model→ObsHost) (tested : Model→Fibre) (polarity : Model→ℝ)
     (hp : ContinuousAt p y) (ht : ContinuousAt tested y) (hsg : ContinuousAt polarity y) (sign : polarity y=sg)
-    (room : R.servesNear tensor metric coords (fun z₀ => nominalShape basis₀ (chart i) z₀.1)
-      (fun z₀ => nominalJet basis₀ (chart i) z₀.1) Prod.snd (fun _=>sg) law support r (p y)
+    (room : R.servesNear tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
+      (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _=>sg) law support r (p y)
       (N.row y) (fderiv ℝ N.row y) (tested y)) :
-    let packet := fun z₀ : ObsHost => nominalShape basis₀ (chart i) z₀.1
-    let angular := fun z₀ : ObsHost => nominalJet basis₀ (chart i) z₀.1
+    let packet := fun z₀ : ObsHost => (nominalShape basis₀ (chart i)) z₀.1
+    let angular := fun z₀ : ObsHost => (nominalJet basis₀ (chart i)) z₀.1
     let marks := R.core ×ˢ orthogonalOutputActions ObsOut
     ∃ T∈orthogonalOutputActions ObsOut,∃ x : marks,∃ pivot : StrongDual ℝ (StrongDual ℝ Model),
     ∃ source : NativeCubicCenter 96 tensor metric coords (outputOrbitShape (R.shape packet) x)
@@ -1039,7 +1039,7 @@ theorem normal_mean_room_open_patch
 back to the same physical material point. -/
 theorem reached_preferred_material_coordinate (chart : «ι»→M)
     (preferred : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (centers : «ι»→Model) (s₀ : Scale) (small : (s₀:ℝ)≤1) (i : «ι») (x : M)
+    (centers : «ι»→Model) (s₀ : FiniteInstallationFamily.Scale) (small : (s₀:ℝ)≤1) (i : «ι») (x : M)
     (hx : x∈(extChartAt IM (chart i)).source) (y : Model)
     (atPoint : centers i+(s₀:ℝ) • y=atlas.chart i x) :
     let localAtlas := TransferAtlas.ofBufferedScalarAtlas atlas centers s₀ small
@@ -1063,11 +1063,11 @@ theorem normal_mean_room_open_box
     (R : outputRoom basis₀ chart i) {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
     (N : NormalMeanChart Fibre qFrame F e σ) (y : Model) (hy : y∈N.domain)
     (p : Model→ObsHost) (hp : ContinuousAt p y) (v : Fibre)
-    (room : R.servesNear tensor metric coords (fun z₀ => nominalShape basis₀ (chart i) z₀.1)
-      (fun z₀ => nominalJet basis₀ (chart i) z₀.1) Prod.snd (fun _=>sg) law support r (p y)
+    (room : R.servesNear tensor metric coords (fun z₀ => (nominalShape basis₀ (chart i)) z₀.1)
+      (fun z₀ => (nominalJet basis₀ (chart i)) z₀.1) Prod.snd (fun _=>sg) law support r (p y)
       (N.row y) (fderiv ℝ N.row y) v) :
-    let packet := fun z₀ : ObsHost => nominalShape basis₀ (chart i) z₀.1
-    let angular := fun z₀ : ObsHost => nominalJet basis₀ (chart i) z₀.1
+    let packet := fun z₀ : ObsHost => (nominalShape basis₀ (chart i)) z₀.1
+    let angular := fun z₀ : ObsHost => (nominalJet basis₀ (chart i)) z₀.1
     let marks := R.core ×ˢ orthogonalOutputActions ObsOut
     ∃ T∈orthogonalOutputActions ObsOut,∃ x : marks,∃ pivot : StrongDual ℝ (StrongDual ℝ Model),
     ∃ source : NativeCubicCenter 96 tensor metric coords (outputOrbitShape (R.shape packet) x)
@@ -1143,8 +1143,8 @@ def ActualNormalBox (basis₀ : Basis (Fin n) ℝ Model) (metric : Fibre≃L[ℝ
     {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
     (N : NormalMeanChart Fibre qFrame F e σ) (y : Model) (v : Fibre) (d : ℝ) : Prop :=
     ∃ w : ObsHost,∃ R : outputRoom basis₀ chart i,w∈R.core ∧ r≤R.margin ∧
-    let packet := fun z₀ : ObsHost => nominalShape basis₀ (chart i) z₀.1
-    let angular := fun z₀ : ObsHost => nominalJet basis₀ (chart i) z₀.1
+    let packet := fun z₀ : ObsHost => (nominalShape basis₀ (chart i)) z₀.1
+    let angular := fun z₀ : ObsHost => (nominalJet basis₀ (chart i)) z₀.1
     let marks := R.core ×ˢ orthogonalOutputActions ObsOut
     ∃ T∈orthogonalOutputActions ObsOut,∃ x : marks,∃ pivot : StrongDual ℝ (StrongDual ℝ Model),
     ∃ source : NativeCubicCenter 96 tensor metric coords (outputOrbitShape (R.shape packet) x)
