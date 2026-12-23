@@ -642,7 +642,8 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
         s ^ slotM u * slotAlpha u * (M_c_box * (1 + gap⁻¹) ^ grade v.1.1)
             = s ^ slotM u * (M_c_box * (slotAlpha u * (1 + gap⁻¹) ^ grade v.1.1)) := by ring
         _ ≤ 1 * (M_c_box * 1) :=
-              mul_le_mul hsP (mul_le_mul_of_nonneg_left (hAlphaLeOne u) hMc0) (by positivity) zero_le_one
+              mul_le_mul hsP (mul_le_mul_of_nonneg_left (hAlphaLeOne u) hMc0)
+                (mul_nonneg hMc0 (mul_nonneg (hAlphaNN u) (pow_nonneg (by positivity) _))) zero_le_one
         _ = M_c_box := by ring
         _ ≤ L_loc := hMcLe
     have hTot := markParam_jetBudget_of_parts opΩu' Subset.rfl (zero_le_one.trans hLloc1)
@@ -688,7 +689,10 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
               = s ^ (slotM u - 1) * (((slotM u : ℝ) * M_c_box) * (slotAlpha u * (1 + gap⁻¹) ^ grade v.1.1)) := by ring
           _ ≤ 1 * ((((2 + Q_ord + S_ord : ℕ) : ℝ) * M_c_box) * θ_tr) :=
                 mul_le_mul hsP (mul_le_mul (mul_le_mul_of_nonneg_right hmLe hMc0) (hAlphaLeTheta u hm1)
-                  (by positivity) (by positivity)) (by positivity) zero_le_one
+                  (mul_nonneg (hAlphaNN u) (pow_nonneg (by positivity) _))
+                  (mul_nonneg (Nat.cast_nonneg _) hMc0))
+                  (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hMc0)
+                    (mul_nonneg (hAlphaNN u) (pow_nonneg (by positivity) _))) zero_le_one
           _ = (((2 + Q_ord + S_ord : ℕ) : ℝ) * M_c_box) * θ_tr := one_mul _
           _ ≤ L_loc * θ_tr := mul_le_mul_of_nonneg_right hMcLe hθ0
     have hTotD := markParam_jetBudget_of_parts opΩu' Subset.rfl hLθ0
@@ -712,7 +716,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
                 E (criticalDim n))))) : MarkParam Slot n) := funext fun r => hQlocFormula r _ hq.1 _ hq.2
     rw [hFunR]
     have hD1 : HasDerivAt (fun r : ℝ => r * (d : ℝ)) (d : ℝ) s := by
-      simpa only [one_mul] using (hasDerivAt_id s).mul_const (d : ℝ)
+      simpa only [one_mul] using (hasDerivAt_id' s).mul_const (d : ℝ)
     have hDcoeff (ri : Bool) : HasDerivAt
         (fun r : ℝ => fun u : Slot =>
           let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
@@ -810,7 +814,8 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
               mul_le_mul_of_nonneg_left h0 (mul_nonneg (pow_nonneg hs.1 _) (hAlphaNN u))
         _ = s ^ slotM u * (M_c_box * (slotAlpha u * (1 + gap⁻¹) ^ grade v.1.1)) := by ring
         _ ≤ 1 * (M_c_box * 1) :=
-              mul_le_mul hsP (mul_le_mul_of_nonneg_left (hAlphaLeOne u) hMc0) (by positivity) zero_le_one
+              mul_le_mul hsP (mul_le_mul_of_nonneg_left (hAlphaLeOne u) hMc0)
+                (mul_nonneg hMc0 (mul_nonneg (hAlphaNN u) (pow_nonneg (by positivity) _))) zero_le_one
         _ = M_c_box := by ring
     exact ⟨⟨by simpa only [mem_closedBall, dist_zero_right] using hW1,
       by simp only [mem_closedBall, dist_zero_right, norm_one, le_rfl],
@@ -837,7 +842,7 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       (ContinuousLinearMap.snd ℝ Ang (E n)).prod (ContinuousLinearMap.fst ℝ Ang (E n))
     have hSwapNorm : ‖swapCLM‖ ≤ 1 := by
       refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun t => ?_
-      rw [one_mul]; change max ‖t.2‖ ‖t.1‖ ≤ max ‖t.1‖ ‖t.2‖; exact max_comm _ _
+      rw [one_mul]; change max ‖t.2‖ ‖t.1‖ ≤ max ‖t.1‖ ‖t.2‖; exact (max_comm _ _).le
     have h1 := hQlocUnitJet 1 ⟨zero_le_one, le_rfl⟩
     have hMem : (u, p) ∈ Ω_u' := ⟨hOOeta hu, hKang' hp⟩
     have hqData : q ≤ Q_data := hq.trans (le_max_right (J_max + 1) Q_quad)
@@ -927,7 +932,7 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
       let e := boundedMomentExponent (D₀ + 1) v
       have hSq2 : (2 * (1 : ℝ)) = 2 := mul_one 2
       unfold PrimaryGaussianTransport.envelopeRow
-      rw [hSq2, MvPolynomial.coeff_add, coeff_C_mul, coeff_C_mul]
+      rw [hSq2, MvPolynomial.coeff_add, coeff_C_mul, mul_assoc, coeff_C_mul]
       have hTerm1 : ‖(Real.sqrt 2 : ℂ) * (pderiv l (p j)).coeff e‖ ≤
           Real.sqrt 2 * ((D₀ : ℝ) + 1) * M_fs := by
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2), coeff_pderiv, norm_mul,
@@ -1119,7 +1124,9 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
             H a b * (∑ i : Fin n, (nativeBack H a i : ℂ) * (u i : ℂ)) *
               (∑ j : Fin n, (nativeBack H b j : ℂ) * (v j : ℂ)) := by
             refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
-            simp_rw [Finset.mul_sum, Finset.sum_mul, Finset.mul_sum]
+            rw [Finset.mul_sum, Finset.sum_mul]
+            refine Finset.sum_congr rfl fun i _ => ?_
+            rw [Finset.mul_sum]
   have hPH'Norm : ‖primaryHessian H'‖ ≤ M_H / c_pd := by
     refine ContinuousLinearMap.opNorm_le_bound _ (div_nonneg hMH hc.le) fun u => ?_
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -1522,7 +1529,7 @@ theorem exists_room_sourceProjection_price
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ site.window i,
           let B := U.material site i mFlat (z p) d cut target window
-          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
+          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z p ∧ B_outer.width = d ∧
             B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
