@@ -264,7 +264,7 @@ private lemma unit_jetBudget_to_spatial_weightedJetBound {n : ℕ} {Ang V : Type
         fun x : E n => (fun y : E n => f (q₀ + L_x y)) ((-z) + x) := by
       funext x; simp only [sub_eq_add_neg, add_comm]
     rw [hEq]
-    simpa only [neg_add_cancel] using iteratedFDeriv_comp_add_left j (fun y : E n => f (q₀ + L_x y)) (-z) z
+    simpa only [neg_add_cancel] using iteratedFDeriv_comp_add_left (𝕜 := ℝ) (f := fun y : E n => f (q₀ + L_x y)) j (-z) z
   have hCLM : iteratedFDeriv ℝ j (fun y : E n => f (q₀ + L_x y)) 0 =
       (iteratedFDeriv ℝ j f q₀).compContinuousLinearMap (fun _ : Fin j => L_x) := by
     have h1 : (fun y : E n => f (q₀ + L_x y)) = (fun w : E n × Ang => f (q₀ + w)) ∘ L_x := rfl
@@ -1432,6 +1432,8 @@ private def compactHessCoframe {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
 private def listGetByLen {α : Type*} (fs : List α) {m : ℕ} (hLen : fs.length = m) (u : Fin m) : α :=
   fs.get ⟨u.val, hLen.symm ▸ u.isLt⟩
 
+end SourceProjectionPrice
+
 /-- **Pure Stage-A Zero-`H₂` Outer-Wave `sourceProjection` & Envelope-Difference Price**:
 Delivers ONE pure Stage-A constant `E_str : ℝ≥0` (ZERO `H₀`, ZERO `H₂`!), ONE Stage-A cutoff
 radius `R_pad > 0`, and ONE pure Stage-A envelope-difference price family `C_env : ℕ → ℕ → ℝ`
@@ -1441,8 +1443,12 @@ exact forward outer wave `B_outer : FixedGaussianMaterial site` with the **EXACT
 1. EXACT `ForcingJet m obs` `sourceProjection` estimate with effective buffer `b / (1 + gap⁻¹)`, AND
 2. Phase-free slow-envelope difference `ForcingJet N oneWidth univ {y}` between `B_outer` and `B`
    for EVERY `N ≤ Q_ord`, `P_mom : ℕ`, and `y : E n`! -/
-omit [T2Space M] in
 theorem exists_room_sourceProjection_price
+    {n k : ℕ} {M S τ «ι» P₀ κ : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [Fintype τ] [Fintype «ι»] [Fintype κ] [DecidableEq κ]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
     (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (S_ord Q_ord m N_cut : ℕ)
     (M_H c_pd M_ξ C_hist : ℝ) (hMH : 0 ≤ M_H) (hc : 0 < c_pd) (hMξ : 0 ≤ M_ξ) (hChist : 1 ≤ C_hist)
@@ -1918,8 +1924,6 @@ theorem exists_room_sourceProjection_price
       hBoSrc hBoCtr hBoW hBoFreq hBoCut hBoRe hBoIm hSegIn y
     simp only [C_env, dif_pos hN, ← hMatEq]
     exact hEnv
-
-end SourceProjectionPrice
 
 #print axioms room_monomial_homotopy_from_taylorCoeff
 #print axioms primaryColumnJets_of_polyCutNorm

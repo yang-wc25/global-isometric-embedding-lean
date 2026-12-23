@@ -866,10 +866,11 @@ theorem solve_singleBand_transport_primary_and_mean
         (1 / 2 : ℝ) • (inducedMetric (I := IM) (W.weight.realField u) +
           inducedMetric (I := IM) (W.weight.imagField u)) = ∑ i : R_idx, D_room i := by
       rw [hHermEq]
-      dsimp only [Φ_cut_tot, Φ_cut_room, H_room, D_room]
-      rw [Submodule.coe_sum]
-      funext x
-      simp only [Pi.sub_apply, Finset.sum_apply, Finset.sum_sub_distrib]
+      have hCoe : Φ_cut_tot.val = ∑ i : R_idx, Φ_cut_room i := by
+        dsimp only [Φ_cut_tot, Φ_cut_room]
+        exact Submodule.coe_sum _ _
+      rw [hCoe]
+      exact (Finset.sum_sub_distrib (s := Finset.univ) (f := Φ_cut_room) (g := H_room)).symm
     rw [hSumDiff]
     exact multiRoom_window_tensor_overlap_bound site D_room
       (fun i => closure ((site.chart (owner i)).symm '' (Q_cut i ∪ tsupport (guard i))))
