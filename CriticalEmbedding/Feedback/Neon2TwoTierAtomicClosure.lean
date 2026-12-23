@@ -39,6 +39,8 @@ set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 220000
 set_option synthInstance.maxSize 4096
+set_option profiler true
+set_option profiler.threshold 2000
 
 open Set Function Metric Manifold IsManifold Bundle GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology NNReal
@@ -175,9 +177,8 @@ theorem twoTierBaseCost_invariants (n r m₀ : ℕ) (C_prim C_cnt L_cnt C_mean0 
   intro K depthₛ
   refine ⟨rfl, rfl, ?_, fun _ => by norm_num [K, twoTierBaseCost],
     fun _ => by norm_num [K, twoTierBaseCost], fun _ => le_rfl⟩
-  change ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤
-    ((if (1 : Fin 2) = 0 then _ else _ : ForcingSeedRate)).loss
-  simp only [show (1 : Fin 2) ≠ 0 by decide, ite_false]
+  dsimp only [K, twoTierBaseCost]
+  simp only [show (1 : Fin 2) ≠ 0 by decide, ↓reduceIte]
   exact le_rfl
 
 end BaseBookAndCanonical
@@ -679,7 +680,8 @@ private lemma cntRate_loss_mul_tau_le_div160
         j β basis m₀ depthₛ ratesₛ prices (nativeGridCountRate «ι» n)).1 0).loss : ℝ) :=
       ((prepaidGridBook (κ := Reg) («ι» := «ι») (q := q) (M := M)
         j β basis m₀ depthₛ ratesₛ prices (nativeGridCountRate «ι» n)).1 0).loss.property
-    nlinarith
+    simp only [Fin.val_zero, zero_add, Nat.cast_ofNat]
+    linarith
   exact (mul_le_mul_of_nonneg_right hle hτ0).trans
     (physicalSamplingParameters_stage_total_fee n r Ktot hK0)
 
@@ -786,8 +788,12 @@ theorem exists_twoTier_atomic_entry_limit
     have h1 : 1 ≤ transAt i :=
       (atlas.integerPacketTransitionCost_spec win.window win.closed win.inside
         (quarticFeedbackBase m₀ depthₛ i)).1
+    have h0 : 0 ≤ transAt i := zero_le_one.trans h1
     unfold forcingTransitionPrice
-    positivity
+    refine Finset.sum_nonneg fun k _ => ?_
+    unfold packetTransportPrice
+    exact Finset.sum_nonneg fun a _ =>
+      mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (Finset.sum_nonneg fun q _ => by positivity)) (by positivity)
   refine ⟨lim, hleFull, hle1, fun h hp hle => ?_⟩
   have hh1 : h ≤ 1 := hle.trans hle1
   have hpowMov : h ^ (1 / 80 : ℝ) ≤ 1 / B_mov := by
@@ -1055,9 +1061,13 @@ theorem physicalQuarticPacketSolve_of_twoTier_atomic_inputs
   have hdetAll := hmeshPack.2.2.2.1
   -- Lower orders for `U` velocity window (`order₂ ≤ order₁ ≤ order₀`)
   have hord10 : order₁ ≤ order₀ := by
-    dsimp only [order₀, order₁, quarticFeedbackSourceOrder, quarticFeedbackBase]; omega
+    dsimp only [order₀, order₁, quarticFeedbackSourceOrder, quarticFeedbackBase]
+    simp only [Fin.val_zero, Fin.val_one]
+    omega
   have hord21 : order₂ ≤ order₁ := by
-    dsimp only [order₁, order₂, quarticFeedbackSourceOrder, quarticFeedbackBase]; omega
+    dsimp only [order₁, order₂, quarticFeedbackSourceOrder, quarticFeedbackBase]
+    simp only [Fin.val_one, Fin.val_two]
+    omega
   have hvelU₁ : ∀ a z, z ∈ site.obs a → live.observedVelocityWindow U a order₁ meshFine ((bookOf cost₁).2 0) τ 0 z :=
     fun a z hz => observedVelocityWindow_lower_order hord10 (hvelU₀ a z hz)
   have hvelU₂ : ∀ a z, z ∈ site.obs a → live.observedVelocityWindow U a order₂ meshFine ((bookOf cost₁).2 0) τ 0 z :=
@@ -1293,7 +1303,7 @@ theorem prescribedMetricTarget_of_twoTier_atomic_closure (n₀ : ℕ)
                   (p : PhysicalIterationState (n := n) (M := M)),
                   Topology.IsClosedEmbedding Fstar →
                   (∀ x, Function.Injective (mfderiv 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, CriticalEmbedding.E (criticalDim n)) Fstar x)) →
-                  (∀ x v, κ * g.inner x v v ≤ Reference.inducedMetric (I := 𝓘(ℝ, CriticalEmbedding.E n)) Fstar x v v) →
+                  (∀ x v, κ * g.inner x v v ≤ inducedMetric (I := 𝓘(ℝ, CriticalEmbedding.E n)) Fstar x v v) →
                   (∀ i, ∀ z ∈ atlas.observationSet c s i, ∀ j,
                     1 ≤ j → j ≤ max (blocks.block 1).grade (max 1 (orders 1) + 1) →
                     ‖iteratedFDeriv ℝ (j + 1)
@@ -1512,7 +1522,7 @@ theorem prescribedMetricTarget_of_twoTier_atomic_closure (n₀ : ℕ)
     fun r => (samp r).beta_pos.le,
     fun r => (samp r).fine_width,
     c, windows, ?_⟩
-  intro Fstar smooth s hs r p hEmb hImm hGram hposRows hrpos hstd hlow hamp hreachPack hoffer
+  intro Fstar smooth s hs r p hEmb hImm hGram hposRows hrpos hstd hlow hamp hreachPack _d_off _b_off _site_off hoffer
   obtain ⟨analytic, hanal, hcap, h0, hh0, hh01, hreached⟩ := hreachPack
   have hreachR :
       ∃ (analytic' β_seq : ℕ → ℝ),
