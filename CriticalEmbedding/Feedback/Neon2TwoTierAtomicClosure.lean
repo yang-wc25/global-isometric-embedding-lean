@@ -635,8 +635,137 @@ private theorem stage1_complete_split_zeroMean_of_par_eq
   exact ⟨A₁, hspec, hcnt, huses hsupp₁, hfine, hret⟩
 
 set_option linter.constructorNameAsVariable false in
-/-- Opaque-book Stage-0 bridge building `A₀`, `hharm₀`, and `hvelY₁_mid1p` without unfolding
-`twoTierCost₁Padded`, `twoTierMiddle₁Padded`, `twoTierSampling`, or `reachedMixedPhysicalSite`. -/
+/-- Opaque-book Stage-0 builder producing `A₀` and `hharm₀` without `cost₁`/`mid₁p` book lemmas in context. -/
+private theorem twoTier_atomic_stage0_build
+    (kernels : Fin 3 → MaterialGridKernelCosts)
+    (hstable0 : MaterialGridKernelCosts.rates basis (rawRates 0) = rawRates 0)
+    (K₁p : NativeGridSeedCosts)
+    (samp : PhysicalFeedbackParameters n r)
+    (hparEq0 : parₛ K₁p = samp)
+    (hmove0 : (K₁p.meanMovement 0 : ℝ) ≤ 3) (herr0_c : (K₁p.meanError 0 : ℝ) ≤ 3)
+    {fee : ℝ} (hfee : 1 ≤ fee) (hdet0 : 2 * fee ≤ (K₁p.det 0 : ℝ))
+    (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
+    (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
+    (coarse : Pos)
+    (hmeshSize : (coarse : ℝ) ≤ 1)
+    (hcollar : 2 * materialGridRadius n coarse ≤ site.atlas.radius)
+    (hfitsFine : Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)) ≤ (coarse : ℝ))
+    (hdetAll : ∀ Δ : ℝ,
+      site.amplitude ^ samp.detLoss ≤ (commonMaterialDeterminantPrice K₁p.determinant : ℝ) * Δ →
+      materialGridRadius n coarse ≤
+        (commonMaterialSpectralFraction
+          (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)) : ℝ) * Δ)
+    {cap : ℝ} (hGate : ∀ coeff gain : ℝ, coeff ≤ cap → 1 / 40 ≤ gain → coeff * site.amplitude ^ gain ≤ 1)
+    (hAK1p : historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates K₁p ≤ cap)
+    (hwidth : site.exponent = blockExponent r + 2 * samp.β)
+    (fraction : Pos)
+    (hsmall0 : site.amplitude ≤ pricedGridAmplitudeCap (κ := Reg) (q := q) j β basis site.atlas
+      winₛ r m₀ rawRates K₁p fraction)
+    (origin : «ι» → X) (box : Finset (Fin n → ℤ))
+    (enough : ∀ a x, x ∈ tsupport (site.atlas.part a) →
+      gridCardinalStencil (nativeChart (site.chart a) (origin a) coarse x) ⊆ box)
+    (U : Weight) (coverU : MixedPrimaryCover (live) U)
+    (CU LU C L' : ℝ≥0)
+    (hCU : coverU.countRate ≤ C) (hLU : coverU.loss ≤ L')
+    (hCUleC : CU ≤ C) (hLU' : LU ≤ L')
+    (hmanyK1p : C ≤ K₁p.primaryCount.coefficient)
+    (hlossK1p : (L' : ℝ) ≤ (K₁p.primaryCount.loss : ℝ) * (samp.β + samp.η))
+    (hroomU :
+      let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+      ∀ x : M, ∃ PU : Finset Reg,
+        (PU.card : ℝ) ≤ (CU : ℝ) * site.amplitude ^ (-(LU : ℝ)) ∧
+        ∀ t : Cuts,
+          x ∈ tsupport (physicalGridPartition site.atlas site.center site.scale origin coarse box enough t) →
+          fourierCellPrimaryPalette (live) U coverU t.val.1
+            (nativeGridPaletteWindow (live) origin coarse t.val.1 t.val.2) ⊆ PU)
+    (hvelU₀_K1p : ∀ a z, z ∈ site.obs a →
+      (live).observedVelocityWindow U a (quarticFeedbackSourceOrder m₀ depthₛ 0)
+        ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
+          Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+        ((bookₛ K₁p).2 0) (samp.β + samp.η) 0 z)
+    (mean₀_stage0 : MaterialGridMeanData (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0)
+    (hcarrier0 : ∀ (o : «ι») (idx : Fin n → ℤ),
+      let z := nativeGridCenter (origin o) coarse idx
+      let mask := physicalGridSourceBody site.atlas site.center site.scale origin coarse o idx
+      let sec := nativeGridPaletteWindow (live) origin coarse o idx
+      let pal := fourierCellPrimaryPalette (live) U coverU o sec
+      closedBall z (materialGridRadius n coarse) ⊆ site.obs o →
+      ∀ l ∈ selectedReturnWordSet pal 2 mask ((live).forcing U U U 0 o),
+      2 ≤ l.support.card →
+      Nonempty (MaterialGridCarrierSource (q := q) (live) j β basis (rawRates 0) (kernels 0)
+        (quarticFeedbackSourceOrder m₀ depthₛ 0) o l z (materialGridRadius n coarse)
+        (blockExponent r + 2 * samp.β) (materialCenterReserve site.amplitude samp.detLoss fee)))
+    (hmov0 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 0
+      let src := ((bookₛ K₁p).1 0).positiveRate
+      let cntRate := historyFineCellRate «ι» n (pricesₛ K₁p).primaryCount
+      let C_mov := harmonicObservedMovementFactor grade₀ (site.transition grade₀) freq * (K_slow : ℝ)
+      ((cntRate.coefficient : ℝ) * C_mov * (src.coefficient : ℝ)) * site.amplitude ^ (1 / 80 : ℝ) ≤ 1)
+    (herr0 :
+      let grade₀ := quarticFeedbackBase m₀ depthₛ 0
+      let cntRate := historyFineCellRate «ι» n (pricesₛ K₁p).primaryCount
+      let C_tr := forcingTransitionPrice (site.transition grade₀) grade₀
+      ((cntRate.coefficient : ℝ) * C_tr * (C_err : ℝ)) *
+        site.amplitude ^ (γ_err - 9 / 8 - (cntRate.loss : ℝ) * (samp.β + samp.η)) ≤ 1)
+    (hsolves0 :
+      let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+      let G₀ := historyMixedSpectrum (live) origin coarse box enough U U U 0 coverU
+        (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
+      ∃ solves₀ : ∀ a : Fin G₀.count, (mixedGridLabel G₀.labels a).support.card ≤ 1 →
+        SingleLetterOwnerSolve (q := q) j β basis site phase wave G₀ r m₀ rawRates K₁p
+          origin coarse (fun c : Cuts => c.val.2) freq K_slow C_err γ_err a,
+        ∀ a ha, (solves₀ a ha).room ⊆ closure (localSourceSet site phase wave G₀ a)) :
+    let Cuts := (Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ)))
+    let coverXP := enlargePrimaryCover (live) coverU C L' hCU hLU
+    let G₀ := historyMixedSpectrum (live) origin coarse box enough U U U 0 coverU
+      (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
+    ∃ A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0 Cuts,
+      A₀.spectrum = G₀ ∧
+      (live).uses A₀.output ((live).forcing U U U 0) ∧
+      HistoryFineReceipts (q := q) j β basis site phase wave r m₀ rawRates K₁p A₀ ∧
+      roomPaletteBound site phase wave A₀.spectrum coverXP ∧
+      (∀ x, (A₀.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n) ∧
+      Injective (fun c : Cuts => (A₀.spectrum.origin c, c.val.2)) ∧
+      (∀ c : Cuts, A₀.spectrum.body c = site.chart (A₀.spectrum.origin c) '' tsupport (A₀.spectrum.partition c)) ∧
+      HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
+        K₁p A₀ origin coarse (fun c : Cuts => c.val.2)
+        (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth := by
+  intro Cuts coverXP G₀
+  have hG₀spec := history_mixed_spectrum (live) origin coarse box enough U U U 0 coverU
+    (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
+  have hrooms₀ : roomPaletteBound site phase wave G₀ coverXP :=
+    historyMixedSpectrum_roomPaletteBound site phase wave origin coarse box enough U U U 0 coverU
+      (fun h => absurd h (by decide)) (fun h => absurd h (by decide)) CU LU C L'
+      hroomU hCU hLU hCUleC hLU'
+  obtain ⟨solves₀, hroomLoc₀⟩ := hsolves0
+  obtain ⟨harm₀, p₀, hp₀, hsingle₀, hbill₀, hloc₀⟩ :=
+    single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
+      G₀ coverXP hrooms₀ origin coarse (fun c : Cuts => c.val.2) hG₀spec.1
+      (fun c => (hG₀spec.2.2 c).1) hmanyK1p hlossK1p freq K_slow C_err γ_err hmov0 herr0 solves₀
+  have hblanks₀ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
+    kernels hstable0 K₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 0) origin coarse (fun c : Cuts => c.val.2) G₀
+    (fun c => (hG₀spec.2.2 c).2.1) (fun c => (hG₀spec.2.2 c).2.2.1)
+    hcarry hcollar hdetAll hfee hdet0 le_rfl
+    (fun c hseen l hl ha => hcarrier0 c.val.1 c.val.2 hseen l ((hG₀spec.2.2 c).2.2.2 ▸ hl) ha)
+  obtain ⟨A₀, hA₀spec, husesY, hfine₀, hret₀⟩ :=
+    stage0_complete_split_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
+      G₀ mean₀_stage0 hmove0 herr0_c harm₀ p₀ hsingle₀ hbill₀ (hloc₀ hroomLoc₀) coverXP hrooms₀ hmanyK1p hlossK1p
+      hGate hAK1p hwidth fraction hsmall0 hG₀spec.2.1 origin coarse (fun c : Cuts => c.val.2)
+      (fun c => (hG₀spec.2.2 c).2.1) (fun c => (hG₀spec.2.2 c).2.2.1)
+      hmeshSize hfitsFine hblanks₀ hvelU₀_K1p
+  have hharm₀ : HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
+      K₁p A₀ origin coarse (fun c : Cuts => c.val.2)
+      (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
+    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
+      K₁p A₀ G₀ harm₀ p₀ hA₀spec hret₀ origin coarse (fun c : Cuts => c.val.2)
+      freq K_slow C_err γ_err solves₀ hp₀
+  exact ⟨A₀, hA₀spec, husesY, hfine₀, by rw [hA₀spec]; exact hrooms₀,
+    fun x => by rw [hA₀spec]; exact hG₀spec.2.1 x,
+    by rw [hA₀spec]; exact hG₀spec.1,
+    fun c => by rw [hA₀spec]; exact (hG₀spec.2.2 c).1, hharm₀⟩
+
+set_option linter.constructorNameAsVariable false in
+/-- Opaque-book Stage-0 bridge combining `twoTier_atomic_stage0_build` with `stage0_velocity_of_book_match_at`. -/
 private theorem twoTier_atomic_stage0_bridge
     (kernels : Fin 3 → MaterialGridKernelCosts)
     (hstable0 : MaterialGridKernelCosts.rates basis (rawRates 0) = rawRates 0)
@@ -651,7 +780,7 @@ private theorem twoTier_atomic_stage0_bridge
     (hinitA : K₁p.primary.loss = K₁p.primaryCount.loss + ((quarticFeedbackOrder m₀ depthₛ : ℕ) : ℝ≥0))
     (hresA : ((8 * (quarticFeedbackBase m₀ depthₛ 0 + 3) : ℕ) : ℝ≥0) ≤ (K₁p.mean 1).loss)
     (hmove0 : (K₁p.meanMovement 0 : ℝ) ≤ 3) (herr0_c : (K₁p.meanError 0 : ℝ) ≤ 3)
-    (hdet0 : 2 * depthₛ + 2 ≤ K₁p.det 0)
+    {fee : ℝ} (hfee : 1 ≤ fee) (hdet0 : 2 * fee ≤ (K₁p.det 0 : ℝ))
     (freq K_slow C_err : ℝ≥0) (γ_err : ℝ)
     (hgrowth : prestateDrivenGrowth ≤ ((2 * depthₛ + 2 + 1 : ℕ) : ℝ≥0))
     (hbook1Eq :
@@ -676,9 +805,11 @@ private theorem twoTier_atomic_stage0_bridge
     (hmeshSize : (coarse : ℝ) ≤ 1)
     (hcollar : 2 * materialGridRadius n coarse ≤ site.atlas.radius)
     (hfitsFine : Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)) ≤ (coarse : ℝ))
-    (hdetAll : ∀ b : ℝ, 0 < b → b ≤ 1 →
-      materialCenterReserve site.amplitude samp.detLoss b ≤ (materialGridRadius n coarse) ^ 2)
-    {fee : ℝ} (hfee : 1 ≤ fee)
+    (hdetAll : ∀ Δ : ℝ,
+      site.amplitude ^ samp.detLoss ≤ (commonMaterialDeterminantPrice K₁p.determinant : ℝ) * Δ →
+      materialGridRadius n coarse ≤
+        (commonMaterialSpectralFraction
+          (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)) : ℝ) * Δ)
     {cap : ℝ} (hGate : ∀ coeff gain : ℝ, coeff ≤ cap → 1 / 40 ≤ gain → coeff * site.amplitude ^ gain ≤ 1)
     (hAK1p : historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates K₁p ≤ cap)
     (hwidth : site.exponent = blockExponent r + 2 * samp.β)
@@ -753,47 +884,19 @@ private theorem twoTier_atomic_stage0_bridge
         (live).observedVelocityWindow A₀.output a (quarticFeedbackSourceOrder m₀ depthₛ 1)
           meshFine ((bookₛ mid₁p).2 1) (samp.β + samp.η) 1 z) := by
   intro Cuts coverXP G₀
-  have hG₀spec := history_mixed_spectrum (live) origin coarse box enough U U U 0 coverU
-    (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
-  have hrooms₀ : roomPaletteBound site phase wave G₀ coverXP :=
-    historyMixedSpectrum_roomPaletteBound site phase wave origin coarse box enough U U U 0 coverU
-      (fun h => absurd h (by decide)) (fun h => absurd h (by decide)) CU LU C L'
-      hroomU hCU hLU hCUleC hLU'
   have hmanyK1p : C ≤ K₁p.primaryCount.coefficient := by rw [hpcEq]; exact hmany
   have hlossK1p : (L' : ℝ) ≤ (K₁p.primaryCount.loss : ℝ) * (samp.β + samp.η) := by rw [hpcEq]; exact hloss
-  obtain ⟨solves₀, hroomLoc₀⟩ := hsolves0
-  obtain ⟨harm₀, p₀, hp₀, hsingle₀, hbill₀, hloc₀⟩ :=
-    single_letter_package_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
-      G₀ coverXP hrooms₀ origin coarse (fun c : Cuts => c.val.2) hG₀spec.1
-      (fun c => (hG₀spec.2.2 c).1) hmanyK1p hlossK1p freq K_slow C_err γ_err hmov0 herr0 solves₀
-  have hblanks₀ := gridStage_blanks_of_carrier_opaque (q := q) j β basis site phase wave r rawRates
-    kernels hstable0 K₁p samp (quarticFeedbackSourceOrder m₀ depthₛ 0) origin coarse (fun c : Cuts => c.val.2) G₀
-    (fun c => (hG₀spec.2.2 c).2.1) (fun c => (hG₀spec.2.2 c).2.2.1)
-    hcarry hcollar hdetAll hfee hdet0 le_rfl
-    (fun c hseen l hl ha => hcarrier0 c.val.1 c.val.2 hseen l ((hG₀spec.2.2 c).2.2.2 ▸ hl) ha)
   have hvelU₀_K1p : ∀ a z, z ∈ site.obs a →
       (live).observedVelocityWindow U a (quarticFeedbackSourceOrder m₀ depthₛ 0)
         ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
           Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩ ((bookₛ K₁p).2 0) (samp.β + samp.η) 0 z := by
     rw [hbook0, ← hmeshFineEq]; exact hvelU₀
-  obtain ⟨A₀, hA₀spec, husesY, hfine₀, hret₀⟩ :=
-    stage0_complete_split_of_par_eq (q := q) j β basis site phase wave r m₀ rawRates K₁p samp hparEq0
-      G₀ mean₀_stage0 hmove0 herr0_c harm₀ p₀ hsingle₀ hbill₀ (hloc₀ hroomLoc₀) coverXP hrooms₀ hmanyK1p hlossK1p
-      hGate hAK1p hwidth fraction hsmall0 hG₀spec.2.1 origin coarse (fun c : Cuts => c.val.2)
-      (fun c => (hG₀spec.2.2 c).2.1) (fun c => (hG₀spec.2.2 c).2.2.1)
-      hmeshSize hfitsFine hblanks₀ hvelU₀_K1p
-  have hharm₀ : HistoryHarmonicReceipts (q := q) (t := (0 : Fin 2)) j β basis site phase wave r m₀ rawRates
-      K₁p A₀ origin coarse (fun c : Cuts => c.val.2)
-      (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth :=
-    single_letter_harmonic_receipts_of_owner_solves (q := q) j β basis site phase wave r m₀ rawRates
-      K₁p A₀ G₀ harm₀ p₀ hA₀spec hret₀ origin coarse (fun c : Cuts => c.val.2)
-      freq K_slow C_err γ_err solves₀ hp₀
-  have hroomsA₀ : roomPaletteBound site phase wave A₀.spectrum coverXP := by rw [hA₀spec]; exact hrooms₀
-  have hovA₀ : ∀ x, (A₀.spectrum.partition.fintsupport x).card ≤ Fintype.card «ι» * 2 ^ n := by
-    rw [hA₀spec]; exact hG₀spec.2.1
-  have hinjA₀ : Injective (fun c : Cuts => (A₀.spectrum.origin c, c.val.2)) := by rw [hA₀spec]; exact hG₀spec.1
-  have hbodyA₀ : ∀ c : Cuts, A₀.spectrum.body c = site.chart (A₀.spectrum.origin c) '' tsupport (A₀.spectrum.partition c) := by
-    rw [hA₀spec]; exact fun c => (hG₀spec.2.2 c).1
+  obtain ⟨A₀, hA₀spec, husesY, hfine₀, hroomsA₀, hovA₀, hinjA₀, hbodyA₀, hharm₀⟩ :=
+    twoTier_atomic_stage0_build (q := q) j β basis site phase wave r m₀ rawRates
+      kernels hstable0 K₁p samp hparEq0 hmove0 herr0_c hfee hdet0 freq K_slow C_err γ_err
+      hcarry coarse hmeshSize hcollar hfitsFine hdetAll hGate hAK1p hwidth fraction hsmall0
+      origin box enough U coverU CU LU C L' hCU hLU hCUleC hLU' hmanyK1p hlossK1p hroomU
+      hvelU₀_K1p mean₀_stage0 hcarrier0 hmov0 herr0 hsolves0
   have hvelY₁_mid := stage0_velocity_of_book_match_at (q := q) j β basis site phase wave r m₀ rawRates
     K₁p cost₁ samp hparEq0 hsrc0Eq hpcEq hchP hzeroA hinitA hresA
     (prestateHarmonicFixed n r m₀ 0 freq K_slow) prestateDrivenGrowth hgrowth hbook1Eq
@@ -815,7 +918,7 @@ private theorem twoTier_atomic_stage1_bridge
     (samp : PhysicalFeedbackParameters n r)
     (hparEq1 : parₛ mid₁p = samp)
     (hmove1 : (mid₁p.meanMovement 1 : ℝ) ≤ 3) (herr1_c : (mid₁p.meanError 1 : ℝ) ≤ 3)
-    (hdet1 : 2 * depthₛ + 2 ≤ mid₁p.det 1)
+    {fee : ℝ} (hfee : 1 ≤ fee) (hdet1 : 2 * fee ≤ (mid₁p.det 1 : ℝ))
     (hcarry : ∀ a, tsupport (site.atlas.part a) ⊆ site.window a)
     (coarse meshFine : Pos)
     (hmeshFineEq : meshFine = ⟨Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)),
@@ -823,9 +926,11 @@ private theorem twoTier_atomic_stage1_bridge
     (hmeshSize : (coarse : ℝ) ≤ 1)
     (hcollar : 2 * materialGridRadius n coarse ≤ site.atlas.radius)
     (hfitsFine : Real.sqrt (site.amplitude ^ (blockExponent r + 2 * samp.β)) ≤ (coarse : ℝ))
-    (hdetAll : ∀ b : ℝ, 0 < b → b ≤ 1 →
-      materialCenterReserve site.amplitude samp.detLoss b ≤ (materialGridRadius n coarse) ^ 2)
-    {fee : ℝ} (hfee : 1 ≤ fee)
+    (hdetAll : ∀ Δ : ℝ,
+      site.amplitude ^ samp.detLoss ≤ (commonMaterialDeterminantPrice mid₁p.determinant : ℝ) * Δ →
+      materialGridRadius n coarse ≤
+        (commonMaterialSpectralFraction
+          (fun k : Fin 3 => (kernels k).spectralFraction j β basis (rawRates k)) : ℝ) * Δ)
     {cap : ℝ} (hGate : ∀ coeff gain : ℝ, coeff ≤ cap → 1 / 40 ≤ gain → coeff * site.amplitude ^ gain ≤ 1)
     (hAmid1p : historyFineWeightQuote (q := q) j β basis site.atlas winₛ r m₀ rawRates mid₁p ≤ cap)
     (hwidth : site.exponent = blockExponent r + 2 * samp.β)
@@ -850,7 +955,8 @@ private theorem twoTier_atomic_stage1_bridge
           x ∈ tsupport (physicalGridPartition site.atlas site.center site.scale origin coarse box enough t) →
           fourierCellPrimaryPalette (live) U coverU t.val.1
             (nativeGridPaletteWindow (live) origin coarse t.val.1 t.val.2) ⊆ PU)
-    (A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0 (Finset.univ ×ˢ box))
+    (A₀ : RegisteredSplitStage (q := q) j β basis site phase wave r m₀ rawRates K₁p U U U 0
+      ↥(Finset.univ ×ˢ box : Finset («ι» × (Fin n → ℤ))))
     (husesY : (live).uses A₀.output ((live).forcing U U U 0))
     (hvelU₁_mid1p : ∀ a z, z ∈ site.obs a →
       (live).observedVelocityWindow U a (quarticFeedbackSourceOrder m₀ depthₛ 1)
@@ -1612,9 +1718,9 @@ theorem physicalQuarticPacketSolve_of_twoTier_atomic_inputs
       kernels (hstable 0) K₁p cost₁ mid₁p samp hparEq.1 hearly.1 hearly.2.1 rfl rfl
       (hearly.2.2.2.2.2.2.2.2.1 hzero) (hearly.2.2.2.2.2.2.2.2.2.1 hinit)
       (hearly.2.2.2.2.2.2.2.2.2.2 hreserve)
-      (le_of_eq (hinv.2.2.2.1 0)) (le_of_eq (hinv.2.2.2.2.1 0)) (hinv.2.2.2.2.2 0)
+      (le_of_eq (hinv.2.2.2.1 0)) (le_of_eq (hinv.2.2.2.2.1 0)) hfee (hinv.2.2.2.2.2 0)
       freq K_slow C_err γ_err hgrowth hearly.2.2.2.2.2.1 hearly.2.2.2.2.2.1
-      hcarry coarse meshFine rfl hmeshSize hcollar hfitsFine hdetAll hfee
+      hcarry coarse meshFine rfl hmeshSize hcollar hfitsFine hdetAll
       (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hAK1p rfl fraction (hsiteFull.trans hEK1p) origin box enough U coverU
       CU LU C L' hCU hLU hCUleC hLU' hmany hloss hroomU hvelU₀ mean₀_stage0 hcarrier0 hmov0 herr0 hsolves0
@@ -1629,8 +1735,8 @@ theorem physicalQuarticPacketSolve_of_twoTier_atomic_inputs
   obtain ⟨A₁, hA₁cnt, husesZ, hfine₁, hroomsA₁, hovA₁, hbodyA₁, hinjA₁, hharm₁⟩ :=
     twoTier_atomic_stage1_bridge (q := q) j β basis site phase wave r m₀ rawRates
       kernels (hstable 1) K₁p mid₁p samp hparEq.2.1
-      (le_of_eq (hinv.2.2.2.1 1)) (le_of_eq (hinv.2.2.2.2.1 1)) (hinv.2.2.2.2.2 1)
-      hcarry coarse meshFine rfl hmeshSize hcollar hfitsFine hdetAll hfee
+      (le_of_eq (hinv.2.2.2.1 1)) (le_of_eq (hinv.2.2.2.2.1 1)) hfee (hinv.2.2.2.2.2 1)
+      hcarry coarse meshFine rfl hmeshSize hcollar hfitsFine hdetAll
       (fun coeff gain hc hg => hGate site.amplitude site.positive hsiteFull coeff gain hc hg)
       hAmid1p rfl fraction (hsiteFull.trans hEmid1p) origin box enough U hzeroU coverU
       CU LU C L' hCU hLU hCUleC hLU' hmany hloss hroomU A₀ husesY hvelU₁_mid1p hvelY₁_mid1p
