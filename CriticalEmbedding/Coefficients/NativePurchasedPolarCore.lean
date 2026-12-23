@@ -235,10 +235,10 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
     exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (cols l x v)
   have sameHeld :
       (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε (sprayMark orderₚ (groupedUnitMark mark))).toLinearMap=held := by
-    exact congrArg (fun v : Icc lowerₚ upperₚ =>
-      (nativeOriginalHeldOperator «D» raw z m ρ θ d ds δ C code ε (x,angle,v) :
-        Old x →ₗ[ℝ] (Fin (bCount+1) → ℝ)))
-      (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
+    let atPulse : Icc lowerₚ upperₚ → (Old x →ₗ[ℝ] (Fin (bCount+1) → ℝ)) :=
+      fun v => nativeOriginalHeldOperator «D» raw z m ρ θ d ds (lo:=lowerₚ) (hi:=upperₚ)
+        δ C code ε (x,angle,v)
+    exact congrArg atPulse (sprayPulse_physicalPulseCoordinate (materialPulseInterval 4).2.1 (pulse x))
   have sameResidual :
       originalFourierResidual «D» raw z sf ds x (fun l =>
         (materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l).toLinearMap) angle=residual :=
@@ -250,7 +250,17 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
 variable (selectedSeeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names)
 
-set_option maxHeartbeats 1600000 in
+open SliceCoordinates Installation.FiniteStageMetricBudget
+local notation "polarFraction" => (fun j : Fin bCount => donorFraction χ
+  (upperSiteLabel (p:=«D».beforePulse+1) (d:=siteColorBound (oldDegree n))) (Fin.castSucc j))
+local notation "polarCarry" => realize_carries innerData graphCols initialRef width alphaRatios pulseWidth αp graphColsValid doors (bCount+1)
+local notation "polarSplit" => HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth
+  (inventoryHeight_smooth «D» hh) place.immersive place.door weak member₄
+  (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1 width alphaRatios pulseWidth αp doors
+local notation "polarPulse" => fun x : M =>
+  pulseK innerData graphCols prior (x,(pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x)
+
+set_option maxHeartbeats 3200000 in
 include rawSmooth b in
 /-- Evaluate the purchased model on the exact Gaussian nominal row at a
 positive-scale observation. Both coordinate bases come from its selected
@@ -287,10 +297,22 @@ theorem purchased_polar_nominal_value
     (horizontal:=selectedSeeds.horizontal_read a) (Radii:=fun _ _ => 1) (baseField:=B) (spray:=spray)
     (rotation:=materialRawDecode q) (ord:=ratios) (pulseRatio:=rp) (terminalRatio:=rt)
     tensor rawSmooth solved.2.1 hs ranged marked b c center terminalWidth y hy
+  -- Transport the inverse chart once, leaving the funded packet opaque to simp.
+  let modelFor (inv : Model → M) : Fibre →L[ℝ] CriticalEmbedding.E qFrame :=
+    let point := fun v : Model => center+(terminalWidth:ℝ) • v
+    let frame := recipeTerminalFrame names innerData polarFraction inv point
+      (fun v => recipeCarriedAxes initialRef (selectedSeeds.original a) (stRun (bCount+1)) polarCarry (inv (point v)))
+      polarPulse
+    let packet := fundedCarriedMainPacket (terminalFourierChartData table₀ inv)
+      (terminalDebitChartData H₁ inv) (fun v => polarSplit (inv v)) id
+    terminalTensorStressRead tensor
+      (frame.model strength point y+readTensor (frame.reader strength y)
+        (packetAcceleration packet center terminalWidth y))
+  refine (congrArg modelFor invEq).trans ?_
   apply ContinuousLinearMap.ext
   intro Q₀
   ext h
-  simpa only [originalPolarTerminalModel,invEq] using! rows Q₀ h
+  exact rows Q₀ h
 
 
 include rawSmooth in
