@@ -608,8 +608,6 @@ end ReachedTime
 section ElectedNamedTranspose
 
 attribute [local irreducible] MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.rawSignedCubic
-  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
-  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex materialRawDecode
 
 open CriticalEmbedding.ThirdBatch06
 local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)

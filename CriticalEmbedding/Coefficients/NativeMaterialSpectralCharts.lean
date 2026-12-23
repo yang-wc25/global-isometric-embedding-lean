@@ -135,8 +135,6 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4*n) → FourEnergy
 section BufferedCore
 
 attribute [local irreducible] MaterialKernelPatch.rawSchurGroupAt MaterialKernelPatch.rawSignedCubic
-  MaterialKernelPatch.cubicCompression MaterialKernelPatch.cubicOperator
-  MaterialKernelPatch.varyingStressEquiv MaterialKernelPatch.cotangentReindex materialRawDecode
 
 open CriticalEmbedding.ThirdBatch06
 local notation "S" P:arg p:arg a:arg => (a,((P).rawRead (p,a)).2)
@@ -306,7 +304,8 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_terminal_geometry
     rw [spectral_tangent_change h₀ source]
     apply congrArg (dv t)
     have id₀ := P.gaussian_anchor_tangent (b:=b) w.1 hs (U i w) (L.right j w ν)
-    simpa only [primitive] using id₀
+    rw [primitive i] at id₀
+    exact id₀
   have chartStress (i : Fin 96) : originalChartTensorEquiv tensor source (Y i)=stress i t := by
     let v := model.symm (U i w)
     have frame : originalStressFrame b P.anchor mark.1.1 h₀ v=Y i := by
@@ -347,8 +346,10 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
   let co := originalStressCoordinates b (P.material_source x hs)
   let A := fun l => P.gaussianLeftPrimitive b q a ha imm w.1 (L.left j w l)
   let speed := P.gaussianSpeedPacket b w.1 (A i) (A k) (L.right j w ν)
-  obtain ⟨Q,hQ⟩ := (P.gaussianJointPacket_image b width spray w.1 hp imm onto' gonto speed).mpr
-    (P.gaussianSpeedPacket_normal b w.1 (A i) (A k) (L.right j w ν))
+  have hmem : speed ∈ (P.gaussianJointPacket b w.1).range :=
+    (P.gaussianJointPacket_image b width spray w.1 hp imm onto' gonto speed).mpr
+      (P.gaussianSpeedPacket_normal b w.1 (A i) (A k) (L.right j w ν))
+  obtain ⟨Q,hQ⟩ := LinearMap.mem_range.mp hmem
   have tensor (l : Fin 96) : co.symm (A l)=Y l := by
     rw [show A l=co (Y l) from P.gaussianLeftPrimitive_original b q a ha imm w.1 hp _]
     exact co.symm_apply_apply _
@@ -362,7 +363,7 @@ theorem MaterialKernelPatch.RawSignedProgram.product_fast_read
     simpa only [tensor] using
       P.gaussianSpeedPacket_lift_reads b width spray hf w.1 hp imm onto' gonto names frame
         (L.u j w) (L.right j w σ) (L.right j w ν) (members j σ) (A i) (A k) Q hQ
-  simp only [pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,dif_pos hp,
+  simp only [pair,MaterialKernelPatch.RawSignedProgram.gaussianMatrices,dite_eq_left hp,
     MaterialKernelPatch.movingGaussianMatrices,position_covector_matrix]
   exact (sameRead Names (originalGaussianBasis (f := f) imm mark.1.1)).trans (sameRead later normal).symm
 
