@@ -209,6 +209,7 @@ theorem OriginalInstalledHeight.measured_embedded_start
   exact ⟨installed, len.symm ▸ (Nat.le_add_left 2 bCount)⟩
 
 
+set_option maxHeartbeats 1200000 in
 /-- At a true pulse field the angle, held operator and every one of the
 residual columns of the named Gaussian packet agree with the installed
 table. This equality holds for the full stress space. -/
@@ -227,9 +228,11 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
   intro mark held cols residual
   have column (l : OldLine n) :
       materialMarkColumn (f:=f) orderₚ radius₁ B (groupedUnitMark mark) q l=cols l x := by
-    rw [materialMarkColumn_elected «D» raw z m ρ sf θ d ds ε δ C code
-      (materialPulseInterval 4).2.1 radius₁ B spray]
-    simp only [groupedUnitMark,mark,sprayPulse_physicalPulseCoordinate] <;> rfl
+    -- At the actual mark the affine coordinate is already the pulse used
+    -- in cols.  Projecting the corresponding normal column fixes it.
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (Nrm x).orthogonalProjectionOnto_mem_subspace_eq_self (cols l x v)
   have sameHeld :
       (originalIntegerHeld «D» raw z m ρ θ d ds δ C code ε (sprayMark orderₚ (groupedUnitMark mark))).toLinearMap=held := by
     exact congrArg (fun v : Icc lowerₚ upperₚ =>
@@ -247,6 +250,7 @@ theorem groupedNominalRow_at_pulse (pulse : M → Icc lowerₚ upperₚ) (x : M)
 variable (selectedSeeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
   place.smooth hh place.immersive place.door rooms names)
 
+set_option maxHeartbeats 1600000 in
 include rawSmooth b in
 /-- Evaluate the purchased model on the exact Gaussian nominal row at a
 positive-scale observation. Both coordinate bases come from its selected
@@ -311,7 +315,9 @@ theorem purchased_polar_grouped_value
     let nominal := fun (k : PaidMark n M lowerₚ upperₚ) (atX : k.1=x) =>
       groupedNominalRow («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds)
         (ε:=ε) (δ:=δ) (C:=C) (code:=code) (B:=B) (q:=q) k names
-        (selectedSeeds.basis a k.1) tensor (atX.symm ▸ (extChartAt IM c).map_target hy)
+        (selectedSeeds.basis a k.1) tensor (Eq.mpr
+          (congrArg (fun z : M => z ∈ (extChartAt IM c).source) atX)
+          ((extChartAt IM c).map_target hy))
     ∃ (j : T.ids) (v : HeldChartMark Model (n/20)) (atMark : T.decode j v=mark),
       v∈T.K j ∧ model=nominal (T.decode j v) (congrArg Prod.fst atMark) ∧ Surjective model := by
   classical
@@ -393,7 +399,8 @@ theorem purchased_polar_grouped_germ
       T j names (fixedSeeds.basis a) tensor c (t v)
     unfold groupedSectorNominal
     rw [hv.2.2]
-    simpa only [dif_pos hsource] using read
+    simp only [dif_pos hsource]
+    exact read
   exact ⟨inK,actual,regular,nearby,same,same.fderiv_eq⟩
 
 
