@@ -43,7 +43,11 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,CriticalEmbedding.E n)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,CriticalEmbedding.E n) M)
 local notation "Amb" => ReferenceAmbient n
-open CriticalEmbedding.Reference
+open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+open Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
+open Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
+open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 
 section CanonicalMeasuredMaterial
