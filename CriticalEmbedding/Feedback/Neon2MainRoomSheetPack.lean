@@ -206,18 +206,23 @@ private lemma polynomialMarkSmooth_reindex_len
     [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
     {K Ω : Set P₀} (T : NativeMaterialBuffer K Ω)
     (hLen : len = S_ord + 1)
+    (rowsFs : (Fin len × Fin 3) → Fin (criticalDim n) → P₀ × E n → MvPolynomial (Fin n) ℂ)
     (rowsU : (Fin (S_ord + 1) × Fin 3) → Fin (criticalDim n) → P₀ × E n → MvPolynomial (Fin n) ℂ)
     (z : P₀ → E n) (buf weight : P₀ → ℝ)
     (ξ : P₀ → StrongDual ℝ (E n)) (H : P₀ → Matrix (Fin n) (Fin n) ℂ)
     (gradeFs : (Fin len × Fin 3) → ℕ) (gradeU : (Fin (S_ord + 1) × Fin 3) → ℕ)
+    (hRowEq : ∀ (v : Fin len × Fin 3) (a : Fin (criticalDim n)),
+      rowsU (((finCongr hLen).prodCongr (Equiv.refl (Fin 3))) v) a = rowsFs v a)
     (hGradeEq : ∀ v : Fin len × Fin 3,
       gradeU (((finCongr hLen).prodCongr (Equiv.refl (Fin 3))) v) = gradeFs v)
-    (hSm : PolynomialMarkSmooth (globalNativeTaylorMark Q_ord cap T
-      (fun v a => rowsU (((finCongr hLen).prodCongr (Equiv.refl (Fin 3))) v) a) z gradeFs buf weight ξ H)) :
+    (hSm : PolynomialMarkSmooth (globalNativeTaylorMark Q_ord cap T rowsFs z gradeFs buf weight ξ H)) :
     PolynomialMarkSmooth (globalNativeTaylorMark Q_ord cap T rowsU z gradeU buf weight ξ H) := by
   let Ufs := Fin len × Fin 3
   let Uidx := Fin (S_ord + 1) × Fin 3
   let eU : Ufs ≃ Uidx := (finCongr hLen).prodCongr (Equiv.refl (Fin 3))
+  have hRowsFun : rowsFs = fun v a => rowsU (eU v) a :=
+    funext fun v => funext fun a => (hRowEq v a).symm
+  subst hRowsFun
   let eSlot : NativeFrozenSlot Ufs n cap Q_ord ≃ NativeFrozenSlot Uidx n cap Q_ord :=
     (eU.prodCongr (Equiv.refl _)).prodCongr (Equiv.refl _)
   let eFin : Fin (Fintype.card (NativeFrozenSlot Ufs n cap Q_ord)) ≃
@@ -234,7 +239,11 @@ private lemma polynomialMarkSmooth_reindex_len
         Equiv.symm_apply_apply, Equiv.apply_symm_apply]
     exact h.symm
   refine ⟨hSm.width, hSm.weight, hSm.frequency, hSm.damping, hSm.chirp, fun u => ?_, fun u => ?_⟩
-  · exact (hSm.realCoeff (eFin.symm u)).congr fun p => by
+  · have hEq :
+        (fun p => (globalNativeTaylorMark Q_ord cap T rowsU z gradeU buf weight ξ H p).realCoeff u) =
+        (fun p => (globalNativeTaylorMark Q_ord cap T (fun v a => rowsU (eU v) a) z gradeFs buf weight ξ H p).realCoeff
+          (eFin.symm u)) := by
+      funext p
       let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
       change p.1 ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u).1.1) •
           T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
@@ -245,7 +254,13 @@ private lemma polynomialMarkSmooth_reindex_len
             channelRead false (nativeTaylorCoefficient Q_ord cap (fun w a => rowsU (eU w) a) z m' v a)) :
               E (criticalDim n))) p.2
       rw [hSlotSymm u, hGradeEq v.1.1]
-  · exact (hSm.imagCoeff (eFin.symm u)).congr fun p => by
+    rw [hEq]
+    exact hSm.realCoeff (eFin.symm u)
+  · have hEq :
+        (fun p => (globalNativeTaylorMark Q_ord cap T rowsU z gradeU buf weight ξ H p).imagCoeff u) =
+        (fun p => (globalNativeTaylorMark Q_ord cap T (fun v a => rowsU (eU v) a) z gradeFs buf weight ξ H p).imagCoeff
+          (eFin.symm u)) := by
+      funext p
       let v := (Fintype.equivFin (NativeFrozenSlot Ufs n cap Q_ord)).symm (eFin.symm u)
       change p.1 ^ (gradeU ((Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u).1.1) •
           T.extend (fun m' => (WithLp.toLp 2 (fun a : Fin (criticalDim n) =>
@@ -256,6 +271,8 @@ private lemma polynomialMarkSmooth_reindex_len
             channelRead true (nativeTaylorCoefficient Q_ord cap (fun w a => rowsU (eU w) a) z m' v a)) :
               E (criticalDim n))) p.2
       rw [hSlotSymm u, hGradeEq v.1.1]
+    rw [hEq]
+    exact hSm.imagCoeff (eFin.symm u)
 
 set_option maxHeartbeats 800000 in
 /-- **Zero-`cbk` Per-Sheet Homotopy, `s = 0` Ground Identity & `s = 1` `sourceProjection` Price**:
@@ -733,8 +750,13 @@ theorem room_sheet_homotopy_and_projection
       (globalNativeTaylorMark Q_ord cap T rowsU Prod.fst gradeU (fun _ => (b : ℝ)) (fun _ => 1) ξ H) := by
     have hAs : PolynomialMarkSmooth A.mark := A.smoothMark
     rw [hAmark, hDj] at hAs
-    exact polynomialMarkSmooth_reindex_len T hFsLen rowsU Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) ξ H
+    exact polynomialMarkSmooth_reindex_len T hFsLen
+      (fun (u : Fin fs.length × Fin 3) a =>
+        markedReceiverRow full j₀ site.slope (site.G ∘ ((site.chart i).symm : E n → M)) «D».frame
+          (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (fs.get u.1) D₀ a u.2)
+      rowsU Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) ξ H
       (fun u => positiveGrade fs u.1) gradeU
+      (fun v a => by dsimp only [rowsU, Equiv.prodCongr_apply, finCongr_apply, Equiv.refl_apply]; rfl)
       (fun v => by
         have hLen : fs.length = S_ord + 1 := hFsLen
         change S_ord - v.1.val = fs.length - 1 - v.1.val
