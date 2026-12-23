@@ -33,13 +33,10 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 set_option synthInstance.maxSize 4096
 set_option synthInstance.maxHeartbeats 120000
-set_option maxHeartbeats 400000
-set_option profiler true
-set_option profiler.threshold 500
-set_option cleanup.letToHave false
+set_option maxHeartbeats 1800000
 set_option quotPrecheck false
 set_option maxRecDepth 8192
-set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency true
 attribute [local instance] CriticalEmbedding.Coefficients.FlagStarRows.rewrittenPlaneFintype
   CriticalEmbedding.Coefficients.FlagStarRows.rewrittenFlagFintype
 
@@ -171,10 +168,6 @@ private theorem compact_floor_and_slices {U X Y : Type*} [TopologicalSpace U]
 
 local notation "Spatial" => (ChartSpace × CubicKernelCoordinates (AtCompression q a ha imm).ker)
 
-attribute [local irreducible] MaterialKernelPatch.RawSignedProgram.floorAt
-  MaterialKernelPatch.RawSignedProgram.gaussianProduct
-  MaterialKernelPatch.continuedGaussianTarget
-
 /-- The fixed-parameter derivative prices and all four floors hold together
 for the original compact raw family and marked core, with the same program. -/
 theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_prices_and_floors
@@ -191,17 +184,10 @@ theorem MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_pr
       (∀ k,k≤order → ∀ p∈A,∀ x∈K,‖iteratedFDeriv ℝ k
         (fun y : Spatial => P.continuedGaussianTarget b q a ha imm names basis coords
           prog.u prog.right prog.left ((p,y.1),y.2)) x‖≤price) := by
-  obtain ⟨price, hprice, hprod, htarget⟩ := prog.compact_gaussian_fixed_parameter_jets names basis coords width spray hf
+  have high := prog.compact_gaussian_fixed_parameter_jets names basis coords width spray hf
     hflag hsite hinner hsol gonto order A K compactA compactK within
-  let repack : Parameter × Spatial → Z := fun v => ((v.1, v.2.1), v.2.2)
-  have cont : Continuous repack :=
-    (continuous_fst.prodMk continuous_snd.fst).prodMk continuous_snd.snd
-  have inner : repack '' (A ×ˢ K) ⊆ prog.region := by
-    rintro _ ⟨⟨p, x⟩, ⟨hp, hx⟩, rfl⟩
-    exact within p hp x hx
-  obtain ⟨κ, hκ, lower⟩ := prog.compact_floors width spray hf hflag hsite (repack '' (A ×ˢ K))
-    ((compactA.prod compactK).image_of_continuousOn cont.continuousOn) inner
-  exact ⟨κ, price, hκ, hprice, fun p hp x hx => lower ((p, x.1), x.2) ⟨(p, x), ⟨hp, hx⟩, rfl⟩, hprod, htarget⟩
+  exact compact_floor_and_slices prog.region (fun w κ => ∃ hx : w.1∈P.rawSource,prog.floorAt w hx κ)
+    A K compactA compactK within (prog.compact_floors width spray hf hflag hsite) high
 
 #print axioms MaterialKernelPatch.RawSignedProgram.compact_gaussian_fixed_parameter_prices_and_floors
 
