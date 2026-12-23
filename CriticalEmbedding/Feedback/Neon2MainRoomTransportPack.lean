@@ -572,61 +572,55 @@ theorem room_subBall_transport_pack_of_trace
               ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
                 ((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
                   ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z) ≠ 0),
-          have hPos : (phaseImaginaryWeight (H p)).PosDef := sample.2.2.2.2.1
-          let rowsZ := materialKernelRows D_Obig p.1 basisZ
-          let L_z : Matrix (Fin 2) (Fin n) ℂ := fun r a =>
-            (actualLeftCoordinates (R.normal.row p.1) basisZ (lLeft p) (fun r => (sample.2.1 r).1) r a : ℂ)
-          let T_z := physicalStressArrays R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M)) rowsZ (ξ p)
-          let W_z := physicalCoframe (H p) hSymm hPos
-          let Tw_z := T_z.inCoframe W_z (nativeRoot (H p))
-          let pair_z := nativePhysicalPair R.normal.stress (R.normal.metric p.1) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-            (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) (ξ p) (bRight p) (lLeft p)
-          let vs := transportCoefficients (Tw_z.operators 1 (whitenedHessian (H p)) (W_z p.1))
-            (Complex.I • T_z.carrier p.1) L_z (nativeRightColumn (bRight p)) 1
-            (realMatrixC (nativeRoot (H p)) * pair_z.1) S_ord
-            (canonicalCarrierRightInverse (Complex.I • T_z.carrier p.1) L_z)
-          fs.map (fun f => f p) = normalizeHistory (b : ℂ) vs →
-          (∀ x ∈ O_big, Tw_z.Segment m_proj S_ord 1 (W_z p.1) (primaryNormalized 1 (W_z p.1) d (W_z x)) d b C₀_seg) →
-          let Ufs := Fin fs.length × Fin 3
-          let SlotFs := Fin (Fintype.card (NativeFrozenSlot Ufs n capD Q_ord))
-          let rowsFs := fun (u : Ufs) a =>
-            markedReceiverRow (Module.finBasis ℝ (StressCoordinateModel n)) j₀ site.slope
-              (site.G ∘ ((site.chart i).symm : E n → M)) R.normal.frame
-              (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) H ξ (fs.get u.1) D₀ a u.2
-          let gradeFs := fun u : Ufs => positiveGrade fs u.1
-          let shiftFs := fun u : Ufs => u.2.val
-          ∀ A : GrowingPrimaryMenu SlotFs (ℝ × (E n × Ang)) n,
-            A.mark = globalNativeTaylorMark Q_ord capD T rowsFs Prod.fst gradeFs (fun _ => (b : ℝ)) (fun _ => 1) ξ H →
+          fs.map (fun f => f p) = normalizeHistory (b : ℂ)
+            (roomSourceVs hc site i D_Obig S_ord (H p) (ξ p) p.1 hSymm hHX basisZ (bRight p) (lLeft p) sample) →
+          (∀ x ∈ O_big,
+            (roomSourceTw hc site i D_Obig (H p) (ξ p) p.1 hSymm hHX basisZ).Segment m_proj S_ord 1
+              (compactHessCoframe hc (H p) (ξ p) hSymm hHX p.1)
+              (primaryNormalized 1 (compactHessCoframe hc (H p) (ξ p) hSymm hHX p.1) d
+                (compactHessCoframe hc (H p) (ξ p) hSymm hHX x)) d b C₀_seg) →
+          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n fs.length S_ord Q_ord) (ℝ × (E n × Ang)) n,
+            A.mark = globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T
+              (fun (u : Fin fs.length × Fin 3) a =>
+                markedReceiverRow (Module.finBasis ℝ (StressCoordinateModel n)) j₀ site.slope (roomSourceG site i) D_Obig.frame
+                  (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) H ξ (fs.get u.1) (3 * S_ord) a u.2)
+              Prod.fst (fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1) (fun _ => (b : ℝ)) (fun _ => 1) ξ H →
             A.cutoff = χ → A.coordinate = frozenCoordinate →
-            A.grade = nativeSlotGrade (n := n) capD Q_ord shiftFs →
-            A.powers = nativeSlotPowers (J := Ufs) capD Q_ord →
-          let rowsU := fun (u : Uidx) a =>
-            markedReceiverRow (Module.finBasis ℝ (StressCoordinateModel n)) j₀ site.slope
-              (site.G ∘ ((site.chart i).symm : E n → M)) R.normal.frame
-              (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) H ξ
-              (fs.get ⟨u.1.val, by rw [hLen]; exact u.1.isLt⟩) D₀ a u.2
-          let gradeU := fun u : Uidx => S_ord - u.1.val
-          let shiftU := fun u : Uidx => u.2.val
-          let mFlat : MarkParam Slot n :=
-            polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) capD Q_ord shiftU)
-              (globalNativeTaylorMark Q_ord capD T rowsU Prod.fst gradeU (fun _ => (b : ℝ)) (fun _ => 1) ξ H ((d : ℝ) / (b : ℝ), p)))
+            A.grade = nativeSlotGrade (n := n) (roomSourceCap n S_ord) Q_ord (fun u : Fin fs.length × Fin 3 => u.2.val) →
+            A.powers = nativeSlotPowers (J := Fin fs.length × Fin 3) (roomSourceCap n S_ord) Q_ord →
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) p.1 d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) p.1 d ⊆ site.window i,
-          let B := U.material site i mFlat p.1 d cut target window
-          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = p.1 ∧ B_outer.width = d ∧
-            B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+            B_outer.frequency =
+              ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                (roomSourceFlatMark (Module.finBasis ℝ (StressCoordinateModel n)) j₀ S_ord Q_ord site i D_Obig
+                  T H ξ fs hLen Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) p b d)
+                p.1 d cut target window).frequency ∧
+            B_outer.cutoff =
+              ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                (roomSourceFlatMark (Module.finBasis ℝ (StressCoordinateModel n)) j₀ S_ord Q_ord site i D_Obig
+                  T H ξ fs hLen Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) p b d)
+                p.1 d cut target window).cutoff ∧
             (∀ x ∈ B_outer.body, ∀ u v : E n,
               ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
                 ForcingJet m_proj obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
-                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+                  (((B_outer.width : ℝ) ^ 2 *
+                    ((B_outer.width : ℝ) / ((b : ℝ) / (1 + gap⁻¹))) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
             (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
               ForcingJet N ⟨1, one_pos⟩ univ {y}
-                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w •
+                  ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                    (roomSourceFlatMark (Module.finBasis ℝ (StressCoordinateModel n)) j₀ S_ord Q_ord site i D_Obig
+                      T H ξ fs hLen Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) p b d)
+                    p.1 d cut target window).realShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
               ForcingJet N ⟨1, one_pos⟩ univ {y}
-                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w •
+                  ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                    (roomSourceFlatMark (Module.finBasis ℝ (StressCoordinateModel n)) j₀ S_ord Q_ord site i D_Obig
+                      T H ξ fs hLen Prod.fst (fun _ => (b : ℝ)) (fun _ => 1) p b d)
+                    p.1 d cut target window).imagShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)))
     (hContTr :
       let hSpec := radialMomentBody_and_haar_spec arity
@@ -991,9 +985,9 @@ theorem room_subBall_transport_pack_of_trace
         hDeg hJet)
       (fun obs cut hobs hcut1 hCutAnn T fs hLen p hp hBallO hDegNorm basisZ hDimZ dual hDualExp hDualJet =>
         hProjPrice obs cut hobs hcut1 hCutAnn (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
-          T fs hLen p hp hBallO (hSample_j p (T.subset hp)).2.2.1 (hHXMem_j p (T.subset hp)) hDegNorm
-          basisZ hDimZ dual hDualExp hDualJet (hSample_j p (T.subset hp)) (hOrd_j p (T.subset hp))
-          (fun u₁ hu₁ v₁ hv₁ => abs_pos.mp (lt_of_lt_of_le hgap ((hUfloor_j p (T.subset hp)).2 u₁ hu₁ v₁ hv₁))))
+          T fs hLen p hp hBallO (hSample_j p (T.includes hp)).2.2.1 (hHXMem_j p (T.includes hp)) hDegNorm
+          basisZ hDimZ dual hDualExp hDualJet (hSample_j p (T.includes hp)) (hOrd_j p (T.includes hp))
+          (fun u₁ hu₁ v₁ hv₁ => abs_pos.mp (lt_of_lt_of_le hgap ((hUfloor_j p (T.includes hp)).2 u₁ hu₁ v₁ hv₁))))
   choose q_path hqSm hqBox hqSpaceDeriv hqFunit hqZero hqProj hqFreq using hSheetPack
   -- Build `raw_sub` via `room_subBall_raw_and_cone`
   let P_param (j_r : Fin R.packet.count) := NativeMarkSource 96 (cellOf j_r).d × ℝ

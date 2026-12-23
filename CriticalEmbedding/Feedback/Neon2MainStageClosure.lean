@@ -1426,8 +1426,8 @@ theorem exists_stage_twoBand_closure_pack
   have hSampEq : twoTierSampling (q := q) j₀ dual eb atlas geometry stage m₀ rawRates cost₁ extra₀ extra₁ C_P = par :=
     twoBandStageAPar_eq_twoTierSampling q j₀ dual eb atlas geometry stage dv c_exp rawRates cost₁ extra₀ extra₁ C_P
       rfl rfl rfl (by
-        change ((if (1 : Fin 2) = 0 then _ else _ : ForcingSeedRate)).loss = _
-        simp only [show (1 : Fin 2) ≠ 0 by decide, ite_false])
+        dsimp only [cost₁, twoTierBaseCost]
+        simp only [show (1 : Fin 2) ≠ 0 by decide, ↓reduceIte])
   have hRhit0 : ((2 * A_cmp * (A_cmp + 1) + 2) * (R_harm : ℝ) + Real.sqrt (n : ℝ)) *
       Real.sqrt (state.amplitude ^ blockExponent stage) * state.amplitude ^ (-par.β) ≤ R_hit := by
     have hPow : Real.sqrt (state.amplitude ^ blockExponent stage) * state.amplitude ^ (-par.β) =

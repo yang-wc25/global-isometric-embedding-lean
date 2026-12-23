@@ -673,7 +673,7 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
               (compactHessCoframe hc (H p) (ξ p) hSymm hHX (z p))
               (primaryNormalized 1 (compactHessCoframe hc (H p) (ξ p) hSymm hHX (z p)) d
                 (compactHessCoframe hc (H p) (ξ p) hSymm hHX x)) d b C₀_seg) →
-          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n S_ord Q_ord fs.length) (ℝ × P₀) n,
+          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n fs.length S_ord Q_ord) (ℝ × P₀) n,
             A.mark = globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T
               (fun (u : Fin fs.length × Fin 3) a =>
                 markedReceiverRow basis j site.slope (roomSourceG site i) «D».frame
@@ -687,11 +687,11 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z p ∧ B_outer.width = d ∧
             B_outer.frequency =
-              ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+              ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
                 (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
                 (z p) d cut target window).frequency ∧
             B_outer.cutoff =
-              ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+              ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
                 (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
                 (z p) d cut target window).cutoff ∧
             (∀ x ∈ B_outer.body, ∀ u v : E n,
@@ -702,13 +702,13 @@ theorem exists_uniform_angDim_transport_prices {n k : ℕ} {M «ι» : Type*} {S
             (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
               ForcingJet N oneWidth univ {y}
                 (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w •
-                  ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                  ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
                     (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
                     (z p) d cut target window).realShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
               ForcingJet N oneWidth univ {y}
                 (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w •
-                  ((roomSourceMenu n S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
+                  ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i
                     (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
                     (z p) d cut target window).imagShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
