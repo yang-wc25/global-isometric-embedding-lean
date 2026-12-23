@@ -463,13 +463,13 @@ theorem room_monomial_homotopy_from_taylorCoeff {n k : ℕ} {S τ Ang : Type*}
       read (H p rc.1 rc.2)
     congr 1
     rw [materialPhaseBilinear_apply]
-    simp only [Matrix.mulVec, dotProduct, EuclideanSpace.equiv_apply, EuclideanSpace.basisFun_apply]
+    simp only [Matrix.mulVec, dotProduct, EuclideanSpace.basisFun_apply]
     rw [Finset.sum_eq_single rc.1]
     · rw [Finset.sum_eq_single rc.2]
-      · simp
-      · intro j _ hj; simp [hj, Ne.symm hj]
+      · simp [EuclideanSpace.equiv]
+      · intro j _ hj; simp [EuclideanSpace.equiv, hj, Ne.symm hj]
       · intro hj; exact (hj (Finset.mem_univ rc.2)).elim
-    · intro i _ hi; simp [hi, Ne.symm hi]
+    · intro i _ hi; simp [EuclideanSpace.equiv, hi, Ne.symm hi]
     · intro hi; exact (hi (Finset.mem_univ rc.1)).elim
   have hSlotCoeffJet (u : Slot) (ri : Bool) :
       let v := (Fintype.equivFin (NativeFrozenSlot Uidx n cap Q_ord)).symm u
@@ -936,7 +936,7 @@ theorem primaryColumnJets_of_polyCutNorm (n J D₀ : ℕ) (M_H : ℝ) (hMH : 0 �
       have hTerm1 : ‖(Real.sqrt 2 : ℂ) * (pderiv l (p j)).coeff e‖ ≤
           Real.sqrt 2 * ((D₀ : ℝ) + 1) * M_fs := by
         rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg 2), coeff_pderiv, norm_mul,
-          Complex.norm_natCast]
+          show ((e l : ℂ) + 1) = ((e l + 1 : ℕ) : ℂ) by push_cast; rfl, Complex.norm_natCast]
         have hCnt : ((e l + 1 : ℕ) : ℝ) * ‖(p j).coeff (e + Finsupp.single l 1)‖ ≤ ((D₀ : ℝ) + 1) * M_fs := by
           by_cases hNz : (p j).coeff (e + Finsupp.single l 1) = 0
           · rw [hNz, norm_zero, mul_zero]; positivity
@@ -1124,9 +1124,9 @@ private lemma compactHessXi_coframe_and_whitened_bounds {n : ℕ}
             H a b * (∑ i : Fin n, (nativeBack H a i : ℂ) * (u i : ℂ)) *
               (∑ j : Fin n, (nativeBack H b j : ℂ) * (v j : ℂ)) := by
             refine Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ => ?_
+            rw [Finset.mul_sum, Finset.sum_comm]
+            refine Finset.sum_congr rfl fun j _ => ?_
             rw [Finset.mul_sum, Finset.sum_mul]
-            refine Finset.sum_congr rfl fun i _ => ?_
-            rw [Finset.mul_sum]
   have hPH'Norm : ‖primaryHessian H'‖ ≤ M_H / c_pd := by
     refine ContinuousLinearMap.opNorm_le_bound _ (div_nonneg hMH hc.le) fun u => ?_
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -1491,12 +1491,11 @@ theorem exists_room_sourceProjection_price
               ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
                 ((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
                   ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z) ≠ 0),
-          let hPos : (phaseImaginaryWeight (H p)).PosDef := compactHessXi_posDef hc hSymm hHX
           let rowsZ := materialKernelRows «D» (z p) basisZ
           let L_z : Matrix (Fin 2) κ ℂ := fun r a =>
             (actualLeftCoordinates («D».row (z p)) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)
           let T_z := physicalStressArrays «D».stress «G» rowsZ (ξ p)
-          let W_z := physicalCoframe (H p) hSymm hPos
+          let W_z := physicalCoframe (H p) hSymm (compactHessXi_posDef hc hSymm hHX)
           let Tw_z := T_z.inCoframe W_z (nativeRoot (H p))
           let pair_z := nativePhysicalPair «D».stress («D».metric (z p)) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
             («D».row (z p)) (fderiv ℝ «D».row (z p)) (ξ p) b₀ l
@@ -1589,9 +1588,10 @@ theorem exists_room_sourceProjection_price
   intro site i hm hμ1 b d obs cut gap hb1 hdb hobs hcut1 hgap hCutAnn «D» hDj
     O opO hOsub hOtarget hOwin α «G» hShape hImm R₀ R_B F₀ E₁ hGeo hHess hSyn
     K Ω T H ξ fs hLen z buf weight p hp hBallO hBuf hSymm hHX hDegNorm
-    basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes hPos
+    basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes
     rowsZ L_z T_z W_z Tw_z pair_z vs hSame hSeg Ufs SlotFs rowsFs gradeFs shiftFs
     A hMark hCut hCoord hGrade hPow rowsU gradeU shiftU mFlat target window B buffer_eff
+  have hPos : (phaseImaginaryWeight (H p)).PosDef := compactHessXi_posDef hc hSymm hHX
   have hShapeO : PhysicalShapeRowSource site.slope α «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O :=
     ⟨hShape.positive, fun y hy => hShape.regular y (hOsub hy), fun y hy => hShape.floor y (hOsub hy)⟩
   -- 1. Construct the exact forward outer wave `B_outer : FixedGaussianMaterial site`
