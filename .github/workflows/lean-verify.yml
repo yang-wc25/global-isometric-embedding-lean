@@ -45,7 +45,6 @@ permissions:
 jobs:
   route:
     if: >-
-      github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issues' && github.event.issue.number == 217 &&
        github.event.sender.id == github.event.repository.owner.id &&
        contains(github.event.issue.body, '/lean-final ')) ||
@@ -66,23 +65,11 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Route request
+      - name: Route issue request
         id: decide
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          REQUEST_COMMIT: ${{ inputs.commit }}
-          REQUEST_TARGETS: ${{ inputs.targets }}
-          REQUEST_AXIOMS: ${{ inputs.axioms }}
-          ALLOW_TOP: ${{ inputs.allow_top }}
-          COMMENT_ID: ${{ inputs.comment_id }}
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python3 scripts/gh_lean_worker.py route --mode dispatch --spec-out /tmp/spec.json \
-              --commit "$REQUEST_COMMIT" --targets "$REQUEST_TARGETS" \
-              --axioms "$REQUEST_AXIOMS" --allow-top "$ALLOW_TOP" --comment-id "$COMMENT_ID"
-          else
-            python3 scripts/gh_lean_worker.py route --mode comment --spec-out /tmp/spec.json
-          fi
+        run: python3 scripts/gh_lean_worker.py route --mode comment --spec-out /tmp/spec.json
       - name: Upload spec
         if: steps.decide.outputs.run == 'true'
         uses: actions/upload-artifact@v4
@@ -93,19 +80,52 @@ jobs:
 
   verify:
     needs: route
-    if: needs.route.outputs.run == 'true'
+    if: >-
+      !cancelled() &&
+      ((github.event_name == 'workflow_dispatch' && needs.route.result == 'skipped') ||
+       (needs.route.result == 'success' && needs.route.outputs.run == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: ${{ github.event_name == 'issues' && 240 || (github.event_name == 'workflow_dispatch' && inputs.extended && 175) || 55 }}
     steps:
-      - name: Free runner disk space (~25 GB)
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/share/swift || true
-          df -h /
-
       - name: Checkout main (for scripts and lake config)
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
+
+      - name: Validate the dispatch on this runner
+        id: direct
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUEST_COMMIT: ${{ inputs.commit }}
+          REQUEST_TARGETS: ${{ inputs.targets }}
+          REQUEST_AXIOMS: ${{ inputs.axioms }}
+          ALLOW_TOP: ${{ inputs.allow_top }}
+          COMMENT_ID: ${{ inputs.comment_id }}
+        run: |
+          python3 scripts/gh_lean_worker.py route --mode dispatch --spec-out /tmp/spec.json \
+            --commit "$REQUEST_COMMIT" --targets "$REQUEST_TARGETS" \
+            --axioms "$REQUEST_AXIOMS" --allow-top "$ALLOW_TOP" --comment-id "$COMMENT_ID"
+          grep -qx 'run=true' "$GITHUB_OUTPUT"
+
+      - name: Preserve the dispatch specification for coordination
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-spec-${{ github.run_id }}
+          path: /tmp/spec.json
+          retention-days: 1
+
+      - name: Check runner disk before restoring Lean caches
+        run: |
+          free_kib=$(df -Pk "$GITHUB_WORKSPACE" | awk 'NR==2 {print $4}')
+          echo "NEON free_kib=$free_kib"
+          if [[ "$GITHUB_EVENT_NAME" != issues && "$free_kib" =~ ^[0-9]+$ ]] && (( free_kib >= 45 * 1024 * 1024 )); then
+            echo "NEON disk check passed"
+          else
+            sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/local/.ghcup /usr/share/swift || true
+            df -h /
+          fi
 
       - name: Bind-mount workspace at /content/repo for Colab-compatible Lake traces
         run: |
@@ -115,6 +135,7 @@ jobs:
           ls -la /content/repo/lakefile.lean
 
       - name: Download build spec
+        if: github.event_name != 'workflow_dispatch'
         uses: actions/download-artifact@v4
         with:
           name: build-spec-${{ github.run_id }}
@@ -198,7 +219,7 @@ jobs:
           GH_BUDGET_SEC: ${{ github.event_name == 'issues' && '12600' || (github.event_name == 'workflow_dispatch' && inputs.extended && '9600') || '2700' }}
         working-directory: /content/repo
         run: |
-          SHA="${{ needs.route.outputs.commit_sha }}"
+          SHA="${{ steps.direct.outputs.commit_sha || needs.route.outputs.commit_sha }}"
           git fetch --depth=1 origin "$SHA" || git fetch origin "+refs/heads/*:refs/remotes/origin/*" "+refs/pull/*/head:refs/remotes/origin/pr/*"
           if [ "$NEON_CACHE" = true ]; then
             python3 scripts/neon_restore.py || echo "::warning::Neon cache unavailable; running the native build"
