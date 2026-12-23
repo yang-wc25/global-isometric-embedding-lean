@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+import CriticalEmbedding.Coefficients.NativeVisibleRadialMomentGrids
 
 /-!
 # Two-Partition Band-0 ⊕ Band-1 Joint LLL Packet Selection (`Neon2TwoPartitionJointLLL`)

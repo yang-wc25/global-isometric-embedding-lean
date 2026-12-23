@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
+import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
 import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
 import CriticalEmbedding.Coefficients.NativePlacedSpatialTables

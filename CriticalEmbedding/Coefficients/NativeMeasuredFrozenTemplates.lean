@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMaterialNominalShell
 import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
 import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
 import CriticalEmbedding.Coefficients.NativePlacedSpatialTables
@@ -6,8 +7,6 @@ import CriticalEmbedding.Coefficients.NativeRealizedRowPart
 import CriticalEmbedding.Feedback.MeanStressExt
 import CriticalEmbedding.Feedback.NormalPriceRows
 import CriticalEmbedding.Coefficients.NativeSmoothedPolarTarget
-import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
-import CriticalEmbedding.Coefficients.NativeOriginalMaterialSpectralRoom
 import CriticalEmbedding.Endpoint.PhysicalAngularSpatialQuadrature
 import CriticalEmbedding.Endpoint.FixedMomentPrimary
 import CriticalEmbedding.Endpoint.MeanModeAssembly

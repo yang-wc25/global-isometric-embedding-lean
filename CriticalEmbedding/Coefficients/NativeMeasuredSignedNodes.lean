@@ -1,3 +1,7 @@
+import CriticalEmbedding.Coefficients.NativeMaterialEnergyTransport
+import CriticalEmbedding.Coefficients.NativePurchasedPolarCore
+import CriticalEmbedding.Coefficients.NativePurchasedCurvatureWidths
+import CriticalEmbedding.Coefficients.NativePreferredGaussianProgram
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
 
 /-! Modular slice `NativeMeasuredSignedNodes` extracted from `NativeMeasuredSmoothedShape.lean`. -/

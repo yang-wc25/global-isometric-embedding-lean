@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Feedback.Neon2TwoPartitionJointStrata
 
 noncomputable section

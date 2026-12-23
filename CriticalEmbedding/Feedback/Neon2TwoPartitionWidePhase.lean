@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
+import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
 
 /-!
 # Two-Partition Band-0 ⊕ Band-1 Carrier & Four-Stage Integration Bridge (`Neon2TwoPartitionCarrierIntegration`)
@@ -114,7 +114,6 @@ open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmon
 open CriticalEmbedding.Installation.MasterSeparationWindow
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup

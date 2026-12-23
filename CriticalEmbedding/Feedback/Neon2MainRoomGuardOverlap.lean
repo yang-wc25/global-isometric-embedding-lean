@@ -1,5 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeChargedGridMeanAndCount
 import CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
-import CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 /-!
 # Small-Radius Room Partition, Guard Overlap & Transport-Cover Enlargement (`Neon2MainRoomGuardOverlap`)
@@ -50,7 +50,6 @@ open CriticalEmbedding.Installation.NativeAccelerationJets
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2MainTransportBandSolver
-open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
