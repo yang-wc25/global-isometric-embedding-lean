@@ -61,6 +61,7 @@ open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2LeftRightPhases
@@ -95,7 +96,7 @@ local notation "Weight" => MixedPhysicalWeight Reg n M
 
 /-- Pure Stage-A pointwise occupancy count coefficient for `solve_singleBand_transport_primary_and_mean`. -/
 def transportOccCountCoeff (M : Type uM) (L : Type uL)
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     (sheets slots : ℕ) : ℝ≥0 :=
   ⟨((materialClusterRoomPriceAt (n := n) M L 1 * sheets * slots : ℕ) : ℝ) *
       (4 * Real.sqrt (n : ℝ) + 5) ^ n,
@@ -515,7 +516,9 @@ theorem transport_stage0_roomPaletteBound
     linarith only [h1, h2]
   let halo0 := Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
     A_cmp * (2 * Real.sqrt (n : ℝ) * (coarse : ℝ))
-  have hHalo0NN : 0 ≤ halo0 := by dsimp only [halo0]; positivity
+  have hHalo0NN : 0 ≤ halo0 := by
+    have hc : 0 < (coarse : ℝ) := coarse.property
+    dsimp only [halo0]; positivity
   have hHalo0Le : halo0 ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
       A_cmp * ((2 * A_cmp * (A_cmp + 1) + 2) *
         ((twoBandHarmCoeff n A_cmp : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β))) := by
@@ -541,7 +544,8 @@ theorem transport_stage0_roomPaletteBound
     sheetBound coarse step₀ hStep₀ atoms angleBound coverU centerU φ hInj hSrc hCtr hA hRhLeW
     (chartAnchorOrigin site x) halo0 hHalo0NN hHalo0Le, ?_⟩
   intro c hx
-  rw [hpal c, hmask c] at hx ⊢
+  rw [hmask c] at hx
+  rw [hpal c, hmask c]
   exact enlarged_stage0_palette_subset_neighbors site hA hcmp hcarry gridOrigin coarse hδ0
     coverU centerU hbodyTargetU hbodyWinU hbodyBallU hx
 
@@ -620,7 +624,9 @@ theorem transport_stage1_roomPaletteBound
     A_cmp * ((2 * A_cmp + 2) * R_eff)
   have hR_effNN : 0 ≤ R_eff :=
     mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le _)
-  have hHalo1NN : 0 ≤ halo1 := by dsimp only [halo1]; positivity
+  have hHalo1NN : 0 ≤ halo1 := by
+    have hc : 0 < (coarse : ℝ) := coarse.property
+    dsimp only [halo1]; positivity
   have hHalo1Le : halo1 ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
       A_cmp * ((2 * A_cmp * (A_cmp + 1) + 2) * R_eff) := by
     have hc : 2 * A_cmp + 2 ≤ 2 * A_cmp * (A_cmp + 1) + 2 := by nlinarith only [hA]
@@ -633,7 +639,8 @@ theorem transport_stage1_roomPaletteBound
     sheetBound coarse step₀ hStep₀ atoms angleBound coverU centerU φ hInj hSrc hCtr hA hRhLeW
     (chartAnchorOrigin site x) halo1 hHalo1NN hHalo1Le, ?_⟩
   intro c hx
-  rw [hpal c, hmask c] at hx ⊢
+  rw [hmask c] at hx
+  rw [hpal c, hmask c]
   exact enlarged_stage1_palette_subset_neighbors site hA hcmp hcarry gridOrigin coarse orig cellIdx
     (twoBandHarmCoeff n A_cmp : ℝ) par.β hSqLeRh par.beta_pos.le hδ1
     coverU centerU hbodyTargetU hbodyWinU hbodyBallU hYcar c hx
@@ -763,6 +770,7 @@ theorem transport_stage2_roomPaletteBound
   let haloP := Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / site.amplitude ^ par.β)) +
     A_cmp * ((2 * A_cmp + 2) * Real.sqrt (n : ℝ) * (coarse : ℝ))
   have hHaloUNN : 0 ≤ haloU := by
+    have hc : 0 < (coarse : ℝ) := coarse.property
     have h1 : 0 ≤ R_eff := mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le _)
     dsimp only [haloU]; positivity
   refine roomPaletteBound_of_union G₂ coverXP _ _ _ _ hCsum hLU hLU fun x => ?_
@@ -778,7 +786,8 @@ theorem transport_stage2_roomPaletteBound
       bumps₁ widths₁ sheets₁ angles₁ sheetBound₁ atoms₁ angleBound₁ coverP centerP φ₁ hInj₁ hSrcP hCtrP
       hA (chartAnchorOrigin site x), ?_⟩
   intro c hx
-  rw [hpal c, hmask c] at hx ⊢
+  rw [hmask c] at hx
+  rw [hpal c, hmask c]
   exact enlarged_stage2_palette_subset_neighbors site hA hcmp hcarry gridOrigin coarse orig cellIdx
     (twoBandHarmCoeff n A_cmp : ℝ) par.β hSqLeRh par.beta_pos.le hδ2
     coverU coverP centerU hbodyTargetU hbodyWinU hbodyBallU centerP hbodyTargetP hbodyWinP hbodyBallP
@@ -855,7 +864,9 @@ theorem transport_nativeGridPalette_band0_card_le
     linarith only [h1, h2]
   let halo := Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
     A_cmp * ((2 * A_cmp + 2) * Real.sqrt (n : ℝ) * (coarse : ℝ))
-  have hHaloNN : 0 ≤ halo := by dsimp only [halo]; positivity
+  have hHaloNN : 0 ≤ halo := by
+    have hc : 0 < (coarse : ℝ) := coarse.property
+    dsimp only [halo]; positivity
   have hHaloLe : halo ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
       A_cmp * ((2 * A_cmp * (A_cmp + 1) + 2) *
         ((twoBandHarmCoeff n A_cmp : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β))) := by

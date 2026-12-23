@@ -633,9 +633,9 @@ theorem exists_stage_twoBand_closure_pack
         let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
+                (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
+                (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ radius / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (radius / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + radius / 2),
@@ -658,9 +658,9 @@ theorem exists_stage_twoBand_closure_pack
           let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
           let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
             (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                  (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
+                  (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
                  outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                  (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
+                  (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
           ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
             ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ radius / 2 →
               (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
@@ -681,9 +681,9 @@ theorem exists_stage_twoBand_closure_pack
         let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
+                (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
+                (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
         (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w, dist w (nominal z_anc.val) ≤ radius / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (radius / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + radius / 2),
@@ -708,9 +708,9 @@ theorem exists_stage_twoBand_closure_pack
           let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
           let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
             (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                  (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
+                  (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q,
                  outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                  (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
+                  (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart i) (registeredMaterialTensor n) w.1)) q))
           ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
             ∀ w, dist w (nominal z_anc.val) ≤ radius / 2 →
               (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
@@ -867,9 +867,9 @@ theorem exists_stage_twoBand_closure_pack
         let Out := E q
         let nominal := fun q' : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q', (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart o) j₀ w.1)) q',
+                (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart o) j₀ w.1)) q',
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-                (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart o) j₀ w.1)) q'))
+                (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2) (chart o) j₀ w.1)) q'))
         (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w', dist w' (nominal z_anc.val) ≤ radius / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (radius / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α' ∈ Icc (1 : ℝ) (1 + radius / 2),

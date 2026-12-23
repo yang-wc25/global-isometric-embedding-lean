@@ -217,9 +217,9 @@ theorem elect_twoBand_subBall_rules_and_carriers
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
         (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -245,9 +245,9 @@ theorem elect_twoBand_subBall_rules_and_carriers
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
             (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
@@ -270,9 +270,9 @@ theorem elect_twoBand_subBall_rules_and_carriers
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ r / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -296,9 +296,9 @@ theorem elect_twoBand_subBall_rules_and_carriers
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ r / 2 →
             (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,

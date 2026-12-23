@@ -268,9 +268,9 @@ theorem room_sheet_trace_cell_data
       let src := T.source k.val
       let nominal : Stem → Raw := fun q =>
         (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-              (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+              (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-              (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+              (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
       ∃ (stem : Stem) (L_s : Ang →L[ℝ] NativeMarkSource 96 cell.d) (α₀ : ℝ) (L_α : Ang →L[ℝ] ℝ),
         0 < R.packet.samplingRadius ∧ R.packet.samplingRadius ≤ r / 2 ∧
         ‖L_s‖ ≤ R.packet.samplingRadius * M_ang ∧ ‖L_α‖ ≤ R.packet.samplingRadius * M_ang ∧

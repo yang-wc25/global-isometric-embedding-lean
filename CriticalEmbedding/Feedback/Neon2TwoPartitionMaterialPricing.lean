@@ -479,7 +479,7 @@ theorem twoPartition_registered_material_moment_word_cost
     (windows : ∀ i side room, (cbk.template i side room).QuadraticWindows)
     (smoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (spatial : 2 ≤ n) :
@@ -552,7 +552,7 @@ theorem twoPartition_registered_material_moment_word_cost
         ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
           ‖B₁ - outputOrbitShape (u.2.2.1.val.shape (fun p =>
             nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-              B parameter (fun a x => (fields.2.1 a x).2) (chart u.1) j₀ (Prod.fst p))) w‖ ≤ r / 2 →
+              B spray parameter (fun a x => (fields.2.1 a x).2) (chart u.1) j₀ (Prod.fst p))) w‖ ≤ r / 2 →
           Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ (E n),
           |(nativeRegisteredPencilMatrix j₀ (registeredDual u)
             (fun l => rankQKernelGraph ((templ u).nominatedShape u.2.2.2) B₁ (rows u l)) ξ).det| ≤
@@ -696,7 +696,7 @@ theorem twoPartition_charged_mixed_test_price
     (windows : ∀ i side room, (cbk.template i side room).QuadraticWindows)
     (smoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (spatial : 2 ≤ n) :
@@ -844,7 +844,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
     (windows : ∀ i side room, (cbk.template i side room).QuadraticWindows)
     (smoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (spatial : 2 ≤ n) :
@@ -917,7 +917,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
         ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
           ‖B₁ - outputOrbitShape (u.2.2.1.val.shape (fun p =>
             nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-              B parameter (fun a x => (fields.2.1 a x).2) (chart u.1) j₀ (Prod.fst p))) w‖ ≤ r / 2 →
+              B spray parameter (fun a x => (fields.2.1 a x).2) (chart u.1) j₀ (Prod.fst p))) w‖ ≤ r / 2 →
           Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ (E n),
           |(nativeRegisteredPencilMatrix j₀ (registeredDual u)
             (fun l => rankQKernelGraph ((templ u).nominatedShape u.2.2.2) B₁ (rows u l)) ξ).det| ≤
@@ -1071,7 +1071,7 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
     (windows : ∀ i side room, (cbk.template i side room).QuadraticWindows)
     (smoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (spatial : 2 ≤ n) :
