@@ -868,7 +868,7 @@ theorem solve_singleBand_transport_primary_and_mean
       rw [hHermEq]
       have hCoe : Φ_cut_tot.val = ∑ i : R_idx, Φ_cut_room i := by
         dsimp only [Φ_cut_tot, Φ_cut_room]
-        exact Submodule.coe_sum _ _
+        rw [Submodule.coe_sum]
       rw [hCoe]
       exact (Finset.sum_sub_distrib (s := Finset.univ) (f := Φ_cut_room) (g := H_room)).symm
     rw [hSumDiff]

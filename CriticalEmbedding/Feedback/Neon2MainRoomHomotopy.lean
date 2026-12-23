@@ -1414,7 +1414,7 @@ theorem univGrowingMenu_flat_material_eq_of_equiv {J₁ J₂ P : Type*} [Fintype
   dsimp only [GrowingPrimaryMenu.material, univGrowingMenu, growingPrimary_material]
   congr 1
 
-private lemma compactHessXi_posDef {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
+lemma compactHessXi_posDef {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
     {H : Matrix (Fin n) (Fin n) ℂ} {ξ : StrongDual ℝ (E n)}
     (hSymm : H.transpose = H)
     (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2), ξ) ∈ compactHessXi n M_H c_pd M_ξ) :
@@ -1422,17 +1422,108 @@ private lemma compactHessXi_posDef {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_p
   have hMem := compactHessXi_subset_omegaHess n hc hHX
   simpa only [omegaHess, mem_ofPred_eq, hessVecToSymMatrix_of_symm H hSymm] using hMem.1
 
-private def compactHessCoframe {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
+abbrev compactHessCoframe {n : ℕ} {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
     (H : Matrix (Fin n) (Fin n) ℂ) (ξ : StrongDual ℝ (E n))
     (hSymm : H.transpose = H)
     (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2), ξ) ∈ compactHessXi n M_H c_pd M_ξ) :
     E n ≃L[ℝ] E n :=
   physicalCoframe H hSymm (compactHessXi_posDef hc hSymm hHX)
 
-private def listGetByLen {α : Type*} (fs : List α) {m : ℕ} (hLen : fs.length = m) (u : Fin m) : α :=
+abbrev listGetByLen {α : Type*} (fs : List α) {m : ℕ} (hLen : fs.length = m) (u : Fin m) : α :=
   fs.get ⟨u.val, hLen.symm ▸ u.isLt⟩
 
 end SourceProjectionPrice
+
+abbrev roomSourceUidx (S_ord : ℕ) : Type := Fin (S_ord + 1) × Fin 3
+
+abbrev roomSourceCap (n S_ord : ℕ) : ℕ := n * (3 * S_ord + 1)
+
+abbrev roomSourceSlot (n S_ord Q_ord : ℕ) : Type :=
+  Fin (Fintype.card (NativeFrozenSlot (roomSourceUidx S_ord) n (roomSourceCap n S_ord) Q_ord))
+
+abbrev roomSourceFsSlot (n len S_ord Q_ord : ℕ) : Type :=
+  Fin (Fintype.card (NativeFrozenSlot (Fin len × Fin 3) n (roomSourceCap n S_ord) Q_ord))
+
+abbrev roomSourceMenu {n : ℕ} (S_ord Q_ord : ℕ) (M_H c_pd M_ξ M_c_box : ℝ) (hc : 0 < c_pd)
+    (χ : E n → ℝ) (compactχ : HasCompactSupport χ) (smoothχ : ContDiff ℝ ∞ χ) :=
+  univGrowingMenu (roomSourceSlot n S_ord Q_ord) n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
+    (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord)
+    1 1 M_ξ M_H c_pd M_H M_c_box hc
+
+abbrev roomSourceG {n : ℕ} {M «ι» : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι») : E n → E (criticalDim n) :=
+  (site.scale : ℝ)⁻¹ • (site.reference ∘ ((site.chart i).symm : E n → M))
+
+abbrev roomSourcePair {n k : ℕ} {M S : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {μ : ℝ}
+    («D» : NormalMeanChart S k F e μ) (z₀ : E n) (ξ₀ : StrongDual ℝ (E n))
+    (b₀ : Fin 2 → StrongDual ℝ (E n)) (l : Fin 2 → S) :=
+  nativePhysicalPair «D».stress («D».metric z₀) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    («D».row z₀) (fderiv ℝ «D».row z₀) ξ₀ b₀ l
+
+abbrev roomSourceTw {n k : ℕ} {M S «ι» κ : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [Fintype «ι»] [Fintype κ] [DecidableEq κ]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι»)
+    («D» : NormalMeanChart S k site.G (site.chart i) site.slope)
+    (H₀ : Matrix (Fin n) (Fin n) ℂ) (ξ₀ : StrongDual ℝ (E n)) (z₀ : E n)
+    (hSymm : H₀.transpose = H₀)
+    (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H₀ rc.1 rc.2), ξ₀) ∈ compactHessXi n M_H c_pd M_ξ)
+    (basisZ : Module.Basis κ ℝ («D».row z₀).ker) :=
+  (physicalStressArrays «D».stress (roomSourceG site i) (materialKernelRows «D» z₀ basisZ) ξ₀).inCoframe
+    (compactHessCoframe hc H₀ ξ₀ hSymm hHX) (nativeRoot H₀)
+
+abbrev roomSourceVs {n k : ℕ} {M S «ι» κ : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [Fintype «ι»] [Fintype κ] [DecidableEq κ]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {M_H c_pd M_ξ : ℝ} (hc : 0 < c_pd)
+    (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι»)
+    («D» : NormalMeanChart S k site.G (site.chart i) site.slope) (S_ord : ℕ)
+    (H₀ : Matrix (Fin n) (Fin n) ℂ) (ξ₀ : StrongDual ℝ (E n)) (z₀ : E n)
+    (hSymm : H₀.transpose = H₀)
+    (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H₀ rc.1 rc.2), ξ₀) ∈ compactHessXi n M_H c_pd M_ξ)
+    (basisZ : Module.Basis κ ℝ («D».row z₀).ker)
+    (b₀ : Fin 2 → StrongDual ℝ (E n)) (l : Fin 2 → S)
+    (sample : NativePhysicalSampleAt «D».stress («D».metric z₀) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+      («D».row z₀) (fderiv ℝ «D».row z₀) ξ₀ b₀ l H₀) :=
+  transportCoefficients
+    ((roomSourceTw hc site i «D» H₀ ξ₀ z₀ hSymm hHX basisZ).operators 1 (whitenedHessian H₀)
+      (compactHessCoframe hc H₀ ξ₀ hSymm hHX z₀))
+    (Complex.I • (physicalStressArrays «D».stress (roomSourceG site i)
+      (materialKernelRows «D» z₀ basisZ) ξ₀).carrier z₀)
+    (fun r a => (actualLeftCoordinates («D».row z₀) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ))
+    (nativeRightColumn b₀) 1
+    (realMatrixC (nativeRoot H₀) * (roomSourcePair «D» z₀ ξ₀ b₀ l).1) S_ord
+    (canonicalCarrierRightInverse
+      (Complex.I • (physicalStressArrays «D».stress (roomSourceG site i)
+        (materialKernelRows «D» z₀ basisZ) ξ₀).carrier z₀)
+      (fun r a => (actualLeftCoordinates («D».row z₀) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)))
+
+abbrev roomSourceFlatMark {n k : ℕ} {M S τ «ι» P₀ : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [Fintype τ]
+    [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
+    (basis : Module.Basis τ ℝ S) (j : S ≃ₗ[ℝ] SymmetricSquare (E n))
+    (S_ord Q_ord : ℕ) (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι»)
+    («D» : NormalMeanChart S k site.G (site.chart i) site.slope)
+    {K Ω : Set P₀} (T : NativeMaterialBuffer K Ω)
+    (H : P₀ → Matrix (Fin n) (Fin n) ℂ) (ξ : P₀ → StrongDual ℝ (E n))
+    (fs : List (P₀ → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
+    (z : P₀ → E n) (buf weight : P₀ → ℝ) (p : P₀) (b d : Pos) :
+    MarkParam (roomSourceSlot n S_ord Q_ord) n :=
+  polynomialMarkToParam (flattenPolynomialMark
+    (nativeSlotGrade (n := n) (roomSourceCap n S_ord) Q_ord (fun u : roomSourceUidx S_ord => u.2.val))
+    (globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T
+      (fun (u : roomSourceUidx S_ord) a =>
+        markedReceiverRow basis j site.slope (roomSourceG site i) «D».frame
+          (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (listGetByLen fs hLen u.1) (3 * S_ord) a u.2)
+      z (fun u : roomSourceUidx S_ord => S_ord - u.1.val) buf weight ξ H ((d : ℝ) / (b : ℝ), p)))
 
 /-- **Pure Stage-A Zero-`H₂` Outer-Wave `sourceProjection` & Envelope-Difference Price**:
 Delivers ONE pure Stage-A constant `E_str : ℝ≥0` (ZERO `H₀`, ZERO `H₂`!), ONE Stage-A cutoff
@@ -1445,7 +1536,7 @@ exact forward outer wave `B_outer : FixedGaussianMaterial site` with the **EXACT
    for EVERY `N ≤ Q_ord`, `P_mom : ℕ`, and `y : E n`! -/
 theorem exists_room_sourceProjection_price
     {n k : ℕ} {M S τ «ι» P₀ κ : Type*}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [Fintype τ] [Fintype «ι»] [Fintype κ] [DecidableEq κ]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup P₀] [NormedSpace ℝ P₀] [FiniteDimensional ℝ P₀]
@@ -1458,12 +1549,6 @@ theorem exists_room_sourceProjection_price
     (hcG : 0 < cG) (hG₀ : 0 ≤ G₀) (hH₀ : 0 ≤ H₀) (hEsyn : 0 ≤ E_syn)
     (hC₀ : 0 ≤ C₀_seg) (hP₁ : 0 ≤ P₁_dual)
     (M_c_box : ℝ) :
-    let D₀ := 3 * S_ord
-    let capD := n * (D₀ + 1)
-    let Uidx := Fin (S_ord + 1) × Fin 3
-    let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n capD Q_ord))
-    let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-      (nativeSlotPowers (J := Uidx) capD Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc
     ∃ (E_str : ℝ≥0) (R_pad : ℝ) (C_env : ℕ → ℕ → ℝ),
       0 < R_pad ∧ (∀ N ≤ Q_ord, ∀ P_mom : ℕ, 0 ≤ C_env N P_mom) ∧
       ∀ (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) (i : «ι») (hm : 0 < site.slope) (hμ1 : site.slope ≤ 1)
@@ -1473,14 +1558,14 @@ theorem exists_room_sourceProjection_price
         («D» : NormalMeanChart S k site.G (site.chart i) site.slope) (hDj : «D».stress = j)
         (O : Set (E n)) (opO : IsOpen O) (hOsub : O ⊆ «D».domain) (hOtarget : O ⊆ (site.chart i).target)
         (hOwin : (site.chart i).symm '' O ⊆ site.window i) (α : ℝ),
-        let «G» := (site.scale : ℝ)⁻¹ • (site.reference ∘ ((site.chart i).symm : E n → M))
-        PhysicalShapeRowSource site.slope α «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain →
-        (∀ y ∈ «D».domain, Function.Injective (fderiv ℝ «G» y)) →
+        PhysicalShapeRowSource site.slope α (roomSourceG site i) «D».frame
+          (fun _ => ContinuousLinearMap.id ℝ (E k)) «D».domain →
+        (∀ y ∈ «D».domain, Function.Injective (fderiv ℝ (roomSourceG site i) y)) →
         ∀ R₀ R_B F₀ E₁ : ℝ,
-          PhysicalSourceRowGeometry j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-            O O b b (Q_ord + 1) cG G₀ R₀ R_B F₀ E₁ →
-        ForcingJet (Q_ord + 1) b O O (ShapeResponse.rawHessian «G») H₀ →
-        ForcingJet (Q_ord + 1) b O O (normalSynthesisMap j site.slope «G» «D».frame
+          PhysicalSourceRowGeometry j site.slope (roomSourceG site i) «D».frame
+            (fun _ => ContinuousLinearMap.id ℝ (E k)) O O b b (Q_ord + 1) cG G₀ R₀ R_B F₀ E₁ →
+        ForcingJet (Q_ord + 1) b O O (ShapeResponse.rawHessian (roomSourceG site i)) H₀ →
+        ForcingJet (Q_ord + 1) b O O (normalSynthesisMap j site.slope (roomSourceG site i) «D».frame
           (fun _ => ContinuousLinearMap.id ℝ (E k))) E_syn →
         ∀ (K Ω : Set P₀) (T : NativeMaterialBuffer K Ω)
           (H : P₀ → Matrix (Fin n) (Fin n) ℂ) (ξ : P₀ → StrongDual ℝ (E n))
@@ -1490,8 +1575,8 @@ theorem exists_room_sourceProjection_price
           (hSymm : (H p).transpose = H p) →
           (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H p rc.1 rc.2), ξ p) ∈ compactHessXi n M_H c_pd M_ξ) →
           (∀ u : Fin fs.length, ∀ l : Fin n,
-            ((fs.get u p) l).totalDegree ≤ D₀ ∧
-            polyCutNorm D₀ ((fs.get u p) l) ≤ C_hist * (1 + gap⁻¹) ^ S_ord) →
+            ((fs.get u p) l).totalDegree ≤ 3 * S_ord ∧
+            polyCutNorm (3 * S_ord) ((fs.get u p) l) ≤ C_hist * (1 + gap⁻¹) ^ S_ord) →
           ∀ (basisZ : Module.Basis κ ℝ («D».row (z p)).ker)
             (hDim : Module.finrank ℝ («D».row (z p)).ker = n)
             (dual : κ → E n → StrongDual ℝ S)
@@ -1503,67 +1588,67 @@ theorem exists_room_sourceProjection_price
             (sample : NativePhysicalSampleAt «D».stress («D».metric (z p)) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
               («D».row (z p)) (fderiv ℝ «D».row (z p)) (ξ p) b₀ l (H p))
             (ordinary : Module.finrank ℝ (mixedStressPencil «D».stress («D».row (z p)) (ξ p)).ker = 2)
-            (hRes :
-              let pair := nativePhysicalPair «D».stress («D».metric (z p)) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-                («D».row (z p)) (fderiv ℝ «D».row (z p)) (ξ p) b₀ l
-              let Z := sqrtWeightedColumns (phaseImaginaryWeight (H p)) pair.1
-              ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
-                ((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
-                  ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z) ≠ 0),
-          let rowsZ := materialKernelRows «D» (z p) basisZ
-          let L_z : Matrix (Fin 2) κ ℂ := fun r a =>
-            (actualLeftCoordinates («D».row (z p)) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)
-          let T_z := physicalStressArrays «D».stress «G» rowsZ (ξ p)
-          let W_z := compactHessCoframe hc (H p) (ξ p) hSymm hHX
-          let Tw_z := T_z.inCoframe W_z (nativeRoot (H p))
-          let pair_z := nativePhysicalPair «D».stress («D».metric (z p)) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-            («D».row (z p)) (fderiv ℝ «D».row (z p)) (ξ p) b₀ l
-          let vs := transportCoefficients (Tw_z.operators 1 (whitenedHessian (H p)) (W_z (z p)))
-            (Complex.I • T_z.carrier (z p)) L_z (nativeRightColumn b₀) 1
-            (realMatrixC (nativeRoot (H p)) * pair_z.1) S_ord
-            (canonicalCarrierRightInverse (Complex.I • T_z.carrier (z p)) L_z)
-          fs.map (fun f => f p) = normalizeHistory (buf p : ℂ) vs →
-          (∀ x ∈ O, Tw_z.Segment m S_ord 1 (W_z (z p)) (primaryNormalized 1 (W_z (z p)) d (W_z x)) d b C₀_seg) →
-          let Ufs := Fin fs.length × Fin 3
-          let SlotFs := Fin (Fintype.card (NativeFrozenSlot Ufs n capD Q_ord))
-          let rowsFs := fun (u : Ufs) a =>
-            markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-              H ξ (fs.get u.1) D₀ a u.2
-          let gradeFs := fun u : Ufs => positiveGrade fs u.1
-          let shiftFs := fun u : Ufs => u.2.val
-          ∀ A : GrowingPrimaryMenu SlotFs (ℝ × P₀) n,
-            A.mark = globalNativeTaylorMark Q_ord capD T rowsFs z gradeFs buf weight ξ H →
+            (hRes : ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
+              ((u : ℝ) + 1) * spectralPlus
+                  (gramCross (sqrtWeightedColumns (phaseImaginaryWeight (H p)) (roomSourcePair «D» (z p) (ξ p) b₀ l).1))
+                  (gramDet (sqrtWeightedColumns (phaseImaginaryWeight (H p)) (roomSourcePair «D» (z p) (ξ p) b₀ l).1)) +
+                ((v : ℝ) + 1) * spectralMinus
+                  (gramCross (sqrtWeightedColumns (phaseImaginaryWeight (H p)) (roomSourcePair «D» (z p) (ξ p) b₀ l).1))
+                  (gramDet (sqrtWeightedColumns (phaseImaginaryWeight (H p)) (roomSourcePair «D» (z p) (ξ p) b₀ l).1)) ≠ 0),
+          fs.map (fun f => f p) =
+            normalizeHistory (buf p : ℂ) (roomSourceVs hc site i «D» S_ord (H p) (ξ p) (z p) hSymm hHX basisZ b₀ l sample) →
+          (∀ x ∈ O, (roomSourceTw hc site i «D» (H p) (ξ p) (z p) hSymm hHX basisZ).Segment m S_ord 1
+            (compactHessCoframe hc (H p) (ξ p) hSymm hHX (z p))
+            (primaryNormalized 1 (compactHessCoframe hc (H p) (ξ p) hSymm hHX (z p)) d
+              (compactHessCoframe hc (H p) (ξ p) hSymm hHX x)) d b C₀_seg) →
+          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n fs.length S_ord Q_ord) (ℝ × P₀) n,
+            A.mark = globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T
+              (fun (u : Fin fs.length × Fin 3) a =>
+                markedReceiverRow basis j site.slope (roomSourceG site i) «D».frame
+                  (fun _ => ContinuousLinearMap.id ℝ (E k)) H ξ (fs.get u.1) (3 * S_ord) a u.2)
+              z (fun u : Fin fs.length × Fin 3 => positiveGrade fs u.1) buf weight ξ H →
             A.cutoff = χ → A.coordinate = frozenCoordinate →
-            A.grade = nativeSlotGrade (n := n) capD Q_ord shiftFs →
-            A.powers = nativeSlotPowers (J := Ufs) capD Q_ord →
-          let rowsU := fun (u : Uidx) a =>
-            markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
-              H ξ (listGetByLen fs hLen u.1) D₀ a u.2
-          let gradeU := fun u : Uidx => S_ord - u.1.val
-          let shiftU := fun u : Uidx => u.2.val
-          let mFlat : MarkParam Slot n :=
-            polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) capD Q_ord shiftU)
-              (globalNativeTaylorMark Q_ord capD T rowsU z gradeU buf weight ξ H ((d : ℝ) / (b : ℝ), p)))
+            A.grade = nativeSlotGrade (n := n) (roomSourceCap n S_ord) Q_ord (fun u : Fin fs.length × Fin 3 => u.2.val) →
+            A.powers = nativeSlotPowers (J := Fin fs.length × Fin 3) (roomSourceCap n S_ord) Q_ord →
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) (z p) d ⊆ site.window i,
-          let B := U.material site i mFlat (z p) d cut target window
-          let buffer_eff : ℝ := (b : ℝ) / (1 + gap⁻¹)
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z p ∧ B_outer.width = d ∧
-            B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
+            B_outer.frequency =
+              ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material
+                site i (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                (z p) d cut target window).frequency ∧
+            B_outer.cutoff =
+              ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material
+                site i (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                (z p) d cut target window).cutoff ∧
             (∀ x ∈ B_outer.body, ∀ u v : E n,
               ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
                 ForcingJet m obs V {x} (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
-                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / buffer_eff) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+                  (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / ((b : ℝ) / (1 + gap⁻¹))) ^ S_ord) *
+                    ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
             (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
               ForcingJet N ⟨1, one_pos⟩ univ {y}
-                (fun w => GaussianPrimary.envelope w • B_outer.realShape w - GaussianPrimary.envelope w • B.realShape w)
+                (fun w => GaussianPrimary.envelope w • B_outer.realShape w -
+                  GaussianPrimary.envelope w •
+                    ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material
+                      site i (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                      (z p) d cut target window).realShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
               ForcingJet N ⟨1, one_pos⟩ univ {y}
-                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
+                (fun w => GaussianPrimary.envelope w • B_outer.imagShape w -
+                  GaussianPrimary.envelope w •
+                    ((roomSourceMenu S_ord Q_ord M_H c_pd M_ξ M_c_box hc χ compactχ smoothχ).material
+                      site i (roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d)
+                      (z p) d cut target window).imagShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)) := by
   classical
-  intro D₀ capD Uidx Slot U
+  let D₀ := 3 * S_ord
+  let capD := n * (D₀ + 1)
+  let Uidx := Fin (S_ord + 1) × Fin 3
+  let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n capD Q_ord))
+  let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
+    (nativeSlotPowers (J := Uidx) capD Q_ord) 1 1 M_ξ M_H c_pd M_H M_c_box hc
   obtain ⟨R_pad, hRpadPos, η₁, η₂, hη₁Sm, _, hη₂Sm, hη₂Comp, hChiBall, hη₁Ball, hη₁Tsupp, hη₂One, hη₂Tsupp⟩ :=
     exists_stageA_double_pad_cutoff χ compactχ
   choose C_env_fin hCenvFin0 hEnvSpec using fun (N : Fin (Q_ord + 1)) (P_mom : ℕ) =>
@@ -1605,11 +1690,34 @@ theorem exists_room_sourceProjection_price
   have hPrev0 : 0 ≤ prev₀ := by dsimp only [prev₀, C_sym]; positivity
   refine ⟨⟨prev₀, hPrev0⟩, R_pad, C_env, hRpadPos, hCenv0, ?_⟩
   intro site i hm hμ1 b d obs cut gap hb1 hdb hobs hcut1 hgap hCutAnn «D» hDj
-    O opO hOsub hOtarget hOwin α «G» hShape hImm R₀ R_B F₀ E₁ hGeo hHess hSyn
+    O opO hOsub hOtarget hOwin α hShape hImm R₀ R_B F₀ E₁ hGeo hHess hSyn
     K Ω T H ξ fs hLen z buf weight p hp hBallO hBuf hSymm hHX hDegNorm
-    basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes
-    rowsZ L_z T_z W_z Tw_z pair_z vs hSame hSeg Ufs SlotFs rowsFs gradeFs shiftFs
-    A hMark hCut hCoord hGrade hPow rowsU gradeU shiftU mFlat target window B buffer_eff
+    basisZ hDim dual hDualExp hDualJet b₀ l sample ordinary hRes hSame hSeg
+    A hMark hCut hCoord hGrade hPow target window
+  let «G» := roomSourceG site i
+  let rowsZ := materialKernelRows «D» (z p) basisZ
+  let L_z : Matrix (Fin 2) κ ℂ := fun r a =>
+    (actualLeftCoordinates («D».row (z p)) basisZ l (fun r => (sample.2.1 r).1) r a : ℂ)
+  let T_z := physicalStressArrays «D».stress «G» rowsZ (ξ p)
+  let W_z := compactHessCoframe hc (H p) (ξ p) hSymm hHX
+  let Tw_z := T_z.inCoframe W_z (nativeRoot (H p))
+  let pair_z := roomSourcePair «D» (z p) (ξ p) b₀ l
+  let vs := roomSourceVs hc site i «D» S_ord (H p) (ξ p) (z p) hSymm hHX basisZ b₀ l sample
+  let Ufs := Fin fs.length × Fin 3
+  let SlotFs := Fin (Fintype.card (NativeFrozenSlot Ufs n capD Q_ord))
+  let rowsFs := fun (u : Ufs) a =>
+    markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
+      H ξ (fs.get u.1) D₀ a u.2
+  let gradeFs := fun u : Ufs => positiveGrade fs u.1
+  let shiftFs := fun u : Ufs => u.2.val
+  let rowsU := fun (u : Uidx) a =>
+    markedReceiverRow basis j site.slope «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k))
+      H ξ (listGetByLen fs hLen u.1) D₀ a u.2
+  let gradeU := fun u : Uidx => S_ord - u.1.val
+  let shiftU := fun u : Uidx => u.2.val
+  let mFlat : MarkParam Slot n := roomSourceFlatMark basis j S_ord Q_ord site i «D» T H ξ fs hLen z buf weight p b d
+  let B := U.material site i mFlat (z p) d cut target window
+  let buffer_eff : ℝ := (b : ℝ) / (1 + gap⁻¹)
   have hPos : (phaseImaginaryWeight (H p)).PosDef := compactHessXi_posDef hc hSymm hHX
   have hShapeO : PhysicalShapeRowSource site.slope α «G» «D».frame (fun _ => ContinuousLinearMap.id ℝ (E k)) O :=
     ⟨hShape.positive, fun y hy => hShape.regular y (hOsub hy), fun y hy => hShape.floor y (hOsub hy)⟩
