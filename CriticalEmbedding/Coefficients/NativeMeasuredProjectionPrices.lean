@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
 import CriticalEmbedding.Coefficients.NativeMeasuredNormalFrames
 
 /-! Modular slice `NativeMeasuredProjectionPrices` extracted from `NativeMeasuredSmoothedShape.lean`. -/
@@ -5,10 +6,11 @@ import CriticalEmbedding.Coefficients.NativeMeasuredNormalFrames
 noncomputable section
 
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
@@ -40,16 +42,57 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 open CategoryTheory MeasureTheory NativeStress
 open scoped Manifold MeasureTheory
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies
   Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+section HessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
+end HessianSpaces
+attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_norm_le_of_sub_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a b : ℝ} (hxy : ‖x - y‖ ≤ a) (hy : ‖y‖ ≤ b) :
+    ‖x‖ ≤ a + b := by
+  have hx : x = (x - y) + y := by
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (sub_add_cancel (x v) (y v)).symm
+  calc ‖x‖ = ‖(x - y) + y‖ := congrArg (fun f : E →L[ℝ] F => ‖f‖) hx
+       _ ≤ ‖x - y‖ + ‖y‖ := ContinuousLinearMap.opNorm_add_le (x - y) y
+       _ ≤ a + b := add_le_add hxy hy
+
+private theorem clm_norm_le_of_dist_le_and_norm_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a b : ℝ} (hxy : _root_.Dist.dist x y ≤ a) (hy : ‖y‖ ≤ b) :
+    ‖x‖ ≤ a + b := by
+  have h1 : ‖x - y‖ ≤ a := by
+    have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+    exact hd.symm ▸ hxy
+  have hx : x = (x - y) + y := by
+    apply ContinuousLinearMap.ext
+    intro v
+    exact (sub_add_cancel (x v) (y v)).symm
+  calc ‖x‖ = ‖(x - y) + y‖ := congrArg (fun f : E →L[ℝ] F => ‖f‖) hx
+       _ ≤ ‖x - y‖ + ‖y‖ := ContinuousLinearMap.opNorm_add_le (x - y) y
+       _ ≤ a + b := add_le_add h1 hy
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -158,7 +201,7 @@ local notation "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (
 local notation "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇ place.smooth hh place.immersive place.door rooms names seeds width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors a (pull i) (w).point
 local notation "Fout" =>
   terminalInstalledMap
-    (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+    (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
       (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -176,16 +219,16 @@ local notation "Fout" =>
             doors bCount)
           pulseWidth x)))
     (Hdebit ε ratios rp rt strength)
-    (fun x => terminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    (fun x => fundedTerminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)))
-    (fun i x => terminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    (fun i x => fundedTerminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)) i)
     (nativeFundedMaterials (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw rawSmooth ε ψ
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -203,11 +246,11 @@ local notation "Fout" =>
               doors bCount)
             pulseWidth x)))
       (fun x => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-        (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+        (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
           width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
-      (paidHistoryStrength «D» χ strength (fun x =>
+      (fun i : Fin (bCount + 1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+      (fundedHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
           (referenceGraph u physicalHeight s)
@@ -229,10 +272,10 @@ local notation "Fout" =>
       (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width
       (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) (bCount + 1))
     terminalWidth αt strength
-local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
-  (carriedTerminalWindow
+local notation "funded" i:arg y:arg start:arg => jetWithNativeTangentLift
+  (receiptCarriedWindow
     (terminalFourierChartData
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -241,23 +284,23 @@ local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (pull i))
     (terminalDebitChartData (Hdebit ε ratios rp rt strength) (pull i))
     (fun y₀ => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors ((pull i) y₀)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ (pull i))
-    (fun j => paidHistoryStrength «D» χ strength (fun x =>
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) k) j ∘ (pull i))
+    (fun j => fundedHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
         (referenceGraph u physicalHeight s)
@@ -314,7 +357,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f:=f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -324,7 +367,7 @@ local notation "nominalJet" b₀:arg c:arg =>
     (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -414,7 +457,7 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
     have bound:=lower z hz (u-v)
     rw [map_sub,eq,sub_self,norm_zero] at bound
     exact (not_lt_of_ge bound) (mul_pos hα (norm_pos_iff.mpr (sub_ne_zero.mpr ne)))
-  let one:Scale:=⟨1,zero_lt_one⟩
+  let one:FiniteInstallationFamily.Scale:=⟨1,zero_lt_one⟩
   have slopes:WeightedJetBound 1 one O (fderiv ℝ f₁) B₀:=by
     refine ⟨hB,?_⟩
     intro k hk z hz
@@ -428,7 +471,7 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
     have hdG:=((smooth.contDiffAt (opened.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
     have dEq:fderiv ℝ f₁ z=(terminalWidth:ℝ)⁻¹ • fderiv ℝ G z:=by
       rw [show f₁=(fun z=>(terminalWidth:ℝ)⁻¹ • G z-off) from funext centered]
-      exact ((hdG.const_smul _).sub_const off).fderiv
+      exact ((hdG.const_smul (terminalWidth:ℝ)⁻¹).sub_const off).fderiv
     have same:firstJetNormal (fderiv ℝ f₁ z)=firstJetNormal (fderiv ℝ G z):=by
       unfold firstJetNormal
       congr 1
@@ -441,10 +484,16 @@ theorem reached_normal_projection_price (L α₀:ℝ) (hα:0<α₀) :
         refine ⟨(terminalWidth:ℝ) • u,?_⟩
         change (terminalWidth:ℝ)⁻¹ • fderiv ℝ G z ((terminalWidth:ℝ) • u)=_
         rw [map_smul,smul_smul,inv_mul_cancel₀ terminalWidth.property.ne',one_smul]
-    change (firstJetNormal (fderiv ℝ f₁ z)).starProjection=(firstJetNormal (fderiv ℝ G z)).starProjection
-    rw [same]
+        rfl
+    have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+        K₁ = K₂ → K₁.starProjection = K₂.starProjection := by
+      rintro K _ _ _ rfl
+      rfl
+    exact hproj _ _ same
   have fee (z:Model) (hz:z∈Metric.closedBall y d):‖fderiv ℝ fn z‖≤Cproj:=by
-    simpa only [fn,one,one_pow,one_mul,norm_iteratedFDeriv_one] using paid.2.2 1 le_rfl z (stay hz)
+    have h := paid.2.2 1 le_rfl z (stay hz)
+    simp only [fn,one,one_pow,one_mul,norm_iteratedFDeriv_one] at h
+    exact h
   have base:y∈Metric.closedBall y d:=Metric.mem_closedBall_self hd
   intro z hz
   rw [←agree (stay hz),←agree (stay base)]
@@ -514,7 +563,7 @@ theorem reached_relative_frame_on_flight (L α₀ Λ b:ℝ) (hα:0<α₀) (hb:0<
   obtain ⟨positive,ps,ls⟩:=(firstRelativeFrameEntry_spec n (criticalDim n) L α₀ Λ b hα hb).2
     state.amplitude z₀ state.positive state.small.le budget band
   have change:=reached_normal_projection_price (atlas:=atlas) (blocks:=blocks) (terminalWidth:=terminalWidth)
-    (width:=width) (pulseWidth:=pulseWidth) (place:=place) (doors:=doors) (core:=core) (copies:=copies)
+    (width:=width) (pulseWidth:=pulseWidth) (hh:=hh) (place:=place) (doors:=doors) (core:=core) (copies:=copies)
     (rawSmooth:=rawSmooth) L α₀ hα centers small 0 state low analytic i O opened inside y d positive.le stay
   exact relative_frame_gain_on_ball Fbar e σ y actual N l _ Λ d H positive.le hH same slope atY
     shape change ps ls
@@ -568,7 +617,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -620,7 +669,7 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
     change α₀*‖u-v‖≤‖fderiv ℝ f₁ z (u-v)‖ at bound
     rw [map_sub,eq,sub_self,norm_zero] at bound
     exact (not_lt_of_ge bound) (mul_pos hα (norm_pos_iff.mpr (sub_ne_zero.mpr ne)))
-  let one : Scale := ⟨1,zero_lt_one⟩
+  let one : FiniteInstallationFamily.Scale := ⟨1,zero_lt_one⟩
   have slopes : WeightedJetBound 1 one O (fderiv ℝ f₁) P :=
     ⟨hP,fun k hk z hz=>by simpa only [one,one_pow,one_mul] using lowJets k (by omega) z hz⟩
   have curves (k:ℕ) (hk:k≤1) (z:Model) (hz:z∈O) :
@@ -656,7 +705,12 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
           (nativeSecondFormArray G z u w) at h
       change normRow z (tensor.symm (symmetricSquareProduct Model u w)) =
         σ⁻¹ • ((physRef z).comp (id₀ z)).adjoint (nativeSecondFormArray G z u w)
-      simpa only [normRef,physRef,id₀,ContinuousLinearMap.comp_id,same] using h
+      have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+          K₁ = K₂ → K₁.starProjection = K₂.starProjection := by
+        rintro K _ _ _ rfl
+        rfl
+      have href : normRef z = physRef z := congrArg (fun P => P.comp (actual y)) (hproj _ _ same)
+      simpa only [id₀,ContinuousLinearMap.comp_id,href] using h
     exact here.eq_material (smooth.contDiffAt (opened.mem_nhds hz))
   have normalRef : ContDiffOn ℝ ∞ normRef O :=
     (smooth_normal_projector f₁ opened sf inject).clm_comp contDiffOn_const
@@ -676,14 +730,11 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have eq₀ : N.row y=normRow y := by
     simpa only [A,sub_self,map_zero,add_zero,ContinuousLinearMap.id_comp] using eq hy
   have paid : FullMetricRowJetPrice metric 1 K (normRow y) := (value.symm.trans eq₀) ▸ early
-  have distance : ‖fderiv ℝ field y-fast‖≤tol := by
-    rw [←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
   have firstAt : (one:ℝ)*‖fderiv ℝ field y‖≤tol+Kfast := by
     rw [show (one:ℝ)=1 by rfl,one_mul]
-    calc _ = ‖(fderiv ℝ field y-fast)+fast‖ := by rw [sub_add_cancel]
-         _ ≤ _ := norm_add_le _ _
-         _ ≤ _ := add_le_add distance (priced terminalWidth a (centers i) y inner).2
+    exact clm_norm_le_of_dist_le_and_norm_le
+      ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le)
+      (priced terminalWidth a (centers i) y inner).2
   have deriv := (eq.eventuallyEq_of_mem (opened.mem_nhds hy)).fderiv_eq.symm.trans jet
   have finger : WeightedJetBound 1 one ({y}:Set Model) normRow R :=
     ⟨refPrice.1,fun k hk z hz=>refPrice.2 k hk z ((Set.mem_singleton_iff.mp hz).symm ▸ hy)⟩
@@ -703,8 +754,13 @@ theorem reached_unscaled_affine_frame_price (basis₀ : Basis (Fin n) ℝ Model)
   have sameFrame : EqOn N.frame (fun z=>(normRef z).comp (A z).adjoint) O := by
     intro z hz
     rw [framesEq]
+    have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+        K₁ = K₂ → K₁.starProjection = K₂.starProjection := by
+      rintro K _ _ _ rfl
+      rfl
+    have href : physRef z = normRef z := congrArg (fun P => P.comp (actual y)) (hproj _ _ (aligned z hz).1.symm)
     change (physRef z).comp (A z).adjoint=(normRef z).comp (A z).adjoint
-    simp only [physRef,normRef,(aligned z hz).1]
+    rw [href]
   have hA : ContDiff ℝ ∞ A :=
     contDiff_const.add (l.contDiff.comp (contDiff_id.sub contDiff_const))
   let adj : (ObsOut→L[ℝ]ObsOut)≃ₗᵢ[ℝ](ObsOut→L[ℝ]ObsOut) := ContinuousLinearMap.adjoint
@@ -772,7 +828,7 @@ theorem reached_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Model)
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -823,9 +879,7 @@ theorem reached_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Model)
   have osc : ‖N.frame z-N.frame y‖≤η :=
     (lip z hz).trans ((mul_le_mul_of_nonneg_left (Metric.mem_closedBall.mp hz) hQ.le).trans fee)
   refine ⟨osc,?_,?_⟩
-  · calc _ = ‖(N.frame z-N.frame y)+N.frame y‖ := by rw [sub_add_cancel]
-         _ ≤ _ := norm_add_le _ _
-         _ ≤ _ := by linarith only [osc]
+  · linarith only [clm_norm_le_of_sub_le osc (le_rfl : ‖N.frame y‖ ≤ ‖N.frame y‖)]
   · intro v
     have close : ‖N.frame z v-N.frame y v‖≤η*‖v‖ :=
       ((N.frame z-N.frame y).le_opNorm v).trans (mul_le_mul_of_nonneg_right osc (norm_nonneg _))
@@ -865,21 +919,7 @@ def PaidMaterialGrades.fixedFlight (n : ℕ) : PaidMaterialGrades n where
     dsimp only [J]
     omega
 
-/-- The displacement test accepts the quantitative interpolation interval;
-the original two-band test remains available with its original loss. -/
-def materialWindowLoss {n stage : ℕ} (interpolation : Bool)
-    (par : PhysicalFeedbackParameters n stage) (band loss : ℝ) : Prop :=
-  if interpolation then sampledFeedbackBand true par (band-2*par.β-2*loss)
-  else loss≤2*par.η
 
-theorem materialWindowLoss.band {n stage : ℕ} {interpolation : Bool}
-    (par : PhysicalFeedbackParameters n stage) {band loss : ℝ}
-    (choice : band=blockExponent stage ∨ band=blockExponent stage+2*par.β)
-    (paid : materialWindowLoss interpolation par band loss) :
-    sampledFeedbackBand true par (band-2*par.β-2*loss) := by
-  cases interpolation with
-  | false => exact gaussian_flight_exponent par choice paid
-  | true => exact paid
 
 include hh rawSmooth in
 /-- The initial-normal receipt and the same affine frame yield the uniform
@@ -941,7 +981,7 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -1048,21 +1088,25 @@ theorem reached_mtj_frame_on_sampled_band_with_orders (grades : PaidMaterialGrad
   have same : EqOn N.frame (fun z=>(refN z).comp (A z)) O := by
     intro z hz
     rw [frameEq]
-    simp only [ref,refN,A,(aligned z hz).1]
+    have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+        K₁ = K₂ → K₁.starProjection = K₂.starProjection := by
+      rintro K _ _ _ rfl
+      rfl
+    have href : ref z = refN z := congrArg (fun P => P.comp (actual y)) (hproj _ _ (aligned z hz).1.symm)
+    change (ref z).comp (A z) = (refN z).comp (A z)
+    rw [href]
   have full := frameBudget ⟨β,bw⟩ O Z opened retain f₁ sf inject
     (fun z hz v=>(coercive z (retain hz)).2 v)
     ⟨slopes.1,fun k hk z hz=>slopes.2 k hk z (retain hz)⟩
     (actual y) U₀ cap₁ y (Metric.closedBall_subset_closedBall fits) l Λ
-    ((mul_le_of_le_one_left (norm_nonneg l) bu).trans slope)
+    ((mul_le_of_le_one_left (ContinuousLinearMap.opNorm_nonneg l) bu).trans slope)
   obtain ⟨_,centerUpper,centerLower⟩ := reached_polar_normal_frame_two_sided
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
-    (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth)
+    (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth)
     (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     (tensor:=tensor) a centers start Fbar facts.1 facts.2.1 small y initial inner σ N yN affine
   have ceiling (z:Model) (hz:z∈Z) : ‖N.frame z‖≤2 := by
-    have tri:=norm_add_le (N.frame z-N.frame y) (N.frame y)
-    rw [sub_add_cancel] at tri
-    linarith only [tri,centerUpper,(osc z hz).trans (min_le_left _ _)]
+    linarith only [clm_norm_le_of_sub_le ((osc z hz).trans (min_le_left _ _)) centerUpper]
   have high (k:ℕ) (hk:k≤J) (positive:0<k) (z:Model) (hz:z∈Z) :
       d^k*‖iteratedFDeriv ℝ k N.frame z‖≤min 1 η := by
     have h : β^k*‖iteratedFDeriv ℝ k N.frame z‖≤W := by
@@ -1153,7 +1197,7 @@ theorem reached_mtj_frame_on_sampled_band (flight : Bool := true) (basis₀ : Ba
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -1235,7 +1279,7 @@ theorem reached_mtj_frame_on_feedback_lengths (basis₀ : Basis (Fin n) ℝ Mode
         AffineMeasuredShapeChart tensor Fbar e σ y actual N →
         N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ metric:Fibre≃L[ℝ]StrongDual ℝ Fibre, FullMetricRowJetPrice metric 1 K (field y) →
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let G := Fbar ∘ (e.symm:Model→M)
@@ -1311,7 +1355,7 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric d₁ K (field y) →
       ∀ tol:ℝ,
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
@@ -1335,13 +1379,16 @@ theorem reached_normal_row_with_original_fast_price (basis₀ : Basis (Fin n) �
   have actualCost := purchase a centers start small stage state low analytic grade column v unit fit S y
     hy inner window N affine value deriv metric K early basis₀ chart tol «near»
   have hfast : ‖fast‖≤Kfast := (buy terminalWidth a (centers i) y (inner hy).1).2
-  have hK : 0≤K := (norm_nonneg _).trans early.2.2.1
+  have hK : 0≤K := (ContinuousLinearMap.opNorm_nonneg _).trans early.2.2.1
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
-  have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (norm_nonneg _) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
-  have acc := mul_le_mul_of_nonneg_right
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1))) hR
+  have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (ContinuousLinearMap.opNorm_nonneg (materialRowInsertion tensor k)) (by positivity))
+  have hcost : (tol + ‖fast‖ + R) * K ≤ (tol + Kfast + R) * K :=
+    mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
+  have acc : (1 + ((d₁ : ℝ) + 1) * ((tol + ‖fast‖ + R) * K)) * R ≤
+      (1 + ((d₁ : ℝ) + 1) * ((tol + Kfast + R) * K)) * R :=
+    mul_le_mul_of_nonneg_right
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(d₁:ℝ)+1))) hR
   refine ⟨actualCost.1.trans acc,?_⟩
   intro k hk z hz
   exact (actualCost.2 k hk z hz).trans acc
@@ -1399,7 +1446,7 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
       N.row y=field y → fderiv ℝ N.row y=fderiv ℝ field y →
       ∀ (metric:Fibre≃L[ℝ]StrongDual ℝ Fibre) (K:ℝ),FullMetricRowJetPrice metric m₁ K (field y) →
       ∀ tol:ℝ,
-      let old := originalModel₀ terminalWidth i a (centers i) y
+      let old := (originalModel₀ terminalWidth i a (centers i)) y
       let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
       _root_.Dist.dist (physicalShapeJetAt field y) (old,fast)<tol →
       let H := |αt⁻¹| * P
@@ -1407,13 +1454,13 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
         (2^m₁*(((qFrame:ℝ)*2)*Cproj)*H)
       let Rrow := (1+((m₁:ℝ)+1)*((tol+Kfast+R)*K))*R
       ‖fderiv ℝ N.row y‖≤tol+Kfast ∧ WeightedJetBound m₁ v S N.row Rrow ∧
-        (∀ t:Scale,(t:ℝ)≤v → WeightedJetBound J t S N.row Rrow ∧
+        (∀ t:FiniteInstallationFamily.Scale,(t:ℝ)≤v → WeightedJetBound J t S N.row Rrow ∧
           WeightedJetBound J t S (fderiv ℝ N.row) (Rrow/(v:ℝ)) ∧
           ∀ k≤J,∀ x∈S,(t:ℝ)^k*‖iteratedFDeriv ℝ k (fderiv ℝ N.row) x‖≤
             ((t:ℝ)/(v:ℝ))^k*(Rrow/(v:ℝ))) ∧
         ∀ d₀:ℝ,0<d₀ → Metric.closedBall y d₀⊆S∩N.domain → ∀ η:ℝ,0<η → 1≤J →
           let δloc := min d₀ (min (v:ℝ) (η*(v:ℝ)/(1+Rrow/(v:ℝ))))
-          0<δloc ∧ ∀ t:Scale,(t:ℝ)≤δloc →
+          0<δloc ∧ ∀ t:FiniteInstallationFamily.Scale,(t:ℝ)≤δloc →
             (∀ x∈Metric.closedBall y (t:ℝ),‖fderiv ℝ N.row x-fderiv ℝ N.row y‖≤η) ∧
             WeightedJetBound J t (Metric.closedBall y (t:ℝ)) (fderiv ℝ N.row) (tol+Kfast+η) := by
   intro m₁ P
@@ -1436,23 +1483,21 @@ theorem reached_normal_row_first_jet_from_state (basis₀ : Basis (Fin n) ℝ Mo
     hy inner window N affine value deriv metric K early basis₀ chart tol «near»
   simp only [level] at actualCost
   have hfast : ‖fast‖≤Kfast := (buy terminalWidth a (centers i) y (inner hy).1).2
-  have hK : 0≤K := (norm_nonneg _).trans early.2.2.1
+  have hK : 0≤K := (ContinuousLinearMap.opNorm_nonneg _).trans early.2.2.1
   have hP : 0≤P := zero_le_one.trans (le_max_right _ _)
   have hH : 0≤H := mul_nonneg (abs_nonneg _) hP
-  have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (norm_nonneg _) (by positivity))
-  have hcost := mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
-  have acc := mul_le_mul_of_nonneg_right
-    (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1))) hR
+  have hR : 0≤R := Finset.sum_nonneg (fun k _ => mul_nonneg (ContinuousLinearMap.opNorm_nonneg (materialRowInsertion tensor k)) (by positivity))
+  have hcost : (tol + ‖fast‖ + R) * K ≤ (tol + Kfast + R) * K :=
+    mul_le_mul_of_nonneg_right (add_le_add (add_le_add le_rfl hfast) le_rfl) hK
+  have acc : (1 + ((m₁ : ℝ) + 1) * ((tol + ‖fast‖ + R) * K)) * R ≤ Rrow :=
+    mul_le_mul_of_nonneg_right
+      (add_le_add le_rfl (mul_le_mul_of_nonneg_left hcost (by positivity : 0≤(m₁:ℝ)+1))) hR
   have rowPaid : WeightedJetBound m₁ v S N.row Rrow :=
     ⟨actualCost.1.trans acc,fun k hk x hx => (actualCost.2 k hk x hx).trans acc⟩
-  have drift : ‖fderiv ℝ N.row y-fast‖≤tol := by
-    rw [deriv,←dist_eq_norm]
-    exact (le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le
   have center : ‖fderiv ℝ N.row y‖≤tol+Kfast := by
-    calc
-      _ = ‖(fderiv ℝ N.row y-fast)+fast‖ := by rw [sub_add_cancel]
-      _ ≤ _ := norm_add_le _ _
-      _ ≤ _ := add_le_add drift hfast
+    rw [deriv]
+    exact clm_norm_le_of_dist_le_and_norm_le
+      ((le_max_right (_root_.Dist.dist (field y) old) _).trans «near».le) hfast
   refine ⟨center,rowPaid,?_,?_⟩
   · intro t ht
     have next := native_next_spatial_jet N.row v t J Rrow rowPaid
