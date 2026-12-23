@@ -534,7 +534,7 @@ theorem original_terminal_kernel_recovery_at
     exact (congrFun (incomingPulseMark_eq_weights data₁ graphCols graph₀ prior graphValid
       (realize_carries data₁ graphCols graph₀ radii slopes rp up graphValid gap «D».beforePulse) rp
         (graphValid).weight_abs) x).symm
-  change Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+  change Q∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
     (materialRawDecode parameter) (x,(fun i => (angle i : Real.Angle)),pulseMark x (nominalPulseRepresentative t)) at ket
   rw [phase,pulse] at ket
   have back : originalChartTensorEquiv j hx Q=u := (originalChartTensorEquiv j hx).apply_symm_apply u

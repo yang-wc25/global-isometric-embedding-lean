@@ -215,14 +215,14 @@ theorem nominalPacketShape_named_kernel (x : M) (hx : x∈(chart₀).source) (a 
     let φ : Angles := fun i => (a i:Real.Angle)
     let mark := (x,φ,pulseMark x t)
     (completeObservationMap labels (Nrm x) frame).comp (C₀ (chart₀ x,a,t)) v=0 ↔
-      (originalChartTensorEquiv j hx).symm v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code
+      (originalChartTensorEquiv j hx).symm v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f)
         materialRad baseField (materialRawDecode parameter) mark := by
   intro φ mark
   let Q := (originalChartTensorEquiv j hx).symm v
   let G := (Hold mark).toLinearMap
   let R := originalFourierResidual «D» raw z sf ds x (fun l => ((cols₀ t x) l).toLinearMap) φ
   let old := completePacketOperator labels frame G R
-  have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+  have kg : old.ker=materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
       (materialRawDecode parameter) mark := by
     rw [completePacketOperator_ker]
     exact electedSlice_ambient_kernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
@@ -262,7 +262,7 @@ theorem nominalUnitChartCore_replace_stress
   let T := (originalChartTensorEquiv j hx).symm
   have frameAt (u : M) (eq : u=x) (fr : CriticalEmbedding.E l ≃ₗᵢ[ℝ] Nrm u)
       (hn : (completeObservationMap labels _ fr).comp (C₀ (chart₀ x,a,t)) v=0) :
-      T v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code materialRad baseField
+      T v∈materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) materialRad baseField
         (materialRawDecode parameter) (x,fun i => (a i:Real.Angle),pulseMark x t) := by
     subst u
     exact (nominalPacketShape_named_kernel b «D» raw z m ρ sf θ d ds ε δ C code weight Radii
