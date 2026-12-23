@@ -60,6 +60,101 @@ universe u v
 
 /-! ## Section 2: Two-Partition Closed-Ball Phase Jets & Union-Palette `MaterialGridCarrierSource` -/
 
+section FullDomainRescaling
+
+open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Installation.FirstJetClass
+variable {n : ℕ} {M L : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [CompactSpace M] [Fintype L]
+  {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {idx : L}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ, Model)
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+
+-- The normalized derivative and second derivative on the full chart.
+private theorem transport_chart_divided_jets :
+    let e := site.chart idx
+    let F := site.reference ∘ (e.symm:Model→M)
+    let B := site.G ∘ (e.symm:Model→M)
+    ∀ z∈e.target, firstJetNormal (fderiv ℝ B z)=firstJetNormal (fderiv ℝ F z) ∧
+      ∀ u v,fderiv ℝ (fderiv ℝ B) z u v=(site.scale:ℝ)⁻¹ • fderiv ℝ (fderiv ℝ F) z u v := by
+  intro e F B
+  have atlas : e∈IsManifold.maximalAtlas IM ∞ M :=
+    nativeChart_mem_maximalAtlas (site.atlas.smoothChart idx) (site.center idx) site.scale
+  have smooth : ContDiffOn ℝ ∞ F e.target := fun y hy =>
+    (((site.smooth (e.symm y)).comp y
+      (contMDiffAt_symm_of_mem_maximalAtlas atlas hy)).contDiffAt).contDiffWithinAt
+  have diff := smooth.fderiv_of_isOpen e.open_target (m:=∞) (by simp)
+  have first : EqOn (fderiv ℝ B) (fun y=>(site.scale:ℝ)⁻¹ • fderiv ℝ F y) e.target := by
+    intro y hy
+    have hd := ((smooth.contDiffAt (e.open_target.mem_nhds hy)).differentiableAt (by simp)).hasFDerivAt
+    exact (hd.const_smul ((site.scale:ℝ)⁻¹)).fderiv
+  intro z hz
+  have hd := ((diff.contDiffAt (e.open_target.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt
+  have second : fderiv ℝ (fderiv ℝ B) z=(site.scale:ℝ)⁻¹ • fderiv ℝ (fderiv ℝ F) z :=
+    ((first.eventuallyEq_of_mem (e.open_target.mem_nhds hz)).fderiv_eq).trans
+      (hd.const_smul ((site.scale:ℝ)⁻¹)).fderiv
+  refine ⟨?_, fun u v => by
+    rw [second, ContinuousLinearMap.smul_apply, ContinuousLinearMap.smul_apply]⟩
+  unfold firstJetNormal
+  congr 1
+  rw [first hz]
+  ext w
+  constructor
+  · rintro ⟨v,rfl⟩
+    exact ⟨(site.scale:ℝ)⁻¹ • v,map_smul _ _ _⟩
+  · rintro ⟨v,rfl⟩
+    refine ⟨(site.scale:ℝ) • v,?_⟩
+    change (site.scale:ℝ)⁻¹ • (fderiv ℝ F z) ((site.scale:ℝ) • v)=_
+    rw [map_smul,smul_smul,inv_mul_cancel₀ site.scale.property.ne',one_smul]; rfl
+
+/-- Change to the divided reference map without restricting to the active
+partition collar. This keeps the original packet's full domain, row, frame,
+metric and stress, including on a wide second-band window. -/
+def wholePacketChart {S₀ : Type} [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀]
+    [FiniteDimensional ℝ S₀] {h : ℕ}
+    (N : NormalMeanChart S₀ h site.reference (site.chart idx) site.σ) : NormalMeanChart S₀ h site.G (site.chart idx) site.slope where
+  domain:=N.domain
+  openDomain:=N.openDomain
+  inside:=N.inside
+  support:=N.support
+  compact:=N.compact
+  buffered:=N.buffered
+  stress:=N.stress
+  metric:=N.metric
+  row:=N.row
+  frame:=N.frame
+  forcing:=N.forcing
+  metricSmooth:=N.metricSmooth
+  rowSmooth:=N.rowSmooth
+  frameSmooth:=N.frameSmooth
+  forcingSmooth:=N.forcingSmooth
+  positive:=N.positive
+  onto:=N.onto
+  vanishes:=N.vanishes
+  normal:=by
+    intro z hz b
+    change N.frame z b∈firstJetNormal (fderiv ℝ (site.G ∘ ((site.chart idx).symm:Model→M)) z)
+    rw [(transport_chart_divided_jets (site:=site) (idx:=idx) z (N.inside hz)).1]
+    exact N.normal z hz b
+  shape:=by
+    intro z hz u v
+    let e := site.chart idx
+    let B := site.G ∘ (e.symm:Model→M)
+    let F := site.reference ∘ (e.symm:Model→M)
+    have jets := transport_chart_divided_jets (site:=site) (idx:=idx) z (N.inside hz)
+    have hproj : ∀ (K₁ K₂ : Submodule ℝ Target) [K₁.HasOrthogonalProjection] [K₂.HasOrthogonalProjection],
+        K₁ = K₂ → ∀ w : Target, K₁.starProjection w = K₂.starProjection w := by
+      rintro K _ _ _ rfl w; rfl
+    change N.row z (N.stress.symm (symmetricSquareProduct Model u v))=
+      site.slope⁻¹ • (N.frame z).adjoint
+        ((firstJetNormal (fderiv ℝ B z)).starProjection (fderiv ℝ (fderiv ℝ B) z u v))
+    rw [N.shape z hz u v,hproj _ _ jets.1,jets.2 u v]
+    change ((site.scale:ℝ)*site.slope)⁻¹ • _=_
+    simp only [map_smul,smul_smul,_root_.mul_inv_rev]
+
+end FullDomainRescaling
+
 section TwoPartitionCarrierSource
 
 /-- **Two-Partition Closed-Ball Phase Jets**:
@@ -652,8 +747,8 @@ theorem twoPartition_grid_carrier_from_paid_rows
                   (site.chart o).symm z ∈ (site.chart (cover₁.source k)).symm '' cover₁.body k) →
           let chosenChart : Σ i : L₁, NormalMeanChart S₁ h site.G (site.chart i) site.slope :=
             Sum.elim
-              (fun a : Fin U₀.weight.count => ⟨owner₀ (room₀ a).val, E₀.collarEquation R₀ (room₀ a)⟩)
-              (fun k : Fin P.weight.count => ⟨owner₁ (room₁ k).val, E₁.collarEquation R₁ (room₁ k)⟩)
+              (fun a : Fin U₀.weight.count => ⟨owner₀ (room₀ a).val, wholePacketChart (site:=site) (R₀ (room₀ a).val).normal⟩)
+              (fun k : Fin P.weight.count => ⟨owner₁ (room₁ k).val, wholePacketChart (site:=site) (R₁ (room₁ k).val).normal⟩)
               anchor
           let ownIdx := chosenChart.1
           let N := chosenChart.2

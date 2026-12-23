@@ -662,8 +662,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     dsimp only [Δ]; rw [mul_div_cancel₀ _ Cdet.property.ne']
   let chosenChart : Σ o : L, NormalMeanChart S qFrame site.G (site.chart o) site.slope :=
     Sum.elim
-      (fun u : Fin U₀.weight.count => ⟨own₀ (room₀ u).val, E₀.collarEquation R₀ (room₀ u)⟩)
-      (fun k : Fin P₀.weight.count => ⟨own₁ (room₁ k).val, E₁.collarEquation R₁ (room₁ k)⟩)
+      (fun u : Fin U₀.weight.count => ⟨own₀ (room₀ u).val, wholePacketChart (site:=site) (R₀ (room₀ u).val).normal⟩)
+      (fun k : Fin P₀.weight.count => ⟨own₁ (room₁ k).val, wholePacketChart (site:=site) (R₁ (room₁ k).val).normal⟩)
       anchor
   let ownIdx := chosenChart.1
   let N_anc := chosenChart.2
