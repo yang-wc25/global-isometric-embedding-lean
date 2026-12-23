@@ -1425,6 +1425,7 @@ theorem initial_elected_affine_row_frame_prices
     initial_affine_jet_bound_of_eqOn opened sub frameOn fr₁,
     initial_affine_jet_bound_of_eqOn opened sub frameOn frJ⟩
 
+set_option maxHeartbeats 9000000 in
 include hh in
 /-- The charged original columns give an upper bound for the frame of
 the actual reached normal chart at its center, independent of its later
