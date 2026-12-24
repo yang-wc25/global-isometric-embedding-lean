@@ -72,7 +72,7 @@ def cmd_build(sess: str, wt_str: str, modules: list, timeout: int = 900, skip_sy
 root=Path('/content/repo')
 root.mkdir(exist_ok=True)
 (root/'lean-toolchain').write_text(Path('lean-toolchain').read_text())
-(root/'lakefile.toml').write_text('name = "demo"\n[[lean_lib]]\nname = "Sample"\n')
+(root/'lakefile.lean').write_text('import Lake\nopen Lake DSL\npackage demo\nlean_lib Sample\n')
 def run(source):
     (root/'Sample.lean').write_text(source)
     token=uuid.uuid4().hex
