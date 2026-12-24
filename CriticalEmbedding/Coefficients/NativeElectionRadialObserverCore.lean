@@ -210,18 +210,19 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
   dsimp only
   intro o
   have bound:=output o
-  refine ⟨bound.1,?_⟩
+  have hfee : (r*h^par.β)^(degree stage+1)*physicalMomentObserverFee site.atlas
+      ⟨site.window,site.closed,site.inside⟩ p (observer stage) (degree stage) count rate value
+      (2*par.β/x) mass (angleCost stage) coord positive (physical_band_radius par band).1 fees
+      ≤ εobs*h^(9/8:ℝ) := by
+    apply le_trans _ reserve
+    apply mul_le_mul_of_nonneg_left _ (pow_nonneg rad _)
+    unfold physicalMomentPairFee
+    rcases band with eq|eq <;> subst x
+    · exact (le_max_left _ _).trans (le_max_right _ _)
+    · exact (le_max_right _ _).trans (le_max_right _ _)
+  refine ⟨bound.1.trans hfee,?_⟩
   intro k hk z hz
-  apply (bound.2 k hk z hz).trans
-  apply le_trans _ reserve
-  apply mul_le_mul_of_nonneg_left _ (pow_nonneg rad _)
-  change physicalMomentObserverFee site.atlas ⟨site.window,site.closed,site.inside⟩ p
-    (observer stage) (degree stage) count rate value (2*par.β/x) mass (angleCost stage) coord
-    positive (physical_band_radius par band).1 fees≤_
-  unfold physicalMomentPairFee
-  rcases band with eq|eq <;> subst x
-  · exact (le_max_left _ _).trans (le_max_right _ _)
-  · exact (le_max_right _ _).trans (le_max_right _ _)
+  exact (bound.2 k hk z hz).trans hfee
 
 /-- The full physical and placed-strain errors for the actual registered nodal diagonal. -/
 theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_on_registered_atoms
@@ -302,7 +303,6 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
   have first:(cont+2*grid)*(d/((1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128))^(p+1)
       ≤εobs*h^(9/8:ℝ):=by rw [←scale]; exact spatial
   have costs:=fixed_primary_spatial_budget par p cont grid εobs gridPos hp hOne band first
-  dsimp only at costs
   rw [←scale,←mesh] at costs
   have fine:(step:ℝ)≤d:=costs.2.1
   have both:material*cont+(material+lattice)*grid≤εobs*h^(9/8:ℝ):=costs.2.2.2
