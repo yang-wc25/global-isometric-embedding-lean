@@ -59,10 +59,10 @@ variable {n h_dim : ℕ} {M : Type uM} {L : Type uL} {Hh : L → Type*} {S : Typ
 
 local notation "X" => E n
 
+omit [DecidableEq L] in
 /-- Proves `E₀.admitsBand R order par x site.amplitude i a` for any partition `E₀` with
 `E₀.width = fun xm => (R xm).radius / 2` on a window-ball room family (covers both Band 0 `R`
 and Band 1 `R_shrunk` constructed by `exists_reached_gaussian_partition_with_small_cover`). -/
-omit [DecidableEq L] in
 theorem room_admitsBand_of_window_ball
     {site : MixedPhysicalSite Reg L n M} {owner : M → L}
     {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
@@ -206,27 +206,29 @@ private theorem enlarge_chargedBufferedCover_self
     (E₀ : ReachedGaussianPartition R)
     (w : Pos) (bumps : E₀.PhysicalBumps R w)
     (hWide : ∀ i : ↥E₀.labels, 4 * (w : ℝ) ≤ E₀.width i.val)
-    (U : MixedPhysicalWeight Reg n M)
-    (prim : Fin U.weight.count → Reg)
-    (hLab : ∀ a, U.label a = Finsupp.single (prim a) 1)
-    (cover_std : MixedPrimaryCover site U)
-    (src : Fin U.weight.count → FixedGaussianMaterial site)
-    (geom : Fin U.weight.count → L × E n × StrongDual ℝ (E n))
-    (room : Fin U.weight.count → ↥E₀.labels)
+    (U_src : MixedPhysicalWeight Reg n M)
+    (lab_tgt : Fin U_src.weight.count → Reg →₀ ℤ)
+    (prim : Fin U_src.weight.count → Reg)
+    (hLab : ∀ a, lab_tgt a = Finsupp.single (prim a) 1)
+    (cover_std : MixedPrimaryCover site U_src)
+    (src : Fin U_src.weight.count → FixedGaussianMaterial site)
+    (geom : Fin U_src.weight.count → L × E n × StrongDual ℝ (E n))
+    (room : Fin U_src.weight.count → ↥E₀.labels)
     (layout_std : E₀.ChargedBufferedLayout R cover_std src geom room)
     (cut_rad : ℝ)
     (hStdBall : ∀ a, cover_std.body a ⊆ closedBall (src a).center cut_rad)
-    (extraBody : Fin U.weight.count → Set (E n))
+    (extraBody : Fin U_src.weight.count → Set (E n))
     (hExtraComp : ∀ a, IsCompact (extraBody a))
     (hExtraIn4 : ∀ a, extraBody a ⊆ closedBall (R (room a).val).center (4 * (w : ℝ)))
     (hExtraBall : ∀ a, extraBody a ⊆ closedBall (src a).center cut_rad) :
-    ∃ cover_en : MixedPrimaryCover installed U,
+    ∃ cover_en : MixedPrimaryCover installed ⟨U_src.weight, lab_tgt⟩,
       E₀.ChargedBufferedLayout R cover_en src geom room ∧
       (∀ a, cover_en.body a ⊆ closedBall (src a).center cut_rad) ∧
       (∀ a, cover_en.source a = cover_std.source a) ∧
       (∀ a, cover_en.primary a = prim a) ∧
       (∀ a, extraBody a ⊆ cover_en.body a) :=
-  enlarge_chargedBufferedCover_for_transport hChartEq R E₀ w bumps hWide (U_tgt := U) rfl prim hLab
+  enlarge_chargedBufferedCover_for_transport hChartEq R E₀ w bumps hWide
+    (U_std := U_src) (U_tgt := ⟨U_src.weight, lab_tgt⟩) rfl prim hLab
     cover_std src geom room layout_std cut_rad hStdBall extraBody hExtraComp hExtraIn4 hExtraBall
 
 private theorem enlarged_covers_rim_transfer
@@ -276,25 +278,24 @@ private theorem enlarged_covers_rim_transfer
       ∀ (o : L) (idx : Fin n → ℤ), Live o idx →
         let pal₀ := fourierCellPrimaryPalette instW2 U₀ cover_en₀ o (O_cell o idx)
         let pal₁ := fourierCellPrimaryPalette instW2 P₀ cover_en₁ o (O_cell o idx)
-        (∀ (m : Reg →₀ ℤ), m.support ⊆ pal₀ → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-          Nonempty (MaterialGridCarrierSource (q := q) instW2 j₀ dual basis rates budget J o m
-            (c_cell o idx) r_cell (blockExponent stage) Δ) ∧
-          (∀ l ∈ m.support, ∃ a : Fin U₀.weight.count, l = .inl a.val ∧
-            EqOn (phaseW2 l ∘ ((site.chart o).symm : E n → M))
-              ((rimAffineOfMat rim (src₀ a)) ∘ ((site.chart o).symm : E n → M))
-              (closedBall (c_cell o idx) r_cell))) ∧
-        (∀ (m : Reg →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
+        (∀ (m : Reg →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
+          (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
           Nonempty (MaterialGridCarrierSource (q := q) instW2 j₀ dual basis rates budget J o m
             (c_cell o idx) r_cell (blockExponent stage + 2 * par.β) Δ) ∧
-          (∀ l ∈ m.support,
-            (∃ a : Fin U₀.weight.count, l = .inl a.val ∧
-              EqOn (phaseW2 l ∘ ((site.chart o).symm : E n → M))
-                ((rimAffineOfMat rim (src₀ a)) ∘ ((site.chart o).symm : E n → M))
-                (closedBall (c_cell o idx) r_cell)) ∨
-            (∃ k : Fin P₀.weight.count, l = .inr k.val ∧
-              EqOn (phaseW2 l ∘ ((site.chart o).symm : E n → M))
-                ((rimAffineOfMat rim (src₁ k)) ∘ ((site.chart o).symm : E n → M))
-                (closedBall (c_cell o idx) r_cell))))) :
+          (m.support ⊆ pal₀ →
+            Nonempty (MaterialGridCarrierSource (q := q) instW2 j₀ dual basis rates budget J o m
+              (c_cell o idx) r_cell (blockExponent stage) Δ))) ∧
+        (∀ (m : Reg →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ → ∀ l ∈ m.support,
+          ∀ z ∈ closedBall (c_cell o idx) r_cell,
+            z ∈ (site.chart o).target ∧
+            ((∃ u : Fin U₀.weight.count, l = .inl u.val ∧
+                (site.chart o).symm z ∈ site.window (src₀ u).source ∧
+                (instW2.phase o l =ᶠ[𝓝 z]
+                  fun y => (src₀ u).frequency ((src₀ u).chart ((site.chart o).symm y) - (src₀ u).center))) ∨
+              (∃ k : Fin P₀.weight.count, l = .inr k.val ∧
+                (site.chart o).symm z ∈ site.window (src₁ k).source ∧
+                (instW2.phase o l =ᶠ[𝓝 z]
+                  fun y => (src₁ k).frequency ((src₁ k).chart ((site.chart o).symm y) - (src₁ k).center)))))) :
     let φ_L := fun k : Reg => rimAffineOfMat rim (src₀ (idxClamp hPos₀ (Sum.elim id id k)))
     let tune_L := fun _ : Reg => (d₀ : ℝ) ^ 2
     let φ_R := fun k : Reg => rimAffineOfMat rim (src₁ (idxClamp hPos₁ (Sum.elim id id k)))
@@ -589,12 +590,23 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     E₀.charged_sitewise_native_velocities_with_center_radius R₀ 0 0 0 sheets₀ slots₀ 0 par
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
-  rcases hRaw₀ with ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩
+  have hRaw₀' : ∃ cover : MixedPrimaryCover site U₀, _ := hRaw₀
+  apply Exists.elim hRaw₀'; intro rawCov₀ hRaw₀Spec
+  apply Exists.elim hRaw₀Spec.2.2; intro src₀ hSrc₀Spec
+  have layoutRaw₀ := hSrc₀Spec.1
+  have smallBody₀ := hSrc₀Spec.2.1
+  have rows₀ := hSrc₀Spec.2.2
   have hRaw₁ :=
     E₁.charged_sitewise_native_velocities_with_center_radius R₁ 0 0 0 sheets₁ slots₁ 0 par
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
-  rcases hRaw₁ with ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩
+  let U₁_raw : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2), sampledPrimaryLabel⟩
+  have hRaw₁' : ∃ cover : MixedPrimaryCover site U₁_raw, _ := hRaw₁
+  apply Exists.elim hRaw₁'; intro rawCov₁ hRaw₁Spec
+  apply Exists.elim hRaw₁Spec.2.2; intro src₁ hSrc₁Spec
+  have layoutRaw₁ := hSrc₁Spec.1
+  have smallBody₁ := hSrc₁Spec.2.1
+  have rows₁ := hSrc₁Spec.2.2
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
   let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
   let phaseW2 := twoPartitionPhaseRegister src₀ phase₁ other
@@ -610,21 +622,31 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   have hLab₀ : ∀ a : Fin U₀.weight.count, U₀.label a = Finsupp.single (.inl a.val) 1 := fun _ => rfl
   have hEn₀ :=
     enlarge_chargedBufferedCover_self (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
-      U₀ (fun a => .inl a.val) hLab₀
+      U₀ U₀.label (fun a => .inl a.val) hLab₀
       rawCov₀ src₀ (E₀.chargedGridPhaseData R₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ layoutRaw₀
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  rcases hEn₀ with ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩
+  apply Exists.elim hEn₀; intro cover_en₀ hEn₀Spec
+  have layout_en₀ := hEn₀Spec.1
+  have hSmall_en₀ := hEn₀Spec.2.1
+  have hSrc_en₀ := hEn₀Spec.2.2.1
+  have hPrim_en₀ := hEn₀Spec.2.2.2.1
+  have hExtra_en₀ := hEn₀Spec.2.2.2.2
   have hLab₁ : ∀ k : Fin P₀.weight.count, P₀.label k = Finsupp.single (.inr k.val) 1 := fun _ => rfl
   have hEn₁ :=
     enlarge_chargedBufferedCover_self (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
-      P₀ (fun k => .inr k.val) hLab₁
+      U₁_raw P₀.label (fun k => .inr k.val) hLab₁
       rawCov₁ src₁ (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ layoutRaw₁
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  rcases hEn₁ with ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩
+  apply Exists.elim hEn₁; intro cover_en₁ hEn₁Spec
+  have layout_en₁ := hEn₁Spec.1
+  have hSmall_en₁ := hEn₁Spec.2.1
+  have hSrc_en₁ := hEn₁Spec.2.2.1
+  have hPrim_en₁ := hEn₁Spec.2.2.2.1
+  have hExtra_en₁ := hEn₁Spec.2.2.2.2
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
