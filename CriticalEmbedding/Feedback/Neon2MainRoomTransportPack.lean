@@ -320,8 +320,7 @@ theorem room_subBall_transport_pack_of_trace
               let G := α • phaseRowGram pair.1 pair.2
               ∀ v : EuclideanSpace ℂ (Fin 2), c_U * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ G *ᵥ (fun l => v l)).re))
     (hCbkSlow :
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-      let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈
+      let Ω_u : Set (E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈
         radialMomentCoordEquiv arity ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))}
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
         let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
@@ -338,16 +337,16 @@ theorem room_subBall_transport_pack_of_trace
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
         ∀ (stem : Stem),
           (∀ x ∈ O_big, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) →
-          ∀ (L_s : Ang →L[ℝ] NativeMarkSource 96 cell.d) (α₀ : ℝ) (L_α : Ang →L[ℝ] ℝ),
+          ∀ (L_s : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) →L[ℝ] NativeMarkSource 96 cell.d) (α₀ : ℝ) (L_α : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) →L[ℝ] ℝ),
             ‖L_s‖ ≤ C_ratio * gap → ‖L_α‖ ≤ C_ratio * gap →
             (∀ q ∈ Ω_u, (0 : NativeMarkSource 96 cell.d) + L_s q.2 ∈ K_shift) →
             (∀ q ∈ Ω_u, α₀ + L_α q.2 ∈ Icc (1 : ℝ) (1 + r / 2)) →
-            let pt (q : E n × Ang) :=
+            let pt (q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) :=
               let wq : Raw := (stem, (R.normal.row (c₀ + (b : ℝ) • q.1), fderiv ℝ R.normal.row (c₀ + (b : ℝ) • q.1)))
               (wq, cell.sectionPoint wq + ((0 : NativeMarkSource 96 cell.d) + L_s q.2))
-            let H_q (q : E n × Ang) := (α₀ + L_α q.2) • cell.hessian (pt q)
-            let ξ_q (q : E n × Ang) := (α₀ + L_α q.2) • src.chart (1, cell.angle (pt q))
-            let hx_q (q : E n × Ang) : HessVec n × StrongDual ℝ (E n) :=
+            let H_q (q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) := (α₀ + L_α q.2) • cell.hessian (pt q)
+            let ξ_q (q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) := (α₀ + L_α q.2) • src.chart (1, cell.angle (pt q))
+            let hx_q (q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) : HessVec n × StrongDual ℝ (E n) :=
               (WithLp.toLp 2 (fun rc : Fin n × Fin n => H_q q rc.1 rc.2), ξ_q q)
             (ContDiffOn ℝ ∞ hx_q Ω_u ∧ JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u hx_q L_hx ∧
               ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
@@ -398,30 +397,29 @@ theorem room_subBall_transport_pack_of_trace
         (ξ : E n × EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) → StrongDual ℝ (E n))
         (bRight : E n × EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) → Fin 2 → StrongDual ℝ (E n))
         (lLeft : E n × EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) → Fin 2 → StressCoordinateModel n),
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
       let Ω_ang := radialMomentCoordEquiv arity ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
-      let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
+      let Ω_u : Set (E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
       (∀ q ∈ Ω_u, (H (c₀ + (b : ℝ) • q.1, q.2)).transpose = H (c₀ + (b : ℝ) • q.1, q.2) ∧
         (phaseImaginaryWeight (H (c₀ + (b : ℝ) • q.1, q.2))).PosDef) →
       (∀ q ∈ Ω_u, (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
         ξ (c₀ + (b : ℝ) • q.1, q.2)) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ) →
-      ContDiffOn ℝ ∞ (fun q : E n × Ang => (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
+      ContDiffOn ℝ ∞ (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
         ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-      JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+      JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) =>
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
          ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
       (∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-        ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang =>
+        ‖iteratedFDeriv ℝ r' (fun q' : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q'.1, q'.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q'.1, q'.2))) q‖ ≤ L_slow * gap) →
-      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => bRight (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
         ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-          ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => bRight (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
-      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+          ‖iteratedFDeriv ℝ r' (fun q' : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => bRight (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
+      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
         ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-          ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
+          ‖iteratedFDeriv ℝ r' (fun q' : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
       let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
         (closure O_eta) hCompClEta hClEtaBig
       let graph := purchasedGlobalKernelGraph D_Obig x₀ O_big opObig (hClEtaBig (subset_closure hx₀)) Subset.rfl
@@ -430,16 +428,16 @@ theorem room_subBall_transport_pack_of_trace
         (∀ a : Fin n, ‖(basis a : StressCoordinateModel n)‖ = 1) →
         (∀ a : Fin n, ‖(basis.coord a).toContinuousLinearMap‖ ≤ 1) →
         ‖graph.coordinates‖ ≤ M_P →
-        let rows := fun p : E n × Ang => nativeGraphRows D_Obig graph basis p.1
-        let car := fun p : E n × Ang => physicalKernelSymbol R.normal.stress (rows p) (ξ p)
-        let con := fun p : E n × Ang => physicalConnectionMatrix R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M)) (rows p)
-        let dir := fun (p : E n × Ang) l => physicalKernelSymbol R.normal.stress (rows p)
+        let rows := fun p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => nativeGraphRows D_Obig graph basis p.1
+        let car := fun p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => physicalKernelSymbol R.normal.stress (rows p) (ξ p)
+        let con := fun p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => physicalConnectionMatrix R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M)) (rows p)
+        let dir := fun (p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) l => physicalKernelSymbol R.normal.stress (rows p)
           (InnerProductSpace.toDual ℝ (E n) (EuclideanSpace.basisFun (Fin n) ℝ l))
-        let L : E n × Ang → Matrix (Fin 2) (Fin n) ℂ := fun p r a => (nativeGraphLeft D_Obig graph basis (lLeft p) r a : ℂ)
-        let B := fun p : E n × Ang => nativeRightColumn (bRight p)
-        let U := fun p : E n × Ang => nativeProjectedColumn (H p) p.1 (dir p) (L p) (B p)
-        let R_inv := fun p : E n × Ang => canonicalCarrierRightInverse (Complex.I • car p p.1) (L p)
-        let Qop := fun p : E n × Ang => nativeWhitenedOperator (H p) p.1 (car p) (con p) (dir p) (b : ℂ)
+        let L : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → Matrix (Fin 2) (Fin n) ℂ := fun p r a => (nativeGraphLeft D_Obig graph basis (lLeft p) r a : ℂ)
+        let B := fun p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => nativeRightColumn (bRight p)
+        let U := fun p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => nativeProjectedColumn (H p) p.1 (dir p) (L p) (B p)
+        let R_inv := fun p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => canonicalCarrierRightInverse (Complex.I • car p p.1) (L p)
+        let Qop := fun p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) => nativeWhitenedOperator (H p) p.1 (car p) (con p) (dir p) (b : ℂ)
         (∀ q ∈ Ω_u, ∀ v : EuclideanSpace ℂ (Fin n),
           (c_intr / 4) * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ
             carrierCokernelGram (Complex.I • car (c₀ + (b : ℝ) • q.1, q.2) (c₀ + (b : ℝ) • q.1))
@@ -458,25 +456,24 @@ theorem room_subBall_transport_pack_of_trace
           ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ 3 * S_ord) ∧
         ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
-            (fun q : E n × Ang =>
+            (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) =>
               polyCutVec (3 * S_ord) ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩)
                 (c₀ + (b : ℝ) • q.1, q.2) l))
             (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val)))
     (hHomPrice :
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
       let e_ang := radialMomentCoordEquiv arity
       let a_ang := e_ang.symm t₀
       let K_ang := contractedAngularBody (radialMomentCoordinate arity) a_ang ρ_sub
       let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
-      let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
+      let Ω_u : Set (E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
       let D₀ := 3 * S_ord
       let cap := n * (D₀ + 1)
       let Uidx := Fin (S_ord + 1) × Fin 3
       let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
       let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
         (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
-      ∀ (H : E n × Ang → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Ang → StrongDual ℝ (E n))
-        (fs : List (E n × Ang → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
+      ∀ (H : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → StrongDual ℝ (E n))
+        (fs : List (E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
         (T : NativeMaterialBuffer (closure O_eta ×ˢ K_ang) (O_big ×ˢ Ω_ang)),
         let rows := fun (u : Uidx) a =>
           markedReceiverRow (Module.finBasis ℝ (StressCoordinateModel n)) j₀ site.slope
@@ -491,26 +488,26 @@ theorem room_subBall_transport_pack_of_trace
           (phaseImaginaryWeight (H (c₀ + (b : ℝ) • q.1, q.2))).PosDef) →
         (∀ q ∈ Ω_u, (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
           ξ (c₀ + (b : ℝ) • q.1, q.2)) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ) →
-        ContDiffOn ℝ ∞ (fun q : E n × Ang =>
+        ContDiffOn ℝ ∞ (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
         (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ D₀) →
         (∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
-            (fun q : E n × Ang =>
+            (fun q : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) =>
               polyCutVec D₀ ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l))
             (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val))) →
-        let markOf (r : ℝ) (p : Ang) (z : E n) : MarkParam Slot n :=
+        let markOf (r : ℝ) (p : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) (z : E n) : MarkParam Slot n :=
           polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shift)
             (globalNativeTaylorMark Q_ord cap T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H (r, (z, p))))
         let θ_tr : ℝ := ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
-        ∃ q_path : ℝ → Ang → E n → MarkParam Slot n,
-          ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path p.1.1 p.1.2 p.2) ∧
-          (∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ z : E n,
+        ∃ q_path : ℝ → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → E n → MarkParam Slot n,
+          ContDiff ℝ ∞ (fun p : (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) × E n => q_path p.1.1 p.1.2 p.2) ∧
+          (∀ s ∈ Icc (0 : ℝ) 1, ∀ p : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))), ∀ z : E n,
             q_path s p z ∈ U.parameters ∧
             (markParamToPolynomialMark (q_path s p z)).width = s * (d : ℝ) ∧
             (markParamToPolynomialMark (q_path s p z)).weight = 1) ∧
@@ -521,13 +518,12 @@ theorem room_subBall_transport_pack_of_trace
           (∀ (guard' σ_s : E n → ℝ), ContDiff ℝ ∞ guard' → tsupport guard' ⊆ O → ContDiffOn ℝ ∞ σ_s O →
             WeightedJetBound Q_quad b O guard' B_g → WeightedJetBound Q_quad b O σ_s B_σ →
             ∀ p ∈ K_ang, ∀ u : E n, c₀ + (b : ℝ) • u ∈ tsupport guard' → ∀ y : E n, ∀ q ≤ Q_quad,
-              let F_unit : ((Ang × E n) × E n) → ChartForm (E n) := fun trip =>
+              let F_unit : (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) × E n) × E n) → ChartForm (E n) := fun trip =>
                 guardedSqExt O guard' σ_s (c₀ + (b : ℝ) • trip.1.2) •
                   cutSlotChartForm (U.mark (q_path 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
                     χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
               ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))
     (hProjPrice :
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
       let e_ang := radialMomentCoordEquiv arity
       let a_ang := e_ang.symm t₀
       let K_ang := contractedAngularBody (radialMomentCoordinate arity) a_ang ρ_sub
@@ -540,11 +536,11 @@ theorem room_subBall_transport_pack_of_trace
         (nativeSlotPowers (J := Uidx) capD Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       ∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
         (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
-        ∀ (H : E n × Ang → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Ang → StrongDual ℝ (E n))
-          (bRight : E n × Ang → Fin 2 → StrongDual ℝ (E n)) (lLeft : E n × Ang → Fin 2 → StressCoordinateModel n)
+        ∀ (H : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → StrongDual ℝ (E n))
+          (bRight : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → Fin 2 → StrongDual ℝ (E n)) (lLeft : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → Fin 2 → StressCoordinateModel n)
           (T : NativeMaterialBuffer (closure O_eta ×ˢ K_ang) (O_big ×ˢ Ω_ang))
-          (fs : List (E n × Ang → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
-          (p : E n × Ang) (hp : p ∈ closure O_eta ×ˢ K_ang),
+          (fs : List (E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
+          (p : E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) (hp : p ∈ closure O_eta ×ˢ K_ang),
           closedBall p.1 ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O_big →
           (hSymm : (H p).transpose = H p) →
           (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H p rc.1 rc.2), ξ p) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ) →
@@ -579,7 +575,7 @@ theorem room_subBall_transport_pack_of_trace
               (compactHessCoframe hc (H p) (ξ p) hSymm hHX p.1)
               (primaryNormalized 1 (compactHessCoframe hc (H p) (ξ p) hSymm hHX p.1) d
                 (compactHessCoframe hc (H p) (ξ p) hSymm hHX x)) d b C₀_seg) →
-          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n fs.length S_ord Q_ord) (ℝ × (E n × Ang)) n,
+          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n fs.length S_ord Q_ord) (ℝ × (E n × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))))) n,
             A.mark = globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T
               (fun (u : Fin fs.length × Fin 3) a =>
                 markedReceiverRow (Module.finBasis ℝ (StressCoordinateModel n)) j₀ site.slope (roomSourceG site i) D_Obig.frame
@@ -624,10 +620,9 @@ theorem room_subBall_transport_pack_of_trace
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)))
     (hContTr :
       let μ := samplingProbability (radialMomentHaar arity)
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
       let e_ang := radialMomentCoordEquiv arity
       let a_ang := e_ang.symm t₀
-      let key : radialMomentBody arity → Ang := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate arity) θ
+      let key : ↥(radialMomentBody arity) → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate arity) θ
       let D₀ := 3 * S_ord
       let cap := n * (D₀ + 1)
       let Uidx := Fin (S_ord + 1) × Fin 3
@@ -636,9 +631,9 @@ theorem room_subBall_transport_pack_of_trace
         (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       let eb := EuclideanSpace.basisFun (Fin n) ℝ
       let θ_tr : ℝ := ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
-      ∀ (q_path : Fin R.packet.count → ℝ → Ang → E n → MarkParam Slot n),
-        (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path a p.1.1 p.1.2 p.2)) →
-        (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ x : E n, q_path a s p x ∈ U.parameters) →
+      ∀ (q_path : Fin R.packet.count → ℝ → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → E n → MarkParam Slot n),
+        (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) × E n => q_path a p.1.1 p.1.2 p.2)) →
+        (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))), ∀ x : E n, q_path a s p x ∈ U.parameters) →
         (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ θ : radialMomentBody arity, ∀ k', 1 ≤ k' → k' ≤ J_max + 1 → ∀ x : E n,
           (b : ℝ) ^ k' * ‖iteratedFDeriv ℝ k' (fun z => q_path a s (key θ) z) x‖ ≤ L_q) →
         (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ θ : radialMomentBody arity,
@@ -648,7 +643,7 @@ theorem room_subBall_transport_pack_of_trace
         (∀ a, ∀ x ∈ O, ∀ r_i c_j,
           Φ₀_col a x (eb r_i) (eb c_j) =
             ∫ θ : radialMomentBody arity, (∫ y : E n, U.fullSlot (eb r_i) (eb c_j) (q_path a 0 (key θ) x, y)) ∂μ) →
-        let F_sheet : Fin R.packet.count → ((Ang × E n) × E n) → ChartForm (E n) := fun a trip =>
+        let F_sheet : Fin R.packet.count → (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) × E n) × E n) → ChartForm (E n) := fun a trip =>
           cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
             (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
         let Φ_cut_chart : (Fin R.packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
@@ -668,11 +663,10 @@ theorem room_subBall_transport_pack_of_trace
             ((R.packet.count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) *
               C_tr * ((d : ℝ) / (b : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s))) :
     let μ := samplingProbability (radialMomentHaar arity)
-    let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
     let e_ang := radialMomentCoordEquiv arity
     let a_ang := e_ang.symm t₀
     let K_ang := contractedAngularBody (radialMomentCoordinate arity) a_ang ρ_sub
-    let key : radialMomentBody arity → Ang := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate arity) θ
+    let key : ↥(radialMomentBody arity) → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate arity) θ
     let D₀ := 3 * S_ord
     let cap := n * (D₀ + 1)
     let Uidx := Fin (S_ord + 1) × Fin 3
@@ -681,7 +675,7 @@ theorem room_subBall_transport_pack_of_trace
       (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
     let θ_tr : ℝ := ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
     ∃ (raw_sub : E n → RoomCfg (StrongDual ℝ (StressCoordinateModel n)) R.packet.count n)
-      (q_path : Fin R.packet.count → ℝ → Ang → E n → MarkParam Slot n),
+      (q_path : Fin R.packet.count → ℝ → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) → E n → MarkParam Slot n),
       -- 1. Sub-ball `raw_sub` regularity, norm, cone margin, slow jets, and kernel annihilation
       ContDiffOn ℝ ∞ raw_sub O ∧
       (∀ z ∈ O, ‖raw_sub z‖ ≤ max (M₀_raw / m_mass + 1) M₀_raw) ∧
@@ -690,15 +684,15 @@ theorem room_subBall_transport_pack_of_trace
       (∀ z ∈ O, ∀ w : StrongDual ℝ (StressCoordinateModel n), (raw_sub z).2 w = 0 →
         ∀ q ∈ (R.normal.row z).ker, w q = 0) ∧
       -- 2. Homotopy `q_path` properties (for `room_hermitian_quadrature_error` & `hProj`)
-      (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path a p.1.1 p.1.2 p.2)) ∧
-      (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ z : E n,
+      (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))))) × E n => q_path a p.1.1 p.1.2 p.2)) ∧
+      (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))), ∀ z : E n,
         q_path a s p z ∈ U.parameters ∧
         (markParamToPolynomialMark (q_path a s p z)).width = s * (d : ℝ) ∧
         (markParamToPolynomialMark (q_path a s p z)).weight = 1) ∧
       (∀ a, ∀ (guard' σ_s : E n → ℝ), ContDiff ℝ ∞ guard' → tsupport guard' ⊆ O → ContDiffOn ℝ ∞ σ_s O →
         WeightedJetBound Q_quad b O guard' B_g → WeightedJetBound Q_quad b O σ_s B_σ →
         ∀ p ∈ K_ang, ∀ u : E n, c₀ + (b : ℝ) • u ∈ tsupport guard' → ∀ y : E n, ∀ q ≤ Q_quad,
-          let F_unit : ((Ang × E n) × E n) → ChartForm (E n) := fun trip =>
+          let F_unit : (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) × E n) × E n) → ChartForm (E n) := fun trip =>
             guardedSqExt O guard' σ_s (c₀ + (b : ℝ) • trip.1.2) •
               cutSlotChartForm (U.mark (q_path a 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
                 χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
@@ -726,7 +720,7 @@ theorem room_subBall_transport_pack_of_trace
               (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
               (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
       -- 4. Room continuum transport operator `Φ_cut_chart` directly matching `manifold_transport_neumann_closure`
-      (let F_sheet : Fin R.packet.count → ((Ang × E n) × E n) → ChartForm (E n) := fun a trip =>
+      (let F_sheet : Fin R.packet.count → (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))) × E n) × E n) → ChartForm (E n) := fun a trip =>
           cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
             (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
         let Φ_cut_chart : (Fin R.packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
@@ -755,7 +749,8 @@ theorem room_subBall_transport_pack_of_trace
                 R.packet.samplingRadius •
                   (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
   classical
-  intro μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
+  intro μ e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
+  let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
   obtain ⟨opAng, ckAng, hKang, haMem, hΩsubBall, hΩinBody, hKeyEq⟩ :=
     room_subBall_ang_open_nbhd arity ht₀ hcSubPos hcSubHalf hρPos hρLe
