@@ -641,21 +641,27 @@ theorem twoPartition_open_strata_subzones
     (arity₀ : ∀ i : ↥E₀.labels, Fin (R₀ i.val).packet.count → ℕ)
     (arity₁ : ∀ i : ↥E₁.labels, Fin (R₁ i.val).packet.count → ℕ)
     (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
-    (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set (radialMomentBody (arity₀ i)))
-    (U₁ : ∀ i : ↥E₁.labels, Fin slots₁ → Set (radialMomentBody (arity₁ i)))
+    (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set ↥(radialMomentBody (arity₀ i)))
+    (U₁ : ∀ i : ↥E₁.labels, Fin slots₁ → Set ↥(radialMomentBody (arity₁ i)))
     (hU₀ : ∀ i j, IsOpen (U₀ i j) ∧ ENNReal.ofReal (reserve₀ : ℝ) ≤ radialMomentHaar (arity₀ i) (U₀ i j))
     (hU₁ : ∀ i j, IsOpen (U₁ i j) ∧ ENNReal.ofReal (reserve₁ : ℝ) ≤ radialMomentHaar (arity₁ i) (U₁ i j)) :
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+    let grid₀ : ↥E₀.labels → Type := fun i =>
+      ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i =>
+      ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ i step₁
+    let Sites₀ := Σ i : ↥E₀.labels, grid₀ i
+    let Sites₁ := Σ i : ↥E₁.labels, grid₁ i
+    let Bank₀ := Σ i : ↥E₀.labels, grid₀ i × Fin slots₀
+    let Bank₁ := Σ i : ↥E₁.labels, grid₁ i × Fin slots₁
     let Key := Bank₀ ⊕ Bank₁
-    let Θ : Key → Type _ := fun a => match a with
-      | .inl a => radialMomentBody (arity₀ a.1)
-      | .inr b => radialMomentBody (arity₁ b.1)
-    let μ : ∀ a : Key, Measure (Θ a) := fun a => match a with
-      | .inl a => radialMomentHaar (arity₀ a.1)
-      | .inr b => radialMomentHaar (arity₁ b.1)
+    let arityAt : Key → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+      (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+    let Θ : Key → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+    let μ : ∀ a : Key, Measure (Θ a) := fun a => radialMomentHaar (arityAt a).2
     let roomCap₀ := materialClusterRoomPrice (n := n) M L
     let roomBase₁ := Fintype.card L * physicalMaterialOverlap (n := n) M L
     let centers : Key → E n := Sum.elim
@@ -690,13 +696,13 @@ theorem twoPartition_open_strata_subzones
               (shift + c a • freq e a x.1 + c b • freq e b x.2)).det| ≤ mixed} ≤ two) →
       Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
         ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 →
-      ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → radialMomentBody (arity₀ v.1))
-        (node₁ : ∀ v : Sites₁, Fin slots₁ → radialMomentBody (arity₁ v.1)),
+      ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → ↥(radialMomentBody (arity₀ v.1)))
+        (node₁ : ∀ v : Sites₁, Fin slots₁ → ↥(radialMomentBody (arity₁ v.1))),
         (∀ v j, node₀ v j ∈ U₀ v.1 j) ∧
         (∀ v j, node₁ v j ∈ U₁ v.1 j) ∧
-        let draw : ∀ a : Key, Θ a := fun a => match a with
-          | .inl a => node₀ ⟨a.1, a.2.1⟩ a.2.2
-          | .inr b => node₁ ⟨b.1, b.2.1⟩ b.2.2
+        let draw : ∀ a : Key, Θ a := Sum.rec (motive := fun k => Θ k)
+          (fun a : Bank₀ => node₀ ⟨a.1, a.2.1⟩ a.2.2)
+          (fun b : Bank₁ => node₁ ⟨b.1, b.2.1⟩ b.2.2)
         (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) ordinary) ∧
         (∀ (s : Fin 4 → Fin 3) (l : Fin 4 → Key), (some s, l) ∈ registeredClusterTests zone →
           let e : QuarticStratumTest Key := (some s, l)
@@ -710,13 +716,13 @@ theorem twoPartition_open_strata_subzones
             mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
               (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
   classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key Θ μ roomCap₀ roomBase₁ centers owner reserve
+  intro grid₀ grid₁ Sites₀ Sites₁ Bank₀ Bank₁ Key arityAt Θ μ roomCap₀ roomBase₁ centers owner reserve
     origin halo haloNN haloSmall₀ parent zone hSub bound₀ bound₁ cap basis rows ratio freq wave fast
     ordinary mixed one two freqMeas ordPaid mixedPaid numeric
   have hResPos : 0 < reserve := lt_min pos₀ pos₁
-  let windows : ∀ a : Key, Set (Θ a) := fun a => match a with
-    | .inl a => U₀ a.1 a.2.2
-    | .inr b => U₁ b.1 b.2.2
+  let windows : ∀ a : Key, Set (Θ a) := Sum.rec (motive := fun k => Set (Θ k))
+    (fun a : Bank₀ => U₀ a.1 a.2.2)
+    (fun b : Bank₁ => U₁ b.1 b.2.2)
   have hWinOpen (a : Key) : IsOpen (windows a) := by
     cases a with
     | inl a => exact (hU₀ a.1 a.2.2).1
@@ -725,34 +731,25 @@ theorem twoPartition_open_strata_subzones
     cases a with
     | inl a =>
       have h0 : (reserve₀ : ℝ≥0∞) ≤ μ (.inl a) (windows (.inl a)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (hU₀ a.1 a.2.2).2
+        simpa only [ENNReal.ofReal_coe_nnreal] using! (hU₀ a.1 a.2.2).2
       exact (ENNReal.coe_le_coe.mpr (min_le_left reserve₀ reserve₁)).trans h0
     | inr b =>
       have h1 : (reserve₁ : ℝ≥0∞) ≤ μ (.inr b) (windows (.inr b)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (hU₁ b.1 b.2.2).2
+        simpa only [ENNReal.ofReal_coe_nnreal] using! (hU₁ b.1 b.2.2).2
       exact (ENNReal.coe_le_coe.mpr (min_le_right reserve₀ reserve₁)).trans h1
   have hPosMass (a : Key) : 0 < μ a (windows a) :=
     (show (0 : ℝ≥0∞) < reserve by exact_mod_cast hResPos).trans_le (hFloor a)
   letI (a : Key) : IsFiniteMeasure (μ a) := by
-    cases a with
-    | inl a =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₀ a.1 j)))).1
-    | inr b =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₁ b.1 j)))).1
+    letI (k : ℕ) : (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+      nativeMark_volume_haar k
+    letI (j : Fin (arityAt a).1) :
+        (nativeRadialLaw (volume : Measure (NativeMarkSource 96 ((arityAt a).2 j)))).IsAddHaarMeasure :=
+      nativeRadialLaw_haar _
+    exact (compactMaterialHaar_spec _ _ (radial_moment_body_geometry (arityAt a).2).1).1
   let law (a : Key) : Measure ↥(windows a) :=
-    samplingProbability ((μ a).comap ((↑) : windows a → Θ a))
-  letI (a : Key) : IsProbabilityMeasure (law a) := by
-    cases a with
-    | inl a =>
-      exact radialMomentStratumLaw_probability (arity₀ a.1) (U₀ a.1 a.2.2)
-        (hWinOpen (.inl a)) (hPosMass (.inl a))
-    | inr b =>
-      exact radialMomentStratumLaw_probability (arity₁ b.1) (U₁ b.1 b.2.2)
-        (hWinOpen (.inr b)) (hPosMass (.inr b))
+    radialMomentStratumLaw (arityAt a).2 (windows a)
+  letI (a : Key) : IsProbabilityMeasure (law a) :=
+    radialMomentStratumLaw_probability (arityAt a).2 (windows a) (hWinOpen a) (hPosMass a)
   have hCapBound (a : Key) : (parent a).card ≤ cap := by
     let z₀ : Finset Bank₀ := Finset.univ.filter fun b => Sum.inl b ∈ parent a
     let z₁ : Finset Bank₁ := Finset.univ.filter fun b => Sum.inr b ∈ parent a
@@ -776,7 +773,9 @@ theorem twoPartition_open_strata_subzones
         ext b
         simp [z₀, parent, centers, owner]
       rw [hz0Eq]
-      exact E₀.enlarged_cluster_grid_count R₀ w₀ bumps₀ widths₀ sheets₀ slots₀ sheetBound₀
+      exact ReachedGaussianPartition.enlarged_cluster_grid_count (H := H₀) (owner := owner₀) (h := h₀) (site := site) (r := r₀) (tensor := tensor) (metric := metric)
+        (law := fun i => nativeRadialLaws (fun (_ : H₀ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun i => nativeRadialBodies (fun (_ : H₀ i) k => nativeSamplingUnitBall k)) R₀ E₀ w₀ bumps₀ widths₀ sheets₀ slots₀ sheetBound₀
         step₀ (origin a) halo haloNN haloSmall₀
     have hCard1 : (z₁.card : ℝ) ≤ bound₁ := by
       have hz1Eq : z₁ = Finset.univ.filter (fun b : Bank₁ =>
@@ -784,7 +783,9 @@ theorem twoPartition_open_strata_subzones
         ext b
         simp [z₁, parent, centers, owner]
       rw [hz1Eq]
-      exact enlarged_cluster_grid_count_any_halo R₁ E₁ w₁ bumps₁ widths₁ sheets₁ slots₁ sheetBound₁
+      exact enlarged_cluster_grid_count_any_halo (Hh := H₁) (owner := owner₁) (h := h₁) (site := site) (r := r₁) (tensor := tensor) (metric := metric)
+        (laws := fun i => nativeRadialLaws (fun (_ : H₁ i) k => (volume : Measure (NativeMarkSource 96 k))))
+        (bodies := fun i => nativeRadialBodies (fun (_ : H₁ i) k => nativeSamplingUnitBall k)) R₁ E₁ w₁ bumps₁ widths₁ sheets₁ slots₁ sheetBound₁
         step₁ (origin a) halo haloNN
     apply (Nat.cast_le (α := ℝ)).mp
     calc
@@ -805,9 +806,9 @@ theorem twoPartition_open_strata_subzones
   obtain ⟨pick, avoid⟩ := quartic_stratum_joint_avoidance (fun a : Key => ↥(windows a)) law
     tests parent hWithin cap hCapBound bad (fun e _ => prices.1 e)
     ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) prices.2 numeric
-  let node₀ : ∀ v : Sites₀, Fin slots₀ → radialMomentBody (arity₀ v.1) :=
+  let node₀ : ∀ v : Sites₀, Fin slots₀ → ↥(radialMomentBody (arity₀ v.1)) :=
     fun v j => (pick (.inl ⟨v.1, v.2, j⟩)).val
-  let node₁ : ∀ v : Sites₁, Fin slots₁ → radialMomentBody (arity₁ v.1) :=
+  let node₁ : ∀ v : Sites₁, Fin slots₁ → ↥(radialMomentBody (arity₁ v.1)) :=
     fun v j => (pick (.inr ⟨v.1, v.2, j⟩)).val
   refine ⟨node₀, node₁, fun v j => (pick (.inl ⟨v.1, v.2, j⟩)).property,
     fun v j => (pick (.inr ⟨v.1, v.2, j⟩)).property, ?_⟩
