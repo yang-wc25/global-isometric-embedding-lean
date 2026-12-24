@@ -1,14 +1,10 @@
 import CriticalEmbedding.Feedback.Neon2MainRadialDimensions
-import CriticalEmbedding.Feedback.Neon2MainCbkTransportBounds
-import CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredReadings
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
 import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
-import CriticalEmbedding.Feedback.Neon2MainDrivenStages
 import CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
-import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 
 /-!
 # Trace-to-SubBall Resonance Gap & Open-Strata Pushforward (`Neon2MainTransportSubBall`)
@@ -41,7 +37,6 @@ Connects `OriginalRadialRoomTrace`, `Neon2MainRatioLipschitz`, `Neon2FullRadialS
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
@@ -70,13 +65,9 @@ open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2SlotConditioningAlgebra
 open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
-open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
-open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -329,7 +320,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet (labels j_p)) (R.packet.arity (labels j_p))) :
       let plane_u := nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₀.val)
-      let t_cell := menu.sourceAngle bank hx stamp kernel frames j_p plane_u.1
+      let t_cell : NativeMarkSource 96 cell.d := menu.sourceAngle bank hx stamp kernel frames j_p plane_u.1
       let α := 1 + P_old.samplingRadius * (plane_u.2 + 1 / 2)
       let pt := (jet z₀, cell.sectionPoint (jet z₀) + P_old.samplingRadius • t_cell)
       let ξ := src.chart (1, cell.angle pt)
