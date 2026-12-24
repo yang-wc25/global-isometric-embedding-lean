@@ -1,5 +1,19 @@
 import CriticalEmbedding.Feedback.Neon2Stage0WeightedJets
-import CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
+import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
+import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
+import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
+import CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers
+import CriticalEmbedding.Coefficients.NativeElectionContinuousStages
+import CriticalEmbedding.Coefficients.NativeElectionRadialCharges
+import CriticalEmbedding.Coefficients.NativeElectionScalarEntries
+import CriticalEmbedding.Coefficients.NativeMaterialHaarJointPrice
+import CriticalEmbedding.Coefficients.NativePlacedSpatialTables
+import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
+import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
+import CriticalEmbedding.Coefficients.NativeRealizedRowPart
+import CriticalEmbedding.Endpoint.ManifoldCases
+import CriticalEmbedding.Feedback.RecordedPacketContinuation
+import CriticalEmbedding.Reference.C1Realization
 
 /-!
 # Unconditional Stage-0 Calibrated Gaussian Primary, Mean & Receiver Bridge
@@ -61,7 +75,6 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
 
 universe u v
 

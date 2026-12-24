@@ -1,4 +1,19 @@
-import CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
+import CriticalEmbedding.Feedback.Neon2Stage0WeightedJets
+import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
+import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
+import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
+import CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers
+import CriticalEmbedding.Coefficients.NativeElectionContinuousStages
+import CriticalEmbedding.Coefficients.NativeElectionRadialCharges
+import CriticalEmbedding.Coefficients.NativeElectionScalarEntries
+import CriticalEmbedding.Coefficients.NativeMaterialHaarJointPrice
+import CriticalEmbedding.Coefficients.NativePlacedSpatialTables
+import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
+import CriticalEmbedding.Coefficients.NativeRadialFieldRoom
+import CriticalEmbedding.Coefficients.NativeRealizedRowPart
+import CriticalEmbedding.Endpoint.ManifoldCases
+import CriticalEmbedding.Feedback.RecordedPacketContinuation
+import CriticalEmbedding.Reference.C1Realization
 
 /-!
 # Band-0 (`x = blockExponent stage`) Stage-0 Calibrated Closure & Arbitrary-Order Velocity Bridge
@@ -57,8 +72,6 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
-open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 
 universe u v
 
