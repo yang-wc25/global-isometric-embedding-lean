@@ -607,45 +607,45 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
         (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ atoms₀ = room₀ := by
     funext a
     unfold ReachedGaussianPartition.chargedGridRoom
-    exact congrArg (fun q : lay₀ => q.1.1) (equivFin_symm_eq_of_val (α := lay₀) _ _ a a rfl)
+    exact congrArg (fun q : lay₀ => q.1.1) (equivFin_symm_eq_of_val (α := lay₀) _ inferInstance a a rfl)
   have hRoom₁Eq :
       ReachedGaussianPartition.chargedGridRoom (H := H₁) (owner := own₁)
         (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ atoms₁ = room₁ := by
     funext k
     unfold ReachedGaussianPartition.chargedGridRoom
-    exact congrArg (fun q : lay₁ => q.1.1) (equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
+    exact congrArg (fun q : lay₁ => q.1.1) (equivFin_symm_eq_of_val (α := lay₁) _ inferInstance k k rfl)
   have hLayoutRaw₀ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₀) (owner := own₀)
       (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ rawCov₀ src₀
       (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
-        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ := by
-    simpa only [hRoom₀Eq] using layoutRaw₀
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ :=
+    hRoom₀Eq ▸ layoutRaw₀
   have hLayoutRaw₁ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₁) (owner := own₁)
       (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ rawCov₁ src₁
       (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
-        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ := by
-    simpa only [hRoom₁Eq] using layoutRaw₁
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ :=
+    hRoom₁Eq ▸ layoutRaw₁
   have hCenter₀ (u : Fin U₀.weight.count) :
       (src₀ u).center = physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val := by
-    have h1 := (rows₀ u).2.2.1
-    have hEq := equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl
-    exact h1.trans (congrArg (fun q : lay₀ =>
+    refine (rows₀ u).2.2.1.trans ?_
+    exact congrArg (fun q : lay₀ =>
       physicalLatticeSite (step₀ : ℝ) ((Fintype.equivFin (ReachedGaussianPartition.chargedGridIndex (H := H₀)
-        (owner := own₀) (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ q.1.1 step₀)).symm q.1.2).2.val) hEq)
+        (owner := own₀) (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ q.1.1 step₀)).symm q.1.2).2.val)
+      (equivFin_symm_eq_of_val (α := lay₀) _ inferInstance u u rfl)
   have hCenter₁ (k : Fin P₀.weight.count) :
       (src₁ k).center = physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val := by
-    have h1 := (rows₁ k).2.2.1
-    have hEq := equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl
-    exact h1.trans (congrArg (fun q : lay₁ =>
+    refine (rows₁ k).2.2.1.trans ?_
+    exact congrArg (fun q : lay₁ =>
       physicalLatticeSite (step₁ : ℝ) ((Fintype.equivFin (ReachedGaussianPartition.chargedGridIndex (H := H₁)
-        (owner := own₁) (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ q.1.1 step₁)).symm q.1.2).2.val) hEq)
+        (owner := own₁) (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ q.1.1 step₁)).symm q.1.2).2.val)
+      (equivFin_symm_eq_of_val (α := lay₁) _ inferInstance k k rfl)
   have hRawSrc₀ (u : Fin U₀.weight.count) : rawCov₀.source u = own₀ (room₀ u).val := by
-    have h1 := (rows₀ u).1
-    have hEq := equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl
-    exact h1.trans (congrArg (fun q : lay₀ => own₀ q.1.1.val) hEq)
+    refine (rows₀ u).1.trans ?_
+    exact congrArg (fun q : lay₀ => own₀ q.1.1.val)
+      (equivFin_symm_eq_of_val (α := lay₀) _ inferInstance u u rfl)
   have hRawSrc₁ (k : Fin P₀.weight.count) : rawCov₁.source k = own₁ (room₁ k).val := by
-    have h1 := (rows₁ k).1
-    have hEq := equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl
-    exact h1.trans (congrArg (fun q : lay₁ => own₁ q.1.1.val) hEq)
+    refine (rows₁ k).1.trans ?_
+    exact congrArg (fun q : lay₁ => own₁ q.1.1.val)
+      (equivFin_symm_eq_of_val (α := lay₁) _ inferInstance k k rfl)
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (hLayoutRaw₁.2 k).1
   let phase₁ := twoPartitionWideBand1Phase (Hh := H₁) (owner₁ := own₁)
     (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
@@ -708,32 +708,17 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
                ((R₀ (room₀ u).val).packet.key (pick₀ u).1
                  (radialMomentCommonRead (R₀ (room₀ u).val).packet.sheet (R₀ (room₀ u).val).packet.arity
                    (arity₀ (room₀ u)) (shape₀ (room₀ u)) (node₀ ⟨room₀ u, pick₀ u⟩ (slot₀ u)))).val) := by
-    have h1 := (hLayoutRaw₀.1 u).2.2.2.1
-    have hPhaseAt :
-        (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
-          (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀ u).2.2 =
-        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₀) (owner := own₀)
-          (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀
-          ((Fintype.equivFin lay₀).symm u)).2.2 := by
-      unfold ReachedGaussianPartition.chargedGridPhaseData
-      exact congrArg (fun q : lay₀ =>
-        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₀) (owner := own₀)
-          (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀ q).2.2)
-        (equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl)
     have hAct : physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∈ (R₀ (room₀ u).val).active :=
       ((E₀.buffer (room₀ u).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ _).mp (pick₀ u).2.property)
-    have h2 :
-        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₀) (owner := own₀)
-          (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀
-          ((Fintype.equivFin lay₀).symm u)).2.2 =
-        (((ReachedGaussianPartition.gaussian (H := H₀) (owner := own₀)
-          (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 (room₀ u)).menu (pick₀ u).1).mark
-          (radialMomentCommonRead (R₀ (room₀ u).val).packet.sheet (R₀ (room₀ u).val).packet.arity
-            (arity₀ (room₀ u)) (shape₀ (room₀ u)) (node₀ ⟨room₀ u, pick₀ u⟩ (slot₀ u)))
-          ((d₀ : ℝ), physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val)).frequency := rfl
-    exact ((h1.trans hPhaseAt).trans h2).trans (room_gaussian_menu_frequency_eq (Hh := H₀) (owner := own₀)
-      (laws := constRadialLaw H₀) (bodies := constRadialBody H₀) R₀ E₀ 0 (room₀ u) (pick₀ u).1 _ (d₀ : ℝ) hAct)
+    refine (hLayoutRaw₀.1 u).2.2.2.1.trans ?_
+    unfold ReachedGaussianPartition.chargedGridPhaseData
+    refine (congrArg (fun q : lay₀ =>
+      (ReachedGaussianPartition.chargedGridPhaseAt (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀ q).2.2)
+      (equivFin_symm_eq_of_val (α := lay₀) _ inferInstance u u rfl)).trans ?_
+    exact room_gaussian_menu_frequency_eq (Hh := H₀) (owner := own₀)
+      (laws := constRadialLaw H₀) (bodies := constRadialBody H₀) R₀ E₀ 0 (room₀ u) (pick₀ u).1 _ (d₀ : ℝ) hAct
   have hFreq₁ (k : Fin P₀.weight.count) :
       (src₁ k).frequency =
         ((R₁ (room₁ k).val).packet.original (pick₁ k).1).frequency
@@ -743,32 +728,17 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
                ((R₁ (room₁ k).val).packet.key (pick₁ k).1
                  (radialMomentCommonRead (R₁ (room₁ k).val).packet.sheet (R₁ (room₁ k).val).packet.arity
                    (arity₁ (room₁ k)) (shape₁ (room₁ k)) (node₁ ⟨room₁ k, pick₁ k⟩ (slot₁ k)))).val) := by
-    have h1 := (hLayoutRaw₁.1 k).2.2.2.1
-    have hPhaseAt :
-        (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
-          (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁ k).2.2 =
-        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₁) (owner := own₁)
-          (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁
-          ((Fintype.equivFin lay₁).symm k)).2.2 := by
-      unfold ReachedGaussianPartition.chargedGridPhaseData
-      exact congrArg (fun q : lay₁ =>
-        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₁) (owner := own₁)
-          (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁ q).2.2)
-        (equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
     have hAct : physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val ∈ (R₁ (room₁ k).val).active :=
       ((E₁.buffer (room₁ k).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ _).mp (pick₁ k).2.property)
-    have h2 :
-        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₁) (owner := own₁)
-          (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁
-          ((Fintype.equivFin lay₁).symm k)).2.2 =
-        (((ReachedGaussianPartition.gaussian (H := H₁) (owner := own₁)
-          (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 (room₁ k)).menu (pick₁ k).1).mark
-          (radialMomentCommonRead (R₁ (room₁ k).val).packet.sheet (R₁ (room₁ k).val).packet.arity
-            (arity₁ (room₁ k)) (shape₁ (room₁ k)) (node₁ ⟨room₁ k, pick₁ k⟩ (slot₁ k)))
-          ((d₁ : ℝ), physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val)).frequency := rfl
-    exact ((h1.trans hPhaseAt).trans h2).trans (room_gaussian_menu_frequency_eq (Hh := H₁) (owner := own₁)
-      (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ 0 (room₁ k) (pick₁ k).1 _ (d₁ : ℝ) hAct)
+    refine (hLayoutRaw₁.1 k).2.2.2.1.trans ?_
+    unfold ReachedGaussianPartition.chargedGridPhaseData
+    refine (congrArg (fun q : lay₁ =>
+      (ReachedGaussianPartition.chargedGridPhaseAt (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁ q).2.2)
+      (equivFin_symm_eq_of_val (α := lay₁) _ inferInstance k k rfl)).trans ?_
+    exact room_gaussian_menu_frequency_eq (Hh := H₁) (owner := own₁)
+      (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ 0 (room₁ k) (pick₁ k).1 _ (d₁ : ℝ) hAct
   refine ⟨hPos₀, hPos₁, src₀, src₁, ?_, ?_, ?_⟩
   · intro u
     refine ⟨(hLayoutRaw₀.2 u).1, hCenter₀ u, hFreq₀ u, ?_⟩
