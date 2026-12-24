@@ -189,7 +189,8 @@ def OriginalTerminalTemplates.Address.directionAt {i:«ι»} {side:Bool} (a:book
     StrongDual ℝ Model :=
   let T:=book.template i side a.room
   let cell:=T.cell a.center
-  (T.source a.center.val).chart (1,cell.angle (rawAt,cell.sectionPoint rawAt+radius • (u : NativeMarkSource 96 cell.d)))
+  let u' : NativeMarkSource 96 cell.d := u
+  (T.source a.center.val).chart (1,cell.angle (rawAt,cell.sectionPoint rawAt+radius • u'))
 
 /-- Reindex the actual radial sheet into the live cell that controls the
 complete material row on the entire selected window. -/
@@ -252,10 +253,9 @@ theorem registered_address_continuous {i:«ι»} {side:Bool} (a:book.Address i s
       (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))) := by
   let T:=book.template i side a.room
   let cell:=T.cell a.center
-  let take:=fun u:NativeMarkSource 96 (a.haarArity (registry:=book))=>
-    (rawAt,cell.sectionPoint rawAt+radius • (u : NativeMarkSource 96 cell.d))
-  have cont:Continuous take:=continuous_const.prodMk (continuous_const.add
-    ((continuous_id : Continuous (fun u : NativeMarkSource 96 cell.d => u)).const_smul radius))
+  let take : NativeMarkSource 96 cell.d → _ := fun u =>
+    (rawAt,cell.sectionPoint rawAt+radius • u)
+  have cont:Continuous take:=continuous_const.prodMk (continuous_const.add (continuous_id.const_smul radius))
   obtain ⟨_,_,regular,_,fits⟩:=a.gaussian_guard_domain book
   have active:=fits rawAt ⟨row,close⟩ radius scale
   exact (T.source a.center.val).chart.continuous.comp_continuousOn
@@ -333,8 +333,8 @@ theorem OriginalTerminalTemplates.addressed_radial_pair_price
         (b.directionAt (book:=book) jet₂ radius y)|≤t} := by
       ext y
       constructor <;> rintro ⟨inside,h⟩ <;> refine ⟨inside,?_⟩
-      · simpa only [two y inside] using h
-      · simpa only [two y inside] using h
+      · rw [two y inside] at h; exact h
+      · rw [two y inside]; exact h
     rw [actual]
     exact quadratic jet₂ input₂ radius positive small (Q.comp transport.toLinearMap) normed t ht ht'
   have lower(x)(hx:x∈K):
