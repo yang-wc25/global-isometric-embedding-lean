@@ -25,7 +25,7 @@ set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
 
-open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open Set Function Filter Bundle Manifold Matrix Module GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
 open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
 
