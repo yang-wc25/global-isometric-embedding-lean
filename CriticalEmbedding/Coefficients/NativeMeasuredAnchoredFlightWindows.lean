@@ -1366,7 +1366,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_window_of_source
   have facts:=highOrder.native_source small
   obtain ⟨_,_,gain⟩:=reached_polar_normal_frame_two_sided
     (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place)
-    (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core)
+    (seed:=seed) (spray:=spray) (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth)
     (tensor:=j₀) a centers start Fbar facts.1 facts.2.1 small y normals hy σ N atN aff
   have margin:(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ/2:=
