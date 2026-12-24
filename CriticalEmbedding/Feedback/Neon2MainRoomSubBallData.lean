@@ -101,6 +101,19 @@ private lemma heq_apply_eq'' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ}
     {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
   cases hk; cases hf; cases hx; rfl
 
+private lemma radial_eq_of_formula {A G : Type*} {rgp : ℝ → G → G} {α₁ α₂ : ℝ}
+    {lhs rhs : G} {f : A → G} {x₁ x₂ : A}
+    (h : lhs = rgp α₁ (f x₁)) (hα : α₁ = α₂) (hx : x₁ = x₂) (hf : f x₂ = rhs) :
+    lhs = rgp α₂ rhs := by
+  subst hα; subst hx; subst hf; exact h
+
+private lemma physicalPair_eq_of_formula {A B C D : Type*} [SMul ℝ B] [SMul ℝ C]
+    {α₁ α₂ : ℝ} {lhs : (A × B) × C} {f : D → (A × B) × C} {x₁ x₂ : D} {rhs : (A × B) × C}
+    (h : lhs = (((f x₁).1.1, α₁ • (f x₁).1.2), α₁ • (f x₁).2))
+    (hα : α₁ = α₂) (hx : x₁ = x₂) (hf : f x₂ = rhs) :
+    lhs = ((rhs.1.1, α₂ • rhs.1.2), α₂ • rhs.2) := by
+  subst hα; subst hx; subst hf; exact h
+
 private def castMarkSourceLIE {a b : ℕ} (hEq : a = b) :
     NativeMarkSource 96 a ≃ₗᵢ[ℝ] NativeMarkSource 96 b :=
   hEq ▸ LinearIsometryEquiv.refl ℝ (NativeMarkSource 96 a)
@@ -346,8 +359,6 @@ theorem room_sheet_trace_cell_data
     have hα_old : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ_u.val))).2 = α := by
       rw [hshift_eq, ← hRadEq]; dsimp only [α]; rw [hαEq]; ring
-    have hpair_ch := (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).2
-    rw [hα_old, hshift_eq] at hpair_ch
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (L_s p) := by
       rw [hLsEq, hRadEq]
       have hsm : P_old.samplingRadius • t_c =
@@ -358,6 +369,14 @@ theorem room_sheet_trace_cell_data
     have hold_eq : (P_old.original j_p).physicalPairAtShift x (P_old.samplingRadius • plane_u.1) =
         fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.pair_eq j_p x hmet_x) hshift_heq
+    have hpair_all : (R.packet.original (labels j_p)).physicalPairAtShift x (R.packet.samplingRadius • θ_u.val) =
+        (((fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p)).1.1,
+          α • (fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p)).1.2),
+         α • (fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p)).2) :=
+      physicalPair_eq_of_formula
+        (f := fun v => (P_old.original j_p).physicalPairAtShift x v)
+        (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).2
+        hα_old (congrArg Prod.fst hshift_eq) hold_eq
     let cellPair := nativePhysicalPair j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
       (src.chart (1, cell.angle pt)) (cell.right pt) (cell.left pt)
     have hCellScale := nativePhysicalPair_smul_freq j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
@@ -367,19 +386,14 @@ theorem room_sheet_trace_cell_data
       ((R.packet.original (labels j_p)).inside x hxWin θ_u)
     have hH_r : (R.packet.original (labels j_p)).angular.hessian (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) =
         α • cell.hessian pt :=
-      (congrArg Prod.snd hpair_ch).trans (congrArg (α • ·) (congrArg Prod.snd hold_eq))
+      congrArg Prod.snd hpair_all
     have hPairR_eq : nativePhysicalPair R.normal.stress (R.normal.metric x) R.packet.basis
         (R.normal.row x) (fderiv ℝ R.normal.row x)
         ((R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
         ((R.packet.original (labels j_p)).angular.right (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
         ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val)) =
-        (cellPair.1, α • cellPair.2) := by
-      have h1 : ((R.packet.original (labels j_p)).physicalPairAtShift x (R.packet.samplingRadius • θ_u.val)).1 =
-          (cellPair.1, α • cellPair.2) := by
-        have ha := congrArg Prod.fst hpair_ch
-        have hb := congrArg Prod.fst hold_eq
-        exact ha.trans (by rw [hb]; rfl)
-      exact h1
+        (cellPair.1, α • cellPair.2) :=
+      congrArg Prod.fst hpair_all
     have hGramEq : twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight (α • cell.hessian pt))
         (nativePhysicalPair j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
           (α • src.chart (1, cell.angle pt)) (cell.right pt) (cell.left pt)).1) =
@@ -391,14 +405,18 @@ theorem room_sheet_trace_cell_data
             ((R.packet.original (labels j_p)).angular.right (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
             ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) := by
       rw [hH_r, hCellScale, hPairR_eq]
-    have hGauss_ch := (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).1
-    rw [hα_old, hshift_eq] at hGauss_ch
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
+    have hGauss_all : (R.packet.original (labels j_p)).gaussianParameters x (R.packet.samplingRadius • θ_u.val) =
+        radialGaussianParameters n α (fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x)) :=
+      radial_eq_of_formula (rgp := radialGaussianParameters n)
+        (f := fun v => (P_old.original j_p).gaussianParameters x v)
+        (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).1
+        hα_old (congrArg Prod.fst hshift_eq) hGauss_old
     have hFreqEq_r : α • src.chart (1, cell.angle pt) =
         (R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) :=
-      (congrArg Prod.fst (hGauss_ch.trans (congrArg (radialGaussianParameters n α) hGauss_old))).symm
+      (congrArg Prod.fst hGauss_all).symm
     refine ⟨hGramEq, ?_, ?_, hFreqEq_r⟩
     · unfold gramCross; rw [hGramEq]
     · unfold gramDet; rw [hGramEq]
@@ -422,8 +440,6 @@ theorem room_sheet_trace_cell_data
     have hα1_eq : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₁.val))).2 = α₁ := by
       rw [hshift_eq]; dsimp only [α₁]; ring
-    have hGauss_ch := (hch_eq x (R.packet.samplingRadius • θ₁.val) (hα1_eq.symm ▸ hα1Pos)).1
-    rw [hα1_eq, hshift_eq] at hGauss_ch
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (R.packet.samplingRadius • t₁) := by
       rw [hRadEq]
       have hsm : P_old.samplingRadius • t₁ =
@@ -434,7 +450,12 @@ theorem room_sheet_trace_cell_data
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (R.packet.samplingRadius • t₁, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
-    have hGauss_all := hGauss_ch.trans (congrArg (radialGaussianParameters n α₁) hGauss_old)
+    have hGauss_all : (R.packet.original (labels j_p)).gaussianParameters x (R.packet.samplingRadius • θ₁.val) =
+        radialGaussianParameters n α₁ (fz.gaussianRaw book (R.packet.samplingRadius • t₁, frozen_mean_host R.normal stem x)) :=
+      radial_eq_of_formula (rgp := radialGaussianParameters n)
+        (f := fun v => (P_old.original j_p).gaussianParameters x v)
+        (hch_eq x (R.packet.samplingRadius • θ₁.val) (hα1_eq.symm ▸ hα1Pos)).1
+        hα1_eq (congrArg Prod.fst hshift_eq) hGauss_old
     let wx : Raw := (stem, (R.normal.row x, fderiv ℝ R.normal.row x))
     let pt₁ := (wx, cell.sectionPoint wx + R.packet.samplingRadius • t₁)
     have hPhysPt : NativePhysicalSampleAt j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
