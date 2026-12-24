@@ -553,7 +553,9 @@ theorem stage0_highOrder_affine_row_frame_on_band
     have p := weighted_affine_slope_from_measured_jet metric normRow N.row y change Metric.isOpen_ball smoothNorm
       one 1 atO Subset.rfl ball₁ bounds₁ (N0 ▸ inverse) (by simpa only [one, one_mul] using atFirst) jets
     simpa only [one, one_mul, Λ] using p
-  have slopeI : (scale : ℝ) * ‖change‖ ≤ Λ := (mul_le_of_le_one_left (norm_nonneg _) βone).trans calibrated
+  have slopeI : (scale : ℝ) * ‖change‖ ≤ Λ := by
+    have hscale : (scale : ℝ) ≤ 1 := βone
+    exact (mul_le_of_le_one_left (norm_nonneg change) hscale).trans calibrated
   have slope₁ : (one : ℝ) * ‖change‖ ≤ Λ := by simpa only [one, one_mul] using calibrated
   have lower (z : E n) (hz : z ∈ O) (v : E n) : a₀ * ‖v‖ ≤ ‖fderiv ℝ fn z v‖ := (cls z hz).2 v
   have frI := frameI scale O O Metric.isOpen_ball Subset.rfl fn normReg inj lower highSource.2.1
