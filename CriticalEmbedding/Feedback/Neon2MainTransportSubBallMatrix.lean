@@ -39,8 +39,8 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
@@ -68,7 +68,7 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2SlotConditioningAlgebra
 open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
-open CriticalEmbedding.Feedback.Neon2MainRadialDimensions
+open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -123,6 +123,14 @@ private lemma physicalPair_eq_of_formula {T₁ T₂ T₃ T₄ : Type*} [SMul ℝ
     lhs = ((rhs.1.1, α₂ • rhs.1.2), α₂ • rhs.2) := by
   subst hα; subst hx; subst hf; exact h
 
+private lemma phaseRowGram_smul_right {n : ℕ} (A B : Matrix (Fin n) (Fin 2) ℂ) (α : ℝ) :
+    phaseRowGram A (α • B) = α • phaseRowGram A B := by
+  ext a' b'
+  simp only [phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply,
+    Matrix.conjTranspose_apply, Complex.real_smul, star_mul', Complex.star_def,
+    Complex.conj_ofReal, smul_eq_mul, mul_sub, Finset.mul_sum]
+  congr 1 <;> refine Finset.sum_congr rfl fun x _ => by ring
+
 private lemma gramCross_of_smul_gram {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ} {G : Matrix (Fin 2) (Fin 2) ℂ} {α : ℝ}
     (h1 : twoColumnGram U₁ = α • G) (h2 : twoColumnGram U₂ = G) :
     gramCross U₁ = α * gramCross U₂ := by
@@ -132,8 +140,11 @@ private lemma gramCross_of_smul_gram {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 
 private lemma gramDet_of_smul_gram {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ} {G : Matrix (Fin 2) (Fin 2) ℂ} {α : ℝ}
     (h1 : twoColumnGram U₁ = α • G) (h2 : twoColumnGram U₂ = G) :
     gramDet U₁ = α ^ 2 * gramDet U₂ := by
-  simp only [gramDet, h1, h2, Matrix.det_smul, Fintype.card_fin, Complex.real_smul,
-    Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, Complex.ofReal_pow]
+  unfold gramDet
+  rw [h1, h2, Matrix.det_fin_two, Matrix.det_fin_two]
+  simp only [Matrix.smul_apply, Complex.real_smul, Complex.sub_re, Complex.mul_re,
+    Complex.ofReal_re, Complex.ofReal_im]
+  ring
 
 private lemma gramDet_pos_of_gram_eq {n : ℕ} {U : Matrix (Fin n) (Fin 2) ℂ} {G : Matrix (Fin 2) (Fin 2) ℂ}
     (h : twoColumnGram U = G) (hpos : G.PosDef) : 0 < gramDet U := by
@@ -414,12 +425,9 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     have hGram_U : twoColumnGram U = phaseRowGram pair.1 pair.2 :=
       sqrtWeightedColumns_gram_eq_phaseRowGram H pair.1 pair.2
         hphys_r.2.2.1 hphys_r.2.2.2.1 hphys_r.2.2.2.2.1.posSemidef
-    have hGram_scale : phaseRowGram pair.1 pair.2 = α • phaseRowGram cellPair.1 cellPair.2 := by
-      rw [hPair1_eq, hPair2_eq]
-      ext a' b'
-      simp [phaseRowGram, Matrix.smul_apply, Matrix.mul_apply, Complex.real_smul, Finset.mul_sum,
-        mul_sub, mul_left_comm, mul_comm]
-      ring
+    have hGram_scale : phaseRowGram pair.1 pair.2 = α • phaseRowGram cellPair.1 cellPair.2 :=
+      (congrArg₂ phaseRowGram hPair1_eq hPair2_eq).trans
+        (phaseRowGram_smul_right cellPair.1 cellPair.2 α)
     have hU_eq : twoColumnGram U = α • phaseRowGram cellPair.1 cellPair.2 := hGram_U.trans hGram_scale
     -- Also compute `twoColumnGram U_fz` for ratio equality
     have hphys_fz : NativePhysicalSampleAt j₀ met eb (jet z₀).2.1 (jet z₀).2.2 ξ
