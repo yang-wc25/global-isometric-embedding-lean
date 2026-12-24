@@ -293,7 +293,6 @@ theorem twoPartition_carrier_from_joint_packets
                       (m.support ⊆ pal₀ →
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
-  classical
   intro T Btrans C_hit
   obtain ⟨A, hA, P₀, hP, gain, hGain, entry, hEpos, hEone, hCore⟩ :=
     twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par

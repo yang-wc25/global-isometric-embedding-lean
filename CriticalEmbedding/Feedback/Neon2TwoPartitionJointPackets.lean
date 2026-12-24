@@ -402,7 +402,6 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
                       (m.support ⊆ pal₀ →
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
-  classical
   intro T Btrans C_hit
   have hC_hit : 0 ≤ C_hit := le_trans (by positivity) (le_max_left _ _)
   obtain ⟨A, hA, P₀, hP, carrierFromPaid⟩ := twoPartition_grid_carrier_from_paid_rows

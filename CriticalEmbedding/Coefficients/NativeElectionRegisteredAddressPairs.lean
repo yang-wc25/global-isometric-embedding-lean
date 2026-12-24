@@ -1,10 +1,8 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredHaarMenuData
-import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
-import CriticalEmbedding.Coefficients.NativeMeasuredHaarRatio
-import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredReadings
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredSheetRatios
+import CriticalEmbedding.Coefficients.NativeMeasuredQuadraticInventory
+import CriticalEmbedding.Coefficients.NativeMeasuredHessianTransport
 import CriticalEmbedding.Coefficients.NativeRegisteredAngularRadial
 import CriticalEmbedding.Coefficients.NativePlacedFiniteMaterialTables
-import CriticalEmbedding.Coefficients.NativeElectionRadialCharges
 
 /-!
 # Decoupled Registered Address Pairs (`NativeElectionRegisteredAddressPairs`)
@@ -407,7 +405,6 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
             (shift+(α x.2*c₁) • a.directionAt (book:=book) jet₁ radius x.1+
              (α y.2*c₂) • L (b.directionAt (book:=book) jet₂ radius y.1))).det|≤gain*ρ₀^n*h^par.η} ≤
           fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β) := by
-  classical
   intro Idx templ
   obtain ⟨C,ε₀,m,dᵥ,hC,hε,_,hm,hd,qbound⟩:=book.quadratic_sublevel_inventory haar windows
   obtain ⟨β,rowBasis,hessian⟩:=book.registered_hessian_transport_inventory windows

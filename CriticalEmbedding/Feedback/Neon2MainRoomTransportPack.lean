@@ -748,7 +748,6 @@ theorem room_subBall_transport_pack_of_trace
               (z, (R.packet.original a).offset z +
                 R.packet.samplingRadius •
                   (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
-  classical
   intro μ e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
   let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))

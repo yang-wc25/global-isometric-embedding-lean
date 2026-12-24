@@ -332,7 +332,6 @@ theorem twoPartition_subBall_carrier_of_covers
                       (m.support ⊆ pal₀ →
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
-  classical
   intro T Btrans C_hit
   obtain ⟨A, hA, P_row, hP, gain, hGain, entry, hEpos, hEone, hCore⟩ :=
     twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par
@@ -600,7 +599,6 @@ theorem twoPartition_subBall_carrier_of_atoms
                       (m.support ⊆ pal₀ →
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
-  classical
   intro T Btrans C_hit
   obtain ⟨A, hA, P_row, hP, gain, hGain, entry, hEpos, hEone, hCore⟩ :=
     twoPartition_carrier_from_joint_packets rp bank dual basis J stage orderPos par

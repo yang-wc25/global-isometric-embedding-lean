@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 import CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomTrace
 import CriticalEmbedding.Feedback.Neon2TwoPartitionDetPricing
 
@@ -60,53 +61,6 @@ universe u v
 /-! ## Section 3: Self-Contained Material-Center Determinant Conversion & Mixed Test Pricing -/
 
 section MaterialCenterPricing
-
-/-- Half-radius restriction of `OriginalTerminalTemplates` (namespace-local copy avoiding duplicate
-declaration conflicts with `CriticalEmbedding.lean`). -/
-def twoPartitionHalfRadius
-    {n : ℕ} {M : Type u} {L : Type v} {S : Type}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
-    {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
-    {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
-    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
-    {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
-    {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}
-    {weak : Fin 4 → M → ReferenceAmbient n} {fields : ReferencePulseFields (f := f) weight weak}
-    {g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _)}
-    {B : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
-    {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f := f)
-      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) B}
-    {parameter : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
-    {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n))}
-    {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)}
-    {basis₀ : Basis (Fin n) ℝ (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r : ℝ}
-    (book : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
-      (fields := fields) j₀ basis₀ chart met eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
-    (positive : 0 < r) :
-    OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
-      (fields := fields) j₀ basis₀ chart met eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) (r / 2) where
-  rooms := book.rooms
-  cover := book.cover
-  margin := fun i side room => (half_le_self positive.le).trans (book.margin i side room)
-  template := fun i side room =>
-    (book.template i side room).smaller (r / 2) (half_pos positive) (half_le_self positive.le)
 
 /-- Physical sheet frequency reading from the full cubature node (namespace-local copy). -/
 def twoPartitionMomentFrequency
@@ -200,21 +154,6 @@ theorem twoPartitionMomentFrequency_measurable
     Measurable (twoPartitionMomentFrequency reading z₀ arity shape) :=
   (reading.reference z₀ hz).2.2.1.comp ((materialSheetKey_continuous _ _ j).measurable.comp
     (radialMomentCommonRead R.packet.sheet R.packet.arity arity shape).measurable)
-
-/-- Isometric trivialization of the live kernel at a window point (namespace-local copy). -/
-def twoPartitionActualKernelCoords
-    {n h : ℕ} {M : Type u} {S : Type} {K : Type*}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {F₁ : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ₁ : ℝ}
-    {N₁ : NormalMeanChart S h F₁ e σ₁} {y : E n}
-    {ν : K → ∀ k, Measure (NativeMarkSource 96 k)}
-    {sets : K → ∀ k, Set (NativeMarkSource 96 k)}
-    (P : MaterialHaarRoom ν sets N₁ y) (z₀ : E n) (hz : z₀ ∈ P.window) :
-    (N₁.row z₀).ker ≃ₗᵢ[ℝ] E n :=
-  let dim : Module.finrank ℝ (N₁.row z₀).ker = n :=
-    (P.menu z₀ hz).coordinates.toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
-  ((stdOrthonormalBasis ℝ (N₁.row z₀).ker).reindex (finCongr dim)).repr
 
 /-- Material-center determinant sublevel bound on a pair of original Haar sheets (namespace-local
 replica of `registered_material_moment_word_cost`, avoiding importing `CriticalEmbedding.lean`). -/
@@ -314,7 +253,6 @@ theorem twoPartition_registered_material_moment_word_cost
               (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss} ≤
             ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
               (fee * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
-  classical
   intro Idx templ
   obtain ⟨ε₀, openThreshold, order, dimension, po, pd, positive, registeredDual, rows, charged⟩ :=
     OriginalTerminalTemplates.registered_room_pair_cost
@@ -564,22 +502,6 @@ theorem twoPartition_charged_mixed_test_price
     simpa only [freq, if_pos va, if_pos vb, chartRead, if_pos rfl, idv, ContinuousLinearEquiv.refl_apply,
       twoPartitionMomentFrequency, map_smul] using raw
 
-/-- Half-`β` feedback parameter sharing the same `η` and `stage` (`β' = par.β / 2`), used to
-purchase radial rooms at sampling radius `(r / 2) * h ^ (par.β / 2)` so Band-1's transport ratio
-`(d₁ / w₁) / gap ≈ h ^ (par.β / 2) → 0` while every ordinary and mixed LLL failure bound stays
-strictly tighter than at `par.β`. -/
-def halfBetaFeedbackPar {n stage : ℕ} (par : PhysicalFeedbackParameters n stage) :
-    PhysicalFeedbackParameters n stage where
-  β := par.β / 2
-  η := par.η
-  beta_pos := half_pos par.beta_pos
-  eta_pos := par.eta_pos
-  fine_width := by have := par.fine_width; linarith only [this, par.beta_pos]
-  determinant_loss := by
-    have := par.determinant_loss
-    have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-    nlinarith only [this, hn, par.beta_pos]
-
 /-- Half-`β` sampling-radius (`(r / 2) * h ^ (par.β / 2)`) companion to
 `twoPartition_registered_material_moment_word_cost`, keeping the exact two-band determinant
 threshold `gain * h ^ par.detLoss` and the same (or tighter) LLL pair cost. -/
@@ -679,7 +601,6 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
               (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss} ≤
             ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
               (fee * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
-  classical
   intro Idx templ
   obtain ⟨ε₀, openThreshold, order, dimension, po, pd, positive, registeredDual, rows, charged⟩ :=
     OriginalTerminalTemplates.registered_room_pair_cost

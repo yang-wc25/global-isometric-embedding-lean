@@ -1,18 +1,16 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredStressTests
+import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
+import CriticalEmbedding.Coefficients.NativeElectionRegisteredAddressPairs
 import CriticalEmbedding.Coefficients.NativeRegisteredAngularRadial
-import CriticalEmbedding.Coefficients.NativePlacedFiniteMaterialTables
 import CriticalEmbedding.Coefficients.NativeElectionRadialCharges
 
 /-!
-# Decoupled Registered Address Pairs & Radial Room Trace (`NativeElectionRegisteredRoomTrace`)
+# Decoupled Radial Room Trace Readings & Moment Word Prices (`NativeElectionRegisteredRoomTrace`)
 
-Cleanly isolates `radialMaterialJointFee`, `section RegisteredAddressPairs`, `OriginalRadialRoomTrace`,
-`OriginalRadialSheetReading`, `registered_room_pair_cost`, `registered_moment_word_cost`, and
-`ordinary_moment_word_cost` from `NativeElectionAnchorPrices` / `NativeElectionRadialRoomTrace`.
-Depends only on `NativeMeasuredAnchoredStressTests` (zero dependence on `WeakMaterialQuote`,
-`NativeMeasuredAnchoredWeakQuotes`, `NativeMeasuredAnchoredQuotePrograms`, or `NativeElectionSignedHistory`),
-preserving exact namespace `CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths` and bit-for-bit
-identical public signatures.
+Clean Part-2 slice importing verified `NativeMeasuredRadialTraceData` (`OriginalRadialRoomTrace`,
+`radialMaterialJointFee`, `.to_unregistered`, `.basis_eq`) and `NativeElectionRegisteredAddressPairs`
+(`directionAt`..`registered_mixed_sheet_cost`), providing ONLY the 10 remaining sheet-reading and
+moment-word pricing declarations with zero overlap and zero dependence on `StressTests`,
+`WeakMaterialQuote`, `QuotePrograms`, or `SignedHistory`.
 -/
 
 noncomputable section
@@ -33,13 +31,13 @@ open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorPro
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
-open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint
   AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
   Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
   Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
-  Installation.MasterSeparationWindow Continuation
+  Continuation
 open scoped AtlasParameterInstances
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
@@ -77,9 +75,6 @@ private local instance nativeRadialLaw_volume_haar (k : ℕ) :
     (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
   nativeRadialLaw_haar _
 
-def radialMaterialJointFee (n J:ℕ) (r value joint:ℝ) : ℝ :=
-  (J.factorial:ℝ)*(radial_gaussian_joint_price_before_rooms n J r value).choose*
-    (1+((J:ℝ)+1)*max (1+r) joint)^J
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -145,399 +140,6 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
   (anchors:book.Anchors δ₁ δpos δsmall)
 
-section RegisteredAddressPairs
-
-open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01
-
-local notation "RegisteredOutput" => CriticalEmbedding.E qFrame
-local notation "RegisteredJet" => ((HeldChartMark Model (n/20)×Vg)×(RegisteredOutput→L[ℝ]RegisteredOutput))×
-  ((Vg→L[ℝ]RegisteredOutput)×(Model→L[ℝ]Vg→L[ℝ]RegisteredOutput))
-local notation "registeredValues" i₀:arg => (fun p:HeldChartMark Model (n/20)×Vg=>
-  nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
-    B spray q (fun h x=>(fields.2.1 h x).2) (chart i₀) j₀ p.1)
-local notation "registeredDerivatives" i₀:arg => (fun p:HeldChartMark Model (n/20)×Vg=>
-  nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
-    B spray q (fun h x=>(fields.2.1 h x).2) (chart i₀) j₀ p.1)
-
-/-- The angular covector of the actual addressed native sheet, before
-multiplication by its independently sampled radial coordinate. -/
-def OriginalTerminalTemplates.Address.directionAt {i:«ι»} {side:Bool} (a:book.Address i side)
-    (rawAt:RegisteredJet) (radius:ℝ) (u:NativeMarkSource 96 (a.haarArity (registry:=book))) :
-    StrongDual ℝ Model :=
-  let T:=book.template i side a.room
-  let cell:=T.cell a.center
-  (T.source a.center.val).chart (1,cell.angle (rawAt,cell.sectionPoint rawAt+radius • u))
-
-/-- Reindex the actual radial sheet into the live cell that controls the
-complete material row on the entire selected window. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.registered_radial_sheet
-    {i:«ι»} {x:M} (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
-    (kernel:Set (Old x)) (frames:(a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
-    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁}
-    {y:Model} {radius:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N₁ y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P radius)
-    (registered:menu.RegisteredRawWindow anchors hx stamp kernel frames) (j:Fin P.count) :
-    let l:anchors.Label i true:=(menu.index j).val
-    let fz:=anchors.frozen l
-    ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions RegisteredOutput,
-      ∃ member:observer∈(anchors.family i true l.1).window l.2,
-      let live:=anchors.matched l observer member
-      let K:=bodies i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
-      let μ:=laws i (live.haarSheet (registry:=book)) (live.haarArity (registry:=book))
-      ∃ read:nativeRadialBody (bodies i (P.sheet j) (P.arity j))≃ᵐnativeRadialBody K,
-        MeasurePreserving read
-          (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
-            (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
-          (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
-        ∀z∈P.window,let rawAt:=frozen_mean_jet N₁ (fz.mark,fz.action) z
-          Surjective rawAt.2.1 ∧ _root_.Dist.dist rawAt ((live.mark,live.action),live.nominalJetPair book)<r ∧
-          ∀t,let draw:=nativeRadialSourceSplit _ (read t).val
-            draw.2=(nativeRadialSourceSplit _ t.val).2 ∧
-            live.directionAt (book:=book) rawAt P.samplingRadius draw.1=
-              fz.directionAt (book:=book) rawAt P.samplingRadius
-                (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val) := by
-  intro l fz
-  obtain ⟨observer,member,close⟩:=registered j
-  obtain ⟨read,law,split⟩:=menu.radial_source_angle anchors hx stamp kernel frames j
-  refine ⟨observer,member,read,law,?_⟩
-  intro z hz rawAt
-  refine ⟨N₁.onto z (P.inDomain hz),close z hz,?_⟩
-  intro t draw
-  exact ⟨congrArg Prod.snd (split t),congrArg (fz.directionAt (book:=book) rawAt P.samplingRadius)
-    (congrArg Prod.fst (split t))⟩
-
-
-private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Address i side)
-    (rawAt:RegisteredJet) (close:_root_.Dist.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r) :
-    let T:=book.template i side a.room
-    rawAt∈nativeRawCoverBody (outputOrbitShape (a.room.val.shape (registeredValues i)))
-      (outputOrbitJet (a.room.val.jet (registeredDerivatives i))) (T.window a.center) r := by
-  intro T
-  let o:a.room.val.core ×ˢ orthogonalOutputActions RegisteredOutput:=
-    ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
-  obtain ⟨stem,operators⟩:=max_lt_iff.mp close
-  obtain ⟨row,deriv⟩:=max_lt_iff.mp operators
-  exact ⟨o,a.selected,stem.le,by simpa only [dist_eq_norm] using row.le,
-    by simpa only [dist_eq_norm] using deriv.le⟩
-
-theorem registered_address_continuous {i:«ι»} {side:Bool} (a:book.Address i side)
-    (rawAt:RegisteredJet) (row:Surjective rawAt.2.1)
-    (close:_root_.Dist.dist rawAt ((a.mark,a.action),a.nominalJetPair book)<r)
-    (radius:ℝ) (scale:radius∈Icc 0 r):
-    ContinuousOn (a.directionAt (book:=book) rawAt radius)
-      (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))) := by
-  let T:=book.template i side a.room
-  let cell:=T.cell a.center
-  let take:=fun u:NativeMarkSource 96 (a.haarArity (registry:=book))=>
-    (rawAt,cell.sectionPoint rawAt+radius • u)
-  have cont:Continuous take:=continuous_const.prodMk (continuous_const.add (continuous_id.const_smul radius))
-  obtain ⟨_,_,regular,_,fits⟩:=a.gaussian_guard_domain book
-  have active:=fits rawAt ⟨row,close⟩ radius scale
-  exact (T.source a.center.val).chart.continuous.comp_continuousOn
-    (continuousOn_const.prodMk (regular.2.2.2.continuousOn.comp cont.continuousOn active))
-
-/-- On two addressed cells the second quadratic test is pulled back
-through its actual cotangent chart change. The Hessian floor is for the
-same changed chart and the first cell's moving kernel basis. -/
-theorem OriginalTerminalTemplates.addressed_radial_pair_price
-    {i₁ i₂:«ι»} {s₁ s₂:Bool} (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
-    (jet₁ jet₂:RegisteredJet) (sur₁:Surjective jet₁.2.1) (sur₂:Surjective jet₂.2.1)
-    (close₁:_root_.Dist.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r)
-    (close₂:_root_.Dist.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r)
-    (β₀:Basis (Fin n) ℝ (StrongDual ℝ Model))
-    (βrow:Basis (Fin n) ℝ ((book.template i₁ s₁ a.room).nominatedShape a.center).ker)
-    (transport:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model)
-    {κ coeffC smallTest:ℝ} {power:ℕ} (hκ:0<κ)
-    (hessian:(book.template i₁ s₁ a.room).RegisteredHessianPrice a.center β₀ βrow
-      (((book.template i₂ s₂ b.room).source b.center.val).chart.trans transport) κ)
-    (quadratic:(book.template i₂ s₂ b.room).QuadraticCellPrice b.center coeffC smallTest power)
-    (haar:∀i k l,(laws i k l).IsAddHaarMeasure) (compact:∀i k l,IsCompact (bodies i k l))
-    (dim:2≤n) (shift:StrongDual ℝ Model) (c₁ c₂:ℝ) {h₀ η ρ₀ radius gain:ℝ}
-    (hp:0<h₀) (rp:0<ρ₀) (positive:0<radius) (small:radius≤r) (nn:0≤gain)
-    (ha:ρ₀≤|c₁|) (hb:ρ₀≤|c₂|) (tested:h₀^(η/2)<smallTest) :
-    let t₁:=book.template i₁ s₁ a.room
-    let t₂:=book.template i₂ s₂ b.room
-    let K:=bodies i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
-    let L₂:=bodies i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
-    let μ:=laws i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
-    let ν:=laws i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
-    let rows:=fun l=>rankQKernelGraph (t₁.nominatedShape a.center) jet₁.2.1 (βrow l)
-    let detAt:=fun ξ=>(nativeRegisteredPencilMatrix j₀ β₀ rows ξ).det
-    let α:=fun t:ℝ=>1+radius*(t+1/2)
-    let law₁:=compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)
-    let law₂:=compactMaterialHaar (nativeRadialBody L₂) (nativeRadialLaw ν)
-    let rem:=CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n (1+r) (1+r)
-    (law₁.prod law₂) {z:nativeRadialBody K×nativeRadialBody L₂ |
-      let x:=nativeRadialSourceSplit _ z.1.val
-      let y:=nativeRadialSourceSplit _ z.2.val
-      |detAt (shift+(α x.2*c₁) • a.directionAt (book:=book) jet₁ radius x.1+
-        (α y.2*c₂) • transport (b.directionAt (book:=book) jet₂ radius y.1))|≤gain*ρ₀^n*h₀^η} ≤
-      μ K*(ENNReal.ofReal ((radius^finrank ℝ (NativeMarkSource 96 (b.haarArity (registry:=book))))⁻¹)*
-        ENNReal.ofReal (coeffC*(h₀^(η/2))^((power:ℝ)⁻¹)))+
-      (μ K*ν L₂)*ENNReal.ofReal (radius⁻¹^2*(rem*gain/κ)^(((2*n:ℕ):ℝ)⁻¹)*h₀^(η/(4*(n:ℝ)))) := by
-  intro t₁ t₂ K L₂ μ ν rows detAt α law₁ law₂ rem
-  letI:μ.IsAddHaarMeasure:=haar _ _ _
-  letI:ν.IsAddHaarMeasure:=haar _ _ _
-  have kc:IsCompact K:=compact _ _ _
-  have lc:IsCompact L₂:=compact _ _ _
-  let dir₁:=a.directionAt (book:=book) jet₁ radius
-  let dir₂:=fun y=>transport (b.directionAt (book:=book) jet₂ radius y)
-  have meas₁:Measurable (fun x:K=>dir₁ x.val):=(continuousOn_iff_continuous_restrict.mp
-    (registered_address_continuous a jet₁ sur₁ close₁ radius ⟨positive.le,small⟩)).measurable
-  have meas₂:Measurable (fun y:L₂=>dir₂ y.val):=transport.continuous.measurable.comp
-    (continuousOn_iff_continuous_restrict.mp
-      (registered_address_continuous b jet₂ sur₂ close₂ radius ⟨positive.le,small⟩)).measurable
-  obtain ⟨u,hu,ru⟩:=(MeasurableEmbedding.subtype_coe kc.measurableSet).exists_measurable_extend
-    meas₁ (fun _=>inferInstance)
-  obtain ⟨v,hv,rv⟩:=(MeasurableEmbedding.subtype_coe lc.measurableSet).exists_measurable_extend
-    meas₂ (fun _=>inferInstance)
-  have one (x) (hx:x∈K):u x=dir₁ x:=congrFun ru ⟨x,hx⟩
-  have two (x) (hx:x∈L₂):v x=dir₂ x:=congrFun rv ⟨x,hx⟩
-  have input₁:=registered_address_membership a jet₁ close₁
-  have input₂:=registered_address_membership b jet₂ close₂
-  let chart₂:=((t₂.source b.center.val).chart.trans transport)
-  have signed:=hessian jet₁ input₁
-  have charge:=native_registered_mixed_sheet_price μ ν K L₂ kc lc j₀ β₀ rows
-    (by simpa only [Fintype.card_fin] using dim) u v hu hv chart₂ shift c₁ c₂ hp rp positive
-    small hκ nn ha hb tested
-  have quadraticCharge (Q:QuadraticForm ℝ (StrongDual ℝ Model))
-      (normed:homogeneousCoefficientNorm (Q.comp chart₂.toLinearMap)=1) (t:ℝ) (ht:0<t) (ht':t<smallTest) :
-      ν {y∈L₂ | |Q (v y)|≤t}≤ENNReal.ofReal ((radius^finrank ℝ
-        (NativeMarkSource 96 (b.haarArity (registry:=book))))⁻¹)*ENNReal.ofReal (coeffC*t^((power:ℝ)⁻¹)) := by
-    have actual:{y∈L₂ | |Q (v y)|≤t}={y∈L₂ | |(Q.comp transport.toLinearMap)
-        (b.directionAt (book:=book) jet₂ radius y)|≤t} := by
-      ext y
-      constructor <;> rintro ⟨inside,h⟩ <;> refine ⟨inside,?_⟩
-      · simpa only [two y inside] using h
-      · simpa only [two y inside] using h
-    rw [actual]
-    exact quadratic jet₂ input₂ radius positive small (Q.comp transport.toLinearMap) normed t ht ht'
-  have lower(x)(hx:x∈K):
-      2*κ≤homogeneousCoefficientNorm ((LinearMap.BilinMap.toQuadraticMap (fderiv ℝ (fderiv ℝ detAt) (u x)).toLinearMap₁₂).comp
-        chart₂.toLinearMap):=by rw [one x hx];exact signed.2 radius positive.le small x hx
-  have bound:=charge quadraticCharge lower
-  simp only [Fintype.card_fin] at bound
-  apply le_trans (le_of_eq _) bound
-  congr 1
-  ext z
-  change |detAt _|≤_ ↔ |detAt _|≤_
-  rw [one _ z.1.property.1,two _ z.2.property.1]
-
-/-- The ordinary failure estimate is read from the very sheet used in
-the positive moment rule. The new radial coordinate disappears under
-the original angular marginal, while the other sheets keep their mass. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.registered_ordinary_price
-    {i:«ι»} {x:M} (hx:x∈(extChartAt IM (chart i)).source) (stamp:HeldChartMark Model (n/20))
-    (kernel:Set (Old x)) (frames:(a:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm a)
-    {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ} {N₁:NormalMeanChart Vg qFrame F₁ e₁ σ₁}
-    {y:Model} {radius:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N₁ y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P radius) {demand:Model→StrongDual ℝ Vg}
-    (receipt:menu.WindowReceipt anchors hx stamp kernel frames demand)
-    (haar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
-    (z₀:Model) (hz:z₀∈P.window) (atMetric:N₁.metric z₀=met)
-    (j:Fin P.count) {k:ℕ} (arity:Fin k→ℕ) (l:Fin k)
-    (read:nativeRadialBody (nativeSamplingUnitBall (arity l))→bodies i (P.sheet j) (P.arity j))
-    (projected:MeasurePreserving read (compactMaterialHaar (nativeRadialBody (nativeSamplingUnitBall (arity l)))
-      (nativeRadialLaw (volume:Measure (NativeMarkSource 96 (arity l))))) (P.sheetLaw j))
-    (rate:radialMomentBody arity→ℝ)
-    (same:∀θ,rate θ=P.fieldRatio j z₀ (read (radialMomentSheet arity l θ)))
-    (ε₀:ℝ) (positive:0≤ε₀) (unit:ε₀≤1) :
-    (radialMomentHaar arity).real (spectralFailure rate ε₀)≤
-      (radialOtherSheetMass arity l).toReal*(anchors.ordinaryRatioBudget*ε₀/P.samplingRadius) := by
-  letI:((laws i) (P.sheet j) (P.arity j)).IsAddHaarMeasure:=haar _ _
-  letI:IsFiniteMeasure (P.sheetLaw j):=(compactMaterialHaar_spec _ _ (compact _ _)).1
-  have original:=OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.ordinary_ratio_sheet_failure anchors hx stamp kernel frames menu receipt haar compact
-    z₀ hz j ε₀ positive unit
-  rw [←menu.fieldRatio_eq anchors hx stamp kernel frames j z₀ atMetric] at original
-  let B:=spectralFailure (P.fieldRatio j z₀) ε₀
-  have source:(P.sheetLaw j).real B≤anchors.ordinaryRatioBudget*ε₀/P.samplingRadius:=by
-    have price:=ENNReal.toReal_mono ENNReal.ofReal_ne_top original
-    rw [ENNReal.toReal_ofReal (div_nonneg (mul_nonneg (zero_le_one.trans
-      anchors.ordinaryRatioBudget_spec.1) positive) P.radius_pos.le)] at price
-    exact price
-  have pull:spectralFailure rate ε₀=(read ∘ radialMomentSheet arity l) ⁻¹' B:=by
-    rw [funext same]
-    rfl
-  rw [pull]
-  exact (radialMomentSheet_event_price arity l (P.sheetLaw j) read projected B).trans
-    (mul_le_mul_of_nonneg_left source ENNReal.toReal_nonneg)
-
-
-
-
-
-/-- All the determinants used by the two-sheet sublevel bound are
-charged to the original finite book. The kernel basis is chosen once per
-first cell, independently of the second cell, the frame and the amplitude. -/
-theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
-    (windows:∀i side room,(book.template i side room).QuadraticWindows)
-    (haar:∀i k l,(laws i k l).IsAddHaarMeasure) (compact:∀i k l,IsCompact (bodies i k l))
-    (rp:0<r) (spatial:2≤n) :
-    let Idx:=Σi:«ι»,Σside:Bool,Σroom:book.rooms i side,(book.template i side room).centers
-    let templ:=fun u:Idx=>book.template u.1 u.2.1 u.2.2.1
-    ∃ ε₀:ℝ,0<ε₀ ∧ ∃m dᵥ:ℕ,0<m ∧ 0<dᵥ ∧
-    let exponent:=min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
-    0<exponent ∧ ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
-      ∃rowBasis:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
-      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>0,
-      ∀(i₁ i₂:«ι») (s₁ s₂:Bool) (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
-        (L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),‖L.symm.toContinuousLinearMap‖≤ inverseBound→
-      ∀(jet₁ jet₂:RegisteredJet),Surjective jet₁.2.1→Surjective jet₂.2.1→
-        _root_.Dist.dist jet₁ ((a.mark,a.action),a.nominalJetPair book)<r →
-        _root_.Dist.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r →
-      ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
-      ∀shift:StrongDual ℝ Model,∀c₁ c₂ ρ₀:ℝ,0<ρ₀→ρ₀≤|c₁|→ρ₀≤|c₂|→
-        let idx:Idx:=⟨i₁,s₁,a.room,a.center⟩
-        let rows:=fun l=>rankQKernelGraph ((templ idx).nominatedShape a.center) jet₁.2.1 (rowBasis idx l)
-        let K:=bodies i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
-        let L₂:=bodies i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
-        let μ:=laws i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
-        let ν:=laws i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
-        let law₁:=compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)
-        let law₂:=compactMaterialHaar (nativeRadialBody L₂) (nativeRadialLaw ν)
-        let radius:=r*h^par.β
-        let α:=fun t:ℝ=>1+radius*(t+1/2)
-        (law₁.prod law₂).real {z:nativeRadialBody K×nativeRadialBody L₂ |
-          let x:=nativeRadialSourceSplit _ z.1.val
-          let y:=nativeRadialSourceSplit _ z.2.val
-          |(nativeRegisteredPencilMatrix j₀ (β idx) rows
-            (shift+(α x.2*c₁) • a.directionAt (book:=book) jet₁ radius x.1+
-             (α y.2*c₂) • L (b.directionAt (book:=book) jet₂ radius y.1))).det|≤gain*ρ₀^n*h^par.η} ≤
-          fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β) := by
-  classical
-  intro Idx templ
-  obtain ⟨C,ε₀,m,dᵥ,hC,hε,_,hm,hd,qbound⟩:=book.quadratic_sublevel_inventory haar windows
-  obtain ⟨β,rowBasis,hessian⟩:=book.registered_hessian_transport_inventory windows
-  have hn:0<n:=by omega
-  refine ⟨ε₀,hε,m,dᵥ,hm,hd,?_⟩
-  intro exponent
-  refine ⟨lt_min (by positivity) (by positivity),β,rowBasis,?_⟩
-  intro inverseBound gain hInv hGain
-  obtain ⟨κ,hκ,pairs⟩:=hessian inverseBound hInv
-  let dimension (u:Idx):ℕ:=finrank ℝ (NativeMarkSource 96 ((templ u).cell u.2.2.2).d)
-  let mass (u:Idx):ℝ:=(laws u.1 ⟨u.2.2.2.val.val.1,u.2.2.1.val.subset u.2.2.2.val.property.1⟩
-    ((templ u).cell u.2.2.2).d).real (bodies u.1
-      ⟨u.2.2.2.val.val.1,u.2.2.1.val.subset u.2.2.2.val.property.1⟩ ((templ u).cell u.2.2.2).d)
-  let rem:=CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n (1+r) (1+r)
-  let factor:=(rem*gain/κ)^(((2*n:ℕ):ℝ)⁻¹)
-  have remPos:0<rem:=CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos n
-    (by linarith only [rp]) (by linarith only [rp])
-  have factorNN:0≤factor:=Real.rpow_nonneg (div_nonneg (mul_nonneg remPos.le hGain) hκ.le) _
-  let cost (uv:Idx×Idx):ℝ:=(r^dimension uv.2)⁻¹*(mass uv.1*C)+r⁻¹^2*(mass uv.1*mass uv.2*factor)
-  have costNN (uv:Idx×Idx):0≤cost uv:=
-    add_nonneg (mul_nonneg (inv_nonneg.mpr (pow_nonneg rp.le _)) (mul_nonneg ENNReal.toReal_nonneg hC.le))
-      (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) factorNN))
-  let fee:=1+∑uv:Idx×Idx,cost uv
-  refine ⟨fee,add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg (fun uv _=>costNN uv)),?_⟩
-  intro i₁ i₂ s₁ s₂ a b L hL jet₁ jet₂ sur₁ sur₂ close₁ close₂ stage par h hp one tested
-    shift c₁ c₂ ρ₀ hρ ha hb idx rows K L₂ μ ν law₁ law₂ radius α
-  let other:Idx:=⟨i₂,s₂,b.room,b.center⟩
-  letI:μ.IsAddHaarMeasure:=haar _ _ _
-  letI:ν.IsAddHaarMeasure:=haar _ _ _
-  have mf:μ K≠∞:=(show IsCompact K from compact _ _ _).measure_lt_top.ne
-  have nf:ν L₂≠∞:=(show IsCompact L₂ from compact _ _ _).measure_lt_top.ne
-  have pos:0<radius:=mul_pos rp (Real.rpow_pos_of_pos hp _)
-  have small:radius≤r:=mul_le_of_le_one_right rp.le (Real.rpow_le_one hp.le one par.beta_pos.le)
-  have quad:=qbound i₂ s₂ b.room b.center
-  have dimBound:dimension other≤dᵥ:=by have hdim:=quad.1;change dimension other+1≤dᵥ at hdim;omega
-  have raw:=book.addressed_radial_pair_price a b jet₁ jet₂ sur₁ sur₂ close₁ close₂
-    (β idx) (rowBasis idx) L hκ (pairs idx other L hL) quad.2 haar compact spatial
-    shift c₁ c₂ hp hρ pos small hGain ha hb tested
-  have A:0≤mass idx*C:=mul_nonneg ENNReal.toReal_nonneg hC.le
-  have B:0≤mass idx*mass other*factor:=mul_nonneg (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) factorNN
-  have analytic:=mixed_radial_sublevel_power hm hn dimBound hd hp one rp par.beta_pos.le par.eta_pos.le
-    A B (min_le_left _ _) (min_le_right _ _)
-  have finite₁:μ K*(ENNReal.ofReal ((radius^dimension other)⁻¹)*
-      ENNReal.ofReal (C*(h^(par.η/2))^((m:ℝ)⁻¹)))≠∞:=ENNReal.mul_ne_top mf (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
-  have finite₂:μ K*ν L₂*ENNReal.ofReal (radius⁻¹^2*factor*h^(par.η/(4*(n:ℝ))))≠∞:=ENNReal.mul_ne_top (ENNReal.mul_ne_top mf nf) ENNReal.ofReal_ne_top
-  have reduced:=ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨finite₁,finite₂⟩) raw
-  rw [ENNReal.toReal_add finite₁ finite₂] at reduced
-  simp only [ENNReal.toReal_mul,ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg pos.le _)),
-    ENNReal.toReal_ofReal (mul_nonneg hC.le (Real.rpow_nonneg (Real.rpow_nonneg hp.le _) _)),
-    ENNReal.toReal_ofReal (mul_nonneg (mul_nonneg (sq_nonneg _) factorNN) (Real.rpow_nonneg hp.le _))] at reduced
-  have major:cost (idx,other)≤fee:=by
-    have bound:=Finset.single_le_sum (f:=cost) (fun x _=>costNN x) (Finset.mem_univ (idx,other))
-    dsimp only [fee];linarith
-  apply le_trans reduced
-  apply le_trans _ (mul_le_mul_of_nonneg_right major (Real.rpow_nonneg hp.le _))
-  convert analytic using 1 <;> dsimp only [cost,mass,dimension,idx,other,factor,rem,radius,exponent] <;> ring
-
-
-end RegisteredAddressPairs
-
-/-- The original opening, angular marginal and fixed material reference
-belong to this elected radial room, including after the spatial partition. -/
-def OriginalRadialRoomTrace
-    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
-    (R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm) (keepRegistration : Bool := false) : Prop :=
-  ∃y:Model,∃N:NormalMeanChart Vg qFrame site.reference (site.chart i) site.σ,
-  ∃P:MaterialHaarRoom (laws i) (bodies i) N y,∃hx:xm∈(extChartAt IM (chart i)).source,
-  ∃stamp kernel frame,∃menu:anchors.HaarMenu hx stamp kernel frame P a,
-    MaterialEstimateWithRows keepRegistration
-      (Nonempty (menu.WindowReceipt anchors hx stamp kernel frame
-        ((integerFeedbackStressRead j₀) ∘ chartTensorField (site.chart i) site.demand.val)))
-      (menu.RegisteredRawWindow anchors hx stamp kernel frame ∧ Convex ℝ P.window) ∧
-    ∃labels:Fin P.count≃Fin R.packet.count,
-      R.center=y ∧ R.normal=N ∧ P.RadialGaussianReadings R.packet labels ∧ R.packet.window=P.window ∧
-      (∀j,R.packet.arity (labels j)=P.arity j+1 ∧ R.packet.sheet (labels j)=P.sheet j) ∧
-      (∀ degree m:ℕ,∀price coord:ℝ,0≤price → book.GaussianJets δ₁ 3 (degree+1+m) price →
-        1≤coord → ‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord →
-        ‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord →
-        (∀j,nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j)) →
-        R.packet.FrozenAngularJets (degree+1+m) (radialMaterialJointFee n (degree+1+m) r price price)) ∧
-        ∀ j,∃ read : nativeRadialBody (bodies i (P.sheet j) (P.arity j)) ≃ᵐ
-              nativeRadialBodies (bodies i) (R.packet.sheet (labels j)) (R.packet.arity (labels j)),
-          MeasurePreserving read
-            (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
-              (nativeRadialLaw (laws i (P.sheet j) (P.arity j)))) (R.packet.sheetLaw (labels j)) ∧
-          MeasurePreserving ((nativeRadialAngularKey _) ∘ read.symm)
-            (R.packet.sheetLaw (labels j)) (P.sheetLaw j) ∧
-          MaterialEstimateWithRows keepRegistration
-            (∀z∈P.window,∀θ,R.packet.fieldRatio (labels j) z θ=
-              P.fieldRatio j z (nativeRadialAngularKey _ (read.symm θ)))
-            (R.packet.basis=P.basis ∧ ∀z∈P.window,∀θ,
-              let draw:=read.symm θ
-              let key:=nativeRadialAngularKey _ draw
-              let α:=1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
-              let fresh:=R.packet.original (labels j)
-              let old:=P.original j
-              fresh.frequency (z,fresh.offset z+R.packet.samplingRadius • θ.val)=
-                α • old.frequency (z,old.offset z+P.samplingRadius • key.val)) ∧
-          ∀ part reg cc inside order (z : R.active) (θ : R.packet.commonBody) (d : ℝ),
-            let mark := ((R.dividedGaussian part reg cc inside order).menu (labels j)).mark θ (d,z.val)
-            let draw := read.symm (R.packet.key (labels j) θ)
-            let key := nativeRadialAngularKey _ draw
-            let old := P.original j
-            let p := (z.val,old.offset z.val+P.samplingRadius • key.val)
-            let α := 1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
-            let coords := EuclideanSpace.equiv (Fin n) ℝ
-            mark.frequency=α • old.frequency p ∧
-            mark.damping=markHessianForm (α • old.angular.hessian p) coords Complex.imCLM ∧
-            mark.chirp=markHessianForm (α • old.angular.hessian p) coords Complex.reCLM ∧
-            α∈Icc (1:ℝ) (1+P.samplingRadius) ∧
-            ∀(K:Set Model),IsCompact K → Convex ℝ K → K⊆P.window →
-            ∀(v:{s:ℝ//0<s}) (J:ℕ),1≤J → ∀fee:ℝ,P.JointCoefficientPrice J v K fee →
-            ∀zref∈K,z.val∈K → ∀transition:Model→L[ℝ]Model,
-              let target := α • old.frequency (zref,old.offset zref+P.samplingRadius • key.val)
-              ‖mark.frequency.comp transition-target.comp transition‖≤
-                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.Dist.dist z.val zref)*‖transition‖
-
-theorem OriginalRadialRoomTrace.to_unregistered
-    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
-    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm} {keepRegistration:Bool}
-    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRegistration) :
-    OriginalRadialRoomTrace (δ₁:=δ₁) anchors R := by
-  cases keepRegistration
-  · exact trace
-  · obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,center,normal,readings,window,
-      shape,angular,fields⟩:=trace
-    refine ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt.1,labels,center,normal,readings,window,
-      shape,angular,?_⟩
-    intro j
-    obtain ⟨read,law,marginal,ratio,marks⟩:=fields j
-    exact ⟨read,law,marginal,ratio.1,marks⟩
 
 /-- The frequency tested at the reference is the chart frequency of the
 original elected cell. The radial scalar, angular coordinate and original
@@ -665,18 +267,7 @@ theorem OriginalRadialRoomTrace.address_frequency_on_window
   rwa [target] at bound
 
 
-/-- The radial product purchase keeps the basis of the original signed pencil. -/
-theorem OriginalRadialRoomTrace.basis_eq
-    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
-    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm}
-    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true) : R.packet.basis=eb := by
-  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,_,labels,_,_,_,_,_,_,fields⟩:=trace
-  obtain ⟨_,_,_,whole,_⟩:=fields ⟨0,P.positiveCount⟩
-  exact whole.2.1.trans menu.basis_eq
 
-
-open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
 /-- For each registered physical sheet choose its live book address once. The
 change of variables carries the actual sheet law, and the same transformed draw
 gives the frequency tested at every reference in its original room. -/
@@ -851,7 +442,6 @@ theorem OriginalTerminalTemplates.registered_room_pair_cost
             (shift+(α u₁.2*c₁) • A.live.directionAt (book:=book) raw₁ radius u₁.1+
               (α u₂.2*c₂) • L (B₂.live.directionAt (book:=book) raw₂ radius u₂.1))).det|≤gain*ρ₀^n*h^par.η} ≤
           fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β) := by
-  classical
   intro Idx templ
   obtain ⟨ε,hε,m,dᵥ,hm,hd,he,β,basis,menu⟩:=book.registered_mixed_sheet_cost windows haar compact rp spatial
   refine ⟨ε,hε,m,dᵥ,hm,hd,he,β,basis,?_⟩
@@ -1058,7 +648,6 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
               (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^par.detLoss} ≤
             ((radialOtherSheetMass arity₁ j).toReal*(radialOtherSheetMass arity₂ k).toReal)*
               (fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
-  classical
   intro Idx templ
   obtain ⟨ε₀,hε,m₀,d₀,hm,hd,he,β₀,basis,menu⟩:=
     OriginalTerminalTemplates.registered_room_pair_cost (book:=cbk) (anchors:=bank)
