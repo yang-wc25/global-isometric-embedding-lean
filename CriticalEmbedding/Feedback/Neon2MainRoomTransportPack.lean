@@ -89,6 +89,35 @@ private lemma congrArg₂_fn {α β γ : Type*} (f : α → β → γ) {a₁ a�
     (ha : a₁ = a₂) (hb : b₁ = b₂) : f a₁ b₁ = f a₂ b₂ := by
   subst ha; subst hb; rfl
 
+private lemma congrArg_nativePhysicalPair {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {m₁ m₂ : S ≃L[ℝ] StrongDual ℝ S}
+    (hs : s₁ = s₂) (hm : m₁ = m₂)
+    (eb : Module.Basis (Fin n) ℝ (E n))
+    (row : S →L[ℝ] E (criticalDim n - n)) (drow : E n →L[ℝ] S →L[ℝ] E (criticalDim n - n))
+    (ξ : StrongDual ℝ (E n)) (bR : Fin 2 → StrongDual ℝ (E n)) (lL : Fin 2 → S) :
+    nativePhysicalPair s₁ m₁ eb row drow ξ bR lL = nativePhysicalPair s₂ m₂ eb row drow ξ bR lL := by
+  subst hs; subst hm; rfl
+
+private lemma phaseRowGram_smul_right {n : ℕ} (A B : Matrix (Fin n) (Fin 2) ℂ) (α : ℝ) :
+    phaseRowGram A (α • B) = α • phaseRowGram A B := by
+  ext a' r'
+  simp only [phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply,
+    Matrix.conjTranspose_apply, Complex.real_smul, star_mul', Complex.star_def,
+    Complex.conj_ofReal, smul_eq_mul, mul_sub, Finset.mul_sum]
+  congr 1 <;> refine Finset.sum_congr rfl fun x _ => by ring
+
+private lemma gram_re_le_of_eq {G₁ G₂ : Matrix (Fin 2) (Fin 2) ℂ} {c : ℝ} {v : EuclideanSpace ℂ (Fin 2)}
+    (hG : G₁ = G₂) (h : c ≤ (star (fun l => v l) ⬝ᵥ G₂ *ᵥ (fun l => v l)).re) :
+    c ≤ (star (fun l => v l) ⬝ᵥ G₁ *ᵥ (fun l => v l)).re := by
+  subst hG; exact h
+
+private lemma spectral_gap_of_eq {c₁ c₂ d₁ d₂ gap u v : ℝ}
+    (hc : c₁ = c₂) (hd : d₁ = d₂)
+    (h : gap ≤ |(u + 1) * spectralPlus c₂ d₂ + (v + 1) * spectralMinus c₂ d₂|) :
+    gap ≤ |(u + 1) * spectralPlus c₁ d₁ + (v + 1) * spectralMinus c₁ d₁| := by
+  subst hc; subst hd; exact h
+
 /-- **Complete Per-Room Sub-Ball Transport Pack (`room_subBall_transport_pack_of_trace`)**:
 Combines `room_subBall_ang_open_nbhd`, `room_sheet_trace_cell_data`, `room_subBall_raw_and_cone`,
 `room_sheet_homotopy_and_projection`, and `room_continuum_transport_spec` for ALL sheets of one
@@ -257,7 +286,8 @@ theorem room_subBall_transport_pack_of_trace
       ∃ qIdx, γ / 2 ≤ inner ℝ ((R.packet.templateRaw slots₂ z a).2.1 ((R.packet.templateRaw slots₂ z a).1 qIdx)) u)
     (hRawJet : WeightedJetBound N_raw w_raw R.packet.window (R.packet.templateRaw slots₂) slowFee₂)
     -- Sub-ball resonance floor on `t₀ + c_sub_min • radialMomentBody arity` for every sheet `j_r`
-    (hSubBallRes : ∀ (j_r : Fin R.packet.count), ∀ z ∈ O_big, ∀ u ∈ radialMomentBody arity,
+    (hSubBallRes : ∀ (j_r : Fin R.packet.count), ∀ z ∈ O_big,
+      ∀ (u : radialMomentAmbient arity) (hu : u ∈ radialMomentBody arity),
       let hj : arity j_r + 1 = R.packet.arity j_r := (congrFun hShape j_r).symm
       let θ_u : nativeRadialBodies
           (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
@@ -775,7 +805,13 @@ theorem room_subBall_transport_pack_of_trace
   have hOinWin : O ⊆ R.packet.window := hOinBig.trans hObigWin
   have hObigDom : O_big ⊆ R.normal.domain := hObigWin.trans R.packet.inDomain
   have hDimS : Module.finrank ℝ (StressCoordinateModel n) = n + (criticalDim n - n) := by
-    have h := registeredStressCoordinateModel_finrank n
+    have h1 : Module.finrank ℝ (StressCoordinateModel n) = (n + 1).choose 2 := finrank_euclideanSpace_fin
+    have h2 : (n + 1).choose 2 = criticalDim n := by
+      rw [Nat.choose_two_right, CriticalEmbedding.criticalDim, Nat.add_sub_cancel, mul_comm]
+    have h3 : n ≤ criticalDim n := by
+      rw [CriticalEmbedding.criticalDim]
+      have : 2 * n ≤ n * (n + 1) := by nlinarith only [pos]
+      omega
     omega
   have hInvEx (x : E n) (hx : x ∈ O_big) :
       ∃ R_inv : E (criticalDim n - n) →L[ℝ] StressCoordinateModel n,
@@ -857,14 +893,14 @@ theorem room_subBall_transport_pack_of_trace
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       rw [R.tensor_eq, congrFun R.metric_eq p.1]
-      simpa only [ptOf, HOf, ξOf, bRightOf, lLeftOf, hLs] using h1.2.2.2.2
+      simpa only [ptOf, HOf, ξOf, bRightOf, lLeftOf, cellOf, srcOf, hLs] using h1.2.2.2.2
     have hOrd_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         Module.finrank ℝ (mixedStressPencil R.normal.stress (R.normal.row p.1) (ξOf j_r p)).ker = 2 := by
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
-      rw [R.tensor_eq]; simpa only [ptOf, ξOf, hLs] using h1.2.2.2.1
+      rw [R.tensor_eq]; simpa only [ptOf, ξOf, cellOf, srcOf, hLs] using h1.2.2.2.1
     have hHXMem_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r p rc.1 rc.2), ξOf j_r p) ∈
           compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ := by
@@ -876,22 +912,22 @@ theorem room_subBall_transport_pack_of_trace
       have hEnt := (hCbkRat (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _ hαIcc
       have hSymm : (HOf j_r p).transpose = HOf j_r p := (hSample_j p hp).2.2.1
-      refine ⟨norm_hessVec_le_of_entrywise hMHmat.le (fun r' c' => by simpa only [ptOf, HOf, hLs] using hEnt r' c'),
-        by simpa only [ptOf, ξOf, hLs] using h1.2.1, fun v => ?_⟩
+      refine ⟨norm_hessVec_le_of_entrywise hMHmat.le (fun r' c' => by simpa only [ptOf, HOf, cellOf, hLs] using hEnt r' c'),
+        by simpa only [ptOf, ξOf, cellOf, srcOf, hLs] using h1.2.1, fun v => ?_⟩
       rw [hessVecToSymMatrix_of_symm (HOf j_r p) hSymm]
-      simpa only [ptOf, HOf, hLs] using h1.1 v
+      simpa only [ptOf, HOf, cellOf, hLs] using h1.1 v
     have hLlNorm_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) (a : Fin 2) : ‖lLeftOf j_r p a‖ ≤ M_ll := by
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _ ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
-      simpa only [ptOf, lLeftOf, hLs] using h1.2.2.1 a
+      simpa only [ptOf, lLeftOf, cellOf, hLs] using h1.2.2.1 a
     have hIntr_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) (w : StressCoordinateModel n) :
         c_intr * ‖w‖ ^ 2 ≤ intrCokernelQuad R.normal.stress (R.normal.row p.1) (ξOf j_r p) (lLeftOf j_r p) w := by
       obtain ⟨t_c, htc, hLs, hα, _⟩ := hPtMem p hp
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).2 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         (hInvEx p.1 hp.1) R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩ w
-      rw [R.tensor_eq]; simpa only [ptOf, ξOf, lLeftOf, hLs] using h1
+      rw [R.tensor_eq]; simpa only [ptOf, ξOf, lLeftOf, cellOf, srcOf, hLs] using h1
     have hUfloor_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         let pair := nativePhysicalPair R.normal.stress (R.normal.metric p.1) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
           (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) (ξOf j_r p) (bRightOf j_r p) (lLeftOf j_r p)
@@ -909,34 +945,24 @@ theorem room_subBall_transport_pack_of_trace
       · intro v
         have hG := (hCbkRat (roomOf j_r) (kOf j_r)).2 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
           (hInvEx p.1 hp.1) R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _ hαIcc v
-        have hGramId : twoColumnGram Z =
-            (α0Of j_r + LαOf j_r p.2) • phaseRowGram
-              (nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-                (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p)))
-                (bRightOf j_r p) (lLeftOf j_r p)).1
-              (nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-                (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p)))
-                (bRightOf j_r p) (lLeftOf j_r p)).2 := by
-          have hZeq := sqrtWeightedColumns_gram_eq_phaseRowGram (HOf j_r p) pair.1 pair.2 hSamp.2.2.1 hSamp.2.2.2.1
-            hSamp.2.2.2.2.1.posSemidef
-          rw [hZeq]
-          have hPsmul : pair = ((nativePhysicalPair j₀ (registeredStressCoordinateMetric n)
-              (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (R.normal.row p.1) (fderiv ℝ R.normal.row p.1)
-              ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p))) (bRightOf j_r p) (lLeftOf j_r p)).1,
-            (α0Of j_r + LαOf j_r p.2) • (nativePhysicalPair j₀ (registeredStressCoordinateMetric n)
-              (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (R.normal.row p.1) (fderiv ℝ R.normal.row p.1)
-              ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p))) (bRightOf j_r p) (lLeftOf j_r p)).2) := by
-            dsimp only [pair, ξOf]; rw [R.tensor_eq, congrFun R.metric_eq p.1]
-            exact nativePhysicalPair_smul_freq j₀ (registeredStressCoordinateMetric n)
-              (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) _ _ _
-          rw [hPsmul]
-          ext a' r'
-          simp only [phaseRowGram, Matrix.smul_apply, Matrix.sub_apply, Matrix.mul_apply,
-            Matrix.conjTranspose_apply, Complex.real_smul, star_mul', Complex.star_def,
-            Complex.conj_ofReal, smul_eq_mul]
-          simp only [mul_sub, Finset.mul_sum]
-          congr 1 <;> refine Finset.sum_congr rfl fun x _ => by ring
-        rw [hGramId]; simpa only [ptOf, bRightOf, lLeftOf, hLs] using hG
+        let basePair := nativePhysicalPair j₀ (registeredStressCoordinateMetric n)
+          (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (R.normal.row p.1) (fderiv ℝ R.normal.row p.1)
+          ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p))) (bRightOf j_r p) (lLeftOf j_r p)
+        have hPsmul : pair = (basePair.1, (α0Of j_r + LαOf j_r p.2) • basePair.2) :=
+          (congrArg_nativePhysicalPair R.tensor_eq (congrFun R.metric_eq p.1)
+            (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (R.normal.row p.1) (fderiv ℝ R.normal.row p.1)
+            (ξOf j_r p) (bRightOf j_r p) (lLeftOf j_r p)).trans
+          (nativePhysicalPair_smul_freq j₀ (registeredStressCoordinateMetric n)
+            (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (R.normal.row p.1) (fderiv ℝ R.normal.row p.1)
+            (α0Of j_r + LαOf j_r p.2) ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p)))
+            (bRightOf j_r p) (lLeftOf j_r p))
+        have hGramId : twoColumnGram Z = (α0Of j_r + LαOf j_r p.2) • phaseRowGram basePair.1 basePair.2 :=
+          (sqrtWeightedColumns_gram_eq_phaseRowGram (HOf j_r p) pair.1 pair.2
+            hSamp.2.2.1 hSamp.2.2.2.1 hSamp.2.2.2.2.1.posSemidef).trans
+          ((congrArg₂ phaseRowGram (congrArg Prod.fst hPsmul) (congrArg Prod.snd hPsmul)).trans
+            (phaseRowGram_smul_right basePair.1 basePair.2 (α0Of j_r + LαOf j_r p.2)))
+        exact gram_re_le_of_eq hGramId
+          (by simpa only [basePair, ptOf, bRightOf, lLeftOf, cellOf, srcOf, hLs] using hG)
       · intro u₁ hu₁ v₁ hv₁
         obtain ⟨u, hu, heq⟩ := hΩsubBall p.2 hp.2
         have hM := hPairMatch p.1 (hObigWin hp.1)
@@ -949,9 +975,8 @@ theorem room_subBall_transport_pack_of_trace
             R.tensor_eq (congrFun R.metric_eq p.1)
         have hCrossEq := (congrArg gramCross hZsm).trans hM.2.1
         have hDetEq := (congrArg gramDet hZsm).trans hM.2.2.1
-        rw [hCrossEq, hDetEq]
         have hSub := hSubBallRes j_r p.1 hp.1 u hu u₁ hu₁ v₁ hv₁
-        simpa only [heq, hRadEq] using hSub
+        exact spectral_gap_of_eq hCrossEq hDetEq (by simpa only [heq, hRadEq] using hSub)
     have hHX_u_j := hCbkSlow (roomOf j_r) (kOf j_r) (zAncOf j_r) (hzAncOf j_r) (stemOf j_r)
       (fun x hx => hTube j_r x (hObigWin hx)) (LsOf j_r) (α0Of j_r) (LαOf j_r)
       ((hLsNorm j_r).trans (by rw [hRadEq]; exact hScaleGap))
@@ -975,20 +1000,20 @@ theorem room_subBall_transport_pack_of_trace
       R₀ R_B F₀ E₁ hGeoHist hHessHist hGeoHom hHessHom hSynHom Ω_ang K_ang opAng ckAng hKang a_ang haMem
       h ν hh hν η hηSm hη0 hη1 hηOne hηSupp hηJet (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
       hSample_j hOrd_j hHXMem_j hLlNorm_j hIntr_j hUfloor_j
-      (by simpa only [zero_add, ptOf, HOf, ξOf, bRightOf, lLeftOf] using hHX_u_j)
+      (by simpa only [zero_add, ptOf, HOf, ξOf, bRightOf, lLeftOf, cellOf, srcOf] using hHX_u_j)
       (hHistPrice (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
         (fun q hq => ⟨(hSample_j _ ⟨hq.1, hq.2⟩).2.2.1, (hSample_j _ ⟨hq.1, hq.2⟩).2.2.2.2.1⟩)
         (fun q hq => hHXMem_j _ ⟨hq.1, hq.2⟩)
-        (by simpa only [zero_add, ptOf, HOf, ξOf] using hHX_u_j.1.1)
-        (by simpa only [zero_add, ptOf, HOf, ξOf] using hHX_u_j.1.2.1)
-        (by simpa only [zero_add, ptOf, HOf, ξOf] using hHX_u_j.1.2.2)
-        (by simpa only [zero_add, ptOf, bRightOf] using hHX_u_j.2.1)
-        (by simpa only [zero_add, ptOf, lLeftOf] using hHX_u_j.2.2))
+        (by simpa only [zero_add, ptOf, HOf, ξOf, cellOf, srcOf] using hHX_u_j.1.1)
+        (by simpa only [zero_add, ptOf, HOf, ξOf, cellOf, srcOf] using hHX_u_j.1.2.1)
+        (by simpa only [zero_add, ptOf, HOf, ξOf, cellOf, srcOf] using hHX_u_j.1.2.2)
+        (by simpa only [zero_add, ptOf, bRightOf, cellOf] using hHX_u_j.2.1)
+        (by simpa only [zero_add, ptOf, lLeftOf, cellOf] using hHX_u_j.2.2))
       (fun fs hLen T hSm hDeg hJet => hHomPrice (HOf j_r) (ξOf j_r) fs hLen T hSm
         (fun q hq => ⟨(hSample_j _ ⟨hq.1, hq.2⟩).2.2.1, (hSample_j _ ⟨hq.1, hq.2⟩).2.2.2.2.1⟩)
         (fun q hq => hHXMem_j _ ⟨hq.1, hq.2⟩)
-        (by simpa only [zero_add, ptOf, HOf, ξOf] using hHX_u_j.1.1)
-        (by simpa only [zero_add, ptOf, HOf, ξOf] using hHX_u_j.1.2.1)
+        (by simpa only [zero_add, ptOf, HOf, ξOf, cellOf, srcOf] using hHX_u_j.1.1)
+        (by simpa only [zero_add, ptOf, HOf, ξOf, cellOf, srcOf] using hHX_u_j.1.2.1)
         hDeg hJet)
       (fun obs cut hobs hcut1 hCutAnn T fs hLen p hp hBallO hDegNorm basisZ hDimZ dual hDualExp hDualJet =>
         hProjPrice obs cut hobs hcut1 hCutAnn (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
