@@ -160,6 +160,11 @@ local notation "pShape" h₀:arg => nominalPacketShape basis₀ «D» raw z m ρ
 local notation "pJet" h₀:arg => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
 
+/-- Norm of an iterated derivative with a fixed, shared choice of domain and range instances. -/
+private abbrev spatialDerivativeNorm {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (k : ℕ) (fn : X → Y) (x : X) : ℝ := ‖iteratedFDeriv ℝ k fn x‖
+
 /-- The entire joint ball is licensed by the original cell at the live
 address. Only surjective rows are used. The stem of a frozen column
 may differ from this address inside that ball. -/
@@ -173,8 +178,8 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_at_scale {side:Bo
     (v:{t:ℝ // 0<t}) (J:ℕ) (R R₁ S price:ℝ) (hp:0≤price)
     (row:WeightedJetBound J v Z N₁.row R) (drow:WeightedJetBound J v Z (fderiv ℝ N₁.row) R₁)
     (frame:WeightedJetBound J v Z N₁.frame S)
-    (column:∀ z∈Z,∀ k≤J,‖iteratedFDeriv ℝ k (a.jointColumnAtScale (registry:=book) angularScale)
-      (frozen_mean_host N₁ stem z)‖≤price) :
+    (column:∀ z∈Z,∀ k≤J,spatialDerivativeNorm k (a.jointColumnAtScale (registry:=book) angularScale)
+      (frozen_mean_host N₁ stem z)≤price) :
     WeightedJetBound J v Z (fun z=>a.jointColumnAtScale (registry:=book) angularScale (frozen_mean_host N₁ stem z))
       ((J.factorial:ℝ)*price*(1+((J:ℝ)+1)*max (max ‖stem‖ (max R R₁)) S)^J) := by
   let live: a.room.val.core ×ˢ orthogonalOutputActions ObsOut := ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
@@ -202,7 +207,7 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_at_scale {side:Bo
       (clm_norm_sub_le_of_dist_le rowClose.le) z.1.2.2
       (clm_norm_sub_le_of_dist_le jetClose.le)
     have stressNear : ‖a.mark.2-(a.room.val.stress ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) Prod.snd T.null a.mark:Vg)‖≤r := by
-      rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
+      erw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
     exact (owns a.mark.2 stressNear (if side then 1 else -1)
       (by simpa only [sub_self,abs_zero] using T.positive.le)).1
@@ -220,8 +225,8 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_of_jet {side:Bool
     (v:{t:ℝ // 0<t}) (J:ℕ) (R R₁ S price:ℝ) (hp:0≤price)
     (row:WeightedJetBound J v Z N₁.row R) (drow:WeightedJetBound J v Z (fderiv ℝ N₁.row) R₁)
     (frame:WeightedJetBound J v Z N₁.frame S)
-    (column:∀ z∈Z,∀ k≤J,‖iteratedFDeriv ℝ k (a.jointColumn (registry:=book))
-      (frozen_mean_host N₁ stem z)‖≤price) :
+    (column:∀ z∈Z,∀ k≤J,spatialDerivativeNorm k (a.jointColumn (registry:=book))
+      (frozen_mean_host N₁ stem z)≤price) :
     WeightedJetBound J v Z (fun z=>a.jointColumn (registry:=book) (frozen_mean_host N₁ stem z))
       ((J.factorial:ℝ)*price*(1+((J:ℝ)+1)*max (max ‖stem‖ (max R R₁)) S)^J) :=
   a.spatial_column_price_at_scale book N₁ r ⟨(book.template i side a.room).positive,le_rfl⟩
@@ -236,8 +241,8 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price {side:Bool} (a:bo
       ((a.mark,a.action),a.nominalJetPair book)<r)
     (v:{t:ℝ // 0<t}) (J:ℕ) (R S price:ℝ) (hp:0≤price)
     (row:WeightedJetBound (J+1) v Z N₁.row R) (frame:WeightedJetBound J v Z N₁.frame S)
-    (column:∀ z∈Z,∀ k≤J,‖iteratedFDeriv ℝ k (a.jointColumn (registry:=book))
-      (frozen_mean_host N₁ stem z)‖≤price) :
+    (column:∀ z∈Z,∀ k≤J,spatialDerivativeNorm k (a.jointColumn (registry:=book))
+      (frozen_mean_host N₁ stem z)≤price) :
     WeightedJetBound J v Z (fun z=>a.jointColumn (registry:=book) (frozen_mean_host N₁ stem z))
       ((J.factorial:ℝ)*price*(1+((J:ℝ)+1)*max (max ‖stem‖ (max R (R/(v:ℝ)))) S)^J) := by
   have first:WeightedJetBound J v Z N₁.row R :=
