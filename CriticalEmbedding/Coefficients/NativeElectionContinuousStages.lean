@@ -1,3 +1,7 @@
+import CriticalEmbedding.Coefficients.NativeElectionChargedReferenceFrequency
+import CriticalEmbedding.Coefficients.NativeElectionRadialMomentCore
+import CriticalEmbedding.Coefficients.NativeElectionRadialObserverCore
+import CriticalEmbedding.Coefficients.NativeElectionRadialPrimaryBudget
 import CriticalEmbedding.Coefficients.NativeElectionRadialRoomTrace
 
 /-! Modular slice `NativeElectionContinuousStages` extracted from `NativeSmoothedShapeElection.lean`. -/
@@ -308,119 +312,6 @@ local notation "roomBaseᶠ" a:arg => Metric.ball (atlas.chart (rooms.chart a) a
 local notation "stateᶠ" => PhysicalIterationState (n:=n) (M:=M)
 
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
-/-- Compare one actual registered Gaussian phase with the ordinary sheet at
-the first lattice point. Both sides use the same draw, radial factor and
-sheet law as the determinant estimate. The early coefficient multiplies
-the same two-center displacement used by the lattice entry. -/
-theorem OriginalRadialRoomTrace.charged_reference_frequency
-    {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {a:ℝ}
-    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met
-      (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) a xm}
-    (E₀:ReachedGaussianPartition R)
-    (o:«ι») (z:Model) (seen:z∈site.obs o) (i j:↥E₀.labels) (slot:Fin (R j.val).packet.count)
-    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R j.val) true)
-    {c₁ c₂:Model} (w:{s:ℝ//0<s}) (small:(w:ℝ)≤1) {t₁ t₂ cut₁ cut₂ δ A:ℝ}
-    (first:ChargedLatticeLetterAt site (own i.val) (R i.val).center c₁ (w:ℝ) t₁ cut₁
-      ((site.chart o).symm z))
-    (second:ChargedLatticeLetterAt site (own j.val) (R j.val).center c₂ (w:ℝ) t₂ cut₂
-      ((site.chart o).symm z))
-    (center₁:c₁∈Metric.closedBall (R i.val).center (E₀.width i.val))
-    (center₂:c₂∈Metric.closedBall (R j.val).center (E₀.width j.val))
-    (wide:∀k:↥E₀.labels,8*(w:ℝ)≤E₀.width k.val) (step:t₁≤4*(w:ℝ))
-    (hA:1≤A) (compare:ChargedAtlasComparisonNear site.atlas ⟨site.window,site.closed,site.inside⟩ δ A)
-    (collar:(site.scale:ℝ)*(t₁+cut₁)≤δ) (fit:A*(t₁+cut₁)+t₂≤4*(w:ℝ)) :
-    let B:=chargedReferenceJacobianPrice site.atlas ⟨site.window,site.closed,site.inside⟩
-    let sheet:=trace.registered_sheet (anchors:=anchors) slot
-    let ob:=site.chart o
-    let e₁:=site.chart (own i.val)
-    let e₂:=site.chart (own j.val)
-    let ref:=e₂ (e₁.symm c₁)
-    let raw:=frozen_mean_jet (R j.val).normal (sheet.frozen.mark,sheet.frozen.action) ref
-    let C:=fderiv ℝ ((e₂:M→Model) ∘ (ob.symm:Model→M)) z
-    let Z:=(fderiv ℝ ((e₂:M→Model) ∘ (e₁.symm:Model→M)) c₁).comp
-      (fderiv ℝ ((e₁:M→Model) ∘ (ob.symm:Model→M)) z)
-    ∀part reg cc supplied order (θ:(R j.val).packet.commonBody) (d:ℝ) (J:ℕ),1≤J→
-    ∀rate value fee:ℝ,0≤fee→0≤value→(R j.val).packet.PolynomialGaussianBounds a rate value→
-      (∀S⊆(R j.val).packet.window,(R j.val).packet.JointCoefficientPrice J w S fee)→
-      let t:=nativeRadialSourceSplit _ (sheet.take ((R j.val).packet.key slot θ)).val
-      let ξ:StrongDual ℝ Model:=(1+a*(t.2+1/2)) • sheet.live.directionAt (book:=book) raw a t.1
-      let η:=((((R j.val).dividedGaussian part reg cc supplied order).menu slot).mark θ (d,c₂)).frequency
-      ‖η.comp C-ξ.comp Z‖≤(fee*B+value*B^3)*((A*(t₁+cut₁)+t₂+cut₂)/(w:ℝ)) := by
-  intro B sheet ob e₁ e₂ ref raw C Z part reg cc supplied order θ d J firstOrder rate value fee
-    feeNN valueNN values joint t ξ η
-  have Ann:0≤A:=zero_le_one.trans hA
-  obtain ⟨_,_,_,inWindow,_,travel⟩:=
-    E₀.charged_lattice_reference_window R first second Ann compare collar fit (wide j)
-  have active:=((E₀.buffer j.val).2 center₂).1
-  obtain ⟨bpos,bound,drift,_⟩:=
-    E₀.charged_reference_jacobians R o z seen i j first second center₁ wide step Ann compare collar fit
-  have applyLaw:‖η.comp C-ξ.comp Z‖≤(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖+value*‖C-Z‖:=
-    (sheet.reference ref inWindow).2.2.2 part reg cc supplied order θ d w J firstOrder
-      rate value fee values joint c₂ active C Z
-  let length:=A*(t₁+cut₁)+t₂+cut₂
-  have stepNN:0≤t₁+cut₁:=dist_nonneg.trans first.toLattice
-  have otherNN:0≤t₂+cut₂:=dist_nonneg.trans second.toLattice
-  have lengthLeg:t₁+cut₁≤length:=by
-    have firstLe:=le_mul_of_one_le_left stepNN hA
-    dsimp only [length]
-    linarith only [firstLe,otherNN]
-  have stepRatio:t₁+cut₁≤length/(w:ℝ):=(le_div_iff₀ w.property).mpr
-    ((mul_le_of_le_one_right stepNN small).trans lengthLeg)
-  have bnn:0≤B:=zero_le_one.trans bpos
-  have moved:_root_.Dist.dist c₂ ref≤length:=by rw [dist_comm]; exact travel
-  have term₁:(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖≤(fee*B)*(length/(w:ℝ)):=by
-    calc
-      _≤(fee/(w:ℝ)*length)*B:=mul_le_mul
-        (mul_le_mul_of_nonneg_left moved (div_nonneg feeNN w.property.le)) bound (norm_nonneg _)
-        (mul_nonneg (div_nonneg feeNN w.property.le) (stepNN.trans lengthLeg))
-      _=_:=by ring
-  have term₂:value*‖C-Z‖≤(value*B^3)*(length/(w:ℝ)):=by
-    calc
-      _≤value*(B^3*(length/(w:ℝ))):=mul_le_mul_of_nonneg_left
-        (drift.trans (mul_le_mul_of_nonneg_left stepRatio (pow_nonneg bnn _))) valueNN
-      _=_:=by ring
-  exact applyLaw.trans ((add_le_add term₁ term₂).trans_eq (add_mul _ _ _).symm)
-
-
-
-/-- Read the angular dimensions of this elected radial room and use its original layout
-to produce moment strata on the augmented coordinates. -/
-theorem OriginalRadialRoomTrace.moment_strata
-    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
-    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm}
-    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R)
-    (degree slots:ℕ) (reserve velocity:ℝ)
-    (count:R.packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true))
-    (layouts:∀c≤∑o:«ι»,Fintype.card (anchors.Label o true),∀arity:Fin c→ℕ,
-      (∀j,arity j≤anchors.momentArityBound)→RadialMomentStrata arity degree slots reserve ∧
-      Real.sqrt ((radialMomentHaar arity).real univ)*Real.sqrt slots≤velocity) :
-    ∃oldArity:Fin R.packet.count→ℕ,(∀j,R.packet.arity j=oldArity j+1) ∧
-      RadialMomentStrata oldArity degree slots reserve ∧
-      Real.sqrt ((radialMomentHaar oldArity).real univ)*Real.sqrt slots≤velocity := by
-  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,_,labels,_,_,_,_,shape,_⟩:=trace
-  let old:=fun j=>P.arity (labels.symm j)
-  refine ⟨old,?_,layouts _ count old (fun j=>menu.arity_le anchors hx stamp kernel frame (labels.symm j))⟩
-  intro j
-  simpa only [old,labels.apply_symm_apply] using (shape (labels.symm j)).1
-
-theorem radial_estimate_of_rows {keepRows : Bool} {estimate rows : Prop}
-    (paid : MaterialEstimateWithRows keepRows estimate rows) : estimate := by
-  cases keepRows
-  · exact paid
-  · exact paid.1
-
-theorem radial_rows_at_purchase {keepRows : Bool} {estimate rows : Prop}
-    (paid : MaterialEstimateWithRows keepRows estimate rows) (kept : keepRows=true) : rows := by
-  subst keepRows
-  exact paid.2
-
-theorem radial_estimate_keep_rows {estimate rows : Prop} (keepRows : Bool)
-    (paid : estimate) (price : keepRows=true → rows) : MaterialEstimateWithRows keepRows estimate rows := by
-  cases keepRows
-  · exact paid
-  · exact ⟨paid,price rfl⟩
-
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPrices
     (keepRows : Bool) (rowCost inverseCost : ℕ→ℝ)
     (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)

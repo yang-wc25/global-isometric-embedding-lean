@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 import CriticalEmbedding.Coefficients.NativeElectionRadialRoomTrace
 import CriticalEmbedding.Feedback.Neon2TwoPartitionDetPricing
 
@@ -7,6 +8,8 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
+set_option profiler true
+set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 250000
 set_option synthInstance.maxSize 4096
 
@@ -55,6 +58,20 @@ open scoped AtlasParameterInstances
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
+
+private theorem exists_finset_upper_mp {α : Type*} (s : Finset α) (f : s → ℝ)
+    (hf : ∀ x : s, 0 ≤ f x) : ∃ B : ℝ, 0 ≤ B ∧ ∀ x : s, f x ≤ B :=
+  ⟨∑ x ∈ s.attach, f x,
+   Finset.sum_nonneg fun x _ => hf x,
+   fun x => Finset.single_le_sum (fun y _ => hf y) (Finset.mem_attach s x)⟩
+
 universe u v
 
 /-! ## Section 1: Arbitrary-Halo Room & Lattice Count (`enlarged_cluster_grid_count_any_halo`) -/
@@ -62,53 +79,6 @@ universe u v
 /-! ## Section 3: Self-Contained Material-Center Determinant Conversion & Mixed Test Pricing -/
 
 section MaterialCenterPricing
-
-/-- Half-radius restriction of `OriginalTerminalTemplates` (namespace-local copy avoiding duplicate
-declaration conflicts with `CriticalEmbedding.lean`). -/
-def twoPartitionHalfRadius
-    {n : ℕ} {M : Type u} {L : Type v} {S : Type}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
-    {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
-    {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
-    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
-    {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
-    {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}
-    {weak : Fin 4 → M → ReferenceAmbient n} {fields : ReferencePulseFields (f := f) weight weak}
-    {g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _)}
-    {B : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
-    {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f := f)
-      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) B}
-    {parameter : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
-    {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n))}
-    {atlas : BufferedScalarAtlas L n M} {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)}
-    {basis₀ : Basis (Fin n) ℝ (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r : ℝ}
-    (book : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
-      (fields := fields) j₀ basis₀ chart met eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
-    (positive : 0 < r) :
-    OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
-      (fields := fields) j₀ basis₀ chart met eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) (r / 2) where
-  rooms := book.rooms
-  cover := book.cover
-  margin := fun i side room => (half_le_self positive.le).trans (book.margin i side room)
-  template := fun i side room =>
-    (book.template i side room).smaller (r / 2) (half_pos positive) (half_le_self positive.le)
 
 /-- Physical sheet frequency reading from the full cubature node (namespace-local copy). -/
 def twoPartitionMomentFrequency
@@ -203,21 +173,6 @@ theorem twoPartitionMomentFrequency_measurable
   (reading.reference z₀ hz).2.2.1.comp ((materialSheetKey_continuous _ _ j).measurable.comp
     (radialMomentCommonRead R.packet.sheet R.packet.arity arity shape).measurable)
 
-/-- Isometric trivialization of the live kernel at a window point (namespace-local copy). -/
-def twoPartitionActualKernelCoords
-    {n h : ℕ} {M : Type u} {S : Type} {K : Type*}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {F₁ : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ₁ : ℝ}
-    {N₁ : NormalMeanChart S h F₁ e σ₁} {y : E n}
-    {ν : K → ∀ k, Measure (NativeMarkSource 96 k)}
-    {sets : K → ∀ k, Set (NativeMarkSource 96 k)}
-    (P : MaterialHaarRoom ν sets N₁ y) (z₀ : E n) (hz : z₀ ∈ P.window) :
-    (N₁.row z₀).ker ≃ₗᵢ[ℝ] E n :=
-  let dim : Module.finrank ℝ (N₁.row z₀).ker = n :=
-    (P.menu z₀ hz).coordinates.toLinearEquiv.finrank_eq.trans finrank_euclideanSpace_fin
-  ((stdOrthonormalBasis ℝ (N₁.row z₀).ker).reindex (finCongr dim)).repr
-
 /-- Material-center determinant sublevel bound on a pair of original Haar sheets (namespace-local
 replica of `registered_material_moment_word_cost`, avoiding importing `CriticalEmbedding.lean`). -/
 theorem twoPartition_registered_material_moment_word_cost
@@ -266,7 +221,7 @@ theorem twoPartition_registered_material_moment_word_cost
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
     0 < exponent ∧
-      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
       ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h : ℝ,
         0 < h → h ≤ 1 → h ^ (par.η / 2) < ε₀ →
       let radius := (r / 2) * h ^ par.β
@@ -346,13 +301,33 @@ theorem twoPartition_registered_material_moment_word_cost
     · exact ⟨1, le_rfl, fun _ _ _ _ onto frame _ =>
         (full (twoPartition_nominal_onto_of_live_kernel (rows u) basis frame onto)).elim⟩
   choose cost one comparison using convertCell
-  let conversion := 1 + ∑ u : Idx, cost u
+  have costNN (i : L) (s : Bool) (room : cbk.rooms i s) (c : (cbk.template i s room).centers) :
+      0 ≤ cost ⟨i, s, room, c⟩ := zero_le_one.trans (one ⟨i, s, room, c⟩)
+  have hRoom (i : L) (s : Bool) (room : cbk.rooms i s) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ c : (cbk.template i s room).centers, cost ⟨i, s, room, c⟩ ≤ B :=
+    exists_finset_upper_mp ((cbk.template i s room).centers)
+      (fun c => cost ⟨i, s, room, c⟩) (costNN i s room)
+  choose B_room hB_room_nn hB_room using hRoom
+  have hSide (i : L) (s : Bool) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ room : cbk.rooms i s, B_room i s room ≤ B :=
+    exists_finset_upper_mp (cbk.rooms i s) (B_room i s) (hB_room_nn i s)
+  choose B_side hB_side_nn hB_side using hSide
+  let B_chart (i : L) : ℝ := max (B_side i false) (B_side i true)
+  have hB_chart_nn (i : L) : 0 ≤ B_chart i := le_trans (hB_side_nn i false) (le_max_left _ _)
+  let conversion : ℝ := 1 + ∑ i : L, B_chart i
+  have nn : 0 ≤ conversion :=
+    add_nonneg zero_le_one (Finset.sum_nonneg fun i _ => hB_chart_nn i)
   have each (u : Idx) : cost u ≤ conversion := by
-    have ub := Finset.single_le_sum (s := Finset.univ) (f := cost)
-      (fun v _ => zero_le_one.trans (one v)) (Finset.mem_univ u)
-    dsimp only [conversion]
-    linarith only [ub]
-  have nn : 0 ≤ conversion := add_nonneg zero_le_one (Finset.sum_nonneg fun u _ => zero_le_one.trans (one u))
+    rcases u with ⟨i, s, room, c⟩
+    have h1 : cost ⟨i, s, room, c⟩ ≤ B_room i s room := hB_room i s room c
+    have h2 : B_room i s room ≤ B_side i s := hB_side i s room
+    have h3 : B_side i s ≤ B_chart i := by
+      cases s
+      · exact le_max_left _ _
+      · exact le_max_right _ _
+    have h4 : B_chart i ≤ ∑ j : L, B_chart j :=
+      Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
+    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
   refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
   intro inverseBound gain hi hg
   obtain ⟨fee, hfee, paid⟩ := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
@@ -418,7 +393,7 @@ theorem twoPartition_registered_material_moment_word_cost
   have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
     have close := (A.reference z₁ hz₁).2.1
     have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
-    simpa only [dist_eq_norm] using bound
+    exact clm_norm_sub_le_of_dist_le bound
   have changeFrame := comparison idx stem A.live.selected (R₁.normal.row z₁) nearRow
     (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
   have finite {num : ℕ} (a₀ : Fin num → ℕ) : IsFiniteMeasure (radialMomentHaar a₀) :=
@@ -480,7 +455,7 @@ theorem twoPartition_charged_mixed_test_price
     (spatial : 2 ≤ n) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
-    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
     ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h₀ : ℝ,
       0 < h₀ → h₀ ≤ 1 → h₀ ^ (par.η / 2) < ε₀ →
     ∀ {Letter : Type*} [Fintype Letter] [DecidableEq Letter]
@@ -566,22 +541,6 @@ theorem twoPartition_charged_mixed_test_price
     simpa only [freq, if_pos va, if_pos vb, chartRead, if_pos rfl, idv, ContinuousLinearEquiv.refl_apply,
       twoPartitionMomentFrequency, map_smul] using raw
 
-/-- Half-`β` feedback parameter sharing the same `η` and `stage` (`β' = par.β / 2`), used to
-purchase radial rooms at sampling radius `(r / 2) * h ^ (par.β / 2)` so Band-1's transport ratio
-`(d₁ / w₁) / gap ≈ h ^ (par.β / 2) → 0` while every ordinary and mixed LLL failure bound stays
-strictly tighter than at `par.β`. -/
-def halfBetaFeedbackPar {n stage : ℕ} (par : PhysicalFeedbackParameters n stage) :
-    PhysicalFeedbackParameters n stage where
-  β := par.β / 2
-  η := par.η
-  beta_pos := half_pos par.beta_pos
-  eta_pos := par.eta_pos
-  fine_width := by have := par.fine_width; linarith only [this, par.beta_pos]
-  determinant_loss := by
-    have := par.determinant_loss
-    have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-    nlinarith only [this, hn, par.beta_pos]
-
 /-- Half-`β` sampling-radius (`(r / 2) * h ^ (par.β / 2)`) companion to
 `twoPartition_registered_material_moment_word_cost`, keeping the exact two-band determinant
 threshold `gain * h ^ par.detLoss` and the same (or tighter) LLL pair cost. -/
@@ -631,7 +590,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
     0 < exponent ∧
-      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
       ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h : ℝ,
         0 < h → h ≤ 1 → h ^ (par.η / 2) < ε₀ →
       let radius := (r / 2) * h ^ (par.β / 2)
@@ -711,13 +670,33 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
     · exact ⟨1, le_rfl, fun _ _ _ _ onto frame _ =>
         (full (twoPartition_nominal_onto_of_live_kernel (rows u) basis frame onto)).elim⟩
   choose cost one comparison using convertCell
-  let conversion := 1 + ∑ u : Idx, cost u
+  have costNN (i : L) (s : Bool) (room : cbk.rooms i s) (c : (cbk.template i s room).centers) :
+      0 ≤ cost ⟨i, s, room, c⟩ := zero_le_one.trans (one ⟨i, s, room, c⟩)
+  have hRoom (i : L) (s : Bool) (room : cbk.rooms i s) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ c : (cbk.template i s room).centers, cost ⟨i, s, room, c⟩ ≤ B :=
+    exists_finset_upper_mp ((cbk.template i s room).centers)
+      (fun c => cost ⟨i, s, room, c⟩) (costNN i s room)
+  choose B_room hB_room_nn hB_room using hRoom
+  have hSide (i : L) (s : Bool) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ room : cbk.rooms i s, B_room i s room ≤ B :=
+    exists_finset_upper_mp (cbk.rooms i s) (B_room i s) (hB_room_nn i s)
+  choose B_side hB_side_nn hB_side using hSide
+  let B_chart (i : L) : ℝ := max (B_side i false) (B_side i true)
+  have hB_chart_nn (i : L) : 0 ≤ B_chart i := le_trans (hB_side_nn i false) (le_max_left _ _)
+  let conversion : ℝ := 1 + ∑ i : L, B_chart i
+  have nn : 0 ≤ conversion :=
+    add_nonneg zero_le_one (Finset.sum_nonneg fun i _ => hB_chart_nn i)
   have each (u : Idx) : cost u ≤ conversion := by
-    have ub := Finset.single_le_sum (s := Finset.univ) (f := cost)
-      (fun v _ => zero_le_one.trans (one v)) (Finset.mem_univ u)
-    dsimp only [conversion]
-    linarith only [ub]
-  have nn : 0 ≤ conversion := add_nonneg zero_le_one (Finset.sum_nonneg fun u _ => zero_le_one.trans (one u))
+    rcases u with ⟨i, s, room, c⟩
+    have h1 : cost ⟨i, s, room, c⟩ ≤ B_room i s room := hB_room i s room c
+    have h2 : B_room i s room ≤ B_side i s := hB_side i s room
+    have h3 : B_side i s ≤ B_chart i := by
+      cases s
+      · exact le_max_left _ _
+      · exact le_max_right _ _
+    have h4 : B_chart i ≤ ∑ j : L, B_chart j :=
+      Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
+    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
   refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
   intro inverseBound gain hi hg
   obtain ⟨fee, hfee, paid⟩ := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
@@ -793,7 +772,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
   have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
     have close := (A.reference z₁ hz₁).2.1
     have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
-    simpa only [dist_eq_norm] using bound
+    exact clm_norm_sub_le_of_dist_le bound
   have changeFrame := comparison idx stem A.live.selected (R₁.normal.row z₁) nearRow
     (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
   have finite {num : ℕ} (a₀ : Fin num → ℕ) : IsFiniteMeasure (radialMomentHaar a₀) :=
@@ -855,7 +834,7 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
     (spatial : 2 ≤ n) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
-    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
     ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h₀ : ℝ,
       0 < h₀ → h₀ ≤ 1 → h₀ ^ (par.η / 2) < ε₀ →
     ∀ {Letter : Type*} [Fintype Letter] [DecidableEq Letter]

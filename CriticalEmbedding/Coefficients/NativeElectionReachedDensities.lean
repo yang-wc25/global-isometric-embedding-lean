@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredQuarticStages
 import CriticalEmbedding.Coefficients.NativeElectionContinuousStages
 
 /-! Modular slice `NativeElectionReachedDensities` extracted from `NativeSmoothedShapeElection.lean`. -/
