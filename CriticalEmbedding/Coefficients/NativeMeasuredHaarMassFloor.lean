@@ -123,16 +123,16 @@ theorem angular_sampling_scale_mem {r h exponent:ℝ}
     (radius:0<r) (positive:0<h) (one:h≤1) (nonneg:0≤exponent) :
     r*h^exponent∈Ioc 0 r :=
   ⟨mul_pos radius (Real.rpow_pos_of_pos positive _),
-    by simpa only [mul_one] using mul_le_mul_of_nonneg_left
-      (Real.rpow_le_one positive.le one nonneg) radius.le⟩
+    (mul_le_mul_of_nonneg_left (Real.rpow_le_one positive.le one nonneg) radius.le).trans_eq
+      (mul_one r)⟩
 
-theorem gaussian_form_mass_floor (dim:ℕ) (λ amp:ℝ) (hλ:0<λ) :
+theorem gaussian_form_mass_floor (dim:ℕ) («λ» amp:ℝ) (hλ:0<«λ») :
     ∃ m>0,∀ H:CriticalEmbedding.E dim→L[ℝ] CriticalEmbedding.E dim→L[ℝ]ℝ,
-      ‖H‖≤amp → (∀ v,λ*‖v‖^2≤H v v) → m≤nativeGaussianMass H := by
+      ‖H‖≤amp → (∀ v,«λ»*‖v‖^2≤H v v) → m≤nativeGaussianMass H := by
   let X:=CriticalEmbedding.E dim
   let Form:=X→L[ℝ]X→L[ℝ]ℝ
-  let K:Set Form:=Metric.closedBall 0 amp∩⋂ v:X,{H:Form | λ*‖v‖^2≤H v v}
-  have closed:IsClosed (⋂ v:X,{H:Form | λ*‖v‖^2≤H v v}):=by
+  let K:Set Form:=Metric.closedBall 0 amp∩⋂ v:X,{H:Form | «λ»*‖v‖^2≤H v v}
+  have closed:IsClosed (⋂ v:X,{H:Form | «λ»*‖v‖^2≤H v v}):=by
     apply isClosed_iInter
     intro v
     exact isClosed_le continuous_const (by fun_prop)
