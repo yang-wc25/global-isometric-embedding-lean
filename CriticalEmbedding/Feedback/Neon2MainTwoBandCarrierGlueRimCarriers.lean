@@ -59,6 +59,7 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Correction.IntegerCarriers
+open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2TwoScale
@@ -231,7 +232,7 @@ theorem transport_twoBand_carriers_on_rim_affine
     intro k hk
     obtain ⟨a, _, hEq⟩ := Finset.mem_image.mp hk
     rw [hPrim₀_W2 a] at hEq
-    exact Sum.noConfusion hEq
+    cases hEq
   constructor
   · intro m hSupp hMass hCard
     obtain ⟨S_c⟩ := hTrans.1 m hSupp hMass hCard
@@ -360,7 +361,7 @@ theorem totalize_left_keySlotConditioning
   intro φ_L tune_L keyOwner_L keyCenter_L keyScale_L key
   let u : Fin count₀ := idxClamp hPos₀ (Sum.elim id id key)
   have hu : idxClamp hPos₀ (Sum.elim id id (Sum.inl u.val : Reg)) = u := idxClamp_lt hPos₀ u
-  exact keySlotConditioningWitness_congr_key
+  exact keySlotConditioningWitness_congr_key.{uM, uL, uHost}
     (show φ_L (.inl u.val) = φ_L key by dsimp only [φ_L]; rw [hu])
     rfl
     (show keyOwner_L (.inl u.val) = keyOwner_L key by dsimp only [keyOwner_L]; rw [hu])
@@ -416,7 +417,7 @@ theorem totalize_twoBand_keySlotConditioning
   | inl m =>
     let u : Fin count₀ := idxClamp hPos₀ m
     have hu : idxClamp hPos₀ u.val = u := idxClamp_lt hPos₀ u
-    exact keySlotConditioningWitness_congr_key
+    exact keySlotConditioningWitness_congr_key.{uM, uL, uHost}
       (show φ_L (.inl u.val) = mergeLeftRightPhases φ_L φ_R (.inl m) by
         change φ₀ (idxClamp hPos₀ u.val) = φ₀ (idxClamp hPos₀ m); rw [hu])
       rfl
@@ -429,7 +430,7 @@ theorem totalize_twoBand_keySlotConditioning
   | inr m =>
     let v : Fin count₁ := idxClamp hPos₁ m
     have hv : idxClamp hPos₁ v.val = v := idxClamp_lt hPos₁ v
-    exact keySlotConditioningWitness_congr_key
+    exact keySlotConditioningWitness_congr_key.{uM, uL, uHost}
       (show φ_R (.inl v.val) = mergeLeftRightPhases φ_L φ_R (.inr m) by
         change φ₁ (idxClamp hPos₁ v.val) = φ₁ (idxClamp hPos₁ m); rw [hv])
       rfl
