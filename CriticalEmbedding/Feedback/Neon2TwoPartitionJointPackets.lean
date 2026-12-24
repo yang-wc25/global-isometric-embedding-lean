@@ -8,6 +8,8 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
+set_option profiler true
+set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 250000
 set_option synthInstance.maxSize 4096
 
@@ -191,7 +193,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
       let cost := fun j : ℕ => ∑ l : Fin qFrame, materialTensorPullbackPrice j A * (‖physicalNormalColumnRead j₀ l‖ * Rrow)
       let rates := measuredGridInverseRates α₀ L₀ (cost J) (1 + P₀ * Krow) (((J.factorial : ℝ) * A ^ J) * 2) (value + 1) T J
       let budget := measuredGridKernelCosts (cost 1) (value + 1) T 4
-      ∃ entry > 0, entry ≤ 1 ∧
+      ∃ entry > (0 : ℝ), entry ≤ 1 ∧
       ∀ (c : L → E n) (s : {u : ℝ // 0 < u}) (small : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
         (g₁ : Reference.Draft.Metric n M) (F : M → E (criticalDim n))
         (regular : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
