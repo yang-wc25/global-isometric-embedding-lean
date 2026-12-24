@@ -173,7 +173,7 @@ theorem OriginalTerminalTemplates.quadratic_sublevel_inventory
   let dᵥ := 1+∑ u : Idx,dim u
   have total : 0≤∑ u : Idx,cost u := Finset.sum_nonneg fun u _ => (hC u).le
   refine ⟨price,cap,m,dᵥ,add_pos_of_pos_of_nonneg one_pos total,lt_min hδ one_pos,min_le_right _ _,
-    Nat.add_pos_left (by decide),Nat.add_pos_left (by decide),?_⟩
+    Nat.add_pos_left Nat.one_pos _,Nat.add_pos_left Nat.one_pos _,?_⟩
   intro i side room k
   let u : Idx := ⟨i,side,room,k⟩
   have boundDim : dim u≤∑ v : Idx,dim v := Finset.single_le_sum (fun v _ => Nat.zero_le _) (Finset.mem_univ u)
