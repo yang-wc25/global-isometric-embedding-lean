@@ -43,7 +43,7 @@ set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -300,15 +300,20 @@ theorem room_sheet_trace_cell_data
   intro Out met eb Stem Raw e_ang hj
   let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
-  rcases hReadings j_p with ⟨change, hch_mem, hch_eq⟩
-  rcases hfields j_p with ⟨_, _, _, hratio_whole, _⟩
+  let change := (hReadings j_p).choose
+  have hch_mem := (hReadings j_p).choose_spec.1
+  have hch_eq := (hReadings j_p).choose_spec.2
+  have hratio_whole := (hfields j_p).choose_spec.2.2.1
   have hBasisP : P_old.basis = eb := menu.basis_eq
   have hBasisR : R.packet.basis = eb := hratio_whole.2.1.trans hBasisP
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hRadPos : 0 < R.packet.samplingRadius := by rw [hRadEq]; exact P_old.radius_pos
   have hRadLe : R.packet.samplingRadius ≤ r / 2 := by rw [hRadEq, menu.radius]; exact menu.scale_le
-  rcases receipt.1 with ⟨paid⟩
-  rcases receipt.2.1 j_p with ⟨observer, member, hclose⟩
+  let paid := Classical.choice receipt.1
+  have hreg_win := receipt.2.1
+  let observer := (hreg_win j_p).choose
+  have member := (hreg_win j_p).choose_spec.choose
+  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
   let live : book.Address i true := bank.matched l_lab observer member
