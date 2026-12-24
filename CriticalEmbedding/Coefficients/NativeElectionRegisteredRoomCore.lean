@@ -363,7 +363,12 @@ theorem OriginalRadialRoomTrace.live_sheet_at_reference
         frozen.directionAt (book:=book) raw P.samplingRadius shift:=by
     change (1+a*((nativeRadialSourceSplit _ (convertAngle draw).val).2+1/2)) •
       live.directionAt (book:=book) raw a (nativeRadialSourceSplit _ (convertAngle draw).val).1=_
-    rw [←menu.radius,eqn.1,eqn.2]
+    have hrad : a = P.samplingRadius := menu.radius.symm
+    exact congrArg₂ (· • ·)
+      ((congrArg (fun rad => 1 + rad * ((nativeRadialSourceSplit _ (convertAngle draw).val).2 + 1 / 2)) hrad).trans
+        (congrArg (fun s => 1 + P.samplingRadius * (s + 1 / 2)) eqn.1))
+      ((congrArg (fun rad => live.directionAt (book := book) raw rad
+        (nativeRadialSourceSplit _ (convertAngle draw).val).1) hrad).trans eqn.2)
   rw [same]
   exact compares part reg cc supplied order θ d v J first rate value fee values active hz joint C Z
 
