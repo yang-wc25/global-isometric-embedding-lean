@@ -154,6 +154,26 @@ abbrev singleBandLayout
   Σ _q : (Σ i : ↥E₀.labels, Fin (Fintype.card (singleBandGridIndex j₀ site R E₀ i r_step))),
     Fin 1 × Fin slots
 
+private theorem eval_on_equivFin_apply {α : Type*} [Fintype α]
+    {P : Fin (Fintype.card α) → α → Prop}
+    (h : ∀ u : Fin (Fintype.card α), P u ((Fintype.equivFin α).symm u)) (a : α) :
+    P (Fintype.equivFin α a) a := by
+  have h1 := h (Fintype.equivFin α a)
+  rw [Equiv.symm_apply_apply] at h1
+  exact h1
+
+private theorem subst_equivFin_symm_apply {α : Type*} [Fintype α]
+    {P : α → Prop} (a : α)
+    (h : P ((Fintype.equivFin α).symm (Fintype.equivFin α a))) :
+    P a := by
+  rw [Equiv.symm_apply_apply] at h
+  exact h
+
+private theorem eq_of_equivFin_symm_apply {α β : Type*} [Fintype α]
+    (f : α → β) (a : α) :
+    f ((Fintype.equivFin α).symm (Fintype.equivFin α a)) = f a :=
+  congrArg f (Equiv.symm_apply_apply _ a)
+
 section SingleBandAdapter
 
 variable {n q : ℕ} {M : Type uM} {L : Type uL} {J_grid : Type*} {S_grid F_sp : Type}
@@ -709,18 +729,45 @@ theorem run_band_transport_with_elected_rules
       keyScale (tag (embIdx idx).val) = d ∧
       wave (tag (embIdx idx).val) = (d : ℝ) ^ 2 ∧
       phase (tag (embIdx idx).val) = rimAffineOfMat rim (src (embIdx idx)) := by
-    have hM := hSrcMatch (embIdx idx)
-    dsimp only at hM
-    generalize hq : (Fintype.equivFin (singleBandLayout j₀ site R E₀ r_step slots)).symm (embIdx idx) = q at hM
-    have hqEq : q = ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
-        0, idx.2.2.2⟩ := hq.symm.trans (Equiv.symm_apply_apply _ _)
-    subst hqEq
-    dsimp only at hM
-    generalize hp : (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step)).symm
-        (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)) = pick at hM
-    have hpEq : pick = toGrid idx.1 idx.2.1 idx.2.2.1 := hp.symm.trans (Equiv.symm_apply_apply _ _)
-    subst hpEq
-    exact hM
+    have hM1 := eval_on_equivFin_apply
+      (P := fun u node =>
+        let pick := (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ node.1.1 r_step)).symm node.1.2
+        (src u).source = own node.1.1.val ∧
+        (src u).center = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
+        (src u).frequency =
+          ((R node.1.1.val).packet.original pick.1).frequency
+            (physicalLatticeSite (r_step : ℝ) pick.2.val,
+             ((R node.1.1.val).packet.original pick.1).offset (physicalLatticeSite (r_step : ℝ) pick.2.val) +
+               (R node.1.1.val).packet.samplingRadius •
+                 ((R node.1.1.val).packet.key pick.1
+                   (radialMomentCommonRead (R node.1.1.val).packet.sheet (R node.1.1.val).packet.arity
+                     (arity node.1.1) (hShape node.1.1) (node_all ⟨node.1.1, pick⟩ node.2.2))).val) ∧
+        keyOwner (tag u.val) = own node.1.1.val ∧
+        keyCenter (tag u.val) = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
+        keyScale (tag u.val) = d ∧
+        wave (tag u.val) = (d : ℝ) ^ 2 ∧
+        phase (tag u.val) = rimAffineOfMat rim (src u))
+      hSrcMatch
+      ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
+        0, idx.2.2.2⟩
+    exact subst_equivFin_symm_apply
+      (P := fun pick : singleBandGridIndex j₀ site R E₀ idx.1 r_step =>
+        (src (embIdx idx)).source = own idx.1.val ∧
+        (src (embIdx idx)).center = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
+        (src (embIdx idx)).frequency =
+          ((R idx.1.val).packet.original pick.1).frequency
+            (physicalLatticeSite (r_step : ℝ) pick.2.val,
+             ((R idx.1.val).packet.original pick.1).offset (physicalLatticeSite (r_step : ℝ) pick.2.val) +
+               (R idx.1.val).packet.samplingRadius •
+                 ((R idx.1.val).packet.key pick.1
+                   (radialMomentCommonRead (R idx.1.val).packet.sheet (R idx.1.val).packet.arity
+                     (arity idx.1) (hShape idx.1) (node_all ⟨idx.1, pick⟩ idx.2.2.2))).val) ∧
+        keyOwner (tag (embIdx idx).val) = own idx.1.val ∧
+        keyCenter (tag (embIdx idx).val) = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
+        keyScale (tag (embIdx idx).val) = d ∧
+        wave (tag (embIdx idx).val) = (d : ℝ) ^ 2 ∧
+        phase (tag (embIdx idx).val) = rimAffineOfMat rim (src (embIdx idx)))
+      (toGrid idx.1 idx.2.1 idx.2.2.1) hM1
   -- Extract rules and sub-ball nodes directly from `pack_all` and `node_all`
   let rule (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
       (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) :=
@@ -867,15 +914,15 @@ theorem run_band_transport_with_elected_rules
       (fun idx => by intro layout; dsimp only [layout, embOcc]; simp only [Equiv.symm_apply_apply])
       (fun idx => by
         intro layout node pick
-        have hNode : node = ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
-            0, idx.2.2.2⟩ := Equiv.symm_apply_apply _ _
-        dsimp only [pick]
-        generalize hq : node = q
-        rw [hNode] at hq
-        subst hq
-        dsimp only
-        rw [Equiv.symm_apply_apply]
-        rfl) b z
+        have h1 := eq_of_equivFin_symm_apply
+          (f := fun q : layout => physicalLatticeSite (r_step : ℝ)
+            ((Fintype.equivFin (singleBandGridIndex j₀ site R E₀ q.1.1 r_step)).symm q.1.2).2.val)
+          ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
+            0, idx.2.2.2⟩
+        have h2 := eq_of_equivFin_symm_apply
+          (f := fun p : singleBandGridIndex j₀ site R E₀ idx.1 r_step => physicalLatticeSite (r_step : ℝ) p.2.val)
+          (toGrid idx.1 idx.2.1 idx.2.2.1)
+        exact (h1.trans h2).symm) b z
     exact hMain
   have hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β := by
     rw [hStepEq, mul_div_cancel_left₀ _ d.property.ne']
