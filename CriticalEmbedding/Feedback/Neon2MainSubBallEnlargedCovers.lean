@@ -462,10 +462,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
   dsimp only at hRaw₀
-  let rawCov₀ := hRaw₀.choose
-  have hRaw₀S := hRaw₀.choose_spec
-  let src₀ := hRaw₀S.2.2.choose
-  have hRaw₀SS := hRaw₀S.2.2.choose_spec
+  refine hRaw₀.elim fun rawCov₀ hRaw₀S => hRaw₀S.2.2.elim fun src₀ hRaw₀SS => ?_
   have layoutRaw₀ := hRaw₀SS.1
   have smallBody₀ := hRaw₀SS.2.1
   have rows₀ := hRaw₀SS.2.2
@@ -475,10 +472,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
   dsimp only at hRaw₁
-  let rawCov₁ := hRaw₁.choose
-  have hRaw₁S := hRaw₁.choose_spec
-  let src₁ := hRaw₁S.2.2.choose
-  have hRaw₁SS := hRaw₁S.2.2.choose_spec
+  refine hRaw₁.elim fun rawCov₁ hRaw₁S => hRaw₁S.2.2.elim fun src₁ hRaw₁SS => ?_
   have layoutRaw₁ := hRaw₁SS.1
   have smallBody₁ := hRaw₁SS.2.1
   have rows₁ := hRaw₁SS.2.2
@@ -506,8 +500,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   dsimp only at hEn₀
-  let cover_en₀ := hEn₀.choose
-  have hEn₀S := hEn₀.choose_spec
+  refine hEn₀.elim fun cover_en₀ hEn₀S => ?_
   have layout_en₀ := hEn₀S.1
   have hSmall_en₀ := hEn₀S.2.1
   have hSrc_en₀ := hEn₀S.2.2.1
@@ -524,8 +517,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   dsimp only at hEn₁
-  let cover_en₁ := hEn₁.choose
-  have hEn₁S := hEn₁.choose_spec
+  refine hEn₁.elim fun cover_en₁ hEn₁S => ?_
   have layout_en₁ := hEn₁S.1
   have hSmall_en₁ := hEn₁S.2.1
   have hSrc_en₁ := hEn₁S.2.2.1
