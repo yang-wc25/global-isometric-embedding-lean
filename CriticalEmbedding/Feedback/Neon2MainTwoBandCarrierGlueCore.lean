@@ -1,7 +1,5 @@
-import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
-import CriticalEmbedding.Feedback.Neon2PhaseAndCarrierGlue
-import CriticalEmbedding.Feedback.Neon2LeftRightPhases
+import CriticalEmbedding.Convergence.PhysicalMaterialPhaseCollars
 
 /-!
 # Two-Band Transport Palette, Occupancy & `rim.affine` Carrier Glue (`Neon2MainTwoBandCarrierGlue`)
@@ -63,13 +61,10 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
-open CriticalEmbedding.Feedback.Neon2LeftRightPhases
 open CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
 open CriticalEmbedding.Feedback.Neon2TwoBandMarginPalette
 open CriticalEmbedding.Feedback.Neon2MainStageGlue
 open CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
-open CriticalEmbedding.Feedback.Neon2PhaseAndCarrierGlue
-open CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -322,7 +317,7 @@ theorem transport_band0_cluster_image_card_le
   have hHaloSmall : halo ≤ band0EnlargedHaloWidthFactor A_cmp * w₀ := by
     have h1 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ 2 * w₀ := by
       have hm := mul_le_mul_of_nonneg_right hSqLeRh
-        (mul_nonneg coarse.property.le (Real.rpow_nonneg hPos.le _))
+        (mul_nonneg coarse.property.le (Real.rpow_nonneg hPos.le (-par.β)))
       nlinarith only [hm, hRhLeW]
     have h2 : A_cmp * ((2 * A_cmp * (A_cmp + 1) + 2) *
         ((twoBandHarmCoeff n A_cmp : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β))) ≤
@@ -337,7 +332,8 @@ theorem transport_band0_cluster_image_card_le
     linarith only [hHaloLe, h1, h2]
   have hHaloRatio : halo / (step₀ : ℝ) ≤
       band0EnlargedHaloStepFactor n A_cmp * site.amplitude ^ (-(2 : ℝ) * par.β) := by
-    rw [hStep₀, hReachEq] at hHaloLe ⊢
+    rw [hStep₀]
+    rw [hReachEq] at hHaloLe
     have hStepPos : 0 < (coarse : ℝ) * site.amplitude ^ par.β := mul_pos coarse.property hBetaPos
     rw [div_le_iff₀ hStepPos]
     have hPowEq : site.amplitude ^ (-(2 : ℝ) * par.β) * site.amplitude ^ par.β = site.amplitude ^ (-par.β) := by
@@ -411,7 +407,7 @@ theorem transport_band1_cluster_image_card_le
   have hPos := site.positive
   have hBetaPos : 0 < site.amplitude ^ par.β := Real.rpow_pos_of_pos hPos par.β
   have hd1Eq : (d₁ : ℝ) = (coarse : ℝ) * site.amplitude ^ par.β := by
-    rw [hFine, hCoarse, Real.rpow_add hPos, Real.sqrt_mul (Real.rpow_nonneg hPos.le _)]
+    rw [hFine, hCoarse, Real.rpow_add hPos, Real.sqrt_mul (Real.rpow_nonneg hPos.le (blockExponent stage))]
     congr 1
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hPos.le]; congr 1; ring
   have hHaloEq : halo = band1EnlargedHaloFactor n A_cmp * (coarse : ℝ) := by
@@ -618,7 +614,7 @@ theorem transport_stage1_roomPaletteBound
   let halo1 := Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) +
     A_cmp * ((2 * A_cmp + 2) * R_eff)
   have hR_effNN : 0 ≤ R_eff :=
-    mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le _)
+    mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le (-par.β))
   have hHalo1NN : 0 ≤ halo1 := by
     have hc : 0 < (coarse : ℝ) := coarse.property
     dsimp only [halo1]; positivity
@@ -766,7 +762,7 @@ theorem transport_stage2_roomPaletteBound
     A_cmp * ((2 * A_cmp + 2) * Real.sqrt (n : ℝ) * (coarse : ℝ))
   have hHaloUNN : 0 ≤ haloU := by
     have hc : 0 < (coarse : ℝ) := coarse.property
-    have h1 : 0 ≤ R_eff := mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le _)
+    have h1 : 0 ≤ R_eff := mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) (Real.rpow_nonneg hPos.le (-par.β))
     dsimp only [haloU]; positivity
   refine roomPaletteBound_of_union G₂ coverXP _ _ _ _ hCsum hLU hLU fun x => ?_
   let PU := (Finset.univ.filter (fun a : Fin U.weight.count =>
