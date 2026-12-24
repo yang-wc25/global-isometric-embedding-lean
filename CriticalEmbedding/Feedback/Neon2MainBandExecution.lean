@@ -610,10 +610,6 @@ theorem execute_transport_band_on_partition
           LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
             keyOwner keyCenter keyScale key C_att z) := by
   classical
-  -- The single-band solver uses classical equality for chart labels.
-  have label_eq : decL = (fun x y : L => Classical.propDecidable (x = y)) :=
-    Subsingleton.elim _ _
-  subst decL
   intro live meanRate₀_hi loss_cov M_mag C_att_tot Idx
   let O (i : ↥E₀.labels) : Set (E n) := ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))
   let O_eta (i : ↥E₀.labels) : Set (E n) := ball (R i.val).center (4 * (w : ℝ))
@@ -1069,7 +1065,12 @@ theorem execute_transport_band_on_partition
   let cover : MixedPrimaryCover live W :=
     ⟨cover_d.source, cover_d.body, cover_d.primary, cover_d.closed, cover_d.realBody,
       cover_d.imagBody, cover_d.label, cover_d.countRate, cover_d.loss, cover_d.count⟩
-  exact ⟨W, cover, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
+  refine ⟨W, cover, ?_⟩
+  -- The single-band solver indexes the mean data by classical label equality.
+  have label_eq : decL = (fun x y : L => Classical.propDecidable (x = y)) :=
+    Subsingleton.elim _ _
+  rw [label_eq]
+  exact ⟨md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
     hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩
 
 end GenericBandExecutor
