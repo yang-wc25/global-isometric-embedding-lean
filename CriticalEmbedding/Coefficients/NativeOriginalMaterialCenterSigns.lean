@@ -48,6 +48,7 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
@@ -132,9 +133,9 @@ theorem MaterialKernelPatch.original_moving_ordinary_center_values
     (congrArg piv.read hξ).symm.trans hx.2.2.1
   have h2 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
       ((MarkTensor c hc imm) σ).val :=
-    Eq.mp (congrArg (fun p : Cov × (MarkCmp c h imm).ker =>
-      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) p.1) ((MarkTensor c h imm) p.2).val)
-      (Prod.ext hξ hQ)) hx.2.2.2.2
+    Eq.mp (congrArg₂ (fun (v : Cov) (q : (MarkCmp c h imm).ker) =>
+      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) v) ((MarkTensor c h imm) q).val)
+      hξ hQ) hx.2.2.2.2
   exact ⟨h1, h2⟩
 
 /-- Preserve the strict signed inequality for the actual stress represented
