@@ -1,6 +1,7 @@
 import CriticalEmbedding.Feedback.Neon2MainRoomSubBallCore
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
-import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
+import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
 import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
@@ -74,7 +75,6 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -133,20 +133,20 @@ theorem room_sheet_trace_cell_data
     (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart (registeredStressCoordinateMetric n)
       (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
     (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
     {i : L} {site : MixedPhysicalSite Reg L n M} {xm : M} {a : ℝ}
     (R : OriginalSpatialSiteRoom (h := criticalDim n - n) site i j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)) a xm)
     (trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true)
@@ -159,7 +159,6 @@ theorem room_sheet_trace_cell_data
     let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
     let Stem := (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out)
     let Raw := Stem × ((StressCoordinateModel n →L[ℝ] Out) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] Out))
-    let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
     let e_ang := radialMomentCoordEquiv arity
     let hj : arity j_r + 1 = R.packet.arity j_r := (congrFun hShape j_r).symm
     ∃ (room : cbk.rooms i true) (k : (cbk.template i true room).centers)
@@ -173,11 +172,14 @@ theorem room_sheet_trace_cell_data
               (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
               (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-      ∃ (stem : Stem) (L_s : Ang →L[ℝ] NativeMarkSource 96 cell.d) (α₀ : ℝ) (L_α : Ang →L[ℝ] ℝ),
+      ∃ (stem : Stem)
+        (L_s : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) →L[ℝ] NativeMarkSource 96 cell.d)
+        (α₀ : ℝ)
+        (L_α : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) →L[ℝ] ℝ),
         0 < R.packet.samplingRadius ∧ R.packet.samplingRadius ≤ r / 2 ∧
         ‖L_s‖ ≤ R.packet.samplingRadius * M_ang ∧ ‖L_α‖ ≤ R.packet.samplingRadius * M_ang ∧
         (∀ x ∈ R.packet.window, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) ∧
-        (∀ p : Ang, e_ang p ∈ radialMomentBody arity →
+        (∀ p : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))), e_ang p ∈ radialMomentBody arity →
           ∃ t_c ∈ nativeSamplingUnitBall cell.d,
             L_s p = R.packet.samplingRadius • t_c ∧
             α₀ + L_α p ∈ Icc (1 : ℝ) (1 + R.packet.samplingRadius) ∧
@@ -190,7 +192,7 @@ theorem room_sheet_trace_cell_data
               let pair := nativePhysicalPair j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x) ξ (cell.right pt) (cell.left pt)
               let U := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
               let θ_u : nativeRadialBodies
-                  (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+                  (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                       (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
                       (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
                   (R.packet.sheet j_r) (R.packet.arity j_r) :=
@@ -207,7 +209,7 @@ theorem room_sheet_trace_cell_data
               ξ = field.frequency p_r) ∧
         (∀ x ∈ R.packet.window,
           ∀ θ₁ : nativeRadialBodies
-              (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+              (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                   (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
                   (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
               (R.packet.sheet j_r) (R.packet.arity j_r),
@@ -218,7 +220,8 @@ theorem room_sheet_trace_cell_data
                 rawGroundColumn j₀ met (R.normal.frame x) (R.normal.row x)
                   ((1 : ℝ) • src.chart (1, cell.angle pt₁)) (cell.right pt₁) ((1 : ℝ) • cell.hessian pt₁)) := by
   classical
-  intro Out met eb Stem Raw Ang e_ang hj
+  intro Out met eb Stem Raw e_ang hj
+  let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
@@ -291,7 +294,7 @@ theorem room_sheet_trace_cell_data
   · -- Part 1: On `e_ang p ∈ radialMomentBody arity`, `L_s p`, `α₀ + L_α p`, and `twoColumnGram U = twoColumnGram U_r`
     intro p hpMem
     let θ_u : nativeRadialBodies
-        (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
             (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet (labels j_p)) (R.packet.arity (labels j_p)) :=
