@@ -267,12 +267,12 @@ local notation "funded" i:arg y:arg start:arg => jetWithNativeTangentLift
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (pull i))
@@ -398,7 +398,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k)) :
     ∀ Kfast:ℝ,
-      (∀ (trm:Scale) (i:«ι») (x:M),x∈originalCutoffBody atlas chart i →
+      (∀ (trm:Installation.FiniteInstallationFamily.Scale) (i:«ι») (x:M),x∈originalCutoffBody atlas chart i →
         ∀ (t:ℝ) (frame:CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x),
           let w:=((extChartAt IM (chart i)) x,angleMark trm x,t)
           let T:=completeObservationMap names (Nrm x) frame
@@ -553,7 +553,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
   obtain ⟨h₂,lim,body,_,move,moveJet,frameMove,rowFee,jetFee,frameFee⟩:=
     fieldsPaid blocks order grade enoughOrder centers terminalWidth small αt μpos μcap Fout smoothFout
       state low highOrder lowPaid standard exponent used a ha y hy
-      (fun z hz=>curve i (centers i) z hz) actual N₀ (frameEq ▸ frameUpper) frameUpper affine
+      (fun z hz=>curve i (centers i) z hz) actual N₀ (by rw [← frameEq]; exact frameUpper) frameUpper affine
       met atOne vBound dBound par angle band
   have ht:0<t:=by linarith only [show 0<2*t from h₂]
   have nearAll (z:Model) (hz:z∈Metric.closedBall y (2*t)) :
@@ -562,7 +562,8 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
       max_le (clm_dist_le_of_norm_sub_le ((move z hz).trans capη))
         (clm_dist_le_of_norm_sub_le ((moveJet z hz).trans capη))
     have mid:_root_.Dist.dist (N₀.row y,fderiv ℝ N₀.row y) (old,fast)<tol:=by
-      simpa only [val,deriv] using «near»
+      rw [val,deriv]
+      exact «near»
     exact (dist_triangle _ _ _).trans_lt ((add_lt_add_of_le_of_lt step mid).trans_le enough)
   have atRow (z:Model) (hz:z∈Metric.closedBall y (2*t)) :=
     centerData (N₀.row z)
