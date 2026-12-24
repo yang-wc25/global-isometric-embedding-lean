@@ -55,6 +55,19 @@ open scoped AtlasParameterInstances
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+
 universe u v
 
 /-! ## Section 1: Arbitrary-Halo Room & Lattice Count (`enlarged_cluster_grid_count_any_halo`) -/

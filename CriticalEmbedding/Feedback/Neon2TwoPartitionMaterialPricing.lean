@@ -56,6 +56,20 @@ open scoped AtlasParameterInstances
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
+
 private theorem clm_norm_sub_le_of_dist_le
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -270,13 +284,28 @@ theorem twoPartition_registered_material_moment_word_cost
             ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
               (fee * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
   intro Idx templ
-  obtain ⟨ε₀, openThreshold, order, dimension, po, pd, positive, registeredDual, rows, charged⟩ :=
+  have hcost :=
     OriginalTerminalTemplates.registered_room_pair_cost
       (book := twoPartitionHalfRadius cbk rp) (anchors := bank)
       (fun i side room => (cbk.template i side room).quadraticWindows_smaller (windows i side room)
         (r / 2) (half_pos rp) (half_le_self rp.le))
       (fun _ _ _ => inferInstance) (fun _ _ _ => nativeSamplingUnitBall_compact _)
       (half_pos rp) spatial
+  let ε₀ := hcost.choose
+  have hcost1 := hcost.choose_spec
+  have openThreshold := hcost1.1
+  let order := hcost1.2.choose
+  have hcost2 := hcost1.2.choose_spec
+  let dimension := hcost2.choose
+  have hcost3 := hcost2.choose_spec
+  have po := hcost3.1
+  have pd := hcost3.2.1
+  have hcost4 := hcost3.2.2
+  have positive := hcost4.1
+  let registeredDual := hcost4.2.choose
+  have hcost5 := hcost4.2.choose_spec
+  let rows := hcost5.choose
+  have charged := hcost5.choose_spec
   have convertCell (u : Idx) :
       ∃ fee : ℝ, 1 ≤ fee ∧ ∀ w ∈ (templ u).window u.2.2.2,
         ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
@@ -327,7 +356,10 @@ theorem twoPartition_registered_material_moment_word_cost
     exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
   refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
   intro inverseBound gain hi hg
-  obtain ⟨fee, hfee, paid⟩ := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
+  have hch := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
+  let fee := hch.choose
+  have hfee := hch.choose_spec.1
+  have paid := hch.choose_spec.2
   refine ⟨fee, hfee, ?_⟩
   intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
     transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine _mass a ha b hb _distinct
@@ -356,7 +388,7 @@ theorem twoPartition_registered_material_moment_word_cost
       let u₁ := nativeRadialSourceSplit _ (A.take u.1).val
       let u₂ := nativeRadialSourceSplit _ (B₂.take u.2).val
       |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
         (shift + ((1 + radius * (u₁.2 + 1 / 2)) * coeff a) • A.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₁ radius u₁.1 +
           ((1 + radius * (u₂.2 + 1 / 2)) * coeff b) • transport (B₂.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₂ radius u₂.1))).det| ≤
         (conversion * gain) * ρ₀ ^ n * h ^ par.η}
@@ -370,7 +402,7 @@ theorem twoPartition_registered_material_moment_word_cost
   let key₂ := R₂.packet.key k ∘ angle₂
   have sameEv : {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
       |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
         (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} =
       Prod.map key₁ key₂ ⁻¹' event := by
     ext x
@@ -378,7 +410,7 @@ theorem twoPartition_registered_material_moment_word_cost
       mul_comm (coeff a), mul_comm (coeff b), hPowEq, key₁, key₂, Function.comp_apply]
   have original : ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
       {x | |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
         (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} ≤
       ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
         (fee * h ^ (min (1 / (2 * (order : ℝ))) (1 / (4 * (n : ℝ))) * par.η - 2 * (dimension : ℝ) * par.β)) := by
@@ -495,11 +527,21 @@ theorem twoPartition_charged_mixed_test_price
               ((radialOtherSheetMass (arity a) (sheet a)).toReal *
                 (radialOtherSheetMass (arity b) (sheet b)).toReal) *
                 (fee * h₀ ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
-  obtain ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, purchase⟩ :=
+  have hpurch :=
     twoPartition_registered_material_moment_word_cost rp bank dual basis windows smoothShape spatial
-  refine ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, ?_⟩
+  let ε₀ := hpurch.choose
+  have hp1 := hpurch.choose_spec
+  let order := hp1.2.choose
+  have hp2 := hp1.2.choose_spec
+  let dimension := hp2.choose
+  have hp3 := hp2.choose_spec
+  have hp4 := hp3.2.2
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, hp4.1, ?_⟩
   intro inverseBound gain hbound hg
-  obtain ⟨fee, costPos, paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
+  have hpay := hp4.2 inverseBound gain (zero_le_one.trans hbound) hg
+  let fee := hpay.choose
+  have costPos := hpay.choose_spec.1
+  have paid := hpay.choose_spec.2
   refine ⟨fee, costPos, ?_⟩
   intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape fine
     centers halo coord zone ref idv chartRead freq sg letters tested word wave coeff
@@ -637,13 +679,28 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
             ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
               (fee * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
   intro Idx templ
-  obtain ⟨ε₀, openThreshold, order, dimension, po, pd, positive, registeredDual, rows, charged⟩ :=
+  have hcost :=
     OriginalTerminalTemplates.registered_room_pair_cost
       (book := twoPartitionHalfRadius cbk rp) (anchors := bank)
       (fun i side room => (cbk.template i side room).quadraticWindows_smaller (windows i side room)
         (r / 2) (half_pos rp) (half_le_self rp.le))
       (fun _ _ _ => inferInstance) (fun _ _ _ => nativeSamplingUnitBall_compact _)
       (half_pos rp) spatial
+  let ε₀ := hcost.choose
+  have hcost1 := hcost.choose_spec
+  have openThreshold := hcost1.1
+  let order := hcost1.2.choose
+  have hcost2 := hcost1.2.choose_spec
+  let dimension := hcost2.choose
+  have hcost3 := hcost2.choose_spec
+  have po := hcost3.1
+  have pd := hcost3.2.1
+  have hcost4 := hcost3.2.2
+  have positive := hcost4.1
+  let registeredDual := hcost4.2.choose
+  have hcost5 := hcost4.2.choose_spec
+  let rows := hcost5.choose
+  have charged := hcost5.choose_spec
   have convertCell (u : Idx) :
       ∃ fee : ℝ, 1 ≤ fee ∧ ∀ w ∈ (templ u).window u.2.2.2,
         ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
@@ -694,7 +751,10 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
     exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
   refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
   intro inverseBound gain hi hg
-  obtain ⟨fee, hfee, paid⟩ := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
+  have hch := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
+  let fee := hch.choose
+  have hfee := hch.choose_spec.1
+  have paid := hch.choose_spec.2
   refine ⟨fee, hfee, ?_⟩
   intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
     transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine _mass a ha b hb _distinct
@@ -732,7 +792,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
       let u₁ := nativeRadialSourceSplit _ (A.take u.1).val
       let u₂ := nativeRadialSourceSplit _ (B₂.take u.2).val
       |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
         (shift + ((1 + radius * (u₁.2 + 1 / 2)) * coeff a) • A.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₁ radius u₁.1 +
           ((1 + radius * (u₂.2 + 1 / 2)) * coeff b) • transport (B₂.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₂ radius u₂.1))).det| ≤
         (conversion * gain) * ρ₀ ^ n * h ^ (halfBetaFeedbackPar par).η}
@@ -747,7 +807,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
   let key₂ := R₂.packet.key k ∘ angle₂
   have sameEv : {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
       |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
         (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} =
       Prod.map key₁ key₂ ⁻¹' event := by
     ext x
@@ -755,7 +815,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
       mul_comm (coeff a), mul_comm (coeff b), hPowEq, key₁, key₂, Function.comp_apply]
   have original : ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
       {x | |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-        (fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rows idx l))
+        (fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
         (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} ≤
       ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
         (fee * h ^ (min (1 / (2 * (order : ℝ))) (1 / (4 * (n : ℝ))) * par.η - 2 * (dimension : ℝ) * par.β)) := by
@@ -872,11 +932,21 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
               ((radialOtherSheetMass (arity a) (sheet a)).toReal *
                 (radialOtherSheetMass (arity b) (sheet b)).toReal) *
                 (fee * h₀ ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
-  obtain ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, purchase⟩ :=
+  have hcost :=
     twoPartition_registered_material_moment_word_cost_halfRadius rp bank dual basis windows smoothShape spatial
-  refine ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, ?_⟩
+  let ε₀ := hcost.choose
+  have hp1 := hcost.choose_spec
+  let order := hp1.2.choose
+  have hp2 := hp1.2.choose_spec
+  let dimension := hp2.choose
+  have hp3 := hp2.choose_spec
+  have hp4 := hp3.2.2
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, hp4.1, ?_⟩
   intro inverseBound gain hbound hg
-  obtain ⟨fee, costPos, paid⟩ := purchase inverseBound gain (zero_le_one.trans hbound) hg
+  have hpay := hp4.2 inverseBound gain (zero_le_one.trans hbound) hg
+  let fee := hpay.choose
+  have costPos := hpay.choose_spec.1
+  have paid := hpay.choose_spec.2
   refine ⟨fee, costPos, ?_⟩
   intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape fine
     centers halo coord zone ref idv chartRead freq sg letters tested word wave coeff

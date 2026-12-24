@@ -216,7 +216,7 @@ theorem OriginalTerminalTemplates.registered_room_pair_cost
         let raw₁:=frozen_mean_jet R₁.normal (A.frozen.mark,A.frozen.action) z₁
         let raw₂:=frozen_mean_jet R₂.normal (B₂.frozen.mark,B₂.frozen.action) z₂
         let idx:Idx:=⟨i₁,true,A.live.room,A.live.center⟩
-        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rowBasis idx l)
+        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rowBasis idx l)
         let α:=fun v:ℝ=>1+radius*(v+1/2)
         ((R₁.packet.sheetLaw j).prod (R₂.packet.sheetLaw k)).real {u |
           let u₁:=nativeRadialSourceSplit _ (A.take u.1).val
@@ -325,7 +325,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
         let raw₁:=frozen_mean_jet R₁.normal (A.frozen.mark,A.frozen.action) z₁
         let raw₂:=frozen_mean_jet R₂.normal (B₂.frozen.mark,B₂.frozen.action) z₂
         let idx:Idx:=⟨i₁,true,A.live.room,A.live.center⟩
-        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rowBasis idx l)
+        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) raw₁.2.1 (rowBasis idx l)
         let angle₁:=radialMomentCommonRead R₁.packet.sheet R₁.packet.arity arity₁ shape₁
         let angle₂:=radialMomentCommonRead R₂.packet.sheet R₂.packet.arity arity₂ shape₂
         let f₁:=fun θ:radialMomentBody arity₁=>

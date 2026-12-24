@@ -199,7 +199,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
       ∀shift:StrongDual ℝ Model,∀c₁ c₂ ρ₀:ℝ,0<ρ₀→ρ₀≤|c₁|→ρ₀≤|c₂|→
         let idx:Idx:=⟨i₁,s₁,a.room,a.center⟩
-        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape a.center) jet₁.2.1 (rowBasis idx l)
+        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape idx.2.2.2) jet₁.2.1 (rowBasis idx l)
         let K:=bodies i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
         let L₂:=bodies i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
         let μ:=laws i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
@@ -236,11 +236,17 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   refine ⟨lt_min (by positivity) (by positivity), β, rowBasis, ?_⟩
   intro inverseBound gain hInv hGain
   have hp := hessian inverseBound hInv
-  exact book.registered_mixed_sheet_cost_of_inventories haar compact rp spatial
+  have hcore := book.registered_mixed_sheet_cost_of_inventories haar compact rp spatial
     hq4.1 hq4.2.2.2.1 hq4.2.2.2.2.1 hq4.2.2.2.2.2
     (fun i s r c => β ⟨i, s, r, c⟩) (fun i s r c => rowBasis ⟨i, s, r, c⟩)
     inverseBound gain hGain hp.choose_spec.1
     (fun i₁ i₂ s₁ s₂ r₁ r₂ c₁ c₂ L hL => hp.choose_spec.2 ⟨i₁, s₁, r₁, c₁⟩ ⟨i₂, s₂, r₂, c₂⟩ L hL)
+  refine ⟨hcore.choose, hcore.choose_spec.1, ?_⟩
+  intro i₁ i₂ s₁ s₂ a b L hL jet₁ jet₂ sur₁ sur₂ close₁ close₂ stage par h hp₁ hone tested
+    shift c₁ c₂ ρ₀ hρ ha hb idx rows K L₂ μ ν law₁ law₂ radius α
+  dsimp only [rows, idx, templ]
+  exact hcore.choose_spec.2 i₁ i₂ s₁ s₂ a b L hL jet₁ jet₂ sur₁ sur₂ close₁ close₂ stage par h hp₁ hone tested
+    shift c₁ c₂ ρ₀ hρ ha hb
 
 end RegisteredAddressPairs
 
