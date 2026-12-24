@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.PositiveProjectionPrice
-import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
+import CriticalEmbedding.Feedback.RadialSamplingPrice
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
 import CriticalEmbedding.Feedback.Neon2MainCokernelFloor
 
