@@ -541,7 +541,7 @@ theorem exists_singleBand_transport_pack
         let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
           (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain)
           (closure (ball (R i.val).center (4 * (w : ℝ)))) isCompact_closure
-          (by rw [closure_ball _ h4wPos.ne']; exact closedBall_subset_ball (by linarith [w.property]))
+          (by rw [closure_ball _ h4wPos.ne']; exact closedBall_subset_ball (by linarith only [w.property]))
         let graph := purchasedGlobalKernelGraph D_Obig (R i.val).center (ball (R i.val).center (8 * (w : ℝ)))
           isOpen_ball (mem_ball_self h8wPos) Subset.rfl
           (fun z hz => (hCloseCok i z hz).trans_lt (by linarith only [hε1]))
@@ -611,11 +611,11 @@ theorem exists_singleBand_transport_pack
     · have hBase := room_base_sourcePrices_and_shapeSource site (own i.val) j₀ (registeredStressCoordinateMetric n)
         (R i.val).normal (R i.val).tensor_eq (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))
         (ball (R i.val).center (4 * (w : ℝ))) (ball (R i.val).center (8 * (w : ℝ))) (R i.val).packet.window
-        isOpen_ball isOpen_ball (ball_subset_ball (by linarith [w.property]))
-        (by rw [closure_ball _ h4wPos.ne']; exact closedBall_subset_ball (by linarith [w.property]))
+        isOpen_ball isOpen_ball (ball_subset_ball (by linarith only [w.property]))
+        (by rw [closure_ball _ h4wPos.ne']; exact closedBall_subset_ball (by linarith only [w.property]))
         isCompact_closure ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
         (closedBall (R i.val).center (2 * (w : ℝ))) (isCompact_closedBall _ _)
-        (closedBall_subset_ball (by linarith [w.property])) J_neu N_geo
+        (closedBall_subset_ball (by linarith only [w.property])) J_neu N_geo
         (by have := hNgeo; dsimp only at this; omega) w w (by rw [hwVal]; exact hw1')
         (by rw [hwVal]; exact hw2t') (by rw [hwVal]; exact hw2t')
         (hPaidRow i) hBrow0 hIrow0 hcG hG₀ hEsyn0
@@ -713,13 +713,13 @@ theorem exists_singleBand_transport_pack
     (fun i room k => ⟨(hCbkColAll (own i.val) true room k).1, fun z_anc hz stem hTube =>
       (hCbkColAll (own i.val) true room k).2 z_anc hz stem (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) isOpen_ball w_big
         (R i.val).normal.row (R i.val).normal.frame
-        ((R i.val).normal.rowSmooth.mono ((ball_subset_ball (by linarith [w.property])).trans ((hBall8Win i).trans (R i.val).packet.inDomain)))
-        ((R i.val).normal.frameSmooth.mono ((ball_subset_ball (by linarith [w.property])).trans ((hBall8Win i).trans (R i.val).packet.inDomain)))
-        (weightedJetBound_mono_order_set (by have := hNgeo; dsimp only at this; omega) (ball_subset_ball (by linarith [w.property])) (hRowBig i))
-        (weightedJetBound_mono_order_set (by have := hNgeo; dsimp only at this; omega) (ball_subset_ball (by linarith [w.property])) (hDerBig i))
-        (weightedJetBound_mono_order_set (by have := hNgeo; dsimp only at this; omega) (ball_subset_ball (by linarith [w.property])) (hFrBig i))
-        hTube (fun x hx => ⟨_, ContinuousLinearMap.ext fun v => ((hPaidRow i).1 x (hBall8Win i (ball_subset_ball (by linarith [w.property]) hx))).2.1 v,
-          ((hPaidRow i).1 x (hBall8Win i (ball_subset_ball (by linarith [w.property]) hx))).2.2.1⟩)⟩)
+        ((R i.val).normal.rowSmooth.mono ((ball_subset_ball (by linarith only [w.property])).trans ((hBall8Win i).trans (R i.val).packet.inDomain)))
+        ((R i.val).normal.frameSmooth.mono ((ball_subset_ball (by linarith only [w.property])).trans ((hBall8Win i).trans (R i.val).packet.inDomain)))
+        (weightedJetBound_mono_order_set (by have := hNgeo; dsimp only at this; omega) (ball_subset_ball (by linarith only [w.property])) (hRowBig i))
+        (weightedJetBound_mono_order_set (by have := hNgeo; dsimp only at this; omega) (ball_subset_ball (by linarith only [w.property])) (hDerBig i))
+        (weightedJetBound_mono_order_set (by have := hNgeo; dsimp only at this; omega) (ball_subset_ball (by linarith only [w.property])) (hFrBig i))
+        hTube (fun x hx => ⟨_, ContinuousLinearMap.ext fun v => ((hPaidRow i).1 x (hBall8Win i (ball_subset_ball (by linarith only [w.property]) hx))).2.1 v,
+          ((hPaidRow i).1 x (hBall8Win i (ball_subset_ball (by linarith only [w.property]) hx))).2.2.1⟩)⟩)
     (fun i j => sheetLaw_mass_bounds_of_shape (R i.val) (arity i) (hShape i) (hArityLe i) hMassAll j)
     (fun i => (hAngQuadDummy (R i.val).packet.count (hCntLe i) (arity i) (hArityLe i)).1)
     hUnifHist hUnifHom hUnifProj hUnifTr
