@@ -17,6 +17,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
+set_option linter.unusedSectionVars false
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
@@ -28,7 +29,7 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2MainTwoBandAssembly
 
-open CriticalEmbedding.Phase1
+open CriticalEmbedding CriticalEmbedding.Phase1
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
@@ -76,7 +77,7 @@ def emptyMixedWeight : Weight where
       realField := Fin.elim0
       imagField := Fin.elim0
       meanSmooth := contMDiff_const
-      realSmooth := Fin.elim0
+      realSmooth := fun j => j.elim0
       wavelength := Fin.elim0 }
   label := Fin.elim0
 
@@ -86,10 +87,10 @@ def emptyPrimaryCover (live : MixedPhysicalSite Reg L n M) :
   source := Fin.elim0
   body := Fin.elim0
   primary := Fin.elim0
-  closed := Fin.elim0
-  realBody := Fin.elim0
-  imagBody := Fin.elim0
-  label := Fin.elim0
+  closed := fun a => a.elim0
+  realBody := fun a => a.elim0
+  imagBody := fun a => a.elim0
+  label := fun a => a.elim0
   countRate := 0
   loss := 0
   count := fun _ _ _ => by
@@ -110,7 +111,8 @@ theorem keyCenteredSupport_scale
     (hW : KeyCenteredSupport site keyOwner keyCenter R W) :
     KeyCenteredSupport site keyOwner keyCenter R (scaleMixedWeight W c) := by
   intro a key hkey
-  refine (Set.union_subset_union (tsupport_smul_subset_right _ _) (tsupport_smul_subset_right _ _)).trans ?_
+  refine (Set.union_subset_union (tsupport_const_smul_subset c (W.weight.realField a))
+    (tsupport_const_smul_subset c (W.weight.imagField a))).trans ?_
   exact hW a key hkey
 
 /-- Appending two `MixedPhysicalWeight`s preserves `KeyCenteredSupport`. -/
@@ -124,9 +126,11 @@ theorem keyCenteredSupport_append
   change tsupport (Sum.elim A.weight.realField B.weight.realField (finSumFinEquiv.symm a)) ∪
       tsupport (Sum.elim A.weight.imagField B.weight.imagField (finSumFinEquiv.symm a)) ⊆ _
   change key ∈ (Sum.elim A.label B.label (finSumFinEquiv.symm a)).support at hkey
-  rcases finSumFinEquiv.symm a with i | j
-  · exact hA i key hkey
-  · exact hB j key hkey
+  rcases hEq : finSumFinEquiv.symm a with i | j
+  · rw [hEq] at hkey ⊢
+    exact hA i key hkey
+  · rw [hEq] at hkey ⊢
+    exact hB j key hkey
 
 /-- Transports `KeyCenteredSupport` of a left-only weight from `(keyOwner_L, keyCenter_L)` to
 `(mergeLeftRightKeys keyOwner_L keyOwner_R, mergeLeftRightKeys keyCenter_L keyCenter_R)`. -/
@@ -151,7 +155,7 @@ theorem hasOnlyRightLabels_of_primary_inr
   obtain ⟨j', hj'⟩ := hInr b
   rcases coverP.label b with hPos | hNeg
   · rw [hPos, hj', Finsupp.single_eq_of_ne (by simp)]
-  · rw [hNeg, hj', Finsupp.neg_apply, Finsupp.single_eq_of_ne (by simp), neg_zero]
+  · rw [hNeg, hj', Finsupp.single_eq_of_ne (by simp)]
 
 /-- Pointwise `closedBall` target/window inclusion extracted from `KeySlotConditioningWitness`. -/
 theorem keyBall_target_and_window_of_witness
