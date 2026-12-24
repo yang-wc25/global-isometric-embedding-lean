@@ -151,7 +151,7 @@ abbrev singleBandLayout
       (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
       (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R)
     (r_step : Pos) (slots : ℕ) :=
-  Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (singleBandGridIndex j₀ site R E₀ i r_step))),
+  Σ _q : (Σ i : ↥E₀.labels, Fin (Fintype.card (singleBandGridIndex j₀ site R E₀ i r_step))),
     Fin 1 × Fin slots
 
 section SingleBandAdapter
@@ -211,7 +211,7 @@ theorem run_band_transport_with_elected_rules
     (hWider : Real.sqrt site.δ ≤ (w : ℝ)) (hδ1 : site.δ ≤ 1)
     (hCoarseW : Real.sqrt (site.amplitude ^ blockExponent r_stage) ≤ (w : ℝ))
     (hwInvLe : (w : ℝ)⁻¹ ≤ (site.withMaterialPhases phase wave).δ ^ (-3 / 2 : ℝ))
-    (hBumps : E₀.PhysicalBumps R w)
+    (hBumps : ReachedGaussianPartition.PhysicalBumps R E₀ w)
     (hWidthLe : ∀ x, E₀.width x ≤ 16 * (w : ℝ))
     (hWidthGe : ∀ i : ↥E₀.labels, 4 * (w : ℝ) ≤ E₀.width i.val)
     (K J_obs J_neu N_Y m_prim S_ord Q_ord P_quad N_quad k_tail N_cut : ℕ)
@@ -801,7 +801,7 @@ theorem run_band_transport_with_elected_rules
     exact h1
   -- Discharge `hOcc` via `transport_pointwise_occ_bound` (using dummy degree-0 `OriginalAngularAtoms` of cardinality `slots`).
   let atomsDummy (i : ↥E₀.labels) (l : Fin (Fintype.card (singleBandGridIndex j₀ site R E₀ i r_step))) :
-      OriginalAngularAtoms (E₀.gaussian R 0 i).law₀ :=
+      OriginalAngularAtoms (ReachedGaussianPartition.gaussian R E₀ 0 i).law₀ :=
     ReachedGaussianPartition.radialSiteMomentAtoms (Rᵣ := R) E₀ 0 i (arity i) (hShape i)
       (pack_all ⟨i, (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i r_step)).symm l⟩)
   let embOcc (idx : Idx) :
@@ -842,7 +842,7 @@ theorem run_band_transport_with_elected_rules
       dsimp only [reach]
       exact mul_nonneg hRχ (div_nonneg d.property.le (Real.rpow_nonneg site.positive.le _))
     have hReachW : reach ≤ (w : ℝ) := hPad.trans (by linarith only [w.property])
-    have hMain := transport_pointwise_occ_bound E₀ 0 r_stage par (w : ℝ) hBumps hWidthLe
+    have hMain := transport_pointwise_occ_bound (R := R) E₀ 0 r_stage par (w : ℝ) hBumps hWidthLe
       sheetsCap slots hCntLe d r_step hStepEq atomsDummy (fun _ _ => le_rfl)
       (fun idx : Idx => own idx.1.val)
       (fun idx : Idx => physicalLatticeSite (r_step : ℝ) idx.2.2.1.val)
