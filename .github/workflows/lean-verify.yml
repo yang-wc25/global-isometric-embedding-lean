@@ -1,4 +1,4 @@
-name: Validate two Colab editor slots
+name: Validate nonblocking editor builds
 on:
   workflow_dispatch:
 permissions:
@@ -21,3 +21,4 @@ jobs:
           sudo chown "$USER" /content/repo
           lean --version
           python3 -u colab-test/switch.py
+          python3 -u colab-test/queue.py
