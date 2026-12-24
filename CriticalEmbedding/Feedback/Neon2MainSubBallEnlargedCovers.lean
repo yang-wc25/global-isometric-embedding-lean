@@ -41,6 +41,8 @@ open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -144,9 +146,9 @@ theorem physicalLatticeSites_closedBall_nonempty
       mul_nonneg (Real.sqrt_nonneg (n : ℝ)) step.property.le]
   exact hLe.trans hRad
 
+omit [DecidableEq L] in
 /-- Exact frequency identification between `(E₀.gaussian R order i).menu j` and
 `(R i.val).packet.original j` at every active point `z ∈ (R i.val).active`. -/
-omit [DecidableEq L] in
 theorem room_gaussian_menu_frequency_eq
     {site : MixedPhysicalSite Reg L n M} {owner : M → L}
     {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
@@ -209,15 +211,12 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     (par : PhysicalFeedbackParameters n stage) (Δ : ℝ)
     (hSiteSmall : (site.scale : ℝ) ≤ 1)
     {own₀ own₁ : M → L} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {laws₀ : ∀ i, H₀ i → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies₀ : ∀ i, H₀ i → ∀ k, Set (NativeMarkSource 96 k)} {r₀ : ℝ}
-    {laws₁ : ∀ i, H₁ i → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies₁ : ∀ i, H₁ i → ∀ k, Set (NativeMarkSource 96 k)} {r₁ : ℝ}
+    {r₀ r₁ : ℝ}
     (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own₀ xm) j₀ met
-      (laws₀ (own₀ xm)) (bodies₀ (own₀ xm)) r₀ xm)
+      (constRadialLaw H₀ (own₀ xm)) (constRadialBody H₀ (own₀ xm)) r₀ xm)
     (E₀ : ReachedGaussianPartition R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own₁ xm) j₀ met
-      (laws₁ (own₁ xm)) (bodies₁ (own₁ xm)) r₁ xm)
+      (constRadialLaw H₁ (own₁ xm)) (constRadialBody H₁ (own₁ xm)) r₁ xm)
     (E₁ : ReachedGaussianPartition R₁)
     (sheets₀ slots₀ : ℕ) (hslots₀ : 0 < slots₀)
     (sheets₁ slots₁ : ℕ) (hslots₁ : 0 < slots₁)
@@ -268,8 +267,12 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       radialFixedMomentPacket_of_subBall_weights hslots₀ (node₀ v) (weight₀ v) (hpos₀ v) (htot₀ v)
     let packets₁ := fun v : (Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁) =>
       radialFixedMomentPacket_of_subBall_weights hslots₁ (node₁ v) (weight₁ v) (hpos₁ v) (htot₁ v)
-    let atoms₀ := fun i l => E₀.radialSiteMomentAtoms R₀ 0 i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)
-    let atoms₁ := fun i l => E₁.radialSiteMomentAtoms R₁ 0 i (arity₁ i) (shape₁ i) (packets₁ ⟨i, index₁ i l⟩)
+    let atoms₀ : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀)) →
+        OriginalAngularAtoms (E₀.gaussian R₀ 0 i).law₀ :=
+      fun i l => E₀.radialSiteMomentAtoms R₀ 0 i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)
+    let atoms₁ : ∀ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁)) →
+        OriginalAngularAtoms (E₁.gaussian R₁ 0 i).law₀ :=
+      fun i l => E₁.radialSiteMomentAtoms R₁ 0 i (arity₁ i) (shape₁ i) (packets₁ ⟨i, index₁ i l⟩)
     let prim₀ := fun i => E₀.chargedGridPrimary R₀ 0 0 0 par (Or.inl rfl) i d₀ step₀
     let prim₁ := fun i => E₁.chargedGridPrimary R₁ 0 0 0 par (Or.inr rfl) i d₁ step₁
     let U₀ : Weight := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
