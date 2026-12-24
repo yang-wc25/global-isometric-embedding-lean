@@ -1,0 +1,185 @@
+import CriticalEmbedding.Coefficients.NativeMovingSchurFiber
+
+/-! Center evaluation and nearby strict sign preservation for moving ordinary
+angular coordinates, aligned with the exact `NativeMovingSchurFiber` instances. -/
+
+noncomputable section
+set_option quotPrecheck false
+set_option cleanup.letToHave false
+set_option profiler true
+set_option profiler.threshold 500
+set_option maxRecDepth 8192
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 280000
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency true
+set_option linter.unusedSectionVars false
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open Set Module Function Filter GlobalEmbedding.Paper GlobalEmbedding.Upgrade
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.SignedPencils.P04
+open scoped Classical ContDiff BigOperators InnerProductSpace Topology
+open Set Function Filter Bundle Manifold IsManifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open Incidence.FundedGraph hiding leftAt rightAt
+open scoped AtlasParameterInstances
+
+private local instance compactAngle : CompactSpace Real.Angle := by
+  let _ : Fact (0<2*Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
+  change CompactSpace (AddCircle (2*Real.pi))
+  infer_instance
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ,CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ,CriticalEmbedding.E n) M]
+  [CompactSpace M] {pos : 0<n}
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ,Model)
+local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
+local notation "Amb" => ReferenceAmbient n
+local notation "Angles" => Torus (n/20)
+local notation "Arr" => FourColumnFamily n Amb
+attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
+  ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
+  ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
+attribute [local instance] NewBatch05.realAngleChartedSpace
+
+variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n)) («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
+  {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+  (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+  (d ds : RetainedSite n («D».beforePulse+1) → M → ℝ) (ε δ : ℝ)
+  (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ) (code : Fin ((«D».beforePulse+1)*colors n) → ℝ)
+  {lo hi : ℝ} {f : M → ReferenceAmbient n}
+
+open CategoryTheory
+open scoped Manifold
+
+local notation "Pulse" => Icc (0:ℝ) 1
+local notation "UnitSlow" => M × Pulse
+local notation "UnitMark" => UnitSlow × Angles
+local notation "Label" => Fin (4*n)
+local notation "Raw" => (Label → FourEnergy →L[ℝ] Amb)
+local notation "ChartSpace" => (Model × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1))))
+local notation "Cov" => (Model →L[ℝ] ℝ)
+
+open CriticalEmbedding.SignedPencils
+open CriticalEmbedding.SignedPencils.P03
+open SignedPencilScratch MeasureTheory
+open scoped MeasureTheory
+local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
+
+section PatchCenterSigns
+attribute [local irreducible] MaterialKernelPatch.cubicCompression
+  MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
+  MaterialKernelPatch.cotangentReindex
+  cubicKernelCoordinatesEquiv materialRawDecode
+  originalPolarRow originalSquare Stress.referenceNormalSprayStressQuadratic
+variable {«D» raw z m ρ sf θ d ds ε δ C code}
+variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
+  {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
+variable (P : MaterialKernelPatch «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B μ)
+local notation "Forms" b:arg P:arg s:arg => materialCubicHeld ((P).cubicOperator b s)
+local notation "MarkAt" q:arg x:arg => (x,(P.rawRead (q,x)).2)
+local notation "AtCompression" q:arg x:arg hx:arg imm:arg =>
+  P.cubicCompression b q (MarkAt q x) (P.within_support (materialRawDecode (n := n) q,x) hx) imm
+local notation "ChartParam" => (Parameter × ChartSpace)
+local notation "MarkCmp" c:arg hc:arg im:arg => AtCompression c.1 c.2 hc im
+local notation "MarkTensor" c:arg hc:arg im:arg => P.nativeStressAtMark b c.1 c.2 hc im
+local notation "MarkCot" c:arg hc:arg =>
+  P.cotangentReindex (MarkAt c.1 c.2) (P.within_support (materialRawDecode (n := n) c.1,c.2) hc)
+local notation "MarkForms" c:arg => Forms b P (MarkAt c.1 c.2)
+local notation "Enc" c:arg h:arg im:arg => cubicKernelCoordinatesEquiv (MarkCmp c h im).ker
+local notation "Sig" c:arg h:arg im:arg => CubicKernelCoordinates (MarkCmp c h im).ker
+
+private theorem MaterialKernelPatch.nativeStressAtMark_sign_iff
+    (p : ChartParam) (hp : p∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (Q : (MarkCmp p hp imm).ker) (v : Cov) (sign : ℝ) :
+    0<sign*kernelForm (MarkForms p) (MarkCmp p hp imm) Q v v ↔
+      0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v) ((MarkTensor p hp imm) Q).val := by
+  let e := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose
+  have hspec := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2 (e Q) v sign
+  have hsym : e.symm (e Q) = Q := e.symm_apply_apply Q
+  rw [hsym] at hspec
+  exact hspec
+
+attribute [local irreducible] MaterialKernelPatch.nativeStressAtMark
+
+theorem MaterialKernelPatch.original_moving_ordinary_center_values
+    (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (piv : CubicWitnessPivot Cov ℝ) (ξ : Cov) (σ : (MarkCmp c hc imm).ker) (sign : ℝ)
+    (moving : P.originalMovingOrdinaryAt b c hc imm piv ξ σ sign) :
+    piv.read ξ=1 ∧ 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
+      ((MarkTensor c hc imm) σ).val := by
+  refine Exists.elim moving fun θ hθ => ?_
+  have f₀ : θ (c,0) = 0 := hθ.1.self_of_nhds
+  have hAt := hθ.2.self_of_nhds
+  refine Exists.elim hAt fun h hx => ?_
+  have hξ : ξ + (θ (c,0) : Cov) = ξ := by
+    rw [f₀, Submodule.coe_zero, add_zero]
+  have hQ : P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
+      ((Enc c hc imm).symm ((Enc c hc imm) σ)) = σ := by
+    rw [(Enc c hc imm).symm_apply_apply, P.varyingStressEquiv_self]
+  have h1 : piv.read ξ = 1 := by
+    have ht := hx.2.2.1
+    rwa [hξ] at ht
+  have h2 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
+      ((MarkTensor c hc imm) σ).val := by
+    have ht : 0 < sign * originalSquare (I := IM) (μ c.2).1.1
+        ((MarkCot c h) (ξ + (θ (c,0) : Cov)))
+        ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
+          ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val := hx.2.2.2.2
+    rwa [hξ, hQ] at ht
+  exact ⟨h1, h2⟩
+
+/-- Preserve the strict signed inequality for the actual stress represented
+by arbitrary nearby coordinates in its own moving kernel. -/
+theorem MaterialKernelPatch.ordinary_signed_square_near
+    (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
+    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
+    {V : Type*} [TopologicalSpace V] (proj : V → ChartParam) (ξ : V → Cov) (σ : V → Sig c hc imm)
+    (x : V) (hproj : proj x=c) (sproj : ContinuousAt proj x) (sξ : ContinuousAt ξ x) (sσ : ContinuousAt σ x)
+    (sign : ℝ) (positive : 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x))
+      ((MarkTensor c hc imm) ((Enc c hc imm).symm (σ x))).val) :
+    ∀ᶠ y : V in 𝓝 x,∃ h : proj y∈P.rawSource,
+      let Q := P.varyingStressEquiv b c.1 c.2 hc (proj y).1 (proj y).2 h imm ((Enc c hc imm).symm (σ y))
+      0<sign*originalSquare (I := IM) (μ (proj y).2).1.1 ((MarkCot (proj y) h) (ξ y))
+        ((MarkTensor (proj y) h imm) Q).val := by
+  have hdir := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
+  refine Exists.elim hdir fun A hA => ?_
+  have sA := hA.1
+  have read := hA.2.2.1
+  let score (y : V) := sign*coefficientPair (MarkCmp c hc imm).ker (A (proj y) (ξ y) (ξ y)) (σ y)
+  have spec (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (σ' : Sig c hc imm) :
+      0<sign*coefficientPair (MarkCmp c hc imm).ker (A p v v) σ' ↔
+        0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v)
+          ((MarkTensor p hp imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm
+            ((Enc c hc imm).symm σ'))).val := by
+    let Q := P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((Enc c hc imm).symm σ')
+    rw [coefficientPair_apply, (read p.1 p.2 hp v).2]
+    exact P.nativeStressAtMark_sign_iff b p hp imm Q v sign
+  have inside : proj x∈P.rawSource := by rwa [hproj]
+  have atX : 0<score x := by
+    change 0<sign*coefficientPair (MarkCmp c hc imm).ker (A (proj x) (ξ x) (ξ x)) (σ x)
+    rw [hproj]
+    exact (spec c hc _ _).mpr (by simpa only [P.varyingStressEquiv_self] using positive)
+  have op := (sA.continuousOn.continuousAt (P.raw_submersion.1.mem_nhds inside)).comp sproj
+  have sc : ContinuousAt score x :=
+    continuousAt_const.mul ((((coefficientPair (MarkCmp c hc imm).ker).continuous.continuousAt).comp
+      ((op.clm_apply sξ).clm_apply sξ)).clm_apply sσ)
+  filter_upwards [sproj.eventually (P.raw_submersion.1.mem_nhds inside),sc.eventually (Ioi_mem_nhds atX)] with y hp pos
+  exact ⟨hp,(spec _ hp _ _).mp pos⟩
+
+end PatchCenterSigns
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
