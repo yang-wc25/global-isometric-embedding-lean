@@ -387,6 +387,8 @@ theorem OriginalNormalMeanState.original_spatial_tables
       stage state x hx y atPoint smoothF slopePos slopeOne fine hn hf phase wavelength reached
   exact ⟨N, mat, hy, stress, met, inside, P, same, sign, source⟩
 
+set_option maxHeartbeats 2400000 in
+set_option backward.isDefEq.respectTransparency true in
 /-- Evaluate the purchased iteration at one of its own states. The chart
 slot and reference budget are selected just once. Every material point has
 a complete physical source on that same site, with its original angular
@@ -435,7 +437,7 @@ theorem OriginalNormalMeanIteration.reached_spatial_program
     let i := rooms.chart (slot x)
     obtain ⟨y, atPoint, hx, test⟩ := read x
     obtain ⟨analytic, reached⟩ := test stage state standard admitted entry low
-    obtain ⟨N, mat, hy, tensor, met, _, P, sample, demand, _, a, ha, sub, signed, source, ⟨W⟩⟩ :=
+    obtain ⟨N, mat, hy, tensor, met, _, P, sample, demand, _, prep⟩ :=
       OriginalNormalMeanState.original_prepared_spatial_tables (hh := hh) (seed := seed) (place := place)
         (doors := doors) (spray := spray) (q := q) (width := width) (pulseWidth := pulseWidth) (names := names)
         (rooms := rooms) (seeds := seeds) (rawSmooth := rawSmooth) (core := core) (copies := copies) (U := U)
@@ -443,6 +445,7 @@ theorem OriginalNormalMeanIteration.reached_spatial_program
         jt base metric xy chart law support preferred geom buys gpos haar compact mass r (slot x)
         centers (starts i (centers i)) small stage state x hx y atPoint smoothF slopePos slopeOne
         fine hn hf phase wavelength reached
+    obtain ⟨a, ha, sub, signed, source, ⟨W⟩⟩ := prep
     exact ⟨analytic, ⟨{
       center := y, normal := N, material := mat, inside := hy, tensor_eq := tensor, metric_eq := met,
       packet := P, sample_eq := sample, forcing := demand, radius := a, positive := ha, subset := sub, signed := signed,
