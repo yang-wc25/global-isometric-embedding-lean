@@ -194,7 +194,7 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
       (atlas := site.atlas) (g := g) (spray := live) (q := q) (fields := fields)
       j₀ basis₀ chart met eb
       (fun _ _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
-      (fun _ _ k => SignedPencils.P04.nativeSamplingUnitBall k) radius)
+      (fun _ _ k => nativeSamplingUnitBall k) radius)
     {δ₁ : ℝ} {hδ : 0 < δ₁} {hsmall : δ₁ ≤ radius}
     (bank : book.Anchors δ₁ hδ hsmall)
     {tol physical γ scalar : ℝ} {m₁ : ℕ}
