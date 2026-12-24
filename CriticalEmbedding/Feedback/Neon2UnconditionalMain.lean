@@ -70,7 +70,6 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 zero added premises, zero weakened statements, and only standard Lean axioms
 `[propext, Classical.choice, Quot.sound]`. -/
 theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetricTarget.{u} := by
-  classical
   refine prescribedMetricTarget_of_twoBand_radial_step ?_
   intro n hn M _ _ _ _ _ _ g h₇ _ dist hd basis₀ eb j₀ met
     height hh s _hs g₀ cb db _hmargins lim refF _hsmoothRef _himmRef
