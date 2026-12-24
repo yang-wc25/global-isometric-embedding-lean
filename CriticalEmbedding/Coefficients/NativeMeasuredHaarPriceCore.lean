@@ -152,6 +152,11 @@ local notation "pShape" h₀:arg => nominalPacketShape basis₀ «D» raw z m ρ
 local notation "pJet" h₀:arg => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
 
+/-- Norm of an iterated derivative with a fixed, shared choice of domain and range instances. -/
+private abbrev haarPriceDerivativeNorm {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (k : ℕ) (fn : X → Y) (x : X) : ℝ := ‖iteratedFDeriv ℝ k fn x‖
+
 /-- This price concerns derivatives in all joint parameters. It holds for
 every allowed late stem even when several stems have the same early index. -/
 def OriginalTerminalTemplates.JointHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (price:ℝ) : Prop :=
@@ -160,7 +165,7 @@ def OriginalTerminalTemplates.JointHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (pri
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤framePrice →
       let col := a.jointColumn (registry:=book)
       let at₁ := (((a.mark,a.action),(row,jet)),frame)
-      ‖col at₁‖≤price ∧ ∀ k≤J,‖iteratedFDeriv ℝ k col at₁‖≤price
+      ‖col at₁‖≤price ∧ ∀ k≤J,haarPriceDerivativeNorm k col at₁≤price
 
 /-- A single aperture or all the positive apertures in its original window. -/
 def MaterialAngularScales (select : Bool) (r : ℝ) (test : ℝ→Prop) : Prop :=
@@ -179,7 +184,7 @@ theorem MaterialAngularScales.take {select:Bool} {r:ℝ} {test:ℝ→Prop}
     (paid:MaterialAngularScales select r test) (a:ℝ) (ha:a∈Ioc 0 r)
     (fixed:select=false → a=r) : test a := by
   cases select with
-  | false => simpa only [fixed rfl] using paid
+  | false => simpa only [MaterialAngularScales, fixed rfl] using paid
   | true => exact paid a ha
 
 /-- A minimum over the finite original chart, sign and room labels fixes
@@ -192,7 +197,7 @@ def OriginalTerminalTemplates.WholeHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (pri
     ∀ frame:ObsOut→L[ℝ]Target,‖frame‖≤framePrice →
       let col := a.jointColumnAtScale (registry:=book) angularScale
       let at₁ := ((stem,(row,jet)),frame)
-      ‖col at₁‖≤price ∧ ∀ k≤J,‖iteratedFDeriv ℝ k col at₁‖≤price
+      ‖col at₁‖≤price ∧ ∀ k≤J,haarPriceDerivativeNorm k col at₁≤price
 
 theorem OriginalTerminalTemplates.whole_haar_prices (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
