@@ -629,15 +629,15 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
       (small:∀ j,‖P.vector z j-P.vector y j‖<γ/2) : z∈W := by
     have delta:‖P.vector z-P.vector y‖<γ/2:=(pi_norm_lt_iff (half_pos hγ)).mpr small
     exact ⟨⟨⟨⟨hz,jump⟩,clm_mem_ball_zero_of_norm_lt fc⟩,
-      Metric.mem_ball_zero_iff.mpr raw⟩,
-      Metric.mem_ball_zero_iff.mpr delta⟩
+      mem_ball_zero_iff.mpr raw⟩,
+      mem_ball_zero_iff.mpr delta⟩
   have cy:y∈W:=accept y P.atCenter «near» frame
     ((P.templateRaw_bound slots y P.atCenter A B columns reader).trans_lt (by dsimp [Mraw]; linarith))
     (fun _=>by simpa only [sub_self,norm_zero] using half_pos hγ)
   have margin (z:Model) (hz:z∈W) (u:CriticalEmbedding.E n) (unit:‖u‖=1) :
       ∃ j,γ/2≤ inner ℝ (P.vector z j) u := by
     obtain ⟨j,h⟩:=floor u unit
-    have dv:‖P.vector z-P.vector y‖<γ/2:=Metric.mem_ball_zero_iff.mp hz.2
+    have dv:‖P.vector z-P.vector y‖<γ/2:=mem_ball_zero_iff.mp hz.2
     have diff:‖P.vector z j-P.vector y j‖≤γ/2:=(norm_le_pi_norm (P.vector z-P.vector y) j).trans dv.le
     have h₁:=real_inner_le_norm (P.vector y j-P.vector z j) u
     rw [inner_sub_left,unit,mul_one,norm_sub_rev] at h₁
@@ -649,7 +649,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     have h:‖N.frame z‖<upper:=clm_norm_lt_of_mem_ball_zero hz.1.1.2
     exact h.le
   · intro z hz
-    have h:‖P.templateRaw slots z‖<Mraw:=Metric.mem_ball_zero_iff.mp hz.1.2
+    have h:‖P.templateRaw slots z‖<Mraw:=mem_ball_zero_iff.mp hz.1.2
     exact h.le
   · intro z hz a u hu
     obtain ⟨j,hj⟩:=margin z hz u hu
@@ -661,7 +661,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     apply closedBall_subset_convexHull_of_finite_support
     intro u hu
     obtain ⟨j,hj⟩:=margin z hz u hu
-    exact ⟨j,by rw [real_inner_comm u (P.vector z j)];exact hj⟩
+    exact ⟨j,hj.trans_eq (real_inner_comm u (P.vector z j))⟩
 
 end FirstAnchoredMenu
 end FundedMeanColumns
