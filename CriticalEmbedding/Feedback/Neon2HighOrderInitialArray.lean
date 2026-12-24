@@ -18,6 +18,162 @@ set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedVariables false
 
+section
+open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
+open GlobalEmbedding.Paper.SymmetricSquareNorms
+open scoped Classical BigOperators ContDiff Topology InnerProductSpace TensorProduct Bundle
+
+namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+
+open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint GlobalPolynomialEndpoint.UniformEndpoint
+  AngularPolynomial HeldHomotopy KernelTransport FrozenNormal ProbeRetraction EnlargedEndpoint PolynomialEndpoint
+  Incidence Incidence.OldRows Incidence.OldClassification Incidence.MasterGroup
+  Incidence.PhysicalRegister Incidence.FundedInventory Incidence.FundedGraph
+  Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
+  DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
+  Installation.MasterSeparationWindow Continuation
+open scoped AtlasParameterInstances
+open CategoryTheory MeasureTheory NativeStress
+open scoped Manifold MeasureTheory
+open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+  Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
+open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
+  Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
+open SignedPencils.P04 Installation.TerminalShapeBudget
+open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
+  [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
+  [CompactSpace M]
+
+variable {g : Reference.Draft.Metric n M}
+  {«ι» : Type*} [Fintype «ι»] {atlas : BufferedScalarAtlas «ι» n M}
+  {bCount : ℕ} {U : PrefixChartCollars atlas bCount} {patch : M → Set M}
+  (rooms : FundedPolarChartCover atlas U patch)
+
+local notation "Model" => CriticalEmbedding.E n
+local notation "IM" => 𝓘(ℝ, Model)
+local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "State" => PhysicalIterationState (n := n) (M := M)
+open _root_.CriticalEmbedding.Endpoint GaussianPrimary GlobalEmbedding.Offline GlobalEmbedding.Upgrade Correction.Phase1
+open scoped NNReal ENNReal
+
+open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
+private theorem initial_threshold_for_funded_cover
+    (J:ℕ) (rowLow rowHigh frameFirst frameHigh K limit η b:ℝ)
+    (frameFirstNonneg:0≤frameFirst) (frameHighNonneg:0≤frameHigh)
+    (limitPos:0<limit) (etaPos:0<η) (bPos:0<b) :
+    let κ:=fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511
+    let fee:=1+|rowLow*kernelGainConstant volume κ J+rowHigh*kernelTailConstant volume κ 512|+|rowHigh|
+    let motion:=min η (min limit ((1/8)/(1+|K|)))
+    ∃ entry>0,entry≤1 ∧ ∀ (blocks:PhysicalTransferBlocks atlas)
+      (centers:«ι»→Model) (width:Installation.FiniteInstallationFamily.Scale) (small:(width:ℝ)≤1)
+      (F₀:M→Target) (μ:ℝ) (state:State),
+      PhysicalIterationStandard atlas centers width small blocks.block g F₀ ((width:ℝ)*μ) 0 state →
+      (blocks.block 0).ε=blockExponent 0/2048 → state.amplitude≤entry →
+      let β:=state.width*state.amplitude^(blocks.block 0).ε
+      let u:=β*state.amplitude^(blockExponent 0/1024)
+      0<u ∧ 4*u≤β ∧ 2*β≤atlas.radius ∧
+      ∀ (par:PhysicalFeedbackParameters n 0) (z:ℝ),sampledFeedbackBand true par z →
+        let d:=b*Real.sqrt (state.amplitude^z)
+        0<d ∧ 2*d≤u ∧ 2*d≤1 ∧
+        fee*((2*d)/u)≤motion ∧ frameFirst*(2*d)≤η ∧ (1+frameHigh)*((2*d)/u)≤min 1 η ∧
+        ∀ a∈rooms.centers,let i:=rooms.chart a
+          let point:=fun v:Model => centers i+(width:ℝ) • v
+          let native:=TransferAtlas.ofBufferedScalarAtlas atlas centers width small
+          ∀ y:Model,point y∈Metric.ball (atlas.chart i a) (rooms.radius a/8) →
+            Metric.closedBall y (4*u)⊆point ⁻¹' Metric.ball (atlas.chart i a) (rooms.radius a/4) ∧
+            Metric.closedBall y (4*u)⊆atlas.observationSet centers width i∩(native.chart i).target := by
+  classical
+  intro κ fee motion
+  obtain ⟨gap,gapPos,geometry⟩:=rooms.native_interpolation_collars
+  let α:ℝ:=blockExponent 0/1024
+  let gain:=physicalFeedbackMargin 0-α-blockExponent 0/512
+  let roomFee:=min (gap/4) ((1:ℝ)/4)
+  have alphaPos:0<α:=div_pos (blockExponent_pos 0) (by norm_num)
+  have gainPos:0<gain:=by
+    dsimp only [gain,α,physicalFeedbackMargin]
+    linarith only [blockExponent_pos 0]
+  have roomPos:0<roomFee:=lt_min (div_pos gapPos (by norm_num)) (by norm_num)
+  have motionPos:0<motion:=lt_min etaPos (lt_min limitPos
+    (div_pos (by norm_num) (add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg K))))
+  have feeOne:1≤fee:=by
+    dsimp only [fee]
+    linarith only [abs_nonneg (rowLow*kernelGainConstant volume κ J+rowHigh*kernelTailConstant volume κ 512),
+      abs_nonneg rowHigh]
+  have doublePos:0<2*b:=mul_pos (by norm_num) bPos
+  have rowNonneg:0≤(2*b)*fee:=mul_nonneg doublePos.le (zero_le_one.trans feeOne)
+  have frameNonneg:0≤(2*b)*(1+frameHigh):=
+    mul_nonneg doublePos.le (add_nonneg zero_le_one frameHighNonneg)
+  obtain ⟨atlasCap,atlasPos,atlasOne,taylor⟩:=atlasTaylorWidth_threshold atlas.radius_pos
+    (div_pos (blockExponent_pos 0) (by norm_num : 0<(2048:ℝ)))
+  obtain ⟨frameCap,framePos,radii⟩:=feedback_flight_radius_cap 0 (2*b) frameFirst gap
+    (min 1 η) doublePos frameFirstNonneg gapPos (lt_min zero_lt_one etaPos)
+  let collarCap:=fixedSourceThreshold 1 α roomFee
+  let rowCap:=fixedSourceThreshold ((2*b)*fee) gain (min motion 1)
+  let highCap:=fixedSourceThreshold ((2*b)*(1+frameHigh)) gain (min 1 η)
+  have pC:0<collarCap:=(fixedSourceThreshold_spec (by norm_num : 0≤(1:ℝ)) alphaPos roomPos).1
+  have pR:0<rowCap:=(fixedSourceThreshold_spec rowNonneg gainPos (lt_min motionPos zero_lt_one)).1
+  have pH:0<highCap:=(fixedSourceThreshold_spec frameNonneg gainPos (lt_min zero_lt_one etaPos)).1
+  let entry:=min atlasCap (min collarCap (min rowCap (min frameCap highCap)))
+  refine ⟨entry,lt_min atlasPos (lt_min pC (lt_min pR (lt_min framePos pH))),
+    (min_le_left _ _).trans atlasOne,?_⟩
+  intro blocks centers width small F₀ μ state standard exponent under β u
+  have hAtlas:=under.trans (min_le_left _ _)
+  have afterAtlas:=under.trans (min_le_right _ _)
+  have hCollar:=afterAtlas.trans (min_le_left _ _)
+  have afterCollar:=afterAtlas.trans (min_le_right _ _)
+  have hRow:=afterCollar.trans (min_le_left _ _)
+  have bothFrame:=afterCollar.trans (min_le_right _ _)
+  have hFrame:=bothFrame.trans (min_le_left _ _)
+  have hHigh:=bothFrame.trans (min_le_right _ _)
+  have betaPos:0<β:=mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)
+  have betaOne:β≤1:=by
+    dsimp only [β]
+    apply (mul_le_of_le_one_right state.width_pos.le _).trans state.width_le_one
+    rw [exponent]
+    exact Real.rpow_le_one state.positive.le state.small.le (div_nonneg (blockExponent_pos 0).le (by norm_num))
+  have uPos:0<u:=mul_pos betaPos (Real.rpow_pos_of_pos state.positive _)
+  have fraction:state.amplitude^α≤roomFee:=by
+    simpa only [one_mul] using native_interpolation_buffer_fee (w:=1) state.positive le_rfl
+      (blockExponent_pos 0) roomPos hCollar
+  have internal:4*u≤β:=by
+    have q:=mul_le_mul_of_nonneg_left (fraction.trans (min_le_right _ _)) betaPos.le
+    change 4*(β*state.amplitude^α)≤β
+    linarith only [q]
+  have room:4*u≤gap:=by
+    have q:β*state.amplitude^α≤gap/4:=
+      (mul_le_of_le_one_left (Real.rpow_nonneg state.positive.le _) betaOne).trans
+        (fraction.trans (min_le_left _ _))
+    change 4*(β*state.amplitude^α)≤gap
+    linarith only [q]
+  have atlasWidth:2*β≤atlas.radius:=by
+    dsimp only [β]
+    rw [exponent]
+    exact (taylor state.amplitude state.width state.positive hAtlas state.width_pos state.width_le_one).2.2
+  refine ⟨uPos,internal,atlasWidth,?_⟩
+  intro par z band d
+  obtain ⟨_,_,_,_,rootPos,_,_,_,_,pay⟩:=native_flight_interpolation_window standard exponent par z band.floor
+  have dPos:0<d:=mul_pos bPos rootPos
+  have frame:=radii state.positive state.small.le hFrame band.floor
+  have eqD:(2*b)*Real.sqrt (state.amplitude^z)=2*d:=by dsimp only [d];ring
+  have rowFee:fee*((2*d)/u)≤min motion 1:=by
+    calc fee*((2*d)/u)=((2*b)*fee)*(Real.sqrt (state.amplitude^z)/u):=by dsimp only [d];ring
+         _≤min motion 1:=pay _ rowNonneg _ (lt_min motionPos zero_lt_one) hRow
+  have highFee:(1+frameHigh)*((2*d)/u)≤min 1 η:=by
+    calc (1+frameHigh)*((2*d)/u)=((2*b)*(1+frameHigh))*(Real.sqrt (state.amplitude^z)/u):=by dsimp only [d];ring
+         _≤min 1 η:=pay _ frameNonneg _ (lt_min zero_lt_one etaPos) hHigh
+  have inside:2*d≤u:=(div_le_one uPos).mp
+    ((le_mul_of_one_le_left (div_nonneg (by positivity) uPos.le) feeOne).trans
+      (rowFee.trans (min_le_right _ _)))
+  refine ⟨dPos,inside,eqD ▸ frame.2.1,rowFee.trans (min_le_left _ _),
+    eqD ▸ frame.2.2.2.trans (min_le_right _ _),highFee,?_⟩
+  intro a ha i point native y hy
+  obtain ⟨_,_,observations,full⟩:=geometry a ha centers width small
+  exact ⟨full (4*u) room y hy,(full (4*u) room y hy).trans observations⟩
+
+end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+end
+
 open Set Function Filter Manifold Bundle Topology MeasureTheory Metric
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
 open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
@@ -223,7 +379,7 @@ theorem stage0_highOrder_affine_row_frame_on_band
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (tensor : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (atlas : BufferedScalarAtlas «ι» n M)
-    {collar : PrefixChartCollars atlas bCount} {patch : M → Set (E n)}
+    {collar : PrefixChartCollars atlas bCount} {patch : M → Set M}
     (rooms : FundedPolarChartCover atlas collar patch)
     (g : Reference.Draft.Metric n M)
     (m₀ J₂ : ℕ) (hJ₂ : 1 ≤ J₂) (L₀ a₀ bill low U₀ A B K limit η b : ℝ)
@@ -296,7 +452,7 @@ theorem stage0_highOrder_affine_row_frame_on_band
   let frameHigh : ℝ := 1 + rate I * (U₀ * cI)
   have hFLpos : 0 < frameLow := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (rateNN 1) (mul_nonneg hU₀ hc₁.le))
   have hFHpos : 0 < frameHigh := add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (rateNN I) (mul_nonneg hU₀ hcI.le))
-  obtain ⟨entry, hEntryPos, hEntryOne, flight⟩ := rooms.initial_gaussian_flight_threshold (g := g)
+  obtain ⟨entry, hEntryPos, hEntryOne, flight⟩ := initial_threshold_for_funded_cover (g := g) rooms
     J₂ rowLow rowHigh frameLow frameHigh K limit η b hFLpos.le hFHpos.le hlimit hη hb
   refine ⟨entry, hEntryPos, hEntryOne, ?_⟩
   intro H hH
