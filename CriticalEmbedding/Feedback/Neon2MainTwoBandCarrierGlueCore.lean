@@ -226,7 +226,10 @@ theorem transport_pointwise_occ_bound
     intro a ha
     obtain ⟨u, hu, hyEq⟩ := (Finset.mem_filter.mp ha).2
     have huT : u ∈ (site.chart (srcOf a)).target := hBodyTgt a hu
-    have hySrc : y ∈ (site.chart (srcOf a)).source := hyEq ▸ (site.chart (srcOf a)).map_target huT
+    change (site.chart (srcOf a)).symm u = y at hyEq
+    have hySrc : y ∈ (site.chart (srcOf a)).source := by
+      rw [← hyEq]
+      exact (site.chart (srcOf a)).map_target huT
     have hOrigEq : orig (srcOf a) = u := by
       dsimp only [orig, chartAnchorOrigin]
       rw [if_pos hySrc, ← hyEq, (site.chart (srcOf a)).right_inv huT]
