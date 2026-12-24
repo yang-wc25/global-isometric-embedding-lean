@@ -20,7 +20,7 @@ set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -59,9 +59,30 @@ open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 universe uM uL
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
+
+abbrev ebOut (n : ℕ) : Type := E (criticalDim n - n)
+
+abbrev ebSites (Labels : Type*) (Grid : Labels → Type*) : Type _ :=
+  Σ i : Labels, Grid i
+
+abbrev ebBank (Labels : Type*) (Grid : Labels → Type*) (slots : ℕ) : Type _ :=
+  Σ i : Labels, Grid i × Fin slots
+
+abbrev ebLay (Labels : Type*) (Grid : Labels → Type*) [∀ i, Fintype (Grid i)] (slots : ℕ) : Type _ :=
+  Σ q : (Σ i : Labels, Fin (Fintype.card (Grid i))), Fin 1 × Fin slots
 
 section TwoBandSubBallElection
 
@@ -217,54 +238,50 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (w₀ : ℝ) ^ k * ‖iteratedFDeriv ℝ (k + 1) (site.G ∘ ((site.chart o).symm : X → M)) z‖ ≤ G₀)
     -- `cbk` ratio/transport & conditioning stage-A/B bounds
     (hCbkRatioA :
-      let Out := E (criticalDim n - n)
-      let met := registeredStressCoordinateMetric n
-      let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
       ∀ (i : L) (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (ebOut n →L[ℝ] ebOut n) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (ebOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              ∀ i' l' : Fin n, ‖(α • cell.hessian (w, cell.sectionPoint w + scale • t)) i' l'‖ ≤ M_H_mat) ∧
-        (∀ z₁ z₂ : room.val.core ×ˢ orthogonalOutputActions Out, z₁ ∈ T.window k → z₂ ∈ T.window k →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              ∀ i' l' : Fin n, ‖(α • ((cbk.template i true room).cell k).hessian
+                (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)) i' l'‖ ≤ M_H_mat) ∧
+        (∀ z₁ z₂ : room.val.core ×ˢ orthogonalOutputActions (ebOut n),
+          z₁ ∈ (cbk.template i true room).window k → z₂ ∈ (cbk.template i true room).window k →
           ∀ w₁ w₂, dist w₁ (nominal z₁.val) ≤ r / 2 → dist w₂ (nominal z₂.val) ≤ r / 2 →
             ∀ s₁ ∈ Icc (0 : ℝ) (r / 2), ∀ s₂ ∈ Icc (0 : ℝ) (r / 2),
-            ∀ t₁ ∈ nativeSamplingUnitBall cell.d, ∀ t₂ ∈ nativeSamplingUnitBall cell.d,
-              let p₁ := (w₁, cell.sectionPoint w₁ + s₁ • t₁)
-              let p₂ := (w₂, cell.sectionPoint w₂ + s₂ • t₂)
-              |nativePhysicalRatio j₀ met eb w₁.2.1 w₁.2.2 (src.chart (1, cell.angle p₁))
-                  (cell.right p₁) (cell.left p₁) (cell.hessian p₁) -
-               nativePhysicalRatio j₀ met eb w₂.2.1 w₂.2.2 (src.chart (1, cell.angle p₂))
-                  (cell.right p₂) (cell.left p₂) (cell.hessian p₂)| ≤
+            ∀ t₁ ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d,
+            ∀ t₂ ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d,
+              let p₁ := (w₁, ((cbk.template i true room).cell k).sectionPoint w₁ + s₁ • t₁)
+              let p₂ := (w₂, ((cbk.template i true room).cell k).sectionPoint w₂ + s₂ • t₂)
+              |nativePhysicalRatio j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+                  w₁.2.1 w₁.2.2 (((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle p₁))
+                  (((cbk.template i true room).cell k).right p₁) (((cbk.template i true room).cell k).left p₁)
+                  (((cbk.template i true room).cell k).hessian p₁) -
+               nativePhysicalRatio j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+                  w₂.2.1 w₂.2.2 (((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle p₂))
+                  (((cbk.template i true room).cell k).right p₂) (((cbk.template i true room).cell k).left p₂)
+                  (((cbk.template i true room).cell k).hessian p₂)| ≤
                 L_ratio * (dist w₁ w₂ + dist (s₁ • t₁) (s₂ • t₂))))
     (hCbkRatioB :
-      let Out := E (criticalDim n - n)
-      let met := registeredStressCoordinateMetric n
-      let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
       ∀ (i : L) (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (ebOut n →L[ℝ] ebOut n) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (ebOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
-              w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := src.chart (1, cell.angle pt)
-              let pair := nativePhysicalPair j₀ met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt)
+            (∃ R_inv : ebOut n →L[ℝ] StressCoordinateModel n,
+              w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (ebOut n) ∧ ‖R_inv‖ ≤ I_row) →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)
+              let ξ := ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle pt)
+              let pair := nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+                w.2.1 w.2.2 ξ (((cbk.template i true room).cell k).right pt) (((cbk.template i true room).cell k).left pt)
               let G := α • phaseRowGram pair.1 pair.2
               spectralMinus ((G 0 1).im) G.det.re < 0 ∧
               M_minus ≤ |spectralMinus ((G 0 1).im) G.det.re| ∧
@@ -272,50 +289,41 @@ theorem elect_twoBand_subBall_rules_and_carriers
                 c_U * ‖v‖ ^ 2 ≤ (star (fun l : Fin 2 => v l) ⬝ᵥ G *ᵥ (fun l : Fin 2 => v l)).re) ∧
               Real.sqrt ((G 0 0).re + (G 1 1).re) ≤ M_U)
     (hCbkCondA :
-      let Out := E (criticalDim n - n)
       ∀ (i : L) (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (ebOut n →L[ℝ] ebOut n) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (ebOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w_pt, cell.sectionPoint w_pt + scale • t)
-              let ξ := src.chart (1, cell.angle pt)
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w_pt, ((cbk.template i true room).cell k).sectionPoint w_pt + scale • t)
+              let ξ := ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle pt)
               let gain := radialGainFactor n α / α
               (∀ u : E n,
-                floor * ‖u‖ ^ 2 ≤ markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u) ∧
-              ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang ∧
-              ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang ∧
+                floor * ‖u‖ ^ 2 ≤ markHessianForm (α • ((cbk.template i true room).cell k).hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u) ∧
+              ‖markHessianForm (α • ((cbk.template i true room).cell k).hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang ∧
+              ‖markHessianForm (α • ((cbk.template i true room).cell k).hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang ∧
               ‖α • ξ‖ ≤ (freq : ℝ) ∧
-              ‖(fun l : Fin 2 => gain • cell.right pt l)‖ ≤ Bβ ∧
-              (∀ l : Fin 2, ‖gain⁻¹ • cell.left pt l‖ ≤ B_left))
+              ‖(fun l : Fin 2 => gain • ((cbk.template i true room).cell k).right pt l)‖ ≤ Bβ ∧
+              (∀ l : Fin 2, ‖gain⁻¹ • ((cbk.template i true room).cell k).left pt l‖ ≤ B_left))
     (hCbkCondB :
-      let Out := E (criticalDim n - n)
-      let met := registeredStressCoordinateMetric n
-      let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
       ∀ (i : L) (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (ebOut n →L[ℝ] ebOut n) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (ebOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
-              w_pt.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w_pt, cell.sectionPoint w_pt + scale • t)
-              let ξ := src.chart (1, cell.angle pt)
-              let pair := nativePhysicalPair j₀ met eb w_pt.2.1 w_pt.2.2 ξ (cell.right pt) (cell.left pt)
+            (∃ R_inv : ebOut n →L[ℝ] StressCoordinateModel n,
+              w_pt.2.1.comp R_inv = ContinuousLinearMap.id ℝ (ebOut n) ∧ ‖R_inv‖ ≤ I_row) →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w_pt, ((cbk.template i true room).cell k).sectionPoint w_pt + scale • t)
+              let ξ := ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle pt)
+              let pair := nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+                w_pt.2.1 w_pt.2.2 ξ (((cbk.template i true room).cell k).right pt) (((cbk.template i true room).cell k).left pt)
               gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram ∧
               ContinuousLinearMap.opNorm (E := StrongDual ℝ (w_pt.2.1).ker) (F := StrongDual ℝ (E n))
                 (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ w_pt.2.1 (α • ξ)) ≤ B_comp)
@@ -341,50 +349,53 @@ theorem elect_twoBand_subBall_rules_and_carriers
       let c_sub_eff : ℝ := hUnif.choose_spec.choose_spec.choose / 2
       let D_max₀ : ℕ := sheets₀ * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
       let D_max₁ : ℕ := sheets₁ * Module.finrank ℝ (NativeMarkSource 96 (arityCap + 1))
-      let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-      let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-      let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-      let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
-      let Node := Bank₀ ⊕ Bank₁
-      let centers : Node → E n := Sum.elim
+      let centers : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → E n := Sum.elim
         (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
         (fun b => physicalLatticeSite (step₁ : ℝ) b.2.1.2.val)
-      let owner : Node → L := Sum.elim (fun a => own₀ a.1.val) (fun b => own₁ b.1.val)
-      let anchor : Node → M := Sum.elim (fun a => a.1.val) (fun b => b.1.val)
-      let roomOf : ∀ a : Node, OriginalSpatialSiteRoom (h := criticalDim n - n) site (owner a) j₀ (registeredStressCoordinateMetric n)
-        (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-          (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
-        (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-          (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
-        ((r / 2) * site.amplitude ^ (par.β / 2)) (anchor a) :=
+      let owner : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → L :=
+        Sum.elim (fun a => own₀ a.1.val) (fun b => own₁ b.1.val)
+      let anchor : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → M :=
+        Sum.elim (fun a => a.1.val) (fun b => b.1.val)
+      let roomOf : ∀ a : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁,
+        OriginalSpatialSiteRoom (h := criticalDim n - n) site (owner a) j₀ (registeredStressCoordinateMetric n)
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
+            (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
+            (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
+          ((r / 2) * site.amplitude ^ (par.β / 2)) (anchor a) :=
         fun a => match a with | .inl a => R₀ a.1.val | .inr b => R₁ b.1.val
-      let traceOf : ∀ a : Node, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
+      let traceOf : ∀ a, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
         fun a => match a with | .inl a => trace₀ a.1.val | .inr b => trace₁ b.1.val
-      let ticket : ∀ a : Node, Fin (roomOf a).packet.count :=
+      let ticket : ∀ a, Fin (roomOf a).packet.count :=
         fun a => match a with | .inl a => a.2.1.1 | .inr b => b.2.1.1
-      let arityOf : ∀ a : Node, Fin (roomOf a).packet.count → ℕ :=
+      let arityOf : ∀ a, Fin (roomOf a).packet.count → ℕ :=
         fun a => match a with | .inl a => arity₀ a.1 | .inr b => arity₁ b.1
-      let shapeOf : ∀ a : Node, (roomOf a).packet.arity = fun j => arityOf a j + 1 :=
+      let shapeOf : ∀ a, (roomOf a).packet.arity = fun j => arityOf a j + 1 :=
         fun a => match a with | .inl a => shape₀ a.1 | .inr b => shape₁ b.1
       let zone := chargedVisibleClusterZone site.chart owner centers (fun a => (roomOf a).packet.window) halo
-      let ref := fun a k : Node => (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
-      let reading := fun a : Node => (traceOf a).registered_sheet (anchors := bank) (ticket a)
-      let ratio := fun a : Node => (roomOf a).packet.fieldRatio (ticket a) (centers a) ∘
+      let ref := fun a k => (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
+      let reading := fun a => (traceOf a).registered_sheet (anchors := bank) (ticket a)
+      let ratio := fun a => (roomOf a).packet.fieldRatio (ticket a) (centers a) ∘
         (roomOf a).packet.key (ticket a) ∘ radialMomentCommonRead (roomOf a).packet.sheet
           (roomOf a).packet.arity (arityOf a) (shapeOf a)
       let Btrans := twoPartitionTransitionPrice site.atlas ⟨site.window, site.closed, site.inside⟩
       let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ (E n))
-      let coord : Node → Node → StrongDual ℝ (E n) ≃L[ℝ] StrongDual ℝ (E n) :=
-        fun a k => twoPartitionCoordPullback site (owner a) (owner k) (centers a)
+      let coord := fun a k => twoPartitionCoordPullback site (owner a) (owner k) (centers a)
       let chartRead := fun a k => if a = k then idv else
         if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ Btrans then coord a k else idv
       let rf := fun a k => if ref a k ∈ (roomOf k).packet.window then
         fun t : Set.Elem (radialMomentBody (arityOf k)) => chartRead a k
           (twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) t)
         else fun _ => 0
-      let fine : Node → Bool := Sum.elim (fun _ => false) (fun _ => true)
+      let fine : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → Bool :=
+        Sum.elim (fun _ => false) (fun _ => true)
       let waveB := fun t : Bool => if t then site.amplitude ^ (blockExponent stage + 2 * par.β)
         else site.amplitude ^ blockExponent stage
       ∀ (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set (Set.Elem (radialMomentBody (arity₀ i))))
@@ -393,15 +404,18 @@ theorem elect_twoBand_subBall_rules_and_carriers
           radialMomentHaar (arity₀ i) (U₀ i s)) →
         (∀ i s, IsOpen (U₁ i s) ∧ ENNReal.ofReal ((c_sub_eff ^ D_max₁ * reserve_strata₁) * site.amplitude ^ (par.β / 4)) ≤
           radialMomentHaar (arity₁ i) (U₁ i s)) →
-        ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
-          (node₁ : ∀ v : Sites₁, Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1))),
+        ∃ (node₀ : ∀ v : ebSites (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
+          (node₁ : ∀ v : ebSites (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1))),
           (∀ v s, node₀ v s ∈ U₀ v.1 s) ∧
           (∀ v s, node₁ v s ∈ U₁ v.1 s) ∧
-          let draw : ∀ a : Node, Set.Elem (radialMomentBody (arityOf a)) := fun a => match a with
+          let draw : ∀ a : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+              ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁, Set.Elem (radialMomentBody (arityOf a)) :=
+            fun a => match a with
             | .inl a => node₀ ⟨a.1, a.2.1⟩ a.2.2
             | .inr b => node₁ ⟨b.1, b.2.1⟩ b.2.2
           (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) (site.amplitude ^ par.η)) ∧
-          ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+          ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+              ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁),
             (some sg, letters) ∈ registeredClusterTests zone →
             let word := quarticOccurrenceWord sg letters
             ∃ a ∈ word.support, ∃ visible : ref a a ∈ (roomOf a).packet.window,
@@ -414,47 +428,50 @@ theorem elect_twoBand_subBall_rules_and_carriers
     (O_cell : L → (Fin n → ℤ) → Set X) (c_cell : L → (Fin n → ℤ) → X) (r_cell : ℝ) (hrCell : 0 ≤ r_cell)
     (Live : L → (Fin n → ℤ) → Prop)
     (hW2CarrierAndGerm :
-      let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-      let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-      let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-      let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
-      let Node := Bank₀ ⊕ Bank₁
-      let centers : Node → E n := Sum.elim
+      let centers : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → E n := Sum.elim
         (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
         (fun b => physicalLatticeSite (step₁ : ℝ) b.2.1.2.val)
-      let owner : Node → L := Sum.elim (fun a => own₀ a.1.val) (fun b => own₁ b.1.val)
-      let anchor : Node → M := Sum.elim (fun a => a.1.val) (fun b => b.1.val)
-      let roomOf : ∀ a : Node, OriginalSpatialSiteRoom (h := criticalDim n - n) site (owner a) j₀ (registeredStressCoordinateMetric n)
-        (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-          (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
-        (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-          (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
-        ((r / 2) * site.amplitude ^ (par.β / 2)) (anchor a) :=
+      let owner : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → L :=
+        Sum.elim (fun a => own₀ a.1.val) (fun b => own₁ b.1.val)
+      let anchor : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → M :=
+        Sum.elim (fun a => a.1.val) (fun b => b.1.val)
+      let roomOf : ∀ a : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁,
+        OriginalSpatialSiteRoom (h := criticalDim n - n) site (owner a) j₀ (registeredStressCoordinateMetric n)
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
+            (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
+            (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
+          ((r / 2) * site.amplitude ^ (par.β / 2)) (anchor a) :=
         fun a => match a with | .inl a => R₀ a.1.val | .inr b => R₁ b.1.val
-      let traceOf : ∀ a : Node, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
+      let traceOf : ∀ a, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
         fun a => match a with | .inl a => trace₀ a.1.val | .inr b => trace₁ b.1.val
-      let ticket : ∀ a : Node, Fin (roomOf a).packet.count :=
+      let ticket : ∀ a, Fin (roomOf a).packet.count :=
         fun a => match a with | .inl a => a.2.1.1 | .inr b => b.2.1.1
-      let arityOf : ∀ a : Node, Fin (roomOf a).packet.count → ℕ :=
+      let arityOf : ∀ a, Fin (roomOf a).packet.count → ℕ :=
         fun a => match a with | .inl a => arity₀ a.1 | .inr b => arity₁ b.1
-      let shapeOf : ∀ a : Node, (roomOf a).packet.arity = fun j => arityOf a j + 1 :=
+      let shapeOf : ∀ a, (roomOf a).packet.arity = fun j => arityOf a j + 1 :=
         fun a => match a with | .inl a => shape₀ a.1 | .inr b => shape₁ b.1
       let zone := chargedVisibleClusterZone site.chart owner centers (fun a => (roomOf a).packet.window) halo
-      let ref := fun a k : Node => (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
-      let reading := fun a : Node => (traceOf a).registered_sheet (anchors := bank) (ticket a)
+      let ref := fun a k => (site.chart (owner k)) ((site.chart (owner a)).symm (centers a))
+      let reading := fun a => (traceOf a).registered_sheet (anchors := bank) (ticket a)
       let Btrans := twoPartitionTransitionPrice site.atlas ⟨site.window, site.closed, site.inside⟩
       let idv := ContinuousLinearEquiv.refl ℝ (StrongDual ℝ (E n))
-      let coord : Node → Node → StrongDual ℝ (E n) ≃L[ℝ] StrongDual ℝ (E n) :=
-        fun a k => twoPartitionCoordPullback site (owner a) (owner k) (centers a)
+      let coord := fun a k => twoPartitionCoordPullback site (owner a) (owner k) (centers a)
       let chartRead := fun a k => if a = k then idv else
         if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ Btrans then coord a k else idv
       let rf := fun a k => if ref a k ∈ (roomOf k).packet.window then
         fun t : Set.Elem (radialMomentBody (arityOf k)) => chartRead a k
           (twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) t)
         else fun _ => 0
-      let fine : Node → Bool := Sum.elim (fun _ => false) (fun _ => true)
+      let fine : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+          ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁ → Bool :=
+        Sum.elim (fun _ => false) (fun _ => true)
       let waveB := fun t : Bool => if t then site.amplitude ^ (blockExponent stage + 2 * par.β)
         else site.amplitude ^ blockExponent stage
       let d₀ : Pos := ⟨Real.sqrt (site.amplitude ^ blockExponent stage),
@@ -463,16 +480,19 @@ theorem elect_twoBand_subBall_rules_and_carriers
         Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
       let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm
       let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
-      ∀ (node₀ : ∀ v : Sites₀, Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
-        (weight₀ : ∀ v : Sites₀, Fin slots₀ → ℝ)
+      ∀ (node₀ : ∀ v : ebSites (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
+        (weight₀ : ∀ v : ebSites (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → ℝ)
         (hpos₀ : ∀ v j, 0 < weight₀ v j) (htot₀ : ∀ v, ∑ j, weight₀ v j = 1)
-        (node₁ : ∀ v : Sites₁, Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1)))
-        (weight₁ : ∀ v : Sites₁, Fin slots₁ → ℝ)
+        (node₁ : ∀ v : ebSites (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1)))
+        (weight₁ : ∀ v : ebSites (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → ℝ)
         (hpos₁ : ∀ v j, 0 < weight₁ v j) (htot₁ : ∀ v, ∑ j, weight₁ v j = 1),
-        let draw : ∀ a : Node, Set.Elem (radialMomentBody (arityOf a)) := fun a => match a with
+        let draw : ∀ a : ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+            ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁, Set.Elem (radialMomentBody (arityOf a)) :=
+          fun a => match a with
           | .inl a => node₀ ⟨a.1, a.2.1⟩ a.2.2
           | .inr b => node₁ ⟨b.1, b.2.1⟩ b.2.2
-        (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+        (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → ebBank (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀ ⊕
+            ebBank (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁),
           (some sg, letters) ∈ registeredClusterTests zone →
           let word := quarticOccurrenceWord sg letters
           ∃ a ∈ word.support, ∃ visible : ref a a ∈ (roomOf a).packet.window,
@@ -480,9 +500,9 @@ theorem elect_twoBand_subBall_rules_and_carriers
             gain * site.amplitude ^ par.detLoss <
               |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
                 (∑ k ∈ word.support, ((word k : ℝ) * (waveB true / waveB (fine k))) • rf a k (draw k))).det|) →
-        let packets₀ := fun v : Sites₀ =>
+        let packets₀ := fun v : ebSites (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) =>
           radialFixedMomentPacket_of_subBall_weights hslots₀ (node₀ v) (weight₀ v) (hpos₀ v) (htot₀ v)
-        let packets₁ := fun v : Sites₁ =>
+        let packets₁ := fun v : ebSites (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) =>
           radialFixedMomentPacket_of_subBall_weights hslots₁ (node₁ v) (weight₁ v) (hpos₁ v) (htot₁ v)
         let atoms₀ := fun i l => E₀.radialSiteMomentAtoms R₀ 0 i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)
         let atoms₁ := fun i l => E₁.radialSiteMomentAtoms R₁ 0 i (arity₁ i) (shape₁ i) (packets₁ ⟨i, index₁ i l⟩)
@@ -491,12 +511,10 @@ theorem elect_twoBand_subBall_rules_and_carriers
         let U₀ : Weight := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
         let P₀ : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2),
           fun k => Finsupp.single (.inr k.val) 1⟩
-        let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
-        let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
-        let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
-        let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
-        let pick₀ := fun l : Fin U₀.weight.count => index₀ (room₀ l) ((Fintype.equivFin lay₀).symm l).1.2
-        let pick₁ := fun l : Fin P₀.weight.count => index₁ (room₁ l) ((Fintype.equivFin lay₁).symm l).1.2
+        let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm l).1.1
+        let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm l).1.1
+        let pick₀ := fun l : Fin U₀.weight.count => index₀ (room₀ l) ((Fintype.equivFin (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm l).1.2
+        let pick₁ := fun l : Fin P₀.weight.count => index₁ (room₁ l) ((Fintype.equivFin (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm l).1.2
         ∀ (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
           (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
           (hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val),
@@ -544,27 +562,32 @@ theorem elect_twoBand_subBall_rules_and_carriers
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let d₁ : Pos := ⟨Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
-    let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
     let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm
     let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
-    let room₀ := fun u : Fin (Fintype.card lay₀) => ((Fintype.equivFin lay₀).symm u).1.1
-    let room₁ := fun v : Fin (Fintype.card lay₁) => ((Fintype.equivFin lay₁).symm v).1.1
-    let pick₀ := fun u : Fin (Fintype.card lay₀) => index₀ (room₀ u) ((Fintype.equivFin lay₀).symm u).1.2
-    let pick₁ := fun v : Fin (Fintype.card lay₁) => index₁ (room₁ v) ((Fintype.equivFin lay₁).symm v).1.2
-    let slot₀ := fun u : Fin (Fintype.card lay₀) => ((Fintype.equivFin lay₀).symm u).2.2
-    let slot₁ := fun v : Fin (Fintype.card lay₁) => ((Fintype.equivFin lay₁).symm v).2.2
+    let room₀ := fun u : Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)) =>
+      ((Fintype.equivFin (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm u).1.1
+    let room₁ := fun v : Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)) =>
+      ((Fintype.equivFin (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm v).1.1
+    let pick₀ := fun u : Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)) =>
+      index₀ (room₀ u) ((Fintype.equivFin (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm u).1.2
+    let pick₁ := fun v : Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)) =>
+      index₁ (room₁ v) ((Fintype.equivFin (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm v).1.2
+    let slot₀ := fun u : Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)) =>
+      ((Fintype.equivFin (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm u).2.2
+    let slot₁ := fun v : Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)) =>
+      ((Fintype.equivFin (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm v).2.2
     ∃ (t₀ : ∀ i : ↥E₀.labels, radialMomentAmbient (arity₀ i))
       (t₁ : ∀ j : ↥E₁.labels, radialMomentAmbient (arity₁ j))
-      (node₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
-      (node₁ : ∀ v : (Σ j : ↥E₁.labels, E₁.chargedGridIndex R₁ j step₁), Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1)))
-      (pack₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), RadialFixedMomentPacket (arity₀ v.1) deg₀ slots₀)
-      (pack₁ : ∀ v : (Σ j : ↥E₁.labels, E₁.chargedGridIndex R₁ j step₁), RadialFixedMomentPacket (arity₁ v.1) deg₁ slots₁)
+      (node₀ : ∀ v : ebSites (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
+      (node₁ : ∀ v : ebSites (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1)))
+      (pack₀ : ∀ v : ebSites (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀), RadialFixedMomentPacket (arity₀ v.1) deg₀ slots₀)
+      (pack₁ : ∀ v : ebSites (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁), RadialFixedMomentPacket (arity₁ v.1) deg₁ slots₁)
       (pack_def₀ : ∀ i : ↥E₀.labels, RadialFixedMomentPacket (arity₀ i) deg₀ slots₀)
       (pack_def₁ : ∀ j : ↥E₁.labels, RadialFixedMomentPacket (arity₁ j) deg₁ slots₁)
-      (hPos₀ : 0 < Fintype.card lay₀) (hPos₁ : 0 < Fintype.card lay₁)
-      (src₀ : Fin (Fintype.card lay₀) → FixedGaussianMaterial site)
-      (src₁ : Fin (Fintype.card lay₁) → FixedGaussianMaterial site),
+      (hPos₀ : 0 < Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀))
+      (hPos₁ : 0 < Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁))
+      (src₀ : Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)) → FixedGaussianMaterial site)
+      (src₁ : Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)) → FixedGaussianMaterial site),
       let φ_L : Reg → M → ℝ := fun k => rimAffineOfMat rim (src₀ (idxClamp hPos₀ (Sum.elim id id k)))
       let tune_L : Reg → ℝ := fun _ => (d₀ : ℝ) ^ 2
       let keyOwner_L : Reg → L := fun k => own₀ (room₀ (idxClamp hPos₀ (Sum.elim id id k))).val
@@ -615,7 +638,7 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (∀ v s, (node₀ v s).val = t₀ v.1 + ρ_sub₀ • ((pack₀ v).rule.node s).val) ∧
       (∀ v s, (node₁ v s).val = t₁ v.1 + ρ_sub₁ • ((pack₁ v).rule.node s).val) ∧
       -- 3. Exact source/center/frequency/phase register match
-      (∀ u : Fin (Fintype.card lay₀),
+      (∀ u : Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)),
         (src₀ u).source = own₀ (room₀ u).val ∧
         (src₀ u).center = physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∧
         (src₀ u).frequency =
@@ -629,7 +652,7 @@ theorem elect_twoBand_subBall_rules_and_carriers
         keyOwner_L (.inl u.val) = own₀ (room₀ u).val ∧
         keyCenter_L (.inl u.val) = (src₀ u).center ∧
         φ_L (.inl u.val) = rimAffineOfMat rim (src₀ u)) ∧
-      (∀ v : Fin (Fintype.card lay₁),
+      (∀ v : Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)),
         (src₁ v).source = own₁ (room₁ v).val ∧
         (src₁ v).center = physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val ∧
         (src₁ v).frequency =
@@ -647,13 +670,13 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (∀ {U_tr P_tr : Weight}
         (cover_tr_0 : MixedPrimaryCover live_L U_tr)
         (cover_tr_1 : MixedPrimaryCover live_both P_tr)
-        (emb₀ : Fin U_tr.weight.count → Fin (Fintype.card lay₀))
+        (emb₀ : Fin U_tr.weight.count → Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)))
         (_hSrc₀ : ∀ u, cover_tr_0.source u = own₀ (room₀ (emb₀ u)).val)
         (_hPrim₀ : ∀ u, cover_tr_0.primary u = .inl (emb₀ u).val)
         (_hBody₀ : ∀ u, cover_tr_0.body u ⊆
           closedBall (R₀ (room₀ (emb₀ u)).val).center (4 * (w₀ : ℝ)) ∩
           closedBall (src₀ (emb₀ u)).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / site.amplitude ^ par.β))))
-        (emb₁ : Fin P_tr.weight.count → Fin (Fintype.card lay₁))
+        (emb₁ : Fin P_tr.weight.count → Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)))
         (_hSrc₁ : ∀ v, cover_tr_1.source v = own₁ (room₁ (emb₁ v)).val)
         (_hPrim₁ : ∀ v, cover_tr_1.primary v = .inr (emb₁ v).val)
         (_hBody₁ : ∀ v, cover_tr_1.body v ⊆
@@ -680,8 +703,10 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (∀ key : Reg,
         KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim φ_both tune_both keyOwner_both keyCenter_both keyScale_both
           stage par ord w₀ floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key) := by
-  intro hUnif c_sub_min c_gap_min D_max₀ D_max₁ ρ_sub₀ ρ_sub₁ d₀ d₁ lay₀ lay₁
+  intro hUnif c_sub_min c_gap_min D_max₀ D_max₁ ρ_sub₀ ρ_sub₁ d₀ d₁
     index₀ index₁ room₀ room₁ pick₀ pick₁ slot₀ slot₁
+  let lay₀ := ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀
+  let lay₁ := ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁
   have haRadPos : 0 < (r / 2) * site.amplitude ^ (par.β / 2) :=
     mul_pos (half_pos hr) (Real.rpow_pos_of_pos site.positive _)
   -- 1. Per-room resonance-free sub-ball centers & open sub-ball strata on `E₀` and `E₁`
@@ -700,8 +725,14 @@ theorem elect_twoBand_subBall_rules_and_carriers
   choose t₀ U_sub₀ ht₀Mem hGap₀ hU₀Meas hPull₀ using hSub₀
   choose t₁ U_sub₁ ht₁Mem hGap₁ hU₁Meas hPull₁ using hSub₁
   -- 2. Joint-LLL open-strata election inside `(U_sub₀, U_sub₁)`
-  obtain ⟨node₀, node₁, hNodeIn₀, hNodeIn₁, hNotFail, hAvoid⟩ :=
-    hOpenStrataElect U_sub₀ U_sub₁ hU₀Meas hU₁Meas
+  have hElectEx := hOpenStrataElect U_sub₀ U_sub₁ hU₀Meas hU₁Meas
+  let node₀ := hElectEx.choose
+  let node₁ := hElectEx.choose_spec.choose
+  have hElectSp := hElectEx.choose_spec.choose_spec
+  have hNodeIn₀ := hElectSp.1
+  have hNodeIn₁ := hElectSp.2.1
+  have hNotFail := hElectSp.2.2.1
+  have hAvoid := hElectSp.2.2.2
   -- Pull back degree-`deg` packets at every elected site + default room packets
   choose pack₀ hPack₀ using fun v => hPull₀ v.1 (node₀ v) (hNodeIn₀ v)
   choose pack₁ hPack₁ using fun v => hPull₁ v.1 (node₁ v) (hNodeIn₁ v)
@@ -718,8 +749,7 @@ theorem elect_twoBand_subBall_rules_and_carriers
       rw [hEmpty, measure_empty] at h0
       exact lt_irrefl 0 h0
     choose pt hPt using hNe
-    obtain ⟨pack, _⟩ := hPull₀ i pt hPt
-    exact ⟨pack, trivial⟩
+    exact ⟨(hPull₀ i pt hPt).choose, trivial⟩
   have hPackDef₁ (j : ↥E₁.labels) : ∃ pack : RadialFixedMomentPacket (arity₁ j) deg₁ slots₁, True := by
     have hPosM (s : Fin slots₁) : (0 : ℝ≥0∞) < radialMomentHaar (arity₁ j) (U_sub₁ j s) := by
       have hRpos : 0 < ((c_sub_min / 2) ^ D_max₁ * reserve_strata₁) * site.amplitude ^ (par.β / 4) :=
@@ -732,14 +762,13 @@ theorem elect_twoBand_subBall_rules_and_carriers
       rw [hEmpty, measure_empty] at h0
       exact lt_irrefl 0 h0
     choose pt hPt using hNe
-    obtain ⟨pack, _⟩ := hPull₁ j pt hPt
-    exact ⟨pack, trivial⟩
+    exact ⟨(hPull₁ j pt hPt).choose, trivial⟩
   choose pack_def₀ _ using hPackDef₀
   choose pack_def₁ _ using hPackDef₁
   -- 3. Enlarged W2 covers + totalized `rim.affine` registers + one-call carrier transfer
   let weight₀ := fun v => (pack₀ v).rule.weight
   let weight₁ := fun v => (pack₁ v).rule.weight
-  obtain ⟨hPos₀, hPos₁, src₀, src₁, hSrcMatch₀, hSrcMatch₁, hCarrierTransfer⟩ :=
+  have hCarEx :=
     build_twoBand_enlarged_covers_and_rim_carriers (q := q) hMne site rim j₀ dual basis
       rates_W2 budget_W2 J_car stage par Δ hSiteSmall R₀ E₀ R₁ E₁
       sheets₀ slots₀ hslots₀ sheets₁ slots₁ hslots₁ step₀ step₁ hStep₀ hStep₁
@@ -752,6 +781,14 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (hW2CarrierAndGerm node₀ weight₀ (fun v j => (pack₀ v).rule.positive j)
         (fun v => (pack₀ v).rule.total) node₁ weight₁ (fun v j => (pack₁ v).rule.positive j)
         (fun v => (pack₁ v).rule.total) hAvoid)
+  have hPos₀ := hCarEx.1
+  have hPos₁ := hCarEx.2.1
+  let src₀ := hCarEx.2.2.choose
+  let src₁ := hCarEx.2.2.choose_spec.choose
+  have hCarSp := hCarEx.2.2.choose_spec.choose_spec
+  have hSrcMatch₀ := hCarSp.1
+  have hSrcMatch₁ := hCarSp.2.1
+  have hCarrierTransfer := hCarSp.2.2
   -- 4. Totalized `KeySlotConditioningWitness` on `live_L` and `live_both`
   have hSep₀ (u : Fin (Fintype.card lay₀)) :
       SpectralSeparated
@@ -785,7 +822,7 @@ theorem elect_twoBand_subBall_rules_and_carriers
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff _) _ _ (hWinObs₁ (room₁ v).val hWinB)
     have hMemZ := self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 bNode hWinB hTgtB
     exact spectralSeparated_of_not_failure (hNotFail bNode hMemZ)
-  obtain ⟨hKeyWit_L, hKeyWit_both⟩ :=
+  have hKeyWit :=
     twoBand_totalized_keySlotConditioning_of_subBall_nodes cbk hr bank rim stage par hSiteExp
       ord w₀ hWle2t hcG R₀ E₀ trace₀ R₁ E₁ trace₁ hRowBd₀ hRowBd₁ hWinObs₀ hWinObs₁ hGram hPosG
       hCbkCondA hCbkCondB hPos₀ hPos₁ room₀ (fun u => (pick₀ u).1)
@@ -800,7 +837,7 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (fun v => hLatWin₁ (room₁ v) (pick₁ v).2.val (pick₁ v).2.property) hSep₁
   refine ⟨t₀, t₁, node₀, node₁, pack₀, pack₁, pack_def₀, pack_def₁, hPos₀, hPos₁, src₀, src₁,
     fun i => ⟨ht₀Mem i, hGap₀ i⟩, fun j => ⟨ht₁Mem j, hGap₁ j⟩, hPack₀, hPack₁, ?_, ?_,
-    hCarrierTransfer, hKeyWit_L, hKeyWit_both⟩
+    hCarrierTransfer, hKeyWit.1, hKeyWit.2⟩
   · intro u
     have hM := hSrcMatch₀ u
     have hCl : idxClamp hPos₀ u.val = u := idxClamp_lt hPos₀ u
