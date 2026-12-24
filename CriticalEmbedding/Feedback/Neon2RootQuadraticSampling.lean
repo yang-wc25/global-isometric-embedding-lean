@@ -203,7 +203,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
   obtain ⟨hn100, hsep⟩ := hcand.2.2.2.2.2
   have houter : ∀ i, tsupport (d i) ⊆ interior {x | ds i x = 1} := by
     intro i x hx
-    have hχ1 : χ i x = 1 := interior_subset ((hlayer i).1 hx)
+    have hχ1 : χ i x = 1 := interior_subset (s := {y | χ i y = 1}) ((hlayer i).1 hx)
     exact (hlayer i).2 (subset_tsupport (χ i) (show χ i x ≠ 0 by simpa only [hχ1] using (one_ne_zero : (1 : ℝ) ≠ 0)))
   obtain ⟨_, _, B', _, _, _, _, _, live, oldP, _, p, hp,
     regular, hrot, _, _, _, _, _, _, menus⟩ := hprogram
@@ -241,7 +241,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
     simpa only [← charts i] using atlas.supportCutoff i
   obtain ⟨δ_rec, hδ_rec, keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
     (b := basis₀) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
-    (d := d) (ds := ds) (ε := ε) (δ := (1 : ℝ)) (C := C) (code := code) (weight := weight)
+    (d := d) (ds := ds) (ε := ε) (δ := (1 : ℝ)) (C := C) (code := code) (seed := seed) (weight := weight)
     (Radii := fun _ _ => 1) (baseField := B') (spray := live) (parameter := p)
     (bounded := fun h x => (fields.2.1 h x).2) (j := registeredMaterialTensor n) g immRef oldP
     smoothRef regular 1 rawRadius κ jets total geometry₀ hrawPos.le hκPos.le
