@@ -377,6 +377,7 @@ local notation "earlyLabel" => anchors.Label i true
 local notation "fixedMark" l₁:arg => (anchors.frozen l₁).haarMark (registry:=book) (N:=N)
 local notation "fixedSheet" l₁:arg => (anchors.frozen l₁).haarSheet (registry:=book)
 local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registry:=book)
+set_option maxHeartbeats 8000000 in
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 include hh rawSmooth in
@@ -521,25 +522,28 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
       quote.weak_source scaleFloor scaleValue scaleOne quote.coordinate quote.value_reader
       quote.first_reader scaleOrders «λ» gaussianValue quote.gaussian gaussianOrders material
   exact Exists.elim hStages fun angularCap hCap =>
-    Exists.elim hCap.2 fun osc hOsc =>
-      Exists.elim hOsc.2.2 fun Kfast hFast => by
-        let η := min osc tol
-        have hη : 0 < η := lt_min hOsc.1 ht
-        have fit : η + tol ≤ δ₁ / 2 := by
-          calc
-            η + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
-            _ ≤ δ₁ / 2 := by linarith only [within, ht]
-        have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
-          mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
-        exact ⟨angularCap, hCap.1, η, hη, fit,
-          (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt hOsc.2.1,
-          Kfast, hFast.1, by
-            intro stage m₁ returns J
-            have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
-            obtain ⟨K, hK, pay⟩ := readers (J + 513)
-            exact ⟨K, hK, fun b hb => hFast.2 stage m₁ K (δ₁ / 2) tol η b hη (min_le_left _ _) hb fit
-              le_rfl inside (pay (δ₁ / 2) inside)⟩
-        ⟩
+    hCap.elim fun hcap h1 =>
+      Exists.elim h1 fun osc hOsc =>
+        hOsc.elim fun hOsc1 h2 =>
+          h2.elim fun margin h3 =>
+            Exists.elim h3 fun Kfast hFast =>
+              hFast.elim fun hfast buy => by
+                have hη : 0 < min osc tol := lt_min hOsc1 ht
+                have fit : min osc tol + tol ≤ δ₁ / 2 := by
+                  calc
+                    min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
+                    _ ≤ δ₁ / 2 := by linarith only [within, ht]
+                have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
+                  mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
+                exact ⟨angularCap, hcap, min osc tol, hη, fit,
+                  (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
+                  Kfast, hfast, by
+                    intro stage m₁ returns J
+                    have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
+                    obtain ⟨K, hK, pay⟩ := readers (J + 513)
+                    exact ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
+                      le_rfl inside (pay (δ₁ / 2) inside)⟩
+                ⟩
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
