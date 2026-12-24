@@ -209,8 +209,8 @@ theorem exists_radial_moment_strata_for_rooms {n : ℕ} {M : Type u}
       (∀ i, Real.sqrt ((radialMomentHaar (arity i)).real Set.univ) * Real.sqrt slots ≤ velocity) := by
   classical
   have each (i : ↥E₀.labels) :=
-    (hTrace i.val).to_unregistered.moment_strata degree slots reserve velocity
-      (hCount i.val) hStrata
+    OriginalRadialRoomTrace.moment_strata (anchors := bank) (hTrace i.val).to_unregistered
+      degree slots reserve velocity (hCount i.val) hStrata
   choose arity hlay hst hvel using each
   exact ⟨arity, hlay, hst, hvel⟩
 
@@ -299,12 +299,12 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
     (hCount : ∀ xm : M, (R xm).packet.count ≤ ∑ o : «ι», Fintype.card (bank.Label o true))
     (hTrace : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R xm) true)
     (hRowBounds : ∀ xm : M,
-      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
         (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
       let t := (1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)
       PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t rowCost inverseCost)
     (hRoomsAt :
-      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
         (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
       let w : {s : ℝ // 0 < s} :=
         ⟨((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128, htPos⟩
@@ -317,7 +317,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
         ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z
           (radialMaterialJointFee n J radius quote.gaussianValue jointCost))
     (hJets :
-      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
         (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
       let w : {s : ℝ // 0 < s} :=
         ⟨((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128, htPos⟩
@@ -339,7 +339,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
       let depth := nativeGridFeedbackDepth n stage
       let p := depth - 520
       let observer := quarticFeedbackBase (blockGrade stage) depth (0 : Fin 2).castSucc
-      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
         depth (0 : Fin 2).castSucc + 3
       quote.RadialPrimaryBudget ⟨site.window, site.closed, site.inside⟩ par p observer J
         (degrees stage) slow jointCost (angular stage) coord epsAt site.amplitude)
@@ -399,7 +399,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
     quarticFeedbackBase (blockGrade k) (nativeGridFeedbackDepth n k) (0 : Fin 2).castSucc
   let grade := observer stage
   let Jₘ := grade + 2
-  let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage m) depth
+  let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage m) depth
     (0 : Fin 2).castSucc + 3
   have hGrades := fixedFlight_grade_inequalities n stage m
   have hShape : observer stage + p + 5 ≤ J := hGrades.1
