@@ -31,8 +31,6 @@ open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.Coefficients.FlagStarRows
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 universe u v
 
@@ -100,6 +98,41 @@ private theorem weightCarrierTable_relabel_to_right {n : ℕ} {M : Type*}
     funext j z
     exact materialIntegerPhase_single_inr_eq_swap j.val φ w₀ z
 
+private def optLabel {N : ℕ} (l : Fin N → (ℕ ⊕ ℕ) →₀ ℤ) :
+    Option (Fin N) ⊕ Option (Fin N) → (ℕ ⊕ ℕ) →₀ ℤ
+  | .inl none | .inr none => 0
+  | .inl (some k) | .inr (some k) => l k
+
+private theorem optLabel_eq_iff {N : ℕ} {l₁ l₂ : Fin N → (ℕ ⊕ ℕ) →₀ ℤ}
+    (hZero : ∀ i, l₁ i = 0 ↔ l₂ i = 0) (hEq : ∀ i j, l₁ i = l₁ j ↔ l₂ i = l₂ j)
+    (i j : Option (Fin N) ⊕ Option (Fin N)) :
+    optLabel l₁ i = optLabel l₁ j ↔ optLabel l₂ i = optLabel l₂ j := by
+  rcases i with (_ | i) | (_ | i) <;> rcases j with (_ | j) | (_ | j)
+  all_goals dsimp only [optLabel]
+  · exact Iff.rfl
+  · rw [eq_comm, eq_comm (a := (0 : (ℕ ⊕ ℕ) →₀ ℤ))]; exact hZero j
+  · exact Iff.rfl
+  · rw [eq_comm, eq_comm (a := (0 : (ℕ ⊕ ℕ) →₀ ℤ))]; exact hZero j
+  · exact hZero i
+  · exact hEq i j
+  · exact hZero i
+  · exact hEq i j
+  · exact Iff.rfl
+  · rw [eq_comm, eq_comm (a := (0 : (ℕ ⊕ ℕ) →₀ ℤ))]; exact hZero j
+  · exact Iff.rfl
+  · rw [eq_comm, eq_comm (a := (0 : (ℕ ⊕ ℕ) →₀ ℤ))]; exact hZero j
+  · exact hZero i
+  · exact hEq i j
+  · exact hZero i
+  · exact hEq i j
+
+private theorem optLabel_add_zero_iff {N : ℕ} {l₁ l₂ : Fin N → (ℕ ⊕ ℕ) →₀ ℤ}
+    (hZero : ∀ i, l₁ i = 0 ↔ l₂ i = 0) (hAdd : ∀ i j, l₁ i + l₁ j = 0 ↔ l₂ i + l₂ j = 0)
+    (i j : Option (Fin N) ⊕ Option (Fin N)) :
+    optLabel l₁ i + optLabel l₁ j = 0 ↔ optLabel l₂ i + optLabel l₂ j = 0 := by
+  rcases i with (_ | i) | (_ | i) <;> rcases j with (_ | j) | (_ | j)
+  all_goals simp only [optLabel, zero_add, add_zero, hZero, hAdd]
+
 private theorem formalMean_stage0_eq_of_carrier_eq {n : ℕ} {«ι» M : Type*}
     [Fintype «ι»] [DecidableEq «ι»]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
@@ -122,51 +155,27 @@ private theorem formalMean_stage0_eq_of_carrier_eq {n : ℕ} {«ι» M : Type*}
   have ht := hTab a
   dsimp only [mixedChartLift, MixedPhysicalSite.withMaterialPhases,
     MixedPhysicalSite.phase, MixedPhysicalSite.wavelength] at ht ⊢
+  let C₁ := LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁
+  let C₂ := LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂
   change quarticPacketComponent (site.chart a) u v site.demand.val z -
-      formalTrigMean (physicalGramCoefficients
-        (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁)
-        (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁)
-        (site.chart a) z u v) =
+      formalTrigMean (physicalGramCoefficients C₁ C₁ (site.chart a) z u v) =
     quarticPacketComponent (site.chart a) u v site.demand.val z -
-      formalTrigMean (physicalGramCoefficients
-        (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂)
-        (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂)
-        (site.chart a) z u v)
-  congr 1
+      formalTrigMean (physicalGramCoefficients C₂ C₂ (site.chart a) z u v)
+  refine congrArg (quarticPacketComponent (site.chart a) u v site.demand.val z - ·) ?_
   rw [physicalGramCoefficients_mean, physicalGramCoefficients_mean]
+  have hLbl1 : ∀ k, jointVelocityLabels C₁ C₁ k = optLabel l₁ k := fun k => by
+    rcases k with (_ | k) | (_ | k) <;> rfl
+  have hLbl2 : ∀ k, jointVelocityLabels C₂ C₂ k = optLabel l₂ k := fun k => by
+    rcases k with (_ | k) | (_ | k) <;> rfl
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-  have hSame :
-      jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁)
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁) i =
-        jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁)
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁) j ↔
-      jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂)
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂) i =
-        jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂)
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂) j := by
-    rcases i with (_ | i) | (_ | i) <;> rcases j with (_ | j) | (_ | j) <;>
-      simp [jointVelocityLabels, LiftedWeightCarriers.slotLabel, LiftedWeightCarriers.integer,
-        hZero, hEqLbl, eq_comm]
-  have hOpp :
-      jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁)
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁) i +
-        jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁)
-          (LiftedWeightCarriers.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁) j = 0 ↔
-      jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂)
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂) i +
-        jointVelocityLabels
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂)
-          (LiftedWeightCarriers.integer w l₂ (fun k => phase₂ k ∘ ((site.chart a).symm : E n → M)) wave₂) j = 0 := by
-    rcases i with (_ | i) | (_ | i) <;> rcases j with (_ | j) | (_ | j) <;>
-      simp [jointVelocityLabels, LiftedWeightCarriers.slotLabel, LiftedWeightCarriers.integer,
-        hZero, hAddLbl]
+  have hSame : jointVelocityLabels C₁ C₁ i = jointVelocityLabels C₁ C₁ j ↔
+      jointVelocityLabels C₂ C₂ i = jointVelocityLabels C₂ C₂ j := by
+    rw [hLbl1 i, hLbl1 j, hLbl2 i, hLbl2 j]
+    exact optLabel_eq_iff hZero hEqLbl i j
+  have hOpp : jointVelocityLabels C₁ C₁ i + jointVelocityLabels C₁ C₁ j = 0 ↔
+      jointVelocityLabels C₂ C₂ i + jointVelocityLabels C₂ C₂ j = 0 := by
+    rw [hLbl1 i, hLbl1 j, hLbl2 i, hLbl2 j]
+    exact optLabel_add_zero_iff hZero hAddLbl i j
   have hL :
       jointLeftVelocity (B := w)
           (WeightCarrierTable.integer w l₁ (fun k => phase₁ k ∘ ((site.chart a).symm : E n → M)) wave₁)
@@ -232,31 +241,31 @@ def materialGridMeanData_relabel_to_right {n q : ℕ} {«ι» M BIdx F : Type*} 
         a ((site.withMaterialPhases (fun k => phase (Sum.swap k))
           (fun k => wave (Sum.swap k))).chart a) u v x - cont x) := by
       funext x
-      congr 1
-      exact formalMean_stage0_eq_of_carrier_eq site phase (fun k => phase (Sum.swap k))
-        wave (fun k => wave (Sum.swap k)) W.weight sampledPrimaryRightLabel W.label
-        (fun i => by
-          rw [hLbl]
-          simp [sampledPrimaryRightLabel, sampledPrimaryLabel])
-        (fun i j => by
-          rw [hLbl]
-          simp [sampledPrimaryRightLabel, sampledPrimaryLabel, Finsupp.single_left_inj (by norm_num : (1 : ℤ) ≠ 0)])
-        (fun i j => by
-          rw [hLbl]
-          constructor
-          · intro h
-            have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (.inr i.val)) h
-            simp only [sampledPrimaryRightLabel, Finsupp.add_apply, Finsupp.single_apply,
-              Finsupp.zero_apply, ↓reduceIte] at h1
-            split_ifs at h1 <;> omega
-          · intro h
-            have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (.inl i.val)) h
-            simp only [sampledPrimaryLabel, Finsupp.add_apply, Finsupp.single_apply,
-              Finsupp.zero_apply, ↓reduceIte] at h1
-            split_ifs at h1 <;> omega)
-        (fun b => weightCarrierTable_relabel_to_right W hLbl
-          (fun k => phase k ∘ ((site.chart b).symm : E n → M)) wave)
-        (relabelPrimaryToRight W) (relabelPrimaryToRight W) W W a u v x
+      exact congrArg (fun t => t - cont x)
+        (formalMean_stage0_eq_of_carrier_eq site phase (fun k => phase (Sum.swap k))
+          wave (fun k => wave (Sum.swap k)) W.weight sampledPrimaryRightLabel W.label
+          (fun i => by
+            rw [hLbl]
+            simp [sampledPrimaryRightLabel, sampledPrimaryLabel])
+          (fun i j => by
+            rw [hLbl]
+            simp [sampledPrimaryRightLabel, sampledPrimaryLabel, Finsupp.single_left_inj (by norm_num : (1 : ℤ) ≠ 0)])
+          (fun i j => by
+            rw [hLbl]
+            constructor
+            · intro h
+              have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (.inr i.val)) h
+              simp only [sampledPrimaryRightLabel, Finsupp.add_apply, Finsupp.single_apply,
+                Finsupp.zero_apply, ↓reduceIte] at h1
+              split_ifs at h1 <;> omega
+            · intro h
+              have h1 := congrArg (fun f : (ℕ ⊕ ℕ) →₀ ℤ => f (.inl i.val)) h
+              simp only [sampledPrimaryLabel, Finsupp.add_apply, Finsupp.single_apply,
+                Finsupp.zero_apply, ↓reduceIte] at h1
+              split_ifs at h1 <;> omega)
+          (fun b => weightCarrierTable_relabel_to_right W hLbl
+            (fun k => phase k ∘ ((site.chart b).symm : E n → M)) wave)
+          (relabelPrimaryToRight W) (relabelPrimaryToRight W) W W a u v x)
     rw [hEq]
     exact hL
   paidPosition := old.paidPosition
@@ -339,13 +348,15 @@ def materialGridMeanData_phase_wave_congr_left {n q : ℕ} {«ι» M BIdx F : Ty
       (fun x => (mixedChartLift (site.withMaterialPhases phase₁ wave₁)
         U U U (0 : Fin 2).castSucc).formalMean a ((site.withMaterialPhases phase₁ wave₁).chart a) u v x - cont x) := by
       funext x
-      congr 1
-      exact formalMean_stage0_eq_of_carrier_eq site phase₂ phase₁ wave₂ wave₁ U.weight U.label U.label
-        (fun _ => Iff.rfl) (fun _ _ => Iff.rfl) (fun _ _ => Iff.rfl)
-        (fun b => weightCarrierTable_congr_left U hL
-          (fun k => congrArg (fun f : M → ℝ => f ∘ ((site.chart b).symm : E n → M)) (hφ k).symm)
-          (fun k => (hw k).symm))
-        U U U U a u v x
+      exact congrArg (fun t => t - cont x)
+        (formalMean_stage0_eq_of_carrier_eq site phase₂ phase₁ wave₂ wave₁ U.weight U.label U.label
+          (fun _ => Iff.rfl) (fun _ _ => Iff.rfl) (fun _ _ => Iff.rfl)
+          (fun b => weightCarrierTable_congr_left U hL
+            (φ₁ := fun k => phase₂ k ∘ ((site.chart b).symm : E n → M))
+            (φ₂ := fun k => phase₁ k ∘ ((site.chart b).symm : E n → M))
+            (fun k => congrArg (fun f : M → ℝ => f ∘ ((site.chart b).symm : E n → M)) (hφ k).symm)
+            (fun k => (hw k).symm))
+          U U U U a u v x)
     rw [hEq]
     exact hJetL
   paidPosition := old.paidPosition
@@ -367,6 +378,8 @@ theorem observedVelocityWindow_phase_wave_congr_left {n : ℕ} {«ι» M : Type*
   obtain ⟨O, fees, hO, hz, hsub, htab, hpays⟩ := hobs
   refine ⟨O, fees, hO, hz, hsub, ?_, hpays⟩
   have hCar := weightCarrierTable_congr_left U hL
+    (φ₁ := fun k => phase₁ k ∘ ((site.chart i).symm : E n → M))
+    (φ₂ := fun k => phase₂ k ∘ ((site.chart i).symm : E n → M))
     (fun k => congrArg (fun f : M → ℝ => f ∘ ((site.chart i).symm : E n → M)) (hφ k)) hw
   exact fullVelocityJetTable_congr_carrier hCar htab
 
