@@ -819,9 +819,9 @@ theorem reached_mtj_forcing_plateau_with_motion (basis₀ : Basis (Fin n) ℝ Mo
     (τ:=τ) (terminalWidth:=terminalWidth) (tensor:=tensor) (blocks:=blocks)
     basis₀ chart charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout metric positive coords
 
+open scoped ComplexOrder MatrixOrder in
 /-- The normal mean decomposition, true mixed-stress readers, and both matrices of
 one physical node, evaluated with the forcing of its realized chart. -/
-open scoped ComplexOrder MatrixOrder in
 def NormalMeanNodeReadings {F : M→Target} {e : OpenPartialHomeomorph M Model} {σ : ℝ}
     (N : NormalMeanChart Fibre qFrame F e σ) (coords : Basis (Fin n) ℝ Model)
     {x c : M} (hx : x∈(extChartAt IM c).source) (y : Model) (v : Fibre) (sg r : ℝ) : Prop :=
@@ -909,7 +909,7 @@ theorem OriginalTrueKernelNodes.normal_mean_rooms_at
     (row:N.row y=field y) (jet:fderiv ℝ N.row y=fderiv ℝ field y)
     (nodes:trueNodes basis₀ metric coords chart law support r i x hx (field y) (fderiv ℝ field y)) :
     meanRooms basis₀ metric coords chart law support r i x hx N y := by
-  intro v null₁ unit₁
+  intro v null₁ original unit₁
   have null : v∈(field y).ker := row ▸ null₁
   obtain ⟨old,unit,kernel,close,both⟩ := nodes v null unit₁
   refine ⟨old,unit,kernel,close,?_⟩
@@ -1400,7 +1400,8 @@ theorem finite_signed_normal_mean_prices_all
     (polarity b) (both b)
   choose indices size cells O opened atO inDomain covers using one
   have localEq : {z : Model | N.forcing z=demand z}∈𝓝 y := forcing
-  have area := ((opened true).mem_nhds (atO true)).inter (((opened false).mem_nhds (atO false)).inter localEq)
+  have area := Filter.inter_mem ((opened true).mem_nhds (atO true))
+    (Filter.inter_mem ((opened false).mem_nhds (atO false)) localEq)
   obtain ⟨ε,he,within⟩ := Metric.mem_nhds_iff.mp area
   let d := ε/2
   have hd : 0<d := half_pos he
