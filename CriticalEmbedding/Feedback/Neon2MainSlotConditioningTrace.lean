@@ -218,6 +218,9 @@ From `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true`, `SpectralSe
 constructs a 1-slot radially scaled `MaterialHaarRoom` `P_α` with `P_α.window = R.packet.window`,
 `SlotInverseConditioning P_α 0 c hc t_cell ε floor cap_ang B_gram B_comp B_left`,
 `‖frequency‖ ≤ freq`, `‖right‖ ≤ Bβ`, AND exact frequency match with `(R.packet.original j_r).frequency`! -/
+set_option diagnostics true in
+set_option diagnostics.threshold 200 in
+set_option maxHeartbeats 1200000 in
 theorem slotConditioning_of_originalRadialRoomTrace
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
