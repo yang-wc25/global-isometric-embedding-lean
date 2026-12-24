@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
+import CriticalEmbedding.Coefficients.NativeRadialMomentSlotGrids
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueOcc
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 
@@ -78,8 +79,9 @@ private lemma embOcc_room_eq {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI →
     (hC : ∀ i l, C i l = slots) (f : IdxI → OutL)
     (i : IdxI) (g : G i) (l : Fin slots) :
     let j₀ : Σ i : IdxI, Fin (N_i i) := ⟨i, eG i g⟩
-    f i = f (e.symm (e ⟨j₀, 0, l.cast (hC j₀.1 j₀.2).symm⟩)).1.1 :=
-  (congrArg (fun q => f q.1.1) (e.symm_apply_apply _)).symm
+    f i = f (e.symm (e ⟨j₀, 0, l.cast (hC j₀.1 j₀.2).symm⟩)).1.1 := by
+  intro j₀
+  exact (congrArg (fun q => f q.1.1) (e.symm_apply_apply ⟨j₀, 0, l.cast (hC j₀.1 j₀.2).symm⟩)).symm
 
 private lemma embOcc_pick_eq {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI → ℕ}
     {C : ∀ i, Fin (N_i i) → ℕ} {N slots : ℕ} {OutX : Type*}
@@ -171,7 +173,23 @@ private theorem bandBridge_occ_abstract
   have hReach0 : 0 ≤ reach :=
     mul_nonneg hRχ (div_nonneg d.property.le (Real.rpow_nonneg site.positive.le _))
   have hReachW : reach ≤ (w : ℝ) := hPad.trans (by linarith only [w.property])
-  exact transport_pointwise_occ_bound
+  have hSrcOcc : ∀ a : Idx,
+      own a.1.val = own ((Fintype.equivFin layout).symm (embOcc a)).1.1.val :=
+    fun idx => embOcc_room_eq
+      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
+      (Fintype.equivFin layout)
+      hAtomCount (fun i : ↥E₀.labels => own i.val)
+      idx.1 (toGrid idx.1 idx.2.1 idx.2.2.1) idx.2.2.2
+  have hCtrOcc : ∀ a : Idx,
+      let node := (Fintype.equivFin layout).symm (embOcc a)
+      let pick := (Fintype.equivFin (E₀.chargedGridIndex R node.1.1 r_step)).symm node.1.2
+      physicalLatticeSite (r_step : ℝ) a.2.2.1.val = physicalLatticeSite (r_step : ℝ) pick.2.val :=
+    fun idx => embOcc_pick_eq
+      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
+      (Fintype.equivFin layout)
+      hAtomCount (fun _ p => physicalLatticeSite (r_step : ℝ) p.2.val)
+      idx.1 (toGrid idx.1 idx.2.1 idx.2.2.1) idx.2.2.2
+  have hRes := transport_pointwise_occ_bound
     (laws := constRadialLaw Hh)
     (bounds := constRadialBody Hh)
     (R := R) E₀ 0 r_stage par (w : ℝ) hBumps hWidthLe
@@ -181,18 +199,9 @@ private theorem bandBridge_occ_abstract
     (fun idx : Idx => primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
       (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d)
     hBodyTgt hReach0 hReachW hCutReach hBodyInBall
-    embOcc hEmbOccInj
-    (fun idx => embOcc_room_eq
-      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
-      (Fintype.equivFin layout)
-      hAtomCount (fun i : ↥E₀.labels => own i.val)
-      idx.1 (toGrid idx.1 idx.2.1 idx.2.2.1) idx.2.2.2)
-    (fun idx => embOcc_pick_eq
-      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
-      (Fintype.equivFin layout)
-      hAtomCount (fun _ p => physicalLatticeSite (r_step : ℝ) p.2.val)
-      idx.1 (toGrid idx.1 idx.2.1 idx.2.2.1) idx.2.2.2)
-    b z
+    embOcc hEmbOccInj hSrcOcc hCtrOcc b z
+  exact (Nat.cast_le.mpr (Finset.card_le_card fun idx hidx =>
+    Finset.mem_filter.mpr ⟨Finset.mem_univ idx, (Finset.mem_filter.mp hidx).2⟩)).trans hRes
 
 theorem bandBridge_occ
     {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare X}
