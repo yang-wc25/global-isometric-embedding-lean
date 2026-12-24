@@ -231,8 +231,12 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     (w₀ w₁ : Pos)
     (hWithin₀ : Real.sqrt (site.amplitude ^ blockExponent stage) ≤ (w₀ : ℝ))
     (hWithin₁ : Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)) ≤ (w₁ : ℝ))
-    (hBumps₀ : E₀.PhysicalBumps R₀ w₀) (hWide₀ : ∀ i : ↥E₀.labels, 4 * (w₀ : ℝ) ≤ E₀.width i.val)
-    (hBumps₁ : E₁.PhysicalBumps R₁ w₁) (hWide₁ : ∀ i : ↥E₁.labels, 4 * (w₁ : ℝ) ≤ E₁.width i.val)
+    (hBumps₀ : ReachedGaussianPartition.PhysicalBumps (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ w₀)
+    (hWide₀ : ∀ i : ↥E₀.labels, 4 * (w₀ : ℝ) ≤ E₀.width i.val)
+    (hBumps₁ : ReachedGaussianPartition.PhysicalBumps (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ w₁)
+    (hWide₁ : ∀ i : ↥E₁.labels, 4 * (w₁ : ℝ) ≤ E₁.width i.val)
     (hCoarseWin₁ : ∀ j : ↥E₁.labels,
       closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆ (R₁ j.val).packet.window ∧
       (site.chart (own₁ j.val)).symm '' closedBall (R₁ j.val).center (8 * (w₀ : ℝ)) ⊆ site.window (own₁ j.val))
@@ -247,17 +251,27 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     (rate₀ value₀ rate₁ value₁ : ℝ) (hRate₀ : 0 < rate₀) (hRate₁ : 0 < rate₁)
     (hEarly₀ : ∀ i : ↥E₀.labels, (R₀ i.val).packet.PolynomialGaussianBounds r₀ rate₀ value₀)
     (hEarly₁ : ∀ i : ↥E₁.labels, (R₁ i.val).packet.PolynomialGaussianBounds r₁ rate₁ value₁)
-    (hAdm₀ : ∀ i a, E₀.admitsBand R₀ 0 par (blockExponent stage) site.amplitude i a)
-    (hAdm₁ : ∀ i a, E₁.admitsBand R₁ 0 par (blockExponent stage + 2 * par.β) site.amplitude i a)
+    (hAdm₀ : ∀ i a, ReachedGaussianPartition.admitsBand (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 par (blockExponent stage) site.amplitude i a)
+    (hAdm₁ : ∀ i a, ReachedGaussianPartition.admitsBand (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 par (blockExponent stage + 2 * par.β) site.amplitude i a)
     (arity₀ : ∀ i : ↥E₀.labels, Fin (R₀ i.val).packet.count → ℕ)
     (shape₀ : ∀ i, (R₀ i.val).packet.arity = fun j => arity₀ i j + 1)
     (arity₁ : ∀ i : ↥E₁.labels, Fin (R₁ i.val).packet.count → ℕ)
     (shape₁ : ∀ i, (R₁ i.val).packet.arity = fun j => arity₁ i j + 1)
-    (node₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → ↥(radialMomentBody (arity₀ v.1)))
-    (weight₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → ℝ)
+    (node₀ : ∀ v : (Σ i : ↥E₀.labels, ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀),
+      Fin slots₀ → ↥(radialMomentBody (arity₀ v.1)))
+    (weight₀ : ∀ v : (Σ i : ↥E₀.labels, ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀),
+      Fin slots₀ → ℝ)
     (hpos₀ : ∀ v j, 0 < weight₀ v j) (htot₀ : ∀ v, ∑ j, weight₀ v j = 1)
-    (node₁ : ∀ v : (Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → ↥(radialMomentBody (arity₁ v.1)))
-    (weight₁ : ∀ v : (Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → ℝ)
+    (node₁ : ∀ v : (Σ i : ↥E₁.labels, ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁),
+      Fin slots₁ → ↥(radialMomentBody (arity₁ v.1)))
+    (weight₁ : ∀ v : (Σ i : ↥E₁.labels, ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁),
+      Fin slots₁ → ℝ)
     (hpos₁ : ∀ v j, 0 < weight₁ v j) (htot₁ : ∀ v, ∑ j, weight₁ v j = 1)
     (other : Reg → M → ℝ) (later : Reg → ℝ)
     (O_cell : L → (Fin n → ℤ) → Set X) (c_cell : L → (Fin n → ℤ) → X) (r_cell : ℝ) (hrCell : 0 ≤ r_cell)
@@ -266,21 +280,29 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
     let d₁ : Pos := ⟨Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm
-    let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
-    let packets₀ := fun v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀) =>
+    let grid₀ : ↥E₀.labels → Type := fun i => ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀
+    let grid₁ : ↥E₁.labels → Type := fun i => ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁
+    let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (grid₀ i)).symm
+    let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (grid₁ i)).symm
+    let packets₀ := fun v : (Σ i : ↥E₀.labels, grid₀ i) =>
       radialFixedMomentPacket_of_subBall_weights hslots₀ (node₀ v) (weight₀ v) (hpos₀ v) (htot₀ v)
-    let packets₁ := fun v : (Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁) =>
+    let packets₁ := fun v : (Σ i : ↥E₁.labels, grid₁ i) =>
       radialFixedMomentPacket_of_subBall_weights hslots₁ (node₁ v) (weight₁ v) (hpos₁ v) (htot₁ v)
-    let atoms₀ := fun i l => E₀.radialSiteMomentAtoms R₀ 0 i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)
-    let atoms₁ := fun i l => E₁.radialSiteMomentAtoms R₁ 0 i (arity₁ i) (shape₁ i) (packets₁ ⟨i, index₁ i l⟩)
-    let prim₀ := fun i => E₀.chargedGridPrimary R₀ 0 0 0 par (Or.inl rfl) i d₀ step₀
-    let prim₁ := fun i => E₁.chargedGridPrimary R₁ 0 0 0 par (Or.inr rfl) i d₁ step₁
+    let atoms₀ := fun i l => ReachedGaussianPartition.radialSiteMomentAtoms (H := H₀) (owner := own₀)
+      R₀ E₀ 0 i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)
+    let atoms₁ := fun i l => ReachedGaussianPartition.radialSiteMomentAtoms (H := H₁) (owner := own₁)
+      R₁ E₁ 0 i (arity₁ i) (shape₁ i) (packets₁ ⟨i, index₁ i l⟩)
+    let prim₀ := fun i => ReachedGaussianPartition.chargedGridPrimary (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 0 0 par (Or.inl rfl) i d₀ step₀
+    let prim₁ := fun i => ReachedGaussianPartition.chargedGridPrimary (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 0 0 par (Or.inr rfl) i d₁ step₁
     let U₀ : Weight := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
     let P₀ : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2),
       fun k => Finsupp.single (.inr k.val) 1⟩
-    let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
-    let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
+    let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (grid₀ i))), Fin 1 × Fin slots₀
+    let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (grid₁ i))), Fin 1 × Fin slots₁
     let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
     let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
     let pick₀ := fun l : Fin U₀.weight.count => index₀ (room₀ l) ((Fintype.equivFin lay₀).symm l).1.2
@@ -290,13 +312,20 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     (∀ (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
        (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
        (hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val),
-       let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁
+       let phase₁ := twoPartitionWideBand1Phase (Hh := H₁) (owner₁ := own₁)
+         (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁
        let phaseW2 := twoPartitionPhaseRegister src₀ phase₁ other
        let wavesW2 := twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later
        let instW2 := site.withMaterialPhases phaseW2 wavesW2
        ∀ (cover₀ : MixedPrimaryCover instW2 U₀) (cover₁ : MixedPrimaryCover instW2 P₀),
-         E₀.ChargedBufferedLayout R₀ cover₀ src₀ (E₀.chargedGridPhaseData R₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ →
-         E₁.ChargedBufferedLayout R₁ cover₁ src₁ (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ →
+         ReachedGaussianPartition.ChargedBufferedLayout (H := H₀) (owner := own₀)
+           (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ cover₀ src₀
+           (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
+             (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ →
+         ReachedGaussianPartition.ChargedBufferedLayout (H := H₁) (owner := own₁)
+           (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ cover₁ src₁
+           (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
+             (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ →
          (∀ a, cover₀.body a ⊆ closedBall (src₀ a).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / site.amplitude ^ par.β)))) →
          (∀ k, cover₁.body k ⊆ closedBall (src₁ k).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / site.amplitude ^ par.β)))) →
          (∀ a, (src₀ a).center = physicalLatticeSite (step₀ : ℝ) (pick₀ a).2.val ∧ ‖(src₀ a).frequency‖ ≤ value₀) →
@@ -395,7 +424,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
             Nonempty (MaterialGridCarrierSource (q := q) live_both j₀ dual basis rates budget J o m
               (c_cell o idx) r_cell (blockExponent stage + 2 * par.β) Δ))) := by
   classical
-  intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
+  intro d₀ d₁ grid₀ grid₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
     room₀ room₁ pick₀ pick₁ slot₀ slot₁ hW2All
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
   obtain ⟨x₀⟩ := hMne
@@ -403,29 +432,32 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     obtain ⟨y₀, hy₀, _⟩ := E₀.covered x₀
     let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
     obtain ⟨m₀, hm₀⟩ := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
-    have hNe : Nonempty (E₀.chargedGridIndex R₀ i₀ step₀) := ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
-    have hCardPos : 0 < Fintype.card (E₀.chargedGridIndex R₀ i₀ step₀) := Fintype.card_pos
-    have hLayNe : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
-    exact Fintype.card_pos
+    haveI : Nonempty (grid₀ i₀) := ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
+    have hCardPos : 0 < Fintype.card (grid₀ i₀) := Fintype.card_pos
+    haveI : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
+    exact Fintype.card_pos (α := lay₀)
   have hPos₁ : 0 < P₀.weight.count := by
     obtain ⟨y₁, hy₁, _⟩ := E₁.covered x₀
     let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
     obtain ⟨m₁, hm₁⟩ := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
-    have hNe : Nonempty (E₁.chargedGridIndex R₁ i₁ step₁) := ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
-    have hCardPos : 0 < Fintype.card (E₁.chargedGridIndex R₁ i₁ step₁) := Fintype.card_pos
-    have hLayNe : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
-    exact Fintype.card_pos
+    haveI : Nonempty (grid₁ i₁) := ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
+    have hCardPos : 0 < Fintype.card (grid₁ i₁) := Fintype.card_pos
+    haveI : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
+    exact Fintype.card_pos (α := lay₁)
   -- 2. Construct dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)`
   obtain ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩ :=
-    E₀.charged_sitewise_native_velocities_with_center_radius R₀ 0 0 0 sheets₀ slots₀ 0 par
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 0 0 sheets₀ slots₀ 0 par
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
   obtain ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩ :=
-    E₁.charged_sitewise_native_velocities_with_center_radius R₁ 0 0 0 sheets₁ slots₁ 0 par
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 0 0 sheets₁ slots₁ 0 par
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
-  let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
+  let phase₁ := twoPartitionWideBand1Phase (Hh := H₁) (owner₁ := own₁)
+    (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
   let phaseW2 := twoPartitionPhaseRegister src₀ phase₁ other
   let wavesW2 := twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later
   let instW2 := site.withMaterialPhases phaseW2 wavesW2
@@ -437,16 +469,22 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   let extraBody₁ (k : Fin P₀.weight.count) : Set X :=
     closedBall (R₁ (room₁ k).val).center (4 * (w₁ : ℝ)) ∩ closedBall (src₁ k).center cutRad₁
   obtain ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩ :=
-    enlarge_chargedBufferedCover_for_transport (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
+    enlarge_chargedBufferedCover_for_transport (Hh := H₀) (owner := own₀)
+      (laws := constRadialLaw H₀) (bodies := constRadialBody H₀)
+      (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
       (U_tgt := U₀) rfl (fun a => .inl a.val) (fun _ => rfl)
-      rawCov₀ src₀ (E₀.chargedGridPhaseData R₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ layoutRaw₀
+      rawCov₀ src₀ (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ layoutRaw₀
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   obtain ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩ :=
-    enlarge_chargedBufferedCover_for_transport (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
+    enlarge_chargedBufferedCover_for_transport (Hh := H₁) (owner := own₁)
+      (laws := constRadialLaw H₁) (bodies := constRadialBody H₁)
+      (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
       (U_tgt := P₀) rfl (fun k => .inr k.val) (fun _ => rfl)
-      rawCov₁ src₁ (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ layoutRaw₁
+      rawCov₁ src₁ (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ layoutRaw₁
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
@@ -469,7 +507,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∈ (R₀ (room₀ u).val).active :=
       ((E₀.buffer (room₀ u).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ _).mp (pick₀ u).2.property)
-    exact h1.trans (room_gaussian_menu_frequency_eq R₀ E₀ 0 (room₀ u) (pick₀ u).1 _ (d₀ : ℝ) hAct)
+    exact h1.trans (room_gaussian_menu_frequency_eq (Hh := H₀) (owner := own₀)
+      (laws := constRadialLaw H₀) (bodies := constRadialBody H₀) R₀ E₀ 0 (room₀ u) (pick₀ u).1 _ (d₀ : ℝ) hAct)
   have hFreq₁ (k : Fin P₀.weight.count) :
       (src₁ k).frequency =
         ((R₁ (room₁ k).val).packet.original (pick₁ k).1).frequency
@@ -483,7 +522,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val ∈ (R₁ (room₁ k).val).active :=
       ((E₁.buffer (room₁ k).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ _).mp (pick₁ k).2.property)
-    exact h1.trans (room_gaussian_menu_frequency_eq R₁ E₁ 0 (room₁ k) (pick₁ k).1 _ (d₁ : ℝ) hAct)
+    exact h1.trans (room_gaussian_menu_frequency_eq (Hh := H₁) (owner := own₁)
+      (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ 0 (room₁ k) (pick₁ k).1 _ (d₁ : ℝ) hAct)
   refine ⟨hPos₀, hPos₁, src₀, src₁, ?_, ?_, ?_⟩
   · intro u
     refine ⟨(layoutRaw₀.2 u).1, (rows₀ u).2.2.1, hFreq₀ u, ?_⟩
