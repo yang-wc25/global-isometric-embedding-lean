@@ -109,6 +109,36 @@ private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v
     HEq (s • v) (s • matchingAngularSpace h v) := by
   cases h; rfl
 
+private lemma complexColumnMark_one_mul_one {n qFrame : ℕ} {M Vg : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+    {Fₙ : M → E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (E n)} {scaleₙ : ℝ}
+    (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
+    (z : E n) (ξ r₀ r₁ : StrongDual ℝ (E n)) (m : ℝ) {lhs : MeanAngularMark n}
+    (h : lhs = N.complexColumnMark z ξ r₀ r₁ (1 * m * 1)) :
+    lhs = N.complexColumnMark z ξ r₀ r₁ m := by
+  rw [h, one_mul, mul_one]
+
+private lemma nativePhysicalRatio_of_stress_metric_eq {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {m₁ m₂ : S ≃L[ℝ] StrongDual ℝ S}
+    (hs : s₁ = s₂) (hm : m₁ = m₂)
+    (eb : Module.Basis (Fin n) ℝ (E n))
+    (row : S →L[ℝ] E (criticalDim n - n)) (drow : E n →L[ℝ] S →L[ℝ] E (criticalDim n - n))
+    (ξ : StrongDual ℝ (E n)) (bR : Fin 2 → StrongDual ℝ (E n)) (lL : Fin 2 → S)
+    (H : Matrix (Fin n) (Fin n) ℂ) :
+    nativePhysicalRatio s₁ m₁ eb row drow ξ bR lL H =
+      nativePhysicalRatio s₂ m₂ eb row drow ξ bR lL H := by
+  subst hs; subst hm; rfl
+
+private lemma pencil_ker_finrank_of_stress_eq {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} (hs : s₁ = s₂)
+    (row : S →L[ℝ] E (criticalDim n - n)) (ξ : StrongDual ℝ (E n))
+    (h : Module.finrank ℝ (mixedStressPencil s₂ row ξ).ker = 2) :
+    Module.finrank ℝ (mixedStressPencil s₁ row ξ).ker = 2 := by
+  subst hs; exact h
+
 private lemma scaled_cell_conditioning_pack
     {n : ℕ} {M : Type uM}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -346,7 +376,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hinto : P_old.window ⊆ Metric.ball y (paid.radius j_p) := by
     intro z hz; exact mem_iInter.mp (paid.window_eq ▸ hz).2 j_p
   -- Build the 1-slot `MaterialHaarRoom` `P_cell` directly on `fz`'s cell & `frozen_purchased_angular_field`
-  let T := cbk.template i true fz.room
+  let T := book.template i true fz.room
   let cell := T.cell fz.center
   let src := T.source fz.center.val
   let stem := (fz.mark, fz.action)
@@ -356,7 +386,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hscale_r := hTpaid.2.2.1
   have op_g := hTpaid.2.2.2.2.1
   have sm_g := hTpaid.2.2.2.2.2.1
-  have hscale_paid := hscale_le.trans ((half_le_self hr.le).trans hscale_r)
+  have hscale_paid := hscale_le.trans hscale_r
   have hrad := hbox.1
   have hdom := hbox.2.1
   have hprice := hbox.2.2
@@ -376,7 +406,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
     exact ⟨hdom (hinto hz), (hfiber P_old.samplingRadius P_old.radius_pos hscale_paid).1 t.property⟩
   have hpaid_at := fz.haar_gaussian_field_with_pair_at_scale (registry := book) (N := R.normal)
     (registeredStressCoordinateMetric_positive n) R.tensor_eq
-    (fun _ _ => inferInstance) (fun _ d => nativeSamplingUnitBall_compact d)
+    (fun _ k => nativeMark_volume_haar k) (fun _ d => nativeSamplingUnitBall_compact d)
     (fun _ d => nativeSamplingUnitBall_pos d volume)
     y (paid.direction j_p) (paid.radius j_p) hbox P_old.samplingRadius P_old.radius_pos hscale_le
   let mark_cell : E n → bodies fz.haarSheet cell.d → MeanAngularMark n :=
@@ -402,10 +432,12 @@ theorem slotConditioning_of_originalRadialRoomTrace
           offset := offset
           offsetSmooth := hoffsetSmooth
           inside := hinside_cell
-          realizes := fun z _ t => by
-            change R.normal.complexColumnMark z _ _ _ (1 * nativeGaussianMass _ * 1) =
-              R.normal.complexColumnMark z _ _ _ (nativeGaussianMass _)
-            simp only [one_mul, mul_one] }
+          realizes := fun z _ t =>
+            let pt := (jet z, offset z + P_old.samplingRadius • t.val)
+            complexColumnMark_one_mul_one R.normal z
+              (src.chart (1, cell.angle pt)) (cell.right pt 0) (cell.right pt 1)
+              (nativeGaussianMass (markHessianForm (cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))
+              rfl }
       inGraph := P_old.inGraph
       inDomain := P_old.inDomain
       mass := fun _ => hpaid_at.1
@@ -424,13 +456,11 @@ theorem slotConditioning_of_originalRadialRoomTrace
     exact heq_apply_eq (menu.arity_eq j_p) (menu.ratio_eq j_p c hmet_c) hshift_heq
   have hratio_cell : P_cell.slotFieldRatio 0 c t_cell = R.packet.fieldRatio (labels j_p) c θ_r := by
     have h1 : P_cell.slotFieldRatio 0 c t_cell =
-        fz.sheetRatioAtShift (registry := book) (N := R.normal) c (P_old.samplingRadius • t_cell.val) := by
-      unfold MaterialHaarRoom.slotFieldRatio OriginalTerminalTemplates.Address.sheetRatioAtShift
-      dsimp only [P_cell, G_ang, frozen_purchased_angular_field, frozen_mean_point]
-      rw [R.tensor_eq, hmet_c]
+        fz.sheetRatioAtShift (registry := book) (N := R.normal) c (P_old.samplingRadius • t_cell.val) :=
+      nativePhysicalRatio_of_stress_metric_eq R.tensor_eq hmet_c eb (R.normal.row c) (fderiv ℝ R.normal.row c) _ _ _ _
     have h2 : R.packet.fieldRatio (labels j_p) c θ_r = P_old.fieldRatio j_p c key_ang :=
       hratio_whole.1 c hcP θ_r
-    rw [h1, ← hratio_old_fz, ← h2]
+    exact h1.trans (hratio_old_fz.symm.trans h2.symm)
   -- 2. Frequency equality with `R.packet.original j_r`
   let pt_nom := (jet c, cell.sectionPoint (jet c) + P_old.samplingRadius • t_cell.val)
   have hfreq_old : (P_old.original j_p).frequency
@@ -471,10 +501,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
     hStageB fz.room fz.center observer live.selected (jet c) hdist_c hRinv
       P_old.samplingRadius hscale_half t_cell.val t_cell.property α hα_half
   have hcorank₀ : Module.finrank ℝ (mixedStressPencil R.normal.stress (R.normal.row c)
-      ((P_cell.original 0).frequency (c, (P_cell.original 0).offset c + P_cell.samplingRadius • t_cell.val))).ker = 2 := by
-    rw [R.tensor_eq]
-    exact mixedStressPencil_ker_finrank_of_works (hprice c (hinto hcP)).1
-      (hinside_cell c hcP t_cell).2
+      ((P_cell.original 0).frequency (c, (P_cell.original 0).offset c + P_cell.samplingRadius • t_cell.val))).ker = 2 :=
+    pencil_ker_finrank_of_stress_eq R.tensor_eq (R.normal.row c) _
+      (mixedStressPencil_ker_finrank_of_works (hprice c (hinto hcP)).1 (hinside_cell c hcP t_cell).2)
   have hstd_p : P_cell.basis = eb := rfl
   have hrow_p : R.normal.row c = (jet c).2.1 := rfl
   have hdrow_p : fderiv ℝ R.normal.row c = (jet c).2.2 := rfl
