@@ -132,6 +132,42 @@ private lemma norm_sub_le_of_eq {V : Type*} [NormedAddCommGroup V] {x y z : V} {
     (h : x = y) (hB : ‖y - z‖ ≤ B) : ‖x - z‖ ≤ B := by
   subst h; exact hB
 
+private lemma sample_of_stress_metric_eq {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {m₁ m₂ : S ≃L[ℝ] StrongDual ℝ S}
+    (hs : s₁ = s₂) (hm : m₁ = m₂)
+    (eb : Module.Basis (Fin n) ℝ (E n))
+    (row : S →L[ℝ] E (criticalDim n - n)) (drow : E n →L[ℝ] S →L[ℝ] E (criticalDim n - n))
+    (ξ : StrongDual ℝ (E n)) (bR : Fin 2 → StrongDual ℝ (E n)) (lL : Fin 2 → S)
+    (H : Matrix (Fin n) (Fin n) ℂ)
+    (h : NativePhysicalSampleAt s₂ m₂ eb row drow ξ bR lL H) :
+    NativePhysicalSampleAt s₁ m₁ eb row drow ξ bR lL H := by
+  subst hs; subst hm; exact h
+
+private lemma pencil_ker_finrank_of_eq {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {ξ₁ ξ₂ : StrongDual ℝ (E n)}
+    (hs : s₁ = s₂) (hξ : ξ₁ = ξ₂) (row : S →L[ℝ] E (criticalDim n - n))
+    (h : Module.finrank ℝ (mixedStressPencil s₂ row ξ₂).ker = 2) :
+    Module.finrank ℝ (mixedStressPencil s₁ row ξ₁).ker = 2 := by
+  subst hs; subst hξ; exact h
+
+private lemma intrCokernelQuad_of_eq {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} (hs : s₁ = s₂)
+    (row : S →L[ℝ] E (criticalDim n - n)) (ξ : StrongDual ℝ (E n)) (lL : Fin 2 → S)
+    (w : S) {c : ℝ}
+    (h : c ≤ intrCokernelQuad s₂ row ξ lL w) :
+    c ≤ intrCokernelQuad s₁ row ξ lL w := by
+  subst hs; exact h
+
+private lemma zero_add_mem_smul_image {d : ℕ} {r s : ℝ} {v t : NativeMarkSource 96 d}
+    (hv : v = s • t) (hs : s ∈ Icc (0 : ℝ) (r / 2)) (ht : t ∈ nativeSamplingUnitBall d) :
+    (0 : NativeMarkSource 96 d) + v ∈
+      (fun p : ℝ × NativeMarkSource 96 d => p.1 • p.2) ''
+        (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall d) := by
+  rw [zero_add, hv]; exact ⟨(s, t), ⟨hs, ht⟩, rfl⟩
+
 private lemma dist_smul_unitBall_le {d : ℕ} {s a : ℝ} {t₁ t₂ v : NativeMarkSource 96 d}
     (hs : 0 ≤ s) (hsa : s = a) (hv : v = s • t₂)
     (ht1 : t₁ ∈ nativeSamplingUnitBall d) (ht2 : t₂ ∈ nativeSamplingUnitBall d) :
@@ -952,8 +988,8 @@ theorem room_subBall_transport_pack_of_trace
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
-      rw [R.tensor_eq, congrFun R.metric_eq p.1]
-      simpa only [ptOf, HOf, ξOf, bRightOf, lLeftOf, cellOf, srcOf, hLs] using h1.2.2.2.2
+      exact sample_of_stress_metric_eq R.tensor_eq (congrFun R.metric_eq p.1) _ _ _ _ _ _ _
+        (by simpa only [ptOf, HOf, ξOf, bRightOf, lLeftOf, cellOf, srcOf, hLs] using h1.2.2.2.2)
     have hOrd_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         Module.finrank ℝ (mixedStressPencil R.normal.stress (R.normal.row p.1) (ξOf j_r p)).ker = 2 := by
       refine Exists.elim (hPtMem p hp) fun t_c htc_all => ?_
@@ -966,9 +1002,11 @@ theorem room_subBall_transport_pack_of_trace
       have hξ : ξOf j_r p = (α0Of j_r + LαOf j_r p.2) • (srcOf j_r).chart
           (1, (cellOf j_r).angle ((stemOf j_r, R.normal.row p.1, fderiv ℝ R.normal.row p.1),
             (cellOf j_r).sectionPoint (stemOf j_r, R.normal.row p.1, fderiv ℝ R.normal.row p.1) +
-              R.packet.samplingRadius • t_c)) := by
-        dsimp only [ξOf, ptOf]; rw [hLs]
-      rw [R.tensor_eq, hξ]; exact h1.2.2.2.1
+              R.packet.samplingRadius • t_c)) :=
+        congrArg (fun u => (α0Of j_r + LαOf j_r p.2) • (srcOf j_r).chart
+          (1, (cellOf j_r).angle ((stemOf j_r, R.normal.row p.1, fderiv ℝ R.normal.row p.1),
+            (cellOf j_r).sectionPoint (stemOf j_r, R.normal.row p.1, fderiv ℝ R.normal.row p.1) + u))) hLs
+      exact pencil_ker_finrank_of_eq R.tensor_eq hξ (R.normal.row p.1) h1.2.2.2.1
     have hHXMem_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r p rc.1 rc.2), ξOf j_r p) ∈
           compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ := by
@@ -1004,7 +1042,8 @@ theorem room_subBall_transport_pack_of_trace
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).2 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         (hInvEx p.1 hp.1) R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩ w
-      rw [R.tensor_eq]; simpa only [ptOf, ξOf, lLeftOf, cellOf, srcOf, hLs] using h1
+      exact intrCokernelQuad_of_eq R.tensor_eq _ _ _ _
+        (by simpa only [ptOf, ξOf, lLeftOf, cellOf, srcOf, hLs] using h1)
     have hUfloor_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         let pair := nativePhysicalPair R.normal.stress (R.normal.metric p.1) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
           (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) (ξOf j_r p) (bRightOf j_r p) (lLeftOf j_r p)
@@ -1066,16 +1105,17 @@ theorem room_subBall_transport_pack_of_trace
         (fun p : ℝ × NativeMarkSource 96 (cellOf j_r).d => p.1 • p.2) ''
           (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall (cellOf j_r).d) := fun q hq => by
       have hEx := hMatch j_r q.2 (hΩinBody q.2 hq.2)
-      rw [zero_add, hEx.choose_spec.2.1]
-      exact ⟨(R.packet.samplingRadius, hEx.choose), ⟨⟨(hRadPos j_r).le, hRadLe j_r⟩, hEx.choose_spec.1⟩, rfl⟩
+      exact zero_add_mem_smul_image hEx.choose_spec.2.1 ⟨(hRadPos j_r).le, hRadLe j_r⟩ hEx.choose_spec.1
     have hMemα_j : ∀ q ∈ Ω_u, α0Of j_r + LαOf j_r q.2 ∈ Icc (1 : ℝ) (1 + r / 2) := fun q hq => by
       have hα := (hMatch j_r q.2 (hΩinBody q.2 hq.2)).choose_spec.2.2.1
       exact ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
     let pt0 (q : E n × Ang) :=
       let wq := (stemOf j_r, (R.normal.row (c₀ + (b : ℝ) • q.1), fderiv ℝ R.normal.row (c₀ + (b : ℝ) • q.1)))
       (wq, (cellOf j_r).sectionPoint wq + ((0 : NativeMarkSource 96 (cellOf j_r).d) + LsOf j_r q.2))
-    have hpt0 (q : E n × Ang) : pt0 q = ptOf j_r (c₀ + (b : ℝ) • q.1, q.2) := by
-      dsimp only [pt0, ptOf, cellOf]; rw [zero_add]
+    have hpt0 (q : E n × Ang) : pt0 q = ptOf j_r (c₀ + (b : ℝ) • q.1, q.2) :=
+      congrArg (fun u =>
+        let wq := (stemOf j_r, (R.normal.row (c₀ + (b : ℝ) • q.1), fderiv ℝ R.normal.row (c₀ + (b : ℝ) • q.1)))
+        (wq, (cellOf j_r).sectionPoint wq + u)) (zero_add (LsOf j_r q.2))
     let hx_j : E n × Ang → HessVec n × StrongDual ℝ (E n) := fun q =>
       (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
        ξOf j_r (c₀ + (b : ℝ) • q.1, q.2))
@@ -1083,15 +1123,17 @@ theorem room_subBall_transport_pack_of_trace
         (fun q : E n × Ang =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => ((α0Of j_r + LαOf j_r q.2) • (cellOf j_r).hessian (pt0 q)) rc.1 rc.2),
            (α0Of j_r + LαOf j_r q.2) • (srcOf j_r).chart (1, (cellOf j_r).angle (pt0 q)))) = hx_j :=
-      funext fun q => by dsimp only [hx_j, HOf, ξOf]; rw [hpt0 q]
+      funext fun q => congrArg (fun p =>
+        ((WithLp.toLp 2 (fun rc : Fin n × Fin n => ((α0Of j_r + LαOf j_r q.2) • (cellOf j_r).hessian p) rc.1 rc.2) : HessVec n),
+         (α0Of j_r + LαOf j_r q.2) • (srcOf j_r).chart (1, (cellOf j_r).angle p))) (hpt0 q)
     have hSlowEq2 :
         (fun q : E n × Ang => (cellOf j_r).right (pt0 q)) =
         fun q : E n × Ang => bRightOf j_r (c₀ + (b : ℝ) • q.1, q.2) :=
-      funext fun q => by dsimp only [bRightOf]; rw [hpt0 q]
+      funext fun q => congrArg (cellOf j_r).right (hpt0 q)
     have hSlowEq3 :
         (fun q : E n × Ang => (cellOf j_r).left (pt0 q)) =
         fun q : E n × Ang => lLeftOf j_r (c₀ + (b : ℝ) • q.1, q.2) :=
-      funext fun q => by dsimp only [lLeftOf]; rw [hpt0 q]
+      funext fun q => congrArg (cellOf j_r).left (hpt0 q)
     have hHX_u_j := slow_pack_of_eq hSlowEq1 hSlowEq2 hSlowEq3
       (hCbkSlow (roomOf j_r) (kOf j_r) (zAncOf j_r) (hzAncOf j_r) (stemOf j_r)
         (fun x hx => hTube j_r x (hObigWin hx)) (LsOf j_r) (α0Of j_r) (LαOf j_r)
