@@ -709,7 +709,7 @@ theorem room_subBall_transport_pack_of_trace
         ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
         ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
         let B := U.material site i (q_path a 1 p z) z d cut target window
-        let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
+        let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
         ∃ B_outer : FixedGaussianMaterial site,
           B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
           B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
@@ -753,7 +753,6 @@ theorem room_subBall_transport_pack_of_trace
               (z, (R.packet.original a).offset z +
                 R.packet.samplingRadius •
                   (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
-  classical
   intro μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
   let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
   obtain ⟨opAng, ckAng, hKang, haMem, hΩsubBall, hΩinBody, hKeyEq⟩ :=
@@ -818,7 +817,7 @@ theorem room_subBall_transport_pack_of_trace
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
           let B := U.material site i (q_j 1 p z) z d cut target window
-          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
+          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
             B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
