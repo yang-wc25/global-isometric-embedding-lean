@@ -144,7 +144,8 @@ theorem OriginalRadialRoomTrace.charged_reference_frequency
     {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {a:ℝ}
     {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met
       (nativeRadialLaws (laws (own xm))) (nativeRadialBodies (bodies (own xm))) a xm}
-    (E₀:ReachedGaussianPartition R)
+    (E₀:ReachedGaussianPartition (law := fun i => nativeRadialLaws (laws i))
+      (body := fun i => nativeRadialBodies (bodies i)) R)
     (o:«ι») (z:Model) (seen:z∈site.obs o) (i j:↥E₀.labels) (slot:Fin (R j.val).packet.count)
     (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors (R j.val) true)
     {c₁ c₂:Model} (w:{s:ℝ//0<s}) (small:(w:ℝ)≤1) {t₁ t₂ cut₁ cut₂ δ A:ℝ}
