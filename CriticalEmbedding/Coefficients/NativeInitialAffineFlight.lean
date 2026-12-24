@@ -68,6 +68,7 @@ variable {«D» : NativeInventory 𝓘(ℝ, CriticalEmbedding.E n) M n pos}
 local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
+local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary GlobalEmbedding.Offline GlobalEmbedding.Upgrade Correction.Phase1
 open scoped NNReal ENNReal
@@ -84,7 +85,7 @@ theorem FundedPolarChartCover.initial_gaussian_flight_threshold
     let fee:=1+|rowLow*kernelGainConstant volume κ J+rowHigh*kernelTailConstant volume κ 512|+|rowHigh|
     let motion:=min η (min limit ((1/8)/(1+|K|)))
     ∃ entry>0,entry≤1 ∧ ∀ (blocks:PhysicalTransferBlocks atlas)
-      (centers:«ι»→Model) (width:Scale) (small:(width:ℝ)≤1)
+      (centers:«ι»→Model) (width:Installation.FiniteInstallationFamily.Scale) (small:(width:ℝ)≤1)
       (F₀:M→Target) (μ:ℝ) (state:State),
       PhysicalIterationStandard atlas centers width small blocks.block g F₀ ((width:ℝ)*μ) 0 state →
       (blocks.block 0).ε=blockExponent 0/2048 → state.amplitude≤entry →
@@ -198,7 +199,7 @@ def FundedPolarChartCover.InitialFlightAt
     let fee:=1+|rowLow*kernelGainConstant volume κ J+rowHigh*kernelTailConstant volume κ 512|+|rowHigh|
     let motion:=min η (min limit ((1/8)/(1+|K|)))
     ∀ (blocks:PhysicalTransferBlocks atlas)
-      (centers:«ι»→Model) (width:Scale) (small:(width:ℝ)≤1)
+      (centers:«ι»→Model) (width:Installation.FiniteInstallationFamily.Scale) (small:(width:ℝ)≤1)
       (F₀:M→Target) (μ:ℝ) (state:State),
       PhysicalIterationStandard atlas centers width small blocks.block g F₀ ((width:ℝ)*μ) 0 state →
       (blocks.block 0).ε=blockExponent 0/2048 → state.amplitude≤entry →
@@ -245,7 +246,7 @@ theorem FundedPolarChartCover.initial_affine_flight_purchase
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence in
 theorem first_flight_field_slice {X Y:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] (field:Model→X→L[ℝ]Y) (y:Model) (J:ℕ)
-    (w u t:Scale) (tu:(t:ℝ)≤u) (uw:(u:ℝ)≤w) (C A η:ℝ)
+    (w u t:Installation.FiniteInstallationFamily.Scale) (tu:(t:ℝ)≤u) (uw:(u:ℝ)≤w) (C A η:ℝ)
     (smooth:ContDiffOn ℝ ∞ field (Metric.ball y (4*(u:ℝ))))
     (high:WeightedJetBound (max 1 J) w (Metric.ball y (4*(u:ℝ))) field C)
     (base:‖field y‖≤A) (hη:0<η) (fee:(1+C)*((t:ℝ)/(u:ℝ))≤η) :
@@ -276,7 +277,7 @@ theorem first_flight_spatial_fields
     {X Y Z:Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [CompleteSpace Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     (row:Model→X→L[ℝ]Y) (frame:Model→Y→L[ℝ]Z) (y:Model) (J:ℕ) (order:1≤J)
-    (w u t:Scale) (tu:(t:ℝ)≤u) (uw:(u:ℝ)≤w)
+    (w u t:Installation.FiniteInstallationFamily.Scale) (tu:(t:ℝ)≤u) (uw:(u:ℝ)≤w)
     (moments:∀k:ℕ,((u:ℝ)/(w:ℝ))^(512+k)≤w)
     (r₁ r₂ f₂ A B η frameMotion:ℝ) (hη:0<η) (hFrame:0<frameMotion)
     (sr:ContDiffOn ℝ ∞ row (Metric.ball y (4*(u:ℝ))))
@@ -314,7 +315,7 @@ def FundedPolarChartCover.FirstSpatialBand
     (m₀ J:ℕ) (L₀ a₀ bill low U₀ A B K limit η b Λ entry H maxμ:ℝ) : Prop :=
   ∀ (blocks:PhysicalTransferBlocks atlas) (order:ℕ),
     (blocks.block 0).grade=m₀ → max 1 (J+513)+1≤order →
-    ∀ (centers:«ι»→Model) (width:Scale) (small:(width:ℝ)≤1) (μ:ℝ),0<μ → μ≤maxμ →
+    ∀ (centers:«ι»→Model) (width:Installation.FiniteInstallationFamily.Scale) (small:(width:ℝ)≤1) (μ:ℝ),0<μ → μ≤maxμ →
     ∀ F:M→Target,ContMDiff IM 𝓘(ℝ,Target) ∞ F → ∀ (state:State) (lowCheck:ℝ),
     PhysicalCorrectionOrderAt atlas centers width blocks.block g F μ L₀ a₀ lowCheck 0 order state →
     ‖state.low atlas centers width‖≤low →
@@ -407,8 +408,9 @@ theorem InitialAffineFlightPrices.on_first_band
   have subset:E⊆atlas.observationSet centers width i∩e.target:=
     (Metric.closedBall_subset_closedBall (du.trans (by linarith only [upos] : u≤4*u))).trans obs
   have first:1≤1+|rowLow*kernelGainConstant volume (fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511) J+
-      rowHigh*kernelTailConstant volume (fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511) 512|+|rowHigh|:=by linarith only [abs_nonneg (rowLow*kernelGainConstant volume (fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511) J+
-        rowHigh*kernelTailConstant volume (fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511) 512),abs_nonneg rowHigh]
+      rowHigh*kernelTailConstant volume (fixedSmoothingKernel (volume:Measure Model) 1 zero_lt_one 511) 512|+|rowHigh|:=by
+    exact le_trans (le_add_of_nonneg_right (abs_nonneg _))
+      (le_add_of_nonneg_right (abs_nonneg _))
   have unit:u≤1:=uβ.trans βone
   have dsmall:d≤limit:=calc
     d=(d/u)*u:=by field_simp [upos.ne']
