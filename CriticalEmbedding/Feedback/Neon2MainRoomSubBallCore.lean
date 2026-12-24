@@ -307,7 +307,7 @@ theorem room_subBall_raw_and_cone
       rw [← samplingProbability_integral (R.packet.sheetLaw j), smul_smul, inv_mul_cancel₀ hMjPos.ne', one_smul]
     have hInt1 : Integrable (fun θ₁ => R.normal.primaryIntegrand z (R.packet.mark j z θ₁))
         (samplingProbability (R.packet.sheetLaw j)) := by
-      have hIntOrig := (R.packet.menu z (hOwin hz)).integrable j
+      have hIntOrig := R.packet.integrable z (hOwin hz) j
       exact hIntOrig.smul_measure (ENNReal.inv_ne_top.mpr (hMassBd j).2.2.2)
     have hInt2 : Integrable (fun θ₂ : radialMomentBody arity => colFn j (keyParam j θ₂, z)) μ := by
       have hCont : Continuous (fun θ₂ : radialMomentBody arity => colFn j (keyParam j θ₂, z)) := by
@@ -317,7 +317,7 @@ theorem room_subBall_raw_and_cone
         have hg : ContinuousAt g θ₂ :=
           (hKeyCont j).continuousAt.prodMk continuousAt_const
         change ContinuousAt (colFn j ∘ g) θ₂
-        exact hAt.comp hg
+        exact ContinuousAt.comp_of_eq hAt hg rfl
       exact hCont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     rw [hEqFull]
     exact prob_integral_sub_norm_le (samplingProbability (R.packet.sheetLaw j)) μ hInt1 hInt2 (hColClose j z hz)
@@ -406,7 +406,8 @@ theorem room_subBall_raw_and_cone
       have hComp : ‖iteratedFDeriv ℝ k (pr ∘ R.packet.templateRaw slots₂) z‖ ≤
           ‖iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z‖ := by
         refine ContinuousMultilinearMap.opNorm_le_bound (norm_nonneg _) fun mv => ?_
-        rw [pr.iteratedFDeriv_comp_left hSmT (i := k) le_rfl]
+        rw [ContinuousLinearMap.iteratedFDeriv_comp_left
+          (G := (StrongDual ℝ (StressCoordinateModel n) →L[ℝ] E n)) pr hSmT (i := k) le_rfl]
         let v := iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z mv
         change ‖(v a₀).2.1‖ ≤ _
         exact (norm_fst_le (v a₀).2).trans ((norm_snd_le (v a₀)).trans
