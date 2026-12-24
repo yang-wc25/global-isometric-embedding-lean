@@ -241,11 +241,10 @@ theorem room_sheet_trace_cell_data
   intro Out met eb Stem Raw e_ang hj
   let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
-  rcases hReadings j_p with ⟨change, hch_all⟩
-  have hch_mem := hch_all.1
-  have hch_eq := hch_all.2
-  rcases hfields j_p with ⟨_, hfields_j⟩
-  have hratio_whole := hfields_j.2.2.1
+  let change := (hReadings j_p).choose
+  have hch_mem := (hReadings j_p).choose_spec.1
+  have hch_eq := (hReadings j_p).choose_spec.2
+  have hratio_whole := (hfields j_p).choose_spec.2.2.1
   have hBasisP : P_old.basis = eb := menu.basis_eq
   have hBasisR : R.packet.basis = eb := hratio_whole.2.1.trans hBasisP
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
@@ -254,7 +253,9 @@ theorem room_sheet_trace_cell_data
   have hreg_win := receipt.2.1
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
-  rcases hreg_win j_p with ⟨observer, member, hclose⟩
+  let observer := (hreg_win j_p).choose
+  have member := (hreg_win j_p).choose_spec.choose
+  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let live : book.Address i true := bank.matched l_lab observer member
   let T := cbk.template i true fz.room
   let cell := T.cell fz.center
@@ -439,7 +440,7 @@ theorem room_sheet_trace_cell_data
     let pt₁ := (wx, cell.sectionPoint wx + R.packet.samplingRadius • t₁)
     have hPhysPt : NativePhysicalSampleAt j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
         (src.chart (1, cell.angle pt₁)) (cell.right pt₁) (cell.left pt₁) (cell.hessian pt₁) := by
-      obtain ⟨paid⟩ := receipt.1
+      let paid := Classical.choice receipt.1
       have hinto : x ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hxWin)).2 j_p
       have hBox1 := ((paid.box j_p).2.2 x hinto).1
       have hph := hBox1.2.2.2.2.2.2.2.2.2.2.2.1
