@@ -10,7 +10,6 @@ import CriticalEmbedding.Feedback.Neon2LeftRightPhases
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 1200000
@@ -241,7 +240,7 @@ private theorem enlarged_covers_rim_transfer
     (site : MixedPhysicalSite Reg L n M) (rim : MaterialPhaseCollar site.atlas site.window)
     (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
     (dual : Module.Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Module.Basis BIdx ℝ F₁)
-    (rates : Fin 3 → MixedInverseRates) (budget : MaterialGridKernelCosts) (J : ℕ)
+    (rates : MixedInverseRates) (budget : MaterialGridKernelCosts) (J : ℕ)
     (stage : ℕ) (par : PhysicalFeedbackParameters n stage) (Δ : ℝ)
     (w₀ w₁ d₀ d₁ : Pos) (other : Reg → M → ℝ) (later : Reg → ℝ)
     (U₀ P₀ : MixedPhysicalWeight Reg n M)
@@ -300,7 +299,7 @@ private theorem enlarged_covers_rim_transfer
     let φ_R := fun k : Reg => rimAffineOfMat rim (src₁ (idxClamp hPos₁ (Sum.elim id id k)))
     let tune_R := fun _ : Reg => (d₁ : ℝ) ^ 2
     let live_L := site.withMaterialPhases φ_L tune_L
-    let live_both := site.withMaterialPhases (lrPhase φ_L φ_R) (lrWave tune_L tune_R)
+    let live_both := site.withMaterialPhases (mergeLeftRightPhases φ_L φ_R) (mergeLeftRightWaves tune_L tune_R)
     ∀ {U_tr P_tr : MixedPhysicalWeight Reg n M}
       (cover_tr_0 : MixedPrimaryCover live_L U_tr)
       (cover_tr_1 : MixedPrimaryCover live_both P_tr)
@@ -337,12 +336,12 @@ private theorem enlarged_covers_rim_transfer
     src₀ src₁ d₀ d₁ (blockExponent stage) par.β Δ
     (twoPartitionPhaseRegister src₀ phase₁ other)
     (twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later)
-    (fun a => by simp only [twoPartitionWaveRegister, dif_pos a.isLt])
-    (fun k => by simp only [twoPartitionWaveRegister, dif_pos k.isLt])
+    (fun a => by simp only [twoPartitionWaveRegister, if_pos a.isLt])
+    (fun k => by simp only [twoPartitionWaveRegister, if_pos k.isLt])
     cover_en₀ cover_en₁ hPrim_en₀
     φ_L φ_R tune_L tune_R
-    (fun a => by dsimp only [φ_L]; rw [idxClamp_lt hPos₀ a])
-    (fun k => by dsimp only [φ_R]; rw [idxClamp_lt hPos₁ k])
+    (fun a => by simp only [φ_L, Sum.elim_inl, id_eq, idxClamp_lt hPos₀ a])
+    (fun k => by simp only [φ_R, Sum.elim_inl, id_eq, idxClamp_lt hPos₁ k])
     (fun _ => rfl) (fun _ => rfl)
     cover_tr_0 cover_tr_1 emb₀
     (fun u => (hPrimTr₀ u).trans (hPrim_en₀ (emb₀ u)).symm)
@@ -568,8 +567,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
     room₀ room₁ pick₀ pick₁ slot₀ slot₁ hW2All
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
-  refine Nonempty.elim hMne fun x₀ => ?_
-  have hPos₀ : 0 < U₀.weight.count := by
+  have hPos₀ : 0 < U₀.weight.count := hMne.elim fun x₀ => by
     obtain ⟨y₀, hy₀, _⟩ := E₀.covers x₀
     let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
     obtain ⟨m₀, hm₀⟩ := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
@@ -577,7 +575,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hCardPos : 0 < Fintype.card (E₀.chargedGridIndex R₀ i₀ step₀) := Fintype.card_pos
     have hLayNe : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
     exact @Fintype.card_pos lay₀ _ hLayNe
-  have hPos₁ : 0 < P₀.weight.count := by
+  have hPos₁ : 0 < P₀.weight.count := hMne.elim fun x₀ => by
     obtain ⟨y₁, hy₁, _⟩ := E₁.covers x₀
     let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
     obtain ⟨m₁, hm₁⟩ := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
@@ -681,10 +679,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   refine ⟨hPos₀, hPos₁, src₀, src₁, ?_, ?_, ?_⟩
   · intro u
     refine ⟨(layoutRaw₀.2 u).1, (rows₀ u).2.2.1, hFreq₀ u, ?_⟩
-    dsimp only; rw [idxClamp_lt hPos₀ u]
+    simp only [Sum.elim_inl, id_eq, idxClamp_lt hPos₀ u]
   · intro k
     refine ⟨hSrc₁Std k, (rows₁ k).2.2.1, hFreq₁ k, ?_⟩
-    dsimp only; rw [idxClamp_lt hPos₁ k]
+    simp only [Sum.elim_inl, id_eq, idxClamp_lt hPos₁ k]
   · exact enlarged_covers_rim_transfer (q := q) site rim j₀ dual basis rates budget J stage par Δ
       w₀ w₁ d₀ d₁ other later U₀ P₀ hPos₀ hPos₁ src₀ src₁ phase₁
       (fun a => own₀ (room₀ a).val) (fun k => own₁ (room₁ k).val)
