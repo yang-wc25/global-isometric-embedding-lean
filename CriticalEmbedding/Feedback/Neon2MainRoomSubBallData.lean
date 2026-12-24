@@ -298,12 +298,8 @@ theorem room_sheet_trace_cell_data
     refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hRadPos.le ((norm_nonneg _).trans hMang)) fun p => ?_
     change ‖R.packet.samplingRadius * (nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤ _
     rw [norm_mul, Real.norm_of_nonneg hRadPos.le]
-    have hSndLe : ‖(nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤ ‖pullJ p‖ := by
-      have h1 : ‖(nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤
-          ‖nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)‖ := norm_snd_le _
-      have hEq : ‖nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)‖ = ‖pullJ p‖ :=
-        LinearIsometryEquiv.norm_map _ _
-      exact h1.trans_eq hEq
+    have hSndLe : ‖(nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤ ‖pullJ p‖ :=
+      (norm_le_pi_norm (pullJ p).2 0).trans (le_max_right ‖(pullJ p).1‖ ‖(pullJ p).2‖)
     exact (mul_le_mul_of_nonneg_left (hSndLe.trans (hPullNorm p)) hRadPos.le).trans_eq (mul_assoc _ _ _).symm
   refine ⟨fz.room, fz.center, observer, live.selected, stem, L_s, α₀, L_α, hRadPos, hRadLe, hLsNorm, hLαNorm,
     fun x hxWin => (hclose x (hwindow ▸ hxWin)).le, ?_, ?_⟩
@@ -333,8 +329,10 @@ theorem room_sheet_trace_cell_data
         (nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2 = _
       rw [hPullEq]; ring
     have hαMem : α₀ + L_α p ∈ Icc (1 : ℝ) (1 + R.packet.samplingRadius) := by
-      rw [hαEq]; have hlo := hch.2.1; have hhi := hch.2.2
-      constructor <;> nlinarith [hRadPos]
+      rw [hαEq]
+      have hlo : -(1 / 2 : ℝ) ≤ plane_u.2 := hch.2.1
+      have hhi : plane_u.2 ≤ 1 / 2 := hch.2.2
+      constructor <;> nlinarith only [hRadPos, hlo, hhi]
     refine ⟨t_c, htcMem, hLsEq, hαMem, fun x hxWin => ?_⟩
     have hαPos : 0 < α₀ + L_α p := zero_lt_one.trans_le hαMem.1
     have hmet_x : R.normal.metric x = met := congrFun R.metric_eq x
@@ -415,7 +413,8 @@ theorem room_sheet_trace_cell_data
     have hmet_x : R.normal.metric x = met := congrFun R.metric_eq x
     let α₁ : ℝ := 1 + P_old.samplingRadius * (plane_u.2 + 1 / 2)
     have hα1Pos : 0 < α₁ := by
-      have hlo := hch.2.1; dsimp only [α₁]; nlinarith [P_old.radius_pos]
+      have hlo : -(1 / 2 : ℝ) ≤ plane_u.2 := hch.2.1
+      dsimp only [α₁]; nlinarith only [P_old.radius_pos, hlo]
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ₁.val)) =
         (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
