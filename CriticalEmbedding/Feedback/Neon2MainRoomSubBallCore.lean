@@ -408,11 +408,12 @@ theorem room_subBall_raw_and_cone
         refine ContinuousMultilinearMap.opNorm_le_bound (norm_nonneg _) fun mv => ?_
         rw [ContinuousLinearMap.iteratedFDeriv_comp_left
           (G := (StrongDual ℝ (StressCoordinateModel n) →L[ℝ] E n)) pr hSmT (i := k) le_rfl]
-        let v := iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z mv
+        let D := iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z
+        have boundD := D.le_opNorm mv
+        let v := D mv
         change ‖(v a₀).2.1‖ ≤ _
         exact (norm_fst_le (v a₀).2).trans ((norm_snd_le (v a₀)).trans
-          ((norm_le_pi_norm v a₀).trans (ContinuousMultilinearMap.le_opNorm
-            (iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z) mv)))
+          ((norm_le_pi_norm v a₀).trans boundD))
       exact (mul_le_mul_of_nonneg_left hComp (pow_nonneg w_big.property.le k)).trans
         (hRawJet.2 k hkN z (hOwin hz))
     -- Combine product components via `opNorm_le_bound`
