@@ -296,7 +296,9 @@ theorem OriginalTerminalTemplates.tested_angular_haar_floor_of_gaussian
     _ ≤ sg*(a.jointColumnAtScale (registry:=book) amplitude₀) ((stem,(row,jet)),frame) q₀:=by
       change _≤sg*(∫ t,field t ∂law) q₀
       rw [ContinuousLinearMap.integral_apply integrable,←integral_const_mul]
-      simpa only [integral_const,smul_eq_mul,mul_comm (law.real univ) (weight*r)] using integral
+      rw [integral_const, smul_eq_mul] at integral
+      rw [mul_comm (weight * r) (law.real univ)]
+      exact integral
 
 theorem OriginalTerminalTemplates.tested_haar_floor_of_gaussian
     (positive:∀ v:Vg,v≠0→0<met v v) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
@@ -333,11 +335,8 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
     clm_norm_sub_le_of_dist_le
       ((le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
         (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small))
-  have stressNear:‖q₀-(a.room.val.stress ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) Prod.snd T.null a.mark:Vg)‖≤r:=by
-    rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
-    exact qNear
   have node:=T.haar_box a.center live a.selected stem (move.trans small) row hC jet hD q₀
-    stressNear (1:ℝ) (by simpa only [sub_self,abs_zero] using T.positive.le)
+    qNear (1:ℝ) (by simpa using T.positive.le)
   obtain ⟨_,_,scale,_,opened,regular,_⟩:=T.paid a.center
   apply jointPhysicalHaarColumn_self_price_of_frequency j₀ met eb src cell positive r T.positive
     scale L (compact i l cell.d) μ opened regular onto node.1 frame q₀ T.positive
