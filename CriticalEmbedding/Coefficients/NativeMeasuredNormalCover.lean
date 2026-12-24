@@ -773,7 +773,8 @@ theorem finite_reached_normal_mean_cover
   have covers : (univ : Set M)⊆⋃ x,U x := by
     intro x _
     refine mem_iUnion.mpr ⟨x,?_⟩
-    have hx : x∈(e x).source := (material x) ▸ (e x).map_target (target x)
+    have hx : x∈(e x).source := by
+      exact Eq.mp (congrArg (fun p : M => p ∈ (e x).source) (material x)) ((e x).map_target (target x))
     have here : (e x) x=z₀ x := by
       calc
         (e x) x=(e x) ((e x).symm (z₀ x)) := congrArg (fun m => (e x) m) (material x).symm
