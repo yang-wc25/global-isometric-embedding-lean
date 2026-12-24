@@ -37,7 +37,7 @@ open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.OldRows
 open CriticalEmbedding.Incidence.FundedInventory CriticalEmbedding.Incidence.MasterGroup
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2MainStageA
@@ -54,7 +54,7 @@ so the dummy auxiliary weights `(V₁, Z₁)` can be replaced by `(V₂, Z₂)` 
 def materialGridMeanData_stage0_change_aux
     {n q : ℕ} {κ «ι» M BIdx F : Type*} {S : Type}
     [DecidableEq κ] [Fintype «ι»] [DecidableEq «ι»] [Fintype BIdx] [DecidableEq BIdx]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
     {j : S ≃ₗ[ℝ] SymmetricSquare (E n)}
@@ -120,7 +120,7 @@ theorem stressCoordinateModel_finrank_eq {n : ℕ} (hn : 1 ≤ n) :
 elementary scale, mesh, step-fit, Band-0 admissibility, and sub-ball separation inequalities. -/
 theorem stage_geom_caps
     (n stage dv : ℕ) (c_exp : Pos) (atlasRad r c_sep_max : ℝ)
-    (hRad : 0 < atlasRad) (hr : 0 < r) :
+    (hRad : 0 < atlasRad) (_hr : 0 < r) :
     let par := twoBandStageAPar n stage dv c_exp
     ∃ cap : Pos, (cap : ℝ) < 1 ∧
       ∀ (h : ℝ) (hh : 0 < h), h ≤ (cap : ℝ) →
