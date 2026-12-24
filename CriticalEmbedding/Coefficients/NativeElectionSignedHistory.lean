@@ -176,12 +176,6 @@ section SignedMetricHistory
 
 open Module CriticalEmbedding.SignedPencils.P04
 
-private local instance nativeMark_haar (k : ℕ) :
-    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure := by
-  unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
-  simp only [Measure.volume_eq_prod]
-  infer_instance
-
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre]
   [FiniteDimensional ℝ Fibre] (tensor : Fibre≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
@@ -623,12 +617,16 @@ theorem PreferredMeasuredGaussianProgram.full_rank_metric_program
   obtain ⟨E,V,B',opened,slab,smooth,normalized,comparison,live,old,hold,p,hp,
     regular,rotation,unit,reads,pair,stable,signs,complex,menus⟩ := program
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
+  letI (k : ℕ) : (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure := by
+    unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+    simp only [Measure.volume_eq_prod]
+    infer_instance
   obtain ⟨r,rPos,tol,tolPos,fits,book,allowance,rankBought⟩ :=
     FiniteGaussianChartRooms.original_rank_recovery_and_sampling
       (tensor:=tensor) (names:=names) (spray:=live) (q:=p) (seed:=seed) (fields:=fields)
       basis₀ href imm old regular 1 rawRadius κ jets total geometry hr.le hκ.le chart charts
       chartRooms geom fields.1 rawSmooth hd hflag hsite solve.2.1 metric positive coords
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k))) (fun _ _ k => nativeMark_haar k)
+      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k))) (fun _ _ _ => inferInstance)
       (fun _ _ k => nativeSamplingUnitBall k) (fun _ _ k => nativeSamplingUnitBall_compact k)
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,r,rPos,?_⟩
   intro shapeOrder high
