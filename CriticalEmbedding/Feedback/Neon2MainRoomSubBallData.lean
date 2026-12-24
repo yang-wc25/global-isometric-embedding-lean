@@ -451,12 +451,14 @@ theorem room_sheet_trace_cell_data
     have hFreqEq_r : α • src.chart (1, cell.angle pt) =
         (R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) :=
       (congrArg Prod.fst hGauss_all).symm
-    exact ⟨hGramEq, congrArg gramCross hGramEq, congrArg gramDet hGramEq, hFreqEq_r⟩
+    refine ⟨hGramEq, ?_, ?_, hFreqEq_r⟩
+    · unfold gramCross; rw [hGramEq]
+    · unfold gramDet; rw [hGramEq]
   · -- Part 2: Exact ground-column identity at `α = 1` for every full-sheet `θ₁`!
     intro x hxWin θ₁
     have hch := hch_mem θ₁
     let plane_u := nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₁.val)
-    let t₁ := menu.sourceAngle bank hx stamp kernel frames j_p plane_u.1
+    let t₁ : NativeMarkSource 96 cell.d := menu.sourceAngle bank hx stamp kernel frames j_p plane_u.1
     have ht1Mem : t₁ ∈ nativeSamplingUnitBall cell.d :=
       menu.sourceAngle_maps bank hx stamp kernel frames j_p hch.1
     refine ⟨t₁, ht1Mem, ?_⟩
