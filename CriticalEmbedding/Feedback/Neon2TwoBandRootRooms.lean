@@ -515,7 +515,7 @@ theorem twoBand_root_assemble_partitions
         TwoBandSharedTargetSpec R E₀ stage J par scalar w' fee) ∧
       (∀ hwide : ∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius,
         let R_shrunk := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-          (by positivity) (by linarith only [hwide xm, d₀.property])
+          (mul_pos (by norm_num) d₀.property) (by linarith only [hwide xm, d₀.property])
         ∃ E₀c : ReachedGaussianPartition R_shrunk,
           E₀c.width = (fun x => (R_shrunk x).radius / 2) ∧
           E₀c.PhysicalBumps R_shrunk d₀ ∧
