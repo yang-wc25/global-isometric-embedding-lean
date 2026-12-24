@@ -107,12 +107,16 @@ private lemma radial_eq_of_formula {A G : Type*} {rgp : ℝ → G → G} {α₁ 
     lhs = rgp α₂ rhs := by
   subst hα; subst hx; subst hf; exact h
 
-private lemma physicalPair_eq_of_formula {A B C D : Type*} [SMul ℝ B] [SMul ℝ C]
-    {α₁ α₂ : ℝ} {lhs : (A × B) × C} {f : D → (A × B) × C} {x₁ x₂ : D} {rhs : (A × B) × C}
+private lemma physicalPair_eq_of_formula {T₁ T₂ T₃ T₄ : Type*} [SMul ℝ T₂] [SMul ℝ T₃]
+    {α₁ α₂ : ℝ} {lhs : (T₁ × T₂) × T₃} {f : T₄ → (T₁ × T₂) × T₃} {x₁ x₂ : T₄} {rhs : (T₁ × T₂) × T₃}
     (h : lhs = (((f x₁).1.1, α₁ • (f x₁).1.2), α₁ • (f x₁).2))
     (hα : α₁ = α₂) (hx : x₁ = x₂) (hf : f x₂ = rhs) :
     lhs = ((rhs.1.1, α₂ • rhs.1.2), α₂ • rhs.2) := by
   subst hα; subst hx; subst hf; exact h
+
+private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
+    HEq (s • v) (s • matchingAngularSpace h v) := by
+  cases h; rfl
 
 private def castMarkSourceLIE {a b : ℕ} (hEq : a = b) :
     NativeMarkSource 96 a ≃ₗᵢ[ℝ] NativeMarkSource 96 b :=
@@ -355,17 +359,13 @@ theorem room_sheet_trace_cell_data
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ_u.val)) =
         (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, map_smul, map_smul]; rfl
+      rw [hRadEq, ContinuousLinearEquiv.map_smul, ContinuousLinearEquiv.map_smul]; rfl
     have hα_old : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ_u.val))).2 = α := by
       rw [hshift_eq, ← hRadEq]; dsimp only [α]; rw [hαEq]; ring
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (L_s p) := by
       rw [hLsEq, hRadEq]
-      have hsm : P_old.samplingRadius • t_c =
-          matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
-        dsimp only [t_c, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        rw [map_smul]
-      rw [hsm]; exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+      exact matchingAngularSpace_smul_heq (menu.arity_eq j_p) P_old.samplingRadius plane_u.1
     have hold_eq : (P_old.original j_p).physicalPairAtShift x (P_old.samplingRadius • plane_u.1) =
         fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.pair_eq j_p x hmet_x) hshift_heq
@@ -436,17 +436,13 @@ theorem room_sheet_trace_cell_data
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ₁.val)) =
         (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, map_smul, map_smul]; rfl
+      rw [hRadEq, ContinuousLinearEquiv.map_smul, ContinuousLinearEquiv.map_smul]; rfl
     have hα1_eq : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₁.val))).2 = α₁ := by
       rw [hshift_eq]; dsimp only [α₁]; ring
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (R.packet.samplingRadius • t₁) := by
       rw [hRadEq]
-      have hsm : P_old.samplingRadius • t₁ =
-          matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
-        dsimp only [t₁, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        rw [map_smul]
-      rw [hsm]; exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+      exact matchingAngularSpace_smul_heq (menu.arity_eq j_p) P_old.samplingRadius plane_u.1
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (R.packet.samplingRadius • t₁, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
