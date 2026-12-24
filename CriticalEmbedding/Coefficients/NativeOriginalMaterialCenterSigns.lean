@@ -12,7 +12,7 @@ set_option maxRecDepth 8192
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 280000
 set_option synthInstance.maxSize 4096
-set_option backward.isDefEq.respectTransparency true
+set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
 
 namespace CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
@@ -82,7 +82,7 @@ attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
   MaterialKernelPatch.cotangentReindex
   cubicKernelCoordinatesEquiv materialRawDecode
-  originalPolarRow originalSquare Stress.referenceNormalSprayStressQuadratic
+  originalSquare Stress.referenceNormalSprayStressQuadratic
 variable {«D» raw z m ρ sf θ d ds ε δ C code}
 variable {ord : lo≤hi} {radius : OldLine n → M×ℝ → ℝ} {B : M×ℝ → FourColumnFamily n (ReferenceAmbient n)}
   {μ : (CriticalEmbedding.E n × (ℝ × (Fin (n/20) → EuclideanSpace ℝ (Fin 1)))) → ((M × Icc (0:ℝ) 1) × Torus (n/20))}
@@ -108,8 +108,7 @@ private theorem MaterialKernelPatch.nativeStressAtMark_sign_iff
   let e := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose
   have hspec := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2 (e Q) v sign
   have hsym : e.symm (e Q) = Q := e.symm_apply_apply Q
-  rw [hsym] at hspec
-  exact hspec
+  exact (congrArg (fun q => 0 < sign * kernelForm (MarkForms p) (MarkCmp p hp imm) q v v) hsym).symm.to_iff.trans hspec
 
 attribute [local irreducible] MaterialKernelPatch.nativeStressAtMark
 
@@ -123,21 +122,19 @@ theorem MaterialKernelPatch.original_moving_ordinary_center_values
   have f₀ : θ (c,0) = 0 := hθ.1.self_of_nhds
   have hAt := hθ.2.self_of_nhds
   refine Exists.elim hAt fun h hx => ?_
-  have hξ : ξ + (θ (c,0) : Cov) = ξ := by
-    rw [f₀, Submodule.coe_zero, add_zero]
+  have hξ : ξ + (θ (c,0) : Cov) = ξ :=
+    (congrArg (fun z : piv.read.ker => ξ + (z : Cov)) f₀).trans (by rw [Submodule.coe_zero, add_zero])
   have hQ : P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
-      ((Enc c hc imm).symm ((Enc c hc imm) σ)) = σ := by
-    rw [(Enc c hc imm).symm_apply_apply, P.varyingStressEquiv_self]
-  have h1 : piv.read ξ = 1 := by
-    have ht := hx.2.2.1
-    rwa [hξ] at ht
+      ((Enc c hc imm).symm ((Enc c hc imm) σ)) = σ :=
+    (congrArg (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm) ((Enc c hc imm).symm_apply_apply σ)).trans
+      (P.varyingStressEquiv_self b c.1 c.2 hc imm σ)
+  have h1 : piv.read ξ = 1 :=
+    (congrArg piv.read hξ).symm.trans hx.2.2.1
   have h2 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
-      ((MarkTensor c hc imm) σ).val := by
-    have ht : 0 < sign * originalSquare (I := IM) (μ c.2).1.1
-        ((MarkCot c h) (ξ + (θ (c,0) : Cov)))
-        ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
-          ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val := hx.2.2.2.2
-    rwa [hξ, hQ] at ht
+      ((MarkTensor c hc imm) σ).val :=
+    Eq.mp (congrArg (fun p : Cov × (MarkCmp c h imm).ker =>
+      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) p.1) ((MarkTensor c h imm) p.2).val)
+      (Prod.ext hξ hQ)) hx.2.2.2.2
   exact ⟨h1, h2⟩
 
 /-- Preserve the strict signed inequality for the actual stress represented
@@ -166,13 +163,22 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
           ((MarkTensor p hp imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm
             ((Enc c hc imm).symm σ'))).val := by
     let Q := P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((Enc c hc imm).symm σ')
-    rw [coefficientPair_apply, (read p.1 p.2 hp v).2]
-    exact P.nativeStressAtMark_sign_iff b p hp imm Q v sign
-  have inside : proj x∈P.rawSource := by rwa [hproj]
+    have hpair : coefficientPair (MarkCmp c hc imm).ker (A p v v) σ' =
+        kernelForm (MarkForms p) (MarkCmp p hp imm) Q v v :=
+      (coefficientPair_apply (MarkCmp c hc imm).ker (A p v v) σ').trans
+        ((read p.1 p.2 hp v).2 v ((Enc c hc imm).symm σ'))
+    exact (congrArg (fun r : ℝ => 0 < sign * r) hpair).to_iff.trans
+      (P.nativeStressAtMark_sign_iff b p hp imm Q v sign)
+  have inside : proj x∈P.rawSource :=
+    Eq.mpr (congrArg (fun p : ChartParam => p∈P.rawSource) hproj) hc
   have atX : 0<score x := by
-    change 0<sign*coefficientPair (MarkCmp c hc imm).ker (A (proj x) (ξ x) (ξ x)) (σ x)
-    rw [hproj]
-    exact (spec c hc _ _).mpr (by simpa only [P.varyingStressEquiv_self] using positive)
+    have hpos : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x))
+        ((MarkTensor c hc imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 hc imm ((Enc c hc imm).symm (σ x)))).val :=
+      Eq.mpr (congrArg (fun q => 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x)) ((MarkTensor c hc imm) q).val)
+        (P.varyingStressEquiv_self b c.1 c.2 hc imm ((Enc c hc imm).symm (σ x)))) positive
+    have hscore : score x = sign * coefficientPair (MarkCmp c hc imm).ker (A c (ξ x) (ξ x)) (σ x) :=
+      congrArg (fun p : ChartParam => sign * coefficientPair (MarkCmp c hc imm).ker (A p (ξ x) (ξ x)) (σ x)) hproj
+    exact Eq.mpr (congrArg (fun r : ℝ => 0 < r) hscore) ((spec c hc (ξ x) (σ x)).mpr hpos)
   have op := (sA.continuousOn.continuousAt (P.raw_submersion.1.mem_nhds inside)).comp sproj
   have sc : ContinuousAt score x :=
     continuousAt_const.mul ((((coefficientPair (MarkCmp c hc imm).ker).continuous.continuousAt).comp
