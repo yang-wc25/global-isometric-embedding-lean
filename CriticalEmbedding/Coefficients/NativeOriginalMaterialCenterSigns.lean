@@ -9,8 +9,8 @@ set_option cleanup.letToHave false
 set_option profiler true
 set_option profiler.threshold 500
 set_option maxRecDepth 8192
-set_option maxHeartbeats 800000
-set_option synthInstance.maxHeartbeats 280000
+set_option maxHeartbeats 250000
+set_option synthInstance.maxHeartbeats 100000
 set_option synthInstance.maxSize 4096
 set_option backward.isDefEq.respectTransparency false
 set_option linter.unusedSectionVars false
@@ -48,7 +48,6 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
@@ -78,6 +77,58 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
+private theorem continuousAt_finset_sum_real {V ι : Type*} [TopologicalSpace V] {x : V}
+    (s : Finset ι) (g : ι → V → ℝ) (hg : ∀ i ∈ s, ContinuousAt (g i) x) :
+    ContinuousAt (fun y => ∑ i ∈ s, g i y) x := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa only [Finset.sum_empty] using continuousAt_const
+  | insert a s ha ih =>
+      have h1 : ContinuousAt (g a) x := hg a (Finset.mem_insert_self a s)
+      have h2 : ContinuousAt (fun y => ∑ i ∈ s, g i y) x :=
+        ih fun i hi => hg i (Finset.mem_insert_of_mem hi)
+      simpa only [Finset.sum_insert ha] using h1.add h2
+
+private theorem bilin_eval_basis_sum {X : Type*} [AddCommGroup X] [Module ℝ X] {d : ℕ}
+    (β : Module.Basis (Fin d) ℝ X) (BF : LinearMap.BilinForm ℝ X) (v : X) :
+    ∑ i, ∑ j, β.coord i v * β.coord j v * BF (β i) (β j) = BF v v := by
+  have hv : ∑ i, β.coord i v • β i = v := by
+    simpa only [Module.Basis.coord_apply] using β.sum_repr v
+  calc ∑ i, ∑ j, β.coord i v * β.coord j v * BF (β i) (β j)
+      = ∑ i, β.coord i v * BF (β i) (∑ j, β.coord j v • β j) := by
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [map_sum, Finset.mul_sum]
+          refine Finset.sum_congr rfl fun j _ => ?_
+          rw [map_smul, smul_eq_mul, mul_assoc]
+    _ = BF (∑ i, β.coord i v • β i) (∑ j, β.coord j v • β j) := by
+          rw [map_sum, LinearMap.sum_apply]
+          refine Finset.sum_congr rfl fun i _ => ?_
+          rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
+    _ = BF v v := by rw [hv]
+
+private theorem scalar_quad_continuousAt {V Z X Y : Type*}
+    [TopologicalSpace V] [TopologicalSpace Z]
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    {d k : ℕ} (β : Module.Basis (Fin d) ℝ X) (cγ : Fin k → Y →ₗ[ℝ] ℝ)
+    {U : Set Z} (hU : IsOpen U) (F : Z → Fin d → Fin d → Fin k → ℝ)
+    (hF : ∀ i j r, ContinuousOn (fun w => F w i j r) U)
+    (proj : V → Z) (ξ : V → X) (σ : V → Y) (x : V)
+    (hx : proj x ∈ U) (sproj : ContinuousAt proj x) (sξ : ContinuousAt ξ x) (sσ : ContinuousAt σ x)
+    (sign : ℝ) :
+    ContinuousAt (fun y => sign * ∑ r, cγ r (σ y) *
+      ∑ i, ∑ j, β.coord i (ξ y) * β.coord j (ξ y) * F (proj y) i j r) x := by
+  have hβ : ∀ i, ContinuousAt (fun y => β.coord i (ξ y)) x := fun i =>
+    ((β.coord i).continuous_of_finiteDimensional.continuousAt).comp sξ
+  have hγ : ∀ r, ContinuousAt (fun y => cγ r (σ y)) x := fun r =>
+    ((cγ r).continuous_of_finiteDimensional.continuousAt).comp sσ
+  have hF_cont : ∀ i j r, ContinuousAt (fun y => F (proj y) i j r) x := fun i j r =>
+    ((hF i j r).continuousAt (hU.mem_nhds hx)).comp sproj
+  exact continuousAt_const.mul (continuousAt_finset_sum_real Finset.univ _ fun r _ =>
+    (hγ r).mul (continuousAt_finset_sum_real Finset.univ _ fun i _ =>
+      continuousAt_finset_sum_real Finset.univ _ fun j _ =>
+        ((hβ i).mul (hβ j)).mul (hF_cont i j r)))
+
 section PatchCenterSigns
 attribute [local irreducible] MaterialKernelPatch.cubicCompression
   MaterialKernelPatch.cubicOperator MaterialKernelPatch.varyingStressEquiv
@@ -104,12 +155,12 @@ local notation "Sig" c:arg h:arg im:arg => CubicKernelCoordinates (MarkCmp c h i
 private theorem MaterialKernelPatch.nativeStressAtMark_sign_iff
     (p : ChartParam) (hp : p∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (Q : (MarkCmp p hp imm).ker) (v : Cov) (sign : ℝ) :
-    0<sign*kernelForm (MarkForms p) (MarkCmp p hp imm) Q v v ↔
+    0<sign*Q.val.val v v ↔
       0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v) ((MarkTensor p hp imm) Q).val := by
   let e := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose
   have hspec := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2 (e Q) v sign
   have hsym : e.symm (e Q) = Q := e.symm_apply_apply Q
-  exact (congrArg (fun q => 0 < sign * kernelForm (MarkForms p) (MarkCmp p hp imm) q v v) hsym).symm.to_iff.trans hspec
+  exact (congrArg (fun q => 0 < sign * q.val.val v v) hsym).symm.to_iff.trans hspec
 
 attribute [local irreducible] MaterialKernelPatch.nativeStressAtMark
 
@@ -165,39 +216,65 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
       let Q := P.varyingStressEquiv b c.1 c.2 hc (proj y).1 (proj y).2 h imm ((Enc c hc imm).symm (σ y))
       0<sign*originalSquare (I := IM) (μ (proj y).2).1.1 ((MarkCot (proj y) h) (ξ y))
         ((MarkTensor (proj y) h imm) Q).val := by
-  have hdir := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
-  refine Exists.elim hdir fun A hA => ?_
-  have sA := hA.1
-  have read := hA.2.2.1
-  let score (y : V) := sign*coefficientPair (MarkCmp c hc imm).ker (A (proj y) (ξ y) (ξ y)) (σ y)
+  let C₀ := MarkCmp c hc imm
+  let β := normedFinBasis Cov
+  let γ := normedKerFinBasis (MarkForms c) C₀
+  have hdir := P.fixed_value_direction_eval_scalar b width spray c.1 c.2 hc imm hf hflag hsite
+    (fun i => β i) (fun r => γ r)
+  refine Exists.elim hdir fun F hF => ?_
+  have hF_sm := hF.1
+  have hF_read := hF.2.1
+  let cγ (r : Fin _) : Sig c hc imm →ₗ[ℝ] ℝ := (γ.coord r).comp (Enc c hc imm).symm.toLinearMap
+  let score (y : V) : ℝ :=
+    sign * ∑ r, cγ r (σ y) *
+      ∑ i, ∑ j, β.coord i (ξ y) * β.coord j (ξ y) * F (proj y) i j r
+  have hval (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (σ' : Sig c hc imm) :
+      (∑ r, cγ r σ' *
+        ∑ i, ∑ j, β.coord i v * β.coord j v * F p i j r) =
+      (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((Enc c hc imm).symm σ')).val.val v v := by
+    have hbil (r : Fin _) :
+        ∑ i, ∑ j, β.coord i v * β.coord j v * F p i j r =
+          (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm (γ r)).val.val v v := by
+      have h1 : ∑ i, ∑ j, β.coord i v * β.coord j v * F p i j r =
+          ∑ i, ∑ j, β.coord i v * β.coord j v *
+            (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm (γ r)).val.val (β i) (β j) :=
+        Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
+          congrArg (fun t => β.coord i v * β.coord j v * t) (hF_read p.1 p.2 hp i j r)
+      exact h1.trans (bilin_eval_basis_sum β
+        (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm (γ r)).val.val v)
+    have hsum :
+        ∑ r, cγ r σ' *
+          ∑ i, ∑ j, β.coord i v * β.coord j v * F p i j r =
+        ∑ r, γ.coord r ((Enc c hc imm).symm σ') *
+          (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm (γ r)).val.val v v :=
+      Finset.sum_congr rfl fun r _ => congrArg _ (hbil r)
+    exact hsum.trans (P.varyingStressEquiv_eval_repr b c.1 c.2 hc p.1 p.2 hp imm γ v v ((Enc c hc imm).symm σ')).symm
   have spec (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (σ' : Sig c hc imm) :
-      0<sign*coefficientPair (MarkCmp c hc imm).ker (A p v v) σ' ↔
-        0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v)
-          ((MarkTensor p hp imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm
-            ((Enc c hc imm).symm σ'))).val := by
+      0 < sign * (∑ r, cγ r σ' *
+        ∑ i, ∑ j, β.coord i v * β.coord j v * F p i j r) ↔
+      0 < sign * originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v)
+        ((MarkTensor p hp imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm
+          ((Enc c hc imm).symm σ'))).val := by
     let Q := P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((Enc c hc imm).symm σ')
-    have hpair : coefficientPair (MarkCmp c hc imm).ker (A p v v) σ' =
-        kernelForm (MarkForms p) (MarkCmp p hp imm) Q v v :=
-      (coefficientPair_apply (MarkCmp c hc imm).ker (A p v v) σ').trans
-        ((read p.1 p.2 hp v).2 v ((Enc c hc imm).symm σ'))
-    exact (congrArg (fun r : ℝ => 0 < sign * r) hpair).to_iff.trans
+    exact (congrArg (fun r : ℝ => 0 < sign * r) (hval p hp v σ')).to_iff.trans
       (P.nativeStressAtMark_sign_iff b p hp imm Q v sign)
   have inside : proj x∈P.rawSource :=
     Eq.mpr (congrArg (fun p : ChartParam => p∈P.rawSource) hproj) hc
-  have atX : 0<score x := by
+  have atX : 0 < score x := by
     have hpos : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x))
         ((MarkTensor c hc imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 hc imm ((Enc c hc imm).symm (σ x)))).val :=
       Eq.mpr (congrArg (fun q => 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x)) ((MarkTensor c hc imm) q).val)
         (P.varyingStressEquiv_self b c.1 c.2 hc imm ((Enc c hc imm).symm (σ x)))) positive
-    have hscore : score x = sign * coefficientPair (MarkCmp c hc imm).ker (A c (ξ x) (ξ x)) (σ x) :=
-      congrArg (fun p : ChartParam => sign * coefficientPair (MarkCmp c hc imm).ker (A p (ξ x) (ξ x)) (σ x)) hproj
+    have hscore : score x = sign * (∑ r, cγ r (σ x) *
+        ∑ i, ∑ j, β.coord i (ξ x) * β.coord j (ξ x) * F c i j r) :=
+      congrArg (fun p : ChartParam => sign * (∑ r, cγ r (σ x) *
+        ∑ i, ∑ j, β.coord i (ξ x) * β.coord j (ξ x) * F p i j r)) hproj
     exact Eq.mpr (congrArg (fun r : ℝ => 0 < r) hscore) ((spec c hc (ξ x) (σ x)).mpr hpos)
-  have op := (sA.continuousOn.continuousAt (P.raw_submersion.1.mem_nhds inside)).comp sproj
   have sc : ContinuousAt score x :=
-    continuousAt_const.mul ((((coefficientPair (MarkCmp c hc imm).ker).continuous.continuousAt).comp
-      ((op.clm_apply sξ).clm_apply sξ)).clm_apply sσ)
-  filter_upwards [sproj.eventually (P.raw_submersion.1.mem_nhds inside),sc.eventually (Ioi_mem_nhds atX)] with y hp pos
-  exact ⟨hp,(spec _ hp _ _).mp pos⟩
+    scalar_quad_continuousAt β cγ P.raw_submersion.1 F
+      (fun i j r => (hF_sm i j r).continuousOn) proj ξ σ x inside sproj sξ sσ sign
+  filter_upwards [sproj.eventually (P.raw_submersion.1.mem_nhds inside), sc.eventually (Ioi_mem_nhds atX)] with y hp pos
+  exact ⟨hp, (spec _ hp _ _).mp pos⟩
 
 end PatchCenterSigns
 
