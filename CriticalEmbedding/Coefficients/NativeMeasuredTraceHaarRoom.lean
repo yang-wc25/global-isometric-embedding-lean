@@ -230,8 +230,8 @@ local notation "jet₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg =>
 
 theorem OriginalTerminalTemplates.whole_haar_floor (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (mass:∀ i l k,0<laws i l k (bodies i l k)) (strength₁ upper:ℝ) (hs:0<strength₁) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ γ>0,book.WholeHaarFloor δ₁ strength₁ upper γ := by
@@ -258,8 +258,8 @@ theorem OriginalTerminalTemplates.whole_haar_floor (hr:0<r)
 
 theorem OriginalTerminalTemplates.joint_haar_floor (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (mass:∀ i l k,0<laws i l k (bodies i l k)) (strength₁ upper:ℝ) (hs:0<strength₁) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ γ>0,book.JointHaarFloor δ₁ strength₁ upper γ := by
@@ -524,7 +524,7 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
     clm_norm_sub_le_of_dist_le
       ((le_max_right (_root_.Dist.dist row (a.nominalJetPair book).1)
         (_root_.Dist.dist jet (a.nominalJetPair book).2)).trans («near».trans small))
-  have stressNear:‖q₀-(a.room.val.stress (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) Prod.snd T.null a.mark:Vg)‖≤r:=by
+  have stressNear:‖q₀-(a.room.val.stress ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) Prod.snd T.null a.mark:Vg)‖≤r:=by
     rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
     exact qNear
   have node:=T.haar_box a.center live a.selected stem (move.trans small) row hC jet hD q₀
@@ -541,8 +541,8 @@ theorem OriginalTerminalTemplates.positive_column_ratio_of_gaussian
 
 theorem OriginalTerminalTemplates.whole_gaussian_prices_before_scale (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (compact:∀ i l k,IsCompact (bodies i l k)) (upper:ℝ) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ λ>0,∃ value>0,book.GaussianBounds δ₁ upper λ value ∧
       ∀ J,∃ price>0,book.GaussianJets δ₁ upper J price := by
@@ -609,8 +609,8 @@ theorem OriginalTerminalTemplates.tested_floor_at_original_radius {δ₁ upper g
 
 theorem OriginalTerminalTemplates.whole_uniform_angular_haar_jets (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (upper:ℝ) :
     ∃ δ₁>0,δ₁≤r ∧ ∀ J:ℕ,∃ price>0,∀ scale∈Icc 0 r,
@@ -642,8 +642,8 @@ theorem OriginalTerminalTemplates.whole_uniform_angular_haar_jets (hr:0<r)
 
 theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (mass:∀ i l k,0<laws i l k (bodies i l k)) (upper:ℝ) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ M₀>0,(∀ strength₁:ℝ,0<strength₁ → ∃ γ>0,book.AngularHaarBounds δ₁ strength₁ upper M₀ γ) ∧
@@ -692,8 +692,8 @@ theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
 
 theorem OriginalTerminalTemplates.whole_haar_bounds_before_scale (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (mass:∀ i l k,0<laws i l k (bodies i l k)) (strength₁ upper:ℝ) (hs:0<strength₁) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ M₀>0,∃ γ>0,book.AngularHaarBounds δ₁ strength₁ upper M₀ γ ∧

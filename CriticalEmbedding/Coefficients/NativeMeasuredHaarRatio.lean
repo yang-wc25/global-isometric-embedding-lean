@@ -188,7 +188,7 @@ theorem OriginalTerminalTemplates.Address.gaussian_guard_domain {side:Bool} (a:b
     obtain ⟨row,jet⟩:=max_lt_iff.mp pair
     have owns:=gate live a.selected w.1 move.le w.2.1
       (clm_norm_sub_le_of_dist_le row.le) w.2.2 (clm_norm_sub_le_of_dist_le jet.le)
-    have atStress:‖a.mark.2-(a.room.val.stress (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) Prod.snd T.null a.mark:Vg)‖≤r:=by
+    have atStress:‖a.mark.2-(a.room.val.stress ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) Prod.snd T.null a.mark:Vg)‖≤r:=by
       rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
     exact (owns a.mark.2 atStress (if side then 1 else -1)

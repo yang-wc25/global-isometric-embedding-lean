@@ -196,8 +196,8 @@ def OriginalTerminalTemplates.WholeHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (pri
 
 theorem OriginalTerminalTemplates.whole_haar_prices (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (framePrice:ℝ) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ M₀>0,book.WholeHaarPrice δ₁ framePrice 0 M₀ ∧
@@ -232,8 +232,8 @@ theorem OriginalTerminalTemplates.whole_haar_prices (hr:0<r)
 
 theorem OriginalTerminalTemplates.joint_haar_prices (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn ((pJet i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (framePrice:ℝ) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ M₀>0,book.JointHaarPrice δ₁ framePrice 0 M₀ ∧
