@@ -39,13 +39,16 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
 open Set Function Filter Module Manifold IsManifold MeasureTheory Metric Matrix
-open GlobalEmbedding.Paper GlobalEmbedding.Offline
+open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators Classical ContDiff Topology NNReal
 
 namespace CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
@@ -57,7 +60,8 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Incidence.OldRows
 open CriticalEmbedding.Incidence.FundedInventory
-open CriticalEmbedding.Incidence.MasterGroup
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
+open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients
@@ -75,7 +79,15 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 
 section ConditioningTraceBridge
 
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+
 universe uM uL
+
+private theorem forall_of_equiv_apply {α β : Type*} (e : α ≃ β) {P : β → Prop}
+    (h : ∀ a : α, P (e a)) (b : β) : P b := by
+  have h1 := h (e.symm b)
+  rw [e.apply_symm_apply] at h1
+  exact h1
 
 private lemma heq_apply_eq {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} (hk : k₁ = k₂)
     {f₁ : α k₁ → β} {f₂ : α k₂ → β} (hf : HEq f₁ f₂)
@@ -217,7 +229,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, _, hwindow, _, _, hfields⟩ := trace
   subst hnormal
   have hcP : c ∈ P_old.window := hwindow ▸ hc
-  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  revert j_r θ_r hsep
+  refine forall_of_equiv_apply labels fun j_p => ?_
+  intro θ_r hsep
   obtain ⟨read, _, _, hratio_whole, _⟩ := hfields j_p
   let draw := read.symm θ_r
   let key_ang := nativeRadialAngularKey _ draw
@@ -392,22 +406,22 @@ theorem localPhaseExtension_eqOn_rim_affine
     (site : MixedPhysicalSite Reg L n M)
     (rim : MaterialPhaseCollar site.atlas site.window)
     (o : L) (c : E n) (ξ : StrongDual ℝ (E n)) (w : Pos)
-    (D : LocalMaterialPhase n M) (ext : MaterialPhaseExtension D)
-    (hChart : D.chart = site.chart o)
-    (hPhase : D.phase = GaussianPrimary.phase ξ c)
-    (hBallBody : Metric.closedBall c ((w : ℝ) / 2) ⊆ D.body)
+    (P_loc : LocalMaterialPhase n M) (ext : MaterialPhaseExtension P_loc)
+    (hChart : P_loc.chart = site.chart o)
+    (hPhase : P_loc.phase = GaussianPrimary.phase ξ c)
+    (hBallBody : Metric.closedBall c ((w : ℝ) / 2) ⊆ P_loc.body)
     (hBallWin : (site.chart o).symm '' Metric.closedBall c ((w : ℝ) / 2) ⊆ site.window o) :
     Set.EqOn ext.phase
       (rim.affine site.center site.scale o ξ (-(ξ c))).phase
       ((site.chart o).symm '' Metric.closedBall c ((w : ℝ) / 2)) := by
   rintro _ ⟨z, hz, rfl⟩
-  have hzD : z ∈ D.body := hBallBody hz
+  have hzD : z ∈ P_loc.body := hBallBody hz
   have hzTgt : z ∈ (site.chart o).target := by
     rw [← hChart]
-    exact D.inChart (D.bodyIn hzD)
+    exact P_loc.inChart (P_loc.bodyIn hzD)
   have h1 : ext.phase ((site.chart o).symm z) = ξ z + (-(ξ c)) := by
     have hA := ext.agrees (ext.bodyIn hzD)
-    change ext.phase (D.chart.symm z) = D.phase z at hA
+    change ext.phase (P_loc.chart.symm z) = P_loc.phase z at hA
     rw [hChart, hPhase] at hA
     rw [hA]
     change ξ (z - c) = ξ z + (-(ξ c))
