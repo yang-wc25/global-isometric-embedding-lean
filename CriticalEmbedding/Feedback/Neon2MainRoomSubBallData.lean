@@ -135,6 +135,20 @@ private lemma markHessianForm_smul_im {n : ℕ} (α : ℝ) (H : Matrix (Fin n) (
   simp [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, map_smul, Finset.mul_sum,
     smul_eq_mul, mul_left_comm, mul_assoc, mul_comm]
 
+private lemma congr₂_of_eq {T₁ T₂ T₃ : Type*} (f : T₁ → T₂ → T₃) {a₁ a₂ : T₁} {b₁ b₂ : T₂}
+    (ha : a₁ = a₂) (hb : b₁ = b₂) : f a₁ b₁ = f a₂ b₂ := by
+  subst ha; subst hb; rfl
+
+private lemma ground_lhs_congr {n : ℕ} {V_H V_g : Type*} [NormedAddCommGroup V_g]
+    (massFn : V_H → ℝ)
+    {s₁ s₂ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n)}
+    {ξ₁ ξ₂ : StrongDual ℝ (E n)}
+    {H₁ H₂ : V_H} {v0₁ v0₂ v1₁ v1₂ : V_g}
+    (hs : s₁ = s₂) (hξ : ξ₁ = ξ₂) (hH : H₁ = H₂) (hv0 : v0₁ = v0₂) (hv1 : v1₁ = v1₂) :
+    (massFn H₁ * (1 / 2 : ℝ) * (‖v0₁‖ ^ 2 + ‖v1₁‖ ^ 2)) • mixedStressCovector s₁ ξ₁ ξ₁ =
+      (massFn H₂ * (1 / 2 : ℝ) * (‖v0₂‖ ^ 2 + ‖v1₂‖ ^ 2)) • mixedStressCovector s₂ ξ₂ ξ₂ := by
+  subst hs; subst hξ; subst hH; subst hv0; subst hv1; rfl
+
 private def castMarkSourceLIE {a b : ℕ} (hEq : a = b) :
     NativeMarkSource 96 a ≃ₗᵢ[ℝ] NativeMarkSource 96 b :=
   hEq ▸ LinearIsometryEquiv.refl ℝ (NativeMarkSource 96 a)
@@ -420,8 +434,9 @@ theorem room_sheet_trace_cell_data
             (R.normal.row x) (fderiv ℝ R.normal.row x)
             ((R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
             ((R.packet.original (labels j_p)).angular.right (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
-            ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) := by
-      rw [hH_r, hCellScale, hPairR_eq]
+            ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) :=
+      congr₂_of_eq (fun H P => twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H) P.1))
+        hH_r.symm (hCellScale.trans hPairR_eq.symm)
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
@@ -434,9 +449,7 @@ theorem room_sheet_trace_cell_data
     have hFreqEq_r : α • src.chart (1, cell.angle pt) =
         (R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) :=
       (congrArg Prod.fst hGauss_all).symm
-    refine ⟨hGramEq, ?_, ?_, hFreqEq_r⟩
-    · unfold gramCross; rw [hGramEq]
-    · unfold gramDet; rw [hGramEq]
+    exact ⟨hGramEq, congrArg gramCross hGramEq, congrArg gramDet hGramEq, hFreqEq_r⟩
   · -- Part 2: Exact ground-column identity at `α = 1` for every full-sheet `θ₁`!
     intro x hxWin θ₁
     have hch := hch_mem θ₁
@@ -505,12 +518,7 @@ theorem room_sheet_trace_cell_data
             (‖radialGroundGain n α₁ • jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 0)‖ ^ 2 +
              ‖radialGroundGain n α₁ • jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 1)‖ ^ 2)) •
           mixedStressCovector j₀ (α₁ • src.chart (1, cell.angle pt₁)) (α₁ • src.chart (1, cell.angle pt₁)) := by
-      change (nativeGaussianMass _ * (1 / 2 : ℝ) *
-        (‖(R.packet.original (labels j_p)).angular.realGround 0 _‖ ^ 2 +
-         ‖(R.packet.original (labels j_p)).angular.realGround 1 _‖ ^ 2)) •
-        mixedStressCovector R.normal.stress _ _ = _
-      rw [hStressEq, hFreqEq, hImEq, hGv0Eq, hGv1Eq, hImSmul]
-      rfl
+      exact ground_lhs_congr nativeGaussianMass hStressEq hFreqEq (hImEq.trans hImSmul) hGv0Eq hGv1Eq
     rw [hLHS, rawGroundColumn_radial_invariance j₀ (cell.hessian pt₁) hPhysPt.2.2.1 hPhysPt.2.2.2.2.1
       (src.chart (1, cell.angle pt₁)) _ _ hα1Pos]
     simp only [one_smul, rawGroundColumn, jointPhysicalGround]
