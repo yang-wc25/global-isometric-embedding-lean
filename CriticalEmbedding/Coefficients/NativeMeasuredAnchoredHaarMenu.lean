@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarMenuData
+
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarRegisteredPair
 import CriticalEmbedding.Coefficients.NativeInitialAffineFlight
 
@@ -380,105 +382,6 @@ local notation "anchorHost" l₁:arg => (l₁.1.val.core ×ˢ orthogonalOutputAc
 local notation "fixedMark" l₁:arg => (anchors.frozen l₁).haarMark (registry:=book) (N:=N)
 local notation "fixedSheet" l₁:arg => (anchors.frozen l₁).haarSheet (registry:=book)
 local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registry:=book)
-
-structure OriginalTerminalTemplates.Anchors.HaarMenu (P:MaterialHaarRoom (laws i) (bodies i) N y)
-    (angularScale : ℝ := r) where
-  active : Finset earlyLabel
-  index : Fin P.count ≃ active
-  order_eq : HEq index (Fintype.equivFin active).symm
-  selected : ∀ l,l∈active ↔ ∃ v∈(N.row y).ker,unitOn v ∧ validLabel l v
-  hits : ∀ v∈(N.row y).ker,unitOn v → ∃ j,validLabel (index j).val v
-  radius : P.samplingRadius=angularScale
-  scale_le : angularScale≤r
-  basis_eq : P.basis=eb
-  sheet_eq : ∀ j,P.sheet j=fixedSheet (index j).val
-  arity_eq : ∀ j,P.arity j=fixedArity (index j).val
-  mark_eq : ∀ j,HEq (P.mark j) ((anchors.frozen (index j).val).haarMarkAtScale (registry:=book) (N:=N) angularScale)
-  gaussian_eq : ∀ j z,N.metric z=met →
-    let fz:=anchors.frozen (index j).val
-    HEq ((P.original j).gaussianParameters z)
-      (fun shift:NativeMarkSource 96 (fixedArity (index j).val)=>
-        fz.gaussianRaw book (shift,frozen_mean_host N (fz.mark,fz.action) z))
-  ratio_eq : ∀ j z,N.metric z=met →
-    let fz:=anchors.frozen (index j).val
-    HEq ((P.original j).ratioAtShift z) (fz.sheetRatioAtShift (registry:=book) (N:=N) z)
-  pair_eq : ∀ j z,N.metric z=met →
-    let fz:=anchors.frozen (index j).val
-    HEq ((P.original j).physicalPairAtShift z) (fz.physicalPairAtShift (registry:=book) (N:=N) z)
-  column_eq : ∀ j z,(N.primaryColumn z (P.sheetLaw j) (P.mark j z))=
-    N.primaryColumn z
-      (compactMaterialHaar (bodies i (fixedSheet (index j).val) (fixedArity (index j).val))
-        (laws i (fixedSheet (index j).val) (fixedArity (index j).val)))
-      (((anchors.frozen (index j).val).haarMarkAtScale (registry:=book) (N:=N) angularScale) z)
-  coordinates_norm : ∀ u,‖P.coordinates.symm u‖=‖u‖
-  center_projection : P.graph.coordinates=(N.row y).ker.orthogonalProjectionOnto
-  inclusion_bound : ∀ z∈P.window,‖P.graph.inclusion z‖≤2
-
-/-- Each active label retains a physical member of its original cell window.
-The frozen and actual actions have their original, distinct roles. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.live_action
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) :
-    let l:=(menu.index j).val
-    ∃ z:anchorHost l,∃ member:z∈(anchorFam l).window l.2,
-      ((anchors.matched l z member).readsFrame book frames) ∧
-      z.val.2=((anchors.matched l z member).registeredAction book frames).toContinuousLinearEquiv.toContinuousLinearMap ∧
-      _root_.Dist.dist (anchors.frozen l).action z.val.2<δ₁ := by
-  intro l
-  obtain ⟨v,_,_,live,member,physical,_⟩:=(menu.selected l).mp (menu.index j).property
-  have same:=(anchors.matched l live member).action_eq_registered book frames physical.1
-  have moved:=(anchorFam l).stem_near l.2 live member
-  refine ⟨live,member,physical.1,same,?_⟩
-  exact (le_max_right (_root_.Dist.dist (anchors.frozen l).mark live.val.1)
-    (_root_.Dist.dist (anchors.frozen l).action live.val.2)).trans_lt
-    (moved.trans (by linarith only [δpos] : δ₁/3<δ₁))
-
-/-- The inequalities defining precisely this first purchased support.
-A later ball may be used when it actually fits the forcing domain, the
-kernel graph and every stored cell radius. -/
-structure OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (demand:Model→StrongDual ℝ Vg) where
-  forcingDomain : Set Model
-  open_forcing : IsOpen forcingDomain
-  center : y∈forcingDomain
-  forcing_eq : EqOn N.forcing demand forcingDomain
-  direction : Fin P.count→Vg
-  radius : Fin P.count→ℝ
-  box : ∀ j,(anchors.frozen (menu.index j).val).Box book N y (direction j) (radius j)
-  window_eq : P.window=(forcingDomain∩P.graph.domain)∩⋂ j:Fin P.count,Metric.ball y (radius j)
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.contains_iff
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
-    {demand:Model→StrongDual ℝ Vg}
-    (paid:menu.WindowReceipt anchors hx stamp kernel frames demand) (B:Set Model) :
-    B⊆P.window ↔ B⊆paid.forcingDomain ∧ B⊆P.graph.domain ∧ ∀ j,B⊆Metric.ball y (paid.radius j) := by
-  rw [paid.window_eq]
-  constructor
-  · intro fit
-    exact ⟨fun z hz=>(fit hz).1.1,fun z hz=>(fit hz).1.2,fun j z hz=>mem_iInter.mp (fit hz).2 j⟩
-  · rintro ⟨force,graph,cells⟩ z hz
-    exact ⟨⟨force hz,graph hz⟩,mem_iInter.mpr fun j=>cells j hz⟩
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.closedBall
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}
-    {demand:Model→StrongDual ℝ Vg}
-    (paid:menu.WindowReceipt anchors hx stamp kernel frames demand) (t:ℝ)
-    (force:Metric.closedBall y t⊆paid.forcingDomain) (graph:Metric.closedBall y t⊆P.graph.domain)
-    (cells:∀ j,t<paid.radius j) :
-    Metric.closedBall y t⊆P.window :=
-  (paid.contains_iff anchors hx stamp kernel frames _).mpr
-    ⟨force,graph,fun j z hz=>(Metric.mem_closedBall.mp hz).trans_lt (cells j)⟩
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.count_le
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) : P.count≤Fintype.card earlyLabel := by
-  classical
-  calc
-    P.count = Fintype.card (Fin P.count) := (Fintype.card_fin _).symm
-    _ = Fintype.card menu.active := Fintype.card_congr menu.index
-    _ = menu.active.card := Fintype.card_coe _
-    _ ≤ Fintype.card earlyLabel := Finset.card_le_univ _
 
 theorem OriginalTerminalTemplates.Anchors.material_haar_room_covering_at_scale
     (metricPos:∀ v:Vg,v≠0→0<met v v) (stressEq:N.stress=j₀)

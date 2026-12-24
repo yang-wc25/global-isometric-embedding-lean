@@ -682,20 +682,6 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow
     ‖N.frame z‖<upper → ‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖<rawCost →
     (∀ j,‖P.vector z j-P.vector y j‖<γ) → z∈domain
 
-
-/-- Each frozen sheet has a fixed live address whose full nominal
-pair controls the material row on the entire purchased window. -/
-def OriginalTerminalTemplates.Anchors.HaarMenu.RegisteredRawWindow
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) : Prop :=
-  ∀ j:Fin P.count,let l:anchors.Label i true:=(menu.index j).val
-    let frozen:=anchors.frozen l
-    ∃ observer:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,
-      ∃ member:observer∈(anchors.family i true l.1).window l.2,
-        let live:=anchors.matched l observer member
-        ∀ z∈P.window,_root_.Dist.dist (frozen_mean_jet N (frozen.mark,frozen.action) z)
-            ((live.mark,live.action),live.nominalJetPair book)<r
-
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.registered_raw_window
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
     {menu:anchors.HaarMenu hx stamp kernel frames P angularScale}

@@ -1145,41 +1145,6 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.joint_column
   rw [P.menu_column z hz,menu.column_eq j z]
   exact ((anchors.frozen (menu.index j).val).jointColumn_at (registry:=book) (N:=N) z stress metric).symm
 
-
-def matchingAngularSpace {l k:ℕ} (equal:l=k) :
-    NativeMarkSource 96 l ≃ₗᵢ[ℝ] NativeMarkSource 96 k := by
-  cases equal
-  exact LinearIsometryEquiv.refl ℝ _
-
-theorem matchingAngularSpace_heq {l k:ℕ} (equal:l=k) (θ:NativeMarkSource 96 l) :
-    HEq θ (matchingAngularSpace equal θ) := by
-  cases equal
-  rfl
-
-/-- The coordinate map for a selected sheet changes only the dependent
-angular arity. It preserves the norm and introduces no new angle or measure. -/
-def OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) :
-    NativeMarkSource 96 (P.arity j)≃ₗᵢ[ℝ]
-      NativeMarkSource 96 ((anchors.frozen (menu.index j).val).haarArity (registry:=book)) :=
-  matchingAngularSpace (menu.arity_eq j)
-
-theorem matchingAngularSpace_mem {H:Type*} (body:H→∀ k,Set (NativeMarkSource 96 k))
-    {i₁ i₂:H} {k₁ k₂:ℕ} (sheet:i₁=i₂) (arity:k₁=k₂) {θ:NativeMarkSource 96 k₁}
-    (member:θ∈body i₁ k₁) : matchingAngularSpace arity θ∈body i₂ k₂ := by
-  cases sheet
-  cases arity
-  exact member
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle_maps
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) :
-    let fz:=anchors.frozen (menu.index j).val
-    MapsTo (menu.sourceAngle anchors hx stamp kernel frames j) (bodies i (P.sheet j) (P.arity j))
-      (bodies i (fz.haarSheet (registry:=book)) (fz.haarArity (registry:=book))) :=
-  fun _ member=>matchingAngularSpace_mem (bodies i) (menu.sheet_eq j) (menu.arity_eq j) member
-
 open MeasureTheory Endpoint in
 theorem matchingRadialSheet {H:Type*}
     (body:H→∀k,Set (NativeMarkSource 96 k)) (law:H→∀k,Measure (NativeMarkSource 96 k))
