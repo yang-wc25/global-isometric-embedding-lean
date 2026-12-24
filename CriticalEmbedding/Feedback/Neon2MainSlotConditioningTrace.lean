@@ -39,8 +39,8 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
@@ -280,21 +280,18 @@ theorem slotConditioning_of_originalRadialRoomTrace
         (R.packet.original j_r).frequency (c, (R.packet.original j_r).offset c + R.packet.samplingRadius • θ_r.val) ∧
       ‖(P_α.original j_slot).frequency (c, (P_α.original j_slot).offset c + P_α.samplingRadius • t.val)‖ ≤ freq ∧
       ‖(P_α.original j_slot).angular.right (c, (P_α.original j_slot).offset c + P_α.samplingRadius • t.val)‖ ≤ Bβ := by
+  intro Host laws bodies
   let book := twoPartitionHalfRadius cbk hr
   let met := registeredStressCoordinateMetric n
   let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-  let Host := nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-    (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
-    (originalCutoffBody atlas chart i)
-  let laws : Host → ∀ k, Measure (NativeMarkSource 96 k) := fun _ k => volume
-  let bodies : Host → ∀ k, Set (NativeMarkSource 96 k) := fun _ k => nativeSamplingUnitBall k
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, _, hwindow, _, _, hfields⟩ := trace
   subst hnormal
   have hcP : c ∈ P_old.window := hwindow ▸ hc
   revert j_r θ_r hsep
   refine forall_of_equiv_apply labels fun j_p => ?_
   intro θ_r hsep
-  refine Exists.elim (hfields j_p) fun read hread => ?_
+  let read := (hfields j_p).choose
+  have hread := (hfields j_p).choose_spec
   have hratio_whole := hread.2.2.1
   let draw := read.symm θ_r
   let key_ang := nativeRadialAngularKey _ draw
@@ -318,8 +315,10 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hreg_win := receipt.2.1
   let l : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l
-  refine Exists.elim (hreg_win j_p) fun observer hobs_ex =>
-    Exists.elim hobs_ex fun member hclose => ?_
+  let observer := (hreg_win j_p).choose
+  have hobs_ex := (hreg_win j_p).choose_spec
+  let member := hobs_ex.choose
+  have hclose := hobs_ex.choose_spec
   let live : book.Address i true := bank.matched l observer member
   have hbox := paid.box j_p
   have hinto : P_old.window ⊆ Metric.ball y (paid.radius j_p) := by
