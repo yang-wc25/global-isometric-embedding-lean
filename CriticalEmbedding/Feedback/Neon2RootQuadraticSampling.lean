@@ -121,7 +121,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
           (live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code (f := refF)
             (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) B')
           (p : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ),
-          p ∈ Metric.ball 0 1 ∧
+          p ∈ Metric.ball (0 : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ) 1 ∧
           OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds (1 : ℝ) C code ε
             (materialPulseInterval 4).2.1.le (fun _ _ => (1 : ℝ)) B' immRef p ∧
           SignedSolvedAt «D» raw z m ρ θ d ds (1 : ℝ) C code ε ∧
@@ -192,9 +192,9 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
   obtain ⟨seed, weight, weak, fields, rad, _hrad, hpos, «D», _, C, _, _,
     old, _, bank₀, _, _, w, t, _, _, fiber⟩ := preferredMat
   let f₀ : «D».Inputs → M → ℝ := fun _ _ => 0
-  let raw : «D».Inputs → M → ℝ := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+  let raw : «D».Inputs → M → ℝ := Continuation.affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
   let rawSmooth : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (raw j) :=
-    fun j => contMDiff_const.add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
+    fun j => contMDiff_const.add (Incidence.finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
   obtain ⟨ρ, _, sf, _, θ, _, sw, _, prog, _, _, K, O, d, ds, η, sites, copies, χ,
     hχ, hlayer, _, code, _, _, hpick⟩ := fiber
   obtain ⟨z, m, _, hcand, _, _, _, _, floor, _, hnext⟩ :=
