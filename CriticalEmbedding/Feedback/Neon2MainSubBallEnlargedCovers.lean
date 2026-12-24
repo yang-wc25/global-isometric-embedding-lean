@@ -232,7 +232,11 @@ abbrev rimLiveBoth {n : ℕ} {M : Type uM} {L : Type uL}
     (mergeLeftRightPhases (rimPhaseLeft rim hPos₀ src₀) (rimPhaseLeft rim hPos₁ src₁))
     (mergeLeftRightWaves (fun _ => (d₀ : ℝ) ^ 2) (fun _ => (d₁ : ℝ) ^ 2))
 
-set_option backward.isDefEq.respectTransparency true in
+attribute [local irreducible]
+  twoPartitionWideBand1Phase twoPartitionPhaseRegister fourierCellPrimaryPalette
+  physicalLatticeSite rimAffineOfMat mergeLeftRightPhases mergeLeftRightWaves
+  ReachedGaussianPartition.chargedGridPrimary
+
 /-- **Enlarged W2 Covers + Totalized `rim.affine` Registers + One-Call Carrier Transfer**:
 Given elected sub-ball nodes `(node₀, node₁)` and positive weights `(wt₀, wt₁)` (zero `cbk`!):
 1. Builds dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)` via
@@ -625,13 +629,15 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have h1 := (rows₀ u).2.2.1
     have hEq := equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl
     exact h1.trans (congrArg (fun q : lay₀ =>
-      physicalLatticeSite (step₀ : ℝ) (index₀ q.1.1 q.1.2).2.val) hEq)
+      physicalLatticeSite (step₀ : ℝ) ((Fintype.equivFin (ReachedGaussianPartition.chargedGridIndex (H := H₀)
+        (owner := own₀) (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ q.1.1 step₀)).symm q.1.2).2.val) hEq)
   have hCenter₁ (k : Fin P₀.weight.count) :
       (src₁ k).center = physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val := by
     have h1 := (rows₁ k).2.2.1
     have hEq := equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl
     exact h1.trans (congrArg (fun q : lay₁ =>
-      physicalLatticeSite (step₁ : ℝ) (index₁ q.1.1 q.1.2).2.val) hEq)
+      physicalLatticeSite (step₁ : ℝ) ((Fintype.equivFin (ReachedGaussianPartition.chargedGridIndex (H := H₁)
+        (owner := own₁) (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ q.1.1 step₁)).symm q.1.2).2.val) hEq)
   have hRawSrc₀ (u : Fin U₀.weight.count) : rawCov₀.source u = own₀ (room₀ u).val := by
     have h1 := (rows₀ u).1
     have hEq := equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl
@@ -665,18 +671,11 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   apply Exists.elim hEn₀
   intro cover_en₀ hEn₀S
-  have layout_en₀ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₀) (owner := own₀)
-      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ cover_en₀ src₀
-      (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
-        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ := by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.1
-  have hSmall_en₀ : ∀ a, cover_en₀.body a ⊆ closedBall (src₀ a).center cutRad₀ := fun a => by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.2.1 a
-  have hSrc_en₀ : ∀ a, cover_en₀.source a = rawCov₀.source a := fun a => by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.2.2.1 a
+  have layout_en₀ := hEn₀S.1
+  have hSmall_en₀ := hEn₀S.2.1
+  have hSrc_en₀ := hEn₀S.2.2.1
   have hPrim_en₀ := hEn₀S.2.2.2.1
-  have hExtra_en₀ : ∀ a, extraBody₀ a ⊆ cover_en₀.body a := fun a => by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.2.2.2.2 a
+  have hExtra_en₀ := hEn₀S.2.2.2.2
   have hEn₁ :=
     enlarge_chargedBufferedCover_for_transport (Hh := H₁) (site := site) (installed := instW2) (owner := own₁)
       (laws := constRadialLaw H₁) (bodies := constRadialBody H₁)
@@ -689,18 +688,11 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   apply Exists.elim hEn₁
   intro cover_en₁ hEn₁S
-  have layout_en₁ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₁) (owner := own₁)
-      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ cover_en₁ src₁
-      (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
-        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ := by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.1
-  have hSmall_en₁ : ∀ k, cover_en₁.body k ⊆ closedBall (src₁ k).center cutRad₁ := fun k => by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.2.1 k
-  have hSrc_en₁ : ∀ k, cover_en₁.source k = rawCov₁.source k := fun k => by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.2.2.1 k
+  have layout_en₁ := hEn₁S.1
+  have hSmall_en₁ := hEn₁S.2.1
+  have hSrc_en₁ := hEn₁S.2.2.1
   have hPrim_en₁ := hEn₁S.2.2.2.1
-  have hExtra_en₁ : ∀ k, extraBody₁ k ⊆ cover_en₁.body k := fun k => by
-    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.2.2.2.2 k
+  have hExtra_en₁ := hEn₁S.2.2.2.2
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
@@ -731,7 +723,16 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∈ (R₀ (room₀ u).val).active :=
       ((E₀.buffer (room₀ u).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ _).mp (pick₀ u).2.property)
-    exact (h1.trans hPhaseAt).trans (room_gaussian_menu_frequency_eq (Hh := H₀) (owner := own₀)
+    have h2 :
+        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₀) (owner := own₀)
+          (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀
+          ((Fintype.equivFin lay₀).symm u)).2.2 =
+        (((ReachedGaussianPartition.gaussian (H := H₀) (owner := own₀)
+          (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 (room₀ u)).menu (pick₀ u).1).mark
+          (radialMomentCommonRead (R₀ (room₀ u).val).packet.sheet (R₀ (room₀ u).val).packet.arity
+            (arity₀ (room₀ u)) (shape₀ (room₀ u)) (node₀ ⟨room₀ u, pick₀ u⟩ (slot₀ u)))
+          ((d₀ : ℝ), physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val)).frequency := rfl
+    exact ((h1.trans hPhaseAt).trans h2).trans (room_gaussian_menu_frequency_eq (Hh := H₀) (owner := own₀)
       (laws := constRadialLaw H₀) (bodies := constRadialBody H₀) R₀ E₀ 0 (room₀ u) (pick₀ u).1 _ (d₀ : ℝ) hAct)
   have hFreq₁ (k : Fin P₀.weight.count) :
       (src₁ k).frequency =
@@ -757,7 +758,16 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val ∈ (R₁ (room₁ k).val).active :=
       ((E₁.buffer (room₁ k).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ _).mp (pick₁ k).2.property)
-    exact (h1.trans hPhaseAt).trans (room_gaussian_menu_frequency_eq (Hh := H₁) (owner := own₁)
+    have h2 :
+        (ReachedGaussianPartition.chargedGridPhaseAt (H := H₁) (owner := own₁)
+          (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁
+          ((Fintype.equivFin lay₁).symm k)).2.2 =
+        (((ReachedGaussianPartition.gaussian (H := H₁) (owner := own₁)
+          (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 (room₁ k)).menu (pick₁ k).1).mark
+          (radialMomentCommonRead (R₁ (room₁ k).val).packet.sheet (R₁ (room₁ k).val).packet.arity
+            (arity₁ (room₁ k)) (shape₁ (room₁ k)) (node₁ ⟨room₁ k, pick₁ k⟩ (slot₁ k)))
+          ((d₁ : ℝ), physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val)).frequency := rfl
+    exact ((h1.trans hPhaseAt).trans h2).trans (room_gaussian_menu_frequency_eq (Hh := H₁) (owner := own₁)
       (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ 0 (room₁ k) (pick₁ k).1 _ (d₁ : ℝ) hAct)
   refine ⟨hPos₀, hPos₁, src₀, src₁, ?_, ?_, ?_⟩
   · intro u
@@ -785,14 +795,16 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (fun u => (hPrimTr₀ u).trans (hPrim_en₀ (emb₀ u)).symm)
       (fun u => by
         have hSrcEq : cover_tr_0.source u = cover_en₀.source (emb₀ u) := by
-          rw [hSrcTr₀ u, hSrc_en₀ (emb₀ u), hRawSrc₀ (emb₀ u)]
+          rw [hSrcTr₀ u, hSrc_en₀ (emb₀ u), finCongr_apply, Fin.cast_refl]
+          exact (hRawSrc₀ (emb₀ u)).symm
         rw [hSrcEq]
         exact Set.image_mono ((hBodyTr₀ u).trans (hExtra_en₀ (emb₀ u))))
       emb₁
       (fun v => (hPrimTr₁ v).trans (hPrim_en₁ (emb₁ v)).symm)
       (fun v => by
         have hSrcEq : cover_tr_1.source v = cover_en₁.source (emb₁ v) := by
-          rw [hSrcTr₁ v, hSrc_en₁ (emb₁ v), hRawSrc₁ (emb₁ v)]
+          rw [hSrcTr₁ v, hSrc_en₁ (emb₁ v), finCongr_apply, Fin.cast_refl]
+          exact (hRawSrc₁ (emb₁ v)).symm
         rw [hSrcEq]
         exact Set.image_mono ((hBodyTr₁ v).trans (hExtra_en₁ (emb₁ v))))
       o (O_cell o idx) (c_cell o idx) r_cell hrCell hW2Cell.1 hW2Cell.2
