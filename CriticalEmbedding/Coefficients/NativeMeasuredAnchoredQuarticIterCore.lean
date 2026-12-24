@@ -972,7 +972,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_from_prepaid_b
                     Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
                   P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit:ℝ) := by
   classical
-  obtain ⟨readers,M₀,hM,value,floorAt,haar,«λ»,hλ,gaussianValue,hg,gauss,gaussJets⟩:=cash
+  obtain ⟨readers,M₀,hM,value,floorAt,haar,«λ»,hlam,gaussianValue,hg,gauss,gaussJets⟩:=cash
   obtain ⟨physical,hphys,floor,γ,hγ,coord⟩:=floorAt strength (lt_of_lt_of_le zero_lt_one hs)
   obtain ⟨K₀,hK₀,R₀⟩:=readers 0
   obtain ⟨K₁,hK₁,R₁⟩:=readers 1
@@ -998,7 +998,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_from_prepaid_b
           have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
             mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
           exact ⟨physical, hphys, floor, γ, hγ, coord, M₀, hM, value, K₀, hK₀, K₁, hK₁,
-            price, hp, first, «λ», hλ, gaussianValue, hg, gauss, scalar, hSc.1, angularCap, hCap.1,
+            price, hp, first, «λ», hlam, gaussianValue, hg, gauss, scalar, hSc.1, angularCap, hCap.1,
             η, hη, fit, (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt hOsc.2.1,
             Kfast, hFast.1, by
               intro stage m₁ returns J

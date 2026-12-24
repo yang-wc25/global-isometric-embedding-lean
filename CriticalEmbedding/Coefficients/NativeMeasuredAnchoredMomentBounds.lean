@@ -503,7 +503,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
     standard highOrder lowPaid enoughOrder exp used i native e β σ Fn Din pair Fbar w₀ V w frame
     f₀ f₁ base strength₁ moved actual field normals y hy xm hx atChart atPoint nodes old fast «near»
     par exponent physicalBand exponentLe t source
-  obtain ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hpJ,hλ,hamp,hjoint,hcap⟩:=quote.numbers
+  obtain ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hpJ,hlam,hamp,hjoint,hcap⟩:=quote.numbers
   have atMostOne:state.amplitude≤1:=used.trans entryOne
   obtain ⟨angleRange,angleFloor,angleValue,firstJet,topJet⟩:=paid state.amplitude state.positive atMostOne
   have hWin :=
