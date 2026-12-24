@@ -407,7 +407,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_and_coefficien
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
     (allOrders:∀ J:ℕ,∃ fee>0,book.WholeHaarPrice δ₁ 3 J fee)
-    (λ gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 λ gaussianValue)
+    («λ» gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 «λ» gaussianValue)
     (orderPrice:∀ J:ℕ,∃ fee>0,book.GaussianJets δ₁ 3 J fee) (keepFloor:Bool:=false) :
     ∃ scalar:ℝ,0<scalar ∧ ∃ angularCap>0,∃ osc>0,(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*osc<γ/2 ∧
     ∃ Kfast>0,∀ (stage m₁:ℕ) (K δread tol η b:ℝ), 0<η → η≤osc → 0<b → η+tol≤δread → δread≤δ₁/2 → δread≤ρ₁ →
@@ -494,7 +494,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_and_coefficien
                 W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
                 (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow) ∧
-                P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue ∧
+                P.PolynomialGaussianBounds P.samplingRadius «λ» gaussianValue ∧
                 (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                   P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*jointFee*
                     (1+((J:ℝ)+1)*max (r*max angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
@@ -575,13 +575,13 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_and_coefficien
                                           (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
                                           (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
                                           anchors hx a charts (centers i) atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw
-                                        have damping:P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue:=by
+                                        have damping:P.PolynomialGaussianBounds P.samplingRadius «λ» gaussianValue:=by
                                           rw [menu.radius]
                                           exact menu.reached_gaussian_bounds (width:=width) (pulseWidth:=pulseWidth)
                                             (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
                                             (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
                                             anchors hx a charts (centers i) atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw
-                                            W equals metN λ gaussianValue gaussian
+                                            W equals metN «λ» gaussianValue gaussian
                                         refine ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
                                           signed,(fun v hv Z obs=>(raw v hv Z obs).1),damping,?_,?_⟩
                                         · intro v fit smallV Z obs
@@ -642,7 +642,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_scalar_and_rows (
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
     (allOrders:∀ J:ℕ,∃ fee>0,MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 J fee amp))
-    (λ gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 λ gaussianValue)
+    («λ» gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 «λ» gaussianValue)
     (orderPrice:∀ J:ℕ,∃ fee>0,book.GaussianJets δ₁ 3 J fee) 
     (material:anchors.AllStageMaterialLaw
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2) scalar) :
@@ -733,7 +733,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_scalar_and_rows (
                 MaterialEstimateWithRows keepRows (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow)
                   (PurchasedNormalRowBounds N met J W.domain t R K) ∧
-                P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue ∧
+                P.PolynomialGaussianBounds P.samplingRadius «λ» gaussianValue ∧
                 (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                   P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*jointFee*
                     (1+((J:ℝ)+1)*max (r*max angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
@@ -812,12 +812,12 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_scalar_and_rows (
                                         (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
                                         (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
                                         anchors hx a charts (centers i) atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw
-                                      have damping:P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue:=by
+                                      have damping:P.PolynomialGaussianBounds P.samplingRadius «λ» gaussianValue:=by
                                         have allScales:=menu.reached_gaussian_bounds (width:=width) (pulseWidth:=pulseWidth)
                                           (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
                                           (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
                                           anchors hx a charts (centers i) atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw
-                                          W equals metN λ gaussianValue gaussian
+                                          W equals metN «λ» gaussianValue gaussian
                                         intro z hz j a ha θ d
                                         exact allScales z hz j a ⟨ha.1,ha.2.trans (menu.radius.le.trans menu.scale_le)⟩ θ d
                                       refine ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
@@ -879,7 +879,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
     (allOrders:∀ J:ℕ,∃ fee>0,MaterialAngularScales sampleAll r (fun amp=>book.WholeHaarPrice δ₁ 3 J fee amp))
-    (λ gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 λ gaussianValue)
+    («λ» gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 «λ» gaussianValue)
     (orderPrice:∀ J:ℕ,∃ fee>0,book.GaussianJets δ₁ 3 J fee) 
     (material:anchors.AllStageMaterialLaw
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2) scalar) :
@@ -969,7 +969,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar_
                 W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
                 (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow) ∧
-                P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue ∧
+                P.PolynomialGaussianBounds P.samplingRadius «λ» gaussianValue ∧
                 (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                   P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*jointFee*
                     (1+((J:ℝ)+1)*max (r*max angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
@@ -1020,7 +1020,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar 
       weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
     (allOrders:∀ J:ℕ,∃ fee>0,book.WholeHaarPrice δ₁ 3 J fee)
-    (λ gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 λ gaussianValue)
+    («λ» gaussianValue:ℝ) (gaussian:book.GaussianBounds δ₁ 3 «λ» gaussianValue)
     (orderPrice:∀ J:ℕ,∃ fee>0,book.GaussianJets δ₁ 3 J fee) 
     (material:anchors.AllStageMaterialLaw
       (max M₀ (max (‖met.symm.toContinuousLinearMap‖*K₀) 1)+1) (γ/2) scalar) :
@@ -1109,7 +1109,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar 
                 W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
                 (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow) ∧
-                P.PolynomialGaussianBounds P.samplingRadius λ gaussianValue ∧
+                P.PolynomialGaussianBounds P.samplingRadius «λ» gaussianValue ∧
                 (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                   P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*jointFee*
                     (1+((J:ℝ)+1)*max (r*max angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
@@ -1128,7 +1128,7 @@ theorem OriginalTerminalTemplates.Anchors.material_stages_with_purchased_scalar 
     (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
     charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass
     physical γ M₀ K₀ K₁ price ρ₁ scalar hγ hM hK hp weakSource floor value one coordinate zeroJet
-    firstJet allOrders λ gaussianValue gaussian orderPrice material
+    firstJet allOrders «λ» gaussianValue gaussian orderPrice material
 
 end FirstAnchoredMenu
 end FundedMeanColumns

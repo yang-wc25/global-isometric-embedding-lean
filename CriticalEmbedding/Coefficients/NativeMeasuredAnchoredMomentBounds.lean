@@ -485,7 +485,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
                 MaterialEstimateWithRows keepRows (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow)
                   (PurchasedNormalRowBounds N met J W.domain t R quote.K) ∧
-                P.PolynomialGaussianBounds P.samplingRadius quote.λ quote.gaussianValue ∧
+                P.PolynomialGaussianBounds P.samplingRadius quote.«λ» quote.gaussianValue ∧
                 (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                   P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*quote.jointFee*
                     (1+((J:ℝ)+1)*max (r*max quote.angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
@@ -576,12 +576,12 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
                 have reader:FullMeanReaderJetPrice met (J+513) quote.K (N.row z):=(prices z (inside hz)).2.2
                 exact ⟨reader.1,fun k hk=>reader.2.1 k (by omega),reader.2.2.1,
                   fun k hk=>reader.2.2.2 k (by omega)⟩
-              have damping:P.PolynomialGaussianBounds P.samplingRadius quote.λ quote.gaussianValue:=by
+              have damping:P.PolynomialGaussianBounds P.samplingRadius quote.«λ» quote.gaussianValue:=by
                 have bounds:=menu.reached_gaussian_bounds (width:=width) (pulseWidth:=pulseWidth)
                   (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
                   (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
                   anchors hx a charts (centers i) atChart atPoint solve hs rangeχ marked imm rad geom rot hd hsf hds hw
-                  W equals metN quote.λ quote.gaussianValue quote.gaussian
+                  W equals metN quote.«λ» quote.gaussianValue quote.gaussian
                 intro z hz j t ht θ d
                 exact bounds z hz j t ⟨ht.1,ht.2.trans (menu.radius.le.trans menu.scale_le)⟩ θ d
               refine ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
@@ -716,7 +716,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale (chart
                 W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
                 (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow) ∧
-                P.PolynomialGaussianBounds P.samplingRadius quote.λ quote.gaussianValue ∧
+                P.PolynomialGaussianBounds P.samplingRadius quote.«λ» quote.gaussianValue ∧
                 (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                   P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*quote.jointFee*
                     (1+((J:ℝ)+1)*max (r*max quote.angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
@@ -839,7 +839,7 @@ theorem OriginalTerminalTemplates.Anchors.first_weak_material_at_sampled_exponen
                 W.domain=P.window ∧ (∀ z,∀ hz:z∈W.domain,(P.menu z (W.subset hz)).Signed) ∧
                 (∀ (bslow:{t:ℝ // 0<t}), (bslow:ℝ)≤2*t → ∀ Z⊆W.domain,
                   WeightedJetBound J bslow Z (P.templateRaw (menu.slots anchors hx _ _ _)) slow) ∧
-                P.PolynomialGaussianBounds P.samplingRadius quote.λ quote.gaussianValue ∧
+                P.PolynomialGaussianBounds P.samplingRadius quote.«λ» quote.gaussianValue ∧
                 (∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
                   P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*quote.jointFee*
                     (1+((J:ℝ)+1)*max (r*max quote.angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J)) ∧
