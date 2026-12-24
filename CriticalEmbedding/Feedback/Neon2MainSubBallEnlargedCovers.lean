@@ -404,7 +404,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hNe : Nonempty (E₀.chargedGridIndex R₀ i₀ step₀) := ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
     have hCardPos : 0 < Fintype.card (E₀.chargedGridIndex R₀ i₀ step₀) := Fintype.card_pos
     have hLayNe : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
-    exact Fintype.card_pos
+    exact @Fintype.card_pos lay₀ _ hLayNe
   have hPos₁ : 0 < P₀.weight.count := by
     obtain ⟨y₁, hy₁, _⟩ := E₁.covers x₀
     let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
@@ -412,18 +412,28 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hNe : Nonempty (E₁.chargedGridIndex R₁ i₁ step₁) := ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
     have hCardPos : 0 < Fintype.card (E₁.chargedGridIndex R₁ i₁ step₁) := Fintype.card_pos
     have hLayNe : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
-    exact Fintype.card_pos
+    exact @Fintype.card_pos lay₁ _ hLayNe
   -- 2. Construct dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)`
   have hRaw₀ :=
     E₀.charged_sitewise_native_velocities_with_center_radius R₀ 0 0 0 sheets₀ slots₀ 0 par
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
-  rcases hRaw₀ with ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩
+  let rawCov₀ := hRaw₀.choose
+  have hSrcEx₀ := hRaw₀.choose_spec.2.2
+  let src₀ := hSrcEx₀.choose
+  have layoutRaw₀ := hSrcEx₀.choose_spec.1
+  have smallBody₀ := hSrcEx₀.choose_spec.2.1
+  have rows₀ := hSrcEx₀.choose_spec.2.2
   have hRaw₁ :=
     E₁.charged_sitewise_native_velocities_with_center_radius R₁ 0 0 0 sheets₁ slots₁ 0 par
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
-  rcases hRaw₁ with ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩
+  let rawCov₁ := hRaw₁.choose
+  have hSrcEx₁ := hRaw₁.choose_spec.2.2
+  let src₁ := hSrcEx₁.choose
+  have layoutRaw₁ := hSrcEx₁.choose_spec.1
+  have smallBody₁ := hSrcEx₁.choose_spec.2.1
+  have rows₁ := hSrcEx₁.choose_spec.2.2
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
   let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
   let phaseW2 := twoPartitionPhaseRegister src₀ phase₁ other
@@ -443,7 +453,12 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  rcases hEn₀ with ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩
+  let cover_en₀ := hEn₀.choose
+  have layout_en₀ := hEn₀.choose_spec.1
+  have hSmall_en₀ := hEn₀.choose_spec.2.1
+  have hSrc_en₀ := hEn₀.choose_spec.2.2.1
+  have hPrim_en₀ := hEn₀.choose_spec.2.2.2.1
+  have hExtra_en₀ := hEn₀.choose_spec.2.2.2.2
   have hEn₁ :=
     enlarge_chargedBufferedCover_for_transport (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
       (U_tgt := P₀) rfl (fun k => .inr k.val) (fun _ => rfl)
@@ -451,7 +466,12 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  rcases hEn₁ with ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩
+  let cover_en₁ := hEn₁.choose
+  have layout_en₁ := hEn₁.choose_spec.1
+  have hSmall_en₁ := hEn₁.choose_spec.2.1
+  have hSrc_en₁ := hEn₁.choose_spec.2.2.1
+  have hPrim_en₁ := hEn₁.choose_spec.2.2.2.1
+  have hExtra_en₁ := hEn₁.choose_spec.2.2.2.2
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
