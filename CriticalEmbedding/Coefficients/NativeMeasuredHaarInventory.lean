@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeUniformPositivePairFloor
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarField
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
 
@@ -162,12 +163,16 @@ theorem OriginalTerminalTemplates.registered_hessian_inventory
           ((templ v).source v.2.2.2.val).chart κ := by
   classical
   intro Idx templ
-  have buy (u:Idx) := (templ u).registered_hessian_prices (windows _ _ _) u.2.2.2
-  choose β rows price using buy
-  have pair (uv:Idx×Idx) := price uv.1 ((templ uv.2).source uv.2.2.2.2.val).chart
-  choose fee positive paid using pair
-  obtain ⟨κ,hκ,sub⟩:=positive_floor_on_finset fee positive Finset.univ
-  exact ⟨β,rows,κ,hκ,fun u v=>(paid (u,v)).weaken (sub (u,v) (Finset.mem_univ _))⟩
+  have buy (u : Idx) := (templ u).registered_hessian_prices
+    (windows u.1 u.2.1 u.2.2.1) u.2.2.2
+  let β (u : Idx) := (buy u).choose
+  let rows (u : Idx) := (buy u).choose_spec.choose
+  refine ⟨β, rows, ?_⟩
+  refine uniformPositivePairFloor (I := Idx) ?_ ?_
+  · intro u v
+    exact (buy u).choose_spec.choose_spec ((templ v).source v.2.2.2.val).chart
+  · intro u v c b paid le
+    exact paid.weaken le
 
 end IndexedHaarPrices
 end FundedMeanColumns
