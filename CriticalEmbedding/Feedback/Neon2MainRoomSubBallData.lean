@@ -160,6 +160,17 @@ private lemma ground_lhs_congr {n : ℕ} {V_H V_g : Type*} [NormedAddCommGroup V
       (massFn H₂ * (1 / 2 : ℝ) * (‖v0₂‖ ^ 2 + ‖v1₂‖ ^ 2)) • mixedStressCovector s₂ ξ₂ ξ₂ := by
   subst hs; subst hξ; subst hH; subst hv0; subst hv1; rfl
 
+private lemma rawGroundColumn_one_smul {n h : ℕ}
+    (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
+    (met : StressCoordinateModel n ≃L[ℝ] StrongDual ℝ (StressCoordinateModel n))
+    (F_fr : E h →L[ℝ] E (criticalDim n)) (C : StressCoordinateModel n →L[ℝ] E h)
+    (ξ : StrongDual ℝ (E n)) (r : Fin 2 → StrongDual ℝ (E n)) (H : Matrix (Fin n) (Fin n) ℂ) :
+    (nativeGaussianMass (markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM) * (1 / 2 : ℝ) *
+      (‖jointPhysicalGround j₀ met C F_fr ξ (r 0)‖ ^ 2 + ‖jointPhysicalGround j₀ met C F_fr ξ (r 1)‖ ^ 2)) •
+      mixedStressCovector j₀ ξ ξ =
+    rawGroundColumn j₀ met F_fr C ((1 : ℝ) • ξ) r ((1 : ℝ) • H) := by
+  simp only [one_smul, rawGroundColumn, jointPhysicalGround]
+
 private def castMarkSourceLIE {a b : ℕ} (hEq : a = b) :
     NativeMarkSource 96 a ≃ₗᵢ[ℝ] NativeMarkSource 96 b :=
   hEq ▸ LinearIsometryEquiv.refl ℝ (NativeMarkSource 96 a)
@@ -529,9 +540,14 @@ theorem room_sheet_trace_cell_data
              ‖radialGroundGain n α₁ • jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 1)‖ ^ 2)) •
           mixedStressCovector j₀ (α₁ • src.chart (1, cell.angle pt₁)) (α₁ • src.chart (1, cell.angle pt₁)) := by
       exact ground_lhs_congr nativeGaussianMass hStressEq hFreqEq (hImEq.trans hImSmul) hGv0Eq hGv1Eq
-    rw [hLHS, rawGroundColumn_radial_invariance j₀ (cell.hessian pt₁) hPhysPt.2.2.1 hPhysPt.2.2.2.2.1
-      (src.chart (1, cell.angle pt₁)) _ _ hα1Pos]
-    simp only [one_smul, rawGroundColumn, jointPhysicalGround]
+    exact hLHS.trans
+      ((rawGroundColumn_radial_invariance j₀ (cell.hessian pt₁) hPhysPt.2.2.1 hPhysPt.2.2.2.2.1
+        (src.chart (1, cell.angle pt₁))
+        (jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 0))
+        (jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 1))
+        hα1Pos).trans
+        (rawGroundColumn_one_smul j₀ met (R.normal.frame x) (R.normal.row x)
+          (src.chart (1, cell.angle pt₁)) (cell.right pt₁) (cell.hessian pt₁)))
 
 
 end TraceCellUnpackAndRaw
