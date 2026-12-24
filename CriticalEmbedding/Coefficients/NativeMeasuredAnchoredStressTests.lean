@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarTests
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarSpatialPrices
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredGaussianJets
 

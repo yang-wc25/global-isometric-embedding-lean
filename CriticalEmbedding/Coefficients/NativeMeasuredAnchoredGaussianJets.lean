@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarRatio
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredHaarMenu
 

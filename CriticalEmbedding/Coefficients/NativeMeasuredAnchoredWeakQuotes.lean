@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredTraceHaarRoom
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredStressTests
 
 /-! Modular slice `NativeMeasuredAnchoredWeakQuotes` extracted from `NativeMeasuredSmoothedShape.lean`. -/
