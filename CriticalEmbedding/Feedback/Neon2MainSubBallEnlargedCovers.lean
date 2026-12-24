@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
@@ -10,9 +11,11 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -143,6 +146,7 @@ theorem physicalLatticeSites_closedBall_nonempty
 
 /-- Exact frequency identification between `(E₀.gaussian R order i).menu j` and
 `(R i.val).packet.original j` at every active point `z ∈ (R i.val).active`. -/
+omit [DecidableEq L] in
 theorem room_gaussian_menu_frequency_eq
     {site : MixedPhysicalSite Reg L n M} {owner : M → L}
     {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
