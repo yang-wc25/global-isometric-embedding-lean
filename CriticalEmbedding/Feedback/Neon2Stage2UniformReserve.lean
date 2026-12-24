@@ -73,7 +73,7 @@ theorem exists_stage2_single_count_reserve (n c : ℕ) (hc : 0 < c)
       exact ⟨j, by rwa [real_inner_comm]⟩
     obtain ⟨ε, r, hε, hr, hstab⟩ := finite_positive_span_stable p hsign
     filter_upwards [Metric.ball_mem_nhds p hε] with q hq
-    have hdist : ‖q - p‖ < ε := by simpa only [dist_eq_norm] using hq
+    have hdist : ‖q - p‖ < ε := by simpa only [Metric.mem_ball, dist_eq_norm] using hq
     have hclose (j : Fin c) : ‖q j - p j‖ ≤ ε := (norm_le_pi_norm (q - p) j).trans hdist.le
     exact stage2_signed_of_margin q hr fun u hu => by
       obtain ⟨j, hj⟩ := (hstab q hclose).1 u hu
@@ -92,15 +92,18 @@ theorem exists_stage2_single_count_reserve (n c : ℕ) (hc : 0 < c)
     rw [hEq]
     exact (isCompact_closedBall _ _).inter_right hclosed
   have hKsub : K ⊆ W := fun p hp => stage2_signed_of_margin p hγ hp.2
+  have coord (j : Fin c) : ContDiffOn ℝ ∞ (fun p : Fin c → E n => p j) W := by
+    let ev : (Fin c → E n) →L[ℝ] E n := ContinuousLinearMap.proj (R := ℝ) j
+    exact ev.contDiff.contDiffOn
   have hInvMomCont : ContinuousOn (fun p : Fin c → E n => matrixExponentialMomentInverse p 0) W :=
     (matrixExponentialMomentInverse_contDiffOn W hWopen id (fun _ => (0 : E n))
-      (fun j => (ContinuousLinearMap.proj (R := ℝ) j).contDiff.contDiffOn) contDiffOn_const
+      coord contDiffOn_const
       (fun p hp => hp)).continuousOn
   have hGramSmooth : ContDiffOn ℝ ∞ (fun p : Fin c → E n => matrixExponentialHessian p 0) W := by
     have hterm (j : Fin c) : ContDiffOn ℝ ∞
         (fun p : Fin c → E n => InnerProductSpace.rankOne ℝ (p j) (p j)) W := by
       have hpj : ContDiffOn ℝ ∞ (fun p : Fin c → E n => p j) W :=
-        (ContinuousLinearMap.proj (R := ℝ) j).contDiff.contDiffOn
+        coord j
       have hdual := (innerSL ℝ).contDiff.comp_contDiffOn hpj
       have hrow := ((ContinuousLinearMap.smulRightL ℝ (E n) (E n)).contDiff.comp_contDiffOn hdual).clm_apply hpj
       exact hrow.congr fun p _ => ContinuousLinearMap.ext fun _ => rfl
