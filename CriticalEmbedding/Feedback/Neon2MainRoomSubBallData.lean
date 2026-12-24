@@ -44,7 +44,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -241,8 +241,11 @@ theorem room_sheet_trace_cell_data
   intro Out met eb Stem Raw e_ang hj
   let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
-  obtain ⟨change, hch_mem, hch_eq⟩ := hReadings j_p
-  obtain ⟨_, _, _, hratio_whole, _⟩ := hfields j_p
+  rcases hReadings j_p with ⟨change, hch_all⟩
+  have hch_mem := hch_all.1
+  have hch_eq := hch_all.2
+  rcases hfields j_p with ⟨_, hfields_j⟩
+  have hratio_whole := hfields_j.2.2.1
   have hBasisP : P_old.basis = eb := menu.basis_eq
   have hBasisR : R.packet.basis = eb := hratio_whole.2.1.trans hBasisP
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
@@ -251,7 +254,7 @@ theorem room_sheet_trace_cell_data
   have hreg_win := receipt.2.1
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
-  obtain ⟨observer, member, hclose⟩ := hreg_win j_p
+  rcases hreg_win j_p with ⟨observer, member, hclose⟩
   let live : book.Address i true := bank.matched l_lab observer member
   let T := cbk.template i true fz.room
   let cell := T.cell fz.center
@@ -438,7 +441,9 @@ theorem room_sheet_trace_cell_data
         (src.chart (1, cell.angle pt₁)) (cell.right pt₁) (cell.left pt₁) (cell.hessian pt₁) := by
       obtain ⟨paid⟩ := receipt.1
       have hinto : x ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hxWin)).2 j_p
-      obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := (paid.box j_p).2.2 x hinto |>.1
+      have hBox1 := ((paid.box j_p).2.2 x hinto).1
+      have hph := hBox1.2.2.2.2.2.2.2.2.2.2.2.1
+      have hfib := hBox1.2.2.2.2.2.2.2.2.2.2.2.2.2
       have hpt_g : pt₁ ∈ cell.guard := by
         dsimp only [pt₁]; rw [hRadEq]
         exact (hfib P_old.samplingRadius P_old.radius_pos
