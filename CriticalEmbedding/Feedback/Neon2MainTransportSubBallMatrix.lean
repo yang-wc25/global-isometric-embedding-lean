@@ -123,6 +123,17 @@ private lemma heq_apply_eq' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} 
     {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
   cases hk; cases hf; cases hx; rfl
 
+private lemma physicalPair_eq_of_formula {T₁ T₂ T₃ T₄ : Type*} [SMul ℝ T₂] [SMul ℝ T₃]
+    {α₁ α₂ : ℝ} {lhs : (T₁ × T₂) × T₃} {f : T₄ → (T₁ × T₂) × T₃} {x₁ x₂ : T₄} {rhs : (T₁ × T₂) × T₃}
+    (h : lhs = (((f x₁).1.1, α₁ • (f x₁).1.2), α₁ • (f x₁).2))
+    (hα : α₁ = α₂) (hx : x₁ = x₂) (hf : f x₂ = rhs) :
+    lhs = ((rhs.1.1, α₂ • rhs.1.2), α₂ • rhs.2) := by
+  subst hα; subst hx; subst hf; exact h
+
+private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
+    HEq (s • v) (s • matchingAngularSpace h v) := by
+  cases h; rfl
+
 /-- **Exact Trace-to-Matrix & Ratio-Lipschitz Bridge**:
 Directly from `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true` (`P.RadialGaussianReadings R.packet labels`
 and `menu.pair_eq`) + the `cbk` half-radius bounds, proves for EVERY sheet `j_r : Fin R.packet.count`,
@@ -325,45 +336,33 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     have h01 : 0 ≤ plane_u.2 + 1 / 2 ∧ plane_u.2 + 1 / 2 ≤ 1 := by
       have hlo := hch.2.1; have hhi := hch.2.2; constructor <;> linarith only [hlo, hhi]
     have hα_mem : α ∈ Icc (1 : ℝ) (1 + r / 2) := by
-      refine ⟨by dsimp only [α]; nlinarith [P_old.radius_pos], ?_⟩
-      dsimp only [α]; nlinarith [P_old.radius_pos, hScaleLe]
+      refine ⟨by dsimp only [α]; nlinarith only [P_old.radius_pos, h01.1], ?_⟩
+      dsimp only [α]; nlinarith only [P_old.radius_pos, h01.2, hScaleLe]
     have hα_pos : 0 < α := zero_lt_one.trans_le hα_mem.1
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ₀.val)) =
         (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, map_smul, map_smul]; rfl
+      rw [hRadEq, ContinuousLinearEquiv.map_smul, ContinuousLinearEquiv.map_smul]; rfl
     have hα_eq : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₀.val))).2 = α := by
       rw [hshift_eq]; dsimp only [α]; ring
-    have hpair_ch := (hch_eq z₀ (R.packet.samplingRadius • θ₀.val) (hα_eq.symm ▸ hα_pos)).2
-    rw [hα_eq, hshift_eq] at hpair_ch
     have hmet_z : R.normal.metric z₀ = met := congrFun R.metric_eq z₀
-    have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (P_old.samplingRadius • t_cell) := by
-      have hsm : P_old.samplingRadius • t_cell =
-          matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
-        dsimp only [t_cell, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        rw [map_smul]
-      rw [hsm]
-      exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+    have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (P_old.samplingRadius • t_cell) :=
+      matchingAngularSpace_smul_heq (menu.arity_eq j_p) P_old.samplingRadius plane_u.1
     have hold_eq : (P_old.original j_p).physicalPairAtShift z₀ (P_old.samplingRadius • plane_u.1) =
         fz.physicalPairAtShift (registry := book) (N := R.normal) z₀ (P_old.samplingRadius • t_cell) :=
       heq_apply_eq' (menu.arity_eq j_p) (menu.pair_eq j_p z₀ hmet_z) hshift_heq
-    have hH_eq : H = α • cell.hessian pt := by
-      have h1 := congrArg Prod.snd hpair_ch
-      have h2 := congrArg Prod.snd hold_eq
-      exact h1.trans (congrArg (α • ·) h2)
-    have hPair1_eq : pair.1 = cellPair.1 := by
-      have h1 := congrArg (fun q => q.1.1) hpair_ch
-      have h2 := congrArg (fun q => q.1.1) hold_eq
-      have h3 : (field.physicalPairAtShift z₀ (R.packet.samplingRadius • θ₀.val)).1.1 = pair.1 := by
-        rfl
-      exact h3.symm.trans (h1.trans h2)
-    have hPair2_eq : pair.2 = α • cellPair.2 := by
-      have h1 := congrArg (fun q => q.1.2) hpair_ch
-      have h2 := congrArg (fun q => q.1.2) hold_eq
-      have h3 : (field.physicalPairAtShift z₀ (R.packet.samplingRadius • θ₀.val)).1.2 = pair.2 := by
-        rfl
-      exact h3.symm.trans (h1.trans (congrArg (α • ·) h2))
+    have hpair_all : field.physicalPairAtShift z₀ (R.packet.samplingRadius • θ₀.val) =
+        (((fz.physicalPairAtShift (registry := book) (N := R.normal) z₀ (P_old.samplingRadius • t_cell)).1.1,
+          α • (fz.physicalPairAtShift (registry := book) (N := R.normal) z₀ (P_old.samplingRadius • t_cell)).1.2),
+         α • (fz.physicalPairAtShift (registry := book) (N := R.normal) z₀ (P_old.samplingRadius • t_cell)).2) :=
+      physicalPair_eq_of_formula
+        (f := fun v => (P_old.original j_p).physicalPairAtShift z₀ v)
+        (hch_eq z₀ (R.packet.samplingRadius • θ₀.val) (hα_eq.symm ▸ hα_pos)).2
+        hα_eq (congrArg Prod.fst hshift_eq) hold_eq
+    have hH_eq : H = α • cell.hessian pt := congrArg Prod.snd hpair_all
+    have hPair1_eq : pair.1 = cellPair.1 := congrArg (fun q => q.1.1) hpair_all
+    have hPair2_eq : pair.2 = α • cellPair.2 := congrArg (fun q => q.1.2) hpair_all
     have hphys_r := field.angular.physical p (field.inside z₀ hz₀ θ₀)
     have hGram_U : twoColumnGram U = phaseRowGram pair.1 pair.2 :=
       sqrtWeightedColumns_gram_eq_phaseRowGram H pair.1 pair.2
@@ -460,7 +459,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
       have hsub1 : (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₁.val)).1 -
           (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₂.val)).1 =
           (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (θ₁.val - θ₂.val))).1 := by
-        rw [map_sub, map_sub]; rfl
+        rw [ContinuousLinearEquiv.map_sub, ContinuousLinearEquiv.map_sub]; rfl
       rw [hsub1]
       calc
         ‖(nativeRadialSourceSplit (P_old.arity j_p) (change.symm (θ₁.val - θ₂.val))).1‖
