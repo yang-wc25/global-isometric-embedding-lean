@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredSignedNodes
 import CriticalEmbedding.Coefficients.NativeMeasuredNormalCover
 
 /-! Modular slice `NativeElectionNormalMeanHistory` extracted from `NativeElectionSignedHistory.lean`. -/
@@ -150,6 +151,7 @@ local notation "ψ" => originalPaidCopyWeight core copies
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Local" => Window (Register n)
   (physicalTerminalLabels (Hdebit ε ratios rp rt strength)) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
+set_option maxHeartbeats 3200000 in
 local notation "Fout" =>
   terminalInstalledMap
     (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
