@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredStressTests
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredGaussianJets
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredWeakQuotes
 
