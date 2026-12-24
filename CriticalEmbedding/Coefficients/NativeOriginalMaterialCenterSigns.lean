@@ -77,8 +77,16 @@ open SignedPencilScratch MeasureTheory
 open scoped MeasureTheory
 local notation "Parameter" => (Fin (Module.finrank ℝ Raw) → ℝ)
 
-private theorem continuousAt_finset_sum_real {V ι : Type*} [TopologicalSpace V] {x : V}
-    (s : Finset ι) (g : ι → V → ℝ) (hg : ∀ i ∈ s, ContinuousAt (g i) x) :
+private theorem center_of_eventually_prod3 {A B C : Type*}
+    [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace C]
+    {a : A} {b : B} {c : C} {Q : (A × B) × C → Prop}
+    (h : ∀ᶠ y in 𝓝 ((a, b), c), Q y)
+    {G : Prop} (hG : ∀ y : (A × B) × C, y = ((a, b), c) → Q y → G) :
+    G :=
+  hG ((a, b), c) rfl h.self_of_nhds
+
+private theorem continuousAt_finset_sum_real {V Idx : Type*} [TopologicalSpace V] {x : V}
+    (s : Finset Idx) (g : Idx → V → ℝ) (hg : ∀ i ∈ s, ContinuousAt (g i) x) :
     ContinuousAt (fun y => ∑ i ∈ s, g i y) x := by
   classical
   induction s using Finset.induction_on with
@@ -87,7 +95,10 @@ private theorem continuousAt_finset_sum_real {V ι : Type*} [TopologicalSpace V]
       have h1 : ContinuousAt (g a) x := hg a (Finset.mem_insert_self a s)
       have h2 : ContinuousAt (fun y => ∑ i ∈ s, g i y) x :=
         ih fun i hi => hg i (Finset.mem_insert_of_mem hi)
-      simpa only [Finset.sum_insert ha] using h1.add h2
+      have hsum : (fun y => ∑ i ∈ insert a s, g i y) = (g a + fun y => ∑ i ∈ s, g i y) :=
+        funext fun y => Finset.sum_insert ha
+      rw [hsum]
+      exact h1.add h2
 
 private theorem bilin_eval_basis_sum {X : Type*} [AddCommGroup X] [Module ℝ X] {d : ℕ}
     (β : Module.Basis (Fin d) ℝ X) (BF : LinearMap.BilinForm ℝ X) (v : X) :
@@ -101,7 +112,9 @@ private theorem bilin_eval_basis_sum {X : Type*} [AddCommGroup X] [Module ℝ X]
           refine Finset.sum_congr rfl fun j _ => ?_
           rw [map_smul, smul_eq_mul, mul_assoc]
     _ = BF (∑ i, β.coord i v • β i) (∑ j, β.coord j v • β j) := by
-          rw [map_sum, LinearMap.sum_apply]
+          have hB : BF (∑ i, β.coord i v • β i) = ∑ i, BF (β.coord i v • β i) :=
+            map_sum BF (fun i => β.coord i v • β i) Finset.univ
+          rw [hB, LinearMap.sum_apply]
           refine Finset.sum_congr rfl fun i _ => ?_
           rw [map_smul, LinearMap.smul_apply, smul_eq_mul]
     _ = BF v v := by rw [hv]
@@ -155,12 +168,12 @@ local notation "Sig" c:arg h:arg im:arg => CubicKernelCoordinates (MarkCmp c h i
 private theorem MaterialKernelPatch.nativeStressAtMark_sign_iff
     (p : ChartParam) (hp : p∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (Q : (MarkCmp p hp imm).ker) (v : Cov) (sign : ℝ) :
-    0<sign*Q.val.val v v ↔
+    0<sign*kernelForm (MarkForms p) (MarkCmp p hp imm) Q v v ↔
       0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v) ((MarkTensor p hp imm) Q).val := by
   let e := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose
   have hspec := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2 (e Q) v sign
   have hsym : e.symm (e Q) = Q := e.symm_apply_apply Q
-  exact (congrArg (fun q => 0 < sign * q.val.val v v) hsym).symm.to_iff.trans hspec
+  exact (congrArg (fun q => 0 < sign * kernelForm (MarkForms p) (MarkCmp p hp imm) q v v) hsym).symm.to_iff.trans hspec
 
 attribute [local irreducible] MaterialKernelPatch.nativeStressAtMark
 
@@ -172,34 +185,26 @@ theorem MaterialKernelPatch.original_moving_ordinary_center_values
       ((MarkTensor c hc imm) σ).val := by
   refine Exists.elim moving fun θ hθ => ?_
   have f₀ : θ (c,0) = 0 := hθ.1.self_of_nhds
-  have hAt := hθ.2.self_of_nhds
+  refine center_of_eventually_prod3 hθ.2 fun y hy hAt => ?_
+  rcases y with ⟨⟨p, k⟩, e⟩
+  have hp : p = c := congrArg (fun z => z.1.1) hy
+  have hk : k = 0 := congrArg (fun z => z.1.2) hy
+  have he : e = (Enc c hc imm) σ := congrArg Prod.snd hy
+  subst p
+  subst k
   refine Exists.elim hAt fun h hx => ?_
+  rcases hx with ⟨_, _, h1', _, h2'⟩
   have hξ : ξ + (θ (c,0) : Cov) = ξ :=
     (congrArg (fun z : piv.read.ker => ξ + (z : Cov)) f₀).trans (by rw [Submodule.coe_zero, add_zero])
-  have hQ : P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
-      ((Enc c hc imm).symm ((Enc c hc imm) σ)) = σ :=
-    (congrArg (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm) ((Enc c hc imm).symm_apply_apply σ)).trans
-      (P.varyingStressEquiv_self b c.1 c.2 hc imm σ)
+  have hQ : P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm ((Enc c hc imm).symm e) = σ :=
+    (congrArg (fun t => P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm ((Enc c hc imm).symm t)) he).trans
+      ((congrArg (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm) ((Enc c hc imm).symm_apply_apply σ)).trans
+        (P.varyingStressEquiv_self b c.1 c.2 hc imm σ))
   have h1 : piv.read ξ = 1 :=
-    (congrArg piv.read hξ).symm.trans hx.2.2.1
-  have ht : 0 < sign * originalSquare (I := IM) (μ c.2).1.1
-      ((MarkCot c h) (ξ + (θ (c,0) : Cov)))
-      ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
-        ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val := hx.2.2.2.2
-  have ht1 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1
-      ((MarkCot c h) ξ)
-      ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
-        ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val :=
-    Eq.mp (congrArg (fun u : Cov =>
-      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) u)
-        ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
-          ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val) hξ) ht
-  have h2 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
-      ((MarkTensor c hc imm) σ).val :=
-    Eq.mp (congrArg (fun q : (MarkCmp c h imm).ker =>
-      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) ξ)
-        ((MarkTensor c h imm) q).val) hQ) ht1
-  exact ⟨h1, h2⟩
+    (congrArg piv.read hξ).symm.trans h1'
+  dsimp only at h2'
+  rw [hξ, hQ] at h2'
+  exact ⟨h1, h2'⟩
 
 /-- Preserve the strict signed inequality for the actual stress represented
 by arbitrary nearby coordinates in its own moving kernel. -/
@@ -231,7 +236,8 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
   have hval (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (σ' : Sig c hc imm) :
       (∑ r, cγ r σ' *
         ∑ i, ∑ j, β.coord i v * β.coord j v * F p i j r) =
-      (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((Enc c hc imm).symm σ')).val.val v v := by
+      kernelForm (MarkForms p) (MarkCmp p hp imm)
+        (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((Enc c hc imm).symm σ')) v v := by
     have hbil (r : Fin _) :
         ∑ i, ∑ j, β.coord i v * β.coord j v * F p i j r =
           (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm (γ r)).val.val v v := by
@@ -273,8 +279,9 @@ theorem MaterialKernelPatch.ordinary_signed_square_near
   have sc : ContinuousAt score x :=
     scalar_quad_continuousAt β cγ P.raw_submersion.1 F
       (fun i j r => (hF_sm i j r).continuousOn) proj ξ σ x inside sproj sξ sσ sign
-  filter_upwards [sproj.eventually (P.raw_submersion.1.mem_nhds inside), sc.eventually (Ioi_mem_nhds atX)] with y hp pos
-  exact ⟨hp, (spec _ hp _ _).mp pos⟩
+  exact ((sproj.eventually (P.raw_submersion.1.mem_nhds inside)).and
+    (sc.eventually (Ioi_mem_nhds atX))).mono fun y hy =>
+      ⟨hy.1, (spec (proj y) hy.1 (ξ y) (σ y)).mp hy.2⟩
 
 end PatchCenterSigns
 
