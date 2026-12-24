@@ -848,6 +848,8 @@ theorem OriginalTerminalTemplates.Anchors.installed_first_weak_material_windows 
     ⟩
 
 set_option maxHeartbeats 8000000 in
+set_option profiler true in
+set_option profiler.threshold 5000 in
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 include hh rawSmooth in
@@ -868,26 +870,26 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_from_prepaid_b
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
     (cash:anchors.PrepaidGaussianBounds 3) (tol:ℝ) (ht:0<tol) (within:tol≤δ₁/8) :
-      ∃ physical>0,book.WholeHaarFloor δ₁ strength 3 physical ∧
-      ∃ γ>0,anchors.CoordinateMargin physical γ ∧
-      ∃ M₀>0,book.WholeHaarPrice δ₁ 3 0 M₀ ∧
-      ∃ K₀>0,∃ K₁>0,∃ price>0,book.WholeHaarPrice δ₁ 3 1 price ∧
-      ∃ «λ»>0,∃ gaussianValue>0,book.GaussianBounds δ₁ 3 «λ» gaussianValue ∧
-      ∃ scalar>0,∃ angularCap>0,
-      ∃ η>0,η+tol≤δ₁/2 ∧
+      ∃ physical>(0:ℝ),book.WholeHaarFloor δ₁ strength 3 physical ∧
+      ∃ γ>(0:ℝ),anchors.CoordinateMargin physical γ ∧
+      ∃ M₀>(0:ℝ),book.WholeHaarPrice δ₁ 3 0 M₀ ∧
+      ∃ K₀>(0:ℝ),∃ K₁>(0:ℝ),∃ price>(0:ℝ),book.WholeHaarPrice δ₁ 3 1 price ∧
+      ∃ «λ»>(0:ℝ),∃ gaussianValue>(0:ℝ),book.GaussianBounds δ₁ 3 «λ» gaussianValue ∧
+      ∃ scalar>(0:ℝ),∃ angularCap>(0:ℝ),
+      ∃ η>(0:ℝ),η+tol≤δ₁/2 ∧
         (‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ/2 ∧
-      ∃ Kfast>0,∀ stage m₁:ℕ,
+      ∃ Kfast>(0:ℝ),∀ stage m₁:ℕ,
       let returns:=nativeGridFeedbackDepth n stage
       let J:=quarticFeedbackBase m₁ returns (0:Fin 2).castSucc+3
-      ∃ K>0,∀ b:ℝ,0<b →
-      ∃ pJ>0,book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ K>(0:ℝ),∀ b:ℝ,0<b →
+      ∃ pJ>(0:ℝ),book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee>(0:ℝ),book.GaussianJets δ₁ 3 J jointFee ∧
       let R:=max 1 (tol+Kfast+η)
       let host:=max (max anchors.stemBudget (max R R)) 2
       let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
       let readerFee:=‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)
       let slow:=max columnFee (max readerFee 1)
       1≤slow ∧ ∃ unit:ℝ≥0,
-      ∃ entry>0,∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
+      ∃ entry>(0:ℝ),∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
         (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ),
       PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
         ((terminalWidth:ℝ)*αt) stage state →
@@ -1001,16 +1003,15 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_from_prepaid_b
                         _ ≤ δ₁ / 2 := by linarith only [within, ht]
                     have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
                       mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
-                    exact ⟨physical, hphys, floor, γ, hγ, coord, M₀, hM, value, K₀, hK₀, K₁, hK₁,
+                    refine ⟨physical, hphys, floor, γ, hγ, coord, M₀, hM, value, K₀, hK₀, K₁, hK₁,
                       price, hp, first, «λ», hlam, gaussianValue, hg, gauss, scalar, hscalar, angularCap, hcap,
                       min osc tol, hη, fit, (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
-                      Kfast, hfast, by
-                        intro stage m₁ returns J
-                        have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
-                        obtain ⟨K, hK, pay⟩ := readers (J + 513)
-                        exact ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
-                          le_rfl inside (pay (δ₁ / 2) inside)⟩
-                    ⟩
+                      Kfast, hfast, ?_⟩
+                    intro stage m₁ returns J
+                    have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
+                    obtain ⟨K, hK, pay⟩ := readers (J + 513)
+                    exact ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
+                      le_rfl inside (pay (δ₁ / 2) inside)⟩
 
 end FirstAnchoredMenu
 end FundedMeanColumns
