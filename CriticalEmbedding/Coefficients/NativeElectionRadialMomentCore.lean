@@ -122,8 +122,9 @@ local notation "IM" => 𝓘(ℝ, Model)
 section RadialMomentCore
 
 open scoped NNReal
-open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.Offline _root_.CriticalEmbedding.Endpoint GaussianPrimary
-  Convergence.Smoothing Installation.TerminalShapeBudget Correction.Phase1 MeasureTheory Metric
+open Module SignedPencils.P04 CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.Offline
+  _root_.CriticalEmbedding.Endpoint GaussianPrimary Convergence.Smoothing Installation.TerminalShapeBudget
+  Correction.Phase1 MeasureTheory Metric
 
 variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   {j₀:Vg≃ₗ[ℝ]SymmetricSquare (CriticalEmbedding.E n)} {basis₀:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {met:Vg≃L[ℝ]StrongDual ℝ Vg}
@@ -243,6 +244,63 @@ theorem OriginalTerminalTemplates.Anchors.radial_moment_jet_costs
   obtain ⟨inside,fees⟩:=atAngle θ s hs
   exact ⟨inside,fun j hj=>(fees j (hj.trans (Nat.add_le_add_left hm _))).trans (le_max_right _ _)⟩
 
+private theorem fixed_positive_primary_entry_local (n stage : ℕ) (par : PhysicalFeedbackParameters n stage)
+    (K tolerance : ℝ) (one : 1 ≤ K) (ht : 0 < tolerance) :
+    let p := nativeGridFeedbackDepth n stage - 520
+    ∃ entry > 0, entry ≤ 1 ∧ ∀ h : ℝ, 0 < h → h ≤ entry → ∀ x : ℝ,
+      (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
+      let d := Real.sqrt (h ^ x)
+      let w := (1 + 32 : ℝ) * h ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128
+      K * (d / w) ^ (p + 1) ≤ tolerance * h ^ (9 / 8 : ℝ) ∧ d ≤ w := by
+  intro p
+  let depth := nativeGridFeedbackDepth n stage
+  have returns : 4 < ((depth : ℝ) + 1) * (32 * blockExponent stage / 10000) := by
+    have bought := (nativeGridFeedbackDepth_spec n stage).1
+    simp only [physicalFeedbackMargin, Nat.cast_add, Nat.cast_one] at bought
+    dsimp only [depth]
+    convert bought using 1 <;> push_cast <;> ring
+  obtain ⟨entry, hEntry, entryOne, price⟩ := exists_fixed_flight_taylor_entry (blockExponent_pos stage)
+    (blockExponent_le stage) depth returns K (128 / 33) (min tolerance 1) (zero_le_one.trans one)
+    (by norm_num) (lt_min ht zero_lt_one)
+  refine ⟨entry, hEntry, entryOne, ?_⟩
+  intro h hh used x band d w
+  have small := used.trans entryOne
+  have lower : blockExponent stage ≤ x := by
+    rcases band with eq | eq <;> rw [eq] <;> linarith only [par.beta_pos]
+  have hw : 0 < w := by dsimp only [w]; positivity
+  have dn : 0 ≤ d := Real.sqrt_nonneg _
+  have base : d / w ≤ (128 / 33 : ℝ) * h ^ (blockExponent stage / 640) := by
+    have hz : d = h ^ (x / 2) := by
+      rw [show d = Real.sqrt (h ^ x) from rfl, Real.sqrt_eq_rpow, ← Real.rpow_mul hh.le]
+      congr 1
+      ring
+    have ratio := (fixed_flight_scale_ratios (β := par.β) hh small lower).1
+    rw [show (blockExponent stage - 2 * (blockExponent stage / 640)) / 2 =
+      blockExponent stage / 2 - blockExponent stage / 640 by ring] at ratio
+    rw [hz]
+    calc
+      h ^ (x / 2) / w = (128 / 33 : ℝ) * (h ^ (x / 2) / h ^ (blockExponent stage / 2 - blockExponent stage / 640)) := by
+        dsimp only [w]
+        have hpow : h ^ (blockExponent stage / 2 - blockExponent stage / 640) ≠ 0 :=
+          (Real.rpow_pos_of_pos hh (blockExponent stage / 2 - blockExponent stage / 640)).ne'
+        field_simp [hpow]
+        ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left ratio (by norm_num)
+  have nn := div_nonneg dn hw.le
+  have spent := price h hh used (d / w) nn base
+  have short : (d / w) ^ (p + 1) ≤ 1 := calc
+    _ ≤ K * (d / w) ^ (p + 1) := le_mul_of_one_le_left (pow_nonneg nn _) one
+    _ ≤ min tolerance 1 * h ^ (9 / 8 : ℝ) := spent
+    _ ≤ 1 := by
+      have low := mul_le_mul_of_nonneg_right (min_le_right tolerance 1) (Real.rpow_nonneg hh.le (9 / 8 : ℝ))
+      rw [one_mul] at low
+      exact low.trans (Real.rpow_le_one hh.le small (by norm_num))
+  have ratio : d / w ≤ 1 := by
+    by_contra! larger
+    exact (not_lt_of_ge short) (one_lt_pow₀ larger (Nat.succ_ne_zero p))
+  exact ⟨spent.trans (mul_le_mul_of_nonneg_right (min_le_left tolerance 1) (Real.rpow_nonneg hh.le _)),
+    (div_le_one hw).1 ratio⟩
+
 theorem exists_fixed_moment_pair_entry {L₀:Type*} [Fintype L₀] (base:BufferedScalarAtlas L₀ n M)
     (geometry:MixedPriceGeometry base) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
     (p N degree count:ℕ) (radius rate value mass cost coord:ℝ) (positive:0<rate) (rr:0≤radius)
@@ -255,7 +313,7 @@ theorem exists_fixed_moment_pair_entry {L₀:Type*} [Fintype L₀] (base:Buffere
   let price:=physicalMomentPairFee base geometry p N degree count par rate value mass cost coord positive fees
   have nn:0≤price:=zero_le_one.trans (le_max_left _ _)
   obtain ⟨a,ap,ao,angular⟩:=angular_moment_entry degree rr nn ht gap
-  obtain ⟨b,bp,_,width⟩:=exists_fixed_positive_primary_entry n stage par 1 1 le_rfl zero_lt_one
+  obtain ⟨b,bp,_,width⟩:=fixed_positive_primary_entry_local n stage par 1 1 le_rfl zero_lt_one
   refine ⟨min a b,lt_min ap bp,(min_le_left _ _).trans ao,?_⟩
   intro h hp small
   exact ⟨(mul_comm _ _).le.trans (angular h hp (small.trans (min_le_left _ _))),
@@ -295,7 +353,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
     (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑k:Fin(p+1),(Real.sqrt (h^x))^k.val*(E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
+      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*(E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
         ((G.labels z a).1) ((G.labels z a).2))
     (within:Real.sqrt (h^x)≤(w:ℝ)) (step:{s:ℝ//0<s}) (fine:(step:ℝ)≤Real.sqrt (h^x))
     (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
@@ -371,7 +429,7 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
     (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑k:Fin(p+1),(Real.sqrt (h^x))^k.val*(E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
+      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*(E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
         ((G.labels z a).1) ((G.labels z a).2))
     (within:Real.sqrt (h^x)≤(w:ℝ)) (step:{s:ℝ//0<s}) (mesh:(step:ℝ)=Real.sqrt (h^x)*h^par.β)
     (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
