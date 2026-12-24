@@ -37,7 +37,6 @@ into `Neon2MainTwoBandAssembly` (ZERO `cbk`/`bank` boilerplate!):
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
@@ -657,8 +656,7 @@ theorem run_band_transport_with_elected_rules
     have hRimEx :=
       rimAffineOfMat_eqOn_open_of_window rim (src (embIdx idx)) (B := body)
         (by rw [hSrcEq]; exact hBtgt) (by rw [hSrcEq]; exact hBwin)
-    let Ω := hRimEx.choose
-    have hRimSp := hRimEx.choose_spec
+    refine Exists.elim hRimEx fun Ω hRimSp => ?_
     refine ⟨Ω, hRimSp.1, hRimSp.2.1, by rw [← hSrcEq]; exact hRimSp.2.2.1, ?_⟩
     rw [hM.2.2.2.2.2.2.2]
     intro z hz
@@ -692,14 +690,10 @@ theorem run_band_transport_with_elected_rules
       slots rule rule_def node_sub (fun i a m l => hNodePull ⟨i, toGrid i a m⟩ l)
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseWave countRate hOcc hStepRatio hRatio
       B_pos hBpos hBposLe B_mean_hi τ hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
-  let W := hExec.choose
-  have hE1 := hExec.choose_spec
-  let cover := hE1.choose
-  have hE2 := hE1.choose_spec
-  let md := hE2.choose
-  have hE3 := hE2.choose_spec
-  let eW := hE3.choose
-  have hES := hE3.choose_spec
+  refine Exists.elim hExec fun W hE1 =>
+    Exists.elim hE1 fun cover hE2 =>
+      Exists.elim hE2 fun md hE3 =>
+        Exists.elim hE3 fun eW hES => ?_
   let emb : Fin W.weight.count → Fin (Fintype.card lay) := fun u => embIdx (eW u)
   have hEmbInj : Injective emb := hEmbIdxInj.comp eW.injective
   have hMetaPack :=

@@ -81,6 +81,45 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
 
+private lemma eq_of_equiv_symm_apply {α β γ : Type*} (e : α ≃ β)
+    (f : α → γ) (a : α) : f (e.symm (e a)) = f a :=
+  congrArg f (Equiv.symm_apply_apply e a)
+
+private lemma embIdx_injective_of_equiv {ι : Type*} {G : ι → Type*} {N_i : ι → ℕ} {N slots : ℕ}
+    {A B : ι → Type*}
+    (eG : ∀ i, G i ≃ Fin (N_i i))
+    (e : (Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots) ≃ Fin N)
+    (toG : ∀ i, A i → B i → G i)
+    (hToG : ∀ i a₁ b₁ a₂ b₂, toG i a₁ b₁ = toG i a₂ b₂ → a₁ = a₂ ∧ b₁ = b₂) :
+    Injective (fun idx : (Σ (i : ι) (_ : A i) (_ : B i), Fin slots) =>
+      e ⟨⟨idx.1, eG idx.1 (toG idx.1 idx.2.1 idx.2.2.1)⟩, 0, idx.2.2.2⟩) := by
+  rintro ⟨i₁, a₁, b₁, l₁⟩ ⟨i₂, a₂, b₂, l₂⟩ hxy
+  have h1 := e.injective hxy
+  have hFst : (⟨i₁, eG i₁ (toG i₁ a₁ b₁)⟩ : Σ i : ι, Fin (N_i i)) =
+      ⟨i₂, eG i₂ (toG i₂ a₂ b₂)⟩ := (Sigma.mk.inj_iff.mp h1).1
+  have hi : i₁ = i₂ := (Sigma.mk.inj_iff.mp hFst).1
+  subst hi
+  have hSlot : l₁ = l₂ := congrArg (fun q => q.2.2) h1
+  have hGrid : eG i₁ (toG i₁ a₁ b₁) = eG i₁ (toG i₁ a₂ b₂) :=
+    eq_of_heq (Sigma.mk.inj_iff.mp hFst).2
+  have ⟨ha, hb⟩ := hToG i₁ a₁ b₁ a₂ b₂ ((eG i₁).injective hGrid)
+  subst ha; subst hb; subst hSlot; rfl
+
+private lemma eval_on_nested_equiv {ι : Type*} {G : ι → Type*} {N_i : ι → ℕ} {N slots : ℕ}
+    (eG : ∀ i, G i ≃ Fin (N_i i))
+    (e : (Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots) ≃ Fin N)
+    (P : Fin N → (i : ι) → G i → Fin slots → Prop)
+    (h : ∀ u : Fin N, P u (e.symm u).1.1 ((eG (e.symm u).1.1).symm (e.symm u).1.2) (e.symm u).2.2)
+    (i : ι) (g : G i) (l : Fin slots) :
+    P (e ⟨⟨i, eG i g⟩, 0, l⟩) i g l := by
+  let x : Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots := ⟨⟨i, eG i g⟩, 0, l⟩
+  have hStep : ∀ y : (Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots), y = x →
+      P (e x) y.1.1 ((eG y.1.1).symm y.1.2) y.2.2 → P (e x) i g l := by
+    rintro _ rfl hy
+    have hG : (eG i).symm (eG i g) = g := (eG i).symm_apply_apply g
+    exact hG ▸ hy
+  exact hStep (e.symm (e x)) (e.symm_apply_apply x) (h (e x))
+
 section SingleBandAdapter
 
 variable {n q : ℕ} {M : Type uM} {L : Type uL} {J_grid : Type*} {S_grid F_sp : Type}
@@ -92,21 +131,6 @@ variable {n q : ℕ} {M : Type uM} {L : Type uL} {J_grid : Type*} {S_grid F_sp :
 
 local notation "X" => E n
 local notation "Weight" => MixedPhysicalWeight Reg n M
-
-private theorem eval_on_equiv_apply {α β : Type*} (e : α ≃ β)
-    {P : β → α → Prop} (h : ∀ u : β, P u (e.symm u)) (a : α) : P (e a) a := by
-  have h1 := h (e a)
-  rw [Equiv.symm_apply_apply] at h1
-  exact h1
-
-private theorem subst_equiv_symm_apply {α β : Type*} (e : α ≃ β)
-    {P : α → Prop} (a : α) (h : P (e.symm (e a))) : P a := by
-  rw [Equiv.symm_apply_apply] at h
-  exact h
-
-private theorem eq_of_equiv_symm_apply {α β γ : Type*} (e : α ≃ β)
-    (f : α → γ) (a : α) : f (e.symm (e a)) = f a :=
-  congrArg f (Equiv.symm_apply_apply e a)
 
 theorem bandBridge_embIdx_and_srcAt
     {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare X}
@@ -183,68 +207,39 @@ theorem bandBridge_embIdx_and_srcAt
       phase (tag (embIdx idx).val) = rimAffineOfMat rim (src (embIdx idx))) := by
   intro lay roomOf Idx toGrid embIdx
   refine ⟨?_, ?_, ?_⟩
-  · intro x y hxy
-    have h1 := (Fintype.equivFin lay).injective hxy
-    rcases x with ⟨i₁, a₁, m₁, l₁⟩
-    rcases y with ⟨i₂, a₂, m₂, l₂⟩
-    dsimp only at h1
-    have h2 : i₁ = i₂ := congrArg (fun q : lay => q.1.1) h1
-    subst h2
-    have hSlot : l₁ = l₂ := congrArg (fun q : lay => q.2.2) h1
-    have hFst : (⟨i₁, Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₁ m₁)⟩ :
-        Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i₁ r_step))) =
-      ⟨i₁, Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₂ m₂)⟩ :=
-      (Sigma.mk.inj_iff.mp h1).1
-    have hGridEq : Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₁ m₁) =
-        Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₂ m₂) :=
-      eq_of_heq (Sigma.mk.inj_iff.mp hFst).2
-    have hPair := (Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step)).injective hGridEq
-    have ha : a₁ = a₂ := congrArg Prod.fst hPair
-    have hm : m₁ = m₂ := Subtype.ext (congrArg (fun p : E₀.chargedGridIndex R i₁ r_step => p.2.val) hPair)
-    subst ha; subst hm; subst hSlot; rfl
+  · exact embIdx_injective_of_equiv
+      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
+      (Fintype.equivFin lay)
+      toGrid
+      (fun i a₁ m₁ a₂ m₂ hp =>
+        ⟨congrArg Prod.fst hp,
+         Subtype.ext (congrArg (fun p : E₀.chargedGridIndex R i r_step => p.2.val) hp)⟩)
   · intro idx
     exact eq_of_equiv_symm_apply (Fintype.equivFin lay) (fun q : lay => q.1.1)
       ⟨⟨idx.1, Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩, 0, idx.2.2.2⟩
   · intro idx
-    have hM1 := eval_on_equiv_apply (Fintype.equivFin lay)
-      (P := fun u (node : lay) =>
-        let pick := (Fintype.equivFin (E₀.chargedGridIndex R node.1.1 r_step)).symm node.1.2
-        (src u).source = own node.1.1.val ∧
+    exact eval_on_nested_equiv
+      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
+      (Fintype.equivFin lay)
+      (fun u i pick l =>
+        (src u).source = own i.val ∧
         (src u).center = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
         (src u).frequency =
-          ((R node.1.1.val).packet.original pick.1).frequency
+          ((R i.val).packet.original pick.1).frequency
             (physicalLatticeSite (r_step : ℝ) pick.2.val,
-             ((R node.1.1.val).packet.original pick.1).offset (physicalLatticeSite (r_step : ℝ) pick.2.val) +
-               (R node.1.1.val).packet.samplingRadius •
-                 ((R node.1.1.val).packet.key pick.1
-                   (radialMomentCommonRead (R node.1.1.val).packet.sheet (R node.1.1.val).packet.arity
-                     (arity node.1.1) (hShape node.1.1) (node_all ⟨node.1.1, pick⟩ node.2.2))).val) ∧
-        keyOwner (tag u.val) = own node.1.1.val ∧
+             ((R i.val).packet.original pick.1).offset (physicalLatticeSite (r_step : ℝ) pick.2.val) +
+               (R i.val).packet.samplingRadius •
+                 ((R i.val).packet.key pick.1
+                   (radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity
+                     (arity i) (hShape i) (node_all ⟨i, pick⟩ l))).val) ∧
+        keyOwner (tag u.val) = own i.val ∧
         keyCenter (tag u.val) = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
         keyScale (tag u.val) = d ∧
         wave (tag u.val) = (d : ℝ) ^ 2 ∧
         phase (tag u.val) = rimAffineOfMat rim (src u))
-      hSrcMatch
-      ⟨⟨idx.1, Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩, 0, idx.2.2.2⟩
-    exact subst_equiv_symm_apply (Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step))
-      (P := fun pick : E₀.chargedGridIndex R idx.1 r_step =>
-        (src (embIdx idx)).source = own idx.1.val ∧
-        (src (embIdx idx)).center = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
-        (src (embIdx idx)).frequency =
-          ((R idx.1.val).packet.original pick.1).frequency
-            (physicalLatticeSite (r_step : ℝ) pick.2.val,
-             ((R idx.1.val).packet.original pick.1).offset (physicalLatticeSite (r_step : ℝ) pick.2.val) +
-               (R idx.1.val).packet.samplingRadius •
-                 ((R idx.1.val).packet.key pick.1
-                   (radialMomentCommonRead (R idx.1.val).packet.sheet (R idx.1.val).packet.arity
-                     (arity idx.1) (hShape idx.1) (node_all ⟨idx.1, pick⟩ idx.2.2.2))).val) ∧
-        keyOwner (tag (embIdx idx).val) = own idx.1.val ∧
-        keyCenter (tag (embIdx idx).val) = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
-        keyScale (tag (embIdx idx).val) = d ∧
-        wave (tag (embIdx idx).val) = (d : ℝ) ^ 2 ∧
-        phase (tag (embIdx idx).val) = rimAffineOfMat rim (src (embIdx idx)))
-      (toGrid idx.1 idx.2.1 idx.2.2.1) hM1
+      hSrcMatch idx.1 (toGrid idx.1 idx.2.1 idx.2.2.1) idx.2.2.2
 
+omit decL in
 theorem bandBridge_body_geom
     {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare X}
     {site : MixedPhysicalSite Reg L n M}
@@ -263,8 +258,8 @@ theorem bandBridge_body_geom
     (hWinObs : ∀ i : ↥E₀.labels, (R i.val).packet.window ⊆ site.obs (own i.val))
     (hObsWin : ∀ o : L, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o)
     {slots : ℕ}
-    (idx : Σ (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
-      (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)), Fin slots) :
+    (idx : Σ (i : ↥E₀.labels) (_a : Fin (R i.val).packet.count)
+      (_m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)), Fin slots) :
     let body := primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d
     body ⊆ closedBall (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) (R_χ * ((d : ℝ) / site.amplitude ^ ν)) ∧
     body ⊆ closedBall (R idx.1.val).center (4 * (w : ℝ)) ∧
@@ -305,6 +300,7 @@ theorem bandBridge_body_geom
   rintro _ ⟨z, hz, rfl⟩
   exact hObsWin (own idx.1.val) z (hSubObs hz)
 
+omit decL in
 theorem bandBridge_metaOut_and_keySupp
     {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare X}
     {site : MixedPhysicalSite Reg L n M} {phase : Reg → M → ℝ} {wave : Reg → ℝ}

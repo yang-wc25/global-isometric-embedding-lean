@@ -44,6 +44,33 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
 
+private lemma embOcc_injective_of_equiv {ι : Type*} {G : ι → Type*} {N_i : ι → ℕ}
+    {C : ∀ i, Fin (N_i i) → ℕ} {N slots : ℕ} {A B : ι → Type*}
+    (eG : ∀ i, G i ≃ Fin (N_i i))
+    (e : (Σ j : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin (C j.1 j.2)) ≃ Fin N)
+    (hC : ∀ i l, C i l = slots)
+    (toG : ∀ i, A i → B i → G i)
+    (hToG : ∀ i a₁ b₁ a₂ b₂, toG i a₁ b₁ = toG i a₂ b₂ → a₁ = a₂ ∧ b₁ = b₂) :
+    Injective (fun idx : (Σ (i : ι) (_ : A i) (_ : B i), Fin slots) =>
+      let j₀ : Σ i : ι, Fin (N_i i) := ⟨idx.1, eG idx.1 (toG idx.1 idx.2.1 idx.2.2.1)⟩
+      e ⟨j₀, 0, idx.2.2.2.cast (hC j₀.1 j₀.2).symm⟩) := by
+  rintro ⟨i₁, a₁, b₁, l₁⟩ ⟨i₂, a₂, b₂, l₂⟩ hxy
+  have h1 := e.injective hxy
+  have hFst : (⟨i₁, eG i₁ (toG i₁ a₁ b₁)⟩ : Σ i : ι, Fin (N_i i)) =
+      ⟨i₂, eG i₂ (toG i₂ a₂ b₂)⟩ := (Sigma.mk.inj_iff.mp h1).1
+  have hi : i₁ = i₂ := (Sigma.mk.inj_iff.mp hFst).1
+  subst hi
+  have hGrid : eG i₁ (toG i₁ a₁ b₁) = eG i₁ (toG i₁ a₂ b₂) :=
+    eq_of_heq (Sigma.mk.inj_iff.mp hFst).2
+  have ⟨ha, hb⟩ := hToG i₁ a₁ b₁ a₂ b₂ ((eG i₁).injective hGrid)
+  subst ha; subst hb
+  have hSnd := eq_of_heq (Sigma.mk.inj_iff.mp h1).2
+  have hCastEq := congrArg Prod.snd hSnd
+  have hSlot : l₁ = l₂ := Fin.ext (by
+    have hval := congrArg Fin.val hCastEq
+    simpa only [Fin.val_cast] using hval)
+  subst hSlot; rfl
+
 section BandBridgeOcc
 
 variable {n : ℕ} {M : Type uM} {L : Type uL}
@@ -104,31 +131,14 @@ private theorem bandBridge_occ_abstract
     let j₀ : Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step)) :=
       ⟨idx.1, Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩
     Fintype.equivFin layout ⟨j₀, 0, idx.2.2.2.cast (hAtomCount j₀.1 j₀.2).symm⟩
-  have hEmbOccInj : Injective embOcc := by
-    intro x y hxy
-    have h1 := (Fintype.equivFin layout).injective hxy
-    rcases x with ⟨i₁, a₁, m₁, l₁⟩
-    rcases y with ⟨i₂, a₂, m₂, l₂⟩
-    dsimp only [embOcc] at h1
-    have h2 : i₁ = i₂ := congrArg (fun q : layout => q.1.1) h1
-    subst h2
-    have hFst : (⟨i₁, Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₁ m₁)⟩ :
-        Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i₁ r_step))) =
-      ⟨i₁, Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₂ m₂)⟩ :=
-      (Sigma.mk.inj_iff.mp h1).1
-    have hGridEq : Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₁ m₁) =
-        Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₂ m₂) :=
-      eq_of_heq (Sigma.mk.inj_iff.mp hFst).2
-    have hPair := (Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step)).injective hGridEq
-    have ha : a₁ = a₂ := congrArg Prod.fst hPair
-    have hm : m₁ = m₂ := Subtype.ext (congrArg (fun p : E₀.chargedGridIndex R i₁ r_step => p.2.val) hPair)
-    subst ha; subst hm
-    have hSnd := eq_of_heq (Sigma.mk.inj_iff.mp h1).2
-    have hCastEq := congrArg Prod.snd hSnd
-    have hSlot : l₁ = l₂ := Fin.ext (by
-      have hval := congrArg Fin.val hCastEq
-      simpa only [Fin.val_cast] using hval)
-    subst hSlot; rfl
+  have hEmbOccInj : Injective embOcc :=
+    embOcc_injective_of_equiv
+      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
+      (Fintype.equivFin layout)
+      hAtomCount toGrid
+      (fun i a₁ m₁ a₂ m₂ hp =>
+        ⟨congrArg Prod.fst hp,
+         Subtype.ext (congrArg (fun p : E₀.chargedGridIndex R i r_step => p.2.val) hp)⟩)
   have hEmbSymm (idx : Idx) :
       (Fintype.equivFin layout).symm (embOcc idx) =
         ⟨⟨idx.1, Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
