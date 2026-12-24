@@ -35,8 +35,8 @@ universe u v
 to the exponent `65 / 32 ≥ 1`. -/
 theorem reached_amplitude_le_initial {n : ℕ} {M : Type u} [TopologicalSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    {ι : Type v} [Fintype ι]
-    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {r : ℝ // 0 < r})
+    {«ι» : Type v} [Fintype «ι»]
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → E n) (s : {r : ℝ // 0 < r})
     (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
     (Fstar : M → E (criticalDim n)) (σ : ℝ) (β cap : ℕ → ℝ) (ρ : ℝ)
     (record : ℕ → PhysicalIterationState (n := n) (M := M) →

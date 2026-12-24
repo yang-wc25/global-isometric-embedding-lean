@@ -281,8 +281,10 @@ theorem OriginalTerminalTemplates.material_haar_room_of_addresses
   obtain ⟨indices,covered⟩ := isCompact_univ.elim_finite_subcover balls
     (fun _=>Metric.isOpen_ball.preimage continuous_subtype_val) allS
   have indexFor (v:Vg) (null:v∈(N.row y).ker) (unit:unitAt v) :
-      ∃ u∈indices,v∈Metric.ball u.val (rad u) :=
-    mem_iUnion₂.mp (covered (mem_univ (⟨v,null,(enEq v).trans unit⟩ : S)))
+      ∃ u∈indices,v∈Metric.ball u.val (rad u) := by
+    obtain ⟨u, hu, hv⟩ := mem_iUnion₂.mp (covered (mem_univ (⟨v,null,(enEq v).trans unit⟩ : S)))
+    change v ∈ Metric.ball u.val (rad u) at hv
+    exact ⟨u, hu, hv⟩
   obtain ⟨nullity,v,member,unit⟩ := actual_full_row_unit_stress basis₀ «D» j₀ g x hx names
     (N.row y) (N.onto y atN)
   obtain ⟨v₀,hv₀,_⟩ := indexFor v member unit

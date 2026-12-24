@@ -1,5 +1,6 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
+import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership
-import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrata
 
 noncomputable section
 
