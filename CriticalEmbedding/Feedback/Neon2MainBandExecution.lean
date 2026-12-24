@@ -740,8 +740,10 @@ theorem execute_transport_band_on_partition
           exact h1.trans (by rw [mul_assoc]; exact mul_le_of_le_one_right (hCenv0 _ hmQ 0) hTailEnv1)⟩
     have hRefRe := forcingJet_mono_order (le_max_right (J_obs + 1) (m_prim + 3)) (hRefProfAll i a m l).1
     have hRefIm := forcingJet_mono_order (le_max_right (J_obs + 1) (m_prim + 3)) (hRefProfAll i a m l).2.1
-    exact ⟨ForcingJet.congr isOpen_univ Subset.rfl (ForcingJet.add isOpen_univ Subset.rfl hRefRe hDRe) (fun _ _ => by abel),
-      ForcingJet.congr isOpen_univ Subset.rfl (ForcingJet.add isOpen_univ Subset.rfl hRefIm hDIm) (fun _ _ => by abel)⟩
+    exact ⟨ForcingJet.congr isOpen_univ Subset.rfl (ForcingJet.add isOpen_univ Subset.rfl hRefRe hDRe)
+        (fun y _ => ((add_comm (GaussianPrimary.envelope y • (B_ref i a m l).realShape y) _).trans (sub_add_cancel _ _)).symm),
+      ForcingJet.congr isOpen_univ Subset.rfl (ForcingJet.add isOpen_univ Subset.rfl hRefIm hDIm)
+        (fun y _ => ((add_comm (GaussianPrimary.envelope y • (B_ref i a m l).imagShape y) _).trans (sub_add_cancel _ _)).symm)⟩
   have hPlacedAtt (N_att P_mom : ℕ) (hNQ : N_att + 1 ≤ Q_ord) (i : ↥E₀.labels)
       (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) (y : E n) :
       ForcingJet (N_att + 1) oneWidth univ {y}
@@ -760,9 +762,11 @@ theorem execute_transport_band_on_partition
         C_att_tot N_att P_mom / (1 + ‖y‖) ^ P_mom := by
       dsimp only [C_att_tot]; rw [add_div]
     exact ⟨(ForcingJet.congr isOpen_univ (subset_univ {y})
-        (ForcingJet.add isOpen_univ (subset_univ {y}) hRef.1 (hDiff.1.increase hDiffUp)) (fun _ _ => by abel)).increase (le_of_eq hAddEq),
+        (ForcingJet.add isOpen_univ (subset_univ {y}) hRef.1 (hDiff.1.increase hDiffUp))
+        (fun u _ => ((add_comm (GaussianPrimary.envelope u • (B_ref i a m l).realShape u) _).trans (sub_add_cancel _ _)).symm)).increase (le_of_eq hAddEq),
       (ForcingJet.congr isOpen_univ (subset_univ {y})
-        (ForcingJet.add isOpen_univ (subset_univ {y}) hRef.2 (hDiff.2.increase hDiffUp)) (fun _ _ => by abel)).increase (le_of_eq hAddEq)⟩
+        (ForcingJet.add isOpen_univ (subset_univ {y}) hRef.2 (hDiff.2.increase hDiffUp))
+        (fun u _ => ((add_comm (GaussianPrimary.envelope u • (B_ref i a m l).imagShape u) _).trans (sub_add_cancel _ _)).symm)).increase (le_of_eq hAddEq)⟩
   -- 5. Combine `room_hermitian_quadrature_error` (`B_ref`) + `room_outerWave_hermitian_diff_sum_jet` (`B_outer - B_ref`)
   let E_diff_h : ℝ := C_env (J_obs + 1) 0 * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (w : ℝ)) ^ (Q_ord + 1)
   have hEdiffNN : 0 ≤ E_diff_h := by
@@ -790,6 +794,21 @@ theorem execute_transport_band_on_partition
         (guardedSqExt (O i) (guard i) (s_i a))
         (fun trip => cutSlotChartForm (U.mark (q_path i a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
           (nativeSlotPowers (J := Uidx) cap Q_ord) (ρ_cut : ℝ) trip.2) (d : ℝ) x
+  have hContTrUnpack (i : ↥E₀.labels) :
+      (∀ s_i x u v, Φ_cut_chart i s_i x u v = Φ_cut_chart i s_i x v u) ∧
+      (∀ s₁ s₂, (∀ a, ContDiffOn ℝ ∞ (s₁ a) (O i)) → (∀ a, ContDiffOn ℝ ∞ (s₂ a) (O i)) →
+        ∀ x, Φ_cut_chart i (fun a y => s₁ a y + s₂ a y) x = Φ_cut_chart i s₁ x + Φ_cut_chart i s₂ x) ∧
+      (∀ x, Φ_cut_chart i (fun _ _ => 0) x = 0) ∧
+      (∀ s_i, (∀ a, ContDiffOn ℝ ∞ (s_i a) (O i)) → ContDiff ℝ ∞ (Φ_cut_chart i s_i)) ∧
+      (∀ s_i, (∀ a, ContDiffOn ℝ ∞ (s_i a) (O i)) →
+        tsupport (Φ_cut_chart i s_i) ⊆ closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ))) ∧
+      (∀ j ≤ J_neu + K + 1, ∀ s_i B_s, 0 ≤ B_s → (∀ a, ContDiffOn ℝ ∞ (s_i a) (O i)) →
+        (∀ a, WeightedJetBound (j + 1) w (O i) (s_i a) B_s) →
+        WeightedJetBound j w univ (fun x => Φ_cut_chart i s_i x -
+          (guard i x ^ 2) • ∑ a : Fin (R i.val).packet.count, s_i a x • normalMeanStressReader (R i.val).normal.stress ((raw_sub i x).1 a))
+          (((R i.val).packet.count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_neu + K + 2)) * B_g ^ 2) *
+            C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + site.amplitude ^ ((k_tail : ℝ) * ν)) * B_s)) :=
+    hContTr i
   have hRoomQuadTot :
       let J_max := J_neu + K + 1
       let C_S := (2 : ℝ) ^ (2 * J_max) * B_p * C_gram * ‖integerFeedbackStressRead j₀‖
@@ -866,11 +885,11 @@ theorem execute_transport_band_on_partition
       rw [hEq]; exact hDiffSm.add hHrefSm
     refine ⟨hOuterSm, add_nonneg hErrQuadNN hErrDiffNN, fun k' hk' x hx => ?_⟩
     have hPhiSm : ContDiffOn ℝ ∞ (Φ_cut_chart i σ_i) (site.chart (own i.val)).target :=
-      ((hContTr i).2.2.2.1 σ_i hσSm).contDiffOn
+      ((hContTrUnpack i).2.2.2.1 σ_i hσSm).contDiffOn
     have hSubEq : (fun y => Φ_cut_chart i σ_i y - chartTensorField (site.chart (own i.val)) H_outer y) =
-        fun y => (Φ_cut_chart i σ_i y - chartTensorField (site.chart (own i.val)) H_ref y) -
-          chartTensorField (site.chart (own i.val)) (H_outer - H_ref) y := by
-      funext y; rw [chartTensorField_sub]; simp
+        (fun y => Φ_cut_chart i σ_i y - chartTensorField (site.chart (own i.val)) H_ref y) -
+          chartTensorField (site.chart (own i.val)) (H_outer - H_ref) := by
+      funext y; change _ = (_ - _) - _; rw [chartTensorField_sub]; simp
     rw [hSubEq]
     have hAt1 : ContDiffAt ℝ k' (fun y => Φ_cut_chart i σ_i y - chartTensorField (site.chart (own i.val)) H_ref y) x :=
       ((hPhiSm.sub hHrefSm).contDiffAt ((site.chart (own i.val)).open_target.mem_nhds hx)).of_le (by simp)
@@ -905,7 +924,7 @@ theorem execute_transport_band_on_partition
         (fun x => Φ_cut_chart i s_i x -
           (guard i x ^ 2) • ∑ a : Fin (R i.val).packet.count, s_i a x • normalMeanStressReader (D_at i).stress ((raw_sub i x).1 a))
         (C_room * θ_eff * B_s) := by
-    have hD := (hContTr i).2.2.2.2.2 j (by omega) s_i B_s hBs hs hsJet
+    have hD := (hContTrUnpack i).2.2.2.2.2 j (by omega) s_i B_s hBs hs hsJet
     have hCntCast : ((R i.val).packet.count : ℝ) ≤ (sheetsCap : ℝ) := by exact_mod_cast hCntLe i
     have hUp : ((R i.val).packet.count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_neu + K + 2)) * B_g ^ 2) *
         C_tr * θ_eff * B_s ≤ C_room * θ_eff * B_s := by
@@ -957,7 +976,7 @@ theorem execute_transport_band_on_partition
       exact hqFreq i a ((rule i a m).node l) (node_sub i a m l) (hNodeSubEq i a m l) _ hmO
     have hBodyEq : (B_outer i a m l).body =
         primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) m.val) d := by
-      dsimp only [FixedGaussianMaterial.body]
+      change primaryCutoffBody (B_outer i a m l).cutoff (B_outer i a m l).center (B_outer i a m l).width = _
       rw [hBoCut i a m l, hBoCtr i a m l, hBoW i a m l]; rfl
     refine ⟨hP.1, hP.2.1, hP.2.2.1, hP.2.2.2.1, ?_⟩
     rw [hBodyEq, hFreqEq]; exact hP.2.2.2.2
@@ -975,14 +994,19 @@ theorem execute_transport_band_on_partition
               (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d) := by
       ext idx
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
-      have hCh : (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).chart = site.chart (own idx.1.val) := by
-        change site.chart (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).source = _; rw [hBoSrc]
+      have hCh : (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).chart = site.chart (own idx.1.val) :=
+        congrArg site.chart (hBoSrc idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
       have hBd : (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).body =
           primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
             (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d := by
-        dsimp only [FixedGaussianMaterial.body]; rw [hBoCut, hBoCtr, hBoW]; rfl
+        change primaryCutoffBody (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).cutoff
+            (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).center
+            (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).width = _
+        rw [hBoCut idx.1 idx.2.1 idx.2.2.1 idx.2.2.2, hBoCtr idx.1 idx.2.1 idx.2.2.1 idx.2.2.2,
+          hBoW idx.1 idx.2.1 idx.2.2.1 idx.2.2.2]
+        rfl
       rw [hCh, hBd]
-    rw [hEqF]; exact hOcc b z hz
+    dsimp only; rw [hEqF]; exact hOcc b z hz
   let site_dem : MixedPhysicalSite Reg L n M := { site with demand := T_dem }
   let B_outer_dem (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :
       FixedGaussianMaterial site_dem :=
@@ -1013,9 +1037,9 @@ theorem execute_transport_band_on_partition
       (fun i => by change ‖integerFeedbackStressRead (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
       C_scale B_demand hCscale0 hBdem0 hDemandSm hDemandJet
       (fun i x hx a m_sq hm0 hm1 H hH => (hMeanRoom i).2.2.2.2.2 m_sq hm0 hm1 x hx a H hH)
-      Φ_cut_chart (fun i => (hContTr i).1) (fun i => (hContTr i).2.1) (fun i => (hContTr i).2.2.1)
-      hPartSpec.2.2.2.2.2.2.2.2.2.2.2.1 (fun i s_i hs => ((hContTr i).2.2.2.1 s_i hs).contDiffOn)
-      (fun i => (hContTr i).2.2.2.2.1) C_room θ_eff
+      Φ_cut_chart (fun i => (hContTrUnpack i).1) (fun i => (hContTrUnpack i).2.1) (fun i => (hContTrUnpack i).2.2.1)
+      hPartSpec.2.2.2.2.2.2.2.2.2.2.2.1 (fun i s_i hs => ((hContTrUnpack i).2.2.2.1 s_i hs).contDiffOn)
+      (fun i => (hContTrUnpack i).2.2.2.2.1) C_room θ_eff
       (by dsimp only [C_room]; positivity)
       (by have hd : 0 < (d : ℝ) := d.property; have hw : 0 < (w : ℝ) := w.property; have hs : 0 < site.amplitude := site.positive
           dsimp only [θ_eff, θ_tr]; positivity) hPhiDiff
@@ -1024,14 +1048,15 @@ theorem execute_transport_band_on_partition
       hContr hPosCap hCsqrt0
       (fun i σ hσSm hσJ hσP => hSqrtPrice i σ hσSm ⟨hσJ.1.trans hBσCap, fun k' hk' x hx => (hσJ.2 k' hk' x hx).trans hBσCap⟩ hσP)
       baseCost B_pos hBpos hBposAt L_at B_outer_dem
-      (fun i a m l => ⟨hBoSrc i a m l, hBoCtr i a m l, hBoW i a m l, by rw [hBoFreq]; exact hRefFreqBd i a m l, hBoCut i a m l⟩)
+      (fun i a m l => ⟨hBoSrc i a m l, hBoCtr i a m l, hBoW i a m l, by rw [hBoFreq i a m l]; exact hRefFreqBd i a m l, hBoCut i a m l⟩)
       P_prof_tot hPlacedProf C_att_tot
       (fun N_att P_mom hNQ => add_nonneg (hCattPos N_att P_mom).le (hCenv0 (N_att + 1) hNQ P_mom))
       hPlacedAtt (fun i a m l => (rule i a m).weight l)
       (fun i a m l => ((rule i a m).positive l).le)
       (fun i a m l => (Finset.single_le_sum (fun l' _ => ((rule i a m).positive l').le) (Finset.mem_univ l)).trans_eq (rule i a m).total)
       (fun i a m l => by
-        dsimp only [B_outer_dem, FixedGaussianMaterial.body]; rw [hBoCut, hBoCtr, hBoW]; exact hAtomInQ i m)
+        change primaryCutoffBody (B_outer i a m l).cutoff (B_outer i a m l).center (B_outer i a m l).width ⊆ _
+        rw [hBoCut i a m l, hBoCtr i a m l, hBoW i a m l]; exact hAtomInQ i m)
       (err_quad + err_diff) (add_nonneg hErrQuadNN hErrDiffNN) hRoomQuadTot
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseOuter countRate hOccOuter hStepRatio
       S_ord ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩ E_str
