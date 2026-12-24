@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeOriginalMaterialCenterSigns
 import CriticalEmbedding.Coefficients.NativeMaterialEnergyTransport
 import CriticalEmbedding.Coefficients.NativeMaterialSpectralTime
 import CriticalEmbedding.Coefficients.NativeOrdinaryReadCoordinates
@@ -105,60 +106,6 @@ local notation "AngularTime" => ℝ×ℝ
 local notation "Pairs" => ((Fin 2 → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin 2) ℝ)
 local notation "Enc" c:arg h:arg im:arg => cubicKernelCoordinatesEquiv (MarkCmp c h im).ker
 local notation "Sig" c:arg h:arg im:arg => CubicKernelCoordinates (MarkCmp c h im).ker
-
-theorem MaterialKernelPatch.original_moving_ordinary_center_values
-    (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (piv : CubicWitnessPivot Cov ℝ) (ξ : Cov) (σ : (MarkCmp c hc imm).ker) (sign : ℝ)
-    (moving : P.originalMovingOrdinaryAt b c hc imm piv ξ σ sign) :
-    piv.read ξ=1 ∧ 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
-      ((MarkTensor c hc imm) σ).val := by
-  obtain ⟨θ,fixed,«near»⟩ := moving
-  have f₀ : θ (c,0)=0 := fixed.self_of_nhds
-  obtain ⟨_,_,_,projective,_,positive⟩ := «near».self_of_nhds
-  constructor
-  · simpa only [f₀,Submodule.coe_zero,add_zero] using projective
-  · simpa only [f₀,Submodule.coe_zero,add_zero,LinearEquiv.symm_apply_apply,P.varyingStressEquiv_self] using positive
-
-/-- Preserve the strict signed inequality for the actual stress represented
-by arbitrary nearby coordinates in its own moving kernel. -/
-theorem MaterialKernelPatch.ordinary_signed_square_near
-    (c : ChartParam) (hc : c∈P.rawSource) (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
-    (width : lo<hi) (spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := f) ord radius B)
-    (hf : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw j)) (hflag : ∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
-    (hsite : ∀ j,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds j))
-    {V : Type*} [TopologicalSpace V] (π : V → ChartParam) (ξ : V → Cov) (σ : V → Sig c hc imm)
-    (x : V) (hπ : π x=c) (sπ : ContinuousAt π x) (sξ : ContinuousAt ξ x) (sσ : ContinuousAt σ x)
-    (sign : ℝ) (positive : 0<sign*originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ξ x))
-      ((MarkTensor c hc imm) ((Enc c hc imm).symm (σ x))).val) :
-    ∀ᶠ y in 𝓝 x,∃ h : π y∈P.rawSource,
-      let Q := P.varyingStressEquiv b c.1 c.2 hc (π y).1 (π y).2 h imm ((Enc c hc imm).symm (σ y))
-      0<sign*originalSquare (I := IM) (μ (π y).2).1.1 ((MarkCot (π y) h) (ξ y))
-        ((MarkTensor (π y) h imm) Q).val := by
-  obtain ⟨A,sA,_,read,_⟩ := P.fixed_value_direction_field b width spray c.1 c.2 hc imm hf hflag hsite
-  let score (y : V) := sign*coefficientPair (MarkCmp c hc imm).ker (A (π y) (ξ y) (ξ y)) (σ y)
-  have spec (p : ChartParam) (hp : p∈P.rawSource) (v : Cov) (σ' : Sig c hc imm) :
-      0<sign*coefficientPair (MarkCmp c hc imm).ker (A p v v) σ' ↔
-        0<sign*originalSquare (I := IM) (μ p.2).1.1 ((MarkCot p hp) v)
-          ((MarkTensor p hp imm) (P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm
-            ((Enc c hc imm).symm σ'))).val := by
-    let Q := P.varyingStressEquiv b c.1 c.2 hc p.1 p.2 hp imm ((Enc c hc imm).symm σ')
-    have t := (P.compression_pencil_reads b p.1 (MarkAt p.1 p.2) hp imm).choose_spec.2.2 ((MarkTensor p hp imm) Q) v sign
-    change 0<sign*kernelForm (MarkForms p) (MarkCmp p hp imm)
-      ((MarkTensor p hp imm).symm ((MarkTensor p hp imm) Q)) v v ↔ _ at t
-    rw [(MarkTensor p hp imm).symm_apply_apply] at t
-    rw [coefficientPair_apply,(read p.1 p.2 hp v).2]
-    exact t
-  have inside : π x∈P.rawSource := by rwa [hπ]
-  have atX : 0<score x := by
-    change 0<sign*coefficientPair (MarkCmp c hc imm).ker (A (π x) (ξ x) (ξ x)) (σ x)
-    rw [hπ]
-    exact (spec c hc _ _).mpr (by simpa only [P.varyingStressEquiv_self] using positive)
-  have op := (sA.continuousOn.continuousAt (P.raw_submersion.1.mem_nhds inside)).comp sπ
-  have sc : ContinuousAt score x :=
-    continuousAt_const.mul (((coefficientPair (MarkCmp c hc imm).ker).continuousAt.comp
-      ((op.clm_apply sξ).clm_apply sξ)).clm_apply sσ)
-  filter_upwards [sπ.eventually (P.raw_submersion.1.mem_nhds inside),sc.eventually (Ioi_mem_nhds atX)] with y hp pos
-  exact ⟨hp,(spec _ hp _ _).mp pos⟩
 
 /-- Exact original table and both original null equations at a single member
 of the material bracket. The stress that determines the sign is allowed to
