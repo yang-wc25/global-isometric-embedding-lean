@@ -111,7 +111,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       early₂ slowFee₂_0 jointFee₂_0 _hEarly₂ hslow₂_0
     let R_row₂_0_nn : ℝ := max (tolerance + quote.Kfast + quote.η) 0
     obtain ⟨stageCap₀, _hCap₀Lt1, hSolve₀⟩ :=
-      exists_stage_twoBand_closure_pack hn hMne _hcut hradius bank _hsmoothShape _hsmoothJet
+      exists_stage_twoBand_closure_pack hn hMne _hcut hradius cbk bank _hsmoothShape _hsmoothJet
         geometry _hpartCarry 0 dv c_exp hc1 ε₀ hε₀
         (fun ib g' hib hg' => let ⟨s', p', h'⟩ := hOpenStrataAll ib g' hib hg'; ⟨s', p', h' 0⟩)
         floor cap_ang freq_r Bβ B_left hfloor hcap_ang hfreq_r hBβ hBleft
@@ -137,7 +137,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       initial _hinitPos rowCost inverseCost slow jointCost R_row₂ slowFee₂ jointFee₂
       _hrow0 _hinv0 _hslow0 _hjoint0 hRrow₂0 hRrow₂NN hslow₂0Eq hjoint₂0Eq hslow₂Ge1 own
     have hPackSucc (k : ℕ) :=
-      exists_stage_twoBand_closure_pack hn hMne _hcut hradius bank _hsmoothShape _hsmoothJet
+      exists_stage_twoBand_closure_pack hn hMne _hcut hradius cbk bank _hsmoothShape _hsmoothJet
         geometry _hpartCarry (k + 1) dv c_exp hc1 ε₀ hε₀
         (fun ib g' hib hg' => let ⟨s', p', h'⟩ := hOpenStrataAll ib g' hib hg'; ⟨s', p', h' (k + 1)⟩)
         floor cap_ang freq_r Bβ B_left hfloor hcap_ang hfreq_r hBβ hBleft
