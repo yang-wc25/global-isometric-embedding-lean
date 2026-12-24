@@ -202,14 +202,18 @@ abbrev mixedPrimaryCoverCastLive {n : ℕ} {M : Type uM} {L : Type uL}
 
 /-- Transparent Band-0 totalized `rim.affine` phase register. -/
 abbrev rimPhaseLeft {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L]
     {site : MixedPhysicalSite Reg L n M} (rim : MaterialPhaseCollar site.atlas site.window)
     {cnt : ℕ} (hPos : 0 < cnt) (src : Fin cnt → FixedGaussianMaterial site) : Reg → M → ℝ :=
   fun k => rimAffineOfMat rim (src (idxClamp hPos (Sum.elim id id k)))
 
 /-- Transparent Band-0 live `MixedPhysicalSite` with totalized `rim.affine` phases. -/
 abbrev rimLiveLeft {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L]
     (site : MixedPhysicalSite Reg L n M) (rim : MaterialPhaseCollar site.atlas site.window)
     {cnt : ℕ} (hPos : 0 < cnt) (src : Fin cnt → FixedGaussianMaterial site) (d : Pos) :
     MixedPhysicalSite Reg L n M :=
@@ -217,7 +221,9 @@ abbrev rimLiveLeft {n : ℕ} {M : Type uM} {L : Type uL}
 
 /-- Transparent two-band live `MixedPhysicalSite` merging Band-0 and Band-1 totalized `rim.affine` phases. -/
 abbrev rimLiveBoth {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L]
     (site : MixedPhysicalSite Reg L n M) (rim : MaterialPhaseCollar site.atlas site.window)
     {cnt₀ cnt₁ : ℕ} (hPos₀ : 0 < cnt₀) (hPos₁ : 0 < cnt₁)
     (src₀ : Fin cnt₀ → FixedGaussianMaterial site) (src₁ : Fin cnt₁ → FixedGaussianMaterial site)
@@ -226,6 +232,7 @@ abbrev rimLiveBoth {n : ℕ} {M : Type uM} {L : Type uL}
     (mergeLeftRightPhases (rimPhaseLeft rim hPos₀ src₀) (rimPhaseLeft rim hPos₁ src₁))
     (mergeLeftRightWaves (fun _ => (d₀ : ℝ) ^ 2) (fun _ => (d₁ : ℝ) ^ 2))
 
+set_option backward.isDefEq.respectTransparency true in
 /-- **Enlarged W2 Covers + Totalized `rim.affine` Registers + One-Call Carrier Transfer**:
 Given elected sub-ball nodes `(node₀, node₁)` and positive weights `(wt₀, wt₁)` (zero `cbk`!):
 1. Builds dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)` via
@@ -239,7 +246,6 @@ Given elected sub-ball nodes `(node₀, node₁)` and positive weights `(wt₀, 
 4. Transfers ANY W2 enlarged-cover carrier oracle (`hOracleCov`) + solving-ball affine germ
    guarantee (`hGermCov`) directly onto ANY transport primaries `(U_tr, P_tr, cover_tr_0, cover_tr_1)`
    on `live_L` (Band-0 coarse `e`) and `live_both` (two-band uniform fine `e + 2 * β`)! -/
-set_option backward.isDefEq.respectTransparency true in
 theorem build_twoBand_enlarged_covers_and_rim_carriers
     {n h_dim : ℕ} {M : Type uM} {L : Type uL} {H₀ H₁ : L → Type*} {S BIdx F₁ : Type}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -651,7 +657,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     enlarge_chargedBufferedCover_for_transport (Hh := H₀) (site := site) (installed := instW2) (owner := own₀)
       (laws := constRadialLaw H₀) (bodies := constRadialBody H₀)
       (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
-      (U_tgt := U₀) rfl (fun a => .inl a.val) (fun _ => rfl)
+      (U_std := U₀) (U_tgt := U₀) rfl (fun a => .inl a.val) (fun _ => rfl)
       rawCov₀ src₀ (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
         (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ hLayoutRaw₀
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
@@ -659,16 +665,23 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   apply Exists.elim hEn₀
   intro cover_en₀ hEn₀S
-  have layout_en₀ := hEn₀S.1
-  have hSmall_en₀ := hEn₀S.2.1
-  have hSrc_en₀ := hEn₀S.2.2.1
+  have layout_en₀ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ cover_en₀ src₀
+      (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ := by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.1
+  have hSmall_en₀ : ∀ a, cover_en₀.body a ⊆ closedBall (src₀ a).center cutRad₀ := fun a => by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.2.1 a
+  have hSrc_en₀ : ∀ a, cover_en₀.source a = rawCov₀.source a := fun a => by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.2.2.1 a
   have hPrim_en₀ := hEn₀S.2.2.2.1
-  have hExtra_en₀ := hEn₀S.2.2.2.2
+  have hExtra_en₀ : ∀ a, extraBody₀ a ⊆ cover_en₀.body a := fun a => by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₀S.2.2.2.2 a
   have hEn₁ :=
     enlarge_chargedBufferedCover_for_transport (Hh := H₁) (site := site) (installed := instW2) (owner := own₁)
       (laws := constRadialLaw H₁) (bodies := constRadialBody H₁)
       (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
-      (U_tgt := P₀) rfl (fun k => .inr k.val) (fun _ => rfl)
+      (U_std := ⟨P₀.weight, sampledPrimaryLabel⟩) (U_tgt := P₀) rfl (fun k => .inr k.val) (fun _ => rfl)
       rawCov₁ src₁ (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
         (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ hLayoutRaw₁
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
@@ -676,11 +689,18 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   apply Exists.elim hEn₁
   intro cover_en₁ hEn₁S
-  have layout_en₁ := hEn₁S.1
-  have hSmall_en₁ := hEn₁S.2.1
-  have hSrc_en₁ := hEn₁S.2.2.1
+  have layout_en₁ : ReachedGaussianPartition.ChargedBufferedLayout (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ cover_en₁ src₁
+      (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ := by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.1
+  have hSmall_en₁ : ∀ k, cover_en₁.body k ⊆ closedBall (src₁ k).center cutRad₁ := fun k => by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.2.1 k
+  have hSrc_en₁ : ∀ k, cover_en₁.source k = rawCov₁.source k := fun k => by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.2.2.1 k
   have hPrim_en₁ := hEn₁S.2.2.2.1
-  have hExtra_en₁ := hEn₁S.2.2.2.2
+  have hExtra_en₁ : ∀ k, extraBody₁ k ⊆ cover_en₁.body k := fun k => by
+    simpa only [finCongr_apply, Fin.cast_refl] using hEn₁S.2.2.2.2 k
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
@@ -750,9 +770,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       o idx hLive
     have hW2Cell := hW2Inst o idx hLive
     exact transport_twoBand_carriers_on_rim_affine (q := q) site rim j₀ dual basis rates budget J
+      (U₀ := U₀) (P₀ := P₀)
       src₀ src₁ d₀ d₁ (blockExponent stage) par.β Δ phaseW2 wavesW2
-      (fun a => by simp only [wavesW2, twoPartitionWaveRegister, a.isLt, ↓reduceIte])
-      (fun k => by simp only [wavesW2, twoPartitionWaveRegister, k.isLt, ↓reduceIte])
+      (fun a => if_pos a.isLt)
+      (fun k => if_pos k.isLt)
       cover_en₀ cover_en₁ hPrim_en₀
       (rimPhaseLeft rim hPos₀ src₀)
       (rimPhaseLeft rim hPos₁ src₁)
