@@ -86,10 +86,12 @@ local notation "Y" => E (criticalDim n)
 local notation "S₀" => StressCoordinateModel n
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ, X) M] in
 private theorem occupiedFeedbackPalette_zero (U V Z : Weight) (B : Set M) :
     occupiedFeedbackPalette U V Z 0 B = U.occupiedLetters B := by
   simp [occupiedFeedbackPalette]
 
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ, X) M] in
 private theorem occupiedFeedbackPalette_one (U V Z : Weight) (B : Set M) :
     occupiedFeedbackPalette U V Z 1 B = U.occupiedLetters B ∪ V.occupiedLetters B := by
   simp [occupiedFeedbackPalette]
@@ -846,8 +848,9 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     PhysicalQuarticPacketSolve A centers s hs B.block g Fstar ((s : ℝ) * μ) r par.β p := by
   classical
   -- Rewrite Stage-C hypotheses from `twoBandStageAPar` to free `par` BEFORE `subst hSampEq`
-  -- (avoids running `kabstract` over the 50-line `twoTierSampling` term!)
+  -- with `respectTransparency true` so `kabstract` skips semireducible defs (489s → <0.1s)!
   have hParSym : twoBandStageAPar n r dv c_exp = par := hParDef.symm
+  set_option backward.isDefEq.respectTransparency true in
   rw [hParSym] at hStageC hOrd0 hOrd1 hOrd2 hUatt_S0 hUatt_S1 hStage1ReqLe hStage2ReqLe
   -- Unify free `par` with `twoTierSampling` once (zero dependent casts!)
   subst hSampEq
@@ -951,7 +954,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     have hβle : par.β ≤ par.β + par.η := by linarith only [par.eta_pos]
     calc
       (L_cov : ℝ) = (2 * (n : ℝ)) * par.β := by
-        simp only [L_cov, NNReal.coe_mul, NNReal.coe_natCast, NNReal.coe_ofNat, NNReal.coe_mk]
+        change (((n : ℝ≥0) * 2 : ℝ≥0) : ℝ) * par.β = (2 * (n : ℝ)) * par.β
+        push_cast
         ring
       _ ≤ (L_cnt : ℝ) * par.β := mul_le_mul_of_nonneg_right h2n par.beta_pos.le
       _ ≤ (L_cnt : ℝ) * (par.β + par.η) := mul_le_mul_of_nonneg_left hβle (NNReal.coe_nonneg _)
@@ -989,7 +993,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       dist z (centerU u) ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) :=
     mem_closedBall.mp (((hUmeta u).2.2.2.2.2 hz).2)
   have hLeftLabelsU : HasOnlyLeftLabels U := fun u k => by
-    rw [(hUmeta u).1, Finsupp.single_eq_of_ne (by simp)]
+    rw [(hUmeta u).1, Finsupp.single_eq_of_ne (by rintro ⟨⟩)]
   have hLeftPrimU : ∀ u, ∃ k, coverU.primary u = .inl k := fun u => ⟨(emb₀ u).val, (hUmeta u).2.1⟩
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-par.β) := by
     simpa only [Real.rpow_zero] using
@@ -999,11 +1003,12 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
   have hSqrtLeRhit : Real.sqrt (n : ℝ) * (coarse : ℝ) ≤ R_hit := by
     have h1 : Real.sqrt (n : ℝ) ≤ (n : ℝ) + 1 := by
       have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-      have hsq : Real.sqrt (n : ℝ) ≤ max 1 (n : ℝ) := by
-        rcases le_total (n : ℝ) 1 with hle | hge
-        · exact (Real.sqrt_le_one.mpr hle).trans (le_max_left 1 _)
-        · exact (Real.sqrt_le_self hge).trans (le_max_right 1 _)
-      exact hsq.trans (max_le (by linarith only [hn]) (by linarith only [hn]))
+      by_contra hlt
+      push_neg at hlt
+      have hsq : ((n : ℝ) + 1) * ((n : ℝ) + 1) < Real.sqrt (n : ℝ) * Real.sqrt (n : ℝ) :=
+        mul_self_lt_mul_self (by linarith only [hn]) hlt
+      rw [Real.mul_self_sqrt hn] at hsq
+      nlinarith only [hn, hsq]
     exact (mul_le_mul_of_nonneg_right h1 hCoarsePos.le).trans hRhitCross
   -- Radius ladder inequalities for Stages 0, 1, 2
   have h2sqLeR0 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ R_key0 := by
@@ -1108,7 +1113,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
               A_cmp = A_cmp * 1 := (mul_one A_cmp).symm
               _ ≤ A_cmp * (A_cmp + 1) := mul_le_mul_of_nonneg_left (by linarith only [hA1]) (zero_le_one.trans hA1)
           linarith only [this]
-        exact add_le_add_right (mul_le_mul_of_nonneg_right hA2 (NNReal.coe_nonneg R_harm)) _
+        exact add_le_add (mul_le_mul_of_nonneg_right hA2 (NNReal.coe_nonneg R_harm)) le_rfl
       exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1 hCoarsePos.le) hPowPos.le).trans hRhit0
     have hCarrier1 : ∀ c : Cuts,
         let z := nativeGridCenter (origin c.val.1) coarse c.val.2
