@@ -183,6 +183,20 @@ class CacheTest(unittest.TestCase):
         del wanted[PARENT], wanted["B"]
         self.assertEqual([a["id"] for a in iterator], [12, 20])
 
+    def test_concurrent_fetch_reserves_bytes_and_excludes_leaf(self):
+        entries = [dict(id=n, name=b.PREFIX+str(n)+"-1-all", size_in_bytes=20,
+                        workflow_run=dict(id=n)) for n in range(1, 21)]
+        calls = []
+        def miss(item):
+            calls.append(item[0]["id"])
+            return False
+        with patch.dict(os.environ, GITHUB_REF_NAME="main"), patch.object(r, "artifact_pages", return_value=entries), \
+                patch.object(r, "MAX_DOWNLOAD", 65), patch.object(r, "fetch_delta", miss):
+            r.restore({PARENT:"one", LEAF:"two"}, LEAF)
+            self.assertEqual(sorted(calls), [18, 19, 20])
+            r.restore({LEAF:"two"}, LEAF)
+            self.assertEqual(len(calls), 3)
+
     def test_backup_restored_if_file_move_fails(self):
         raw = self.archive()
         dest = b.ROOT / (STEM+".olean")
