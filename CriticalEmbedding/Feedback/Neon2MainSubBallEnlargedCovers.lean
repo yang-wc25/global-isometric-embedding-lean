@@ -12,7 +12,7 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -44,6 +44,9 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
+
+abbrev ecLay (Labels : Type*) (Grid : Labels → Type*) [∀ i, Fintype (Grid i)] (slots : ℕ) : Type _ :=
+  Σ q : (Σ i : Labels, Fin (Fintype.card (Grid i))), Fin 1 × Fin slots
 
 /-! ## Section 1: Admission, Nonempty Lattice Sites & Gaussian Menu Frequency Identification -/
 
@@ -170,7 +173,52 @@ theorem room_gaussian_menu_frequency_eq
   change (1 : ℝ) • (P.original j).frequency pt = (P.original j).frequency pt
   exact one_smul ℝ _
 
+omit [DecidableEq L] in
+private theorem chargedGridPhaseAt_freq_eq
+    {site : MixedPhysicalSite Reg L n M} {owner : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : ∀ i, Hh i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {bodies : ∀ i, Hh i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (owner xm) tensor metric
+      (laws (owner xm)) (bodies (owner xm)) r xm)
+    (E₀ : ReachedGaussianPartition R) (order : ℕ) (step : Pos) (d : ℝ) (slots : ℕ)
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (shape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (packets : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step),
+      RadialFixedMomentPacket (arity v.1) 0 slots)
+    (node : ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots)
+    (hAct : physicalLatticeSite (step : ℝ)
+        (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).2.val) ∈
+        (R node.1.1.val).active) :
+    (E₀.chargedGridPhaseAt R order step d
+      (fun i l => E₀.radialSiteMomentAtoms R order i (arity i) (shape i)
+        (packets ⟨i, (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l⟩)) node).2.2 =
+      ((R node.1.1.val).packet.original
+        (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)).frequency
+        (physicalLatticeSite (step : ℝ)
+          (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).2.val),
+         ((R node.1.1.val).packet.original
+           (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)).offset
+           (physicalLatticeSite (step : ℝ)
+             (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).2.val)) +
+           (R node.1.1.val).packet.samplingRadius •
+             ((R node.1.1.val).packet.key
+               (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)
+               (radialMomentCommonRead (R node.1.1.val).packet.sheet (R node.1.1.val).packet.arity
+                 (arity node.1.1) (shape node.1.1)
+                 ((packets ⟨node.1.1,
+                   (Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2⟩).rule.node node.2.2))).val) :=
+  room_gaussian_menu_frequency_eq R E₀ order node.1.1
+    (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)
+    (radialMomentCommonRead (R node.1.1.val).packet.sheet (R node.1.1.val).packet.arity
+      (arity node.1.1) (shape node.1.1)
+      ((packets ⟨node.1.1,
+        (Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2⟩).rule.node node.2.2))
+    d hAct
+
 end BasicRoomHelpers
+
+attribute [local irreducible] Fintype.equivFin physicalLatticeSite primaryCutoffBody
 
 /-! ## Section 3: Enlarged Covers, `rim.affine` Registers & One-Call Transport Carrier Transfer -/
 
@@ -451,14 +499,12 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     let U₀ : Weight := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
     let P₀ : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2),
       fun k => Finsupp.single (.inr k.val) 1⟩
-    let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
-    let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
-    let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
-    let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
-    let pick₀ := fun l : Fin U₀.weight.count => index₀ (room₀ l) ((Fintype.equivFin lay₀).symm l).1.2
-    let pick₁ := fun l : Fin P₀.weight.count => index₁ (room₁ l) ((Fintype.equivFin lay₁).symm l).1.2
-    let slot₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).2.2
-    let slot₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).2.2
+    let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm l).1.1
+    let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin (ecLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm l).1.1
+    let pick₀ := fun l : Fin U₀.weight.count => index₀ (room₀ l) ((Fintype.equivFin (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm l).1.2
+    let pick₁ := fun l : Fin P₀.weight.count => index₁ (room₁ l) ((Fintype.equivFin (ecLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm l).1.2
+    let slot₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)).symm l).2.2
+    let slot₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin (ecLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)).symm l).2.2
     (∀ (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
        (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
        (hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val),
@@ -566,22 +612,24 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
           (∀ (m : Reg →₀ ℤ), m.support ⊆ pal_tr_0_B ∪ pal_tr_1_B → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
             Nonempty (MaterialGridCarrierSource (q := q) live_both j₀ dual basis rates budget J o m
               (c_cell o idx) r_cell (blockExponent stage + 2 * par.β) Δ))) := by
-  intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
+  intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀
     room₀ room₁ pick₀ pick₁ slot₀ slot₁ hW2All
+  let lay₀ := ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀
+  let lay₁ := ecLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
   have hPos₀ : 0 < U₀.weight.count := hMne.elim fun x₀ => by
-    obtain ⟨y₀, hy₀, _⟩ := E₀.covers x₀
-    let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
-    obtain ⟨m₀, hm₀⟩ := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
-    have hNe : Nonempty (E₀.chargedGridIndex R₀ i₀ step₀) := ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
+    have hCov := E₀.covers x₀
+    let i₀ : ↥E₀.labels := ⟨hCov.choose, hCov.choose_spec.1⟩
+    have hLat := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
+    have hNe : Nonempty (E₀.chargedGridIndex R₀ i₀ step₀) := ⟨(⟨0, hCntPos₀ i₀⟩, ⟨hLat.choose, hLat.choose_spec⟩)⟩
     have hCardPos : 0 < Fintype.card (E₀.chargedGridIndex R₀ i₀ step₀) := Fintype.card_pos
     have hLayNe : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
     exact @Fintype.card_pos lay₀ _ hLayNe
   have hPos₁ : 0 < P₀.weight.count := hMne.elim fun x₀ => by
-    obtain ⟨y₁, hy₁, _⟩ := E₁.covers x₀
-    let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
-    obtain ⟨m₁, hm₁⟩ := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
-    have hNe : Nonempty (E₁.chargedGridIndex R₁ i₁ step₁) := ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
+    have hCov := E₁.covers x₀
+    let i₁ : ↥E₁.labels := ⟨hCov.choose, hCov.choose_spec.1⟩
+    have hLat := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
+    have hNe : Nonempty (E₁.chargedGridIndex R₁ i₁ step₁) := ⟨(⟨0, hCntPos₁ i₁⟩, ⟨hLat.choose, hLat.choose_spec⟩)⟩
     have hCardPos : 0 < Fintype.card (E₁.chargedGridIndex R₁ i₁ step₁) := Fintype.card_pos
     have hLayNe : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
     exact @Fintype.card_pos lay₁ _ hLayNe
@@ -672,7 +720,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∈ (R₀ (room₀ u).val).active :=
       ((E₀.buffer (room₀ u).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ _).mp (pick₀ u).2.property)
-    exact h1.trans (room_gaussian_menu_frequency_eq R₀ E₀ 0 (room₀ u) (pick₀ u).1 _ (d₀ : ℝ) hAct)
+    exact h1.trans (chargedGridPhaseAt_freq_eq R₀ E₀ 0 step₀ (d₀ : ℝ) slots₀ arity₀ shape₀ packets₀
+      ((Fintype.equivFin lay₀).symm u) hAct)
   have hFreq₁ (k : Fin P₀.weight.count) :
       (src₁ k).frequency =
         ((R₁ (room₁ k).val).packet.original (pick₁ k).1).frequency
@@ -686,8 +735,9 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val ∈ (R₁ (room₁ k).val).active :=
       ((E₁.buffer (room₁ k).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ _).mp (pick₁ k).2.property)
-    exact h1.trans (room_gaussian_menu_frequency_eq R₁ E₁ 0 (room₁ k) (pick₁ k).1 _ (d₁ : ℝ) hAct)
-  refine ⟨hPos₀, hPos₁, src₀, src₁, ?_, ?_, ?_⟩
+    exact h1.trans (chargedGridPhaseAt_freq_eq R₁ E₁ 0 step₁ (d₁ : ℝ) slots₁ arity₁ shape₁ packets₁
+      ((Fintype.equivFin lay₁).symm k) hAct)
+  refine ⟨hPos₀, hPos₁, src₀, src₁, And.intro ?_ (And.intro ?_ ?_)⟩
   · intro u
     refine ⟨(layoutRaw₀.2 u).1, (rows₀ u).2.2.1, hFreq₀ u, ?_⟩
     simp only [Sum.elim_inl, id_eq, idxClamp_lt hPos₀ u]
