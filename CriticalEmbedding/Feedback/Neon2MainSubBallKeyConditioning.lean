@@ -37,6 +37,16 @@ open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
