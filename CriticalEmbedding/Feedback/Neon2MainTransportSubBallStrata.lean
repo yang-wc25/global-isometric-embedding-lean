@@ -174,8 +174,11 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
   obtain ⟨U, hU, hPack⟩ := hStrata
   let law : ∀ j : Fin k, Measure (NativeMarkSource 96 (arity j + 1)) :=
     fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
-  letI (j : Fin k) := nativeMark_volume_haar (arity j)
-  letI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
+  haveI (j : Fin k) := nativeMark_volume_haar (arity j)
+  haveI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
+  haveI (j : Fin k) : BorelSpace (NativeMarkSource 96 (arity j + 1)) := by
+    unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+    infer_instance
   let μ : Measure (radialMomentAmbient arity) := Measure.pi law
   let U_sub : Fin slots → Set (radialMomentBody arity) :=
     fun s => φ '' (U s ∩ {x : radialMomentBody arity | x.val ∈ interior (radialMomentBody arity)})
