@@ -26,13 +26,14 @@ open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.Prima
 open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
 open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.SignedPencils.P04
-open CriticalEmbedding.NewBatch09
+open CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
+open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2MainStageA
 open CriticalEmbedding.Feedback.Neon2MainContinuumKernel
 open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
@@ -79,11 +80,13 @@ lemma purchasedNormalRowBounds_mono_order {n k : ℕ} {M : Type uM} {S : Type}
     {ord₁ ord₂ : ℕ} (hle : ord₁ ≤ ord₂) {room : Set (E n)} {t B I : ℝ}
     (h : PurchasedNormalRowBounds N met ord₂ room t B I) :
     PurchasedNormalRowBounds N met ord₁ room t B I := by
-  refine ⟨h.1, fun v hv Z hZ => ?_⟩
-  obtain ⟨hR, hD, hF⟩ := h.2 v hv Z hZ
-  exact ⟨⟨hR.1, fun m hm => hR.2 m (hm.trans hle)⟩,
-    ⟨hD.1, fun m hm => hD.2 m (hm.trans hle)⟩,
-    ⟨hF.1, fun m hm => hF.2 m (hm.trans hle)⟩⟩
+  refine ⟨fun z hz => ?_, fun v hv Z hZ => ?_⟩
+  · obtain ⟨hSurj, hRI, hNorm, hDer⟩ := h.1 z hz
+    exact ⟨hSurj, hRI, hNorm, fun k hk => hDer k (hk.trans (Nat.add_le_add_right hle 513))⟩
+  · obtain ⟨hR, hD, hF⟩ := h.2 v hv Z hZ
+    exact ⟨⟨hR.1, fun m hm => hR.2 m (hm.trans hle)⟩,
+      ⟨hD.1, fun m hm => hD.2 m (hm.trans hle)⟩,
+      ⟨hF.1, fun m hm => hF.2 m (hm.trans hle)⟩⟩
 
 lemma weightedJetBound_mono_order_set {n : ℕ} {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V]
@@ -161,7 +164,8 @@ lemma uniform_window_tensorSection_overlap_all {n : ℕ} {M : Type uM} {L : Type
   have hne : (Finset.univ : Finset (Fin (J + 1))).Nonempty := ⟨⟨0, Nat.succ_pos _⟩, Finset.mem_univ _⟩
   let C_ov : ℝ := Finset.univ.sup' hne cAt
   have hCov1 : 1 ≤ C_ov := (hc1 ⟨0, Nat.succ_pos _⟩).trans (Finset.le_sup' cAt (Finset.mem_univ _))
-  refine ⟨C_ov, hCov1, fun j hj center scale hsc s b T es eb obsB hSm hSupp δ hδ1 L_jet hL => ?_⟩
+  refine ⟨C_ov, hCov1, ?_⟩
+  intro j hj center scale hsc s b T es eb obsB hSm hSupp δ hδ1 L_jet hL
   let jF : Fin (J + 1) := ⟨j, Nat.lt_succ_of_le hj⟩
   have hRaw := hAt jF center scale hsc s b T hSm hSupp δ hδ1 L_jet hL
   have hCle : cAt jF ≤ C_ov := Finset.le_sup' cAt (Finset.mem_univ jF)
@@ -410,6 +414,28 @@ lemma bandSetup_scale_gap_le {a_scale M_ang c_gap_min C_ratio : ℝ}
     a_scale * M_ang ≤ a_scale * (C_ratio * c_gap_min) := mul_le_mul_of_nonneg_left h2 ha0
     _ = C_ratio * (c_gap_min * a_scale) := by ring
 
+end SetupCore
+
+section BudgetAlgebra
+
+private abbrev setupDualSeminorm (n : ℕ) : SeminormedAddCommGroup (E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := ℝ)
+
+private abbrev setupFormNorm (n : ℕ) : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
+
+private abbrev setupFormSpace (n : ℕ) : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] ℝ) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := E n) (F := E n →L[ℝ] ℝ)
+
+attribute [local instance 2400] setupDualSeminorm setupFormNorm setupFormSpace
+
+private abbrev setupBilinearEntriesNorm (n : ℕ) :
+    NormedAddCommGroup ((E n →L[ℝ] E n →L[ℝ] ℝ) →L[ℝ] EuclideanSpace ℝ (Fin n × Fin n)) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ)
+    (E := E n →L[ℝ] E n →L[ℝ] ℝ) (F := EuclideanSpace ℝ (Fin n × Fin n))
+
+attribute [local instance 2400] setupBilinearEntriesNorm
+
 lemma bandSetup_mean_pos_budget_le (n J_neu : ℕ)
     (α_src R_row_sum B_demand C_R θ_eff C_scale C_wt B_force_base B_force_step : ℝ)
     (hRrow0 : 0 ≤ R_row_sum) (hCRθ1 : C_R * θ_eff ≤ 1)
@@ -434,6 +460,10 @@ lemma bandSetup_mean_pos_budget_le (n J_neu : ℕ)
     unfold normalMeanGeometryPrice halfCoefficientJetBudget; ring
   rw [hEq]
   exact mul_le_mul_of_nonneg_left hFmaxLe (normalMeanGeometryPrice_nonneg hRrow0 (by norm_num))
+
+end BudgetAlgebra
+
+section TailAlgebra
 
 lemma bandSetup_sigma_cap_step (J_max : ℕ)
     (B_demand C_R θ_eff C_scale C_wt B_p C_gram readNorm : ℝ)
@@ -466,6 +496,6 @@ lemma bandSetup_att_coeff_bounds (N_att : ℕ)
     _ ≤ max 1 (max countRate 1 * (chartAtt * (M_mag * C_att_tot * (1 + (2 : ℝ) ^ N_att * M_ξ)))) := le_max_right 1 _
     _ ≤ rateCoeff := hCoeff
 
-end SetupCore
+end TailAlgebra
 
 end CriticalEmbedding.Feedback.Neon2MainBandSetup
