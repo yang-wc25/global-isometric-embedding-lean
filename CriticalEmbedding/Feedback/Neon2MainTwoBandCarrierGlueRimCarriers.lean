@@ -1,6 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainRimAffineRegisters
 import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership
-import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2PhaseAndCarrierGlue
 import CriticalEmbedding.Feedback.Neon2MainDrivenStages
 import CriticalEmbedding.Feedback.Neon2LeftRightPhases
@@ -67,12 +66,10 @@ open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2LeftRightPhases
 open CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
-open CriticalEmbedding.Feedback.Neon2TwoBandMarginPalette
 open CriticalEmbedding.Feedback.Neon2MainStageGlue
 open CriticalEmbedding.Feedback.Neon2PhaseAndCarrierGlue
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
-open CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 open CriticalEmbedding.Feedback.Neon2MainDrivenStages
 

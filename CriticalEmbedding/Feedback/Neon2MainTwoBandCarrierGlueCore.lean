@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueOcc
+import CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
 
 /-!
 # Two-Band Transport Palette, Occupancy & `rim.affine` Carrier Glue (`Neon2MainTwoBandCarrierGlue`)

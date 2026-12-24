@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2MainRimAffineRegisters
-import CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
+import CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
+import CriticalEmbedding.Feedback.Neon2TwoBandMarginPaletteBridge
 
 /-!
 # Injective-Subset Transport Occupancy Bounds (`Neon2MainTwoBandCarrierGlueOcc`)
@@ -30,7 +31,6 @@ namespace CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Phase1
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
-open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
@@ -39,11 +39,8 @@ open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
-open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
 open CriticalEmbedding.Feedback.Neon2TwoBandMarginPalette
-open CriticalEmbedding.Feedback.Neon2MainStageGlue
-open CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
