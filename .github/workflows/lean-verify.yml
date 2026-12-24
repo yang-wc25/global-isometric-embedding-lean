@@ -4,7 +4,7 @@ on:
     inputs:
       group:
         type: choice
-        options: [carrier6]
+        options: [firstarray]
         required: true
 permissions:
   contents: read
@@ -19,8 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Pin proofs and Lake config
         run: |
-          git fetch --depth=1 --no-tags origin b393b245cdb19c62867be490029a62f0a31928e5
-          git archive b393b245cdb19c62867be490029a62f0a31928e5 CriticalEmbedding.lean CriticalEmbedding | tar -xf -
+          git fetch --depth=1 --no-tags origin 623c26d0c639408283ca8143b3acd711e8a310fc
+          git archive 623c26d0c639408283ca8143b3acd711e8a310fc CriticalEmbedding.lean CriticalEmbedding | tar -xf -
           sudo mkdir -p /content/repo
           sudo mount --bind "$GITHUB_WORKSPACE" /content/repo
           git config --global --add safe.directory /content/repo
