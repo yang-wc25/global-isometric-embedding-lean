@@ -478,6 +478,13 @@ theorem twoBand_root_assemble_partitions
     (hWideBound : 256 * Real.sqrt (site.amplitude ^ blockExponent stage) <
       ((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 4)
     (hwOne : ((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128 ≤ 1) :
+    let H₀ : indices → Type _ := fun o =>
+      nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+        B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o)
+    let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
+      fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
+    let bodies₀ : ∀ o, H₀ o → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k) :=
+      fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)
     let let_count := ∑ o : indices, Fintype.card (bank.Label o true)
     let fee := physicalSolvedSourcePrices site.atlas ⟨site.window, site.closed, site.inside⟩ j₀ J let_count
       (‖integerFeedbackStressRead j₀‖ * physicalDemandJetFee site.atlas stage J) bank.productMassFee
@@ -494,12 +501,7 @@ theorem twoBand_root_assemble_partitions
     site.amplitude ≤ physicalSharedDensityEntry par 32 site.atlas.radius fee J →
     (∀ xm : M,
       ∃ R : OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
-        (nativeRadialLaws (H := nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-          B q (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g (originalCutoffBody site.atlas chart (own xm)))
-          (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-        (nativeRadialBodies (H := nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-          B q (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g (originalCutoffBody site.atlas chart (own xm)))
-          (fun _ k => nativeSamplingUnitBall k))
+        (laws₀ (own xm)) (bodies₀ (own xm))
         (rHalf * site.amplitude ^ (par.β / 2)) xm,
       R.radius = t / 4 ∧
       Metric.closedBall R.center (2 * R.radius) ⊆ CenteredGaussianMenu.sourceInterior site (own xm) ∧
@@ -534,12 +536,7 @@ theorem twoBand_root_assemble_partitions
         WeightedJetBound J₂ w R.packet.window (R.packet.templateRaw f) slowFee₂ ∧
         (∀ K_set ⊆ R.packet.window, R.packet.JointCoefficientPrice J₂ w K_set jointFee₂)) →
     ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
-      (nativeRadialLaws (H := nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-        B q (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g (originalCutoffBody site.atlas chart (own xm)))
-        (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-      (nativeRadialBodies (H := nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-        B q (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g (originalCutoffBody site.atlas chart (own xm)))
-        (fun _ k => nativeSamplingUnitBall k))
+      (laws₀ (own xm)) (bodies₀ (own xm))
       (rHalf * site.amplitude ^ (par.β / 2)) xm,
       (∀ xm : M, (R xm).radius = t / 4) ∧
       (∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius) ∧
@@ -552,12 +549,7 @@ theorem twoBand_root_assemble_partitions
           WeightedJetBound J₂ ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big)) (R xm).normal.row R_row₂ ∧
           WeightedJetBound J₂ ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big)) (fderiv ℝ (R xm).normal.row) R_row₂ ∧
           WeightedJetBound J₂ ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big)) (R xm).normal.frame 2) ∧
-      (∃ E₀ : ReachedGaussianPartition (owner := own)
-          (H := fun o => nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-            B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o))
-          (law := fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-          (body := fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) R,
-        E₀.width = (fun x => (R x).radius / 2) ∧
+      (∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
         E₀.PhysicalBumps R (t / 128) ∧
         (∀ order x, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
           ∀ i a, E₀.admitsBand R order par x site.amplitude i a) ∧
@@ -573,19 +565,8 @@ theorem twoBand_root_assemble_partitions
             ∀ a, ((R xm).packet.density a : ℝ) ≤ bank.productMassFee) ∧
           ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w' Z
             (radialMaterialJointFee n J rHalf gaussVal jointSt)) ∧
-        TwoBandSharedTargetSpec (own := own)
-          (H := fun o => nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-            B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o))
-          (laws := fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-          (bodies := fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-          R E₀ stage J par scalar w' fee) ∧
-      TwoBandCoarseBand1Spec (L := indices) (M := M)
-        (H := fun o => nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-          B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o))
-        (own := own)
-        (laws := fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-        (bodies := fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-        R par d₀ ∧
+        TwoBandSharedTargetSpec R E₀ stage J par scalar w' fee) ∧
+      TwoBandCoarseBand1Spec R par d₀ ∧
       (∃ hw : 0 < t / 128, let w' : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
         ∀ xm : M, ∃ (m₂ : ℕ) (slots₂ : Fin m₂ ≃ Fin (R xm).packet.count),
         m₂ ≤ let_count ∧
@@ -595,7 +576,7 @@ theorem twoBand_root_assemble_partitions
           ∃ qIdx, γ / 2 ≤ inner ℝ (pRaw.2.1 (pRaw.1 qIdx)) u) ∧
         WeightedJetBound J₂ w' (R xm).packet.window ((R xm).packet.templateRaw slots₂) slowFee₂ ∧
         ∀ K_set ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J₂ w' K_set jointFee₂) := by
-  intro let_count fee t d₀ w source hPdeAt individual
+  intro H₀ laws₀ bodies₀ let_count fee t d₀ w source hPdeAt individual
   have hBaseWidth : (1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - par.β - par.η) / 128 ≤ (w : ℝ) := by
     have powers := Real.rpow_le_rpow_of_exponent_ge site.positive site.small
       (show blockExponent stage / 2 - blockExponent stage / 640 ≤ blockExponent stage / 2 - par.β - par.η by
@@ -632,12 +613,7 @@ theorem twoBand_root_assemble_partitions
   have hWinMargin (x : M) := (items x).2.2.2.2.2.2.2.2.2.2.1
   have hWinRawJet (x : M) := (items x).2.2.2.2.2.2.2.2.2.2.2.1
   have hWinGaussJet (x : M) := (items x).2.2.2.2.2.2.2.2.2.2.2.2
-  obtain ⟨E₀, kept, bumps⟩ := exists_reached_gaussian_partition_on_flight (owner := own)
-    (H := fun o => nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-      B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o))
-    (law := fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-    (body := fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-    R w w.property hwOne
+  obtain ⟨E₀, kept, bumps⟩ := exists_reached_gaussian_partition_on_flight R w w.property hwOne
     (fun x => by rw [radii x]; change t / 4 = 32 * (t / 128); ring)
   have counts (xm : M) : (R xm).packet.count ≤ let_count := by
     have card := Fintype.card_congr (slotsOf xm)
@@ -682,13 +658,7 @@ theorem twoBand_root_assemble_partitions
         d₀ unitSt (fun i => meanAt i.val) (fun i => obsAt i.val)
         (fun i => normed i.val) (fun i => marginAt i.val) (fun i => rawPrice i.val) (fun i => jointPaid i.val)
         source hPdeAt
-  · exact twoBandCoarseBand1Spec_of_obs (L := indices) (M := M)
-      (H := fun o => nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-        B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o))
-      (own := own)
-      (laws := fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-      (bodies := fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-      R par hSiteExp d₀ rfl hd₀One obsAt
+  · exact twoBandCoarseBand1Spec_of_obs R par hSiteExp d₀ rfl hd₀One obsAt
   · refine ⟨w.property, fun xm => ⟨size xm, slotsOf xm, number xm, hWinNorm xm, hWinMargin xm, hWinRawJet xm, hWinGaussJet xm⟩⟩
 
 end CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
