@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredFixedHaarColumns
 import CriticalEmbedding.Coefficients.NativeElectionInitialDensity
 
 /-! Modular slice `NativeElectionRegisteredPairs` extracted from `NativeSmoothedShapeElection.lean`. -/

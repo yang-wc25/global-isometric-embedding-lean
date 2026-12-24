@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarRatio
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredHaarMenu
 
 /-! Modular slice `NativeMeasuredAnchoredGaussianJets` extracted from `NativeMeasuredSmoothedShape.lean`. -/
