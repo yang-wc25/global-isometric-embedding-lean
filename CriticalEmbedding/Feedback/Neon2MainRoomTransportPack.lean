@@ -6,6 +6,7 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
+set_option linter.style.haveILetI false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
@@ -57,6 +58,7 @@ open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 
+set_option backward.isDefEq.respectTransparency false in
 private lemma normalMeanStressReader_contDiffOn {n : ℕ} {S : Type}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)) {O : Set (E n)} {f : E n → StrongDual ℝ S}
@@ -80,6 +82,32 @@ attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominal
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
+
+abbrev rtpOut (n : ℕ) : Type := E (criticalDim n - n)
+
+abbrev rtpStem (n : ℕ) : Type :=
+  (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (rtpOut n →L[ℝ] rtpOut n)
+
+abbrev rtpRaw (n : ℕ) : Type :=
+  rtpStem n × ((StressCoordinateModel n →L[ℝ] rtpOut n) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] rtpOut n))
+
+abbrev rtpKShift (r : ℝ) (d : ℕ) : Set (NativeMarkSource 96 d) :=
+  (fun p : ℝ × NativeMarkSource 96 d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall d)
+
+abbrev rtpAng {cnt : ℕ} (arity : Fin cnt → ℕ) : Type :=
+  EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
+
+abbrev rtpKAng {cnt : ℕ} (arity : Fin cnt → ℕ) (t₀ : radialMomentAmbient arity) (ρ_sub : ℝ) :
+    Set (rtpAng arity) :=
+  contractedAngularBody (radialMomentCoordinate arity) ((radialMomentCoordEquiv arity).symm t₀) ρ_sub
+
+abbrev rtpOmegaAng {cnt : ℕ} (arity : Fin cnt → ℕ) (t₀ : radialMomentAmbient arity) (c_sub_min : ℝ) :
+    Set (rtpAng arity) :=
+  radialMomentCoordEquiv arity ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
+
+abbrev rtpOmegaU {n cnt : ℕ} (arity : Fin cnt → ℕ) (t₀ : radialMomentAmbient arity)
+    (c_sub_min : ℝ) (b : Pos) (O_big : Set (E n)) (c₀ : E n) : Set (E n × rtpAng arity) :=
+  {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ rtpOmegaAng arity t₀ c_sub_min}
 
 /-! ## Section 2: Full-Room Sub-Ball Transport Pack from `OriginalRadialRoomTrace` -/
 
@@ -409,159 +437,152 @@ theorem room_subBall_transport_pack_of_trace
     -- Pre-computed `cbk` cell bounds (from `cbk_halfRadius_*`)
     (hCbkCok :
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
-        let Out := E (criticalDim n - n)
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : rtpStem n =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (rtpOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := α • src.chart (1, cell.angle pt)
-              let H := α • cell.hessian pt
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)
+              let ξ := α • ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle pt)
+              let H := α • ((cbk.template i true room).cell k).hessian pt
               (∀ v : EuclideanSpace ℂ (Fin n),
                 c_pd * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ phaseImaginaryWeight H *ᵥ (fun l => v l)).re) ∧
-              ‖ξ‖ ≤ M_ξ ∧ (∀ a : Fin 2, ‖cell.left pt a‖ ≤ M_ll) ∧
+              ‖ξ‖ ≤ M_ξ ∧ (∀ a : Fin 2, ‖((cbk.template i true room).cell k).left pt a‖ ≤ M_ll) ∧
               Module.finrank ℝ (mixedStressPencil j₀ w.2.1 ξ).ker = 2 ∧
               NativePhysicalSampleAt j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-                w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt) H) ∧
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+                w.2.1 w.2.2 ξ (((cbk.template i true room).cell k).right pt) (((cbk.template i true room).cell k).left pt) H) ∧
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (rtpOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ K_reader) →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := α • src.chart (1, cell.angle pt)
-              ∀ q : StressCoordinateModel n, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j₀ w.2.1 ξ (cell.left pt) q))
+            (∃ R_inv : rtpOut n →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (rtpOut n) ∧ ‖R_inv‖ ≤ K_reader) →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)
+              let ξ := α • ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle pt)
+              ∀ q : StressCoordinateModel n, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j₀ w.2.1 ξ (((cbk.template i true room).cell k).left pt) q))
     (hCbkRat :
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
-        let Out := E (criticalDim n - n)
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : rtpStem n =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (rtpOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              ∀ r' c' : Fin n, ‖(α • cell.hessian pt) r' c'‖ ≤ M_H_mat) ∧
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)
+              ∀ r' c' : Fin n, ‖(α • ((cbk.template i true room).cell k).hessian pt) r' c'‖ ≤ M_H_mat) ∧
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (rtpOut n), z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ K_reader) →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := src.chart (1, cell.angle pt)
+            (∃ R_inv : rtpOut n →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (rtpOut n) ∧ ‖R_inv‖ ≤ K_reader) →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)
+              let ξ := ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle pt)
               let pair := nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-                w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt)
+                w.2.1 w.2.2 ξ (((cbk.template i true room).cell k).right pt) (((cbk.template i true room).cell k).left pt)
               let G := α • phaseRowGram pair.1 pair.2
               ∀ v : EuclideanSpace ℂ (Fin 2), c_U * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ G *ᵥ (fun l => v l)).re))
     (hCbkSlow :
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-      let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈
-        radialMomentCoordEquiv arity ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))}
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
-        let Out := E (criticalDim n - n)
-        let Stem := (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out)
-        let Raw := Stem × ((StressCoordinateModel n →L[ℝ] Out) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] Out))
-        let K_shift : Set (NativeMarkSource 96 cell.d) :=
-          (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
-        let nominal : Stem → Raw := fun q =>
+        let nominal : rtpStem n → rtpRaw n := fun q =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-        ∀ (stem : Stem),
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (rtpOut n), z_anc ∈ (cbk.template i true room).window k →
+        ∀ (stem : rtpStem n),
           (∀ x ∈ O_big, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) →
-          ∀ (L_s : Ang →L[ℝ] NativeMarkSource 96 cell.d) (α₀ : ℝ) (L_α : Ang →L[ℝ] ℝ),
+          ∀ (L_s : rtpAng arity →L[ℝ] NativeMarkSource 96 ((cbk.template i true room).cell k).d) (α₀ : ℝ) (L_α : rtpAng arity →L[ℝ] ℝ),
             ‖L_s‖ ≤ C_ratio * gap → ‖L_α‖ ≤ C_ratio * gap →
-            (∀ q ∈ Ω_u, (0 : NativeMarkSource 96 cell.d) + L_s q.2 ∈ K_shift) →
-            (∀ q ∈ Ω_u, α₀ + L_α q.2 ∈ Icc (1 : ℝ) (1 + r / 2)) →
-            let pt (q : E n × Ang) :=
-              let wq : Raw := (stem, (R.normal.row (c₀ + (b : ℝ) • q.1), fderiv ℝ R.normal.row (c₀ + (b : ℝ) • q.1)))
-              (wq, cell.sectionPoint wq + ((0 : NativeMarkSource 96 cell.d) + L_s q.2))
-            let H_q (q : E n × Ang) := (α₀ + L_α q.2) • cell.hessian (pt q)
-            let ξ_q (q : E n × Ang) := (α₀ + L_α q.2) • src.chart (1, cell.angle (pt q))
-            let hx_q (q : E n × Ang) : HessVec n × StrongDual ℝ (E n) :=
+            (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀,
+              (0 : NativeMarkSource 96 ((cbk.template i true room).cell k).d) + L_s q.2 ∈ rtpKShift r ((cbk.template i true room).cell k).d) →
+            (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, α₀ + L_α q.2 ∈ Icc (1 : ℝ) (1 + r / 2)) →
+            let pt (q : E n × rtpAng arity) :=
+              let wq : rtpRaw n := (stem, (R.normal.row (c₀ + (b : ℝ) • q.1), fderiv ℝ R.normal.row (c₀ + (b : ℝ) • q.1)))
+              (wq, ((cbk.template i true room).cell k).sectionPoint wq + ((0 : NativeMarkSource 96 ((cbk.template i true room).cell k).d) + L_s q.2))
+            let H_q (q : E n × rtpAng arity) := (α₀ + L_α q.2) • ((cbk.template i true room).cell k).hessian (pt q)
+            let ξ_q (q : E n × rtpAng arity) := (α₀ + L_α q.2) • ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle (pt q))
+            let hx_q (q : E n × rtpAng arity) : HessVec n × StrongDual ℝ (E n) :=
               (WithLp.toLp 2 (fun rc : Fin n × Fin n => H_q q rc.1 rc.2), ξ_q q)
-            (ContDiffOn ℝ ∞ hx_q Ω_u ∧ JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u hx_q L_hx ∧
-              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
-            (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.right (pt q) a) Ω_u ∧
-              JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.right (pt q) a) L_hx ∧
-              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.right (pt q') a) q‖ ≤ L_slow * gap) ∧
-            (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.left (pt q) a) Ω_u ∧
-              JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
-              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap))
+            (ContDiffOn ℝ ∞ hx_q (rtpOmegaU arity t₀ c_sub_min b O_big c₀) ∧
+              JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) hx_q L_hx ∧
+              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
+            (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => ((cbk.template i true room).cell k).right (pt q) a) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) ∧
+              JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀)
+                (fun q => ((cbk.template i true room).cell k).right (pt q) a) L_hx ∧
+              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀,
+                ‖iteratedFDeriv ℝ r' (fun q' => ((cbk.template i true room).cell k).right (pt q') a) q‖ ≤ L_slow * gap) ∧
+            (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => ((cbk.template i true room).cell k).left (pt q) a) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) ∧
+              JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀)
+                (fun q => ((cbk.template i true room).cell k).left (pt q) a) L_hx ∧
+              ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀,
+                ‖iteratedFDeriv ℝ r' (fun q' => ((cbk.template i true room).cell k).left (pt q') a) q‖ ≤ L_slow * gap))
     (hCbkCol :
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room; let cell := T.cell k; let src := T.source k.val
-        let Out := E (criticalDim n - n)
-        let Stem := (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out)
-        let Raw := Stem × ((StressCoordinateModel n →L[ℝ] Out) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] Out))
-        let K_shift : Set (NativeMarkSource 96 cell.d) :=
-          (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
-        let nominal : Stem → Raw := fun q =>
+        let nominal : rtpStem n → rtpRaw n := fun q =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                 (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ w : Raw, dist w (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ K_reader) →
-            ∀ F_fr : Out →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
-            ∀ sh₁ ∈ K_shift, ∀ sh₂ ∈ K_shift, ∀ α₁ ∈ Icc (1 : ℝ) (1 + r / 2), ∀ α₂ ∈ Icc (1 : ℝ) (1 + r / 2),
-              let p₁ := (w, cell.sectionPoint w + sh₁)
-              let p₂ := (w, cell.sectionPoint w + sh₂)
-              ‖rawGroundColumn j₀ (registeredStressCoordinateMetric n) F_fr w.2.1 (α₁ • src.chart (1, cell.angle p₁)) (cell.right p₁) (α₁ • cell.hessian p₁) -
-               rawGroundColumn j₀ (registeredStressCoordinateMetric n) F_fr w.2.1 (α₂ • src.chart (1, cell.angle p₂)) (cell.right p₂) (α₂ • cell.hessian p₂)‖ ≤
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (rtpOut n), z_anc ∈ (cbk.template i true room).window k →
+          ∀ w : rtpRaw n, dist w (nominal z_anc.val) ≤ r / 2 →
+            (∃ R_inv : rtpOut n →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (rtpOut n) ∧ ‖R_inv‖ ≤ K_reader) →
+            ∀ F_fr : rtpOut n →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
+            ∀ sh₁ ∈ rtpKShift r ((cbk.template i true room).cell k).d,
+            ∀ sh₂ ∈ rtpKShift r ((cbk.template i true room).cell k).d,
+            ∀ α₁ ∈ Icc (1 : ℝ) (1 + r / 2), ∀ α₂ ∈ Icc (1 : ℝ) (1 + r / 2),
+              let p₁ := (w, ((cbk.template i true room).cell k).sectionPoint w + sh₁)
+              let p₂ := (w, ((cbk.template i true room).cell k).sectionPoint w + sh₂)
+              ‖rawGroundColumn j₀ (registeredStressCoordinateMetric n) F_fr w.2.1
+                  (α₁ • ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle p₁))
+                  (((cbk.template i true room).cell k).right p₁) (α₁ • ((cbk.template i true room).cell k).hessian p₁) -
+               rawGroundColumn j₀ (registeredStressCoordinateMetric n) F_fr w.2.1
+                  (α₂ • ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle p₂))
+                  (((cbk.template i true room).cell k).right p₂) (α₂ • ((cbk.template i true room).cell k).hessian p₂)‖ ≤
                 C_osc * (dist sh₁ sh₂ + |α₁ - α₂|)) ∧
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ (stem : Stem),
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (rtpOut n), z_anc ∈ (cbk.template i true room).window k →
+          ∀ (stem : rtpStem n),
             (∀ x ∈ O, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) →
-            let colAt (sh : NativeMarkSource 96 cell.d) (α : ℝ) (x : E n) : StrongDual ℝ (StressCoordinateModel n) :=
-              let wx : Raw := (stem, (R.normal.row x, fderiv ℝ R.normal.row x))
-              let px := (wx, cell.sectionPoint wx + sh)
+            let colAt (sh : NativeMarkSource 96 ((cbk.template i true room).cell k).d) (α : ℝ) (x : E n) : StrongDual ℝ (StressCoordinateModel n) :=
+              let wx : rtpRaw n := (stem, (R.normal.row x, fderiv ℝ R.normal.row x))
+              let px := (wx, ((cbk.template i true room).cell k).sectionPoint wx + sh)
               rawGroundColumn j₀ (registeredStressCoordinateMetric n) (R.normal.frame x) (R.normal.row x)
-                (α • src.chart (1, cell.angle px)) (cell.right px) (α • cell.hessian px)
-            (∃ W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n),
-              IsOpen W_j ∧ (K_shift ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
-              ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 cell.d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
-            ∀ sh ∈ K_shift, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+                (α • ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle px))
+                (((cbk.template i true room).cell k).right px) (α • ((cbk.template i true room).cell k).hessian px)
+            (∃ W_j : Set ((NativeMarkSource 96 ((cbk.template i true room).cell k).d × ℝ) × E n),
+              IsOpen W_j ∧ (rtpKShift r ((cbk.template i true room).cell k).d ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
+              ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 ((cbk.template i true room).cell k).d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
+            ∀ sh ∈ rtpKShift r ((cbk.template i true room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
               ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_raw w_big O (colAt sh α) B_raw_col))
     -- Pre-computed Stage-A/B sheet-independent specs (history, homotopy, projection, continuum transport)
-    (hHistPrice : ∀ (H : E n × EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) → Matrix (Fin n) (Fin n) ℂ)
-        (ξ : E n × EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) → StrongDual ℝ (E n))
-        (bRight : E n × EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) → Fin 2 → StrongDual ℝ (E n))
-        (lLeft : E n × EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) → Fin 2 → StressCoordinateModel n),
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-      let Ω_ang := radialMomentCoordEquiv arity ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
-      let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
-      (∀ q ∈ Ω_u, (H (c₀ + (b : ℝ) • q.1, q.2)).transpose = H (c₀ + (b : ℝ) • q.1, q.2) ∧
+    (hHistPrice : ∀ (H : E n × rtpAng arity → Matrix (Fin n) (Fin n) ℂ)
+        (ξ : E n × rtpAng arity → StrongDual ℝ (E n))
+        (bRight : E n × rtpAng arity → Fin 2 → StrongDual ℝ (E n))
+        (lLeft : E n × rtpAng arity → Fin 2 → StressCoordinateModel n),
+      (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, (H (c₀ + (b : ℝ) • q.1, q.2)).transpose = H (c₀ + (b : ℝ) • q.1, q.2) ∧
         (phaseImaginaryWeight (H (c₀ + (b : ℝ) • q.1, q.2))).PosDef) →
-      (∀ q ∈ Ω_u, (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
+      (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
         ξ (c₀ + (b : ℝ) • q.1, q.2)) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ) →
-      ContDiffOn ℝ ∞ (fun q : E n × Ang => (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
-        ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-      JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+      ContDiffOn ℝ ∞ (fun q : E n × rtpAng arity => (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
+        ξ (c₀ + (b : ℝ) • q.1, q.2))) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) →
+      JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (fun q : E n × rtpAng arity =>
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
          ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
-      (∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-        ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang =>
+      (∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀,
+        ‖iteratedFDeriv ℝ r' (fun q' : E n × rtpAng arity =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q'.1, q'.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q'.1, q'.2))) q‖ ≤ L_slow * gap) →
-      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-          ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => bRight (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
-      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-          ‖iteratedFDeriv ℝ r' (fun q' : E n × Ang => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
+      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × rtpAng arity => bRight (c₀ + (b : ℝ) • q.1, q.2) a) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) ∧
+        JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀)
+          (fun q : E n × rtpAng arity => bRight (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀,
+          ‖iteratedFDeriv ℝ r' (fun q' : E n × rtpAng arity => bRight (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
+      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q : E n × rtpAng arity => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) ∧
+        JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀)
+          (fun q : E n × rtpAng arity => lLeft (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀,
+          ‖iteratedFDeriv ℝ r' (fun q' : E n × rtpAng arity => lLeft (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) →
       let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
         (closure O_eta) hCompClEta hClEtaBig
       let graph := purchasedGlobalKernelGraph D_Obig x₀ O_big opObig (hClEtaBig (subset_closure hx₀)) Subset.rfl
@@ -570,127 +591,104 @@ theorem room_subBall_transport_pack_of_trace
         (∀ a : Fin n, ‖(basis a : StressCoordinateModel n)‖ = 1) →
         (∀ a : Fin n, ‖(basis.coord a).toContinuousLinearMap‖ ≤ 1) →
         ‖graph.coordinates‖ ≤ M_P →
-        let rows := fun p : E n × Ang => nativeGraphRows D_Obig graph basis p.1
-        let car := fun p : E n × Ang => physicalKernelSymbol R.normal.stress (rows p) (ξ p)
-        let con := fun p : E n × Ang => physicalConnectionMatrix R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M)) (rows p)
-        let dir := fun (p : E n × Ang) l => physicalKernelSymbol R.normal.stress (rows p)
+        let rows := fun p : E n × rtpAng arity => nativeGraphRows D_Obig graph basis p.1
+        let car := fun p : E n × rtpAng arity => physicalKernelSymbol R.normal.stress (rows p) (ξ p)
+        let con := fun p : E n × rtpAng arity => physicalConnectionMatrix R.normal.stress (site.G ∘ ((site.chart i).symm : E n → M)) (rows p)
+        let dir := fun (p : E n × rtpAng arity) l => physicalKernelSymbol R.normal.stress (rows p)
           (InnerProductSpace.toDual ℝ (E n) (EuclideanSpace.basisFun (Fin n) ℝ l))
-        let L : E n × Ang → Matrix (Fin 2) (Fin n) ℂ := fun p r a => (nativeGraphLeft D_Obig graph basis (lLeft p) r a : ℂ)
-        let B := fun p : E n × Ang => nativeRightColumn (bRight p)
-        let U := fun p : E n × Ang => nativeProjectedColumn (H p) p.1 (dir p) (L p) (B p)
-        let R_inv := fun p : E n × Ang => canonicalCarrierRightInverse (Complex.I • car p p.1) (L p)
-        let Qop := fun p : E n × Ang => nativeWhitenedOperator (H p) p.1 (car p) (con p) (dir p) (b : ℂ)
-        (∀ q ∈ Ω_u, ∀ v : EuclideanSpace ℂ (Fin n),
+        let L : E n × rtpAng arity → Matrix (Fin 2) (Fin n) ℂ := fun p r a => (nativeGraphLeft D_Obig graph basis (lLeft p) r a : ℂ)
+        let B := fun p : E n × rtpAng arity => nativeRightColumn (bRight p)
+        let U := fun p : E n × rtpAng arity => nativeProjectedColumn (H p) p.1 (dir p) (L p) (B p)
+        let R_inv := fun p : E n × rtpAng arity => canonicalCarrierRightInverse (Complex.I • car p p.1) (L p)
+        let Qop := fun p : E n × rtpAng arity => nativeWhitenedOperator (H p) p.1 (car p) (con p) (dir p) (b : ℂ)
+        (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, ∀ v : EuclideanSpace ℂ (Fin n),
           (c_intr / 4) * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ
             carrierCokernelGram (Complex.I • car (c₀ + (b : ℝ) • q.1, q.2) (c₀ + (b : ℝ) • q.1))
               (L (c₀ + (b : ℝ) • q.1, q.2)) *ᵥ (fun l => v l)).re) →
-        (∀ q ∈ Ω_u, (twoColumnGram (U (c₀ + (b : ℝ) • q.1, q.2))).PosDef ∧
+        (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, (twoColumnGram (U (c₀ + (b : ℝ) • q.1, q.2))).PosDef ∧
           ∀ v : EuclideanSpace ℂ (Fin 2),
             c_U * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ
               twoColumnGram (U (c₀ + (b : ℝ) • q.1, q.2)) *ᵥ (fun l => v l)).re) →
-        (∀ q ∈ Ω_u, ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
+        (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, ∀ u ≤ 3 * S_ord + n, ∀ v ≤ 3 * S_ord + n,
           gap ≤ |((u : ℝ) + 1) * spectralPlus (gramCross (U (c₀ + (b : ℝ) • q.1, q.2)))
               (gramDet (U (c₀ + (b : ℝ) • q.1, q.2))) +
             ((v : ℝ) + 1) * spectralMinus (gramCross (U (c₀ + (b : ℝ) • q.1, q.2)))
               (gramDet (U (c₀ + (b : ℝ) • q.1, q.2)))|) →
         let fs := materialCoefficients Qop R_inv L B 1 U (fun _ => (b : ℂ)) S_ord
-        (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
+        (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
           ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ 3 * S_ord) ∧
         ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
-            (fun q : E n × Ang =>
+          JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀)
+            (fun q : E n × rtpAng arity =>
               polyCutVec (3 * S_ord) ((fs.get ⟨t.val, by rw [materialCoefficients_length]; exact t.isLt⟩)
                 (c₀ + (b : ℝ) • q.1, q.2) l))
             (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val)))
     (hHomPrice :
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-      let e_ang := radialMomentCoordEquiv arity
-      let a_ang := e_ang.symm t₀
-      let K_ang := contractedAngularBody (radialMomentCoordinate arity) a_ang ρ_sub
-      let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
-      let Ω_u : Set (E n × Ang) := {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
-      let D₀ := 3 * S_ord
-      let cap := n * (D₀ + 1)
-      let Uidx := Fin (S_ord + 1) × Fin 3
-      let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-      let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-        (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
-      ∀ (H : E n × Ang → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Ang → StrongDual ℝ (E n))
-        (fs : List (E n × Ang → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
-        (T : NativeMaterialBuffer (closure O_eta ×ˢ K_ang) (O_big ×ˢ Ω_ang)),
-        let rows := fun (u : Uidx) a =>
+      ∀ (H : E n × rtpAng arity → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × rtpAng arity → StrongDual ℝ (E n))
+        (fs : List (E n × rtpAng arity → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
+        (T : NativeMaterialBuffer (closure O_eta ×ˢ rtpKAng arity t₀ ρ_sub) (O_big ×ˢ rtpOmegaAng arity t₀ c_sub_min)),
+        let rows := fun (u : roomSourceUidx S_ord) a =>
           markedReceiverRow (Module.finBasis ℝ (StressCoordinateModel n)) j₀ site.slope
             (site.G ∘ ((site.chart i).symm : E n → M)) R.normal.frame
             (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n))) H ξ
-            (fs.get ⟨u.1.val, by rw [hLen]; exact u.1.isLt⟩) D₀ a u.2
-        let grade := fun u : Uidx => S_ord - u.1.val
-        let shift := fun u : Uidx => u.2.val
+            (fs.get ⟨u.1.val, by rw [hLen]; exact u.1.isLt⟩) (3 * S_ord) a u.2
+        let grade := fun u : roomSourceUidx S_ord => S_ord - u.1.val
+        let shift := fun u : roomSourceUidx S_ord => u.2.val
         PolynomialMarkSmooth
-          (globalNativeTaylorMark Q_ord cap T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H) →
-        (∀ q ∈ Ω_u, (H (c₀ + (b : ℝ) • q.1, q.2)).transpose = H (c₀ + (b : ℝ) • q.1, q.2) ∧
+          (globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H) →
+        (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, (H (c₀ + (b : ℝ) • q.1, q.2)).transpose = H (c₀ + (b : ℝ) • q.1, q.2) ∧
           (phaseImaginaryWeight (H (c₀ + (b : ℝ) • q.1, q.2))).PosDef) →
-        (∀ q ∈ Ω_u, (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
+        (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
           ξ (c₀ + (b : ℝ) • q.1, q.2)) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ) →
-        ContDiffOn ℝ ∞ (fun q : E n × Ang =>
+        ContDiffOn ℝ ∞ (fun q : E n × rtpAng arity =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
-           ξ (c₀ + (b : ℝ) • q.1, q.2))) Ω_u →
-        JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q : E n × Ang =>
+           ξ (c₀ + (b : ℝ) • q.1, q.2))) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) →
+        JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (fun q : E n × rtpAng arity =>
           (WithLp.toLp 2 (fun rc : Fin n × Fin n => H (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
            ξ (c₀ + (b : ℝ) • q.1, q.2))) L_hx →
-        (∀ q ∈ Ω_u, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-          ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ D₀) →
+        (∀ q ∈ rtpOmegaU arity t₀ c_sub_min b O_big c₀, ∀ t : Fin (S_ord + 1), ∀ l : Fin n,
+          ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l).totalDegree ≤ 3 * S_ord) →
         (∀ t : Fin (S_ord + 1), ∀ l : Fin n,
-          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u
-            (fun q : E n × Ang =>
-              polyCutVec D₀ ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l))
+          JetBudget Q_data ⟨1, one_pos⟩ (rtpOmegaU arity t₀ c_sub_min b O_big c₀) (rtpOmegaU arity t₀ c_sub_min b O_big c₀)
+            (fun q : E n × rtpAng arity =>
+              polyCutVec (3 * S_ord) ((fs.get ⟨t.val, by rw [hLen]; exact t.isLt⟩) (c₀ + (b : ℝ) • q.1, q.2) l))
             (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val))) →
-        let markOf (r : ℝ) (p : Ang) (z : E n) : MarkParam Slot n :=
-          polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) cap Q_ord shift)
-            (globalNativeTaylorMark Q_ord cap T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H (r, (z, p))))
+        let markOf (r : ℝ) (p : rtpAng arity) (z : E n) : MarkParam (roomSourceSlot n S_ord Q_ord) n :=
+          polynomialMarkToParam (flattenPolynomialMark (nativeSlotGrade (n := n) (roomSourceCap n S_ord) Q_ord shift)
+            (globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T rows Prod.fst grade (fun _ => (b : ℝ)) (fun _ => 1) ξ H (r, (z, p))))
         let θ_tr : ℝ := ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
-        ∃ q_path : ℝ → Ang → E n → MarkParam Slot n,
-          ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path p.1.1 p.1.2 p.2) ∧
-          (∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ z : E n,
-            q_path s p z ∈ U.parameters ∧
+        ∃ q_path : ℝ → rtpAng arity → E n → MarkParam (roomSourceSlot n S_ord Q_ord) n,
+          ContDiff ℝ ∞ (fun p : (ℝ × rtpAng arity) × E n => q_path p.1.1 p.1.2 p.2) ∧
+          (∀ s ∈ Icc (0 : ℝ) 1, ∀ p : rtpAng arity, ∀ z : E n,
+            q_path s p z ∈ (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters ∧
             (markParamToPolynomialMark (q_path s p z)).width = s * (d : ℝ) ∧
             (markParamToPolynomialMark (q_path s p z)).weight = 1) ∧
-          (∀ s : ℝ, ∀ p ∈ K_ang, ∀ z ∈ O, q_path s p z = markOf (s * ((d : ℝ) / (b : ℝ))) p z) ∧
-          (∀ s ∈ Icc (0 : ℝ) 1, ∀ p ∈ K_ang,
+          (∀ s : ℝ, ∀ p ∈ rtpKAng arity t₀ ρ_sub, ∀ z ∈ O, q_path s p z = markOf (s * ((d : ℝ) / (b : ℝ))) p z) ∧
+          (∀ s ∈ Icc (0 : ℝ) 1, ∀ p ∈ rtpKAng arity t₀ ρ_sub,
             WeightedJetBound (J_max + 1) b univ (fun z => q_path s p z) L_q ∧
             WeightedJetBound J_max b univ (fun z => deriv (fun r => q_path r p z) s) (L_q * θ_tr)) ∧
           (∀ (guard' σ_s : E n → ℝ), ContDiff ℝ ∞ guard' → tsupport guard' ⊆ O → ContDiffOn ℝ ∞ σ_s O →
             WeightedJetBound Q_quad b O guard' B_g → WeightedJetBound Q_quad b O σ_s B_σ →
-            ∀ p ∈ K_ang, ∀ u : E n, c₀ + (b : ℝ) • u ∈ tsupport guard' → ∀ y : E n, ∀ q ≤ Q_quad,
-              let F_unit : ((Ang × E n) × E n) → ChartForm (E n) := fun trip =>
+            ∀ p ∈ rtpKAng arity t₀ ρ_sub, ∀ u : E n, c₀ + (b : ℝ) • u ∈ tsupport guard' → ∀ y : E n, ∀ q ≤ Q_quad,
+              let F_unit : ((rtpAng arity × E n) × E n) → ChartForm (E n) := fun trip =>
                 guardedSqExt O guard' σ_s (c₀ + (b : ℝ) • trip.1.2) •
-                  cutSlotChartForm (U.mark (q_path 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
-                    χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
+                  cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
+                    χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (h ^ ν) trip.2
               ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)))
     (hProjPrice :
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-      let e_ang := radialMomentCoordEquiv arity
-      let a_ang := e_ang.symm t₀
-      let K_ang := contractedAngularBody (radialMomentCoordinate arity) a_ang ρ_sub
-      let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
-      let D₀ := 3 * S_ord
-      let capD := n * (D₀ + 1)
-      let Uidx := Fin (S_ord + 1) × Fin 3
-      let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n capD Q_ord))
-      let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-        (nativeSlotPowers (J := Uidx) capD Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       ∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
         (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
-        ∀ (H : E n × Ang → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × Ang → StrongDual ℝ (E n))
-          (bRight : E n × Ang → Fin 2 → StrongDual ℝ (E n)) (lLeft : E n × Ang → Fin 2 → StressCoordinateModel n)
-          (T : NativeMaterialBuffer (closure O_eta ×ˢ K_ang) (O_big ×ˢ Ω_ang))
-          (fs : List (E n × Ang → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
-          (p : E n × Ang) (hp : p ∈ closure O_eta ×ˢ K_ang),
+        ∀ (H : E n × rtpAng arity → Matrix (Fin n) (Fin n) ℂ) (ξ : E n × rtpAng arity → StrongDual ℝ (E n))
+          (bRight : E n × rtpAng arity → Fin 2 → StrongDual ℝ (E n)) (lLeft : E n × rtpAng arity → Fin 2 → StressCoordinateModel n)
+          (T : NativeMaterialBuffer (closure O_eta ×ˢ rtpKAng arity t₀ ρ_sub) (O_big ×ˢ rtpOmegaAng arity t₀ c_sub_min))
+          (fs : List (E n × rtpAng arity → Fin n → MvPolynomial (Fin n) ℂ)) (hLen : fs.length = S_ord + 1)
+          (p : E n × rtpAng arity) (hp : p ∈ closure O_eta ×ˢ rtpKAng arity t₀ ρ_sub),
           closedBall p.1 ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O_big →
           (hSymm : (H p).transpose = H p) →
           (hHX : (WithLp.toLp 2 (fun rc : Fin n × Fin n => H p rc.1 rc.2), ξ p) ∈ compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ) →
           (∀ u : Fin fs.length, ∀ l : Fin n,
-            ((fs.get u p) l).totalDegree ≤ D₀ ∧
-            polyCutNorm D₀ ((fs.get u p) l) ≤ C_hist * (1 + gap⁻¹) ^ S_ord) →
+            ((fs.get u p) l).totalDegree ≤ 3 * S_ord ∧
+            polyCutNorm (3 * S_ord) ((fs.get u p) l) ≤ C_hist * (1 + gap⁻¹) ^ S_ord) →
           let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig (hObigWin.trans R.packet.inDomain)
             (closure O_eta) hCompClEta hClEtaBig
           ∀ (basisZ : Module.Basis (Fin n) ℝ (R.normal.row p.1).ker)
@@ -719,7 +717,7 @@ theorem room_subBall_transport_pack_of_trace
               (compactHessCoframe hc (H p) (ξ p) hSymm hHX p.1)
               (primaryNormalized 1 (compactHessCoframe hc (H p) (ξ p) hSymm hHX p.1) d
                 (compactHessCoframe hc (H p) (ξ p) hSymm hHX x)) d b C₀_seg) →
-          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n fs.length S_ord Q_ord) (ℝ × (E n × Ang)) n,
+          ∀ A : GrowingPrimaryMenu (roomSourceFsSlot n fs.length S_ord Q_ord) (ℝ × (E n × rtpAng arity)) n,
             A.mark = globalNativeTaylorMark Q_ord (roomSourceCap n S_ord) T
               (fun (u : Fin fs.length × Fin 3) a =>
                 markedReceiverRow (Module.finBasis ℝ (StressCoordinateModel n)) j₀ site.slope (roomSourceG site i) D_Obig.frame
@@ -764,21 +762,14 @@ theorem room_subBall_transport_pack_of_trace
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)))
     (hContTr :
       let μ := samplingProbability (radialMomentHaar arity)
-      let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-      let e_ang := radialMomentCoordEquiv arity
-      let a_ang := e_ang.symm t₀
-      let key : radialMomentBody arity → Ang := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate arity) θ
-      let D₀ := 3 * S_ord
-      let cap := n * (D₀ + 1)
-      let Uidx := Fin (S_ord + 1) × Fin 3
-      let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-      let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-        (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
+      let key : radialMomentBody arity → rtpAng arity := fun θ =>
+        (radialMomentCoordEquiv arity).symm t₀ + ρ_sub • angularVector (radialMomentCoordinate arity) θ
       let eb := EuclideanSpace.basisFun (Fin n) ℝ
       let θ_tr : ℝ := ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
-      ∀ (q_path : Fin R.packet.count → ℝ → Ang → E n → MarkParam Slot n),
-        (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path a p.1.1 p.1.2 p.2)) →
-        (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ x : E n, q_path a s p x ∈ U.parameters) →
+      ∀ (q_path : Fin R.packet.count → ℝ → rtpAng arity → E n → MarkParam (roomSourceSlot n S_ord Q_ord) n),
+        (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × rtpAng arity) × E n => q_path a p.1.1 p.1.2 p.2)) →
+        (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : rtpAng arity, ∀ x : E n,
+          q_path a s p x ∈ (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters) →
         (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ θ : radialMomentBody arity, ∀ k', 1 ≤ k' → k' ≤ J_max + 1 → ∀ x : E n,
           (b : ℝ) ^ k' * ‖iteratedFDeriv ℝ k' (fun z => q_path a s (key θ) z) x‖ ≤ L_q) →
         (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ θ : radialMomentBody arity,
@@ -787,10 +778,12 @@ theorem room_subBall_transport_pack_of_trace
         (∀ a, ContDiffOn ℝ ∞ (Φ₀_col a) O) →
         (∀ a, ∀ x ∈ O, ∀ r_i c_j,
           Φ₀_col a x (eb r_i) (eb c_j) =
-            ∫ θ : radialMomentBody arity, (∫ y : E n, U.fullSlot (eb r_i) (eb c_j) (q_path a 0 (key θ) x, y)) ∂μ) →
-        let F_sheet : Fin R.packet.count → ((Ang × E n) × E n) → ChartForm (E n) := fun a trip =>
-          cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
-            (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
+            ∫ θ : radialMomentBody arity,
+              (∫ y : E n, (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).fullSlot
+                (eb r_i) (eb c_j) (q_path a 0 (key θ) x, y)) ∂μ) →
+        let F_sheet : Fin R.packet.count → ((rtpAng arity × E n) × E n) → ChartForm (E n) := fun a trip =>
+          cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 trip.1.1 trip.1.2))
+            χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (h ^ ν) trip.2
         let Φ_cut_chart : (Fin R.packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
           ∑ a : Fin R.packet.count, angularSiteContinuum μ key (guardedSqExt O guard (s_i a)) (F_sheet a) (d : ℝ) x
         let Φ₀_chart : (Fin R.packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
@@ -808,20 +801,11 @@ theorem room_subBall_transport_pack_of_trace
             ((R.packet.count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) *
               C_tr * ((d : ℝ) / (b : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s))) :
     let μ := samplingProbability (radialMomentHaar arity)
-    let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-    let e_ang := radialMomentCoordEquiv arity
-    let a_ang := e_ang.symm t₀
-    let K_ang := contractedAngularBody (radialMomentCoordinate arity) a_ang ρ_sub
-    let key : radialMomentBody arity → Ang := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate arity) θ
-    let D₀ := 3 * S_ord
-    let cap := n * (D₀ + 1)
-    let Uidx := Fin (S_ord + 1) × Fin 3
-    let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-    let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-      (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
+    let key : radialMomentBody arity → rtpAng arity := fun θ =>
+      (radialMomentCoordEquiv arity).symm t₀ + ρ_sub • angularVector (radialMomentCoordinate arity) θ
     let θ_tr : ℝ := ((d : ℝ) / (b : ℝ)) * (1 + gap⁻¹)
     ∃ (raw_sub : E n → RoomCfg (StrongDual ℝ (StressCoordinateModel n)) R.packet.count n)
-      (q_path : Fin R.packet.count → ℝ → Ang → E n → MarkParam Slot n),
+      (q_path : Fin R.packet.count → ℝ → rtpAng arity → E n → MarkParam (roomSourceSlot n S_ord Q_ord) n),
       -- 1. Sub-ball `raw_sub` regularity, norm, cone margin, slow jets, and kernel annihilation
       ContDiffOn ℝ ∞ raw_sub O ∧
       (∀ z ∈ O, ‖raw_sub z‖ ≤ max (M₀_raw / m_mass + 1) M₀_raw) ∧
@@ -830,26 +814,26 @@ theorem room_subBall_transport_pack_of_trace
       (∀ z ∈ O, ∀ w : StrongDual ℝ (StressCoordinateModel n), (raw_sub z).2 w = 0 →
         ∀ q ∈ (R.normal.row z).ker, w q = 0) ∧
       -- 2. Homotopy `q_path` properties (for `room_hermitian_quadrature_error` & `hProj`)
-      (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path a p.1.1 p.1.2 p.2)) ∧
-      (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ z : E n,
-        q_path a s p z ∈ U.parameters ∧
+      (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × rtpAng arity) × E n => q_path a p.1.1 p.1.2 p.2)) ∧
+      (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : rtpAng arity, ∀ z : E n,
+        q_path a s p z ∈ (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters ∧
         (markParamToPolynomialMark (q_path a s p z)).width = s * (d : ℝ) ∧
         (markParamToPolynomialMark (q_path a s p z)).weight = 1) ∧
       (∀ a, ∀ (guard' σ_s : E n → ℝ), ContDiff ℝ ∞ guard' → tsupport guard' ⊆ O → ContDiffOn ℝ ∞ σ_s O →
         WeightedJetBound Q_quad b O guard' B_g → WeightedJetBound Q_quad b O σ_s B_σ →
-        ∀ p ∈ K_ang, ∀ u : E n, c₀ + (b : ℝ) • u ∈ tsupport guard' → ∀ y : E n, ∀ q ≤ Q_quad,
-          let F_unit : ((Ang × E n) × E n) → ChartForm (E n) := fun trip =>
+        ∀ p ∈ rtpKAng arity t₀ ρ_sub, ∀ u : E n, c₀ + (b : ℝ) • u ∈ tsupport guard' → ∀ y : E n, ∀ q ≤ Q_quad,
+          let F_unit : ((rtpAng arity × E n) × E n) → ChartForm (E n) := fun trip =>
             guardedSqExt O guard' σ_s (c₀ + (b : ℝ) • trip.1.2) •
-              cutSlotChartForm (U.mark (q_path a 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
-                χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
+              cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 trip.1.1 (c₀ + (b : ℝ) • trip.1.2)))
+                χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (h ^ ν) trip.2
           ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) ∧
       -- 3. `s = 1` exact forward outer wave `B_outer` (`sourceProjection` + slow-envelope difference)
       (∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
         (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (b : ℝ)) ^ S_ord →
-        ∀ a : Fin R.packet.count, ∀ p ∈ K_ang, ∀ z ∈ O, closedBall z ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O_big →
+        ∀ a : Fin R.packet.count, ∀ p ∈ rtpKAng arity t₀ ρ_sub, ∀ z ∈ O, closedBall z ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ O_big →
         ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
         ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
-        let B := U.material site i (q_path a 1 p z) z d cut target window
+        let B := (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site i (q_path a 1 p z) z d cut target window
         let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
         ∃ B_outer : FixedGaussianMaterial site,
           B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
@@ -866,9 +850,9 @@ theorem room_subBall_transport_pack_of_trace
               (fun w => GaussianPrimary.envelope w • B_outer.imagShape w - GaussianPrimary.envelope w • B.imagShape w)
               (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
       -- 4. Room continuum transport operator `Φ_cut_chart` directly matching `manifold_transport_neumann_closure`
-      (let F_sheet : Fin R.packet.count → ((Ang × E n) × E n) → ChartForm (E n) := fun a trip =>
-          cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
-            (nativeSlotPowers (J := Uidx) cap Q_ord) (h ^ ν) trip.2
+      (let F_sheet : Fin R.packet.count → ((rtpAng arity × E n) × E n) → ChartForm (E n) := fun a trip =>
+          cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 trip.1.1 trip.1.2))
+            χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (h ^ ν) trip.2
         let Φ_cut_chart : (Fin R.packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
           ∑ a : Fin R.packet.count, angularSiteContinuum μ key (guardedSqExt O guard (s_i a)) (F_sheet a) (d : ℝ) x
         let Φ₀_chart : (Fin R.packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
@@ -889,14 +873,23 @@ theorem room_subBall_transport_pack_of_trace
       (∀ (a : Fin R.packet.count) (θ t_sub : radialMomentBody arity),
         t_sub.val = t₀ + ρ_sub • θ.val →
         ∀ z ∈ O,
-          (U.mark (q_path a 1 (key θ) z)).frequency =
+          ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 (key θ) z)).frequency =
             (R.packet.original a).frequency
               (z, (R.packet.original a).offset z +
                 R.packet.samplingRadius •
                   (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
-  intro μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
+  intro μ key θ_tr
+  let Ang := rtpAng arity
+  let e_ang := radialMomentCoordEquiv arity
+  let a_ang := e_ang.symm t₀
+  let K_ang := rtpKAng arity t₀ ρ_sub
+  let D₀ := 3 * S_ord
+  let cap := roomSourceCap n S_ord
+  let Uidx := roomSourceUidx S_ord
+  let Slot := roomSourceSlot n S_ord Q_ord
+  let U := roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ
   let eb := EuclideanSpace.basisFun (Fin n) ℝ
-  let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
+  let Ω_ang := rtpOmegaAng arity t₀ c_sub_min
   have hAngSpec := room_subBall_ang_open_nbhd arity ht₀ hcSubPos hcSubHalf hρPos hρLe
   have opAng := hAngSpec.1
   have ckAng := hAngSpec.2.1
@@ -1274,7 +1267,9 @@ theorem room_subBall_transport_pack_of_trace
       have hCont : Continuous (fun θ : radialMomentBody arity => colFn a (keyParam a θ, x)) :=
         continuous_iff_continuousAt.mpr fun θ => by
           have hMemW : (keyParam a θ, x) ∈ W_j a := hSubWj a ⟨hKeyInK a θ, hx⟩
-          exact ((hColSm a).contDiffAt ((hOpenWj a).mem_nhds hMemW)).continuousAt.comp
+          exact ContinuousAt.comp (g := colFn a)
+            (f := fun θ' : radialMomentBody arity => (keyParam a θ', x))
+            ((hColSm a).contDiffAt ((hOpenWj a).mem_nhds hMemW)).continuousAt
             (((hKeyCont a).continuousAt).prodMk continuousAt_const)
       exact hCont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     change Ev (∫ θ : radialMomentBody arity, colFn a (keyParam a θ, x) ∂μ) = _
