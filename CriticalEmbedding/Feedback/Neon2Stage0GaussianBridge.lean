@@ -1,4 +1,4 @@
-﻿import CriticalEmbedding.Feedback.Neon2Stage0WeightedJets
+import CriticalEmbedding.Feedback.Neon2Stage0WeightedJets
 import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
 import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
 import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
