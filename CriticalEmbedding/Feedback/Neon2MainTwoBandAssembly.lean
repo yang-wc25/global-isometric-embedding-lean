@@ -846,7 +846,6 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
                 ((R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-parA.β)) }
           Nonempty (EnlargedDrivenStage site phase wave r m₀ G win₀))) :
     PhysicalQuarticPacketSolve A centers s hs B.block g Fstar ((s : ℝ) * μ) r par.β p := by
-  classical
   -- Rewrite Stage-C hypotheses from `twoBandStageAPar` to free `par` BEFORE `subst hSampEq`
   -- with `respectTransparency true` so `kabstract` skips semireducible defs (489s → <0.1s)!
   have hParSym : twoBandStageAPar n r dv c_exp = par := hParDef.symm
@@ -992,8 +991,9 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
   have hBodyBallU (u : Fin U.weight.count) (z : X) (hz : z ∈ coverU.body u) :
       dist z (centerU u) ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) :=
     mem_closedBall.mp (((hUmeta u).2.2.2.2.2 hz).2)
-  have hLeftLabelsU : HasOnlyLeftLabels U := fun u k => by
-    rw [(hUmeta u).1, Finsupp.single_eq_of_ne (by rintro ⟨⟩)]
+  have hLeftLabelsU : HasOnlyLeftLabels U := fun u k =>
+    (congrArg (fun f : Reg →₀ ℤ => f (.inr k)) (hUmeta u).1).trans
+      (Finsupp.single_eq_of_ne (by rintro ⟨⟩))
   have hLeftPrimU : ∀ u, ∃ k, coverU.primary u = .inl k := fun u => ⟨(emb₀ u).val, (hUmeta u).2.1⟩
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-par.β) := by
     simpa only [Real.rpow_zero] using
@@ -1004,7 +1004,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     have h1 : Real.sqrt (n : ℝ) ≤ (n : ℝ) + 1 := by
       have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
       by_contra hlt
-      push_neg at hlt
+      push Not at hlt
       have hsq : ((n : ℝ) + 1) * ((n : ℝ) + 1) < Real.sqrt (n : ℝ) * Real.sqrt (n : ℝ) :=
         mul_self_lt_mul_self (by linarith only [hn]) hlt
       rw [Real.mul_self_sqrt hn] at hsq
@@ -1209,7 +1209,11 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     obtain ⟨P₀, coverP₀, mean₀, emb₁, hEmb₁Inj, hP₀mean, hP₀imag, hP₀meta, hKeySuppP₀,
       hMarginP₀, hP₀att1, hP₀attNP, hVal₀⟩ := hBand1Runner T_unit hTunitJet
     have hP₀someR : HasSomeRightLabel P₀ := fun v =>
-      ⟨(emb₁ v).val, by rw [(hP₀meta v).1, Finsupp.single_eq_same]; exact one_ne_zero⟩
+      ⟨(emb₁ v).val, by
+        have h1 : P₀.label v (.inr (emb₁ v).val) = 1 :=
+          (congrArg (fun f : Reg →₀ ℤ => f (.inr (emb₁ v).val)) (hP₀meta v).1).trans
+            Finsupp.single_eq_same
+        exact h1.symm ▸ one_ne_zero⟩
     have hP₀inr : ∀ v, ∃ j', coverP₀.primary v = .inr j' := fun v => ⟨(emb₁ v).val, (hP₀meta v).2.1⟩
     have hP₀onlyR : HasOnlyRightLabels P₀ := hasOnlyRightLabels_of_primary_inr coverP₀ hP₀inr
     let coverU_both := cover_withMaterialPhases_transport site φ_L φ_both tune_L tune_both coverU
@@ -1454,29 +1458,28 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
           (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) (fun c => (part c : M → ℝ)) (fun _ => rfl)
           keyOwner_both keyCenter_both _ R_key1 hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.2.1 hRadCrossR1
           coverU_both coverP
-          (fun u => by
-            change keyOwner_both (coverU.primary u) = coverU.source u
-            rw [(hUmeta u).2.1, (hUmeta u).2.2.1]
-            exact (hKeyMeta₀ (emb₀ u)).1)
+          (fun u =>
+            (congrArg keyOwner_both (hUmeta u).2.1).trans
+              ((hKeyMeta₀ (emb₀ u)).1.trans (hUmeta u).2.2.1.symm))
           (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1)
           (fun u => by
-            change coverU.body u ⊆ closedBall (keyCenter_both (coverU.primary u)) _
-            rw [(hUmeta u).2.1]
-            change coverU.body u ⊆ closedBall (keyCenter_L (.inl (emb₀ u).val)) _
-            rw [(hKeyMeta₀ (emb₀ u)).2, ← hDivEq (coarse : ℝ)]
-            exact (hUmeta u).2.2.2.2.2.trans inter_subset_right)
-          (fun v => by
-            change keyOwner_both (coverP₀.primary v) = coverP₀.source v
-            rw [(hP₀meta v).2.1, (hP₀meta v).2.2.1]
-            exact (hKeyMeta₁ (emb₁ v)).1)
+            have hCtr : keyCenter_both (coverU.primary u) = (src₀ (emb₀ u)).center :=
+              (congrArg keyCenter_both (hUmeta u).2.1).trans (hKeyMeta₀ (emb₀ u)).2
+            exact ((hUmeta u).2.2.2.2.2.trans inter_subset_right).trans
+              (le_of_eq (congrArg₂ closedBall hCtr.symm (hDivEq (coarse : ℝ)))))
+          (fun v =>
+            (congrArg keyOwner_both (hP₀meta v).2.1).trans
+              ((hKeyMeta₁ (emb₁ v)).1.trans (hP₀meta v).2.2.1.symm))
           (fun v => (hP₀meta v).2.2.2.1) (fun v => (hP₀meta v).2.2.2.2.1)
           (fun v => by
-            change coverP₀.body v ⊆ closedBall (keyCenter_both (coverP₀.primary v)) _
-            rw [(hP₀meta v).2.1]
-            change coverP₀.body v ⊆ closedBall (keyCenter_R (.inl (emb₁ v).val)) _
-            rw [(hKeyMeta₁ (emb₁ v)).2]
-            exact ((hP₀meta v).2.2.2.2.2.trans inter_subset_right).trans
-              (closedBall_subset_closedBall (by rw [hDivEq (meshFine : ℝ)]; exact hFineRadLe)))
+            have hCtr : keyCenter_both (coverP₀.primary v) = (src₁ (emb₁ v)).center :=
+              (congrArg keyCenter_both (hP₀meta v).2.1).trans (hKeyMeta₁ (emb₁ v)).2
+            have hRad : Real.sqrt (n : ℝ) * ((meshFine : ℝ) * (2 / site.amplitude ^ par.β)) ≤
+                2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) :=
+              (hDivEq (meshFine : ℝ)).le.trans hFineRadLe
+            exact (((hP₀meta v).2.2.2.2.2.trans inter_subset_right).trans
+              (closedBall_subset_closedBall hRad)).trans
+              (le_of_eq (congrArg (fun c => closedBall c _) hCtr.symm)))
           hRcar
       have hPalHit₂ : ∀ (cell : Cuts) (key : Reg), key ∈ G₂.palette cell →
           ∃ p₀ ∈ tsupport (G₂.partition cell),
