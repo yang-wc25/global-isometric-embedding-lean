@@ -42,7 +42,7 @@ open CriticalEmbedding.Feedback.Neon2MainRadialDimensions
 open CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
-open CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
