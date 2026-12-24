@@ -134,6 +134,25 @@ private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v
     HEq (s • v) (s • matchingAngularSpace h v) := by
   cases h; rfl
 
+private lemma split_change_smul {d₁ d₂ : ℕ}
+    (change : NativeMarkSource 96 (d₁ + 1) ≃ₗᵢ[ℝ] NativeMarkSource 96 d₂)
+    {r₁ r₂ : ℝ} (hr : r₁ = r₂) (v : NativeMarkSource 96 d₂) :
+    nativeRadialSourceSplit d₁ (change.symm (r₁ • v)) =
+      (r₂ • (nativeRadialSourceSplit d₁ (change.symm v)).1,
+       r₂ * (nativeRadialSourceSplit d₁ (change.symm v)).2) := by
+  subst hr
+  rw [LinearIsometryEquiv.map_smul, map_smul]
+  rfl
+
+private lemma split_change_sub {d₁ d₂ : ℕ}
+    (change : NativeMarkSource 96 (d₁ + 1) ≃ₗᵢ[ℝ] NativeMarkSource 96 d₂)
+    (v₁ v₂ : NativeMarkSource 96 d₂) :
+    nativeRadialSourceSplit d₁ (change.symm (v₁ - v₂)) =
+      ((nativeRadialSourceSplit d₁ (change.symm v₁)).1 - (nativeRadialSourceSplit d₁ (change.symm v₂)).1,
+       (nativeRadialSourceSplit d₁ (change.symm v₁)).2 - (nativeRadialSourceSplit d₁ (change.symm v₂)).2) := by
+  rw [LinearIsometryEquiv.map_sub, map_sub]
+  rfl
+
 /-- **Exact Trace-to-Matrix & Ratio-Lipschitz Bridge**:
 Directly from `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true` (`P.RadialGaussianReadings R.packet labels`
 and `menu.pair_eq`) + the `cbk` half-radius bounds, proves for EVERY sheet `j_r : Fin R.packet.count`,
@@ -341,8 +360,8 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     have hα_pos : 0 < α := zero_lt_one.trans_le hα_mem.1
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ₀.val)) =
-        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, ContinuousLinearEquiv.map_smul, ContinuousLinearEquiv.map_smul]; rfl
+        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) :=
+      split_change_smul change hRadEq θ₀.val
     have hα_eq : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₀.val))).2 = α := by
       rw [hshift_eq]; dsimp only [α]; ring
@@ -459,7 +478,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
       have hsub1 : (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₁.val)).1 -
           (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₂.val)).1 =
           (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (θ₁.val - θ₂.val))).1 := by
-        rw [ContinuousLinearEquiv.map_sub, ContinuousLinearEquiv.map_sub]; rfl
+        rw [LinearIsometryEquiv.map_sub, map_sub]; rfl
       rw [hsub1]
       calc
         ‖(nativeRadialSourceSplit (P_old.arity j_p) (change.symm (θ₁.val - θ₂.val))).1‖
