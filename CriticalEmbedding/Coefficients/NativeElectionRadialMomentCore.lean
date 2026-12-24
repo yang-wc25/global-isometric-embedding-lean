@@ -55,21 +55,9 @@ open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMe
 open Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
-
-section HessianSpaces
-variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
-
-end HessianSpaces
-attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -260,7 +248,7 @@ private theorem fixed_positive_primary_entry_local (n stage : ℕ) (par : Physic
     dsimp only [depth]
     convert bought using 1 <;> push_cast <;> ring
   obtain ⟨entry, hEntry, entryOne, price⟩ := exists_fixed_flight_taylor_entry (blockExponent_pos stage)
-    (blockExponent_le stage) depth returns K (128 / 33) (min tolerance 1) (zero_le_one.trans one)
+    ((blockExponent_le stage).trans (by norm_num)) depth returns K (128 / 33) (min tolerance 1) (zero_le_one.trans one)
     (by norm_num) (lt_min ht zero_lt_one)
   refine ⟨entry, hEntry, entryOne, ?_⟩
   intro h hh used x band d w
@@ -338,7 +326,9 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
     {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
       site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
-    (E₀:ReachedGaussianPartition R) (order p J slots:ℕ) (fit:p≤J) (scalar:ℝ)
+    (E₀:ReachedGaussianPartition (H := fun i => originalMomentMarks i)
+      (law := constRadialLaw (fun i => originalMomentMarks i))
+      (body := constRadialBody (fun i => originalMomentMarks i)) R) (order p J slots:ℕ) (fit:p≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
@@ -414,7 +404,9 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
     {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
       site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
-    (E₀:ReachedGaussianPartition R) (order p J slots:ℕ) (shape:observer stage+p+5≤J) (scalar:ℝ)
+    (E₀:ReachedGaussianPartition (H := fun i => originalMomentMarks i)
+      (law := constRadialLaw (fun i => originalMomentMarks i))
+      (body := constRadialBody (fun i => originalMomentMarks i)) R) (order p J slots:ℕ) (shape:observer stage+p+5≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
