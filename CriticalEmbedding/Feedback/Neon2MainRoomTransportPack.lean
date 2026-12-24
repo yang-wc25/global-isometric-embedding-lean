@@ -60,6 +60,16 @@ open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -121,6 +131,43 @@ private lemma spectral_gap_of_eq {c₁ c₂ d₁ d₂ gap u v : ℝ}
 private lemma norm_sub_le_of_eq {V : Type*} [NormedAddCommGroup V] {x y z : V} {B : ℝ}
     (h : x = y) (hB : ‖y - z‖ ≤ B) : ‖x - z‖ ≤ B := by
   subst h; exact hB
+
+private lemma dist_smul_unitBall_le {d : ℕ} {s a : ℝ} {t₁ t₂ v : NativeMarkSource 96 d}
+    (hs : 0 ≤ s) (hsa : s = a) (hv : v = s • t₂)
+    (ht1 : t₁ ∈ nativeSamplingUnitBall d) (ht2 : t₂ ∈ nativeSamplingUnitBall d) :
+    dist (s • t₁) v ≤ 2 * a := by
+  subst hsa; subst hv
+  rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_of_nonneg hs]
+  have h1 : ‖t₁‖ ≤ 1 := by simpa only [nativeSamplingUnitBall, mem_closedBall, dist_zero_right] using ht1
+  have h2 : ‖t₂‖ ≤ 1 := by simpa only [nativeSamplingUnitBall, mem_closedBall, dist_zero_right] using ht2
+  have hSub : ‖t₁ - t₂‖ ≤ 2 := (norm_sub_le t₁ t₂).trans (by linarith only [h1, h2])
+  exact (mul_le_mul_of_nonneg_left hSub hs).trans_eq (by ring)
+
+private lemma slow_pack_of_eq {E_in T₁ T₂ T₃ : Type*}
+    [NormedAddCommGroup E_in] [NormedSpace ℝ E_in]
+    [NormedAddCommGroup T₁] [NormedSpace ℝ T₁]
+    [NormedAddCommGroup T₂] [NormedSpace ℝ T₂]
+    [NormedAddCommGroup T₃] [NormedSpace ℝ T₃]
+    {Ω : Set E_in} {Q : ℕ} {L_hx L_s : ℝ}
+    {f₁ g₁ : E_in → T₁} {f₂ g₂ : E_in → Fin 2 → T₂} {f₃ g₃ : E_in → Fin 2 → T₃}
+    (h₁ : f₁ = g₁) (h₂ : f₂ = g₂) (h₃ : f₃ = g₃)
+    (h : (ContDiffOn ℝ ∞ f₁ Ω ∧ JetBudget Q ⟨1, one_pos⟩ Ω Ω f₁ L_hx ∧
+          ∀ r', 1 ≤ r' → r' ≤ Q → ∀ q ∈ Ω, ‖iteratedFDeriv ℝ r' f₁ q‖ ≤ L_s) ∧
+         (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => f₂ q a) Ω ∧
+           JetBudget Q ⟨1, one_pos⟩ Ω Ω (fun q => f₂ q a) L_hx ∧
+           ∀ r', 1 ≤ r' → r' ≤ Q → ∀ q ∈ Ω, ‖iteratedFDeriv ℝ r' (fun q' => f₂ q' a) q‖ ≤ L_s) ∧
+         (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => f₃ q a) Ω ∧
+           JetBudget Q ⟨1, one_pos⟩ Ω Ω (fun q => f₃ q a) L_hx ∧
+           ∀ r', 1 ≤ r' → r' ≤ Q → ∀ q ∈ Ω, ‖iteratedFDeriv ℝ r' (fun q' => f₃ q' a) q‖ ≤ L_s)) :
+    (ContDiffOn ℝ ∞ g₁ Ω ∧ JetBudget Q ⟨1, one_pos⟩ Ω Ω g₁ L_hx ∧
+      ∀ r', 1 ≤ r' → r' ≤ Q → ∀ q ∈ Ω, ‖iteratedFDeriv ℝ r' g₁ q‖ ≤ L_s) ∧
+    (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => g₂ q a) Ω ∧
+      JetBudget Q ⟨1, one_pos⟩ Ω Ω (fun q => g₂ q a) L_hx ∧
+      ∀ r', 1 ≤ r' → r' ≤ Q → ∀ q ∈ Ω, ‖iteratedFDeriv ℝ r' (fun q' => g₂ q' a) q‖ ≤ L_s) ∧
+    (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => g₃ q a) Ω ∧
+      JetBudget Q ⟨1, one_pos⟩ Ω Ω (fun q => g₃ q a) L_hx ∧
+      ∀ r', 1 ≤ r' → r' ≤ Q → ∀ q ∈ Ω, ‖iteratedFDeriv ℝ r' (fun q' => g₃ q' a) q‖ ≤ L_s) := by
+  subst h₁; subst h₂; subst h₃; exact h
 
 /-- **Complete Per-Room Sub-Ball Transport Pack (`room_subBall_transport_pack_of_trace`)**:
 Combines `room_subBall_ang_open_nbhd`, `room_sheet_trace_cell_data`, `room_subBall_raw_and_cone`,
@@ -898,11 +945,10 @@ theorem room_subBall_transport_pack_of_trace
     have hSample_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         NativePhysicalSampleAt R.normal.stress (R.normal.metric p.1) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
           (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) (ξOf j_r p) (bRightOf j_r p) (lLeftOf j_r p) (HOf j_r p) := by
-      have hEx := hPtMem p hp
-      let t_c := hEx.choose
-      have htc := hEx.choose_spec.1
-      have hLs := hEx.choose_spec.2.1
-      have hα := hEx.choose_spec.2.2.1
+      refine Exists.elim (hPtMem p hp) fun t_c htc_all => ?_
+      have htc := htc_all.1
+      have hLs := htc_all.2.1
+      have hα := htc_all.2.2.1
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
@@ -910,11 +956,10 @@ theorem room_subBall_transport_pack_of_trace
       simpa only [ptOf, HOf, ξOf, bRightOf, lLeftOf, cellOf, srcOf, hLs] using h1.2.2.2.2
     have hOrd_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         Module.finrank ℝ (mixedStressPencil R.normal.stress (R.normal.row p.1) (ξOf j_r p)).ker = 2 := by
-      have hEx := hPtMem p hp
-      let t_c := hEx.choose
-      have htc := hEx.choose_spec.1
-      have hLs := hEx.choose_spec.2.1
-      have hα := hEx.choose_spec.2.2.1
+      refine Exists.elim (hPtMem p hp) fun t_c htc_all => ?_
+      have htc := htc_all.1
+      have hLs := htc_all.2.1
+      have hα := htc_all.2.2.1
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
@@ -927,11 +972,10 @@ theorem room_subBall_transport_pack_of_trace
     have hHXMem_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r p rc.1 rc.2), ξOf j_r p) ∈
           compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ := by
-      have hEx := hPtMem p hp
-      let t_c := hEx.choose
-      have htc := hEx.choose_spec.1
-      have hLs := hEx.choose_spec.2.1
-      have hα := hEx.choose_spec.2.2.1
+      refine Exists.elim (hPtMem p hp) fun t_c htc_all => ?_
+      have htc := htc_all.1
+      have hLs := htc_all.2.1
+      have hα := htc_all.2.2.1
       have hαIcc : α0Of j_r + LαOf j_r p.2 ∈ Icc (1 : ℝ) (1 + r / 2) :=
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
@@ -944,21 +988,19 @@ theorem room_subBall_transport_pack_of_trace
       rw [hessVecToSymMatrix_of_symm (HOf j_r p) hSymm]
       simpa only [ptOf, HOf, cellOf, hLs] using h1.1 v
     have hLlNorm_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) (a : Fin 2) : ‖lLeftOf j_r p a‖ ≤ M_ll := by
-      have hEx := hPtMem p hp
-      let t_c := hEx.choose
-      have htc := hEx.choose_spec.1
-      have hLs := hEx.choose_spec.2.1
-      have hα := hEx.choose_spec.2.2.1
+      refine Exists.elim (hPtMem p hp) fun t_c htc_all => ?_
+      have htc := htc_all.1
+      have hLs := htc_all.2.1
+      have hα := htc_all.2.2.1
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _ ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
       simpa only [ptOf, lLeftOf, cellOf, hLs] using h1.2.2.1 a
     have hIntr_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) (w : StressCoordinateModel n) :
         c_intr * ‖w‖ ^ 2 ≤ intrCokernelQuad R.normal.stress (R.normal.row p.1) (ξOf j_r p) (lLeftOf j_r p) w := by
-      have hEx := hPtMem p hp
-      let t_c := hEx.choose
-      have htc := hEx.choose_spec.1
-      have hLs := hEx.choose_spec.2.1
-      have hα := hEx.choose_spec.2.2.1
+      refine Exists.elim (hPtMem p hp) fun t_c htc_all => ?_
+      have htc := htc_all.1
+      have hLs := htc_all.2.1
+      have hα := htc_all.2.2.1
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).2 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         (hInvEx p.1 hp.1) R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc _
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩ w
@@ -972,12 +1014,11 @@ theorem room_subBall_transport_pack_of_trace
           gap ≤ |((u : ℝ) + 1) * spectralPlus (gramCross Z) (gramDet Z) +
             ((v : ℝ) + 1) * spectralMinus (gramCross Z) (gramDet Z)| := by
       intro pair Z
-      have hEx := hPtMem p hp
-      let t_c := hEx.choose
-      have htc := hEx.choose_spec.1
-      have hLs := hEx.choose_spec.2.1
-      have hα := hEx.choose_spec.2.2.1
-      have hPairMatch := hEx.choose_spec.2.2.2
+      refine Exists.elim (hPtMem p hp) fun t_c htc_all => ?_
+      have htc := htc_all.1
+      have hLs := htc_all.2.1
+      have hα := htc_all.2.2.1
+      have hPairMatch := htc_all.2.2.2
       have hSamp := hSample_j p hp
       have hαIcc : α0Of j_r + LαOf j_r p.2 ∈ Icc (1 : ℝ) (1 + r / 2) :=
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
@@ -1004,10 +1045,9 @@ theorem room_subBall_transport_pack_of_trace
         exact gram_re_le_of_eq hGramId
           (by simpa only [basePair, ptOf, bRightOf, lLeftOf, cellOf, srcOf, hLs] using hG)
       · intro u₁ hu₁ v₁ hv₁
-        have hSubEx := hΩsubBall p.2 hp.2
-        let u := hSubEx.choose
-        have hu := hSubEx.choose_spec.1
-        have heq := hSubEx.choose_spec.2
+        refine Exists.elim (hΩsubBall p.2 hp.2) fun u hu_all => ?_
+        have hu := hu_all.1
+        have heq := hu_all.2
         have hM := hPairMatch p.1 (hObigWin hp.1)
         have hZsm : Z = sqrtWeightedColumns (phaseImaginaryWeight (HOf j_r p))
             (nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
@@ -1031,24 +1071,31 @@ theorem room_subBall_transport_pack_of_trace
     have hMemα_j : ∀ q ∈ Ω_u, α0Of j_r + LαOf j_r q.2 ∈ Icc (1 : ℝ) (1 + r / 2) := fun q hq => by
       have hα := (hMatch j_r q.2 (hΩinBody q.2 hq.2)).choose_spec.2.2.1
       exact ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
-    have hHX_u_j :
-        let hx_j : E n × Ang → HessVec n × StrongDual ℝ (E n) := fun q =>
-          (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
-           ξOf j_r (c₀ + (b : ℝ) • q.1, q.2))
-        (ContDiffOn ℝ ∞ hx_j Ω_u ∧ JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u hx_j L_hx ∧
-          ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_j q‖ ≤ L_slow * gap) ∧
-        (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => bRightOf j_r (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q => bRightOf j_r (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-          ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-            ‖iteratedFDeriv ℝ r' (fun q' => bRightOf j_r (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) ∧
-        (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => lLeftOf j_r (c₀ + (b : ℝ) • q.1, q.2) a) Ω_u ∧
-          JetBudget Q_data ⟨1, one_pos⟩ Ω_u Ω_u (fun q => lLeftOf j_r (c₀ + (b : ℝ) • q.1, q.2) a) L_hx ∧
-          ∀ r', 1 ≤ r' → r' ≤ Q_data → ∀ q ∈ Ω_u,
-            ‖iteratedFDeriv ℝ r' (fun q' => lLeftOf j_r (c₀ + (b : ℝ) • q'.1, q'.2) a) q‖ ≤ L_slow * gap) := by
-      simpa only [zero_add, ptOf, HOf, ξOf, bRightOf, lLeftOf, cellOf, srcOf] using
-        (hCbkSlow (roomOf j_r) (kOf j_r) (zAncOf j_r) (hzAncOf j_r) (stemOf j_r)
-          (fun x hx => hTube j_r x (hObigWin hx)) (LsOf j_r) (α0Of j_r) (LαOf j_r)
-          hLsBd_j hLαBd_j hMemK_j hMemα_j)
+    let pt0 (q : E n × Ang) :=
+      let wq := (stemOf j_r, (R.normal.row (c₀ + (b : ℝ) • q.1), fderiv ℝ R.normal.row (c₀ + (b : ℝ) • q.1)))
+      (wq, (cellOf j_r).sectionPoint wq + ((0 : NativeMarkSource 96 (cellOf j_r).d) + LsOf j_r q.2))
+    have hpt0 (q : E n × Ang) : pt0 q = ptOf j_r (c₀ + (b : ℝ) • q.1, q.2) := by
+      dsimp only [pt0, ptOf, cellOf]; rw [zero_add]
+    let hx_j : E n × Ang → HessVec n × StrongDual ℝ (E n) := fun q =>
+      (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r (c₀ + (b : ℝ) • q.1, q.2) rc.1 rc.2),
+       ξOf j_r (c₀ + (b : ℝ) • q.1, q.2))
+    have hSlowEq1 :
+        (fun q : E n × Ang =>
+          (WithLp.toLp 2 (fun rc : Fin n × Fin n => ((α0Of j_r + LαOf j_r q.2) • (cellOf j_r).hessian (pt0 q)) rc.1 rc.2),
+           (α0Of j_r + LαOf j_r q.2) • (srcOf j_r).chart (1, (cellOf j_r).angle (pt0 q)))) = hx_j :=
+      funext fun q => by dsimp only [hx_j, HOf, ξOf]; rw [hpt0 q]
+    have hSlowEq2 :
+        (fun q : E n × Ang => (cellOf j_r).right (pt0 q)) =
+        fun q : E n × Ang => bRightOf j_r (c₀ + (b : ℝ) • q.1, q.2) :=
+      funext fun q => by dsimp only [bRightOf]; rw [hpt0 q]
+    have hSlowEq3 :
+        (fun q : E n × Ang => (cellOf j_r).left (pt0 q)) =
+        fun q : E n × Ang => lLeftOf j_r (c₀ + (b : ℝ) • q.1, q.2) :=
+      funext fun q => by dsimp only [lLeftOf]; rw [hpt0 q]
+    have hHX_u_j := slow_pack_of_eq hSlowEq1 hSlowEq2 hSlowEq3
+      (hCbkSlow (roomOf j_r) (kOf j_r) (zAncOf j_r) (hzAncOf j_r) (stemOf j_r)
+        (fun x hx => hTube j_r x (hObigWin hx)) (LsOf j_r) (α0Of j_r) (LαOf j_r)
+        hLsBd_j hLαBd_j hMemK_j hMemα_j)
     let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig hObigDom (closure O_eta) hCompClEta hClEtaBig
     exact room_sheet_homotopy_and_projection (Module.finBasis ℝ (StressCoordinateModel n)) j₀
       (registeredStressCoordinateMetric n) hDimS S_ord Q_ord Q_quad Q_data J_max m_proj N_cut
@@ -1063,12 +1110,14 @@ theorem room_subBall_transport_pack_of_trace
       hSample_j hOrd_j hHXMem_j hLlNorm_j hIntr_j hUfloor_j
       hHX_u_j
       (hHistPrice (HOf j_r) (ξOf j_r) (bRightOf j_r) (lLeftOf j_r)
-        (fun q hq => ⟨(hSample_j _ ⟨hq.1, hq.2⟩).2.2.1, (hSample_j _ ⟨hq.1, hq.2⟩).2.2.2.2.1⟩)
-        (fun q hq => hHXMem_j _ ⟨hq.1, hq.2⟩)
+        (fun q hq => ⟨(hSample_j (c₀ + (b : ℝ) • q.1, q.2) ⟨hq.1, hq.2⟩).2.2.1,
+          (hSample_j (c₀ + (b : ℝ) • q.1, q.2) ⟨hq.1, hq.2⟩).2.2.2.2.1⟩)
+        (fun q hq => hHXMem_j (c₀ + (b : ℝ) • q.1, q.2) ⟨hq.1, hq.2⟩)
         hHX_u_j.1.1 hHX_u_j.1.2.1 hHX_u_j.1.2.2 hHX_u_j.2.1 hHX_u_j.2.2)
       (fun fs hLen T hSm hDeg hJet => hHomPrice (HOf j_r) (ξOf j_r) fs hLen T hSm
-        (fun q hq => ⟨(hSample_j _ ⟨hq.1, hq.2⟩).2.2.1, (hSample_j _ ⟨hq.1, hq.2⟩).2.2.2.2.1⟩)
-        (fun q hq => hHXMem_j _ ⟨hq.1, hq.2⟩)
+        (fun q hq => ⟨(hSample_j (c₀ + (b : ℝ) • q.1, q.2) ⟨hq.1, hq.2⟩).2.2.1,
+          (hSample_j (c₀ + (b : ℝ) • q.1, q.2) ⟨hq.1, hq.2⟩).2.2.2.2.1⟩)
+        (fun q hq => hHXMem_j (c₀ + (b : ℝ) • q.1, q.2) ⟨hq.1, hq.2⟩)
         hHX_u_j.1.1 hHX_u_j.1.2.1
         hDeg hJet)
       (fun obs cut hobs hcut1 hCutAnn T fs hLen p hp hBallO hDegNorm basisZ hDimZ dual hDualExp hDualJet =>
@@ -1130,12 +1179,8 @@ theorem room_subBall_transport_pack_of_trace
       (R.packet.samplingRadius • t₁) ⟨(R.packet.samplingRadius, t₁), ⟨⟨(hRadPos j_r).le, hRadLe j_r⟩, ht1⟩, rfl⟩
       (LsOf j_r (key θ₂)) (hKeyInK j_r θ₂).1 1 ⟨le_rfl, by linarith only [hr]⟩
       (α0Of j_r + LαOf j_r (key θ₂)) (hKeyInK j_r θ₂).2
-    have hDist1 : dist (R.packet.samplingRadius • t₁) (LsOf j_r (key θ₂)) ≤ 2 * a_scale := by
-      rw [hLs2, dist_eq_norm, ← smul_sub, norm_smul, Real.norm_of_nonneg (hRadPos j_r).le, hRadEq]
-      have ht1N : ‖t₁‖ ≤ 1 := by simpa only [nativeSamplingUnitBall, mem_closedBall, dist_zero_right] using ht1
-      have ht2N : ‖t₂‖ ≤ 1 := by simpa only [nativeSamplingUnitBall, mem_closedBall, dist_zero_right] using ht2
-      have hSub : ‖t₁ - t₂‖ ≤ 2 := (norm_sub_le t₁ t₂).trans (by linarith only [ht1N, ht2N])
-      exact (mul_le_mul_of_nonneg_left hSub (hRadEq ▸ (hRadPos j_r).le)).trans_eq (by ring)
+    have hDist1 : dist (R.packet.samplingRadius • t₁) (LsOf j_r (key θ₂)) ≤ 2 * a_scale :=
+      dist_smul_unitBall_le (hRadPos j_r).le hRadEq hLs2 ht1 ht2
     have hDist2 : |(1 : ℝ) - (α0Of j_r + LαOf j_r (key θ₂))| ≤ a_scale := by
       rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hα2.1)]
       linarith only [hα2.2, hRadEq]
