@@ -25,7 +25,10 @@ SEEDS = {"1839b8c6ec9618a23addf1371c970b27269ad187",
 VERIFY = ".github/workflows/lean-verify.yml"
 BENCH = ".github/workflows/lean-cache-sync.yml"
 MAX_DOWNLOAD = 384 * 1024 * 1024
-MAX_ARCHIVES = 10
+# Once ten bundles have been tried, only fetch further archives with
+# a matching dependency hint. Keep the same total byte and time limits.
+BASE_ARCHIVES = 10
+MAX_ARCHIVES = 20
 
 
 def trusted(run, ref):
@@ -290,8 +293,11 @@ def restore(keys, target):
                 size = art["size_in_bytes"]
                 if size <= 0 or downloaded + size > MAX_DOWNLOAD:
                     continue
+                hints = keys_for(art, index)
+                if used >= BASE_ARCHIVES and not hints:
+                    continue
                 attempted.add(art["id"])
-                reserved.update(keys_for(art, index))
+                reserved.update(hints)
                 used += 1
                 downloaded += size
                 batch.append((art, Path(folder) / str(used), ref, limit))
