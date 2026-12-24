@@ -561,7 +561,13 @@ theorem twoBand_root_assemble_partitions
           ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w' Z
             (radialMaterialJointFee n J rHalf gaussVal jointSt)) ∧
         TwoBandSharedTargetSpec R E₀ stage J par scalar w' fee) ∧
-      TwoBandCoarseBand1Spec R par d₀ ∧
+      TwoBandCoarseBand1Spec (L := indices) (M := M)
+        (H := fun o => nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+          B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o))
+        (own := own)
+        (laws := fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
+        (bodies := fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+        R par d₀ ∧
       (∃ hw : 0 < t / 128, let w' : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
         ∀ xm : M, ∃ (m₂ : ℕ) (slots₂ : Fin m₂ ≃ Fin (R xm).packet.count),
         m₂ ≤ let_count ∧
@@ -653,7 +659,13 @@ theorem twoBand_root_assemble_partitions
         d₀ unitSt (fun i => meanAt i.val) (fun i => obsAt i.val)
         (fun i => normed i.val) (fun i => marginAt i.val) (fun i => rawPrice i.val) (fun i => jointPaid i.val)
         source hPdeAt
-  · exact twoBandCoarseBand1Spec_of_obs R par hSiteExp d₀ rfl hd₀One obsAt
+  · exact twoBandCoarseBand1Spec_of_obs (L := indices) (M := M)
+      (H := fun o => nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+        B q (fun h x => (fields.2.1 h x).2) (chart o) j₀ g (originalCutoffBody site.atlas chart o))
+      (own := own)
+      (laws := fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
+      (bodies := fun _ => nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+      R par hSiteExp d₀ rfl hd₀One obsAt
   · refine ⟨w.property, fun xm => ⟨size xm, slotsOf xm, number xm, hWinNorm xm, hWinMargin xm, hWinRawJet xm, hWinGaussJet xm⟩⟩
 
 end CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
