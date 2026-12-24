@@ -71,6 +71,34 @@ private lemma embOcc_injective_of_equiv {IdxI : Type*} {G : IdxI → Type*} {N_i
     simpa only [Fin.val_cast] using hval)
   subst hSlot; rfl
 
+private lemma embOcc_room_eq {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI → ℕ}
+    {C : ∀ i, Fin (N_i i) → ℕ} {N slots : ℕ} {OutL : Type*}
+    (eG : ∀ i, G i ≃ Fin (N_i i))
+    (e : (Σ j : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin (C j.1 j.2)) ≃ Fin N)
+    (hC : ∀ i l, C i l = slots) (f : IdxI → OutL)
+    (i : IdxI) (g : G i) (l : Fin slots) :
+    let j₀ : Σ i : IdxI, Fin (N_i i) := ⟨i, eG i g⟩
+    f i = f (e.symm (e ⟨j₀, 0, l.cast (hC j₀.1 j₀.2).symm⟩)).1.1 :=
+  (congrArg (fun q => f q.1.1) (e.symm_apply_apply _)).symm
+
+private lemma embOcc_pick_eq {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI → ℕ}
+    {C : ∀ i, Fin (N_i i) → ℕ} {N slots : ℕ} {OutX : Type*}
+    (eG : ∀ i, G i ≃ Fin (N_i i))
+    (e : (Σ j : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin (C j.1 j.2)) ≃ Fin N)
+    (hC : ∀ i l, C i l = slots) (f : ∀ i, G i → OutX)
+    (i : IdxI) (g : G i) (l : Fin slots) :
+    let j₀ : Σ i : IdxI, Fin (N_i i) := ⟨i, eG i g⟩
+    let node := e.symm (e ⟨j₀, 0, l.cast (hC j₀.1 j₀.2).symm⟩)
+    f i g = f node.1.1 ((eG node.1.1).symm node.1.2) := by
+  let j₀ : Σ i : IdxI, Fin (N_i i) := ⟨i, eG i g⟩
+  let x : Σ j : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin (C j.1 j.2) :=
+    ⟨j₀, 0, l.cast (hC j₀.1 j₀.2).symm⟩
+  have hStep : ∀ y : (Σ j : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin (C j.1 j.2)), y = x →
+      f i g = f y.1.1 ((eG y.1.1).symm y.1.2) := by
+    rintro _ rfl
+    exact (congrArg (f i) ((eG i).symm_apply_apply g)).symm
+  exact hStep (e.symm (e x)) (e.symm_apply_apply x)
+
 section BandBridgeOcc
 
 variable {n : ℕ} {M : Type uM} {L : Type uL}
@@ -139,12 +167,6 @@ private theorem bandBridge_occ_abstract
       (fun i a₁ m₁ a₂ m₂ hp =>
         ⟨congrArg Prod.fst hp,
          Subtype.ext (congrArg (fun p : E₀.chargedGridIndex R i r_step => p.2.val) hp)⟩)
-  have hEmbSymm (idx : Idx) :
-      (Fintype.equivFin layout).symm (embOcc idx) =
-        ⟨⟨idx.1, Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
-         0, idx.2.2.2.cast (hAtomCount idx.1
-           (Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1))).symm⟩ :=
-    (Fintype.equivFin layout).symm_apply_apply _
   let reach : ℝ := R_χ * ((d : ℝ) / site.amplitude ^ ν)
   have hReach0 : 0 ≤ reach :=
     mul_nonneg hRχ (div_nonneg d.property.le (Real.rpow_nonneg site.positive.le _))
@@ -160,16 +182,16 @@ private theorem bandBridge_occ_abstract
       (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d)
     hBodyTgt hReach0 hReachW hCutReach hBodyInBall
     embOcc hEmbOccInj
-    (fun idx => by
-      intro _lay'
-      exact (congrArg (fun q : layout => own q.1.1.val) (hEmbSymm idx)).symm)
-    (fun idx => by
-      intro _lay' _node _pick
-      have h1 := congrArg (fun q : layout => physicalLatticeSite (r_step : ℝ)
-        ((Fintype.equivFin (E₀.chargedGridIndex R q.1.1 r_step)).symm q.1.2).2.val) (hEmbSymm idx)
-      have h2 := congrArg (fun p : E₀.chargedGridIndex R idx.1 r_step => physicalLatticeSite (r_step : ℝ) p.2.val)
-        ((Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step)).symm_apply_apply (toGrid idx.1 idx.2.1 idx.2.2.1))
-      exact (h1.trans h2).symm)
+    (fun idx => embOcc_room_eq
+      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
+      (Fintype.equivFin layout)
+      hAtomCount (fun i : ↥E₀.labels => own i.val)
+      idx.1 (toGrid idx.1 idx.2.1 idx.2.2.1) idx.2.2.2)
+    (fun idx => embOcc_pick_eq
+      (fun i => Fintype.equivFin (E₀.chargedGridIndex R i r_step))
+      (Fintype.equivFin layout)
+      hAtomCount (fun _ p => physicalLatticeSite (r_step : ℝ) p.2.val)
+      idx.1 (toGrid idx.1 idx.2.1 idx.2.2.1) idx.2.2.2)
     b z
 
 theorem bandBridge_occ
