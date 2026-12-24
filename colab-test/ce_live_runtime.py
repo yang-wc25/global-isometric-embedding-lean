@@ -6,6 +6,43 @@ from pathlib import Path
 import json, os, signal, subprocess, threading, time, tempfile, shutil, sys
 from collections import deque
 
+def _search_path(root,env,timeout):
+    """Memoize only the toolchain/package search path, never a verification result."""
+    import hashlib
+    root=Path(root).resolve()
+    def signature():
+        data=[str(root),str(Path.home())]
+        for key in ('ELAN_TOOLCHAIN','LEAN_PATH','LEAN_SYSROOT','LAKE_HOME','LAKE_PACKAGES_DIR'):
+            data.append((key,env.get(key)))
+        for name in ('lean-toolchain','lake-manifest.json','lakefile.lean','lakefile.toml'):
+            f=root/name
+            data.append((name,hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None))
+        for folder in (root/'.lake/packages',Path.home()/'.elan/toolchains'):
+            data.append((str(folder),folder.stat().st_mtime_ns if folder.exists() else None))
+        return hashlib.sha256(json.dumps(data).encode()).hexdigest()
+    key=signature()
+    directory=Path('/content/neon24/lean-env')
+    dst=directory/(key+'.json')
+    try:
+        if not dst.is_symlink():
+            cached=json.loads(dst.read_text())
+            if cached.get('key')==key and isinstance(cached.get('path'),str) and cached['path']:
+                return cached['path']
+    except (OSError,ValueError,TypeError,AttributeError):
+        pass
+    val=subprocess.check_output(['lake','env','printenv','LEAN_PATH'],cwd=root,
+                        env=env,text=True,timeout=max(45,min(90,timeout))).strip()
+    if not val: raise RuntimeError('Missing LEAN_PATH')
+    if signature()!=key: raise RuntimeError('Lake configuration changed during setup')
+    try:
+        directory.mkdir(parents=True,exist_ok=True,mode=0o700)
+        with tempfile.NamedTemporaryFile('w',delete=False,dir=directory)as f:
+            json.dump(dict(key=key,path=val),f)
+        os.replace(f.name,dst)
+    except OSError:
+        pass
+    return val
+
 class LeanLive:
     def __init__(self, path, root="/content/repo", threads=2, timeout=90, *, search_path=None, snapshot=True):
         self.root = Path(root).resolve()
@@ -35,9 +72,7 @@ class LeanLive:
         cmd = ["lake","env","lean","--server"]
         if snapshot:
             if not search_path:
-                search_path = subprocess.check_output(
-                    ["lake","env","printenv","LEAN_PATH"], cwd=self.root,
-                    env=env, text=True, timeout=min(timeout,35)).strip()
+                search_path = _search_path(self.root,env,timeout)
             if not search_path:
                 raise RuntimeError("Missing LEAN_PATH")
             env["LEAN_PATH"] = os.pathsep.join(str((self.root / part).resolve())

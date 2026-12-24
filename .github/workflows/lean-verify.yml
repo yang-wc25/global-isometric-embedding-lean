@@ -17,10 +17,11 @@ jobs:
       - name: Run real Lean 4.35 editor sessions
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          sudo mkdir -p /content/repo /content/neon24/lean-jobs /content/neon24/lean-live
+          sudo mkdir -p /content/repo /content/neon24/lean-jobs /content/neon24/lean-live /content/neon24/lean-env
           sudo touch /content/ce_live_events.jsonl
-          sudo chown "$USER" /content/repo /content/neon24/lean-jobs /content/neon24/lean-live /content/ce_live_events.jsonl
+          sudo chown "$USER" /content/repo /content/neon24/lean-jobs /content/neon24/lean-live /content/neon24/lean-env /content/ce_live_events.jsonl
           lean --version
           python3 -u colab-test/switch.py
           python3 -u colab-test/queue.py
           python3 -u colab-test/concurrent.py
+          python3 -u colab-test/search_env.py
