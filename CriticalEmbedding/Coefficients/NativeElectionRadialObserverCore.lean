@@ -134,15 +134,19 @@ private theorem inspect_z_types
     (E₀:ReachedGaussianPartition (H := fun i => originalMomentMarks i)
       (law := constRadialLaw (fun i => originalMomentMarks i))
       (body := constRadialBody (fun i => originalMomentMarks i)) R)
-    (order p:ℕ) (scalar:ℝ) (i:↥E₀.labels) (z:(E₀.equation R i).domain) (k:Fin (p+1)) : True := by
+    (order p:ℕ) (scalar:ℝ) (i:↥E₀.labels)
+    (pt:(E₀.equation (H := fun i => originalMomentMarks i)
+      (law := constRadialLaw (fun i => originalMomentMarks i))
+      (body := constRadialBody (fun i => originalMomentMarks i)) R i).domain) (k:Fin (p+1)) : True := by
   let intFn := (E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i
   have htrace : True := by
-    clear * - z intFn
+    clear * - pt intFn
     set_option pp.proofs false in
     set_option pp.explicit true in
     set_option pp.notation false in
     trace_state
     trivial
+  let _testEta := intFn ⟨pt.1, pt.2⟩
   trivial
 
 theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estimate
@@ -168,10 +172,10 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
       (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i a z) (fees k).2)
     (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
-    (floor:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,∀z:(E₀.equation R i).domain,
+    (floor:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,∀pt:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*((E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z)
-        ((G.labels z a).1) ((G.labels z a).2))
+      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*((E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i pt)
+        ((G.labels pt a).1) ((G.labels pt a).2))
     (within:Real.sqrt (h^x)≤(w:ℝ)) (step:{s:ℝ//0<s}) (fine:(step:ℝ)≤Real.sqrt (h^x))
     (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
     (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
@@ -246,10 +250,10 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
       (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i a z) (fees k).2)
     (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
-    (floor:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,∀z:(E₀.equation R i).domain,
+    (floor:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,∀pt:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*((E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z)
-        ((G.labels z a).1) ((G.labels z a).2))
+      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*((E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i pt)
+        ((G.labels pt a).1) ((G.labels pt a).2))
     (within:Real.sqrt (h^x)≤(w:ℝ)) (step:{s:ℝ//0<s}) (mesh:(step:ℝ)=Real.sqrt (h^x)*h^par.β)
     (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
     (layout:∀i,(R i.val).packet.arity=fun j=>arity i j+1)
