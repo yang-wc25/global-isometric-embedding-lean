@@ -2,6 +2,7 @@ import CriticalEmbedding.Feedback.Neon2MainRoomSubBallCore
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
 import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
@@ -94,8 +95,12 @@ private lemma heq_apply_eq'' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ}
     {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
   cases hk; cases hf; cases hx; rfl
 
+private def castMarkSourceLIE {a b : ℕ} (hEq : a = b) :
+    NativeMarkSource 96 a ≃ₗᵢ[ℝ] NativeMarkSource 96 b :=
+  hEq ▸ LinearIsometryEquiv.refl ℝ (NativeMarkSource 96 a)
+
 private lemma castCLM_eq_castMarkSource' {a b : ℕ} (hEq : a = b) (v : NativeMarkSource 96 a) :
-    ((LinearIsometryEquiv.ofEq _ _ (by rw [hEq])).toContinuousLinearEquiv.toContinuousLinearMap) v =
+    ((castMarkSourceLIE hEq).toContinuousLinearEquiv.toContinuousLinearMap) v =
       castMarkSource hEq v := by
   cases hEq; rfl
 
@@ -181,7 +186,8 @@ theorem room_sheet_trace_cell_data
         0 < R.packet.samplingRadius ∧ R.packet.samplingRadius ≤ r / 2 ∧
         ‖L_s‖ ≤ R.packet.samplingRadius * M_ang ∧ ‖L_α‖ ≤ R.packet.samplingRadius * M_ang ∧
         (∀ x ∈ R.packet.window, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) ∧
-        (∀ p : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))), e_ang p ∈ radialMomentBody arity →
+        (∀ p : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))),
+          ∀ (hp : e_ang p ∈ radialMomentBody arity),
           ∃ t_c ∈ nativeSamplingUnitBall cell.d,
             L_s p = R.packet.samplingRadius • t_c ∧
             α₀ + L_α p ∈ Icc (1 : ℝ) (1 + R.packet.samplingRadius) ∧
@@ -199,7 +205,7 @@ theorem room_sheet_trace_cell_data
                       (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
                   (R.packet.sheet j_r) (R.packet.arity j_r) :=
                 ⟨castMarkSource hj ((e_ang p) j_r),
-                  castMarkSource_mem_nativeRadialBodies' hj (‹e_ang p ∈ radialMomentBody arity› j_r (mem_univ j_r))⟩
+                  castMarkSource_mem_nativeRadialBodies' hj (hp j_r (mem_univ j_r))⟩
               let field := R.packet.original j_r
               let p_r := (x, field.offset x + R.packet.samplingRadius • θ_u.val)
               let pair_r := nativePhysicalPair R.normal.stress (R.normal.metric x) R.packet.basis
@@ -221,16 +227,13 @@ theorem room_sheet_trace_cell_data
               R.normal.primaryIntegrand x (R.packet.mark j_r x θ₁) =
                 rawGroundColumn j₀ met (R.normal.frame x) (R.normal.row x)
                   ((1 : ℝ) • src.chart (1, cell.angle pt₁)) (cell.right pt₁) ((1 : ℝ) • cell.hessian pt₁)) := by
-  classical
-  intro Out met eb Stem Raw e_ang hj
-  let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-  let book := twoPartitionHalfRadius cbk hr
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
   subst hnormal
-  let j_p : Fin P_old.count := labels.symm j_r
-  have hj_eq : labels j_p = j_r := labels.apply_symm_apply j_r
-  subst hj_eq
+  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  intro Out met eb Stem Raw e_ang hj
+  let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
+  let book := twoPartitionHalfRadius cbk hr
   obtain ⟨change, hch_mem, hch_eq⟩ := hReadings j_p
   obtain ⟨_, _, _, hratio_whole, _⟩ := hfields j_p
   have hBasisP : P_old.basis = eb := menu.basis_eq
@@ -248,11 +251,11 @@ theorem room_sheet_trace_cell_data
   let src := T.source fz.center.val
   let stem : Stem := (fz.mark, fz.action)
   let castCLM : NativeMarkSource 96 (arity (labels j_p) + 1) →L[ℝ] NativeMarkSource 96 (R.packet.arity (labels j_p)) :=
-    (LinearIsometryEquiv.ofEq _ _ (by rw [hj])).toContinuousLinearEquiv.toContinuousLinearMap
+    (castMarkSourceLIE hj).toContinuousLinearEquiv.toContinuousLinearMap
   have hCastEq (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : castCLM v = castMarkSource hj v :=
     castCLM_eq_castMarkSource' hj v
   have hCastNorm (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : ‖castCLM v‖ = ‖v‖ :=
-    (LinearIsometryEquiv.ofEq _ _ (by rw [hj])).norm_map v
+    (castMarkSourceLIE hj).norm_map v
   let splitFst : NativeMarkSource 96 (P_old.arity j_p + 1) →L[ℝ] NativeMarkSource 96 (P_old.arity j_p) :=
     (ContinuousLinearMap.fst ℝ _ _).comp (nativeRadialSourceSplit (P_old.arity j_p)).toContinuousLinearEquiv.toContinuousLinearMap
   let splitSnd : NativeMarkSource 96 (P_old.arity j_p + 1) →L[ℝ] ℝ :=
@@ -339,10 +342,10 @@ theorem room_sheet_trace_cell_data
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (L_s p) := by
       rw [hLsEq, hRadEq]
       have hsm : P_old.samplingRadius • t_c =
-          castMarkSource (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
+          matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
         dsimp only [t_c, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        cases menu.arity_eq j_p; rfl
-      rw [hsm]; exact castMarkSource_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+        rw [map_smul]
+      rw [hsm]; exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
     have hold_eq : (P_old.original j_p).physicalPairAtShift x (P_old.samplingRadius • plane_u.1) =
         fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.pair_eq j_p x hmet_x) hshift_heq
@@ -414,10 +417,10 @@ theorem room_sheet_trace_cell_data
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (R.packet.samplingRadius • t₁) := by
       rw [hRadEq]
       have hsm : P_old.samplingRadius • t₁ =
-          castMarkSource (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
+          matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
         dsimp only [t₁, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        cases menu.arity_eq j_p; rfl
-      rw [hsm]; exact castMarkSource_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+        rw [map_smul]
+      rw [hsm]; exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (R.packet.samplingRadius • t₁, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
