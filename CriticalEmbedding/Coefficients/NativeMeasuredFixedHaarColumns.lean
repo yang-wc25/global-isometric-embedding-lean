@@ -409,7 +409,7 @@ variable (laws : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» 
 
 section IndexedHaarPrices
 
-variable {j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
+variable {names j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
   (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r)
 
