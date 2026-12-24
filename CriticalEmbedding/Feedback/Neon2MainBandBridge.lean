@@ -39,7 +39,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -50,18 +50,30 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2MainBandBridge
 
-open CriticalEmbedding.Convergence
+open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Endpoint.GaussianPrimary
 open CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
+open CriticalEmbedding.Feedback.Neon2LetterAttenuation
+open CriticalEmbedding.Feedback.Neon2TransportPrimaryCore
 open CriticalEmbedding.Feedback.Neon2TwoScale
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2TwoBandPaletteAssembly
+open CriticalEmbedding.Feedback.Neon2MainTransportSingleBand
+open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
+open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
+open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
+open CriticalEmbedding.Feedback.Neon2MainForwardWave
+open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
@@ -71,6 +83,7 @@ open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 universe uM uL
 
 local notation "Pos" => {s : ℝ // 0 < s}
+local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
 private abbrev bridgeMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]

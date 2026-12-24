@@ -256,12 +256,12 @@ theorem transport_band1_cluster_image_card_le
       rw [← Real.rpow_add hPos, ← Real.rpow_add hPos]
       have hz : -(2 : ℝ) * par.β + (par.β + par.β) = 0 := by ring
       rw [hz, Real.rpow_zero]
-    calc
+    exact le_of_eq (calc
       band1EnlargedHaloFactor n A_cmp * (coarse : ℝ)
           = band1EnlargedHaloFactor n A_cmp * (coarse : ℝ) * 1 := (mul_one _).symm
       _ = band1EnlargedHaloFactor n A_cmp * site.amplitude ^ (-(2 : ℝ) * par.β) *
           ((coarse : ℝ) * site.amplitude ^ par.β * site.amplitude ^ par.β) := by
-          rw [← hPowEq]; ring
+          rw [← hPowEq]; ring)
   have hImgLe : (PP.card : ℝ) ≤
       ((Finset.univ.filter (fun b : Fin P_w.weight.count =>
         dist (centerP b) (origin (coverP.source b)) ≤ halo)).card : ℝ) := by

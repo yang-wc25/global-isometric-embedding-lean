@@ -74,6 +74,7 @@ open CriticalEmbedding.Feedback.Neon2MainCellSlowJets
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 
 local notation "Pos" => {s : ℝ // 0 < s}
