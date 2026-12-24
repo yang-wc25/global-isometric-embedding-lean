@@ -168,6 +168,14 @@ private lemma zero_add_mem_smul_image {d : ℕ} {r s : ℝ} {v t : NativeMarkSou
         (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall d) := by
   rw [zero_add, hv]; exact ⟨(s, t), ⟨hs, ht⟩, rfl⟩
 
+private lemma normalMeanStressReader_contDiffOn {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)) {O : Set (E n)} {f : E n → StrongDual ℝ S}
+    (hf : ContDiffOn ℝ ∞ f O) :
+    ContDiffOn ℝ ∞ (fun x => normalMeanStressReader j₀ (f x)) O :=
+  ((normalMeanStressReader j₀).toLinearMap.toContinuousLinearMap :
+    StrongDual ℝ S →L[ℝ] ChartForm (E n)).contDiff.comp_contDiffOn hf
+
 private lemma dist_smul_unitBall_le {d : ℕ} {s a : ℝ} {t₁ t₂ v : NativeMarkSource 96 d}
     (hs : 0 ≤ s) (hsa : s = a) (hv : v = s • t₂)
     (ht1 : t₁ ∈ nativeSamplingUnitBall d) (ht2 : t₂ ∈ nativeSamplingUnitBall d) :
@@ -1245,7 +1253,7 @@ theorem room_subBall_transport_pack_of_trace
   let Φ₀_col : Fin R.packet.count → E n → ChartForm (E n) :=
     fun a x => normalMeanStressReader R.normal.stress ((raw_sub x).1 a)
   have hΦ₀Sm (a : Fin R.packet.count) : ContDiffOn ℝ ∞ (Φ₀_col a) O :=
-    (normalMeanStressReader R.normal.stress).contDiff.comp_contDiffOn
+    normalMeanStressReader_contDiffOn R.normal.stress
       ((contDiff_pi.mp contDiff_fst a).contDiffOn.comp hRawSm (mapsTo_univ _ _))
   have hΦ₀Eq (a : Fin R.packet.count) (x : E n) (hx : x ∈ O) (r_i c_j : Fin n) :
       Φ₀_col a x (EuclideanSpace.basisFun (Fin n) ℝ r_i) (EuclideanSpace.basisFun (Fin n) ℝ c_j) =
