@@ -1,15 +1,13 @@
 import CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
-import CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
 import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
 import CriticalEmbedding.Feedback.Neon2RootQuadraticSampling
 import CriticalEmbedding.Feedback.Neon2ReachedAmplitude
 import CriticalEmbedding.Coefficients.NativeMeasuredQuarticStageWindows
 import CriticalEmbedding.Coefficients.NativeElectionSignedHistory
-import CriticalEmbedding.Coefficients.NativeElectionRegisteredPairs
-import CriticalEmbedding.Coefficients.NativeElectionFlightSources
-import CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
-import CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourthBridge
+import CriticalEmbedding.Coefficients.NativeElectionQuoteFees
+import CriticalEmbedding.Coefficients.NativeElectionRadialPrimaryBudget
 import CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
+import CriticalEmbedding.Feedback.RecordedPacketContinuation
 
 /-!
 # Unconditional Two-Band Radial Registered-Budget Root Entrance
@@ -53,10 +51,12 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 3000000
 set_option synthInstance.maxHeartbeats 300000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
+set_option maxRecDepth 8192
 
 open Set Function Filter Manifold Bundle Topology MeasureTheory Metric
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -64,6 +64,7 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance
 
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Reference
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
@@ -72,12 +73,31 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
-open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
-open CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
-open CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth
 open CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
+open CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
+open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
+open scoped CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators
+
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+private local instance chartFormDualNorm {n : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n) →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 universe u
 
@@ -285,9 +305,15 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                 (∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
                   let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g Fout
                     hsmoothFout μ hμ hμ1 stage par.β par.beta_pos.le par.fine_width state phase wave
+                  let H₀ : indices → Type _ := fun o =>
+                    nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+                      B' p (fun a x => (fields.2.1 a x).2) (o : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
+                  let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
+                    fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
+                  let bodies₀ : ∀ o, H₀ o → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k) :=
+                    fun _ => nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k)
                   ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
-                    (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-                    (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
+                    (laws₀ (own xm)) (bodies₀ (own xm))
                     ((radius / 2) * state.amplitude ^ (par.β / 2)) xm,
                   -- Shared room geometry & high-order first-array / row-frame bounds
                   (∀ xm : M, (R xm).radius = t / 4) ∧
@@ -325,32 +351,9 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                         ∀ a, ((R xm).packet.density a : ℝ) ≤ bank.productMassFee) ∧
                       ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z
                         (radialMaterialJointFee n J (radius / 2) quote.gaussianValue (jointCost stage))) ∧
-                    ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
-                    let G := E₀.gaussian R order
-                    (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-                      WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
-                      ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
-                        (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-                    ∀ pOrd ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
-                      ∀ dVal ∈ Icc (0 : ℝ) (Real.sqrt (state.amplitude ^ x)),
-                      ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-                      (1 / 2 : ℝ) ≤ ∑ k : Fin (pOrd + 1), dVal ^ k.val *
-                        (target k.val).intensities R E₀ k.val scalar i z
-                          ((G i).labels z a).1 ((G i).labels z a).2) ∧
+                    TwoBandSharedTargetSpec R E₀ stage J par scalar w fee) ∧
                   -- Band-1 coarse partition (radius `32 * d₀`) & arbitrary-order `J₂ stage` jets at width `w = t / 128` on ALL of `R.packet.window`
-                  (∀ hwide : ∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius,
-                    let R_shrunk := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-                      (by positivity) (by linarith only [hwide xm, d₀.property])
-                    ∃ E₀c : ReachedGaussianPartition R_shrunk,
-                      E₀c.width = (fun x => (R_shrunk x).radius / 2) ∧
-                      E₀c.PhysicalBumps R_shrunk d₀ ∧
-                      (∀ i : ↥E₀c.labels, (E₀c.equation R_shrunk i).domain ⊆ site.obs (own i.val)) ∧
-                      (∀ (T_unit : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
-                        (hSmooth : ∀ o : indices, ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T_unit.val)
-                          (site.chart o).target) (order : ℕ) (i : ↥E₀c.labels) a,
-                        (reachedGaussianPartition_withDemand R T_unit hSmooth d₀ hwide E₀c).admitsBand
-                          (fun xm => originalSpatialSiteRoom_withDemand (R xm) T_unit (hSmooth (own xm)) d₀ (hwide xm))
-                          order par site.exponent state.amplitude i a)) ∧
+                  TwoBandCoarseBand1Spec R par d₀ ∧
                   (∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
                     ∀ xm : M, ∃ (m₂ : ℕ) (slots₂ : Fin m₂ ≃ Fin (R xm).packet.count),
                     m₂ ≤ ∑ o : indices, Fintype.card (bank.Label o true) ∧
@@ -362,7 +365,6 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                     ∀ K_set ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice (J₂ stage) w K_set (jointFee₂ stage))) →
                 PhysicalQuarticPacketSolve atlas centers eScale hsmallE chosen.block g Fout σ stage par.β state) :
     CriticalEmbedding.PrescribedMetricTarget.{u} := by
-  classical
   refine ⟨originalMeasuredThreshold, ?_⟩
   intro n hn M _ _ _ _ _ _ g
   let h₇ : 7 ≤ n := seven_le_of_originalMeasuredThreshold' hn
@@ -564,7 +566,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   have hCeiling₀Pos : 0 < ceiling₀ :=
     lt_min hTaylorCap₀Pos (quote.initialRadialDensityEntry_pos geometry (parAt 0))
   obtain ⟨Λ, hΛ, geoEntry, hGeoEntry, geoOne, bufferAt, fieldAt₁⟩ :=
-    quote.initial_entries (rooms := rooms) (chosen.block 0).grade L α early guard 32
+    quote.initial_entries (U := collar) (rooms := rooms) (anchors := bank) (chosen.block 0).grade L α early guard 32
       hα hEarly.le hguard.le htol (by norm_num)
   let pdeEntry₀ : ℝ := min (physicalSharedDensityEntry (parAt 0) 32 atlas.radius (quote.solvedSourceFees geometry) J₀) ceiling₀
   have hDensity₀ := physicalSharedDensityEntry_spec (parAt 0) 32 atlas.radius (quote.solvedSourceFees geometry) J₀
@@ -664,7 +666,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     (rooms := rooms) (schedule := tSched) (pl := pl) (strength := held) (τ := τ) (A := maxA / 2)
     (price := fee) (η := η) (u := u) (charge := charge) (fund := fund)
     charts smoothRef hsolveAt hHeldGe1 hχRange (fun i => (hlayer i).1) immRef rad hgeom hrot
-    hdSmooth hsfSmooth hdsSmooth fields.1 L α hα hmetPos (fun _ _ _ => inferInstance)
+    hdSmooth hsfSmooth hdsSmooth fields.1 L α hα hmetPos (fun _ _ k => nativeMark_volume_haar k)
     (fun _ _ k => SignedPencils.P04.nativeSamplingUnitBall_compact k)
     (fun _ _ k => SignedPencils.P04.nativeSamplingUnitBall_pos k volume)
     (OriginalTerminalTemplates.Anchors.sampledBookPrices.gaussian cash) tolerance htol htolLe
@@ -917,7 +919,24 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       linarith only [h1, hμH₂]
     · simp only [if_neg hk0]
       nlinarith only [μone, hEarly₂]
-  -- 15. Construct ONE shared room family `R` + Band-0 `E₀` + Band-1 `E₀c` + arbitrary-order `J₂ stage` room jets!
+  -- 15. Construct ONE shared room family `R` + Band-0 `E₀` + Band-1 `E₀c` + arbitrary-order `J₂ stage` room jets
+  --     by delegating directly to `Neon2TwoBandRootRooms.twoBand_root_single_room_at_point` & `twoBand_root_assemble_partitions`!
+  have hFAStage : FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage
+      (J₂ stage + 514) state := by
+    cases stage with
+    | zero =>
+      have hFA₀ : FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard 0
+          (max 1 (J₂ 0 + 513) + 1) state :=
+        hPerturb₀ centers eScale hsmallE _ installedHeight.1 μ L α μpos.le μone
+          (fun j z hz ord h1 hle => hPosRows centers j z hz ord h1 (hle.trans hGradePaid₂))
+          state hStd (hAmpInit.trans hh₀LePerturb₀) hLowLt.le
+      have hordEq : max 1 (J₂ 0 + 513) + 1 = J₂ 0 + 514 := by have := hJ₂ 0; omega
+      rwa [← hordEq]
+    | succ k =>
+      exact hLaterFA (k + 1) μ L α μpos.le μone state hStd
+        ((hAmpLate (Nat.succ_ne_zero k)).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
+          ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))))
+        hLowLt.le
   have hRoomsTwoBand :
       ∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
         let par := parAt stage
@@ -930,9 +949,15 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         let M₀_raw := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖ * quote.K₀) 1) + 1
         let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g _
           installedHeight.1 μ μpos μone stage par.β par.beta_pos.le par.fine_width state phase wave
+        let H₀ : indices → Type _ := fun o =>
+          nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+            B' p (fun a x => (fields.2.1 a x).2) (o : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
+        let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
+          fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
+        let bodies₀ : ∀ o, H₀ o → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k) :=
+          fun _ => nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k)
         ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
-          (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
+          (laws₀ (own xm)) (bodies₀ (own xm))
           ((radius / 2) * state.amplitude ^ (par.β / 2)) xm,
         (∀ xm : M, (R xm).radius = t / 4) ∧
         (∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius) ∧
@@ -968,31 +993,8 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               ∀ a, ((R xm).packet.density a : ℝ) ≤ bank.productMassFee) ∧
             ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z
               (radialMaterialJointFee n J (radius / 2) quote.gaussianValue (jointCost stage))) ∧
-          ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
-          let G_plan := E₀.gaussian R order
-          (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-            WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
-            ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
-              (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-          ∀ pOrd ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
-            ∀ dVal ∈ Icc (0 : ℝ) (Real.sqrt (state.amplitude ^ x)),
-            ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-            (1 / 2 : ℝ) ≤ ∑ k : Fin (pOrd + 1), dVal ^ k.val *
-              (target k.val).intensities R E₀ k.val scalar i z
-                ((G_plan i).labels z a).1 ((G_plan i).labels z a).2) ∧
-        (∀ hwide : ∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius,
-          let R_shrunk := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-            (by positivity) (by linarith only [hwide xm, d₀.property])
-          ∃ E₀c : ReachedGaussianPartition R_shrunk,
-            E₀c.width = (fun x => (R_shrunk x).radius / 2) ∧
-            E₀c.PhysicalBumps R_shrunk d₀ ∧
-            (∀ i : ↥E₀c.labels, (E₀c.equation R_shrunk i).domain ⊆ site.obs (own i.val)) ∧
-            (∀ (T_unit : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
-              (hSmooth : ∀ o : indices, ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T_unit.val)
-                (site.chart o).target) (order : ℕ) (i : ↥E₀c.labels) a,
-              (reachedGaussianPartition_withDemand R T_unit hSmooth d₀ hwide E₀c).admitsBand
-                (fun xm => originalSpatialSiteRoom_withDemand (R xm) T_unit (hSmooth (own xm)) d₀ (hwide xm))
-                order par site.exponent state.amplitude i a)) ∧
+          TwoBandSharedTargetSpec R E₀ stage J par scalar w fee) ∧
+        TwoBandCoarseBand1Spec R par d₀ ∧
         (∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
           ∀ xm : M, ∃ (m₂ : ℕ) (slots₂ : Fin m₂ ≃ Fin (R xm).packet.count),
           m₂ ≤ ∑ o : indices, Fintype.card (bank.Label o true) ∧
@@ -1002,7 +1004,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             ∃ qIdx, γ / 2 ≤ inner ℝ (pRaw.2.1 (pRaw.1 qIdx)) u) ∧
           WeightedJetBound (J₂ stage) w (R xm).packet.window ((R xm).packet.templateRaw slots₂) (slowFee₂ stage) ∧
           ∀ K_set ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice (J₂ stage) w K_set (jointFee₂ stage)) := by
-    intro phase wave par J t t_big fee d₀ M₀_raw site
+    intro phase wave par J t t_big fee d₀ M₀_raw site H₀ laws₀ bodies₀
     have hGradeSt : (chosen.block stage).grade = Checks.outputGrade (blockExponent stage) := hGradeStOuter
     have hExpSt : (chosen.block stage).ε = blockExponent stage / 2048 := hExpStOuter
     let lossSt : ℝ := blockExponent stage / 640 - par.β
@@ -1033,64 +1035,21 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     have hHexEq : blockExponent stage / 2 - par.β - lossSt =
         blockExponent stage / 2 - blockExponent stage / 640 := by dsimp only [lossSt]; ring
     have hActualWidth : (w : ℝ) ≤ state.width * state.amplitude ^ (chosen.block stage).ε := hActualWidthOuter
-    have hBaseWidth : (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - par.β - par.η) / 128 ≤ (w : ℝ) := by
-      have powers := Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
-        (show blockExponent stage / 2 - blockExponent stage / 640 ≤ blockExponent stage / 2 - par.β - par.η by
-          dsimp only [lossSt] at hWideLoss; linarith only [hWideLoss])
-      change (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - par.β - par.η) / 128 ≤
-        (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 128
-      linarith only [powers]
     have hwOne : (w : ℝ) ≤ 1 := hActualWidth.trans ((mul_le_of_le_one_right state.width_pos.le
       (Real.rpow_le_one state.positive.le state.small.le (chosen.block stage).ε_pos.le)).trans state.width_le_one)
     have hShort : (w : ℝ) ≤ 2 * t := by change t / 128 ≤ 2 * t; linarith only [htPos]
-    have hd₀One : (d₀ : ℝ) ≤ 1 := by
-      change Real.sqrt (state.amplitude ^ blockExponent stage) ≤ 1
-      rw [Real.sqrt_le_one]
-      exact Real.rpow_le_one state.positive.le state.small.le (blockExponent_pos stage).le
     have hWholeHaarAt : book.WholeHaarPrice δ₁ 3 (J₂ stage) (pJ₂ stage) ((radius / 2) * state.amplitude ^ (par.β / 2)) :=
       hWholeHaar₂ stage ((radius / 2) * state.amplitude ^ (par.β / 2))
         (hAllowedAng stage state.amplitude state.positive hAmpInit)
-    let count := ∑ i : indices, Fintype.card (bank.Label i true)
+    have hObsInWin : ∀ o : indices, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o := fun o z hz =>
+      (interior_subset (observed_inside_physical_source site (fun l : indices => (l : M)) charts hcover o hz)).2
+    have hSource := (exists_physicalMixedSite_demand_forcingJet_bound (κ := ℕ ⊕ ℕ)
+      atlas (Checks.outputGrade (blockExponent stage)) J).choose_spec.2
+      geometry centers eScale hsmallE (chosen.block stage) hGradeSt g _ installedHeight.1
+      μ μpos μone stage par.β par.beta_pos.le par.fine_width state phase wave hStd.1
+      hWidthArms.2 w hActualWidth
     choose y coord hx reached using points
-    -- Build ONE room per `xm : M` carrying BOTH Band-0 AND Band-1 arbitrary-order `J₂ stage` jets!
-    have individual (xm : M) :
-        ∃ R : OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
-          (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
-          ((radius / 2) * state.amplitude ^ (par.β / 2)) xm,
-        R.radius = t / 4 ∧
-        Metric.closedBall R.center (2 * R.radius) ⊆ CenteredGaussianMenu.sourceInterior site (own xm) ∧
-        R.ground.cut = physicalGroundCutoff n ∧
-        R.active ⊆ site.obs (own xm) ∧
-        FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage (J₂ stage + 514) state ∧
-        (R.packet.window = Metric.ball R.center t ∧
-          R.packet.window ⊆ site.obs (own xm) ∧
-          PurchasedNormalRowBounds R.normal met (J₂ stage) R.packet.window t (R_row₂ stage) (K_reader stage) ∧
-          ∃ h2t_big : 0 < 2 * t_big,
-            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall R.center (2 * t_big)) R.normal.row (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall R.center (2 * t_big)) (fderiv ℝ R.normal.row) (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall R.center (2 * t_big)) R.normal.frame 2) ∧
-        ∃ mIdx : ℕ, ∃ f : Fin mIdx ≃ Fin R.packet.count, mIdx ≤ count ∧
-          (∀ z ∈ R.active, ‖R.packet.templateRaw f z‖ ≤ M₀_raw) ∧
-          (∀ z ∈ R.active, ∀ a : Fin mIdx, ∀ u : E n, ‖u‖ = 1 →
-            let pRaw := R.packet.templateRaw f z a
-            ∃ qIdx, γ / 2 ≤ inner ℝ (pRaw.2.1 (pRaw.1 qIdx)) u) ∧
-          WeightedJetBound J w R.active (R.packet.templateRaw f) (slow stage) ∧
-          R.packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.λ
-            (radialMaterialValueFee n (radius / 2) quote.gaussianValue) ∧
-          (∀ Z ⊆ R.packet.window, R.packet.JointCoefficientPrice J w Z
-            (radialMaterialJointFee n J (radius / 2) quote.gaussianValue (jointCost stage))) ∧
-          ((compactMaterialHaar R.packet.commonBody R.packet.commonHaar).real Set.univ ≤ bank.productMassFee ∧
-            ∀ a, (R.packet.density a : ℝ) ≤ bank.productMassFee) ∧
-          R.packet.PhysicalMeanPrice f site (own xm) J d₀ scalar (unit stage : ℝ) true ∧
-          (OriginalRadialRoomTrace (δ₁ := δ₁) bank R true ∧
-            PurchasedNormalRowBounds R.normal met J R.packet.window t (rowCost stage) (inverseCost stage)) ∧
-          (∀ z ∈ R.packet.window, ‖R.packet.templateRaw f z‖ ≤ M₀_raw) ∧
-          (∀ z ∈ R.packet.window, ∀ a : Fin mIdx, ∀ u : E n, ‖u‖ = 1 →
-            let pRaw := R.packet.templateRaw f z a
-            ∃ qIdx, γ / 2 ≤ inner ℝ (pRaw.2.1 (pRaw.1 qIdx)) u) ∧
-          WeightedJetBound (J₂ stage) w R.packet.window (R.packet.templateRaw f) (slowFee₂ stage) ∧
-          (∀ K_set ⊆ R.packet.window, R.packet.JointCoefficientPrice (J₂ stage) w K_set (jointFee₂ stage)) := by
+    have individual (xm : M) := by
       let a := slot xm
       let i := own xm
       have member : a ∈ rooms.centers := (hSlots xm).1
@@ -1113,42 +1072,11 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       have hSizeEq : (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ (blockExponent stage - 2 * par.β - 2 * lossSt)) = t := by
         rw [gaussian_flight_wavelength state.positive, hHexEq]
       rw [hSizeEq] at ht window observed rawPrices jointPrice
-      have rawJet := radial_estimate_of_rows rawPrices
       have chartBack : (site.chart i).symm (y xm) = xm := by
         change (atlas.chart i).symm (centers i + (eScale : ℝ) • y xm) = xm
         exact (congrArg (fun e : PartialEquiv M (E n) => e.symm (centers i + (eScale : ℝ) • y xm)) (charts i)).trans back
       have physicalBall : Metric.closedBall (y xm) (t / 2) ⊆ CenteredGaussianMenu.sourceInterior site i :=
         observed_flight_ball_source site (fun l : indices => (l : M)) charts hcover i ht observed
-      obtain ⟨room, labels, center, sameN, radEq, active, cut, same, win, layout, rawEq, meanAt, fieldsAt⟩ :=
-        OriginalSpatialSiteRoom.purchaseRadialFirstBall_at_reference (site := site) (idx := i) (keepWindow := true)
-          N P chartBack stress metN menu.radius forcing (fun _ _ => inferInstance)
-          (fun _ k => SignedPencils.P04.nativeSamplingUnitBall_compact k) t ht window physicalBall
-          (fun z hz => signed z (by rwa [equals]))
-      have sub : room.active ⊆ P.window := win ▸ room.subset
-      have oldActive : room.active ⊆ W.domain := by rw [equals]; exact sub
-      have obs : room.active ⊆ site.obs i := by
-        intro z hz
-        rw [active] at hz
-        exact (observed ((Metric.ball_subset_closedBall.trans
-          (Metric.closedBall_subset_closedBall (by linarith only [ht] : t / 4 ≤ 2 * t))) hz)).1
-      have winObs : room.packet.window ⊆ site.obs i := by
-        intro z hz
-        rw [win, window] at hz
-        exact (observed ((Metric.ball_subset_closedBall.trans
-          (Metric.closedBall_subset_closedBall (by linarith only [ht] : t ≤ 2 * t))) hz)).1
-      have collarBall : Metric.closedBall room.center (2 * room.radius) ⊆ CenteredGaussianMenu.sourceInterior site i := by
-        rwa [center, radEq, show 2 * (t / 4) = t / 2 by ring]
-      let f := menu.slots bank (hx xm) _ _ _
-      have rawF := rawEq _ f
-      have card := Fintype.card_congr f
-      rw [Fintype.card_fin, Fintype.card_fin] at card
-      have sameRadius : room.packet.samplingRadius = P.samplingRadius := room.sample_eq.trans menu.radius.symm
-      have capR : P.samplingRadius ≤ radius / 2 := menu.radius.le.trans menu.scale_le
-      have originalMass := menu.product_mass_bounds bank (hx xm) _ _ _
-        (fun _ => inferInstance) (fun _ => SignedPencils.P04.nativeSamplingUnitBall_compact _)
-      have massEq := P.radial_product_masses (fun _ => inferInstance)
-        (fun _ => SignedPencils.P04.nativeSamplingUnitBall_compact _) room.packet labels layout
-      -- Common pair & `FullMeanReaderJetPrice` at arbitrary order `J₂ stage`!
       have hCommon := menu.reached_common_pair
         (width := widths) (pulseWidth := pScale) (names := inventoryMeasuredRowNames «D»)
         (rooms := rooms) (U := collar) (hh := hh) (place := pl) (seed := seed) (doors := runDoors)
@@ -1162,23 +1090,11 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         basis₀ (fun l : indices => (l : M)) charts hsolveAt hHeldGe1 hχRange (fun l => (hlayer l).1)
         immRef rad hgeom hrot hdSmooth hsfSmooth hdsSmooth fields.1 met (J₂ stage + 513) δ₁ (K_reader stage)
         (hNominalReader stage δ₁ le_rfl) eScale a (centers i) (y xm) innerY
-      have hReaderAtWindow : ∀ z ∈ P.window, FullMeanReaderJetPrice met (J₂ stage) (K_reader stage) (N.row z) := by
-        intro z hz
-        have hNearZ := W.row_near z (equals.symm ▸ hz)
-        have hDistZ : ‖N.row z - originalPolarTerminalModel (width := widths) (pulseWidth := pScale)
-            (names := inventoryMeasuredRowNames «D») (rooms := rooms) (U := collar) (seed := seed)
-            (hh := hh) (place := pl) (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁)
-            (terminalWidth := eScale) j₀ i a (centers i) (y xm)‖ ≤ δ₁ := by
-          rw [← dist_eq_norm]
-          exact (le_max_left _ _).trans hNearZ.le
-        have hFull := (hCenterReader (N.row z) hDistZ).2
-        exact ⟨hFull.1, hFull.2.1, hFull.2.2.1, fun k hk => hFull.2.2.2 k (by omega)⟩
-      -- Arbitrary-order `J₂ stage` first-array, row, derivative, and frame bounds on `Metric.closedBall (y xm) (2 * t_big)`!
-      have hFAAndRowDerivFrame :
-          FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard stage (J₂ stage + 514) state ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t_big, by positivity⟩ (Metric.closedBall (y xm) (2 * t_big)) N.row (R_row₂ stage) ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t_big, by positivity⟩ (Metric.closedBall (y xm) (2 * t_big)) (fderiv ℝ N.row) (R_row₂ stage) ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t_big, by positivity⟩ (Metric.closedBall (y xm) (2 * t_big)) N.frame 2 := by
+      have hRowDerivFrameBigEx :
+          ∃ h2t_big : 0 < 2 * t_big,
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (y xm) (2 * t_big)) N.row (R_row₂ stage) ∧
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (y xm) (2 * t_big)) (fderiv ℝ N.row) (R_row₂ stage) ∧
+            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (y xm) (2 * t_big)) N.frame 2 := by
         have hAtFieldReader := hCenterReader _ (by
           rw [← dist_eq_norm]
           have h1 := (le_max_left _ _).trans info.2.2.1.le
@@ -1189,10 +1105,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (max 1 (J₂ 0 + 513) + 1) state :=
             hPerturb₀ centers eScale hsmallE _ installedHeight.1 μ L α μpos.le μone
               (fun j z hz ord h1 hle => hPosRows centers j z hz ord h1 (hle.trans hGradePaid₂))
-              state info.1.1 (hAmpInit.trans hh₀LePerturb₀) hLowLt.le
-          have hFA₀' : FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard 0 (J₂ 0 + 514) state := by
-            have hordEq : max 1 (J₂ 0 + 513) + 1 = J₂ 0 + 514 := by have := hJ₂ 0; omega
-            rwa [← hordEq]
+              state hStd (hAmpInit.trans hh₀LePerturb₀) hLowLt.le
           have hPhys0 := hFA₀.1.native_tables hsmallE
           have hYDom : y xm ∈ N.domain := (observed (Metric.mem_closedBall_self (by positivity))).2
           obtain ⟨frameEq, frameUpper, _⟩ := reached_polar_normal_frame_two_sided
@@ -1246,201 +1159,34 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           have hR0' := weightedJetBound_mono_bound (by dsimp only [R_row₂]; rw [if_pos rfl]; linarith only [hMotLe]) hR0
           have hD0' := weightedJetBound_mono_bound (by dsimp only [R_row₂]; rw [if_pos rfl]; linarith only [hMotLe]) hD0
           have hF0' := weightedJetBound_mono_bound hFrLe hF0
-          exact ⟨hFA₀', by simpa only [hScaleEq0] using And.intro hR0' (And.intro hD0' hF0')⟩
+          refine ⟨by positivity, ?_⟩
+          simpa only [hScaleEq0] using And.intro hR0' (And.intro hD0' hF0')
         | succ k =>
-          have hFAk : FirstArrayOrderAt atlas centers eScale chosen.block g _ μ L α guard (k + 1)
-              (J₂ (k + 1) + 514) state :=
-            hLaterFA (k + 1) μ L α μpos.le μone state info.1.1
-              ((hAmpLate (Nat.succ_ne_zero k)).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-                ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))))
-              hLowLt.le
           have hAmpEntryK : state.amplitude ≤ laterEntry₂ (k + 1) :=
             (hAmpLate (Nat.succ_ne_zero k)).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
               ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
                 ((min_le_right _ _).trans (min_le_left _ _)))))))
           have hYDom : y xm ∈ N.domain := (observed (Metric.mem_closedBall_self (by positivity))).2
           obtain ⟨_, hRk, hDk, hFk⟩ := hLaterBand₂ (k + 1) a member centers (starts i (centers i)) hsmallE
-            state guard (J₂ (k + 1) + 514) hStd hFAk hExpSt le_rfl hAmpEntryK
+            state guard (J₂ (k + 1) + 514) hStd hFAStage hExpSt le_rfl hAmpEntryK
             (validAndCols a member (centers i)).2 (validAndCols a member (centers i)).1
             (y xm) innerY N hYDom aff val der met hAtFieldReader.1 info.2.2.1 par
             z_big hEnrolledBig
           have hScaleEqK : 2 * (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ z_big) = 2 * t_big := by
             rw [mul_assoc, hSizeBigEq]
-          exact ⟨hFAk, by simpa only [R_row₂, if_neg (Nat.succ_ne_zero k), hScaleEqK] using And.intro hRk (And.intro hDk hFk)⟩
-      have hFAStage := hFAAndRowDerivFrame.1
-      have hRowDerivFrameBig := hFAAndRowDerivFrame.2
-      have h2tLe : 2 * t ≤ 2 * t_big := by linarith only [htLeBig]
-      have hBallSub : Metric.closedBall (y xm) (2 * t) ⊆ Metric.closedBall (y xm) (2 * t_big) :=
-        Metric.closedBall_subset_closedBall h2tLe
-      have hRowDerivFrame :
-          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) N.row (R_row₂ stage) ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) (fderiv ℝ N.row) (R_row₂ stage) ∧
-          WeightedJetBound (J₂ stage) ⟨2 * t, by positivity⟩ (Metric.closedBall (y xm) (2 * t)) N.frame 2 := by
-        have hR := weightedJetBound_mono_scale (r := ⟨2 * t, by positivity⟩) h2tLe hRowDerivFrameBig.1
-        have hD := weightedJetBound_mono_scale (r := ⟨2 * t, by positivity⟩) h2tLe hRowDerivFrameBig.2.1
-        have hF := weightedJetBound_mono_scale (r := ⟨2 * t, by positivity⟩) h2tLe hRowDerivFrameBig.2.2
-        exact ⟨⟨hR.1, fun k hk z hz => hR.2 k hk z (hBallSub hz)⟩,
-          ⟨hD.1, fun k hk z hz => hD.2 k hk z (hBallSub hz)⟩,
-          ⟨hF.1, fun k hk z hz => hF.2 k hk z (hBallSub hz)⟩⟩
-      -- Apply `highOrder_room_template_and_gaussian_jets` at width `w = ⟨t / 128, _⟩` on the EXACT SAME `room` & `f.trans labels`!
-      have hHighOrderRoom := highOrder_room_template_and_gaussian_jets hmetPos book bank menu W hCommon
-        equals ht window stress metN room labels same win sameRadius rawF (J₂ stage) w hShort hwOne
-        (hK_readerPos stage).le (hpJ₂Pos stage).le (hGaussJetCost₂Pos stage).le
-        hRowDerivFrame.1 hRowDerivFrame.2.1 hRowDerivFrame.2.2 hReaderAtWindow hWholeHaarAt damping
-        (hGaussJets₂ stage)
-      have hWinBallEq : room.packet.window = Metric.ball room.center t := by rw [win, window, center]
-      have hRowBounds₂ : PurchasedNormalRowBounds room.normal met (J₂ stage) room.packet.window t
-          (R_row₂ stage) (K_reader stage) := by
-        rw [sameN, win]
-        refine ⟨fun z hz => ?_, fun v hv Z hZ => ?_⟩
-        · have hNearZ := W.row_near z (equals.symm ▸ hz)
-          have hDistZ : ‖N.row z - originalPolarTerminalModel (width := widths) (pulseWidth := pScale)
-              (names := inventoryMeasuredRowNames «D») (rooms := rooms) (U := collar) (seed := seed)
-              (hh := hh) (place := pl) (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁)
-              (terminalWidth := eScale) j₀ i a (centers i) (y xm)‖ ≤ δ₁ := by
-            rw [← dist_eq_norm]
-            exact (le_max_left _ _).trans hNearZ.le
-          exact (hCenterReader (N.row z) hDistZ).1
-        · have hZsub : Z ⊆ Metric.closedBall (y xm) (2 * t) :=
-            hZ.trans (by rw [window]; exact Metric.ball_subset_closedBall.trans
-              (Metric.closedBall_subset_closedBall (by linarith only [ht])))
-          have hR := weightedJetBound_mono_scale hv hRowDerivFrame.1
-          have hD := weightedJetBound_mono_scale hv hRowDerivFrame.2.1
-          have hF := weightedJetBound_mono_scale hv hRowDerivFrame.2.2
-          exact ⟨⟨hR.1, fun k hk z hz => hR.2 k hk z (hZsub hz)⟩,
-            ⟨hD.1, fun k hk z hz => hD.2 k hk z (hZsub hz)⟩,
-            ⟨hF.1, fun k hk z hz => hF.2 k hk z (hZsub hz)⟩⟩
-      have hRowAtRoom :
-          ∃ h2t_big : 0 < 2 * t_big,
-            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall room.center (2 * t_big)) room.normal.row (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall room.center (2 * t_big)) (fderiv ℝ room.normal.row) (R_row₂ stage) ∧
-            WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall room.center (2 * t_big)) room.normal.frame 2 := by
-        refine ⟨by positivity, ?_⟩
-        rw [center, sameN]
-        exact hRowDerivFrameBig
-      refine ⟨room, radEq, collarBall, cut, obs, hFAStage, ⟨hWinBallEq, winObs, hRowBounds₂, hRowAtRoom⟩, _, f.trans labels,
-        card.le.trans (menu.count_uniform bank (hx xm) _ _ _),
-        ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, hHighOrderRoom.1, hHighOrderRoom.2.1,
-        hHighOrderRoom.2.2.1, hHighOrderRoom.2.2.2⟩
-      · intro z hz; rw [rawF (sub hz)]; exact W.cost z (oldActive hz)
-      · intro z hz aIdx uVec hu; rw [rawF (sub hz)]; exact W.margin z (oldActive hz) aIdx uVec hu
-      · have old := rawJet w hShort room.active oldActive
-        refine ⟨old.1, ?_⟩
-        intro k hk z hz
-        rw [((rawF.eventuallyEq_of_mem (P.openWindow.mem_nhds (sub hz))).iteratedFDeriv (𝕜 := ℝ) k).eq_of_nhds]
-        exact old.2 k hk z hz
-      · simpa only [menu.radius] using same.polynomial_bounds win P.radius_pos capR hλPos.le damping
-      · intro Z fit
-        have oldZ : Z ⊆ P.window := win ▸ fit
-        exact same.joint_price sameRadius J w hwOne Z oldZ (radius / 2) quote.λ quote.gaussianValue
-          (jointCost stage) _ capR damping (jointPrice w hShort hwOne Z (by rwa [equals]))
-          (radial_gaussian_joint_price_before_rooms n J (radius / 2) quote.gaussianValue).choose_spec.1
-          (radial_gaussian_joint_price_before_rooms n J (radius / 2) quote.gaussianValue).choose_spec.2
-      · refine ⟨massEq.1.le.trans originalMass.1, ?_⟩
-        intro jIdx
-        obtain ⟨aIdx, rfl⟩ := labels.surjective jIdx
-        exact (massEq.2 aIdx).le.trans (originalMass.2 aIdx)
-      · exact meanAt _ f _ _ _ _ true (plan geometry μpos μone par.β par.beta_pos.le par.fine_width phase wave)
-      · refine ⟨?_, ?_⟩
-        · have convexWindow : Convex ℝ P.window := by rw [window]; exact convex_ball _ _
-          refine ⟨y xm, N, P, hx xm, _, _, _, menu,
-            ⟨receipt, (radial_rows_at_purchase rawPrices rfl).2, convexWindow⟩,
-            labels, center, sameN, same, win, layout, ?_, fieldsAt⟩
-          intro deg m₀ price cVal _ paid cOne cf cb insideBody
-          exact same.frozen_angular_jets win sameRadius _ capR hλPos
-            ((responses deg m₀ price cVal paid cOne cf cb insideBody).2)
-            (radial_gaussian_joint_price_before_rooms n (deg + 1 + m₀) (radius / 2) price).choose_spec.2
-        · rw [sameN, win, ← equals]
-          exact (radial_rows_at_purchase rawPrices rfl).1
-    -- Extract the ONE shared room family `R` and build BOTH Band-0 `E₀` and Band-1 `E₀c`!
-    let R := fun x : M => (individual x).choose
-    have facts (x : M) := (individual x).choose_spec
-    have radii (x : M) := (facts x).1
-    have collarAt (x : M) := (facts x).2.1
-    have cutAt (x : M) := (facts x).2.2.1
-    have obsAt (x : M) := (facts x).2.2.2.1
-    have faAt (x : M) := (facts x).2.2.2.2.1
-    have rowFrameAt (x : M) := (facts x).2.2.2.2.2.1
-    have hWideR (x : M) : 256 * (d₀ : ℝ) < (R x).radius := by rw [radii x]; exact hWideBound
-    let data := fun x : M => (facts x).2.2.2.2.2.2
-    let size := fun x : M => (data x).choose
-    let slotsOf := fun x : M => (data x).choose_spec.choose
-    have items (x : M) := (data x).choose_spec.choose_spec
-    have number (x : M) := (items x).1
-    have normed (x : M) := (items x).2.1
-    have marginAt (x : M) := (items x).2.2.1
-    have rawPrice (x : M) := (items x).2.2.2.1
-    have dampingAt (x : M) := (items x).2.2.2.2.1
-    have jointPaid (x : M) := (items x).2.2.2.2.2.1
-    have massBounds (x : M) := (items x).2.2.2.2.2.2.1
-    have meanAt (x : M) := (items x).2.2.2.2.2.2.2.1
-    have traces (x : M) := (items x).2.2.2.2.2.2.2.2.1
-    have hWinNorm (x : M) := (items x).2.2.2.2.2.2.2.2.2.1
-    have hWinMargin (x : M) := (items x).2.2.2.2.2.2.2.2.2.2.1
-    have hWinRawJet (x : M) := (items x).2.2.2.2.2.2.2.2.2.2.2.1
-    have hWinGaussJet (x : M) := (items x).2.2.2.2.2.2.2.2.2.2.2.2
-    obtain ⟨E₀, kept, bumps⟩ := exists_reached_gaussian_partition_on_flight R w w.property hwOne
-      (fun x => by rw [radii x]; change t / 4 = 32 * (t / 128); ring)
-    have counts (xm : M) : (R xm).packet.count ≤ count := by
-      have card := Fintype.card_congr (slotsOf xm)
-      rw [Fintype.card_fin, Fintype.card_fin] at card
-      exact card.ge.trans (number xm)
-    have hObsInWin : ∀ o : indices, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o := fun o z hz =>
-      (interior_subset (observed_inside_physical_source site (fun l : indices => (l : M)) charts hcover o hz)).2
-    refine ⟨R, radii, hWideR, ⟨obsAt, hObsInWin⟩, faAt, rowFrameAt, ?_, ?_, ?_⟩
-    -- Band-0 partition `E₀` and full Band-0 certificates
-    · refine ⟨E₀, kept, bumps, ?_, counts, traces, w.property, ?_⟩
-      · intro order x band i aIdx
-        have ex : blockExponent stage ≤ x := by
-          rcases band with rfl | rfl <;> linarith only [par.beta_pos]
-        have smallWidth : Real.sqrt (state.amplitude ^ x) ≤ 1 := by
-          rw [Real.sqrt_eq_rpow, ← Real.rpow_mul state.positive.le]
-          exact Real.rpow_le_one state.positive.le state.small.le (by linarith only [blockExponent_pos stage, ex])
-        have price : 8 * state.amplitude ^ (x / 2 - par.β) ≤ (R i.val).radius := by
-          rw [radii i.val]
-          have le := Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
-            (show blockExponent stage / 2 - blockExponent stage / 640 ≤ x / 2 - par.β by
-              dsimp only [lossSt] at hWideLoss; linarith only [ex, par.eta_pos, hWideLoss])
-          change 8 * state.amplitude ^ (x / 2 - par.β) ≤
-            (1 + 32) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640) / 4
-          nlinarith only [le, Real.rpow_nonneg state.positive.le (blockExponent stage / 2 - blockExponent stage / 640)]
-        have roots : Real.sqrt (state.amplitude ^ x) ≤ state.amplitude ^ (x / 2 - par.β) := by
-          rw [Real.sqrt_eq_rpow, ← Real.rpow_mul state.positive.le]
-          exact Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [par.beta_pos])
-        obtain ⟨capEq, cutoff, _⟩ := E₀.band_geometry_on_original_balls R order kept (fun j => collarAt j.val) i aIdx
-        have capOk : state.amplitude ^ (x / 2 - par.β) ≤ ((E₀.gaussian R order i).plan aIdx).tube.cap := by
-          rw [capEq]; linarith only [price]
-        have offset := mul_le_mul_of_nonneg_left cutoff (Real.rpow_nonneg state.positive.le (x / 2 - par.β))
-        refine ⟨smallWidth, roots.trans capOk, capOk, ?_⟩
-        rw [congrFun kept i.val]
-        nlinarith only [offset, price]
-      · refine ⟨fun x => ⟨cutAt x, dampingAt x, massBounds x, jointPaid x⟩, ?_⟩
-        intro order
-        have source := (exists_physicalMixedSite_demand_forcingJet_bound (κ := ℕ ⊕ ℕ)
-          atlas (Checks.outputGrade (blockExponent stage)) J).choose_spec.2
-          geometry centers eScale hsmallE (chosen.block stage) hGradeSt g _ installedHeight.1
-          μ μpos μone stage par.β par.beta_pos.le par.fine_width state phase wave hStd.1
-          hWidthArms.2 w hActualWidth
-        exact E₀.shared_density_on_larger_scale R order stage J par 32 (by norm_num) w bumps hwOne hsmallE
-          state.amplitude state.positive hBaseWidth count quote.λ
-          (radialMaterialValueFee n (radius / 2) quote.gaussianValue) bank.productMassFee
-          (radialMaterialJointFee n J (radius / 2) quote.gaussianValue (jointCost stage))
-          M₀_raw γ (slow stage) scalar hλPos bank.productMassFee_one quote.margin_pos
-          (hSlowOne stage) (fun i => size i.val) (fun i => slotsOf i.val)
-          (fun i => number i.val) (fun i => cutAt i.val) (fun i => dampingAt i.val)
-          (fun i => (massBounds i.val).1) (fun i => (massBounds i.val).2)
-          d₀ (unit stage : ℝ) (fun i => meanAt i.val) (fun i => obsAt i.val)
-          (fun i => normed i.val) (fun i => marginAt i.val) (fun i => rawPrice i.val) (fun i => jointPaid i.val)
-          source hPdeAt
-    -- Band-1 coarse partition `E₀c` (radius `32 * d₀`) & unconditional `admitsBand_coarse_band1`
-    · intro hwide
-      obtain ⟨E₀c, hKeptC, hBumpsC, hObsDomC⟩ :=
-        exists_coarse_band1_partition R d₀ hd₀One hwide obsAt
-      refine ⟨E₀c, hKeptC, hBumpsC, hObsDomC, ?_⟩
-      intro T_unit hSmooth order i aIdx
-      exact admitsBand_coarse_band1 R T_unit hSmooth par rfl d₀ rfl hd₀One hwide E₀c hKeptC order i aIdx
-    -- Arbitrary-order `J₂ stage` room template & Gaussian jets at width `w = t / 128` on ALL of `(R xm).packet.window`
-    · refine ⟨w.property, fun xm => ⟨size xm, slotsOf xm, number xm, hWinNorm xm, hWinMargin xm, hWinRawJet xm, hWinGaussJet xm⟩⟩
+          refine ⟨by positivity, ?_⟩
+          simpa only [R_row₂, if_neg (Nat.succ_ne_zero k), hScaleEqK] using And.intro hRk (And.intro hDk hFk)
+      exact twoBand_root_single_room_at_point hmetPos book bank (hx xm) chartBack stress metN
+        ht htLeBig window forcing physicalBall menu receipt W hCommon observed equals signed
+        hShort hwOne hλPos (hK_readerPos stage).le (hpJ₂Pos stage).le (hGaussJetCost₂Pos stage).le
+        rawPrices damping jointPrice responses
+        (plan geometry μpos μone par.β par.beta_pos.le par.fine_width phase wave)
+        (fun L hL => hCenterReader L (by rwa [dist_eq_norm]))
+        hWholeHaarAt (hGaussJets₂ stage) hRowDerivFrameBigEx
+    obtain ⟨R, hRadR, hWideR, hActObs, hRowFrame, hBand0, hBand1, hWinJets⟩ :=
+      twoBand_root_assemble_partitions book bank par rfl own hObsInWin hλPos hγ (hSlowOne stage)
+        hWideLoss hWideBound hwOne hSource hPdeAt individual
+    exact ⟨R, hRadR, hWideR, hActObs, fun _ => hFAStage, hRowFrame, hBand0, hBand1, hWinJets⟩
   exact hNotSolve (hSolveFail hCaps'Pos hCaps'LeInit hCaps'LeExtra hStd hAmpInit hh₀LeReq0 hAmpCap
     hAmpExtra hLowLt hChargeCapAt hRowReturnAt hPrimaryAt ⟨hActualWidthOuter, hWidthArmsOuter.1⟩
     hStage0CurvBound hRoomsTwoBand)

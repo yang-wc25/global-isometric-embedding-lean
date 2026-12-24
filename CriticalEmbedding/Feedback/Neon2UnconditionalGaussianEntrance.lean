@@ -40,10 +40,12 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 1800000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
+set_option maxRecDepth 8192
 
 open Set Function Filter Manifold Bundle Topology MeasureTheory Metric
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -51,6 +53,7 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
 
+open CriticalEmbedding.Phase1
 open CriticalEmbedding.Reference
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Convergence
@@ -59,6 +62,25 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
+open scoped CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators
+
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
+private local instance chartFormDualNorm {n : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n) →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.toNormedAddCommGroup
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 universe u v
 
@@ -117,7 +139,7 @@ theorem exists_unconditional_radial_registered_installation {n : ℕ}
           (live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code (f := refF)
             (materialPulseInterval 4).2.1.le (fun (_ : Incidence.OldRows.OldLine n) (_ : M × ℝ) => (1 : ℝ)) B')
           (p : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ),
-          p ∈ Metric.ball 0 1 ∧
+          p ∈ Metric.ball (0 : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ) 1 ∧
           ∃ (radius : ℝ), 0 < radius ∧ ∃ (tolerance : ℝ), 0 < tolerance ∧ tolerance ≤ radius ∧
             OriginalRadialPrimaryInstallationFor true (tol := tolerance)
               (j₀ := registeredMaterialTensor n) (basis₀ := basis₀) (eb := eb)
@@ -128,10 +150,7 @@ theorem exists_unconditional_radial_registered_installation {n : ℕ}
               (hh := hh) (seed := seed) (spray := live) (q := p)
               (rawSmooth := rawSmooth) (core := K) (copies := copies)
               (atlas := atlas) (names := inventoryMeasuredRowNames «D») radius := by
-  classical
-  intro h₇
-  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro dist hd basis₀ eb
+  intro h₇ _ dist hd basis₀ eb
   have h2 : 2 < n := by omega
   have horizontal : Reference.Draft.horizontalStart n M :=
     Reference.horizontalStart_of_compact_manifold (M := M) h2
@@ -143,9 +162,9 @@ theorem exists_unconditional_radial_registered_installation {n : ℕ}
   obtain ⟨seed, weight, weak, fields, rad, hrad, hpos, «D», _, C, _, _,
     old, _, bank, _, _, w, t, _, _, fiber⟩ := preferredMat
   let f₀ : «D».Inputs → M → ℝ := fun _ _ => 0
-  let raw : «D».Inputs → M → ℝ := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+  let raw : «D».Inputs → M → ℝ := Coefficients.Continuation.affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
   let rawSmooth : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (raw j) :=
-    fun j => contMDiff_const.add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
+    fun j => contMDiff_const.add (Incidence.finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
   obtain ⟨ρ, _, sf, _, θ, _, sw, _, prog, _, _, K, O, d, ds, η, sites, copies, χ,
     hχ, hlayer, _, code, _, _, hpick⟩ := fiber
   obtain ⟨z, m, _, hcand, _, _, _, _, floor, _, hnext⟩ :=
@@ -345,7 +364,6 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                           ((G i).labels z a).1 ((G i).labels z a).2) →
                 PhysicalQuarticPacketSolve atlas centers eScale hsmallE chosen.block g Fout σ stage par.β state) :
     CriticalEmbedding.PrescribedMetricTarget.{u} := by
-  classical
   refine ⟨originalMeasuredThreshold, ?_⟩
   intro n hn M _ _ _ _ _ _ g
   let h₇ : 7 ≤ n := seven_le_of_originalMeasuredThreshold hn
