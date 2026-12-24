@@ -154,25 +154,25 @@ abbrev singleBandLayout
   Σ _q : (Σ i : ↥E₀.labels, Fin (Fintype.card (singleBandGridIndex j₀ site R E₀ i r_step))),
     Fin 1 × Fin slots
 
-private theorem eval_on_equivFin_apply {α : Type*} [Fintype α]
-    {P : Fin (Fintype.card α) → α → Prop}
-    (h : ∀ u : Fin (Fintype.card α), P u ((Fintype.equivFin α).symm u)) (a : α) :
-    P (Fintype.equivFin α a) a := by
-  have h1 := h (Fintype.equivFin α a)
+private theorem eval_on_equiv_apply {α β : Type*} (e : α ≃ β)
+    {P : β → α → Prop}
+    (h : ∀ u : β, P u (e.symm u)) (a : α) :
+    P (e a) a := by
+  have h1 := h (e a)
   rw [Equiv.symm_apply_apply] at h1
   exact h1
 
-private theorem subst_equivFin_symm_apply {α : Type*} [Fintype α]
+private theorem subst_equiv_symm_apply {α β : Type*} (e : α ≃ β)
     {P : α → Prop} (a : α)
-    (h : P ((Fintype.equivFin α).symm (Fintype.equivFin α a))) :
+    (h : P (e.symm (e a))) :
     P a := by
   rw [Equiv.symm_apply_apply] at h
   exact h
 
-private theorem eq_of_equivFin_symm_apply {α β : Type*} [Fintype α]
-    (f : α → β) (a : α) :
-    f ((Fintype.equivFin α).symm (Fintype.equivFin α a)) = f a :=
-  congrArg f (Equiv.symm_apply_apply _ a)
+private theorem eq_of_equiv_symm_apply {α β γ : Type*} (e : α ≃ β)
+    (f : α → γ) (a : α) :
+    f (e.symm (e a)) = f a :=
+  congrArg f (Equiv.symm_apply_apply e a)
 
 section SingleBandAdapter
 
@@ -668,7 +668,6 @@ theorem run_band_transport_with_elected_rules
           LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
             keyOwner keyCenter keyScale key C_att z) := by
   intro live meanRate₀_hi countRate loss_cov M_mag C_att_tot roomOf
-  classical
   have hgComp (i : ↥E₀.labels) : HasCompactSupport (guard i) :=
     (isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
       (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)
@@ -729,7 +728,7 @@ theorem run_band_transport_with_elected_rules
       keyScale (tag (embIdx idx).val) = d ∧
       wave (tag (embIdx idx).val) = (d : ℝ) ^ 2 ∧
       phase (tag (embIdx idx).val) = rimAffineOfMat rim (src (embIdx idx)) := by
-    have hM1 := eval_on_equivFin_apply
+    have hM1 := eval_on_equiv_apply (Fintype.equivFin (singleBandLayout j₀ site R E₀ r_step slots))
       (P := fun u node =>
         let pick := (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ node.1.1 r_step)).symm node.1.2
         (src u).source = own node.1.1.val ∧
@@ -750,7 +749,7 @@ theorem run_band_transport_with_elected_rules
       hSrcMatch
       ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
         0, idx.2.2.2⟩
-    exact subst_equivFin_symm_apply
+    exact subst_equiv_symm_apply (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step))
       (P := fun pick : singleBandGridIndex j₀ site R E₀ idx.1 r_step =>
         (src (embIdx idx)).source = own idx.1.val ∧
         (src (embIdx idx)).center = physicalLatticeSite (r_step : ℝ) pick.2.val ∧
@@ -914,13 +913,13 @@ theorem run_band_transport_with_elected_rules
       (fun idx => by intro layout; dsimp only [layout, embOcc]; simp only [Equiv.symm_apply_apply])
       (fun idx => by
         intro layout node pick
-        have h1 := eq_of_equivFin_symm_apply
-          (f := fun q : layout => physicalLatticeSite (r_step : ℝ)
+        have h1 := eq_of_equiv_symm_apply (Fintype.equivFin layout)
+          (fun q : layout => physicalLatticeSite (r_step : ℝ)
             ((Fintype.equivFin (singleBandGridIndex j₀ site R E₀ q.1.1 r_step)).symm q.1.2).2.val)
           ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
             0, idx.2.2.2⟩
-        have h2 := eq_of_equivFin_symm_apply
-          (f := fun p : singleBandGridIndex j₀ site R E₀ idx.1 r_step => physicalLatticeSite (r_step : ℝ) p.2.val)
+        have h2 := eq_of_equiv_symm_apply (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step))
+          (fun p : singleBandGridIndex j₀ site R E₀ idx.1 r_step => physicalLatticeSite (r_step : ℝ) p.2.val)
           (toGrid idx.1 idx.2.1 idx.2.2.1)
         exact (h1.trans h2).symm) b z
     exact hMain
