@@ -126,7 +126,7 @@ theorem angular_sampling_scale_mem {r h exponent:ℝ}
     (mul_le_mul_of_nonneg_left (Real.rpow_le_one positive.le one nonneg) radius.le).trans_eq
       (mul_one r)⟩
 
-theorem gaussian_form_mass_floor (dim:ℕ) («λ» amp:ℝ) (hλ:0<«λ») :
+theorem gaussian_form_mass_floor (dim:ℕ) («λ» amp:ℝ) («hλ»:0<«λ») :
     ∃ m>0,∀ H:CriticalEmbedding.E dim→L[ℝ] CriticalEmbedding.E dim→L[ℝ]ℝ,
       ‖H‖≤amp → (∀ v,«λ»*‖v‖^2≤H v v) → m≤nativeGaussianMass H := by
   let X:=CriticalEmbedding.E dim
@@ -141,7 +141,7 @@ theorem gaussian_form_mass_floor (dim:ℕ) («λ» amp:ℝ) (hλ:0<«λ») :
   letI:MeasurableSpace K:=borel K
   letI:BorelSpace K:=⟨rfl⟩
   have pd (H:K) (v:X) (nz:v≠0):0<H.val v v:=
-    (mul_pos hλ (pow_pos (norm_pos_iff.mpr nz) 2)).trans_le (mem_iInter.mp H.property.2 v)
+    (mul_pos «hλ» (pow_pos (norm_pos_iff.mpr nz) 2)).trans_le (mem_iInter.mp H.property.2 v)
   have regular:=nativeGaussianMass_continuous (fun H:K=>H.val) continuous_subtype_val pd
   obtain ⟨m,hm,lower⟩:=isCompact_univ.exists_forall_le' regular.continuousOn (a:=0)
     (fun H _=>nativeGaussianMass_pos H.val (pd H))
