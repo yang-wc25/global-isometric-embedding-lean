@@ -471,7 +471,14 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
           have member := hSlot.1
           have windows := hSlot.2
           ⟨rowCost, inverseCost, by simp [rowCost], by simp [inverseCost], by
-            intro keepRows J₀ R₀ host₀ slow₀ joint₀ valueBound
+            intro keepRows
+            let J₀ := quarticFeedbackBase (grades.grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
+            let R₀ := max 1 (tol+quote.Kfast+quote.η)
+            let host₀ := max (max anchors.stemBudget (max R₀ R₀)) 2
+            let slow₀ := max ((J₀.factorial:ℝ)*quote.pJ*(1+((J₀:ℝ)+1)*host₀)^J₀)
+              (max (‖met.symm.toContinuousLinearMap‖*((J₀.factorial:ℝ)*quote.K*(1+((J₀:ℝ)+1)*R₀)^J₀)) 1)
+            let joint₀ := (J₀.factorial:ℝ)*quote.jointFee*
+              (1+((J₀:ℝ)+1)*max (r*max quote.angularCap 1) host₀)^J₀
             let scales := fun j:ℕ => if j=0 then slow₀ else slow j
             let joints := fun j:ℕ => if j=0 then joint₀ else jointCost j
             let units := fun j:ℕ => if j=0 then quote.unit else unit j
@@ -734,7 +741,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap) (τ:=τ)
       (terminalWidth:=terminalWidth) (blocks:=blocks) smoothFout requestCaps guard gpos starts L α₀ flight := by
   classical
-  intro J₀ R₀ host₀ slow₀ joint₀ valueBound
+  let J₀ := quarticFeedbackBase (blocks.block 1).grade (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3
+  let R₀ := max 1 (tol+quote.Kfast+quote.η)
+  let host₀ := max (max anchors.stemBudget (max R₀ R₀)) 2
+  let slow₀ := max ((J₀.factorial:ℝ)*quote.pJ*(1+((J₀:ℝ)+1)*host₀)^J₀)
+    (max (‖met.symm.toContinuousLinearMap‖*((J₀.factorial:ℝ)*quote.K*(1+((J₀:ℝ)+1)*R₀)^J₀)) 1)
+  let joint₀ := (J₀.factorial:ℝ)*quote.jointFee*
+    (1+((J₀:ℝ)+1)*max (r*max quote.angularCap 1) host₀)^J₀
   have hBuy :=
     quote.material_stage_windows (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
