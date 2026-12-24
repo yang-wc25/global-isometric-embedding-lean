@@ -97,6 +97,72 @@ private lemma heq_apply_eq {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} (
   cases hx
   rfl
 
+private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
+    HEq (s • v) (s • matchingAngularSpace h v) := by
+  cases h; rfl
+
+private lemma scaled_cell_conditioning_pack
+    {n : ℕ} {M : Type uM}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {Fₙ : M → ReferenceAmbient n} {eₙ : OpenPartialHomeomorph M (E n)} {scaleₙ : ℝ}
+    {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
+    {body : H → ∀ k, Set (NativeMarkSource 96 k)}
+    {N : NormalMeanChart (StressCoordinateModel n) (criticalDim n - n) Fₙ eₙ scaleₙ} {y : E n}
+    (P : MaterialHaarRoom μ body N y)
+    (hstd : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
+    (α : ℝ) (hα : 0 < α)
+    (j_slot : Fin P.count) (c : E n) (hc : c ∈ P.window)
+    (t : body (P.sheet j_slot) (P.arity j_slot))
+    (ε floor cap_ang freq Bβ B_gram B_comp B_left : ℝ)
+    (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
+    (met : StressCoordinateModel n ≃L[ℝ] StrongDual ℝ (StressCoordinateModel n))
+    (hstress : N.stress = j₀) (hmet : N.metric c = met)
+    (ξ₀ : StrongDual ℝ (E n)) (r₀ : Fin 2 → StrongDual ℝ (E n))
+    (l₀ : Fin 2 → StressCoordinateModel n) (H₀ : Matrix (Fin n) (Fin n) ℂ)
+    (hfreq : (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = ξ₀)
+    (hright : (P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = r₀)
+    (hleft : (P.original j_slot).angular.left (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = l₀)
+    (hhess : (P.original j_slot).angular.hessian (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = H₀)
+    (hsep : Endpoint.SpectralSeparated (P.slotFieldRatio j_slot c t) ε)
+    (hcorank₀ : Module.finrank ℝ (mixedStressPencil N.stress (N.row c)
+      ((P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val))).ker = 2)
+    (hfloor_bd : ∀ u : E n, floor * ‖u‖ ^ 2 ≤
+      markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u)
+    (him_bd : ‖markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang)
+    (hre_bd : ‖markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang)
+    (hfreq_bd : ‖α • ξ₀‖ ≤ freq)
+    (hright_bd : ‖(fun l : Fin 2 => (radialGainFactor n α / α) • r₀ l)‖ ≤ Bβ)
+    (hleft_bd : ∀ i : Fin 2, ‖(radialGainFactor n α / α)⁻¹ • l₀ i‖ ≤ B_left)
+    (hgram_bd :
+      let pair := nativePhysicalPair j₀ met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (N.row c) (fderiv ℝ N.row c) ξ₀ r₀ l₀
+      gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram)
+    (hcomp_bd :
+      ContinuousLinearMap.opNorm (E := StrongDual ℝ (N.row c).ker) (F := StrongDual ℝ (E n))
+        (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ (N.row c) (α • ξ₀)) ≤ B_comp) :
+    Nonempty (SlotInverseConditioning (scaleMaterialHaarRoom P α hα) j_slot c hc t
+      ε floor cap_ang B_gram B_comp B_left) ∧
+    ‖((scaleMaterialHaarRoom P α hα).original j_slot).frequency
+        (c, ((scaleMaterialHaarRoom P α hα).original j_slot).offset c +
+          (scaleMaterialHaarRoom P α hα).samplingRadius • t.val)‖ ≤ freq ∧
+    ‖((scaleMaterialHaarRoom P α hα).original j_slot).angular.right
+        (c, ((scaleMaterialHaarRoom P α hα).original j_slot).offset c +
+          (scaleMaterialHaarRoom P α hα).samplingRadius • t.val)‖ ≤ Bβ := by
+  refine ⟨⟨?_⟩, ?_, ?_⟩
+  · refine slotInverseConditioning_of_scaled_cell P hstd α hα j_slot c hc t
+      ε floor cap_ang B_gram B_comp B_left hsep hcorank₀ ?_ ?_ ?_ ?_ ?_ ?_
+    · dsimp only; rw [hhess]; exact hfloor_bd
+    · dsimp only; rw [hhess]; exact him_bd
+    · dsimp only; rw [hhess]; exact hre_bd
+    · dsimp only; rw [hleft]; exact hleft_bd
+    · dsimp only; rw [hstress, hmet, hstd, hfreq, hright, hleft]; exact hgram_bd
+    · dsimp only; rw [hstress, hfreq]; exact hcomp_bd
+  · change ‖α • (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq
+    rw [hfreq]; exact hfreq_bd
+  · change ‖fun l : Fin 2 => (radialGainFactor n α / α) •
+        (P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val) l‖ ≤ Bβ
+    rw [hright]; exact hright_bd
+
 
 /-- **Exact Radial-Room Trace to Scaled 1-Slot `SlotInverseConditioning` Bridge**:
 From `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true`, `SpectralSeparated` of
@@ -337,13 +403,8 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hmet_c : R.normal.metric c = met := congrFun R.metric_eq c
   have hratio_old_fz : P_old.fieldRatio j_p c key_ang =
       fz.sheetRatioAtShift (registry := book) (N := R.normal) c (P_old.samplingRadius • t_cell.val) := by
-    have hshift_heq : HEq (P_old.samplingRadius • key_ang.val) (P_old.samplingRadius • t_cell.val) := by
-      have hsm : P_old.samplingRadius • t_cell.val =
-          matchingAngularSpace (menu.arity_eq j_p) (P_old.samplingRadius • key_ang.val) := by
-        dsimp only [t_cell, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        rw [map_smul]
-      rw [hsm]
-      exact matchingAngularSpace_heq (menu.arity_eq j_p) (P_old.samplingRadius • key_ang.val)
+    have hshift_heq : HEq (P_old.samplingRadius • key_ang.val) (P_old.samplingRadius • t_cell.val) :=
+      matchingAngularSpace_smul_heq (menu.arity_eq j_p) P_old.samplingRadius key_ang.val
     exact heq_apply_eq (menu.arity_eq j_p) (menu.ratio_eq j_p c hmet_c) hshift_heq
   have hratio_cell : P_cell.slotFieldRatio 0 c t_cell = R.packet.fieldRatio (labels j_p) c θ_r := by
     have h1 : P_cell.slotFieldRatio 0 c t_cell =
@@ -384,22 +445,14 @@ theorem slotConditioning_of_originalRadialRoomTrace
     rw [R.tensor_eq]
     exact mixedStressPencil_ker_finrank_of_works (hprice c (hinto hcP)).1
       (hinside_cell c hcP t_cell).2
-  let hcond : SlotInverseConditioning (scaleMaterialHaarRoom P_cell α hα_pos) 0 c hcP t_cell
-      ε_sep floor cap_ang B_gram B_comp B_left := by
-    refine slotInverseConditioning_of_scaled_cell P_cell rfl α hα_pos 0 c hcP t_cell
-      ε_sep floor cap_ang B_gram B_comp B_left
-      (hratio_cell.symm ▸ hsep) hcorank₀ hA.1 hA.2.1 hA.2.2.1 hA.2.2.2.2.2 ?_ ?_
-    · change gramPriceMajorant n (α • phaseRowGram
-        (nativePhysicalPair R.normal.stress (R.normal.metric c) eb (R.normal.row c) (fderiv ℝ R.normal.row c) _ _ _).1
-        (nativePhysicalPair R.normal.stress (R.normal.metric c) eb (R.normal.row c) (fderiv ℝ R.normal.row c) _ _ _).2) ≤ B_gram
-      rw [R.tensor_eq, hmet_c]
-      exact hB.1
-    · change ContinuousLinearMap.opNorm (E := StrongDual ℝ (R.normal.row c).ker) (F := StrongDual ℝ (E n))
-        (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection R.normal.stress (R.normal.row c) _) ≤ B_comp
-      rw [R.tensor_eq]
-      exact hB.2
+  let pt_nom := (jet c, cell.sectionPoint (jet c) + P_old.samplingRadius • t_cell.val)
+  have hpack := scaled_cell_conditioning_pack P_cell rfl α hα_pos 0 c hcP t_cell
+    ε_sep floor cap_ang freq Bβ B_gram B_comp B_left j₀ met R.tensor_eq hmet_c
+    (src.chart (1, cell.angle pt_nom)) (cell.right pt_nom) (cell.left pt_nom) (cell.hessian pt_nom)
+    rfl rfl rfl rfl (hratio_cell.symm ▸ hsep) hcorank₀
+    hA.1 hA.2.1 hA.2.2.1 hA.2.2.2.1 hA.2.2.2.2.1 hA.2.2.2.2.2 hB.1 hB.2
   exact ⟨y, scaleMaterialHaarRoom P_cell α hα_pos, 0, hcP, t_cell, hwindow.symm,
-    ⟨hcond⟩, hfreq_eq, hA.2.2.2.1, hA.2.2.2.2.1⟩
+    hpack.1, hfreq_eq, hpack.2.1, hpack.2.2⟩
 
 /-- **Generic Local Phase Extension to `rim.affine` Pointwise Agreement**:
 For ANY `D : LocalMaterialPhase n M` with `D.chart = site.chart o`, `D.phase = GaussianPrimary.phase ξ c`,
@@ -616,7 +669,8 @@ theorem keySlotConditioningWitness_of_radialRoom
     1 + I_row, 2, 1,
     R.metric_eq, R.tensor_eq, hcond, hfreqBd, hrightBd,
     hwinEq.symm ▸ hRowBounds, hWle2t, ?_, hGeom, hwinEq.symm ▸ hWinObs, hwinEq.symm ▸ hBallWin⟩
-  simpa only [hfreqEq] using hPhaseEq
+  rw [hfreqEq]
+  exact hPhaseEq
 
 end ConditioningTraceBridge
 
