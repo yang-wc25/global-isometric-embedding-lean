@@ -57,6 +57,13 @@ open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 
+private lemma normalMeanStressReader_contDiffOn {n : ℕ} {S : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)) {O : Set (E n)} {f : E n → StrongDual ℝ S}
+    (hf : ContDiffOn ℝ ∞ f O) :
+    ContDiffOn ℝ ∞ (fun x => normalMeanStressReader j₀ (f x)) O :=
+  (normalMeanStressReader j₀).contDiff.comp_contDiffOn hf
+
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
@@ -168,13 +175,9 @@ private lemma zero_add_mem_smul_image {d : ℕ} {r s : ℝ} {v t : NativeMarkSou
         (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall d) := by
   rw [zero_add, hv]; exact ⟨(s, t), ⟨hs, ht⟩, rfl⟩
 
-private lemma normalMeanStressReader_contDiffOn {n : ℕ} {S : Type}
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)) {O : Set (E n)} {f : E n → StrongDual ℝ S}
-    (hf : ContDiffOn ℝ ∞ f O) :
-    ContDiffOn ℝ ∞ (fun x => normalMeanStressReader j₀ (f x)) O :=
-  ((normalMeanStressReader j₀).toLinearMap.toContinuousLinearMap :
-    StrongDual ℝ S →L[ℝ] ChartForm (E n)).contDiff.comp_contDiffOn hf
+private lemma cast_eq_castMarkSource {a b : ℕ} (h : a = b) (x : NativeMarkSource 96 a) :
+    cast (congrArg (NativeMarkSource 96) h) x = castMarkSource h x := by
+  cases h; rfl
 
 private lemma dist_smul_unitBall_le {d : ℕ} {s a : ℝ} {t₁ t₂ v : NativeMarkSource 96 d}
     (hs : 0 ≤ s) (hsa : s = a) (hv : v = s • t₂)
@@ -1264,9 +1267,14 @@ theorem room_subBall_transport_pack_of_trace
       ContinuousLinearMap.apply ℝ ℝ (R.normal.stress.symm
         (symmetricSquareProduct (E n) (EuclideanSpace.basisFun (Fin n) ℝ r_i) (EuclideanSpace.basisFun (Fin n) ℝ c_j)))
     have hIntCol : Integrable (fun θ : radialMomentBody arity => colFn a (keyParam a θ, x)) μ := by
+      have hBodySpec := radialMomentBody_and_haar_spec arity
+      haveI : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hBodySpec.1
+      haveI : IsFiniteMeasure (radialMomentHaar arity) := hBodySpec.2.2.2.1
+      haveI : IsProbabilityMeasure μ := samplingProbability_univ (radialMomentHaar arity) hBodySpec.2.2.2.2.1
       have hCont : Continuous (fun θ : radialMomentBody arity => colFn a (keyParam a θ, x)) :=
-        continuous_iff_continuousAt.mpr fun θ =>
-          ((hColSm a).contDiffAt ((hOpenWj a).mem_nhds (hSubWj a ⟨hKeyInK a θ, hx⟩))).continuousAt.comp
+        continuous_iff_continuousAt.mpr fun θ => by
+          have hMemW : (keyParam a θ, x) ∈ W_j a := hSubWj a ⟨hKeyInK a θ, hx⟩
+          exact ((hColSm a).contDiffAt ((hOpenWj a).mem_nhds hMemW)).continuousAt.comp
             (((hKeyCont a).continuousAt).prodMk continuousAt_const)
       exact hCont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     change Ev (∫ θ : radialMomentBody arity, colFn a (keyParam a θ, x) ∂μ) = _
@@ -1292,12 +1300,10 @@ theorem room_subBall_transport_pack_of_trace
     have hθEq : (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val =
         castMarkSource (congrFun hShape a).symm ((e_ang (key θ)) a) := by
       rw [hKeyEq θ, ← htSub]
-      have hCoord := radialMomentCommonRead_coordinate R.packet.sheet R.packet.arity arity hShape t_sub a
-      change ((radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub).val a) = _
-      rw [hCoord]
-      generalize hja : (congrFun hShape a).symm = hj
-      cases hj; rfl
-    rw [h1, h2, hθEq]
+      exact (radialMomentCommonRead_coordinate R.packet.sheet R.packet.arity arity hShape t_sub a).trans
+        (cast_eq_castMarkSource (congrFun hShape a).symm (t_sub.val a))
+    exact h1.trans (h2.trans (congrArg (fun u => (R.packet.original a).frequency
+      (z, (R.packet.original a).offset z + R.packet.samplingRadius • u)) hθEq.symm))
   exact ⟨raw_sub, q_path, hRawSm, hRawNormSub, hRawMargSub, hRawJetSub, hRawAnnSub,
     hqSm, hqBox, hqFunit,
     fun obs cut hobs hcut1 hCutAnn a p hp z hz hBallO target window =>
