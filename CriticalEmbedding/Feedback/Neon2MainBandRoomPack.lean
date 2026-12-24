@@ -826,7 +826,6 @@ theorem band_room_pack_of_uniform_prices
                 (R i.val).packet.samplingRadius •
                   ((R i.val).packet.key a (radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity
                     (arity i) (hShape i) t_sub)).val)) := by
-  classical
   intro D₀ cap Uidx Slot U θ_tr Q_quad M_room i μ Ang a_ang K_ang key O m₀ c₀
   let Q_data := max (J_neu + K + 2) Q_quad
   let O_eta : Set (E n) := ball (R i.val).center (4 * (w : ℝ))
