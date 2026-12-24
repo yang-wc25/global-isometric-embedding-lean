@@ -7,6 +7,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
@@ -275,7 +276,7 @@ theorem execute_transport_band_on_partition
             ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart (own i.val)).target,
             ∀ window : (site.chart (own i.val)).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window (own i.val),
             let B := U.material site (own i.val) (q_path a 1 p z) z d cut target window
-            let buffer_eff : Pos := ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (by positivity)⟩
+            let buffer_eff : Pos := ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
             ∃ B_outer : FixedGaussianMaterial site,
               B_outer.source = own i.val ∧ B_outer.center = z ∧ B_outer.width = d ∧
               B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
@@ -501,7 +502,7 @@ theorem execute_transport_band_on_partition
       (occ.card : ℝ) ≤ (countRate : ℝ) * site.amplitude ^ (-(2 * (n : ℝ) * par.β)))
     (hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β)
     (hRatio :
-      let buffer_eff : Pos := ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (by positivity)⟩
+      let buffer_eff : Pos := ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
       (d : ℝ) ^ 2 * ((d : ℝ) / (buffer_eff : ℝ)) ^ S_ord ≤ site.amplitude ^ (2 : ℝ))
     (B_pos : ℝ) (hBpos : 0 ≤ B_pos)
     (hBposLe :

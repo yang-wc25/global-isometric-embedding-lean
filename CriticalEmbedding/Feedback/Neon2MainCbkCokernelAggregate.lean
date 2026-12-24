@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
 import CriticalEmbedding.Feedback.Neon2MainCokernelFloor
@@ -15,6 +16,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 300000
