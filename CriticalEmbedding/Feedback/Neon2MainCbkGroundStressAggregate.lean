@@ -240,49 +240,41 @@ theorem cbk_halfRadius_groundStress_lip_and_jets
       (nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (I_row R_row₂ : ℝ) (hI : 0 ≤ I_row) (hR : 0 ≤ R_row₂) (N_ord : ℕ) :
-    let Out := E qFrame
-    let met := registeredStressCoordinateMetric n
-    let Stem := (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out)
-    let Raw := Stem × ((StressCoordinateModel n →L[ℝ] Out) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] Out))
     ∃ C_osc B_raw_col : ℝ, 0 ≤ C_osc ∧ 0 ≤ B_raw_col ∧
       ∀ (i : L) (side : Bool) (room : cbk.rooms i side) (k : (cbk.template i side room).centers),
-        let T := cbk.template i side room
-        let cell := T.cell k
-        let src := T.source k.val
-        let K_shift : Set (NativeMarkSource 96 cell.d) :=
-          (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
-        let nominal : Stem → Raw := fun q =>
-          (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E qFrame), z_anc ∈ (cbk.template i side room).window k →
+          ∀ w : (((HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × ((E qFrame) →L[ℝ] (E qFrame))) × ((StressCoordinateModel n →L[ℝ] (E qFrame)) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] (E qFrame)))), dist w ((fun q : ((HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × ((E qFrame) →L[ℝ] (E qFrame))) => (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ w : Raw, dist w (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-            ∀ F_fr : Out →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
-            ∀ sh₁ ∈ K_shift, ∀ sh₂ ∈ K_shift, ∀ α₁ ∈ Icc (1 : ℝ) (1 + r / 2), ∀ α₂ ∈ Icc (1 : ℝ) (1 + r / 2),
-              let p₁ := (w, cell.sectionPoint w + sh₁)
-              let p₂ := (w, cell.sectionPoint w + sh₂)
-              ‖rawGroundColumn j₀ met F_fr w.2.1 (α₁ • src.chart (1, cell.angle p₁)) (cell.right p₁) (α₁ • cell.hessian p₁) -
-               rawGroundColumn j₀ met F_fr w.2.1 (α₂ • src.chart (1, cell.angle p₂)) (cell.right p₂) (α₂ • cell.hessian p₂)‖ ≤
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))) z_anc.val) ≤ r / 2 →
+            (∃ R_inv : (E qFrame) →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (E qFrame) ∧ ‖R_inv‖ ≤ I_row) →
+            ∀ F_fr : (E qFrame) →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
+            ∀ sh₁ ∈ (show Set (NativeMarkSource 96 ((cbk.template i side room).cell k).d) from (fun p : ℝ × NativeMarkSource 96 ((cbk.template i side room).cell k).d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall ((cbk.template i side room).cell k).d)), ∀ sh₂ ∈ (show Set (NativeMarkSource 96 ((cbk.template i side room).cell k).d) from (fun p : ℝ × NativeMarkSource 96 ((cbk.template i side room).cell k).d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall ((cbk.template i side room).cell k).d)), ∀ α₁ ∈ Icc (1 : ℝ) (1 + r / 2), ∀ α₂ ∈ Icc (1 : ℝ) (1 + r / 2),
+              let p₁ := (w, ((cbk.template i side room).cell k).sectionPoint w + sh₁)
+              let p₂ := (w, ((cbk.template i side room).cell k).sectionPoint w + sh₂)
+              ‖rawGroundColumn j₀ (registeredStressCoordinateMetric n) F_fr w.2.1 (α₁ • ((cbk.template i side room).source k.val).chart (1, ((cbk.template i side room).cell k).angle p₁)) (((cbk.template i side room).cell k).right p₁) (α₁ • ((cbk.template i side room).cell k).hessian p₁) -
+               rawGroundColumn j₀ (registeredStressCoordinateMetric n) F_fr w.2.1 (α₂ • ((cbk.template i side room).source k.val).chart (1, ((cbk.template i side room).cell k).angle p₂)) (((cbk.template i side room).cell k).right p₂) (α₂ • ((cbk.template i side room).cell k).hessian p₂)‖ ≤
                 C_osc * (dist sh₁ sh₂ + |α₁ - α₂|)) ∧
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ (stem : Stem) (O : Set (E n)) (opO : IsOpen O) (w_big : Pos)
-            (row : E n → (StressCoordinateModel n →L[ℝ] Out)) (frame : E n → (Out →L[ℝ] E (criticalDim n)))
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E qFrame), z_anc ∈ (cbk.template i side room).window k →
+          ∀ (stem : ((HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × ((E qFrame) →L[ℝ] (E qFrame)))) (O : Set (E n)) (opO : IsOpen O) (w_big : Pos)
+            (row : E n → (StressCoordinateModel n →L[ℝ] (E qFrame))) (frame : E n → ((E qFrame) →L[ℝ] E (criticalDim n)))
             (hRowSm : ContDiffOn ℝ ∞ row O) (hFrSm : ContDiffOn ℝ ∞ frame O)
             (hRowJet : WeightedJetBound N_ord w_big O row R_row₂)
             (hRowDerivJet : WeightedJetBound N_ord w_big O (fderiv ℝ row) R_row₂)
             (hFrJet : WeightedJetBound N_ord w_big O frame 2)
-            (hInTube : ∀ x ∈ O, dist (stem, (row x, fderiv ℝ row x)) (nominal z_anc.val) ≤ r / 2)
-            (hInv : ∀ x ∈ O, ∃ R_inv : Out →L[ℝ] StressCoordinateModel n, (row x).comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row),
-            let colAt (sh : NativeMarkSource 96 cell.d) (α : ℝ) (x : E n) : StrongDual ℝ (StressCoordinateModel n) :=
-              let wx : Raw := (stem, (row x, fderiv ℝ row x))
-              let px := (wx, cell.sectionPoint wx + sh)
-              rawGroundColumn j₀ met (frame x) (row x) (α • src.chart (1, cell.angle px)) (cell.right px) (α • cell.hessian px)
-            (∃ W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n),
-              IsOpen W_j ∧ (K_shift ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
-              ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 cell.d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
-            ∀ sh ∈ K_shift, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+            (hInTube : ∀ x ∈ O, dist (stem, (row x, fderiv ℝ row x)) ((fun q : ((HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × ((E qFrame) →L[ℝ] (E qFrame))) => (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+               outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))) z_anc.val) ≤ r / 2)
+            (hInv : ∀ x ∈ O, ∃ R_inv : (E qFrame) →L[ℝ] StressCoordinateModel n, (row x).comp R_inv = ContinuousLinearMap.id ℝ (E qFrame) ∧ ‖R_inv‖ ≤ I_row),
+            let colAt (sh : NativeMarkSource 96 ((cbk.template i side room).cell k).d) (α : ℝ) (x : E n) : StrongDual ℝ (StressCoordinateModel n) :=
+              let wx : (((HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × ((E qFrame) →L[ℝ] (E qFrame))) × ((StressCoordinateModel n →L[ℝ] (E qFrame)) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] (E qFrame)))) := (stem, (row x, fderiv ℝ row x))
+              let px := (wx, ((cbk.template i side room).cell k).sectionPoint wx + sh)
+              rawGroundColumn j₀ (registeredStressCoordinateMetric n) (frame x) (row x) (α • ((cbk.template i side room).source k.val).chart (1, ((cbk.template i side room).cell k).angle px)) (((cbk.template i side room).cell k).right px) (α • ((cbk.template i side room).cell k).hessian px)
+            (∃ W_j : Set ((NativeMarkSource 96 ((cbk.template i side room).cell k).d × ℝ) × E n),
+              IsOpen W_j ∧ ((show Set (NativeMarkSource 96 ((cbk.template i side room).cell k).d) from (fun p : ℝ × NativeMarkSource 96 ((cbk.template i side room).cell k).d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall ((cbk.template i side room).cell k).d)) ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
+              ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 ((cbk.template i side room).cell k).d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
+            ∀ sh ∈ (show Set (NativeMarkSource 96 ((cbk.template i side room).cell k).d) from (fun p : ℝ × NativeMarkSource 96 ((cbk.template i side room).cell k).d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall ((cbk.template i side room).cell k).d)), ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
               ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col) :=
   abstract_family_halfRadius_groundStress_lip_and_jets
     (m := inv.beforePulse) (h := qFrame) (N := 2 * n - 1)
