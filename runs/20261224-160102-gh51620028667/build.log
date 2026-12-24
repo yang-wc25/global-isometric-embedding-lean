@@ -1,0 +1,9 @@
+$ lake build CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
+[exit=1 duration=12.2s]
+✖ [2/2] Building CriticalEmbedding.Feedback.Neon2Band0Stage0Closure (268ms)
+trace: .> LEAN_PATH=/content/repo/.lake/packages/Cli/.lake/build/lib/lean:/content/repo/.lake/packages/batteries/.lake/build/lib/lean:/content/repo/.lake/packages/Qq/.lake/build/lib/lean:/content/repo/.lake/packages/aesop/.lake/build/lib/lean:/content/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/content/repo/.lake/packages/importGraph/.lake/build/lib/lean:/content/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/content/repo/.lake/packages/plausible/.lake/build/lib/lean:/content/repo/.lake/packages/mathlib/.lake/build/lib/lean:/content/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/content/repo/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.35.0/bin/lean /content/repo/CriticalEmbedding/Feedback/Neon2Band0Stage0Closure.lean -o /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/Neon2Band0Stage0Closure.olean -i /content/repo/.lake/build/lib/lean/CriticalEmbedding/Feedback/Neon2Band0Stage0Closure.ilean -c /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/Neon2Band0Stage0Closure.c --setup /content/repo/.lake/build/ir/CriticalEmbedding/Feedback/Neon2Band0Stage0Closure.setup.json --json
+error: CriticalEmbedding/Feedback/Neon2Band0Stage0Closure.lean:1:0: expected token
+error: CriticalEmbedding/Feedback/Neon2Band0Stage0Closure.lean:2:0: invalid 'import' command, it must be used in the beginning of the file
+Some required targets logged failures:
+- CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
+error: build failed
