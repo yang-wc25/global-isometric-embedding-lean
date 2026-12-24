@@ -3,6 +3,7 @@
 This is an optional layer over the existing main cache. Lake remains the
 authority on every build. No action is taken on final, overlay or file jobs.
 """
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -53,19 +54,50 @@ def api(path):
         return json.load(response)
 
 
+def artifact_pages():
+    """Look past the short-lived build specs, tolerating a failed page."""
+    def page(n):
+        try:
+            return api(f"artifacts?per_page=100&page={n}")["artifacts"]
+        except Exception as exc:
+            print("NEON skip page", n, type(exc).__name__, flush=True)
+            return []
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        pages = list(pool.map(page, (1, 2, 3)))
+    # New uploads may shift a row onto another page between requests.
+    return list({a["id"]: a for rows in pages for a in rows}.values())
+
+
 def select(entries, keys):
-    ordered = sorted(entries, key=lambda a: a["id"], reverse=True)
-    for art in ordered:
+    # Rank hints only. The manifest must still match the full transitive key.
+    candidates = []
+    for art in entries:
         if art.get("expired") or not art["name"].startswith(PREFIX):
             continue
         prefix = art["name"][len(PREFIX):].split("-")
         if len(prefix) < 2 or not all(x.isdecimal() for x in prefix[:2]):
             continue
-        if len(prefix) > 2 and "all" not in prefix[2:] and not any(key[:10] in prefix[2:] for key in keys.values()):
-            continue
         if int(prefix[0]) != art["workflow_run"]["id"]:
             continue
-        yield art
+        hints = set(prefix[2:])
+        if "all" in hints:
+            hints.clear()
+        candidates.append((art, hints))
+
+    # restore() removes accepted keys from this dictionary between yields.
+    while candidates and keys:
+        wanted = {key[:10] for key in keys.values()}
+        ranked = []
+        for i, (art, hints) in enumerate(candidates):
+            matches = len(hints & wanted)
+            if hints and not matches:
+                continue
+            ranked.append((matches, art["id"], i))
+        if not ranked:
+            break
+        _, _, i = max(ranked)
+        yield candidates.pop(i)[0]
 
 
 def validate(bundle, wanted):
@@ -136,46 +168,69 @@ def install(bundle, wanted):
     return sorted(accepted)
 
 
+def fetch_delta(item):
+    """Only transfer and check in worker threads. Never mutate the build tree."""
+    art, path, ref, limit = item
+    try:
+        run = api("runs/" + str(art["workflow_run"]["id"]))
+        if run["head_sha"] != art["workflow_run"]["head_sha"] or not trusted(run, ref):
+            return False
+        if time.monotonic() >= limit:
+            return False
+        size = art["size_in_bytes"]
+        digest = hashlib.sha256()
+        with path.open("xb") as tmp, request(f"artifacts/{art['id']}/zip") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                if time.monotonic() >= limit or tmp.tell() + len(chunk) > size:
+                    raise TimeoutError("delta budget")
+                tmp.write(chunk)
+                digest.update(chunk)
+            if tmp.tell() != size or art.get("digest") != "sha256:" + digest.hexdigest():
+                raise ValueError("artifact integrity check")
+        return True
+    except Exception as exc:
+        print("NEON skip", art["id"], type(exc).__name__, flush=True)
+        return False
+
+
 def restore(keys, target):
     wanted = {m:k for m,k in keys.items() if m != target}
     if not wanted:
         return
-    entries = api("artifacts?per_page=100")["artifacts"]
     limit = time.monotonic() + 90
-    attempts = used = downloaded = total = 0
-    for art in select(entries, wanted):
-        if not wanted or attempts >= 20 or used >= MAX_ARCHIVES or time.monotonic() >= limit:
-            break
-        size = art["size_in_bytes"]
-        if downloaded + size > MAX_DOWNLOAD:
-            continue
-        try:
-            attempts += 1
-            run = api("runs/" + str(art["workflow_run"]["id"]))
-            if (run["head_sha"] != art["workflow_run"]["head_sha"]
-                    or not trusted(run, os.environ["GITHUB_REF_NAME"])):
-                continue
-            used += 1
-            downloaded += size
-            with tempfile.TemporaryFile() as tmp:
-                digest = hashlib.sha256()
-                with request(f"artifacts/{art['id']}/zip") as stream:
-                    for chunk in iter(lambda:stream.read(1024*1024), b""):
-                        if time.monotonic() >= limit or tmp.tell() + len(chunk) > size:
-                            raise TimeoutError("delta budget")
-                        tmp.write(chunk)
-                        digest.update(chunk)
-                if tmp.tell() != size or art.get("digest") != "sha256:" + digest.hexdigest():
-                    raise ValueError("artifact integrity check")
-                with zipfile.ZipFile(tmp) as bundle:
-                    hit = install(bundle, wanted)
-                for module in hit:
-                    del wanted[module]
-                total += len(hit)
-                print(f"NEON run={run['id']} hit={len(hit)}", *hit, flush=True)
-        except Exception as exc:
-            print("NEON skip", art["id"], type(exc).__name__, flush=True)
-    print(f"NEON reused={total} archives={used} download={downloaded} target_excluded={target}")
+    entries = artifact_pages()
+    print("NEON indexed", len(entries), "artifacts", flush=True)
+    candidates = select(entries, wanted)
+    used = downloaded = total = 0
+    ref = os.environ["GITHUB_REF_NAME"]
+    with tempfile.TemporaryDirectory(prefix="neon-zips-") as folder, ThreadPoolExecutor(max_workers=3) as pool:
+        while wanted and used < MAX_ARCHIVES and time.monotonic() < limit:
+            batch = []
+            for art in candidates:
+                size = art["size_in_bytes"]
+                if size <= 0 or downloaded + size > MAX_DOWNLOAD:
+                    continue
+                used += 1
+                downloaded += size
+                batch.append((art, Path(folder) / str(used), ref, limit))
+                if len(batch) == 3 or used >= MAX_ARCHIVES:
+                    break
+            if not batch:
+                break
+            # Install serially in priority order, rechecking the remaining keys.
+            for (art, path, _, _), ok in zip(batch, pool.map(fetch_delta, batch)):
+                if not ok or time.monotonic() >= limit:
+                    continue
+                try:
+                    with zipfile.ZipFile(path) as bundle:
+                        hit = install(bundle, wanted)
+                    for module in hit:
+                        del wanted[module]
+                    total += len(hit)
+                    print(f"NEON run={art['workflow_run']['id']} hit={len(hit)}", *hit, flush=True)
+                except Exception as exc:
+                    print("NEON skip", art["id"], type(exc).__name__, flush=True)
+    print(f"NEON reused={total} archives={used} download_budget={downloaded} target_excluded={target}")
 
 
 def main():
