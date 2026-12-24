@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeElectionQuoteSourceFees
+import CriticalEmbedding.Coefficients.NativeElectionQuoteFees
 import CriticalEmbedding.Coefficients.NativeElectionRadialObserverCore
 
 /-! Modular leaf `NativeElectionRadialPrimaryBudget` extracted from the tail of
