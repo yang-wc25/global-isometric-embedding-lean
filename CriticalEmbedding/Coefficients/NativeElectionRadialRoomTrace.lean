@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
 import CriticalEmbedding.Coefficients.NativeElectionAnchorPrices
 
 /-! Modular slice `NativeElectionRadialRoomTrace` extracted from `NativeSmoothedShapeElection.lean`. -/
@@ -396,79 +397,6 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.DensityStagesAtAngularRa
           (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
-/-- The original opening, angular marginal and fixed material reference
-belong to this elected radial room, including after the spatial partition. -/
-def OriginalRadialRoomTrace
-    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
-    (R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm) (keepRegistration : Bool := false) : Prop :=
-  ∃y:Model,∃N:NormalMeanChart Vg qFrame site.reference (site.chart i) site.σ,
-  ∃P:MaterialHaarRoom (laws i) (bodies i) N y,∃hx:xm∈(extChartAt IM (chart i)).source,
-  ∃stamp kernel frame,∃menu:anchors.HaarMenu hx stamp kernel frame P a,
-    MaterialEstimateWithRows keepRegistration
-      (Nonempty (menu.WindowReceipt anchors hx stamp kernel frame
-        ((integerFeedbackStressRead j₀) ∘ chartTensorField (site.chart i) site.demand.val)))
-      (menu.RegisteredRawWindow anchors hx stamp kernel frame ∧ Convex ℝ P.window) ∧
-    ∃labels:Fin P.count≃Fin R.packet.count,
-      R.center=y ∧ R.normal=N ∧ P.RadialGaussianReadings R.packet labels ∧ R.packet.window=P.window ∧
-      (∀j,R.packet.arity (labels j)=P.arity j+1 ∧ R.packet.sheet (labels j)=P.sheet j) ∧
-      (∀ degree m:ℕ,∀price coord:ℝ,0≤price → book.GaussianJets δ₁ 3 (degree+1+m) price →
-        1≤coord → ‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖≤coord →
-        ‖(nativeMomentEuclidean P.arity).symm.toContinuousLinearMap‖≤coord →
-        (∀j,nativeSamplingUnitBall (P.arity j)⊆bodies i (P.sheet j) (P.arity j)) →
-        R.packet.FrozenAngularJets (degree+1+m) (radialMaterialJointFee n (degree+1+m) r price price)) ∧
-        ∀ j,∃ read : nativeRadialBody (bodies i (P.sheet j) (P.arity j)) ≃ᵐ
-              nativeRadialBodies (bodies i) (R.packet.sheet (labels j)) (R.packet.arity (labels j)),
-          MeasurePreserving read
-            (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
-              (nativeRadialLaw (laws i (P.sheet j) (P.arity j)))) (R.packet.sheetLaw (labels j)) ∧
-          MeasurePreserving ((nativeRadialAngularKey _) ∘ read.symm)
-            (R.packet.sheetLaw (labels j)) (P.sheetLaw j) ∧
-          MaterialEstimateWithRows keepRegistration
-            (∀z∈P.window,∀θ,R.packet.fieldRatio (labels j) z θ=
-              P.fieldRatio j z (nativeRadialAngularKey _ (read.symm θ)))
-            (R.packet.basis=P.basis ∧ ∀z∈P.window,∀θ,
-              let draw:=read.symm θ
-              let key:=nativeRadialAngularKey _ draw
-              let α:=1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
-              let fresh:=R.packet.original (labels j)
-              let old:=P.original j
-              fresh.frequency (z,fresh.offset z+R.packet.samplingRadius • θ.val)=
-                α • old.frequency (z,old.offset z+P.samplingRadius • key.val)) ∧
-          ∀ part reg cc inside order (z : R.active) (θ : R.packet.commonBody) (d : ℝ),
-            let mark := ((R.dividedGaussian part reg cc inside order).menu (labels j)).mark θ (d,z.val)
-            let draw := read.symm (R.packet.key (labels j) θ)
-            let key := nativeRadialAngularKey _ draw
-            let old := P.original j
-            let p := (z.val,old.offset z.val+P.samplingRadius • key.val)
-            let α := 1+P.samplingRadius*((nativeRadialSourceSplit _ draw.val).2+1/2)
-            let coords := EuclideanSpace.equiv (Fin n) ℝ
-            mark.frequency=α • old.frequency p ∧
-            mark.damping=markHessianForm (α • old.angular.hessian p) coords Complex.imCLM ∧
-            mark.chirp=markHessianForm (α • old.angular.hessian p) coords Complex.reCLM ∧
-            α∈Icc (1:ℝ) (1+P.samplingRadius) ∧
-            ∀(K:Set Model),IsCompact K → Convex ℝ K → K⊆P.window →
-            ∀(v:{s:ℝ//0<s}) (J:ℕ),1≤J → ∀fee:ℝ,P.JointCoefficientPrice J v K fee →
-            ∀zref∈K,z.val∈K → ∀transition:Model→L[ℝ]Model,
-              let target := α • old.frequency (zref,old.offset zref+P.samplingRadius • key.val)
-              ‖mark.frequency.comp transition-target.comp transition‖≤
-                (1+P.samplingRadius)*((fee/(v:ℝ))*_root_.Dist.dist z.val zref)*‖transition‖
-
-theorem OriginalRadialRoomTrace.to_unregistered
-    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
-    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm} {keepRegistration:Bool}
-    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R keepRegistration) :
-    OriginalRadialRoomTrace (δ₁:=δ₁) anchors R := by
-  cases keepRegistration
-  · exact trace
-  · obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt,labels,center,normal,readings,window,
-      shape,angular,fields⟩:=trace
-    refine ⟨y,N,P,hx,stamp,kernel,frame,menu,receipt.1,labels,center,normal,readings,window,
-      shape,angular,?_⟩
-    intro j
-    obtain ⟨read,law,marginal,ratio,marks⟩:=fields j
-    exact ⟨read,law,marginal,ratio.1,marks⟩
 
 /-- The frequency tested at the reference is the chart frequency of the
 original elected cell. The radial scalar, angular coordinate and original
@@ -596,15 +524,6 @@ theorem OriginalRadialRoomTrace.address_frequency_on_window
   rwa [target] at bound
 
 
-/-- The radial product purchase keeps the basis of the original signed pencil. -/
-theorem OriginalRadialRoomTrace.basis_eq
-    {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
-    {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
-      (nativeRadialBodies (bodies i)) a xm}
-    (trace:OriginalRadialRoomTrace (δ₁:=δ₁) anchors R true) : R.packet.basis=eb := by
-  obtain ⟨y,N,P,hx,stamp,kernel,frame,menu,_,labels,_,_,_,_,_,_,fields⟩:=trace
-  obtain ⟨_,_,_,whole,_⟩:=fields ⟨0,P.positiveCount⟩
-  exact whole.2.1.trans menu.basis_eq
 
 
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
