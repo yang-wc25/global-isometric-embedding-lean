@@ -59,9 +59,10 @@ open SmallEndpoint Stress NativeStress Equatorial GlobalPolynomialEndpoint Globa
   Incidence.FundedBaseline Incidence.BaselineBlocks Incidence.SharpBaseline Incidence.DetectorElection
   DenseFundedCharacters DenseRewrittenFunding FundedInertia Installation Installation.ElectedHarmonics
   Installation.MasterSeparationWindow Continuation
-open scoped AtlasParameterInstances
+open scoped AtlasParameterInstances NativeRadialOperators
 open CriticalEmbedding.Endpoint.InvoicePrimitives SliceCoordinates
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
@@ -340,7 +341,7 @@ theorem exists_fixed_positive_primary_entry (n stage : ℕ) (par : PhysicalFeedb
     push_cast
     ring
   obtain ⟨entry, hEntry, entryOne, price⟩ := exists_fixed_flight_taylor_entry (blockExponent_pos stage)
-    (blockExponent_le stage) depth returns K (128 / 33) (min tolerance 1) (zero_le_one.trans one)
+    ((blockExponent_le stage).trans (by norm_num)) depth returns K (128 / 33) (min tolerance 1) (zero_le_one.trans one)
     (by norm_num) (lt_min ht zero_lt_one)
   refine ⟨entry, hEntry, entryOne, ?_⟩
   intro h hh used x band d w

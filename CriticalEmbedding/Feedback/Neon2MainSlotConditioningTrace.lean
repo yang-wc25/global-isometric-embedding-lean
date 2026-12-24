@@ -70,7 +70,7 @@ open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2MainDrivenStages
-open CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
