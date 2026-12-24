@@ -818,9 +818,8 @@ theorem OriginalTerminalTemplates.Anchors.installed_first_weak_material_windows 
                   have moment := (native_quartic_moment_orders n 0 (blocks.block 1).grade).2
                   dsimp only [J]
                   omega
-                have low : ‖state.low atlas centers terminalWidth‖ ≤ guard := by
-                  rw [vanishes, norm_zero]
-                  exact guardPositive.le
+                have low : ‖state.low atlas centers terminalWidth‖ ≤ guard :=
+                  (OriginalInstalledCorrectionAt.first_state_arguments installed centers small budget zero).2.2.2.1
                 exact ⟨y, xy, inner, hx, order, «near», nodes.1, nodes.2, by
                   intro par band loss label lossPos lossCap
                   have hWin :=
@@ -848,6 +847,7 @@ theorem OriginalTerminalTemplates.Anchors.installed_first_weak_material_windows 
           ⟩
     ⟩
 
+set_option maxHeartbeats 8000000 in
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 include hh rawSmooth in
@@ -984,29 +984,33 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_from_prepaid_b
       (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
       charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
       isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ hγ hM.le hK₁.le hp.le floor value first
-      coord (R₀ δ₁ le_rfl) (R₁ δ₁ le_rfl) haar «λ» gaussianValue gauss gaussJets
+      coord (R₀ δ₁ le_rfl) (R₁ δ₁ le_rfl) haar «λ» gaussianValue gauss gaussJets (keepFloor:=false)
   exact Exists.elim hFirst fun scalar hSc =>
-    Exists.elim hSc.2 fun angularCap hCap =>
-      Exists.elim hCap.2 fun osc hOsc =>
-        Exists.elim hOsc.2.2 fun Kfast hFast => by
-          let η := min osc tol
-          have hη : 0 < η := lt_min hOsc.1 ht
-          have fit : η + tol ≤ δ₁ / 2 := by
-            calc
-              η + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
-              _ ≤ δ₁ / 2 := by linarith only [within, ht]
-          have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
-            mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
-          exact ⟨physical, hphys, floor, γ, hγ, coord, M₀, hM, value, K₀, hK₀, K₁, hK₁,
-            price, hp, first, «λ», hlam, gaussianValue, hg, gauss, scalar, hSc.1, angularCap, hCap.1,
-            η, hη, fit, (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt hOsc.2.1,
-            Kfast, hFast.1, by
-              intro stage m₁ returns J
-              have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
-              obtain ⟨K, hK, pay⟩ := readers (J + 513)
-              exact ⟨K, hK, fun b hb => hFast.2 stage m₁ K (δ₁ / 2) tol η b hη (min_le_left _ _) hb fit
-                le_rfl inside (pay (δ₁ / 2) inside)⟩
-          ⟩
+    hSc.elim fun hscalar h1 =>
+      Exists.elim h1 fun angularCap hCap =>
+        hCap.elim fun hcap h2 =>
+          Exists.elim h2 fun osc hOsc =>
+            hOsc.elim fun hOsc1 h3 =>
+              h3.elim fun margin h4 =>
+                Exists.elim h4 fun Kfast hFast =>
+                  hFast.elim fun hfast buy => by
+                    have hη : 0 < min osc tol := lt_min hOsc1 ht
+                    have fit : min osc tol + tol ≤ δ₁ / 2 := by
+                      calc
+                        min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
+                        _ ≤ δ₁ / 2 := by linarith only [within, ht]
+                    have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
+                      mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
+                    exact ⟨physical, hphys, floor, γ, hγ, coord, M₀, hM, value, K₀, hK₀, K₁, hK₁,
+                      price, hp, first, «λ», hlam, gaussianValue, hg, gauss, scalar, hscalar, angularCap, hcap,
+                      min osc tol, hη, fit, (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
+                      Kfast, hfast, by
+                        intro stage m₁ returns J
+                        have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
+                        obtain ⟨K, hK, pay⟩ := readers (J + 513)
+                        exact ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
+                          le_rfl inside (pay (δ₁ / 2) inside)⟩
+                    ⟩
 
 end FirstAnchoredMenu
 end FundedMeanColumns
