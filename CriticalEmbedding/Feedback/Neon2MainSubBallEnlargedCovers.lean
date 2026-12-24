@@ -434,7 +434,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
   let x₀ : M := Classical.choice hMne
   have hPos₀ : 0 < U₀.weight.count := by
-    obtain ⟨y₀, hy₀, _⟩ := E₀.covered x₀
+    obtain ⟨y₀, hy₀, _⟩ := E₀.covers x₀
     let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
     obtain ⟨m₀, hm₀⟩ := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
     haveI : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
@@ -445,7 +445,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     haveI : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
     exact Fintype.card_pos (α := lay₀)
   have hPos₁ : 0 < P₀.weight.count := by
-    obtain ⟨y₁, hy₁, _⟩ := E₁.covered x₀
+    obtain ⟨y₁, hy₁, _⟩ := E₁.covers x₀
     let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
     obtain ⟨m₁, hm₁⟩ := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
     haveI : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
@@ -456,16 +456,20 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     haveI : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
     exact Fintype.card_pos (α := lay₁)
   -- 2. Construct dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)`
-  obtain ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩ :=
+  have hRaw₀ :=
     ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₀) (owner := own₀)
       (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 0 0 sheets₀ slots₀ 0 par
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
-  obtain ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩ :=
+  dsimp only at hRaw₀
+  rcases hRaw₀ with ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩
+  have hRaw₁ :=
     ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₁) (owner := own₁)
       (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 0 0 sheets₁ slots₁ 0 par
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
+  dsimp only at hRaw₁
+  rcases hRaw₁ with ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
   let phase₁ := twoPartitionWideBand1Phase (Hh := H₁) (owner₁ := own₁)
     (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
@@ -479,7 +483,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     closedBall (R₀ (room₀ a).val).center (4 * (w₀ : ℝ)) ∩ closedBall (src₀ a).center cutRad₀
   let extraBody₁ (k : Fin P₀.weight.count) : Set X :=
     closedBall (R₁ (room₁ k).val).center (4 * (w₁ : ℝ)) ∩ closedBall (src₁ k).center cutRad₁
-  obtain ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩ :=
+  have hEn₀ :=
     enlarge_chargedBufferedCover_for_transport (Hh := H₀) (owner := own₀)
       (laws := constRadialLaw H₀) (bodies := constRadialBody H₀)
       (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
@@ -489,7 +493,9 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  obtain ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩ :=
+  dsimp only at hEn₀
+  rcases hEn₀ with ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩
+  have hEn₁ :=
     enlarge_chargedBufferedCover_for_transport (Hh := H₁) (owner := own₁)
       (laws := constRadialLaw H₁) (bodies := constRadialBody H₁)
       (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
@@ -499,6 +505,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
+  dsimp only at hEn₁
+  rcases hEn₁ with ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
