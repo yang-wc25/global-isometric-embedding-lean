@@ -242,7 +242,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
     (pairs:∀(i₁ i₂:«ι») (s₁ s₂:Bool) (r₁:book.rooms i₁ s₁) (r₂:book.rooms i₂ s₂)
       (c₁:(book.template i₁ s₁ r₁).centers) (c₂:(book.template i₂ s₂ r₂).centers)
       (L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),
-      ‖L.symm.toContinuousLinearMap‖≤inverseBound →
+      ‖L.symm.toContinuousLinearMap‖ ≤ inverseBound →
       (book.template i₁ s₁ r₁).RegisteredHessianPrice c₁
         (β i₁ s₁ r₁ c₁) (rowBasis i₁ s₁ r₁ c₁)
         (((book.template i₂ s₂ r₂).source c₂.val).chart.trans L) κ) :
@@ -306,17 +306,17 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
       · exact le_max_right _ _
     have h4 : B_chart i ≤ M := Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
     exact ((h1.trans h2).trans h3).trans h4
-  let D : ℝ := max 1 ((r ^ dᵥ)⁻¹)
-  have hD_nn : 0 ≤ D := le_trans zero_le_one (le_max_left _ _)
+  let radCap : ℝ := max 1 ((r ^ dᵥ)⁻¹)
+  have hRadCap_nn : 0 ≤ radCap := le_trans zero_le_one (le_max_left _ _)
   let rem := CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n (1 + r) (1 + r)
   let factor := (rem * gain / κ) ^ (((2 * n : ℕ) : ℝ)⁻¹)
   have remPos : 0 < rem := CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos n
     (by linarith only [rp]) (by linarith only [rp])
   have factorNN : 0 ≤ factor := Real.rpow_nonneg (div_nonneg (mul_nonneg remPos.le hGain) hκ.le) _
-  let fee : ℝ := 1 + D * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
+  let fee : ℝ := 1 + radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
   have hfee : 0 < fee :=
     add_pos_of_pos_of_nonneg
-      (add_pos_of_pos_of_nonneg one_pos (mul_nonneg hD_nn (mul_nonneg hM_nn hC.le)))
+      (add_pos_of_pos_of_nonneg one_pos (mul_nonneg hRadCap_nn (mul_nonneg hM_nn hC.le)))
       (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hM_nn hM_nn) factorNN))
   refine ⟨fee, hfee, ?_⟩
   intro i₁ i₂ s₁ s₂ a b L hL jet₁ jet₂ sur₁ sur₂ close₁ close₂ stage par h hp one tested
@@ -338,12 +338,12 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
     quad.2 haar compact spatial shift c₁ c₂ hp hρ pos small hGain ha hb tested
   have hμ : (μ K).toReal ≤ M := hM i₁ s₁ a.room a.center
   have hν : (ν L₂).toReal ≤ M := hM i₂ s₂ b.room b.center
-  have hrad : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ ≤ D :=
+  have hrad : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ ≤ radCap :=
     inv_pow_le_max_one rp dimBound
   have hterm1 : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ * ((μ K).toReal * C) ≤
-      D * (M * C) :=
+      radCap * (M * C) :=
     mul_le_mul hrad (mul_le_mul_of_nonneg_right hμ hC.le)
-      (mul_nonneg ENNReal.toReal_nonneg hC.le) hD_nn
+      (mul_nonneg ENNReal.toReal_nonneg hC.le) hRadCap_nn
   have hterm2 : r⁻¹ ^ 2 * ((μ K).toReal * (ν L₂).toReal * factor) ≤
       r⁻¹ ^ 2 * (M * M * factor) :=
     mul_le_mul_of_nonneg_left
@@ -353,7 +353,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
   have hmajor : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ * ((μ K).toReal * C) +
       r⁻¹ ^ 2 * ((μ K).toReal * (ν L₂).toReal * factor) ≤ fee :=
     (add_le_add hterm1 hterm2).trans (by
-      show D * (M * C) + r⁻¹ ^ 2 * (M * M * factor) ≤ 1 + D * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
+      show radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor) ≤ 1 + radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
       exact add_le_add_right (le_add_of_nonneg_left zero_le_one) _)
   exact pair_ennreal_toReal_bound hm hn dimBound hd hp one rp par.beta_pos.le par.eta_pos.le
     hC.le factorNN (min_le_left _ _) (min_le_right _ _) mf nf raw hmajor
