@@ -511,40 +511,58 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
                   P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit:ℝ) true := by
   classical
   intro M₀ K₀ K₁ price «λ» gaussianValue
-  obtain ⟨hM,hK₀,hK₁,hp,_,_,_,_,_,_,_,_⟩:=quote.numbers
-  obtain ⟨readers,_,_,_,_,orders,_,_,_,_,_,gaussianOrders⟩:=cash
-  obtain ⟨material,scaleFloor,scaleValue,scaleOne,_,scaleOrders⟩:=allStages.prices (anchors:=anchors) cash
-  have hStages :=
-    anchors.material_stages_with_scalar_and_rows (keepRows:=keepRows) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (width:=width) (pulseWidth:=pulseWidth)
-      (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
-      (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-      (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
-      charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
-      isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ scalar quote.margin_pos hM.le hK₁.le hp.le
-      quote.weak_source scaleFloor scaleValue scaleOne quote.coordinate quote.value_reader
-      quote.first_reader scaleOrders «λ» gaussianValue quote.gaussian gaussianOrders material
-  exact Exists.elim hStages fun angularCap hCap =>
-    hCap.elim fun hcap h1 =>
-      Exists.elim h1 fun osc hOsc =>
-        hOsc.elim fun hOsc1 h2 =>
-          h2.elim fun margin h3 =>
-            Exists.elim h3 fun Kfast hFast =>
-              hFast.elim fun hfast buy => by
-                have hη : 0 < min osc tol := lt_min hOsc1 ht
-                have fit : min osc tol + tol ≤ δ₁ / 2 := by
-                  calc
-                    min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
-                    _ ≤ δ₁ / 2 := by linarith only [within, ht]
-                have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
-                  mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
-                refine ⟨angularCap, hcap, min osc tol, hη, fit,
-                  (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
-                  Kfast, hfast, ?_⟩
-                intro stage m₁ returns J
-                have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
-                obtain ⟨K, hK, pay⟩ := readers (J + 513)
-                exact ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
-                  le_rfl inside (pay (δ₁ / 2) inside)⟩
+  exact quote.numbers.elim fun hM hN1 =>
+    hN1.elim fun _ hN2 =>
+      hN2.elim fun hK₁ hN3 =>
+        hN3.elim fun hp _ =>
+          cash.elim fun readers hC1 =>
+            Exists.elim hC1 fun _ hC2 =>
+              hC2.elim fun _ hC3 =>
+                hC3.elim fun _ hC4 =>
+                  hC4.elim fun _ hC5 =>
+                    hC5.elim fun _ hC6 =>
+                      Exists.elim hC6 fun _ hC7 =>
+                        hC7.elim fun _ hC8 =>
+                          Exists.elim hC8 fun _ hC9 =>
+                            hC9.elim fun _ hC10 =>
+                              hC10.elim fun _ gaussianOrders =>
+                                (allStages.prices (anchors:=anchors) cash).elim fun material hAP1 =>
+                                  hAP1.elim fun scaleFloor hAP2 =>
+                                    hAP2.elim fun scaleValue hAP3 =>
+                                      hAP3.elim fun scaleOne hAP4 =>
+                                        hAP4.elim fun _ scaleOrders =>
+                                          Exists.elim
+                                            (anchors.material_stages_with_scalar_and_rows (keepRows:=keepRows) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (width:=width) (pulseWidth:=pulseWidth)
+                                              (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
+                                              (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+                                              (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+                                              charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
+                                              isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ scalar quote.margin_pos hM.le hK₁.le hp.le
+                                              quote.weak_source scaleFloor scaleValue scaleOne quote.coordinate quote.value_reader
+                                              quote.first_reader scaleOrders «λ» gaussianValue quote.gaussian gaussianOrders material)
+                                            fun angularCap hCap =>
+                                              hCap.elim fun hcap h1 =>
+                                                Exists.elim h1 fun osc hOsc =>
+                                                  hOsc.elim fun hOsc1 h2 =>
+                                                    h2.elim fun margin h3 =>
+                                                      Exists.elim h3 fun Kfast hFast =>
+                                                        hFast.elim fun hfast buy => by
+                                                          have hη : 0 < min osc tol := lt_min hOsc1 ht
+                                                          have fit : min osc tol + tol ≤ δ₁ / 2 := by
+                                                            calc
+                                                              min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
+                                                              _ ≤ δ₁ / 2 := by linarith only [within, ht]
+                                                          have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
+                                                            mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
+                                                          refine ⟨angularCap, hcap, min osc tol, hη, fit,
+                                                            (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
+                                                            Kfast, hfast, ?_⟩
+                                                          intro stage m₁ returns J
+                                                          have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
+                                                          exact Exists.elim (readers (J + 513)) fun K hRK =>
+                                                            hRK.elim fun hK pay =>
+                                                              ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
+                                                                le_rfl inside (pay (δ₁ / 2) inside)⟩
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in

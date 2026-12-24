@@ -974,44 +974,62 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_material_from_prepaid_b
                     Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
                   P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit:ℝ) := by
   classical
-  obtain ⟨readers,M₀,hM,value,floorAt,haar,«λ»,hlam,gaussianValue,hg,gauss,gaussJets⟩:=cash
-  obtain ⟨physical,hphys,floor,γ,hγ,coord⟩:=floorAt strength (lt_of_lt_of_le zero_lt_one hs)
-  obtain ⟨K₀,hK₀,R₀⟩:=readers 0
-  obtain ⟨K₁,hK₁,R₁⟩:=readers 1
-  obtain ⟨price,hp,first⟩:=haar 1
-  have hFirst :=
-    anchors.first_gaussian_material_and_coefficient_prices (width:=width) (pulseWidth:=pulseWidth)
-      (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
-      (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-      (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
-      charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
-      isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ hγ hM.le hK₁.le hp.le floor value first
-      coord (R₀ δ₁ le_rfl) (R₁ δ₁ le_rfl) haar «λ» gaussianValue gauss gaussJets (keepFloor:=false)
-  exact Exists.elim hFirst fun scalar hSc =>
-    hSc.elim fun hscalar h1 =>
-      Exists.elim h1 fun angularCap hCap =>
-        hCap.elim fun hcap h2 =>
-          Exists.elim h2 fun osc hOsc =>
-            hOsc.elim fun hOsc1 h3 =>
-              h3.elim fun margin h4 =>
-                Exists.elim h4 fun Kfast hFast =>
-                  hFast.elim fun hfast buy => by
-                    have hη : 0 < min osc tol := lt_min hOsc1 ht
-                    have fit : min osc tol + tol ≤ δ₁ / 2 := by
-                      calc
-                        min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
-                        _ ≤ δ₁ / 2 := by linarith only [within, ht]
-                    have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
-                      mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
-                    refine ⟨physical, hphys, floor, γ, hγ, coord, M₀, hM, value, K₀, hK₀, K₁, hK₁,
-                      price, hp, first, «λ», hlam, gaussianValue, hg, gauss, scalar, hscalar, angularCap, hcap,
-                      min osc tol, hη, fit, (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
-                      Kfast, hfast, ?_⟩
-                    intro stage m₁ returns J
-                    have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
-                    obtain ⟨K, hK, pay⟩ := readers (J + 513)
-                    exact ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
-                      le_rfl inside (pay (δ₁ / 2) inside)⟩
+  exact cash.elim fun readers hC1 =>
+    Exists.elim hC1 fun M₀ hC2 =>
+      hC2.elim fun hM hC3 =>
+        hC3.elim fun value hC4 =>
+          hC4.elim fun floorAt hC5 =>
+            hC5.elim fun haar hC6 =>
+              Exists.elim hC6 fun «λ» hC7 =>
+                hC7.elim fun hlam hC8 =>
+                  Exists.elim hC8 fun gaussianValue hC9 =>
+                    hC9.elim fun hg hC10 =>
+                      hC10.elim fun gauss gaussJets =>
+                        Exists.elim (floorAt strength (lt_of_lt_of_le zero_lt_one hs)) fun physical hF1 =>
+                          hF1.elim fun hphys hF2 =>
+                            hF2.elim fun floor hF3 =>
+                              Exists.elim hF3 fun γ hF4 =>
+                                hF4.elim fun hγ coord =>
+                                  Exists.elim (readers 0) fun K₀ hR0 =>
+                                    hR0.elim fun hK₀ R₀ =>
+                                      Exists.elim (readers 1) fun K₁ hR1 =>
+                                        hR1.elim fun hK₁ R₁ =>
+                                          Exists.elim (haar 1) fun price hP1 =>
+                                            hP1.elim fun hp first =>
+                                              Exists.elim
+                                                (anchors.first_gaussian_material_and_coefficient_prices (width:=width) (pulseWidth:=pulseWidth)
+                                                  (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
+                                                  (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+                                                  (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+                                                  charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
+                                                  isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ hγ hM.le hK₁.le hp.le floor value first
+                                                  coord (R₀ δ₁ le_rfl) (R₁ δ₁ le_rfl) haar «λ» gaussianValue gauss gaussJets (keepFloor:=false))
+                                                fun scalar hSc =>
+                                                  hSc.elim fun hscalar h1 =>
+                                                    Exists.elim h1 fun angularCap hCap =>
+                                                      hCap.elim fun hcap h2 =>
+                                                        Exists.elim h2 fun osc hOsc =>
+                                                          hOsc.elim fun hOsc1 h3 =>
+                                                            h3.elim fun margin h4 =>
+                                                              Exists.elim h4 fun Kfast hFast =>
+                                                                hFast.elim fun hfast buy => by
+                                                                  have hη : 0 < min osc tol := lt_min hOsc1 ht
+                                                                  have fit : min osc tol + tol ≤ δ₁ / 2 := by
+                                                                    calc
+                                                                      min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
+                                                                      _ ≤ δ₁ / 2 := by linarith only [within, ht]
+                                                                  have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
+                                                                    mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
+                                                                  refine ⟨physical, hphys, floor, γ, hγ, coord, M₀, hM, value, K₀, hK₀, K₁, hK₁,
+                                                                    price, hp, first, «λ», hlam, gaussianValue, hg, gauss, scalar, hscalar, angularCap, hcap,
+                                                                    min osc tol, hη, fit, (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
+                                                                    Kfast, hfast, ?_⟩
+                                                                  intro stage m₁ returns J
+                                                                  have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
+                                                                  exact Exists.elim (readers (J + 513)) fun K hRK =>
+                                                                    hRK.elim fun hK pay =>
+                                                                      ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
+                                                                        le_rfl inside (pay (δ₁ / 2) inside)⟩
 
 end FirstAnchoredMenu
 end FundedMeanColumns
