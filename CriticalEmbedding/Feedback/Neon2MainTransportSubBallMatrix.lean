@@ -142,7 +142,7 @@ private lemma gramDet_of_smul_gram {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2)
     gramDet U₁ = α ^ 2 * gramDet U₂ := by
   unfold gramDet
   rw [h1, h2, Matrix.det_fin_two, Matrix.det_fin_two]
-  simp only [Matrix.smul_apply, Complex.real_smul, Complex.sub_re, Complex.mul_re,
+  simp only [Matrix.smul_apply, Complex.real_smul, Complex.sub_re, Complex.mul_re, Complex.mul_im,
     Complex.ofReal_re, Complex.ofReal_im]
   ring
 
@@ -166,6 +166,66 @@ private lemma transport_gram_transfer {n : ℕ} {U : Matrix (Fin n) (Fin 2) ℂ}
   · simp only [gramCross, gramDet, hEq]; exact h2
   · intro v; simp only [hEq]; exact h3 v
   · rw [norm_vecOfMat2_eq_sqrt_trace, hEq]; exact h4
+
+private lemma transport_gram_transfer_conj {n : ℕ} {U : Matrix (Fin n) (Fin 2) ℂ}
+    {G : Matrix (Fin 2) (Fin 2) ℂ} {M_minus c_U M_U : ℝ}
+    (hEq : twoColumnGram U = G)
+    (hB : spectralMinus ((G 0 1).im) G.det.re < 0 ∧
+      M_minus ≤ |spectralMinus ((G 0 1).im) G.det.re| ∧
+      (∀ v : EuclideanSpace ℂ (Fin 2),
+        c_U * ‖v‖ ^ 2 ≤ (star (fun l : Fin 2 => v l) ⬝ᵥ G *ᵥ (fun l : Fin 2 => v l)).re) ∧
+      Real.sqrt ((G 0 0).re + (G 1 1).re) ≤ M_U) :
+    spectralMinus (gramCross U) (gramDet U) < 0 ∧
+    M_minus ≤ |spectralMinus (gramCross U) (gramDet U)| ∧
+    (∀ v : EuclideanSpace ℂ (Fin 2),
+      c_U * ‖v‖ ^ 2 ≤ (star (fun l : Fin 2 => v l) ⬝ᵥ twoColumnGram U *ᵥ (fun l : Fin 2 => v l)).re) ∧
+    ‖vecOfMat2 U‖ ≤ M_U :=
+  transport_gram_transfer hEq hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
+
+private lemma mat_entry_norm_le_of_eq {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ} {M : ℝ}
+    (hEq : A = B) (hB : ∀ i' l' : Fin n, ‖B i' l'‖ ≤ M) :
+    ∀ i' l' : Fin n, ‖A i' l'‖ ≤ M := by
+  subst hEq; exact hB
+
+private lemma abs_sub_le_of_eq {a₁ a₂ b₁ b₂ c : ℝ}
+    (h₁ : a₁ = b₁) (h₂ : a₂ = b₂) (hb : |b₁ - b₂| ≤ c) :
+    |a₁ - a₂| ≤ c := by
+  subst h₁; subst h₂; exact hb
+
+private lemma dist_pair_same_fst {α β γ : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+    [PseudoMetricSpace γ] (s : α) (b₁ b₂ : β) (c₁ c₂ : γ) :
+    dist (s, (b₁, c₁)) (s, (b₂, c₂)) = max (dist b₁ b₂) (dist c₁ c₂) := by
+  change max (dist s s) (max (dist b₁ b₂) (dist c₁ c₂)) = _
+  rw [dist_self]
+  exact max_eq_right (le_max_of_le_left dist_nonneg)
+
+private lemma dist_radial_shift_le {k_old k_cell k_new : ℕ}
+    (e : NativeMarkSource 96 k_old ≃ₗᵢ[ℝ] NativeMarkSource 96 k_cell)
+    (change : NativeMarkSource 96 (k_old + 1) ≃ₗᵢ[ℝ] NativeMarkSource 96 k_new)
+    {s_new s_old : ℝ} (hs : s_new = s_old) (hs0 : 0 ≤ s_old)
+    (u₁ u₂ : NativeMarkSource 96 k_new) :
+    dist (s_old • e (nativeRadialSourceSplit k_old (change.symm u₁)).1)
+      (s_old • e (nativeRadialSourceSplit k_old (change.symm u₂)).1) ≤
+    s_new * dist u₁ u₂ := by
+  subst hs
+  rw [dist_eq_norm, ← smul_sub, norm_smul, Real.norm_of_nonneg hs0, ← map_sub,
+    LinearIsometryEquiv.norm_map]
+  refine mul_le_mul_of_nonneg_left ?_ hs0
+  have hsub1 : (nativeRadialSourceSplit k_old (change.symm u₁)).1 -
+      (nativeRadialSourceSplit k_old (change.symm u₂)).1 =
+      (nativeRadialSourceSplit k_old (change.symm (u₁ - u₂))).1 := by
+    rw [LinearIsometryEquiv.map_sub, map_sub]; rfl
+  rw [hsub1]
+  calc
+    ‖(nativeRadialSourceSplit k_old (change.symm (u₁ - u₂))).1‖
+        ≤ ‖change.symm (u₁ - u₂)‖ := norm_nativeRadialSourceSplit_fst_le _ _
+    _ = ‖u₁ - u₂‖ := LinearIsometryEquiv.norm_map _ _
+    _ = dist u₁ u₂ := (dist_eq_norm _ _).symm
+
+private lemma lip_combine_of_dist_eq {a b c d e L_r : ℝ}
+    (hL : 0 ≤ L_r) (h1 : a ≤ L_r * (b + c)) (h2 : b = d) (h3 : c ≤ e) :
+    a ≤ L_r * (d + e) := by
+  subst h2; exact h1.trans (mul_le_mul_of_nonneg_left (add_le_add_left h3 _) hL)
 
 private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
     HEq (s • v) (s • matchingAngularSpace h v) := by
@@ -458,15 +518,15 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     have hRinv := fullMetricRowJetPrice_rightInverse (hinv z₀ hz₀)
     have hA := (hStageA fz.room fz.center).1 observer live.selected (jet z₀) hdist
       P_old.samplingRadius hScaleHalf _ hU.1 _ hU.2.1
-    have hB := hStageB fz.room fz.center observer live.selected (jet z₀) hdist hRinv
-      P_old.samplingRadius hScaleHalf _ hU.1 _ hU.2.1
+    have hTr := transport_gram_transfer_conj hU.2.2.2.1
+      (hStageB fz.room fz.center observer live.selected (jet z₀) hdist hRinv
+        P_old.samplingRadius hScaleHalf _ hU.1 _ hU.2.1)
     have hphys_r := (R.packet.original (labels j_p)).angular.physical _
       ((R.packet.original (labels j_p)).inside z₀ hz₀ θ₀)
     have hPosU : (twoColumnGram _).PosDef :=
       (sqrtWeightedColumns_gram_eq_phaseRowGram _ _ _
         hphys_r.2.2.1 hphys_r.2.2.2.1 hphys_r.2.2.2.2.1.posSemidef).symm ▸ hphys_r.2.2.2.2.2.2.1
-    have hTr := transport_gram_transfer hU.2.2.2.1 hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
-    exact ⟨fun i' l' => by rw [hU.2.2.1]; exact hA i' l',
+    exact ⟨mat_entry_norm_le_of_eq hU.2.2.1 hA,
       hTr.1, hTr.2.1, rfl, hPosU, hTr.2.2.1, hTr.2.2.2⟩
   · have hU₁ := hUnpack z₁ hz₁ θ₁
     have hU₂ := hUnpack z₂ hz₂ θ₂
@@ -477,39 +537,12 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     have hLip := (hStageA fz.room fz.center).2 observer observer live.selected live.selected
       (jet z₁) (jet z₂) hdist₁ hdist₂ P_old.samplingRadius hScaleHalf P_old.samplingRadius hScaleHalf
       _ hU₁.1 _ hU₂.1
-    rw [hU₁.2.2.2.2, hU₂.2.2.2.2]
-    refine hLip.trans ?_
-    have hDistJet : dist (jet z₁) (jet z₂) =
-        max (dist (R.normal.row z₁) (R.normal.row z₂))
-          (dist (fderiv ℝ R.normal.row z₁) (fderiv ℝ R.normal.row z₂)) := by
-      change max (dist stem stem)
-        (max (dist (R.normal.row z₁) (R.normal.row z₂))
-          (dist (fderiv ℝ R.normal.row z₁) (fderiv ℝ R.normal.row z₂))) = _
-      rw [dist_self]
-      exact max_eq_right (le_max_of_le_left dist_nonneg)
-    have hDistShift :
-        dist (P_old.samplingRadius •
-            menu.sourceAngle bank hx stamp kernel frames j_p
-              (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₁.val)).1)
-          (P_old.samplingRadius •
-            menu.sourceAngle bank hx stamp kernel frames j_p
-              (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₂.val)).1) ≤
-        R.packet.samplingRadius * dist θ₁.val θ₂.val := by
-      rw [hRadEq, dist_eq_norm, ← smul_sub, norm_smul, Real.norm_of_nonneg P_old.radius_pos.le,
-        ← map_sub, LinearIsometryEquiv.norm_map]
-      refine mul_le_mul_of_nonneg_left ?_ P_old.radius_pos.le
-      have hsub1 : (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₁.val)).1 -
-          (nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₂.val)).1 =
-          (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (θ₁.val - θ₂.val))).1 := by
-        rw [LinearIsometryEquiv.map_sub, map_sub]; rfl
-      rw [hsub1]
-      calc
-        ‖(nativeRadialSourceSplit (P_old.arity j_p) (change.symm (θ₁.val - θ₂.val))).1‖
-            ≤ ‖change.symm (θ₁.val - θ₂.val)‖ := norm_nativeRadialSourceSplit_fst_le _ _
-        _ = ‖θ₁.val - θ₂.val‖ := LinearIsometryEquiv.norm_map _ _
-        _ = dist θ₁.val θ₂.val := (dist_eq_norm _ _).symm
-    rw [hDistJet]
-    exact mul_le_mul_of_nonneg_left (add_le_add_left hDistShift _) hLrNN
+    exact abs_sub_le_of_eq hU₁.2.2.2.2 hU₂.2.2.2.2
+      (lip_combine_of_dist_eq hLrNN hLip
+        (dist_pair_same_fst stem (R.normal.row z₁) (R.normal.row z₂)
+          (fderiv ℝ R.normal.row z₁) (fderiv ℝ R.normal.row z₂))
+        (dist_radial_shift_le (menu.sourceAngle bank hx stamp kernel frames j_p) change
+          hRadEq P_old.radius_pos.le θ₁.val θ₂.val))
 
 
 end TraceAndSubBall
