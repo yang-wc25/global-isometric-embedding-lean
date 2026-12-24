@@ -359,6 +359,36 @@ theorem twoBand_root_single_room_at_point
 
 /-! ## Section 2: Global Shared Partition & Two-Band Certificate Assembly -/
 
+/-- Shared Band-0 target jet & intensity-floor specification abstracted over `(H, laws, bodies)` so
+typechecking `(target k.val).intensities R E₀ k.val scalar i z` never unfolds concrete radial laws. -/
+abbrev TwoBandSharedTargetSpec
+    {n : ℕ} {M indices : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype indices]
+    {H : indices → Type*}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) indices n M} {own : M → indices}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {bodies : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)} {angR : ℝ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
+      (laws (own xm)) (bodies (own xm)) angR xm)
+    (E₀ : ReachedGaussianPartition R)
+    (stage J : ℕ) (par : PhysicalFeedbackParameters n stage) (scalar : ℝ)
+    (w' : {s : ℝ // 0 < s}) (fee : ℕ → ℝ × ℝ) : Prop :=
+  ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
+  let G_plan := E₀.gaussian R order
+  (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
+    WeightedJetBound (J - k) w' O (fun z => (w' : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
+    ∀ a, WeightedJetBound (J - k) w' O (fun z => (w' : ℝ) ^ k •
+      (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+  ∀ pOrd ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
+    ∀ dVal ∈ Icc (0 : ℝ) (Real.sqrt (site.amplitude ^ x)),
+    ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
+    (1 / 2 : ℝ) ≤ ∑ k : Fin (pOrd + 1), dVal ^ k.val *
+      (target k.val).intensities R E₀ k.val scalar i z
+        ((G_plan i).labels z a).1 ((G_plan i).labels z a).2
+
 theorem twoBand_root_assemble_partitions
     {n : ℕ} {M indices : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
@@ -482,18 +512,7 @@ theorem twoBand_root_assemble_partitions
             ∀ a, ((R xm).packet.density a : ℝ) ≤ bank.productMassFee) ∧
           ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w' Z
             (radialMaterialJointFee n J rHalf gaussVal jointSt)) ∧
-        ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
-        let G_plan := E₀.gaussian R order
-        (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-          WeightedJetBound (J - k) w' O (fun z => (w' : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
-          ∀ a, WeightedJetBound (J - k) w' O (fun z => (w' : ℝ) ^ k •
-            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-        ∀ pOrd ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
-          ∀ dVal ∈ Icc (0 : ℝ) (Real.sqrt (site.amplitude ^ x)),
-          ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-          (1 / 2 : ℝ) ≤ ∑ k : Fin (pOrd + 1), dVal ^ k.val *
-            (target k.val).intensities R E₀ k.val scalar i z
-              ((G_plan i).labels z a).1 ((G_plan i).labels z a).2) ∧
+        TwoBandSharedTargetSpec R E₀ stage J par scalar w' fee) ∧
       (∀ hwide : ∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius,
         let R_shrunk := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
           (by positivity) (by linarith only [hwide xm, d₀.property])

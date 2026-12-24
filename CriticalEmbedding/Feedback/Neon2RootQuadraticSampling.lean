@@ -49,6 +49,7 @@ open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
 
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
   NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -178,9 +179,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
               ∃ (physical : ℝ), 0 < physical ∧ ∃ (γ : ℝ), 0 < γ ∧ ∃ (scalar : ℝ), 0 < scalar ∧
                 ∀ m₁ : ℕ, ∃ quote : bank.WeakMaterialQuote tolerance physical γ scalar m₁,
                   quote.AngularStageLaw (anchors := bank) true := by
-  intro h₇
-  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro dist hd basis₀ eb
+  intro h₇ dist hd basis₀ eb
   have h2 : 2 < n := by omega
   have horizontal : Reference.Draft.horizontalStart n M :=
     Reference.horizontalStart_of_compact_manifold (M := M) h2
@@ -286,10 +285,10 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
     radius, hradius, cbk, hquadFull, δ₁, hδ, hsmall, bank, tolerance, htol, hfit, htolLe,
     ⟨paid, hquadHalf⟩, uniform, book.orbitBook (tensor := registeredMaterialTensor n), ?_, ?_,
     physical, hphys, γ, hγ, scalar, hscalar, ?_⟩
-  · intro i w hwin late frame F hnear v null unit
+  · intro i w hwin x late frame C₁ F hnear v null unit
     exact (keep i).2 w hwin late frame F
       (hnear.trans ((min_le_left _ _).trans (min_le_right _ _))) v null unit
-  · intro i w hwin late frame F hnear
+  · intro i w hwin x late frame C₁ F hnear
     exact (keep i).1 w hwin late frame F
       (hnear.trans ((min_le_left _ _).trans (min_le_right _ _)))
   · intro m₁
