@@ -199,7 +199,7 @@ def OriginalSmoothedShapeHistory (radius L₀ α₀ : ℝ) (shapeOrder G : ℕ) 
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
               (U:=U) (J:=G) (charge:=charge) (fund:=fund) (cap:=cap) (τ:=τ)
               i center (starts i center) shapeOrder (hist i) (fees i) bill) ∧
-            OriginalRefinedShapeStates (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
+            OriginalRefinedShapeStates (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl) (seed:=seed) (spray:=spray) (q:=q)
               (ratios:=ord t) (rp:=pulseR t) (rt:=termR τ t) (strength:=held) (seeds:=seeds)
               (width:=width) (pulseWidth:=p) (terminalWidth:=e) (doors:=doors)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
@@ -228,7 +228,8 @@ theorem OriginalMeasuredShapeHistory.smoothed
     axisAt,err,init,fixed,oldCap,oldBound,reads,starts,receipts,shape⟩ := bases bound positive
   refine ⟨base,limited,unit,rawTables,width,p,e,payment,doors,entrance,heightOk,first,
     oldCap,oldBound,starts,receipts,?_⟩
-  exact original_refined_shape_states (seeds:=seeds) (doors:=doors) (seed:=seed) (spray:=spray)
+  exact original_refined_shape_states (names:=names) (rooms:=rooms) (hh:=hh) (place:=pl)
+    (width:=width) (pulseWidth:=p) (seeds:=seeds) (doors:=doors) (seed:=seed) (spray:=spray)
     (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (cap:=oldCap) (fund:=fund)
     (τ:=τ) (terminalWidth:=e) material blocks analytic hα guard hg starts L₀ α₀ radius cap₂
     μpos μone priced early heightOk entrance first analyticAt shape
