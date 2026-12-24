@@ -398,7 +398,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
   let x₀ : M := Classical.choice hMne
   have hPos₀ : 0 < U₀.weight.count := by
-    obtain ⟨y₀, hy₀, _⟩ := E₀.covered x₀
+    obtain ⟨y₀, hy₀, _⟩ := E₀.covers x₀
     let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
     obtain ⟨m₀, hm₀⟩ := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
     have hNe : Nonempty (E₀.chargedGridIndex R₀ i₀ step₀) := ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
@@ -406,7 +406,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hLayNe : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
     exact Fintype.card_pos
   have hPos₁ : 0 < P₀.weight.count := by
-    obtain ⟨y₁, hy₁, _⟩ := E₁.covered x₀
+    obtain ⟨y₁, hy₁, _⟩ := E₁.covers x₀
     let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
     obtain ⟨m₁, hm₁⟩ := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
     have hNe : Nonempty (E₁.chargedGridIndex R₁ i₁ step₁) := ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
@@ -414,14 +414,16 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hLayNe : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
     exact Fintype.card_pos
   -- 2. Construct dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)`
-  obtain ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩ :=
+  have hRaw₀ :=
     E₀.charged_sitewise_native_velocities_with_center_radius R₀ 0 0 0 sheets₀ slots₀ 0 par
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
-  obtain ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩ :=
+  rcases hRaw₀ with ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩
+  have hRaw₁ :=
     E₁.charged_sitewise_native_velocities_with_center_radius R₁ 0 0 0 sheets₁ slots₁ 0 par
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
+  rcases hRaw₁ with ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
   let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
   let phaseW2 := twoPartitionPhaseRegister src₀ phase₁ other
@@ -434,20 +436,22 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     closedBall (R₀ (room₀ a).val).center (4 * (w₀ : ℝ)) ∩ closedBall (src₀ a).center cutRad₀
   let extraBody₁ (k : Fin P₀.weight.count) : Set X :=
     closedBall (R₁ (room₁ k).val).center (4 * (w₁ : ℝ)) ∩ closedBall (src₁ k).center cutRad₁
-  obtain ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩ :=
+  have hEn₀ :=
     enlarge_chargedBufferedCover_for_transport (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
       (U_tgt := U₀) rfl (fun a => .inl a.val) (fun _ => rfl)
       rawCov₀ src₀ (E₀.chargedGridPhaseData R₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ layoutRaw₀
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  obtain ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩ :=
+  rcases hEn₀ with ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩
+  have hEn₁ :=
     enlarge_chargedBufferedCover_for_transport (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
       (U_tgt := P₀) rfl (fun k => .inr k.val) (fun _ => rfl)
       rawCov₁ src₁ (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ layoutRaw₁
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
+  rcases hEn₁ with ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
