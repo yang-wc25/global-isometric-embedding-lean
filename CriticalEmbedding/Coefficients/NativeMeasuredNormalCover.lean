@@ -773,19 +773,21 @@ theorem finite_reached_normal_mean_cover
   have covers : (univ : Set M)⊆⋃ x,U x := by
     intro x _
     refine mem_iUnion.mpr ⟨x,?_⟩
-    have hx : x∈(e x).source := by simpa only [material x] using (e x).map_target (target x)
+    have hx : x∈(e x).source := (material x) ▸ (e x).map_target (target x)
     have here : (e x) x=z₀ x := by
       calc
         (e x) x=(e x) ((e x).symm (z₀ x)) := congrArg (fun m => (e x) m) (material x).symm
         _=z₀ x := (e x).right_inv (target x)
     refine ⟨hx,?_⟩
+    change (e x) x∈Metric.ball (z₀ x) (width x/2)
     rw [here]
     exact Metric.mem_ball_self (half_pos (positive x))
   obtain ⟨I,sub⟩ := isCompact_univ.elim_finite_subcover U (fun x => native_normal_patch_open _ _ _) covers
   obtain ⟨gap,hgap,le⟩ := positive_floor_on_finset (fun x => width x/2) (fun x => half_pos (positive x)) I
   refine ⟨I,width,gap,hgap,fun x hx => ⟨le x hx,ok x⟩,?_,?_,?_⟩
   · intro x
-    exact mem_iUnion₂.mp (sub (mem_univ x))
+    obtain ⟨i,hi,hxi⟩ := mem_iUnion₂.mp (sub (mem_univ x))
+    exact ⟨i,hi,hxi⟩
   · intro x _
     have inBall : Metric.closedBall (z₀ x) (width x/2)⊆Metric.ball (z₀ x) (width x) :=
       Metric.closedBall_subset_ball (half_lt_self (positive x))
@@ -796,7 +798,9 @@ theorem finite_reached_normal_mean_cover
       exact ⟨(e x) p,Metric.ball_subset_closedBall hp.2,(e x).left_inv hp.1⟩
     · rintro _ ⟨z,hz,rfl⟩
       refine ⟨(e x).map_target (inChart hz),?_⟩
-      simpa only [(e x).right_inv (inChart hz)] using inBall hz
+      change (e x) ((e x).symm z)∈Metric.ball (z₀ x) (width x)
+      rw [(e x).right_inv (inChart hz)]
+      exact inBall hz
   · intro m
     have bounds (x : M) := (ok x).2.2.1 m
     choose C nonneg bound using bounds
