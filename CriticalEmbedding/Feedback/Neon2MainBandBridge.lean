@@ -680,10 +680,13 @@ theorem run_band_transport_with_elected_rules
     have hSlot : l₁ = l₂ := by
       have h' := congrArg (fun q : singleBandLayout j₀ site R E₀ r_step slots => q.2.2) h1
       simpa using h'
+    have hFst : (⟨i₁, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₁ m₁)⟩ :
+        Σ i : ↥E₀.labels, Fin (Fintype.card (singleBandGridIndex j₀ site R E₀ i r_step))) =
+      ⟨i₁, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₂ m₂)⟩ :=
+      congrArg Sigma.fst h1
     have hGridEq : Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₁ m₁) =
-        Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₂ m₂) := by
-      have h' := congrArg (fun q : singleBandLayout j₀ site R E₀ r_step slots => q.1.2) h1
-      simpa using h'
+        Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₂ m₂) :=
+      eq_of_heq (Sigma.mk.inj_iff.mp hFst).2
     have hPair := (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step)).injective hGridEq
     have ha : a₁ = a₂ := congrArg Prod.fst hPair
     have hm : m₁ = m₂ := Subtype.ext (congrArg (fun p : singleBandGridIndex j₀ site R E₀ i₁ r_step => p.2.val) hPair)
@@ -707,17 +710,17 @@ theorem run_band_transport_with_elected_rules
       wave (tag (embIdx idx).val) = (d : ℝ) ^ 2 ∧
       phase (tag (embIdx idx).val) = rimAffineOfMat rim (src (embIdx idx)) := by
     have hM := hSrcMatch (embIdx idx)
-    have hNode : (Fintype.equivFin (singleBandLayout j₀ site R E₀ r_step slots)).symm (embIdx idx) =
-        ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
-          0, idx.2.2.2⟩ :=
-      Equiv.symm_apply_apply _ _
-    have hPick :
-        (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step)).symm
-          (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)) =
-        toGrid idx.1 idx.2.1 idx.2.2.1 :=
-      Equiv.symm_apply_apply _ _
     dsimp only at hM
-    simpa only [hNode, hPick, toGrid] using hM
+    generalize hq : (Fintype.equivFin (singleBandLayout j₀ site R E₀ r_step slots)).symm (embIdx idx) = q at hM
+    have hqEq : q = ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
+        0, idx.2.2.2⟩ := hq.symm.trans (Equiv.symm_apply_apply _ _)
+    subst hqEq
+    dsimp only at hM
+    generalize hp : (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step)).symm
+        (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)) = pick at hM
+    have hpEq : pick = toGrid idx.1 idx.2.1 idx.2.2.1 := hp.symm.trans (Equiv.symm_apply_apply _ _)
+    subst hpEq
+    exact hM
   -- Extract rules and sub-ball nodes directly from `pack_all` and `node_all`
   let rule (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
       (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) :=
@@ -743,7 +746,9 @@ theorem run_band_transport_with_elected_rules
       rw [mem_closedBall, dist_zero_right]
       exact (le_div_iff₀ hρPos).mpr (by rw [mul_comm]; exact hIn)
     have hyBall := hSub hy
-    rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr d.property.le)] at hyBall
+    rw [mem_closedBall, dist_zero_right] at hyBall
+    change ‖(d : ℝ)⁻¹ • (y - physicalLatticeSite (r_step : ℝ) idx.2.2.1.val)‖ ≤ R_χ / site.amplitude ^ ν at hyBall
+    rw [norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr d.property.le)] at hyBall
     rw [mem_closedBall, dist_eq_norm]
     have h1 := mul_le_mul_of_nonneg_left hyBall d.property.le
     rw [← mul_assoc, mul_inv_cancel₀ d.property.ne', one_mul] at h1
@@ -823,17 +828,19 @@ theorem run_band_transport_with_elected_rules
     rcases y with ⟨i₂, a₂, m₂, l₂⟩
     have h2 : i₁ = i₂ := congrArg (fun q => q.1.1) h1
     subst h2
+    have hFst : (⟨i₁, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₁ m₁)⟩ :
+        Σ i : ↥E₀.labels, Fin (Fintype.card (singleBandGridIndex j₀ site R E₀ i r_step))) =
+      ⟨i₁, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₂ m₂)⟩ :=
+      congrArg Sigma.fst h1
     have hGridEq : Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₁ m₁) =
-        Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₂ m₂) := by
-      have h' := congrArg (fun q => q.1.2) h1
-      simpa using h'
+        Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step) (toGrid i₁ a₂ m₂) :=
+      eq_of_heq (Sigma.mk.inj_iff.mp hFst).2
     have hPair := (Fintype.equivFin (singleBandGridIndex j₀ site R E₀ i₁ r_step)).injective hGridEq
     have ha : a₁ = a₂ := congrArg Prod.fst hPair
     have hm : m₁ = m₂ := Subtype.ext (congrArg (fun p : singleBandGridIndex j₀ site R E₀ i₁ r_step => p.2.val) hPair)
     subst ha; subst hm
-    have hSlot : l₁ = l₂ := by
-      have h' := congrArg (fun q => q.2.2) h1
-      simpa using h'
+    have hSnd : ((0 : Fin 1), l₁) = ((0 : Fin 1), l₂) := eq_of_heq (Sigma.mk.inj_iff.mp h1).2
+    have hSlot : l₁ = l₂ := congrArg Prod.snd hSnd
     subst hSlot; rfl
   have hOcc (b : L) (z : X) (_hz : z ∈ site.obs b) :
       let occ := Finset.univ.filter (fun idx : Idx =>
@@ -858,7 +865,17 @@ theorem run_band_transport_with_elected_rules
       (fun idx => (hBodyTgtWin idx).1) hReach0 hReachW hCutReach hBodyInBall
       embOcc hEmbOccInj
       (fun idx => by intro layout; dsimp only [layout, embOcc]; simp only [Equiv.symm_apply_apply])
-      (fun idx => by intro layout node pick; dsimp only [pick, node, layout, embOcc]; simp only [Equiv.symm_apply_apply, toGrid]) b z
+      (fun idx => by
+        intro layout node pick
+        have hNode : node = ⟨⟨idx.1, Fintype.equivFin (singleBandGridIndex j₀ site R E₀ idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
+            0, idx.2.2.2⟩ := Equiv.symm_apply_apply _ _
+        dsimp only [pick]
+        generalize hq : node = q
+        rw [hNode] at hq
+        subst hq
+        dsimp only
+        rw [Equiv.symm_apply_apply]
+        rfl) b z
     exact hMain
   have hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β := by
     rw [hStepEq, mul_div_cancel_left₀ _ d.property.ne']
@@ -903,9 +920,11 @@ theorem run_band_transport_with_elected_rules
     obtain ⟨hTgt, hWin⟩ := hBodyTgtWin (eW u)
     refine ⟨hLabU, hPrimU, by rw [hSrcU, hR], by rw [hSrcU, hBodyU]; exact hTgt,
       by rw [hSrcU, hBodyU]; exact hWin, ?_⟩
-    rw [hBodyU, hR, hSrcCtr]
-    refine subset_inter (hBodyIn4w (eW u)) ((hBodyInBall (eW u)).trans (closedBall_subset_closedBall ?_))
-    rw [← hPowDivEq]; exact hCutReach
+    refine subset_inter ?_ ?_
+    · rw [hBodyU, hR]
+      exact hBodyIn4w (eW u)
+    · rw [hBodyU, hSrcCtr]
+      exact (hBodyInBall (eW u)).trans (closedBall_subset_closedBall (by rw [← hPowDivEq]; exact hCutReach))
   have hKeySupp : KeyCenteredSupport site keyOwner keyCenter
       (2 * Real.sqrt (n : ℝ) * (d : ℝ) * site.amplitude ^ (-par.β)) W := by
     refine keyCenteredSupport_of_primaryCover site phase wave W cover keyOwner keyCenter _ ?_ ?_
