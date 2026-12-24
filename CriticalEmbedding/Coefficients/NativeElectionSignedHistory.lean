@@ -11,7 +11,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -320,7 +320,7 @@ theorem PricedMeasuredTerminalHistory.signed_metric_history
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
     (supports : ∀ i w k,IsCompact (support i w k))
     (mass : ∀ i w k,0<law i w k (support i w k))
@@ -394,9 +394,9 @@ theorem PricedMeasuredTerminalHistory.full_rank_signed_metric_history
     (r tol : ℝ) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (q:=q) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i w k,IsCompact (support i w k))
     (mass : ∀ i w k,0<law i w k (support i w k))
@@ -502,9 +502,9 @@ theorem MeasuredShapePurchase.full_rank_signed_metric_program
     (r tol : ℝ) (tolPos : 0<tol) (fits : tol≤r)
     (book : originalTerminalOrbitBook (names:=names) (spray:=spray) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart metric coords law support r)
-    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (g:=g) (atlas:=atlas)
+    (allowance : originalNominalKernelAllowance (qFrame:=qFrame) (spray:=spray) (q:=q) (g:=g) (atlas:=atlas)
       (fields:=fields) tensor basis₀ chart r tol)
-    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (g:=g)
+    (rankBought : originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (spray:=spray) (q:=q) (g:=g)
       (fields:=fields) tensor basis₀ chart tol)
     (supports : ∀ i w k,IsCompact (support i w k))
     (mass : ∀ i w k,0<law i w k (support i w k))
@@ -513,13 +513,19 @@ theorem MeasuredShapePurchase.full_rank_signed_metric_program
     (shapeOrder : ℕ)
     (purchase : MeasuredShapePurchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
       tensor tol shapeOrder) :
     OriginalFullRankMetricProgram (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
       tensor basis₀ metric coords chart law support r shapeOrder := by
   obtain ⟨_,cap₂,pos₂,one₂,early,L₀,α₀,radius,hL,hα,hr,unit,guarded,elect⟩ :=
     MeasuredShapePurchase.purchase_terminal_widths_observed (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
       tensor basis₀ href imm solve hd hflag hsite smooth chart charts tol tolPos tol shapeOrder purchase
   refine ⟨L₀,α₀,radius,hL,hα,hr,unit,?_⟩
   intro room roomPos cap comparison velocity
@@ -603,12 +609,18 @@ theorem PreferredMeasuredGaussianProgram.full_rank_metric_program
       ∃ r>(0:ℝ),∀ shapeOrder : ℕ,1≤shapeOrder →
         OriginalFullRankMetricProgram (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+          (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+          (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
           tensor basis₀ metric coords chart
           (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
           (fun _ _ k => nativeSamplingUnitBall k) r shapeOrder := by
   obtain ⟨E,V,B',opened,slab,smooth,normalized,comparison,live,old,hold,p,hp,
     regular,rotation,unit,reads,pair,stable,signs,complex,menus⟩ := program
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
+  letI (k : ℕ) : (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure := by
+    unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+    simp only [Measure.volume_eq_prod]
+    infer_instance
   obtain ⟨r,rPos,tol,tolPos,fits,book,allowance,rankBought⟩ :=
     FiniteGaussianChartRooms.original_rank_recovery_and_sampling
       (tensor:=tensor) (names:=names) (spray:=live) (q:=p) (seed:=seed) (fields:=fields)
@@ -621,6 +633,8 @@ theorem PreferredMeasuredGaussianProgram.full_rank_metric_program
   exact MeasuredShapePurchase.full_rank_signed_metric_program
     (hh:=hh) (seed:=seed) (spray:=live) (q:=p) (rawSmooth:=rawSmooth) (core:=core)
     (copies:=copies) (atlas:=atlas) (names:=names)
+    (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+    (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
     tensor basis₀ metric coords href imm solve rangeχ marked rad geom rotation hd hflag hsite fields.1
     chart charts (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
     (fun _ _ k => nativeSamplingUnitBall k) r tol tolPos fits book allowance rankBought
@@ -670,6 +684,8 @@ theorem RegisteredPreferredGaussianProgram.full_rank_metric_program
       ∃ r>(0:ℝ),∀ shapeOrder : ℕ,1≤shapeOrder →
         OriginalFullRankMetricProgram (hh:=hh) (seed:=seed) (spray:=live) (q:=p)
           (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas)
+          (g₀:=g₀) (g:=g) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+          (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
           (names:=inventoryMeasuredRowNames «D») (registeredMaterialTensor n) basis₀
           (registeredStressCoordinateMetric n) basis₀ chart
           (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
