@@ -20,7 +20,7 @@ set_option profiler.threshold 500
 
 open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
-open scoped BigOperators Classical ContDiff Topology NNReal ENNReal ComplexOrder
+open scoped BigOperators Classical ContDiff Topology NNReal ENNReal ComplexOrder Pointwise
 
 namespace CriticalEmbedding.Feedback.Neon2MainBandSetup
 
@@ -29,8 +29,11 @@ open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
-open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.SignedPencils.P04
-open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
+open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
