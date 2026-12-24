@@ -65,6 +65,7 @@ open CriticalEmbedding.Feedback.Neon2MainStageCSetup
 open CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2MainBandBridge
+open CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 
 universe uM uL uHost
