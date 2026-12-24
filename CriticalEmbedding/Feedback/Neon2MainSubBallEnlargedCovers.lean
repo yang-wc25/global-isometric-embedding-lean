@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueRimCarriers
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
@@ -280,15 +281,17 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive (blockExponent stage))⟩
     let d₁ : Pos := ⟨Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)),
       Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive (blockExponent stage + 2 * par.β))⟩
-    let grid₀ : ↥E₀.labels → Type := fun i => ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
-      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀
-    let grid₁ : ↥E₁.labels → Type := fun i => ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
-      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁
-    let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (grid₀ i)).symm
-    let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (grid₁ i)).symm
-    let packets₀ := fun v : (Σ i : ↥E₀.labels, grid₀ i) =>
+    let index₀ := fun i : ↥E₀.labels =>
+      (Fintype.equivFin (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀)).symm
+    let index₁ := fun i : ↥E₁.labels =>
+      (Fintype.equivFin (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁)).symm
+    let packets₀ := fun v : (Σ i : ↥E₀.labels, ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀) =>
       radialFixedMomentPacket_of_subBall_weights hslots₀ (node₀ v) (weight₀ v) (hpos₀ v) (htot₀ v)
-    let packets₁ := fun v : (Σ i : ↥E₁.labels, grid₁ i) =>
+    let packets₁ := fun v : (Σ i : ↥E₁.labels, ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁) =>
       radialFixedMomentPacket_of_subBall_weights hslots₁ (node₁ v) (weight₁ v) (hpos₁ v) (htot₁ v)
     let atoms₀ := fun i l => ReachedGaussianPartition.radialSiteMomentAtoms (H := H₀) (owner := own₀)
       R₀ E₀ 0 i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)
@@ -301,8 +304,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     let U₀ : Weight := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
     let P₀ : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2),
       fun k => Finsupp.single (.inr k.val) 1⟩
-    let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (grid₀ i))), Fin 1 × Fin slots₀
-    let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (grid₁ i))), Fin 1 × Fin slots₁
+    let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀))), Fin 1 × Fin slots₀
+    let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁))), Fin 1 × Fin slots₁
     let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
     let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
     let pick₀ := fun l : Fin U₀.weight.count => index₀ (room₀ l) ((Fintype.equivFin lay₀).symm l).1.2
@@ -424,24 +429,30 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
             Nonempty (MaterialGridCarrierSource (q := q) live_both j₀ dual basis rates budget J o m
               (c_cell o idx) r_cell (blockExponent stage + 2 * par.β) Δ))) := by
   classical
-  intro d₀ d₁ grid₀ grid₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
+  intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
     room₀ room₁ pick₀ pick₁ slot₀ slot₁ hW2All
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
-  obtain ⟨x₀⟩ := hMne
+  let x₀ : M := Classical.choice hMne
   have hPos₀ : 0 < U₀.weight.count := by
     obtain ⟨y₀, hy₀, _⟩ := E₀.covered x₀
     let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
     obtain ⟨m₀, hm₀⟩ := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
-    haveI : Nonempty (grid₀ i₀) := ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
-    have hCardPos : 0 < Fintype.card (grid₀ i₀) := Fintype.card_pos
+    haveI : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i₀ step₀) :=
+      ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
+    have hCardPos : 0 < Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i₀ step₀) := Fintype.card_pos
     haveI : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
     exact Fintype.card_pos (α := lay₀)
   have hPos₁ : 0 < P₀.weight.count := by
     obtain ⟨y₁, hy₁, _⟩ := E₁.covered x₀
     let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
     obtain ⟨m₁, hm₁⟩ := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
-    haveI : Nonempty (grid₁ i₁) := ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
-    have hCardPos : 0 < Fintype.card (grid₁ i₁) := Fintype.card_pos
+    haveI : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i₁ step₁) :=
+      ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
+    have hCardPos : 0 < Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i₁ step₁) := Fintype.card_pos
     haveI : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
     exact Fintype.card_pos (α := lay₁)
   -- 2. Construct dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)`
