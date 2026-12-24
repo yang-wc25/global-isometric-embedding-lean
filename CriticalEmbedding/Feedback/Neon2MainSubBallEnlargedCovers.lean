@@ -396,7 +396,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
     room₀ room₁ pick₀ pick₁ slot₀ slot₁ hW2All
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
-  obtain ⟨x₀⟩ := hMne
+  let x₀ : M := Classical.choice hMne
   have hPos₀ : 0 < U₀.weight.count := by
     obtain ⟨y₀, hy₀, _⟩ := E₀.covered x₀
     let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
