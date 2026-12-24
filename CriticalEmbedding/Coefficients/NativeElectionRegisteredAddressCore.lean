@@ -81,6 +81,14 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
+
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
@@ -181,7 +189,7 @@ def OriginalTerminalTemplates.Address.directionAt {i:«ι»} {side:Bool} (a:book
     StrongDual ℝ Model :=
   let T:=book.template i side a.room
   let cell:=T.cell a.center
-  (T.source a.center.val).chart (1,cell.angle (rawAt,cell.sectionPoint rawAt+radius • u))
+  (T.source a.center.val).chart (1,cell.angle (rawAt,cell.sectionPoint rawAt+radius • (u : NativeMarkSource 96 cell.d)))
 
 /-- Reindex the actual radial sheet into the live cell that controls the
 complete material row on the entire selected window. -/
@@ -232,8 +240,9 @@ private theorem registered_address_membership {i:«ι»} {side:Bool} (a:book.Add
     ⟨(a.mark,a.action),a.inCore,a.orthogonal⟩
   obtain ⟨stem,operators⟩:=max_lt_iff.mp close
   obtain ⟨row,deriv⟩:=max_lt_iff.mp operators
-  exact ⟨o,a.selected,stem.le,by simpa only [dist_eq_norm] using row.le,
-    by simpa only [dist_eq_norm] using deriv.le⟩
+  have hrow : _root_.Dist.dist rawAt.2.1 (outputOrbitShape (a.room.val.shape (registeredValues i)) o.val) ≤ r := row.le
+  have hderiv : _root_.Dist.dist rawAt.2.2 (outputOrbitJet (a.room.val.jet (registeredDerivatives i)) o.val) ≤ r := deriv.le
+  exact ⟨o,a.selected,stem.le,clm_norm_sub_le_of_dist_le hrow,clm_norm_sub_le_of_dist_le hderiv⟩
 
 theorem registered_address_continuous {i:«ι»} {side:Bool} (a:book.Address i side)
     (rawAt:RegisteredJet) (row:Surjective rawAt.2.1)
@@ -244,8 +253,9 @@ theorem registered_address_continuous {i:«ι»} {side:Bool} (a:book.Address i s
   let T:=book.template i side a.room
   let cell:=T.cell a.center
   let take:=fun u:NativeMarkSource 96 (a.haarArity (registry:=book))=>
-    (rawAt,cell.sectionPoint rawAt+radius • u)
-  have cont:Continuous take:=continuous_const.prodMk (continuous_const.add (continuous_id.const_smul radius))
+    (rawAt,cell.sectionPoint rawAt+radius • (u : NativeMarkSource 96 cell.d))
+  have cont:Continuous take:=continuous_const.prodMk (continuous_const.add
+    ((continuous_id : Continuous (fun u : NativeMarkSource 96 cell.d => u)).const_smul radius))
   obtain ⟨_,_,regular,_,fits⟩:=a.gaussian_guard_domain book
   have active:=fits rawAt ⟨row,close⟩ radius scale
   exact (T.source a.center.val).chart.continuous.comp_continuousOn
@@ -312,7 +322,7 @@ theorem OriginalTerminalTemplates.addressed_radial_pair_price
   have input₂:=registered_address_membership b jet₂ close₂
   let chart₂:=((t₂.source b.center.val).chart.trans transport)
   have signed:=hessian jet₁ input₁
-  have charge:=native_registered_mixed_sheet_price μ ν K L₂ kc lc j₀ β₀ rows
+  have charge:=native_registered_mixed_sheet_price (C:=coeffC) (order:=power) μ ν K L₂ kc lc j₀ β₀ rows
     (by simpa only [Fintype.card_fin] using dim) u v hu hv chart₂ shift c₁ c₂ hp rp positive
     small hκ nn ha hb tested
   have quadraticCharge (Q:QuadraticForm ℝ (StrongDual ℝ Model))
