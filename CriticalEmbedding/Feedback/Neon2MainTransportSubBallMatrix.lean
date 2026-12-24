@@ -42,13 +42,16 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1200000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
 open Set Function Filter Module Manifold IsManifold MeasureTheory Metric Matrix Pointwise
-open GlobalEmbedding.Paper GlobalEmbedding.Offline
+open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators Classical ContDiff Topology NNReal ENNReal ComplexOrder
 
 namespace CriticalEmbedding.Feedback.Neon2MainTransportSubBall
@@ -60,7 +63,8 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Incidence.OldRows
 open CriticalEmbedding.Incidence.FundedInventory
-open CriticalEmbedding.Incidence.MasterGroup
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
+open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients
@@ -104,7 +108,15 @@ end GeometryAndAggregation
 
 section TraceAndSubBall
 
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+
 universe uM uL
+
+private theorem forall_of_equiv_apply {α β : Type*} (e : α ≃ β) {P : β → Prop}
+    (h : ∀ a : α, P (e a)) (b : β) : P b := by
+  have h1 := h (e.symm b)
+  rw [e.apply_symm_apply] at h1
+  exact h1
 
 private lemma heq_apply_eq' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} (hk : k₁ = k₂)
     {f₁ : α k₁ → β} {f₂ : α k₂ → β} (hf : HEq f₁ f₂)
@@ -259,7 +271,8 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, _⟩ := trace
   subst hnormal
-  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  revert j_r
+  refine forall_of_equiv_apply labels fun j_p => ?_
   obtain ⟨change, hch_mem, hch_eq⟩ := hReadings j_p
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hScaleLe : P_old.samplingRadius ≤ r / 2 := by rw [menu.radius]; exact menu.scale_le
