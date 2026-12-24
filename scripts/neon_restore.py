@@ -3,6 +3,7 @@
 This is an optional layer over the existing main cache. Lake remains the
 authority on every build. No action is taken on final, overlay or file jobs.
 """
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -53,19 +54,50 @@ def api(path):
         return json.load(response)
 
 
+def artifact_pages():
+    """Look past the short-lived build specs, tolerating a failed page."""
+    def page(n):
+        try:
+            return api(f"artifacts?per_page=100&page={n}")["artifacts"]
+        except Exception as exc:
+            print("NEON skip page", n, type(exc).__name__, flush=True)
+            return []
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        pages = list(pool.map(page, (1, 2, 3)))
+    # New uploads may shift a row onto another page between requests.
+    return list({a["id"]: a for rows in pages for a in rows}.values())
+
+
 def select(entries, keys):
-    ordered = sorted(entries, key=lambda a: a["id"], reverse=True)
-    for art in ordered:
+    # Rank hints only. The manifest must still match the full transitive key.
+    candidates = []
+    for art in entries:
         if art.get("expired") or not art["name"].startswith(PREFIX):
             continue
         prefix = art["name"][len(PREFIX):].split("-")
         if len(prefix) < 2 or not all(x.isdecimal() for x in prefix[:2]):
             continue
-        if len(prefix) > 2 and "all" not in prefix[2:] and not any(key[:10] in prefix[2:] for key in keys.values()):
-            continue
         if int(prefix[0]) != art["workflow_run"]["id"]:
             continue
-        yield art
+        hints = set(prefix[2:])
+        if "all" in hints:
+            hints.clear()
+        candidates.append((art, hints))
+
+    # restore() removes accepted keys from this dictionary between yields.
+    while candidates and keys:
+        wanted = {key[:10] for key in keys.values()}
+        ranked = []
+        for i, (art, hints) in enumerate(candidates):
+            matches = len(hints & wanted)
+            if hints and not matches:
+                continue
+            ranked.append((matches, art["id"], i))
+        if not ranked:
+            break
+        _, _, i = max(ranked)
+        yield candidates.pop(i)[0]
 
 
 def validate(bundle, wanted):
@@ -140,8 +172,9 @@ def restore(keys, target):
     wanted = {m:k for m,k in keys.items() if m != target}
     if not wanted:
         return
-    entries = api("artifacts?per_page=100")["artifacts"]
     limit = time.monotonic() + 90
+    entries = artifact_pages()
+    print("NEON indexed", len(entries), "artifacts", flush=True)
     attempts = used = downloaded = total = 0
     for art in select(entries, wanted):
         if not wanted or attempts >= 20 or used >= MAX_ARCHIVES or time.monotonic() >= limit:

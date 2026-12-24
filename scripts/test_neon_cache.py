@@ -163,6 +163,26 @@ class CacheTest(unittest.TestCase):
         self.assertEqual(list(r.select([dict(art, name=b.PREFIX+"17-1-all")],
                                        {PARENT:"ccccaaaaaa"}))[0]["id"], 71)
 
+    def test_history_dedup_and_page_failure(self):
+        def api(path):
+            n = int(path.split("page=")[-1])
+            if n == 2:
+                raise TimeoutError()
+            return {"artifacts": [{"id": 9}, {"id": n}]}
+        with patch.object(r, "api", api):
+            self.assertEqual(sorted(a["id"] for a in r.artifact_pages()), [1, 3, 9])
+
+    def test_prioritize_matching_dependencies_and_skip_repeats(self):
+        def art(n, hints):
+            return dict(id=n, name=b.PREFIX+str(n)+"-1-"+hints, workflow_run=dict(id=n))
+        entries = [art(20, "all"), art(19, "aaaaaaaaaa"),
+                   art(15, "bbbbbbbbbb-aaaaaaaaaa"), art(12, "cccccccccc")]
+        wanted = {PARENT: "a"*40, "B": "b"*40, "C": "c"*40}
+        iterator = r.select(entries, wanted)
+        self.assertEqual(next(iterator)["id"], 15)
+        del wanted[PARENT], wanted["B"]
+        self.assertEqual([a["id"] for a in iterator], [12, 20])
+
     def test_backup_restored_if_file_move_fails(self):
         raw = self.archive()
         dest = b.ROOT / (STEM+".olean")
