@@ -18,7 +18,10 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
+set_option maxRecDepth 8192
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -187,9 +190,10 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
   obtain ⟨U, hU, hPack⟩ := hStrata
   let law : ∀ j : Fin k, Measure (NativeMarkSource 96 (arity j + 1)) :=
     fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
-  haveI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
+  letI (j : Fin k) : BorelSpace (NativeMarkSource 96 (arity j + 1)) := nativeMark_borel _
+  letI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
   let μ : Measure (radialMomentAmbient arity) := Measure.pi law
-  haveI : μ.IsAddHaarMeasure := inferInstanceAs (Measure.pi law).IsAddHaarMeasure
+  haveI : (Measure.pi law).IsAddHaarMeasure := inferInstance
   let U_sub : Fin slots → Set (radialMomentBody arity) :=
     fun s => φ '' (U s ∩ {x : radialMomentBody arity | x.val ∈ interior (radialMomentBody arity)})
   have hPush (s : Fin slots) :=
