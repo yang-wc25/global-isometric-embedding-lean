@@ -267,7 +267,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_weak_material_quotes_all_stage
     (floor:book.TestedHaarFloor δ₁ 3 (r^2) physical) (coord:anchors.CoordinateMargin physical γ) :
     ∃ scalar>0,anchors.WeakMaterialQuoteFamily tol physical γ scalar := by
   classical
-  obtain ⟨readers,M₀,hM,value,_,orders,«λ»,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
+  obtain ⟨readers,M₀,hM,value,_,orders,lam,hlam,amp,hamp,gaussian,gaussianOrders⟩:=cash
   obtain ⟨K₀,hK₀,zero⟩:=readers 0
   obtain ⟨K₁,hK₁,one⟩:=readers 1
   obtain ⟨price,hp,jet₁⟩:=orders 1
@@ -309,8 +309,8 @@ theorem OriginalTerminalTemplates.Anchors.initial_weak_material_quotes_all_stage
     (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)) 1)
   have enoughSlow:1≤slow:=(le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨unit,law⟩:=pay 0 m₁ (fun _=>slow) (fun _=>enoughSlow)
-  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,«λ»,amp,jointFee,angularCap,unit,
-    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hλ,hamp,hjoint,hcap⟩,hγ,weak,floor,coord,value,jet₁,
+  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,lam,amp,jointFee,angularCap,unit,
+    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hlam,hamp,hjoint,hcap⟩,hγ,weak,floor,coord,value,jet₁,
     zero δ₁ le_rfl,one δ₁ le_rfl,reader (δ₁/2) (half_le_self δpos.le),?_,enough,margin,
     jets,gaussian,joint,angles,law⟩,rfl⟩
   exact fun trm i x hx t frame=>fast trm i x hx t names frame
@@ -392,7 +392,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_quotes
     (floor:book.TestedAngularHaarFloor δ₁ 3 (r^2) physical) (coord:anchors.CoordinateMargin physical γ) :
     ∃ scalar>0,anchors.FixedMomentQuoteFamily tol physical γ scalar := by
   classical
-  obtain ⟨readers,_,_,_,_,_,«λ»,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
+  obtain ⟨readers,_,_,_,_,_,lam,hlam,amp,hamp,gaussian,gaussianOrders⟩:=cash
   obtain ⟨M₀,hM,zeroAll⟩:=uniform 0
   have value:=book.whole_price_at_original_radius (zeroAll r ⟨hr.le,le_rfl⟩)
   have first:=book.tested_floor_at_original_radius hr floor
@@ -439,8 +439,8 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_quotes
     (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)) 1)
   have enoughSlow:1≤slow:=(le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨unit,law⟩:=pay 0 m₁ (fun _=>slow) (fun _=>enoughSlow)
-  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,«λ»,amp,jointFee,angularCap,unit,
-    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hλ,hamp,hjoint,hcap⟩,hγ,weak,first,coord,value,jet₁,
+  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,lam,amp,jointFee,angularCap,unit,
+    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hlam,hamp,hjoint,hcap⟩,hγ,weak,first,coord,value,jet₁,
     zero δ₁ le_rfl,one δ₁ le_rfl,reader (δ₁/2) (half_le_self δpos.le),?_,enough,margin,
     jets,gaussian,joint,angles,law⟩,rfl,floor,fun a ha=>⟨zeroAll a ha,oneAll a ha,highAll a ha⟩⟩
   exact fun trm i x hx t frame=>fast trm i x hx t names frame
@@ -758,9 +758,9 @@ theorem FiniteGaussianChartRooms.original_weak_gaussian_sampling_entrance
   obtain ⟨δ₁,hδ,small,A,paid⟩:=
     book.original_prepaid_gaussian_bounds hr charts href imm old regular order rawRadius κ jets
       total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,«λ»,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨M₀,hM₀,_,_,_,lam,hlam,amplitude,_,gaussian,_⟩:=paid.2
   obtain ⟨physical,hphys,first⟩:=book.tested_haar_floor_of_gaussian positive haar compact mass
-    small hr hλ (show 0<r^2 by positivity) gaussian
+    small hr hlam (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
   let tolerance:=min initial (δ₁/8)
   have early:tolerance≤ initial:=min_le_left _ _
@@ -829,9 +829,9 @@ theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
   obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
     book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
       total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,«λ»,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨M₀,hM₀,_,_,_,lam,hlam,amplitude,_,gaussian,_⟩:=paid.2
   obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
-    small hr hλ (show 0<r^2 by positivity) gaussian
+    small hr hlam (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
   let tolerance:=min initial (δ₁/8)
   have early:tolerance≤ initial:=min_le_left _ _
