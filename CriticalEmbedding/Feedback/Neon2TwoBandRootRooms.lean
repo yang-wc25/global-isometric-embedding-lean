@@ -522,10 +522,10 @@ theorem twoBand_root_assemble_partitions
           (∀ i : ↥E₀c.labels, (E₀c.equation R_shrunk i).domain ⊆ site.obs (own i.val)) ∧
           (∀ (T_unit : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
             (hSmooth : ∀ o : indices, ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T_unit.val)
-              (site.chart o).target) (order : ℕ) (i : ↥E₀c.labels) a,
-            (reachedGaussianPartition_withDemand R T_unit hSmooth d₀ hwide E₀c).admitsBand
-              (fun xm => originalSpatialSiteRoom_withDemand (R xm) T_unit (hSmooth (own xm)) d₀ (hwide xm))
-              order par site.exponent site.amplitude i a)) ∧
+              (site.chart o).target) (order : ℕ),
+            let R₂ := fun xm => originalSpatialSiteRoom_withDemand (R xm) T_unit (hSmooth (own xm)) d₀ (hwide xm)
+            let E₀₂ := reachedGaussianPartition_withDemand R T_unit hSmooth d₀ hwide E₀c
+            ∀ i a, E₀₂.admitsBand R₂ order par site.exponent site.amplitude i a)) ∧
       (∃ hw : 0 < t / 128, let w' : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
         ∀ xm : M, ∃ (m₂ : ℕ) (slots₂ : Fin m₂ ≃ Fin (R xm).packet.count),
         m₂ ≤ let_count ∧
@@ -621,8 +621,8 @@ theorem twoBand_root_assemble_partitions
     obtain ⟨E₀c, hKeptC, hBumpsC, hObsDomC⟩ :=
       exists_coarse_band1_partition R d₀ hd₀One hwide obsAt
     refine ⟨E₀c, hKeptC, hBumpsC, hObsDomC, ?_⟩
-    intro T_unit hSmooth order i aIdx
-    exact admitsBand_coarse_band1 R T_unit hSmooth par hSiteExp d₀ rfl hd₀One hwide E₀c hKeptC order i aIdx
+    intro T_unit hSmooth order
+    exact admitsBand_coarse_band1 R T_unit hSmooth par hSiteExp d₀ rfl hd₀One hwide E₀c hKeptC order
   · refine ⟨w.property, fun xm => ⟨size xm, slotsOf xm, number xm, hWinNorm xm, hWinMargin xm, hWinRawJet xm, hWinGaussJet xm⟩⟩
 
 end CriticalEmbedding.Feedback.Neon2TwoBandRootRooms

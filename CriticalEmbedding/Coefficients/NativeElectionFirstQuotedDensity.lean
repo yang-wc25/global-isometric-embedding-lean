@@ -70,7 +70,7 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 open CategoryTheory MeasureTheory NativeStress Metric
 open scoped Manifold MeasureTheory
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies
   Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
@@ -81,6 +81,28 @@ open GaussianPrimary
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+abbrev FirstQuotedSharedTargetSpec {n : ℕ} {L M : Type*} {H : L → Type*} {S : Type} [Fintype L]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {own : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {bodies : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {a : ℝ} {h : ℕ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h) site (own xm) tensor met (laws (own xm)) (bodies (own xm)) a xm)
+    (E₀ : ReachedGaussianPartition R) (stage J : ℕ) (par : PhysicalFeedbackParameters n stage)
+    (amp scalar : ℝ) (w : {s : ℝ // 0 < s}) (fee : ℕ → ℝ × ℝ) : Prop :=
+  ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
+  let G := E₀.gaussian R order
+  (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
+    WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
+    ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
+      (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+  ∀ p ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
+    ∀ d ∈ Icc (0 : ℝ) (Real.sqrt (amp ^ x)), ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
+    (1 / 2 : ℝ) ≤ ∑ k : Fin (p + 1), d ^ k.val * (target k.val).intensities R E₀ k.val scalar i z
+      ((G i).labels z a).1 ((G i).labels z a).2
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -346,16 +368,7 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
           let joint := (J.factorial : ℝ) * quote.jointFee * (1 + ((J : ℝ) + 1) *
             max (r * max quote.angularCap 1) (max (max anchors.stemBudget (max hostPrice hostPrice)) 2)) ^ J
           ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z joint) ∧
-        ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
-        let G := E₀.gaussian R order
-        (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-          WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
-          ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
-            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-        ∀ p ≤ J, ∀ x : ℝ, (x = blockExponent 0 ∨ x = blockExponent 0 + 2 * par.β) →
-          ∀ d ∈ Icc (0 : ℝ) (Real.sqrt (state.amplitude ^ x)), ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-          (1 / 2 : ℝ) ≤ ∑ k : Fin (p + 1), d ^ k.val * (target k.val).intensities R E₀ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2 := by
+        FirstQuotedSharedTargetSpec R E₀ 0 J par state.amplitude scalar w fee := by
   intro J fee field regular starts request geoCap sourceCap normals run
   let hostPrice := max 1 (tol + quote.Kfast + quote.η)
   let host := max (max anchors.stemBudget (max hostPrice hostPrice)) 2
@@ -513,7 +526,7 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
     nlinarith only [offset, price]
   · intro v
     refine ⟨fun x => ⟨cut x, damping x, massBounds x, jointPaid x⟩, ?_⟩
-    intro order target G
+    intro order
     have source := (exists_physicalMixedSite_demand_forcingJet_bound (κ := ℕ ⊕ ℕ)
       atlas (Checks.outputGrade (blockExponent 0)) J).choose_spec.2
       geometry centers terminalWidth small (blocks.block 0) grade g Fout smoothFout αt slopePos slopeOne
@@ -604,16 +617,7 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_run (charts : 
           let joint := (J.factorial : ℝ) * quote.jointFee * (1 + ((J : ℝ) + 1) *
             max (r * max quote.angularCap 1) (max (max anchors.stemBudget (max hostPrice hostPrice)) 2)) ^ J
           ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z joint) ∧
-        ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
-        let G := E₀.gaussian R order
-        (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-          WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
-          ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
-            (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-        ∀ p ≤ J, ∀ x : ℝ, (x = blockExponent 0 ∨ x = blockExponent 0 + 2 * par.β) →
-          ∀ d ∈ Icc (0 : ℝ) (Real.sqrt (state.amplitude ^ x)), ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-          (1 / 2 : ℝ) ≤ ∑ k : Fin (p + 1), d ^ k.val * (target k.val).intensities R E₀ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2 := by
+        FirstQuotedSharedTargetSpec R E₀ 0 J par state.amplitude scalar w fee := by
   let J := quarticFeedbackBase m₁ (nativeGridFeedbackDepth n 0) (0 : Fin 2).castSucc + 3
   have orderPaid : max 1 (J + 513) + 1 ≤ quarticFeedbackOrder m₁ (nativeGridFeedbackDepth n 0) := by
     obtain ⟨a, b⟩ := native_quartic_moment_orders n 0 m₁
