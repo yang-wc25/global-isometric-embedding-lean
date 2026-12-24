@@ -487,7 +487,9 @@ theorem ActualNormalBox.haar_column_with_field
   apply integral_congr_ae
   exact ae_of_all _ fun t => by
     have same := G.unitColumn_same (site (t.val,z)) 1 1
-    simpa only [one_mul,one_smul,mul_one,smul_eq_mul] using! same
+    refine (congrArg (fun mark₀ => N.primaryIntegrand z mark₀) (shader.realizes z hz t)).trans ?_
+    simp only [one_mul,one_smul,mul_one,smul_eq_mul] at same
+    exact same
 
 theorem ActualNormalBox.haar_column
     (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
