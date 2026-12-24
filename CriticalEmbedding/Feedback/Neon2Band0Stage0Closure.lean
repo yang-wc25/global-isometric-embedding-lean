@@ -72,8 +72,21 @@ open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Coefficients.NativeStress
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
+
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
@@ -122,12 +135,12 @@ private abbrev band0Marks {n : ℕ} {M : Type u}
     (weak : Fin 4 → M → ReferenceAmbient n)
     (fields : ReferencePulseFields (f := refF) weight weak)
     {hpos : 0 < n} («D» : NativeInventory 𝓘(ℝ, E n) M n hpos)
-    (C : Matrix (Fin (Incidence.FundedInventory.count n))
-      (Fin (Incidence.FundedInventory.colors n)) ℝ)
-    (ρ sf : Incidence.OldRows.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
-    (d ds : Incidence.FundedInventory.RetainedSite n («D».beforePulse + 1) → M → ℝ)
-    (code : Fin ((«D».beforePulse + 1) * Incidence.FundedInventory.colors n) → ℝ)
-    (z : NativeInteger n hpos (fun _ => 0)) (mM : Incidence.MasterGroup.MasterChoices n)
+    (C : Matrix (Fin (CriticalEmbedding.Incidence.FundedGraph.count n))
+      (Fin (CriticalEmbedding.Incidence.FundedGraph.colors n)) ℝ)
+    (ρ sf : CriticalEmbedding.Incidence.FundedGraph.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (d ds : CriticalEmbedding.Coefficients.RetainedSite n («D».beforePulse + 1) → M → ℝ)
+    (code : Fin ((«D».beforePulse + 1) * CriticalEmbedding.Incidence.FundedGraph.colors n) → ℝ)
+    (z : NativeInteger n hpos (fun _ => 0)) (mM : CriticalEmbedding.Coefficients.DenseRewrittenFunding.MasterChoices n)
     (ε : ℝ) (rawF : «D».Inputs → M → ℝ)
     (B' : M × ℝ → FourColumnFamily n (ReferenceAmbient n))
     (q : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
@@ -163,16 +176,16 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
     {weak : Fin 4 → M → ReferenceAmbient n}
     {fields : ReferencePulseFields (f := refF) weight weak}
     {hpos : 0 < n} {«D» : NativeInventory 𝓘(ℝ, E n) M n hpos}
-    {C : Matrix (Fin (Incidence.FundedInventory.count n))
-      (Fin (Incidence.FundedInventory.colors n)) ℝ}
-    {ρ sf : Incidence.OldRows.OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : Incidence.FundedInventory.RetainedSite n («D».beforePulse + 1) → M → ℝ}
-    {code : Fin ((«D».beforePulse + 1) * Incidence.FundedInventory.colors n) → ℝ}
-    {z : NativeInteger n hpos (fun _ => 0)} {mM : Incidence.MasterGroup.MasterChoices n}
+    {C : Matrix (Fin (CriticalEmbedding.Incidence.FundedGraph.count n))
+      (Fin (CriticalEmbedding.Incidence.FundedGraph.colors n)) ℝ}
+    {ρ sf : CriticalEmbedding.Incidence.FundedGraph.OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
+    {d ds : CriticalEmbedding.Coefficients.RetainedSite n («D».beforePulse + 1) → M → ℝ}
+    {code : Fin ((«D».beforePulse + 1) * CriticalEmbedding.Incidence.FundedGraph.colors n) → ℝ}
+    {z : NativeInteger n hpos (fun _ => 0)} {mM : CriticalEmbedding.Coefficients.DenseRewrittenFunding.MasterChoices n}
     {ε : ℝ} {rawF : «D».Inputs → M → ℝ}
     {B' : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
     {live : NativePhysicalSprayAt «D» rawF z mM ρ sf θ d ds ε (1 : ℝ) C code (f := refF)
-      (materialPulseInterval 4).2.1.le (fun (_ : Incidence.OldRows.OldLine n) (_ : M × ℝ) => (1 : ℝ)) B'}
+      (materialPulseInterval 4).2.1.le (fun (_ : CriticalEmbedding.Incidence.FundedGraph.OldLine n) (_ : M × ℝ) => (1 : ℝ)) B'}
     {q : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {basis₀ eb : Module.Basis (Fin n) ℝ (E n)}
@@ -432,17 +445,27 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
   let meanSourceR : ℝ≥0 := ((physicalMaterialOverlap (n := n) M «ι» : ℝ) *
     (normalMeanChartPrice site Jₘ : ℝ) * (∑ j : Fin (p + 1), meanFee j)).toNNReal
   -- 3. Invoke `charged_grid_priced_primary_receivers_calibrated` on Band 0 (`x = blockExponent stage`).
-  obtain ⟨hActEq, hReceivers⟩ :=
+  have hRecPair :=
     E₀.charged_grid_priced_primary_receivers_calibrated (codim₁ := codim₁) R dual normal
       stage m order p J sheets slots scalar rates costs dimension exponent
       meanSourceR meanPosition meanVelocity quote.«λ» valueFee hLamPos massNN massNN fees
       w hBumps site.smallScale (fun i => hCount i.val) (fun i => (hRoomsAt i.val).1)
       (fun i => (hRoomsAt i.val).2.1) (fun i => (hRoomsAt i.val).2.2.1.1)
       (fun i a => (hRoomsAt i.val).2.2.1.2) (fun i a j hj => (hJets j (hj.trans hpLeJ) i).2 a)
+  have hActEq := hRecPair.1
+  have hReceivers := hRecPair.2
   have hAtomCount : ∀ i l, (atoms i l).count ≤ slots := fun _ _ => le_rfl
-  obtain ⟨src, cover, hCntEq, hLossEq, hLossLe, hLayout, hVel⟩ :=
+  have hRecEx :=
     hReceivers (blockExponent stage) band₀ hd₀LeW (hAdmits (blockExponent stage) band₀)
       step₀ hstep₀ atoms hAtomCount other later
+  let src := hRecEx.choose
+  let cover := hRecEx.choose_spec.choose
+  have hRecSpec := hRecEx.choose_spec.choose_spec
+  have hCntEq := hRecSpec.1
+  have hLossEq := hRecSpec.2.1
+  have hLossLe := hRecSpec.2.2.1
+  have hLayout := hRecSpec.2.2.2.1
+  have hVel := hRecSpec.2.2.2.2
   -- 4. Package calibrated `raw` and verify its exact loss invariants.
   let H₀ := quarticFeedbackOrder m depth
   let massR : ℝ≥0 := ⟨Real.sqrt massNN, Real.sqrt_nonneg _⟩
@@ -512,15 +535,15 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
     intro j i
     rw [(R i.val).tensor_eq]
     exact le_max_right 0 _
-  obtain ⟨hSources⟩ :=
-    triangle_normal_sources_of_material_prices_at_scale (q := codim₁) E₀ dual normal phase wave
+  let hSources := Classical.choice
+    (triangle_normal_sources_of_material_prices_at_scale (q := codim₁) E₀ dual normal phase wave
       stage m order p (J + 513) sheets scalar rates raw w hBumps site.smallScale
       (fun i => hCount i.val) (fun i => (hRoomsAt i.val).1) quote.«λ» valueFee bank.productMassFee
       jointFee hLamPos hMassOne (fun i => (hRoomsAt i.val).2.1) (fun i => (hRoomsAt i.val).2.2.1.1)
       (fun i a => (hRoomsAt i.val).2.2.1.2) rowCost 2 invFee hInvNN targetFee densityFee meanFee
       (fun j => abs_nonneg _) hMeanFeeNN (d₀ : ℝ) d₀.property.le
       hd₀LeW hd₀One le_rfl hδLeOne hRawMean0Loss hRows hFrames hInverses hTargets hDensities
-      hGaussV hCharge hRawMean0Bought
+      hGaussV hCharge hRawMean0Bought)
   -- 6. Build concrete Band-0 `mean₀ : MaterialGridMeanData ... raw U₀ U₀ U₀ 0` with explicit `.value`.
   have hAssembled : (finiteNormalMean Finset.univ means₀).field =
       (E₀.triangleMean R order p scalar d₀).field := by
