@@ -113,21 +113,13 @@ attribute [local instance 2400] bridgeStressReaderNorm
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
 
-section SingleBandAdapter
-
-variable {n q : ℕ} {M : Type uM} {L : Type uL} {J_grid : Type*} {S_grid F_sp : Type}
-  [TopologicalSpace M] [T2Space M] [CompactSpace M]
-  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-  [Fintype L] [decL : DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
-  [NormedAddCommGroup S_grid] [InnerProductSpace ℝ S_grid] [FiniteDimensional ℝ S_grid]
-  [NormedAddCommGroup F_sp] [NormedSpace ℝ F_sp]
-
-local notation "X" => E n
-local notation "Weight" => MixedPhysicalWeight Reg n M
-
 /-- Shared finite layout type of one band's `(room, chargedGridIndex, slot)` grid. -/
 abbrev singleBandLayout
-    (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare X)
+    {n : ℕ} {M : Type uM} {L : Type uL}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L]
+    (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
     (site : MixedPhysicalSite Reg L n M)
     {own : M → L} {a_scale : ℝ} {Hh : L → Type*}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
@@ -139,6 +131,18 @@ abbrev singleBandLayout
       (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R)
     (r_step : Pos) (slots : ℕ) :=
   Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots
+
+section SingleBandAdapter
+
+variable {n q : ℕ} {M : Type uM} {L : Type uL} {J_grid : Type*} {S_grid F_sp : Type}
+  [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+  [Fintype L] [decL : DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
+  [NormedAddCommGroup S_grid] [InnerProductSpace ℝ S_grid] [FiniteDimensional ℝ S_grid]
+  [NormedAddCommGroup F_sp] [NormedSpace ℝ F_sp]
+
+local notation "X" => E n
+local notation "Weight" => MixedPhysicalWeight Reg n M
 
 /-- **Single-Band Elected-Rule Transport Runner**:
 Runs `execute_transport_band_on_partition` on ONE reached partition `E₀` (`Band 0` with `tag = Sum.inl`
