@@ -1,8 +1,6 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredNormalCover
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
-import CriticalEmbedding.Coefficients.NativeMeasuredHaarField
 
-/-! Addressed Haar rooms, their joint readings and the materialization of the paid room. -/
+/-! Modular slice `NativeMeasuredHaarTraceCore` extracted from `NativeMeasuredTraceHaarRoom.lean`. -/
 
 noncomputable section
 
@@ -66,14 +64,6 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
-private theorem clm_norm_sub_le_of_dist_le
-    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
-    ‖x - y‖ ≤ a := by
-  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
-  exact hd.symm ▸ hxy
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
@@ -132,14 +122,11 @@ variable (doors : ∀ j ≤ «D».beforePulse, ProjectionDoor (n := n)
     (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) (j + 1)).F)
 
 variable (rawSmooth : ∀ i, ContMDiff 𝓘(ℝ, CriticalEmbedding.E n) 𝓘(ℝ, ℝ) ∞ (raw i))
-  (core : RetainedSite n («D».beforePulse + 1) → Set M)
-  (copies : ClosedCopyPrograms «D».name core d ds)
   (terminalWidth : Installation.FiniteInstallationFamily.Scale)
 
 variable {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
-variable (J : ℕ) (charge fund cap τ : ℝ)
 
 private local instance normalComplete (x : M) : CompleteSpace (normalSpace (I := 𝓘(ℝ, CriticalEmbedding.E n)) f x) :=
   FiniteDimensional.complete ℝ _
@@ -154,25 +141,12 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Nrm" => normalSpace (I := IM) f
-local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] Amb)) → ℝ)
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ))
 local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
 local notation "member₄" => (fun (i : Fin 4) (x : M) _ => fields.2.2.2.1 i x)
 local notation "physicalHeight" => inventoryHeight «D» height
 local notation "bCount" => «D».beforePulse
-local notation "Target" => CriticalEmbedding.E (criticalDim n)
-
-section OriginalFrozenTarget
-
-section OriginalReferenceSampling
-
-open Module CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 MeasureTheory.Measure
-open scoped Matrix.Norms.Elementwise ENNReal
-
-local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
-local notation "ObsOut" => CriticalEmbedding.E qFrame
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
 local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
@@ -191,14 +165,11 @@ local notation "actualAngularKernel" e:arg x:arg =>
           (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
             place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1) doors bCount) pulseWidth x)
 
-section MeasuredNormalMean
-
-open _root_.CriticalEmbedding.Endpoint
-
 section FundedMeanColumns
 
+open Module CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 MeasureTheory.Measure
 open _root_.CriticalEmbedding.Endpoint GaussianPrimary GlobalEmbedding.Offline GlobalEmbedding.Upgrade Correction.Phase1
-open scoped NNReal ENNReal
+open scoped Matrix.Norms.Elementwise NNReal ENNReal
 
 variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
@@ -206,17 +177,13 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
   (chart : «ι»→M) (i : «ι»)
   {Fₙ : M → CriticalEmbedding.E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {scaleₙ : ℝ}
   (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
-local notation "pencilShellAt" idx:arg =>
-  nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
-    (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
-local notation "pencilShell" => pencilShellAt i
 
 variable (laws : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
   (bodies : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
 
 section TraceHaarRoom
 
-variable {names j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
+variable {j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
   (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r)
   {y:CriticalEmbedding.E n} {x:M} (hx:x∈(extChartAt 𝓘(ℝ, CriticalEmbedding.E n) (chart i)).source)
@@ -344,11 +311,12 @@ theorem OriginalTerminalTemplates.material_haar_room_of_addresses
       arity:=fun j=>arityOf (a j),mark:=fun j=>markOf (a j),
       graph:=graph,coordinates:=coords,window:=W,openWindow:=openW,atCenter:=yc,
       basis:=eb,samplingRadius:=r,radius_pos:=(book.template i true (addr v₀).room).positive,
-      original:=fun j=>{anchor:=(field j).anchor,frequency:=(field j).frequency,
-        angular:=(field j).angular,offset:=(field j).offset,
-        offsetSmooth:=(field j).offsetSmooth.mono (into j),
-        inside:=fun z hz t=>(field j).inside z (into j hz) t,
-        realizes:=fun z hz t=>(field j).realizes z (into j hz) t},
+      original:=fun j =>
+        { anchor:=(field j).anchor, frequency:=(field j).frequency,
+          angular:=(field j).angular, offset:=(field j).offset,
+          offsetSmooth:=(field j).offsetSmooth.mono (into j),
+          inside:=fun z hz t => (field j).inside z (into j hz) t,
+          realizes:=fun z hz t => (field j).realizes z (into j hz) t },
       inGraph:=fun _ h=>h.1.2,inDomain:=fun _ h=>graphInside h.1.2,mass:=fun j=>(paid j).1,
       integrable:=fun z hz j=>((paid j).2.2.2 z (into j hz)).1,
       regular:=fun j=>(paid j).2.2.1.mono (into j) }
@@ -360,11 +328,11 @@ theorem OriginalTerminalTemplates.material_haar_room_of_addresses
     exact ⟨j,by simpa only [d₁,found] using «near»⟩
   refine ⟨P,fun _ h=>h.1.1,same.mono (fun _ h=>h.1.1),?_,?_⟩
   · apply physical_menu_signed_of_unit_stresses (P.menu y P.atCenter) j₀ g x hx
-    intro w null unit
+    intro w null _ unit
     obtain ⟨j,hj⟩ := find w null unit
     refine ⟨j,?_⟩
-    rw [P.menu_column y P.atCenter]
-    simpa using (((paid j).2.2.2 y (into j yc)).2 w hj).2
+    rw [P.menu_column y P.atCenter, MaterialHaarRoom.sheetLaw]
+    simpa using! (((paid j).2.2.2 y (into j yc)).2 w hj).2
   · exact ⟨{ address:=a,direction:=fun j=>(index j).val.val,size:=d₁,
              null:=fun j=>(index j).val.property.1,unit:=fun j=>units (index j).val,
              physical:=fun j=>physical (index j).val,box:=fun j=>box (index j).val,
@@ -447,140 +415,6 @@ theorem OriginalTerminalTemplates.HaarTrace.coordinate_bound
     (P.inGraph hz) (trace.inclusion_bound z hz)
 
 end TraceHaarRoom
-
-/-- Fix the positive half of the two signed menus already paid at this
-material point. Reindex its actual finite set, restrict its original
-Haar laws, and put all columns in one graph of the reached full row. -/
-theorem FullNormalMeanPaymentAt.material_haar_room_at_radius
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (d₀ : ℝ) (hd₀ : 0<d₀) (x : M) (hx : x∈(extChartAt IM (chart i)).source)
-    (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanPaymentAt (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand d₀) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      P.samplingRadius=r ∧ P.window⊆Metric.ball y d₀ ∧ EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  classical
-  let S := {v : Vg | v∈(N.row y).ker ∧ nominalChartEnergy basis₀ (chart i) j₀ g (point y,v)=1}
-  obtain ⟨inside,same,_,signs⟩ := paid
-  obtain ⟨indices,size,boxes,covered⟩ := signs true
-  have center : y∈Metric.closedBall y d₀ := Metric.mem_closedBall_self hd₀.le
-  have atN := inside center
-  obtain ⟨nullity,v,member,unit⟩ := actual_full_row_unit_stress basis₀ «D» j₀ g x hx names (N.row y) (N.onto y atN)
-  have readUnit (w : Vg) : nominalChartEnergy basis₀ (chart i) j₀ g (point y,w)=
-      stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm w) ((originalChartTensorEquiv j₀ hx).symm w) := by
-    rw [atPoint,nominalChartEnergy_original basis₀ (chart i) j₀ g x hx]
-  obtain ⟨v₀,inSet,_,_⟩ := covered y center v member ((readUnit v).trans unit)
-  let J := {u : S // u∈indices}
-  letI : Fintype J := Fintype.ofFinset indices (fun _ => Iff.rfl)
-  letI : Nonempty J := ⟨⟨v₀,inSet⟩⟩
-  let count := Fintype.card J
-  let index : Fin count ≃ J := (Fintype.equivFin J).symm
-  have positiveCount : 0<count := Fintype.card_pos
-  let rad := fun j : Fin count => size (index j).val
-  have each (j : Fin count) :
-      0<rad j ∧ ∃ l : pencilShell,∃ k : ℕ,∃ mark : Model→bodies i l k→MeanAngularMark n,
-        let ν := compactMaterialHaar (bodies i l k) (laws i l k)
-        0<ν univ ∧ Nonempty (MaterialHaarField N eb k (bodies i l k) (Metric.ball y (rad j)) r mark) ∧ ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) (Metric.ball y (rad j)) ∧
-        ∀ z∈Metric.ball y (rad j),
-          Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-          ∀ w∈Metric.ball (index j).val.val (rad j),
-            (∀ t,0<(1:ℝ)*N.primaryIntegrand z (mark z t) w) ∧ 0<(1:ℝ)*N.primaryColumn z ν (mark z) w := by
-    exact ActualNormalBox.haar_column_with_field (names:=names) (atlas:=atlas) (g:=g) (fields:=fields)
-      (spray:=spray) j₀ basis₀ met eb chart i (laws i) (bodies i) N metricPos stressEq isHaar
-      compact mass r 1 y (index j).val.val (rad j) (boxes (index j).val (index j).property)
-  have hp (j : Fin count) := (each j).1
-  choose sheet arity mark col using fun j => (each j).2
-  let field := fun j => (col j).2.1.some
-  have posR : 0<r := by
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,posR,_⟩ := boxes v₀ inSet
-    exact posR
-  obtain ⟨graph,graphInside⟩ := PrimaryGaussianTransport.exists_native_kernel_graph N y atN
-  let coords : (N.row y).ker≃L[ℝ]CriticalEmbedding.E n := by
-    let e := (stdOrthonormalBasis ℝ (N.row y).ker).repr.toContinuousLinearEquiv
-    exact (congrArg (fun k => (N.row y).ker≃L[ℝ]CriticalEmbedding.E k) nullity).mp e
-  let W := (Metric.ball y d₀ ∩ graph.domain) ∩ ⋂ j : Fin count,Metric.ball y (rad j)
-  have openW : IsOpen W :=
-    (Metric.isOpen_ball.inter graph.isOpen_domain).inter (isOpen_iInter_of_finite fun _ => Metric.isOpen_ball)
-  have yc : y∈W := ⟨⟨Metric.mem_ball_self hd₀,graph.center_mem⟩,mem_iInter.mpr fun j => Metric.mem_ball_self (hp j)⟩
-  have into (j : Fin count) : W⊆Metric.ball y (rad j) := fun _ hz => mem_iInter.mp hz.2 j
-  let P : MaterialHaarRoom (laws i) (bodies i) N y :=
-    { count:=count, positiveCount:=positiveCount, sheet:=sheet, arity:=arity, mark:=mark,
-      graph:=graph, coordinates:=coords, window:=W, openWindow:=openW, atCenter:=yc,
-      basis:=eb, samplingRadius:=r, radius_pos:=posR,
-      original:=fun j => { anchor:=(field j).anchor, frequency:=(field j).frequency,
-        angular:=(field j).angular, offset:=(field j).offset,
-        offsetSmooth:=(field j).offsetSmooth.mono (into j),
-        inside:=fun z hz t => (field j).inside z (into j hz) t,
-        realizes:=fun z hz t => (field j).realizes z (into j hz) t },
-      inGraph:=fun _ h => h.1.2, inDomain:=fun _ h => graphInside h.1.2, mass:=fun j => (col j).1,
-      integrable:=fun z hz j => ((col j).2.2.2 z (into j hz)).1, regular:=fun j => (col j).2.2.1.mono (into j) }
-  refine ⟨P,rfl,fun _ hz => hz.1.1,fun z hz => same (Metric.ball_subset_closedBall hz.1.1),?_⟩
-  apply physical_menu_signed_of_unit_stresses (P.menu y P.atCenter) j₀ g x hx
-  intro w ker uw
-  obtain ⟨u,iu,yu,wu⟩ := covered y center w ker ((readUnit w).trans uw)
-  let j := index.symm ⟨u,iu⟩
-  have found : (index j).val=u := congrArg Subtype.val (index.apply_symm_apply ⟨u,iu⟩)
-  have «near» : w∈Metric.ball (index j).val.val (rad j) := by simpa only [rad,found] using wu
-  have sign := (((col j).2.2.2 y (into j yc)).2 w «near»).2
-  refine ⟨j,?_⟩
-  rw [P.menu_column y P.atCenter]
-  simpa only [one_mul] using sign
-
-theorem FullNormalMeanPaymentAt.material_haar_room
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (d₀ : ℝ) (hd₀ : 0<d₀) (x : M) (hx : x∈(extChartAt IM (chart i)).source)
-    (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanPaymentAt (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand d₀) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      P.window⊆Metric.ball y d₀ ∧ EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  obtain ⟨P,_,sub,same,signed⟩ := FullNormalMeanPaymentAt.material_haar_room_at_radius
-    (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart i
-    N laws bodies metricPos stressEq isHaar compact mass r y point demand d₀ hd₀ x hx atPoint paid
-  exact ⟨P,sub,same,signed⟩
-
-/-- The unreduced local payment chooses its radius here; the point, kernel,
-charged cells and Haar supports coincide with those in the one-radius case. -/
-theorem FullNormalMeanLocalPayment.material_haar_room_at_radius
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (x : M) (hx : x∈(extChartAt IM (chart i)).source) (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanLocalPayment (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      P.samplingRadius=r ∧ EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  obtain ⟨d₀,pos,localPay⟩ := paid
-  obtain ⟨P,rad,_,same,sign⟩ := FullNormalMeanPaymentAt.material_haar_room_at_radius (names:=names)
-    (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart i
-    N laws bodies metricPos stressEq isHaar compact mass r y point demand d₀ pos x hx atPoint localPay
-  exact ⟨P,rad,same,sign⟩
-
-theorem FullNormalMeanLocalPayment.material_haar_room
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (x : M) (hx : x∈(extChartAt IM (chart i)).source) (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanLocalPayment (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  obtain ⟨P,_,same,signed⟩ := FullNormalMeanLocalPayment.material_haar_room_at_radius
-    (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart i
-    N laws bodies metricPos stressEq isHaar compact mass r y point demand x hx atPoint paid
-  exact ⟨P,same,signed⟩
-
 end FundedMeanColumns
-end MeasuredNormalMean
-end OriginalReferenceSampling
-end OriginalFrozenTarget
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

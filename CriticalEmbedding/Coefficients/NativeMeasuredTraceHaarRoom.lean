@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarMassFloor
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarRoomPayments
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarRegisteredPair
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarTraceRooms
@@ -217,7 +219,7 @@ variable (laws : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» 
 
 section IndexedHaarPrices
 
-variable {names j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
+variable {j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
   (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r)
 
@@ -362,65 +364,6 @@ theorem OriginalTerminalTemplates.original_whole_haar_bounds (hr:0<r)
 local notation "HaarStem" => (HeldChartMark Model (n/20) × Vg) × (ObsOut→L[ℝ]ObsOut)
 local notation "HaarParameter" => (HaarStem × ((Vg→L[ℝ]ObsOut) ×
   (Model→L[ℝ]Vg→L[ℝ]ObsOut))) × (ObsOut→L[ℝ]Target)
-
-/-- The physical angular displacement may shrink with the installed amplitude.
-The radius of the signed stress neighborhood is the original positive `r`. -/
-theorem angular_sampling_scale_mem {r h exponent:ℝ}
-    (radius:0<r) (positive:0<h) (one:h≤1) (nonneg:0≤exponent) :
-    r*h^exponent∈Ioc 0 r :=
-  ⟨mul_pos radius (Real.rpow_pos_of_pos positive _),
-    by simpa only [mul_one] using mul_le_mul_of_nonneg_left
-      (Real.rpow_le_one positive.le one nonneg) radius.le⟩
-
-theorem gaussian_form_mass_floor (dim:ℕ) (λ amp:ℝ) (hλ:0<λ) :
-    ∃ m>0,∀ H:CriticalEmbedding.E dim→L[ℝ] CriticalEmbedding.E dim→L[ℝ]ℝ,
-      ‖H‖≤amp → (∀ v,λ*‖v‖^2≤H v v) → m≤nativeGaussianMass H := by
-  let X:=CriticalEmbedding.E dim
-  let Form:=X→L[ℝ]X→L[ℝ]ℝ
-  let K:Set Form:=Metric.closedBall 0 amp∩⋂ v:X,{H:Form | λ*‖v‖^2≤H v v}
-  have closed:IsClosed (⋂ v:X,{H:Form | λ*‖v‖^2≤H v v}):=by
-    apply isClosed_iInter
-    intro v
-    exact isClosed_le continuous_const (by fun_prop)
-  have compact:IsCompact K:=(isCompact_closedBall (0:Form) amp).inter_right closed
-  letI:CompactSpace K:=isCompact_iff_compactSpace.mp compact
-  letI:MeasurableSpace K:=borel K
-  letI:BorelSpace K:=⟨rfl⟩
-  have pd (H:K) (v:X) (nz:v≠0):0<H.val v v:=
-    (mul_pos hλ (pow_pos (norm_pos_iff.mpr nz) 2)).trans_le (mem_iInter.mp H.property.2 v)
-  have regular:=nativeGaussianMass_continuous (fun H:K=>H.val) continuous_subtype_val pd
-  obtain ⟨m,hm,lower⟩:=isCompact_univ.exists_forall_le' regular.continuousOn (a:=0)
-    (fun H _=>nativeGaussianMass_pos H.val (pd H))
-  refine ⟨m,hm,?_⟩
-  intro H norm pos
-  exact lower (⟨H,by
-    refine ⟨?_,mem_iInter.mpr pos⟩
-    simpa only [Metric.mem_closedBall,dist_zero_right] using norm⟩:K) (mem_univ _)
-
-/-- Every angular law in this minimum is the law of an original finite
-cell center. A live material mark can vary without changing that law. -/
-theorem OriginalTerminalTemplates.haar_mass_floor
-    (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
-    (mass:∀ i l k,0<laws i l k (bodies i l k)) :
-    ∃ m>0,∀ i side (a:book.Address i side),
-      let l:=a.haarSheet (registry:=book)
-      let k:=a.haarArity (registry:=book)
-      m≤(compactMaterialHaar (bodies i l k) (laws i l k)).real univ := by
-  classical
-  let I:=Σ i:«ι»,Σ side:Bool,Σ room:book.rooms i side,(book.template i side room).centers
-  let shell (j:I):pencilShellAt j.1:=
-    ⟨j.2.2.2.val.val.1,j.2.2.1.val.subset j.2.2.2.val.property.1⟩
-  let arity (j:I):=((book.template j.1 j.2.1 j.2.2.1).cell j.2.2.2).d
-  let μ (j:I):=laws j.1 (shell j) (arity j)
-  let L (j:I):=bodies j.1 (shell j) (arity j)
-  let size (j:I):=(compactMaterialHaar (L j) (μ j)).real univ
-  have pos (j:I):0<size j:=by
-    letI:(μ j).IsAddHaarMeasure:=haar _ _ _
-    letI:IsFiniteMeasure (compactMaterialHaar (L j) (μ j)) := (compactMaterialHaar_spec _ _ (compact _ _ _)).1
-    exact ENNReal.toReal_pos (original_body_mass (μ j) (L j) (compact _ _ _) (mass _ _ _)).ne'
-      (measure_ne_top _ _)
-  obtain ⟨m,hm,lower⟩:=positive_floor_on_finset size pos Finset.univ
-  exact ⟨m,hm,fun i side a=>lower ⟨i,side,a.room,a.center⟩ (Finset.mem_univ _)⟩
 
 /-- A common physical lower bound follows from the center test on the two
 true ground vectors, the bounded positive imaginary Hessian, and the original
@@ -707,7 +650,7 @@ end IndexedHaarPrices
 
 section TraceHaarRoom
 
-variable {names j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
+variable {j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
   (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r)
   {y:CriticalEmbedding.E n} {x:M} (hx:x∈(extChartAt 𝓘(ℝ, CriticalEmbedding.E n) (chart i)).source)
