@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeElectionAnchorPrices
-import CriticalEmbedding.Coefficients.NativeElectionInitialDensity
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredMomentBounds
 
 /-! Assemble the quoted densities using the registered sheet bounds from NativeElectionAnchorPrices. -/
 
