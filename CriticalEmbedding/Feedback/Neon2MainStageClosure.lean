@@ -53,10 +53,12 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
-set_option maxHeartbeats 1600000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -102,6 +104,8 @@ open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 open CriticalEmbedding.Feedback.Neon2MainStageOrders
 open CriticalEmbedding.Feedback.Neon2MainBandSetup
 open CriticalEmbedding.Feedback.Neon2MainTwoBandAssembly
+
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
