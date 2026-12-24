@@ -1,7 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2FirstArrayBudget
-import CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
-import CriticalEmbedding.Feedback.Neon2TwoScaleFourthAssembly
-import CriticalEmbedding.Feedback.Neon2CoarseFourthJet
+import CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourthBridge
 
 /-!
 # Arbitrary-Order Room Geometry, First-Array Row/Frame Jets, and Template/Gaussian Jets
@@ -45,7 +42,6 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -66,9 +62,11 @@ open CriticalEmbedding.Installation.FirstJetClass
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
 open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 open CriticalEmbedding.Feedback.Neon2Band0Stage0Closure
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
+open CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth
 
 universe u v
 
@@ -310,6 +308,80 @@ end Band1Geometry
 /-! ## Section 2: First-Array-Only Arbitrary-Order Row & Frame Jet Bounds -/
 
 section FirstArrayHighOrderRowFrame
+
+/-- High-order first-array table without requiring `chartComparisonDemand` at order `N`. -/
+def FirstArrayOrderAt {n : ℕ} {M «ι» : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
+    (A : BufferedScalarAtlas «ι» n M) (c : «ι» → E n) (s : {r : ℝ // 0 < r})
+    (B : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
+    (F : M → E (criticalDim n)) (μ L α ρ : ℝ) (r N : ℕ)
+    (p : PhysicalIterationState (n := n) (M := M)) : Prop :=
+  let w := p.width * p.amplitude ^ (B r).ε
+  let σ := (s : ℝ) * μ
+  let D := originalTransferDemand g (installedPosition F p.position σ) σ p.amplitude
+  PhysicalAnalyticState A c s B g F μ L α ρ r p ∧
+  ∀ i z, z ∈ A.observationSet c s i →
+    ∀ j : ℕ, 2 ≤ j → j ≤ N →
+      w ^ (j - 1) * ‖iteratedFDeriv ℝ j (physicalComparisonFirstArray A c s (B r).grade w μ F p.position D i) z‖ ≤ 1
+
+/-- Drop-in replacement for `normalized_native_shape_budget_at_source_order` requiring ONLY
+`FirstArrayOrderAt` (zero `chartComparisonDemand` hypothesis!). -/
+theorem FirstArrayOrderAt.shape_budget {n : ℕ} {M «ι» : Type*}
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype «ι»]
+    {atlas : BufferedScalarAtlas «ι» n M} {c : «ι» → E n} {s : {r : ℝ // 0 < r}}
+    (small : (s : ℝ) ≤ 1) {blocks : ℕ → TransferBlock} {g : Reference.Draft.Metric n M}
+    {F : M → E (criticalDim n)} {μ L α low : ℝ} {stage order : ℕ}
+    {state : PhysicalIterationState (n := n) (M := M)}
+    (paid : FirstArrayOrderAt atlas c s blocks g F μ L α low stage order state)
+    (m : ℕ) (grade : m + 1 ≤ order) (v : {r : ℝ // 0 < r})
+    (unit : (v : ℝ) ≤ 1) (fit : m ≤ 1 ∨ (v : ℝ) ≤ state.width * state.amplitude ^ (blocks stage).ε)
+    (i : «ι») (B : Set (E n)) (observed : B ⊆ atlas.observationSet c s i) :
+    let w := state.width * state.amplitude ^ (blocks stage).ε
+    let σ := (s : ℝ) * μ
+    let current := installedPosition F state.position σ
+    let demand := originalTransferDemand g current σ state.amplitude
+    let native := TransferAtlas.ofBufferedScalarAtlas atlas c s small
+    let pair := smoothedCorrectionPair (blocks stage).grade w native.part native.chart native.cutoff state.position demand
+    let Fbar := installedPosition F pair.1 σ
+    let fn := nativePosition (Fbar ∘ ((atlas.chart i).symm : E n → M)) (c i) s
+    let T := fderiv ℝ fn
+    let P := max L 1
+    (∀ x ∈ B, T x ∈ firstJets L α) ∧ WeightedJetBound m v B T P ∧
+    (∀ k ≤ m, ∀ x ∈ B, (v : ℝ) ^ k * (|μ⁻¹| * ‖iteratedFDeriv ℝ (k + 2) fn x‖) ≤ |μ⁻¹| * P) := by
+  intro w σ current demand native pair Fbar fn T P
+  have hw : 0 < w := mul_pos state.width_pos (Real.rpow_pos_of_pos state.positive _)
+  have tables := paid.1.native_tables small
+  have pairEq : pair = smoothedCorrectionPair (blocks stage).grade ((s : ℝ) * w)
+      atlas.part atlas.chart atlas.cutoff state.position demand :=
+    smoothedCorrectionPair_eq_physical atlas c s (blocks stage).grade hw state.position demand
+  have hP : 0 ≤ P := zero_le_one.trans (le_max_right _ _)
+  have source {t : ℕ} (ord : t ≤ m + 1) (ht : t ≤ order) (x : E n) (hx : x ∈ B) :
+      (v : ℝ) ^ (t - 1) * ‖iteratedFDeriv ℝ t T x‖ ≤ P := by
+    by_cases smallOrder : t ≤ 2
+    · have bound : ‖iteratedFDeriv ℝ t T x‖ ≤ L := (tables.2.2 i x (observed hx)).2.1 t smallOrder
+      exact (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ v.property.le unit)).trans
+        (bound.trans (le_max_left _ _))
+    · have within : (v : ℝ) ≤ w := fit.resolve_left (by omega)
+      have bound0 := paid.2 i x (observed hx) t (by omega) ht
+      have hArr : physicalComparisonFirstArray atlas c s (blocks stage).grade w μ F state.position demand i = T := by
+        dsimp only [physicalComparisonFirstArray, T, fn, Fbar]
+        rw [pairEq]
+      rw [hArr] at bound0
+      exact ((mul_le_mul_of_nonneg_right (pow_le_pow_left₀ v.property.le within (t - 1))
+        (norm_nonneg _)).trans bound0).trans (le_max_right _ _)
+  refine ⟨fun x hx => (tables.2.2 i x (observed hx)).1, ⟨hP, ?_⟩, ?_⟩
+  · intro k hk x hx
+    have exponent : (v : ℝ) ^ k ≤ (v : ℝ) ^ (k - 1) :=
+      pow_le_pow_of_le_one v.property.le unit (Nat.sub_le _ _)
+    exact (mul_le_mul_of_nonneg_right exponent (norm_nonneg _)).trans
+      (source (by omega) (by omega : k ≤ order) x hx)
+  · intro k hk x hx
+    have fromTable := source (by omega) (by omega : k + 1 ≤ order) x hx
+    have h : (v : ℝ) ^ k * ‖iteratedFDeriv ℝ (k + 2) fn x‖ ≤ P := by
+      simpa only [T, norm_iteratedFDeriv_fderiv, Nat.add_sub_cancel] using fromTable
+    calc
+      _ = |μ⁻¹| * ((v : ℝ) ^ k * ‖iteratedFDeriv ℝ (k + 2) fn x‖) := by ring
+      _ ≤ _ := mul_le_mul_of_nonneg_left h (abs_nonneg _)
 
 /-- At `stage = 0`, combine `OriginalInstalledPositiveRows` (order `G ≥ order`) with
 `exists_physicalComparisonFirstArray_perturbation_cap` (cap independent of `Fout`!) to obtain
