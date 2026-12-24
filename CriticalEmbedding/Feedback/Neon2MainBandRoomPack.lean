@@ -7,15 +7,15 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 4000000
-set_option synthInstance.maxHeartbeats 300000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
 open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory Module Submodule Matrix MvPolynomial
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
-open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace Pointwise
+open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace
 open scoped ComplexConjugate MatrixOrder ComplexOrder
 
 namespace CriticalEmbedding.Feedback.Neon2MainBandExecution
@@ -24,15 +24,9 @@ open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
-open CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
-open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
-open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
-open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
@@ -118,10 +112,10 @@ theorem band_room_pack_of_uniform_prices
     (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g_i)
       (spray := spray_i) (fields := fields_i) j₀ basis₀ chart (registeredStressCoordinateMetric n)
       (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun idx (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (fun idx (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
@@ -129,23 +123,23 @@ theorem band_room_pack_of_uniform_prices
     (hsmoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     (hsmoothJet : ∀ i : L, ContinuousOn
       (fun p => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     -- Site, partition `E₀`, room traces & uniform dimension cap
     (site : MixedPhysicalSite Reg L n M) (hm : 0 < site.slope) (hm1 : site.slope ≤ 1)
     {own : M → L} {a_scale : ℝ}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own xm)) j₀ g_i
           (originalCutoffBody atlas chart (own xm))) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own xm)) j₀ g_i
           (originalCutoffBody atlas chart (own xm))) k => nativeSamplingUnitBall k)) a_scale xm)
     (E₀ : ReachedGaussianPartition R)
@@ -219,7 +213,7 @@ theorem band_room_pack_of_uniform_prices
       ∀ z ∈ ball (R i.val).center (8 * (w : ℝ)), ∀ u ∈ radialMomentBody (arity i),
       let hj : arity i j_r + 1 = (R i.val).packet.arity j_r := (congrFun (hShape i) j_r).symm
       let θ_u : nativeRadialBodies
-          (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+          (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ g_i
               (originalCutoffBody atlas chart (own i.val))) k => nativeSamplingUnitBall k)
           ((R i.val).packet.sheet j_r) ((R i.val).packet.arity j_r) :=
@@ -882,7 +876,7 @@ theorem band_room_pack_of_uniform_prices
   have hΩ_ang_spec := room_subBall_ang_open_nbhd (arity i) (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
   let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
     O_big isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain) (closure O_eta) isCompact_closure hClEtaBig
-  obtain ⟨raw_sub, q_path, hRawSm, hRawN, hRawM, hRawJ, hRawA, hqSm, hqBox, hqFu, hqPr, hContTr, hqFr⟩ :=
+  have hPackEx :=
     room_subBall_transport_pack_of_trace cbk hr bank hsmoothShape hsmoothJet (R i.val) (trace i) (arity i) (hShape i)
       (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
       (S_ord := S_ord) (Q_ord := Q_ord) (Q_quad := Q_quad) (Q_data := Q_data)
@@ -920,8 +914,8 @@ theorem band_room_pack_of_uniform_prices
           c₀ _ ((isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_fst))).inter
             (hΩ_ang_spec.1.preimage continuous_snd))
           (fun _ hq => hq.1) H ξ bRight lLeft hSP hHX hHXSm hHXJet hHXSlow hbR hlL hCoordMP)
-      (fun H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet => by
-        obtain ⟨q_p, h1, h2, h3, h4, h5⟩ := hUnifHom _ (hDimLe i) w d site.slope gap hm hm1 hw1 hdw hgap hPair
+      (fun H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet =>
+        let hHomEx := hUnifHom _ (hDimLe i) w d site.slope gap hm hm1 hw1 hdw hgap hPair
           (site.G ∘ ((site.chart (own i.val)).symm : E n → M)) (R i.val).normal.frame
           (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n)))
           O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig isCompact_closure
@@ -931,7 +925,8 @@ theorem band_room_pack_of_uniform_prices
           a_ang hΩ_ang_spec.2.2.2.1 c₀ site.amplitude ν ⟨site.positive, site.small⟩ hν
           (η_room i) (hEtaSpec i).1 (hEtaSpec i).2.1 (hEtaSpec i).2.2.1 (hEtaSpec i).2.2.2.1
           (hEtaSpec i).2.2.2.2.1 (hEtaSpec i).2.2.2.2.2 H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet
-        exact ⟨q_p, h1, h2, h3, h4, h5 B_σ_cap hBσCap0⟩)
+        ⟨hHomEx.choose, hHomEx.choose_spec.1, hHomEx.choose_spec.2.1, hHomEx.choose_spec.2.2.1,
+          hHomEx.choose_spec.2.2.2.1, hHomEx.choose_spec.2.2.2.2 B_σ_cap hBσCap0⟩)
       (fun obs cut hobs hcut1 hCutAnn H ξ bRight lLeft T fs hLen p hp hBallO hSymm hHX hDegNorm
         basisZ hDimZ dual hDualExp hDualJet sample ordinary hRes hSame hSeg A hMark hCut hCoord hGrade hPow target window =>
         hUnifProj _ (hDimLe i) site (own i.val) hm hm1 w d obs cut gap hw1 hdw hobs hcut1 hgap hCutAnn
@@ -948,12 +943,16 @@ theorem band_room_pack_of_uniform_prices
           site.amplitude ν θ_tr ⟨site.positive, site.small⟩ hν
             (mul_nonneg (div_nonneg d.property.le w.property.le) (add_nonneg zero_le_one (inv_nonneg.mpr hgap.le))) hPad
           q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq)
+  let raw_sub := hPackEx.choose
+  let q_path := hPackEx.choose_spec.choose
+  have hP := hPackEx.choose_spec.choose_spec
   have hGuardQ : WeightedJetBound Q_quad w O (guard i) B_g :=
     ⟨(hGuardSpec i).2.2.2.1, fun m hm x hx => (hGuardSpec i).2.2.2.2 m (by dsimp only [Q_quad] at hm; omega) x hx⟩
-  refine ⟨raw_sub, q_path, hRawSm, hRawN, hRawM, hRawJ, hRawA, hqSm, hqBox,
+  exact ⟨raw_sub, q_path, hP.1, hP.2.1, hP.2.2.1, hP.2.2.2.1, hP.2.2.2.2.1,
+    hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1,
     fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
-      hqFu a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq',
-    hqPr, hContTr, hqFr⟩
+      hP.2.2.2.2.2.2.2.1 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq',
+    hP.2.2.2.2.2.2.2.2.1, hP.2.2.2.2.2.2.2.2.2.1, hP.2.2.2.2.2.2.2.2.2.2⟩
 
 
 end GenericBandExecutor
