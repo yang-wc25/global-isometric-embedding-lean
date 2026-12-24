@@ -117,9 +117,14 @@ theorem exists_stage2_single_count_reserve (n c : ℕ) (hc : 0 < c)
   have hQ_ex (a : Fin c) : ∃ Q : ℝ, 0 ≤ Q ∧ ∀ p ∈ K,
       (Real.exp (inner ℝ (p a) (matrixExponentialMomentInverse p 0)))⁻¹ ≤ Q := by
     have hcont : ContinuousOn (fun p : Fin c → E n =>
-        (Real.exp (inner ℝ (p a) (matrixExponentialMomentInverse p 0)))⁻¹) K :=
-      ((((continuous_apply a).continuousOn.inner hInvMomCont).exp).inv₀
-        (fun p _ => (Real.exp_pos _).ne')).mono hKsub
+        (Real.exp (inner ℝ (p a) (matrixExponentialMomentInverse p 0)))⁻¹) K := by
+      have hinner : ContinuousOn (fun p : Fin c → E n =>
+          inner ℝ (p a) (matrixExponentialMomentInverse p 0)) W :=
+        (coord a).continuousOn.inner hInvMomCont
+      have hexp : ContinuousOn (fun p : Fin c → E n =>
+          Real.exp (inner ℝ (p a) (matrixExponentialMomentInverse p 0))) W :=
+        Real.continuous_exp.comp_continuousOn hinner
+      exact (hexp.inv₀ (fun p _ => (Real.exp_pos _).ne')).mono hKsub
     obtain ⟨B, hB⟩ := hKcompact.exists_bound_of_continuousOn hcont
     refine ⟨max 0 B, le_max_left _ _, fun p hp => ?_⟩
     have hb := hB p hp
