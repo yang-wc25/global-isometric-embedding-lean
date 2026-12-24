@@ -1,17 +1,14 @@
-import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
-import CriticalEmbedding.Endpoint.SpatialPrimaryQuadrature
 import CriticalEmbedding.Installation.Bridges
 import CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 
 /-!
-# Per-Room Sub-Ball Admission, Lattice Nonemptiness & Resonance-Free Open Strata (`Neon2MainSubBallRoomStrata`)
+# Per-Room Resonance-Free Sub-Ball Center & Open Sub-Ball Strata (`Neon2MainSubBallRoomStrata`)
 
 Lightweight slice 1 of `Neon2MainSubBallJointElection` (zero `SlotConditioningTrace` / `TwoPartitionMaterialPricing` / `RoomGuardOverlap` imports):
-1. `room_admitsBand_of_window_ball`
-2. `physicalLatticeSites_closedBall_nonempty`
-3. `room_gaussian_menu_frequency_eq`
-4. `room_resonanceFree_subBall_and_openStrata`
+proves `room_resonanceFree_subBall_and_openStrata`.
+(The basic room helpers `room_admitsBand_of_window_ball`, `physicalLatticeSites_closedBall_nonempty`,
+and `room_gaussian_menu_frequency_eq` are provided by `Neon2MainSubBallEnlargedCovers`.)
 -/
 
 noncomputable section
@@ -51,131 +48,6 @@ attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominal
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
-
-/-! ## Section 1: Admission, Nonempty Lattice Sites & Gaussian Menu Frequency Identification -/
-
-section BasicRoomHelpers
-
-universe uM uL
-
-variable {n h_dim : ℕ} {M : Type uM} {L : Type uL} {Hh : L → Type*} {S : Type}
-  [TopologicalSpace M] [T2Space M] [CompactSpace M]
-  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-  [Fintype L] [DecidableEq L]
-  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-
-local notation "X" => E n
-
-/-- Proves `E₀.admitsBand R order par x site.amplitude i a` for any partition `E₀` with
-`E₀.width = fun xm => (R xm).radius / 2` on a window-ball room family (covers both Band 0 `R`
-and Band 1 `R_shrunk` constructed by `exists_reached_gaussian_partition_with_small_cover`). -/
-theorem room_admitsBand_of_window_ball
-    {site : MixedPhysicalSite Reg L n M} {owner : M → L}
-    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
-    {laws : ∀ i, Hh i → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies : ∀ i, Hh i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
-    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (owner xm) tensor metric
-      (laws (owner xm)) (bodies (owner xm)) r xm)
-    (E₀ : ReachedGaussianPartition R)
-    (hKept : E₀.width = fun xm => (R xm).radius / 2)
-    {t : ℝ}
-    (hWinBall : ∀ xm : M, (R xm).packet.window = ball (R xm).center t)
-    (hWinObs : ∀ xm : M, (R xm).packet.window ⊆ site.obs (owner xm))
-    (hObsWin : ∀ o : L, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o)
-    (hRad2t : ∀ xm : M, 2 * (R xm).radius < t)
-    (order stage : ℕ) (par : PhysicalFeedbackParameters n stage)
-    {x : ℝ} (hband : x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β)
-    (hPrice : ∀ xm : M, 8 * site.amplitude ^ (x / 2 - par.β) ≤ (R xm).radius) :
-    ∀ (i : ↥E₀.labels) (a : Fin (R i.val).packet.count),
-      E₀.admitsBand R order par x site.amplitude i a := by
-  have hCollar (j : ↥E₀.labels) :
-      closedBall (R j.val).center (2 * (R j.val).radius) ⊆
-        CenteredGaussianMenu.sourceInterior site (owner j.val) := by
-    have hWinIn : (R j.val).packet.window ⊆
-        CenteredGaussianMenu.sourceInterior site (owner j.val) := by
-      refine interior_maximal (fun z hz => ?_) (by rw [hWinBall j.val]; exact isOpen_ball)
-      have hzObs : z ∈ site.obs (owner j.val) := hWinObs j.val hz
-      exact ⟨nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff (owner j.val)) _ _ hzObs,
-        hObsWin (owner j.val) z hzObs⟩
-    exact (closedBall_subset_ball (hRad2t j.val)).trans (by rw [← hWinBall j.val]; exact hWinIn)
-  have hxGe : blockExponent stage ≤ x := by
-    rcases hband with rfl | rfl <;> linarith only [par.beta_pos]
-  have hSmallW : Real.sqrt (site.amplitude ^ x) ≤ 1 := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul site.positive.le]
-    exact Real.rpow_le_one site.positive.le site.small (by linarith only [blockExponent_pos stage, hxGe])
-  have hRoots : Real.sqrt (site.amplitude ^ x) ≤ site.amplitude ^ (x / 2 - par.β) := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul site.positive.le]
-    exact Real.rpow_le_rpow_of_exponent_ge site.positive site.small (by linarith only [par.beta_pos])
-  intro i a
-  obtain ⟨capEq, cutoff, _⟩ := E₀.band_geometry_on_original_balls R order hKept hCollar i a
-  have hCapOk : site.amplitude ^ (x / 2 - par.β) ≤ ((E₀.gaussian R order i).plan a).tube.cap := by
-    rw [capEq]; linarith only [hPrice i.val]
-  have hOff := mul_le_mul_of_nonneg_left cutoff (Real.rpow_nonneg site.positive.le (x / 2 - par.β))
-  refine ⟨hSmallW, hRoots.trans hCapOk, hCapOk, ?_⟩
-  rw [congrFun hKept i.val]
-  nlinarith only [hOff, hPrice i.val]
-
-omit [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M]
-  [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M] [Fintype L] [DecidableEq L]
-  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] in
-/-- Any closed ball of radius at least `√n * step` contains at least one `physicalLatticeSite`. -/
-theorem physicalLatticeSites_closedBall_nonempty
-    (c : X) {rad : ℝ} (step : Pos) (hRad : Real.sqrt (n : ℝ) * (step : ℝ) ≤ rad) :
-    (physicalLatticeSites (closedBall c rad) (isCompact_closedBall c rad) step).Nonempty := by
-  let m : Fin n → ℤ := fun j => -⌊c j / (step : ℝ)⌋
-  refine ⟨m, (mem_physicalLatticeSites _ (isCompact_closedBall c rad) step m).mpr ?_⟩
-  rw [mem_closedBall, dist_eq_norm]
-  have hCoord (j : Fin n) : ‖(physicalLatticeSite (step : ℝ) m - c) j‖ ≤ (step : ℝ) := by
-    have hVal : (physicalLatticeSite (step : ℝ) m - c) j = (step : ℝ) * (⌊c j / (step : ℝ)⌋ : ℝ) - c j := by
-      change (-(step : ℝ)) * ((-⌊c j / (step : ℝ)⌋ : ℤ) : ℝ) - c j = _
-      push_cast; ring
-    rw [hVal, Real.norm_eq_abs, abs_sub_comm]
-    have hfl1 : (⌊c j / (step : ℝ)⌋ : ℝ) ≤ c j / (step : ℝ) := Int.floor_le _
-    have hfl2 : c j / (step : ℝ) < (⌊c j / (step : ℝ)⌋ : ℝ) + 1 := Int.lt_floor_add_one _
-    have hm1 : (step : ℝ) * (⌊c j / (step : ℝ)⌋ : ℝ) ≤ c j := by
-      have := mul_le_mul_of_nonneg_left hfl1 step.property.le
-      rwa [mul_div_cancel₀ _ step.property.ne'] at this
-    have hm2 : c j < (step : ℝ) * ((⌊c j / (step : ℝ)⌋ : ℝ) + 1) := by
-      have := mul_lt_mul_of_pos_left hfl2 step.property
-      rwa [mul_div_cancel₀ _ step.property.ne'] at this
-    rw [abs_of_nonneg (sub_nonneg.mpr hm1)]
-    linarith only [hm2]
-  have hSq : ‖physicalLatticeSite (step : ℝ) m - c‖ ^ 2 ≤ (Real.sqrt (n : ℝ) * (step : ℝ)) ^ 2 := by
-    rw [EuclideanSpace.norm_sq_eq, mul_pow, Real.sq_sqrt (Nat.cast_nonneg n)]
-    calc
-      ∑ j : Fin n, ‖(physicalLatticeSite (step : ℝ) m - c) j‖ ^ 2
-          ≤ ∑ _j : Fin n, (step : ℝ) ^ 2 :=
-            Finset.sum_le_sum fun j _ => pow_le_pow_left₀ (norm_nonneg _) (hCoord j) 2
-      _ = (n : ℝ) * (step : ℝ) ^ 2 := by simp [nsmul_eq_mul]
-  have hLe : ‖physicalLatticeSite (step : ℝ) m - c‖ ≤ Real.sqrt (n : ℝ) * (step : ℝ) := by
-    nlinarith only [hSq, norm_nonneg (physicalLatticeSite (step : ℝ) m - c),
-      mul_nonneg (Real.sqrt_nonneg (n : ℝ)) step.property.le]
-  exact hLe.trans hRad
-
-/-- Exact frequency identification between `(E₀.gaussian R order i).menu j` and
-`(R i.val).packet.original j` at every active point `z ∈ (R i.val).active`. -/
-theorem room_gaussian_menu_frequency_eq
-    {site : MixedPhysicalSite Reg L n M} {owner : M → L}
-    {tensor : S ≃ₗ[ℝ] SymmetricSquare X} {metric : S ≃L[ℝ] StrongDual ℝ S}
-    {laws : ∀ i, Hh i → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies : ∀ i, Hh i → ∀ k, Set (NativeMarkSource 96 k)} {r : ℝ}
-    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (owner xm) tensor metric
-      (laws (owner xm)) (bodies (owner xm)) r xm)
-    (E₀ : ReachedGaussianPartition R) (order : ℕ)
-    (i : ↥E₀.labels) (j : Fin (R i.val).packet.count)
-    (θ : (R i.val).packet.commonBody) (d : ℝ) {z : X} (hz : z ∈ (R i.val).active) :
-    (((E₀.gaussian R order i).menu j).mark θ (d, z)).frequency =
-      ((R i.val).packet.original j).frequency
-        (z, ((R i.val).packet.original j).offset z +
-          (R i.val).packet.samplingRadius • ((R i.val).packet.key j θ).val) := by
-  let P := (R i.val).packet
-  let pt := (z, (P.original j).offset z + P.samplingRadius • (P.key j θ).val)
-  change (P.sheetPolynomial j ((R i.val).ground.gate z) pt d).frequency = (P.original j).frequency pt
-  rw [((R i.val).ground.plateau z (subset_closure hz)).eq_of_nhds]
-  change (1 : ℝ) • (P.original j).frequency pt = (P.original j).frequency pt
-  exact one_smul ℝ _
-
-end BasicRoomHelpers
 
 /-! ## Section 2: Per-Room Resonance-Free Sub-Ball Center & Open Sub-Ball Strata -/
 
