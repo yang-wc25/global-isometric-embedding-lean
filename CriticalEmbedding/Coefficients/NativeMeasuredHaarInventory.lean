@@ -1,7 +1,7 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarField
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
 
-/-! Uniform sublevel and registered Hessian estimates over the template family. -/
+/-! A common positive Hessian price in the registered chart bases. -/
 
 noncomputable section
 
@@ -148,50 +148,6 @@ variable {names j₀ basis₀ met eb chart i laws bodies N} {r:ℝ}
   (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r)
 
-local notation "pShape" h₀:arg => nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε δ C code
-  weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
-local notation "pJet" h₀:arg => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
-  weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
-local notation "value₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pShape h₀ p.1)
-local notation "jet₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pJet h₀ p.1)
-
-/-- All charts, signs, and original ordinary cells use one exponent and
-one material sublevel bound before any cubature degree is chosen. The
-dimension allowance counts the independent radial coordinate on each
-sheet as well as the coordinates of its original angular host. -/
-theorem OriginalTerminalTemplates.quadratic_sublevel_inventory
-    (haar : ∀ i l k,(laws i l k).IsAddHaarMeasure)
-    (windows : ∀ i side room,(book.template i side room).QuadraticWindows) :
-    ∃ C ε : ℝ, ∃ m dᵥ : ℕ, 0<C ∧ 0<ε ∧ ε≤1 ∧ 0<m ∧ 0<dᵥ ∧
-      ∀ i side room,∀ k : (book.template i side room).centers,
-        finrank ℝ (NativeMarkSource 96 ((book.template i side room).cell k).d)+1 ≤ dᵥ ∧
-        (book.template i side room).QuadraticCellPrice k C ε m := by
-  classical
-  let Idx := Σ i : «ι»,Σ side : Bool,Σ room : book.rooms i side,(book.template i side room).centers
-  let dim (u : Idx) := finrank ℝ (NativeMarkSource 96
-    ((book.template u.1 u.2.1 u.2.2.1).cell u.2.2.2).d)+1
-  have buy (u : Idx) := (book.template u.1 u.2.1 u.2.2.1).quadratic_cell_price
-    (windows u.1 u.2.1 u.2.2.1) (haar u.1) u.2.2.2
-  choose cost threshold order hC hε hm paid using buy
-  obtain ⟨δ,hδ,below⟩ := positive_floor_on_finset threshold hε Finset.univ
-  let cap := min δ 1
-  let price := 1+∑ u : Idx,cost u
-  let m := 1+∑ u : Idx,order u
-  let dᵥ := 1+∑ u : Idx,dim u
-  have total : 0≤∑ u : Idx,cost u := Finset.sum_nonneg fun u _ => (hC u).le
-  refine ⟨price,cap,m,dᵥ,by dsimp [price]; linarith,lt_min hδ one_pos,min_le_right _ _,
-    by dsimp [m]; omega,by dsimp [dᵥ]; omega,?_⟩
-  intro i side room k
-  let u : Idx := ⟨i,side,room,k⟩
-  have boundDim : dim u≤∑ v : Idx,dim v := Finset.single_le_sum (fun v _ => Nat.zero_le _) (Finset.mem_univ u)
-  have boundOrd : order u≤∑ v : Idx,order v := Finset.single_le_sum (fun v _ => Nat.zero_le _) (Finset.mem_univ u)
-  have boundCost : cost u≤∑ v : Idx,cost v := Finset.single_le_sum (fun v _ => (hC v).le) (Finset.mem_univ u)
-  refine ⟨(show dim u≤dᵥ by dsimp [dᵥ]; omega),?_⟩
-  apply (paid u).weaken (hm u) (hC u).le (by dsimp [price]; linarith)
-    ((min_le_left δ 1).trans (below u (Finset.mem_univ u))) (min_le_right δ 1)
-  dsimp [m]
-  omega
-
 /-- All pairs of the original finite directional charts share a single
 positive determinant coefficient floor. An empty index set requires no
 choice of a particular sheet. Each first sheet keeps its kernel basis
@@ -212,30 +168,6 @@ theorem OriginalTerminalTemplates.registered_hessian_inventory
   choose fee positive paid using pair
   obtain ⟨κ,hκ,sub⟩:=positive_floor_on_finset fee positive Finset.univ
   exact ⟨β,rows,κ,hκ,fun u v=>(paid (u,v)).weaken (sub (u,v) (Finset.mem_univ _))⟩
-
-/-- Fix the original row and covector bases once, before taking the
-bounds on the changes of material chart. Only the actual inverse norm
-of the second covector change enters the common floor. -/
-theorem OriginalTerminalTemplates.registered_hessian_transport_inventory
-    (windows:∀i side room,(book.template i side room).QuadraticWindows) :
-    let Idx:=Σ i:«ι»,Σ side:Bool,Σ room:book.rooms i side,(book.template i side room).centers
-    let templ:=fun u:Idx=>book.template u.1 u.2.1 u.2.2.1
-    ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
-      ∃rows:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
-        ∀A:ℝ,0≤A→∃κ>0,∀u v:Idx,∀L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model,
-          ‖L.symm.toContinuousLinearMap‖≤A →
-          (templ u).RegisteredHessianPrice u.2.2.2 (β u) (rows u)
-            (((templ v).source v.2.2.2.val).chart.trans L) κ := by
-  classical
-  intro Idx templ
-  have buy (u:Idx) := (templ u).registered_hessian_prices_transport (windows _ _ _) u.2.2.2
-  choose β rows price using buy
-  refine ⟨β,rows,?_⟩
-  intro A nonneg
-  have pair (uv:Idx×Idx) := price uv.1 ((templ uv.2).source uv.2.2.2.2.val).chart A nonneg
-  choose fee positive paid using pair
-  obtain ⟨κ,hκ,sub⟩:=positive_floor_on_finset fee positive Finset.univ
-  exact ⟨κ,hκ,fun u v L hL=>(paid (u,v) L hL).weaken (sub (u,v) (Finset.mem_univ _))⟩
 
 end IndexedHaarPrices
 end FundedMeanColumns

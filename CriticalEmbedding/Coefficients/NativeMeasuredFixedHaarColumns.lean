@@ -2,6 +2,8 @@ import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarRatio
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarSpatialPrices
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarInventory
+import CriticalEmbedding.Coefficients.NativeMeasuredQuadraticInventory
+import CriticalEmbedding.Coefficients.NativeMeasuredHessianTransport
 
 /-! Re-export the indexed Haar estimates and recover the original chart prices. -/
 
