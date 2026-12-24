@@ -553,7 +553,8 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
   obtain ⟨h₂,lim,body,_,move,moveJet,frameMove,rowFee,jetFee,frameFee⟩:=
     fieldsPaid blocks order grade enoughOrder centers terminalWidth small αt μpos μcap Fout smoothFout
       state low highOrder lowPaid standard exponent used a ha y hy
-      (fun z hz=>curve i (centers i) z hz) actual N₀ (by rw [← frameEq]; exact frameUpper) frameUpper affine
+      (fun z hz=>curve i (centers i) z hz) actual N₀
+        ((show ‖actual y‖ = ‖N₀.frame y‖ from congrArg norm frameEq.symm).le.trans frameUpper) frameUpper affine
       met atOne vBound dBound par angle band
   have ht:0<t:=by linarith only [show 0<2*t from h₂]
   have nearAll (z:Model) (hz:z∈Metric.closedBall y (2*t)) :

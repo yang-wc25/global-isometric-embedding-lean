@@ -1,5 +1,5 @@
+import CriticalEmbedding.Feedback.Neon2MainBandCarrierDispatch
 import CriticalEmbedding.Feedback.Neon2MainTwoBandAssemblyCore
-import CriticalEmbedding.Feedback.Neon2MainBandBridge
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueCore
 import CriticalEmbedding.Feedback.Neon2MainStageCSetup
 
@@ -24,8 +24,10 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option linter.constructorNameAsVariable false
+set_option linter.style.haveILetI false
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 240000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -35,14 +37,14 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2MainTwoBandAssembly
 
-open CriticalEmbedding.Phase1
+open CriticalEmbedding CriticalEmbedding.Phase1
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
@@ -56,18 +58,20 @@ open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 open CriticalEmbedding.Feedback.Neon2MainStageA
 open CriticalEmbedding.Feedback.Neon2MainStageB
 open CriticalEmbedding.Feedback.Neon2MainStageGlue
+open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
+open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2MainDrivenStages
 open CriticalEmbedding.Feedback.Neon2MainStageCSetup
+open CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2MainBandBridge
+open CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 
 universe uM uL uHost
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
-
-/-! Section 1 is imported from `Neon2MainTwoBandAssemblyCore`. -/
 
 /-! ## Section 2: Master Zero-`cbk` Two-Band `PhysicalQuarticPacketSolve` Assembly -/
 
@@ -82,6 +86,16 @@ local notation "X" => E n
 local notation "Y" => E (criticalDim n)
 local notation "S₀" => StressCoordinateModel n
 local notation "Weight" => MixedPhysicalWeight Reg n M
+
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ, X) M] in
+private theorem occupiedFeedbackPalette_zero (U V Z : Weight) (B : Set M) :
+    occupiedFeedbackPalette U V Z 0 B = U.occupiedLetters B := by
+  simp [occupiedFeedbackPalette]
+
+omit [T2Space M] [CompactSpace M] [BoundarylessManifold 𝓘(ℝ, X) M] in
+private theorem occupiedFeedbackPalette_one (U V Z : Weight) (B : Set M) :
+    occupiedFeedbackPalette U V Z 1 B = U.occupiedLetters B ∪ V.occupiedLetters B := by
+  simp [occupiedFeedbackPalette]
 
 /-- **Master Zero-`cbk` Two-Band `PhysicalQuarticPacketSolve` Assembler**:
 Wires an executed Band-0 primary `(U, coverU, md₀, emb₀)`, a Band-1 execution callback `hBand1Runner`,
@@ -833,7 +847,11 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
                 ((R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-parA.β)) }
           Nonempty (EnlargedDrivenStage site phase wave r m₀ G win₀))) :
     PhysicalQuarticPacketSolve A centers s hs B.block g Fstar ((s : ℝ) * μ) r par.β p := by
-  classical
+  -- Rewrite Stage-C hypotheses from `twoBandStageAPar` to free `par` BEFORE `subst hSampEq`
+  -- with `respectTransparency true` so `kabstract` skips semireducible defs (489s → <0.1s)!
+  have hParSym : twoBandStageAPar n r dv c_exp = par := hParDef.symm
+  set_option backward.isDefEq.respectTransparency true in
+  rw [hParSym] at hStageC hOrd0 hOrd1 hOrd2 hUatt_S0 hUatt_S1 hStage1ReqLe hStage2ReqLe
   -- Unify free `par` with `twoTierSampling` once (zero dependent casts!)
   subst hSampEq
   -- Abbreviations matching `physicalQuarticPacketSolve_of_twoBand_attenuated_driven`
@@ -859,8 +877,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
   have hMono := twoBandSuppCoeff_mono n hA1
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (R_harm : ℝ) := by
     have h1 := hLadder.2.2.2
-    have h2 : 0 ≤ A_cmp * (8 * R1 + 8 * R2) := by
-      have := hGe1.2.1; have := hGe1.2.2; positivity
+    have h2 : 0 ≤ A_cmp * (8 * R1 + 8 * R2) :=
+      mul_nonneg (zero_le_one.trans hA1) (by linarith only [hGe1.2.1, hGe1.2.2])
     dsimp only [R_harm]; linarith only [h1, h2]
   have hLcnt : (n : ℝ≥0) + (depthₛ : ℝ≥0) ≤ L_cnt := twoBandStageACountLoss_ge_n_add_depth n r dv c_exp hc1
   let par := twoTierSampling (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁
@@ -935,13 +953,20 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       exact_mod_cast this
     have hβle : par.β ≤ par.β + par.η := by linarith only [par.eta_pos]
     calc
-      (L_cov : ℝ) = (2 * (n : ℝ)) * par.β := by dsimp only [L_cov]; push_cast; ring
+      (L_cov : ℝ) = (2 * (n : ℝ)) * par.β := by
+        change (((n : ℝ≥0) * 2 : ℝ≥0) : ℝ) * par.β = (2 * (n : ℝ)) * par.β
+        push_cast
+        ring
       _ ≤ (L_cnt : ℝ) * par.β := mul_le_mul_of_nonneg_right h2n par.beta_pos.le
       _ ≤ (L_cnt : ℝ) * (par.β + par.η) := mul_le_mul_of_nonneg_left hβle (NNReal.coe_nonneg _)
-  -- Rewrite Stage-C hypotheses from `twoBandStageAPar` to `par` using `hParDef`
-  have hParSym : twoBandStageAPar n r dv c_exp = par := hParDef.symm
-  rw [hParSym] at hStageC hOrd0 hOrd1 hOrd2 hUatt_S0 hUatt_S1 hStage1ReqLe hStage2ReqLe
   obtain ⟨hCollarGates, hS0, hS1, hS2⟩ := hStageC
+  have hw₀Site : (w₀ : ℝ) = 33 * site.amplitude ^ (blockExponent r / 2 - blockExponent r / 640) / 128 := hw₀Eq
+  have hCG_R2w : 8 * R2 * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ (w₀ : ℝ) / 2 :=
+    hCollarGates.1.2.2.trans (le_of_eq (congrArg (· / 2) hw₀Site.symm))
+  have hCG_cw : (coarse : ℝ) ≤ (w₀ : ℝ) :=
+    hCollarGates.2.1.1.trans (le_of_eq hw₀Site.symm)
+  have hCG_Rhw : (R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ (w₀ : ℝ) :=
+    hCollarGates.2.2.2.2.2.2.2.trans (le_of_eq hw₀Site.symm)
   have hKeyScaleL_eq (k : Reg) : keyScale_L k = coarse := Subtype.ext (hScaleL k)
   have hKeyScaleR_eq (k : Reg) : keyScale_R k = meshFine := Subtype.ext (hScaleR k)
   -- Band-0 coarse carrier oracle via `emptyPrimaryCover` (before Band-1 `P₀` exists!)
@@ -961,14 +986,15 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     intro o idx hNe
     exact (hCarrierTransfer coverU (emptyPrimaryCover live_both) emb₀
       (fun u => (hUmeta u).2.2.1) (fun u => (hUmeta u).2.1) (fun u => (hUmeta u).2.2.2.2.2)
-      Fin.elim0 Fin.elim0 Fin.elim0 Fin.elim0 o idx hNe).1
+      Fin.elim0 (fun v => v.elim0) (fun v => v.elim0) (fun v => v.elim0) o idx hNe).1
   -- Center & ball bounds on `U` for `Neon2MainTwoBandCarrierGlue`
   let centerU : Fin U.weight.count → X := fun u => (src₀ (emb₀ u)).center
   have hBodyBallU (u : Fin U.weight.count) (z : X) (hz : z ∈ coverU.body u) :
       dist z (centerU u) ≤ Real.sqrt (n : ℝ) * ((coarse : ℝ) * (2 / site.amplitude ^ par.β)) :=
     mem_closedBall.mp (((hUmeta u).2.2.2.2.2 hz).2)
-  have hLeftLabelsU : HasOnlyLeftLabels U := fun u k => by
-    rw [(hUmeta u).1, Finsupp.single_eq_of_ne (by simp)]
+  have hLeftLabelsU : HasOnlyLeftLabels U := fun u k =>
+    (congrArg (fun f : Reg →₀ ℤ => f (.inr k)) (hUmeta u).1).trans
+      (Finsupp.single_eq_of_ne (by rintro ⟨⟩))
   have hLeftPrimU : ∀ u, ∃ k, coverU.primary u = .inl k := fun u => ⟨(emb₀ u).val, (hUmeta u).2.1⟩
   have hPowGe1 : (1 : ℝ) ≤ site.amplitude ^ (-par.β) := by
     simpa only [Real.rpow_zero] using
@@ -978,7 +1004,12 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
   have hSqrtLeRhit : Real.sqrt (n : ℝ) * (coarse : ℝ) ≤ R_hit := by
     have h1 : Real.sqrt (n : ℝ) ≤ (n : ℝ) + 1 := by
       have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
-      nlinarith [Real.sq_sqrt hn, Real.sqrt_nonneg (n : ℝ)]
+      by_contra hlt
+      push Not at hlt
+      have hsq : ((n : ℝ) + 1) * ((n : ℝ) + 1) < Real.sqrt (n : ℝ) * Real.sqrt (n : ℝ) :=
+        mul_self_lt_mul_self (by linarith only [hn]) hlt
+      rw [Real.mul_self_sqrt hn] at hsq
+      nlinarith only [hn, hsq]
     exact (mul_le_mul_of_nonneg_right h1 hCoarsePos.le).trans hRhitCross
   -- Radius ladder inequalities for Stages 0, 1, 2
   have h2sqLeR0 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ R_key0 := by
@@ -993,7 +1024,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     have h1 : 8 * R1 ≤ 8 * R2 := by linarith only [hMono.2.2.2.1.trans hMono.2.2.2.2]
     have h2 : R_key1 ≤ 8 * R2 * (coarse : ℝ) * site.amplitude ^ (-par.β) :=
       mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1 hCoarsePos.le) hPowPos.le
-    exact h2.trans (by simpa only [hw₀Eq] using hCollarGates.1.2.2)
+    exact h2.trans hCG_R2w
   have hR0LeW2 : R_key0 ≤ (w₀ : ℝ) / 2 := hR0LeR1.trans hR1LeW2
   have h2sqLeW2 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ (w₀ : ℝ) / 2 :=
     h2sqLeR0.trans hR0LeW2
@@ -1012,22 +1043,21 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       obtain ⟨mf, hPays, hJet⟩ := hMean0_hi a z hz
       exact ⟨mf, hPays, fun k hk =>
         (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ coarse.property.le
-          (by simpa only [hw₀Eq] using hCollarGates.2.1.1) k) (norm_nonneg _)).trans (hJet k hk)⟩)
+          hCG_cw k) (norm_nonneg _)).trans (hJet k hk)⟩)
     ?_ ?_ ?_
   · -- **Stage 0 (`G₀ = secondPriceGrid`)**
     intro box enough Cuts part G₀ coverXP_L win₀
     have hG₀spec := RegisteredGridSpectrum.on_rooms_spec live_L U U U 0 coverU.hasLetterOrder
       (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
       (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
-    have hG₀pal (c : Cuts) : G₀.palette c = U.occupiedLetters (tsupport (G₀.partition c)) := by
-      change G₀.palette c = U.occupiedLetters (tsupport (part c))
-      simpa [occupiedFeedbackPalette] using (hG₀spec.2.2 c).2
+    have hG₀pal (c : Cuts) : G₀.palette c = U.occupiedLetters (tsupport (G₀.partition c)) :=
+      (hG₀spec.2.2 c).2.trans (occupiedFeedbackPalette_zero U U U _)
     have hRooms₀ : roomPaletteBound site φ_L tune_L G₀ coverXP_L :=
       transport_stage0_roomPaletteBound E₀ 0 r par (w₀ : ℝ) hBumps₀ hWidths₀ sheets₀ slots₀ hCntLe₀
         coarse step₀ hStep₀ atoms₀ (fun i l => (hAtomsCnt₀ i l).le) coverU coverXP_L centerU emb₀ hEmb₀Inj
         (fun u => (hUmeta u).2.2.1) (fun u => hSrcCtr₀ (emb₀ u))
         (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1) hBodyBallU
-        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
+        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.2.1 hCG_Rhw
         origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) G₀ (fun _ => rfl) hG₀pal
         (le_add_of_nonneg_right bot_le |>.trans hCntSumLe) le_rfl
     have hPartWin₀ : ∀ c : Cuts, tsupport (part c) ⊆ win₀ c :=
@@ -1048,7 +1078,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     have hPalHit₀ := stage0_palette_hit_of_keyCenteredSupport site G₀ hG₀pal keyOwner_L keyCenter_L _ hKeySuppU
     have hPkg₀ := hS0 rim φ_L tune_L G₀ coverXP_L hRooms₀ origin (fun c : Cuts => c.val.2)
       (fun c₁ c₂ h => Subtype.ext (Prod.ext (congrArg Prod.fst h) (congrArg Prod.snd h)))
-      (fun _ => rfl) (fun _ => rfl) hcarry hObsWin le_rfl hLcovLe w₀ hw₀Eq
+      (fun _ => rfl) (fun _ => rfl) hcarry hObsWin le_rfl hLcovLe w₀ hw₀Site
       keyOwner_L keyCenter_L keyScale_L hOrd0 hNYgr0 hTuneL hPalHit₀ hKeyWit_L
       (fun key o z hz => by rw [hKeyScaleL_eq key]; exact hUatt_S0 key o z hz)
     exact ⟨hRooms₀, hPartWin₀, hCarrier0, hPkg₀⟩
@@ -1057,31 +1087,34 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     have hG₀spec := RegisteredGridSpectrum.on_rooms_spec live_L U U U 0 coverU.hasLetterOrder
       (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
       (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
-    have hG₀pal (c : Cuts) : G₀.palette c = U.occupiedLetters (tsupport (part c)) := by
-      change G₀.palette c = U.occupiedLetters (tsupport (part c))
-      simpa [occupiedFeedbackPalette] using (hG₀spec.2.2 c).2
+    have hG₀pal (c : Cuts) : G₀.palette c = U.occupiedLetters (tsupport (part c)) :=
+      (hG₀spec.2.2 c).2.trans (occupiedFeedbackPalette_zero U U U _)
     have hG₁spec := RegisteredGridSpectrum.on_rooms_spec live_L U Y_w U 1 coverU.hasLetterOrder
       (fun _ => hYord) (fun h => absurd h (by decide))
       (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
     have hG₁pal (c : Cuts) : G₁.palette c =
-        U.occupiedLetters (tsupport (G₁.partition c)) ∪ Y_w.occupiedLetters (tsupport (G₁.partition c)) := by
-      change G₁.palette c = U.occupiedLetters (tsupport (part c)) ∪ Y_w.occupiedLetters (tsupport (part c))
-      simpa [occupiedFeedbackPalette] using (hG₁spec.2.2 c).2
-    have hYcarRaw : Y_w.carriedByRooms win₀ (fun c => U.occupiedLetters (tsupport (part c))) := by
-      simpa only [hG₀pal] using hYcar
+        U.occupiedLetters (tsupport (G₁.partition c)) ∪ Y_w.occupiedLetters (tsupport (G₁.partition c)) :=
+      (hG₁spec.2.2 c).2.trans (occupiedFeedbackPalette_one U Y_w U _)
+    have hYcarRaw : Y_w.carriedByRooms win₀ (fun c => U.occupiedLetters (tsupport (part c))) :=
+      Eq.mp (congrArg (Y_w.carriedByRooms win₀) (funext hG₀pal)) hYcar
     have hRooms₁ : roomPaletteBound site φ_L tune_L G₁ coverXP_L :=
       transport_stage1_roomPaletteBound E₀ 0 r par (w₀ : ℝ) hBumps₀ hWidths₀ sheets₀ slots₀ hCntLe₀
         coarse step₀ hStep₀ atoms₀ (fun i l => (hAtomsCnt₀ i l).le) coverU coverXP_L centerU emb₀ hEmb₀Inj
         (fun u => (hUmeta u).2.2.1) (fun u => hSrcCtr₀ (emb₀ u))
         (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1) hBodyBallU
-        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
+        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.1 hCG_Rhw
         origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) hYcarRaw G₁ (fun _ => rfl) hG₁pal
         (le_add_of_nonneg_right bot_le |>.trans hCntSumLe) le_rfl
     have hRhitStage1 : ((2 * A_cmp + 2) * (R_harm : ℝ) + Real.sqrt (n : ℝ)) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ R_hit := by
       have h1 : (2 * A_cmp + 2) * (R_harm : ℝ) + Real.sqrt (n : ℝ) ≤
           (2 * A_cmp * (A_cmp + 1) + 2) * (R_harm : ℝ) + Real.sqrt (n : ℝ) := by
-        have : 2 * A_cmp + 2 ≤ 2 * A_cmp * (A_cmp + 1) + 2 := by nlinarith only [hA1]
-        nlinarith [NNReal.coe_nonneg R_harm]
+        have hA2 : 2 * A_cmp + 2 ≤ 2 * A_cmp * (A_cmp + 1) + 2 := by
+          have : A_cmp ≤ A_cmp * (A_cmp + 1) := by
+            calc
+              A_cmp = A_cmp * 1 := (mul_one A_cmp).symm
+              _ ≤ A_cmp * (A_cmp + 1) := mul_le_mul_of_nonneg_left (by linarith only [hA1]) (zero_le_one.trans hA1)
+          linarith only [this]
+        exact add_le_add (mul_le_mul_of_nonneg_right hA2 (NNReal.coe_nonneg R_harm)) le_rfl
       exact (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h1 hCoarsePos.le) hPowPos.le).trans hRhit0
     have hCarrier1 : ∀ c : Cuts,
         let z := nativeGridCenter (origin c.val.1) coarse c.val.2
@@ -1099,8 +1132,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
           have h2 : 2 * ((R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β)) ≤
               (2 * A_cmp + 2) * ((R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β)) := by
             have hnn : 0 ≤ (R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) :=
-              mul_nonneg (mul_nonneg (NNReal.coe_nonneg R_harm) hCoarsePos.le) hPowPos.le
-            nlinarith only [hA1, hnn]
+              mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) hPowPos.le
+            exact mul_le_mul_of_nonneg_right (by linarith only [hA1]) hnn
           exact h2.trans hCollarGates.2.2.2.2.1)
         hRhitStage1 coverU hYcarRaw G₁ (fun _ => rfl) (fun _ => rfl) hG₁pal (fun _ => rfl)
         hBand0CarrierOracle c l hl hCard
@@ -1125,7 +1158,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       have hGrid : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by
         have h1 : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := le_rfl
         have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) :=
-          mul_nonneg (add_nonneg (Real.sqrt_nonneg _) zero_le_one) hCoarsePos.le
+          mul_nonneg (add_nonneg (Real.sqrt_nonneg _) zero_le_one) coarse.property.le
         calc
           materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := h1
           _ = ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * 1 := (mul_one _).symm
@@ -1158,7 +1191,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       (keyCenteredSupport_mono_radius h2sqLeR0 hKeySuppU) hKeySuppY
     have hPkg₁ := hS1 rim φ_L tune_L G₁ coverXP_L hRooms₁ origin (fun c : Cuts => c.val.2)
       (fun c₁ c₂ h => Subtype.ext (Prod.ext (congrArg Prod.fst h) (congrArg Prod.snd h)))
-      (fun _ => rfl) (fun _ => rfl) hcarry hObsWin le_rfl hLcovLe w₀ hw₀Eq
+      (fun _ => rfl) (fun _ => rfl) hcarry hObsWin le_rfl hLcovLe w₀ hw₀Site
       keyOwner_L keyCenter_L keyScale_L hOrd1 hNZgr1 hTuneL hPalHit₁ hKeyWit_L
       (by
         rw [congrArg ForcingSeedRate.loss
@@ -1176,7 +1209,12 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     -- Execute Band-1 solver on `T_unit`
     obtain ⟨P₀, coverP₀, mean₀, emb₁, hEmb₁Inj, hP₀mean, hP₀imag, hP₀meta, hKeySuppP₀,
       hMarginP₀, hP₀att1, hP₀attNP, hVal₀⟩ := hBand1Runner T_unit hTunitJet
-    have hP₀someR : HasSomeRightLabel P₀ := fun v => ⟨(emb₁ v).val, by rw [(hP₀meta v).1]; simp⟩
+    have hP₀someR : HasSomeRightLabel P₀ := fun v =>
+      ⟨(emb₁ v).val, by
+        have h1 : P₀.label v (.inr (emb₁ v).val) = 1 :=
+          (congrArg (fun f : Reg →₀ ℤ => f (.inr (emb₁ v).val)) (hP₀meta v).1).trans
+            Finsupp.single_eq_same
+        exact h1.symm ▸ one_ne_zero⟩
     have hP₀inr : ∀ v, ∃ j', coverP₀.primary v = .inr j' := fun v => ⟨(emb₁ v).val, (hP₀meta v).2.1⟩
     have hP₀onlyR : HasOnlyRightLabels P₀ := hasOnlyRightLabels_of_primary_inr coverP₀ hP₀inr
     let coverU_both := cover_withMaterialPhases_transport site φ_L φ_both tune_L tune_both coverU
@@ -1194,7 +1232,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         coarse step₀ hStep₀ atoms₀ (fun i l => (hAtomsCnt₀ i l).le) coverU_both centerU emb₀ hEmb₀Inj
         (fun u => (hUmeta u).2.2.1) (fun u => hSrcCtr₀ (emb₀ u))
         (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1) hBodyBallU
-        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
+        hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.1 hCG_Rhw
         origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) (fun c => (part c : M → ℝ)) (fun _ => rfl) x
     · -- Band-1 `PP` `fourierCellPrimaryPalette` cardinality
       intro x
@@ -1213,7 +1251,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         (nativeGridCountRate L n)).1 2).loss
       let A_tight := coarseFourthTightScale site.amplitude site.δ (par.β + par.η) L_std
       let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
-      let coverP := scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
+      let coverP := Neon2UnifiedFourthClosure.scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
       have hTwoBandOracle : ∀ (o' : L) (idx' : Fin n → ℤ),
           (physicalGridSourceBody A site.center site.scale origin coarse o' idx').Nonempty →
           let pal₀ := fourierCellPrimaryPalette live_both U coverU_both o'
@@ -1241,30 +1279,28 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         (nativeGridCountRate L n)).1 2).loss
       let A_tight := coarseFourthTightScale site.amplitude site.δ (par.β + par.η) L_std
       let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
-      let coverP := scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
+      let coverP := Neon2UnifiedFourthClosure.scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
       have hG₀spec := RegisteredGridSpectrum.on_rooms_spec live_L U U U 0 coverU.hasLetterOrder
         (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
         (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
-      have hG₀pal (c : Cuts) : G₀.palette c = U.occupiedLetters (tsupport (part c)) := by
-        change G₀.palette c = U.occupiedLetters (tsupport (part c))
-        simpa [occupiedFeedbackPalette] using (hG₀spec.2.2 c).2
+      have hG₀pal (c : Cuts) : G₀.palette c = U.occupiedLetters (tsupport (part c)) :=
+        (hG₀spec.2.2 c).2.trans (occupiedFeedbackPalette_zero U U U _)
       have hG₁spec := RegisteredGridSpectrum.on_rooms_spec live_L U Y_w U 1 coverU.hasLetterOrder
         (fun _ => hYord) (fun h => absurd h (by decide))
         (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
       have hG₁pal (c : Cuts) : G₁.palette c =
-          U.occupiedLetters (tsupport (part c)) ∪ Y_w.occupiedLetters (tsupport (part c)) := by
-        change G₁.palette c = U.occupiedLetters (tsupport (part c)) ∪ Y_w.occupiedLetters (tsupport (part c))
-        simpa [occupiedFeedbackPalette] using (hG₁spec.2.2 c).2
+          U.occupiedLetters (tsupport (part c)) ∪ Y_w.occupiedLetters (tsupport (part c)) :=
+        (hG₁spec.2.2 c).2.trans (occupiedFeedbackPalette_one U Y_w U _)
       have hG₂spec := RegisteredGridSpectrum.on_rooms_spec live_both U V₂ Z₂ 2 coverU_both.hasLetterOrder
         (fun _ => hV₂ord) (fun _ => hZ₂ord)
         (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_both origin coarse box enough)
       have hG₂pal (c : Cuts) : G₂.palette c =
           occupiedFeedbackPalette U V₂ Z₂ 2 (tsupport (G₂.partition c)) :=
         (hG₂spec.2.2 c).2
-      have hYcarRaw : Y_w.carriedByRooms win₀ (fun c => U.occupiedLetters (tsupport (part c))) := by
-        simpa only [hG₀pal] using hYcar
-      have hZcarRaw : Z_w.carriedByRooms win₀ (fun c => U.occupiedLetters (tsupport (part c)) ∪ Y_w.occupiedLetters (tsupport (part c))) := by
-        simpa only [hG₁pal] using hZcar
+      have hYcarRaw : Y_w.carriedByRooms win₀ (fun c => U.occupiedLetters (tsupport (part c))) :=
+        Eq.mp (congrArg (Y_w.carriedByRooms win₀) (funext hG₀pal)) hYcar
+      have hZcarRaw : Z_w.carriedByRooms win₀ (fun c => U.occupiedLetters (tsupport (part c)) ∪ Y_w.occupiedLetters (tsupport (part c))) :=
+        Eq.mp (congrArg (Z_w.carriedByRooms win₀) (funext hG₁pal)) hZcar
       have hRooms₂ : roomPaletteBound site φ_both tune_both G₂ coverXP_both :=
         transport_stage2_roomPaletteBound E₀ E₁ 0 0 r par (w₀ : ℝ) hBumps₀ hWidths₀ sheets₀ slots₀ hCntLe₀
           coarse meshFine step₀ step₁ rfl rfl hStep₀ hStep₁ hBumps₁ hWidths₁ sheets₁ slots₁ hCntLe₁
@@ -1275,7 +1311,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
           centerP emb₁ hEmb₁Inj
           (fun v => (hP₀meta v).2.2.1) (fun v => hSrcCtr₁ (emb₁ v))
           (fun v => (hP₀meta v).2.2.2.1) (fun v => (hP₀meta v).2.2.2.2.1) hBodyBallP
-          hA1 hCmpSite hcarry hCollarGates.2.2.1 (by simpa only [hw₀Eq] using hCollarGates.2.2.2.2.2.2.2)
+          hA1 hCmpSite hcarry hCollarGates.2.2.1 hCG_Rhw
           origin (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) hYcarRaw hZcarRaw hRcar
           G₂ (fun _ => rfl) hG₂pal hCntSumLe le_rfl
       have hTwoBandOracle : ∀ (o' : L) (idx' : Fin n → ℤ),
@@ -1336,7 +1372,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
       have hGridLe : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by
         have h1 : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := le_rfl
         have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) :=
-          mul_nonneg (add_nonneg (Real.sqrt_nonneg _) zero_le_one) hCoarsePos.le
+          mul_nonneg (add_nonneg (Real.sqrt_nonneg _) zero_le_one) coarse.property.le
         calc
           materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := h1
           _ = ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * 1 := (mul_one _).symm
@@ -1400,7 +1436,9 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         keyCenteredSupport_mergeLeftRight_left hZleft hKeySuppZ_L
       have hFineRadLe : 2 * Real.sqrt (n : ℝ) * (meshFine : ℝ) * site.amplitude ^ (-par.β) ≤
           2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hFineLeCoarse (mul_nonneg zero_le_two (Real.sqrt_nonneg _))) hPowPos.le
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hFineLeCoarse (mul_nonneg zero_le_two (Real.sqrt_nonneg _)))
+          hPowPos.le
       have hKeySuppP_B : KeyCenteredSupport site keyOwner_both keyCenter_both R_key1 P :=
         keyCenteredSupport_scale _ (keyCenteredSupport_mono_radius (hFineRadLe.trans (h2sqLeR0.trans hR0LeR1)) hKeySuppP₀)
       have hRadCrossR1 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
@@ -1421,29 +1459,28 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
           (fun c : Cuts => c.val.1) (fun c : Cuts => c.val.2) (fun c => (part c : M → ℝ)) (fun _ => rfl)
           keyOwner_both keyCenter_both _ R_key1 hA1 hCmpSite hcarry hCollarGates.2.2.2.2.2.2.1 hRadCrossR1
           coverU_both coverP
-          (fun u => by
-            change keyOwner_both (coverU.primary u) = coverU.source u
-            rw [(hUmeta u).2.1, (hUmeta u).2.2.1]
-            exact (hKeyMeta₀ (emb₀ u)).1)
+          (fun u =>
+            (congrArg keyOwner_both (hUmeta u).2.1).trans
+              ((hKeyMeta₀ (emb₀ u)).1.trans (hUmeta u).2.2.1.symm))
           (fun u => (hUmeta u).2.2.2.1) (fun u => (hUmeta u).2.2.2.2.1)
           (fun u => by
-            change coverU.body u ⊆ closedBall (keyCenter_both (coverU.primary u)) _
-            rw [(hUmeta u).2.1]
-            change coverU.body u ⊆ closedBall (keyCenter_L (.inl (emb₀ u).val)) _
-            rw [(hKeyMeta₀ (emb₀ u)).2, ← hDivEq (coarse : ℝ)]
-            exact (hUmeta u).2.2.2.2.2.trans inter_subset_right)
-          (fun v => by
-            change keyOwner_both (coverP₀.primary v) = coverP₀.source v
-            rw [(hP₀meta v).2.1, (hP₀meta v).2.2.1]
-            exact (hKeyMeta₁ (emb₁ v)).1)
+            have hCtr : keyCenter_both (coverU.primary u) = (src₀ (emb₀ u)).center :=
+              (congrArg keyCenter_both (hUmeta u).2.1).trans (hKeyMeta₀ (emb₀ u)).2
+            exact ((hUmeta u).2.2.2.2.2.trans inter_subset_right).trans
+              (le_of_eq (congrArg₂ closedBall hCtr.symm (hDivEq (coarse : ℝ)))))
+          (fun v =>
+            (congrArg keyOwner_both (hP₀meta v).2.1).trans
+              ((hKeyMeta₁ (emb₁ v)).1.trans (hP₀meta v).2.2.1.symm))
           (fun v => (hP₀meta v).2.2.2.1) (fun v => (hP₀meta v).2.2.2.2.1)
           (fun v => by
-            change coverP₀.body v ⊆ closedBall (keyCenter_both (coverP₀.primary v)) _
-            rw [(hP₀meta v).2.1]
-            change coverP₀.body v ⊆ closedBall (keyCenter_R (.inl (emb₁ v).val)) _
-            rw [(hKeyMeta₁ (emb₁ v)).2]
-            exact ((hP₀meta v).2.2.2.2.2.trans inter_subset_right).trans
-              (closedBall_subset_closedBall (by rw [hDivEq (meshFine : ℝ)]; exact hFineRadLe)))
+            have hCtr : keyCenter_both (coverP₀.primary v) = (src₁ (emb₁ v)).center :=
+              (congrArg keyCenter_both (hP₀meta v).2.1).trans (hKeyMeta₁ (emb₁ v)).2
+            have hRad : Real.sqrt (n : ℝ) * ((meshFine : ℝ) * (2 / site.amplitude ^ par.β)) ≤
+                2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) :=
+              (hDivEq (meshFine : ℝ)).le.trans hFineRadLe
+            exact (((hP₀meta v).2.2.2.2.2.trans inter_subset_right).trans
+              (closedBall_subset_closedBall hRad)).trans
+              (le_of_eq (congrArg (fun c => closedBall c _) hCtr.symm)))
           hRcar
       have hPalHit₂ : ∀ (cell : Cuts) (key : Reg), key ∈ G₂.palette cell →
           ∃ p₀ ∈ tsupport (G₂.partition cell),
@@ -1458,7 +1495,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         (scaleMixedWeight_mean_zero P₀ _ hP₀mean) hRright hRmean
         G₂ coverXP_both hRooms₂ origin (fun c : Cuts => c.val.2)
         (fun c₁ c₂ h => Subtype.ext (Prod.ext (congrArg Prod.fst h) (congrArg Prod.snd h)))
-        (fun _ => rfl) (fun _ => rfl) hcarry hObsWin le_rfl hLcovLe w₀ hw₀Eq
+        (fun _ => rfl) (fun _ => rfl) hcarry hObsWin le_rfl hLcovLe w₀ hw₀Site
         keyOwner_both keyCenter_both keyScale_both
         (fun u => hScaleL (.inl u)) (fun v => hScaleR (.inl v)) hOrd2 hPalHit₂ hKeyWit_both
         hLU2 hLV2 hLZ2 meshFine rfl

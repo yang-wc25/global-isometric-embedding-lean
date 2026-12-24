@@ -73,6 +73,76 @@ private theorem clm_norm_sub_le_of_dist_le
   have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
   exact hd.symm ▸ hxy
 
+private theorem native_compact_smooth_germs {X Y:Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (f:X→Y) {Ω K:Set X} (opened:IsOpen Ω) (smooth:ContDiffOn ℝ ∞ f Ω)
+    (compact:IsCompact K) (inside:K⊆Ω) :
+    ∃ g:X→Y,ContDiff ℝ ∞ g ∧ ∀ x∈K,g=ᶠ[𝓝 x] f := by
+  obtain ⟨cut,off,hOn,_⟩:=exists_contMDiffMap_zero_one_nhds_of_isClosed
+    𝓘(ℝ,X) (n:=(⊤ : ℕ∞)) opened.isClosed_compl compact.isClosed
+      (Set.disjoint_left.mpr (fun _ hx hk=>hx (inside hk)))
+  let g:=fun x=>cut x • f x
+  have sc:ContDiff ℝ ∞ (fun x:X=>cut x):=contMDiff_iff_contDiff.mp cut.contMDiff
+  refine ⟨g,contDiff_iff_contDiffAt.mpr (fun x=>?_),?_⟩
+  · by_cases hx:x∈Ω
+    · exact sc.contDiffAt.smul (smooth.contDiffAt (opened.mem_nhds hx))
+    · have zero:∀ᶠ z in 𝓝 x,cut z=0:=off.filter_mono (nhds_le_nhdsSet hx)
+      apply (contDiffAt_const (c:=(0:Y))).congr_of_eventuallyEq
+      filter_upwards [zero] with z hz
+      simp [g,hz]
+  · intro x hx
+    have one:∀ᶠ z in 𝓝 x,cut z=1:=hOn.filter_mono (nhds_le_nhdsSet hx)
+    filter_upwards [one] with z hz
+    simp [g,hz]
+
+private theorem native_linear_pullback_jet_bound {X Y V:Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (L:X→L[ℝ]Y) (f:Y→V)
+    (reg:ContDiff ℝ ∞ f) (x:X) (order:ℕ) :
+    ‖iteratedFDeriv ℝ order (f ∘ L) x‖≤‖iteratedFDeriv ℝ order f (L x)‖*‖L‖^order := by
+  rw [L.iteratedFDeriv_comp_right reg x (by simp : (order : ℕ∞ω) ≤ (∞ : ℕ∞ω))]
+  simpa only [Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
+    (iteratedFDeriv ℝ order f (L x)).norm_compContinuousLinearMap_le (fun _:Fin order=>L)
+
+private theorem native_shifted_pullback_jet {X Y V:Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (L:X→L[ℝ]Y) (contract:‖L‖≤1) (b:Y) (f:Y→V) {U:Set Y}
+    (opened:IsOpen U) (smooth:ContDiffOn ℝ ∞ f U) (x:X) (member:b+L x∈U) (k:ℕ) :
+    ‖iteratedFDeriv ℝ k (fun u=>f (b+L u)) x‖≤‖iteratedFDeriv ℝ k f (b+L x)‖ := by
+  obtain ⟨g,reg,germs⟩:=native_compact_smooth_germs f opened smooth
+    (isCompact_singleton (x:=b+L x)) (singleton_subset_iff.mpr member)
+  have eqn:=germs (b+L x) (mem_singleton _)
+  have lift : (fun u => g (b + L u)) =ᶠ[𝓝 x] (fun u => f (b + L u)) :=
+    eqn.comp_tendsto (continuous_const.add L.continuous).continuousAt
+  rw [←(lift.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds,←(eqn.iteratedFDeriv (𝕜:=ℝ) k).eq_of_nhds]
+  apply (native_linear_pullback_jet_bound L (fun t=>g (b+t))
+    (reg.comp (contDiff_const.add contDiff_id)) x k).trans
+  rw [iteratedFDeriv_comp_add_left]
+  exact mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (ContinuousLinearMap.opNorm_nonneg L) contract)
+
+private theorem native_prod_zero_pullback_jet {X Y H V : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+    [NormedAddCommGroup H] [NormedSpace ℝ H] [FiniteDimensional ℝ H]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (e : X ≃ₗᵢ[ℝ] Y) (h : H) (f : Y × H → V) {U : Set (Y × H)}
+    (opened : IsOpen U) (smooth : ContDiffOn ℝ ∞ f U) (x : X) (member : (e x, h) ∈ U) (k : ℕ) :
+    ‖iteratedFDeriv ℝ k (fun u => f (e u, h)) x‖ ≤ ‖iteratedFDeriv ℝ k f (e x, h)‖ := by
+  let op : X →L[ℝ] Y × H := e.toContinuousLinearEquiv.toContinuousLinearMap.prod (0 : X →L[ℝ] H)
+  have contract : ‖op‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t => by
+    change max ‖e t‖ ‖(0 : H)‖ ≤ 1 * ‖t‖
+    rw [norm_zero, one_mul, LinearIsometryEquiv.norm_map]
+    exact max_le le_rfl (norm_nonneg t))
+  have eqFun : (fun u => f (e u, h)) = (fun u => f ((0, h) + op u)) := by
+    funext u
+    simp [op]
+  have eqPt : (e x, h) = (0, h) + op x := by simp [op]
+  rw [eqFun, eqPt]
+  exact native_shifted_pullback_jet op contract (0, h) f opened smooth x (eqPt ▸ member) k
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
@@ -414,12 +484,6 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_angular
   let H:=frozen_mean_host N (a.mark,a.action) c
   let e:=menu.sourceAngle anchors hx stamp kernel frames j
   let key:=fun t:NativeMarkSource 96 (P.arity j)=>(e t,H)
-  let Host:=(((HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))×
-    ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)))×(ObsOut→L[ℝ]Target)
-  let op:=e.toContinuousLinearEquiv.toContinuousLinearMap.prod (0 : NativeMarkSource 96 (P.arity j)→L[ℝ]Host)
-  have contract:‖op‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t=>by
-    change max ‖e t‖ ‖(0:Host)‖≤1*‖t‖
-    simp)
   have atW:c∈W.domain:=whole.symm ▸ hc
   obtain ⟨U,opened,smooth,inside⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
     nominal registered positive c (P.inDomain hc) (W.row_near c atW) j
@@ -427,7 +491,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_angular
     funext t
     have eqn:=read_corresponding_angle (menu.arity_eq j) (menu.gaussian_eq j c (congrFun metric c))
       (matchingAngularSpace_heq (menu.arity_eq j) t) (1:ℝ)
-    simpa [key,e,H,a] using eqn
+    simpa [key, e, H, a, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle] using eqn
   have sk:ContDiff ℝ ∞ key:=e.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.prodMk contDiff_const
   refine ⟨key ⁻¹' U,opened.preimage sk.continuous,by rw [actual]; exact smooth.comp sk.contDiffOn (fun _ h=>h),?_⟩
   intro θ a₀ ha
@@ -435,11 +499,10 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_angular
   have mem:key (a₀ • θ.val)∈U:=by simpa [key,e] using inside a₀ fit θ.val θ.property
   refine ⟨mem,?_⟩
   intro k hk
-  have eqKey:key=fun t=>(0,H)+op t:=by funext t;simp [key,op,e]
-  rw [actual,eqKey]
-  apply (native_shifted_pullback_jet op contract (0,H) (a.gaussianRaw book) opened smooth _
-    (by rw [←congrFun eqKey (a₀ • θ.val)];exact mem) k).trans
-  simpa [op,e,H,a] using menu.gaussian_jet_at anchors hx stamp kernel frames nominal registered upper J
+  rw [actual]
+  apply (native_prod_zero_pullback_jet e H (a.gaussianRaw book) opened smooth (a₀ • θ.val) mem k).trans
+  rw [map_smul]
+  exact menu.gaussian_jet_at anchors hx stamp kernel frames nominal registered upper J
     price paid c (W.row_near c atW).le (W.frame_bound c atW) j a₀ fit θ.val θ.property k hk
 
 open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
@@ -540,7 +603,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.coefficient_joint_price
       max (r*max cap 1) (max (max anchors.stemBudget (max R R₁)) S):=
     max_le_max hangle (max_le_max (max_le_max (anchors.stem_le slot) le_rfl) le_rfl)
   have hostNonneg:0≤max (r*‖angle‖*max cap 1) (max (max ‖stem‖ (max R R₁)) S):=
-    (mul_nonneg (mul_nonneg hr (norm_nonneg _)) ((show (0:ℝ)≤1 from zero_le_one).trans (le_max_right _ _))).trans
+    (mul_nonneg (mul_nonneg hr (ContinuousLinearMap.opNorm_nonneg _)) ((show (0:ℝ)≤1 from zero_le_one).trans (le_max_right _ _))).trans
       (le_max_left _ _)
   have enlarge:(J.factorial:ℝ)*price*(1+((J:ℝ)+1)*
         max (r*‖angle‖*max cap 1) (max (max ‖stem‖ (max R R₁)) S))^J≤
@@ -571,16 +634,20 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.common_coefficient_price
       ∀ t∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),‖t‖≤cap) :
     P.JointCoefficientPrice J v Z ((J.factorial:ℝ)*price*
       (1+((J:ℝ)+1)*max (r*max cap 1) (max (max anchors.stemBudget (max R R₁)) S))^J) := by
-  intro Θ K j count coefficient same l
-  let project:Θ→L[ℝ]NativeMarkSource 96 (P.arity j):=ContinuousLinearMap.proj j
-  have contraction:‖project‖≤1:=by
+  intro j count coefficient same l
+  let project : NativeMomentSpace P.arity →L[ℝ] NativeMarkSource 96 (P.arity j) := ContinuousLinearMap.proj j
+  have contraction : ‖project‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro θ
-    simpa only [one_mul] using norm_le_pi_norm θ j
+    change ‖θ j‖ ≤ 1 * ‖θ‖
+    rw [one_mul]
+    exact norm_le_pi_norm θ j
   exact menu.coefficient_joint_price anchors hx stamp kernel frames nominal registered positive metric
     inside close upper boundedFrame v small J R R₁ S price hp paid rows jets framesPaid j project
-    contraction K cap hcap (fun θ hθ=>menu.product_body_bound anchors hx stamp kernel frames cap hcap
-      angles θ (fun j=>hθ j (Set.mem_univ j))) (fun θ hθ=>hθ j (Set.mem_univ j)) coefficient same l
+    contraction (Set.univ.pi (fun k => bodies i (P.sheet k) (P.arity k))) cap hcap
+    (fun θ hθ => menu.product_body_bound anchors hx stamp kernel frames cap hcap
+      angles θ (fun k => hθ k (Set.mem_univ k)))
+    (fun θ hθ => hθ j (Set.mem_univ j)) coefficient same l
 
 end FirstAnchoredMenu
 end FundedMeanColumns

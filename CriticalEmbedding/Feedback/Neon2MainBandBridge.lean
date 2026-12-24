@@ -2,6 +2,8 @@ import CriticalEmbedding.Feedback.Neon2MainBandExecution
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueOcc
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2MainBandCarrierDispatch
+import CriticalEmbedding.Feedback.Neon2MainBandBridgeHelpers
+import CriticalEmbedding.Feedback.Neon2MainBandBridgeOcc
 
 /-!
 # Two-Band Carrier, Key-Support & Single-Band Transport Adapter (`Neon2MainBandBridge`)
@@ -35,7 +37,6 @@ into `Neon2MainTwoBandAssembly` (ZERO `cbk`/`bank` boilerplate!):
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
@@ -43,6 +44,7 @@ set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
+set_option profiler.threshold 500
 
 open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -86,31 +88,7 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
-private abbrev bridgeMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev bridgeMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-attribute [local instance 2300] bridgeMapNorm bridgeMapSpace
-
-private abbrev bridgeFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-private abbrev bridgeFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (ChartForm V) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-attribute [local instance 2400] bridgeFormNorm bridgeFormSpace
-
-private abbrev bridgeStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
-
-attribute [local instance 2400] bridgeStressReaderNorm
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
 
@@ -150,11 +128,8 @@ theorem run_band_transport_with_elected_rules
     {Hh : L → Type*}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
       (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm)
-    (E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
-      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
-      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R)
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) a_scale xm)
+    (E₀ : ReachedGaussianPartition R)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
     (sheetsCap slots : ℕ) (hslots : 0 < slots)
@@ -471,7 +446,7 @@ theorem run_band_transport_with_elected_rules
         ContDiffOn ℝ ∞ (fun x => Real.sqrt (σ x)) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
         WeightedJetBound (J_neu + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (fun x => Real.sqrt (σ x)) C_sqrt)
     -- Elected sub-ball packets, nodes, and registered `src` / `(phase, wave, keyOwner, keyCenter, keyScale)`
-    (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step), Fin slots → radialMomentBody (arity v.1))
+    (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step), Fin slots → ↥(radialMomentBody (arity v.1)))
     (pack_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step),
       RadialFixedMomentPacket (arity v.1) P_quad slots)
     (hNodePull : ∀ v l, (node_all v l).val = t₀ v.1 + ρ_sub • ((pack_all v).rule.node l).val)
@@ -612,13 +587,11 @@ theorem run_band_transport_with_elected_rules
           LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
             keyOwner keyCenter keyScale key C_att z) := by
   intro live meanRate₀_hi countRate loss_cov M_mag C_att_tot lay index roomOf pickOf
-  classical
   have hgComp (i : ↥E₀.labels) : HasCompactSupport (guard i) :=
     (isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
       (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)
   let Idx := Σ (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
     (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)), Fin slots
-  -- Embed every guard lattice point into `E₀.chargedGridIndex R i r_step` (since `7/2 * w ≤ E₀.width i`).
   have hSiteInGrid (i : ↥E₀.labels) (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) :
       m.val ∈ physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val))
         (isCompact_closedBall _ _) r_step := by
@@ -634,38 +607,17 @@ theorem run_band_transport_with_elected_rules
     Fintype.equivFin lay
       ⟨⟨idx.1, Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step) (toGrid idx.1 idx.2.1 idx.2.2.1)⟩,
        0, idx.2.2.2⟩
-  have hEmbIdxInj : Injective embIdx := by
-    intro x y hxy
-    have h1 := (Fintype.equivFin lay).injective hxy
-    rcases x with ⟨i₁, a₁, m₁, l₁⟩
-    rcases y with ⟨i₂, a₂, m₂, l₂⟩
-    have h2 : i₁ = i₂ := congrArg (fun q : lay => q.1.1) h1
-    subst h2
-    have hSlot : l₁ = l₂ := by
-      have h' := congrArg (fun q : lay => q.2.2) h1
-      simpa using h'
-    have hGridEq : Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₁ m₁) =
-        Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₂ m₂) := by
-      have h' := congrArg (fun q : lay => q.1.2) h1
-      simpa using h'
-    have hPair := (Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step)).injective hGridEq
-    have ha : a₁ = a₂ := congrArg Prod.fst hPair
-    have hm : m₁ = m₂ := Subtype.ext (congrArg (fun p : E₀.chargedGridIndex R i₁ r_step => p.2.val) hPair)
-    subst ha; subst hm; subst hSlot; rfl
-  have hEmbRoom (idx : Idx) : roomOf (embIdx idx) = idx.1 := by
-    simp only [roomOf, embIdx, Equiv.symm_apply_apply]
-  have hEmbPick (idx : Idx) :
-      HEq (pickOf (embIdx idx)) (toGrid idx.1 idx.2.1 idx.2.2.1) := by
-    simp only [pickOf, index, roomOf, embIdx, Equiv.symm_apply_apply]
-    exact HEq.rfl
-  -- Direct non-dependent equalities for `roomOf (embIdx idx)` and `pickOf (embIdx idx)`
-  have hPickPos (idx : Idx) :
-      physicalLatticeSite (r_step : ℝ) (pickOf (embIdx idx)).2.val =
-        physicalLatticeSite (r_step : ℝ) idx.2.2.1.val := by
-    simp only [pickOf, index, roomOf, embIdx, Equiv.symm_apply_apply, toGrid]
-  have hSlotOf (idx : Idx) : ((Fintype.equivFin lay).symm (embIdx idx)).2.2 = idx.2.2.2 := by
-    simp only [embIdx, Equiv.symm_apply_apply]
-  -- Extract rules and sub-ball nodes directly from `pack_all` and `node_all`
+  have hEmbPack :=
+    bandBridge_embIdx_and_srcAt (j₀ := j₀) (site := site) (rim := rim) (phase := phase) (wave := wave)
+      (R := R) (E₀ := E₀) (arity := arity) (hShape := hShape) (d := d) (r_step := r_step) (slots := slots)
+      (guard := guard) (hgComp := hgComp) hSiteInGrid node_all tag src keyOwner keyCenter keyScale hSrcMatch
+  have hEmbIdxInj := hEmbPack.1
+  have hEmbRoom := hEmbPack.2.1
+  have hSrcAt := hEmbPack.2.2
+  have hGeom (idx : Idx) :=
+    bandBridge_body_geom (j₀ := j₀) (site := site) (R := R) (E₀ := E₀) (w := w) (d := d) (r_step := r_step)
+      (ν := ν) (χ := χ) (R_χ := R_χ) hχSupp hPad (guard := guard) (hgComp := hgComp)
+      hPartSpec.2.2.2.2.2.2.2.2.1 hBall8Win hWinObs hObsWin idx
   let rule (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
       (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) :=
     (pack_all ⟨i, toGrid i a m⟩).rule
@@ -676,45 +628,6 @@ theorem run_band_transport_with_elected_rules
   let keyOf (idx : Idx) : Reg := tag (embIdx idx).val
   have hKeyInj : Injective keyOf := fun x y hxy =>
     hEmbIdxInj (Fin.ext (hTagInj hxy))
-  have hBodyInBall (idx : Idx) :
-      primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d ⊆
-        closedBall (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) (R_χ * ((d : ℝ) / site.amplitude ^ ν)) := by
-    intro y hy
-    rw [primaryCutoffBody_offset] at hy
-    have hρPos : 0 < site.amplitude ^ ν := Real.rpow_pos_of_pos site.positive ν
-    have hSub : tsupport (fun u : X => χ (site.amplitude ^ ν • u)) ⊆ closedBall (0 : X) (R_χ / site.amplitude ^ ν) := by
-      refine closure_minimal ?_ isClosed_closedBall
-      intro u hu
-      have hIn := hχSupp (subset_tsupport χ (Function.mem_support.mp hu))
-      rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg hρPos.le] at hIn
-      rw [mem_closedBall, dist_zero_right]
-      exact (le_div_iff₀ hρPos).mpr (by rw [mul_comm]; exact hIn)
-    have hyBall := hSub hy
-    rw [mem_closedBall, dist_zero_right, norm_smul, Real.norm_of_nonneg (inv_nonneg.mpr d.property.le)] at hyBall
-    rw [mem_closedBall, dist_eq_norm]
-    have h1 := mul_le_mul_of_nonneg_left hyBall d.property.le
-    rw [← mul_assoc, mul_inv_cancel₀ d.property.ne', one_mul] at h1
-    exact h1.trans_eq (by ring)
-  have hBodyIn4w (idx : Idx) :
-      primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d ⊆
-        closedBall (R idx.1.val).center (4 * (w : ℝ)) := by
-    intro y hy
-    have h1 := mem_closedBall.mp (hBodyInBall idx hy)
-    have h2 : dist (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) (R idx.1.val).center ≤ (7 / 2 : ℝ) * (w : ℝ) :=
-      mem_closedBall.mp (hPartSpec.2.2.2.2.2.2.2.2.1 idx.1
-        ((mem_physicalLatticeSites _ (hgComp idx.1) r_step _).mp idx.2.2.1.property))
-    exact mem_closedBall.mpr (by linarith only [dist_triangle y (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) (R idx.1.val).center, h1, h2, hPad])
-  have hBodyTgtWin (idx : Idx) :
-      let body := primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d
-      body ⊆ (site.chart (own idx.1.val)).target ∧
-      (site.chart (own idx.1.val)).symm '' body ⊆ site.window (own idx.1.val) := by
-    intro body
-    have hSub8 : body ⊆ ball (R idx.1.val).center (8 * (w : ℝ)) :=
-      (hBodyIn4w idx).trans (closedBall_subset_ball (by linarith only [w.property]))
-    have hSubObs : body ⊆ site.obs (own idx.1.val) := hSub8.trans ((hBall8Win idx.1).trans (hWinObs idx.1))
-    refine ⟨hSubObs.trans (fun z hz => nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff (own idx.1.val)) _ _ hz), ?_⟩
-    rintro _ ⟨z, hz, rfl⟩
-    exact hObsWin (own idx.1.val) z (hSubObs hz)
   have hPhaseWave (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
       (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) (l : Fin slots) :
       let idx : Idx := ⟨i, a, m, l⟩
@@ -733,55 +646,32 @@ theorem run_band_transport_with_elected_rules
         EqOn (phase (keyOf idx) ∘ ((site.chart (own i.val)).symm : X → M))
           (GaussianPrimary.phase ξ_exp pos) Ω := by
     intro idx pos ξ_exp body
-    let u := embIdx idx
-    have hM := hSrcMatch u
-    have hRoomEq : roomOf u = i := hEmbRoom idx
-    have hPosEq : physicalLatticeSite (r_step : ℝ) (pickOf u).2.val = pos := hPickPos idx
-    have hSrcEq : (src u).source = own i.val := by rw [hM.1, hRoomEq]
-    have hCtrEq : (src u).center = pos := by rw [hM.2.1, hPosEq]
-    have hFreqEq : (src u).frequency = ξ_exp := by
-      have hF := hM.2.2.1
-      simp only [u, roomOf, pickOf, index, embIdx, Equiv.symm_apply_apply, toGrid] at hF
-      exact hF
-    refine ⟨by rw [hM.2.2.2.1, hRoomEq], by rw [hM.2.2.2.2.1, hPosEq], hM.2.2.2.2.2.1, hM.2.2.2.2.2.2.1, ?_⟩
-    obtain ⟨hBtgt, hBwin⟩ := hBodyTgtWin idx
-    obtain ⟨Ω, opΩ, hBΩ, hΩtgt, hEqΩ⟩ :=
-      rimAffineOfMat_eqOn_open_of_window rim (src u) (B := body)
+    have hM := hSrcAt idx
+    have hSrcEq : (src (embIdx idx)).source = own i.val := hM.1
+    have hCtrEq : (src (embIdx idx)).center = pos := hM.2.1
+    have hFreqEq : (src (embIdx idx)).frequency = ξ_exp := hM.2.2.1
+    refine ⟨hM.2.2.2.1, hM.2.2.2.2.1, hM.2.2.2.2.2.1, hM.2.2.2.2.2.2.1, ?_⟩
+    have hBtgt := (hGeom idx).2.2.1
+    have hBwin := (hGeom idx).2.2.2
+    have hRimEx :=
+      rimAffineOfMat_eqOn_open_of_window rim (src (embIdx idx)) (B := body)
         (by rw [hSrcEq]; exact hBtgt) (by rw [hSrcEq]; exact hBwin)
-    refine ⟨Ω, opΩ, hBΩ, by rw [← hSrcEq]; exact hΩtgt, ?_⟩
+    refine Exists.elim hRimEx fun Ω hRimSp => ?_
+    refine ⟨Ω, hRimSp.1, hRimSp.2.1, by rw [← hSrcEq]; exact hRimSp.2.2.1, ?_⟩
     rw [hM.2.2.2.2.2.2.2]
     intro z hz
-    have h1 := hEqΩ hz
+    have h1 := hRimSp.2.2.2 hz
     rw [hSrcEq, hFreqEq, hCtrEq] at h1
     exact h1
-  -- Discharge `hOcc` via `transport_pointwise_occ_bound` (using dummy degree-0 `OriginalAngularAtoms` of cardinality `slots`).
-  let atomsDummy (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R i r_step))) :
-      OriginalAngularAtoms (E₀.gaussian R 0 i).law₀ :=
-    E₀.radialSiteMomentAtoms R 0 i (arity i) (hShape i) (pack_all ⟨i, index i l⟩)
-  have hOcc (b : L) (z : X) (_hz : z ∈ site.obs b) :
-      let occ := Finset.univ.filter (fun idx : Idx =>
-        let body := primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
-          (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d
-        (site.chart b).symm z ∈ (site.chart (own idx.1.val)).symm '' body)
-      (occ.card : ℝ) ≤ (countRate : ℝ) * site.amplitude ^ (-(2 * (n : ℝ) * par.β)) := by
-    let reach : ℝ := R_χ * ((d : ℝ) / site.amplitude ^ ν)
-    have hReach0 : 0 ≤ reach := by
-      dsimp only [reach]
-      exact mul_nonneg hRχ (div_nonneg d.property.le (Real.rpow_nonneg site.positive.le _))
-    have hReachW : reach ≤ (w : ℝ) := hPad.trans (by linarith only [w.property])
-    have hMain := transport_pointwise_occ_bound E₀ 0 r_stage par (w : ℝ) hBumps hWidthLe
-      sheetsCap slots hCntLe d r_step hStepEq atomsDummy (fun _ _ => le_rfl)
-      (fun idx : Idx => own idx.1.val)
-      (fun idx : Idx => physicalLatticeSite (r_step : ℝ) idx.2.2.1.val)
-      (fun idx : Idx => primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
-        (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d)
-      (fun idx => (hBodyTgtWin idx).1) hReach0 hReachW hCutReach hBodyInBall
-      embIdx hEmbIdxInj (fun idx => by rw [hEmbRoom idx]) (fun idx => (hPickPos idx).symm) b z
-    exact hMain
+  have hOcc (b : L) (z : X) (_hz : z ∈ site.obs b) :=
+    bandBridge_occ (j₀ := j₀) (site := site) (R := R) (E₀ := E₀) (arity := arity) (hShape := hShape)
+      (r_stage := r_stage) (sheetsCap := sheetsCap) (slots := slots) (P_quad := P_quad) (par := par)
+      (w := w) (d := d) (r_step := r_step) (ν := ν) (χ := χ) (R_χ := R_χ)
+      hRχ hPad hCutReach hCntLe hBumps hWidthLe hStepEq (guard := guard) (hgComp := hgComp)
+      hSiteInGrid pack_all (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.2.1) b z
   have hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β := by
     rw [hStepEq, mul_div_cancel_left₀ _ d.property.ne']
-  obtain ⟨W, cover, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
-      hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩ :=
+  have hExec :=
     execute_transport_band_on_partition (decL := decL) (q := q) j₀ j_grid β_grid basis_grid site phase wave
       r_stage m_grade par rawRates rawCost T_dem V_aux Z_aux R E₀ arity hShape sheetsCap hCntPos hCntLe
       w d r_step w_big ν hν hw1 hdw hrd hd1 hwwbig hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
@@ -800,41 +690,27 @@ theorem run_band_transport_with_elected_rules
       slots rule rule_def node_sub (fun i a m l => hNodePull ⟨i, toGrid i a m⟩ l)
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseWave countRate hOcc hStepRatio hRatio
       B_pos hBpos hBposLe B_mean_hi τ hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
+  refine Exists.elim hExec fun W hE1 =>
+    Exists.elim hE1 fun cover hE2 =>
+      Exists.elim hE2 fun md hE3 =>
+        Exists.elim hE3 fun eW hES => ?_
   let emb : Fin W.weight.count → Fin (Fintype.card lay) := fun u => embIdx (eW u)
   have hEmbInj : Injective emb := hEmbIdxInj.comp eW.injective
-  have hPowDivEq : 2 * Real.sqrt (n : ℝ) * (d : ℝ) * site.amplitude ^ (-par.β) =
-      Real.sqrt (n : ℝ) * ((d : ℝ) * (2 / site.amplitude ^ par.β)) := by
-    rw [Real.rpow_neg site.positive.le]; ring
-  have hMetaOut (u : Fin W.weight.count) :
-      W.label u = Finsupp.single (tag (emb u).val) 1 ∧
-      cover.primary u = tag (emb u).val ∧
-      cover.source u = own (roomOf (emb u)).val ∧
-      cover.body u ⊆ (site.chart (cover.source u)).target ∧
-      (site.chart (cover.source u)).symm '' cover.body u ⊆ site.window (cover.source u) ∧
-      cover.body u ⊆ closedBall (R (roomOf (emb u)).val).center (4 * (w : ℝ)) ∩
-        closedBall (src (emb u)).center (Real.sqrt (n : ℝ) * ((d : ℝ) * (2 / site.amplitude ^ par.β))) := by
-    obtain ⟨hLabU, hPrimU, hSrcU, hBodyU⟩ := hModeMeta u
-    have hR := hEmbRoom (eW u)
-    have hP := hPickPos (eW u)
-    have hSrcCtr : (src (emb u)).center = physicalLatticeSite (r_step : ℝ) (eW u).2.2.1.val := by
-      rw [(hSrcMatch (emb u)).2.1, hP]
-    obtain ⟨hTgt, hWin⟩ := hBodyTgtWin (eW u)
-    refine ⟨hLabU, hPrimU, by rw [hSrcU, hR], by rw [hSrcU, hBodyU]; exact hTgt,
-      by rw [hSrcU, hBodyU]; exact hWin, ?_⟩
-    rw [hBodyU, hR, hSrcCtr]
-    refine subset_inter (hBodyIn4w (eW u)) ((hBodyInBall (eW u)).trans (closedBall_subset_closedBall ?_))
-    rw [← hPowDivEq]; exact hCutReach
-  have hKeySupp : KeyCenteredSupport site keyOwner keyCenter
-      (2 * Real.sqrt (n : ℝ) * (d : ℝ) * site.amplitude ^ (-par.β)) W := by
-    refine keyCenteredSupport_of_primaryCover site phase wave W cover keyOwner keyCenter _ ?_ ?_
-    · intro u
-      rw [(hMetaOut u).2.1, (hMetaOut u).2.2.1]
-      exact (hSrcMatch (emb u)).2.2.2.1
-    · intro u
-      rw [(hMetaOut u).2.1, (hSrcMatch (emb u)).2.2.2.2.1, ← (hSrcMatch (emb u)).2.1, hPowDivEq]
-      exact ((hMetaOut u).2.2.2.2.2).trans inter_subset_right
-  exact ⟨W, cover, md, emb, hEmbInj, hMean0, hImagSm, hMetaOut, hCovCnt, hCovLoss,
-    hKeySupp, hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩
+  have hMetaPack :=
+    bandBridge_metaOut_and_keySupp (j₀ := j₀) (site := site) (phase := phase) (wave := wave)
+      (R := R) (E₀ := E₀) (r_stage := r_stage) (par := par)
+      (w := w) (d := d) (ν := ν) (χ := χ) (R_χ := R_χ)
+      (tag := tag) (lay := lay)
+      (roomOf := roomOf) (src := src) (keyOwner := keyOwner) (keyCenter := keyCenter)
+      (W := W) (cover := cover)
+      (fun idx : Idx => idx.1) (fun idx : Idx => physicalLatticeSite (r_step : ℝ) idx.2.2.1.val)
+      eW embIdx hES.2.2.1 hEmbRoom
+      (fun idx => ⟨(hSrcAt idx).2.1, (hSrcAt idx).2.2.2.1, (hSrcAt idx).2.2.2.2.1⟩)
+      (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.1)
+      (fun idx => ⟨(hGeom idx).2.2.1, (hGeom idx).2.2.2⟩) hCutReach
+  exact ⟨W, cover, md, emb, hEmbInj, hES.1, hES.2.1, hMetaPack.1, hES.2.2.2.1, hES.2.2.2.2.1,
+    hMetaPack.2, hES.2.2.2.2.2.1, hES.2.2.2.2.2.2.1, hES.2.2.2.2.2.2.2.1, hES.2.2.2.2.2.2.2.2.1,
+    hES.2.2.2.2.2.2.2.2.2⟩
 
 end SingleBandAdapter
 

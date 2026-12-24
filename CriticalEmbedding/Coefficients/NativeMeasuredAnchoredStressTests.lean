@@ -72,6 +72,48 @@ private theorem clm_norm_sub_le_of_dist_le
   have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
   exact hd.symm ▸ hxy
 
+private theorem clm_dist_le_of_norm_sub_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : ‖x - y‖ ≤ a) :
+    _root_.Dist.dist x y ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd ▸ hxy
+
+private theorem clm_norm_sub_lt_of_mem_ball
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : x ∈ Metric.ball y a) :
+    ‖x - y‖ < a := by
+  have hlt : _root_.Dist.dist x y < a := Metric.mem_ball.mp hxy
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hlt
+
+private theorem clm_mem_ball_of_norm_sub_lt
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : ‖x - y‖ < a) :
+    x ∈ Metric.ball y a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact Metric.mem_ball.mpr (hd.symm ▸ hxy)
+
+private theorem clm_mem_ball_zero_of_norm_lt
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x : E →L[ℝ] F} {a : ℝ} (hx : ‖x‖ < a) :
+    x ∈ Metric.ball (0 : E →L[ℝ] F) a := by
+  have hd : _root_.Dist.dist x 0 = ‖x‖ := dist_zero_right x
+  exact Metric.mem_ball.mpr (hd.symm ▸ hx)
+
+private theorem clm_norm_lt_of_mem_ball_zero
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x : E →L[ℝ] F} {a : ℝ} (hx : x ∈ Metric.ball (0 : E →L[ℝ] F) a) :
+    ‖x‖ < a := by
+  have hlt : _root_.Dist.dist x 0 < a := Metric.mem_ball.mp hx
+  have hd : _root_.Dist.dist x 0 = ‖x‖ := dist_zero_right x
+  exact hd.symm ▸ hlt
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
@@ -414,21 +456,21 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
       ‖N.row u-(live.nominalJetPair book).1‖≤δ₁/2 ∧
         ‖fderiv ℝ N.row u-(live.nominalJetPair book).2‖≤δ₁/2 := by
     rw [eqn]
-    exact ⟨by simpa only [dist_eq_norm] using (le_max_left (_root_.Dist.dist (N.row u) nominal.1)
-      (_root_.Dist.dist (fderiv ℝ N.row u) nominal.2)).trans «near»,
-      by simpa only [dist_eq_norm] using (le_max_right (_root_.Dist.dist (N.row u) nominal.1)
-        (_root_.Dist.dist (fderiv ℝ N.row u) nominal.2)).trans «near»⟩
+    exact ⟨clm_norm_sub_le_of_dist_le ((le_max_left (_root_.Dist.dist (N.row u) nominal.1)
+      (_root_.Dist.dist (fderiv ℝ N.row u) nominal.2)).trans «near»),
+      clm_norm_sub_le_of_dist_le ((le_max_right (_root_.Dist.dist (N.row u) nominal.1)
+        (_root_.Dist.dist (fderiv ℝ N.row u) nominal.2)).trans «near»)⟩
   have cy:=inside y withinY
   have cz:=inside z withinZ
   have buyer:=T.anchored_column_oscillation pos haar compact δpos δsmall A l.2 p hw angularScale
     (lt_of_lt_of_eq P.radius_pos menu.radius) menu.scale_le N y z hη hp cy.1 cz.1 cy.2 cz.2 fy fz drow djet dframe
-    (fun C nearC=>onto C (by simpa only [←eqn] using nearC))
+    (fun C nearC=>onto C (by rw [←eqn]; exact nearC))
   have diff:‖live.jointColumnAtScale (registry:=book) angularScale (frozen_mean_host N stem z)-
       live.jointColumnAtScale (registry:=book) angularScale (frozen_mean_host N stem y)‖≤price*η:=by
     apply buyer
     intro C hC D₁ hD b hb
     have nearCD:_root_.Dist.dist (C,D₁) (live.nominalJetPair book)≤δ₁ :=
-      max_le (by simpa only [dist_eq_norm] using hC) (by simpa only [dist_eq_norm] using hD)
+      max_le (clm_dist_le_of_norm_sub_le hC) (clm_dist_le_of_norm_sub_le hD)
     exact (one i true live stem stemClose C D₁ nearCD b hb).2 1 le_rfl
   let col (u:Model):=N.primaryColumn u (P.sheetLaw j) (P.mark j u)
   have identify (u:Model) (hu:u∈P.window) (hm:N.metric u=met) :
@@ -443,11 +485,11 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.vector_oscillation
     exact (value i true live stem stemClose (N.row y) (fderiv ℝ N.row y) centerNear (N.frame y) fy).1
   have moveCol:‖col z-col y‖≤price*η:=by rw [identify z hz mz,identify y P.atCenter my];exact diff
   let O:=Metric.ball nominal.1 δread
-  have valid (C:Vg→L[ℝ]ObsOut) (hC:C∈O) := read C (by simpa only [Metric.mem_ball,dist_eq_norm] using hC)
+  have valid (C:Vg→L[ℝ]ObsOut) (hC:C∈O) := read C (clm_norm_sub_lt_of_mem_ball hC)
   exact normalizedMeanGraphColumn_oscillation N y z P.graph P.coordinates menu.center_projection
     menu.coordinates_norm met pos my mz O Metric.isOpen_ball (convex_ball _ _) (fun C hC=>(valid C hC).1)
-    (by simpa only [Metric.mem_ball,dist_eq_norm] using readY)
-    (by simpa only [Metric.mem_ball,dist_eq_norm] using readZ) hK hη hp hM
+    (clm_mem_ball_of_norm_sub_lt readY)
+    (clm_mem_ball_of_norm_sub_lt readZ) hK hη hp hM
     (fun C hC=>(valid C hC).2) drow col basePrice moveCol
 
 /-- The original coordinate margin persists on any specified subset of the first room
@@ -551,7 +593,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.closedBall_of_
   refine W.closedBall_of_spatial_price anchors hx stamp kernel frames registered value
     stress metric s hs inside «near» frame (fun z hz=>(inverse z hz).1) w vectorFee ?_ fits
   intro j
-  simpa [vectorFee,H,Nat.factorial,add_assoc] using (columns j).2
+  simpa [vectorFee,H,Nat.factorial,add_assoc,one_add_one_eq_two] using (columns j).2
 
 theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
@@ -586,27 +628,28 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
       (fc:‖N.frame z‖<upper) (raw:‖P.templateRaw slots z‖<Mraw)
       (small:∀ j,‖P.vector z j-P.vector y j‖<γ/2) : z∈W := by
     have delta:‖P.vector z-P.vector y‖<γ/2:=(pi_norm_lt_iff (half_pos hγ)).mpr small
-    exact ⟨⟨⟨⟨hz,jump⟩,by simpa only [Metric.mem_ball,dist_zero_right] using fc⟩,
-      by simpa only [Metric.mem_ball,dist_zero_right] using raw⟩,
-      by simpa only [Metric.mem_ball,dist_zero_right] using delta⟩
+    exact ⟨⟨⟨⟨hz,jump⟩,clm_mem_ball_zero_of_norm_lt fc⟩,
+      mem_ball_zero_iff.mpr raw⟩,
+      mem_ball_zero_iff.mpr delta⟩
   have cy:y∈W:=accept y P.atCenter «near» frame
     ((P.templateRaw_bound slots y P.atCenter A B columns reader).trans_lt (by dsimp [Mraw]; linarith))
     (fun _=>by simpa only [sub_self,norm_zero] using half_pos hγ)
   have margin (z:Model) (hz:z∈W) (u:CriticalEmbedding.E n) (unit:‖u‖=1) :
       ∃ j,γ/2≤ inner ℝ (P.vector z j) u := by
     obtain ⟨j,h⟩:=floor u unit
-    have dv:‖P.vector z-P.vector y‖<γ/2:=by simpa only [Metric.mem_ball,dist_zero_right] using hz.2
+    have dv:‖P.vector z-P.vector y‖<γ/2:=mem_ball_zero_iff.mp hz.2
     have diff:‖P.vector z j-P.vector y j‖≤γ/2:=(norm_le_pi_norm (P.vector z-P.vector y) j).trans dv.le
     have h₁:=real_inner_le_norm (P.vector y j-P.vector z j) u
     rw [inner_sub_left,unit,mul_one,norm_sub_rev] at h₁
     exact ⟨j,by linarith⟩
-  refine ⟨{domain:=W,opened:=op,center:=cy,subset:=sub,row_near:=fun _ hz=>hz.1.1.1.2,
+  refine ⟨{
+    domain:=W,opened:=op,center:=cy,subset:=sub,row_near:=fun _ hz=>hz.1.1.1.2,
     frame_bound:=?_,regular:=reg.mono sub,cost:=?_,margin:=?_,«hull»:=?_,accept:=accept}⟩
   · intro z hz
-    have h:‖N.frame z‖<upper:=by simpa only [Metric.mem_ball,dist_zero_right] using hz.1.1.2
+    have h:‖N.frame z‖<upper:=clm_norm_lt_of_mem_ball_zero hz.1.1.2
     exact h.le
   · intro z hz
-    have h:‖P.templateRaw slots z‖<Mraw:=by simpa only [Metric.mem_ball,dist_zero_right] using hz.1.2
+    have h:‖P.templateRaw slots z‖<Mraw:=mem_ball_zero_iff.mp hz.1.2
     exact h.le
   · intro z hz a u hu
     obtain ⟨j,hj⟩:=margin z hz u hu
@@ -618,7 +661,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     apply closedBall_subset_convexHull_of_finite_support
     intro u hu
     obtain ⟨j,hj⟩:=margin z hz u hu
-    exact ⟨j,by rw [real_inner_comm u (P.vector z j)];exact hj⟩
+    exact ⟨j,hj.trans_eq (real_inner_comm u (P.vector z j))⟩
 
 end FirstAnchoredMenu
 end FundedMeanColumns

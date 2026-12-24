@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredRoomCore
 
 /-! Flight rooms for the selected labels. -/
@@ -644,7 +645,7 @@ theorem OriginalTerminalTemplates.Anchors.first_gaussian_flight_room (flight : B
             ∃ menu:anchors.HaarMenu hx (terminalMark (chart i) terminalWidth xm)
               (actualAngularKernel terminalWidth xm : Set (Old xm)) (seeds.basis a) P,
               Nonempty (menu.WindowReceipt anchors hx _ _ _ source) :=
-  anchors.first_gaussian_flight_room_with_orders (grades:=PaidMaterialGrades.blockGrades n) (flight:=flight) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
+  anchors.first_gaussian_flight_room_with_orders (sampleAll:=false) (grades:=PaidMaterialGrades.blockGrades n) (flight:=flight) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
     (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q) (seeds:=seeds)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund)
     (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
