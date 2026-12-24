@@ -130,10 +130,10 @@ theorem room_sheet_failure_bound_on_unitBall
       ENNReal.ofReal (bank.ordinaryRatioBudget * ε₀ / a) := by
   intro K hj θOf
   have hOrig := trace.ordinary_sheet_price (anchors := bank)
-    (fun _ _ => inferInstance) (fun _ _ => nativeSamplingUnitBall_compact _) j z₀ hz₀ ε₀ hε0 hε1
+    (fun _ k => nativeMark_volume_haar k) (fun _ _ => nativeSamplingUnitBall_compact _) j z₀ hz₀ ε₀ hε0 hε1
   have hFin : R.packet.sheetLaw j (spectralFailure (R.packet.fieldRatio j z₀) ε₀) ≠ ⊤ := by
-    letI := R.haar j
-    letI : IsFiniteMeasure (R.packet.sheetLaw j) :=
+    haveI := R.haar j
+    haveI : IsFiniteMeasure (R.packet.sheetLaw j) :=
       (compactMaterialHaar_spec _ _ (R.compact j)).1
     exact measure_ne_top _ _
   have hENN : R.packet.sheetLaw j (spectralFailure (R.packet.fieldRatio j z₀) ε₀) ≤
