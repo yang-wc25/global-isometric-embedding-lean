@@ -214,17 +214,15 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     (rates : MixedInverseRates) (budget : MaterialGridKernelCosts) (J stage : ℕ)
     (par : PhysicalFeedbackParameters n stage) (Δ : ℝ)
     (hSiteSmall : (site.scale : ℝ) ≤ 1)
-    {own₀ own₁ : M → L} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {laws₀ : ∀ i, H₀ i → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies₀ : ∀ i, H₀ i → ∀ k, Set (NativeMarkSource 96 k)} {r₀ : ℝ}
-    {laws₁ : ∀ i, H₁ i → ∀ k, Measure (NativeMarkSource 96 k)}
-    {bodies₁ : ∀ i, H₁ i → ∀ k, Set (NativeMarkSource 96 k)} {r₁ : ℝ}
-    (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own₀ xm) j₀ met
-      (laws₀ (own₀ xm)) (bodies₀ (own₀ xm)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
-    (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own₁ xm) j₀ met
-      (laws₁ (own₁ xm)) (bodies₁ (own₁ xm)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
+    {own₀ own₁ : M → L} {met : S ≃L[ℝ] StrongDual ℝ S} {r₀ r₁ : ℝ}
+    (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) (Hh := H₀ (own₀ xm)) site (own₀ xm) j₀ met
+      (constRadialLaw H₀ (own₀ xm)) (constRadialBody H₀ (own₀ xm)) r₀ xm)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := own₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀)
+    (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) (Hh := H₁ (own₁ xm)) site (own₁ xm) j₀ met
+      (constRadialLaw H₁ (own₁ xm)) (constRadialBody H₁ (own₁ xm)) r₁ xm)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := own₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁)
     (sheets₀ slots₀ : ℕ) (hslots₀ : 0 < slots₀)
     (sheets₁ slots₁ : ℕ) (hslots₁ : 0 < slots₁)
     (step₀ step₁ : Pos)
@@ -255,10 +253,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     (shape₀ : ∀ i, (R₀ i.val).packet.arity = fun j => arity₀ i j + 1)
     (arity₁ : ∀ i : ↥E₁.labels, Fin (R₁ i.val).packet.count → ℕ)
     (shape₁ : ∀ i, (R₁ i.val).packet.arity = fun j => arity₁ i j + 1)
-    (node₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → radialMomentBody (arity₀ v.1))
+    (node₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → ↥(radialMomentBody (arity₀ v.1)))
     (weight₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → ℝ)
     (hpos₀ : ∀ v j, 0 < weight₀ v j) (htot₀ : ∀ v, ∑ j, weight₀ v j = 1)
-    (node₁ : ∀ v : (Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → radialMomentBody (arity₁ v.1))
+    (node₁ : ∀ v : (Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → ↥(radialMomentBody (arity₁ v.1)))
     (weight₁ : ∀ v : (Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁), Fin slots₁ → ℝ)
     (hpos₁ : ∀ v j, 0 < weight₁ v j) (htot₁ : ∀ v, ∑ j, weight₁ v j = 1)
     (other : Reg → M → ℝ) (later : Reg → ℝ)
