@@ -90,6 +90,12 @@ attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominal
 
 universe uM uL
 
+private theorem forall_of_equiv_apply {α β : Type*} (e : α ≃ β) {P : β → Prop}
+    (h : ∀ a : α, P (e a)) (b : β) : P b := by
+  have h1 := h (e.symm b)
+  rw [e.apply_symm_apply] at h1
+  exact h1
+
 private lemma heq_apply_eq'' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} (hk : k₁ = k₂)
     {f₁ : α k₁ → β} {f₂ : α k₂ → β} (hf : HEq f₁ f₂)
     {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
@@ -230,7 +236,8 @@ theorem room_sheet_trace_cell_data
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
   subst hnormal
-  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  revert j_r
+  refine forall_of_equiv_apply labels fun j_p => ?_
   intro Out met eb Stem Raw e_ang hj
   let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
