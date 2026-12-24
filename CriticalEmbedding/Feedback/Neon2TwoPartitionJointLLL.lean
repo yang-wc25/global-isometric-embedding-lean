@@ -1,9 +1,11 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
 import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
 
 noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -53,6 +55,7 @@ open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 universe u v
 
@@ -128,7 +131,17 @@ theorem exists_twoPartition_charged_mixed_grid_packets
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
             (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₀ : ReachedGaussianPartition R₀)
+        (E₀ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₀)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₀)
         (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
         (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
           (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
@@ -138,7 +151,17 @@ theorem exists_twoPartition_charged_mixed_grid_packets
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
             (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₁ : ReachedGaussianPartition R₁)
+        (E₁ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₁)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
         (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
         (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
@@ -380,8 +403,12 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2.2.2⟩
   have hDep : Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := dependency
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
   obtain ⟨packets₀, packets₁, ordinaryPassed, allPassed, _⟩ :=
-    twoPartition_registered_radial_moment_subzones R₀ E₀ R₁ E₁
+    twoPartition_registered_radial_moment_subzones (H₀ := HCore) (H₁ := HCore)
+      (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
       w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁
       degree₀ slots₀ sheets₀ reserve₀ degree₁ slots₁ sheets₁ reserve₁
       count₀ count₁ arity₀ arity₁ pos₀ pos₁ strata₀ strata₁
@@ -438,274 +465,5 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     exact hPass
 
 end TwoPartitionPacketElection
-
-/-! ## Section 5: Pre-State Two-Partition Sampling Entry (`exists_twoPartition_sampling_entry`) -/
-
-section TwoPartitionSamplingEntry
-
-/-- **Two-Partition Band-0 ⊕ Band-1 Sampling Entry**:
-Pays `Real.exp 1 * p * (4 * 82 * cap^4 + 1) < 1` for Band 0 (`w₀ = 33 * h^(e/2 - e/640) / 128`,
-`step₀ = d₀ * h^par.β`) ⊕ Band 1 (`w₁ = d₀ = √(h^e)`, `step₁ = d₁ * h^par.β = d₀ * h^(2*par.β)`)
-under the **EXACT EXISTING `par` GAP** `12 * n * (3 * par.β) < min (par.η - par.β) (c * par.η - 2 * dv * par.β)`!
-Notice how `halo / d₀ = span * h^(-par.β)` and `16 * d₀ / step₁ = 16 * h^(-2*par.β)` multiply to
-`O(h^(-3*n*par.β))` with exact cancellation of `d₀`. -/
-theorem exists_twoPartition_sampling_entry {n stage : ℕ}
-    (par : PhysicalFeedbackParameters n stage)
-    (c : ℝ) (dv roomCap₀ sheets₀ slots₀ roomBase₁ sheets₁ slots₁ : ℕ)
-    (span ordinary mixed : ℝ≥0)
-    (gap : 12 * (n : ℝ) * (par.β + par.β + par.β) <
-      min (par.η - par.β) (c * par.η - 2 * (dv : ℝ) * par.β)) :
-    let e := blockExponent stage
-    ∃ entry > 0, entry ≤ 1 ∧ ∀ h : ℝ, 0 < h → h ≤ entry →
-      let halo := (span : ℝ) * h ^ (e / 2 - par.β)
-      let w₀ := 33 * h ^ (e / 2 - e / 640) / 128
-      let d₀ := Real.sqrt (h ^ e)
-      let d₁ := Real.sqrt (h ^ (e + 2 * par.β))
-      let step₀ := d₀ * h ^ par.β
-      let step₁ := d₁ * h ^ par.β
-      let bound₀ := ((roomCap₀ * sheets₀ * slots₀ : ℕ) : ℝ) * (2 * (halo / step₀) + 5) ^ n
-      let bound₁ := ((roomBase₁ * sheets₁ * slots₁ : ℕ) : ℝ) *
-        (2 * ((n : ℝ) + 1) * (halo / d₀ + 16) + 5) ^ n *
-        (2 * (16 * d₀ / step₁) + 5) ^ n
-      let cap := ⌈bound₀ + bound₁⌉₊
-      let p := (ordinary : ℝ) * h ^ (par.η - par.β) +
-        (mixed : ℝ) * h ^ (c * par.η - 2 * (dv : ℝ) * par.β)
-      0 ≤ halo ∧ halo ≤ w₀ ∧ 0 < d₀ ∧ 0 < d₁ ∧ 0 < step₀ ∧ 0 < step₁ ∧
-        Real.exp 1 * p *
-          ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := by
-  intro e
-  let tags₀ : ℕ := roomCap₀ * sheets₀ * slots₀
-  let tags₁ : ℕ := roomBase₁ * sheets₁ * slots₁
-  let shapes : ℕ := Fintype.card (Option (Fin 4 → Fin 3))
-  let C₀ : ℝ≥0 := (tags₀ : ℝ≥0) * (2 * span + 5) ^ n
-  let C₁ : ℝ≥0 := (tags₁ : ℝ≥0) * (2 * ((n : ℝ≥0) + 1) * (span + 16) + 5) ^ n * 37 ^ n
-  let C : ℝ≥0 := C₀ + C₁ + 1
-  let dep : ℝ≥0 := 4 * (shapes : ℝ≥0) * C ^ 4
-  let weight : ℝ≥0 := ⟨Real.exp 1, (Real.exp_pos _).le⟩
-  obtain ⟨cap₀, pos, small, paid⟩ :=
-    exists_sampling_power_cap par c dv gap (weight * ordinary) (weight * mixed) dep
-  have gain : 0 < e / 640 - par.β := by
-    have bounds := par.fine_width
-    have ep := blockExponent_pos stage
-    dsimp only [e]
-    linarith only [bounds, ep]
-  let flight := fixedSourceThreshold (128 * (span : ℝ)) (e / 640 - par.β) 33
-  have bought := fixedSourceThreshold_spec (show 0 ≤ 128 * (span : ℝ) by positivity)
-    gain (by norm_num : (0 : ℝ) < 33)
-  refine ⟨min cap₀ flight, lt_min pos bought.1, (min_le_left _ _).trans small.le, ?_⟩
-  intro h hp under halo w₀ d₀ d₁ step₀ step₁ bound₀ bound₁ cap p
-  have h1 : h ≤ 1 := (under.trans (min_le_left _ _)).trans small.le
-  have first := bought.2.2 h 1 hp (under.trans (min_le_right _ _)) one_pos le_rfl 1 le_rfl
-    (128 * (span : ℝ)) (by positivity) le_rfl
-  have absorb : h ^ (e / 640 - par.β) * (128 * (span : ℝ)) ≤ 33 := by
-    simpa only [mul_one, one_mul, pow_one] using first
-  have partialPow : h ^ (e / 2 - par.β) = h ^ (e / 640 - par.β) * h ^ (e / 2 - e / 640) := by
-    rw [← Real.rpow_add hp]; congr 1; ring
-  have haloSmall : halo ≤ w₀ := by
-    dsimp only [halo, w₀]
-    rw [partialPow]
-    nlinarith only [mul_le_mul_of_nonneg_right absorb (Real.rpow_nonneg hp.le (e / 2 - e / 640))]
-  have hHaloNN : 0 ≤ halo := mul_nonneg span.property (Real.rpow_nonneg hp.le _)
-  have hd₀Eq : d₀ = h ^ (e / 2) := by
-    dsimp only [d₀]
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]; congr 1; ring
-  have hd₁Eq : d₁ = h ^ (e / 2 + par.β) := by
-    dsimp only [d₁]
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]; congr 1; ring
-  have hd₀Pos : 0 < d₀ := hd₀Eq ▸ Real.rpow_pos_of_pos hp _
-  have hd₁Pos : 0 < d₁ := hd₁Eq ▸ Real.rpow_pos_of_pos hp _
-  have hStep₀Eq : step₀ = h ^ (e / 2 + par.β) := by
-    dsimp only [step₀]
-    rw [hd₀Eq, ← Real.rpow_add hp]
-  have hStep₁Eq : step₁ = h ^ (e / 2 + 2 * par.β) := by
-    dsimp only [step₁]
-    rw [hd₁Eq, ← Real.rpow_add hp]; congr 1; ring
-  have hStep₀Pos : 0 < step₀ := mul_pos hd₀Pos (Real.rpow_pos_of_pos hp _)
-  have hStep₁Pos : 0 < step₁ := mul_pos hd₁Pos (Real.rpow_pos_of_pos hp _)
-  let A₁ : ℝ := h ^ (-par.β)
-  let A₂ : ℝ := h ^ (-(2 * par.β))
-  let A : ℝ := h ^ (-(par.β + par.β + par.β))
-  have hA₁One : 1 ≤ A₁ := by
-    simpa only [A₁, Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1
-      (show -par.β ≤ 0 by linarith only [par.beta_pos])
-  have hA₂One : 1 ≤ A₂ := by
-    simpa only [A₂, Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1
-      (show -(2 * par.β) ≤ 0 by linarith only [par.beta_pos])
-  have hAOne : 1 ≤ A := by
-    simpa only [A, Real.rpow_zero] using Real.rpow_le_rpow_of_exponent_ge hp h1
-      (show -(par.β + par.β + par.β) ≤ 0 by linarith only [par.beta_pos])
-  have hA₂LeA : A₂ ≤ A := Real.rpow_le_rpow_of_exponent_ge hp h1
-    (by linarith only [par.beta_pos])
-  have hAMul : A₁ * A₂ = A := by
-    dsimp only [A₁, A₂, A]
-    rw [← Real.rpow_add hp]; congr 1; ring
-  have hRatio₀ : halo / step₀ = (span : ℝ) * A₂ := by
-    dsimp only [halo, A₂]
-    rw [hStep₀Eq, mul_div_assoc, ← Real.rpow_sub hp]
-    congr 2; ring
-  have hBound₀ : bound₀ ≤ (C₀ : ℝ) * A ^ n := by
-    have hBase : 2 * (halo / step₀) + 5 ≤ (2 * (span : ℝ) + 5) * A := by
-      rw [hRatio₀]
-      nlinarith only [hA₂LeA, hAOne, span.property]
-    have hPow := pow_le_pow_left₀ (by positivity : 0 ≤ 2 * (halo / step₀) + 5) hBase n
-    rw [mul_pow] at hPow
-    dsimp only [bound₀, C₀, tags₀]
-    push_cast
-    calc
-      (roomCap₀ : ℝ) * (sheets₀ : ℝ) * (slots₀ : ℝ) * (2 * (halo / step₀) + 5) ^ n
-          ≤ (roomCap₀ : ℝ) * (sheets₀ : ℝ) * (slots₀ : ℝ) * ((2 * (span : ℝ) + 5) ^ n * A ^ n) :=
-        mul_le_mul_of_nonneg_left hPow (by positivity)
-      _ = (roomCap₀ : ℝ) * (sheets₀ : ℝ) * (slots₀ : ℝ) * (2 * (span : ℝ) + 5) ^ n * A ^ n := by ring
-  have hRatio₁a : halo / d₀ = (span : ℝ) * A₁ := by
-    dsimp only [halo, A₁]
-    rw [hd₀Eq, mul_div_assoc, ← Real.rpow_sub hp]
-    congr 2; ring
-  have hRatio₁b : 16 * d₀ / step₁ = 16 * A₂ := by
-    dsimp only [A₂]
-    rw [hd₀Eq, hStep₁Eq, mul_div_assoc, ← Real.rpow_sub hp]
-    congr 2; ring
-  have hBound₁ : bound₁ ≤ (C₁ : ℝ) * A ^ n := by
-    have hF1 : 2 * ((n : ℝ) + 1) * (halo / d₀ + 16) + 5 ≤
-        (2 * ((n : ℝ) + 1) * ((span : ℝ) + 16) + 5) * A₁ := by
-      rw [hRatio₁a]
-      have hn1 : (0 : ℝ) ≤ (n : ℝ) + 1 := by positivity
-      nlinarith only [hA₁One, hn1, span.property]
-    have hF2 : 2 * (16 * d₀ / step₁) + 5 ≤ 37 * A₂ := by
-      rw [hRatio₁b]
-      nlinarith only [hA₂One]
-    have hP1 := pow_le_pow_left₀ (by positivity : 0 ≤ 2 * ((n : ℝ) + 1) * (halo / d₀ + 16) + 5) hF1 n
-    have hP2 := pow_le_pow_left₀ (by positivity : 0 ≤ 2 * (16 * d₀ / step₁) + 5) hF2 n
-    rw [mul_pow] at hP1 hP2
-    have hProd := mul_le_mul hP1 hP2 (by positivity) (by positivity)
-    have hApow : A₁ ^ n * A₂ ^ n = A ^ n := by rw [← mul_pow, hAMul]
-    dsimp only [bound₁, C₁, tags₁]
-    push_cast
-    calc
-      (roomBase₁ : ℝ) * (sheets₁ : ℝ) * (slots₁ : ℝ) *
-          (2 * ((n : ℝ) + 1) * (halo / d₀ + 16) + 5) ^ n * (2 * (16 * d₀ / step₁) + 5) ^ n
-          = (roomBase₁ : ℝ) * (sheets₁ : ℝ) * (slots₁ : ℝ) *
-              ((2 * ((n : ℝ) + 1) * (halo / d₀ + 16) + 5) ^ n * (2 * (16 * d₀ / step₁) + 5) ^ n) := by ring
-      _ ≤ (roomBase₁ : ℝ) * (sheets₁ : ℝ) * (slots₁ : ℝ) *
-            (((2 * ((n : ℝ) + 1) * ((span : ℝ) + 16) + 5) ^ n * A₁ ^ n) * (37 ^ n * A₂ ^ n)) :=
-          mul_le_mul_of_nonneg_left hProd (by positivity)
-      _ = (roomBase₁ : ℝ) * (sheets₁ : ℝ) * (slots₁ : ℝ) *
-            (2 * ((n : ℝ) + 1) * ((span : ℝ) + 16) + 5) ^ n * 37 ^ n * (A₁ ^ n * A₂ ^ n) := by ring
-      _ = (roomBase₁ : ℝ) * (sheets₁ : ℝ) * (slots₁ : ℝ) *
-            (2 * ((n : ℝ) + 1) * ((span : ℝ) + 16) + 5) ^ n * 37 ^ n * A ^ n := by rw [hApow]
-  have hSumNN : 0 ≤ bound₀ + bound₁ := by dsimp only [bound₀, bound₁]; positivity
-  have hAn : 1 ≤ A ^ n := one_le_pow₀ hAOne
-  have hCapLe : (cap : ℝ) ≤ (C : ℝ) * A ^ n := by
-    have hCeil : (cap : ℝ) ≤ bound₀ + bound₁ + 1 := (Nat.ceil_lt_add_one hSumNN).le
-    have hCcast : (C : ℝ) = (C₀ : ℝ) + (C₁ : ℝ) + 1 := by dsimp only [C]; push_cast; ring
-    rw [hCcast]
-    linarith only [hCeil, hBound₀, hBound₁, hAn]
-  have coarse : (A ^ n) ^ 4 ≤ (A ^ n) ^ 12 := pow_le_pow_right₀ hAn (by norm_num)
-  have power : (A ^ n) ^ 12 = h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β))) := by
-    dsimp only [A]
-    rw [← Real.rpow_mul_natCast hp.le, ← Real.rpow_mul_natCast hp.le]
-    congr 1; push_cast; ring
-  have neighbor : ((4 * (shapes * cap ^ 4) : ℕ) : ℝ) ≤
-      (dep : ℝ) * h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β))) := by
-    have lift := pow_le_pow_left₀ (Nat.cast_nonneg cap) hCapLe 4
-    rw [mul_pow] at lift
-    have lift12 := lift.trans (mul_le_mul_of_nonneg_left coarse (pow_nonneg C.property _))
-    rw [power] at lift12
-    have hmul := mul_le_mul_of_nonneg_left lift12 (show (0 : ℝ) ≤ 4 * (shapes : ℝ) by positivity)
-    dsimp only [dep]
-    push_cast at hmul ⊢
-    linarith only [hmul]
-  refine ⟨hHaloNN, haloSmall, hd₀Pos, hd₁Pos, hStep₀Pos, hStep₁Pos, ?_⟩
-  have pNN : 0 ≤ p := add_nonneg (mul_nonneg ordinary.property (Real.rpow_nonneg hp.le _))
-    (mul_nonneg mixed.property (Real.rpow_nonneg hp.le _))
-  have reserve := paid h hp (under.trans (min_le_left _ _))
-  have spend : Real.exp 1 * p *
-      (1 + (dep : ℝ) * h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β)))) ≤ 1 / 4 := by
-    calc
-      _ = (((weight * ordinary : ℝ≥0) : ℝ) * h ^ (par.η - par.β) +
-          ((weight * mixed : ℝ≥0) : ℝ) * h ^ (c * par.η - 2 * (dv : ℝ) * par.β)) *
-          (1 + (dep : ℝ) * h ^ (-(12 * (n : ℝ) * (par.β + par.β + par.β)))) := by
-        have hw : (weight : ℝ) = Real.exp 1 := rfl
-        dsimp only [p]
-        rw [NNReal.coe_mul weight ordinary, NNReal.coe_mul weight mixed, hw]
-        ring
-      _ ≤ 1 / 4 := reserve
-  apply lt_of_le_of_lt _ (by norm_num : (1 / 4 : ℝ) < 1)
-  refine (mul_le_mul_of_nonneg_left ?_ (mul_nonneg (Real.exp_pos _).le pNN)).trans spend
-  simpa only [add_comm] using add_le_add neighbor (le_refl (1 : ℝ))
-
-/-- **Calibrated Two-Partition Cluster Entry (matching `calibrated_quartic_cluster_entry`)**:
-Combines `calibratedSpatialMomentGaussianSeedCosts` parameter invariance, `h ^ (par.η / 2) < ε₀`,
-and `exists_twoPartition_sampling_entry` with `reserve := min reserve₀ reserve₁`, ready to plug
-directly into `exists_twoPartition_charged_mixed_grid_packets`! -/
-theorem calibrated_twoPartition_cluster_entry
-    {n codim₁ : ℕ} {M : Type u} {L : Type v} {S : Type} {JIdx F₁ : Type*}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [Fintype JIdx] [DecidableEq JIdx]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
-    (dual : Basis JIdx ℝ (StrongDual ℝ (E n))) (normal : Basis JIdx ℝ F₁)
-    (atlas : BufferedScalarAtlas L n M) (geo : MixedPriceGeometry atlas)
-    (stage grade : ℕ) (rates : Fin 3 → MixedInverseRates)
-    (costs : NativeGridSeedCosts) (dᵥ : ℕ) (exponent : {v : ℝ // 0 < v})
-    (ε₀ : ℝ) (thin : 0 < ε₀)
-    (roomCap₀ sheets₀ slots₀ roomBase₁ sheets₁ slots₁ : ℕ)
-    (span single pair reserve₀ reserve₁ : ℝ≥0) (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁) :
-    let dim := fun _ : Unit => dᵥ
-    let power := fun _ : Unit => exponent
-    let start := calibratedSpatialMomentGaussianSeedCosts costs atlas geo stage grade 1 1 dim power 1 1 1 1
-    let par := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := codim₁) j₀ dual normal atlas geo stage grade rates start
-    let reserve : ℝ≥0 := min reserve₀ reserve₁
-    (∀ N nodes : ℕ, ∀ mass intensity shape frequency : ℝ≥0,
-      let actual := calibratedSpatialMomentGaussianSeedCosts costs atlas geo stage grade N nodes
-        dim power mass intensity shape frequency
-      pricedGridParameters (κ := ℕ ⊕ ℕ) (q := codim₁) j₀ dual normal atlas geo stage grade rates actual = par) ∧
-    ∃ entry > 0, entry ≤ 1 ∧ ∀ h : ℝ, 0 < h → h ≤ entry →
-      let e := blockExponent stage
-      let halo := (span : ℝ) * h ^ (e / 2 - par.β)
-      let w₀ := 33 * h ^ (e / 2 - e / 640) / 128
-      let d₀ := Real.sqrt (h ^ e)
-      let d₁ := Real.sqrt (h ^ (e + 2 * par.β))
-      let step₀ := d₀ * h ^ par.β
-      let step₁ := d₁ * h ^ par.β
-      let bound₀ := ((roomCap₀ * sheets₀ * slots₀ : ℕ) : ℝ) * (2 * (halo / step₀) + 5) ^ n
-      let bound₁ := ((roomBase₁ * sheets₁ * slots₁ : ℕ) : ℝ) *
-        (2 * ((n : ℝ) + 1) * (halo / d₀ + 16) + 5) ^ n *
-        (2 * (16 * d₀ / step₁) + 5) ^ n
-      let cap := ⌈bound₀ + bound₁⌉₊
-      let cost₁ := (single : ℝ) * h ^ (par.η - par.β)
-      let cost₂ := (pair : ℝ) * h ^ ((exponent : ℝ) * par.η - 2 * (dᵥ : ℝ) * par.β)
-      h ^ (par.η / 2) < ε₀ ∧ 0 < reserve ∧ 0 ≤ halo ∧ halo ≤ w₀ ∧ 0 < d₀ ∧ 0 < d₁ ∧ 0 < step₀ ∧ 0 < step₁ ∧
-        Real.exp 1 * (cost₁ / (reserve : ℝ) + cost₂ / (reserve : ℝ) ^ 2) *
-          ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := by
-  intro dim power start par reserve
-  have calibrated := original_calibrated_spatial_moment_window (Key₁ := ℕ ⊕ ℕ) (codim₁ := codim₁)
-    j₀ dual normal atlas geo stage grade rates costs 1 1 dim power 1 1 1 1
-  have gap := calibrated.2.2.2.2 ()
-  obtain ⟨cluster, pos, unit, buy⟩ := exists_twoPartition_sampling_entry par exponent dᵥ
-    roomCap₀ sheets₀ slots₀ roomBase₁ sheets₁ slots₁ span (single / reserve) (pair / reserve ^ 2) gap
-  obtain ⟨tube, good, _, atTube⟩ := exists_registered_cluster_transfer_entry par 0 0 1 ε₀
-    le_rfl le_rfl zero_lt_one thin
-  refine ⟨?_, min cluster tube, lt_min pos good, (min_le_left _ _).trans unit, ?_⟩
-  · intro N nodes mass intensity shape frequency actual
-    exact original_calibrated_spatial_moment_grid_parameters (Key₁ := ℕ ⊕ ℕ) (codim₁ := codim₁)
-      j₀ dual normal atlas geo stage grade rates costs costs dim power (fun _ => rfl)
-      N nodes 1 1 mass intensity shape frequency 1 1 1 1
-  · intro h hp bounded e halo w₀ d₀ d₁ step₀ step₁ bound₀ bound₁ cap cost₁ cost₂
-    obtain ⟨nonneg, width, hd₀, hd₁, hs₀, hs₁, ok⟩ := buy h hp (bounded.trans (min_le_left _ _))
-    refine ⟨(atTube h hp (bounded.trans (min_le_right _ _))).1, lt_min pos₀ pos₁,
-      nonneg, width, hd₀, hd₁, hs₀, hs₁, ?_⟩
-    have hEq : cost₁ / (reserve : ℝ) + cost₂ / (reserve : ℝ) ^ 2 =
-        ((single / reserve : ℝ≥0) : ℝ) * h ^ (par.η - par.β) +
-        ((pair / reserve ^ 2 : ℝ≥0) : ℝ) * h ^ ((exponent : ℝ) * par.η - 2 * (dᵥ : ℝ) * par.β) := by
-      dsimp only [cost₁, cost₂]
-      rw [NNReal.coe_div, NNReal.coe_div, NNReal.coe_pow]
-      ring
-    rw [hEq]
-    exact ok
-
-end TwoPartitionSamplingEntry
-
 
 end CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
