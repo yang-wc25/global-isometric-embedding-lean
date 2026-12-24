@@ -1,4 +1,3 @@
-import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
 import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 import CriticalEmbedding.Feedback.Neon2MainDrivenStages
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
@@ -38,7 +37,6 @@ directly into `Neon2MainDrivenStages.KeySlotConditioningWitness` with ZERO edits
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
@@ -72,7 +70,6 @@ open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2MainDrivenStages
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -105,7 +102,7 @@ private lemma scaled_cell_conditioning_pack
     {n : ℕ} {M : Type uM}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    {Fₙ : M → ReferenceAmbient n} {eₙ : OpenPartialHomeomorph M (E n)} {scaleₙ : ℝ}
+    {Fₙ : M → E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (E n)} {scaleₙ : ℝ}
     {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
     {body : H → ∀ k, Set (NativeMarkSource 96 k)}
     {N : NormalMeanChart (StressCoordinateModel n) (criticalDim n - n) Fₙ eₙ scaleₙ} {y : E n}
@@ -144,10 +141,12 @@ private lemma scaled_cell_conditioning_pack
       ε floor cap_ang B_gram B_comp B_left) ∧
     ‖((scaleMaterialHaarRoom P α hα).original j_slot).frequency
         (c, ((scaleMaterialHaarRoom P α hα).original j_slot).offset c +
-          (scaleMaterialHaarRoom P α hα).samplingRadius • t.val)‖ ≤ freq ∧
+          (scaleMaterialHaarRoom P α hα).samplingRadius •
+            (t.val : NativeMarkSource 96 ((scaleMaterialHaarRoom P α hα).arity j_slot)))‖ ≤ freq ∧
     ‖((scaleMaterialHaarRoom P α hα).original j_slot).angular.right
         (c, ((scaleMaterialHaarRoom P α hα).original j_slot).offset c +
-          (scaleMaterialHaarRoom P α hα).samplingRadius • t.val)‖ ≤ Bβ := by
+          (scaleMaterialHaarRoom P α hα).samplingRadius •
+            (t.val : NativeMarkSource 96 ((scaleMaterialHaarRoom P α hα).arity j_slot)))‖ ≤ Bβ := by
   refine ⟨⟨?_⟩, ?_, ?_⟩
   · refine slotInverseConditioning_of_scaled_cell P hstd α hα j_slot c hc t
       ε floor cap_ang B_gram B_comp B_left hsep hcorank₀ ?_ ?_ ?_ ?_ ?_ ?_
@@ -295,11 +294,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, _, hwindow, _, _, hfields⟩ := trace
   subst hnormal
   have hcP : c ∈ P_old.window := hwindow ▸ hc
-  revert j_r θ_r hsep
-  refine forall_of_equiv_apply labels fun j_p => ?_
-  intro θ_r hsep
-  let read := (hfields j_p).choose
-  have hratio_whole := (hfields j_p).choose_spec.2.2.1
+  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  refine Exists.elim (hfields j_p) fun read hread => ?_
+  have hratio_whole := hread.2.2.1
   let draw := read.symm θ_r
   let key_ang := nativeRadialAngularKey _ draw
   let α : ℝ := 1 + P_old.samplingRadius * ((nativeRadialSourceSplit _ draw.val).2 + 1 / 2)
@@ -322,9 +319,8 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hreg_win := receipt.2.1
   let l : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l
-  let observer := (hreg_win j_p).choose
-  have member := (hreg_win j_p).choose_spec.choose
-  have hclose := (hreg_win j_p).choose_spec.choose_spec
+  refine Exists.elim (hreg_win j_p) fun observer hobs_ex =>
+    Exists.elim hobs_ex fun member hclose => ?_
   let live : book.Address i true := bank.matched l observer member
   have hbox := paid.box j_p
   have hinto : P_old.window ⊆ Metric.ball y (paid.radius j_p) := by
@@ -397,7 +393,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
       regular := fun _ => hpaid_at.2.2.1.mono hinto }
   -- Transport `key_ang` to `t_cell : bodies fz.haarSheet cell.d` via `menu.sourceAngle`
   let t_cell : bodies fz.haarSheet cell.d :=
-    ⟨menu.sourceAngle bank hx stamp kernel frames j_p key_ang.val,
+    ⟨(menu.sourceAngle bank hx stamp kernel frames j_p key_ang.val : NativeMarkSource 96 cell.d),
      menu.sourceAngle_maps bank hx stamp kernel frames j_p key_ang.property⟩
   -- 1. Ratio equality: `P_cell.slotFieldRatio 0 c t_cell = R.packet.fieldRatio j_r c θ_r`
   have hmet_c : R.normal.metric c = met := congrFun R.metric_eq c
@@ -424,7 +420,8 @@ theorem slotConditioning_of_originalRadialRoomTrace
     simpa only [MaterialHaarRoom.sheetPolynomial, one_smul] using congrArg Prod.fst htuple
   have hfreq_eq : ((scaleMaterialHaarRoom P_cell α hα_pos).original 0).frequency
         (c, ((scaleMaterialHaarRoom P_cell α hα_pos).original 0).offset c +
-          (scaleMaterialHaarRoom P_cell α hα_pos).samplingRadius • t_cell.val) =
+          (scaleMaterialHaarRoom P_cell α hα_pos).samplingRadius •
+            (t_cell.val : NativeMarkSource 96 ((scaleMaterialHaarRoom P_cell α hα_pos).arity 0))) =
       (R.packet.original (labels j_p)).frequency
         (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) := by
     have h1 := hratio_whole.2.2 c hcP θ_r
