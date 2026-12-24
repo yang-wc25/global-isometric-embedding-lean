@@ -118,6 +118,23 @@ private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v
     HEq (s • v) (s • matchingAngularSpace h v) := by
   cases h; rfl
 
+private lemma split_change_smul {d₁ d₂ : ℕ}
+    (change : NativeMarkSource 96 (d₁ + 1) ≃ₗᵢ[ℝ] NativeMarkSource 96 d₂)
+    {r₁ r₂ : ℝ} (hr : r₁ = r₂) (v : NativeMarkSource 96 d₂) :
+    nativeRadialSourceSplit d₁ (change.symm (r₁ • v)) =
+      (r₂ • (nativeRadialSourceSplit d₁ (change.symm v)).1,
+       r₂ * (nativeRadialSourceSplit d₁ (change.symm v)).2) := by
+  subst hr
+  rw [LinearIsometryEquiv.map_smul, map_smul]
+  rfl
+
+private lemma markHessianForm_smul_im {n : ℕ} (α : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) :
+    α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM =
+      markHessianForm (α • H) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM := by
+  ext u v
+  simp [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, map_smul, Finset.mul_sum,
+    smul_eq_mul, mul_left_comm, mul_assoc, mul_comm]
+
 private def castMarkSourceLIE {a b : ℕ} (hEq : a = b) :
     NativeMarkSource 96 a ≃ₗᵢ[ℝ] NativeMarkSource 96 b :=
   hEq ▸ LinearIsometryEquiv.refl ℝ (NativeMarkSource 96 a)
@@ -358,8 +375,8 @@ theorem room_sheet_trace_cell_data
     let α := α₀ + L_α p
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ_u.val)) =
-        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, ContinuousLinearEquiv.map_smul, ContinuousLinearEquiv.map_smul]; rfl
+        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) :=
+      split_change_smul change hRadEq θ_u.val
     have hα_old : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ_u.val))).2 = α := by
       rw [hshift_eq, ← hRadEq]; dsimp only [α]; rw [hαEq]; ring
@@ -435,8 +452,8 @@ theorem room_sheet_trace_cell_data
       dsimp only [α₁]; nlinarith only [P_old.radius_pos, hlo]
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ₁.val)) =
-        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, ContinuousLinearEquiv.map_smul, ContinuousLinearEquiv.map_smul]; rfl
+        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) :=
+      split_change_smul change hRadEq θ₁.val
     have hα1_eq : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₁.val))).2 = α₁ := by
       rw [hshift_eq]; dsimp only [α₁]; ring
@@ -472,10 +489,7 @@ theorem room_sheet_trace_cell_data
     have hImEq := congrArg (fun q => q.2.1) hGauss_all
     have hGv0Eq := congrArg (fun q => q.2.2.2.1) hGauss_all
     have hGv1Eq := congrArg (fun q => q.2.2.2.2) hGauss_all
-    have hImSmul : α₁ • markHessianForm (cell.hessian pt₁) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM =
-        markHessianForm (α₁ • cell.hessian pt₁) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM := by
-      ext u v; simp [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, map_smul, Finset.mul_sum,
-        smul_eq_mul, mul_left_comm, mul_assoc, mul_comm]
+    have hImSmul := markHessianForm_smul_im α₁ (cell.hessian pt₁)
     have hStressEq : R.normal.stress = j₀ := R.tensor_eq
     have hLHS :
         ((R.packet.original (labels j_p)).angular.gaussianMass
