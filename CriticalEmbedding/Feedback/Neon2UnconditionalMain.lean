@@ -1,5 +1,7 @@
 import CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance
 import CriticalEmbedding.Feedback.Neon2MainStageClosure
+import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
+import CriticalEmbedding.Feedback.Neon2MainCbkTransportBounds
 
 /-!
 # Unconditional Proof of `CriticalEmbedding.PrescribedMetricTarget` (`Neon2UnconditionalMain`)
