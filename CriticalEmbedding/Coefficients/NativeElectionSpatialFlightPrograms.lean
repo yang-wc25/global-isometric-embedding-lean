@@ -76,7 +76,7 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 open CategoryTheory MeasureTheory NativeStress
 open scoped Manifold MeasureTheory
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies
   Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
@@ -87,6 +87,48 @@ open GaussianPrimary
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+abbrev SpatialFlightZeroDensitySpec {n : ℕ} {L M : Type*} {H : L → Type*} {S : Type} [Fintype L]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {own : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {bodies : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {a : ℝ} {h : ℕ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h) site (own xm) tensor met (laws (own xm)) (bodies (own xm)) a xm)
+    (E₀ : ReachedGaussianPartition R) (stage J : ℕ) (scalar unitVal amp : ℝ) (hamp : 0 < amp) : Prop :=
+  ∀ (order : ℕ) (i : ↥E₀.labels), let N := E₀.equation R i; let A := E₀.cover R i; let G := E₀.gaussian R order i
+    let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (amp ^ blockExponent stage),
+      Real.sqrt_pos.2 (Real.rpow_pos_of_pos hamp _)⟩
+    ForcingJet J v N.domain (N.domain ∩ site.obs (own i.val))
+      (N.materialMeanDifference A (E₀.table R order i) site.demand scalar 0) unitVal ∧
+    ∀ (a : Fin (R i.val).packet.count) (z : N.domain),
+      0 < (E₀.sharedTargets R order scalar 0).intensities R E₀ 0 scalar i z
+        (G.labels z a).1 (G.labels z a).2
+
+abbrev SpatialFlightStageTargetSpec {n : ℕ} {L M : Type*} {H : L → Type*} {S : Type} [Fintype L]
+    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {own : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : ∀ i, H i → ∀ k, Measure (NativeMarkSource 96 k)}
+    {bodies : ∀ i, H i → ∀ k, Set (NativeMarkSource 96 k)} {a : ℝ} {h : ℕ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h) site (own xm) tensor met (laws (own xm)) (bodies (own xm)) a xm)
+    (E₀ : ReachedGaussianPartition R) (stage J : ℕ) (par : PhysicalFeedbackParameters n stage)
+    (amp scalar : ℝ) (w : {s : ℝ // 0 < s}) (fee : ℕ → ℝ × ℝ) (gradeCond : Prop) : Prop :=
+  ∀ order : ℕ, let targets := E₀.sharedTargets R order scalar
+  let G := E₀.gaussian R order
+  (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
+    WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (targets k).chartRead i z) (fee k).1 ∧
+    ∀ a, WeightedJetBound (J - k) w O
+      (fun z => (w : ℝ) ^ k • (targets k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
+  (gradeCond →
+    ∀ p ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
+    ∀ d ∈ Icc (0 : ℝ) (Real.sqrt (amp ^ x)), ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
+    (1 / 2 : ℝ) ≤ ∑ k : Fin (p + 1), d ^ k.val * (targets k.val).intensities R E₀ k.val scalar i z
+      ((G i).labels z a).1 ((G i).labels z a).2)
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -631,14 +673,7 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
           (∀ (order : ℕ) (x : ℝ), (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
             Real.sqrt (state.amplitude ^ x) ≤ 1 ∧ ∀ i a, E₀.admitsBand R order par x state.amplitude i a) ∧
           (((blocks.block stage).grade = Checks.outputGrade (blockExponent stage)) →
-            ∀ (order : ℕ) (i : ↥E₀.labels), let N := E₀.equation R i; let A := E₀.cover R i; let G := E₀.gaussian R order i
-              let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (state.amplitude ^ blockExponent stage),
-                Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
-              ForcingJet J v N.domain (N.domain ∩ site.obs (own i.val))
-                (N.materialMeanDifference A (E₀.table R order i) site.demand scalar 0) (unit : ℝ) ∧
-              ∀ (a : Fin (R i.val).packet.count) (z : N.domain),
-                0 < (E₀.sharedTargets R order scalar 0).intensities R E₀ 0 scalar i z
-                  (G.labels z a).1 (G.labels z a).2) ∧
+            SpatialFlightZeroDensitySpec R E₀ stage J scalar (unit : ℝ) state.amplitude state.positive) ∧
           ∀ xm : M, let a := slot xm; let i := own xm; let y := centersOn xm
             let old := originalPolarTerminalModel (width := width) (pulseWidth := pulseWidth) (names := names)
               (rooms := rooms) (U := U) (seed := seed) (hh := hh) (place := place) (doors := doors) (spray := spray)
@@ -767,7 +802,10 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
     refine ⟨done, dLe.trans capOk, capOk, ?_⟩
     rw [congrFun kept i.val]
     nlinarith only [offset, price]
-  · intro grade order i N A G v
+  · intro grade order i
+    let N := E₀.equation R i; let A := E₀.cover R i; let G := E₀.gaussian R order i
+    let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (state.amplitude ^ blockExponent stage),
+      Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
     obtain ⟨center, rad, win, val, der, collar, price, menu, receipt, W, eq, cost, damping, joint, massBound, obs, pricePlan, cut⟩ := report i.val
     let part := materialChartPart (site.chart (own i.val)) (E₀.part i)
     have strictPrice : (R i.val).packet.PhysicalMeanPrice (menu.slots anchors (hx i.val) _ _ _) site (own i.val) J v scalar (unit : ℝ) := by
@@ -882,17 +920,8 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_positive_stages (charts 
           (∀ order x, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
             ∀ i a, E₀.admitsBand R order par x state.amplitude i a) ∧
           ∃ wpos : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, wpos⟩
-          ∀ order : ℕ, let targets := E₀.sharedTargets R order scalar
-          let G := E₀.gaussian R order
-          (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-            WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (targets k).chartRead i z) (fee k).1 ∧
-            ∀ a, WeightedJetBound (J - k) w O
-              (fun z => (w : ℝ) ^ k • (targets k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-          ((blocks.block stage).grade = Checks.outputGrade (blockExponent stage) →
-            ∀ p ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
-            ∀ d ∈ Icc (0 : ℝ) (Real.sqrt (state.amplitude ^ x)), ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-            (1 / 2 : ℝ) ≤ ∑ k : Fin (p + 1), d ^ k.val * (targets k.val).intensities R E₀ k.val scalar i z
-              ((G i).labels z a).1 ((G i).labels z a).2) := by
+          SpatialFlightStageTargetSpec R E₀ stage J par state.amplitude scalar w fee
+            ((blocks.block stage).grade = Checks.outputGrade (blockExponent stage)) := by
   obtain ⟨scalar, hscalar, angularCap, capPos, osc, ho, motion, Kfast, hfast, program⟩ :=
     anchors.first_spatial_partition (keepFloor := true)
       (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U) (hh := hh)
@@ -931,7 +960,9 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_positive_stages (charts 
     states state standard amp exit low high exp oldEntry phase wavelength
   refine ⟨y, R, E₀, kept, bumps, fun xm => ⟨(geometry₀ xm).1, (geometry₀ xm).2.1⟩,
     fun order x band => (bandAdmitted order x band).2, bumps.choose, ?_⟩
-  intro w order stages G
+  intro w order
+  let stages := E₀.sharedTargets R order scalar
+  let G := E₀.gaussian R order
   let hx := fun xm : M => (phys xm).choose
   let menu := fun xm : M => (phys xm).choose_spec.choose
   let W := fun xm : M => (phys xm).choose_spec.choose_spec.2.choose
