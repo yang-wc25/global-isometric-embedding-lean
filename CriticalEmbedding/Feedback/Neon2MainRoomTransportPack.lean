@@ -116,13 +116,13 @@ theorem room_subBall_transport_pack_of_trace
     (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
     (hsmoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-        (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     (hsmoothJet : ∀ i : L, ContinuousOn
       (fun p => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-        (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
@@ -251,11 +251,11 @@ theorem room_subBall_transport_pack_of_trace
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
               (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
           (R.packet.sheet j_r) (R.packet.arity j_r) :=
-        ⟨castMarkSource hj ((t₀ + c_sub_min • u) j_r), by
-          cases hj
-          have hMaps := (convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec arity).2.1
-            (interior_subset (radialMomentBody_and_haar_spec arity).2.2.1) ht₀ hcSubPos hcSubHalf).1
-          exact hMaps hu j_r (mem_univ j_r)⟩
+        ⟨castMarkSource hj ((t₀ + c_sub_min • u) j_r),
+          castMarkSource_mem_nativeRadialBodies' hj
+            ((convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec arity).2.1
+              (interior_subset (radialMomentBody_and_haar_spec arity).2.2.1) ht₀ hcSubPos hcSubHalf).1
+              hu j_r (mem_univ j_r))⟩
       let field := R.packet.original j_r
       let p_r := (z, field.offset z + a_scale • θ_u.val)
       let pair_r := nativePhysicalPair R.normal.stress (R.normal.metric z) R.packet.basis
@@ -272,9 +272,9 @@ theorem room_subBall_transport_pack_of_trace
         let Out := E (criticalDim n - n)
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
         (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -300,9 +300,9 @@ theorem room_subBall_transport_pack_of_trace
         let Out := E (criticalDim n - n)
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
         (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -331,9 +331,9 @@ theorem room_subBall_transport_pack_of_trace
           (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
         let nominal : Stem → Raw := fun q =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
         ∀ (stem : Stem),
           (∀ x ∈ O_big, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) →
@@ -366,9 +366,9 @@ theorem room_subBall_transport_pack_of_trace
           (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
         let nominal : Stem → Raw := fun q =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-                (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ w.1)) q))
         (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w : Raw, dist w (nominal z_anc.val) ≤ r / 2 →
             (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ K_reader) →
@@ -622,11 +622,6 @@ theorem room_subBall_transport_pack_of_trace
                     p.1 d cut target window).imagShape w)
                 (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (b : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)))
     (hContTr :
-      let hSpec := radialMomentBody_and_haar_spec arity
-      letI : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hSpec.1
-      letI : IsFiniteMeasure (radialMomentHaar arity) := hSpec.2.2.2.1
-      letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar arity)) :=
-        samplingProbability_univ _ hSpec.2.2.2.2.1
       let μ := samplingProbability (radialMomentHaar arity)
       let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
       let e_ang := radialMomentCoordEquiv arity
@@ -671,11 +666,6 @@ theorem room_subBall_transport_pack_of_trace
           WeightedJetBound j b univ (fun x => Φ_cut_chart s_i x - Φ₀_chart s_i x)
             ((R.packet.count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_max + 1)) * B_g ^ 2) *
               C_tr * ((d : ℝ) / (b : ℝ) + θ_tr + h ^ ((k_tail : ℝ) * ν)) * B_s))) :
-    let hSpec := radialMomentBody_and_haar_spec arity
-    letI : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hSpec.1
-    letI : IsFiniteMeasure (radialMomentHaar arity) := hSpec.2.2.2.1
-    letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar arity)) :=
-      samplingProbability_univ _ hSpec.2.2.2.2.1
     let μ := samplingProbability (radialMomentHaar arity)
     let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
     let e_ang := radialMomentCoordEquiv arity
@@ -764,7 +754,7 @@ theorem room_subBall_transport_pack_of_trace
                 R.packet.samplingRadius •
                   (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
   classical
-  intro hSpec _ _ _ μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
+  intro μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
   let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
   obtain ⟨opAng, ckAng, hKang, haMem, hΩsubBall, hΩinBody, hKeyEq⟩ :=
     room_subBall_ang_open_nbhd arity ht₀ hcSubPos hcSubHalf hρPos hρLe
@@ -1109,8 +1099,5 @@ theorem room_subBall_transport_pack_of_trace
 
 end TraceRoomTransportPack
 
-#print axioms globalNativeTaylorMark_zero_fullSlot_integral_eq_fixedLen
-#print axioms room_sheet_homotopy_and_projection
-#print axioms room_subBall_transport_pack_of_trace
 
 end CriticalEmbedding.Feedback.Neon2MainRoomTransportPack

@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
 import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 import CriticalEmbedding.Feedback.Neon2MainDrivenStages
 import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
@@ -81,179 +82,6 @@ private lemma heq_apply_eq {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} (
   cases hx
   rfl
 
-/-- **Stage-A + Stage-B/C Finite Aggregation of Half-Radius Conditioning Bounds across `cbk`**:
-Produces ONE Stage-A 5-tuple `(floor, cap_ang, freq, Bβ, B_left)` (strictly independent of
-`shapeOrder`, `I_row`, `Fout`, `eScale`, and `state`) and ONE Stage-B/C map
-`I_row ↦ (B_gram, B_comp)` valid uniformly across ALL `(i, side, room, k)` cells of `cbk`! -/
-theorem cbk_halfRadius_conditioning_bounds
-    {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [DecidableEq L]
-    {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
-    {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
-    {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
-    {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
-    {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
-    {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}
-    {weak : Fin 4 → M → ReferenceAmbient n} {fields : ReferencePulseFields (f := f) weight weak}
-    {g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _)}
-    {B : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
-    {spray : NativePhysicalSprayAt inv raw z m ρ sf θ d ds ε δ C code (f := f)
-      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) B}
-    {parameter : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
-    {qFrame : ℕ} {names : Fin qFrame ≃ Fin inv.beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n))}
-    {atlas : BufferedScalarAtlas L n M}
-    {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n)}
-    {basis₀ : Module.Basis (Fin n) ℝ (E n)}
-    {eb : Module.Basis (Fin n) ℝ (E n)} {chart : L → M} {r : ℝ}
-    (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
-      (spray := spray) (fields := fields) j₀ basis₀ chart (registeredStressCoordinateMetric n) eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-          (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
-    (hsmoothShape : ∀ i : L, ContinuousOn
-      (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-        B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
-    (hsmoothJet : ∀ i : L, ContinuousOn
-      (fun p => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
-        B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i))) :
-    let Out := E qFrame
-    let met := registeredStressCoordinateMetric n
-    ∃ floor cap_ang freq Bβ B_left : ℝ,
-      0 < floor ∧ 0 < cap_ang ∧ 0 < freq ∧ 0 < Bβ ∧ 0 < B_left ∧
-      (∀ (i : L) (side : Bool) (room : cbk.rooms i side) (k : (cbk.template i side room).centers),
-        let T := cbk.template i side room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
-          (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
-               outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := src.chart (1, cell.angle pt)
-              let gain := radialGainFactor n α / α
-              (∀ u : E n,
-                floor * ‖u‖ ^ 2 ≤ markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u) ∧
-              ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang ∧
-              ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang ∧
-              ‖α • ξ‖ ≤ freq ∧
-              ‖(fun l : Fin 2 => gain • cell.right pt l)‖ ≤ Bβ ∧
-              (∀ l : Fin 2, ‖gain⁻¹ • cell.left pt l‖ ≤ B_left)) ∧
-      ∀ (I_row : ℝ), 0 ≤ I_row →
-        ∃ B_gram B_comp : ℝ, 0 < B_gram ∧ 0 < B_comp ∧
-          ∀ (i : L) (side : Bool) (room : cbk.rooms i side) (k : (cbk.template i side room).centers),
-            let T := cbk.template i side room
-            let cell := T.cell k
-            let src := T.source k.val
-            let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
-              (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                    (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
-                   outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                    (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-            ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-              ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-                (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
-                  w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-                ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-                  let pt := (w, cell.sectionPoint w + scale • t)
-                  let ξ := src.chart (1, cell.angle pt)
-                  let pair := nativePhysicalPair j₀ met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt)
-                  gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram ∧
-                  ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ (E n))
-                    (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ w.2.1 (α • ξ)) ≤ B_comp := by
-  classical
-  intro Out met
-  let Idx := Σ (i : L) (side : Bool) (room : cbk.rooms i side), (cbk.template i side room).centers
-  let P_pred : Idx → ℝ → ℝ → ℝ → ℝ → ℝ → Prop := fun idx fl ca fr bβ bl =>
-    let i := idx.1
-    let side := idx.2.1
-    let room := idx.2.2.1
-    let k := idx.2.2.2
-    let T := cbk.template i side room
-    let cell := T.cell k
-    let src := T.source k.val
-    let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
-      (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
-           outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-      ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-        ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-          let pt := (w, cell.sectionPoint w + scale • t)
-          let ξ := src.chart (1, cell.angle pt)
-          let gain := radialGainFactor n α / α
-          (∀ u : E n,
-            fl * ‖u‖ ^ 2 ≤ markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u) ∧
-          ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ ca ∧
-          ‖markHessianForm (α • cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ ca ∧
-          ‖α • ξ‖ ≤ fr ∧
-          ‖(fun l : Fin 2 => gain • cell.right pt l)‖ ≤ bβ ∧
-          (∀ l : Fin 2, ‖gain⁻¹ • cell.left pt l‖ ≤ bl)
-  let Q_pred : Idx → ℝ → ℝ → ℝ → Prop := fun idx I_row bg bc =>
-    let i := idx.1
-    let side := idx.2.1
-    let room := idx.2.2.1
-    let k := idx.2.2.2
-    let T := cbk.template i side room
-    let cell := T.cell k
-    let src := T.source k.val
-    let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
-      (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
-           outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-      ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-        (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
-          w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-        ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-          let pt := (w, cell.sectionPoint w + scale • t)
-          let ξ := src.chart (1, cell.angle pt)
-          let pair := nativePhysicalPair j₀ met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt)
-          gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ bg ∧
-          ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ (E n))
-            (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ w.2.1 (α • ξ)) ≤ bc
-  have hPmono : ∀ idx fl₁ fl₂ ca₁ ca₂ fr₁ fr₂ bβ₁ bβ₂ bl₁ bl₂,
-      fl₂ ≤ fl₁ → ca₁ ≤ ca₂ → fr₁ ≤ fr₂ → bβ₁ ≤ bβ₂ → bl₁ ≤ bl₂ →
-      P_pred idx fl₁ ca₁ fr₁ bβ₁ bl₁ → P_pred idx fl₂ ca₂ fr₂ bβ₂ bl₂ := by
-    intro idx fl₁ fl₂ ca₁ ca₂ fr₁ fr₂ bβ₁ bβ₂ bl₁ bl₂ hfl hca hfr hbβ hbl hP
-      z_anc hz w hw scale hscale t ht α hα
-    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hP z_anc hz w hw scale hscale t ht α hα
-    exact ⟨fun u => (mul_le_mul_of_nonneg_right hfl (sq_nonneg ‖u‖)).trans (h1 u),
-      h2.trans hca, h3.trans hca, h4.trans hfr, h5.trans hbβ, fun l => (h6 l).trans hbl⟩
-  have hQmono : ∀ idx I bg₁ bg₂ bc₁ bc₂, bg₁ ≤ bg₂ → bc₁ ≤ bc₂ →
-      Q_pred idx I bg₁ bc₁ → Q_pred idx I bg₂ bc₂ := by
-    intro idx I bg₁ bg₂ bc₁ bc₂ hbg hbc hQ z_anc hz w hw hinv scale hscale t ht α hα
-    obtain ⟨h1, h2⟩ := hQ z_anc hz w hw hinv scale hscale t ht α hα
-    exact ⟨h1.trans hbg, h2.trans hbc⟩
-  have hEach : ∀ idx : Idx, ∃ fl ca fr bβ bl : ℝ,
-      0 < fl ∧ 0 < ca ∧ 0 < fr ∧ 0 < bβ ∧ 0 < bl ∧ P_pred idx fl ca fr bβ bl ∧
-      ∀ I : ℝ, 0 ≤ I → ∃ bg bc : ℝ, 0 < bg ∧ 0 < bc ∧ Q_pred idx I bg bc := by
-    rintro ⟨i, side, room, k⟩
-    exact cell_halfRadius_conditioning_bounds (cbk.template i side room)
-      (registeredStressCoordinateMetric_positive n)
-      (hsmoothShape i) (hsmoothJet i) (fun _ d => nativeSamplingUnitBall_compact d) k
-  obtain ⟨floor, cap_ang, freq, Bβ, B_left, hfl, hca, hfr, hbβ, hbl, hPall, hQall⟩ :=
-    finite_halfRadius_conditioning_bounds P_pred Q_pred hPmono hQmono hEach
-  refine ⟨floor, cap_ang, freq, Bβ, B_left, hfl, hca, hfr, hbβ, hbl,
-    fun i side room k => hPall ⟨i, side, room, k⟩,
-    fun I hI => ?_⟩
-  obtain ⟨B_gram, B_comp, hbg, hbc, hQ⟩ := hQall I hI
-  exact ⟨B_gram, B_comp, hbg, hbc, fun i side room k => hQ ⟨i, side, room, k⟩⟩
 
 /-- **Exact Radial-Room Trace to Scaled 1-Slot `SlotInverseConditioning` Bridge**:
 From `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true`, `SpectralSeparated` of
@@ -322,9 +150,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -348,9 +176,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
             (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
@@ -688,9 +516,9 @@ theorem keySlotConditioningWitness_of_radialRoom
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ r / 2 →
             ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -714,9 +542,9 @@ theorem keySlotConditioningWitness_of_radialRoom
         let src := T.source k.val
         let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q,
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q))
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ w.1)) q))
         ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
           ∀ w_pt, dist w_pt (nominal z_anc.val) ≤ r / 2 →
             (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
@@ -767,9 +595,5 @@ theorem keySlotConditioningWitness_of_radialRoom
 
 end ConditioningTraceBridge
 
-#print axioms cbk_halfRadius_conditioning_bounds
-#print axioms slotConditioning_of_originalRadialRoomTrace
-#print axioms localPhaseExtension_eqOn_rim_affine
-#print axioms keySlotConditioningWitness_of_radialRoom
 
 end CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace

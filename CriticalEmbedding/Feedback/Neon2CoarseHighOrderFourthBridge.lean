@@ -1052,20 +1052,5 @@ theorem stage2_band1_closure_from_coarse_fourth_velocity {n : ℕ} {M : Type u}
 
 end EndToEndStage2Closure
 
-#print axioms coarseFourthTightScale_pos
-#print axioms sqrt_coarseFourthTightScale
-#print axioms quarticGramSeedRate_loss_mono
-#print axioms coarseFourthTightScale_inv_mul_rate_le
-#print axioms coarseFourthTightScale_stage2_bounds
-#print axioms exists_rpow_absorb_cap
-#print axioms modeVelocityWindow_of_observedVelocityWindow
-#print axioms observedVelocityWindow_of_mean_and_modes
-#print axioms modeVelocityWindow_append
-#print axioms modeVelocityWindow_phase_wave_congr_left
-#print axioms smul_mixedFourthZeroTensor_forcingJet_at_coarse
-#print axioms band0_primary_highOrder_observedVelocityWindow
-#print axioms band0_triangleMean_highOrder_velocity_bound
-#print axioms band0_multiLetter_words_highOrder_modeVelocityWindow
-#print axioms stage2_band1_closure_from_coarse_fourth_velocity
 
 end CriticalEmbedding.Feedback.Neon2CoarseHighOrderFourth

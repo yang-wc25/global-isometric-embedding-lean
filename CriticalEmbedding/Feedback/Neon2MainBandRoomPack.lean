@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2MainBandExecution
 import CriticalEmbedding.Feedback.Neon2MainBandUniformPrices
 import CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 
@@ -58,24 +59,6 @@ section GenericBandExecutor
 
 universe uM uL
 
-lemma physicalSourceRowGeometry_mono_order {n q : ℕ} {S : Type*}
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {μ : ℝ} {G : E n → E (criticalDim n)}
-    {frame : E n → E q →L[ℝ] E (criticalDim n)} {strength : E n → E q →L[ℝ] E q}
-    {Ω Z : Set (E n)} {ell Δ cG G₀ R₀ R_B F₀ E₀ : ℝ} {N₁ N₂ : ℕ} (hLe : N₁ ≤ N₂)
-    (h : PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N₂ cG G₀ R₀ R_B F₀ E₀) :
-    PhysicalSourceRowGeometry j μ G frame strength Ω Z ell Δ N₁ cG G₀ R₀ R_B F₀ E₀ :=
-  { h with
-    position := fun i hi => h.position i (hi.trans hLe)
-    rows := fun d h1 h2 => h.rows d h1 (h2.trans hLe)
-    frameJets := fun d hd => h.frameJets d (hd.trans hLe) }
-
-lemma forcingJet_mono_order {X V : Type*}
-    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {N₁ N₂ : ℕ} (hLe : N₁ ≤ N₂) {w : Pos} {Ω Z : Set X} {f : X → V} {B : ℝ}
-    (h : ForcingJet N₂ w Ω Z f B) : ForcingJet N₁ w Ω Z f B :=
-  ⟨h.smooth, h.budget.1, h.budget.2.1, fun k hk => h.budget.2.2 k (hk.trans hLe)⟩
-
 /-- **Partition Room-Pack Builder (`band_room_pack_of_uniform_prices`)**:
 Applies `room_base_sourcePrices_and_shapeSource` + `room_subBall_transport_pack_of_trace` to EVERY
 room `i : ↥E₀.labels` of a reached Gaussian partition `E₀`, consuming all `cbk`/`bank`/`trace`/
@@ -118,13 +101,13 @@ theorem band_room_pack_of_uniform_prices
     (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
     (hsmoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-        (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     (hsmoothJet : ∀ i : L, ContinuousOn
       (fun p => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-        (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
@@ -213,11 +196,11 @@ theorem band_room_pack_of_uniform_prices
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ g_i
               (originalCutoffBody atlas chart (own i.val))) k => nativeSamplingUnitBall k)
           ((R i.val).packet.sheet j_r) ((R i.val).packet.arity j_r) :=
-        ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r), by
-          cases hj
-          exact (convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
-            (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (ht₀ i) hcSubPos hcSubHalf).1
-            hu j_r (mem_univ j_r)⟩
+        ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r),
+          castMarkSource_mem_nativeRadialBodies' hj
+            ((convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
+              (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (ht₀ i) hcSubPos hcSubHalf).1
+              hu j_r (mem_univ j_r))⟩
       let field := (R i.val).packet.original j_r
       let p_r := (z, field.offset z + a_scale • θ_u.val)
       let pair_r := nativePhysicalPair (R i.val).normal.stress ((R i.val).normal.metric z) (R i.val).packet.basis
@@ -302,9 +285,9 @@ theorem band_room_pack_of_uniform_prices
       let Out := E (criticalDim n - n)
       let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
         (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q,
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q))
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q))
       (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
         ∀ w', dist w' (nominal z_anc.val) ≤ r / 2 →
           ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -329,9 +312,9 @@ theorem band_room_pack_of_uniform_prices
       let Out := E (criticalDim n - n)
       let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
         (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q,
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q))
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q))
       (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
         ∀ w', dist w' (nominal z_anc.val) ≤ r / 2 →
           ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -363,9 +346,9 @@ theorem band_room_pack_of_uniform_prices
         (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
       let nominal : Stem → Raw := fun q =>
         (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q,
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q))
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q))
       ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
       ∀ (stem : Stem),
         (∀ x ∈ ball (R i.val).center (8 * (w : ℝ)), dist (stem, ((R i.val).normal.row x, fderiv ℝ (R i.val).normal.row x)) (nominal z_anc.val) ≤ r / 2) →
@@ -397,9 +380,9 @@ theorem band_room_pack_of_uniform_prices
         (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
       let nominal : Stem → Raw := fun q =>
         (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q,
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q))
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ w.1)) q))
       (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
         ∀ w' : Raw, dist w' (nominal z_anc.val) ≤ r / 2 →
           (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w'.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
@@ -747,11 +730,6 @@ theorem band_room_pack_of_uniform_prices
     let Q_quad := max (P_quad + 1 + J_obs) (J_obs + N_quad + n + 1)
     let M_room : ℝ := B_σ_cap * M_room_1
     ∀ i : ↥E₀.labels,
-      let hSp := radialMomentBody_and_haar_spec (arity i)
-      letI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hSp.1
-      letI : IsFiniteMeasure (radialMomentHaar (arity i)) := hSp.2.2.2.1
-      letI : IsProbabilityMeasure (samplingProbability (radialMomentHaar (arity i))) :=
-        samplingProbability_univ _ hSp.2.2.2.2.1
       let μ := samplingProbability (radialMomentHaar (arity i))
       let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))
       let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
@@ -830,7 +808,7 @@ theorem band_room_pack_of_uniform_prices
                   ((R i.val).packet.key a (radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity
                     (arity i) (hShape i) t_sub)).val)) := by
   classical
-  intro D₀ cap Uidx Slot U θ_tr Q_quad M_room i hSp _ _ _ μ Ang a_ang K_ang key O m₀ c₀
+  intro D₀ cap Uidx Slot U θ_tr Q_quad M_room i μ Ang a_ang K_ang key O m₀ c₀
   let Q_data := max (J_neu + K + 2) Q_quad
   let O_eta : Set (E n) := ball (R i.val).center (4 * (w : ℝ))
   let O_big : Set (E n) := ball (R i.val).center (8 * (w : ℝ))
@@ -952,5 +930,6 @@ theorem band_room_pack_of_uniform_prices
 
 
 end GenericBandExecutor
+
 
 end CriticalEmbedding.Feedback.Neon2MainBandExecution

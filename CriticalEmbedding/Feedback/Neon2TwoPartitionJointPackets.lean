@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
-import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierSource
+import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierRates
 import CriticalEmbedding.Feedback.Neon2TwoPartitionVisibility
 
 noncomputable section
@@ -136,182 +136,6 @@ private theorem det_eq_of_room_eq
     (materialGridCenterMatrix tensor dual basis ((R p₂).normal.row y₂)
       (twoPartitionActualKernelCoords (R p₂).packet y₂ hv₂) ξ).det := by
   subst hp; subst hy; rfl
-
-private theorem materialGridCenterMatrix_smul_det
-    {n q : ℕ} {S : Type} {Idx F : Type*} [Fintype Idx] [DecidableEq Idx]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
-    (dual : Basis Idx ℝ (StrongDual ℝ (E n))) (basis : Basis Idx ℝ F)
-    (B : S →L[ℝ] CriticalEmbedding.E q) (frame : B.ker ≃ₗᵢ[ℝ] F)
-    (c : ℝ) (ξ : StrongDual ℝ (E n)) :
-    (materialGridCenterMatrix j₀ dual basis B frame (c • ξ)).det =
-      c ^ Fintype.card Idx * (materialGridCenterMatrix j₀ dual basis B frame ξ).det := by
-  rw [materialGridCenterMatrix_registered, materialGridCenterMatrix_registered]
-  have hMat : nativeRegisteredPencilMatrix j₀ dual (fun i => (frame.symm (basis i) : S)) (c • ξ) =
-      c • nativeRegisteredPencilMatrix j₀ dual (fun i => (frame.symm (basis i) : S)) ξ := by
-    ext i l
-    simp only [nativeRegisteredPencilMatrix, Matrix.smul_apply, smul_eq_mul,
-      coordinatePencilOperator_apply, mixedStressCovector, ContinuousLinearMap.comp_apply,
-      ContinuousLinearMap.id_apply, ContinuousLinearMap.smul_apply]
-  rw [hMat, Matrix.det_smul, smul_eq_mul]
-
-/-- `MaterialGridKernelCosts.rates basis` is idempotent (since `joint` depends only on `rightInverse`). -/
-theorem materialGridKernelCosts_rates_idempotent
-    {F Idx : Type*} [Fintype Idx] [DecidableEq Idx]
-    [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (basis : Module.Basis Idx ℝ F) (R : MixedInverseRates) :
-    MaterialGridKernelCosts.rates basis (MaterialGridKernelCosts.rates basis R) =
-      MaterialGridKernelCosts.rates basis R := rfl
-
-/-- Upgrading `rates` to `MaterialGridKernelCosts.rates basis rates` preserves `MaterialGridCarrierSource`
-(none of its fields read `rates.kernel`, and `spectralFraction` reads only `rates.rightInverse`). -/
-def materialGridCarrierSource_kernelRates
-    {n q : ℕ} {L M : Type*} {S : Type} {BIdx F₁ : Type*}
-    [Fintype L] [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    {installed : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
-    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)}
-    {dual : Basis BIdx ℝ (StrongDual ℝ (E n))} {basis : Basis BIdx ℝ F₁}
-    {rates : MixedInverseRates} {budget : MaterialGridKernelCosts} {J : ℕ}
-    {o : L} {m : (ℕ ⊕ ℕ) →₀ ℤ} {center : E n} {rad exp Δ : ℝ}
-    (src : MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J o m center rad exp Δ) :
-    MaterialGridCarrierSource (q := q) installed j₀ dual basis
-      (MaterialGridKernelCosts.rates basis rates) budget J o m center rad exp Δ where
-  domain := src.domain
-  openDomain := src.openDomain
-  readingDomain := src.readingDomain
-  frame := src.frame
-  strength := src.strength
-  referenceBasis := src.referenceBasis
-  nominal := src.nominal
-  angleBound := src.angleBound
-  centerCost := src.centerCost
-  spectrum := src.spectrum
-  fastest := src.fastest
-  phaseSmooth := src.phaseSmooth
-  phaseFirst := src.phaseFirst
-  hessian := src.hessian
-  phaseJets := src.phaseJets
-  rowSlope := src.rowSlope
-  material := src.material
-
-/-- Order monotonicity for `MaterialGridCarrierSource`: a single carrier source built at `J₂`
-immediately yields a carrier source at any lower order `J₁ ≤ J₂`. -/
-def materialGridCarrierSource_lower_order
-    {n q : ℕ} {L M : Type*} {S : Type} {BIdx F₁ : Type*}
-    [Fintype L] [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    {installed : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
-    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)}
-    {dual : Basis BIdx ℝ (StrongDual ℝ (E n))} {basis : Basis BIdx ℝ F₁}
-    {rates : MixedInverseRates} {budget : MaterialGridKernelCosts} {J₁ J₂ : ℕ}
-    (hJ : J₁ ≤ J₂)
-    {o : L} {m : (ℕ ⊕ ℕ) →₀ ℤ} {center : E n} {rad exp Δ : ℝ}
-    (src : MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J₂ o m center rad exp Δ) :
-    MaterialGridCarrierSource (q := q) installed j₀ dual basis rates budget J₁ o m center rad exp Δ where
-  domain := src.domain
-  openDomain := src.openDomain
-  readingDomain := src.readingDomain
-  frame := src.frame
-  strength := src.strength
-  referenceBasis := src.referenceBasis
-  nominal := src.nominal
-  angleBound := src.angleBound
-  centerCost := src.centerCost
-  spectrum := src.spectrum
-  fastest := src.fastest
-  phaseSmooth := src.phaseSmooth
-  phaseFirst := src.phaseFirst
-  hessian := src.hessian
-  phaseJets := fun k hk1 hk2 => src.phaseJets k hk1 (hk2.trans hJ)
-  rowSlope := src.rowSlope
-  material := {
-    src.material with
-    position := fun i hi => src.material.position i (hi.trans hJ)
-    rows := fun d hd1 hd2 => src.material.rows d hd1 (hd2.trans hJ)
-    frameJets := fun d hd => src.material.frameJets d (hd.trans hJ) }
-
-/-- Support-congruence transport for `MaterialGridCarrierSource`: if `(φ₁, w₁)` and `(φ₂, w₂)` agree
-on every letter in `m.support`, then a carrier source on `site.withMaterialPhases φ₁ w₁` transports
-directly to `site.withMaterialPhases φ₂ w₂` (e.g. `live_both → live_L` for Band-0 words!). -/
-def materialGridCarrierSource_congr_support
-    {n q : ℕ} {L M : Type*} {S : Type} {BIdx F₁ : Type*}
-    [Fintype L] [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
-    {φ₁ φ₂ : (ℕ ⊕ ℕ) → M → ℝ} {w₁ w₂ : (ℕ ⊕ ℕ) → ℝ}
-    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)}
-    {dual : Basis BIdx ℝ (StrongDual ℝ (E n))} {basis : Basis BIdx ℝ F₁}
-    {rates : MixedInverseRates} {budget : MaterialGridKernelCosts} {J : ℕ}
-    {o : L} {m : (ℕ ⊕ ℕ) →₀ ℤ} {center : E n} {rad exp Δ : ℝ}
-    (hEq : ∀ l ∈ m.support, φ₁ l = φ₂ l ∧ w₁ l = w₂ l)
-    (src : MaterialGridCarrierSource (q := q) (site.withMaterialPhases φ₁ w₁)
-      j₀ dual basis rates budget J o m center rad exp Δ) :
-    MaterialGridCarrierSource (q := q) (site.withMaterialPhases φ₂ w₂)
-      j₀ dual basis rates budget J o m center rad exp Δ where
-  domain := src.domain
-  openDomain := src.openDomain
-  readingDomain := src.readingDomain
-  frame := src.frame
-  strength := src.strength
-  referenceBasis := src.referenceBasis
-  nominal := src.nominal
-  angleBound := src.angleBound
-  centerCost := by
-    have hCar : materialGridCenterCarrier (site.withMaterialPhases φ₂ w₂) o m exp center =
-        materialGridCenterCarrier (site.withMaterialPhases φ₁ w₁) o m exp center := by
-      unfold materialGridCenterCarrier
-      have hFun : (fun y : E n => Complex.exp (Complex.I *
-          ((∑ v ∈ m.support, (m v : ℝ) * (site.withMaterialPhases φ₂ w₂).phase o v y /
-              (site.withMaterialPhases φ₂ w₂).wavelength o v : ℝ) : ℂ))) =
-        (fun y : E n => Complex.exp (Complex.I *
-          ((∑ v ∈ m.support, (m v : ℝ) * (site.withMaterialPhases φ₁ w₁).phase o v y /
-              (site.withMaterialPhases φ₁ w₁).wavelength o v : ℝ) : ℂ))) := by
-        funext y
-        refine congrArg (fun r : ℝ => Complex.exp (Complex.I * (r : ℂ))) ?_
-        refine Finset.sum_congr rfl fun v hv => ?_
-        have ⟨hφ, hw⟩ := hEq v hv
-        simp only [MixedPhysicalSite.withMaterialPhases, hφ, hw]
-      simp only [hFun]
-    rw [hCar]
-    exact src.centerCost
-  spectrum := src.spectrum
-  fastest := fun l hl => by
-    have ⟨_, hw⟩ := hEq l hl
-    simpa only [MixedPhysicalSite.withMaterialPhases, hw] using src.fastest l hl
-  phaseSmooth := fun l hl => by
-    have ⟨hφ, _⟩ := hEq l hl
-    have hP : (site.withMaterialPhases φ₂ w₂).phase o l = (site.withMaterialPhases φ₁ w₁).phase o l := by
-      funext y; simp only [MixedPhysicalSite.withMaterialPhases, hφ]
-    rw [hP]
-    exact src.phaseSmooth l hl
-  phaseFirst := fun z hz l hl => by
-    have ⟨hφ, _⟩ := hEq l hl
-    have hP : (site.withMaterialPhases φ₂ w₂).phase o l = (site.withMaterialPhases φ₁ w₁).phase o l := by
-      funext y; simp only [MixedPhysicalSite.withMaterialPhases, hφ]
-    rw [hP]
-    exact src.phaseFirst z hz l hl
-  hessian := fun z hz l hl => by
-    have ⟨hφ, _⟩ := hEq l hl
-    have hP : (site.withMaterialPhases φ₂ w₂).phase o l = (site.withMaterialPhases φ₁ w₁).phase o l := by
-      funext y; simp only [MixedPhysicalSite.withMaterialPhases, hφ]
-    rw [hP]
-    exact src.hessian z hz l hl
-  phaseJets := fun k hk1 hk2 z hz l hl => by
-    have ⟨hφ, _⟩ := hEq l hl
-    have hP : (site.withMaterialPhases φ₂ w₂).phase o l = (site.withMaterialPhases φ₁ w₁).phase o l := by
-      funext y; simp only [MixedPhysicalSite.withMaterialPhases, hφ]
-    rw [hP]
-    exact src.phaseJets k hk1 hk2 z hz l hl
-  rowSlope := src.rowSlope
-  material := src.material
 
 /-- **Explicit-Cover End-to-End Two-Partition Carrier Oracle (Enlarged 1-Hop / 2-Hop Windows)**:
 Given explicit `(src₀, src₁, cover₀, cover₁, layout₀, layout₁)` and ONE joint Band-0 ⊕ Band-1 draw
@@ -495,8 +319,10 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
                 Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
               let d₁ : {u : ℝ // 0 < u} := ⟨Real.sqrt (state.amplitude ^ (blockExponent stage + 2 * par.β)),
                 Real.sqrt_pos.mpr (Real.rpow_pos_of_pos state.positive _)⟩
-              let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm
-              let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
+              let index₀ := fun (i : ↥E₀.labels) (l : Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))) =>
+                (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm l
+              let index₁ := fun (i : ↥E₁.labels) (l : Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))) =>
+                (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm l
               let atoms₀ := fun i l => E₀.radialSiteMomentAtoms R₀ order₀ i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)
               let atoms₁ := fun i l => E₁.radialSiteMomentAtoms R₁ order₁ i (arity₁ i) (shape₁ i) (packets₁ ⟨i, index₁ i l⟩)
               let prim₀ := fun i => E₀.chargedGridPrimary R₀ order₀ p₀ C₀ par (Or.inl rfl) i d₀ step₀
@@ -660,14 +486,10 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     rw [← (layout₁.1 k).2.2.2.1]; exact (srcInfo₁ k).2
   have hΔReserve : state.amplitude ^ par.detLoss ≤ (Cdet : ℝ) * Δ := by
     dsimp only [Δ]; rw [mul_div_cancel₀ _ Cdet.property.ne']
-  let chosenChart : Σ o : L, NormalMeanChart S qFrame site.G (site.chart o) site.slope :=
-    Sum.elim
-      (fun u : Fin U₀.weight.count => ⟨own₀ (room₀ u).val, wholePacketChart (site:=site) (R₀ (room₀ u).val).normal⟩)
-      (fun k : Fin P₀.weight.count => ⟨own₁ (room₁ k).val, wholePacketChart (site:=site) (R₁ (room₁ k).val).normal⟩)
-      anchor
-  let ownIdx := chosenChart.1
-  let N_anc := chosenChart.2
-  have hRowAnchor : PurchasedNormalRowBounds N_anc
+  have hRowAnchor : PurchasedNormalRowBounds
+      (match anchor with
+        | .inl u => (R₀ (room₀ u).val).normal
+        | .inr k => (R₁ (room₁ k).val).normal)
       met J
       (match anchor with
         | .inl u => (R₀ (room₀ u).val).packet.window
@@ -676,14 +498,20 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     cases a with
     | inl a₀ => exact rowBd₀ (room₀ (ticket₀ a₀))
     | inr a₁ => exact rowBd₁ (room₁ (ticket₁ a₁))
+  let ownIdx : L := match anchor with
+    | .inl u => own₀ (room₀ u).val
+    | .inr k => own₁ (room₁ k).val
   have hOwnEq : ownIdx = owner a := by
     cases a with
     | inl a₀ =>
       have hr : room₀ (ticket₀ a₀) = a₀.1 := by simp [room₀, ticket₀, lay₀]
-      simp only [ownIdx, chosenChart, anchor, owner, Sum.elim_inl, hr]
+      simp only [ownIdx, anchor, owner, Sum.elim_inl, hr]
     | inr a₁ =>
       have hr : room₁ (ticket₁ a₁) = a₁.1 := by simp [room₁, ticket₁, lay₁]
-      simp only [ownIdx, chosenChart, anchor, owner, Sum.elim_inr, hr]
+      simp only [ownIdx, anchor, owner, Sum.elim_inr, hr]
+  let N_anc : NormalMeanChart S qFrame site.G (site.chart ownIdx) site.slope := match anchor with
+    | .inl u => (R₀ (room₀ u).val).normal
+    | .inr k => (R₁ (room₁ k).val).normal
   let obs := site.chart o
   let back : E n → E n := (site.chart ownIdx : M → E n) ∘ (obs.symm : E n → M)
   let frame := N_anc.frame ∘ back
@@ -743,7 +571,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
       Metric.closedBall (match anchor with | .inl u => (R₀ (room₀ u).val).center | .inr k => (R₁ (room₁ k).val).center) (8 * (w₀ : ℝ)) ⊆
         (match anchor with | .inl u => (R₀ (room₀ u).val).packet.window | .inr k => (R₁ (room₁ k).val).packet.window) ∧
       dist (back center) (centers a) ≤ Ac * (((n : ℝ) + 1) * (d₀ : ℝ) + R_hit) +
-        (match a with | .inl _ => Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / state.amplitude ^ par.β))
+        (match a with
+          | .inl _ => Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / state.amplitude ^ par.β))
           | .inr _ => Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / state.amplitude ^ par.β))) := by
     have hCtrIn := Metric.mem_closedBall_self (materialGridRadius_pos n d₀).le
     have hLegNN : 0 ≤ Ac * (((n : ℝ) + 1) * (d₀ : ℝ) + R_hit) :=

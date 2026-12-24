@@ -1379,15 +1379,5 @@ theorem highOrder_room_template_and_gaussian_jets
 
 end HighOrderRoomJets
 
-#print axioms exists_wide_band1_cap
-#print axioms exists_coarse_band1_partition
-#print axioms admitsBand_coarse_band1
-#print axioms continuousOn_nominalPacketShape_on_unitChartCore
-#print axioms FirstArrayOrderAt.shape_budget
-#print axioms stage0_firstArrayOrderAt_of_positiveRows
-#print axioms later_firstArrayOrderAt_of_cap
-#print axioms stage0_highOrder_affine_row_frame_on_band
-#print axioms later_highOrder_affine_row_frame_on_band
-#print axioms highOrder_room_template_and_gaussian_jets
 
 end CriticalEmbedding.Feedback.Neon2HighOrderRoomJets

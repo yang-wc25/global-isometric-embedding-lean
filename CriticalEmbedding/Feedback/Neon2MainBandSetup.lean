@@ -1,3 +1,6 @@
+import CriticalEmbedding.Feedback.Neon2MainBandSetupCore
+import CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+import CriticalEmbedding.Feedback.Neon2MainSubBallQuadratureAggregate
 import CriticalEmbedding.Feedback.Neon2MainStageOrders
 import CriticalEmbedding.Feedback.Neon2MainBandRoomPack
 import CriticalEmbedding.Feedback.Neon2MainBandBridge
@@ -55,123 +58,6 @@ section SingleBandPack
 
 universe uM uL
 
-private lemma site_atlas_window_prices_eq {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
-    {atlas : BufferedScalarAtlas L n M} {geometry : MixedPriceGeometry atlas}
-    {site : MixedPhysicalSite Reg L n M}
-    (hatlas : site.atlas = atlas) (hwin : site.window = geometry.window) :
-    (∀ J, normalMeanChartPrice site J =
-      returnedVelocityChartPrice (atlas.returnedVelocityTransition geometry.window geometry.closed geometry.inside J) J) ∧
-    (∀ N, site.atlas.returnedVelocityTransition site.window site.closed site.inside N =
-      atlas.returnedVelocityTransition geometry.window geometry.closed geometry.inside N) ∧
-    (∀ N, site.atlas.integerPacketTransitionCost site.window site.closed site.inside N =
-      atlas.integerPacketTransitionCost geometry.window geometry.closed geometry.inside N) ∧
-    (∀ N, gaussianProjectionFactor site.atlas site.window site.closed site.inside N =
-      gaussianProjectionFactor atlas geometry.window geometry.closed geometry.inside N) := by
-  cases site
-  dsimp only at hatlas hwin
-  subst hatlas
-  subst hwin
-  exact ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩
-
-private lemma purchasedNormalRowBounds_mono_order {n k : ℕ} {M : Type uM} {S : Type}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (E n)} {σ : ℝ}
-    {N : NormalMeanChart S k F e σ} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {ord₁ ord₂ : ℕ} (hle : ord₁ ≤ ord₂) {room : Set (E n)} {t B I : ℝ}
-    (h : PurchasedNormalRowBounds N met ord₂ room t B I) :
-    PurchasedNormalRowBounds N met ord₁ room t B I := by
-  refine ⟨h.1, fun v hv Z hZ => ?_⟩
-  obtain ⟨hR, hD, hF⟩ := h.2 v hv Z hZ
-  exact ⟨⟨hR.1, fun m hm => hR.2 m (hm.trans hle)⟩,
-    ⟨hD.1, fun m hm => hD.2 m (hm.trans hle)⟩,
-    ⟨hF.1, fun m hm => hF.2 m (hm.trans hle)⟩⟩
-
-lemma weightedJetBound_mono_order_set {n : ℕ} {V : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {N₁ N₂ : ℕ} (hN : N₁ ≤ N₂) {w : Pos} {S₁ S₂ : Set (E n)} (hS : S₁ ⊆ S₂)
-    {f : E n → V} {B : ℝ} (h : WeightedJetBound N₂ w S₂ f B) :
-    WeightedJetBound N₁ w S₁ f B :=
-  ⟨h.1, fun k hk x hx => h.2 k (hk.trans hN) x (hS hx)⟩
-
-lemma weightedJetBound_mono_width {n : ℕ} {V : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {N : ℕ} {w₁ w₂ : Pos} (hw : (w₁ : ℝ) ≤ (w₂ : ℝ)) {S : Set (E n)}
-    {f : E n → V} {B : ℝ} (h : WeightedJetBound N w₂ S f B) :
-    WeightedJetBound N w₁ S f B :=
-  ⟨h.1, fun k hk x hx =>
-    (mul_le_mul_of_nonneg_right (pow_le_pow_left₀ w₁.property.le hw k) (norm_nonneg _)).trans (h.2 k hk x hx)⟩
-
-lemma weightedJetBound_mono_order_scale {n : ℕ} {V : Type*}
-    [NormedAddCommGroup V] [NormedSpace ℝ V]
-    {N₁ N₂ : ℕ} (hN : N₁ ≤ N₂) {w₁ w₂ : Pos} (hw : (w₁ : ℝ) ≤ (w₂ : ℝ)) {S : Set (E n)}
-    {f : E n → V} {B : ℝ} (h : WeightedJetBound N₂ w₂ S f B) :
-    WeightedJetBound N₁ w₁ S f B :=
-  weightedJetBound_mono_width hw (weightedJetBound_mono_order_set hN Subset.rfl h)
-
-private lemma sheetLaw_mass_bounds_of_shape {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
-    {Hh : L → Type*} {site : MixedPhysicalSite Reg L n M} {o : L}
-    {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n)} {a_scale : ℝ} {xm : M}
-    (R : OriginalSpatialSiteRoom (h := criticalDim n - n) site o j₀
-      (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : Hh o) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : Hh o) k => nativeSamplingUnitBall k)) a_scale xm)
-    (arity : Fin R.packet.count → ℕ)
-    (hShape : R.packet.arity = fun j => arity j + 1)
-    {arityCap : ℕ} (hArLe : ∀ j, arity j ≤ arityCap)
-    {m_mass M_mass : ℝ}
-    (hMassAll : ∀ d ≤ arityCap,
-      let m_d := (compactMaterialHaar (nativeRadialBody (nativeSamplingUnitBall d))
-        (nativeRadialLaw (volume : Measure (NativeMarkSource 96 d)))).real Set.univ
-      m_mass ≤ m_d ∧ m_d ≤ M_mass)
-    (j : Fin R.packet.count) :
-    m_mass ≤ (R.packet.sheetLaw j).real Set.univ ∧
-    (R.packet.sheetLaw j).real Set.univ ≤ M_mass ∧
-    IsFiniteMeasure (R.packet.sheetLaw j) ∧ (R.packet.sheetLaw j) Set.univ ≠ 0 := by
-  have hj : R.packet.arity j = arity j + 1 := congrFun hShape j
-  have hSpec := nativeRadialHaar_sheet_spec (arity j)
-  have hBd := hMassAll (arity j) (hArLe j)
-  have hAux (k : ℕ) (hk : k = arity j + 1) :
-      let ν := compactMaterialHaar
-        (nativeRadialBodies (fun (_ : Hh o) m => nativeSamplingUnitBall m) (R.packet.sheet j) k)
-        (nativeRadialLaws (fun (_ : Hh o) m => (volume : Measure (NativeMarkSource 96 m))) (R.packet.sheet j) k)
-      m_mass ≤ ν.real Set.univ ∧ ν.real Set.univ ≤ M_mass ∧ IsFiniteMeasure ν ∧ ν Set.univ ≠ 0 := by
-    subst hk
-    exact ⟨hBd.1, hBd.2, hSpec.2.1, hSpec.2.2.1⟩
-  exact hAux (R.packet.arity j) hj
-
-private lemma uniform_window_tensorSection_overlap_all {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
-    (atlas : BufferedScalarAtlas L n M) (geometry : MixedPriceGeometry atlas) (J : ℕ) :
-    ∃ C_ov : ℝ, 1 ≤ C_ov ∧
-      ∀ j ≤ J, ∀ (center : L → E n) (scale : Pos), (scale : ℝ) ≤ 1 →
-      ∀ (s b : L) (T : TensorSection (I := 𝓘(ℝ, E n)) (M := M)),
-        let es := nativeChart (atlas.chart s) (center s) scale
-        let eb := nativeChart (atlas.chart b) (center b) scale
-        let obsB := tsupport (nativeOuterCutoff (atlas.cutoff b) (center b) scale)
-        ContDiffOn ℝ ∞ (chartTensorField es T) es.target →
-        closure {x : M | T x ≠ 0} ⊆ geometry.window s →
-        ∀ (δ : Pos), (δ : ℝ) ≤ 1 → ∀ (L_jet : ℝ),
-          WeightedJetBound j δ es.target (chartTensorField es T) L_jet →
-          WeightedJetBound j δ obsB (chartTensorField eb T) (C_ov * L_jet) := by
-  classical
-  choose cAt hc1 hAt using fun j : Fin (J + 1) =>
-    exists_uniform_window_tensorSection_overlap_weightedJetBound atlas geometry j.val
-  have hne : (Finset.univ : Finset (Fin (J + 1))).Nonempty := ⟨⟨0, Nat.succ_pos _⟩, Finset.mem_univ _⟩
-  let C_ov : ℝ := Finset.univ.sup' hne cAt
-  have hCov1 : 1 ≤ C_ov := (hc1 ⟨0, Nat.succ_pos _⟩).trans (Finset.le_sup' cAt (Finset.mem_univ _))
-  refine ⟨C_ov, hCov1, fun j hj center scale hsc s b T es eb obsB hSm hSupp δ hδ1 L_jet hL => ?_⟩
-  let jF : Fin (J + 1) := ⟨j, Nat.lt_succ_of_le hj⟩
-  have hRaw := hAt jF center scale hsc s b T hSm hSupp δ hδ1 L_jet hL
-  have hCle : cAt jF ≤ C_ov := Finset.le_sup' cAt (Finset.mem_univ jF)
-  exact ⟨mul_nonneg (zero_le_one.trans hCov1) hL.1, fun k hk z hz =>
-    (hRaw.2 k hk z hz).trans (mul_le_mul_of_nonneg_right hCle hL.1)⟩
-
 /-- **Generic Pre-State Single-Band Transport Pack & Post-State Executor (`exists_singleBand_transport_pack`)**:
 Invoked identically for Band 0 (`isBand1 = false`) and Band 1 (`isBand1 = true`) at any stage
 `stage ≥ 0`! Aggregates EVERY pure Stage-A/B/C transport price and returns:
@@ -219,13 +105,13 @@ theorem exists_singleBand_transport_pack
     (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
     (hsmoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-        (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     (hsmoothJet : ∀ i : L, ContinuousOn
       (fun p => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-        (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
+        (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
@@ -273,9 +159,9 @@ theorem exists_singleBand_transport_pack
       let Out := E (criticalDim n - n)
       let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
         (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q,
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
-              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q))
+              (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q))
       (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
         ∀ w', dist w' (nominal z_anc.val) ≤ r / 2 →
           ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
@@ -309,7 +195,7 @@ theorem exists_singleBand_transport_pack
         (hCostMov : (3 : ℝ) ≤ (rawCost.meanMovement 0 : ℝ))
         (hCostErr : (3 : ℝ) ≤ (rawCost.meanError 0 : ℝ))
         (hCostMean : C_mean_coeff ≤ ((rawCost.mean 0).coefficient : ℝ))
-        (T_dem : symTensorSubmodule n M)
+        (T_dem : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
         (V_aux Z_aux : MixedPhysicalWeight Reg n M)
         {own : M → L}
         (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
@@ -383,11 +269,11 @@ theorem exists_singleBand_transport_pack
                   (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ g_i
                   (originalCutoffBody atlas chart (own i.val))) k => nativeSamplingUnitBall k)
               ((R i.val).packet.sheet j_r) ((R i.val).packet.arity j_r) :=
-            ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r), by
-              cases hj
-              exact (convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
-                (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (‹∀ i, t₀ i ∈ _› i) hcSub hcSubHalf).1
-                u ‹u ∈ _› j_r (mem_univ j_r)⟩
+            ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r),
+              castMarkSource_mem_nativeRadialBodies' hj
+                ((convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
+                  (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (‹∀ i, t₀ i ∈ _› i) hcSub hcSubHalf).1
+                  u ‹u ∈ _› j_r (mem_univ j_r))⟩
           let field := (R i.val).packet.original j_r
           let p_r := (z, field.offset z + ((r / 2) * h ^ (β / 2)) • θ_u.val)
           let pair_r := nativePhysicalPair (R i.val).normal.stress ((R i.val).normal.metric z) (R i.val).packet.basis
@@ -978,9 +864,5 @@ theorem exists_singleBand_transport_pack
 
 end SingleBandPack
 
-#print axioms stageCutoffBump_spec
-#print axioms exists_roomEtaBump_price
-#print axioms exists_singleBand_transport_caps
-#print axioms exists_singleBand_transport_pack
 
 end CriticalEmbedding.Feedback.Neon2MainBandSetup
