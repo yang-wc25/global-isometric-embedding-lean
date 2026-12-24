@@ -18,7 +18,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1200000
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
@@ -149,27 +149,32 @@ private theorem abstract_family_halfRadius_cokernel_and_box_bounds
   have hPmono : ∀ idx c₁ c₂ m₁ m₂ b₁ b₂ l₁ l₂, c₂ ≤ c₁ → m₁ ≤ m₂ → b₁ ≤ b₂ → l₁ ≤ l₂ →
       P_pred idx c₁ m₁ b₁ l₁ → P_pred idx c₂ m₂ b₂ l₂ := by
     intro idx c₁ c₂ m₁ m₂ b₁ b₂ l₁ l₂ hc hm hb hl hP z_anc hz w hw sc hsc t ht α hα
-    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hP z_anc hz w hw sc hsc t ht α hα
-    exact ⟨fun v => (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖v‖)).trans (h1 v),
-      h2.trans hm, fun a => (h3 a).trans hb, fun a => (h4 a).trans hl, h5, h6⟩
+    have hCell := hP z_anc hz w hw sc hsc t ht α hα
+    exact ⟨fun v => (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖v‖)).trans (hCell.1 v),
+      hCell.2.1.trans hm, fun a => (hCell.2.2.1 a).trans hb,
+      fun a => (hCell.2.2.2.1 a).trans hl, hCell.2.2.2.2⟩
   have hQmono : ∀ idx I c₁ c₂, c₂ ≤ c₁ → Q_pred idx I c₁ → Q_pred idx I c₂ := by
-    intro idx I c₁ c₂ hc hQ z_anc hz w hw hinv sc hsc t ht α hα q
-    exact (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖q‖)).trans (hQ z_anc hz w hw hinv sc hsc t ht α hα q)
+    intro idx I c₁ c₂ hc hQ z_anc hz w hw hinv sc hsc t ht α hα
+    exact fun q => (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖q‖)).trans (hQ z_anc hz w hw hinv sc hsc t ht α hα q)
   have hEach : ∀ idx : Idx, ∃ c m b l : ℝ, 0 < c ∧ 0 < m ∧ 0 < b ∧ 0 < l ∧ P_pred idx c m b l ∧
       ∀ I : ℝ, 0 ≤ I → ∃ ci : ℝ, 0 < ci ∧ Q_pred idx I ci := by
-    rintro ⟨i, side, room, k⟩
-    exact cell_halfRadius_cokernel_and_box_bounds hDimS (tmpl i side room)
-      (cp i) (ca i) (fun _ d => compact d) k
-  obtain ⟨c_pd, M_ξ, M_br, M_ll, hc, hm, hb, hl, hPall, hQall⟩ :=
-    finite_halfRadius_cokernel_and_box_bounds P_pred Q_pred hPmono hQmono hEach
-  refine ⟨c_pd, M_ξ, M_br, M_ll, hc, hm, hb, hl, fun i side room k => hPall ⟨i, side, room, k⟩, fun I hI => ?_⟩
-  obtain ⟨ci, hci, hQi⟩ := hQall I hI
-  exact ⟨ci, hci, fun i side room k => hQi ⟨i, side, room, k⟩⟩
+    intro idx
+    exact cell_halfRadius_cokernel_and_box_bounds hDimS (tmpl idx.1 idx.2.1 idx.2.2.1)
+      (cp idx.1) (ca idx.1) (fun _ d => compact d) idx.2.2.2
+  have hc := finite_halfRadius_cokernel_and_box_bounds P_pred Q_pred hPmono hQmono hEach
+  have hm := hc.choose_spec
+  have hb := hm.choose_spec
+  have hl := hb.choose_spec
+  have laws := hl.choose_spec
+  refine ⟨hc.choose, hm.choose, hb.choose, hl.choose, laws.1, laws.2.1, laws.2.2.1, laws.2.2.2.1,
+    fun i side room k => laws.2.2.2.2.1 ⟨i, side, room, k⟩, fun I hI => ?_⟩
+  have hQ := laws.2.2.2.2.2 I hI
+  exact ⟨hQ.choose, hQ.choose_spec.1, fun i side room k => hQ.choose_spec.2 ⟨i, side, room, k⟩⟩
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
-/-- Finite `cbk` aggregation of `Neon2MainCokernelFloor.cell_halfRadius_cokernel_and_box_bounds`. -/
 set_option backward.isDefEq.respectTransparency true in
+/-- Finite `cbk` aggregation of `Neon2MainCokernelFloor.cell_halfRadius_cokernel_and_box_bounds`. -/
 theorem cbk_halfRadius_cokernel_and_box_bounds
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
