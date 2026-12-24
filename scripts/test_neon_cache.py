@@ -197,6 +197,81 @@ class CacheTest(unittest.TestCase):
             r.restore({LEAF:"two"}, LEAF)
             self.assertEqual(len(calls), 3)
 
+    def test_bounded_suffix_is_only_a_hint(self):
+        class Stream(io.BytesIO):
+            status = 206
+        raw=io.BytesIO()
+        with zipfile.ZipFile(raw,'w') as z:
+            z.writestr("other",b"a"*(r.TAIL_BYTES+123))
+            z.writestr("manifest.json",json.dumps(dict(schema=b.PREFIX,source="a"*40,
+                modules={PARENT:["c"*40,[]]})))
+        size=len(raw.getvalue())
+        art=dict(id=4,size_in_bytes=size)
+        def fetch(path,span):
+            self.assertEqual(path,"artifacts/4/zip")
+            self.assertEqual(span,(size-r.TAIL_BYTES,size-1))
+            reply=Stream(raw.getvalue()[-r.TAIL_BYTES:])
+            reply.headers={"Content-Range":f"bytes {span[0]}-{span[1]}/{size}"}
+            return reply
+        with patch.object(r,"request",fetch):
+            self.assertEqual(r.tail_keys(art),{"c"*10})
+            with patch.object(Stream,'status',200):
+                with self.assertRaises(ValueError):r.tail_keys(art)
+        # A hint cannot pass the existing full-file and key checks.
+        with zipfile.ZipFile(raw)as z:
+            with self.assertRaises(ValueError):r.validate(z,{PARENT:"c"*40})
+
+    def test_tail_range_and_truncation_rejected(self):
+        class Fake(io.BytesIO):
+            status=206
+            headers={"Content-Range":"bytes 0-4/6"}
+        art=dict(id=4,size_in_bytes=5)
+        with patch.object(r,'request',lambda *a:Fake(b"12345")):
+            with self.assertRaisesRegex(ValueError,"byte range"):r.tail_keys(art)
+        with patch.object(Fake,"headers",{"Content-Range":"bytes 0-4/5"}), \
+                patch.object(r,"request",lambda *a:Fake(b"1234")):
+            with self.assertRaisesRegex(ValueError,"short ZIP"):r.tail_keys(art)
+
+    def test_no_tail_on_foreign_or_failed_runs(self):
+        data=dict(id=5,name=b.PREFIX+"17-1-all",size_in_bytes=r.TAIL_BYTES+1,
+                  workflow_run=dict(id=17,head_sha='b'*40,head_branch="main"))
+        repo=dict(full_name="test/lean")
+        run=dict(head_repository=repo,repository=repo,event='workflow_dispatch',
+                 conclusion='failure',path=r.VERIFY,head_branch='main',head_sha='b'*40)
+        with patch.object(r,'api',return_value=run),patch.object(r,'tail_keys',return_value=set())as peek:
+            self.assertEqual(r.index_large([data],"main",float("inf"))[0],{})
+            run.update(conclusion='success',head_repository=dict(full_name="some/fork"))
+            self.assertEqual(r.index_large([data],"main",float("inf"))[0],{})
+            peek.assert_not_called()
+            run.update(head_repository=repo)
+            self.assertEqual(r.index_large([data],"main",float("inf"))[0],{5:set()})
+            peek.assert_called_once()
+
+    def test_large_rank_and_batch_overlap(self):
+        arts=[dict(id=n,workflow_run=dict(id=n),name=b.PREFIX+str(n)+"-1-"+h,size_in_bytes=n)
+              for n,h in [(1,"all"),(2,"all"),(3,"abcdeabcde"),(4,"0000000000")]]
+        hints={1:{"abcdeabcde","1234512345"},2:{"abcdeabcde","1234512345"}}
+        keys={PARENT:"abcdeabcde",LEAF:"1234512345","C":"0000000000"}
+        busy=set()
+        order=r.select(arts,keys,index=hints,reserved=busy)
+        self.assertEqual(next(order)['id'],1)
+        busy.update(hints[1])
+        self.assertEqual([v['id']for v in order],[4])
+        self.assertEqual(next(r.select(arts[1:],keys,index=hints))['id'],2)
+        self.assertFalse(list(r.select(arts[:2],{"X":"decafdecaf"},index=hints)))
+
+    def test_failed_choice_releases_reservations(self):
+        entries=[dict(id=n,name=b.PREFIX+str(n)+"-1-aaaaaaaaaa",size_in_bytes=n,
+                      workflow_run=dict(id=n)) for n in [1,2,3]]
+        order=[]
+        def fetch(arg):
+            order.append(arg[0]["id"])
+            return False
+        with patch.dict(os.environ,GITHUB_REF_NAME="main"),patch.object(r,"artifact_pages",return_value=entries), \
+                patch.object(r,"fetch_delta",fetch):
+            r.restore({PARENT:"a"*40,LEAF:"b"*40},LEAF)
+            self.assertEqual(order,[1,2,3])
+
     def test_backup_restored_if_file_move_fails(self):
         raw = self.archive()
         dest = b.ROOT / (STEM+".olean")

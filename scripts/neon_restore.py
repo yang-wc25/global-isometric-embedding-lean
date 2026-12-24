@@ -5,6 +5,7 @@ authority on every build. No action is taken on final, overlay or file jobs.
 """
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -41,12 +42,15 @@ def trusted(run, ref):
             and ref in {"main", "codex/neon-shared-cache"})
 
 
-def request(path):
+def request(path, byte_range=None):
     url = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/actions/" + path
     req = urllib.request.Request(url)
     # Only the initial api.github.com request receives the runner credential.
     req.add_unredirected_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
-    return urllib.request.urlopen(req, timeout=15)
+    if byte_range is not None:
+        req.add_header("Range", "bytes=%d-%d" % byte_range)
+        req.add_header("Accept-Encoding", "identity")
+    return urllib.request.urlopen(req, timeout=5 if byte_range else 15)
 
 
 def api(path):
@@ -69,9 +73,81 @@ def artifact_pages():
     return list({a["id"]: a for rows in pages for a in rows}.values())
 
 
-def select(entries, keys):
+# Large bundles use the name suffix "all". The small ZIP directory and
+# manifest at the end of the object can rank them without a full download.
+# This data is advisory. Only fetch_delta and install may restore a file.
+TAIL_BYTES = 128 * 1024
+TAIL_COUNT = 15
+
+
+def tail_keys(art):
+    size = art["size_in_bytes"]
+    first = max(0, size - TAIL_BYTES)
+    with request(f"artifacts/{art['id']}/zip", (first, size-1)) as res:
+        if (res.status != 206 or res.headers.get("Content-Range") != f"bytes {first}-{size-1}/{size}"):
+            raise ValueError("no exact byte range")
+        raw = res.read(size-first+1)
+    if len(raw) != size-first:
+        raise ValueError("short ZIP tail")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        info = z.getinfo("manifest.json")
+        if (info.header_offset < 0 or info.file_size > 4_000_000
+                or info.compress_type not in (zipfile.ZIP_DEFLATED, zipfile.ZIP_STORED)
+                or len(z.infolist()) > 10000):
+            raise ValueError("manifest outside index limits")
+        manifest = json.loads(z.read(info))
+    if manifest.get("schema") != PREFIX or not re.fullmatch("[0-9a-f]{40}", manifest["source"]):
+        raise ValueError("unknown schema")
+    modules = manifest["modules"]
+    if not isinstance(modules,dict) or len(modules) > 10000:
+        raise ValueError("invalid module list")
+    answer = set()
+    for name, (key, _files) in modules.items():
+        if not re.fullmatch(r"CriticalEmbedding(?:\.\w+)+", name) or not re.fullmatch("[0-9a-f]{40}", key):
+            raise ValueError("unexpected hint")
+        answer.add(key[:10])
+    return answer
+
+
+def index_large(entries, ref, deadline):
+    """Return advisory hints and reserved traffic. Fall back on any metadata miss."""
+    selected = []
+    for a in entries:
+        source = a.get("workflow_run") or {}
+        if (not a.get("expired") and source.get("head_branch") == "main"
+                and a["name"].startswith(PREFIX+str(source.get("id"))+"-")
+                and a["name"].endswith("-all")
+                and TAIL_BYTES < a["size_in_bytes"] <= MAX_DOWNLOAD):
+            selected.append(a)
+    selected = selected[:min(TAIL_COUNT, MAX_DOWNLOAD // TAIL_BYTES)]
+    def read(art):
+        if time.monotonic() >= deadline:
+            return None
+        try:
+            run = api("runs/" + str(art["workflow_run"]["id"]))
+            if (run["head_sha"] == art["workflow_run"]["head_sha"] and trusted(run, ref)
+                    and time.monotonic() < deadline):
+                return tail_keys(art)
+        except Exception as exc:
+            print("NEON index miss", art["id"], type(exc).__name__, flush=True)
+        return None
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        hints = {a["id"]:keys for a,keys in zip(selected,pool.map(read,selected)) if keys is not None}
+    print(f"NEON ranked large={len(hints)}/{len(selected)}",flush=True)
+    return hints,len(selected)*TAIL_BYTES
+
+
+def keys_for(art, index):
+    if art["id"] in index:
+        return index[art["id"]]
+    hints = set(art["name"][len(PREFIX):].split("-")[2:])
+    return set() if "all" in hints else hints
+
+
+def select(entries, keys, *, index=None, reserved=None):
     # Rank hints only. The manifest must still match the full transitive key.
     candidates = []
+    index = index or {}
     for art in entries:
         if art.get("expired") or not art["name"].startswith(PREFIX):
             continue
@@ -80,23 +156,22 @@ def select(entries, keys):
             continue
         if int(prefix[0]) != art["workflow_run"]["id"]:
             continue
-        hints = set(prefix[2:])
-        if "all" in hints:
-            hints.clear()
-        candidates.append((art, hints))
+        hints = keys_for(art, index)
+        if hints or art["id"] not in index:
+            candidates.append((art, hints))
 
     # restore() removes accepted keys from this dictionary between yields.
     while candidates and keys:
-        wanted = {key[:10] for key in keys.values()}
+        wanted = {key[:10] for key in keys.values()} - (reserved or set())
         ranked = []
         for i, (art, hints) in enumerate(candidates):
             matches = len(hints & wanted)
             if hints and not matches:
                 continue
-            ranked.append((matches, art["id"], i))
+            ranked.append((matches, -art.get("size_in_bytes", 0) if matches else 0, art["id"], i))
         if not ranked:
             break
-        _, _, i = max(ranked)
+        *_, i = max(ranked)
         yield candidates.pop(i)[0]
 
 
@@ -200,16 +275,23 @@ def restore(keys, target):
     limit = time.monotonic() + 90
     entries = artifact_pages()
     print("NEON indexed", len(entries), "artifacts", flush=True)
-    candidates = select(entries, wanted)
-    used = downloaded = total = 0
     ref = os.environ["GITHUB_REF_NAME"]
+    index, downloaded = index_large(entries, ref, min(limit,time.monotonic()+12))
+    used = total = 0
+    attempted = set()
     with tempfile.TemporaryDirectory(prefix="neon-zips-") as folder, ThreadPoolExecutor(max_workers=3) as pool:
         while wanted and used < MAX_ARCHIVES and time.monotonic() < limit:
+            # Reserve hints inside each batch. Failed downloads free their
+            # keys for a different artifact on the following pass.
             batch = []
-            for art in candidates:
+            reserved = set()
+            remaining = [a for a in entries if a["id"] not in attempted]
+            for art in select(remaining, wanted, index=index, reserved=reserved):
                 size = art["size_in_bytes"]
                 if size <= 0 or downloaded + size > MAX_DOWNLOAD:
                     continue
+                attempted.add(art["id"])
+                reserved.update(keys_for(art, index))
                 used += 1
                 downloaded += size
                 batch.append((art, Path(folder) / str(used), ref, limit))
