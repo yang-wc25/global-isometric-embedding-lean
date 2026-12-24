@@ -562,7 +562,7 @@ theorem reached_priced_normal_mean_buffer (basis₀ : Basis (Fin n) ℝ Model) (
       Surjective (field y) →
       trueNodes basis₀ metric coords chart law support r i x hx (field y) (fderiv ℝ field y) →
       ∀ tol:ℝ,let fast := originalFast₀ terminalWidth basis₀ (chart i) a (centers i) y
-      _root_.Dist.dist (physicalShapeJetAt field y) (originalModel₀ terminalWidth i a (centers i) y,fast)<tol →
+      _root_.Dist.dist (physicalShapeJetAt field y) ((originalModel₀ terminalWidth i a (centers i)) y,fast)<tol →
       ∃ N : NormalMeanChart Fibre qFrame Fbar e σ,
         AffineMeasuredShapeChart tensor Fbar e σ y actual N ∧
         e.symm y=x ∧ y∈N.domain ∧ N.stress=tensor ∧ N.metric=(fun _=>metric) ∧
@@ -721,16 +721,16 @@ def FullNormalMeanPaymentAt
     let S := {v : Fibre | v∈(N.row y).ker ∧ nominalChartEnergy basis₀ (chart i) tensor g (point y,v)=1}
     let polarity := fun b : Bool => if b then (1:ℝ) else -1
     let ball := Metric.closedBall y d
-      ball⊆N.domain ∧ EqOn N.forcing demand ball ∧
-      (∀ m : ℕ,∃ C≥0,∀ z∈ball,∀ k≤m,
-          ‖iteratedFDeriv ℝ k N.frame z‖≤C ∧ ‖iteratedFDeriv ℝ k N.row z‖≤C ∧
-          ‖iteratedFDeriv ℝ k N.forcing z‖≤C ∧ ‖iteratedFDeriv ℝ k N.position z‖≤C) ∧
-      ∀ b : Bool,∃ indices : Finset S,∃ size : S→ℝ,(∀ v∈indices,
-        ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
-          tensor basis₀ metric coords chart i (law i) (support i) r (polarity b) N y v.val (size v)) ∧
-        ∀ z∈ball,∀ v∈(N.row z).ker,
-          nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
-          ∃ j∈indices,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j)
+    ball⊆N.domain ∧ EqOn N.forcing demand ball ∧
+    (∀ m : ℕ,∃ C≥0,∀ z∈ball,∀ k≤m,
+        ‖iteratedFDeriv ℝ k N.frame z‖≤C ∧ ‖iteratedFDeriv ℝ k N.row z‖≤C ∧
+        ‖iteratedFDeriv ℝ k N.forcing z‖≤C ∧ ‖iteratedFDeriv ℝ k N.position z‖≤C) ∧
+    ∀ b : Bool,∃ indices : Finset S,∃ size : S→ℝ,(∀ v∈indices,
+      ActualNormalBox (names:=names) (atlas:=atlas) (fields:=fields) (spray:=spray) (g:=g)
+        tensor basis₀ metric coords chart i (law i) (support i) r (polarity b) N y v.val (size v)) ∧
+      ∀ z∈ball,∀ v∈(N.row z).ker,
+        nominalChartEnergy basis₀ (chart i) tensor g (point z,v)=1 →
+        ∃ j∈indices,z∈Metric.ball y (size j) ∧ v∈Metric.ball j.val (size j)
 
 /-- For one reached global position and one transfer state, take a finite
 cover of the physical manifold by the measured normal charts. Each inner
@@ -741,7 +741,7 @@ theorem finite_reached_normal_mean_cover
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
-    (r : ℝ) (centers : «ι»→Model) (terminal : Scale) (small : (terminal:ℝ)≤1)
+    (r : ℝ) (centers : «ι»→Model) (terminal : FiniteInstallationFamily.Scale) (small : (terminal:ℝ)≤1)
     (F : M→Target) (σ : ℝ) (slot : M→«ι») (z₀ : M→Model)
     (N : ∀ x : M,NormalMeanChart Fibre qFrame F ((TransferAtlas.ofBufferedScalarAtlas atlas centers terminal small).chart (slot x)) σ)
     (demand : «ι»→Model→StrongDual ℝ Fibre)
@@ -816,7 +816,7 @@ theorem finite_reached_mean_residual
     (coords : Basis (Fin n) ℝ Model) (chart : «ι»→M)
     (law : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Measure (NativeMarkSource 96 d))
     (support : (i : «ι») → (roomShell basis₀ chart i) → ∀ d,Set (NativeMarkSource 96 d))
-    (r : ℝ) (centers : «ι»→Model) (terminal : Scale) (small : (terminal:ℝ)≤1)
+    (r : ℝ) (centers : «ι»→Model) (terminal : FiniteInstallationFamily.Scale) (small : (terminal:ℝ)≤1)
     (F : M→Target) (σ : ℝ) (smoothF : ContMDiff IM 𝓘(ℝ,Target) ∞ F) (scale : σ≠0)
     (T : TensorSection (I:=IM) (M:=M))
     (slot : M→«ι») (z₀ : M→Model)
