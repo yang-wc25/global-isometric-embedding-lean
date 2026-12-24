@@ -368,7 +368,7 @@ theorem OriginalTerminalTemplates.whole_haar_bounds_before_strength (hr:0<r)
     refine ⟨fun scale hs' => (up scale hs').trans (capped j),?_⟩
     intro gain scale hscale v test
     exact (lower j (Finset.mem_univ j)).trans (lo gain scale hscale.1 hscale.2 v test
-      (if side then 1 else -1) (by simpa only [sub_self,abs_zero] using hr.le))
+      (if side then 1 else -1) (by simpa only [j, sub_self, abs_zero] using hr.le))
   · intro scale hscale J
     choose p hp atJet using fun j:I=>jets j scale hscale J
     obtain ⟨hM,M⟩ := finiteMax p hp

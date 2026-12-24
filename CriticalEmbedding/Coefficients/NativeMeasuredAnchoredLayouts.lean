@@ -500,10 +500,14 @@ def OriginalTerminalTemplates.Anchors.stemBudget : ℝ :=
 theorem OriginalTerminalTemplates.Anchors.stem_le (l:anchors.Label i true) :
     ‖((anchors.frozen l).mark,(anchors.frozen l).action)‖≤anchors.stemBudget := by
   classical
-  exact (Finset.single_le_sum (fun k _=>norm_nonneg ((anchors.frozen k).mark,(anchors.frozen k).action))
-    (Finset.mem_univ l)).trans
-    (Finset.single_le_sum (fun i _=>Finset.sum_nonneg (fun k _=>norm_nonneg
-      ((anchors.frozen (i:=i) (side:=true) k).mark,(anchors.frozen k).action))) (Finset.mem_univ i))
+  let stemSize (j : «ι») (k : anchors.Label j true) : ℝ :=
+    ‖((anchors.frozen k).mark, (anchors.frozen k).action)‖
+  have nonneg (j : «ι») (k : anchors.Label j true) : 0 ≤ stemSize j k := norm_nonneg _
+  have inside : stemSize i l ≤ ∑ k : anchors.Label i true, stemSize i k :=
+    Finset.single_le_sum (f := stemSize i) (fun k _ => nonneg i k) (Finset.mem_univ l)
+  exact inside.trans (Finset.single_le_sum
+    (f := fun j : «ι» => ∑ k : anchors.Label j true, stemSize j k)
+    (fun j _ => Finset.sum_nonneg (fun k _ => nonneg j k)) (Finset.mem_univ i))
 
 
 /-- A single bound on the angular coordinates of all fixed labels is
