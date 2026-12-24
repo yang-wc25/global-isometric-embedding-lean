@@ -985,15 +985,16 @@ theorem execute_transport_band_on_partition
         let B := B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
         (site.chart b).symm z ∈ B.chart.symm '' B.body)
       (occ.card : ℝ) ≤ (countRate : ℝ) * site.amplitude ^ (-(2 * (n : ℝ) * par.β)) := by
-    have hEqF : Finset.univ.filter (fun idx : Idx =>
+    have hSub : (Finset.univ.filter (fun idx : Idx =>
         (site.chart b).symm z ∈ (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).chart.symm ''
-          (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).body) =
+          (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).body)) ⊆
         Finset.univ.filter (fun idx : Idx =>
           (site.chart b).symm z ∈ (site.chart (own idx.1.val)).symm ''
             primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
               (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d) := by
-      ext idx
-      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      intro idx hidx
+      rw [Finset.mem_filter] at hidx ⊢
+      refine ⟨Finset.mem_univ idx, ?_⟩
       have hCh : (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).chart = site.chart (own idx.1.val) :=
         congrArg site.chart (hBoSrc idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
       have hBd : (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).body =
@@ -1005,8 +1006,10 @@ theorem execute_transport_band_on_partition
         rw [hBoCut idx.1 idx.2.1 idx.2.2.1 idx.2.2.2, hBoCtr idx.1 idx.2.1 idx.2.2.1 idx.2.2.2,
           hBoW idx.1 idx.2.1 idx.2.2.1 idx.2.2.2]
         rfl
-      rw [hCh, hBd]
-    dsimp only; rw [hEqF]; exact hOcc b z hz
+      have hMem := hidx.2
+      rw [hCh, hBd] at hMem
+      exact hMem
+    exact (Nat.cast_le.mpr (Finset.card_le_card hSub)).trans (hOcc b z hz)
   let site_dem : MixedPhysicalSite Reg L n M := { site with demand := T_dem }
   let B_outer_dem (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :
       FixedGaussianMaterial site_dem :=
