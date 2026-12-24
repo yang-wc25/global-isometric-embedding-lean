@@ -1,7 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomCore
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
-import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-import CriticalEmbedding.Feedback.Neon2MainRadialDimensions
+import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
 
 /-!
 # Per-Sheet Spectral Failure Measure Bound (`Neon2MainTransportSubBallFailure`)
@@ -39,7 +38,7 @@ open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -133,6 +132,7 @@ theorem room_sheet_failure_bound_on_unitBall
   have hOrig := trace.ordinary_sheet_price (anchors := bank)
     (fun _ _ => inferInstance) (fun _ _ => nativeSamplingUnitBall_compact _) j z₀ hz₀ ε₀ hε0 hε1
   have hFin : R.packet.sheetLaw j (spectralFailure (R.packet.fieldRatio j z₀) ε₀) ≠ ⊤ := by
+    letI := R.haar j
     letI : IsFiniteMeasure (R.packet.sheetLaw j) :=
       (compactMaterialHaar_spec _ _ (R.compact j)).1
     exact measure_ne_top _ _
@@ -140,8 +140,7 @@ theorem room_sheet_failure_bound_on_unitBall
       ENNReal.ofReal (bank.ordinaryRatioBudget * ε₀ / a) := by
     rw [← ENNReal.ofReal_toReal hFin]
     exact ENNReal.ofReal_le_ofReal hOrig
-  rw [sheet_failure_eq_cast hj (R.packet.fieldRatio j z₀) ε₀]
-  exact hENN
+  exact le_of_eq_of_le (sheet_failure_eq_cast hj (R.packet.fieldRatio j z₀) ε₀) hENN
 
 end TraceAndSubBall
 
