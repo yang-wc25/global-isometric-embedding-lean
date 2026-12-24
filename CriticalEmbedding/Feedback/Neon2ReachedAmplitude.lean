@@ -49,16 +49,14 @@ theorem reached_amplitude_le_initial {n : ℕ} {M : Type u} [TopologicalSpace M]
   induction hreach with
   | initial => exact le_rfl
   | @step _ p _ _ hop _ ih =>
-    have hstep : _ ≤ p.amplitude := by
-      rw [hop.amplitude]
-      exact (Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by norm_num)).trans
-        (by rw [Real.rpow_one])
-    exact hstep.trans ih
+    refine le_trans ?_ ih
+    rw [hop.amplitude]
+    refine le_trans ?_ (le_of_eq (Real.rpow_one p.amplitude))
+    exact Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by norm_num)
   | @exit _ p _ _ hop _ _ _ ih =>
-    have hstep : _ ≤ p.amplitude := by
-      rw [hop.amplitude]
-      exact (Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by norm_num)).trans
-        (by rw [Real.rpow_one])
-    exact hstep.trans ih
+    refine le_trans ?_ ih
+    rw [hop.amplitude]
+    refine le_trans ?_ (le_of_eq (Real.rpow_one p.amplitude))
+    exact Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by norm_num)
 
 end CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
