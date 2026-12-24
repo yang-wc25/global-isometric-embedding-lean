@@ -491,7 +491,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_angular
     funext t
     have eqn:=read_corresponding_angle (menu.arity_eq j) (menu.gaussian_eq j c (congrFun metric c))
       (matchingAngularSpace_heq (menu.arity_eq j) t) (1:ℝ)
-    simpa [key,e,H,a] using eqn
+    simpa [key, e, H, a, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle] using eqn
   have sk:ContDiff ℝ ∞ key:=e.toContinuousLinearEquiv.toContinuousLinearMap.contDiff.prodMk contDiff_const
   refine ⟨key ⁻¹' U,opened.preimage sk.continuous,by rw [actual]; exact smooth.comp sk.contDiffOn (fun _ h=>h),?_⟩
   intro θ a₀ ha
@@ -639,7 +639,9 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.common_coefficient_price
   have contraction : ‖project‖ ≤ 1 := by
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro θ
-    simpa only [one_mul] using norm_le_pi_norm θ j
+    change ‖θ j‖ ≤ 1 * ‖θ‖
+    rw [one_mul]
+    exact norm_le_pi_norm θ j
   exact menu.coefficient_joint_price anchors hx stamp kernel frames nominal registered positive metric
     inside close upper boundedFrame v small J R R₁ S price hp paid rows jets framesPaid j project
     contraction (Set.univ.pi (fun k => bodies i (P.sheet k) (P.arity k))) cap hcap
