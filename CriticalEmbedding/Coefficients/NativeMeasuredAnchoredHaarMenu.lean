@@ -73,6 +73,14 @@ private theorem clm_norm_sub_le_of_dist_le
   have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
   exact hd.symm ▸ hxy
 
+private theorem clm_dist_le_of_norm_sub_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : ‖x - y‖ ≤ a) :
+    _root_.Dist.dist x y ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd ▸ hxy
+
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M] {pos : 0 < n}
@@ -259,12 +267,12 @@ local notation "funded" i:arg y:arg start:arg => jetWithNativeTangentLift
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (pull i))
@@ -390,7 +398,7 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     (isHaar:∀ i l k,(laws i l k).IsAddHaarMeasure)
     (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k)) :
     ∀ Kfast:ℝ,
-      (∀ (trm:Scale) (i:«ι») (x:M),x∈originalCutoffBody atlas chart i →
+      (∀ (trm:Installation.FiniteInstallationFamily.Scale) (i:«ι») (x:M),x∈originalCutoffBody atlas chart i →
         ∀ (t:ℝ) (frame:CriticalEmbedding.E ((2*n-1)-n) ≃ₗᵢ[ℝ] Nrm x),
           let w:=((extChartAt IM (chart i)) x,angleMark trm x,t)
           let T:=completeObservationMap names (Nrm x) frame
@@ -505,9 +513,8 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     terminalWidth a (centers i) y hy
   have centerMove:_root_.Dist.dist (field y) old<tol:=
     (le_max_left _ (_root_.Dist.dist (fderiv ℝ field y) fast)).trans_lt «near»
-  have atCenter:=centerData (field y) (by
-    rw [←dist_eq_norm]
-    exact centerMove.le.trans (by linarith only [hη,enough]))
+  have atCenter:=centerData (field y)
+    (clm_norm_sub_le_of_dist_le (centerMove.le.trans (by linarith only [hη,enough])))
   obtain ⟨v,kv,uv⟩ := (actual_full_row_unit_stress basis₀ «D» j₀ g xm hx names (field y) atCenter.1.1).2
   obtain ⟨_,_,_,_,both⟩:=nodes v kv uv
   obtain ⟨_,_,_,_,_,node,_⟩:=both 1 (Or.inl rfl)
@@ -535,32 +542,32 @@ theorem OriginalTerminalTemplates.Anchors.first_room_at_initial_entry_at_scale (
     terminalWidth a (centers i) y hy
   have vBound:‖N₀.row y‖≤tol+Kfast:=by
     rw [val]
-    exact (firstRoom_norm_le_shift _ old).trans (add_le_add (by simpa only [dist_eq_norm] using centerMove.le) complete.1)
+    exact (firstRoom_norm_le_shift _ old).trans (add_le_add (clm_norm_sub_le_of_dist_le centerMove.le) complete.1)
   have dBound:‖fderiv ℝ N₀.row y‖≤tol+Kfast:=by
     rw [deriv]
     have dClose:= (le_max_right (_root_.Dist.dist (field y) old) (_root_.Dist.dist (fderiv ℝ field y) fast)).trans_lt «near»
-    exact (firstRoom_norm_le_shift _ fast).trans (add_le_add (by simpa only [dist_eq_norm] using dClose.le) complete.2)
+    exact (firstRoom_norm_le_shift _ fast).trans (add_le_add (clm_norm_sub_le_of_dist_le dClose.le) complete.2)
   have atOne:FullMetricRowJetPrice met 1 K (N₀.row y):=by
     rw [val]
     exact ⟨atCenter.1.1,atCenter.1.2.1,atCenter.1.2.2.1,fun k hk=>atCenter.1.2.2.2 k (by omega)⟩
   obtain ⟨h₂,lim,body,_,move,moveJet,frameMove,rowFee,jetFee,frameFee⟩:=
     fieldsPaid blocks order grade enoughOrder centers terminalWidth small αt μpos μcap Fout smoothFout
       state low highOrder lowPaid standard exponent used a ha y hy
-      (fun z hz=>curve i (centers i) z hz) actual N₀ (frameEq ▸ frameUpper) frameUpper affine
+      (fun z hz=>curve i (centers i) z hz) actual N₀ (by rw [← frameEq]; exact frameUpper) frameUpper affine
       met atOne vBound dBound par angle band
   have ht:0<t:=by linarith only [show 0<2*t from h₂]
   have nearAll (z:Model) (hz:z∈Metric.closedBall y (2*t)) :
       _root_.Dist.dist (N₀.row z,fderiv ℝ N₀.row z) (old,fast)<δread := by
     have step:_root_.Dist.dist (N₀.row z,fderiv ℝ N₀.row z) (N₀.row y,fderiv ℝ N₀.row y)≤η:=
-      max_le (by simpa only [dist_eq_norm] using (move z hz).trans capη)
-        (by simpa only [dist_eq_norm] using (moveJet z hz).trans capη)
+      max_le (clm_dist_le_of_norm_sub_le ((move z hz).trans capη))
+        (clm_dist_le_of_norm_sub_le ((moveJet z hz).trans capη))
     have mid:_root_.Dist.dist (N₀.row y,fderiv ℝ N₀.row y) (old,fast)<tol:=by
-      simpa only [val,deriv] using «near»
+      rw [val,deriv]
+      exact «near»
     exact (dist_triangle _ _ _).trans_lt ((add_lt_add_of_le_of_lt step mid).trans_le enough)
   have atRow (z:Model) (hz:z∈Metric.closedBall y (2*t)) :=
-    centerData (N₀.row z) (by
-      rw [←dist_eq_norm]
-      exact (le_max_left _ (_root_.Dist.dist (fderiv ℝ N₀.row z) fast)).trans (nearAll z hz).le)
+    centerData (N₀.row z)
+      (clm_norm_sub_le_of_dist_le ((le_max_left _ (_root_.Dist.dist (fderiv ℝ N₀.row z) fast)).trans (nearAll z hz).le))
   obtain ⟨N,domain',stress',met',row',frame',fit,agrees⟩ := N₀.forcingPlateau_rank_ball domain
     source smoothSource y t ht (fun z hz=>(body hz).2) (fun z hz=>(atRow z hz).1.1)
   have atN:y∈N.domain:=fit (Metric.mem_closedBall_self (by positivity))

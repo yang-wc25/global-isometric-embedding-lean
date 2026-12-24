@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredSheetRatios
 import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
 import CriticalEmbedding.Coefficients.NativeMeasuredQuadraticInventory
 import CriticalEmbedding.Coefficients.NativeMeasuredHessianTransport
