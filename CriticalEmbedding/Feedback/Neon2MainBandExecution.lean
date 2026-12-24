@@ -7,7 +7,6 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 4800000
 set_option synthInstance.maxHeartbeats 240000
@@ -1022,8 +1021,7 @@ theorem execute_transport_band_on_partition
       hPartSpec.2.2.2.2.2.2.2.2.2.1 partSq B_p hBp0 hPartSpec.1 hPartSpec.2.1 hPartSpec.2.2.1
       hPartSpec.2.2.2.1 hPartSpec.2.2.2.2.1 (fun _ => criticalDim n - n) D_at
       (fun _ => rfl) (fun _ => rfl) raw_sub
-      (fun i a => (ContinuousLinearMap.proj (R := ℝ) a).comp_contDiffOn
-        (ContinuousLinearMap.fst ℝ _ _ |>.comp_contDiffOn (hRawSm i)))
+      (fun i a => contDiffOn_pi.mp (hRawSm i).fst a)
       hRawAnnSub hw1 hdw hrd hd1 hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
       K J_obs J_neu N_Y m_prim Q_ord hK hObsLeNeu hObsOrd hNY
       hPartSpec.2.2.2.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.1
