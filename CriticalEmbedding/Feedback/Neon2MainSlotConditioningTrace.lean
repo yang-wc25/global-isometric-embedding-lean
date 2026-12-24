@@ -205,7 +205,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
               gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram ∧
               ContinuousLinearMap.opNorm (E := StrongDual ℝ (w.2.1).ker) (F := StrongDual ℝ (E n))
                 (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ w.2.1 (α • ξ)) ≤ B_comp) :
-    let Host := nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+    let Host := nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
       (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i)
     let laws : Host → ∀ k, Measure (NativeMarkSource 96 k) := fun _ k => volume
@@ -221,7 +221,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
   let book := twoPartitionHalfRadius cbk hr
   let met := registeredStressCoordinateMetric n
   let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-  let Host := nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+  let Host := nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
     (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
     (originalCutoffBody atlas chart i)
   let laws : Host → ∀ k, Measure (NativeMarkSource 96 k) := fun _ k => volume
@@ -232,8 +232,8 @@ theorem slotConditioning_of_originalRadialRoomTrace
   revert j_r θ_r hsep
   refine forall_of_equiv_apply labels fun j_p => ?_
   intro θ_r hsep
-  rcases hfields j_p with ⟨read, hfields_j⟩
-  have hratio_whole := hfields_j.2.2.1
+  let read := (hfields j_p).choose
+  have hratio_whole := (hfields j_p).choose_spec.2.2.1
   let draw := read.symm θ_r
   let key_ang := nativeRadialAngularKey _ draw
   let α : ℝ := 1 + P_old.samplingRadius * ((nativeRadialSourceSplit _ draw.val).2 + 1 / 2)
@@ -242,21 +242,23 @@ theorem slotConditioning_of_originalRadialRoomTrace
     have hhi : (nativeRadialSourceSplit _ draw.val).2 ≤ 1 / 2 := draw.property.2.2
     have h01 : (0 : ℝ) ≤ (nativeRadialSourceSplit _ draw.val).2 + 1 / 2 ∧
         (nativeRadialSourceSplit _ draw.val).2 + 1 / 2 ≤ 1 := by
-      constructor <;> linarith
+      constructor <;> linarith only [hlo, hhi]
     constructor
-    · dsimp only [α]; nlinarith [P_old.radius_pos]
-    · dsimp only [α]; nlinarith [P_old.radius_pos]
+    · dsimp only [α]; nlinarith only [P_old.radius_pos, h01.1]
+    · dsimp only [α]; nlinarith only [P_old.radius_pos, h01.2]
   have hscale_le : P_old.samplingRadius ≤ r / 2 := by
     rw [menu.radius]; exact menu.scale_le
   have hα_pos : 0 < α := zero_lt_one.trans_le hα_mem.1
-  have hα_half : α ∈ Icc (1 : ℝ) (1 + r / 2) := ⟨hα_mem.1, hα_mem.2.trans (by linarith)⟩
+  have hα_half : α ∈ Icc (1 : ℝ) (1 + r / 2) := ⟨hα_mem.1, hα_mem.2.trans (by linarith only [hscale_le])⟩
   have hscale_half : P_old.samplingRadius ∈ Icc (0 : ℝ) (r / 2) := ⟨P_old.radius_pos.le, hscale_le⟩
   -- Unpack `WindowReceipt` and `RegisteredRawWindow` for slot `j_p`
-  obtain ⟨paid⟩ := receipt.1
+  let paid := Classical.choice receipt.1
   have hreg_win := receipt.2.1
   let l : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l
-  obtain ⟨observer, member, hclose⟩ := hreg_win j_p
+  let observer := (hreg_win j_p).choose
+  have member := (hreg_win j_p).choose_spec.choose
+  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let live : book.Address i true := bank.matched l observer member
   have hbox := paid.box j_p
   have hinto : P_old.window ⊆ Metric.ball y (paid.radius j_p) := by
@@ -582,7 +584,8 @@ theorem keySlotConditioningWitness_of_radialRoom
       stage par ord w floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key := by
   have hinv_c : FullMetricRowJetPrice (R.normal.metric (keyCenter key)) ord I_row (R.normal.row (keyCenter key)) := by
     rw [R.metric_eq]
-    exact hRowBounds.1 (keyCenter key) hc
+    have h513 := hRowBounds.1 (keyCenter key) hc
+    exact ⟨h513.1, h513.2.1, h513.2.2.1, fun k hk => h513.2.2.2 k (hk.trans (Nat.le_add_right ord 513))⟩
   obtain ⟨yc, P_α, j_slot, hc', t_cell, hwinEq, hcond, hfreqEq, hfreqBd, hrightBd⟩ :=
     slotConditioning_of_originalRadialRoomTrace cbk hr bank R trace j_r (keyCenter key) hc θ_r
       hsep hinv_c hStageA hStageB
@@ -604,7 +607,7 @@ theorem keySlotConditioningWitness_of_radialRoom
     (registeredStressCoordinateMetric n) hRowBounds Ω hΩopen hΩsubDom hΩsubWin w hWle2t hcG
     (by rw [hΩeq]; exact hGram) (by rw [hΩeq]; exact hPos)
   refine ⟨x_exp, hband, hdEq, hwaveEq, hδLe,
-    nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+    nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
       (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ g
       (originalCutoffBody atlas chart (keyOwner key)),
     fun _ k => volume, fun _ k => nativeSamplingUnitBall k,
