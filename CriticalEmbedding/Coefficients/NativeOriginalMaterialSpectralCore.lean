@@ -47,7 +47,6 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,Critic
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n (ReferenceAmbient n)
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
