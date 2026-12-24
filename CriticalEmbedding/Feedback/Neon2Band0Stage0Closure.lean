@@ -38,6 +38,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -58,6 +59,7 @@ open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 
 universe u v
@@ -809,7 +811,17 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
       (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
       (radius * site.amplitude ^ par.β) xm)
-    (E₀ : ReachedGaussianPartition R)
+    (E₀ : ReachedGaussianPartition
+      (H := fun idx => nominalUnitChartCore basis₀ «D» rawF z mM ρ sf θ d ds ε (1 : ℝ) C code weight
+        (fun _ _ => 1) B' q (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
+        (originalCutoffBody site.atlas chart idx))
+      (owner := own)
+      (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ «D» rawF z mM ρ sf θ d ds ε (1 : ℝ) C code weight
+        (fun _ _ => 1) B' q (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
+        (originalCutoffBody site.atlas chart idx)))
+      (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ «D» rawF z mM ρ sf θ d ds ε (1 : ℝ) C code weight
+        (fun _ _ => 1) B' q (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
+        (originalCutoffBody site.atlas chart idx))) R)
     (htPos : 0 < ((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128)
     (hBumps : E₀.PhysicalBumps R
       (((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128))

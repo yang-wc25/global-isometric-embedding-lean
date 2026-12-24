@@ -44,6 +44,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -95,6 +96,7 @@ open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 universe u v
 
@@ -335,14 +337,18 @@ theorem twoPartition_open_strata_subzones
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition (H := H₀) (owner := owner₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) (Hh := H₁ (owner₁ xm)) site (owner₁ xm)
       tensor metric
       (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
-    (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
-    (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
+    (E₁ : ReachedGaussianPartition (H := H₁) (owner := owner₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁)
+    (w₀ : ℝ) (bumps₀ : ReachedGaussianPartition.PhysicalBumps (H := H₀) (owner := owner₀)
+      (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
+    (w₁ : ℝ) (bumps₁ : ReachedGaussianPartition.PhysicalBumps (H := H₁) (owner := owner₁)
+      (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
     (step₀ step₁ : {s : ℝ // 0 < s})
     (slots₀ sheets₀ : ℕ) (reserve₀ : ℝ≥0)
     (slots₁ sheets₁ : ℕ) (reserve₁ : ℝ≥0)
@@ -610,7 +616,17 @@ theorem exists_twoPartition_open_strata_nodes
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
             (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₀ : ReachedGaussianPartition R₀)
+        (E₀ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₀)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₀)
         (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
         (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
           (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
@@ -620,7 +636,17 @@ theorem exists_twoPartition_open_strata_nodes
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
             (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₁ : ReachedGaussianPartition R₁)
+        (E₁ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₁)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
         (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
         (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
@@ -866,8 +892,12 @@ theorem exists_twoPartition_open_strata_nodes
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2.2.2⟩
   have hDep : Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := dependency
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
   obtain ⟨node₀, node₁, hMem₀, hMem₁, ordinaryPassed, allPassed, _⟩ :=
-    twoPartition_open_strata_subzones R₀ E₀ R₁ E₁
+    twoPartition_open_strata_subzones (H₀ := HCore) (H₁ := HCore)
+      (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
       w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁
       slots₀ sheets₀ reserve₀ slots₁ sheets₁ reserve₁
       count₀ count₁ arity₀ arity₁ pos₀ pos₁ U₀ U₁ hU₀ hU₁
@@ -983,7 +1013,17 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
             (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ (par.β / 2)) p)
-        (E₀ : ReachedGaussianPartition R₀)
+        (E₀ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₀)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₀)
         (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
         (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
           (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
@@ -993,7 +1033,17 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
             (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ (par.β / 2)) p)
-        (E₁ : ReachedGaussianPartition R₁)
+        (E₁ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₁)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
         (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
         (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
@@ -1244,8 +1294,12 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2.2.2⟩
   have hDep : Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := dependency
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
   obtain ⟨node₀, node₁, hMem₀, hMem₁, ordinaryPassed, allPassed, _⟩ :=
-    twoPartition_open_strata_subzones R₀ E₀ R₁ E₁
+    twoPartition_open_strata_subzones (H₀ := HCore) (H₁ := HCore)
+      (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
       w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁
       slots₀ sheets₀ reserve₀ slots₁ sheets₁ reserve₁
       count₀ count₁ arity₀ arity₁ pos₀ pos₁ U₀ U₁ hU₀ hU₁

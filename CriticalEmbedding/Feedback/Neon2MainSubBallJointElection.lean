@@ -40,6 +40,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 120000
@@ -69,6 +70,8 @@ open CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
+
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -927,7 +930,17 @@ theorem twoBand_totalized_keySlotConditioning_of_subBall_nodes
       (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ xm)) j₀ g
           (originalCutoffBody atlas chart (own₀ xm))) k => nativeSamplingUnitBall k)) a_rad xm)
-    (E₀ : ReachedGaussianPartition R₀)
+    (E₀ : ReachedGaussianPartition
+      (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+        (originalCutoffBody atlas chart idx))
+      (owner := own₀)
+      (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+        (originalCutoffBody atlas chart idx)))
+      (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+        (originalCutoffBody atlas chart idx))) R₀)
     (trace₀ : ∀ xm, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ xm) true)
     (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own₁ xm) j₀ (registeredStressCoordinateMetric n)
       (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
@@ -936,7 +949,17 @@ theorem twoBand_totalized_keySlotConditioning_of_subBall_nodes
       (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ xm)) j₀ g
           (originalCutoffBody atlas chart (own₁ xm))) k => nativeSamplingUnitBall k)) a_rad xm)
-    (E₁ : ReachedGaussianPartition R₁)
+    (E₁ : ReachedGaussianPartition
+      (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+        (originalCutoffBody atlas chart idx))
+      (owner := own₁)
+      (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+        (originalCutoffBody atlas chart idx)))
+      (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+        (originalCutoffBody atlas chart idx))) R₁)
     (trace₁ : ∀ xm, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ xm) true)
     (hRowBd₀ : ∀ xm, PurchasedNormalRowBounds (R₀ xm).normal (registeredStressCoordinateMetric n) ord
       (R₀ xm).packet.window t_row B_row I_row)

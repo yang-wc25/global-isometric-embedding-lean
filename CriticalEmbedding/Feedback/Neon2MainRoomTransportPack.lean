@@ -5,6 +5,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 120000
@@ -51,6 +52,7 @@ open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -709,7 +711,7 @@ theorem room_subBall_transport_pack_of_trace
         ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
         ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
         let B := U.material site i (q_path a 1 p z) z d cut target window
-        let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
+        let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
         ∃ B_outer : FixedGaussianMaterial site,
           B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
           B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
@@ -818,7 +820,7 @@ theorem room_subBall_transport_pack_of_trace
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
           let B := U.material site i (q_j 1 p z) z d cut target window
-          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
+          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
             B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧

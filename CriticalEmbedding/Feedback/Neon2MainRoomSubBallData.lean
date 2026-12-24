@@ -38,6 +38,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 300000
@@ -202,7 +203,7 @@ end SubBallOpenAndRadial
 
 section TraceCellUnpackAndRaw
 
-attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 universe uM uL
 

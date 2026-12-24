@@ -6,6 +6,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -56,6 +57,7 @@ open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 universe u v
 
@@ -219,7 +221,17 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
               (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
             a_rad p)
-          (E₀ : ReachedGaussianPartition R₀)
+          (E₀ : ReachedGaussianPartition
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₀)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
             (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
@@ -229,7 +241,17 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
               (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
             a_rad p)
-          (E₁ : ReachedGaussianPartition R₁)
+          (E₁ : ReachedGaussianPartition
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₁)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
           (order₀ p₀ degree₀ slots₀ : ℕ) (C₀ : ℝ)
           (order₁ p₁ degree₁ slots₁ : ℕ) (C₁ : ℝ)
@@ -449,7 +471,11 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
   have hRhitNN : 0 ≤ R_hit := mul_nonneg hC_hit (Real.rpow_nonneg state.positive.le _)
   have hHaloNN : 0 ≤ halo := mul_nonneg hSpanValNN (Real.rpow_nonneg state.positive.le _)
   have hHaloRatioNN : 0 ≤ halo / (w₀ : ℝ) := div_nonneg hHaloNN w₀.property.le
-  have hVis := twoPartition_visible_radial_cell_words_of_covers R₀ E₀ R₁ E₁
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+    weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
+  have hVis := twoPartition_visible_radial_cell_words_of_covers (H₀ := HCore) (H₁ := HCore)
+    (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
     order₀ p₀ degree₀ slots₀ C₀ order₁ p₁ degree₁ slots₁ C₁
     par step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁
     small arity₀ shape₀ arity₁ shape₁ Ac δc driftFee tol C_cell_0 C_cell_1
@@ -713,7 +739,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         have hr : room₀ (ticket₀ u₀) = u₀.1 := by simp [room₀, ticket₀, lay₀]
         have hce : (src₀ (ticket₀ u₀)).center = centers (.inl u₀) := by
           simpa only [Equiv.symm_apply_apply] using (srcInfo₀ (ticket₀ u₀)).1
-        have hLat := twoPartition_left_enlarged_lattice_letter_at R₀ E₀ phase waves
+        have hLat := twoPartition_left_enlarged_lattice_letter_at (Hh := HCore) (owner₀ := own₀)
+          (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₀ E₀ phase waves
           cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
           w₀ bumps₀ wide₀ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
           (ticket₀ u₀) (hHitNode (.inl u₀) hu) occupied seen center hCtrIn
@@ -745,7 +772,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         have hr : room₁ (ticket₁ u₁) = u₁.1 := by simp [room₁, ticket₁, lay₁]
         have hce : (src₁ (ticket₁ u₁)).center = centers (.inr u₁) := by
           simpa only [Equiv.symm_apply_apply] using (srcInfo₁ (ticket₁ u₁)).1
-        have hLat := twoPartition_right_lattice_letter_at R₁ E₁ phase waves
+        have hLat := twoPartition_right_lattice_letter_at (Hh := HCore) (owner₁ := own₁)
+          (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₁ E₁ phase waves
           cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
           w₀ w₁ hwLe bumps₁ coarseWin₁ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
           (ticket₁ u₁) (hHitNode (.inr u₁) hu) occupied seen center hCtrIn
