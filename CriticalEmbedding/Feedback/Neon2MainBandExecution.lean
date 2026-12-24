@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2200000
+set_option maxHeartbeats 4800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -1013,9 +1013,9 @@ theorem execute_transport_band_on_partition
       B.cosine, B.sine, B.cosine_regular, B.sine_regular, B.target, B.window⟩
   obtain ⟨W, cover_d, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
       hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩ :=
-    solve_singleBand_transport_primary_and_mean (q := q) j_grid β_grid basis_grid
+    solve_singleBand_transport_primary_and_mean (q := q) χ M_ξ hMξ j_grid β_grid basis_grid
       site_dem phase wave r_stage m_grade par rawRates rawCost V_aux Z_aux
-      χ M_ξ hMξ w d r_step ν
+      w d r_step ν
       (fun i => own i.val) (fun i => (R i.val).packet.count) n O (fun _ => isOpen_ball) hOobs
       (fun i => (R i.val).center) (7 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
       guard B_g hBg0 hPartSpec.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.2.1
