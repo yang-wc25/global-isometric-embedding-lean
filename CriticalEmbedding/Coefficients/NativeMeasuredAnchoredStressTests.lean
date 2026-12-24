@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarTests
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarSpatialPrices
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredGaussianJets
 
 /-! Modular slice `NativeMeasuredAnchoredStressTests` extracted from `NativeMeasuredSmoothedShape.lean`. -/
