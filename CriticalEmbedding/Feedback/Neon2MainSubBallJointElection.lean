@@ -1,9 +1,10 @@
 import CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
+import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
+import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
-import CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 /-!
 # Sub-Ball Joint Election, Enlarged Covers, `rim.affine` Carriers & Totalized Key Conditioning (`Neon2MainSubBallJointElection`)

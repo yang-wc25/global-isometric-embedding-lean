@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredStressTests
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredGaussianJets
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredWeakQuotes
 
 /-! Modular slice `NativeMeasuredAnchoredFlightWindows` extracted from `NativeMeasuredSmoothedShape.lean`. -/

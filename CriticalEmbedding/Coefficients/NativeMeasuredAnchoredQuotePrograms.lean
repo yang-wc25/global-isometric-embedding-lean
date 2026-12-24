@@ -1,3 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredUniformQuotes
+import CriticalEmbedding.Coefficients.NativeMeasuredTraceHaarRoom
+import CriticalEmbedding.Coefficients.NativeInitialAffineFlight
 import CriticalEmbedding.Coefficients.NativeMeasuredTerminalRun
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredWeakQuotes
 

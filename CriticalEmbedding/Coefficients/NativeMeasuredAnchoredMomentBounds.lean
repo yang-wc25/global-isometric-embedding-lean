@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredCoefficientPrices
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredMaterialPrices
 
 /-! Modular slice `NativeMeasuredAnchoredMomentBounds` extracted from `NativeMeasuredSmoothedShape.lean`. -/

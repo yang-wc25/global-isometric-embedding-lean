@@ -1,4 +1,7 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredFixedHaarColumns
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredSheetRatios
+import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
+import CriticalEmbedding.Coefficients.NativeMeasuredQuadraticInventory
+import CriticalEmbedding.Coefficients.NativeMeasuredHessianTransport
 import CriticalEmbedding.Coefficients.NativeElectionSmoothedHistory
 import CriticalEmbedding.Coefficients.NativeElectionNormalMeanHistory
 import CriticalEmbedding.Coefficients.NativeElectionQuarticEndpoint
@@ -517,14 +520,6 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.solvedSourceFees
     quote.λ quote.gaussianValue bound (γ/2) slow scalar
     (by obtain ⟨_,_,_,_,_,_,_,_,hλ,_⟩:=quote.numbers; exact hλ) (half_pos quote.margin_pos)
 
-/-- The two prices of the actual radial Gaussian parameters. The parameter
-derivatives are taken on the original compact tuple domain before any room is selected. -/
-def radialMaterialValueFee (n:ℕ) (r value:ℝ) : ℝ :=
-  ((1+r)+(1+r)^n)*value
-
-def radialMaterialJointFee (n J:ℕ) (r value joint:ℝ) : ℝ :=
-  (J.factorial:ℝ)*(radial_gaussian_joint_price_before_rooms n J r value).choose*
-    (1+((J:ℝ)+1)*max (1+r) joint)^J
 
 /-- The density recursion on the first elected radial room. The positive
 damping, sheet masses, linear template, convex margin and selected scalar
