@@ -409,7 +409,10 @@ theorem room_subBall_raw_and_cone
         rw [ContinuousLinearMap.iteratedFDeriv_comp_left
           (G := (StrongDual ℝ (StressCoordinateModel n) →L[ℝ] E n)) pr hSmT (i := k) le_rfl]
         let jetMap := iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z
-        have boundD := ContinuousMultilinearMap.le_opNorm jetMap mv
+        have boundD := ContinuousMultilinearMap.le_opNorm (𝕜 := ℝ)
+          (E := fun _ : Fin k => E n)
+          (G := Fin m₂ → (Fin m₂ → StrongDual ℝ (StressCoordinateModel n)) ×
+            ((StrongDual ℝ (StressCoordinateModel n) →L[ℝ] E n) × (ℝ × ℝ))) jetMap mv
         let v := jetMap mv
         change ‖(v a₀).2.1‖ ≤ _
         exact (norm_fst_le (v a₀).2).trans ((norm_snd_le (v a₀)).trans
