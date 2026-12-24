@@ -75,6 +75,22 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
+
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
@@ -210,11 +226,23 @@ theorem OriginalTerminalTemplates.registered_room_pair_cost
               (α u₂.2*c₂) • L (B₂.live.directionAt (book:=book) raw₂ radius u₂.1))).det|≤gain*ρ₀^n*h^par.η} ≤
           fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β) := by
   intro Idx templ
-  obtain ⟨ε,hε,m,dᵥ,hm,hd,he,β,basis,menu⟩:=book.registered_mixed_sheet_cost windows haar compact rp spatial
-  refine ⟨ε,hε,m,dᵥ,hm,hd,he,β,basis,?_⟩
+  have hcost := book.registered_mixed_sheet_cost windows haar compact rp spatial
+  let ε := hcost.choose
+  have hcost1 := hcost.choose_spec
+  let m := hcost1.2.choose
+  have hcost2 := hcost1.2.choose_spec
+  let dᵥ := hcost2.choose
+  have hcost3 := hcost2.choose_spec
+  have hcost4 := hcost3.2.2
+  let β := hcost4.2.choose
+  have hcost5 := hcost4.2.choose_spec
+  let basis := hcost5.choose
+  have menu := hcost5.choose_spec
+  refine ⟨ε, hcost1.1, m, dᵥ, hcost3.1, hcost3.2.1, hcost4.1, β, basis, ?_⟩
   intro inverseBound gain positive nonnegative
-  obtain ⟨fee,hfee,prices⟩:=menu inverseBound gain positive nonnegative
-  refine ⟨fee,hfee,?_⟩
+  have hmenu := menu inverseBound gain positive nonnegative
+  refine ⟨hmenu.choose, hmenu.choose_spec.1, ?_⟩
+  have prices := hmenu.choose_spec.2
   intro stage par h hp one small radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂
     z₁ h₁ z₂ h₂ L hL shift c₁ c₂ ρ₀ hρ ha hb raw₁ raw₂ idx rows α
   have fit₁:=A.reference z₁ h₁
@@ -313,13 +341,25 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
             ((radialOtherSheetMass arity₁ j).toReal*(radialOtherSheetMass arity₂ k).toReal)*
               (fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β)) := by
   intro Idx templ
-  obtain ⟨ε₀,hε,m₀,d₀,hm,hd,he,β₀,basis,menu⟩:=
+  have hcost :=
     OriginalTerminalTemplates.registered_room_pair_cost (book:=cbk) (anchors:=bank)
       windows (fun _ _ _=>inferInstance) (fun _ _ _=>nativeSamplingUnitBall_compact _) rp spatial
-  refine ⟨ε₀,hε,m₀,d₀,hm,hd,he,β₀,basis,?_⟩
+  let ε₀ := hcost.choose
+  have hcost1 := hcost.choose_spec
+  let m₀ := hcost1.2.choose
+  have hcost2 := hcost1.2.choose_spec
+  let d₀ := hcost2.choose
+  have hcost3 := hcost2.choose_spec
+  have hcost4 := hcost3.2.2
+  let β₀ := hcost4.2.choose
+  have hcost5 := hcost4.2.choose_spec
+  let basis := hcost5.choose
+  have menu := hcost5.choose_spec
+  refine ⟨ε₀, hcost1.1, m₀, d₀, hcost3.1, hcost3.2.1, hcost4.1, β₀, basis, ?_⟩
   intro inverseBound gain nonneg gainNonnegative
-  obtain ⟨fee,hfee,applyPrice⟩:=menu inverseBound gain nonneg gainNonnegative
-  refine ⟨fee,hfee,?_⟩
+  have hmenu := menu inverseBound gain nonneg gainNonnegative
+  refine ⟨hmenu.choose, hmenu.choose_spec.1, ?_⟩
+  have applyPrice := hmenu.choose_spec.2
   intro stage par h hp one thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂
     z₁ h₁ z₂ h₂ L hL arity₁ arity₂ shape₁ shape₂ Key inst word fine mass a ha b hb _different
     fast wave coeff raw₁ raw₂ idx rows angle₁ angle₂ f₁ f₂ shift

@@ -74,6 +74,22 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
+
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
@@ -200,17 +216,30 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
              (α y.2*c₂) • L (b.directionAt (book:=book) jet₂ radius y.1))).det|≤gain*ρ₀^n*h^par.η} ≤
           fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β) := by
   intro Idx templ
-  obtain ⟨C,ε₀,m,dᵥ,hC,hε,_,hm,hd,qbound⟩:=book.quadratic_sublevel_inventory haar windows
-  obtain ⟨β,rowBasis,hessian⟩:=book.registered_hessian_transport_inventory windows
-  have hn:0<n:=by omega
-  refine ⟨ε₀,hε,m,dᵥ,hm,hd,?_⟩
+  have hq := book.quadratic_sublevel_inventory haar windows
+  let C := hq.choose
+  have hq1 := hq.choose_spec
+  let ε₀ := hq1.choose
+  have hq2 := hq1.choose_spec
+  let m := hq2.choose
+  have hq3 := hq2.choose_spec
+  let dᵥ := hq3.choose
+  have hq4 := hq3.choose_spec
+  have hh := book.registered_hessian_transport_inventory windows
+  let β := hh.choose
+  have hh1 := hh.choose_spec
+  let rowBasis := hh1.choose
+  have hessian := hh1.choose_spec
+  have hn : 0 < n := by omega
+  refine ⟨ε₀, hq4.2.1, m, dᵥ, hq4.2.2.2.1, hq4.2.2.2.2.1, ?_⟩
   intro exponent
-  refine ⟨lt_min (by positivity) (by positivity),β,rowBasis,?_⟩
+  refine ⟨lt_min (by positivity) (by positivity), β, rowBasis, ?_⟩
   intro inverseBound gain hInv hGain
-  obtain ⟨κ,hκ,pairs⟩:=hessian inverseBound hInv
+  have hp := hessian inverseBound hInv
   exact book.registered_mixed_sheet_cost_of_inventories haar compact rp spatial
-    hC hm hd qbound β rowBasis inverseBound gain hGain hκ
-    (fun i₁ i₂ s₁ s₂ r₁ r₂ c₁ c₂ L hL => pairs ⟨i₁,s₁,r₁,c₁⟩ ⟨i₂,s₂,r₂,c₂⟩ L hL)
+    hq4.1 hq4.2.2.2.1 hq4.2.2.2.2.1 hq4.2.2.2.2.2 β rowBasis inverseBound gain hGain
+    hp.choose_spec.1
+    (fun i₁ i₂ s₁ s₂ r₁ r₂ c₁ c₂ L hL => hp.choose_spec.2 ⟨i₁, s₁, r₁, c₁⟩ ⟨i₂, s₂, r₂, c₂⟩ L hL)
 
 end RegisteredAddressPairs
 
