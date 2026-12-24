@@ -16,7 +16,6 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 8192
@@ -91,49 +90,48 @@ private theorem abstract_family_halfRadius_groundStress_lip_and_jets
     (ca : ∀ i : L, ContinuousOn (angular i) (B i))
     (compact : ∀ d, IsCompact (L_body d))
     (I_row R_row₂ : ℝ) (hI : 0 ≤ I_row) (hR : 0 ≤ R_row₂) (N_ord : ℕ) :
-    let Out := E h
-    let Stem := A × (Out →L[ℝ] Out)
-    let Raw := Stem × ((S →L[ℝ] Out) × (E n →L[ℝ] S →L[ℝ] Out))
     ∃ C_osc B_raw_col : ℝ, 0 ≤ C_osc ∧ 0 ≤ B_raw_col ∧
       ∀ (i : L) (side : Bool) (room : rooms i side) (k : (tmpl i side room).centers),
-        let T := tmpl i side room
-        let cell := T.cell k
-        let src := T.source k.val
-        let K_shift : Set (NativeMarkSource 96 cell.d) :=
-          (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ L_body cell.d)
-        let nominal : Stem → Raw := fun q =>
+
+
+
+        let K_shift : Set (NativeMarkSource 96 ((tmpl i side room).cell k).d) :=
+          (fun p : ℝ × NativeMarkSource 96 ((tmpl i side room).cell k).d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ L_body ((tmpl i side room).cell k).d)
+        let nominal : (A × ((E h) →L[ℝ] (E h))) → ((A × ((E h) →L[ℝ] (E h))) × ((S →L[ℝ] (E h)) × (E n →L[ℝ] S →L[ℝ] (E h)))) := fun q =>
           (q, (outputOrbitShape (room.val.shape (packet i)) q,
                outputOrbitJet (room.val.jet (angular i)) q))
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ w : Raw, dist w (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] S, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-            ∀ F_fr : Out →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E h), z_anc ∈ (tmpl i side room).window k →
+          ∀ w : ((A × ((E h) →L[ℝ] (E h))) × ((S →L[ℝ] (E h)) × (E n →L[ℝ] S →L[ℝ] (E h)))), dist w (nominal z_anc.val) ≤ r / 2 →
+            (∃ R_inv : (E h) →L[ℝ] S, w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (E h) ∧ ‖R_inv‖ ≤ I_row) →
+            ∀ F_fr : (E h) →L[ℝ] E (criticalDim n), ‖F_fr‖ ≤ 2 →
             ∀ sh₁ ∈ K_shift, ∀ sh₂ ∈ K_shift, ∀ α₁ ∈ Icc (1 : ℝ) (1 + r / 2), ∀ α₂ ∈ Icc (1 : ℝ) (1 + r / 2),
-              let p₁ := (w, cell.sectionPoint w + sh₁)
-              let p₂ := (w, cell.sectionPoint w + sh₂)
-              ‖rawGroundColumn j met F_fr w.2.1 (α₁ • src.chart (1, cell.angle p₁)) (cell.right p₁) (α₁ • cell.hessian p₁) -
-               rawGroundColumn j met F_fr w.2.1 (α₂ • src.chart (1, cell.angle p₂)) (cell.right p₂) (α₂ • cell.hessian p₂)‖ ≤
+              let p₁ := (w, ((tmpl i side room).cell k).sectionPoint w + sh₁)
+              let p₂ := (w, ((tmpl i side room).cell k).sectionPoint w + sh₂)
+              ‖rawGroundColumn j met F_fr w.2.1 (α₁ • ((tmpl i side room).source k.val).chart (1, ((tmpl i side room).cell k).angle p₁)) (((tmpl i side room).cell k).right p₁) (α₁ • ((tmpl i side room).cell k).hessian p₁) -
+               rawGroundColumn j met F_fr w.2.1 (α₂ • ((tmpl i side room).source k.val).chart (1, ((tmpl i side room).cell k).angle p₂)) (((tmpl i side room).cell k).right p₂) (α₂ • ((tmpl i side room).cell k).hessian p₂)‖ ≤
                 C_osc * (dist sh₁ sh₂ + |α₁ - α₂|)) ∧
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ (stem : Stem) (O : Set (E n)) (opO : IsOpen O) (w_big : Pos)
-            (row : E n → (S →L[ℝ] Out)) (frame : E n → (Out →L[ℝ] E (criticalDim n)))
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E h), z_anc ∈ (tmpl i side room).window k →
+          ∀ (stem : (A × ((E h) →L[ℝ] (E h)))) (O : Set (E n)) (opO : IsOpen O) (w_big : Pos)
+            (row : E n → (S →L[ℝ] (E h))) (frame : E n → ((E h) →L[ℝ] E (criticalDim n)))
             (hRowSm : ContDiffOn ℝ ∞ row O) (hFrSm : ContDiffOn ℝ ∞ frame O)
             (hRowJet : WeightedJetBound N_ord w_big O row R_row₂)
             (hRowDerivJet : WeightedJetBound N_ord w_big O (fderiv ℝ row) R_row₂)
             (hFrJet : WeightedJetBound N_ord w_big O frame 2)
             (hInTube : ∀ x ∈ O, dist (stem, (row x, fderiv ℝ row x)) (nominal z_anc.val) ≤ r / 2)
-            (hInv : ∀ x ∈ O, ∃ R_inv : Out →L[ℝ] S, (row x).comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row),
-            let colAt (sh : NativeMarkSource 96 cell.d) (α : ℝ) (x : E n) : StrongDual ℝ S :=
-              let wx : Raw := (stem, (row x, fderiv ℝ row x))
-              let px := (wx, cell.sectionPoint wx + sh)
-              rawGroundColumn j met (frame x) (row x) (α • src.chart (1, cell.angle px)) (cell.right px) (α • cell.hessian px)
-            (∃ W_j : Set ((NativeMarkSource 96 cell.d × ℝ) × E n),
+            (hInv : ∀ x ∈ O, ∃ R_inv : (E h) →L[ℝ] S, (row x).comp R_inv = ContinuousLinearMap.id ℝ (E h) ∧ ‖R_inv‖ ≤ I_row),
+            let colAt (sh : NativeMarkSource 96 ((tmpl i side room).cell k).d) (α : ℝ) (x : E n) : StrongDual ℝ S :=
+              let wx : ((A × ((E h) →L[ℝ] (E h))) × ((S →L[ℝ] (E h)) × (E n →L[ℝ] S →L[ℝ] (E h)))) := (stem, (row x, fderiv ℝ row x))
+              let px := (wx, ((tmpl i side room).cell k).sectionPoint wx + sh)
+              rawGroundColumn j met (frame x) (row x) (α • ((tmpl i side room).source k.val).chart (1, ((tmpl i side room).cell k).angle px)) (((tmpl i side room).cell k).right px) (α • ((tmpl i side room).cell k).hessian px)
+            (∃ W_j : Set ((NativeMarkSource 96 ((tmpl i side room).cell k).d × ℝ) × E n),
               IsOpen W_j ∧ (K_shift ×ˢ Icc (1 : ℝ) (1 + r / 2)) ×ˢ O ⊆ W_j ∧
-              ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 cell.d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
+              ContDiffOn ℝ ∞ (fun q : (NativeMarkSource 96 ((tmpl i side room).cell k).d × ℝ) × E n => colAt q.1.1 q.1.2 q.2) W_j) ∧
             ∀ sh ∈ K_shift, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
               ContDiffOn ℝ ∞ (colAt sh α) O ∧ WeightedJetBound N_ord w_big O (colAt sh α) B_raw_col) := by
   classical
-  intro Out Stem Raw
+  let Out := E h
+  let Stem := A × (Out →L[ℝ] Out)
+  let Raw := Stem × ((S →L[ℝ] Out) × (E n →L[ℝ] S →L[ℝ] Out))
   let Idx := Σ (i : L) (side : Bool) (room : rooms i side), (tmpl i side room).centers
   let P_pred : Idx → ℝ → ℝ → Prop := fun idx C_osc B_raw_col =>
     let i := idx.1; let side := idx.2.1; let room := idx.2.2.1; let k := idx.2.2.2
@@ -192,8 +190,9 @@ private theorem abstract_family_halfRadius_groundStress_lip_and_jets
   have osc := finite_two_nonneg_bounds P_pred hMono hEach
   have col := osc.choose_spec
   have laws := col.choose_spec
-  exact ⟨osc.choose, col.choose, laws.1, laws.2.1,
-    fun i side room k => laws.2.2 ⟨i, side, room, k⟩⟩
+  refine ⟨osc.choose, col.choose, laws.1, laws.2.1, ?_⟩
+  intro i side room k
+  exact laws.2.2 (⟨i, side, room, k⟩ : Idx)
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
