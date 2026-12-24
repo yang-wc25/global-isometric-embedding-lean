@@ -182,7 +182,7 @@ private lemma transport_gram_transfer_conj {n : ℕ} {U : Matrix (Fin n) (Fin 2)
     ‖vecOfMat2 U‖ ≤ M_U :=
   transport_gram_transfer hEq hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
 
-private lemma mat_entry_norm_le_of_eq {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℝ} {M : ℝ}
+private lemma mat_entry_norm_le_of_eq {n : ℕ} {A B : Matrix (Fin n) (Fin n) ℂ} {M : ℝ}
     (hEq : A = B) (hB : ∀ i' l' : Fin n, ‖B i' l'‖ ≤ M) :
     ∀ i' l' : Fin n, ‖A i' l'‖ ≤ M := by
   subst hEq; exact hB
@@ -225,7 +225,7 @@ private lemma dist_radial_shift_le {k_old k_cell k_new : ℕ}
 private lemma lip_combine_of_dist_eq {a b c d e L_r : ℝ}
     (hL : 0 ≤ L_r) (h1 : a ≤ L_r * (b + c)) (h2 : b = d) (h3 : c ≤ e) :
     a ≤ L_r * (d + e) := by
-  subst h2; exact h1.trans (mul_le_mul_of_nonneg_left (add_le_add_left h3 _) hL)
+  subst h2; exact h1.trans (mul_le_mul_of_nonneg_left (add_le_add le_rfl h3) hL)
 
 private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
     HEq (s • v) (s • matchingAngularSpace h v) := by
