@@ -23,7 +23,7 @@ set_option profiler.threshold 500
 
 open Set Function Filter Metric MeasureTheory Manifold IsManifold Bundle
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
-open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
+open scoped BigOperators Classical ContDiff Topology NNReal ENNReal Pointwise
 
 namespace CriticalEmbedding.Feedback.Neon2MainSubBallJointElection
 
