@@ -347,7 +347,7 @@ theorem room_sheet_trace_cell_data
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ_u.val))).2 = α := by
       rw [hshift_eq, ← hRadEq]; dsimp only [α]; rw [hαEq]; ring
     have hpair_ch := (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).2
-    rw [hshift_eq, hα_old] at hpair_ch
+    rw [hα_old, hshift_eq] at hpair_ch
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (L_s p) := by
       rw [hLsEq, hRadEq]
       have hsm : P_old.samplingRadius • t_c =
@@ -392,7 +392,7 @@ theorem room_sheet_trace_cell_data
             ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) := by
       rw [hH_r, hCellScale, hPairR_eq]
     have hGauss_ch := (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).1
-    rw [hshift_eq, hα_old] at hGauss_ch
+    rw [hα_old, hshift_eq] at hGauss_ch
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
@@ -423,7 +423,7 @@ theorem room_sheet_trace_cell_data
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₁.val))).2 = α₁ := by
       rw [hshift_eq]; dsimp only [α₁]; ring
     have hGauss_ch := (hch_eq x (R.packet.samplingRadius • θ₁.val) (hα1_eq.symm ▸ hα1Pos)).1
-    rw [hshift_eq, hα1_eq] at hGauss_ch
+    rw [hα1_eq, hshift_eq] at hGauss_ch
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (R.packet.samplingRadius • t₁) := by
       rw [hRadEq]
       have hsm : P_old.samplingRadius • t₁ =
