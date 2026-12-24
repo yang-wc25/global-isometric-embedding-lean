@@ -9,7 +9,6 @@ import CriticalEmbedding.Feedback.Neon2MainBandCaps
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
