@@ -279,8 +279,10 @@ theorem room_subBall_raw_and_cone
     (nativeMeanGraphRead_smooth R.normal R.packet.graph R.packet.coordinates).mono (hOwin.trans R.packet.inDomain)
   have hRawSm : ContDiffOn ℝ ∞ raw_sub O := (contDiffOn_pi.mpr hColIntSm).prodMk hReadSm
   have hPosCount : 0 < m₂ := by
-    have h0 := R.packet.positiveCount
-    exact Fintype.card_pos_iff.mp (by rw [Fintype.card_fin]; exact (Fintype.card_congr slots₂).symm ▸ by simpa using h0)
+    have hEq : m₂ = R.packet.count := by
+      simpa only [Fintype.card_fin] using Fintype.card_congr slots₂
+    rw [hEq]
+    exact R.packet.positiveCount
   let a₀ : Fin m₂ := ⟨0, hPosCount⟩
   -- Pointwise norm & perturbation against `R.packet.templateRaw slots₂`
   have hReadNorm (z : E n) (hz : z ∈ O) : ‖(raw_sub z).2‖ ≤ M₀_raw := by
@@ -306,12 +308,16 @@ theorem room_subBall_raw_and_cone
     have hInt1 : Integrable (fun θ₁ => R.normal.primaryIntegrand z (R.packet.mark j z θ₁))
         (samplingProbability (R.packet.sheetLaw j)) := by
       have hIntOrig := (R.packet.menu z (hOwin hz)).integrable j
-      exact hIntOrig.smul_measure ENNReal.inv_ne_top.mpr (hMassBd j).2.2.2
+      exact hIntOrig.smul_measure (ENNReal.inv_ne_top.mpr (hMassBd j).2.2.2)
     have hInt2 : Integrable (fun θ₂ : radialMomentBody arity => colFn j (keyParam j θ₂, z)) μ := by
       have hCont : Continuous (fun θ₂ : radialMomentBody arity => colFn j (keyParam j θ₂, z)) := by
         refine continuous_iff_continuousAt.mpr fun θ₂ => ?_
         have hAt := ((hColSm j).contDiffAt ((hOpenWj j).mem_nhds (hColIn j z hz θ₂))).continuousAt
-        exact hAt.comp (((hKeyCont j).continuousAt).prodMk continuousAt_const)
+        let g := fun θ : ↥(radialMomentBody arity) => (keyParam j θ, z)
+        have hg : ContinuousAt g θ₂ :=
+          (hKeyCont j).continuousAt.prodMk continuousAt_const
+        change ContinuousAt (colFn j ∘ g) θ₂
+        exact hAt.comp hg
       exact hCont.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
     rw [hEqFull]
     exact prob_integral_sub_norm_le (samplingProbability (R.packet.sheetLaw j)) μ hInt1 hInt2 (hColClose j z hz)
@@ -345,7 +351,7 @@ theorem room_subBall_raw_and_cone
         inner ℝ ((raw_sub z).2 (((R.packet.sheetLaw j).real Set.univ)⁻¹ • (R.packet.templateRaw slots₂ z a₀).1 qIdx)) u := by
       rw [map_smul, real_inner_smul_left]
       have h1 : γ / (2 * M_mass) ≤ ((R.packet.sheetLaw j).real Set.univ)⁻¹ * (γ / 2) := by
-        rw [div_eq_mul_inv, show (2 * M_mass)⁻¹ = M_mass⁻¹ * (2 : ℝ)⁻¹ by rw [mul_inv_rev, mul_comm]]
+        rw [div_eq_mul_inv, _root_.mul_inv_rev]
         have hInv : M_mass⁻¹ ≤ ((R.packet.sheetLaw j).real Set.univ)⁻¹ := (inv_le_inv₀ (by linarith) hMjPos).mpr hMjLe
         calc
           γ * (M_mass⁻¹ * (2 : ℝ)⁻¹) = M_mass⁻¹ * (γ / 2) := by ring
@@ -368,7 +374,10 @@ theorem room_subBall_raw_and_cone
     rw [inner_sub_left] at hDiff
     have hLo := (abs_le.mp hDiff).2
     change γ / (4 * M_mass) ≤ inner ℝ ((raw_sub z).2 ((raw_sub z).1 j)) u
-    linarith only [hFullIn, hLo]
+    have hHalf : γ / (2 * M_mass) = γ / (4 * M_mass) + γ / (4 * M_mass) := by
+      have hm : 0 < M_mass := zero_lt_one.trans_le hMmass
+      field_simp <;> ring
+    linarith only [hFullIn, hLo, hHalf]
   · -- Spatial `WeightedJetBound` for `1 ≤ k ≤ N_ord`
     intro k hk1 hkN z hz
     have hColJetInt (j : Fin R.packet.count) :
@@ -390,16 +399,20 @@ theorem room_subBall_raw_and_cone
           (StrongDual ℝ (StressCoordinateModel n) →L[ℝ] E n) :=
         (ContinuousLinearMap.fst ℝ _ _).comp ((ContinuousLinearMap.snd ℝ _ _).comp
           (ContinuousLinearMap.proj (R := ℝ) a₀))
-      have hPrNorm : ‖pr‖ ≤ 1 := ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => by
-        rw [one_mul]
-        exact (norm_fst_le _).trans ((norm_snd_le _).trans (norm_le_pi_norm v a₀))
       have hSmT : ContDiffAt ℝ k (R.packet.templateRaw slots₂) z :=
         ((R.packet.templateRaw_smooth slots₂).contDiffAt (R.packet.openWindow.mem_nhds (hOwin hz))).of_le (by simp)
       have hEq : (fun x => (raw_sub x).2) = pr ∘ R.packet.templateRaw slots₂ := rfl
       rw [hEq]
-      have hComp := (pr.norm_iteratedFDeriv_comp_left hSmT (n := k) le_rfl).trans
-        ((mul_le_mul_of_nonneg_right hPrNorm (norm_nonneg _)).trans_eq (one_mul _))
-      exact (mul_le_mul_of_nonneg_left hComp (pow_nonneg w_big.property.le k)).trans (hRawJet.2 k hkN z (hOwin hz))
+      have hComp : ‖iteratedFDeriv ℝ k (pr ∘ R.packet.templateRaw slots₂) z‖ ≤
+          ‖iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z‖ := by
+        refine ContinuousMultilinearMap.opNorm_le_bound (norm_nonneg _) fun mv => ?_
+        rw [pr.iteratedFDeriv_comp_left hSmT (i := k) le_rfl]
+        let v := iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z mv
+        change ‖(v a₀).2.1‖ ≤ _
+        exact (norm_fst_le (v a₀).2).trans ((norm_snd_le (v a₀)).trans
+          ((norm_le_pi_norm v a₀).trans (ContinuousMultilinearMap.le_opNorm _ mv)))
+      exact (mul_le_mul_of_nonneg_left hComp (pow_nonneg w_big.property.le k)).trans
+        (hRawJet.2 k hkN z (hOwin hz))
     -- Combine product components via `opNorm_le_bound`
     have hAt : ContDiffAt ℝ k raw_sub z := (hRawSm.contDiffAt (opO.mem_nhds hz)).of_le (by simp)
     have hNormTot : ‖iteratedFDeriv ℝ k raw_sub z‖ ≤ max B_raw_col slowFee₂ / (w_big : ℝ) ^ k := by
