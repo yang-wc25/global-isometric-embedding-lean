@@ -103,10 +103,10 @@ theorem exists_singleBand_transport_pack
     (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g_i)
       (spray := spray_i) (fields := fields_i) j₀ basis₀ chart (registeredStressCoordinateMetric n)
       (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (fun idx (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (fun idx (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
@@ -114,13 +114,13 @@ theorem exists_singleBand_transport_pack
     (hsmoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     (hsmoothJet : ∀ i : L, ContinuousOn
       (fun p => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     (j_grid : S_grid ≃ₗ[ℝ] SymmetricSquare (E n))
@@ -208,10 +208,10 @@ theorem exists_singleBand_transport_pack
         {own : M → L}
         (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
           (registeredStressCoordinateMetric n)
-          (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+          (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own xm)) j₀ g_i
               (originalCutoffBody atlas chart (own xm))) k => (volume : Measure (NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+          (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own xm)) j₀ g_i
               (originalCutoffBody atlas chart (own xm))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ (β / 2)) xm)
@@ -273,7 +273,7 @@ theorem exists_singleBand_transport_pack
           ∀ z ∈ ball (R i.val).center (8 * (w : ℝ)), ∀ u ∈ radialMomentBody (arity i),
           let hj : arity i j_r + 1 = (R i.val).packet.arity j_r := (congrFun (hShape i) j_r).symm
           let θ_u : nativeRadialBodies
-              (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+              (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
                   (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own i.val)) j₀ g_i
                   (originalCutoffBody atlas chart (own i.val))) k => nativeSamplingUnitBall k)
               ((R i.val).packet.sheet j_r) ((R i.val).packet.arity j_r) :=

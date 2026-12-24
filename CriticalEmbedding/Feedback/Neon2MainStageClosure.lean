@@ -154,7 +154,7 @@ theorem stage_twoBand_room_partitions
     {site : MixedPhysicalSite Reg L n M} {own : M → L}
     (par : PhysicalFeedbackParameters n stage)
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
-      (Hh := nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+      (Hh := nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
         (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
         (originalCutoffBody atlas chart (own xm)))
       site (own xm) j₀ (registeredStressCoordinateMetric n)
@@ -175,7 +175,7 @@ theorem stage_twoBand_room_partitions
     (hStepFit₀ : Real.sqrt (n : ℝ) * (step₀ : ℝ) ≤ 16 * (w₀ : ℝ))
     (hStepFit₁ : Real.sqrt (n : ℝ) * (step₁ : ℝ) ≤ 16 * (d₀ : ℝ)) :
     let R_shrunk : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
-      (Hh := nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+      (Hh := nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
         (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
         (originalCutoffBody atlas chart (own xm)))
       site (own xm) j₀ (registeredStressCoordinateMetric n)
@@ -327,14 +327,14 @@ theorem exists_stage_twoBand_closure_pack
       (fun q => nominalPacketShape basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
         (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2)
         (chart i) (registeredMaterialTensor n) (Prod.fst q))
-      (nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+      (nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
         (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2)
         (chart i) (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)))
     (hsmoothJet : ∀ i : L, ContinuousOn
       (fun q => nominalPacketDerivative basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
         (fun _ _ => 1) Bf (spray := live) p_param (fun a x => (fields.2.1 a x).2)
         (chart i) (registeredMaterialTensor n) (Prod.fst q))
-      (nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+      (nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
         (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2)
         (chart i) (registeredMaterialTensor n) g (originalCutoffBody atlas chart i)))
     (geometry : MixedPriceGeometry atlas)
@@ -349,10 +349,10 @@ theorem exists_stage_twoBand_closure_pack
         ∀ (own₀ own₁ : M → L)
           (R₀ : ∀ p : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own₀ p)
             (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+            (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (own₀ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+            (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
             ((radius / 2) * site.amplitude ^ (par.β / 2)) p)
@@ -360,10 +360,10 @@ theorem exists_stage_twoBand_closure_pack
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own₁ p)
             (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+            (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (own₁ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+            (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
             ((radius / 2) * site.amplitude ^ (par.β / 2)) p)
@@ -398,10 +398,10 @@ theorem exists_stage_twoBand_closure_pack
           let anchor : Node → M := Sum.elim (fun a => a.1.val) (fun b => b.1.val)
           let roomOf : ∀ a : Node, OriginalSpatialSiteRoom (h := criticalDim n - n) site (owner a)
             (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+            (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (owner a)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+            (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (owner a)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
             ((radius / 2) * site.amplitude ^ (par.β / 2)) (anchor a) :=
