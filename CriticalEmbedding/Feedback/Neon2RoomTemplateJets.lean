@@ -40,8 +40,6 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Installation.FirstJetClass
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients
-open CriticalEmbedding.Coefficients.Stress
-open CriticalEmbedding.Coefficients.HeldHomotopy
 open CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Incidence.FundedGraph
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
@@ -121,11 +119,12 @@ theorem highOrder_room_template_and_gaussian_jets
     {B : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
     {spray : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f := refF)
       (materialPulseInterval 4).2.1.le (fun _ _ => (1 : ℝ)) B}
+    {q : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
     {atlas : BufferedScalarAtlas «ι» n M} {chart : «ι» → M}
     {g : Reference.Draft.Metric n M}
     {names : Fin (criticalDim n - n) ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n))} {r : ℝ}
     (book : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g) (spray := spray)
-      (fields := fields) j₀ basis₀ chart met eb
+      (q := q) (fields := fields) j₀ basis₀ chart met eb
       (fun _ _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
       (fun _ _ k => nativeSamplingUnitBall k) r)
     {δ₁ : ℝ} {hδ : 0 < δ₁} {hsmall : δ₁ ≤ r}
