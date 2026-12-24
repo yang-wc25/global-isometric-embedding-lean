@@ -112,6 +112,8 @@ private lemma scaled_cell_conditioning_pack
     (α : ℝ) (hα : 0 < α)
     (j_slot : Fin P.count) (c : E n) (hc : c ∈ P.window)
     (t : body (P.sheet j_slot) (P.arity j_slot))
+    (win_orig : Set (E n)) (hwin : P.window = win_orig)
+    (target_freq : StrongDual ℝ (E n))
     (ε floor cap_ang freq Bβ B_gram B_comp B_left : ℝ)
     (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
     (met : StressCoordinateModel n ≃L[ℝ] StrongDual ℝ (StressCoordinateModel n))
@@ -122,6 +124,7 @@ private lemma scaled_cell_conditioning_pack
     (hright : (P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = r₀)
     (hleft : (P.original j_slot).angular.left (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = l₀)
     (hhess : (P.original j_slot).angular.hessian (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = H₀)
+    (hfreq_tgt : α • ξ₀ = target_freq)
     (hsep : Endpoint.SpectralSeparated (P.slotFieldRatio j_slot c t) ε)
     (hcorank₀ : Module.finrank ℝ (mixedStressPencil N.stress (N.row c)
       ((P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val))).ker = 2)
@@ -138,13 +141,16 @@ private lemma scaled_cell_conditioning_pack
     (hcomp_bd :
       ContinuousLinearMap.opNorm (E := StrongDual ℝ (N.row c).ker) (F := StrongDual ℝ (E n))
         (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ (N.row c) (α • ξ₀)) ≤ B_comp) :
-    let Pα := scaleMaterialHaarRoom P α hα
-    let tα : body (Pα.sheet j_slot) (Pα.arity j_slot) := t
-    Nonempty (SlotInverseConditioning Pα j_slot c hc tα
-      ε floor cap_ang B_gram B_comp B_left) ∧
-    ‖(Pα.original j_slot).frequency (c, (Pα.original j_slot).offset c + Pα.samplingRadius • tα.val)‖ ≤ freq ∧
-    ‖(Pα.original j_slot).angular.right (c, (Pα.original j_slot).offset c + Pα.samplingRadius • tα.val)‖ ≤ Bβ := by
-  refine ⟨⟨?_⟩, ?_, ?_⟩
+    ∃ (yc : E n) (P_α : MaterialHaarRoom μ body N yc)
+      (j_slot' : Fin P_α.count) (hc' : c ∈ P_α.window) (t' : body (P_α.sheet j_slot') (P_α.arity j_slot')),
+      P_α.window = win_orig ∧
+      Nonempty (SlotInverseConditioning P_α j_slot' c hc' t' ε floor cap_ang B_gram B_comp B_left) ∧
+      (P_α.original j_slot').frequency (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val) = target_freq ∧
+      ‖(P_α.original j_slot').frequency (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val)‖ ≤ freq ∧
+      ‖(P_α.original j_slot').angular.right (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val)‖ ≤ Bβ := by
+  let Pα := scaleMaterialHaarRoom P α hα
+  let tα : body (Pα.sheet j_slot) (Pα.arity j_slot) := t
+  refine ⟨y, Pα, j_slot, hc, tα, hwin, ⟨?_⟩, ?_, ?_, ?_⟩
   · refine slotInverseConditioning_of_scaled_cell P hstd α hα j_slot c hc t
       ε floor cap_ang B_gram B_comp B_left hsep hcorank₀ ?_ ?_ ?_ ?_ ?_ ?_
     · dsimp only; rw [hhess]; exact hfloor_bd
@@ -153,6 +159,8 @@ private lemma scaled_cell_conditioning_pack
     · dsimp only; rw [hleft]; exact hleft_bd
     · dsimp only; rw [hfreq, hright, hleft, hstress, hmet, hstd]; exact hgram_bd
     · dsimp only; rw [hstress, hfreq]; exact hcomp_bd
+  · change α • (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = target_freq
+    rw [hfreq]; exact hfreq_tgt
   · change ‖α • (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq
     rw [hfreq]; exact hfreq_bd
   · change ‖fun l : Fin 2 => (radialGainFactor n α / α) •
@@ -410,21 +418,17 @@ theorem slotConditioning_of_originalRadialRoomTrace
       hratio_whole.1 c hcP θ_r
     rw [h1, ← hratio_old_fz, ← h2]
   -- 2. Frequency equality with `R.packet.original j_r`
+  let pt_nom := (jet c, cell.sectionPoint (jet c) + P_old.samplingRadius • t_cell.val)
   have hfreq_old : (P_old.original j_p).frequency
         (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) =
-      (P_cell.original 0).frequency (c, (P_cell.original 0).offset c + P_cell.samplingRadius • t_cell.val) := by
+      src.chart (1, cell.angle pt_nom) := by
     have htuple := menu.sheet_gaussian_at_shift bank hx stamp kernel frames j_p c hmet_c
       P_old.samplingRadius key_ang.val 1
     simpa only [MaterialHaarRoom.sheetPolynomial, one_smul] using congrArg Prod.fst htuple
-  let P_α := scaleMaterialHaarRoom P_cell α hα_pos
-  let t_α : bodies (P_α.sheet 0) (P_α.arity 0) := t_cell
-  have hfreq_eq : (P_α.original 0).frequency
-        (c, (P_α.original 0).offset c + P_α.samplingRadius • t_α.val) =
+  have hfreq_tgt : α • src.chart (1, cell.angle pt_nom) =
       (R.packet.original (labels j_p)).frequency
-        (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) := by
-    have h1 := hratio_whole.2.2 c hcP θ_r
-    rw [h1, hfreq_old]
-    rfl
+        (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) :=
+    (congrArg (α • ·) hfreq_old.symm).trans (hratio_whole.2.2 c hcP θ_r).symm
   -- 3. Apply Stage-A & Stage-B/C half-radius conditioning bounds at `(fz.room, fz.center)`
   have hdist_c : dist (jet c) ((live.mark, live.action), live.nominalJetPair book) ≤ r / 2 :=
     (hclose c hcP).le
@@ -440,14 +444,14 @@ theorem slotConditioning_of_originalRadialRoomTrace
     rw [R.tensor_eq]
     exact mixedStressPencil_ker_finrank_of_works (hprice c (hinto hcP)).1
       (hinside_cell c hcP t_cell).2
-  let pt_nom := (jet c, cell.sectionPoint (jet c) + P_old.samplingRadius • t_cell.val)
-  have hpack := scaled_cell_conditioning_pack P_cell rfl α hα_pos 0 c hcP t_cell
+  exact scaled_cell_conditioning_pack P_cell rfl α hα_pos 0 c hcP t_cell
+    R.packet.window hwindow.symm
+    ((R.packet.original (labels j_p)).frequency
+      (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val))
     ε_sep floor cap_ang freq Bβ B_gram B_comp B_left j₀ met R.tensor_eq hmet_c
     (src.chart (1, cell.angle pt_nom)) (cell.right pt_nom) (cell.left pt_nom) (cell.hessian pt_nom)
-    rfl rfl rfl rfl (hratio_cell.symm ▸ hsep) hcorank₀
+    rfl rfl rfl rfl hfreq_tgt (hratio_cell.symm ▸ hsep) hcorank₀
     hA.1 hA.2.1 hA.2.2.1 hA.2.2.2.1 hA.2.2.2.2.1 hA.2.2.2.2.2 hB.1 hB.2
-  exact ⟨y, P_α, 0, hcP, t_α, hwindow.symm,
-    hpack.1, hfreq_eq, hpack.2.1, hpack.2.2⟩
 
 /-- **Generic Local Phase Extension to `rim.affine` Pointwise Agreement**:
 For ANY `D : LocalMaterialPhase n M` with `D.chart = site.chart o`, `D.phase = GaussianPrimary.phase ξ c`,
