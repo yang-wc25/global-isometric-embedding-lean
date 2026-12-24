@@ -47,6 +47,7 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore 𝓘(ℝ,Critic
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n (ReferenceAmbient n)
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
@@ -272,10 +273,18 @@ theorem MaterialKernelPatch.signed_material_time_of_reserve
   have su : ContinuousAt (fun w => ua (map' w)) (base,t) := (sua.comp (base,t) smap.contDiffAt).continuousAt
   have pivPos : 0<pivot.read (ua (map' (base,t))) := by rw [anchor,sv.1]; exact zero_lt_one
   have readPositive := ((pivot.read.toContinuousLinearMap.continuous.continuousAt).comp su).eventually (Ioi_mem_nhds pivPos)
+  have hpos1 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ua (map' (base,t))))
+      ((MarkTensor c hc imm) σ).val :=
+    Eq.mpr (congrArg (fun u : Cov =>
+      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) u) ((MarkTensor c hc imm) σ).val) anchor) sv.2
+  have hpos2 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ua (map' (base,t))))
+      ((MarkTensor c hc imm) ((Enc c hc imm).symm base.2)).val :=
+    Eq.mpr (congrArg (fun q : (MarkCmp c hc imm).ker =>
+      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) (ua (map' (base,t)))) ((MarkTensor c hc imm) q).val)
+      ((Enc c hc imm).symm_apply_apply σ)) hpos1
   have signed := P.ordinary_signed_square_near b c hc imm width spray hf hflag hsite
     (fun w : domain×ℝ => w.1.1) (fun w => ua (map' w)) (fun w => w.1.2) (base,t) rfl
-    (continuousAt_fst.comp continuousAt_fst) su (continuousAt_snd.comp continuousAt_fst) sign
-    (by simpa only [anchor,base,LinearEquiv.symm_apply_apply] using sv.2)
+    (continuousAt_fst.comp continuousAt_fst) su (continuousAt_snd.comp continuousAt_fst) sign hpos2
   let good (w : domain×ℝ) := P.PhysicalOrdinaryTimeAt b c hc imm model names normal pivot sign
     w.1.1 w.1.2 (u (project w)) (v (project w)) (l (project w)) (table (project w))
   have inTime : ∀ᶠ w : domain×ℝ in 𝓝 (base,t),w.2∈Icc L R :=

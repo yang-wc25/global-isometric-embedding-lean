@@ -48,6 +48,7 @@ local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
 local notation "Angles" => Torus (n/20)
 local notation "Arr" => FourColumnFamily n Amb
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] ordinarySpectrumOldNorm ordinarySpectrumOldSpace ordinarySpectrumOldFinite
   ordinarySpectrumStressNorm ordinarySpectrumStressSpace ordinarySpectrumStressFinite
   ordinarySpectrumSprayTorusChart ordinaryFormAddGroup
@@ -130,11 +131,23 @@ theorem MaterialKernelPatch.original_moving_ordinary_center_values
       (P.varyingStressEquiv_self b c.1 c.2 hc imm σ)
   have h1 : piv.read ξ = 1 :=
     (congrArg piv.read hξ).symm.trans hx.2.2.1
+  have ht : 0 < sign * originalSquare (I := IM) (μ c.2).1.1
+      ((MarkCot c h) (ξ + (θ (c,0) : Cov)))
+      ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
+        ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val := hx.2.2.2.2
+  have ht1 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1
+      ((MarkCot c h) ξ)
+      ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
+        ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val :=
+    Eq.mp (congrArg (fun u : Cov =>
+      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) u)
+        ((MarkTensor c h imm) (P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm
+          ((Enc c hc imm).symm ((Enc c hc imm) σ)))).val) hξ) ht
   have h2 : 0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c hc) ξ)
       ((MarkTensor c hc imm) σ).val :=
-    Eq.mp (congrArg (fun p : Cov × (MarkCmp c h imm).ker =>
-      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) p.1) ((MarkTensor c h imm) p.2).val)
-      (Prod.ext hξ hQ)) hx.2.2.2.2
+    Eq.mp (congrArg (fun q : (MarkCmp c h imm).ker =>
+      0 < sign * originalSquare (I := IM) (μ c.2).1.1 ((MarkCot c h) ξ)
+        ((MarkTensor c h imm) q).val) hQ) ht1
   exact ⟨h1, h2⟩
 
 /-- Preserve the strict signed inequality for the actual stress represented
