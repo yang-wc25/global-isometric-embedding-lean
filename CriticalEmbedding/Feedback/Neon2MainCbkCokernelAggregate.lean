@@ -5,10 +5,10 @@ import CriticalEmbedding.Feedback.Neon2MainCokernelFloor
 /-!
 # Finite `cbk` Half-Radius Cokernel & Box Aggregation (`Neon2MainCbkCokernelAggregate`)
 
-Lightweight slice split from `Neon2MainCbkAggregate`:
-aggregates `Neon2MainCokernelFloor.cell_halfRadius_cokernel_and_box_bounds` across
-`cbk : OriginalTerminalTemplates` via the abstract `finite_halfRadius_cokernel_and_box_bounds`
-combinator (zero `Classical.choose` term blowup).
+Aggregates `Neon2MainCokernelFloor.cell_halfRadius_cokernel_and_box_bounds` across
+`cbk : OriginalTerminalTemplates` via a fully abstract finite-family helper
+(`abstract_family_halfRadius_cokernel_and_box_bounds`) that strips out all
+`OriginalTerminalTemplates` / `nominalPacketShape` parameters from the aggregation proof.
 -/
 
 noncomputable section
@@ -47,9 +47,125 @@ attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 section CbkCokernelAggregation
 
-attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
-
 universe uM uL
+
+private theorem abstract_family_halfRadius_cokernel_and_box_bounds
+    {n m h N : ℕ} {M : Type uM} {L : Type uL} {A : Type*} {S : Type}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (hDimS : Module.finrank ℝ S = h + n)
+    {f : M → E N} {names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N - n))}
+    {B : L → Set A} {mat : L → A → M}
+    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {packet : L → A → S →L[ℝ] (E (m + 1) × E N)}
+    {angular : L → A → E n →L[ℝ] S →L[ℝ] (E (m + 1) × E N)}
+    {σ : L → A → S} {sg : L → Bool → A → ℝ} {r : ℝ}
+    {law : ∀ i : L, B i → ∀ d, Measure (NativeMarkSource 96 d)}
+    {L_body : ∀ d, Set (NativeMarkSource 96 d)}
+    (rooms : ∀ i : L, Bool → Finset (ReferenceOutputRoom f (B i) (mat i) names))
+    (tmpl : ∀ (i : L) (side : Bool) (room : rooms i side),
+      ReferenceOutputRoom.SamplingTemplate room.val j met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+        (packet i) (angular i) (σ i) (sg i side) (law i) (fun _ d => L_body d) r)
+    (cp : ∀ i : L, ContinuousOn (packet i) (B i))
+    (ca : ∀ i : L, ContinuousOn (angular i) (B i))
+    (compact : ∀ d, IsCompact (L_body d)) :
+    let Out := E h
+    let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+    ∃ c_pd M_ξ M_br M_ll : ℝ,
+      0 < c_pd ∧ 0 < M_ξ ∧ 0 < M_br ∧ 0 < M_ll ∧
+      (∀ (i : L) (side : Bool) (room : rooms i side) (k : (tmpl i side room).centers),
+        let T := tmpl i side room
+        let cell := T.cell k
+        let src := T.source k.val
+        let nominal := fun q : A × (Out →L[ℝ] Out) =>
+          (q, (outputOrbitShape (room.val.shape (packet i)) q,
+               outputOrbitJet (room.val.jet (angular i)) q))
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+          ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, cell.sectionPoint w + scale • t)
+              let ξ := α • src.chart (1, cell.angle pt)
+              let H := α • cell.hessian pt
+              (∀ v : EuclideanSpace ℂ (Fin n),
+                c_pd * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ phaseImaginaryWeight H *ᵥ (fun l => v l)).re) ∧
+              ‖ξ‖ ≤ M_ξ ∧ (∀ a : Fin 2, ‖cell.right pt a‖ ≤ M_br) ∧ (∀ a : Fin 2, ‖cell.left pt a‖ ≤ M_ll) ∧
+              Module.finrank ℝ (mixedStressPencil j w.2.1 ξ).ker = 2 ∧
+              NativePhysicalSampleAt j met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt) H) ∧
+      ∀ (I_row : ℝ), 0 ≤ I_row →
+        ∃ c_intr : ℝ, 0 < c_intr ∧
+          ∀ (i : L) (side : Bool) (room : rooms i side) (k : (tmpl i side room).centers),
+            let T := tmpl i side room
+            let cell := T.cell k
+            let src := T.source k.val
+            let nominal := fun q : A × (Out →L[ℝ] Out) =>
+              (q, (outputOrbitShape (room.val.shape (packet i)) q,
+                   outputOrbitJet (room.val.jet (angular i)) q))
+            ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+              ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
+                (∃ R_inv : Out →L[ℝ] S,
+                  w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
+                ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+                  let pt := (w, cell.sectionPoint w + scale • t)
+                  let ξ := α • src.chart (1, cell.angle pt)
+                  ∀ q : S, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j w.2.1 ξ (cell.left pt) q := by
+  classical
+  intro Out eb
+  let Idx := Σ (i : L) (side : Bool) (room : rooms i side), (tmpl i side room).centers
+  let P_pred : Idx → ℝ → ℝ → ℝ → ℝ → Prop := fun idx cp_v mx mbr mll =>
+    let i := idx.1; let side := idx.2.1; let room := idx.2.2.1; let k := idx.2.2.2
+    let T := tmpl i side room; let cell := T.cell k; let src := T.source k.val
+    let nominal := fun q : A × (Out →L[ℝ] Out) =>
+      (q, (outputOrbitShape (room.val.shape (packet i)) q,
+           outputOrbitJet (room.val.jet (angular i)) q))
+    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+      ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
+        ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+          let pt := (w, cell.sectionPoint w + scale • t)
+          let ξ := α • src.chart (1, cell.angle pt)
+          let H := α • cell.hessian pt
+          (∀ v : EuclideanSpace ℂ (Fin n),
+            cp_v * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ phaseImaginaryWeight H *ᵥ (fun l => v l)).re) ∧
+          ‖ξ‖ ≤ mx ∧ (∀ a : Fin 2, ‖cell.right pt a‖ ≤ mbr) ∧ (∀ a : Fin 2, ‖cell.left pt a‖ ≤ mll) ∧
+          Module.finrank ℝ (mixedStressPencil j w.2.1 ξ).ker = 2 ∧
+          NativePhysicalSampleAt j met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt) H
+  let Q_pred : Idx → ℝ → ℝ → Prop := fun idx I_row ci =>
+    let i := idx.1; let side := idx.2.1; let room := idx.2.2.1; let k := idx.2.2.2
+    let T := tmpl i side room; let cell := T.cell k; let src := T.source k.val
+    let nominal := fun q : A × (Out →L[ℝ] Out) =>
+      (q, (outputOrbitShape (room.val.shape (packet i)) q,
+           outputOrbitJet (room.val.jet (angular i)) q))
+    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+      ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
+        (∃ R_inv : Out →L[ℝ] S,
+          w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
+        ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+          let pt := (w, cell.sectionPoint w + scale • t)
+          let ξ := α • src.chart (1, cell.angle pt)
+          ∀ q : S, ci * ‖q‖ ^ 2 ≤ intrCokernelQuad j w.2.1 ξ (cell.left pt) q
+  have hPmono : ∀ idx c₁ c₂ m₁ m₂ b₁ b₂ l₁ l₂, c₂ ≤ c₁ → m₁ ≤ m₂ → b₁ ≤ b₂ → l₁ ≤ l₂ →
+      P_pred idx c₁ m₁ b₁ l₁ → P_pred idx c₂ m₂ b₂ l₂ := by
+    intro idx c₁ c₂ m₁ m₂ b₁ b₂ l₁ l₂ hc hm hb hl hP z_anc hz w hw sc hsc t ht α hα
+    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hP z_anc hz w hw sc hsc t ht α hα
+    exact ⟨fun v => (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖v‖)).trans (h1 v),
+      h2.trans hm, fun a => (h3 a).trans hb, fun a => (h4 a).trans hl, h5, h6⟩
+  have hQmono : ∀ idx I c₁ c₂, c₂ ≤ c₁ → Q_pred idx I c₁ → Q_pred idx I c₂ := by
+    intro idx I c₁ c₂ hc hQ z_anc hz w hw hinv sc hsc t ht α hα q
+    exact (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖q‖)).trans (hQ z_anc hz w hw hinv sc hsc t ht α hα q)
+  have hEach : ∀ idx : Idx, ∃ c m b l : ℝ, 0 < c ∧ 0 < m ∧ 0 < b ∧ 0 < l ∧ P_pred idx c m b l ∧
+      ∀ I : ℝ, 0 ≤ I → ∃ ci : ℝ, 0 < ci ∧ Q_pred idx I ci := by
+    rintro ⟨i, side, room, k⟩
+    exact cell_halfRadius_cokernel_and_box_bounds hDimS (tmpl i side room)
+      (cp i) (ca i) (fun _ d => compact d) k
+  obtain ⟨c_pd, M_ξ, M_br, M_ll, hc, hm, hb, hl, hPall, hQall⟩ :=
+    finite_halfRadius_cokernel_and_box_bounds P_pred Q_pred hPmono hQmono hEach
+  refine ⟨c_pd, M_ξ, M_br, M_ll, hc, hm, hb, hl, fun i side room k => hPall ⟨i, side, room, k⟩, fun I hI => ?_⟩
+  obtain ⟨ci, hci, hQi⟩ := hQall I hI
+  exact ⟨ci, hci, fun i side room k => hQi ⟨i, side, room, k⟩⟩
+
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
 
 /-- Finite `cbk` aggregation of `Neon2MainCokernelFloor.cell_halfRadius_cokernel_and_box_bounds`. -/
 theorem cbk_halfRadius_cokernel_and_box_bounds
@@ -137,64 +253,9 @@ theorem cbk_halfRadius_cokernel_and_box_bounds
                 ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
                   let pt := (w, cell.sectionPoint w + scale • t)
                   let ξ := α • src.chart (1, cell.angle pt)
-                  ∀ q : StressCoordinateModel n, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j₀ w.2.1 ξ (cell.left pt) q := by
-  classical
-  intro Out met eb
-  let Idx := Σ (i : L) (side : Bool) (room : cbk.rooms i side), (cbk.template i side room).centers
-  let P_pred : Idx → ℝ → ℝ → ℝ → ℝ → Prop := fun idx cp mx mbr mll =>
-    let i := idx.1; let side := idx.2.1; let room := idx.2.2.1; let k := idx.2.2.2
-    let T := cbk.template i side room; let cell := T.cell k; let src := T.source k.val
-    let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
-      (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
-           outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-      ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-        ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-          let pt := (w, cell.sectionPoint w + scale • t)
-          let ξ := α • src.chart (1, cell.angle pt)
-          let H := α • cell.hessian pt
-          (∀ v : EuclideanSpace ℂ (Fin n),
-            cp * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ phaseImaginaryWeight H *ᵥ (fun l => v l)).re) ∧
-          ‖ξ‖ ≤ mx ∧ (∀ a : Fin 2, ‖cell.right pt a‖ ≤ mbr) ∧ (∀ a : Fin 2, ‖cell.left pt a‖ ≤ mll) ∧
-          Module.finrank ℝ (mixedStressPencil j₀ w.2.1 ξ).ker = 2 ∧
-          NativePhysicalSampleAt j₀ met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt) H
-  let Q_pred : Idx → ℝ → ℝ → Prop := fun idx I_row ci =>
-    let i := idx.1; let side := idx.2.1; let room := idx.2.2.1; let k := idx.2.2.2
-    let T := cbk.template i side room; let cell := T.cell k; let src := T.source k.val
-    let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
-      (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
-           outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-      ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-        (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
-          w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-        ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-          let pt := (w, cell.sectionPoint w + scale • t)
-          let ξ := α • src.chart (1, cell.angle pt)
-          ∀ q : StressCoordinateModel n, ci * ‖q‖ ^ 2 ≤ intrCokernelQuad j₀ w.2.1 ξ (cell.left pt) q
-  have hPmono : ∀ idx c₁ c₂ m₁ m₂ b₁ b₂ l₁ l₂, c₂ ≤ c₁ → m₁ ≤ m₂ → b₁ ≤ b₂ → l₁ ≤ l₂ →
-      P_pred idx c₁ m₁ b₁ l₁ → P_pred idx c₂ m₂ b₂ l₂ := by
-    intro idx c₁ c₂ m₁ m₂ b₁ b₂ l₁ l₂ hc hm hb hl hP z_anc hz w hw sc hsc t ht α hα
-    obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hP z_anc hz w hw sc hsc t ht α hα
-    exact ⟨fun v => (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖v‖)).trans (h1 v),
-      h2.trans hm, fun a => (h3 a).trans hb, fun a => (h4 a).trans hl, h5, h6⟩
-  have hQmono : ∀ idx I c₁ c₂, c₂ ≤ c₁ → Q_pred idx I c₁ → Q_pred idx I c₂ := by
-    intro idx I c₁ c₂ hc hQ z_anc hz w hw hinv sc hsc t ht α hα q
-    exact (mul_le_mul_of_nonneg_right hc (sq_nonneg ‖q‖)).trans (hQ z_anc hz w hw hinv sc hsc t ht α hα q)
-  have hEach : ∀ idx : Idx, ∃ c m b l : ℝ, 0 < c ∧ 0 < m ∧ 0 < b ∧ 0 < l ∧ P_pred idx c m b l ∧
-      ∀ I : ℝ, 0 ≤ I → ∃ ci : ℝ, 0 < ci ∧ Q_pred idx I ci := by
-    rintro ⟨i, side, room, k⟩
-    exact cell_halfRadius_cokernel_and_box_bounds hDimS (cbk.template i side room)
-      (hsmoothShape i) (hsmoothJet i) (fun _ d => nativeSamplingUnitBall_compact d) k
-  obtain ⟨c_pd, M_ξ, M_br, M_ll, hc, hm, hb, hl, hPall, hQall⟩ :=
-    finite_halfRadius_cokernel_and_box_bounds P_pred Q_pred hPmono hQmono hEach
-  refine ⟨c_pd, M_ξ, M_br, M_ll, hc, hm, hb, hl, fun i side room k => hPall ⟨i, side, room, k⟩, fun I hI => ?_⟩
-  obtain ⟨ci, hci, hQi⟩ := hQall I hI
-  exact ⟨ci, hci, fun i side room k => hQi ⟨i, side, room, k⟩⟩
+                  ∀ q : StressCoordinateModel n, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j₀ w.2.1 ξ (cell.left pt) q :=
+  abstract_family_halfRadius_cokernel_and_box_bounds hDimS
+    cbk.rooms cbk.template hsmoothShape hsmoothJet nativeSamplingUnitBall_compact
 
 end CbkCokernelAggregation
 

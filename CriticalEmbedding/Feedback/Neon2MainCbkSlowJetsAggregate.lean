@@ -5,10 +5,10 @@ import CriticalEmbedding.Feedback.Neon2MainCellSlowJets
 /-!
 # Finite `cbk` Half-Radius Pullback Slow-Jets Aggregation (`Neon2MainCbkSlowJetsAggregate`)
 
-Lightweight slice split from `Neon2MainCbkAggregate`:
-aggregates `Neon2MainCellSlowJets.cell_halfRadius_pullback_slow_jets` across
-`cbk : OriginalTerminalTemplates` and `dim ≤ dimMax` via an abstract finite-index
-combinator (preventing exponential `Classical.choose` term blowup on `OriginalTerminalTemplates`).
+Aggregates `Neon2MainCellSlowJets.cell_halfRadius_pullback_slow_jets` across
+`cbk : OriginalTerminalTemplates` and `dim ≤ dimMax` via a fully abstract finite-family helper
+(`abstract_family_halfRadius_pullback_slow_jets`) that strips out all
+`OriginalTerminalTemplates` / `nominalPacketShape` parameters from the aggregation proof.
 -/
 
 noncomputable section
@@ -49,8 +49,6 @@ local notation "Pos" => {s : ℝ // 0 < s}
 
 section CbkSlowJetsAggregation
 
-attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
-
 private theorem finite_two_upper_bounds {Idx : Type*} [Fintype Idx]
     (P : Idx → ℝ → ℝ → Prop)
     (hmono : ∀ idx a₁ a₂ b₁ b₂, a₁ ≤ a₂ → b₁ ≤ b₂ → P idx a₁ b₁ → P idx a₂ b₂)
@@ -66,6 +64,143 @@ private theorem finite_two_upper_bounds {Idx : Type*} [Fintype Idx]
         (Finset.single_le_sum (fun u _ => hb u) (Finset.mem_univ idx)) (hP idx)⟩
 
 universe uM uL
+
+private theorem abstract_family_halfRadius_pullback_slow_jets
+    {n m h N : ℕ} {M : Type uM} {L : Type uL} {A : Type*} {S : Type}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {f : M → E N} {names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N - n))}
+    {B : L → Set A} {mat : L → A → M}
+    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {packet : L → A → S →L[ℝ] (E (m + 1) × E N)}
+    {angular : L → A → E n →L[ℝ] S →L[ℝ] (E (m + 1) × E N)}
+    {σ : L → A → S} {sg : L → Bool → A → ℝ} {r : ℝ}
+    {law : ∀ i : L, B i → ∀ d, Measure (NativeMarkSource 96 d)}
+    {L_body : ∀ d, Set (NativeMarkSource 96 d)}
+    (rooms : ∀ i : L, Bool → Finset (ReferenceOutputRoom f (B i) (mat i) names))
+    (tmpl : ∀ (i : L) (side : Bool) (room : rooms i side),
+      ReferenceOutputRoom.SamplingTemplate room.val j met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+        (packet i) (angular i) (σ i) (sg i side) (law i) (fun _ d => L_body d) r)
+    (cp : ∀ i : L, ContinuousOn (packet i) (B i))
+    (ca : ∀ i : L, ContinuousOn (angular i) (B i))
+    (compact : ∀ d, IsCompact (L_body d))
+    (Q_quad dimMax : ℕ) (R_row₂ C_ratio : ℝ) (hR : 0 ≤ R_row₂) (hC : 0 ≤ C_ratio) :
+    let Out := E h
+    let Stem := A × (Out →L[ℝ] Out)
+    let Raw := Stem × ((S →L[ℝ] Out) × (E n →L[ℝ] S →L[ℝ] Out))
+    ∃ L_hx L_slow : ℝ, 1 ≤ L_hx ∧ 0 ≤ L_slow ∧
+      ∀ (dim : ℕ), dim ≤ dimMax →
+      ∀ (i : L) (side : Bool) (room : rooms i side) (k : (tmpl i side room).centers),
+        let T := tmpl i side room
+        let cell := T.cell k
+        let src := T.source k.val
+        let K_shift : Set (NativeMarkSource 96 cell.d) :=
+          (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ L_body cell.d)
+        let nominal : Stem → Raw := fun q =>
+          (q, (outputOrbitShape (room.val.shape (packet i)) q,
+               outputOrbitJet (room.val.jet (angular i)) q))
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        ∀ (stem : Stem) (O_big : Set (E n)) (opObig : IsOpen O_big)
+          (b w_big : Pos) (hbw : (b : ℝ) ≤ (w_big : ℝ))
+          (gap : ℝ) (hgap : 0 < gap) (hgap1 : gap ≤ 1)
+          (hRatioGap : (b : ℝ) / (w_big : ℝ) ≤ C_ratio * gap)
+          (row : E n → (S →L[ℝ] Out)) (hRowSm : ContDiffOn ℝ ∞ row O_big)
+          (hRowJet : WeightedJetBound Q_quad w_big O_big row R_row₂)
+          (hRowDerivJet : WeightedJetBound Q_quad w_big O_big (fderiv ℝ row) R_row₂)
+          (hInTube : ∀ x ∈ O_big, dist (stem, (row x, fderiv ℝ row x)) (nominal z_anc.val) ≤ r / 2)
+          (c₀ : E n) (Ω_u : Set (E n × EuclideanSpace ℝ (Fin dim))) (opΩu : IsOpen Ω_u)
+          (hMaps : MapsTo (fun q : E n × EuclideanSpace ℝ (Fin dim) => c₀ + (b : ℝ) • q.1) Ω_u O_big)
+          (s₀ : NativeMarkSource 96 cell.d) (L_s : EuclideanSpace ℝ (Fin dim) →L[ℝ] NativeMarkSource 96 cell.d)
+          (α₀ : ℝ) (L_α : EuclideanSpace ℝ (Fin dim) →L[ℝ] ℝ)
+          (hLsNorm : ‖L_s‖ ≤ C_ratio * gap) (hLαNorm : ‖L_α‖ ≤ C_ratio * gap)
+          (hShiftMem : ∀ q ∈ Ω_u, s₀ + L_s q.2 ∈ K_shift)
+          (hαMem : ∀ q ∈ Ω_u, α₀ + L_α q.2 ∈ Icc (1 : ℝ) (1 + r / 2)),
+          let pt (q : E n × EuclideanSpace ℝ (Fin dim)) :=
+            let wq : Raw := (stem, (row (c₀ + (b : ℝ) • q.1), fderiv ℝ row (c₀ + (b : ℝ) • q.1)))
+            (wq, cell.sectionPoint wq + (s₀ + L_s q.2))
+          let H_q (q : E n × EuclideanSpace ℝ (Fin dim)) := (α₀ + L_α q.2) • cell.hessian (pt q)
+          let ξ_q (q : E n × EuclideanSpace ℝ (Fin dim)) := (α₀ + L_α q.2) • src.chart (1, cell.angle (pt q))
+          let hx_q (q : E n × EuclideanSpace ℝ (Fin dim)) : HessVec n × StrongDual ℝ (E n) :=
+            (WithLp.toLp 2 (fun rc : Fin n × Fin n => H_q q rc.1 rc.2), ξ_q q)
+          (ContDiffOn ℝ ∞ hx_q Ω_u ∧ JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u hx_q L_hx ∧
+            ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
+          (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.right (pt q) a) Ω_u ∧
+            JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.right (pt q) a) L_hx ∧
+            ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.right (pt q') a) q‖ ≤ L_slow * gap) ∧
+          (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.left (pt q) a) Ω_u ∧
+            JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
+            ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap) := by
+  classical
+  intro Out Stem Raw
+  let Idx := Fin (dimMax + 1) × Σ (i : L) (side : Bool) (room : rooms i side), (tmpl i side room).centers
+  let P_pred : Idx → ℝ → ℝ → Prop := fun idx L_hx L_slow =>
+    let dim := idx.1.val
+    let i := idx.2.1; let side := idx.2.2.1; let room := idx.2.2.2.1; let k := idx.2.2.2.2
+    let T := tmpl i side room
+    let cell := T.cell k
+    let src := T.source k.val
+    let K_shift : Set (NativeMarkSource 96 cell.d) :=
+      (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ L_body cell.d)
+    let nominal : Stem → Raw := fun q =>
+      (q, (outputOrbitShape (room.val.shape (packet i)) q,
+           outputOrbitJet (room.val.jet (angular i)) q))
+    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+    ∀ (stem : Stem) (O_big : Set (E n)) (opObig : IsOpen O_big)
+      (b w_big : Pos) (hbw : (b : ℝ) ≤ (w_big : ℝ))
+      (gap : ℝ) (hgap : 0 < gap) (hgap1 : gap ≤ 1)
+      (hRatioGap : (b : ℝ) / (w_big : ℝ) ≤ C_ratio * gap)
+      (row : E n → (S →L[ℝ] Out)) (hRowSm : ContDiffOn ℝ ∞ row O_big)
+      (hRowJet : WeightedJetBound Q_quad w_big O_big row R_row₂)
+      (hRowDerivJet : WeightedJetBound Q_quad w_big O_big (fderiv ℝ row) R_row₂)
+      (hInTube : ∀ x ∈ O_big, dist (stem, (row x, fderiv ℝ row x)) (nominal z_anc.val) ≤ r / 2)
+      (c₀ : E n) (Ω_u : Set (E n × EuclideanSpace ℝ (Fin dim))) (opΩu : IsOpen Ω_u)
+      (hMaps : MapsTo (fun q : E n × EuclideanSpace ℝ (Fin dim) => c₀ + (b : ℝ) • q.1) Ω_u O_big)
+      (s₀ : NativeMarkSource 96 cell.d) (L_s : EuclideanSpace ℝ (Fin dim) →L[ℝ] NativeMarkSource 96 cell.d)
+      (α₀ : ℝ) (L_α : EuclideanSpace ℝ (Fin dim) →L[ℝ] ℝ)
+      (hLsNorm : ‖L_s‖ ≤ C_ratio * gap) (hLαNorm : ‖L_α‖ ≤ C_ratio * gap)
+      (hShiftMem : ∀ q ∈ Ω_u, s₀ + L_s q.2 ∈ K_shift)
+      (hαMem : ∀ q ∈ Ω_u, α₀ + L_α q.2 ∈ Icc (1 : ℝ) (1 + r / 2)),
+      let pt (q : E n × EuclideanSpace ℝ (Fin dim)) :=
+        let wq : Raw := (stem, (row (c₀ + (b : ℝ) • q.1), fderiv ℝ row (c₀ + (b : ℝ) • q.1)))
+        (wq, cell.sectionPoint wq + (s₀ + L_s q.2))
+      let H_q (q : E n × EuclideanSpace ℝ (Fin dim)) := (α₀ + L_α q.2) • cell.hessian (pt q)
+      let ξ_q (q : E n × EuclideanSpace ℝ (Fin dim)) := (α₀ + L_α q.2) • src.chart (1, cell.angle (pt q))
+      let hx_q (q : E n × EuclideanSpace ℝ (Fin dim)) : HessVec n × StrongDual ℝ (E n) :=
+        (WithLp.toLp 2 (fun rc : Fin n × Fin n => H_q q rc.1 rc.2), ξ_q q)
+      (ContDiffOn ℝ ∞ hx_q Ω_u ∧ JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u hx_q L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
+      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.right (pt q) a) Ω_u ∧
+        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.right (pt q) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.right (pt q') a) q‖ ≤ L_slow * gap) ∧
+      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.left (pt q) a) Ω_u ∧
+        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
+        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap)
+  have hMono : ∀ idx a₁ a₂ b₁ b₂, a₁ ≤ a₂ → b₁ ≤ b₂ → P_pred idx a₁ b₁ → P_pred idx a₂ b₂ := by
+    intro idx a₁ a₂ b₁ b₂ ha hb hP z_anc hz stem O_big opObig b w_big hbw gap hgap hgap1 hRatioGap
+      row hRowSm hRowJet hRowDerivJet hInTube c₀ Ω_u opΩu hMaps s₀ L_s α₀ L_α hLsNorm hLαNorm
+      hShiftMem hαMem
+    obtain ⟨⟨h1, h2, h3⟩, hBr, hLl⟩ := hP z_anc hz stem O_big opObig b w_big hbw gap hgap hgap1 hRatioGap
+      row hRowSm hRowJet hRowDerivJet hInTube c₀ Ω_u opΩu hMaps s₀ L_s α₀ L_α hLsNorm hLαNorm
+      hShiftMem hαMem
+    exact ⟨⟨h1, jetBudget_increase h2 ha, fun r' hr1 hrQ q hq =>
+        (h3 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩,
+      fun a => ⟨(hBr a).1, jetBudget_increase (hBr a).2.1 ha, fun r' hr1 hrQ q hq =>
+        ((hBr a).2.2 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩,
+      fun a => ⟨(hLl a).1, jetBudget_increase (hLl a).2.1 ha, fun r' hr1 hrQ q hq =>
+        ((hLl a).2.2 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩⟩
+  have hEach : ∀ idx : Idx, ∃ a b : ℝ, 1 ≤ a ∧ 0 ≤ b ∧ P_pred idx a b := by
+    rintro ⟨dFin, i, side, room, k⟩
+    exact cell_halfRadius_pullback_slow_jets (tmpl i side room)
+      (cp i) (ca i) (fun _ d => compact d)
+      k Q_quad R_row₂ C_ratio hR hC (EuclideanSpace ℝ (Fin dFin.val))
+  obtain ⟨L_hx, L_slow, h1, h0, hAll⟩ := finite_two_upper_bounds P_pred hMono hEach
+  exact ⟨L_hx, L_slow, h1, h0, fun dim hdim i side room k =>
+    hAll ⟨⟨dim, Nat.lt_succ_of_le hdim⟩, ⟨i, side, room, k⟩⟩⟩
+
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
 
 /-- Finite `cbk × Fin (dimMax + 1)` aggregation of `Neon2MainCellSlowJets.cell_halfRadius_pullback_slow_jets`. -/
 theorem cbk_halfRadius_pullback_slow_jets
@@ -156,75 +291,10 @@ theorem cbk_halfRadius_pullback_slow_jets
             ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.right (pt q') a) q‖ ≤ L_slow * gap) ∧
           (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.left (pt q) a) Ω_u ∧
             JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
-            ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap) := by
-  classical
-  intro Out Stem Raw
-  let Idx := Fin (dimMax + 1) × Σ (i : L) (side : Bool) (room : cbk.rooms i side), (cbk.template i side room).centers
-  let P_pred : Idx → ℝ → ℝ → Prop := fun idx L_hx L_slow =>
-    let dim := idx.1.val
-    let i := idx.2.1; let side := idx.2.2.1; let room := idx.2.2.2.1; let k := idx.2.2.2.2
-    let T := cbk.template i side room
-    let cell := T.cell k
-    let src := T.source k.val
-    let K_shift : Set (NativeMarkSource 96 cell.d) :=
-      (fun p : ℝ × NativeMarkSource 96 cell.d => p.1 • p.2) '' (Icc (0 : ℝ) (r / 2) ×ˢ nativeSamplingUnitBall cell.d)
-    let nominal : Stem → Raw := fun q =>
-      (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
-           outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-    ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-    ∀ (stem : Stem) (O_big : Set (E n)) (opObig : IsOpen O_big)
-      (b w_big : Pos) (hbw : (b : ℝ) ≤ (w_big : ℝ))
-      (gap : ℝ) (hgap : 0 < gap) (hgap1 : gap ≤ 1)
-      (hRatioGap : (b : ℝ) / (w_big : ℝ) ≤ C_ratio * gap)
-      (row : E n → (StressCoordinateModel n →L[ℝ] Out)) (hRowSm : ContDiffOn ℝ ∞ row O_big)
-      (hRowJet : WeightedJetBound Q_quad w_big O_big row R_row₂)
-      (hRowDerivJet : WeightedJetBound Q_quad w_big O_big (fderiv ℝ row) R_row₂)
-      (hInTube : ∀ x ∈ O_big, dist (stem, (row x, fderiv ℝ row x)) (nominal z_anc.val) ≤ r / 2)
-      (c₀ : E n) (Ω_u : Set (E n × EuclideanSpace ℝ (Fin dim))) (opΩu : IsOpen Ω_u)
-      (hMaps : MapsTo (fun q : E n × EuclideanSpace ℝ (Fin dim) => c₀ + (b : ℝ) • q.1) Ω_u O_big)
-      (s₀ : NativeMarkSource 96 cell.d) (L_s : EuclideanSpace ℝ (Fin dim) →L[ℝ] NativeMarkSource 96 cell.d)
-      (α₀ : ℝ) (L_α : EuclideanSpace ℝ (Fin dim) →L[ℝ] ℝ)
-      (hLsNorm : ‖L_s‖ ≤ C_ratio * gap) (hLαNorm : ‖L_α‖ ≤ C_ratio * gap)
-      (hShiftMem : ∀ q ∈ Ω_u, s₀ + L_s q.2 ∈ K_shift)
-      (hαMem : ∀ q ∈ Ω_u, α₀ + L_α q.2 ∈ Icc (1 : ℝ) (1 + r / 2)),
-      let pt (q : E n × EuclideanSpace ℝ (Fin dim)) :=
-        let wq : Raw := (stem, (row (c₀ + (b : ℝ) • q.1), fderiv ℝ row (c₀ + (b : ℝ) • q.1)))
-        (wq, cell.sectionPoint wq + (s₀ + L_s q.2))
-      let H_q (q : E n × EuclideanSpace ℝ (Fin dim)) := (α₀ + L_α q.2) • cell.hessian (pt q)
-      let ξ_q (q : E n × EuclideanSpace ℝ (Fin dim)) := (α₀ + L_α q.2) • src.chart (1, cell.angle (pt q))
-      let hx_q (q : E n × EuclideanSpace ℝ (Fin dim)) : HessVec n × StrongDual ℝ (E n) :=
-        (WithLp.toLp 2 (fun rc : Fin n × Fin n => H_q q rc.1 rc.2), ξ_q q)
-      (ContDiffOn ℝ ∞ hx_q Ω_u ∧ JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u hx_q L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' hx_q q‖ ≤ L_slow * gap) ∧
-      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.right (pt q) a) Ω_u ∧
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.right (pt q) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.right (pt q') a) q‖ ≤ L_slow * gap) ∧
-      (∀ a : Fin 2, ContDiffOn ℝ ∞ (fun q => cell.left (pt q) a) Ω_u ∧
-        JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
-        ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap)
-  have hMono : ∀ idx a₁ a₂ b₁ b₂, a₁ ≤ a₂ → b₁ ≤ b₂ → P_pred idx a₁ b₁ → P_pred idx a₂ b₂ := by
-    intro idx a₁ a₂ b₁ b₂ ha hb hP z_anc hz stem O_big opObig b w_big hbw gap hgap hgap1 hRatioGap
-      row hRowSm hRowJet hRowDerivJet hInTube c₀ Ω_u opΩu hMaps s₀ L_s α₀ L_α hLsNorm hLαNorm
-      hShiftMem hαMem
-    obtain ⟨⟨h1, h2, h3⟩, hBr, hLl⟩ := hP z_anc hz stem O_big opObig b w_big hbw gap hgap hgap1 hRatioGap
-      row hRowSm hRowJet hRowDerivJet hInTube c₀ Ω_u opΩu hMaps s₀ L_s α₀ L_α hLsNorm hLαNorm
-      hShiftMem hαMem
-    exact ⟨⟨h1, jetBudget_increase h2 ha, fun r' hr1 hrQ q hq =>
-        (h3 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩,
-      fun a => ⟨(hBr a).1, jetBudget_increase (hBr a).2.1 ha, fun r' hr1 hrQ q hq =>
-        ((hBr a).2.2 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩,
-      fun a => ⟨(hLl a).1, jetBudget_increase (hLl a).2.1 ha, fun r' hr1 hrQ q hq =>
-        ((hLl a).2.2 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩⟩
-  have hEach : ∀ idx : Idx, ∃ a b : ℝ, 1 ≤ a ∧ 0 ≤ b ∧ P_pred idx a b := by
-    rintro ⟨dFin, i, side, room, k⟩
-    exact cell_halfRadius_pullback_slow_jets (cbk.template i side room)
-      (hsmoothShape i) (hsmoothJet i) (fun _ d => nativeSamplingUnitBall_compact d)
-      k Q_quad R_row₂ C_ratio hR hC (EuclideanSpace ℝ (Fin dFin.val))
-  obtain ⟨L_hx, L_slow, h1, h0, hAll⟩ := finite_two_upper_bounds P_pred hMono hEach
-  exact ⟨L_hx, L_slow, h1, h0, fun dim hdim i side room k =>
-    hAll ⟨⟨dim, Nat.lt_succ_of_le hdim⟩, ⟨i, side, room, k⟩⟩⟩
+            ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap) :=
+  abstract_family_halfRadius_pullback_slow_jets
+    cbk.rooms cbk.template hsmoothShape hsmoothJet nativeSamplingUnitBall_compact
+    Q_quad dimMax R_row₂ C_ratio hR hC
 
 end CbkSlowJetsAggregation
 
