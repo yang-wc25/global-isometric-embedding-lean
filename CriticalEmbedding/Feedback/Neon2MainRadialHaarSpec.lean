@@ -140,11 +140,18 @@ section MeasureAndCoordHelpers
 differ in norm by at most `δ`. -/
 theorem prob_integral_sub_norm_le {X₁ X₂ Y : Type*}
     [MeasurableSpace X₁] [MeasurableSpace X₂]
-    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (ν₁ : Measure X₁) (ν₂ : Measure X₂) [IsProbabilityMeasure ν₁] [IsProbabilityMeasure ν₂]
     {f₁ : X₁ → Y} {f₂ : X₂ → Y} (hf1 : Integrable f₁ ν₁) (hf2 : Integrable f₂ ν₂)
     {δ : ℝ} (hBd : ∀ x₁ x₂, ‖f₁ x₁ - f₂ x₂‖ ≤ δ) :
     ‖(∫ x₁, f₁ x₁ ∂ν₁) - (∫ x₂, f₂ x₂ ∂ν₂)‖ ≤ δ := by
+  by_cases hY : CompleteSpace Y
+  swap
+  · obtain ⟨x₁⟩ := nonempty_of_isProbabilityMeasure ν₁
+    obtain ⟨x₂⟩ := nonempty_of_isProbabilityMeasure ν₂
+    rw [integral_of_not_completeSpace hY, integral_of_not_completeSpace hY, sub_zero, norm_zero]
+    exact (norm_nonneg _).trans (hBd x₁ x₂)
+  letI : CompleteSpace Y := hY
   have hEq1 : (∫ x₁, f₁ x₁ ∂ν₁) - (∫ x₂, f₂ x₂ ∂ν₂) =
       ∫ x₁, (f₁ x₁ - ∫ x₂, f₂ x₂ ∂ν₂) ∂ν₁ := by
     rw [integral_sub hf1 (integrable_const _), integral_const, probReal_univ, one_smul]
