@@ -304,16 +304,30 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     let U₀ : Weight := ⟨originalSiteLatticeWeight atoms₀ prim₀ (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
     let P₀ : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2),
       fun k => Finsupp.single (.inr k.val) 1⟩
-    let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
-        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀))), Fin 1 × Fin slots₀
-    let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
-        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁))), Fin 1 × Fin slots₁
-    let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
-    let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
-    let pick₀ := fun l : Fin U₀.weight.count => index₀ (room₀ l) ((Fintype.equivFin lay₀).symm l).1.2
-    let pick₁ := fun l : Fin P₀.weight.count => index₁ (room₁ l) ((Fintype.equivFin lay₁).symm l).1.2
-    let slot₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).2.2
-    let slot₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).2.2
+    let room₀ := fun l : Fin U₀.weight.count =>
+      ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+        (H := H₀) (owner := own₀) (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀))),
+        Fin 1 × Fin slots₀)).symm l).1.1
+    let room₁ := fun l : Fin P₀.weight.count =>
+      ((Fintype.equivFin (Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+        (H := H₁) (owner := own₁) (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁))),
+        Fin 1 × Fin slots₁)).symm l).1.1
+    let pick₀ := fun l : Fin U₀.weight.count =>
+      index₀ (room₀ l) ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+        (H := H₀) (owner := own₀) (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀))),
+        Fin 1 × Fin slots₀)).symm l).1.2
+    let pick₁ := fun l : Fin P₀.weight.count =>
+      index₁ (room₁ l) ((Fintype.equivFin (Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+        (H := H₁) (owner := own₁) (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁))),
+        Fin 1 × Fin slots₁)).symm l).1.2
+    let slot₀ := fun l : Fin U₀.weight.count =>
+      ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+        (H := H₀) (owner := own₀) (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀))),
+        Fin 1 × Fin slots₀)).symm l).2.2
+    let slot₁ := fun l : Fin P₀.weight.count =>
+      ((Fintype.equivFin (Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+        (H := H₁) (owner := own₁) (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁))),
+        Fin 1 × Fin slots₁)).symm l).2.2
     (∀ (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
        (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
        (hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val),
@@ -428,33 +442,40 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
           (∀ (m : Reg →₀ ℤ), m.support ⊆ pal_tr_0_B ∪ pal_tr_1_B → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
             Nonempty (MaterialGridCarrierSource (q := q) live_both j₀ dual basis rates budget J o m
               (c_cell o idx) r_cell (blockExponent stage + 2 * par.β) Δ))) := by
-  classical
-  intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀ lay₀ lay₁
+  intro d₀ d₁ index₀ index₁ packets₀ packets₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀
     room₀ room₁ pick₀ pick₁ slot₀ slot₁ hW2All
+  let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+    (H := H₀) (owner := own₀) (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀))),
+    Fin 1 × Fin slots₀
+  let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (ReachedGaussianPartition.chargedGridIndex
+    (H := H₁) (owner := own₁) (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i step₁))),
+    Fin 1 × Fin slots₁
   -- 1. Prove `0 < U₀.weight.count` and `0 < P₀.weight.count` from `Nonempty M`
   let x₀ : M := Classical.choice hMne
   have hPos₀ : 0 < U₀.weight.count := by
     obtain ⟨y₀, hy₀, _⟩ := E₀.covers x₀
     let i₀ : ↥E₀.labels := ⟨y₀, hy₀⟩
     obtain ⟨m₀, hm₀⟩ := physicalLatticeSites_closedBall_nonempty (R₀ i₀.val).center step₀ (hStepFit₀ i₀)
-    haveI : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
+    have hNeG : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
         (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i₀ step₀) :=
       ⟨(⟨0, hCntPos₀ i₀⟩, ⟨m₀, hm₀⟩)⟩
     have hCardPos : 0 < Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
-        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i₀ step₀) := Fintype.card_pos
-    haveI : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
-    exact Fintype.card_pos (α := lay₀)
+        (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i₀ step₀) :=
+      @Fintype.card_pos _ _ hNeG
+    have hNeL : Nonempty lay₀ := ⟨⟨⟨i₀, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₀⟩⟩⟩
+    exact @Fintype.card_pos lay₀ _ hNeL
   have hPos₁ : 0 < P₀.weight.count := by
     obtain ⟨y₁, hy₁, _⟩ := E₁.covers x₀
     let i₁ : ↥E₁.labels := ⟨y₁, hy₁⟩
     obtain ⟨m₁, hm₁⟩ := physicalLatticeSites_closedBall_nonempty (R₁ i₁.val).center step₁ (hStepFit₁ i₁)
-    haveI : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
+    have hNeG : Nonempty (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
         (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i₁ step₁) :=
       ⟨(⟨0, hCntPos₁ i₁⟩, ⟨m₁, hm₁⟩)⟩
     have hCardPos : 0 < Fintype.card (ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
-        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i₁ step₁) := Fintype.card_pos
-    haveI : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
-    exact Fintype.card_pos (α := lay₁)
+        (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ i₁ step₁) :=
+      @Fintype.card_pos _ _ hNeG
+    have hNeL : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
+    exact @Fintype.card_pos lay₁ _ hNeL
   -- 2. Construct dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)`
   have hRaw₀ :=
     ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₀) (owner := own₀)
@@ -462,7 +483,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
   dsimp only at hRaw₀
-  refine hRaw₀.elim fun rawCov₀ hRaw₀S => hRaw₀S.2.2.elim fun src₀ hRaw₀SS => ?_
+  apply Exists.elim hRaw₀
+  intro rawCov₀ hRaw₀S
+  apply Exists.elim hRaw₀S.2.2
+  intro src₀ hRaw₀SS
   have layoutRaw₀ := hRaw₀SS.1
   have smallBody₀ := hRaw₀SS.2.1
   have rows₀ := hRaw₀SS.2.2
@@ -472,7 +496,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
   dsimp only at hRaw₁
-  refine hRaw₁.elim fun rawCov₁ hRaw₁S => hRaw₁S.2.2.elim fun src₁ hRaw₁SS => ?_
+  apply Exists.elim hRaw₁
+  intro rawCov₁ hRaw₁S
+  apply Exists.elim hRaw₁S.2.2
+  intro src₁ hRaw₁SS
   have layoutRaw₁ := hRaw₁SS.1
   have smallBody₁ := hRaw₁SS.2.1
   have rows₁ := hRaw₁SS.2.2
@@ -500,7 +527,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   dsimp only at hEn₀
-  refine hEn₀.elim fun cover_en₀ hEn₀S => ?_
+  apply Exists.elim hEn₀
+  intro cover_en₀ hEn₀S
   have layout_en₀ := hEn₀S.1
   have hSmall_en₀ := hEn₀S.2.1
   have hSrc_en₀ := hEn₀S.2.2.1
@@ -517,7 +545,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   dsimp only at hEn₁
-  refine hEn₁.elim fun cover_en₁ hEn₁S => ?_
+  apply Exists.elim hEn₁
+  intro cover_en₁ hEn₁S
   have layout_en₁ := hEn₁S.1
   have hSmall_en₁ := hEn₁S.2.1
   have hSrc_en₁ := hEn₁S.2.2.1
