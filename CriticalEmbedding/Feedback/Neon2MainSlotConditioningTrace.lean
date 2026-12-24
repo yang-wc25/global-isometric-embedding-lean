@@ -41,13 +41,13 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Filter Module Manifold IsManifold MeasureTheory Metric Matrix
+open Set Function Filter Module Manifold IsManifold MeasureTheory Metric Matrix Bundle
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators Classical ContDiff Topology NNReal
 
@@ -232,7 +232,8 @@ theorem slotConditioning_of_originalRadialRoomTrace
   revert j_r θ_r hsep
   refine forall_of_equiv_apply labels fun j_p => ?_
   intro θ_r hsep
-  obtain ⟨read, _, _, hratio_whole, _⟩ := hfields j_p
+  rcases hfields j_p with ⟨read, hfields_j⟩
+  have hratio_whole := hfields_j.2.2.1
   let draw := read.symm θ_r
   let key_ang := nativeRadialAngularKey _ draw
   let α : ℝ := 1 + P_old.samplingRadius * ((nativeRadialSourceSplit _ draw.val).2 + 1 / 2)
@@ -267,9 +268,14 @@ theorem slotConditioning_of_originalRadialRoomTrace
   let stem := (fz.mark, fz.action)
   let jet := frozen_mean_jet R.normal stem
   let offset := fun z => cell.sectionPoint (jet z)
-  obtain ⟨_, _, hscale_r, _, op_g, sm_g, _⟩ := T.paid fz.center
+  have hTpaid := T.paid fz.center
+  have hscale_r := hTpaid.2.2.1
+  have op_g := hTpaid.2.2.2.2.1
+  have sm_g := hTpaid.2.2.2.2.2.1
   have hscale_paid := hscale_le.trans ((half_le_self hr.le).trans hscale_r)
-  obtain ⟨hrad, hdom, hprice⟩ := hbox
+  have hrad := hbox.1
+  have hdom := hbox.2.1
+  have hprice := hbox.2.2
   have hyc : y ∈ Metric.ball y (paid.radius j_p) := Metric.mem_ball_self hrad
   let G_ang := frozen_purchased_angular_field (N := R.normal) (hy := hdom hyc)
     (metric := met) (basis := eb) (source := src) (cell := cell) (stem := stem)
@@ -282,7 +288,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hinside_cell : ∀ z ∈ P_old.window, ∀ t : bodies fz.haarSheet cell.d,
       (z, offset z + P_old.samplingRadius • t.val) ∈ G_ang.guard := by
     intro z hz t
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, hfiber⟩ := (hprice z (hinto hz)).1
+    have hfiber := (hprice z (hinto hz)).1.2.2.2.2.2.2.2.2.2.2.2.2.2
     exact ⟨hdom (hinto hz), (hfiber P_old.samplingRadius P_old.radius_pos hscale_paid).1 t.property⟩
   have hpaid_at := fz.haar_gaussian_field_with_pair_at_scale (registry := book) (N := R.normal)
     (registeredStressCoordinateMetric_positive n) R.tensor_eq
