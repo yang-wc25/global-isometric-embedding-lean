@@ -11,7 +11,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency true
-set_option maxHeartbeats 250000
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
@@ -116,50 +116,47 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
   {eb:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart:«ι»→M} {r:ℝ}
   {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
 
-local notation "originalMomentMarks" i:arg =>
-  nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
-    B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)
+private abbrev canonicalMarks
+    (basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n))
+    («D» : NativeInventory 𝓘(ℝ, CriticalEmbedding.E n) M n pos)
+    {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
+    (m : MasterChoices n) (ρ sf : OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (d ds : RetainedSite n («D».beforePulse + 1) → M → ℝ) (ε δ : ℝ)
+    (C : Matrix (Fin (count n)) (Fin (colors n)) ℝ)
+    (code : Fin ((«D».beforePulse + 1) * colors n) → ℝ)
+    {f : M → ReferenceAmbient n}
+    (weight : Fin 4 → M → ℝ) (weak : Fin 4 → M → ReferenceAmbient n)
+    (fields : ReferencePulseFields (f := f) weight weak)
+    (B : M × ℝ → FourColumnFamily n (ReferenceAmbient n))
+    (q : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+    {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
+    (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ, CriticalEmbedding.E n) ∞ (CriticalEmbedding.E n)
+      (TangentSpace 𝓘(ℝ, CriticalEmbedding.E n) : M → Type _))
+    {«ι» : Type*} [Fintype «ι»] (atlas : BufferedScalarAtlas «ι» n M)
+    (chart : «ι» → M) (i : «ι») : Type _ :=
+  nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+    B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)
+
+local notation "cMarks" =>
+  canonicalMarks basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight weak fields B q j₀ g atlas chart
 
 variable {canonicalBook:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g)
     (spray:=spray) (fields:=fields) j₀ basis₀ chart met eb
     (fun _ _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ _ k=>nativeSamplingUnitBall k) r}
   {bank:canonicalBook.Anchors δ₁ δpos δsmall}
 
-private theorem inspect_z_types
-    {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
-    (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
-    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
-      site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
-    (E₀:ReachedGaussianPartition (H := fun i => originalMomentMarks i)
-      (law := constRadialLaw (fun i => originalMomentMarks i))
-      (body := constRadialBody (fun i => originalMomentMarks i)) R)
-    (order p:ℕ) (scalar:ℝ) (i:↥E₀.labels)
-    (pt:(E₀.equation (H := fun i => originalMomentMarks i)
-      (law := constRadialLaw (fun i => originalMomentMarks i))
-      (body := constRadialBody (fun i => originalMomentMarks i)) R i).domain) (k:Fin (p+1)) : True := by
-  let intFn := (E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i
-  have htrace : True := by
-    clear * - pt intFn
-    set_option pp.proofs false in
-    set_option pp.explicit true in
-    set_option pp.notation false in
-    trace_state
-    trivial
-  let _testEta := intFn ⟨pt.1, pt.2⟩
-  trivial
-
 theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estimate
     {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
     (inventory:bank.RadialAngularInventory degree observer coord angleCost)
     {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
-    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
-      site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
-    (E₀:ReachedGaussianPartition (H := fun i => originalMomentMarks i)
-      (law := constRadialLaw (fun i => originalMomentMarks i))
-      (body := constRadialBody (fun i => originalMomentMarks i)) R) (order p J slots:ℕ) (fit:p≤J) (scalar:ℝ)
+    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=cMarks (own xm))
+      site (own xm) j₀ met (constRadialLaw cMarks (own xm))
+      (constRadialBody cMarks (own xm)) (r*h^par.β) xm}
+    (E₀:ReachedGaussianPartition (H := cMarks)
+      (law := constRadialLaw cMarks)
+      (body := constRadialBody cMarks) R) (order p J slots:ℕ) (fit:p≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
@@ -232,12 +229,12 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
     (inventory:bank.RadialAngularInventory degree observer coord angleCost)
     {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
     (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
-    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
-      site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
-    (E₀:ReachedGaussianPartition (H := fun i => originalMomentMarks i)
-      (law := constRadialLaw (fun i => originalMomentMarks i))
-      (body := constRadialBody (fun i => originalMomentMarks i)) R) (order p J slots:ℕ) (shape:observer stage+p+5≤J) (scalar:ℝ)
+    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=cMarks (own xm))
+      site (own xm) j₀ met (constRadialLaw cMarks (own xm))
+      (constRadialBody cMarks (own xm)) (r*h^par.β) xm}
+    (E₀:ReachedGaussianPartition (H := cMarks)
+      (law := constRadialLaw cMarks)
+      (body := constRadialBody cMarks) R) (order p J slots:ℕ) (shape:observer stage+p+5≤J) (scalar:ℝ)
     (rate value mass:ℝ) (positive:0<rate) (εobs:ℝ) (fees:ℕ→ℝ×ℝ)
     (counted:∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (bank.Label o true))
     (trace:∀xm:M,OriginalRadialRoomTrace (δ₁:=δ₁) bank (R xm))
