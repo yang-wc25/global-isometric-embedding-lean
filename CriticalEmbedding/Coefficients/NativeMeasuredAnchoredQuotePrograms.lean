@@ -138,6 +138,10 @@ variable (J : ℕ) (charge fund cap τ : ℝ)
 private local instance normalComplete (x : M) : CompleteSpace (normalSpace (I := 𝓘(ℝ, CriticalEmbedding.E n)) f x) :=
   FiniteDimensional.complete ℝ _
 
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
 variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n)))
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
   (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
@@ -263,7 +267,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_weak_material_quotes_all_stage
     (floor:book.TestedHaarFloor δ₁ 3 (r^2) physical) (coord:anchors.CoordinateMargin physical γ) :
     ∃ scalar>0,anchors.WeakMaterialQuoteFamily tol physical γ scalar := by
   classical
-  obtain ⟨readers,M₀,hM,value,_,orders,λ,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
+  obtain ⟨readers,M₀,hM,value,_,orders,«λ»,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
   obtain ⟨K₀,hK₀,zero⟩:=readers 0
   obtain ⟨K₁,hK₁,one⟩:=readers 1
   obtain ⟨price,hp,jet₁⟩:=orders 1
@@ -305,7 +309,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_weak_material_quotes_all_stage
     (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)) 1)
   have enoughSlow:1≤slow:=(le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨unit,law⟩:=pay 0 m₁ (fun _=>slow) (fun _=>enoughSlow)
-  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,λ,amp,jointFee,angularCap,unit,
+  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,«λ»,amp,jointFee,angularCap,unit,
     ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hλ,hamp,hjoint,hcap⟩,hγ,weak,floor,coord,value,jet₁,
     zero δ₁ le_rfl,one δ₁ le_rfl,reader (δ₁/2) (half_le_self δpos.le),?_,enough,margin,
     jets,gaussian,joint,angles,law⟩,rfl⟩
@@ -388,7 +392,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_quotes
     (floor:book.TestedAngularHaarFloor δ₁ 3 (r^2) physical) (coord:anchors.CoordinateMargin physical γ) :
     ∃ scalar>0,anchors.FixedMomentQuoteFamily tol physical γ scalar := by
   classical
-  obtain ⟨readers,_,_,_,_,_,λ,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
+  obtain ⟨readers,_,_,_,_,_,«λ»,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
   obtain ⟨M₀,hM,zeroAll⟩:=uniform 0
   have value:=book.whole_price_at_original_radius (zeroAll r ⟨hr.le,le_rfl⟩)
   have first:=book.tested_floor_at_original_radius hr floor
@@ -435,7 +439,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_quotes
     (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)) 1)
   have enoughSlow:1≤slow:=(le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨unit,law⟩:=pay 0 m₁ (fun _=>slow) (fun _=>enoughSlow)
-  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,λ,amp,jointFee,angularCap,unit,
+  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,«λ»,amp,jointFee,angularCap,unit,
     ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hλ,hamp,hjoint,hcap⟩,hγ,weak,first,coord,value,jet₁,
     zero δ₁ le_rfl,one δ₁ le_rfl,reader (δ₁/2) (half_le_self δpos.le),?_,enough,margin,
     jets,gaussian,joint,angles,law⟩,rfl,floor,fun a ha=>⟨zeroAll a ha,oneAll a ha,highAll a ha⟩⟩
@@ -492,7 +496,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.initial_entries
   refine ⟨Λ,hΛ,min entry cap,lt_min ep cp,(min_le_left _ _).trans e1,
     fun h w hp used wp wo=>(capAt h w hp (used.trans (min_le_right _ _)) wp wo).2.2,?_⟩
   have narrowed:rooms.InitialFlightAt (g:=g) J r₁ r₂ f₁ f₂ quote.K r quote.η (1+b) (min entry cap):=by
-    intro κ fee motion blocks centers width small F μ state standard exponent used
+    intro blocks centers width small F μ state standard exponent used
     exact flight blocks centers width small F μ state standard exponent (used.trans (min_le_left _ _))
   exact InitialAffineFlightPrices.on_first_band (rooms:=rooms) m₀ J (by dsimp only [J]; omega) L₀ a₀ bill low 1
     (tol+quote.Kfast) (tol+quote.Kfast) quote.K r quote.η (1+b) r₁ r₂ f₁ f₂ Λ (min entry cap) pay
@@ -578,9 +582,9 @@ at the tolerance sent to the terminal installation. -/
 def OriginalGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -633,9 +637,9 @@ theorem FiniteGaussianChartRooms.original_gaussian_sampling_entrance
 def OriginalWeakGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -647,9 +651,9 @@ def OriginalWeakGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
 def OriginalAllStageQuotedGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -681,9 +685,9 @@ theorem OriginalWeakGaussianSamplingAt.with_all_stage_material_quotes
 def OriginalQuotedGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -754,7 +758,7 @@ theorem FiniteGaussianChartRooms.original_weak_gaussian_sampling_entrance
   obtain ⟨δ₁,hδ,small,A,paid⟩:=
     book.original_prepaid_gaussian_bounds hr charts href imm old regular order rawRadius κ jets
       total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨M₀,hM₀,_,_,_,«λ»,hλ,amplitude,_,gaussian,_⟩:=paid.2
   obtain ⟨physical,hphys,first⟩:=book.tested_haar_floor_of_gaussian positive haar compact mass
     small hr hλ (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
@@ -770,9 +774,9 @@ theorem FiniteGaussianChartRooms.original_weak_gaussian_sampling_entrance
 def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -784,9 +788,9 @@ def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
 def OriginalQuadraticFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -825,7 +829,7 @@ theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
   obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
     book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
       total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨M₀,hM₀,_,_,_,«λ»,hλ,amplitude,_,gaussian,_⟩:=paid.2
   obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
     small hr hλ (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
@@ -1028,7 +1032,9 @@ theorem PreferredMeasuredGaussianProgram.first_quartic_gaussian_purchase
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   exact FiniteGaussianChartRooms.original_quartic_gaussian_purchase
@@ -1094,7 +1100,9 @@ theorem PreferredMeasuredGaussianProgram.first_quoted_gaussian_purchase
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   obtain ⟨r,hr,tol,ht,fit,sampling,elected⟩ := FiniteGaussianChartRooms.original_weak_quartic_gaussian_purchase
@@ -1162,7 +1170,9 @@ theorem PreferredMeasuredGaussianProgram.first_all_stage_quoted_gaussian_purchas
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   obtain ⟨r,hr,tol,ht,fit,sampling,elected⟩ := FiniteGaussianChartRooms.original_weak_quartic_gaussian_purchase
@@ -1244,7 +1254,9 @@ theorem PreferredMeasuredGaussianProgram.first_fixed_moment_gaussian_purchase
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   obtain ⟨r,hr,tol,ht,fit,sampling⟩:=FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
