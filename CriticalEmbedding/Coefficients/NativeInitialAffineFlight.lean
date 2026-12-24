@@ -239,7 +239,7 @@ theorem FundedPolarChartCover.initial_affine_flight_purchase
   have framePos:0<frameEntry:=(firstRelativeFrameEntry_spec n (criticalDim n) L₀ a₀ Λ b hα bPos).1
   refine ⟨r₁,r₁pos,r₂,r₂pos,f₁,f₁pos,f₂,f₂pos,Λ,nonneg,min collar frameEntry,
     lt_min collarPos framePos,(min_le_left _ _).trans collarOne,min_le_right _ _,?_,fields⟩
-  intro κ fee motion blocks centers width small F₀ μ state standard exponent used
+  intro blocks centers width small F₀ μ state standard exponent used
   exact across blocks centers width small F₀ μ state standard exponent (used.trans (min_le_left _ _))
 
 
@@ -413,7 +413,7 @@ theorem InitialAffineFlightPrices.on_first_band
       (le_add_of_nonneg_right (abs_nonneg _))
   have unit:u≤1:=uβ.trans βone
   have dsmall:d≤limit:=calc
-    d=(d/u)*u:=by field_simp [upos.ne']
+    d=(d/u)*u:=(div_mul_cancel₀ d upos.ne').symm
     _≤d/u:=mul_le_of_le_one_right (div_nonneg hd.le upos.le) unit
     _≤_:=le_mul_of_one_le_left (div_nonneg hd.le upos.le) first
     _≤motion:=rowCost
