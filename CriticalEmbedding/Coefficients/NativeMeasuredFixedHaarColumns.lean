@@ -1,14 +1,16 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredNormalCover
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarField
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
 
-/-! Modular slice `NativeMeasuredFixedHaarColumns` extracted from `NativeMeasuredSmoothedShape.lean`. -/
+/-! Fixed Haar estimates in `NativeMeasuredFixedHaarColumns`. -/
 
 noncomputable section
 
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
@@ -40,16 +42,36 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 open CategoryTheory MeasureTheory NativeStress
 open scoped Manifold MeasureTheory
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies
   Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+section HessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
+end HessianSpaces
+attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -158,7 +180,7 @@ local notation "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (
 local notation "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇ place.smooth hh place.immersive place.door rooms names seeds width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors a (pull i) (w).point
 local notation "Fout" =>
   terminalInstalledMap
-    (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+    (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
       (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -176,16 +198,16 @@ local notation "Fout" =>
             doors bCount)
           pulseWidth x)))
     (Hdebit ε ratios rp rt strength)
-    (fun x => terminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    (fun x => fundedTerminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)))
-    (fun i x => terminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    (fun i x => fundedTerminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)) i)
     (nativeFundedMaterials (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw rawSmooth ε ψ
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -203,11 +225,11 @@ local notation "Fout" =>
               doors bCount)
             pulseWidth x)))
       (fun x => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-        (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+        (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
           width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
-      (paidHistoryStrength «D» χ strength (fun x =>
+      (fun i : Fin (bCount + 1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+      (fundedHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
           (referenceGraph u physicalHeight s)
@@ -229,10 +251,10 @@ local notation "Fout" =>
       (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width
       (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) (bCount + 1))
     terminalWidth αt strength
-local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
-  (carriedTerminalWindow
+local notation "funded" i:arg y:arg start:arg => jetWithNativeTangentLift
+  (receiptCarriedWindow
     (terminalFourierChartData
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -241,23 +263,23 @@ local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
             (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+              place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
             (realize_carries innerData
               (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
               (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
               (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
+                place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
               doors bCount)
             pulseWidth x)))
       (pull i))
     (terminalDebitChartData (Hdebit ε ratios rp rt strength) (pull i))
     (fun y₀ => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors ((pull i) y₀)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ (pull i))
-    (fun j => paidHistoryStrength «D» χ strength (fun x =>
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) k) j ∘ (pull i))
+    (fun j => fundedHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
         (referenceGraph u physicalHeight s)
@@ -314,7 +336,7 @@ local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
 local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
 local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f := f) b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) c tensor g k
 local notation "nominalShape" b₀:arg c:arg =>
   nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
@@ -324,7 +346,7 @@ local notation "nominalJet" b₀:arg c:arg =>
     (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*Recipe.pulsePhase innerData x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -369,408 +391,19 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
   (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
   (basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)) (met : Vg ≃L[ℝ] StrongDual ℝ Vg) (eb : Basis (Fin n) ℝ (CriticalEmbedding.E n))
   (chart : «ι»→M) (i : «ι»)
-variable (law : (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+variable (law : (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
-  (support : (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  (support : (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
   {Fₙ : M → CriticalEmbedding.E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {scaleₙ : ℝ}
   (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
 local notation "pencilShellAt" idx:arg =>
-  nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
 local notation "pencilShell" => pencilShellAt i
 
-/-- One selected normal box yields the same Haar law and full physical
-column throughout its material ball. A sign bound for a stress changes
-neither the cell nor the angular radius used in the integral. -/
-theorem ActualNormalBox.haar_column_with_field
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(law l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (support l k)) (mass : ∀ l k,0<law l k (support l k))
-    (r sg : ℝ) (y : Model) (v : Vg) (rad : ℝ)
-    (box : ActualNormalBox (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray)
-      j₀ basis₀ met eb chart i law support r sg N y v rad) :
-    0<rad ∧ ∃ l : pencilShell,∃ k : ℕ,∃ mark : Model→support l k→MeanAngularMark n,
-      let ν := compactMaterialHaar (support l k) (law l k)
-      0<ν univ ∧ Nonempty (MaterialHaarField N eb k (support l k) (Metric.ball y rad) r mark) ∧ ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
-      ∀ z∈Metric.ball y rad,
-        Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-        ∀ w∈Metric.ball v rad, (∀ t,0<sg*N.primaryIntegrand z (mark z t) w) ∧
-          0<sg*N.primaryColumn z ν (mark z) w := by
-  classical
-  let Shell := pencilShell
-  subst j₀
-  obtain ⟨w,R,wR,reserve⟩ := box
-  obtain ⟨margin,T,hT,x,pivot,source,cell,atStress,sign,hr,hscale,constant,
-    op,sm,hrad,dom,price⟩ := reserve
-  let l : Shell := ⟨x.val.1,R.subset x.property.1⟩
-  let Bdy := support l cell.d
-  let ν := compactMaterialHaar Bdy (law l cell.d)
-  letI : (law l cell.d).IsAddHaarMeasure := isHaar l cell.d
-  letI : CompactSpace Bdy := isCompact_iff_compactSpace.mp (compact l cell.d)
-  letI : IsFiniteMeasure ν := (compactMaterialHaar_spec Bdy (law l cell.d) (compact l cell.d)).1
-  let stem := (w,T)
-  let jet := frozen_mean_jet N stem
-  let offset := fun z => cell.sectionPoint (jet z)
-  let markPoint := fun (z : Model) (t : Bdy) => (jet z,offset z+r • t.val)
-  let ξ := fun z (t : Bdy) => source.chart (1,cell.angle (markPoint z t))
-  let geom := EuclideanSpace.equiv (Fin n) ℝ
-  let damp := fun z (t : Bdy) => markHessianForm (cell.hessian (markPoint z t)) geom Complex.imCLM
-  let mark := fun z (t : Bdy) => N.complexColumnMark z (ξ z t) (cell.right (markPoint z t) 0)
-    (cell.right (markPoint z t) 1) (1*nativeGaussianMass (damp z t)*1)
-  have one (z : Model) (hz : z∈Metric.ball y rad) :
-      Integrable (fun t : Bdy => N.primaryIntegrand z (mark z t)) ν ∧ 0<ν univ ∧
-      ∀ w'∈Metric.ball v rad,(∀ t : Bdy,0<sg*N.primaryIntegrand z (mark z t) w') ∧
-        0<sg*N.primaryColumn z ν (mark z) w' := by
-    obtain ⟨works,read⟩ := price z hz
-    let co := (stdOrthonormalBasis ℝ (N.row z).ker).repr.toContinuousLinearEquiv
-    obtain ⟨int,mass',col⟩ := purchased_angular_column (N:=N) (hy:=dom hz)
-      (metric:=met) (basis:=eb) (source:=source) (cell:=cell) (stem:=stem)
-      (opened:=op) (smooth:=sm) (works:=works) metricPos (compact l cell.d)
-      (mass l cell.d) geom co r hr hscale 1 zero_lt_one (fun _ => 1) continuous_const (fun _ => zero_lt_one)
-    refine ⟨int,mass',?_⟩
-    intro w' hw'
-    exact col sg w' (fun t => hr.trans (read w' hw' r hr.le le_rfl t.val t.property))
-  have yc : y∈Metric.ball y rad := Metric.mem_ball_self hrad
-  let O := Metric.ball y rad
-  let G := frozen_purchased_angular_field (N:=N) (hy:=dom yc) (metric:=met) (basis:=eb)
-    (source:=source) (cell:=cell) (stem:=stem) (opened:=op) (smooth:=sm) (works:=(price y yc).1) metricPos
-  let Z := NativeMarkSource 96 cell.d
-  let site : Z × Model → Model × Z := fun p => (p.2,offset p.2+r • p.1)
-  let W := Prod.snd ⁻¹' O ∩ site ⁻¹' G.guard
-  have offsetSmooth : ContDiffOn ℝ ∞ offset O := by
-    intro z hz
-    exact ((price z hz).1.2.1.comp z
-      ((frozen_mean_jet_smooth N stem).contDiffAt (N.openDomain.mem_nhds (dom hz)))).contDiffWithinAt
-  have reg : ContDiffOn ℝ ∞ site (Prod.snd ⁻¹' O) :=
-    contDiffOn_snd.prodMk ((offsetSmooth.comp contDiffOn_snd (fun _ h => h)).add (contDiffOn_fst.const_smul r))
-  have openD : IsOpen (Prod.snd ⁻¹' O : Set (Z×Model)) := Metric.isOpen_ball.preimage continuous_snd
-  have openW : IsOpen W := reg.continuousOn.isOpen_inter_preimage openD G.isOpen_guard
-  have mj := G.unitColumn_smooth.comp (reg.mono (show W⊆Prod.snd ⁻¹' O from inter_subset_left))
-    (show MapsTo site W G.guard from fun _ h => h.2)
-  have joint (z : Model) (hz : z∈O) (t : Bdy) : (t.val,z)∈W := by
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := (price z hz).1
-    exact ⟨hz,dom hz,(fiber r hr hscale).1 t.property⟩
-  let shader : MaterialHaarField N eb cell.d Bdy O r mark :=
-    { anchor:=(y,offset y), frequency:=fun p => source.chart (1,cell.angle (frozen_mean_point (N:=N) cell stem p)),
-      angular:=G, offset:=offset, offsetSmooth:=offsetSmooth, inside:=fun z hz t => (joint z hz t).2,
-      realizes:=by
-        intro z hz t
-        change N.complexColumnMark z (ξ z t) _ _ (1*nativeGaussianMass (damp z t)*1)=
-          N.complexColumnMark z (ξ z t) _ _ (nativeGaussianMass (damp z t))
-        simp only [one_mul,mul_one] }
-  refine ⟨hrad,l,cell.d,mark,(one y yc).2.1,⟨shader⟩,?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩
-  apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball
-    (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr
-  intro z hz
-  apply integral_congr_ae
-  exact ae_of_all _ fun t => by
-    have same := G.unitColumn_same (site (t.val,z)) 1 1
-    simpa only [one_mul,one_smul] using same
-
-section FixedHaarColumns
-
-variable {rr:ℝ}
-variable (laws : (t:«ι»)→(nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart t) j₀ g (originalCutoffBody atlas chart t))→∀ k,Measure (NativeMarkSource 96 k))
-  (bodies : (t:«ι»)→(nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart t) j₀ g (originalCutoffBody atlas chart t))→∀ k,Set (NativeMarkSource 96 k))
-  (registry : OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g)
-    (fields:=fields) (spray:=spray) j₀ basis₀ chart met eb laws bodies rr)
-  {side:Bool} (addr:registry.Address i side)
-
-variable {j₀ basis₀ met eb chart i N laws bodies registry}
-
-local notation "issued" => registry.template i side addr.room
-local notation "birth" => issued.source addr.center.val
-local notation "tile" => issued.cell addr.center
-local notation "baseₗ" => (⟨addr.center.val.val.1,addr.room.val.subset addr.center.val.property.1⟩:
-  pencilShellAt i)
-local notation "rawStem" => (addr.mark,addr.action)
-
-
-def OriginalTerminalTemplates.Address.haarSheet : pencilShellAt i := baseₗ
-
-def OriginalTerminalTemplates.Address.haarArity : ℕ := tile.d
-
-theorem OriginalTerminalTemplates.Address.actualNormalBox (y:Model) (v:Vg) (d₁:ℝ)
-    (box:addr.Box registry N y v d₁) :
-    ActualNormalBox (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray)
-      j₀ basis₀ met eb chart i (laws i) (bodies i) rr (if side then 1 else -1) N y v d₁ := by
-  obtain ⟨_,_,scale,fee,openCell,smoothCell,_⟩ := issued.paid addr.center
-  exact ⟨addr.mark,addr.room.val,addr.inCore,registry.margin i side addr.room,addr.action,
-    addr.orthogonal,addr.center.val,issued.covector addr.center.val,birth,tile,
-    issued.source_stress addr.center.val,issued.source_sign addr.center.val,
-    issued.positive,scale,fee,openCell,smoothCell,box⟩
-
-/-- The angular mark is determined on the whole model by the early indexed
-source and cell and the actual material stem. Its translated angular argument
-uses the unchanged row and full derivative of the reached chart. -/
-def OriginalTerminalTemplates.Address.haarMark (z:Model) (t:bodies i baseₗ tile.d) : MeanAngularMark n :=
-  let jet := frozen_mean_jet N rawStem z
-  let node := (jet,tile.sectionPoint jet+rr • t.val)
-  let angle := birth.chart (1,tile.angle node)
-  let damp := markHessianForm (tile.hessian node) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
-  N.complexColumnMark z angle (tile.right node 0) (tile.right node 1) (1*nativeGaussianMass damp*1)
-
-/-- Vary only the angular dilation inside the same selected cell. The
-sheet, source measure, section and full material jet remain fixed. -/
-def OriginalTerminalTemplates.Address.haarMarkAtScale (scale:ℝ) (z:Model)
-    (t:bodies i baseₗ tile.d) : MeanAngularMark n :=
-  let jet := frozen_mean_jet N rawStem z
-  let node := (jet,tile.sectionPoint jet+scale • t.val)
-  let angle := birth.chart (1,tile.angle node)
-  let damp := markHessianForm (tile.hessian node) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM
-  N.complexColumnMark z angle (tile.right node 0) (tile.right node 1) (1*nativeGaussianMass damp*1)
-
-def OriginalTerminalTemplates.Address.sheetRatioAtShift (z:Model)
-    (shift:NativeMarkSource 96 tile.d) : ℝ :=
-  let w:=frozen_mean_jet N rawStem z
-  let p:=(w,tile.sectionPoint w+shift)
-  nativePhysicalRatio j₀ met eb (N.row z) (fderiv ℝ N.row z)
-    (birth.chart (1,tile.angle p)) (tile.right p) (tile.left p) (tile.hessian p)
-
-def OriginalTerminalTemplates.Address.physicalPairAtShift (z:Model)
-    (shift:NativeMarkSource 96 tile.d) :=
-  let w:=frozen_mean_jet N rawStem z
-  let p:=(w,tile.sectionPoint w+shift)
-  (nativePhysicalPair j₀ met eb (N.row z) (fderiv ℝ N.row z)
-    (birth.chart (1,tile.angle p)) (tile.right p) (tile.left p),tile.hessian p)
-
-theorem OriginalTerminalTemplates.Address.haar_gaussian_field_with_pair_at_scale
-    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) (amp:ℝ) (positiveAmp:0<amp) (within:amp≤rr) :
-    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
-    let mark := OriginalTerminalTemplates.Address.haarMarkAtScale (registry:=registry) (addr:=addr) (N:=N) amp
-    0<ν univ ∧ (∃ field:MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) amp mark,
-      (∀ z:Model,N.metric z=met → ∀ shift:NativeMarkSource 96 tile.d,
-        field.gaussianParameters z shift=
-          jointPhysicalGaussianRaw j₀ met eb birth tile (shift,frozen_mean_host N rawStem z)) ∧
-      (∀ z:Model,N.metric z=met → ∀shift:NativeMarkSource 96 tile.d,
-        field.ratioAtShift z shift=addr.sheetRatioAtShift (registry:=registry) (N:=N) z shift) ∧
-      ∀ z:Model,N.metric z=met → ∀shift:NativeMarkSource 96 tile.d,
-        field.physicalPairAtShift z shift=addr.physicalPairAtShift (registry:=registry) (N:=N) z shift) ∧
-    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
-    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
-        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
-  classical
-  subst j₀
-  intro ν₀ mark₀
-  let source := issued.source addr.center.val
-  let cell := issued.cell addr.center
-  let l : pencilShellAt i := baseₗ
-  let r := amp
-  let sg : ℝ := if side then 1 else -1
-  let w := addr.mark
-  let T := addr.action
-  let law := laws i
-  let support := bodies i
-  have hr := positiveAmp
-  obtain ⟨_,_,paidScale,_,op,sm,_⟩ := issued.paid addr.center
-  have hscale:=within.trans paidScale
-  obtain ⟨hrad,dom,price⟩ := box
-  let Bdy := support l cell.d
-  let ν := compactMaterialHaar Bdy (law l cell.d)
-  letI : (law l cell.d).IsAddHaarMeasure := isHaar l cell.d
-  letI : CompactSpace Bdy := isCompact_iff_compactSpace.mp (compact l cell.d)
-  letI : IsFiniteMeasure ν := (compactMaterialHaar_spec Bdy (law l cell.d) (compact l cell.d)).1
-  let stem := (w,T)
-  let jet := frozen_mean_jet N stem
-  let offset := fun z => cell.sectionPoint (jet z)
-  let markPoint := fun (z : Model) (t : Bdy) => (jet z,offset z+r • t.val)
-  let ξ := fun z (t : Bdy) => source.chart (1,cell.angle (markPoint z t))
-  let geom := EuclideanSpace.equiv (Fin n) ℝ
-  let damp := fun z (t : Bdy) => markHessianForm (cell.hessian (markPoint z t)) geom Complex.imCLM
-  let mark := fun z (t : Bdy) => N.complexColumnMark z (ξ z t) (cell.right (markPoint z t) 0)
-    (cell.right (markPoint z t) 1) (1*nativeGaussianMass (damp z t)*1)
-  have one (z : Model) (hz : z∈Metric.ball y rad) :
-      Integrable (fun t : Bdy => N.primaryIntegrand z (mark z t)) ν ∧ 0<ν univ ∧
-      ∀ w'∈Metric.ball v rad,(∀ t : Bdy,0<sg*N.primaryIntegrand z (mark z t) w') ∧
-        0<sg*N.primaryColumn z ν (mark z) w' := by
-    obtain ⟨works,read⟩ := price z hz
-    let co := (stdOrthonormalBasis ℝ (N.row z).ker).repr.toContinuousLinearEquiv
-    obtain ⟨int,mass',col⟩ := purchased_angular_column (N:=N) (hy:=dom hz)
-      (metric:=met) (basis:=eb) (source:=source) (cell:=cell) (stem:=stem)
-      (opened:=op) (smooth:=sm) (works:=works) metricPos (compact l cell.d)
-      (mass l cell.d) geom co r hr hscale 1 zero_lt_one (fun _ => 1) continuous_const (fun _ => zero_lt_one)
-    refine ⟨int,mass',?_⟩
-    intro w' hw'
-    exact col sg w' (fun t => issued.positive.trans (read w' hw' r hr.le within t.val t.property))
-  have yc : y∈Metric.ball y rad := Metric.mem_ball_self hrad
-  let O := Metric.ball y rad
-  let G := frozen_purchased_angular_field (N:=N) (hy:=dom yc) (metric:=met) (basis:=eb)
-    (source:=source) (cell:=cell) (stem:=stem) (opened:=op) (smooth:=sm) (works:=(price y yc).1) metricPos
-  let Z := NativeMarkSource 96 cell.d
-  let site : Z × Model → Model × Z := fun p => (p.2,offset p.2+r • p.1)
-  let W := Prod.snd ⁻¹' O ∩ site ⁻¹' G.guard
-  have offsetSmooth : ContDiffOn ℝ ∞ offset O := by
-    intro z hz
-    exact ((price z hz).1.2.1.comp z
-      ((frozen_mean_jet_smooth N stem).contDiffAt (N.openDomain.mem_nhds (dom hz)))).contDiffWithinAt
-  have reg : ContDiffOn ℝ ∞ site (Prod.snd ⁻¹' O) :=
-    contDiffOn_snd.prodMk ((offsetSmooth.comp contDiffOn_snd (fun _ h => h)).add (contDiffOn_fst.const_smul r))
-  have openD : IsOpen (Prod.snd ⁻¹' O : Set (Z×Model)) := Metric.isOpen_ball.preimage continuous_snd
-  have openW : IsOpen W := reg.continuousOn.isOpen_inter_preimage openD G.isOpen_guard
-  have mj := G.unitColumn_smooth.comp (reg.mono (show W⊆Prod.snd ⁻¹' O from inter_subset_left))
-    (show MapsTo site W G.guard from fun _ h => h.2)
-  have joint (z : Model) (hz : z∈O) (t : Bdy) : (t.val,z)∈W := by
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,fiber⟩ := (price z hz).1
-    exact ⟨hz,dom hz,(fiber r hr hscale).1 t.property⟩
-  let shader : MaterialHaarField N eb cell.d Bdy O r mark :=
-    { anchor:=(y,offset y), frequency:=fun p => source.chart (1,cell.angle (frozen_mean_point (N:=N) cell stem p)),
-      angular:=G, offset:=offset, offsetSmooth:=offsetSmooth, inside:=fun z hz t => (joint z hz t).2,
-      realizes:=by
-        intro z hz t
-        change N.complexColumnMark z (ξ z t) _ _ (1*nativeGaussianMass (damp z t)*1)=
-          N.complexColumnMark z (ξ z t) _ _ (nativeGaussianMass (damp z t))
-        simp only [one_mul,mul_one] }
-  have reads (z:Model) (hm:N.metric z=met) (shift:NativeMarkSource 96 tile.d) :
-      shader.gaussianParameters z shift=
-        jointPhysicalGaussianRaw N.stress met eb birth tile (shift,frozen_mean_host N rawStem z) := by
-    simpa only [one_smul] using
-      (jointPhysicalGaussianRaw_at_chart N.stress met eb birth tile N z rawStem 1 shift rfl hm).symm
-  have ratios (z:Model) (hm:N.metric z=met) (shift:NativeMarkSource 96 tile.d) :
-      shader.ratioAtShift z shift=addr.sheetRatioAtShift (registry:=registry) (N:=N) z shift := by
-    unfold MaterialHaarField.ratioAtShift OriginalTerminalTemplates.Address.sheetRatioAtShift
-    dsimp only
-    rw [hm] <;> rfl
-  have pairs (z:Model) (hm:N.metric z=met) (shift:NativeMarkSource 96 tile.d) :
-      shader.physicalPairAtShift z shift=addr.physicalPairAtShift (registry:=registry) (N:=N) z shift := by
-    unfold MaterialHaarField.physicalPairAtShift OriginalTerminalTemplates.Address.physicalPairAtShift
-    dsimp only
-    rw [hm] <;> rfl
-  refine ⟨(one y yc).2.1,⟨shader,reads,ratios,pairs⟩,?_,fun z hz => ⟨(one z hz).1,(one z hz).2.2⟩⟩
-  apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball
-    (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr
-  intro z hz
-  apply integral_congr_ae
-  exact ae_of_all _ fun t => by
-    have same := G.unitColumn_same (site (t.val,z)) 1 1
-    simpa only [one_mul,one_smul] using same
-
-theorem OriginalTerminalTemplates.Address.haar_gaussian_field_and_ratio_at_scale
-    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) (amp:ℝ) (positiveAmp:0<amp) (within:amp≤rr) :
-    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
-    let mark := OriginalTerminalTemplates.Address.haarMarkAtScale (registry:=registry) (addr:=addr) (N:=N) amp
-    0<ν univ ∧ (∃ field:MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) amp mark,
-      (∀ z:Model,N.metric z=met → ∀ shift:NativeMarkSource 96 tile.d,
-        field.gaussianParameters z shift=
-          jointPhysicalGaussianRaw j₀ met eb birth tile (shift,frozen_mean_host N rawStem z)) ∧
-      ∀ z:Model,N.metric z=met → ∀shift:NativeMarkSource 96 tile.d,
-        field.ratioAtShift z shift=addr.sheetRatioAtShift (registry:=registry) (N:=N) z shift) ∧
-    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
-    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
-        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
-  obtain ⟨mass',⟨field,reads,ratios,_⟩,smooth,signed⟩:=addr.haar_gaussian_field_with_pair_at_scale
-    (registry:=registry) (N:=N) metricPos stressEq isHaar compact mass y v rad box amp positiveAmp within
-  exact ⟨mass',⟨field,reads,ratios⟩,smooth,signed⟩
-
-theorem OriginalTerminalTemplates.Address.haar_gaussian_field_at_scale
-    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) (amp:ℝ) (positiveAmp:0<amp) (within:amp≤rr) :
-    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
-    let mark := OriginalTerminalTemplates.Address.haarMarkAtScale (registry:=registry) (addr:=addr) (N:=N) amp
-    0<ν univ ∧ (∃ field:MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) amp mark,
-      ∀ z:Model,N.metric z=met → ∀ shift:NativeMarkSource 96 tile.d,
-        field.gaussianParameters z shift=
-          jointPhysicalGaussianRaw j₀ met eb birth tile (shift,frozen_mean_host N rawStem z)) ∧
-    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
-    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
-        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
-  obtain ⟨mass',⟨field,reads,_⟩,smooth,signed⟩:=addr.haar_gaussian_field_and_ratio_at_scale
-    (registry:=registry) (N:=N) metricPos stressEq isHaar compact mass y v rad box amp positiveAmp within
-  exact ⟨mass',⟨field,reads⟩,smooth,signed⟩
-
-theorem OriginalTerminalTemplates.Address.haar_gaussian_field
-    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) :
-    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
-    let mark := OriginalTerminalTemplates.Address.haarMark (registry:=registry) (addr:=addr) (N:=N)
-    0<ν univ ∧ (∃ field:MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) rr mark,
-      ∀ z:Model,N.metric z=met → ∀ shift:NativeMarkSource 96 tile.d,
-        field.gaussianParameters z shift=
-          jointPhysicalGaussianRaw j₀ met eb birth tile (shift,frozen_mean_host N rawStem z)) ∧
-    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
-    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
-        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
-  exact addr.haar_gaussian_field_at_scale (registry:=registry) (N:=N) metricPos stressEq
-    isHaar compact mass y v rad box rr issued.positive le_rfl
-
-theorem OriginalTerminalTemplates.Address.haar_field
-    (metricPos : ∀ v:Vg,v≠0→0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (y:Model) (v:Vg) (rad:ℝ) (box:addr.Box registry N y v rad) :
-    let ν := compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
-    let mark := OriginalTerminalTemplates.Address.haarMark (registry:=registry) (addr:=addr) (N:=N)
-    0<ν univ ∧ Nonempty (MaterialHaarField N eb tile.d (bodies i baseₗ tile.d) (Metric.ball y rad) rr mark) ∧
-    ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
-    ∀ z∈Metric.ball y rad,Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-      ∀ w∈Metric.ball v rad,(∀ t,0<(if side then (1:ℝ) else -1)*N.primaryIntegrand z (mark z t) w) ∧
-        0<(if side then (1:ℝ) else -1)*N.primaryColumn z ν (mark z) w := by
-  obtain ⟨mass₀,⟨field,_⟩,smooth,positive⟩:=addr.haar_gaussian_field (registry:=registry) (N:=N)
-    metricPos stressEq isHaar compact mass y v rad box
-  exact ⟨mass₀,⟨field⟩,smooth,positive⟩
-
-/-- The unintegrated parameters are the complete stem, row, derivative
-and ambient frame. The law and support are fixed at the earlier center. -/
-def OriginalTerminalTemplates.Address.jointColumn :=
-  jointPhysicalHaarColumn j₀ met eb birth tile rr (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
-
-theorem OriginalTerminalTemplates.Address.jointColumn_at (z:Model)
-    (stress:N.stress=j₀) (metric:N.metric z=met) :
-    addr.jointColumn (registry:=registry) ((rawStem,(N.row z,fderiv ℝ N.row z)),N.frame z)=
-      N.primaryColumn z (compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d))
-        (addr.haarMark (registry:=registry) (N:=N) z) :=
-  jointPhysicalHaarColumn_at_chart j₀ met eb birth tile rr (bodies i baseₗ tile.d)
-    (laws i baseₗ tile.d) N z rawStem stress metric
-
-def OriginalTerminalTemplates.Address.jointColumnAtScale (scale:ℝ) :=
-  jointPhysicalHaarColumn j₀ met eb birth tile scale (bodies i baseₗ tile.d) (laws i baseₗ tile.d)
-
-theorem OriginalTerminalTemplates.Address.jointColumnAtScale_at (scale:ℝ) (z:Model)
-    (stress:N.stress=j₀) (metric:N.metric z=met) :
-    addr.jointColumnAtScale (registry:=registry) scale ((rawStem,(N.row z,fderiv ℝ N.row z)),N.frame z)=
-      N.primaryColumn z (compactMaterialHaar (bodies i baseₗ tile.d) (laws i baseₗ tile.d))
-        (addr.haarMarkAtScale (registry:=registry) (N:=N) scale z) :=
-  jointPhysicalHaarColumn_at_chart j₀ met eb birth tile scale (bodies i baseₗ tile.d)
-    (laws i baseₗ tile.d) N z rawStem stress metric
-
-end FixedHaarColumns
-
-theorem ActualNormalBox.haar_column
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(law l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (support l k)) (mass : ∀ l k,0<law l k (support l k))
-    (r sg : ℝ) (y : Model) (v : Vg) (rad : ℝ)
-    (box : ActualNormalBox (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray)
-      j₀ basis₀ met eb chart i law support r sg N y v rad) :
-    0<rad ∧ ∃ l : pencilShell,∃ k : ℕ,∃ mark : Model→support l k→MeanAngularMark n,
-      let ν := compactMaterialHaar (support l k) (law l k)
-      0<ν univ ∧ ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) (Metric.ball y rad) ∧
-      ∀ z∈Metric.ball y rad,
-        Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-        ∀ w∈Metric.ball v rad, (∀ t,0<sg*N.primaryIntegrand z (mark z t) w) ∧
-          0<sg*N.primaryColumn z ν (mark z) w := by
-  obtain ⟨pos,l,k,mark,mass',_,sm,paid⟩ := ActualNormalBox.haar_column_with_field
-    (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray)
-    j₀ basis₀ met eb chart i law support N metricPos stressEq isHaar compact mass r sg y v rad box
-  exact ⟨pos,l,k,mark,mass',sm,paid⟩
-
-
-variable (laws : (i : «ι») → (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
-  (bodies : (i : «ι») → (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
+variable (laws : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
+  (bodies : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
 
 
 
@@ -825,7 +458,7 @@ theorem OriginalTerminalTemplates.Address.gaussian_guard_domain {side:Bool} (a:b
       (show _root_.Dist.dist w ((a.mark,a.action),a.nominalJetPair book)<r from hw.2)
     obtain ⟨row,jet⟩:=max_lt_iff.mp pair
     have owns:=gate live a.selected w.1 move.le w.2.1
-      (by simpa only [dist_eq_norm] using row.le) w.2.2 (by simpa only [dist_eq_norm] using jet.le)
+      (clm_norm_sub_le_of_dist_le row.le) w.2.2 (clm_norm_sub_le_of_dist_le jet.le)
     have atStress:‖a.mark.2-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r:=by
       rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
@@ -969,8 +602,8 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_at_scale {side:Bo
     obtain ⟨move,rowJet⟩ := max_lt_iff.mp hraw
     obtain ⟨rowClose,jetClose⟩ := max_lt_iff.mp rowJet
     let owns := gate live a.selected z.1.1 move.le z.1.2.1
-      (by simpa only [dist_eq_norm] using rowClose.le) z.1.2.2
-      (by simpa only [dist_eq_norm] using jetClose.le)
+      (clm_norm_sub_le_of_dist_le rowClose.le) z.1.2.2
+      (clm_norm_sub_le_of_dist_le jetClose.le)
     have stressNear : ‖a.mark.2-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r := by
       rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
@@ -1217,7 +850,7 @@ theorem OriginalTerminalTemplates.original_joint_haar_prices (hr:0<r)
     simpa only [←charts i] using atlas.supportCutoff i
   have data (i:«ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields
     (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight)
     (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
     (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old regular order rawRadius κ jets total geometry
     rawPos hk chart (originalCutoffBody atlas chart)
