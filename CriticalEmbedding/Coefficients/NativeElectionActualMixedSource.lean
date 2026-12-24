@@ -153,6 +153,7 @@ local notation "ψ" => originalPaidCopyWeight core copies
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Local" => Window (Register n)
   (physicalTerminalLabels (Hdebit ε ratios rp rt strength)) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
+set_option maxHeartbeats 3200000 in
 local notation "Fout" =>
   terminalInstalledMap
     (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
@@ -203,7 +204,7 @@ local notation "Fout" =>
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
           width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
+      (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -442,7 +443,8 @@ theorem OriginalNormalMeanIteration.reached_spatial_program
         jt base metric xy chart law support preferred geom buys gpos haar compact mass r (slot x)
         centers (starts i (centers i)) small stage state x hx y atPoint smoothF slopePos slopeOne
         fine hn hf phase wavelength reached
-    exact ⟨analytic, ⟨{ center := y, normal := N, material := mat, inside := hy, tensor_eq := tensor, metric_eq := met,
+    exact ⟨analytic, ⟨{
+      center := y, normal := N, material := mat, inside := hy, tensor_eq := tensor, metric_eq := met,
       packet := P, sample_eq := sample, forcing := demand, radius := a, positive := ha, subset := sub, signed := signed,
       source := source, haar := fun j => haar i (P.sheet j) (P.arity j),
       compact := fun j => compact i (P.sheet j) (P.arity j), ground := W }⟩⟩

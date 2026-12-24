@@ -101,20 +101,33 @@ private theorem equivFin_symm_eq_of_type_eq {α β : Type _} [iα : Fintype α] 
   subst h
   exact equivFin_symm_eq_of_val iα iβ a b hab
 
-private theorem sigmaFin_equivFin_symm_eq {I : Type*} [Fintype I]
-    {n₁ n₂ : I → ℕ} (h : ∀ i, n₁ i = n₂ i) (c : ℕ)
-    (k₁ : Fin (Fintype.card (Σ q : (Σ i : I, Fin (n₁ i)), Fin 1 × Fin c)))
-    (k₂ : Fin (Fintype.card (Σ q : (Σ i : I, Fin (n₂ i)), Fin 1 × Fin c)))
+private theorem sigmaFin_equivFin_symm_eq {I₁ I₂ : Type _} [i₁ : Fintype I₁] [i₂ : Fintype I₂]
+    (hI : I₁ = I₂)
+    {n₁ : I₁ → ℕ} {n₂ : I₂ → ℕ}
+    (h : ∀ i : I₁, n₁ i = n₂ (hI ▸ i))
+    {c₁ : (Σ i : I₁, Fin (n₁ i)) → ℕ} {c₂ : (Σ i : I₂, Fin (n₂ i)) → ℕ}
+    (hc : ∀ q : (Σ i : I₁, Fin (n₁ i)), c₁ q = c₂ ⟨hI ▸ q.1, q.2.cast (h q.1)⟩)
+    (k₁ : Fin (Fintype.card (Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q))))
+    (k₂ : Fin (Fintype.card (Σ q : (Σ i : I₂, Fin (n₂ i)), Fin 1 × Fin (c₂ q))))
     (hVal : k₁.val = k₂.val) :
-    let e₁ := (Fintype.equivFin (Σ q : (Σ i : I, Fin (n₁ i)), Fin 1 × Fin c)).symm k₁
-    let e₂ := (Fintype.equivFin (Σ q : (Σ i : I, Fin (n₂ i)), Fin 1 × Fin c)).symm k₂
-    (⟨⟨e₁.1.1, e₁.1.2.cast (h e₁.1.1)⟩, e₁.2⟩ : Σ q : (Σ i : I, Fin (n₂ i)), Fin 1 × Fin c) = e₂ := by
+    let e₁ := (Fintype.equivFin (Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q))).symm k₁
+    let e₂ := (Fintype.equivFin (Σ q : (Σ i : I₂, Fin (n₂ i)), Fin 1 × Fin (c₂ q))).symm k₂
+    (⟨⟨hI ▸ e₁.1.1, e₁.1.2.cast (h e₁.1.1)⟩, e₁.2.1, e₁.2.2.cast (hc e₁.1)⟩ :
+      Σ q : (Σ i : I₂, Fin (n₂ i)), Fin 1 × Fin (c₂ q)) = e₂ := by
+  subst hI
+  have hInst : i₁ = i₂ := Subsingleton.elim i₁ i₂
+  subst hInst
   have hn : n₁ = n₂ := funext h
   subst hn
+  have hc' : c₁ = c₂ := funext fun ⟨i, l⟩ => by
+    have hq := hc ⟨i, l⟩
+    simpa using hq
+  subst hc'
   have hEq : (Fintype.equivFin _).symm k₁ = (Fintype.equivFin _).symm k₂ :=
     equivFin_symm_eq_of_val _ _ k₁ k₂ hVal
-  have hCast : ∀ (e : Σ q : (Σ i : I, Fin (n₁ i)), Fin 1 × Fin c),
-      (⟨⟨e.1.1, e.1.2.cast (h e.1.1)⟩, e.2⟩ : Σ q : (Σ i : I, Fin (n₁ i)), Fin 1 × Fin c) = e :=
+  have hCast : ∀ (e : Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q)),
+      (⟨⟨e.1.1, e.1.2.cast (h e.1.1)⟩, e.2.1, e.2.2.cast (hc e.1)⟩ :
+        Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q)) = e :=
     fun ⟨⟨_, _⟩, _, _⟩ => rfl
   exact (hCast _).trans hEq
 
@@ -137,11 +150,8 @@ private theorem chargedGridPhaseAt_eq {n : ℕ} {L M : Type*} {H : L → Type*} 
     E₀.chargedGridPhaseAt R order step d atoms ⟨⟨i, l⟩, z₀, s⟩ =
       let pick := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l
       let c := physicalLatticeSite (step : ℝ) pick.2.val
-      (own i.val, c, (((E₀.gaussian R order i).menu pick.1).mark ((atoms i l).point s) (d, c)).frequency) := by
-  unfold ReachedGaussianPartition.chargedGridPhaseAt
-  dsimp only []
-  have hp := equivFin_symm_eq_of_val (α := E₀.chargedGridIndex R i step) _ _ l l rfl
-  rw [hp]
+      (own i.val, c, (((E₀.gaussian R order i).menu pick.1).mark ((atoms i l).point s) (d, c)).frequency) :=
+  rfl
 
 private theorem chargedGridPhaseData_eq_at {n : ℕ} {L M : Type*} {H : L → Type*} {S : Type} [Fintype L]
     [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
@@ -278,12 +288,12 @@ private theorem chargedGridPhaseAt_withDemand_eq {n : ℕ} {L M : Type*} {H : L 
   have hFreq2 :
       (((E₀₂.gaussian R₂ order i).menu pick₂.1).mark ((atoms₂ i l₂).point s)
         (d₁, physicalLatticeSite (step₁ : ℝ) pick₂.2.val)).frequency =
-      (((E₀₂.gaussian R₂ order i).menu pick₁.1).mark ((atoms₂ i l₂).point s) (d₁, center)).frequency := by
-    change (((E₀₂.gaussian R₂ order i).menu pick₂.1).mark ((atoms₂ i l₂).point s)
-        (d₁, physicalLatticeSite (step₁ : ℝ) pick₂.2.val)).frequency =
-      (((E₀₂.gaussian R₂ order i).menu pick₁.1).mark ((atoms₂ i l₂).point s)
-        (d₁, physicalLatticeSite (step₁ : ℝ) pick₁.2.val)).frequency
-    rw [hPick]
+      (((E₀₂.gaussian R₂ order i).menu pick₁.1).mark ((atoms₂ i l₂).point s) (d₁, center)).frequency :=
+    congrArg
+      (fun p : E₀c.chargedGridIndex R_c i step₁ =>
+        (((E₀₂.gaussian R₂ order i).menu p.1).mark ((atoms₂ i l₂).point s)
+          (d₁, physicalLatticeSite (step₁ : ℝ) p.2.val)).frequency)
+      hPick
   have hPt2 := radialSiteMomentAtoms_point_eq (H := H) (own := own) R₂ E₀₂ order degree slots i
     (arity i) (layout i) (packets₂ i l₂) s
   have hPt1 := radialSiteMomentAtoms_point_eq (H := H) (own := own) R_c E₀c order degree slots i
@@ -306,11 +316,17 @@ private theorem chargedGridPhaseAt_withDemand_eq {n : ℕ} {L M : Type*} {H : L 
           (R₂ i.val).packet.samplingRadius • ((R₂ i.val).packet.key pick₁.1 ((atoms₂ i l₂).point s)).val) =
       ((R₂ i.val).packet.original pick₁.1).frequency
         (center, ((R₂ i.val).packet.original pick₁.1).offset center +
-          (R₂ i.val).packet.samplingRadius • ((R₂ i.val).packet.key pick₁.1 ((atoms₁ i l₁).point s)).val) := by
-    rw [hAtPt]
+          (R₂ i.val).packet.samplingRadius • ((R₂ i.val).packet.key pick₁.1 ((atoms₁ i l₁).point s)).val) :=
+    congrArg
+      (fun θ : (R₂ i.val).packet.commonBody =>
+        ((R₂ i.val).packet.original pick₁.1).frequency
+          (center, ((R₂ i.val).packet.original pick₁.1).offset center +
+            (R₂ i.val).packet.samplingRadius • ((R₂ i.val).packet.key pick₁.1 θ).val))
+      hAtPt
   refine Prod.ext rfl (Prod.ext hCenterEq ?_)
   exact hFreq2.trans (hMark2.trans (hRewrite.trans (hOrig2.trans hMark1.symm)))
 
+set_option backward.isDefEq.respectTransparency true in
 /-- Exact `chargedGridPhaseData` agreement between `E₀_coarse` (used in Joint LLL before `T_unit`)
 and `E₀₂ := reachedGaussianPartition_withDemand ... E₀c` (used in Stage 2) on the exact same
 Band-1 packets `packets₁`! -/
@@ -355,27 +371,39 @@ theorem chargedGridPhaseData_withDemand_eq {n : ℕ} {L M : Type*} {H : L → Ty
         E₀c.chargedGridPhaseData R_c order step₁ d₁ atoms₁ k₁ := by
   intro R_c R₂ E₀₂ packets₂ atoms₁ atoms₂ k₂ k₁ hVal
   let layout₂ := Σ q : (Σ i : ↥E₀₂.labels, Fin (Fintype.card (E₀₂.chargedGridIndex R₂ i step₁))),
-    Fin 1 × Fin slots
+    Fin 1 × Fin (atoms₂ q.1 q.2).count
   let layout₁ := Σ q : (Σ i : ↥E₀c.labels, Fin (Fintype.card (E₀c.chargedGridIndex R_c i step₁))),
-    Fin 1 × Fin slots
+    Fin 1 × Fin (atoms₁ q.1 q.2).count
   let e₂ : layout₂ := (Fintype.equivFin layout₂).symm k₂
   let e₁ : layout₁ := (Fintype.equivFin layout₁).symm k₁
   have hNode :
       (⟨⟨e₂.1.1, e₂.1.2.cast (chargedGridCard_withDemand_eq (H := H)
         (laws := constRadialLaw H) (bodies := constRadialBody H)
-        R T_unit hTsmooth d₀ hwide E₀c e₂.1.1 step₁)⟩, e₂.2⟩ : layout₁) = e₁ :=
-    sigmaFin_equivFin_symm_eq (I := ↥E₀c.labels)
+        R T_unit hTsmooth d₀ hwide E₀c e₂.1.1 step₁)⟩, e₂.2.1, e₂.2.2⟩ : layout₁) = e₁ :=
+    sigmaFin_equivFin_symm_eq (I₁ := ↥E₀₂.labels) (I₂ := ↥E₀c.labels) rfl
       (n₁ := fun i => Fintype.card (E₀₂.chargedGridIndex R₂ i step₁))
       (n₂ := fun i => Fintype.card (E₀c.chargedGridIndex R_c i step₁))
       (fun i => chargedGridCard_withDemand_eq (H := H) (laws := constRadialLaw H) (bodies := constRadialBody H)
         R T_unit hTsmooth d₀ hwide E₀c i step₁)
-      slots k₂ k₁ hVal
-  rw [chargedGridPhaseData_eq_at (H := H) (own := own) R₂ E₀₂ order step₁ d₁ atoms₂ k₂,
-      chargedGridPhaseData_eq_at (H := H) (own := own) R_c E₀c order step₁ d₁ atoms₁ k₁]
-  have hStep := chargedGridPhaseAt_withDemand_eq (H := H) (own := own)
-    R T_unit hTsmooth d₀ hwide E₀c order degree slots step₁ d₁ arity layout packets₁
-    e₂.1.1 e₂.1.2 e₂.2.1 e₂.2.2
-  exact hStep.trans (congrArg (E₀c.chargedGridPhaseAt R_c order step₁ d₁ atoms₁) hNode)
+      (c₁ := fun q => (atoms₂ q.1 q.2).count)
+      (c₂ := fun q => (atoms₁ q.1 q.2).count)
+      (fun _ => rfl)
+      k₂ k₁ hVal
+  have hL : E₀₂.chargedGridPhaseData R₂ order step₁ d₁ atoms₂ k₂ =
+      E₀₂.chargedGridPhaseAt R₂ order step₁ d₁ atoms₂ e₂ :=
+    chargedGridPhaseData_eq_at (H := H) (own := own) R₂ E₀₂ order step₁ d₁ atoms₂ k₂
+  have hR : E₀c.chargedGridPhaseData R_c order step₁ d₁ atoms₁ k₁ =
+      E₀c.chargedGridPhaseAt R_c order step₁ d₁ atoms₁ e₁ :=
+    chargedGridPhaseData_eq_at (H := H) (own := own) R_c E₀c order step₁ d₁ atoms₁ k₁
+  have hStep : E₀₂.chargedGridPhaseAt R₂ order step₁ d₁ atoms₂ e₂ =
+      E₀c.chargedGridPhaseAt R_c order step₁ d₁ atoms₁
+        ⟨⟨e₂.1.1, e₂.1.2.cast (chargedGridCard_withDemand_eq (H := H)
+          (laws := constRadialLaw H) (bodies := constRadialBody H)
+          R T_unit hTsmooth d₀ hwide E₀c e₂.1.1 step₁)⟩, e₂.2.1, e₂.2.2⟩ :=
+    chargedGridPhaseAt_withDemand_eq (H := H) (own := own)
+      R T_unit hTsmooth d₀ hwide E₀c order degree slots step₁ d₁ arity layout packets₁
+      e₂.1.1 e₂.1.2 e₂.2.1 e₂.2.2
+  exact hL.trans (hStep.trans ((congrArg (E₀c.chargedGridPhaseAt R_c order step₁ d₁ atoms₁) hNode).trans hR.symm))
 
 end ChargedPhaseTransport
 
