@@ -724,7 +724,7 @@ theorem reached_normal_forcing_price_on_subball
   refine ⟨direct,mul_nonneg (ContinuousLinearMap.opNorm_nonneg read) hG,?_⟩
   intro k hk z hz
   rw [((eqNear z hz).iteratedFDeriv ℝ k).eq_of_nhds]
-  have act := read.norm_iteratedFDeriv_comp_left (regular z (smallBall hz)) (by simp : (k:ℕ∞ω)≤∞)
+  have act := read.norm_iteratedFDeriv_comp_left (regular z (smallBall hz)) (by simp : (k:ℕ∞ω)≤(∞ : ℕ∞ω))
   calc
     _ ≤ (v:ℝ)^k*(‖read‖*‖iteratedFDeriv ℝ k source z‖) :=
       mul_le_mul_of_nonneg_left act (pow_nonneg v.property.le _)
@@ -1274,7 +1274,8 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
       clm_dist_le_of_norm_sub_le ((moveJet z hz').trans capη)
     have step:_root_.Dist.dist (N₀.row z,fderiv ℝ N₀.row z) (N₀.row y,fderiv ℝ N₀.row y)≤η:=max_le sh dh
     have mid:_root_.Dist.dist (N₀.row y,fderiv ℝ N₀.row y) (old,fast)<tol:=by
-      simpa only [val,deriv] using close
+      rw [val,deriv]
+      exact close
     exact (dist_triangle _ _ _).trans_lt ((add_lt_add_of_le_of_lt step mid).trans_le enough)
   have atRow (z:Model) (hz:z∈Metric.closedBall y (2*t)) :=
     centerData (N₀.row z)
@@ -1294,21 +1295,24 @@ theorem reached_forcing_plateau_on_sampled_band (flight : Bool := true) (basis�
   · simpa only [scale₂] using spaceBound.trans capLim
   · intro z hz
     simpa only [row'] using And.intro (nearAll z hz) (atRow z hz)
-  · have raised:=And.intro (cost.1.trans budget) (fun k hk z hz=>(cost.2 k hk z hz).trans budget)
-    simpa only [row',scale₂] using raised
-  · have raised:=And.intro (costJet.1.trans budget) (fun k hk z hz=>(costJet.2 k hk z hz).trans budget)
-    simpa only [row',scale₂] using raised
+  · refine ⟨cost.1.trans budget, fun k hk z hz => ?_⟩
+    simpa only [row',scale₂] using (cost.2 k hk z (by simpa only [scale₂] using hz)).trans budget
+  · refine ⟨costJet.1.trans budget, fun k hk z hz => ?_⟩
+    simpa only [row',scale₂] using (costJet.2 k hk z (by simpa only [scale₂] using hz)).trans budget
   · intro z hz
     have hz':z∈Metric.closedBall y ((2*b)*Real.sqrt (state.amplitude^x)):=by simpa only [scale₂] using hz
     simpa only [row'] using And.intro ((move z hz').trans capη) ((moveJet z hz').trans capη)
-  · obtain ⟨graph,graphDomain,projected,included,_⟩:=exists_normalized_mean_kernel_graph_quantitative N y atN
-    have price:=normalized_mean_kernel_cost_of_metric_price N y atN metric ready
+  · obtain ⟨graph,graphDomain,projected,included,_⟩:=
+      exists_quantitative_normalized_kernel_graph N.row N.openDomain N.rowSmooth y atN (N.onto y atN)
+    have price:=nativeKernelRowCost_le_of_rightInverse (N.row y) (N.onto y atN)
+      (metricRowRightInverse metric (N.row y)) ready.2.1 ready.2.2.1
     have fitGraph:Metric.closedBall y (2*t)⊆graph.domain:=by
       intro z hz
       rw [graphDomain]
       refine ⟨fit hz,?_⟩
-      have motion:‖N.row z-N.row y‖≤motionCap:=by simpa only [row',scale₂] using
-        move z (show z∈Metric.closedBall y ((2*b)*Real.sqrt (state.amplitude^x)) by simpa only [scale₂] using hz)
+      have motion:‖N.row z-N.row y‖≤motionCap:=by
+        simpa only [row',scale₂] using
+          move z (show z∈Metric.closedBall y ((2*b)*Real.sqrt (state.amplitude^x)) by simpa only [scale₂] using hz)
       have fee:nativeKernelRowCost (N.row y) (N.onto y atN)≤1+|K|:=price.trans (add_le_add le_rfl (le_abs_self K))
       exact (mul_le_mul fee motion (ContinuousLinearMap.opNorm_nonneg _) den.le).trans_lt allowed
     exact ⟨graph,fitGraph,by rw [graphDomain];exact inter_subset_left,projected,included⟩
