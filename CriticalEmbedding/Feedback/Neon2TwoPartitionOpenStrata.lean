@@ -1,6 +1,7 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredRatioBudget
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership
 import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
-import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
-import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 
 /-!
 # Two-Partition Sub-Ball Quadrature & Open-Strata Joint-LLL Bridge
