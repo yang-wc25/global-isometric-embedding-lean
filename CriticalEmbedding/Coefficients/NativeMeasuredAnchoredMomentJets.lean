@@ -580,31 +580,34 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
       jets := funext actual
   rw [← hJets]
   apply result.trans
-  let Host := (((HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))×
-    ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)))×(ObsOut→L[ℝ]Target)
-  let T := ((read.comp (nativeMomentEuclidean P.arity).symm.toContinuousLinearMap).comp
-    (ContinuousLinearMap.snd ℝ Host (EuclideanSpace ℝ (Fin (Module.finrank ℝ (NativeMomentSpace P.arity)))))).prod
-    (ContinuousLinearMap.fst ℝ Host (EuclideanSpace ℝ (Fin (Module.finrank ℝ (NativeMomentSpace P.arity)))))
-  have htrans : max 1 ‖T‖ ≤ coord := anchored_moment_transform_bound Host read contract one backward
-  have hpow1 : (max 1 ‖T‖)^(degree+1+m) ≤ coord^(degree+1+m) :=
-    pow_le_pow_left₀ (zero_le_one.trans (le_max_left (1 : ℝ) ‖T‖)) htrans (degree+1+m)
-  have hpow2 : ‖(nativeMomentEuclidean P.arity).toContinuousLinearMap‖^(degree+1) ≤
-      coord^(degree+1) :=
-    pow_le_pow_left₀ (ContinuousLinearMap.opNorm_nonneg _) forward (degree+1)
-  have h1 : price * (max 1 ‖T‖)^(degree+1+m) ≤ price * coord^(degree+1+m) :=
-    mul_le_mul_of_nonneg_left hpow1 nonneg
-  have hhost : 0 ≤ hostFee := zero_le_one.trans (le_max_left 1 _)
-  have hcoord : 0 ≤ coord := zero_le_one.trans one
-  have h2fac : (0 : ℝ) ≤ 2 * (m.factorial : ℝ) :=
-    mul_nonneg (by norm_num) (Nat.cast_nonneg m.factorial)
-  have h2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 h2fac) (pow_nonneg hhost m)
-  have h3 := mul_le_mul h2 hpow2
-    (pow_nonneg (ContinuousLinearMap.opNorm_nonneg _) (degree+1))
-    (mul_nonneg (mul_nonneg h2fac (mul_nonneg nonneg (pow_nonneg hcoord (degree+1+m))))
-      (pow_nonneg hhost m))
-  have h4 := div_le_div_of_nonneg_right h3 (Nat.cast_nonneg degree.factorial)
-  have h5 := mul_le_mul_of_nonneg_right h4 (pow_nonneg P.radius_pos.le (degree+1))
-  exact mul_le_mul_of_nonneg_left h5 MeasureTheory.measureReal_nonneg
+  have hstep : ∀ {a b : ℝ}, (0 : ℝ) ≤ a → a ≤ coord → (0 : ℝ) ≤ b → b ≤ coord →
+      (nativeMomentHaar P.arity).real univ *
+        ((2 * (m.factorial : ℝ) * (price * a^(degree+1+m)) * hostFee^m * b^(degree+1) /
+          (degree.factorial : ℝ)) * P.samplingRadius^(degree+1)) ≤
+      (nativeMomentHaar P.arity).real univ *
+        ((2 * (m.factorial : ℝ) * (price * coord^(degree+1+m)) * hostFee^m * coord^(degree+1) /
+          (degree.factorial : ℝ)) * P.samplingRadius^(degree+1)) := by
+    intro a b ha ha' hb hb'
+    have hpow1 := pow_le_pow_left₀ ha ha' (degree+1+m)
+    have hpow2 := pow_le_pow_left₀ hb hb' (degree+1)
+    have h1 := mul_le_mul_of_nonneg_left hpow1 nonneg
+    have hhost : 0 ≤ hostFee := zero_le_one.trans (le_max_left 1 _)
+    have hcoord : 0 ≤ coord := zero_le_one.trans one
+    have h2fac : (0 : ℝ) ≤ 2 * (m.factorial : ℝ) :=
+      mul_nonneg (by norm_num) (Nat.cast_nonneg m.factorial)
+    have h2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 h2fac) (pow_nonneg hhost m)
+    have h3 := mul_le_mul h2 hpow2 (pow_nonneg hb (degree+1))
+      (mul_nonneg (mul_nonneg h2fac (mul_nonneg nonneg (pow_nonneg hcoord (degree+1+m))))
+        (pow_nonneg hhost m))
+    have h4 := div_le_div_of_nonneg_right h3 (Nat.cast_nonneg degree.factorial)
+    have h5 := mul_le_mul_of_nonneg_right h4 (pow_nonneg P.radius_pos.le (degree+1))
+    exact mul_le_mul_of_nonneg_left h5 MeasureTheory.measureReal_nonneg
+  exact hstep (zero_le_one.trans (le_max_left (1 : ℝ) _))
+    (anchored_moment_transform_bound
+      ((((HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))×
+        ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)))×(ObsOut→L[ℝ]Target))
+      read contract one backward)
+    (ContinuousLinearMap.opNorm_nonneg _) forward
 
 open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
 /-- At a fixed grid center the width, density, tuple and angular nodes stay

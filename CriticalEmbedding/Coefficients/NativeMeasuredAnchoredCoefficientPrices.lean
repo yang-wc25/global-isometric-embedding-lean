@@ -464,12 +464,15 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow.frozen_angular
   let H:=frozen_mean_host N (a.mark,a.action) c
   let e:=menu.sourceAngle anchors hx stamp kernel frames j
   let key:=fun t:NativeMarkSource 96 (P.arity j)=>(e t,H)
-  let Host:=(((HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))×
-    ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)))×(ObsOut→L[ℝ]Target)
-  let op:=e.toContinuousLinearEquiv.toContinuousLinearMap.prod (0 : NativeMarkSource 96 (P.arity j)→L[ℝ]Host)
+  let op:=e.toContinuousLinearEquiv.toContinuousLinearMap.prod
+    (0 : NativeMarkSource 96 (P.arity j)→L[ℝ]
+      ((((HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))×
+        ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)))×(ObsOut→L[ℝ]Target)))
   have contract:‖op‖≤1:=ContinuousLinearMap.opNorm_le_bound _ zero_le_one (fun t=>by
-    change max ‖e t‖ ‖(0:Host)‖≤1*‖t‖
-    simp)
+    change max ‖e t‖ ‖(0 : (((HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))×
+      ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)))×(ObsOut→L[ℝ]Target))‖ ≤ 1 * ‖t‖
+    rw [norm_zero, one_mul, LinearIsometryEquiv.norm_map]
+    exact max_le le_rfl (norm_nonneg t))
   have atW:c∈W.domain:=whole.symm ▸ hc
   obtain ⟨U,opened,smooth,inside⟩:=menu.gaussian_smooth_window anchors hx stamp kernel frames
     nominal registered positive c (P.inDomain hc) (W.row_near c atW) j
