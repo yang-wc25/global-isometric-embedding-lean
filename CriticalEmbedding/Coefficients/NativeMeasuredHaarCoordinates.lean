@@ -152,12 +152,10 @@ local notation "pShape" h₀:arg => nominalPacketShape basis₀ «D» raw z m ρ
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
 local notation "pJet" h₀:arg => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
-local notation "value₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pShape h₀ p.1)
-local notation "jet₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pJet h₀ p.1)
 
 def OriginalTerminalTemplates.Address.nominalJetPair {side:Bool} (a:book.Address i side) :=
-  (outputOrbitShape (a.room.val.shape (value₁ i)) (a.mark,a.action),
-   outputOrbitJet (a.room.val.jet (jet₁ i)) (a.mark,a.action))
+  (outputOrbitShape (a.room.val.shape (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair))) (a.mark,a.action),
+   outputOrbitJet (a.room.val.jet (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair))) (a.mark,a.action))
 
 
 /-- The frequency, imaginary and real Hessians and both ambient ground

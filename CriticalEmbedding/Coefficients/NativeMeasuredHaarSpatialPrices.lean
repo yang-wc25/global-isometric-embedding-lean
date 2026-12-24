@@ -159,8 +159,6 @@ local notation "pShape" h₀:arg => nominalPacketShape basis₀ «D» raw z m ρ
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
 local notation "pJet" h₀:arg => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
-local notation "value₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pShape h₀ p.1)
-local notation "jet₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pJet h₀ p.1)
 
 /-- The entire joint ball is licensed by the original cell at the live
 address. Only surjective rows are used. The stem of a frozen column
@@ -203,7 +201,7 @@ theorem OriginalTerminalTemplates.Address.spatial_column_price_at_scale {side:Bo
     let owns := gate live a.selected z.1.1 move.le z.1.2.1
       (clm_norm_sub_le_of_dist_le rowClose.le) z.1.2.2
       (clm_norm_sub_le_of_dist_le jetClose.le)
-    have stressNear : ‖a.mark.2-(a.room.val.stress (value₁ i) Prod.snd T.null a.mark:Vg)‖≤r := by
+    have stressNear : ‖a.mark.2-(a.room.val.stress (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) Prod.snd T.null a.mark:Vg)‖≤r := by
       rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
     exact (owns a.mark.2 stressNear (if side then 1 else -1)

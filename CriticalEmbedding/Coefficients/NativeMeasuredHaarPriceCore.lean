@@ -151,8 +151,6 @@ local notation "pShape" h₀:arg => nominalPacketShape basis₀ «D» raw z m ρ
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
 local notation "pJet" h₀:arg => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε δ C code
   weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart h₀) j₀
-local notation "value₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pShape h₀ p.1)
-local notation "jet₁" h₀:arg => (fun p : HeldChartMark Model (n/20) × Vg => pJet h₀ p.1)
 
 /-- This price concerns derivatives in all joint parameters. It holds for
 every allowed late stem even when several stems have the same early index. -/
@@ -198,8 +196,8 @@ def OriginalTerminalTemplates.WholeHaarPrice (δ₁ framePrice:ℝ) (J:ℕ) (pri
 
 theorem OriginalTerminalTemplates.whole_haar_prices (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (value₁ i) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (jet₁ i) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (framePrice:ℝ) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ M₀>0,book.WholeHaarPrice δ₁ framePrice 0 M₀ ∧
@@ -234,8 +232,8 @@ theorem OriginalTerminalTemplates.whole_haar_prices (hr:0<r)
 
 theorem OriginalTerminalTemplates.joint_haar_prices (hr:0<r)
     (positive:∀ w:Vg,w≠0→0<met w w)
-    (cp:∀ i,ContinuousOn (value₁ i) (pencilShellAt i))
-    (ca:∀ i,ContinuousOn (jet₁ i) (pencilShellAt i))
+    (cp:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pShape i (Prod.fst pair)) (pencilShellAt i))
+    (ca:∀ i,ContinuousOn (fun pair : HeldChartMark Model (n/20) × Vg => pJet i (Prod.fst pair)) (pencilShellAt i))
     (haar:∀ i l k,(laws i l k).IsAddHaarMeasure) (compact:∀ i l k,IsCompact (bodies i l k))
     (framePrice:ℝ) :
     ∃ δ₁>0,δ₁≤r ∧ ∃ M₀>0,book.JointHaarPrice δ₁ framePrice 0 M₀ ∧
