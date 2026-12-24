@@ -121,7 +121,7 @@ theorem execute_transport_band_on_partition
     {n q : ℕ} {M : Type uM} {L : Type uL} {J_grid : Type*} {S_grid F_sp : Type}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
+    [Fintype L] [decL : DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
     [NormedAddCommGroup S_grid] [InnerProductSpace ℝ S_grid] [FiniteDimensional ℝ S_grid]
     [NormedAddCommGroup F_sp] [NormedSpace ℝ F_sp]
     -- Site, grid, phases, room family `R` & partition `E₀`
@@ -610,6 +610,10 @@ theorem execute_transport_band_on_partition
           LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
             keyOwner keyCenter keyScale key C_att z) := by
   classical
+  -- The single-band solver uses classical equality for chart labels.
+  have label_eq : decL = (fun x y : L => Classical.propDecidable (x = y)) :=
+    Subsingleton.elim _ _
+  subst decL
   intro live meanRate₀_hi loss_cov M_mag C_att_tot Idx
   let O (i : ↥E₀.labels) : Set (E n) := ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))
   let O_eta (i : ↥E₀.labels) : Set (E n) := ball (R i.val).center (4 * (w : ℝ))
