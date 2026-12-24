@@ -36,7 +36,7 @@ open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
@@ -111,8 +111,9 @@ theorem keyCenteredSupport_scale
     (hW : KeyCenteredSupport site keyOwner keyCenter R W) :
     KeyCenteredSupport site keyOwner keyCenter R (scaleMixedWeight W c) := by
   intro a key hkey
-  refine (Set.union_subset_union (tsupport_const_smul_subset c (W.weight.realField a))
-    (tsupport_const_smul_subset c (W.weight.imagField a))).trans ?_
+  refine (Set.union_subset_union
+    (closure_mono (fun x hx h0 => hx (by change c • W.weight.realField a x = 0; rw [h0, smul_zero])))
+    (closure_mono (fun x hx h0 => hx (by change c • W.weight.imagField a x = 0; rw [h0, smul_zero])))).trans ?_
   exact hW a key hkey
 
 /-- Appending two `MixedPhysicalWeight`s preserves `KeyCenteredSupport`. -/
@@ -127,9 +128,9 @@ theorem keyCenteredSupport_append
       tsupport (Sum.elim A.weight.imagField B.weight.imagField (finSumFinEquiv.symm a)) ⊆ _
   change key ∈ (Sum.elim A.label B.label (finSumFinEquiv.symm a)).support at hkey
   rcases hEq : finSumFinEquiv.symm a with i | j
-  · rw [hEq] at hkey ⊢
+  · rw [hEq] at hkey
     exact hA i key hkey
-  · rw [hEq] at hkey ⊢
+  · rw [hEq] at hkey
     exact hB j key hkey
 
 /-- Transports `KeyCenteredSupport` of a left-only weight from `(keyOwner_L, keyCenter_L)` to
