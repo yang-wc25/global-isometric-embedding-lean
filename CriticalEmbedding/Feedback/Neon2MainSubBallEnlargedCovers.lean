@@ -22,7 +22,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 120000
 set_option profiler true
 set_option profiler.threshold 500
@@ -496,9 +496,9 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   let extraBody₁ (k : Fin P₀.weight.count) : Set X :=
     closedBall (R₁ (room₁ k).val).center (4 * (w₁ : ℝ)) ∩ closedBall (src₁ k).center cutRad₁
   have hEn₀ :=
-    enlarge_chargedBufferedCover_for_transport (Hh := H₀) (owner := own₀)
+    enlarge_chargedBufferedCover_for_transport (Hh := H₀) (site := site) (installed := instW2) (owner := own₀)
       (laws := constRadialLaw H₀) (bodies := constRadialBody H₀)
-      (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
+      (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
       (U_tgt := U₀) rfl (fun a => .inl a.val) (fun _ => rfl)
       rawCov₀ src₀ (ReachedGaussianPartition.chargedGridPhaseData (H := H₀) (owner := own₀)
         (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ layoutRaw₀
@@ -514,9 +514,9 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   have hPrim_en₀ := hEn₀S.2.2.2.1
   have hExtra_en₀ := hEn₀S.2.2.2.2
   have hEn₁ :=
-    enlarge_chargedBufferedCover_for_transport (Hh := H₁) (owner := own₁)
+    enlarge_chargedBufferedCover_for_transport (Hh := H₁) (site := site) (installed := instW2) (owner := own₁)
       (laws := constRadialLaw H₁) (bodies := constRadialBody H₁)
-      (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
+      (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
       (U_tgt := P₀) rfl (fun k => .inr k.val) (fun _ => rfl)
       rawCov₁ src₁ (ReachedGaussianPartition.chargedGridPhaseData (H := H₁) (owner := own₁)
         (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ layoutRaw₁
