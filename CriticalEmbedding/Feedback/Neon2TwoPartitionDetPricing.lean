@@ -228,7 +228,8 @@ theorem twoPartition_registered_material_center_price
       by simpa only [Metric.mem_closedBall, dist_eq_norm, C] using close, by
         change ‖jet z.val - jet z.val‖ ≤ r
         rw [sub_self]
-        exact norm_zero.le.trans T.positive.le⟩).1
+        refine le_trans ?_ T.positive.le
+        exact le_of_eq norm_zero⟩).1
   obtain ⟨fee, one, bound⟩ := twoPartition_graph_tube_det_price j dual registeredDual basis
     (T.nominatedShape cell) onto registeredRows image shell contains compact r T.positive guards
   exact ⟨fee, one, fun z hz B close => bound (C z.val) ⟨z, hz, rfl⟩ B
