@@ -410,6 +410,8 @@ def _summary(label, source, rel, lv, start, stage, info, **extra):
 
 _spare=None
 _spare_inputs=None
+_third=None
+_third_inputs=None
 
 def _free_memory():
     try:
@@ -422,60 +424,111 @@ def _close(lv):
         try: lv.close()
         except Exception: pass
 
+def _pool():
+    return [(v,key) for v,key in ((_client,_inputs),(_spare,_spare_inputs),
+                                   (_third,_third_inputs)) if v is not None]
+
+def _set_pool(entries):
+    global _client,_inputs,_spare,_spare_inputs,_third,_third_inputs
+    assert len(entries)<=3
+    (_client,_inputs),(_spare,_spare_inputs),(_third,_third_inputs)=entries+[(None,None)]*(3-len(entries))
+
 def release():
-    global _client,_inputs,_spare,_spare_inputs
-    _close(_client)
-    if _spare is not _client: _close(_spare)
-    _client=_inputs=_spare=_spare_inputs=None
+    previous=_pool()
+    _set_pool([])
+    for lv,_ in previous: _close(lv)
 
 def forget(lv):
-    global _client,_inputs,_spare,_spare_inputs
-    if lv is _client:
-        _client,_inputs=_spare,_spare_inputs
-        _spare=_spare_inputs=None
-    elif lv is _spare:
-        _spare=_spare_inputs=None
-    else:
-        return
+    previous=_pool()
+    if not any(c is lv for c,_ in previous): return
+    _set_pool([(c,k) for c,k in previous if c is not lv])
     _close(lv)
 
 def ready(lv):
     return lv is not None and lv.proc.poll() is None and not lv.ended
 
 def clients():
-    return [c for c in (_client,_spare) if ready(c)]
+    return [c for c,_ in _pool() if ready(c)]
 
 def _pending(lv):
-    if not ready(lv):return False
-    if lv.status()['state']!='checking':return False
-    try: return lv.wait(0.15)['state']=='checking'
-    except Exception: return False
+    if not ready(lv): return False
+    if lv.status()['state']!='checking': return False
+    try: return lv.wait(0.25)['state']=='checking'
+    except Exception: return ready(lv) and not lv.final
 
 def _reserve(path,stamp,controller):
-    """Reuse unchanged projects. Do not evict another file still being checked."""
-    global _client,_inputs,_spare,_spare_inputs
-    for c,tag in ((_client,_inputs),(_spare,_spare_inputs)):
-        if c is None: continue
+    """Keep active edits. Allow a third warm file only with enough free RAM."""
+    for c,tag in _pool():
         if not ready(c) or c.status()['state']=='setup-failed' or (c.path==path and tag!=stamp):
             forget(c)
-    if ready(_client) and _client.path==path and _inputs==stamp:
-        return 'reuse'
-    if ready(_spare) and _spare.path==path and _spare_inputs==stamp:
-        _client,_inputs,_spare,_spare_inputs=_spare,_spare_inputs,_client,_inputs
-        return 'resume'
-    # Allow a second editor only with explicit headroom. The manual editor
-    # used by lsp_ctl is separate, so count it against the second slot.
+    previous=_pool()
+    for i,(c,tag) in enumerate(previous):
+        if c.path==path and tag==stamp:
+            if i:
+                _set_pool([previous[i],*previous[:i],*previous[i+1:]])
+                return 'resume'
+            return 'reuse'
     manual=ready(controller) and controller not in clients()
-    slots=1 if manual or _free_memory()<5*1024**3 else 2
+    free=_free_memory()
+    slots=1 if manual or free<5*1024**3 else (3 if free>=8*1024**3 else 2)
+    if manual and free<4*1024**3:return 'busy'
     while len(clients())>=slots:
-        victim=next((c for c in (_spare,_client) if c is not None and not _pending(c)),None)
-        if victim is None:return 'busy'
+        victim=next((c for c in reversed(clients()) if not _pending(c)),None)
+        if victim is None: return 'busy'
         forget(victim)
-    if manual and _free_memory()<4*1024**3:return 'busy'
-    if ready(_client):
-        _spare,_spare_inputs=_client,_inputs
-        _client=_inputs=None
+    # Reserve a hole for the new server without touching any other process.
+    _set_pool([(None,None),*_pool()])
     return 'open'
+
+def _watch_document(lv, token, rel, origin, started):
+    """Publish diagnostics from this revision without occupying a notebook cell."""
+    if not re.fullmatch('[0-9a-f]{32}',token): raise ValueError("invalid diagnostic ID")
+    directory=Path('/content/neon24/lean-live')
+    directory.mkdir(parents=True,exist_ok=True)
+    path=directory/(token+'.json')
+    if path.exists(): raise FileExistsError(path)
+    version=lv.version
+    pid=lv.proc.pid
+    def publish(state, extras=()):
+        doc=dict(ticket=token,path=rel,version=version,pid=pid,elapsed=round(time.monotonic()-started,2),
+                 status=state,notes=extras)
+        tmp=path.with_suffix('.part')
+        tmp.write_text(json.dumps(doc,ensure_ascii=False))
+        tmp.replace(path)
+    def render():
+        with lv.cond:
+            if lv.version!=version:return {'state':'superseded'},[]
+            current=lv.status(limit=24,chars=1500)
+            notes=[d.get('message','')[:720] for d in lv.diags if d.get('severity') in (2,3,4)][-15:]
+            return current,notes
+    def observe():
+        try:
+            while True:
+                state,notes=render()
+                if state['state']!='checking':break
+                if time.monotonic()-started>1800:
+                    state['state']='pending'
+                    break
+                try: lv.wait(5)
+                except Exception:
+                    state,notes=render()
+                    if state['state']=='checking': state['state']='interrupted'
+                    break
+                state,notes=render()
+                if state['state']!='checking':break
+                publish(state)
+            publish(state,notes)
+            rec=dict(utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),caller='lean',origin=origin,
+                     file=rel,stage='background',version=version,pid=pid,
+                     seconds=round(time.monotonic()-started,2),state=state['state'],
+                     errors=state.get('errors'),proof_alerts=state.get('proof_alerts',0))
+            with Path('/content/ce_live_events.jsonl').open('a')as log: log.write(json.dumps(rec)+'\n')
+        except Exception:
+            if not path.is_file() or json.loads(path.read_text())['status']['state']=='checking':
+                publish({'state':'interrupted'})
+    publish(*render())
+    threading.Thread(target=observe,daemon=True,name='diagnostics-'+token[:8]).start()
+    print('CE_LIVE_STARTED',token,version,pid,flush=True)
 
 def _extra(lv,seen=None,limit=40):
     """Show later failures and logInfo even when a draft is still checking."""
@@ -503,7 +556,7 @@ def _extra(lv,seen=None,limit=40):
         print('[CE-LSP] Earlier messages omitted; total new',len(items),flush=True)
 
 def check(rel, *, kind, origin='workflow', wait=10, search_path=None, controller=None,
-          root='/content/repo', warm_only=False, text=None, probe=False):
+          root='/content/repo', warm_only=False, text=None, probe=False, ticket=None):
     """Read the current source without touching it. True means editor feedback
     delivered, never proof acceptance. On setup failure use the native path."""
     global _client,_inputs
@@ -539,11 +592,17 @@ def check(rel, *, kind, origin='workflow', wait=10, search_path=None, controller
             if stage in ('reuse','resume'):
                 lv=_client
             else:
-                lv=LeanLive(rel,root=root,timeout=22,search_path=search_path)
+                lv=LeanLive(rel,root=root,threads=1 if len(clients())>=2 else 2,timeout=22,search_path=search_path)
                 _client,_inputs=lv,_snapshot(root,path,src)[0]
             lv.edit(src)
         _summary(kind,origin,rel,lv,t,stage,lv.status())
         if warm_only: return True
+        if ticket and kind=='lean' and not probe:
+            try:
+                _watch_document(lv,ticket,rel,origin,t)
+                return True
+            except Exception as exc:
+                print('[CE-LSP] Watching in cell', type(exc).__name__,flush=True)
         until=t+max(1,wait)
         seen=set()
         detailed=set()
