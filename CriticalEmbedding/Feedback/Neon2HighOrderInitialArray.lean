@@ -513,7 +513,8 @@ theorem stage0_highOrder_affine_row_frame_on_band
   have sameRow : EqOn normRow rawRow O :=
     scaled_shape_row_eq tensor Metric.isOpen_ball target₁ fn reg width width.property μ offset
       (fun z => congrFun centered.symm z) (actual y)
-  obtain ⟨change, fieldEq, frameEq⟩ := affine
+  have affineWitness := affine
+  obtain ⟨change, fieldEq, frameEq⟩ := affineWitness
   let mat := fun z : E n => ContinuousLinearMap.id ℝ (E qFrame) + change (z - y)
   have rowEq : EqOn N.row (fun z => (mat z).comp (normRow z)) O := by
     intro z hz
