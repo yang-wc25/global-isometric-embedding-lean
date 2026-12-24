@@ -295,7 +295,8 @@ theorem room_sheet_trace_cell_data
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
   subst hnormal
-  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  revert j_r
+  refine forall_of_equiv_apply labels fun j_p => ?_
   intro Out met eb Stem Raw e_ang hj
   let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
