@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 
@@ -27,6 +28,9 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 namespace CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 
 open CriticalEmbedding
+open CriticalEmbedding.Endpoint
+open CriticalEmbedding.Convergence
+open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.FlagStarRows
@@ -68,6 +72,7 @@ theorem exists_uniform_sheet_subBall_constants (n arityCap : ℕ)
               ((u₁ : ℝ) + 1) * plus j p + ((v₁ : ℝ) + 1) * minus j p ≠ 0 := by
   classical
   have hEach (d : Fin (arityCap + 1)) :=
+    letI := nativeMark_volume_haar d.val
     letI : (nativeRadialLaw (volume : Measure (NativeMarkSource 96 d.val))).IsAddHaarMeasure :=
       nativeRadialLaw_haar _
     let hG := nativeRadialBody_unitBall_geometry d.val
@@ -169,6 +174,7 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
   obtain ⟨U, hU, hPack⟩ := hStrata
   let law : ∀ j : Fin k, Measure (NativeMarkSource 96 (arity j + 1)) :=
     fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
+  letI (j : Fin k) := nativeMark_volume_haar (arity j)
   letI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
   let μ : Measure (radialMomentAmbient arity) := Measure.pi law
   let U_sub : Fin slots → Set (radialMomentBody arity) :=
