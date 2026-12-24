@@ -1,3 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredUniformQuotes
+import CriticalEmbedding.Coefficients.NativeMeasuredTraceHaarRoom
+import CriticalEmbedding.Coefficients.NativeInitialAffineFlight
 import CriticalEmbedding.Coefficients.NativeMeasuredTerminalRun
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredWeakQuotes
 
@@ -6,10 +9,11 @@ import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredWeakQuotes
 noncomputable section
 
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
@@ -41,16 +45,28 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 open CategoryTheory MeasureTheory NativeStress
 open scoped Manifold MeasureTheory
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies
   Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+section HessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
+end HessianSpaces
+attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -122,10 +138,15 @@ variable (J : ℕ) (charge fund cap τ : ℝ)
 private local instance normalComplete (x : M) : CompleteSpace (normalSpace (I := 𝓘(ℝ, CriticalEmbedding.E n)) f x) :=
   FiniteDimensional.complete ℝ _
 
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
 variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n)))
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
   (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
     place.smooth hh place.immersive place.door rooms names)
+variable {names}
 variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
   (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 variable (blocks : PhysicalTransferBlocks atlas)
@@ -156,131 +177,6 @@ local notation "Rnormal" => Fin ((2 * n - 1) - n)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 local notation "pull" i:arg => ((atlas.chart i).symm : Model → M)
 local notation "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a / 8)
-local notation "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇ place.smooth hh place.immersive place.door rooms names seeds width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors a (pull i) (w).point
-local notation "Fout" =>
-  terminalInstalledMap
-    (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
-      (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
-        (incomingPulseMark innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-          (referenceGraph u physicalHeight s)
-          (realize (n := n) innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-            (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
-          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-            place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-          (realize_carries innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-            (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-            doors bCount)
-          pulseWidth x)))
-    (Hdebit ε ratios rp rt strength)
-    (fun x => terminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-        place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
-        width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)))
-    (fun i x => terminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-        place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
-        width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)) i)
-    (nativeFundedMaterials (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw rawSmooth ε ψ
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
-        (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
-          (incomingPulseMark innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-            (referenceGraph u physicalHeight s)
-            (realize (n := n) innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-              (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-            (realize_carries innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-              (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
-              (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-              doors bCount)
-            pulseWidth x)))
-      (fun x => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-        (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-          place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
-          width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
-      (paidHistoryStrength «D» χ strength (fun x =>
-        (incomingPulseMark innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-          (referenceGraph u physicalHeight s)
-          (realize (n := n) innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-            (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
-          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-            place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-          (realize_carries innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-            (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-            doors bCount)
-          pulseWidth x).val)))
-    (historyMap (n := n) innerData
-      (criticalHistoryColumns «D» h₇
-        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄))
-      (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width
-      (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) (bCount + 1))
-    terminalWidth αt strength
-local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
-  (carriedTerminalWindow
-    (terminalFourierChartData
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
-        (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
-          (incomingPulseMark innerData
-            (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-            (referenceGraph u physicalHeight s)
-            (realize (n := n) innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-              (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
-            (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-              place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-            (realize_carries innerData
-              (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-              (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
-              (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-                place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-              doors bCount)
-            pulseWidth x)))
-      (pull i))
-    (terminalDebitChartData (Hdebit ε ratios rp rt strength) (pull i))
-    (fun y₀ => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-        place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1
-        width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors ((pull i) y₀)))
-    id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ (pull i))
-    (fun j => paidHistoryStrength «D» χ strength (fun x =>
-      (incomingPulseMark innerData
-        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-        (referenceGraph u physicalHeight s)
-        (realize (n := n) innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-          (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
-        (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-          place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
-        (realize_carries innerData
-          (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-          (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
-          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-            place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1)
-          doors bCount)
-        pulseWidth x).val) j ∘ (pull i))
-    (historyMap (n := n) innerData
-      (criticalHistoryColumns «D» h₇
-        (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄))
-      (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width
-      (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) (bCount + 1) ∘ (pull i))
-    (withRegisteredNativeInvoice (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw ε ψ
-      (pull i) (alignNativeWindow ({start with t := τ, eOld := cap} : Local) y terminalWidth αt strength (U.patch i) (tsupport (atlas.cutoff i))) (fun _ => fund) (fun _ => pulseWidth)))
 
 
 section OriginalFrozenTarget
@@ -288,77 +184,18 @@ section OriginalFrozenTarget
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
   (tensor : Fibre≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
-local notation "originalModel₀" e:arg i:arg a:arg center:arg =>
-  originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (terminalWidth:=e) tensor i a center
-local notation "originalFast₀" e:arg basis₀:arg c:arg a:arg center:arg y:arg =>
-  originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (terminalWidth:=e) tensor basis₀ c a center y
-local notation "smoothed₀" e:arg a:arg centers:arg start:arg small:arg stage:arg state:arg =>
-  originalSmoothedPolarOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
-    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
-    tensor blocks a centers start small stage state
-local notation "shapeAt₀" e:arg a:arg centers:arg start:arg small:arg stage:arg state:arg radius:arg =>
-  OriginalSmoothedShapeAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
-    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
-    tensor blocks a centers start small stage state radius
-
 
 section OriginalReferenceSampling
 
 open Module CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 MeasureTheory.Measure
 open scoped Matrix.Norms.Elementwise ENNReal
 
-local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
-local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
-local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
-    (fun h x => (fields.2.1 h x).2) c tensor g k
-local notation "nominalShape" b₀:arg c:arg =>
-  nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
-    (fun h x => (fields.2.1 h x).2) c tensor
-local notation "nominalJet" b₀:arg c:arg =>
-  nominalPacketDerivative b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
-    (fun h x => (fields.2.1 h x).2) c tensor
-
-local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
-local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
-local notation "actualAngularKernel" e:arg x:arg =>
-  materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
-    (x,physicalTorusPhase (masterSlowMap (fundedTorusAxis n) raw) e x,
-      incomingPulseMark innerData (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-        (referenceGraph u physicalHeight s)
-        (realize (n:=n) innerData (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-          (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) bCount)
-        (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-          place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1)
-        (realize_carries innerData (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
-          (referenceGraph u physicalHeight s) width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp)
-          (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
-            place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1) doors bCount) pulseWidth x)
-
-local notation "materialBody" chart:arg i:arg => originalCutoffBody atlas chart i
-local notation "roomShell" basis₀:arg chart:arg i:arg => unitShell basis₀ (chart i) (materialBody chart i)
-local notation "outputRoom" basis₀:arg chart:arg i:arg =>
-  ReferenceOutputRoom f (roomShell basis₀ chart i) (fun w : ObsHost => (extChartAt IM (chart i)).symm w.1.1) names
-
-local notation "trueNodes" b₀:arg metric₀:arg coordinates:arg chart₀:arg sourceLaw:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg row₀:arg jet₀:arg =>
-  OriginalTrueKernelNodes (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas)
-    (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray) tensor b₀ metric₀ coordinates chart₀
-    sourceLaw supp₀ r₀ i₀ x₀ hx₀ row₀ jet₀
 
 
 section MeasuredNormalMean
 
 open _root_.CriticalEmbedding.Endpoint
-local notation "meanRooms" b₀:arg metric₀:arg coords₀:arg chart₀:arg law₀:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg chartN:arg y₀:arg =>
-  OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas)
-    (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray) tensor b₀ metric₀ coords₀ chart₀
-    law₀ supp₀ r₀ i₀ x₀ hx₀ chartN y₀
 
 
 section FundedMeanColumns
@@ -370,19 +207,15 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
   (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
   (basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)) (met : Vg ≃L[ℝ] StrongDual ℝ Vg) (eb : Basis (Fin n) ℝ (CriticalEmbedding.E n))
   (chart : «ι»→M) (i : «ι»)
-variable (law : (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+variable (law : (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
-  (support : (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  (support : (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
   {Fₙ : M → CriticalEmbedding.E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {scaleₙ : ℝ}
   (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
-local notation "pencilShellAt" idx:arg =>
-  nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
-    (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
-local notation "pencilShell" => pencilShellAt i
 
-variable (laws : (i : «ι») → (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
-  (bodies : (i : «ι») → (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
+variable (laws : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
+  (bodies : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
 
 
 
@@ -434,13 +267,13 @@ theorem OriginalTerminalTemplates.Anchors.initial_weak_material_quotes_all_stage
     (floor:book.TestedHaarFloor δ₁ 3 (r^2) physical) (coord:anchors.CoordinateMargin physical γ) :
     ∃ scalar>0,anchors.WeakMaterialQuoteFamily tol physical γ scalar := by
   classical
-  obtain ⟨readers,M₀,hM,value,_,orders,λ,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
+  obtain ⟨readers,M₀,hM,value,_,orders,lam,hlam,amp,hamp,gaussian,gaussianOrders⟩:=cash
   obtain ⟨K₀,hK₀,zero⟩:=readers 0
   obtain ⟨K₁,hK₁,one⟩:=readers 1
   obtain ⟨price,hp,jet₁⟩:=orders 1
   obtain ⟨angularCap,hcap,angles⟩:=anchors.angle_budget compact
   let change:=(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)
-  have hchange:0≤change:=mul_nonneg (mul_nonneg (norm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
+  have hchange:0≤change:=mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
   have denom:0<1+change:=add_pos_of_pos_of_nonneg zero_lt_one hchange
   let η:=min tol ((γ/4)/(1+change))
   have hη:0<η:=lt_min ht (div_pos (by linarith only [hγ]) denom)
@@ -476,8 +309,8 @@ theorem OriginalTerminalTemplates.Anchors.initial_weak_material_quotes_all_stage
     (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)) 1)
   have enoughSlow:1≤slow:=(le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨unit,law⟩:=pay 0 m₁ (fun _=>slow) (fun _=>enoughSlow)
-  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,λ,amp,jointFee,angularCap,unit,
-    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hλ,hamp,hjoint,hcap⟩,hγ,weak,floor,coord,value,jet₁,
+  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,lam,amp,jointFee,angularCap,unit,
+    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hlam,hamp,hjoint,hcap⟩,hγ,weak,floor,coord,value,jet₁,
     zero δ₁ le_rfl,one δ₁ le_rfl,reader (δ₁/2) (half_le_self δpos.le),?_,enough,margin,
     jets,gaussian,joint,angles,law⟩,rfl⟩
   exact fun trm i x hx t frame=>fast trm i x hx t names frame
@@ -559,7 +392,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_quotes
     (floor:book.TestedAngularHaarFloor δ₁ 3 (r^2) physical) (coord:anchors.CoordinateMargin physical γ) :
     ∃ scalar>0,anchors.FixedMomentQuoteFamily tol physical γ scalar := by
   classical
-  obtain ⟨readers,_,_,_,_,_,λ,hλ,amp,hamp,gaussian,gaussianOrders⟩:=cash
+  obtain ⟨readers,_,_,_,_,_,lam,hlam,amp,hamp,gaussian,gaussianOrders⟩:=cash
   obtain ⟨M₀,hM,zeroAll⟩:=uniform 0
   have value:=book.whole_price_at_original_radius (zeroAll r ⟨hr.le,le_rfl⟩)
   have first:=book.tested_floor_at_original_radius hr floor
@@ -569,7 +402,7 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_quotes
   have jet₁:=book.whole_price_at_original_radius (oneAll r ⟨hr.le,le_rfl⟩)
   obtain ⟨angularCap,hcap,angles⟩:=anchors.angle_budget compact
   let change:=(‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)
-  have hchange:0≤change:=mul_nonneg (mul_nonneg (norm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
+  have hchange:0≤change:=mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
   have denom:0<1+change:=add_pos_of_pos_of_nonneg zero_lt_one hchange
   let η:=min tol ((γ/4)/(1+change))
   have hη:0<η:=lt_min ht (div_pos (by linarith only [hγ]) denom)
@@ -606,8 +439,8 @@ theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_quotes
     (max (‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)) 1)
   have enoughSlow:1≤slow:=(le_max_right _ _).trans (le_max_right _ _)
   obtain ⟨unit,law⟩:=pay 0 m₁ (fun _=>slow) (fun _=>enoughSlow)
-  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,λ,amp,jointFee,angularCap,unit,
-    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hλ,hamp,hjoint,hcap⟩,hγ,weak,first,coord,value,jet₁,
+  refine ⟨⟨M₀,K₀,K₁,price,K,Kfast,η,pJ,lam,amp,jointFee,angularCap,unit,
+    ⟨hM,hK₀,hK₁,hp,hK,hfast,hη,hjet,hlam,hamp,hjoint,hcap⟩,hγ,weak,first,coord,value,jet₁,
     zero δ₁ le_rfl,one δ₁ le_rfl,reader (δ₁/2) (half_le_self δpos.le),?_,enough,margin,
     jets,gaussian,joint,angles,law⟩,rfl,floor,fun a ha=>⟨zeroAll a ha,oneAll a ha,highAll a ha⟩⟩
   exact fun trm i x hx t frame=>fast trm i x hx t names frame
@@ -663,7 +496,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.initial_entries
   refine ⟨Λ,hΛ,min entry cap,lt_min ep cp,(min_le_left _ _).trans e1,
     fun h w hp used wp wo=>(capAt h w hp (used.trans (min_le_right _ _)) wp wo).2.2,?_⟩
   have narrowed:rooms.InitialFlightAt (g:=g) J r₁ r₂ f₁ f₂ quote.K r quote.η (1+b) (min entry cap):=by
-    intro κ fee motion blocks centers width small F μ state standard exponent used
+    intro blocks centers width small F μ state standard exponent used
     exact flight blocks centers width small F μ state standard exponent (used.trans (min_le_left _ _))
   exact InitialAffineFlightPrices.on_first_band (rooms:=rooms) m₀ J (by dsimp only [J]; omega) L₀ a₀ bill low 1
     (tol+quote.Kfast) (tol+quote.Kfast) quote.K r quote.η (1+b) r₁ r₂ f₁ f₂ Λ (min entry cap) pay
@@ -749,9 +582,9 @@ at the tolerance sent to the terminal installation. -/
 def OriginalGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -804,9 +637,9 @@ theorem FiniteGaussianChartRooms.original_gaussian_sampling_entrance
 def OriginalWeakGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -818,9 +651,9 @@ def OriginalWeakGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
 def OriginalAllStageQuotedGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -852,9 +685,9 @@ theorem OriginalWeakGaussianSamplingAt.with_all_stage_material_quotes
 def OriginalQuotedGaussianSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -925,9 +758,9 @@ theorem FiniteGaussianChartRooms.original_weak_gaussian_sampling_entrance
   obtain ⟨δ₁,hδ,small,A,paid⟩:=
     book.original_prepaid_gaussian_bounds hr charts href imm old regular order rawRadius κ jets
       total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨M₀,hM₀,_,_,_,lam,hlam,amplitude,_,gaussian,_⟩:=paid.2
   obtain ⟨physical,hphys,first⟩:=book.tested_haar_floor_of_gaussian positive haar compact mass
-    small hr hλ (show 0<r^2 by positivity) gaussian
+    small hr hlam (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
   let tolerance:=min initial (δ₁/8)
   have early:tolerance≤ initial:=min_le_left _ _
@@ -941,9 +774,9 @@ theorem FiniteGaussianChartRooms.original_weak_gaussian_sampling_entrance
 def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -955,9 +788,9 @@ def OriginalFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
 def OriginalQuadraticFixedMomentSamplingAt (radius tolerance:ℝ) : Prop :=
   originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius ∧
-  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray)
+  originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q)
     (fields:=fields) j₀ basis₀ chart tolerance ∧
   ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies radius,
@@ -996,9 +829,9 @@ theorem FiniteGaussianChartRooms.original_quadratic_fixed_moment_quote_entrance
   obtain ⟨δ₁,hδ,small,A,paid,uniform⟩:=
     book.original_prepaid_gaussian_bounds_uniform hr charts href imm old regular order rawRadius κ jets
       total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass 3
-  obtain ⟨M₀,hM₀,_,_,_,λ,hλ,amplitude,_,gaussian,_⟩:=paid.2
+  obtain ⟨M₀,hM₀,_,_,_,lam,hlam,amplitude,_,gaussian,_⟩:=paid.2
   obtain ⟨physical,hphys,first⟩:=book.tested_angular_haar_floor_of_gaussian positive haar compact mass
-    small hr hλ (show 0<r^2 by positivity) gaussian
+    small hr hlam (show 0<r^2 by positivity) gaussian
   obtain ⟨γ,hγ,coord⟩:=A.coordinate_margin charts physical hphys
   let tolerance:=min initial (δ₁/8)
   have early:tolerance≤ initial:=min_le_left _ _
@@ -1199,7 +1032,9 @@ theorem PreferredMeasuredGaussianProgram.first_quartic_gaussian_purchase
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   exact FiniteGaussianChartRooms.original_quartic_gaussian_purchase
@@ -1265,7 +1100,9 @@ theorem PreferredMeasuredGaussianProgram.first_quoted_gaussian_purchase
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   obtain ⟨r,hr,tol,ht,fit,sampling,elected⟩ := FiniteGaussianChartRooms.original_weak_quartic_gaussian_purchase
@@ -1333,7 +1170,9 @@ theorem PreferredMeasuredGaussianProgram.first_all_stage_quoted_gaussian_purchas
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   obtain ⟨r,hr,tol,ht,fit,sampling,elected⟩ := FiniteGaussianChartRooms.original_weak_quartic_gaussian_purchase
@@ -1415,7 +1254,9 @@ theorem PreferredMeasuredGaussianProgram.first_fixed_moment_gaussian_purchase
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
   have outer:∀ i,tsupport (d i)⊆interior {x | ds i x=1}:=by
     intro i x hx
-    have hχ:χ i x=1:=interior_subset ((layer i).1 hx)
+    have hχ : χ i x = 1 := by
+      have hmem : x ∈ {y | χ i y = 1} := interior_subset ((layer i).1 hx)
+      exact hmem
     exact (layer i).2 (subset_tsupport (χ i) (show χ i x≠0 by simpa only [hχ] using (one_ne_zero : (1:ℝ)≠0)))
   refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,?_⟩
   obtain ⟨r,hr,tol,ht,fit,sampling⟩:=FiniteGaussianChartRooms.original_fixed_moment_quote_entrance
