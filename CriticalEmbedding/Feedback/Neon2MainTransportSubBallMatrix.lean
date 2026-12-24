@@ -68,6 +68,8 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2SlotConditioningAlgebra
 open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
+open CriticalEmbedding.Feedback.Neon2MainRadialDimensions
+open CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -120,6 +122,39 @@ private lemma physicalPair_eq_of_formula {T₁ T₂ T₃ T₄ : Type*} [SMul ℝ
     (hα : α₁ = α₂) (hx : x₁ = x₂) (hf : f x₂ = rhs) :
     lhs = ((rhs.1.1, α₂ • rhs.1.2), α₂ • rhs.2) := by
   subst hα; subst hx; subst hf; exact h
+
+private lemma gramCross_of_smul_gram {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ} {G : Matrix (Fin 2) (Fin 2) ℂ} {α : ℝ}
+    (h1 : twoColumnGram U₁ = α • G) (h2 : twoColumnGram U₂ = G) :
+    gramCross U₁ = α * gramCross U₂ := by
+  simp only [gramCross, h1, h2, Matrix.smul_apply, Complex.real_smul, Complex.mul_im,
+    Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
+
+private lemma gramDet_of_smul_gram {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ} {G : Matrix (Fin 2) (Fin 2) ℂ} {α : ℝ}
+    (h1 : twoColumnGram U₁ = α • G) (h2 : twoColumnGram U₂ = G) :
+    gramDet U₁ = α ^ 2 * gramDet U₂ := by
+  simp only [gramDet, h1, h2, Matrix.det_smul, Fintype.card_fin, Complex.real_smul,
+    Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, zero_mul, sub_zero, Complex.ofReal_pow]
+
+private lemma gramDet_pos_of_gram_eq {n : ℕ} {U : Matrix (Fin n) (Fin 2) ℂ} {G : Matrix (Fin 2) (Fin 2) ℂ}
+    (h : twoColumnGram U = G) (hpos : G.PosDef) : 0 < gramDet U := by
+  simp only [gramDet, h]; exact (Complex.pos_iff.mp hpos.det_pos).1
+
+private lemma transport_gram_transfer {n : ℕ} {U : Matrix (Fin n) (Fin 2) ℂ} {G : Matrix (Fin 2) (Fin 2) ℂ}
+    {M_minus c_U M_U : ℝ} (hEq : twoColumnGram U = G)
+    (h1 : spectralMinus ((G 0 1).im) G.det.re < 0)
+    (h2 : M_minus ≤ |spectralMinus ((G 0 1).im) G.det.re|)
+    (h3 : ∀ v : EuclideanSpace ℂ (Fin 2), c_U * ‖v‖ ^ 2 ≤ (star (fun l : Fin 2 => v l) ⬝ᵥ G *ᵥ (fun l : Fin 2 => v l)).re)
+    (h4 : Real.sqrt ((G 0 0).re + (G 1 1).re) ≤ M_U) :
+    spectralMinus (gramCross U) (gramDet U) < 0 ∧
+    M_minus ≤ |spectralMinus (gramCross U) (gramDet U)| ∧
+    (∀ v : EuclideanSpace ℂ (Fin 2),
+      c_U * ‖v‖ ^ 2 ≤ (star (fun l : Fin 2 => v l) ⬝ᵥ twoColumnGram U *ᵥ (fun l : Fin 2 => v l)).re) ∧
+    ‖vecOfMat2 U‖ ≤ M_U := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [gramCross, gramDet, hEq]; exact h1
+  · simp only [gramCross, gramDet, hEq]; exact h2
+  · intro v; simp only [hEq]; exact h3 v
+  · rw [norm_vecOfMat2_eq_sqrt_trace, hEq]; exact h4
 
 private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
     HEq (s • v) (s • matchingAngularSpace h v) := by
@@ -292,26 +327,22 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, _⟩ := trace
   subst hnormal
-  revert j_r
-  refine forall_of_equiv_apply labels fun j_p => ?_
-  let change := (hReadings j_p).choose
-  have hch_mem := (hReadings j_p).choose_spec.1
-  have hch_eq := (hReadings j_p).choose_spec.2
+  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  rcases hReadings j_p with ⟨change, hch_mem, hch_eq⟩
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hScaleLe : P_old.samplingRadius ≤ r / 2 := by rw [menu.radius]; exact menu.scale_le
   have hScaleHalf : P_old.samplingRadius ∈ Icc (0 : ℝ) (r / 2) := ⟨P_old.radius_pos.le, hScaleLe⟩
-  have hreg_win := receipt.2.1
+  rcases receipt.1 with ⟨paid⟩
+  rcases receipt.2.1 j_p with ⟨observer, member, hclose⟩
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
-  let observer := (hreg_win j_p).choose
-  have member := (hreg_win j_p).choose_spec.choose
-  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let live : book.Address i true := bank.matched l_lab observer member
   let T := cbk.template i true fz.room
   let cell := T.cell fz.center
   let src := T.source fz.center.val
   let stem := (fz.mark, fz.action)
   let jet := frozen_mean_jet R.normal stem
+  have hScalePaid := hScaleLe.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1)
   -- Helper unpacking `change.symm θ.val` into `(t_cell ∈ unitBall, α ∈ [1, 1 + r/2])` and exact `G` / `H` / `ratio` equalities!
   have hUnpack (z₀ : E n) (hz₀ : z₀ ∈ R.packet.window)
       (θ₀ : nativeRadialBodies
@@ -387,27 +418,19 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     -- Also compute `twoColumnGram U_fz` for ratio equality
     have hphys_fz : NativePhysicalSampleAt j₀ met eb (jet z₀).2.1 (jet z₀).2.2 ξ
         (cell.right pt) (cell.left pt) (cell.hessian pt) := by
-      let paid := Classical.choice receipt.1
       have hinto : z₀ ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hz₀)).2 j_p
       have hBox1 := ((paid.box j_p).2.2 z₀ hinto).1
       have hph := hBox1.2.2.2.2.2.2.2.2.2.2.2.1
       have hfib := hBox1.2.2.2.2.2.2.2.2.2.2.2.2.2
-      have hpt_g : pt ∈ cell.guard := (hfib P_old.samplingRadius P_old.radius_pos
-        (hScaleLe.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1))).1 ht_mem
+      have hpt_g : pt ∈ cell.guard := (hfib P_old.samplingRadius P_old.radius_pos hScalePaid).1 ht_mem
       exact (hph pt hpt_g).1
     let U_fz := sqrtWeightedColumns (phaseImaginaryWeight (cell.hessian pt)) cellPair.1
     have hGram_fz : twoColumnGram U_fz = phaseRowGram cellPair.1 cellPair.2 :=
       sqrtWeightedColumns_gram_eq_phaseRowGram (cell.hessian pt) cellPair.1 cellPair.2
         hphys_fz.2.2.1 hphys_fz.2.2.2.1 hphys_fz.2.2.2.2.1.posSemidef
-    have hcross : gramCross U = α * gramCross U_fz := by
-      unfold gramCross; rw [hU_eq, ← hGram_fz, Matrix.smul_apply, Complex.real_smul, Complex.mul_im,
-        Complex.ofReal_re, Complex.ofReal_im, zero_mul, add_zero]
-    have hdet : gramDet U = α ^ 2 * gramDet U_fz := by
-      unfold gramDet; rw [hU_eq, ← hGram_fz, Matrix.det_smul, Fintype.card_fin]
-      simp only [Complex.real_smul, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
-        zero_mul, sub_zero, Complex.ofReal_pow]
-    have hdet_pos : 0 < gramDet U_fz := by
-      unfold gramDet; rw [hGram_fz]; exact (Complex.pos_iff.mp hphys_fz.2.2.2.2.2.2.1.det_pos).1
+    have hcross : gramCross U = α * gramCross U_fz := gramCross_of_smul_gram hU_eq hGram_fz
+    have hdet : gramDet U = α ^ 2 * gramDet U_fz := gramDet_of_smul_gram hU_eq hGram_fz
+    have hdet_pos : 0 < gramDet U_fz := gramDet_pos_of_gram_eq hGram_fz hphys_fz.2.2.2.2.2.2.1
     have hrat_eq : R.packet.fieldRatio (labels j_p) z₀ θ₀ =
         nativePhysicalRatio j₀ met eb (jet z₀).2.1 (jet z₀).2.2 ξ (cell.right pt) (cell.left pt) (cell.hessian pt) := by
       change spectralRatio (gramCross U) (gramDet U) = spectralRatio (gramCross U_fz) (gramDet U_fz)
@@ -425,17 +448,12 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
       P_old.samplingRadius hScaleHalf _ hU.1 _ hU.2.1
     have hphys_r := (R.packet.original (labels j_p)).angular.physical _
       ((R.packet.original (labels j_p)).inside z₀ hz₀ θ₀)
-    have hPosU : (twoColumnGram _).PosDef := by
-      rw [sqrtWeightedColumns_gram_eq_phaseRowGram _ _ _ hphys_r.2.2.1 hphys_r.2.2.2.1 hphys_r.2.2.2.2.1.posSemidef]
-      exact hphys_r.2.2.2.2.2.2.1
-    refine ⟨fun i' l' => by rw [hU.2.2.1]; exact hA i' l',
-      ?_, ?_, rfl, hPosU, ?_, ?_⟩
-    · change spectralMinus ((twoColumnGram _ 0 1).im) (twoColumnGram _).det.re < 0
-      rw [hU.2.2.2.1]; exact hB.1
-    · change M_minus ≤ |spectralMinus ((twoColumnGram _ 0 1).im) (twoColumnGram _).det.re|
-      rw [hU.2.2.2.1]; exact hB.2.1
-    · intro v; rw [hU.2.2.2.1]; exact hB.2.2.1 v
-    · rw [norm_vecOfMat2_eq_sqrt_trace, hU.2.2.2.1]; exact hB.2.2.2
+    have hPosU : (twoColumnGram _).PosDef :=
+      (sqrtWeightedColumns_gram_eq_phaseRowGram _ _ _
+        hphys_r.2.2.1 hphys_r.2.2.2.1 hphys_r.2.2.2.2.1.posSemidef).symm ▸ hphys_r.2.2.2.2.2.2.1
+    have hTr := transport_gram_transfer hU.2.2.2.1 hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
+    exact ⟨fun i' l' => by rw [hU.2.2.1]; exact hA i' l',
+      hTr.1, hTr.2.1, rfl, hPosU, hTr.2.2.1, hTr.2.2.2⟩
   · have hU₁ := hUnpack z₁ hz₁ θ₁
     have hU₂ := hUnpack z₂ hz₂ θ₂
     have hdist₁ : dist (jet z₁) ((live.mark, live.action), live.nominalJetPair book) ≤ r / 2 :=
