@@ -189,7 +189,7 @@ theorem OriginalTerminalTemplates.Address.gaussian_guard_domain {side:Bool} (a:b
     have owns:=gate live a.selected w.1 move.le w.2.1
       (clm_norm_sub_le_of_dist_le row.le) w.2.2 (clm_norm_sub_le_of_dist_le jet.le)
     have atStress:‖a.mark.2-(a.room.val.stress ((pShape i) ∘ (Prod.fst : HeldChartMark Model (n/20) × Vg → HeldChartMark Model (n/20))) Prod.snd T.null a.mark:Vg)‖≤r:=by
-      rw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
+      erw [a.room.val.stress_eq _ _ T.null a.mark a.inCore]
       simpa only [sub_self,norm_zero] using T.positive.le
     exact (owns a.mark.2 atStress (if side then 1 else -1)
       (by simpa only [sub_self,abs_zero] using T.positive.le)).1
@@ -211,7 +211,8 @@ def OriginalTerminalTemplates.Address.ordinaryRatio {side:Bool} (a:book.Address 
   let T:=book.template i side a.room
   let cell:=T.cell a.center
   let w:=frozen_mean_jet N₁ stem z
-  let pt:=(w,cell.sectionPoint w+radius • t)
+  let tCell : NativeMarkSource 96 cell.d := t
+  let pt:=(w,cell.sectionPoint w+radius • tCell)
   nativePhysicalRatio j₀ met eb (N₁.row z) (fderiv ℝ N₁.row z)
     ((T.source a.center.val).chart (1,cell.angle pt)) (cell.right pt) (cell.left pt) (cell.hessian pt)
 
@@ -256,7 +257,7 @@ theorem OriginalTerminalTemplates.Address.ordinary_ratio_failure_of_works {side:
     Subset.rfl (fun _=>1) 1 (Filter.Eventually.of_forall (fun _=>le_rfl))).2.2 ε₀ nonneg unit
   have estimate: law.restrict K (spectralFailure ratio ε₀)≤
       ENNReal.ofReal (cell.constant/radius)*ENNReal.ofReal (4*(2*(cell.cutoff:ℝ)+3)*ε₀):=by
-    simpa only [MeasureTheory.withDensity_const,ENNReal.coe_one,one_smul,one_mul] using bound
+    simpa only [MeasureTheory.withDensity_const,ENNReal.coe_one,one_smul,one_mul] using! bound
   have prod:ENNReal.ofReal (cell.constant/radius)*ENNReal.ofReal (4*(2*(cell.cutoff:ℝ)+3)*ε₀)=
       ENNReal.ofReal (a.ordinaryRatioFee book*ε₀/radius):=by
     rw [←ENNReal.ofReal_mul (div_nonneg cpos.le positive.le)]
