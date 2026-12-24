@@ -273,16 +273,18 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   subst hnormal
   revert j_r
   refine forall_of_equiv_apply labels fun j_p => ?_
-  rcases hReadings j_p with ⟨change, hch_all⟩
-  have hch_mem := hch_all.1
-  have hch_eq := hch_all.2
+  let change := (hReadings j_p).choose
+  have hch_mem := (hReadings j_p).choose_spec.1
+  have hch_eq := (hReadings j_p).choose_spec.2
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hScaleLe : P_old.samplingRadius ≤ r / 2 := by rw [menu.radius]; exact menu.scale_le
   have hScaleHalf : P_old.samplingRadius ∈ Icc (0 : ℝ) (r / 2) := ⟨P_old.radius_pos.le, hScaleLe⟩
   have hreg_win := receipt.2.1
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
-  rcases hreg_win j_p with ⟨observer, member, hclose⟩
+  let observer := (hreg_win j_p).choose
+  have member := (hreg_win j_p).choose_spec.choose
+  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let live : book.Address i true := bank.matched l_lab observer member
   let T := cbk.template i true fz.room
   let cell := T.cell fz.center
@@ -321,7 +323,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     have ht_mem : t_cell ∈ nativeSamplingUnitBall cell.d :=
       menu.sourceAngle_maps bank hx stamp kernel frames j_p hu_mem
     have h01 : 0 ≤ plane_u.2 + 1 / 2 ∧ plane_u.2 + 1 / 2 ≤ 1 := by
-      have hlo := hch.2.1; have hhi := hch.2.2; constructor <;> linarith
+      have hlo := hch.2.1; have hhi := hch.2.2; constructor <;> linarith only [hlo, hhi]
     have hα_mem : α ∈ Icc (1 : ℝ) (1 + r / 2) := by
       refine ⟨by dsimp only [α]; nlinarith [P_old.radius_pos], ?_⟩
       dsimp only [α]; nlinarith [P_old.radius_pos, hScaleLe]
@@ -334,7 +336,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₀.val))).2 = α := by
       rw [hshift_eq]; dsimp only [α]; ring
     have hpair_ch := (hch_eq z₀ (R.packet.samplingRadius • θ₀.val) (hα_eq.symm ▸ hα_pos)).2
-    rw [hshift_eq, hα_eq] at hpair_ch
+    rw [hα_eq, hshift_eq] at hpair_ch
     have hmet_z : R.normal.metric z₀ = met := congrFun R.metric_eq z₀
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (P_old.samplingRadius • t_cell) := by
       have hsm : P_old.samplingRadius • t_cell =
@@ -376,7 +378,7 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
     -- Also compute `twoColumnGram U_fz` for ratio equality
     have hphys_fz : NativePhysicalSampleAt j₀ met eb (jet z₀).2.1 (jet z₀).2.2 ξ
         (cell.right pt) (cell.left pt) (cell.hessian pt) := by
-      obtain ⟨paid⟩ := receipt.1
+      let paid := Classical.choice receipt.1
       have hinto : z₀ ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hz₀)).2 j_p
       have hBox1 := ((paid.box j_p).2.2 z₀ hinto).1
       have hph := hBox1.2.2.2.2.2.2.2.2.2.2.2.1
