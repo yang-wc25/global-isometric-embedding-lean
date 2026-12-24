@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
 import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 
@@ -44,6 +45,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -95,458 +97,11 @@ open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 universe u v
 
-/-! ## Section 1: Degree-0 `RadialFixedMomentPacket` & `OriginalAngularAtoms` Sub-Ball Adapter -/
-
-section SubBallAtomsAdapter
-
-private theorem polynomialMomentIndex_zero_isEmpty (σ : Type*) [Fintype σ] :
-    IsEmpty (PolynomialMomentIndex σ 0) := by
-  refine ⟨fun ⟨v, hv⟩ => hv ?_⟩
-  ext j
-  rw [boundedMomentExponent_apply, Finsupp.zero_apply, Fin.eq_zero (v j)]
-  rfl
-
-/-- Total radial-moment Haar mass of `radialMomentBody arity` is strictly positive for every arity. -/
-theorem radialMomentHaar_univ_pos {k : ℕ} (arity : Fin k → ℕ) :
-    0 < (radialMomentHaar arity).real univ := by
-  let K := radialMomentBody arity
-  let law := fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
-  letI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
-  have compact : IsCompact K :=
-    isCompact_univ_pi (fun j => nativeRadialBody_compact (nativeSamplingUnitBall_compact _))
-  letI : IsFiniteMeasure (radialMomentHaar arity) :=
-    (compactMaterialHaar_spec K (Measure.pi law) compact).1
-  have hZeroInt : (0 : radialMomentAmbient arity) ∈ interior K := by
-    apply mem_interior_iff_mem_nhds.mpr
-    have sheet (j : Fin k) : ∀ᶠ t : radialMomentAmbient arity in 𝓝 0,
-        t j ∈ nativeRadialBody (nativeSamplingUnitBall (arity j)) := by
-      let f := fun t : radialMomentAmbient arity => nativeRadialSourceSplit (arity j) (t j)
-      have cont : Continuous f := (nativeRadialSourceSplit _).continuous.comp (continuous_apply j)
-      have op := (Metric.isOpen_ball (x := (0 : NativeMarkSource 96 (arity j))) (ε := 1)).prod
-        (isOpen_Ioo (a := (-(1 / 2 : ℝ))) (b := (1 / 2 : ℝ)))
-      have zero : f 0 ∈ Metric.ball (0 : NativeMarkSource 96 (arity j)) 1 ×ˢ Ioo (-(1 / 2 : ℝ)) (1 / 2 : ℝ) := by
-        simp [f]
-        norm_num
-      filter_upwards [cont.continuousAt.eventually (op.mem_nhds zero)] with t h
-      exact ⟨Metric.ball_subset_closedBall h.1, le_of_lt h.2.1, le_of_lt h.2.2⟩
-    exact (Filter.eventually_all.mpr sheet).mono fun t h j _ => h j
-  have hMass : 0 < (Measure.pi law) K :=
-    (isOpen_interior.measure_pos (Measure.pi law) ⟨0, hZeroInt⟩).trans_le (measure_mono interior_subset)
-  have hPush := congrArg (fun ν : Measure (radialMomentAmbient arity) => ν univ)
-    (compactMaterialHaar_spec K (Measure.pi law) compact).2
-  rw [Measure.map_apply measurable_subtype_coe MeasurableSet.univ, Set.preimage_univ,
-    Measure.restrict_apply MeasurableSet.univ, Set.univ_inter] at hPush
-  have hNeZero : radialMomentHaar arity univ ≠ 0 := by
-    rw [hPush]
-    exact hMass.ne'
-  exact ENNReal.toReal_pos hNeZero (measure_ne_top _ _)
-
-/-- Wrap ANY positive weight rule `(node, weight)` (`0 < slots`, `∀ j, 0 < weight j`,
-`∑ j, weight j = 1`) on `radialMomentBody arity` as a genuine `RadialFixedMomentPacket arity 0 slots`
-whose `.rule.node = node` and `.rule.weight = weight` definitionally. -/
-def radialFixedMomentPacket_of_subBall_weights {k slots : ℕ} {arity : Fin k → ℕ}
-    (hslots : 0 < slots)
-    (node : Fin slots → radialMomentBody arity)
-    (weight : Fin slots → ℝ)
-    (hpos : ∀ i, 0 < weight i)
-    (htot : ∑ i, weight i = 1) :
-    RadialFixedMomentPacket arity 0 slots where
-  rule :=
-    { node := node
-      weight := weight
-      positive := hpos
-      total := htot
-      moment := by
-        apply PiLp.ext
-        intro idx
-        exact (polynomialMomentIndex_zero_isEmpty _).elim idx }
-  full := by
-    intro ⟨r, y⟩
-    refine ⟨fun i => if i = ⟨0, hslots⟩ then r else 0, ?_⟩
-    apply Prod.ext
-    · simp
-    · apply PiLp.ext
-      intro idx
-      exact (polynomialMomentIndex_zero_isEmpty _).elim idx
-  exact_polynomial := by
-    intro p hp
-    have hEval (x : Fin (Module.finrank ℝ (radialMomentAmbient arity)) → ℝ) :
-        MvPolynomial.eval x p = p.coeff 0 := by
-      have h := polynomialPrecision_eval 0 p (polynomialPrecision_of_totalDegree 0 p hp) x
-      haveI := polynomialMomentIndex_zero_isEmpty (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-      simpa only [Fintype.sum_empty, add_zero] using h
-    simp_rw [hEval]
-    rw [MeasureTheory.integral_const, smul_eq_mul, ← Finset.sum_mul, ← Finset.mul_sum, htot, mul_one]
-  positive := radialMomentHaar_univ_pos arity
-
-theorem radialFixedMomentPacket_of_subBall_weights_node {k slots : ℕ} {arity : Fin k → ℕ}
-    (hslots : 0 < slots) (node : Fin slots → radialMomentBody arity)
-    (weight : Fin slots → ℝ) (hpos : ∀ i, 0 < weight i) (htot : ∑ i, weight i = 1) :
-    (radialFixedMomentPacket_of_subBall_weights hslots node weight hpos htot).rule.node = node :=
-  rfl
-
-theorem radialFixedMomentPacket_of_subBall_weights_weight {k slots : ℕ} {arity : Fin k → ℕ}
-    (hslots : 0 < slots) (node : Fin slots → radialMomentBody arity)
-    (weight : Fin slots → ℝ) (hpos : ∀ i, 0 < weight i) (htot : ∑ i, weight i = 1) :
-    (radialFixedMomentPacket_of_subBall_weights hslots node weight hpos htot).rule.weight = weight :=
-  rfl
-
-/-- Extensionality for `OriginalAngularAtoms` up to count equality. -/
-theorem originalAngularAtoms_eq {Θ : Type*} [MeasurableSpace Θ] {ν : Measure Θ}
-    {A B : OriginalAngularAtoms ν}
-    (hc : A.count = B.count)
-    (hp : ∀ j : Fin A.count, A.point j = B.point (Fin.cast hc j))
-    (hw : ∀ j : Fin A.count, A.weight j = B.weight (Fin.cast hc j)) :
-    A = B := by
-  rcases A with ⟨cA, pA, wA, posA, massA⟩
-  rcases B with ⟨cB, pB, wB, posB, massB⟩
-  dsimp only at hc hp hw
-  subst hc
-  have hp' : pA = pB := funext hp
-  have hw' : wA = wB := funext hw
-  subst hp'
-  subst hw'
-  rfl
-
-/-- `radialSiteMomentAtoms` of `radialFixedMomentPacket_of_subBall_weights` reproduces the exact
-`count = slots`, `point = read ∘ node`, and `weight = law₀.real univ * weight`. -/
-theorem radialSiteMomentAtoms_of_subBall_weights_spec
-    {n h : ℕ} {L M : Type*} {Hh : L → Type*} {S : Type}
-    [Fintype L]
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {owner : M → L}
-    {tensor : S ≃ₗ[ℝ] SymmetricSquare (E n)} {metric : S ≃L[ℝ] StrongDual ℝ S}
-    {r : ℝ}
-    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h) (Hh := Hh (owner xm)) site (owner xm)
-      tensor metric
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r xm)
-    (E₀ : ReachedGaussianPartition R)
-    (order : ℕ) (i : ↥E₀.labels)
-    (arity : Fin (R i.val).packet.count → ℕ)
-    (shape : (R i.val).packet.arity = fun j => arity j + 1)
-    {slots : ℕ} (hslots : 0 < slots)
-    (node : Fin slots → radialMomentBody arity)
-    (weight : Fin slots → ℝ) (hpos : ∀ j, 0 < weight j) (htot : ∑ j, weight j = 1) :
-    let A := E₀.radialSiteMomentAtoms R order i arity shape
-      (radialFixedMomentPacket_of_subBall_weights hslots node weight hpos htot)
-    A.count = slots ∧
-    (∀ j : Fin slots, A.point j =
-      radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity arity shape (node j)) ∧
-    (∀ j : Fin slots, A.weight j = (E₀.gaussian R order i).law₀.real univ * weight j) := by
-  intro A
-  refine ⟨rfl, fun _ => rfl, fun j => ?_⟩
-  have same : MeasurePreserving
-      (radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity arity shape)
-      (radialMomentHaar arity) (E₀.gaussian R order i).law₀ :=
-    radialMomentCommonRead_law (R i.val).packet.sheet (R i.val).packet.arity arity shape
-  have hUniv : (radialMomentHaar arity).real univ = (E₀.gaussian R order i).law₀.real univ := by
-    change ((radialMomentHaar arity) univ).toReal = (((E₀.gaussian R order i).law₀) univ).toReal
-    rw [← same.map_eq, Measure.map_apply same.measurable MeasurableSet.univ, Set.preimage_univ]
-  change (radialMomentHaar arity).real univ * weight j = (E₀.gaussian R order i).law₀.real univ * weight j
-  rw [hUniv]
-
-/-- Any `OriginalAngularAtoms (E₀.gaussian R order i).law₀` whose support points come from
-`radialMomentCommonRead ... (node j)` is **strictly equal** to `E₀.radialSiteMomentAtoms` of a
-degree-0 `RadialFixedMomentPacket` with `.rule.node = node`. -/
-theorem radialSiteMomentAtoms_eq_of_subBall_atoms
-    {n h : ℕ} {L M : Type*} {Hh : L → Type*} {S : Type}
-    [Fintype L]
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {owner : M → L}
-    {tensor : S ≃ₗ[ℝ] SymmetricSquare (E n)} {metric : S ≃L[ℝ] StrongDual ℝ S}
-    {r : ℝ}
-    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h) (Hh := Hh (owner xm)) site (owner xm)
-      tensor metric
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r xm)
-    (E₀ : ReachedGaussianPartition R)
-    (order : ℕ) (i : ↥E₀.labels)
-    (arity : Fin (R i.val).packet.count → ℕ)
-    (shape : (R i.val).packet.arity = fun j => arity j + 1)
-    {slots : ℕ} (hslots : 0 < slots)
-    (node : Fin slots → radialMomentBody arity)
-    (atoms : OriginalAngularAtoms (E₀.gaussian R order i).law₀)
-    (hCount : atoms.count = slots)
-    (hPoint : ∀ j : Fin slots, atoms.point (Fin.cast hCount.symm j) =
-      radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity arity shape (node j)) :
-    ∃ P : RadialFixedMomentPacket arity 0 slots,
-      P.rule.node = node ∧
-      E₀.radialSiteMomentAtoms R order i arity shape P = atoms := by
-  have same : MeasurePreserving
-      (radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity arity shape)
-      (radialMomentHaar arity) (E₀.gaussian R order i).law₀ :=
-    radialMomentCommonRead_law (R i.val).packet.sheet (R i.val).packet.arity arity shape
-  have hUniv : (radialMomentHaar arity).real univ = (E₀.gaussian R order i).law₀.real univ := by
-    change ((radialMomentHaar arity) univ).toReal = (((E₀.gaussian R order i).law₀) univ).toReal
-    rw [← same.map_eq, Measure.map_apply same.measurable MeasurableSet.univ, Set.preimage_univ]
-  have hLawPos : 0 < (E₀.gaussian R order i).law₀.real univ := by
-    rw [← hUniv]
-    exact radialMomentHaar_univ_pos arity
-  let w : Fin slots → ℝ := fun j => atoms.weight (Fin.cast hCount.symm j) / (E₀.gaussian R order i).law₀.real univ
-  have hwPos (j : Fin slots) : 0 < w j := div_pos (atoms.positive _) hLawPos
-  have hwTot : ∑ j : Fin slots, w j = 1 := by
-    dsimp only [w]
-    rw [← Finset.sum_div]
-    have hSum : ∑ j : Fin slots, atoms.weight (Fin.cast hCount.symm j) = ∑ j : Fin atoms.count, atoms.weight j :=
-      Fintype.sum_equiv (finCongr hCount.symm) _ _ (fun _ => rfl)
-    rw [hSum, atoms.mass, div_self hLawPos.ne']
-  let P := radialFixedMomentPacket_of_subBall_weights hslots node w hwPos hwTot
-  refine ⟨P, rfl, ?_⟩
-  have hSpec := radialSiteMomentAtoms_of_subBall_weights_spec R E₀ order i arity shape hslots node w hwPos hwTot
-  apply originalAngularAtoms_eq hCount.symm
-  · intro j
-    exact (hSpec.2.1 j).trans (hPoint j).symm
-  · intro j
-    calc
-      (E₀.radialSiteMomentAtoms R order i arity shape P).weight j
-          = (E₀.gaussian R order i).law₀.real univ * w j := hSpec.2.2 j
-      _ = atoms.weight (Fin.cast hCount.symm j) := mul_div_cancel₀ _ hLawPos.ne'
-
-end SubBallAtomsAdapter
-
-/-! ## Section 2: Explicit Open-Strata Two-Partition Joint-LLL Election (Band 0 ⊕ Band 1) -/
-
 section OpenStrataJointLLL
-
-/-- **Open-Strata Two-Partition Joint Subzone Election (Band 0 ⊕ Band 1)**:
-Runs ONE joint conditioned-stratum LLL draw on explicit open subsets `U₀, U₁` of
-`radialMomentBody` (with positive Haar reserve `reserve₀, reserve₁` — NO `RadialMomentStrata`
-or polynomial degree required!), returning `(node₀, node₁)` with **explicit stratum membership**
-`∀ v j, node₀ v j ∈ U₀ v.1 j` and `∀ v j, node₁ v j ∈ U₁ v.1 j`, avoiding ALL ordinary spectral
-failures and ALL mixed quartic determinant failures. -/
-theorem twoPartition_open_strata_subzones
-    {n h₀ h₁ : ℕ} {L M : Type*} {H₀ H₁ : L → Type*} {S : Type} {I : Type*}
-    [Fintype L] [DecidableEq L] [Fintype I] [DecidableEq I]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [T2Space M]
-    [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M] [CompactSpace M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M}
-    {tensor : S ≃ₗ[ℝ] SymmetricSquare (E n)} {metric : S ≃L[ℝ] StrongDual ℝ S}
-    {r₀ r₁ : ℝ} {owner₀ owner₁ : M → L}
-    (R₀ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₀) (Hh := H₀ (owner₀ xm)) site (owner₀ xm)
-      tensor metric
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₀ xm)
-    (E₀ : ReachedGaussianPartition R₀)
-    (R₁ : ∀ xm : M, OriginalSpatialSiteRoom (h := h₁) (Hh := H₁ (owner₁ xm)) site (owner₁ xm)
-      tensor metric
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k)) r₁ xm)
-    (E₁ : ReachedGaussianPartition R₁)
-    (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
-    (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
-    (step₀ step₁ : {s : ℝ // 0 < s})
-    (slots₀ sheets₀ : ℕ) (reserve₀ : ℝ≥0)
-    (slots₁ sheets₁ : ℕ) (reserve₁ : ℝ≥0)
-    (sheetBound₀ : ∀ i : ↥E₀.labels, (R₀ i.val).packet.count ≤ sheets₀)
-    (sheetBound₁ : ∀ i : ↥E₁.labels, (R₁ i.val).packet.count ≤ sheets₁)
-    (arity₀ : ∀ i : ↥E₀.labels, Fin (R₀ i.val).packet.count → ℕ)
-    (arity₁ : ∀ i : ↥E₁.labels, Fin (R₁ i.val).packet.count → ℕ)
-    (pos₀ : 0 < reserve₀) (pos₁ : 0 < reserve₁)
-    (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set (radialMomentBody (arity₀ i)))
-    (U₁ : ∀ i : ↥E₁.labels, Fin slots₁ → Set (radialMomentBody (arity₁ i)))
-    (hU₀ : ∀ i j, IsOpen (U₀ i j) ∧ ENNReal.ofReal (reserve₀ : ℝ) ≤ radialMomentHaar (arity₀ i) (U₀ i j))
-    (hU₁ : ∀ i j, IsOpen (U₁ i j) ∧ ENNReal.ofReal (reserve₁ : ℝ) ≤ radialMomentHaar (arity₁ i) (U₁ i j)) :
-    let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-    let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-    let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-    let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
-    let Key := Bank₀ ⊕ Bank₁
-    let Θ : Key → Type _ := fun a => match a with
-      | .inl a => radialMomentBody (arity₀ a.1)
-      | .inr b => radialMomentBody (arity₁ b.1)
-    let μ : ∀ a : Key, Measure (Θ a) := fun a => match a with
-      | .inl a => radialMomentHaar (arity₀ a.1)
-      | .inr b => radialMomentHaar (arity₁ b.1)
-    let roomCap₀ := materialClusterRoomPrice (n := n) M L
-    let roomBase₁ := Fintype.card L * physicalMaterialOverlap (n := n) M L
-    let centers : Key → E n := Sum.elim
-      (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
-      (fun b => physicalLatticeSite (step₁ : ℝ) b.2.1.2.val)
-    let owner : Key → L := Sum.elim (fun a => owner₀ a.1.val) (fun b => owner₁ b.1.val)
-    let reserve : ℝ≥0 := min reserve₀ reserve₁
-    ∀ (origin : Key → L → E n) (halo : ℝ), 0 ≤ halo → halo ≤ w₀ →
-    let parent := fun a : Key =>
-      Finset.univ.filter (fun b : Key => dist (centers b) (origin a (owner b)) ≤ halo)
-    ∀ (zone : Key → Finset Key), (∀ a, zone a ⊆ parent a) →
-    let bound₀ := ((roomCap₀ * sheets₀ * slots₀ : ℕ) : ℝ) * (2 * (halo / (step₀ : ℝ)) + 5) ^ n
-    let bound₁ := ((roomBase₁ * sheets₁ * slots₁ : ℕ) : ℝ) *
-      (2 * ((n : ℝ) + 1) * (halo / w₁ + 16) + 5) ^ n *
-      (2 * (16 * w₁ / (step₁ : ℝ)) + 5) ^ n
-    let cap := ⌈bound₀ + bound₁⌉₊
-    ∀ (basis : QuarticStratumTest Key → I → StrongDual ℝ (E n))
-      (rows : QuarticStratumTest Key → I → S)
-      (ratio : ∀ a, Θ a → ℝ)
-      (freq : ∀ e : QuarticStratumTest Key, ∀ a, Θ a → StrongDual ℝ (E n))
-      (wave : Key → ℝ) (fast : QuarticStratumTest Key → ℝ)
-      (ordinary mixed : ℝ) (one two : ℝ≥0),
-      (∀ e a, Measurable (freq e a)) →
-      (∀ a, (μ a).real (spectralFailure (ratio a) ordinary) ≤ one) →
-      (∀ (s : Fin 4 → Fin 3) (l : Fin 4 → Key), (some s, l) ∈ registeredClusterTests zone →
-        let e : QuarticStratumTest Key := (some s, l)
-        let m := quarticOccurrenceWord s l
-        let c := fun i => (m i : ℝ) * (fast e / wave i)
-        ∃ a ∈ m.support, ∃ b ∈ m.support, a ≠ b ∧ ∀ shift : StrongDual ℝ (E n),
-          ((μ a).prod (μ b)).real {x : Θ a × Θ b |
-            |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
-              (shift + c a • freq e a x.1 + c b • freq e b x.2)).det| ≤ mixed} ≤ two) →
-      Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
-        ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 →
-      ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → radialMomentBody (arity₀ v.1))
-        (node₁ : ∀ v : Sites₁, Fin slots₁ → radialMomentBody (arity₁ v.1)),
-        (∀ v j, node₀ v j ∈ U₀ v.1 j) ∧
-        (∀ v j, node₁ v j ∈ U₁ v.1 j) ∧
-        let draw : ∀ a : Key, Θ a := fun a => match a with
-          | .inl a => node₀ ⟨a.1, a.2.1⟩ a.2.2
-          | .inr b => node₁ ⟨b.1, b.2.1⟩ b.2.2
-        (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) ordinary) ∧
-        (∀ (s : Fin 4 → Fin 3) (l : Fin 4 → Key), (some s, l) ∈ registeredClusterTests zone →
-          let e : QuarticStratumTest Key := (some s, l)
-          let m := quarticOccurrenceWord s l
-          mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
-            (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det|) ∧
-        ∀ m : Key →₀ ℤ, 2 ≤ m.support.card → (∑ a ∈ m.support, |(m a : ℝ)|) ≤ 4 →
-          (∀ a ∈ m.support, ∀ b ∈ m.support, b ∈ zone a) →
-          ∃ s : Fin 4 → Fin 3, ∃ l : Fin 4 → Key, quarticOccurrenceWord s l = m ∧
-            let e : QuarticStratumTest Key := (some s, l)
-            mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
-              (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
-  classical
-  intro Sites₀ Sites₁ Bank₀ Bank₁ Key Θ μ roomCap₀ roomBase₁ centers owner reserve
-    origin halo haloNN haloSmall₀ parent zone hSub bound₀ bound₁ cap basis rows ratio freq wave fast
-    ordinary mixed one two freqMeas ordPaid mixedPaid numeric
-  have hResPos : 0 < reserve := lt_min pos₀ pos₁
-  let windows : ∀ a : Key, Set (Θ a) := fun a => match a with
-    | .inl a => U₀ a.1 a.2.2
-    | .inr b => U₁ b.1 b.2.2
-  have hWinOpen (a : Key) : IsOpen (windows a) := by
-    cases a with
-    | inl a => exact (hU₀ a.1 a.2.2).1
-    | inr b => exact (hU₁ b.1 b.2.2).1
-  have hFloor (a : Key) : (reserve : ℝ≥0∞) ≤ μ a (windows a) := by
-    cases a with
-    | inl a =>
-      have h0 : (reserve₀ : ℝ≥0∞) ≤ μ (.inl a) (windows (.inl a)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (hU₀ a.1 a.2.2).2
-      exact (ENNReal.coe_le_coe.mpr (min_le_left reserve₀ reserve₁)).trans h0
-    | inr b =>
-      have h1 : (reserve₁ : ℝ≥0∞) ≤ μ (.inr b) (windows (.inr b)) := by
-        simpa only [ENNReal.ofReal_coe_nnreal] using (hU₁ b.1 b.2.2).2
-      exact (ENNReal.coe_le_coe.mpr (min_le_right reserve₀ reserve₁)).trans h1
-  have hPosMass (a : Key) : 0 < μ a (windows a) :=
-    (show (0 : ℝ≥0∞) < reserve by exact_mod_cast hResPos).trans_le (hFloor a)
-  letI (a : Key) : IsFiniteMeasure (μ a) := by
-    cases a with
-    | inl a =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₀ a.1 j)))).1
-    | inr b =>
-      exact (compactMaterialHaar_spec _ _
-        (isCompact_univ_pi fun j =>
-          nativeRadialBody_compact (nativeSamplingUnitBall_compact (arity₁ b.1 j)))).1
-  let law (a : Key) : Measure ↥(windows a) :=
-    samplingProbability ((μ a).comap ((↑) : windows a → Θ a))
-  letI (a : Key) : IsProbabilityMeasure (law a) := by
-    cases a with
-    | inl a =>
-      exact radialMomentStratumLaw_probability (arity₀ a.1) (U₀ a.1 a.2.2)
-        (hWinOpen (.inl a)) (hPosMass (.inl a))
-    | inr b =>
-      exact radialMomentStratumLaw_probability (arity₁ b.1) (U₁ b.1 b.2.2)
-        (hWinOpen (.inr b)) (hPosMass (.inr b))
-  have hCapBound (a : Key) : (parent a).card ≤ cap := by
-    let z₀ : Finset Bank₀ := Finset.univ.filter fun b => Sum.inl b ∈ parent a
-    let z₁ : Finset Bank₁ := Finset.univ.filter fun b => Sum.inr b ∈ parent a
-    let iL : Bank₀ ↪ Key := ⟨Sum.inl, Sum.inl_injective⟩
-    let iR : Bank₁ ↪ Key := ⟨Sum.inr, Sum.inr_injective⟩
-    have hEq : parent a = z₀.map iL ∪ z₁.map iR := by
-      ext x
-      cases x with
-      | inl b => simp [z₀, iL, iR]
-      | inr b => simp [z₁, iL, iR]
-    have hDisj : Disjoint (z₀.map iL) (z₁.map iR) := by
-      rw [Finset.disjoint_left]
-      intro x hxL hxR
-      simp only [Finset.mem_map, iL, iR, Function.Embedding.coeFn_mk] at hxL hxR
-      rcases hxL with ⟨b, _, rfl⟩
-      rcases hxR with ⟨c, _, hc⟩
-      cases hc
-    have hCard0 : (z₀.card : ℝ) ≤ bound₀ := by
-      have hz0Eq : z₀ = Finset.univ.filter (fun b : Bank₀ =>
-          dist (physicalLatticeSite (step₀ : ℝ) b.2.1.2.val) (origin a (owner₀ b.1.val)) ≤ halo) := by
-        ext b
-        simp [z₀, parent, centers, owner]
-      rw [hz0Eq]
-      exact E₀.enlarged_cluster_grid_count R₀ w₀ bumps₀ widths₀ sheets₀ slots₀ sheetBound₀
-        step₀ (origin a) halo haloNN haloSmall₀
-    have hCard1 : (z₁.card : ℝ) ≤ bound₁ := by
-      have hz1Eq : z₁ = Finset.univ.filter (fun b : Bank₁ =>
-          dist (physicalLatticeSite (step₁ : ℝ) b.2.1.2.val) (origin a (owner₁ b.1.val)) ≤ halo) := by
-        ext b
-        simp [z₁, parent, centers, owner]
-      rw [hz1Eq]
-      exact enlarged_cluster_grid_count_any_halo R₁ E₁ w₁ bumps₁ widths₁ sheets₁ slots₁ sheetBound₁
-        step₁ (origin a) halo haloNN
-    apply (Nat.cast_le (α := ℝ)).mp
-    calc
-      ((parent a).card : ℝ) = (z₀.card : ℝ) + (z₁.card : ℝ) := by
-        rw [hEq, Finset.card_union_of_disjoint hDisj, Finset.card_map, Finset.card_map, Nat.cast_add]
-      _ ≤ bound₀ + bound₁ := add_le_add hCard0 hCard1
-      _ ≤ (cap : ℝ) := Nat.le_ceil _
-  let tests := registeredClusterTests zone
-  let bad := fun e : QuarticStratumTest Key =>
-    (fun x : (j : Fin 4) → ↥(windows (e.2 j)) => fun j => (x j).val) ⁻¹'
-      registeredQuarticFailure Θ tensor basis rows ratio freq wave fast ordinary mixed e
-        (fun a => toMeasurable (μ a) (spectralFailure (ratio a) ordinary))
-  have hWithin : ∀ e ∈ tests, ∀ j k, e.2 k ∈ parent (e.2 j) := fun e he j k =>
-    hSub _ ((Finset.mem_filter.mp he).2.1 j k)
-  have prices := registered_quartic_test_prices Θ μ windows (fun a => (hWinOpen a).measurableSet)
-    reserve hResPos hFloor tensor basis rows ratio freq wave fast ordinary mixed zone
-    freqMeas one two ordPaid mixedPaid
-  obtain ⟨pick, avoid⟩ := quartic_stratum_joint_avoidance (fun a : Key => ↥(windows a)) law
-    tests parent hWithin cap hCapBound bad (fun e _ => prices.1 e)
-    ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) prices.2 numeric
-  let node₀ : ∀ v : Sites₀, Fin slots₀ → radialMomentBody (arity₀ v.1) :=
-    fun v j => (pick (.inl ⟨v.1, v.2, j⟩)).val
-  let node₁ : ∀ v : Sites₁, Fin slots₁ → radialMomentBody (arity₁ v.1) :=
-    fun v j => (pick (.inr ⟨v.1, v.2, j⟩)).val
-  refine ⟨node₀, node₁, fun v j => (pick (.inl ⟨v.1, v.2, j⟩)).property,
-    fun v j => (pick (.inr ⟨v.1, v.2, j⟩)).property, ?_⟩
-  intro draw
-  have hSame (a : Key) : draw a = (pick a).val := by
-    cases a with
-    | inl a => rfl
-    | inr b => rfl
-  have hPassed (s : Fin 4 → Fin 3) (l : Fin 4 → Key) (tested : (some s, l) ∈ tests) :
-      let e : QuarticStratumTest Key := (some s, l)
-      let m := quarticOccurrenceWord s l
-      mixed < |(nativeRegisteredPencilMatrix tensor (basis e) (rows e)
-        (∑ a ∈ m.support, ((m a : ℝ) * (fast e / wave a)) • freq e a (draw a))).det| := by
-    intro e m
-    apply lt_of_not_ge
-    intro failure
-    apply avoid e tested
-    apply (registeredQuarticFailure_word Θ tensor basis rows ratio freq wave fast ordinary mixed s l
-      (fun a => (pick a).val)).mpr
-    refine ⟨(Finset.mem_filter.mp tested).2.2, ?_⟩
-    simpa only [hSame] using failure
-  refine ⟨?_, hPassed, ?_⟩
-  · intro a self failure
-    let e : QuarticStratumTest Key := (none, fun _ => a)
-    have tested : e ∈ tests := Finset.mem_filter.mpr ⟨Finset.mem_univ _, (fun _ _ => self), fun _ => rfl⟩
-    exact avoid e tested ((subset_toMeasurable _ _) (by simpa only [hSame] using failure))
-  · intro m multiple mass nearby
-    obtain ⟨s, l, contained, eqn, _⟩ := registeredClusterTests_complete zone m multiple mass nearby
-    exact ⟨s, l, eqn, by simpa only [eqn] using hPassed s l contained⟩
 
 /-- **Main Open-Strata Two-Partition Band-0 ⊕ Band-1 Joint-LLL Node Election**:
 Given ANY explicit open strata `(U₀, U₁)` (for instance affine pushforwards of `RadialMomentStrata`
@@ -610,7 +165,17 @@ theorem exists_twoPartition_open_strata_nodes
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
             (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₀ : ReachedGaussianPartition R₀)
+        (E₀ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₀)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₀)
         (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
         (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
           (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
@@ -620,7 +185,17 @@ theorem exists_twoPartition_open_strata_nodes
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
             (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₁ : ReachedGaussianPartition R₁)
+        (E₁ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₁)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
         (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
         (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
@@ -866,8 +441,12 @@ theorem exists_twoPartition_open_strata_nodes
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2.2.2⟩
   have hDep : Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := dependency
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
   obtain ⟨node₀, node₁, hMem₀, hMem₁, ordinaryPassed, allPassed, _⟩ :=
-    twoPartition_open_strata_subzones R₀ E₀ R₁ E₁
+    twoPartition_open_strata_subzones (H₀ := HCore) (H₁ := HCore)
+      (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
       w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁
       slots₀ sheets₀ reserve₀ slots₁ sheets₁ reserve₁
       count₀ count₁ arity₀ arity₁ pos₀ pos₁ U₀ U₁ hU₀ hU₁
@@ -983,7 +562,17 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
             (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ (par.β / 2)) p)
-        (E₀ : ReachedGaussianPartition R₀)
+        (E₀ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₀)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₀)
         (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
         (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
           (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
@@ -993,7 +582,17 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
             (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ (par.β / 2)) p)
-        (E₁ : ReachedGaussianPartition R₁)
+        (E₁ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₁)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
         (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
         (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
@@ -1244,8 +843,12 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2.2.2⟩
   have hDep : Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := dependency
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
   obtain ⟨node₀, node₁, hMem₀, hMem₁, ordinaryPassed, allPassed, _⟩ :=
-    twoPartition_open_strata_subzones R₀ E₀ R₁ E₁
+    twoPartition_open_strata_subzones (H₀ := HCore) (H₁ := HCore)
+      (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
       w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁
       slots₀ sheets₀ reserve₀ slots₁ sheets₁ reserve₁
       count₀ count₁ arity₀ arity₁ pos₀ pos₁ U₀ U₁ hU₀ hU₁
