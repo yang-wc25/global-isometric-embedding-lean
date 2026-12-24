@@ -298,12 +298,27 @@ theorem exists_twoPartition_open_strata_nodes
               gain * h₀ ^ par.detLoss <
                 |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
                   (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (draw k))).det| := by
-  obtain ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, price⟩ :=
+  have hpurch :=
     twoPartition_charged_mixed_test_price rp bank dual basis windows smoothShape spatial
-  obtain ⟨sheetMass, massOne, upper⟩ := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
-  refine ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, ?_⟩
+  let ε₀ := hpurch.choose
+  have hp1 := hpurch.choose_spec
+  let order := hp1.2.choose
+  have hp2 := hp1.2.choose_spec
+  let dimension := hp2.choose
+  have hp3 := hp2.choose_spec
+  have hp4 := hp3.2.2
+  have hmass := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
+  let sheetMass := hmass.choose
+  have massOne := hmass.choose_spec.1
+  have upper := hmass.choose_spec.2
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
+  intro exponent
+  refine ⟨hp4.1, ?_⟩
   intro inverseBound gain boundOne gainNN
-  obtain ⟨fee, feePos, mixedPrice⟩ := price inverseBound gain boundOne gainNN
+  have hpr := hp4.2 inverseBound gain boundOne gainNN
+  let fee := hpr.choose
+  have feePos := hpr.choose_spec.1
+  have mixedPrice := hpr.choose_spec.2
   let single : ℝ≥0 := (sheetMass * (bank.ordinaryRatioBudget / (r / 2))).toNNReal
   let pair : ℝ≥0 := ((sheetMass * sheetMass) * fee).toNNReal
   refine ⟨single, pair, ?_⟩
@@ -694,12 +709,27 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
               gain * h₀ ^ par.detLoss <
                 |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
                   (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (draw k))).det| := by
-  obtain ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, price⟩ :=
+  have hpurch :=
     twoPartition_charged_mixed_test_price_halfRadius rp bank dual basis windows smoothShape spatial
-  obtain ⟨sheetMass, massOne, upper⟩ := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
-  refine ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, ?_⟩
+  let ε₀ := hpurch.choose
+  have hp1 := hpurch.choose_spec
+  let order := hp1.2.choose
+  have hp2 := hp1.2.choose_spec
+  let dimension := hp2.choose
+  have hp3 := hp2.choose_spec
+  have hp4 := hp3.2.2
+  have hmass := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
+  let sheetMass := hmass.choose
+  have massOne := hmass.choose_spec.1
+  have upper := hmass.choose_spec.2
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
+  intro exponent
+  refine ⟨hp4.1, ?_⟩
   intro inverseBound gain boundOne gainNN
-  obtain ⟨fee, feePos, mixedPrice⟩ := price inverseBound gain boundOne gainNN
+  have hpr := hp4.2 inverseBound gain boundOne gainNN
+  let fee := hpr.choose
+  have feePos := hpr.choose_spec.1
+  have mixedPrice := hpr.choose_spec.2
   let single : ℝ≥0 := (sheetMass * (bank.ordinaryRatioBudget / (r / 2))).toNNReal
   let pair : ℝ≥0 := ((sheetMass * sheetMass) * fee).toNNReal
   refine ⟨single, pair, ?_⟩

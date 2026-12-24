@@ -617,7 +617,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     | inl a₀ =>
       have hce : (src₀ (ticket₀ a₀)).center = centers (.inl a₀) := by
         simpa only [Equiv.symm_apply_apply] using (srcInfo₀ (ticket₀ a₀)).1
-      have hLat := twoPartition_left_enlarged_lattice_letter_at R₀ E₀ phase waves
+      have hLat := twoPartition_left_enlarged_lattice_letter_at (Hh := HCore) (owner₀ := own₀)
+        (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₀ E₀ phase waves
         cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
         w₀ bumps₀ wide₀ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
         (ticket₀ a₀) hHitAnchor occupied seen center hCtrIn
@@ -648,7 +649,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     | inr a₁ =>
       have hce : (src₁ (ticket₁ a₁)).center = centers (.inr a₁) := by
         simpa only [Equiv.symm_apply_apply] using (srcInfo₁ (ticket₁ a₁)).1
-      have hLat := twoPartition_right_lattice_letter_at R₁ E₁ phase waves
+      have hLat := twoPartition_right_lattice_letter_at (Hh := HCore) (owner₁ := own₁)
+        (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₁ E₁ phase waves
         cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
         w₀ w₁ hwLe bumps₁ coarseWin₁ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
         (ticket₁ a₁) hHitAnchor occupied seen center hCtrIn

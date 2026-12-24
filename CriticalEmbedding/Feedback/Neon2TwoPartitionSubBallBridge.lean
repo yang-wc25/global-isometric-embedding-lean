@@ -348,10 +348,21 @@ theorem twoPartition_subBall_carrier_of_covers
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
   intro T Btrans C_hit
-  obtain ⟨A, hA, P_row, hP, gain, hGain, entry, hEpos, hEone, hCore⟩ :=
+  have hPack :=
     twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
-  refine ⟨A, hA, P_row, hP, gain, hGain, entry, hEpos, hEone, ?_⟩
+  let A := hPack.choose
+  have hP1 := hPack.choose_spec
+  let P_row := hP1.2.choose
+  have hP2 := hP1.2.choose_spec
+  let gain := hP2.2.choose
+  have hP3 := hP2.2.choose_spec
+  let entry := hP3.2.choose
+  have hP4 := hP3.2.choose_spec
+  have hCore := hP4.2.2
+  refine ⟨A, hP1.1, P_row, hP2.1, gain, hP3.1, ?_⟩
+  intro cost rates budget
+  refine ⟨entry, hP4.1, hP4.2.1, ?_⟩
   intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
     a_rad own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ slots₀ hslots₀ C₀ order₁ p₁ slots₁ hslots₁ C₁
     step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁
@@ -615,13 +626,21 @@ theorem twoPartition_subBall_carrier_of_atoms
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
   intro T Btrans C_hit
-  obtain ⟨A, hA, P_row, hP, gain, hGain, entry, hEpos, hEone, hCore⟩ :=
+  have hPack :=
     twoPartition_carrier_from_joint_packets rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
-  refine ⟨A, hA, P_row, hP, gain, hGain, entry, hEpos, hEone, ?_⟩
-  let cost := fun j : ℕ => ∑ l : Fin qFrame, materialTensorPullbackPrice j A * (‖physicalNormalColumnRead j₀ l‖ * Rrow)
-  let rates := measuredGridInverseRates α₀ L₀ (cost J) (1 + P_row * Krow) (((J.factorial : ℝ) * A ^ J) * 2) (value + 1) T J
-  let budget := measuredGridKernelCosts (cost 1) (value + 1) T 4
+  let A := hPack.choose
+  have hP1 := hPack.choose_spec
+  let P_row := hP1.2.choose
+  have hP2 := hP1.2.choose_spec
+  let gain := hP2.2.choose
+  have hP3 := hP2.2.choose_spec
+  let entry := hP3.2.choose
+  have hP4 := hP3.2.choose_spec
+  have hCore := hP4.2.2
+  refine ⟨A, hP1.1, P_row, hP2.1, gain, hP3.1, ?_⟩
+  intro cost rates budget
+  refine ⟨entry, hP4.1, hP4.2.1, ?_⟩
   intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
     own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ N₀ sheets₀ slots₀ hslots₀ C₀
     order₁ p₁ N₁ sheets₁ slots₁ hslots₁ C₁ step₀ step₁ spacing₀ spacing₁

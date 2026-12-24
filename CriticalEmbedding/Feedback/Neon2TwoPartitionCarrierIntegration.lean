@@ -309,10 +309,21 @@ theorem twoPartition_carrier_from_joint_packets
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
   intro T Btrans C_hit
-  obtain ⟨A, hA, P₀, hP, gain, hGain, entry, hEpos, hEone, hCore⟩ :=
+  have hPack :=
     twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
-  refine ⟨A, hA, P₀, hP, gain, hGain, entry, hEpos, hEone, ?_⟩
+  let A := hPack.choose
+  have hP1 := hPack.choose_spec
+  let P₀ := hP1.2.choose
+  have hP2 := hP1.2.choose_spec
+  let gain := hP2.2.choose
+  have hP3 := hP2.2.choose_spec
+  let entry := hP3.2.choose
+  have hP4 := hP3.2.choose_spec
+  have hCore := hP4.2.2
+  refine ⟨A, hP1.1, P₀, hP2.1, gain, hP3.1, ?_⟩
+  intro cost rates budget
+  refine ⟨entry, hP4.1, hP4.2.1, ?_⟩
   intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
     own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ N₀ sheets₀ degree₀ slots₀ C₀
     order₁ p₁ N₁ sheets₁ degree₁ slots₁ C₁ step₀ step₁ spacing₀ spacing₁
@@ -322,15 +333,32 @@ theorem twoPartition_carrier_from_joint_packets
     Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner anchorM roomOf traceOf ticketOf arityOf shapeOf
     ref reading idv coord chartRead rf fine waveB cmpA halo R_hit zone
     packets₀ packets₁ draw hAvoid other later d₀ d₁ index₀ index₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀
-  have hAmp1 : state.amplitude ≤ 1 := hAmp.trans hEone
-  obtain ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩ :=
-    E₀.charged_sitewise_native_velocities_with_center_radius R₀ order₀ p₀ N₀ sheets₀ slots₀ C₀ par
+  have hAmp1 : state.amplitude ≤ 1 := hAmp.trans hP4.2.1
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+    weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
+  have hvel₀ :=
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := HCore) (owner := own₀)
+      (law := constRadialLaw HCore) (body := constRadialBody HCore)
+      R₀ E₀ order₀ p₀ N₀ sheets₀ slots₀ C₀ par
       (Or.inl rfl) hAmp1 step₀ spacing₀ w₀ within₀ bumps₀ small count₀ cut₀ rate₀ value hRate₀
       early₀ adm₀ atoms₀ (fun _ _ => le_rfl) other later
-  obtain ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩ :=
-    E₁.charged_sitewise_native_velocities_with_center_radius R₁ order₁ p₁ N₁ sheets₁ slots₁ C₁ par
+  apply Exists.elim hvel₀; intro rawCov₀ h0a
+  apply Exists.elim h0a.2.2; intro src₀ h0b
+  have layoutRaw₀ := h0b.1
+  have smallBody₀ := h0b.2.1
+  have rows₀ := h0b.2.2
+  have hvel₁ :=
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := HCore) (owner := own₁)
+      (law := constRadialLaw HCore) (body := constRadialBody HCore)
+      R₁ E₁ order₁ p₁ N₁ sheets₁ slots₁ C₁ par
       (Or.inr rfl) hAmp1 step₁ spacing₁ w₁ within₁ bumps₁ small count₁ cut₁ rate₁ value hRate₁
       early₁ adm₁ atoms₁ (fun _ _ => le_rfl) other later
+  apply Exists.elim hvel₁; intro rawCov₁ h1a
+  apply Exists.elim h1a.2.2; intro src₁ h1b
+  have layoutRaw₁ := h1b.1
+  have smallBody₁ := h1b.2.1
+  have rows₁ := h1b.2.2
   let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
   let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
   let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1

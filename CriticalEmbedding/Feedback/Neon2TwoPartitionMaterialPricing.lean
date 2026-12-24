@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
-import CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomTrace
+import CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomPairCost
 import CriticalEmbedding.Feedback.Neon2TwoPartitionDetPricing
 
 noncomputable section
@@ -353,8 +353,10 @@ theorem twoPartition_registered_material_moment_word_cost
       · exact le_max_right _ _
     have h4 : B_chart i ≤ ∑ j : L, B_chart j :=
       Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
-    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
-  refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
+    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left (zero_le_one : (0 : ℝ) ≤ 1))
+  refine ⟨ε₀, openThreshold, order, dimension, po, pd, ?_⟩
+  intro exponent
+  refine ⟨positive, ?_⟩
   intro inverseBound gain hi hg
   have hch := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
   let fee := hch.choose
@@ -536,7 +538,9 @@ theorem twoPartition_charged_mixed_test_price
   let dimension := hp2.choose
   have hp3 := hp2.choose_spec
   have hp4 := hp3.2.2
-  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, hp4.1, ?_⟩
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
+  intro exponent
+  refine ⟨hp4.1, ?_⟩
   intro inverseBound gain hbound hg
   have hpay := hp4.2 inverseBound gain (zero_le_one.trans hbound) hg
   let fee := hpay.choose
@@ -748,8 +752,10 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
       · exact le_max_right _ _
     have h4 : B_chart i ≤ ∑ j : L, B_chart j :=
       Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
-    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
-  refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
+    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left (zero_le_one : (0 : ℝ) ≤ 1))
+  refine ⟨ε₀, openThreshold, order, dimension, po, pd, ?_⟩
+  intro exponent
+  refine ⟨positive, ?_⟩
   intro inverseBound gain hi hg
   have hch := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
   let fee := hch.choose
@@ -941,7 +947,9 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
   let dimension := hp2.choose
   have hp3 := hp2.choose_spec
   have hp4 := hp3.2.2
-  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, hp4.1, ?_⟩
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
+  intro exponent
+  refine ⟨hp4.1, ?_⟩
   intro inverseBound gain hbound hg
   have hpay := hp4.2 inverseBound gain (zero_le_one.trans hbound) hg
   let fee := hpay.choose
