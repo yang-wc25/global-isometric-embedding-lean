@@ -340,7 +340,7 @@ theorem exists_fixed_positive_primary_entry (n stage : ℕ) (par : PhysicalFeedb
     push_cast
     ring
   obtain ⟨entry, hEntry, entryOne, price⟩ := exists_fixed_flight_taylor_entry (blockExponent_pos stage)
-    (blockExponent_le stage) depth returns K (128 / 33) (min tolerance 1) (zero_le_one.trans one)
+    ((blockExponent_le stage).trans (by norm_num)) depth returns K (128 / 33) (min tolerance 1) (zero_le_one.trans one)
     (by norm_num) (lt_min ht zero_lt_one)
   refine ⟨entry, hEntry, entryOne, ?_⟩
   intro h hh used x band d w
