@@ -1,3 +1,6 @@
+import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
+import CriticalEmbedding.Coefficients.NativeMeasuredTerminalRun
+import CriticalEmbedding.Coefficients.NativeMeasuredNormalCover
 import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
 import CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers
 import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
@@ -41,7 +44,6 @@ import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import CriticalEmbedding.Endpoint.PhysicalHermiteTransport
 import CriticalEmbedding.Convergence.PhysicalCommonMaterialPurchase
-import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
 import CriticalEmbedding.Endpoint.SpatialPrimaryQuadrature
 import CriticalEmbedding.Convergence.PhysicalMixedBlockPrices
 import CriticalEmbedding.Convergence.PhysicalPrimaryGridCounts
@@ -60,6 +62,7 @@ noncomputable section
 
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option maxHeartbeats 400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096

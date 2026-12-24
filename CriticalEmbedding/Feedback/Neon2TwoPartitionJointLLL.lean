@@ -4,6 +4,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -53,6 +54,7 @@ open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 universe u v
 
@@ -128,7 +130,17 @@ theorem exists_twoPartition_charged_mixed_grid_packets
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
             (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₀ : ReachedGaussianPartition R₀)
+        (E₀ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₀)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₀)
         (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
         (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
           (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
@@ -138,7 +150,17 @@ theorem exists_twoPartition_charged_mixed_grid_packets
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
             (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ par.β) p)
-        (E₁ : ReachedGaussianPartition R₁)
+        (E₁ : ReachedGaussianPartition
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₁)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
         (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
         (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
@@ -380,8 +402,12 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2.2.2⟩
   have hDep : Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := dependency
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+    weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
   obtain ⟨packets₀, packets₁, ordinaryPassed, allPassed, _⟩ :=
-    twoPartition_registered_radial_moment_subzones R₀ E₀ R₁ E₁
+    twoPartition_registered_radial_moment_subzones (H₀ := HCore) (H₁ := HCore)
+      (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
       w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁
       degree₀ slots₀ sheets₀ reserve₀ degree₁ slots₁ sheets₁ reserve₁
       count₀ count₁ arity₀ arity₁ pos₀ pos₁ strata₀ strata₁

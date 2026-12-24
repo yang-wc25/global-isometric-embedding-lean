@@ -1,10 +1,11 @@
-import CriticalEmbedding.Coefficients.NativeElectionRadialRoomTrace
+import CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomTrace
 import CriticalEmbedding.Feedback.Neon2TwoPartitionDetPricing
 
 noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -54,6 +55,7 @@ open scoped AtlasParameterInstances
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 universe u v
 
