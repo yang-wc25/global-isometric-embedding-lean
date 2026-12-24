@@ -18,7 +18,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3200000
 set_option profiler true
 set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 240000
@@ -161,7 +161,7 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
 original elected cell. The radial scalar, angular coordinate and original
 sheet measure all come from the same draw used by the Gaussian position. -/
 theorem OriginalRadialRoomTrace.address_frequency_at_reference
-    {keepRegistration : Bool := false}
+    {keepRegistration : Bool}
     {i:«ι»} {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {xm:M} {a:ℝ}
     {R:OriginalSpatialSiteRoom (h:=qFrame) site i j₀ met (nativeRadialLaws (laws i))
       (nativeRadialBodies (bodies i)) a xm}
@@ -209,7 +209,9 @@ theorem OriginalRadialRoomTrace.address_frequency_at_reference
     have frequency:(P.original j).frequency
         (z,(P.original j).offset z+P.samplingRadius • (nativeRadialAngularKey _ draw).val)=
         fz.directionAt (book:=book) (raw z) P.samplingRadius u:=by
-      simpa only [MaterialHaarRoom.sheetPolynomial,one_smul] using congrArg Prod.fst tuple
+      have h := congrArg Prod.fst tuple
+      simp only [MaterialHaarRoom.sheetPolynomial, one_smul] at h
+      exact h
     exact physical.trans (congrArg (fun ξ:StrongDual ℝ Model=>α • ξ) frequency)
   refine ⟨mark,?_⟩
   intro K compact convex subset v J first rate value fee values prices c hc z hz C Z
@@ -274,7 +276,9 @@ theorem OriginalRadialRoomTrace.address_frequency_on_window
   have freq:(P.original j).frequency
       (z,(P.original j).offset z+P.samplingRadius • (nativeRadialAngularKey _ draw).val)=
       fz.directionAt (book:=book) (raw z) P.samplingRadius u:=by
-    simpa only [MaterialHaarRoom.sheetPolynomial,one_smul] using congrArg Prod.fst tuple
+    have h := congrArg Prod.fst tuple
+    simp only [MaterialHaarRoom.sheetPolynomial, one_smul] at h
+    exact h
   let field:=R.packet.original (labels j)
   have target:field.frequency (z,field.offset z+R.packet.samplingRadius • (R.packet.key (labels j) θ).val)=
       direction z:=equal.trans (congrArg (fun ξ:StrongDual ℝ Model=>α • ξ) freq)
@@ -446,7 +450,8 @@ theorem OriginalRadialRoomTrace.ordinary_sheet_price
   have hullEq:ν.real (key ⁻¹' toMeasurable μ B)=μ.real B:=by
     rw [measureReal_def,←Measure.map_apply marginal.measurable (measurableSet_toMeasurable μ B),
       marginal.map_eq,measure_toMeasurable,measureReal_def]
-  rw [actual,←menu.radius]
+  rw [menu.radius] at paid
+  rw [actual]
   exact (measureReal_mono (Set.preimage_mono (f:=key) (subset_toMeasurable μ B))).trans (hullEq.le.trans paid)
 
 
@@ -499,14 +504,18 @@ theorem OriginalRadialRoomTrace.sheet_kernel_dimension
   have value:old.frequency (z,old.offset z+P.samplingRadius • source)=
       frozen.directionAt (book:=book) raw P.samplingRadius
         (menu.sourceAngle anchors hx stamp kernel frames j source):=by
-    simpa only [MaterialHaarRoom.sheetPolynomial,one_smul] using congrArg Prod.fst tuple
+    have h := congrArg Prod.fst tuple
+    simp only [MaterialHaarRoom.sheetPolynomial, one_smul] at h
+    exact h
   have equal:fresh.frequency p=α • ξ:=(whole.2.2 z hzP t).trans
     (congrArg (fun v:StrongDual ℝ Model=>α • v) (value.trans (fit.2.2 draw).2.symm))
   have ker:(mixedStressPencil j₀ (R.normal.row z) (α • ξ)).ker=
       (mixedStressPencil j₀ (R.normal.row z) ξ).ker:=by
     ext u
-    change mixedStressPencil j₀ (R.normal.row z) (α • ξ) u=0 ↔ mixedStressPencil j₀ (R.normal.row z) ξ u=0
-    simp only [map_smul,_root_.smul_apply,smul_eq_zero,ray,false_or]
+    rw [mem_mixedStressPencil_ker_iff, mem_mixedStressPencil_ker_iff]
+    refine forall₂_congr fun t _ => ?_
+    rw [ContinuousLinearMap.smul_apply, smul_eq_zero]
+    exact or_iff_right ray
   rw [R.tensor_eq,equal,ker,dimension]
 
 

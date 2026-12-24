@@ -22,7 +22,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 3200000
 set_option profiler true
 set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 240000
@@ -166,6 +166,53 @@ local notation "RegisteredOutput" => CriticalEmbedding.E qFrame
 local notation "RegisteredJet" => ((HeldChartMark Model (n/20)×Vg)×(RegisteredOutput→L[ℝ]RegisteredOutput))×
   ((Vg→L[ℝ]RegisteredOutput)×(Model→L[ℝ]Vg→L[ℝ]RegisteredOutput))
 
+private theorem exists_pair_sum_upper {α : Type*} [Fintype α] (f : α → α → ℝ)
+    (hf : ∀ u v, 0 ≤ f u v) : ∃ B : ℝ, 0 < B ∧ ∀ u v, f u v ≤ B := by
+  refine ⟨1 + ∑ u : α, ∑ v : α, f u v,
+    add_pos_of_pos_of_nonneg one_pos
+      (Finset.sum_nonneg fun u _ => Finset.sum_nonneg fun v _ => hf u v),
+    fun u v => ?_⟩
+  have h1 : f u v ≤ ∑ w : α, f u w :=
+    Finset.single_le_sum (fun w _ => hf u w) (Finset.mem_univ v)
+  have h2 : (∑ w : α, f u w) ≤ ∑ x : α, ∑ w : α, f x w :=
+    Finset.single_le_sum (fun x _ => Finset.sum_nonneg fun w _ => hf x w) (Finset.mem_univ u)
+  exact (h1.trans h2).trans (le_add_of_nonneg_left zero_le_one)
+
+private theorem pair_ennreal_toReal_bound
+    {m₀ n₀ dim dv : ℕ} (hm : 0 < m₀) (hn : 0 < n₀) (hdim : dim ≤ dv) (hd : 0 < dv)
+    {h₀ r₀ β₀ η₀ C₀ factor₀ c₀ fee₀ : ℝ}
+    (hp : 0 < h₀) (hone : h₀ ≤ 1) (hrp : 0 < r₀) (hβ : 0 ≤ β₀) (hη : 0 ≤ η₀)
+    (hC : 0 ≤ C₀) (hfac : 0 ≤ factor₀) (hc₁ : c₀ ≤ 1 / (2 * (m₀ : ℝ))) (hc₂ : c₀ ≤ 1 / (4 * (n₀ : ℝ)))
+    {ev m₁ m₂ : ENNReal} (hm₁ : m₁ ≠ ∞) (hm₂ : m₂ ≠ ∞)
+    (hraw : ev ≤ m₁ * (ENNReal.ofReal (((r₀ * h₀ ^ β₀) ^ dim)⁻¹) *
+        ENNReal.ofReal (C₀ * (h₀ ^ (η₀ / 2)) ^ ((m₀ : ℝ)⁻¹))) +
+      (m₁ * m₂) * ENNReal.ofReal ((r₀ * h₀ ^ β₀)⁻¹ ^ 2 * factor₀ * h₀ ^ (η₀ / (4 * (n₀ : ℝ)))))
+    (hmajor : (r₀ ^ dim)⁻¹ * (m₁.toReal * C₀) + r₀⁻¹ ^ 2 * (m₁.toReal * m₂.toReal * factor₀) ≤ fee₀) :
+    ev.toReal ≤ fee₀ * h₀ ^ (c₀ * η₀ - 2 * (dv : ℝ) * β₀) := by
+  have hpos : 0 < r₀ * h₀ ^ β₀ := mul_pos hrp (Real.rpow_pos_of_pos hp _)
+  have hA : 0 ≤ m₁.toReal * C₀ := mul_nonneg ENNReal.toReal_nonneg hC
+  have hB : 0 ≤ m₁.toReal * m₂.toReal * factor₀ :=
+    mul_nonneg (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) hfac
+  have hfin₁ : m₁ * (ENNReal.ofReal (((r₀ * h₀ ^ β₀) ^ dim)⁻¹) *
+      ENNReal.ofReal (C₀ * (h₀ ^ (η₀ / 2)) ^ ((m₀ : ℝ)⁻¹))) ≠ ∞ :=
+    ENNReal.mul_ne_top hm₁ (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
+  have hfin₂ : (m₁ * m₂) * ENNReal.ofReal ((r₀ * h₀ ^ β₀)⁻¹ ^ 2 * factor₀ * h₀ ^ (η₀ / (4 * (n₀ : ℝ)))) ≠ ∞ :=
+    ENNReal.mul_ne_top (ENNReal.mul_ne_top hm₁ hm₂) ENNReal.ofReal_ne_top
+  have hred := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfin₁, hfin₂⟩) hraw
+  rw [ENNReal.toReal_add hfin₁ hfin₂, ENNReal.toReal_mul, ENNReal.toReal_mul,
+    ENNReal.toReal_mul, ENNReal.toReal_mul,
+    ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg hpos.le _)),
+    ENNReal.toReal_ofReal (mul_nonneg hC (Real.rpow_nonneg (Real.rpow_nonneg hp.le _) _)),
+    ENNReal.toReal_ofReal (mul_nonneg (mul_nonneg (sq_nonneg _) hfac) (Real.rpow_nonneg hp.le _))] at hred
+  have hana := mixed_radial_sublevel_power hm hn hdim hd hp hone hrp hβ hη hA hB hc₁ hc₂
+  have hlhs :
+      m₁.toReal * (((r₀ * h₀ ^ β₀) ^ dim)⁻¹ * (C₀ * (h₀ ^ (η₀ / 2)) ^ ((m₀ : ℝ)⁻¹))) +
+        m₁.toReal * m₂.toReal * ((r₀ * h₀ ^ β₀)⁻¹ ^ 2 * factor₀ * h₀ ^ (η₀ / (4 * (n₀ : ℝ)))) =
+      ((r₀ * h₀ ^ β₀) ^ dim)⁻¹ * (m₁.toReal * C₀) * (h₀ ^ (η₀ / 2)) ^ ((m₀ : ℝ)⁻¹) +
+        (r₀ * h₀ ^ β₀)⁻¹ ^ 2 * (m₁.toReal * m₂.toReal * factor₀) * h₀ ^ (η₀ / (4 * (n₀ : ℝ))) := by ring
+  exact hred.trans ((hlhs.le.trans hana).trans
+    (mul_le_mul_of_nonneg_right hmajor (Real.rpow_nonneg hp.le _)))
+
 /-- All the determinants used by the two-sheet sublevel bound are
 charged to the original finite book. The kernel basis is chosen once per
 first cell, independently of the second cell, the frame and the amplitude. -/
@@ -222,12 +269,12 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   have remPos:0<rem:=CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos n
     (by linarith only [rp]) (by linarith only [rp])
   have factorNN:0≤factor:=Real.rpow_nonneg (div_nonneg (mul_nonneg remPos.le hGain) hκ.le) _
-  let cost (uv:Idx×Idx):ℝ:=(r^dimension uv.2)⁻¹*(mass uv.1*C)+r⁻¹^2*(mass uv.1*mass uv.2*factor)
-  have costNN (uv:Idx×Idx):0≤cost uv:=
+  let cost (u v:Idx):ℝ:=(r^dimension v)⁻¹*(mass u*C)+r⁻¹^2*(mass u*mass v*factor)
+  have costNN (u v:Idx):0≤cost u v:=
     add_nonneg (mul_nonneg (inv_nonneg.mpr (pow_nonneg rp.le _)) (mul_nonneg ENNReal.toReal_nonneg hC.le))
       (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) factorNN))
-  let fee:=1+∑uv:Idx×Idx,cost uv
-  refine ⟨fee,add_pos_of_pos_of_nonneg one_pos (Finset.sum_nonneg (fun uv _=>costNN uv)),?_⟩
+  obtain ⟨fee, hfee, major⟩ := exists_pair_sum_upper cost costNN
+  refine ⟨fee, hfee, ?_⟩
   intro i₁ i₂ s₁ s₂ a b L hL jet₁ jet₂ sur₁ sur₂ close₁ close₂ stage par h hp one tested
     shift c₁ c₂ ρ₀ hρ ha hb idx rows K L₂ μ ν law₁ law₂ radius α
   let other:Idx:=⟨i₂,s₂,b.room,b.center⟩
@@ -242,35 +289,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   have raw:=book.addressed_radial_pair_price a b jet₁ jet₂ sur₁ sur₂ close₁ close₂
     (β idx) (rowBasis idx) L hκ (pairs idx other L hL) quad.2 haar compact spatial
     shift c₁ c₂ hp hρ pos small hGain ha hb tested
-  have A:0≤mass idx*C:=mul_nonneg ENNReal.toReal_nonneg hC.le
-  have B:0≤mass idx*mass other*factor:=mul_nonneg (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) factorNN
-  have analytic:=mixed_radial_sublevel_power hm hn dimBound hd hp one rp par.beta_pos.le par.eta_pos.le
-    A B (min_le_left _ _) (min_le_right _ _)
-  have finite₁:μ K*(ENNReal.ofReal ((radius^dimension other)⁻¹)*
-      ENNReal.ofReal (C*(h^(par.η/2))^((m:ℝ)⁻¹)))≠∞:=ENNReal.mul_ne_top mf (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
-  have finite₂:μ K*ν L₂*ENNReal.ofReal (radius⁻¹^2*factor*h^(par.η/(4*(n:ℝ))))≠∞:=ENNReal.mul_ne_top (ENNReal.mul_ne_top mf nf) ENNReal.ofReal_ne_top
-  have reduced:=ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨finite₁,finite₂⟩) raw
-  rw [ENNReal.toReal_add finite₁ finite₂] at reduced
-  simp only [ENNReal.toReal_mul,ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg pos.le _)),
-    ENNReal.toReal_ofReal (mul_nonneg hC.le (Real.rpow_nonneg (Real.rpow_nonneg hp.le _) _)),
-    ENNReal.toReal_ofReal (mul_nonneg (mul_nonneg (sq_nonneg _) factorNN) (Real.rpow_nonneg hp.le _))] at reduced
-  have major:cost (idx,other)≤fee:=
-    (Finset.single_le_sum (f:=cost) (fun x _=>costNN x) (Finset.mem_univ (idx,other))).trans
-      (le_add_of_nonneg_left zero_le_one)
-  have hmass₁ : (μ K).toReal = mass idx := rfl
-  have hmass₂ : (ν L₂).toReal = mass other := rfl
-  have hLhs :
-      (μ K).toReal * ((radius ^ dimension other)⁻¹ * (C * (h ^ (par.η / 2)) ^ ((m : ℝ)⁻¹))) +
-        (μ K).toReal * (ν L₂).toReal * (radius⁻¹ ^ 2 * factor * h ^ (par.η / (4 * (n : ℝ)))) =
-      (radius ^ dimension other)⁻¹ * (mass idx * C) * (h ^ (par.η / 2)) ^ ((m : ℝ)⁻¹) +
-        radius⁻¹ ^ 2 * (mass idx * mass other * factor) * h ^ (par.η / (4 * (n : ℝ))) := by
-    rw [hmass₁, hmass₂]; ring
-  have hRhs :
-      ((r ^ dimension other)⁻¹ * (mass idx * C) + r⁻¹ ^ 2 * (mass idx * mass other * factor)) *
-        h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β) =
-      cost (idx, other) * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β) := rfl
-  exact reduced.trans ((hLhs.le.trans analytic).trans
-    (hRhs.le.trans (mul_le_mul_of_nonneg_right major (Real.rpow_nonneg hp.le _))))
+  exact pair_ennreal_toReal_bound hm hn dimBound hd hp one rp par.beta_pos.le par.eta_pos.le
+    hC.le factorNN (min_le_left _ _) (min_le_right _ _) mf nf raw (major idx other)
 
 
 end RegisteredAddressPairs
