@@ -142,6 +142,14 @@ private lemma gram_congr_pair {n : ℕ}
       twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H₂) P₂.1) := by
   subst hH; subst hP; rfl
 
+private lemma gramCross_eq_of_gram_eq {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ}
+    (h : twoColumnGram U₁ = twoColumnGram U₂) : gramCross U₁ = gramCross U₂ := by
+  simp only [gramCross, h]
+
+private lemma gramDet_eq_of_gram_eq {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ}
+    (h : twoColumnGram U₁ = twoColumnGram U₂) : gramDet U₁ = gramDet U₂ := by
+  simp only [gramDet, h]
+
 private lemma ground_lhs_congr {n : ℕ} {V_H V_g : Type*} [NormedAddCommGroup V_g]
     (massFn : V_H → ℝ)
     {s₁ s₂ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n)}
@@ -451,9 +459,7 @@ theorem room_sheet_trace_cell_data
     have hFreqEq_r : α • src.chart (1, cell.angle pt) =
         (R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) :=
       (congrArg Prod.fst hGauss_all).symm
-    refine ⟨hGramEq, ?_, ?_, hFreqEq_r⟩
-    · unfold gramCross; rw [hGramEq]
-    · unfold gramDet; rw [hGramEq]
+    exact ⟨hGramEq, gramCross_eq_of_gram_eq hGramEq, gramDet_eq_of_gram_eq hGramEq, hFreqEq_r⟩
   · -- Part 2: Exact ground-column identity at `α = 1` for every full-sheet `θ₁`!
     intro x hxWin θ₁
     have hch := hch_mem θ₁
