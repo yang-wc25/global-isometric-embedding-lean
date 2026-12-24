@@ -1,5 +1,9 @@
+import CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
+import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance
 import CriticalEmbedding.Feedback.Neon2MainStageClosure
+import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
+import CriticalEmbedding.Feedback.Neon2MainCbkTransportBounds
 
 /-!
 # Unconditional Proof of `CriticalEmbedding.PrescribedMetricTarget` (`Neon2UnconditionalMain`)
@@ -32,9 +36,9 @@ Calls `Neon2TwoBandRootEntrance.prescribedMetricTarget_of_twoBand_radial_step`:
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1200000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -70,7 +74,6 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 zero added premises, zero weakened statements, and only standard Lean axioms
 `[propext, Classical.choice, Quot.sound]`. -/
 theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetricTarget.{u} := by
-  classical
   refine prescribedMetricTarget_of_twoBand_radial_step ?_
   intro n hn M _ _ _ _ _ _ g h₇ _ dist hd basis₀ eb j₀ met
     height hh s _hs g₀ cb db _hmargins lim refF _hsmoothRef _himmRef

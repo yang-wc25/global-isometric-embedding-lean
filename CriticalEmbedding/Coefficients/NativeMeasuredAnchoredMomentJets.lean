@@ -382,6 +382,33 @@ local notation "fixedSheet" l₁:arg => (anchors.frozen l₁).haarSheet (registr
 local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registry:=book)
 
 
+-- The coordinate transform is the private estimate in NativeAngularMomentLayouts.
+-- Keep both coordinate directions bounded by the same price in this module.
+private theorem anchored_moment_transform_bound {k:ℕ} {arity:Fin k→ℕ} (Host:Type*)
+    [NormedAddCommGroup Host] [NormedSpace ℝ Host]
+    {Angle:Type*} [NormedAddCommGroup Angle] [NormedSpace ℝ Angle]
+    (read:NativeMomentSpace arity→L[ℝ]Angle) (contract:‖read‖≤1) {B:ℝ}
+    (one:1≤B) (coordinate:‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤B) :
+    let e:=nativeMomentEuclidean arity
+    let op:=((read.comp e.symm.toContinuousLinearMap).comp (ContinuousLinearMap.snd ℝ Host _)).prod
+      (ContinuousLinearMap.fst ℝ Host _)
+    max 1 ‖op‖≤B := by
+  intro e op
+  apply max_le one
+  apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans one)
+  intro u
+  change max ‖read (e.symm u.2)‖ ‖u.1‖≤B*‖u‖
+  apply max_le
+  · calc
+      _≤‖read‖*‖e.symm u.2‖:=read.le_opNorm _
+      _≤‖e.symm u.2‖:=by simpa using mul_le_mul_of_nonneg_right contract (norm_nonneg _)
+      _≤‖e.symm.toContinuousLinearMap‖*‖u.2‖:=e.symm.toContinuousLinearMap.le_opNorm _
+      _≤B*‖u‖:=mul_le_mul coordinate (le_max_right _ _) (norm_nonneg _) (zero_le_one.trans one)
+  · change ‖u.1‖ ≤ B * ‖u‖
+    exact (le_max_left ‖u.1‖ ‖u.2‖).trans (by
+      change ‖u‖ ≤ B * ‖u‖
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right one (norm_nonneg u))
+
 private abbrev momentDerivativeNorm {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (k : ℕ) (fn : X → Y) (x : X) : ℝ := ‖iteratedFDeriv ℝ k fn x‖
@@ -472,31 +499,6 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_at
 
 
 
-private theorem native_moment_transform_bound {k:ℕ} {arity:Fin k→ℕ} (Host:Type*)
-    [NormedAddCommGroup Host] [NormedSpace ℝ Host]
-    {Angle:Type*} [NormedAddCommGroup Angle] [NormedSpace ℝ Angle]
-    (read:NativeMomentSpace arity→L[ℝ]Angle) (contract:‖read‖≤1) {B:ℝ}
-    (one:1≤B) (coordinate:‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤B) :
-    let e:=nativeMomentEuclidean arity
-    let op:=((read.comp e.symm.toContinuousLinearMap).comp (ContinuousLinearMap.snd ℝ Host _)).prod
-      (ContinuousLinearMap.fst ℝ Host _)
-    max 1 ‖op‖≤B := by
-  intro e op
-  apply max_le one
-  apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans one)
-  intro u
-  change max ‖read (e.symm u.2)‖ ‖u.1‖≤B*‖u‖
-  apply max_le
-  · calc
-      _≤‖read‖*‖e.symm u.2‖:=read.le_opNorm _
-      _≤‖e.symm u.2‖:=by simpa using mul_le_mul_of_nonneg_right contract (norm_nonneg _)
-      _≤‖e.symm.toContinuousLinearMap‖*‖u.2‖:=e.symm.toContinuousLinearMap.le_opNorm _
-      _≤B*‖u‖:=mul_le_mul coordinate (le_max_right _ _) (norm_nonneg _) (zero_le_one.trans one)
-  · change ‖u.1‖ ≤ B * ‖u‖
-    exact (le_max_left ‖u.1‖ ‖u.2‖).trans (by
-      change ‖u‖ ≤ B * ‖u‖
-      simpa only [one_mul] using mul_le_mul_of_nonneg_right one (norm_nonneg u))
-
 open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
 /-- Fixed moments compare the actual coefficient germ and its original angular
 integral. The material table is needed through order m; the additional
@@ -578,9 +580,34 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
       jets := funext actual
   rw [← hJets]
   apply result.trans
-  gcongr
-  · exact native_moment_transform_bound _ read contract one backward
-  · exact forward
+  have hstep : ∀ {a b : ℝ}, (0 : ℝ) ≤ a → a ≤ coord → (0 : ℝ) ≤ b → b ≤ coord →
+      (nativeMomentHaar P.arity).real univ *
+        ((2 * (m.factorial : ℝ) * (price * a^(degree+1+m)) * hostFee^m * b^(degree+1) /
+          (degree.factorial : ℝ)) * P.samplingRadius^(degree+1)) ≤
+      (nativeMomentHaar P.arity).real univ *
+        ((2 * (m.factorial : ℝ) * (price * coord^(degree+1+m)) * hostFee^m * coord^(degree+1) /
+          (degree.factorial : ℝ)) * P.samplingRadius^(degree+1)) := by
+    intro a b ha ha' hb hb'
+    have hpow1 := pow_le_pow_left₀ ha ha' (degree+1+m)
+    have hpow2 := pow_le_pow_left₀ hb hb' (degree+1)
+    have h1 := mul_le_mul_of_nonneg_left hpow1 nonneg
+    have hhost : 0 ≤ hostFee := zero_le_one.trans (le_max_left 1 _)
+    have hcoord : 0 ≤ coord := zero_le_one.trans one
+    have h2fac : (0 : ℝ) ≤ 2 * (m.factorial : ℝ) :=
+      mul_nonneg (by norm_num) (Nat.cast_nonneg m.factorial)
+    have h2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left h1 h2fac) (pow_nonneg hhost m)
+    have h3 := mul_le_mul h2 hpow2 (pow_nonneg hb (degree+1))
+      (mul_nonneg (mul_nonneg h2fac (mul_nonneg nonneg (pow_nonneg hcoord (degree+1+m))))
+        (pow_nonneg hhost m))
+    have h4 := div_le_div_of_nonneg_right h3 (Nat.cast_nonneg degree.factorial)
+    have h5 := mul_le_mul_of_nonneg_right h4 (pow_nonneg P.radius_pos.le (degree+1))
+    exact mul_le_mul_of_nonneg_left h5 MeasureTheory.measureReal_nonneg
+  exact hstep (zero_le_one.trans (le_max_left (1 : ℝ) _))
+    (anchored_moment_transform_bound
+      ((((HeldChartMark Model (n/20)×Vg)×(ObsOut→L[ℝ]ObsOut))×
+        ((Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut)))×(ObsOut→L[ℝ]Target))
+      read contract one backward)
+    (ContinuousLinearMap.opNorm_nonneg _) forward
 
 open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
 /-- At a fixed grid center the width, density, tuple and angular nodes stay
