@@ -48,7 +48,7 @@ def idxClamp {k : ℕ} (hk : 0 < k) (j : ℕ) : Fin k :=
   if h : j < k then ⟨j, h⟩ else ⟨0, hk⟩
 
 theorem idxClamp_lt {k : ℕ} (hk : 0 < k) (a : Fin k) : idxClamp hk a.val = a := by
-  unfold idxClamp; rw [dif_pos a.isLt]
+  simp only [idxClamp, a.isLt, ↓reduceDIte]
 
 /-- Shared collar affine phase associated with a `FixedGaussianMaterial site`. -/
 def rimAffineOfMat {site : MixedPhysicalSite Reg L n M}
@@ -73,9 +73,9 @@ theorem rimAffineOfMat_eqOn_window {site : MixedPhysicalSite Reg L n M}
     ((rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).bodyIn hBody)
   change (rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).phase
       ((site.chart m.source).symm z) = m.frequency (z - m.center)
-  rw [hAg]
-  change m.frequency z + (-(m.frequency m.center)) = m.frequency (z - m.center)
-  rw [map_sub, sub_eq_add_neg]
+  exact Eq.trans hAg (by
+    change m.frequency z + (-(m.frequency m.center)) = m.frequency (z - m.center)
+    rw [map_sub, sub_eq_add_neg])
 
 /-- Open-buffer upgrade of `rimAffineOfMat_eqOn_window`: directly discharges `hPhaseWave`
 in `solve_singleBand_transport_primary_and_mean` via `Ω = target ∩ chart.symm ⁻¹' interior (rim.body s)`! -/
@@ -99,9 +99,9 @@ theorem rimAffineOfMat_eqOn_open_of_window {site : MixedPhysicalSite Reg L n M}
     ((rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).bodyIn hBody)
   change (rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).phase
       ((site.chart m.source).symm z) = m.frequency (z - m.center)
-  rw [hAg]
-  change m.frequency z + (-(m.frequency m.center)) = m.frequency (z - m.center)
-  rw [map_sub, sub_eq_add_neg]
+  exact Eq.trans hAg (by
+    change m.frequency z + (-(m.frequency m.center)) = m.frequency (z - m.center)
+    rw [map_sub, sub_eq_add_neg])
 
 /-- At any observer point `z ∈ (site.chart o).target` with `(site.chart o).symm z ∈ site.window m.source`,
 `rimAffineOfMat rim m ∘ (site.chart o).symm` has the exact local affine germ
@@ -119,10 +119,10 @@ theorem rimAffineOfMat_germ_eq_affine {site : MixedPhysicalSite Reg L n M}
   filter_upwards [hG] with y hy
   change (rim.affine site.center site.scale m.source m.frequency (-(m.frequency m.center))).phase ((site.chart o).symm y) =
     m.frequency (site.chart m.source ((site.chart o).symm y) - m.center)
-  rw [hy]
-  change m.frequency (site.chart m.source ((site.chart o).symm y)) + (-(m.frequency m.center)) =
-    m.frequency (site.chart m.source ((site.chart o).symm y) - m.center)
-  rw [map_sub, sub_eq_add_neg]
+  exact Eq.trans hy (by
+    change m.frequency (site.chart m.source ((site.chart o).symm y)) + (-(m.frequency m.center)) =
+      m.frequency (site.chart m.source ((site.chart o).symm y) - m.center)
+    rw [map_sub, sub_eq_add_neg])
 
 end RimAffineRegisters
 
