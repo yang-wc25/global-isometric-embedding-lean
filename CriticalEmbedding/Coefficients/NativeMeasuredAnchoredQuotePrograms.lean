@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeInitialAffineFlight
 import CriticalEmbedding.Coefficients.NativeMeasuredTerminalRun
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredWeakQuotes
 

@@ -1,16 +1,19 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarRatio
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredHaarMenu
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredLayouts
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredReadings
 
-/-! Modular slice `NativeMeasuredAnchoredGaussianJets` extracted from `NativeMeasuredSmoothedShape.lean`. -/
+/-! Flight rooms and the ordinary ratio estimate for the selected labels. -/
 
 noncomputable section
 
 set_option quotPrecheck false
+set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 3200000
 set_option synthInstance.maxHeartbeats 240000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
@@ -42,16 +45,36 @@ private local instance compactAngle : CompactSpace Real.Angle := by
 
 open CategoryTheory MeasureTheory NativeStress
 open scoped Manifold MeasureTheory
-open _root_.CriticalEmbedding.Endpoint CriticalEmbedding.Reference Incidence.ActualCopies
+open _root_.CriticalEmbedding.Endpoint _root_.CriticalEmbedding.Endpoint.InvoicePrimitives CriticalEmbedding.Reference Incidence.ActualCopies
   Installation.TerminalMetricBudget Installation.FiniteInstallationFamily
 open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMetricBudget.InstalledPacket
   Installation.NativeAccelerationJets Installation.DonorGramJets Installation.FiniteStageMetricBudget GlobalEmbedding.Offline
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+section HessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
+end HessianSpaces
+attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
+
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
 
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
@@ -127,6 +150,7 @@ variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit 
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
   (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
     place.smooth hh place.immersive place.door rooms names)
+variable {names}
 variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
   (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 variable (blocks : PhysicalTransferBlocks atlas)
@@ -135,13 +159,9 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ, Model)
 local notation "Old" => VectorBundleCore.Fiber (stressBundleCore IM M)
 local notation "Amb" => ReferenceAmbient n
-local notation "Arr" => FourColumnFamily n Amb
 local notation "Nrm" => normalSpace (I := IM) f
-local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] Amb)) → ℝ)
 local notation "orderₚ" => (materialPulseInterval 4).2.1.le
 local notation "radius₁" => (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ))
-local notation "PhysicalSlow" => (M × Icc (materialPulseLower 4) (materialPulseUpper 4))
-local notation "accel" B:arg q:arg y:arg i:arg => materialSpray (f := f) radius₁ B (materialRawDecode q) y i
 local notation "Hdebit" e:arg ratios:arg p:arg t:arg cost:arg => electedInnerDebit «D» raw z m ρ sf θ d ds e δ C code
   χ weight weak fields (fun _ _ => 1) ratios p t cost
 local notation "innerData" => innerPulseRecipe «D» raw z m ρ θ ds χ ε strength weight
@@ -153,14 +173,13 @@ local notation "ψ" => originalPaidCopyWeight core copies
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Local" => Window (Register n)
   (physicalTerminalLabels (Hdebit ε ratios rp rt strength)) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
-local notation "Rnormal" => Fin ((2 * n - 1) - n)
 local notation "State" => PhysicalIterationState (n := n) (M := M)
 local notation "pull" i:arg => ((atlas.chart i).symm : Model → M)
 local notation "roomBase" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a / 8)
 local notation "actualFrame" a:arg i:arg w:arg => measuredPolarFrame «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇ place.smooth hh place.immersive place.door rooms names seeds width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors a (pull i) (w).point
 local notation "Fout" =>
   terminalInstalledMap
-    (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+    (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
       (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -178,16 +197,16 @@ local notation "Fout" =>
             doors bCount)
           pulseWidth x)))
     (Hdebit ε ratios rp rt strength)
-    (fun x => terminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    (fun x => fundedTerminalWeakReader ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)))
-    (fun i x => terminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+    (fun i x => fundedTerminalNamedAxis ((inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x)) i)
     (nativeFundedMaterials (N := criticalDim n) «D» (Hdebit ε ratios rp rt strength) z m raw rawSmooth ε ψ
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -205,11 +224,11 @@ local notation "Fout" =>
               doors bCount)
             pulseWidth x)))
       (fun x => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-        (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+        (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1
           width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
-      (paidHistoryStrength «D» χ strength (fun x =>
+      (fun i : Fin (bCount + 1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) i)
+      (fundedHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
           (referenceGraph u physicalHeight s)
@@ -231,10 +250,10 @@ local notation "Fout" =>
       (criticalGraphCoordinates n h₇ ∘ referenceGraph u height s) width
       (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) (bCount + 1))
     terminalWidth αt strength
-local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
-  (carriedTerminalWindow
+local notation "funded" i:arg y:arg start:arg => jetWithNativeTangentLift
+  (receiptCarriedWindow
     (terminalFourierChartData
-      (electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
+      (SliceCoordinates.electedFourierTable «D» raw z m ρ sf θ d ds ε δ C code seed orderₚ radius₁ B spray (materialRawDecode q)
         (fun x : M => physicalPulseCoordinate (materialPulseInterval 4).2.1
           (incomingPulseMark innerData
             (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -254,12 +273,12 @@ local notation "funded" i:arg y:arg start:arg => withNativeTangentLift
       (pull i))
     (terminalDebitChartData (Hdebit ε ratios rp rt strength) (pull i))
     (fun y₀ => (inventoryGraphCoordinates «D» h₇).toLinearIsometry.comp
-      (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
+      (HistoryCoordinates.realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
         place.immersive place.door weak member₄ (fun k y₁ => (fields.2.1 k y₁).2) fields.2.2.2.2.1
         width (fun k : Fin «D».beforePulse => A * ratios k) pulseWidth (A * rp) doors ((pull i) y₀)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ (pull i))
-    (fun j => paidHistoryStrength «D» χ strength (fun x =>
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (Recipe.pulsePhase innerData) (Recipe.phase innerData) k) j ∘ (pull i))
+    (fun j => fundedHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
         (referenceGraph u physicalHeight s)
@@ -289,22 +308,6 @@ section OriginalFrozenTarget
 variable {Fibre : Type*} [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
   (tensor : Fibre≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
 
-local notation "originalModel₀" e:arg i:arg a:arg center:arg =>
-  originalPolarTerminalModel (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (terminalWidth:=e) tensor i a center
-local notation "originalFast₀" e:arg basis₀:arg c:arg a:arg center:arg y:arg =>
-  originalPolarFastOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (terminalWidth:=e) tensor basis₀ c a center y
-local notation "smoothed₀" e:arg a:arg centers:arg start:arg small:arg stage:arg state:arg =>
-  originalSmoothedPolarOperator (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (seed:=seed) (hh:=hh) (place:=place) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
-    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
-    tensor blocks a centers start small stage state
-local notation "shapeAt₀" e:arg a:arg centers:arg start:arg small:arg stage:arg state:arg radius:arg =>
-  OriginalSmoothedShapeAt (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors) (spray:=spray) (q:=q)
-    (seeds:=seeds) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U)
-    (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=e)
-    tensor blocks a centers start small stage state radius
 
 
 section OriginalReferenceSampling
@@ -312,21 +315,10 @@ section OriginalReferenceSampling
 open Module CriticalEmbedding.NewBatch06 CriticalEmbedding.SignedPencils.P04 MeasureTheory.Measure
 open scoped Matrix.Norms.Elementwise ENNReal
 
-local notation "ObsHost" => HeldChartMark Model (n/20) × Fibre
-local notation "ObsRaw" => (CriticalEmbedding.E («D».beforePulse+1) × Amb)
 local notation "ObsOut" => CriticalEmbedding.E qFrame
-local notation "unitShell" b₀:arg c:arg k:arg =>
-  nominalUnitChartCore b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
-    (fun h x => (fields.2.1 h x).2) c tensor g k
-local notation "nominalShape" b₀:arg c:arg =>
-  nominalPacketShape b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
-    (fun h x => (fields.2.1 h x).2) c tensor
-local notation "nominalJet" b₀:arg c:arg =>
-  nominalPacketDerivative b₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B spray q
-    (fun h x => (fields.2.1 h x).2) c tensor
 
 local notation "angleMark" e:arg x:arg => centeredMaterialAngle (masterSlowMap (fundedTorusAxis n) raw) (e:ℝ) x
-local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*innerData.pulsePhase x
+local notation "realPhase" x:arg => (pulseWidth:ℝ)⁻¹*(Recipe.pulsePhase innerData) x
 local notation "terminalMark" c:arg e:arg x:arg => ((extChartAt IM c) x,angleMark e x,nominalPulseRepresentative (realPhase x))
 local notation "actualAngularKernel" e:arg x:arg =>
   materialAmbientKernel «D» raw z m ρ sf θ d ds ε δ C code (f:=f) radius₁ B (materialRawDecode q)
@@ -342,24 +334,12 @@ local notation "actualAngularKernel" e:arg x:arg =>
           (actualGraphColumns_valid innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
             place.immersive place.door weak member₄ (fun k y => (fields.2.1 k y).2) fields.2.2.2.2.1) doors bCount) pulseWidth x)
 
-local notation "materialBody" chart:arg i:arg => originalCutoffBody atlas chart i
-local notation "roomShell" basis₀:arg chart:arg i:arg => unitShell basis₀ (chart i) (materialBody chart i)
-local notation "outputRoom" basis₀:arg chart:arg i:arg =>
-  ReferenceOutputRoom f (roomShell basis₀ chart i) (fun w : ObsHost => (extChartAt IM (chart i)).symm w.1.1) names
 
-local notation "trueNodes" b₀:arg metric₀:arg coordinates:arg chart₀:arg sourceLaw:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg row₀:arg jet₀:arg =>
-  OriginalTrueKernelNodes (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas)
-    (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray) tensor b₀ metric₀ coordinates chart₀
-    sourceLaw supp₀ r₀ i₀ x₀ hx₀ row₀ jet₀
 
 
 section MeasuredNormalMean
 
 open _root_.CriticalEmbedding.Endpoint
-local notation "meanRooms" b₀:arg metric₀:arg coords₀:arg chart₀:arg law₀:arg supp₀:arg r₀:arg i₀:arg x₀:arg hx₀:arg chartN:arg y₀:arg =>
-  OriginalNormalMeanRooms (width:=width) (pulseWidth:=pulseWidth) (names:=names) (place:=place) (doors:=doors) (hh:=hh) (g:=g) (atlas:=atlas)
-    (terminalWidth:=terminalWidth) (fields:=fields) (spray:=spray) tensor b₀ metric₀ coords₀ chart₀
-    law₀ supp₀ r₀ i₀ x₀ hx₀ chartN y₀
 
 
 section FundedMeanColumns
@@ -371,19 +351,15 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
   (j₀ : Vg ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
   (basis₀ : Basis (Fin n) ℝ (CriticalEmbedding.E n)) (met : Vg ≃L[ℝ] StrongDual ℝ Vg) (eb : Basis (Fin n) ℝ (CriticalEmbedding.E n))
   (chart : «ι»→M) (i : «ι»)
-variable (law : (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+variable (law : (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
-  (support : (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
+  (support : (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
     (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
   {Fₙ : M → CriticalEmbedding.E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {scaleₙ : ℝ}
   (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
-local notation "pencilShellAt" idx:arg =>
-  nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q
-    (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g (originalCutoffBody atlas chart idx)
-local notation "pencilShell" => pencilShellAt i
 
-variable (laws : (i : «ι») → (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
-  (bodies : (i : «ι») → (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
+variable (laws : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Measure (NativeMarkSource 96 k))
+  (bodies : (i : «ι») → (nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1) B q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)) → ∀ k,Set (NativeMarkSource 96 k))
 
 
 
@@ -939,380 +915,6 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room
     rangeχ marked imm rad geom rot hd hflag hsite smooth metricPos stressEq isHaar compact mass
     atN demand force hits «near»
   exact ⟨P,same,signed,⟨menu⟩⟩
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.count_uniform
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) :
-    P.count≤∑ j:«ι»,Fintype.card (anchors.Label j true) := by
-  classical
-  exact (menu.count_le anchors hx stamp kernel frames).trans
-    (Finset.single_le_sum (fun j _=>Nat.zero_le (Fintype.card (anchors.Label j true))) (Finset.mem_univ i))
-
-
-/-- All arities come from the same finite family of frozen labels before
-its active subset is selected. -/
-def OriginalTerminalTemplates.Anchors.momentArityBound : ℕ :=
-  ∑ i:«ι»,∑ l:anchors.Label i true,(anchors.frozen l).haarArity (registry:=book)
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.arity_le
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) (j:Fin P.count) :
-    P.arity j≤anchors.momentArityBound := by
-  classical
-  let l := (menu.index j).val
-  rw [menu.arity_eq j]
-  exact (Finset.single_le_sum (fun k _=>Nat.zero_le ((anchors.frozen (i:=i) (side:=true) k).haarArity (registry:=book)))
-    (Finset.mem_univ l)).trans
-    (Finset.single_le_sum (fun u _ => Nat.zero_le (∑ k:anchors.Label u true,
-      (anchors.frozen k).haarArity (registry:=book))) (Finset.mem_univ i))
-
-/-- The common count and the restored square-root amplitude bound are
-fixed by the same early labels. The actual layout can be read directly
-in its own sheet order, without transporting its source measure. -/
-theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_layouts (degree:ℕ) :
-    ∃ slots>0,∃ amplitude>0,
-      ∀ k:ℕ,k≤∑ u:«ι»,Fintype.card (anchors.Label u true) →
-      ∀ arity:Fin k→ℕ,(∀ j,arity j≤anchors.momentArityBound) →
-        NativeMomentStrata arity degree slots ∧
-        Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt slots≤amplitude :=
-  finite_native_moment_layouts _ _ degree
-
-/-- The correction size, the allowable rejected Haar mass and the physical
-square-root amplitude sum are fixed over the complete early set of layouts. -/
-theorem OriginalTerminalTemplates.Anchors.initial_fixed_moment_packets (degree:ℕ) :
-    ∃ slots>0,∃ amplitude>0,∃ rejection>0,
-      ∀ k:ℕ,k≤∑ u:«ι»,Fintype.card (anchors.Label u true) →
-      ∀ arity:Fin k→ℕ,(∀ j,arity j≤anchors.momentArityBound) →
-        NativeMomentStrataAt arity degree slots rejection ∧
-        Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt slots≤amplitude := by
-  obtain ⟨slots,count,amplitude,positive,buy⟩:=anchors.initial_fixed_moment_layouts degree
-  obtain ⟨rejection,hr,correct⟩:=finite_native_moment_rejection _ _ degree slots
-    (fun k hk arity ha=>(buy k hk arity ha).1)
-  exact ⟨slots,count,amplitude,positive,rejection,hr,fun k hk arity ha=>
-    ⟨correct k hk arity ha,(buy k hk arity ha).2⟩⟩
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_strata
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (degree slots:ℕ) (amplitude:ℝ)
-    (early:∀ k:ℕ,k≤∑ u:«ι»,Fintype.card (anchors.Label u true) →
-      ∀ arity:Fin k→ℕ,(∀ j,arity j≤anchors.momentArityBound) →
-        NativeMomentStrata arity degree slots ∧
-        Real.sqrt ((nativeMomentHaar arity).real univ)*Real.sqrt slots≤amplitude) :
-    NativeMomentStrata P.arity degree slots ∧
-      Real.sqrt ((nativeMomentHaar P.arity).real univ)*Real.sqrt slots≤amplitude :=
-  early P.count (menu.count_uniform anchors hx stamp kernel frames) P.arity
-    (menu.arity_le anchors hx stamp kernel frames)
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.coordinate_bound
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (z:Model) (hz:z∈P.window) : ∀ u,‖(P.menu z hz).coordinates.symm u‖≤2*‖u‖ :=
-  normalized_mean_graph_coordinate_bound N y P.graph P.coordinates menu.coordinates_norm (P.inGraph hz)
-    (menu.inclusion_bound z hz)
-
-
-/-- The possible active subsets and their finite enumerations are fixed
-by the purchased anchors, including the empty subset. -/
-abbrev OriginalTerminalTemplates.Anchors.Layout :=
-  Σ i:«ι»,Finset (anchors.Label i true)
-
-
-/-- For this finite layout the angular labels, the number of physical
-columns in each menu, and the nominated slot are already specified. -/
-abbrev OriginalTerminalTemplates.Anchors.TemplateLabels (t:anchors.Layout) :=
-  Fin (Fintype.card t.2)
-
-def OriginalTerminalTemplates.Anchors.templateCount (t:anchors.Layout) (_:anchors.TemplateLabels t) : ℕ :=
-  Fintype.card t.2
-
-def OriginalTerminalTemplates.Anchors.templateDim (t:anchors.Layout) (_:anchors.TemplateLabels t) : ℕ := n
-
-def OriginalTerminalTemplates.Anchors.templateSlot (t:anchors.Layout) (a:anchors.TemplateLabels t) :
-    Fin (anchors.templateCount t a) := a
-
-def OriginalTerminalTemplates.Anchors.layoutLabel (t:anchors.Layout)
-    (j:Fin (Fintype.card t.2)) : anchors.Label t.1 true :=
-  ((Fintype.equivFin t.2).symm j).val
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.layout_readings
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) :
-    let t:anchors.Layout:=⟨i,menu.active⟩
-    P.count=Fintype.card t.2 ∧
-      ∃ slots:Fin P.count≃Fin (Fintype.card t.2),∀ j,
-        anchors.layoutLabel t (slots j)=(menu.index j).val ∧
-        P.sheet j=(anchors.frozen (anchors.layoutLabel t (slots j))).haarSheet (registry:=book) ∧
-        P.arity j=(anchors.frozen (anchors.layoutLabel t (slots j))).haarArity (registry:=book) := by
-  classical
-  refine ⟨(Fintype.card_fin _).symm.trans (Fintype.card_congr menu.index),
-    menu.index.trans (Fintype.equivFin menu.active),?_⟩
-  intro j
-  have same : anchors.layoutLabel ⟨i,menu.active⟩ ((Fintype.equivFin menu.active) (menu.index j))=
-      (menu.index j).val := congrArg Subtype.val ((Fintype.equivFin menu.active).symm_apply_apply _)
-  simpa only [Equiv.trans_apply,same] using
-    (show (menu.index j).val=(menu.index j).val ∧
-      P.sheet j=fixedSheet (menu.index j).val ∧ P.arity j=fixedArity (menu.index j).val from
-      ⟨rfl,menu.sheet_eq j,menu.arity_eq j⟩)
-
-/-- The norm of a frozen stem is bounded before the active subset of labels
-is known. The empty family contributes zero to this sum. -/
-def OriginalTerminalTemplates.Anchors.stemBudget : ℝ :=
-  ∑ i:«ι»,∑ l:anchors.Label i true,‖((anchors.frozen l).mark,(anchors.frozen l).action)‖
-
-theorem OriginalTerminalTemplates.Anchors.stem_le (l:anchors.Label i true) :
-    ‖((anchors.frozen l).mark,(anchors.frozen l).action)‖≤anchors.stemBudget := by
-  classical
-  exact (Finset.single_le_sum (fun k _=>norm_nonneg ((anchors.frozen k).mark,(anchors.frozen k).action))
-    (Finset.mem_univ l)).trans
-    (Finset.single_le_sum (fun i _=>Finset.sum_nonneg (fun k _=>norm_nonneg
-      ((anchors.frozen (i:=i) (side:=true) k).mark,(anchors.frozen k).action))) (Finset.mem_univ i))
-
-
-/-- A single bound on the angular coordinates of all fixed labels is
-available before choosing the reached room or its active subset. -/
-theorem OriginalTerminalTemplates.Anchors.angle_budget
-    (compact:∀ i l k,IsCompact (bodies i l k)) :
-    ∃ cap>0,∀ i,∀ l:anchors.Label i true,
-      let a:=anchors.frozen l
-      ∀ θ∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),‖θ‖≤cap := by
-  classical
-  let I:=Σ i:«ι»,anchors.Label i true
-  have each (j:I):∃ fee>0,∀ θ∈bodies j.1 ((anchors.frozen j.2).haarSheet (registry:=book))
-      ((anchors.frozen j.2).haarArity (registry:=book)),‖θ‖≤fee:=by
-    obtain ⟨fee,cap⟩:=(compact j.1 ((anchors.frozen j.2).haarSheet (registry:=book))
-      ((anchors.frozen j.2).haarArity (registry:=book))).bddAbove_image continuous_norm.continuousOn
-    refine ⟨max 1 fee,zero_lt_one.trans_le (le_max_left _ _),?_⟩
-    intro θ hθ
-    exact (cap ⟨θ,hθ,rfl⟩).trans (le_max_right _ _)
-  choose fee pos cap using each
-  have nonneg:0≤∑ j:I,fee j:=Finset.sum_nonneg fun j _=>(pos j).le
-  refine ⟨1+(∑ j:I,fee j),by linarith,?_⟩
-  intro i l a θ member
-  have small:=Finset.single_le_sum (fun j _=>(pos j).le) (Finset.mem_univ (⟨i,l⟩:I))
-  exact (cap ⟨i,l⟩ θ member).trans (by linarith)
-
-/-- This bijection is the outer label map for the actual Gaussian family.
-The same bijection enumerates each copy of its unique physical menu. -/
-def OriginalTerminalTemplates.Anchors.HaarMenu.slots
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) :
-    anchors.TemplateLabels ⟨i,menu.active⟩≃Fin P.count :=
-  (Fintype.equivFin menu.active).symm.trans menu.index.symm
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.slots_label
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:anchors.TemplateLabels ⟨i,menu.active⟩) :
-    anchors.layoutLabel ⟨i,menu.active⟩ j=(menu.index (menu.slots anchors hx stamp kernel frames j)).val := by
-  simp only [OriginalTerminalTemplates.Anchors.layoutLabel,OriginalTerminalTemplates.Anchors.HaarMenu.slots,
-    Equiv.trans_apply,Equiv.apply_symm_apply]
-
-def OriginalTerminalTemplates.Anchors.CoordinateMargin (physical γ:ℝ) : Prop :=
-  ∀ i x,∀ mx:x∈originalCutoffBody atlas chart i,∀ hx:x∈(extChartAt IM (chart i)).source,
-    ∀ (stamp:HeldChartMark Model (n/20)) (kernel:Set (Old x))
-      (frames:(u:M)→CriticalEmbedding.E ((2*n-1)-n)≃ₗᵢ[ℝ]Nrm u),
-    ∀ {F₁:M→Target} {e₁:OpenPartialHomeomorph M Model} {σ₁:ℝ}
-      (N:NormalMeanChart Vg qFrame F₁ e₁ σ₁) (y:Model) (P:MaterialHaarRoom (laws i) (bodies i) N y),
-      ∀ {angularScale:ℝ},anchors.HaarMenu hx stamp kernel frames P angularScale → N.metric y=met →
-      (∀ v∈(N.row y).ker,stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm v)
-        ((originalChartTensorEquiv j₀ hx).symm v)=1 → ∃ j,physical≤(P.menu y P.atCenter).column j v) →
-      ∀ u:CriticalEmbedding.E n,‖u‖=1 → ∃ j,γ≤ inner ℝ (P.vector y j) u
-
-theorem OriginalTerminalTemplates.Anchors.coordinate_margin
-    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (physical:ℝ) (positive:0<physical) :
-    ∃ γ>0,anchors.CoordinateMargin physical γ := by
-  obtain ⟨γ,hγ,paid⟩ := original_cutoff_coordinate_margin_all (atlas:=atlas) basis₀ j₀ g chart charts
-    met physical positive
-  refine ⟨γ,hγ,?_⟩
-  intro i x mx hx stamp kernel frames _ _ _ N y P angularScale menu metric floor u unit
-  obtain ⟨j,hj⟩ := paid _ i x mx N y (P.inDomain P.atCenter) (P.menu y P.atCenter) metric
-    (menu.coordinate_bound anchors hx stamp kernel frames y P.atCenter) floor u unit
-  exact ⟨j,by simpa only [P.vector_eq y P.atCenter] using hj⟩
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.joint_column_at_scale
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) (z:Model) (hz:z∈P.window) (stress:N.stress=j₀) (metric:N.metric z=met) :
-    let fz := anchors.frozen (menu.index j).val
-    (P.menu z hz).column j=(fz.jointColumnAtScale (registry:=book) angularScale)
-      (((fz.mark,fz.action),(N.row z,fderiv ℝ N.row z)),N.frame z) := by
-  rw [P.menu_column z hz,menu.column_eq j z]
-  exact ((anchors.frozen (menu.index j).val).jointColumnAtScale_at (registry:=book) (N:=N) angularScale z stress metric).symm
-
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.joint_column
-    {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P)
-    (j:Fin P.count) (z:Model) (hz:z∈P.window) (stress:N.stress=j₀) (metric:N.metric z=met) :
-    let fz := anchors.frozen (menu.index j).val
-    (P.menu z hz).column j=(fz.jointColumn (registry:=book))
-      (((fz.mark,fz.action),(N.row z,fderiv ℝ N.row z)),N.frame z) := by
-  rw [P.menu_column z hz,menu.column_eq j z]
-  exact ((anchors.frozen (menu.index j).val).jointColumn_at (registry:=book) (N:=N) z stress metric).symm
-
-open MeasureTheory Endpoint in
-theorem matchingRadialSheet {H:Type*}
-    (body:H→∀k,Set (NativeMarkSource 96 k)) (law:H→∀k,Measure (NativeMarkSource 96 k))
-    {i₁ i₂:H} {k₁ k₂:ℕ} (sheet:i₁=i₂) (arity:k₁=k₂) :
-    ∃ read:nativeRadialBody (body i₁ k₁)≃ᵐnativeRadialBody (body i₂ k₂),
-      MeasurePreserving read
-        (compactMaterialHaar (nativeRadialBody (body i₁ k₁)) (nativeRadialLaw (law i₁ k₁)))
-        (compactMaterialHaar (nativeRadialBody (body i₂ k₂)) (nativeRadialLaw (law i₂ k₂))) ∧
-      ∀ t,(nativeRadialSourceSplit k₂ (read t).val)=
-        (matchingAngularSpace arity (nativeRadialAngularKey _ t).val,(nativeRadialSourceSplit k₁ t.val).2) := by
-  cases sheet
-  cases arity
-  exact ⟨MeasurableEquiv.refl _,MeasurePreserving.id _,fun _=>rfl⟩
-
-open MeasureTheory Endpoint in
-/-- Both components of the original radial draw are preserved by the
-coordinate identification between the material label and the early sheet. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.radial_source_angle
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale) (j:Fin P.count) :
-    let fz:=anchors.frozen (menu.index j).val
-    let K:=bodies i (fz.haarSheet (registry:=book)) (fz.haarArity (registry:=book))
-    let μ:=laws i (fz.haarSheet (registry:=book)) (fz.haarArity (registry:=book))
-    ∃ read:nativeRadialBody (bodies i (P.sheet j) (P.arity j))≃ᵐnativeRadialBody K,
-      MeasurePreserving read
-        (compactMaterialHaar (nativeRadialBody (bodies i (P.sheet j) (P.arity j)))
-          (nativeRadialLaw (laws i (P.sheet j) (P.arity j))))
-        (compactMaterialHaar (nativeRadialBody K) (nativeRadialLaw μ)) ∧
-      ∀ t,(nativeRadialSourceSplit _ (read t).val)=
-        (menu.sourceAngle anchors hx stamp kernel frames j (nativeRadialAngularKey _ t).val,
-          (nativeRadialSourceSplit _ t.val).2) :=
-  matchingRadialSheet (bodies i) (laws i) (menu.sheet_eq j) (menu.arity_eq j)
-
-
-/-- The angular map of one label in the actual product source is a
-coordinate projection followed by an isometry. Its norm is at most one
-for every size of the active menu. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.product_angle_norm
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) :
-    let proj:((h:Fin P.count)→NativeMarkSource 96 (P.arity h))→L[ℝ]NativeMarkSource 96 (P.arity j):=
-      ContinuousLinearMap.proj j
-    ‖(menu.sourceAngle anchors hx stamp kernel frames j).toContinuousLinearEquiv.toContinuousLinearMap.comp proj‖≤1 := by
-  intro proj
-  apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
-  intro θ
-  change ‖menu.sourceAngle anchors hx stamp kernel frames j (θ j)‖≤1*‖θ‖
-  rw [LinearIsometryEquiv.norm_map,one_mul]
-  exact norm_le_pi_norm θ j
-
-/-- The early angular bound covers the entire common product body at once.
-Only the fixed labels enter the bound, and the norm on the common product
-is its finite supremum. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.product_body_bound
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (cap:ℝ) (nonneg:0≤cap)
-    (paid:∀ l:anchors.Label i true,let a:=anchors.frozen l
-      ∀ t∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),‖t‖≤cap)
-    (θ:(j:Fin P.count)→NativeMarkSource 96 (P.arity j))
-    (member:∀ j,θ j∈bodies i (P.sheet j) (P.arity j)) : ‖θ‖≤cap := by
-  apply (pi_norm_le_iff_of_nonneg nonneg).mpr
-  intro j
-  have bound:=paid (menu.index j).val (menu.sourceAngle anchors hx stamp kernel frames j (θ j))
-    (menu.sourceAngle_maps anchors hx stamp kernel frames j (member j))
-  simpa only [LinearIsometryEquiv.norm_map] using bound
-
-theorem corresponding_angular_sample {H:Type*} (body:H→∀ k,Set (NativeMarkSource 96 k))
-    {i₁ i₂:H} {k₁ k₂:ℕ} (sheet:i₁=i₂) (arity:k₁=k₂) (θ:body i₁ k₁) :
-    ∃ t:body i₂ k₂,HEq θ.val t.val := by
-  cases sheet
-  cases arity
-  exact ⟨θ,HEq.rfl⟩
-
-theorem read_corresponding_angle {B₀:Type*} {k₁ k₂:ℕ} (arity:k₁=k₂)
-    {f₁:NativeMarkSource 96 k₁→B₀} {f₂:NativeMarkSource 96 k₂→B₀} (field:HEq f₁ f₂)
-    {θ₁:NativeMarkSource 96 k₁} {θ₂:NativeMarkSource 96 k₂} (sample:HEq θ₁ θ₂) (a:ℝ) :
-    f₁ (a • θ₁)=f₂ (a • θ₂) := by
-  cases arity
-  rw [eq_of_heq field,eq_of_heq sample]
-
-/-- Equality holds at every angular increment, so angular derivatives at
-a boundary point of the compact integration body use the same formula. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian_at_shift
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) (z:Model) (metric:N.metric z=met) (scale:ℝ)
-    (θ:NativeMarkSource 96 (P.arity j)) (d:ℝ) :
-    let a:=anchors.frozen (menu.index j).val
-    let mark:=P.sheetPolynomial j 1 (z,(P.original j).offset z+scale • θ) d
-    (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))=
-      a.gaussianRaw book (scale • menu.sourceAngle anchors hx stamp kernel frames j θ,
-        frozen_mean_host N (a.mark,a.action) z) := by
-  intro a mark
-  exact (P.sheetPolynomial_parameters j z (scale • θ) d).trans
-    (read_corresponding_angle (menu.arity_eq j) (menu.gaussian_eq j z metric)
-      (matchingAngularSpace_heq (menu.arity_eq j) θ) scale)
-
-/-- At a point of the compact-center collar the actual Gaussian parameters
-agree as germs in the original angular input, the width, and the center.
-Every named copy of the ground coefficient uses the same two vectors. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.coefficient_gaussian_germ
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (metric:N.metric=(fun _=>met)) (j:Fin P.count)
-    {Θ:Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
-    (project:Θ→L[ℝ]NativeMarkSource 96 (P.arity j))
-    {count:ℕ} (coefficient:Θ×(ℝ×Model)→PolynomialMark (Fin count) n (criticalDim n))
-    (θ:Θ) (d:ℝ) (z:Model)
-    (same:coefficient =ᶠ[𝓝 (θ,(d,z))] fun p=>repeatGroundCoefficient count
-      (P.sheetPolynomial j 1 (p.2.2,(P.original j).offset p.2.2+P.samplingRadius • project p.1) p.2.1))
-    (l:Fin count) :
-    let a:=anchors.frozen (menu.index j).val
-    let angle:Θ→L[ℝ]NativeMarkSource 96 (a.haarArity (registry:=book)):=
-      (menu.sourceAngle anchors hx stamp kernel frames j).toContinuousLinearEquiv.toContinuousLinearMap.comp project
-    (fun p=>let mark:=coefficient p
-      (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff l,mark.imagCoeff l))))) =ᶠ[𝓝 (θ,(d,z))]
-      fun p=>a.gaussianRaw book (P.samplingRadius • angle p.1,
-        frozen_mean_host N (a.mark,a.action) p.2.2) := by
-  intro a angle
-  filter_upwards [same] with p hp
-  simp only [hp,repeatGroundCoefficient]
-  exact menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j p.2.2 (congrFun metric p.2.2)
-    P.samplingRadius (project p.1) p.2.1
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.coefficient_gaussian_jet_eq
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (metric:N.metric=(fun _=>met)) (j:Fin P.count)
-    {Θ:Type*} [NormedAddCommGroup Θ] [NormedSpace ℝ Θ]
-    (project:Θ→L[ℝ]NativeMarkSource 96 (P.arity j))
-    {count:ℕ} (coefficient:Θ×(ℝ×Model)→PolynomialMark (Fin count) n (criticalDim n))
-    (θ:Θ) (d:ℝ) (z:Model)
-    (same:coefficient =ᶠ[𝓝 (θ,(d,z))] fun p=>repeatGroundCoefficient count
-      (P.sheetPolynomial j 1 (p.2.2,(P.original j).offset p.2.2+P.samplingRadius • project p.1) p.2.1))
-    (l:Fin count) (k:ℕ) :
-    let a:=anchors.frozen (menu.index j).val
-    let angle:Θ→L[ℝ]NativeMarkSource 96 (a.haarArity (registry:=book)):=
-      (menu.sourceAngle anchors hx stamp kernel frames j).toContinuousLinearEquiv.toContinuousLinearMap.comp project
-    iteratedFDeriv ℝ k (fun p=>let mark:=coefficient p
-      (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff l,mark.imagCoeff l))))) (θ,(d,z))=
-      iteratedFDeriv ℝ k (fun p=>a.gaussianRaw book (P.samplingRadius • angle p.1,
-        frozen_mean_host N (a.mark,a.action) p.2.2)) (θ,(d,z)) := by
-  intro a angle
-  exact ((menu.coefficient_gaussian_germ anchors hx stamp kernel frames metric j project coefficient
-    θ d z same l).iteratedFDeriv (𝕜:=ℝ) k).self_of_nhds
-
-/-- The actual polynomial in the room has the original addressed
-frequency, two Hessians and both ground vectors for every displacement. -/
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.sheet_gaussian
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) (z:Model) (hm:N.metric z=met) (θ:bodies i (P.sheet j) (P.arity j)) :
-    let fz:=anchors.frozen (menu.index j).val
-    ∃ u:bodies i (fz.haarSheet (registry:=book)) (fz.haarArity (registry:=book)),HEq θ.val u.val ∧
-      ∀ scale d:ℝ,
-        let point:=(z,(P.original j).offset z+scale • θ.val)
-        let mark:=P.sheetPolynomial j 1 point d
-        (mark.frequency,(mark.damping,(mark.chirp,(mark.realCoeff 0,mark.imagCoeff 0))))=
-          fz.gaussianRaw book (scale • u.val,frozen_mean_host N (fz.mark,fz.action) z) := by
-  intro fz
-  obtain ⟨u,matched⟩:=corresponding_angular_sample (bodies i) (menu.sheet_eq j) (menu.arity_eq j) θ
-  refine ⟨u,matched,?_⟩
-  intro scale d point mark
-  exact (P.sheetPolynomial_parameters j z (scale • θ.val) d).trans
-    (read_corresponding_angle (menu.arity_eq j) (menu.gaussian_eq j z hm) matched scale)
-
-def OriginalTerminalTemplates.Anchors.HaarMenu.CommonPair
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y} (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (nominal:(Vg→L[ℝ]ObsOut) × (Model→L[ℝ]Vg→L[ℝ]ObsOut)) : Prop :=
-  ∀ j:Fin P.count,let l:anchors.Label i true:=(menu.index j).val
-    ∃ z:l.1.val.core ×ˢ orthogonalOutputActions ObsOut,∃ member:z∈(anchors.family i true l.1).window l.2,
-      (anchors.matched l z member).nominalJetPair book=nominal
 
 open MeasureTheory Endpoint in
 theorem matchingAngularSpace_failure {H:Type*}
