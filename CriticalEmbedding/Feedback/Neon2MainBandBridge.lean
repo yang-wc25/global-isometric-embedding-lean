@@ -39,7 +39,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -87,31 +87,7 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
-private abbrev bridgeMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev bridgeMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-attribute [local instance 2300] bridgeMapNorm bridgeMapSpace
-
-private abbrev bridgeFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-private abbrev bridgeFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (ChartForm V) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-attribute [local instance 2400] bridgeFormNorm bridgeFormSpace
-
-private abbrev bridgeStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
-    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
-  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
-
-attribute [local instance 2400] bridgeStressReaderNorm
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
 
@@ -149,11 +125,8 @@ private theorem bandBridge_embIdx_and_srcAt
     {own : M → L} {a_scale : ℝ} {Hh : L → Type*}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
       (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm}
-    {E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
-      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
-      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R}
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) a_scale xm}
+    {E₀ : ReachedGaussianPartition R}
     {arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ}
     {hShape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1}
     {d r_step : Pos} {slots : ℕ}
@@ -162,7 +135,7 @@ private theorem bandBridge_embIdx_and_srcAt
     (hSiteInGrid : ∀ (i : ↥E₀.labels) (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)),
       m.val ∈ physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val))
         (isCompact_closedBall _ _) r_step)
-    (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step), Fin slots → radialMomentBody (arity v.1))
+    (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step), Fin slots → ↥(radialMomentBody (arity v.1)))
     (tag : ℕ → Reg)
     (src : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))),
         Fin 1 × Fin slots)) → FixedGaussianMaterial site)
@@ -287,11 +260,8 @@ private theorem bandBridge_body_geom
     {own : M → L} {a_scale : ℝ} {Hh : L → Type*}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
       (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm}
-    {E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
-      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
-      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R}
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) a_scale xm}
+    {E₀ : ReachedGaussianPartition R}
     {w d r_step : Pos} {ν : ℝ}
     {χ : X → ℝ} {R_χ : ℝ} (hχSupp : tsupport χ ⊆ closedBall (0 : X) R_χ)
     (hPad : R_χ * ((d : ℝ) / site.amplitude ^ ν) ≤ (1 / 2 : ℝ) * (w : ℝ))
@@ -350,11 +320,8 @@ private theorem bandBridge_occ
     {own : M → L} {a_scale : ℝ} {Hh : L → Type*}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
       (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm}
-    {E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
-      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
-      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R}
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) a_scale xm}
+    {E₀ : ReachedGaussianPartition R}
     {arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ}
     {hShape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1}
     {r_stage sheetsCap slots P_quad : ℕ}
@@ -462,11 +429,8 @@ private theorem bandBridge_metaOut_and_keySupp
     {own : M → L} {a_scale : ℝ} {Hh : L → Type*}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
       (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm}
-    {E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
-      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
-      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R}
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) a_scale xm}
+    {E₀ : ReachedGaussianPartition R}
     {r_stage : ℕ} {par : PhysicalFeedbackParameters n r_stage}
     {w d : Pos} {ν : ℝ} {χ : X → ℝ} {R_χ : ℝ}
     {tag : ℕ → Reg}
@@ -571,11 +535,8 @@ theorem run_band_transport_with_elected_rules
     {Hh : L → Type*}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀
       (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : Hh (own xm)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : Hh (own xm)) k => nativeSamplingUnitBall k)) a_scale xm)
-    (E₀ : ReachedGaussianPartition (H := Hh) (owner := own)
-      (law := fun i => nativeRadialLaws (fun (_ : Hh i) k => (volume : Measure (NativeMarkSource 96 k))))
-      (body := fun i => nativeRadialBodies (fun (_ : Hh i) k => nativeSamplingUnitBall k)) R)
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) a_scale xm)
+    (E₀ : ReachedGaussianPartition R)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
     (sheetsCap slots : ℕ) (hslots : 0 < slots)
@@ -892,7 +853,7 @@ theorem run_band_transport_with_elected_rules
         ContDiffOn ℝ ∞ (fun x => Real.sqrt (σ x)) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
         WeightedJetBound (J_neu + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (fun x => Real.sqrt (σ x)) C_sqrt)
     -- Elected sub-ball packets, nodes, and registered `src` / `(phase, wave, keyOwner, keyCenter, keyScale)`
-    (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step), Fin slots → radialMomentBody (arity v.1))
+    (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step), Fin slots → ↥(radialMomentBody (arity v.1)))
     (pack_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step),
       RadialFixedMomentPacket (arity v.1) P_quad slots)
     (hNodePull : ∀ v l, (node_all v l).val = t₀ v.1 + ρ_sub • ((pack_all v).rule.node l).val)
