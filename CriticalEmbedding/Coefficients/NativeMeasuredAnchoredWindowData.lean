@@ -401,7 +401,7 @@ structure OriginalTerminalTemplates.Anchors.HaarMenu.TemplateWindow
   margin : ∀ z∈domain,∀ a:anchors.TemplateLabels ⟨i,menu.active⟩,∀ u:CriticalEmbedding.E n,‖u‖=1 →
     let raw:=P.templateRaw (menu.slots anchors hx stamp kernel frames) z a
     ∃ j,γ≤ inner ℝ (raw.2.1 (raw.1 j)) u
-  hull : ∀ z∈domain,Metric.closedBall (0:CriticalEmbedding.E n) γ⊆convexHull ℝ (range (P.vector z))
+  «hull» : ∀ z∈domain,Metric.closedBall (0:CriticalEmbedding.E n) γ⊆convexHull ℝ (range (P.vector z))
   accept : ∀ z∈P.window,_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁ →
     ‖N.frame z‖<upper → ‖P.templateRaw (menu.slots anchors hx stamp kernel frames) z‖<rawCost →
     (∀ j,‖P.vector z j-P.vector y j‖<γ) → z∈domain
@@ -529,8 +529,8 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.spatial_prices_of_jet
   have eq : EqOn (fun z=>N.primaryColumn z (P.sheetLaw j) (P.mark j z))
       (fun z=>live.jointColumnAtScale (registry:=book) angularScale (frozen_mean_host N stem z)) P.window := by
     intro z hz
-    rw [←P.menu_column z hz j]
-    exact menu.joint_column_at_scale anchors hx stamp kernel frames j z hz stress (metric (P.inDomain hz))
+    exact (P.menu_column z hz j).symm.trans
+      (menu.joint_column_at_scale anchors hx stamp kernel frames j z hz stress (metric (P.inDomain hz)))
   let H:=max (max ‖stem‖ (max R R₁)) S
   have hH : H≤host := max_le_max (max_le_max (anchors.stem_le l) le_rfl) le_rfl
   have hH₀ : 0≤H := framePaid.1.trans (le_max_right _ _)

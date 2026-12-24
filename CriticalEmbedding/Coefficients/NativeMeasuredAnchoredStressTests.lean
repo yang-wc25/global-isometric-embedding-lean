@@ -601,7 +601,7 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.template_window
     rw [inner_sub_left,unit,mul_one,norm_sub_rev] at h₁
     exact ⟨j,by linarith⟩
   refine ⟨{domain:=W,opened:=op,center:=cy,subset:=sub,row_near:=fun _ hz=>hz.1.1.1.2,
-    frame_bound:=?_,regular:=reg.mono sub,cost:=?_,margin:=?_,hull:=?_,accept:=accept}⟩
+    frame_bound:=?_,regular:=reg.mono sub,cost:=?_,margin:=?_,«hull»:=?_,accept:=accept}⟩
   · intro z hz
     have h:‖N.frame z‖<upper:=by simpa only [Metric.mem_ball,dist_zero_right] using hz.1.1.2
     exact h.le

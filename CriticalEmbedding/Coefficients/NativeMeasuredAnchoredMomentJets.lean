@@ -548,7 +548,10 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
     v.property P.radius_pos.le nonneg (le_max_left 1 _) openU smoothU path N.openDomain hz
     (frozen_mean_host_smooth N stem) all hi
   dsimp only at result
-  simp only [actual] at result
+  have hJets : (fun θ : nativeMomentBody P.arity =>
+      iteratedFDeriv ℝ m (fun u => a.gaussianRaw book (P.samplingRadius • read θ.val, host u)) z) =
+      jets := funext actual
+  rw [← hJets]
   apply result.trans
   gcongr
   · exact native_moment_transform_bound _ read contract one backward
@@ -625,7 +628,13 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
       momentDerivativeNorm b response (a.gaussianRaw book (t • (P.samplingRadius • read θ.val),H),Y)≤profileFee:=by
     have original:=menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j c (congrFun metric c)
       (t*P.samplingRadius) (θ.val j) width
-    rw [smul_smul,←original]
+    rw [smul_smul]
+    change momentDerivativeNorm b response
+      ((anchors.frozen (menu.index j).val).gaussianRaw book
+        ((t * P.samplingRadius) • menu.sourceAngle anchors hx stamp kernel frames j (θ.val j),
+          frozen_mean_host N ((anchors.frozen (menu.index j).val).mark,
+            (anchors.frozen (menu.index j).val).action) c), Y) ≤ profileFee
+    rw [← original]
     exact responsePrice θ _ (mulIn ht) b hb
   have same(θ:nativeMomentBody P.arity):iteratedFDeriv ℝ m
       (fun u:Model=>response (a.gaussianRaw book (P.samplingRadius • read θ.val,H),u)) Y=jets θ:=by
@@ -637,7 +646,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
     Y m P.samplingRadius price profileFee coord P.radius_pos.le posFee one forward backward
     op sU path paidRaw paidProfile
   dsimp only at result
-  simpa only [same] using result
+  have hJets : (fun θ : nativeMomentBody P.arity =>
+      iteratedFDeriv ℝ m (fun u : Model =>
+        response (a.gaussianRaw book (P.samplingRadius • read θ.val, H), u)) Y) = jets :=
+    funext same
+  rw [← hJets]
+  exact result
 
 end FirstAnchoredMenu
 end FundedMeanColumns
