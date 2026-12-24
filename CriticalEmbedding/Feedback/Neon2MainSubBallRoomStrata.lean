@@ -347,12 +347,18 @@ theorem room_resonanceFree_subBall_and_openStrata
       _ ≤ L_ratio * ((R_row₂ / (w_big : ℝ)) * t_room + a * dist θ' θ₀) :=
           mul_le_mul_of_nonneg_left (add_le_add hMax le_rfl) hLrNN
       _ = (L_ratio * (R_row₂ / (w_big : ℝ))) * t_room + L_ratio * a * dist θ' θ₀ := by ring
-  obtain ⟨t₀, ht₀Mem, ht₀Res⟩ := hUnifSpec.2.2.2.2.2 R.packet.count arity hArityLe R.center
+  have ht₀Ex := hUnifSpec.2.2.2.2.2 R.packet.count arity hArityLe R.center
     t_room a htRoom ha hSepMax1 ratioFn plusFn minusFn (L_ratio * (R_row₂ / (w_big : ℝ)))
     hFail hModel hLip hLzCap
+  let t₀ := ht₀Ex.choose
+  have ht₀Mem := ht₀Ex.choose_spec.1
+  have ht₀Res := ht₀Ex.choose_spec.2
   have hResAll := (ht₀Res c_sub_min hcSubPos le_rfl).2
-  obtain ⟨U_sub, hUopenMeas, hUpull⟩ :=
+  have hUEx :=
     subBall_pushforward_radialMomentStrata arity hresPos hStrata ht₀Mem hρPos hρHalf
+  let U_sub := hUEx.choose
+  have hUopenMeas := hUEx.choose_spec.1
+  have hUpull := hUEx.choose_spec.2
   refine ⟨t₀, U_sub, ht₀Mem, ?_, fun s => ⟨(hUopenMeas s).1, ?_⟩, fun node hNode => ?_⟩
   · intro j z' hz' u hu u₁ hu₁ v₁ hv₁
     have hGap := (hResAll j z' hz' u hu u₁ hu₁ v₁ hv₁).1
@@ -363,8 +369,8 @@ theorem room_resonanceFree_subBall_and_openStrata
       have h1 := mul_le_mul_of_nonneg_right hPow hresPos.le
       linarith only [h1]
     exact (ENNReal.ofReal_le_ofReal hScale).trans (hUopenMeas s).2
-  · obtain ⟨pack, hEq⟩ := hUpull node hNode
-    exact ⟨pack, fun s => congrArg Subtype.val (hEq s)⟩
+  · have hPack := hUpull node hNode
+    exact ⟨hPack.choose, fun s => congrArg Subtype.val (hPack.choose_spec s)⟩
 
 end PerRoomSubBallStrata
 
