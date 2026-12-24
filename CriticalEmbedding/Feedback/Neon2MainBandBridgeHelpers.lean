@@ -85,17 +85,17 @@ private lemma eq_of_equiv_symm_apply {α β γ : Type*} (e : α ≃ β)
     (f : α → γ) (a : α) : f (e.symm (e a)) = f a :=
   congrArg f (Equiv.symm_apply_apply e a)
 
-private lemma embIdx_injective_of_equiv {ι : Type*} {G : ι → Type*} {N_i : ι → ℕ} {N slots : ℕ}
-    {A B : ι → Type*}
+private lemma embIdx_injective_of_equiv {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI → ℕ} {N slots : ℕ}
+    {A B : IdxI → Type*}
     (eG : ∀ i, G i ≃ Fin (N_i i))
-    (e : (Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots) ≃ Fin N)
+    (e : (Σ q : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin slots) ≃ Fin N)
     (toG : ∀ i, A i → B i → G i)
     (hToG : ∀ i a₁ b₁ a₂ b₂, toG i a₁ b₁ = toG i a₂ b₂ → a₁ = a₂ ∧ b₁ = b₂) :
-    Injective (fun idx : (Σ (i : ι) (_ : A i) (_ : B i), Fin slots) =>
+    Injective (fun idx : (Σ (i : IdxI) (_ : A i) (_ : B i), Fin slots) =>
       e ⟨⟨idx.1, eG idx.1 (toG idx.1 idx.2.1 idx.2.2.1)⟩, 0, idx.2.2.2⟩) := by
   rintro ⟨i₁, a₁, b₁, l₁⟩ ⟨i₂, a₂, b₂, l₂⟩ hxy
   have h1 := e.injective hxy
-  have hFst : (⟨i₁, eG i₁ (toG i₁ a₁ b₁)⟩ : Σ i : ι, Fin (N_i i)) =
+  have hFst : (⟨i₁, eG i₁ (toG i₁ a₁ b₁)⟩ : Σ i : IdxI, Fin (N_i i)) =
       ⟨i₂, eG i₂ (toG i₂ a₂ b₂)⟩ := (Sigma.mk.inj_iff.mp h1).1
   have hi : i₁ = i₂ := (Sigma.mk.inj_iff.mp hFst).1
   subst hi
@@ -105,15 +105,15 @@ private lemma embIdx_injective_of_equiv {ι : Type*} {G : ι → Type*} {N_i : �
   have ⟨ha, hb⟩ := hToG i₁ a₁ b₁ a₂ b₂ ((eG i₁).injective hGrid)
   subst ha; subst hb; subst hSlot; rfl
 
-private lemma eval_on_nested_equiv {ι : Type*} {G : ι → Type*} {N_i : ι → ℕ} {N slots : ℕ}
+private lemma eval_on_nested_equiv {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI → ℕ} {N slots : ℕ}
     (eG : ∀ i, G i ≃ Fin (N_i i))
-    (e : (Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots) ≃ Fin N)
-    (P : Fin N → (i : ι) → G i → Fin slots → Prop)
+    (e : (Σ q : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin slots) ≃ Fin N)
+    (P : Fin N → (i : IdxI) → G i → Fin slots → Prop)
     (h : ∀ u : Fin N, P u (e.symm u).1.1 ((eG (e.symm u).1.1).symm (e.symm u).1.2) (e.symm u).2.2)
-    (i : ι) (g : G i) (l : Fin slots) :
+    (i : IdxI) (g : G i) (l : Fin slots) :
     P (e ⟨⟨i, eG i g⟩, 0, l⟩) i g l := by
-  let x : Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots := ⟨⟨i, eG i g⟩, 0, l⟩
-  have hStep : ∀ y : (Σ q : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin slots), y = x →
+  let x : Σ q : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin slots := ⟨⟨i, eG i g⟩, 0, l⟩
+  have hStep : ∀ y : (Σ q : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin slots), y = x →
       P (e x) y.1.1 ((eG y.1.1).symm y.1.2) y.2.2 → P (e x) i g l := by
     rintro _ rfl hy
     have hG : (eG i).symm (eG i g) = g := (eG i).symm_apply_apply g

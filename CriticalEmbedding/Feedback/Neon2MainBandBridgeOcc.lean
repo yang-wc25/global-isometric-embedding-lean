@@ -44,19 +44,19 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
 
-private lemma embOcc_injective_of_equiv {ι : Type*} {G : ι → Type*} {N_i : ι → ℕ}
-    {C : ∀ i, Fin (N_i i) → ℕ} {N slots : ℕ} {A B : ι → Type*}
+private lemma embOcc_injective_of_equiv {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI → ℕ}
+    {C : ∀ i, Fin (N_i i) → ℕ} {N slots : ℕ} {A B : IdxI → Type*}
     (eG : ∀ i, G i ≃ Fin (N_i i))
-    (e : (Σ j : (Σ i : ι, Fin (N_i i)), Fin 1 × Fin (C j.1 j.2)) ≃ Fin N)
+    (e : (Σ j : (Σ i : IdxI, Fin (N_i i)), Fin 1 × Fin (C j.1 j.2)) ≃ Fin N)
     (hC : ∀ i l, C i l = slots)
     (toG : ∀ i, A i → B i → G i)
     (hToG : ∀ i a₁ b₁ a₂ b₂, toG i a₁ b₁ = toG i a₂ b₂ → a₁ = a₂ ∧ b₁ = b₂) :
-    Injective (fun idx : (Σ (i : ι) (_ : A i) (_ : B i), Fin slots) =>
-      let j₀ : Σ i : ι, Fin (N_i i) := ⟨idx.1, eG idx.1 (toG idx.1 idx.2.1 idx.2.2.1)⟩
+    Injective (fun idx : (Σ (i : IdxI) (_ : A i) (_ : B i), Fin slots) =>
+      let j₀ : Σ i : IdxI, Fin (N_i i) := ⟨idx.1, eG idx.1 (toG idx.1 idx.2.1 idx.2.2.1)⟩
       e ⟨j₀, 0, idx.2.2.2.cast (hC j₀.1 j₀.2).symm⟩) := by
   rintro ⟨i₁, a₁, b₁, l₁⟩ ⟨i₂, a₂, b₂, l₂⟩ hxy
   have h1 := e.injective hxy
-  have hFst : (⟨i₁, eG i₁ (toG i₁ a₁ b₁)⟩ : Σ i : ι, Fin (N_i i)) =
+  have hFst : (⟨i₁, eG i₁ (toG i₁ a₁ b₁)⟩ : Σ i : IdxI, Fin (N_i i)) =
       ⟨i₂, eG i₂ (toG i₂ a₂ b₂)⟩ := (Sigma.mk.inj_iff.mp h1).1
   have hi : i₁ = i₂ := (Sigma.mk.inj_iff.mp hFst).1
   subst hi
