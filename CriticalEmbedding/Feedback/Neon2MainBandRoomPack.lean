@@ -876,7 +876,7 @@ theorem band_room_pack_of_uniform_prices
   have hΩ_ang_spec := room_subBall_ang_open_nbhd (arity i) (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
   let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
     O_big isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain) (closure O_eta) isCompact_closure hClEtaBig
-  obtain ⟨raw_sub, q_path, hRawSm, hRawN, hRawM, hRawJ, hRawA, hqSm, hqBox, hqFu, hqPr, hContTr, hqFr⟩ :=
+  have hPackEx :=
     room_subBall_transport_pack_of_trace cbk hr bank hsmoothShape hsmoothJet (R i.val) (trace i) (arity i) (hShape i)
       (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
       (S_ord := S_ord) (Q_ord := Q_ord) (Q_quad := Q_quad) (Q_data := Q_data)
@@ -914,8 +914,8 @@ theorem band_room_pack_of_uniform_prices
           c₀ _ ((isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_fst))).inter
             (hΩ_ang_spec.1.preimage continuous_snd))
           (fun _ hq => hq.1) H ξ bRight lLeft hSP hHX hHXSm hHXJet hHXSlow hbR hlL hCoordMP)
-      (fun H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet => by
-        obtain ⟨q_p, h1, h2, h3, h4, h5⟩ := hUnifHom _ (hDimLe i) w d site.slope gap hm hm1 hw1 hdw hgap hPair
+      (fun H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet =>
+        let hHomEx := hUnifHom _ (hDimLe i) w d site.slope gap hm hm1 hw1 hdw hgap hPair
           (site.G ∘ ((site.chart (own i.val)).symm : E n → M)) (R i.val).normal.frame
           (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n)))
           O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig isCompact_closure
@@ -925,7 +925,8 @@ theorem band_room_pack_of_uniform_prices
           a_ang hΩ_ang_spec.2.2.2.1 c₀ site.amplitude ν ⟨site.positive, site.small⟩ hν
           (η_room i) (hEtaSpec i).1 (hEtaSpec i).2.1 (hEtaSpec i).2.2.1 (hEtaSpec i).2.2.2.1
           (hEtaSpec i).2.2.2.2.1 (hEtaSpec i).2.2.2.2.2 H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet
-        exact ⟨q_p, h1, h2, h3, h4, h5 B_σ_cap hBσCap0⟩)
+        ⟨hHomEx.choose, hHomEx.choose_spec.1, hHomEx.choose_spec.2.1, hHomEx.choose_spec.2.2.1,
+          hHomEx.choose_spec.2.2.2.1, hHomEx.choose_spec.2.2.2.2 B_σ_cap hBσCap0⟩)
       (fun obs cut hobs hcut1 hCutAnn H ξ bRight lLeft T fs hLen p hp hBallO hSymm hHX hDegNorm
         basisZ hDimZ dual hDualExp hDualJet sample ordinary hRes hSame hSeg A hMark hCut hCoord hGrade hPow target window =>
         hUnifProj _ (hDimLe i) site (own i.val) hm hm1 w d obs cut gap hw1 hdw hobs hcut1 hgap hCutAnn
@@ -942,12 +943,16 @@ theorem band_room_pack_of_uniform_prices
           site.amplitude ν θ_tr ⟨site.positive, site.small⟩ hν
             (mul_nonneg (div_nonneg d.property.le w.property.le) (add_nonneg zero_le_one (inv_nonneg.mpr hgap.le))) hPad
           q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq)
+  let raw_sub := hPackEx.choose
+  let q_path := hPackEx.choose_spec.choose
+  have hP := hPackEx.choose_spec.choose_spec
   have hGuardQ : WeightedJetBound Q_quad w O (guard i) B_g :=
     ⟨(hGuardSpec i).2.2.2.1, fun m hm x hx => (hGuardSpec i).2.2.2.2 m (by dsimp only [Q_quad] at hm; omega) x hx⟩
-  refine ⟨raw_sub, q_path, hRawSm, hRawN, hRawM, hRawJ, hRawA, hqSm, hqBox,
+  exact ⟨raw_sub, q_path, hP.1, hP.2.1, hP.2.2.1, hP.2.2.2.1, hP.2.2.2.2.1,
+    hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1,
     fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
-      hqFu a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq',
-    hqPr, hContTr, hqFr⟩
+      hP.2.2.2.2.2.2.2.1 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq',
+    hP.2.2.2.2.2.2.2.2.1, hP.2.2.2.2.2.2.2.2.2.1, hP.2.2.2.2.2.2.2.2.2.2⟩
 
 
 end GenericBandExecutor
