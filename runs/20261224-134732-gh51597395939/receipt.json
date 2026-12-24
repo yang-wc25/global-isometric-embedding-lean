@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51597395939",
+  "timestamp_utc": "2026-12-24T14:01:36Z",
+  "commit_sha": "e597a2dc456e81d25505e621a717b58190266b11",
+  "worker_session": "gh-actions-51597395939",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 337,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomCore"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.address_frequency_at_reference",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.address_frequency_on_window",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.live_sheet_at_reference",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.registered_sheet",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.ordinary_sheet_price",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.sheet_kernel_dimension",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.ordinary_moment_word_cost"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeElectionRegisteredRoomCore.lean": {
+      "bytes": 34487,
+      "git_blob_sha": "e6d594e70d3ea1c9d0bc80c04e305c3243fb191a"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 844.23,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomCore",
+      "exit_code": 1,
+      "duration_sec": 842.36,
+      "output_bytes": 5688479
+    }
+  ]
+}
