@@ -69,7 +69,7 @@ open CriticalEmbedding.Feedback.Neon2SlotConditioningAlgebra
 open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
 open CriticalEmbedding.Feedback.Neon2MainRadialDimensions
-open CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
