@@ -260,7 +260,7 @@ theorem band_room_pack_of_uniform_prices
         let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
           (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain)
           (closure (ball (R i.val).center (4 * (w : ℝ)))) isCompact_closure
-          (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact closedBall_subset_ball (by linarith [w.property]))
+          (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact closedBall_subset_ball (by linarith only [w.property]))
         let graph := purchasedGlobalKernelGraph D_Obig (R i.val).center (ball (R i.val).center (8 * (w : ℝ)))
           isOpen_ball (mem_ball_self (mul_pos (by norm_num) w.property)) Subset.rfl
           (fun z hz => (hCloseCok i z hz).trans_lt (by linarith only [hε1]))
@@ -833,9 +833,9 @@ theorem band_room_pack_of_uniform_prices
   let Q_data := max (J_neu + K + 2) Q_quad
   let O_eta : Set (E n) := ball (R i.val).center (4 * (w : ℝ))
   let O_big : Set (E n) := ball (R i.val).center (8 * (w : ℝ))
-  have hOOeta : O ⊆ O_eta := ball_subset_ball (by linarith [w.property])
+  have hOOeta : O ⊆ O_eta := ball_subset_ball (by linarith only [w.property])
   have hClEtaBig : closure O_eta ⊆ O_big := by
-    rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact closedBall_subset_ball (by linarith [w.property])
+    rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact closedBall_subset_ball (by linarith only [w.property])
   have hGuardComp : HasCompactSupport (guard i) :=
     (isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
       (isClosed_tsupport _) (hGuardSpec i).2.2.1
