@@ -67,6 +67,7 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
 open CriticalEmbedding.Coefficients
+open CriticalEmbedding.Coefficients.Stress
 open CriticalEmbedding.Coefficients.NativeStress
 open CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Incidence.FundedGraph
@@ -76,9 +77,7 @@ open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 open CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
-open scoped CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 
@@ -280,7 +279,7 @@ theorem twoBand_root_single_room_at_point
       rw [← dist_eq_norm]
       exact (le_max_left _ _).trans hNearZ.le
     have hFull := (hCenterReader (N.row z) hDistZ).2
-    exact ⟨hFull.1, hFull.2.1, hFull.2.2.1, fun k hk => hFull.2.2.2 k (by omega)⟩
+    exact ⟨hFull.1, fun k hk => hFull.2.1 k (by omega), hFull.2.2.1, fun k hk => hFull.2.2.2 k (by omega)⟩
   have h2tLe : 2 * t ≤ 2 * t_big := by linarith only [htLeBig]
   have hBallSub : Metric.closedBall y (2 * t) ⊆ Metric.closedBall y (2 * t_big) :=
     Metric.closedBall_subset_closedBall h2tLe
@@ -306,7 +305,8 @@ theorem twoBand_root_single_room_at_point
       have hDistZ : ‖N.row z - nominal.1‖ ≤ δ₁ := by
         rw [← dist_eq_norm]
         exact (le_max_left _ _).trans hNearZ.le
-      exact (hCenterReader (N.row z) hDistZ).1
+      have hM := (hCenterReader (N.row z) hDistZ).1
+      exact ⟨hM.1, hM.2.1, hM.2.2.1, fun k hk => hM.2.2.2 k (by omega)⟩
     · have hZsub : Z ⊆ Metric.closedBall y (2 * t) := by
         refine hZ.trans ?_
         rw [window]
