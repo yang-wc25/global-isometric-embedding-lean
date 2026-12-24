@@ -44,6 +44,8 @@ universe uM uL
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
+attribute [local irreducible] Fintype.equivFin primaryCutoffBody physicalLatticeSite
+
 
 private lemma embOcc_injective_of_equiv {IdxI : Type*} {G : IdxI → Type*} {N_i : IdxI → ℕ}
     {C : ∀ i, Fin (N_i i) → ℕ} {N slots : ℕ} {A B : IdxI → Type*}
