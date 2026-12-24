@@ -70,6 +70,7 @@ open CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2MainDrivenStages
+open CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -137,16 +138,12 @@ private lemma scaled_cell_conditioning_pack
     (hcomp_bd :
       ContinuousLinearMap.opNorm (E := StrongDual ℝ (N.row c).ker) (F := StrongDual ℝ (E n))
         (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ (N.row c) (α • ξ₀)) ≤ B_comp) :
-    Nonempty (SlotInverseConditioning (scaleMaterialHaarRoom P α hα) j_slot c hc t
+    let Pα := scaleMaterialHaarRoom P α hα
+    let tα : body (Pα.sheet j_slot) (Pα.arity j_slot) := t
+    Nonempty (SlotInverseConditioning Pα j_slot c hc tα
       ε floor cap_ang B_gram B_comp B_left) ∧
-    ‖((scaleMaterialHaarRoom P α hα).original j_slot).frequency
-        (c, ((scaleMaterialHaarRoom P α hα).original j_slot).offset c +
-          (scaleMaterialHaarRoom P α hα).samplingRadius •
-            (t.val : NativeMarkSource 96 ((scaleMaterialHaarRoom P α hα).arity j_slot)))‖ ≤ freq ∧
-    ‖((scaleMaterialHaarRoom P α hα).original j_slot).angular.right
-        (c, ((scaleMaterialHaarRoom P α hα).original j_slot).offset c +
-          (scaleMaterialHaarRoom P α hα).samplingRadius •
-            (t.val : NativeMarkSource 96 ((scaleMaterialHaarRoom P α hα).arity j_slot)))‖ ≤ Bβ := by
+    ‖(Pα.original j_slot).frequency (c, (Pα.original j_slot).offset c + Pα.samplingRadius • tα.val)‖ ≤ freq ∧
+    ‖(Pα.original j_slot).angular.right (c, (Pα.original j_slot).offset c + Pα.samplingRadius • tα.val)‖ ≤ Bβ := by
   refine ⟨⟨?_⟩, ?_, ?_⟩
   · refine slotInverseConditioning_of_scaled_cell P hstd α hα j_slot c hc t
       ε floor cap_ang B_gram B_comp B_left hsep hcorank₀ ?_ ?_ ?_ ?_ ?_ ?_
@@ -154,7 +151,7 @@ private lemma scaled_cell_conditioning_pack
     · dsimp only; rw [hhess]; exact him_bd
     · dsimp only; rw [hhess]; exact hre_bd
     · dsimp only; rw [hleft]; exact hleft_bd
-    · dsimp only; rw [hstress, hmet, hstd, hfreq, hright, hleft]; exact hgram_bd
+    · dsimp only; rw [hfreq, hright, hleft, hstress, hmet, hstd]; exact hgram_bd
     · dsimp only; rw [hstress, hfreq]; exact hcomp_bd
   · change ‖α • (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq
     rw [hfreq]; exact hfreq_bd
@@ -294,7 +291,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, _, hwindow, _, _, hfields⟩ := trace
   subst hnormal
   have hcP : c ∈ P_old.window := hwindow ▸ hc
-  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  revert j_r θ_r hsep
+  refine forall_of_equiv_apply labels fun j_p => ?_
+  intro θ_r hsep
   refine Exists.elim (hfields j_p) fun read hread => ?_
   have hratio_whole := hread.2.2.1
   let draw := read.symm θ_r
@@ -418,10 +417,10 @@ theorem slotConditioning_of_originalRadialRoomTrace
     have htuple := menu.sheet_gaussian_at_shift bank hx stamp kernel frames j_p c hmet_c
       P_old.samplingRadius key_ang.val 1
     simpa only [MaterialHaarRoom.sheetPolynomial, one_smul] using congrArg Prod.fst htuple
-  have hfreq_eq : ((scaleMaterialHaarRoom P_cell α hα_pos).original 0).frequency
-        (c, ((scaleMaterialHaarRoom P_cell α hα_pos).original 0).offset c +
-          (scaleMaterialHaarRoom P_cell α hα_pos).samplingRadius •
-            (t_cell.val : NativeMarkSource 96 ((scaleMaterialHaarRoom P_cell α hα_pos).arity 0))) =
+  let P_α := scaleMaterialHaarRoom P_cell α hα_pos
+  let t_α : bodies (P_α.sheet 0) (P_α.arity 0) := t_cell
+  have hfreq_eq : (P_α.original 0).frequency
+        (c, (P_α.original 0).offset c + P_α.samplingRadius • t_α.val) =
       (R.packet.original (labels j_p)).frequency
         (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) := by
     have h1 := hratio_whole.2.2 c hcP θ_r
@@ -448,7 +447,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
     (src.chart (1, cell.angle pt_nom)) (cell.right pt_nom) (cell.left pt_nom) (cell.hessian pt_nom)
     rfl rfl rfl rfl (hratio_cell.symm ▸ hsep) hcorank₀
     hA.1 hA.2.1 hA.2.2.1 hA.2.2.2.1 hA.2.2.2.2.1 hA.2.2.2.2.2 hB.1 hB.2
-  exact ⟨y, scaleMaterialHaarRoom P_cell α hα_pos, 0, hcP, t_cell, hwindow.symm,
+  exact ⟨y, P_α, 0, hcP, t_α, hwindow.symm,
     hpack.1, hfreq_eq, hpack.2.1, hpack.2.2⟩
 
 /-- **Generic Local Phase Extension to `rim.affine` Pointwise Agreement**:
