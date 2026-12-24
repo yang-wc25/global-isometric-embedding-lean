@@ -254,12 +254,23 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   simp only [ENNReal.toReal_mul,ENNReal.toReal_ofReal (inv_nonneg.mpr (pow_nonneg pos.le _)),
     ENNReal.toReal_ofReal (mul_nonneg hC.le (Real.rpow_nonneg (Real.rpow_nonneg hp.le _) _)),
     ENNReal.toReal_ofReal (mul_nonneg (mul_nonneg (sq_nonneg _) factorNN) (Real.rpow_nonneg hp.le _))] at reduced
-  have major:cost (idx,other)≤fee:=by
-    have bound:=Finset.single_le_sum (f:=cost) (fun x _=>costNN x) (Finset.mem_univ (idx,other))
-    dsimp only [fee];linarith
-  apply le_trans reduced
-  apply le_trans _ (mul_le_mul_of_nonneg_right major (Real.rpow_nonneg hp.le _))
-  convert analytic using 1 <;> dsimp only [cost,mass,dimension,idx,other,factor,rem,radius,exponent] <;> ring
+  have major:cost (idx,other)≤fee:=
+    (Finset.single_le_sum (f:=cost) (fun x _=>costNN x) (Finset.mem_univ (idx,other))).trans
+      (le_add_of_nonneg_left zero_le_one)
+  have hmass₁ : (μ K).toReal = mass idx := rfl
+  have hmass₂ : (ν L₂).toReal = mass other := rfl
+  have hLhs :
+      (μ K).toReal * ((radius ^ dimension other)⁻¹ * (C * (h ^ (par.η / 2)) ^ ((m : ℝ)⁻¹))) +
+        (μ K).toReal * (ν L₂).toReal * (radius⁻¹ ^ 2 * factor * h ^ (par.η / (4 * (n : ℝ)))) =
+      (radius ^ dimension other)⁻¹ * (mass idx * C) * (h ^ (par.η / 2)) ^ ((m : ℝ)⁻¹) +
+        radius⁻¹ ^ 2 * (mass idx * mass other * factor) * h ^ (par.η / (4 * (n : ℝ))) := by
+    rw [hmass₁, hmass₂]; ring
+  have hRhs :
+      ((r ^ dimension other)⁻¹ * (mass idx * C) + r⁻¹ ^ 2 * (mass idx * mass other * factor)) *
+        h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β) =
+      cost (idx, other) * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β) := rfl
+  exact reduced.trans ((hLhs.le.trans analytic).trans
+    (hRhs.le.trans (mul_le_mul_of_nonneg_right major (Real.rpow_nonneg hp.le _))))
 
 
 end RegisteredAddressPairs
