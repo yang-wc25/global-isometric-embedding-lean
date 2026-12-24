@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredFixedHaarColumns
 import CriticalEmbedding.Coefficients.NativeElectionSmoothedHistory
 import CriticalEmbedding.Coefficients.NativeElectionNormalMeanHistory
 import CriticalEmbedding.Coefficients.NativeElectionQuarticEndpoint
