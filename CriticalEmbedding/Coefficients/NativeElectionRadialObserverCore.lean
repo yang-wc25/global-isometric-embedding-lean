@@ -11,7 +11,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency true
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 250000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
@@ -125,7 +125,26 @@ variable {canonicalBook:OriginalTerminalTemplates (names:=names) (atlas:=atlas) 
     (fun _ _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ _ k=>nativeSamplingUnitBall k) r}
   {bank:canonicalBook.Anchors δ₁ δpos δsmall}
 
-set_option diagnostics true in
+private theorem inspect_z_types
+    {site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {own:M→«ι»} {stage:ℕ}
+    (par:PhysicalFeedbackParameters n stage) {h:ℝ} (hp:0<h)
+    {R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) (Hh:=originalMomentMarks (own xm))
+      site (own xm) j₀ met (nativeRadialLaws (fun _ k=>(volume:Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k=>nativeSamplingUnitBall k)) (r*h^par.β) xm}
+    (E₀:ReachedGaussianPartition (H := fun i => originalMomentMarks i)
+      (law := constRadialLaw (fun i => originalMomentMarks i))
+      (body := constRadialBody (fun i => originalMomentMarks i)) R)
+    (order p:ℕ) (scalar:ℝ) (i:↥E₀.labels) (z:(E₀.equation R i).domain) (k:Fin (p+1)) : True := by
+  let intFn := (E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i
+  have htrace : True := by
+    clear * - z intFn
+    set_option pp.proofs false in
+    set_option pp.explicit true in
+    set_option pp.notation false in
+    trace_state
+    trivial
+  trivial
+
 theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estimate
     {degree observer:ℕ→ℕ} {coord:ℝ} {angleCost:ℕ→ℝ}
     (inventory:bank.RadialAngularInventory degree observer coord angleCost)
@@ -149,9 +168,9 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.observer_estima
       (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i a z) (fees k).2)
     (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
-    (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
+    (floor:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,∀z:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*(E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
+      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*((E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z)
         ((G.labels z a).1) ((G.labels z a).2))
     (within:Real.sqrt (h^x)≤(w:ℝ)) (step:{s:ℝ//0<s}) (fine:(step:ℝ)≤Real.sqrt (h^x))
     (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
@@ -227,9 +246,9 @@ theorem OriginalTerminalTemplates.Anchors.RadialAngularInventory.primary_return_
       (fun z=>(w:ℝ)^k • (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i a z) (fees k).2)
     (x:ℝ) (band:x=blockExponent stage ∨ x=blockExponent stage+2*par.β)
     (admitted:∀i a,E₀.admitsBand R order par x h i a)
-    (floor:∀i:↥E₀.labels,∀a,∀z:(E₀.equation R i).domain,
+    (floor:∀i:↥E₀.labels,∀a:Fin (R i.val).packet.count,∀z:(E₀.equation R i).domain,
       let G:=E₀.gaussian R order i
-      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*(E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
+      (1/2:ℝ)≤∑ k : Fin (p+1), (Real.sqrt (h^x))^k.val*((E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z)
         ((G.labels z a).1) ((G.labels z a).2))
     (within:Real.sqrt (h^x)≤(w:ℝ)) (step:{s:ℝ//0<s}) (mesh:(step:ℝ)=Real.sqrt (h^x)*h^par.β)
     (arity:∀i:↥E₀.labels,Fin (R i.val).packet.count→ℕ)
