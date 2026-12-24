@@ -1,5 +1,6 @@
+import CriticalEmbedding.Feedback.Neon2MainBandCarrierDispatch
 import CriticalEmbedding.Feedback.Neon2MainTwoBandAssemblyCore
-import CriticalEmbedding.Feedback.Neon2MainBandBridge
+import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueCore
 import CriticalEmbedding.Feedback.Neon2MainStageCSetup
 
 /-!
@@ -21,9 +22,11 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option linter.constructorNameAsVariable false
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 240000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -33,14 +36,14 @@ open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
 
 namespace CriticalEmbedding.Feedback.Neon2MainTwoBandAssembly
 
-open CriticalEmbedding.Phase1
+open CriticalEmbedding CriticalEmbedding.Phase1
 open CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.RegisteredGridSpectrum
 open CriticalEmbedding.Convergence.Smoothing
 open CriticalEmbedding.Endpoint
 open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2PreStateBudgetBridge
 open CriticalEmbedding.Feedback.Neon2StageAParameters
 open CriticalEmbedding.Feedback.Neon2KeySupportGeometry
@@ -59,14 +62,11 @@ open CriticalEmbedding.Feedback.Neon2MainStageCSetup
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2MainBandBridge
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
-open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 universe uM uL uHost
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
-
-/-! Section 1 is imported from `Neon2MainTwoBandAssemblyCore`. -/
 
 /-! ## Section 2: Master Zero-`cbk` Two-Band `PhysicalQuarticPacketSolve` Assembly -/
 
@@ -75,7 +75,7 @@ section TwoBandPacketSolveAssembly
 variable {n q : ℕ} {M : Type uM} {L : Type uL}
   [TopologicalSpace M] [T2Space M] [CompactSpace M]
   [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-  [Fintype L] [DecidableEq L]
+  [Fintype L] [decL : DecidableEq L]
 
 local notation "X" => E n
 local notation "Y" => E (criticalDim n)
@@ -858,8 +858,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
   have hMono := twoBandSuppCoeff_mono n hA1
   have hSqLeRh : Real.sqrt (n : ℝ) ≤ (R_harm : ℝ) := by
     have h1 := hLadder.2.2.2
-    have h2 : 0 ≤ A_cmp * (8 * R1 + 8 * R2) := by
-      have := hGe1.2.1; have := hGe1.2.2; positivity
+    have h2 : 0 ≤ A_cmp * (8 * R1 + 8 * R2) :=
+      mul_nonneg (zero_le_one.trans hA1) (by linarith only [hGe1.2.1, hGe1.2.2])
     dsimp only [R_harm]; linarith only [h1, h2]
   have hLcnt : (n : ℝ≥0) + (depthₛ : ℝ≥0) ≤ L_cnt := twoBandStageACountLoss_ge_n_add_depth n r dv c_exp hc1
   let par := twoTierSampling (q := q) j₀ dual basis A windows.geometry r m₀ rawRates cost₁
@@ -960,7 +960,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
     intro o idx hNe
     exact (hCarrierTransfer coverU (emptyPrimaryCover live_both) emb₀
       (fun u => (hUmeta u).2.2.1) (fun u => (hUmeta u).2.1) (fun u => (hUmeta u).2.2.2.2.2)
-      Fin.elim0 Fin.elim0 Fin.elim0 Fin.elim0 o idx hNe).1
+      Fin.elim0 (fun v => v.elim0) (fun v => v.elim0) (fun v => v.elim0) o idx hNe).1
   -- Center & ball bounds on `U` for `Neon2MainTwoBandCarrierGlue`
   let centerU : Fin U.weight.count → X := fun u => (src₀ (emb₀ u)).center
   have hBodyBallU (u : Fin U.weight.count) (z : X) (hz : z ∈ coverU.body u) :
@@ -997,6 +997,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
   have h2sqLeW2 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) ≤ (w₀ : ℝ) / 2 :=
     h2sqLeR0.trans hR0LeW2
   -- Invoke `physicalQuarticPacketSolve_of_twoBand_attenuated_driven`!
+  letI : DecidableEq L := decL
   refine physicalQuarticPacketSolve_of_twoBand_attenuated_driven (q := q) j₀ dual basis
     A B centers s hs g Fstar smooth μ hμ hμ₁ r m₀ hm p windows hcarry hbook16
     rawRates kernels (fun _ => materialGridKernelCosts_rates_idempotent basis rates_W2)
@@ -1096,7 +1097,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         (by
           have h2 : 2 * ((R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β)) ≤
               (2 * A_cmp + 2) * ((R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β)) := by
-            have hnn : 0 ≤ (R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by positivity
+            have hnn : 0 ≤ (R_harm : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) :=
+              mul_nonneg (mul_nonneg (NNReal.coe_nonneg _) coarse.property.le) hPowPos.le
             nlinarith only [hA1, hnn]
           exact h2.trans hCollarGates.2.2.2.2.1)
         hRhitStage1 coverU hYcarRaw G₁ (fun _ => rfl) (fun _ => rfl) hG₁pal (fun _ => rfl)
@@ -1121,7 +1123,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         2 * A_cmp * materialGridRadius n coarse ≤ R_key0 := by
       have hGrid : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by
         have h1 : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := le_rfl
-        have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := by positivity
+        have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) :=
+          mul_nonneg (add_nonneg (Real.sqrt_nonneg _) zero_le_one) coarse.property.le
         calc
           materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := h1
           _ = ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * 1 := (mul_one _).symm
@@ -1331,7 +1334,8 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         exact (mul_le_mul_of_nonneg_left h2 site.scale.property.le).trans hCollarGates.1.2.1
       have hGridLe : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) * site.amplitude ^ (-par.β) := by
         have h1 : materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := le_rfl
-        have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := by positivity
+        have h2 : 0 ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) :=
+          mul_nonneg (add_nonneg (Real.sqrt_nonneg _) zero_le_one) coarse.property.le
         calc
           materialGridRadius n coarse ≤ (Real.sqrt (n : ℝ) + 1) * (coarse : ℝ) := h1
           _ = ((Real.sqrt (n : ℝ) + 1) * (coarse : ℝ)) * 1 := (mul_one _).symm
@@ -1395,7 +1399,9 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         keyCenteredSupport_mergeLeftRight_left hZleft hKeySuppZ_L
       have hFineRadLe : 2 * Real.sqrt (n : ℝ) * (meshFine : ℝ) * site.amplitude ^ (-par.β) ≤
           2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hFineLeCoarse (by positivity)) hPowPos.le
+        mul_le_mul_of_nonneg_right
+          (mul_le_mul_of_nonneg_left hFineLeCoarse (mul_nonneg zero_le_two (Real.sqrt_nonneg _)))
+          hPowPos.le
       have hKeySuppP_B : KeyCenteredSupport site keyOwner_both keyCenter_both R_key1 P :=
         keyCenteredSupport_scale _ (keyCenteredSupport_mono_radius (hFineRadLe.trans (h2sqLeR0.trans hR0LeR1)) hKeySuppP₀)
       have hRadCrossR1 : 2 * Real.sqrt (n : ℝ) * (coarse : ℝ) * site.amplitude ^ (-par.β) +
