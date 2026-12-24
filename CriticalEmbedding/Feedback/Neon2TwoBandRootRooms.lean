@@ -389,6 +389,54 @@ abbrev TwoBandSharedTargetSpec
       (target k.val).intensities R E₀ k.val scalar i z
         ((G_plan i).labels z a).1 ((G_plan i).labels z a).2
 
+abbrev TwoBandCoarseBand1Spec {n : ℕ} {L M : Type*} {H : L → Type*} {S : Type} [Fintype L]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, E n) M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {own : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {bodies : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)} {a : ℝ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) tensor met
+      (laws (own xm)) (bodies (own xm)) a xm)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage) (d₀ : {t : ℝ // 0 < t}) : Prop :=
+  ∀ hwide : ∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius,
+    let R_shrunk := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
+      (mul_pos (by norm_num) d₀.property) (by linarith only [hwide xm, d₀.property])
+    ∃ E₀c : ReachedGaussianPartition R_shrunk,
+      E₀c.width = (fun x => (R_shrunk x).radius / 2) ∧
+      E₀c.PhysicalBumps R_shrunk d₀ ∧
+      (∀ i : ↥E₀c.labels, (E₀c.equation R_shrunk i).domain ⊆ site.obs (own i.val)) ∧
+      (∀ (T_unit : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
+        (hSmooth : ∀ o : L, ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T_unit.val)
+          (site.chart o).target) (order : ℕ),
+        let R₂ := fun xm => originalSpatialSiteRoom_withDemand (R xm) T_unit (hSmooth (own xm)) d₀ (hwide xm)
+        let E₀₂ := reachedGaussianPartition_withDemand R T_unit hSmooth d₀ hwide E₀c
+        ∀ i a, E₀₂.admitsBand R₂ order par site.exponent site.amplitude i a)
+
+private theorem twoBandCoarseBand1Spec_of_obs {n : ℕ} {L M : Type*} {H : L → Type*} {S : Type} [Fintype L]
+    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, E n) M] [T2Space M] [CompactSpace M]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M} {own : M → L}
+    {tensor : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {laws : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {bodies : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)} {a : ℝ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) tensor met
+      (laws (own xm)) (bodies (own xm)) a xm)
+    {stage : ℕ} (par : PhysicalFeedbackParameters n stage)
+    (hSiteExp : site.exponent = blockExponent stage + 2 * par.β)
+    (d₀ : {t : ℝ // 0 < t}) (hd₀Eq : (d₀ : ℝ) = Real.sqrt (site.amplitude ^ blockExponent stage))
+    (hd₀One : (d₀ : ℝ) ≤ 1)
+    (obsAt : ∀ xm : M, (R xm).active ⊆ site.obs (own xm)) :
+    TwoBandCoarseBand1Spec R par d₀ := by
+  intro hwide
+  obtain ⟨E₀c, hKeptC, hBumpsC, hObsDomC⟩ :=
+    exists_coarse_band1_partition R d₀ hd₀One hwide obsAt
+  refine ⟨E₀c, hKeptC, hBumpsC, hObsDomC, ?_⟩
+  intro T_unit hSmooth order
+  exact admitsBand_coarse_band1 R T_unit hSmooth par hSiteExp d₀ hd₀Eq hd₀One hwide E₀c hKeptC order
+
 theorem twoBand_root_assemble_partitions
     {n : ℕ} {M indices : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
@@ -513,19 +561,7 @@ theorem twoBand_root_assemble_partitions
           ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w' Z
             (radialMaterialJointFee n J rHalf gaussVal jointSt)) ∧
         TwoBandSharedTargetSpec R E₀ stage J par scalar w' fee) ∧
-      (∀ hwide : ∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius,
-        let R_shrunk := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-          (mul_pos (by norm_num) d₀.property) (by linarith only [hwide xm, d₀.property])
-        ∃ E₀c : ReachedGaussianPartition R_shrunk,
-          E₀c.width = (fun x => (R_shrunk x).radius / 2) ∧
-          E₀c.PhysicalBumps R_shrunk d₀ ∧
-          (∀ i : ↥E₀c.labels, (E₀c.equation R_shrunk i).domain ⊆ site.obs (own i.val)) ∧
-          (∀ (T_unit : SymmetricTensorSection (I := 𝓘(ℝ, E n)) (M := M))
-            (hSmooth : ∀ o : indices, ContDiffOn ℝ ∞ (chartTensorField (site.chart o) T_unit.val)
-              (site.chart o).target) (order : ℕ),
-            let R₂ := fun xm => originalSpatialSiteRoom_withDemand (R xm) T_unit (hSmooth (own xm)) d₀ (hwide xm)
-            let E₀₂ := reachedGaussianPartition_withDemand R T_unit hSmooth d₀ hwide E₀c
-            ∀ i a, E₀₂.admitsBand R₂ order par site.exponent site.amplitude i a)) ∧
+      TwoBandCoarseBand1Spec R par d₀ ∧
       (∃ hw : 0 < t / 128, let w' : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
         ∀ xm : M, ∃ (m₂ : ℕ) (slots₂ : Fin m₂ ≃ Fin (R xm).packet.count),
         m₂ ≤ let_count ∧
@@ -617,12 +653,7 @@ theorem twoBand_root_assemble_partitions
         d₀ unitSt (fun i => meanAt i.val) (fun i => obsAt i.val)
         (fun i => normed i.val) (fun i => marginAt i.val) (fun i => rawPrice i.val) (fun i => jointPaid i.val)
         source hPdeAt
-  · intro hwide
-    obtain ⟨E₀c, hKeptC, hBumpsC, hObsDomC⟩ :=
-      exists_coarse_band1_partition R d₀ hd₀One hwide obsAt
-    refine ⟨E₀c, hKeptC, hBumpsC, hObsDomC, ?_⟩
-    intro T_unit hSmooth order
-    exact admitsBand_coarse_band1 R T_unit hSmooth par hSiteExp d₀ rfl hd₀One hwide E₀c hKeptC order
+  · exact twoBandCoarseBand1Spec_of_obs R par hSiteExp d₀ rfl hd₀One obsAt
   · refine ⟨w.property, fun xm => ⟨size xm, slotsOf xm, number xm, hWinNorm xm, hWinMargin xm, hWinRawJet xm, hWinGaussJet xm⟩⟩
 
 end CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
