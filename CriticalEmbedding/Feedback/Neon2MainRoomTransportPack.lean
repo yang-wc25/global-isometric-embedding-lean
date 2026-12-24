@@ -58,15 +58,19 @@ open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 
-set_option backward.isDefEq.respectTransparency false in
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
 private lemma normalMeanStressReader_contDiffOn {n : ℕ} {S : Type}
     [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)) {O : Set (E n)} {f : E n → StrongDual ℝ S}
     (hf : ContDiffOn ℝ ∞ f O) :
-    ContDiffOn ℝ ∞ (fun x => normalMeanStressReader j₀ (f x)) O :=
-  (normalMeanStressReader j₀).contDiff.comp_contDiffOn hf
-
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+    ContDiffOn ℝ ∞ (fun x => normalMeanStressReader j₀ (f x)) O := by
+  apply contDiffOn_clm_apply.mpr
+  intro u
+  apply contDiffOn_clm_apply.mpr
+  intro v
+  change ContDiffOn ℝ ∞ (fun x => f x (j₀.symm (symmetricSquareProduct (E n) u v))) O
+  exact hf.clm_apply contDiffOn_const
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
