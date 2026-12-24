@@ -18,7 +18,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1200000
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
@@ -179,23 +179,26 @@ private theorem abstract_family_halfRadius_groundStress_lip_and_jets
         (hP.1 z_anc hz w hw hinv F_fr hFr sh₁ hsh₁ sh₂ hsh₂ α₁ hα₁ α₂ hα₂).trans
           (mul_le_mul_of_nonneg_right ha (add_nonneg dist_nonneg (abs_nonneg _))),
       fun z_anc hz stem O opO w_big row frame hRowSm hFrSm hRowJet hRowDerivJet hFrJet hInTube hInv => ?_⟩
-    obtain ⟨hWj, hPt⟩ := hP.2 z_anc hz stem O opO w_big row frame hRowSm hFrSm
+    have bounds := hP.2 z_anc hz stem O opO w_big row frame hRowSm hFrSm
       hRowJet hRowDerivJet hFrJet hInTube hInv
-    refine ⟨hWj, fun sh hsh α hα => ?_⟩
-    obtain ⟨hSm, hJb⟩ := hPt sh hsh α hα
-    exact ⟨hSm, hb₁.trans hb, fun j' hj' x hx => (hJb.2 j' hj' x hx).trans hb⟩
+    refine ⟨bounds.1, fun sh hsh α hα => ?_⟩
+    have pt := bounds.2 sh hsh α hα
+    exact ⟨pt.1, hb₁.trans hb, fun j' hj' x hx => (pt.2.2 j' hj' x hx).trans hb⟩
   have hEach : ∀ idx : Idx, ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ P_pred idx a b := by
-    rintro ⟨i, side, room, k⟩
+    intro idx
     exact cell_halfRadius_groundStress_lip_and_jets hmet_pos
-      (tmpl i side room) (cp i) (ca i)
-      (fun _ d => compact d) k I_row R_row₂ hI hR N_ord
-  obtain ⟨C_osc, B_raw_col, hco0, hbr0, hAll⟩ := finite_two_nonneg_bounds P_pred hMono hEach
-  exact ⟨C_osc, B_raw_col, hco0, hbr0, fun i side room k => hAll ⟨i, side, room, k⟩⟩
+      (tmpl idx.1 idx.2.1 idx.2.2.1) (cp idx.1) (ca idx.1)
+      (fun _ d => compact d) idx.2.2.2 I_row R_row₂ hI hR N_ord
+  have osc := finite_two_nonneg_bounds P_pred hMono hEach
+  have col := osc.choose_spec
+  have laws := col.choose_spec
+  exact ⟨osc.choose, col.choose, laws.1, laws.2.1,
+    fun i side room k => laws.2.2 ⟨i, side, room, k⟩⟩
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
-/-- Finite `cbk` aggregation of `Neon2MainCellSlowJets.cell_halfRadius_groundStress_lip_and_jets`. -/
 set_option backward.isDefEq.respectTransparency true in
+/-- Finite `cbk` aggregation of `Neon2MainCellSlowJets.cell_halfRadius_groundStress_lip_and_jets`. -/
 theorem cbk_halfRadius_groundStress_lip_and_jets
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]

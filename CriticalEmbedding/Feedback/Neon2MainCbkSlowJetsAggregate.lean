@@ -18,7 +18,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 1200000
 set_option maxRecDepth 8192
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
@@ -183,28 +183,32 @@ private theorem abstract_family_halfRadius_pullback_slow_jets
     intro idx a₁ a₂ b₁ b₂ ha hb hP z_anc hz stem O_big opObig b w_big hbw gap hgap hgap1 hRatioGap
       row hRowSm hRowJet hRowDerivJet hInTube c₀ Ω_u opΩu hMaps s₀ L_s α₀ L_α hLsNorm hLαNorm
       hShiftMem hαMem
-    obtain ⟨⟨h1, h2, h3⟩, hBr, hLl⟩ := hP z_anc hz stem O_big opObig b w_big hbw gap hgap hgap1 hRatioGap
+    have bounds := hP z_anc hz stem O_big opObig b w_big hbw gap hgap hgap1 hRatioGap
       row hRowSm hRowJet hRowDerivJet hInTube c₀ Ω_u opΩu hMaps s₀ L_s α₀ L_α hLsNorm hLαNorm
       hShiftMem hαMem
-    exact ⟨⟨h1, jetBudget_increase h2 ha, fun r' hr1 hrQ q hq =>
-        (h3 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩,
+    have hBr := bounds.2.1
+    have hLl := bounds.2.2
+    exact ⟨⟨bounds.1.1, jetBudget_increase bounds.1.2.1 ha, fun r' hr1 hrQ q hq =>
+        (bounds.1.2.2 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩,
       fun a => ⟨(hBr a).1, jetBudget_increase (hBr a).2.1 ha, fun r' hr1 hrQ q hq =>
         ((hBr a).2.2 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩,
       fun a => ⟨(hLl a).1, jetBudget_increase (hLl a).2.1 ha, fun r' hr1 hrQ q hq =>
         ((hLl a).2.2 r' hr1 hrQ q hq).trans (mul_le_mul_of_nonneg_right hb hgap.le)⟩⟩
   have hEach : ∀ idx : Idx, ∃ a b : ℝ, 1 ≤ a ∧ 0 ≤ b ∧ P_pred idx a b := by
-    rintro ⟨dFin, i, side, room, k⟩
-    exact cell_halfRadius_pullback_slow_jets (tmpl i side room)
-      (cp i) (ca i) (fun _ d => compact d)
-      k Q_quad R_row₂ C_ratio hR hC (EuclideanSpace ℝ (Fin dFin.val))
-  obtain ⟨L_hx, L_slow, h1, h0, hAll⟩ := finite_two_upper_bounds P_pred hMono hEach
-  exact ⟨L_hx, L_slow, h1, h0, fun dim hdim i side room k =>
-    hAll ⟨⟨dim, Nat.lt_succ_of_le hdim⟩, ⟨i, side, room, k⟩⟩⟩
+    intro idx
+    exact cell_halfRadius_pullback_slow_jets (tmpl idx.2.1 idx.2.2.1 idx.2.2.2.1)
+      (cp idx.2.1) (ca idx.2.1) (fun _ d => compact d)
+      idx.2.2.2.2 Q_quad R_row₂ C_ratio hR hC (EuclideanSpace ℝ (Fin idx.1.val))
+  have hx := finite_two_upper_bounds P_pred hMono hEach
+  have slow := hx.choose_spec
+  have laws := slow.choose_spec
+  exact ⟨hx.choose, slow.choose, laws.1, laws.2.1, fun dim hdim i side room k =>
+    laws.2.2 ⟨⟨dim, Nat.lt_succ_of_le hdim⟩, ⟨i, side, room, k⟩⟩⟩
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
-/-- Finite `cbk × Fin (dimMax + 1)` aggregation of `Neon2MainCellSlowJets.cell_halfRadius_pullback_slow_jets`. -/
 set_option backward.isDefEq.respectTransparency true in
+/-- Finite `cbk × Fin (dimMax + 1)` aggregation of `Neon2MainCellSlowJets.cell_halfRadius_pullback_slow_jets`. -/
 theorem cbk_halfRadius_pullback_slow_jets
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
