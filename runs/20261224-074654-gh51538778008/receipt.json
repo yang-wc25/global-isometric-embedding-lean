@@ -1,0 +1,67 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51538778008",
+  "timestamp_utc": "2026-12-24T07:47:50Z",
+  "commit_sha": "9da04f7b4c8fc63f91d53cdc5f7f0c73bb404a06",
+  "worker_session": "gh-actions-51538778008",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 335,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Coefficients.NativeMeasuredHaarRoomPayments"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.FullNormalMeanPaymentAt.material_haar_room_at_radius",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.FullNormalMeanPaymentAt.material_haar_room",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.FullNormalMeanLocalPayment.material_haar_room_at_radius",
+    "CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.FullNormalMeanLocalPayment.material_haar_room"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Coefficients/NativeMeasuredHaarRoomPayments.lean": {
+      "bytes": 17099,
+      "git_blob_sha": "d625ce27a2226f70499fd502a54a09447cd6970c"
+    }
+  },
+  "overall_ok": true,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 56.03,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Coefficients.NativeMeasuredHaarRoomPayments",
+      "exit_code": 0,
+      "duration_sec": 49.33,
+      "output_bytes": 5427115
+    },
+    {
+      "cmd": "lake env lean /tmp/gh_axiom_query.lean",
+      "exit_code": 0,
+      "duration_sec": 4.59,
+      "output_bytes": 14108
+    }
+  ]
+}
