@@ -38,7 +38,7 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 4000000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -65,6 +65,22 @@ open CriticalEmbedding.Feedback.Neon2MainStageOrders
 open CriticalEmbedding.Feedback.Neon2MainStageClosure
 open CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
+
 universe u
 
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -87,14 +103,39 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
     let sheetsCap : ℕ := ∑ i : indices, Fintype.card (bank.Label i true)
     let arityCap : ℕ := bank.momentArityBound
     -- Stage A: Finite `cbk` conditioning, ratio-Lipschitz, and Joint-LLL parameters
-    obtain ⟨floor, cap_ang, freq_r, Bβ, B_left, hfloor, hcap_ang, hfreq_r, hBβ, hBleft,
-        hCbkCondA, hCbkCondB_fn⟩ :=
-      cbk_halfRadius_conditioning_bounds cbk _hsmoothShape _hsmoothJet
-    obtain ⟨M_H_mat, L_ratio, hMHpos, hLrNN, hCbkRatA, hCbkRatB_fn⟩ :=
-      cbk_halfRadius_ratio_and_transport_bounds cbk _hsmoothShape _hsmoothJet
-    obtain ⟨ε₀, hε₀, m₀_lll, dv, hm0Pos, _hdvPos, hcExpPos, hOpenStrataAll⟩ :=
+    have hCondEx := cbk_halfRadius_conditioning_bounds cbk _hsmoothShape _hsmoothJet
+    let floor := hCondEx.choose
+    let cap_ang := hCondEx.choose_spec.choose
+    let freq_r := hCondEx.choose_spec.choose_spec.choose
+    let Bβ := hCondEx.choose_spec.choose_spec.choose_spec.choose
+    let B_left := hCondEx.choose_spec.choose_spec.choose_spec.choose_spec.choose
+    have hCondSp := hCondEx.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+    have hfloor := hCondSp.1
+    have hcap_ang := hCondSp.2.1
+    have hfreq_r := hCondSp.2.2.1
+    have hBβ := hCondSp.2.2.2.1
+    have hBleft := hCondSp.2.2.2.2.1
+    have hCbkCondA := hCondSp.2.2.2.2.2.1
+    have hCbkCondB_fn := hCondSp.2.2.2.2.2.2
+    have hRatEx := cbk_halfRadius_ratio_and_transport_bounds cbk _hsmoothShape _hsmoothJet
+    let M_H_mat := hRatEx.choose
+    let L_ratio := hRatEx.choose_spec.choose
+    have hRatSp := hRatEx.choose_spec.choose_spec
+    have hMHpos := hRatSp.1
+    have hLrNN := hRatSp.2.1
+    have hCbkRatA := hRatSp.2.2.1
+    have hCbkRatB_fn := hRatSp.2.2.2
+    have hLllEx :=
       exists_twoPartition_open_strata_nodes_halfRadius hradius bank (canonicalDualBasis n) eb
         _hquadFull _hsmoothShape hSpatial sheetsCap sheetsCap arityCap
+    let ε₀ := hLllEx.choose
+    have hε₀ := hLllEx.choose_spec.1
+    let m₀_lll := hLllEx.choose_spec.2.choose
+    let dv := hLllEx.choose_spec.2.choose_spec.choose
+    have hLllSp := hLllEx.choose_spec.2.choose_spec.choose_spec
+    have hm0Pos := hLllSp.1
+    have hcExpPos := hLllSp.2.2.1
+    have hOpenStrataAll := hLllSp.2.2.2
     let c_exp : Pos := ⟨min (1 / (2 * (m₀_lll : ℝ))) (1 / (4 * (n : ℝ))), hcExpPos⟩
     have hc1 : (c_exp : ℝ) ≤ 1 := by
       have hm1 : (1 : ℝ) ≤ (m₀_lll : ℝ) := by exact_mod_cast hm0Pos
@@ -113,7 +154,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       slots reserveSlot velocitySlot hstrata coord angular _hangInv K_reader hK_readerPos
       early₂ slowFee₂_0 jointFee₂_0 _hEarly₂ hslow₂_0
     let R_row₂_0_nn : ℝ := max (tolerance + quote.Kfast + quote.η) 0
-    obtain ⟨stageCap₀, _hCap₀Lt1, hSolve₀⟩ :=
+    have hPack0Ex :=
       exists_stage_twoBand_closure_pack hn hMne _hcut hradius cbk bank _hsmoothShape _hsmoothJet
         geometry _hpartCarry 0 dv c_exp hc1 ε₀ hε₀
         (fun ib g' hib hg' => let ⟨s', p', h'⟩ := hOpenStrataAll ib g' hib hg'; ⟨s', p', h' 0⟩)
@@ -127,6 +168,8 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
         (hstrata 0).1 (hstrata 0).2.1 (hstrata 0).2.2.1 (hstrata 0).2.2.2
         R_row₂_0_nn (K_reader 0) slowFee₂_0 jointFee₂_0
         (le_max_right _ _) (hK_readerPos 0) hslow₂_0
+    let stageCap₀ := hPack0Ex.choose
+    have hSolve₀ := hPack0Ex.choose_spec.2
     let baseCosts : ℕ → NativeGridSeedCosts := fun k =>
       twoTierBaseCost n k (stageNextGrade k) 1 1 (twoBandStageACountLoss n k dv c_exp) 1 1 le_rfl
     let trivCharges : RegisteredRadialCharges :=
@@ -169,22 +212,26 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       have hR0Eq : R_row₂ 0 = R_row₂_0_nn := by
         dsimp only [R_row₂_0_nn]
         rw [← hRrow₂0, max_eq_left (hRrow₂NN 0)]
-      exact hSolve₀ hsmoothFout hsmallE hμ hμ1 hStd hAmp0 hWidthFit (fun phase wave => by
-        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _⟩,
-            _hBand1Coarse, hw1, hRawAll⟩ := hRoomsRaw phase wave
-        refine ⟨R, hRadR, h256, hActObs, hFirstAll, ?_, hCntLe, fun xm => (hTraceRow xm).1,
-          fun xm => ⟨(hCutEarly xm).1, (hCutEarly xm).2.1⟩, hw1, ?_⟩
-        · intro xm
-          simpa only [hR0Eq] using hRowGeomAll xm
-        · intro xm
-          simpa only [hslow₂0Eq, hjoint₂0Eq] using hRawAll xm)
+      exact hSolve₀ hsmoothFout hsmallE hμ hμ1 hStd hAmp0 hWidthFit (fun phase wave =>
+        let hRR := hRoomsRaw phase wave
+        let hRS := hRR.choose_spec
+        let hE0 := hRS.2.2.2.2.2.1.choose_spec
+        ⟨hRR.choose, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2.1,
+          fun xm => by simpa only [hR0Eq] using hRS.2.2.2.2.1 xm,
+          hE0.2.2.2.1, fun xm => (hE0.2.2.2.2.1 xm).1,
+          fun xm => ⟨(hE0.2.2.2.2.2.2.1 xm).1, (hE0.2.2.2.2.2.2.1 xm).2.1⟩,
+          hRS.2.2.2.2.2.2.2.1,
+          fun xm => by simpa only [hslow₂0Eq, hjoint₂0Eq] using hRS.2.2.2.2.2.2.2.2 xm⟩)
     | succ k =>
       have hAmpSucc : state.amplitude ≤ (stageCapSucc k : ℝ) := hAmpExtra (Nat.succ_ne_zero k)
-      exact hSolveSucc k hsmoothFout hsmallE hμ hμ1 hStd hAmpSucc hWidthFit (fun phase wave => by
-        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _⟩,
-            _hBand1Coarse, hw1, hRawAll⟩ := hRoomsRaw phase wave
-        exact ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, hCntLe, fun xm => (hTraceRow xm).1,
-          fun xm => ⟨(hCutEarly xm).1, (hCutEarly xm).2.1⟩, hw1, hRawAll⟩)
+      exact hSolveSucc k hsmoothFout hsmallE hμ hμ1 hStd hAmpSucc hWidthFit (fun phase wave =>
+        let hRR := hRoomsRaw phase wave
+        let hRS := hRR.choose_spec
+        let hE0 := hRS.2.2.2.2.2.1.choose_spec
+        ⟨hRR.choose, hRS.1, hRS.2.1, hRS.2.2.1, hRS.2.2.2.1, hRS.2.2.2.2.1,
+          hE0.2.2.2.1, fun xm => (hE0.2.2.2.2.1 xm).1,
+          fun xm => ⟨(hE0.2.2.2.2.2.2.1 xm).1, (hE0.2.2.2.2.2.2.1 xm).2.1⟩,
+          hRS.2.2.2.2.2.2.2.1, hRS.2.2.2.2.2.2.2.2⟩)
   · -- Empty manifold `¬ Nonempty M`: vacuous `PhysicalQuarticPacketSolve` with empty `QuarticPacketFamily`
     let c1 : Pos := ⟨1, one_pos⟩
     let baseCosts : ℕ → NativeGridSeedCosts := fun k =>

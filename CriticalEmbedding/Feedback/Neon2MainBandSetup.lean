@@ -12,7 +12,7 @@ set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -55,6 +55,16 @@ open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2MainStageOrders
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -163,26 +173,33 @@ theorem exists_singleBand_transport_pack
     (hcSub : 0 < c_sub_min) (hcSubHalf : c_sub_min ≤ 1 / 2) (hcGap : 0 < c_gap_min)
     (hMHmat : 0 < M_H_mat) (hcU : 0 < c_U)
     (hCbkRat : ∀ (o : L) (room : cbk.rooms o true) (k : (cbk.template o true room).centers),
-      let T := cbk.template o true room; let cell := T.cell k; let src := T.source k.val
-      let Out := E (criticalDim n - n)
-      let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+      let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) ×
+          (E (criticalDim n - n) →L[ℝ] E (criticalDim n - n)) =>
         (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
               (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
               (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart o) j₀ w.1)) q))
-      (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+      (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E (criticalDim n - n)),
+        z_anc ∈ (cbk.template o true room).window k →
         ∀ w', dist w' (nominal z_anc.val) ≤ r / 2 →
-          ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-            let pt := (w', cell.sectionPoint w' + scale • t)
-            ∀ r' c' : Fin n, ‖(α • cell.hessian pt) r' c'‖ ≤ M_H_mat) ∧
-      (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+          ∀ scale ∈ Icc (0 : ℝ) (r / 2),
+          ∀ t ∈ nativeSamplingUnitBall ((cbk.template o true room).cell k).d,
+          ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+            let pt := (w', ((cbk.template o true room).cell k).sectionPoint w' + scale • t)
+            ∀ r' c' : Fin n, ‖(α • ((cbk.template o true room).cell k).hessian pt) r' c'‖ ≤ M_H_mat) ∧
+      (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E (criticalDim n - n)),
+        z_anc ∈ (cbk.template o true room).window k →
         ∀ w', dist w' (nominal z_anc.val) ≤ r / 2 →
-          (∃ R_inv : Out →L[ℝ] StressCoordinateModel n, w'.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-          ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-            let pt := (w', cell.sectionPoint w' + scale • t)
-            let ξ := src.chart (1, cell.angle pt)
+          (∃ R_inv : E (criticalDim n - n) →L[ℝ] StressCoordinateModel n,
+            w'.2.1.comp R_inv = ContinuousLinearMap.id ℝ (E (criticalDim n - n)) ∧ ‖R_inv‖ ≤ I_row) →
+          ∀ scale ∈ Icc (0 : ℝ) (r / 2),
+          ∀ t ∈ nativeSamplingUnitBall ((cbk.template o true room).cell k).d,
+          ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+            let pt := (w', ((cbk.template o true room).cell k).sectionPoint w' + scale • t)
+            let ξ := ((cbk.template o true room).source k.val).chart
+              (1, ((cbk.template o true room).cell k).angle pt)
             let pair := nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-              w'.2.1 w'.2.2 ξ (cell.right pt) (cell.left pt)
+              w'.2.1 w'.2.2 ξ (((cbk.template o true room).cell k).right pt) (((cbk.template o true room).cell k).left pt)
             let G := α • phaseRowGram pair.1 pair.2
             ∀ v : EuclideanSpace ℂ (Fin 2), c_U * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ G *ᵥ (fun l => v l)).re)) :
     let par := twoBandStageAPar n stage dv c_exp
@@ -300,12 +317,14 @@ theorem exists_singleBand_transport_pack
           (src : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))),
               Fin 1 × Fin slots)) → FixedGaussianMaterial site)
           (keyOwner : Reg → L) (keyCenter : Reg → E n) (keyScale : Reg → Pos),
-          let lay := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots
           let index := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R i r_step)).symm
-          let roomOf := fun u : Fin (Fintype.card lay) => ((Fintype.equivFin lay).symm u).1.1
-          let pickOf := fun u : Fin (Fintype.card lay) => index (roomOf u) ((Fintype.equivFin lay).symm u).1.2
-          let slotOf := fun u : Fin (Fintype.card lay) => ((Fintype.equivFin lay).symm u).2.2
-          (∀ u : Fin (Fintype.card lay),
+          let roomOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
+            ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).1.1
+          let pickOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
+            index (roomOf u) ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).1.2
+          let slotOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
+            ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).2.2
+          (∀ u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)),
             (src u).source = own (roomOf u).val ∧
             (src u).center = physicalLatticeSite (r_step : ℝ) (pickOf u).2.val ∧
             (src u).frequency =
@@ -327,7 +346,7 @@ theorem exists_singleBand_transport_pack
           ∃ (W : MixedPhysicalWeight Reg n M) (cover : MixedPrimaryCover live W)
             (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid ({ site with demand := T_dem }) phase wave stage m_prim
               rawRates rawCost W V_aux Z_aux 0)
-            (emb : Fin W.weight.count → Fin (Fintype.card lay)),
+            (emb : Fin W.weight.count → Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots))),
             Injective emb ∧
             W.weight.mean = 0 ∧
             (∀ u, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ (W.weight.imagField u)) ∧
@@ -366,48 +385,102 @@ theorem exists_singleBand_transport_pack
   have smoothχ : ContDiff ℝ ∞ χ := hχSpec.2.1
   have plateauχ : ∀ y : E n, ‖y‖ < 1 → χ y = 1 := hχSpec.2.2.1
   have hχSupp : tsupport χ ⊆ closedBall (0 : E n) 2 := hχSpec.2.2.2
-  obtain ⟨B_η, hBη0, hEtaAll⟩ := exists_roomEtaBump_price n (J_neu + K + 2)
-  obtain ⟨B_p, B_g, hBp0, hBg0, hPartAll⟩ := smallMaterialBump_partition_and_guard_prices atlas geometry (J_neu + K + 2)
-  obtain ⟨C_ov, hCov1, hOvAll⟩ := uniform_window_tensorSection_overlap_all atlas geometry (J_neu + K)
+  have hEtaEx := exists_roomEtaBump_price n (J_neu + K + 2)
+  let B_η := hEtaEx.choose
+  have hBη0 := hEtaEx.choose_spec.1
+  have hEtaAll := hEtaEx.choose_spec.2
+  have hPartEx := smallMaterialBump_partition_and_guard_prices atlas geometry (J_neu + K + 2)
+  let B_p := hPartEx.choose
+  let B_g := hPartEx.choose_spec.choose
+  have hBp0 := hPartEx.choose_spec.choose_spec.1
+  have hBg0 := hPartEx.choose_spec.choose_spec.2.1
+  have hPartAll := hPartEx.choose_spec.choose_spec.2.2
+  have hOvEx := uniform_window_tensorSection_overlap_all atlas geometry (J_neu + K)
+  let C_ov := hOvEx.choose
+  have hCov1 := hOvEx.choose_spec.1
+  have hOvAll := hOvEx.choose_spec.2
   -- 2. Finite `cbk` cokernel, box & ground-stress oscillation/jet bounds
-  obtain ⟨c_pd, M_ξ, _M_br, M_ll, hc_pd, hMξPos, _, hMllPos, hCbkBox, hCbkIntr⟩ :=
-    cbk_halfRadius_cokernel_and_box_bounds hDimS cbk hsmoothShape hsmoothJet
-  obtain ⟨c_intr, hcIntr, hCbkCokAll⟩ := hCbkIntr I_row hIrow0
-  obtain ⟨C_osc, B_raw_col, hCosc0, hBraw0, hCbkColAll⟩ :=
+  have hCbkEx := cbk_halfRadius_cokernel_and_box_bounds hDimS cbk hsmoothShape hsmoothJet
+  let c_pd := hCbkEx.choose
+  let M_ξ := hCbkEx.choose_spec.choose
+  let M_ll := hCbkEx.choose_spec.choose_spec.choose_spec.choose
+  have hCbkSp := hCbkEx.choose_spec.choose_spec.choose_spec.choose_spec
+  have hc_pd := hCbkSp.1
+  have hMξPos := hCbkSp.2.1
+  have hMllPos := hCbkSp.2.2.2.1
+  have hCbkBox := hCbkSp.2.2.2.2.1
+  have hCbkIntrEx := hCbkSp.2.2.2.2.2 I_row hIrow0
+  let c_intr := hCbkIntrEx.choose
+  have hcIntr := hCbkIntrEx.choose_spec.1
+  have hCbkCokAll := hCbkIntrEx.choose_spec.2
+  have hCbkColEx :=
     cbk_halfRadius_groundStress_lip_and_jets cbk hsmoothShape hsmoothJet I_row B_row hIrow0 hBrow0 (J_neu + K + 1)
+  let C_osc := hCbkColEx.choose
+  let B_raw_col := hCbkColEx.choose_spec.choose
+  have hCosc0 := hCbkColEx.choose_spec.choose_spec.1
+  have hBraw0 := hCbkColEx.choose_spec.choose_spec.2.1
+  have hCbkColAll := hCbkColEx.choose_spec.choose_spec.2.2
   -- 3. Room kernel-projector, graph, dual-frame, synthesis & segment prices
   let Q_quad := max (P_quad + 1 + J_obs) (J_obs + N_quad + n + 1)
   let Q_data := max (J_neu + K + 2) Q_quad
   let N_j := max (S_ord + 2 + Q_data) (S_ord + m_prim)
-  obtain ⟨M_P, M_dP, M_incl, P₁_dual, hMP0, hMdP0, hMincl0, hP10, hKerDualAll⟩ :=
+  have hKerDualEx :=
     exists_room_kernelPart_graph_and_dual_jets (n := n) (k := criticalDim n - n) (M := M)
       (registeredStressCoordinateMetric n) (registeredStressCoordinateMetric_positive n)
       N_j I_row B_row (1 + I_row * B_row) hIrow0 hBrow0 (by positivity)
+  let M_P := hKerDualEx.choose
+  let M_dP := hKerDualEx.choose_spec.choose
+  let M_incl := hKerDualEx.choose_spec.choose_spec.choose
+  let P₁_dual := hKerDualEx.choose_spec.choose_spec.choose_spec.choose
+  have hKerDualSp := hKerDualEx.choose_spec.choose_spec.choose_spec.choose_spec
+  have hMP0 := hKerDualSp.1
+  have hMdP0 := hKerDualSp.2.1
+  have hMincl0 := hKerDualSp.2.2.1
+  have hP10 := hKerDualSp.2.2.2.1
+  have hKerDualAll := hKerDualSp.2.2.2.2
   let R₀_syn : ℝ := (∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row
-  obtain ⟨E_syn, hEsyn0, hSynAll⟩ :=
+  have hSynEx :=
     normalSynthesisMap_jet_of_normalMeanChart (n := n) (k := criticalDim n - n) (M := M) («ι» := L)
       j₀ N_geo B_row R₀_syn (1 + I_row) 2 1 hBrow0 (by dsimp only [R₀_syn]; positivity) (by linarith only [hIrow0]) (by norm_num) zero_le_one
-  obtain ⟨C₀_seg, hC0seg0, hSegAll⟩ :=
+  let E_syn := hSynEx.choose
+  have hEsyn0 := hSynEx.choose_spec.1
+  have hSynAll := hSynEx.choose_spec.2
+  have hSegEx :=
     exists_room_stressArrays_segment_bound (n := n) (k := criticalDim n - n) (M := M) (κ := Fin n)
       j₀ S_ord m_prim ((n : ℝ) * M_H_mat) c_pd M_ξ M_P M_dP M_incl cG G₀ H₀
       (by positivity) hc_pd hMξPos.le hMP0 hMdP0 hMincl0 hcG hG₀ hH₀
+  let C₀_seg := hSegEx.choose
+  have hC0seg0 := hSegEx.choose_spec.1
+  have hSegAll := hSegEx.choose_spec.2
   -- 4. Two-pass uniform quadrature, angular norm, mass, slow-jet & continuum-transport prices
   let D₀ := 3 * S_ord
   let cap := n * (D₀ + 1)
   let Uidx := Fin (S_ord + 1) × Fin 3
   let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-  obtain ⟨M_ang, m_mass, M_mass, _, _, hMang1, hmMassPos, hMmass1, _, _, hMassAll, hAngQuadDummy⟩ :=
+  have hAngEx1 :=
     exists_uniform_subBall_quadrature_and_angNorm_prices (n := n) (J := Slot) (M := M) («ι» := L)
       χ compactχ smoothχ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord)
       1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) 1 hc_pd (7 / 2 : ℝ) (by norm_num) (c_pd / 2) (half_pos hc_pd)
       P_quad N_quad J_obs sheetsCap arityCap
+  let M_ang := hAngEx1.choose
+  let m_mass := hAngEx1.choose_spec.choose
+  let M_mass := hAngEx1.choose_spec.choose_spec.choose
+  have hAngSp1 := hAngEx1.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+  have hMang1 := hAngSp1.1
+  have hmMassPos := hAngSp1.2.1
+  have hMmass1 := hAngSp1.2.2.1
+  have hMassAll := hAngSp1.2.2.2.2.2.1
+  have hAngQuadDummy := hAngSp1.2.2.2.2.2.2
   let C_ratio : ℝ := max 1 (M_ang / c_gap_min)
   have hCrat1 : 1 ≤ C_ratio := le_max_left 1 _
-  obtain ⟨L_hx, L_slow, hLhx1, hLslow0, hCbkSlowAll⟩ :=
+  have hCbkSlowEx :=
     cbk_halfRadius_pullback_slow_jets cbk hsmoothShape hsmoothJet Q_data D_max B_row C_ratio hBrow0 (zero_le_one.trans hCrat1)
-  obtain ⟨C_hist, M_c_box, L_q, M_room_1, E_str, R_pad, C_env, C_tr, P_prof_B, C_att_B,
-      hChist1, _hMc0, _hLq1, hMr10, hRpadPos, hCenv0, hCtr0, hPprofPos, hCattPos,
-      hUnifHist, hUnifHom, hUnifProj, hUnifTr, hUnifProf⟩ :=
+  let L_hx := hCbkSlowEx.choose
+  let L_slow := hCbkSlowEx.choose_spec.choose
+  have hLhx1 := hCbkSlowEx.choose_spec.choose_spec.1
+  have hLslow0 := hCbkSlowEx.choose_spec.choose_spec.2.1
+  have hCbkSlowAll := hCbkSlowEx.choose_spec.choose_spec.2.2
+  have hUnifTrEx :=
     exists_uniform_angDim_transport_prices (n := n) (k := criticalDim n - n) (M := M) («ι» := L)
       (Module.finBasis ℝ (StressCoordinateModel n)) j₀
       S_ord Q_ord Q_quad (J_neu + K + 1) 1 m_prim N_cut (max (J_obs + 1) (m_prim + 3)) D_max
@@ -416,17 +489,58 @@ theorem exists_singleBand_transport_pack
       c_intr c_U B_η B_g
       (by positivity) hc_pd hMξPos.le hLhx1 hLslow0 hMP0 hMdP0 hMincl0 (zero_le_one.trans hCrat1)
       hcG hG₀ hH₀ hEsyn0 hC0seg0 hP10 hcIntr hcU hBη0 hBg0
-  obtain ⟨_, _, _, A_quad, E_quad, _, _, _, hAq0, hEq0, _, hQuadAll⟩ :=
+  let C_hist := hUnifTrEx.choose
+  let M_c_box := hUnifTrEx.choose_spec.choose
+  let L_q := hUnifTrEx.choose_spec.choose_spec.choose
+  let M_room_1 := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose
+  let E_str := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  let R_pad := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  let C_env := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  let C_tr := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  let P_prof_B := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  let C_att_B := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  have hUnifTrSp := hUnifTrEx.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+  have hChist1 := hUnifTrSp.1
+  have hMr10 := hUnifTrSp.2.2.2.1
+  have hRpadPos := hUnifTrSp.2.2.2.2.1
+  have hCenv0 := hUnifTrSp.2.2.2.2.2.1
+  have hCtr0 := hUnifTrSp.2.2.2.2.2.2.1
+  have hPprofPos := hUnifTrSp.2.2.2.2.2.2.2.1
+  have hCattPos := hUnifTrSp.2.2.2.2.2.2.2.2.1
+  have hUnifHist := hUnifTrSp.2.2.2.2.2.2.2.2.2.1
+  have hUnifHom := hUnifTrSp.2.2.2.2.2.2.2.2.2.2.1
+  have hUnifProj := hUnifTrSp.2.2.2.2.2.2.2.2.2.2.2.1
+  have hUnifTr := hUnifTrSp.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hUnifProf := hUnifTrSp.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hAngEx2 :=
     exists_uniform_subBall_quadrature_and_angNorm_prices (n := n) (J := Slot) (M := M) («ι» := L)
       χ compactχ smoothχ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord)
       1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc_pd (7 / 2 : ℝ) (by norm_num) (c_pd / 2) (half_pos hc_pd)
       P_quad N_quad J_obs sheetsCap arityCap
+  let A_quad := hAngEx2.choose_spec.choose_spec.choose_spec.choose
+  let E_quad := hAngEx2.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  have hAngSp2 := hAngEx2.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+  have hAq0 := hAngSp2.2.2.2.1
+  have hEq0 := hAngSp2.2.2.2.2.1
+  have hQuadAll := hAngSp2.2.2.2.2.2.2
   -- 5. Uniform room sub-ball mean prices, `B_σ_cap`, `C_sqrt`, `B_pos`, and pre-state output fees
-  obtain ⟨reserve_m, hResPos, hRoomMeanAt⟩ :=
+  have hRoomMeanEx1 :=
     exists_uniform_room_subBall_mean_prices (V := StrongDual ℝ (StressCoordinateModel n))
       n n sheetsCap (max (M₀_raw / m_mass + 1) M₀_raw) (γ_cone / (4 * M_mass)) (div_pos hγ (by positivity))
-  obtain ⟨C_wt, C_gram, C_off, C_resp, hCwt0, hCgram0, hCoff0, hCresp0, hRoomMeanSpec⟩ :=
-    hRoomMeanAt (J_neu + K + 1) (max 1 (max B_raw_col slowFee₂)) (le_max_left 1 _)
+  let reserve_m := hRoomMeanEx1.choose
+  have hResPos := hRoomMeanEx1.choose_spec.1
+  have hRoomMeanEx2 :=
+    hRoomMeanEx1.choose_spec.2 (J_neu + K + 1) (max 1 (max B_raw_col slowFee₂)) (le_max_left 1 _)
+  let C_wt := hRoomMeanEx2.choose
+  let C_gram := hRoomMeanEx2.choose_spec.choose
+  let C_off := hRoomMeanEx2.choose_spec.choose_spec.choose
+  let C_resp := hRoomMeanEx2.choose_spec.choose_spec.choose_spec.choose
+  have hRoomMeanSp := hRoomMeanEx2.choose_spec.choose_spec.choose_spec.choose_spec
+  have hCwt0 := hRoomMeanSp.1
+  have hCgram0 := hRoomMeanSp.2.1
+  have hCoff0 := hRoomMeanSp.2.2.1
+  have hCresp0 := hRoomMeanSp.2.2.2.1
+  have hRoomMeanSpec := hRoomMeanSp.2.2.2.2
   let C_scale : ℝ := reserve_m * (1 + ‖integerFeedbackStressRead j₀‖ * B_demand)
   have hCscale0 : 0 ≤ C_scale := by dsimp only [C_scale]; positivity
   let J_max := J_neu + K + 1
@@ -436,7 +550,10 @@ theorem exists_singleBand_transport_pack
   have hBσCap0 : 0 ≤ B_σ_cap := by dsimp only [B_σ_cap, B_base, C_S]; positivity
   let M_room : ℝ := B_σ_cap * M_room_1
   have hMroom0 : 0 ≤ M_room := mul_nonneg hBσCap0 hMr10
-  obtain ⟨C_sqrt, hCsqrt0, hSqrtAll⟩ := exists_sqrt_on_floor_price n (J_neu + 1) B_σ_cap hBσCap0
+  have hSqrtEx := exists_sqrt_on_floor_price n (J_neu + 1) B_σ_cap hBσCap0
+  let C_sqrt := hSqrtEx.choose
+  have hCsqrt0 := hSqrtEx.choose_spec.1
+  have hSqrtAll := hSqrtEx.choose_spec.2
   let B_force_base : ℝ := ‖normalMeanStressReader j₀‖ * ((2 : ℝ) ^ (2 * J_max) * C_scale * B_g ^ 2 * C_off)
   let B_force_step : ℝ := ‖normalMeanStressReader j₀‖ * ((2 : ℝ) ^ (2 * J_max) * B_p * C_resp * ‖integerFeedbackStressRead j₀‖)
   let B_force_max_cap : ℝ := max B_force_base (B_force_step * (B_demand + B_base))
@@ -464,7 +581,7 @@ theorem exists_singleBand_transport_pack
   let Q_str_val : ℝ := (gaussianProjectionFactor atlas geometry.window geometry.closed geometry.inside m_prim : ℝ) * (E_str : ℝ)
   -- 6. Single pre-state amplitude ceiling `bandCap < 1` via `exists_singleBand_transport_caps`
   have hCenvObs0 : 0 ≤ C_env (J_obs + 1) 0 := hCenv0 (J_obs + 1) ((le_max_left _ _).trans hQord) 0
-  obtain ⟨hεPos, hε1, hε2, bandCap, hCapLt1, hCapsAll⟩ :=
+  have hCapsEx :=
     exists_singleBand_transport_caps isBand1 n stage dv D_max hn1 c_exp
       sheetsCap (physicalMaterialOverlap (n := n) M L) K J_obs J_neu S_ord Q_ord P_quad N_quad N_cut
       hK hNquad hKneu hPquad hSexp hCutExp hQexp
@@ -477,6 +594,12 @@ theorem exists_singleBand_transport_pack
       hRpadPos hPprofPos hCenvObs0 hMξPos.le hAq0 hEq0 hMroom0 hCsqrt0
       hBrow0 hIrow0 hMP0 hMllPos.le hCosc0 hM0 hBtot0
       ‖integerFeedbackStressRead j₀‖ (norm_nonneg _) m_prim
+  have hεPos := hCapsEx.1
+  have hε1 := hCapsEx.2.1
+  have hε2 := hCapsEx.2.2.1
+  let bandCap := hCapsEx.2.2.2.choose
+  have hCapLt1 := hCapsEx.2.2.2.choose_spec.1
+  have hCapsAll := hCapsEx.2.2.2.choose_spec.2
   refine ⟨B_tot_mean, B_mean_hi, attCoeff, bandCap, hBtot0, hCapLt1, fun _ _ => le_max_left 1 _, ?_⟩
   -- 7. Post-state execution for ANY reached partition `E₀`
   intro site rim hatlas hwin hScaleSmall hm hm1 hExp hAmpLe phase wave rawRates rawCost
@@ -484,13 +607,48 @@ theorem exists_singleBand_transport_pack
     h t t_big w d r_step w_big ρ_sub gap hBumps hWidthLe hWidthGe hCover2 hWinEq hWinObs hObsWin
     hPaidRow hBigJets hGram hPosG hRawHess hDemandSm hDemandJet m₂ slots₂ hRawNorm hRawMargin hRawJet
     t₀ ht₀ hSubBallRes node_all pack_all hNodePull pack_def tag hTagInj src keyOwner keyCenter keyScale
-    lay index roomOf pickOf slotOf hSrcMatch τ live meanRate₀_hi
-  obtain ⟨⟨hw1', hdw', hstepd', hd1', hwwbig', hwbig1', hw2t', hδd2', hδw', hδd', hSqrtδw',
-      hδ1', hCoarseW', hwInvδ', hgap1', h8wt', h8wwbig'⟩,
-    ⟨hOsc1', hOscCone', hRatioGap', hPair', hCok', hPcl', hCutReach', hCutAnn', hPad', hPadBig',
-      hTailEnv1', hRatio'⟩,
-    ⟨hCRθ1', hContr', hPosCap', hPaidPos0, hMean1Val0, hPaidErr0, hVelAbs0, hErrAbs0⟩⟩ :=
-    hCapsAll h site.positive hAmpLe
+    index roomOf pickOf slotOf hSrcMatch τ live meanRate₀_hi
+  have hCAll := hCapsAll h site.positive hAmpLe
+  have hCA := hCAll.1
+  have hw1' := hCA.1
+  have hdw' := hCA.2.1
+  have hstepd' := hCA.2.2.1
+  have hd1' := hCA.2.2.2.1
+  have hwwbig' := hCA.2.2.2.2.1
+  have hwbig1' := hCA.2.2.2.2.2.1
+  have hw2t' := hCA.2.2.2.2.2.2.1
+  have hδd2' := hCA.2.2.2.2.2.2.2.1
+  have hδw' := hCA.2.2.2.2.2.2.2.2.1
+  have hδd' := hCA.2.2.2.2.2.2.2.2.2.1
+  have hSqrtδw' := hCA.2.2.2.2.2.2.2.2.2.2.1
+  have hδ1' := hCA.2.2.2.2.2.2.2.2.2.2.2.1
+  have hCoarseW' := hCA.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hwInvδ' := hCA.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have hgap1' := hCA.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have h8wt' := hCA.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+  have h8wwbig' := hCA.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
+  have hCB := hCAll.2.1
+  have hOsc1' := hCB.1
+  have hOscCone' := hCB.2.1
+  have hRatioGap' := hCB.2.2.1
+  have hPair' := hCB.2.2.2.1
+  have hCok' := hCB.2.2.2.2.1
+  have hPcl' := hCB.2.2.2.2.2.1
+  have hCutReach' := hCB.2.2.2.2.2.2.1
+  have hCutAnn' := hCB.2.2.2.2.2.2.2.1
+  have hPad' := hCB.2.2.2.2.2.2.2.2.1
+  have hPadBig' := hCB.2.2.2.2.2.2.2.2.2.1
+  have hTailEnv1' := hCB.2.2.2.2.2.2.2.2.2.2.1
+  have hRatio' := hCB.2.2.2.2.2.2.2.2.2.2.2
+  have hCC := hCAll.2.2
+  have hCRθ1' := hCC.1
+  have hContr' := hCC.2.1
+  have hPosCap' := hCC.2.2.1
+  have hPaidPos0 := hCC.2.2.2.1
+  have hMean1Val0 := hCC.2.2.2.2.1
+  have hPaidErr0 := hCC.2.2.2.2.2.1
+  have hVelAbs0 := hCC.2.2.2.2.2.2.1
+  have hErrAbs0 := hCC.2.2.2.2.2.2.2
   have hSiteδ : site.δ = h ^ (e + 2 * β) := by
     change site.amplitude ^ site.exponent = _; rw [hExp]
   have hLiveδ : live.δ = h ^ (e + 2 * β) := hSiteδ
@@ -504,7 +662,10 @@ theorem exists_singleBand_transport_pack
   have h4wPos : 0 < 4 * (w : ℝ) := mul_pos (by norm_num) w.property
   have hPriceEqs := site_atlas_window_prices_eq hatlas hwin
   -- Instantiate `partSq`, `guard`, and `η_room`
-  obtain ⟨partSq, guard, hPartSpec⟩ := hPartAll hatlas hwin hScaleSmall R E₀ w hBumps hCover2
+  have hPartInst := hPartAll hatlas hwin hScaleSmall R E₀ w hBumps hCover2
+  let partSq := hPartInst.choose
+  let guard := hPartInst.choose_spec.choose
+  have hPartSpec := hPartInst.choose_spec.choose_spec
   have hEtaSpec (i : ↥E₀.labels) := hEtaAll (R i.val).center w
   have hBall8Win (i : ↥E₀.labels) : ball (R i.val).center (8 * (w : ℝ)) ⊆ (R i.val).packet.window := by
     rw [hWinEq i]; exact ball_subset_ball (by rw [hwVal]; exact h8wt')
@@ -577,13 +738,17 @@ theorem exists_singleBand_transport_pack
             ∀ x ∈ ball (R i.val).center (8 * (w : ℝ)),
               Tw.Segment m_prim S_ord 1 (W z) (primaryNormalized 1 (W z) d (W x)) d w C₀_seg) := by
     intro i D_Obig graph
-    obtain ⟨hPFJ, hDFJ, hInclFJ, hDualAt⟩ := hKerDualAll D_Obig (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball
+    have hKD := hKerDualAll D_Obig (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball
       (R i.val).center (mem_ball_self h8wPos) Subset.rfl (fun x _ => congrFun (R i.val).metric_eq x)
       w_big hwbig1'
       (weightedJetBound_mono_order_set hNjLeGeo Subset.rfl (hRowBig i))
       (weightedJetBound_mono_order_set hNjLeGeo Subset.rfl (hDerBig i))
       (fun x hx => ((hPaidRow i).1 x (hBall8Win i hx)).2.2.1)
       (fun z hz => (hCloseCok i z hz).trans (by linarith only [hε1]))
+    have hPFJ := hKD.1
+    have hDFJ := hKD.2.1
+    have hInclFJ := hKD.2.2.1
+    have hDualAt := hKD.2.2.2
     have hQdataLeNj : Q_data ≤ N_j := by dsimp only [N_j]; omega
     have hSmLeNj : S_ord + m_prim ≤ N_j := le_max_right _ _
     have hmLeNj : m_prim ≤ N_j := (Nat.le_add_left _ _).trans hSmLeNj
@@ -605,9 +770,9 @@ theorem exists_singleBand_transport_pack
             (M_P / (w_big : ℝ)) * (16 * (w : ℝ)) :=
           hDiff.trans (mul_le_mul_of_nonneg_left hDist (div_nonneg hMP0 w_big.property.le))
         exact (mul_le_mul_of_nonneg_right h3 (by linarith only [hMP0])).trans (by rw [hwVal]; exact hPcl')
-      obtain ⟨dual, hDualSm, hDualExp, hDualJet⟩ := hDualAt z₀ hz₀ basisZ hCoordBd hPclose
-      refine ⟨dual, hDualSm, hDualExp, fun obs hObsW x hx a t' => ?_⟩
-      have hJ := hDualJet obs hObsW x hx a t'
+      have hDualEx := hDualAt z₀ hz₀ basisZ hCoordBd hPclose
+      refine ⟨hDualEx.choose, hDualEx.choose_spec.1, hDualEx.choose_spec.2.1, fun obs hObsW x hx a t' => ?_⟩
+      have hJ := hDualEx.choose_spec.2.2 obs hObsW x hx a t'
       exact ⟨hJ.smooth, hJ.budget.1.of_le (by exact_mod_cast hmLeNj),
         weightedJetBound_mono_order_set hmLeNj Subset.rfl hJ.budget.2⟩
     · have hBase := room_base_sourcePrices_and_shapeSource site (own i.val) j₀ (registeredStressCoordinateMetric n)
@@ -692,9 +857,9 @@ theorem exists_singleBand_transport_pack
     (min (1 / 8 : ℝ) (Real.sqrt (c_intr / (288 * (M_ll ^ 2 + 1))))) hεPos.le hε1 hε2 hCloseCok
     hGeoJets
     (fun o D' hDj Ω Z opΩ hZ hΩdom hGeo' hRow' => hSynAll site o w (by rw [hwVal]; exact hw1') cG G₀ D' hDj Ω Z opΩ hZ hΩdom hGeo' hRow')
-    (fun o room k => ⟨fun z_anc hz w' hw' sc hsc t' ht' α hα => by
-        obtain ⟨a1, a2, _, a4, a5, a6⟩ := hCbkBox o true room k z_anc hz w' hw' sc hsc t' ht' α hα
-        exact ⟨a1, a2, a4, a5, a6⟩,
+    (fun o room k => ⟨fun z_anc hz w' hw' sc hsc t' ht' α hα =>
+        let hB := hCbkBox o true room k z_anc hz w' hw' sc hsc t' ht' α hα
+        ⟨hB.1, hB.2.1, hB.2.2.2.1, hB.2.2.2.2.1, hB.2.2.2.2.2⟩,
       hCbkCokAll o true room k⟩)
     hCbkRat
     (fun i room k z_anc hz stem hTube L_s α₀ L_α hLs hLα hSh hαM =>
@@ -765,8 +930,7 @@ theorem exists_singleBand_transport_pack
   have hPaidErr1 := hPaidErr0
   rw [← hwVal, ← hdVal] at hPaidErr1
   have hPaidErr' := hPaidErr1.trans (mul_le_mul_of_nonneg_right hCostErr (Real.rpow_nonneg site.positive.le _))
-  obtain ⟨W, cover, md, emb, hEmbInj, hMean0, hImSm, hMeta, hCntEq, hLossEq, hKeySupp,
-      hQP, hMarg, hMdVal, hMeanHi, hAtt⟩ :=
+  have hRunEx :=
     run_band_transport_with_elected_rules (q := q) j₀ j_grid β_grid basis_grid site rim phase wave
       stage m_prim par rawRates rawCost T_dem V_aux Z_aux R E₀ arity hShape sheetsCap slots hslots hCntPos hCntLe
       w d r_step w_big (β / 2) (half_pos par.beta_pos).le rfl
@@ -850,9 +1014,14 @@ theorem exists_singleBand_transport_pack
       (by rw [hPriceEqs.1 J_neu]; exact le_of_eq (by dsimp only [B_mean_hi, B_tot_mean]; ring))
       (by rw [hPriceEqs.2.2.1 (m_prim + 2)]; exact hVelAbs0)
       (by rw [hPriceEqs.2.2.2 m_prim]; exact hErrAbs0)
-  refine ⟨W, cover, md, emb, hEmbInj, hMean0, hImSm, hMeta, hCntEq, hLossEq, hKeySupp, hQP, hMarg, ?_, hMeanHi, ?_⟩
+  have hRunSp := hRunEx.choose_spec.choose_spec.choose_spec.choose_spec
+  refine ⟨hRunEx.choose, hRunEx.choose_spec.choose, hRunEx.choose_spec.choose_spec.choose,
+    hRunEx.choose_spec.choose_spec.choose_spec.choose,
+    hRunSp.1, hRunSp.2.1, hRunSp.2.2.1, hRunSp.2.2.2.1, hRunSp.2.2.2.2.1, hRunSp.2.2.2.2.2.1,
+    hRunSp.2.2.2.2.2.2.1, hRunSp.2.2.2.2.2.2.2.1, hRunSp.2.2.2.2.2.2.2.2.1, ?_,
+    hRunSp.2.2.2.2.2.2.2.2.2.2.1, ?_⟩
   · intro b z
-    rw [hMdVal b z, hPriceEqs.1 J_neu, hLiveδ]
+    rw [hRunSp.2.2.2.2.2.2.2.2.2.1 b z, hPriceEqs.1 J_neu, hLiveδ]
     rw [hwVal]; exact hMean1Val0
   · intro N_att P_mom hNatt rate_target hCoeff hLoss key b z hz
     have hChEq : returnedVelocityChartPrice (site.atlas.returnedVelocityTransition site.window site.closed site.inside N_att) N_att =
@@ -874,7 +1043,7 @@ theorem exists_singleBand_transport_pack
             mul_le_mul_of_nonneg_right (le_max_right (countRate : ℝ) 1) hUnitNN
         _ ≤ attCoeff N_att P_mom := le_max_right 1 _
         _ ≤ (rate_target.coefficient : ℝ) := hCoeff
-    exact hAtt N_att P_mom hNatt rate_target 1 (by rw [hChEq]; exact hBound1) hLoss (by rw [hChEq]; exact hBound2) key b z hz
+    exact hRunSp.2.2.2.2.2.2.2.2.2.2.2 N_att P_mom hNatt rate_target 1 (by rw [hChEq]; exact hBound1) hLoss (by rw [hChEq]; exact hBound2) key b z hz
 
 end SingleBandPack
 
