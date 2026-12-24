@@ -1,3 +1,5 @@
+import CriticalEmbedding.Feedback.PositiveProjectionPrice
+import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueOcc
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 
@@ -150,23 +152,14 @@ private theorem bandBridge_occ_abstract
     embOcc hEmbOccInj
     (fun idx => by
       intro _lay'
-      change own idx.1.val = own ((Fintype.equivFin layout).symm (embOcc idx)).1.1.val
-      rw [hEmbSymm idx])
+      exact (congrArg (fun q : layout => own q.1.1.val) (hEmbSymm idx)).symm)
     (fun idx => by
       intro _lay' _node _pick
-      change physicalLatticeSite (r_step : ℝ) idx.2.2.1.val =
-        physicalLatticeSite (r_step : ℝ)
-          ((Fintype.equivFin (E₀.chargedGridIndex R ((Fintype.equivFin layout).symm (embOcc idx)).1.1 r_step)).symm
-            ((Fintype.equivFin layout).symm (embOcc idx)).1.2).2.val
-      have hNode := hEmbSymm idx
-      have hEq :
-          ((Fintype.equivFin (E₀.chargedGridIndex R ((Fintype.equivFin layout).symm (embOcc idx)).1.1 r_step)).symm
-            ((Fintype.equivFin layout).symm (embOcc idx)).1.2) =
-            toGrid idx.1 idx.2.1 idx.2.2.1 := by
-        generalize ((Fintype.equivFin layout).symm (embOcc idx)) = q at hNode ⊢
-        subst hNode
-        exact (Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step)).symm_apply_apply _
-      rw [hEq])
+      have h1 := congrArg (fun q : layout => physicalLatticeSite (r_step : ℝ)
+        ((Fintype.equivFin (E₀.chargedGridIndex R q.1.1 r_step)).symm q.1.2).2.val) (hEmbSymm idx)
+      have h2 := congrArg (fun p : E₀.chargedGridIndex R idx.1 r_step => physicalLatticeSite (r_step : ℝ) p.2.val)
+        ((Fintype.equivFin (E₀.chargedGridIndex R idx.1 r_step)).symm_apply_apply (toGrid idx.1 idx.2.1 idx.2.2.1))
+      exact (h1.trans h2).symm)
     b z
 
 theorem bandBridge_occ
