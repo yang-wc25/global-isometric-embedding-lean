@@ -29,6 +29,18 @@ with tempfile.TemporaryDirectory()as folder:
         assert not (root/'hot_single.lean').exists()
         print("versions isolated")
         x=run('X.lean',a,'diagnostics-complete')
+        saved=rt.LeanLive
+        def fail_start(*args,**kwargs):
+            raise TimeoutError('simulated Lake setup timeout')
+        rt.LeanLive=fail_start
+        assert not rt.check('Cold.lean',kind='lean',root=root,search_path=lib,text=b)
+        assert rt._client is x and rt.ready(x)
+        rt.LeanLive=saved
+        # Simulate a hot upgrade from an older version with a vacant front slot.
+        rt._set_pool([(None,None),*rt._pool()])
+        assert run('X.lean',a,'diagnostics-complete') is x
+        assert rt._client is x and len(rt.clients())==1
+        print('PASS keep active document on launch failure and recover after sparse migration')
         y=run('Y.lean',b,'diagnostics-complete')
         assert x is not y and rt.ready(x)
         z=run('X.lean',bad,'errors')

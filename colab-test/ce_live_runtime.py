@@ -493,6 +493,8 @@ def _pending(lv):
 
 def _reserve(path,stamp,controller):
     """Keep active edits. Allow a third warm file only with enough free RAM."""
+    # Recover sparse pools left by an interrupted startup or an older client.
+    _set_pool(_pool())
     for c,tag in _pool():
         if not ready(c) or c.status()['state']=='setup-failed' or (c.path==path and tag!=stamp):
             forget(c)
@@ -511,8 +513,7 @@ def _reserve(path,stamp,controller):
         victim=next((c for c in reversed(clients()) if not _pending(c)),None)
         if victim is None: return 'busy'
         forget(victim)
-    # Reserve a hole for the new server without touching any other process.
-    _set_pool([(None,None),*_pool()])
+    # Commit the new entry only once the new server is ready.
     return 'open'
 
 def _watch_document(lv, token, rel, origin, started):
@@ -628,7 +629,14 @@ def check(rel, *, kind, origin='workflow', wait=10, search_path=None, controller
                 lv=_client
             else:
                 lv=LeanLive(rel,root=root,threads=1 if len(clients())>=2 else 2,timeout=22,search_path=search_path)
-                _client,_inputs=lv,_snapshot(root,path,src)[0]
+                try:
+                    fresh,missing=_snapshot(root,path,src)
+                    if missing or fresh!=stamp:
+                        raise RuntimeError('Dependencies changed during server startup')
+                except Exception:
+                    _close(lv)
+                    raise
+                _set_pool([(lv,fresh),*_pool()])
             lv.edit(src)
         _summary(kind,origin,rel,lv,t,stage,lv.status())
         if warm_only: return True
