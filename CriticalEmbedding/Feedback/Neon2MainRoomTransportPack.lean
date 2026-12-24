@@ -6,15 +6,15 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
 open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory Module Submodule Matrix MvPolynomial
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
-open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace
+open scoped BigOperators ContDiff Topology NNReal ENNReal Classical RealInnerProductSpace Pointwise
 open scoped ComplexConjugate MatrixOrder ComplexOrder
 
 namespace CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
@@ -23,9 +23,15 @@ open CriticalEmbedding CriticalEmbedding.Phase1 CriticalEmbedding.Convergence
 open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.NativeAccelerationJets
-open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.Correction.Phase1
+open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
+open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
+open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06
-open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
+open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
 open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
@@ -761,6 +767,7 @@ theorem room_subBall_transport_pack_of_trace
                 R.packet.samplingRadius •
                   (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
   intro μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
+  let eb := EuclideanSpace.basisFun (Fin n) ℝ
   let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
   obtain ⟨opAng, ckAng, hKang, haMem, hΩsubBall, hΩinBody, hKeyEq⟩ :=
     room_subBall_ang_open_nbhd arity ht₀ hcSubPos hcSubHalf hρPos hρLe
