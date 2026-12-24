@@ -12,8 +12,8 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 1200000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
@@ -625,7 +625,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     closedBall (R₁ (room₁ k).val).center (4 * (w₁ : ℝ)) ∩ closedBall (src₁ k).center cutRad₁
   have hLab₀ : ∀ a : Fin U₀.weight.count, U₀.label a = Finsupp.single (.inl a.val) 1 := fun _ => rfl
   have hEn₀ :=
-    enlarge_chargedBufferedCover_self (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
+    enlarge_chargedBufferedCover_self (site := site) (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
       U₀ U₀.label (fun a => .inl a.val) hLab₀
       rawCov₀ src₀ (E₀.chargedGridPhaseData R₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ layoutRaw₀
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
@@ -640,7 +640,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   have hExtra_en₀ := hEn₀Spec.2.2.2.2
   have hLab₁ : ∀ k : Fin P₀.weight.count, P₀.label k = Finsupp.single (.inr k.val) 1 := fun _ => rfl
   have hEn₁ :=
-    enlarge_chargedBufferedCover_self (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
+    enlarge_chargedBufferedCover_self (site := site) (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
       U₁_raw P₀.label (fun k => .inr k.val) hLab₁
       rawCov₁ src₁ (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ layoutRaw₁
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
