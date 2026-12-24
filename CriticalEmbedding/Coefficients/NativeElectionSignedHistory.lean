@@ -617,6 +617,10 @@ theorem PreferredMeasuredGaussianProgram.full_rank_metric_program
   obtain ⟨E,V,B',opened,slab,smooth,normalized,comparison,live,old,hold,p,hp,
     regular,rotation,unit,reads,pair,stable,signs,complex,menus⟩ := program
   obtain ⟨rawRadius,κ,jets,total,geometry,hr,hκ,hjets,htotal,hgeometry,chartRooms,purchase⟩ := menus 1
+  letI (k : ℕ) : (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure := by
+    unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+    simp only [Measure.volume_eq_prod]
+    infer_instance
   obtain ⟨r,rPos,tol,tolPos,fits,book,allowance,rankBought⟩ :=
     FiniteGaussianChartRooms.original_rank_recovery_and_sampling
       (tensor:=tensor) (names:=names) (spray:=live) (q:=p) (seed:=seed) (fields:=fields)
