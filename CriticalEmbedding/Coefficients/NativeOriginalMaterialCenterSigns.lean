@@ -203,8 +203,19 @@ theorem MaterialKernelPatch.original_moving_ordinary_center_values
   have h1 : piv.read ξ = 1 :=
     (congrArg piv.read hξ).symm.trans h1'
   dsimp only at h2'
-  rw [hξ, hQ] at h2'
-  exact ⟨h1, h2'⟩
+  let q0 : (MarkCmp c h imm).ker :=
+    P.varyingStressEquiv b c.1 c.2 hc c.1 c.2 h imm ((Enc c hc imm).symm e)
+  have hEq1 := congrArg (fun u : Cov =>
+    0 < sign * originalSquare (I := IM) (sprayMark ord (μ c.2)).1 ((MarkCot c h) u) ((MarkTensor c h imm) q0).val) hξ
+  have hEq2 := congrArg (fun q : (MarkCmp c h imm).ker =>
+    0 < sign * originalSquare (I := IM) (sprayMark ord (μ c.2)).1 ((MarkCot c h) ξ) ((MarkTensor c h imm) q).val) hQ
+  set_option backward.isDefEq.respectTransparency true in
+  have h2_clean : 0 < sign * originalSquare (I := IM) (sprayMark ord (μ c.2)).1
+      ((MarkCot c h) (ξ + (θ (c,0) : Cov))) ((MarkTensor c h imm) q0).val := h2'
+  have h2_fin : 0 < sign * originalSquare (I := IM) (sprayMark ord (μ c.2)).1
+      ((MarkCot c h) ξ) ((MarkTensor c h imm) σ).val :=
+    Eq.mp hEq2 (Eq.mp hEq1 h2_clean)
+  exact ⟨h1, h2_fin⟩
 
 /-- Preserve the strict signed inequality for the actual stress represented
 by arbitrary nearby coordinates in its own moving kernel. -/
