@@ -1251,7 +1251,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         (nativeGridCountRate L n)).1 2).loss
       let A_tight := coarseFourthTightScale site.amplitude site.δ (par.β + par.η) L_std
       let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
-      let coverP := scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
+      let coverP := Neon2UnifiedFourthClosure.scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
       have hTwoBandOracle : ∀ (o' : L) (idx' : Fin n → ℤ),
           (physicalGridSourceBody A site.center site.scale origin coarse o' idx').Nonempty →
           let pal₀ := fourierCellPrimaryPalette live_both U coverU_both o'
@@ -1279,7 +1279,7 @@ theorem assemble_twoBand_physicalQuarticPacketSolve
         (nativeGridCountRate L n)).1 2).loss
       let A_tight := coarseFourthTightScale site.amplitude site.δ (par.β + par.η) L_std
       let P := scaleMixedWeight P₀ (Real.sqrt A_tight)
-      let coverP := scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
+      let coverP := Neon2UnifiedFourthClosure.scalePrimaryCover live_both coverP₀ (Real.sqrt A_tight)
       have hG₀spec := RegisteredGridSpectrum.on_rooms_spec live_L U U U 0 coverU.hasLetterOrder
         (fun h => absurd h (by decide)) (fun h => absurd h (by decide))
         (fun c : Cuts => c.val.1) part (physicalGridPartition_in_chart live_L origin coarse box enough)
