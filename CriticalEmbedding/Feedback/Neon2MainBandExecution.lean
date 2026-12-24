@@ -1032,7 +1032,9 @@ theorem execute_transport_band_on_partition
       C_wt C_gram C_off C_resp hCwt0 hCgram0 hCoff0 hCresp0
       (fun i => (hMeanRoom i).1) (fun i => (hMeanRoom i).2.1) (fun i => (hMeanRoom i).2.2.1)
       (fun i => (hMeanRoom i).2.2.2.1) (fun i => (hMeanRoom i).2.2.2.2.1)
-      ‖normalMeanStressReader j₀‖ ‖integerFeedbackStressRead j₀‖ (norm_nonneg _) (norm_nonneg _)
+      ‖normalMeanStressReader j₀‖ ‖integerFeedbackStressRead j₀‖
+      (ContinuousLinearMap.opNorm_nonneg (normalMeanStressReader j₀))
+      (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead j₀))
       (fun i => by change ‖normalMeanStressReader (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
       (fun i => by change ‖integerFeedbackStressRead (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
       C_scale B_demand hCscale0 hBdem0 hDemandSm hDemandJet
