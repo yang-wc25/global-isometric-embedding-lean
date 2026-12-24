@@ -885,7 +885,7 @@ theorem exists_stage_twoBand_closure_pack
               let G := α' • phaseRowGram pair.1 pair.2
               ∀ v : EuclideanSpace ℂ (Fin 2), c_U * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ G *ᵥ (fun l => v l)).re) :=
     fun o room k => ⟨(hCbkRatA o room k).1, fun z_anc hz w' hw hinv scale hs t ht α' hα' =>
-      (hCbkRatB o room k z_anc hz w' hw hinv scale hs t ht α').2.2.1⟩
+      (hCbkRatB o room k z_anc hz w' hw hinv scale hs t ht α' hα').2.2.1⟩
   have hNgeo0 : max (max (max (ord.S_ord_0 + 2 + max (ord.J_neu_0 + ord.K_neu + 2)
       (max (ord.P_quad + 1 + ord.J_obs_0) (ord.J_obs_0 + ord.N_quad + n + 1)))
       (ord.Q_ord_0 + max (ord.J_neu_0 + ord.K_neu + 2)
