@@ -174,7 +174,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
     let exponent:=min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
     0<exponent ∧ ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
       ∃rowBasis:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
-      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>0,
+      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>(0:ℝ),
       ∀(i₁ i₂:«ι») (s₁ s₂:Bool) (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
         (L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),‖L.symm.toContinuousLinearMap‖≤ inverseBound→
       ∀(jet₁ jet₂:RegisteredJet),Surjective jet₁.2.1→Surjective jet₂.2.1→
@@ -183,7 +183,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
       ∀shift:StrongDual ℝ Model,∀c₁ c₂ ρ₀:ℝ,0<ρ₀→ρ₀≤|c₁|→ρ₀≤|c₂|→
         let idx:Idx:=⟨i₁,s₁,a.room,a.center⟩
-        let rows:=fun l=>rankQKernelGraph ((templ idx).nominatedShape a.center) jet₁.2.1 (rowBasis idx l)
+        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape a.center) jet₁.2.1 (rowBasis idx l)
         let K:=bodies i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
         let L₂:=bodies i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
         let μ:=laws i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))

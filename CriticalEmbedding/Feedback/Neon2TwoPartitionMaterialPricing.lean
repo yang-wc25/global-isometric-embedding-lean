@@ -9,6 +9,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
+set_option profiler true
+set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 250000
 set_option synthInstance.maxSize 4096
 
@@ -51,8 +53,22 @@ open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Insta
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
 open scoped AtlasParameterInstances
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
-attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+
+private theorem clm_norm_sub_le_of_dist_le
+    {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F]
+    {x y : E →L[ℝ] F} {a : ℝ} (hxy : _root_.Dist.dist x y ≤ a) :
+    ‖x - y‖ ≤ a := by
+  have hd : _root_.Dist.dist x y = ‖x - y‖ := dist_eq_norm x y
+  exact hd.symm ▸ hxy
+
+private theorem exists_finset_upper_mp {α : Type*} (s : Finset α) (f : s → ℝ)
+    (hf : ∀ x : s, 0 ≤ f x) : ∃ B : ℝ, 0 ≤ B ∧ ∀ x : s, f x ≤ B :=
+  ⟨∑ x ∈ s.attach, f x,
+   Finset.sum_nonneg fun x _ => hf x,
+   fun x => Finset.single_le_sum (fun y _ => hf y) (Finset.mem_attach s x)⟩
 
 universe u v
 
@@ -203,7 +219,7 @@ theorem twoPartition_registered_material_moment_word_cost
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
     0 < exponent ∧
-      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
       ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h : ℝ,
         0 < h → h ≤ 1 → h ^ (par.η / 2) < ε₀ →
       let radius := (r / 2) * h ^ par.β
@@ -282,13 +298,33 @@ theorem twoPartition_registered_material_moment_word_cost
     · exact ⟨1, le_rfl, fun _ _ _ _ onto frame _ =>
         (full (twoPartition_nominal_onto_of_live_kernel (rows u) basis frame onto)).elim⟩
   choose cost one comparison using convertCell
-  let conversion := 1 + ∑ u : Idx, cost u
+  have costNN (i : L) (s : Bool) (room : cbk.rooms i s) (c : (cbk.template i s room).centers) :
+      0 ≤ cost ⟨i, s, room, c⟩ := zero_le_one.trans (one ⟨i, s, room, c⟩)
+  have hRoom (i : L) (s : Bool) (room : cbk.rooms i s) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ c : (cbk.template i s room).centers, cost ⟨i, s, room, c⟩ ≤ B :=
+    exists_finset_upper_mp ((cbk.template i s room).centers)
+      (fun c => cost ⟨i, s, room, c⟩) (costNN i s room)
+  choose B_room hB_room_nn hB_room using hRoom
+  have hSide (i : L) (s : Bool) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ room : cbk.rooms i s, B_room i s room ≤ B :=
+    exists_finset_upper_mp (cbk.rooms i s) (B_room i s) (hB_room_nn i s)
+  choose B_side hB_side_nn hB_side using hSide
+  let B_chart (i : L) : ℝ := max (B_side i false) (B_side i true)
+  have hB_chart_nn (i : L) : 0 ≤ B_chart i := le_trans (hB_side_nn i false) (le_max_left _ _)
+  let conversion : ℝ := 1 + ∑ i : L, B_chart i
+  have nn : 0 ≤ conversion :=
+    add_nonneg zero_le_one (Finset.sum_nonneg fun i _ => hB_chart_nn i)
   have each (u : Idx) : cost u ≤ conversion := by
-    have ub := Finset.single_le_sum (s := Finset.univ) (f := cost)
-      (fun v _ => zero_le_one.trans (one v)) (Finset.mem_univ u)
-    dsimp only [conversion]
-    linarith only [ub]
-  have nn : 0 ≤ conversion := add_nonneg zero_le_one (Finset.sum_nonneg fun u _ => zero_le_one.trans (one u))
+    rcases u with ⟨i, s, room, c⟩
+    have h1 : cost ⟨i, s, room, c⟩ ≤ B_room i s room := hB_room i s room c
+    have h2 : B_room i s room ≤ B_side i s := hB_side i s room
+    have h3 : B_side i s ≤ B_chart i := by
+      cases s
+      · exact le_max_left _ _
+      · exact le_max_right _ _
+    have h4 : B_chart i ≤ ∑ j : L, B_chart j :=
+      Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
+    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
   refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
   intro inverseBound gain hi hg
   obtain ⟨fee, hfee, paid⟩ := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
@@ -354,7 +390,7 @@ theorem twoPartition_registered_material_moment_word_cost
   have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
     have close := (A.reference z₁ hz₁).2.1
     have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
-    simpa only [dist_eq_norm] using bound
+    exact clm_norm_sub_le_of_dist_le bound
   have changeFrame := comparison idx stem A.live.selected (R₁.normal.row z₁) nearRow
     (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
   have finite {num : ℕ} (a₀ : Fin num → ℕ) : IsFiniteMeasure (radialMomentHaar a₀) :=
@@ -416,7 +452,7 @@ theorem twoPartition_charged_mixed_test_price
     (spatial : 2 ≤ n) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
-    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
     ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h₀ : ℝ,
       0 < h₀ → h₀ ≤ 1 → h₀ ^ (par.η / 2) < ε₀ →
     ∀ {Letter : Type*} [Fintype Letter] [DecidableEq Letter]
@@ -550,7 +586,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
     0 < exponent ∧
-      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+      ∀ inverseBound gain : ℝ, 0 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
       ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h : ℝ,
         0 < h → h ≤ 1 → h ^ (par.η / 2) < ε₀ →
       let radius := (r / 2) * h ^ (par.β / 2)
@@ -629,13 +665,33 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
     · exact ⟨1, le_rfl, fun _ _ _ _ onto frame _ =>
         (full (twoPartition_nominal_onto_of_live_kernel (rows u) basis frame onto)).elim⟩
   choose cost one comparison using convertCell
-  let conversion := 1 + ∑ u : Idx, cost u
+  have costNN (i : L) (s : Bool) (room : cbk.rooms i s) (c : (cbk.template i s room).centers) :
+      0 ≤ cost ⟨i, s, room, c⟩ := zero_le_one.trans (one ⟨i, s, room, c⟩)
+  have hRoom (i : L) (s : Bool) (room : cbk.rooms i s) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ c : (cbk.template i s room).centers, cost ⟨i, s, room, c⟩ ≤ B :=
+    exists_finset_upper_mp ((cbk.template i s room).centers)
+      (fun c => cost ⟨i, s, room, c⟩) (costNN i s room)
+  choose B_room hB_room_nn hB_room using hRoom
+  have hSide (i : L) (s : Bool) :
+      ∃ B : ℝ, 0 ≤ B ∧ ∀ room : cbk.rooms i s, B_room i s room ≤ B :=
+    exists_finset_upper_mp (cbk.rooms i s) (B_room i s) (hB_room_nn i s)
+  choose B_side hB_side_nn hB_side using hSide
+  let B_chart (i : L) : ℝ := max (B_side i false) (B_side i true)
+  have hB_chart_nn (i : L) : 0 ≤ B_chart i := le_trans (hB_side_nn i false) (le_max_left _ _)
+  let conversion : ℝ := 1 + ∑ i : L, B_chart i
+  have nn : 0 ≤ conversion :=
+    add_nonneg zero_le_one (Finset.sum_nonneg fun i _ => hB_chart_nn i)
   have each (u : Idx) : cost u ≤ conversion := by
-    have ub := Finset.single_le_sum (s := Finset.univ) (f := cost)
-      (fun v _ => zero_le_one.trans (one v)) (Finset.mem_univ u)
-    dsimp only [conversion]
-    linarith only [ub]
-  have nn : 0 ≤ conversion := add_nonneg zero_le_one (Finset.sum_nonneg fun u _ => zero_le_one.trans (one u))
+    rcases u with ⟨i, s, room, c⟩
+    have h1 : cost ⟨i, s, room, c⟩ ≤ B_room i s room := hB_room i s room c
+    have h2 : B_room i s room ≤ B_side i s := hB_side i s room
+    have h3 : B_side i s ≤ B_chart i := by
+      cases s
+      · exact le_max_left _ _
+      · exact le_max_right _ _
+    have h4 : B_chart i ≤ ∑ j : L, B_chart j :=
+      Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
+    exact (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left zero_le_one)
   refine ⟨ε₀, openThreshold, order, dimension, po, pd, positive, ?_⟩
   intro inverseBound gain hi hg
   obtain ⟨fee, hfee, paid⟩ := charged inverseBound (conversion * gain) hi (mul_nonneg nn hg)
@@ -711,7 +767,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
   have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
     have close := (A.reference z₁ hz₁).2.1
     have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
-    simpa only [dist_eq_norm] using bound
+    exact clm_norm_sub_le_of_dist_le bound
   have changeFrame := comparison idx stem A.live.selected (R₁.normal.row z₁) nearRow
     (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
   have finite {num : ℕ} (a₀ : Fin num → ℕ) : IsFiniteMeasure (radialMomentHaar a₀) :=
@@ -773,7 +829,7 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
     (spatial : 2 ≤ n) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
     let exponent := min (1 / (2 * (m₀ : ℝ))) (1 / (4 * (n : ℝ)))
-    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > 0,
+    0 < exponent ∧ ∀ inverseBound gain : ℝ, 1 ≤ inverseBound → 0 ≤ gain → ∃ fee > (0 : ℝ),
     ∀ stage : ℕ, ∀ par : PhysicalFeedbackParameters n stage, ∀ h₀ : ℝ,
       0 < h₀ → h₀ ≤ 1 → h₀ ^ (par.η / 2) < ε₀ →
     ∀ {Letter : Type*} [Fintype Letter] [DecidableEq Letter]
