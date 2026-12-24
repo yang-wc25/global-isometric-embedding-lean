@@ -179,10 +179,14 @@ theorem OriginalRadialRoomTrace.charged_reference_frequency
     feeNN valueNN values joint t ξ η
   have Ann:0≤A:=zero_le_one.trans hA
   obtain ⟨_,_,_,inWindow,_,travel⟩:=
-    E₀.charged_lattice_reference_window R first second Ann compare collar fit (wide j)
+    ReachedGaussianPartition.charged_lattice_reference_window
+      (law := fun i => nativeRadialLaws (laws i)) (body := fun i => nativeRadialBodies (bodies i))
+      R E₀ (j := j) first second Ann compare collar fit (wide j)
   have active:=((E₀.buffer j.val).2 center₂).1
   obtain ⟨bpos,bound,drift,_⟩:=
-    E₀.charged_reference_jacobians R o z seen i j first second center₁ wide step Ann compare collar fit
+    ReachedGaussianPartition.charged_reference_jacobians
+      (law := fun i => nativeRadialLaws (laws i)) (body := fun i => nativeRadialBodies (bodies i))
+      R E₀ o z seen i j first second center₁ wide step Ann compare collar fit
   have applyLaw:‖η.comp C-ξ.comp Z‖≤(fee/(w:ℝ)*_root_.Dist.dist c₂ ref)*‖C‖+value*‖C-Z‖:=
     (sheet.reference ref inWindow).2.2.2 part reg cc supplied order θ d w J firstOrder
       rate value fee values joint c₂ active C Z
