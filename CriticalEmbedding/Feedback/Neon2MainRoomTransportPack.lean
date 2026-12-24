@@ -4,10 +4,11 @@ import CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 2400000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -52,6 +53,8 @@ open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
@@ -73,8 +76,12 @@ private lemma norm_hessVec_le_of_entrywise {n : ℕ} {H : Matrix (Fin n) (Fin n)
       _ = ((n * n : ℕ) : ℝ) * M_mat ^ 2 := by
             simp only [Finset.sum_const, Finset.card_univ, Fintype.card_prod, Fintype.card_fin, nsmul_eq_mul]
       _ = ((n : ℝ) * M_mat) ^ 2 := by push_cast; ring
-  nlinarith [norm_nonneg (WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2) : HessVec n),
+  nlinarith only [hSq, norm_nonneg (WithLp.toLp 2 (fun rc : Fin n × Fin n => H rc.1 rc.2) : HessVec n),
     mul_nonneg (Nat.cast_nonneg n) hM]
+
+private lemma congrArg₂_fn {α β γ : Type*} (f : α → β → γ) {a₁ a₂ : α} {b₁ b₂ : β}
+    (ha : a₁ = a₂) (hb : b₁ = b₂) : f a₁ b₁ = f a₂ b₂ := by
+  subst ha; subst hb; rfl
 
 /-- **Complete Per-Room Sub-Ball Transport Pack (`room_subBall_transport_pack_of_trace`)**:
 Combines `room_subBall_ang_open_nbhd`, `room_sheet_trace_cell_data`, `room_subBall_raw_and_cone`,
@@ -709,7 +716,7 @@ theorem room_subBall_transport_pack_of_trace
         ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
         ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
         let B := U.material site i (q_path a 1 p z) z d cut target window
-        let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
+        let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
         ∃ B_outer : FixedGaussianMaterial site,
           B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
           B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
@@ -753,7 +760,6 @@ theorem room_subBall_transport_pack_of_trace
               (z, (R.packet.original a).offset z +
                 R.packet.samplingRadius •
                   (R.packet.key a (radialMomentCommonRead R.packet.sheet R.packet.arity arity hShape t_sub)).val)) := by
-  classical
   intro μ Ang e_ang a_ang K_ang key D₀ cap Uidx Slot U θ_tr
   let Ω_ang := e_ang ⁻¹' ((fun u => t₀ + c_sub_min • u) '' interior (radialMomentBody arity))
   obtain ⟨opAng, ckAng, hKang, haMem, hΩsubBall, hΩinBody, hKeyEq⟩ :=
@@ -818,7 +824,7 @@ theorem room_subBall_transport_pack_of_trace
           ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart i).target,
           ∀ window : (site.chart i).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window i,
           let B := U.material site i (q_j 1 p z) z d cut target window
-          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (by positivity)⟩
+          let buffer_eff : Pos := ⟨(b : ℝ) / (1 + gap⁻¹), div_pos b.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
           ∃ B_outer : FixedGaussianMaterial site,
             B_outer.source = i ∧ B_outer.center = z ∧ B_outer.width = d ∧
             B_outer.frequency = B.frequency ∧ B_outer.cutoff = B.cutoff ∧
@@ -927,10 +933,15 @@ theorem room_subBall_transport_pack_of_trace
       · intro u₁ hu₁ v₁ hv₁
         obtain ⟨u, hu, heq⟩ := hΩsubBall p.2 hp.2
         have hM := hPairMatch p.1 (hObigWin hp.1)
-        have hCrossEq : gramCross Z = _ := by
-          dsimp only [Z, pair]; rw [R.tensor_eq, congrFun R.metric_eq p.1]; exact hM.2.1
-        have hDetEq : gramDet Z = _ := by
-          dsimp only [Z, pair]; rw [R.tensor_eq, congrFun R.metric_eq p.1]; exact hM.2.2.1
+        have hZsm : Z = sqrtWeightedColumns (phaseImaginaryWeight (HOf j_r p))
+            (nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+              (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) (ξOf j_r p) (bRightOf j_r p) (lLeftOf j_r p)).1 :=
+          congrArg₂_fn (fun s m => sqrtWeightedColumns (phaseImaginaryWeight (HOf j_r p))
+            (nativePhysicalPair s m (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+              (R.normal.row p.1) (fderiv ℝ R.normal.row p.1) (ξOf j_r p) (bRightOf j_r p) (lLeftOf j_r p)).1)
+            R.tensor_eq (congrFun R.metric_eq p.1)
+        have hCrossEq := (congrArg gramCross hZsm).trans hM.2.1
+        have hDetEq := (congrArg gramDet hZsm).trans hM.2.2.1
         rw [hCrossEq, hDetEq]
         have hSub := hSubBallRes j_r p.1 hp.1 u hu u₁ hu₁ v₁ hv₁
         simpa only [heq, hRadEq] using hSub
