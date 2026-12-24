@@ -40,7 +40,6 @@ prices) and `Neon2MainRoomTransportPack` (homotopy + continuum transport + `sour
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
@@ -135,9 +134,13 @@ private lemma markHessianForm_smul_im {n : ℕ} (α : ℝ) (H : Matrix (Fin n) (
   simp [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, map_smul, Finset.mul_sum,
     smul_eq_mul, mul_left_comm, mul_assoc, mul_comm]
 
-private lemma congr₂_of_eq {T₁ T₂ T₃ : Type*} (f : T₁ → T₂ → T₃) {a₁ a₂ : T₁} {b₁ b₂ : T₂}
-    (ha : a₁ = a₂) (hb : b₁ = b₂) : f a₁ b₁ = f a₂ b₂ := by
-  subst ha; subst hb; rfl
+private lemma gram_congr_pair {n : ℕ}
+    {H₁ H₂ : Matrix (Fin n) (Fin n) ℂ}
+    {P₁ P₂ : Matrix (Fin n) (Fin 2) ℂ × Matrix (Fin n) (Fin 2) ℂ}
+    (hH : H₁ = H₂) (hP : P₁ = P₂) :
+    twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H₁) P₁.1) =
+      twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H₂) P₂.1) := by
+  subst hH; subst hP; rfl
 
 private lemma ground_lhs_congr {n : ℕ} {V_H V_g : Type*} [NormedAddCommGroup V_g]
     (massFn : V_H → ℝ)
@@ -435,8 +438,7 @@ theorem room_sheet_trace_cell_data
             ((R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
             ((R.packet.original (labels j_p)).angular.right (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
             ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) :=
-      congr₂_of_eq (fun H P => twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H) P.1))
-        hH_r.symm (hCellScale.trans hPairR_eq.symm)
+      gram_congr_pair hH_r.symm (hCellScale.trans hPairR_eq.symm)
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
