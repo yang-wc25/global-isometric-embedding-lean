@@ -67,7 +67,7 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
 open CriticalEmbedding.Coefficients
-open CriticalEmbedding.Coefficients.Stress
+open CriticalEmbedding.Coefficients.FlagStarRows.Stress
 open CriticalEmbedding.Coefficients.NativeStress
 open CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Incidence.FundedGraph
@@ -77,9 +77,14 @@ open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 open CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
+open scoped CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators
 
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
+
+private local instance chartFormDualNorm {n : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
+    NormedAddCommGroup (ChartForm (CriticalEmbedding.E n) →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.toNormedAddCommGroup
 
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
     IsClosed (symmetricSquareRelations V : Set (V ⊗[ℝ] V)) := Submodule.closed_of_finiteDimensional _
