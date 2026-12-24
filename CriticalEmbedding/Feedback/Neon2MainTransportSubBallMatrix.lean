@@ -44,13 +44,13 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Filter Module Manifold IsManifold MeasureTheory Metric Matrix Pointwise
+open Set Function Filter Module Manifold IsManifold Bundle MeasureTheory Metric Matrix Pointwise
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators Classical ContDiff Topology NNReal ENNReal ComplexOrder
 
@@ -273,14 +273,16 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   subst hnormal
   revert j_r
   refine forall_of_equiv_apply labels fun j_p => ?_
-  obtain ⟨change, hch_mem, hch_eq⟩ := hReadings j_p
+  rcases hReadings j_p with ⟨change, hch_all⟩
+  have hch_mem := hch_all.1
+  have hch_eq := hch_all.2
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hScaleLe : P_old.samplingRadius ≤ r / 2 := by rw [menu.radius]; exact menu.scale_le
   have hScaleHalf : P_old.samplingRadius ∈ Icc (0 : ℝ) (r / 2) := ⟨P_old.radius_pos.le, hScaleLe⟩
   have hreg_win := receipt.2.1
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
-  obtain ⟨observer, member, hclose⟩ := hreg_win j_p
+  rcases hreg_win j_p with ⟨observer, member, hclose⟩
   let live : book.Address i true := bank.matched l_lab observer member
   let T := cbk.template i true fz.room
   let cell := T.cell fz.center
@@ -376,7 +378,9 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
         (cell.right pt) (cell.left pt) (cell.hessian pt) := by
       obtain ⟨paid⟩ := receipt.1
       have hinto : z₀ ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hz₀)).2 j_p
-      obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := ((paid.box j_p).2.2 z₀ hinto).1
+      have hBox1 := ((paid.box j_p).2.2 z₀ hinto).1
+      have hph := hBox1.2.2.2.2.2.2.2.2.2.2.2.1
+      have hfib := hBox1.2.2.2.2.2.2.2.2.2.2.2.2.2
       have hpt_g : pt ∈ cell.guard := (hfib P_old.samplingRadius P_old.radius_pos
         (hScaleLe.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1))).1 ht_mem
       exact (hph pt hpt_g).1
