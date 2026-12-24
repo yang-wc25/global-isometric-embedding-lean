@@ -1,4 +1,4 @@
-name: Inspect coverage hints for Lean deltas
+name: Test and compare the coverage of large Lean deltas
 on:
   workflow_dispatch:
 permissions:
@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare exact candidate source objects
         run: git fetch --no-tags --depth=1 origin 1e8f6027b4c4475041d5801d23eff682cafd4071
+      - name: Exercise the cache safety checks
+        run: python3 scripts/test_neon_cache.py -v
       - name: Read bounded metadata and compare rankings
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
