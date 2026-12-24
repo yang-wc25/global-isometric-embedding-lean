@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
-import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
+import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueRimCarriers
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
 import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership

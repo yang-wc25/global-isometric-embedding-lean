@@ -51,7 +51,6 @@ open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomSubBallData
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 local notation "Pos" => {s : ℝ // 0 < s}

@@ -74,7 +74,6 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -159,7 +158,6 @@ theorem room_sheet_trace_cell_data
     let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
     let Stem := (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out)
     let Raw := Stem × ((StressCoordinateModel n →L[ℝ] Out) × (E n →L[ℝ] StressCoordinateModel n →L[ℝ] Out))
-    let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
     let e_ang := radialMomentCoordEquiv arity
     let hj : arity j_r + 1 = R.packet.arity j_r := (congrFun hShape j_r).symm
     ∃ (room : cbk.rooms i true) (k : (cbk.template i true room).centers)
@@ -173,11 +171,14 @@ theorem room_sheet_trace_cell_data
               (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
              outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
               (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-      ∃ (stem : Stem) (L_s : Ang →L[ℝ] NativeMarkSource 96 cell.d) (α₀ : ℝ) (L_α : Ang →L[ℝ] ℝ),
+      ∃ (stem : Stem)
+        (L_s : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) →L[ℝ] NativeMarkSource 96 cell.d)
+        (α₀ : ℝ)
+        (L_α : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))) →L[ℝ] ℝ),
         0 < R.packet.samplingRadius ∧ R.packet.samplingRadius ≤ r / 2 ∧
         ‖L_s‖ ≤ R.packet.samplingRadius * M_ang ∧ ‖L_α‖ ≤ R.packet.samplingRadius * M_ang ∧
         (∀ x ∈ R.packet.window, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) ∧
-        (∀ p : Ang, e_ang p ∈ radialMomentBody arity →
+        (∀ p : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))), e_ang p ∈ radialMomentBody arity →
           ∃ t_c ∈ nativeSamplingUnitBall cell.d,
             L_s p = R.packet.samplingRadius • t_c ∧
             α₀ + L_α p ∈ Icc (1 : ℝ) (1 + R.packet.samplingRadius) ∧
@@ -218,7 +219,8 @@ theorem room_sheet_trace_cell_data
                 rawGroundColumn j₀ met (R.normal.frame x) (R.normal.row x)
                   ((1 : ℝ) • src.chart (1, cell.angle pt₁)) (cell.right pt₁) ((1 : ℝ) • cell.hessian pt₁)) := by
   classical
-  intro Out met eb Stem Raw Ang e_ang hj
+  intro Out met eb Stem Raw e_ang hj
+  let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
