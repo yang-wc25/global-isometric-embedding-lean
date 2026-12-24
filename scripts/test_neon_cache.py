@@ -272,6 +272,48 @@ class CacheTest(unittest.TestCase):
             r.restore({PARENT:"a"*40,LEAF:"b"*40},LEAF)
             self.assertEqual(order,[1,2,3])
 
+    def test_split_dependencies_can_exceed_ten_matching_deltas(self):
+        keys = {"CriticalEmbedding.Part.P" + str(n): f"{n:010x}" + "0" * 30
+                for n in range(1, 27)}
+        entries = [dict(id=n, name=b.PREFIX+str(n)+"-1-"+k[:10],
+                        size_in_bytes=100, workflow_run=dict(id=n))
+                   for n, k in enumerate(keys.values(), 1)]
+        fetched = []
+
+        def record(item):
+            fetched.append(item[0]["id"])
+            return False
+
+        with patch.dict(os.environ, GITHUB_REF_NAME="main"), \
+                patch.object(r, "artifact_pages", return_value=entries), \
+                patch.object(r, "fetch_delta", record):
+            r.restore(keys, LEAF)
+        self.assertEqual(len(set(fetched)), r.MAX_ARCHIVES)
+        self.assertGreater(len(fetched), 10)
+        self.assertLessEqual(len(fetched), 20)
+
+    def test_extra_fetches_require_unreserved_target_hints(self):
+        # Only the first ten of these small, unindexed archives are eligible.
+        entries = [dict(id=n, name=b.PREFIX+str(n)+"-1-all", size_in_bytes=60,
+                        workflow_run=dict(id=n)) for n in range(1, 31)]
+        entries.extend([
+            dict(id=35, name=b.PREFIX+"35-1-"+"f"*10,
+                 size_in_bytes=60, workflow_run=dict(id=35)),
+            dict(id=36, name=b.PREFIX+"36-1-"+"b"*10,
+                 size_in_bytes=60, workflow_run=dict(id=36))])
+        fetched = []
+
+        def record(item):
+            fetched.append(item[0]["id"])
+            return False
+
+        with patch.dict(os.environ, GITHUB_REF_NAME="main"), \
+                patch.object(r, "artifact_pages", return_value=entries), \
+                patch.object(r, "fetch_delta", record):
+            r.restore({PARENT: "a"*40, LEAF: "b"*40}, LEAF)
+        self.assertEqual(len(fetched), 10)
+        self.assertTrue(all(n <= 30 for n in fetched))
+
     def test_backup_restored_if_file_move_fails(self):
         raw = self.archive()
         dest = b.ROOT / (STEM+".olean")
