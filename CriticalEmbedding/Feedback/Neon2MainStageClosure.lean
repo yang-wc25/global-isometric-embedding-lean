@@ -52,9 +52,10 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 240000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -804,8 +805,8 @@ theorem exists_stage_twoBand_closure_pack
             WeightedJetBound ord.J₂_root w (R xm).packet.window ((R xm).packet.templateRaw slots₂) slowFee₂_st ∧
             ∀ K_set ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice ord.J₂_root w K_set jointFee₂_st)) →
         PhysicalQuarticPacketSolve atlas centers eScale hsmallE chosen.block g Fout σ stage par.β state := by
-  classical
   intro sheetsCap ord par
+  classical
   let q := criticalDim n - n
   let j₀ := registeredMaterialTensor n
   let met := registeredStressCoordinateMetric n

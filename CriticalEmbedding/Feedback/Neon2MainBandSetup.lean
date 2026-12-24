@@ -7,8 +7,10 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 240000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -40,9 +42,6 @@ open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2MainBandExecution
 open CriticalEmbedding.Feedback.Neon2MainBandBridge
-open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
-open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
-open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2MainStageOrders
 
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -183,7 +182,7 @@ theorem exists_singleBand_transport_pack
     {J_grid : Type*} {S_grid F_sp : Type}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
+    [Fintype L] [decL : DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
     [NormedAddCommGroup S_grid] [InnerProductSpace ℝ S_grid] [FiniteDimensional ℝ S_grid]
     [NormedAddCommGroup F_sp] [NormedSpace ℝ F_sp]
     -- Fixed installation (`cbk`, `bank`, `atlas`, `geometry`)
@@ -463,8 +462,8 @@ theorem exists_singleBand_transport_pack
               ∀ (key : Reg) (b : L) (z : E n), z ∈ site.obs b →
                 LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
                   keyOwner keyCenter keyScale key 1 z) := by
-  classical
   intro par e β countRate loss_cov
+  classical
   have hn1 : 1 ≤ n := pos
   -- 1. Pure Stage-A cutoffs, partition/guard & uniform overlap prices
   let χ : E n → ℝ := fun y => stageCutoffBump n y
@@ -631,24 +630,25 @@ theorem exists_singleBand_transport_pack
       weightedJetBound_mono_order_set (hNj1.trans hNjLeGeo) Subset.rfl (hRowBig i)
     have hDiff := norm_sub_le_of_weightedJet1 (convex_ball _ _) isOpen_ball
       ((R i.val).normal.rowSmooth.mono ((hBall8Win i).trans (R i.val).packet.inDomain)) hRow1
-      (mem_ball_self (by positivity)) hz
+      (mem_ball_self (mul_pos (by norm_num) w.property)) hz
     have hDist : ‖z - (R i.val).center‖ ≤ 8 * (w : ℝ) := by
       simpa only [mem_ball, dist_eq_norm] using (mem_ball.mp hz).le
     have hMetEq : (R i.val).normal.metric (R i.val).center = registeredStressCoordinateMetric n :=
       congrFun (R i.val).metric_eq _
     have hInv : ‖metricRowRightInverse ((R i.val).normal.metric (R i.val).center) ((R i.val).normal.row (R i.val).center)‖ ≤ I_row := by
-      rw [hMetEq]; exact ((hPaidRow i).1 (R i.val).center (hBall8Win i (mem_ball_self (by positivity)))).2.2.1
+      rw [hMetEq]; exact ((hPaidRow i).1 (R i.val).center (hBall8Win i (mem_ball_self (mul_pos (by norm_num) w.property)))).2.2.1
     have h1 : ‖(R i.val).normal.row z - (R i.val).normal.row (R i.val).center‖ ≤ (B_row / (w_big : ℝ)) * (8 * (w : ℝ)) :=
       hDiff.trans (mul_le_mul_of_nonneg_left hDist (div_nonneg hBrow0 w_big.property.le))
-    exact (mul_le_mul h1 hInv (norm_nonneg _) (by positivity)).trans (by rw [hwVal]; exact hCok')
+    exact (mul_le_mul h1 hInv (norm_nonneg _) (mul_nonneg (div_nonneg hBrow0 w_big.property.le) (mul_nonneg (by norm_num) w.property.le))).trans (by rw [hwVal]; exact hCok')
   have hGeoJets :
       ∀ (i : ↥E₀.labels),
         let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
           (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain)
-          (closure (ball (R i.val).center (4 * (w : ℝ)))) isCompact_closure
-          (by rw [closure_ball _ (by positivity)]; exact closedBall_subset_ball (by linarith [w.property]))
+          (closure (ball (R i.val).center (4 * (w : ℝ))))
+          (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
+          (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact closedBall_subset_ball (by linarith [w.property]))
         let graph := purchasedGlobalKernelGraph D_Obig (R i.val).center (ball (R i.val).center (8 * (w : ℝ)))
-          isOpen_ball (mem_ball_self (by positivity)) Subset.rfl
+          isOpen_ball (mem_ball_self (mul_pos (by norm_num) w.property)) Subset.rfl
           (fun z hz => (hCloseCok i z hz).trans_lt (by linarith only [hε1]))
         ForcingJet N_j w_big (ball (R i.val).center (8 * (w : ℝ))) (ball (R i.val).center (8 * (w : ℝ)))
           (fun x => metricKernelProjection (registeredStressCoordinateMetric n) ((R i.val).normal.row x)) M_P ∧
@@ -681,7 +681,7 @@ theorem exists_singleBand_transport_pack
               Tw.Segment m_prim S_ord 1 (W z) (primaryNormalized 1 (W z) d (W x)) d w C₀_seg) := by
     intro i D_Obig graph
     obtain ⟨hPFJ, hDFJ, hInclFJ, hDualAt⟩ := hKerDualAll D_Obig (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball
-      (R i.val).center (mem_ball_self (by positivity)) Subset.rfl (fun x _ => congrFun (R i.val).metric_eq x)
+      (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property)) Subset.rfl (fun x _ => congrFun (R i.val).metric_eq x)
       w_big hwbig1'
       (weightedJetBound_mono_order_set hNjLeGeo Subset.rfl (hRowBig i))
       (weightedJetBound_mono_order_set hNjLeGeo Subset.rfl (hDerBig i))
@@ -717,8 +717,9 @@ theorem exists_singleBand_transport_pack
         (R i.val).normal (R i.val).tensor_eq (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))
         (ball (R i.val).center (4 * (w : ℝ))) (ball (R i.val).center (8 * (w : ℝ))) (R i.val).packet.window
         isOpen_ball isOpen_ball (ball_subset_ball (by linarith [w.property]))
-        (by rw [closure_ball _ (by positivity)]; exact closedBall_subset_ball (by linarith [w.property]))
-        isCompact_closure ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
+        (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact closedBall_subset_ball (by linarith [w.property]))
+        (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
+        ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
         (closedBall (R i.val).center (2 * (w : ℝ))) (isCompact_closedBall _ _)
         (closedBall_subset_ball (by linarith [w.property])) J_neu N_geo
         (by have := hNgeo; dsimp only at this; omega) w w (by rw [hwVal]; exact hw1')
@@ -868,7 +869,7 @@ theorem exists_singleBand_transport_pack
   have hPaidErr' := hPaidErr1.trans (mul_le_mul_of_nonneg_right hCostErr (Real.rpow_nonneg site.positive.le _))
   obtain ⟨W, cover, md, emb, hEmbInj, hMean0, hImSm, hMeta, hCntEq, hLossEq, hKeySupp,
       hQP, hMarg, hMdVal, hMeanHi, hAtt⟩ :=
-    run_band_transport_with_elected_rules (q := q) j₀ j_grid β_grid basis_grid site rim phase wave
+    run_band_transport_with_elected_rules (decL := decL) (q := q) j₀ j_grid β_grid basis_grid site rim phase wave
       stage m_prim par rawRates rawCost T_dem V_aux Z_aux R E₀ arity hShape sheetsCap slots hslots hCntPos hCntLe
       w d r_step w_big (β / 2) (half_pos par.beta_pos).le rfl
       (by rw [hwVal]; exact hw1') (by rw [hwVal, hdVal]; exact hdw')
@@ -909,7 +910,8 @@ theorem exists_singleBand_transport_pack
             B_demand + C_scale * C_wt := by
           have h2 := mul_le_mul_of_nonneg_right hCRθ1 (mul_nonneg hCscale0 hCwt0)
           linarith only [h2]
-        have hCS0 : 0 ≤ (2 : ℝ) ^ (2 * (J_neu + K + 1)) * B_p * C_gram * ‖integerFeedbackStressRead j₀‖ := by positivity
+        have hCS0 : 0 ≤ (2 : ℝ) ^ (2 * (J_neu + K + 1)) * B_p * C_gram * ‖integerFeedbackStressRead j₀‖ :=
+          mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg zero_le_two _) hBp0) hCgram0) (ContinuousLinearMap.opNorm_nonneg _)
         dsimp only [C_S]
         nlinarith only [h1, hCS0])
       hRoomPack
