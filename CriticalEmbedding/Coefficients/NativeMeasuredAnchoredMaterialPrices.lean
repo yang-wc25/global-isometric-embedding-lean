@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredTemplateMargins
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredFlightWindows
 
 /-! Modular slice `NativeMeasuredAnchoredMaterialPrices` extracted from `NativeMeasuredSmoothedShape.lean`. -/
