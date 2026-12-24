@@ -57,8 +57,11 @@ open CriticalEmbedding.Feedback.Neon2AttenuatedDrivenClosure
 open CriticalEmbedding.Feedback.Neon2MainStageA
 open CriticalEmbedding.Feedback.Neon2MainStageB
 open CriticalEmbedding.Feedback.Neon2MainStageGlue
+open CriticalEmbedding.Feedback.Neon2Band0HighOrderReturn
+open CriticalEmbedding.Feedback.Neon2DelayedHermiteSlotSolver
 open CriticalEmbedding.Feedback.Neon2MainDrivenStages
 open CriticalEmbedding.Feedback.Neon2MainStageCSetup
+open CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2MainBandBridge
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
