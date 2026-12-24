@@ -16,7 +16,6 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 8192
@@ -73,47 +72,38 @@ private theorem abstract_family_halfRadius_cokernel_and_box_bounds
     (cp : ∀ i : L, ContinuousOn (packet i) (B i))
     (ca : ∀ i : L, ContinuousOn (angular i) (B i))
     (compact : ∀ d, IsCompact (L_body d)) :
-    let Out := E h
-    let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
     ∃ c_pd M_ξ M_br M_ll : ℝ,
       0 < c_pd ∧ 0 < M_ξ ∧ 0 < M_br ∧ 0 < M_ll ∧
       (∀ (i : L) (side : Bool) (room : rooms i side) (k : (tmpl i side room).centers),
-        let T := tmpl i side room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : A × (Out →L[ℝ] Out) =>
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E h), z_anc ∈ (tmpl i side room).window k →
+          ∀ w, dist w ((fun q : A × ((E h) →L[ℝ] (E h)) =>
           (q, (outputOrbitShape (room.val.shape (packet i)) q,
-               outputOrbitJet (room.val.jet (angular i)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := α • src.chart (1, cell.angle pt)
-              let H := α • cell.hessian pt
+               outputOrbitJet (room.val.jet (angular i)) q))) z_anc.val) ≤ r / 2 →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body ((tmpl i side room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((tmpl i side room).cell k).sectionPoint w + scale • t)
+              let ξ := α • ((tmpl i side room).source k.val).chart (1, ((tmpl i side room).cell k).angle pt)
+              let H := α • ((tmpl i side room).cell k).hessian pt
               (∀ v : EuclideanSpace ℂ (Fin n),
                 c_pd * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ phaseImaginaryWeight H *ᵥ (fun l => v l)).re) ∧
-              ‖ξ‖ ≤ M_ξ ∧ (∀ a : Fin 2, ‖cell.right pt a‖ ≤ M_br) ∧ (∀ a : Fin 2, ‖cell.left pt a‖ ≤ M_ll) ∧
+              ‖ξ‖ ≤ M_ξ ∧ (∀ a : Fin 2, ‖((tmpl i side room).cell k).right pt a‖ ≤ M_br) ∧ (∀ a : Fin 2, ‖((tmpl i side room).cell k).left pt a‖ ≤ M_ll) ∧
               Module.finrank ℝ (mixedStressPencil j w.2.1 ξ).ker = 2 ∧
-              NativePhysicalSampleAt j met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt) H) ∧
+              NativePhysicalSampleAt j met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis w.2.1 w.2.2 ξ (((tmpl i side room).cell k).right pt) (((tmpl i side room).cell k).left pt) H) ∧
       ∀ (I_row : ℝ), 0 ≤ I_row →
         ∃ c_intr : ℝ, 0 < c_intr ∧
           ∀ (i : L) (side : Bool) (room : rooms i side) (k : (tmpl i side room).centers),
-            let T := tmpl i side room
-            let cell := T.cell k
-            let src := T.source k.val
-            let nominal := fun q : A × (Out →L[ℝ] Out) =>
+            ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E h), z_anc ∈ (tmpl i side room).window k →
+              ∀ w, dist w ((fun q : A × ((E h) →L[ℝ] (E h)) =>
               (q, (outputOrbitShape (room.val.shape (packet i)) q,
-                   outputOrbitJet (room.val.jet (angular i)) q))
-            ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-              ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-                (∃ R_inv : Out →L[ℝ] S,
-                  w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-                ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-                  let pt := (w, cell.sectionPoint w + scale • t)
-                  let ξ := α • src.chart (1, cell.angle pt)
-                  ∀ q : S, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j w.2.1 ξ (cell.left pt) q := by
+                   outputOrbitJet (room.val.jet (angular i)) q))) z_anc.val) ≤ r / 2 →
+                (∃ R_inv : (E h) →L[ℝ] S,
+                  w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (E h) ∧ ‖R_inv‖ ≤ I_row) →
+                ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ L_body ((tmpl i side room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+                  let pt := (w, ((tmpl i side room).cell k).sectionPoint w + scale • t)
+                  let ξ := α • ((tmpl i side room).source k.val).chart (1, ((tmpl i side room).cell k).angle pt)
+                  ∀ q : S, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j w.2.1 ξ (((tmpl i side room).cell k).left pt) q := by
   classical
-  intro Out eb
+  let Out := E h
+  let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
   let Idx := Σ (i : L) (side : Bool) (room : rooms i side), (tmpl i side room).centers
   let P_pred : Idx → ℝ → ℝ → ℝ → ℝ → Prop := fun idx cp_v mx mbr mll =>
     let i := idx.1; let side := idx.2.1; let room := idx.2.2.1; let k := idx.2.2.2
@@ -217,50 +207,39 @@ theorem cbk_halfRadius_cokernel_and_box_bounds
         (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
       (nominalUnitChartCore (f:=f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i))) :
-    let Out := E qFrame
-    let met := registeredStressCoordinateMetric n
-    let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
     ∃ c_pd M_ξ M_br M_ll : ℝ,
       0 < c_pd ∧ 0 < M_ξ ∧ 0 < M_br ∧ 0 < M_ll ∧
       (∀ (i : L) (side : Bool) (room : cbk.rooms i side) (k : (cbk.template i side room).centers),
-        let T := cbk.template i side room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E qFrame), z_anc ∈ (cbk.template i side room).window k →
+          ∀ w, dist w ((fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × ((E qFrame) →L[ℝ] (E qFrame)) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-          ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := α • src.chart (1, cell.angle pt)
-              let H := α • cell.hessian pt
+                (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))) z_anc.val) ≤ r / 2 →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i side room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((cbk.template i side room).cell k).sectionPoint w + scale • t)
+              let ξ := α • ((cbk.template i side room).source k.val).chart (1, ((cbk.template i side room).cell k).angle pt)
+              let H := α • ((cbk.template i side room).cell k).hessian pt
               (∀ v : EuclideanSpace ℂ (Fin n),
                 c_pd * ‖v‖ ^ 2 ≤ (star (fun l => v l) ⬝ᵥ phaseImaginaryWeight H *ᵥ (fun l => v l)).re) ∧
-              ‖ξ‖ ≤ M_ξ ∧ (∀ a : Fin 2, ‖cell.right pt a‖ ≤ M_br) ∧ (∀ a : Fin 2, ‖cell.left pt a‖ ≤ M_ll) ∧
+              ‖ξ‖ ≤ M_ξ ∧ (∀ a : Fin 2, ‖((cbk.template i side room).cell k).right pt a‖ ≤ M_br) ∧ (∀ a : Fin 2, ‖((cbk.template i side room).cell k).left pt a‖ ≤ M_ll) ∧
               Module.finrank ℝ (mixedStressPencil j₀ w.2.1 ξ).ker = 2 ∧
-              NativePhysicalSampleAt j₀ met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt) H) ∧
+              NativePhysicalSampleAt j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis w.2.1 w.2.2 ξ (((cbk.template i side room).cell k).right pt) (((cbk.template i side room).cell k).left pt) H) ∧
       ∀ (I_row : ℝ), 0 ≤ I_row →
         ∃ c_intr : ℝ, 0 < c_intr ∧
           ∀ (i : L) (side : Bool) (room : cbk.rooms i side) (k : (cbk.template i side room).centers),
-            let T := cbk.template i side room
-            let cell := T.cell k
-            let src := T.source k.val
-            let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+            ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E qFrame), z_anc ∈ (cbk.template i side room).window k →
+              ∀ w, dist w ((fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × ((E qFrame) →L[ℝ] (E qFrame)) =>
               (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                     (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                    outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-                    (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-            ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
-              ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-                (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
-                  w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-                ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-                  let pt := (w, cell.sectionPoint w + scale • t)
-                  let ξ := α • src.chart (1, cell.angle pt)
-                  ∀ q : StressCoordinateModel n, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j₀ w.2.1 ξ (cell.left pt) q :=
+                    (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))) z_anc.val) ≤ r / 2 →
+                (∃ R_inv : (E qFrame) →L[ℝ] StressCoordinateModel n,
+                  w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (E qFrame) ∧ ‖R_inv‖ ≤ I_row) →
+                ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall ((cbk.template i side room).cell k).d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+                  let pt := (w, ((cbk.template i side room).cell k).sectionPoint w + scale • t)
+                  let ξ := α • ((cbk.template i side room).source k.val).chart (1, ((cbk.template i side room).cell k).angle pt)
+                  ∀ q : StressCoordinateModel n, c_intr * ‖q‖ ^ 2 ≤ intrCokernelQuad j₀ w.2.1 ξ (((cbk.template i side room).cell k).left pt) q :=
   abstract_family_halfRadius_cokernel_and_box_bounds
     (m := inv.beforePulse) (h := qFrame) (N := 2 * n - 1)
     (A := HeldChartMark (E n) (n / 20) × StressCoordinateModel n)
