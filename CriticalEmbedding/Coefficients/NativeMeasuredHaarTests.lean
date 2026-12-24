@@ -282,22 +282,27 @@ def OriginalTerminalTemplates.AngularHaarBounds (δ₁ strength₁ upper M₀ γ
       ∀ v:Vg,‖v-a.mark.2‖≤r →
         γ≤(if side then (1:ℝ) else -1)*a.jointColumnAtScale (registry:=book) scale host v))
 
+/-- Norm of an iterated derivative with a fixed, shared choice of domain and range instances. -/
+private abbrev haarTestDerivativeNorm {X Y : Type*}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
+    (k : ℕ) (fn : X → Y) (x : X) : ℝ := ‖iteratedFDeriv ℝ k fn x‖
+
 def OriginalTerminalTemplates.AngularHaarJets (δ₁ upper scale:ℝ) (J:ℕ) (price:ℝ) : Prop :=
   book.WholeColumnTest δ₁ upper (fun _ _ a host =>
-    ∀ k≤J,‖iteratedFDeriv ℝ k (a.jointColumnAtScale (registry:=book) scale) host‖≤price)
+    ∀ k≤J,haarTestDerivativeNorm k (a.jointColumnAtScale (registry:=book) scale) host≤price)
 
 /-- The smallest eigenvalue is tested on every direction. The amplitude
 may vanish, and the compact angular body is the one selected by the original cell. -/
-def OriginalTerminalTemplates.GaussianBounds (δ₁ upper λ value:ℝ) : Prop :=
+def OriginalTerminalTemplates.GaussianBounds (δ₁ upper «λ» value:ℝ) : Prop :=
   book.WholeColumnTest δ₁ upper (fun i _ a host=>
     ∀ scale∈Icc 0 r,∀ θ∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),
       let raw:=a.gaussianRaw book (scale • θ,host)
-      (∀ u:Model,λ*‖u‖^2≤raw.2.1 u u) ∧ ‖raw‖≤value)
+      (∀ u:Model,«λ»*‖u‖^2≤raw.2.1 u u) ∧ ‖raw‖≤value)
 
 def OriginalTerminalTemplates.GaussianJets (δ₁ upper:ℝ) (J:ℕ) (price:ℝ) : Prop :=
   book.WholeColumnTest δ₁ upper (fun i _ a host=>
     ∀ scale∈Icc 0 r,∀ θ∈bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)),
-      ∀ k≤J,‖iteratedFDeriv ℝ k (a.gaussianRaw book) (scale • θ,host)‖≤price)
+      ∀ k≤J,haarTestDerivativeNorm k (a.gaussianRaw book) (scale • θ,host)≤price)
 
 
 /-- The test uses exactly the two ambient vectors at the selected angular
