@@ -270,7 +270,7 @@ private theorem enlarged_covers_rim_transfer
         closedBall (src₁ k).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / site.amplitude ^ par.β))) ⊆
       cover_en₁.body k)
     (Live : L → (Fin n → ℤ) → Prop) (O_cell : L → (Fin n → ℤ) → Set (E n))
-    (c_cell : L → (Fin n → ℤ) → E n) (r_cell : ℝ) (hrCell : 0 < r_cell)
+    (c_cell : L → (Fin n → ℤ) → E n) (r_cell : ℝ) (hrCell : 0 ≤ r_cell)
     (hW2Inst :
       let phaseW2 := twoPartitionPhaseRegister src₀ phase₁ other
       let wavesW2 := twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later
@@ -306,15 +306,15 @@ private theorem enlarged_covers_rim_transfer
       (cover_tr_0 : MixedPrimaryCover live_L U_tr)
       (cover_tr_1 : MixedPrimaryCover live_both P_tr)
       (emb₀ : Fin U_tr.weight.count → Fin U₀.weight.count)
-      (hSrc₀ : ∀ u, cover_tr_0.source u = roomOwn₀ (emb₀ u))
-      (hPrim₀ : ∀ u, cover_tr_0.primary u = .inl (emb₀ u).val)
-      (hBody₀ : ∀ u, cover_tr_0.body u ⊆
+      (_hSrc₀ : ∀ u, cover_tr_0.source u = roomOwn₀ (emb₀ u))
+      (_hPrim₀ : ∀ u, cover_tr_0.primary u = .inl (emb₀ u).val)
+      (_hBody₀ : ∀ u, cover_tr_0.body u ⊆
         closedBall (roomCenter₀ (emb₀ u)) (4 * (w₀ : ℝ)) ∩
         closedBall (src₀ (emb₀ u)).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / site.amplitude ^ par.β))))
       (emb₁ : Fin P_tr.weight.count → Fin P₀.weight.count)
-      (hSrc₁ : ∀ v, cover_tr_1.source v = roomOwn₁ (emb₁ v))
-      (hPrim₁ : ∀ v, cover_tr_1.primary v = .inr (emb₁ v).val)
-      (hBody₁ : ∀ v, cover_tr_1.body v ⊆
+      (_hSrc₁ : ∀ v, cover_tr_1.source v = roomOwn₁ (emb₁ v))
+      (_hPrim₁ : ∀ v, cover_tr_1.primary v = .inr (emb₁ v).val)
+      (_hBody₁ : ∀ v, cover_tr_1.body v ⊆
         closedBall (roomCenter₁ (emb₁ v)) (4 * (w₁ : ℝ)) ∩
         closedBall (src₁ (emb₁ v)).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / site.amplitude ^ par.β)))),
       let cover_tr_0_both : MixedPrimaryCover live_both U_tr :=
@@ -359,7 +359,7 @@ private theorem enlarged_covers_rim_transfer
         rw [hSrcTr₁ v, hSrc_en₁ (emb₁ v)]
       rw [hSrcEq]
       exact Set.image_mono ((hBodyTr₁ v).trans (hExtra_en₁ (emb₁ v))))
-    o (O_cell o idx) (c_cell o idx) r_cell hrCell.le hW2Cell.1 hW2Cell.2
+    o (O_cell o idx) (c_cell o idx) r_cell hrCell hW2Cell.1 hW2Cell.2
 
 /-- **Enlarged W2 Covers + Totalized `rim.affine` Registers + One-Call Carrier Transfer**:
 Given elected sub-ball nodes `(node₀, node₁)` and positive weights `(wt₀, wt₁)` (zero `cbk`!):
@@ -591,8 +591,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
   have hRaw₀' : ∃ cover : MixedPrimaryCover site U₀, _ := hRaw₀
-  apply Exists.elim hRaw₀'; intro rawCov₀ hRaw₀Spec
-  apply Exists.elim hRaw₀Spec.2.2; intro src₀ hSrc₀Spec
+  let rawCov₀ := hRaw₀'.choose
+  have hRaw₀Spec := hRaw₀'.choose_spec
+  let src₀ := hRaw₀Spec.2.2.choose
+  have hSrc₀Spec := hRaw₀Spec.2.2.choose_spec
   have layoutRaw₀ := hSrc₀Spec.1
   have smallBody₀ := hSrc₀Spec.2.1
   have rows₀ := hSrc₀Spec.2.2
@@ -602,8 +604,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
   let U₁_raw : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2), sampledPrimaryLabel⟩
   have hRaw₁' : ∃ cover : MixedPrimaryCover site U₁_raw, _ := hRaw₁
-  apply Exists.elim hRaw₁'; intro rawCov₁ hRaw₁Spec
-  apply Exists.elim hRaw₁Spec.2.2; intro src₁ hSrc₁Spec
+  let rawCov₁ := hRaw₁'.choose
+  have hRaw₁Spec := hRaw₁'.choose_spec
+  let src₁ := hRaw₁Spec.2.2.choose
+  have hSrc₁Spec := hRaw₁Spec.2.2.choose_spec
   have layoutRaw₁ := hSrc₁Spec.1
   have smallBody₁ := hSrc₁Spec.2.1
   have rows₁ := hSrc₁Spec.2.2
@@ -627,7 +631,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  apply Exists.elim hEn₀; intro cover_en₀ hEn₀Spec
+  let cover_en₀ := hEn₀.choose
+  have hEn₀Spec := hEn₀.choose_spec
   have layout_en₀ := hEn₀Spec.1
   have hSmall_en₀ := hEn₀Spec.2.1
   have hSrc_en₀ := hEn₀Spec.2.2.1
@@ -641,7 +646,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
-  apply Exists.elim hEn₁; intro cover_en₁ hEn₁Spec
+  let cover_en₁ := hEn₁.choose
+  have hEn₁Spec := hEn₁.choose_spec
   have layout_en₁ := hEn₁Spec.1
   have hSmall_en₁ := hEn₁Spec.2.1
   have hSrc_en₁ := hEn₁Spec.2.2.1
