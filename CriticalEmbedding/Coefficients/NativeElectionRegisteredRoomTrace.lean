@@ -18,7 +18,9 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 1200000
+set_option profiler true
+set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -59,9 +61,22 @@ open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMe
 open SignedPencils.P04 Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
+
+section HessianSpaces
+variable (d : ℕ) (V : Type) [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private local instance firstRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance firstRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowGroup : NormedAddCommGroup (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d →L[ℝ] CriticalEmbedding.E d →L[ℝ] V) := inferInstance
+
+end HessianSpaces
+attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
