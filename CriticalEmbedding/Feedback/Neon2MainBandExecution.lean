@@ -672,7 +672,24 @@ theorem execute_transport_band_on_partition
   let B_ref (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) : FixedGaussianMaterial site :=
     U.material site (own i.val) (q_path i a 1 (keyAng i ((rule i a m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
       (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (hAtomFit i m) (hAtomWin i m)
-  have hOuterEx (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :=
+  let buffer_eff : Pos := ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
+  have hOuterEx (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :
+      ∃ B_outer : FixedGaussianMaterial site,
+        B_outer.source = own i.val ∧ B_outer.center = physicalLatticeSite (r_step : ℝ) m.val ∧
+        B_outer.width = d ∧ B_outer.frequency = (B_ref i a m l).frequency ∧
+        B_outer.cutoff = (B_ref i a m l).cutoff ∧
+        (∀ x ∈ B_outer.body, ∀ u v : E n,
+          ∃ V : Set (E n), IsOpen V ∧ x ∈ V ∧
+            ForcingJet m_prim ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩ V {x}
+              (B_outer.spatialSite.sourceProjection site.reference site.σ u v)
+              (((B_outer.width : ℝ) ^ 2 * ((B_outer.width : ℝ) / (buffer_eff : ℝ)) ^ S_ord) * ((E_str : ℝ) * ‖u‖ * ‖v‖))) ∧
+        (∀ N ≤ Q_ord, ∀ P_mom : ℕ, ∀ y : E n,
+          ForcingJet N oneWidth univ {y}
+            (fun w' => GaussianPrimary.envelope w' • B_outer.realShape w' - GaussianPrimary.envelope w' • (B_ref i a m l).realShape w')
+            (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (w : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom) ∧
+          ForcingJet N oneWidth univ {y}
+            (fun w' => GaussianPrimary.envelope w' • B_outer.imagShape w' - GaussianPrimary.envelope w' • (B_ref i a m l).imagShape w')
+            (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (w : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom)) := by
     have hmO : physicalLatticeSite (r_step : ℝ) m.val ∈ O i :=
       hPartSpec.2.2.2.2.2.2.2.1 i ((mem_physicalLatticeSites _ _ r_step m.val).mp m.property)
     have hBall8 : closedBall (physicalLatticeSite (r_step : ℝ) m.val) ((d : ℝ) / (ρ_cut : ℝ) * R_pad) ⊆ O_big i := by
@@ -683,7 +700,7 @@ theorem execute_transport_band_on_partition
     have hkMem : keyAng i ((rule i a m).node l) ∈
         contractedAngularBody (radialMomentCoordinate (arity i)) ((radialMomentCoordEquiv (arity i)).symm (t₀ i)) ρ_sub :=
       ⟨(ρ_sub, (rule i a m).node l), ⟨⟨hρPos.le, le_rfl⟩, mem_univ _⟩, rfl⟩
-    hqProj i ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩ ρ_cut hBand hρCut1 hCutAnn
+    exact hqProj i ⟨site.δ, Real.rpow_pos_of_pos site.positive _⟩ ρ_cut hBand hρCut1 hCutAnn
       a (keyAng i ((rule i a m).node l)) hkMem (physicalLatticeSite (r_step : ℝ) m.val) hmO
       hBall8 (hAtomFit i m) (hAtomWin i m)
   choose B_outer hBoSrc hBoCtr hBoW hBoFreq hBoCut hBoProj hBoEnv using hOuterEx
