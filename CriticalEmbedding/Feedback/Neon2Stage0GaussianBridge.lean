@@ -1,9 +1,9 @@
-import CriticalEmbedding.Feedback.Neon2Stage0WeightedJets
+﻿import CriticalEmbedding.Feedback.Neon2Stage0WeightedJets
 import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
 import CriticalEmbedding.Coefficients.NativeAngularMomentLayouts
 import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters
 import CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers
-import CriticalEmbedding.Coefficients.NativeElectionContinuousStages
+import CriticalEmbedding.Coefficients.NativeElectionRadialPrimaryBudget
 import CriticalEmbedding.Coefficients.NativeElectionRadialCharges
 import CriticalEmbedding.Coefficients.NativeElectionScalarEntries
 import CriticalEmbedding.Coefficients.NativeMaterialHaarJointPrice
@@ -55,7 +55,8 @@ and `RadialPrimaryBudget`) directly into `NativeSmoothedShapeElection`'s
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option synthInstance.maxHeartbeats 250000
@@ -76,11 +77,69 @@ open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev bridgeDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] bridgeDualSeminorm
+
+private abbrev bridgeFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bridgeFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] bridgeFormNorm bridgeFormSeminorm
+
+private abbrev bridgeFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] bridgeFormSpace
+
+private abbrev bridgeReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2300] bridgeReaderNorm
+
 universe u v
 
 /-! ## Section 2: Room Moment Strata & Unconditional Stage-0 Calibrated Closure -/
 
 section Stage0Closure
+
+private abbrev stage0Marks {n : ℕ} {M : Type u}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+    [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {«ι» : Type v} [Fintype «ι»]
+    (atlas : BufferedScalarAtlas «ι» n M)
+    (g : Reference.Draft.Metric n M)
+    {refF : M → ReferenceAmbient n} (weight : Fin 4 → M → ℝ)
+    (weak : Fin 4 → M → ReferenceAmbient n)
+    (fields : ReferencePulseFields (f := refF) weight weak)
+    {hpos : 0 < n} («D» : NativeInventory 𝓘(ℝ, E n) M n hpos)
+    (C : Matrix (Fin (Incidence.FundedInventory.count n))
+      (Fin (Incidence.FundedInventory.colors n)) ℝ)
+    (ρ sf : Incidence.OldRows.OldLine n → M → ℝ) (θ : Fin 2 → M → ℝ)
+    (d ds : Incidence.FundedInventory.RetainedSite n («D».beforePulse + 1) → M → ℝ)
+    (code : Fin ((«D».beforePulse + 1) * Incidence.FundedInventory.colors n) → ℝ)
+    (z : NativeInteger n hpos (fun _ => 0)) (mM : Incidence.MasterGroup.MasterChoices n)
+    (ε : ℝ) (rawF : «D».Inputs → M → ℝ)
+    (B' : M × ℝ → FourColumnFamily n (ReferenceAmbient n))
+    (q : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ)
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)) (basis₀ : Module.Basis (Fin n) ℝ (E n))
+    (chart : «ι» → M) (i : «ι») : Type _ :=
+  nominalUnitChartCore (f := refF) basis₀ «D» rawF z mM ρ sf θ d ds ε (1 : ℝ) C code weight
+    (fun _ _ => 1) B' q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g
+    (originalCutoffBody atlas chart i)
+
 
 /-- Extract per-room angular arities, `arity + 1` layouts, `RadialMomentStrata`, and velocity
 bounds uniformly across all rooms `i : ↥E₀.labels` from `OriginalRadialRoomTrace` and `hstrata`. -/
@@ -117,13 +176,14 @@ theorem exists_radial_moment_strata_for_rooms {n : ℕ} {M : Type u}
     (bank : book.Anchors δ₁ hδ hsmall)
     {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M} {own : M → «ι»} {a : ℝ}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
-      (Hh := nominalUnitChartCore basis₀ «D» rawF z mM ρ sf θ d ds ε (1 : ℝ) C code weight
-        (fun _ _ => 1) B' q (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
-        (originalCutoffBody atlas chart (own xm)))
+      (Hh := stage0Marks atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart (own xm))
       site (own xm) j₀ met
-      (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k)) a xm}
-    (E₀ : ReachedGaussianPartition R)
+      (constRadialLaw (stage0Marks atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart) (own xm))
+      (constRadialBody (stage0Marks atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart) (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition
+      (H := stage0Marks atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart)
+      (law := constRadialLaw (stage0Marks atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart))
+      (body := constRadialBody (stage0Marks atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart)) R)
     (degree slots : ℕ) (reserve velocity : ℝ)
     (hCount : ∀ xm : M, (R xm).packet.count ≤ ∑ o : «ι», Fintype.card (bank.Label o true))
     (hTrace : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R xm) true)
@@ -210,14 +270,15 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
     (hsiteExp : site.exponent = blockExponent stage + 2 * par.β)
     {own : M → «ι»}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
-      (Hh := nominalUnitChartCore basis₀ «D» rawF z mM ρ sf θ d ds ε (1 : ℝ) C code weight
-        (fun _ _ => 1) B' q (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
-        (originalCutoffBody site.atlas chart (own xm)))
+      (Hh := stage0Marks site.atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart (own xm))
       site (own xm) j₀ met
-      (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
+      (constRadialLaw (stage0Marks site.atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart) (own xm))
+      (constRadialBody (stage0Marks site.atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart) (own xm))
       (radius * site.amplitude ^ par.β) xm)
-    (E₀ : ReachedGaussianPartition R)
+    (E₀ : ReachedGaussianPartition
+      (H := stage0Marks site.atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart)
+      (law := constRadialLaw (stage0Marks site.atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart))
+      (body := constRadialBody (stage0Marks site.atlas g weight weak fields «D» C ρ sf θ d ds code z mM ε rawF B' q j₀ basis₀ chart)) R)
     (htPos : 0 < ((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128)
     (hBumps : E₀.PhysicalBumps R
       (((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128))
@@ -226,17 +287,17 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
     (hCount : ∀ xm : M, (R xm).packet.count ≤ ∑ o : «ι», Fintype.card (bank.Label o true))
     (hTrace : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R xm) true)
     (hRowBounds : ∀ xm : M,
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
         (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
       let t := (1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)
       PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t rowCost inverseCost)
     (hRoomsAt :
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
         (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
       let w : {s : ℝ // 0 < s} :=
         ⟨((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128, htPos⟩
       ∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-        (R xm).packet.PolynomialGaussianBounds (radius * site.amplitude ^ par.β) quote.λ
+        (R xm).packet.PolynomialGaussianBounds (radius * site.amplitude ^ par.β) quote.«λ»
           (radialMaterialValueFee n radius quote.gaussianValue) ∧
         ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
             bank.productMassFee ∧
@@ -244,7 +305,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
         ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z
           (radialMaterialJointFee n J radius quote.gaussianValue jointCost))
     (hJets :
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
         (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
       let w : {s : ℝ // 0 < s} :=
         ⟨((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128, htPos⟩
@@ -266,7 +327,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
       let depth := nativeGridFeedbackDepth n stage
       let p := depth - 520
       let observer := quarticFeedbackBase (blockGrade stage) depth (0 : Fin 2).castSucc
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
+      let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (blockGrade stage))
         depth (0 : Fin 2).castSucc + 3
       quote.RadialPrimaryBudget ⟨site.window, site.closed, site.inside⟩ par p observer J
         (degrees stage) slow jointCost (angular stage) coord epsAt site.amplitude)
@@ -326,7 +387,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
     quarticFeedbackBase (blockGrade k) (nativeGridFeedbackDepth n k) (0 : Fin 2).castSucc
   let grade := observer stage
   let Jₘ := grade + 2
-  let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage m) depth
+  let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage m) depth
     (0 : Fin 2).castSucc + 3
   have hGrades := fixedFlight_grade_inequalities n stage m
   have hShape : observer stage + p + 5 ≤ J := hGrades.1
@@ -342,7 +403,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
   let fees : ℕ → ℝ × ℝ := quote.radialStageSourceFees geometry stage J slow jointCost
   let valueFee : ℝ := radialMaterialValueFee n radius quote.gaussianValue
   let jointFee : ℝ := radialMaterialJointFee n J radius quote.gaussianValue jointCost
-  have hλPos : 0 < quote.λ := quote.numbers.2.2.2.2.2.2.2.2.1
+  have hLamPos : 0 < quote.«λ» := quote.numbers.2.2.2.2.2.2.2.2.1
   have hMassOne : 1 ≤ bank.productMassFee := one_le_pow₀ bank.productMassBase_spec.1
   have hMassNN : 0 ≤ bank.productMassFee := zero_le_one.trans hMassOne
   let massNN : ℝ≥0 := ⟨bank.productMassFee, hMassNN⟩
@@ -364,7 +425,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
   -- 1. Build the exact two-component QuarticComponentJet estimates via `primary_return_on_registered_atoms`.
   have hComponents :=
     hangInv.primary_return_on_registered_atoms (bank := bank) fixed site.positive (R := R) E₀
-      order p J slots hShape scalar quote.λ valueFee bank.productMassFee hλPos epsAt fees
+      order p J slots hShape scalar quote.«λ» valueFee bank.productMassFee hLamPos epsAt fees
       hCount (fun xm => (hTrace xm).to_unregistered)
       (fun xm => ⟨(hRoomsAt xm).1, (hRoomsAt xm).2.1, (hRoomsAt xm).2.2.1.1, (hRoomsAt xm).2.2.1.2⟩)
       w hBumps site.smallScale hwOne (fun k hk i a => (hJets k hk i).2 a)
@@ -380,7 +441,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
   let primaryFee : Fin (p + 1) → ℝ := fun j =>
     (1 + bank.productMassFee * |(fees j.val).2|) *
       nativeMaterialCoefficientPrice n sheets (Jₘ + 1) 0 A_amp
-        bank.productMassFee jointFee quote.λ valueFee hλPos
+        bank.productMassFee jointFee quote.«λ» valueFee hLamPos
   let meanFee : Fin (p + 1) → ℝ := fun j =>
     max 0 (originalMeanGeometryFee (h := criticalDim n - n) j₀ Jₘ rowCost 2 invFee *
       ((2 : ℝ) ^ (Jₘ + 1) * (2 ^ (Jₘ + 1) * A_amp * A_amp) * targetFee j +
@@ -390,7 +451,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
   obtain ⟨hActEq, hSelect⟩ :=
     E₀.charged_grid_first_mean_and_receivers_calibrated (codim₁ := codim₁) R dual normal
       stage m order p J sheets slots (J + 513) scalar rates costs dimension exponent
-      meanPosition meanVelocity quote.λ valueFee hλPos massNN massNN fees w hBumps site.smallScale
+      meanPosition meanVelocity quote.«λ» valueFee hLamPos massNN massNN fees w hBumps site.smallScale
       (fun i => hCount i.val) (fun i => (hRoomsAt i.val).1) (fun i => (hRoomsAt i.val).2.1)
       (fun i => (hRoomsAt i.val).2.2.1.1) (fun i a => (hRoomsAt i.val).2.2.1.2)
       rowCost 2 invFee (2 * epsAt) epsAt hInvNN targetFee primaryFee meanFee hMeanFeeNN
@@ -444,7 +505,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
       jointCoefficientPrice_mono_order_scale (R i.val).packet hJmLeJ hvLeW
         ((hRoomsAt i.val).2.2.2 Z hZ)
     exact (E₀.sharedTargets R order scalar j.val).normalized_native_tensor R E₀ order j.val 0 scalar i
-      sheets (hCount i.val) (hRoomsAt i.val).1 quote.λ valueFee hλPos (hRoomsAt i.val).2.1
+      sheets (hCount i.val) (hRoomsAt i.val).1 quote.«λ» valueFee hLamPos (hRoomsAt i.val).2.1
       (Jₘ + 1) w v hvLeW hvOne hBumps site.smallScale bank.productMassFee |(fees j.val).2| jointFee
       hMassOne (abs_nonneg _) (hRoomsAt i.val).2.2.1.1 (hRoomsAt i.val).2.2.1.2 hDens hJointV
   have hCharge :
@@ -485,7 +546,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
   let intensityR : ℝ≥0 :=
     ⟨Real.sqrt ((massNN : ℝ) * physicalDensityPolynomialFee p 0 fees), Real.sqrt_nonneg _⟩
   let tariffR : ℝ := (2 : ℝ) ^ (H₀ + 1) * materialNativeAmplitudePrice site.atlas geometry (H₀ + 1) *
-    ((groundParameterMenu n quote.λ valueFee hλPos).positionPrice (H₀ + 1) : ℝ)
+    ((groundParameterMenu n quote.«λ» valueFee hLamPos).positionPrice (H₀ + 1) : ℝ)
   let meanSourceR : ℝ≥0 := ((physicalMaterialOverlap (n := n) M «ι» : ℝ) *
     (returnedVelocityChartPrice (site.atlas.returnedVelocityTransition geometry.window geometry.closed
       geometry.inside (grade + 2)) (grade + 2) : ℝ) * (∑ j : Fin (p + 1), meanFee j)).toNNReal
