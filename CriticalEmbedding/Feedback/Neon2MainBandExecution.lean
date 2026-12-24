@@ -9,7 +9,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 800000
+set_option maxHeartbeats 4800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -105,6 +105,11 @@ lemma forcingJet_mono_order {n : ℕ} {V : Type*}
     (h : ForcingJet N₂ w Ω Z f B) : ForcingJet N₁ w Ω Z f B :=
   ⟨h.smooth, h.budget.1.of_le (by exact_mod_cast hLe), h.budget.2.1, fun k hk => h.budget.2.2 k (hk.trans hLe)⟩
 
+private lemma primaryCutoffBody_eq_of_eq {n : ℕ} {c₁ c₂ : E n → ℝ} {z₁ z₂ : E n} {w₁ w₂ : Pos}
+    (hc : c₁ = c₂) (hz : z₁ = z₂) (hw : w₁ = w₂) :
+    primaryCutoffBody c₁ z₁ w₁ = primaryCutoffBody c₂ z₂ w₂ := by
+  subst hc; subst hz; subst hw; rfl
+
 /-- **Generic Single-Band Transport Executor (`execute_transport_band_on_partition`)**:
 Invoked verbatim for BOTH Band 0 (`site` on `site.demand`, `w = t / 128`, `d = d₀`) and Band 1
 (`{ site with demand := T_unit }`, `w = d₀`, `d = d₁`)!
@@ -116,7 +121,7 @@ theorem execute_transport_band_on_partition
     {n q : ℕ} {M : Type uM} {L : Type uL} {J_grid : Type*} {S_grid F_sp : Type}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
+    [Fintype L] [decL : DecidableEq L] [Fintype J_grid] [DecidableEq J_grid]
     [NormedAddCommGroup S_grid] [InnerProductSpace ℝ S_grid] [FiniteDimensional ℝ S_grid]
     [NormedAddCommGroup F_sp] [NormedSpace ℝ F_sp]
     -- Site, grid, phases, room family `R` & partition `E₀`
@@ -243,36 +248,34 @@ theorem execute_transport_band_on_partition
       let Q_quad := max (P_quad + 1 + J_obs) (J_obs + N_quad + n + 1)
       ∀ i : ↥E₀.labels,
         let μ := samplingProbability (radialMomentHaar (arity i))
-        let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))
         let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
         let K_ang := contractedAngularBody (radialMomentCoordinate (arity i)) a_ang ρ_sub
-        let key : radialMomentBody (arity i) → Ang := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate (arity i)) θ
-        let O := ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))
+        let key : ↥(radialMomentBody (arity i)) → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate (arity i)) θ
         let m₀ : Fin n → ℤ := fun j => ⌊-((R i.val).center j / (r_step : ℝ))⌋
         let c₀ : E n := physicalLatticeSite (r_step : ℝ) m₀
         ∃ (raw_sub : E n → RoomCfg (StrongDual ℝ (StressCoordinateModel n)) (R i.val).packet.count n)
-          (q_path : Fin (R i.val).packet.count → ℝ → Ang → E n → MarkParam Slot n),
-          ContDiffOn ℝ ∞ raw_sub O ∧
-          (∀ z ∈ O, ‖raw_sub z‖ ≤ max (M₀_raw / m_mass + 1) M₀_raw) ∧
-          (∀ z ∈ O, ∀ u : E n, ‖u‖ = 1 → ∃ j : Fin (R i.val).packet.count, γ_cone / (4 * M_mass) ≤ inner ℝ (roomVec (raw_sub z) j) u) ∧
-          (∀ k' : ℕ, 1 ≤ k' → k' ≤ J_neu + K + 1 → ∀ z ∈ O, (w : ℝ) ^ k' * ‖iteratedFDeriv ℝ k' raw_sub z‖ ≤ max B_raw_col slowFee₂) ∧
-          (∀ z ∈ O, ∀ w' : StrongDual ℝ (StressCoordinateModel n), (raw_sub z).2 w' = 0 →
+          (q_path : Fin (R i.val).packet.count → ℝ → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) → E n → MarkParam Slot n),
+          ContDiffOn ℝ ∞ raw_sub (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
+          (∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))), ‖raw_sub z‖ ≤ max (M₀_raw / m_mass + 1) M₀_raw) ∧
+          (∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))), ∀ u : E n, ‖u‖ = 1 → ∃ j : Fin (R i.val).packet.count, γ_cone / (4 * M_mass) ≤ inner ℝ (roomVec (raw_sub z) j) u) ∧
+          (∀ k' : ℕ, 1 ≤ k' → k' ≤ J_neu + K + 1 → ∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))), (w : ℝ) ^ k' * ‖iteratedFDeriv ℝ k' raw_sub z‖ ≤ max B_raw_col slowFee₂) ∧
+          (∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))), ∀ w' : StrongDual ℝ (StressCoordinateModel n), (raw_sub z).2 w' = 0 →
             ∀ q' ∈ ((R i.val).normal.row z).ker, w' q' = 0) ∧
-          (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × Ang) × E n => q_path a p.1.1 p.1.2 p.2)) ∧
-          (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : Ang, ∀ z : E n,
+          (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))))) × E n => q_path a p.1.1 p.1.2 p.2)) ∧
+          (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))), ∀ z : E n,
             q_path a s p z ∈ U.parameters ∧
             (markParamToPolynomialMark (q_path a s p z)).width = s * (d : ℝ) ∧
             (markParamToPolynomialMark (q_path a s p z)).weight = 1) ∧
-          (∀ a, ∀ (σ_s : E n → ℝ), ContDiffOn ℝ ∞ σ_s O → WeightedJetBound Q_quad w O σ_s B_σ_cap →
+          (∀ a, ∀ (σ_s : E n → ℝ), ContDiffOn ℝ ∞ σ_s (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) → WeightedJetBound Q_quad w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) σ_s B_σ_cap →
             ∀ p ∈ K_ang, ∀ u : E n, c₀ + (w : ℝ) • u ∈ tsupport (guard i) → ∀ y : E n, ∀ q' ≤ Q_quad,
-              let F_unit : ((Ang × E n) × E n) → ChartForm (E n) := fun trip =>
-                guardedSqExt O (guard i) σ_s (c₀ + (w : ℝ) • trip.1.2) •
+              let F_unit : (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) × E n) × E n) → ChartForm (E n) := fun trip =>
+                guardedSqExt (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) σ_s (c₀ + (w : ℝ) • trip.1.2) •
                   cutSlotChartForm (U.mark (q_path a 1 trip.1.1 (c₀ + (w : ℝ) • trip.1.2)))
                     χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (site.amplitude ^ ν) trip.2
               ‖iteratedFDeriv ℝ q' F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) ∧
           (∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
             (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (w : ℝ)) ^ S_ord →
-            ∀ a : Fin (R i.val).packet.count, ∀ p ∈ K_ang, ∀ z ∈ O,
+            ∀ a : Fin (R i.val).packet.count, ∀ p ∈ K_ang, ∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))),
             closedBall z ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ ball (R i.val).center (8 * (w : ℝ)) →
             ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart (own i.val)).target,
             ∀ window : (site.chart (own i.val)).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window (own i.val),
@@ -292,27 +295,27 @@ theorem execute_transport_band_on_partition
                 ForcingJet N oneWidth univ {y}
                   (fun w' => GaussianPrimary.envelope w' • B_outer.imagShape w' - GaussianPrimary.envelope w' • B.imagShape w')
                   (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (w : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
-          (let F_sheet : Fin (R i.val).packet.count → ((Ang × E n) × E n) → ChartForm (E n) := fun a trip =>
+          (let F_sheet : Fin (R i.val).packet.count → (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) × E n) × E n) → ChartForm (E n) := fun a trip =>
               cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
                 (nativeSlotPowers (J := Uidx) cap Q_ord) (site.amplitude ^ ν) trip.2
             let Φ_cut_chart : (Fin (R i.val).packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
-              ∑ a : Fin (R i.val).packet.count, angularSiteContinuum μ key (guardedSqExt O (guard i) (s_i a)) (F_sheet a) (d : ℝ) x
+              ∑ a : Fin (R i.val).packet.count, angularSiteContinuum μ key (guardedSqExt (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) (s_i a)) (F_sheet a) (d : ℝ) x
             let Φ₀_chart : (Fin (R i.val).packet.count → E n → ℝ) → E n → ChartForm (E n) := fun s_i x =>
               (guard i x ^ 2) • ∑ a : Fin (R i.val).packet.count, s_i a x • normalMeanStressReader (R i.val).normal.stress ((raw_sub x).1 a)
             (∀ s_i x u v, Φ_cut_chart s_i x u v = Φ_cut_chart s_i x v u) ∧
-            (∀ s₁ s₂, (∀ a, ContDiffOn ℝ ∞ (s₁ a) O) → (∀ a, ContDiffOn ℝ ∞ (s₂ a) O) →
+            (∀ s₁ s₂, (∀ a, ContDiffOn ℝ ∞ (s₁ a) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) → (∀ a, ContDiffOn ℝ ∞ (s₂ a) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) →
               ∀ x, Φ_cut_chart (fun a y => s₁ a y + s₂ a y) x = Φ_cut_chart s₁ x + Φ_cut_chart s₂ x) ∧
             (∀ x, Φ_cut_chart (fun _ _ => 0) x = 0) ∧
-            (∀ s_i, (∀ a, ContDiffOn ℝ ∞ (s_i a) O) → ContDiff ℝ ∞ (Φ_cut_chart s_i)) ∧
-            (∀ s_i, (∀ a, ContDiffOn ℝ ∞ (s_i a) O) →
+            (∀ s_i, (∀ a, ContDiffOn ℝ ∞ (s_i a) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) → ContDiff ℝ ∞ (Φ_cut_chart s_i)) ∧
+            (∀ s_i, (∀ a, ContDiffOn ℝ ∞ (s_i a) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) →
               tsupport (Φ_cut_chart s_i) ⊆ closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ))) ∧
-            (∀ j ≤ J_neu + K + 1, ∀ s_i B_s, 0 ≤ B_s → (∀ a, ContDiffOn ℝ ∞ (s_i a) O) →
-              (∀ a, WeightedJetBound (j + 1) w O (s_i a) B_s) →
+            (∀ j ≤ J_neu + K + 1, ∀ s_i B_s, 0 ≤ B_s → (∀ a, ContDiffOn ℝ ∞ (s_i a) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) →
+              (∀ a, WeightedJetBound (j + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (s_i a) B_s) →
               WeightedJetBound j w univ (fun x => Φ_cut_chart s_i x - Φ₀_chart s_i x)
                 (((R i.val).packet.count : ℝ) * (n : ℝ) ^ 2 * ((2 : ℝ) ^ (2 * (J_neu + K + 2)) * B_g ^ 2) *
                   C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + site.amplitude ^ ((k_tail : ℝ) * ν)) * B_s))) ∧
           (∀ (a : Fin (R i.val).packet.count) (θ t_sub : radialMomentBody (arity i)),
-            t_sub.val = t₀ i + ρ_sub • θ.val → ∀ z ∈ O,
+            t_sub.val = t₀ i + ρ_sub • θ.val → ∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))),
             (U.mark (q_path a 1 (key θ) z)).frequency =
               ((R i.val).packet.original a).frequency
                 (z, ((R i.val).packet.original a).offset z +
@@ -352,10 +355,9 @@ theorem execute_transport_band_on_partition
               guardedSqExt (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) (σ_tot a) (c₀ + (w : ℝ) • trip.1.2) •
                 F_sheet a ((trip.1.1, c₀ + (w : ℝ) • trip.1.2), trip.2)
             ‖iteratedFDeriv ℝ q' F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) →
-          let hgComp : HasCompactSupport (guard i) :=
-            (isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
-              (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)
-          let sites := physicalLatticeSites (tsupport (guard i)) hgComp r_step
+          let sites := physicalLatticeSites (tsupport (guard i))
+            ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
+              (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step
           ∀ (L_at : ℕ)
             (R_m : ∀ (_a : Fin (R i.val).packet.count) (_m : ↥sites), PositiveMomentRule μ
               (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) P_quad) coords) L_at)
@@ -604,8 +606,8 @@ theorem execute_transport_band_on_partition
         ∀ (key : Reg) (b : L) (z : E n), z ∈ site.obs b →
           LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
             keyOwner keyCenter keyScale key C_att z) := by
-  classical
   intro live meanRate₀_hi loss_cov M_mag C_att_tot Idx
+  classical
   let O (i : ↥E₀.labels) : Set (E n) := ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))
   let O_eta (i : ↥E₀.labels) : Set (E n) := ball (R i.val).center (4 * (w : ℝ))
   let O_big (i : ↥E₀.labels) : Set (E n) := ball (R i.val).center (8 * (w : ℝ))
@@ -889,7 +891,8 @@ theorem execute_transport_band_on_partition
     have hSubEq : (fun y => Φ_cut_chart i σ_i y - chartTensorField (site.chart (own i.val)) H_outer y) =
         (fun y => Φ_cut_chart i σ_i y - chartTensorField (site.chart (own i.val)) H_ref y) -
           chartTensorField (site.chart (own i.val)) (H_outer - H_ref) := by
-      funext y; change _ = (_ - _) - _; rw [chartTensorField_sub]; simp
+      funext y
+      simp only [Pi.sub_apply, chartTensorField_sub] <;> abel
     rw [hSubEq]
     have hAt1 : ContDiffAt ℝ k' (fun y => Φ_cut_chart i σ_i y - chartTensorField (site.chart (own i.val)) H_ref y) x :=
       ((hPhiSm.sub hHrefSm).contDiffAt ((site.chart (own i.val)).open_target.mem_nhds hx)).of_le (by simp)
@@ -952,6 +955,10 @@ theorem execute_transport_band_on_partition
         halfCoefficientJetBudget (J_neu + 1) (baseCost i).lower
           (‖bilinearEntries n‖ * ∑ l, (baseCost i).row l) (‖bilinearEntries n‖ * B_force_max) ≤ B_pos := by
     simpa only [hBaseFrame i, hBaseLower i, hBaseRow i] using hBposLe
+  have hChargedBody (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :
+      (B_outer i a m l).body =
+      primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) m.val) d :=
+    primaryCutoffBody_eq_of_eq (hBoCut i a m l) (hBoCtr i a m l) (hBoW i a m l)
   have hPhaseOuter (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :
       let pos := physicalLatticeSite (r_step : ℝ) m.val
       let B := B_outer i a m l
@@ -974,10 +981,7 @@ theorem execute_transport_band_on_partition
                   (arity i) (hShape i) (node_sub i a m l))).val) := by
       rw [hBoFreq i a m l]
       exact hqFreq i a ((rule i a m).node l) (node_sub i a m l) (hNodeSubEq i a m l) _ hmO
-    have hBodyEq : (B_outer i a m l).body =
-        primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y)) (physicalLatticeSite (r_step : ℝ) m.val) d := by
-      change primaryCutoffBody (B_outer i a m l).cutoff (B_outer i a m l).center (B_outer i a m l).width = _
-      rw [hBoCut i a m l, hBoCtr i a m l, hBoW i a m l]; rfl
+    have hBodyEq := hChargedBody i a m l
     refine ⟨hP.1, hP.2.1, hP.2.2.1, hP.2.2.2.1, ?_⟩
     rw [hBodyEq, hFreqEq]; exact hP.2.2.2.2
   have hOccOuter (b : L) (z : E n) (hz : z ∈ site.obs b) :
@@ -997,18 +1001,9 @@ theorem execute_transport_band_on_partition
       refine ⟨Finset.mem_univ idx, ?_⟩
       have hCh : (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).chart = site.chart (own idx.1.val) :=
         congrArg site.chart (hBoSrc idx.1 idx.2.1 idx.2.2.1 idx.2.2.2)
-      have hBd : (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).body =
-          primaryCutoffBody (fun y => χ (site.amplitude ^ ν • y))
-            (physicalLatticeSite (r_step : ℝ) idx.2.2.1.val) d := by
-        change primaryCutoffBody (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).cutoff
-            (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).center
-            (B_outer idx.1 idx.2.1 idx.2.2.1 idx.2.2.2).width = _
-        rw [hBoCut idx.1 idx.2.1 idx.2.2.1 idx.2.2.2, hBoCtr idx.1 idx.2.1 idx.2.2.1 idx.2.2.2,
-          hBoW idx.1 idx.2.1 idx.2.2.1 idx.2.2.2]
-        rfl
-      have hMem := hidx.2
-      rw [hCh, hBd] at hMem
-      exact hMem
+      have hBd := hChargedBody idx.1 idx.2.1 idx.2.2.1 idx.2.2.2
+      exact Eq.mp (congrArg₂ (fun (chart : OpenPartialHomeomorph M (E n)) (body : Set (E n)) =>
+        (site.chart b).symm z ∈ chart.symm '' body) hCh hBd) hidx.2
     exact (Nat.cast_le.mpr (Finset.card_le_card hSub)).trans (hOcc b z hz)
   let site_dem : MixedPhysicalSite Reg L n M := { site with demand := T_dem }
   let B_outer_dem (i : ↥E₀.labels) (a : Fin (R i.val).packet.count) (m : ↥(sites i)) (l : Fin L_at) :
@@ -1018,24 +1013,25 @@ theorem execute_transport_band_on_partition
       B.cosine, B.sine, B.cosine_regular, B.sine_regular, B.target, B.window⟩
   obtain ⟨W, cover_d, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
       hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩ :=
-    solve_singleBand_transport_primary_and_mean (q := q) j_grid β_grid basis_grid
+    solve_singleBand_transport_primary_and_mean (q := q) χ M_ξ hMξ j_grid β_grid basis_grid
       site_dem phase wave r_stage m_grade par rawRates rawCost V_aux Z_aux
-      χ M_ξ hMξ w d r_step ν
+      w d r_step ν
       (fun i => own i.val) (fun i => (R i.val).packet.count) n O (fun _ => isOpen_ball) hOobs
       (fun i => (R i.val).center) (7 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
       guard B_g hBg0 hPartSpec.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.2.2.2.1
       hPartSpec.2.2.2.2.2.2.2.2.2.1 partSq B_p hBp0 hPartSpec.1 hPartSpec.2.1 hPartSpec.2.2.1
       hPartSpec.2.2.2.1 hPartSpec.2.2.2.2.1 (fun _ => criticalDim n - n) D_at
       (fun _ => rfl) (fun _ => rfl) raw_sub
-      (fun i a => (ContinuousLinearMap.proj (R := ℝ) a).comp_contDiffOn
-        (ContinuousLinearMap.fst ℝ _ _ |>.comp_contDiffOn (hRawSm i)))
+      (fun i a => contDiffOn_pi.mp (hRawSm i).fst a)
       hRawAnnSub hw1 hdw hrd hd1 hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
       K J_obs J_neu N_Y m_prim Q_ord hK hObsLeNeu hObsOrd hNY
       hPartSpec.2.2.2.2.2.2.2.2.2.2.1 hPartSpec.2.2.2.2.2.1
       C_wt C_gram C_off C_resp hCwt0 hCgram0 hCoff0 hCresp0
       (fun i => (hMeanRoom i).1) (fun i => (hMeanRoom i).2.1) (fun i => (hMeanRoom i).2.2.1)
       (fun i => (hMeanRoom i).2.2.2.1) (fun i => (hMeanRoom i).2.2.2.2.1)
-      ‖normalMeanStressReader j₀‖ ‖integerFeedbackStressRead j₀‖ (norm_nonneg _) (norm_nonneg _)
+      ‖normalMeanStressReader j₀‖ ‖integerFeedbackStressRead j₀‖
+      (ContinuousLinearMap.opNorm_nonneg (normalMeanStressReader j₀))
+      (ContinuousLinearMap.opNorm_nonneg (integerFeedbackStressRead j₀))
       (fun i => by change ‖normalMeanStressReader (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
       (fun i => by change ‖integerFeedbackStressRead (R i.val).normal.stress‖ ≤ _; rw [(R i.val).tensor_eq])
       C_scale B_demand hCscale0 hBdem0 hDemandSm hDemandJet
@@ -1057,9 +1053,7 @@ theorem execute_transport_band_on_partition
       hPlacedAtt (fun i a m l => (rule i a m).weight l)
       (fun i a m l => ((rule i a m).positive l).le)
       (fun i a m l => (Finset.single_le_sum (fun l' _ => ((rule i a m).positive l').le) (Finset.mem_univ l)).trans_eq (rule i a m).total)
-      (fun i a m l => by
-        change primaryCutoffBody (B_outer i a m l).cutoff (B_outer i a m l).center (B_outer i a m l).width ⊆ _
-        rw [hBoCut i a m l, hBoCtr i a m l, hBoW i a m l]; exact hAtomInQ i m)
+      (fun i a m l => (hChargedBody i a m l).subset.trans (hAtomInQ i m))
       (err_quad + err_diff) (add_nonneg hErrQuadNN hErrDiffNN) hRoomQuadTot
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseOuter countRate hOccOuter hStepRatio
       S_ord ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩ E_str
@@ -1068,7 +1062,12 @@ theorem execute_transport_band_on_partition
   let cover : MixedPrimaryCover live W :=
     ⟨cover_d.source, cover_d.body, cover_d.primary, cover_d.closed, cover_d.realBody,
       cover_d.imagBody, cover_d.label, cover_d.countRate, cover_d.loss, cover_d.count⟩
-  exact ⟨W, cover, md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
+  refine ⟨W, cover, ?_⟩
+  -- The single-band solver indexes the mean data by classical label equality.
+  have label_eq : decL = (fun x y : L => Classical.propDecidable (x = y)) :=
+    Subsingleton.elim _ _
+  rw [label_eq]
+  exact ⟨md, eW, hMean0, hImagSm, hModeMeta, hCovCnt, hCovLoss,
     hQuartic, hMargin, hMdVal, hMeanHi, hAtt⟩
 
 end GenericBandExecutor

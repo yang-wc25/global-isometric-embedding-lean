@@ -1,11 +1,15 @@
+import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership
 import CriticalEmbedding.Feedback.Neon2TwoPartitionJointPackets
 
 noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
+set_option profiler true
+set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 250000
 set_option synthInstance.maxSize 4096
 
@@ -109,7 +113,7 @@ theorem twoPartition_carrier_from_joint_packets
       let cost := fun j : ℕ => ∑ l : Fin qFrame, materialTensorPullbackPrice j A * (‖physicalNormalColumnRead j₀ l‖ * Rrow)
       let rates := measuredGridInverseRates α₀ L₀ (cost J) (1 + P₀ * Krow) (((J.factorial : ℝ) * A ^ J) * 2) (value + 1) T J
       let budget := measuredGridKernelCosts (cost 1) (value + 1) T 4
-      ∃ entry > 0, entry ≤ 1 ∧
+      ∃ entry > (0 : ℝ), entry ≤ 1 ∧
       ∀ (c : L → E n) (s : {u : ℝ // 0 < u}) (small : (s : ℝ) ≤ 1) (blocks : ℕ → TransferBlock)
         (g₁ : Reference.Draft.Metric n M) (F : M → E (criticalDim n))
         (regular : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
@@ -137,7 +141,17 @@ theorem twoPartition_carrier_from_joint_packets
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
               (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
             ((r / 2) * state.amplitude ^ par.β) p)
-          (E₀ : ReachedGaussianPartition R₀)
+          (E₀ : ReachedGaussianPartition
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₀)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
             (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
@@ -147,7 +161,17 @@ theorem twoPartition_carrier_from_joint_packets
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
               (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
             ((r / 2) * state.amplitude ^ par.β) p)
-          (E₁ : ReachedGaussianPartition R₁)
+          (E₁ : ReachedGaussianPartition
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₁)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
           (order₀ p₀ N₀ sheets₀ degree₀ slots₀ : ℕ) (C₀ : ℝ)
           (order₁ p₁ N₁ sheets₁ degree₁ slots₁ : ℕ) (C₁ : ℝ)
@@ -327,117 +351,6 @@ theorem twoPartition_carrier_from_joint_packets
     other later src₀ src₁ hSrc₁ cover₀ cover₁ layoutRaw₀ layoutRaw₁ hSmall₀ hSmall₁
     (fun u => ⟨(rows₀ u).2.2.1, (rows₀ u).2.2.2.2.1⟩)
     (fun k => ⟨(rows₁ k).2.2.1, (rows₁ k).2.2.2.2.1⟩)
-
-/-- **Simultaneous Four-Stage Carrier Corollary**:
-Given a coarse Band-0 carrier oracle (`exp₀` at arbitrary high order `J₀`, e.g. `max order_t (J₂ + 3 + depth)`)
-and a uniform fine carrier oracle (`exp₀ + 2 * β` at order `J₁`, covering ALL words in `pal₀ ∪ pal₁`
-including pure-left words in Stage 2!), simultaneously supplies `MaterialGridCarrierSource` for ALL FOUR
-two-scale quartic stages:
-- Stage `0` (`selectedReturnWordSet pal₀ 2 mask f₀`) at **`exp₀`**,
-- Stage `1` (`selectedReturnWordSet pal₀ 3 mask f₁`) at **`exp₀`**,
-- Cross-stage `R` (`selectedReturnWordSet (pal₀ ∪ pal₁) 3 mask fR`) at **`exp₀ + 2 * β`**,
-- Stage `2` `U_4` (`selectedReturnWordSet (pal₀ ∪ pal₁) 4 mask f₂`) at **`exp₀ + 2 * β`**!
-Polymorphic in `pal₀, pal₁` so it supports both standard `nativeGridPaletteWindow` and enlarged 1-hop / 2-hop palettes. -/
-theorem twoPartition_all_four_stages_carrier_sources
-    {n q : ℕ} {L M : Type*} {S : Type} {BIdx F₁ : Type*}
-    [Fintype L] [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    (installed : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
-    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
-    (dual : Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Basis BIdx ℝ F₁)
-    (rates₀ rates₁ : MixedInverseRates) (budget₀ budget₁ : MaterialGridKernelCosts) (J₀ J₁ : ℕ)
-    (o : L) (center : E n) (rad exp₀ β Δ₀ Δ₁ : ℝ)
-    (pal₀ pal₁ : Finset (ℕ ⊕ ℕ)) (mask : Set (E n))
-    (oracleCoarse : ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ →
-      (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₀ budget₀ J₀ o m center rad exp₀ Δ₀))
-    (oracleFine : ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
-      (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₁ budget₁ J₁ o m center rad (exp₀ + 2 * β) Δ₁))
-    (f₀ f₁ fR f₂ : E n → E n → E n → ((ℕ ⊕ ℕ) →₀ ℤ) →₀ ℂ) :
-    (∀ m ∈ selectedReturnWordSet pal₀ 2 mask f₀, 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₀ budget₀ J₀ o m center rad exp₀ Δ₀)) ∧
-    (∀ m ∈ selectedReturnWordSet pal₀ 3 mask f₁, 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₀ budget₀ J₀ o m center rad exp₀ Δ₀)) ∧
-    (∀ m ∈ selectedReturnWordSet (pal₀ ∪ pal₁) 3 mask fR, 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₁ budget₁ J₁ o m center rad (exp₀ + 2 * β) Δ₁)) ∧
-    (∀ m ∈ selectedReturnWordSet (pal₀ ∪ pal₁) 4 mask f₂, 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) installed j₀ dual basis rates₁ budget₁ J₁ o m center rad (exp₀ + 2 * β) Δ₁)) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro m hm h2
-    obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracleCoarse m hS (hM.trans (by norm_num)) h2
-  · intro m hm h2
-    obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracleCoarse m hS (hM.trans (by norm_num)) h2
-  · intro m hm h2
-    obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracleFine m hS (hM.trans (by norm_num)) h2
-  · intro m hm h2
-    obtain ⟨_, hS, hM, _⟩ := selectedReturnWordSet_spec hm
-    exact oracleFine m hS (hM.trans (by norm_num)) h2
-
-/-- **Driven-Closure Four-Stage Carrier Dispatcher (`live_L` + `live_both`, Order Ladder `J₀/J₁/J_R/J₂ ≤ J_max`,
-Kernel-Stabilized `rawRates`)**:
-Turns ONE `(oracleCoarse, oracleFine)` pair at `(rates, budget, J_max)` directly into the exact four
-stage-specific carrier oracles consumed by `Neon2TwoBandDrivenClosure.physicalQuarticPacketSolve_of_twoBand_enlarged_driven`:
-- `hstable`: `MaterialGridKernelCosts.rates basis rawRates = rawRates`,
-- Stage `0` (`G₀`): `live_L`, `rawRates`, `budget`, order `J₀`, exponent `exp₀`, degree `2`,
-- Stage `1` (`G₁`): `live_L`, `rawRates`, `budget`, order `J₁`, exponent `exp₀`, degree `3`,
-- Cross-Stage (`A_R`): `live_both`, `rawRates`, `budget`, order `J_R`, exponent `exp₀ + 2 * β`, degree `3`,
-- Stage `2` (`G₂`): `live_both`, `rawRates`, `budget`, order `J₂`, exponent `exp₀ + 2 * β`, degree `4`! -/
-theorem twoPartition_four_stage_driven_oracles
-    {n q : ℕ} {L M : Type*} {S : Type} {BIdx F₁ : Type*}
-    [Fintype L] [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-    (site : MixedPhysicalSite (ℕ ⊕ ℕ) L n M)
-    (φ_L φ_both : (ℕ ⊕ ℕ) → M → ℝ) (w_L w_both : (ℕ ⊕ ℕ) → ℝ)
-    (j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n))
-    (dual : Basis BIdx ℝ (StrongDual ℝ (E n))) (basis : Basis BIdx ℝ F₁)
-    (rates : MixedInverseRates) (budget : MaterialGridKernelCosts)
-    (J_max J₀ J₁ J_R J₂ : ℕ) (hJ₀ : J₀ ≤ J_max) (hJ₁ : J₁ ≤ J_max) (hJ_R : J_R ≤ J_max) (hJ₂ : J₂ ≤ J_max)
-    (o : L) (center : E n) (rad exp₀ β Δ : ℝ)
-    (pal₀ pal₁ : Finset (ℕ ⊕ ℕ))
-    (hLeftAgree : ∀ l ∈ pal₀, φ_both l = φ_L l ∧ w_both l = w_L l)
-    (oracleCoarse : ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ →
-      (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) (site.withMaterialPhases φ_both w_both)
-        j₀ dual basis rates budget J_max o m center rad exp₀ Δ))
-    (oracleFine : ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
-      (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) (site.withMaterialPhases φ_both w_both)
-        j₀ dual basis rates budget J_max o m center rad (exp₀ + 2 * β) Δ)) :
-    let rawRates := MaterialGridKernelCosts.rates basis rates
-    let live_L := site.withMaterialPhases φ_L w_L
-    let live_both := site.withMaterialPhases φ_both w_both
-    MaterialGridKernelCosts.rates basis rawRates = rawRates ∧
-    (∀ m : (ℕ ⊕ ℕ) →₀ ℤ, m.support ⊆ pal₀ → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 2 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) live_L j₀ dual basis rawRates budget J₀ o m center rad exp₀ Δ)) ∧
-    (∀ m : (ℕ ⊕ ℕ) →₀ ℤ, m.support ⊆ pal₀ → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 3 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) live_L j₀ dual basis rawRates budget J₁ o m center rad exp₀ Δ)) ∧
-    (∀ m : (ℕ ⊕ ℕ) →₀ ℤ, m.support ⊆ pal₀ ∪ pal₁ → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 3 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) live_both j₀ dual basis rawRates budget J_R o m center rad (exp₀ + 2 * β) Δ)) ∧
-    (∀ m : (ℕ ⊕ ℕ) →₀ ℤ, m.support ⊆ pal₀ ∪ pal₁ → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-      Nonempty (MaterialGridCarrierSource (q := q) live_both j₀ dual basis rawRates budget J₂ o m center rad (exp₀ + 2 * β) Δ)) := by
-  refine ⟨materialGridKernelCosts_rates_idempotent basis rates, ?_, ?_, ?_, ?_⟩
-  · intro m hS hM h2
-    obtain ⟨src⟩ := oracleCoarse m hS (hM.trans (by norm_num)) h2
-    exact ⟨materialGridCarrierSource_congr_support (fun l hl => hLeftAgree l (hS hl))
-      (materialGridCarrierSource_lower_order hJ₀ (materialGridCarrierSource_kernelRates src))⟩
-  · intro m hS hM h2
-    obtain ⟨src⟩ := oracleCoarse m hS (hM.trans (by norm_num)) h2
-    exact ⟨materialGridCarrierSource_congr_support (fun l hl => hLeftAgree l (hS hl))
-      (materialGridCarrierSource_lower_order hJ₁ (materialGridCarrierSource_kernelRates src))⟩
-  · intro m hS hM h2
-    obtain ⟨src⟩ := oracleFine m hS (hM.trans (by norm_num)) h2
-    exact ⟨materialGridCarrierSource_lower_order hJ_R (materialGridCarrierSource_kernelRates src)⟩
-  · intro m hS hM h2
-    obtain ⟨src⟩ := oracleFine m hS hM h2
-    exact ⟨materialGridCarrierSource_lower_order hJ₂ (materialGridCarrierSource_kernelRates src)⟩
 
 end FourStageCarrierOracle
 

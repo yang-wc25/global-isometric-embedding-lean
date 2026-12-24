@@ -406,6 +406,210 @@ local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registr
 
 
 
+theorem OriginalQuarticShapePurchase.full_rank_gaussian_windows
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (hd:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d i)) (hflag:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf i))
+    (hsite:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds i))
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (radius tolerance:ℝ) (tolPos:0<tolerance) (shapeOrder:ℕ)
+    (fit:tolerance≤radius)
+    (sampling:OriginalGaussianSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+      (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) radius tolerance)
+    (rangeχ:∀ h,range (χ h)⊆Icc 0 1) (marked:∀ h,tsupport (d h)⊆interior {x | χ h x=1})
+    (rad:ℝ) (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (rot:OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B imm q)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (purchase:OriginalQuarticShapePurchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+        (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+        (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+        (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (fields:=fields)
+      j₀ basis₀ href imm solve hd hflag hsite fields.1 chart charts tolerance tolPos tolerance shapeOrder) :
+    OriginalQuarticGaussianInstallation (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+      (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas) (g:=g) (spray:=spray) (q:=q) (fields:=fields) (hh:=hh) (seed:=seed) (rawSmooth:=rawSmooth)
+      (core:=core) (copies:=copies) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s)
+      (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
+      href imm solve hd hflag hsite charts radius tolerance tolPos shapeOrder := by
+  obtain ⟨orbit,recovery,rank,_⟩:=sampling
+  obtain ⟨earlyPaid,cap₂,capPos,capOne,early,L,α,roomCap,hL,hα,hr,capUnit,under,buy⟩:=purchase
+  refine ⟨earlyPaid,cap₂,capPos,capOne,early,L,α,roomCap,hL,hα,hr,capUnit,under,?_⟩
+  intro room roomPos within comparison velocity
+  obtain ⟨blocks,ordinary,high,orders,metricCap,metricPos,metricPaid,atRequest⟩:=
+    buy room roomPos within comparison velocity
+  refine ⟨blocks,ordinary,high,orders,metricCap,metricPos,metricPaid,?_⟩
+  intro request req initial initialPos G
+  obtain ⟨collar,regions,charge,hcharge,minimum,hmin,atHeld⟩:=atRequest request req
+  refine ⟨collar,regions,charge,hcharge,minimum,hmin,?_⟩
+  intro held hHeld
+  obtain ⟨axis,haxis,startPrice,hstart,upper,lower,lowerPos,stages,stagePos,column,columnPos,
+    fund,fundPos,hist,fees,bill,billPos,atRatio⟩:=atHeld held hHeld
+  refine ⟨axis,haxis,startPrice,hstart,upper,lower,lowerPos,stages,stagePos,column,columnPos,
+    fund,fundPos,hist,fees,bill,billPos,?_⟩
+  intro ratioCap ratioPos amplitudeCap ampPos
+  obtain ⟨τ,hτ,ratioBound,earlyBound,t,ht,maxA,positiveA,amplitudeBound,fee,feePos,respond⟩:=
+    atRatio ratioCap ratioPos (min amplitudeCap 1) (lt_min ampPos zero_lt_one)
+  have maxOne:maxA≤1:=amplitudeBound.trans (min_le_right _ _)
+  refine ⟨τ,hτ,ratioBound,earlyBound,t,ht,maxA,positiveA,amplitudeBound.trans (min_le_left _ _),
+    maxOne,fee,feePos,?_⟩
+  intro A hA
+  obtain ⟨η,hη,u,pl,history⟩:=respond A hA
+  have ratioPos:0<totalRatio τ t:=by
+    change 0<τ*(∏ i,t i)
+    exact mul_pos hτ.1 (Finset.prod_pos fun i _=>(ht i).1)
+  have ratioOne:totalRatio τ t≤1:=by
+    change τ*(∏ i,t i)≤1
+    exact (mul_le_of_le_one_right hτ.1.le
+      (Finset.prod_le_one₀ (fun i _=>(ht i).1.le) (fun i _=>(ht i).2))).trans hτ.2
+  have μpos:0<A*totalRatio τ t:=mul_pos hA.1 ratioPos
+  have μone:A*totalRatio τ t≤1:=(mul_le_of_le_one_right hA.1.le ratioOne).trans (hA.2.le.trans maxOne)
+  refine ⟨η,hη,u,pl,μpos,μone,?_⟩
+  exact PricedQuarticTerminalHistory.full_rank_quartic_windows
+    (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+    (blocks:=blocks) (U:=collar) (rooms:=regions) (names:=names) (schedule:=t) (pl:=pl)
+    (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
+    j₀ basis₀ met eb href solve (hmin.trans hHeld) rangeχ marked imm rad geom rot hd hflag hsite
+    fields.1 chart charts laws bodies radius tolerance fit orbit recovery rank compact mass initial
+    initialPos room roomPos L α cap₂ axis startPrice
+    (max shapeOrder (physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1)) G
+    upper lower stages column bill hist fees μpos μone (within.trans under) early orders history
+
+/-- Buy a full quartic terminal installation for the regular parameter
+selected by the preferred Gaussian program. -/
+theorem PreferredMeasuredGaussianProgram.quartic_gaussian_installation
+    (positive : ∀ v:Vg,v≠0→0<met v v)
+    (href : ContMDiff IM 𝓘(ℝ,Amb) ∞ f)
+    (imm : ∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
+    (solve : SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
+    (rad : ℝ) (geom : ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (hd : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d h))
+    (hflag : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf h))
+    (hsite : ∀ h,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds h))
+    (charts : ∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (unitCutoff:∀ i y,|atlas.cutoff i y|≤1)
+    (switch:∀ i,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (χ i)) (ranged:∀ i,range (χ i)⊆Icc 0 1)
+    (layer:∀ i,tsupport (d i)⊆interior {x | χ i x=1} ∧ tsupport (χ i)⊆interior {x | ds i x=1})
+    (firsts:WholePaymentFirsts.{_,0,0} «D» z m raw sf d ds C code ψ ε
+      (solvedScalarFamily (nativeMeasuring «D») ds (fun x i =>
+        restoredScalarList pos (fundedTorusAxis n) z m «D».name ρ θ raw i x) ε))
+    (hn:100≤n) (hz:z.normalized (fundedTorusAxis n)∈separatedPublicNumbers hn)
+    (prices:GraphDebitPrices «D» raw z m ρ sf θ d ds ε δ C code g g₀ h₇ height s dist cb db lim χ weight weak fields)
+    (program : PreferredMeasuredGaussianProgram (hh:=hh) (seed:=seed) (b:=basis₀) («D»:=«D»)
+      (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ) (d:=d) (ds:=ds) (ε:=ε) (δ:=δ)
+      (C:=C) (code:=code) (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist)
+      (cb:=cb) (db:=db) (lim:=lim) (χ:=χ) (weight:=weight) (weak:=weak) (fields:=fields)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      j₀ chart charts imm) :
+    ∃ B' : M×ℝ→Arr,
+    ∃ live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε δ C code (f:=f) orderₚ radius₁ B',
+    ∃ p∈Metric.ball (0:Parameter) 1,
+      OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code orderₚ radius₁ B' imm p ∧
+      OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
+      (∀ (y : PhysicalSlow) (i : Fin (4 * n)),seedColumnEnergy (accel B' p y i)=1) ∧
+      OriginalGaussianReads («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
+        (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (χ:=χ)
+        (weight:=weight) (weak:=weak) (fields:=fields) live p ∧
+      MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
+      OriginalSignedComplexCharts basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
+      ∃ radius>0,∃ tolerance:ℝ,∃ hTol:0<tolerance,tolerance≤radius ∧
+      OriginalGaussianSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+        (laws:=(fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))) (bodies:=(fun _ _ k => nativeSamplingUnitBall k)) (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p) (fields:=fields) radius tolerance ∧
+      ∀ shapeOrder:ℕ,1≤shapeOrder →
+        OriginalQuarticGaussianInstallation (j₀:=j₀) (basis₀:=basis₀) (chart:=chart) (met:=met) (eb:=eb)
+          (laws:=fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
+          (bodies:=fun _ _ k => nativeSamplingUnitBall k) (names:=names) (atlas:=atlas)
+          (g:=g) (g₀:=g₀) (h₇:=h₇) (height:=height) (s:=s) (dist:=dist) (cb:=cb) (db:=db)
+          (lim:=lim) (χ:=χ) (seed:=seed) (hh:=hh) (rawSmooth:=rawSmooth) (core:=core)
+          (copies:=copies) (fields:=fields) (spray:=live) (q:=p)
+          href imm solve hd hflag hsite charts radius tolerance hTol shapeOrder := by
+  obtain ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,r,hr,tol,ht,fit,sampling,purchase⟩:=
+    PreferredMeasuredGaussianProgram.first_quartic_gaussian_purchase
+      (j₀:=j₀) (basis₀:=basis₀) (met:=met) (eb:=eb) (chart:=chart) (hh:=hh) (seed:=seed)
+      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (atlas:=atlas) (names:=names)
+      (g:=g) (fields:=fields) positive href imm solve rad geom hd hflag hsite charts
+      unitCutoff switch ranged layer firsts hn hz prices program
+  refine ⟨B',live,p,hp,regular,rotation,unit,reads,pair,complex,r,hr,tol,ht,fit,sampling,?_⟩
+  intro shapeOrder high
+  exact OriginalQuarticShapePurchase.full_rank_gaussian_windows
+    (j₀:=j₀) (basis₀:=basis₀) (met:=met) (eb:=eb) (chart:=chart)
+    (laws:=fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
+    (bodies:=fun _ _ k => nativeSamplingUnitBall k)
+    (hh:=hh) (seed:=seed) (spray:=live) (q:=p) (rawSmooth:=rawSmooth)
+    (core:=core) (copies:=copies) (atlas:=atlas) (names:=names) (g:=g) (fields:=fields)
+    href imm solve hd hflag hsite charts r tol ht shapeOrder fit sampling ranged
+    (fun k=>(layer k).1) rad geom rotation (fun _ _ k=>nativeSamplingUnitBall_compact k)
+    (fun _ _ k=>nativeSamplingUnitBall_pos k volume) (purchase shapeOrder high)
+
+theorem OriginalTerminalTemplates.original_anchored_gaussian_stage_prices (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (strength₁ framePrice:ℝ) (hs:0<strength₁) :
+    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
+      ∃ physical>0,book.WholeHaarFloor δ₁ strength₁ framePrice physical ∧
+      ∃ γ>0,A.CoordinateMargin physical γ ∧
+      (∀ J:ℕ,∃ K>0,∀ δread:ℝ,δread≤δ₁ → ∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+        (originalCutoffBody atlas chart i) qFrame met J δread K) ∧
+      ∃ M₀>0,book.WholeHaarPrice δ₁ framePrice 0 M₀ ∧
+        (∀ J:ℕ,∃ M₁>0,book.WholeHaarPrice δ₁ framePrice J M₁) ∧
+        ∃ λ>0,∃ gaussianValue>0,book.GaussianBounds δ₁ framePrice λ gaussianValue ∧
+          ∀ J:ℕ,∃ cost>0,book.GaussianJets δ₁ framePrice J cost := by
+  obtain ⟨δ₁,hδ,small,A,readers,M₀,hM,value,floorAt,jets,gauss⟩:=
+    book.original_prepaid_gaussian_bounds hr charts href imm old regular order rawRadius κ jets
+      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass framePrice
+  obtain ⟨physical,hphysical,floor,γ,hγ,coord⟩:=floorAt strength₁ hs
+  exact ⟨δ₁,hδ,small,A,physical,hphysical,floor,γ,hγ,coord,readers,M₀,hM,value,jets,gauss⟩
+
+
+theorem OriginalTerminalTemplates.original_anchored_prices (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
+      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
+    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
+    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
+    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+      orderₚ radius₁ B imm q)
+    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
+    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
+      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
+        (originalCutoffBody atlas chart)
+        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
+        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
+    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
+    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
+    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
+    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
+    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
+    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
+    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
+    (strength₁ framePrice:ℝ) (hs:0<strength₁) :
+    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
+      ∃ physical>0,book.WholeHaarFloor δ₁ strength₁ framePrice physical ∧
+      ∃ γ>0,A.CoordinateMargin physical γ ∧
+      ∃ K>0,(∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
+        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
+        (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K) ∧
+      ∃ M₀>0,book.WholeHaarPrice δ₁ framePrice 0 M₀ ∧
+        ∀ J:ℕ,∃ M₁>0,book.WholeHaarPrice δ₁ framePrice J M₁ := by
+  obtain ⟨d,hd,small,A,physical,hphys,floor,γ,hγ,coordinate,readers,M₀,hM,paid,jets,_⟩:=
+    book.original_anchored_gaussian_stage_prices hr charts href imm old regular order rawRadius κ jets total geometry
+      rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass strength₁ framePrice hs
+  obtain ⟨K,hK,reader⟩:=readers 0
+  exact ⟨d,hd,small,A,physical,hphys,floor,γ,hγ,coordinate,K,hK,reader d le_rfl,M₀,hM,paid,jets⟩
+
 def OriginalTerminalTemplates.Anchors.QuarticMaterialInstallation
     (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
     (solve:SignedSolvedAt «D» raw z m ρ θ d ds δ C code ε)
@@ -939,135 +1143,6 @@ theorem OriginalTerminalTemplates.Anchors.reached_polar_template_room
 
 end FirstAnchoredMenu
 
-/-- Fix the positive half of the two signed menus already paid at this
-material point. Reindex its actual finite set, restrict its original
-Haar laws, and put all columns in one graph of the reached full row. -/
-theorem FullNormalMeanPaymentAt.material_haar_room_at_radius
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (d₀ : ℝ) (hd₀ : 0<d₀) (x : M) (hx : x∈(extChartAt IM (chart i)).source)
-    (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanPaymentAt (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand d₀) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      P.samplingRadius=r ∧ P.window⊆Metric.ball y d₀ ∧ EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  classical
-  let S := {v : Vg | v∈(N.row y).ker ∧ nominalChartEnergy basis₀ (chart i) j₀ g (point y,v)=1}
-  obtain ⟨inside,same,_,signs⟩ := paid
-  obtain ⟨indices,size,boxes,covered⟩ := signs true
-  have center : y∈Metric.closedBall y d₀ := Metric.mem_closedBall_self hd₀.le
-  have atN := inside center
-  obtain ⟨nullity,v,member,unit⟩ := actual_full_row_unit_stress basis₀ «D» j₀ g x hx names (N.row y) (N.onto y atN)
-  have readUnit (w : Vg) : nominalChartEnergy basis₀ (chart i) j₀ g (point y,w)=
-      stressMetricForm g x ((originalChartTensorEquiv j₀ hx).symm w) ((originalChartTensorEquiv j₀ hx).symm w) := by
-    rw [atPoint,nominalChartEnergy_original basis₀ (chart i) j₀ g x hx]
-  obtain ⟨v₀,inSet,_,_⟩ := covered y center v member ((readUnit v).trans unit)
-  let J := {u : S // u∈indices}
-  letI : Fintype J := Fintype.ofFinset indices (fun _ => Iff.rfl)
-  letI : Nonempty J := ⟨⟨v₀,inSet⟩⟩
-  let count := Fintype.card J
-  let index : Fin count ≃ J := (Fintype.equivFin J).symm
-  have positiveCount : 0<count := Fintype.card_pos
-  let rad := fun j : Fin count => size (index j).val
-  have each (j : Fin count) :
-      0<rad j ∧ ∃ l : pencilShell,∃ k : ℕ,∃ mark : Model→bodies i l k→MeanAngularMark n,
-        let ν := compactMaterialHaar (bodies i l k) (laws i l k)
-        0<ν univ ∧ Nonempty (MaterialHaarField N eb k (bodies i l k) (Metric.ball y (rad j)) r mark) ∧ ContDiffOn ℝ ∞ (fun z => N.primaryColumn z ν (mark z)) (Metric.ball y (rad j)) ∧
-        ∀ z∈Metric.ball y (rad j),
-          Integrable (fun t => N.primaryIntegrand z (mark z t)) ν ∧
-          ∀ w∈Metric.ball (index j).val.val (rad j),
-            (∀ t,0<(1:ℝ)*N.primaryIntegrand z (mark z t) w) ∧ 0<(1:ℝ)*N.primaryColumn z ν (mark z) w := by
-    exact ActualNormalBox.haar_column_with_field (names:=names) (atlas:=atlas) (g:=g) (fields:=fields)
-      (spray:=spray) j₀ basis₀ met eb chart i (laws i) (bodies i) N metricPos stressEq isHaar
-      compact mass r 1 y (index j).val.val (rad j) (boxes (index j).val (index j).property)
-  have hp (j : Fin count) := (each j).1
-  choose sheet arity mark col using fun j => (each j).2
-  let field := fun j => (col j).2.1.some
-  have posR : 0<r := by
-    obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,posR,_⟩ := boxes v₀ inSet
-    exact posR
-  obtain ⟨graph,graphInside⟩ := PrimaryGaussianTransport.exists_native_kernel_graph N y atN
-  let coords : (N.row y).ker≃L[ℝ]CriticalEmbedding.E n := by
-    let e := (stdOrthonormalBasis ℝ (N.row y).ker).repr.toContinuousLinearEquiv
-    exact (congrArg (fun k => (N.row y).ker≃L[ℝ]CriticalEmbedding.E k) nullity).mp e
-  let W := (Metric.ball y d₀ ∩ graph.domain) ∩ ⋂ j : Fin count,Metric.ball y (rad j)
-  have openW : IsOpen W :=
-    (Metric.isOpen_ball.inter graph.isOpen_domain).inter (isOpen_iInter_of_finite fun _ => Metric.isOpen_ball)
-  have yc : y∈W := ⟨⟨Metric.mem_ball_self hd₀,graph.center_mem⟩,mem_iInter.mpr fun j => Metric.mem_ball_self (hp j)⟩
-  have into (j : Fin count) : W⊆Metric.ball y (rad j) := fun _ hz => mem_iInter.mp hz.2 j
-  let P : MaterialHaarRoom (laws i) (bodies i) N y :=
-    { count:=count, positiveCount:=positiveCount, sheet:=sheet, arity:=arity, mark:=mark,
-      graph:=graph, coordinates:=coords, window:=W, openWindow:=openW, atCenter:=yc,
-      basis:=eb, samplingRadius:=r, radius_pos:=posR,
-      original:=fun j => { anchor:=(field j).anchor, frequency:=(field j).frequency,
-        angular:=(field j).angular, offset:=(field j).offset,
-        offsetSmooth:=(field j).offsetSmooth.mono (into j),
-        inside:=fun z hz t => (field j).inside z (into j hz) t,
-        realizes:=fun z hz t => (field j).realizes z (into j hz) t },
-      inGraph:=fun _ h => h.1.2, inDomain:=fun _ h => graphInside h.1.2, mass:=fun j => (col j).1,
-      integrable:=fun z hz j => ((col j).2.2.2 z (into j hz)).1, regular:=fun j => (col j).2.2.1.mono (into j) }
-  refine ⟨P,rfl,fun _ hz => hz.1.1,fun z hz => same (Metric.ball_subset_closedBall hz.1.1),?_⟩
-  apply physical_menu_signed_of_unit_stresses (P.menu y P.atCenter) j₀ g x hx
-  intro w ker uw
-  obtain ⟨u,iu,yu,wu⟩ := covered y center w ker ((readUnit w).trans uw)
-  let j := index.symm ⟨u,iu⟩
-  have found : (index j).val=u := congrArg Subtype.val (index.apply_symm_apply ⟨u,iu⟩)
-  have «near» : w∈Metric.ball (index j).val.val (rad j) := by simpa only [rad,found] using wu
-  have sign := (((col j).2.2.2 y (into j yc)).2 w «near»).2
-  refine ⟨j,?_⟩
-  rw [P.menu_column y P.atCenter]
-  simpa only [one_mul] using sign
-
-theorem FullNormalMeanPaymentAt.material_haar_room
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (d₀ : ℝ) (hd₀ : 0<d₀) (x : M) (hx : x∈(extChartAt IM (chart i)).source)
-    (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanPaymentAt (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand d₀) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      P.window⊆Metric.ball y d₀ ∧ EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  obtain ⟨P,_,sub,same,signed⟩ := FullNormalMeanPaymentAt.material_haar_room_at_radius
-    (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart i
-    N laws bodies metricPos stressEq isHaar compact mass r y point demand d₀ hd₀ x hx atPoint paid
-  exact ⟨P,sub,same,signed⟩
-
-/-- The unreduced local payment chooses its radius here; the point, kernel,
-charged cells and Haar supports coincide with those in the one-radius case. -/
-theorem FullNormalMeanLocalPayment.material_haar_room_at_radius
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (x : M) (hx : x∈(extChartAt IM (chart i)).source) (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanLocalPayment (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      P.samplingRadius=r ∧ EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  obtain ⟨d₀,pos,localPay⟩ := paid
-  obtain ⟨P,rad,_,same,sign⟩ := FullNormalMeanPaymentAt.material_haar_room_at_radius (names:=names)
-    (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart i
-    N laws bodies metricPos stressEq isHaar compact mass r y point demand d₀ pos x hx atPoint localPay
-  exact ⟨P,rad,same,sign⟩
-
-theorem FullNormalMeanLocalPayment.material_haar_room
-    (metricPos : ∀ v : Vg,v≠0 → 0<met v v) (stressEq : N.stress=j₀)
-    (isHaar : ∀ l k,(laws i l k).IsAddHaarMeasure)
-    (compact : ∀ l k,IsCompact (bodies i l k)) (mass : ∀ l k,0<laws i l k (bodies i l k))
-    (r : ℝ) (y : Model) (point : Model→Model) (demand : Model→StrongDual ℝ Vg)
-    (x : M) (hx : x∈(extChartAt IM (chart i)).source) (atPoint : point y=extChartAt IM (chart i) x)
-    (paid : FullNormalMeanLocalPayment (names:=names) (atlas:=atlas) (g:=g)
-      (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart laws bodies r i N y point demand) :
-    ∃ P : MaterialHaarRoom (laws i) (bodies i) N y,
-      EqOn N.forcing demand P.window ∧ (P.menu y P.atCenter).Signed := by
-  obtain ⟨P,_,same,signed⟩ := FullNormalMeanLocalPayment.material_haar_room_at_radius
-    (names:=names) (atlas:=atlas) (g:=g) (fields:=fields) (spray:=spray) j₀ basis₀ met eb chart i
-    N laws bodies metricPos stressEq isHaar compact mass r y point demand x hx atPoint paid
-  exact ⟨P,same,signed⟩
 
 end FundedMeanColumns
 

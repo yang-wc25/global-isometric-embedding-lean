@@ -356,26 +356,26 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_flight_program (charts :
     (firstJet : ∀ i, NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _ => 1) B spray q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
-    (allOrders : ∀ J : ℕ, ∃ fee > 0, book.WholeHaarPrice δ₁ 3 J fee)
+    (allOrders : ∀ J : ℕ, ∃ fee > (0 : ℝ), book.WholeHaarPrice δ₁ 3 J fee)
     (rate gaussianValue : ℝ) (gaussian : book.GaussianBounds δ₁ 3 rate gaussianValue)
-    (gaussianPrices : ∀ J : ℕ, ∃ fee > 0, book.GaussianJets δ₁ 3 J fee)
+    (gaussianPrices : ∀ J : ℕ, ∃ fee > (0 : ℝ), book.GaussianJets δ₁ 3 J fee)
     (geometry : MixedPriceGeometry atlas) (buy : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
     (slopePos : 0 < αt) (slopeOne : αt ≤ 1) (keepFloor : Bool := false) :
-    ∃ scalar > 0, ∃ angularCap > 0, ∃ osc > 0, (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) * osc < γ / 2 ∧
-    ∃ Kfast > 0, ∀ (stage m₁ : ℕ) (par : PhysicalFeedbackParameters n stage) (K δread tol η b : ℝ), 0 < η → η ≤ osc → 0 < b → η + tol ≤ δread → δread ≤ δ₁ / 2 → δread ≤ ρ₁ →
+    ∃ scalar > (0 : ℝ), ∃ angularCap > (0 : ℝ), ∃ osc > (0 : ℝ), (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) * osc < γ / 2 ∧
+    ∃ Kfast > (0 : ℝ), ∀ (stage m₁ : ℕ) (par : PhysicalFeedbackParameters n stage) (K δread tol η b : ℝ), 0 < η → η ≤ osc → 0 < b → η + tol ≤ δread → δread ≤ δ₁ / 2 → δread ≤ ρ₁ →
       let returns := nativeGridFeedbackDepth n stage
       let J := quarticFeedbackBase m₁ returns (0 : Fin 2).castSucc + 3
       (∀ i, NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
         weight (fun _ _ => 1) B spray q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g
         (originalCutoffBody atlas chart i) qFrame met (J + 513) δread K) →
-      ∃ pJ > 0, book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee > 0, book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ pJ > (0 : ℝ), book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee > (0 : ℝ), book.GaussianJets δ₁ 3 J jointFee ∧
       let H := max 1 (tol + Kfast + η)
       let host := max (max anchors.stemBudget (max H H)) 2
       let columnFee := (J.factorial : ℝ) * pJ * (1 + ((J : ℝ) + 1) * host) ^ J
       let readerFee := ‖met.symm.toContinuousLinearMap‖ * ((J.factorial : ℝ) * K * (1 + ((J : ℝ) + 1) * H) ^ J)
       let slow := max columnFee (max readerFee 1)
       1 ≤ slow ∧ ∃ unit : ℝ≥0,
-      ∃ entry > 0, ∀ (a : M), a ∈ rooms.centers → ∀ (centers : «ι» → Model) (start : Local)
+      ∃ entry > (0 : ℝ), ∀ (a : M), a ∈ rooms.centers → ∀ (centers : «ι» → Model) (start : Local)
         (small : (terminalWidth : ℝ) ≤ 1) (state : stateᶠ) (low : ℝ),
       PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
         ((terminalWidth : ℝ) * αt) stage state →
@@ -545,26 +545,26 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
     (firstJet : ∀ i, NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _ => 1) B spray q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
-    (allOrders : ∀ J : ℕ, ∃ fee > 0, book.WholeHaarPrice δ₁ 3 J fee)
+    (allOrders : ∀ J : ℕ, ∃ fee > (0 : ℝ), book.WholeHaarPrice δ₁ 3 J fee)
     (rate gaussianValue : ℝ) (gaussian : book.GaussianBounds δ₁ 3 rate gaussianValue)
-    (gaussianPrices : ∀ J : ℕ, ∃ fee > 0, book.GaussianJets δ₁ 3 J fee)
+    (gaussianPrices : ∀ J : ℕ, ∃ fee > (0 : ℝ), book.GaussianJets δ₁ 3 J fee)
     (geometry : MixedPriceGeometry atlas) (buy : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
     (slopePos : 0 < αt) (slopeOne : αt ≤ 1) (keepFloor : Bool := false) :
-    ∃ scalar > 0, ∃ angularCap > 0, ∃ osc > 0, (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) * osc < γ / 2 ∧
-    ∃ Kfast > 0, ∀ (stage m₁ : ℕ) (par : PhysicalFeedbackParameters n stage) (K δread tol η b : ℝ), 0 < η → η ≤ osc → 0 < b → η + tol ≤ δread → δread ≤ δ₁ / 2 → δread ≤ ρ₁ →
+    ∃ scalar > (0 : ℝ), ∃ angularCap > (0 : ℝ), ∃ osc > (0 : ℝ), (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) * osc < γ / 2 ∧
+    ∃ Kfast > (0 : ℝ), ∀ (stage m₁ : ℕ) (par : PhysicalFeedbackParameters n stage) (K δread tol η b : ℝ), 0 < η → η ≤ osc → 0 < b → η + tol ≤ δread → δread ≤ δ₁ / 2 → δread ≤ ρ₁ →
       let returns := nativeGridFeedbackDepth n stage
       let J := quarticFeedbackBase m₁ returns (0 : Fin 2).castSucc + 3
       (∀ i, NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
         weight (fun _ _ => 1) B spray q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g
         (originalCutoffBody atlas chart i) qFrame met (J + 513) δread K) →
-      ∃ pJ > 0, book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee > 0, book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ pJ > (0 : ℝ), book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee > (0 : ℝ), book.GaussianJets δ₁ 3 J jointFee ∧
       let H := max 1 (tol + Kfast + η)
       let host := max (max anchors.stemBudget (max H H)) 2
       let columnFee := (J.factorial : ℝ) * pJ * (1 + ((J : ℝ) + 1) * host) ^ J
       let readerFee := ‖met.symm.toContinuousLinearMap‖ * ((J.factorial : ℝ) * K * (1 + ((J : ℝ) + 1) * H) ^ J)
       let slow := max columnFee (max readerFee 1)
       1 ≤ slow ∧ ∃ unit : ℝ≥0,
-      ∃ entry > 0, ∀ (starts : «ι» → Model → Local) (request : ℕ → ℝ) (guard : ℝ) (hg : 0 < guard),
+      ∃ entry > (0 : ℝ), ∀ (starts : «ι» → Model → Local) (request : ℕ → ℝ) (guard : ℝ) (hg : 0 < guard),
       (∀ a ∈ rooms.centers, ∀ center : Model, let i := rooms.chart a
         OriginalPolarInitialNormalsAt (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms)
           (hh := hh) (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
@@ -802,19 +802,19 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_positive_stages (charts 
     (firstJet : ∀ i, NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
       weight (fun _ _ => 1) B spray q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g
       (originalCutoffBody atlas chart i) qFrame met 1 ρ₁ K₁)
-    (allOrders : ∀ J : ℕ, ∃ fee > 0, book.WholeHaarPrice δ₁ 3 J fee)
+    (allOrders : ∀ J : ℕ, ∃ fee > (0 : ℝ), book.WholeHaarPrice δ₁ 3 J fee)
     (rate gaussianValue : ℝ) (gaussian : book.GaussianBounds δ₁ 3 rate gaussianValue)
-    (gaussianPrices : ∀ J : ℕ, ∃ fee > 0, book.GaussianJets δ₁ 3 J fee)
+    (gaussianPrices : ∀ J : ℕ, ∃ fee > (0 : ℝ), book.GaussianJets δ₁ 3 J fee)
     (geometry : MixedPriceGeometry atlas) (buy : ∀ i, originalCutoffBody atlas chart i ⊆ interior (geometry.window i))
     (slopePos : 0 < αt) (slopeOne : αt ≤ 1) (ratePos : 0 < rate) :
-    ∃ scalar > 0, ∃ angularCap > 0, ∃ osc > 0, (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) * osc < γ / 2 ∧
-    ∃ Kfast > 0, ∀ (stage m₁ : ℕ) (par : PhysicalFeedbackParameters n stage) (K δread tol η b : ℝ), 0 < η → η ≤ osc → 0 < b → η + tol ≤ δread → δread ≤ δ₁ / 2 → δread ≤ ρ₁ →
+    ∃ scalar > (0 : ℝ), ∃ angularCap > (0 : ℝ), ∃ osc > (0 : ℝ), (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) * osc < γ / 2 ∧
+    ∃ Kfast > (0 : ℝ), ∀ (stage m₁ : ℕ) (par : PhysicalFeedbackParameters n stage) (K δread tol η b : ℝ), 0 < η → η ≤ osc → 0 < b → η + tol ≤ δread → δread ≤ δ₁ / 2 → δread ≤ ρ₁ →
       let returns := nativeGridFeedbackDepth n stage
       let J := quarticFeedbackBase m₁ returns (0 : Fin 2).castSucc + 3
       (∀ i, NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
         weight (fun _ _ => 1) B spray q (fun h x => (fields.2.1 h x).2) (chart i) j₀ g
         (originalCutoffBody atlas chart i) qFrame met (J + 513) δread K) →
-      ∃ pJ > 0, book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee > 0, book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ pJ > (0 : ℝ), book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee > (0 : ℝ), book.GaussianJets δ₁ 3 J jointFee ∧
       let H := max 1 (tol + Kfast + η)
       let host := max (max anchors.stemBudget (max H H)) 2
       let columnFee := (J.factorial : ℝ) * pJ * (1 + ((J : ℝ) + 1) * host) ^ J
@@ -824,11 +824,11 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_positive_stages (charts 
       let bound := max M₀ (max (‖met.symm.toContinuousLinearMap‖ * K₀) 1) + 1
       let joint := (J.factorial : ℝ) * jointFee * (1 + ((J : ℝ) + 1) *
         max (r * max angularCap 1) (max (max anchors.stemBudget (max H H)) 2)) ^ J
-      ∃ tensorPrice ≥ 0,
+      ∃ tensorPrice ≥ (0 : ℝ),
       let fee := physicalSolvedSourcePrices atlas geometry j₀ J count
         (‖integerFeedbackStressRead j₀‖ * tensorPrice) anchors.productMassFee joint rate gaussianValue
         bound (γ / 2) slow scalar ratePos (half_pos hγ)
-      ∃ entry > 0, ∀ (starts : «ι» → Model → Local) (request : ℕ → ℝ) (guard : ℝ) (hg : 0 < guard),
+      ∃ entry > (0 : ℝ), ∀ (starts : «ι» → Model → Local) (request : ℕ → ℝ) (guard : ℝ) (hg : 0 < guard),
       (∀ a ∈ rooms.centers, ∀ center : Model, let i := rooms.chart a
         OriginalPolarInitialNormalsAt (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms)
           (hh := hh) (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)

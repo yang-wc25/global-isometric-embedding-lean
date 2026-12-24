@@ -1,6 +1,9 @@
+import CriticalEmbedding.Feedback.Neon2ReachedAmplitude
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
-import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
+import CriticalEmbedding.Coefficients.NativeElectionInstalledRadialDensity
+import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
+import CriticalEmbedding.Coefficients.NativeElectionSignedHistory
 import CriticalEmbedding.Feedback.RecordedPacketContinuation
 import CriticalEmbedding.Endpoint.ManifoldCases
 
@@ -58,39 +61,6 @@ open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 
 universe u v
-
-/-! ## Section 1: Monotonicity of Amplitude Along Reached States -/
-
-/-- Every state reached from `start` along `finiteExitSystem` has amplitude at most
-`start.amplitude`, because each `PhysicalFiniteStep` raises the amplitude (`∈ (0, 1)`)
-to the exponent `65 / 32 ≥ 1`. -/
-theorem reached_amplitude_le_initial {n : ℕ} {M : Type u} [TopologicalSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    {ι : Type v} [Fintype ι]
-    (A : BufferedScalarAtlas ι n M) (c : ι → E n) (s : {r : ℝ // 0 < r})
-    (hs : (s : ℝ) ≤ 1) (b : ℕ → TransferBlock) (g : Reference.Draft.Metric n M)
-    (Fstar : M → E (criticalDim n)) (σ : ℝ) (β cap : ℕ → ℝ) (ρ : ℝ)
-    (record : ℕ → PhysicalIterationState (n := n) (M := M) →
-      PhysicalIterationState (n := n) (M := M) → Prop)
-    (start : PhysicalIterationState (n := n) (M := M)) :
-    ∀ {r : ℕ} {p : PhysicalIterationState (n := n) (M := M)},
-      (finiteExitSystem A c s hs b g Fstar σ β cap ρ).Reached record start r p →
-      p.amplitude ≤ start.amplitude := by
-  intro r p hreach
-  induction hreach with
-  | initial => exact le_rfl
-  | @step _ p _ _ hop _ ih =>
-    have hstep : _ ≤ p.amplitude := by
-      rw [hop.amplitude]
-      exact (Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by norm_num)).trans
-        (by rw [Real.rpow_one])
-    exact hstep.trans ih
-  | @exit _ p _ _ hop _ _ _ ih =>
-    have hstep : _ ≤ p.amplitude := by
-      rw [hop.amplitude]
-      exact (Real.rpow_le_rpow_of_exponent_ge p.positive p.small.le (by norm_num)).trans
-        (by rw [Real.rpow_one])
-    exact hstep.trans ih
 
 /-! ## Section 2: Unconditional Radial Registered-Budget Installation -/
 
