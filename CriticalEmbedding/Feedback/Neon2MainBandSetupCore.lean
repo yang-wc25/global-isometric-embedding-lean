@@ -346,7 +346,7 @@ theorem room_geoJets_of_normalMeanChart {n : ℕ} {M : Type uM} {L : Type uL}
   have hmLeNj : m_prim ≤ N_j := (Nat.le_add_left _ _).trans hSmLeNj
   refine ⟨hPFJ, hDFJ, ⟨hInclFJ.smooth, hInclFJ.budget.1.of_le (by exact_mod_cast hQdataLeNj),
       weightedJetBound_mono_order_set hQdataLeNj Subset.rfl hInclFJ.budget.2⟩,
-    fun z₀ hz₀ basisZ hCoordBd => ?_, fun z hz basisZ hBasBd H hSymm hPos ξ₀ hHX W Tw x hx => ?_⟩
+    fun z₀ hz₀ basisZ hCoordBd => ?_, ?_⟩
   · have hPclose (y : E n) (hy : y ∈ ball center (8 * (w : ℝ))) :
         ‖metricKernelProjection (registeredStressCoordinateMetric n) (N₁.row y) -
           metricKernelProjection (registeredStressCoordinateMetric n) (N₁.row z₀)‖ * (2 * M_P + 1) ≤ 1 / 2 := by
@@ -367,7 +367,8 @@ theorem room_geoJets_of_normalMeanChart {n : ℕ} {M : Type uM} {L : Type uL}
     have hJ := hDualJet obs hObsW x hx a t'
     exact ⟨hJ.smooth, hJ.budget.1.of_le (by exact_mod_cast hmLeNj),
       weightedJetBound_mono_order_set hmLeNj Subset.rfl hJ.budget.2⟩
-  · have hBase := room_base_sourcePrices_and_shapeSource site o j₀ (registeredStressCoordinateMetric n)
+  · intro z hz basisZ hBasBd H hSymm hPos ξ₀ hHX W Tw x hx
+    have hBase := room_base_sourcePrices_and_shapeSource site o j₀ (registeredStressCoordinateMetric n)
       N₁ hStress (ball center ((7 / 2 : ℝ) * (w : ℝ)))
       (ball center (4 * (w : ℝ))) (ball center (8 * (w : ℝ))) window
       isOpen_ball isOpen_ball (ball_subset_ball (by linarith [w.property]))
