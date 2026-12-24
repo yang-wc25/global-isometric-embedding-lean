@@ -223,7 +223,8 @@ theorem highOrder_room_template_and_gaussian_jets
       1 zero_le_one (fun _ t ht => by simpa only [nativeSamplingUnitBall,
         Metric.mem_closedBall, dist_zero_right] using ht)
     have hCapR : P.samplingRadius ≤ r := menu.radius.le.trans menu.scale_le
-    exact hSame.joint_price hRadEq J₂ d₀ hd₀One K hKP r gaussLam gaussVal _ _ hCapR hGaussBounds
+    exact MaterialHaarRoom.RadialGaussianReadings.joint_price P hSame hRadEq J₂ d₀ hd₀One K hKP
+      r gaussLam gaussVal _ _ hCapR hGaussBounds
       hOldJoint (radial_gaussian_joint_price_before_rooms n J₂ r gaussVal).choose_spec.1
       (radial_gaussian_joint_price_before_rooms n J₂ r gaussVal).choose_spec.2
 
