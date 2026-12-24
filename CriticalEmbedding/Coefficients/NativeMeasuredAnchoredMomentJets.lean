@@ -382,6 +382,33 @@ local notation "fixedSheet" l₁:arg => (anchors.frozen l₁).haarSheet (registr
 local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registry:=book)
 
 
+-- The coordinate transform is the private estimate in NativeAngularMomentLayouts.
+-- Keep both coordinate directions bounded by the same price in this module.
+private theorem anchored_moment_transform_bound {k:ℕ} {arity:Fin k→ℕ} (Host:Type*)
+    [NormedAddCommGroup Host] [NormedSpace ℝ Host]
+    {Angle:Type*} [NormedAddCommGroup Angle] [NormedSpace ℝ Angle]
+    (read:NativeMomentSpace arity→L[ℝ]Angle) (contract:‖read‖≤1) {B:ℝ}
+    (one:1≤B) (coordinate:‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤B) :
+    let e:=nativeMomentEuclidean arity
+    let op:=((read.comp e.symm.toContinuousLinearMap).comp (ContinuousLinearMap.snd ℝ Host _)).prod
+      (ContinuousLinearMap.fst ℝ Host _)
+    max 1 ‖op‖≤B := by
+  intro e op
+  apply max_le one
+  apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans one)
+  intro u
+  change max ‖read (e.symm u.2)‖ ‖u.1‖≤B*‖u‖
+  apply max_le
+  · calc
+      _≤‖read‖*‖e.symm u.2‖:=read.le_opNorm _
+      _≤‖e.symm u.2‖:=by simpa using mul_le_mul_of_nonneg_right contract (norm_nonneg _)
+      _≤‖e.symm.toContinuousLinearMap‖*‖u.2‖:=e.symm.toContinuousLinearMap.le_opNorm _
+      _≤B*‖u‖:=mul_le_mul coordinate (le_max_right _ _) (norm_nonneg _) (zero_le_one.trans one)
+  · change ‖u.1‖ ≤ B * ‖u‖
+    exact (le_max_left ‖u.1‖ ‖u.2‖).trans (by
+      change ‖u‖ ≤ B * ‖u‖
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right one (norm_nonneg u))
+
 private abbrev momentDerivativeNorm {X Y : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (k : ℕ) (fn : X → Y) (x : X) : ℝ := ‖iteratedFDeriv ℝ k fn x‖
@@ -553,9 +580,13 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
       jets := funext actual
   rw [← hJets]
   apply result.trans
+  have hcoord : 0 ≤ coord := zero_le_one.trans one
+  have hhost : 0 ≤ hostFee := zero_le_one.trans (le_max_left 1 _)
   gcongr
-  · exact native_moment_transform_bound _ read contract one backward
-  · exact forward
+  all_goals first
+    | exact forward
+    | exact anchored_moment_transform_bound _ read contract one backward
+    | positivity
 
 open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
 /-- At a fixed grid center the width, density, tuple and angular nodes stay
