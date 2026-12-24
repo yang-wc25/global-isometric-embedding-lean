@@ -54,8 +54,9 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
-set_option synthInstance.maxHeartbeats 120000
+set_option linter.style.haveILetI false
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 240000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -176,7 +177,7 @@ theorem stage_twoBand_room_partitions
       (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
       ((r / 2) * site.amplitude ^ (par.β / 2)) xm :=
       fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-        (by positivity) (by linarith only [h256 xm, d₀.property])
+        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
     (∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R_shrunk xm) true) ∧
     ∃ (E₀ : ReachedGaussianPartition R) (E₁ : ReachedGaussianPartition R_shrunk),
       E₀.width = (fun x => (R x).radius / 2) ∧
@@ -204,7 +205,7 @@ theorem stage_twoBand_room_partitions
   have htPos : 0 < t := by have := w₀.property; linarith only [this, hw₀Def]
   have hTrace₁ : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R_shrunk xm) true :=
     fun xm => originalRadialRoomTrace_shrinkRadius (R := R xm) (r₂ := 32 * (d₀ : ℝ))
-      (by positivity) (by linarith only [h256 xm, d₀.property]) (trace₀ xm)
+      (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property]) (trace₀ xm)
   obtain ⟨E₀, hW₀, hB₀, hCov₀⟩ :=
     exists_reached_gaussian_partition_with_small_cover R (w₀ : ℝ) w₀.property hw₀1
       (fun xm => by rw [hRadR xm, hw₀Def]; ring)
@@ -374,8 +375,8 @@ theorem exists_stage_twoBand_closure_pack
             (arity₁ : ∀ i : ↥E₁.labels, Fin (R₁ i.val).packet.count → ℕ)
             (shape₁ : ∀ i, (R₁ i.val).packet.arity = fun j => arity₁ i j + 1),
             (∀ i j, arity₀ i j ≤ bank.momentArityBound) → (∀ i j, arity₁ i j ≤ bank.momentArityBound) →
-          ∀ (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set (radialMomentBody (arity₀ i)))
-            (U₁ : ∀ i : ↥E₁.labels, Fin slots₁ → Set (radialMomentBody (arity₁ i))),
+          ∀ (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set (Set.Elem (radialMomentBody (arity₀ i))))
+            (U₁ : ∀ i : ↥E₁.labels, Fin slots₁ → Set (Set.Elem (radialMomentBody (arity₁ i)))),
             (∀ i j, IsOpen (U₀ i j) ∧ ENNReal.ofReal (reserve₀ : ℝ) ≤ radialMomentHaar (arity₀ i) (U₀ i j)) →
             (∀ i j, IsOpen (U₁ i j) ∧ ENNReal.ofReal (reserve₁ : ℝ) ≤ radialMomentHaar (arity₁ i) (U₁ i j)) →
           ∀ halo : ℝ, 0 ≤ halo → halo ≤ w₀ →
@@ -432,15 +433,15 @@ theorem exists_stage_twoBand_closure_pack
           let chartRead := fun a k => if a = k then idv else
             if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ inverseBound then coord a k else idv
           let rf := fun a k => if ref a k ∈ (roomOf k).packet.window then
-            fun t : radialMomentBody (arityOf k) => chartRead a k
+            fun t : Set.Elem (radialMomentBody (arityOf k)) => chartRead a k
               (twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) t)
             else fun _ => 0
           let wave := fun t : Bool => if t then h₀ ^ (blockExponent stage + 2 * par.β) else h₀ ^ (blockExponent stage)
-          ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → radialMomentBody (arity₀ v.1))
-            (node₁ : ∀ v : Sites₁, Fin slots₁ → radialMomentBody (arity₁ v.1)),
+          ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
+            (node₁ : ∀ v : Sites₁, Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1))),
             (∀ v j, node₀ v j ∈ U₀ v.1 j) ∧
             (∀ v j, node₁ v j ∈ U₁ v.1 j) ∧
-            let draw : ∀ a : Node, radialMomentBody (arityOf a) := fun a => match a with
+            let draw : ∀ a : Node, Set.Elem (radialMomentBody (arityOf a)) := fun a => match a with
               | .inl a => node₀ ⟨a.1, a.2.1⟩ a.2.2
               | .inr b => node₁ ⟨b.1, b.2.1⟩ b.2.2
             (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) (h₀ ^ par.η)) ∧
@@ -632,7 +633,6 @@ theorem exists_stage_twoBand_closure_pack
             WeightedJetBound ord.J₂_root w (R xm).packet.window ((R xm).packet.templateRaw slots₂) slowFee₂_st ∧
             ∀ K_set ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice ord.J₂_root w K_set jointFee₂_st)) →
         PhysicalQuarticPacketSolve atlas centers eScale hsmallE chosen.block g Fout σ stage par.β state := by
-  classical
   intro sheetsCap ord par
   let q := criticalDim n - n
   let j₀ := registeredMaterialTensor n
@@ -886,7 +886,7 @@ theorem exists_stage_twoBand_closure_pack
       hRadR h256 (fun xm => (hRowGeomAll xm).1) (fun xm => (hRowGeomAll xm).2.1) hObsWin
       hGeom.1 hGeom.2.1 hGeom.2.2.1 hGeom.2.2.2.2.2.1 hGeom.2.2.2.2.2.2.1 hGeom.2.2.2.2.2.2.2.1
   let R₁ := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-    (by positivity) (by linarith only [h256 xm, d₀.property])
+    (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
   -- 6B. Extract per-room angular arities & `RadialMomentStrata`
   obtain ⟨arity₀, shape₀, hArityLe₀, hStrata₀, _⟩ :=
     exists_radial_moment_strata_for_rooms (twoPartitionHalfRadius cbk hradius) bank E₀

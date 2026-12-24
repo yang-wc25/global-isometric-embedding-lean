@@ -19,7 +19,9 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
-set_option maxHeartbeats 400000
+set_option linter.style.haveILetI false
+set_option maxHeartbeats 1600000
+set_option synthInstance.maxHeartbeats 240000
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -372,23 +374,23 @@ theorem elect_twoBand_subBall_rules_and_carriers
       let chartRead := fun a k => if a = k then idv else
         if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ Btrans then coord a k else idv
       let rf := fun a k => if ref a k ∈ (roomOf k).packet.window then
-        fun t : radialMomentBody (arityOf k) => chartRead a k
+        fun t : Set.Elem (radialMomentBody (arityOf k)) => chartRead a k
           (twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) t)
         else fun _ => 0
       let fine : Node → Bool := Sum.elim (fun _ => false) (fun _ => true)
       let waveB := fun t : Bool => if t then site.amplitude ^ (blockExponent stage + 2 * par.β)
         else site.amplitude ^ blockExponent stage
-      ∀ (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set (radialMomentBody (arity₀ i)))
-        (U₁ : ∀ i : ↥E₁.labels, Fin slots₁ → Set (radialMomentBody (arity₁ i))),
+      ∀ (U₀ : ∀ i : ↥E₀.labels, Fin slots₀ → Set (Set.Elem (radialMomentBody (arity₀ i))))
+        (U₁ : ∀ i : ↥E₁.labels, Fin slots₁ → Set (Set.Elem (radialMomentBody (arity₁ i)))),
         (∀ i s, IsOpen (U₀ i s) ∧ ENNReal.ofReal ((c_sub_eff ^ D_max₀ * reserve_strata₀) * site.amplitude ^ (par.β / 4)) ≤
           radialMomentHaar (arity₀ i) (U₀ i s)) →
         (∀ i s, IsOpen (U₁ i s) ∧ ENNReal.ofReal ((c_sub_eff ^ D_max₁ * reserve_strata₁) * site.amplitude ^ (par.β / 4)) ≤
           radialMomentHaar (arity₁ i) (U₁ i s)) →
-        ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → radialMomentBody (arity₀ v.1))
-          (node₁ : ∀ v : Sites₁, Fin slots₁ → radialMomentBody (arity₁ v.1)),
+        ∃ (node₀ : ∀ v : Sites₀, Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
+          (node₁ : ∀ v : Sites₁, Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1))),
           (∀ v s, node₀ v s ∈ U₀ v.1 s) ∧
           (∀ v s, node₁ v s ∈ U₁ v.1 s) ∧
-          let draw : ∀ a : Node, radialMomentBody (arityOf a) := fun a => match a with
+          let draw : ∀ a : Node, Set.Elem (radialMomentBody (arityOf a)) := fun a => match a with
             | .inl a => node₀ ⟨a.1, a.2.1⟩ a.2.2
             | .inr b => node₁ ⟨b.1, b.2.1⟩ b.2.2
           (∀ a, a ∈ zone a → draw a ∉ spectralFailure (ratio a) (site.amplitude ^ par.η)) ∧
@@ -442,7 +444,7 @@ theorem elect_twoBand_subBall_rules_and_carriers
       let chartRead := fun a k => if a = k then idv else
         if ‖(coord a k).symm.toContinuousLinearMap‖ ≤ Btrans then coord a k else idv
       let rf := fun a k => if ref a k ∈ (roomOf k).packet.window then
-        fun t : radialMomentBody (arityOf k) => chartRead a k
+        fun t : Set.Elem (radialMomentBody (arityOf k)) => chartRead a k
           (twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) t)
         else fun _ => 0
       let fine : Node → Bool := Sum.elim (fun _ => false) (fun _ => true)
@@ -454,13 +456,13 @@ theorem elect_twoBand_subBall_rules_and_carriers
         Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
       let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).symm
       let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
-      ∀ (node₀ : ∀ v : Sites₀, Fin slots₀ → radialMomentBody (arity₀ v.1))
+      ∀ (node₀ : ∀ v : Sites₀, Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
         (weight₀ : ∀ v : Sites₀, Fin slots₀ → ℝ)
         (hpos₀ : ∀ v j, 0 < weight₀ v j) (htot₀ : ∀ v, ∑ j, weight₀ v j = 1)
-        (node₁ : ∀ v : Sites₁, Fin slots₁ → radialMomentBody (arity₁ v.1))
+        (node₁ : ∀ v : Sites₁, Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1)))
         (weight₁ : ∀ v : Sites₁, Fin slots₁ → ℝ)
         (hpos₁ : ∀ v j, 0 < weight₁ v j) (htot₁ : ∀ v, ∑ j, weight₁ v j = 1),
-        let draw : ∀ a : Node, radialMomentBody (arityOf a) := fun a => match a with
+        let draw : ∀ a : Node, Set.Elem (radialMomentBody (arityOf a)) := fun a => match a with
           | .inl a => node₀ ⟨a.1, a.2.1⟩ a.2.2
           | .inr b => node₁ ⟨b.1, b.2.1⟩ b.2.2
         (∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
@@ -547,8 +549,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
     let slot₁ := fun v : Fin (Fintype.card lay₁) => ((Fintype.equivFin lay₁).symm v).2.2
     ∃ (t₀ : ∀ i : ↥E₀.labels, radialMomentAmbient (arity₀ i))
       (t₁ : ∀ j : ↥E₁.labels, radialMomentAmbient (arity₁ j))
-      (node₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → radialMomentBody (arity₀ v.1))
-      (node₁ : ∀ v : (Σ j : ↥E₁.labels, E₁.chargedGridIndex R₁ j step₁), Fin slots₁ → radialMomentBody (arity₁ v.1))
+      (node₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), Fin slots₀ → Set.Elem (radialMomentBody (arity₀ v.1)))
+      (node₁ : ∀ v : (Σ j : ↥E₁.labels, E₁.chargedGridIndex R₁ j step₁), Fin slots₁ → Set.Elem (radialMomentBody (arity₁ v.1)))
       (pack₀ : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀), RadialFixedMomentPacket (arity₀ v.1) deg₀ slots₀)
       (pack₁ : ∀ v : (Σ j : ↥E₁.labels, E₁.chargedGridIndex R₁ j step₁), RadialFixedMomentPacket (arity₁ v.1) deg₁ slots₁)
       (pack_def₀ : ∀ i : ↥E₀.labels, RadialFixedMomentPacket (arity₀ i) deg₀ slots₀)
@@ -671,7 +673,6 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (∀ key : Reg,
         KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim φ_both tune_both keyOwner_both keyCenter_both keyScale_both
           stage par ord w₀ floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key) := by
-  classical
   intro hUnif c_sub_min c_gap_min D_max₀ D_max₁ ρ_sub₀ ρ_sub₁ d₀ d₁ lay₀ lay₁
     index₀ index₁ room₀ room₁ pick₀ pick₁ slot₀ slot₁
   have haRadPos : 0 < (r / 2) * site.amplitude ^ (par.β / 2) :=
@@ -700,10 +701,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
   have hSubMinPos : 0 < c_sub_min := hUnif.choose_spec.choose_spec.choose_spec.choose_spec.2.2.1
   have hPackDef₀ (i : ↥E₀.labels) : ∃ pack : RadialFixedMomentPacket (arity₀ i) deg₀ slots₀, True := by
     have hPosM (s : Fin slots₀) : (0 : ℝ≥0∞) < radialMomentHaar (arity₀ i) (U_sub₀ i s) := by
-      have hRpos : 0 < ((c_sub_min / 2) ^ D_max₀ * reserve_strata₀) * site.amplitude ^ (par.β / 4) := by
-        have : 0 < c_sub_min / 2 := half_pos hSubMinPos
-        have : 0 < site.amplitude ^ (par.β / 4) := Real.rpow_pos_of_pos site.positive _
-        positivity
+      have hRpos : 0 < ((c_sub_min / 2) ^ D_max₀ * reserve_strata₀) * site.amplitude ^ (par.β / 4) :=
+        mul_pos (mul_pos (pow_pos (half_pos hSubMinPos) _) hResPos₀) (Real.rpow_pos_of_pos site.positive _)
       exact (ENNReal.ofReal_pos.mpr hRpos).trans_le (hU₀Meas i s).2
     have hNe (s : Fin slots₀) : (U_sub₀ i s).Nonempty := by
       by_contra hEmpty
@@ -716,10 +715,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
     exact ⟨pack, trivial⟩
   have hPackDef₁ (j : ↥E₁.labels) : ∃ pack : RadialFixedMomentPacket (arity₁ j) deg₁ slots₁, True := by
     have hPosM (s : Fin slots₁) : (0 : ℝ≥0∞) < radialMomentHaar (arity₁ j) (U_sub₁ j s) := by
-      have hRpos : 0 < ((c_sub_min / 2) ^ D_max₁ * reserve_strata₁) * site.amplitude ^ (par.β / 4) := by
-        have : 0 < c_sub_min / 2 := half_pos hSubMinPos
-        have : 0 < site.amplitude ^ (par.β / 4) := Real.rpow_pos_of_pos site.positive _
-        positivity
+      have hRpos : 0 < ((c_sub_min / 2) ^ D_max₁ * reserve_strata₁) * site.amplitude ^ (par.β / 4) :=
+        mul_pos (mul_pos (pow_pos (half_pos hSubMinPos) _) hResPos₁) (Real.rpow_pos_of_pos site.positive _)
       exact (ENNReal.ofReal_pos.mpr hRpos).trans_le (hU₁Meas j s).2
     have hNe (s : Fin slots₁) : (U_sub₁ j s).Nonempty := by
       by_contra hEmpty
