@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredQuarticStageWindows
-import CriticalEmbedding.Coefficients.NativeElectionFlightSources
+import CriticalEmbedding.Coefficients.NativeElectionAnchorPrices
 
 /-! Modular slice `NativeElectionInitialDensity` extracted from `NativeSmoothedShapeElection.lean`. -/
 

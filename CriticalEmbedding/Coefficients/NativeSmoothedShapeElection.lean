@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeElectionFlightSources
+import CriticalEmbedding.Coefficients.NativeElectionSignedHistory
 import CriticalEmbedding.Coefficients.NativeElectionRegisteredPairs
 import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
 import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
