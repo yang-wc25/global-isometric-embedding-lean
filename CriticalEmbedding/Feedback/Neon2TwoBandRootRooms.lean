@@ -102,6 +102,18 @@ private local instance nativeMark_haar (k : ℕ) :
 private local instance chartFormDualNorm {n : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S] :
     NormedAddCommGroup (ChartForm (CriticalEmbedding.E n) →L[ℝ] StrongDual ℝ S) :=
   ContinuousLinearMap.toNormedAddCommGroup
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 universe u
 
@@ -282,7 +294,7 @@ theorem twoBand_root_single_room_at_point
     hReaderAtWindow hWholeHaarAt damping hGaussJets₂
   have hWinBallEq : room.packet.window = Metric.ball room.center t := by rw [win, window, center]
   have hRowBounds₂ : PurchasedNormalRowBounds room.normal met J₂ room.packet.window t R_row₂ K_reader := by
-    rw [sameN, win]
+    rw [win, sameN]
     refine ⟨fun z hz => ?_, fun v hv Z hZ => ?_⟩
     · have hNearZ := W.row_near z (equals.symm ▸ hz)
       have hDistZ : ‖N.row z - nominal.1‖ ≤ δ₁ := by
@@ -320,7 +332,7 @@ theorem twoBand_root_single_room_at_point
     intro k hk z hz
     rw [((rawF.eventuallyEq_of_mem (P.openWindow.mem_nhds (sub hz))).iteratedFDeriv (𝕜 := ℝ) k).eq_of_nhds]
     exact old.2 k hk z hz
-  · simpa only [menu.radius] using
+  · simpa only [menu.radius, radialMaterialValueFee] using
       MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds P same win P.radius_pos capR hlamPos.le damping
   · intro Z fit
     have oldZ : Z ⊆ P.window := win ▸ fit
@@ -338,11 +350,11 @@ theorem twoBand_root_single_room_at_point
       refine ⟨y, N, P, hx, stamp, kernel, frames, menu,
         ⟨receipt, rowAndReg.2, convexWindow⟩,
         labels, center, sameN, same, win, layout, ?_, fieldsAt⟩
-      intro deg m₀ price cVal _ paid cOne cf cb insideBody
-      exact same.frozen_angular_jets win sameRadius _ capR hlamPos
+      intro deg m₀ price cVal priceNN paid cOne cf cb insideBody
+      exact same.frozen_angular_jets win sameRadius _ capR priceNN
         ((responses deg m₀ price cVal paid cOne cf cb insideBody).2)
         (radial_gaussian_joint_price_before_rooms n (deg + 1 + m₀) rHalf price).choose_spec.2
-    · rw [sameN, win, ← equals]
+    · rw [win, ← equals, sameN]
       exact rowAndReg.1
 
 /-! ## Section 2: Global Shared Partition & Two-Band Certificate Assembly -/
