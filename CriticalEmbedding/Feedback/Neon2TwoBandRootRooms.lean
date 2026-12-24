@@ -50,6 +50,7 @@ set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
+set_option warn.classDefReducibility false
 
 open Set Function Filter Manifold Bundle Topology MeasureTheory Metric
 open GlobalEmbedding.Paper GlobalEmbedding.Paper.SymmetricSquareNorms GlobalEmbedding.Offline
@@ -66,9 +67,10 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients
 open CriticalEmbedding.Coefficients.DenseRewrittenFunding
-open CriticalEmbedding.Coefficients.Incidence.FundedGraph
+open CriticalEmbedding.Incidence.FundedGraph
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2Stage0GaussianBridge
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 open CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
@@ -86,7 +88,7 @@ private local instance compactAngle : CompactSpace Real.Angle := by
   have : Fact (0 < 2 * Real.pi) := ⟨mul_pos (by norm_num) Real.pi_pos⟩
   change CompactSpace (AddCircle (2 * Real.pi))
   infer_instance
-private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
+private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Fin p → Real.Angle) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (SignedPencils.P04.NativeMarkSource 96 k) := by
   unfold SignedPencils.P04.NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -168,7 +170,7 @@ theorem twoBand_root_single_room_at_point
     (signed : ∀ z, ∀ hz : z ∈ W.domain, (P.menu z (W.subset hz)).Signed)
     {J J₂ : ℕ} {w d₀ : {s : ℝ // 0 < s}} (hShort : (w : ℝ) ≤ 2 * t) (hwOne : (w : ℝ) ≤ 1)
     {slowSt jointSt rowSt invSt R_row₂ K_reader pJ₂ gaussLam gaussVal gaussJetCost₂ scalar unitSt : ℝ}
-    (hλPos : 0 < gaussLam) (hKnn : 0 ≤ K_reader) (hpJnn : 0 ≤ pJ₂) (hGJetNN : 0 ≤ gaussJetCost₂)
+    (hlamPos : 0 < gaussLam) (hKnn : 0 ≤ K_reader) (hpJnn : 0 ≤ pJ₂) (hGJetNN : 0 ≤ gaussJetCost₂)
     (rawPrices : MaterialEstimateWithRows true
       (∀ bslow : {v : ℝ // 0 < v}, (bslow : ℝ) ≤ 2 * t → ∀ Z ⊆ W.domain,
         WeightedJetBound J bslow Z (P.templateRaw (menu.slots bank hx stamp kernel frames)) slowSt)
@@ -329,7 +331,7 @@ theorem twoBand_root_single_room_at_point
     rw [((rawF.eventuallyEq_of_mem (P.openWindow.mem_nhds (sub hz))).iteratedFDeriv (𝕜 := ℝ) k).eq_of_nhds]
     exact old.2 k hk z hz
   · simpa only [menu.radius] using
-      MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds P same win P.radius_pos capR hλPos.le damping
+      MaterialHaarRoom.RadialGaussianReadings.polynomial_bounds P same win P.radius_pos capR hlamPos.le damping
   · intro Z fit
     have oldZ : Z ⊆ P.window := win ▸ fit
     exact MaterialHaarRoom.RadialGaussianReadings.joint_price P same sameRadius J w hwOne Z oldZ
@@ -347,7 +349,7 @@ theorem twoBand_root_single_room_at_point
         ⟨receipt, rowAndReg.2, convexWindow⟩,
         labels, center, sameN, same, win, layout, ?_, fieldsAt⟩
       intro deg m₀ price cVal _ paid cOne cf cb insideBody
-      exact same.frozen_angular_jets win sameRadius _ capR hλPos
+      exact same.frozen_angular_jets win sameRadius _ capR hlamPos
         ((responses deg m₀ price cVal paid cOne cf cb insideBody).2)
         (radial_gaussian_joint_price_before_rooms n (deg + 1 + m₀) rHalf price).choose_spec.2
     · rw [sameN, win, ← equals]
@@ -402,7 +404,7 @@ theorem twoBand_root_assemble_partitions
     {phase : indices → (ℕ ⊕ ℕ) → E n → ℝ} {wave : indices → (ℕ ⊕ ℕ) → ℝ}
     (own : M → indices)
     {J J₂ : ℕ} {t_big M₀_raw γ slowSt jointSt rowSt invSt R_row₂ K_reader slowFee₂ jointFee₂ gaussLam gaussVal scalar unitSt : ℝ}
-    (hλPos : 0 < gaussLam) (hγPos : 0 < γ) (hSlowOne : 1 ≤ slowSt)
+    (hlamPos : 0 < gaussLam) (hγPos : 0 < γ) (hSlowOne : 1 ≤ slowSt)
     (hWideLoss : par.η ≤ blockExponent stage / 640 - par.β)
     (hWideBound : 256 * Real.sqrt (state.amplitude ^ blockExponent stage) <
       ((1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 4)
@@ -414,7 +416,7 @@ theorem twoBand_root_assemble_partitions
     (fee := physicalSolvedSourcePrices atlas geometry j₀ J let_count
       (‖integerFeedbackStressRead j₀‖ * physicalDemandJetFee atlas stage J) bank.productMassFee
       (radialMaterialJointFee n J rHalf gaussVal jointSt) gaussLam
-      (radialMaterialValueFee n rHalf gaussVal) M₀_raw (γ / 2) slowSt scalar hλPos (half_pos hγPos))
+      (radialMaterialValueFee n rHalf gaussVal) M₀_raw (γ / 2) slowSt scalar hlamPos (half_pos hγPos))
     (hPdeAt : state.amplitude ≤ physicalSharedDensityEntry par 32 atlas.radius fee J)
     (site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g Fout
       hsmoothFout μ hμ hμ1 stage par.β par.beta_pos.le par.fine_width state phase wave)
@@ -609,7 +611,7 @@ theorem twoBand_root_assemble_partitions
         state.amplitude state.positive hBaseWidth let_count gaussLam
         (radialMaterialValueFee n rHalf gaussVal) bank.productMassFee
         (radialMaterialJointFee n J rHalf gaussVal jointSt)
-        M₀_raw γ slowSt scalar hλPos bank.productMassFee_one hγPos
+        M₀_raw γ slowSt scalar hlamPos bank.productMassFee_one hγPos
         hSlowOne (fun i => size i.val) (fun i => slotsOf i.val)
         (fun i => number i.val) (fun i => cutAt i.val) (fun i => dampingAt i.val)
         (fun i => (massBounds i.val).1) (fun i => (massBounds i.val).2)
