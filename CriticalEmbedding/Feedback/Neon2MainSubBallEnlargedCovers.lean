@@ -277,9 +277,9 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     (O_cell : L → (Fin n → ℤ) → Set X) (c_cell : L → (Fin n → ℤ) → X) (r_cell : ℝ) (hrCell : 0 ≤ r_cell)
     (Live : L → (Fin n → ℤ) → Prop) :
     let d₀ : Pos := ⟨Real.sqrt (site.amplitude ^ blockExponent stage),
-      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive (blockExponent stage))⟩
     let d₁ : Pos := ⟨Real.sqrt (site.amplitude ^ (blockExponent stage + 2 * par.β)),
-      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
+      Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive (blockExponent stage + 2 * par.β))⟩
     let grid₀ : ↥E₀.labels → Type := fun i => ReachedGaussianPartition.chargedGridIndex (H := H₀) (owner := own₀)
       (law := constRadialLaw H₀) (body := constRadialBody H₀) R₀ E₀ i step₀
     let grid₁ : ↥E₁.labels → Type := fun i => ReachedGaussianPartition.chargedGridIndex (H := H₁) (owner := own₁)
@@ -536,8 +536,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hW2Cell := hW2Inst o idx hLive
     exact transport_twoBand_carriers_on_rim_affine (q := q) site rim j₀ dual basis rates budget J
       src₀ src₁ d₀ d₁ (blockExponent stage) par.β Δ phaseW2 wavesW2
-      (fun a => by simp only [wavesW2, twoPartitionWaveRegister, dif_pos a.isLt])
-      (fun k => by simp only [wavesW2, twoPartitionWaveRegister, dif_pos k.isLt])
+      (fun a => by simp only [wavesW2, twoPartitionWaveRegister, a.isLt, ↓reduceIte])
+      (fun k => by simp only [wavesW2, twoPartitionWaveRegister, k.isLt, ↓reduceIte])
       cover_en₀ cover_en₁ hPrim_en₀
       (fun k => rimAffineOfMat rim (src₀ (idxClamp hPos₀ (Sum.elim id id k))))
       (fun k => rimAffineOfMat rim (src₁ (idxClamp hPos₁ (Sum.elim id id k))))
