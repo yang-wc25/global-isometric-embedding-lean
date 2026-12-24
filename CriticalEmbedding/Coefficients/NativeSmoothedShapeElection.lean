@@ -1,3 +1,5 @@
+import CriticalEmbedding.Coefficients.NativeElectionRegisteredPairs
+import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
 import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
 import CriticalEmbedding.Coefficients.NativeChargedPrimaryReceivers
 import CriticalEmbedding.Coefficients.NativeChargedLatticeLetters

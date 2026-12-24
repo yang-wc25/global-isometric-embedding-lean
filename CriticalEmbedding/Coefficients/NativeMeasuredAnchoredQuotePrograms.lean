@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredTerminalRun
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredWeakQuotes
 
 /-! Modular slice `NativeMeasuredAnchoredQuotePrograms` extracted from `NativeMeasuredSmoothedShape.lean`. -/

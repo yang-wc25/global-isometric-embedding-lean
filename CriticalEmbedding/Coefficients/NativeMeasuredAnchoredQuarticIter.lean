@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredQuotePrograms
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredMomentBounds
 
 /-! Modular slice `NativeMeasuredAnchoredQuarticIter` extracted from `NativeMeasuredSmoothedShape.lean`. -/
