@@ -212,7 +212,7 @@ theorem exists_radial_moment_strata_for_rooms {n : ℕ} {M : Type u}
     OriginalRadialRoomTrace.moment_strata (anchors := bank) (hTrace i.val).to_unregistered
       degree slots reserve velocity (hCount i.val) hStrata
   choose arity hlay hst hvel using each
-  exact ⟨arity, hlay, hst, hvel⟩
+  exact ⟨arity, fun i => funext (hlay i), hst, hvel⟩
 
 /-- **Unconditional Stage-0 Calibrated Gaussian Primary, Mean & Receiver Bridge**.
 
@@ -465,7 +465,7 @@ theorem stage0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u
       stage m order p J sheets slots (J + 513) scalar rates costs dimension exponent
       meanPosition meanVelocity quote.«λ» valueFee hLamPos massNN massNN fees w hBumps site.smallScale
       (fun i => hCount i.val) (fun i => (hRoomsAt i.val).1) (fun i => (hRoomsAt i.val).2.1)
-      (fun i => (hRoomsAt i.val).2.2.1.1) (fun i a => (hRoomsAt i.val).2.2.1.2)
+      (fun i => (hRoomsAt i.val).2.2.1.1) (fun i a => (hRoomsAt i.val).2.2.1.2 a)
       rowCost 2 invFee (2 * epsAt) epsAt hInvNN targetFee primaryFee meanFee hMeanFeeNN
       (fun i a j hj => (hJets j (hj.trans hpLeJ) i).2 a)
   have hActEq := hSelPair.1

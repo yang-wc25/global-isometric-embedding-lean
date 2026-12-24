@@ -451,7 +451,7 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
       meanSourceR meanPosition meanVelocity quote.«λ» valueFee hLamPos massNN massNN fees
       w hBumps site.smallScale (fun i => hCount i.val) (fun i => (hRoomsAt i.val).1)
       (fun i => (hRoomsAt i.val).2.1) (fun i => (hRoomsAt i.val).2.2.1.1)
-      (fun i a => (hRoomsAt i.val).2.2.1.2) (fun i a j hj => (hJets j (hj.trans hpLeJ) i).2 a)
+      (fun i a => (hRoomsAt i.val).2.2.1.2 a) (fun i a j hj => (hJets j (hj.trans hpLeJ) i).2 a)
   have hActEq := hRecPair.1
   have hReceivers := hRecPair.2
   have hAtomCount : ∀ i l, (atoms i l).count ≤ slots := fun _ _ => le_rfl
@@ -540,7 +540,7 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
       stage m order p (J + 513) sheets scalar rates raw w hBumps site.smallScale
       (fun i => hCount i.val) (fun i => (hRoomsAt i.val).1) quote.«λ» valueFee bank.productMassFee
       jointFee hLamPos hMassOne (fun i => (hRoomsAt i.val).2.1) (fun i => (hRoomsAt i.val).2.2.1.1)
-      (fun i a => (hRoomsAt i.val).2.2.1.2) rowCost 2 invFee hInvNN targetFee densityFee meanFee
+      (fun i a => (hRoomsAt i.val).2.2.1.2 a) rowCost 2 invFee hInvNN targetFee densityFee meanFee
       (fun j => abs_nonneg _) hMeanFeeNN (d₀ : ℝ) d₀.property.le
       hd₀LeW hd₀One le_rfl hδLeOne hRawMean0Loss hRows hFrames hInverses hTargets hDensities
       hGaussV hCharge hRawMean0Bought)
@@ -604,7 +604,8 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
           let expected := fun y => (chartTensorField e site.demand.val y - chartTensorField e
             (linearStrain (I := 𝓘(ℝ, E n)) site.σ site.reference
               (E₀.triangleMean R order p scalar d₀).field) y - continuum o y) u vVec
-          have htarget : z ∈ e.target := (interior_subset (hObs o hz)).1
+          have htarget : z ∈ e.target :=
+            (show z ∈ e.target ∩ (e.symm ⁻¹' site.window o) from interior_subset (hObs o hz)).1
           let V := hsecondδ.window ∩ e.target
           have hvo : IsOpen V := hsecondδ.isOpen.inter e.open_target
           have hhere : z ∈ V := ⟨hsecondδ.mem, htarget⟩
@@ -622,7 +623,8 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
             dsimp only [expected, supplied, ContinuousLinearMap.sub_apply]
             exact congrArg (fun b : ℝ => quarticPacketComponent e u vVec site.demand.val y - b - continuum o y u vVec) hval
           refine ⟨⟨V, hvo, hhere, ?_, ?_⟩⟩
-          · exact (hsecondδ.reg.mono inter_subset_left).congr_of_mem (fun _ hy => hsame hy) hhere
+          · exact (hsecondδ.reg.mono (show V ⊆ hsecondδ.window from inter_subset_left)).congr_of_mem
+              (fun _ hy => hsame hy) hhere
           · rw [hsame.iteratedFDerivWithin (𝕜 := ℝ) k hhere]
             exact hsecondδ.restrict_bound hvo hhere)
   -- 7. Arbitrary-order `N : ℕ` native velocity jets on Band 0 (zero `N`-loss in `h`-exponent!).
