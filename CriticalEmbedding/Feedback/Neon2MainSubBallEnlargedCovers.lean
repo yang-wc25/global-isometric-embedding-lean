@@ -462,14 +462,26 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
       rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
   dsimp only at hRaw₀
-  rcases hRaw₀ with ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩
+  let rawCov₀ := hRaw₀.choose
+  have hRaw₀S := hRaw₀.choose_spec
+  let src₀ := hRaw₀S.2.2.choose
+  have hRaw₀SS := hRaw₀S.2.2.choose_spec
+  have layoutRaw₀ := hRaw₀SS.1
+  have smallBody₀ := hRaw₀SS.2.1
+  have rows₀ := hRaw₀SS.2.2
   have hRaw₁ :=
     ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := H₁) (owner := own₁)
       (law := constRadialLaw H₁) (body := constRadialBody H₁) R₁ E₁ 0 0 0 sheets₁ slots₁ 0 par
       (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
       rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
   dsimp only at hRaw₁
-  rcases hRaw₁ with ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩
+  let rawCov₁ := hRaw₁.choose
+  have hRaw₁S := hRaw₁.choose_spec
+  let src₁ := hRaw₁S.2.2.choose
+  have hRaw₁SS := hRaw₁S.2.2.choose_spec
+  have layoutRaw₁ := hRaw₁SS.1
+  have smallBody₁ := hRaw₁SS.2.1
+  have rows₁ := hRaw₁SS.2.2
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
   let phase₁ := twoPartitionWideBand1Phase (Hh := H₁) (owner₁ := own₁)
     (laws := constRadialLaw H₁) (bodies := constRadialBody H₁) R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
@@ -494,7 +506,13 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   dsimp only at hEn₀
-  rcases hEn₀ with ⟨cover_en₀, layout_en₀, hSmall_en₀, hSrc_en₀, hPrim_en₀, hExtra_en₀⟩
+  let cover_en₀ := hEn₀.choose
+  have hEn₀S := hEn₀.choose_spec
+  have layout_en₀ := hEn₀S.1
+  have hSmall_en₀ := hEn₀S.2.1
+  have hSrc_en₀ := hEn₀S.2.2.1
+  have hPrim_en₀ := hEn₀S.2.2.2.1
+  have hExtra_en₀ := hEn₀S.2.2.2.2
   have hEn₁ :=
     enlarge_chargedBufferedCover_for_transport (Hh := H₁) (owner := own₁)
       (laws := constRadialLaw H₁) (bodies := constRadialBody H₁)
@@ -506,7 +524,13 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   dsimp only at hEn₁
-  rcases hEn₁ with ⟨cover_en₁, layout_en₁, hSmall_en₁, hSrc_en₁, hPrim_en₁, hExtra_en₁⟩
+  let cover_en₁ := hEn₁.choose
+  have hEn₁S := hEn₁.choose_spec
+  have layout_en₁ := hEn₁S.1
+  have hSmall_en₁ := hEn₁S.2.1
+  have hSrc_en₁ := hEn₁S.2.2.1
+  have hPrim_en₁ := hEn₁S.2.2.2.1
+  have hExtra_en₁ := hEn₁S.2.2.2.2
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
