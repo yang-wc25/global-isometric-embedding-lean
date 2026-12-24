@@ -17,8 +17,8 @@ jobs:
       - name: Run real Lean 4.35 editor sessions
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          sudo mkdir -p /content/repo
-          sudo chown "$USER" /content/repo
+          sudo mkdir -p /content/repo /content/neon24/lean-jobs
+          sudo chown "$USER" /content/repo /content/neon24/lean-jobs
           lean --version
           python3 -u colab-test/switch.py
           python3 -u colab-test/queue.py
