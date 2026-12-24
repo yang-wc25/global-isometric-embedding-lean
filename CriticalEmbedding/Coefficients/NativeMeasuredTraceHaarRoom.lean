@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredNormalCover
-import CriticalEmbedding.Coefficients.NativeMeasuredFixedHaarColumns
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
 
 /-! Modular slice `NativeMeasuredTraceHaarRoom` extracted from `NativeMeasuredSmoothedShape.lean`. -/
 

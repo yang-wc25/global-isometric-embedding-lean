@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarInventory
 import CriticalEmbedding.Coefficients.NativeElectionSignedHistory
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredQuotePrograms
 import CriticalEmbedding.Coefficients.NativeMeasuredNormalCover

@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredFixedHaarColumns
 import CriticalEmbedding.Coefficients.NativeElectionRegisteredPairs
 import CriticalEmbedding.Coefficients.NativeMeasuredSmoothedShape
 import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
