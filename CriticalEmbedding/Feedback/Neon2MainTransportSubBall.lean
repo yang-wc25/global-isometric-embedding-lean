@@ -218,23 +218,23 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
                 c_U * ‖v‖ ^ 2 ≤ (star (fun l : Fin 2 => v l) ⬝ᵥ G *ᵥ (fun l : Fin 2 => v l)).re) ∧
               Real.sqrt ((G 0 0).re + (G 1 1).re) ≤ M_U)
     (j_r : Fin R.packet.count) :
-    (∀ z ∈ R.packet.window,
+    (∀ z₀ ∈ R.packet.window,
       ∀ θ : nativeRadialBodies
         (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
             (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet j_r) (R.packet.arity j_r),
         let field := R.packet.original j_r
-        let p := (z, field.offset z + R.packet.samplingRadius • θ.val)
-        let pair := nativePhysicalPair R.normal.stress (R.normal.metric z) R.packet.basis
-          (R.normal.row z) (fderiv ℝ R.normal.row z)
+        let p := (z₀, field.offset z₀ + R.packet.samplingRadius • θ.val)
+        let pair := nativePhysicalPair R.normal.stress (R.normal.metric z₀) R.packet.basis
+          (R.normal.row z₀) (fderiv ℝ R.normal.row z₀)
           (field.frequency p) (field.angular.right p) (field.angular.left p)
         let H := field.angular.hessian p
         let U := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
         (∀ i' l' : Fin n, ‖H i' l'‖ ≤ M_H_mat) ∧
         spectralMinus (gramCross U) (gramDet U) < 0 ∧
         M_minus ≤ |spectralMinus (gramCross U) (gramDet U)| ∧
-        R.packet.fieldRatio j_r z θ = spectralPlus (gramCross U) (gramDet U) / |spectralMinus (gramCross U) (gramDet U)| ∧
+        R.packet.fieldRatio j_r z₀ θ = spectralPlus (gramCross U) (gramDet U) / |spectralMinus (gramCross U) (gramDet U)| ∧
         (twoColumnGram U).PosDef ∧
         (∀ v : EuclideanSpace ℂ (Fin 2),
           c_U * ‖v‖ ^ 2 ≤ (star (fun l : Fin 2 => v l) ⬝ᵥ twoColumnGram U *ᵥ (fun l : Fin 2 => v l)).re) ∧
