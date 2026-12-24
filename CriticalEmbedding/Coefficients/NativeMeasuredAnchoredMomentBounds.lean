@@ -377,6 +377,7 @@ local notation "earlyLabel" => anchors.Label i true
 local notation "fixedMark" l₁:arg => (anchors.frozen l₁).haarMark (registry:=book) (N:=N)
 local notation "fixedSheet" l₁:arg => (anchors.frozen l₁).haarSheet (registry:=book)
 local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registry:=book)
+set_option maxHeartbeats 8000000 in
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 include hh rawSmooth in
@@ -521,24 +522,31 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
       nodes «near» par exponent physicalBand
   exact Exists.elim hWin fun ht hN =>
     Exists.elim hN fun N hA =>
-      have aff := hA.1
-      have stress := hA.2.1
-      have metN := hA.2.2.1
-      have val := hA.2.2.2.1
-      have der := hA.2.2.2.2.1
-      have hA5 := hA.2.2.2.2.2.2.2
-      have observed := hA5.1
-      have prices := hA5.2.2.1
-      have rowCost := hA5.2.2.2.1
-      have jetCost := hA5.2.2.2.2.1
-      have frameCost := hA5.2.2.2.2.2.2.2.2.2.1
-      Exists.elim hA5.2.2.2.2.2.2.2.2.2.2 fun P hP =>
-        have window := hP.1
-        have original := hP.2.1
-        have fitGraph := hP.2.2.2.1
-        Exists.elim hP.2.2.2.2 fun menu hMenu =>
-          have receipt := hMenu.1
-          Exists.elim hMenu.2 fun W equals => by
+      hA.elim fun aff h1 =>
+        h1.elim fun stress h2 =>
+          h2.elim fun metN h3 =>
+            h3.elim fun val h4 =>
+              h4.elim fun der h5 =>
+                h5.elim fun _ h6 =>
+                  h6.elim fun _ h7 =>
+                    h7.elim fun observed h8 =>
+                      h8.elim fun _ h9 =>
+                        h9.elim fun prices h10 =>
+                          h10.elim fun rowCost h11 =>
+                            h11.elim fun jetCost h12 =>
+                              h12.elim fun _ h13 =>
+                                h13.elim fun _ h14 =>
+                                  h14.elim fun _ h15 =>
+                                    h15.elim fun _ h16 =>
+                                      h16.elim fun frameCost hExP =>
+                                        Exists.elim hExP fun P hP =>
+                                          hP.elim fun window h17 =>
+                                            h17.elim fun original h18 =>
+                                              h18.elim fun _ h19 =>
+                                                h19.elim fun fitGraph hExMenu =>
+                                                  Exists.elim hExMenu fun menu hMenu =>
+                                                    hMenu.elim fun receipt hExW =>
+                                                      Exists.elim hExW fun W equals => by
               have registered:=menu.reached_common_pair (width:=width) (pulseWidth:=pulseWidth)
                 (names:=names) (rooms:=rooms) (U:=U) (hh:=hh) (place:=place) (seed:=seed) (doors:=doors)
                 (spray:=spray) (q:=q) (seeds:=seeds) (rawSmooth:=rawSmooth) (terminalWidth:=terminalWidth)
@@ -552,7 +560,7 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
                   WeightedJetBound J bslow Z N.frame 2 := by
                 have inside:=obs.trans space
                 have priceK:0≤quote.K:=(ContinuousLinearMap.opNorm_nonneg _).trans
-                  (prices y (Metric.mem_closedBall_self (by positivity))).2.2.1
+                  (prices y (Metric.mem_closedBall_self (mul_nonneg zero_le_two ht.le))).2.2.1
                 have maxR:tol+quote.Kfast+quote.η≤R:=le_max_right _ _
                 have row:WeightedJetBound J bslow Z N.row R:=by
                   refine ⟨rowCost.1.trans maxR,?_⟩
@@ -584,16 +592,25 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
                   W equals metN quote.«λ» quote.gaussianValue quote.gaussian
                 intro z hz j t ht θ d
                 exact bounds z hz j t ⟨ht.1,ht.2.trans (menu.radius.le.trans menu.scale_le)⟩ θ d
-              refine ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
-                (fun z hz=>W.signed_at anchors hx _ _ _ (half_pos quote.margin_pos) z hz),MaterialEstimateWithRows.of_pair keepRows (fun v hv Z obs=>(raw v hv Z obs).1)
-                  ⟨fun z hz=>(prices z (space hz)).2.1,fun v hv Z obs=>(raw v hv Z obs).2⟩,damping,?_,?_⟩
-              · intro v fit smallV Z obs
-                obtain ⟨_,rows,derivative,frames⟩:=raw v fit Z obs
+              have hCoeff : ∀ (bslow:{t:ℝ // 0<t}),(bslow:ℝ)≤2*t → (bslow:ℝ)≤1 → ∀ Z⊆W.domain,
+                  P.JointCoefficientPrice J bslow Z ((J.factorial:ℝ)*quote.jointFee*
+                    (1+((J:ℝ)+1)*max (r*max quote.angularCap 1) (max (max anchors.stemBudget (max R R)) 2))^J) := by
+                intro v fit smallV Z obs
+                have hr := raw v fit Z obs
                 exact menu.common_coefficient_price anchors hx _ _ _ (old,fast) registered positive metN
                   (obs.trans (W.subset.trans P.inDomain)) (fun z hz=>W.row_near z (obs hz)) 3
                   (fun z hz=>W.frame_bound z (obs hz)) v smallV J R R 2 quote.jointFee hjoint.le quote.joint
-                  rows derivative frames quote.angularCap hcap.le (quote.angular i)
-              · intro win slopePos slopeOne fine finePos smallFine phase wave grade site v k equation eqStress inside
+                  hr.2.1 hr.2.2.1 hr.2.2.2 quote.angularCap hcap.le (quote.angular i)
+              have hMean : ∀ (win:MixedPriceGeometry atlas) (slopePos:0<αt) (slopeOne:αt≤1)
+                  (fine:ℝ) (finePos:0≤fine) (smallFine:2*fine≤blockExponent 0/4096)
+                  (phase:«ι»→(ℕ⊕ℕ)→Model→ℝ) (wave:«ι»→(ℕ⊕ℕ)→ℝ),
+                  (blocks.block 0).grade=Checks.outputGrade (blockExponent 0) →
+                  let site:=physicalMixedSite atlas win centers terminalWidth small (blocks.block 0) g Fout
+                    smoothFout αt slopePos slopeOne 0 fine finePos smallFine state phase wave
+                  let v:{t:ℝ // 0<t}:=⟨Real.sqrt (state.amplitude^blockExponent 0),
+                    Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
+                  P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (quote.unit:ℝ) true := by
+                intro win slopePos slopeOne fine finePos smallFine phase wave grade site v k equation eqStress inside
                   angle _ _ _ _ _ angularBody cover family pol reads
                 have buffer:2*(state.width*state.amplitude^(blocks.block 0).ε)≤atlas.radius:=by
                   rw [exp]
@@ -610,6 +627,11 @@ theorem OriginalTerminalTemplates.Anchors.first_material_at_angular_scale_with_r
                   (eqStress.trans stress) Fbar e σ N y P xm hx (terminalMark (chart i) terminalWidth xm)
                   (actualAngularKernel terminalWidth xm:Set (Old xm)) (seeds.basis a) menu (old,fast) 3 W inW
                   v le_rfl (raw v vFit equation.domain inW).1 angle angularBody cover family pol reads
+              exact ⟨ht,N,aff,stress,metN,val,der,P,window,original,fitGraph,menu,receipt,W,observed,equals,
+                (fun z hz=>W.signed_at anchors hx _ _ _ (half_pos quote.margin_pos) z hz),
+                MaterialEstimateWithRows.of_pair keepRows (fun v hv Z obs=>(raw v hv Z obs).1)
+                  ⟨fun z hz=>(prices z (space hz)).2.1,fun v hv Z obs=>(raw v hv Z obs).2⟩,
+                damping,hCoeff,hMean⟩
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
