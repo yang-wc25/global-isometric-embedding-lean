@@ -17,6 +17,7 @@ noncomputable section
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option quotPrecheck false
+set_option linter.style.haveILetI false
 set_option maxHeartbeats 400000
 set_option profiler true
 set_option profiler.threshold 500
@@ -179,11 +180,14 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
   haveI (j : Fin k) : BorelSpace (NativeMarkSource 96 (arity j + 1)) := by
     unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
     infer_instance
-  let μ : Measure (radialMomentAmbient arity) := Measure.pi law
+  haveI (j : Fin k) : SecondCountableTopology (NativeMarkSource 96 (arity j + 1)) := by
+    unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+    infer_instance
+  haveI : (Measure.pi law).IsAddHaarMeasure := inferInstance
   let U_sub : Fin slots → Set (radialMomentBody arity) :=
     fun s => φ '' (U s ∩ {x : radialMomentBody arity | x.val ∈ interior (radialMomentBody arity)})
   have hPush (s : Fin slots) :=
-    convex_subBall_open_and_measure μ hComp hConv hZero ht₀ hρpos hρle (U s) (hU s).1
+    convex_subBall_open_and_measure (Measure.pi law) hComp hConv hZero ht₀ hρpos hρle (U s) (hU s).1
   refine ⟨U_sub, fun s => ⟨(hPush s).1, ?_⟩, fun node hNode => ?_⟩
   · have hEq : radialMomentHaar arity (U_sub s) =
         ENNReal.ofReal (ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity)) * radialMomentHaar arity (U s) :=
