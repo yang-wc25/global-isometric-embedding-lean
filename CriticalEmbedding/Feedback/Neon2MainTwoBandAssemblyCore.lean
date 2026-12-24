@@ -111,10 +111,17 @@ theorem keyCenteredSupport_scale
     (hW : KeyCenteredSupport site keyOwner keyCenter R W) :
     KeyCenteredSupport site keyOwner keyCenter R (scaleMixedWeight W c) := by
   intro a key hkey
-  refine (Set.union_subset_union
-    (closure_mono (fun x hx h0 => hx (by change c • W.weight.realField a x = 0; rw [h0, smul_zero])))
-    (closure_mono (fun x hx h0 => hx (by change c • W.weight.imagField a x = 0; rw [h0, smul_zero])))).trans ?_
-  exact hW a key hkey
+  have hRe : tsupport ((scaleMixedWeight W c).weight.realField a) ⊆ tsupport (W.weight.realField a) := by
+    refine closure_mono fun x hx h0 => ?_
+    apply hx
+    change c • W.weight.realField a x = 0
+    rw [h0, smul_zero]
+  have hIm : tsupport ((scaleMixedWeight W c).weight.imagField a) ⊆ tsupport (W.weight.imagField a) := by
+    refine closure_mono fun x hx h0 => ?_
+    apply hx
+    change c • W.weight.imagField a x = 0
+    rw [h0, smul_zero]
+  exact (Set.union_subset_union hRe hIm).trans (hW a key hkey)
 
 /-- Appending two `MixedPhysicalWeight`s preserves `KeyCenteredSupport`. -/
 theorem keyCenteredSupport_append
