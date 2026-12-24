@@ -1,7 +1,10 @@
 import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
 import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
 import CriticalEmbedding.Feedback.Neon2MainDrivenStages
-import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
+import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
+import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredReadings
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
 
 /-!
 # Radial-Room Trace to `SlotInverseConditioning` & `KeySlotConditioningWitness` Bridge (`Neon2MainSlotConditioningTrace`)
@@ -203,7 +206,6 @@ theorem slotConditioning_of_originalRadialRoomTrace
         (R.packet.original j_r).frequency (c, (R.packet.original j_r).offset c + R.packet.samplingRadius • θ_r.val) ∧
       ‖(P_α.original j_slot).frequency (c, (P_α.original j_slot).offset c + P_α.samplingRadius • t.val)‖ ≤ freq ∧
       ‖(P_α.original j_slot).angular.right (c, (P_α.original j_slot).offset c + P_α.samplingRadius • t.val)‖ ≤ Bβ := by
-  classical
   let book := twoPartitionHalfRadius cbk hr
   let met := registeredStressCoordinateMetric n
   let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
