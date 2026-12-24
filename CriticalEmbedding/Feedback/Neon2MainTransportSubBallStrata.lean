@@ -185,12 +185,15 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
           ∀ s, node s = φ (pack.rule.node s) := by
   intro hComp hConv hZero hMaps φ
   obtain ⟨U, hU, hPack⟩ := hStrata
+  let law : ∀ j : Fin k, Measure (NativeMarkSource 96 (arity j + 1)) :=
+    fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
+  haveI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
+  let μ : Measure (radialMomentAmbient arity) := Measure.pi law
+  haveI : μ.IsAddHaarMeasure := inferInstanceAs (Measure.pi law).IsAddHaarMeasure
   let U_sub : Fin slots → Set (radialMomentBody arity) :=
     fun s => φ '' (U s ∩ {x : radialMomentBody arity | x.val ∈ interior (radialMomentBody arity)})
   have hPush (s : Fin slots) :=
-    convex_subBall_open_and_measure
-      (Measure.pi fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j))))
-      hComp hConv hZero ht₀ hρpos hρle (U s) (hU s).1
+    convex_subBall_open_and_measure μ hComp hConv hZero ht₀ hρpos hρle (U s) (hU s).1
   refine ⟨U_sub, fun s => ⟨(hPush s).1, ?_⟩, fun node hNode => ?_⟩
   · have hEq : radialMomentHaar arity (U_sub s) =
         ENNReal.ofReal (ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity)) * radialMomentHaar arity (U s) :=
