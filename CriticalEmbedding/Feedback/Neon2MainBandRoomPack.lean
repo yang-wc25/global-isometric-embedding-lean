@@ -74,9 +74,16 @@ private abbrev roomPackFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace
 attribute [local instance 2400] roomPackFormNorm roomPackFormSpace
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
-  freeMaterialPacket heldChartSquare referenceNormalFourColumns retainedPlaneExponent
-  codeDimension groupCount siteColorBound outputOrbitShape outputOrbitJet
-  ReferenceOutputRoom.SamplingTemplate.nominatedShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
