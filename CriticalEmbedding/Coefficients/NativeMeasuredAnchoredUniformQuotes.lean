@@ -167,6 +167,7 @@ local notation "physicalHeight" => inventoryHeight «D» height
 local notation "αt" => (A * rt)
 local notation "bCount" => «D».beforePulse
 local notation "ψ" => originalPaidCopyWeight core copies
+local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] Amb)) → ℝ)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Local" => Window (Register n)
   (physicalTerminalLabels (Hdebit ε ratios rp rt strength)) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
@@ -417,7 +418,7 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
     simpa only [←charts i] using atlas.supportCutoff i
   have data (i:«ι») := FiniteGaussianChartRooms.nominal_unit_sampling_fields
     (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight)
     (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
     (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old regular order rawRadius κ jets total geometry
     rawPos hk chart (originalCutoffBody atlas chart)
@@ -435,7 +436,7 @@ theorem OriginalTerminalTemplates.original_anchored_gaussian_prices_uniform_scal
   let target:=min δ₀ (min δu δG)
   obtain ⟨d₁,hd₁,«near»,reader⟩ := FiniteGaussianChartRooms.finite_nominal_mean_reader_jet_window_all
     (b:=basis₀) («D»:=«D») (raw:=raw) (z:=z) (m:=m) (ρ:=ρ) (sf:=sf) (θ:=θ)
-    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (weight:=weight)
+    (d:=d) (ds:=ds) (ε:=ε) (δ:=δ) (C:=C) (code:=code) (seed:=seed) (weight:=weight)
     (Radii:=fun _ _=>1) (baseField:=B) (spray:=spray) (parameter:=q)
     (bounded:=fun h x=>(fields.2.1 h x).2) (j:=j₀) g imm old href regular order rawRadius κ jets total geometry
     rawPos hk chart (originalCutoffBody atlas chart) (fun i=>originalCutoffBody_compact atlas chart i (cut i))

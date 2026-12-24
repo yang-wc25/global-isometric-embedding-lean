@@ -167,6 +167,7 @@ local notation "physicalHeight" => inventoryHeight «D» height
 local notation "αt" => (A * rt)
 local notation "bCount" => «D».beforePulse
 local notation "ψ" => originalPaidCopyWeight core copies
+local notation "Rnormal" => Fin ((2 * n - 1) - n)
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 local notation "Local" => Window (Register n)
   (physicalTerminalLabels (Hdebit ε ratios rp rt strength)) (Fin bCount) (Fin 2) n (criticalDim n) (criticalDim n)
