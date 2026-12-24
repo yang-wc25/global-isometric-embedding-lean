@@ -313,18 +313,18 @@ private theorem haar_gaussian_field_with_pair_at_scale_core
   have reads (z:Model) (hm:N.metric z=met) (shift:NativeMarkSource 96 tile'.d) :
       shader.gaussianParameters z shift=
         jointPhysicalGaussianRaw N.stress met eb birth' tile' (shift,frozen_mean_host N (addr'.mark,addr'.action) z) := by
-    simpa only [one_smul] using
+    simpa only [one_smul] using!
       (jointPhysicalGaussianRaw_at_chart N.stress met eb birth' tile' N z (addr'.mark,addr'.action) 1 shift rfl hm).symm
   have ratios (z:Model) (hm:N.metric z=met) (shift:NativeMarkSource 96 tile'.d) :
       shader.ratioAtShift z shift=addr'.sheetRatioAtShift (j₀:=N.stress) (laws:=laws') (bodies:=bodies') (registry:=registry') (N:=N) z shift := by
     unfold MaterialHaarField.ratioAtShift OriginalTerminalTemplates.Address.sheetRatioAtShift
     dsimp only
-    rw [hm]
+    rw [hm] <;> rfl
   have pairs (z:Model) (hm:N.metric z=met) (shift:NativeMarkSource 96 tile'.d) :
       shader.physicalPairAtShift z shift=addr'.physicalPairAtShift (j₀:=N.stress) (laws:=laws') (bodies:=bodies') (registry:=registry') (N:=N) z shift := by
     unfold MaterialHaarField.physicalPairAtShift OriginalTerminalTemplates.Address.physicalPairAtShift
     dsimp only
-    rw [hm]
+    rw [hm] <;> rfl
   have hsmooth : ContDiffOn ℝ ∞ (fun z=>N.primaryColumn z ν (mark z)) (Metric.ball y rad) := by
     apply (compact_parameter_integral_smoothOn ν W openW O Metric.isOpen_ball
       (fun p => G.unitColumn (site p)) mj ((↑) : Bdy→Z) continuous_subtype_val joint).congr
