@@ -237,8 +237,9 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   intro inverseBound gain hInv hGain
   have hp := hessian inverseBound hInv
   exact book.registered_mixed_sheet_cost_of_inventories haar compact rp spatial
-    hq4.1 hq4.2.2.2.1 hq4.2.2.2.2.1 hq4.2.2.2.2.2 β rowBasis inverseBound gain hGain
-    hp.choose_spec.1
+    hq4.1 hq4.2.2.2.1 hq4.2.2.2.2.1 hq4.2.2.2.2.2
+    (fun i s r c => β ⟨i, s, r, c⟩) (fun i s r c => rowBasis ⟨i, s, r, c⟩)
+    inverseBound gain hGain hp.choose_spec.1
     (fun i₁ i₂ s₁ s₂ r₁ r₂ c₁ c₂ L hL => hp.choose_spec.2 ⟨i₁, s₁, r₁, c₁⟩ ⟨i₂, s₂, r₂, c₂⟩ L hL)
 
 end RegisteredAddressPairs
