@@ -202,9 +202,10 @@ private theorem abstract_family_halfRadius_pullback_slow_jets
   exact ⟨L_hx, L_slow, h1, h0, fun dim hdim i side room k =>
     hAll ⟨⟨dim, Nat.lt_succ_of_le hdim⟩, ⟨i, side, room, k⟩⟩⟩
 
-attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore
+attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 
 /-- Finite `cbk × Fin (dimMax + 1)` aggregation of `Neon2MainCellSlowJets.cell_halfRadius_pullback_slow_jets`. -/
+set_option backward.isDefEq.respectTransparency true in
 theorem cbk_halfRadius_pullback_slow_jets
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -295,6 +296,24 @@ theorem cbk_halfRadius_pullback_slow_jets
             JetBudget Q_quad ⟨1, one_pos⟩ Ω_u Ω_u (fun q => cell.left (pt q) a) L_hx ∧
             ∀ r', 1 ≤ r' → r' ≤ Q_quad → ∀ q ∈ Ω_u, ‖iteratedFDeriv ℝ r' (fun q' => cell.left (pt q') a) q‖ ≤ L_slow * gap) :=
   abstract_family_halfRadius_pullback_slow_jets
+    (m := inv.beforePulse) (h := qFrame) (N := 2 * n - 1)
+    (A := HeldChartMark (E n) (n / 20) × StressCoordinateModel n)
+    (S := StressCoordinateModel n)
+    (f := f) (names := names)
+    (B := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+      (originalCutoffBody atlas chart idx))
+    (mat := fun idx w => (extChartAt 𝓘(ℝ, E n) (chart idx)).symm w.1.1)
+    (j := j₀) (met := registeredStressCoordinateMetric n)
+    (packet := fun idx w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ w.1)
+    (angular := fun idx w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ w.1)
+    (σ := fun _ => Prod.snd)
+    (sg := fun _ side _ => if side then (1 : ℝ) else -1)
+    (r := r)
+    (law := fun idx _ k => (volume : Measure (NativeMarkSource 96 k)))
+    (L_body := nativeSamplingUnitBall)
     cbk.rooms cbk.template hsmoothShape hsmoothJet nativeSamplingUnitBall_compact
     Q_quad dimMax R_row₂ C_ratio hR hC
 
