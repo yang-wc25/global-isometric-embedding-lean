@@ -1,10 +1,11 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredSheetRatios
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarRatio
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredHaarMenu
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredLayouts
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredReadings
 
-/-! Flight rooms and the ordinary ratio estimate for the selected labels. -/
+/-! Flight rooms for the selected labels. -/
 
 noncomputable section
 
@@ -915,123 +916,6 @@ theorem OriginalTerminalTemplates.Anchors.reached_material_haar_room
     rangeχ marked imm rad geom rot hd hflag hsite smooth metricPos stressEq isHaar compact mass
     atN demand force hits «near»
   exact ⟨P,same,signed,⟨menu⟩⟩
-
-open MeasureTheory Endpoint in
-theorem matchingAngularSpace_failure {H:Type*}
-    (body:H→∀ k,Set (NativeMarkSource 96 k)) (law:H→∀k,Measure (NativeMarkSource 96 k))
-    {i₁ i₂:H} {k₁ k₂:ℕ} (sheet:i₁=i₂) (arity:k₁=k₂)
-    (f:NativeMarkSource 96 k₂→ℝ) (τ₀:ℝ) :
-    compactMaterialHaar (body i₁ k₁) (law i₁ k₁)
-      (spectralFailure (fun t:body i₁ k₁=>f (matchingAngularSpace arity t.val)) τ₀)=
-    compactMaterialHaar (body i₂ k₂) (law i₂ k₂)
-      (spectralFailure (fun t:body i₂ k₂=>f t.val) τ₀) := by
-  cases sheet
-  cases arity
-  rfl
-
-/-- All candidate sheets are finite before any spatial site or angular mark is selected. -/
-def OriginalTerminalTemplates.Anchors.ordinaryRatioBudget : ℝ :=
-  1+∑i:«ι»,∑l:anchors.Label i true,|((anchors.frozen l).ordinaryRatioFee book)|
-
-theorem OriginalTerminalTemplates.Anchors.ordinaryRatioBudget_spec :
-    1≤anchors.ordinaryRatioBudget ∧ ∀i,∀l:anchors.Label i true,
-      (anchors.frozen l).ordinaryRatioFee book≤anchors.ordinaryRatioBudget := by
-  classical
-  let fee:=fun (i:«ι»)(l:anchors.Label i true)=>(anchors.frozen l).ordinaryRatioFee book
-  have nonneg(i:«ι»):0≤∑l:anchors.Label i true,|fee i l|:=Finset.sum_nonneg fun _ _=>abs_nonneg _
-  have total:0≤∑i:«ι»,∑l:anchors.Label i true,|fee i l|:=Finset.sum_nonneg fun i _=>nonneg i
-  change 1≤1+_ ∧ _
-  constructor
-  · linarith
-  intro i l
-  have first:=Finset.single_le_sum (f:=fun l:anchors.Label i true=>|fee i l|)
-    (fun _ _=>abs_nonneg _) (Finset.mem_univ l)
-  have second:=Finset.single_le_sum (f:=fun i:«ι»=>∑l:anchors.Label i true,|fee i l|)
-    (fun i _=>nonneg i) (Finset.mem_univ i)
-  change fee i l≤1+∑i:«ι»,∑l:anchors.Label i true,|fee i l|
-  linarith [le_abs_self (fee i l)]
-
-/-- The rate on the actual sheet is calculated before cubature. Its source coordinate
-is exactly the one used to evaluate the Gaussian at this site. -/
-def OriginalTerminalTemplates.Anchors.HaarMenu.ordinaryRatio
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) (z:Model) (θ:bodies i (P.sheet j) (P.arity j)) : ℝ :=
-  let a:=anchors.frozen (menu.index j).val
-  a.ordinaryRatio book N (a.mark,a.action) z P.samplingRadius
-    (menu.sourceAngle anchors hx stamp kernel frames j θ.val)
-
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.fieldRatio_eq
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (j:Fin P.count) (z:Model) (metric:N.metric z=met) :
-    P.fieldRatio j z=menu.ordinaryRatio anchors hx stamp kernel frames j z := by
-  funext t
-  exact read_corresponding_angle (menu.arity_eq j) (menu.ratio_eq j z metric)
-    (matchingAngularSpace_heq (menu.arity_eq j) t.val) P.samplingRadius
-
-open MeasureTheory Endpoint in
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.WindowReceipt.ordinary_ratio_sheet_failure
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    {demand:Model→StrongDual ℝ Vg}
-    (receipt:menu.WindowReceipt anchors hx stamp kernel frames demand)
-    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
-    (z:Model) (hz:z∈P.window)
-    (j:Fin P.count) (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
-    P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)≤
-      ENNReal.ofReal (anchors.ordinaryRatioBudget*ε₀/P.samplingRadius) := by
-  let l:anchors.Label i true:=(menu.index j).val
-  let a:=anchors.frozen l
-  let stem:=(a.mark,a.action)
-  have fit:=((receipt.contains_iff anchors hx stamp kernel frames P.window).mp Subset.rfl).2.2 j hz
-  have works:=((receipt.box j).2.2 z fit).1
-  have measured:=a.ordinary_ratio_failure_of_works book N stem z works P.samplingRadius
-    P.radius_pos (menu.radius.le.trans menu.scale_le) isHaar compact ε₀ nonneg unit
-  let fz:=a.ordinaryRatio book N stem z P.samplingRadius
-  rw [show P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)=
-      compactMaterialHaar (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
-        (laws i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
-        (spectralFailure (fun t=>fz t.val) ε₀) from
-    matchingAngularSpace_failure (bodies i) (laws i) (menu.sheet_eq j) (menu.arity_eq j) fz ε₀]
-  apply measured.2.trans (ENNReal.ofReal_le_ofReal _)
-  exact div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_right (anchors.ordinaryRatioBudget_spec.2 i l) nonneg) P.radius_pos.le
-
-open MeasureTheory Endpoint in
-theorem OriginalTerminalTemplates.Anchors.HaarMenu.ordinary_ratio_sheet_failure
-    {angularScale:ℝ} {P:MaterialHaarRoom (laws i) (bodies i) N y}
-    (menu:anchors.HaarMenu hx stamp kernel frames P angularScale)
-    (nominal:(Vg→L[ℝ]ObsOut)×(Model→L[ℝ]Vg→L[ℝ]ObsOut))
-    (registered:menu.CommonPair anchors hx stamp kernel frames nominal)
-    (isHaar:∀l k,(laws i l k).IsAddHaarMeasure) (compact:∀l k,IsCompact (bodies i l k))
-    (z:Model) (hz:z∈N.domain) (close:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) nominal<δ₁)
-    (j:Fin P.count) (ε₀:ℝ) (nonneg:0≤ε₀) (unit:ε₀≤1) :
-    P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)≤
-      ENNReal.ofReal (anchors.ordinaryRatioBudget*ε₀/P.samplingRadius) := by
-  let l:anchors.Label i true:=(menu.index j).val
-  let a:=anchors.frozen l
-  obtain ⟨obs,member,pair⟩:=registered j
-  let live:=anchors.matched l obs member
-  let stem:=(a.mark,a.action)
-  have move:_root_.Dist.dist stem (live.mark,live.action)<δ₁:=
-    ((anchors.family i true l.1).stem_near l.2 obs member).trans_le (by linarith only [δpos])
-  have fits:_root_.Dist.dist (N.row z,fderiv ℝ N.row z) (live.nominalJetPair book)<δ₁:=by
-    rw [show live.nominalJetPair book=nominal from pair]
-    exact close
-  have whole:_root_.Dist.dist (frozen_mean_jet N stem z) ((live.mark,live.action),live.nominalJetPair book)<r:=
-    (max_lt_iff.mpr ⟨move,fits⟩).trans_le δsmall
-  have measured:=live.ordinary_ratio_failure book N stem z hz whole P.samplingRadius
-    P.radius_pos (menu.radius.le.trans menu.scale_le) isHaar compact ε₀ nonneg unit
-  let fz:=a.ordinaryRatio book N stem z P.samplingRadius
-  rw [show P.sheetLaw j (spectralFailure (menu.ordinaryRatio anchors hx stamp kernel frames j z) ε₀)=
-      compactMaterialHaar (bodies i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
-        (laws i (a.haarSheet (registry:=book)) (a.haarArity (registry:=book)))
-        (spectralFailure (fun t=>fz t.val) ε₀) from
-    matchingAngularSpace_failure (bodies i) (laws i) (menu.sheet_eq j) (menu.arity_eq j) fz ε₀]
-  apply measured.2.trans (ENNReal.ofReal_le_ofReal _)
-  exact div_le_div_of_nonneg_right
-    (mul_le_mul_of_nonneg_right (anchors.ordinaryRatioBudget_spec.2 i l) nonneg) P.radius_pos.le
 
 end FirstAnchoredMenu
 end FundedMeanColumns

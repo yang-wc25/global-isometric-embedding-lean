@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeSpatialSiteRoom
+import CriticalEmbedding.Coefficients.NativePlacedFiniteMaterialTables
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarMenuData
 import CriticalEmbedding.Coefficients.NativeMeasuredHaarTests
 import CriticalEmbedding.Coefficients.NativeMaterialHaarJointPrice
@@ -305,6 +305,8 @@ local notation "seedBank" held:arg u:arg pl:arg =>
 
 
 section FirstReachedDensity
+
+variable {names}
 
 open scoped NNReal
 open Module CriticalEmbedding.SignedPencils.P04 GlobalEmbedding.Upgrade

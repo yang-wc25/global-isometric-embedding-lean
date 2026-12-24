@@ -1,3 +1,4 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredRatioBudget
 import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
 import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership
 import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
