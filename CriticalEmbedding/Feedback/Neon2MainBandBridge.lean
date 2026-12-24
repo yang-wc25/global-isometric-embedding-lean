@@ -40,8 +40,8 @@ set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
-set_option maxHeartbeats 2400000
-set_option synthInstance.maxHeartbeats 240000
+set_option maxHeartbeats 3200000
+set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
@@ -89,6 +89,7 @@ local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+attribute [local irreducible] Fintype.equivFin primaryCutoffBody physicalLatticeSite
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
 
@@ -656,7 +657,8 @@ theorem run_band_transport_with_elected_rules
     have hRimEx :=
       rimAffineOfMat_eqOn_open_of_window rim (src (embIdx idx)) (B := body)
         (by rw [hSrcEq]; exact hBtgt) (by rw [hSrcEq]; exact hBwin)
-    refine Exists.elim hRimEx fun Ω hRimSp => ?_
+    let Ω := hRimEx.choose
+    have hRimSp := hRimEx.choose_spec
     refine ⟨Ω, hRimSp.1, hRimSp.2.1, by rw [← hSrcEq]; exact hRimSp.2.2.1, ?_⟩
     rw [hM.2.2.2.2.2.2.2]
     intro z hz
@@ -690,10 +692,11 @@ theorem run_band_transport_with_elected_rules
       slots rule rule_def node_sub (fun i a m l => hNodePull ⟨i, toGrid i a m⟩ l)
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseWave countRate hOcc hStepRatio hRatio
       B_pos hBpos hBposLe B_mean_hi τ hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
-  refine Exists.elim hExec fun W hE1 =>
-    Exists.elim hE1 fun cover hE2 =>
-      Exists.elim hE2 fun md hE3 =>
-        Exists.elim hE3 fun eW hES => ?_
+  let W := hExec.choose
+  let cover := hExec.choose_spec.choose
+  let md := hExec.choose_spec.choose_spec.choose
+  let eW := hExec.choose_spec.choose_spec.choose_spec.choose
+  have hES := hExec.choose_spec.choose_spec.choose_spec.choose_spec
   let emb : Fin W.weight.count → Fin (Fintype.card lay) := fun u => embIdx (eW u)
   have hEmbInj : Injective emb := hEmbIdxInj.comp eW.injective
   have hMetaPack :=
