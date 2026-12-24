@@ -39,6 +39,18 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 
+private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
+  unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
+  infer_instance
+
+private local instance nativeMark_haar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
+private local instance nativeRadialLaw_volume_haar (k : ℕ) :
+    (nativeRadialLaw (volume : Measure (NativeMarkSource 96 k))).IsAddHaarMeasure :=
+  nativeRadialLaw_haar _
+
 /-- **Uniform Arity-Aggregated Sub-Ball Constants (`exists_uniform_sheet_subBall_constants`)**:
 Instantiates `Neon2FullRadialSubBall.exists_fullRadial_resonanceFree_subBall` at `k = 1` over all
 `d : Fin (arityCap + 1)` and returns ONE Stage-B/C quadruple `(c_sep_min, c_sep_max, c_sub_min, c_gap_min)`
@@ -173,21 +185,12 @@ theorem subBall_pushforward_radialMomentStrata {k deg slots : ℕ} (arity : Fin 
           ∀ s, node s = φ (pack.rule.node s) := by
   intro hComp hConv hZero hMaps φ
   obtain ⟨U, hU, hPack⟩ := hStrata
-  let law : ∀ j : Fin k, Measure (NativeMarkSource 96 (arity j + 1)) :=
-    fun j => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j)))
-  haveI (j : Fin k) := nativeMark_volume_haar (arity j)
-  haveI (j : Fin k) : (law j).IsAddHaarMeasure := nativeRadialLaw_haar _
-  haveI (j : Fin k) : BorelSpace (NativeMarkSource 96 (arity j + 1)) := by
-    unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
-    infer_instance
-  haveI (j : Fin k) : SecondCountableTopology (NativeMarkSource 96 (arity j + 1)) := by
-    unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
-    infer_instance
-  haveI : (Measure.pi law).IsAddHaarMeasure := inferInstance
   let U_sub : Fin slots → Set (radialMomentBody arity) :=
     fun s => φ '' (U s ∩ {x : radialMomentBody arity | x.val ∈ interior (radialMomentBody arity)})
   have hPush (s : Fin slots) :=
-    convex_subBall_open_and_measure (Measure.pi law) hComp hConv hZero ht₀ hρpos hρle (U s) (hU s).1
+    convex_subBall_open_and_measure
+      (Measure.pi fun j : Fin k => nativeRadialLaw (volume : Measure (NativeMarkSource 96 (arity j))))
+      hComp hConv hZero ht₀ hρpos hρle (U s) (hU s).1
   refine ⟨U_sub, fun s => ⟨(hPush s).1, ?_⟩, fun node hNode => ?_⟩
   · have hEq : radialMomentHaar arity (U_sub s) =
         ENNReal.ofReal (ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity)) * radialMomentHaar arity (U s) :=
