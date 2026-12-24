@@ -411,7 +411,8 @@ theorem room_subBall_raw_and_cone
         let v := iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z mv
         change ‖(v a₀).2.1‖ ≤ _
         exact (norm_fst_le (v a₀).2).trans ((norm_snd_le (v a₀)).trans
-          ((norm_le_pi_norm v a₀).trans (ContinuousMultilinearMap.le_opNorm _ mv)))
+          ((norm_le_pi_norm v a₀).trans (ContinuousMultilinearMap.le_opNorm
+            (iteratedFDeriv ℝ k (R.packet.templateRaw slots₂) z) mv)))
       exact (mul_le_mul_of_nonneg_left hComp (pow_nonneg w_big.property.le k)).trans
         (hRawJet.2 k hkN z (hOwin hz))
     -- Combine product components via `opNorm_le_bound`
