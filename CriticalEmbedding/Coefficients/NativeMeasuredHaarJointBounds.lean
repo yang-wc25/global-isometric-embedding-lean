@@ -251,7 +251,7 @@ theorem OriginalTerminalTemplates.whole_haar_floor (hr:0<r)
     max_le (move.trans ((min_le_right _ _).trans (smallB j (Finset.mem_univ j)) )) fits
   exact (common j (Finset.mem_univ j)).trans (bound j a.center p₀ a.selected
     (stem,(row,jet)) distRaw frame upperBound lowerBound r hr le_rfl v tested
-    (if side then 1 else -1) (by simpa only [sub_self,abs_zero] using hr.le))
+    (if side then 1 else -1) (by simpa only [j, sub_self, abs_zero] using hr.le))
 
 
 theorem OriginalTerminalTemplates.joint_haar_floor (hr:0<r)
