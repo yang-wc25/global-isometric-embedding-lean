@@ -148,10 +148,10 @@ theorem room_subBall_transport_pack_of_trace
     (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g_i)
       (spray := spray_i) (fields := fields_i) j₀ basis₀ chart (registeredStressCoordinateMetric n)
       (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (fun idx (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (fun idx (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
@@ -159,21 +159,21 @@ theorem room_subBall_transport_pack_of_trace
     (hsmoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     (hsmoothJet : ∀ i : L, ContinuousOn
       (fun p => nominalPacketDerivative basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i spray_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
         (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
         (originalCutoffBody atlas chart i)))
     {i : L} {site : MixedPhysicalSite Reg L n M} {xm : M} {a_scale : ℝ}
     (R : OriginalSpatialSiteRoom (h := criticalDim n - n) site i j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
           (originalCutoffBody atlas chart i)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
           (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)) a_scale xm)
     (trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true)
@@ -290,7 +290,7 @@ theorem room_subBall_transport_pack_of_trace
       ∀ (u : radialMomentAmbient arity) (hu : u ∈ radialMomentBody arity),
       let hj : arity j_r + 1 = R.packet.arity j_r := (congrFun hShape j_r).symm
       let θ_u : nativeRadialBodies
-          (fun (_ : nominalUnitChartCore basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+          (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart i) j₀ g_i
               (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
           (R.packet.sheet j_r) (R.packet.arity j_r) :=
@@ -900,7 +900,12 @@ theorem room_subBall_transport_pack_of_trace
       have h1 := (hCbkCok (roomOf j_r) (kOf j_r)).1 (zAncOf j_r) (hzAncOf j_r) _ (hTube j_r p.1 (hObigWin hp.1))
         R.packet.samplingRadius ⟨(hRadPos j_r).le, hRadLe j_r⟩ t_c htc (α0Of j_r + LαOf j_r p.2)
         ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩
-      rw [R.tensor_eq]; simpa only [ptOf, ξOf, cellOf, srcOf, hLs] using h1.2.2.2.1
+      have hξ : ξOf j_r p = (α0Of j_r + LαOf j_r p.2) • (srcOf j_r).chart
+          (1, (cellOf j_r).angle ((stemOf j_r, R.normal.row p.1, fderiv ℝ R.normal.row p.1),
+            (cellOf j_r).sectionPoint (stemOf j_r, R.normal.row p.1, fderiv ℝ R.normal.row p.1) +
+              R.packet.samplingRadius • t_c)) := by
+        dsimp only [ξOf, ptOf]; rw [hLs]
+      rw [R.tensor_eq, hξ]; exact h1.2.2.2.1
     have hHXMem_j (p : E n × Ang) (hp : p ∈ O_big ×ˢ Ω_ang) :
         (WithLp.toLp 2 (fun rc : Fin n × Fin n => HOf j_r p rc.1 rc.2), ξOf j_r p) ∈
           compactHessXi n ((n : ℝ) * M_H_mat) c_pd M_ξ := by
@@ -954,7 +959,7 @@ theorem room_subBall_transport_pack_of_trace
             (ξOf j_r p) (bRightOf j_r p) (lLeftOf j_r p)).trans
           (nativePhysicalPair_smul_freq j₀ (registeredStressCoordinateMetric n)
             (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (R.normal.row p.1) (fderiv ℝ R.normal.row p.1)
-            (α0Of j_r + LαOf j_r p.2) ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p)))
+            (α := α0Of j_r + LαOf j_r p.2) ((srcOf j_r).chart (1, (cellOf j_r).angle (ptOf j_r p)))
             (bRightOf j_r p) (lLeftOf j_r p))
         have hGramId : twoColumnGram Z = (α0Of j_r + LαOf j_r p.2) • phaseRowGram basePair.1 basePair.2 :=
           (sqrtWeightedColumns_gram_eq_phaseRowGram (HOf j_r p) pair.1 pair.2
@@ -988,6 +993,7 @@ theorem room_subBall_transport_pack_of_trace
       (fun q hq => by
         obtain ⟨_, _, _, hα, _⟩ := hMatch j_r q.2 (hΩinBody q.2 hq.2)
         exact ⟨hα.1, hα.2.trans (add_le_add le_rfl (hRadLe j_r))⟩)
+    dsimp only at hHX_u_j
     let D_Obig := restrictNormalMeanChartToSiteG site i R.normal O_big opObig hObigDom (closure O_eta) hCompClEta hClEtaBig
     exact room_sheet_homotopy_and_projection (Module.finBasis ℝ (StressCoordinateModel n)) j₀
       (registeredStressCoordinateMetric n) hDimS S_ord Q_ord Q_quad Q_data J_max m_proj N_cut
@@ -1074,7 +1080,7 @@ theorem room_subBall_transport_pack_of_trace
       have hSub : ‖t₁ - t₂‖ ≤ 2 := (norm_sub_le t₁ t₂).trans (by linarith only [ht1N, ht2N])
       exact (mul_le_mul_of_nonneg_left hSub (hRadEq ▸ (hRadPos j_r).le)).trans_eq (by ring)
     have hDist2 : |(1 : ℝ) - (α0Of j_r + LαOf j_r (key θ₂))| ≤ a_scale := by
-      rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hα2.1), hRadEq]
+      rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hα2.1)]
       linarith only [hα2.2, hRadEq]
     exact hLip.trans ((mul_le_mul_of_nonneg_left (add_le_add hDist1 hDist2) hCoscNN).trans_eq (by ring))
   obtain ⟨hRawSm, hRawNormSub, hRawMargSub, hRawJetSub, hRawAnnSub⟩ :=
