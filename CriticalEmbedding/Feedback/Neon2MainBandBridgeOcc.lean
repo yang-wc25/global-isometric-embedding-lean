@@ -1,6 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueOcc
 import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
-import CriticalEmbedding.Feedback.Neon2MainBandCarrierDispatch
 
 /-!
 # Pointwise Occupation Bound Adapter for `Neon2MainBandBridge` (`Neon2MainBandBridgeOcc`)
@@ -12,7 +11,6 @@ unfolds `E₀.radialSiteMomentAtoms` inside `Fintype.equivFin` on the dependent 
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
@@ -43,7 +41,6 @@ universe uM uL
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 section BandBridgeOcc
 
@@ -116,7 +113,7 @@ private theorem bandBridge_occ_abstract
     have hFst : (⟨i₁, Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₁ m₁)⟩ :
         Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i₁ r_step))) =
       ⟨i₁, Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₂ m₂)⟩ :=
-      congrArg Sigma.fst h1
+      (Sigma.mk.inj_iff.mp h1).1
     have hGridEq : Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₁ m₁) =
         Fintype.equivFin (E₀.chargedGridIndex R i₁ r_step) (toGrid i₁ a₂ m₂) :=
       eq_of_heq (Sigma.mk.inj_iff.mp hFst).2
