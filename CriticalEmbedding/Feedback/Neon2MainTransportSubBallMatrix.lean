@@ -327,7 +327,8 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, _⟩ := trace
   subst hnormal
-  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
+  revert j_r
+  refine forall_of_equiv_apply labels fun j_p => ?_
   rcases hReadings j_p with ⟨change, hch_mem, hch_eq⟩
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hScaleLe : P_old.samplingRadius ≤ r / 2 := by rw [menu.radius]; exact menu.scale_le
