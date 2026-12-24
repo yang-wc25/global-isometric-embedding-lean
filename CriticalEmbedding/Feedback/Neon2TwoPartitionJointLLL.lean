@@ -245,7 +245,6 @@ theorem exists_twoPartition_charged_mixed_grid_packets
               gain * h₀ ^ par.detLoss <
                 |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
                   (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (draw k))).det| := by
-  classical
   obtain ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, price⟩ :=
     twoPartition_charged_mixed_test_price rp bank dual basis windows smoothShape spatial
   obtain ⟨sheetMass, massOne, upper⟩ := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap

@@ -459,7 +459,6 @@ theorem twoPartition_charged_mixed_test_price
               ((radialOtherSheetMass (arity a) (sheet a)).toReal *
                 (radialOtherSheetMass (arity b) (sheet b)).toReal) *
                 (fee * h₀ ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
-  classical
   obtain ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, purchase⟩ :=
     twoPartition_registered_material_moment_word_cost rp bank dual basis windows smoothShape spatial
   refine ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, ?_⟩
@@ -817,7 +816,6 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
               ((radialOtherSheetMass (arity a) (sheet a)).toReal *
                 (radialOtherSheetMass (arity b) (sheet b)).toReal) *
                 (fee * h₀ ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
-  classical
   obtain ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, purchase⟩ :=
     twoPartition_registered_material_moment_word_cost_halfRadius rp bank dual basis windows smoothShape spatial
   refine ⟨ε₀, opened, order, dimension, orderPos, dimensionPos, positive, ?_⟩
