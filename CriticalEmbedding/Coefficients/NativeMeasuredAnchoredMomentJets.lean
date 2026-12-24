@@ -472,6 +472,31 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.gaussian_smooth_at
 
 
 
+private theorem native_moment_transform_bound {k:ℕ} {arity:Fin k→ℕ} (Host:Type*)
+    [NormedAddCommGroup Host] [NormedSpace ℝ Host]
+    {Angle:Type*} [NormedAddCommGroup Angle] [NormedSpace ℝ Angle]
+    (read:NativeMomentSpace arity→L[ℝ]Angle) (contract:‖read‖≤1) {B:ℝ}
+    (one:1≤B) (coordinate:‖(nativeMomentEuclidean arity).symm.toContinuousLinearMap‖≤B) :
+    let e:=nativeMomentEuclidean arity
+    let op:=((read.comp e.symm.toContinuousLinearMap).comp (ContinuousLinearMap.snd ℝ Host _)).prod
+      (ContinuousLinearMap.fst ℝ Host _)
+    max 1 ‖op‖≤B := by
+  intro e op
+  apply max_le one
+  apply ContinuousLinearMap.opNorm_le_bound _ (zero_le_one.trans one)
+  intro u
+  change max ‖read (e.symm u.2)‖ ‖u.1‖≤B*‖u‖
+  apply max_le
+  · calc
+      _≤‖read‖*‖e.symm u.2‖:=read.le_opNorm _
+      _≤‖e.symm u.2‖:=by simpa using mul_le_mul_of_nonneg_right contract (norm_nonneg _)
+      _≤‖e.symm.toContinuousLinearMap‖*‖u.2‖:=e.symm.toContinuousLinearMap.le_opNorm _
+      _≤B*‖u‖:=mul_le_mul coordinate (le_max_right _ _) (norm_nonneg _) (zero_le_one.trans one)
+  · change ‖u.1‖ ≤ B * ‖u‖
+    exact (le_max_left ‖u.1‖ ‖u.2‖).trans (by
+      change ‖u‖ ≤ B * ‖u‖
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right one (norm_nonneg u))
+
 open MeasureTheory Endpoint Convergence GlobalEmbedding.Offline in
 /-- Fixed moments compare the actual coefficient germ and its original angular
 integral. The material table is needed through order m; the additional
@@ -548,7 +573,10 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_coefficient_rema
     v.property P.radius_pos.le nonneg (le_max_left 1 _) openU smoothU path N.openDomain hz
     (frozen_mean_host_smooth N stem) all hi
   dsimp only at result
-  simp only [actual] at result
+  have hJets : (fun θ : nativeMomentBody P.arity =>
+      iteratedFDeriv ℝ m (fun u => a.gaussianRaw book (P.samplingRadius • read θ.val, host u)) z) =
+      jets := funext actual
+  rw [← hJets]
   apply result.trans
   gcongr
   · exact native_moment_transform_bound _ read contract one backward
@@ -625,7 +653,13 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
       momentDerivativeNorm b response (a.gaussianRaw book (t • (P.samplingRadius • read θ.val),H),Y)≤profileFee:=by
     have original:=menu.sheet_gaussian_at_shift anchors hx stamp kernel frames j c (congrFun metric c)
       (t*P.samplingRadius) (θ.val j) width
-    rw [smul_smul,←original]
+    rw [smul_smul]
+    change momentDerivativeNorm b response
+      ((anchors.frozen (menu.index j).val).gaussianRaw book
+        ((t * P.samplingRadius) • menu.sourceAngle anchors hx stamp kernel frames j (θ.val j),
+          frozen_mean_host N ((anchors.frozen (menu.index j).val).mark,
+            (anchors.frozen (menu.index j).val).action) c), Y) ≤ profileFee
+    rw [← original]
     exact responsePrice θ _ (mulIn ht) b hb
   have same(θ:nativeMomentBody P.arity):iteratedFDeriv ℝ m
       (fun u:Model=>response (a.gaussianRaw book (P.samplingRadius • read θ.val,H),u)) Y=jets θ:=by
@@ -637,7 +671,12 @@ theorem OriginalTerminalTemplates.Anchors.HaarMenu.fixed_moment_frozen_response
     Y m P.samplingRadius price profileFee coord P.radius_pos.le posFee one forward backward
     op sU path paidRaw paidProfile
   dsimp only at result
-  simpa only [same] using result
+  have hJets : (fun θ : nativeMomentBody P.arity =>
+      iteratedFDeriv ℝ m (fun u : Model =>
+        response (a.gaussianRaw book (P.samplingRadius • read θ.val, H), u)) Y) = jets :=
+    funext same
+  rw [← hJets]
+  exact result
 
 end FirstAnchoredMenu
 end FundedMeanColumns
