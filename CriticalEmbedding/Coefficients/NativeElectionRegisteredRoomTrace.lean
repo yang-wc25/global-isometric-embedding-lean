@@ -16,7 +16,7 @@ noncomputable section
 set_option quotPrecheck false
 set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 2400000
 set_option profiler true
 set_option profiler.threshold 500
 set_option synthInstance.maxHeartbeats 240000
@@ -182,7 +182,7 @@ theorem OriginalTerminalTemplates.registered_room_pair_cost
     let exponent:=min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
     0<exponent ∧ ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
       ∃rowBasis:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
-      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>0,
+      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>(0:ℝ),
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
       let radius:=r*h^par.β
       ∀{site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {i₁ i₂:«ι»} {xm₁ xm₂:M}
@@ -200,7 +200,7 @@ theorem OriginalTerminalTemplates.registered_room_pair_cost
         let raw₁:=frozen_mean_jet R₁.normal (A.frozen.mark,A.frozen.action) z₁
         let raw₂:=frozen_mean_jet R₂.normal (B₂.frozen.mark,B₂.frozen.action) z₂
         let idx:Idx:=⟨i₁,true,A.live.room,A.live.center⟩
-        let rows:=fun l=>rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rowBasis idx l)
+        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rowBasis idx l)
         let α:=fun v:ℝ=>1+radius*(v+1/2)
         ((R₁.packet.sheetLaw j).prod (R₂.packet.sheetLaw k)).real {u |
           let u₁:=nativeRadialSourceSplit _ (A.take u.1).val
@@ -273,7 +273,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
     let exponent:=min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
     0<exponent ∧ ∃β:Idx→Basis (Fin n) ℝ (StrongDual ℝ Model),
       ∃rowBasis:(u:Idx)→Basis (Fin n) ℝ ((templ u).nominatedShape u.2.2.2).ker,
-      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>0,
+      ∀inverseBound gain:ℝ,0≤ inverseBound→0≤gain→∃ fee>(0:ℝ),
       ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
       let radius:=r*h^par.β
       ∀{site:MixedPhysicalSite (ℕ⊕ℕ) «ι» n M} {i₁ i₂:«ι»} {xm₁ xm₂:M}
@@ -297,7 +297,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
         let raw₁:=frozen_mean_jet R₁.normal (A.frozen.mark,A.frozen.action) z₁
         let raw₂:=frozen_mean_jet R₂.normal (B₂.frozen.mark,B₂.frozen.action) z₂
         let idx:Idx:=⟨i₁,true,A.live.room,A.live.center⟩
-        let rows:=fun l=>rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rowBasis idx l)
+        let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape A.live.center) raw₁.2.1 (rowBasis idx l)
         let angle₁:=radialMomentCommonRead R₁.packet.sheet R₁.packet.arity arity₁ shape₁
         let angle₂:=radialMomentCommonRead R₂.packet.sheet R₂.packet.arity arity₂ shape₂
         let f₁:=fun θ:radialMomentBody arity₁=>

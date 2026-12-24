@@ -177,7 +177,7 @@ private theorem pair_ennreal_toReal_bound
     {h₀ r₀ β₀ η₀ C₀ factor₀ c₀ fee₀ : ℝ}
     (hp : 0 < h₀) (hone : h₀ ≤ 1) (hrp : 0 < r₀) (hβ : 0 ≤ β₀) (hη : 0 ≤ η₀)
     (hC : 0 ≤ C₀) (hfac : 0 ≤ factor₀) (hc₁ : c₀ ≤ 1 / (2 * (m₀ : ℝ))) (hc₂ : c₀ ≤ 1 / (4 * (n₀ : ℝ)))
-    {ev m₁ m₂ : ENNReal} (hm₁ : m₁ ≠ ∞) (hm₂ : m₂ ≠ ∞)
+    {ev m₁ m₂ : ENNReal} (hm₁ : m₁ ≠ ⊤) (hm₂ : m₂ ≠ ⊤)
     (hraw : ev ≤ m₁ * (ENNReal.ofReal (((r₀ * h₀ ^ β₀) ^ dim)⁻¹) *
         ENNReal.ofReal (C₀ * (h₀ ^ (η₀ / 2)) ^ ((m₀ : ℝ)⁻¹))) +
       (m₁ * m₂) * ENNReal.ofReal ((r₀ * h₀ ^ β₀)⁻¹ ^ 2 * factor₀ * h₀ ^ (η₀ / (4 * (n₀ : ℝ)))))
@@ -188,9 +188,9 @@ private theorem pair_ennreal_toReal_bound
   have hB : 0 ≤ m₁.toReal * m₂.toReal * factor₀ :=
     mul_nonneg (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg) hfac
   have hfin₁ : m₁ * (ENNReal.ofReal (((r₀ * h₀ ^ β₀) ^ dim)⁻¹) *
-      ENNReal.ofReal (C₀ * (h₀ ^ (η₀ / 2)) ^ ((m₀ : ℝ)⁻¹))) ≠ ∞ :=
+      ENNReal.ofReal (C₀ * (h₀ ^ (η₀ / 2)) ^ ((m₀ : ℝ)⁻¹))) ≠ ⊤ :=
     ENNReal.mul_ne_top hm₁ (ENNReal.mul_ne_top ENNReal.ofReal_ne_top ENNReal.ofReal_ne_top)
-  have hfin₂ : (m₁ * m₂) * ENNReal.ofReal ((r₀ * h₀ ^ β₀)⁻¹ ^ 2 * factor₀ * h₀ ^ (η₀ / (4 * (n₀ : ℝ)))) ≠ ∞ :=
+  have hfin₂ : (m₁ * m₂) * ENNReal.ofReal ((r₀ * h₀ ^ β₀)⁻¹ ^ 2 * factor₀ * h₀ ^ (η₀ / (4 * (n₀ : ℝ)))) ≠ ⊤ :=
     ENNReal.mul_ne_top (ENNReal.mul_ne_top hm₁ hm₂) ENNReal.ofReal_ne_top
   have hred := ENNReal.toReal_mono (ENNReal.add_ne_top.mpr ⟨hfin₁, hfin₂⟩) hraw
   rw [ENNReal.toReal_add hfin₁ hfin₂, ENNReal.toReal_mul, ENNReal.toReal_mul,
@@ -233,7 +233,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
     let Idx:=Σi:«ι»,Σside:Bool,Σroom:book.rooms i side,(book.template i side room).centers
     let templ:=fun u:Idx=>book.template u.1 u.2.1 u.2.2.1
     let exponent:=min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
-    ∃ fee>0,
+    ∃ fee>(0:ℝ),
     ∀(i₁ i₂:«ι») (s₁ s₂:Bool) (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
       (L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),‖L.symm.toContinuousLinearMap‖≤ inverseBound→
     ∀(jet₁ jet₂:RegisteredJet),Surjective jet₁.2.1→Surjective jet₂.2.1→
@@ -242,7 +242,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
     ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
     ∀shift:StrongDual ℝ Model,∀c₁ c₂ ρ₀:ℝ,0<ρ₀→ρ₀≤|c₁|→ρ₀≤|c₂|→
       let idx:Idx:=⟨i₁,s₁,a.room,a.center⟩
-      let rows:=fun l=>rankQKernelGraph ((templ idx).nominatedShape a.center) jet₁.2.1 (rowBasis idx l)
+      let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape a.center) jet₁.2.1 (rowBasis idx l)
       let K:=bodies i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
       let L₂:=bodies i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
       let μ:=laws i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
@@ -308,8 +308,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
     shift c₁ c₂ ρ₀ hρ ha hb idx rows K L₂ μ ν law₁ law₂ radius α
   letI : μ.IsAddHaarMeasure := haar _ _ _
   letI : ν.IsAddHaarMeasure := haar _ _ _
-  have mf : μ K ≠ ∞ := (show IsCompact K from compact _ _ _).measure_lt_top.ne
-  have nf : ν L₂ ≠ ∞ := (show IsCompact L₂ from compact _ _ _).measure_lt_top.ne
+  have mf : μ K ≠ ⊤ := (show IsCompact K from compact _ _ _).measure_lt_top.ne
+  have nf : ν L₂ ≠ ⊤ := (show IsCompact L₂ from compact _ _ _).measure_lt_top.ne
   have pos : 0 < radius := mul_pos rp (Real.rpow_pos_of_pos hp _)
   have small : radius ≤ r := mul_le_of_le_one_right rp.le (Real.rpow_le_one hp.le one par.beta_pos.le)
   have quad := qbound i₂ s₂ b.room b.center
