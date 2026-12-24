@@ -234,8 +234,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost
   have hm : 0 < m := hq4.2.2.2.1
   refine ⟨ε₀, hq4.2.1, m, dᵥ, hm, hq4.2.2.2.2.1, ?_⟩
   intro exponent
-  refine ⟨lt_min (div_pos zero_lt_one (mul_pos two_pos (Nat.cast_pos.mpr hm)))
-    (div_pos zero_lt_one (mul_pos (by norm_num) (Nat.cast_pos.mpr hn))), β, rowBasis, ?_⟩
+  refine ⟨lt_min (div_pos zero_lt_one (mul_pos (by norm_num : (0 : ℝ) < 2) (Nat.cast_pos.mpr hm)))
+    (div_pos zero_lt_one (mul_pos (by norm_num : (0 : ℝ) < 4) (Nat.cast_pos.mpr hn))), β, rowBasis, ?_⟩
   intro inverseBound gain hInv hGain
   have hp := hessian inverseBound hInv
   have hcore := book.registered_mixed_sheet_cost_of_inventories haar compact rp spatial

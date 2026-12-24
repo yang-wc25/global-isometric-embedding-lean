@@ -354,7 +354,7 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
       r⁻¹ ^ 2 * ((μ K).toReal * (ν L₂).toReal * factor) ≤ fee :=
     (add_le_add hterm1 hterm2).trans (by
       show radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor) ≤ 1 + radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
-      exact add_le_add_right (le_add_of_nonneg_left (zero_le_one : (0 : ℝ) ≤ 1)) _)
+      linarith)
   exact pair_ennreal_toReal_bound hm hn dimBound hd hp one rp par.beta_pos.le par.eta_pos.le
     hC.le factorNN (min_le_left _ _) (min_le_right _ _) mf nf raw hmajor
 
