@@ -1,0 +1,64 @@
+{
+  "schema": "colab.lean.build.receipt.v3",
+  "job_id": "gh-actions-51546165693",
+  "timestamp_utc": "2026-12-24T08:41:32Z",
+  "commit_sha": "c75e8d844f9c3c92332c89ebe9b921508bd6f51a",
+  "worker_session": "gh-actions-51546165693",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lake_version": "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)",
+  "host": "GitHub Actions ubuntu-latest (cpus=4 ram=15Gi)",
+  "sync_stats": {
+    "mode": "gh-archive",
+    "written": 319,
+    "removed": 0
+  },
+  "targets": [
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueCore"
+  ],
+  "files": [],
+  "overlays": [],
+  "axioms_queried": [
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue.transport_band0_cluster_image_card_le",
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue.transport_band1_cluster_image_card_le",
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue.transport_stage0_roomPaletteBound",
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue.transport_stage1_roomPaletteBound",
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue.transport_stage2_roomPaletteBound",
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue.transport_nativeGridPalette_band0_card_le",
+    "CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue.transport_nativeGridPalette_band1_card_le"
+  ],
+  "compiled_inputs": {
+    "CriticalEmbedding/Feedback/Neon2MainTwoBandCarrierGlueCore.lean": {
+      "bytes": 53096,
+      "git_blob_sha": "c858202d36a601abe6c4fe6f6892cdeef22571d7"
+    }
+  },
+  "overall_ok": false,
+  "sorry_or_axiom_scan": [],
+  "lake_config_provenance": {
+    "CriticalEmbedding.lean": {
+      "bytes": 128766,
+      "git_blob_sha": "53e8ebfdbb01a9c93f24352891ffb8949cfe0fd8"
+    },
+    "lake-manifest.json": {
+      "bytes": 3531,
+      "git_blob_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    "lakefile.lean": {
+      "bytes": 414,
+      "git_blob_sha": "3135a140822cabd2839143299ded006af84de264"
+    },
+    "lean-toolchain": {
+      "bytes": 25,
+      "git_blob_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  },
+  "total_wall_sec": 449.6,
+  "steps": [
+    {
+      "cmd": "lake build CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlueCore",
+      "exit_code": 1,
+      "duration_sec": 447.17,
+      "output_bytes": 4761294
+    }
+  ]
+}
