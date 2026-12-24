@@ -295,31 +295,27 @@ theorem room_sheet_trace_cell_data
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
   subst hnormal
-  revert j_r
-  refine forall_of_equiv_apply labels fun j_p => ?_
+  obtain ⟨j_p, rfl⟩ := labels.surjective j_r
   intro Out met eb Stem Raw e_ang hj
   let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
   let book := twoPartitionHalfRadius cbk hr
-  let change := (hReadings j_p).choose
-  have hch_mem := (hReadings j_p).choose_spec.1
-  have hch_eq := (hReadings j_p).choose_spec.2
-  have hratio_whole := (hfields j_p).choose_spec.2.2.1
+  rcases hReadings j_p with ⟨change, hch_mem, hch_eq⟩
+  rcases hfields j_p with ⟨_, _, _, hratio_whole, _⟩
   have hBasisP : P_old.basis = eb := menu.basis_eq
   have hBasisR : R.packet.basis = eb := hratio_whole.2.1.trans hBasisP
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hRadPos : 0 < R.packet.samplingRadius := by rw [hRadEq]; exact P_old.radius_pos
   have hRadLe : R.packet.samplingRadius ≤ r / 2 := by rw [hRadEq, menu.radius]; exact menu.scale_le
-  have hreg_win := receipt.2.1
+  rcases receipt.1 with ⟨paid⟩
+  rcases receipt.2.1 j_p with ⟨observer, member, hclose⟩
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
-  let observer := (hreg_win j_p).choose
-  have member := (hreg_win j_p).choose_spec.choose
-  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let live : book.Address i true := bank.matched l_lab observer member
   let T := cbk.template i true fz.room
   let cell := T.cell fz.center
   let src := T.source fz.center.val
   let stem : Stem := (fz.mark, fz.action)
+  have hScalePaid := (hRadEq.symm.trans_le hRadLe).trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1)
   let castCLM : NativeMarkSource 96 (arity (labels j_p) + 1) →L[ℝ] NativeMarkSource 96 (R.packet.arity (labels j_p)) :=
     (castMarkSourceLIE hj).toContinuousLinearEquiv.toContinuousLinearMap
   have hCastEq (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : castCLM v = castMarkSource hj v :=
@@ -496,15 +492,13 @@ theorem room_sheet_trace_cell_data
     let pt₁ := (wx, cell.sectionPoint wx + R.packet.samplingRadius • t₁)
     have hPhysPt : NativePhysicalSampleAt j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
         (src.chart (1, cell.angle pt₁)) (cell.right pt₁) (cell.left pt₁) (cell.hessian pt₁) := by
-      let paid := Classical.choice receipt.1
       have hinto : x ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hxWin)).2 j_p
       have hBox1 := ((paid.box j_p).2.2 x hinto).1
       have hph := hBox1.2.2.2.2.2.2.2.2.2.2.2.1
       have hfib := hBox1.2.2.2.2.2.2.2.2.2.2.2.2.2
       have hpt_g : pt₁ ∈ cell.guard := by
         dsimp only [pt₁]; rw [hRadEq]
-        exact (hfib P_old.samplingRadius P_old.radius_pos
-          (by rw [menu.radius]; exact menu.scale_le.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1))).1 ht1Mem
+        exact (hfib P_old.samplingRadius P_old.radius_pos hScalePaid).1 ht1Mem
       exact (hph pt₁ hpt_g).1
     have hReal := (R.packet.original (labels j_p)).realizes x hxWin θ₁
     rw [hReal, R.normal.complexColumnMark_value]
