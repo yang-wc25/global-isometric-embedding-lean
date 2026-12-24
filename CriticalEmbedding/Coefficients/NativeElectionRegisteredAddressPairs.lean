@@ -67,7 +67,6 @@ open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCa
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
-attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
 
@@ -142,6 +141,8 @@ local notation "Parameter" => (Fin (Module.finrank ℝ (Fin (4 * n) → FourEner
 local notation "Target" => CriticalEmbedding.E (criticalDim n)
 
 section FirstReachedDensity
+
+variable {names}
 
 open scoped NNReal
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.Offline _root_.CriticalEmbedding.Endpoint GaussianPrimary
