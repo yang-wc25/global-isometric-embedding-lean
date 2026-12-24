@@ -329,12 +329,17 @@ theorem radialRoom_transport_matrix_and_lip_of_trace
   subst hnormal
   revert j_r
   refine forall_of_equiv_apply labels fun j_p => ?_
-  rcases hReadings j_p with ⟨change, hch_mem, hch_eq⟩
+  let change := (hReadings j_p).choose
+  have hch_mem := (hReadings j_p).choose_spec.1
+  have hch_eq := (hReadings j_p).choose_spec.2
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hScaleLe : P_old.samplingRadius ≤ r / 2 := by rw [menu.radius]; exact menu.scale_le
   have hScaleHalf : P_old.samplingRadius ∈ Icc (0 : ℝ) (r / 2) := ⟨P_old.radius_pos.le, hScaleLe⟩
-  rcases receipt.1 with ⟨paid⟩
-  rcases receipt.2.1 j_p with ⟨observer, member, hclose⟩
+  let paid := Classical.choice receipt.1
+  have hreg_win := receipt.2.1
+  let observer := (hreg_win j_p).choose
+  have member := (hreg_win j_p).choose_spec.choose
+  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
   let live : book.Address i true := bank.matched l_lab observer member
