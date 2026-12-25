@@ -1,11 +1,13 @@
-import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricingCore
 import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierRates
 import CriticalEmbedding.Feedback.Neon2TwoPartitionVisibility
+import CriticalEmbedding.Feedback.Neon2TwoPartitionPaidJointDrift
 
 noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
 set_option profiler true
@@ -28,12 +30,11 @@ open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Stress CriticalEmbedding.Coefficients.NativeStress
+open CriticalEmbedding.Coefficients (RetainedSite)
 open CriticalEmbedding.Coefficients.FlagStarRows CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SprayComparison
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallEndpoint
 open CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
-open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint.UniformEndpoint
 open CriticalEmbedding.Coefficients.AngularPolynomial
 open CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy
 open CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport
@@ -50,14 +51,25 @@ open CriticalEmbedding.Incidence.ActualCopies
 open CriticalEmbedding.Coefficients.DenseFundedCharacters CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Coefficients.FundedInertia CriticalEmbedding.Coefficients.Continuation
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmonics
-open CriticalEmbedding.Installation.MasterSeparationWindow
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open scoped AtlasParameterInstances
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
 
 universe u v
 
@@ -221,7 +233,17 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
               (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
             a_rad p)
-          (E₀ : ReachedGaussianPartition R₀)
+          (E₀ : ReachedGaussianPartition
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₀)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
             (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
@@ -231,7 +253,17 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
               (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
             a_rad p)
-          (E₁ : ReachedGaussianPartition R₁)
+          (E₁ : ReachedGaussianPartition
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₁)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
           (order₀ p₀ degree₀ slots₀ : ℕ) (C₀ : ℝ)
           (order₁ p₁ degree₁ slots₁ : ℕ) (C₁ : ℝ)
@@ -386,7 +418,6 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
                       (m.support ⊆ pal₀ →
                         Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
-  classical
   intro T Btrans C_hit
   have hC_hit : 0 ≤ C_hit := le_trans (by positivity) (le_max_left _ _)
   obtain ⟨A, hA, P₀, hP, carrierFromPaid⟩ := twoPartition_grid_carrier_from_paid_rows
@@ -430,7 +461,9 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     have h2 : 0 < rowFee := zero_lt_one.trans_le hRowFee
     have h3 : 0 < (Cdet : ℝ) := Cdet.property
     dsimp only [gain]; positivity
-  refine ⟨A, hA, P₀, hP, gain, hGainPos, min (min eSpan eRow) eTrans,
+  refine ⟨A, hA, P₀, hP, gain, hGainPos, ?_⟩
+  intro _ _ _
+  refine ⟨min (min eSpan eRow) eTrans,
     lt_min (lt_min hESpanPos hERowPos) hETransPos,
     ((min_le_left _ _).trans (min_le_left _ _)).trans hESpanOne, ?_⟩
   intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
@@ -451,7 +484,11 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
   have hRhitNN : 0 ≤ R_hit := mul_nonneg hC_hit (Real.rpow_nonneg state.positive.le _)
   have hHaloNN : 0 ≤ halo := mul_nonneg hSpanValNN (Real.rpow_nonneg state.positive.le _)
   have hHaloRatioNN : 0 ≤ halo / (w₀ : ℝ) := div_nonneg hHaloNN w₀.property.le
-  have hVis := twoPartition_visible_radial_cell_words_of_covers R₀ E₀ R₁ E₁
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+    weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
+  have hVis := twoPartition_visible_radial_cell_words_of_covers (H₀ := HCore) (H₁ := HCore)
+    (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
     order₀ p₀ degree₀ slots₀ C₀ order₁ p₁ degree₁ slots₁ C₁
     par step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁
     small arity₀ shape₀ arity₁ shape₁ Ac δc driftFee tol C_cell_0 C_cell_1
@@ -583,7 +620,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     | inl a₀ =>
       have hce : (src₀ (ticket₀ a₀)).center = centers (.inl a₀) := by
         simpa only [Equiv.symm_apply_apply] using (srcInfo₀ (ticket₀ a₀)).1
-      have hLat := twoPartition_left_enlarged_lattice_letter_at R₀ E₀ phase waves
+      have hLat := twoPartition_left_enlarged_lattice_letter_at (Hh := HCore) (owner₀ := own₀)
+        (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₀ E₀ phase waves
         cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
         w₀ bumps₀ wide₀ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
         (ticket₀ a₀) hHitAnchor occupied seen center hCtrIn
@@ -614,7 +652,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     | inr a₁ =>
       have hce : (src₁ (ticket₁ a₁)).center = centers (.inr a₁) := by
         simpa only [Equiv.symm_apply_apply] using (srcInfo₁ (ticket₁ a₁)).1
-      have hLat := twoPartition_right_lattice_letter_at R₁ E₁ phase waves
+      have hLat := twoPartition_right_lattice_letter_at (Hh := HCore) (owner₁ := own₁)
+        (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₁ E₁ phase waves
         cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
         w₀ w₁ hwLe bumps₁ coarseWin₁ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
         (ticket₁ a₁) hHitAnchor occupied seen center hCtrIn
@@ -715,7 +754,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         have hr : room₀ (ticket₀ u₀) = u₀.1 := by simp [room₀, ticket₀, lay₀]
         have hce : (src₀ (ticket₀ u₀)).center = centers (.inl u₀) := by
           simpa only [Equiv.symm_apply_apply] using (srcInfo₀ (ticket₀ u₀)).1
-        have hLat := twoPartition_left_enlarged_lattice_letter_at R₀ E₀ phase waves
+        have hLat := twoPartition_left_enlarged_lattice_letter_at (Hh := HCore) (owner₀ := own₀)
+          (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₀ E₀ phase waves
           cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
           w₀ bumps₀ wide₀ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
           (ticket₀ u₀) (hHitNode (.inl u₀) hu) occupied seen center hCtrIn
@@ -747,7 +787,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         have hr : room₁ (ticket₁ u₁) = u₁.1 := by simp [room₁, ticket₁, lay₁]
         have hce : (src₁ (ticket₁ u₁)).center = centers (.inr u₁) := by
           simpa only [Equiv.symm_apply_apply] using (srcInfo₁ (ticket₁ u₁)).1
-        have hLat := twoPartition_right_lattice_letter_at R₁ E₁ phase waves
+        have hLat := twoPartition_right_lattice_letter_at (Hh := HCore) (owner₁ := own₁)
+          (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₁ E₁ phase waves
           cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
           w₀ w₁ hwLe bumps₁ coarseWin₁ δc Ac hAc hCmp carried origins d₀ o idx R_hit hCollar hMesh
           (ticket₁ u₁) (hHitNode (.inr u₁) hu) occupied seen center hCtrIn
@@ -1039,29 +1080,6 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
   have hDetPowLe1 : state.amplitude ^ par.detLoss ≤ 1 :=
     Real.rpow_le_one state.positive.le state.small.le
       (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
-  have hDriftLe1 : driftFee * (halo / (w₀ : ℝ)) ≤ 1 :=
-    hSmallDrift.trans (mul_le_one₀ (min_le_left _ _) (Real.rpow_nonneg state.positive.le _) hDetPowLe1)
-  have hDriftLeDelta : driftFee * (halo / (w₀ : ℝ)) ≤ Δ := by
-    have hTolDelta : tol ≤ 1 / (Cdet : ℝ) := (min_le_right _ _).trans (min_le_left _ _)
-    calc
-      driftFee * (halo / (w₀ : ℝ)) ≤ tol * state.amplitude ^ par.detLoss := hSmallDrift
-      _ ≤ (1 / (Cdet : ℝ)) * state.amplitude ^ par.detLoss :=
-        mul_le_mul_of_nonneg_right hTolDelta (Real.rpow_nonneg state.positive.le _)
-      _ = Δ := by dsimp only [Δ]; ring
-  have hDriftLeFracDelta : driftFee * (halo / (w₀ : ℝ)) ≤ frac * Δ := by
-    have hTolFrac : tol ≤ frac / (Cdet : ℝ) := (min_le_right _ _).trans (min_le_right _ _)
-    calc
-      driftFee * (halo / (w₀ : ℝ)) ≤ tol * state.amplitude ^ par.detLoss := hSmallDrift
-      _ ≤ (frac / (Cdet : ℝ)) * state.amplitude ^ par.detLoss :=
-        mul_le_mul_of_nonneg_right hTolFrac (Real.rpow_nonneg state.positive.le _)
-      _ = frac * Δ := by dsimp only [Δ]; ring
-  have hCoeffPartLe : 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) ≤ driftFee * (halo / (w₀ : ℝ)) := by
-    have hle : 4 * (freqFee * Btrans + value * Btrans ^ 3) ≤ driftFee := by
-      dsimp only [driftFee]; nlinarith only [hKrow, hRrow]
-    calc
-      4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)))
-          = (4 * (freqFee * Btrans + value * Btrans ^ 3)) * (halo / (w₀ : ℝ)) := by ring
-      _ ≤ driftFee * (halo / (w₀ : ℝ)) := mul_le_mul_of_nonneg_right hle hHaloRatioNN
   have hTge1 : 1 ≤ T := (atlas.integerPacketTransitionCost_spec windows.window windows.closed windows.inside J).1
   let legA : ℝ := Ac * (((n : ℝ) + 1) * (d₀ : ℝ) + R_hit)
   have hLegANN : 0 ≤ legA := mul_nonneg hAcNN (add_nonneg (mul_nonneg (by positivity) d₀.property.le) hRhitNN)
@@ -1078,28 +1096,29 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     have p := Real.rpow_le_one state.positive.le state.small.le
       (show 0 ≤ blockExponent stage / 2 - blockExponent stage / 640 by linarith only [blockExponent_pos stage])
     linarith only [p]
-  have hHaloLeRatio : halo ≤ halo / (w₀ : ℝ) :=
-    (le_div_iff₀ w₀.property).mpr (mul_le_of_le_one_right hHaloNN hW0Le1)
+  have hJointPaid := twoPartition_paid_joint_drift (legA + cutA) (Krow * Rrow)
+    (freqFee * Btrans + value * Btrans ^ 3) (w₀ : ℝ) halo
+    (state.amplitude ^ par.detLoss) (Cdet : ℝ) frac
+    (mul_nonneg hKrow hRrow) w₀.property hW0Le1 hHaloNN hLegCutLeHalo
+    (Real.rpow_nonneg state.positive.le _) hDetPowLe1
+    (by simpa only [driftFee, tol] using hSmallDrift)
+  have hMotionNN : 0 ≤ (Krow * Rrow) * (legA + cutA) := by
+    have hCutANN : 0 ≤ cutA := by cases a <;> dsimp only [cutA] <;> positivity
+    exact mul_nonneg (mul_nonneg hKrow hRrow) (add_nonneg hLegANN hCutANN)
+  have hCoeffNN : 0 ≤ 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) :=
+    mul_nonneg (by norm_num)
+      (mul_nonneg (add_nonneg (mul_nonneg hFreqFee hBtransNN)
+        (mul_nonneg hVal (pow_nonneg hBtransNN 3))) hHaloRatioNN)
+  have hClosePayOne : 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) ≤ 1 :=
+    (le_add_of_nonneg_left hMotionNN).trans hJointPaid.1
+  have hClosePayFrac : 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) ≤ frac * Δ :=
+    (le_add_of_nonneg_left hMotionNN).trans hJointPaid.2.2
   have hMotionLeDelta : Krow * (Rrow * (legA + cutA)) ≤ Δ := by
-    have h1 : Krow * (Rrow * (legA + cutA)) ≤ Krow * Rrow * (halo / (w₀ : ℝ)) := by
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_left (hLegCutLeHalo.trans hHaloLeRatio) (mul_nonneg hKrow hRrow)
-    have h2 : Krow * Rrow * (halo / (w₀ : ℝ)) ≤ driftFee * (halo / (w₀ : ℝ)) := by
-      apply mul_le_mul_of_nonneg_right _ hHaloRatioNN
-      dsimp only [driftFee]
-      have hpos1 : 0 ≤ 4 * (freqFee * Btrans + value * Btrans ^ 3) + 1 := by positivity
-      linarith only [hpos1]
-    exact h1.trans (h2.trans hDriftLeDelta)
+    rw [← mul_assoc]
+    exact (le_add_of_nonneg_right hCoeffNN).trans hJointPaid.2.1
   have hMotionLe1 : Krow * (Rrow * (legA + cutA)) ≤ 1 := by
-    have h1 : Krow * (Rrow * (legA + cutA)) ≤ Krow * Rrow * (halo / (w₀ : ℝ)) := by
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_left (hLegCutLeHalo.trans hHaloLeRatio) (mul_nonneg hKrow hRrow)
-    have h2 : Krow * Rrow * (halo / (w₀ : ℝ)) ≤ driftFee * (halo / (w₀ : ℝ)) := by
-      apply mul_le_mul_of_nonneg_right _ hHaloRatioNN
-      dsimp only [driftFee]
-      have hpos1 : 0 ≤ 4 * (freqFee * Btrans + value * Btrans ^ 3) + 1 := by positivity
-      linarith only [hpos1]
-    exact h1.trans (h2.trans hDriftLe1)
+    rw [← mul_assoc]
+    exact (le_add_of_nonneg_right hCoeffNN).trans hJointPaid.1
   have hRefAA : ref a a = centers a := by
     dsimp only [ref]
     have hTgtA : centers a ∈ (site.chart (owner a)).target := by
@@ -1158,9 +1177,9 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)))
         hWavePos hFastestNode hMassNode hDriftTermNN (fun k hk => (hPairDrift k hk).1)
     have hCloseFrac : ‖nomUse - ξ_pulled‖ ≤ frac * Δ :=
-      hNomSubPulled.trans (hCoeffPartLe.trans hDriftLeFracDelta)
+      hNomSubPulled.trans hClosePayFrac
     have hCloseOne : ‖nomUse - ξ_pulled‖ ≤ 1 :=
-      hNomSubPulled.trans (hCoeffPartLe.trans hDriftLe1)
+      hNomSubPulled.trans hClosePayOne
     have hNomNorm : ‖nomUse‖ ≤ (4 : ℝ) * (value * T) := hNomNormOf xUse hFastestWord
     have hPulledCap : ‖ξ_pulled‖ ≤ (4 : ℝ) * ((value + 1) * T) := by
       have htri : ‖ξ_pulled‖ ≤ ‖nomUse‖ + ‖nomUse - ξ_pulled‖ := by
@@ -1190,7 +1209,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         _ = 4 * (value * Btrans) + 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by ring
         _ ≤ capDet := by
           dsimp only [capDet]
-          linarith only [hCoeffPartLe, hDriftLe1]
+          linarith only [hClosePayOne]
     have hDonorDet : rowFee * (chartFee * (2 * Δ) + Krow * (Rrow * (legA + cutA)) + ‖ξ_tested - ξ_tested‖) ≤
         |(materialGridCenterMatrix j₀ dual basis (N_anc.row (centers a))
           (twoPartitionActualKernelCoords
@@ -1234,7 +1253,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
           (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1))
         gridBasis ξ_tested ξ_tested hTestedCap hTestedCap Δ hDonorDet
     have hPaid := carrierFromPaid c s small blocks g₁ F regular μ low hμ one state source std exp hAmpRow
-      ph wv own₀ own₁ _ _ _ _ _ _ _ _ R₀ E₀ R₁ E₁ U₀ P₀ src₀
+      ph wv own₀ own₁ HCore HCore (constRadialLaw HCore) (constRadialBody HCore) a_rad
+      (constRadialLaw HCore) (constRadialBody HCore) a_rad R₀ E₀ R₁ E₁ U₀ P₀ src₀
       (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ src₁
       (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ w₀ w₁ width₀ hwLe
       bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other later cover₀ layout₀ (fun _ => rfl)

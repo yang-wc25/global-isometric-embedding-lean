@@ -1,6 +1,5 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredRatioBudget
 import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
-import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricingCore
 
 noncomputable section
 
@@ -29,12 +28,11 @@ open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Stress CriticalEmbedding.Coefficients.NativeStress
+open CriticalEmbedding.Coefficients (RetainedSite)
 open CriticalEmbedding.Coefficients.FlagStarRows CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SprayComparison
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallEndpoint
 open CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
-open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint.UniformEndpoint
 open CriticalEmbedding.Coefficients.AngularPolynomial
 open CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy
 open CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport
@@ -51,13 +49,24 @@ open CriticalEmbedding.Incidence.ActualCopies
 open CriticalEmbedding.Coefficients.DenseFundedCharacters CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Coefficients.FundedInertia CriticalEmbedding.Coefficients.Continuation
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmonics
-open CriticalEmbedding.Installation.MasterSeparationWindow
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
 open scoped AtlasParameterInstances
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
+
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
 
 universe u v
 
@@ -251,13 +260,22 @@ theorem exists_twoPartition_charged_mixed_grid_packets
               gain * h₀ ^ par.detLoss <
                 |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
                   (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (draw k))).det| := by
-  classical
-  obtain ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, price⟩ :=
+  have hpurch :=
     twoPartition_charged_mixed_test_price rp bank dual basis windows smoothShape spatial
-  obtain ⟨sheetMass, massOne, upper⟩ := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
-  refine ⟨ε₀, thinPos, order, dimension, orderPos, dimPos, positive, ?_⟩
+  apply Exists.elim hpurch; intro ε₀ hp1
+  apply Exists.elim hp1.2; intro order hp2
+  apply Exists.elim hp2; intro dimension hp3
+  have hp4 := hp3.2.2
+  apply Exists.elim (finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap); intro sheetMass hmass
+  have massOne := hmass.1
+  have upper := hmass.2
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
+  intro exponent
+  refine ⟨hp4.1, ?_⟩
   intro inverseBound gain boundOne gainNN
-  obtain ⟨fee, feePos, mixedPrice⟩ := price inverseBound gain boundOne gainNN
+  apply Exists.elim (hp4.2 inverseBound gain boundOne gainNN); intro fee hpr
+  have feePos := hpr.1
+  have mixedPrice := hpr.2
   let single : ℝ≥0 := (sheetMass * (bank.ordinaryRatioBudget / (r / 2))).toNNReal
   let pair : ℝ≥0 := ((sheetMass * sheetMass) * fee).toNNReal
   refine ⟨single, pair, ?_⟩
@@ -290,10 +308,25 @@ theorem exists_twoPartition_charged_mixed_grid_packets
   let first := fun e : QuarticStratumTest Node => match e.1 with
     | none => e.2 0
     | some s => if ok : (some s, e.2) ∈ registeredClusterTests zone then (original s e.2 ok).choose else e.2 0
-  let stress := fun (e : QuarticStratumTest Node) (j : Fin n) =>
-    if ok : ref (first e) (first e) ∈ (roomOf (first e)).packet.window then
-      ((twoPartitionActualKernelCoords (roomOf (first e)).packet (ref (first e) (first e)) ok).symm (basis j) : S)
+  -- The tested anchor and its kernel frame are selected once.  Keep index transport
+  -- outside the dependent kernel coordinates, and reuse it after drawing the packets.
+  have first_tested (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node)
+      (ok : (some sg, letters) ∈ registeredClusterTests zone) :
+      first (some sg, letters) = (original sg letters ok).choose := by
+    simp only [first, dif_pos ok]
+  let roomStress := fun (a : Node) (j : Fin n) =>
+    if ok : ref a a ∈ (roomOf a).packet.window then
+      ((twoPartitionActualKernelCoords (roomOf a).packet (ref a a) ok).symm (basis j) : S)
     else 0
+  let stress := fun (e : QuarticStratumTest Node) => roomStress (first e)
+  have stress_of_first (e : QuarticStratumTest Node) (a : Node) (ha : first e = a)
+      (visible : ref a a ∈ (roomOf a).packet.window) :
+      stress e = fun j =>
+        ((twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible).symm (basis j) : S) := by
+    change roomStress (first e) = _
+    rw [ha]
+    funext j
+    simp only [roomStress, dif_pos visible]
   let fastest := fun _ : QuarticStratumTest Node => wave true
   have measures (e : QuarticStratumTest Node) (k : Node) : Measurable (rf (first e) k) := by
     by_cases vis : ref (first e) k ∈ (roomOf k).packet.window
@@ -333,12 +366,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     let a := (original sg letters ok).choose
     have ha := (original sg letters ok).choose_spec
     obtain ⟨b, hb, diff, visible, _, costed⟩ := ha.2
-    have fixed : first e = a := by
-      show (if ok' : (some sg, letters) ∈ registeredClusterTests zone then
-        (original sg letters ok').choose else letters 0) = a
-      split_ifs with h'
-      · rfl
-      · exact absurd ok h'
+    have fixed : first e = a := first_tested sg letters ok
     refine ⟨a, ha.1, b, hb, diff, ?_⟩
     intro shift
     have sold := costed shift
@@ -348,12 +376,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     have less := mul_le_mul aCap bCap ENNReal.toReal_nonneg (zero_le_one.trans massOne)
     trans ((radialOtherSheetMass (arityOf a) (ticket a)).toReal *
       (radialOtherSheetMass (arityOf b) (ticket b)).toReal) * (fee * pow₂)
-    · have hStress : stress e = fun j =>
-          ((twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible).symm (basis j) : S) := by
-        funext j
-        dsimp only [stress]
-        rw [fixed]
-        simp only [visible, ↓reduceDIte]
+    · have hStress := stress_of_first e a fixed visible
       simpa only [coeff, fastest, e, hStress, fixed, Prod.fst, Prod.snd] using sold
     · rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right less feePos.le).trans
@@ -429,17 +452,9 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     refine ⟨a, ha.1, visible, ?_⟩
     intro frame
     rw [materialGridCenterMatrix_registered]
-    have fixed : first (some sg, letters) = a := by
-      show (if ok' : (some sg, letters) ∈ registeredClusterTests zone then
-        (original sg letters ok').choose else letters 0) = a
-      split_ifs with h'
-      · rfl
-      · exact absurd tested h'
-    have hStress : stress (some sg, letters) = fun j => (frame.symm (basis j) : S) := by
-      funext j
-      dsimp only [stress]
-      rw [fixed]
-      simp only [visible, ↓reduceDIte, frame]
+    have fixed : first (some sg, letters) = a := first_tested sg letters tested
+    have hStress : stress (some sg, letters) = fun j => (frame.symm (basis j) : S) :=
+      stress_of_first (some sg, letters) a fixed visible
     let drawMatch : ∀ k : Node, ΘMatch k := fun k => match k with
       | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
       | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
