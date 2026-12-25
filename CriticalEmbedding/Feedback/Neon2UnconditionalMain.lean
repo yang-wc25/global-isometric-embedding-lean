@@ -36,8 +36,11 @@ Calls `Neon2TwoBandRootEntrance.prescribedMetricTarget_of_twoBand_radial_step`:
 noncomputable section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 

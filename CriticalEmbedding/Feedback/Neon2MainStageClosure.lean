@@ -54,10 +54,12 @@ with **ZERO circularity**, **ZERO `sorry`**, and **ZERO added premises**:
 noncomputable section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 8192
 set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
