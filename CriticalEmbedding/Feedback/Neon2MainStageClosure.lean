@@ -745,9 +745,11 @@ theorem exists_stage_twoBand_closure_pack
     rw [hw₀T]; exact hWidthFit.1
   have hd₀Fit : (d₀ : ℝ) ≤ state.width * state.amplitude ^ (chosen.block stage).ε :=
     hGeom.2.2.1.trans hw₀Fit
-  have hG0Bds := stage_firstArray_G_bounds hsmallE hsmoothFout hμ hμ1 hα hFirst ph0 wv0
+  have hG0Bds := stage_firstArray_G_bounds (win := geometry) (par := par)
+    hsmallE hsmoothFout hμ hμ1 hα hFirst ph0 wv0
     (m := ord.J₂_root) (by omega) w₀ hGeom.1 hw₀Fit
-  have hG1Bds := stage_firstArray_G_bounds hsmallE hsmoothFout hμ hμ1 hα hFirst ph0 wv0
+  have hG1Bds := stage_firstArray_G_bounds (win := geometry) (par := par)
+    hsmallE hsmoothFout hμ hμ1 hα hFirst ph0 wv0
     (m := ord.J₂_root) (by omega) d₀ hGeom.2.1 hd₀Fit
   have hRowJetAll (xm : M) :
       WeightedJetBound ord.J₂_root w_big (closedBall (R xm).center (w_big : ℝ)) (R xm).normal.row R_row₂_st ∧
