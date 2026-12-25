@@ -94,6 +94,23 @@ private theorem mvt_dist_le_of_weightedJet1 {V : Type*} [NormedAddCommGroup V] [
   exact hMvt.trans (mul_le_mul_of_nonneg_left (le_of_lt (by simpa only [mem_ball, dist_eq_norm] using hz))
     (div_nonneg hJet.1 w_big.property.le))
 
+-- Abstract the target arity before equality elimination. The room's arity
+-- is a projection, so eliminating its specialized equality would attempt
+-- to replace a non-variable occurrence throughout a dependent context.
+private lemma roomCast_mem_radialBodies {Host : Type*} {s : Host} {d l : ℕ}
+    (h : d + 1 = l) {u : NativeMarkSource 96 (d + 1)}
+    (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall d)) :
+    castMarkSource h u ∈
+      nativeRadialBodies (fun (_ : Host) k => nativeSamplingUnitBall k) s l := by
+  cases h
+  exact hu
+
+private lemma roomCast_dist {d l : ℕ} (h : d + 1 = l)
+    (u v : NativeMarkSource 96 (d + 1)) :
+    dist (castMarkSource h u) (castMarkSource h v) = dist u v := by
+  cases h
+  rfl
+
 /-- **Per-Room Resonance-Free Sub-Ball Center & Open Sub-Ball Strata**:
 Given uniform `cbk` ratio/transport bounds and Stage-B/C sub-ball constants `(c_sep_min, c_sep_max,
 c_sub_min, c_gap_min)`, constructs for ANY room `R` with `OriginalRadialRoomTrace`:
@@ -305,8 +322,7 @@ theorem room_resonanceFree_subBall_and_openStrata
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet j) (R.packet.arity j) := by
     dsimp only [castJ]
-    generalize hje : (congrFun hShape j).symm = hj
-    cases hj; exact hu
+    exact roomCast_mem_radialBodies (congrFun hShape j).symm hu
   have hRatioEq (j : Fin R.packet.count) (z' : E n) (hz' : z' ∈ R.packet.window)
       (u : NativeMarkSource 96 (arity j + 1))
       (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall (arity j))) :
@@ -345,7 +361,8 @@ theorem room_resonanceFree_subBall_and_openStrata
       simpa only [smul_zero, add_zero] using hConv
     rw [hRatioEq j z' (hBallWin hz') θ' hθ', hRatioEq j R.center (hBallWin (mem_ball_self htRoom)) θ₀ hθ₀In]
     have hDistEq : dist (castJ j θ') (castJ j θ₀) = dist θ' θ₀ := by
-      dsimp only [castJ]; generalize hje : (congrFun hShape j).symm = hj; cases hj; rfl
+      dsimp only [castJ]
+      exact roomCast_dist (congrFun hShape j).symm θ' θ₀
     have hL := (hMat j).2 z' (hBallWin hz') R.center (hBallWin (mem_ball_self htRoom))
       ⟨castJ j θ', hθOf j θ' hθ'⟩ ⟨castJ j θ₀, hθOf j θ₀ hθ₀In⟩
     have hM1 := mvt_dist_le_of_weightedJet1 hRowSm hRowJet1 hz' htRoom
