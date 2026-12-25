@@ -127,6 +127,9 @@ theorem exists_unconditional_radial_registered_installation {n : ℕ}
               (bodies := fun _ _ k => SignedPencils.P04.nativeSamplingUnitBall k)
               (hh := hh) (seed := seed) (spray := live) (q := p)
               (rawSmooth := rawSmooth) (core := K) (copies := copies)
+              (g := g) (g₀ := g₀) (h₇ := h₇) (height := height) (s := s)
+              (dist := dist) (cb := cb) (db := db) (lim := lim) (χ := χ)
+              (weight := weight) (weak := weak) (fields := fields)
               (atlas := atlas) (names := inventoryMeasuredRowNames «D») radius := by
   classical
   intro h₇
@@ -239,7 +242,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
           {p : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
           {radius tolerance : ℝ} (_hradius : 0 < radius) (_htol : 0 < tolerance) (_hfit : tolerance ≤ radius)
           (book : OriginalTerminalTemplates (names := inventoryMeasuredRowNames «D»)
-            (atlas := atlas) (g := g) (spray := live) (fields := fields)
+            (atlas := atlas) (g := g) (spray := live) (q := p) (fields := fields)
             j₀ basis₀ (fun i : indices => (i : M)) met eb
             (fun _ _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
             (fun _ _ k => SignedPencils.P04.nativeSamplingUnitBall k) radius)
@@ -310,9 +313,15 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                 (∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
                   let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g Fout
                     hsmoothFout μ hμ hμ1 stage par.β par.beta_pos.le par.fine_width state phase wave
+                  let H₀ : indices → Type _ := fun o =>
+                    nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+                      B' p (fun a x => (fields.2.1 a x).2) (o : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
+                  let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
+                    fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
+                  let bodies₀ : ∀ o, H₀ o → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k) :=
+                    fun _ => nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k)
                   ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
-                    (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-                    (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
+                    (laws₀ (own xm)) (bodies₀ (own xm))
                     (radius * state.amplitude ^ par.β) xm,
                   ∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
                     E₀.PhysicalBumps R (t / 128) ∧
@@ -368,7 +377,11 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
     fixedEndpoint (criticalHeightReadout n h₇) (half_pos margins.1) (half_pos margins.2.1)
   -- 2. Ask the caller for `(shapeOrder, comparison, velocity)` and fix `guard := min reserve radiusG`.
   obtain ⟨shapeOrder, comparison, velocity, hAfterBlocks⟩ :=
-    hsolve hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit
+    hsolve hn g (height := height) (hh := hh) (s := s) (g₀ := g₀)
+      (cb := cb) (db := db) (lim := lim) (refF := refF)
+      (seed := seed) (Kcore := Kcore) (copies := copies) (χ := χ)
+      (rawSmooth := rawSmooth) (p := p)
+      hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit
       book bank htolLe hsampledPrices hphys hγ hscalar geometry hcover hcap₂ hcap₂One hsmooth₂
   obtain ⟨L, α, radiusG, hL, hα, hradiusG, _hradiusG1, _hradiusGcap, hselect⟩ := hserve shapeOrder
   let guard : ℝ := min reserve radiusG
@@ -384,7 +397,8 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
     hAfterEarly parAt degrees
   -- 4. Ask the caller for `(K, epsAt, costs, charges, upperBound, request, centers)`.
   obtain ⟨K, hK, epsAt, heps, costs, charges, upperBound, hupper, request, hreq, centers, hSolveFail⟩ :=
-    hAfterPar hstrata hangInv
+    hAfterPar (slots := slots) (reserveSlot := reserveSlot) (velocitySlot := velocitySlot)
+      (coord := coord) (angular := angular) hstrata hangInv
   obtain ⟨taylorEntry, _, _, _, _, _, _, Λ, _, geometricEntry, _, _, _, _,
     mc, mcPos, _, _, _, hRespond⟩ :=
     hAfterAng K (epsAt 0) hK (heps 0) costs charges upperBound hupper
@@ -470,10 +484,16 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
           installedHeight.1 (maxA / 2 * totalRatio τ tSched) μpos μone stage
           par.β par.beta_pos.le par.fine_width state phase wave
         let own := fun xm : M => rooms.chart (slot xm)
+        let H₀ : indices → Type _ := fun o =>
+          nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+            B' p (fun a x => (fields.2.1 a x).2) (o : M) (registeredMaterialTensor n) g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
+        let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
+          fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
+        let bodies₀ : ∀ o, H₀ o → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k) :=
+          fun _ => nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k)
         ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm)
           (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
-          (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
+          (laws₀ (own xm)) (bodies₀ (own xm))
           (radius * state.amplitude ^ par.β) xm,
         ∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
           E₀.PhysicalBumps R (t / 128) ∧
@@ -509,7 +529,10 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
         blockExponent stage / 2 - blockExponent stage / 640 := by ring
     have hraw := hAtReached stage state hStd hAmpInit hAmpCap hLowLt.le phase wave
     simpa only [hexpEq, MaterialEstimateWithRows] using hraw
-  exact hNotSolve (hSolveFail installedHeight.1 hHeightAndClosed.2 hHeightAndClosed.1 hellipFout
+  exact hNotSolve (hSolveFail (rowCost := rowCost) (inverseCost := inverseCost)
+    (slow := slow) (jointCost := jointCost) (own := fun xm => rooms.chart (slot xm))
+    (stage := stage) (state := state)
+    installedHeight.1 hHeightAndClosed.2 hHeightAndClosed.1 hellipFout
     hsmallE μpos μone hinitPos hcapsPos hcapsLe hStd hAmpInit hAmpCap hLowLt
     hChargeAndPrimary.1 hChargeAndPrimary.2.1 hChargeAndPrimary.2.2 hGeomRooms)
 
