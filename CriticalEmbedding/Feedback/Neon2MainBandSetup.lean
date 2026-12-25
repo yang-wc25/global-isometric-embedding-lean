@@ -91,6 +91,24 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 /-! ## Section 1: Pure Stage-A Compact Cutoff `χ` & Scaled Room Bump `η_room` -/
 /-! ## Section 3: Generic Pre-State Single-Band Transport Pack & Post-State Executor -/
 
+abbrev bsW (isBand1 : Bool) (h : ℝ) (hpos : 0 < h) (e : ℝ) : Pos :=
+  if isBand1
+  then ⟨Real.sqrt (h ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hpos e)⟩
+  else ⟨33 * h ^ (e / 2 - e / 640) / 128, by have := Real.rpow_pos_of_pos hpos (e / 2 - e / 640); positivity⟩
+
+abbrev bsD (isBand1 : Bool) (h : ℝ) (hpos : 0 < h) (e β : ℝ) : Pos :=
+  if isBand1
+  then ⟨Real.sqrt (h ^ (e + 2 * β)), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hpos _)⟩
+  else ⟨Real.sqrt (h ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hpos e)⟩
+
+abbrev bsStep (isBand1 : Bool) (h : ℝ) (hpos : 0 < h) (e β : ℝ) : Pos :=
+  ⟨(bsD isBand1 h hpos e β : ℝ) * h ^ β,
+    mul_pos (bsD isBand1 h hpos e β).property (Real.rpow_pos_of_pos hpos β)⟩
+
+abbrev bsWbig (h : ℝ) (hpos : 0 < h) (e : ℝ) : Pos :=
+  ⟨2 * ((1 + 32 : ℝ) * h ^ (e / 2 - e / 512)),
+    by have := Real.rpow_pos_of_pos hpos (e / 2 - e / 512); positivity⟩
+
 section SingleBandPack
 
 universe uM uL
@@ -268,51 +286,44 @@ theorem exists_singleBand_transport_pack
         let h := site.amplitude
         let t : ℝ := (1 + 32 : ℝ) * h ^ (e / 2 - e / 640)
         let t_big : ℝ := (1 + 32 : ℝ) * h ^ (e / 2 - e / 512)
-        let w : Pos := if isBand1
-          then ⟨Real.sqrt (h ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive e)⟩
-          else ⟨33 * h ^ (e / 2 - e / 640) / 128, by have := Real.rpow_pos_of_pos site.positive (e / 2 - e / 640); positivity⟩
-        let d : Pos := if isBand1
-          then ⟨Real.sqrt (h ^ (e + 2 * β)), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-          else ⟨Real.sqrt (h ^ e), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive e)⟩
-        let r_step : Pos := ⟨(d : ℝ) * h ^ β, mul_pos d.property (Real.rpow_pos_of_pos site.positive β)⟩
-        let w_big : Pos := ⟨2 * t_big, by dsimp only [t_big]; have := Real.rpow_pos_of_pos site.positive (e / 2 - e / 512); positivity⟩
         let ρ_sub : ℝ := (c_sub_min / 2) * h ^ (β / (4 * ((D_max : ℝ) + 1)))
         let gap : ℝ := c_gap_min * ((r / 2) * h ^ (β / 2))
-        E₀.PhysicalBumps R w →
-        (∀ x, E₀.width x ≤ 16 * (w : ℝ)) →
-        (∀ i : ↥E₀.labels, 4 * (w : ℝ) ≤ E₀.width i.val) →
+        E₀.PhysicalBumps R (bsW isBand1 h site.positive e) →
+        (∀ x, E₀.width x ≤ 16 * (bsW isBand1 h site.positive e : ℝ)) →
+        (∀ i : ↥E₀.labels, 4 * (bsW isBand1 h site.positive e : ℝ) ≤ E₀.width i.val) →
         (∀ p : M, ∃ i : ↥E₀.labels, p ∈ (site.chart (own i.val)).source ∧
-          dist (site.chart (own i.val) p) (R i.val).center < 2 * (w : ℝ)) →
+          dist (site.chart (own i.val) p) (R i.val).center < 2 * (bsW isBand1 h site.positive e : ℝ)) →
         (∀ i : ↥E₀.labels, (R i.val).packet.window = ball (R i.val).center t) →
         (∀ i : ↥E₀.labels, (R i.val).packet.window ⊆ site.obs (own i.val)) →
         (∀ o : L, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o) →
         (∀ i : ↥E₀.labels, PurchasedNormalRowBounds (R i.val).normal (registeredStressCoordinateMetric n) N_geo
           (R i.val).packet.window t B_row I_row) →
         (∀ i : ↥E₀.labels,
-          WeightedJetBound N_geo w_big (closedBall (R i.val).center (w_big : ℝ)) (R i.val).normal.row B_row ∧
-          WeightedJetBound N_geo w_big (closedBall (R i.val).center (w_big : ℝ)) (fderiv ℝ (R i.val).normal.row) B_row ∧
-          WeightedJetBound N_geo w_big (closedBall (R i.val).center (w_big : ℝ)) (R i.val).normal.frame 2) →
+          WeightedJetBound N_geo (bsWbig h site.positive e) (closedBall (R i.val).center (bsWbig h site.positive e : ℝ)) (R i.val).normal.row B_row ∧
+          WeightedJetBound N_geo (bsWbig h site.positive e) (closedBall (R i.val).center (bsWbig h site.positive e : ℝ)) (fderiv ℝ (R i.val).normal.row) B_row ∧
+          WeightedJetBound N_geo (bsWbig h site.positive e) (closedBall (R i.val).center (bsWbig h site.positive e : ℝ)) (R i.val).normal.frame 2) →
         (∀ o : L, ∀ z ∈ site.obs o, ∀ v : E n,
           cG * ‖v‖ ^ 2 ≤ ‖fderiv ℝ (site.G ∘ ((site.chart o).symm : E n → M)) z v‖ ^ 2) →
         (∀ o : L, ∀ m ≤ N_geo, ∀ z ∈ site.obs o,
-          (w : ℝ) ^ m * ‖iteratedFDeriv ℝ (m + 1) (site.G ∘ ((site.chart o).symm : E n → M)) z‖ ≤ G₀) →
+          (bsW isBand1 h site.positive e : ℝ) ^ m * ‖iteratedFDeriv ℝ (m + 1) (site.G ∘ ((site.chart o).symm : E n → M)) z‖ ≤ G₀) →
         (∀ i : ↥E₀.labels,
-          ForcingJet N_geo w (ball (R i.val).center (8 * (w : ℝ))) (ball (R i.val).center (8 * (w : ℝ)))
+          ForcingJet N_geo (bsW isBand1 h site.positive e) (ball (R i.val).center (8 * (bsW isBand1 h site.positive e : ℝ)))
+            (ball (R i.val).center (8 * (bsW isBand1 h site.positive e : ℝ)))
             (ShapeResponse.rawHessian (site.G ∘ ((site.chart (own i.val)).symm : E n → M))) H₀) →
         (∀ b : L, ContDiffOn ℝ ∞ (chartTensorField (site.chart b) T_dem.val) (site.chart b).target) →
-        (∀ b : L, WeightedJetBound (J_neu + K) w (site.obs b)
+        (∀ b : L, WeightedJetBound (J_neu + K) (bsW isBand1 h site.positive e) (site.obs b)
           (chartTensorField (site.chart b) T_dem.val) B_demand) →
         ∀ (m₂ : ↥E₀.labels → ℕ) (slots₂ : ∀ i : ↥E₀.labels, Fin (m₂ i) ≃ Fin (R i.val).packet.count),
         (∀ i : ↥E₀.labels, ∀ z ∈ (R i.val).packet.window, ‖(R i.val).packet.templateRaw (slots₂ i) z‖ ≤ M₀_raw) →
         (∀ i : ↥E₀.labels, ∀ z ∈ (R i.val).packet.window, ∀ a : Fin (m₂ i), ∀ u : E n, ‖u‖ = 1 →
           ∃ qIdx, γ_cone / 2 ≤ inner ℝ (((R i.val).packet.templateRaw (slots₂ i) z a).2.1
             (((R i.val).packet.templateRaw (slots₂ i) z a).1 qIdx)) u) →
-        (∀ i : ↥E₀.labels, WeightedJetBound (J_neu + K + 1) w (R i.val).packet.window
+        (∀ i : ↥E₀.labels, WeightedJetBound (J_neu + K + 1) (bsW isBand1 h site.positive e) (R i.val).packet.window
           ((R i.val).packet.templateRaw (slots₂ i)) slowFee₂) →
         ∀ (t₀ : ∀ i : ↥E₀.labels, radialMomentAmbient (arity i)),
         ∀ (ht₀ : ∀ i : ↥E₀.labels, t₀ i ∈ (1 / 2 : ℝ) • radialMomentBody (arity i)),
         (∀ (i : ↥E₀.labels) (j_r : Fin (R i.val).packet.count),
-          ∀ z ∈ ball (R i.val).center (8 * (w : ℝ)), ∀ (u) (hu : u ∈ radialMomentBody (arity i)),
+          ∀ z ∈ ball (R i.val).center (8 * (bsW isBand1 h site.positive e : ℝ)), ∀ (u) (hu : u ∈ radialMomentBody (arity i)),
           let hj : arity i j_r + 1 = (R i.val).packet.arity j_r := (congrFun (hShape i) j_r).symm
           let θ_u : nativeRadialBodies
               (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
@@ -333,45 +344,43 @@ theorem exists_singleBand_transport_pack
           ∀ u₁ ≤ 3 * S_ord + n, ∀ v₁ ≤ 3 * S_ord + n,
             gap ≤ |((u₁ : ℝ) + 1) * spectralPlus (gramCross U_r) (gramDet U_r) +
               ((v₁ : ℝ) + 1) * spectralMinus (gramCross U_r) (gramDet U_r)|) →
-        ∀ (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step), Fin slots → Set.Elem (radialMomentBody (arity v.1)))
-          (pack_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i r_step),
+        ∀ (node_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)), Fin slots → Set.Elem (radialMomentBody (arity v.1)))
+          (pack_all : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)),
             RadialFixedMomentPacket (arity v.1) P_quad slots)
           (_hNodePull : ∀ v l, (node_all v l).val = t₀ v.1 + ρ_sub • ((pack_all v).rule.node l).val)
           (pack_def : ∀ i : ↥E₀.labels, RadialFixedMomentPacket (arity i) P_quad slots)
           (tag : ℕ → Reg) (_hTagInj : Injective tag)
-          (src : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))),
+          (src : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))),
               Fin 1 × Fin slots)) → FixedGaussianMaterial site)
           (keyOwner : Reg → L) (keyCenter : Reg → E n) (keyScale : Reg → Pos),
-          let index := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R i r_step)).symm
-          let roomOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
-            ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).1.1
-          let pickOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
-            index (roomOf u) ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).1.2
-          let slotOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
-            ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).2.2
-          (∀ u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)),
+          let index := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β))).symm
+          let roomOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots)) =>
+            ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots)).symm u).1.1
+          let pickOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots)) =>
+            index (roomOf u) ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots)).symm u).1.2
+          let slotOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots)) =>
+            ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots)).symm u).2.2
+          (∀ u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots)),
             (src u).source = own (roomOf u).val ∧
-            (src u).center = physicalLatticeSite (r_step : ℝ) (pickOf u).2.val ∧
+            (src u).center = physicalLatticeSite (bsStep isBand1 h site.positive e β : ℝ) (pickOf u).2.val ∧
             (src u).frequency =
               ((R (roomOf u).val).packet.original (pickOf u).1).frequency
-                (physicalLatticeSite (r_step : ℝ) (pickOf u).2.val,
-                 ((R (roomOf u).val).packet.original (pickOf u).1).offset (physicalLatticeSite (r_step : ℝ) (pickOf u).2.val) +
+                (physicalLatticeSite (bsStep isBand1 h site.positive e β : ℝ) (pickOf u).2.val,
+                 ((R (roomOf u).val).packet.original (pickOf u).1).offset (physicalLatticeSite (bsStep isBand1 h site.positive e β : ℝ) (pickOf u).2.val) +
                    (R (roomOf u).val).packet.samplingRadius •
                      ((R (roomOf u).val).packet.key (pickOf u).1
                        (radialMomentCommonRead (R (roomOf u).val).packet.sheet (R (roomOf u).val).packet.arity
                          (arity (roomOf u)) (hShape (roomOf u)) (node_all ⟨roomOf u, pickOf u⟩ (slotOf u)))).val) ∧
             keyOwner (tag u.val) = own (roomOf u).val ∧
-            keyCenter (tag u.val) = physicalLatticeSite (r_step : ℝ) (pickOf u).2.val ∧
-            keyScale (tag u.val) = d ∧
-            wave (tag u.val) = (d : ℝ) ^ 2 ∧
+            keyCenter (tag u.val) = physicalLatticeSite (bsStep isBand1 h site.positive e β : ℝ) (pickOf u).2.val ∧
+            keyScale (tag u.val) = bsD isBand1 h site.positive e β ∧
+            wave (tag u.val) = (bsD isBand1 h site.positive e β : ℝ) ^ 2 ∧
             phase (tag u.val) = rimAffineOfMat rim (src u)) →
           ∀ (τ : ℝ),
-          let live := site.withMaterialPhases phase wave
-          let meanRate₀_hi : ForcingSeedRate := ⟨B_mean_hi, 0⟩
-          ∃ (W : MixedPhysicalWeight Reg n M) (cover : MixedPrimaryCover live W)
+          ∃ (W : MixedPhysicalWeight Reg n M) (cover : MixedPrimaryCover (site.withMaterialPhases phase wave) W)
             (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid ({ site with demand := T_dem }) phase wave stage m_prim
               rawRates rawCost W V_aux Z_aux 0)
-            (emb : Fin W.weight.count → Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots))),
+            (emb : Fin W.weight.count → Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i (bsStep isBand1 h site.positive e β)))), Fin 1 × Fin slots))),
             Injective emb ∧
             W.weight.mean = 0 ∧
             (∀ u, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ (W.weight.imagField u)) ∧
@@ -380,26 +389,27 @@ theorem exists_singleBand_transport_pack
               cover.source u = own (roomOf (emb u)).val ∧
               cover.body u ⊆ (site.chart (cover.source u)).target ∧
               (site.chart (cover.source u)).symm '' cover.body u ⊆ site.window (cover.source u) ∧
-              cover.body u ⊆ closedBall (R (roomOf (emb u)).val).center (4 * (w : ℝ)) ∩
-                closedBall (src (emb u)).center (Real.sqrt (n : ℝ) * ((d : ℝ) * (2 / h ^ β)))) ∧
+              cover.body u ⊆ closedBall (R (roomOf (emb u)).val).center (4 * (bsW isBand1 h site.positive e : ℝ)) ∩
+                closedBall (src (emb u)).center (Real.sqrt (n : ℝ) * ((bsD isBand1 h site.positive e β : ℝ) * (2 / h ^ β)))) ∧
             cover.countRate = countRate ∧ cover.loss = loss_cov ∧
-            KeyCenteredSupport site keyOwner keyCenter (2 * Real.sqrt (n : ℝ) * (d : ℝ) * h ^ (-β)) W ∧
+            KeyCenteredSupport site keyOwner keyCenter (2 * Real.sqrt (n : ℝ) * (bsD isBand1 h site.positive e β : ℝ) * h ^ (-β)) W ∧
             (∀ b z, z ∈ site.obs b →
               Nonempty (QuarticWeightPrices 0 (0 : TensorSection (I := 𝓘(ℝ, E n)) (M := M)) W.weight site.reference
                 (site.chart b) z m_prim (Real.sqrt h) site.σ h site.δ 1 1)) ∧
             (∀ b z, z ∈ site.obs b →
               Nonempty (Stage0MarginPrices W.weight site.reference (site.chart b) z m_prim
                 site.σ h site.δ 1 1 (1 / 80 : ℝ))) ∧
-            (∀ b z, h * md.value b z ≤ (1 : ℝ) * (h ^ ((1 : ℝ) - (0 : ℝ)) * live.δ ^ (-3 / 2 : ℝ))) ∧
-            (∀ b z, z ∈ site.obs b → ∃ mf : ℝ, meanRate₀_hi.Pays h site.δ τ 1 mf ∧
-              ∀ k ≤ N_Y, (w : ℝ) ^ k *
+            (∀ b z, h * md.value b z ≤ (1 : ℝ) * (h ^ ((1 : ℝ) - (0 : ℝ)) * (site.withMaterialPhases phase wave).δ ^ (-3 / 2 : ℝ))) ∧
+            (∀ b z, z ∈ site.obs b → ∃ mf : ℝ, (⟨B_mean_hi, 0⟩ : ForcingSeedRate).Pays h site.δ τ 1 mf ∧
+              ∀ k ≤ N_Y, (bsW isBand1 h site.positive e : ℝ) ^ k *
                 ‖iteratedFDeriv ℝ (k + 1) ((finiteNormalMean Finset.univ md.summands).field ∘
-                  ((live.chart b).symm : E n → M)) z‖ ≤ mf) ∧
+                  (((site.withMaterialPhases phase wave).chart b).symm : E n → M)) z‖ ≤ mf) ∧
             (∀ (N_att P_mom : ℕ), N_att + 1 ≤ Q_ord → ∀ (rate_target : ForcingSeedRate),
               attCoeff N_att P_mom ≤ (rate_target.coefficient : ℝ) →
               (loss_cov : ℝ) ≤ (rate_target.loss : ℝ) * τ →
               ∀ (key : Reg) (b : L) (z : E n), z ∈ site.obs b →
-                LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
+                LetterAttenuatedVelocityWindow (site.withMaterialPhases phase wave) W b N_att P_mom
+                  (bsD isBand1 h site.positive e β) rate_target τ 0
                   keyOwner keyCenter keyScale key 1 z) := by
   intro par e β countRate loss_cov
   have hn1 : 1 ≤ n := pos
@@ -629,10 +639,16 @@ theorem exists_singleBand_transport_pack
   -- 7. Post-state execution for ANY reached partition `E₀`
   intro site rim hatlas hwin hScaleSmall hm hm1 hExp hAmpLe phase wave rawRates rawCost
     hCostMov hCostErr hCostMean T_dem V_aux Z_aux own R E₀ trace arity hShape hCntPos hCntLe hArityLe hDimLe
-    h t t_big w d r_step w_big ρ_sub gap hBumps hWidthLe hWidthGe hCover2 hWinEq hWinObs hObsWin
+    h t t_big ρ_sub gap hBumps hWidthLe hWidthGe hCover2 hWinEq hWinObs hObsWin
     hPaidRow hBigJets hGram hPosG hRawHess hDemandSm hDemandJet m₂ slots₂ hRawNorm hRawMargin hRawJet
     t₀ ht₀ hSubBallRes node_all pack_all hNodePull pack_def tag hTagInj src keyOwner keyCenter keyScale
-    index roomOf pickOf slotOf hSrcMatch τ live meanRate₀_hi
+    index roomOf pickOf slotOf hSrcMatch τ
+  let w : Pos := bsW isBand1 h site.positive e
+  let d : Pos := bsD isBand1 h site.positive e β
+  let r_step : Pos := bsStep isBand1 h site.positive e β
+  let w_big : Pos := bsWbig h site.positive e
+  let live := site.withMaterialPhases phase wave
+  let meanRate₀_hi : ForcingSeedRate := ⟨B_mean_hi, 0⟩
   have hCAll := hCapsAll h site.positive hAmpLe
   have hCA := hCAll.1
   have hw1' := hCA.1
