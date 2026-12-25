@@ -8,7 +8,9 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency true
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 6000000
+set_option maxHeartbeats 1500000
+set_option diagnostics true
+set_option diagnostics.threshold 200
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
