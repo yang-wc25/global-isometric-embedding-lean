@@ -488,7 +488,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations_w
               · simp only [scales, if_pos h]
                 exact (le_max_right _ _).trans (le_max_right _ _)
               · simpa only [scales, if_neg h] using (evaluation j).1
-            exact ⟨scales, joints, units, by simp [scales], by simp [joints], by simp [units], slowGe, slot, member, by
+            exact ⟨scales, joints, units, if_pos rfl, if_pos rfl, if_pos rfl, slowGe, slot, member, by
               intro centers
               exact Exists.elim (windows centers) fun small hSm =>
                 Exists.elim hSm fun budget hBud =>
@@ -791,7 +791,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.quartic_iterations
         exact Exists.elim hSucc fun slot hSlot =>
           have member := hSlot.1
           have windows := hSlot.2
-          ⟨scales, joints, units, by simp [scales], by simp [joints], by simp [units], slowGe, slot, member, by
+          ⟨scales, joints, units, if_pos rfl, if_pos rfl, if_pos rfl, slowGe, slot, member, by
             intro centers
             exact Exists.elim (windows centers) fun small hSm =>
               Exists.elim hSm fun budget hBud =>
