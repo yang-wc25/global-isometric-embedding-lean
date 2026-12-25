@@ -810,7 +810,10 @@ theorem exists_stage_twoBand_closure_pack
       rfl rfl hGeom.2.2.1 hGeom.2.2.2.1 (by rw [hw₀T]; linarith only [w₀.property, hw₀T])
       hB₀ (fun i => by linarith only [hW0WidthGe8 i, w₀.property])
       hB₁ hW1WidthGe4 hCoarseWin₁ hBall8Win₀ hBall8Win₁
-      (fun i => by rw [congrFun hW₀ i.val, hRadR i.val, hw₀T]; linarith only [hGeom.2.2.2.2.2.2.1, hw₀T])
+      (fun i => by
+        have hFit : Real.sqrt (n : ℝ) * (step₀ : ℝ) ≤ 16 * (w₀ : ℝ) := hGeom.2.2.2.2.2.2.1
+        rw [congrFun hW₀ i.val, hRadR i.val]
+        linarith only [hFit, hw₀T])
       (fun j => by rw [congrFun hW₁ j.val]; change Real.sqrt (n : ℝ) * (step₁ : ℝ) ≤ (32 * (d₀ : ℝ)) / 2; linarith only [hGeom.2.2.2.2.2.2.2.1])
       hLatWin₀ hLatWin₁
       (fun i => (hCutEarlyAll i.val).1) (fun j => (hCutEarlyAll j.val).1)
