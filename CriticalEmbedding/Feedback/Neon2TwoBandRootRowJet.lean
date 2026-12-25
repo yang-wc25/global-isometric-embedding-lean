@@ -75,9 +75,11 @@ lemma clm_norm_le_of_dist_lt {V : Type*} [SeminormedAddCommGroup V] {a b : V} {r
 /-- Rescale and bound-widen a `(row, fderiv row, frame)` `WeightedJetBound` triple across
 `hScale : d₁ = 2 * t_big` with zero `simpa` or `isDefEq` unfolding. -/
 theorem twoBand_root_scale_row_deriv_frame_jet
-    {n h : ℕ} {S : Type} [NormedAddCommGroup S] [NormedSpace ℝ S]
+    {n : ℕ} {RowOut FrameOut : Type*}
+    [NormedAddCommGroup RowOut] [NormedSpace ℝ RowOut]
+    [NormedAddCommGroup FrameOut] [NormedSpace ℝ FrameOut]
     {J : ℕ} {y : E n} {d₁ t_big B₁ B₂ F₁ F₂ : ℝ}
-    {row : E n → S →L[ℝ] E h} {frame : E n → E h →L[ℝ] E (n + h)}
+    {row : E n → RowOut} {frame : E n → FrameOut}
     (htBigPos : 0 < t_big) (hScale : d₁ = 2 * t_big)
     (hB : B₁ ≤ B₂) (hF : F₁ ≤ F₂)
     (hRaw : ∃ hd : 0 < d₁,
