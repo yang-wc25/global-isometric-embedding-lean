@@ -71,6 +71,14 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev brpReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2200] brpReaderNorm
+
 abbrev brpOmegaU {n : ℕ} {Ang : Type*} (b : {s : ℝ // 0 < s}) (c₀ : E n)
     (O_big : Set (E n)) (Ω_ang : Set Ang) : Set (E n × Ang) :=
   {q | c₀ + (b : ℝ) • q.1 ∈ O_big ∧ q.2 ∈ Ω_ang}
@@ -284,7 +292,9 @@ lemma brp_histPrice_of_uniform
             (C_hist * (1 + gap⁻¹) ^ (S_ord - t.val)) := by
   intro H ξ bRight lLeft hSP hHX hHXSm hHXJet hHXSlow hbR hlL D_Obig graph basK hBasN hCoordN hCoordMP
   have hΩuOpen : IsOpen (rtpOmegaU arity t₀ c_sub_min w O_big c₀) :=
-    (opObig.preimage (continuous_const.add (continuous_const.smul continuous_fst))).inter
+    (opObig.preimage
+      (show Continuous (fun q : E n × rtpAng arity => c₀ + (w : ℝ) • q.1) from
+        continuous_const.add (continuous_fst.const_smul (w : ℝ)))).inter
       (hΩangOpen.preimage continuous_snd)
   exact hUnifHist (Module.finrank ℝ (radialMomentAmbient arity)) hDimLe hm hm1 D_Obig R.tensor_eq
     (registeredStressCoordinateMetric n) O_big opObig Subset.rfl (fun x _ => congrFun R.metric_eq x)
@@ -454,7 +464,7 @@ lemma brp_homPrice_of_uniform
                 cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path 1 trip.1.1 (c₀ + (w : ℝ) • trip.1.2)))
                   χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (site.amplitude ^ ν) trip.2
             ‖iteratedFDeriv ℝ q F_unit ((p, u), y)‖ ≤ (B_σ_cap * M_room_1) * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) := by
-  intro H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet
+  intro H ξ fs hLen T rows grade shift hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet
   obtain ⟨q_path, h1, h2, h3, h4, h5⟩ :=
     hUnifHom (Module.finrank ℝ (radialMomentAmbient arity)) hDimLe w d site.slope gap hm hm1 hw1 hdw hgap hPair
       (site.G ∘ ((site.chart idx).symm : E n → M)) R.normal.frame
@@ -816,9 +826,9 @@ lemma brp_contTr_of_uniform
             C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + site.amplitude ^ ((k_tail : ℝ) * ν)) * B_s)) := by
   intro μ key eb θ_tr q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq
   have hBodySpec := radialMomentBody_and_haar_spec arity
-  haveI : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hBodySpec.1
-  haveI : IsFiniteMeasure (radialMomentHaar arity) := hBodySpec.2.2.2.1
-  haveI : IsProbabilityMeasure μ := samplingProbability_univ (radialMomentHaar arity) hBodySpec.2.2.2.2.1
+  have : CompactSpace (radialMomentBody arity) := isCompact_iff_compactSpace.mp hBodySpec.1
+  have : IsFiniteMeasure (radialMomentHaar arity) := hBodySpec.2.2.2.1
+  have : IsProbabilityMeasure μ := samplingProbability_univ (radialMomentHaar arity) hBodySpec.2.2.2.2.1
   have hKeyCont : Continuous key :=
     continuous_const.add ((angularVector_continuous _ (radialMomentCoordinate_continuous arity)).const_smul ρ_sub)
   exact hUnifContTr (Module.finrank ℝ (radialMomentAmbient arity)) hDimLe μ key hKeyCont
