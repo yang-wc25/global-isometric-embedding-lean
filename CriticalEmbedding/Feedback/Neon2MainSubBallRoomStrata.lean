@@ -15,15 +15,17 @@ noncomputable section
 
 set_option autoImplicit false
 set_option cleanup.letToHave false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Filter Metric MeasureTheory Manifold IsManifold Bundle
+open Set Function Filter Metric MeasureTheory Manifold IsManifold Bundle Matrix
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
-open scoped BigOperators Classical ContDiff Topology NNReal ENNReal
+open scoped BigOperators Classical ContDiff Topology NNReal ENNReal Pointwise
 
 namespace CriticalEmbedding.Feedback.Neon2MainSubBallJointElection
 
@@ -32,19 +34,30 @@ open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Correction.IntegerCarriers
 open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
 open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
 open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
-open CriticalEmbedding.Feedback.Neon2MainRadialDimensions
-open CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
+open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -76,10 +89,27 @@ private theorem mvt_dist_le_of_weightedJet1 {V : Type*} [NormedAddCommGroup V] [
     rw [pow_one, norm_iteratedFDeriv_one] at h1
     exact (le_div_iff₀ w_big.property).mpr (by simpa only [mul_comm] using h1)
   have hMvt := (convex_ball c t_room).norm_image_sub_le_of_norm_fderiv_le
-    (fun y hy => (hDiff y hy).differentiableWithinAt) hDerBd hc hz
+    hDiff hDerBd hc hz
   rw [dist_eq_norm]
   exact hMvt.trans (mul_le_mul_of_nonneg_left (le_of_lt (by simpa only [mem_ball, dist_eq_norm] using hz))
     (div_nonneg hJet.1 w_big.property.le))
+
+-- Abstract the target arity before equality elimination. The room's arity
+-- is a projection, so eliminating its specialized equality would attempt
+-- to replace a non-variable occurrence throughout a dependent context.
+private lemma roomCast_mem_radialBodies {Host : Type*} {s : Host} {d l : ℕ}
+    (h : d + 1 = l) {u : NativeMarkSource 96 (d + 1)}
+    (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall d)) :
+    castMarkSource h u ∈
+      nativeRadialBodies (fun (_ : Host) k => nativeSamplingUnitBall k) s l := by
+  cases h
+  exact hu
+
+private lemma roomCast_dist {d l : ℕ} (h : d + 1 = l)
+    (u v : NativeMarkSource 96 (d + 1)) :
+    dist (castMarkSource h u) (castMarkSource h v) = dist u v := by
+  cases h
+  rfl
 
 /-- **Per-Room Resonance-Free Sub-Ball Center & Open Sub-Ball Strata**:
 Given uniform `cbk` ratio/transport bounds and Stage-B/C sub-ball constants `(c_sep_min, c_sep_max,
@@ -114,20 +144,20 @@ theorem room_resonanceFree_subBall_and_openStrata
     (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart (registeredStressCoordinateMetric n)
       (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
     (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
     {i : L} {site : MixedPhysicalSite Reg L n M} {xm : M} {a : ℝ} (ha : 0 < a)
     (R : OriginalSpatialSiteRoom (h := criticalDim n - n) site i j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)) a xm)
     (trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true)
@@ -139,54 +169,59 @@ theorem room_resonanceFree_subBall_and_openStrata
     (hLrNN : 0 ≤ L_ratio) (hMpos : 0 < M_minus) (hBord : 0 < bank.ordinaryRatioBudget)
     (hinv : ∀ z ∈ R.packet.window, FullMetricRowJetPrice (R.normal.metric z) ord I_row (R.normal.row z))
     (hStageA :
-      let Out := E (criticalDim n - n)
-      let met := registeredStressCoordinateMetric n
-      let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) ×
+            (E (criticalDim n - n) →L[ℝ] E (criticalDim n - n)) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        (∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E (criticalDim n - n)),
+          z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              ∀ i' l' : Fin n, ‖(α • cell.hessian (w, cell.sectionPoint w + scale • t)) i' l'‖ ≤ M_H_mat) ∧
-        (∀ z₁ z₂ : room.val.core ×ˢ orthogonalOutputActions Out, z₁ ∈ T.window k → z₂ ∈ T.window k →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2),
+            ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d,
+            ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              ∀ i' l' : Fin n,
+                ‖(α • ((cbk.template i true room).cell k).hessian
+                  (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)) i' l'‖ ≤ M_H_mat) ∧
+        (∀ z₁ z₂ : room.val.core ×ˢ orthogonalOutputActions (E (criticalDim n - n)),
+          z₁ ∈ (cbk.template i true room).window k → z₂ ∈ (cbk.template i true room).window k →
           ∀ w₁ w₂, dist w₁ (nominal z₁.val) ≤ r / 2 → dist w₂ (nominal z₂.val) ≤ r / 2 →
             ∀ s₁ ∈ Icc (0 : ℝ) (r / 2), ∀ s₂ ∈ Icc (0 : ℝ) (r / 2),
-            ∀ t₁ ∈ nativeSamplingUnitBall cell.d, ∀ t₂ ∈ nativeSamplingUnitBall cell.d,
-              let p₁ := (w₁, cell.sectionPoint w₁ + s₁ • t₁)
-              let p₂ := (w₂, cell.sectionPoint w₂ + s₂ • t₂)
-              |nativePhysicalRatio j₀ met eb w₁.2.1 w₁.2.2 (src.chart (1, cell.angle p₁))
-                  (cell.right p₁) (cell.left p₁) (cell.hessian p₁) -
-               nativePhysicalRatio j₀ met eb w₂.2.1 w₂.2.2 (src.chart (1, cell.angle p₂))
-                  (cell.right p₂) (cell.left p₂) (cell.hessian p₂)| ≤
+            ∀ t₁ ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d,
+            ∀ t₂ ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d,
+              let p₁ := (w₁, ((cbk.template i true room).cell k).sectionPoint w₁ + s₁ • t₁)
+              let p₂ := (w₂, ((cbk.template i true room).cell k).sectionPoint w₂ + s₂ • t₂)
+              |nativePhysicalRatio j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+                  w₁.2.1 w₁.2.2 (((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle p₁))
+                  (((cbk.template i true room).cell k).right p₁) (((cbk.template i true room).cell k).left p₁)
+                  (((cbk.template i true room).cell k).hessian p₁) -
+               nativePhysicalRatio j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+                  w₂.2.1 w₂.2.2 (((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle p₂))
+                  (((cbk.template i true room).cell k).right p₂) (((cbk.template i true room).cell k).left p₂)
+                  (((cbk.template i true room).cell k).hessian p₂)| ≤
                 L_ratio * (dist w₁ w₂ + dist (s₁ • t₁) (s₂ • t₂))))
     (hStageB :
-      let Out := E (criticalDim n - n)
-      let met := registeredStressCoordinateMetric n
-      let eb := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
       ∀ (room : cbk.rooms i true) (k : (cbk.template i true room).centers),
-        let T := cbk.template i true room
-        let cell := T.cell k
-        let src := T.source k.val
-        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) × (Out →L[ℝ] Out) =>
+        let nominal := fun q : (HeldChartMark (E n) (n / 20) × StressCoordinateModel n) ×
+            (E (criticalDim n - n) →L[ℝ] E (criticalDim n - n)) =>
           (q, (outputOrbitShape (room.val.shape (fun w => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q,
                outputOrbitJet (room.val.jet (fun w => nominalPacketDerivative basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                 (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ w.1)) q))
-        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions Out, z_anc ∈ T.window k →
+        ∀ z_anc : room.val.core ×ˢ orthogonalOutputActions (E (criticalDim n - n)),
+          z_anc ∈ (cbk.template i true room).window k →
           ∀ w, dist w (nominal z_anc.val) ≤ r / 2 →
-            (∃ R_inv : Out →L[ℝ] StressCoordinateModel n,
-              w.2.1.comp R_inv = ContinuousLinearMap.id ℝ Out ∧ ‖R_inv‖ ≤ I_row) →
-            ∀ scale ∈ Icc (0 : ℝ) (r / 2), ∀ t ∈ nativeSamplingUnitBall cell.d, ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
-              let pt := (w, cell.sectionPoint w + scale • t)
-              let ξ := src.chart (1, cell.angle pt)
-              let pair := nativePhysicalPair j₀ met eb w.2.1 w.2.2 ξ (cell.right pt) (cell.left pt)
+            (∃ R_inv : E (criticalDim n - n) →L[ℝ] StressCoordinateModel n,
+              w.2.1.comp R_inv = ContinuousLinearMap.id ℝ (E (criticalDim n - n)) ∧ ‖R_inv‖ ≤ I_row) →
+            ∀ scale ∈ Icc (0 : ℝ) (r / 2),
+            ∀ t ∈ nativeSamplingUnitBall ((cbk.template i true room).cell k).d,
+            ∀ α ∈ Icc (1 : ℝ) (1 + r / 2),
+              let pt := (w, ((cbk.template i true room).cell k).sectionPoint w + scale • t)
+              let ξ := ((cbk.template i true room).source k.val).chart (1, ((cbk.template i true room).cell k).angle pt)
+              let pair := nativePhysicalPair j₀ (registeredStressCoordinateMetric n) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
+                w.2.1 w.2.2 ξ (((cbk.template i true room).cell k).right pt) (((cbk.template i true room).cell k).left pt)
               let G := α • phaseRowGram pair.1 pair.2
               spectralMinus ((G 0 1).im) G.det.re < 0 ∧
               M_minus ≤ |spectralMinus ((G 0 1).im) G.det.re| ∧
@@ -251,7 +286,7 @@ theorem room_resonanceFree_subBall_and_openStrata
   let c_sub_eff : ℝ := c_sub_min / 2
   let ρ_sub : ℝ := c_sub_eff * site.amplitude ^ γ
   have hcEffPos : 0 < c_sub_eff := half_pos hcSubPos
-  have hcEffHalf : c_sub_eff ≤ 1 / 2 := by linarith only [hcSubHalf]
+  have hcEffHalf : c_sub_eff ≤ 1 / 2 := by dsimp only [c_sub_eff]; linarith only [hcSubHalf]
   have hSubExp := subBall_exponent_reserve par D_max hcEffPos hcEffHalf site.positive site.small
   have hρPos : 0 < ρ_sub := hSubExp.2.1.1
   have hρHalf : ρ_sub ≤ 1 / 2 := hSubExp.2.1.2
@@ -282,13 +317,12 @@ theorem room_resonanceFree_subBall_and_openStrata
   have hθOf (j : Fin R.packet.count) (u : NativeMarkSource 96 (arity j + 1))
       (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall (arity j))) :
       castJ j u ∈ nativeRadialBodies
-        (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
             (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet j) (R.packet.arity j) := by
     dsimp only [castJ]
-    generalize hje : (congrFun hShape j).symm = hj
-    cases hj; exact hu
+    exact roomCast_mem_radialBodies (congrFun hShape j).symm hu
   have hRatioEq (j : Fin R.packet.count) (z' : E n) (hz' : z' ∈ R.packet.window)
       (u : NativeMarkSource 96 (arity j + 1))
       (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall (arity j))) :
@@ -327,7 +361,8 @@ theorem room_resonanceFree_subBall_and_openStrata
       simpa only [smul_zero, add_zero] using hConv
     rw [hRatioEq j z' (hBallWin hz') θ' hθ', hRatioEq j R.center (hBallWin (mem_ball_self htRoom)) θ₀ hθ₀In]
     have hDistEq : dist (castJ j θ') (castJ j θ₀) = dist θ' θ₀ := by
-      dsimp only [castJ]; generalize hje : (congrFun hShape j).symm = hj; cases hj; rfl
+      dsimp only [castJ]
+      exact roomCast_dist (congrFun hShape j).symm θ' θ₀
     have hL := (hMat j).2 z' (hBallWin hz') R.center (hBallWin (mem_ball_self htRoom))
       ⟨castJ j θ', hθOf j θ' hθ'⟩ ⟨castJ j θ₀, hθOf j θ₀ hθ₀In⟩
     have hM1 := mvt_dist_le_of_weightedJet1 hRowSm hRowJet1 hz' htRoom
@@ -347,12 +382,18 @@ theorem room_resonanceFree_subBall_and_openStrata
       _ ≤ L_ratio * ((R_row₂ / (w_big : ℝ)) * t_room + a * dist θ' θ₀) :=
           mul_le_mul_of_nonneg_left (add_le_add hMax le_rfl) hLrNN
       _ = (L_ratio * (R_row₂ / (w_big : ℝ))) * t_room + L_ratio * a * dist θ' θ₀ := by ring
-  obtain ⟨t₀, ht₀Mem, ht₀Res⟩ := hUnifSpec.2.2.2.2.2 R.packet.count arity hArityLe R.center
+  have ht₀Ex := hUnifSpec.2.2.2.2.2 R.packet.count arity hArityLe R.center
     t_room a htRoom ha hSepMax1 ratioFn plusFn minusFn (L_ratio * (R_row₂ / (w_big : ℝ)))
     hFail hModel hLip hLzCap
+  let t₀ := ht₀Ex.choose
+  have ht₀Mem := ht₀Ex.choose_spec.1
+  have ht₀Res := ht₀Ex.choose_spec.2
   have hResAll := (ht₀Res c_sub_min hcSubPos le_rfl).2
-  obtain ⟨U_sub, hUopenMeas, hUpull⟩ :=
+  have hUEx :=
     subBall_pushforward_radialMomentStrata arity hresPos hStrata ht₀Mem hρPos hρHalf
+  let U_sub := hUEx.choose
+  have hUopenMeas := hUEx.choose_spec.1
+  have hUpull := hUEx.choose_spec.2
   refine ⟨t₀, U_sub, ht₀Mem, ?_, fun s => ⟨(hUopenMeas s).1, ?_⟩, fun node hNode => ?_⟩
   · intro j z' hz' u hu u₁ hu₁ v₁ hv₁
     have hGap := (hResAll j z' hz' u hu u₁ hu₁ v₁ hv₁).1
@@ -360,11 +401,13 @@ theorem room_resonanceFree_subBall_and_openStrata
   · have hPow := hSubExp.2.2.2.2 (Module.finrank ℝ (radialMomentAmbient arity)) hDimLe
     have hScale : (c_sub_eff ^ D_max * reserve) * site.amplitude ^ (par.β / 4) ≤
         ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity) * reserve := by
-      have h1 := mul_le_mul_of_nonneg_right hPow hresPos.le
-      linarith only [h1]
+      calc (c_sub_eff ^ D_max * reserve) * site.amplitude ^ (par.β / 4)
+          = (c_sub_eff ^ D_max * site.amplitude ^ (par.β / 4)) * reserve := by ring
+        _ ≤ ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity) * reserve :=
+            mul_le_mul_of_nonneg_right hPow hresPos.le
     exact (ENNReal.ofReal_le_ofReal hScale).trans (hUopenMeas s).2
-  · obtain ⟨pack, hEq⟩ := hUpull node hNode
-    exact ⟨pack, fun s => congrArg Subtype.val (hEq s)⟩
+  · have hPack := hUpull node hNode
+    exact ⟨hPack.choose, fun s => congrArg Subtype.val (hPack.choose_spec s)⟩
 
 end PerRoomSubBallStrata
 
