@@ -1,5 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeReachedSheetNormalization
-import CriticalEmbedding.Coefficients.NativeAdmittedPositiveBandRemainder
+import CriticalEmbedding.Coefficients.NativeFlightAperture
 
 /-!
 # Physical flight voucher and band aperture
@@ -120,41 +120,6 @@ abbrev SpatialFlightStageTargetSpec {n : ℕ} {L M : Type*} {H : L → Type*} {S
       ((G i).labels z a).1 ((G i).labels z a).2)
 
 
-/-- The native finite menu already supplies the correct cardinality.
-No reduction of the installed template-label type is required. -/
-theorem flight_slot_card {I : Type*} [Fintype I] {m : ℕ} (index : Fin m ≃ I) :
-    Fintype.card I = m :=
-  (Fintype.card_congr index.symm).trans (Fintype.card_fin m)
-
-/-- The paid angle threshold controls *both* band radii (indeed every larger
-band exponent), without reselecting the physical source. -/
-theorem paid_flight_radius {amplitude coarse x β loss flight : ℝ}
-    (hp : 0 < amplitude) (hOne : amplitude ≤ 1) (hx : coarse ≤ x)
-    (cash : amplitude ^ loss * 32 ≤ flight) :
-    8 * amplitude ^ (x / 2 - β) ≤
-      (1 + flight) * amplitude ^ (coarse / 2 - β - loss) / 4 := by
-  have smaller := Real.rpow_le_rpow_of_exponent_ge hp hOne
-    (show coarse / 2 - β ≤ x / 2 - β by linarith only [hx])
-  have prod : amplitude ^ (coarse / 2 - β - loss) * amplitude ^ loss =
-      amplitude ^ (coarse / 2 - β) := by
-    rw [← Real.rpow_add hp]
-    congr 1
-    ring
-  have scaled := mul_le_mul_of_nonneg_left cash
-    (Real.rpow_nonneg hp.le (coarse / 2 - β - loss))
-  rw [← mul_assoc, prod] at scaled
-  nlinarith only [scaled, smaller, Real.rpow_nonneg hp.le (coarse / 2 - β - loss)]
-
-/-- The true first-quote radius uses its surplus of one in the coefficient
-33, even if no loss is needed. -/
-theorem quoted_flight_radius {amplitude coarse x β loss : ℝ}
-    (hp : 0 < amplitude) (hOne : amplitude ≤ 1) (hx : coarse ≤ x) (hloss : 0 ≤ loss) :
-    8 * amplitude ^ (x / 2 - β) ≤
-      (1 + 32 : ℝ) * amplitude ^ (coarse / 2 - β - loss) / 4 := by
-  have smaller := Real.rpow_le_rpow_of_exponent_ge hp hOne
-    (show coarse / 2 - β - loss ≤ x / 2 - β by linarith only [hx, hloss])
-  linarith only [smaller, Real.rpow_nonneg hp.le (coarse / 2 - β - loss)]
-
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M]
   [T2Space M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, CriticalEmbedding.E n) M]
   [CompactSpace M]
@@ -197,34 +162,6 @@ structure NativeFirstFlightRoomVoucher (x : M) (t : ℝ) (J : ℕ) (w : {s : ℝ
   massBounds : (compactMaterialHaar room.packet.commonBody room.packet.commonHaar).real univ ≤ mass ∧
     ∀ j, (room.packet.density j : ℝ) ≤ mass
   mean : room.packet.PhysicalMeanPrice slots site (owner x) J nativeWidth scalar unit true
-
-/-- No Taylor calculation is unfolded in deriving the four physical
-admissions from a real radius receipt on the same partition. -/
-theorem ReachedGaussianPartition.admitsBand_of_flight_radius (order : ℕ) {stage : ℕ}
-    (P : PhysicalFeedbackParameters n stage) {x amp : ℝ} (hx : 0 ≤ x)
-    (hp : 0 < amp) (hOne : amp ≤ 1)
-    (kept : E₀.width = (fun y => (R y).radius / 2))
-    (collars : ∀ i : ↥E₀.labels, closedBall (R i.val).center (2 * (R i.val).radius)
-      ⊆ CenteredGaussianMenu.sourceInterior site (owner i.val))
-    (radius : ∀ i : ↥E₀.labels, 8 * amp ^ (x / 2 - P.β) ≤ (R i.val).radius) :
-    Real.sqrt (amp ^ x) ≤ 1 ∧ ∀ i a, E₀.admitsBand R order P x amp i a := by
-  have small : Real.sqrt (amp ^ x) ≤ 1 := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]
-    exact Real.rpow_le_one hp.le hOne (by positivity)
-  have roots : Real.sqrt (amp ^ x) ≤ amp ^ (x / 2 - P.β) := by
-    rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hp.le]
-    exact Real.rpow_le_rpow_of_exponent_ge hp hOne (by linarith only [P.beta_pos])
-  refine ⟨small, ?_⟩
-  intro i a
-  obtain ⟨capEq, cutoff, _⟩ := E₀.band_geometry_on_original_balls R order kept collars i a
-  have capOk : amp ^ (x / 2 - P.β) ≤ ((E₀.gaussian R order i).plan a).tube.cap := by
-    rw [capEq]
-    linarith only [radius i]
-  have offset := mul_le_mul_of_nonneg_left cutoff (Real.rpow_nonneg hp.le (x / 2 - P.β))
-  refine ⟨small, roots.trans capOk, capOk, ?_⟩
-  rw [congrFun kept i.val]
-  nlinarith only [offset, radius i]
-
 
 /-- All consumed inputs come from the one family of room vouchers, not a
 second election after the finite partition or Taylor order is chosen.
