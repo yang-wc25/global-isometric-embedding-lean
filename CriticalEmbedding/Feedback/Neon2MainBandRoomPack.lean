@@ -5,10 +5,11 @@ import CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 noncomputable section
 
 set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 300000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -895,9 +896,13 @@ theorem band_room_pack_of_uniform_prices
   have hGeoHom := physicalSourceRowGeometry_mono_order (by dsimp only [Q_data]; omega : Q_ord + Q_data ≤ N_geo) hBase.2.2.2.1
   have hHessHom := forcingJet_mono_order (by dsimp only [Q_data]; omega : Q_ord + Q_data ≤ N_geo) (hRawHess i)
   have hSynHom := forcingJet_mono_order (by dsimp only [Q_data]; omega : Q_ord + Q_data ≤ N_geo) hBase.2.2.2.2.1
-  have hGeoProj := physicalSourceRowGeometry_mono_order (by dsimp only [Q_data]; omega : Q_ord + 1 ≤ N_geo) hBase.2.2.2.1
-  have hHessProj := forcingJet_mono_order (by dsimp only [Q_data]; omega : Q_ord + 1 ≤ N_geo) (hRawHess i)
-  have hSynProj := forcingJet_mono_order (by dsimp only [Q_data]; omega : Q_ord + 1 ≤ N_geo) hBase.2.2.2.2.1
+  have hQord1 : Q_ord + 1 ≤ N_geo := by
+    have hQd2 : 2 ≤ Q_data := by dsimp only [Q_data]; omega
+    have hN' : max (max (max (S_ord + 2 + Q_data) (Q_ord + Q_data)) (S_ord + m_prim)) (J_neu + K + 2) ≤ N_geo := hNgeo
+    omega
+  have hGeoProj := physicalSourceRowGeometry_mono_order hQord1 hBase.2.2.2.1
+  have hHessProj := forcingJet_mono_order hQord1 (hRawHess i)
+  have hSynProj := forcingJet_mono_order hQord1 hBase.2.2.2.2.1
   have hPFJ_hist := forcingJet_mono_order (le_max_left (S_ord + 2 + Q_data) (S_ord + m_prim)) (hGeoJets i).1
   have hDFJ_hist := forcingJet_mono_order (le_max_left (S_ord + 2 + Q_data) (S_ord + m_prim)) (hGeoJets i).2.1
   have hKeyCont : Continuous key :=
@@ -977,11 +982,11 @@ theorem band_room_pack_of_uniform_prices
   have hP := hPackEx.choose_spec.choose_spec
   have hGuardQ : WeightedJetBound Q_quad w O (guard i) B_g :=
     ⟨(hGuardSpec i).2.2.2.1, fun m hm x hx => (hGuardSpec i).2.2.2.2 m (by dsimp only [Q_quad] at hm; omega) x hx⟩
-  exact ⟨raw_sub, q_path, hP.1, hP.2.1, hP.2.2.1, hP.2.2.2.1, hP.2.2.2.2.1,
-    hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1,
-    fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
-      hP.2.2.2.2.2.2.2.1 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq',
-    hP.2.2.2.2.2.2.2.2.1, hP.2.2.2.2.2.2.2.2.2.1, hP.2.2.2.2.2.2.2.2.2.2⟩
+  exact Exists.intro raw_sub (Exists.intro q_path (And.intro hP.1 (And.intro hP.2.1 (And.intro hP.2.2.1
+    (And.intro hP.2.2.2.1 (And.intro hP.2.2.2.2.1 (And.intro hP.2.2.2.2.2.1 (And.intro hP.2.2.2.2.2.2.1
+      (And.intro (fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
+        hP.2.2.2.2.2.2.2.1 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq')
+        (And.intro hP.2.2.2.2.2.2.2.2.1 (And.intro hP.2.2.2.2.2.2.2.2.2.1 hP.2.2.2.2.2.2.2.2.2.2)))))))))))
 
 
 end GenericBandExecutor
