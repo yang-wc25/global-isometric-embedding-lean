@@ -92,6 +92,38 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
+private abbrev bbDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] bbDualSeminorm
+
+private abbrev bbFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bbFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] bbFormNorm bbFormSeminorm
+
+private abbrev bbFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] bbFormSpace
+
+private abbrev bbReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+private abbrev bbMeanReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (StrongDual ℝ S →L[ℝ] ChartForm V) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := StrongDual ℝ S) (F := ChartForm V)
+
+attribute [local instance 2300] bbReaderNorm bbMeanReaderNorm
+
 attribute [local irreducible] Fintype.equivFin primaryCutoffBody physicalLatticeSite
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
@@ -719,11 +751,19 @@ theorem run_band_transport_with_elected_rules
       (fun idx => ⟨(hSrcAt idx).2.1, (hSrcAt idx).2.2.2.1, (hSrcAt idx).2.2.2.2.1⟩)
       (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.1)
       (fun idx => ⟨(hGeom idx).2.2.1, (hGeom idx).2.2.2⟩) hCutReach
-  exact Exists.intro W (Exists.intro cover (Exists.intro md (Exists.intro emb
-    (And.intro hEmbInj (And.intro hES.1 (And.intro hES.2.1 (And.intro hMetaPack.1
-      (And.intro hES.2.2.2.1 (And.intro hES.2.2.2.2.1 (And.intro hMetaPack.2
-        (And.intro hES.2.2.2.2.2.1 (And.intro hES.2.2.2.2.2.2.1 (And.intro hES.2.2.2.2.2.2.2.1
-          (And.intro hES.2.2.2.2.2.2.2.2.1 hES.2.2.2.2.2.2.2.2.2)))))))))))))
+  refine Exists.intro W (Exists.intro cover (Exists.intro md (Exists.intro emb ?_)))
+  refine And.intro hEmbInj ?_
+  refine And.intro hES.1 ?_
+  refine And.intro hES.2.1 ?_
+  refine And.intro hMetaPack.1 ?_
+  refine And.intro hES.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.1 ?_
+  refine And.intro hMetaPack.2 ?_
+  refine And.intro hES.2.2.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.2.2.2.2.1 ?_
+  exact hES.2.2.2.2.2.2.2.2.2
 
 end SingleBandAdapter
 
