@@ -107,11 +107,25 @@ private theorem vec_shift_smul_comm_mp {V : Type*} [AddCommGroup V] [Module ℝ 
     s + c₁ • (a₁ • v₁) + c₂ • (a₂ • v₂) = s + (a₁ * c₁) • v₁ + (a₂ * c₂) • v₂ := by
   rw [smul_smul, smul_smul, mul_comm c₁ a₁, mul_comm c₂ a₂]
 
-private theorem exists_finset_upper_mp {α : Type*} (s : Finset α) (f : s → ℝ)
-    (hf : ∀ x : s, 0 ≤ f x) : ∃ B : ℝ, 0 ≤ B ∧ ∀ x : s, f x ≤ B :=
-  ⟨∑ x ∈ s.attach, f x,
-   Finset.sum_nonneg fun x _ => hf x,
-   fun x => Finset.single_le_sum (fun y _ => hf y) (Finset.mem_attach s x)⟩
+/-- Uniformize a finite family of prices without elaborating a dependent family
+of determinant bounds during four nested applications of choice. -/
+private theorem exists_uniform_monotone_price_mp {I : Type*} [Fintype I]
+    (P : I → ℝ → Prop)
+    (monotone : ∀ (i : I) (c c' : ℝ), c ≤ c' → P i c → P i c')
+    (paid : ∀ i : I, ∃ c : ℝ, 1 ≤ c ∧ P i c) :
+    ∃ conversion : ℝ, 0 ≤ conversion ∧ ∀ i : I, P i conversion := by
+  classical
+  choose cost one hPaid using paid
+  have nn (i : I) : 0 ≤ cost i := zero_le_one.trans (one i)
+  let conversion := 1 + ∑ i : I, cost i
+  have nnConversion : 0 ≤ conversion :=
+    add_nonneg zero_le_one (Finset.sum_nonneg fun i _ => nn i)
+  refine ⟨conversion, nnConversion, fun i => ?_⟩
+  have hsum : cost i ≤ ∑ j : I, cost j :=
+    Finset.single_le_sum (fun j _ => nn j) (Finset.mem_univ i)
+  have hc : cost i ≤ conversion :=
+    hsum.trans (le_add_of_nonneg_left (zero_le_one : (0 : ℝ) ≤ 1))
+  exact monotone i (cost i) conversion hc (hPaid i)
 
 universe u v
 
@@ -172,37 +186,31 @@ theorem twoPartition_abstract_convert_cell_bound
       exact ⟨fee, hfee, fun w hw B₁ close _ => works w hw B₁ close⟩
     · exact ⟨1, le_rfl, fun _ _ _ _ onto frame _ =>
         (full (twoPartition_nominal_onto_of_live_kernel (rows u) basis frame onto)).elim⟩
-  choose cost one comparison using convertCell
-  have costNN (i : L) (s : Bool) (room : rooms i s) (c : (tmpl i s room).centers) :
-      0 ≤ cost ⟨i, s, room, c⟩ := zero_le_one.trans (one ⟨i, s, room, c⟩)
-  have hRoom (i : L) (s : Bool) (room : rooms i s) :
-      ∃ B : ℝ, 0 ≤ B ∧ ∀ c : (tmpl i s room).centers, cost ⟨i, s, room, c⟩ ≤ B :=
-    exists_finset_upper_mp ((tmpl i s room).centers)
-      (fun c => cost ⟨i, s, room, c⟩) (costNN i s room)
-  choose B_room hB_room_nn hB_room using hRoom
-  have hSide (i : L) (s : Bool) :
-      ∃ B : ℝ, 0 ≤ B ∧ ∀ room : rooms i s, B_room i s room ≤ B :=
-    exists_finset_upper_mp (rooms i s) (B_room i s) (hB_room_nn i s)
-  choose B_side hB_side_nn hB_side using hSide
-  let B_chart (i : L) : ℝ := max (B_side i false) (B_side i true)
-  have hB_chart_nn (i : L) : 0 ≤ B_chart i := le_trans (hB_side_nn i false) (le_max_left _ _)
-  let conversion : ℝ := 1 + ∑ i : L, B_chart i
-  have nn : 0 ≤ conversion :=
-    add_nonneg zero_le_one (Finset.sum_nonneg fun i _ => hB_chart_nn i)
+  -- All local cells, including the vacuous nominal-nonsurjective cells, carry a
+  -- genuine monotone bound.  Uniformize them on the same finite registered
+  -- sigma index, without sending the dependent frame type through choose.
+  let P : Idx → ℝ → Prop := fun u fee =>
+    ∀ w ∈ (tmpl u.1 u.2.1 u.2.2.1).window u.2.2.2,
+      ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E h),
+        ‖B₁ - outputOrbitShape (u.2.2.1.val.shape (packet u.1)) w‖ ≤ r / 2 →
+        Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ (E n),
+          |(nativeRegisteredPencilMatrix j₀ (registeredDual u)
+            (fun l => rankQKernelGraph ((tmpl u.1 u.2.1 u.2.2.1).nominatedShape u.2.2.2) B₁
+              (rows u l)) ξ).det| ≤
+            fee * |(materialGridCenterMatrix j₀ dual basis B₁ frame ξ).det|
+  have hLocal (u : Idx) : ∃ fee : ℝ, 1 ≤ fee ∧ P u fee := convertCell u
+  have hMon (u : Idx) (fee larger : ℝ) (hle : fee ≤ larger) (hP : P u fee) : P u larger := by
+    intro w hw B₁ close onto frame ξ
+    exact (hP w hw B₁ close onto frame ξ).trans
+      (mul_le_mul_of_nonneg_right hle (abs_nonneg _))
+  classical
+  letI : Fintype Idx := by
+    dsimp only [Idx]
+    infer_instance
+  obtain ⟨conversion, nn, hPaid⟩ := exists_uniform_monotone_price_mp P hMon hLocal
   refine ⟨conversion, nn, ?_⟩
-  intro i s room c w hw B₁ hclose onto frame ξ
-  have h1 : cost ⟨i, s, room, c⟩ ≤ B_room i s room := hB_room i s room c
-  have h2 : B_room i s room ≤ B_side i s := hB_side i s room
-  have h3 : B_side i s ≤ B_chart i := by
-    cases s
-    · exact le_max_left _ _
-    · exact le_max_right _ _
-  have h4 : B_chart i ≤ ∑ j : L, B_chart j :=
-    Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
-  have hle : cost ⟨i, s, room, c⟩ ≤ conversion :=
-    (((h1.trans h2).trans h3).trans h4).trans (le_add_of_nonneg_left (zero_le_one : (0 : ℝ) ≤ 1))
-  exact (comparison ⟨i, s, room, c⟩ w hw B₁ hclose onto frame ξ).trans
-    (mul_le_mul_of_nonneg_right hle (abs_nonneg _))
+  intro i s room c w hw B₁ close onto frame ξ
+  exact hPaid ⟨i, s, room, c⟩ w hw B₁ close onto frame ξ
 
 attribute [local irreducible]
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
