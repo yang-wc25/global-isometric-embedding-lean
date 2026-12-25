@@ -53,12 +53,11 @@ required by the zero-deadlock Two-Band Stage-2 architecture:
 noncomputable section
 
 set_option autoImplicit false
-set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 250000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 
 open Set Function Filter Manifold Bundle Topology MeasureTheory Metric
 open GlobalEmbedding.Paper GlobalEmbedding.Offline
@@ -152,6 +151,187 @@ private abbrev band0Marks {n : ℕ} {M : Type u}
     (originalCutoffBody atlas chart i)
 
 
+private abbrev b0J (n stage m : ℕ) : ℕ :=
+  quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage m)
+    (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
+
+private abbrev b0T (stage : ℕ) (h : ℝ) : ℝ :=
+  (1 + 32 : ℝ) * h ^ (blockExponent stage / 2 - blockExponent stage / 640)
+
+private abbrev b0W (stage : ℕ) (h : ℝ) (htPos : 0 < b0T stage h / 128) : {s : ℝ // 0 < s} :=
+  ⟨b0T stage h / 128, htPos⟩
+
+private abbrev b0D0 (stage : ℕ) {h : ℝ} (hpos : 0 < h) : {t : ℝ // 0 < t} :=
+  ⟨Real.sqrt (h ^ blockExponent stage), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos hpos _)⟩
+
+private abbrev b0Geom {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {«ι» : Type v} [Fintype «ι»] (site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M) :
+    MixedPriceGeometry site.atlas :=
+  ⟨site.window, site.closed, site.inside⟩
+
+private abbrev b0Atoms {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
+    {a : ℝ} {own : M → «ι»}
+    {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
+      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+    (order degree slots : ℕ) (step₀ : {t : ℝ // 0 < t})
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀)) →
+      RadialFixedMomentPacket (arity i) degree slots) :=
+  fun i l => E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
+
+private abbrev b0Prim {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
+    {a : ℝ} {own : M → «ι»}
+    {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
+      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+    (stage order : ℕ) (scalar : ℝ) (par : PhysicalFeedbackParameters n stage)
+    (step₀ : {t : ℝ // 0 < t}) :=
+  fun i => E₀.chargedGridPrimary R order (nativeGridFeedbackDepth n stage - 520) scalar par
+    (x := blockExponent stage) (Or.inl rfl) i (b0D0 stage site.positive : ℝ) step₀
+
+private abbrev b0U0 {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
+    {a : ℝ} {own : M → «ι»}
+    {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
+      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+    (stage order degree slots : ℕ) (scalar : ℝ) (par : PhysicalFeedbackParameters n stage)
+    (step₀ : {t : ℝ // 0 < t})
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀)) →
+      RadialFixedMomentPacket (arity i) degree slots) :
+    MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
+  ⟨originalSiteLatticeWeight (b0Atoms E₀ order degree slots step₀ arity layout packets)
+    (b0Prim E₀ stage order scalar par step₀) (fun _ => (b0D0 stage site.positive : ℝ) ^ 2),
+    sampledPrimaryLabel⟩
+
+private abbrev b0LayoutU {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
+    {a : ℝ} {own : M → «ι»}
+    {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
+      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+    (order degree slots : ℕ) (step₀ : {t : ℝ // 0 < t})
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀)) →
+      RadialFixedMomentPacket (arity i) degree slots) : Type _ :=
+  Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀))),
+    Fin 1 × Fin (b0Atoms E₀ order degree slots step₀ arity layout packets j.1 j.2).count
+
+private abbrev b0VelocityEntry {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    {«ι» : Type v} [Fintype «ι»] [DecidableEq «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
+    {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
+    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
+    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
+    {a0 : ℝ} {own : M → «ι»}
+    {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
+      site (own xm) j₀ met (law (own xm)) (body (own xm)) a0 xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+    (stage order degree slots : ℕ) (scalar : ℝ) (par : PhysicalFeedbackParameters n stage)
+    (step₀ : {t : ℝ // 0 < t})
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀)) →
+      RadialFixedMomentPacket (arity i) degree slots)
+    (other : (ℕ ⊕ ℕ) → M → ℝ) (later : (ℕ ⊕ ℕ) → ℝ)
+    (lam valueFee : ℝ) (hLamPos : 0 < lam) (N : ℕ)
+    (coverN : MixedPrimaryCover site (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets))
+    (srcN : Fin (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).weight.count →
+      FixedGaussianMaterial site)
+    (a : Fin (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).weight.count) : Prop :=
+  ∃ O : Set (E n), IsOpen O ∧ coverN.body a ⊆ O ∧ O ⊆ (site.chart (coverN.source a)).target ∧
+    ForcingJet N (b0D0 stage site.positive) O (coverN.body a)
+      (fun z => (fullIntegerVelocityOperators
+        (WeightCarrierTable.integer
+          (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).weight
+          (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).label
+          (fun key => (chargedPhaseRegister srcN other key) ∘ ((site.chart (coverN.source a)).symm : E n → M))
+          (chargedWaveRegister (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).weight.count
+            (b0D0 stage site.positive) later))
+        (site.chart (coverN.source a)) z (some a)).1)
+      ((Real.sqrt ((b0Atoms E₀ order degree slots step₀ arity layout packets
+            ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1
+            ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).weight
+          ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).2.2) *
+        Real.sqrt ((((step₀ : ℝ) / (b0D0 stage site.positive : ℝ)) ^ n) *
+          ((R ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1.val).packet.density
+            ((Fintype.equivFin (E₀.chargedGridIndex R
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1 step₀)).symm
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).1 : ℝ) *
+          max 0 (E₀.actualStrength R order (nativeGridFeedbackDepth n stage - 520) scalar
+            ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1
+            ((Fintype.equivFin (E₀.chargedGridIndex R
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1 step₀)).symm
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).1
+            (b0D0 stage site.positive)
+            (physicalLatticeSite (step₀ : ℝ)
+              ((Fintype.equivFin (E₀.chargedGridIndex R
+                ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1 step₀)).symm
+                ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).2.val)))) *
+        ((2 : ℝ) ^ (N + 1) * materialNativeAmplitudePrice site.atlas (b0Geom site) (N + 1) *
+          ((groundParameterMenu n lam valueFee hLamPos).positionPrice (N + 1) : ℝ)) *
+        (1 + (2 : ℝ) ^ N * ‖(srcN a).frequency‖)) ∧
+    ForcingJet N (b0D0 stage site.positive) O (coverN.body a)
+      (fun z => (fullIntegerVelocityOperators
+        (WeightCarrierTable.integer
+          (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).weight
+          (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).label
+          (fun key => (chargedPhaseRegister srcN other key) ∘ ((site.chart (coverN.source a)).symm : E n → M))
+          (chargedWaveRegister (b0U0 E₀ stage order degree slots scalar par step₀ arity layout packets).weight.count
+            (b0D0 stage site.positive) later))
+        (site.chart (coverN.source a)) z (some a)).2)
+      ((Real.sqrt ((b0Atoms E₀ order degree slots step₀ arity layout packets
+            ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1
+            ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).weight
+          ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).2.2) *
+        Real.sqrt ((((step₀ : ℝ) / (b0D0 stage site.positive : ℝ)) ^ n) *
+          ((R ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1.val).packet.density
+            ((Fintype.equivFin (E₀.chargedGridIndex R
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1 step₀)).symm
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).1 : ℝ) *
+          max 0 (E₀.actualStrength R order (nativeGridFeedbackDepth n stage - 520) scalar
+            ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1
+            ((Fintype.equivFin (E₀.chargedGridIndex R
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1 step₀)).symm
+              ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).1
+            (b0D0 stage site.positive)
+            (physicalLatticeSite (step₀ : ℝ)
+              ((Fintype.equivFin (E₀.chargedGridIndex R
+                ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.1 step₀)).symm
+                ((Fintype.equivFin (b0LayoutU E₀ order degree slots step₀ arity layout packets)).symm a).1.2).2.val)))) *
+        ((2 : ℝ) ^ (N + 1) * materialNativeAmplitudePrice site.atlas (b0Geom site) (N + 1) *
+          ((groundParameterMenu n lam valueFee hLamPos).positionPrice (N + 1) : ℝ)) *
+        (1 + (2 : ℝ) ^ N * ‖(srcN a).frequency‖))
+
 /-- **Unconditional Band-0 (`x = blockExponent stage`) Stage-0 Calibrated Primary, Mean, Receiver,
 and Arbitrary-Order Native Velocity Closure**.
 
@@ -237,49 +417,42 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
     (hCount : ∀ xm : M, (R xm).packet.count ≤ ∑ o : «ι», Fintype.card (bank.Label o true))
     (hTrace : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R xm) true)
     (hRowBounds : ∀ xm : M,
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
-        (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
-      let t := (1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)
-      PurchasedNormalRowBounds (R xm).normal met J (R xm).packet.window t rowCost inverseCost)
+      PurchasedNormalRowBounds (R xm).normal met (b0J n stage (blockGrade stage))
+        (R xm).packet.window (b0T stage site.amplitude) rowCost inverseCost)
     (hRoomsAt :
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
-        (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
-      let w : {s : ℝ // 0 < s} :=
-        ⟨((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128, htPos⟩
       ∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
         (R xm).packet.PolynomialGaussianBounds (radius * site.amplitude ^ par.β) quote.«λ»
           (radialMaterialValueFee n radius quote.gaussianValue) ∧
         ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
             bank.productMassFee ∧
           ∀ a, ((R xm).packet.density a : ℝ) ≤ bank.productMassFee) ∧
-        ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z
-          (radialMaterialJointFee n J radius quote.gaussianValue jointCost))
+        ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice
+          (b0J n stage (blockGrade stage)) (b0W stage site.amplitude htPos) Z
+          (radialMaterialJointFee n (b0J n stage (blockGrade stage)) radius quote.gaussianValue jointCost))
     (hJets :
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
-        (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
-      let w : {s : ℝ // 0 < s} :=
-        ⟨((1 + 32 : ℝ) * site.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 128, htPos⟩
-      let fees := quote.radialStageSourceFees ⟨site.window, site.closed, site.inside⟩ stage J slow jointCost
-      let target := E₀.sharedTargets R order scalar
-      ∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-        WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fees k).1 ∧
-        ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
-          (target k).densityRead R E₀ order k scalar i a z) (fees k).2)
+      ∀ k ≤ b0J n stage (blockGrade stage), ∀ i : ↥E₀.labels,
+        WeightedJetBound (b0J n stage (blockGrade stage) - k) (b0W stage site.amplitude htPos)
+          (E₀.equation R i).domain
+          (fun z => (b0W stage site.amplitude htPos : ℝ) ^ k •
+            (E₀.sharedTargets R order scalar k).chartRead i z)
+          (quote.radialStageSourceFees (b0Geom site) stage (b0J n stage (blockGrade stage))
+            slow jointCost k).1 ∧
+        ∀ a, WeightedJetBound (b0J n stage (blockGrade stage) - k) (b0W stage site.amplitude htPos)
+          (E₀.equation R i).domain
+          (fun z => (b0W stage site.amplitude htPos : ℝ) ^ k •
+            (E₀.sharedTargets R order scalar k).densityRead R E₀ order k scalar i a z)
+          (quote.radialStageSourceFees (b0Geom site) stage (b0J n stage (blockGrade stage))
+            slow jointCost k).2)
     (hFloor :
-      let p := nativeGridFeedbackDepth n stage - 520
-      let target := E₀.sharedTargets R order scalar
-      let G := E₀.gaussian R order
       ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-        (1 / 2 : ℝ) ≤ ∑ k : Fin (p + 1), (Real.sqrt (site.amplitude ^ blockExponent stage)) ^ k.val *
-          (target k.val).intensities R E₀ k.val scalar i z
-            ((G i).labels z a).1 ((G i).labels z a).2)
+        (1 / 2 : ℝ) ≤ ∑ k : Fin ((nativeGridFeedbackDepth n stage - 520) + 1),
+          (Real.sqrt (site.amplitude ^ blockExponent stage)) ^ k.val *
+          (E₀.sharedTargets R order scalar k.val).intensities R E₀ k.val scalar i z
+            ((E₀.gaussian R order i).labels z a).1 ((E₀.gaussian R order i).labels z a).2)
     (hPrimaryBudget :
-      let depth := nativeGridFeedbackDepth n stage
-      let p := depth - 520
-      let observer := quarticFeedbackBase (blockGrade stage) depth (0 : Fin 2).castSucc
-      let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (blockGrade stage))
-        depth (0 : Fin 2).castSucc + 3
-      quote.RadialPrimaryBudget ⟨site.window, site.closed, site.inside⟩ par p observer J
+      quote.RadialPrimaryBudget (b0Geom site) par (nativeGridFeedbackDepth n stage - 520)
+        (quarticFeedbackBase (blockGrade stage) (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc)
+        (b0J n stage (blockGrade stage))
         (degrees stage) slow jointCost (angular stage) coord epsAt site.amplitude)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
@@ -288,88 +461,92 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
     (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀)) →
       RadialFixedMomentPacket (arity i) (degrees stage) slots)
     (other : (ℕ ⊕ ℕ) → M → ℝ) (later : (ℕ ⊕ ℕ) → ℝ) :
-    let depth := nativeGridFeedbackDepth n stage
-    let p := depth - 520
-    let m := blockGrade stage
-    let grade := quarticFeedbackBase m depth (0 : Fin 2).castSucc
-    let geometry : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
-    let d₀ : {t : ℝ // 0 < t} :=
-      ⟨Real.sqrt (site.amplitude ^ blockExponent stage),
-        Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-    let band₀ : blockExponent stage = blockExponent stage ∨
-        blockExponent stage = blockExponent stage + 2 * par.β := Or.inl rfl
-    let atoms := fun i l => E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
-    let prim := fun i => E₀.chargedGridPrimary R order p scalar par band₀ i d₀ step₀
-    let U₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M :=
-      ⟨originalSiteLatticeWeight atoms prim (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
-    let wave := chargedWaveRegister U₀.weight.count d₀ later
     ∃ (raw : NativeGridSeedCosts),
-      pricedGridParameters (κ := ℕ ⊕ ℕ) (q := codim₁) j₀ dual normal site.atlas geometry stage m rates raw = par ∧
+      pricedGridParameters (κ := ℕ ⊕ ℕ) (q := codim₁) j₀ dual normal site.atlas (b0Geom site)
+        stage (blockGrade stage) rates raw = par ∧
       raw.primaryCount.loss = (n : ℝ≥0) * 2 + finiteSpectralCalibration n dimension exponent ∧
       raw.primary.loss = ((n : ℝ≥0) * 2 + finiteSpectralCalibration n dimension exponent) +
-        quarticFeedbackOrder m depth ∧
+        quarticFeedbackOrder (blockGrade stage) (nativeGridFeedbackDepth n stage) ∧
       (∀ i, (raw.mean i).loss = (costs.mean i).loss) ∧
       raw.meanError = costs.meanError ∧
-      let bookOut := prepaidGridBook (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := codim₁) (M := M) j₀ dual normal m depth
-        (fun j => (rates j).buffered) (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage m)
-        (nativeGridCountRate «ι» n)
-      ∃ (src : Fin U₀.weight.count → FixedGaussianMaterial site),
-        let phase := chargedPhaseRegister src other
-        let installed := site.withMaterialPhases phase wave
-        ∃ (cover : MixedPrimaryCover installed U₀),
+      ∃ (src : Fin (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.count →
+          FixedGaussianMaterial site),
+        ∃ (cover : MixedPrimaryCover
+            (site.withMaterialPhases (chargedPhaseRegister src other)
+              (chargedWaveRegister (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.count
+                (b0D0 stage site.positive) later))
+            (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets)),
           cover.countRate = raw.primaryCount.coefficient ∧
           cover.loss = ((n : ℝ≥0) * 2) * ⟨par.β, par.beta_pos.le⟩ ∧
           (cover.loss : ℝ) ≤ (raw.primaryCount.loss : ℝ) * (par.β + par.η) ∧
           E₀.ChargedBufferedLayout R cover src
-            (E₀.chargedGridPhaseData R order step₀ d₀ atoms)
-            (E₀.chargedGridRoom R order step₀ atoms) ∧
-          U₀.weight.mean = 0 ∧
-          (∀ a : Fin U₀.weight.count, U₀.label a = Finsupp.single (.inl a.val) 1) ∧
-          (∃ mean₀ : MaterialGridMeanData (q := codim₁) j₀ dual normal site phase wave
-              stage m rates raw U₀ U₀ U₀ (0 : Fin 2).castSucc,
+            (E₀.chargedGridPhaseData R order step₀ (b0D0 stage site.positive)
+              (b0Atoms E₀ order (degrees stage) slots step₀ arity layout packets))
+            (E₀.chargedGridRoom R order step₀
+              (b0Atoms E₀ order (degrees stage) slots step₀ arity layout packets)) ∧
+          (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.mean = 0 ∧
+          (∀ a : Fin (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.count,
+            (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).label a =
+              Finsupp.single (.inl a.val) 1) ∧
+          (∃ mean₀ : MaterialGridMeanData (q := codim₁) j₀ dual normal site
+              (chargedPhaseRegister src other)
+              (chargedWaveRegister (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.count
+                (b0D0 stage site.positive) later)
+              stage (blockGrade stage) rates raw
+              (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets)
+              (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets)
+              (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets)
+              (0 : Fin 2).castSucc,
             ∀ a z, mean₀.value a z =
-              ((((grade + 3 : ℕ) : ℝ≥0) * (raw.mean 0).coefficient : ℝ≥0) : ℝ) *
+              ((((quarticFeedbackBase (blockGrade stage) (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3 : ℕ) : ℝ≥0) *
+                (raw.mean 0).coefficient : ℝ≥0) : ℝ) *
                 site.δ ^ (-3 / 2 : ℝ)) ∧
           (∀ j : Fin 3, ∀ y : ℝ, (y = blockExponent stage ∨ y = blockExponent stage + 2 * par.β) →
             ∀ o : «ι», ∀ z ∈ site.obs o,
-              let v : {t : ℝ // 0 < t} :=
+              (site.withMaterialPhases (chargedPhaseRegister src other)
+                (chargedWaveRegister (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.count
+                  (b0D0 stage site.positive) later)).observedVelocityWindow
+                (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets)
+                o (quarticFeedbackSourceOrder (blockGrade stage) (nativeGridFeedbackDepth n stage) j)
                 ⟨Real.sqrt (site.amplitude ^ y), Real.sqrt_pos.mpr (Real.rpow_pos_of_pos site.positive _)⟩
-              installed.observedVelocityWindow U₀ o (quarticFeedbackSourceOrder m depth j) v
-                (bookOut.2 0) (par.β + par.η) 0 z) ∧
-          (∀ N : ℕ, ∃ coverN : MixedPrimaryCover site U₀,
+                ((prepaidGridBook (κ := ℕ ⊕ ℕ) («ι» := «ι») (q := codim₁) (M := M) j₀ dual normal
+                  (blockGrade stage) (nativeGridFeedbackDepth n stage)
+                  (fun j => (rates j).buffered)
+                  (raw.physicalAtlasPrices site.atlas site.window site.closed site.inside stage (blockGrade stage))
+                  (nativeGridCountRate «ι» n)).2 0)
+                (par.β + par.η) 0 z) ∧
+          (∀ N : ℕ, ∃ coverN : MixedPrimaryCover site
+              (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets),
             coverN.countRate = (primaryGridCountRate n (physicalMaterialOverlap (n := n) M «ι» *
               (∑ o : «ι», Fintype.card (bank.Label o true)) * slots) 2 2).coefficient ∧
             coverN.loss = (primaryGridCountRate n (physicalMaterialOverlap (n := n) M «ι» *
               (∑ o : «ι», Fintype.card (bank.Label o true)) * slots) 2 2).loss * ⟨par.β, par.beta_pos.le⟩ ∧
-            ∃ srcN : Fin U₀.weight.count → FixedGaussianMaterial site,
+            ∃ srcN : Fin (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.count →
+                FixedGaussianMaterial site,
               E₀.ChargedBufferedLayout R coverN srcN
-                (E₀.chargedGridPhaseData R order step₀ d₀ atoms)
-                (E₀.chargedGridRoom R order step₀ atoms) ∧
-              ∀ a : Fin U₀.weight.count,
-                let e := site.chart (coverN.source a)
-                let φ := fun key => (chargedPhaseRegister srcN other key) ∘ (e.symm : E n → M)
-                let tab := WeightCarrierTable.integer U₀.weight U₀.label φ wave
-                let tariffN := (2 : ℝ) ^ (N + 1) * materialNativeAmplitudePrice site.atlas geometry (N + 1) *
-                  ((groundParameterMenu n quote.«λ» (radialMaterialValueFee n radius quote.gaussianValue)
-                    quote.numbers.2.2.2.2.2.2.2.2.1).positionPrice (N + 1) : ℝ)
-                let layoutU := Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀))),
-                  Fin 1 × Fin (atoms j.1 j.2).count
-                let enumU : Fin U₀.weight.count ≃ layoutU := (Fintype.equivFin layoutU).symm
-                let roomU := (enumU a).1.1
-                let pickU := (Fintype.equivFin (E₀.chargedGridIndex R roomU step₀)).symm (enumU a).1.2
-                let centerU := physicalLatticeSite (step₀ : ℝ) pickU.2.val
-                let jacU := ((step₀ : ℝ) / (d₀ : ℝ)) ^ n
-                let magU := Real.sqrt ((atoms roomU (enumU a).1.2).weight (enumU a).2.2) *
-                  Real.sqrt (jacU * ((R roomU.val).packet.density pickU.1 : ℝ) *
-                    max 0 (E₀.actualStrength R order p scalar roomU pickU.1 d₀ centerU))
-                let feeN := magU * tariffN * (1 + (2 : ℝ) ^ N * ‖(srcN a).frequency‖)
-                ∃ O : Set (E n), IsOpen O ∧ coverN.body a ⊆ O ∧ O ⊆ e.target ∧
-                  ForcingJet N d₀ O (coverN.body a) (fun z => (fullIntegerVelocityOperators tab e z (some a)).1) feeN ∧
-                  ForcingJet N d₀ O (coverN.body a) (fun z => (fullIntegerVelocityOperators tab e z (some a)).2) feeN) := by
+                (E₀.chargedGridPhaseData R order step₀ (b0D0 stage site.positive)
+                  (b0Atoms E₀ order (degrees stage) slots step₀ arity layout packets))
+                (E₀.chargedGridRoom R order step₀
+                  (b0Atoms E₀ order (degrees stage) slots step₀ arity layout packets)) ∧
+              ∀ a : Fin (b0U0 E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets).weight.count,
+                b0VelocityEntry E₀ stage order (degrees stage) slots scalar par step₀ arity layout packets
+                  other later quote.«λ» (radialMaterialValueFee n radius quote.gaussianValue)
+                  quote.numbers.2.2.2.2.2.2.2.2.1 N coverN srcN a) := by
   subst par
-  intro depth p m grade geometry d₀ band₀ atoms prim U₀ wave
+  let depth := nativeGridFeedbackDepth n stage
+  let p := depth - 520
+  let m := blockGrade stage
+  let grade := quarticFeedbackBase m depth (0 : Fin 2).castSucc
+  let geometry : MixedPriceGeometry site.atlas := ⟨site.window, site.closed, site.inside⟩
   let fixed := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := codim₁) j₀ dual normal site.atlas geometry stage m rates
     (calibratedSpatialMomentGaussianSeedCosts costs site.atlas geometry stage m 1 1 dimension exponent 1 1 1 1)
+  let d₀ : {t : ℝ // 0 < t} := b0D0 stage site.positive
+  let band₀ : blockExponent stage = blockExponent stage ∨
+      blockExponent stage = blockExponent stage + 2 * fixed.β := Or.inl rfl
+  let atoms := b0Atoms E₀ order (degrees stage) slots step₀ arity layout packets
+  let prim := b0Prim E₀ stage order scalar fixed step₀
+  let U₀ : MixedPhysicalWeight (ℕ ⊕ ℕ) n M := b0U0 E₀ stage order (degrees stage) slots scalar fixed step₀ arity layout packets
+  let wave := chargedWaveRegister U₀.weight.count d₀ later
   let observer : ℕ → ℕ := fun k =>
     quarticFeedbackBase (blockGrade k) (nativeGridFeedbackDepth n k) (0 : Fin 2).castSucc
   let Jₘ := grade + 2
@@ -632,9 +809,11 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
             rw [hsame.iteratedFDerivWithin (𝕜 := ℝ) k hhere]
             exact hsecondδ.restrict_bound hvo hhere)
   -- 7. Arbitrary-order `N : ℕ` native velocity jets on Band 0 (zero `N`-loss in `h`-exponent!).
-  refine ⟨raw, hActEq, hLosses.1, hLosses.2.1, hLosses.2.2.1, hLosses.2.2.2,
-    src, cover, hCntEq, hLossEq, hLossLe, hLayout, rfl, fun _ => rfl,
-    ⟨mean₀, fun _ _ => rfl⟩, hVel, ?_⟩
+  refine Exists.intro raw (And.intro hActEq (And.intro hLosses.1 (And.intro hLosses.2.1
+    (And.intro hLosses.2.2.1 (And.intro hLosses.2.2.2
+      (Exists.intro src (Exists.intro cover (And.intro hCntEq (And.intro hLossEq
+        (And.intro hLossLe (And.intro hLayout (And.intro rfl (And.intro (fun _ => rfl)
+          (And.intro (Exists.intro mean₀ (fun _ _ => rfl)) (And.intro hVel ?_)))))))))))))))
   intro N
   have hArb :=
     E₀.charged_sitewise_native_velocities_on_buffer R order p N sheets slots scalar fixed band₀
@@ -645,7 +824,8 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
   have hArbSpec := hArb.choose_spec
   let srcN := hArbSpec.2.2.choose
   have hSrcSpec := hArbSpec.2.2.choose_spec
-  exact ⟨coverN, hArbSpec.1, hArbSpec.2.1, srcN, hSrcSpec.1, fun a => (hSrcSpec.2 a).2.2.2.2.2.2⟩
+  exact Exists.intro coverN (And.intro hArbSpec.1 (And.intro hArbSpec.2.1
+    (Exists.intro srcN (And.intro hSrcSpec.1 (fun a => (hSrcSpec.2 a).2.2.2.2.2.2)))))
 
 end Band0Stage0
 
