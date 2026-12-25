@@ -1176,8 +1176,8 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               min quote.η (min (radius / 2) ((1 / 8) / (1 + |K_reader 0|))) ≤ R_row₂ 0 := by
             rw [hRrow₂0Eq]
             linarith only [hMotLe]
-          exact twoBand_root_scale_row_deriv_frame_jet_ambient
-            (n := n) (h := criticalDim n - n) (p := criticalDim n)
+          exact twoBand_root_scale_row_deriv_frame_jet
+            (n := n)
             (J := J₂ 0) (y := y xm) (row := N.row) (frame := N.frame)
             htBigPos hScaleEq0 hB0 hFrLe ⟨h2t, hR0, hD0, hF0⟩
         | succ k =>
@@ -1194,8 +1194,8 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           have hBk : tolerance + Kfast₂ + quote.η ≤ R_row₂ (k + 1) := by
             simpa only [R_row₂, if_neg (Nat.succ_ne_zero k)] using
               (le_rfl : tolerance + Kfast₂ + quote.η ≤ tolerance + Kfast₂ + quote.η)
-          exact twoBand_root_scale_row_deriv_frame_jet_ambient
-            (n := n) (h := criticalDim n - n) (p := criticalDim n)
+          exact twoBand_root_scale_row_deriv_frame_jet
+            (n := n)
             (J := J₂ (k + 1)) (y := y xm) (row := N.row) (frame := N.frame)
             htBigPos hScaleEqK hBk le_rfl ⟨h2t, hRk, hDk, hFk⟩
       exact twoBand_root_single_room_of_nominal_eq (nomW := nom) (nomC := nom)
