@@ -224,19 +224,20 @@ private lemma build_cell_room_and_conditioning_pack
     (P_old : MaterialHaarRoom μ body N y)
     (sheet₀ : H) (d₀ : ℕ)
     (mark_cell : E n → body sheet₀ d₀ → MeanAngularMark n)
-    (G_ang : NativeGaussianAngularField (E n) (StressCoordinateModel n) (criticalDim n - n) (NativeMarkSource 96 d₀)
-      (EuclideanSpace.basisFun (Fin n) ℝ).toBasis N)
     (offset : E n → NativeMarkSource 96 d₀)
     (freqFn : E n × NativeMarkSource 96 d₀ → StrongDual ℝ (E n))
+    (G_ang : NativeAngularField N (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (fderiv ℝ N.row)
+      freqFn (y, offset y))
     (hoffsetSmooth : ContDiffOn ℝ ∞ offset P_old.window)
     (hinside : ∀ z ∈ P_old.window, ∀ t : body sheet₀ d₀, (z, offset z + P_old.samplingRadius • t.val) ∈ G_ang.guard)
     (hrealizes : ∀ z ∈ P_old.window, ∀ t : body sheet₀ d₀,
       let p := (z, offset z + P_old.samplingRadius • t.val)
-      mark_cell z t = N.complexColumnMark z (freqFn p) (G_ang.right p 0) (G_ang.right p 1)
-        (nativeGaussianMass (markHessianForm (G_ang.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)))
-    (hmass : μ sheet₀ d₀ (body sheet₀ d₀) ≠ 0 ∧ μ sheet₀ d₀ (body sheet₀ d₀) ≠ ⊤)
-    (hinteg : ∀ z ∈ P_old.window, Integrable (mark_cell z) (compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀)))
-    (hreg : ContDiffOn ℝ ∞ (fun z => ∫ t : body sheet₀ d₀, mark_cell z t ∂(compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀))) P_old.window)
+      mark_cell z t = N.complexColumnMark z (freqFn p) (G_ang.right p 0) (G_ang.right p 1) (G_ang.gaussianMass p))
+    (hmass : 0 < compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀) univ)
+    (hinteg : ∀ z ∈ P_old.window, Integrable (fun t => N.primaryIntegrand z (mark_cell z t))
+      (compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀)))
+    (hreg : ContDiffOn ℝ ∞ (fun z => N.primaryColumn z
+      (compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀)) (mark_cell z)) P_old.window)
     (α : ℝ) (hα : 0 < α)
     (c : E n) (hc : c ∈ P_old.window) (t_cell : body sheet₀ d₀)
     (win_orig : Set (E n)) (hwin : P_old.window = win_orig)
@@ -529,7 +530,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hrealizes_cell : ∀ z ∈ P_old.window, ∀ t : bodies fz.haarSheet cell.d,
       let p := (z, offset z + P_old.samplingRadius • t.val)
       mark_cell z t = R.normal.complexColumnMark z (freqFn p) (G_ang.right p 0) (G_ang.right p 1)
-        (nativeGaussianMass (markHessianForm (G_ang.hessian p) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM)) := by
+        (G_ang.gaussianMass p) := by
     intro z _ t
     let pt := (jet z, offset z + P_old.samplingRadius • t.val)
     exact complexColumnMark_one_mul_one R.normal z
@@ -599,8 +600,21 @@ theorem slotConditioning_of_originalRadialRoomTrace
         (G_ang.left (c, offset c + P_old.samplingRadius • t_cell.val))
         (G_ang.hessian (c, offset c + P_old.samplingRadius • t_cell.val))) ε_sep :=
     hratio_cell.symm ▸ hsep
+  have hfloor_bd : ∀ u : E n, floor * ‖u‖ ^ 2 ≤
+      markHessianForm (α • H_nom) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u := hA.1
+  have him_bd : ‖markHessianForm (α • H_nom) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang := hA.2.1
+  have hre_bd : ‖markHessianForm (α • H_nom) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang := hA.2.2.1
+  have hfreq_bd : ‖α • ξ_nom‖ ≤ freq := hA.2.2.2.1
+  have hright_bd : ‖(fun l : Fin 2 => (radialGainFactor n α / α) • r_nom l)‖ ≤ Bβ := hA.2.2.2.2.1
+  have hleft_bd : ∀ l : Fin 2, ‖(radialGainFactor n α / α)⁻¹ • l_nom l‖ ≤ B_left := hA.2.2.2.2.2
+  have hgram_bd :
+      let pair := nativePhysicalPair j₀ met eb (jet c).2.1 (jet c).2.2 ξ_nom r_nom l_nom
+      gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram := hB.1
+  have hcomp_bd :
+      ContinuousLinearMap.opNorm (E := StrongDual ℝ (jet c).2.1.ker) (F := StrongDual ℝ (E n))
+        (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ (jet c).2.1 (α • ξ_nom)) ≤ B_comp := hB.2
   exact build_cell_room_and_conditioning_pack (H := Host) (μ := laws) (body := bodies)
-    P_old fz.haarSheet cell.d mark_cell G_ang offset freqFn
+    P_old fz.haarSheet cell.d mark_cell offset freqFn G_ang
     hoffsetSmooth hinside_cell hrealizes_cell
     hpaid_at.1 (fun z hz => (hpaid_at.2.2.2 z (hinto hz)).1) (hpaid_at.2.2.1.mono hinto)
     α hα_pos c hcP t_cell R.packet.window hwindow.symm
@@ -610,7 +624,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
     (jet c).2.1 (jet c).2.2 rfl rfl
     ξ_nom r_nom l_nom H_nom
     rfl rfl rfl rfl hfreq_tgt hsep_p hcorank₀
-    hA.1 hA.2.1 hA.2.2.1 hA.2.2.2.1 hA.2.2.2.2.1 hA.2.2.2.2.2 hB.1 hB.2
+    hfloor_bd him_bd hre_bd hfreq_bd hright_bd hleft_bd hgram_bd hcomp_bd
 
 /-- **Generic Local Phase Extension to `rim.affine` Pointwise Agreement**:
 For ANY `D : LocalMaterialPhase n M` with `D.chart = site.chart o`, `D.phase = GaussianPrimary.phase ξ c`,
