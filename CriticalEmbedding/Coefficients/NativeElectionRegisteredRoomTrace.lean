@@ -89,6 +89,18 @@ attribute [local irreducible]
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.registered_sheet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Address.directionAt
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.frozen_mean_jet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRegisteredPencilMatrix
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialSourceSplit
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialMomentCommonRead
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialMomentHaar
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialOtherSheetMass
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialBodies
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialLaws
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialSheetKey
+  CriticalEmbedding.Endpoint.compactMaterialHaar
 
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
@@ -265,13 +277,14 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
   have magnitudes:=quartic_fastest_coefficients (e:=blockExponent stage) word fine hp one par.beta_pos.le mass
   have paid:=applyPrice stage par h hp one thin R₁ R₂ tr₁ tr₂ j k z₁ h₁ z₂ h₂ L hL
     shift (coeff a) (coeff b) ρ₀ (Real.rpow_pos_of_pos hp _) (magnitudes a ha).1 (magnitudes b hb).1
+  let α := fun v : ℝ => 1 + radius * (v + 1 / 2)
   let event:Set ((nativeRadialBodies (ordinaryBody i₁) (R₁.packet.sheet j) (R₁.packet.arity j))×
       (nativeRadialBodies (ordinaryBody i₂) (R₂.packet.sheet k) (R₂.packet.arity k))):={u |
     let u₁:=nativeRadialSourceSplit _ (A.take u.1).val
     let u₂:=nativeRadialSourceSplit _ (B₂.take u.2).val
     |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
-      (shift+((1+radius*(u₁.2+1/2))*coeff a) • A.live.directionAt (book:=cbk) raw₁ radius u₁.1+
-        ((1+radius*(u₂.2+1/2))*coeff b) • L (B₂.live.directionAt (book:=cbk) raw₂ radius u₂.1))).det|≤
+      (shift+(α u₁.2*coeff a) • A.live.directionAt (book:=cbk) raw₁ radius u₁.1+
+        (α u₂.2*coeff b) • L (B₂.live.directionAt (book:=cbk) raw₂ radius u₂.1))).det|≤
       gain*ρ₀^n*h^par.η}
   have proj:=material_radial_moment_pair_price R₁.packet.sheet R₂.packet.sheet
     R₁.packet.arity arity₁ R₂.packet.arity arity₂ shape₁ shape₂ j k event
@@ -281,16 +294,35 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
     congr 2 <;> ring
   let key₁:=R₁.packet.key j ∘ angle₁
   let key₂:=R₂.packet.key k ∘ angle₂
+  have same_vec (x : radialMomentBody arity₁ × radialMomentBody arity₂) :
+      shift + coeff a • f₁ x.1 + coeff b • f₂ x.2 =
+      let u₁ := nativeRadialSourceSplit _ (A.take (key₁ x.1)).val
+      let u₂ := nativeRadialSourceSplit _ (B₂.take (key₂ x.2)).val
+      shift + (α u₁.2 * coeff a) • A.live.directionAt (book := cbk) raw₁ radius u₁.1 +
+        (α u₂.2 * coeff b) • L (B₂.live.directionAt (book := cbk) raw₂ radius u₂.1) := by
+    dsimp only [f₁, f₂, key₁, key₂, α, Function.comp_apply]
+    rw [smul_smul, smul_smul, mul_comm (coeff a), mul_comm (coeff b)]
   have same:{x:radialMomentBody arity₁×radialMomentBody arity₂ |
       |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
         (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^par.detLoss}=
       Prod.map key₁ key₂ ⁻¹' event:=by
     ext x
-    simp only [event,Set.mem_preimage,Set.mem_setOf_eq,Prod.map_apply,f₁,f₂,smul_smul,
-      mul_comm (coeff a),mul_comm (coeff b),power,key₁,key₂,Function.comp_apply]
-  rw [same]
-  exact proj.trans (mul_le_mul_of_nonneg_left paid
-    (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg))
+    change |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
+        (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss ↔ _
+    rw [same_vec x, ← power]
+    rfl
+  have h1 : ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
+      {x | |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
+        (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss} =
+      ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
+        (Prod.map key₁ key₂ ⁻¹' event) :=
+    congrArg (((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real) same
+  have h2 : ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
+      ((R₁.packet.sheetLaw j).prod (R₂.packet.sheetLaw k)).real event ≤
+      ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
+      (hmenu.choose * h ^ (exponent * par.η - 2 * (d₀ : ℝ) * par.β)) :=
+    mul_le_mul_of_nonneg_left paid (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
+  exact h1.le.trans (proj.trans h2)
 
 
 
