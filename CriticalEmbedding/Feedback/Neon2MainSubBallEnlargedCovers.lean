@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2MainSubBallEnlargedCoversCore
+import CriticalEmbedding.Feedback.Neon2MainSubBallRawGeometry
 
 noncomputable section
 
@@ -293,31 +293,18 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hLayNe : Nonempty lay₁ := ⟨⟨⟨i₁, ⟨0, hCardPos⟩⟩, 0, ⟨0, hslots₁⟩⟩⟩
     exact @Fintype.card_pos lay₁ _ hLayNe
   -- 2. Construct dummy standard covers `(rawCov₀, src₀, layoutRaw₀)` & `(rawCov₁, src₁, layoutRaw₁)`
-  have hRaw₀ :=
-    E₀.charged_sitewise_native_velocities_with_center_radius R₀ 0 0 0 sheets₀ slots₀ 0 par
-      (Or.inl rfl) site.small step₀ hStep₀ w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
-      rate₀ value₀ hRate₀ hEarly₀ hAdm₀ atoms₀ (fun _ _ => le_rfl) other later
-  have hRaw₀' : ∃ cover : MixedPrimaryCover site U₀, _ := hRaw₀
-  let rawCov₀ := hRaw₀'.choose
-  have hRaw₀Spec := hRaw₀'.choose_spec
-  let src₀ := hRaw₀Spec.2.2.choose
-  have hSrc₀Spec := hRaw₀Spec.2.2.choose_spec
-  have layoutRaw₀ := hSrc₀Spec.1
-  have smallBody₀ := hSrc₀Spec.2.1
-  have rows₀ := hSrc₀Spec.2.2
-  have hRaw₁ :=
-    E₁.charged_sitewise_native_velocities_with_center_radius R₁ 0 0 0 sheets₁ slots₁ 0 par
-      (Or.inr rfl) site.small step₁ hStep₁ w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
-      rate₁ value₁ hRate₁ hEarly₁ hAdm₁ atoms₁ (fun _ _ => le_rfl) other later
+  trace "EC_before_raw_band_zero"
+  obtain ⟨rawCov₀, src₀, layoutRaw₀, smallBody₀, rows₀⟩ :=
+    ecRawBandGeometry site R₀ E₀ par (Or.inl rfl) sheets₀ hslots₀ step₀ hStep₀
+      w₀ hWithin₀ hBumps₀ hSiteSmall hCntLe₀ hCut₀
+      rate₀ value₀ hRate₀ hEarly₀ hAdm₀ arity₀ shape₀ node₀ weight₀ hpos₀ htot₀ other later
+  trace "EC_raw_band_zero_paid"
   let U₁_raw : Weight := ⟨originalSiteLatticeWeight atoms₁ prim₁ (fun _ => (d₁ : ℝ) ^ 2), sampledPrimaryLabel⟩
-  have hRaw₁' : ∃ cover : MixedPrimaryCover site U₁_raw, _ := hRaw₁
-  let rawCov₁ := hRaw₁'.choose
-  have hRaw₁Spec := hRaw₁'.choose_spec
-  let src₁ := hRaw₁Spec.2.2.choose
-  have hSrc₁Spec := hRaw₁Spec.2.2.choose_spec
-  have layoutRaw₁ := hSrc₁Spec.1
-  have smallBody₁ := hSrc₁Spec.2.1
-  have rows₁ := hSrc₁Spec.2.2
+  obtain ⟨rawCov₁, src₁, layoutRaw₁, smallBody₁, rows₁⟩ :=
+    ecRawBandGeometry site R₁ E₁ par (Or.inr rfl) sheets₁ hslots₁ step₁ hStep₁
+      w₁ hWithin₁ hBumps₁ hSiteSmall hCntLe₁ hCut₁
+      rate₁ value₁ hRate₁ hEarly₁ hAdm₁ arity₁ shape₁ node₁ weight₁ hpos₁ htot₁ other later
+  trace "EC_raw_band_one_paid"
   have hSrc₁Std : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
   let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ hCoarseWin₁ hSrc₁Std
   let phaseW2 := twoPartitionPhaseRegister src₀ phase₁ other
@@ -335,7 +322,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     enlarge_chargedBufferedCover_self (site := site) (installed := instW2) (fun _ => rfl) R₀ E₀ w₀ hBumps₀ hWide₀
       U₀ U₀.label (fun a => .inl a.val) hLab₀
       rawCov₀ src₀ (E₀.chargedGridPhaseData R₀ 0 step₀ (d₀ : ℝ) atoms₀) room₀ layoutRaw₀
-      cutRad₀ (fun a => by rw [(rows₀ a).2.2.1]; exact smallBody₀ a)
+      cutRad₀ smallBody₀
       extraBody₀ (fun a => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   let cover_en₀ := hEn₀.choose
@@ -350,7 +337,7 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     enlarge_chargedBufferedCover_self (site := site) (installed := instW2) (fun _ => rfl) R₁ E₁ w₁ hBumps₁ hWide₁
       U₁_raw P₀.label (fun k => .inr k.val) hLab₁
       rawCov₁ src₁ (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) atoms₁) room₁ layoutRaw₁
-      cutRad₁ (fun k => by rw [(rows₁ k).2.2.1]; exact smallBody₁ k)
+      cutRad₁ smallBody₁
       extraBody₁ (fun k => (isCompact_closedBall _ _).inter_right isClosed_closedBall)
       (fun _ => inter_subset_left) (fun _ => inter_subset_right)
   let cover_en₁ := hEn₁.choose
@@ -360,11 +347,13 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   have hSrc_en₁ := hEn₁Spec.2.2.1
   have hPrim_en₁ := hEn₁Spec.2.2.2.1
   have hExtra_en₁ := hEn₁Spec.2.2.2.2
+  trace "EC_both_enlarged_covers_paid"
   -- 4. Instantiate W2 carrier oracle + solving-ball affine germs on `(cover_en₀, cover_en₁)`
   have hW2Inst := hW2All src₀ src₁ hSrc₁Std cover_en₀ cover_en₁ layout_en₀ layout_en₁
     hSmall_en₀ hSmall_en₁
     (fun a => ⟨(rows₀ a).2.2.1, (rows₀ a).2.2.2.2.1⟩)
     (fun k => ⟨(rows₁ k).2.2.1, (rows₁ k).2.2.2.2.1⟩)
+  trace "EC_W2_oracle_instantiated"
   -- 5. Exact frequency equality for every `src₀ u` and `src₁ k`
   have hFreq₀ (u : Fin U₀.weight.count) :
       (src₀ u).frequency =
@@ -396,22 +385,25 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ _).mp (pick₁ k).2.property)
     exact h1.trans (chargedGridPhaseAt_freq_eq R₁ E₁ 0 step₁ (d₁ : ℝ) atoms₁
       ((Fintype.equivFin _).symm k) hAct)
-  refine Exists.intro hPos₀ (Exists.intro hPos₁ (Exists.intro src₀ (Exists.intro src₁ ?_)))
-  refine And.intro ?_ (And.intro ?_ ?_)
+  trace "EC_exact_material_frequencies_paid"
+  refine ⟨hPos₀, hPos₁, src₀, src₁, ?_⟩
+  constructor
   · intro u
     refine ⟨(layoutRaw₀.2 u).1, (rows₀ u).2.2.1, hFreq₀ u, ?_⟩
     simp only [ecPhi, Sum.elim_inl, id_eq, idxClamp_lt hPos₀ u]
-  · intro k
-    refine ⟨hSrc₁Std k, (rows₁ k).2.2.1, hFreq₁ k, ?_⟩
-    simp only [ecPhi, Sum.elim_inl, id_eq, idxClamp_lt hPos₁ k]
-  · exact enlarged_covers_rim_transfer (q := q) site rim j₀ dual basis rates budget J stage par Δ
-      w₀ w₁ d₀ d₁ other later U₀ P₀ hPos₀ hPos₁ src₀ src₁ phase₁
-      (fun a => own₀ (room₀ a).val) (fun k => own₁ (room₁ k).val)
-      (fun a => (R₀ (room₀ a).val).center) (fun k => (R₁ (room₁ k).val).center)
-      cover_en₀ cover_en₁
-      (fun a => (hSrc_en₀ a).trans (rows₀ a).1) hPrim_en₀ hExtra_en₀
-      (fun k => (hSrc_en₁ k).trans (rows₁ k).1) hPrim_en₁ hExtra_en₁
-      Live O_cell c_cell r_cell hrCell hW2Inst
+  · constructor
+    · intro k
+      refine ⟨hSrc₁Std k, (rows₁ k).2.2.1, hFreq₁ k, ?_⟩
+      simp only [ecPhi, Sum.elim_inl, id_eq, idxClamp_lt hPos₁ k]
+    · trace "EC_before_rim_transfer"
+      exact enlarged_covers_rim_transfer (q := q) site rim j₀ dual basis rates budget J stage par Δ
+          w₀ w₁ d₀ d₁ other later U₀ P₀ hPos₀ hPos₁ src₀ src₁ phase₁
+          (fun a => own₀ (room₀ a).val) (fun k => own₁ (room₁ k).val)
+          (fun a => (R₀ (room₀ a).val).center) (fun k => (R₁ (room₁ k).val).center)
+          cover_en₀ cover_en₁
+          (fun a => (hSrc_en₀ a).trans (rows₀ a).1) hPrim_en₀ hExtra_en₀
+          (fun k => (hSrc_en₁ k).trans (rows₁ k).1) hPrim_en₁ hExtra_en₁
+          Live O_cell c_cell r_cell hrCell hW2Inst
 
 end EnlargedCoversAndRimCarriers
 
