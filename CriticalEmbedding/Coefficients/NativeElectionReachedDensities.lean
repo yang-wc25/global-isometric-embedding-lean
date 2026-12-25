@@ -1,5 +1,6 @@
 import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredQuarticStages
 import CriticalEmbedding.Coefficients.NativeElectionContinuousStages
+import CriticalEmbedding.Coefficients.NativeReachedFlightBandAdmission
 
 /-! Modular slice `NativeElectionReachedDensities` extracted from `NativeSmoothedShapeElection.lean`. -/
 
@@ -365,21 +366,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
   have epos (stage:ℕ):0<entry stage:=
     (physicalSharedDensityEntry_spec (parAt stage) 32 atlas.radius (costs stage) (orders stage) (by norm_num)
       atlas.radius_pos).1
-  have below (k:ℕ):caps k≤old k:=by
-    by_cases z:k=0
-    · simp [caps,z]
-    · simpa only [caps,if_neg z] using min_le_left (old k) (min (entry k) (ceiling k))
-  have paid (k:ℕ):0<caps k ∧ caps k≤request k:=by
-    refine ⟨?_,(below k).trans (oldPaid k).2⟩
-    by_cases z:k=0
-    · simpa only [caps,if_pos z] using (oldPaid k).1
-    · simpa only [caps,if_neg z] using lt_min (oldPaid k).1 (lt_min (epos k) (ceilingPos k))
-  have same:caps 0=request 0:=by simpa only [caps,if_pos rfl] using oldZero
-  refine ⟨small,caps,paid,same,installedQuarticAmplitude_initial_congr atlas blocks caps request guard hg same,?_,?_,?_⟩
-  · intro k nz
-    change (if k=0 then old k else min (old k) (min (entry k) (ceiling k)))≤ceiling k
-    rw [if_neg nz]
-    exact (min_le_right _ _).trans (min_le_right _ _)
+  have capFacts := reached_flight_caps old entry ceiling request oldPaid oldZero epos ceilingPos
+  dsimp only at capFacts
+  obtain ⟨below, paid, same, entryAt, ceilingAt⟩ := capFacts
+  have sameCaps : caps 0 = request 0 := same
+  refine ⟨small, caps, paid, sameCaps,
+    installedQuarticAmplitude_initial_congr atlas blocks caps request guard hg sameCaps,
+    ceilingAt, ?_, ?_⟩
   · intro stage amplitude w ha entered wp wone i k hk high y hy
     exact oldTable stage amplitude w ha (entered.trans
       (finiteExitCap_mono atlas blocks caps old guard hg below (stage+1))) wp wone i k hk high y hy
@@ -390,7 +383,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
       change _≤physicalSharedDensityEntry (parAt 0) 32 atlas.radius (costs 0) (orders 0)
       rw [zeroCost]
       exact initial.trans initialEntry
-    · have smallAt:caps stage≤entry stage:=by simpa only [caps,if_neg z] using (min_le_right (old stage) (min (entry stage) (ceiling stage))).trans (min_le_left _ _)
+    · have smallAt : caps stage ≤ entry stage := entryAt stage z
       exact exit.trans ((finiteExitCap_le_uniform atlas blocks caps guard hg stage).trans
         ((min_le_left _ _).trans smallAt))
   have previous:=exit.trans (finiteExitCap_mono atlas blocks caps old guard hg below stage)
@@ -514,28 +507,15 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
     exact card.ge.trans (number xm)
   refine ⟨R,E₀,kept,bumps,?_,?_,w.property,?_⟩
   · intro order x band i a
-    have ex:blockExponent stage≤x:=by rcases band with eq|eq <;> rw [eq] <;> linarith only [par.beta_pos]
-    have pos:0<x:=lt_of_lt_of_le (blockExponent_pos stage) ex
-    have smallWidth:Real.sqrt (state.amplitude^x)≤1:=by
-      rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
-      exact Real.rpow_le_one state.positive.le state.small.le (by positivity)
-    have price:8*state.amplitude^(x/2-par.β)≤(R i.val).radius:=by
-      rw [radii i.val]
-      have le:=Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
-        (show blockExponent stage/2-par.β-lossAt stage≤x/2-par.β by linarith only [ex,par.eta_pos,wide stage])
-      change 8*state.amplitude^(x/2-par.β)≤(1+32)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)/4
-      nlinarith only [le,Real.rpow_nonneg state.positive.le (blockExponent stage/2-par.β-lossAt stage)]
-    have roots:Real.sqrt (state.amplitude^x)≤state.amplitude^(x/2-par.β):=by
-      rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
-      exact Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [par.beta_pos])
-    obtain ⟨capEq,cutoff,_⟩:=E₀.band_geometry_on_original_balls R order kept (fun j=>collar j.val) i a
-    have capOk:state.amplitude^(x/2-par.β)≤((E₀.gaussian R order i).plan a).tube.cap:=by
-      rw [capEq]
-      linarith only [price]
-    have offset:=mul_le_mul_of_nonneg_left cutoff (Real.rpow_nonneg state.positive.le (x/2-par.β))
-    refine ⟨smallWidth,roots.trans capOk,capOk,?_⟩
-    rw [congrFun kept i.val]
-    nlinarith only [offset,price]
+    have ex : blockExponent stage ≤ x := by
+      rcases band with eq | eq <;> rw [eq] <;> linarith only [par.beta_pos]
+    have roomFloor (j : ↥E₀.labels) :
+        (1 + 32 : ℝ) * state.amplitude ^
+          (blockExponent stage / 2 - par.β - lossAt stage) / 4 ≤ (R j.val).radius := by
+      rw [radii j.val]
+      exact le_rfl
+    exact E₀.admitsBand_on_reached_flight_balls R order par ex state.positive state.small.le
+      (par.eta_pos.le.trans (wide stage)) kept (fun j => collar j.val) roomFloor i a
   · cases keepLayout
     · exact counts
     · exact fun xm=>⟨counts xm,arities xm,responses xm⟩
@@ -604,21 +584,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   have epos (stage:ℕ):0<entry stage:=
     (physicalSharedDensityEntry_spec (parAt stage) 32 atlas.radius (costs stage) (orders stage) (by norm_num)
       atlas.radius_pos).1
-  have below (k:ℕ):caps k≤old k:=by
-    by_cases z:k=0
-    · simp [caps,z]
-    · simpa only [caps,if_neg z] using min_le_left (old k) (min (entry k) (ceiling k))
-  have paid (k:ℕ):0<caps k ∧ caps k≤request k:=by
-    refine ⟨?_,(below k).trans (oldPaid k).2⟩
-    by_cases z:k=0
-    · simpa only [caps,if_pos z] using (oldPaid k).1
-    · simpa only [caps,if_neg z] using lt_min (oldPaid k).1 (lt_min (epos k) (ceilingPos k))
-  have same:caps 0=request 0:=by simpa only [caps,if_pos rfl] using oldZero
-  refine ⟨small,caps,paid,same,installedQuarticAmplitude_initial_congr atlas blocks caps request guard hg same,?_,?_,?_⟩
-  · intro k nz
-    change (if k=0 then old k else min (old k) (min (entry k) (ceiling k)))≤ceiling k
-    rw [if_neg nz]
-    exact (min_le_right _ _).trans (min_le_right _ _)
+  have capFacts := reached_flight_caps old entry ceiling request oldPaid oldZero epos ceilingPos
+  dsimp only at capFacts
+  obtain ⟨below, paid, same, entryAt, ceilingAt⟩ := capFacts
+  have sameCaps : caps 0 = request 0 := same
+  refine ⟨small, caps, paid, sameCaps,
+    installedQuarticAmplitude_initial_congr atlas blocks caps request guard hg sameCaps,
+    ceilingAt, ?_, ?_⟩
   · intro stage amplitude w ha entered wp wone i k hk high y hy
     exact oldTable stage amplitude w ha (entered.trans
       (finiteExitCap_mono atlas blocks caps old guard hg below (stage+1))) wp wone i k hk high y hy
@@ -629,7 +601,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
       change _≤physicalSharedDensityEntry (parAt 0) 32 atlas.radius (costs 0) (orders 0)
       rw [zeroEntry]
       exact initial.trans initialEntry
-    · have smallAt:caps stage≤entry stage:=by simpa only [caps,if_neg z] using (min_le_right (old stage) (min (entry stage) (ceiling stage))).trans (min_le_left _ _)
+    · have smallAt : caps stage ≤ entry stage := entryAt stage z
       exact exit.trans ((finiteExitCap_le_uniform atlas blocks caps guard hg stage).trans
         ((min_le_left _ _).trans smallAt))
   have previous:=exit.trans (finiteExitCap_mono atlas blocks caps old guard hg below stage)
@@ -792,28 +764,15 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     exact card.ge.trans (number xm)
   refine ⟨R,E₀,kept,bumps,?_,counts,traces,w.property,?_⟩
   · intro order x band i a
-    have ex:blockExponent stage≤x:=by rcases band with eq|eq <;> rw [eq] <;> linarith only [par.beta_pos]
-    have pos:0<x:=lt_of_lt_of_le (blockExponent_pos stage) ex
-    have smallWidth:Real.sqrt (state.amplitude^x)≤1:=by
-      rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
-      exact Real.rpow_le_one state.positive.le state.small.le (by positivity)
-    have price:8*state.amplitude^(x/2-par.β)≤(R i.val).radius:=by
-      rw [radii i.val]
-      have le:=Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le
-        (show blockExponent stage/2-par.β-lossAt stage≤x/2-par.β by linarith only [ex,par.eta_pos,wide stage])
-      change 8*state.amplitude^(x/2-par.β)≤(1+32)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)/4
-      nlinarith only [le,Real.rpow_nonneg state.positive.le (blockExponent stage/2-par.β-lossAt stage)]
-    have roots:Real.sqrt (state.amplitude^x)≤state.amplitude^(x/2-par.β):=by
-      rw [Real.sqrt_eq_rpow,←Real.rpow_mul state.positive.le]
-      exact Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [par.beta_pos])
-    obtain ⟨capEq,cutoff,_⟩:=E₀.band_geometry_on_original_balls R order kept (fun j=>collar j.val) i a
-    have capOk:state.amplitude^(x/2-par.β)≤((E₀.gaussian R order i).plan a).tube.cap:=by
-      rw [capEq]
-      linarith only [price]
-    have offset:=mul_le_mul_of_nonneg_left cutoff (Real.rpow_nonneg state.positive.le (x/2-par.β))
-    refine ⟨smallWidth,roots.trans capOk,capOk,?_⟩
-    rw [congrFun kept i.val]
-    nlinarith only [offset,price]
+    have ex : blockExponent stage ≤ x := by
+      rcases band with eq | eq <;> rw [eq] <;> linarith only [par.beta_pos]
+    have roomFloor (j : ↥E₀.labels) :
+        (1 + 32 : ℝ) * state.amplitude ^
+          (blockExponent stage / 2 - par.β - lossAt stage) / 4 ≤ (R j.val).radius := by
+      rw [radii j.val]
+      exact le_rfl
+    exact E₀.admitsBand_on_reached_flight_balls R order par ex state.positive state.small.le
+      (par.eta_pos.le.trans (wide stage)) kept (fun j => collar j.val) roomFloor i a
   · intro v
     refine ⟨fun x=>⟨cut x,damping x,massBounds x,jointPaid x⟩,?_⟩
     intro order target G

@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2MainSubBallJointElection
+import CriticalEmbedding.Feedback.Neon2MainSubBallPacketSelection
 
 /-!
 # Two-Band Sub-Ball Election, Carrier & Conditioning Bridge (`Neon2MainSubBallElectionBridge`)
@@ -49,6 +50,7 @@ open CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 open CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
 open CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
 open CriticalEmbedding.Feedback.Neon2MainSubBallJointElection
+open CriticalEmbedding.Feedback.Neon2MainSubBallPacketSelection
 open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
@@ -698,40 +700,29 @@ theorem elect_twoBand_subBall_rules_and_carriers
   -- 2. Joint-LLL open-strata election inside `(U_sub₀, U_sub₁)`
   obtain ⟨node₀, node₁, hNodeIn₀, hNodeIn₁, hNotFail, hAvoid⟩ :=
     hOpenStrataElect U_sub₀ U_sub₁ hU₀Meas hU₁Meas
-  -- Pull back degree-`deg` packets at every elected site + default room packets
-  choose pack₀ hPack₀ using fun v => hPull₀ v.1 (node₀ v) (hNodeIn₀ v)
-  choose pack₁ hPack₁ using fun v => hPull₁ v.1 (node₁ v) (hNodeIn₁ v)
+  -- Preserve exactly the jointly elected nodes and the two native Haar reserves.
+  -- Pullback and unused-room defaults are obtained without reopening the book.
   have hSubMinPos : 0 < c_sub_min := hUnif.choose_spec.choose_spec.choose_spec.choose_spec.2.2.1
-  have hPackDef₀ (i : ↥E₀.labels) : ∃ pack : RadialFixedMomentPacket (arity₀ i) deg₀ slots₀, True := by
-    have hPosM (s : Fin slots₀) : (0 : ℝ≥0∞) < radialMomentHaar (arity₀ i) (U_sub₀ i s) := by
-      have hRpos : 0 < ((c_sub_min / 2) ^ D_max₀ * reserve_strata₀) * site.amplitude ^ (par.β / 4) :=
-        mul_pos (mul_pos (pow_pos (half_pos hSubMinPos) _) hResPos₀) (Real.rpow_pos_of_pos site.positive _)
-      exact (ENNReal.ofReal_pos.mpr hRpos).trans_le (hU₀Meas i s).2
-    have hNe (s : Fin slots₀) : (U_sub₀ i s).Nonempty := by
-      by_contra hEmpty
-      rw [Set.not_nonempty_iff_eq_empty] at hEmpty
-      have h0 := hPosM s
-      rw [hEmpty, measure_empty] at h0
-      exact lt_irrefl 0 h0
-    choose pt hPt using hNe
-    obtain ⟨pack, _⟩ := hPull₀ i pt hPt
-    exact ⟨pack, trivial⟩
-  have hPackDef₁ (j : ↥E₁.labels) : ∃ pack : RadialFixedMomentPacket (arity₁ j) deg₁ slots₁, True := by
-    have hPosM (s : Fin slots₁) : (0 : ℝ≥0∞) < radialMomentHaar (arity₁ j) (U_sub₁ j s) := by
-      have hRpos : 0 < ((c_sub_min / 2) ^ D_max₁ * reserve_strata₁) * site.amplitude ^ (par.β / 4) :=
-        mul_pos (mul_pos (pow_pos (half_pos hSubMinPos) _) hResPos₁) (Real.rpow_pos_of_pos site.positive _)
-      exact (ENNReal.ofReal_pos.mpr hRpos).trans_le (hU₁Meas j s).2
-    have hNe (s : Fin slots₁) : (U_sub₁ j s).Nonempty := by
-      by_contra hEmpty
-      rw [Set.not_nonempty_iff_eq_empty] at hEmpty
-      have h0 := hPosM s
-      rw [hEmpty, measure_empty] at h0
-      exact lt_irrefl 0 h0
-    choose pt hPt using hNe
-    obtain ⟨pack, _⟩ := hPull₁ j pt hPt
-    exact ⟨pack, trivial⟩
-  choose pack_def₀ _ using hPackDef₀
-  choose pack_def₁ _ using hPackDef₁
+  have hRpos₀ : 0 < ((c_sub_min / 2) ^ D_max₀ * reserve_strata₀) * site.amplitude ^ (par.β / 4) :=
+    mul_pos (mul_pos (pow_pos (half_pos hSubMinPos) _) hResPos₀) (Real.rpow_pos_of_pos site.positive _)
+  have hRpos₁ : 0 < ((c_sub_min / 2) ^ D_max₁ * reserve_strata₁) * site.amplitude ^ (par.β / 4) :=
+    mul_pos (mul_pos (pow_pos (half_pos hSubMinPos) _) hResPos₁) (Real.rpow_pos_of_pos site.positive _)
+  have hPosM₀ (i : ↥E₀.labels) (s : Fin slots₀) :
+      (0 : ℝ≥0∞) < radialMomentHaar (arity₀ i) (U_sub₀ i s) :=
+    (ENNReal.ofReal_pos.mpr hRpos₀).trans_le (hU₀Meas i s).2
+  have hPosM₁ (j : ↥E₁.labels) (s : Fin slots₁) :
+      (0 : ℝ≥0∞) < radialMomentHaar (arity₁ j) (U_sub₁ j s) :=
+    (ENNReal.ofReal_pos.mpr hRpos₁).trans_le (hU₁Meas j s).2
+  obtain ⟨pack₀, pack_def₀, hPack₀, _⟩ :=
+    radialSubBall_select_packets
+      (Site := fun i : ↥E₀.labels => E₀.chargedGridIndex R₀ i step₀)
+      (counts := fun i : ↥E₀.labels => (R₀ i.val).packet.count)
+      arity₀ deg₀ slots₀ t₀ ρ_sub₀ U_sub₀ hPosM₀ hPull₀ node₀ hNodeIn₀
+  obtain ⟨pack₁, pack_def₁, hPack₁, _⟩ :=
+    radialSubBall_select_packets
+      (Site := fun j : ↥E₁.labels => E₁.chargedGridIndex R₁ j step₁)
+      (counts := fun j : ↥E₁.labels => (R₁ j.val).packet.count)
+      arity₁ deg₁ slots₁ t₁ ρ_sub₁ U_sub₁ hPosM₁ hPull₁ node₁ hNodeIn₁
   -- 3. Enlarged W2 covers + totalized `rim.affine` registers + one-call carrier transfer
   let weight₀ := fun v => (pack₀ v).rule.weight
   let weight₁ := fun v => (pack₁ v).rule.weight

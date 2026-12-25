@@ -1,3 +1,4 @@
+import CriticalEmbedding.Convergence.PhysicalPrepaidMaskPlacement
 import CriticalEmbedding.Feedback.Neon2StageAttenuationBridge
 import CriticalEmbedding.Feedback.SpatialProjectedMask
 
@@ -1188,23 +1189,18 @@ theorem stage_band0_highOrder_attenuated_return_window
       let mask := fun y : X => A.spectrum.partition c (e.symm y)
       let D_hi := base.prepaidMaterialCell j live U V Z t.castSucc mask N_in cut_in R_U R_V (ForcingSeedRate.fixed 0) tauₛ
       obtain ⟨⟨hblank, houter, hinside, hexp, hfloor, hsamples⟩, hcarried, hgerm⟩ := rows a ha
-      have killed (y : X) (dead : mask y = 0) : D_hi.forcing.1 y = 0 ∧ D_hi.forcing.2 y = 0 := by
-        simp only [D_hi, MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSource,
-          quarticFoldedSourceRows, dead, zero_smul, and_self]
-      have placed : D_hi.body ⊆ D_hi.outerBody := by
-        apply mixedWordBody_subset D_hi.forcing hblank.compact.isClosed
-        intro y hy outside
-        exact killed y (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (houter ⟨hy, h⟩))).eq_of_nhds
+      have paidMask :=
+        base.prepaidMaterialCell_masked_placement j live U V Z t.castSucc
+          (A.spectrum.partition c) N_in cut_in R_U R_V (ForcingSeedRate.fixed 0) tauₛ
+          hblank.compact.isClosed houter (hblank.sampledBody.trans (hblank.sample.trans hblank.inChart))
+      have placed : D_hi.body ⊆ D_hi.outerBody := fun _ h => (paidMask.1 h).1
       have hbodySample : D_hi.body ⊆ D_hi.samples := placed.trans hblank.sampledBody
-      have htarget : D_hi.body ⊆ e.target := hbodySample.trans (hblank.sample.trans hblank.inChart)
       have hgeom : (IsOpen D_hi.domain ∧ D_hi.body ⊆ D_hi.samples ∧ D_hi.samples ⊆ D_hi.domain ∧
           D_hi.domain ⊆ e.target ∧ e.symm '' D_hi.body ⊆ site.window D_hi.source) ∧
           tsupport (A.modes a).realField ∪ tsupport (A.modes a).imagField ⊆ e.symm '' D_hi.body :=
         ⟨⟨hblank.openDomain, hbodySample, hblank.sample, hblank.inChart,
           (Set.image_mono placed).trans hinside⟩, hcarried⟩
-      have hmaskSupp : e.symm '' D_hi.body ⊆ tsupport (A.spectrum.partition c) :=
-        mixedWordBody_subset_material_support e D_hi (A.spectrum.partition c) htarget
-          (fun y _ zero => killed y zero)
+      have hmaskSupp : e.symm '' D_hi.body ⊆ tsupport (A.spectrum.partition c) := paidMask.2
       by_cases hocc : p ∈ e.symm '' D_hi.body
       · obtain ⟨z_a, hz_body, hz_eq⟩ := hocc
         have hz_samp : z_a ∈ D_hi.samples := hbodySample hz_body
@@ -1574,23 +1570,18 @@ theorem stage_cross_highOrder_attenuated_return_window
     let mask := fun y : X => A_R.spectrum.partition c (e.symm y)
     let D_hi := base.prepaidMaterialCell j live U P U 1 mask N_in cut_in R_U R_P (ForcingSeedRate.fixed 0) tauₛ
     obtain ⟨⟨hblank, houter, hinside, hexp, hfloor, hsamples⟩, hcarried, hgerm⟩ := rows a ha
-    have killed (y : X) (dead : mask y = 0) : D_hi.forcing.1 y = 0 ∧ D_hi.forcing.2 y = 0 := by
-      simp only [D_hi, MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSource,
-        quarticFoldedSourceRows, dead, zero_smul, and_self]
-    have placed : D_hi.body ⊆ D_hi.outerBody := by
-      apply mixedWordBody_subset D_hi.forcing hblank.compact.isClosed
-      intro y hy outside
-      exact killed y (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (houter ⟨hy, h⟩))).eq_of_nhds
+    have paidMask :=
+      base.prepaidMaterialCell_masked_placement j live U P U 1
+        (A_R.spectrum.partition c) N_in cut_in R_U R_P (ForcingSeedRate.fixed 0) tauₛ
+        hblank.compact.isClosed houter (hblank.sampledBody.trans (hblank.sample.trans hblank.inChart))
+    have placed : D_hi.body ⊆ D_hi.outerBody := fun _ h => (paidMask.1 h).1
     have hbodySample : D_hi.body ⊆ D_hi.samples := placed.trans hblank.sampledBody
-    have htarget : D_hi.body ⊆ e.target := hbodySample.trans (hblank.sample.trans hblank.inChart)
     have hgeom : (IsOpen D_hi.domain ∧ D_hi.body ⊆ D_hi.samples ∧ D_hi.samples ⊆ D_hi.domain ∧
         D_hi.domain ⊆ e.target ∧ e.symm '' D_hi.body ⊆ site.window D_hi.source) ∧
         tsupport (A_R.modes a).realField ∪ tsupport (A_R.modes a).imagField ⊆ e.symm '' D_hi.body :=
       ⟨⟨hblank.openDomain, hbodySample, hblank.sample, hblank.inChart,
         (Set.image_mono placed).trans hinside⟩, hcarried⟩
-    have hmaskSupp : e.symm '' D_hi.body ⊆ tsupport (A_R.spectrum.partition c) :=
-      mixedWordBody_subset_material_support e D_hi (A_R.spectrum.partition c) htarget
-        (fun y _ zero => killed y zero)
+    have hmaskSupp : e.symm '' D_hi.body ⊆ tsupport (A_R.spectrum.partition c) := paidMask.2
     by_cases hocc : p ∈ e.symm '' D_hi.body
     · obtain ⟨z_a, hz_body, hz_eq⟩ := hocc
       have hz_samp : z_a ∈ D_hi.samples := hbodySample hz_body

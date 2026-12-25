@@ -1,5 +1,3 @@
-import CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
-import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance
 import CriticalEmbedding.Feedback.Neon2MainStageClosure
 import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
@@ -93,7 +91,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
     obtain ⟨M_H_mat, L_ratio, hMHpos, hLrNN, hCbkRatA, hCbkRatB_fn⟩ :=
       cbk_halfRadius_ratio_and_transport_bounds cbk _hsmoothShape _hsmoothJet
     obtain ⟨ε₀, hε₀, m₀_lll, dv, hm0Pos, _hdvPos, hcExpPos, hOpenStrataAll⟩ :=
-      exists_twoPartition_open_strata_nodes_halfRadius hradius bank (canonicalDualBasis n) eb
+      exists_twoPartition_open_strata_nodes_halfRadius (cbk := cbk) hradius bank (canonicalDualBasis n) eb
         _hquadFull _hsmoothShape hSpatial sheetsCap sheetsCap arityCap
     let c_exp : Pos := ⟨min (1 / (2 * (m₀_lll : ℝ))) (1 / (4 * (n : ℝ))), hcExpPos⟩
     have hc1 : (c_exp : ℝ) ≤ 1 := by
@@ -123,7 +121,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
         M_H_mat L_ratio hMHpos hLrNN
         (fun i room k => hCbkRatA i true room k)
         (fun I hI => let ⟨mm, cu, mu, h1, h2, h3, h4⟩ := hCbkRatB_fn I hI; ⟨mm, cu, mu, h1, h2, h3, fun i room k => h4 i true room k⟩)
-        hL hα chosen hobs _hγ quote (slots 0) (reserveSlot 0) (velocitySlot 0)
+        (guard := guard) hL hα chosen hobs _hγ quote (slots 0) (reserveSlot 0) (velocitySlot 0)
         (hstrata 0).1 (hstrata 0).2.1 (hstrata 0).2.2.1 (hstrata 0).2.2.2
         R_row₂_0_nn (K_reader 0) slowFee₂_0 jointFee₂_0
         (le_max_right _ _) (hK_readerPos 0) hslow₂_0
@@ -149,7 +147,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
         M_H_mat L_ratio hMHpos hLrNN
         (fun i room k' => hCbkRatA i true room k')
         (fun I hI => let ⟨mm, cu, mu, h1, h2, h3, h4⟩ := hCbkRatB_fn I hI; ⟨mm, cu, mu, h1, h2, h3, fun i room k' => h4 i true room k'⟩)
-        hL hα chosen hobs _hγ quote (slots (k + 1)) (reserveSlot (k + 1)) (velocitySlot (k + 1))
+        (guard := guard) hL hα chosen hobs _hγ quote (slots (k + 1)) (reserveSlot (k + 1)) (velocitySlot (k + 1))
         (hstrata (k + 1)).1 (hstrata (k + 1)).2.1 (hstrata (k + 1)).2.2.1 (hstrata (k + 1)).2.2.2
         (R_row₂ (k + 1)) (K_reader (k + 1)) (slowFee₂ (k + 1)) (jointFee₂ (k + 1))
         (hRrow₂NN (k + 1)) (hK_readerPos (k + 1)) (hslow₂Ge1 (k + 1))

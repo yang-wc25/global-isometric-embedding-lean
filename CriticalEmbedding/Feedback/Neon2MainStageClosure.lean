@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2MainStageRoomPartitions
 import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrata
 import CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 import CriticalEmbedding.Feedback.Neon2MainStageClosureCore
@@ -113,171 +114,7 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 
 /-! Section 1 is imported from `Neon2MainStageClosureCore`. -/
 
-/-! ## Section 2: Reached Two-Band Room Partition & Admissibility Builder -/
-
-section RoomPartitions
-
-universe uM uL
-
-/-- From ONE reached room family `R` (radius `t / 4`, `256 * d₀ < t / 4`, window `ball center t ⊆ site.obs`)
-and `trace₀`, shrinks to `R_shrunk` (radius `32 * d₀`) preserving `OriginalRadialRoomTrace`, constructs
-BOTH small-cover partitions `(E₀, E₁)` via `exists_reached_gaussian_partition_with_small_cover`, and
-discharges all coarse-window, ball-8, lattice-window, and `admitsBand` obligations! -/
-theorem stage_twoBand_room_partitions
-    {n stage : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    [Fintype L] [DecidableEq L]
-    {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos}
-    {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos (fun _ => 0)} {mM : MasterChoices n}
-    {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε : ℝ}
-    {Cm : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
-    {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
-    {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}
-    {weak : Fin 4 → M → ReferenceAmbient n} {fields : ReferencePulseFields (f := f) weight weak}
-    {g : Reference.Draft.Metric n M}
-    {Bf : M × ℝ → FourColumnFamily n (ReferenceAmbient n)}
-    {spray : NativePhysicalSprayAt inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code (f := f)
-      (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) Bf}
-    {parameter : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ}
-    {atlas : BufferedScalarAtlas L n M} {j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n)}
-    {basis₀ eb : Module.Basis (Fin n) ℝ (E n)} {chart : L → M} {r δ₁ : ℝ}
-    {δpos : 0 < δ₁} {cbk : OriginalTerminalTemplates (names := inventoryMeasuredRowNames inv)
-      (atlas := atlas) (g := g) (spray := spray) (q := parameter) (fields := fields)
-      j₀ basis₀ chart (registeredStressCoordinateMetric n) eb
-      (fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun _ _ k => nativeSamplingUnitBall k) r}
-    (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
-    (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
-    {site : MixedPhysicalSite Reg L n M} {own : M → L}
-    (par : PhysicalFeedbackParameters n stage)
-    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
-      (Hh := nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-        (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
-        (originalCutoffBody atlas chart (own xm)))
-      site (own xm) j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-      ((r / 2) * site.amplitude ^ (par.β / 2)) xm)
-    (trace₀ : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R xm) true)
-    (w₀ d₀ step₀ step₁ : Pos) {t : ℝ}
-    (hw₀Def : (w₀ : ℝ) = t / 128)
-    (hd₀Def : (d₀ : ℝ) = Real.sqrt (site.amplitude ^ blockExponent stage))
-    (hRadR : ∀ xm : M, (R xm).radius = t / 4)
-    (h256 : ∀ xm : M, 256 * (d₀ : ℝ) < (R xm).radius)
-    (hWinBall : ∀ xm : M, (R xm).packet.window = ball (R xm).center t)
-    (hWinObs : ∀ xm : M, (R xm).packet.window ⊆ site.obs (own xm))
-    (hObsWin : ∀ o : L, ∀ z ∈ site.obs o, (site.chart o).symm z ∈ site.window o)
-    (hw₀1 : (w₀ : ℝ) ≤ 1) (hd₀1 : (d₀ : ℝ) ≤ 1) (hd₀LeW₀ : (d₀ : ℝ) ≤ (w₀ : ℝ))
-    (hAdm0Price : 8 * site.amplitude ^ (blockExponent stage / 2 - par.β) ≤ t / 4)
-    (hStepFit₀ : Real.sqrt (n : ℝ) * (step₀ : ℝ) ≤ 16 * (w₀ : ℝ))
-    (hStepFit₁ : Real.sqrt (n : ℝ) * (step₁ : ℝ) ≤ 16 * (d₀ : ℝ)) :
-    let R_shrunk : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
-      (Hh := nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-        (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
-        (originalCutoffBody atlas chart (own xm)))
-      site (own xm) j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-      ((r / 2) * site.amplitude ^ (par.β / 2)) xm :=
-      fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
-    (∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R_shrunk xm) true) ∧
-    ∃ (E₀ : ReachedGaussianPartition R) (E₁ : ReachedGaussianPartition R_shrunk),
-      E₀.width = (fun x => (R x).radius / 2) ∧
-      E₀.PhysicalBumps R w₀ ∧
-      (∀ p : M, ∃ i : ↥E₀.labels, p ∈ (site.chart (own i.val)).source ∧
-        dist (site.chart (own i.val) p) (R i.val).center < 2 * (w₀ : ℝ)) ∧
-      E₁.width = (fun x => (R_shrunk x).radius / 2) ∧
-      E₁.PhysicalBumps R_shrunk d₀ ∧
-      (∀ p : M, ∃ i : ↥E₁.labels, p ∈ (site.chart (own i.val)).source ∧
-        dist (site.chart (own i.val) p) (R_shrunk i.val).center < 2 * (d₀ : ℝ)) ∧
-      (∀ j : ↥E₁.labels,
-        closedBall (R_shrunk j.val).center (8 * (w₀ : ℝ)) ⊆ (R_shrunk j.val).packet.window ∧
-        (site.chart (own j.val)).symm '' closedBall (R_shrunk j.val).center (8 * (w₀ : ℝ)) ⊆ site.window (own j.val)) ∧
-      (∀ i : ↥E₀.labels, ball (R i.val).center (8 * (w₀ : ℝ)) ⊆ (R i.val).packet.window) ∧
-      (∀ j : ↥E₁.labels, ball (R_shrunk j.val).center (8 * (d₀ : ℝ)) ⊆ (R_shrunk j.val).packet.window) ∧
-      (∀ i : ↥E₀.labels, ∀ m ∈ physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val))
-        (isCompact_closedBall _ _) step₀,
-        closedBall (physicalLatticeSite (step₀ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R i.val).packet.window) ∧
-      (∀ j : ↥E₁.labels, ∀ m ∈ physicalLatticeSites (closedBall (R_shrunk j.val).center (E₁.width j.val))
-        (isCompact_closedBall _ _) step₁,
-        closedBall (physicalLatticeSite (step₁ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R_shrunk j.val).packet.window) ∧
-      (∀ i a, E₀.admitsBand R 0 par (blockExponent stage) site.amplitude i a) ∧
-      (∀ j a, E₁.admitsBand R_shrunk 0 par (blockExponent stage + 2 * par.β) site.amplitude j a) := by
-  intro R_shrunk
-  have htPos : 0 < t := by have := w₀.property; linarith only [this, hw₀Def]
-  have hTrace₁ : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R_shrunk xm) true :=
-    fun xm => originalRadialRoomTrace_shrinkRadius (R := R xm) (r₂ := 32 * (d₀ : ℝ))
-      (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property]) (trace₀ xm)
-  obtain ⟨E₀, hW₀, hB₀, hCov₀⟩ :=
-    exists_reached_gaussian_partition_with_small_cover R (w₀ : ℝ) w₀.property hw₀1
-      (fun xm => by rw [hRadR xm, hw₀Def]; ring)
-  obtain ⟨E₁, hW₁, hB₁, hCov₁⟩ :=
-    exists_reached_gaussian_partition_with_small_cover R_shrunk (d₀ : ℝ) d₀.property hd₀1
-      (fun xm => rfl)
-  have hCoarseWin₁ (j : ↥E₁.labels) :
-      closedBall (R_shrunk j.val).center (8 * (w₀ : ℝ)) ⊆ (R_shrunk j.val).packet.window ∧
-      (site.chart (own j.val)).symm '' closedBall (R_shrunk j.val).center (8 * (w₀ : ℝ)) ⊆ site.window (own j.val) := by
-    have hSub : closedBall (R_shrunk j.val).center (8 * (w₀ : ℝ)) ⊆ (R_shrunk j.val).packet.window := by
-      change closedBall (R j.val).center (8 * (w₀ : ℝ)) ⊆ (R j.val).packet.window
-      rw [hWinBall j.val]
-      exact closedBall_subset_ball (by linarith only [hw₀Def, htPos])
-    refine ⟨hSub, ?_⟩
-    rintro _ ⟨z, hz, rfl⟩
-    exact hObsWin (own j.val) z (hWinObs j.val (hSub hz))
-  have hBall8Win₀ (i : ↥E₀.labels) : ball (R i.val).center (8 * (w₀ : ℝ)) ⊆ (R i.val).packet.window := by
-    rw [hWinBall i.val]
-    exact ball_subset_ball (by linarith only [hw₀Def, htPos])
-  have hBall8Win₁ (j : ↥E₁.labels) : ball (R_shrunk j.val).center (8 * (d₀ : ℝ)) ⊆ (R_shrunk j.val).packet.window := by
-    change ball (R j.val).center (8 * (d₀ : ℝ)) ⊆ (R j.val).packet.window
-    rw [hWinBall j.val]
-    exact ball_subset_ball (by linarith only [hd₀LeW₀, hw₀Def, htPos])
-  have hLatWin₀ (i : ↥E₀.labels) (m : Fin n → ℤ)
-      (hm : m ∈ physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val)) (isCompact_closedBall _ _) step₀) :
-      closedBall (physicalLatticeSite (step₀ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R i.val).packet.window := by
-    have hCtr : physicalLatticeSite (step₀ : ℝ) m ∈ closedBall (R i.val).center (E₀.width i.val) :=
-      (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ m).mp hm
-    have hDist := mem_closedBall.mp hCtr
-    rw [congrFun hW₀ i.val, hRadR i.val, hw₀Def] at hDist
-    intro y hy
-    rw [hWinBall i.val, mem_ball]
-    have hyM := mem_closedBall.mp hy
-    have hTri := dist_triangle y (physicalLatticeSite (step₀ : ℝ) m) (R i.val).center
-    linarith only [hTri, hyM, hDist, hw₀Def, htPos]
-  have hLatWin₁ (j : ↥E₁.labels) (m : Fin n → ℤ)
-      (hm : m ∈ physicalLatticeSites (closedBall (R_shrunk j.val).center (E₁.width j.val)) (isCompact_closedBall _ _) step₁) :
-      closedBall (physicalLatticeSite (step₁ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R_shrunk j.val).packet.window := by
-    have hCtr : physicalLatticeSite (step₁ : ℝ) m ∈ closedBall (R_shrunk j.val).center (E₁.width j.val) :=
-      (mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ m).mp hm
-    have hDist := mem_closedBall.mp hCtr
-    have hW1Eq : E₁.width j.val = 16 * (d₀ : ℝ) := by
-      rw [congrFun hW₁ j.val]; change (32 * (d₀ : ℝ)) / 2 = 16 * (d₀ : ℝ); ring
-    rw [hW1Eq] at hDist
-    intro y hy
-    change y ∈ (R j.val).packet.window
-    rw [hWinBall j.val, mem_ball]
-    have hyM := mem_closedBall.mp hy
-    have hTri := dist_triangle y (physicalLatticeSite (step₁ : ℝ) m) (R j.val).center
-    linarith only [hTri, hyM, hDist, hd₀LeW₀, hw₀Def, htPos]
-  have hAdm₀ := room_admitsBand_of_window_ball R E₀ hW₀ hWinBall hWinObs hObsWin
-    (fun xm => by rw [hRadR xm]; linarith only [htPos]) 0 stage par (Or.inl rfl)
-    (fun xm => by rw [hRadR xm]; exact hAdm0Price)
-  have hAdm₁ := room_admitsBand_of_window_ball R_shrunk E₁ hW₁ hWinBall hWinObs hObsWin
-    (fun xm => by change 2 * (32 * (d₀ : ℝ)) < t; linarith only [h256 xm, hRadR xm, d₀.property])
-    0 stage par (Or.inr rfl)
-    (fun xm => by
-      change 8 * site.amplitude ^ ((blockExponent stage + 2 * par.β) / 2 - par.β) ≤ 32 * (d₀ : ℝ)
-      have hExpEq : (blockExponent stage + 2 * par.β) / 2 - par.β = blockExponent stage / 2 := by ring
-      have hPowEq : site.amplitude ^ (blockExponent stage / 2) = (d₀ : ℝ) := by
-        rw [hd₀Def, Real.sqrt_eq_rpow, ← Real.rpow_mul site.positive.le]; congr 1; ring
-      rw [hExpEq, hPowEq]
-      linarith only [d₀.property])
-  exact ⟨hTrace₁, E₀, E₁, hW₀, hB₀, hCov₀, hW₁, hB₁, hCov₁, hCoarseWin₁,
-    hBall8Win₀, hBall8Win₁, hLatWin₀, hLatWin₁, hAdm₀, hAdm₁⟩
-
-end RoomPartitions
+/-! The two-band room partitions are imported from `Neon2MainStageRoomPartitions`. -/
 
 /-! ## Section 3: Master Single-Stage Closure Pack (`exists_stage_twoBand_closure_pack`) -/
 
@@ -973,7 +810,10 @@ theorem exists_stage_twoBand_closure_pack
       rfl rfl hGeom.2.2.1 hGeom.2.2.2.1 (by rw [hw₀T]; linarith only [w₀.property, hw₀T])
       hB₀ (fun i => by linarith only [hW0WidthGe8 i, w₀.property])
       hB₁ hW1WidthGe4 hCoarseWin₁ hBall8Win₀ hBall8Win₁
-      (fun i => by rw [congrFun hW₀ i.val, hRadR i.val, hw₀T]; linarith only [hGeom.2.2.2.2.2.2.1, hw₀T])
+      (fun i => by
+        have hFit : Real.sqrt (n : ℝ) * (step₀ : ℝ) ≤ 16 * (w₀ : ℝ) := hGeom.2.2.2.2.2.2.1
+        rw [congrFun hW₀ i.val, hRadR i.val]
+        linarith only [hFit, hw₀T])
       (fun j => by rw [congrFun hW₁ j.val]; change Real.sqrt (n : ℝ) * (step₁ : ℝ) ≤ (32 * (d₀ : ℝ)) / 2; linarith only [hGeom.2.2.2.2.2.2.2.1])
       hLatWin₀ hLatWin₁
       (fun i => (hCutEarlyAll i.val).1) (fun j => (hCutEarlyAll j.val).1)
@@ -1007,9 +847,8 @@ theorem exists_stage_twoBand_closure_pack
         rw [hEq]
         exact (mul_le_mul_of_nonneg_left hW8 (mul_nonneg hLrNN hRrow₂NN)).trans hL)
       gain_w2 halo hHaloNN
-      -- `hOpenStrataElect`
-      (by
-        intro U₀ U₁ hU₀ hU₁
+      -- `hOpenStrataElect`: a term lambda follows actual forall arguments, not the leading lets.
+      (fun U₀ U₁ hU₀ hU₁ => by
         let resH : ℝ≥0 := ⟨(r_sub : ℝ) * state.amplitude ^ (par.β / 4),
           mul_nonneg r_sub.property (Real.rpow_nonneg state.positive.le _)⟩
         have hResHPos : 0 < resH := by
@@ -1028,23 +867,31 @@ theorem exists_stage_twoBand_closure_pack
           (Sum.elim (fun _ => false) (fun _ => true)))
       -- `hW2CarrierAndGerm`
       (fun _ _ => 0) (fun _ => 1) O_cell c_cell r_cell hrCellNN Live
-      (by
-        intro node₀' weight₀' hpos₀' htot₀' node₁' weight₁' hpos₁' htot₁' hAvoid'
-          src₀' src₁' hSrc₁' cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁' hCtr₀' hCtr₁' o idx hLive
+      -- The intervening draw, packets, atoms, cover and palette definitions are
+      -- let binders in the expected type; term lambdas consume only its real inputs.
+      (fun node₀' weight₀' hpos₀' htot₀' node₁' weight₁' hpos₁' htot₁' hAvoid'
+          src₀' src₁' hSrc₁' cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁' hCtr₀' hCtr₁' o idx hLive => by
+        have hRawJoint (xm : M) (Z : Set (E n)) (hZ : Z ⊆ (R xm).packet.window) :
+            (R xm).packet.JointCoefficientPrice ord.J₂_root ⟨t / 128, hwPos⟩ Z jointFee₂_st :=
+          (hRawAll xm).choose_spec.choose_spec.2.2.2.2 Z hZ
+        have hW2Joint (xm : M) (Z : Set (E n)) (hZ : Z ⊆ (R xm).packet.window) :
+            (R xm).packet.JointCoefficientPrice 1 w₀ Z jointFee₂_nn :=
+          jointCoefficientPrice_mono_fee (R xm).packet (le_max_left _ _)
+            (jointCoefficientPrice_mono_order_scale (R xm).packet ord.hJ2root_pos
+              (le_of_eq hw₀T) (hRawJoint xm Z hZ))
+        have hW2Rows (xm : M) :
+            PurchasedNormalRowBounds (R xm).normal (registeredStressCoordinateMetric n)
+              ord.J_car (R xm).packet.window (w₀ : ℝ) R_row₂_st K_reader_st :=
+          purchasedNormalRowBounds_mono ord.hJcar_le_J2
+            (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll xm).2.2.1
         have hCar := hCarrierW2 centers eScale hsmallE chosen.block g Fout hsmoothFout μ guard hμ hμ1 state
           ⟨hFirst.1, fun i z hz j hj2 hj => hFirst.2 i z hz j hj2 (hj.trans (by have := ord.hJcar_le_J2; omega))⟩
           hStd hEpsStage hAmpCar ph0 wv0 ((radius / 2) * state.amplitude ^ (par.β / 2)) own own
           R E₀ hTraceAll R₁ E₁ trace₁ 0 0 slots hslots 0 0 0 slots hslots 0 step₀ step₁ w₀ d₀ rfl hGeom.2.2.1
           hB₀ hW0WidthGe8 hB₁ hCoarseWin₁ quote.λ quote.λ
           (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
-          (fun i Z hZ => jointCoefficientPrice_mono_fee (R i.val).packet (le_max_left _ _)
-            (jointCoefficientPrice_mono_order_scale (R i.val).packet ord.hJ2root_pos (le_of_eq hw₀T)
-              ((hRawAll i.val).choose_spec.choose_spec.2.2.2.2 Z hZ)))
-          (fun j Z hZ => jointCoefficientPrice_mono_fee (R j.val).packet (le_max_left _ _)
-            (jointCoefficientPrice_mono_order_scale (R j.val).packet ord.hJ2root_pos (le_of_eq hw₀T)
-              ((hRawAll j.val).choose_spec.choose_spec.2.2.2.2 Z hZ)))
-          (fun i => purchasedNormalRowBounds_mono ord.hJcar_le_J2 (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll i.val).2.2.1)
-          (fun j => purchasedNormalRowBounds_mono ord.hJcar_le_J2 (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll j.val).2.2.1)
+          (fun i => hW2Joint i.val) (fun j => hW2Joint j.val)
+          (fun i => hW2Rows i.val) (fun j => hW2Rows j.val)
           hpartCarry arity₀ shape₀ arity₁ shape₁
           node₀' weight₀' hpos₀' htot₀' node₁' weight₁' hpos₁' htot₁' hAvoid'
           (fun _ _ => 0) (fun _ => 1) src₀' src₁' hSrc₁' cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁'
@@ -1052,11 +899,35 @@ theorem exists_stage_twoBand_closure_pack
         have hΔEq : state.amplitude ^ par.detLoss / ((⟨2, by norm_num⟩ : Pos) : ℝ) =
             materialCenterReserve state.amplitude par.detLoss 1 := by
           unfold materialCenterReserve; ring
+        -- Recover the SAME degree-zero packet and original slot layout as the
+        -- carrier oracle (no repeated node selection).  Give the germ oracle
+        -- its actual geometry/room/wave arguments, not metavariables.
+        let index₀' := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R i step₀)).symm
+        let index₁' := fun j : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ j step₁)).symm
+        let pack₀' := fun v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step₀) =>
+          radialFixedMomentPacket_of_subBall_weights hslots (node₀' v) (weight₀' v) (hpos₀' v) (htot₀' v)
+        let pack₁' := fun v : (Σ j : ↥E₁.labels, E₁.chargedGridIndex R₁ j step₁) =>
+          radialFixedMomentPacket_of_subBall_weights hslots (node₁' v) (weight₁' v) (hpos₁' v) (htot₁' v)
+        let atoms₀' := fun i l => E₀.radialSiteMomentAtoms R 0 i (arity₀ i) (shape₀ i) (pack₀' ⟨i, index₀' i l⟩)
+        let atoms₁' := fun j l => E₁.radialSiteMomentAtoms R₁ 0 j (arity₁ j) (shape₁ j) (pack₁' ⟨j, index₁' j l⟩)
+        let prim₀' := fun i => E₀.chargedGridPrimary R 0 0 0 par (Or.inl rfl) i d₀ step₀
+        let prim₁' := fun j => E₁.chargedGridPrimary R₁ 0 0 0 par (Or.inr rfl) j d₁ step₁
+        let U₀' : MixedPhysicalWeight Reg n M :=
+          ⟨originalSiteLatticeWeight atoms₀' prim₀' (fun _ => (d₀ : ℝ) ^ 2), sampledPrimaryLabel⟩
+        let P₀' : MixedPhysicalWeight Reg n M :=
+          ⟨originalSiteLatticeWeight atoms₁' prim₁' (fun _ => (d₁ : ℝ) ^ 2),
+            fun k => Finsupp.single (.inr k.val) 1⟩
+        let lay₀' := Σ q' : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀))), Fin 1 × Fin slots
+        let lay₁' := Σ q' : (Σ j : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ j step₁))), Fin 1 × Fin slots
+        let room₀' := fun u : Fin U₀'.weight.count => ((Fintype.equivFin lay₀').symm u).1.1
+        let room₁' := fun k : Fin P₀'.weight.count => ((Fintype.equivFin lay₁').symm k).1.1
+        let waves' := twoPartitionWaveRegister U₀'.weight.count P₀'.weight.count (d₀ : ℝ) (d₁ : ℝ) (fun _ => 1)
         have hGerm := hGermW2 (site := site) cmpNear.choose_spec.2.choose_spec.2 hsmallE hAmpGerm
-          R E₀ R₁ E₁ src₀' (E₀.chargedGridPhaseData R 0 step₀ (d₀ : ℝ) _) _
-          src₁' (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) _) _
+          (owner₀ := own) (owner₁ := own) R E₀ R₁ E₁ (U₀ := U₀') (P₀ := P₀')
+          src₀' (E₀.chargedGridPhaseData R 0 step₀ (d₀ : ℝ) atoms₀') room₀'
+          src₁' (E₁.chargedGridPhaseData R₁ 0 step₁ (d₁ : ℝ) atoms₁') room₁'
           w₀ d₀ rfl hGeom.2.2.1 hB₀ hW0WidthGe8 hB₁ hCoarseWin₁ hSrc₁'
-          (fun _ _ => 0) _ cover₀' hLay₀' (fun _ => rfl) cover₁' hLay₁' (fun _ => rfl)
+          (fun _ _ => 0) waves' cover₀' hLay₀' (fun _ => rfl) cover₁' hLay₁' (fun _ => rfl)
           hpartCarry origin o idx hLive hGeom.2.2.2.2.1
         refine ⟨fun m hm hMass hCard => ?_, fun m hm l hl z hz => ?_⟩
         · have hC := hCar m hm hMass hCard
