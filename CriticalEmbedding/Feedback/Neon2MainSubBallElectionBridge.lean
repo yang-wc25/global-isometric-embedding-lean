@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2MainSubBallJointElection
 import CriticalEmbedding.Feedback.Neon2MainSubBallPacketSelection
+import CriticalEmbedding.Feedback.Neon2MainSubBallElectionCore
 
 /-!
 # Two-Band Sub-Ball Election, Carrier & Conditioning Bridge (`Neon2MainSubBallElectionBridge`)
@@ -71,18 +72,15 @@ variable {n : ℕ} {M : Type uM} {L : Type uL}
 local notation "X" => E n
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
-/-- Every node `a` whose center lies inside `(roomOf a).packet.window ⊆ (site.chart (owner a)).target`
-belongs to its own `chargedVisibleClusterZone` whenever `0 ≤ halo`. -/
-theorem self_mem_chargedVisibleClusterZone
-    {Key : Type*} [Fintype Key]
-    (charts : L → OpenPartialHomeomorph M X) (owner : Key → L)
-    (centers : Key → X) (windows : Key → Set X) {halo : ℝ} (hHalo : 0 ≤ halo)
-    (a : Key) (hWin : centers a ∈ windows a) (hTgt : centers a ∈ (charts (owner a)).target) :
-    a ∈ chargedVisibleClusterZone charts owner centers windows halo a := by
-  unfold chargedVisibleClusterZone
-  refine Finset.mem_filter.mpr ⟨Finset.mem_univ a, ?_, ?_⟩
-  · rw [(charts (owner a)).right_inv hTgt]; exact hWin
-  · rw [(charts (owner a)).right_inv hTgt, dist_self]; exact hHalo
+/-- Cut the dependent choice of room center and open strata at an opaque
+polymorphic interface. The single selected pair supplies all four physical
+rows; no reselection or choice of new node bank is made. -/
+private theorem eb_select_room_pair {I : Type*} {A B : I → Type*}
+    {P : ∀ i, A i → B i → Prop}
+    (h : ∀ i, ∃ a b, P i a b) :
+    ∃ (a : ∀ i, A i) (b : ∀ i, B i), ∀ i, P i (a i) (b i) := by
+  exact ⟨fun i => (h i).choose, fun i => (h i).choose_spec.choose,
+    fun i => (h i).choose_spec.choose_spec⟩
 
 /-- **Unified Two-Band Sub-Ball Election, Carrier Transfer & Conditioning Witness Constructor**:
 Given two reached half-`β`-shrunk room partitions `(E₀, E₁)` with `OriginalRadialRoomTrace`,
@@ -695,11 +693,32 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (fun z hz => (hRowBd₁ j.val).1 z hz) (hCbkRatioA (own₁ j.val)) (hCbkRatioB (own₁ j.val))
       (mul_pos (by norm_num) w₁.property) (hBall8Win₁ j) (hRowJet₁ j).1 (hRowJet₁ j).2
       par hResPos₁ (hStrata₁ j) hSepMax1 hLzCap₁
-  choose t₀ U_sub₀ ht₀Mem hGap₀ hU₀Meas hPull₀ using hSub₀
-  choose t₁ U_sub₁ ht₁Mem hGap₁ hU₁Meas hPull₁ using hSub₁
-  -- 2. Joint-LLL open-strata election inside `(U_sub₀, U_sub₁)`
-  obtain ⟨node₀, node₁, hNodeIn₀, hNodeIn₁, hNotFail, hAvoid⟩ :=
-    hOpenStrataElect U_sub₀ U_sub₁ hU₀Meas hU₁Meas
+  have hRoomChoice₀ := eb_select_room_pair
+    (A := fun i : ↥E₀.labels => radialMomentAmbient (arity₀ i))
+    (B := fun i : ↥E₀.labels => Fin slots₀ → Set (radialMomentBody (arity₀ i))) hSub₀
+  apply Exists.elim hRoomChoice₀; intro t₀ hRoomChoice₀'
+  apply Exists.elim hRoomChoice₀'; intro U_sub₀ hRoomRows₀
+  have ht₀Mem := fun i => (hRoomRows₀ i).1
+  have hGap₀ := fun i => (hRoomRows₀ i).2.1
+  have hU₀Meas := fun i => (hRoomRows₀ i).2.2.1
+  have hPull₀ := fun i => (hRoomRows₀ i).2.2.2
+  have hRoomChoice₁ := eb_select_room_pair
+    (A := fun i : ↥E₁.labels => radialMomentAmbient (arity₁ i))
+    (B := fun i : ↥E₁.labels => Fin slots₁ → Set (radialMomentBody (arity₁ i))) hSub₁
+  apply Exists.elim hRoomChoice₁; intro t₁ hRoomChoice₁'
+  apply Exists.elim hRoomChoice₁'; intro U_sub₁ hRoomRows₁
+  have ht₁Mem := fun i => (hRoomRows₁ i).1
+  have hGap₁ := fun i => (hRoomRows₁ i).2.1
+  have hU₁Meas := fun i => (hRoomRows₁ i).2.2.1
+  have hPull₁ := fun i => (hRoomRows₁ i).2.2.2
+  -- 2. Joint-LLL open-strata election inside the same chosen pairs.
+  have hNodeChoice := hOpenStrataElect U_sub₀ U_sub₁ hU₀Meas hU₁Meas
+  apply Exists.elim hNodeChoice; intro node₀ hNodeChoice'
+  apply Exists.elim hNodeChoice'; intro node₁ hNodeRows
+  have hNodeIn₀ := hNodeRows.1
+  have hNodeIn₁ := hNodeRows.2.1
+  have hNotFail := hNodeRows.2.2.1
+  have hAvoid := hNodeRows.2.2.2
   -- Preserve exactly the jointly elected nodes and the two native Haar reserves.
   -- Pullback and unused-room defaults are obtained without reopening the book.
   have hSubMinPos : 0 < c_sub_min := hUnif.choose_spec.choose_spec.choose_spec.choose_spec.2.2.1
@@ -713,32 +732,38 @@ theorem elect_twoBand_subBall_rules_and_carriers
   have hPosM₁ (j : ↥E₁.labels) (s : Fin slots₁) :
       (0 : ℝ≥0∞) < radialMomentHaar (arity₁ j) (U_sub₁ j s) :=
     (ENNReal.ofReal_pos.mpr hRpos₁).trans_le (hU₁Meas j s).2
-  obtain ⟨pack₀, pack_def₀, hPack₀, _⟩ :=
-    radialSubBall_select_packets
-      (Site := fun i : ↥E₀.labels => E₀.chargedGridIndex R₀ i step₀)
-      (counts := fun i : ↥E₀.labels => (R₀ i.val).packet.count)
-      arity₀ deg₀ slots₀ t₀ ρ_sub₀ U_sub₀ hPosM₀ hPull₀ node₀ hNodeIn₀
-  obtain ⟨pack₁, pack_def₁, hPack₁, _⟩ :=
-    radialSubBall_select_packets
-      (Site := fun j : ↥E₁.labels => E₁.chargedGridIndex R₁ j step₁)
-      (counts := fun j : ↥E₁.labels => (R₁ j.val).packet.count)
-      arity₁ deg₁ slots₁ t₁ ρ_sub₁ U_sub₁ hPosM₁ hPull₁ node₁ hNodeIn₁
-  -- 3. Enlarged W2 covers + totalized `rim.affine` registers + one-call carrier transfer
-  let weight₀ := fun v => (pack₀ v).rule.weight
-  let weight₁ := fun v => (pack₁ v).rule.weight
-  obtain ⟨hPos₀, hPos₁, src₀, src₁, hSrcMatch₀, hSrcMatch₁, hCarrierTransfer⟩ :=
-    build_twoBand_enlarged_covers_and_rim_carriers (q := q) hMne site rim j₀ dual basis
-      rates_W2 budget_W2 J_car stage par Δ hSiteSmall R₀ E₀ R₁ E₁
-      sheets₀ slots₀ hslots₀ sheets₁ slots₁ hslots₁ step₀ step₁ hStep₀ hStep₁
-      w₀ w₁ hWithin₀ hWithin₁ hBumps₀ hWide₀ hBumps₁ hWide₁ hCoarseWin₁
-      hStepFit₀ hStepFit₁ hCntPos₀ hCntPos₁ hCntLe₀ hCntLe₁ hCut₀ hCut₁
-      rate₀ value₀ rate₁ value₁ hRate₀ hRate₁ hEarly₀ hEarly₁ hAdm₀ hAdm₁
-      arity₀ shape₀ arity₁ shape₁ node₀ weight₀ (fun v j => (pack₀ v).rule.positive j)
-      (fun v => (pack₀ v).rule.total) node₁ weight₁ (fun v j => (pack₁ v).rule.positive j)
-      (fun v => (pack₁ v).rule.total) other later O_cell c_cell r_cell hrCell Live
-      (hW2CarrierAndGerm node₀ weight₀ (fun v j => (pack₀ v).rule.positive j)
-        (fun v => (pack₀ v).rule.total) node₁ weight₁ (fun v j => (pack₁ v).rule.positive j)
-        (fun v => (pack₁ v).rule.total) hAvoid)
+  -- 3. Use the native zero-cbk packet/carrier core on the single elected bank.
+  -- The W2 oracle is specialized to THESE nodes and their paid avoidance proof,
+  -- and is then used on precisely the weights chosen by the core.
+  let HCore : L → Type _ := fun idx =>
+    nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+      (originalCutoffBody atlas chart idx)
+  refine (elect_twoBand_subBall_packets_and_carriers (q := q) (Hh := HCore)
+      hMne site rim j₀ dual basis rates_W2 budget_W2 J_car stage par Δ hSiteSmall
+      R₀ E₀ R₁ E₁
+      sheets₀ deg₀ slots₀ hslots₀ sheets₁ deg₁ slots₁ hslots₁
+      arity₀ shape₀ arity₁ shape₁ hCntPos₀ hCntPos₁ hCntLe₀ hCntLe₁
+      step₀ step₁ hStep₀ hStep₁ w₀ w₁ hWithin₀ hWithin₁
+      hBumps₀ hWide₀ hBumps₁ hWide₁ hCoarseWin₁ hStepFit₀ hStepFit₁
+      hCut₀ hCut₁ rate₀ value₀ rate₁ value₁ hRate₀ hRate₁ hEarly₀ hEarly₁ hAdm₀ hAdm₁
+      t₀ t₁ ρ_sub₀ ρ_sub₁ U_sub₀ U_sub₁ hPosM₀ hPosM₁ hPull₀ hPull₁
+      other later O_cell c_cell r_cell hrCell Live node₀ node₁ hNodeIn₀ hNodeIn₁
+      (fun weight₀ hpos₀ htot₀ weight₁ hpos₁ htot₁ =>
+        hW2CarrierAndGerm node₀ weight₀ hpos₀ htot₀ node₁ weight₁ hpos₁ htot₁ hAvoid)).elim
+    fun pack₀ hEC1 =>
+      hEC1.elim fun pack₁ hEC2 =>
+      hEC2.elim fun pack_def₀ hEC3 =>
+      hEC3.elim fun pack_def₁ hEC4 =>
+      hEC4.elim fun hPos₀ hEC5 =>
+      hEC5.elim fun hPos₁ hEC6 =>
+      hEC6.elim fun src₀ hEC7 =>
+      hEC7.elim fun src₁ hEC8 =>
+      hEC8.elim fun hPack₀ hEC9 =>
+      hEC9.elim fun hPack₁ hEC10 =>
+      hEC10.elim fun hSrcMatch₀ hEC11 =>
+      hEC11.elim fun hSrcMatch₁ hCarrierTransfer => ?_
+  clear hEC1 hEC2 hEC3 hEC4 hEC5 hEC6 hEC7 hEC8 hEC9 hEC10 hEC11
   -- 4. Totalized `KeySlotConditioningWitness` on `live_L` and `live_both`
   have hSep₀ (u : Fin (Fintype.card lay₀)) :
       SpectralSeparated
@@ -754,8 +779,10 @@ theorem elect_twoBand_subBall_rules_and_carriers
       hLatWin₀ (room₀ u) (pick₀ u).2.val (pick₀ u).2.property (mem_closedBall_self (half_pos w₀.property).le)
     have hTgtA : physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∈ (site.chart (own₀ (room₀ u).val)).target :=
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff _) _ _ (hWinObs₀ (room₀ u).val hWinA)
-    have hMemZ := self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 aNode hWinA hTgtA
-    exact spectralSeparated_of_not_failure (hNotFail aNode hMemZ)
+    -- The exact paid zone is inferred from hNotFail's premise, not merely
+    -- from pointwise evaluations of three unspecified dependent functions.
+    refine spectralSeparated_of_not_failure (hNotFail aNode ?_)
+    exact self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 aNode hWinA hTgtA
   have hSep₁ (v : Fin (Fintype.card lay₁)) :
       SpectralSeparated
         ((R₁ (room₁ v).val).packet.fieldRatio (pick₁ v).1 (physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val)
@@ -770,9 +797,9 @@ theorem elect_twoBand_subBall_rules_and_carriers
       hLatWin₁ (room₁ v) (pick₁ v).2.val (pick₁ v).2.property (mem_closedBall_self (half_pos w₀.property).le)
     have hTgtB : physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val ∈ (site.chart (own₁ (room₁ v).val)).target :=
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff _) _ _ (hWinObs₁ (room₁ v).val hWinB)
-    have hMemZ := self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 bNode hWinB hTgtB
-    exact spectralSeparated_of_not_failure (hNotFail bNode hMemZ)
-  obtain ⟨hKeyWit_L, hKeyWit_both⟩ :=
+    refine spectralSeparated_of_not_failure (hNotFail bNode ?_)
+    exact self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 bNode hWinB hTgtB
+  have hKeyRows :=
     twoBand_totalized_keySlotConditioning_of_subBall_nodes cbk hr bank rim stage par hSiteExp
       ord w₀ hWle2t hcG R₀ E₀ trace₀ R₁ E₁ trace₁ hRowBd₀ hRowBd₁ hWinObs₀ hWinObs₁ hGram hPosG
       hCbkCondA hCbkCondB hPos₀ hPos₁ room₀ (fun u => (pick₀ u).1)
@@ -785,6 +812,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (fun v => node₁ ⟨room₁ v, pick₁ v⟩ (slot₁ v)) src₁
       (fun v => ⟨(hSrcMatch₁ v).1, (hSrcMatch₁ v).2.1, (hSrcMatch₁ v).2.2.1⟩)
       (fun v => hLatWin₁ (room₁ v) (pick₁ v).2.val (pick₁ v).2.property) hSep₁
+  have hKeyWit_L := hKeyRows.1
+  have hKeyWit_both := hKeyRows.2
   refine ⟨t₀, t₁, node₀, node₁, pack₀, pack₁, pack_def₀, pack_def₁, hPos₀, hPos₁, src₀, src₁,
     fun i => ⟨ht₀Mem i, hGap₀ i⟩, fun j => ⟨ht₁Mem j, hGap₁ j⟩, hPack₀, hPack₁, ?_, ?_,
     hCarrierTransfer, hKeyWit_L, hKeyWit_both⟩
