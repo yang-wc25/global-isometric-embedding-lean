@@ -366,7 +366,6 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
                 ∃ O : Set (E n), IsOpen O ∧ coverN.body a ⊆ O ∧ O ⊆ e.target ∧
                   ForcingJet N d₀ O (coverN.body a) (fun z => (fullIntegerVelocityOperators tab e z (some a)).1) feeN ∧
                   ForcingJet N d₀ O (coverN.body a) (fun z => (fullIntegerVelocityOperators tab e z (some a)).2) feeN) := by
-  classical
   subst par
   intro depth p m grade geometry d₀ band₀ atoms prim U₀ wave
   let fixed := pricedGridParameters (κ := ℕ ⊕ ℕ) (q := codim₁) j₀ dual normal site.atlas geometry stage m rates
@@ -523,7 +522,7 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
     have hjLeP : j.val ≤ p := Nat.lt_succ_iff.mp j.isLt
     exact weightedJetBound_unscale_to_smaller (E₀.equation R i).openDomain
       (((E₀.sharedTargets R order scalar j.val).densityRead_spec R E₀ order j.val scalar i a).1).contDiffOn
-      hd₀LeW (weightedJetBound_le_order (hJmSub j.val hjLeP) (hJets j.val (hjLeP.trans hpLeJ) i).2 a)
+      hd₀LeW (weightedJetBound_le_order (hJmSub j.val hjLeP) ((hJets j.val (hjLeP.trans hpLeJ) i).2 a))
   have hGaussV : ∀ i : ↥E₀.labels, ∀ K ⊆ (R i.val).packet.window,
       (R i.val).packet.JointCoefficientPrice (Jₘ + 1) d₀ K jointFee := fun i K hK =>
     jointCoefficientPrice_mono_order_scale (R i.val).packet hJmLeJ hd₀LeW ((hRoomsAt i.val).2.2.2 K hK)
@@ -533,7 +532,8 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
           ((2 : ℝ) ^ (Jₘ + 1) * (2 ^ (Jₘ + 1) * A_amp * A_amp) * targetFee j +
             ‖integerFeedbackStressRead (E₀.equation R i).stress‖ * primaryFee j) ≤ meanFee j := by
     intro j i
-    rw [(R i.val).tensor_eq]
+    have hStress : (E₀.equation R i).stress = j₀ := (R i.val).tensor_eq
+    rw [hStress]
     exact le_max_right 0 _
   let hSources := Classical.choice
     (triangle_normal_sources_of_material_prices_at_scale (q := codim₁) E₀ dual normal phase wave
@@ -548,13 +548,12 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
   have hAssembled : (finiteNormalMean Finset.univ means₀).field =
       (E₀.triangleMean R order p scalar d₀).field := by
     funext x
-    let f := fun a : I₁ => (d₀ : ℝ) ^ a.1.val • (E₀.triangleFields R order p scalar a.1 a.2).field x
-    change (∑ a, f (enum a)) = _
-    rw [enum.sum_comp]
-    change (∑ a : Fin (p + 1) × ↥E₀.labels, f a) = _
-    rw [Fintype.sum_prod_type]
-    simp only [f, ReachedGaussianPartition.triangleMean, finiteNormalMean, materialScaledMean,
+    simp only [finiteNormalMean, ReachedGaussianPartition.triangleMean, means₀, materialScaledMean,
       Finset.sum_apply, Pi.smul_apply, Finset.smul_sum]
+    rw [enum.sum_comp (fun a : I₁ =>
+      (d₀ : ℝ) ^ a.1.val • (E₀.triangleFields R order p scalar a.1 a.2).field x)]
+    exact Fintype.sum_prod_type (fun a : Fin (p + 1) × ↥E₀.labels =>
+      (d₀ : ℝ) ^ a.1.val • (E₀.triangleFields R order p scalar a.1 a.2).field x)
   let continuum : «ι» → E n → ChartForm (E n) := fun o z =>
     ∑ i : ↥E₀.labels, chartTensorField (site.chart o)
       (E₀.integratedRoomTensor R order p scalar fixed band₀ i d₀).val z
@@ -574,7 +573,9 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
       stage m rates raw means₀ hSources atoms prim (fun _ => (d₀ : ℝ) ^ 2) continuum
       hRealFine hRawMean0Loss hRawMovement (by
         intro o z hz k hk u vVec
-        obtain ⟨⟨hfirst⟩, ⟨hsecond⟩⟩ := hComponents o z hz k hk u vVec
+        have hComp := hComponents o z hz k hk u vVec
+        let hfirst := Classical.choice hComp.1
+        let hsecond := Classical.choice hComp.2
         have hfirstδ : QuarticComponentJet
             (fun y => (continuum o y - ∑ i : ↥E₀.labels, ∑ l, (atoms i l).diagonal (prim i l) (site.chart o) y) u vVec)
             z k site.δ ((2 * epsAt * site.amplitude ^ (9 / 8 : ℝ)) * (‖u‖ * ‖vVec‖)) :=
@@ -596,7 +597,8 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
           exact mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right hMeanErrRaw (Real.rpow_nonneg site.positive.le _))
             (mul_nonneg (norm_nonneg _) (norm_nonneg _))
-        · exact ⟨by simpa only [Pi.sub_apply, ContinuousLinearMap.sub_apply,
+        · dsimp only [MixedPhysicalSite.withMaterialPhases, hpow, size]
+          exact ⟨by simpa only [Pi.sub_apply, ContinuousLinearMap.sub_apply,
             ContinuousLinearMap.sum_apply] using hfirstδ⟩
         · let supplied := fun y => quarticPacketComponent e u vVec site.demand.val y -
             quarticPacketComponent e u vVec (linearStrain (I := 𝓘(ℝ, E n)) site.slope site.G
@@ -622,51 +624,28 @@ theorem band0_calibrated_primary_and_mean_of_radial_rooms {n : ℕ} {M : Type u}
               exact congrArg (fun A : ChartForm (E n) => A u vVec) hstrain
             dsimp only [expected, supplied, ContinuousLinearMap.sub_apply]
             exact congrArg (fun b : ℝ => quarticPacketComponent e u vVec site.demand.val y - b - continuum o y u vVec) hval
+          dsimp only [MixedPhysicalSite.withMaterialPhases]
           refine ⟨⟨V, hvo, hhere, ?_, ?_⟩⟩
           · exact (hsecondδ.reg.mono (show V ⊆ hsecondδ.window from inter_subset_left)).congr_of_mem
               (fun _ hy => hsame hy) hhere
-          · rw [hsame.iteratedFDerivWithin (𝕜 := ℝ) k hhere]
+          · change site.δ ^ k * ‖iteratedFDerivWithin ℝ k supplied V z‖ ≤ epsAt * hpow * size
+            rw [hsame.iteratedFDerivWithin (𝕜 := ℝ) k hhere]
             exact hsecondδ.restrict_bound hvo hhere)
   -- 7. Arbitrary-order `N : ℕ` native velocity jets on Band 0 (zero `N`-loss in `h`-exponent!).
-  have hArbVel : ∀ N : ℕ, ∃ coverN : MixedPrimaryCover site U₀,
-      coverN.countRate = (primaryGridCountRate n (physicalMaterialOverlap (n := n) M «ι» *
-        sheets * slots) 2 2).coefficient ∧
-      coverN.loss = (primaryGridCountRate n (physicalMaterialOverlap (n := n) M «ι» *
-        sheets * slots) 2 2).loss * ⟨fixed.β, fixed.beta_pos.le⟩ ∧
-      ∃ srcN : Fin U₀.weight.count → FixedGaussianMaterial site,
-        E₀.ChargedBufferedLayout R coverN srcN
-          (E₀.chargedGridPhaseData R order step₀ d₀ atoms)
-          (E₀.chargedGridRoom R order step₀ atoms) ∧
-        ∀ a : Fin U₀.weight.count,
-          let e := site.chart (coverN.source a)
-          let φ := fun key => (chargedPhaseRegister srcN other key) ∘ (e.symm : E n → M)
-          let tab := WeightCarrierTable.integer U₀.weight U₀.label φ wave
-          let tariffN := (2 : ℝ) ^ (N + 1) * materialNativeAmplitudePrice site.atlas geometry (N + 1) *
-            ((groundParameterMenu n quote.«λ» valueFee hLamPos).positionPrice (N + 1) : ℝ)
-          let layoutU := Σ j : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀))),
-            Fin 1 × Fin (atoms j.1 j.2).count
-          let enumU : Fin U₀.weight.count ≃ layoutU := (Fintype.equivFin layoutU).symm
-          let roomU := (enumU a).1.1
-          let pickU := (Fintype.equivFin (E₀.chargedGridIndex R roomU step₀)).symm (enumU a).1.2
-          let centerU := physicalLatticeSite (step₀ : ℝ) pickU.2.val
-          let jacU := ((step₀ : ℝ) / (d₀ : ℝ)) ^ n
-          let magU := Real.sqrt ((atoms roomU (enumU a).1.2).weight (enumU a).2.2) *
-            Real.sqrt (jacU * ((R roomU.val).packet.density pickU.1 : ℝ) *
-              max 0 (E₀.actualStrength R order p scalar roomU pickU.1 d₀ centerU))
-          let feeN := magU * tariffN * (1 + (2 : ℝ) ^ N * ‖(srcN a).frequency‖)
-          ∃ O : Set (E n), IsOpen O ∧ coverN.body a ⊆ O ∧ O ⊆ e.target ∧
-            ForcingJet N d₀ O (coverN.body a) (fun z => (fullIntegerVelocityOperators tab e z (some a)).1) feeN ∧
-            ForcingJet N d₀ O (coverN.body a) (fun z => (fullIntegerVelocityOperators tab e z (some a)).2) feeN := by
-    intro N
-    obtain ⟨coverN, hcN, hlN, srcN, hlayN, hrowsN⟩ :=
-      E₀.charged_sitewise_native_velocities_on_buffer R order p N sheets slots scalar fixed band₀
-        site.small step₀ hstep₀ w hd₀LeW hBumps site.smallScale (fun i => hCount i.val)
-        (fun i => (hRoomsAt i.val).1) quote.«λ» valueFee hLamPos (fun i => (hRoomsAt i.val).2.1)
-        (hAdmits (blockExponent stage) band₀) atoms hAtomCount other later
-    exact ⟨coverN, hcN, hlN, srcN, hlayN, fun a => (hrowsN a).2.2.2.2.2.2⟩
-  exact ⟨raw, hActEq, hLosses.1, hLosses.2.1, hLosses.2.2.1, hLosses.2.2.2,
+  refine ⟨raw, hActEq, hLosses.1, hLosses.2.1, hLosses.2.2.1, hLosses.2.2.2,
     src, cover, hCntEq, hLossEq, hLossLe, hLayout, rfl, fun _ => rfl,
-    ⟨mean₀, fun _ _ => rfl⟩, hVel, hArbVel⟩
+    ⟨mean₀, fun _ _ => rfl⟩, hVel, ?_⟩
+  intro N
+  have hArb :=
+    E₀.charged_sitewise_native_velocities_on_buffer R order p N sheets slots scalar fixed band₀
+      site.small step₀ hstep₀ w hd₀LeW hBumps site.smallScale (fun i => hCount i.val)
+      (fun i => (hRoomsAt i.val).1) quote.«λ» valueFee hLamPos (fun i => (hRoomsAt i.val).2.1)
+      (hAdmits (blockExponent stage) band₀) atoms hAtomCount other later
+  let coverN := hArb.choose
+  have hArbSpec := hArb.choose_spec
+  let srcN := hArbSpec.2.2.choose
+  have hSrcSpec := hArbSpec.2.2.choose_spec
+  exact ⟨coverN, hArbSpec.1, hArbSpec.2.1, srcN, hSrcSpec.1, fun a => (hSrcSpec.2 a).2.2.2.2.2.2⟩
 
 end Band0Stage0
 
