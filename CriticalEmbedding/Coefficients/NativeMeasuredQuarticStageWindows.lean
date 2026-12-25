@@ -383,6 +383,7 @@ section QuarticStageWindows
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09
 open scoped NNReal
 
+variable {τ}
 variable (schedule : Fin («D».beforePulse + 1) → ℝ)
   (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
     ((electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1)
@@ -648,7 +649,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
                 have signed := MeasuredQuarticTerminalRun.full_rank_quartic_iteration (hh:=hh) (seed:=seed)
                   (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
                   (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-                  (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+                  (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
                   j₀ basis₀ met eb href solve hs rangeχ marked imm rad geom rot hd hsf hds hw chart charts
                   laws bodies r tol fits orbit recovery rank compact mass requestCaps initialCaps guard gpos
                   L α₀ cap₂ axisCost initialCost shapeOrder paidGrade upper lower stageCost columnCost fixedCost
@@ -735,7 +736,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
                 have signed := MeasuredQuarticTerminalRun.full_rank_quartic_iteration (hh:=hh) (seed:=seed)
                   (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
                   (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-                  (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+                  (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
                   j₀ basis₀ met eb href solve hs rangeχ marked imm rad geom rot hd hsf hds hw chart charts
                   laws bodies r tol fits orbit recovery rank compact mass requestCaps initialCaps guard gpos
                   L α₀ cap₂ axisCost initialCost shapeOrder paidGrade upper lower stageCost columnCost fixedCost
@@ -822,7 +823,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.windows_of_priced_hi
                 have signed := MeasuredQuarticTerminalRun.full_rank_quartic_iteration (hh:=hh) (seed:=seed)
                   (spray:=spray) (q:=q) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks)
                   (U:=U) (names:=names) (rooms:=rooms) (schedule:=schedule) (pl:=pl) (chosenSeeds:=seeds₁)
-                  (charge:=charge) (fund:=fund) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
+                  (charge:=charge) (fund:=fund) (τ:=τ) (width:=widths) (pulseWidth:=p) (terminalWidth:=e)
                   j₀ basis₀ met eb href solve hs rangeχ marked imm rad geom rot hd hsf hds hw chart charts
                   laws bodies r tol fits orbit recovery rank compact mass requestCaps initialCaps guard gpos
                   L α₀ cap₂ axisCost initialCost shapeOrder paidGrade upper lower stageCost columnCost fixedCost

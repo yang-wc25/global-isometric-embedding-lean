@@ -383,6 +383,7 @@ section QuarticStageWindows
 open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09
 open scoped NNReal
 
+variable {τ}
 variable (schedule : Fin («D».beforePulse + 1) → ℝ)
   (pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f
     ((electedInnerDebit «D» raw z m ρ sf θ d ds ε δ C code χ weight weak fields (fun _ _ => 1)
@@ -423,7 +424,7 @@ def OriginalTerminalTemplates.Anchors.QuarticMaterialRun
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model→ runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -470,7 +471,7 @@ theorem OriginalTerminalTemplates.Anchors.material_run_of_full_rank
     (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     (run:FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
       (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms)
-      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund)
+      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund) (τ:=τ)
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
       j₀ basis₀ met eb chart laws bodies r tol requestCaps initialCaps guard gpos
       L α₀ shapeOrder paidGrade fixedCost history componentCaps) :
@@ -595,7 +596,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithRowPrices 
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model→ runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -654,7 +655,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRunWithOrders
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model→ runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -715,7 +716,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.QuarticRun
         (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
         (blocks.block 1).grade (blocks.block 0).ε (installedQuarticAmplitude atlas blocks requestCaps guard positive) ∧
       ∃ savedCap : ℝ,savedCap≤τ^2*(installedQuarticAmplitude atlas blocks requestCaps guard positive/4)/((bCount:ℝ)+2) ∧
-      ∃ starts : «ι»→Model→runLocal,(∀ i center,
+      ∃ starts : «ι»→Model→ runLocal,(∀ i center,
         FundedReferenceWindowAt (hh:=hh) (place:=pl) (seed:=seed) (q:=q) (spray:=spray)
           (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
           (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth) (doors:=runDoors)
@@ -781,7 +782,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
     (entryPaid:installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entry₀)
     (run:FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
       (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms)
-      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund)
+      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund) (τ:=τ)
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
       j₀ basis₀ met eb chart laws bodies r tol requestCaps initialCaps guard gpos
       L α₀ shapeOrder paidGrade fixedCost history componentCaps) :
@@ -851,7 +852,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank_wit
     (entryPaid:installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entry₀)
     (run:FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
       (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms)
-      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund)
+      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund) (τ:=τ)
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
       j₀ basis₀ met eb chart laws bodies r tol requestCaps initialCaps guard gpos
       L α₀ shapeOrder paidGrade fixedCost history componentCaps) :
@@ -915,7 +916,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank
     (entryPaid:installedQuarticAmplitude atlas blocks requestCaps guard gpos≤entry₀)
     (run:FullRankQuarticRunAt (hh:=hh) (seed:=seed) (spray:=spray) (q:=q) (rawSmooth:=rawSmooth)
       (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names) (rooms:=rooms)
-      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund)
+      (schedule:=schedule) (pl:=pl) (chosenSeeds:=chosenSeeds) (charge:=charge) (fund:=fund) (τ:=τ)
       (width:=width) (pulseWidth:=pulseWidth) (terminalWidth:=terminalWidth)
       j₀ basis₀ met eb chart laws bodies r tol requestCaps initialCaps guard gpos
       L α₀ shapeOrder paidGrade fixedCost history componentCaps) :
