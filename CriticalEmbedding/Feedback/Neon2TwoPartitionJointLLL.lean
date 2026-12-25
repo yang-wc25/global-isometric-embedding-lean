@@ -1,5 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
-import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricingCore
 
 noncomputable section
 
