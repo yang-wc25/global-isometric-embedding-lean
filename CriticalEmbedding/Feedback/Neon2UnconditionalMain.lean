@@ -72,6 +72,7 @@ local notation "Reg" => (ℕ ⊕ ℕ)
 zero added premises, zero weakened statements, and only standard Lean axioms
 `[propext, Classical.choice, Quot.sound]`. -/
 theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetricTarget.{u} := by
+  classical
   refine prescribedMetricTarget_of_twoBand_radial_step ?_
   intro n hn M _ _ _ _ _ _ g h₇ _ dist hd basis₀ eb j₀ met
     height hh s _hs g₀ cb db _hmargins lim refF _hsmoothRef _himmRef
@@ -87,11 +88,17 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
     -- Stage A: Finite `cbk` conditioning, ratio-Lipschitz, and Joint-LLL parameters
     obtain ⟨floor, cap_ang, freq_r, Bβ, B_left, hfloor, hcap_ang, hfreq_r, hBβ, hBleft,
         hCbkCondA, hCbkCondB_fn⟩ :=
-      cbk_halfRadius_conditioning_bounds cbk _hsmoothShape _hsmoothJet
+      cbk_halfRadius_conditioning_bounds (f := refF) (spray := live) (parameter := p)
+        (atlas := atlas) (j₀ := j₀) (basis₀ := basis₀) (eb := eb)
+        (chart := fun i : indices => (i : M)) cbk _hsmoothShape _hsmoothJet
     obtain ⟨M_H_mat, L_ratio, hMHpos, hLrNN, hCbkRatA, hCbkRatB_fn⟩ :=
-      cbk_halfRadius_ratio_and_transport_bounds cbk _hsmoothShape _hsmoothJet
+      cbk_halfRadius_ratio_and_transport_bounds (f := refF) (spray := live) (parameter := p)
+        (atlas := atlas) (j₀ := j₀) (basis₀ := basis₀) (eb := eb)
+        (chart := fun i : indices => (i : M)) cbk _hsmoothShape _hsmoothJet
     obtain ⟨ε₀, hε₀, m₀_lll, dv, hm0Pos, _hdvPos, hcExpPos, hOpenStrataAll⟩ :=
-      exists_twoPartition_open_strata_nodes_halfRadius (cbk := cbk) hradius bank (canonicalDualBasis n) eb
+      exists_twoPartition_open_strata_nodes_halfRadius (f := refF) (spray := live) (parameter := p)
+        (atlas := atlas) (j₀ := j₀) (basis₀ := basis₀) (met := met) (eb := eb)
+        (chart := fun i : indices => (i : M)) (cbk := cbk) hradius bank (canonicalDualBasis n) eb
         _hquadFull _hsmoothShape hSpatial sheetsCap sheetsCap arityCap
     let c_exp : Pos := ⟨min (1 / (2 * (m₀_lll : ℝ))) (1 / (4 * (n : ℝ))), hcExpPos⟩
     have hc1 : (c_exp : ℝ) ≤ 1 := by
@@ -112,7 +119,10 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       early₂ slowFee₂_0 jointFee₂_0 _hEarly₂ hslow₂_0
     let R_row₂_0_nn : ℝ := max (tolerance + quote.Kfast + quote.η) 0
     obtain ⟨stageCap₀, _hCap₀Lt1, hSolve₀⟩ :=
-      exists_stage_twoBand_closure_pack hn hMne _hcut hradius cbk bank _hsmoothShape _hsmoothJet
+      exists_stage_twoBand_closure_pack (g := g) (refF := refF) (fields := fields)
+        (live := live) (p_param := p) (atlas := atlas)
+        (chart := fun i : indices => (i : M)) (basis₀ := basis₀)
+        hn hMne _hcut hradius cbk bank _hsmoothShape _hsmoothJet
         geometry _hpartCarry 0 dv c_exp hc1 ε₀ hε₀
         (fun ib g' hib hg' => let ⟨s', p', h'⟩ := hOpenStrataAll ib g' hib hg'; ⟨s', p', h' 0⟩)
         floor cap_ang freq_r Bβ B_left hfloor hcap_ang hfreq_r hBβ hBleft
@@ -121,7 +131,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
         M_H_mat L_ratio hMHpos hLrNN
         (fun i room k => hCbkRatA i true room k)
         (fun I hI => let ⟨mm, cu, mu, h1, h2, h3, h4⟩ := hCbkRatB_fn I hI; ⟨mm, cu, mu, h1, h2, h3, fun i room k => h4 i true room k⟩)
-        (guard := guard) hL hα chosen hobs _hγ quote (slots 0) (reserveSlot 0) (velocitySlot 0)
+        (L_an := L) (α := α) (guard := guard) hL hα chosen hobs _hγ quote (slots 0) (reserveSlot 0) (velocitySlot 0)
         (hstrata 0).1 (hstrata 0).2.1 (hstrata 0).2.2.1 (hstrata 0).2.2.2
         R_row₂_0_nn (K_reader 0) slowFee₂_0 jointFee₂_0
         (le_max_right _ _) (hK_readerPos 0) hslow₂_0
@@ -138,7 +148,10 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       initial _hinitPos rowCost inverseCost slow jointCost R_row₂ slowFee₂ jointFee₂
       _hrow0 _hinv0 _hslow0 _hjoint0 hRrow₂0 hRrow₂NN hslow₂0Eq hjoint₂0Eq hslow₂Ge1 own
     have hPackSucc (k : ℕ) :=
-      exists_stage_twoBand_closure_pack hn hMne _hcut hradius cbk bank _hsmoothShape _hsmoothJet
+      exists_stage_twoBand_closure_pack (g := g) (refF := refF) (fields := fields)
+        (live := live) (p_param := p) (atlas := atlas)
+        (chart := fun i : indices => (i : M)) (basis₀ := basis₀)
+        hn hMne _hcut hradius cbk bank _hsmoothShape _hsmoothJet
         geometry _hpartCarry (k + 1) dv c_exp hc1 ε₀ hε₀
         (fun ib g' hib hg' => let ⟨s', p', h'⟩ := hOpenStrataAll ib g' hib hg'; ⟨s', p', h' (k + 1)⟩)
         floor cap_ang freq_r Bβ B_left hfloor hcap_ang hfreq_r hBβ hBleft
@@ -147,7 +160,7 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
         M_H_mat L_ratio hMHpos hLrNN
         (fun i room k' => hCbkRatA i true room k')
         (fun I hI => let ⟨mm, cu, mu, h1, h2, h3, h4⟩ := hCbkRatB_fn I hI; ⟨mm, cu, mu, h1, h2, h3, fun i room k' => h4 i true room k'⟩)
-        (guard := guard) hL hα chosen hobs _hγ quote (slots (k + 1)) (reserveSlot (k + 1)) (velocitySlot (k + 1))
+        (L_an := L) (α := α) (guard := guard) hL hα chosen hobs _hγ quote (slots (k + 1)) (reserveSlot (k + 1)) (velocitySlot (k + 1))
         (hstrata (k + 1)).1 (hstrata (k + 1)).2.1 (hstrata (k + 1)).2.2.1 (hstrata (k + 1)).2.2.2
         (R_row₂ (k + 1)) (K_reader (k + 1)) (slowFee₂ (k + 1)) (jointFee₂ (k + 1))
         (hRrow₂NN (k + 1)) (hK_readerPos (k + 1)) (hslow₂Ge1 (k + 1))
@@ -157,19 +170,36 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
       | k + 1 => (stageCapSucc k : ℝ)
     refine ⟨extraCap, fun k => by cases k with | zero => exact one_pos | succ k => exact (stageCapSucc k).property, ?_⟩
     -- Reached-state dispatch
-    intro caps' _hcapsPos _hcapsLe _hcapsExtra stage state
-      _h₀ _σ _par _J _observer _detPrice _t _t_big _fee _d₀ _M₀_raw
-      hStd hAmpH0 hH0Req _hExit hAmpExtra
-      _hLow _hCharge _hRowRet _hBudget hWidthFit _hStage0Jet hRoomsRaw
+    -- Split the stage before introducing the dependent state/price/room witnesses.
+    intro caps' _hcapsPos _hcapsLe _hcapsExtra stage
     cases stage with
     | zero =>
-      have hAmp0 : state.amplitude ≤ (stageCap₀ : ℝ) := hAmpH0.trans (by simpa only [req, ite_true] using hH0Req)
+      intro state _h₀ _σ _par _J _observer _detPrice _t _t_big _fee _d₀ _M₀_raw
+        hStd hAmpH0 hH0Req _hExit hAmpExtra
+        _hLow _hCharge _hRowRet _hBudget hWidthFit _hStage0Jet hRoomsRaw
+      have hReq0 : req 0 = (stageCap₀ : ℝ) := by
+        simp only [req, if_pos (rfl : (0 : ℕ) = 0)]
+      have hAmp0 : state.amplitude ≤ (stageCap₀ : ℝ) :=
+        hAmpH0.trans (hReq0 ▸ hH0Req)
       have hR0Eq : R_row₂ 0 = R_row₂_0_nn := by
         dsimp only [R_row₂_0_nn]
         rw [← hRrow₂0, max_eq_left (hRrow₂NN 0)]
-      exact hSolve₀ hsmoothFout hsmallE hμ hμ1 hStd hAmp0 hWidthFit (fun phase wave => by
-        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _⟩,
-            _hBand1Coarse, hw1, hRawAll⟩ := hRoomsRaw phase wave
+      exact hSolve₀ (centers := fun _ => 0) (Fout := Fout) (eScale := eScale)
+        (μ := μ) (own := own) (state := state)
+        hsmoothFout hsmallE hμ hμ1 hStd hAmp0 hWidthFit (fun phase wave => by
+        refine (hRoomsRaw phase wave).elim fun R hRoom =>
+          hRoom.2.2.2.2.2.1.elim fun E₀ hPart =>
+          hPart.2.2.2.2.2.elim fun _hw0 hEarly =>
+          hRoom.2.2.2.2.2.2.2.elim fun hw1 hRawAll => ?_
+        have hRadR := hRoom.1
+        have h256 := hRoom.2.1
+        have hActObs := hRoom.2.2.1
+        have hFirstAll := hRoom.2.2.2.1
+        have hRowGeomAll := hRoom.2.2.2.2.1
+        have hCntLe := hPart.2.2.2.1
+        have hTraceRow := hPart.2.2.2.2.1
+        have hCutEarly := hEarly.1
+        clear hRoom hPart hEarly
         refine ⟨R, hRadR, h256, hActObs, hFirstAll, ?_, hCntLe, fun xm => (hTraceRow xm).1,
           fun xm => ⟨(hCutEarly xm).1, (hCutEarly xm).2.1⟩, hw1, ?_⟩
         · intro xm
@@ -177,10 +207,26 @@ theorem prescribedMetricTarget_unconditional : CriticalEmbedding.PrescribedMetri
         · intro xm
           simpa only [hslow₂0Eq, hjoint₂0Eq] using hRawAll xm)
     | succ k =>
+      intro state _h₀ _σ _par _J _observer _detPrice _t _t_big _fee _d₀ _M₀_raw
+        hStd hAmpH0 hH0Req _hExit hAmpExtra
+        _hLow _hCharge _hRowRet _hBudget hWidthFit _hStage0Jet hRoomsRaw
       have hAmpSucc : state.amplitude ≤ (stageCapSucc k : ℝ) := hAmpExtra (Nat.succ_ne_zero k)
-      exact hSolveSucc k hsmoothFout hsmallE hμ hμ1 hStd hAmpSucc hWidthFit (fun phase wave => by
-        obtain ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, ⟨_E₀, _, _, _, hCntLe, hTraceRow, hw0, hCutEarly, _⟩,
-            _hBand1Coarse, hw1, hRawAll⟩ := hRoomsRaw phase wave
+      exact hSolveSucc k (centers := fun _ => 0) (Fout := Fout) (eScale := eScale)
+        (μ := μ) (own := own) (state := state)
+        hsmoothFout hsmallE hμ hμ1 hStd hAmpSucc hWidthFit (fun phase wave => by
+        refine (hRoomsRaw phase wave).elim fun R hRoom =>
+          hRoom.2.2.2.2.2.1.elim fun E₀ hPart =>
+          hPart.2.2.2.2.2.elim fun _hw0 hEarly =>
+          hRoom.2.2.2.2.2.2.2.elim fun hw1 hRawAll => ?_
+        have hRadR := hRoom.1
+        have h256 := hRoom.2.1
+        have hActObs := hRoom.2.2.1
+        have hFirstAll := hRoom.2.2.2.1
+        have hRowGeomAll := hRoom.2.2.2.2.1
+        have hCntLe := hPart.2.2.2.1
+        have hTraceRow := hPart.2.2.2.2.1
+        have hCutEarly := hEarly.1
+        clear hRoom hPart hEarly
         exact ⟨R, hRadR, h256, hActObs, hFirstAll, hRowGeomAll, hCntLe, fun xm => (hTraceRow xm).1,
           fun xm => ⟨(hCutEarly xm).1, (hCutEarly xm).2.1⟩, hw1, hRawAll⟩)
   · -- Empty manifold `¬ Nonempty M`: vacuous `PhysicalQuarticPacketSolve` with empty `QuarticPacketFamily`
