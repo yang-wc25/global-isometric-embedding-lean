@@ -6,8 +6,8 @@ import CriticalEmbedding.Coefficients.NativeElectionDensityWindows
 noncomputable section
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -200,7 +200,7 @@ local notation "Fout" =>
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
           width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
+      (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -250,7 +250,7 @@ local notation "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
         place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
         width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors ((atlas.chart i).symm y)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ ((atlas.chart i).symm : Model → M))
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase k) j ∘ ((atlas.chart i).symm : Model → M))
     (fun j => paidHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -288,6 +288,17 @@ local notation "seedBank" held:arg u:arg pl:arg =>
     (pl).smooth hh (pl).immersive (pl).door rooms names
 
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+
 section FirstReachedDensity
 
 open scoped NNReal
@@ -296,9 +307,9 @@ open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.
 variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   {j₀:Vg≃ₗ[ℝ]SymmetricSquare (CriticalEmbedding.E n)} {basis₀:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {met:Vg≃L[ℝ]StrongDual ℝ Vg}
   {eb:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart:«ι»→M} {r:ℝ}
-  {laws:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {laws:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Measure (NativeMarkSource 96 k)}
-  {bodies:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {bodies:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Set (NativeMarkSource 96 k)}
   {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
@@ -331,12 +342,12 @@ def OriginalRadialPrimaryInstallationFor (registered:Bool) {tol:ℝ} (r:ℝ) : P
         quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
       ∃ collar : PrefixChartCollars atlas bCount,
       ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
-      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
+      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade),
       quote.AngularStageLaw (anchors:=bank) true ∧
       let depth:=nativeGridFeedbackDepth n 0
       let p:=depth-520
       let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-      let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+      let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
       let sheetFees:=quote.solvedSourceFees geometry
       N+p+5≤J ∧ max 1 (J+513)+1≤quarticFeedbackOrder (chosen.block 1).grade depth ∧
       ∃ early>0,∀ (parAt:∀k,PhysicalFeedbackParameters n k) (degrees:ℕ→ℕ),
@@ -399,7 +410,7 @@ def OriginalRadialPrimaryInstallationFor (registered:Bool) {tol:ℝ} (r:ℝ) : P
               quote.RadialDensityWindowsWithRowPrices (positiveCost:=some (fun k slow joint eps h=>
                  let parₖ:=parAt k
                  let depthₖ:=nativeGridFeedbackDepth n k
-                 let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+                 let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
                    (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
                  registeredReturnAt registered (entry k slow joint eps) h (OriginalChargedRowReturnAt parₖ (detPrice k) h) ∧
                  ((9/8:ℝ)<((degrees k+1:ℕ):ℝ)*parₖ.β →
@@ -434,12 +445,12 @@ def OriginalRadialDensityInstallationWithRowPrices {tol:ℝ} (r:ℝ) : Prop :=
         quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
       ∃ collar : PrefixChartCollars atlas bCount,
       ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
-      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
+      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade),
       quote.AngularStageLaw (anchors:=bank) true ∧
       let depth:=nativeGridFeedbackDepth n 0
       let p:=depth-520
       let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-      let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+      let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
       let sheetFees:=quote.solvedSourceFees geometry
       N+p+5≤J ∧ max 1 (J+513)+1≤quarticFeedbackOrder (chosen.block 1).grade depth ∧
       ∃ early>0,∀ (parAt:∀k,PhysicalFeedbackParameters n k) (degrees:ℕ→ℕ),
@@ -495,7 +506,7 @@ def OriginalRadialDensityInstallationWithRowPrices {tol:ℝ} (r:ℝ) : Prop :=
               quote.RadialDensityWindowsWithRowPrices (positiveCost:=some (fun k slow joint eps h=>
                  let parₖ:=parAt k
                  let depthₖ:=nativeGridFeedbackDepth n k
-                 let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+                 let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
                    (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
                  (9/8:ℝ)<((degrees k+1:ℕ):ℝ)*parₖ.β →
                    (r*h^parₖ.β)^(degrees k+1)*quote.radialStageMomentFee geometry parₖ
@@ -526,12 +537,12 @@ def OriginalRadialDensityInstallation {tol:ℝ} (r:ℝ) : Prop :=
         quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
       ∃ collar : PrefixChartCollars atlas bCount,
       ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
-      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
+      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade),
       quote.AngularStageLaw (anchors:=bank) true ∧
       let depth:=nativeGridFeedbackDepth n 0
       let p:=depth-520
       let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-      let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+      let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
       let sheetFees:=quote.solvedSourceFees geometry
       N+p+5≤J ∧ max 1 (J+513)+1≤quarticFeedbackOrder (chosen.block 1).grade depth ∧
       ∃ early>0,∀ (parAt:∀k,PhysicalFeedbackParameters n k) (degrees:ℕ→ℕ),
@@ -587,7 +598,7 @@ def OriginalRadialDensityInstallation {tol:ℝ} (r:ℝ) : Prop :=
               quote.RadialDensityWindows (positiveCost:=some (fun k slow joint eps h=>
                  let parₖ:=parAt k
                  let depthₖ:=nativeGridFeedbackDepth n k
-                 let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+                 let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
                    (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
                  (9/8:ℝ)<((degrees k+1:ℕ):ℝ)*parₖ.β →
                    (r*h^parₖ.β)^(degrees k+1)*quote.radialStageMomentFee geometry parₖ
@@ -656,7 +667,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_primary_budgets_
   let depth:=nativeGridFeedbackDepth n 0
   let p:=depth-520
   let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-  let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+  let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
   obtain ⟨angleCap,positive,_,spent⟩:=quote.radial_primary_moment_entry geometry par N J (degrees 0)
     quote.initialSlowFee quote.initialJointFee (angular 0) coord tolerance hTol
   obtain ⟨taylor,ht,below,ratios,spend⟩:=entries par K tolerance hK hTol
@@ -710,7 +721,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_primary_budgets_
     fullOrder G upper lower stages column bill hist fees _ ?_ purchased
   intro k slow joint eps heps
   let depthₖ:=nativeGridFeedbackDepth n k
-  let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+  let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
     (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
   obtain ⟨entryₖ,hₖ,_,angularBound⟩:=quote.radial_primary_moment_entry geometry (parAt k)
     (observer k) orders (degrees k) slow joint (angular k) coord eps heps
@@ -805,7 +816,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities_with_r
   let depth:=nativeGridFeedbackDepth n 0
   let p:=depth-520
   let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-  let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+  let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
   obtain ⟨angleCap,positive,_,spent⟩:=quote.radial_stage_moment_entry geometry par p N J (degrees 0)
     quote.initialSlowFee quote.initialJointFee (angular 0) coord tolerance hTol
   obtain ⟨taylor,ht,below,ratios,spend⟩:=entries par K tolerance hK hTol
@@ -850,7 +861,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities_with_r
     fullOrder G upper lower stages column bill hist fees _ ?_ purchased
   intro k slow joint eps heps
   let depthₖ:=nativeGridFeedbackDepth n k
-  let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+  let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
     (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
   obtain ⟨entryₖ,hₖ,_,angularBound⟩:=quote.radial_stage_moment_entry geometry (parAt k)
     (depthₖ-520) (observer k) orders (degrees k) slow joint (angular k) coord eps heps
@@ -907,7 +918,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities
   let depth:=nativeGridFeedbackDepth n 0
   let p:=depth-520
   let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-  let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+  let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
   obtain ⟨angleCap,positive,_,spent⟩:=quote.radial_stage_moment_entry geometry par p N J (degrees 0)
     quote.initialSlowFee quote.initialJointFee (angular 0) coord tolerance hTol
   obtain ⟨taylor,ht,below,ratios,spend⟩:=entries par K tolerance hK hTol
@@ -952,7 +963,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_densities
     fullOrder G upper lower stages column bill hist fees _ ?_ purchased
   intro k slow joint eps heps
   let depthₖ:=nativeGridFeedbackDepth n k
-  let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+  let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
     (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
   obtain ⟨entryₖ,hₖ,_,angularBound⟩:=quote.radial_stage_moment_entry geometry (parAt k)
     (depthₖ-520) (observer k) orders (degrees k) slow joint (angular k) coord eps heps

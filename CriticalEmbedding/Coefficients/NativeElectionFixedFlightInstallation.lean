@@ -6,8 +6,8 @@ import CriticalEmbedding.Coefficients.NativeElectionDensityWindows
 noncomputable section
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -200,7 +200,7 @@ local notation "Fout" =>
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
           width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
+      (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -250,7 +250,7 @@ local notation "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
         place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
         width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors ((atlas.chart i).symm y)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ ((atlas.chart i).symm : Model → M))
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase k) j ∘ ((atlas.chart i).symm : Model → M))
     (fun j => paidHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -288,6 +288,17 @@ local notation "seedBank" held:arg u:arg pl:arg =>
     (pl).smooth hh (pl).immersive (pl).door rooms names
 
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+
 section FirstReachedDensity
 
 open scoped NNReal
@@ -296,9 +307,9 @@ open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.
 variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   {j₀:Vg≃ₗ[ℝ]SymmetricSquare (CriticalEmbedding.E n)} {basis₀:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {met:Vg≃L[ℝ]StrongDual ℝ Vg}
   {eb:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart:«ι»→M} {r:ℝ}
-  {laws:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {laws:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Measure (NativeMarkSource 96 k)}
-  {bodies:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {bodies:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Set (NativeMarkSource 96 k)}
   {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
@@ -519,12 +530,12 @@ def OriginalFixedFlightDensityInstallation {tol:ℝ} (samplingRadius:ℝ) : Prop
         quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
       ∃ collar : PrefixChartCollars atlas bCount,
       ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
-      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
+      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade),
       bank.AllStageMaterialLaw (max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1) (γ/2) scalar ∧
       let depth:=nativeGridFeedbackDepth n 0
       let p:=depth-520
       let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-      let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+      let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
       let sheetFees:=quote.solvedSourceFees geometry
       N+p+5≤J ∧ max 1 (J+513)+1≤quarticFeedbackOrder (chosen.block 1).grade depth ∧
       ∃ early>0,∀ parAt:∀stage,PhysicalFeedbackParameters n stage,
@@ -564,7 +575,7 @@ def OriginalFixedFlightDensityInstallation {tol:ℝ} (samplingRadius:ℝ) : Prop
           ∃ fee>0,∀ A∈Ioo (0:ℝ) maxA,∃ η∈Ioc (0:ℝ) (1/4),∃ u : M → Amb,
             ∃ pl : OriginalGraphAt g₀ g h₇ height s dist cb db lim f ((debit held τ t).family A) A fee η u,
             ∃ μpos:0<A*totalRatio τ t,∃ μone:A*totalRatio τ t≤1,A*totalRatio τ t≤maxμ ∧
-            quote.DensityWindowsWithOrders (keepInitial:=true) (grades:=PaidMaterialGrades.fixedFlight n) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+            quote.DensityWindowsWithOrders (keepInitial:=true) (grades:=@PaidMaterialGrades.fixedFlight n n) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
               (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen)
               (U:=collar) (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl)
               (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -654,7 +665,7 @@ theorem OriginalAllStageQuotedGaussianSamplingAt.fixed_flight_density_installati
   intro A₁ hA₁
   obtain ⟨η,hη,u,pl,μpos,μone,μmax,windows⟩:=pick A₁ hA₁
   refine ⟨η,hη,u,pl,μpos,μone,μmax,?_⟩
-  exact quote.density_windows_with_orders (keepInitial:=true) (grades:=PaidMaterialGrades.fixedFlight n) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+  exact quote.density_windows_with_orders (keepInitial:=true) (grades:=@PaidMaterialGrades.fixedFlight n n) (anchors:=bank) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
     (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=chosen) (U:=collar)
     (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl) (strength:=held) (τ:=τ) (A:=A₁)
     (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
@@ -736,10 +747,10 @@ noncomputable def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.initialMom
     (tolerance:ℝ) (ht:0<tolerance) (gap:(9/8:ℝ)<((degree 0+1:ℕ):ℝ)*par.β) : ℝ :=
   let buy:=anchors.fixed_moment_jet_costs cash degree observer
   let count:=∑i:«ι»,Fintype.card (anchors.Label i true)
-  let hp:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
+  let hp:0<quote.«λ»:=quote.numbers.2.2.2.2.2.2.2.2.1
   min (originalChargedMeshCap atlas geometry 0)
     (exists_fixed_moment_pair_entry atlas geometry par (nativeGridFeedbackDepth n 0-520) (observer 0) (degree 0) count
-    r quote.λ quote.gaussianValue anchors.productMassFee (buy.choose_spec.2.2.choose 0) buy.choose hp
+    r quote.«λ» quote.gaussianValue anchors.productMassFee (buy.choose_spec.2.2.choose 0) buy.choose hp
     (δpos.le.trans δsmall) (quote.solvedSourceFees geometry) tolerance ht gap).choose
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.initialMomentCap_pos
@@ -749,10 +760,10 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.initialMomentCap_pos
     (tolerance:ℝ) (ht:0<tolerance) (gap:(9/8:ℝ)<((degree 0+1:ℕ):ℝ)*par.β) :
     0<quote.initialMomentCap geometry par degree observer cash tolerance ht gap := by
   let pay:=anchors.fixed_moment_jet_costs cash degree observer
-  let hp:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
+  let hp:0<quote.«λ»:=quote.numbers.2.2.2.2.2.2.2.2.1
   refine lt_min (originalChargedMeshCap_spec atlas geometry 0).1 ?_
   exact (exists_fixed_moment_pair_entry atlas geometry par (nativeGridFeedbackDepth n 0-520) (observer 0)
-    (degree 0) (∑i:«ι»,Fintype.card (anchors.Label i true)) r quote.λ quote.gaussianValue anchors.productMassFee
+    (degree 0) (∑i:«ι»,Fintype.card (anchors.Label i true)) r quote.«λ» quote.gaussianValue anchors.productMassFee
     (pay.choose_spec.2.2.choose 0) pay.choose hp (δpos.le.trans δsmall) (quote.solvedSourceFees geometry)
     tolerance ht gap).choose_spec.1
 
@@ -778,7 +789,7 @@ components at stage zero. Every successor uses its own upper bound before choosi
 the material centers. Corrected angular packets may then vary independently by site. -/
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary_stages
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (cash:anchors.PrepaidGaussianBounds 3)
     (laws_eq:laws=fun _ _ k=>(volume:Measure (NativeMarkSource 96 k)))
     (bodies_eq:bodies=fun _ _ k=>nativeSamplingUnitBall k)
@@ -797,7 +808,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (terminalWidth:=terminalWidth)
       (blocks:=blocks) (width:=width) (pulseWidth:=pulseWidth) (names:=names) (rooms:=rooms)
       (fun k v=>r*v^(parAt k).β) smoothFout geometry request guard hg slopePos slopeOne parAt tolerance →
-    let grades:=PaidMaterialGrades.fixedFlight n
+    let grades:=@PaidMaterialGrades.fixedFlight n n
     let lossAt:=fun k=>blockExponent k/640-(parAt k).β
     let orders:=fun stage=>quarticFeedbackBase (grades.grade stage (blocks.block (stage+1)).grade) (nativeGridFeedbackDepth n stage)
       (0:Fin 2).castSucc+3
@@ -824,7 +835,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary
       let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
       ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (fun _ k=>(volume:Measure (NativeMarkSource 96 k))) (fun _ k=>nativeSamplingUnitBall k) (r*state.amplitude^(parAt stage).β) xm,
-      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+      ∃ E₀:ReachedGaussianPartition (law:=laws) (body:=bodies) R,E₀.width=(fun x=>(R x).radius/2) ∧
         E₀.PhysicalBumps R (t/128) ∧
         (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
@@ -832,7 +843,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary
           (∀j,(R xm).packet.arity j≤anchors.momentArityBound)) ∧
         ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
         (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
-          (R xm).packet.PolynomialGaussianBounds (r*state.amplitude^(parAt stage).β) quote.λ quote.gaussianValue ∧
+          (R xm).packet.PolynomialGaussianBounds (r*state.amplitude^(parAt stage).β) quote.«λ» quote.gaussianValue ∧
           ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
             ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
           ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
@@ -844,7 +855,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary
             (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
         (∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
-          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+          (1/2:ℝ)≤∑k:Fin (p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2) ∧
         let depth:=nativeGridFeedbackDepth n stage
         let p:=depth-520
@@ -872,7 +883,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary
   subst laws
   subst bodies
   intro observer pAt count entry
-  have positive:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
+  have positive:0<quote.«λ»:=quote.numbers.2.2.2.2.2.2.2.2.1
   let source:=anchors.fixed_moment_jet_costs cash degree observer
   let coord:=source.choose
   let cost:=source.choose_spec.2.2.choose
@@ -880,10 +891,10 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary
   have coords:=source.choose_spec.2.1
   have gaussian:=source.choose_spec.2.2.choose_spec
   let reserve:=fun (k:ℕ) (fees:ℕ→ℝ×ℝ)=>
-    physicalMomentPairFee atlas geometry (pAt k) (observer k) (degree k) count (parAt k) quote.λ
+    physicalMomentPairFee atlas geometry (pAt k) (observer k) (degree k) count (parAt k) quote.«λ»
       quote.gaussianValue anchors.productMassFee (cost k) coord positive fees
   have buy(k:ℕ)(fees:ℕ→ℝ×ℝ):=exists_fixed_moment_pair_entry atlas geometry (parAt k) (pAt k) (observer k)
-    (degree k) count r quote.λ quote.gaussianValue anchors.productMassFee (cost k) coord positive
+    (degree k) count r quote.«λ» quote.gaussianValue anchors.productMassFee (cost k) coord positive
     (δpos.le.trans δsmall) fees (tolerance k) (tolPos k) (gap k)
   have payFirst:=(buy 0 (quote.solvedSourceFees geometry)).choose_spec.2.2
   intro request guard hg admittedFirst original grades lossAt orders
@@ -935,7 +946,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_moment_primary
     change d*state.amplitude^par.β≤d
     exact mul_le_of_le_one_right (Real.sqrt_nonneg _) (Real.rpow_le_one state.positive.le state.small.le par.beta_pos.le)
   exact E₀.fixed_site_moment_primary_return R order p N J (degree stage) (slots stage) count shape scalar par band state.positive
-    quote.λ quote.gaussianValue anchors.productMassFee (cost stage) coord positive
+    quote.«λ» quote.gaussianValue anchors.productMassFee (cost stage) coord positive
     (mul_nonneg (δpos.le.trans δsmall) (Real.rpow_nonneg state.positive.le _)) (fun i=>(layout i.val).1)
     (fun i=>(roomsAt i.val).1) (fun i=>(roomsAt i.val).2.1) (fun i=>(roomsAt i.val).2.2.1.1)
     (fun i=>(roomsAt i.val).2.2.1.2) rulePrice w bumps small step paid.2 wOne fine (admits order x band) fee
@@ -1018,12 +1029,12 @@ def OriginalFixedAngularSpatialInstallation {tol:ℝ} (samplingRadius:ℝ) (allo
         quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
       ∃ collar : PrefixChartCollars atlas bCount,
       ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
-      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
+      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade),
       quote.AngularStageLaw (anchors:=bank) true ∧
       let depth:=nativeGridFeedbackDepth n 0
       let p:=depth-520
       let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-      let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+      let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
       let sheetFees:=quote.solvedSourceFees geometry
       N+p+5≤J ∧ max 1 (J+513)+1≤quarticFeedbackOrder (chosen.block 1).grade depth ∧
       ∃ early>0,∀ degree:ℕ,∃ slots:ℕ,0<slots ∧ ∃ amplitudeBound>0,

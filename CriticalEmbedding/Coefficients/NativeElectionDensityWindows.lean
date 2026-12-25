@@ -7,8 +7,8 @@ import CriticalEmbedding.Coefficients.NativeElectionReachedDensities
 noncomputable section
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -201,7 +201,7 @@ local notation "Fout" =>
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
           width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
+      (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -251,7 +251,7 @@ local notation "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
         place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
         width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors ((atlas.chart i).symm y)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ ((atlas.chart i).symm : Model → M))
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase k) j ∘ ((atlas.chart i).symm : Model → M))
     (fun j => paidHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -289,6 +289,17 @@ local notation "seedBank" held:arg u:arg pl:arg =>
     (pl).smooth hh (pl).immersive (pl).door rooms names
 
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+
 section FirstReachedDensity
 
 open scoped NNReal
@@ -297,9 +308,9 @@ open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.
 variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   {j₀:Vg≃ₗ[ℝ]SymmetricSquare (CriticalEmbedding.E n)} {basis₀:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {met:Vg≃L[ℝ]StrongDual ℝ Vg}
   {eb:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart:«ι»→M} {r:ℝ}
-  {laws:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {laws:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Measure (NativeMarkSource 96 k)}
-  {bodies:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {bodies:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Set (NativeMarkSource 96 k)}
   {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
@@ -573,7 +584,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.density_windows_with
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.SpatialPrimaryRun
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ) (tolerance:ℕ→ℝ)
     (μpos:0<A*totalRatio τ schedule) (μone:A*totalRatio τ schedule≤1)
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
@@ -621,7 +632,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.SpatialPrimaryRun
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.SpatialPrimaryWindows
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ) (tolerance:ℕ→ℝ)
     (μpos:0<A*totalRatio τ schedule) (μone:A*totalRatio τ schedule≤1)
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j)
@@ -649,7 +660,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.SpatialPrimaryWindows
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_spatial_primary_windows
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (compact:∀i l k,IsCompact (bodies i l k)) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
     (geometry:MixedPriceGeometry atlas) (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
@@ -663,7 +674,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_spatial_primar
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤physicalSharedDensityEntry (parAt 0) 32
       atlas.radius (quote.solvedSourceFees geometry)
-        (quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3))
+        (quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade) (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc+3))
     (initial:let p:=nativeGridFeedbackDepth n 0-520
       let N:=quarticFeedbackBase (blocks.block 1).grade (nativeGridFeedbackDepth n 0) (0:Fin 2).castSucc
       let K:=quote.spatialSourcePrice geometry (parAt 0) p N quote.initialJointFee (quote.solvedSourceFees geometry)
@@ -671,7 +682,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_spatial_primar
         (x=blockExponent 0 ∨ x=blockExponent 0+2*(parAt 0).β) →
         let w:=(1+32:ℝ)*h^(blockExponent 0/2-blockExponent 0/640)/128
         K*(Real.sqrt (h^x)/w)^(p+1)≤tolerance 0*h^(9/8:ℝ) ∧ Real.sqrt (h^x)≤w)
-    (source:quote.QuarticWindowsWithOrders (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (source:quote.QuarticWindowsWithOrders (sampleAll:=true) (grades:=@PaidMaterialGrades.fixedFlight n n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
@@ -687,7 +698,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_spatial_primar
     first,cap₁,hcap,starts,valid₁,columns₁,applyStages⟩:=serve desired hd
   refine ⟨base,hbase,small,half,tables,ws,p,e,hws,hp,he,ratio,hLastE,run,doors₁,corr,heightOk,
     first,cap₁,hcap,starts,valid₁,columns₁,?_⟩
-  have density:=quote.density_stages_on_sampled_angles (grades:=PaidMaterialGrades.fixedFlight n)
+  have density:=quote.density_stages_on_sampled_angles (grades:=@PaidMaterialGrades.fixedFlight n n)
     (interpolation:=true) (anchors:=anchors) (hh:=hh) (place:=pl) (seed:=seed)
     (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
     (A:=A) (price:=price) (η:=η) (u:=u)
@@ -709,7 +720,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_spatial_primar
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowPrices
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ)
     (μpos:0<A*totalRatio τ schedule) (μone:A*totalRatio τ schedule≤1)
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
@@ -753,7 +764,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
         ∃ rowCost inverseCost : ℕ→ℝ,
           rowCost 0=max 1 (tol+quote.Kfast+quote.η) ∧ inverseCost 0=quote.K ∧
           quote.RadialDensityStagesWithRowPrices (keepRows:=true) (rowCost:=rowCost) (inverseCost:=inverseCost)
-            (positiveCost:=positiveCost) (grades:=PaidMaterialGrades.fixedFlight n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+            (positiveCost:=positiveCost) (grades:=@PaidMaterialGrades.fixedFlight n n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
           (terminalWidth:=terminalWidth) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors)
           (spray:=spray) (q:=q) (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule)
           (strength:=strength) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (names:=names) (rooms:=rooms) (blocks:=blocks)
@@ -761,7 +772,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRunWithRowP
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRun
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ)
     (μpos:0<A*totalRatio τ schedule) (μone:A*totalRatio τ schedule≤1)
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j) (guard:ℝ) (positive:0<guard)
@@ -802,7 +813,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRun
             (seeds:=chosenSeeds) (doors:=runDoors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
             (U:=U) (fund:=fund) (cap:=savedCap) (τ:=τ) (terminalWidth:=terminalWidth)
             i a center (starts i center)) ∧
-        quote.RadialDensityStagesWithOrders (positiveCost:=positiveCost) (grades:=PaidMaterialGrades.fixedFlight n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
+        quote.RadialDensityStagesWithOrders (positiveCost:=positiveCost) (grades:=@PaidMaterialGrades.fixedFlight n n) (angularAt:=angularAt) (anchors:=anchors) (width:=width) (pulseWidth:=pulseWidth)
           (terminalWidth:=terminalWidth) (hh:=hh) (place:=pl) (seed:=seed) (doors:=runDoors)
           (spray:=spray) (q:=q) (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule)
           (strength:=strength) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (names:=names) (rooms:=rooms) (blocks:=blocks)
@@ -810,7 +821,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityRun
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWithRowPrices
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ)
     (μpos:0<A*totalRatio τ schedule) (μone:A*totalRatio τ schedule≤1)
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j)
@@ -839,7 +850,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindowsWith
 
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindows
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ)
     (μpos:0<A*totalRatio τ schedule) (μone:A*totalRatio τ schedule≤1)
     (requestCaps:ℕ→ℝ) (initialCaps:∀ j,0<requestCaps j)
@@ -868,7 +879,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityWindows
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density_windows_with_row_prices
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (compact:∀i l k,IsCompact (bodies i l k)) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
     (geometry:MixedPriceGeometry atlas) (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
@@ -880,7 +891,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps)
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
-    (source:quote.QuarticWindowsWithRowPrices (keepRows:=true) (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (source:quote.QuarticWindowsWithRowPrices (keepRows:=true) (sampleAll:=true) (grades:=@PaidMaterialGrades.fixedFlight n n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
@@ -910,13 +921,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
   have selected:=
     OriginalTerminalTemplates.Anchors.WeakMaterialQuote.row_prices_at_angular_radius
       (rowCost:=rowCost) (inverseCost:=inverseCost)
-      (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors)
+      (grades:=@PaidMaterialGrades.fixedFlight n n) (interpolation:=true) (anchors:=anchors)
       (width:=ws) (pulseWidth:=p) (terminalWidth:=e) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q) (seeds:=chosen)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap₁)
       (τ:=τ) (blocks:=blocks) quote heightOk.1 request guard hg starts L α₀ (fun _=>32)
       stagesWithRows angularAt allowed
-  exact quote.all_reached_radial_densities_with_row_prices (keepRows:=true) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=PaidMaterialGrades.fixedFlight n)
+  exact quote.all_reached_radial_densities_with_row_prices (keepRows:=true) (rowCost:=rowCost) (inverseCost:=inverseCost) (grades:=@PaidMaterialGrades.fixedFlight n n)
     (interpolation:=true) (angularAt:=angularAt) (anchors:=anchors)
     (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q)
     (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -930,7 +941,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density_windows
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (charts:∀i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
     (compact:∀i l k,IsCompact (bodies i l k)) (isHaar:∀i l k,(laws i l k).IsAddHaarMeasure)
     (geometry:MixedPriceGeometry atlas) (cover:∀i,originalCutoffBody atlas chart i⊆interior (geometry.window i))
@@ -942,7 +953,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
     (hist:«ι»→HistoryPrices) (fees:«ι»→FundedShapeCaps)
     (comparison velocity:ℕ→ℝ≥0) (ordinary:ObservedQuarticBlockPrices blocks comparison velocity)
     (entryPaid:installedQuarticAmplitude atlas blocks request guard hg≤quote.initialRadialDensityEntry geometry (parAt 0))
-    (source:quote.QuarticWindowsWithOrders (sampleAll:=true) (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (source:quote.QuarticWindowsWithOrders (sampleAll:=true) (grades:=@PaidMaterialGrades.fixedFlight n n) (interpolation:=true) (anchors:=anchors) (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (blocks:=blocks) (U:=U) (names:=names)
       (rooms:=rooms) (schedule:=schedule) (pl:=pl) (charge:=charge) (fund:=fund)
       32 request pos guard hg L α₀ axis initialCost shapeOrder paidGrade upper lower stages column bill hist fees) :
@@ -968,13 +979,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
       (Real.rpow_le_one hp.le (used.trans amplitudeOne.le) (nonnegative k))⟩
   have selected:=
     OriginalTerminalTemplates.Anchors.WeakMaterialQuote.FixedMomentQuarticStagesWithOrders.at_angular_radius
-      (grades:=PaidMaterialGrades.fixedFlight n) (interpolation:=true) (anchors:=anchors)
+      (grades:=@PaidMaterialGrades.fixedFlight n n) (interpolation:=true) (anchors:=anchors)
       (width:=ws) (pulseWidth:=p) (terminalWidth:=e) (names:=names) (rooms:=rooms) (hh:=hh)
       (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q) (seeds:=chosen)
       (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=U) (fund:=fund) (cap:=cap₁)
       (τ:=τ) (blocks:=blocks) quote heightOk.1 request guard hg starts L α₀ (fun _=>32)
       (applyStages (fun _=>32) (by intro; norm_num) rfl) angularAt allowed
-  exact quote.all_reached_radial_densities (grades:=PaidMaterialGrades.fixedFlight n)
+  exact quote.all_reached_radial_densities (grades:=@PaidMaterialGrades.fixedFlight n n)
     (interpolation:=true) (angularAt:=angularAt) (anchors:=anchors)
     (hh:=hh) (place:=pl) (seed:=seed) (doors:=doors₁) (spray:=spray) (q:=q)
     (ratios:=runOrd schedule) (rp:=runPulse schedule) (rt:=totalRatio τ schedule) (strength:=strength)
@@ -988,7 +999,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.fixed_radial_density
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_positive_caps_and_row_prices
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ)
     (μpos:0<A*totalRatio τ schedule)
     (μone:A*totalRatio τ schedule≤1)
@@ -1032,7 +1043,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_
 
 theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_windows_with_positive_caps
     {tol physical γ scalar:ℝ}
-    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (blocks.block 1).grade))
+    (quote:anchors.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (blocks.block 1).grade))
     (geometry:MixedPriceGeometry atlas) (parAt:∀stage,PhysicalFeedbackParameters n stage) (angularAt:ℕ→ℝ→ℝ)
     (μpos:0<A*totalRatio τ schedule)
     (μone:A*totalRatio τ schedule≤1)

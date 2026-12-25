@@ -6,8 +6,8 @@ import CriticalEmbedding.Coefficients.NativeElectionContinuousStages
 noncomputable section
 
 set_option quotPrecheck false
-set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency true
+set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
@@ -200,7 +200,7 @@ local notation "Fout" =>
         (realizedTerminalSplit innerData f u physicalHeight s place.smooth (inventoryHeight_smooth «D» hh)
           place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
           width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors x))
-      (fun i : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase i)
+      (fun i : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase i)
       (paidHistoryStrength «D» χ strength (fun x =>
         (incomingPulseMark innerData
           (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -250,7 +250,7 @@ local notation "workAt" i:arg win:arg fund:arg rad:arg => withNativeTangentLift
         place.immersive place.door weak member₄ (fun i x => (fields.2.1 i x).2) fields.2.2.2.2.1
         width (fun i : Fin «D».beforePulse => A * ratios i) pulseWidth (A * rp) doors ((atlas.chart i).symm y)))
     id id
-    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases innerData.pulsePhase innerData.phase k) j ∘ ((atlas.chart i).symm : Model → M))
+    (fun j => (fun k : Fin (bCount + 1) => Fin.lastCases (innerData).pulsePhase (innerData).phase k) j ∘ ((atlas.chart i).symm : Model → M))
     (fun j => paidHistoryStrength «D» χ strength (fun x =>
       (incomingPulseMark innerData
         (actualGraphColumns innerData f u physicalHeight s place.immersive place.door weak member₄)
@@ -288,6 +288,17 @@ local notation "seedBank" held:arg u:arg pl:arg =>
     (pl).smooth hh (pl).immersive (pl).door rooms names
 
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+
 section FirstReachedDensity
 
 open scoped NNReal
@@ -296,9 +307,9 @@ open CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 GlobalEmbedding.
 variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
   {j₀:Vg≃ₗ[ℝ]SymmetricSquare (CriticalEmbedding.E n)} {basis₀:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {met:Vg≃L[ℝ]StrongDual ℝ Vg}
   {eb:Basis (Fin n) ℝ (CriticalEmbedding.E n)} {chart:«ι»→M} {r:ℝ}
-  {laws:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {laws:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Measure (NativeMarkSource 96 k)}
-  {bodies:(i:«ι»)→nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
+  {bodies:(i:«ι»)→nominalUnitChartCore (f := f) basis₀ «D» raw z m ρ sf θ d ds ε δ C code weight (fun _ _=>1)
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Set (NativeMarkSource 96 k)}
   {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
@@ -396,7 +407,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
   have previous:=exit.trans (finiteExitCap_mono atlas blocks caps old guard hg below stage)
   have grade:=(ordinary.prices stage).1
   have exp:=(ordinary.prices stage).2.1
-  have ratePos:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
+  have ratePos:0<quote.«λ»:=quote.numbers.2.2.2.2.2.2.2.2.1
   let count:=∑i:«ι»,Fintype.card (anchors.Label i true)
   let bound:=max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
   have tpos:0<t:=mul_pos (by norm_num) (Real.rpow_pos_of_pos state.positive _)
@@ -434,7 +445,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
         (∀z∈R.active,∀a:Fin m,∀u:Model,‖u‖=1→let p:=R.packet.templateRaw f z a
           ∃j,γ/2≤ inner ℝ (p.2.1 (p.1 j)) u) ∧
         WeightedJetBound J w R.active (R.packet.templateRaw f) (slow stage) ∧
-        R.packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ quote.gaussianValue ∧
+        R.packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.«λ» quote.gaussianValue ∧
         (∀Z⊆R.packet.window,R.packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
         ((compactMaterialHaar R.packet.commonBody R.packet.commonHaar).real univ≤anchors.productMassFee ∧
           ∀j,(R.packet.density j:ℝ)≤anchors.productMassFee) ∧
@@ -479,7 +490,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
     rw [Fintype.card_fin,Fintype.card_fin] at eqn
     refine ⟨room,rfl,?_,rfl,obs,_,f,eqn.le.trans (menu.count_uniform anchors (hx xm) _ _ _),
       fun z h=>W.cost z (active h),fun z h=>W.margin z (active h),rawJet w short room.active active,
-      (congrArg (fun rad=>P.PolynomialGaussianBounds rad quote.λ quote.gaussianValue) menu.radius).mp damping,
+      (congrArg (fun rad=>P.PolynomialGaussianBounds rad quote.«λ» quote.gaussianValue) menu.radius).mp damping,
       fun Z sub=>jointPrice w short wOne Z (by rw [equals]; exact sub),
       menu.product_mass_bounds anchors (hx xm) _ _ _ room.haar room.compact,
       plan geometry slopePos slopeOne par.β par.beta_pos.le par.fine_width phase wave,
@@ -547,7 +558,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
       geometry centers terminalWidth small (blocks.block stage) grade g Fout smoothFout αt slopePos slopeOne
       stage par.β par.beta_pos.le par.fine_width state phase wave standard.1 widthArms.2 w actualWidth
     exact E₀.shared_density_on_larger_scale R order stage J par 32 (by norm_num) w bumps wOne small
-      state.amplitude state.positive baseWidth count quote.λ quote.gaussianValue anchors.productMassFee (jointCost stage)
+      state.amplitude state.positive baseWidth count quote.«λ» quote.gaussianValue anchors.productMassFee (jointCost stage)
       bound γ (slow stage) scalar ratePos anchors.productMassFee_one quote.margin_pos
       (slowOne stage) (fun i=>size i.val) (fun i=>slotsOf i.val)
       (fun i=>number i.val) (fun i=>cut i.val) (fun i=>damping i.val)
@@ -635,7 +646,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
   have previous:=exit.trans (finiteExitCap_mono atlas blocks caps old guard hg below stage)
   have grade:=(ordinary.prices stage).1
   have exp:=(ordinary.prices stage).2.1
-  have ratePos:0<quote.λ:=quote.numbers.2.2.2.2.2.2.2.2.1
+  have ratePos:0<quote.«λ»:=quote.numbers.2.2.2.2.2.2.2.2.1
   let count:=∑i:«ι»,Fintype.card (anchors.Label i true)
   let bound:=max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖*quote.K₀) 1)+1
   have tpos:0<t:=mul_pos (by norm_num) (Real.rpow_pos_of_pos state.positive _)
@@ -673,7 +684,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
         (∀z∈R.active,∀a:Fin m,∀u:Model,‖u‖=1→let p:=R.packet.templateRaw f z a
           ∃j,γ/2≤ inner ℝ (p.2.1 (p.1 j)) u) ∧
         WeightedJetBound J w R.active (R.packet.templateRaw f) (slow stage) ∧
-        R.packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.λ (radialMaterialValueFee n r quote.gaussianValue) ∧
+        R.packet.PolynomialGaussianBounds (angularAt stage state.amplitude) quote.«λ» (radialMaterialValueFee n r quote.gaussianValue) ∧
         (∀Z⊆R.packet.window,R.packet.JointCoefficientPrice J w Z (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))) ∧
         ((compactMaterialHaar R.packet.commonBody R.packet.commonHaar).real univ≤anchors.productMassFee ∧
           ∀j,(R.packet.density j:ℝ)≤anchors.productMassFee) ∧
@@ -742,7 +753,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
     · simpa only [menu.radius] using same.polynomial_bounds win P.radius_pos cap ratePos.le damping
     · intro Z fit
       have oldZ:Z⊆P.window:=win ▸ fit
-      exact same.joint_price sameRadius J w wOne Z oldZ r quote.λ quote.gaussianValue (jointCost stage)
+      exact same.joint_price sameRadius J w wOne Z oldZ r quote.«λ» quote.gaussianValue (jointCost stage)
         _ cap damping (jointPrice w short wOne Z (by rwa [equals]))
         (radial_gaussian_joint_price_before_rooms n J r quote.gaussianValue).choose_spec.1
         (radial_gaussian_joint_price_before_rooms n J r quote.gaussianValue).choose_spec.2
@@ -822,7 +833,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_radial_d
       geometry centers terminalWidth small (blocks.block stage) grade g Fout smoothFout αt slopePos slopeOne
       stage par.β par.beta_pos.le par.fine_width state phase wave standard.1 widthArms.2 w actualWidth
     exact E₀.shared_density_on_larger_scale R order stage J par 32 (by norm_num) w bumps wOne small
-      state.amplitude state.positive baseWidth count quote.λ (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee
+      state.amplitude state.positive baseWidth count quote.«λ» (radialMaterialValueFee n r quote.gaussianValue) anchors.productMassFee
       (radialMaterialJointFee n J r quote.gaussianValue (jointCost stage))
       bound γ (slow stage) scalar ratePos anchors.productMassFee_one quote.margin_pos
       (slowOne stage) (fun i=>size i.val) (fun i=>slotsOf i.val)
@@ -915,14 +926,14 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
       let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-lossAt stage)
       let own:=fun xm:M=>rooms.chart (slot xm)
       ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) r xm,
-      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+      ∃ E₀:ReachedGaussianPartition (law:=laws) (body:=bodies) R,E₀.width=(fun x=>(R x).radius/2) ∧
         E₀.PhysicalBumps R (t/128) ∧
         (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
         (∀xm:M,(R xm).packet.count≤∑o:«ι»,Fintype.card (anchors.Label o true)) ∧
         ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
         (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
-          (R xm).packet.PolynomialGaussianBounds r quote.λ quote.gaussianValue ∧
+          (R xm).packet.PolynomialGaussianBounds r quote.«λ» quote.gaussianValue ∧
           ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
             ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
           ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
@@ -934,7 +945,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
             (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
         ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
-          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+          (1/2:ℝ)≤∑k:Fin (p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2 := by
   exact quote.all_reached_densities_at_angular_radius (grades:=grades) (interpolation:=interpolation)
     (angularAt:=fun _ _=>r) (anchors:=anchors) (hh:=hh) (place:=place) (doors:=doors) (seed:=seed)
@@ -1078,13 +1089,13 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
       let t:=(1+32:ℝ)*state.amplitude^(blockExponent stage/2-par.β-par.η)
       let own:=fun xm:M=>rooms.chart (slot xm)
       ∃ R:∀xm:M,OriginalSpatialSiteRoom (h:=qFrame) site (own xm) j₀ met (laws (own xm)) (bodies (own xm)) r xm,
-      ∃ E₀:ReachedGaussianPartition R,E₀.width=(fun x=>(R x).radius/2) ∧
+      ∃ E₀:ReachedGaussianPartition (law:=laws) (body:=bodies) R,E₀.width=(fun x=>(R x).radius/2) ∧
         E₀.PhysicalBumps R (t/128) ∧
         (∀order x,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀i a,E₀.admitsBand R order par x state.amplitude i a) ∧
         ∃ hw:0<t/128,let w:{s:ℝ//0<s}:=⟨t/128,hw⟩
         (∀xm:M,(R xm).ground.cut=physicalGroundCutoff n ∧
-          (R xm).packet.PolynomialGaussianBounds r quote.λ quote.gaussianValue ∧
+          (R xm).packet.PolynomialGaussianBounds r quote.«λ» quote.gaussianValue ∧
           ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real univ≤anchors.productMassFee ∧
             ∀a,((R xm).packet.density a:ℝ)≤anchors.productMassFee) ∧
           ∀Z⊆(R xm).packet.window,(R xm).packet.JointCoefficientPrice J w Z (jointCost stage)) ∧
@@ -1096,7 +1107,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.all_reached_densitie
             (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
         ∀p≤J,∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           ∀d∈Icc (0:ℝ) (Real.sqrt (state.amplitude^x)),∀(i:↥E₀.labels) a (z:(E₀.equation R i).domain),
-          (1/2:ℝ)≤∑k:Fin(p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
+          (1/2:ℝ)≤∑k:Fin (p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2 := by
   intro orders initialEntry
   obtain ⟨slow,jointCost,zeroCost,pick⟩:=quote.all_reached_densities_with_orders (keepInitial:=false)
