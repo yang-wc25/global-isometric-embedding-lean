@@ -113,10 +113,10 @@ theorem twoPartition_subBall_carrier_of_atoms
     {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r δ₁ : ℝ}
     {δpos : 0 < δ₁} {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart met eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
           (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
           (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     (rp : 0 < r) {δhalf : δ₁ ≤ r / 2}
@@ -154,42 +154,42 @@ theorem twoPartition_subBall_carrier_of_atoms
           stage par.β par.beta_pos.le par.fine_width state ph wv
         ∀ (own₀ own₁ : M → L)
           (R₀ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₀ p) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
               (originalCutoffBody atlas chart (own₀ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
               (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
             ((r / 2) * state.amplitude ^ par.β) p)
           (E₀ : ReachedGaussianPartition
-            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (H := fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
               (originalCutoffBody atlas chart idx))
             (owner := own₀)
-            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (law := constRadialLaw (fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
               (originalCutoffBody atlas chart idx)))
-            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (body := constRadialBody (fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
               (originalCutoffBody atlas chart idx))) R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
               (originalCutoffBody atlas chart (own₁ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
               (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
             ((r / 2) * state.amplitude ^ par.β) p)
           (E₁ : ReachedGaussianPartition
-            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (H := fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
               (originalCutoffBody atlas chart idx))
             (owner := own₁)
-            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (law := constRadialLaw (fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
               (originalCutoffBody atlas chart idx)))
-            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (body := constRadialBody (fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
               (originalCutoffBody atlas chart idx))) R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
@@ -238,10 +238,10 @@ theorem twoPartition_subBall_carrier_of_atoms
           let owner : Node → L := Sum.elim (fun a => own₀ a.1.val) (fun k => own₁ k.1.val)
           let anchorM : Node → M := Sum.elim (fun a => a.1.val) (fun k => k.1.val)
           let roomOf : ∀ a : Node, OriginalSpatialSiteRoom (h := qFrame) site (owner a) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
               (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+            (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
               weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
               (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
             ((r / 2) * state.amplitude ^ par.β) (anchorM a) :=
@@ -330,7 +330,8 @@ theorem twoPartition_subBall_carrier_of_atoms
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
   intro T Btrans C_hit
   have hPack :=
-    twoPartition_carrier_from_joint_packets rp bank dual basis J stage orderPos par
+    twoPartition_carrier_from_joint_packets (f := f) (windows := windows)
+      rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
   apply Exists.elim hPack; intro A hP1
   apply Exists.elim hP1.2; intro P_row hP2
@@ -349,7 +350,7 @@ theorem twoPartition_subBall_carrier_of_atoms
     Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner anchorM roomOf traceOf ticketOf arityOf shapeOf
     ref reading idv coord chartRead rf fine waveB cmpA halo R_hit zone index₀ index₁
     node₀ node₁ atoms₀ atoms₁ hCount₀ hCount₁ hPoint₀ hPoint₁ draw hAvoid other later d₀ d₁ prim₀ prim₁
-  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
     weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
     (originalCutoffBody atlas chart idx)
   have hPack₀ (v : Sites₀) :
