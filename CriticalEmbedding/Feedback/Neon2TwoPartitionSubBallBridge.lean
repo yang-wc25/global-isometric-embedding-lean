@@ -80,6 +80,27 @@ universe u v
 
 section SubBallCarrierIntegration
 
+/-- Recover a single packet family on the chosen physical site bank, then
+read exactly the given atom family back by the inverse of the same ticket.
+The dependent atom equality is kept outside the full material-state context. -/
+private theorem sb_recover_paid_bank {I : Type*} {G K P N A : I → Type*}
+    (e : ∀ i, G i ≃ K i)
+    (node : ∀ v : (Σ i : I, G i), N v.1)
+    (readNode : ∀ i, P i → N i)
+    (readAtoms : ∀ i, P i → A i)
+    (atoms : ∀ i, K i → A i)
+    (h : ∀ v : (Σ i : I, G i), ∃ p : P v.1,
+      readNode v.1 p = node v ∧ readAtoms v.1 p = atoms v.1 (e v.1 v.2)) :
+    ∃ packets : ∀ v : (Σ i : I, G i), P v.1,
+      (∀ v, readNode v.1 (packets v) = node v) ∧
+      (fun i l => readAtoms i (packets ⟨i, (e i).symm l⟩)) = atoms := by
+  let packets : ∀ v : (Σ i : I, G i), P v.1 := fun v => (h v).choose
+  have hRows (v : (Σ i : I, G i)) := (h v).choose_spec
+  refine ⟨packets, fun v => (hRows v).1, ?_⟩
+  funext i l
+  exact (hRows ⟨i, (e i).symm l⟩).2.trans
+    (congrArg (atoms i) ((e i).apply_symm_apply l))
+
 /-- **End-to-End Sub-Ball `OriginalAngularAtoms` Carrier Oracle**:
 Accepts ANY `OriginalAngularAtoms` families `(atoms₀, atoms₁)` whose points are
 `radialMomentCommonRead ... ∘ node₀` and `radialMomentCommonRead ... ∘ node₁` (where `(node₀, node₁)`
@@ -376,8 +397,24 @@ theorem twoPartition_subBall_carrier_of_atoms
       (Fintype.equivFin (E₁.chargedGridIndex R₁ v.1 step₁)).symm_apply_apply v.2
     exact (hPoint₁ v.1 (Fintype.equivFin (E₁.chargedGridIndex R₁ v.1 step₁) v.2) j).trans
       (congrArg (fun x => radialMomentCommonRead (R₁ v.1.val).packet.sheet (R₁ v.1.val).packet.arity (arity₁ v.1) (shape₁ v.1) (node₁ ⟨v.1, x⟩ j)) hIdx)
-  choose packets₀ hNode₀ hAt₀ using hPack₀
-  choose packets₁ hNode₁ hAt₁ using hPack₁
+  have hBank₀ := sb_recover_paid_bank
+    (P := fun i : ↥E₀.labels => RadialFixedMomentPacket (arity₀ i) 0 slots₀)
+    (fun i => Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀))
+    node₀ (fun i P => P.rule.node)
+    (fun i P => E₀.radialSiteMomentAtoms R₀ order₀ i (arity₀ i) (shape₀ i) P)
+    atoms₀ hPack₀
+  apply Exists.elim hBank₀; intro packets₀ hBankRows₀
+  have hNode₀ := hBankRows₀.1
+  have hAtomsEq₀ := hBankRows₀.2
+  have hBank₁ := sb_recover_paid_bank
+    (P := fun i : ↥E₁.labels => RadialFixedMomentPacket (arity₁ i) 0 slots₁)
+    (fun i => Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁))
+    node₁ (fun i P => P.rule.node)
+    (fun i P => E₁.radialSiteMomentAtoms R₁ order₁ i (arity₁ i) (shape₁ i) P)
+    atoms₁ hPack₁
+  apply Exists.elim hBank₁; intro packets₁ hBankRows₁
+  have hNode₁ := hBankRows₁.1
+  have hAtomsEq₁ := hBankRows₁.2
   have hDrawEq (a : Node) :
       (match a with
         | .inl a => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2
@@ -406,16 +443,6 @@ theorem twoPartition_subBall_carrier_of_atoms
     count₀ count₁ cut₀ cut₁ rate₀ rate₁ hRate₀ hRate₁ early₀ early₁ joint₀ joint₁
     rowBd₀ rowBd₁ adm₀ adm₁ carried arity₀ shape₀ arity₁ shape₁
     packets₀ packets₁ hAvoid' other later
-  have hAtomsEq₀ :
-      (fun i l => E₀.radialSiteMomentAtoms R₀ order₀ i (arity₀ i) (shape₀ i) (packets₀ ⟨i, index₀ i l⟩)) = atoms₀ := by
-    funext i l
-    exact (hAt₀ ⟨i, index₀ i l⟩).trans
-      (congrArg (atoms₀ i) ((Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).apply_symm_apply l))
-  have hAtomsEq₁ :
-      (fun i l => E₁.radialSiteMomentAtoms R₁ order₁ i (arity₁ i) (shape₁ i) (packets₁ ⟨i, index₁ i l⟩)) = atoms₁ := by
-    funext i l
-    exact (hAt₁ ⟨i, index₁ i l⟩).trans
-      (congrArg (atoms₁ i) ((Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).apply_symm_apply l))
   let Goal (at₀ : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀)) →
         OriginalAngularAtoms (E₀.gaussian R₀ order₀ i).law₀)
       (at₁ : ∀ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁)) →
