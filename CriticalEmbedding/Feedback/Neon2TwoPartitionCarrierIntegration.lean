@@ -71,6 +71,17 @@ attribute [local irreducible]
 
 universe u v
 
+/-- Independent elaborations of a finite physical register use the same
+enumeration once their finite indices have equal values.  This transports
+the original chosen atom, not a second enumeration or election. -/
+private lemma carrier_equivFin_symm_eq_of_val {α : Type*} (i₁ i₂ : Fintype α)
+    (ℓ₁ : Fin (@Fintype.card α i₁)) (ℓ₂ : Fin (@Fintype.card α i₂))
+    (hVal : ℓ₁.val = ℓ₂.val) :
+    (@Fintype.equivFin α i₁).symm ℓ₁ = (@Fintype.equivFin α i₂).symm ℓ₂ := by
+  have hI : i₁ = i₂ := Subsingleton.elim i₁ i₂
+  subst hI
+  exact congrArg (@Fintype.equivFin α i₁).symm (Fin.ext hVal)
+
 /-! ## Section 1: Wide-Body Phase Extension & Two-Register Maps -/
 
 section FourStageCarrierOracle
@@ -360,9 +371,15 @@ theorem twoPartition_carrier_from_joint_packets
   let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
   let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
   have hRoom₀ (u : Fin U₀.weight.count) :
-      E₀.chargedGridRoom R₀ order₀ step₀ atoms₀ u = room₀ u := rfl
+      E₀.chargedGridRoom R₀ order₀ step₀ atoms₀ u = room₀ u := by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    exact congrArg (fun nd : lay₀ => nd.1.1)
+      (carrier_equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl)
   have hRoom₁ (k : Fin P₀.weight.count) :
-      E₁.chargedGridRoom R₁ order₁ step₁ atoms₁ k = room₁ k := rfl
+      E₁.chargedGridRoom R₁ order₁ step₁ atoms₁ k = room₁ k := by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    exact congrArg (fun nd : lay₁ => nd.1.1)
+      (carrier_equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
   have hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k =>
     (layoutRaw₁.2 k).1.trans (congrArg (fun i : ↥E₁.labels => own₁ i.val) (hRoom₁ k))
   let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ coarseWin₁ hSrc₁
@@ -409,12 +426,43 @@ theorem twoPartition_carrier_from_joint_packets
   let unpack₁ : Fin P₀.weight.count → Bank₁ := fun k =>
     let q := (Fintype.equivFin lay₁).symm k
     ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
+  -- Read the paid geometry at the same original finite atom.  The
+  -- outer enumeration and its inner lattice index are transported
+  -- separately, as in the native radial_grid_register_keys proof.
+  have hCenterRead₀ (u : Fin U₀.weight.count) :
+      (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ u).2.1 =
+        centers (.inl (unpack₀ u)) := by
+    let q : lay₀ := (Fintype.equivFin lay₀).symm u
+    have hPhase : E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ u =
+        E₀.chargedGridPhaseAt R₀ order₀ step₀ (d₀ : ℝ) atoms₀ q :=
+      congrArg (E₀.chargedGridPhaseAt R₀ order₀ step₀ (d₀ : ℝ) atoms₀)
+        (carrier_equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl)
+    refine (congrArg (fun z : L × E n × StrongDual ℝ (E n) => z.2.1) hPhase).trans ?_
+    exact congrArg
+      (fun p : E₀.chargedGridIndex R₀ q.1.1 step₀ =>
+        physicalLatticeSite (step₀ : ℝ) p.2.val)
+      (carrier_equivFin_symm_eq_of_val
+        (α := E₀.chargedGridIndex R₀ q.1.1 step₀) _ _ q.1.2 q.1.2 rfl)
+  have hCenterRead₁ (k : Fin P₀.weight.count) :
+      (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ k).2.1 =
+        centers (.inr (unpack₁ k)) := by
+    let q : lay₁ := (Fintype.equivFin lay₁).symm k
+    have hPhase : E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ k =
+        E₁.chargedGridPhaseAt R₁ order₁ step₁ (d₁ : ℝ) atoms₁ q :=
+      congrArg (E₁.chargedGridPhaseAt R₁ order₁ step₁ (d₁ : ℝ) atoms₁)
+        (carrier_equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
+    refine (congrArg (fun z : L × E n × StrongDual ℝ (E n) => z.2.1) hPhase).trans ?_
+    exact congrArg
+      (fun p : E₁.chargedGridIndex R₁ q.1.1 step₁ =>
+        physicalLatticeSite (step₁ : ℝ) p.2.val)
+      (carrier_equivFin_symm_eq_of_val
+        (α := E₁.chargedGridIndex R₁ q.1.1 step₁) _ _ q.1.2 q.1.2 rfl)
   have hSrcInfo₀ (u : Fin U₀.weight.count) :
       (src₀ u).center = centers (.inl (unpack₀ u)) ∧ ‖(src₀ u).frequency‖ ≤ value :=
-    ⟨(rows₀ u).2.2.1, (rows₀ u).2.2.2.2.1⟩
+    ⟨((layoutRaw₀.1 u).2.2.1).trans (hCenterRead₀ u), (rows₀ u).2.2.2.2.1⟩
   have hSrcInfo₁ (k : Fin P₀.weight.count) :
       (src₁ k).center = centers (.inr (unpack₁ k)) ∧ ‖(src₁ k).frequency‖ ≤ value :=
-    ⟨(rows₁ k).2.2.1, (rows₁ k).2.2.2.2.1⟩
+    ⟨((layoutRaw₁.1 k).2.2.1).trans (hCenterRead₁ k), (rows₁ k).2.2.2.2.1⟩
   refine ⟨phase, cover₀, cover₁, ?_⟩
   have hSmall₀ (u : Fin U₀.weight.count) :
       cover₀.body u ⊆ Metric.closedBall (src₀ u).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / state.amplitude ^ par.β))) := by
