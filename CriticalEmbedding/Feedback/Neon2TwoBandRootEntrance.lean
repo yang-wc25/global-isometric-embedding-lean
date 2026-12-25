@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2PostInstallCapLedger
 import CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
+import CriticalEmbedding.Feedback.Neon2TwoBandRootRowJet
 import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
 import CriticalEmbedding.Feedback.Neon2RootQuadraticSampling
 import CriticalEmbedding.Feedback.Neon2ReachedAmplitude
@@ -78,6 +79,7 @@ open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 open CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
 open CriticalEmbedding.Feedback.Neon2PostInstallCapLedger
 open CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
+open CriticalEmbedding.Feedback.Neon2TwoBandRootRowJet
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
 open scoped CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators
 
@@ -1093,6 +1095,16 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         exact (congrArg (fun e : PartialEquiv M (E n) => e.symm (centers i + (eScale : ℝ) • y xm)) (charts i)).trans back
       have physicalBall : Metric.closedBall (y xm) (t / 2) ⊆ CenteredGaussianMenu.sourceInterior site i :=
         observed_flight_ball_source site (fun l : indices => (l : M)) charts hcover i ht observed
+      let nom : (StressCoordinateModel n →L[ℝ] E (criticalDim n - n)) ×
+          (E n →L[ℝ] StressCoordinateModel n →L[ℝ] E (criticalDim n - n)) :=
+        (originalPolarTerminalModel (width := widths) (pulseWidth := pScale)
+          (names := inventoryMeasuredRowNames «D») (rooms := rooms) (U := collar) (seed := seed)
+          (hh := hh) (place := pl) (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁)
+          (terminalWidth := eScale) j₀ i a (centers i) (y xm),
+         originalPolarFastOperator (width := widths) (pulseWidth := pScale)
+          (names := inventoryMeasuredRowNames «D») (rooms := rooms) (U := collar)
+          (hh := hh) (place := pl) (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁)
+          (terminalWidth := eScale) j₀ basis₀ (i : M) a (centers i) (y xm))
       have hCommon := menu.reached_common_pair
         (width := widths) (pulseWidth := pScale) (names := inventoryMeasuredRowNames «D»)
         (rooms := rooms) (U := collar) (hh := hh) (place := pl) (seed := seed) (doors := runDoors)
@@ -1138,26 +1150,14 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             basis₀ (fun l : indices => (l : M)) charts hsolveAt hHeldGe1 hχRange (fun l => (hlayer l).1)
             immRef rad hgeom hrot hdSmooth hsfSmooth hdsSmooth fields.1 quote.Kfast quote.fast
             eScale a (centers i) (y xm) innerY
-          have hClose0 : _root_.dist (N.row (y xm)) _ < tolerance := by
+          have hClose0 : _root_.dist (N.row (y xm)) nom.1 < tolerance := by
             rw [val]; exact (le_max_left _ _).trans_lt info.2.2.1
-          have hCloseD0 : _root_.dist (fderiv ℝ N.row (y xm)) _ < tolerance := by
+          have hCloseD0 : _root_.dist (fderiv ℝ N.row (y xm)) nom.2 < tolerance := by
             rw [der]; exact (le_max_right _ _).trans_lt info.2.2.1
-          have hVBound : ‖N.row (y xm)‖ ≤ tolerance + quote.Kfast := by
-            have htri := norm_le_norm_sub_add (N.row (y xm))
-              (originalPolarTerminalModel (width := widths) (pulseWidth := pScale)
-                (names := inventoryMeasuredRowNames «D») (rooms := rooms) (U := collar) (seed := seed)
-                (hh := hh) (place := pl) (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁)
-                (terminalWidth := eScale) j₀ i a (centers i) (y xm))
-            rw [← dist_eq_norm] at htri
-            linarith only [htri, hClose0, hComplete.1]
-          have hDBound : ‖fderiv ℝ N.row (y xm)‖ ≤ tolerance + quote.Kfast := by
-            have htri := norm_le_norm_sub_add (fderiv ℝ N.row (y xm))
-              (originalPolarFastOperator (width := widths) (pulseWidth := pScale)
-                (names := inventoryMeasuredRowNames «D») (rooms := rooms) (U := collar) (seed := seed)
-                (hh := hh) (place := pl) (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁)
-                (terminalWidth := eScale) j₀ basis₀ (i : M) a (centers i) (y xm))
-            rw [← dist_eq_norm] at htri
-            linarith only [htri, hCloseD0, hComplete.2]
+          have hVBound : ‖N.row (y xm)‖ ≤ tolerance + quote.Kfast :=
+            clm_norm_le_of_dist_lt hClose0 hComplete.1
+          have hDBound : ‖fderiv ℝ N.row (y xm)‖ ≤ tolerance + quote.Kfast :=
+            clm_norm_le_of_dist_lt hCloseD0 hComplete.2
           have hAtOne : FullMetricRowJetPrice met 1 (K_reader 0) (N.row (y xm)) := by
             rw [val]
             exact ⟨hAtFieldReader.1.1, hAtFieldReader.1.2.1, hAtFieldReader.1.2.2.1,
@@ -1172,32 +1172,41 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             rw [hSizeBigEq]
           have hMotLe : min quote.η (min (radius / 2) ((1 / 8) / (1 + |K_reader 0|))) ≤ quote.η := min_le_left _ _
           have hFrLe : 1 + min 1 quote.η ≤ (2 : ℝ) := by linarith only [min_le_left (1 : ℝ) quote.η]
-          have hR0' := weightedJetBound_mono_bound (by dsimp only [R_row₂]; rw [if_pos rfl]; linarith only [hMotLe]) hR0
-          have hD0' := weightedJetBound_mono_bound (by dsimp only [R_row₂]; rw [if_pos rfl]; linarith only [hMotLe]) hD0
-          have hF0' := weightedJetBound_mono_bound hFrLe hF0
-          refine ⟨by positivity, ?_⟩
-          simpa only [hScaleEq0] using And.intro hR0' (And.intro hD0' hF0')
+          have hB0 : tolerance + quote.Kfast +
+              min quote.η (min (radius / 2) ((1 / 8) / (1 + |K_reader 0|))) ≤ R_row₂ 0 := by
+            rw [hRrow₂0Eq]
+            linarith only [hMotLe]
+          exact twoBand_root_scale_row_deriv_frame_jet_ambient
+            (n := n) (h := criticalDim n - n) (p := criticalDim n)
+            (J := J₂ 0) (y := y xm) (row := N.row) (frame := N.frame)
+            htBigPos hScaleEq0 hB0 hFrLe ⟨h2t, hR0, hD0, hF0⟩
         | succ k =>
           have hAmpEntryK : state.amplitude ≤ laterEntry₂ (k + 1) :=
             hAmpAt (Nat.succ_ne_zero k) .frame
           have hYDom : y xm ∈ N.domain := (observed (Metric.mem_closedBall_self (by positivity))).2
-          obtain ⟨_, hRk, hDk, hFk⟩ := hLaterBand₂ (k + 1) a member centers (starts i (centers i)) hsmallE
+          obtain ⟨h2t, hRk, hDk, hFk⟩ := hLaterBand₂ (k + 1) a member centers (starts i (centers i)) hsmallE
             state guard (J₂ (k + 1) + 514) hStd hFAStage hExpSt le_rfl hAmpEntryK
             (validAndCols a member (centers i)).2 (validAndCols a member (centers i)).1
             (y xm) innerY N hYDom aff val der met hAtFieldReader.1 info.2.2.1 par
             z_big hEnrolledBig
           have hScaleEqK : 2 * (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ z_big) = 2 * t_big := by
             rw [mul_assoc, hSizeBigEq]
-          refine ⟨by positivity, ?_⟩
-          simpa only [R_row₂, if_neg (Nat.succ_ne_zero k), hScaleEqK] using And.intro hRk (And.intro hDk hFk)
-      exact twoBand_root_single_room_at_point hmetPos book bank (hx xm) chartBack stress metN
-        ht htLeBig window forcing physicalBall menu receipt W hCommon observed equals signed
+          have hBk : tolerance + Kfast₂ + quote.η ≤ R_row₂ (k + 1) := by
+            simpa only [R_row₂, if_neg (Nat.succ_ne_zero k)] using
+              (le_rfl : tolerance + Kfast₂ + quote.η ≤ tolerance + Kfast₂ + quote.η)
+          exact twoBand_root_scale_row_deriv_frame_jet_ambient
+            (n := n) (h := criticalDim n - n) (p := criticalDim n)
+            (J := J₂ (k + 1)) (y := y xm) (row := N.row) (frame := N.frame)
+            htBigPos hScaleEqK hBk le_rfl ⟨h2t, hRk, hDk, hFk⟩
+      exact twoBand_root_single_room_of_nominal_eq (nomW := nom) (nomC := nom)
+        hmetPos book bank (hx xm) chartBack stress metN
+        ht htLeBig window forcing physicalBall menu receipt rfl W hCommon observed equals signed
         hShort hwOne hλPos (hK_readerPos stage).le (hpJ₂Pos stage).le (hGaussJetCost₂Pos stage).le
         ⟨fun bslow hbs => rawPrices0.1 bslow (by rw [hSizeEq]; exact hbs),
           ⟨hSizeEq ▸ rawPrices0.2.1, rawPrices0.2.2⟩⟩
         damping (fun bslow hbs => jointPrice0 bslow (by rw [hSizeEq]; exact hbs)) responses
         (plan geometry μpos μone par.β par.beta_pos.le par.fine_width phase wave)
-        (fun L hL => hCenterReader L (by rwa [dist_eq_norm]))
+        (fun L hL => hCenterReader L hL)
         hWholeHaarAt (hGaussJets₂ stage) hRowDerivFrameBigEx
     have hAss :=
       twoBand_root_assemble_partitions book bank par rfl own hObsInWin hλPos hγ (hSlowOne stage)
