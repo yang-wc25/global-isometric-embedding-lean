@@ -6,6 +6,7 @@ noncomputable section
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency true
+set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 6000000
 set_option synthInstance.maxHeartbeats 300000
@@ -60,6 +61,34 @@ open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev brpDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] brpDualSeminorm
+
+private abbrev brpFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev brpFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] brpFormNorm brpFormSeminorm
+
+private abbrev brpFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] brpFormSpace
+
+private abbrev brpReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+attribute [local instance 2300] brpReaderNorm
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
@@ -890,8 +919,63 @@ theorem band_room_pack_of_uniform_prices
   have hKeyCont : Continuous key :=
     continuous_const.add ((angularVector_continuous _ (radialMomentCoordinate_continuous (arity i))).const_smul ρ_sub)
   have hΩ_ang_spec := room_subBall_ang_open_nbhd (arity i) (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
+  have hCompClEta : IsCompact (closure O_eta) := by
+    rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _
   let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
-    O_big isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain) (closure O_eta) (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _) hClEtaBig
+    O_big isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain) (closure O_eta) hCompClEta hClEtaBig
+  let d_ang : ℕ := Module.finrank ℝ (radialMomentAmbient (arity i))
+  let Ω_ang_i : Set (rtpAng (arity i)) := rtpOmegaAng (arity i) (t₀ i) c_sub_min
+  let Ω_u_i : Set (E n × rtpAng (arity i)) := rtpOmegaU (arity i) (t₀ i) c_sub_min w O_big c₀
+  have hΩuOpen : IsOpen Ω_u_i :=
+    (isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_fst))).inter
+      (hΩ_ang_spec.1.preimage continuous_snd)
+  have hHistPrice_i := fun H ξ bRight lLeft hSP hHX hHXSm hHXJet hHXSlow hbR hlL basK hBasN hCoordN hCoordMP =>
+    hUnifHist d_ang (hDimLe i) hm hm1 D_Obig (R i.val).tensor_eq (registeredStressCoordinateMetric n)
+      O_big isOpen_ball Subset.rfl (fun x _ => congrFun (R i.val).metric_eq x)
+      (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property))
+      (fun z hz => (hCloseCok i z hz).trans_lt (by linarith only [hε1]))
+      basK hBasN hCoordN w w_big hw1 hwwbig gap hgap hgap1 hRatioGap
+      ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row) (1 + I_row) 2 1
+      hGeoHist hHessHist hPFJ_hist hDFJ_hist (hGeoJets i).2.2.1
+      c₀ Ω_u_i hΩuOpen (fun _ hq => hq.1)
+      H ξ bRight lLeft hSP hHX hHXSm hHXJet hHXSlow hbR hlL hCoordMP
+  have hHomPrice_i := fun H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet =>
+    let hHomEx := hUnifHom d_ang (hDimLe i) w d site.slope gap hm hm1 hw1 hdw hgap hPair
+      (site.G ∘ ((site.chart (own i.val)).symm : E n → M)) (R i.val).normal.frame
+      (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n)))
+      O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig hCompClEta
+      (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property))
+      ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row) (1 + I_row) 2 1
+      hGeoHom hHessHom hSynHom Ω_ang_i K_ang hΩ_ang_spec.1 hΩ_ang_spec.2.1 hΩ_ang_spec.2.2.1
+      a_ang hΩ_ang_spec.2.2.2.1 c₀ site.amplitude ν ⟨site.positive, site.small⟩ hν
+      (η_room i) (hEtaSpec i).1 (hEtaSpec i).2.1 (hEtaSpec i).2.2.1 (hEtaSpec i).2.2.2.1
+      (hEtaSpec i).2.2.2.2.1 (hEtaSpec i).2.2.2.2.2 H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet
+    Exists.intro hHomEx.choose
+      (And.intro hHomEx.choose_spec.1
+        (And.intro hHomEx.choose_spec.2.1
+          (And.intro hHomEx.choose_spec.2.2.1
+            (And.intro hHomEx.choose_spec.2.2.2.1
+              (hHomEx.choose_spec.2.2.2.2 B_σ_cap hBσCap0)))))
+  have hProjPrice_i := fun obs cut hobs hcut1 hCutAnn H ξ
+    (bRight : E n × rtpAng (arity i) → Fin 2 → StrongDual ℝ (E n))
+    (lLeft : E n × rtpAng (arity i) → Fin 2 → StressCoordinateModel n)
+    T fs hLen p hp hBallO hSymm hHX hDegNorm
+    basisZ hDimZ dual hDualExp hDualJet sample ordinary hRes hSame hSeg A hMark hCut hCoord hGrade hPow target window =>
+    hUnifProj d_ang (hDimLe i) site (own i.val) hm hm1 w d obs cut gap hw1 hdw hobs hcut1 hgap hCutAnn
+      D_Obig (R i.val).tensor_eq O_big isOpen_ball Subset.rfl hObigTarget hObigSiteWin
+      ((‖integerFeedbackStressRead j₀‖ + 1) * (I_row + 1))⁻¹ hBase.2.1 hBase.2.2.1
+      ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row) (1 + I_row) 2 1
+      hGeoProj hHessProj hSynProj (closure O_eta ×ˢ K_ang) (O_big ×ˢ Ω_ang_i)
+      T H ξ fs hLen Prod.fst (fun _ => (w : ℝ)) (fun _ => 1) p hp
+      hBallO rfl hSymm hHX hDegNorm basisZ hDimZ dual hDualExp hDualJet (bRight p) (lLeft p)
+      sample ordinary hRes hSame hSeg A hMark hCut hCoord hGrade hPow target window
+  have hContTr_i := fun q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq =>
+    hUnifContTr d_ang (hDimLe i) μ key hKeyCont (R i.val).packet.count O isOpen_ball (R i.val).center
+      w d hdw (7 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
+      (guard i) (hGuardSpec i).1 (hGuardSpec i).2.1 (hGuardSpec i).2.2.1 (hGuardSpec i).2.2.2
+      site.amplitude ν θ_tr ⟨site.positive, site.small⟩ hν
+        (mul_nonneg (div_nonneg d.property.le w.property.le) (add_nonneg zero_le_one (inv_nonneg.mpr hgap.le))) hPad
+      q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq
   have hPackEx :=
     room_subBall_transport_pack_of_trace cbk hr bank hsmoothShape hsmoothJet (R i.val) (trace i) (arity i) (hShape i)
       (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
@@ -904,7 +988,7 @@ theorem band_room_pack_of_uniform_prices
       (hAngNorm i) (hMassBd i) hmMassPos hMmass1 hM0nn hγCone hMHmat hc hcIntr hMll
       hBraw0 hCosc0 hSlow2nn hIrow0 hBrow0 hMP0 hMincl0 hChist1 hCtr0 hOsc1 hOscCone
       hm hm1 w d w_big w hw1 hdw hwwbig hwwbig gap hgap hgap1 hRatioGap hScaleGap hPair
-      O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
+      O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig hCompClEta
       (hBall8Win i) hObigTarget hObigSiteWin (convex_ball _ _)
       (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property)) (R i.val).center c₀
       hRowJ hDerJ hFrJ hInvBd ε_cok hε0 hε1 hε2 (hCloseCok i)
@@ -919,56 +1003,26 @@ theorem band_room_pack_of_uniform_prices
       (hGuardSpec i).1 (hGuardSpec i).2.1 (hGuardSpec i).2.2.1 hBg0 (hGuardSpec i).2.2.2 hPad
       (m₂ i) (slots₂ i) (hRawNorm i) (hRawMargin i) (hRawJet i) (hSubBallRes i)
       (hCbkCok (own i.val)) (hCbkRat (own i.val)) (hCbkSlow i) (hCbkCol i)
-      (fun H ξ bRight lLeft hSP hHX hHXSm hHXJet hHXSlow hbR hlL basK hBasN hCoordN hCoordMP =>
-        hUnifHist _ (hDimLe i) hm hm1 D_Obig (R i.val).tensor_eq (registeredStressCoordinateMetric n)
-          O_big isOpen_ball Subset.rfl (fun x _ => congrFun (R i.val).metric_eq x)
-          (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property))
-          (fun z hz => (hCloseCok i z hz).trans_lt (by linarith only [hε1]))
-          basK hBasN hCoordN w w_big hw1 hwwbig gap hgap hgap1 hRatioGap
-          ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row) (1 + I_row) 2 1
-          hGeoHist hHessHist hPFJ_hist hDFJ_hist (hGeoJets i).2.2.1
-          c₀ _ ((isOpen_ball.preimage (continuous_const.add (continuous_const.smul continuous_fst))).inter
-            (hΩ_ang_spec.1.preimage continuous_snd))
-          (fun _ hq => hq.1) H ξ bRight lLeft hSP hHX hHXSm hHXJet hHXSlow hbR hlL hCoordMP)
-      (fun H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet =>
-        let hHomEx := hUnifHom _ (hDimLe i) w d site.slope gap hm hm1 hw1 hdw hgap hPair
-          (site.G ∘ ((site.chart (own i.val)).symm : E n → M)) (R i.val).normal.frame
-          (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n)))
-          O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
-          (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property))
-          ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row) (1 + I_row) 2 1
-          hGeoHom hHessHom hSynHom _ K_ang hΩ_ang_spec.1 hΩ_ang_spec.2.1 hΩ_ang_spec.2.2.1
-          a_ang hΩ_ang_spec.2.2.2.1 c₀ site.amplitude ν ⟨site.positive, site.small⟩ hν
-          (η_room i) (hEtaSpec i).1 (hEtaSpec i).2.1 (hEtaSpec i).2.2.1 (hEtaSpec i).2.2.2.1
-          (hEtaSpec i).2.2.2.2.1 (hEtaSpec i).2.2.2.2.2 H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet
-        ⟨hHomEx.choose, hHomEx.choose_spec.1, hHomEx.choose_spec.2.1, hHomEx.choose_spec.2.2.1,
-          hHomEx.choose_spec.2.2.2.1, hHomEx.choose_spec.2.2.2.2 B_σ_cap hBσCap0⟩)
-      (fun obs cut hobs hcut1 hCutAnn H ξ bRight lLeft T fs hLen p hp hBallO hSymm hHX hDegNorm
-        basisZ hDimZ dual hDualExp hDualJet sample ordinary hRes hSame hSeg A hMark hCut hCoord hGrade hPow target window =>
-        hUnifProj _ (hDimLe i) site (own i.val) hm hm1 w d obs cut gap hw1 hdw hobs hcut1 hgap hCutAnn
-          D_Obig (R i.val).tensor_eq O_big isOpen_ball Subset.rfl hObigTarget hObigSiteWin
-          ((‖integerFeedbackStressRead j₀‖ + 1) * (I_row + 1))⁻¹ hBase.2.1 hBase.2.2.1
-          ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row) (1 + I_row) 2 1
-          hGeoProj hHessProj hSynProj _ _ T H ξ fs hLen Prod.fst (fun _ => (w : ℝ)) (fun _ => 1) p hp
-          hBallO rfl hSymm hHX hDegNorm basisZ hDimZ dual hDualExp hDualJet (bRight p) (lLeft p)
-          sample ordinary hRes hSame hSeg A hMark hCut hCoord hGrade hPow target window)
-      (fun q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq =>
-        hUnifContTr _ (hDimLe i) μ key hKeyCont (R i.val).packet.count O isOpen_ball (R i.val).center
-          w d hdw (7 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
-          (guard i) (hGuardSpec i).1 (hGuardSpec i).2.1 (hGuardSpec i).2.2.1 (hGuardSpec i).2.2.2
-          site.amplitude ν θ_tr ⟨site.positive, site.small⟩ hν
-            (mul_nonneg (div_nonneg d.property.le w.property.le) (add_nonneg zero_le_one (inv_nonneg.mpr hgap.le))) hPad
-          q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq)
+      hHistPrice_i hHomPrice_i hProjPrice_i hContTr_i
   let raw_sub := hPackEx.choose
   let q_path := hPackEx.choose_spec.choose
   have hP := hPackEx.choose_spec.choose_spec
   have hGuardQ : WeightedJetBound Q_quad w O (guard i) B_g :=
     ⟨(hGuardSpec i).2.2.2.1, fun m hm x hx => (hGuardSpec i).2.2.2.2 m (by dsimp only [Q_quad] at hm; omega) x hx⟩
-  exact Exists.intro raw_sub (Exists.intro q_path (And.intro hP.1 (And.intro hP.2.1 (And.intro hP.2.2.1
-    (And.intro hP.2.2.2.1 (And.intro hP.2.2.2.2.1 (And.intro hP.2.2.2.2.2.1 (And.intro hP.2.2.2.2.2.2.1
-      (And.intro (fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
-        hP.2.2.2.2.2.2.2.1 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq')
-        (And.intro hP.2.2.2.2.2.2.2.2.1 (And.intro hP.2.2.2.2.2.2.2.2.2.1 hP.2.2.2.2.2.2.2.2.2.2)))))))))))
+  refine Exists.intro raw_sub (Exists.intro q_path ?_)
+  refine And.intro hP.1 ?_
+  refine And.intro hP.2.1 ?_
+  refine And.intro hP.2.2.1 ?_
+  refine And.intro hP.2.2.2.1 ?_
+  refine And.intro hP.2.2.2.2.1 ?_
+  refine And.intro hP.2.2.2.2.2.1 ?_
+  refine And.intro hP.2.2.2.2.2.2.1 ?_
+  refine And.intro ?_ ?_
+  · exact fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
+      hP.2.2.2.2.2.2.2.1 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq'
+  refine And.intro hP.2.2.2.2.2.2.2.2.1 ?_
+  refine And.intro hP.2.2.2.2.2.2.2.2.2.1 ?_
+  exact hP.2.2.2.2.2.2.2.2.2.2
 
 
 end GenericBandExecutor
