@@ -252,24 +252,19 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
   have hcost :=
     OriginalTerminalTemplates.registered_room_pair_cost (book:=cbk) (anchors:=bank)
       windows (fun _ _ _=>inferInstance) (fun _ _ _=>nativeSamplingUnitBall_compact _) rp spatial
-  let ε₀ := hcost.choose
-  have hcost1 := hcost.choose_spec
-  let m₀ := hcost1.2.choose
-  have hcost2 := hcost1.2.choose_spec
-  let d₀ := hcost2.choose
-  have hcost3 := hcost2.choose_spec
+  apply Exists.elim hcost; intro ε₀ hcost1
+  apply Exists.elim hcost1.2; intro m₀ hcost2
+  apply Exists.elim hcost2; intro d₀ hcost3
   have hcost4 := hcost3.2.2
-  let β₀ := hcost4.2.choose
-  have hcost5 := hcost4.2.choose_spec
-  let basis := hcost5.choose
-  have menu := hcost5.choose_spec
+  apply Exists.elim hcost4.2; intro β₀ hcost5
+  apply Exists.elim hcost5; intro basis menu
   refine ⟨ε₀, hcost1.1, m₀, d₀, hcost3.1, hcost3.2.1, ?_⟩
   intro exponent
   refine ⟨hcost4.1, β₀, basis, ?_⟩
   intro inverseBound gain nonneg gainNonnegative
-  have hmenu := menu inverseBound gain nonneg gainNonnegative
-  refine ⟨hmenu.choose, hmenu.choose_spec.1, ?_⟩
-  have applyPrice := hmenu.choose_spec.2
+  apply Exists.elim (menu inverseBound gain nonneg gainNonnegative); intro fee hfee
+  refine ⟨fee, hfee.1, ?_⟩
+  have applyPrice := hfee.2
   intro stage par h hp one thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂
     z₁ h₁ z₂ h₂ L hL arity₁ arity₂ shape₁ shape₂ Key inst word fine mass a ha b hb _different
     fast wave coeff raw₁ raw₂ idx rows angle₁ angle₂ f₁ f₂ shift
@@ -320,7 +315,7 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
   have h2 : ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
       ((R₁.packet.sheetLaw j).prod (R₂.packet.sheetLaw k)).real event ≤
       ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
-      (hmenu.choose * h ^ (exponent * par.η - 2 * (d₀ : ℝ) * par.β)) :=
+      (fee * h ^ (exponent * par.η - 2 * (d₀ : ℝ) * par.β)) :=
     mul_le_mul_of_nonneg_left paid (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
   exact h1.le.trans (proj.trans h2)
 
