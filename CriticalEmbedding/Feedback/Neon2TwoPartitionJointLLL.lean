@@ -4,7 +4,6 @@ import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricingCore
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 2400000
@@ -67,6 +66,17 @@ attribute [local irreducible]
   CriticalEmbedding.Incidence.codeDimension
   CriticalEmbedding.Incidence.groupCount
   CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalRadialRoomTrace.registered_sheet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.OriginalTerminalTemplates.Address.directionAt
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRegisteredPencilMatrix
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialSourceSplit
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialMomentCommonRead
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.radialOtherSheetMass
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialBodies
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialLaws
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.materialSheetKey
+  CriticalEmbedding.Endpoint.compactMaterialHaar
+  CriticalEmbedding.Convergence.materialGridCenterMatrix
 
 universe u v
 
@@ -123,7 +133,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     (smoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
         (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+      (nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (spatial : 2 ≤ n)
     (sheets₀ sheets₁ arityCap : ℕ) :
@@ -174,8 +184,32 @@ theorem exists_twoPartition_charged_mixed_grid_packets
             weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
             (originalCutoffBody atlas chart idx))) R₁)
         (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
-        (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
-        (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
+        (w₀ : ℝ)
+        (bumps₀ : ReachedGaussianPartition.PhysicalBumps
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₀)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₀ E₀ w₀)
+        (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
+        (w₁ : ℝ)
+        (bumps₁ : ReachedGaussianPartition.PhysicalBumps
+          (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))
+          (owner := own₁)
+          (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx)))
+          (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+            weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+            (originalCutoffBody atlas chart idx))) R₁ E₁ w₁)
+        (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
         (step₀ step₁ : {s : ℝ // 0 < s})
         (degree₀ slots₀ : ℕ) (reserve₀ : ℝ≥0)
         (degree₁ slots₁ : ℕ) (reserve₁ : ℝ≥0),
@@ -190,10 +224,54 @@ theorem exists_twoPartition_charged_mixed_grid_packets
           (∀ i, RadialMomentStrata (arity₀ i) degree₀ slots₀ reserve₀) →
           (∀ i, RadialMomentStrata (arity₁ i) degree₁ slots₁ reserve₁) →
         ∀ halo : ℝ, 0 ≤ halo → halo ≤ w₀ →
-        let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-        let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-        let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-        let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+        let Sites₀ := Σ i : ↥E₀.labels,
+          ReachedGaussianPartition.chargedGridIndex
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₀)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₀ E₀ i step₀
+        let Sites₁ := Σ i : ↥E₁.labels,
+          ReachedGaussianPartition.chargedGridIndex
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₁)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₁ E₁ i step₁
+        let Bank₀ := Σ i : ↥E₀.labels,
+          ReachedGaussianPartition.chargedGridIndex
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₀)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₀ E₀ i step₀ × Fin slots₀
+        let Bank₁ := Σ i : ↥E₁.labels,
+          ReachedGaussianPartition.chargedGridIndex
+            (H := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₁)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+              (originalCutoffBody atlas chart idx))) R₁ E₁ i step₁ × Fin slots₁
         let Node := Bank₀ ⊕ Bank₁
         let centers : Node → E n := Sum.elim
           (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
@@ -268,7 +346,7 @@ theorem exists_twoPartition_charged_mixed_grid_packets
   have hp4 := hp3.2.2
   apply Exists.elim (finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap); intro sheetMass hmass
   have massOne := hmass.1
-  have upper := hmass.2
+  have upper {k : ℕ} := @hmass.2 k
   refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
   intro exponent
   refine ⟨hp4.1, ?_⟩
@@ -308,14 +386,26 @@ theorem exists_twoPartition_charged_mixed_grid_packets
   let first := fun e : QuarticStratumTest Node => match e.1 with
     | none => e.2 0
     | some s => if ok : (some s, e.2) ∈ registeredClusterTests zone then (original s e.2 ok).choose else e.2 0
-  let stress := fun (e : QuarticStratumTest Node) (j : Fin n) =>
-    if ok : ref (first e) (first e) ∈ (roomOf (first e)).packet.window then
-      ((twoPartitionActualKernelCoords (roomOf (first e)).packet (ref (first e) (first e)) ok).symm (basis j) : S)
+  -- The tested anchor and its kernel frame are selected once.  Keep index transport
+  -- outside the dependent kernel coordinates, and reuse it after drawing the packets.
+  have first_tested (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node)
+      (ok : (some sg, letters) ∈ registeredClusterTests zone) :
+      first (some sg, letters) = (original sg letters ok).choose :=
+    dif_pos ok
+  let roomStress := fun (a : Node) (j : Fin n) =>
+    if ok : ref a a ∈ (roomOf a).packet.window then
+      ((twoPartitionActualKernelCoords (roomOf a).packet (ref a a) ok).symm (basis j) : S)
     else 0
+  let stress := fun (e : QuarticStratumTest Node) => roomStress (first e)
+  have stress_of_first (e : QuarticStratumTest Node) (a : Node) (ha : first e = a)
+      (visible : ref a a ∈ (roomOf a).packet.window) :
+      stress e = fun j =>
+        ((twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible).symm (basis j) : S) :=
+    (congrArg roomStress ha).trans (funext fun j => dif_pos visible)
   let fastest := fun _ : QuarticStratumTest Node => wave true
   have measures (e : QuarticStratumTest Node) (k : Node) : Measurable (rf (first e) k) := by
     by_cases vis : ref (first e) k ∈ (roomOf k).packet.window
-    · simpa only [rf, vis, ↓reduceIte] using (chartRead (first e) k).continuous.measurable.comp
+    · simpa only [rf, vis, ↓reduceIte, Function.comp_def] using (chartRead (first e) k).continuous.measurable.comp
         (twoPartitionMomentFrequency_measurable (reading k) (ref (first e) k) vis (arityOf k) (shapeOf k))
     · simp only [rf, vis, ↓reduceIte]
       exact measurable_const
@@ -350,38 +440,42 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     intro e word coeff
     let a := (original sg letters ok).choose
     have ha := (original sg letters ok).choose_spec
-    obtain ⟨b, hb, diff, visible, _, costed⟩ := ha.2
-    have fixed : first e = a := by
-      show (if ok' : (some sg, letters) ∈ registeredClusterTests zone then
-        (original sg letters ok').choose else letters 0) = a
-      split_ifs with h'
-      · rfl
-      · exact absurd ok h'
+    apply Exists.elim ha.2; intro b hbAll
+    have hb := hbAll.1
+    have diff := hbAll.2.1
+    apply Exists.elim hbAll.2.2; intro visible hVis
+    have costed := hVis.2
+    have fixed : first e = a := first_tested sg letters ok
     refine ⟨a, ha.1, b, hb, diff, ?_⟩
     intro shift
     have sold := costed shift
-    rw [materialGridCenterMatrix_registered] at sold
     have aCap := (upper (arityOf a) (hCountAll a) (hWithinAll a) (ticket a)).1
     have bCap := (upper (arityOf b) (hCountAll b) (hWithinAll b) (ticket b)).1
     have less := mul_le_mul aCap bCap ENNReal.toReal_nonneg (zero_le_one.trans massOne)
     trans ((radialOtherSheetMass (arityOf a) (ticket a)).toReal *
       (radialOtherSheetMass (arityOf b) (ticket b)).toReal) * (fee * pow₂)
-    · have hStress : stress e = fun j =>
-          ((twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible).symm (basis j) : S) := by
-        funext j
-        dsimp only [stress]
-        rw [fixed]
-        simp only [visible, ↓reduceDIte]
-      simpa only [coeff, fastest, e, hStress, fixed, Prod.fst, Prod.snd] using sold
+    · have hStress := stress_of_first e a fixed visible
+      refine (congrArg (((μOf a).prod (μOf b)).real) ?_).le.trans sold
+      ext z
+      have hMat := (materialGridCenterMatrix_registered j₀ dual basis ((roomOf a).normal.row (ref a a))
+        (twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible)
+        (shift + coeff a • rf a a z.1 + coeff b • rf a b z.2)).symm
+      have hPen :
+          nativeRegisteredPencilMatrix j₀ dual (stress e)
+            (shift + coeff a • rf (first e) a z.1 + coeff b • rf (first e) b z.2) =
+          materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a))
+            (twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible)
+            (shift + coeff a • rf a a z.1 + coeff b • rf a b z.2) :=
+        (congrArg₂ (nativeRegisteredPencilMatrix j₀ dual) hStress
+          (congrArg (fun x => shift + coeff a • rf x a z.1 + coeff b • rf x b z.2) fixed)).trans hMat
+      exact (congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => |M.det| ≤ gain * h₀ ^ par.detLoss) hPen).to_iff
     · rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right less feePos.le).trans
         (Real.le_coe_toNNReal _)) p₂
-  let ΘMatch : Node → Type _ := fun a => match a with
-    | .inl a => radialMomentBody (arity₀ a.1)
-    | .inr b => radialMomentBody (arity₁ b.1)
-  let μMatch : ∀ a : Node, Measure (ΘMatch a) := fun a => match a with
-    | .inl a => radialMomentHaar (arity₀ a.1)
-    | .inr b => radialMomentHaar (arity₁ b.1)
+  let arityAt : Node → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+    (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+  let ΘMatch : Node → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+  let μMatch : ∀ a : Node, Measure (ΘMatch a) := fun a => radialMomentHaar (arityAt a).2
   let fromMatch : ∀ a : Node, ΘMatch a → radialMomentBody (arityOf a) := fun a => match a with
     | .inl _ => id
     | .inr _ => id
@@ -406,7 +500,12 @@ theorem exists_twoPartition_charged_mixed_grid_packets
           (shift + coeff a • freqMatch e a z.1 + coeff b • freqMatch e b z.2)).det| ≤
           gain * h₀ ^ par.detLoss} ≤ two := by
     intro e word coeff
-    obtain ⟨a, ha, b, hb, hne, hbd⟩ := pairs sg letters ok
+    apply Exists.elim (pairs sg letters ok); intro a haAll
+    have ha := haAll.1
+    apply Exists.elim haAll.2; intro b hbAll
+    have hb := hbAll.1
+    have hne := hbAll.2.1
+    have hbd := hbAll.2.2
     refine ⟨a, ha, b, hb, hne, fun shift => ?_⟩
     cases a with
     | inl a =>
@@ -423,10 +522,10 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hb).2.2.2⟩
   have hDep : Real.exp 1 * ((one : ℝ) / reserve + (two : ℝ) / (reserve : ℝ) ^ 2) *
       ((4 * (Fintype.card (Option (Fin 4 → Fin 3)) * cap ^ 4) : ℕ) + 1 : ℝ) < 1 := dependency
-  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code
     weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
     (originalCutoffBody atlas chart idx)
-  obtain ⟨packets₀, packets₁, ordinaryPassed, allPassed, _⟩ :=
+  have hSubz :=
     twoPartition_registered_radial_moment_subzones (H₀ := HCore) (H₁ := HCore)
       (owner₀ := own₀) (owner₁ := own₁) R₀ E₀ R₁ E₁
       w₀ bumps₀ widths₀ w₁ bumps₁ widths₁ step₀ step₁
@@ -435,6 +534,10 @@ theorem exists_twoPartition_charged_mixed_grid_packets
       origin halo nonnegative inside₀ zone hSub (fun _ => dual) stress ratioMatch freqMatch
       (fun a => wave (fine a)) fastest (h₀ ^ par.η) (gain * h₀ ^ par.detLoss) one two
       hMeasMatch hSinglesMatch hPairsMatch hDep
+  apply Exists.elim hSubz; intro packets₀ hP0
+  apply Exists.elim hP0; intro packets₁ hP1
+  have ordinaryPassed := hP1.1
+  have allPassed := hP1.2.1
   refine ⟨packets₀, packets₁, ?_, ?_⟩
   · intro a ha
     cases a with
@@ -443,46 +546,41 @@ theorem exists_twoPartition_charged_mixed_grid_packets
   · intro sg letters tested word
     let a := (original sg letters tested).choose
     have ha := (original sg letters tested).choose_spec
-    obtain ⟨b, _, _, visible, _, _⟩ := ha.2
+    apply Exists.elim ha.2; intro _b hbAll
+    apply Exists.elim hbAll.2.2; intro visible _hVis
     refine ⟨a, ha.1, visible, ?_⟩
     intro frame
-    rw [materialGridCenterMatrix_registered]
-    have fixed : first (some sg, letters) = a := by
-      show (if ok' : (some sg, letters) ∈ registeredClusterTests zone then
-        (original sg letters ok').choose else letters 0) = a
-      split_ifs with h'
-      · rfl
-      · exact absurd tested h'
-    have hStress : stress (some sg, letters) = fun j => (frame.symm (basis j) : S) := by
-      funext j
-      dsimp only [stress]
-      rw [fixed]
-      simp only [visible, ↓reduceDIte, frame]
-    let drawMatch : ∀ k : Node, ΘMatch k := fun k => match k with
-      | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
-      | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
+    have fixed : first (some sg, letters) = a := first_tested sg letters tested
+    have hStress : stress (some sg, letters) = fun j => (frame.symm (basis j) : S) :=
+      stress_of_first (some sg, letters) a fixed visible
+    let drawMatch : ∀ k : Node, ΘMatch k := Sum.rec (motive := fun k => ΘMatch k)
+      (fun k : Bank₀ => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2)
+      (fun k : Bank₁ => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2)
     let drawGoal : ∀ k : Node, radialMomentBody (arityOf k) := fun k => match k with
       | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
       | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
     have hTermEq (k : Node) : freqMatch (some sg, letters) k (drawMatch k) = rf a k (drawGoal k) := by
       cases k with
-      | inl k => simp only [freqMatch, fromMatch, id_eq, fixed, drawMatch, drawGoal]
-      | inr k => simp only [freqMatch, fromMatch, id_eq, fixed, drawMatch, drawGoal]
+      | inl k => exact congrArg (fun x => rf x (.inl k) ((packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2)) fixed
+      | inr k => exact congrArg (fun x => rf x (.inr k) ((packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2)) fixed
     have hSumEq :
         (∑ k ∈ word.support, ((word k : ℝ) * (fastest (some sg, letters) / wave (fine k))) •
           freqMatch (some sg, letters) k (drawMatch k)) =
         (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) •
           rf a k (drawGoal k)) :=
-      Finset.sum_congr rfl fun k _ => by
-        rw [hTermEq k]
-        rfl
+      Finset.sum_congr rfl fun k _ =>
+        congrArg (fun v => ((word k : ℝ) * (wave true / wave (fine k))) • v) (hTermEq k)
     have hPass := allPassed sg letters tested
-    change gain * h₀ ^ par.detLoss <
-      |(nativeRegisteredPencilMatrix j₀ dual (stress (some sg, letters))
-        (∑ k ∈ word.support, ((word k : ℝ) * (fastest (some sg, letters) / wave (fine k))) •
-          freqMatch (some sg, letters) k (drawMatch k))).det| at hPass
-    rw [hStress, hSumEq] at hPass
-    exact hPass
+    have hMat := (materialGridCenterMatrix_registered j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
+      (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (drawGoal k))).symm
+    have hEqPen :
+        nativeRegisteredPencilMatrix j₀ dual (stress (some sg, letters))
+          (∑ k ∈ word.support, ((word k : ℝ) * (fastest (some sg, letters) / wave (fine k))) •
+            freqMatch (some sg, letters) k (drawMatch k)) =
+        materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
+          (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (drawGoal k)) :=
+      (congrArg₂ (nativeRegisteredPencilMatrix j₀ dual) hStress hSumEq).trans hMat
+    exact (congrArg (fun M : Matrix (Fin n) (Fin n) ℝ => gain * h₀ ^ par.detLoss < |M.det|) hEqPen).mp hPass
 
 end TwoPartitionPacketElection
 
