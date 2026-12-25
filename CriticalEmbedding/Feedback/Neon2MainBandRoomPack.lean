@@ -9,8 +9,8 @@ set_option backward.isDefEq.respectTransparency true
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 6000000
-set_option synthInstance.maxHeartbeats 300000
-set_option synthInstance.maxSize 8192
+set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -60,17 +60,31 @@ open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private abbrev bandMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
 
-private abbrev brpReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+private abbrev bandMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] bandMapNorm bandMapSpace
+
+private abbrev bandFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bandFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] bandFormNorm bandFormSpace
+
+private abbrev bandStressReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
-  letI : SeminormedAddCommGroup (StrongDual ℝ V) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : SeminormedAddCommGroup (StrongDual ℝ S) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : SeminormedAddCommGroup (ChartForm V) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : NormedSpace ℝ (ChartForm V) := ContinuousLinearMap.toNormedSpace
   ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
 
-attribute [local instance 2300] brpReaderNorm
+attribute [local instance 2400] bandStressReaderNorm
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
@@ -932,12 +946,13 @@ theorem band_room_pack_of_uniform_prices
       a_ang hΩ_ang_spec.2.2.2.1 c₀ site.amplitude ν ⟨site.positive, site.small⟩ hν
       (η_room i) (hEtaSpec i).1 (hEtaSpec i).2.1 (hEtaSpec i).2.2.1 (hEtaSpec i).2.2.2.1
       (hEtaSpec i).2.2.2.2.1 (hEtaSpec i).2.2.2.2.2 H ξ fs hLen T hMarkSm hSP hHX hHXSm hHXJet hFsDeg hFsJet
-    Exists.intro hHomEx.choose
-      (And.intro hHomEx.choose_spec.1
-        (And.intro hHomEx.choose_spec.2.1
-          (And.intro hHomEx.choose_spec.2.2.1
-            (And.intro hHomEx.choose_spec.2.2.2.1
-              (hHomEx.choose_spec.2.2.2.2 B_σ_cap hBσCap0)))))
+    Exists.elim hHomEx fun q_path hQ =>
+      Exists.intro q_path
+        (And.intro hQ.1
+          (And.intro hQ.2.1
+            (And.intro hQ.2.2.1
+              (And.intro hQ.2.2.2.1
+                (hQ.2.2.2.2 B_σ_cap hBσCap0)))))
   have hProjPrice_i := fun obs cut hobs hcut1 hCutAnn H ξ
     (bRight : E n × rtpAng (arity i) → Fin 2 → StrongDual ℝ (E n))
     (lLeft : E n × rtpAng (arity i) → Fin 2 → StressCoordinateModel n)
