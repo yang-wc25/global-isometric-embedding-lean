@@ -801,6 +801,62 @@ variable {A : (z : «D».domain) → PhysicalMeanCover «D» z.1 z.2 Kθ}
 namespace SpatialGaussianFamily
 variable (G : SpatialGaussianFamily A I) (pol : ∀ a, GaussianSourcePlan.EnergyAgreement (G.plan a) (G.measureData a))
 
+/-- Restrict the smooth representative supplied by the buffered moment
+construction to the active chart. Every center derivative vanishes
+off the closed window support, so zero extension across the chart
+boundary preserves smoothness in every grade. -/
+theorem centerWindow_supported_operator (t : MeanIntensityField A) (χ : X → ℝ)
+    (sc : ContDiff ℝ ∞ χ) (inside : tsupport χ ⊆ «D».domain) (grade : ℕ)
+    (extension : ∃ f : X → StrongDual ℝ S, ContDiff ℝ ∞ f ∧
+      ∀ z : «D».domain, f z.val = (G.table pol).operator grade (centerWindowIntensity χ t) z) :
+    ∃ f : X → StrongDual ℝ S, ContDiff ℝ ∞ f ∧ tsupport f ⊆ tsupport χ ∧
+      ∀ z : «D».domain, f z.val = (G.table pol).operator grade (centerWindowIntensity χ t) z := by
+  obtain ⟨f,smooth,read⟩ := extension
+  let g := «D».domain.indicator f
+  have onDomain (x : X) (hx : x ∈ «D».domain) : g x = f x := indicator_of_mem hx f
+  have onChart (z : «D».domain) : g z.val =
+      (G.table pol).operator grade (centerWindowIntensity χ t) z :=
+    (onDomain z.val z.property).trans (read z)
+  have support : tsupport g ⊆ tsupport χ := by
+    change closure (Function.support g) ⊆ tsupport χ
+    apply closure_minimal _ (isClosed_tsupport χ)
+    intro x hx
+    change g x ≠ 0 at hx
+    by_contra ho
+    apply hx
+    by_cases hd : x ∈ «D».domain
+    · exact (onChart ⟨x,hd⟩).trans (G.centerWindow_operator_off pol t χ sc grade ⟨x,hd⟩ ho)
+    · exact indicator_of_notMem hd f
+  refine ⟨g,contDiff_iff_contDiffAt.mpr ?_,support,onChart⟩
+  intro x
+  by_cases hx : x ∈ «D».domain
+  · apply smooth.contDiffAt.congr_of_eventuallyEq
+    filter_upwards [«D».openDomain.mem_nhds hx] with y hy
+    exact onDomain y hy
+  · have off : x ∉ tsupport g := fun h ↦ hx (inside (support h))
+    exact contDiffAt_const.congr_of_eventuallyEq (notMem_tsupport_iff_eventuallyEq.mp off)
+
+/-- The zero grade recovers the old partition-weighted leading term
+globally, regardless of the representative chosen outside the chart. -/
+theorem centerWindow_supported_operator_zero (t : MeanIntensityField A) (χ : X → ℝ)
+    (inside : tsupport χ ⊆ «D».domain) (g f : X → StrongDual ℝ S)
+    (support : tsupport g ⊆ tsupport χ)
+    (weighted : ∀ z : «D».domain, g z.val = (G.table pol).operator 0 (centerWindowIntensity χ t) z)
+    (old : ∀ z : «D».domain, f z.val = (G.table pol).operator 0 t z) :
+    g = fun x ↦ χ x • f x := by
+  funext x
+  by_cases hx : x ∈ «D».domain
+  · exact (weighted ⟨x,hx⟩).trans ((G.centerWindow_operator_zero pol t χ ⟨x,hx⟩).trans
+      (congrArg (χ x • ·) (old ⟨x,hx⟩).symm))
+  · have hχ : x ∉ tsupport χ := fun h ↦ hx (inside h)
+    have hg : x ∉ tsupport g := fun h ↦ hχ (support h)
+    have a : g x = 0 := (notMem_tsupport_iff_eventuallyEq.mp hg).eq_of_nhds
+    have b : χ x = 0 := (notMem_tsupport_iff_eventuallyEq.mp hχ).eq_of_nhds
+    rw [a,b,zero_smul]
+
+#print axioms centerWindow_supported_operator
+#print axioms centerWindow_supported_operator_zero
+
 /-- At positive width the multiplier is read at the true sampling
 center. This identity also holds for a center outside the active menu. -/
 theorem centerWindow_physicalAmplitude (a : I) (t : MeanIntensityField A) (χ : X → ℝ)
@@ -871,6 +927,59 @@ theorem centerHistoryPolynomial_at (degree : ℕ) (hist : ℕ → MeanIntensityF
   rw [Finset.sum_range (fun h ↦ d^h • ∑ l ∈ Finset.range (degree-h+1),
     d^l • (G.table pol).operator l (hist h) z)] at group
   exact group
+
+/-- Total-degree diagonal in the same order as the tensor placement
+identity, now on the entire chart model. -/
+theorem centerWindow_history_diagonal (degree : ℕ) (hist : ℕ → MeanIntensityField A)
+    (χ : X → ℝ) (inside : tsupport χ ⊆ «D».domain)
+    (rows : ℕ → ℕ → X → StrongDual ℝ S)
+    (support : ∀ j l, tsupport (rows j l) ⊆ tsupport χ)
+    (read : ∀ j l, ∀ z : «D».domain,
+      rows j l z.val = (G.table pol).operator l (centerWindowIntensity χ (hist j)) z)
+    (d : ℝ) :
+    G.centerHistoryPolynomial pol degree (fun j ↦ centerWindowIntensity χ (hist j.val)) d =
+      fun x ↦ ∑ q ∈ Finset.range (degree+1), d^q •
+        ∑ l : Fin (q+1), rows (q-l.val) l.val x := by
+  funext x
+  by_cases hx : x ∈ «D».domain
+  · let z : «D».domain := ⟨x,hx⟩
+    refine (G.centerHistoryPolynomial_at pol degree
+      (fun j ↦ centerWindowIntensity χ (hist j)) d z).trans ?_
+    apply Finset.sum_congr rfl
+    intro q _
+    apply congrArg (d^q • ·)
+    apply Finset.sum_congr rfl
+    intro l _
+    exact (read (q-l.val) l.val z).symm
+  · have dead (j l : ℕ) : rows j l x = 0 := by
+      have off : x ∉ tsupport (rows j l) := fun h ↦ hx (inside (support j l h))
+      exact (notMem_tsupport_iff_eventuallyEq.mp off).eq_of_nhds
+    simp [centerHistoryPolynomial,hx,dead]
+
+#print axioms centerWindow_history_diagonal
+
+/-- The global center polynomial splits into the current leading row
+and the lower stages in exactly the order of the triangular recursion.
+The identity also holds outside the chart, so it can be differentiated
+without making a choice of continuation near the boundary. -/
+theorem centerWindow_history_split (degree : ℕ) (hist : ℕ → MeanIntensityField A)
+    (χ : X → ℝ) (inside : tsupport χ ⊆ «D».domain)
+    (rows : ℕ → ℕ → X → StrongDual ℝ S)
+    (support : ∀ j l, tsupport (rows j l) ⊆ tsupport χ)
+    (read : ∀ j l, ∀ z : «D».domain,
+      rows j l z.val = (G.table pol).operator l (centerWindowIntensity χ (hist j)) z)
+    (d : ℝ) :
+    G.centerHistoryPolynomial pol degree (fun j ↦ centerWindowIntensity χ (hist j.val)) d =
+      fun x ↦ ∑ q ∈ Finset.range (degree+1), d^q •
+        (rows q 0 x + ∑ l : Fin q, rows (q-(l.val+1)) (l.val+1) x) := by
+  rw [G.centerWindow_history_diagonal pol degree hist χ inside rows support read d]
+  funext x
+  apply Finset.sum_congr rfl
+  intro q _
+  rw [Fin.sum_univ_succ]
+  simp only [Fin.val_zero, Nat.sub_zero, Fin.val_succ]
+
+#print axioms centerWindow_history_split
 
 /-- One cutoff scale and one compact center neighborhood work for every
 derivative order of the sum. Neither the signed inputs nor their products
