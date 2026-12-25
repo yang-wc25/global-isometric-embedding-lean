@@ -321,7 +321,7 @@ private lemma build_cell_room_and_conditioning_pack
 
 set_option diagnostics true in
 set_option diagnostics.threshold 200 in
-set_option maxHeartbeats 1200000 in
+set_option maxHeartbeats 4500000 in
 private theorem slotConditioning_of_halfRadius_book
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -502,20 +502,33 @@ private theorem slotConditioning_of_halfRadius_book
   have hdom := hbox.2.1
   have hprice := hbox.2.2
   have hyc : y ∈ Metric.ball y (paid.radius j_p) := Metric.mem_ball_self hrad
+  let freqFn : E n × NativeMarkSource 96 cell.d → StrongDual ℝ (E n) :=
+    fun p => src.chart (1, cell.angle (frozen_mean_point (N := R.normal) cell stem p))
   trace "SCT_STEP_2_before_Gang"
-  let G_ang := frozen_purchased_angular_field (N := R.normal) (hy := hdom hyc)
-    (metric := met) (basis := eb) (source := src) (cell := cell) (stem := stem)
-    (opened := op_g) (smooth := sm_g) (works := (hprice y hyc).1)
-    (registeredStressCoordinateMetric_positive n)
+  have hcenter_dom := hdom hyc
+  have hcenter_works := (hprice y hyc).1
+  let G_ang : NativeAngularField R.normal eb (fderiv ℝ R.normal.row) freqFn (y, offset y) :=
+    frozen_purchased_angular_field (N := R.normal) (hy := hcenter_dom)
+      (metric := met) (basis := eb) (source := src) (cell := cell) (stem := stem)
+      (opened := op_g) (smooth := sm_g) (works := hcenter_works)
+      (registeredStressCoordinateMetric_positive n)
+  trace "SCT_STEP_2a_Gang_done"
   have hoffsetSmooth : ContDiffOn ℝ ∞ offset P_old.window := by
     intro z hz
-    exact ((hprice z (hinto hz)).1.2.1.comp z
-      ((frozen_mean_jet_smooth R.normal stem).contDiffAt (R.normal.openDomain.mem_nhds (hdom (hinto hz))))).contDiffWithinAt
+    have hz_box := hinto hz
+    have hjet : ContDiffAt ℝ ∞ jet z :=
+      (frozen_mean_jet_smooth R.normal stem).contDiffAt
+        (R.normal.openDomain.mem_nhds (hdom hz_box))
+    have hsection := (hprice z hz_box).1.2.1
+    exact (hsection.comp z hjet).contDiffWithinAt
+  trace "SCT_STEP_2b_offset_done"
   have hinside_cell : ∀ z ∈ P_old.window, ∀ t : bodies fz.haarSheet cell.d,
       (z, offset z + P_old.samplingRadius • t.val) ∈ G_ang.guard := by
     intro z hz t
-    have hfiber := (hprice z (hinto hz)).1.2.2.2.2.2.2.2.2.2.2.2.2.2
-    exact ⟨hdom (hinto hz), (hfiber P_old.samplingRadius P_old.radius_pos hscale_paid).1 t.property⟩
+    have hz_box := hinto hz
+    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, fiber⟩ := (hprice z hz_box).1
+    have hmember := (fiber P_old.samplingRadius P_old.radius_pos hscale_paid).1 t.property
+    exact ⟨hdom hz_box, hmember⟩
   trace "SCT_STEP_3_before_hpaid_at"
   have hpaid_at := fz.haar_gaussian_field_with_pair_at_scale (registry := book) (N := R.normal)
     (registeredStressCoordinateMetric_positive n) R.tensor_eq
@@ -525,8 +538,6 @@ private theorem slotConditioning_of_halfRadius_book
   trace "SCT_STEP_4_before_hrealizes"
   let mark_cell : E n → bodies fz.haarSheet cell.d → MeanAngularMark n :=
     fz.haarMarkAtScale (registry := book) (N := R.normal) P_old.samplingRadius
-  let freqFn : E n × NativeMarkSource 96 cell.d → StrongDual ℝ (E n) :=
-    fun p => src.chart (1, cell.angle (frozen_mean_point (N := R.normal) cell stem p))
   have hrealizes_cell : ∀ z ∈ P_old.window, ∀ t : bodies fz.haarSheet cell.d,
       let p := (z, offset z + P_old.samplingRadius • t.val)
       mark_cell z t = R.normal.complexColumnMark z (freqFn p) (G_ang.right p 0) (G_ang.right p 1)
