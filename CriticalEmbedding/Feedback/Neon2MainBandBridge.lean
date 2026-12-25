@@ -4,6 +4,7 @@ import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2MainBandCarrierDispatch
 import CriticalEmbedding.Feedback.Neon2MainBandBridgeHelpers
 import CriticalEmbedding.Feedback.Neon2MainBandBridgeOcc
+import CriticalEmbedding.Feedback.Neon2MainBandBridgePhase
 
 /-!
 # Two-Band Carrier, Key-Support & Single-Band Transport Adapter (`Neon2MainBandBridge`)
@@ -40,9 +41,9 @@ set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
-set_option maxHeartbeats 2400000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -75,6 +76,7 @@ open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportSolver
 open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2MainForwardWave
+open CriticalEmbedding.Feedback.Neon2MainRoomHomotopy
 open CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
 open CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
@@ -89,6 +91,40 @@ local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev bbDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+attribute [local instance 2300] bbDualSeminorm
+
+private abbrev bbFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bbFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] bbFormNorm bbFormSeminorm
+
+private abbrev bbFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2300] bbFormSpace
+
+private abbrev bbReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+private abbrev bbMeanReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (StrongDual ℝ S →L[ℝ] ChartForm V) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := StrongDual ℝ S) (F := ChartForm V)
+
+attribute [local instance 2300] bbReaderNorm bbMeanReaderNorm
+
+attribute [local irreducible] Fintype.equivFin primaryCutoffBody physicalLatticeSite
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
 
@@ -162,23 +198,21 @@ theorem run_band_transport_with_elected_rules
     (partSq : ↥E₀.labels → M → ℝ) (guard : ↥E₀.labels → X → ℝ)
     (B_p B_g : ℝ) (hBp0 : 0 ≤ B_p) (hBg0 : 0 ≤ B_g)
     (hPartSpec :
-      let O (i : ↥E₀.labels) : Set X := ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))
-      let Q_cut (i : ↥E₀.labels) : Set X := closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ))
       (∀ x : M, ∑ i : ↥E₀.labels, partSq i x = 1) ∧
-      (∀ i x, 0 ≤ partSq i x ∧ partSq i x ≤ 1) ∧
-      (∀ i, ContDiffOn ℝ ∞ (fun x => partSq i ((site.chart (own i.val)).symm x)) (O i)) ∧
-      (∀ i, ∀ x ∈ O i, partSq i ((site.chart (own i.val)).symm x) ≠ 0 → guard i x = 1) ∧
-      (∀ i (y : M), y ∉ (site.chart (own i.val)).symm '' tsupport (guard i) → partSq i y = 0) ∧
-      (∀ i, WeightedJetBound (J_neu + K + 1) w (O i) (fun x => partSq i ((site.chart (own i.val)).symm x)) B_p) ∧
-      (∀ i, ContDiff ℝ ∞ (guard i)) ∧
-      (∀ i, tsupport (guard i) ⊆ O i) ∧
-      (∀ i, tsupport (guard i) ⊆ closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
-      (∀ i, closure ((site.chart (own i.val)).symm '' tsupport (guard i)) ⊆ site.window (own i.val)) ∧
-      (∀ i, WeightedJetBound (J_neu + K + 1) w (O i) (guard i) B_g) ∧
-      (∀ i, closure ((site.chart (own i.val)).symm '' Q_cut i) ⊆ site.window (own i.val)) ∧
+      (∀ (i : ↥E₀.labels) x, 0 ≤ partSq i x ∧ partSq i x ≤ 1) ∧
+      (∀ (i : ↥E₀.labels), ContDiffOn ℝ ∞ (fun x => partSq i ((site.chart (own i.val)).symm x)) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) ∧
+      (∀ (i : ↥E₀.labels), ∀ x ∈ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)), partSq i ((site.chart (own i.val)).symm x) ≠ 0 → guard i x = 1) ∧
+      (∀ (i : ↥E₀.labels) (y : M), y ∉ (site.chart (own i.val)).symm '' tsupport (guard i) → partSq i y = 0) ∧
+      (∀ (i : ↥E₀.labels), WeightedJetBound (J_neu + K + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (fun x => partSq i ((site.chart (own i.val)).symm x)) B_p) ∧
+      (∀ (i : ↥E₀.labels), ContDiff ℝ ∞ (guard i)) ∧
+      (∀ (i : ↥E₀.labels), tsupport (guard i) ⊆ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
+      (∀ (i : ↥E₀.labels), tsupport (guard i) ⊆ closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
+      (∀ (i : ↥E₀.labels), closure ((site.chart (own i.val)).symm '' tsupport (guard i)) ⊆ site.window (own i.val)) ∧
+      (∀ (i : ↥E₀.labels), WeightedJetBound (J_neu + K + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) B_g) ∧
+      (∀ (i : ↥E₀.labels), closure ((site.chart (own i.val)).symm '' closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ))) ⊆ site.window (own i.val)) ∧
       (∀ x : M,
         (Finset.univ.filter (fun i : ↥E₀.labels =>
-          x ∈ closure ((site.chart (own i.val)).symm '' (Q_cut i ∪ tsupport (guard i))))).card ≤
+          x ∈ closure ((site.chart (own i.val)).symm '' (closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ)) ∪ tsupport (guard i))))).card ≤
           physicalMaterialOverlap (n := n) M L) ∧
       (∀ x : M,
         (Finset.univ.filter (fun i : ↥E₀.labels =>
@@ -234,21 +268,16 @@ theorem run_band_transport_with_elected_rules
       C_scale * C_wt + 2 * C_S * (B_demand + C_R * θ_eff * (C_scale * C_wt)) ≤ B_σ_cap)
     -- Pre-computed room pack, quadrature, profile & mean prices
     (hRoomPack :
-      let D₀ := 3 * S_ord; let cap := n * (D₀ + 1); let Uidx := Fin (S_ord + 1) × Fin 3
-      let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-      let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-        (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       let θ_tr : ℝ := ((d : ℝ) / (w : ℝ)) * (1 + gap⁻¹)
       let Q_quad := max (P_quad + 1 + J_obs) (J_obs + N_quad + n + 1)
       ∀ i : ↥E₀.labels,
         let μ := samplingProbability (radialMomentHaar (arity i))
         let a_ang := (radialMomentCoordEquiv (arity i)).symm (t₀ i)
-        let K_ang := contractedAngularBody (radialMomentCoordinate (arity i)) a_ang ρ_sub
         let key : ↥(radialMomentBody (arity i)) → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) := fun θ => a_ang + ρ_sub • angularVector (radialMomentCoordinate (arity i)) θ
         let m₀ : Fin n → ℤ := fun j => ⌊-((R i.val).center j / (r_step : ℝ))⌋
         let c₀ : X := physicalLatticeSite (r_step : ℝ) m₀
         ∃ (raw_sub : X → RoomCfg (StrongDual ℝ (StressCoordinateModel n)) (R i.val).packet.count n)
-          (q_path : Fin (R i.val).packet.count → ℝ → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) → X → MarkParam Slot n),
+          (q_path : Fin (R i.val).packet.count → ℝ → (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) → X → MarkParam (roomSourceSlot n S_ord Q_ord) n),
           ContDiffOn ℝ ∞ raw_sub (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
           (∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))), ‖raw_sub z‖ ≤ max (M₀_raw / m_mass + 1) M₀_raw) ∧
           (∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))), ∀ u : X, ‖u‖ = 1 → ∃ j : Fin (R i.val).packet.count, γ_cone / (4 * M_mass) ≤ inner ℝ (roomVec (raw_sub z) j) u) ∧
@@ -257,23 +286,23 @@ theorem run_band_transport_with_elected_rules
             ∀ q' ∈ ((R i.val).normal.row z).ker, w' q' = 0) ∧
           (∀ a, ContDiff ℝ ∞ (fun p : (ℝ × (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))))) × X => q_path a p.1.1 p.1.2 p.2)) ∧
           (∀ a, ∀ s ∈ Icc (0 : ℝ) 1, ∀ p : (EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))), ∀ z : X,
-            q_path a s p z ∈ U.parameters ∧
+            q_path a s p z ∈ (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters ∧
             (markParamToPolynomialMark (q_path a s p z)).width = s * (d : ℝ) ∧
             (markParamToPolynomialMark (q_path a s p z)).weight = 1) ∧
           (∀ a, ∀ (σ_s : X → ℝ), ContDiffOn ℝ ∞ σ_s (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) → WeightedJetBound Q_quad w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) σ_s B_σ_cap →
-            ∀ p ∈ K_ang, ∀ u : X, c₀ + (w : ℝ) • u ∈ tsupport (guard i) → ∀ y : X, ∀ q' ≤ Q_quad,
+            ∀ p ∈ contractedAngularBody (radialMomentCoordinate (arity i)) a_ang ρ_sub, ∀ u : X, c₀ + (w : ℝ) • u ∈ tsupport (guard i) → ∀ y : X, ∀ q' ≤ Q_quad,
               let F_unit : (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) × X) × X) → ChartForm X := fun trip =>
                 guardedSqExt (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) σ_s (c₀ + (w : ℝ) • trip.1.2) •
-                  cutSlotChartForm (U.mark (q_path a 1 trip.1.1 (c₀ + (w : ℝ) • trip.1.2)))
-                    χ frozenCoordinate (nativeSlotPowers (J := Uidx) cap Q_ord) (site.amplitude ^ ν) trip.2
+                  cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 trip.1.1 (c₀ + (w : ℝ) • trip.1.2)))
+                    χ frozenCoordinate (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (site.amplitude ^ ν) trip.2
               ‖iteratedFDeriv ℝ q' F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) ∧
           (∀ (obs cut : Pos), (obs : ℝ) ≤ (d : ℝ) ^ 2 → (cut : ℝ) ≤ 1 →
             (cut : ℝ) ^ N_cut ≤ ((d : ℝ) / (w : ℝ)) ^ S_ord →
-            ∀ a : Fin (R i.val).packet.count, ∀ p ∈ K_ang, ∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))),
+            ∀ a : Fin (R i.val).packet.count, ∀ p ∈ contractedAngularBody (radialMomentCoordinate (arity i)) a_ang ρ_sub, ∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))),
             closedBall z ((d : ℝ) / (cut : ℝ) * R_pad) ⊆ ball (R i.val).center (8 * (w : ℝ)) →
             ∀ target : primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ (site.chart (own i.val)).target,
             ∀ window : (site.chart (own i.val)).symm '' primaryCutoffBody (fun y => χ ((cut : ℝ) • y)) z d ⊆ site.window (own i.val),
-            let B := U.material site (own i.val) (q_path a 1 p z) z d cut target window
+            let B := (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site (own i.val) (q_path a 1 p z) z d cut target window
             let buffer_eff : Pos := ⟨(w : ℝ) / (1 + gap⁻¹), div_pos w.property (add_pos zero_lt_one (inv_pos.mpr hgap))⟩
             ∃ B_outer : FixedGaussianMaterial site,
               B_outer.source = own i.val ∧ B_outer.center = z ∧ B_outer.width = d ∧
@@ -290,8 +319,8 @@ theorem run_band_transport_with_elected_rules
                   (fun w' => GaussianPrimary.envelope w' • B_outer.imagShape w' - GaussianPrimary.envelope w' • B.imagShape w')
                   (C_env N P_mom * (C_hist * (1 + gap⁻¹) ^ S_ord) * ((d : ℝ) / (w : ℝ)) ^ (Q_ord + 1) / (1 + ‖y‖) ^ P_mom))) ∧
           (let F_sheet : Fin (R i.val).packet.count → (((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i))))) × X) × X) → ChartForm X := fun a trip =>
-              cutSlotChartForm (U.mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
-                (nativeSlotPowers (J := Uidx) cap Q_ord) (site.amplitude ^ ν) trip.2
+              cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 trip.1.1 trip.1.2)) χ frozenCoordinate
+                (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (site.amplitude ^ ν) trip.2
             let Φ_cut_chart : (Fin (R i.val).packet.count → X → ℝ) → X → ChartForm X := fun s_i x =>
               ∑ a : Fin (R i.val).packet.count, angularSiteContinuum μ key (guardedSqExt (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) (s_i a)) (F_sheet a) (d : ℝ) x
             let Φ₀_chart : (Fin (R i.val).packet.count → X → ℝ) → X → ChartForm X := fun s_i x =>
@@ -310,17 +339,13 @@ theorem run_band_transport_with_elected_rules
                   C_tr * ((d : ℝ) / (w : ℝ) + θ_tr + site.amplitude ^ ((k_tail : ℝ) * ν)) * B_s))) ∧
           (∀ (a : Fin (R i.val).packet.count) (θ t_sub : radialMomentBody (arity i)),
             t_sub.val = t₀ i + ρ_sub • θ.val → ∀ z ∈ (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))),
-            (U.mark (q_path a 1 (key θ) z)).frequency =
+            ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_path a 1 (key θ) z)).frequency =
               ((R i.val).packet.original a).frequency
                 (z, ((R i.val).packet.original a).offset z +
                   (R i.val).packet.samplingRadius •
                     ((R i.val).packet.key a (radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity
                       (arity i) (hShape i) t_sub)).val)))
     (hQuadSpec :
-      let D₀ := 3 * S_ord; let cap := n * (D₀ + 1); let Uidx := Fin (S_ord + 1) × Fin 3
-      let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-      let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-        (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
       ∀ (i : ↥E₀.labels),
         let μ := samplingProbability (radialMomentHaar (arity i))
         let coords := radialMomentCoordinate (arity i)
@@ -330,15 +355,15 @@ theorem run_band_transport_with_elected_rules
           (∀ a, ∀ x ∈ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)), (1 / 2 : ℝ) ≤ σ_tot a x) →
           (∀ a, ∀ x ∈ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)), amp a x ^ 2 = guard i x ^ 2 * σ_tot a x) →
           (∀ a x, guard i x = 0 → amp a x = 0) →
-        ∀ (q_ang : Fin (R i.val).packet.count → EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) → X → MarkParam Slot n),
+        ∀ (q_ang : Fin (R i.val).packet.count → EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) → X → MarkParam (roomSourceSlot n S_ord Q_ord) n),
           (∀ a, ContDiff ℝ ∞ (fun p : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) × X => q_ang a p.1 p.2)) →
           (∀ a p z, (markParamToPolynomialMark (q_ang a p z)).width = (d : ℝ) ∧
             (markParamToPolynomialMark (q_ang a p z)).weight = 1) →
           let ρ_cut : Pos := ⟨site.amplitude ^ ν, Real.rpow_pos_of_pos site.positive ν⟩
           let F_sheet : Fin (R i.val).packet.count → ((EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) × X) × X) →
               ChartForm X := fun a trip =>
-            cutSlotChartForm (U.mark (q_ang a trip.1.1 trip.1.2)) χ frozenCoordinate
-              (nativeSlotPowers (J := Uidx) cap Q_ord) (ρ_cut : ℝ) trip.2
+            cutSlotChartForm ((roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).mark (q_ang a trip.1.1 trip.1.2)) χ frozenCoordinate
+              (nativeSlotPowers (J := roomSourceUidx S_ord) (roomSourceCap n S_ord) Q_ord) (ρ_cut : ℝ) trip.2
           (∀ a, ∀ p ∈ contractedAngularBody coords a_ang ρ_sub, ∀ u : X,
             let m₀ : Fin n → ℤ := fun j => ⌊-((R i.val).center j / (r_step : ℝ))⌋
             let c₀ : X := physicalLatticeSite (r_step : ℝ) m₀
@@ -349,29 +374,47 @@ theorem run_band_transport_with_elected_rules
               guardedSqExt (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) (σ_tot a) (c₀ + (w : ℝ) • trip.1.2) •
                 F_sheet a ((trip.1.1, c₀ + (w : ℝ) • trip.1.2), trip.2)
             ‖iteratedFDeriv ℝ q' F_unit ((p, u), y)‖ ≤ M_room * Real.exp (-(c_pd / 2) * ‖y‖ ^ 2)) →
-          let sites := physicalLatticeSites (tsupport (guard i))
-            ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
-              (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step
           ∀ (L_at : ℕ)
-            (R_m : ∀ (_a : Fin (R i.val).packet.count) (_m : ↥sites), PositiveMomentRule μ
-              (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) P_quad) coords) L_at)
+            (R_m : ∀ (_a : Fin (R i.val).packet.count)
+              (_m : ↥(physicalLatticeSites (tsupport (guard i))
+                ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
+                  (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step)),
+              PositiveMomentRule μ
+                (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) P_quad) coords) L_at)
             (_R_def : PositiveMomentRule μ
               (polynomialMoments (polynomialMomentExponent (σ := Fin (Module.finrank ℝ (radialMomentAmbient (arity i)))) P_quad) coords) L_at)
-            (fit : ∀ (a : Fin (R i.val).packet.count) (m : ↥sites) (l : Fin L_at),
+            (fit : ∀ (a : Fin (R i.val).packet.count)
+              (m : ↥(physicalLatticeSites (tsupport (guard i))
+                ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
+                  (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step)) (l : Fin L_at),
               primaryCutoffBody (fun y => χ ((ρ_cut : ℝ) • y)) (physicalLatticeSite (r_step : ℝ) m.val) d ⊆
                 (site.chart (own i.val)).target)
-            (win : ∀ (a : Fin (R i.val).packet.count) (m : ↥sites) (l : Fin L_at),
+            (win : ∀ (a : Fin (R i.val).packet.count)
+              (m : ↥(physicalLatticeSites (tsupport (guard i))
+                ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
+                  (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step)) (l : Fin L_at),
               (site.chart (own i.val)).symm '' primaryCutoffBody (fun y => χ ((ρ_cut : ℝ) • y))
                 (physicalLatticeSite (r_step : ℝ) m.val) d ⊆ site.window (own i.val)),
             let key := fun θ => a_ang + ρ_sub • angularVector coords θ
-            let B_mat := fun (a : Fin (R i.val).packet.count) (m : ↥sites) (l : Fin L_at) =>
-              U.material site (own i.val) (q_ang a (key ((R_m a m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
+            let B_mat := fun (a : Fin (R i.val).packet.count)
+              (m : ↥(physicalLatticeSites (tsupport (guard i))
+                ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
+                  (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step)) (l : Fin L_at) =>
+              (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site (own i.val)
+                (q_ang a (key ((R_m a m).node l)) (physicalLatticeSite (r_step : ℝ) m.val))
                 (physicalLatticeSite (r_step : ℝ) m.val) d ρ_cut (fit a m l) (win a m l)
-            let mag := fun (a : Fin (R i.val).packet.count) (m : ↥sites) (l : Fin L_at) =>
+            let mag := fun (a : Fin (R i.val).packet.count)
+              (m : ↥(physicalLatticeSites (tsupport (guard i))
+                ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
+                  (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step)) (l : Fin L_at) =>
               Real.sqrt (((r_step : ℝ) / (d : ℝ)) ^ n * (R_m a m).weight l) *
                 amp a (physicalLatticeSite (r_step : ℝ) m.val)
             let H_room : TensorSection (I := 𝓘(ℝ, X)) (M := M) :=
-              ∑ a : Fin (R i.val).packet.count, ∑ m : ↥sites, ∑ l : Fin L_at, scaledGaussianHermitianTensor (B_mat a m l) (mag a m l)
+              ∑ a : Fin (R i.val).packet.count,
+                ∑ m : ↥(physicalLatticeSites (tsupport (guard i))
+                  ((isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
+                    (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)) r_step),
+                  ∑ l : Fin L_at, scaledGaussianHermitianTensor (B_mat a m l) (mag a m l)
             let Φ_cut_room : X → ChartForm X := fun x =>
               ∑ a : Fin (R i.val).packet.count, angularSiteContinuum μ key
                 (guardedSqExt (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) (σ_tot a)) (F_sheet a) (d : ℝ) x
@@ -380,13 +423,10 @@ theorem run_band_transport_with_elected_rules
               (fun x => Φ_cut_room x - chartTensorField (site.chart (own i.val)) H_room x)
               (((R i.val).packet.count : ℝ) * (A_quad * M_room * ρ_sub ^ (P_quad + 1) + E_quad * M_room * ((r_step : ℝ) / (d : ℝ)) ^ N_quad)))
     (hProfB :
-      let D₀ := 3 * S_ord; let cap := n * (D₀ + 1); let Uidx := Fin (S_ord + 1) × Fin 3
-      let Slot := Fin (Fintype.card (NativeFrozenSlot Uidx n cap Q_ord))
-      let U := univGrowingMenu Slot n χ compactχ smoothχ frozenCoordinate (fun _ => 0)
-        (nativeSlotPowers (J := Uidx) cap Q_ord) 1 1 M_ξ ((n : ℝ) * M_H_mat) c_pd ((n : ℝ) * M_H_mat) M_c_box hc
-      ∀ (s : L) (m : MarkParam Slot n), m ∈ U.parameters →
+      ∀ (s : L) (m : MarkParam (roomSourceSlot n S_ord Q_ord) n),
+        m ∈ (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).parameters →
         ∀ (center : X) (ρ_cut : Pos), (ρ_cut : ℝ) ≤ 1 → ∀ target window,
-        let B := U.material site s m center d ρ_cut target window
+        let B := (roomSourceMenu S_ord Q_ord ((n : ℝ) * M_H_mat) c_pd M_ξ M_c_box hc χ compactχ smoothχ).material site s m center d ρ_cut target window
         ForcingJet (max (J_obs + 1) (m_prim + 3)) oneWidth univ univ (fun y => GaussianPrimary.envelope y • B.realShape y) P_prof_B ∧
         ForcingJet (max (J_obs + 1) (m_prim + 3)) oneWidth univ univ (fun y => GaussianPrimary.envelope y • B.imagShape y) P_prof_B ∧
         ∀ (N_att P_mom : ℕ) (y : X),
@@ -456,12 +496,14 @@ theorem run_band_transport_with_elected_rules
         Fin 1 × Fin slots)) → FixedGaussianMaterial site)
     (keyOwner : Reg → L) (keyCenter : Reg → X) (keyScale : Reg → Pos)
     (hSrcMatch :
-      let lay := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots
       let index := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R i r_step)).symm
-      let roomOf := fun u : Fin (Fintype.card lay) => ((Fintype.equivFin lay).symm u).1.1
-      let pickOf := fun u : Fin (Fintype.card lay) => index (roomOf u) ((Fintype.equivFin lay).symm u).1.2
-      let slotOf := fun u : Fin (Fintype.card lay) => ((Fintype.equivFin lay).symm u).2.2
-      ∀ u : Fin (Fintype.card lay),
+      let roomOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
+        ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).1.1
+      let pickOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
+        index (roomOf u) ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).1.2
+      let slotOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
+        ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).2.2
+      ∀ u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)),
         (src u).source = own (roomOf u).val ∧
         (src u).center = physicalLatticeSite (r_step : ℝ) (pickOf u).2.val ∧
         (src u).frequency =
@@ -543,14 +585,12 @@ theorem run_band_transport_with_elected_rules
     let loss_cov : ℝ≥0 := ((n : ℝ≥0) * 2) * ⟨par.β, par.beta_pos.le⟩
     let M_mag : ℝ := (2 : ℝ) ^ (J_neu + 1) * B_g * C_sqrt
     let C_att_tot (N_att P_mom : ℕ) : ℝ := C_att_B N_att P_mom + C_env (N_att + 1) P_mom
-    let lay := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots
-    let index := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R i r_step)).symm
-    let roomOf := fun u : Fin (Fintype.card lay) => ((Fintype.equivFin lay).symm u).1.1
-    let pickOf := fun u : Fin (Fintype.card lay) => index (roomOf u) ((Fintype.equivFin lay).symm u).1.2
+    let roomOf := fun u : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)) =>
+      ((Fintype.equivFin (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots)).symm u).1.1
     ∃ (W : Weight) (cover : MixedPrimaryCover live W)
       (md : MaterialGridMeanData (q := q) j_grid β_grid basis_grid ({ site with demand := T_dem }) phase wave r_stage m_grade
         rawRates rawCost W V_aux Z_aux 0)
-      (emb : Fin W.weight.count → Fin (Fintype.card lay)),
+      (emb : Fin W.weight.count → Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots))),
       Injective emb ∧
       W.weight.mean = 0 ∧
       (∀ u, ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, E (criticalDim n)) ∞ (W.weight.imagField u)) ∧
@@ -586,7 +626,8 @@ theorem run_band_transport_with_elected_rules
         ∀ (key : Reg) (b : L) (z : X), z ∈ site.obs b →
           LetterAttenuatedVelocityWindow live W b N_att P_mom d rate_target τ 0
             keyOwner keyCenter keyScale key C_att z) := by
-  intro live meanRate₀_hi countRate loss_cov M_mag C_att_tot lay index roomOf pickOf
+  intro live meanRate₀_hi countRate loss_cov M_mag C_att_tot roomOf
+  let lay := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i r_step))), Fin 1 × Fin slots
   have hgComp (i : ↥E₀.labels) : HasCompactSupport (guard i) :=
     (isCompact_closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))).of_isClosed_subset
       (isClosed_tsupport _) (hPartSpec.2.2.2.2.2.2.2.2.1 i)
@@ -647,22 +688,16 @@ theorem run_band_transport_with_elected_rules
           (GaussianPrimary.phase ξ_exp pos) Ω := by
     intro idx pos ξ_exp body
     have hM := hSrcAt idx
-    have hSrcEq : (src (embIdx idx)).source = own i.val := hM.1
-    have hCtrEq : (src (embIdx idx)).center = pos := hM.2.1
-    have hFreqEq : (src (embIdx idx)).frequency = ξ_exp := hM.2.2.1
-    refine ⟨hM.2.2.2.1, hM.2.2.2.2.1, hM.2.2.2.2.2.1, hM.2.2.2.2.2.2.1, ?_⟩
-    have hBtgt := (hGeom idx).2.2.1
-    have hBwin := (hGeom idx).2.2.2
-    have hRimEx :=
-      rimAffineOfMat_eqOn_open_of_window rim (src (embIdx idx)) (B := body)
-        (by rw [hSrcEq]; exact hBtgt) (by rw [hSrcEq]; exact hBwin)
-    refine Exists.elim hRimEx fun Ω hRimSp => ?_
-    refine ⟨Ω, hRimSp.1, hRimSp.2.1, by rw [← hSrcEq]; exact hRimSp.2.2.1, ?_⟩
-    rw [hM.2.2.2.2.2.2.2]
-    intro z hz
-    have h1 := hRimSp.2.2.2 hz
-    rw [hSrcEq, hFreqEq, hCtrEq] at h1
-    exact h1
+    have hGeomRead := hGeom idx
+    exact bandBridge_registered_phase_and_wave
+      (site := site) rim (src (embIdx idx)) (o := own i.val)
+      (z₀ := pos) (ξ := ξ_exp) (d := d) (B := body)
+      (keyOwner := keyOwner (keyOf idx)) (keyCenter := keyCenter (keyOf idx))
+      (keyScale := keyScale (keyOf idx)) (keyWave := wave (keyOf idx))
+      (phase := phase (keyOf idx))
+      hM.1 hM.2.1 hM.2.2.1 hM.2.2.2.1 hM.2.2.2.2.1
+      hM.2.2.2.2.2.1 hM.2.2.2.2.2.2.1 hM.2.2.2.2.2.2.2
+      hGeomRead.2.2.1 hGeomRead.2.2.2
   have hOcc (b : L) (z : X) (_hz : z ∈ site.obs b) :=
     bandBridge_occ (j₀ := j₀) (site := site) (R := R) (E₀ := E₀) (arity := arity) (hShape := hShape)
       (r_stage := r_stage) (sheetsCap := sheetsCap) (slots := slots) (P_quad := P_quad) (par := par)
@@ -671,7 +706,7 @@ theorem run_band_transport_with_elected_rules
       hSiteInGrid pack_all (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.2.1) b z
   have hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β := by
     rw [hStepEq, mul_div_cancel_left₀ _ d.property.ne']
-  have hExec :=
+  obtain ⟨W, cover, md, eW, hES⟩ :=
     execute_transport_band_on_partition (decL := decL) (q := q) j₀ j_grid β_grid basis_grid site phase wave
       r_stage m_grade par rawRates rawCost T_dem V_aux Z_aux R E₀ arity hShape sheetsCap hCntPos hCntLe
       w d r_step w_big ν hν hw1 hdw hrd hd1 hwwbig hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
@@ -690,10 +725,6 @@ theorem run_band_transport_with_elected_rules
       slots rule rule_def node_sub (fun i a m l => hNodePull ⟨i, toGrid i a m⟩ l)
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseWave countRate hOcc hStepRatio hRatio
       B_pos hBpos hBposLe B_mean_hi τ hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
-  refine Exists.elim hExec fun W hE1 =>
-    Exists.elim hE1 fun cover hE2 =>
-      Exists.elim hE2 fun md hE3 =>
-        Exists.elim hE3 fun eW hES => ?_
   let emb : Fin W.weight.count → Fin (Fintype.card lay) := fun u => embIdx (eW u)
   have hEmbInj : Injective emb := hEmbIdxInj.comp eW.injective
   have hMetaPack :=
@@ -708,9 +739,19 @@ theorem run_band_transport_with_elected_rules
       (fun idx => ⟨(hSrcAt idx).2.1, (hSrcAt idx).2.2.2.1, (hSrcAt idx).2.2.2.2.1⟩)
       (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.1)
       (fun idx => ⟨(hGeom idx).2.2.1, (hGeom idx).2.2.2⟩) hCutReach
-  exact ⟨W, cover, md, emb, hEmbInj, hES.1, hES.2.1, hMetaPack.1, hES.2.2.2.1, hES.2.2.2.2.1,
-    hMetaPack.2, hES.2.2.2.2.2.1, hES.2.2.2.2.2.2.1, hES.2.2.2.2.2.2.2.1, hES.2.2.2.2.2.2.2.2.1,
-    hES.2.2.2.2.2.2.2.2.2⟩
+  refine Exists.intro W (Exists.intro cover (Exists.intro md (Exists.intro emb ?_)))
+  refine And.intro hEmbInj ?_
+  refine And.intro hES.1 ?_
+  refine And.intro hES.2.1 ?_
+  refine And.intro hMetaPack.1 ?_
+  refine And.intro hES.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.1 ?_
+  refine And.intro hMetaPack.2 ?_
+  refine And.intro hES.2.2.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.2.2.2.1 ?_
+  refine And.intro hES.2.2.2.2.2.2.2.2.1 ?_
+  exact hES.2.2.2.2.2.2.2.2.2
 
 end SingleBandAdapter
 
