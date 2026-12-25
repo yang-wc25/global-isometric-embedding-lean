@@ -1,5 +1,3 @@
-import CriticalEmbedding.Feedback.Neon2UnconditionalGaussianEntrance
-import CriticalEmbedding.Coefficients.NativeSmoothedShapeElection
 import CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance
 import CriticalEmbedding.Feedback.Neon2MainStageClosure
 import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
