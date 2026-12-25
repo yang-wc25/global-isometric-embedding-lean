@@ -338,6 +338,50 @@ theorem exists_early_primary_grid_prices {M «ι» J : Type*}
   apply primaryGridCountRate_pays _ (Fintype.card J) C (gridLoss + tailLoss) hh small hτ
   simpa only [NNReal.coe_add] using! count
 
+/-- Compare active atoms with the full dependent grid of rooms,
+sites and angular slots. Only the center must belong to its room grid.
+The body itself may cross the support of the center partition. -/
+theorem primary_active_card_of_grid_neighbors {M «ι» Room : Type*}
+    [TopologicalSpace M] [Fintype Room] {N slots : ℕ}
+    (chart : «ι» → OpenPartialHomeomorph M X) (source : Fin N → «ι»)
+    (body : Fin N → Set X) (owner : Room → «ι»)
+    (Grid : Room → Type*) [∀ i, Fintype (Grid i)]
+    (sheet : ∀ i, Grid i → ℕ) (index : ∀ i, Grid i → Fin n → ℤ)
+    (center : ∀ i, Grid i → X)
+    (room : Fin N → Room) (pick : ∀ a, Grid (room a))
+    (angle : Fin N → ℕ) (bound : ∀ a, angle a < slots)
+    (unique : Injective (fun a ↦ (room a, sheet (room a) (pick a),
+      angle a, index (room a) (pick a))))
+    (same : ∀ a, source a = owner (room a))
+    (target : ∀ a, body a ⊆ (chart (source a)).target)
+    (radius : ℝ) (halo : ∀ a, ∀ y ∈ body a, dist (center (room a) (pick a)) y ≤ radius)
+    (b : «ι») (z : X) :
+    let origin := fun i ↦ chart i ((chart b).symm z)
+    let labels := Σ i, Grid i × Fin slots
+    let neighbors : Finset labels := Finset.univ.filter (fun a ↦
+      dist (center a.1 a.2.1) (origin (owner a.1)) ≤ radius)
+    (activeIntegerPacketModes chart source body b z).card ≤ neighbors.card := by
+  classical
+  intro origin labels neighbors
+  let pack : Fin N → labels := fun a ↦ ⟨room a,pick a,⟨angle a,bound a⟩⟩
+  let unpack := fun a : labels ↦
+    (a.1, sheet a.1 a.2.1, a.2.2.val, index a.1 a.2.1)
+  have one : Injective pack := fun _ _ h ↦ unique (congrArg unpack h)
+  refine Finset.card_le_card_of_injOn pack ?_ one.injOn
+  intro a ha
+  obtain ⟨y,hy,eq⟩ := show (chart b).symm z ∈ (chart (source a)).symm '' body a from
+    (Finset.mem_filter.mp ha).2
+  have read : origin (owner (room a)) = y := by
+    change chart (owner (room a)) ((chart b).symm z) = y
+    rw [← same a, ← eq]
+    exact (chart (source a)).right_inv (target a hy)
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
+  change dist (center (room a) (pick a)) (origin (owner (room a))) ≤ radius
+  rw [read]
+  exact halo a y hy
+
+#print axioms primary_active_card_of_grid_neighbors
+
 section PhysicalCover
 
 variable {κ «ι» M : Type*} [DecidableEq κ] [TopologicalSpace M]
