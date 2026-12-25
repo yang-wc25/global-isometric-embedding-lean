@@ -30,7 +30,7 @@ theorem twoPartition_paid_joint_drift
         (rowRate + 4 * coeffRate + 1) * (halo / width) := by
     calc
       _ ≤ rowRate * (halo / width) + 4 * (coeffRate * (halo / width)) :=
-        add_le_add_right hMotion' _
+        add_le_add hMotion' le_rfl
       _ = (rowRate + 4 * coeffRate) * (halo / width) := by ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_right zero_le_one) hRatioNN
   let tol := min 1 (min (1 / determinantPrice) (fraction / determinantPrice))
@@ -40,7 +40,7 @@ theorem twoPartition_paid_joint_drift
     (min_le_right _ _).trans (min_le_right _ _)
   have hLimit : rowRate * motion + 4 * (coeffRate * (halo / width)) ≤ tol * reserve :=
     hCharge.trans hPaid
-  refine ⟨hLimit.trans (mul_le_one₀ hOne hReserve hReserveOne), ?_, ?_⟩
+  refine ⟨hLimit.trans ((mul_le_mul_of_nonneg_right hOne hReserve).trans (by rwa [one_mul])), ?_, ?_⟩
   · calc
       _ ≤ tol * reserve := hLimit
       _ ≤ (1 / determinantPrice) * reserve := mul_le_mul_of_nonneg_right hDet hReserve
