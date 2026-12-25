@@ -121,6 +121,7 @@ section GenericBandExecutor
 
 universe uM uL
 
+set_option maxHeartbeats 4000000 in
 /-- **Partition Room-Pack Builder (`band_room_pack_of_uniform_prices`)**:
 Applies `room_base_sourcePrices_and_shapeSource` + `room_subBall_transport_pack_of_trace` to EVERY
 room `i : ↥E₀.labels` of a reached Gaussian partition `E₀`, consuming all `cbk`/`bank`/`trace`/
@@ -1010,20 +1011,31 @@ theorem band_room_pack_of_uniform_prices
   obtain ⟨raw_sub, q_path, hP1, hP2, hP3, hP4, hP5, hP6, hP7, hP8, hP9, hP10, hP11⟩ := hPackEx
   have hGuardQ : WeightedJetBound Q_quad w O (guard i) B_g :=
     ⟨(hGuardSpec i).2.2.2.1, fun m hm x hx => (hGuardSpec i).2.2.2.2 m (by dsimp only [Q_quad] at hm; omega) x hx⟩
-  refine Exists.intro raw_sub (Exists.intro q_path ?_)
-  refine And.intro hP1 ?_
-  refine And.intro hP2 ?_
-  refine And.intro hP3 ?_
-  refine And.intro hP4 ?_
-  refine And.intro hP5 ?_
-  refine And.intro hP6 ?_
-  refine And.intro hP7 ?_
-  refine And.intro ?_ ?_
-  · exact fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
-      hP8 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq'
-  refine And.intro hP9 ?_
-  refine And.intro hP10 ?_
-  exact hP11
+  -- Keep the witness predicates in the expected type. Inferring the
+  -- right-hand conjunct from an applied `And.intro` issues conversion
+  -- requests against the entire unchanged telescope of subsequent rows.
+  refine ⟨raw_sub, ?_⟩
+  refine ⟨q_path, ?_⟩
+  constructor
+  · exact hP1
+  constructor
+  · exact hP2
+  constructor
+  · exact hP3
+  constructor
+  · exact hP4
+  constructor
+  · exact hP5
+  constructor
+  · exact hP6
+  constructor
+  · exact hP7
+  constructor
+  · intro a σ_s hσSm hσJet p hp u hu y q' hq'
+    exact hP8 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq'
+  constructor
+  · exact hP9
+  exact ⟨hP10, hP11⟩
 
 
 end GenericBandExecutor
