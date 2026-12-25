@@ -173,7 +173,13 @@ theorem band_room_pack_of_uniform_prices
       (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
           (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own xm)) j₀ g_i
           (originalCutoffBody atlas chart (own xm))) k => nativeSamplingUnitBall k)) a_scale xm)
-    (E₀ : ReachedGaussianPartition R)
+    (E₀ : ReachedGaussianPartition
+      (law := fun idx => nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+          (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k))))
+      (body := fun idx => nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+          (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k)) R)
     (trace : ∀ i : ↥E₀.labels, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R i.val) true)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
@@ -241,7 +247,7 @@ theorem band_room_pack_of_uniform_prices
     (hρPos : 0 < ρ_sub) (hρLe : ρ_sub ≤ c_sub_min / 2)
     (hgap : 0 < gap) (hgap1 : gap ≤ 1)
     (hSubBallRes : ∀ (i : ↥E₀.labels) (j_r : Fin (R i.val).packet.count),
-      ∀ z ∈ ball (R i.val).center (8 * (w : ℝ)), ∀ u ∈ radialMomentBody (arity i),
+      ∀ z ∈ ball (R i.val).center (8 * (w : ℝ)), ∀ (u) (hu : u ∈ radialMomentBody (arity i)),
       let hj : arity i j_r + 1 = (R i.val).packet.arity j_r := (congrFun (hShape i) j_r).symm
       let θ_u : nativeRadialBodies
           (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
