@@ -1,0 +1,30 @@
+$ lake build CriticalEmbedding.Feedback.Neon2TwoPartitionPaidJointDrift
+[exit=0 duration=16.84s]
+⚠ [827/827] Built CriticalEmbedding.Feedback.Neon2TwoPartitionPaidJointDrift (4.6s)
+warning: CriticalEmbedding/Feedback/Neon2TwoPartitionPaidJointDrift.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/Neon2TwoPartitionPaidJointDrift.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Feedback/Neon2TwoPartitionPaidJointDrift.lean:1:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+Build completed successfully (827 jobs).
+
+
+$ lake env lean /tmp/gh_axiom_query.lean
+[exit=0 duration=2.07s]
+CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration.twoPartition_paid_joint_drift : ∀
+  (motion rowRate coeffRate width halo reserve determinantPrice fraction : ℝ),
+  0 ≤ rowRate →
+    0 < width →
+      width ≤ 1 →
+        0 ≤ halo →
+          motion ≤ halo →
+            0 ≤ reserve →
+              reserve ≤ 1 →
+                (rowRate + 4 * coeffRate + 1) * (halo / width) ≤
+                    min 1 (min (1 / determinantPrice) (fraction / determinantPrice)) * reserve →
+                  rowRate * motion + 4 * (coeffRate * (halo / width)) ≤ 1 ∧
+                    rowRate * motion + 4 * (coeffRate * (halo / width)) ≤ reserve / determinantPrice ∧
+                      rowRate * motion + 4 * (coeffRate * (halo / width)) ≤ fraction * (reserve / determinantPrice)
+'CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration.twoPartition_paid_joint_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
