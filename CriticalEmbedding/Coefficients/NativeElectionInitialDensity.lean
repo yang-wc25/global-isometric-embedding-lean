@@ -15,6 +15,7 @@ set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
+set_option warn.classDefReducibility false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -405,11 +406,34 @@ theorem OriginalAllStageQuotedGaussianSamplingAt.quoted_quartic_windows
               (U:=collar) (names:=names) (rooms:=rooms) (schedule:=t) (pl:=pl)
               (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
               32 initial hp room positive L α axisPrice initialPrice fullOrder G upper lower stages column bill hist fees := by
-  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
-    cap₂,hcap₂,capOne,smoothColumns,program⟩:=
-    OriginalAllStageQuotedGaussianSamplingAt.initial_quartic_history (hh:=hh) (rawSmooth:=rawSmooth)
-      (seed:=seed) (core:=core) (copies:=copies) sample tolPos charts compact unitCutoff refSmooth refImm
-      regular ranged hsf hds hd outer layer firsts hn hz solved prices
+  have hIQH := OriginalAllStageQuotedGaussianSamplingAt.initial_quartic_history (hh:=hh) (rawSmooth:=rawSmooth)
+    (seed:=seed) (core:=core) (copies:=copies) sample tolPos charts compact unitCutoff refSmooth refImm
+    regular ranged hsf hds hd outer layer firsts hn hz solved prices
+  let book := hIQH.choose
+  let δ₁ := hIQH.choose_spec.choose
+  have hδ := hIQH.choose_spec.choose_spec.choose
+  have small := hIQH.choose_spec.choose_spec.choose_spec.choose
+  let bank := hIQH.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  have hB := hIQH.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+  have fit := hB.1
+  have cash := hB.2.1
+  let physical := hB.2.2.choose
+  have hphys := hB.2.2.choose_spec.1
+  let hG := hB.2.2.choose_spec.2
+  let γ := hG.choose
+  have hγ := hG.choose_spec.1
+  let hS := hG.choose_spec.2
+  let scalar := hS.choose
+  have hs := hS.choose_spec.1
+  let hGeo := hS.choose_spec.2
+  let geometry := hGeo.choose
+  have cover := hGeo.choose_spec.1
+  let hCap := hGeo.choose_spec.2
+  let cap₂ := hCap.choose
+  have hcap₂ := hCap.choose_spec.1
+  have capOne := hCap.choose_spec.2.1
+  have smoothColumns := hCap.choose_spec.2.2.1
+  have program := hCap.choose_spec.2.2.2
   have sampling:OriginalGaussianSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart)
       (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas)
       (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol:=
@@ -417,47 +441,140 @@ theorem OriginalAllStageQuotedGaussianSamplingAt.quoted_quartic_windows
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap₂,capOne,smoothColumns,?_⟩
   intro shapeOrder fullOrder
-  obtain ⟨L,α,roomCap,hL,hα,hroom,roomOne,roomSmooth,install⟩:=program shapeOrder
+  have hProg := program shapeOrder
+  let L := hProg.choose
+  let α := hProg.choose_spec.choose
+  let roomCap := hProg.choose_spec.choose_spec.choose
+  have hPs := hProg.choose_spec.choose_spec.choose_spec
+  have hL := hPs.1
+  have hα := hPs.2.1
+  have hroom := hPs.2.2.1
+  have roomOne := hPs.2.2.2.1
+  have roomSmooth := hPs.2.2.2.2.1
+  have install := hPs.2.2.2.2.2
   refine ⟨L,α,roomCap,hL,hα,hroom,roomOne,roomSmooth,?_⟩
   intro guard hg fits comparison velocity
-  obtain ⟨chosen,ordinary,source,grade,collar,rooms,charge,hcharge,quote,allStages,enter⟩:=
-    install guard hg fits comparison velocity
+  have hInst := install guard hg fits comparison velocity
+  let chosen := hInst.choose
+  have hCh := hInst.choose_spec
+  have ordinary := hCh.1
+  have source := hCh.2.1
+  have grade := hCh.2.2.1
+  let collar := hCh.2.2.2.choose
+  let rooms := hCh.2.2.2.choose_spec.choose
+  let hC := hCh.2.2.2.choose_spec.choose_spec
+  let charge := hC.choose
+  have hcharge := hC.choose_spec.1
+  let hQ := hC.choose_spec.2
+  let quote := hQ.choose
+  have allStages := hQ.choose_spec.1
+  have enter := hQ.choose_spec.2
   refine ⟨chosen,ordinary,source,grade,collar,rooms,charge,hcharge,quote,allStages,?_⟩
   intro J sheetFees
   have fullPositive:1≤fullOrder:=by
     exact (show 1≤physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 by omega).trans (le_max_right _ _)
-  obtain ⟨needed,neededOne,early,hEarly,terminal⟩:=
-    original_fixed_collar_curvature_purchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
-      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=collar) (names:=names) (rooms:=rooms)
-      j₀ basis₀ refSmooth refImm solved hd hsf hds fields.1 chart charts tol tolPos tol tolPos
-      fullOrder (max 1 (J+513)) fullPositive charge hcharge.le regular ranged outer layer
+  have hCurv := original_fixed_collar_curvature_purchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=collar) (names:=names) (rooms:=rooms)
+    j₀ basis₀ refSmooth refImm solved hd hsf hds fields.1 chart charts tol tolPos tol tolPos
+    fullOrder (max 1 (J+513)) fullPositive charge hcharge.le regular ranged outer layer
+  let needed := hCurv.choose
+  have neededOne := hCurv.choose_spec.1
+  let early := hCurv.choose_spec.2.choose
+  have hEarly := hCurv.choose_spec.2.choose_spec.1
+  have terminal := hCurv.choose_spec.2.choose_spec.2
   refine ⟨early,hEarly,?_⟩
   intro par pdeEntry
-  obtain ⟨Λ,hΛ,entry,hEntry,entryOne,bufferAt,fieldAt,mc,hmc,mcGeo,mcPDE,metric,respond⟩:=enter par early hEarly.le
+  have hEnt := enter par early hEarly.le
+  let Λ := hEnt.choose
+  have hΛ := hEnt.choose_spec.1
+  let hGE := hEnt.choose_spec.2
+  let entry := hGE.choose
+  have hEntry := hGE.choose_spec.1
+  have entryOne := hGE.choose_spec.2.1
+  have bufferAt := hGE.choose_spec.2.2.1
+  have fieldAt := hGE.choose_spec.2.2.2.1
+  let hMC := hGE.choose_spec.2.2.2.2
+  let mc := hMC.choose
+  have hmc := hMC.choose_spec.choose
+  have hMCs := hMC.choose_spec.choose_spec
+  have mcGeo := hMCs.1
+  have mcPDE := hMCs.2.1
+  have metric := hMCs.2.2.1
+  have respond := hMCs.2.2.2
   refine ⟨Λ,hΛ,entry,hEntry,entryOne,bufferAt,fieldAt,mc,hmc,mcGeo,mcPDE,metric,?_⟩
   intro request req initial hp G h₀
-  obtain ⟨num,minimum,hmin,historyAt⟩:=respond request req
+  have hResp := respond request req
+  have num := hResp.1
+  let minimum := hResp.2.choose
+  have hmin := hResp.2.choose_spec.1
+  have historyAt := hResp.2.choose_spec.2
   refine ⟨num,max minimum needed,hmin.trans (le_max_left _ _),?_⟩
   intro held hheld
   have oldMin:minimum≤held:=(le_max_left _ _).trans hheld
   have newMin:needed≤held:=(le_max_right _ _).trans hheld
-  obtain ⟨axis,haxis,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,fees,bill,hb,buy⟩:=
-    historyAt held oldMin
+  have hHist := historyAt held oldMin
+  let axis := hHist.choose
+  have haxis := hHist.choose_spec.1
+  let hIP := hHist.choose_spec.2
+  let initialPrice := hIP.choose
+  have hi := hIP.choose_spec.1
+  let upper := hIP.choose_spec.2.choose
+  let hLo := hIP.choose_spec.2.choose_spec
+  let lower := hLo.choose
+  have hl := hLo.choose_spec.1
+  let hSt := hLo.choose_spec.2
+  let stages := hSt.choose
+  have hst := hSt.choose_spec.1
+  let hCol := hSt.choose_spec.2
+  let column := hCol.choose
+  have hcol := hCol.choose_spec.1
+  let hFu := hCol.choose_spec.2
+  let fund := hFu.choose
+  have hfund := hFu.choose_spec.1
+  let hist := hFu.choose_spec.2.choose
+  let fees := hFu.choose_spec.2.choose_spec.choose
+  let hBl := hFu.choose_spec.2.choose_spec.choose_spec
+  let bill := hBl.choose
+  have hb := hBl.choose_spec.1
+  have buy := hBl.choose_spec.2
   have gradePaid:max 1 (J+513)+1≤G:=by
     have exactGrade:J+513+1≤G:=physical_first_curvature_grade (blocks:=chosen) ordinary shapeOrder
     omega
-  obtain ⟨H,hH,priced⟩:=terminal chosen initial hp guard hg G (le_max_left _ _) gradePaid held newMin
+  have hTerm := terminal chosen initial hp guard hg G (le_max_left _ _) gradePaid held newMin
     L α axis initialPrice upper lower stages column bill fund haxis.le
     (by linarith only [hi]) hl hst.le hcol.le hb hist fees buy
-  obtain ⟨maxμ,hμ,firstBand⟩:=fieldAt H hH.le
+  let H := hTerm.choose
+  have hH := hTerm.choose_spec.1
+  have priced := hTerm.choose_spec.2
+  have hFAt := fieldAt H hH.le
+  let maxμ := hFAt.choose
+  have hμ := hFAt.choose_spec.1
+  have firstBand := hFAt.choose_spec.2
   refine ⟨axis,haxis,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,
     fees,bill,hb,H,hH,maxμ,hμ,firstBand,?_⟩
   intro ratioCap hr amplitudeCap ha
-  obtain ⟨τ,hτ,tauCap,t,ht,maxA,hA,amax,fee,hfee,pick⟩:=
-    priced ratioCap hr (min amplitudeCap (min 1 maxμ)) (lt_min ha (lt_min zero_lt_one hμ))
+  have hPr := priced ratioCap hr (min amplitudeCap (min 1 maxμ)) (lt_min ha (lt_min zero_lt_one hμ))
+  let τ := hPr.choose
+  have hτ := hPr.choose_spec.1
+  have tauCap := hPr.choose_spec.2.1
+  let t := hPr.choose_spec.2.2.choose
+  have ht := hPr.choose_spec.2.2.choose_spec.1
+  let hMA := hPr.choose_spec.2.2.choose_spec.2
+  let maxA := hMA.choose
+  have hA := hMA.choose_spec.1
+  have amax := hMA.choose_spec.2.1
+  let hFe := hMA.choose_spec.2.2
+  let fee := hFe.choose
+  have hfee := hFe.choose_spec.1
+  have pick := hFe.choose_spec.2
   refine ⟨τ,hτ,tauCap,t,ht,maxA,hA,amax.trans (min_le_left _ _),fee,hfee,?_⟩
   intro amplitude ha
-  obtain ⟨η,hη,u,pl,receipt⟩:=pick amplitude ha
+  have hPk := pick amplitude ha
+  let η := hPk.choose
+  have hη := hPk.choose_spec.1
+  let u := hPk.choose_spec.2.choose
+  let pl := hPk.choose_spec.2.choose_spec.choose
+  have receipt := hPk.choose_spec.2.choose_spec.choose_spec
   have ratioPos:0<totalRatio τ t:=mul_pos hτ.1 (Finset.prod_pos (fun i _=>(ht i).1))
   have ratioOne:totalRatio τ t≤1:=
     (mul_le_of_le_one_right hτ.1.le
@@ -570,11 +687,34 @@ theorem OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_pr
                 (strength:=held) (τ:=τ) (A:=A) (price:=fee) (η:=η) (u:=u) (charge:=charge) (fund:=fund)
                 32 initial hp room positive L α axisPrice initialPrice fullOrder G upper lower stages column bill hist fees
       if allowCap then ∀ upperBound>(0:ℝ),accept upperBound else accept 1 := by
-  obtain ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
-    cap₂,hcap₂,capOne,smoothColumns,program⟩:=
-    OriginalMaterialQuoteSamplingAt.initial_quartic_history_at_order (hh:=hh) (rawSmooth:=rawSmooth)
-      (seed:=seed) (core:=core) (copies:=copies) sample tolPos charts compact unitCutoff refSmooth refImm
-      regular ranged hsf hds hd outer layer firsts hn hz solved prices
+  have hIQH := OriginalMaterialQuoteSamplingAt.initial_quartic_history_at_order (hh:=hh) (rawSmooth:=rawSmooth)
+    (seed:=seed) (core:=core) (copies:=copies) sample tolPos charts compact unitCutoff refSmooth refImm
+    regular ranged hsf hds hd outer layer firsts hn hz solved prices
+  let book := hIQH.choose
+  let δ₁ := hIQH.choose_spec.choose
+  have hδ := hIQH.choose_spec.choose_spec.choose
+  have small := hIQH.choose_spec.choose_spec.choose_spec.choose
+  let bank := hIQH.choose_spec.choose_spec.choose_spec.choose_spec.choose
+  have hB := hIQH.choose_spec.choose_spec.choose_spec.choose_spec.choose_spec
+  have fit := hB.1
+  have cash := hB.2.1
+  let physical := hB.2.2.choose
+  have hphys := hB.2.2.choose_spec.1
+  let hG := hB.2.2.choose_spec.2
+  let γ := hG.choose
+  have hγ := hG.choose_spec.1
+  let hS := hG.choose_spec.2
+  let scalar := hS.choose
+  have hs := hS.choose_spec.1
+  let hGeo := hS.choose_spec.2
+  let geometry := hGeo.choose
+  have cover := hGeo.choose_spec.1
+  let hCap := hGeo.choose_spec.2
+  let cap₂ := hCap.choose
+  have hcap₂ := hCap.choose_spec.1
+  have capOne := hCap.choose_spec.2.1
+  have smoothColumns := hCap.choose_spec.2.2.1
+  have program := hCap.choose_spec.2.2.2
   have sampling:OriginalGaussianSamplingAt (j₀:=j₀) (basis₀:=basis₀) (chart:=chart)
       (met:=met) (eb:=eb) (laws:=laws) (bodies:=bodies) (names:=names) (atlas:=atlas)
       (g:=g) (spray:=spray) (q:=q) (fields:=fields) r tol:=
@@ -583,12 +723,35 @@ theorem OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_pr
   refine ⟨book,δ₁,hδ,small,bank,fit,cash,physical,hphys,γ,hγ,scalar,hs,geometry,cover,
     cap₂,hcap₂,capOne,smoothColumns,?_⟩
   intro shapeOrder fullOrder
-  obtain ⟨L,α,roomCap,hL,hα,hroom,roomOne,roomSmooth,install⟩:=program shapeOrder
+  have hProg := program shapeOrder
+  let L := hProg.choose
+  let α := hProg.choose_spec.choose
+  let roomCap := hProg.choose_spec.choose_spec.choose
+  have hPs := hProg.choose_spec.choose_spec.choose_spec
+  have hL := hPs.1
+  have hα := hPs.2.1
+  have hroom := hPs.2.2.1
+  have roomOne := hPs.2.2.2.1
+  have roomSmooth := hPs.2.2.2.2.1
+  have install := hPs.2.2.2.2.2
   refine ⟨L,α,roomCap,hL,hα,hroom,roomOne,roomSmooth,?_⟩
   intro guard hg fits comparison velocity
-  obtain ⟨chosen,ordinary,source,grade,collar,rooms,charge,hcharge,selectQuote⟩:=
-    install guard hg fits comparison velocity
-  obtain ⟨quote,allStages,enter⟩:=selectQuote (nativeGridFeedbackDepth n 0-520+3)
+  have hInst := install guard hg fits comparison velocity
+  let chosen := hInst.choose
+  have hCh := hInst.choose_spec
+  have ordinary := hCh.1
+  have source := hCh.2.1
+  have grade := hCh.2.2.1
+  let collar := hCh.2.2.2.choose
+  let rooms := hCh.2.2.2.choose_spec.choose
+  let hC := hCh.2.2.2.choose_spec.choose_spec
+  let charge := hC.choose
+  have hcharge := hC.choose_spec.1
+  have selectQuote := hC.choose_spec.2
+  have hSQ := selectQuote (nativeGridFeedbackDepth n 0-520+3)
+  let quote := hSQ.choose
+  have allStages := hSQ.choose_spec.1
+  have enter := hSQ.choose_spec.2
   refine ⟨chosen,ordinary,source,grade,collar,rooms,charge,hcharge,quote,allStages,?_⟩
   intro depth p N J sheetFees
   have orders:=
@@ -602,11 +765,15 @@ theorem OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_pr
     omega
   have fullPositive:1≤fullOrder:=by
     exact (show 1≤physicalQuarticFeedbackOrder 0 (nativeGridFeedbackDepth n 0)+1 by omega).trans (le_max_right _ _)
-  obtain ⟨needed,neededOne,early,hEarly,terminal⟩:=
-    original_fixed_collar_curvature_purchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
-      (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=collar) (names:=names) (rooms:=rooms)
-      j₀ basis₀ refSmooth refImm solved hd hsf hds fields.1 chart charts tol tolPos tol tolPos
-      fullOrder (max 1 (J+513)) fullPositive charge hcharge.le regular ranged outer layer
+  have hCurv := original_fixed_collar_curvature_purchase (hh:=hh) (seed:=seed) (spray:=spray) (q:=q)
+    (rawSmooth:=rawSmooth) (core:=core) (copies:=copies) (U:=collar) (names:=names) (rooms:=rooms)
+    j₀ basis₀ refSmooth refImm solved hd hsf hds fields.1 chart charts tol tolPos tol tolPos
+    fullOrder (max 1 (J+513)) fullPositive charge hcharge.le regular ranged outer layer
+  let needed := hCurv.choose
+  have neededOne := hCurv.choose_spec.1
+  let early := hCurv.choose_spec.2.choose
+  have hEarly := hCurv.choose_spec.2.choose_spec.1
+  have terminal := hCurv.choose_spec.2.choose_spec.2
   refine ⟨early,hEarly,?_⟩
   intro par K tolerance cost nonzero accept
   suffices paid:∀ upperBound>(0:ℝ),accept upperBound by
@@ -619,9 +786,12 @@ theorem OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_pr
     simp only [physicalFeedbackMargin,Nat.cast_add,Nat.cast_one] at bought
     dsimp only [depth]
     convert bought using 1 <;> push_cast <;> ring
-  obtain ⟨rawEntry,rawPos,rawOne,remainder⟩:=
-    exists_fixed_flight_taylor_entry (blockExponent_pos 0) ((blockExponent_le 0).trans (by norm_num)) depth returns
-      K (128/33) tolerance cost (by norm_num) nonzero
+  have hFT := exists_fixed_flight_taylor_entry (blockExponent_pos 0) ((blockExponent_le 0).trans (by norm_num)) depth returns
+    K (128/33) tolerance cost (by norm_num) nonzero
+  let rawEntry := hFT.choose
+  have rawPos := hFT.choose_spec.1
+  have rawOne := hFT.choose_spec.2.1
+  have remainder := hFT.choose_spec.2.2
   let taylorEntry:=min rawEntry upperBound
   have taylorPos:0<taylorEntry:=lt_min rawPos upperPos
   have taylorOne:taylorEntry≤1:=(min_le_left _ _).trans rawOne
@@ -654,35 +824,100 @@ theorem OriginalMaterialQuoteSamplingAt.fixed_flight_quartic_windows_with_row_pr
     cases radialEntry
     · exact taylorPos
     · exact lt_min taylorPos (quote.initialRadialDensityEntry_pos geometry par)
-  obtain ⟨Λ,hΛ,entry,hEntry,entryOne,bufferAt,fieldAt,mc,hmc,mcGeo,mcPDE,metric,respond⟩:=
-    enter par early hEarly.le ceiling ceilingPos
+  have hEnt := enter par early hEarly.le ceiling ceilingPos
+  let Λ := hEnt.choose
+  have hΛ := hEnt.choose_spec.1
+  let hGE := hEnt.choose_spec.2
+  let entry := hGE.choose
+  have hEntry := hGE.choose_spec.1
+  have entryOne := hGE.choose_spec.2.1
+  have bufferAt := hGE.choose_spec.2.2.1
+  have fieldAt := hGE.choose_spec.2.2.2.1
+  let hMC := hGE.choose_spec.2.2.2.2
+  let mc := hMC.choose
+  have hmc := hMC.choose_spec.choose
+  have hMCs := hMC.choose_spec.choose_spec
+  have mcGeo := hMCs.1
+  have mcPDE := hMCs.2.1
+  have metric := hMCs.2.2.1
+  have respond := hMCs.2.2.2
   refine ⟨Λ,hΛ,entry,hEntry,entryOne,bufferAt,fieldAt,mc,hmc,mcGeo,mcPDE,metric,?_⟩
   intro request req initial hp G h₀
-  obtain ⟨num,minimum,hmin,historyAt⟩:=respond request req
+  have hResp := respond request req
+  have num := hResp.1
+  let minimum := hResp.2.choose
+  have hmin := hResp.2.choose_spec.1
+  have historyAt := hResp.2.choose_spec.2
   refine ⟨num,max minimum needed,hmin.trans (le_max_left _ _),?_⟩
   intro held hheld
   have oldMin:minimum≤held:=(le_max_left _ _).trans hheld
   have newMin:needed≤held:=(le_max_right _ _).trans hheld
-  obtain ⟨axis,haxis,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,fees,bill,hb,buy⟩:=
-    historyAt held oldMin
+  have hHist := historyAt held oldMin
+  let axis := hHist.choose
+  have haxis := hHist.choose_spec.1
+  let hIP := hHist.choose_spec.2
+  let initialPrice := hIP.choose
+  have hi := hIP.choose_spec.1
+  let upper := hIP.choose_spec.2.choose
+  let hLo := hIP.choose_spec.2.choose_spec
+  let lower := hLo.choose
+  have hl := hLo.choose_spec.1
+  let hSt := hLo.choose_spec.2
+  let stages := hSt.choose
+  have hst := hSt.choose_spec.1
+  let hCol := hSt.choose_spec.2
+  let column := hCol.choose
+  have hcol := hCol.choose_spec.1
+  let hFu := hCol.choose_spec.2
+  let fund := hFu.choose
+  have hfund := hFu.choose_spec.1
+  let hist := hFu.choose_spec.2.choose
+  let fees := hFu.choose_spec.2.choose_spec.choose
+  let hBl := hFu.choose_spec.2.choose_spec.choose_spec
+  let bill := hBl.choose
+  have hb := hBl.choose_spec.1
+  have buy := hBl.choose_spec.2
   have gradePaid:max 1 (J+513)+1≤G:=by
     have actual:quarticFeedbackOrder (chosen.block 1).grade depth≤fullOrder:=by
       apply le_trans _ (le_max_right _ _)
       rw [(ordinary.prices 1).1]
       exact Nat.le_succ _
     exact (roomBound.trans actual).trans ((Nat.le_succ _).trans (le_max_left _ _))
-  obtain ⟨H,hH,priced⟩:=terminal chosen initial hp guard hg G (le_max_left _ _) gradePaid held newMin
+  have hTerm := terminal chosen initial hp guard hg G (le_max_left _ _) gradePaid held newMin
     L α axis initialPrice upper lower stages column bill fund haxis.le
     (by linarith only [hi]) hl hst.le hcol.le hb hist fees buy
-  obtain ⟨maxμ,hμ,firstBand⟩:=fieldAt H hH.le
+  let H := hTerm.choose
+  have hH := hTerm.choose_spec.1
+  have priced := hTerm.choose_spec.2
+  have hFAt := fieldAt H hH.le
+  let maxμ := hFAt.choose
+  have hμ := hFAt.choose_spec.1
+  have firstBand := hFAt.choose_spec.2
   refine ⟨axis,haxis,initialPrice,hi,upper,lower,hl,stages,hst,column,hcol,fund,hfund,hist,
     fees,bill,hb,H,hH,maxμ,hμ,firstBand,?_⟩
   intro ratioCap hr amplitudeCap ha
-  obtain ⟨τ,hτ,tauCap,t,ht,maxA,hA,amax,fee,hfee,pick⟩:=
-    priced ratioCap hr (min amplitudeCap (min 1 maxμ)) (lt_min ha (lt_min zero_lt_one hμ))
+  have hPr := priced ratioCap hr (min amplitudeCap (min 1 maxμ)) (lt_min ha (lt_min zero_lt_one hμ))
+  let τ := hPr.choose
+  have hτ := hPr.choose_spec.1
+  have tauCap := hPr.choose_spec.2.1
+  let t := hPr.choose_spec.2.2.choose
+  have ht := hPr.choose_spec.2.2.choose_spec.1
+  let hMA := hPr.choose_spec.2.2.choose_spec.2
+  let maxA := hMA.choose
+  have hA := hMA.choose_spec.1
+  have amax := hMA.choose_spec.2.1
+  let hFe := hMA.choose_spec.2.2
+  let fee := hFe.choose
+  have hfee := hFe.choose_spec.1
+  have pick := hFe.choose_spec.2
   refine ⟨τ,hτ,tauCap,t,ht,maxA,hA,amax.trans (min_le_left _ _),fee,hfee,?_⟩
   intro amplitude ha
-  obtain ⟨η,hη,u,pl,receipt⟩:=pick amplitude ha
+  have hPk := pick amplitude ha
+  let η := hPk.choose
+  have hη := hPk.choose_spec.1
+  let u := hPk.choose_spec.2.choose
+  let pl := hPk.choose_spec.2.choose_spec.choose
+  have receipt := hPk.choose_spec.2.choose_spec.choose_spec
   have ratioPos:0<totalRatio τ t:=mul_pos hτ.1 (Finset.prod_pos (fun i _=>(ht i).1))
   have ratioOne:totalRatio τ t≤1:=
     (mul_le_of_le_one_right hτ.1.le

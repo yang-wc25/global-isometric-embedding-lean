@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2ReachedAmplitude
+import CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
 import CriticalEmbedding.Reference.C1Realization
 import CriticalEmbedding.Coefficients.NativePurchasedShapeHistory
 import CriticalEmbedding.Coefficients.NativeElectionInstalledRadialDensity
@@ -62,6 +63,7 @@ open CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
+open CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
 open scoped CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators
 
@@ -329,9 +331,15 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                 (∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
                   let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g Fout
                     hsmoothFout μ hμ hμ1 stage par.β par.beta_pos.le par.fine_width state phase wave
+                  let H₀ : indices → Type _ := fun o =>
+                    nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+                      B' p (fun a x => (fields.2.1 a x).2) (o : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
+                  let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
+                    fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
+                  let bodies₀ : ∀ o, H₀ o → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k) :=
+                    fun _ => nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k)
                   ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
-                    (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-                    (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
+                    (laws₀ (own xm)) (bodies₀ (own xm))
                     (radius * state.amplitude ^ par.β) xm,
                   ∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
                     E₀.PhysicalBumps R (t / 128) ∧
@@ -350,18 +358,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                         ∀ a, ((R xm).packet.density a : ℝ) ≤ bank.productMassFee) ∧
                       ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z
                         (radialMaterialJointFee n J radius quote.gaussianValue (jointCost stage))) ∧
-                    ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
-                    let G := E₀.gaussian R order
-                    (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-                      WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
-                      ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
-                        (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-                    ∀ pOrd ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
-                      ∀ dVal ∈ Icc (0 : ℝ) (Real.sqrt (state.amplitude ^ x)),
-                      ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-                      (1 / 2 : ℝ) ≤ ∑ k : Fin (pOrd + 1), dVal ^ k.val *
-                        (target k.val).intensities R E₀ k.val scalar i z
-                          ((G i).labels z a).1 ((G i).labels z a).2) →
+                    TwoBandSharedTargetSpec R E₀ stage J par scalar w fee) →
                 PhysicalQuarticPacketSolve atlas centers eScale hsmallE chosen.block g Fout σ stage par.β state) :
     CriticalEmbedding.PrescribedMetricTarget.{u} := by
   refine ⟨originalMeasuredThreshold, ?_⟩
@@ -488,10 +485,17 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
           installedHeight.1 (maxA / 2 * totalRatio τ tSched) μpos μone stage
           par.β par.beta_pos.le par.fine_width state phase wave
         let own := fun xm : M => rooms.chart (slot xm)
+        let H₀ : indices → Type _ := fun o =>
+          nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+            B' p (fun a x => (fields.2.1 a x).2) (o : M) (registeredMaterialTensor n) g
+            (originalCutoffBody atlas (fun l : indices => (l : M)) o)
+        let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
+          fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
+        let bodies₀ : ∀ o, H₀ o → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k) :=
+          fun _ => nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k)
         ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm)
           (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
-          (nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k))))
-          (nativeRadialBodies (fun _ k => SignedPencils.P04.nativeSamplingUnitBall k))
+          (laws₀ (own xm)) (bodies₀ (own xm))
           (radius * state.amplitude ^ par.β) xm,
         ∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
           E₀.PhysicalBumps R (t / 128) ∧
@@ -510,18 +514,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
               ∀ a, ((R xm).packet.density a : ℝ) ≤ bank.productMassFee) ∧
             ∀ Z ⊆ (R xm).packet.window, (R xm).packet.JointCoefficientPrice J w Z
               (radialMaterialJointFee n J radius quote.gaussianValue (jointCost stage))) ∧
-          ∀ order : ℕ, let target := E₀.sharedTargets R order scalar
-          let G := E₀.gaussian R order
-          (∀ k ≤ J, ∀ i : ↥E₀.labels, let O := (E₀.equation R i).domain
-            WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k • (target k).chartRead i z) (fee k).1 ∧
-            ∀ a, WeightedJetBound (J - k) w O (fun z => (w : ℝ) ^ k •
-              (target k).densityRead R E₀ order k scalar i a z) (fee k).2) ∧
-          ∀ pOrd ≤ J, ∀ x : ℝ, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
-            ∀ dVal ∈ Icc (0 : ℝ) (Real.sqrt (state.amplitude ^ x)),
-            ∀ (i : ↥E₀.labels) a (z : (E₀.equation R i).domain),
-            (1 / 2 : ℝ) ≤ ∑ k : Fin (pOrd + 1), dVal ^ k.val *
-              (target k.val).intensities R E₀ k.val scalar i z
-                ((G i).labels z a).1 ((G i).labels z a).2 := by
+          TwoBandSharedTargetSpec R E₀ stage J par scalar w fee := by
     intro phase wave
     have hexpEq : blockExponent stage / 2 - (parAt stage).β - (blockExponent stage / 640 - (parAt stage).β) =
         blockExponent stage / 2 - blockExponent stage / 640 := by ring
