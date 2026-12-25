@@ -303,6 +303,8 @@ attribute [local irreducible]
   CriticalEmbedding.Stress.referenceNormalFourColumns
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialLaws
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nativeRadialBodies
 
 section FirstReachedDensity
 
@@ -324,6 +326,7 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
 local notation "roomBaseᶠ" a:arg => Metric.ball (atlas.chart (rooms.chart a) a) (rooms.radius a/8)
 local notation "stateᶠ" => PhysicalIterationState (n:=n) (M:=M)
 
+set_option maxHeartbeats 8000000 in
 open GlobalEmbedding.Upgrade CriticalEmbedding.NewBatch01 in
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithRowPrices
     (keepRows : Bool) (rowCost inverseCost : ℕ→ℝ)
@@ -385,6 +388,7 @@ def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithR
           (1/2:ℝ)≤∑k:Fin (p+1),d^k.val*(target k.val).intensities R E₀ k.val scalar i z
             ((G i).labels z a).1 ((G i).labels z a).2
 
+set_option maxHeartbeats 8000000 in
 def OriginalTerminalTemplates.Anchors.WeakMaterialQuote.RadialDensityStagesWithOrders
     (grades:PaidMaterialGrades n) (angularAt:ℕ→ℝ→ℝ)
     {tol physical γ scalar:ℝ} (quote:anchors.WeakMaterialQuote tol physical γ scalar (grades.grade 0 (blocks.block 1).grade))
@@ -681,7 +685,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.priced_primary_stage
         (jointCost 0) quote.«λ» quote.gaussianValue rate (fun j=>(costs 0 j).2)=_
       rw [same.1,same.2.1]; rfl
     · change quote.spatialSourcePrice geometry (parAt 0) p₀ N₀ (jointCost 0) (costs 0)=_
-      rw [same.1,same.2.1]
+      rw [same.1,same.2.1]; rfl
   choose tail tailPos tailOne spend using fun k=>
     exists_fixed_positive_primary_entry n k (parAt k) (price k) (tolerance k) (one k) (pos k)
   refine ⟨slow,jointCost,same,?_⟩
