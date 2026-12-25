@@ -448,7 +448,9 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   obtain ⟨quote₀, allStages₀⟩ :=
     hQuotes ((@PaidMaterialGrades.fixedFlight n n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1)))
   obtain ⟨comparison, velocity, parAt, degrees, J₂, hJ₂, hAfterStageA⟩ :=
-    hsolve hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit hsmoothShape hsmoothJet
+    hsolve (hh := hh) (g₀ := g₀) (lim := lim) (seed := seed)
+      (Kcore := Kcore) (copies := copies) (χ := χ) (rawSmooth := rawSmooth)
+      hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit hsmoothShape hsmoothJet
       cbk hquadFull bank htolLe cash hphys hγ hscalar geometry hcover hpartCarry hcap₂ hcap₂One hsmooth₂
       quote₀ allStages₀
   let shapeOrder : ℕ := max 1 (J₂ 0 + 513) + 1
@@ -514,7 +516,11 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       (max 1 (J₂ 0 + 513)) charge hcharge.le hsfSmooth hdsSmooth hdSmooth hsolveAt
   -- 7. Stage B: Ask the caller for `(K, epsAt, costs, charges, upperBound, request, centers)`.
   obtain ⟨K, hK, epsAt, heps, costs, charges, upperBound, hupper, request, hreq, centers, hAfterStageB⟩ :=
-    hAfterStageA hguard hL hα chosen hobs hsrc quote allStages hQuoteEq
+    hAfterStageA (L := L) (α := α) (guard := guard)
+      (slots := slots) (reserveSlot := reserveSlot) (velocitySlot := velocitySlot)
+      (coord := coord) (angular := angular) (K_reader := K_reader)
+      (early₂ := early₂) (slowFee₂_0 := slowFee₂_0) (jointFee₂_0 := jointFee₂_0)
+      hguard hL hα chosen hobs hsrc quote allStages hQuoteEq
       (fun k => ⟨hslots k, hresSlot k, hvelSlot k, hlayoutStrata k⟩) hangInv hK_readerPos hEarly₂ hslow₂_0
   -- 8. Pre-request curvature purchase (Band-0 at `max 1 (J₀ + 513)`)
   --    plus Stage-0 Band-1 row/frame entry, Stage-0 FirstArray perturbation cap, and Stage-0 wide cap!
@@ -746,7 +752,10 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   let own : M → indices := fun xm => rooms.chart (slot xm)
   -- 13. Stage C: Receive caller's post-`Fout` `extraCap` for `stage ≥ 1`.
   obtain ⟨extraCap, hExtraPos, hSolveFail⟩ :=
-    hAfterStageB installedHeight.1 hHeightAndClosed.2 hHeightAndClosed.1 hellipFout
+    hAfterStageB (eScale := eScale) (μ := μ) (initial := initial)
+      (rowCost := rowCost) (inverseCost := inverseCost) (slow := slow) (jointCost := jointCost)
+      (R_row₂ := R_row₂) (slowFee₂ := slowFee₂) (jointFee₂ := jointFee₂) (own := own)
+      installedHeight.1 hHeightAndClosed.2 hHeightAndClosed.1 hellipFout
       hsmallE μpos μone hinitPos hRow0Eq hInv0Eq hSlow0Eq hJoint0Eq hRrow₂0Eq hRrow₂NN hSlow₂0Eq hJoint₂0Eq hSlow₂Ge1
   -- Build Band-0 later-stage caps (`pdeEntry`, `angleCap`, `rowCap`, `chargeCap`) and fold everything into `caps' (k + 1)`!
   let ordersBand0 : ℕ → ℕ := fun k =>
@@ -1220,7 +1229,8 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     exact ⟨hAss.choose, hAss.choose_spec.1, hAss.choose_spec.2.1, hAss.choose_spec.2.2.1,
       fun _ => hFAStage, hAss.choose_spec.2.2.2.1, hAss.choose_spec.2.2.2.2.1,
       hAss.choose_spec.2.2.2.2.2.1, hAss.choose_spec.2.2.2.2.2.2⟩
-  exact hNotSolve (hSolveFail hCaps'Pos hCaps'LeInit hCaps'LeExtra hStd hAmpInit hh₀LeReq0 hAmpCap
+  exact hNotSolve (hSolveFail (caps' := caps') (stage := stage) (state := state)
+    hCaps'Pos hCaps'LeInit hCaps'LeExtra hStd hAmpInit hh₀LeReq0 hAmpCap
     hAmpExtra hLowLt hChargeCapAt hRowReturnAt hPrimaryAt ⟨hActualWidthOuter, hWidthArmsOuter.1⟩
     hStage0CurvBound hRoomsTwoBand)
 
