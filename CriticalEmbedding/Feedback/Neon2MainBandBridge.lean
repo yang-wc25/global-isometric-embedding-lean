@@ -39,11 +39,10 @@ noncomputable section
 
 set_option autoImplicit false
 set_option cleanup.letToHave false
-set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
-set_option maxHeartbeats 4000000
-set_option synthInstance.maxHeartbeats 300000
+set_option maxHeartbeats 800000
+set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
@@ -670,7 +669,6 @@ theorem run_band_transport_with_elected_rules
   let keyOf (idx : Idx) : Reg := tag (embIdx idx).val
   have hKeyInj : Injective keyOf := fun x y hxy =>
     hEmbIdxInj (Fin.ext (hTagInj hxy))
-  trace "BandBridge_registered_index_paid"
   have hPhaseWave (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
       (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) (l : Fin slots) :
       let idx : Idx := ⟨i, a, m, l⟩
@@ -700,7 +698,6 @@ theorem run_band_transport_with_elected_rules
       hM.1 hM.2.1 hM.2.2.1 hM.2.2.2.1 hM.2.2.2.2.1
       hM.2.2.2.2.2.1 hM.2.2.2.2.2.2.1 hM.2.2.2.2.2.2.2
       hGeomRead.2.2.1 hGeomRead.2.2.2
-  trace "BandBridge_phase_wave_paid"
   have hOcc (b : L) (z : X) (_hz : z ∈ site.obs b) :=
     bandBridge_occ (j₀ := j₀) (site := site) (R := R) (E₀ := E₀) (arity := arity) (hShape := hShape)
       (r_stage := r_stage) (sheetsCap := sheetsCap) (slots := slots) (P_quad := P_quad) (par := par)
@@ -709,8 +706,7 @@ theorem run_band_transport_with_elected_rules
       hSiteInGrid pack_all (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.2.1) b z
   have hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β := by
     rw [hStepEq, mul_div_cancel_left₀ _ d.property.ne']
-  trace "BandBridge_before_actual_execution"
-  have hExec :=
+  obtain ⟨W, cover, md, eW, hES⟩ :=
     execute_transport_band_on_partition (decL := decL) (q := q) j₀ j_grid β_grid basis_grid site phase wave
       r_stage m_grade par rawRates rawCost T_dem V_aux Z_aux R E₀ arity hShape sheetsCap hCntPos hCntLe
       w d r_step w_big ν hν hw1 hdw hrd hd1 hwwbig hBand hδw hδd hWider hδ1 hCoarseW hwInvLe
@@ -729,12 +725,6 @@ theorem run_band_transport_with_elected_rules
       slots rule rule_def node_sub (fun i a m l => hNodePull ⟨i, toGrid i a m⟩ l)
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseWave countRate hOcc hStepRatio hRatio
       B_pos hBpos hBposLe B_mean_hi τ hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
-  trace "BandBridge_execution_paid"
-  let W := hExec.choose
-  let cover := hExec.choose_spec.choose
-  let md := hExec.choose_spec.choose_spec.choose
-  let eW := hExec.choose_spec.choose_spec.choose_spec.choose
-  have hES := hExec.choose_spec.choose_spec.choose_spec.choose_spec
   let emb : Fin W.weight.count → Fin (Fintype.card lay) := fun u => embIdx (eW u)
   have hEmbInj : Injective emb := hEmbIdxInj.comp eW.injective
   have hMetaPack :=
