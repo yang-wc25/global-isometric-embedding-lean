@@ -919,7 +919,184 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
       have p := Real.rpow_le_one state.positive.le state.small.le
         (show 0 ≤ blockExponent stage / 2 - blockExponent stage / 640 by linarith only [blockExponent_pos stage])
       linarith only [p]
-    have hJointPaid := twoPartition_paid_joint_drift (legA + cutA) (Krow * Rrow)
+    have hHaloLeRatio : halo ≤ halo / (w₀ : ℝ) :=
+      (le_div_iff₀ w₀.property).mpr (mul_le_of_le_one_right hHaloNN hW0Le1)
+    have hDrift : ‖(ξ (encode k)) - (rf a k (draw k)).comp (fderiv ℝ back center)‖ ≤
+        (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)) := by
+      have h1 : (freqFee / (w₀ : ℝ) * dist (centers k) (ref a k)) * ‖Cdir‖ ≤
+          freqFee * Btrans * (halo / (w₀ : ℝ)) := by
+        have hC : ‖Cdir‖ ≤ Btrans := hJac.2.1
+        have hdist : freqFee / (w₀ : ℝ) * dist (centers k) (ref a k) ≤ freqFee * (halo / (w₀ : ℝ)) := by
+          rw [mul_div_assoc', div_mul_eq_mul_div]
+          exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hDistRef hFreqFee) w₀.property.le
+        calc
+          (freqFee / (w₀ : ℝ) * dist (centers k) (ref a k)) * ‖Cdir‖
+              ≤ (freqFee * (halo / (w₀ : ℝ))) * Btrans :=
+            mul_le_mul hdist hC (norm_nonneg _) (mul_nonneg hFreqFee hHaloRatioNN)
+          _ = freqFee * Btrans * (halo / (w₀ : ℝ)) := by ring
+      have h2 : value * ‖Cdir - Zdir‖ ≤ value * Btrans ^ 3 * (halo / (w₀ : ℝ)) := by
+        have hCZ : ‖Cdir - Zdir‖ ≤ Btrans ^ 3 * (leg + cutA) := hJac.2.2.1
+        calc
+          value * ‖Cdir - Zdir‖ ≤ value * (Btrans ^ 3 * (leg + cutA)) :=
+            mul_le_mul_of_nonneg_left hCZ hVal
+          _ ≤ value * (Btrans ^ 3 * (halo / (w₀ : ℝ))) :=
+            mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hLegCutLeHalo.trans hHaloLeRatio)
+              (pow_nonneg hBtransNN 3)) hVal
+          _ = value * Btrans ^ 3 * (halo / (w₀ : ℝ)) := by ring
+      linarith only [hRefBound, h1, h2]
+    have hCrossNorm : ‖fderiv ℝ (((site.chart (owner k) : M → E n) ∘ ((site.chart (owner a)).symm : E n → M))) (centers a)‖ ≤ Btrans := by
+      have h1 := twoPartition_transition_bound site (owner k) (owner a) 1 le_rfl (by decide)
+        (centers a) (hWin8A.2 hCtr8A) (Or.inr hWinK_ref) (Or.inr hWinA_ref)
+      simpa only [norm_iteratedFDeriv_one, pow_one] using h1
+    have hFreqAtNorm : ‖twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) (draw k)‖ ≤
+        value + freqFee * (halo / (w₀ : ℝ)) := by
+      have hRawDiff : ‖(match k with
+            | .inl k₀ => (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ (ticket₀ k₀)).2.2
+            | .inr k₁ => (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ (ticket₁ k₁)).2.2) -
+          twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) (draw k)‖ ≤
+          freqFee * (halo / (w₀ : ℝ)) := by
+        cases k with
+        | inl k₀ =>
+          have hData₀ := chargedGridPhaseData_at_ticket R₀ E₀ order₀ degree₀ slots₀ step₀ (d₀ : ℝ) arity₀ shape₀ packets₀ k₀
+          have hFreq₀ : (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ (ticket₀ k₀)).2.2 =
+              (((E₀.gaussian R₀ order₀ k₀.1).menu k₀.2.1.1).mark
+                (radialMomentCommonRead (R₀ k₀.1.val).packet.sheet (R₀ k₀.1.val).packet.arity (arity₀ k₀.1) (shape₀ k₀.1) (draw (.inl k₀)))
+                ((d₀ : ℝ), centers (.inl k₀))).frequency := congrArg (fun p => p.2.2) hData₀
+          have hSpecId := ((reading (.inl k₀)).reference (ref a (.inl k₀)) hVisAK).2.2.2
+            (materialChartPart (site.chart (own₀ k₀.1.val)) (E₀.part k₀.1))
+            (E₀.charts k₀.1).1 (E₀.charts k₀.1).2.1 (E₀.charts k₀.1).2.2.1
+            order₀ (radialMomentCommonRead (R₀ k₀.1.val).packet.sheet (R₀ k₀.1.val).packet.arity (arity₀ k₀.1) (shape₀ k₀.1) (draw (.inl k₀)))
+            (d₀ : ℝ) w₀ 1 le_rfl rate₀ value freqFee (early₀ k₀.1) (joint₀ k₀.1) (centers (.inl k₀))
+            ((E₀.buffer k₀.1.val).2 ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ _).mp k₀.2.1.2.property)).1
+            (ContinuousLinearMap.id ℝ (E n)) (ContinuousLinearMap.id ℝ (E n))
+          rw [ContinuousLinearMap.comp_id, ContinuousLinearMap.comp_id, sub_self, norm_zero, mul_zero, add_zero] at hSpecId
+          have hid : ‖ContinuousLinearMap.id ℝ (E n)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+          have hle : freqFee / (w₀ : ℝ) * dist (centers (.inl k₀)) (ref a (.inl k₀)) * ‖ContinuousLinearMap.id ℝ (E n)‖ ≤
+              freqFee * (halo / (w₀ : ℝ)) := by
+            calc
+              _ ≤ (freqFee / (w₀ : ℝ) * halo) * 1 :=
+                mul_le_mul (mul_le_mul_of_nonneg_left hDistRef (div_nonneg hFreqFee w₀.property.le)) hid
+                  (norm_nonneg _) (mul_nonneg (div_nonneg hFreqFee w₀.property.le) hHaloNN)
+              _ = freqFee * (halo / (w₀ : ℝ)) := by ring
+          rw [hFreq₀]
+          exact hSpecId.trans hle
+        | inr k₁ =>
+          have hData₁ := chargedGridPhaseData_at_ticket R₁ E₁ order₁ degree₁ slots₁ step₁ (d₁ : ℝ) arity₁ shape₁ packets₁ k₁
+          have hFreq₁ : (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ (ticket₁ k₁)).2.2 =
+              (((E₁.gaussian R₁ order₁ k₁.1).menu k₁.2.1.1).mark
+                (radialMomentCommonRead (R₁ k₁.1.val).packet.sheet (R₁ k₁.1.val).packet.arity (arity₁ k₁.1) (shape₁ k₁.1) (draw (.inr k₁)))
+                ((d₁ : ℝ), centers (.inr k₁))).frequency := congrArg (fun p => p.2.2) hData₁
+          have hSpecId := ((reading (.inr k₁)).reference (ref a (.inr k₁)) hVisAK).2.2.2
+            (materialChartPart (site.chart (own₁ k₁.1.val)) (E₁.part k₁.1))
+            (E₁.charts k₁.1).1 (E₁.charts k₁.1).2.1 (E₁.charts k₁.1).2.2.1
+            order₁ (radialMomentCommonRead (R₁ k₁.1.val).packet.sheet (R₁ k₁.1.val).packet.arity (arity₁ k₁.1) (shape₁ k₁.1) (draw (.inr k₁)))
+            (d₁ : ℝ) w₀ 1 le_rfl rate₁ value freqFee (early₁ k₁.1) (joint₁ k₁.1) (centers (.inr k₁))
+            ((E₁.buffer k₁.1.val).2 ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ _).mp k₁.2.1.2.property)).1
+            (ContinuousLinearMap.id ℝ (E n)) (ContinuousLinearMap.id ℝ (E n))
+          rw [ContinuousLinearMap.comp_id, ContinuousLinearMap.comp_id, sub_self, norm_zero, mul_zero, add_zero] at hSpecId
+          have hid : ‖ContinuousLinearMap.id ℝ (E n)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
+          have hle : freqFee / (w₀ : ℝ) * dist (centers (.inr k₁)) (ref a (.inr k₁)) * ‖ContinuousLinearMap.id ℝ (E n)‖ ≤
+              freqFee * (halo / (w₀ : ℝ)) := by
+            calc
+              _ ≤ (freqFee / (w₀ : ℝ) * halo) * 1 :=
+                mul_le_mul (mul_le_mul_of_nonneg_left hDistRef (div_nonneg hFreqFee w₀.property.le)) hid
+                  (norm_nonneg _) (mul_nonneg (div_nonneg hFreqFee w₀.property.le) hHaloNN)
+              _ = freqFee * (halo / (w₀ : ℝ)) := by ring
+          rw [hFreq₁]
+          exact hSpecId.trans hle
+      have hSiteNorm : ‖(match k with
+            | .inl k₀ => (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ (ticket₀ k₀)).2.2
+            | .inr k₁ => (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ (ticket₁ k₁)).2.2)‖ ≤ value := by
+        cases k with
+        | inl k₀ => exact hBoundGeom₀ (ticket₀ k₀)
+        | inr k₁ => exact hBoundGeom₁ (ticket₁ k₁)
+      have hTri := norm_sub_le (match k with
+            | .inl k₀ => (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ (ticket₀ k₀)).2.2
+            | .inr k₁ => (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ (ticket₁ k₁)).2.2)
+          ((match k with
+            | .inl k₀ => (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ (ticket₀ k₀)).2.2
+            | .inr k₁ => (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ (ticket₁ k₁)).2.2) -
+          twoPartitionMomentFrequency (reading k) (ref a k) (arityOf k) (shapeOf k) (draw k))
+      rw [sub_sub_cancel] at hTri
+      linarith only [hTri, hSiteNorm, hRawDiff]
+    have hRfNorm : ‖rf a k (draw k)‖ ≤ value * Btrans + (freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)) := by
+      rw [hRfEq]
+      have h1 := (ContinuousLinearMap.opNorm_comp_le _ _).trans
+        (mul_le_mul hFreqAtNorm hCrossNorm (norm_nonneg _) (add_nonneg hVal (mul_nonneg hFreqFee hHaloRatioNN)))
+      have hB3 : 0 ≤ value * Btrans ^ 3 * (halo / (w₀ : ℝ)) :=
+        mul_nonneg (mul_nonneg hVal (pow_nonneg hBtransNN 3)) hHaloRatioNN
+      linarith only [h1, hB3]
+    exact ⟨hDrift, hRfNorm⟩
+  have hEncInj : Injective encode := by
+    rintro (a' | a') (b' | b') h
+    · exact congrArg Sum.inl (ticket₀.injective (Fin.ext (Sum.inl.inj h)))
+    · cases h
+    · cases h
+    · exact congrArg Sum.inr (ticket₁.injective (Fin.ext (Sum.inr.inj h)))
+  have hSupportImg : mNode.support.image encode = m.support := by
+    ext l
+    simp only [Finset.mem_image]
+    constructor
+    · rintro ⟨k, hk, rfl⟩; exact (hNodeMem k hk).1
+    · intro hl
+      rcases Finset.mem_union.mp (hSupp hl) with hl₀ | hl₁
+      · obtain ⟨u, _, eqn⟩ := Finset.mem_image.mp hl₀
+        rw [cover_primary_eq_inl cover₀ (fun _ => rfl) u] at eqn
+        refine ⟨.inl (ticket₀.symm u), ?_, by simp only [encode, Sum.elim_inl, Equiv.apply_symm_apply, eqn]⟩
+        rw [Finsupp.mem_support_iff]
+        have hval : mNode (.inl (ticket₀.symm u)) = m (.inl u.val) := by
+          have : encode (.inl (ticket₀.symm u)) = .inl u.val := by simp [encode]
+          rw [← hMapEq, ← this, Finsupp.mapDomain_apply hEncInj]
+        rw [hval, ← eqn]; exact Finsupp.mem_support_iff.mp hl
+      · obtain ⟨u, _, eqn⟩ := Finset.mem_image.mp hl₁
+        rw [cover_primary_eq_inr cover₁ (fun _ => rfl) u] at eqn
+        refine ⟨.inr (ticket₁.symm u), ?_, by simp only [encode, Sum.elim_inr, Equiv.apply_symm_apply, eqn]⟩
+        rw [Finsupp.mem_support_iff]
+        have hval : mNode (.inr (ticket₁.symm u)) = m (.inr u.val) := by
+          have : encode (.inr (ticket₁.symm u)) = .inr u.val := by simp [encode]
+          rw [← hMapEq, ← this, Finsupp.mapDomain_apply hEncInj]
+        rw [hval, ← eqn]; exact Finsupp.mem_support_iff.mp hl
+  have hWaveMatch (k : Node) : waves (encode k) = waveB (fine k) := by
+    cases k with
+    | inl k₀ =>
+      simp only [waves, twoPartitionWaveRegister, encode, Sum.elim_inl, if_pos (ticket₀ k₀).isLt,
+        waveB, fine, Sum.elim_inl, Bool.false_eq_true, ↓reduceIte, d₀, Real.sq_sqrt (Real.rpow_nonneg state.positive.le _)]
+    | inr k₁ =>
+      simp only [waves, twoPartitionWaveRegister, encode, Sum.elim_inr, if_pos (ticket₁ k₁).isLt,
+        waveB, fine, Sum.elim_inr, ↓reduceIte, d₁, Real.sq_sqrt (Real.rpow_nonneg state.positive.le _)]
+  have hMassNode : (∑ k ∈ mNode.support, |(mNode k : ℝ)|) ≤ 4 := by
+    have hSumEq : (∑ k ∈ mNode.support, |(mNode k : ℝ)|) = ∑ l ∈ m.support, |(m l : ℝ)| := by
+      rw [← hSupportImg, Finset.sum_image (fun x _ y _ h => hEncInj h)]
+      exact Finset.sum_congr rfl fun k hk => by rw [(hNodeMem k hk).2]
+    rw [hSumEq]; exact hMass
+  have hDetPow : (state.amplitude ^ (2 * par.β)) ^ n * state.amplitude ^ par.η =
+      state.amplitude ^ par.detLoss := by
+    rw [← Real.rpow_mul_natCast state.positive.le, ← Real.rpow_add state.positive]
+    congr 1; unfold PhysicalFeedbackParameters.detLoss; ring
+  have hSmallDrift : driftFee * (halo / (w₀ : ℝ)) ≤ tol * state.amplitude ^ par.detLoss := by
+    have hTr := (hTransferEntry.choose_spec.2.2 state.amplitude state.positive hAmpTrans).2 halo hHaloNN le_rfl
+    rw [← width₀, mul_assoc, hDetPow] at hTr
+    exact hTr
+  have hDetPowLe1 : state.amplitude ^ par.detLoss ≤ 1 :=
+    Real.rpow_le_one state.positive.le state.small.le
+      (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
+  have hTge1 : 1 ≤ T := (atlas.integerPacketTransitionCost_spec windows.window windows.closed windows.inside J).1
+  let legA : ℝ := Ac * (((n : ℝ) + 1) * (d₀ : ℝ) + R_hit)
+  have hLegANN : 0 ≤ legA := mul_nonneg hAcNN (add_nonneg (mul_nonneg (by positivity) d₀.property.le) hRhitNN)
+  have hLegCutLeHalo : legA + cutA ≤ halo := by
+    have hG := hPaidSpan (if a.isRight then blockExponent stage + 2 * par.β else blockExponent stage)
+      (if a.isRight then blockExponent stage + 2 * par.β else blockExponent stage)
+      (by cases a <;> simp) (by cases a <;> simp)
+    have h1 : Ac * (legA + cutA) + legA + cutA ≤ halo := by
+      cases a <;> simpa [legA, cutA, d₀, d₁, R_hit, halo, cmpA, Ac, cmp] using hG.2.1
+    have hCutANN : 0 ≤ cutA := by cases a <;> dsimp only [cutA] <;> positivity
+    nlinarith only [h1, hAc, hLegANN, hCutANN]
+  have hW0Le1 : (w₀ : ℝ) ≤ 1 := by
+    rw [width₀]
+    have p := Real.rpow_le_one state.positive.le state.small.le
+      (show 0 ≤ blockExponent stage / 2 - blockExponent stage / 640 by linarith only [blockExponent_pos stage])
+    linarith only [p]
+  have hJointPaid := twoPartition_paid_joint_drift (legA + cutA) (Krow * Rrow)
     (freqFee * Btrans + value * Btrans ^ 3) (w₀ : ℝ) halo
     (state.amplitude ^ par.detLoss) (Cdet : ℝ) frac
     (mul_nonneg hKrow hRrow) w₀.property hW0Le1 hHaloNN hLegCutLeHalo
