@@ -10,7 +10,6 @@ import CriticalEmbedding.Feedback.Neon2LeftRightPhases
 noncomputable section
 
 set_option autoImplicit false
-set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
@@ -173,6 +172,8 @@ theorem room_gaussian_menu_frequency_eq
   change (1 : ℝ) • (P.original j).frequency pt = (P.original j).frequency pt
   exact one_smul ℝ _
 
+attribute [local irreducible] Fintype.equivFin physicalLatticeSite primaryCutoffBody
+
 omit [DecidableEq L] in
 private theorem chargedGridPhaseAt_freq_eq
     {site : MixedPhysicalSite Reg L n M} {owner : M → L}
@@ -184,15 +185,14 @@ private theorem chargedGridPhaseAt_freq_eq
     (E₀ : ReachedGaussianPartition R) (order : ℕ) (step : Pos) (d : ℝ) (slots : ℕ)
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (shape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
-    (packets : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step),
-      RadialFixedMomentPacket (arity v.1) 0 slots)
-    (node : ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots)
+    (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
+      RadialFixedMomentPacket (arity i) 0 slots)
+    (node : Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))), Fin 1 × Fin slots)
     (hAct : physicalLatticeSite (step : ℝ)
         (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).2.val) ∈
         (R node.1.1.val).active) :
     (E₀.chargedGridPhaseAt R order step d
-      (fun i l => E₀.radialSiteMomentAtoms R order i (arity i) (shape i)
-        (packets ⟨i, (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l⟩)) node).2.2 =
+      (fun i l => E₀.radialSiteMomentAtoms R order i (arity i) (shape i) (packets i l)) node).2.2 =
       ((R node.1.1.val).packet.original
         (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)).frequency
         (physicalLatticeSite (step : ℝ)
@@ -206,14 +206,12 @@ private theorem chargedGridPhaseAt_freq_eq
                (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)
                (radialMomentCommonRead (R node.1.1.val).packet.sheet (R node.1.1.val).packet.arity
                  (arity node.1.1) (shape node.1.1)
-                 ((packets ⟨node.1.1,
-                   (Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2⟩).rule.node node.2.2))).val) :=
+                 ((packets node.1.1 node.1.2).rule.node node.2.2))).val) :=
   room_gaussian_menu_frequency_eq R E₀ order node.1.1
     (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)
     (radialMomentCommonRead (R node.1.1.val).packet.sheet (R node.1.1.val).packet.arity
       (arity node.1.1) (shape node.1.1)
-      ((packets ⟨node.1.1,
-        (Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2⟩).rule.node node.2.2))
+      ((packets node.1.1 node.1.2).rule.node node.2.2))
     d hAct
 
 end BasicRoomHelpers
@@ -720,8 +718,8 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∈ (R₀ (room₀ u).val).active :=
       ((E₀.buffer (room₀ u).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₀ _).mp (pick₀ u).2.property)
-    exact h1.trans (chargedGridPhaseAt_freq_eq R₀ E₀ 0 step₀ (d₀ : ℝ) slots₀ arity₀ shape₀ packets₀
-      ((Fintype.equivFin lay₀).symm u) hAct)
+    exact h1.trans (chargedGridPhaseAt_freq_eq R₀ E₀ 0 step₀ (d₀ : ℝ) slots₀ arity₀ shape₀
+      (fun i l => packets₀ ⟨i, index₀ i l⟩) ((Fintype.equivFin lay₀).symm u) hAct)
   have hFreq₁ (k : Fin P₀.weight.count) :
       (src₁ k).frequency =
         ((R₁ (room₁ k).val).packet.original (pick₁ k).1).frequency
@@ -735,9 +733,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
     have hAct : physicalLatticeSite (step₁ : ℝ) (pick₁ k).2.val ∈ (R₁ (room₁ k).val).active :=
       ((E₁.buffer (room₁ k).val).2.trans inter_subset_left)
         ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step₁ _).mp (pick₁ k).2.property)
-    exact h1.trans (chargedGridPhaseAt_freq_eq R₁ E₁ 0 step₁ (d₁ : ℝ) slots₁ arity₁ shape₁ packets₁
-      ((Fintype.equivFin lay₁).symm k) hAct)
-  refine ⟨hPos₀, hPos₁, src₀, src₁, And.intro ?_ (And.intro ?_ ?_)⟩
+    exact h1.trans (chargedGridPhaseAt_freq_eq R₁ E₁ 0 step₁ (d₁ : ℝ) slots₁ arity₁ shape₁
+      (fun i l => packets₁ ⟨i, index₁ i l⟩) ((Fintype.equivFin lay₁).symm k) hAct)
+  refine Exists.intro hPos₀ (Exists.intro hPos₁ (Exists.intro src₀ (Exists.intro src₁ ?_)))
+  refine And.intro ?_ (And.intro ?_ ?_)
   · intro u
     refine ⟨(layoutRaw₀.2 u).1, (rows₀ u).2.2.1, hFreq₀ u, ?_⟩
     simp only [Sum.elim_inl, id_eq, idxClamp_lt hPos₀ u]
