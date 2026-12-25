@@ -54,25 +54,7 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2MainStageOrders
 
-private abbrev bandSetupMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev bandSetupMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-attribute [local instance 2300] bandSetupMapNorm bandSetupMapSpace
-
-private abbrev bandSetupFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-private abbrev bandSetupFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (ChartForm V) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-attribute [local instance 2400] bandSetupFormNorm bandSetupFormSpace
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
