@@ -798,8 +798,10 @@ theorem elect_twoBand_subBall_rules_and_carriers
       hLatWin₀ (room₀ u) (pick₀ u).2.val (pick₀ u).2.property (mem_closedBall_self (half_pos w₀.property).le)
     have hTgtA : physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val ∈ (site.chart (own₀ (room₀ u).val)).target :=
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff _) _ _ (hWinObs₀ (room₀ u).val hWinA)
-    have hMemZ := self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 aNode hWinA hTgtA
-    exact spectralSeparated_of_not_failure (hNotFail aNode hMemZ)
+    -- The exact paid zone is inferred from hNotFail's premise, not merely
+    -- from pointwise evaluations of three unspecified dependent functions.
+    refine spectralSeparated_of_not_failure (hNotFail aNode ?_)
+    exact self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 aNode hWinA hTgtA
   have hSep₁ (v : Fin (Fintype.card lay₁)) :
       SpectralSeparated
         ((R₁ (room₁ v).val).packet.fieldRatio (pick₁ v).1 (physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val)
@@ -814,8 +816,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
       hLatWin₁ (room₁ v) (pick₁ v).2.val (pick₁ v).2.property (mem_closedBall_self (half_pos w₀.property).le)
     have hTgtB : physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val ∈ (site.chart (own₁ (room₁ v).val)).target :=
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff _) _ _ (hWinObs₁ (room₁ v).val hWinB)
-    have hMemZ := self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 bNode hWinB hTgtB
-    exact spectralSeparated_of_not_failure (hNotFail bNode hMemZ)
+    refine spectralSeparated_of_not_failure (hNotFail bNode ?_)
+    exact self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 bNode hWinB hTgtB
   have hKeyRows :=
     twoBand_totalized_keySlotConditioning_of_subBall_nodes cbk hr bank rim stage par hSiteExp
       ord w₀ hWle2t hcG R₀ E₀ trace₀ R₁ E₁ trace₁ hRowBd₀ hRowBd₁ hWinObs₀ hWinObs₁ hGram hPosG
