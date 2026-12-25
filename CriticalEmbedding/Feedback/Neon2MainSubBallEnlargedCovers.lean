@@ -54,115 +54,154 @@ variable {n h_dim : ℕ} {M : Type uM} {L : Type uL}
 local notation "X" => E n
 local notation "Weight" => MixedPhysicalWeight Reg n M
 
-private lemma ec_equivFin_symm_eq {α : Type*} (i₁ i₂ : Fintype α)
-    (l₁ : Fin (@Fintype.card α i₁)) (l₂ : Fin (@Fintype.card α i₂)) (h : l₁.val = l₂.val) :
-    (@Fintype.equivFin α i₁).symm l₁ = (@Fintype.equivFin α i₂).symm l₂ := by
-  cases Subsingleton.elim i₁ i₂
-  exact congrArg (@Fintype.equivFin α i₁).symm (Fin.ext h)
-
-private lemma ec_sigma_equivFin_symm_eq {I₁ I₂ : Type*} [i₁ : Fintype I₁] [i₂ : Fintype I₂]
-    (hI : I₁ = I₂)
-    {n₁ : I₁ → ℕ} {n₂ : I₂ → ℕ} (hn : ∀ i, n₁ i = n₂ (hI ▸ i))
-    {c₁ : (Σ i : I₁, Fin (n₁ i)) → ℕ} {c₂ : (Σ i : I₂, Fin (n₂ i)) → ℕ}
-    (hc : ∀ q : (Σ i : I₁, Fin (n₁ i)), c₁ q = c₂ ⟨hI ▸ q.1, q.2.cast (hn q.1)⟩)
-    (k₁ : Fin (Fintype.card (Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q))))
-    (k₂ : Fin (Fintype.card (Σ q : (Σ i : I₂, Fin (n₂ i)), Fin 1 × Fin (c₂ q))))
-    (hVal : k₁.val = k₂.val) :
-    let e₁ := (Fintype.equivFin (Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q))).symm k₁
-    let e₂ := (Fintype.equivFin (Σ q : (Σ i : I₂, Fin (n₂ i)), Fin 1 × Fin (c₂ q))).symm k₂
-    (⟨⟨hI ▸ e₁.1.1, e₁.1.2.cast (hn e₁.1.1)⟩, e₁.2.1, e₁.2.2.cast (hc e₁.1)⟩ :
-      Σ q : (Σ i : I₂, Fin (n₂ i)), Fin 1 × Fin (c₂ q)) = e₂ := by
-  subst hI
-  have hInst : i₁ = i₂ := Subsingleton.elim i₁ i₂
-  subst hInst
-  have hn' : n₁ = n₂ := funext hn
-  subst hn'
-  have hc' : c₁ = c₂ := funext fun ⟨i, l⟩ => by simpa using hc ⟨i, l⟩
-  subst hc'
-  have hEq : (Fintype.equivFin _).symm k₁ = (Fintype.equivFin _).symm k₂ :=
-    ec_equivFin_symm_eq _ _ k₁ k₂ hVal
-  have hCast : ∀ e : (Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q)),
-      (⟨⟨e.1.1, e.1.2.cast (hn e.1.1)⟩, e.2.1, e.2.2.cast (hc e.1)⟩ :
-        Σ q : (Σ i : I₁, Fin (n₁ i)), Fin 1 × Fin (c₁ q)) = e :=
-    fun ⟨⟨_, _⟩, _, _⟩ => rfl
-  exact (hCast _).trans hEq
-
-omit [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] in
-private def ecEvalNode
-    {site : MixedPhysicalSite Reg L n M} {own : M → L}
-    {j₀ : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {r : ℝ}
-    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own xm) j₀ met
-      (constRadialLaw H₀ (own xm)) (constRadialBody H₀ (own xm)) r xm)
-    (E₀ : ReachedGaussianPartition R) {slots : ℕ} (step : Pos)
-    (pt : ∀ i : ↥E₀.labels, E₀.chargedGridIndex R i step → Fin slots → (R i.val).packet.commonBody)
-    (a : ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots) : StrongDual ℝ X :=
-  let p := (Fintype.equivFin (E₀.chargedGridIndex R a.1.1 step)).symm a.1.2
-  ((R a.1.1.val).packet.original p.1).frequency
-    (physicalLatticeSite (step : ℝ) p.2.val,
-     ((R a.1.1.val).packet.original p.1).offset (physicalLatticeSite (step : ℝ) p.2.val) +
-       (R a.1.1.val).packet.samplingRadius • ((R a.1.1.val).packet.key p.1 (pt a.1.1 p a.2.2)).val)
-
 attribute [local irreducible] Fintype.equivFin physicalLatticeSite primaryCutoffBody
 
-omit [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] in
-set_option backward.isDefEq.respectTransparency false in
-private lemma ec_freq_via_sigma
+omit [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] in
+private lemma ec_freq_step1 {Hh : L → Type*}
     {site : MixedPhysicalSite Reg L n M} {own : M → L}
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {r : ℝ}
     (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own xm) j₀ met
-      (constRadialLaw H₀ (own xm)) (constRadialBody H₀ (own xm)) r xm)
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) r xm)
+    (E₀ : ReachedGaussianPartition R) {slots : ℕ} (hslots : 0 < slots) (step : Pos) (d : ℝ)
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (shape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (node : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step), Fin slots → radialMomentBody (arity v.1))
+    (weight : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step), Fin slots → ℝ)
+    (hpos : ∀ v j, 0 < weight v j) (htot : ∀ v, ∑ j, weight v j = 1)
+    (u : Fin (Fintype.card (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots))) :
+    E₀.chargedGridPhaseData R 0 step d (ecAtoms R E₀ hslots step arity shape node weight hpos htot) u =
+      E₀.chargedGridPhaseAt R 0 step d (ecAtoms R E₀ hslots step arity shape node weight hpos htot)
+        ((Fintype.equivFin (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots)).symm u) := by
+  unfold ReachedGaussianPartition.chargedGridPhaseData
+  refine congrArg (E₀.chargedGridPhaseAt R 0 step d (ecAtoms R E₀ hslots step arity shape node weight hpos htot)) ?_
+  rfl
+
+omit [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] in
+private lemma ec_freq_step2 {Hh : L → Type*}
+    {site : MixedPhysicalSite Reg L n M} {own : M → L}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {r : ℝ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own xm) j₀ met
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) r xm)
+    (E₀ : ReachedGaussianPartition R) {slots : ℕ} (hslots : 0 < slots) (step : Pos) (d : ℝ)
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (shape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (node : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step), Fin slots → radialMomentBody (arity v.1))
+    (weight : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step), Fin slots → ℝ)
+    (hpos : ∀ v j, 0 < weight v j) (htot : ∀ v, ∑ j, weight v j = 1)
+    (u : Fin (Fintype.card (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots))) :
+    (E₀.chargedGridPhaseAt R 0 step d (ecAtoms R E₀ hslots step arity shape node weight hpos htot)
+        ((Fintype.equivFin (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots)).symm u)).2.2 =
+      (((E₀.gaussian R 0 (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u)).menu
+          (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1).mark
+        (radialMomentCommonRead
+          (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.sheet
+          (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.arity
+          (arity (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+          (shape (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+          (node ⟨ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u,
+            ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u⟩
+            (ecSlot (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u)))
+        (d, physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.val)).frequency := by
+  let atoms := ecAtoms R E₀ hslots step arity shape node weight hpos htot
+  let e : ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots :=
+    (Fintype.equivFin (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots)).symm u
+  let i := e.1.1
+  let pick := (Fintype.equivFin (E₀.chargedGridIndex R i step)).symm e.1.2
+  let θ := radialMomentCommonRead (R i.val).packet.sheet (R i.val).packet.arity
+    (arity i) (shape i) (node ⟨i, pick⟩ e.2.2)
+  have hPt : (atoms e.1.1 e.1.2).point e.2.2 = θ := rfl
+  change (((E₀.gaussian R 0 i).menu pick.1).mark ((atoms e.1.1 e.1.2).point e.2.2)
+    (d, physicalLatticeSite (step : ℝ) pick.2.val)).frequency =
+    (((E₀.gaussian R 0 i).menu pick.1).mark θ (d, physicalLatticeSite (step : ℝ) pick.2.val)).frequency
+  exact congrArg (fun a => (((E₀.gaussian R 0 i).menu pick.1).mark a
+    (d, physicalLatticeSite (step : ℝ) pick.2.val)).frequency) hPt
+
+omit [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] in
+private lemma ec_freq_step3 {Hh : L → Type*}
+    {site : MixedPhysicalSite Reg L n M} {own : M → L}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {r : ℝ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own xm) j₀ met
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) r xm)
     (E₀ : ReachedGaussianPartition R) {slots : ℕ} (step : Pos) (d : ℝ)
-    (atoms : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step)) →
-      OriginalAngularAtoms (E₀.gaussian R 0 i).law₀)
-    (hc : ∀ i l, (atoms i l).count = slots)
-    (pt : ∀ i : ↥E₀.labels, E₀.chargedGridIndex R i step → Fin slots → (R i.val).packet.commonBody)
-    (hpt : ∀ i l (s : Fin (atoms i l).count),
-      (atoms i l).point s = pt i ((Fintype.equivFin (E₀.chargedGridIndex R i step)).symm l) (s.cast (hc i l)))
-    (u₁ : Fin (Fintype.card (Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))),
-      Fin 1 × Fin (atoms q.1 q.2).count)))
-    (u₂ : Fin (Fintype.card (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots)))
-    (hVal : u₁.val = u₂.val) :
-    (E₀.chargedGridPhaseData R 0 step d atoms u₁).2.2 =
-      ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).val).packet.original
-          (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).1).frequency
-        (physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).2.val,
-         ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).val).packet.original
-             (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).1).offset
-           (physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).2.val) +
-           (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).val).packet.samplingRadius •
-             ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).val).packet.key
-                 (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂).1
-               (pt (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂)
-                   (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂)
-                   (ecSlot (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u₂))).val) := by
-  let lay₁ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step))),
-    Fin 1 × Fin (atoms q.1 q.2).count
-  let lay₂ := ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots
-  let e₁ : lay₁ := (Fintype.equivFin lay₁).symm u₁
-  let e₂ : lay₂ := (Fintype.equivFin lay₂).symm u₂
-  have hNode : (⟨⟨e₁.1.1, e₁.1.2⟩, e₁.2.1, e₁.2.2.cast (hc e₁.1.1 e₁.1.2)⟩ : lay₂) = e₂ :=
-    ec_sigma_equivFin_symm_eq (I₁ := ↥E₀.labels) (I₂ := ↥E₀.labels) rfl (fun _ => rfl)
-      (fun q => hc q.1 q.2) u₁ u₂ hVal
-  have hData : E₀.chargedGridPhaseData R 0 step d atoms u₁ = E₀.chargedGridPhaseAt R 0 step d atoms e₁ := by
-    unfold ReachedGaussianPartition.chargedGridPhaseData
-    exact congrArg (E₀.chargedGridPhaseAt R 0 step d atoms) (ec_equivFin_symm_eq _ _ u₁ u₁ rfl)
-  have hAct : physicalLatticeSite (step : ℝ) (((Fintype.equivFin (E₀.chargedGridIndex R e₁.1.1 step)).symm e₁.1.2).2.val) ∈ (R e₁.1.1.val).active :=
-    ((E₀.buffer e₁.1.1.val).2.trans inter_subset_left)
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (shape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (node : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step), Fin slots → radialMomentBody (arity v.1))
+    (u : Fin (Fintype.card (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots))) :
+    (((E₀.gaussian R 0 (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u)).menu
+        (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1).mark
+      (radialMomentCommonRead
+        (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.sheet
+        (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.arity
+        (arity (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+        (shape (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+        (node ⟨ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u,
+          ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u⟩
+          (ecSlot (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u)))
+      (d, physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.val)).frequency =
+      ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.original
+          (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1).frequency
+        (physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.val,
+         ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.original
+             (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1).offset
+           (physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.val) +
+           (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.samplingRadius •
+             ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.key
+                 (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1
+               (radialMomentCommonRead
+                 (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.sheet
+                 (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.arity
+                 (arity (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+                 (shape (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+                 (node ⟨ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u,
+                   ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u⟩
+                   (ecSlot (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u)))).val) := by
+  have hAct : physicalLatticeSite (step : ℝ)
+      (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.val ∈
+      (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).active :=
+    ((E₀.buffer _).2.trans inter_subset_left)
       ((mem_physicalLatticeSites _ (isCompact_closedBall _ _) step _).mp
-        (((Fintype.equivFin (E₀.chargedGridIndex R e₁.1.1 step)).symm e₁.1.2).2.property))
-  have hAt := chargedGridPhaseAt_freq_eq (laws := constRadialLaw H₀) (bodies := constRadialBody H₀)
-    R E₀ 0 step d atoms e₁ hAct
-  have hStep : (E₀.chargedGridPhaseData R 0 step d atoms u₁).2.2 =
-      ecEvalNode R E₀ step pt ⟨⟨e₁.1.1, e₁.1.2⟩, e₁.2.1, e₁.2.2.cast (hc e₁.1.1 e₁.1.2)⟩ :=
-    (congrArg (fun p => p.2.2) hData).trans (hAt.trans (congrArg (fun θ : (R e₁.1.1.val).packet.commonBody =>
-      ((R e₁.1.1.val).packet.original (((Fintype.equivFin (E₀.chargedGridIndex R e₁.1.1 step)).symm e₁.1.2).1)).frequency
-        (physicalLatticeSite (step : ℝ) (((Fintype.equivFin (E₀.chargedGridIndex R e₁.1.1 step)).symm e₁.1.2).2.val),
-         ((R e₁.1.1.val).packet.original (((Fintype.equivFin (E₀.chargedGridIndex R e₁.1.1 step)).symm e₁.1.2).1)).offset
-           (physicalLatticeSite (step : ℝ) (((Fintype.equivFin (E₀.chargedGridIndex R e₁.1.1 step)).symm e₁.1.2).2.val)) +
-           (R e₁.1.1.val).packet.samplingRadius •
-             ((R e₁.1.1.val).packet.key (((Fintype.equivFin (E₀.chargedGridIndex R e₁.1.1 step)).symm e₁.1.2).1) θ).val))
-      (hpt e₁.1.1 e₁.1.2 e₁.2.2)))
-  exact hStep.trans (congrArg (ecEvalNode R E₀ step pt) hNode)
+        (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.property)
+  exact room_gaussian_menu_frequency_eq (Hh := Hh) (laws := constRadialLaw Hh) (bodies := constRadialBody Hh)
+    R E₀ 0
+    (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u)
+    (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1
+    _ d hAct
+
+omit [Fintype BIdx] [DecidableEq BIdx] [NormedAddCommGroup F₁] [NormedSpace ℝ F₁] in
+private lemma ec_freq_of_ecAtoms {Hh : L → Type*}
+    {site : MixedPhysicalSite Reg L n M} {own : M → L}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare X} {met : S ≃L[ℝ] StrongDual ℝ S} {r : ℝ}
+    (R : ∀ xm : M, OriginalSpatialSiteRoom (h := h_dim) site (own xm) j₀ met
+      (constRadialLaw Hh (own xm)) (constRadialBody Hh (own xm)) r xm)
+    (E₀ : ReachedGaussianPartition R) {slots : ℕ} (hslots : 0 < slots) (step : Pos) (d : ℝ)
+    (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
+    (shape : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
+    (node : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step), Fin slots → radialMomentBody (arity v.1))
+    (weight : ∀ v : (Σ i : ↥E₀.labels, E₀.chargedGridIndex R i step), Fin slots → ℝ)
+    (hpos : ∀ v j, 0 < weight v j) (htot : ∀ v, ∑ j, weight v j = 1)
+    (u : Fin (Fintype.card (ecLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R i step) slots))) :
+    (E₀.chargedGridPhaseData R 0 step d (ecAtoms R E₀ hslots step arity shape node weight hpos htot) u).2.2 =
+      ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.original
+          (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1).frequency
+        (physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.val,
+         ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.original
+             (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1).offset
+           (physicalLatticeSite (step : ℝ) (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).2.val) +
+           (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.samplingRadius •
+             ((R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.key
+                 (ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).1
+               (radialMomentCommonRead
+                 (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.sheet
+                 (R (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u).val).packet.arity
+                 (arity (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+                 (shape (ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u))
+                 (node ⟨ecRoom (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u,
+                   ecPick (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u⟩
+                   (ecSlot (G := fun i => E₀.chargedGridIndex R i step) (slots := slots) u)))).val) :=
+  ((congrArg (fun p => p.2.2)
+    (ec_freq_step1 R E₀ hslots step d arity shape node weight hpos htot u)).trans
+      (ec_freq_step2 R E₀ hslots step d arity shape node weight hpos htot u)).trans
+    (ec_freq_step3 R E₀ step d arity shape node u)
 
 /-- **Enlarged W2 Covers + Totalized `rim.affine` Registers + One-Call Carrier Transfer**:
 Given elected sub-ball nodes `(node₀, node₁)` and positive weights `(wt₀, wt₁)` (zero `cbk`!):
@@ -474,16 +513,10 @@ theorem build_twoBand_enlarged_covers_and_rim_carriers
   -- 5. Exact frequency equality for every `src₀ u` and `src₁ k`
   have hFreq₀ (u : Fin U₀.weight.count) :=
     (layoutRaw₀.1 u).2.2.2.1.trans
-      (ec_freq_via_sigma R₀ E₀ step₀ (d₀ : ℝ) atoms₀ (fun _ _ => rfl)
-        (fun i p s => radialMomentCommonRead (R₀ i.val).packet.sheet (R₀ i.val).packet.arity
-          (arity₀ i) (shape₀ i) (node₀ ⟨i, p⟩ s))
-        (fun _ _ _ => rfl) u u rfl)
+      (ec_freq_of_ecAtoms R₀ E₀ hslots₀ step₀ (d₀ : ℝ) arity₀ shape₀ node₀ weight₀ hpos₀ htot₀ u)
   have hFreq₁ (k : Fin P₀.weight.count) :=
     (layoutRaw₁.1 k).2.2.2.1.trans
-      (ec_freq_via_sigma R₁ E₁ step₁ (d₁ : ℝ) atoms₁ (fun _ _ => rfl)
-        (fun i p s => radialMomentCommonRead (R₁ i.val).packet.sheet (R₁ i.val).packet.arity
-          (arity₁ i) (shape₁ i) (node₁ ⟨i, p⟩ s))
-        (fun _ _ _ => rfl) k k rfl)
+      (ec_freq_of_ecAtoms R₁ E₁ hslots₁ step₁ (d₁ : ℝ) arity₁ shape₁ node₁ weight₁ hpos₁ htot₁ k)
   refine ⟨hPos₀, hPos₁, src₀, src₁, ?_⟩
   constructor
   · intro u
