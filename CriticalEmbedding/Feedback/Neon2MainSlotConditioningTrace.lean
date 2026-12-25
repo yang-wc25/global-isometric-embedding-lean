@@ -350,9 +350,9 @@ theorem slotConditioning_of_originalRadialRoomTrace
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, _, hwindow, _, _, hfields⟩ := trace
   subst hnormal
   have hcP : c ∈ P_old.window := hwindow ▸ hc
-  revert j_r θ_r hsep
-  refine forall_of_equiv_apply labels fun j_p => ?_
-  intro θ_r hsep
+  have hj_r_eq : labels (labels.symm j_r) = j_r := labels.apply_symm_apply j_r
+  generalize labels.symm j_r = j_p at hj_r_eq
+  subst hj_r_eq
   let read := (hfields j_p).choose
   have hread := (hfields j_p).choose_spec
   have hratio_whole := hread.2.2.1
@@ -564,6 +564,67 @@ theorem localPhaseExtension_eqOn_rim_affine
       ((rim.affine site.center site.scale o ξ (-(ξ c))).bodyIn hzRimBody)
   exact h1.trans h2.symm
 
+private lemma mk_keySlotConditioningWitness
+    {n : ℕ} {M : Type uM} {L : Type uL} {S₀ : Type}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L]
+    [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
+    (j : S₀ ≃ₗ[ℝ] SymmetricSquare (E n))
+    (site : MixedPhysicalSite Reg L n M)
+    (rim : MaterialPhaseCollar site.atlas site.window)
+    (phase : Reg → M → ℝ) (wave : Reg → ℝ)
+    (keyOwner : Reg → L) (keyCenter : Reg → E n) (keyScale : Reg → Pos)
+    (stage : ℕ) (par : PhysicalFeedbackParameters n stage)
+    (ord : ℕ) (w : Pos)
+    {floor cap_ang B_row I_row : ℝ} {freq : ℝ≥0} {Bβ cG G₀ B_gram B_comp B_left : ℝ}
+    (key : Reg)
+    (x_exp : ℝ)
+    (hband : x_exp = blockExponent stage ∨ x_exp = blockExponent stage + 2 * par.β)
+    (hdEq : (keyScale key : ℝ) = Real.sqrt (site.amplitude ^ x_exp))
+    (hwaveEq : wave key = (keyScale key : ℝ) ^ 2)
+    (hδLe : site.δ ≤ (keyScale key : ℝ) ^ 2)
+    (Host : Type)
+    (law : Host → ∀ l, Measure (NativeMarkSource 96 l))
+    (body : Host → ∀ l, Set (NativeMarkSource 96 l))
+    (yc : E n)
+    (N₁ : NormalMeanChart S₀ (criticalDim n - n) site.reference (site.chart (keyOwner key)) site.σ)
+    (P : MaterialHaarRoom law body N₁ yc)
+    (j_slot : Fin P.count)
+    (hc : keyCenter key ∈ P.window)
+    (t : body (P.sheet j_slot) (P.arity j_slot))
+    (t_row R₀ R_B F₀ E₀ : ℝ)
+    (hmet : N₁.metric = (fun _ => registeredStressCoordinateMetric n))
+    (hstress : N₁.stress = j)
+    (hcond : Nonempty (SlotInverseConditioning P j_slot (keyCenter key) hc t
+      (site.amplitude ^ par.η) floor cap_ang B_gram B_comp B_left))
+    (hfreqBd : ‖(P.original j_slot).frequency
+      (keyCenter key, (P.original j_slot).offset (keyCenter key) + P.samplingRadius • t.val)‖ ≤ (freq : ℝ))
+    (hrightBd : ‖(P.original j_slot).angular.right
+      (keyCenter key, (P.original j_slot).offset (keyCenter key) + P.samplingRadius • t.val)‖ ≤ Bβ)
+    (hrow : PurchasedNormalRowBounds N₁ (registeredStressCoordinateMetric n) ord P.window t_row B_row I_row)
+    (hwle : (w : ℝ) ≤ 2 * t_row)
+    (hphase : Set.EqOn (phase key)
+      (rim.affine site.center site.scale (keyOwner key)
+        ((P.original j_slot).frequency
+          (keyCenter key, (P.original j_slot).offset (keyCenter key) + P.samplingRadius • t.val))
+        (-((P.original j_slot).frequency
+          (keyCenter key, (P.original j_slot).offset (keyCenter key) + P.samplingRadius • t.val)
+          (keyCenter key)))).phase
+      ((site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) ((w : ℝ) / 2)))
+    (hgeom : PhysicalSourceRowGeometry N₁.stress site.slope
+      (site.G ∘ ((site.chart (keyOwner key)).symm : E n → M))
+      N₁.frame (fun _ => ContinuousLinearMap.id ℝ (CriticalEmbedding.E (criticalDim n - n)))
+      (P.window ∩ (site.chart (keyOwner key)).target) (P.window ∩ (site.chart (keyOwner key)).target)
+      w 1 ord cG G₀ R₀ R_B F₀ E₀)
+    (hwinObs : P.window ⊆ site.obs (keyOwner key))
+    (hballWin : Metric.closedBall (keyCenter key) ((w : ℝ) / 2) ⊆ P.window) :
+    KeySlotConditioningWitness.{uM, uL, 0} j site rim phase wave keyOwner keyCenter keyScale
+      stage par ord w floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key :=
+  ⟨x_exp, hband, hdEq, hwaveEq, hδLe, Host, law, body, yc, N₁, P, j_slot, hc, t,
+    t_row, R₀, R_B, F₀, E₀, hmet, hstress, hcond, hfreqBd, hrightBd,
+    hrow, hwle, hphase, hgeom, hwinObs, hballWin⟩
+
 /-- **One-Call `KeySlotConditioningWitness` Assembler (`keySlotConditioningWitness_of_radialRoom`)**:
 Combines `slotConditioning_of_originalRadialRoomTrace`, `physicalSourceRowGeometry_of_normalMeanChart`,
 and `localPhaseExtension_eqOn_rim_affine` to construct `KeySlotConditioningWitness.{uM, uL, 0}`
@@ -743,18 +804,31 @@ theorem keySlotConditioningWitness_of_radialRoom
   have hGeom := physicalSourceRowGeometry_of_normalMeanChart site (keyOwner key) R.normal
     (registeredStressCoordinateMetric n) hRowBounds Ω hΩopen hΩsubDom hΩsubWin w hWle2t hcG
     (by rw [hΩeq]; exact hGram) (by rw [hΩeq]; exact hPos)
-  refine ⟨x_exp, hband, hdEq, hwaveEq, hδLe,
-    nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+  have hRowP : PurchasedNormalRowBounds R.normal (registeredStressCoordinateMetric n) ord P_α.window t_row B_row I_row :=
+    hwinEq.symm ▸ hRowBounds
+  have hWinObsP : P_α.window ⊆ site.obs (keyOwner key) := hwinEq.symm ▸ hWinObs
+  have hBallWinP : Metric.closedBall (keyCenter key) ((w : ℝ) / 2) ⊆ P_α.window := hwinEq.symm ▸ hBallWin
+  have hPhaseP : Set.EqOn (phase key)
+      (rim.affine site.center site.scale (keyOwner key)
+        ((P_α.original j_slot).frequency
+          (keyCenter key, (P_α.original j_slot).offset (keyCenter key) + P_α.samplingRadius • t_cell.val))
+        (-((P_α.original j_slot).frequency
+          (keyCenter key, (P_α.original j_slot).offset (keyCenter key) + P_α.samplingRadius • t_cell.val)
+          (keyCenter key)))).phase
+      ((site.chart (keyOwner key)).symm '' Metric.closedBall (keyCenter key) ((w : ℝ) / 2)) := by
+    rw [hfreqEq]
+    exact hPhaseEq
+  exact mk_keySlotConditioningWitness j₀ site rim phase wave keyOwner keyCenter keyScale
+    stage par ord w key x_exp hband hdEq hwaveEq hδLe
+    (nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
       (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart (keyOwner key)) j₀ g
-      (originalCutoffBody atlas chart (keyOwner key)),
-    fun _ k => volume, fun _ k => nativeSamplingUnitBall k,
-    yc, R.normal, P_α, j_slot, hc', t_cell, t_row,
-    (∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead R.normal.stress l‖) * B_row,
-    1 + I_row, 2, 1,
-    R.metric_eq, R.tensor_eq, hcond, hfreqBd, hrightBd,
-    hwinEq.symm ▸ hRowBounds, hWle2t, ?_, hGeom, hwinEq.symm ▸ hWinObs, hwinEq.symm ▸ hBallWin⟩
-  rw [hfreqEq]
-  exact hPhaseEq
+      (originalCutoffBody atlas chart (keyOwner key)))
+    (fun _ k => volume) (fun _ k => nativeSamplingUnitBall k)
+    yc R.normal P_α j_slot hc' t_cell t_row
+    ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead R.normal.stress l‖) * B_row)
+    (1 + I_row) 2 1
+    R.metric_eq R.tensor_eq hcond hfreqBd hrightBd
+    hRowP hWle2t hPhaseP hGeom hWinObsP hBallWinP
 
 end ConditioningTraceBridge
 
