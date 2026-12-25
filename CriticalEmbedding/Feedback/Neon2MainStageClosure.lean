@@ -205,8 +205,32 @@ theorem exists_stage_twoBand_closure_pack
             ((radius / 2) * site.amplitude ^ (par.β / 2)) p)
           (E₁ : ReachedGaussianPartition R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
-          (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
-          (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
+          (w₀ : ℝ)
+          (bumps₀ : ReachedGaussianPartition.PhysicalBumps
+            (H := fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₀)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx))) R₀ E₀ w₀)
+          (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
+          (w₁ : ℝ)
+          (bumps₁ : ReachedGaussianPartition.PhysicalBumps
+            (H := fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx))
+            (owner := own₁)
+            (law := constRadialLaw (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx)))
+            (body := constRadialBody (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx))) R₁ E₁ w₁)
+          (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
           (step₀ step₁ : Pos)
           (slots₀ : ℕ) (reserve₀ : ℝ≥0) (slots₁ : ℕ) (reserve₁ : ℝ≥0),
           0 < reserve₀ → 0 < reserve₁ →
@@ -222,10 +246,54 @@ theorem exists_stage_twoBand_closure_pack
             (∀ i j, IsOpen (U₀ i j) ∧ ENNReal.ofReal (reserve₀ : ℝ) ≤ radialMomentHaar (arity₀ i) (U₀ i j)) →
             (∀ i j, IsOpen (U₁ i j) ∧ ENNReal.ofReal (reserve₁ : ℝ) ≤ radialMomentHaar (arity₁ i) (U₁ i j)) →
           ∀ halo : ℝ, 0 ≤ halo → halo ≤ w₀ →
-          let Sites₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀
-          let Sites₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁
-          let Bank₀ := Σ i : ↥E₀.labels, E₀.chargedGridIndex R₀ i step₀ × Fin slots₀
-          let Bank₁ := Σ i : ↥E₁.labels, E₁.chargedGridIndex R₁ i step₁ × Fin slots₁
+          let Sites₀ := Σ i : ↥E₀.labels,
+            ReachedGaussianPartition.chargedGridIndex
+              (H := fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))
+              (owner := own₀)
+              (law := constRadialLaw (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx)))
+              (body := constRadialBody (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))) R₀ E₀ i step₀
+          let Sites₁ := Σ i : ↥E₁.labels,
+            ReachedGaussianPartition.chargedGridIndex
+              (H := fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))
+              (owner := own₁)
+              (law := constRadialLaw (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx)))
+              (body := constRadialBody (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))) R₁ E₁ i step₁
+          let Bank₀ := Σ i : ↥E₀.labels,
+            ReachedGaussianPartition.chargedGridIndex
+              (H := fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))
+              (owner := own₀)
+              (law := constRadialLaw (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx)))
+              (body := constRadialBody (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))) R₀ E₀ i step₀ × Fin slots₀
+          let Bank₁ := Σ i : ↥E₁.labels,
+            ReachedGaussianPartition.chargedGridIndex
+              (H := fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))
+              (owner := own₁)
+              (law := constRadialLaw (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx)))
+              (body := constRadialBody (fun idx => nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+                weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+                (originalCutoffBody atlas chart idx))) R₁ E₁ i step₁ × Fin slots₁
           let Node := Bank₀ ⊕ Bank₁
           let centers : Node → E n := Sum.elim
             (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
