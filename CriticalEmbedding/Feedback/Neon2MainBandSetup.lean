@@ -18,7 +18,7 @@ set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory
+open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory Matrix
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators Classical ContDiff Topology NNReal ENNReal ComplexOrder Pointwise
 
@@ -31,6 +31,7 @@ open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
 open CriticalEmbedding.Incidence.MasterGroup CriticalEmbedding.Incidence.FundedGraph
 open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding

@@ -63,7 +63,7 @@ set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory Module Submodule
+open Set Function Metric Filter Manifold IsManifold Bundle MeasureTheory Module Submodule Matrix
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators Classical ContDiff Topology NNReal ENNReal Pointwise
 
@@ -75,6 +75,7 @@ open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Endpoint.PrimaryGaussianTransport
 open CriticalEmbedding.Installation CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Incidence CriticalEmbedding.Incidence.OldRows
 open CriticalEmbedding.Incidence.FundedInventory CriticalEmbedding.Incidence.MasterGroup
 open CriticalEmbedding.Incidence.FundedGraph
@@ -99,6 +100,7 @@ open CriticalEmbedding.Feedback.Neon2MainPaletteAdapter
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
+open CriticalEmbedding.Feedback.Neon2SlotConditioningAlgebra
 open CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 open CriticalEmbedding.Feedback.Neon2MainSubBallJointElection
 open CriticalEmbedding.Feedback.Neon2MainSubBallElectionBridge
