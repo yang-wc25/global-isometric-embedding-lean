@@ -613,7 +613,7 @@ theorem exists_stage_twoBand_closure_pack
     (hobs : ObservedQuarticBlockPrices chosen twoBandStageAComparison twoBandStageAVelocity)
     {tolerance physical γ scalar : ℝ} (hγ : 0 < γ)
     (quote : bank.WeakMaterialQuote tolerance physical γ scalar
-      ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade))
+      ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade))
     (slots : ℕ) (reserveSlot velocitySlot : ℝ)
     (hslots : 0 < slots) (hResPos : 0 < reserveSlot) (hVelPos : 0 < velocitySlot)
     (hstrata_st :
