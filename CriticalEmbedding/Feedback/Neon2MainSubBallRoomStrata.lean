@@ -15,9 +15,11 @@ noncomputable section
 
 set_option autoImplicit false
 set_option cleanup.letToHave false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
-set_option maxHeartbeats 1200000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
+set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -124,20 +126,20 @@ theorem room_resonanceFree_subBall_and_openStrata
     (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart (registeredStressCoordinateMetric n)
       (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
     (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
     {i : L} {site : MixedPhysicalSite Reg L n M} {xm : M} {a : ℝ} (ha : 0 < a)
     (R : OriginalSpatialSiteRoom (h := criticalDim n - n) site i j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)) a xm)
     (trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true)
@@ -297,7 +299,7 @@ theorem room_resonanceFree_subBall_and_openStrata
   have hθOf (j : Fin R.packet.count) (u : NativeMarkSource 96 (arity j + 1))
       (hu : u ∈ nativeRadialBody (nativeSamplingUnitBall (arity j))) :
       castJ j u ∈ nativeRadialBodies
-        (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
             (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet j) (R.packet.arity j) := by
