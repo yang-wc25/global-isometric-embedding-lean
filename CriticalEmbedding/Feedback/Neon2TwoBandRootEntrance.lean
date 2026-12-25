@@ -1,3 +1,4 @@
+import CriticalEmbedding.Feedback.Neon2PostInstallCapLedger
 import CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
 import CriticalEmbedding.Coefficients.NativeMaterialWindowLoss
 import CriticalEmbedding.Feedback.Neon2RootQuadraticSampling
@@ -75,6 +76,7 @@ open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Feedback.Neon2TwoBandStage2Bridge
 open CriticalEmbedding.Feedback.Neon2HighOrderRoomJets
+open CriticalEmbedding.Feedback.Neon2PostInstallCapLedger
 open CriticalEmbedding.Feedback.Neon2TwoBandRootRooms
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
 open scoped CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.NativeRadialOperators
@@ -762,38 +764,30 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   choose angleCap hAngleCapPos _ hAngleBound using fun k : ℕ =>
     quote.radial_primary_moment_entry geometry (parAt k) (observer k) (ordersBand0 k) (degrees k)
       (slow k) (jointCost k) (angular k) coord (epsAt k) (heps k)
-  let stageLateCap : ℕ → ℝ := fun k =>
-    min (pdeEntry k) (min (angleCap k) (min (originalChargedGridRowCap (parAt k) (detPrice k))
-      (min (charges.cap atlas geometry (parAt k) (slow k) (jointCost k) (epsAt k) : ℝ)
-        (min (wideCap k) (min (laterPerturb k) (min (laterEntry₂ k) (extraCap k)))))))
-  have hStageLatePos (k : ℕ) : 0 < stageLateCap k :=
-    lt_min (hPdePos k) (lt_min (hAngleCapPos k)
-      (lt_min (originalChargedGridRowCap_spec (parAt k) (detPrice k)).1
-        (lt_min (charges.cap atlas geometry (parAt k) (slow k) (jointCost k) (epsAt k)).property
-          (lt_min (hWideCapPos k) (lt_min (hLaterPerturbPos k) (lt_min (hLaterEntry₂Pos k) (hExtraPos k)))))))
-  let caps' : ℕ → ℝ := fun k => if k = 0 then oldCaps 0 else min (oldCaps k) (stageLateCap k)
-  have hCaps'LeOld (k : ℕ) : caps' k ≤ oldCaps k := by
-    by_cases hk : k = 0
-    · simp only [caps', if_pos hk]; exact le_rfl
-    · simp only [caps', if_neg hk]; exact min_le_left _ _
-  have hCaps'Pos (k : ℕ) : 0 < caps' k := by
-    by_cases hk : k = 0
-    · simp only [caps', if_pos hk]; exact (oldPaid 0).1
-    · simp only [caps', if_neg hk]; exact lt_min (oldPaid k).1 (hStageLatePos k)
-  have hCaps'LeInit (k : ℕ) : caps' k ≤ initial k := (hCaps'LeOld k).trans (oldPaid k).2
-  have hCaps'Zero : caps' 0 = initial 0 := by simp only [caps', if_pos rfl]; exact oldZero
-  have hCaps'LeLate (k : ℕ) (hk : k ≠ 0) : caps' k ≤ stageLateCap k := by
-    simp only [caps', if_neg hk]; exact min_le_right _ _
+  let lateCaps : LateCaps :=
+    ⟨pdeEntry, angleCap, fun k => originalChargedGridRowCap (parAt k) (detPrice k),
+      fun k => (charges.cap atlas geometry (parAt k) (slow k) (jointCost k) (epsAt k) : ℝ),
+      wideCap, laterPerturb, laterEntry₂, extraCap⟩
+  have hLatePos (k : ℕ) (_hk : k ≠ 0) (key : LateCapKey) : 0 < lateCaps.read key k := by
+    cases key
+    · exact hPdePos k
+    · exact hAngleCapPos k
+    · exact (originalChargedGridRowCap_spec (parAt k) (detPrice k)).1
+    · exact (charges.cap atlas geometry (parAt k) (slow k) (jointCost k) (epsAt k)).property
+    · exact hWideCapPos k
+    · exact hLaterPerturbPos k
+    · exact hLaterEntry₂Pos k
+    · exact hExtraPos k
+  let caps' : ℕ → ℝ := lateCaps.fold oldCaps
+  have hCaps'Pos := lateCaps.fold_pos oldCaps (fun k => (oldPaid k).1) hLatePos
+  have hCaps'LeInit (k : ℕ) : caps' k ≤ initial k :=
+    (lateCaps.fold_le_old oldCaps k).trans (oldPaid k).2
   have hCaps'LeExtra (k : ℕ) (hk : k ≠ 0) : caps' k ≤ extraCap k :=
-    (hCaps'LeLate k hk).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-        ((min_le_right _ _).trans (min_le_right _ _)))))))
+    lateCaps.fold_read oldCaps (r := k) le_rfl hk .extra
   have hh₀Spec := installedQuarticAmplitude_spec atlas chosen initial hinitPos guard hguard
-  have hh₀CapsSpec := installedQuarticAmplitude_spec atlas chosen caps' hCaps'Pos guard hguard
-  have hAmpEq' : installedQuarticAmplitude atlas chosen caps' guard hguard = h₀ :=
-    installedQuarticAmplitude_initial_congr atlas chosen caps' initial guard hguard hCaps'Zero
-  have h₀LeCap0 : h₀ ≤ finiteExitCap atlas chosen caps' guard hguard 0 := by
-    rw [← hAmpEq']; exact hh₀CapsSpec.2.2
+  have h₀LeCap0 : h₀ ≤ finiteExitCap atlas chosen caps' guard hguard 0 :=
+    lateCaps.installed_entry_paid atlas chosen oldCaps initial guard hguard oldZero
+      (fun k => (oldPaid k).1) hLatePos
   have hInitStd : PhysicalIterationStandard atlas centers eScale hsmallE chosen.block g _
       ((eScale : ℝ) * μ) 0
       (PhysicalIterationState.first (n := n) (M := M) h₀ hh₀Spec.1 hh₀Spec.2.1) := hBlockEnt.1
@@ -818,14 +812,10 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       ((eScale : ℝ) * μ) (fun k => (parAt k).β)
       (finiteExitCap atlas chosen caps' guard hguard) guard _ _ hReached
   have hAmpOldCap : state.amplitude ≤ finiteExitCap atlas chosen oldCaps guard hguard stage :=
-    hAmpCap.trans (finiteExitCap_mono atlas chosen caps' oldCaps guard hguard hCaps'LeOld stage)
-  have hAmpLate (hne : stage ≠ 0) : state.amplitude ≤ stageLateCap stage :=
-    hAmpCap.trans ((finiteExitCap_le_uniform atlas chosen caps' guard hguard stage).trans
-      ((min_le_left _ _).trans (hCaps'LeLate stage hne)))
-  have hAmpExtra (hne : stage ≠ 0) : state.amplitude ≤ extraCap stage :=
-    (hAmpLate hne).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-      ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-        ((min_le_right _ _).trans (min_le_right _ _)))))))
+    hAmpCap.trans (lateCaps.old_exit_cap_le atlas chosen oldCaps guard hguard stage)
+  have hAmpAt (hne : stage ≠ 0) (key : LateCapKey) : state.amplitude ≤ lateCaps.read key stage :=
+    lateCaps.read_reached atlas chosen oldCaps guard hguard hAmpCap hne key
+  have hAmpExtra (hne : stage ≠ 0) : state.amplitude ≤ extraCap stage := hAmpAt hne .extra
   -- Verify PDE entry, charge cap, row return, primary budget, and wide cap at `(stage, state)`.
   have hPdeAt : state.amplitude ≤ pdeEntry stage := by
     cases stage with
@@ -835,7 +825,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         rw [hSlow0Eq, hJoint0Eq]; rfl
       rw [hZeroPde]
       exact hAmpInit.trans hh₀LeInitDens
-    | succ k => exact (hAmpLate (Nat.succ_ne_zero k)).trans (min_le_left _ _)
+    | succ k => exact hAmpAt (Nat.succ_ne_zero k) .pde
   have hChargeCapAt : state.amplitude ≤
       (charges.cap atlas geometry (parAt stage) (slow stage) (jointCost stage) (epsAt stage) : ℝ) := by
     cases stage with
@@ -843,8 +833,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       rw [hSlow0Eq, hJoint0Eq]
       exact hAmpInit.trans (hh₀LeTaylor₀.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))
     | succ k =>
-      exact (hAmpLate (Nat.succ_ne_zero k)).trans
-        ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))
+      exact hAmpAt (Nat.succ_ne_zero k) .charge
   have hRowReturnAt : OriginalChargedRowReturnAt (parAt stage) (detPrice stage) state.amplitude := by
     cases stage with
     | zero =>
@@ -853,8 +842,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           ((min_le_right _ _).trans (min_le_left _ _))))))
     | succ k =>
       exact originalChargedRowReturnAt_of_cap (parAt (k + 1)) (detPrice (k + 1)) state.positive
-        ((hAmpLate (Nat.succ_ne_zero k)).trans
-          ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))))
+        (hAmpAt (Nat.succ_ne_zero k) .row)
   have hPrimaryAt : (9 / 8 : ℝ) < ((degrees stage + 1 : ℕ) : ℝ) * (parAt stage).β →
       quote.RadialPrimaryBudget geometry (parAt stage) (nativeGridFeedbackDepth n stage - 520)
         (observer stage) (ordersBand0 stage) (degrees stage) (slow stage) (jointCost stage)
@@ -868,16 +856,14 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))))
     | succ k =>
       exact hAngleBound (k + 1) hgap state.amplitude state.positive
-        ((hAmpLate (Nat.succ_ne_zero k)).trans ((min_le_right _ _).trans (min_le_left _ _)))
+        (hAmpAt (Nat.succ_ne_zero k) .angle)
   have hWideBound : 256 * Real.sqrt (state.amplitude ^ blockExponent stage) <
       ((1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)) / 4 := by
     cases stage with
     | zero => exact hWide₀ state.amplitude state.positive (hAmpInit.trans hh₀LeWide₀)
     | succ k =>
       exact hWide (k + 1) state.amplitude state.positive
-        ((hAmpLate (Nat.succ_ne_zero k)).trans
-          ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-            ((min_le_right _ _).trans (min_le_left _ _))))))
+        (hAmpAt (Nat.succ_ne_zero k) .wide)
   -- Width arm & Stage-0 divided curvature bounds at `(stage, state)`.
   have hGradeStOuter : (chosen.block stage).grade = Checks.outputGrade (blockExponent stage) :=
     (hobs.prices stage).1
@@ -934,8 +920,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       rwa [← hordEq]
     | succ k =>
       exact hLaterFA (k + 1) μ L α μpos.le μone state hStd
-        ((hAmpLate (Nat.succ_ne_zero k)).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-          ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))))))
+        (hAmpAt (Nat.succ_ne_zero k) .perturb)
         hLowLt.le
   have hRoomsTwoBand :
       ∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
@@ -1192,9 +1177,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           simpa only [hScaleEq0] using And.intro hR0' (And.intro hD0' hF0')
         | succ k =>
           have hAmpEntryK : state.amplitude ≤ laterEntry₂ (k + 1) :=
-            (hAmpLate (Nat.succ_ne_zero k)).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-              ((min_le_right _ _).trans ((min_le_right _ _).trans ((min_le_right _ _).trans
-                ((min_le_right _ _).trans (min_le_left _ _)))))))
+            hAmpAt (Nat.succ_ne_zero k) .frame
           have hYDom : y xm ∈ N.domain := (observed (Metric.mem_closedBall_self (by positivity))).2
           obtain ⟨_, hRk, hDk, hFk⟩ := hLaterBand₂ (k + 1) a member centers (starts i (centers i)) hsmallE
             state guard (J₂ (k + 1) + 514) hStd hFAStage hExpSt le_rfl hAmpEntryK
