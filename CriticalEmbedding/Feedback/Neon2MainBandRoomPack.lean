@@ -5,7 +5,6 @@ import CriticalEmbedding.Feedback.Neon2MainRoomTransportPack
 noncomputable section
 
 set_option autoImplicit false
-set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
@@ -34,6 +33,12 @@ open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Coefficients.NativeStress CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2SubBallQuadrature
+open CriticalEmbedding.Feedback.Neon2FullRadialSubBall
+open CriticalEmbedding.Feedback.Neon2TransportMenuJets
+open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
+open CriticalEmbedding.Feedback.Neon2MainCokernelFloor
+open CriticalEmbedding.Feedback.Neon2MainCellSlowJets
+open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2LetterAttenuation
 open CriticalEmbedding.Feedback.Neon2ContinuumTransportMenu
 open CriticalEmbedding.Feedback.Neon2QuantitativeTransportBounds
@@ -284,7 +289,7 @@ theorem band_room_pack_of_uniform_prices
       ∀ (i : ↥E₀.labels),
         let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
           (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain)
-          (closure (ball (R i.val).center (4 * (w : ℝ)))) isCompact_closure
+          (closure (ball (R i.val).center (4 * (w : ℝ)))) (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
           (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact closedBall_subset_ball (by linarith only [w.property]))
         let graph := purchasedGlobalKernelGraph D_Obig (R i.val).center (ball (R i.val).center (8 * (w : ℝ)))
           isOpen_ball (mem_ball_self (mul_pos (by norm_num) w.property)) Subset.rfl
@@ -858,7 +863,7 @@ theorem band_room_pack_of_uniform_prices
       (isClosed_tsupport _) (hGuardSpec i).2.2.1
   have hBase := room_base_sourcePrices_and_shapeSource site (own i.val) j₀ (registeredStressCoordinateMetric n)
     (R i.val).normal (R i.val).tensor_eq O O_eta O_big (R i.val).packet.window
-    isOpen_ball isOpen_ball hOOeta hClEtaBig isCompact_closure
+    isOpen_ball isOpen_ball hOOeta hClEtaBig (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
     ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
     (tsupport (guard i)) hGuardComp (hGuardSpec i).2.1
     J_neu N_geo (by omega) w w hw1 hwLe hwLe (hPaidRow i) hBrow0 hIrow0 hcG hG₀ hEsyn0
@@ -893,7 +898,7 @@ theorem band_room_pack_of_uniform_prices
     continuous_const.add ((angularVector_continuous _ (radialMomentCoordinate_continuous (arity i))).const_smul ρ_sub)
   have hΩ_ang_spec := room_subBall_ang_open_nbhd (arity i) (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
   let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
-    O_big isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain) (closure O_eta) isCompact_closure hClEtaBig
+    O_big isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain) (closure O_eta) (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _) hClEtaBig
   have hPackEx :=
     room_subBall_transport_pack_of_trace cbk hr bank hsmoothShape hsmoothJet (R i.val) (trace i) (arity i) (hShape i)
       (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
@@ -906,7 +911,7 @@ theorem band_room_pack_of_uniform_prices
       (hAngNorm i) (hMassBd i) hmMassPos hMmass1 hM0nn hγCone hMHmat hc hcIntr hMll
       hBraw0 hCosc0 hSlow2nn hIrow0 hBrow0 hMP0 hMincl0 hChist1 hCtr0 hOsc1 hOscCone
       hm hm1 w d w_big w hw1 hdw hwwbig hwwbig gap hgap hgap1 hRatioGap hScaleGap hPair
-      O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig isCompact_closure
+      O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
       (hBall8Win i) hObigTarget hObigSiteWin (convex_ball _ _)
       (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property)) (R i.val).center c₀
       hRowJ hDerJ hFrJ hInvBd ε_cok hε0 hε1 hε2 (hCloseCok i)
@@ -936,7 +941,7 @@ theorem band_room_pack_of_uniform_prices
         let hHomEx := hUnifHom _ (hDimLe i) w d site.slope gap hm hm1 hw1 hdw hgap hPair
           (site.G ∘ ((site.chart (own i.val)).symm : E n → M)) (R i.val).normal.frame
           (fun _ => ContinuousLinearMap.id ℝ (E (criticalDim n - n)))
-          O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig isCompact_closure
+          O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
           (R i.val).center (mem_ball_self (mul_pos (by norm_num) w.property))
           ((∑ l : Fin (criticalDim n - n), ‖physicalNormalColumnRead j₀ l‖) * B_row) (1 + I_row) 2 1
           hGeoHom hHessHom hSynHom _ K_ang hΩ_ang_spec.1 hΩ_ang_spec.2.1 hΩ_ang_spec.2.2.1
