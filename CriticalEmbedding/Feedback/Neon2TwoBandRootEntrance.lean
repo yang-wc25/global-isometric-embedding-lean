@@ -1055,23 +1055,52 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       have member : a ∈ rooms.centers := (hSlots xm).1
       have innerY : centers i + (eScale : ℝ) • y xm ∈ Metric.ball (atlas.chart i a) (rooms.radius a / 8) := by
         rw [coord xm]; exact (hSlots xm).2
+      have hChartEq : (atlas.chart i) xm = (extChartAt 𝓘(ℝ, E n) (i : M)) xm :=
+        congrArg (fun e : PartialEquiv M (E n) => e xm) (charts i)
       have target : centers i + (eScale : ℝ) • y xm ∈ (extChartAt 𝓘(ℝ, E n) (i : M)).target := by
         rw [coord xm]
-        simpa only [show (atlas.chart i) xm = (extChartAt 𝓘(ℝ, E n) (i : M)) xm from
-          congrArg (fun e : PartialEquiv M (E n) => e xm) (charts i)] using
-          (extChartAt 𝓘(ℝ, E n) (i : M)).map_source (hx xm)
+        change (atlas.chart i) xm ∈ (extChartAt 𝓘(ℝ, E n) (i : M)).target
+        rw [hChartEq]
+        exact (extChartAt 𝓘(ℝ, E n) (i : M)).map_source (hx xm)
       have back : (extChartAt 𝓘(ℝ, E n) (i : M)).symm (centers i + (eScale : ℝ) • y xm) = xm := by
-        rw [coord xm, show (atlas.chart i) xm = (extChartAt 𝓘(ℝ, E n) (i : M)) xm from
-          congrArg (fun e : PartialEquiv M (E n) => e xm) (charts i)]
+        rw [coord xm]
+        change (extChartAt 𝓘(ℝ, E n) (i : M)).symm ((atlas.chart i) xm) = xm
+        rw [hChartEq]
         exact (extChartAt 𝓘(ℝ, E n) (i : M)).left_inv (hx xm)
       have info := reached xm stage state hStd hAmpInit hAmpOldCap hLowLt.le
-      obtain ⟨ht, N, aff, stress, metN, val, der, P, window, forcing, graph, menu, receipt, W, observed,
-        equals, signed, rawPrices, damping, jointPrice, responses, plan⟩ :=
-        info.2.2.2 par (blockExponent stage) lossSt (Or.inl rfl)
-          (par.eta_pos.le.trans hWideLoss) hSampledLoss
+      have roomEx := info.2.2.2 par (blockExponent stage) lossSt (Or.inl rfl)
+        (par.eta_pos.le.trans hWideLoss) hSampledLoss
+      have ht0 := roomEx.choose
+      let N := roomEx.choose_spec.choose
+      have hN := roomEx.choose_spec.choose_spec
+      have aff := hN.1
+      have stress := hN.2.1
+      have metN := hN.2.2.1
+      have val := hN.2.2.2.1
+      have der := hN.2.2.2.2.1
+      let P := hN.2.2.2.2.2.choose
+      have hP := hN.2.2.2.2.2.choose_spec
+      have window0 := hP.1
+      have forcing := hP.2.1
+      let menu := hP.2.2.2.choose
+      have hMenu := hP.2.2.2.choose_spec
+      have receipt := hMenu.1
+      let W := hMenu.2.choose
+      have hW := hMenu.2.choose_spec
+      have observed0 := hW.1
+      have equals := hW.2.1
+      have signed := hW.2.2.1
+      have rawPrices0 := hW.2.2.2.1
+      have damping := hW.2.2.2.2.1
+      have jointPrice0 := hW.2.2.2.2.2.1
+      have responses := hW.2.2.2.2.2.2.1
+      have plan := hW.2.2.2.2.2.2.2
       have hSizeEq : (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ (blockExponent stage - 2 * par.β - 2 * lossSt)) = t := by
         rw [gaussian_flight_wavelength state.positive, hHexEq]
-      rw [hSizeEq] at ht window observed rawPrices jointPrice
+      have ht : 0 < t := hSizeEq ▸ ht0
+      have window : P.window = Metric.ball (y xm) t := hSizeEq ▸ window0
+      have observed : Metric.closedBall (y xm) (2 * t) ⊆ atlas.observationSet centers eScale i ∩ N.domain :=
+        hSizeEq ▸ observed0
       have chartBack : (site.chart i).symm (y xm) = xm := by
         change (atlas.chart i).symm (centers i + (eScale : ℝ) • y xm) = xm
         exact (congrArg (fun e : PartialEquiv M (E n) => e.symm (centers i + (eScale : ℝ) • y xm)) (charts i)).trans back
@@ -1179,7 +1208,9 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       exact twoBand_root_single_room_at_point hmetPos book bank (hx xm) chartBack stress metN
         ht htLeBig window forcing physicalBall menu receipt W hCommon observed equals signed
         hShort hwOne hλPos (hK_readerPos stage).le (hpJ₂Pos stage).le (hGaussJetCost₂Pos stage).le
-        rawPrices damping jointPrice responses
+        ⟨fun bslow hbs => rawPrices0.1 bslow (by rw [hSizeEq]; exact hbs),
+          ⟨hSizeEq ▸ rawPrices0.2.1, rawPrices0.2.2⟩⟩
+        damping (fun bslow hbs => jointPrice0 bslow (by rw [hSizeEq]; exact hbs)) responses
         (plan geometry μpos μone par.β par.beta_pos.le par.fine_width phase wave)
         (fun L hL => hCenterReader L (by rwa [dist_eq_norm]))
         hWholeHaarAt (hGaussJets₂ stage) hRowDerivFrameBigEx
