@@ -3,6 +3,7 @@ import CriticalEmbedding.Feedback.Neon2MainSubBallEnlargedCoversCore
 noncomputable section
 
 set_option autoImplicit false
+set_option cleanup.letToHave false
 set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option maxHeartbeats 4000000
@@ -34,7 +35,6 @@ open CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierIntegration
 open CriticalEmbedding.Feedback.Neon2TwoPartitionSubBallBridge
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
-attribute [local irreducible] Fintype.equivFin physicalLatticeSite primaryCutoffBody
 
 local notation "Pos" => {s : ℝ // 0 < s}
 local notation "Reg" => (ℕ ⊕ ℕ)
@@ -98,17 +98,28 @@ theorem ecRawBandGeometry
         (src a).center = physicalLatticeSite (step : ℝ) (pick a).2.val ∧
         (src a).width = d ∧ ‖(src a).frequency‖ ≤ value) := by
   intro d atoms prim U room pick
-  obtain ⟨cover, hCount, hLoss, src, layout, smallBody, rows⟩ :=
+  have hRaw :=
     E₀.charged_sitewise_native_velocities_with_center_radius R 0 0 0 sheets slots 0 par
       band site.small step hStep w hWithin hBumps hSiteSmall hCntLe hCut
       rate value hRate hEarly hAdm atoms (fun _ _ => le_rfl) other later
+  let cover := hRaw.choose
+  have hRaw1 := hRaw.choose_spec
+  let src := hRaw1.2.2.choose
+  have hRaw2 := hRaw1.2.2.choose_spec
+  have layout := hRaw2.1
+  have smallBody := hRaw2.2.1
+  have rows := hRaw2.2.2
   refine ⟨cover, src, layout, ?_, ?_⟩
   · intro a
     rw [(rows a).2.2.1]
     exact smallBody a
   · intro a
     have ha := rows a
-    exact ⟨ha.1, ha.2.1, ha.2.2.1, ha.2.2.2.1, ha.2.2.2.2.1⟩
+    refine ⟨?_, ha.2.1, ?_, ha.2.2.2.1, ha.2.2.2.2.1⟩
+    · refine ha.1.trans ?_
+      congr 1
+    · refine ha.2.2.1.trans ?_
+      congr 1
 
 end EnlargedCoversAndRimCarriers
 
