@@ -198,6 +198,11 @@ local notation "momentCore" idx:arg =>
 local notation "ordinaryLaw" idx:arg => (fun (_:momentCore idx) k=>(volume:Measure (NativeMarkSource 96 k)))
 local notation "ordinaryBody" idx:arg => (fun (_:momentCore idx) k=>nativeSamplingUnitBall k)
 
+private lemma vec_shift_smul_comm {V : Type*} [AddCommGroup V] [Module ℝ V]
+    (s v₁ v₂ : V) (c₁ c₂ a₁ a₂ : ℝ) :
+    s + c₁ • (a₁ • v₁) + c₂ • (a₂ • v₂) = s + (a₁ * c₁) • v₁ + (a₂ * c₂) • v₂ := by
+  rw [smul_smul, smul_smul, mul_comm c₁ a₁, mul_comm c₂ a₂]
+
 /-- Both surviving letters are read on the full, independent site moment laws. Their
 integer coefficients retain the ratio of the two actual band wavelengths. -/
 theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
@@ -294,18 +299,20 @@ theorem OriginalTerminalTemplates.Anchors.registered_moment_word_cost
       let u₁ := nativeRadialSourceSplit _ (A.take (key₁ x.1)).val
       let u₂ := nativeRadialSourceSplit _ (B₂.take (key₂ x.2)).val
       shift + (α u₁.2 * coeff a) • A.live.directionAt (book := cbk) raw₁ radius u₁.1 +
-        (α u₂.2 * coeff b) • L (B₂.live.directionAt (book := cbk) raw₂ radius u₂.1) := by
-    dsimp only [f₁, f₂, key₁, key₂, α, Function.comp_apply]
-    rw [smul_smul, smul_smul, mul_comm (coeff a), mul_comm (coeff b)]
+        (α u₂.2 * coeff b) • L (B₂.live.directionAt (book := cbk) raw₂ radius u₂.1) :=
+    vec_shift_smul_comm shift
+      (A.live.directionAt (book := cbk) raw₁ radius (nativeRadialSourceSplit _ (A.take (key₁ x.1)).val).1)
+      (L (B₂.live.directionAt (book := cbk) raw₂ radius (nativeRadialSourceSplit _ (B₂.take (key₂ x.2)).val).1))
+      (coeff a) (coeff b)
+      (α (nativeRadialSourceSplit _ (A.take (key₁ x.1)).val).2)
+      (α (nativeRadialSourceSplit _ (B₂.take (key₂ x.2)).val).2)
   have same:{x:radialMomentBody arity₁×radialMomentBody arity₂ |
       |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
         (shift+coeff a • f₁ x.1+coeff b • f₂ x.2)).det|≤gain*h^par.detLoss}=
       Prod.map key₁ key₂ ⁻¹' event:=by
     ext x
-    change |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
-        (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss ↔ _
-    rw [same_vec x, ← power]
-    rfl
+    exact eq_iff_iff.mp (congrArg₂ (fun v t => |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows v).det| ≤ t)
+      (same_vec x) power.symm)
   have h1 : ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
       {x | |(nativeRegisteredPencilMatrix j₀ (β₀ idx) rows
         (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss} =

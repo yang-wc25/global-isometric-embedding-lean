@@ -460,7 +460,9 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     have h2 : 0 < rowFee := zero_lt_one.trans_le hRowFee
     have h3 : 0 < (Cdet : ℝ) := Cdet.property
     dsimp only [gain]; positivity
-  refine ⟨A, hA, P₀, hP, gain, hGainPos, min (min eSpan eRow) eTrans,
+  refine ⟨A, hA, P₀, hP, gain, hGainPos, ?_⟩
+  intro _ _ _
+  refine ⟨min (min eSpan eRow) eTrans,
     lt_min (lt_min hESpanPos hERowPos) hETransPos,
     ((min_le_left _ _).trans (min_le_left _ _)).trans hESpanOne, ?_⟩
   intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
@@ -1272,7 +1274,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
           (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1))
         gridBasis ξ_tested ξ_tested hTestedCap hTestedCap Δ hDonorDet
     have hPaid := carrierFromPaid c s small blocks g₁ F regular μ low hμ one state source std exp hAmpRow
-      ph wv own₀ own₁ _ _ _ _ _ _ _ _ R₀ E₀ R₁ E₁ U₀ P₀ src₀
+      ph wv own₀ own₁ HCore HCore (constRadialLaw HCore) (constRadialBody HCore) a_rad
+      (constRadialLaw HCore) (constRadialBody HCore) a_rad R₀ E₀ R₁ E₁ U₀ P₀ src₀
       (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ src₁
       (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ w₀ w₁ width₀ hwLe
       bumps₀ wide₀ bumps₁ coarseWin₁ hSrc₁ other later cover₀ layout₀ (fun _ => rfl)

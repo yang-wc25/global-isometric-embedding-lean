@@ -312,14 +312,10 @@ theorem twoPartition_carrier_from_joint_packets
   have hPack :=
     twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
-  let A := hPack.choose
-  have hP1 := hPack.choose_spec
-  let P₀ := hP1.2.choose
-  have hP2 := hP1.2.choose_spec
-  let gain := hP2.2.choose
-  have hP3 := hP2.2.choose_spec
-  let entry := hP3.2.choose
-  have hP4 := hP3.2.choose_spec
+  apply Exists.elim hPack; intro A hP1
+  apply Exists.elim hP1.2; intro P₀ hP2
+  apply Exists.elim hP2.2; intro gain hP3
+  apply Exists.elim hP3.2; intro entry hP4
   have hCore := hP4.2.2
   refine ⟨A, hP1.1, P₀, hP2.1, gain, hP3.1, ?_⟩
   intro cost rates budget

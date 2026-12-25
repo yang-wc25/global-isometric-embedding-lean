@@ -351,14 +351,10 @@ theorem twoPartition_subBall_carrier_of_covers
   have hPack :=
     twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
-  let A := hPack.choose
-  have hP1 := hPack.choose_spec
-  let P_row := hP1.2.choose
-  have hP2 := hP1.2.choose_spec
-  let gain := hP2.2.choose
-  have hP3 := hP2.2.choose_spec
-  let entry := hP3.2.choose
-  have hP4 := hP3.2.choose_spec
+  apply Exists.elim hPack; intro A hP1
+  apply Exists.elim hP1.2; intro P_row hP2
+  apply Exists.elim hP2.2; intro gain hP3
+  apply Exists.elim hP3.2; intro entry hP4
   have hCore := hP4.2.2
   refine ⟨A, hP1.1, P_row, hP2.1, gain, hP3.1, ?_⟩
   intro cost rates budget
@@ -629,14 +625,10 @@ theorem twoPartition_subBall_carrier_of_atoms
   have hPack :=
     twoPartition_carrier_from_joint_packets rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
-  let A := hPack.choose
-  have hP1 := hPack.choose_spec
-  let P_row := hP1.2.choose
-  have hP2 := hP1.2.choose_spec
-  let gain := hP2.2.choose
-  have hP3 := hP2.2.choose_spec
-  let entry := hP3.2.choose
-  have hP4 := hP3.2.choose_spec
+  apply Exists.elim hPack; intro A hP1
+  apply Exists.elim hP1.2; intro P_row hP2
+  apply Exists.elim hP2.2; intro gain hP3
+  apply Exists.elim hP3.2; intro entry hP4
   have hCore := hP4.2.2
   refine ⟨A, hP1.1, P_row, hP2.1, gain, hP3.1, ?_⟩
   intro cost rates budget
@@ -650,12 +642,15 @@ theorem twoPartition_subBall_carrier_of_atoms
     Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner anchorM roomOf traceOf ticketOf arityOf shapeOf
     ref reading idv coord chartRead rf fine waveB cmpA halo R_hit zone index₀ index₁
     node₀ node₁ atoms₀ atoms₁ hCount₀ hCount₁ hPoint₀ hPoint₁ draw hAvoid other later d₀ d₁ prim₀ prim₁
+  let HCore : L → Type _ := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+    weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+    (originalCutoffBody atlas chart idx)
   have hPack₀ (v : Sites₀) :
       ∃ P : RadialFixedMomentPacket (arity₀ v.1) 0 slots₀,
         P.rule.node = node₀ v ∧
         E₀.radialSiteMomentAtoms R₀ order₀ v.1 (arity₀ v.1) (shape₀ v.1) P =
           atoms₀ v.1 (Fintype.equivFin (E₀.chargedGridIndex R₀ v.1 step₀) v.2) := by
-    refine radialSiteMomentAtoms_eq_of_subBall_atoms R₀ E₀ order₀ v.1 (arity₀ v.1) (shape₀ v.1)
+    refine radialSiteMomentAtoms_eq_of_subBall_atoms (Hh := HCore) R₀ E₀ order₀ v.1 (arity₀ v.1) (shape₀ v.1)
       hslots₀ (node₀ v) (atoms₀ v.1 (Fintype.equivFin (E₀.chargedGridIndex R₀ v.1 step₀) v.2))
       (hCount₀ v.1 _) (fun j => ?_)
     have hIdx : index₀ v.1 (Fintype.equivFin (E₀.chargedGridIndex R₀ v.1 step₀) v.2) = v.2 :=
@@ -667,7 +662,7 @@ theorem twoPartition_subBall_carrier_of_atoms
         P.rule.node = node₁ v ∧
         E₁.radialSiteMomentAtoms R₁ order₁ v.1 (arity₁ v.1) (shape₁ v.1) P =
           atoms₁ v.1 (Fintype.equivFin (E₁.chargedGridIndex R₁ v.1 step₁) v.2) := by
-    refine radialSiteMomentAtoms_eq_of_subBall_atoms R₁ E₁ order₁ v.1 (arity₁ v.1) (shape₁ v.1)
+    refine radialSiteMomentAtoms_eq_of_subBall_atoms (Hh := HCore) R₁ E₁ order₁ v.1 (arity₁ v.1) (shape₁ v.1)
       hslots₁ (node₁ v) (atoms₁ v.1 (Fintype.equivFin (E₁.chargedGridIndex R₁ v.1 step₁) v.2))
       (hCount₁ v.1 _) (fun j => ?_)
     have hIdx : index₁ v.1 (Fintype.equivFin (E₁.chargedGridIndex R₁ v.1 step₁) v.2) = v.2 :=

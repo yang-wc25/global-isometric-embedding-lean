@@ -300,25 +300,20 @@ theorem exists_twoPartition_open_strata_nodes
                   (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (draw k))).det| := by
   have hpurch :=
     twoPartition_charged_mixed_test_price rp bank dual basis windows smoothShape spatial
-  let ε₀ := hpurch.choose
-  have hp1 := hpurch.choose_spec
-  let order := hp1.2.choose
-  have hp2 := hp1.2.choose_spec
-  let dimension := hp2.choose
-  have hp3 := hp2.choose_spec
+  apply Exists.elim hpurch; intro ε₀ hp1
+  apply Exists.elim hp1.2; intro order hp2
+  apply Exists.elim hp2; intro dimension hp3
   have hp4 := hp3.2.2
-  have hmass := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
-  let sheetMass := hmass.choose
-  have massOne := hmass.choose_spec.1
-  have upper := hmass.choose_spec.2
+  apply Exists.elim (finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap); intro sheetMass hmass
+  have massOne := hmass.1
+  have upper := hmass.2
   refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
   intro exponent
   refine ⟨hp4.1, ?_⟩
   intro inverseBound gain boundOne gainNN
-  have hpr := hp4.2 inverseBound gain boundOne gainNN
-  let fee := hpr.choose
-  have feePos := hpr.choose_spec.1
-  have mixedPrice := hpr.choose_spec.2
+  apply Exists.elim (hp4.2 inverseBound gain boundOne gainNN); intro fee hpr
+  have feePos := hpr.1
+  have mixedPrice := hpr.2
   let single : ℝ≥0 := (sheetMass * (bank.ordinaryRatioBudget / (r / 2))).toNNReal
   let pair : ℝ≥0 := ((sheetMass * sheetMass) * fee).toNNReal
   refine ⟨single, pair, ?_⟩
@@ -711,25 +706,20 @@ theorem exists_twoPartition_open_strata_nodes_halfRadius
                   (∑ k ∈ word.support, ((word k : ℝ) * (wave true / wave (fine k))) • rf a k (draw k))).det| := by
   have hpurch :=
     twoPartition_charged_mixed_test_price_halfRadius rp bank dual basis windows smoothShape spatial
-  let ε₀ := hpurch.choose
-  have hp1 := hpurch.choose_spec
-  let order := hp1.2.choose
-  have hp2 := hp1.2.choose_spec
-  let dimension := hp2.choose
-  have hp3 := hp2.choose_spec
+  apply Exists.elim hpurch; intro ε₀ hp1
+  apply Exists.elim hp1.2; intro order hp2
+  apply Exists.elim hp2; intro dimension hp3
   have hp4 := hp3.2.2
-  have hmass := finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap
-  let sheetMass := hmass.choose
-  have massOne := hmass.choose_spec.1
-  have upper := hmass.choose_spec.2
+  apply Exists.elim (finite_radial_sheet_masses (max sheets₀ sheets₁) arityCap); intro sheetMass hmass
+  have massOne := hmass.1
+  have upper := hmass.2
   refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
   intro exponent
   refine ⟨hp4.1, ?_⟩
   intro inverseBound gain boundOne gainNN
-  have hpr := hp4.2 inverseBound gain boundOne gainNN
-  let fee := hpr.choose
-  have feePos := hpr.choose_spec.1
-  have mixedPrice := hpr.choose_spec.2
+  apply Exists.elim (hp4.2 inverseBound gain boundOne gainNN); intro fee hpr
+  have feePos := hpr.1
+  have mixedPrice := hpr.2
   let single : ℝ≥0 := (sheetMass * (bank.ordinaryRatioBudget / (r / 2))).toNNReal
   let pair : ℝ≥0 := ((sheetMass * sheetMass) * fee).toNNReal
   refine ⟨single, pair, ?_⟩
