@@ -279,7 +279,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
             (_hsrc : ∀ r, CorrectionSourceObservation atlas (chosen.block r)
               (quarticFeedbackOrder (chosen.block (r + 1)).grade (nativeGridFeedbackDepth n r)))
             (quote : bank.WeakMaterialQuote tolerance physical γ scalar
-              ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade))
+              ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade))
             (_hangLaw : quote.AngularStageLaw (anchors := bank) true),
             ∃ (parAt : ∀ k, PhysicalFeedbackParameters n k) (degrees : ℕ → ℕ),
             ∀ {slots : ℕ → ℕ} {reserveSlot velocitySlot : ℕ → ℝ}
@@ -311,7 +311,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                 let h₀ := installedQuarticAmplitude atlas chosen initial guard hguard
                 let σ := (eScale : ℝ) * μ
                 let par := parAt stage
-                let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage
+                let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage
                   (chosen.block (stage + 1)).grade) (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
                 let observer := quarticFeedbackBase (chosen.block (stage + 1)).grade
                   (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
@@ -463,7 +463,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
       ((9 / 8 : ℝ) < ((degrees stage + 1 : ℕ) : ℝ) * (parAt stage).β →
         quote.RadialPrimaryBudget geometry (parAt stage) (nativeGridFeedbackDepth n stage - 520)
           (quarticFeedbackBase (chosen.block (stage + 1)).grade (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc)
-          (quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage (chosen.block (stage + 1)).grade)
+          (quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage (chosen.block (stage + 1)).grade)
             (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3)
           (degrees stage) (slow stage) (jointCost stage) (angular stage) coord (epsAt stage) state.amplitude) := by
     cases stage with
@@ -477,7 +477,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
   have hGeomRooms :
       ∀ (phase : indices → (ℕ ⊕ ℕ) → E n → ℝ) (wave : indices → (ℕ ⊕ ℕ) → ℝ),
         let par := parAt stage
-        let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage
+        let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage
           (chosen.block (stage + 1)).grade) (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
         let t := (1 + 32 : ℝ) * state.amplitude ^ (blockExponent stage / 2 - blockExponent stage / 640)
         let fee := quote.radialStageSourceFees geometry stage J (slow stage) (jointCost stage)

@@ -213,7 +213,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           {cap₂ : ℝ} (_hcap₂ : 0 < cap₂) (_hcap₂One : cap₂ ≤ 1)
           (_hsmooth₂ : OriginalTwoColumnSmoothing (q := criticalDim n - n) g atlas j₀ tolerance cap₂)
           (quote₀ : bank.WeakMaterialQuote tolerance physical γ scalar
-            ((PaidMaterialGrades.fixedFlight n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1))))
+            ((@PaidMaterialGrades.fixedFlight n n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1))))
           (_hangLaw₀ : quote₀.AngularStageLaw (anchors := bank) true),
           -- Stage A: Pre-`shapeOrder` choices (ZERO circularity; `quote₀.λ` & `quote₀.gaussianValue` ALREADY known!).
           ∃ (comparison velocity : ℕ → ℝ≥0)
@@ -226,7 +226,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             (_hsrc : ∀ r, CorrectionSourceObservation atlas (chosen.block r)
               (quarticFeedbackOrder (chosen.block (r + 1)).grade (nativeGridFeedbackDepth n r)))
             (quote : bank.WeakMaterialQuote tolerance physical γ scalar
-              ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade))
+              ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade))
             (_hangLaw : quote.AngularStageLaw (anchors := bank) true)
             (_hquoteEq : quote.λ = quote₀.λ ∧ quote.gaussianValue = quote₀.gaussianValue)
             {slots : ℕ → ℕ} {reserveSlot velocitySlot : ℕ → ℝ}
@@ -273,7 +273,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                 let h₀ := installedQuarticAmplitude atlas chosen initial guard hguard
                 let σ := (eScale : ℝ) * μ
                 let par := parAt stage
-                let J := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade stage
+                let J := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade stage
                   (chosen.block (stage + 1)).grade) (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc + 3
                 let observer := quarticFeedbackBase (chosen.block (stage + 1)).grade
                   (nativeGridFeedbackDepth n stage) (0 : Fin 2).castSucc
@@ -446,7 +446,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     exact interior_subset (hcover a hmem)
   -- 4. Stage A: Extract `quote₀` at deterministic `outputGrade (blockExponent 1)` BEFORE Stage A!
   obtain ⟨quote₀, allStages₀⟩ :=
-    hQuotes ((PaidMaterialGrades.fixedFlight n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1)))
+    hQuotes ((@PaidMaterialGrades.fixedFlight n n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1)))
   obtain ⟨comparison, velocity, parAt, degrees, J₂, hJ₂, hAfterStageA⟩ :=
     hsolve hn g hs margins smoothRef immRef atlas unitCutoff charts hradius htol hfit hsmoothShape hsmoothJet
       cbk hquadFull bank htolLe cash hphys hγ hscalar geometry hcover hpartCarry hcap₂ hcap₂One hsmooth₂
@@ -472,7 +472,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   have hGrade1Eq : (chosen.block 1).grade = Convergence.Checks.outputGrade (blockExponent 1) :=
     (hobs.prices 1).1
   let quote : bank.WeakMaterialQuote tolerance physical γ scalar
-      ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) :=
+      ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) :=
     hGrade1Eq.symm ▸ quote₀
   have allStages : quote.AngularStageLaw (anchors := bank) true := by
     dsimp only [quote]
@@ -520,9 +520,9 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   --    plus Stage-0 Band-1 row/frame entry, Stage-0 FirstArray perturbation cap, and Stage-0 wide cap!
   let depth₀ := nativeGridFeedbackDepth n 0
   let p₀ := depth₀ - 520
-  let J₀ := quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade)
+  let J₀ := quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade)
     depth₀ (0 : Fin 2).castSucc + 3
-  have hOrders₀ := (PaidMaterialGrades.fixedFlight n).orders 0 (chosen.block 1).grade
+  have hOrders₀ := (@PaidMaterialGrades.fixedFlight n n).orders 0 (chosen.block 1).grade
   have hRoomBound₀ : max 1 (J₀ + 513) + 1 ≤ quarticFeedbackOrder (chosen.block 1).grade depth₀ := by
     have := hOrders₀.2; omega
   obtain ⟨needed, neededOne, early, hEarly, terminal⟩ :=
@@ -660,7 +660,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     (maxA / 2) fee η ⟨hAmpHalfPos, hAmpHalfLe.trans (min_le_left _ _)⟩ μamax₂ u pl
   -- 11. Run `quote.windows_of_priced_history_with_row_prices` on `receipt₁` and choose `base ≤ min 1 bmax₂`!
   have hWindows := quote.windows_of_priced_history_with_row_prices (keepRows := true) (sampleAll := true)
-    (grades := PaidMaterialGrades.fixedFlight n) (interpolation := true) (anchors := bank)
+    (grades := @PaidMaterialGrades.fixedFlight n n) (interpolation := true) (anchors := bank)
     (hh := hh) (seed := seed) (spray := live) (q := p) (rawSmooth := rawSmooth) (core := Kcore)
     (copies := copies) (blocks := chosen) (U := collar) (names := inventoryMeasuredRowNames «D»)
     (rooms := rooms) (schedule := tSched) (pl := pl) (strength := held) (τ := τ) (A := maxA / 2)
@@ -693,7 +693,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       mul_le_of_le_one_right (half_pos hradius).le (Real.rpow_le_one hp.le (hle.trans hAmpOne.le) (half_pos (parAt k).beta_pos).le)⟩
   have selected := quote.row_prices_at_angular_radius
     (rowCost := rowCost) (inverseCost := inverseCost)
-    (grades := PaidMaterialGrades.fixedFlight n) (interpolation := true) (anchors := bank)
+    (grades := @PaidMaterialGrades.fixedFlight n n) (interpolation := true) (anchors := bank)
     (width := widths) (pulseWidth := pScale) (terminalWidth := eScale)
     (names := inventoryMeasuredRowNames «D») (rooms := rooms) (hh := hh) (place := pl) (seed := seed)
     (doors := runDoors) (spray := live) (q := p) (seeds := seeds₁) (rawSmooth := rawSmooth)
@@ -750,7 +750,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
       hsmallE μpos μone hinitPos hRow0Eq hInv0Eq hSlow0Eq hJoint0Eq hRrow₂0Eq hRrow₂NN hSlow₂0Eq hJoint₂0Eq hSlow₂Ge1
   -- Build Band-0 later-stage caps (`pdeEntry`, `angleCap`, `rowCap`, `chargeCap`) and fold everything into `caps' (k + 1)`!
   let ordersBand0 : ℕ → ℕ := fun k =>
-    quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k (chosen.block (k + 1)).grade)
+    quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k (chosen.block (k + 1)).grade)
       (nativeGridFeedbackDepth n k) (0 : Fin 2).castSucc + 3
   let feesBand0 : ℕ → ℕ → ℝ × ℝ := fun k =>
     quote.radialStageSourceFees geometry k (ordersBand0 k) (slow k) (jointCost k)
@@ -1183,10 +1183,12 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         (plan geometry μpos μone par.β par.beta_pos.le par.fine_width phase wave)
         (fun L hL => hCenterReader L (by rwa [dist_eq_norm]))
         hWholeHaarAt (hGaussJets₂ stage) hRowDerivFrameBigEx
-    obtain ⟨R, hRadR, hWideR, hActObs, hRowFrame, hBand0, hBand1, hWinJets⟩ :=
+    have hAss :=
       twoBand_root_assemble_partitions book bank par rfl own hObsInWin hλPos hγ (hSlowOne stage)
         hWideLoss hWideBound hwOne hSource hPdeAt individual
-    exact ⟨R, hRadR, hWideR, hActObs, fun _ => hFAStage, hRowFrame, hBand0, hBand1, hWinJets⟩
+    exact ⟨hAss.choose, hAss.choose_spec.1, hAss.choose_spec.2.1, hAss.choose_spec.2.2.1,
+      fun _ => hFAStage, hAss.choose_spec.2.2.2.1, hAss.choose_spec.2.2.2.2.1,
+      hAss.choose_spec.2.2.2.2.2.1, hAss.choose_spec.2.2.2.2.2.2⟩
   exact hNotSolve (hSolveFail hCaps'Pos hCaps'LeInit hCaps'LeExtra hStd hAmpInit hh₀LeReq0 hAmpCap
     hAmpExtra hLowLt hChargeCapAt hRowReturnAt hPrimaryAt ⟨hActualWidthOuter, hWidthArmsOuter.1⟩
     hStage0CurvBound hRoomsTwoBand)
