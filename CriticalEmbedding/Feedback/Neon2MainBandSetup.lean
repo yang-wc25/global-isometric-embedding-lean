@@ -310,9 +310,9 @@ theorem exists_singleBand_transport_pack
         (∀ i : ↥E₀.labels, WeightedJetBound (J_neu + K + 1) w (R i.val).packet.window
           ((R i.val).packet.templateRaw (slots₂ i)) slowFee₂) →
         ∀ (t₀ : ∀ i : ↥E₀.labels, radialMomentAmbient (arity i)),
-        (∀ i : ↥E₀.labels, t₀ i ∈ (1 / 2 : ℝ) • radialMomentBody (arity i)) →
+        ∀ (ht₀ : ∀ i : ↥E₀.labels, t₀ i ∈ (1 / 2 : ℝ) • radialMomentBody (arity i)),
         (∀ (i : ↥E₀.labels) (j_r : Fin (R i.val).packet.count),
-          ∀ z ∈ ball (R i.val).center (8 * (w : ℝ)), ∀ u ∈ radialMomentBody (arity i),
+          ∀ z ∈ ball (R i.val).center (8 * (w : ℝ)), ∀ (u) (hu : u ∈ radialMomentBody (arity i)),
           let hj : arity i j_r + 1 = (R i.val).packet.arity j_r := (congrFun (hShape i) j_r).symm
           let θ_u : nativeRadialBodies
               (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
@@ -322,8 +322,8 @@ theorem exists_singleBand_transport_pack
             ⟨castMarkSource hj ((t₀ i + c_sub_min • u) j_r),
               castMarkSource_mem_nativeRadialBodies' hj
                 ((convex_half_subBall_mapsTo (radialMomentBody_and_haar_spec (arity i)).2.1
-                  (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (‹∀ i, t₀ i ∈ _› i) hcSub hcSubHalf).1
-                  u ‹u ∈ _› j_r (mem_univ j_r))⟩
+                  (interior_subset (radialMomentBody_and_haar_spec (arity i)).2.2.1) (ht₀ i) hcSub hcSubHalf).1
+                  hu j_r (mem_univ j_r))⟩
           let field := (R i.val).packet.original j_r
           let p_r := (z, field.offset z + ((r / 2) * h ^ (β / 2)) • θ_u.val)
           let pair_r := nativePhysicalPair (R i.val).normal.stress ((R i.val).normal.metric z) (R i.val).packet.basis
