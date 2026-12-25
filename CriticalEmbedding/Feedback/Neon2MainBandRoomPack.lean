@@ -6,7 +6,7 @@ noncomputable section
 set_option autoImplicit false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 2000000
+set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 240000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -59,6 +59,33 @@ open CriticalEmbedding.Feedback.Neon2MainSingleBandSolver
 open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+
+private abbrev brpPackDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (StrongDual ℝ V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
+
+private abbrev brpPackFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev brpPackFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    SeminormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev brpPackFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev brpPackReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
+
+private abbrev brpPackMeanReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (StrongDual ℝ S →L[ℝ] ChartForm V) :=
+  ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := StrongDual ℝ S) (F := ChartForm V)
+
+attribute [local instance 2200] brpPackDualSeminorm brpPackFormNorm brpPackFormSeminorm
+  brpPackFormSpace brpPackReaderNorm brpPackMeanReaderNorm
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
@@ -877,29 +904,36 @@ theorem band_room_pack_of_uniform_prices
   have hPFJ_hist := forcingJet_mono_order (le_max_left (S_ord + 2 + Q_data) (S_ord + m_prim)) (hGeoJets i).1
   have hDFJ_hist := forcingJet_mono_order (le_max_left (S_ord + 2 + Q_data) (S_ord + m_prim)) (hGeoJets i).2.1
   have hΩ_ang_spec := room_subBall_ang_open_nbhd (arity i) (ht₀ i) hcSubPos hcSubHalf hρPos hρLe
+  have ht₀Body : t₀ i ∈ radialMomentBody (arity i) := by
+    have hSpec := radialMomentBody_and_haar_spec (arity i)
+    have h0 : (0 : radialMomentAmbient (arity i)) ∈ radialMomentBody (arity i) :=
+      interior_subset hSpec.2.2.1
+    simpa only [smul_zero, add_zero] using
+      (convex_half_subBall_mapsTo hSpec.2.1 h0 (ht₀ i) hcSubPos hcSubHalf).1 h0
+  let t₀_sub : radialMomentBody (arity i) := ⟨t₀ i, ht₀Body⟩
   have hCompClEta : IsCompact (closure O_eta) := by
     rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _
   have hx₀ : (R i.val).center ∈ O_eta := mem_ball_self (mul_pos (by norm_num) w.property)
   have hHistPrice_i := brp_histPrice_of_uniform j₀ site hm hm1 (R i.val) (arity i) D_ang_max (hDimLe i)
     w w_big hw1 hwwbig S_ord Q_data M_H_mat c_pd M_ξ L_hx L_slow c_intr c_U cG G₀ H₀ B_row I_row M_P M_dP M_incl C_hist C_ratio gap
     hgap hgap1 hRatioGap O_eta O_big isOpen_ball hClEtaBig hCompClEta (hBall8Win i)
-    (R i.val).center hx₀ c₀ (t₀ i) c_sub_min hΩ_ang_spec.1 ε_cok hε1 (hCloseCok i)
+    (R i.val).center hx₀ c₀ t₀_sub c_sub_min hΩ_ang_spec.1 ε_cok (by linarith only [hε1]) (hCloseCok i)
     hGeoHist hHessHist hPFJ_hist hDFJ_hist (hGeoJets i).2.2.1 hUnifHist
   have hHomPrice_i := brp_homPrice_of_uniform j₀ site hm hm1 (R i.val) (arity i) D_ang_max (hDimLe i)
     w d hw1 hdw K J_neu S_ord Q_ord Q_quad Q_data χ compactχ smoothχ M_H_mat c_pd M_ξ M_c_box hc
     L_hx cG G₀ H₀ E_syn B_η B_g B_row I_row C_hist L_q M_room_1 B_σ_cap gap ν
     hgap hPair hν hBσCap0 O O_eta O_big isOpen_ball isOpen_ball isOpen_ball hOOeta hClEtaBig hCompClEta
-    (R i.val).center hx₀ c₀ (t₀ i) c_sub_min ρ_sub hΩ_ang_spec.1 hΩ_ang_spec.2.1 hΩ_ang_spec.2.2.1 hΩ_ang_spec.2.2.2.1
+    (R i.val).center hx₀ c₀ t₀_sub c_sub_min ρ_sub hΩ_ang_spec.1 hΩ_ang_spec.2.1 hΩ_ang_spec.2.2.1 hΩ_ang_spec.2.2.2.1
     (η_room i) (hEtaSpec i).1 (hEtaSpec i).2.1 (hEtaSpec i).2.2.1 (hEtaSpec i).2.2.2.1
     (hEtaSpec i).2.2.2.2.1 (hEtaSpec i).2.2.2.2.2 hGeoHom hHessHom hSynHom hUnifHom
   have hProjPrice_i := brp_projPrice_of_uniform j₀ site hm hm1 (R i.val) (arity i) D_ang_max (hDimLe i)
     w d hw1 hdw m_prim S_ord Q_ord N_cut χ compactχ smoothχ M_H_mat c_pd M_ξ M_c_box hc
     cG G₀ H₀ E_syn B_row I_row P₁_dual C₀_seg C_hist R_pad E_str gap hgap C_env
     O_eta O_big isOpen_ball hClEtaBig hCompClEta (hBall8Win i) hObigTarget hObigSiteWin
-    (t₀ i) c_sub_min ρ_sub hBase.2.1 hBase.2.2.1 hGeoProj hHessProj hSynProj hUnifProj
+    t₀_sub c_sub_min ρ_sub hBase.2.1 hBase.2.2.1 hGeoProj hHessProj hSynProj hUnifProj
   have hContTr_i := brp_contTr_of_uniform j₀ site (R i.val) (arity i) D_ang_max (hDimLe i)
     w d hdw K J_neu S_ord Q_ord k_tail χ compactχ smoothχ R_χ M_H_mat c_pd M_ξ M_c_box hc
-    B_g L_q C_tr gap ν hgap hν hPad (t₀ i) ρ_sub
+    B_g L_q C_tr gap ν hgap hν hPad t₀_sub ρ_sub
     (guard i) (hGuardSpec i).1 (hGuardSpec i).2.1 (hGuardSpec i).2.2.1 (hGuardSpec i).2.2.2 hUnifContTr
   have hPackEx :=
     room_subBall_transport_pack_of_trace cbk hr bank hsmoothShape hsmoothJet (R i.val) (trace i) (arity i) (hShape i)
