@@ -367,11 +367,26 @@ theorem twoPartition_subBall_carrier_of_covers
     ref reading idv coord chartRead rf fine waveB cmpA halo R_hit zone
     node₀ weight₀ hpos₀ htot₀ node₁ weight₁ hpos₁ htot₁ draw hAvoid other later d₀ d₁
     index₀ index₁ packets₀ packets₁
-  exact hCore c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv
+  have hDrawEq (a : Node) :
+      (match a with
+        | .inl a => (packets₀ ⟨a.1, a.2.1⟩).rule.node a.2.2
+        | .inr b => (packets₁ ⟨b.1, b.2.1⟩).rule.node b.2.2) = draw a := by
+    cases a with
+    | inl a =>
+      let v : Sites₀ := ⟨a.1, a.2.1⟩
+      exact congrFun (radialFixedMomentPacket_of_subBall_weights_node hslots₀
+        (node₀ v) (weight₀ v) (hpos₀ v) (htot₀ v)) a.2.2
+    | inr b =>
+      let v : Sites₁ := ⟨b.1, b.2.1⟩
+      exact congrFun (radialFixedMomentPacket_of_subBall_weights_node hslots₁
+        (node₁ v) (weight₁ v) (hpos₁ v) (htot₁ v)) b.2.2
+  refine hCore c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv
     a_rad own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ 0 slots₀ C₀ order₁ p₁ 0 slots₁ C₁
     step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁
     rate₀ rate₁ early₀ early₁ joint₀ joint₁ rowBd₀ rowBd₁ carried arity₀ shape₀ arity₁ shape₁
-    packets₀ packets₁ hAvoid other later
+    packets₀ packets₁ ?_ other later
+  intro sg letters hTest
+  simpa only [hDrawEq] using hAvoid sg letters hTest
 
 end SubBallCarrierIntegration
 
