@@ -205,17 +205,9 @@ theorem stage_twoBand_room_partitions
     (hAdm0Price : 8 * site.amplitude ^ (blockExponent stage / 2 - par.β) ≤ t / 4)
     (hStepFit₀ : Real.sqrt (n : ℝ) * (step₀ : ℝ) ≤ 16 * (w₀ : ℝ))
     (hStepFit₁ : Real.sqrt (n : ℝ) * (step₁ : ℝ) ≤ 16 * (d₀ : ℝ)) :
-    let R_shrunk : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
-      (Hh := nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
-        (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
-        (originalCutoffBody atlas chart (own xm)))
-      site (own xm) j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
-      ((r / 2) * site.amplitude ^ (par.β / 2)) xm :=
-      fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
-    (∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R_shrunk xm) true) ∧
+    (∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank
+      (originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
+        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])) true) ∧
     ∃ (E₀ : ReachedGaussianPartition
         (law := fun idx => nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
           (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
@@ -229,29 +221,55 @@ theorem stage_twoBand_room_partitions
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k))))
         (body := fun idx => nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
           (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
-          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k)) R_shrunk),
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k))
+        (fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
+          (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property]))),
       E₀.width = (fun x => (R x).radius / 2) ∧
       E₀.PhysicalBumps R w₀ ∧
       (∀ p : M, ∃ i : ↥E₀.labels, p ∈ (site.chart (own i.val)).source ∧
         dist (site.chart (own i.val) p) (R i.val).center < 2 * (w₀ : ℝ)) ∧
-      E₁.width = (fun x => (R_shrunk x).radius / 2) ∧
-      E₁.PhysicalBumps R_shrunk d₀ ∧
+      E₁.width = (fun x => (originalSpatialSiteRoom_shrinkRadius (R x) (32 * (d₀ : ℝ))
+        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 x, d₀.property])).radius / 2) ∧
+      E₁.PhysicalBumps (fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
+        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])) d₀ ∧
       (∀ p : M, ∃ i : ↥E₁.labels, p ∈ (site.chart (own i.val)).source ∧
-        dist (site.chart (own i.val) p) (R_shrunk i.val).center < 2 * (d₀ : ℝ)) ∧
+        dist (site.chart (own i.val) p) (originalSpatialSiteRoom_shrinkRadius (R i.val) (32 * (d₀ : ℝ))
+          (mul_pos (by norm_num) d₀.property) (by linarith only [h256 i.val, d₀.property])).center < 2 * (d₀ : ℝ)) ∧
       (∀ j : ↥E₁.labels,
-        closedBall (R_shrunk j.val).center (8 * (w₀ : ℝ)) ⊆ (R_shrunk j.val).packet.window ∧
-        (site.chart (own j.val)).symm '' closedBall (R_shrunk j.val).center (8 * (w₀ : ℝ)) ⊆ site.window (own j.val)) ∧
+        closedBall (originalSpatialSiteRoom_shrinkRadius (R j.val) (32 * (d₀ : ℝ))
+          (mul_pos (by norm_num) d₀.property) (by linarith only [h256 j.val, d₀.property])).center (8 * (w₀ : ℝ)) ⊆
+          (originalSpatialSiteRoom_shrinkRadius (R j.val) (32 * (d₀ : ℝ))
+            (mul_pos (by norm_num) d₀.property) (by linarith only [h256 j.val, d₀.property])).packet.window ∧
+        (site.chart (own j.val)).symm '' closedBall (originalSpatialSiteRoom_shrinkRadius (R j.val) (32 * (d₀ : ℝ))
+          (mul_pos (by norm_num) d₀.property) (by linarith only [h256 j.val, d₀.property])).center (8 * (w₀ : ℝ)) ⊆
+          site.window (own j.val)) ∧
       (∀ i : ↥E₀.labels, ball (R i.val).center (8 * (w₀ : ℝ)) ⊆ (R i.val).packet.window) ∧
-      (∀ j : ↥E₁.labels, ball (R_shrunk j.val).center (8 * (d₀ : ℝ)) ⊆ (R_shrunk j.val).packet.window) ∧
+      (∀ j : ↥E₁.labels, ball (originalSpatialSiteRoom_shrinkRadius (R j.val) (32 * (d₀ : ℝ))
+        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 j.val, d₀.property])).center (8 * (d₀ : ℝ)) ⊆
+        (originalSpatialSiteRoom_shrinkRadius (R j.val) (32 * (d₀ : ℝ))
+          (mul_pos (by norm_num) d₀.property) (by linarith only [h256 j.val, d₀.property])).packet.window) ∧
       (∀ i : ↥E₀.labels, ∀ m ∈ physicalLatticeSites (closedBall (R i.val).center (E₀.width i.val))
         (isCompact_closedBall _ _) step₀,
         closedBall (physicalLatticeSite (step₀ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R i.val).packet.window) ∧
-      (∀ j : ↥E₁.labels, ∀ m ∈ physicalLatticeSites (closedBall (R_shrunk j.val).center (E₁.width j.val))
+      (∀ j : ↥E₁.labels, ∀ m ∈ physicalLatticeSites (closedBall (originalSpatialSiteRoom_shrinkRadius (R j.val) (32 * (d₀ : ℝ))
+          (mul_pos (by norm_num) d₀.property) (by linarith only [h256 j.val, d₀.property])).center (E₁.width j.val))
         (isCompact_closedBall _ _) step₁,
-        closedBall (physicalLatticeSite (step₁ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (R_shrunk j.val).packet.window) ∧
+        closedBall (physicalLatticeSite (step₁ : ℝ) m) ((w₀ : ℝ) / 2) ⊆ (originalSpatialSiteRoom_shrinkRadius (R j.val) (32 * (d₀ : ℝ))
+          (mul_pos (by norm_num) d₀.property) (by linarith only [h256 j.val, d₀.property])).packet.window) ∧
       (∀ i a, E₀.admitsBand R 0 par (blockExponent stage) site.amplitude i a) ∧
-      (∀ j a, E₁.admitsBand R_shrunk 0 par (blockExponent stage + 2 * par.β) site.amplitude j a) := by
-  intro R_shrunk
+      (∀ j a, E₁.admitsBand (fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
+        (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property]))
+        0 par (blockExponent stage + 2 * par.β) site.amplitude j a) := by
+  let R_shrunk : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
+      (Hh := nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+        (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart (own xm)) j₀ g
+        (originalCutoffBody atlas chart (own xm)))
+      site (own xm) j₀ (registeredStressCoordinateMetric n)
+      (nativeRadialLaws (fun _ k => (volume : Measure (NativeMarkSource 96 k))))
+      (nativeRadialBodies (fun _ k => nativeSamplingUnitBall k))
+      ((r / 2) * site.amplitude ^ (par.β / 2)) xm :=
+    fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
+      (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
   have htPos : 0 < t := by have := w₀.property; linarith only [this, hw₀Def]
   have hTrace₁ : ∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R_shrunk xm) true :=
     fun xm => originalRadialRoomTrace_shrinkRadius (R := R xm) (r₂ := 32 * (d₀ : ℝ))

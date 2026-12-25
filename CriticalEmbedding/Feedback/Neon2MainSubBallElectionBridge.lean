@@ -83,6 +83,31 @@ abbrev ebBank (Labels : Type*) (Grid : Labels → Type*) (slots : ℕ) : Type _ 
 abbrev ebLay (Labels : Type*) (Grid : Labels → Type*) [∀ i, Fintype (Grid i)] (slots : ℕ) : Type _ :=
   Σ q : (Σ i : Labels, Fin (Fintype.card (Grid i))), Fin 1 × Fin slots
 
+abbrev ebPhi {n : ℕ} {M : Type*} {L : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L] {site : MixedPhysicalSite Reg L n M}
+    (rim : MaterialPhaseCollar site.atlas site.window)
+    {N : ℕ} (hPos : 0 < N) (src : Fin N → FixedGaussianMaterial site) : Reg → M → ℝ :=
+  fun k => rimAffineOfMat rim (src (idxClamp hPos (Sum.elim id id k)))
+
+abbrev ebKeyOwner {L : Type*} {N : ℕ} (hPos : 0 < N) (ownerOf : Fin N → L) : Reg → L :=
+  fun k => ownerOf (idxClamp hPos (Sum.elim id id k))
+
+abbrev ebKeyCenter {n : ℕ} {N : ℕ} (hPos : 0 < N) (centerOf : Fin N → E n) : Reg → E n :=
+  fun k => centerOf (idxClamp hPos (Sum.elim id id k))
+
+abbrev ebCoverBoth {n : ℕ} {M : Type*} {L : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [Fintype L] {site : MixedPhysicalSite Reg L n M}
+    {φ₁ φ₂ : Reg → M → ℝ} {t₁ t₂ : Reg → ℝ} {U : MixedPhysicalWeight Reg n M}
+    (c : MixedPrimaryCover (site.withMaterialPhases φ₁ t₁) U) :
+    MixedPrimaryCover (site.withMaterialPhases φ₂ t₂) U :=
+  { source := c.source, body := c.body, primary := c.primary,
+    closed := c.closed, realBody := c.realBody, imagBody := c.imagBody,
+    label := c.label, countRate := c.countRate, loss := c.loss, count := c.count }
+
 section TwoBandSubBallElection
 
 variable {n : ℕ} {M : Type uM} {L : Type uL}
@@ -599,23 +624,6 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (hPos₁ : 0 < Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁))
       (src₀ : Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)) → FixedGaussianMaterial site)
       (src₁ : Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)) → FixedGaussianMaterial site),
-      let φ_L : Reg → M → ℝ := fun k => rimAffineOfMat rim (src₀ (idxClamp hPos₀ (Sum.elim id id k)))
-      let tune_L : Reg → ℝ := fun _ => (d₀ : ℝ) ^ 2
-      let keyOwner_L : Reg → L := fun k => own₀ (room₀ (idxClamp hPos₀ (Sum.elim id id k))).val
-      let keyCenter_L : Reg → X := fun k => physicalLatticeSite (step₀ : ℝ) (pick₀ (idxClamp hPos₀ (Sum.elim id id k))).2.val
-      let keyScale_L : Reg → Pos := fun _ => d₀
-      let φ_R : Reg → M → ℝ := fun k => rimAffineOfMat rim (src₁ (idxClamp hPos₁ (Sum.elim id id k)))
-      let tune_R : Reg → ℝ := fun _ => (d₁ : ℝ) ^ 2
-      let keyOwner_R : Reg → L := fun k => own₁ (room₁ (idxClamp hPos₁ (Sum.elim id id k))).val
-      let keyCenter_R : Reg → X := fun k => physicalLatticeSite (step₁ : ℝ) (pick₁ (idxClamp hPos₁ (Sum.elim id id k))).2.val
-      let keyScale_R : Reg → Pos := fun _ => d₁
-      let live_L := site.withMaterialPhases φ_L tune_L
-      let φ_both := mergeLeftRightPhases φ_L φ_R
-      let tune_both := mergeLeftRightWaves tune_L tune_R
-      let keyOwner_both := mergeLeftRightKeys keyOwner_L keyOwner_R
-      let keyCenter_both := mergeLeftRightKeys keyCenter_L keyCenter_R
-      let keyScale_both := mergeLeftRightKeys keyScale_L keyScale_R
-      let live_both := site.withMaterialPhases φ_both tune_both
       -- 1. Sub-ball centers & non-resonance spectral gap on Band 0 & Band 1
       (∀ i : ↥E₀.labels, t₀ i ∈ (1 / 2 : ℝ) • radialMomentBody (arity₀ i) ∧
         ∀ j : Fin (R₀ i.val).packet.count, ∀ z ∈ ball (R₀ i.val).center (8 * (w₀ : ℝ)),
@@ -660,9 +668,9 @@ theorem elect_twoBand_subBall_rules_and_carriers
                  ((R₀ (room₀ u).val).packet.key (pick₀ u).1
                    (radialMomentCommonRead (R₀ (room₀ u).val).packet.sheet (R₀ (room₀ u).val).packet.arity
                      (arity₀ (room₀ u)) (shape₀ (room₀ u)) (node₀ ⟨room₀ u, pick₀ u⟩ (slot₀ u)))).val) ∧
-        keyOwner_L (.inl u.val) = own₀ (room₀ u).val ∧
-        keyCenter_L (.inl u.val) = (src₀ u).center ∧
-        φ_L (.inl u.val) = rimAffineOfMat rim (src₀ u)) ∧
+        ebKeyOwner hPos₀ (fun u => own₀ (room₀ u).val) (.inl u.val) = own₀ (room₀ u).val ∧
+        ebKeyCenter hPos₀ (fun u => physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val) (.inl u.val) = (src₀ u).center ∧
+        ebPhi rim hPos₀ src₀ (.inl u.val) = rimAffineOfMat rim (src₀ u)) ∧
       (∀ v : Fin (Fintype.card (ebLay (↥E₁.labels) (fun i => E₁.chargedGridIndex R₁ i step₁) slots₁)),
         (src₁ v).source = own₁ (room₁ v).val ∧
         (src₁ v).center = physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val ∧
@@ -674,13 +682,15 @@ theorem elect_twoBand_subBall_rules_and_carriers
                  ((R₁ (room₁ v).val).packet.key (pick₁ v).1
                    (radialMomentCommonRead (R₁ (room₁ v).val).packet.sheet (R₁ (room₁ v).val).packet.arity
                      (arity₁ (room₁ v)) (shape₁ (room₁ v)) (node₁ ⟨room₁ v, pick₁ v⟩ (slot₁ v)))).val) ∧
-        keyOwner_R (.inl v.val) = own₁ (room₁ v).val ∧
-        keyCenter_R (.inl v.val) = (src₁ v).center ∧
-        φ_R (.inl v.val) = rimAffineOfMat rim (src₁ v)) ∧
+        ebKeyOwner hPos₁ (fun v => own₁ (room₁ v).val) (.inl v.val) = own₁ (room₁ v).val ∧
+        ebKeyCenter hPos₁ (fun v => physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val) (.inl v.val) = (src₁ v).center ∧
+        ebPhi rim hPos₁ src₁ (.inl v.val) = rimAffineOfMat rim (src₁ v)) ∧
       -- 4. One-call transport carrier transfer
       (∀ {U_tr P_tr : Weight}
-        (cover_tr_0 : MixedPrimaryCover live_L U_tr)
-        (cover_tr_1 : MixedPrimaryCover live_both P_tr)
+        (cover_tr_0 : MixedPrimaryCover (site.withMaterialPhases (ebPhi rim hPos₀ src₀) (fun _ => (d₀ : ℝ) ^ 2)) U_tr)
+        (cover_tr_1 : MixedPrimaryCover
+          (site.withMaterialPhases (mergeLeftRightPhases (ebPhi rim hPos₀ src₀) (ebPhi rim hPos₁ src₁))
+            (mergeLeftRightWaves (fun _ : Reg => (d₀ : ℝ) ^ 2) (fun _ : Reg => (d₁ : ℝ) ^ 2))) P_tr)
         (emb₀ : Fin U_tr.weight.count → Fin (Fintype.card (ebLay (↥E₀.labels) (fun i => E₀.chargedGridIndex R₀ i step₀) slots₀)))
         (_hSrc₀ : ∀ u, cover_tr_0.source u = own₀ (room₀ (emb₀ u)).val)
         (_hPrim₀ : ∀ u, cover_tr_0.primary u = .inl (emb₀ u).val)
@@ -693,26 +703,47 @@ theorem elect_twoBand_subBall_rules_and_carriers
         (_hBody₁ : ∀ v, cover_tr_1.body v ⊆
           closedBall (R₁ (room₁ (emb₁ v)).val).center (4 * (w₁ : ℝ)) ∩
           closedBall (src₁ (emb₁ v)).center (Real.sqrt (n : ℝ) * ((d₁ : ℝ) * (2 / site.amplitude ^ par.β)))),
-        let cover_tr_0_both : MixedPrimaryCover live_both U_tr :=
-          { source := cover_tr_0.source, body := cover_tr_0.body, primary := cover_tr_0.primary,
-            closed := cover_tr_0.closed, realBody := cover_tr_0.realBody, imagBody := cover_tr_0.imagBody,
-            label := cover_tr_0.label, countRate := cover_tr_0.countRate, loss := cover_tr_0.loss, count := cover_tr_0.count }
         ∀ (o : L) (idx : Fin n → ℤ), Live o idx →
-          let pal_tr_0_L := fourierCellPrimaryPalette live_L U_tr cover_tr_0 o (O_cell o idx)
-          let pal_tr_0_B := fourierCellPrimaryPalette live_both U_tr cover_tr_0_both o (O_cell o idx)
-          let pal_tr_1_B := fourierCellPrimaryPalette live_both P_tr cover_tr_1 o (O_cell o idx)
-          (∀ (m : Reg →₀ ℤ), m.support ⊆ pal_tr_0_L → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-            Nonempty (MaterialGridCarrierSource (q := q) live_L j₀ dual basis rates_W2 budget_W2 J_car o m
+          (∀ (m : Reg →₀ ℤ), m.support ⊆
+              fourierCellPrimaryPalette (site.withMaterialPhases (ebPhi rim hPos₀ src₀) (fun _ => (d₀ : ℝ) ^ 2))
+                U_tr cover_tr_0 o (O_cell o idx) →
+            (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
+            Nonempty (MaterialGridCarrierSource (q := q)
+              (site.withMaterialPhases (ebPhi rim hPos₀ src₀) (fun _ => (d₀ : ℝ) ^ 2))
+              j₀ dual basis rates_W2 budget_W2 J_car o m
               (c_cell o idx) r_cell (blockExponent stage) Δ)) ∧
-          (∀ (m : Reg →₀ ℤ), m.support ⊆ pal_tr_0_B ∪ pal_tr_1_B → (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
-            Nonempty (MaterialGridCarrierSource (q := q) live_both j₀ dual basis rates_W2 budget_W2 J_car o m
+          (∀ (m : Reg →₀ ℤ), m.support ⊆
+              fourierCellPrimaryPalette
+                (site.withMaterialPhases (mergeLeftRightPhases (ebPhi rim hPos₀ src₀) (ebPhi rim hPos₁ src₁))
+                  (mergeLeftRightWaves (fun _ : Reg => (d₀ : ℝ) ^ 2) (fun _ : Reg => (d₁ : ℝ) ^ 2)))
+                U_tr (ebCoverBoth cover_tr_0) o (O_cell o idx) ∪
+              fourierCellPrimaryPalette
+                (site.withMaterialPhases (mergeLeftRightPhases (ebPhi rim hPos₀ src₀) (ebPhi rim hPos₁ src₁))
+                  (mergeLeftRightWaves (fun _ : Reg => (d₀ : ℝ) ^ 2) (fun _ : Reg => (d₁ : ℝ) ^ 2)))
+                P_tr cover_tr_1 o (O_cell o idx) →
+            (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
+            Nonempty (MaterialGridCarrierSource (q := q)
+              (site.withMaterialPhases (mergeLeftRightPhases (ebPhi rim hPos₀ src₀) (ebPhi rim hPos₁ src₁))
+                (mergeLeftRightWaves (fun _ : Reg => (d₀ : ℝ) ^ 2) (fun _ : Reg => (d₁ : ℝ) ^ 2)))
+              j₀ dual basis rates_W2 budget_W2 J_car o m
               (c_cell o idx) r_cell (blockExponent stage + 2 * par.β) Δ))) ∧
       -- 5. Totalized conditioning witnesses on `live_L` and `live_both`
       (∀ key : Reg,
-        KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim φ_L tune_L keyOwner_L keyCenter_L keyScale_L
+        KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim
+          (ebPhi rim hPos₀ src₀) (fun _ => (d₀ : ℝ) ^ 2)
+          (ebKeyOwner hPos₀ (fun u => own₀ (room₀ u).val))
+          (ebKeyCenter hPos₀ (fun u => physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val))
+          (fun _ => d₀)
           stage par ord w₀ floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key) ∧
       (∀ key : Reg,
-        KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim φ_both tune_both keyOwner_both keyCenter_both keyScale_both
+        KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim
+          (mergeLeftRightPhases (ebPhi rim hPos₀ src₀) (ebPhi rim hPos₁ src₁))
+          (mergeLeftRightWaves (fun _ : Reg => (d₀ : ℝ) ^ 2) (fun _ : Reg => (d₁ : ℝ) ^ 2))
+          (mergeLeftRightKeys (ebKeyOwner hPos₀ (fun u => own₀ (room₀ u).val))
+            (ebKeyOwner hPos₁ (fun v => own₁ (room₁ v).val)))
+          (mergeLeftRightKeys (ebKeyCenter hPos₀ (fun u => physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val))
+            (ebKeyCenter hPos₁ (fun v => physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val)))
+          (mergeLeftRightKeys (fun _ : Reg => d₀) (fun _ : Reg => d₁))
           stage par ord w₀ floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key) := by
   intro hUnif c_sub_min c_gap_min D_max₀ D_max₁ ρ_sub₀ ρ_sub₁ d₀ d₁
     index₀ index₁ room₀ room₁ pick₀ pick₁ slot₀ slot₁
