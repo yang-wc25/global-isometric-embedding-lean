@@ -216,7 +216,20 @@ theorem stage_twoBand_room_partitions
       fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
         (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
     (∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R_shrunk xm) true) ∧
-    ∃ (E₀ : ReachedGaussianPartition R) (E₁ : ReachedGaussianPartition R_shrunk),
+    ∃ (E₀ : ReachedGaussianPartition
+        (law := fun idx => nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+          (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun idx => nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+          (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k)) R)
+      (E₁ : ReachedGaussianPartition
+        (law := fun idx => nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+          (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k))))
+        (body := fun idx => nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε (1 : ℝ) Cm code weight
+          (fun _ _ => 1) Bf parameter (fun h x => (fields.2.1 h x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k)) R_shrunk),
       E₀.width = (fun x => (R x).radius / 2) ∧
       E₀.PhysicalBumps R w₀ ∧
       (∀ p : M, ∃ i : ↥E₀.labels, p ∈ (site.chart (own i.val)).source ∧
@@ -395,7 +408,13 @@ theorem exists_stage_twoBand_closure_pack
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
             ((radius / 2) * site.amplitude ^ (par.β / 2)) p)
-          (E₀ : ReachedGaussianPartition R₀)
+          (E₀ : ReachedGaussianPartition
+            (law := fun idx => nativeRadialLaws (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun idx => nativeRadialBodies (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k)) R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own₁ p)
             (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
@@ -406,7 +425,13 @@ theorem exists_stage_twoBand_closure_pack
               weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) (registeredMaterialTensor n) g
               (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
             ((radius / 2) * site.amplitude ^ (par.β / 2)) p)
-          (E₁ : ReachedGaussianPartition R₁)
+          (E₁ : ReachedGaussianPartition
+            (law := fun idx => nativeRadialLaws (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k))))
+            (body := fun idx => nativeRadialBodies (fun (_ : nominalUnitChartCore (f := refF) basis₀ «D» raw z_inv mM ρ sf θ d ds ε (1 : ℝ) Cm code
+              weight (fun _ _ => 1) Bf p_param (fun a x => (fields.2.1 a x).2) (chart idx) (registeredMaterialTensor n) g
+              (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k)) R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
           (w₀ : ℝ) (bumps₀ : E₀.PhysicalBumps R₀ w₀) (widths₀ : ∀ x, E₀.width x ≤ 16 * w₀)
           (w₁ : ℝ) (bumps₁ : E₁.PhysicalBumps R₁ w₁) (widths₁ : ∀ x, E₁.width x ≤ 16 * w₁)
@@ -674,7 +699,7 @@ theorem exists_stage_twoBand_closure_pack
           (∀ xm : M, (R xm).packet.count ≤ sheetsCap) ∧
           (∀ xm : M, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R xm) true) ∧
           (∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-            (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.λ
+            (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.«λ»
               (radialMaterialValueFee n (radius / 2) quote.gaussianValue)) ∧
           (∃ hw : 0 < t / 128, let w : Pos := ⟨t / 128, hw⟩
             ∀ xm : M, ∃ (m₂ : ℕ) (slots₂ : Fin m₂ ≃ Fin (R xm).packet.count),
@@ -1125,7 +1150,7 @@ theorem exists_stage_twoBand_closure_pack
       (fun j => by rw [congrFun hW₁ j.val]; change Real.sqrt (n : ℝ) * (step₁ : ℝ) ≤ (32 * (d₀ : ℝ)) / 2; linarith only [hGeom.2.2.2.2.2.2.2.1])
       hLatWin₀ hLatWin₁
       (fun i => (hCutEarlyAll i.val).1) (fun j => (hCutEarlyAll j.val).1)
-      quote.λ valueFee quote.λ valueFee quote.numbers.2.2.2.2.2.2.2.2.1 quote.numbers.2.2.2.2.2.2.2.2.1
+      quote.«λ» valueFee quote.«λ» valueFee quote.numbers.2.2.2.2.2.2.2.2.1 quote.numbers.2.2.2.2.2.2.2.2.1
       (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
       hAdm₀ hAdm₁
       (fun xm => (hRowGeomAll xm).2.2.1) (fun xm => (hRowGeomAll xm).2.2.1)
@@ -1183,7 +1208,7 @@ theorem exists_stage_twoBand_closure_pack
           ⟨hFirst.1, fun i z hz j hj2 hj => hFirst.2 i z hz j hj2 (hj.trans (by have := ord.hJcar_le_J2; omega))⟩
           hStd hEpsStage hAmpCar ph0 wv0 ((radius / 2) * state.amplitude ^ (par.β / 2)) own own
           R E₀ hTraceAll R₁ E₁ trace₁ 0 0 slots hslots 0 0 0 slots hslots 0 step₀ step₁ w₀ d₀ rfl hGeom.2.2.1
-          hB₀ hW0WidthGe8 hB₁ hCoarseWin₁ quote.λ quote.λ
+          hB₀ hW0WidthGe8 hB₁ hCoarseWin₁ quote.«λ» quote.«λ»
           (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
           (fun i Z hZ => jointCoefficientPrice_mono_fee (R i.val).packet (le_max_left _ _)
             (jointCoefficientPrice_mono_order_scale (R i.val).packet ord.hJ2root_pos (le_of_eq hw₀T)

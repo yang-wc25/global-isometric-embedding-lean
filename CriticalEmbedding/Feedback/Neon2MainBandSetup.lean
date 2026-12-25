@@ -251,7 +251,13 @@ theorem exists_singleBand_transport_pack
               (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart (own xm)) j₀ g_i
               (originalCutoffBody atlas chart (own xm))) k => nativeSamplingUnitBall k))
           ((r / 2) * site.amplitude ^ (β / 2)) xm)
-        (E₀ : ReachedGaussianPartition R)
+        (E₀ : ReachedGaussianPartition
+          (law := fun idx => nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
+              (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k))))
+          (body := fun idx => nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f_i) basis₀ inv raw_i z_i m_i ρ_i sf_i θ_i d_i ds_i ε_i δ_i C_i code_i weight_i
+              (fun _ _ => 1) B_i parameter_i (fun a x => (fields_i.2.1 a x).2) (chart idx) j₀ g_i
+              (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k)) R)
         (trace : ∀ i : ↥E₀.labels, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R i.val) true)
         (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
         (hShape : ∀ i : ↥E₀.labels, (R i.val).packet.arity = fun j => arity i j + 1)
