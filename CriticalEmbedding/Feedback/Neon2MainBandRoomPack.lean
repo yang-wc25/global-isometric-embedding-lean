@@ -62,30 +62,12 @@ open CriticalEmbedding.Feedback.Neon2RootGeometryToHermite
 
 attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
-private abbrev brpDualSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    SeminormedAddCommGroup (StrongDual ℝ V) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := ℝ)
-
-attribute [local instance 2300] brpDualSeminorm
-
-private abbrev brpFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-private abbrev brpFormSeminorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    SeminormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-attribute [local instance 2300] brpFormNorm brpFormSeminorm
-
-private abbrev brpFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (ChartForm V) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-attribute [local instance 2300] brpFormSpace
-
 private abbrev brpReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
+  letI : SeminormedAddCommGroup (StrongDual ℝ V) := ContinuousLinearMap.toSeminormedAddCommGroup
+  letI : SeminormedAddCommGroup (StrongDual ℝ S) := ContinuousLinearMap.toSeminormedAddCommGroup
+  letI : SeminormedAddCommGroup (ChartForm V) := ContinuousLinearMap.toSeminormedAddCommGroup
+  letI : NormedSpace ℝ (ChartForm V) := ContinuousLinearMap.toNormedSpace
   ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
 
 attribute [local instance 2300] brpReaderNorm
@@ -969,6 +951,10 @@ theorem band_room_pack_of_uniform_prices
       T H ξ fs hLen Prod.fst (fun _ => (w : ℝ)) (fun _ => 1) p hp
       hBallO rfl hSymm hHX hDegNorm basisZ hDimZ dual hDualExp hDualJet (bRight p) (lLeft p)
       sample ordinary hRes hSame hSeg A hMark hCut hCoord hGrade hPow target window
+  have hBodySpec := radialMomentBody_and_haar_spec (arity i)
+  haveI : CompactSpace (radialMomentBody (arity i)) := isCompact_iff_compactSpace.mp hBodySpec.1
+  haveI : IsFiniteMeasure (radialMomentHaar (arity i)) := hBodySpec.2.2.2.1
+  haveI : IsProbabilityMeasure μ := samplingProbability_univ (radialMomentHaar (arity i)) hBodySpec.2.2.2.2.1
   have hContTr_i := fun q_p hqP1 hqP2 hqP3 hqP4 Φ₀_col hΦ₀Sm hΦ₀Eq =>
     hUnifContTr d_ang (hDimLe i) μ key hKeyCont (R i.val).packet.count O isOpen_ball (R i.val).center
       w d hdw (7 / 2 : ℝ) (1 / 2 : ℝ) (by norm_num) (by norm_num)
@@ -1004,25 +990,23 @@ theorem band_room_pack_of_uniform_prices
       (m₂ i) (slots₂ i) (hRawNorm i) (hRawMargin i) (hRawJet i) (hSubBallRes i)
       (hCbkCok (own i.val)) (hCbkRat (own i.val)) (hCbkSlow i) (hCbkCol i)
       hHistPrice_i hHomPrice_i hProjPrice_i hContTr_i
-  let raw_sub := hPackEx.choose
-  let q_path := hPackEx.choose_spec.choose
-  have hP := hPackEx.choose_spec.choose_spec
+  obtain ⟨raw_sub, q_path, hP1, hP2, hP3, hP4, hP5, hP6, hP7, hP8, hP9, hP10, hP11⟩ := hPackEx
   have hGuardQ : WeightedJetBound Q_quad w O (guard i) B_g :=
     ⟨(hGuardSpec i).2.2.2.1, fun m hm x hx => (hGuardSpec i).2.2.2.2 m (by dsimp only [Q_quad] at hm; omega) x hx⟩
   refine Exists.intro raw_sub (Exists.intro q_path ?_)
-  refine And.intro hP.1 ?_
-  refine And.intro hP.2.1 ?_
-  refine And.intro hP.2.2.1 ?_
-  refine And.intro hP.2.2.2.1 ?_
-  refine And.intro hP.2.2.2.2.1 ?_
-  refine And.intro hP.2.2.2.2.2.1 ?_
-  refine And.intro hP.2.2.2.2.2.2.1 ?_
+  refine And.intro hP1 ?_
+  refine And.intro hP2 ?_
+  refine And.intro hP3 ?_
+  refine And.intro hP4 ?_
+  refine And.intro hP5 ?_
+  refine And.intro hP6 ?_
+  refine And.intro hP7 ?_
   refine And.intro ?_ ?_
   · exact fun a σ_s hσSm hσJet p hp u hu y q' hq' =>
-      hP.2.2.2.2.2.2.2.1 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq'
-  refine And.intro hP.2.2.2.2.2.2.2.2.1 ?_
-  refine And.intro hP.2.2.2.2.2.2.2.2.2.1 ?_
-  exact hP.2.2.2.2.2.2.2.2.2.2
+      hP8 a (guard i) σ_s (hGuardSpec i).1 (hGuardSpec i).2.1 hσSm hGuardQ hσJet p hp u hu y q' hq'
+  refine And.intro hP9 ?_
+  refine And.intro hP10 ?_
+  exact hP11
 
 
 end GenericBandExecutor
