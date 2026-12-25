@@ -142,7 +142,7 @@ variable (blocks : PhysicalTransferBlocks atlas) (analytic : ℕ → ℝ) (hα :
   (guard : ℝ) (hg : 0 < guard)
 variable {atlas}
 variable (U : PrefixChartCollars atlas «D».beforePulse)
-variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n)))
+variable {qFrame : ℕ} {names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n))}
 variable (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
 variable {Str : Type*} [NormedAddCommGroup Str] [NormedSpace ℝ Str] [FiniteDimensional ℝ Str]
   (material : Str ≃ₗ[ℝ] SymmetricSquare (CriticalEmbedding.E n))
