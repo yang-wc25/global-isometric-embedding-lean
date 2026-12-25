@@ -298,20 +298,20 @@ abbrev ecSlot {I : Type*} {G : I → Type*} [Fintype I] [∀ i, Fintype (G i)] {
   ((Fintype.equivFin (ecLay I G slots)).symm l).2.2
 
 abbrev ecPhi {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     {site : MixedPhysicalSite Reg L n M} (rim : MaterialPhaseCollar site.atlas site.window)
     {cnt : ℕ} (hPos : 0 < cnt) (src : Fin cnt → FixedGaussianMaterial site) : Reg → M → ℝ :=
   fun k => rimAffineOfMat rim (src (idxClamp hPos (Sum.elim id id k)))
 
 abbrev ecLiveL {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     (site : MixedPhysicalSite Reg L n M) (rim : MaterialPhaseCollar site.atlas site.window)
     (d₀ : Pos) {cnt : ℕ} (hPos : 0 < cnt) (src : Fin cnt → FixedGaussianMaterial site) :
     MixedPhysicalSite Reg L n M :=
   site.withMaterialPhases (ecPhi rim hPos src) (fun _ => (d₀ : ℝ) ^ 2)
 
 abbrev ecLiveBoth {n : ℕ} {M : Type uM} {L : Type uL}
-    [TopologicalSpace M] [T2Space M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
+    [TopologicalSpace M] [T2Space M] [CompactSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [Fintype L]
     (site : MixedPhysicalSite Reg L n M) (rim : MaterialPhaseCollar site.atlas site.window)
     (d₀ d₁ : Pos) {cnt₀ cnt₁ : ℕ} (hPos₀ : 0 < cnt₀) (hPos₁ : 0 < cnt₁)
     (src₀ : Fin cnt₀ → FixedGaussianMaterial site) (src₁ : Fin cnt₁ → FixedGaussianMaterial site) :
