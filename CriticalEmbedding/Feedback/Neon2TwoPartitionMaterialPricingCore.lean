@@ -167,48 +167,86 @@ theorem twoPartition_charged_mixed_test_price
               ((radialOtherSheetMass (arity a) (sheet a)).toReal *
                 (radialOtherSheetMass (arity b) (sheet b)).toReal) *
                 (fee * h₀ ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
-  exact (twoPartition_registered_material_moment_word_cost rp bank dual basis windows smoothShape spatial).elim
-    fun ε₀ hp1 => hp1.2.elim fun order hp2 => hp2.elim fun dimension hp3 =>
-      ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, hp3.2.2.1,
-        fun inverseBound gain hbound hg =>
-          (hp3.2.2.2 inverseBound gain (zero_le_one.trans hbound) hg).elim fun fee hpay =>
-            ⟨fee, hpay.1, by
-              have paid := hpay.2
-              intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape fine
-                centers halo coord zone ref idv chartRead freq sg letters tested word wave coeff
-              have multiple : 1 < word.support.card := (Finset.mem_filter.mp tested).2.2
-              obtain ⟨a, ha, b, hb, distinct⟩ := Finset.one_lt_card.mp multiple
-              have visible (l k : Letter) (hl : l ∈ word.support) (hk : k ∈ word.support) :
-                  ref l k ∈ (R k).packet.window := by
-                obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hl)
-                obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hk)
-                exact (Finset.mem_filter.mp ((Finset.mem_filter.mp tested).2.1 i j)).2.2.1
-              have va := visible a a ha ha
-              have vb := visible a b ha hb
-              refine ⟨a, ha, b, hb, distinct, va, ?_⟩
-              intro frame
-              refine ⟨?_, ?_⟩
-              · intro k
-                by_cases whereRead : ref a k ∈ (R k).packet.window
-                · simpa only [freq, whereRead, ↓reduceIte] using
-                    (chartRead a k).continuous.measurable.comp
-                      (twoPartitionMomentFrequency_measurable
-                        ((trace k).registered_sheet (anchors := bank) (sheet k))
-                        (ref a k) whereRead (arity k) (shape k))
-                · simpa only [freq, whereRead, ↓reduceIte] using
-                    (measurable_const : Measurable (fun _ : radialMomentBody (arity k) => (0 : StrongDual ℝ (E n))))
-              · intro shift
-                have capped : ‖(chartRead a b).symm.toContinuousLinearMap‖ ≤ inverseBound := by
-                  dsimp only [chartRead]
-                  simp only [distinct, ↓reduceIte]
-                  split
-                  · assumption
-                  · exact (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := StrongDual ℝ (E n))).trans hbound
-                have raw := paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
-                  (ref a a) va (ref a b) vb (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
-                  word fine (twoPartition_four_occurrences_mass sg letters) a ha b hb distinct frame shift
-                simpa only [freq, if_pos va, if_pos vb, chartRead, if_pos rfl, idv, ContinuousLinearEquiv.refl_apply,
-                  twoPartitionMomentFrequency, map_smul] using raw⟩⟩
+  -- Eliminate the purchased rate separately from the later fee and the
+  -- state-dependent pair. Keep the original paid menu throughout.
+  have hpurch := twoPartition_registered_material_moment_word_cost
+    (cbk := cbk) (F := E n) rp bank dual basis windows smoothShape spatial
+  apply Exists.elim hpurch; intro ε₀ hp1
+  apply Exists.elim hp1.2; intro order hp2
+  apply Exists.elim hp2; intro dimension hp3
+  have hRate := hp3.2.2
+  refine ⟨ε₀, hp1.1, order, dimension, hp3.1, hp3.2.1, ?_⟩
+  intro exponent
+  refine ⟨hRate.1, ?_⟩
+  intro inverseBound gain hbound hg
+  apply Exists.elim (hRate.2 inverseBound gain (zero_le_one.trans hbound) hg); intro fee hpay
+  refine ⟨fee, hpay.1, ?_⟩
+  have paid := hpay.2
+  intro stage par h₀ pos small thin Letter fin dec site own anchor R trace sheet arity shape fine
+    centers halo coord zone ref idv chartRead freq sg letters tested word wave coeff
+  have multiple : 1 < word.support.card := (Finset.mem_filter.mp tested).2.2
+  obtain ⟨a, ha, b, hb, distinct⟩ := Finset.one_lt_card.mp multiple
+  have visible (l k : Letter) (hl : l ∈ word.support) (hk : k ∈ word.support) :
+      ref l k ∈ (R k).packet.window := by
+    obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hl)
+    obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp (quarticOccurrenceWord_support sg letters hk)
+    exact (Finset.mem_filter.mp ((Finset.mem_filter.mp tested).2.1 i j)).2.2.1
+  have va := visible a a ha ha
+  have vb := visible a b ha hb
+  refine ⟨a, ha, b, hb, distinct, va, ?_⟩
+  intro frame
+  refine ⟨?_, ?_⟩
+  · intro k
+    by_cases whereRead : ref a k ∈ (R k).packet.window
+    · simpa only [freq, whereRead, ↓reduceIte] using
+        (chartRead a k).continuous.measurable.comp
+          (twoPartitionMomentFrequency_measurable
+            ((trace k).registered_sheet (anchors := bank) (sheet k))
+            (ref a k) whereRead (arity k) (shape k))
+    · simpa only [freq, whereRead, ↓reduceIte] using
+        (measurable_const : Measurable (fun _ : radialMomentBody (arity k) => (0 : StrongDual ℝ (E n))))
+  · intro shift
+    have capped : ‖(chartRead a b).symm.toContinuousLinearMap‖ ≤ inverseBound := by
+      dsimp only [chartRead]
+      simp only [distinct, ↓reduceIte]
+      split
+      · assumption
+      · exact (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := StrongDual ℝ (E n))).trans hbound
+    -- Isolate the two physical frequency identities, before touching the
+    -- determinant or either Haar measure. In particular the second reading
+    -- uses exactly the paid chartRead a b, not a freshly selected transport.
+    let radius := ((r / 2) * h₀ ^ par.β)
+    let A := (trace a).registered_sheet (anchors := bank) (sheet a)
+    let B₂ := (trace b).registered_sheet (anchors := bank) (sheet b)
+    let jet₁ := frozen_mean_jet (R a).normal (A.frozen.mark, A.frozen.action) (ref a a)
+    let jet₂ := frozen_mean_jet (R b).normal (B₂.frozen.mark, B₂.frozen.action) (ref a b)
+    let angle₁ := radialMomentCommonRead (R a).packet.sheet (R a).packet.arity (arity a) (shape a)
+    let angle₂ := radialMomentCommonRead (R b).packet.sheet (R b).packet.arity (arity b) (shape b)
+    let f₁ := fun t : radialMomentBody (arity a) =>
+      let u := nativeRadialSourceSplit _ (A.take ((R a).packet.key (sheet a) (angle₁ t))).val
+      (1 + radius * (u.2 + 1 / 2)) • A.live.directionAt (book := twoPartitionHalfRadius cbk rp) jet₁ radius u.1
+    let f₂ := fun t : radialMomentBody (arity b) =>
+      let u := nativeRadialSourceSplit _ (B₂.take ((R b).packet.key (sheet b) (angle₂ t))).val
+      (1 + radius * (u.2 + 1 / 2)) • chartRead a b
+        (B₂.live.directionAt (book := twoPartitionHalfRadius cbk rp) jet₂ radius u.1)
+    have freq₁ : freq a a = f₁ := by
+      funext t
+      simp only [freq, if_pos va, chartRead, if_pos rfl, idv, ContinuousLinearEquiv.refl_apply,
+        f₁, A, jet₁, angle₁, twoPartitionMomentFrequency] <;> rfl
+    have freq₂ : freq a b = f₂ := by
+      funext t
+      simp only [freq, if_pos vb, f₂, B₂, jet₂, angle₂, twoPartitionMomentFrequency, map_smul] <;> rfl
+    have raw : ((radialMomentHaar (arity a)).prod (radialMomentHaar (arity b))).real
+        {t | |(materialGridCenterMatrix j₀ dual basis ((R a).normal.row (ref a a)) frame
+          (shift + coeff a • f₁ t.1 + coeff b • f₂ t.2)).det| ≤ gain * h₀ ^ par.detLoss} ≤
+        ((radialOtherSheetMass (arity a) (sheet a)).toReal *
+          (radialOtherSheetMass (arity b) (sheet b)).toReal) *
+          (fee * h₀ ^ (exponent * par.η - 2 * (dimension : ℝ) * par.β)) :=
+      paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
+        (ref a a) va (ref a b) vb (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
+        word fine (twoPartition_four_occurrences_mass sg letters) a ha b hb distinct frame shift
+    rw [freq₁, freq₂]
+    exact raw
 
 end MaterialCenterPricing
 

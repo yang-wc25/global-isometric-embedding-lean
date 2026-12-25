@@ -478,6 +478,28 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     lay₀ lay₁ room₀ room₁ ticket₀ ticket₁ src₀ src₁ hSrc₁ phase₁ phase waves installed
     cover₀ cover₁ layout₀ layout₁ smallBody₀ smallBody₁ srcInfo₀ srcInfo₁
     origins o idx occupied seen pal₀ pal₁ center m hSupp hMass hTwo Δ
+  -- The two tickets are the very same finite enumerators used to construct
+  -- U₀/P₀, their weighted atoms, and the registered cover. Project an
+  -- equality of enum coordinates once, instead of simp-unfolding the
+  -- large weighted source and its dependent Fintype at each consumer.
+  have hRoomTicket₀ (k : Bank₀) : room₀ (ticket₀ k) = k.1 := by
+    change ((Fintype.equivFin lay₀).symm
+      (Fintype.equivFin lay₀ ⟨⟨k.1,
+        Fintype.equivFin (E₀.chargedGridIndex R₀ k.1 step₀) k.2.1⟩, 0, k.2.2⟩)).1.1 = k.1
+    exact congrArg (fun q : lay₀ => q.1.1)
+      ((Fintype.equivFin lay₀).symm_apply_apply _)
+  have hRoomTicket₁ (k : Bank₁) : room₁ (ticket₁ k) = k.1 := by
+    change ((Fintype.equivFin lay₁).symm
+      (Fintype.equivFin lay₁ ⟨⟨k.1,
+        Fintype.equivFin (E₁.chargedGridIndex R₁ k.1 step₁) k.2.1⟩, 0, k.2.2⟩)).1.1 = k.1
+    exact congrArg (fun q : lay₁ => q.1.1)
+      ((Fintype.equivFin lay₁).symm_apply_apply _)
+  have hCenterTicket₀ (k : Bank₀) : (src₀ (ticket₀ k)).center = centers (.inl k) :=
+    (srcInfo₀ (ticket₀ k)).1.trans
+      (congrArg (fun x : Bank₀ => centers (.inl x)) (ticket₀.symm_apply_apply k))
+  have hCenterTicket₁ (k : Bank₁) : (src₁ (ticket₁ k)).center = centers (.inr k) :=
+    (srcInfo₁ (ticket₁ k)).1.trans
+      (congrArg (fun x : Bank₁ => centers (.inr x)) (ticket₁.symm_apply_apply k))
   have hAmpSpan : state.amplitude ≤ eSpan := (hAmp.trans (min_le_left _ _)).trans (min_le_left _ _)
   have hAmpRow : state.amplitude ≤ eRow := (hAmp.trans (min_le_left _ _)).trans (min_le_right _ _)
   have hAmpTrans : state.amplitude ≤ eTrans := hAmp.trans (min_le_right _ _)
@@ -543,10 +565,10 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
   have hOwnEq : ownIdx = owner a := by
     cases a with
     | inl a₀ =>
-      have hr : room₀ (ticket₀ a₀) = a₀.1 := by simp [room₀, ticket₀, lay₀]
+      have hr := hRoomTicket₀ a₀
       simp only [ownIdx, anchor, owner, Sum.elim_inl, hr]
     | inr a₁ =>
-      have hr : room₁ (ticket₁ a₁) = a₁.1 := by simp [room₁, ticket₁, lay₁]
+      have hr := hRoomTicket₁ a₁
       simp only [ownIdx, anchor, owner, Sum.elim_inr, hr]
   let N_anc : NormalMeanChart S qFrame site.G (site.chart ownIdx) site.slope := match anchor with
     | .inl u => (R₀ (room₀ u).val).normal
@@ -618,8 +640,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
       mul_nonneg hAcNN (add_nonneg (mul_nonneg (by positivity) d₀.property.le) hRhitNN)
     cases a with
     | inl a₀ =>
-      have hce : (src₀ (ticket₀ a₀)).center = centers (.inl a₀) := by
-        simpa only [Equiv.symm_apply_apply] using (srcInfo₀ (ticket₀ a₀)).1
+      have hce := hCenterTicket₀ a₀
       have hLat := twoPartition_left_enlarged_lattice_letter_at (Hh := HCore) (owner₀ := own₀)
         (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₀ E₀ phase waves
         cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
@@ -650,8 +671,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
           (Metric.closedBall_subset_closedBall (wide₀ _) hq)).1,
         by simpa only [hce] using hLat.toLattice⟩
     | inr a₁ =>
-      have hce : (src₁ (ticket₁ a₁)).center = centers (.inr a₁) := by
-        simpa only [Equiv.symm_apply_apply] using (srcInfo₁ (ticket₁ a₁)).1
+      have hce := hCenterTicket₁ a₁
       have hLat := twoPartition_right_lattice_letter_at (Hh := HCore) (owner₁ := own₁)
         (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₁ E₁ phase waves
         cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
@@ -751,9 +771,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
           Metric.closedBall (rcOf u) (8 * (w₀ : ℝ)) ⊆ (site.chart (owner u)).target) := by
       cases u with
       | inl u₀ =>
-        have hr : room₀ (ticket₀ u₀) = u₀.1 := by simp [room₀, ticket₀, lay₀]
-        have hce : (src₀ (ticket₀ u₀)).center = centers (.inl u₀) := by
-          simpa only [Equiv.symm_apply_apply] using (srcInfo₀ (ticket₀ u₀)).1
+        have hr := hRoomTicket₀ u₀
+        have hce := hCenterTicket₀ u₀
         have hLat := twoPartition_left_enlarged_lattice_letter_at (Hh := HCore) (owner₀ := own₀)
           (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₀ E₀ phase waves
           cover₀ src₀ (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ layout₀
@@ -784,9 +803,8 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
           fun q hq => ((E₀.buffer u₀.1.val).2 (Metric.closedBall_subset_closedBall (wide₀ u₀.1) hq)).2
         exact ⟨hLat', hCtr8, hWin8, hTgt8⟩
       | inr u₁ =>
-        have hr : room₁ (ticket₁ u₁) = u₁.1 := by simp [room₁, ticket₁, lay₁]
-        have hce : (src₁ (ticket₁ u₁)).center = centers (.inr u₁) := by
-          simpa only [Equiv.symm_apply_apply] using (srcInfo₁ (ticket₁ u₁)).1
+        have hr := hRoomTicket₁ u₁
+        have hce := hCenterTicket₁ u₁
         have hLat := twoPartition_right_lattice_letter_at (Hh := HCore) (owner₁ := own₁)
           (laws := constRadialLaw HCore) (bodies := constRadialBody HCore) R₁ E₁ phase waves
           cover₁ src₁ (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ layout₁
@@ -1124,12 +1142,12 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     have hTgtA : centers a ∈ (site.chart (owner a)).target := by
       cases a with
       | inl a₀ =>
-        have hr : room₀ (ticket₀ a₀) = a₀.1 := by simp [room₀, ticket₀, lay₀]
+        have hr := hRoomTicket₀ a₀
         have hWinA : centers (.inl a₀) ∈ (R₀ a₀.1.val).packet.window := by
           simpa only [anchor, hr] using hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1
         exact (R₀ a₀.1.val).normal.inside ((R₀ a₀.1.val).packet.inDomain hWinA)
       | inr a₁ =>
-        have hr : room₁ (ticket₁ a₁) = a₁.1 := by simp [room₁, ticket₁, lay₁]
+        have hr := hRoomTicket₁ a₁
         have hWinA : centers (.inr a₁) ∈ (R₁ a₁.1.val).packet.window := by
           simpa only [anchor, hr] using hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1
         exact (R₁ a₁.1.val).normal.inside ((R₁ a₁.1.val).packet.inDomain hWinA)
@@ -1231,12 +1249,12 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
               (centers a) (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1)) ξ_tested).det| := by
         cases a with
         | inl a₀ =>
-          have hr : room₀ (ticket₀ a₀) = a₀.1 := by simp [room₀, ticket₀, lay₀]
+          have hr := hRoomTicket₀ a₀
           have hDetEq := det_eq_of_room_eq (R := R₀) dual basis (congrArg Subtype.val hr.symm) hRefAA
             visibleA (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1) ξ_tested
           simpa only [hDetEq] using hStrictUse
         | inr a₁ =>
-          have hr : room₁ (ticket₁ a₁) = a₁.1 := by simp [room₁, ticket₁, lay₁]
+          have hr := hRoomTicket₁ a₁
           have hDetEq := det_eq_of_room_eq (R := R₁) dual basis (congrArg Subtype.val hr.symm) hRefAA
             visibleA (hRowInfo.2.2.2.2.1 hRowInfo.2.2.2.1) ξ_tested
           simpa only [hDetEq] using hStrictUse

@@ -1,6 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricingAbstract
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
-import CriticalEmbedding.Coefficients.NativeElectionRegisteredRoomPairCost
+import CriticalEmbedding.Feedback.Neon2TwoPartitionWordCostCore
 
 noncomputable section
 
@@ -222,131 +222,98 @@ theorem twoPartition_registered_material_moment_word_cost
             ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
               (fee * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
   intro Idx templ
-  let templH := fun u : Idx => (twoPartitionHalfRadius cbk rp).template u.1 u.2.1 u.2.2.1
+  let book := twoPartitionHalfRadius cbk rp
+  let templH := fun u : Idx => book.template u.1 u.2.1 u.2.2.1
+  -- Purchase the registered pencil once, and use precisely its chosen
+  -- dual bank and row bases in the determinant conversion.
   have hcost :=
-    OriginalTerminalTemplates.registered_room_pair_cost
-      (book := twoPartitionHalfRadius cbk rp) (anchors := bank)
-      (fun i side room => (cbk.template i side room).quadraticWindows_smaller (windows i side room)
-        (r / 2) (half_pos rp) (half_le_self rp.le))
-      (fun _ _ _ => inferInstance) (fun _ _ _ => nativeSamplingUnitBall_compact _)
+    twoPartition_word_cost_registered_pencil
+      (n := n) (M := M) (L := L) (Vg := S)
+      (pos := pos) («D» := inv) (Nmin := Nmin) (raw := raw) (z := z) (m := m)
+      (ρ := ρ) (sf := sf) (θ := θ) (d := d) (ds := ds) (ε := ε) (δ := δ)
+      (C := C) (code := code) (f := f) (g := g) (weight := weight) (weak := weak)
+      (fields := fields) (B := B) (spray := spray) (q := parameter)
+      (atlas := atlas) (qFrame := qFrame) (names := names)
+      (j₀ := j₀) (basis₀ := basis₀) (met := met) (eb := eb) (chart := chart)
+      (r := r / 2) (δ₁ := δ₁) (δpos := δpos) (δsmall := δhalf)
+      (cbk := book) bank
+      (fun i side room => (cbk.template i side room).quadraticWindows_smaller
+        (windows i side room) (r / 2) (half_pos rp) (half_le_self rp.le))
       (half_pos rp) spatial
-  exact hcost.elim fun ε₀ hcost1 =>
-    hcost1.2.elim fun order hcost2 =>
-      hcost2.elim fun dimension hcost3 =>
-        hcost3.2.2.2.elim fun registeredDual hcost5 =>
-          hcost5.elim fun rows charged =>
-            (twoPartition_abstract_convert_cell_bound cbk.rooms cbk.template
-              (half_pos rp) (half_le_self rp.le) windows smoothShape dual basis registeredDual rows).elim
-              fun conversion hconv =>
-                ⟨ε₀, hcost1.1, order, dimension, hcost3.1, hcost3.2.1, hcost3.2.2.1,
-                  fun inverseBound gain hi hg =>
-                    (charged inverseBound (conversion * gain) hi (mul_nonneg hconv.1 hg)).elim
-                      fun fee hch =>
-                        ⟨fee, hch.1, by
-                          have nn := hconv.1
-                          have comparison := hconv.2
-                          have paid := hch.2
-                          intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
-                            transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine _mass a ha b hb _distinct
-                            wave coeff raw₁ raw₂ angle₁ angle₂ f₁ f₂ frame shift
-                          let idx : Idx := ⟨i₁, true, A.live.room, A.live.center⟩
-                          let ρ₀ := h ^ (2 * par.β)
-                          have hCoeffFloor (l : Letter) (hl : l ∈ word.support) : ρ₀ ≤ |coeff l| := by
-                            have hml : (1 : ℝ) ≤ |(word l : ℝ)| := by exact_mod_cast Int.one_le_abs (Finsupp.mem_support_iff.mp hl)
-                            dsimp only [coeff, wave, ρ₀]
-                            cases fine l
-                            · have hdiv : h ^ (blockExponent stage + 2 * par.β) / h ^ (blockExponent stage) = h ^ (2 * par.β) := by
-                                rw [← Real.rpow_sub hp]; congr 1; ring
-                              simp only [Bool.false_eq_true, ↓reduceIte, hdiv, abs_mul, abs_of_nonneg (Real.rpow_nonneg hp.le _)]
-                              exact le_mul_of_one_le_left (Real.rpow_nonneg hp.le _) hml
-                            · simp only [↓reduceIte, div_self (Real.rpow_pos_of_pos hp _).ne', mul_one]
-                              exact (Real.rpow_le_one hp.le hs (by linarith only [par.beta_pos])).trans hml
-                          have paidPair := paid stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
-                            shift (coeff a) (coeff b) ρ₀ (Real.rpow_pos_of_pos hp _) (hCoeffFloor a ha) (hCoeffFloor b hb)
-                          let α := fun v : ℝ => 1 + radius * (v + 1 / 2)
-                          let event : Set ((nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
-                              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₁) j₀ g
-                              (originalCutoffBody atlas chart i₁)) a => nativeSamplingUnitBall a) (R₁.packet.sheet j) (R₁.packet.arity j)) ×
-                            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code
-                              weight (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i₂) j₀ g
-                              (originalCutoffBody atlas chart i₂)) a => nativeSamplingUnitBall a) (R₂.packet.sheet k) (R₂.packet.arity k))) :=
-                            {u |
-                              let u₁ := nativeRadialSourceSplit _ (A.take u.1).val
-                              let u₂ := nativeRadialSourceSplit _ (B₂.take u.2).val
-                              |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-                                (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
-                                (shift + (α u₁.2 * coeff a) • A.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₁ radius u₁.1 +
-                                  (α u₂.2 * coeff b) • transport (B₂.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₂ radius u₂.1))).det| ≤
-                                (conversion * gain) * ρ₀ ^ n * h ^ par.η}
-                          have proj := material_radial_moment_pair_price R₁.packet.sheet R₂.packet.sheet
-                            R₁.packet.arity arity₁ R₂.packet.arity arity₂ shape₁ shape₂ j k event
-                          have hPowEq : (conversion * gain) * ρ₀ ^ n * h ^ par.η = (conversion * gain) * h ^ par.detLoss := by
-                            dsimp only [ρ₀, PhysicalFeedbackParameters.detLoss]
-                            rw [← Real.rpow_mul_natCast hp.le, mul_assoc, ← Real.rpow_add hp]
-                            congr 2 <;> ring
-                          let key₁ := R₁.packet.key j ∘ angle₁
-                          let key₂ := R₂.packet.key k ∘ angle₂
-                          have sameVec (x : radialMomentBody arity₁ × radialMomentBody arity₂) :
-                              shift + coeff a • f₁ x.1 + coeff b • f₂ x.2 =
-                              let u₁ := nativeRadialSourceSplit _ (A.take (key₁ x.1)).val
-                              let u₂ := nativeRadialSourceSplit _ (B₂.take (key₂ x.2)).val
-                              shift + (α u₁.2 * coeff a) • A.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₁ radius u₁.1 +
-                                (α u₂.2 * coeff b) • transport (B₂.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₂ radius u₂.1) :=
-                            vec_shift_smul_comm_mp shift
-                              (A.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₁ radius (nativeRadialSourceSplit _ (A.take (key₁ x.1)).val).1)
-                              (transport (B₂.live.directionAt (book := twoPartitionHalfRadius cbk rp) raw₂ radius (nativeRadialSourceSplit _ (B₂.take (key₂ x.2)).val).1))
-                              (coeff a) (coeff b)
-                              (α (nativeRadialSourceSplit _ (A.take (key₁ x.1)).val).2)
-                              (α (nativeRadialSourceSplit _ (B₂.take (key₂ x.2)).val).2)
-                          have sameEv : {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
-                              |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-                                (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
-                                (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} =
-                              Prod.map key₁ key₂ ⁻¹' event := by
-                            ext x
-                            exact eq_iff_iff.mp (congrArg₂
-                              (fun v t => |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-                                (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l)) v).det| ≤ t)
-                              (sameVec x) hPowEq.symm)
-                          have original : ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
-                              {x | |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-                                (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
-                                (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} ≤
-                              ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
-                                (fee * h ^ (min (1 / (2 * (order : ℝ))) (1 / (4 * (n : ℝ))) * par.η - 2 * (dimension : ℝ) * par.β)) := by
-                            have h1 := congrArg (((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real) sameEv
-                            have h2 := mul_le_mul_of_nonneg_left paidPair
-                              (mul_nonneg ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
-                            exact h1.le.trans (proj.trans h2)
-                          let stem : A.live.room.val.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
-                            ⟨(A.live.mark, A.live.action), A.live.inCore, A.live.orthogonal⟩
-                          have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
-                            have close := (A.reference z₁ hz₁).2.1
-                            have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
-                            exact clm_norm_sub_le_of_dist_le bound
-                          have changeFrame := comparison i₁ true A.live.room A.live.center stem A.live.selected
-                            (R₁.normal.row z₁) nearRow (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
-                          have finite {num : ℕ} (a₀ : Fin num → ℕ) : IsFiniteMeasure (radialMomentHaar a₀) :=
-                            (compactMaterialHaar_spec _ _ (isCompact_univ_pi fun i =>
-                              nativeRadialBody_compact (nativeSamplingUnitBall_compact (a₀ i)))).1
-                          haveI : IsFiniteMeasure (radialMomentHaar arity₁) := finite arity₁
-                          haveI : IsFiniteMeasure (radialMomentHaar arity₂) := finite arity₂
-                          have hsub :
-                              {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
-                                |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame
-                                  (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss} ⊆
-                              {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
-                                |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-                                  (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
-                                  (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} := by
-                            intro draw bad
-                            let ξ := shift + coeff a • f₁ draw.1 + coeff b • f₂ draw.2
-                            have hstep1 : |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
-                                (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l)) ξ).det| ≤
-                                conversion * |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| :=
-                              changeFrame ξ
-                            exact (hstep1.trans (mul_le_mul_of_nonneg_left bad nn)).trans_eq (mul_assoc _ _ _).symm
-                          exact (measureReal_mono hsub (measure_ne_top _ _)).trans original⟩⟩
+  apply Exists.elim hcost; intro ε₀ hcost1
+  apply Exists.elim hcost1.2; intro order hcost2
+  apply Exists.elim hcost2; intro dimension hcost3
+  have hcost4 := hcost3.2.2
+  apply Exists.elim hcost4.2; intro registeredDual hcost5
+  apply Exists.elim hcost5; intro rows charged
+  have hconversion := twoPartition_abstract_convert_cell_bound
+    (n := n) (m := inv.beforePulse) (h := qFrame) (N := 2 * n - 1)
+    (M := M) (L := L) (S := S) (F := F) (f := f) (names := names)
+    (j₀ := j₀) (met := met) (eb := eb) (r := r) (r' := r / 2)
+    cbk.rooms cbk.template (half_pos rp) (half_le_self rp.le)
+    windows smoothShape dual basis registeredDual rows
+  apply Exists.elim hconversion; intro conversion hconv
+  refine ⟨ε₀, hcost1.1, order, dimension, hcost3.1, hcost3.2.1, ?_⟩
+  intro exponent
+  refine ⟨hcost4.1, ?_⟩
+  intro inverseBound gain hi hg
+  apply Exists.elim (charged inverseBound (conversion * gain) hi
+    (mul_nonneg hconv.1 hg)); intro fee hch
+  refine ⟨fee, hch.1, ?_⟩
+  have nn := hconv.1
+  have comparison := hconv.2
+  have paid := hch.2
+  intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
+    transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine mass a ha b hb distinct
+    wave coeff raw₁ raw₂ angle₁ angle₂ f₁ f₂ frame shift
+  let idx : Idx := ⟨i₁, true, A.live.room, A.live.center⟩
+  have original : ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)).real
+      {x | |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
+        (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
+        (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} ≤
+      ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
+        (fee * h ^ (min (1 / (2 * (order : ℝ))) (1 / (4 * (n : ℝ))) * par.η - 2 * (dimension : ℝ) * par.β)) :=
+    paid stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
+      arity₁ arity₂ shape₁ shape₂ word fine mass a ha b hb distinct shift
+  let stem : A.live.room.val.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
+    ⟨(A.live.mark, A.live.action), A.live.inCore, A.live.orthogonal⟩
+  have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
+    have close := (A.reference z₁ hz₁).2.1
+    have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
+    exact clm_norm_sub_le_of_dist_le bound
+  have changeFrame := comparison i₁ true A.live.room A.live.center stem A.live.selected
+    (R₁.normal.row z₁) nearRow (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
+  have finite {num : ℕ} (a₀ : Fin num → ℕ) :
+      IsFiniteMeasure (radialMomentHaar a₀) := by
+    let K := radialMomentBody a₀
+    let laws := fun i : Fin num =>
+      nativeRadialLaw (volume : Measure (NativeMarkSource 96 (a₀ i)))
+    letI (i : Fin num) := nativeMark_volume_haar (a₀ i)
+    letI (i : Fin num) : (laws i).IsAddHaarMeasure :=
+      nativeRadialLaw_haar (k := a₀ i)
+        (volume : Measure (NativeMarkSource 96 (a₀ i)))
+    exact (compactMaterialHaar_spec K (Measure.pi laws)
+      (radial_moment_body_geometry a₀).1).1
+  haveI : IsFiniteMeasure (radialMomentHaar arity₁) := finite arity₁
+  haveI : IsFiniteMeasure (radialMomentHaar arity₂) := finite arity₂
+  haveI : IsFiniteMeasure ((radialMomentHaar arity₁).prod
+      (radialMomentHaar arity₂)) := inferInstance
+  have hsub :
+      {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
+        |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame
+          (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ gain * h ^ par.detLoss} ⊆
+      {x : radialMomentBody arity₁ × radialMomentBody arity₂ |
+        |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
+          (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l))
+          (shift + coeff a • f₁ x.1 + coeff b • f₂ x.2)).det| ≤ (conversion * gain) * h ^ par.detLoss} := by
+    intro draw bad
+    let ξ := shift + coeff a • f₁ draw.1 + coeff b • f₂ draw.2
+    have hstep1 : |(nativeRegisteredPencilMatrix j₀ (registeredDual idx)
+        (fun l => rankQKernelGraph ((templH idx).nominatedShape idx.2.2.2) raw₁.2.1 (rows idx l)) ξ).det| ≤
+        conversion * |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| :=
+      changeFrame ξ
+    exact (hstep1.trans (mul_le_mul_of_nonneg_left bad nn)).trans_eq (mul_assoc _ _ _).symm
+  exact (measureReal_mono hsub (measure_ne_top _ _)).trans original
 
 end MaterialCenterPricing
 

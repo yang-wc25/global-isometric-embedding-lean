@@ -381,15 +381,17 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     · rw [← mul_assoc]
       exact mul_le_mul_of_nonneg_right ((mul_le_mul_of_nonneg_right less feePos.le).trans
         (Real.le_coe_toNNReal _)) p₂
-  let ΘMatch : Node → Type _ := fun a => match a with
-    | .inl a => radialMomentBody (arity₀ a.1)
-    | .inr b => radialMomentBody (arity₁ b.1)
-  let μMatch : ∀ a : Node, Measure (ΘMatch a) := fun a => match a with
-    | .inl a => radialMomentHaar (arity₀ a.1)
-    | .inr b => radialMomentHaar (arity₁ b.1)
-  let fromMatch : ∀ a : Node, ΘMatch a → radialMomentBody (arityOf a) := fun a => match a with
-    | .inl _ => id
-    | .inr _ => id
+  -- Keep the measurable sample type headed by its actual subtype, as in the
+  -- natively verified twoPartition_registered_radial_moment_subzones.
+  -- A match returning Type gets stuck on an abstract Node and hides its
+  -- MeasurableSpace from synthesis.
+  let arityAt : Node → (Σ k : ℕ, Fin k → ℕ) := Sum.elim
+    (fun a : Bank₀ => ⟨_, arity₀ a.1⟩) (fun b : Bank₁ => ⟨_, arity₁ b.1⟩)
+  let ΘMatch : Node → Type _ := fun a => ↥(radialMomentBody (arityAt a).2)
+  let μMatch : ∀ a : Node, Measure (ΘMatch a) := fun a => radialMomentHaar (arityAt a).2
+  let fromMatch : ∀ a : Node, ΘMatch a → radialMomentBody (arityOf a) :=
+    Sum.rec (motive := fun k => ΘMatch k → radialMomentBody (arityOf k))
+      (fun _ : Bank₀ => id) (fun _ : Bank₁ => id)
   let ratioMatch : ∀ a : Node, ΘMatch a → ℝ := fun a t => ratio a (fromMatch a t)
   let freqMatch : ∀ e : QuarticStratumTest Node, ∀ a : Node, ΘMatch a → StrongDual ℝ (E n) :=
     fun e a t => rf (first e) a (fromMatch a t)
@@ -455,9 +457,9 @@ theorem exists_twoPartition_charged_mixed_grid_packets
     have fixed : first (some sg, letters) = a := first_tested sg letters tested
     have hStress : stress (some sg, letters) = fun j => (frame.symm (basis j) : S) :=
       stress_of_first (some sg, letters) a fixed visible
-    let drawMatch : ∀ k : Node, ΘMatch k := fun k => match k with
-      | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
-      | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
+    let drawMatch : ∀ k : Node, ΘMatch k := Sum.rec (motive := fun k => ΘMatch k)
+      (fun k : Bank₀ => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2)
+      (fun k : Bank₁ => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2)
     let drawGoal : ∀ k : Node, radialMomentBody (arityOf k) := fun k => match k with
       | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
       | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2
