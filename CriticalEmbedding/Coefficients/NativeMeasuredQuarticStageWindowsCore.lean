@@ -941,8 +941,6 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.run_of_full_rank
               hSt.2.1 flight flightPos comparison velocity ordinary allStages bill Λ entry₀ H maxμ entryOne bufferAt
               (by simpa only [sameFlight] using firstBand) (curvature runDoors) μpos μcap entryPaid⟩
 
-/-- Windows for every requested base, with one scalar on the installed map and all its later stages. -/
-
 end QuarticStageWindows
 
 end FirstAnchoredMenu
