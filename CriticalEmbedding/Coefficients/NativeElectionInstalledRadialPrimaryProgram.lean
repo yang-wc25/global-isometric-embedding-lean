@@ -48,6 +48,10 @@ open Convergence Convergence.Smoothing Correction.Phase1 Installation.TerminalMe
 open Installation.PulseStageMetricBudget Installation.TerminalShapeBudget
 open NewBatch01 NewBatch06 NewBatch09 Installation.PolarGap Correction.IntegerCarriers
 
+private local instance installedRadialNativeMarkHaar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
 attribute [local instance] NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance sprayTorusChart (p : ℕ) : ChartedSpace (Fin p → EuclideanSpace ℝ (Fin 1)) (Torus p) :=
   freeFiniteProductChartedSpace (fun _ : Fin p => EuclideanSpace ℝ (Fin 1)) (fun _ : Fin p => Real.Angle)
@@ -331,12 +335,12 @@ def OriginalRadialPrimaryInstallationFor (registered:Bool) {tol:ℝ} (r:ℝ) : P
         quarticFeedbackOrder (chosen.block (r+1)).grade (nativeGridFeedbackDepth n r)) ∧
       ∃ collar : PrefixChartCollars atlas bCount,
       ∃ rooms : FundedPolarChartCover atlas collar (referencePolarPatch f),∃ charge>(0:ℝ),
-      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade),
+      ∃ quote:bank.WeakMaterialQuote tol physical γ scalar ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade),
       quote.AngularStageLaw (anchors:=bank) true ∧
       let depth:=nativeGridFeedbackDepth n 0
       let p:=depth-520
       let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-      let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+      let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
       let sheetFees:=quote.solvedSourceFees geometry
       N+p+5≤J ∧ max 1 (J+513)+1≤quarticFeedbackOrder (chosen.block 1).grade depth ∧
       ∃ early>0,∀ (parAt:∀k,PhysicalFeedbackParameters n k) (degrees:ℕ→ℕ),
@@ -399,7 +403,7 @@ def OriginalRadialPrimaryInstallationFor (registered:Bool) {tol:ℝ} (r:ℝ) : P
               quote.RadialDensityWindowsWithRowPrices (positiveCost:=some (fun k slow joint eps h=>
                  let parₖ:=parAt k
                  let depthₖ:=nativeGridFeedbackDepth n k
-                 let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+                 let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
                    (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
                  registeredReturnAt registered (entry k slow joint eps) h (OriginalChargedRowReturnAt parₖ (detPrice k) h) ∧
                  ((9/8:ℝ)<((degrees k+1:ℕ):ℝ)*parₖ.β →
@@ -472,7 +476,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_primary_budgets_
   let depth:=nativeGridFeedbackDepth n 0
   let p:=depth-520
   let N:=quarticFeedbackBase (chosen.block 1).grade depth (0:Fin 2).castSucc
-  let J:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
+  let J:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade) depth (0:Fin 2).castSucc+3
   obtain ⟨angleCap,positive,_,spent⟩:=quote.radial_primary_moment_entry geometry par N J (degrees 0)
     quote.initialSlowFee quote.initialJointFee (angular 0) coord tolerance hTol
   obtain ⟨taylor,ht,below,ratios,spend⟩:=entries par K tolerance hK hTol
@@ -526,7 +530,7 @@ theorem OriginalQuadraticFixedMomentSamplingAt.installed_radial_primary_budgets_
     fullOrder G upper lower stages column bill hist fees _ ?_ purchased
   intro k slow joint eps heps
   let depthₖ:=nativeGridFeedbackDepth n k
-  let orders:=quarticFeedbackBase ((PaidMaterialGrades.fixedFlight n).grade k
+  let orders:=quarticFeedbackBase ((@PaidMaterialGrades.fixedFlight n n).grade k
     (chosen.block (k+1)).grade) depthₖ (0:Fin 2).castSucc+3
   obtain ⟨entryₖ,hₖ,_,angularBound⟩:=quote.radial_primary_moment_entry geometry (parAt k)
     (observer k) orders (degrees k) slow joint (angular k) coord eps heps
