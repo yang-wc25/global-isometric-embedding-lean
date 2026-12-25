@@ -1,4 +1,4 @@
-import CriticalEmbedding.Coefficients.NativeMeasuredQuarticStageWindows
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredStagePrices
 
 /-! Flight rooms for the selected labels. -/
 
@@ -564,105 +564,6 @@ theorem PreferredMeasuredGaussianProgram.quartic_gaussian_installation
                                       href imm solve hd hflag hsite charts r tol ht shapeOrder fit sampling ranged
                                       (fun k => (layer k).1) rad geom rotation (fun _ _ k => nativeSamplingUnitBall_compact k)
                                       (fun _ _ k => nativeSamplingUnitBall_pos k volume) (purchase shapeOrder high)⟩
-
-theorem OriginalTerminalTemplates.original_anchored_gaussian_stage_prices (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
-      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
-    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
-    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
-      orderₚ radius₁ B imm q)
-    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
-    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
-      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
-        (originalCutoffBody atlas chart)
-        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
-        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
-    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
-    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
-    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
-    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
-    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
-    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
-    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
-    (strength₁ framePrice:ℝ) (hs:0<strength₁) :
-    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
-      ∃ physical>(0:ℝ),book.WholeHaarFloor δ₁ strength₁ framePrice physical ∧
-      ∃ γ>(0:ℝ),A.CoordinateMargin physical γ ∧
-      (∀ J:ℕ,∃ K>(0:ℝ),∀ δread:ℝ,δread≤δ₁ → ∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
-        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
-        (originalCutoffBody atlas chart i) qFrame met J δread K) ∧
-      ∃ M₀>(0:ℝ),book.WholeHaarPrice δ₁ framePrice 0 M₀ ∧
-        (∀ J:ℕ,∃ M₁>(0:ℝ),book.WholeHaarPrice δ₁ framePrice J M₁) ∧
-        ∃ «λ»>(0:ℝ),∃ gaussianValue>(0:ℝ),book.GaussianBounds δ₁ framePrice «λ» gaussianValue ∧
-          ∀ J:ℕ,∃ cost>(0:ℝ),book.GaussianJets δ₁ framePrice J cost := by
-  exact Exists.elim
-    (book.original_prepaid_gaussian_bounds hr charts href imm old regular order rawRadius κ jets
-      total geometry rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass framePrice) fun δ₁ h1 =>
-    Exists.elim h1 fun hδ h2 =>
-      Exists.elim h2 fun small h3 =>
-        Exists.elim h3 fun A h4 =>
-          h4.elim fun readers h5 =>
-            Exists.elim h5 fun M₀ h6 =>
-              h6.elim fun hM h7 =>
-                h7.elim fun value h8 =>
-                  h8.elim fun floorAt h9 =>
-                    h9.elim fun jets gauss =>
-                      Exists.elim (floorAt strength₁ hs) fun physical h10 =>
-                        h10.elim fun hphysical h11 =>
-                          h11.elim fun floor h12 =>
-                            Exists.elim h12 fun γ h13 =>
-                              h13.elim fun hγ coord =>
-                                ⟨δ₁, hδ, small, A, physical, hphysical, floor, γ, hγ, coord, readers, M₀, hM, value, jets, gauss⟩
-
-
-theorem OriginalTerminalTemplates.original_anchored_prices (book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
-      (fields:=fields) j₀ basis₀ chart met eb laws bodies r) (hr:0<r)
-    (charts:∀ i,(atlas.chart i).toPartialEquiv=extChartAt IM (chart i))
-    (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x)) (old:Parameter)
-    (regular:OriginalRegularSignedGroupRotation basis₀ «D» raw z m ρ sf θ d ds ε δ C code
-      orderₚ radius₁ B imm q)
-    (order:ℕ) (rawRadius κ jets total geometry:ℝ) (rawPos:0≤rawRadius) (hk:0≤κ)
-    (menus:∀ sg:ℝ,sg=1 ∨ sg= -1 →
-      FiniteGaussianChartRooms basis₀ «D» raw z m ρ sf θ d ds ε δ C code g j₀ chart
-        (originalCutoffBody atlas chart)
-        (fun i=>originalCutoffBody_source atlas chart i (by simpa only [←charts i] using atlas.supportCutoff i))
-        orderₚ radius₁ B imm old q sg order rawRadius κ jets total geometry)
-    {rad:ℝ} (geom:ElectedPulseGeometry «D» raw z seed m ρ sf θ d ds ε δ C code basis₀ g weight rad)
-    (smooth:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (weight l)) (hf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (raw l))
-    (hd:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (d l)) (hsf:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (sf l))
-    (hds:∀ l,ContMDiff IM 𝓘(ℝ,ℝ) ∞ (ds l))
-    (solved:ContMDiff IM 𝓘(ℝ,Fin («D».beforePulse+1)→ℝ) ∞ (terminalSolvedScalars «D» raw z m ρ θ ds ε))
-    (positive:∀ w:Vg,w≠0→0<met w w) (haar:∀ i l k,(laws i l k).IsAddHaarMeasure)
-    (compact:∀ i l k,IsCompact (bodies i l k)) (mass:∀ i l k,0<laws i l k (bodies i l k))
-    (strength₁ framePrice:ℝ) (hs:0<strength₁) :
-    ∃ δ₁:ℝ,∃ δpos:0<δ₁,∃ δsmall:δ₁≤r,∃ A:book.Anchors δ₁ δpos δsmall,
-      ∃ physical>(0:ℝ),book.WholeHaarFloor δ₁ strength₁ framePrice physical ∧
-      ∃ γ>(0:ℝ),A.CoordinateMargin physical γ ∧
-      ∃ K>(0:ℝ),(∀ i,NominalMeanReaderJetsAt basis₀ «D» raw z m ρ sf θ d ds ε δ C code
-        weight (fun _ _=>1) B spray q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g
-        (originalCutoffBody atlas chart i) qFrame met 0 δ₁ K) ∧
-      ∃ M₀>(0:ℝ),book.WholeHaarPrice δ₁ framePrice 0 M₀ ∧
-        ∀ J:ℕ,∃ M₁>(0:ℝ),book.WholeHaarPrice δ₁ framePrice J M₁ := by
-  exact Exists.elim
-    (book.original_anchored_gaussian_stage_prices hr charts href imm old regular order rawRadius κ jets total geometry
-      rawPos hk menus geom smooth hf hd hsf hds solved positive haar compact mass strength₁ framePrice hs) fun d h1 =>
-    Exists.elim h1 fun hd h2 =>
-      Exists.elim h2 fun small h3 =>
-        Exists.elim h3 fun A h4 =>
-          Exists.elim h4 fun physical h5 =>
-            h5.elim fun hphys h6 =>
-              h6.elim fun floor h7 =>
-                Exists.elim h7 fun γ h8 =>
-                  h8.elim fun hγ h9 =>
-                    h9.elim fun coordinate h10 =>
-                      h10.elim fun readers h11 =>
-                        Exists.elim h11 fun M₀ h12 =>
-                          h12.elim fun hM h13 =>
-                            h13.elim fun paid h14 =>
-                              h14.elim fun jets _ =>
-                                Exists.elim (readers 0) fun K h15 =>
-                                  h15.elim fun hK reader =>
-                                    ⟨d, hd, small, A, physical, hphys, floor, γ, hγ, coordinate, K, hK, reader d le_rfl, M₀, hM, paid, jets⟩
 
 def OriginalTerminalTemplates.Anchors.QuarticMaterialInstallation
     (href:ContMDiff IM 𝓘(ℝ,Amb) ∞ f) (imm:∀ x,Injective (mfderiv IM 𝓘(ℝ,Amb) f x))
