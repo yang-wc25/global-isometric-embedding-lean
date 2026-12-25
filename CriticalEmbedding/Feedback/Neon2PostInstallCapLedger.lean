@@ -80,7 +80,7 @@ def fold (L : LateCaps) (old : ℕ → ℝ) (r : ℕ) : ℝ :=
   if r = 0 then old 0 else min (old r) (L.meet r)
 
 theorem fold_zero (L : LateCaps) (old : ℕ → ℝ) : L.fold old 0 = old 0 := by
-  simp only [fold, if_pos rfl]
+  simp only [fold, ↓reduceIte]
 
 theorem fold_le_old (L : LateCaps) (old : ℕ → ℝ) (r : ℕ) : L.fold old r ≤ old r := by
   by_cases hr : r = 0
