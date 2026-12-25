@@ -1,4 +1,5 @@
 import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricingAbstract
+import CriticalEmbedding.Feedback.Neon2TwoPartitionSingleCellConvert
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 import CriticalEmbedding.Feedback.Neon2TwoPartitionHalfWordCostCore
 
@@ -247,12 +248,37 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
   have hcost4 := hcost3.2.2
   apply Exists.elim hcost4.2; intro registeredDual hcost5
   apply Exists.elim hcost5; intro rows charged
-  have hconversion := twoPartition_abstract_convert_cell_bound
-    (n := n) (m := inv.beforePulse) (h := qFrame) (N := 2 * n - 1)
-    (M := M) (L := L) (S := S) (F := F) (f := f) (names := names)
-    (j₀ := j₀) (met := met) (eb := eb) (r := r) (r' := r / 2)
-    cbk.rooms cbk.template (half_pos rp) (half_le_self rp.le)
-    windows smoothShape dual basis registeredDual rows
+  -- Keep the elected Pi-valued row bank on book. Convert one physical
+  -- cell, never the entire dependent bank along a book equality.
+  let CellPred (i : L) (side : Bool) (room : book.rooms i side)
+      (c : (book.template i side room).centers) (fee : ℝ) : Prop :=
+    ∀ w ∈ (book.template i side room).window c,
+      ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
+        ‖B₁ - outputOrbitShape (room.val.shape
+          (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))) w‖ ≤ r / 2 →
+        Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ (E n),
+        |(nativeRegisteredPencilMatrix j₀ (registeredDual ⟨i, side, room, c⟩)
+          (fun l => rankQKernelGraph ((book.template i side room).nominatedShape c) B₁
+            (rows ⟨i, side, room, c⟩ l)) ξ).det| ≤
+          fee * |(materialGridCenterMatrix j₀ dual basis B₁ frame ξ).det|
+  have hcell (i : L) (side : Bool) (room : book.rooms i side)
+      (c : (book.template i side room).centers) :
+      ∃ fee : ℝ, 1 ≤ fee ∧ CellPred i side room c fee :=
+    twoPartition_convert_single_cell_of_eq
+      (T := cbk.template i side room) (TH := book.template i side room)
+      (hr' := half_pos rp) (hle := half_le_self rp.le) rfl
+      (windows i side room) (smoothShape i) dual basis c
+      (registeredDual ⟨i, side, room, c⟩) (rows ⟨i, side, room, c⟩)
+  have hmono (i : L) (side : Bool) (room : book.rooms i side)
+      (c : (book.template i side room).centers) (x y : ℝ)
+      (hxy : x ≤ y) (hx : CellPred i side room c x) :
+      CellPred i side room c y := by
+    intro w hw B₁ close onto frame ξ
+    exact (hx w hw B₁ close onto frame ξ).trans (mul_le_mul_of_nonneg_right hxy (abs_nonneg _))
+  have hconversion := twoPartition_nested_finset_bound
+    (P := CellPred) book.rooms (fun i side room => (book.template i side room).centers)
+    hmono hcell
   apply Exists.elim hconversion; intro conversion hconv
   refine ⟨ε₀, hcost1.1, order, dimension, hcost3.1, hcost3.2.1, ?_⟩
   intro exponent
