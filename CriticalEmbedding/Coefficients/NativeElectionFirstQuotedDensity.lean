@@ -27,6 +27,7 @@ set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
+set_option warn.classDefReducibility false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -378,7 +379,7 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
     max (r * max quote.angularCap 1) (max (max anchors.stemBudget (max hostPrice hostPrice)) 2)) ^ J
   let count := ∑ i : «ι», Fintype.card (anchors.Label i true)
   let bound := max quote.M₀ (max (‖met.symm.toContinuousLinearMap‖ * quote.K₀) 1) + 1
-  obtain ⟨_, _, _, _, _, _, _, _, ratePos, _⟩ := quote.numbers
+  have ratePos := quote.numbers.2.2.2.2.2.2.2.2.1
   have purchase := anchors.first_weak_material_at_sampled_exponent
     (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U)
     (hh := hh) (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
@@ -386,10 +387,20 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
     (terminalWidth := terminalWidth) (blocks := blocks) charts solve hs rangeχ marked imm rad geom rot
     hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass quote (blocks.block 0).grade
     32 bill guard Λ entry H maxμ (by norm_num) entryOne bufferAt field regular slopePos slopeBought rfl
-  obtain ⟨slot, slots, states⟩ := run
+  let slot := run.choose
+  have slots := run.choose_spec.1
+  have states := run.choose_spec.2
   refine ⟨slot, fun x => (slots x).1, ?_⟩
   intro centers
-  obtain ⟨small, caps, cp, cz, first, reference, points⟩ := states centers
+  let hSC := states centers
+  have small := hSC.choose
+  let caps := hSC.choose_spec.choose
+  have hSCs := hSC.choose_spec.choose_spec
+  have cp := hSCs.1
+  have cz := hSCs.2.1
+  have first := hSCs.2.2.1
+  have reference := hSCs.2.2.2.1
+  have points := hSCs.2.2.2.2
   refine ⟨small, caps, cp, cz, first, reference, ?_⟩
   intro state standard initial exit low high phase wave site t own
   have geo := initial.trans geoCap
@@ -436,25 +447,49 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
     let a := slot xm
     let i := own xm
     have member : a ∈ rooms.centers := (slots xm).1
+    have hChartEq : (atlas.chart i) xm = (extChartAt IM (chart i)) xm :=
+      congrArg (fun e : PartialEquiv M Model => e xm) (charts i)
     have target : centers i + (terminalWidth : ℝ) • y xm ∈ (extChartAt IM (chart i)).target := by
       rw [coord xm]
-      simpa only [show (atlas.chart i) xm = (extChartAt IM (chart i)) xm from
-        congrArg (fun e : PartialEquiv M Model => e xm) (charts i)] using (extChartAt IM (chart i)).map_source (hx xm)
+      change (atlas.chart i) xm ∈ (extChartAt IM (chart i)).target
+      rw [hChartEq]
+      exact (extChartAt IM (chart i)).map_source (hx xm)
     have back : (extChartAt IM (chart i)).symm (centers i + (terminalWidth : ℝ) • y xm) = xm := by
-      rw [coord xm, show (atlas.chart i) xm = (extChartAt IM (chart i)) xm from
-        congrArg (fun e : PartialEquiv M Model => e xm) (charts i)]
+      rw [coord xm]
+      change (extChartAt IM (chart i)).symm ((atlas.chart i) xm) = xm
+      rw [hChartEq]
       exact (extChartAt IM (chart i)).left_inv (hx xm)
     have inner : centers i + (terminalWidth : ℝ) • y xm ∈ roomBaseᶠ a := by rw [coord xm]; exact (slots xm).2
     have info := reached xm 0 state standard initial exit low
-    obtain ⟨ht, N, aff, stress, metN, val, der, P, window, forcing, graph, menu, receipt, W, observed,
-       equals, signed, rawJet, damping, jointPrice, plan⟩ :=
-      purchase a member centers (starts i (centers i)) small state guard _ standard high low orderPaid
-        exp geo (normals a member (centers i)) (y xm) inner xm (hx xm) target back
-        info.2.1.2 info.2.2 par (blockExponent 0 - 2 * par.β - 2 * loss) sampled
-        (by linarith only [par.beta_pos, par.eta_pos, wide])
+    have hPurch := purchase a member centers (starts i (centers i)) small state guard _ standard high low orderPaid
+      exp geo (normals a member (centers i)) (y xm) inner xm (hx xm) target back
+      info.2.1.2 info.2.2 par (blockExponent 0 - 2 * par.β - 2 * loss) sampled
+      (by linarith only [par.beta_pos, par.eta_pos, wide])
+    have ht0 := hPurch.choose
+    let N := hPurch.choose_spec.choose
+    have hNs := hPurch.choose_spec.choose_spec
+    have stress := hNs.2.1
+    have metN := hNs.2.2.1
+    let P := hNs.2.2.2.2.2.choose
+    have hPs := hNs.2.2.2.2.2.choose_spec
+    have window0 := hPs.1
+    have forcing := hPs.2.1
+    let menu := hPs.2.2.2.choose
+    let W := hPs.2.2.2.choose_spec.2.choose
+    have hWs := hPs.2.2.2.choose_spec.2.choose_spec
+    have observed0 := hWs.1
+    have equals := hWs.2.1
+    have signed := hWs.2.2.1
+    have rawJet := hWs.2.2.2.1
+    have damping := hWs.2.2.2.2.1
+    have jointPrice := hWs.2.2.2.2.2.1
+    have plan := hWs.2.2.2.2.2.2
     have size : (1 + 32 : ℝ) * Real.sqrt (state.amplitude ^ (blockExponent 0 - 2 * par.β - 2 * loss)) = t := by
       rw [gaussian_flight_wavelength state.positive]
-    rw [size] at ht window observed rawJet jointPrice
+    have ht : 0 < t := size ▸ ht0
+    have window : P.window = Metric.ball (y xm) t := size ▸ window0
+    have observed : Metric.closedBall (y xm) (2 * t) ⊆ atlas.observationSet centers terminalWidth i ∩ N.domain :=
+      size ▸ observed0
     have chartBack : (site.chart i).symm (y xm) = xm := by
       change (atlas.chart i).symm (centers i + (terminalWidth : ℝ) • y xm) = xm
       exact (congrArg (fun e : PartialEquiv M Model => e.symm (centers i + (terminalWidth : ℝ) • y xm)) (charts i)).trans back
@@ -470,12 +505,13 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
         (Metric.ball_subset_closedBall.trans (Metric.closedBall_subset_closedBall (by linarith only [ht] : t / 4 ≤ 2 * t))) hz
       exact (observed outer).1
     let f := menu.slots anchors (hx xm) _ _ _
-    have eqn := Fintype.card_congr f
-    rw [Fintype.card_fin, Fintype.card_fin] at eqn
+    have eqn : Fintype.card menu.active = P.count :=
+      ((Fintype.card_fin _).symm.trans (Fintype.card_congr f)).trans (Fintype.card_fin _)
     refine ⟨room, rfl, ?_, rfl, obs, _, f, eqn.le.trans (menu.count_uniform anchors (hx xm) _ _ _),
-      fun z h => W.cost z (active h), fun z h => W.margin z (active h), rawJet w short room.active active,
+      fun z h => W.cost z (active h), fun z h => W.margin z (active h),
+      rawJet w (by rw [size]; exact short) room.active active,
       (congrArg (fun rad => P.PolynomialGaussianBounds rad quote.«λ» quote.gaussianValue) menu.radius).mp damping,
-      fun Z sub => jointPrice w short wOne Z (by rw [equals]; exact sub),
+      fun Z sub => jointPrice w (by rw [size]; exact short) wOne Z (by rw [equals]; exact sub),
       menu.product_mass_bounds anchors (hx xm) _ _ _ room.haar room.compact,
       plan geometry slopePos slopeOne par.β par.beta_pos.le par.fine_width phase wave grade⟩
     change Metric.closedBall (y xm) (2 * (t / 4)) ⊆ _
@@ -498,8 +534,11 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
   have jointPaid (x : M) := (items x).2.2.2.2.2.1
   have massBounds (x : M) := (items x).2.2.2.2.2.2.1
   have mean (x : M) := (items x).2.2.2.2.2.2.2
-  obtain ⟨E₀, kept, bumps⟩ := exists_reached_gaussian_partition_on_flight R w w.property wOne
+  have hPart := exists_reached_gaussian_partition_on_flight R w w.property wOne
     (fun x => by rw [radii x]; change t / 4 = 32 * (t / 128); ring)
+  let E₀ := hPart.choose
+  have kept := hPart.choose_spec.1
+  have bumps := hPart.choose_spec.2
   refine ⟨R, E₀, kept, bumps, ?_, w.property, ?_⟩
   · intro order x band i a
     have ex : blockExponent 0 ≤ x := by rcases band with eq | eq <;> rw [eq] <;> linarith only [par.beta_pos]
@@ -516,7 +555,9 @@ theorem OriginalTerminalTemplates.Anchors.first_quoted_density_on_flight (charts
     have roots : Real.sqrt (state.amplitude ^ x) ≤ state.amplitude ^ (x / 2 - par.β) := by
       rw [Real.sqrt_eq_rpow, ← Real.rpow_mul state.positive.le]
       exact Real.rpow_le_rpow_of_exponent_ge state.positive state.small.le (by linarith only [par.beta_pos])
-    obtain ⟨capEq, cutoff, _⟩ := E₀.band_geometry_on_original_balls R order kept (fun j => collar j.val) i a
+    have hBG := E₀.band_geometry_on_original_balls R order kept (fun j => collar j.val) i a
+    have capEq := hBG.1
+    have cutoff := hBG.2.1
     have capOk : state.amplitude ^ (x / 2 - par.β) ≤ ((E₀.gaussian R order i).plan a).tube.cap := by
       rw [capEq]
       linarith only [price]

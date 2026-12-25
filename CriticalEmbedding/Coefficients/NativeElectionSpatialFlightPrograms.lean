@@ -33,6 +33,7 @@ set_option synthInstance.maxSize 8192
 set_option maxRecDepth 8192
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false
+set_option warn.classDefReducibility false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -511,18 +512,37 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_flight_program (charts :
             R.packet.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J
               ⟨Real.sqrt (state.amplitude ^ blockExponent stage), Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
               scalar (unit : ℝ) (keepFloor := keepFloor)) ∧ R.ground.cut = physicalGroundCutoff n := by
-  obtain ⟨scalar, hscalar, angularCap, capPos, osc, ho, change, Kfast, hfast, chooseRaw⟩ :=
-    anchors.first_gaussian_material_and_coefficient_prices (keepFloor := keepFloor)
-      (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U) (hh := hh)
-      (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
-      (rawSmooth := rawSmooth) (core := core) (copies := copies) (fund := fund) (cap := cap) (τ := τ)
-      (terminalWidth := terminalWidth) (blocks := blocks) charts solve hs rangeχ marked imm rad geom rot
-      hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
-      hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders rate gaussianValue gaussian gaussianPrices
+  have hRaw := anchors.first_gaussian_material_and_coefficient_prices (keepFloor := keepFloor)
+    (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U) (hh := hh)
+    (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
+    (rawSmooth := rawSmooth) (core := core) (copies := copies) (fund := fund) (cap := cap) (τ := τ)
+    (terminalWidth := terminalWidth) (blocks := blocks) charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
+    hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders rate gaussianValue gaussian gaussianPrices
+  let scalar := hRaw.choose
+  have hscalar := hRaw.choose_spec.1
+  let angularCap := hRaw.choose_spec.2.choose
+  have capPos := hRaw.choose_spec.2.choose_spec.1
+  let osc := hRaw.choose_spec.2.choose_spec.2.choose
+  have ho := hRaw.choose_spec.2.choose_spec.2.choose_spec.1
+  have change := hRaw.choose_spec.2.choose_spec.2.choose_spec.2.1
+  let Kfast := hRaw.choose_spec.2.choose_spec.2.choose_spec.2.2.choose
+  have hfast := hRaw.choose_spec.2.choose_spec.2.choose_spec.2.2.choose_spec.1
+  have chooseRaw := hRaw.choose_spec.2.choose_spec.2.choose_spec.2.2.choose_spec.2
   refine ⟨scalar, hscalar, angularCap, capPos, osc, ho, change, Kfast, hfast, ?_⟩
   intro stage m₁ par K δread tol η b hη ηle hb enough hhalf hread returns J bought
-  obtain ⟨pJ, hpJ, all, jointFee, jfp, gJets, oneSlow, unit, entry, he, use⟩ :=
-    chooseRaw stage m₁ K δread tol η b hη ηle hb enough hhalf hread bought
+  have hP := chooseRaw stage m₁ K δread tol η b hη ηle hb enough hhalf hread bought
+  let pJ := hP.choose
+  have hpJ := hP.choose_spec.1
+  have all := hP.choose_spec.2.1
+  let jointFee := hP.choose_spec.2.2.choose
+  have jfp := hP.choose_spec.2.2.choose_spec.1
+  have gJets := hP.choose_spec.2.2.choose_spec.2.1
+  have oneSlow := hP.choose_spec.2.2.choose_spec.2.2.1
+  let unit := hP.choose_spec.2.2.choose_spec.2.2.2.choose
+  let entry := hP.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose
+  have he := hP.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose_spec.1
+  have use := hP.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose_spec.2
   have thresh := fixedSourceThreshold_spec (by norm_num : 0 ≤ (32 : ℝ)) par.eta_pos hb
   refine ⟨pJ, hpJ, all, jointFee, jfp, gJets, ?_⟩
   intro H host columnFee readerFee slow
@@ -532,12 +552,36 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_flight_program (charts :
     nodes old fast «near» phase wavelength site t source
   have budget := le_min_iff.mp paid
   let coarse := blockExponent stage
-  obtain ⟨ht, N, aff, stress, metN, val, der, P, window, original, graph, menu, receipt, W, observed, same, sign, rawJet, damping, joint, pricePlan⟩ :=
-    use a ha centers start small state low standard highOrder exp budget.1 columns normals y hy
-      xm hx atChart atPoint nodes «near» par coarse par.η (Or.inl rfl) par.eta_pos.le (by linarith only [par.eta_pos])
+  have hUse := use a ha centers start small state low standard highOrder exp budget.1 columns normals y hy
+    xm hx atChart atPoint nodes «near» par coarse par.η (Or.inl rfl) par.eta_pos.le (by linarith only [par.eta_pos])
+  have ht0 := hUse.choose
+  let N := hUse.choose_spec.choose
+  have hNs := hUse.choose_spec.choose_spec
+  have stress := hNs.2.1
+  have metN := hNs.2.2.1
+  have val := hNs.2.2.2.1
+  have der := hNs.2.2.2.2.1
+  let P := hNs.2.2.2.2.2.choose
+  have hPs := hNs.2.2.2.2.2.choose_spec
+  have window0 := hPs.1
+  have original := hPs.2.1
+  let menu := hPs.2.2.2.choose
+  have receipt := hPs.2.2.2.choose_spec.1
+  let W := hPs.2.2.2.choose_spec.2.choose
+  have hWs := hPs.2.2.2.choose_spec.2.choose_spec
+  have observed0 := hWs.1
+  have same := hWs.2.1
+  have sign := hWs.2.2.1
+  have rawJet := hWs.2.2.2.1
+  have damping := hWs.2.2.2.2.1
+  have joint := hWs.2.2.2.2.2.1
+  have pricePlan := hWs.2.2.2.2.2.2
   have size : (1 + b) * Real.sqrt (state.amplitude ^ (coarse - 2 * par.β - 2 * par.η)) = t := by
     rw [gaussian_flight_wavelength state.positive]
-  rw [size] at ht window observed rawJet joint
+  have ht : 0 < t := size ▸ ht0
+  have window : P.window = Metric.ball y t := size ▸ window0
+  have observed : Metric.closedBall y (2 * t) ⊆ atlas.observationSet centers terminalWidth i ∩ N.domain :=
+    size ▸ observed0
   have chartBack : (site.chart i).symm y = xm := by
     change (atlas.chart i).symm (centers i + (terminalWidth : ℝ) • y) = xm
     exact (congrArg (fun e : PartialEquiv M Model => e.symm (centers i + (terminalWidth : ℝ) • y)) (charts i)).trans atPoint
@@ -571,7 +615,9 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_flight_program (charts :
     exact (observed inside).1
   have earlyAt : P.PolynomialGaussianBounds r rate gaussianValue :=
     (congrArg (fun radius => P.PolynomialGaussianBounds radius rate gaussianValue) menu.radius).mp damping
-  exact ⟨room, rfl, rfl, window, val, der, collar, prices, menu, receipt, W, same, rawJet, earlyAt, joint,
+  exact ⟨room, rfl, rfl, window, val, der, collar, prices, menu, receipt, W, same,
+    fun bslow hbs Z hZ => rawJet bslow (by rw [size]; exact hbs) Z hZ, earlyAt,
+    fun bslow hbs h1 Z hZ => joint bslow (by rw [size]; exact hbs) h1 Z hZ,
     menu.product_mass_bounds anchors hx _ _ _ room.haar room.compact, activeObs,
     pricePlan geometry slopePos slopeOne par.β par.beta_pos.le par.fine_width phase wavelength, rfl⟩
 
@@ -701,18 +747,37 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
                   (R xm).packet.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J
                     ⟨Real.sqrt (state.amplitude ^ blockExponent stage), Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
                     scalar (unit : ℝ) (keepFloor := keepFloor)) := by
-  obtain ⟨scalar, hscalar, angularCap, capPos, osc, ho, motion, Kfast, hfast, chooseFirst⟩ :=
-    anchors.first_spatial_flight_program (keepFloor := keepFloor)
-      (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U) (hh := hh)
-      (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
-      (rawSmooth := rawSmooth) (core := core) (copies := copies) (fund := fund) (cap := cap) (τ := τ)
-      (terminalWidth := terminalWidth) (blocks := blocks) charts solve hs rangeχ marked imm rad geom rot
-      hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
-      hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders rate gaussianValue gaussian gaussianPrices geometry buy slopePos slopeOne
+  have hFP := anchors.first_spatial_flight_program (keepFloor := keepFloor)
+    (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U) (hh := hh)
+    (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
+    (rawSmooth := rawSmooth) (core := core) (copies := copies) (fund := fund) (cap := cap) (τ := τ)
+    (terminalWidth := terminalWidth) (blocks := blocks) charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
+    hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders rate gaussianValue gaussian gaussianPrices geometry buy slopePos slopeOne
+  let scalar := hFP.choose
+  have hscalar := hFP.choose_spec.1
+  let angularCap := hFP.choose_spec.2.choose
+  have capPos := hFP.choose_spec.2.choose_spec.1
+  let osc := hFP.choose_spec.2.choose_spec.2.choose
+  have ho := hFP.choose_spec.2.choose_spec.2.choose_spec.1
+  have motion := hFP.choose_spec.2.choose_spec.2.choose_spec.2.1
+  let Kfast := hFP.choose_spec.2.choose_spec.2.choose_spec.2.2.choose
+  have hfast := hFP.choose_spec.2.choose_spec.2.choose_spec.2.2.choose_spec.1
+  have chooseFirst := hFP.choose_spec.2.choose_spec.2.choose_spec.2.2.choose_spec.2
   refine ⟨scalar, hscalar, angularCap, capPos, osc, ho, motion, Kfast, hfast, ?_⟩
   intro stage m₁ par K δread tol η b hη ηle hb enough hhalf hread returns J bought
-  obtain ⟨pJ, posJ, all, jointFee, jfp, gJets, oneSlow, unit, entry, he, each⟩ :=
-    chooseFirst stage m₁ par K δread tol η b hη ηle hb enough hhalf hread bought
+  have hCF := chooseFirst stage m₁ par K δread tol η b hη ηle hb enough hhalf hread bought
+  let pJ := hCF.choose
+  have posJ := hCF.choose_spec.1
+  have all := hCF.choose_spec.2.1
+  let jointFee := hCF.choose_spec.2.2.choose
+  have jfp := hCF.choose_spec.2.2.choose_spec.1
+  have gJets := hCF.choose_spec.2.2.choose_spec.2.1
+  have oneSlow := hCF.choose_spec.2.2.choose_spec.2.2.1
+  let unit := hCF.choose_spec.2.2.choose_spec.2.2.2.choose
+  let entry := hCF.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose
+  have he := hCF.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose_spec.1
+  have each := hCF.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose_spec.2
   refine ⟨pJ, posJ, all, jointFee, jfp, gJets, ?_⟩
   intro H host columnFee readerFee slow
   let exponent := blockExponent stage / 2 - par.β - par.η
@@ -724,10 +789,20 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
   have guardFee := fixedSourceThreshold_spec (by positivity : 0 ≤ 1 + b) exponentPos (by norm_num : 0 < (128 : ℝ))
   refine ⟨oneSlow, unit, min entry (fixedSourceThreshold (1 + b) exponent 128), lt_min he guardFee.1, ?_⟩
   intro starts request guard hg initials signed
-  obtain ⟨slot, hslot, states⟩ := signed
+  let slot := signed.choose
+  have hslot := signed.choose_spec.1
+  have states := signed.choose_spec.2
   refine ⟨slot, fun xm => (hslot xm).1, ?_⟩
   intro centers
-  obtain ⟨small, caps, capsPos, capsZero, firstBudget, reference, points⟩ := states centers
+  let hSC := states centers
+  have small := hSC.choose
+  let caps := hSC.choose_spec.choose
+  have hSCs := hSC.choose_spec.choose_spec
+  have capsPos := hSCs.1
+  have capsZero := hSCs.2.1
+  have firstBudget := hSCs.2.2.1
+  have reference := hSCs.2.2.2.1
+  have points := hSCs.2.2.2.2
   refine ⟨small, caps, capsPos, capsZero, firstBudget, reference, ?_⟩
   intro state standard amplitude withinBudget low highOrder exp paid phase wavelength site t own
   have under : state.amplitude ≤ entry := paid.trans (min_le_left _ _)
@@ -742,13 +817,17 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
     let a := slot xm
     let i := own xm
     have member : a ∈ rooms.centers := (hslot xm).1
+    have hChartEq : (atlas.chart i) xm = (extChartAt IM (chart i)) xm :=
+      congrArg (fun e : PartialEquiv M Model => e xm) (charts i)
     have target : centers i + (terminalWidth : ℝ) • y xm ∈ (extChartAt IM (chart i)).target := by
       rw [coord xm]
-      simpa only [show (atlas.chart i) xm = (extChartAt IM (chart i)) xm from
-        congrArg (fun e : PartialEquiv M Model => e xm) (charts i)] using (extChartAt IM (chart i)).map_source (hx xm)
+      change (atlas.chart i) xm ∈ (extChartAt IM (chart i)).target
+      rw [hChartEq]
+      exact (extChartAt IM (chart i)).map_source (hx xm)
     have back : (extChartAt IM (chart i)).symm (centers i + (terminalWidth : ℝ) • y xm) = xm := by
-      rw [coord xm, show (atlas.chart i) xm = (extChartAt IM (chart i)) xm from
-        congrArg (fun e : PartialEquiv M Model => e xm) (charts i)]
+      rw [coord xm]
+      change (extChartAt IM (chart i)).symm ((atlas.chart i) xm) = xm
+      rw [hChartEq]
       exact (extChartAt IM (chart i)).left_inv (hx xm)
     have inner : centers i + (terminalWidth : ℝ) • y xm ∈ roomBaseᶠ a := by
       rw [coord xm]
@@ -759,27 +838,34 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
       cols.2 cols.1 (y xm) inner xm (hx xm) target back info.2.1.2 info.2.2 phase wavelength
   let R := fun xm : M => (get xm).choose
   have report (xm : M) := (get xm).choose_spec
-  obtain ⟨E₀, kept, bumps⟩ := exists_reached_gaussian_partition_on_flight R (t / 128)
+  have hPart := exists_reached_gaussian_partition_on_flight R (t / 128)
     (by positivity) (by linarith only [t_le]) (fun x => by rw [(report x).2.1]; ring)
+  let E₀ := hPart.choose
+  have kept := hPart.choose_spec.1
+  have bumps := hPart.choose_spec.2
   refine ⟨y, R, E₀, kept, bumps, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro J₀ o
     exact E₀.physical_amplitude_observer R (t / 128) bumps small J₀ o (site.obs o)
       (observed_inside_physical_source site chart charts buy o)
   · intro H₁ order k scalar₀ i v fits Z inRoom targetFee target
-    obtain ⟨_, _, _, _, _, _, _, menu, _, W, equals, rawPrice, _, _, _, _, _, _⟩ := report i.val
+    let hM := (report i.val).2.2.2.2.2.2.2
+    let menu := hM.choose
+    let W := hM.choose_spec.2.choose
+    have hWs := hM.choose_spec.2.choose_spec
+    have equals := hWs.1
+    have rawPrice := hWs.2.1
     let slots := menu.slots anchors (hx i.val) _ _ _
     have legal : (E₀.equation R i).domain ⊆ W.domain := by rw [equals]; exact (R i.val).subset
     have count : Fintype.card menu.active ≤ ∑ j : «ι», Fintype.card (anchors.Label j true) := by
-      have eqn : Fintype.card (Fin (Fintype.card ↥menu.active)) = Fintype.card (Fin (R i.val).packet.count) :=
-        Fintype.card_congr slots
-      simp only [Fintype.card_fin] at eqn
+      have eqn : Fintype.card menu.active = (R i.val).packet.count :=
+        ((Fintype.card_fin _).symm.trans (Fintype.card_congr slots)).trans (Fintype.card_fin _)
       exact eqn.le.trans (menu.count_uniform anchors (hx i.val) _ _ _)
     exact H₁.densityRead_paid R E₀ order k scalar₀ i slots _ count _ (γ / 2) (half_pos hγ) J v Z
       inRoom slow targetFee oneSlow (fun z hz => W.cost z (legal hz))
       (fun z hz a u hu => W.margin z (legal hz) a u hu) (rawPrice v fits Z (inRoom.trans legal)) target
   · intro xm
-    obtain ⟨center, rad, win, _, _, _, _, menu, receipt, W, eq, cost, damping, joint, massBound, obs, pricePlan, cut⟩ := report xm
-    exact ⟨center, rad, win, cut⟩
+    have r := report xm
+    exact ⟨r.1, r.2.1, r.2.2.1, r.2.2.2.2.2.2.2.choose_spec.2.choose_spec.2.2.2.2.2.2.2⟩
   · intro order x band
     have lower : 0 < x := by rcases band with h | h <;> rw [h] <;> linarith only [blockExponent_pos stage, par.beta_pos]
     have done : Real.sqrt (state.amplitude ^ x) ≤ 1 := by
@@ -789,7 +875,9 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
     intro i a
     have full : ∀ j : ↥E₀.labels, Metric.closedBall (R j.val).center (2 * (R j.val).radius) ⊆
         CenteredGaussianMenu.sourceInterior site (own j.val) := fun j => (report j.val).2.2.2.2.2.1
-    obtain ⟨capEq, cut, _⟩ := E₀.band_geometry_on_original_balls R order kept full i a
+    have hBG := E₀.band_geometry_on_original_balls R order kept full i a
+    have capEq := hBG.1
+    have cut := hBG.2.1
     have price := ((report i.val).2.2.2.2.2.2.1) x band
     have dLe : Real.sqrt (state.amplitude ^ x) ≤ state.amplitude ^ (x / 2 - par.β) := by
       rw [Real.sqrt_eq_rpow, ← Real.rpow_mul state.positive.le]
@@ -806,7 +894,11 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
     let N := E₀.equation R i; let A := E₀.cover R i; let G := E₀.gaussian R order i
     let v : {s : ℝ // 0 < s} := ⟨Real.sqrt (state.amplitude ^ blockExponent stage),
       Real.sqrt_pos.2 (Real.rpow_pos_of_pos state.positive _)⟩
-    obtain ⟨center, rad, win, val, der, collar, price, menu, receipt, W, eq, cost, damping, joint, massBound, obs, pricePlan, cut⟩ := report i.val
+    let hM := (report i.val).2.2.2.2.2.2.2
+    let menu := hM.choose
+    have hWs := hM.choose_spec.2.choose_spec
+    have obs := hWs.2.2.2.2.2.1
+    have pricePlan := hWs.2.2.2.2.2.2.1
     let part := materialChartPart (site.chart (own i.val)) (E₀.part i)
     have strictPrice : (R i.val).packet.PhysicalMeanPrice (menu.slots anchors (hx i.val) _ _ _) site (own i.val) J v scalar (unit : ℝ) := by
       have bought := pricePlan grade
@@ -814,8 +906,8 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
       | false => exact bought
       | true =>
         intro h N' eqN subset labels _ _ _ _ _ obs A' G' pol' matched
-        obtain ⟨f, c, fee'⟩ := bought h N' eqN subset labels obs A' G' pol' matched
-        exact ⟨f, fun z hz a hs => zero_lt_one.trans_le (c z hz a hs), fee'⟩
+        have hB := bought h N' eqN subset labels obs A' G' pol' matched
+        exact ⟨hB.1, fun z hz a hs => zero_lt_one.trans_le (hB.2.1 z hz a hs), hB.2.2⟩
     have actual := (R i.val).divided_material_price part (E₀.charts i).1 (E₀.charts i).2.1
       (E₀.charts i).2.2.1 (menu.slots anchors (hx i.val) _ _ _) order J v scalar (unit : ℝ) strictPrice
     refine ⟨actual.1, ?_⟩
@@ -825,8 +917,13 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_partition (charts : ∀ 
     rw [E₀.sharedTargets_zero R order scalar]
     exact actual.2.1 z (obs z.property) a rfl
   · intro xm a i yy old fast
-    obtain ⟨center, rad, win, val, der, collar, price, menu, receipt, W, eq, cost, damping, joint, massBound, obs, pricePlan, cut⟩ := report xm
-    exact ⟨hx xm, menu, receipt, W, eq, cost, damping, joint, massBound, obs, pricePlan⟩
+    let hM := (report xm).2.2.2.2.2.2.2
+    let menu := hM.choose
+    have receipt := hM.choose_spec.1
+    let W := hM.choose_spec.2.choose
+    have hWs := hM.choose_spec.2.choose_spec
+    exact ⟨hx xm, menu, receipt, W, hWs.1, hWs.2.1, hWs.2.2.1, hWs.2.2.2.1,
+      hWs.2.2.2.2.1, hWs.2.2.2.2.2.1, hWs.2.2.2.2.2.2.1⟩
 
 include hh rawSmooth in
 /-- Buy one stage price and a positive entry amplitude before any
@@ -922,23 +1019,45 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_positive_stages (charts 
           ∃ wpos : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, wpos⟩
           SpatialFlightStageTargetSpec R E₀ stage J par state.amplitude scalar w fee
             ((blocks.block stage).grade = Checks.outputGrade (blockExponent stage)) := by
-  obtain ⟨scalar, hscalar, angularCap, capPos, osc, ho, motion, Kfast, hfast, program⟩ :=
-    anchors.first_spatial_partition (keepFloor := true)
-      (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U) (hh := hh)
-      (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
-      (rawSmooth := rawSmooth) (core := core) (copies := copies) (fund := fund) (cap := cap) (τ := τ)
-      (terminalWidth := terminalWidth) (blocks := blocks) charts solve hs rangeχ marked imm rad geom rot
-      hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
-      hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders rate gaussianValue gaussian gaussianPrices
-      geometry buy slopePos slopeOne
+  have hPart0 := anchors.first_spatial_partition (keepFloor := true)
+    (width := width) (pulseWidth := pulseWidth) (names := names) (rooms := rooms) (U := U) (hh := hh)
+    (place := place) (seed := seed) (spray := spray) (q := q) (seeds := seeds) (doors := doors)
+    (rawSmooth := rawSmooth) (core := core) (copies := copies) (fund := fund) (cap := cap) (τ := τ)
+    (terminalWidth := terminalWidth) (blocks := blocks) charts solve hs rangeχ marked imm rad geom rot
+    hd hsf hds hw L α₀ hα smoothFout positive isHaar compact mass physical γ M₀ K₀ K₁ price ρ₁
+    hγ hM hK hp floor value one coordinate zeroJet firstJet allOrders rate gaussianValue gaussian gaussianPrices
+    geometry buy slopePos slopeOne
+  let scalar := hPart0.choose
+  have hscalar := hPart0.choose_spec.1
+  let angularCap := hPart0.choose_spec.2.choose
+  have capPos := hPart0.choose_spec.2.choose_spec.1
+  let osc := hPart0.choose_spec.2.choose_spec.2.choose
+  have ho := hPart0.choose_spec.2.choose_spec.2.choose_spec.1
+  have motion := hPart0.choose_spec.2.choose_spec.2.choose_spec.2.1
+  let Kfast := hPart0.choose_spec.2.choose_spec.2.choose_spec.2.2.choose
+  have hfast := hPart0.choose_spec.2.choose_spec.2.choose_spec.2.2.choose_spec.1
+  have program := hPart0.choose_spec.2.choose_spec.2.choose_spec.2.2.choose_spec.2
   refine ⟨scalar, hscalar, angularCap, capPos, osc, ho, motion, Kfast, hfast, ?_⟩
   intro stage m₁ par K δread tol η b hη ηle hb enough hhalf hread returns J bought
-  obtain ⟨pJ, posJ, all, jointFee, jfp, gJets, oneSlow, unit, entry, he, each⟩ :=
-    program stage m₁ par K δread tol η b hη ηle hb enough hhalf hread bought
+  have hPr := program stage m₁ par K δread tol η b hη ηle hb enough hhalf hread bought
+  let pJ := hPr.choose
+  have posJ := hPr.choose_spec.1
+  have all := hPr.choose_spec.2.1
+  let jointFee := hPr.choose_spec.2.2.choose
+  have jfp := hPr.choose_spec.2.2.choose_spec.1
+  have gJets := hPr.choose_spec.2.2.choose_spec.2.1
+  have oneSlow := hPr.choose_spec.2.2.choose_spec.2.2.1
+  let unit := hPr.choose_spec.2.2.choose_spec.2.2.2.choose
+  let entry := hPr.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose
+  have he := hPr.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose_spec.1
+  have each := hPr.choose_spec.2.2.choose_spec.2.2.2.choose_spec.choose_spec.2
   refine ⟨pJ, posJ, all, jointFee, jfp, gJets, ?_⟩
   intro H host columnFee readerFee slow count bound joint
-  obtain ⟨tensorPrice, tp, tensorLaw⟩ := exists_physicalMixedSite_demand_forcingJet_bound
+  have hTP := exists_physicalMixedSite_demand_forcingJet_bound
     (κ := ℕ ⊕ ℕ) atlas (blocks.block stage).grade J
+  let tensorPrice := hTP.choose
+  have tp := hTP.choose_spec.1
+  have tensorLaw := hTP.choose_spec.2
   refine ⟨tensorPrice, tp, ?_⟩
   intro fee
   have finances := physicalObserverEntry_spec par b atlas.radius hb.le atlas.radius_pos
@@ -946,18 +1065,37 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_positive_stages (charts 
   refine ⟨min entry (physicalSharedDensityEntry par b atlas.radius fee J),
     lt_min he pde.1, ?_⟩
   intro starts request guard hg initial run
-  obtain ⟨slot, member, centersLaw⟩ := each starts request guard hg initial run
+  have hEach := each starts request guard hg initial run
+  let slot := hEach.choose
+  have member := hEach.choose_spec.1
+  have centersLaw := hEach.choose_spec.2
   refine ⟨slot, member, ?_⟩
   intro centers
-  obtain ⟨small, caps, cp, cz, amount, reference, states⟩ := centersLaw centers
+  have hCL := centersLaw centers
+  have small := hCL.choose
+  let caps := hCL.choose_spec.choose
+  have hCLs := hCL.choose_spec.choose_spec
+  have cp := hCLs.1
+  have cz := hCLs.2.1
+  have amount := hCLs.2.2.1
+  have reference := hCLs.2.2.2.1
+  have states := hCLs.2.2.2.2
   refine ⟨small, caps, cp, cz, amount, reference, ?_⟩
   intro state standard amp exit low high exp inEntry phase wavelength site t own
   have oldEntry := inEntry.trans (min_le_left _ _)
   have inPDE : state.amplitude ≤ physicalSharedDensityEntry par b atlas.radius fee J := inEntry.trans (min_le_right _ _)
   have obsEntry := (pde.2 _ state.positive inPDE).1
   have tailEntry := inPDE.trans (min_le_right _ _)
-  obtain ⟨y, R, E₀, kept, bumps, amplitude, sheets, geometry₀, bandAdmitted, strict, phys⟩ :=
-    states state standard amp exit low high exp oldEntry phase wavelength
+  have hSt := states state standard amp exit low high exp oldEntry phase wavelength
+  let y := hSt.choose
+  let R := hSt.choose_spec.choose
+  let E₀ := hSt.choose_spec.choose_spec.choose
+  have hE₀s := hSt.choose_spec.choose_spec.choose_spec
+  have kept := hE₀s.1
+  have bumps := hE₀s.2.1
+  have geometry₀ := hE₀s.2.2.2.2.1
+  have bandAdmitted := hE₀s.2.2.2.2.2.1
+  have phys := hE₀s.2.2.2.2.2.2.2
   refine ⟨y, R, E₀, kept, bumps, fun xm => ⟨(geometry₀ xm).1, (geometry₀ xm).2.1⟩,
     fun order x band => (bandAdmitted order x band).2, bumps.choose, ?_⟩
   intro w order
@@ -975,8 +1113,8 @@ theorem OriginalTerminalTemplates.Anchors.first_spatial_positive_stages (charts 
   have inWindow (i : ↥E₀.labels) : O i ⊆ (R i.val).packet.window := (R i.val).subset
   have legal (i : ↥E₀.labels) : O i ⊆ (W i.val).domain := by rw [(wr i.val).1]; exact inWindow i
   have nBound (i : ↥E₀.labels) : mN i ≤ count := by
-    have c := Fintype.card_congr (slots i)
-    rw [Fintype.card_fin, Fintype.card_fin] at c
+    have c : mN i = (R i.val).packet.count :=
+      ((Fintype.card_fin _).symm.trans (Fintype.card_congr (slots i))).trans (Fintype.card_fin _)
     exact c.le.trans ((menu i.val).count_uniform anchors (hx i.val) _ _ _)
   have report (i : ↥E₀.labels) := (wr i.val).2
   have arms := finances.2 state.amplitude state.positive state.small.le obsEntry state.incomingExponent
