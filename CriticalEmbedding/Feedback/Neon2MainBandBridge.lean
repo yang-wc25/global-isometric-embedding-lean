@@ -4,6 +4,7 @@ import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
 import CriticalEmbedding.Feedback.Neon2MainBandCarrierDispatch
 import CriticalEmbedding.Feedback.Neon2MainBandBridgeHelpers
 import CriticalEmbedding.Feedback.Neon2MainBandBridgeOcc
+import CriticalEmbedding.Feedback.Neon2MainBandBridgePhase
 
 /-!
 # Two-Band Carrier, Key-Support & Single-Band Transport Adapter (`Neon2MainBandBridge`)
@@ -669,6 +670,7 @@ theorem run_band_transport_with_elected_rules
   let keyOf (idx : Idx) : Reg := tag (embIdx idx).val
   have hKeyInj : Injective keyOf := fun x y hxy =>
     hEmbIdxInj (Fin.ext (hTagInj hxy))
+  trace "BandBridge_registered_index_paid"
   have hPhaseWave (i : ↥E₀.labels) (a : Fin (R i.val).packet.count)
       (m : ↥(physicalLatticeSites (tsupport (guard i)) (hgComp i) r_step)) (l : Fin slots) :
       let idx : Idx := ⟨i, a, m, l⟩
@@ -688,23 +690,17 @@ theorem run_band_transport_with_elected_rules
           (GaussianPrimary.phase ξ_exp pos) Ω := by
     intro idx pos ξ_exp body
     have hM := hSrcAt idx
-    have hSrcEq : (src (embIdx idx)).source = own i.val := hM.1
-    have hCtrEq : (src (embIdx idx)).center = pos := hM.2.1
-    have hFreqEq : (src (embIdx idx)).frequency = ξ_exp := hM.2.2.1
-    refine ⟨hM.2.2.2.1, hM.2.2.2.2.1, hM.2.2.2.2.2.1, hM.2.2.2.2.2.2.1, ?_⟩
-    have hBtgt := (hGeom idx).2.2.1
-    have hBwin := (hGeom idx).2.2.2
-    have hRimEx :=
-      rimAffineOfMat_eqOn_open_of_window rim (src (embIdx idx)) (B := body)
-        (by rw [hSrcEq]; exact hBtgt) (by rw [hSrcEq]; exact hBwin)
-    let Ω := hRimEx.choose
-    have hRimSp := hRimEx.choose_spec
-    refine ⟨Ω, hRimSp.1, hRimSp.2.1, by rw [← hSrcEq]; exact hRimSp.2.2.1, ?_⟩
-    rw [hM.2.2.2.2.2.2.2]
-    intro z hz
-    have h1 := hRimSp.2.2.2 hz
-    rw [hSrcEq, hFreqEq, hCtrEq] at h1
-    exact h1
+    have hGeomRead := hGeom idx
+    exact bandBridge_registered_phase_and_wave
+      (site := site) rim (src (embIdx idx)) (o := own i.val)
+      (z₀ := pos) (ξ := ξ_exp) (d := d) (B := body)
+      (keyOwner := keyOwner (keyOf idx)) (keyCenter := keyCenter (keyOf idx))
+      (keyScale := keyScale (keyOf idx)) (keyWave := wave (keyOf idx))
+      (phase := phase (keyOf idx))
+      hM.1 hM.2.1 hM.2.2.1 hM.2.2.2.1 hM.2.2.2.2.1
+      hM.2.2.2.2.2.1 hM.2.2.2.2.2.2.1 hM.2.2.2.2.2.2.2
+      hGeomRead.2.2.1 hGeomRead.2.2.2
+  trace "BandBridge_phase_wave_paid"
   have hOcc (b : L) (z : X) (_hz : z ∈ site.obs b) :=
     bandBridge_occ (j₀ := j₀) (site := site) (R := R) (E₀ := E₀) (arity := arity) (hShape := hShape)
       (r_stage := r_stage) (sheetsCap := sheetsCap) (slots := slots) (P_quad := P_quad) (par := par)
@@ -713,6 +709,7 @@ theorem run_band_transport_with_elected_rules
       hSiteInGrid pack_all (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.2.1) b z
   have hStepRatio : (r_step : ℝ) / (d : ℝ) ≤ site.amplitude ^ par.β := by
     rw [hStepEq, mul_div_cancel_left₀ _ d.property.ne']
+  trace "BandBridge_before_actual_execution"
   have hExec :=
     execute_transport_band_on_partition (decL := decL) (q := q) j₀ j_grid β_grid basis_grid site phase wave
       r_stage m_grade par rawRates rawCost T_dem V_aux Z_aux R E₀ arity hShape sheetsCap hCntPos hCntLe
@@ -732,6 +729,7 @@ theorem run_band_transport_with_elected_rules
       slots rule rule_def node_sub (fun i a m l => hNodePull ⟨i, toGrid i a m⟩ l)
       keyOf hKeyInj keyOwner keyCenter keyScale hPhaseWave countRate hOcc hStepRatio hRatio
       B_pos hBpos hBposLe B_mean_hi τ hPaidPos hPaidErr hMeanCoeff hBoughtHi hVelAbsorb hErrAbsorb
+  trace "BandBridge_execution_paid"
   let W := hExec.choose
   let cover := hExec.choose_spec.choose
   let md := hExec.choose_spec.choose_spec.choose
