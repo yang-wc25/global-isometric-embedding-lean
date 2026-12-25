@@ -314,7 +314,16 @@ private theorem slotConditioning_of_halfRadius_book
     have htuple := menu.sheet_gaussian_at_shift bank hx stamp kernel frames j_p c hmet_c
       P_old.samplingRadius key_ang.val 1
     have h1 := congrArg Prod.fst htuple
-    simpa only [MaterialHaarRoom.sheetPolynomial, one_smul] using h1
+    have h2 : (P_old.sheetPolynomial j_p 1
+        (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) 1).frequency =
+        (P_old.original j_p).frequency
+          (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) := by
+      simp only [MaterialHaarRoom.sheetPolynomial, one_smul]
+    have h3 : (fz.gaussianRaw book
+        (P_old.samplingRadius • t_cell.val, frozen_mean_host R.normal stem c)).1 = ξ_nom := by
+      unfold OriginalTerminalTemplates.Address.gaussianRaw jointPhysicalGaussianRaw frozen_mean_host
+      rfl
+    exact h2.symm.trans (h1.trans h3)
   have hfreq_tgt : α • ξ_nom =
       (R.packet.original (labels j_p)).frequency
         (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) :=
