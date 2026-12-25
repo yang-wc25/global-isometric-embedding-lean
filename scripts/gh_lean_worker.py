@@ -1020,7 +1020,17 @@ def cmd_build(args):
                        run_attempt=os.environ.get("GITHUB_RUN_ATTEMPT"))
     log_url = publish_receipt_plumbing(repo, run_id, receipt)
     comment_body = format_issue_comment(run_id, receipt, log_url, cid)
-    post_issue_comment(ISSUE_NUM, comment_body)
+    try:
+        post_issue_comment(ISSUE_NUM, comment_body)
+    except RuntimeError as exc:
+        # The receipt is already durable. A full queue must not gate an ordinary build's delta.
+        prefix = f"GitHub API POST /repos/{REPO_SLUG}/issues/{ISSUE_NUM}/comments -> 403: "
+        cap = r'"message"\s*:\s*"Commenting is disabled on issues with more than 2500 comments"'
+        error = str(exc)
+        if final or not error.startswith(prefix) or not re.search(cap, error[len(prefix):]):
+            raise
+        print(f"::warning::Queue #{ISSUE_NUM} is full; receipt was already published: {log_url}",
+              flush=True)
     print(f"[gh-worker] DONE run_id={run_id} ok={overall_ok} wall={receipt['total_wall_sec']}s url={log_url}", flush=True)
     if not overall_ok:
         raise SystemExit(1)
