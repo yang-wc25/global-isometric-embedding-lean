@@ -173,8 +173,6 @@ theorem room_gaussian_menu_frequency_eq
   change (1 : ℝ) • (P.original j).frequency pt = (P.original j).frequency pt
   exact one_smul ℝ _
 
-attribute [local irreducible] Fintype.equivFin physicalLatticeSite primaryCutoffBody
-
 omit [DecidableEq L] in
 theorem chargedGridPhaseAt_freq_eq
     {site : MixedPhysicalSite Reg L n M} {owner : M → L}
@@ -203,11 +201,12 @@ theorem chargedGridPhaseAt_freq_eq
            (R node.1.1.val).packet.samplingRadius •
              ((R node.1.1.val).packet.key
                (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)
-               ((atoms node.1.1 node.1.2).point node.2.2)).val) :=
-  room_gaussian_menu_frequency_eq R E₀ order node.1.1
+               ((atoms node.1.1 node.1.2).point node.2.2)).val) := by
+  dsimp only [ReachedGaussianPartition.chargedGridPhaseAt]
+  refine Eq.trans ?_ (room_gaussian_menu_frequency_eq R E₀ order node.1.1
     (((Fintype.equivFin (E₀.chargedGridIndex R node.1.1 step)).symm node.1.2).1)
-    ((atoms node.1.1 node.1.2).point node.2.2)
-    d hAct
+    ((atoms node.1.1 node.1.2).point node.2.2) d hAct)
+  congr 1
 
 end BasicRoomHelpers
 
@@ -321,17 +320,6 @@ abbrev ecLiveBoth {n : ℕ} {M : Type uM} {L : Type uL}
     (mergeLeftRightWaves (fun _ => (d₀ : ℝ) ^ 2) (fun _ => (d₁ : ℝ) ^ 2))
 
 section EnlargedCoversAndRimCarriers
-
-
-variable {n h_dim : ℕ} {M : Type uM} {L : Type uL} {H₀ H₁ : L → Type*} {S BIdx F₁ : Type}
-  [TopologicalSpace M] [T2Space M] [CompactSpace M]
-  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-  [Fintype L] [DecidableEq L] [Fintype BIdx] [DecidableEq BIdx]
-  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-  [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
-
-local notation "X" => E n
-local notation "Weight" => MixedPhysicalWeight Reg n M
 
 theorem enlarge_chargedBufferedCover_self
     {n h_dim : ℕ} {M : Type uM} {L : Type uL}
