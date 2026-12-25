@@ -89,19 +89,27 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private abbrev bandBridgeMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev bandBridgeMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] bandBridgeMapNorm bandBridgeMapSpace
+
+private abbrev bandBridgeFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bandBridgeFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] bandBridgeFormNorm bandBridgeFormSpace
+
 attribute [local irreducible] Fintype.equivFin primaryCutoffBody physicalLatticeSite
-  nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
-  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
-  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
-  CriticalEmbedding.Stress.referenceNormalFourColumns
-  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
-  CriticalEmbedding.Incidence.codeDimension
-  CriticalEmbedding.Incidence.groupCount
-  CriticalEmbedding.Incidence.siteColorBound
-  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
-  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
-  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
 
 /-! ## Section 3: Single-Band Transport Execution Adapter (`run_band_transport_with_elected_rules`) -/
 
@@ -176,17 +184,17 @@ theorem run_band_transport_with_elected_rules
     (B_p B_g : ℝ) (hBp0 : 0 ≤ B_p) (hBg0 : 0 ≤ B_g)
     (hPartSpec :
       (∀ x : M, ∑ i : ↥E₀.labels, partSq i x = 1) ∧
-      (∀ i x, 0 ≤ partSq i x ∧ partSq i x ≤ 1) ∧
-      (∀ i, ContDiffOn ℝ ∞ (fun x => partSq i ((site.chart (own i.val)).symm x)) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) ∧
-      (∀ i, ∀ x ∈ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)), partSq i ((site.chart (own i.val)).symm x) ≠ 0 → guard i x = 1) ∧
-      (∀ i (y : M), y ∉ (site.chart (own i.val)).symm '' tsupport (guard i) → partSq i y = 0) ∧
-      (∀ i, WeightedJetBound (J_neu + K + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (fun x => partSq i ((site.chart (own i.val)).symm x)) B_p) ∧
-      (∀ i, ContDiff ℝ ∞ (guard i)) ∧
-      (∀ i, tsupport (guard i) ⊆ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
-      (∀ i, tsupport (guard i) ⊆ closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
-      (∀ i, closure ((site.chart (own i.val)).symm '' tsupport (guard i)) ⊆ site.window (own i.val)) ∧
-      (∀ i, WeightedJetBound (J_neu + K + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) B_g) ∧
-      (∀ i, closure ((site.chart (own i.val)).symm '' closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ))) ⊆ site.window (own i.val)) ∧
+      (∀ (i : ↥E₀.labels) x, 0 ≤ partSq i x ∧ partSq i x ≤ 1) ∧
+      (∀ (i : ↥E₀.labels), ContDiffOn ℝ ∞ (fun x => partSq i ((site.chart (own i.val)).symm x)) (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)))) ∧
+      (∀ (i : ↥E₀.labels), ∀ x ∈ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ)), partSq i ((site.chart (own i.val)).symm x) ≠ 0 → guard i x = 1) ∧
+      (∀ (i : ↥E₀.labels) (y : M), y ∉ (site.chart (own i.val)).symm '' tsupport (guard i) → partSq i y = 0) ∧
+      (∀ (i : ↥E₀.labels), WeightedJetBound (J_neu + K + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (fun x => partSq i ((site.chart (own i.val)).symm x)) B_p) ∧
+      (∀ (i : ↥E₀.labels), ContDiff ℝ ∞ (guard i)) ∧
+      (∀ (i : ↥E₀.labels), tsupport (guard i) ⊆ ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
+      (∀ (i : ↥E₀.labels), tsupport (guard i) ⊆ closedBall (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) ∧
+      (∀ (i : ↥E₀.labels), closure ((site.chart (own i.val)).symm '' tsupport (guard i)) ⊆ site.window (own i.val)) ∧
+      (∀ (i : ↥E₀.labels), WeightedJetBound (J_neu + K + 1) w (ball (R i.val).center ((7 / 2 : ℝ) * (w : ℝ))) (guard i) B_g) ∧
+      (∀ (i : ↥E₀.labels), closure ((site.chart (own i.val)).symm '' closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ))) ⊆ site.window (own i.val)) ∧
       (∀ x : M,
         (Finset.univ.filter (fun i : ↥E₀.labels =>
           x ∈ closure ((site.chart (own i.val)).symm '' (closedBall (R i.val).center (((7 / 2 : ℝ) + (1 / 2 : ℝ)) * (w : ℝ)) ∪ tsupport (guard i))))).card ≤
