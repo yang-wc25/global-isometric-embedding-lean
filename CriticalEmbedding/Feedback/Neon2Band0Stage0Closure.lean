@@ -175,12 +175,10 @@ private abbrev b0Atoms {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [
     {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
-    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
-    {a : ℝ} {own : M → «ι»}
+    {H : «ι» → Type*} {a : ℝ} {own : M → «ι»}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
-      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
-    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+      site (own xm) j₀ met (constRadialLaw H (own xm)) (constRadialBody H (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := constRadialLaw H) (body := constRadialBody H) R)
     (order degree slots : ℕ) (step₀ : {t : ℝ // 0 < t})
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
@@ -195,12 +193,10 @@ private abbrev b0Prim {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [C
     {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
-    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
-    {a : ℝ} {own : M → «ι»}
+    {H : «ι» → Type*} {a : ℝ} {own : M → «ι»}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
-      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
-    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+      site (own xm) j₀ met (constRadialLaw H (own xm)) (constRadialBody H (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := constRadialLaw H) (body := constRadialBody H) R)
     (stage order : ℕ) (scalar : ℝ) (par : PhysicalFeedbackParameters n stage)
     (step₀ : {t : ℝ // 0 < t}) :=
   fun i => E₀.chargedGridPrimary R order (nativeGridFeedbackDepth n stage - 520) scalar par
@@ -211,12 +207,10 @@ private abbrev b0U0 {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [Com
     {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
-    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
-    {a : ℝ} {own : M → «ι»}
+    {H : «ι» → Type*} {a : ℝ} {own : M → «ι»}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
-      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
-    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+      site (own xm) j₀ met (constRadialLaw H (own xm)) (constRadialBody H (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := constRadialLaw H) (body := constRadialBody H) R)
     (stage order degree slots : ℕ) (scalar : ℝ) (par : PhysicalFeedbackParameters n stage)
     (step₀ : {t : ℝ // 0 < t})
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
@@ -233,12 +227,10 @@ private abbrev b0LayoutU {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M]
     {«ι» : Type v} [Fintype «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
-    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
-    {a : ℝ} {own : M → «ι»}
+    {H : «ι» → Type*} {a : ℝ} {own : M → «ι»}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
-      site (own xm) j₀ met (law (own xm)) (body (own xm)) a xm}
-    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+      site (own xm) j₀ met (constRadialLaw H (own xm)) (constRadialBody H (own xm)) a xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := constRadialLaw H) (body := constRadialBody H) R)
     (order degree slots : ℕ) (step₀ : {t : ℝ // 0 < t})
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
@@ -252,12 +244,10 @@ private abbrev b0VelocityEntry {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Sp
     {«ι» : Type v} [Fintype «ι»] [DecidableEq «ι»] {site : MixedPhysicalSite (ℕ ⊕ ℕ) «ι» n M}
     {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
     {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S}
-    {H : «ι» → Type*} {law : ∀ i, H i → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k)}
-    {body : ∀ i, H i → ∀ k, Set (SignedPencils.P04.NativeMarkSource 96 k)}
-    {a0 : ℝ} {own : M → «ι»}
+    {H : «ι» → Type*} {a0 : ℝ} {own : M → «ι»}
     {R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) (Hh := H (own xm))
-      site (own xm) j₀ met (law (own xm)) (body (own xm)) a0 xm}
-    (E₀ : ReachedGaussianPartition (H := H) (law := law) (body := body) R)
+      site (own xm) j₀ met (constRadialLaw H (own xm)) (constRadialBody H (own xm)) a0 xm}
+    (E₀ : ReachedGaussianPartition (H := H) (law := constRadialLaw H) (body := constRadialBody H) R)
     (stage order degree slots : ℕ) (scalar : ℝ) (par : PhysicalFeedbackParameters n stage)
     (step₀ : {t : ℝ // 0 < t})
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
