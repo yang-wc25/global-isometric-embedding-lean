@@ -1,4 +1,5 @@
 import CriticalEmbedding.Coefficients.NativeReachedGaussianTables
+import CriticalEmbedding.Convergence.PhysicalFeedbackWindows
 
 /-!
 # Shared elected density readout contracts
