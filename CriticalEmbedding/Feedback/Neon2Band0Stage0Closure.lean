@@ -185,7 +185,9 @@ private abbrev b0Atoms {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [
     (arity : ∀ i : ↥E₀.labels, Fin (R i.val).packet.count → ℕ)
     (layout : ∀ i, (R i.val).packet.arity = fun j => arity i j + 1)
     (packets : ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀)) →
-      RadialFixedMomentPacket (arity i) degree slots) :=
+      RadialFixedMomentPacket (arity i) degree slots) :
+    ∀ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀)) →
+      OriginalAngularAtoms (E₀.gaussian R order i).law₀ :=
   fun i l => E₀.radialSiteMomentAtoms R order i (arity i) (layout i) (packets i l)
 
 private abbrev b0Prim {n : ℕ} {M : Type u} [TopologicalSpace M] [T2Space M] [CompactSpace M]
