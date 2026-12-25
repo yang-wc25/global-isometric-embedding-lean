@@ -119,7 +119,7 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
     (smoothShape : ∀ i : L, ContinuousOn
       (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
         (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))
-      (nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
+      (nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight (fun _ _ => 1)
         B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)))
     (spatial : 2 ≤ n) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∃ m₀ dᵥ : ℕ, 0 < m₀ ∧ 0 < dᵥ ∧
@@ -190,7 +190,7 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
               refine ⟨?_, ?_⟩
               · intro k
                 by_cases whereRead : ref a k ∈ (R k).packet.window
-                · simpa only [freq, whereRead, ↓reduceIte] using
+                · simpa only [freq, whereRead, ↓reduceIte, Function.comp_def] using
                     (chartRead a k).continuous.measurable.comp
                       (twoPartitionMomentFrequency_measurable
                         ((trace k).registered_sheet (anchors := bank) (sheet k))
@@ -204,11 +204,26 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
                   split
                   · assumption
                   · exact (ContinuousLinearMap.norm_id_le (𝕜 := ℝ) (E := StrongDual ℝ (E n))).trans hbound
+                have hSelf : chartRead a a = idv := by
+                  dsimp only [chartRead]
+                  simp only [↓reduceIte]
+                have hFreqA (t : radialMomentBody (arity a)) :
+                    freq a a t = twoPartitionMomentFrequency ((trace a).registered_sheet (anchors := bank) (sheet a))
+                      (ref a a) (arity a) (shape a) t := by
+                  dsimp only [freq]
+                  simp only [va, ↓reduceIte, hSelf, idv, ContinuousLinearEquiv.refl_apply]
+                have hFreqB (t : radialMomentBody (arity b)) :
+                    freq a b t = chartRead a b
+                      (twoPartitionMomentFrequency ((trace b).registered_sheet (anchors := bank) (sheet b))
+                        (ref a b) (arity b) (shape b) t) := by
+                  dsimp only [freq]
+                  simp only [vb, ↓reduceIte]
                 have raw := paid stage par h₀ pos small thin (R a) (R b) (trace a) (trace b) (sheet a) (sheet b)
                   (ref a a) va (ref a b) vb (chartRead a b) capped (arity a) (arity b) (shape a) (shape b)
                   word fine (twoPartition_four_occurrences_mass sg letters) a ha b hb distinct frame shift
-                simpa only [freq, if_pos va, if_pos vb, chartRead, if_pos rfl, idv, ContinuousLinearEquiv.refl_apply,
-                  twoPartitionMomentFrequency, map_smul] using raw⟩⟩
+                refine (congrArg (((radialMomentHaar (arity a)).prod (radialMomentHaar (arity b))).real) ?_).le.trans raw
+                ext t
+                simp only [hFreqA, hFreqB, twoPartitionMomentFrequency, map_smul, coeff, wave]⟩⟩
 
 end MaterialCenterPricing
 

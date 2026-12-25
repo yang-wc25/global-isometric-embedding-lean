@@ -70,8 +70,19 @@ attribute [local irreducible]
   CriticalEmbedding.Incidence.codeDimension
   CriticalEmbedding.Incidence.groupCount
   CriticalEmbedding.Incidence.siteColorBound
+  Fintype.equivFin
+  physicalLatticeSite
 
 universe u v
+
+private theorem lt_of_sum_arg_congr {κ : Type*} {α : κ → Type*} {β : Type*} [AddCommMonoid β]
+    (s : Finset κ) (F : β → ℝ) (f : ∀ k, α k → β) (g₁ g₂ : ∀ k, α k)
+    (h : ∀ k, g₁ k = g₂ k) {t : ℝ}
+    (hgt : t < F (∑ k ∈ s, f k (g₁ k))) :
+    t < F (∑ k ∈ s, f k (g₂ k)) := by
+  have hs : (∑ k ∈ s, f k (g₁ k)) = ∑ k ∈ s, f k (g₂ k) :=
+    Finset.sum_congr rfl fun k _ => congrArg (f k) (h k)
+  rw [← hs]; exact hgt
 
 /-! ## Section 1: Degree-0 `RadialFixedMomentPacket` & `OriginalAngularAtoms` Sub-Ball Adapter -/
 
@@ -108,10 +119,10 @@ theorem twoPartition_subBall_carrier_of_covers
     {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r δ₁ : ℝ}
     {δpos : 0 < δ₁} {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart met eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
           (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
           (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     (rp : 0 < r) {δhalf : δ₁ ≤ r / 2}
@@ -147,46 +158,19 @@ theorem twoPartition_subBall_carrier_of_covers
       ∀ (ph : L → (ℕ ⊕ ℕ) → E n → ℝ) (wv : L → (ℕ ⊕ ℕ) → ℝ),
         let site := physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
           stage par.β par.beta_pos.le par.fine_width state ph wv
+        let HCore : L → Type _ := fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+          weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)
         ∀ (a_rad : ℝ) (own₀ own₁ : M → L)
           (R₀ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₀ p) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
-              (originalCutoffBody atlas chart (own₀ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
-              (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
-            a_rad p)
-          (E₀ : ReachedGaussianPartition
-            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))
-            (owner := own₀)
-            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx)))
-            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))) R₀)
+            (constRadialLaw HCore (own₀ p)) (constRadialBody HCore (own₀ p)) a_rad p)
+          (E₀ : ReachedGaussianPartition (H := HCore) (owner := own₀)
+            (law := constRadialLaw HCore) (body := constRadialBody HCore) R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
-              (originalCutoffBody atlas chart (own₁ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
-              (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
-            a_rad p)
-          (E₁ : ReachedGaussianPartition
-            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))
-            (owner := own₁)
-            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx)))
-            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))) R₁)
+            (constRadialLaw HCore (own₁ p)) (constRadialBody HCore (own₁ p)) a_rad p)
+          (E₁ : ReachedGaussianPartition (H := HCore) (owner := own₁)
+            (law := constRadialLaw HCore) (body := constRadialBody HCore) R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
           (order₀ p₀ slots₀ : ℕ) (hslots₀ : 0 < slots₀) (C₀ : ℝ)
           (order₁ p₁ slots₁ : ℕ) (hslots₁ : 0 < slots₁) (C₁ : ℝ)
@@ -223,13 +207,7 @@ theorem twoPartition_subBall_carrier_of_covers
           let owner : Node → L := Sum.elim (fun a => own₀ a.1.val) (fun k => own₁ k.1.val)
           let anchorM : Node → M := Sum.elim (fun a => a.1.val) (fun k => k.1.val)
           let roomOf : ∀ a : Node, OriginalSpatialSiteRoom (h := qFrame) site (owner a) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-              (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-              (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
-            a_rad (anchorM a) :=
+            (constRadialLaw HCore (owner a)) (constRadialBody HCore (owner a)) a_rad (anchorM a) :=
             fun a => match a with | .inl a => R₀ a.1.val | .inr b => R₁ b.1.val
           let traceOf : ∀ a : Node, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
             fun a => match a with | .inl a => trace₀ a.1.val | .inr b => trace₁ b.1.val
@@ -302,23 +280,31 @@ theorem twoPartition_subBall_carrier_of_covers
                   invFun := fun l =>
                     let q := (Fintype.equivFin lay₀).symm l
                     ⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩
-                  left_inv := fun ⟨i, p, s⟩ => by simp [index₀]
+                  left_inv := fun ⟨i, p, s⟩ => by
+                    dsimp only [index₀]
+                    rw [Equiv.symm_apply_apply]
+                    dsimp only
+                    rw [Equiv.symm_apply_apply]
                   right_inv := fun l => by
                     let q := (Fintype.equivFin lay₀).symm l
                     have hq : (⟨⟨q.1.1, Fintype.equivFin (E₀.chargedGridIndex R₀ q.1.1 step₀) (index₀ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₀) = q := by
-                      rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩; fin_cases f; simp [index₀]
-                    simpa only [q] using (congrArg (Fintype.equivFin lay₀) hq).trans ((Fintype.equivFin lay₀).apply_symm_apply l) }
+                      rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩; fin_cases f; exact congrArg (fun x => (⟨⟨i, x⟩, 0, s⟩ : lay₀)) ((Fintype.equivFin (E₀.chargedGridIndex R₀ i step₀)).apply_symm_apply r)
+                    exact (congrArg (Fintype.equivFin lay₀) hq).trans ((Fintype.equivFin lay₀).apply_symm_apply l) }
               let ticket₁ : Bank₁ ≃ Fin P₀.weight.count :=
                 { toFun := fun a => Fintype.equivFin lay₁ ⟨⟨a.1, Fintype.equivFin (E₁.chargedGridIndex R₁ a.1 step₁) a.2.1⟩, 0, a.2.2⟩
                   invFun := fun l =>
                     let q := (Fintype.equivFin lay₁).symm l
                     ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
-                  left_inv := fun ⟨i, p, s⟩ => by simp [index₁]
+                  left_inv := fun ⟨i, p, s⟩ => by
+                    dsimp only [index₁]
+                    rw [Equiv.symm_apply_apply]
+                    dsimp only
+                    rw [Equiv.symm_apply_apply]
                   right_inv := fun l => by
                     let q := (Fintype.equivFin lay₁).symm l
                     have hq : (⟨⟨q.1.1, Fintype.equivFin (E₁.chargedGridIndex R₁ q.1.1 step₁) (index₁ q.1.1 q.1.2)⟩, 0, q.2.2⟩ : lay₁) = q := by
-                      rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩; fin_cases f; simp [index₁]
-                    simpa only [q] using (congrArg (Fintype.equivFin lay₁) hq).trans ((Fintype.equivFin lay₁).apply_symm_apply l) }
+                      rcases q with ⟨⟨i, r⟩, ⟨f, s⟩⟩; fin_cases f; exact congrArg (fun x => (⟨⟨i, x⟩, 0, s⟩ : lay₁)) ((Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).apply_symm_apply r)
+                    exact (congrArg (Fintype.equivFin lay₁) hq).trans ((Fintype.equivFin lay₁).apply_symm_apply l) }
               ∀ (src₀ : Fin U₀.weight.count → FixedGaussianMaterial site)
                 (src₁ : Fin P₀.weight.count → FixedGaussianMaterial site)
                 (hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val),
@@ -342,14 +328,14 @@ theorem twoPartition_subBall_carrier_of_covers
                     ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
                       (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
                       let Δ := state.amplitude ^ par.detLoss / (Cdet : ℝ)
-                      Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
+                      Nonempty (MaterialGridCarrierSource (q := qFrame) installed j₀ dual basis rates budget J o m center
                         (materialGridRadius n d₀) (blockExponent stage + 2 * par.β) Δ) ∧
                       (m.support ⊆ pal₀ →
-                        Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
+                        Nonempty (MaterialGridCarrierSource (q := qFrame) installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
   intro T Btrans C_hit
   have hPack :=
-    twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par
+    twoPartition_carrier_from_joint_packets_of_covers (windows := windows) rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
   apply Exists.elim hPack; intro A hP1
   apply Exists.elim hP1.2; intro P_row hP2
@@ -359,7 +345,7 @@ theorem twoPartition_subBall_carrier_of_covers
   refine ⟨A, hP1.1, P_row, hP2.1, gain, hP3.1, ?_⟩
   intro cost rates budget
   refine ⟨entry, hP4.1, hP4.2.1, ?_⟩
-  intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
+  intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site HCore
     a_rad own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ slots₀ hslots₀ C₀ order₁ p₁ slots₁ hslots₁ C₁
     step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁
     rate₀ rate₁ early₀ early₁ joint₀ joint₁ rowBd₀ rowBd₁ carried arity₀ shape₀ arity₁ shape₁
@@ -380,13 +366,34 @@ theorem twoPartition_subBall_carrier_of_covers
       let v : Sites₁ := ⟨b.1, b.2.1⟩
       exact congrFun (radialFixedMomentPacket_of_subBall_weights_node hslots₁
         (node₁ v) (weight₁ v) (hpos₁ v) (htot₁ v)) b.2.2
-  refine hCore c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv
+  have hAvoid' :
+      ∀ (sg : Fin 4 → Fin 3) (letters : Fin 4 → Node),
+        (some sg, letters) ∈ registeredClusterTests zone →
+        let word := quarticOccurrenceWord sg letters
+        ∃ a ∈ word.support, ∃ visible : ref a a ∈ (roomOf a).packet.window,
+          let frame := twoPartitionActualKernelCoords (roomOf a).packet (ref a a) visible
+          gain * state.amplitude ^ par.detLoss <
+            |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a)) frame
+              (∑ k ∈ word.support, ((word k : ℝ) * (waveB true / waveB (fine k))) •
+                rf a k (match k with
+                  | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
+                  | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2))).det| := by
+    intro sg letters hTest
+    obtain ⟨a, ha, hv, hgt⟩ := hAvoid sg letters hTest
+    refine ⟨a, ha, hv, lt_of_sum_arg_congr (quarticOccurrenceWord sg letters).support
+      (fun v => |(materialGridCenterMatrix j₀ dual basis ((roomOf a).normal.row (ref a a))
+        (twoPartitionActualKernelCoords (roomOf a).packet (ref a a) hv) v).det|)
+      (fun k t => ((quarticOccurrenceWord sg letters k : ℝ) * (waveB true / waveB (fine k))) • rf a k t)
+      draw
+      (fun k => match k with
+        | .inl k => (packets₀ ⟨k.1, k.2.1⟩).rule.node k.2.2
+        | .inr k => (packets₁ ⟨k.1, k.2.1⟩).rule.node k.2.2)
+      (fun k => (hDrawEq k).symm) hgt⟩
+  exact hCore c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv
     a_rad own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ 0 slots₀ C₀ order₁ p₁ 0 slots₁ C₁
     step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁
     rate₀ rate₁ early₀ early₁ joint₀ joint₁ rowBd₀ rowBd₁ carried arity₀ shape₀ arity₁ shape₁
-    packets₀ packets₁ ?_ other later
-  intro sg letters hTest
-  simpa only [hDrawEq] using hAvoid sg letters hTest
+    packets₀ packets₁ hAvoid' other later
 
 end SubBallCarrierIntegration
 
