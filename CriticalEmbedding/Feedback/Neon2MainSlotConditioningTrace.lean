@@ -38,10 +38,11 @@ noncomputable section
 
 set_option autoImplicit false
 set_option cleanup.letToHave false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -510,7 +511,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
   have hhess_p : (P_cell.original 0).angular.hessian (c, (P_cell.original 0).offset c + P_cell.samplingRadius • t_cell.val) = H_nom := rfl
   have hsep_p : Endpoint.SpectralSeparated (P_cell.slotFieldRatio 0 c t_cell) ε_sep :=
     hratio_cell.symm ▸ hsep
-  exact scaled_cell_conditioning_pack (H := Host) (μ := laws) (body := bodies)
+  have hpack := scaled_cell_conditioning_pack (H := Host) (μ := laws) (body := bodies)
     P_cell hstd_p α hα_pos 0 c hcP t_cell
     R.packet.window hwindow.symm
     ((R.packet.original (labels j_p)).frequency
@@ -520,6 +521,7 @@ theorem slotConditioning_of_originalRadialRoomTrace
     ξ_nom r_nom l_nom H_nom
     hfreq_p hright_p hleft_p hhess_p hfreq_tgt hsep_p hcorank₀
     hA.1 hA.2.1 hA.2.2.1 hA.2.2.2.1 hA.2.2.2.2.1 hA.2.2.2.2.2 hB.1 hB.2
+  exact hpack
 
 /-- **Generic Local Phase Extension to `rim.affine` Pointwise Agreement**:
 For ANY `D : LocalMaterialPhase n M` with `D.chart = site.chart o`, `D.phase = GaussianPrimary.phase ξ c`,
@@ -565,12 +567,11 @@ theorem localPhaseExtension_eqOn_rim_affine
   exact h1.trans h2.symm
 
 private lemma mk_keySlotConditioningWitness
-    {n : ℕ} {M : Type uM} {L : Type uL} {S₀ : Type}
+    {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
     [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
     [Fintype L]
-    [NormedAddCommGroup S₀] [InnerProductSpace ℝ S₀] [FiniteDimensional ℝ S₀]
-    (j : S₀ ≃ₗ[ℝ] SymmetricSquare (E n))
+    (j : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
     (site : MixedPhysicalSite Reg L n M)
     (rim : MaterialPhaseCollar site.atlas site.window)
     (phase : Reg → M → ℝ) (wave : Reg → ℝ)
@@ -588,7 +589,7 @@ private lemma mk_keySlotConditioningWitness
     (law : Host → ∀ l, Measure (NativeMarkSource 96 l))
     (body : Host → ∀ l, Set (NativeMarkSource 96 l))
     (yc : E n)
-    (N₁ : NormalMeanChart S₀ (criticalDim n - n) site.reference (site.chart (keyOwner key)) site.σ)
+    (N₁ : NormalMeanChart (StressCoordinateModel n) (criticalDim n - n) site.reference (site.chart (keyOwner key)) site.σ)
     (P : MaterialHaarRoom law body N₁ yc)
     (j_slot : Fin P.count)
     (hc : keyCenter key ∈ P.window)
