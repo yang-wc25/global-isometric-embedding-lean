@@ -332,7 +332,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                   let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g Fout
                     hsmoothFout μ hμ hμ1 stage par.β par.beta_pos.le par.fine_width state phase wave
                   let H₀ : indices → Type _ := fun o =>
-                    nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+                    nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
                       B' p (fun a x => (fields.2.1 a x).2) (o : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
                   let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
                     fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
@@ -341,7 +341,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                   ∃ R : ∀ xm : M, OriginalSpatialSiteRoom (h := criticalDim n - n) site (own xm) j₀ met
                     (laws₀ (own xm)) (bodies₀ (own xm))
                     (radius * state.amplitude ^ par.β) xm,
-                  ∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
+                  ∃ E₀ : ReachedGaussianPartition (law := laws₀) (body := bodies₀) R, E₀.width = (fun x => (R x).radius / 2) ∧
                     E₀.PhysicalBumps R (t / 128) ∧
                     (∀ order x, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
                       ∀ i a, E₀.admitsBand R order par x state.amplitude i a) ∧
@@ -351,7 +351,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
                         (rowCost stage) (inverseCost stage)) ∧
                     ∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
                     (∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-                      (R xm).packet.PolynomialGaussianBounds (radius * state.amplitude ^ par.β) quote.λ
+                      (R xm).packet.PolynomialGaussianBounds (radius * state.amplitude ^ par.β) quote.«λ»
                         (radialMaterialValueFee n radius quote.gaussianValue) ∧
                       ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
                           bank.productMassFee ∧
@@ -486,7 +486,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
           par.β par.beta_pos.le par.fine_width state phase wave
         let own := fun xm : M => rooms.chart (slot xm)
         let H₀ : indices → Type _ := fun o =>
-          nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+          nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
             B' p (fun a x => (fields.2.1 a x).2) (o : M) (registeredMaterialTensor n) g
             (originalCutoffBody atlas (fun l : indices => (l : M)) o)
         let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
@@ -497,7 +497,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
           (registeredMaterialTensor n) (registeredStressCoordinateMetric n)
           (laws₀ (own xm)) (bodies₀ (own xm))
           (radius * state.amplitude ^ par.β) xm,
-        ∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
+        ∃ E₀ : ReachedGaussianPartition (law := laws₀) (body := bodies₀) R, E₀.width = (fun x => (R x).radius / 2) ∧
           E₀.PhysicalBumps R (t / 128) ∧
           (∀ order x, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
             ∀ i a, E₀.admitsBand R order par x state.amplitude i a) ∧
@@ -507,7 +507,7 @@ theorem prescribedMetricTarget_of_radial_registered_room_packet_solve
               (R xm).packet.window t (rowCost stage) (inverseCost stage)) ∧
           ∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
           (∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-            (R xm).packet.PolynomialGaussianBounds (radius * state.amplitude ^ par.β) quote.λ
+            (R xm).packet.PolynomialGaussianBounds (radius * state.amplitude ^ par.β) quote.«λ»
               (radialMaterialValueFee n radius quote.gaussianValue) ∧
             ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
                 bank.productMassFee ∧

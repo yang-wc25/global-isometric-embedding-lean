@@ -176,7 +176,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (fun q => nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
                 (fun _ _ => (1 : ℝ)) B' (spray := live) p (fun a x => (fields.2.1 a x).2)
                 (i : M) j₀ (Prod.fst q))
-              (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+              (nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
                 (fun _ _ => (1 : ℝ)) B' p (fun a x => (fields.2.1 a x).2)
                 (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)))
           (_hsmoothJet : ∀ i : indices,
@@ -184,7 +184,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (fun q => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
                 (fun _ _ => (1 : ℝ)) B' (spray := live) p (fun a x => (fields.2.1 a x).2)
                 (i : M) j₀ (Prod.fst q))
-              (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+              (nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
                 (fun _ _ => (1 : ℝ)) B' p (fun a x => (fields.2.1 a x).2)
                 (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)))
           (cbk : OriginalTerminalTemplates (names := inventoryMeasuredRowNames «D»)
@@ -215,7 +215,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
           (quote₀ : bank.WeakMaterialQuote tolerance physical γ scalar
             ((@PaidMaterialGrades.fixedFlight n n).grade 0 (Convergence.Checks.outputGrade (blockExponent 1))))
           (_hangLaw₀ : quote₀.AngularStageLaw (anchors := bank) true),
-          -- Stage A: Pre-`shapeOrder` choices (ZERO circularity; `quote₀.λ` & `quote₀.gaussianValue` ALREADY known!).
+          -- Stage A: Pre-`shapeOrder` choices (ZERO circularity; `quote₀.«λ»` & `quote₀.gaussianValue` ALREADY known!).
           ∃ (comparison velocity : ℕ → ℝ≥0)
             (parAt : ∀ k, PhysicalFeedbackParameters n k)
             (degrees : ℕ → ℕ)
@@ -228,7 +228,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
             (quote : bank.WeakMaterialQuote tolerance physical γ scalar
               ((@PaidMaterialGrades.fixedFlight n n).grade 0 (chosen.block 1).grade))
             (_hangLaw : quote.AngularStageLaw (anchors := bank) true)
-            (_hquoteEq : quote.λ = quote₀.λ ∧ quote.gaussianValue = quote₀.gaussianValue)
+            (_hquoteEq : quote.«λ» = quote₀.«λ» ∧ quote.gaussianValue = quote₀.gaussianValue)
             {slots : ℕ → ℕ} {reserveSlot velocitySlot : ℕ → ℝ}
             (_hstrata : ∀ k, 0 < slots k ∧ 0 < reserveSlot k ∧ 0 < velocitySlot k ∧
               ∀ c ≤ ∑ i : indices, Fintype.card (bank.Label i true),
@@ -306,7 +306,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                   let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g Fout
                     hsmoothFout μ hμ hμ1 stage par.β par.beta_pos.le par.fine_width state phase wave
                   let H₀ : indices → Type _ := fun o =>
-                    nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+                    nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
                       B' p (fun a x => (fields.2.1 a x).2) (o : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
                   let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
                     fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
@@ -334,7 +334,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                       WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
                         (R xm).normal.frame 2) ∧
                   -- Band-0 partition & full Band-0 certificates
-                  (∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
+                  (∃ E₀ : ReachedGaussianPartition (law := laws₀) (body := bodies₀) R, E₀.width = (fun x => (R x).radius / 2) ∧
                     E₀.PhysicalBumps R (t / 128) ∧
                     (∀ order x, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
                       ∀ i a, E₀.admitsBand R order par x state.amplitude i a) ∧
@@ -344,7 +344,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
                         (rowCost stage) (inverseCost stage)) ∧
                     ∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
                     (∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-                      (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.λ
+                      (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.«λ»
                         (radialMaterialValueFee n (radius / 2) quote.gaussianValue) ∧
                       ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
                           bank.productMassFee ∧
@@ -401,7 +401,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         (fun q => nominalPacketShape basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
           (fun _ _ => (1 : ℝ)) B' (spray := live) p (fun a x => (fields.2.1 a x).2)
           (i : M) j₀ (Prod.fst q))
-        (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+        (nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
           (fun _ _ => (1 : ℝ)) B' p (fun a x => (fields.2.1 a x).2)
           (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)) :=
     fun i => continuousOn_nominalPacketShape_on_unitChartCore fields p basis₀ j₀ g atlas
@@ -411,7 +411,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         (fun q => nominalPacketDerivative basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
           (fun _ _ => (1 : ℝ)) B' (spray := live) p (fun a x => (fields.2.1 a x).2)
           (i : M) j₀ (Prod.fst q))
-        (nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
+        (nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight
           (fun _ _ => (1 : ℝ)) B' p (fun a x => (fields.2.1 a x).2)
           (i : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) i)) :=
     fun i => continuousOn_nominalPacketDerivative_on_unitChartCore fields p basis₀ j₀ g atlas
@@ -479,7 +479,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
     generalize hGrade1Eq.symm = hEq
     cases hEq
     exact allStages₀
-  have hQuoteEq : quote.λ = quote₀.λ ∧ quote.gaussianValue = quote₀.gaussianValue := by
+  have hQuoteEq : quote.«λ» = quote₀.«λ» ∧ quote.gaussianValue = quote₀.gaussianValue := by
     dsimp only [quote]
     generalize hGrade1Eq.symm = hEq
     cases hEq
@@ -498,7 +498,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
   have hηPos : 0 < quote.η := quote.numbers.2.2.2.2.2.2.1
   have hKfastPos : 0 < quote.Kfast := quote.numbers.2.2.2.2.2.1
   have hKPos : 0 < quote.K := quote.numbers.2.2.2.2.1
-  have hλPos : 0 < quote.λ := quote.numbers.2.2.2.2.2.2.2.2.1
+  have hλPos : 0 < quote.«λ» := quote.numbers.2.2.2.2.2.2.2.2.1
   let R_row₂_0 : ℝ := tolerance + quote.Kfast + quote.η
   let slowFee₂_0 : ℝ := twoBandSlowFee met bank.stemBudget (J₂ 0) R_row₂_0 (K_reader 0) (pJ₂ 0)
   let jointFee₂_0 : ℝ := twoBandJointFee n (radius / 2) bank.stemBudget (J₂ 0) R_row₂_0 quote.gaussianValue (gaussJetCost₂ 0)
@@ -950,7 +950,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
         let site := physicalMixedSite atlas geometry centers eScale hsmallE (chosen.block stage) g _
           installedHeight.1 μ μpos μone stage par.β par.beta_pos.le par.fine_width state phase wave
         let H₀ : indices → Type _ := fun o =>
-          nominalUnitChartCore basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
+          nominalUnitChartCore (f := refF) basis₀ «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code weight (fun _ _ => 1)
             B' p (fun a x => (fields.2.1 a x).2) (o : M) j₀ g (originalCutoffBody atlas (fun l : indices => (l : M)) o)
         let laws₀ : ∀ o, H₀ o → ∀ k, Measure (SignedPencils.P04.NativeMarkSource 96 k) :=
           fun _ => nativeRadialLaws (fun _ k => (volume : Measure (SignedPencils.P04.NativeMarkSource 96 k)))
@@ -976,7 +976,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (fderiv ℝ (R xm).normal.row) (R_row₂ stage) ∧
             WeightedJetBound (J₂ stage) ⟨2 * t_big, h2t_big⟩ (Metric.closedBall (R xm).center (2 * t_big))
               (R xm).normal.frame 2) ∧
-        (∃ E₀ : ReachedGaussianPartition R, E₀.width = (fun x => (R x).radius / 2) ∧
+        (∃ E₀ : ReachedGaussianPartition (law := laws₀) (body := bodies₀) R, E₀.width = (fun x => (R x).radius / 2) ∧
           E₀.PhysicalBumps R (t / 128) ∧
           (∀ order x, (x = blockExponent stage ∨ x = blockExponent stage + 2 * par.β) →
             ∀ i a, E₀.admitsBand R order par x state.amplitude i a) ∧
@@ -986,7 +986,7 @@ theorem prescribedMetricTarget_of_twoBand_radial_step
               (rowCost stage) (inverseCost stage)) ∧
           ∃ hw : 0 < t / 128, let w : {s : ℝ // 0 < s} := ⟨t / 128, hw⟩
           (∀ xm : M, (R xm).ground.cut = physicalGroundCutoff n ∧
-            (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.λ
+            (R xm).packet.PolynomialGaussianBounds ((radius / 2) * state.amplitude ^ (par.β / 2)) quote.«λ»
               (radialMaterialValueFee n (radius / 2) quote.gaussianValue) ∧
             ((compactMaterialHaar (R xm).packet.commonBody (R xm).packet.commonHaar).real Set.univ ≤
                 bank.productMassFee ∧
