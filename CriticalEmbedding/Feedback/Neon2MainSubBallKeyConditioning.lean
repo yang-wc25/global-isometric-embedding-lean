@@ -261,77 +261,79 @@ theorem twoBand_totalized_keySlotConditioning_of_subBall_nodes
         (mergeLeftRightKeys keyScale_L keyScale_R)
         stage par ord wPos floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key) := by
   intro φ_L tune_L keyOwner_L keyCenter_L keyScale_L φ_R tune_R keyOwner_R keyCenter_R keyScale_R
-  have hL (u : Fin count₀) :
+  -- Read each actual clamped bank at the key requested by the final witness.
+  -- This avoids recovering whole functions from the values at one finite index.
+  have hL (key : Reg) :
       KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim φ_L tune_L keyOwner_L keyCenter_L keyScale_L
-        stage par ord wPos floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left (.inl u.val) := by
-    have hu : idxClamp hPos₀ u.val = u := idxClamp_lt hPos₀ u
+        stage par ord wPos floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key := by
+    let u : Fin count₀ := idxClamp hPos₀ (Sum.elim id id key)
     let R_u := R₀ (room₀ u).val
     let θ_u := R_u.packet.key (sheet₀ u)
       (radialMomentCommonRead R_u.packet.sheet R_u.packet.arity (arity₀ (room₀ u)) (shape₀ (room₀ u)) (node₀ u))
-    have hPhEq : rimAffineOfMat rim (src₀ u) =
+    have hPhEq : φ_L key =
         (rim.affine site.center site.scale (own₀ (room₀ u).val)
           ((R_u.packet.original (sheet₀ u)).frequency
             (ctr₀ u, (R_u.packet.original (sheet₀ u)).offset (ctr₀ u) + R_u.packet.samplingRadius • θ_u.val))
           (-((R_u.packet.original (sheet₀ u)).frequency
             (ctr₀ u, (R_u.packet.original (sheet₀ u)).offset (ctr₀ u) + R_u.packet.samplingRadius • θ_u.val)
             (ctr₀ u)))).phase := by
+      change rimAffineOfMat rim (src₀ u) = _
       unfold rimAffineOfMat
       rw [(hSrc₀ u).1, (hSrc₀ u).2.1, (hSrc₀ u).2.2]
-    have hConst := keySlotConditioningWitness_of_radialRoom cbk hr bank rim
-      (fun _ => rimAffineOfMat rim (src₀ u)) (fun _ => (d₀ : ℝ) ^ 2)
-      (fun _ => own₀ (room₀ u).val) (fun _ => ctr₀ u) (fun _ => d₀)
-      stage par ord wPos hcG (.inl u.val) (Or.inl rfl) hd₀Eq rfl hSiteExp
+    exact keySlotConditioningWitness_of_radialRoom cbk hr bank rim
+      φ_L tune_L keyOwner_L keyCenter_L keyScale_L
+      stage par ord wPos
+      (floor := floor) (cap_ang := cap_ang) (B_row := B_row) (I_row := I_row)
+      (freq := freq) (Bβ := Bβ) (cG := cG) (G₀ := G₀) (B_gram := B_gram)
+      (B_comp := B_comp) (B_left := B_left) hcG key
+      (x_exp := blockExponent stage) (Or.inl rfl) hd₀Eq rfl hSiteExp
+      (xm := (room₀ u).val) (a_rad := a_rad)
       R_u (trace₀ (room₀ u).val) (sheet₀ u)
       (hBallWin₀ u (mem_closedBall_self (half_pos wPos.property).le)) θ_u (hSep₀ u)
+      (t_row := t_row)
       (hRowBd₀ (room₀ u).val) hWle2t (hWinObs₀ (room₀ u).val) (hBallWin₀ u)
-      (by rw [hPhEq]; exact Set.eqOn_refl _ _)
-      (fun z hz v => hGram _ z (hWinObs₀ (room₀ u).val hz.1) v)
+      (by intro y hy; exact congrFun hPhEq y)
+      (fun z hz x => hGram _ z (hWinObs₀ (room₀ u).val hz.1) x)
       (fun j' hj' z hz => hPosG _ j' hj' z (hWinObs₀ (room₀ u).val hz.1))
       (hStageA (own₀ (room₀ u).val)) (hStageB (own₀ (room₀ u).val))
-    exact keySlotConditioningWitness_congr_key
-      (show rimAffineOfMat rim (src₀ u) = φ_L (.inl u.val) by dsimp only [φ_L]; rw [hu])
-      rfl
-      (show own₀ (room₀ u).val = keyOwner_L (.inl u.val) by dsimp only [keyOwner_L]; rw [hu])
-      (show ctr₀ u = keyCenter_L (.inl u.val) by dsimp only [keyCenter_L]; rw [hu])
-      rfl hConst
-  have hR (k : Fin count₁) :
+  have hR (key : Reg) :
       KeySlotConditioningWitness.{uM, uL, 0} j₀ site rim φ_R tune_R keyOwner_R keyCenter_R keyScale_R
-        stage par ord wPos floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left (.inl k.val) := by
-    have hk : idxClamp hPos₁ k.val = k := idxClamp_lt hPos₁ k
+        stage par ord wPos floor cap_ang B_row I_row freq Bβ cG G₀ B_gram B_comp B_left key := by
+    let k : Fin count₁ := idxClamp hPos₁ (Sum.elim id id key)
     let R_k := R₁ (room₁ k).val
     let θ_k := R_k.packet.key (sheet₁ k)
       (radialMomentCommonRead R_k.packet.sheet R_k.packet.arity (arity₁ (room₁ k)) (shape₁ (room₁ k)) (node₁ k))
-    have hPhEq : rimAffineOfMat rim (src₁ k) =
+    have hPhEq : φ_R key =
         (rim.affine site.center site.scale (own₁ (room₁ k).val)
           ((R_k.packet.original (sheet₁ k)).frequency
             (ctr₁ k, (R_k.packet.original (sheet₁ k)).offset (ctr₁ k) + R_k.packet.samplingRadius • θ_k.val))
           (-((R_k.packet.original (sheet₁ k)).frequency
             (ctr₁ k, (R_k.packet.original (sheet₁ k)).offset (ctr₁ k) + R_k.packet.samplingRadius • θ_k.val)
             (ctr₁ k)))).phase := by
+      change rimAffineOfMat rim (src₁ k) = _
       unfold rimAffineOfMat
       rw [(hSrc₁ k).1, (hSrc₁ k).2.1, (hSrc₁ k).2.2]
-    have hConst := keySlotConditioningWitness_of_radialRoom cbk hr bank rim
-      (fun _ => rimAffineOfMat rim (src₁ k)) (fun _ => (d₁ : ℝ) ^ 2)
-      (fun _ => own₁ (room₁ k).val) (fun _ => ctr₁ k) (fun _ => d₁)
-      stage par ord wPos hcG (.inl k.val) (Or.inr rfl) hd₁Eq rfl hSiteExp
+    exact keySlotConditioningWitness_of_radialRoom cbk hr bank rim
+      φ_R tune_R keyOwner_R keyCenter_R keyScale_R
+      stage par ord wPos
+      (floor := floor) (cap_ang := cap_ang) (B_row := B_row) (I_row := I_row)
+      (freq := freq) (Bβ := Bβ) (cG := cG) (G₀ := G₀) (B_gram := B_gram)
+      (B_comp := B_comp) (B_left := B_left) hcG key
+      (x_exp := blockExponent stage + 2 * par.β) (Or.inr rfl) hd₁Eq rfl hSiteExp
+      (xm := (room₁ k).val) (a_rad := a_rad)
       R_k (trace₁ (room₁ k).val) (sheet₁ k)
       (hBallWin₁ k (mem_closedBall_self (half_pos wPos.property).le)) θ_k (hSep₁ k)
+      (t_row := t_row)
       (hRowBd₁ (room₁ k).val) hWle2t (hWinObs₁ (room₁ k).val) (hBallWin₁ k)
-      (by rw [hPhEq]; exact Set.eqOn_refl _ _)
-      (fun z hz v => hGram _ z (hWinObs₁ (room₁ k).val hz.1) v)
+      (by intro y hy; exact congrFun hPhEq y)
+      (fun z hz x => hGram _ z (hWinObs₁ (room₁ k).val hz.1) x)
       (fun j' hj' z hz => hPosG _ j' hj' z (hWinObs₁ (room₁ k).val hz.1))
       (hStageA (own₁ (room₁ k).val)) (hStageB (own₁ (room₁ k).val))
-    exact keySlotConditioningWitness_congr_key
-      (show rimAffineOfMat rim (src₁ k) = φ_R (.inl k.val) by dsimp only [φ_R]; rw [hk])
-      rfl
-      (show own₁ (room₁ k).val = keyOwner_R (.inl k.val) by dsimp only [keyOwner_R]; rw [hk])
-      (show ctr₁ k = keyCenter_R (.inl k.val) by dsimp only [keyCenter_R]; rw [hk])
-      rfl hConst
-  exact ⟨totalize_left_keySlotConditioning hPos₀ (fun u => rimAffineOfMat rim (src₀ u))
-      (fun u => own₀ (room₀ u).val) ctr₀ d₀ hL,
+  exact ⟨hL,
     totalize_twoBand_keySlotConditioning hPos₀ hPos₁
       (fun u => rimAffineOfMat rim (src₀ u)) (fun u => own₀ (room₀ u).val) ctr₀ d₀
-      (fun k => rimAffineOfMat rim (src₁ k)) (fun k => own₁ (room₁ k).val) ctr₁ d₁ hL hR⟩
+      (fun k => rimAffineOfMat rim (src₁ k)) (fun k => own₁ (room₁ k).val) ctr₁ d₁
+      (fun u => hL (.inl u.val)) (fun k => hR (.inl k.val))⟩
 
 end TotalizedTwoBandConditioning
 
