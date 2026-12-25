@@ -84,6 +84,16 @@ theorem self_mem_chargedVisibleClusterZone
   · rw [(charts (owner a)).right_inv hTgt]; exact hWin
   · rw [(charts (owner a)).right_inv hTgt, dist_self]; exact hHalo
 
+/-- Cut the dependent choice of room center and open strata at an opaque
+polymorphic interface. The single selected pair supplies all four physical
+rows; no reselection or choice of new node bank is made. -/
+private theorem eb_select_room_pair {I : Type*} {A B : I → Type*}
+    {P : ∀ i, A i → B i → Prop}
+    (h : ∀ i, ∃ a b, P i a b) :
+    ∃ (a : ∀ i, A i) (b : ∀ i, B i), ∀ i, P i (a i) (b i) := by
+  exact ⟨fun i => (h i).choose, fun i => (h i).choose_spec.choose,
+    fun i => (h i).choose_spec.choose_spec⟩
+
 /-- **Unified Two-Band Sub-Ball Election, Carrier Transfer & Conditioning Witness Constructor**:
 Given two reached half-`β`-shrunk room partitions `(E₀, E₁)` with `OriginalRadialRoomTrace`,
 executes per-room sub-ball strata → Joint-LLL open-strata election → enlarged-cover `rim.affine`
@@ -695,11 +705,32 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (fun z hz => (hRowBd₁ j.val).1 z hz) (hCbkRatioA (own₁ j.val)) (hCbkRatioB (own₁ j.val))
       (mul_pos (by norm_num) w₁.property) (hBall8Win₁ j) (hRowJet₁ j).1 (hRowJet₁ j).2
       par hResPos₁ (hStrata₁ j) hSepMax1 hLzCap₁
-  choose t₀ U_sub₀ ht₀Mem hGap₀ hU₀Meas hPull₀ using hSub₀
-  choose t₁ U_sub₁ ht₁Mem hGap₁ hU₁Meas hPull₁ using hSub₁
-  -- 2. Joint-LLL open-strata election inside `(U_sub₀, U_sub₁)`
-  obtain ⟨node₀, node₁, hNodeIn₀, hNodeIn₁, hNotFail, hAvoid⟩ :=
-    hOpenStrataElect U_sub₀ U_sub₁ hU₀Meas hU₁Meas
+  have hRoomChoice₀ := eb_select_room_pair
+    (A := fun i : ↥E₀.labels => radialMomentAmbient (arity₀ i))
+    (B := fun i : ↥E₀.labels => Fin slots₀ → Set (radialMomentBody (arity₀ i))) hSub₀
+  apply Exists.elim hRoomChoice₀; intro t₀ hRoomChoice₀'
+  apply Exists.elim hRoomChoice₀'; intro U_sub₀ hRoomRows₀
+  have ht₀Mem := fun i => (hRoomRows₀ i).1
+  have hGap₀ := fun i => (hRoomRows₀ i).2.1
+  have hU₀Meas := fun i => (hRoomRows₀ i).2.2.1
+  have hPull₀ := fun i => (hRoomRows₀ i).2.2.2
+  have hRoomChoice₁ := eb_select_room_pair
+    (A := fun i : ↥E₁.labels => radialMomentAmbient (arity₁ i))
+    (B := fun i : ↥E₁.labels => Fin slots₁ → Set (radialMomentBody (arity₁ i))) hSub₁
+  apply Exists.elim hRoomChoice₁; intro t₁ hRoomChoice₁'
+  apply Exists.elim hRoomChoice₁'; intro U_sub₁ hRoomRows₁
+  have ht₁Mem := fun i => (hRoomRows₁ i).1
+  have hGap₁ := fun i => (hRoomRows₁ i).2.1
+  have hU₁Meas := fun i => (hRoomRows₁ i).2.2.1
+  have hPull₁ := fun i => (hRoomRows₁ i).2.2.2
+  -- 2. Joint-LLL open-strata election inside the same chosen pairs.
+  have hNodeChoice := hOpenStrataElect U_sub₀ U_sub₁ hU₀Meas hU₁Meas
+  apply Exists.elim hNodeChoice; intro node₀ hNodeChoice'
+  apply Exists.elim hNodeChoice'; intro node₁ hNodeRows
+  have hNodeIn₀ := hNodeRows.1
+  have hNodeIn₁ := hNodeRows.2.1
+  have hNotFail := hNodeRows.2.2.1
+  have hAvoid := hNodeRows.2.2.2
   -- Preserve exactly the jointly elected nodes and the two native Haar reserves.
   -- Pullback and unused-room defaults are obtained without reopening the book.
   have hSubMinPos : 0 < c_sub_min := hUnif.choose_spec.choose_spec.choose_spec.choose_spec.2.2.1
@@ -713,20 +744,26 @@ theorem elect_twoBand_subBall_rules_and_carriers
   have hPosM₁ (j : ↥E₁.labels) (s : Fin slots₁) :
       (0 : ℝ≥0∞) < radialMomentHaar (arity₁ j) (U_sub₁ j s) :=
     (ENNReal.ofReal_pos.mpr hRpos₁).trans_le (hU₁Meas j s).2
-  obtain ⟨pack₀, pack_def₀, hPack₀, _⟩ :=
+  have hPackChoice₀ :=
     radialSubBall_select_packets
       (Site := fun i : ↥E₀.labels => E₀.chargedGridIndex R₀ i step₀)
       (counts := fun i : ↥E₀.labels => (R₀ i.val).packet.count)
       arity₀ deg₀ slots₀ t₀ ρ_sub₀ U_sub₀ hPosM₀ hPull₀ node₀ hNodeIn₀
-  obtain ⟨pack₁, pack_def₁, hPack₁, _⟩ :=
+  apply Exists.elim hPackChoice₀; intro pack₀ hPackChoice₀'
+  apply Exists.elim hPackChoice₀'; intro pack_def₀ hPackRows₀
+  have hPack₀ := hPackRows₀.1
+  have hPackChoice₁ :=
     radialSubBall_select_packets
       (Site := fun j : ↥E₁.labels => E₁.chargedGridIndex R₁ j step₁)
       (counts := fun j : ↥E₁.labels => (R₁ j.val).packet.count)
       arity₁ deg₁ slots₁ t₁ ρ_sub₁ U_sub₁ hPosM₁ hPull₁ node₁ hNodeIn₁
+  apply Exists.elim hPackChoice₁; intro pack₁ hPackChoice₁'
+  apply Exists.elim hPackChoice₁'; intro pack_def₁ hPackRows₁
+  have hPack₁ := hPackRows₁.1
   -- 3. Enlarged W2 covers + totalized `rim.affine` registers + one-call carrier transfer
   let weight₀ := fun v => (pack₀ v).rule.weight
   let weight₁ := fun v => (pack₁ v).rule.weight
-  obtain ⟨hPos₀, hPos₁, src₀, src₁, hSrcMatch₀, hSrcMatch₁, hCarrierTransfer⟩ :=
+  have hCoversChoice :=
     build_twoBand_enlarged_covers_and_rim_carriers (q := q) hMne site rim j₀ dual basis
       rates_W2 budget_W2 J_car stage par Δ hSiteSmall R₀ E₀ R₁ E₁
       sheets₀ slots₀ hslots₀ sheets₁ slots₁ hslots₁ step₀ step₁ hStep₀ hStep₁
@@ -739,6 +776,13 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (hW2CarrierAndGerm node₀ weight₀ (fun v j => (pack₀ v).rule.positive j)
         (fun v => (pack₀ v).rule.total) node₁ weight₁ (fun v j => (pack₁ v).rule.positive j)
         (fun v => (pack₁ v).rule.total) hAvoid)
+  apply Exists.elim hCoversChoice; intro hPos₀ hCoversChoice₁
+  apply Exists.elim hCoversChoice₁; intro hPos₁ hCoversChoice₂
+  apply Exists.elim hCoversChoice₂; intro src₀ hCoversChoice₃
+  apply Exists.elim hCoversChoice₃; intro src₁ hCoversRows
+  have hSrcMatch₀ := hCoversRows.1
+  have hSrcMatch₁ := hCoversRows.2.1
+  have hCarrierTransfer := hCoversRows.2.2
   -- 4. Totalized `KeySlotConditioningWitness` on `live_L` and `live_both`
   have hSep₀ (u : Fin (Fintype.card lay₀)) :
       SpectralSeparated
@@ -772,7 +816,7 @@ theorem elect_twoBand_subBall_rules_and_carriers
       nativeOuterCutoff_support_in_chart (site.atlas.supportCutoff _) _ _ (hWinObs₁ (room₁ v).val hWinB)
     have hMemZ := self_mem_chargedVisibleClusterZone site.chart _ _ _ hHalo0 bNode hWinB hTgtB
     exact spectralSeparated_of_not_failure (hNotFail bNode hMemZ)
-  obtain ⟨hKeyWit_L, hKeyWit_both⟩ :=
+  have hKeyRows :=
     twoBand_totalized_keySlotConditioning_of_subBall_nodes cbk hr bank rim stage par hSiteExp
       ord w₀ hWle2t hcG R₀ E₀ trace₀ R₁ E₁ trace₁ hRowBd₀ hRowBd₁ hWinObs₀ hWinObs₁ hGram hPosG
       hCbkCondA hCbkCondB hPos₀ hPos₁ room₀ (fun u => (pick₀ u).1)
@@ -785,6 +829,8 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (fun v => node₁ ⟨room₁ v, pick₁ v⟩ (slot₁ v)) src₁
       (fun v => ⟨(hSrcMatch₁ v).1, (hSrcMatch₁ v).2.1, (hSrcMatch₁ v).2.2.1⟩)
       (fun v => hLatWin₁ (room₁ v) (pick₁ v).2.val (pick₁ v).2.property) hSep₁
+  have hKeyWit_L := hKeyRows.1
+  have hKeyWit_both := hKeyRows.2
   refine ⟨t₀, t₁, node₀, node₁, pack₀, pack₁, pack_def₀, pack_def₁, hPos₀, hPos₁, src₀, src₁,
     fun i => ⟨ht₀Mem i, hGap₀ i⟩, fun j => ⟨ht₁Mem j, hGap₁ j⟩, hPack₀, hPack₁, ?_, ?_,
     hCarrierTransfer, hKeyWit_L, hKeyWit_both⟩
