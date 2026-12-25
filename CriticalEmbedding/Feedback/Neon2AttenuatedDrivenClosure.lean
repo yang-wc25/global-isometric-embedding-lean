@@ -739,11 +739,17 @@ private theorem stage_output_single_multi_decomp
       let mask := fun y : X => A.spectrum.partition c (e.symm y)
       let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask ord mR r0 r1 r2 τ
       obtain ⟨⟨hblank, houter⟩, hcarried⟩ := hgeom a ha
-      have paidMask :=
-        base.prepaidMaterialCell_masked_placement j live U V Z t.castSucc
-          (A.spectrum.partition c) ord mR r0 r1 r2 τ
-          hblank.compact.isClosed houter (hblank.sampledBody.trans (hblank.sample.trans hblank.inChart))
-      have hmaskSupp : e.symm '' D₀.body ⊆ tsupport (A.spectrum.partition c) := paidMask.2
+      have killed (y : X) (dead : mask y = 0) : D₀.forcing.1 y = 0 ∧ D₀.forcing.2 y = 0 := by
+        simp only [D₀, MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSource,
+          quarticFoldedSourceRows, dead, zero_smul, and_self]
+      have placed : D₀.body ⊆ D₀.outerBody := by
+        apply mixedWordBody_subset D₀.forcing hblank.compact.isClosed
+        intro y hy outside
+        exact killed y (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (houter ⟨hy, h⟩))).eq_of_nhds
+      have htarget : D₀.body ⊆ e.target := placed.trans (hblank.sampledBody.trans (hblank.sample.trans hblank.inChart))
+      have hmaskSupp : e.symm '' D₀.body ⊆ tsupport (A.spectrum.partition c) :=
+        mixedWordBody_subset_material_support e D₀ (A.spectrum.partition c) htarget
+          (fun y _ zero => killed y zero)
       have hsubA : (A.output.label a).support ⊆ A.spectrum.palette c :=
         (selectedReturnWordSet_spec (mixedGridIndex A.spectrum.labels a).2.property).2.1
       have hGeq : A.spectrum.palette c = G.palette c ∧

@@ -1,4 +1,3 @@
-import CriticalEmbedding.Convergence.PhysicalPrepaidMaskPlacement
 import CriticalEmbedding.Feedback.Neon2TwoBandSplitWithGerm
 import CriticalEmbedding.Feedback.Neon2CoarseFourthJet
 import CriticalEmbedding.Feedback.Neon2UnifiedFourthClosure
@@ -304,15 +303,20 @@ theorem band0_coarse_return_slots
   let D₀ := base.prepaidMaterialCell j live U V Z t.castSucc mask orderₛ
     (pricesₛ.mask t.castSucc) (bookₛ.2 0) (bookₛ.2 1) (bookₛ.2 2) tauₛ
   obtain ⟨⟨geom, outer, inside, width⟩, carried, f, nn, bound, read⟩ := rows a ha
-  have paidMask :=
-    base.prepaidMaterialCell_masked_placement j live U V Z t.castSucc
-      (A.spectrum.partition c) orderₛ (pricesₛ.mask t.castSucc) (bookₛ.2 0) (bookₛ.2 1) (bookₛ.2 2) tauₛ
-      geom.compact.isClosed outer (geom.sampledBody.trans (geom.sample.trans geom.inChart))
-  have placed : D₀.body ⊆ D₀.outerBody := fun _ h => (paidMask.1 h).1
+  have killed (y : X) (dead : mask y = 0) : D₀.forcing.1 y = 0 ∧ D₀.forcing.2 y = 0 := by
+    simp only [D₀, MixedIntegerWord.prepaidMaterialCell, MixedIntegerWord.withFoldedSource,
+      quarticFoldedSourceRows, dead, zero_smul, and_self]
+  have placed : D₀.body ⊆ D₀.outerBody := by
+    apply mixedWordBody_subset D₀.forcing geom.compact.isClosed
+    intro y hy outside
+    exact killed y (notMem_tsupport_iff_eventuallyEq.mp (fun h => outside (outer ⟨hy, h⟩))).eq_of_nhds
+  have target : D₀.body ⊆ e.target :=
+    placed.trans (geom.sampledBody.trans (geom.sample.trans geom.inChart))
   refine ⟨D₀.source, D₀.domain, D₀.samples, D₀.body, f,
     ⟨geom.openDomain, placed.trans geom.sampledBody, geom.sample, geom.inChart,
       (Set.image_mono placed).trans inside⟩, carried, ?_, ?_, ?_⟩
-  · exact paidMask.2
+  · exact mixedWordBody_subset_material_support e D₀ (A.spectrum.partition c) target
+      (fun y _ zero => killed y zero)
   · have dp : 0 < site.δ := Real.rpow_pos_of_pos site.positive _
     have paid : sourceₛ.Pays site.amplitude site.δ tauₛ t.val (sourceₛ.value site.amplitude site.δ tauₛ t.val) :=
       ⟨sourceₛ.value_nonneg site.positive.le dp.le _ _, le_rfl⟩
