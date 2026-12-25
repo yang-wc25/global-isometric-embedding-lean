@@ -722,7 +722,7 @@ theorem exists_singleBand_transport_pack
       ∀ (i : ↥E₀.labels),
         let D_Obig := restrictNormalMeanChartToSiteG site (own i.val) (R i.val).normal
           (ball (R i.val).center (8 * (w : ℝ))) isOpen_ball ((hBall8Win i).trans (R i.val).packet.inDomain)
-          (closure (ball (R i.val).center (4 * (w : ℝ)))) isCompact_closure
+          (closure (ball (R i.val).center (4 * (w : ℝ)))) (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _)
           (by rw [closure_ball _ h4wPos.ne']; exact closedBall_subset_ball (by linarith only [w.property]))
         let graph := purchasedGlobalKernelGraph D_Obig (R i.val).center (ball (R i.val).center (8 * (w : ℝ)))
           isOpen_ball (mem_ball_self h8wPos) Subset.rfl
@@ -799,7 +799,7 @@ theorem exists_singleBand_transport_pack
         (ball (R i.val).center (4 * (w : ℝ))) (ball (R i.val).center (8 * (w : ℝ))) (R i.val).packet.window
         isOpen_ball isOpen_ball (ball_subset_ball (by linarith only [w.property]))
         (by rw [closure_ball _ h4wPos.ne']; exact closedBall_subset_ball (by linarith only [w.property]))
-        isCompact_closure ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
+        (by rw [closure_ball _ (mul_pos (by norm_num) w.property).ne']; exact isCompact_closedBall _ _) ((hBall8Win i).trans (R i.val).packet.inDomain) (hBall8Win i)
         (closedBall (R i.val).center (2 * (w : ℝ))) (isCompact_closedBall _ _)
         (closedBall_subset_ball (by linarith only [w.property])) J_neu N_geo
         (by have := hNgeo; dsimp only at this; omega) w w (by rw [hwVal]; exact hw1')
