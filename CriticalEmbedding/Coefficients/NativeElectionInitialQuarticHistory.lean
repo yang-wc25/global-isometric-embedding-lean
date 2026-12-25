@@ -130,7 +130,7 @@ The positive-order fee here is the one built from the common solved source
 and sheet prices. The reference and its whole quartic run are those returned
 by the same purchase. -/
 theorem elect_first_quartic_flight_and_density
-    {V₀ : Type*} [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
+    {V₀ : Type} [NormedAddCommGroup V₀] [InnerProductSpace ℝ V₀] [FiniteDimensional ℝ V₀]
     (tensor₀ : V₀ ≃ₗ[ℝ] SymmetricSquare Model) (shapeOrder : ℕ)
     (unitCutoff : ∀ i y, |atlas.cutoff i y| ≤ 1)
     (refSmooth : ContMDiff IM 𝓘(ℝ, Amb) ∞ f) (refImm : ∀ x, Injective (mfderiv IM 𝓘(ℝ, Amb) f x))
@@ -352,7 +352,7 @@ theorem OriginalMaterialQuoteSamplingAt.initial_quartic_history_at_order
   obtain ⟨quote, same⟩ := quotes ((chosen.block 1).grade + extra)
   refine ⟨quote, same, ?_⟩
   intro J sheetFees par bill billNN ceiling ceilingPos pdeEntry
-  obtain ⟨Λ, hΛ, entry, entryPos, entryOne, bufferAt, fieldsAt⟩ := quote.initial_entries (rooms := rooms)
+  obtain ⟨Λ, hΛ, entry, entryPos, entryOne, bufferAt, fieldsAt⟩ := quote.initial_entries (U := collar) (rooms := rooms) (anchors := A)
     (chosen.block 0).grade L α bill room 32 αpos billNN positive.le tolPos (by norm_num)
   have density := physicalSharedDensityEntry_spec par 32 atlas.radius sheetFees J (by norm_num) atlas.radius_pos
   obtain ⟨mc, mcPos, mcRoom, mcDensity, metric, respond⟩ := purchase entry pdeEntry entryPos (lt_min density.1 ceilingPos)
@@ -535,9 +535,10 @@ theorem OriginalAllStageQuotedGaussianSamplingAt.initial_quartic_history
   intro J sheetFees par bill billNN pdeEntry
   have pos : 0 < pdeEntry := (physicalSharedDensityEntry_spec par 32 atlas.radius sheetFees J
     (by norm_num) atlas.radius_pos).1
-  have hmin : min (physicalSharedDensityEntry par 32 atlas.radius sheetFees J) pdeEntry = pdeEntry :=
+  have hmin : min (physicalSharedDensityEntry par 32 atlas.radius (quote.solvedSourceFees geometry)
+      (quarticFeedbackBase (chosen.block 1).grade (nativeGridFeedbackDepth n 0) (0 : Fin 2).castSucc + 3)) pdeEntry = pdeEntry :=
     min_self pdeEntry
-  simpa only [hmin] using enter par bill billNN pdeEntry pos
+  simpa only [add_zero, hmin] using enter par bill billNN pdeEntry pos
 
 include hh rawSmooth in
 /-- Purchase a quartic history from the original weak sampling book.

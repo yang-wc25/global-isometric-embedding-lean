@@ -121,7 +121,7 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Set (NativeMarkSource 96 k)}
   {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
-  (anchors:book.Anchors δ₁ δpos δsmall)
+  {anchors:book.Anchors δ₁ δpos δsmall}
 
 /-- Both bands read the same finite radial moment rule. The Gaussian value and all
 density coefficients in this price come from the augmented source. -/
@@ -138,7 +138,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_stage_moment_
     {tol physical γ scalar:ℝ} {m₁:ℕ} (quote:anchors.WeakMaterialQuote tol physical γ scalar m₁)
     (geometry:MixedPriceGeometry atlas) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
     (p N J degree:ℕ) (slow joint angular coord:ℝ) (eps:ℝ) (positive:0<eps) :
-    ∃cap>0,cap≤1 ∧ ((9/8:ℝ)<((degree+1:ℕ):ℝ)*par.β → ∀h:ℝ,0<h→h≤cap→
+    ∃cap>(0:ℝ),cap≤1 ∧ ((9/8:ℝ)<((degree+1:ℕ):ℝ)*par.β → ∀h:ℝ,0<h→h≤cap→
       (r*h^par.β)^(degree+1)*quote.radialStageMomentFee geometry par p N J degree slow joint angular coord
         ≤eps*h^(9/8:ℝ) ∧ ∀x:ℝ,(x=blockExponent stage ∨ x=blockExponent stage+2*par.β) →
           Real.sqrt (h^x)≤(1+32:ℝ)*h^(blockExponent stage/2-blockExponent stage/640)/128) := by
@@ -183,7 +183,7 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.radial_primary_momen
     (geometry:MixedPriceGeometry atlas) {stage:ℕ} (par:PhysicalFeedbackParameters n stage)
     (N J degree:ℕ) (slow joint angular coord eps:ℝ) (positive:0<eps) :
     let p:=nativeGridFeedbackDepth n stage-520
-    ∃cap>0,cap≤1 ∧ ((9/8:ℝ)<((degree+1:ℕ):ℝ)*par.β → ∀h:ℝ,0<h→h≤cap→
+    ∃cap>(0:ℝ),cap≤1 ∧ ((9/8:ℝ)<((degree+1:ℕ):ℝ)*par.β → ∀h:ℝ,0<h→h≤cap→
       quote.RadialPrimaryBudget geometry par p N J degree slow joint angular coord eps h) := by
   intro p
   let K:=quote.radialSpatialSourcePrice geometry par p N J slow joint

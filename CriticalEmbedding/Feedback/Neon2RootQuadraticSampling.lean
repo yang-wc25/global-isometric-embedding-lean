@@ -49,6 +49,7 @@ open CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open scoped CriticalEmbedding.Coefficients.Continuation.AtlasParameterInstances
 
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 attribute [local instance] squareSemi squareTopology squareAddMonoid squareNS squareModule
   NewBatch05.realAngleChartedSpace rewrittenPlaneFintype rewrittenFlagFintype
 private local instance relClosed {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :
@@ -121,7 +122,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
           (live : NativePhysicalSprayAt «D» raw z m ρ sf θ d ds ε (1 : ℝ) C code (f := refF)
             (materialPulseInterval 4).2.1.le (fun (_ : OldLine n) (_ : M × ℝ) => (1 : ℝ)) B')
           (p : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ),
-          p ∈ Metric.ball 0 1 ∧
+          p ∈ Metric.ball (0 : Fin (Module.finrank ℝ (Fin (4 * n) → FourEnergy →L[ℝ] ReferenceAmbient n)) → ℝ) 1 ∧
           OriginalFourRotation basis₀ «D» raw z m ρ sf θ d ds (1 : ℝ) C code ε
             (materialPulseInterval 4).2.1.le (fun _ _ => (1 : ℝ)) B' immRef p ∧
           SignedSolvedAt «D» raw z m ρ θ d ds (1 : ℝ) C code ε ∧
@@ -163,7 +164,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
               (tolerance : ℝ) (htol : 0 < tolerance),
               tolerance ≤ radius / 2 ∧ tolerance ≤ δ₁ / 8 ∧
               bank.sampledBookPrices true ∧
-              (∀ J : ℕ, ∃ cost > 0, ∀ a ∈ Icc 0 (radius / 2), book.AngularHaarJets δ₁ 3 a J cost) ∧
+              (∀ J : ℕ, ∃ cost > (0 : ℝ), ∀ a ∈ Icc (0 : ℝ) (radius / 2), book.AngularHaarJets δ₁ 3 a J cost) ∧
               originalTerminalOrbitBook (names := inventoryMeasuredRowNames «D») (atlas := atlas)
                 (g := g) (spray := live) (q := p) (fields := fields) (registeredMaterialTensor n)
                 basis₀ (fun i : indices => (i : M)) (registeredStressCoordinateMetric n) eb
@@ -178,9 +179,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
               ∃ (physical : ℝ), 0 < physical ∧ ∃ (γ : ℝ), 0 < γ ∧ ∃ (scalar : ℝ), 0 < scalar ∧
                 ∀ m₁ : ℕ, ∃ quote : bank.WeakMaterialQuote tolerance physical γ scalar m₁,
                   quote.AngularStageLaw (anchors := bank) true := by
-  intro h₇
-  letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
-  intro dist hd basis₀ eb
+  intro h₇ dist hd basis₀ eb
   have h2 : 2 < n := by omega
   have horizontal : Reference.Draft.horizontalStart n M :=
     Reference.horizontalStart_of_compact_manifold (M := M) h2
@@ -192,9 +191,9 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
   obtain ⟨seed, weight, weak, fields, rad, _hrad, hpos, «D», _, C, _, _,
     old, _, bank₀, _, _, w, t, _, _, fiber⟩ := preferredMat
   let f₀ : «D».Inputs → M → ℝ := fun _ _ => 0
-  let raw : «D».Inputs → M → ℝ := affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
+  let raw : «D».Inputs → M → ℝ := Continuation.affineGlobalField «D».atlas f₀ («D».jetCoordinates t)
   let rawSmooth : ∀ j, ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ (raw j) :=
-    fun j => contMDiff_const.add (finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
+    fun j => contMDiff_const.add (Incidence.finiteJetField_contMDiff «D».atlas («D».jetCoordinates t) j)
   obtain ⟨ρ, _, sf, _, θ, _, sw, _, prog, _, _, K, O, d, ds, η, sites, copies, χ,
     hχ, hlayer, _, code, _, _, hpick⟩ := fiber
   obtain ⟨z, m, _, hcand, _, _, _, _, floor, _, hnext⟩ :=
@@ -203,7 +202,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
   obtain ⟨hn100, hsep⟩ := hcand.2.2.2.2.2
   have houter : ∀ i, tsupport (d i) ⊆ interior {x | ds i x = 1} := by
     intro i x hx
-    have hχ1 : χ i x = 1 := interior_subset ((hlayer i).1 hx)
+    have hχ1 : χ i x = 1 := interior_subset (s := {y | χ i y = 1}) ((hlayer i).1 hx)
     exact (hlayer i).2 (subset_tsupport (χ i) (show χ i x ≠ 0 by simpa only [hχ1] using (one_ne_zero : (1 : ℝ) ≠ 0)))
   obtain ⟨_, _, B', _, _, _, _, _, live, oldP, _, p, hp,
     regular, hrot, _, _, _, _, _, _, menus⟩ := hprogram
@@ -241,7 +240,7 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
     simpa only [← charts i] using atlas.supportCutoff i
   obtain ⟨δ_rec, hδ_rec, keep⟩ := FiniteGaussianChartRooms.finite_nominal_full_rank_and_recovery
     (b := basis₀) («D» := «D») (raw := raw) (z := z) (m := m) (ρ := ρ) (sf := sf) (θ := θ)
-    (d := d) (ds := ds) (ε := ε) (δ := (1 : ℝ)) (C := C) (code := code) (weight := weight)
+    (d := d) (ds := ds) (ε := ε) (δ := (1 : ℝ)) (C := C) (code := code) (seed := seed) (weight := weight)
     (Radii := fun _ _ => 1) (baseField := B') (spray := live) (parameter := p)
     (bounded := fun h x => (fields.2.1 h x).2) (j := registeredMaterialTensor n) g immRef oldP
     smoothRef regular 1 rawRadius κ jets total geometry₀ hrawPos.le hκPos.le
@@ -286,10 +285,10 @@ theorem exists_unconditional_quadratic_sampling_installation {n : ℕ}
     radius, hradius, cbk, hquadFull, δ₁, hδ, hsmall, bank, tolerance, htol, hfit, htolLe,
     ⟨paid, hquadHalf⟩, uniform, book.orbitBook (tensor := registeredMaterialTensor n), ?_, ?_,
     physical, hphys, γ, hγ, scalar, hscalar, ?_⟩
-  · intro i w hwin late frame F hnear v null unit
+  · intro i w hwin x late frame C₁ F hnear v null unit
     exact (keep i).2 w hwin late frame F
       (hnear.trans ((min_le_left _ _).trans (min_le_right _ _))) v null unit
-  · intro i w hwin late frame F hnear
+  · intro i w hwin x late frame C₁ F hnear
     exact (keep i).1 w hwin late frame F
       (hnear.trans ((min_le_left _ _).trans (min_le_right _ _)))
   · intro m₁

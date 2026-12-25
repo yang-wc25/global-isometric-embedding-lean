@@ -73,6 +73,22 @@ private local instance secondRowSpace : NormedSpace ℝ (CriticalEmbedding.E d �
 end HessianSpaces
 attribute [local instance 2400] firstRowGroup firstRowSpace secondRowGroup secondRowSpace
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.outputOrbitJet
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.ReferenceOutputRoom.SamplingTemplate.nominatedShape
+
 private local instance nativeMark_borel (k : ℕ) : BorelSpace (NativeMarkSource 96 k) := by
   unfold NativeMarkSource CriticalEmbedding.Coefficients.Continuation.RectPivotData
   infer_instance
@@ -217,21 +233,19 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
     (qbound:∀i side room,∀k:(book.template i side room).centers,
       finrank ℝ (NativeMarkSource 96 ((book.template i side room).cell k).d)+1≤dᵥ ∧
       (book.template i side room).QuadraticCellPrice k C ε₀ m)
-    (β:(Σi:«ι»,Σside:Bool,Σroom:book.rooms i side,(book.template i side room).centers)→
+    (β:∀(i:«ι») (s:Bool) (room:book.rooms i s), (book.template i s room).centers →
       Basis (Fin n) ℝ (StrongDual ℝ Model))
-    (rowBasis:(u:Σi:«ι»,Σside:Bool,Σroom:book.rooms i side,(book.template i side room).centers)→
-      Basis (Fin n) ℝ ((book.template u.1 u.2.1 u.2.2.1).nominatedShape u.2.2.2).ker)
+    (rowBasis:∀(i:«ι») (s:Bool) (room:book.rooms i s) (c:(book.template i s room).centers),
+      Basis (Fin n) ℝ ((book.template i s room).nominatedShape c).ker)
     (inverseBound gain:ℝ) (hGain:0≤gain)
     {κ:ℝ} (hκ:0<κ)
     (pairs:∀(i₁ i₂:«ι») (s₁ s₂:Bool) (r₁:book.rooms i₁ s₁) (r₂:book.rooms i₂ s₂)
       (c₁:(book.template i₁ s₁ r₁).centers) (c₂:(book.template i₂ s₂ r₂).centers)
       (L:StrongDual ℝ Model≃L[ℝ]StrongDual ℝ Model),
-      ‖L.symm.toContinuousLinearMap‖≤inverseBound →
+      ‖L.symm.toContinuousLinearMap‖ ≤ inverseBound →
       (book.template i₁ s₁ r₁).RegisteredHessianPrice c₁
-        (β ⟨i₁,s₁,r₁,c₁⟩) (rowBasis ⟨i₁,s₁,r₁,c₁⟩)
+        (β i₁ s₁ r₁ c₁) (rowBasis i₁ s₁ r₁ c₁)
         (((book.template i₂ s₂ r₂).source c₂.val).chart.trans L) κ) :
-    let Idx:=Σi:«ι»,Σside:Bool,Σroom:book.rooms i side,(book.template i side room).centers
-    let templ:=fun u:Idx=>book.template u.1 u.2.1 u.2.2.1
     let exponent:=min (1/(2*(m:ℝ))) (1/(4*(n:ℝ)))
     ∃ fee>(0:ℝ),
     ∀(i₁ i₂:«ι») (s₁ s₂:Bool) (a:book.Address i₁ s₁) (b:book.Address i₂ s₂)
@@ -241,8 +255,9 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
       _root_.Dist.dist jet₂ ((b.mark,b.action),b.nominalJetPair book)<r →
     ∀stage:ℕ,∀par:PhysicalFeedbackParameters n stage,∀h:ℝ,0<h→h≤1→h^(par.η/2)<ε₀→
     ∀shift:StrongDual ℝ Model,∀c₁ c₂ ρ₀:ℝ,0<ρ₀→ρ₀≤|c₁|→ρ₀≤|c₂|→
-      let idx:Idx:=⟨i₁,s₁,a.room,a.center⟩
-      let rows : Fin n → Vg := fun l => rankQKernelGraph ((templ idx).nominatedShape a.center) jet₁.2.1 (rowBasis idx l)
+      let rows : Fin n → Vg := fun l =>
+        rankQKernelGraph ((book.template i₁ s₁ a.room).nominatedShape a.center) jet₁.2.1
+          (rowBasis i₁ s₁ a.room a.center l)
       let K:=bodies i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
       let L₂:=bodies i₂ (b.haarSheet (registry:=book)) (b.haarArity (registry:=book))
       let μ:=laws i₁ (a.haarSheet (registry:=book)) (a.haarArity (registry:=book))
@@ -254,11 +269,11 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
       (law₁.prod law₂).real {z:nativeRadialBody K×nativeRadialBody L₂ |
         let x:=nativeRadialSourceSplit _ z.1.val
         let y:=nativeRadialSourceSplit _ z.2.val
-        |(nativeRegisteredPencilMatrix j₀ (β idx) rows
+        |(nativeRegisteredPencilMatrix j₀ (β i₁ s₁ a.room a.center) rows
           (shift+(α x.2*c₁) • a.directionAt (book:=book) jet₁ radius x.1+
            (α y.2*c₂) • L (b.directionAt (book:=book) jet₂ radius y.1))).det|≤gain*ρ₀^n*h^par.η} ≤
         fee*h^(exponent*par.η-2*(dᵥ:ℝ)*par.β) := by
-  intro Idx templ exponent
+  intro exponent
   have hn : 0 < n := by omega
   let massAt (i : «ι») (s : Bool) (room : book.rooms i s)
       (c : (book.template i s room).centers) : ℝ :=
@@ -291,21 +306,21 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
       · exact le_max_right _ _
     have h4 : B_chart i ≤ M := Finset.single_le_sum (fun j _ => hB_chart_nn j) (Finset.mem_univ i)
     exact ((h1.trans h2).trans h3).trans h4
-  let D : ℝ := max 1 ((r ^ dᵥ)⁻¹)
-  have hD_nn : 0 ≤ D := le_trans zero_le_one (le_max_left _ _)
+  let radCap : ℝ := max 1 ((r ^ dᵥ)⁻¹)
+  have hRadCap_nn : 0 ≤ radCap := le_trans zero_le_one (le_max_left _ _)
   let rem := CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n (1 + r) (1 + r)
   let factor := (rem * gain / κ) ^ (((2 * n : ℕ) : ℝ)⁻¹)
   have remPos : 0 < rem := CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant_pos n
     (by linarith only [rp]) (by linarith only [rp])
   have factorNN : 0 ≤ factor := Real.rpow_nonneg (div_nonneg (mul_nonneg remPos.le hGain) hκ.le) _
-  let fee : ℝ := 1 + D * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
+  let fee : ℝ := 1 + radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
   have hfee : 0 < fee :=
     add_pos_of_pos_of_nonneg
-      (add_pos_of_pos_of_nonneg one_pos (mul_nonneg hD_nn (mul_nonneg hM_nn hC.le)))
+      (add_pos_of_pos_of_nonneg one_pos (mul_nonneg hRadCap_nn (mul_nonneg hM_nn hC.le)))
       (mul_nonneg (sq_nonneg _) (mul_nonneg (mul_nonneg hM_nn hM_nn) factorNN))
   refine ⟨fee, hfee, ?_⟩
   intro i₁ i₂ s₁ s₂ a b L hL jet₁ jet₂ sur₁ sur₂ close₁ close₂ stage par h hp one tested
-    shift c₁ c₂ ρ₀ hρ ha hb idx rows K L₂ μ ν law₁ law₂ radius α
+    shift c₁ c₂ ρ₀ hρ ha hb rows K L₂ μ ν law₁ law₂ radius α
   letI : μ.IsAddHaarMeasure := haar _ _ _
   letI : ν.IsAddHaarMeasure := haar _ _ _
   have mf : μ K ≠ ⊤ := (show IsCompact K from compact _ _ _).measure_lt_top.ne
@@ -318,16 +333,17 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
     change finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))) + 1 ≤ dᵥ at hdim
     omega
   have raw := book.addressed_radial_pair_price a b jet₁ jet₂ sur₁ sur₂ close₁ close₂
-    (β idx) (rowBasis idx) L hκ (pairs i₁ i₂ s₁ s₂ a.room b.room a.center b.center L hL)
+    (β i₁ s₁ a.room a.center) (rowBasis i₁ s₁ a.room a.center) L hκ
+    (pairs i₁ i₂ s₁ s₂ a.room b.room a.center b.center L hL)
     quad.2 haar compact spatial shift c₁ c₂ hp hρ pos small hGain ha hb tested
   have hμ : (μ K).toReal ≤ M := hM i₁ s₁ a.room a.center
   have hν : (ν L₂).toReal ≤ M := hM i₂ s₂ b.room b.center
-  have hrad : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ ≤ D :=
+  have hrad : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ ≤ radCap :=
     inv_pow_le_max_one rp dimBound
   have hterm1 : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ * ((μ K).toReal * C) ≤
-      D * (M * C) :=
+      radCap * (M * C) :=
     mul_le_mul hrad (mul_le_mul_of_nonneg_right hμ hC.le)
-      (mul_nonneg ENNReal.toReal_nonneg hC.le) hD_nn
+      (mul_nonneg ENNReal.toReal_nonneg hC.le) hRadCap_nn
   have hterm2 : r⁻¹ ^ 2 * ((μ K).toReal * (ν L₂).toReal * factor) ≤
       r⁻¹ ^ 2 * (M * M * factor) :=
     mul_le_mul_of_nonneg_left
@@ -337,8 +353,8 @@ theorem OriginalTerminalTemplates.registered_mixed_sheet_cost_of_inventories
   have hmajor : (r ^ finrank ℝ (NativeMarkSource 96 (b.haarArity (registry := book))))⁻¹ * ((μ K).toReal * C) +
       r⁻¹ ^ 2 * ((μ K).toReal * (ν L₂).toReal * factor) ≤ fee :=
     (add_le_add hterm1 hterm2).trans (by
-      show D * (M * C) + r⁻¹ ^ 2 * (M * M * factor) ≤ 1 + D * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
-      exact add_le_add_right (le_add_of_nonneg_left zero_le_one) _)
+      show radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor) ≤ 1 + radCap * (M * C) + r⁻¹ ^ 2 * (M * M * factor)
+      linarith)
   exact pair_ennreal_toReal_bound hm hn dimBound hd hp one rp par.beta_pos.le par.eta_pos.le
     hC.le factorNN (min_le_left _ _) (min_le_right _ _) mf nf raw hmajor
 

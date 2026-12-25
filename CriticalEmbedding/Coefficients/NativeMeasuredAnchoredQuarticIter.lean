@@ -378,6 +378,8 @@ local notation "fixedMark" l₁:arg => (anchors.frozen l₁).haarMark (registry:
 local notation "fixedSheet" l₁:arg => (anchors.frozen l₁).haarSheet (registry:=book)
 local notation "fixedArity" l₁:arg => (anchors.frozen l₁).haarArity (registry:=book)
 set_option maxHeartbeats 8000000 in
+set_option profiler true in
+set_option profiler.threshold 5000 in
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
 include hh rawSmooth in
@@ -407,21 +409,21 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
       let price:=quote.price
       let «λ»:=quote.«λ»
       let gaussianValue:=quote.gaussianValue
-      ∃ angularCap>0,
-      ∃ η>0,η+tol≤δ₁/2 ∧
+      ∃ angularCap>(0:ℝ),
+      ∃ η>(0:ℝ),η+tol≤δ₁/2 ∧
         (‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ/2 ∧
-      ∃ Kfast>0,∀ stage m₁:ℕ,
+      ∃ Kfast>(0:ℝ),∀ stage m₁:ℕ,
       let returns:=nativeGridFeedbackDepth n stage
       let J:=quarticFeedbackBase (grades.grade stage m₁) returns (0:Fin 2).castSucc+3
-      ∃ K>0,∀ b:ℝ,0<b →
-      ∃ pJ>0,MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J pJ a) ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ K>(0:ℝ),∀ b:ℝ,0<b →
+      ∃ pJ>(0:ℝ),MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J pJ a) ∧ ∃ jointFee>(0:ℝ),book.GaussianJets δ₁ 3 J jointFee ∧
       let R:=max 1 (tol+Kfast+η)
       let host:=max (max anchors.stemBudget (max R R)) 2
       let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
       let readerFee:=‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)
       let slow:=max columnFee (max readerFee 1)
       1≤slow ∧ ∃ unit:ℝ≥0,
-      ∃ entry>0,∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
+      ∃ entry>(0:ℝ),∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
         (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ),
       PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
         ((terminalWidth:ℝ)*αt) stage state →
@@ -509,41 +511,58 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
                   P.PhysicalMeanPrice (menu.slots anchors hx _ _ _) site i J v scalar (unit:ℝ) true := by
   classical
   intro M₀ K₀ K₁ price «λ» gaussianValue
-  obtain ⟨hM,hK₀,hK₁,hp,_,_,_,_,_,_,_,_⟩:=quote.numbers
-  obtain ⟨readers,_,_,_,_,orders,_,_,_,_,_,gaussianOrders⟩:=cash
-  obtain ⟨material,scaleFloor,scaleValue,scaleOne,_,scaleOrders⟩:=allStages.prices (anchors:=anchors) cash
-  have hStages :=
-    anchors.material_stages_with_scalar_and_rows (keepRows:=keepRows) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (width:=width) (pulseWidth:=pulseWidth)
-      (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
-      (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
-      (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
-      charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
-      isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ scalar quote.margin_pos hM.le hK₁.le hp.le
-      quote.weak_source scaleFloor scaleValue scaleOne quote.coordinate quote.value_reader
-      quote.first_reader scaleOrders «λ» gaussianValue quote.gaussian gaussianOrders material
-  exact Exists.elim hStages fun angularCap hCap =>
-    hCap.elim fun hcap h1 =>
-      Exists.elim h1 fun osc hOsc =>
-        hOsc.elim fun hOsc1 h2 =>
-          h2.elim fun margin h3 =>
-            Exists.elim h3 fun Kfast hFast =>
-              hFast.elim fun hfast buy => by
-                have hη : 0 < min osc tol := lt_min hOsc1 ht
-                have fit : min osc tol + tol ≤ δ₁ / 2 := by
-                  calc
-                    min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
-                    _ ≤ δ₁ / 2 := by linarith only [within, ht]
-                have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
-                  mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
-                exact ⟨angularCap, hcap, min osc tol, hη, fit,
-                  (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
-                  Kfast, hfast, by
-                    intro stage m₁ returns J
-                    have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
-                    obtain ⟨K, hK, pay⟩ := readers (J + 513)
-                    exact ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
-                      le_rfl inside (pay (δ₁ / 2) inside)⟩
-                ⟩
+  exact quote.numbers.elim fun hM hN1 =>
+    hN1.elim fun _ hN2 =>
+      hN2.elim fun hK₁ hN3 =>
+        hN3.elim fun hp _ =>
+          cash.elim fun readers hC1 =>
+            Exists.elim hC1 fun _ hC2 =>
+              hC2.elim fun _ hC3 =>
+                hC3.elim fun _ hC4 =>
+                  hC4.elim fun _ hC5 =>
+                    hC5.elim fun _ hC6 =>
+                      Exists.elim hC6 fun _ hC7 =>
+                        hC7.elim fun _ hC8 =>
+                          Exists.elim hC8 fun _ hC9 =>
+                            hC9.elim fun _ hC10 =>
+                              hC10.elim fun _ gaussianOrders =>
+                                (allStages.prices (anchors:=anchors) cash).elim fun material hAP1 =>
+                                  hAP1.elim fun scaleFloor hAP2 =>
+                                    hAP2.elim fun scaleValue hAP3 =>
+                                      hAP3.elim fun scaleOne hAP4 =>
+                                        hAP4.elim fun _ scaleOrders =>
+                                          Exists.elim
+                                            (anchors.material_stages_with_scalar_and_rows (keepRows:=keepRows) (sampleAll:=sampleAll) (grades:=grades) (interpolation:=interpolation) (width:=width) (pulseWidth:=pulseWidth)
+                                              (names:=names) (rooms:=rooms) (hh:=hh) (place:=place) (seed:=seed) (spray:=spray)
+                                              (q:=q) (seeds:=seeds) (doors:=doors) (rawSmooth:=rawSmooth) (core:=core) (copies:=copies)
+                                              (U:=U) (fund:=fund) (cap:=cap) (τ:=τ) (terminalWidth:=terminalWidth) (blocks:=blocks)
+                                              charts solve hs rangeχ marked imm rad geom rot hd hsf hds hw L α₀ hα smoothFout positive
+                                              isHaar compact mass physical γ M₀ K₀ K₁ price δ₁ scalar quote.margin_pos hM.le hK₁.le hp.le
+                                              quote.weak_source scaleFloor scaleValue scaleOne quote.coordinate quote.value_reader
+                                              quote.first_reader scaleOrders «λ» gaussianValue quote.gaussian gaussianOrders material)
+                                            fun angularCap hCap =>
+                                              hCap.elim fun hcap h1 =>
+                                                Exists.elim h1 fun osc hOsc =>
+                                                  hOsc.elim fun hOsc1 h2 =>
+                                                    h2.elim fun margin h3 =>
+                                                      Exists.elim h3 fun Kfast hFast =>
+                                                        hFast.elim fun hfast buy => by
+                                                          have hη : 0 < min osc tol := lt_min hOsc1 ht
+                                                          have fit : min osc tol + tol ≤ δ₁ / 2 := by
+                                                            calc
+                                                              min osc tol + tol ≤ tol + tol := add_le_add (min_le_right _ _) le_rfl
+                                                              _ ≤ δ₁ / 2 := by linarith only [within, ht]
+                                                          have coeffPos : 0 ≤ (‖met.symm.toContinuousLinearMap‖ * K₁) * (price + M₀) :=
+                                                            mul_nonneg (mul_nonneg (ContinuousLinearMap.opNorm_nonneg _) hK₁.le) (add_nonneg hp.le hM.le)
+                                                          refine ⟨angularCap, hcap, min osc tol, hη, fit,
+                                                            (mul_le_mul_of_nonneg_left (min_le_left _ _) coeffPos).trans_lt margin,
+                                                            Kfast, hfast, ?_⟩
+                                                          intro stage m₁ returns J
+                                                          have inside : δ₁ / 2 ≤ δ₁ := half_le_self δpos.le
+                                                          exact Exists.elim (readers (J + 513)) fun K hRK =>
+                                                            hRK.elim fun hK pay =>
+                                                              ⟨K, hK, fun b hb => buy stage m₁ K (δ₁ / 2) tol (min osc tol) b hη (min_le_left _ _) hb fit
+                                                                le_rfl inside (pay (δ₁ / 2) inside)⟩
 
 open MeasureTheory GlobalEmbedding.Offline CriticalEmbedding.Convergence CriticalEmbedding.NewBatch09 in
 open scoped NNReal in
@@ -572,21 +591,21 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
       let price:=quote.price
       let «λ»:=quote.«λ»
       let gaussianValue:=quote.gaussianValue
-      ∃ angularCap>0,
-      ∃ η>0,η+tol≤δ₁/2 ∧
+      ∃ angularCap>(0:ℝ),
+      ∃ η>(0:ℝ),η+tol≤δ₁/2 ∧
         (‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ/2 ∧
-      ∃ Kfast>0,∀ stage m₁:ℕ,
+      ∃ Kfast>(0:ℝ),∀ stage m₁:ℕ,
       let returns:=nativeGridFeedbackDepth n stage
       let J:=quarticFeedbackBase (grades.grade stage m₁) returns (0:Fin 2).castSucc+3
-      ∃ K>0,∀ b:ℝ,0<b →
-      ∃ pJ>0,MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J pJ a) ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ K>(0:ℝ),∀ b:ℝ,0<b →
+      ∃ pJ>(0:ℝ),MaterialAngularScales sampleAll r (fun a=>book.WholeHaarPrice δ₁ 3 J pJ a) ∧ ∃ jointFee>(0:ℝ),book.GaussianJets δ₁ 3 J jointFee ∧
       let R:=max 1 (tol+Kfast+η)
       let host:=max (max anchors.stemBudget (max R R)) 2
       let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
       let readerFee:=‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)
       let slow:=max columnFee (max readerFee 1)
       1≤slow ∧ ∃ unit:ℝ≥0,
-      ∃ entry>0,∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
+      ∃ entry>(0:ℝ),∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
         (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ),
       PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
         ((terminalWidth:ℝ)*αt) stage state →
@@ -710,21 +729,21 @@ theorem OriginalTerminalTemplates.Anchors.WeakMaterialQuote.material_stage_windo
       let price:=quote.price
       let «λ»:=quote.«λ»
       let gaussianValue:=quote.gaussianValue
-      ∃ angularCap>0,
-      ∃ η>0,η+tol≤δ₁/2 ∧
+      ∃ angularCap>(0:ℝ),
+      ∃ η>(0:ℝ),η+tol≤δ₁/2 ∧
         (‖met.symm.toContinuousLinearMap‖*K₁)*(price+M₀)*η<γ/2 ∧
-      ∃ Kfast>0,∀ stage m₁:ℕ,
+      ∃ Kfast>(0:ℝ),∀ stage m₁:ℕ,
       let returns:=nativeGridFeedbackDepth n stage
       let J:=quarticFeedbackBase m₁ returns (0:Fin 2).castSucc+3
-      ∃ K>0,∀ b:ℝ,0<b →
-      ∃ pJ>0,book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee>0,book.GaussianJets δ₁ 3 J jointFee ∧
+      ∃ K>(0:ℝ),∀ b:ℝ,0<b →
+      ∃ pJ>(0:ℝ),book.WholeHaarPrice δ₁ 3 J pJ ∧ ∃ jointFee>(0:ℝ),book.GaussianJets δ₁ 3 J jointFee ∧
       let R:=max 1 (tol+Kfast+η)
       let host:=max (max anchors.stemBudget (max R R)) 2
       let columnFee:=(J.factorial:ℝ)*pJ*(1+((J:ℝ)+1)*host)^J
       let readerFee:=‖met.symm.toContinuousLinearMap‖*((J.factorial:ℝ)*K*(1+((J:ℝ)+1)*R)^J)
       let slow:=max columnFee (max readerFee 1)
       1≤slow ∧ ∃ unit:ℝ≥0,
-      ∃ entry>0,∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
+      ∃ entry>(0:ℝ),∀ (a:M),a∈rooms.centers → ∀ (centers:«ι»→Model) (start:Local)
         (small:(terminalWidth:ℝ)≤1) (state:State) (low:ℝ),
       PhysicalIterationStandard atlas centers terminalWidth small blocks.block g Fout
         ((terminalWidth:ℝ)*αt) stage state →
@@ -822,7 +841,7 @@ of the same installed map. Only the initial stage carries an entry test. -/
 def OriginalTerminalTemplates.Anchors.QuarticMaterialStages
     (smoothFout:ContMDiff IM 𝓘(ℝ,Target) ∞ Fout) (requestCaps:ℕ→ℝ)
     (guard:ℝ) (gpos:0<guard) (starts:«ι»→Model→Local) (L α₀ tol:ℝ) (flight:ℕ→ℝ) : Prop :=
-    ∃ γ>0,∃ valueBound:ℝ,∃ «λ»>0,∃ gaussianValue>0,∃ scalar>0,
+    ∃ γ>(0:ℝ),∃ valueBound:ℝ,∃ «λ»>(0:ℝ),∃ gaussianValue>(0:ℝ),∃ scalar>(0:ℝ),
       ∃ slow jointCost:ℕ→ℝ,∃ unit:ℕ→ℝ≥0,∃ entry:ℕ→ℝ,
       (∀ j,0<entry j ∧ 1≤slow j) ∧
       ∃ slot:M→M,(∀ x,slot x∈rooms.centers ∧ atlas.chart (rooms.chart (slot x)) x∈roomBase (slot x)) ∧
