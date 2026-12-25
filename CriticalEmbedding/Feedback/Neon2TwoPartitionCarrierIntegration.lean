@@ -87,7 +87,7 @@ theorem twoPartition_carrier_from_joint_packets
     {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
     {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {mM : MasterChoices n}
     {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ₀ : ℝ}
+    {d ds : CriticalEmbedding.Coefficients.RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ₀ : ℝ}
     {Cm : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
     {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
     {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}

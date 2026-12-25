@@ -151,7 +151,7 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
     {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
     {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
     {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
+    {d ds : CriticalEmbedding.Coefficients.RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
     {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
     {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
     {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}
@@ -366,8 +366,11 @@ theorem twoPartition_registered_material_moment_word_cost_halfRadius
       nativeRadialBody_compact (nativeSamplingUnitBall_compact (a₀ i)))).1
   letI : IsFiniteMeasure (radialMomentHaar arity₁) := finite arity₁
   letI : IsFiniteMeasure (radialMomentHaar arity₂) := finite arity₂
+  letI : IsFiniteMeasure ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)) :=
+    Measure.prod.instIsFiniteMeasure (radialMomentHaar arity₁) (radialMomentHaar arity₂)
   apply le_trans _ original
-  apply measureReal_mono
+  refine measureReal_mono ?_ (measure_ne_top
+    ((radialMomentHaar arity₁).prod (radialMomentHaar arity₂)) _)
   intro draw bad
   let ξ := shift + coeff a • f₁ draw.1 + coeff b • f₂ draw.2
   change |(materialGridCenterMatrix j₀ dual basis (R₁.normal.row z₁) frame ξ).det| ≤ gain * h ^ par.detLoss at bad
@@ -386,7 +389,7 @@ theorem twoPartition_charged_mixed_test_price_halfRadius
     {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
     {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {m : MasterChoices n}
     {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
+    {d ds : CriticalEmbedding.Coefficients.RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ : ℝ}
     {C : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
     {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
     {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}

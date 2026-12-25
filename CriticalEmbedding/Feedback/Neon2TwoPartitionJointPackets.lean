@@ -1,6 +1,7 @@
 import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricingCore
 import CriticalEmbedding.Feedback.Neon2TwoPartitionCarrierRates
 import CriticalEmbedding.Feedback.Neon2TwoPartitionVisibility
+import CriticalEmbedding.Feedback.Neon2TwoPartitionPaidJointDrift
 
 noncomputable section
 
@@ -168,7 +169,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     {pos : 0 < n} {inv : NativeInventory 𝓘(ℝ, E n) M n pos} {Nmin : Fin 2 → ℕ}
     {raw : inv.Inputs → M → ℝ} {z : NativeInteger n pos Nmin} {mM : MasterChoices n}
     {ρ sf : OldLine n → M → ℝ} {θ : Fin 2 → M → ℝ}
-    {d ds : RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ₀ : ℝ}
+    {d ds : CriticalEmbedding.Coefficients.RetainedSite n (inv.beforePulse + 1) → M → ℝ} {ε δ₀ : ℝ}
     {Cm : Matrix (Fin (count n)) (Fin (colors n)) ℝ}
     {code : Fin ((inv.beforePulse + 1) * colors n) → ℝ}
     {f : M → ReferenceAmbient n} {weight : Fin 4 → M → ℝ}
@@ -1079,29 +1080,6 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
   have hDetPowLe1 : state.amplitude ^ par.detLoss ≤ 1 :=
     Real.rpow_le_one state.positive.le state.small.le
       (add_nonneg par.eta_pos.le (mul_nonneg (by positivity) par.beta_pos.le))
-  have hDriftLe1 : driftFee * (halo / (w₀ : ℝ)) ≤ 1 :=
-    hSmallDrift.trans (mul_le_one₀ (min_le_left _ _) (Real.rpow_nonneg state.positive.le _) hDetPowLe1)
-  have hDriftLeDelta : driftFee * (halo / (w₀ : ℝ)) ≤ Δ := by
-    have hTolDelta : tol ≤ 1 / (Cdet : ℝ) := (min_le_right _ _).trans (min_le_left _ _)
-    calc
-      driftFee * (halo / (w₀ : ℝ)) ≤ tol * state.amplitude ^ par.detLoss := hSmallDrift
-      _ ≤ (1 / (Cdet : ℝ)) * state.amplitude ^ par.detLoss :=
-        mul_le_mul_of_nonneg_right hTolDelta (Real.rpow_nonneg state.positive.le _)
-      _ = Δ := by dsimp only [Δ]; ring
-  have hDriftLeFracDelta : driftFee * (halo / (w₀ : ℝ)) ≤ frac * Δ := by
-    have hTolFrac : tol ≤ frac / (Cdet : ℝ) := (min_le_right _ _).trans (min_le_right _ _)
-    calc
-      driftFee * (halo / (w₀ : ℝ)) ≤ tol * state.amplitude ^ par.detLoss := hSmallDrift
-      _ ≤ (frac / (Cdet : ℝ)) * state.amplitude ^ par.detLoss :=
-        mul_le_mul_of_nonneg_right hTolFrac (Real.rpow_nonneg state.positive.le _)
-      _ = frac * Δ := by dsimp only [Δ]; ring
-  have hCoeffPartLe : 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) ≤ driftFee * (halo / (w₀ : ℝ)) := by
-    have hle : 4 * (freqFee * Btrans + value * Btrans ^ 3) ≤ driftFee := by
-      dsimp only [driftFee]; nlinarith only [hKrow, hRrow]
-    calc
-      4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)))
-          = (4 * (freqFee * Btrans + value * Btrans ^ 3)) * (halo / (w₀ : ℝ)) := by ring
-      _ ≤ driftFee * (halo / (w₀ : ℝ)) := mul_le_mul_of_nonneg_right hle hHaloRatioNN
   have hTge1 : 1 ≤ T := (atlas.integerPacketTransitionCost_spec windows.window windows.closed windows.inside J).1
   let legA : ℝ := Ac * (((n : ℝ) + 1) * (d₀ : ℝ) + R_hit)
   have hLegANN : 0 ≤ legA := mul_nonneg hAcNN (add_nonneg (mul_nonneg (by positivity) d₀.property.le) hRhitNN)
@@ -1118,28 +1096,29 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
     have p := Real.rpow_le_one state.positive.le state.small.le
       (show 0 ≤ blockExponent stage / 2 - blockExponent stage / 640 by linarith only [blockExponent_pos stage])
     linarith only [p]
-  have hHaloLeRatio : halo ≤ halo / (w₀ : ℝ) :=
-    (le_div_iff₀ w₀.property).mpr (mul_le_of_le_one_right hHaloNN hW0Le1)
+  have hJointPaid := twoPartition_paid_joint_drift (legA + cutA) (Krow * Rrow)
+    (freqFee * Btrans + value * Btrans ^ 3) (w₀ : ℝ) halo
+    (state.amplitude ^ par.detLoss) (Cdet : ℝ) frac
+    (mul_nonneg hKrow hRrow) w₀.property hW0Le1 hHaloNN hLegCutLeHalo
+    (Real.rpow_nonneg state.positive.le _) hDetPowLe1
+    (by simpa only [driftFee, tol] using hSmallDrift)
+  have hMotionNN : 0 ≤ (Krow * Rrow) * (legA + cutA) := by
+    have hCutANN : 0 ≤ cutA := by cases a <;> dsimp only [cutA] <;> positivity
+    exact mul_nonneg (mul_nonneg hKrow hRrow) (add_nonneg hLegANN hCutANN)
+  have hCoeffNN : 0 ≤ 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) :=
+    mul_nonneg (by norm_num)
+      (mul_nonneg (add_nonneg (mul_nonneg hFreqFee hBtransNN)
+        (mul_nonneg hVal (pow_nonneg hBtransNN 3))) hHaloRatioNN)
+  have hClosePayOne : 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) ≤ 1 :=
+    (le_add_of_nonneg_left hMotionNN).trans hJointPaid.1
+  have hClosePayFrac : 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) ≤ frac * Δ :=
+    (le_add_of_nonneg_left hMotionNN).trans hJointPaid.2.2
   have hMotionLeDelta : Krow * (Rrow * (legA + cutA)) ≤ Δ := by
-    have h1 : Krow * (Rrow * (legA + cutA)) ≤ Krow * Rrow * (halo / (w₀ : ℝ)) := by
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_left (hLegCutLeHalo.trans hHaloLeRatio) (mul_nonneg hKrow hRrow)
-    have h2 : Krow * Rrow * (halo / (w₀ : ℝ)) ≤ driftFee * (halo / (w₀ : ℝ)) := by
-      apply mul_le_mul_of_nonneg_right _ hHaloRatioNN
-      dsimp only [driftFee]
-      have hpos1 : 0 ≤ 4 * (freqFee * Btrans + value * Btrans ^ 3) + 1 := by positivity
-      linarith only [hpos1]
-    exact h1.trans (h2.trans hDriftLeDelta)
+    rw [← mul_assoc]
+    exact (le_add_of_nonneg_right hCoeffNN).trans hJointPaid.2.1
   have hMotionLe1 : Krow * (Rrow * (legA + cutA)) ≤ 1 := by
-    have h1 : Krow * (Rrow * (legA + cutA)) ≤ Krow * Rrow * (halo / (w₀ : ℝ)) := by
-      rw [← mul_assoc]
-      exact mul_le_mul_of_nonneg_left (hLegCutLeHalo.trans hHaloLeRatio) (mul_nonneg hKrow hRrow)
-    have h2 : Krow * Rrow * (halo / (w₀ : ℝ)) ≤ driftFee * (halo / (w₀ : ℝ)) := by
-      apply mul_le_mul_of_nonneg_right _ hHaloRatioNN
-      dsimp only [driftFee]
-      have hpos1 : 0 ≤ 4 * (freqFee * Btrans + value * Btrans ^ 3) + 1 := by positivity
-      linarith only [hpos1]
-    exact h1.trans (h2.trans hDriftLe1)
+    rw [← mul_assoc]
+    exact (le_add_of_nonneg_right hCoeffNN).trans hJointPaid.1
   have hRefAA : ref a a = centers a := by
     dsimp only [ref]
     have hTgtA : centers a ∈ (site.chart (owner a)).target := by
@@ -1198,9 +1177,9 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ)))
         hWavePos hFastestNode hMassNode hDriftTermNN (fun k hk => (hPairDrift k hk).1)
     have hCloseFrac : ‖nomUse - ξ_pulled‖ ≤ frac * Δ :=
-      hNomSubPulled.trans (hCoeffPartLe.trans hDriftLeFracDelta)
+      hNomSubPulled.trans hClosePayFrac
     have hCloseOne : ‖nomUse - ξ_pulled‖ ≤ 1 :=
-      hNomSubPulled.trans (hCoeffPartLe.trans hDriftLe1)
+      hNomSubPulled.trans hClosePayOne
     have hNomNorm : ‖nomUse‖ ≤ (4 : ℝ) * (value * T) := hNomNormOf xUse hFastestWord
     have hPulledCap : ‖ξ_pulled‖ ≤ (4 : ℝ) * ((value + 1) * T) := by
       have htri : ‖ξ_pulled‖ ≤ ‖nomUse‖ + ‖nomUse - ξ_pulled‖ := by
@@ -1230,7 +1209,7 @@ theorem twoPartition_carrier_from_joint_packets_of_covers
         _ = 4 * (value * Btrans) + 4 * ((freqFee * Btrans + value * Btrans ^ 3) * (halo / (w₀ : ℝ))) := by ring
         _ ≤ capDet := by
           dsimp only [capDet]
-          linarith only [hCoeffPartLe, hDriftLe1]
+          linarith only [hClosePayOne]
     have hDonorDet : rowFee * (chartFee * (2 * Δ) + Krow * (Rrow * (legA + cutA)) + ‖ξ_tested - ξ_tested‖) ≤
         |(materialGridCenterMatrix j₀ dual basis (N_anc.row (centers a))
           (twoPartitionActualKernelCoords
