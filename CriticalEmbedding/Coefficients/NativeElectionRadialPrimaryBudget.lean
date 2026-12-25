@@ -121,7 +121,7 @@ variable {Vg : Type} [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteD
     B q (fun h x=>(fields.2.1 h x).2) (chart i) j₀ g (originalCutoffBody atlas chart i)→∀k,Set (NativeMarkSource 96 k)}
   {book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=spray)
     (fields:=fields) j₀ basis₀ chart met eb laws bodies r} {δ₁:ℝ} {δpos:0<δ₁} {δsmall:δ₁≤r}
-  (anchors:book.Anchors δ₁ δpos δsmall)
+  {anchors : book.Anchors δ₁ δpos δsmall}
 
 /-- Both bands read the same finite radial moment rule. The Gaussian value and all
 density coefficients in this price come from the augmented source. -/
