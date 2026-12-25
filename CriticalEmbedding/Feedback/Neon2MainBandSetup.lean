@@ -14,7 +14,7 @@ set_option quotPrecheck false
 set_option linter.style.haveILetI false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 240000
-set_option synthInstance.maxSize 8192
+set_option synthInstance.maxSize 4096
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -55,25 +55,35 @@ open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open CriticalEmbedding.Feedback.Neon2MainStageOrders
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
+private abbrev bsMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
+
+private abbrev bsMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
+  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
+
+attribute [local instance 2300] bsMapNorm bsMapSpace
+
+private abbrev bsFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedAddCommGroup (ChartForm V) :=
+  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+private abbrev bsFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
+    NormedSpace ℝ (ChartForm V) :=
+  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
+
+attribute [local instance 2400] bsFormNorm bsFormSpace
 
 private abbrev bsReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (ChartForm V →L[ℝ] StrongDual ℝ S) :=
-  letI : SeminormedAddCommGroup (StrongDual ℝ V) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : SeminormedAddCommGroup (StrongDual ℝ S) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : SeminormedAddCommGroup (ChartForm V) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : NormedSpace ℝ (ChartForm V) := ContinuousLinearMap.toNormedSpace
   ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := ChartForm V) (F := StrongDual ℝ S)
 
 private abbrev bsMeanReaderNorm (V S : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V]
     [NormedAddCommGroup S] [NormedSpace ℝ S] : Norm (StrongDual ℝ S →L[ℝ] ChartForm V) :=
-  letI : SeminormedAddCommGroup (StrongDual ℝ V) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : SeminormedAddCommGroup (StrongDual ℝ S) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : SeminormedAddCommGroup (ChartForm V) := ContinuousLinearMap.toSeminormedAddCommGroup
-  letI : NormedSpace ℝ (ChartForm V) := ContinuousLinearMap.toNormedSpace
   ContinuousLinearMap.hasOpNorm (σ₁₂ := RingHom.id ℝ) (E := StrongDual ℝ S) (F := ChartForm V)
 
-attribute [local instance 2300] bsReaderNorm bsMeanReaderNorm
+attribute [local instance 2400] bsReaderNorm bsMeanReaderNorm
 
 attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominalUnitChartCore originalCutoffBody
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
