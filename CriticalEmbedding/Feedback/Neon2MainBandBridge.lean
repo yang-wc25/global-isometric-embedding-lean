@@ -38,11 +38,12 @@ noncomputable section
 
 set_option autoImplicit false
 set_option cleanup.letToHave false
+set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option linter.constructorNameAsVariable false
-set_option maxHeartbeats 3200000
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
-set_option synthInstance.maxSize 4096
+set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
@@ -89,25 +90,7 @@ local notation "Pos" => {s : ℝ // 0 < s}
 local notation "oneWidth" => (⟨1, one_pos⟩ : Pos)
 local notation "Reg" => (ℕ ⊕ ℕ)
 
-private abbrev bandBridgeMapNorm (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedAddCommGroup (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := A) (F := B)
-
-private abbrev bandBridgeMapSpace (A B : Type*) [NormedAddCommGroup A] [NormedSpace ℝ A]
-    [NormedAddCommGroup B] [NormedSpace ℝ B] : NormedSpace ℝ (A →L[ℝ] B) :=
-  ContinuousLinearMap.toNormedSpace (σ₁₂ := RingHom.id ℝ) (𝕜' := ℝ) (E := A) (F := B)
-
-attribute [local instance 2300] bandBridgeMapNorm bandBridgeMapSpace
-
-private abbrev bandBridgeFormNorm (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedAddCommGroup (ChartForm V) :=
-  ContinuousLinearMap.toNormedAddCommGroup (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-private abbrev bandBridgeFormSpace (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
-    NormedSpace ℝ (ChartForm V) :=
-  ContinuousLinearMap.toNormedSpace (𝕜' := ℝ) (σ₁₂ := RingHom.id ℝ) (E := V) (F := StrongDual ℝ V)
-
-attribute [local instance 2400] bandBridgeFormNorm bandBridgeFormSpace
+attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 
 attribute [local irreducible] Fintype.equivFin primaryCutoffBody physicalLatticeSite
 
@@ -736,9 +719,11 @@ theorem run_band_transport_with_elected_rules
       (fun idx => ⟨(hSrcAt idx).2.1, (hSrcAt idx).2.2.2.1, (hSrcAt idx).2.2.2.2.1⟩)
       (fun idx => (hGeom idx).1) (fun idx => (hGeom idx).2.1)
       (fun idx => ⟨(hGeom idx).2.2.1, (hGeom idx).2.2.2⟩) hCutReach
-  exact ⟨W, cover, md, emb, hEmbInj, hES.1, hES.2.1, hMetaPack.1, hES.2.2.2.1, hES.2.2.2.2.1,
-    hMetaPack.2, hES.2.2.2.2.2.1, hES.2.2.2.2.2.2.1, hES.2.2.2.2.2.2.2.1, hES.2.2.2.2.2.2.2.2.1,
-    hES.2.2.2.2.2.2.2.2.2⟩
+  exact Exists.intro W (Exists.intro cover (Exists.intro md (Exists.intro emb
+    (And.intro hEmbInj (And.intro hES.1 (And.intro hES.2.1 (And.intro hMetaPack.1
+      (And.intro hES.2.2.2.1 (And.intro hES.2.2.2.2.1 (And.intro hMetaPack.2
+        (And.intro hES.2.2.2.2.2.1 (And.intro hES.2.2.2.2.2.2.1 (And.intro hES.2.2.2.2.2.2.2.1
+          (And.intro hES.2.2.2.2.2.2.2.2.1 hES.2.2.2.2.2.2.2.2.2)))))))))))))
 
 end SingleBandAdapter
 
