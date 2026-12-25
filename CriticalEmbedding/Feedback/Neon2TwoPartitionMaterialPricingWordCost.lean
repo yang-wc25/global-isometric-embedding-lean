@@ -92,6 +92,61 @@ private theorem clm_norm_sub_le_of_dist_le
 
 universe u v
 
+private theorem rankQKernelGraph_val_eq_wc {S E' : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
+    {A₁ A₂ B₁ B₂ : S →L[ℝ] E'}
+    (hA : A₁ = A₂) (hB : B₁ = B₂)
+    {x₁ : A₁.ker} {x₂ : A₂.ker} (hx : (x₁ : S) = (x₂ : S)) :
+    rankQKernelGraph A₁ B₁ x₁ = rankQKernelGraph A₂ B₂ x₂ := by
+  subst hA; subst hB; congr 1; exact Subtype.ext hx
+
+private theorem twoPartition_convert_single_cell_sub
+    {n m h N : ℕ} {M : Type u} {A : Type*} {S : Type} {F : Type*}
+    [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    {f : M → CriticalEmbedding.E N} {names : Fin h ≃ Fin m ⊕ (Unit ⊕ Fin (N - n))}
+    {B : Set A} {mat : A → M}
+    {j₀ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (E n)}
+    {packet : A → S →L[ℝ] (CriticalEmbedding.E (m + 1) × CriticalEmbedding.E N)}
+    {angular : A → E n →L[ℝ] S →L[ℝ] (CriticalEmbedding.E (m + 1) × CriticalEmbedding.E N)}
+    {σ : A → S} {sg : A → ℝ} {r r' : ℝ}
+    {laws : B → ∀ d, Measure (NativeMarkSource 96 d)} {bodies : B → ∀ d, Set (NativeMarkSource 96 d)}
+    {room : ReferenceOutputRoom f B mat names}
+    {T : ReferenceOutputRoom.SamplingTemplate room j₀ met eb packet angular σ sg laws bodies r}
+    {TH : ReferenceOutputRoom.SamplingTemplate room j₀ met eb packet angular σ sg laws bodies r'}
+    {hr' : 0 < r'} {hle : r' ≤ r} (hT : TH = T.smaller r' hr' hle)
+    (win : T.QuadraticWindows) (smoothShape : ContinuousOn packet B)
+    (dual : Basis (Fin n) ℝ (StrongDual ℝ (E n))) (basis : Basis (Fin n) ℝ F)
+    (c : TH.centers) (regDual : Basis (Fin n) ℝ (StrongDual ℝ (E n)))
+    {K : Submodule ℝ S} (rowBasis : Basis (Fin n) ℝ K)
+    (hK : K = (TH.nominatedShape c).ker)
+    (rowFn : (S →L[ℝ] CriticalEmbedding.E h) → Fin n → S)
+    (hrow : ∀ B₁ l, rowFn B₁ l =
+      rankQKernelGraph (TH.nominatedShape c) B₁ ⟨(rowBasis l : S), hK ▸ (rowBasis l).2⟩) :
+    ∃ fee : ℝ, 1 ≤ fee ∧ ∀ w ∈ TH.window c,
+      ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E h),
+        ‖B₁ - outputOrbitShape (room.shape packet) w‖ ≤ r / 2 →
+        Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ (E n),
+        |(nativeRegisteredPencilMatrix j₀ regDual (rowFn B₁) ξ).det| ≤
+          fee * |(materialGridCenterMatrix j₀ dual basis B₁ frame ξ).det| := by
+  subst hK
+  have hfn : rowFn = fun B₁ l => rankQKernelGraph (TH.nominatedShape c) B₁ (rowBasis l) := by
+    funext B₁ l; exact hrow B₁ l
+  subst hfn
+  exact twoPartition_convert_single_cell_of_eq hT win smoothShape dual basis c regDual rowBasis
+
+private theorem rankQKernelGraph_B_eq_wc {n : ℕ} {S E' : Type}
+    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+    [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
+    (A : S →L[ℝ] E') (v : Fin n → A.ker)
+    {B₁ B₂ : S →L[ℝ] E'} (hB : B₁ = B₂) :
+    (fun l => rankQKernelGraph A B₁ (v l)) = (fun l => rankQKernelGraph A B₂ (v l)) := by
+  subst hB; rfl
+
 attribute [local irreducible]
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
   CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
@@ -128,14 +183,6 @@ private theorem abs_det_le_of_pencil_eq_wc {n : ℕ} {S : Type}
     (hle : |(nativeRegisteredPencilMatrix j₀ dual₁ rows₁ v₁).det| ≤ t₁) :
     |(nativeRegisteredPencilMatrix j₀ dual₂ rows₂ v₂).det| ≤ t₂ := by
   subst hd; subst hrows; subst hv; subst ht; exact hle
-
-private theorem frozen_mean_jet_row_wc {n h : ℕ} {M A : Type*} {Fibre : Type}
-    [TopologicalSpace M] [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold 𝓘(ℝ, CriticalEmbedding.E n) ∞ M]
-    [NormedAddCommGroup Fibre] [InnerProductSpace ℝ Fibre] [FiniteDimensional ℝ Fibre]
-    [NormedAddCommGroup A] [NormedSpace ℝ A] [CompleteSpace A]
-    {F : M → E (criticalDim n)} {e : OpenPartialHomeomorph M (CriticalEmbedding.E n)} {σ : ℝ}
-    (N : NormalMeanChart Fibre h F e σ) (p : A) (z : CriticalEmbedding.E n) :
-    (frozen_mean_jet N p z).2.1 = N.row z := rfl
 
 section MaterialCenterPricing
 
@@ -238,7 +285,6 @@ theorem twoPartition_registered_material_moment_word_cost
             ((radialOtherSheetMass arity₁ j).toReal * (radialOtherSheetMass arity₂ k).toReal) *
               (fee * h ^ (exponent * par.η - 2 * (dᵥ : ℝ) * par.β)) := by
   intro Idx templ
-  let book := twoPartitionHalfRadius cbk rp
   -- Purchase the registered pencil once, and use precisely its chosen
   -- dual bank and row bases in the determinant conversion.
   have hcost :=
@@ -251,7 +297,7 @@ theorem twoPartition_registered_material_moment_word_cost
       (atlas := atlas) (qFrame := qFrame) (names := names)
       (j₀ := j₀) (basis₀ := basis₀) (met := met) (eb := eb) (chart := chart)
       (r := r / 2) (δ₁ := δ₁) (δpos := δpos) (δsmall := δhalf)
-      (cbk := book) bank
+      (cbk := twoPartitionHalfRadius cbk rp) bank
       (fun i side room => (cbk.template i side room).quadraticWindows_smaller
         (windows i side room) (r / 2) (half_pos rp) (half_le_self rp.le))
       (half_pos rp) spatial
@@ -261,25 +307,27 @@ theorem twoPartition_registered_material_moment_word_cost
   have hcost4 := hcost3.2.2
   apply Exists.elim hcost4.2; intro registeredDual hcost5
   apply Exists.elim hcost5; intro rows charged
-  have hconversion := twoPartition_nested_finset_bound book.rooms
-    (fun i side room => (book.template i side room).centers)
-    (P := fun i side room c conv =>
-      ∀ w ∈ (book.template i side room).window c,
-        ∀ (B₁ : S →L[ℝ] CriticalEmbedding.E qFrame),
-          ‖B₁ - outputOrbitShape (room.val.shape (fun p => nominalPacketShape basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
-            (fun _ _ => 1) B spray parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ (Prod.fst p))) w‖ ≤ r / 2 →
-          Function.Surjective B₁ → ∀ frame : B₁.ker ≃ₗᵢ[ℝ] F, ∀ ξ : StrongDual ℝ (E n),
-          |(nativeRegisteredPencilMatrix j₀ (registeredDual ⟨i, side, room, c⟩)
-            (fun l => rankQKernelGraph ((book.template i side room).nominatedShape c) B₁
-              (rows ⟨i, side, room, c⟩ l)) ξ).det| ≤
-            conv * |(materialGridCenterMatrix j₀ dual basis B₁ frame ξ).det|)
-    (fun _ _ _ _ _ _ hxy hP w hw B₁ hclose onto frame ξ =>
-      (hP w hw B₁ hclose onto frame ξ).trans (mul_le_mul_of_nonneg_right hxy (abs_nonneg _)))
-    (fun i side room c => twoPartition_convert_single_cell_of_eq
-      (T := cbk.template i side room) (TH := book.template i side room)
+  have hcell (i : L) (side : Bool)
+      (room : (twoPartitionHalfRadius cbk rp).rooms i side)
+      (c : ((twoPartitionHalfRadius cbk rp).template i side room).centers) :=
+    twoPartition_convert_single_cell_sub
+      (n := n) (m := inv.beforePulse) (h := qFrame) (N := 2 * n - 1)
+      (M := M) (S := S) (F := F) (f := f) (names := names)
+      (j₀ := j₀) (met := met) (eb := eb) (r := r) (r' := r / 2)
+      (T := cbk.template i side room)
+      (TH := (twoPartitionHalfRadius cbk rp).template i side room)
       (hr' := half_pos rp) (hle := half_le_self rp.le) rfl
       (windows i side room) (smoothShape i) dual basis c
-      (registeredDual ⟨i, side, room, c⟩) (rows ⟨i, side, room, c⟩))
+      (registeredDual ⟨i, side, room, c⟩) (rows ⟨i, side, room, c⟩)
+      (by ext v; rfl)
+      (fun B₁ l => rankQKernelGraph _ B₁ (rows ⟨i, side, room, c⟩ l))
+      (fun B₁ l => rankQKernelGraph_val_eq_wc rfl rfl rfl)
+  have hconversion := twoPartition_nested_finset_bound
+    (twoPartitionHalfRadius cbk rp).rooms
+    (fun i side room => ((twoPartitionHalfRadius cbk rp).template i side room).centers)
+    (fun _ _ _ _ _ _ hxy hP w hw B₁ hclose onto frame ξ =>
+      (hP w hw B₁ hclose onto frame ξ).trans (mul_le_mul_of_nonneg_right hxy (abs_nonneg _)))
+    hcell
   apply Exists.elim hconversion; intro conversion hconv
   refine ⟨ε₀, hcost1.1, order, dimension, hcost3.1, hcost3.2.1, ?_⟩
   intro exponent
@@ -291,19 +339,31 @@ theorem twoPartition_registered_material_moment_word_cost
   have nn := hconv.1
   have comparison := hconv.2
   have paid := hch.2
-  intro stage par h hp hs thin radius site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A B₂ z₁ hz₁ z₂ hz₂
+  intro stage par h hp hs thin radius
+  dsimp (config := { zeta := false }) only [radius]
+  intro site i₁ i₂ xm₁ xm₂ R₁ R₂ tr₁ tr₂ j k A
+  dsimp (config := { zeta := false }) only [A]
+  intro B₂ z₁ hz₁ z₂ hz₂
     transport hTransport arity₁ arity₂ shape₁ shape₂ Letter decideLetter word fine mass a ha b hb distinct
     wave coeff raw₁ raw₂ angle₁ angle₂ f₁ f₂ frame shift
   have originalRaw :=
     paid stage par h hp hs thin R₁ R₂ tr₁ tr₂ j k z₁ hz₁ z₂ hz₂ transport hTransport
       arity₁ arity₂ shape₁ shape₂ word fine mass a ha b hb distinct shift
-  let stem : A.live.room.val.core ×ˢ orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
-    ⟨(A.live.mark, A.live.action), A.live.inCore, A.live.orthogonal⟩
-  have nearRow : ‖R₁.normal.row z₁ - (A.live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
-    have close := (A.reference z₁ hz₁).2.1
+  let stem : (tr₁.registered_sheet (anchors := bank) j).live.room.val.core ×ˢ
+      orthogonalOutputActions (CriticalEmbedding.E qFrame) :=
+    ⟨((tr₁.registered_sheet (anchors := bank) j).live.mark,
+      (tr₁.registered_sheet (anchors := bank) j).live.action),
+      (tr₁.registered_sheet (anchors := bank) j).live.inCore,
+      (tr₁.registered_sheet (anchors := bank) j).live.orthogonal⟩
+  have nearRow : ‖R₁.normal.row z₁ -
+      ((tr₁.registered_sheet (anchors := bank) j).live.nominalJetPair (twoPartitionHalfRadius cbk rp)).1‖ ≤ r / 2 := by
+    have close := ((tr₁.registered_sheet (anchors := bank) j).reference z₁ hz₁).2.1
     have bound := (max_lt_iff.mp (max_lt_iff.mp close).2).1.le
     exact clm_norm_sub_le_of_dist_le bound
-  have changeFrame := comparison i₁ true A.live.room A.live.center stem A.live.selected
+  have changeFrame := comparison i₁ true
+    (tr₁.registered_sheet (anchors := bank) j).live.room
+    (tr₁.registered_sheet (anchors := bank) j).live.center stem
+    (tr₁.registered_sheet (anchors := bank) j).live.selected
     (R₁.normal.row z₁) nearRow (R₁.normal.onto z₁ (R₁.packet.inDomain hz₁)) frame
   have finite {num : ℕ} (a₀ : Fin num → ℕ) :
       IsFiniteMeasure (radialMomentHaar a₀) := by
@@ -326,13 +386,8 @@ theorem twoPartition_registered_material_moment_word_cost
   have h1 := (changeFrame ξ).trans (mul_le_mul_of_nonneg_left bad nn)
   refine abs_det_le_of_pencil_eq_wc ?_ ?_ ?_ (mul_assoc conversion gain (h ^ par.detLoss)).symm h1
   · rfl
-  · funext l
-    exact congrArg (fun B₁ => rankQKernelGraph ((book.template i₁ true A.live.room).nominatedShape A.live.center) B₁
-      (rows ⟨i₁, true, A.live.room, A.live.center⟩ l))
-      (frozen_mean_jet_row_wc R₁.normal (A.frozen.mark, A.frozen.action) z₁).symm
-  · ext y
-    simp only [ξ, ContinuousLinearMap.add_apply, ContinuousLinearMap.smul_apply, smul_eq_mul,
-      wave, coeff, f₁, f₂, radius, A, B₂, raw₁, raw₂, angle₁, angle₂]
+  · exact rankQKernelGraph_B_eq_wc _ _ rfl
+  · dsimp only [ξ]
 
 end MaterialCenterPricing
 
