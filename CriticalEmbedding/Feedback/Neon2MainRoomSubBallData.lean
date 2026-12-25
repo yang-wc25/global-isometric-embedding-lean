@@ -1,6 +1,8 @@
 import CriticalEmbedding.Feedback.Neon2MainRoomSubBallCore
 import CriticalEmbedding.Feedback.Neon2MainRadialHaarSpec
-import CriticalEmbedding.Feedback.Neon2TwoPartitionMaterialPricing
+import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
+import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarAddressFields
 import CriticalEmbedding.Feedback.PositiveProjectionPrice
 import CriticalEmbedding.Coefficients.NativeFixedSiteMomentAtoms
 import CriticalEmbedding.Coefficients.NativeMeasuredFrozenTemplates
@@ -38,10 +40,10 @@ prices) and `Neon2MainRoomTransportPack` (homotopy + continuum transport + `sour
 noncomputable section
 
 set_option autoImplicit false
-set_option backward.isDefEq.respectTransparency false
 set_option cleanup.letToHave false
 set_option quotPrecheck false
-set_option maxHeartbeats 800000
+set_option linter.style.haveILetI false
+set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
 set_option synthInstance.maxSize 4096
 set_option profiler true
@@ -73,6 +75,7 @@ open CriticalEmbedding.Feedback.Neon2MainCellSlowJets
 open CriticalEmbedding.Feedback.Neon2MainTransportSubBall
 open CriticalEmbedding.Feedback.Neon2MainTransportRoomBridge
 open CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 
 
 local notation "Pos" => {s : ℝ // 0 < s}
@@ -86,13 +89,94 @@ attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominal
 
 universe uM uL
 
+private theorem forall_of_equiv_apply {α β : Type*} (e : α ≃ β) {P : β → Prop}
+    (h : ∀ a : α, P (e a)) (b : β) : P b := by
+  have h1 := h (e.symm b)
+  rw [e.apply_symm_apply] at h1
+  exact h1
+
 private lemma heq_apply_eq'' {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} (hk : k₁ = k₂)
     {f₁ : α k₁ → β} {f₂ : α k₂ → β} (hf : HEq f₁ f₂)
     {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
   cases hk; cases hf; cases hx; rfl
 
+private lemma radial_eq_of_formula {A G : Type*} {rgp : ℝ → G → G} {α₁ α₂ : ℝ}
+    {lhs rhs : G} {f : A → G} {x₁ x₂ : A}
+    (h : lhs = rgp α₁ (f x₁)) (hα : α₁ = α₂) (hx : x₁ = x₂) (hf : f x₂ = rhs) :
+    lhs = rgp α₂ rhs := by
+  subst hα; subst hx; subst hf; exact h
+
+private lemma physicalPair_eq_of_formula {T₁ T₂ T₃ T₄ : Type*} [SMul ℝ T₂] [SMul ℝ T₃]
+    {α₁ α₂ : ℝ} {lhs : (T₁ × T₂) × T₃} {f : T₄ → (T₁ × T₂) × T₃} {x₁ x₂ : T₄} {rhs : (T₁ × T₂) × T₃}
+    (h : lhs = (((f x₁).1.1, α₁ • (f x₁).1.2), α₁ • (f x₁).2))
+    (hα : α₁ = α₂) (hx : x₁ = x₂) (hf : f x₂ = rhs) :
+    lhs = ((rhs.1.1, α₂ • rhs.1.2), α₂ • rhs.2) := by
+  subst hα; subst hx; subst hf; exact h
+
+private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
+    HEq (s • v) (s • matchingAngularSpace h v) := by
+  cases h; rfl
+
+private lemma split_change_smul {d₁ d₂ : ℕ}
+    (change : NativeMarkSource 96 (d₁ + 1) ≃ₗᵢ[ℝ] NativeMarkSource 96 d₂)
+    {r₁ r₂ : ℝ} (hr : r₁ = r₂) (v : NativeMarkSource 96 d₂) :
+    nativeRadialSourceSplit d₁ (change.symm (r₁ • v)) =
+      (r₂ • (nativeRadialSourceSplit d₁ (change.symm v)).1,
+       r₂ * (nativeRadialSourceSplit d₁ (change.symm v)).2) := by
+  subst hr
+  rw [LinearIsometryEquiv.map_smul, map_smul]
+  rfl
+
+private lemma markHessianForm_smul_im {n : ℕ} (α : ℝ) (H : Matrix (Fin n) (Fin n) ℂ) :
+    α • markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM =
+      markHessianForm (α • H) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM := by
+  ext u v
+  simp [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, map_smul, Finset.mul_sum,
+    smul_eq_mul, mul_left_comm, mul_assoc, mul_comm]
+
+private lemma gram_congr_pair {n : ℕ}
+    {H₁ H₂ : Matrix (Fin n) (Fin n) ℂ}
+    {P₁ P₂ : Matrix (Fin n) (Fin 2) ℂ × Matrix (Fin n) (Fin 2) ℂ}
+    (hH : H₁ = H₂) (hP : P₁ = P₂) :
+    twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H₁) P₁.1) =
+      twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight H₂) P₂.1) := by
+  subst hH; subst hP; rfl
+
+private lemma gramCross_eq_of_gram_eq {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ}
+    (h : twoColumnGram U₁ = twoColumnGram U₂) : gramCross U₁ = gramCross U₂ := by
+  simp only [gramCross, h]
+
+private lemma gramDet_eq_of_gram_eq {n : ℕ} {U₁ U₂ : Matrix (Fin n) (Fin 2) ℂ}
+    (h : twoColumnGram U₁ = twoColumnGram U₂) : gramDet U₁ = gramDet U₂ := by
+  simp only [gramDet, h]
+
+private lemma ground_lhs_congr {n : ℕ} {V_H V_g : Type*} [NormedAddCommGroup V_g]
+    (massFn : V_H → ℝ)
+    {s₁ s₂ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n)}
+    {ξ₁ ξ₂ : StrongDual ℝ (E n)}
+    {H₁ H₂ : V_H} {v0₁ v0₂ v1₁ v1₂ : V_g}
+    (hs : s₁ = s₂) (hξ : ξ₁ = ξ₂) (hH : H₁ = H₂) (hv0 : v0₁ = v0₂) (hv1 : v1₁ = v1₂) :
+    (massFn H₁ * (1 / 2 : ℝ) * (‖v0₁‖ ^ 2 + ‖v1₁‖ ^ 2)) • mixedStressCovector s₁ ξ₁ ξ₁ =
+      (massFn H₂ * (1 / 2 : ℝ) * (‖v0₂‖ ^ 2 + ‖v1₂‖ ^ 2)) • mixedStressCovector s₂ ξ₂ ξ₂ := by
+  subst hs; subst hξ; subst hH; subst hv0; subst hv1; rfl
+
+private lemma rawGroundColumn_one_smul {n h : ℕ}
+    (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
+    (met : StressCoordinateModel n ≃L[ℝ] StrongDual ℝ (StressCoordinateModel n))
+    (F_fr : E h →L[ℝ] E (criticalDim n)) (C : StressCoordinateModel n →L[ℝ] E h)
+    (ξ : StrongDual ℝ (E n)) (r : Fin 2 → StrongDual ℝ (E n)) (H : Matrix (Fin n) (Fin n) ℂ) :
+    (nativeGaussianMass (markHessianForm H (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM) * (1 / 2 : ℝ) *
+      (‖jointPhysicalGround j₀ met C F_fr ξ (r 0)‖ ^ 2 + ‖jointPhysicalGround j₀ met C F_fr ξ (r 1)‖ ^ 2)) •
+      mixedStressCovector j₀ ξ ξ =
+    rawGroundColumn j₀ met F_fr C ((1 : ℝ) • ξ) r ((1 : ℝ) • H) := by
+  simp only [one_smul, rawGroundColumn, jointPhysicalGround]
+
+private def castMarkSourceLIE {a b : ℕ} (hEq : a = b) :
+    NativeMarkSource 96 a ≃ₗᵢ[ℝ] NativeMarkSource 96 b :=
+  hEq ▸ LinearIsometryEquiv.refl ℝ (NativeMarkSource 96 a)
+
 private lemma castCLM_eq_castMarkSource' {a b : ℕ} (hEq : a = b) (v : NativeMarkSource 96 a) :
-    ((LinearIsometryEquiv.ofEq _ _ (by rw [hEq])).toContinuousLinearEquiv.toContinuousLinearMap) v =
+    ((castMarkSourceLIE hEq).toContinuousLinearEquiv.toContinuousLinearMap) v =
       castMarkSource hEq v := by
   cases hEq; rfl
 
@@ -132,20 +216,20 @@ theorem room_sheet_trace_cell_data
     (cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart (registeredStressCoordinateMetric n)
       (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r)
     (hr : 0 < r) {δhalf : δ₁ ≤ r / 2}
     (bank : (twoPartitionHalfRadius cbk hr).Anchors δ₁ δpos δhalf)
     {i : L} {site : MixedPhysicalSite Reg L n M} {xm : M} {a : ℝ}
     (R : OriginalSpatialSiteRoom (h := criticalDim n - n) site i j₀ (registeredStressCoordinateMetric n)
-      (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialLaws (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => (volume : Measure (NativeMarkSource 96 k))))
-      (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+      (nativeRadialBodies (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
           (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
           (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)) a xm)
     (trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true)
@@ -178,7 +262,8 @@ theorem room_sheet_trace_cell_data
         0 < R.packet.samplingRadius ∧ R.packet.samplingRadius ≤ r / 2 ∧
         ‖L_s‖ ≤ R.packet.samplingRadius * M_ang ∧ ‖L_α‖ ≤ R.packet.samplingRadius * M_ang ∧
         (∀ x ∈ R.packet.window, dist (stem, (R.normal.row x, fderiv ℝ R.normal.row x)) (nominal z_anc.val) ≤ r / 2) ∧
-        (∀ p : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))), e_ang p ∈ radialMomentBody arity →
+        (∀ p : EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity))),
+          ∀ (hp : e_ang p ∈ radialMomentBody arity),
           ∃ t_c ∈ nativeSamplingUnitBall cell.d,
             L_s p = R.packet.samplingRadius • t_c ∧
             α₀ + L_α p ∈ Icc (1 : ℝ) (1 + R.packet.samplingRadius) ∧
@@ -191,12 +276,12 @@ theorem room_sheet_trace_cell_data
               let pair := nativePhysicalPair j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x) ξ (cell.right pt) (cell.left pt)
               let U := sqrtWeightedColumns (phaseImaginaryWeight H) pair.1
               let θ_u : nativeRadialBodies
-                  (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+                  (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                       (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
                       (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
                   (R.packet.sheet j_r) (R.packet.arity j_r) :=
                 ⟨castMarkSource hj ((e_ang p) j_r),
-                  castMarkSource_mem_nativeRadialBodies' hj (‹e_ang p ∈ radialMomentBody arity› j_r (mem_univ j_r))⟩
+                  castMarkSource_mem_nativeRadialBodies' hj (hp j_r (mem_univ j_r))⟩
               let field := R.packet.original j_r
               let p_r := (x, field.offset x + R.packet.samplingRadius • θ_u.val)
               let pair_r := nativePhysicalPair R.normal.stress (R.normal.metric x) R.packet.basis
@@ -208,7 +293,7 @@ theorem room_sheet_trace_cell_data
               ξ = field.frequency p_r) ∧
         (∀ x ∈ R.packet.window,
           ∀ θ₁ : nativeRadialBodies
-              (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+              (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
                   (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
                   (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
               (R.packet.sheet j_r) (R.packet.arity j_r),
@@ -218,38 +303,42 @@ theorem room_sheet_trace_cell_data
               R.normal.primaryIntegrand x (R.packet.mark j_r x θ₁) =
                 rawGroundColumn j₀ met (R.normal.frame x) (R.normal.row x)
                   ((1 : ℝ) • src.chart (1, cell.angle pt₁)) (cell.right pt₁) ((1 : ℝ) • cell.hessian pt₁)) := by
-  classical
-  intro Out met eb Stem Raw e_ang hj
-  let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
-  let book := twoPartitionHalfRadius cbk hr
   obtain ⟨y, N, P_old, hx, stamp, kernel, frames, menu, receipt, labels, _, hnormal, hReadings,
     hwindow, _, _, hfields⟩ := trace
   subst hnormal
-  let j_p : Fin P_old.count := labels.symm j_r
-  have hj_eq : labels j_p = j_r := labels.apply_symm_apply j_r
-  subst hj_eq
-  obtain ⟨change, hch_mem, hch_eq⟩ := hReadings j_p
-  obtain ⟨_, _, _, hratio_whole, _⟩ := hfields j_p
+  revert j_r
+  refine forall_of_equiv_apply labels fun j_p => ?_
+  intro Out met eb Stem Raw e_ang hj
+  let Ang := EuclideanSpace ℝ (Fin (Module.finrank ℝ (radialMomentAmbient arity)))
+  let book := twoPartitionHalfRadius cbk hr
+  let change := (hReadings j_p).choose
+  have hch_mem := (hReadings j_p).choose_spec.1
+  have hch_eq := (hReadings j_p).choose_spec.2
+  have hratio_whole := (hfields j_p).choose_spec.2.2.1
   have hBasisP : P_old.basis = eb := menu.basis_eq
   have hBasisR : R.packet.basis = eb := hratio_whole.2.1.trans hBasisP
   have hRadEq : R.packet.samplingRadius = P_old.samplingRadius := R.sample_eq.trans menu.radius.symm
   have hRadPos : 0 < R.packet.samplingRadius := by rw [hRadEq]; exact P_old.radius_pos
   have hRadLe : R.packet.samplingRadius ≤ r / 2 := by rw [hRadEq, menu.radius]; exact menu.scale_le
+  let paid := Classical.choice receipt.1
   have hreg_win := receipt.2.1
+  let observer := (hreg_win j_p).choose
+  have member := (hreg_win j_p).choose_spec.choose
+  have hclose := (hreg_win j_p).choose_spec.choose_spec
   let l_lab : bank.Label i true := (menu.index j_p).val
   let fz : book.Address i true := bank.frozen l_lab
-  obtain ⟨observer, member, hclose⟩ := hreg_win j_p
   let live : book.Address i true := bank.matched l_lab observer member
   let T := cbk.template i true fz.room
   let cell := T.cell fz.center
   let src := T.source fz.center.val
   let stem : Stem := (fz.mark, fz.action)
+  have hScalePaid := (hRadEq.symm.trans_le hRadLe).trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1)
   let castCLM : NativeMarkSource 96 (arity (labels j_p) + 1) →L[ℝ] NativeMarkSource 96 (R.packet.arity (labels j_p)) :=
-    (LinearIsometryEquiv.ofEq _ _ (by rw [hj])).toContinuousLinearEquiv.toContinuousLinearMap
+    (castMarkSourceLIE hj).toContinuousLinearEquiv.toContinuousLinearMap
   have hCastEq (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : castCLM v = castMarkSource hj v :=
     castCLM_eq_castMarkSource' hj v
   have hCastNorm (v : NativeMarkSource 96 (arity (labels j_p) + 1)) : ‖castCLM v‖ = ‖v‖ :=
-    (LinearIsometryEquiv.ofEq _ _ (by rw [hj])).norm_map v
+    (castMarkSourceLIE hj).norm_map v
   let splitFst : NativeMarkSource 96 (P_old.arity j_p + 1) →L[ℝ] NativeMarkSource 96 (P_old.arity j_p) :=
     (ContinuousLinearMap.fst ℝ _ _).comp (nativeRadialSourceSplit (P_old.arity j_p)).toContinuousLinearEquiv.toContinuousLinearMap
   let splitSnd : NativeMarkSource 96 (P_old.arity j_p + 1) →L[ℝ] ℝ :=
@@ -271,29 +360,25 @@ theorem room_sheet_trace_cell_data
   let α₀ : ℝ := 1 + R.packet.samplingRadius / 2
   let L_α : Ang →L[ℝ] ℝ := R.packet.samplingRadius • (splitSnd.comp pullJ)
   have hLsNorm : ‖L_s‖ ≤ R.packet.samplingRadius * M_ang := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun p => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hRadPos.le ((norm_nonneg _).trans hMang)) fun p => ?_
     change ‖R.packet.samplingRadius • menu.sourceAngle bank hx stamp kernel frames j_p
       (nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).1‖ ≤ _
     rw [norm_smul, Real.norm_of_nonneg hRadPos.le, LinearIsometryEquiv.norm_map]
     exact (mul_le_mul_of_nonneg_left ((norm_nativeRadialSourceSplit_fst_le _ _).trans (hPullNorm p)) hRadPos.le).trans_eq
       (mul_assoc _ _ _).symm
   have hLαNorm : ‖L_α‖ ≤ R.packet.samplingRadius * M_ang := by
-    refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun p => ?_
+    refine ContinuousLinearMap.opNorm_le_bound _ (mul_nonneg hRadPos.le ((norm_nonneg _).trans hMang)) fun p => ?_
     change ‖R.packet.samplingRadius * (nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤ _
     rw [norm_mul, Real.norm_of_nonneg hRadPos.le]
-    have hSndLe : ‖(nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤ ‖pullJ p‖ := by
-      have h1 : ‖(nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤
-          ‖nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)‖ := norm_snd_le _
-      have hEq : ‖nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)‖ = ‖pullJ p‖ :=
-        LinearIsometryEquiv.norm_map _ _
-      exact h1.trans_eq hEq
+    have hSndLe : ‖(nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2‖ ≤ ‖pullJ p‖ :=
+      (norm_le_pi_norm (pullJ p).2 0).trans (le_max_right ‖(pullJ p).1‖ ‖(pullJ p).2‖)
     exact (mul_le_mul_of_nonneg_left (hSndLe.trans (hPullNorm p)) hRadPos.le).trans_eq (mul_assoc _ _ _).symm
   refine ⟨fz.room, fz.center, observer, live.selected, stem, L_s, α₀, L_α, hRadPos, hRadLe, hLsNorm, hLαNorm,
     fun x hxWin => (hclose x (hwindow ▸ hxWin)).le, ?_, ?_⟩
   · -- Part 1: On `e_ang p ∈ radialMomentBody arity`, `L_s p`, `α₀ + L_α p`, and `twoColumnGram U = twoColumnGram U_r`
     intro p hpMem
     let θ_u : nativeRadialBodies
-        (fun (_ : nominalUnitChartCore basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
+        (fun (_ : nominalUnitChartCore (f := f) basis₀ inv raw z m ρ sf θ d ds ε δ C code weight
             (fun _ _ => 1) B parameter (fun a x => (fields.2.1 a x).2) (chart i) j₀ g
             (originalCutoffBody atlas chart i)) k => nativeSamplingUnitBall k)
         (R.packet.sheet (labels j_p)) (R.packet.arity (labels j_p)) :=
@@ -316,8 +401,10 @@ theorem room_sheet_trace_cell_data
         (nativeRadialSourceSplit (P_old.arity j_p) (pullJ p)).2 = _
       rw [hPullEq]; ring
     have hαMem : α₀ + L_α p ∈ Icc (1 : ℝ) (1 + R.packet.samplingRadius) := by
-      rw [hαEq]; have hlo := hch.2.1; have hhi := hch.2.2
-      constructor <;> nlinarith [hRadPos]
+      rw [hαEq]
+      have hlo : -(1 / 2 : ℝ) ≤ plane_u.2 := hch.2.1
+      have hhi : plane_u.2 ≤ 1 / 2 := hch.2.2
+      constructor <;> nlinarith only [hRadPos, hlo, hhi]
     refine ⟨t_c, htcMem, hLsEq, hαMem, fun x hxWin => ?_⟩
     have hαPos : 0 < α₀ + L_α p := zero_lt_one.trans_le hαMem.1
     have hmet_x : R.normal.metric x = met := congrFun R.metric_eq x
@@ -326,23 +413,25 @@ theorem room_sheet_trace_cell_data
     let α := α₀ + L_α p
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ_u.val)) =
-        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, map_smul, map_smul]; rfl
+        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) :=
+      split_change_smul change hRadEq θ_u.val
     have hα_old : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ_u.val))).2 = α := by
       rw [hshift_eq, ← hRadEq]; dsimp only [α]; rw [hαEq]; ring
-    have hpair_ch := (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).2
-    rw [hshift_eq, hα_old] at hpair_ch
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (L_s p) := by
       rw [hLsEq, hRadEq]
-      have hsm : P_old.samplingRadius • t_c =
-          castMarkSource (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
-        dsimp only [t_c, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        cases menu.arity_eq j_p; rfl
-      rw [hsm]; exact castMarkSource_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+      exact matchingAngularSpace_smul_heq (menu.arity_eq j_p) P_old.samplingRadius plane_u.1
     have hold_eq : (P_old.original j_p).physicalPairAtShift x (P_old.samplingRadius • plane_u.1) =
         fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.pair_eq j_p x hmet_x) hshift_heq
+    have hpair_all : (R.packet.original (labels j_p)).physicalPairAtShift x (R.packet.samplingRadius • θ_u.val) =
+        (((fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p)).1.1,
+          α • (fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p)).1.2),
+         α • (fz.physicalPairAtShift (registry := book) (N := R.normal) x (L_s p)).2) :=
+      physicalPair_eq_of_formula
+        (f := fun v => (P_old.original j_p).physicalPairAtShift x v)
+        (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).2
+        hα_old (congrArg Prod.fst hshift_eq) hold_eq
     let cellPair := nativePhysicalPair j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
       (src.chart (1, cell.angle pt)) (cell.right pt) (cell.left pt)
     have hCellScale := nativePhysicalPair_smul_freq j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
@@ -352,19 +441,14 @@ theorem room_sheet_trace_cell_data
       ((R.packet.original (labels j_p)).inside x hxWin θ_u)
     have hH_r : (R.packet.original (labels j_p)).angular.hessian (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) =
         α • cell.hessian pt :=
-      (congrArg Prod.snd hpair_ch).trans (congrArg (α • ·) (congrArg Prod.snd hold_eq))
+      congrArg Prod.snd hpair_all
     have hPairR_eq : nativePhysicalPair R.normal.stress (R.normal.metric x) R.packet.basis
         (R.normal.row x) (fderiv ℝ R.normal.row x)
         ((R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
         ((R.packet.original (labels j_p)).angular.right (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
         ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val)) =
-        (cellPair.1, α • cellPair.2) := by
-      have h1 : ((R.packet.original (labels j_p)).physicalPairAtShift x (R.packet.samplingRadius • θ_u.val)).1 =
-          (cellPair.1, α • cellPair.2) := by
-        have ha := congrArg Prod.fst hpair_ch
-        have hb := congrArg Prod.fst hold_eq
-        exact ha.trans (by rw [hb]; rfl)
-      exact h1
+        (cellPair.1, α • cellPair.2) :=
+      congrArg Prod.fst hpair_all
     have hGramEq : twoColumnGram (sqrtWeightedColumns (phaseImaginaryWeight (α • cell.hessian pt))
         (nativePhysicalPair j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
           (α • src.chart (1, cell.angle pt)) (cell.right pt) (cell.left pt)).1) =
@@ -374,62 +458,64 @@ theorem room_sheet_trace_cell_data
             (R.normal.row x) (fderiv ℝ R.normal.row x)
             ((R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
             ((R.packet.original (labels j_p)).angular.right (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))
-            ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) := by
-      rw [hH_r, hCellScale, hPairR_eq]
-    have hGauss_ch := (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).1
-    rw [hshift_eq, hα_old] at hGauss_ch
+            ((R.packet.original (labels j_p)).angular.left (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val))).1) :=
+      gram_congr_pair hH_r.symm (hCellScale.trans hPairR_eq.symm)
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
+    have hGauss_all : (R.packet.original (labels j_p)).gaussianParameters x (R.packet.samplingRadius • θ_u.val) =
+        radialGaussianParameters n α (fz.gaussianRaw book (L_s p, frozen_mean_host R.normal stem x)) :=
+      radial_eq_of_formula (rgp := radialGaussianParameters n)
+        (f := fun v => (P_old.original j_p).gaussianParameters x v)
+        (hch_eq x (R.packet.samplingRadius • θ_u.val) (hα_old.symm ▸ hαPos)).1
+        hα_old (congrArg Prod.fst hshift_eq) hGauss_old
     have hFreqEq_r : α • src.chart (1, cell.angle pt) =
         (R.packet.original (labels j_p)).frequency (x, (R.packet.original (labels j_p)).offset x + R.packet.samplingRadius • θ_u.val) :=
-      (congrArg Prod.fst (hGauss_ch.trans (congrArg (radialGaussianParameters n α) hGauss_old))).symm
-    refine ⟨hGramEq, ?_, ?_, hFreqEq_r⟩
-    · unfold gramCross; rw [hGramEq]
-    · unfold gramDet; rw [hGramEq]
+      (congrArg Prod.fst hGauss_all).symm
+    exact ⟨hGramEq, gramCross_eq_of_gram_eq hGramEq, gramDet_eq_of_gram_eq hGramEq, hFreqEq_r⟩
   · -- Part 2: Exact ground-column identity at `α = 1` for every full-sheet `θ₁`!
     intro x hxWin θ₁
     have hch := hch_mem θ₁
     let plane_u := nativeRadialSourceSplit (P_old.arity j_p) (change.symm θ₁.val)
-    let t₁ := menu.sourceAngle bank hx stamp kernel frames j_p plane_u.1
+    let t₁ : NativeMarkSource 96 cell.d := menu.sourceAngle bank hx stamp kernel frames j_p plane_u.1
     have ht1Mem : t₁ ∈ nativeSamplingUnitBall cell.d :=
       menu.sourceAngle_maps bank hx stamp kernel frames j_p hch.1
     refine ⟨t₁, ht1Mem, ?_⟩
     have hmet_x : R.normal.metric x = met := congrFun R.metric_eq x
     let α₁ : ℝ := 1 + P_old.samplingRadius * (plane_u.2 + 1 / 2)
     have hα1Pos : 0 < α₁ := by
-      have hlo := hch.2.1; dsimp only [α₁]; nlinarith [P_old.radius_pos]
+      have hlo : -(1 / 2 : ℝ) ≤ plane_u.2 := hch.2.1
+      dsimp only [α₁]; nlinarith only [P_old.radius_pos, hlo]
     have hshift_eq : nativeRadialSourceSplit (P_old.arity j_p)
         (change.symm (R.packet.samplingRadius • θ₁.val)) =
-        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) := by
-      rw [hRadEq, map_smul, map_smul]; rfl
+        (P_old.samplingRadius • plane_u.1, P_old.samplingRadius * plane_u.2) :=
+      split_change_smul change hRadEq θ₁.val
     have hα1_eq : 1 + P_old.samplingRadius / 2 +
         (nativeRadialSourceSplit (P_old.arity j_p) (change.symm (R.packet.samplingRadius • θ₁.val))).2 = α₁ := by
       rw [hshift_eq]; dsimp only [α₁]; ring
-    have hGauss_ch := (hch_eq x (R.packet.samplingRadius • θ₁.val) (hα1_eq.symm ▸ hα1Pos)).1
-    rw [hshift_eq, hα1_eq] at hGauss_ch
     have hshift_heq : HEq (P_old.samplingRadius • plane_u.1) (R.packet.samplingRadius • t₁) := by
       rw [hRadEq]
-      have hsm : P_old.samplingRadius • t₁ =
-          castMarkSource (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1) := by
-        dsimp only [t₁, OriginalTerminalTemplates.Anchors.HaarMenu.sourceAngle]
-        cases menu.arity_eq j_p; rfl
-      rw [hsm]; exact castMarkSource_heq (menu.arity_eq j_p) (P_old.samplingRadius • plane_u.1)
+      exact matchingAngularSpace_smul_heq (menu.arity_eq j_p) P_old.samplingRadius plane_u.1
     have hGauss_old : (P_old.original j_p).gaussianParameters x (P_old.samplingRadius • plane_u.1) =
         fz.gaussianRaw book (R.packet.samplingRadius • t₁, frozen_mean_host R.normal stem x) :=
       heq_apply_eq'' (menu.arity_eq j_p) (menu.gaussian_eq j_p x hmet_x) hshift_heq
-    have hGauss_all := hGauss_ch.trans (congrArg (radialGaussianParameters n α₁) hGauss_old)
+    have hGauss_all : (R.packet.original (labels j_p)).gaussianParameters x (R.packet.samplingRadius • θ₁.val) =
+        radialGaussianParameters n α₁ (fz.gaussianRaw book (R.packet.samplingRadius • t₁, frozen_mean_host R.normal stem x)) :=
+      radial_eq_of_formula (rgp := radialGaussianParameters n)
+        (f := fun v => (P_old.original j_p).gaussianParameters x v)
+        (hch_eq x (R.packet.samplingRadius • θ₁.val) (hα1_eq.symm ▸ hα1Pos)).1
+        hα1_eq (congrArg Prod.fst hshift_eq) hGauss_old
     let wx : Raw := (stem, (R.normal.row x, fderiv ℝ R.normal.row x))
     let pt₁ := (wx, cell.sectionPoint wx + R.packet.samplingRadius • t₁)
     have hPhysPt : NativePhysicalSampleAt j₀ met eb (R.normal.row x) (fderiv ℝ R.normal.row x)
         (src.chart (1, cell.angle pt₁)) (cell.right pt₁) (cell.left pt₁) (cell.hessian pt₁) := by
-      obtain ⟨paid⟩ := receipt.1
       have hinto : x ∈ Metric.ball y (paid.radius j_p) := mem_iInter.mp (paid.window_eq ▸ (hwindow ▸ hxWin)).2 j_p
-      obtain ⟨_, _, _, _, _, _, _, _, _, _, _, hph, _, hfib⟩ := (paid.box j_p).2.2 x hinto |>.1
+      have hBox1 := ((paid.box j_p).2.2 x hinto).1
+      have hph := hBox1.2.2.2.2.2.2.2.2.2.2.2.1
+      have hfib := hBox1.2.2.2.2.2.2.2.2.2.2.2.2.2
       have hpt_g : pt₁ ∈ cell.guard := by
         dsimp only [pt₁]; rw [hRadEq]
-        exact (hfib P_old.samplingRadius P_old.radius_pos
-          (by rw [menu.radius]; exact menu.scale_le.trans ((half_le_self hr.le).trans (T.paid fz.center).2.2.1))).1 ht1Mem
+        exact (hfib P_old.samplingRadius P_old.radius_pos hScalePaid).1 ht1Mem
       exact (hph pt₁ hpt_g).1
     have hReal := (R.packet.original (labels j_p)).realizes x hxWin θ₁
     rw [hReal, R.normal.complexColumnMark_value]
@@ -437,10 +523,7 @@ theorem room_sheet_trace_cell_data
     have hImEq := congrArg (fun q => q.2.1) hGauss_all
     have hGv0Eq := congrArg (fun q => q.2.2.2.1) hGauss_all
     have hGv1Eq := congrArg (fun q => q.2.2.2.2) hGauss_all
-    have hImSmul : α₁ • markHessianForm (cell.hessian pt₁) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM =
-        markHessianForm (α₁ • cell.hessian pt₁) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM := by
-      ext u v; simp [markHessianForm, materialPhaseBilinear, Matrix.smul_apply, map_smul, Finset.mul_sum,
-        smul_eq_mul, mul_left_comm, mul_assoc, mul_comm]
+    have hImSmul := markHessianForm_smul_im α₁ (cell.hessian pt₁)
     have hStressEq : R.normal.stress = j₀ := R.tensor_eq
     have hLHS :
         ((R.packet.original (labels j_p)).angular.gaussianMass
@@ -456,15 +539,15 @@ theorem room_sheet_trace_cell_data
             (‖radialGroundGain n α₁ • jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 0)‖ ^ 2 +
              ‖radialGroundGain n α₁ • jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 1)‖ ^ 2)) •
           mixedStressCovector j₀ (α₁ • src.chart (1, cell.angle pt₁)) (α₁ • src.chart (1, cell.angle pt₁)) := by
-      change (nativeGaussianMass _ * (1 / 2 : ℝ) *
-        (‖(R.packet.original (labels j_p)).angular.realGround 0 _‖ ^ 2 +
-         ‖(R.packet.original (labels j_p)).angular.realGround 1 _‖ ^ 2)) •
-        mixedStressCovector R.normal.stress _ _ = _
-      rw [hStressEq, hFreqEq, hImEq, hGv0Eq, hGv1Eq, hImSmul]
-      rfl
-    rw [hLHS, rawGroundColumn_radial_invariance j₀ (cell.hessian pt₁) hPhysPt.2.2.1 hPhysPt.2.2.2.2.1
-      (src.chart (1, cell.angle pt₁)) _ _ hα1Pos]
-    simp only [one_smul, rawGroundColumn, jointPhysicalGround]
+      exact ground_lhs_congr nativeGaussianMass hStressEq hFreqEq (hImEq.trans hImSmul) hGv0Eq hGv1Eq
+    exact hLHS.trans
+      ((rawGroundColumn_radial_invariance j₀ (cell.hessian pt₁) hPhysPt.2.2.1 hPhysPt.2.2.2.2.1
+        (src.chart (1, cell.angle pt₁))
+        (jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 0))
+        (jointPhysicalGround j₀ met (R.normal.row x) (R.normal.frame x) (src.chart (1, cell.angle pt₁)) (cell.right pt₁ 1))
+        hα1Pos).trans
+        (rawGroundColumn_one_smul j₀ met (R.normal.frame x) (R.normal.row x)
+          (src.chart (1, cell.angle pt₁)) (cell.right pt₁) (cell.hessian pt₁)))
 
 
 end TraceCellUnpackAndRaw
