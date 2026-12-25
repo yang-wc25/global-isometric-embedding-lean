@@ -319,6 +319,9 @@ private lemma build_cell_room_and_conditioning_pack
     hfloor_bd him_bd hre_bd hfreq_bd hright_bd hleft_bd hgram_bd hcomp_bd
 
 
+set_option diagnostics true in
+set_option diagnostics.threshold 200 in
+set_option maxHeartbeats 1200000 in
 private theorem slotConditioning_of_halfRadius_book
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -479,6 +482,7 @@ private theorem slotConditioning_of_halfRadius_book
   let fz : book.Address i true := bank.frozen l
   obtain ⟨observer, member, hclose⟩ := hreg_win j_p
   let live : book.Address i true := bank.matched l observer member
+  trace "SCT_STEP_1_after_live"
   have hbox := paid.box j_p
   have hinto : P_old.window ⊆ Metric.ball y (paid.radius j_p) := by
     intro z hz; exact mem_iInter.mp (paid.window_eq ▸ hz).2 j_p
@@ -498,6 +502,7 @@ private theorem slotConditioning_of_halfRadius_book
   have hdom := hbox.2.1
   have hprice := hbox.2.2
   have hyc : y ∈ Metric.ball y (paid.radius j_p) := Metric.mem_ball_self hrad
+  trace "SCT_STEP_2_before_Gang"
   let G_ang := frozen_purchased_angular_field (N := R.normal) (hy := hdom hyc)
     (metric := met) (basis := eb) (source := src) (cell := cell) (stem := stem)
     (opened := op_g) (smooth := sm_g) (works := (hprice y hyc).1)
@@ -511,11 +516,13 @@ private theorem slotConditioning_of_halfRadius_book
     intro z hz t
     have hfiber := (hprice z (hinto hz)).1.2.2.2.2.2.2.2.2.2.2.2.2.2
     exact ⟨hdom (hinto hz), (hfiber P_old.samplingRadius P_old.radius_pos hscale_paid).1 t.property⟩
+  trace "SCT_STEP_3_before_hpaid_at"
   have hpaid_at := fz.haar_gaussian_field_with_pair_at_scale (registry := book) (N := R.normal)
     (registeredStressCoordinateMetric_positive n) R.tensor_eq
     (fun _ k => nativeMark_volume_haar k) (fun _ d => nativeSamplingUnitBall_compact d)
     (fun _ d => nativeSamplingUnitBall_pos d volume)
     y (paid.direction j_p) (paid.radius j_p) hbox P_old.samplingRadius P_old.radius_pos hscale_le
+  trace "SCT_STEP_4_before_hrealizes"
   let mark_cell : E n → bodies fz.haarSheet cell.d → MeanAngularMark n :=
     fz.haarMarkAtScale (registry := book) (N := R.normal) P_old.samplingRadius
   let freqFn : E n × NativeMarkSource 96 cell.d → StrongDual ℝ (E n) :=
@@ -530,6 +537,7 @@ private theorem slotConditioning_of_halfRadius_book
       (src.chart (1, cell.angle pt)) (cell.right pt 0) (cell.right pt 1)
       (nativeGaussianMass (markHessianForm (cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))
       rfl
+  trace "SCT_STEP_5_before_hratio"
   -- Transport `key_ang` to `t_cell : bodies fz.haarSheet cell.d` via `menu.sourceAngle`
   let t_cell : bodies fz.haarSheet cell.d :=
     ⟨(menu.sourceAngle bank hx stamp kernel frames j_p key_ang.val : NativeMarkSource 96 cell.d),
@@ -563,6 +571,7 @@ private theorem slotConditioning_of_halfRadius_book
     have h2 : R.packet.fieldRatio (labels j_p) c θ_r = P_old.fieldRatio j_p c key_ang :=
       hratio_whole.1 c hcP θ_r
     exact h1.trans (hratio_old_fz.symm.trans h2.symm)
+  trace "SCT_STEP_6_before_hfreq_old"
   -- 2. Frequency equality with `R.packet.original j_r`
   have hfreq_old : (P_old.original j_p).frequency
         (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) = ξ_nom := by
@@ -573,14 +582,17 @@ private theorem slotConditioning_of_halfRadius_book
       (R.packet.original (labels j_p)).frequency
         (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) :=
     (congrArg (α • ·) hfreq_old.symm).trans (hratio_whole.2.2 c hcP θ_r).symm
+  trace "SCT_STEP_7_before_hA"
   -- 3. Apply Stage-A & Stage-B/C half-radius conditioning bounds at `(fz.room, fz.center)`
   have hdist_c : dist (jet c) ((live.mark, live.action), live.nominalJetPair book) ≤ r_half :=
     (hclose c hcP).le
   have hA := hStageA fz.room fz.center observer live.selected (jet c) hdist_c
     P_old.samplingRadius hscale_half t_cell.val t_cell.property α hα_half
+  trace "SCT_STEP_8_before_hB"
   have hRinv := fullMetricRowJetPrice_rightInverse hinv
   have hB := hStageB fz.room fz.center observer live.selected (jet c) hdist_c hRinv
     P_old.samplingRadius hscale_half t_cell.val t_cell.property α hα_half
+  trace "SCT_STEP_9_before_build"
   have hcorank₀ : Module.finrank ℝ (mixedStressPencil R.normal.stress (R.normal.row c)
       (freqFn (c, offset c + P_old.samplingRadius • t_cell.val))).ker = 2 :=
     pencil_ker_finrank_of_stress_eq R.tensor_eq (R.normal.row c) ξ_nom
