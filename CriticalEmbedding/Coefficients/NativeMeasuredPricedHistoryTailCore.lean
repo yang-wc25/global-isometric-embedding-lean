@@ -142,6 +142,10 @@ variable (J : ℕ) (charge fund cap τ : ℝ)
 private local instance normalComplete (x : M) : CompleteSpace (normalSpace (I := 𝓘(ℝ, CriticalEmbedding.E n)) f x) :=
   FiniteDimensional.complete ℝ _
 
+private local instance pricedTailNativeMarkHaar (k : ℕ) :
+    (volume : Measure (NativeMarkSource 96 k)).IsAddHaarMeasure :=
+  nativeMark_volume_haar k
+
 variable {qFrame : ℕ} (names : Fin qFrame ≃ Fin «D».beforePulse ⊕ (Unit ⊕ Fin ((2 * n - 1) - n)))
   (rooms : FundedPolarChartCover atlas U (referencePolarPatch f))
   (seeds : OriginalPolarSeeds «D» raw z m ρ θ ds χ ε strength weight weak fields u height s h₇
@@ -825,18 +829,20 @@ theorem PreferredMeasuredGaussianProgram.signed_material_installation
       MaterialPairRegular z (f:=f) orderₚ radius₁ B' p ∧
       OriginalSignedComplexCharts basis₀ «D» raw z m ρ sf θ d ds δ C code ε orderₚ radius₁ B' imm p ∧
       ∃ radius>(0:ℝ),∃ tolerance:ℝ,∃ hTol:0<tolerance,tolerance≤radius ∧
-      ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=live)
-        (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k=>volume) (fun _ _ k=>nativeSamplingUnitBall k) radius,
+      ∃ book:OriginalTerminalTemplates (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p)
+        (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k => (volume : Measure (NativeMarkSource 96 k))) (fun _ _ k=>nativeSamplingUnitBall k) radius,
       ∃ δ₁:ℝ,∃ hδ:0<δ₁,∃ small:δ₁≤radius,∃ A:book.Anchors δ₁ hδ small,
         tolerance≤δ₁/8 ∧ A.PrepaidGaussianBounds 3 ∧
-        originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=live)
-          (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k=>volume) (fun _ _ k=>nativeSamplingUnitBall k) radius ∧
-        originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=live)
+        originalTerminalOrbitBook (names:=names) (atlas:=atlas) (g:=g) (spray:=live) (q:=p)
+          (fields:=fields) j₀ basis₀ chart met eb (fun _ _ k => (volume : Measure (NativeMarkSource 96 k))) (fun _ _ k=>nativeSamplingUnitBall k) radius ∧
+        originalNominalKernelAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=live) (q:=p)
           (fields:=fields) j₀ basis₀ chart radius tolerance ∧
-        originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=live)
+        originalFullRankAllowance (qFrame:=qFrame) (atlas:=atlas) (g:=g) (spray:=live) (q:=p)
           (fields:=fields) j₀ basis₀ chart tolerance ∧
         ∀ shapeOrder:ℕ,1≤shapeOrder →
-          A.QuarticMaterialInstallation (seed:=seed) (hh:=hh) (rawSmooth:=rawSmooth)
+          A.QuarticMaterialInstallation (q:=p)
+             (laws:=fun _ _ k => (volume : Measure (NativeMarkSource 96 k)))
+             (bodies:=fun _ _ k => nativeSamplingUnitBall k) (seed:=seed) (hh:=hh) (rawSmooth:=rawSmooth)
             (core:=core) (copies:=copies) (g₀:=g₀) (h₇:=h₇) (height:=height)
             (s:=s) (dist:=dist) (cb:=cb) (db:=db) (lim:=lim) (χ:=χ)
             href imm solve hd hflag hsite charts tolerance hTol shapeOrder := by
