@@ -17,7 +17,6 @@ Lightweight Module 3C-2 chaining all four verified components of `Neon2MainSubBa
 noncomputable section
 
 set_option autoImplicit false
-set_option cleanup.letToHave false
 set_option quotPrecheck false
 set_option linter.style.haveILetI false
 set_option maxHeartbeats 4000000
@@ -835,9 +834,13 @@ theorem elect_twoBand_subBall_rules_and_carriers
       (fun v => node₁ ⟨room₁ v, pick₁ v⟩ (slot₁ v)) src₁
       (fun v => ⟨(hSrcMatch₁ v).1, (hSrcMatch₁ v).2.1, (hSrcMatch₁ v).2.2.1⟩)
       (fun v => hLatWin₁ (room₁ v) (pick₁ v).2.val (pick₁ v).2.property) hSep₁
-  refine ⟨t₀, t₁, node₀, node₁, pack₀, pack₁, pack_def₀, pack_def₁, hPos₀, hPos₁, src₀, src₁,
-    fun i => ⟨ht₀Mem i, hGap₀ i⟩, fun j => ⟨ht₁Mem j, hGap₁ j⟩, hPack₀, hPack₁, ?_, ?_,
-    hCarrierTransfer, hKeyWit.1, hKeyWit.2⟩
+  refine Exists.intro t₀ (Exists.intro t₁ (Exists.intro node₀ (Exists.intro node₁
+    (Exists.intro pack₀ (Exists.intro pack₁ (Exists.intro pack_def₀ (Exists.intro pack_def₁
+      (Exists.intro hPos₀ (Exists.intro hPos₁ (Exists.intro src₀ (Exists.intro src₁ ?_)))))))))))
+  refine And.intro (fun i => ⟨ht₀Mem i, hGap₀ i⟩)
+    (And.intro (fun j => ⟨ht₁Mem j, hGap₁ j⟩)
+      (And.intro hPack₀ (And.intro hPack₁ (And.intro ?_ (And.intro ?_
+        (And.intro hCarrierTransfer (And.intro hKeyWit.1 hKeyWit.2)))))))
   · intro u
     have hM := hSrcMatch₀ u
     have hCl : idxClamp hPos₀ u.val = u := idxClamp_lt hPos₀ u
