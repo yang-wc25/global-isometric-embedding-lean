@@ -23,7 +23,7 @@ set_option synthInstance.maxSize 8192
 set_option profiler true
 set_option profiler.threshold 500
 
-open Set Function Filter Metric MeasureTheory Manifold IsManifold Bundle
+open Set Function Filter Metric MeasureTheory Manifold IsManifold Bundle Matrix
 open GlobalEmbedding.Paper GlobalEmbedding.Offline GlobalEmbedding.Upgrade
 open scoped BigOperators Classical ContDiff Topology NNReal ENNReal Pointwise
 
@@ -34,6 +34,7 @@ open CriticalEmbedding.Convergence.Smoothing CriticalEmbedding.Endpoint
 open CriticalEmbedding.Endpoint.GaussianPrimary CriticalEmbedding.Installation
 open CriticalEmbedding.Correction.Phase1 CriticalEmbedding.Correction.IntegerCarriers
 open CriticalEmbedding.SignedPencils.P04
+open CriticalEmbedding.NewBatch06
 open CriticalEmbedding.Coefficients CriticalEmbedding.Coefficients.FlagStarRows
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 open CriticalEmbedding.Incidence.OldRows CriticalEmbedding.Incidence.FundedInventory
@@ -88,7 +89,7 @@ private theorem mvt_dist_le_of_weightedJet1 {V : Type*} [NormedAddCommGroup V] [
     rw [pow_one, norm_iteratedFDeriv_one] at h1
     exact (le_div_iff₀ w_big.property).mpr (by simpa only [mul_comm] using h1)
   have hMvt := (convex_ball c t_room).norm_image_sub_le_of_norm_fderiv_le
-    (fun y hy => (hDiff y hy).differentiableWithinAt) hDerBd hc hz
+    hDiff hDerBd hc hz
   rw [dist_eq_norm]
   exact hMvt.trans (mul_le_mul_of_nonneg_left (le_of_lt (by simpa only [mem_ball, dist_eq_norm] using hz))
     (div_nonneg hJet.1 w_big.property.le))
@@ -268,7 +269,7 @@ theorem room_resonanceFree_subBall_and_openStrata
   let c_sub_eff : ℝ := c_sub_min / 2
   let ρ_sub : ℝ := c_sub_eff * site.amplitude ^ γ
   have hcEffPos : 0 < c_sub_eff := half_pos hcSubPos
-  have hcEffHalf : c_sub_eff ≤ 1 / 2 := by linarith only [hcSubHalf]
+  have hcEffHalf : c_sub_eff ≤ 1 / 2 := by dsimp only [c_sub_eff]; linarith only [hcSubHalf]
   have hSubExp := subBall_exponent_reserve par D_max hcEffPos hcEffHalf site.positive site.small
   have hρPos : 0 < ρ_sub := hSubExp.2.1.1
   have hρHalf : ρ_sub ≤ 1 / 2 := hSubExp.2.1.2
@@ -383,8 +384,10 @@ theorem room_resonanceFree_subBall_and_openStrata
   · have hPow := hSubExp.2.2.2.2 (Module.finrank ℝ (radialMomentAmbient arity)) hDimLe
     have hScale : (c_sub_eff ^ D_max * reserve) * site.amplitude ^ (par.β / 4) ≤
         ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity) * reserve := by
-      have h1 := mul_le_mul_of_nonneg_right hPow hresPos.le
-      linarith only [h1]
+      calc (c_sub_eff ^ D_max * reserve) * site.amplitude ^ (par.β / 4)
+          = (c_sub_eff ^ D_max * site.amplitude ^ (par.β / 4)) * reserve := by ring
+        _ ≤ ρ_sub ^ Module.finrank ℝ (radialMomentAmbient arity) * reserve :=
+            mul_le_mul_of_nonneg_right hPow hresPos.le
     exact (ENNReal.ofReal_le_ofReal hScale).trans (hUopenMeas s).2
   · have hPack := hUpull node hNode
     exact ⟨hPack.choose, fun s => congrArg Subtype.val (hPack.choose_spec s)⟩
