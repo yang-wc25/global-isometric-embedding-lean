@@ -149,6 +149,19 @@ section StageClosurePack
 
 universe uM uL
 
+/-- A slot with the same index reads the same address in either layout. -/
+private theorem stage_addr {I : Type*} [Fintype I] (c : I → ℕ) (k : ℕ)
+    (hc : ∀ i, c i = k)
+    (x : Fin (Fintype.card (Σ _ : I, Fin 1 × Fin k)))
+    (y : Fin (Fintype.card (Σ i : I, Fin 1 × Fin (c i))))
+    (h : x.val = y.val) :
+    ((Fintype.equivFin (Σ _ : I, Fin 1 × Fin k)).symm x).1 =
+      ((Fintype.equivFin (Σ i : I, Fin 1 × Fin (c i))).symm y).1 := by
+  have e : c = fun _ => k := funext hc
+  subst c
+  cases Fin.ext h
+  rfl
+
 private theorem stageKeyPair {k : ℕ} {A : Type*} {B : Type*} (hk : 0 < k)
     (o : Fin k → A) (c s : Fin k → B) (hs : ∀ u, s u = c u) (u : Fin k) :
     o (idxClamp hk u.val) = o u ∧ c (idxClamp hk u.val) = s u := by
@@ -1440,6 +1453,18 @@ theorem exists_stage_twoBand_closure_pack
       (fun j => own (room₁ j).val)
       (fun j => physicalLatticeSite (step₁ : ℝ) (pick₁ j).2.val)
       (fun j => (src₁ j).center) ctr₁
+    let I₀ := Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀))
+    let readCenter₀ : I₀ → E n := fun p =>
+      physicalLatticeSite (step₀ : ℝ)
+        ((Fintype.equivFin (E₀.chargedGridIndex R p.1 step₀)).symm p.2).2.val
+    have sameAddr₀ := stage_addr (I := I₀) (fun p => (atoms₀ p.1 p.2).count)
+      slots (fun _ => rfl)
+    let I₁ := Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))
+    let readCenter₁ : I₁ → E n := fun p =>
+      physicalLatticeSite (step₁ : ℝ)
+        ((Fintype.equivFin (E₁.chargedGridIndex R₁ p.1 step₁)).symm p.2).2.val
+    have sameAddr₁ := stage_addr (I := I₁) (fun p => (atoms₁ p.1 p.2).count)
+      slots (fun _ => rfl)
     have giveSources := giveBounds φ_L φ_R tune_L tune_R keyOwner_L keyOwner_R keyCenter_L keyCenter_R keyScale_L keyScale_R
       hTuneLEq (fun _ => rfl) (fun _ => rfl) src₀ src₁
     refine giveSources ?leftKeyMeta
@@ -1458,21 +1483,25 @@ theorem exists_stage_twoBand_closure_pack
       md₀ ?uMeanHigh ?runBandOne
       ?correction
     case leftCenter =>
-      dsimp only [atoms₀]
-      dsimp only [pick₀, room₀, index₀, lay₀] at ctr₀
-      exact ctr₀
+      intro u
+      have stepA := sameAddr₀ u u rfl
+      have stepB := congrArg readCenter₀ stepA
+      exact (ctr₀ u).trans stepB
     case leftKeyMeta =>
-      dsimp only [atoms₀]
       intro u
-      exact raw₀ u
+      have stepA := sameAddr₀ u u rfl
+      have howner := congrArg (fun p : I₀ => own p.1.val) stepA
+      exact ⟨(raw₀ u).1.trans howner, (raw₀ u).2⟩
     case rightCenter =>
-      dsimp only [atoms₁]
-      dsimp only [pick₁, room₁, index₁, lay₁] at ctr₁
-      exact ctr₁
-    case rightKeyMeta =>
-      dsimp only [atoms₁]
       intro u
-      exact raw₁ u
+      have stepA := sameAddr₁ u u rfl
+      have stepB := congrArg readCenter₁ stepA
+      exact (ctr₁ u).trans stepB
+    case rightKeyMeta =>
+      intro u
+      have stepA := sameAddr₁ u u rfl
+      have howner := congrArg (fun p : I₁ => own p.1.val) stepA
+      exact ⟨(raw₁ u).1.trans howner, (raw₁ u).2⟩
     case correction =>
       exact ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
     case runBandOne =>
