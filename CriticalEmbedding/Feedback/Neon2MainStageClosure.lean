@@ -197,6 +197,47 @@ private theorem radial_arity_le_of_trace
   rw [h3]
   exact menu.arity_le bank hx stamp kernel frame (labels.symm j)
 
+-- Keep the elected nodes and the same determinant witness.  The two interfaces
+-- describe a room by a sum eliminator and by ebRoomOf respectively.
+private theorem stage_visible_mem_congr
+    {n : ℕ} {M : Type*} {L : Type*} {K : Type*} [TopologicalSpace M] [Fintype K]
+    {charts : L → OpenPartialHomeomorph M (E n)}
+    {owner : K → L} {centers : K → E n} {W W' : K → Set (E n)}
+    {halo : ℝ} {a : K}
+    (h : a ∈ chargedVisibleClusterZone charts owner centers W halo a)
+    (hw : ∀ k, W k = W' k) :
+    a ∈ chargedVisibleClusterZone charts owner centers W' halo a := by
+  rw [← funext hw]
+  exact h
+
+private theorem stage_cluster_test_congr
+    {n : ℕ} {M : Type*} {L : Type*} {K : Type*} [TopologicalSpace M] [Fintype K] [DecidableEq K]
+    {charts : L → OpenPartialHomeomorph M (E n)}
+    {owner : K → L} {centers : K → E n} {W W' : K → Set (E n)}
+    {halo : ℝ} {sg : Fin 4 → Fin 3} {letters : Fin 4 → K}
+    (h : (some sg, letters) ∈ registeredClusterTests
+      (chargedVisibleClusterZone charts owner centers W halo))
+    (hw : ∀ k, W k = W' k) :
+    (some sg, letters) ∈ registeredClusterTests
+      (chargedVisibleClusterZone charts owner centers W' halo) := by
+  rw [← funext hw]
+  exact h
+
+private theorem stage_det_sum_congr
+    {n q : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] {K : Type*} {s : Finset K}
+    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)}
+    {β : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n))}
+    {u : Module.Basis (Fin n) ℝ (E n)}
+    {B : S →L[ℝ] E q} {e : B.ker ≃ₗᵢ[ℝ] E n}
+    {p : ℝ} {f g : K → StrongDual ℝ (E n)}
+    (h : p < |(materialGridCenterMatrix j β u B e (∑ k ∈ s, f k)).det|)
+    (hfg : ∀ k ∈ s, f k = g k) :
+    p < |(materialGridCenterMatrix j β u B e (∑ k ∈ s, g k)).det| := by
+  have hsum : (∑ k ∈ s, f k) = ∑ k ∈ s, g k := Finset.sum_congr rfl hfg
+  rw [← hsum]
+  exact h
+
 /-- **Master Single-Stage Unconditional Two-Band Closure Pack (`exists_stage_twoBand_closure_pack`)**:
 Invoked identically at `stage = 0` inside Stage B (folded into `request 0`) and at `stage = k + 1`
 inside Stage C (folded into `extraCap (k + 1)`). Produces ONE pre-state amplitude ceiling
@@ -1033,7 +1074,29 @@ theorem exists_stage_twoBand_closure_pack
             (Sum.elim (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
               (fun b => physicalLatticeSite (step₁ : ℝ) b.2.1.2.val) a))
           (Sum.elim (fun _ => false) (fun _ => true))
-        exact hElected)
+        refine hElected.elim fun node₀ h₀ => h₀.elim fun node₁ hn => ?_
+        refine ⟨node₀, node₁, hn.1, hn.2.1, ?_, ?_⟩
+        · intro a ha
+          have hself := hn.2.2.1 a (by
+            refine stage_visible_mem_congr ha ?_
+            intro k
+            cases k <;> rfl)
+          cases a <;> exact hself
+        · intro sg letters hTest
+          refine (hn.2.2.2 sg letters (by
+            refine stage_cluster_test_congr hTest ?_
+            intro k
+            cases k <;> rfl)).elim fun a ha =>
+              ha.2.elim fun hv hd => ?_
+          cases a with
+          | inl i =>
+            refine ⟨Sum.inl i, ha.1, hv, stage_det_sum_congr hd ?_⟩
+            intro k _
+            cases k <;> rfl
+          | inr i =>
+            refine ⟨Sum.inr i, ha.1, hv, stage_det_sum_congr hd ?_⟩
+            intro k _
+            cases k <;> rfl)
   case provideCarrier =>
     exact
       -- The intervening draw, packets, atoms, cover and palette definitions are
@@ -1096,7 +1159,21 @@ theorem exists_stage_twoBand_closure_pack
             (fun i => hW2Rows i.val) (fun j => hW2Rows j.val)
             hpartCarry arity₀ shape₀ arity₁ shape₁
           have hCarAtNodes := hCarReady node₀' weight₀' hpos₀' htot₀' node₁' weight₁' hpos₁' htot₁'
-          have hCarAtSources := hCarAtNodes hAvoid' (fun _ _ => 0) (fun _ => 1)
+          have hCarAtSources := hCarAtNodes (fun sg letters hTest => by
+            refine (hAvoid' sg letters (by
+              refine stage_cluster_test_congr hTest ?_
+              intro k
+              cases k <;> rfl)).elim fun a ha =>
+                ha.2.elim fun hv hd => ?_
+            cases a with
+            | inl i =>
+              refine ⟨Sum.inl i, ha.1, hv, stage_det_sum_congr hd ?_⟩
+              intro k _
+              cases k <;> rfl
+            | inr i =>
+              refine ⟨Sum.inr i, ha.1, hv, stage_det_sum_congr hd ?_⟩
+              intro k _
+              cases k <;> rfl) (fun _ _ => 0) (fun _ => 1)
             src₀' src₁' hSrc₁'
           have hCarAtLayout := hCarAtSources cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁'
           have hCar := hCarAtLayout hCtr₀' hCtr₁' origin o idx hLive hGeom.2.2.2.2.1
@@ -1342,7 +1419,7 @@ theorem exists_stage_twoBand_closure_pack
       twoBandStageAPar_eq_twoTierSampling q j₀ dual eb atlas geometry stage dv c_exp rawRates cost₁ extra₀ extra₁ C_P
         rfl rfl rfl (by
           dsimp only [cost₁, twoTierBaseCost]
-          simp only [show (1 : Fin 2) ≠ 0 by decide, ↓reduceIte])
+          simp only [show (1 : Fin 2) ≠ 0 by decide, ↓reduceIte] <;> rfl)
     have hRhit0 : ((2 * A_cmp * (A_cmp + 1) + 2) * (R_harm : ℝ) + Real.sqrt (n : ℝ)) *
         Real.sqrt (state.amplitude ^ blockExponent stage) * state.amplitude ^ (-par.β) ≤ R_hit := by
       have hPow : Real.sqrt (state.amplitude ^ blockExponent stage) * state.amplitude ^ (-par.β) =
@@ -1362,7 +1439,7 @@ theorem exists_stage_twoBand_closure_pack
         exact Real.rpow_le_rpow_of_exponent_ge state.positive hAmp1 (by linarith only [par.beta_pos])
       calc
         (2 * A_cmp + 3) * Real.sqrt (n : ℝ) * Real.sqrt (state.amplitude ^ blockExponent stage)
-            = C_cell_1 * Real.sqrt (state.amplitude ^ blockExponent stage) := by dsimp only [C_cell_1]; ring
+            = C_cell_1 * Real.sqrt (state.amplitude ^ blockExponent stage) := by rfl
         _ ≤ C_hit * state.amplitude ^ (blockExponent stage / 2 - par.β) :=
             mul_le_mul ((le_max_right C_cell_0 C_cell_1).trans (le_max_right _ _)) hPow
               (Real.sqrt_nonneg _) hChit0
