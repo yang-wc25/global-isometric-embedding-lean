@@ -197,6 +197,70 @@ private theorem radial_arity_le_of_trace
   rw [h3]
   exact menu.arity_le bank hx stamp kernel frame (labels.symm j)
 
+-- Transport the supplied finite types, decisions and witnesses.  In particular,
+-- elaboration of the raw grid must not select new typeclass arguments.
+private theorem stage_visible_mem_congr
+    {n : ℕ} {M : Type*} {L : Type*} {K : Type*} [TopologicalSpace M] {F G : Fintype K}
+    {charts : L → OpenPartialHomeomorph M (E n)}
+    {owner : K → L} {centers : K → E n} {W W' : K → Set (E n)}
+    {halo : ℝ} {a : K}
+    (h : a ∈ @chargedVisibleClusterZone n M _ L K F charts owner centers W halo a)
+    (hw : ∀ k, W k = W' k) :
+    a ∈ @chargedVisibleClusterZone n M _ L K G charts owner centers W' halo a := by
+  have hFG : F = G := Subsingleton.elim _ _
+  subst G
+  rw [← funext hw]
+  exact h
+
+private theorem stage_cluster_test_congr
+    {n : ℕ} {M : Type*} {L : Type*} {K : Type*} [TopologicalSpace M]
+    {F G F' G' : Fintype K} {fromDec toDec : DecidableEq K}
+    {charts : L → OpenPartialHomeomorph M (E n)}
+    {owner : K → L} {centers : K → E n} {W W' : K → Set (E n)}
+    {halo : ℝ} {sg : Fin 4 → Fin 3} {letters : Fin 4 → K}
+    (h : (some sg, letters) ∈ @registeredClusterTests K F fromDec
+      (@chargedVisibleClusterZone n M _ L K G charts owner centers W halo))
+    (hw : ∀ k, W k = W' k) :
+    (some sg, letters) ∈ @registeredClusterTests K F' toDec
+      (@chargedVisibleClusterZone n M _ L K G' charts owner centers W' halo) := by
+  have hF : F = F' := Subsingleton.elim _ _
+  have hG : G = G' := Subsingleton.elim _ _
+  have hD : fromDec = toDec := Subsingleton.elim _ _
+  subst F'
+  subst G'
+  subst toDec
+  rw [← funext hw]
+  exact h
+
+private theorem stage_word_mem_congr
+    {K : Type*} {fromDec toDec : DecidableEq K} {sg : Fin 4 → Fin 3} {letters : Fin 4 → K} {a : K}
+    (h : a ∈ (@quarticOccurrenceWord K fromDec sg letters).support) :
+    a ∈ (@quarticOccurrenceWord K toDec sg letters).support := by
+  have hD : fromDec = toDec := Subsingleton.elim _ _
+  subst toDec
+  exact h
+
+private theorem stage_det_sum_congr
+    {n q : ℕ} {S : Type} [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+    [FiniteDimensional ℝ S] {K : Type*} {fromDec toDec : DecidableEq K}
+    {sg : Fin 4 → Fin 3} {letters : Fin 4 → K}
+    {j : S ≃ₗ[ℝ] SymmetricSquare (E n)}
+    {β : Module.Basis (Fin n) ℝ (StrongDual ℝ (E n))}
+    {u : Module.Basis (Fin n) ℝ (E n)}
+    {B : S →L[ℝ] E q} {e : B.ker ≃ₗᵢ[ℝ] E n}
+    {p : ℝ} {w : K → ℝ} {f g : K → StrongDual ℝ (E n)}
+    (h : p < |(materialGridCenterMatrix j β u B e
+      (∑ k ∈ (@quarticOccurrenceWord K fromDec sg letters).support,
+        ((@quarticOccurrenceWord K fromDec sg letters k : ℝ) * w k) • f k)).det|)
+    (hfg : ∀ k, f k = g k) :
+    p < |(materialGridCenterMatrix j β u B e
+      (∑ k ∈ (@quarticOccurrenceWord K toDec sg letters).support,
+        ((@quarticOccurrenceWord K toDec sg letters k : ℝ) * w k) • g k)).det| := by
+  have hD : fromDec = toDec := Subsingleton.elim _ _
+  subst toDec
+  rw [← funext hfg]
+  exact h
+
 /-- **Master Single-Stage Unconditional Two-Band Closure Pack (`exists_stage_twoBand_closure_pack`)**:
 Invoked identically at `stage = 0` inside Stage B (folded into `request 0`) and at `stage = k + 1`
 inside Stage C (folded into `extraCap (k + 1)`). Produces ONE pre-state amplitude ceiling
@@ -1012,6 +1076,50 @@ theorem exists_stage_twoBand_closure_pack
       (fun _ _ => 0) (fun _ => 1) O_cell c_cell r_cell hrCellNN Live
       ?provideCarrier)
     ?assemblePacket
+  case selectOpen =>
+    exact
+      -- `hOpenStrataElect`: a term lambda follows actual forall arguments, not the leading lets.
+      (fun U₀ U₁ hU₀ hU₁ => by
+        let resH : ℝ≥0 := ⟨(r_sub : ℝ) * state.amplitude ^ (par.β / 4),
+          mul_nonneg r_sub.property (Real.rpow_nonneg state.positive.le _)⟩
+        have hResHPos : 0 < resH := by
+          change 0 < (r_sub : ℝ) * state.amplitude ^ (par.β / 4)
+          exact mul_pos (NNReal.coe_pos.mpr hrSubPos) (Real.rpow_pos_of_pos state.positive _)
+        have hInitialPick := hOpenAtGain par (site := site) hLll.1 own own R E₀ hTraceAll R₁ E₁ trace₁
+          (w₀ : ℝ) hB₀ hW0WidthLe16 (d₀ : ℝ) hB₁ hW1WidthLe16 step₀ step₁
+          slots resH slots resH hResHPos hResHPos
+          (fun i => hCntLeAll i.val) (fun j => hCntLeAll j.val)
+          arity₀ shape₀ arity₁ shape₁ hArityLe₀ hArityLe₁ U₀ U₁ hU₀ hU₁
+          halo hHaloNN hLll.2.1
+        have hElected := hInitialPick (by change _ < 1; rw [min_self resH]; exact hLll.2.2)
+          (fun a k => twoPartitionCoordPullback site (Sum.elim (fun a => own a.1.val) (fun b => own b.1.val) a)
+            (Sum.elim (fun a => own a.1.val) (fun b => own b.1.val) k)
+            (Sum.elim (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
+              (fun b => physicalLatticeSite (step₁ : ℝ) b.2.1.2.val) a))
+          (Sum.elim (fun _ => false) (fun _ => true))
+        refine hElected.elim fun node₀ h₀ => h₀.elim fun node₁ hn => ?_
+        refine ⟨node₀, node₁, hn.1, hn.2.1, ?_, ?_⟩
+        · intro a ha
+          have hself := hn.2.2.1 a (by
+            refine stage_visible_mem_congr ha ?_
+            intro k
+            cases k <;> rfl)
+          cases a <;> exact hself
+        · intro sg letters hTest
+          refine (hn.2.2.2 sg letters (by
+            refine stage_cluster_test_congr hTest ?_
+            intro k
+            cases k <;> rfl)).elim fun a ha =>
+              ha.2.elim fun hv hd => ?_
+          cases a with
+          | inl i =>
+            refine ⟨Sum.inl i, stage_word_mem_congr ha.1, hv, stage_det_sum_congr hd ?_⟩
+            intro k
+            cases k <;> first | rfl | (split_ifs <;> rfl)
+          | inr i =>
+            refine ⟨Sum.inr i, stage_word_mem_congr ha.1, hv, stage_det_sum_congr hd ?_⟩
+            intro k
+            cases k <;> first | rfl | (split_ifs <;> rfl))
   case provideCarrier =>
     exact
       -- The intervening draw, packets, atoms, cover and palette definitions are
@@ -1019,6 +1127,55 @@ theorem exists_stage_twoBand_closure_pack
       (fun node₀' weight₀' hpos₀' htot₀' node₁' weight₁' hpos₁' htot₁' hAvoid'
           src₀' src₁' hSrc₁' cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁' hCtr₀' hCtr₁' o idx hLive => by
         refine And.intro ?carrierBound ?germSupport
+        case carrierBound =>
+          have hRawJoint (xm : M) (Z : Set (E n)) (hZ : Z ⊆ (R xm).packet.window) :
+              (R xm).packet.JointCoefficientPrice ord.J₂_root ⟨t / 128, hwPos⟩ Z jointFee₂_st :=
+            (hRawAll xm).choose_spec.choose_spec.2.2.2.2 Z hZ
+          have hW2Joint (xm : M) (Z : Set (E n)) (hZ : Z ⊆ (R xm).packet.window) :
+              (R xm).packet.JointCoefficientPrice 1 w₀ Z jointFee₂_nn :=
+            jointCoefficientPrice_mono_fee (R xm).packet (le_max_left _ _)
+              (jointCoefficientPrice_mono_order_scale (R xm).packet ord.hJ2root_pos
+                (le_of_eq hw₀T) (hRawJoint xm Z hZ))
+          have hW2Rows (xm : M) :
+              PurchasedNormalRowBounds (R xm).normal (registeredStressCoordinateMetric n)
+                ord.J_car (R xm).packet.window (w₀ : ℝ) R_row₂_st K_reader_st :=
+            purchasedNormalRowBounds_mono ord.hJcar_le_J2
+              (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll xm).2.2.1
+          have hCarReady := hCarrierW2 centers eScale hsmallE chosen.block g Fout hsmoothFout μ guard hμ hμ1 state
+            ⟨hFirst.1, fun i z hz j hj2 hj => hFirst.2 i z hz j hj2 (hj.trans (ord.hJcar_le_J2.trans (Nat.le_add_right _ 514)))⟩
+            hStd hEpsStage hAmpCar ph0 wv0 ((radius / 2) * state.amplitude ^ (par.β / 2)) own own
+            R E₀ hTraceAll R₁ E₁ trace₁ 0 0 slots hslots 0 0 0 slots hslots 0 step₀ step₁ w₀ d₀ rfl hGeom.2.2.1
+            hB₀ hW0WidthGe8 hB₁ hCoarseWin₁ quote.«λ» quote.«λ»
+            (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
+            (fun i => hW2Joint i.val) (fun j => hW2Joint j.val)
+            (fun i => hW2Rows i.val) (fun j => hW2Rows j.val)
+            hpartCarry arity₀ shape₀ arity₁ shape₁
+          have hCarAtNodes := hCarReady node₀' weight₀' hpos₀' htot₀' node₁' weight₁' hpos₁' htot₁'
+          have hCarAtSources := hCarAtNodes (fun sg letters hTest => by
+            refine (hAvoid' sg letters (by
+              refine stage_cluster_test_congr hTest ?_
+              intro k
+              cases k <;> rfl)).elim fun a ha =>
+                ha.2.elim fun hv hd => ?_
+            cases a with
+            | inl i =>
+              refine ⟨Sum.inl i, stage_word_mem_congr ha.1, hv, stage_det_sum_congr hd ?_⟩
+              intro k
+              cases k <;> first | rfl | (split_ifs <;> rfl)
+            | inr i =>
+              refine ⟨Sum.inr i, stage_word_mem_congr ha.1, hv, stage_det_sum_congr hd ?_⟩
+              intro k
+              cases k <;> first | rfl | (split_ifs <;> rfl)) (fun _ _ => 0) (fun _ => 1)
+            src₀' src₁' hSrc₁'
+          have hCarAtLayout := hCarAtSources cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁'
+          have hCar := hCarAtLayout hCtr₀' hCtr₁' origin o idx hLive hGeom.2.2.2.2.1
+          have hΔEq : state.amplitude ^ par.detLoss / ((⟨2, by norm_num⟩ : Pos) : ℝ) =
+              materialCenterReserve state.amplitude par.detLoss 1 := by
+            unfold materialCenterReserve; ring
+          intro m hm hMass hCard
+          have hC := hCar m hm hMass hCard
+          rw [hΔEq] at hC
+          exact hC
         case germSupport =>
           -- Recover the SAME degree-zero packet and original slot layout as the
           -- carrier oracle (no repeated node selection).  Give the germ oracle
@@ -1049,73 +1206,7 @@ theorem exists_stage_twoBand_closure_pack
           intro m hm l hl z hz
           obtain ⟨hTgt, hCase⟩ := hGerm m hm l hl z hz
           refine ⟨hTgt, hCase.imp (fun ⟨u, hlEq, _, hWin, _, _, hEq⟩ => ⟨u, hlEq, hWin, hEq⟩)
-            (fun ⟨k, hlEq, _, hWin, _, hEq⟩ => ⟨k, hlEq, hWin, hEq⟩)⟩
-        case carrierBound =>
-          have hRawJoint (xm : M) (Z : Set (E n)) (hZ : Z ⊆ (R xm).packet.window) :
-              (R xm).packet.JointCoefficientPrice ord.J₂_root ⟨t / 128, hwPos⟩ Z jointFee₂_st :=
-            (hRawAll xm).choose_spec.choose_spec.2.2.2.2 Z hZ
-          have hW2Joint (xm : M) (Z : Set (E n)) (hZ : Z ⊆ (R xm).packet.window) :
-              (R xm).packet.JointCoefficientPrice 1 w₀ Z jointFee₂_nn :=
-            jointCoefficientPrice_mono_fee (R xm).packet (le_max_left _ _)
-              (jointCoefficientPrice_mono_order_scale (R xm).packet ord.hJ2root_pos
-                (le_of_eq hw₀T) (hRawJoint xm Z hZ))
-          have hW2Rows (xm : M) :
-              PurchasedNormalRowBounds (R xm).normal (registeredStressCoordinateMetric n)
-                ord.J_car (R xm).packet.window (w₀ : ℝ) R_row₂_st K_reader_st :=
-            purchasedNormalRowBounds_mono ord.hJcar_le_J2
-              (by rw [hw₀T]; linarith only [w₀.property, hw₀T]) (hRowGeomAll xm).2.2.1
-          have hCarReady := hCarrierW2 centers eScale hsmallE chosen.block g Fout hsmoothFout μ guard hμ hμ1 state
-            ⟨hFirst.1, fun i z hz j hj2 hj => hFirst.2 i z hz j hj2 (hj.trans (ord.hJcar_le_J2.trans (Nat.le_add_right _ 514)))⟩
-            hStd hEpsStage hAmpCar ph0 wv0 ((radius / 2) * state.amplitude ^ (par.β / 2)) own own
-            R E₀ hTraceAll R₁ E₁ trace₁ 0 0 slots hslots 0 0 0 slots hslots 0 step₀ step₁ w₀ d₀ rfl hGeom.2.2.1
-            hB₀ hW0WidthGe8 hB₁ hCoarseWin₁ quote.«λ» quote.«λ»
-            (fun i => (hCutEarlyAll i.val).2) (fun j => (hCutEarlyAll j.val).2)
-            (fun i => hW2Joint i.val) (fun j => hW2Joint j.val)
-            (fun i => hW2Rows i.val) (fun j => hW2Rows j.val)
-            hpartCarry arity₀ shape₀ arity₁ shape₁
-          have hCarAtNodes := hCarReady node₀' weight₀' hpos₀' htot₀' node₁' weight₁' hpos₁' htot₁'
-          have hCarAtSources := hCarAtNodes hAvoid' (fun _ _ => 0) (fun _ => 1)
-            src₀' src₁' hSrc₁'
-          have hCarAtLayout := hCarAtSources cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁'
-          have hCar := hCarAtLayout hCtr₀' hCtr₁' origin o idx hLive hGeom.2.2.2.2.1
-          have hΔEq : state.amplitude ^ par.detLoss / ((⟨2, by norm_num⟩ : Pos) : ℝ) =
-              materialCenterReserve state.amplitude par.detLoss 1 := by
-            unfold materialCenterReserve; ring
-          intro m hm hMass hCard
-          have hC := hCar m hm hMass hCard
-          rw [hΔEq] at hC
-          exact hC)
-  case selectOpen =>
-    exact
-      -- `hOpenStrataElect`: a term lambda follows actual forall arguments, not the leading lets.
-      (fun U₀ U₁ hU₀ hU₁ => by
-        let resH : ℝ≥0 := ⟨(r_sub : ℝ) * state.amplitude ^ (par.β / 4),
-          mul_nonneg r_sub.property (Real.rpow_nonneg state.positive.le _)⟩
-        have hResHPos : 0 < resH := by
-          change 0 < (r_sub : ℝ) * state.amplitude ^ (par.β / 4)
-          exact mul_pos (NNReal.coe_pos.mpr hrSubPos) (Real.rpow_pos_of_pos state.positive _)
-        have hInitialPick := hOpenAtGain par (site := site) hLll.1 own own R E₀ hTraceAll R₁ E₁ trace₁
-          (w₀ : ℝ) hB₀ hW0WidthLe16 (d₀ : ℝ) hB₁ hW1WidthLe16 step₀ step₁
-          slots resH slots resH hResHPos hResHPos
-          (fun i => hCntLeAll i.val) (fun j => hCntLeAll j.val)
-          arity₀ shape₀ arity₁ shape₁ hArityLe₀ hArityLe₁ U₀ U₁ hU₀ hU₁
-          halo hHaloNN hLll.2.1
-        have hElected := hInitialPick (by change _ < 1; rw [min_self resH]; exact hLll.2.2)
-          (fun a k => twoPartitionCoordPullback site (Sum.elim (fun a => own a.1.val) (fun b => own b.1.val) a)
-            (Sum.elim (fun a => own a.1.val) (fun b => own b.1.val) k)
-            (Sum.elim (fun a => physicalLatticeSite (step₀ : ℝ) a.2.1.2.val)
-              (fun b => physicalLatticeSite (step₁ : ℝ) b.2.1.2.val) a))
-          (Sum.elim (fun _ => false) (fun _ => true))
-        refine hElected.elim fun x hx => hx.elim fun y hxy =>
-          ⟨x, y, hxy.1, hxy.2.1, ?_, ?_⟩
-        · intro a ha
-          cases a with
-          | inl u => exact hxy.2.2.1 (.inl u) ha
-          | inr v => exact hxy.2.2.1 (.inr v) ha
-        · intro sg letters ht
-          refine (hxy.2.2.2 sg letters ht).elim fun a ha => ⟨a, ha.1, ?_⟩
-          refine ha.2.elim fun visible hdet => ⟨visible, ?_⟩
-          exact hdet)
+            (fun ⟨k, hlEq, _, hWin, _, hEq⟩ => ⟨k, hlEq, hWin, hEq⟩)⟩)
   case assemblePacket =>
     intro hElectRaw
     apply Exists.elim hElectRaw; intro t₀ hEl1
@@ -1190,10 +1281,64 @@ theorem exists_stage_twoBand_closure_pack
             = (((n : ℝ≥0) * 2 : ℝ≥0) : ℝ) * par.β := by rw [NNReal.coe_mul]; rfl
         _ ≤ (cost₁.primary.loss : ℝ) * (par.β + par.η) :=
             mul_le_mul hR (le_add_of_nonneg_right par.eta_pos.le) par.beta_pos.le cost₁.primary.loss.property
-    -- Band 1 works with any single weight supplied for the two auxiliary positions.
+    -- 6E. Execute Band 0 (`isBand1 = false`) on `site` with `T_dem = site.demand` and `rawCost = K₁p`
+    have hDem0All := hStdDem centers eScale hsmallE chosen.block hGradeStage g Fout hsmoothFout μ hμ hμ1 par state hStd ph0 wv0 w₀ hw₀Fit hWidthFit.2
+    have hRawEx0 (i : ↥E₀.labels) := hRawAll i.val
+    choose m₂_0 slots₂_0 _hm2Le0 hRawNorm0 hRawCone0 hRawJet0 _hJoint0 using hRawEx0
+    have hBand0Res :=
+      hBand0Pack site rim rfl rfl hsmallE hμ hμ1 hExpSite hAmpB0 φ_L tune_L rawRates K₁p
+        (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
+        (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
+        (by
+          change C_mean_coeff_0 ≤ ((C_mean0 : ℝ≥0) : ℝ)
+          exact (le_max_left C_mean_coeff_0 C_mean_coeff_1).trans (Real.le_coe_toNNReal _))
+        site.demand emptyMixedWeight emptyMixedWeight (own := own) R E₀ (fun i => hTraceAll i.val)
+        arity₀ shape₀ hCntPos₀ (fun i => hCntLeAll i.val) hArityLe₀
+        (fun i => radialMomentAmbient_finrank_le (arity₀ i) (hCntLeAll i.val) (hArityLe₀ i))
+        hB₀ hW0WidthLe16
+        (fun i => (mul_le_mul_of_nonneg_right (show (4 : ℝ) ≤ 8 by norm_num)
+          w₀.property.le).trans (hW0WidthGe8 i)) hCov₀
+        (fun i => (hRowGeomAll i.val).1) (fun i => (hRowGeomAll i.val).2.1) hObsWin
+        (fun i => purchasedNormalRowBounds_mono ord.hNgeo0_le_J2 le_rfl (hRowGeomAll i.val).2.2.1)
+        (fun i => ⟨weightedJetBound_le_order ord.hNgeo0_le_J2 (hRowJetAll i.val).1,
+          weightedJetBound_le_order ord.hNgeo0_le_J2 (hRowJetAll i.val).2.1,
+          weightedJetBound_le_order ord.hNgeo0_le_J2 (hRowJetAll i.val).2.2⟩)
+        hG0Bds.1 (fun o m hm z hz => hG0Bds.2.1 o m (hm.trans ord.hNgeo0_le_J2) z hz)
+        (fun i =>
+          let hH := hG0Bds.2.2.2 (own i.val) (ball (R i.val).center (8 * (w₀ : ℝ))) isOpen_ball
+            ((hBall8Win₀ i).trans (hRowGeomAll i.val).2.1)
+          ⟨hH.smooth, hH.budget.1.of_le (by exact_mod_cast ord.hNgeo0_le_J2), hH.budget.2.1,
+            fun k hk z hz => hH.budget.2.2 k (hk.trans ord.hNgeo0_le_J2) z hz⟩)
+        (fun b => (hDem0All b).smooth) (fun b => (hDem0All b).budget.2)
+        m₂_0 slots₂_0 hRawNorm0 hRawCone0
+        (fun i => weightedJetBound_mono_order_scale (ord.hNgeo0_neu.trans ord.hNgeo0_le_J2)
+          (le_of_eq hw₀T) (hRawJet0 i))
+        t₀ (fun i => (hSubGap₀ i).1)
+        (fun i j_r z hz u hu u₁ hu₁ v₁ hv₁ =>
+          (hSubGap₀ i).2 j_r z hz u hu u₁ (hu₁.trans (le_max_left _ _)) v₁ (hv₁.trans (le_max_left _ _)))
+        node₀ pack₀ hPull₀ pack_def₀ Sum.inl Sum.inl_injective src₀ keyOwner_L keyCenter_L keyScale_L
+        (fun u => ⟨(hRegMeta₀ u).1, (hRegMeta₀ u).2.1, (hRegMeta₀ u).2.2.1, (hRegMeta₀ u).2.2.2.1,
+          (hRegMeta₀ u).2.2.2.2.1.trans (hRegMeta₀ u).2.1, rfl, rfl, (hRegMeta₀ u).2.2.2.2.2⟩)
+        (par.β + par.η)
+    apply Exists.elim hBand0Res; intro U hU1
+    apply Exists.elim hU1; intro coverU hU2
+    apply Exists.elim hU2; intro md₀_raw hU3
+    apply Exists.elim hU3; intro emb₀ hU4
+    have hEmb₀Inj := hU4.1
+    have hUmean := hU4.2.1
+    have hUmeta := hU4.2.2.2.1
+    have hCovUcntEq := hU4.2.2.2.2.1
+    have hCovUlossEq := hU4.2.2.2.2.2.1
+    have hKeySuppU := hU4.2.2.2.2.2.2.1
+    have hUprice0 := hU4.2.2.2.2.2.2.2.1
+    have hMean0_hi := hU4.2.2.2.2.2.2.2.2.2.2.1
+    have hUattAll := hU4.2.2.2.2.2.2.2.2.2.2.2
+    let md₀ : MaterialGridMeanData (q := q) j₀ dual eb site φ_L tune_L stage m₀ rawRates K₁p U U U 0 :=
+      materialGridMeanData_stage0_change_aux md₀_raw
+    -- 6F. Build Band-1 execution callback `hBand1Runner`
     have hRawEx1 (j : ↥E₁.labels) := hRawAll j.val
     choose m₂_1 slots₂_1 _hm2Le1 hRawNorm1 hRawCone1 hRawJet1 _hJoint1 using hRawEx1
-    have hBand1For (U : MixedPhysicalWeight Reg n M) :
+    have hBand1Runner :
         let live_both := site.withMaterialPhases φ_both tune_both
         let order₁ := quarticFeedbackSourceOrder m₀ depthₛ 1
         let N_inR := ord.L.L₂_stage2 + 3 + depthₛ
@@ -1291,67 +1436,13 @@ theorem exists_stage_twoBand_closure_pack
           have hEq : ord.L.N_P = N_P := by rw [ord.L.hNP, ord.L.horder₁, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth]; rfl
           rw [← hEq]; exact Real.le_coe_toNNReal _) hLossCovLe,
         fun a z _ => hMean1Val a z⟩
-    -- 6E. Execute Band 0 (`isBand1 = false`) on `site` with `T_dem = site.demand` and `rawCost = K₁p`
-    have hDem0All := hStdDem centers eScale hsmallE chosen.block hGradeStage g Fout hsmoothFout μ hμ hμ1 par state hStd ph0 wv0 w₀ hw₀Fit hWidthFit.2
-    have hRawEx0 (i : ↥E₀.labels) := hRawAll i.val
-    choose m₂_0 slots₂_0 _hm2Le0 hRawNorm0 hRawCone0 hRawJet0 _hJoint0 using hRawEx0
-    have hBand0Res :=
-      hBand0Pack site rim rfl rfl hsmallE hμ hμ1 hExpSite hAmpB0 φ_L tune_L rawRates K₁p
-        (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
-        (by change (3 : ℝ) ≤ ((3 : ℝ≥0) : ℝ); norm_num)
-        (by
-          change C_mean_coeff_0 ≤ ((C_mean0 : ℝ≥0) : ℝ)
-          exact (le_max_left C_mean_coeff_0 C_mean_coeff_1).trans (Real.le_coe_toNNReal _))
-        site.demand emptyMixedWeight emptyMixedWeight (own := own) R E₀ (fun i => hTraceAll i.val)
-        arity₀ shape₀ hCntPos₀ (fun i => hCntLeAll i.val) hArityLe₀
-        (fun i => radialMomentAmbient_finrank_le (arity₀ i) (hCntLeAll i.val) (hArityLe₀ i))
-        hB₀ hW0WidthLe16
-        (fun i => (mul_le_mul_of_nonneg_right (show (4 : ℝ) ≤ 8 by norm_num)
-          w₀.property.le).trans (hW0WidthGe8 i)) hCov₀
-        (fun i => (hRowGeomAll i.val).1) (fun i => (hRowGeomAll i.val).2.1) hObsWin
-        (fun i => purchasedNormalRowBounds_mono ord.hNgeo0_le_J2 le_rfl (hRowGeomAll i.val).2.2.1)
-        (fun i => ⟨weightedJetBound_le_order ord.hNgeo0_le_J2 (hRowJetAll i.val).1,
-          weightedJetBound_le_order ord.hNgeo0_le_J2 (hRowJetAll i.val).2.1,
-          weightedJetBound_le_order ord.hNgeo0_le_J2 (hRowJetAll i.val).2.2⟩)
-        hG0Bds.1 (fun o m hm z hz => hG0Bds.2.1 o m (hm.trans ord.hNgeo0_le_J2) z hz)
-        (fun i =>
-          let hH := hG0Bds.2.2.2 (own i.val) (ball (R i.val).center (8 * (w₀ : ℝ))) isOpen_ball
-            ((hBall8Win₀ i).trans (hRowGeomAll i.val).2.1)
-          ⟨hH.smooth, hH.budget.1.of_le (by exact_mod_cast ord.hNgeo0_le_J2), hH.budget.2.1,
-            fun k hk z hz => hH.budget.2.2 k (hk.trans ord.hNgeo0_le_J2) z hz⟩)
-        (fun b => (hDem0All b).smooth) (fun b => (hDem0All b).budget.2)
-        m₂_0 slots₂_0 hRawNorm0 hRawCone0
-        (fun i => weightedJetBound_mono_order_scale (ord.hNgeo0_neu.trans ord.hNgeo0_le_J2)
-          (le_of_eq hw₀T) (hRawJet0 i))
-        t₀ (fun i => (hSubGap₀ i).1)
-        (fun i j_r z hz u hu u₁ hu₁ v₁ hv₁ =>
-          (hSubGap₀ i).2 j_r z hz u hu u₁ (hu₁.trans (le_max_left _ _)) v₁ (hv₁.trans (le_max_left _ _)))
-        node₀ pack₀ hPull₀ pack_def₀ Sum.inl Sum.inl_injective src₀ keyOwner_L keyCenter_L keyScale_L
-        (fun u => ⟨(hRegMeta₀ u).1, (hRegMeta₀ u).2.1, (hRegMeta₀ u).2.2.1, (hRegMeta₀ u).2.2.2.1,
-          (hRegMeta₀ u).2.2.2.2.1.trans (hRegMeta₀ u).2.1, rfl, rfl, (hRegMeta₀ u).2.2.2.2.2⟩)
-        (par.β + par.η)
-    apply Exists.elim hBand0Res; intro U hU1
-    apply Exists.elim hU1; intro coverU hU2
-    apply Exists.elim hU2; intro md₀_raw hU3
-    apply Exists.elim hU3; intro emb₀ hU4
-    have hEmb₀Inj := hU4.1
-    have hUmean := hU4.2.1
-    have hUmeta := hU4.2.2.2.1
-    have hCovUcntEq := hU4.2.2.2.2.1
-    have hCovUlossEq := hU4.2.2.2.2.2.1
-    have hKeySuppU := hU4.2.2.2.2.2.2.1
-    have hUprice0 := hU4.2.2.2.2.2.2.2.1
-    have hMean0_hi := hU4.2.2.2.2.2.2.2.2.2.2.1
-    have hUattAll := hU4.2.2.2.2.2.2.2.2.2.2.2
-    let md₀ : MaterialGridMeanData (q := q) j₀ dual eb site φ_L tune_L stage m₀ rawRates K₁p U U U 0 :=
-      materialGridMeanData_stage0_change_aux md₀_raw
     -- 6G. Assemble `PhysicalQuarticPacketSolve` via `assemble_twoBand_physicalQuarticPacketSolve`
     have hStageC := hStageCAll site rfl rfl hExp16 hAmpMaster
     have hSampEq : twoTierSampling (q := q) j₀ dual eb atlas geometry stage m₀ rawRates cost₁ extra₀ extra₁ C_P = par :=
       twoBandStageAPar_eq_twoTierSampling q j₀ dual eb atlas geometry stage dv c_exp rawRates cost₁ extra₀ extra₁ C_P
         rfl rfl rfl (by
           dsimp only [cost₁, twoTierBaseCost]
-          simp only [show (1 : Fin 2) ≠ 0 by decide, ↓reduceIte])
+          simp only [show (1 : Fin 2) ≠ 0 by decide, ↓reduceIte] <;> rfl)
     have hRhit0 : ((2 * A_cmp * (A_cmp + 1) + 2) * (R_harm : ℝ) + Real.sqrt (n : ℝ)) *
         Real.sqrt (state.amplitude ^ blockExponent stage) * state.amplitude ^ (-par.β) ≤ R_hit := by
       have hPow : Real.sqrt (state.amplitude ^ blockExponent stage) * state.amplitude ^ (-par.β) =
@@ -1371,7 +1462,7 @@ theorem exists_stage_twoBand_closure_pack
         exact Real.rpow_le_rpow_of_exponent_ge state.positive hAmp1 (by linarith only [par.beta_pos])
       calc
         (2 * A_cmp + 3) * Real.sqrt (n : ℝ) * Real.sqrt (state.amplitude ^ blockExponent stage)
-            = C_cell_1 * Real.sqrt (state.amplitude ^ blockExponent stage) := by dsimp only [C_cell_1]; ring
+            = C_cell_1 * Real.sqrt (state.amplitude ^ blockExponent stage) := by rfl
         _ ≤ C_hit * state.amplitude ^ (blockExponent stage / 2 - par.β) :=
             mul_le_mul ((le_max_right C_cell_0 C_cell_1).trans (le_max_right _ _)) hPow
               (Real.sqrt_nonneg _) hChit0
@@ -1448,7 +1539,7 @@ theorem exists_stage_twoBand_closure_pack
         (by rw [← hE_L21]; exact ((le_max_right _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
       ⟨by rw [← hE_L21]; exact ord.L.hL₁Y, hE_PY⟩
       ⟨le_of_eq hE_L22.symm, hE_PZ⟩
-      md₀ hMean0_hi (hBand1For U)
+      md₀ hMean0_hi hBand1Runner
       ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
 
 end StageClosurePack
