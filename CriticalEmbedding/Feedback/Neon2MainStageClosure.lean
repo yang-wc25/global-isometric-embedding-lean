@@ -1090,8 +1090,14 @@ theorem exists_stage_twoBand_closure_pack
     -- Local register abbreviations matching `elect_twoBand_subBall_rules_and_carriers`
     let index₀ := fun i : ↥E₀.labels => (Fintype.equivFin (E₀.chargedGridIndex R i step₀)).symm
     let index₁ := fun i : ↥E₁.labels => (Fintype.equivFin (E₁.chargedGridIndex R₁ i step₁)).symm
-    let atoms₀ := fun i l => E₀.radialSiteMomentAtoms R 0 i (arity₀ i) (shape₀ i) (pack₀ ⟨i, index₀ i l⟩)
-    let atoms₁ := fun i l => E₁.radialSiteMomentAtoms R₁ 0 i (arity₁ i) (shape₁ i) (pack₁ ⟨i, index₁ i l⟩)
+    let atoms₀ := fun i l =>
+      let table := E₀.radialSiteMomentAtoms R 0 i (arity₀ i) (shape₀ i) (pack₀ ⟨i, index₀ i l⟩)
+      (⟨slots, table.point, table.weight, table.positive, table.mass⟩ :
+        OriginalAngularAtoms (E₀.gaussian R 0 i).law₀)
+    let atoms₁ := fun i l =>
+      let table := E₁.radialSiteMomentAtoms R₁ 0 i (arity₁ i) (shape₁ i) (pack₁ ⟨i, index₁ i l⟩)
+      (⟨slots, table.point, table.weight, table.positive, table.mass⟩ :
+        OriginalAngularAtoms (E₁.gaussian R₁ 0 i).law₀)
     let lay₀ := Σ q' : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R i step₀))), Fin 1 × Fin slots
     let lay₁ := Σ q' : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots
     let room₀ := fun u : Fin (Fintype.card lay₀) => ((Fintype.equivFin lay₀).symm u).1.1
@@ -1385,6 +1391,55 @@ theorem exists_stage_twoBand_closure_pack
     have ctr₁ : ∀ v : Fin (Fintype.card lay₁), (src₁ v).center =
         physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val :=
       fun v => (hRegMeta₁ v).2.1
+    -- Establish each rate at its own order, before the assembly introduces its local definitions.
+    let order₀ := quarticFeedbackSourceOrder m₀ depthₛ 0
+    have hOrd0Eq : order₀ = ord.L.order₀ := by
+      rw [ord.L.horder₀, ord.L.hm₀, ord.L.hdepth] <;> rfl
+    have hle : order₀ ≤ ord.L.N_U := by
+      rw [hOrd0Eq, ord.L.hNU]
+      exact le_max_left _ _
+    have hqLeading := (Nat.add_le_add_right hle 1).trans ord.hQord0_NU
+    have hfeeLeading : attCoeff_0 order₀ ord.L.P_U ≤ (C_prim : ℝ) := by
+      rw [hOrd0Eq]
+      exact Real.le_coe_toNNReal _
+    have hULeading := hUattAll order₀ ord.L.P_U hqLeading cost₁.primary hfeeLeading hLossCovLe
+    let highOrder := max (quarticFeedbackSourceOrder m₀ depthₛ 0)
+      (max (ord.L.N_Y + 3 + depthₛ) (ord.L.L₂_stage2 + 3 + depthₛ))
+    have hNUeq : highOrder = ord.L.N_U := by
+      rw [ord.L.hNU, ord.L.horder₀, ord.L.hNin0, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth] <;> rfl
+    have hqHigh := (Nat.add_le_add_right (le_of_eq hNUeq) 1).trans ord.hQord0_NU
+    have hfeeHigh : attCoeff_0 highOrder ord.L.P_U ≤ (C_P1_val.toNNReal : ℝ) := by
+      rw [hNUeq]
+      exact (le_max_left _ _).trans (Real.le_coe_toNNReal _)
+    have hUHigh := hUattAll highOrder ord.L.P_U hqHigh P₁_hi hfeeHigh hLossCovLe
+    let needY := twoBandStageAReqOrder.{uM, 0} n stage M (StressCoordinateModel n)
+      par floor cap_ang hfloor hcap_ang.le 0 ord.L.grade_hi₀ ord.L.P_Y
+    let momY := twoBandStageAReqMoment.{uM, 0} n stage M (StressCoordinateModel n)
+      par floor cap_ang hfloor hcap_ang.le 0 ord.L.grade_hi₀ ord.L.P_Y
+    have heTailY : ord.L.L₂_stage0 = needY := hE_L20
+    have hqTailY := (Nat.add_le_add_right (le_of_eq heTailY.symm) 1).trans ord.hQord0_L20
+    have hfeeTailY : attCoeff_0 needY momY ≤ C_P1_val := by
+      rw [← heTailY]
+      exact (le_max_left _ _).trans (le_max_right _ _)
+    have hUTailY := hUattAll needY momY hqTailY P₁_hi (hfeeTailY.trans (Real.le_coe_toNNReal _)) hLossCovLe
+    let needZ := twoBandStageAReqOrder.{uM, 0} n stage M (StressCoordinateModel n)
+      par floor cap_ang hfloor hcap_ang.le 1 ord.L.grade_hi₁ ord.L.P_Z
+    let momZ := twoBandStageAReqMoment.{uM, 0} n stage M (StressCoordinateModel n)
+      par floor cap_ang hfloor hcap_ang.le 1 ord.L.grade_hi₁ ord.L.P_Z
+    have heTailZ : ord.L.L₂_stage1 = needZ := hE_L21
+    have hqTailZ := (Nat.add_le_add_right (le_of_eq heTailZ.symm) 1).trans ord.hQord0_L21
+    have hfeeTailZ : attCoeff_0 needZ momZ ≤ C_P1_val := by
+      rw [← heTailZ]
+      exact (le_max_right _ _).trans (le_max_right _ _)
+    have hUTailZ := hUattAll needZ momZ hqTailZ P₁_hi (hfeeTailZ.trans (Real.le_coe_toNNReal _)) hLossCovLe
+    have raw₀ := stageKeyPair (k := Fintype.card lay₀) hPos₀
+      (fun j => own (room₀ j).val)
+      (fun j => physicalLatticeSite (step₀ : ℝ) (pick₀ j).2.val)
+      (fun j => (src₀ j).center) ctr₀
+    have raw₁ := stageKeyPair (k := Fintype.card lay₁) hPos₁
+      (fun j => own (room₁ j).val)
+      (fun j => physicalLatticeSite (step₁ : ℝ) (pick₁ j).2.val)
+      (fun j => (src₁ j).center) ctr₁
     have giveSources := giveBounds φ_L φ_R tune_L tune_R keyOwner_L keyOwner_R keyCenter_L keyCenter_R keyScale_L keyScale_R
       hTuneLEq (fun _ => rfl) (fun _ => rfl) src₀ src₁
     refine giveSources ?leftKeyMeta
@@ -1402,6 +1457,22 @@ theorem exists_stage_twoBand_closure_pack
       ⟨le_of_eq hE_L22.symm, hE_PZ⟩
       md₀ ?uMeanHigh ?runBandOne
       ?correction
+    case leftCenter =>
+      dsimp only [atoms₀]
+      dsimp only [pick₀, room₀, index₀, lay₀] at ctr₀
+      exact ctr₀
+    case leftKeyMeta =>
+      dsimp only [atoms₀]
+      intro u
+      exact raw₀ u
+    case rightCenter =>
+      dsimp only [atoms₁]
+      dsimp only [pick₁, room₁, index₁, lay₁] at ctr₁
+      exact ctr₁
+    case rightKeyMeta =>
+      dsimp only [atoms₁]
+      intro u
+      exact raw₁ u
     case correction =>
       exact ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
     case runBandOne =>
@@ -1413,49 +1484,13 @@ theorem exists_stage_twoBand_closure_pack
     case uWindow =>
       exact (fun a z hz => by rw [hGradeNext]; exact hUprice0 a z hz)
     case uLeading =>
-      let order₀ := quarticFeedbackSourceOrder m₀ depthₛ 0
-      have hOrd0Eq : order₀ = ord.L.order₀ := by
-        rw [ord.L.horder₀, ord.L.hm₀, ord.L.hdepth] <;> rfl
-      have hle : order₀ ≤ ord.L.N_U := by
-        rw [hOrd0Eq, ord.L.hNU]
-        exact le_max_left _ _
-      have hq := (Nat.add_le_add_right hle 1).trans ord.hQord0_NU
-      have hfee : attCoeff_0 order₀ ord.L.P_U ≤ (C_prim : ℝ) := by
-        rw [hOrd0Eq]
-        exact Real.le_coe_toNNReal _
-      exact hUattAll order₀ ord.L.P_U hq ((bookOf cost₁).2 0) hfee hLossCovLe
+      exact hULeading
     case uHigh =>
-      let nU := max (quarticFeedbackSourceOrder m₀ depthₛ 0)
-        (max (ord.L.N_Y + 3 + depthₛ) (ord.L.L₂_stage2 + 3 + depthₛ))
-      have hNUeq : nU = ord.L.N_U := by
-        rw [ord.L.hNU, ord.L.horder₀, ord.L.hNin0, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth] <;> rfl
-      have hq := (Nat.add_le_add_right (le_of_eq hNUeq) 1).trans ord.hQord0_NU
-      have hfee : attCoeff_0 nU ord.L.P_U ≤ (C_P1_val.toNNReal : ℝ) := by
-        rw [hNUeq]
-        exact (le_max_left _ _).trans (Real.le_coe_toNNReal _)
-      exact hUattAll nU ord.L.P_U hq P₁_hi hfee hLossCovLe
+      exact hUHigh
     case uTailY =>
-      let need := twoBandStageAReqOrder.{uM, 0} n stage M (StressCoordinateModel n)
-        par floor cap_ang hfloor hcap_ang.le 0 ord.L.grade_hi₀ ord.L.P_Y
-      let mom := twoBandStageAReqMoment.{uM, 0} n stage M (StressCoordinateModel n)
-        par floor cap_ang hfloor hcap_ang.le 0 ord.L.grade_hi₀ ord.L.P_Y
-      have he : ord.L.L₂_stage0 = need := hE_L20
-      have hq := (Nat.add_le_add_right (le_of_eq he.symm) 1).trans ord.hQord0_L20
-      have hfee : attCoeff_0 need mom ≤ C_P1_val := by
-        rw [← he]
-        exact (le_max_left _ _).trans (le_max_right _ _)
-      exact hUattAll need mom hq P₁_hi (hfee.trans (Real.le_coe_toNNReal _)) hLossCovLe
+      exact hUTailY
     case uTailZ =>
-      let need := twoBandStageAReqOrder.{uM, 0} n stage M (StressCoordinateModel n)
-        par floor cap_ang hfloor hcap_ang.le 1 ord.L.grade_hi₁ ord.L.P_Z
-      let mom := twoBandStageAReqMoment.{uM, 0} n stage M (StressCoordinateModel n)
-        par floor cap_ang hfloor hcap_ang.le 1 ord.L.grade_hi₁ ord.L.P_Z
-      have he : ord.L.L₂_stage1 = need := hE_L21
-      have hq := (Nat.add_le_add_right (le_of_eq he.symm) 1).trans ord.hQord0_L21
-      have hfee : attCoeff_0 need mom ≤ C_P1_val := by
-        rw [← he]
-        exact (le_max_right _ _).trans (le_max_right _ _)
-      exact hUattAll need mom hq P₁_hi (hfee.trans (Real.le_coe_toNNReal _)) hLossCovLe
+      exact hUTailZ
     case uMeanHigh =>
       exact hMean0_hi
     case carrierTransfer =>
@@ -1464,20 +1499,6 @@ theorem exists_stage_twoBand_closure_pack
       exact hKeyWit_L
     case bothKeys =>
       exact hKeyWit_both
-    case leftCenter =>
-      exact ctr₀
-    case rightCenter =>
-      exact ctr₁
-    case leftKeyMeta =>
-      exact stageKeyPair (k := Fintype.card lay₀) hPos₀
-        (fun j => own (room₀ j).val)
-        (fun j => physicalLatticeSite (step₀ : ℝ) (pick₀ j).2.val)
-        (fun j => (src₀ j).center) ctr₀
-    case rightKeyMeta =>
-      exact stageKeyPair (k := Fintype.card lay₁) hPos₁
-        (fun j => own (room₁ j).val)
-        (fun j => physicalLatticeSite (step₁ : ℝ) (pick₁ j).2.val)
-        (fun j => (src₁ j).center) ctr₁
   case provideCarrier =>
     exact
       -- The intervening draw, packets, atoms, cover and palette definitions are
