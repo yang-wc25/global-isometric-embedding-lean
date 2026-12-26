@@ -1,4 +1,4 @@
-import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
+import CriticalEmbedding.Feedback.Neon2MainSlotConditioningTraceCore
 import CriticalEmbedding.Feedback.Neon2MainDrivenStages
 import CriticalEmbedding.Feedback.Neon2TwoPartitionTemplateData
 import CriticalEmbedding.Coefficients.NativeMeasuredRadialTraceData
@@ -38,7 +38,6 @@ noncomputable section
 
 set_option autoImplicit false
 set_option cleanup.letToHave false
-set_option backward.isDefEq.respectTransparency true
 set_option quotPrecheck false
 set_option maxHeartbeats 4000000
 set_option synthInstance.maxHeartbeats 300000
@@ -92,236 +91,10 @@ attribute [local irreducible] nominalPacketShape nominalPacketDerivative nominal
 
 universe uM uL
 
-private theorem forall_of_equiv_apply {α β : Type*} (e : α ≃ β) {P : β → Prop}
-    (h : ∀ a : α, P (e a)) (b : β) : P b := by
-  have h1 := h (e.symm b)
-  rw [e.apply_symm_apply] at h1
-  exact h1
-
-private lemma heq_apply_eq {α : ℕ → Type*} {β : Type*} {k₁ k₂ : ℕ} (hk : k₁ = k₂)
-    {f₁ : α k₁ → β} {f₂ : α k₂ → β} (hf : HEq f₁ f₂)
-    {x₁ : α k₁} {x₂ : α k₂} (hx : HEq x₁ x₂) : f₁ x₁ = f₂ x₂ := by
-  cases hk
-  cases hf
-  cases hx
-  rfl
-
 private lemma matchingAngularSpace_smul_heq {a b : ℕ} (h : a = b) (s : ℝ) (v : NativeMarkSource 96 a) :
     HEq (s • v) (s • matchingAngularSpace h v) := by
   cases h; rfl
 
-private lemma complexColumnMark_one_mul_one {n qFrame : ℕ} {M Vg : Type*}
-    [TopologicalSpace M] [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
-    [NormedAddCommGroup Vg] [InnerProductSpace ℝ Vg] [FiniteDimensional ℝ Vg]
-    {Fₙ : M → E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (E n)} {scaleₙ : ℝ}
-    (N : NormalMeanChart Vg qFrame Fₙ eₙ scaleₙ)
-    (z : E n) (ξ r₀ r₁ : StrongDual ℝ (E n)) (m : ℝ) {lhs : MeanAngularMark n}
-    (h : lhs = N.complexColumnMark z ξ r₀ r₁ (1 * m * 1)) :
-    lhs = N.complexColumnMark z ξ r₀ r₁ m := by
-  rw [h, one_mul, mul_one]
-
-private lemma nativePhysicalRatio_of_stress_metric_eq {n : ℕ} {S : Type}
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} {m₁ m₂ : S ≃L[ℝ] StrongDual ℝ S}
-    (hs : s₁ = s₂) (hm : m₁ = m₂)
-    (eb : Module.Basis (Fin n) ℝ (E n))
-    (row : S →L[ℝ] E (criticalDim n - n)) (drow : E n →L[ℝ] S →L[ℝ] E (criticalDim n - n))
-    (ξ : StrongDual ℝ (E n)) (bR : Fin 2 → StrongDual ℝ (E n)) (lL : Fin 2 → S)
-    (H : Matrix (Fin n) (Fin n) ℂ) :
-    nativePhysicalRatio s₁ m₁ eb row drow ξ bR lL H =
-      nativePhysicalRatio s₂ m₂ eb row drow ξ bR lL H := by
-  subst hs; subst hm; rfl
-
-private lemma pencil_ker_finrank_of_stress_eq {n : ℕ} {S : Type}
-    [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
-    {s₁ s₂ : S ≃ₗ[ℝ] SymmetricSquare (E n)} (hs : s₁ = s₂)
-    (row : S →L[ℝ] E (criticalDim n - n)) (ξ : StrongDual ℝ (E n))
-    (h : Module.finrank ℝ (mixedStressPencil s₂ row ξ).ker = 2) :
-    Module.finrank ℝ (mixedStressPencil s₁ row ξ).ker = 2 := by
-  subst hs; exact h
-
-private lemma scaled_cell_conditioning_pack
-    {n : ℕ} {M : Type uM}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    {Fₙ : M → E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (E n)} {scaleₙ : ℝ}
-    {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
-    {body : H → ∀ k, Set (NativeMarkSource 96 k)}
-    {N : NormalMeanChart (StressCoordinateModel n) (criticalDim n - n) Fₙ eₙ scaleₙ} {y : E n}
-    (P : MaterialHaarRoom μ body N y)
-    (hstd : P.basis = (EuclideanSpace.basisFun (Fin n) ℝ).toBasis)
-    (α : ℝ) (hα : 0 < α)
-    (j_slot : Fin P.count) (c : E n) (hc : c ∈ P.window)
-    (t : body (P.sheet j_slot) (P.arity j_slot))
-    (win_orig : Set (E n)) (hwin : P.window = win_orig)
-    (target_freq : StrongDual ℝ (E n))
-    (ε floor cap_ang freq Bβ B_gram B_comp B_left : ℝ)
-    (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
-    (met : StressCoordinateModel n ≃L[ℝ] StrongDual ℝ (StressCoordinateModel n))
-    (hstress : N.stress = j₀) (hmet : N.metric c = met)
-    (row_c : StressCoordinateModel n →L[ℝ] E (criticalDim n - n))
-    (drow_c : E n →L[ℝ] StressCoordinateModel n →L[ℝ] E (criticalDim n - n))
-    (hrow : N.row c = row_c) (hdrow : fderiv ℝ N.row c = drow_c)
-    (ξ₀ : StrongDual ℝ (E n)) (r₀ : Fin 2 → StrongDual ℝ (E n))
-    (l₀ : Fin 2 → StressCoordinateModel n) (H₀ : Matrix (Fin n) (Fin n) ℂ)
-    (hfreq : (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = ξ₀)
-    (hright : (P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = r₀)
-    (hleft : (P.original j_slot).angular.left (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = l₀)
-    (hhess : (P.original j_slot).angular.hessian (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = H₀)
-    (hfreq_tgt : α • ξ₀ = target_freq)
-    (hsep : Endpoint.SpectralSeparated (P.slotFieldRatio j_slot c t) ε)
-    (hcorank₀ : Module.finrank ℝ (mixedStressPencil N.stress (N.row c)
-      ((P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val))).ker = 2)
-    (hfloor_bd : ∀ u : E n, floor * ‖u‖ ^ 2 ≤
-      markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u)
-    (him_bd : ‖markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang)
-    (hre_bd : ‖markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang)
-    (hfreq_bd : ‖α • ξ₀‖ ≤ freq)
-    (hright_bd : ‖(fun l : Fin 2 => (radialGainFactor n α / α) • r₀ l)‖ ≤ Bβ)
-    (hleft_bd : ∀ i : Fin 2, ‖(radialGainFactor n α / α)⁻¹ • l₀ i‖ ≤ B_left)
-    (hgram_bd :
-      let pair := nativePhysicalPair j₀ met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis row_c drow_c ξ₀ r₀ l₀
-      gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram)
-    (hcomp_bd :
-      ContinuousLinearMap.opNorm (E := StrongDual ℝ row_c.ker) (F := StrongDual ℝ (E n))
-        (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ row_c (α • ξ₀)) ≤ B_comp) :
-    ∃ (yc : E n) (P_α : MaterialHaarRoom μ body N yc)
-      (j_slot' : Fin P_α.count) (hc' : c ∈ P_α.window) (t' : body (P_α.sheet j_slot') (P_α.arity j_slot')),
-      P_α.window = win_orig ∧
-      Nonempty (SlotInverseConditioning P_α j_slot' c hc' t' ε floor cap_ang B_gram B_comp B_left) ∧
-      (P_α.original j_slot').frequency (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val) = target_freq ∧
-      ‖(P_α.original j_slot').frequency (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val)‖ ≤ freq ∧
-      ‖(P_α.original j_slot').angular.right (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val)‖ ≤ Bβ := by
-  subst hrow; subst hdrow
-  let Pα := scaleMaterialHaarRoom P α hα
-  let tα : body (Pα.sheet j_slot) (Pα.arity j_slot) := t
-  refine ⟨y, Pα, j_slot, hc, tα, hwin, ⟨?_⟩, ?_, ?_, ?_⟩
-  · refine slotInverseConditioning_of_scaled_cell P hstd α hα j_slot c hc t
-      ε floor cap_ang B_gram B_comp B_left hsep hcorank₀ ?_ ?_ ?_ ?_ ?_ ?_
-    · dsimp only; rw [hhess]; exact hfloor_bd
-    · dsimp only; rw [hhess]; exact him_bd
-    · dsimp only; rw [hhess]; exact hre_bd
-    · dsimp only; rw [hleft]; exact hleft_bd
-    · dsimp only; rw [hfreq, hright, hleft, hstress, hmet, hstd]; exact hgram_bd
-    · dsimp only; rw [hstress, hfreq]; exact hcomp_bd
-  · change α • (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val) = target_freq
-    rw [hfreq]; exact hfreq_tgt
-  · change ‖α • (P.original j_slot).frequency (c, (P.original j_slot).offset c + P.samplingRadius • t.val)‖ ≤ freq
-    rw [hfreq]; exact hfreq_bd
-  · change ‖fun l : Fin 2 => (radialGainFactor n α / α) •
-        (P.original j_slot).angular.right (c, (P.original j_slot).offset c + P.samplingRadius • t.val) l‖ ≤ Bβ
-    rw [hright]; exact hright_bd
-
-
-private lemma build_cell_room_and_conditioning_pack
-    {n : ℕ} {M : Type uM}
-    [TopologicalSpace M] [T2Space M] [CompactSpace M]
-    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M]
-    {Fₙ : M → E (criticalDim n)} {eₙ : OpenPartialHomeomorph M (E n)} {scaleₙ : ℝ}
-    {H : Type*} {μ : H → ∀ k, Measure (NativeMarkSource 96 k)}
-    {body : H → ∀ k, Set (NativeMarkSource 96 k)}
-    {N : NormalMeanChart (StressCoordinateModel n) (criticalDim n - n) Fₙ eₙ scaleₙ} {y : E n}
-    (P_old : MaterialHaarRoom μ body N y)
-    (sheet₀ : H) (d₀ : ℕ)
-    (mark_cell : E n → body sheet₀ d₀ → MeanAngularMark n)
-    (offset : E n → NativeMarkSource 96 d₀)
-    (freqFn : E n × NativeMarkSource 96 d₀ → StrongDual ℝ (E n))
-    (G_ang : NativeAngularField N (EuclideanSpace.basisFun (Fin n) ℝ).toBasis (fderiv ℝ N.row)
-      freqFn (y, offset y))
-    (hoffsetSmooth : ContDiffOn ℝ ∞ offset P_old.window)
-    (hinside : ∀ z ∈ P_old.window, ∀ t : body sheet₀ d₀, (z, offset z + P_old.samplingRadius • t.val) ∈ G_ang.guard)
-    (hrealizes : ∀ z ∈ P_old.window, ∀ t : body sheet₀ d₀,
-      let p := (z, offset z + P_old.samplingRadius • t.val)
-      mark_cell z t = N.complexColumnMark z (freqFn p) (G_ang.right p 0) (G_ang.right p 1) (G_ang.gaussianMass p))
-    (hmass : 0 < compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀) univ)
-    (hinteg : ∀ z ∈ P_old.window, Integrable (fun t => N.primaryIntegrand z (mark_cell z t))
-      (compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀)))
-    (hreg : ContDiffOn ℝ ∞ (fun z => N.primaryColumn z
-      (compactMaterialHaar (body sheet₀ d₀) (μ sheet₀ d₀)) (mark_cell z)) P_old.window)
-    (α : ℝ) (hα : 0 < α)
-    (c : E n) (hc : c ∈ P_old.window) (t_cell : body sheet₀ d₀)
-    (win_orig : Set (E n)) (hwin : P_old.window = win_orig)
-    (target_freq : StrongDual ℝ (E n))
-    (ε floor cap_ang freq Bβ B_gram B_comp B_left : ℝ)
-    (j₀ : StressCoordinateModel n ≃ₗ[ℝ] SymmetricSquare (E n))
-    (met : StressCoordinateModel n ≃L[ℝ] StrongDual ℝ (StressCoordinateModel n))
-    (hstress : N.stress = j₀) (hmet : N.metric c = met)
-    (row_c : StressCoordinateModel n →L[ℝ] E (criticalDim n - n))
-    (drow_c : E n →L[ℝ] StressCoordinateModel n →L[ℝ] E (criticalDim n - n))
-    (hrow : N.row c = row_c) (hdrow : fderiv ℝ N.row c = drow_c)
-    (ξ₀ : StrongDual ℝ (E n)) (r₀ : Fin 2 → StrongDual ℝ (E n))
-    (l₀ : Fin 2 → StressCoordinateModel n) (H₀ : Matrix (Fin n) (Fin n) ℂ)
-    (hfreq : freqFn (c, offset c + P_old.samplingRadius • t_cell.val) = ξ₀)
-    (hright : G_ang.right (c, offset c + P_old.samplingRadius • t_cell.val) = r₀)
-    (hleft : G_ang.left (c, offset c + P_old.samplingRadius • t_cell.val) = l₀)
-    (hhess : G_ang.hessian (c, offset c + P_old.samplingRadius • t_cell.val) = H₀)
-    (hfreq_tgt : α • ξ₀ = target_freq)
-    (hsep : Endpoint.SpectralSeparated
-      (nativePhysicalRatio N.stress (N.metric c) (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-        (N.row c) (fderiv ℝ N.row c)
-        (freqFn (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.right (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.left (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.hessian (c, offset c + P_old.samplingRadius • t_cell.val))) ε)
-    (hcorank₀ : Module.finrank ℝ (mixedStressPencil N.stress (N.row c)
-      (freqFn (c, offset c + P_old.samplingRadius • t_cell.val))).ker = 2)
-    (hfloor_bd : ∀ u : E n, floor * ‖u‖ ^ 2 ≤
-      markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u)
-    (him_bd : ‖markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang)
-    (hre_bd : ‖markHessianForm (α • H₀) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang)
-    (hfreq_bd : ‖α • ξ₀‖ ≤ freq)
-    (hright_bd : ‖(fun l : Fin 2 => (radialGainFactor n α / α) • r₀ l)‖ ≤ Bβ)
-    (hleft_bd : ∀ i : Fin 2, ‖(radialGainFactor n α / α)⁻¹ • l₀ i‖ ≤ B_left)
-    (hgram_bd :
-      let pair := nativePhysicalPair j₀ met (EuclideanSpace.basisFun (Fin n) ℝ).toBasis row_c drow_c ξ₀ r₀ l₀
-      gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram)
-    (hcomp_bd :
-      ContinuousLinearMap.opNorm (E := StrongDual ℝ row_c.ker) (F := StrongDual ℝ (E n))
-        (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ row_c (α • ξ₀)) ≤ B_comp) :
-    ∃ (yc : E n) (P_α : MaterialHaarRoom μ body N yc)
-      (j_slot' : Fin P_α.count) (hc' : c ∈ P_α.window) (t' : body (P_α.sheet j_slot') (P_α.arity j_slot')),
-      P_α.window = win_orig ∧
-      Nonempty (SlotInverseConditioning P_α j_slot' c hc' t' ε floor cap_ang B_gram B_comp B_left) ∧
-      (P_α.original j_slot').frequency (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val) = target_freq ∧
-      ‖(P_α.original j_slot').frequency (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val)‖ ≤ freq ∧
-      ‖(P_α.original j_slot').angular.right (c, (P_α.original j_slot').offset c + P_α.samplingRadius • t'.val)‖ ≤ Bβ := by
-  let P_cell : MaterialHaarRoom μ body N y :=
-    { count := 1
-      positiveCount := Nat.one_pos
-      sheet := fun _ => sheet₀
-      arity := fun _ => d₀
-      mark := fun _ => mark_cell
-      graph := P_old.graph
-      coordinates := P_old.coordinates
-      window := P_old.window
-      openWindow := P_old.openWindow
-      atCenter := P_old.atCenter
-      basis := (EuclideanSpace.basisFun (Fin n) ℝ).toBasis
-      samplingRadius := P_old.samplingRadius
-      radius_pos := P_old.radius_pos
-      original := fun _ =>
-        { anchor := (y, offset y)
-          frequency := freqFn
-          angular := G_ang
-          offset := offset
-          offsetSmooth := hoffsetSmooth
-          inside := hinside
-          realizes := hrealizes }
-      inGraph := P_old.inGraph
-      inDomain := P_old.inDomain
-      mass := fun _ => hmass
-      integrable := fun z hz _ => hinteg z hz
-      regular := fun _ => hreg }
-  exact scaled_cell_conditioning_pack P_cell rfl α hα 0 c hc t_cell
-    win_orig hwin target_freq ε floor cap_ang freq Bβ B_gram B_comp B_left
-    j₀ met hstress hmet row_c drow_c hrow hdrow ξ₀ r₀ l₀ H₀
-    hfreq hright hleft hhess hfreq_tgt hsep hcorank₀
-    hfloor_bd him_bd hre_bd hfreq_bd hright_bd hleft_bd hgram_bd hcomp_bd
-
-
-set_option diagnostics true in
-set_option diagnostics.threshold 200 in
-set_option maxHeartbeats 4500000 in
 private theorem slotConditioning_of_halfRadius_book
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -482,17 +255,15 @@ private theorem slotConditioning_of_halfRadius_book
   let fz : book.Address i true := bank.frozen l
   obtain ⟨observer, member, hclose⟩ := hreg_win j_p
   let live : book.Address i true := bank.matched l observer member
-  trace "SCT_STEP_1_after_live"
   have hbox := paid.box j_p
   have hinto : P_old.window ⊆ Metric.ball y (paid.radius j_p) := by
     intro z hz; exact mem_iInter.mp (paid.window_eq ▸ hz).2 j_p
-  -- Build the 1-slot `MaterialHaarRoom` via `build_cell_room_and_conditioning_pack`
+  -- Build the 1-slot `MaterialHaarRoom` via `build_cell_room_of_paid_cell`
   let T := book.template i true fz.room
   let cell := T.cell fz.center
   let src := T.source fz.center.val
   let stem := (fz.mark, fz.action)
   let jet := frozen_mean_jet R.normal stem
-  let offset := fun z => cell.sectionPoint (jet z)
   have hTpaid := T.paid fz.center
   have hscale_r := hTpaid.2.2.1
   have op_g := hTpaid.2.2.2.2.1
@@ -501,54 +272,13 @@ private theorem slotConditioning_of_halfRadius_book
   have hrad := hbox.1
   have hdom := hbox.2.1
   have hprice := hbox.2.2
-  have hyc : y ∈ Metric.ball y (paid.radius j_p) := Metric.mem_ball_self hrad
-  let freqFn : E n × NativeMarkSource 96 cell.d → StrongDual ℝ (E n) :=
-    fun p => src.chart (1, cell.angle (frozen_mean_point (N := R.normal) cell stem p))
-  trace "SCT_STEP_2_before_Gang"
-  have hcenter_dom := hdom hyc
-  have hcenter_works := (hprice y hyc).1
-  let G_ang : NativeAngularField R.normal eb (fderiv ℝ R.normal.row) freqFn (y, offset y) :=
-    frozen_purchased_angular_field (N := R.normal) (hy := hcenter_dom)
-      (metric := met) (basis := eb) (source := src) (cell := cell) (stem := stem)
-      (opened := op_g) (smooth := sm_g) (works := hcenter_works)
-      (registeredStressCoordinateMetric_positive n)
-  trace "SCT_STEP_2a_Gang_done"
-  have hoffsetSmooth : ContDiffOn ℝ ∞ offset P_old.window := by
-    intro z hz
-    have hz_box := hinto hz
-    have hjet : ContDiffAt ℝ ∞ jet z :=
-      (frozen_mean_jet_smooth R.normal stem).contDiffAt
-        (R.normal.openDomain.mem_nhds (hdom hz_box))
-    have hsection := (hprice z hz_box).1.2.1
-    exact (hsection.comp z hjet).contDiffWithinAt
-  trace "SCT_STEP_2b_offset_done"
-  have hinside_cell : ∀ z ∈ P_old.window, ∀ t : bodies fz.haarSheet cell.d,
-      (z, offset z + P_old.samplingRadius • t.val) ∈ G_ang.guard := by
-    intro z hz t
-    have hz_box := hinto hz
-    obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, fiber⟩ := (hprice z hz_box).1
-    have hmember := (fiber P_old.samplingRadius P_old.radius_pos hscale_paid).1 t.property
-    exact ⟨hdom hz_box, hmember⟩
-  trace "SCT_STEP_3_before_hpaid_at"
   have hpaid_at := fz.haar_gaussian_field_with_pair_at_scale (registry := book) (N := R.normal)
     (registeredStressCoordinateMetric_positive n) R.tensor_eq
     (fun _ k => nativeMark_volume_haar k) (fun _ d => nativeSamplingUnitBall_compact d)
-    (fun _ d => nativeSamplingUnitBall_pos d volume)
+    (fun _ d => @nativeSamplingUnitBall_pos d volume (nativeMark_volume_haar d))
     y (paid.direction j_p) (paid.radius j_p) hbox P_old.samplingRadius P_old.radius_pos hscale_le
-  trace "SCT_STEP_4_before_hrealizes"
   let mark_cell : E n → bodies fz.haarSheet cell.d → MeanAngularMark n :=
     fz.haarMarkAtScale (registry := book) (N := R.normal) P_old.samplingRadius
-  have hrealizes_cell : ∀ z ∈ P_old.window, ∀ t : bodies fz.haarSheet cell.d,
-      let p := (z, offset z + P_old.samplingRadius • t.val)
-      mark_cell z t = R.normal.complexColumnMark z (freqFn p) (G_ang.right p 0) (G_ang.right p 1)
-        (G_ang.gaussianMass p) := by
-    intro z _ t
-    let pt := (jet z, offset z + P_old.samplingRadius • t.val)
-    exact complexColumnMark_one_mul_one R.normal z
-      (src.chart (1, cell.angle pt)) (cell.right pt 0) (cell.right pt 1)
-      (nativeGaussianMass (markHessianForm (cell.hessian pt) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM))
-      rfl
-  trace "SCT_STEP_5_before_hratio"
   -- Transport `key_ang` to `t_cell : bodies fz.haarSheet cell.d` via `menu.sourceAngle`
   let t_cell : bodies fz.haarSheet cell.d :=
     ⟨(menu.sourceAngle bank hx stamp kernel frames j_p key_ang.val : NativeMarkSource 96 cell.d),
@@ -567,11 +297,7 @@ private theorem slotConditioning_of_halfRadius_book
   let H_nom := cell.hessian pt_nom
   have hratio_cell :
       nativePhysicalRatio R.normal.stress (R.normal.metric c) eb
-        (R.normal.row c) (fderiv ℝ R.normal.row c)
-        (freqFn (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.right (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.left (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.hessian (c, offset c + P_old.samplingRadius • t_cell.val)) =
+        (R.normal.row c) (fderiv ℝ R.normal.row c) ξ_nom r_nom l_nom H_nom =
       R.packet.fieldRatio (labels j_p) c θ_r := by
     have h1 :
         nativePhysicalRatio R.normal.stress (R.normal.metric c) eb
@@ -582,65 +308,49 @@ private theorem slotConditioning_of_halfRadius_book
     have h2 : R.packet.fieldRatio (labels j_p) c θ_r = P_old.fieldRatio j_p c key_ang :=
       hratio_whole.1 c hcP θ_r
     exact h1.trans (hratio_old_fz.symm.trans h2.symm)
-  trace "SCT_STEP_6_before_hfreq_old"
   -- 2. Frequency equality with `R.packet.original j_r`
   have hfreq_old : (P_old.original j_p).frequency
         (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) = ξ_nom := by
     have htuple := menu.sheet_gaussian_at_shift bank hx stamp kernel frames j_p c hmet_c
       P_old.samplingRadius key_ang.val 1
-    simpa only [MaterialHaarRoom.sheetPolynomial, one_smul] using congrArg Prod.fst htuple
+    have h1 := congrArg Prod.fst htuple
+    have h2 : (P_old.sheetPolynomial j_p 1
+        (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) 1).frequency =
+        (P_old.original j_p).frequency
+          (c, (P_old.original j_p).offset c + P_old.samplingRadius • key_ang.val) := by
+      simp only [MaterialHaarRoom.sheetPolynomial, one_smul]
+    have h3 : (fz.gaussianRaw book
+        (P_old.samplingRadius • t_cell.val, frozen_mean_host R.normal stem c)).1 = ξ_nom := by
+      unfold OriginalTerminalTemplates.Address.gaussianRaw jointPhysicalGaussianRaw frozen_mean_host
+      rfl
+    exact h2.symm.trans (h1.trans h3)
   have hfreq_tgt : α • ξ_nom =
       (R.packet.original (labels j_p)).frequency
         (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val) :=
     (congrArg (α • ·) hfreq_old.symm).trans (hratio_whole.2.2 c hcP θ_r).symm
-  trace "SCT_STEP_7_before_hA"
   -- 3. Apply Stage-A & Stage-B/C half-radius conditioning bounds at `(fz.room, fz.center)`
   have hdist_c : dist (jet c) ((live.mark, live.action), live.nominalJetPair book) ≤ r_half :=
     (hclose c hcP).le
   have hA := hStageA fz.room fz.center observer live.selected (jet c) hdist_c
     P_old.samplingRadius hscale_half t_cell.val t_cell.property α hα_half
-  trace "SCT_STEP_8_before_hB"
   have hRinv := fullMetricRowJetPrice_rightInverse hinv
   have hB := hStageB fz.room fz.center observer live.selected (jet c) hdist_c hRinv
     P_old.samplingRadius hscale_half t_cell.val t_cell.property α hα_half
-  trace "SCT_STEP_9_before_build"
-  have hcorank₀ : Module.finrank ℝ (mixedStressPencil R.normal.stress (R.normal.row c)
-      (freqFn (c, offset c + P_old.samplingRadius • t_cell.val))).ker = 2 :=
-    pencil_ker_finrank_of_stress_eq R.tensor_eq (R.normal.row c) ξ_nom
-      (mixedStressPencil_ker_finrank_of_works (hprice c (hinto hcP)).1 (hinside_cell c hcP t_cell).2)
   have hsep_p : Endpoint.SpectralSeparated
       (nativePhysicalRatio R.normal.stress (R.normal.metric c) eb
-        (R.normal.row c) (fderiv ℝ R.normal.row c)
-        (freqFn (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.right (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.left (c, offset c + P_old.samplingRadius • t_cell.val))
-        (G_ang.hessian (c, offset c + P_old.samplingRadius • t_cell.val))) ε_sep :=
+        (R.normal.row c) (fderiv ℝ R.normal.row c) ξ_nom r_nom l_nom H_nom) ε_sep :=
     hratio_cell.symm ▸ hsep
-  have hfloor_bd : ∀ u : E n, floor * ‖u‖ ^ 2 ≤
-      markHessianForm (α • H_nom) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM u u := hA.1
-  have him_bd : ‖markHessianForm (α • H_nom) (EuclideanSpace.equiv (Fin n) ℝ) Complex.imCLM‖ ≤ cap_ang := hA.2.1
-  have hre_bd : ‖markHessianForm (α • H_nom) (EuclideanSpace.equiv (Fin n) ℝ) Complex.reCLM‖ ≤ cap_ang := hA.2.2.1
-  have hfreq_bd : ‖α • ξ_nom‖ ≤ freq := hA.2.2.2.1
-  have hright_bd : ‖(fun l : Fin 2 => (radialGainFactor n α / α) • r_nom l)‖ ≤ Bβ := hA.2.2.2.2.1
-  have hleft_bd : ∀ l : Fin 2, ‖(radialGainFactor n α / α)⁻¹ • l_nom l‖ ≤ B_left := hA.2.2.2.2.2
-  have hgram_bd :
-      let pair := nativePhysicalPair j₀ met eb (jet c).2.1 (jet c).2.2 ξ_nom r_nom l_nom
-      gramPriceMajorant n (α • phaseRowGram pair.1 pair.2) ≤ B_gram := hB.1
-  have hcomp_bd :
-      ContinuousLinearMap.opNorm (E := StrongDual ℝ (jet c).2.1.ker) (F := StrongDual ℝ (E n))
-        (σ₁₂ := RingHom.id ℝ) (mixedStressRangeSection j₀ (jet c).2.1 (α • ξ_nom)) ≤ B_comp := hB.2
-  exact build_cell_room_and_conditioning_pack (H := Host) (μ := laws) (body := bodies)
-    P_old fz.haarSheet cell.d mark_cell offset freqFn G_ang
-    hoffsetSmooth hinside_cell hrealizes_cell
+  exact build_cell_room_of_paid_cell (H := Host) (μ := laws) (body := bodies)
+    P_old R.tensor_eq (registeredStressCoordinateMetric_positive n)
+    fz.haarSheet src cell stem op_g sm_g hrad hdom hinto hscale_paid
+    (fun z hz => (hprice z hz).1)
+    mark_cell (fun _ _ _ => rfl)
     hpaid_at.1 (fun z hz => (hpaid_at.2.2.2 z (hinto hz)).1) (hpaid_at.2.2.1.mono hinto)
     α hα_pos c hcP t_cell R.packet.window hwindow.symm
     ((R.packet.original (labels j_p)).frequency
       (c, (R.packet.original (labels j_p)).offset c + R.packet.samplingRadius • θ_r.val))
-    ε_sep floor cap_ang freq Bβ B_gram B_comp B_left j₀ met R.tensor_eq hmet_c
-    (jet c).2.1 (jet c).2.2 rfl rfl
-    ξ_nom r_nom l_nom H_nom
-    rfl rfl rfl rfl hfreq_tgt hsep_p hcorank₀
-    hfloor_bd him_bd hre_bd hfreq_bd hright_bd hleft_bd hgram_bd hcomp_bd
+    ε_sep floor cap_ang freq Bβ B_gram B_comp B_left hmet_c
+    hfreq_tgt hsep_p hA.1 hA.2.1 hA.2.2.1 hA.2.2.2.1 hA.2.2.2.2.1 hA.2.2.2.2.2 hB.1 hB.2
 
 /-- **Exact Radial-Room Trace to Scaled 1-Slot `SlotInverseConditioning` Bridge**:
 From `trace : OriginalRadialRoomTrace (δ₁ := δ₁) bank R true`, `SpectralSeparated` of
