@@ -1413,26 +1413,49 @@ theorem exists_stage_twoBand_closure_pack
     case uWindow =>
       exact (fun a z hz => by rw [hGradeNext]; exact hUprice0 a z hz)
     case uLeading =>
-      exact (by
-        have hOrd0Eq : quarticFeedbackSourceOrder m₀ depthₛ 0 = ord.L.order₀ := by
-          rw [ord.L.horder₀, ord.L.hm₀, ord.L.hdepth]; rfl
+      let order₀ := quarticFeedbackSourceOrder m₀ depthₛ 0
+      have hOrd0Eq : order₀ = ord.L.order₀ := by
+        rw [ord.L.horder₀, ord.L.hm₀, ord.L.hdepth] <;> rfl
+      have hle : order₀ ≤ ord.L.N_U := by
+        rw [hOrd0Eq, ord.L.hNU]
+        exact le_max_left _ _
+      have hq := (Nat.add_le_add_right hle 1).trans ord.hQord0_NU
+      have hfee : attCoeff_0 order₀ ord.L.P_U ≤ (C_prim : ℝ) := by
         rw [hOrd0Eq]
-        exact hUattAll ord.L.order₀ ord.L.P_U (by
-          have h1 := ord.hQord0_NU; have h2 : ord.L.order₀ ≤ ord.L.N_U := by rw [ord.L.hNU]; exact le_max_left _ _
-          exact (Nat.add_le_add_right h2 1).trans h1) ((bookOf cost₁).2 0) (Real.le_coe_toNNReal _) hLossCovLe)
+        exact Real.le_coe_toNNReal _
+      exact hUattAll order₀ ord.L.P_U hq ((bookOf cost₁).2 0) hfee hLossCovLe
     case uHigh =>
-      exact (by
-        have hNUeq : max (quarticFeedbackSourceOrder m₀ depthₛ 0) (max (ord.L.N_Y + 3 + depthₛ) (ord.L.L₂_stage2 + 3 + depthₛ)) = ord.L.N_U := by
-          rw [ord.L.hNU, ord.L.horder₀, ord.L.hNin0, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth]; rfl
+      let nU := max (quarticFeedbackSourceOrder m₀ depthₛ 0)
+        (max (ord.L.N_Y + 3 + depthₛ) (ord.L.L₂_stage2 + 3 + depthₛ))
+      have hNUeq : nU = ord.L.N_U := by
+        rw [ord.L.hNU, ord.L.horder₀, ord.L.hNin0, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth] <;> rfl
+      have hq := (Nat.add_le_add_right (le_of_eq hNUeq) 1).trans ord.hQord0_NU
+      have hfee : attCoeff_0 nU ord.L.P_U ≤ (C_P1_val.toNNReal : ℝ) := by
         rw [hNUeq]
-        exact hUattAll ord.L.N_U ord.L.P_U ord.hQord0_NU P₁_hi
-          ((le_max_left _ _).trans (Real.le_coe_toNNReal _)) hLossCovLe)
+        exact (le_max_left _ _).trans (Real.le_coe_toNNReal _)
+      exact hUattAll nU ord.L.P_U hq P₁_hi hfee hLossCovLe
     case uTailY =>
-      exact (hUattAll _ _ (by rw [← hE_L20]; exact ord.hQord0_L20) P₁_hi
-        (by rw [← hE_L20]; exact ((le_max_left _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
+      let need := twoBandStageAReqOrder.{uM, 0} n stage M (StressCoordinateModel n)
+        par floor cap_ang hfloor hcap_ang.le 0 ord.L.grade_hi₀ ord.L.P_Y
+      let mom := twoBandStageAReqMoment.{uM, 0} n stage M (StressCoordinateModel n)
+        par floor cap_ang hfloor hcap_ang.le 0 ord.L.grade_hi₀ ord.L.P_Y
+      have he : ord.L.L₂_stage0 = need := hE_L20
+      have hq := (Nat.add_le_add_right (le_of_eq he.symm) 1).trans ord.hQord0_L20
+      have hfee : attCoeff_0 need mom ≤ C_P1_val := by
+        rw [← he]
+        exact (le_max_left _ _).trans (le_max_right _ _)
+      exact hUattAll need mom hq P₁_hi (hfee.trans (Real.le_coe_toNNReal _)) hLossCovLe
     case uTailZ =>
-      exact (hUattAll _ _ (by rw [← hE_L21]; exact ord.hQord0_L21) P₁_hi
-        (by rw [← hE_L21]; exact ((le_max_right _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
+      let need := twoBandStageAReqOrder.{uM, 0} n stage M (StressCoordinateModel n)
+        par floor cap_ang hfloor hcap_ang.le 1 ord.L.grade_hi₁ ord.L.P_Z
+      let mom := twoBandStageAReqMoment.{uM, 0} n stage M (StressCoordinateModel n)
+        par floor cap_ang hfloor hcap_ang.le 1 ord.L.grade_hi₁ ord.L.P_Z
+      have he : ord.L.L₂_stage1 = need := hE_L21
+      have hq := (Nat.add_le_add_right (le_of_eq he.symm) 1).trans ord.hQord0_L21
+      have hfee : attCoeff_0 need mom ≤ C_P1_val := by
+        rw [← he]
+        exact (le_max_right _ _).trans (le_max_right _ _)
+      exact hUattAll need mom hq P₁_hi (hfee.trans (Real.le_coe_toNNReal _)) hLossCovLe
     case uMeanHigh =>
       exact hMean0_hi
     case carrierTransfer =>
