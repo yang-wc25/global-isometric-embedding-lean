@@ -149,6 +149,12 @@ section StageClosurePack
 
 universe uM uL
 
+private theorem stageKeyPair {k : ℕ} {A : Type*} {B : Type*} (hk : 0 < k)
+    (o : Fin k → A) (c s : Fin k → B) (hs : ∀ u, s u = c u) (u : Fin k) :
+    o (idxClamp hk u.val) = o u ∧ c (idxClamp hk u.val) = s u := by
+  rw [idxClamp_lt hk u]
+  exact ⟨rfl, (hs u).symm⟩
+
 private theorem radial_arity_le_of_trace
     {n : ℕ} {M : Type uM} {L : Type uL}
     [TopologicalSpace M] [T2Space M] [CompactSpace M]
@@ -1373,6 +1379,12 @@ theorem exists_stage_twoBand_closure_pack
       (by rw [← hE_H1]; exact ord.L.hHrow1_le_root.trans ord.hLroot_le_J2)
       (by rw [← hE_H2]; exact ord.L.hHrow2_le_root.trans ord.hLroot_le_J2)
       R_hit hRhit0 hRhit1 hRhitCross
+    have ctr₀ : ∀ u : Fin (Fintype.card lay₀), (src₀ u).center =
+        physicalLatticeSite (step₀ : ℝ) (pick₀ u).2.val :=
+      fun u => (hRegMeta₀ u).2.1
+    have ctr₁ : ∀ v : Fin (Fintype.card lay₁), (src₁ v).center =
+        physicalLatticeSite (step₁ : ℝ) (pick₁ v).2.val :=
+      fun v => (hRegMeta₁ v).2.1
     have giveSources := giveBounds φ_L φ_R tune_L tune_R keyOwner_L keyOwner_R keyCenter_L keyCenter_R keyScale_L keyScale_R
       hTuneLEq (fun _ => rfl) (fun _ => rfl) src₀ src₁
     refine giveSources ?leftKeyMeta
@@ -1390,14 +1402,10 @@ theorem exists_stage_twoBand_closure_pack
       ⟨le_of_eq hE_L22.symm, hE_PZ⟩
       md₀ ?uMeanHigh ?runBandOne
       ?correction
-    case leftKeyMeta =>
-      exact (fun u => ⟨(hRegMeta₀ u).2.2.2.1, (hRegMeta₀ u).2.2.2.2.1⟩)
-    case rightKeyMeta =>
-      exact (fun v => ⟨(hRegMeta₁ v).2.2.2.1, (hRegMeta₁ v).2.2.2.2.1⟩)
-    case leftCenter =>
-      exact (fun u => (hRegMeta₀ u).2.1)
-    case rightCenter =>
-      exact (fun v => (hRegMeta₁ v).2.1)
+    case correction =>
+      exact ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
+    case runBandOne =>
+      exact hBand1Runner
     case uRegister =>
       exact hUmeta
     case uSupport =>
@@ -1427,16 +1435,26 @@ theorem exists_stage_twoBand_closure_pack
         (by rw [← hE_L21]; exact ((le_max_right _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
     case uMeanHigh =>
       exact hMean0_hi
-    case correction =>
-      exact ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
-    case runBandOne =>
-      exact hBand1Runner
+    case carrierTransfer =>
+      exact hCarTransferRaw
     case leftKeys =>
       exact hKeyWit_L
     case bothKeys =>
       exact hKeyWit_both
-    case carrierTransfer =>
-      exact hCarTransferRaw
+    case leftCenter =>
+      exact ctr₀
+    case rightCenter =>
+      exact ctr₁
+    case leftKeyMeta =>
+      exact stageKeyPair (k := Fintype.card lay₀) hPos₀
+        (fun j => own (room₀ j).val)
+        (fun j => physicalLatticeSite (step₀ : ℝ) (pick₀ j).2.val)
+        (fun j => (src₀ j).center) ctr₀
+    case rightKeyMeta =>
+      exact stageKeyPair (k := Fintype.card lay₁) hPos₁
+        (fun j => own (room₁ j).val)
+        (fun j => physicalLatticeSite (step₁ : ℝ) (pick₁ j).2.val)
+        (fun j => (src₁ j).center) ctr₁
   case provideCarrier =>
     exact
       -- The intervening draw, packets, atoms, cover and palette definitions are
