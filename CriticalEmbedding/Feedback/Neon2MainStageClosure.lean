@@ -149,6 +149,19 @@ section StageClosurePack
 
 universe uM uL
 
+/-- Transport a statement about a slot without changing the point or ordering of the slots. -/
+private theorem stage_slot_reindex {I : Type*} [Fintype I] (c : I → ℕ) (k : ℕ)
+    (hc : ∀ i, c i = k)
+    (P : Fin (Fintype.card (Σ _i : I, Fin 1 × Fin k)) → I → Prop)
+    (hp : ∀ u, P u ((Fintype.equivFin (Σ _i : I, Fin 1 × Fin k)).symm u).1) :
+    ∀ u : Fin (Fintype.card (Σ i : I, Fin 1 × Fin (c i))),
+      P (Fin.cast (congrArg (fun v : I → ℕ => Fintype.card (Σ i : I, Fin 1 × Fin (v i)))
+        (show c = fun _ => k from funext hc)) u)
+        ((Fintype.equivFin (Σ i : I, Fin 1 × Fin (c i))).symm u).1 := by
+  have h : c = fun _ => k := funext hc
+  subst c
+  exact hp
+
 private theorem stageKeyPair {k : ℕ} {A : Type*} {B : Type*} (hk : 0 < k)
     (o : Fin k → A) (c s : Fin k → B) (hs : ∀ u, s u = c u) (u : Fin k) :
     o (idxClamp hk u.val) = o u ∧ c (idxClamp hk u.val) = s u := by
@@ -1432,6 +1445,12 @@ theorem exists_stage_twoBand_closure_pack
       rw [← heTailZ]
       exact (le_max_right _ _).trans (le_max_right _ _)
     have hUTailZ := hUattAll needZ momZ hqTailZ P₁_hi (hfeeTailZ.trans (Real.le_coe_toNNReal _)) hLossCovLe
+    have align₀ := stage_slot_reindex
+      (I := Σ j : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R j step₀)))
+      (fun q => (atoms₀ q.1 q.2).count) slots (fun _ => rfl)
+    have align₁ := stage_slot_reindex
+      (I := Σ j : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ j step₁)))
+      (fun q => (atoms₁ q.1 q.2).count) slots (fun _ => rfl)
     have giveSources := giveBounds φ_L φ_R tune_L tune_R keyOwner_L keyOwner_R keyCenter_L keyCenter_R keyScale_L keyScale_R
       hTuneLEq (fun _ => rfl) (fun _ => rfl) src₀ src₁
     refine giveSources ?leftKeyMeta
@@ -1449,6 +1468,26 @@ theorem exists_stage_twoBand_closure_pack
       ⟨le_of_eq hE_L22.symm, hE_PZ⟩
       md₀ ?uMeanHigh ?runBandOne
       ?correction
+    case leftCenter =>
+      exact align₀ (fun u p => (src₀ u).center =
+        physicalLatticeSite (step₀ : ℝ) (index₀ p.1 p.2).2.val) ctr₀
+    case rightCenter =>
+      exact align₁ (fun u p => (src₁ u).center =
+        physicalLatticeSite (step₁ : ℝ) (index₁ p.1 p.2).2.val) ctr₁
+    case leftKeyMeta =>
+      exact align₀ (fun u p => keyOwner_L (.inl u.val) = own p.1.val ∧
+          keyCenter_L (.inl u.val) = (src₀ u).center)
+        (stageKeyPair (k := Fintype.card lay₀) hPos₀
+          (fun j => own (room₀ j).val)
+          (fun j => physicalLatticeSite (step₀ : ℝ) (pick₀ j).2.val)
+          (fun j => (src₀ j).center) ctr₀)
+    case rightKeyMeta =>
+      exact align₁ (fun u p => keyOwner_R (.inl u.val) = own p.1.val ∧
+          keyCenter_R (.inl u.val) = (src₁ u).center)
+        (stageKeyPair (k := Fintype.card lay₁) hPos₁
+          (fun j => own (room₁ j).val)
+          (fun j => physicalLatticeSite (step₁ : ℝ) (pick₁ j).2.val)
+          (fun j => (src₁ j).center) ctr₁)
     case correction =>
       exact ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
     case runBandOne =>
@@ -1475,20 +1514,6 @@ theorem exists_stage_twoBand_closure_pack
       exact hKeyWit_L
     case bothKeys =>
       exact hKeyWit_both
-    case leftCenter =>
-      exact ctr₀
-    case rightCenter =>
-      exact ctr₁
-    case leftKeyMeta =>
-      exact stageKeyPair (k := Fintype.card lay₀) hPos₀
-        (fun j => own (room₀ j).val)
-        (fun j => physicalLatticeSite (step₀ : ℝ) (pick₀ j).2.val)
-        (fun j => (src₀ j).center) ctr₀
-    case rightKeyMeta =>
-      exact stageKeyPair (k := Fintype.card lay₁) hPos₁
-        (fun j => own (room₁ j).val)
-        (fun j => physicalLatticeSite (step₁ : ℝ) (pick₁ j).2.val)
-        (fun j => (src₁ j).center) ctr₁
   case provideCarrier =>
     exact
       -- The intervening draw, packets, atoms, cover and palette definitions are
