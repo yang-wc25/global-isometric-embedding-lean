@@ -1,0 +1,6 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredAnchoredMomentBounds
+import CriticalEmbedding.Coefficients.NativeElectionAnchorPrices
+import CriticalEmbedding.Coefficients.NativeElectionActualMixedSource
+import CriticalEmbedding.Coefficients.NativeElectionSpatialFlightPrograms
+
+/-! Compatibility imports for the decomposed proof. -/

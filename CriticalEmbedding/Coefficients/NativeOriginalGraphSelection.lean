@@ -70,7 +70,7 @@ local notation "Nrm" => normalSpace (I := IM) f
 local notation "G" => (Probe «D».atlas → ℝ)
 local notation "Slo" => M × Icc lo hi
 local notation "Marks" => PaidMark n M lo hi
-local notation "Endp" ε':max => UniformEndpoint (M := M) (n := n) (pos := pos) (Nmin := Nmin)
+local notation "Endp" ε':arg => UniformEndpoint (M := M) (n := n) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 
@@ -107,8 +107,6 @@ theorem original_kernel_graph_comparison (hn : 100≤n)
   exact original_native_good_pair_isIso (M := M) (n := n) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) (code := code) «D» raw z m ρ sf θ d ds δ C e y.1 y.2 c b R
     g hn (imm y.1) κ frames hR hf hsol k low high
-
-#print axioms original_kernel_graph_comparison
 
 -- The scale and the floor are uniform in the Fourier data. In particular
 -- neither depends on the endpoint later chosen by the spray election.
@@ -155,5 +153,4 @@ theorem elect_original_kernel_graphs (ord : lo≤hi) (hn : 100≤n)
     (θ := θ) (d := d) (ds := ds) (δ := δ) (C := C) (code := code)
     (lo := lo) (hi := hi) (f := f) (g := g) hn imm hf
 
-#print axioms elect_original_kernel_graphs
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

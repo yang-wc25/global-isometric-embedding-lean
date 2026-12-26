@@ -63,7 +63,6 @@ theorem original_four_directions_on_critical_graph (hn : originalFourThreshold�
   exact original_four_directions_on_critical_graph_of_comparison (n := n) (M := M)
     (native_terminal_comparison (n := n) (M := M)) hn g horizontal U hU Nmin lo hi hl ord
 
-#print axioms original_four_directions_on_critical_graph
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
@@ -178,8 +177,6 @@ theorem physical_pulse_on_critical_graph (hn : originalFourThreshold≤n)
   exact physical_pulse_on_critical_graph_of_comparison (n := n) (M := M)
     (native_terminal_comparison (n := n) (M := M)) hn g horizontal U hU Nmin
 
-#print axioms physical_pulse_on_critical_graph
-#print axioms exists_four_direction_pulse_fiber
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
@@ -209,7 +206,6 @@ theorem four_directions_on_smooth_horizontal_reference (hn : originalFourThresho
   exact four_directions_on_smooth_horizontal_reference_of_comparison (n := n) (M := M)
     (native_terminal_comparison (n := n) (M := M)) hn g₀ g f hf contract U hU Nmin
 
-#print axioms four_directions_on_smooth_horizontal_reference
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
 
@@ -258,7 +254,6 @@ theorem height_and_responding_four_directions (hn : originalFourThreshold≤n) (
   exact height_and_responding_four_directions_of_comparison (n := n) (M := M)
     (native_terminal_comparison (n := n) (M := M)) hn g U hU Nmin
 
-#print axioms height_and_responding_four_directions
 end ReservedHeight
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end
@@ -315,6 +310,5 @@ theorem elected_graphs_for_original_metric (hn : originalFourThreshold≤n) (g :
   exact elected_graphs_for_original_metric_of_comparison (n := n) (M := M)
     (native_terminal_comparison (n := n) (M := M)) hn g U hU Nmin
 
-#print axioms elected_graphs_for_original_metric
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
 end

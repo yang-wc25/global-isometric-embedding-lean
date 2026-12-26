@@ -38,8 +38,6 @@ theorem native_terminal_comparison : TerminalKernelComparison (n := n) (M := M) 
   exact original_kernel_graph_comparison (n := n) (M := M) (pos := pos) (Nmin := Nmin)
     (lo := lo) (hi := hi) (f := f) b «D» raw z m ρ sf θ d ds δ C code g hn imm hf
 
-#print axioms native_terminal_comparison
-
 variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
   («D» : NativeInventory 𝓘(ℝ,CriticalEmbedding.E n) M n pos)
   {Nmin : Fin 2 → ℕ} (raw : «D».Inputs → M → ℝ) (z : NativeInteger n pos Nmin)
@@ -52,7 +50,7 @@ variable (b : Module.Basis (Fin n) ℝ (CriticalEmbedding.E n))
 
 local notation "Nrm" => normalSpace (I := IM) f
 local notation "Slo" => M × Icc lo hi
-local notation "Endp" ε':max => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
+local notation "Endp" ε':arg => UniformEndpoint (n := n) (M := M) (pos := pos) (Nmin := Nmin)
   (lo := lo) (hi := hi) (f := f) (code := code) b «D» raw z sf ds seed m ρ θ d δ C ε'
 
 open CategoryTheory
@@ -108,6 +106,4 @@ theorem exists_native_four_directions (hn : originalFourThreshold≤n)
   exact exists_native_four_directions_of_comparison (n := n) (M := M)
     (native_terminal_comparison (n := n) (M := M)) hn f hf hiF g U hU Nmin lo hi hl ord
 
-#print axioms from_terminal
-#print axioms exists_native_four_directions
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

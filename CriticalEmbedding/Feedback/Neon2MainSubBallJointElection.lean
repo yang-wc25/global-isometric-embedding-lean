@@ -1,0 +1,12 @@
+import CriticalEmbedding.Feedback.Neon2MainSubBallEnlargedCovers
+import CriticalEmbedding.Feedback.Neon2MainSlotConditioningTrace
+import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrataCore
+import CriticalEmbedding.Feedback.Neon2TwoPartitionSupportMembership
+import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
+import CriticalEmbedding.Feedback.Neon2MainTransportSubBall
+import CriticalEmbedding.Feedback.Neon2MainTwoBandCarrierGlue
+import CriticalEmbedding.Feedback.Neon2MainRoomGuardOverlap
+import CriticalEmbedding.Feedback.Neon2MainSubBallRoomStrata
+import CriticalEmbedding.Feedback.Neon2MainSubBallKeyConditioning
+
+/-! Compatibility imports for the decomposed proof. -/
