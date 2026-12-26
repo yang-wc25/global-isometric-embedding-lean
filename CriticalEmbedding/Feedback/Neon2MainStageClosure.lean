@@ -900,6 +900,10 @@ theorem exists_stage_twoBand_closure_pack
   let site := reachedMixedPhysicalSite atlas chosen centers eScale hsmallE g Fout hsmoothFout μ hμ hμ1 stage par state windows
   have hRoomsRaw := hRoomsAt ph0 wv0
   apply Exists.elim hRoomsRaw; intro R hRm1
+  change (∀ x : M, OriginalSpatialSiteRoom (h := criticalDim n - n)
+    (reachedMixedPhysicalSite atlas chosen centers eScale hsmallE g Fout hsmoothFout μ hμ hμ1 stage par state windows)
+    (own x) j₀ met (constRadialLaw HCore (own x)) (constRadialBody HCore (own x))
+    ((radius / 2) * state.amplitude ^ (par.β / 2)) x) at R
   have hRadR := hRm1.1
   have h256 := hRm1.2.1
   have hActObs := hRm1.2.2.1.1
@@ -935,6 +939,8 @@ theorem exists_stage_twoBand_closure_pack
       hGeom.1 hGeom.2.1 hGeom.2.2.1 hGeom.2.2.2.2.2.1 hGeom.2.2.2.2.2.2.1 hGeom.2.2.2.2.2.2.2.1
   have trace₁ := hPartRaw.1
   apply Exists.elim hPartRaw.2; intro E₀ hPart1
+  change ReachedGaussianPartition (H := HCore) (owner := own) (law := constRadialLaw HCore)
+    (body := constRadialBody HCore) R at E₀
   apply Exists.elim hPart1; intro E₁ hPart2
   change ReachedGaussianPartition (H := HCore) (owner := own) (law := constRadialLaw HCore)
     (body := constRadialBody HCore) R₁ at E₁
@@ -1484,21 +1490,25 @@ theorem exists_stage_twoBand_closure_pack
       ?correction
     case leftCenter =>
       intro u
+      change Fin (Fintype.card lay₀) at u
+      refine Eq.trans (ctr₀ u) ?_
       have stepA := sameAddr₀ u u rfl
-      have stepB := congrArg readCenter₀ stepA
-      exact (ctr₀ u).trans stepB
+      exact congrArg readCenter₀ stepA
     case leftKeyMeta =>
       intro u
+      change Fin (Fintype.card lay₀) at u
       have stepA := sameAddr₀ u u rfl
       have howner := congrArg (fun p : I₀ => own p.1.val) stepA
       exact ⟨(raw₀ u).1.trans howner, (raw₀ u).2⟩
     case rightCenter =>
       intro u
+      change Fin (Fintype.card lay₁) at u
+      refine Eq.trans (ctr₁ u) ?_
       have stepA := sameAddr₁ u u rfl
-      have stepB := congrArg readCenter₁ stepA
-      exact (ctr₁ u).trans stepB
+      exact congrArg readCenter₁ stepA
     case rightKeyMeta =>
       intro u
+      change Fin (Fintype.card lay₁) at u
       have stepA := sameAddr₁ u u rfl
       have howner := congrArg (fun p : I₁ => own p.1.val) stepA
       exact ⟨(raw₁ u).1.trans howner, (raw₁ u).2⟩
