@@ -1,5 +1,6 @@
 import CriticalEmbedding.Feedback.Neon2TwoBandRootEntrance
 import CriticalEmbedding.Feedback.Neon2MainStageClosure
+import CriticalEmbedding.Feedback.Neon2TwoPartitionOpenStrata
 import CriticalEmbedding.Feedback.Neon2MainCbkSlotBounds
 import CriticalEmbedding.Feedback.Neon2MainCbkTransportBounds
 
