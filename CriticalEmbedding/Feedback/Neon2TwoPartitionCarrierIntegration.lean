@@ -28,12 +28,11 @@ open CriticalEmbedding.Correction.Phase1
 open CriticalEmbedding.NewBatch01 CriticalEmbedding.NewBatch06 CriticalEmbedding.NewBatch09
 open CriticalEmbedding.SignedPencils CriticalEmbedding.SignedPencils.P03 CriticalEmbedding.SignedPencils.P04
 open CriticalEmbedding.Stress CriticalEmbedding.Coefficients.NativeStress
+open CriticalEmbedding.Coefficients (RetainedSite)
 open CriticalEmbedding.Coefficients.FlagStarRows CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths
-open CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.SprayComparison
 open CriticalEmbedding.Coefficients.FlagStarRows.SmallEndpoint
 open CriticalEmbedding.Coefficients.FlagStarRows.Equatorial
 open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint
-open CriticalEmbedding.Coefficients.FlagStarRows.GlobalPolynomialEndpoint.UniformEndpoint
 open CriticalEmbedding.Coefficients.AngularPolynomial
 open CriticalEmbedding.Coefficients.FlagStarRows.HeldHomotopy
 open CriticalEmbedding.Coefficients.FlagStarRows.KernelTransport
@@ -50,16 +49,40 @@ open CriticalEmbedding.Incidence.ActualCopies
 open CriticalEmbedding.Coefficients.DenseFundedCharacters CriticalEmbedding.Coefficients.DenseRewrittenFunding
 open CriticalEmbedding.Coefficients.FundedInertia CriticalEmbedding.Coefficients.Continuation
 open CriticalEmbedding.Installation CriticalEmbedding.Installation.ElectedHarmonics
-open CriticalEmbedding.Installation.MasterSeparationWindow
 open CriticalEmbedding.Installation.TerminalMetricBudget CriticalEmbedding.Installation.FiniteInstallationFamily
 open CriticalEmbedding.Installation.PulseStageMetricBudget CriticalEmbedding.Installation.TerminalShapeBudget
 open CriticalEmbedding.Feedback.Neon2TwoPartitionJointLLL
 open scoped AtlasParameterInstances
 
-attribute [local instance 2100] ContinuousLinearMap.toNormedAddCommGroup
 attribute [local instance] rewrittenPlaneFintype rewrittenFlagFintype
 
+attribute [local irreducible]
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalUnitChartCore
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.originalCutoffBody
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketShape
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.nominalPacketDerivative
+  CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths.freeMaterialPacket
+  CriticalEmbedding.Coefficients.FlagStarRows.heldChartSquare
+  CriticalEmbedding.Stress.referenceNormalFourColumns
+  CriticalEmbedding.Coefficients.Continuation.retainedPlaneExponent
+  CriticalEmbedding.Incidence.codeDimension
+  CriticalEmbedding.Incidence.groupCount
+  CriticalEmbedding.Incidence.siteColorBound
+  Fintype.equivFin
+  physicalLatticeSite
+
 universe u v
+
+/-- Independent elaborations of a finite physical register use the same
+enumeration once their finite indices have equal values.  This transports
+the original chosen atom, not a second enumeration or election. -/
+private lemma carrier_equivFin_symm_eq_of_val {α : Type*} (i₁ i₂ : Fintype α)
+    (ℓ₁ : Fin (@Fintype.card α i₁)) (ℓ₂ : Fin (@Fintype.card α i₂))
+    (hVal : ℓ₁.val = ℓ₂.val) :
+    (@Fintype.equivFin α i₁).symm ℓ₁ = (@Fintype.equivFin α i₂).symm ℓ₂ := by
+  have hI : i₁ = i₂ := Subsingleton.elim i₁ i₂
+  subst hI
+  exact congrArg (@Fintype.equivFin α i₁).symm (Fin.ext hVal)
 
 /-! ## Section 1: Wide-Body Phase Extension & Two-Register Maps -/
 
@@ -93,10 +116,10 @@ theorem twoPartition_carrier_from_joint_packets
     {met : S ≃L[ℝ] StrongDual ℝ S} {eb : Basis (Fin n) ℝ (E n)} {chart : L → M} {r δ₁ : ℝ}
     {δpos : 0 < δ₁} {cbk : OriginalTerminalTemplates (names := names) (atlas := atlas) (g := g)
       (spray := spray) (fields := fields) j₀ basis₀ chart met eb
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
           (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => (volume : Measure (NativeMarkSource 96 k)))
-      (fun idx (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
+      (fun idx (_ : nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code weight
           (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
           (originalCutoffBody atlas chart idx)) k => nativeSamplingUnitBall k) r}
     (rp : 0 < r) {δhalf : δ₁ ≤ r / 2}
@@ -132,46 +155,21 @@ theorem twoPartition_carrier_from_joint_packets
       ∀ (ph : L → (ℕ ⊕ ℕ) → E n → ℝ) (wv : L → (ℕ ⊕ ℕ) → ℝ),
         let site := physicalMixedSite atlas windows c s small (blocks stage) g₁ F regular μ hμ one
           stage par.β par.beta_pos.le par.fine_width state ph wv
+        let HCore : L → Type _ := fun idx => nominalUnitChartCore (f := f) basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
+          weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
+          (originalCutoffBody atlas chart idx)
         ∀ (own₀ own₁ : M → L)
           (R₀ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₀ p) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
-              (originalCutoffBody atlas chart (own₀ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₀ p)) j₀ g
-              (originalCutoffBody atlas chart (own₀ p))) k => nativeSamplingUnitBall k))
+            (constRadialLaw HCore (own₀ p)) (constRadialBody HCore (own₀ p))
             ((r / 2) * state.amplitude ^ par.β) p)
-          (E₀ : ReachedGaussianPartition
-            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))
-            (owner := own₀)
-            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx)))
-            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))) R₀)
+          (E₀ : ReachedGaussianPartition (H := HCore) (owner := own₀)
+            (law := constRadialLaw HCore) (body := constRadialBody HCore) R₀)
           (trace₀ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₀ p) true)
           (R₁ : ∀ p : M, OriginalSpatialSiteRoom (h := qFrame) site (own₁ p) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
-              (originalCutoffBody atlas chart (own₁ p))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (own₁ p)) j₀ g
-              (originalCutoffBody atlas chart (own₁ p))) k => nativeSamplingUnitBall k))
+            (constRadialLaw HCore (own₁ p)) (constRadialBody HCore (own₁ p))
             ((r / 2) * state.amplitude ^ par.β) p)
-          (E₁ : ReachedGaussianPartition
-            (H := fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))
-            (owner := own₁)
-            (law := constRadialLaw (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx)))
-            (body := constRadialBody (fun idx => nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart idx) j₀ g
-              (originalCutoffBody atlas chart idx))) R₁)
+          (E₁ : ReachedGaussianPartition (H := HCore) (owner := own₁)
+            (law := constRadialLaw HCore) (body := constRadialBody HCore) R₁)
           (trace₁ : ∀ p, OriginalRadialRoomTrace (δ₁ := δ₁) bank (R₁ p) true)
           (order₀ p₀ N₀ sheets₀ degree₀ slots₀ : ℕ) (C₀ : ℝ)
           (order₁ p₁ N₁ sheets₁ degree₁ slots₁ : ℕ) (C₁ : ℝ)
@@ -218,12 +216,7 @@ theorem twoPartition_carrier_from_joint_packets
           let owner : Node → L := Sum.elim (fun a => own₀ a.1.val) (fun k => own₁ k.1.val)
           let anchorM : Node → M := Sum.elim (fun a => a.1.val) (fun k => k.1.val)
           let roomOf : ∀ a : Node, OriginalSpatialSiteRoom (h := qFrame) site (owner a) j₀ met
-            (nativeRadialLaws (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-              (originalCutoffBody atlas chart (owner a))) k => (volume : Measure (NativeMarkSource 96 k))))
-            (nativeRadialBodies (fun (_ : nominalUnitChartCore basis₀ inv raw z mM ρ sf θ d ds ε δ₀ Cm code
-              weight (fun _ _ => 1) Bf parameter (fun a x => (fields.2.1 a x).2) (chart (owner a)) j₀ g
-              (originalCutoffBody atlas chart (owner a))) k => nativeSamplingUnitBall k))
+            (constRadialLaw HCore (owner a)) (constRadialBody HCore (owner a))
             ((r / 2) * state.amplitude ^ par.β) (anchorM a) :=
             fun a => match a with | .inl a => R₀ a.1.val | .inr b => R₁ b.1.val
           let traceOf : ∀ a : Node, OriginalRadialRoomTrace (δ₁ := δ₁) bank (roomOf a) true :=
@@ -293,18 +286,24 @@ theorem twoPartition_carrier_from_joint_packets
                     ∀ (m : (ℕ ⊕ ℕ) →₀ ℤ), m.support ⊆ pal₀ ∪ pal₁ →
                       (∑ l ∈ m.support, |(m l : ℝ)|) ≤ 4 → 2 ≤ m.support.card →
                       let Δ := state.amplitude ^ par.detLoss / (Cdet : ℝ)
-                      Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
+                      Nonempty (MaterialGridCarrierSource (q := qFrame) installed j₀ dual basis rates budget J o m center
                         (materialGridRadius n d₀) (blockExponent stage + 2 * par.β) Δ) ∧
                       (m.support ⊆ pal₀ →
-                        Nonempty (MaterialGridCarrierSource installed j₀ dual basis rates budget J o m center
+                        Nonempty (MaterialGridCarrierSource (q := qFrame) installed j₀ dual basis rates budget J o m center
                           (materialGridRadius n d₀) (blockExponent stage) Δ)) := by
-  classical
   intro T Btrans C_hit
-  obtain ⟨A, hA, P₀, hP, gain, hGain, entry, hEpos, hEone, hCore⟩ :=
-    twoPartition_carrier_from_joint_packets_of_covers rp bank dual basis J stage orderPos par
+  have hPack :=
+    twoPartition_carrier_from_joint_packets_of_covers (windows := windows) rp bank dual basis J stage orderPos par
       Cdet α₀ L₀ Rrow Krow value freqFee hVal hFreqFee hRrow hKrow C_cell_0 C_cell_1 hC0 hC1
-  refine ⟨A, hA, P₀, hP, gain, hGain, entry, hEpos, hEone, ?_⟩
-  intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site
+  apply Exists.elim hPack; intro A hP1
+  apply Exists.elim hP1.2; intro P₀ hP2
+  apply Exists.elim hP2.2; intro gain hP3
+  apply Exists.elim hP3.2; intro entry hP4
+  have hCore := hP4.2.2
+  refine ⟨A, hP1.1, P₀, hP2.1, gain, hP3.1, ?_⟩
+  intro cost rates budget
+  refine ⟨entry, hP4.1, hP4.2.1, ?_⟩
+  intro c s small blocks g₁ F regular μ low hμ one state source std exp hAmp ph wv site HCore
     own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ N₀ sheets₀ degree₀ slots₀ C₀
     order₁ p₁ N₁ sheets₁ degree₁ slots₁ C₁ step₀ step₁ spacing₀ spacing₁
     w₀ w₁ width₀ hwLe within₀ within₁ bumps₀ wide₀ bumps₁ coarseWin₁
@@ -313,20 +312,45 @@ theorem twoPartition_carrier_from_joint_packets
     Sites₀ Sites₁ Bank₀ Bank₁ Node centers owner anchorM roomOf traceOf ticketOf arityOf shapeOf
     ref reading idv coord chartRead rf fine waveB cmpA halo R_hit zone
     packets₀ packets₁ draw hAvoid other later d₀ d₁ index₀ index₁ atoms₀ atoms₁ prim₀ prim₁ U₀ P₀
-  have hAmp1 : state.amplitude ≤ 1 := hAmp.trans hEone
-  obtain ⟨rawCov₀, _, _, src₀, layoutRaw₀, smallBody₀, rows₀⟩ :=
-    E₀.charged_sitewise_native_velocities_with_center_radius R₀ order₀ p₀ N₀ sheets₀ slots₀ C₀ par
+  have hAmp1 : state.amplitude ≤ 1 := hAmp.trans hP4.2.1
+  have hvel₀ :=
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := HCore) (owner := own₀)
+      (law := constRadialLaw HCore) (body := constRadialBody HCore)
+      R₀ E₀ order₀ p₀ N₀ sheets₀ slots₀ C₀ par
       (Or.inl rfl) hAmp1 step₀ spacing₀ w₀ within₀ bumps₀ small count₀ cut₀ rate₀ value hRate₀
       early₀ adm₀ atoms₀ (fun _ _ => le_rfl) other later
-  obtain ⟨rawCov₁, _, _, src₁, layoutRaw₁, smallBody₁, rows₁⟩ :=
-    E₁.charged_sitewise_native_velocities_with_center_radius R₁ order₁ p₁ N₁ sheets₁ slots₁ C₁ par
+  apply Exists.elim hvel₀; intro rawCov₀ h0a
+  apply Exists.elim h0a.2.2; intro src₀ h0b
+  have layoutRaw₀ := h0b.1
+  have smallBody₀ := h0b.2.1
+  have rows₀ := h0b.2.2
+  have hvel₁ :=
+    ReachedGaussianPartition.charged_sitewise_native_velocities_with_center_radius (H := HCore) (owner := own₁)
+      (law := constRadialLaw HCore) (body := constRadialBody HCore)
+      R₁ E₁ order₁ p₁ N₁ sheets₁ slots₁ C₁ par
       (Or.inr rfl) hAmp1 step₁ spacing₁ w₁ within₁ bumps₁ small count₁ cut₁ rate₁ value hRate₁
       early₁ adm₁ atoms₁ (fun _ _ => le_rfl) other later
+  apply Exists.elim hvel₁; intro rawCov₁ h1a
+  apply Exists.elim h1a.2.2; intro src₁ h1b
+  have layoutRaw₁ := h1b.1
+  have smallBody₁ := h1b.2.1
+  have rows₁ := h1b.2.2
   let lay₀ := Σ q : (Σ i : ↥E₀.labels, Fin (Fintype.card (E₀.chargedGridIndex R₀ i step₀))), Fin 1 × Fin slots₀
   let lay₁ := Σ q : (Σ i : ↥E₁.labels, Fin (Fintype.card (E₁.chargedGridIndex R₁ i step₁))), Fin 1 × Fin slots₁
   let room₀ := fun l : Fin U₀.weight.count => ((Fintype.equivFin lay₀).symm l).1.1
   let room₁ := fun l : Fin P₀.weight.count => ((Fintype.equivFin lay₁).symm l).1.1
-  have hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k => (layoutRaw₁.2 k).1
+  have hRoom₀ (u : Fin U₀.weight.count) :
+      E₀.chargedGridRoom R₀ order₀ step₀ atoms₀ u = room₀ u := by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    exact congrArg (fun nd : lay₀ => nd.1.1)
+      (carrier_equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl)
+  have hRoom₁ (k : Fin P₀.weight.count) :
+      E₁.chargedGridRoom R₁ order₁ step₁ atoms₁ k = room₁ k := by
+    unfold ReachedGaussianPartition.chargedGridRoom
+    exact congrArg (fun nd : lay₁ => nd.1.1)
+      (carrier_equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
+  have hSrc₁ : ∀ k, (src₁ k).source = own₁ (room₁ k).val := fun k =>
+    (layoutRaw₁.2 k).1.trans (congrArg (fun i : ↥E₁.labels => own₁ i.val) (hRoom₁ k))
   let phase₁ := twoPartitionWideBand1Phase R₁ E₁ src₁ room₁ w₀ coarseWin₁ hSrc₁
   let phase := twoPartitionPhaseRegister src₀ phase₁ other
   let waves := twoPartitionWaveRegister U₀.weight.count P₀.weight.count (d₀ : ℝ) (d₁ : ℝ) later
@@ -337,6 +361,77 @@ theorem twoPartition_carrier_from_joint_packets
   let cover₁ : MixedPrimaryCover installed P₀ :=
     ⟨rawCov₁.source, rawCov₁.body, fun k => .inr k.val, rawCov₁.closed, rawCov₁.realBody, rawCov₁.imagBody,
       fun _ => Or.inl rfl, rawCov₁.countRate, rawCov₁.loss, rawCov₁.count⟩
+  -- The primaries have just been relabelled and the site phases replaced.
+  -- ChargedPhaseLayout (PhysicalChargedDouble) reads only source/body and
+  -- the actual registered centre/frequency.  Carry its five physical rows
+  -- and the three buffered-room rows individually, across the same indices.
+  have layout₀ : E₀.ChargedBufferedLayout R₀ cover₀ src₀
+      (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀) room₀ := by
+    constructor
+    · intro u
+      have hn := layoutRaw₀.1 u
+      exact ⟨hn.1, hn.2.1, hn.2.2.1, hn.2.2.2.1, hn.2.2.2.2⟩
+    · intro u
+      have hn := layoutRaw₀.2 u
+      refine ⟨?_, ?_, ?_⟩
+      · simpa only [hRoom₀ u] using hn.1
+      · simpa only [hRoom₀ u] using hn.2.1
+      · simpa only [hRoom₀ u] using hn.2.2
+  have layout₁ : E₁.ChargedBufferedLayout R₁ cover₁ src₁
+      (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁) room₁ := by
+    constructor
+    · intro k
+      have hn := layoutRaw₁.1 k
+      exact ⟨hn.1, hn.2.1, hn.2.2.1, hn.2.2.2.1, hn.2.2.2.2⟩
+    · intro k
+      have hn := layoutRaw₁.2 k
+      refine ⟨?_, ?_, ?_⟩
+      · simpa only [hRoom₁ k] using hn.1
+      · simpa only [hRoom₁ k] using hn.2.1
+      · simpa only [hRoom₁ k] using hn.2.2
+  let unpack₀ : Fin U₀.weight.count → Bank₀ := fun u =>
+    let q := (Fintype.equivFin lay₀).symm u
+    ⟨q.1.1, index₀ q.1.1 q.1.2, q.2.2⟩
+  let unpack₁ : Fin P₀.weight.count → Bank₁ := fun k =>
+    let q := (Fintype.equivFin lay₁).symm k
+    ⟨q.1.1, index₁ q.1.1 q.1.2, q.2.2⟩
+  -- Read the paid geometry at the same original finite atom.  The
+  -- outer enumeration and its inner lattice index are transported
+  -- separately, as in the native radial_grid_register_keys proof.
+  have hCenterRead₀ (u : Fin U₀.weight.count) :
+      (E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ u).2.1 =
+        centers (.inl (unpack₀ u)) := by
+    let q : lay₀ := (Fintype.equivFin lay₀).symm u
+    have hPhase : E₀.chargedGridPhaseData R₀ order₀ step₀ (d₀ : ℝ) atoms₀ u =
+        E₀.chargedGridPhaseAt R₀ order₀ step₀ (d₀ : ℝ) atoms₀ q :=
+      congrArg (E₀.chargedGridPhaseAt R₀ order₀ step₀ (d₀ : ℝ) atoms₀)
+        (carrier_equivFin_symm_eq_of_val (α := lay₀) _ _ u u rfl)
+    refine (congrArg (fun z : L × E n × StrongDual ℝ (E n) => z.2.1) hPhase).trans ?_
+    exact congrArg
+      (fun p : E₀.chargedGridIndex R₀ q.1.1 step₀ =>
+        physicalLatticeSite (step₀ : ℝ) p.2.val)
+      (carrier_equivFin_symm_eq_of_val
+        (α := E₀.chargedGridIndex R₀ q.1.1 step₀) _ _ q.1.2 q.1.2 rfl)
+  have hCenterRead₁ (k : Fin P₀.weight.count) :
+      (E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ k).2.1 =
+        centers (.inr (unpack₁ k)) := by
+    let q : lay₁ := (Fintype.equivFin lay₁).symm k
+    have hPhase : E₁.chargedGridPhaseData R₁ order₁ step₁ (d₁ : ℝ) atoms₁ k =
+        E₁.chargedGridPhaseAt R₁ order₁ step₁ (d₁ : ℝ) atoms₁ q :=
+      congrArg (E₁.chargedGridPhaseAt R₁ order₁ step₁ (d₁ : ℝ) atoms₁)
+        (carrier_equivFin_symm_eq_of_val (α := lay₁) _ _ k k rfl)
+    refine (congrArg (fun z : L × E n × StrongDual ℝ (E n) => z.2.1) hPhase).trans ?_
+    exact congrArg
+      (fun p : E₁.chargedGridIndex R₁ q.1.1 step₁ =>
+        physicalLatticeSite (step₁ : ℝ) p.2.val)
+      (carrier_equivFin_symm_eq_of_val
+        (α := E₁.chargedGridIndex R₁ q.1.1 step₁) _ _ q.1.2 q.1.2 rfl)
+  have hSrcInfo₀ (u : Fin U₀.weight.count) :
+      (src₀ u).center = centers (.inl (unpack₀ u)) ∧ ‖(src₀ u).frequency‖ ≤ value :=
+    ⟨((layoutRaw₀.1 u).2.2.1).trans (hCenterRead₀ u), (rows₀ u).2.2.2.2.1⟩
+  have hSrcInfo₁ (k : Fin P₀.weight.count) :
+      (src₁ k).center = centers (.inr (unpack₁ k)) ∧ ‖(src₁ k).frequency‖ ≤ value :=
+    ⟨((layoutRaw₁.1 k).2.2.1).trans (hCenterRead₁ k), (rows₁ k).2.2.2.2.1⟩
   refine ⟨phase, cover₀, cover₁, ?_⟩
   have hSmall₀ (u : Fin U₀.weight.count) :
       cover₀.body u ⊆ Metric.closedBall (src₀ u).center (Real.sqrt (n : ℝ) * ((d₀ : ℝ) * (2 / state.amplitude ^ par.β))) := by
@@ -348,9 +443,7 @@ theorem twoPartition_carrier_from_joint_packets
     ((r / 2) * state.amplitude ^ par.β) own₀ own₁ R₀ E₀ trace₀ R₁ E₁ trace₁ order₀ p₀ degree₀ slots₀ C₀ order₁ p₁ degree₁ slots₁ C₁
     step₀ step₁ w₀ w₁ width₀ hwLe bumps₀ wide₀ bumps₁ coarseWin₁ rate₀ rate₁ early₀ early₁
     joint₀ joint₁ rowBd₀ rowBd₁ carried arity₀ shape₀ arity₁ shape₁ packets₀ packets₁ hAvoid
-    other later src₀ src₁ hSrc₁ cover₀ cover₁ layoutRaw₀ layoutRaw₁ hSmall₀ hSmall₁
-    (fun u => ⟨(rows₀ u).2.2.1, (rows₀ u).2.2.2.2.1⟩)
-    (fun k => ⟨(rows₁ k).2.2.1, (rows₁ k).2.2.2.2.1⟩)
+    other later src₀ src₁ hSrc₁ cover₀ cover₁ layout₀ layout₁ hSmall₀ hSmall₁ hSrcInfo₀ hSrcInfo₁
 
 end FourStageCarrierOracle
 
