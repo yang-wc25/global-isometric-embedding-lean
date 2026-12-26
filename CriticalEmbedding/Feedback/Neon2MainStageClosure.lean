@@ -764,7 +764,7 @@ theorem exists_stage_twoBand_closure_pack
   have hW2Raw :=
     twoPartition_subBall_carrier_of_covers (qFrame := q) (atlas := atlas) (windows := geometry)
       (cbk := cbk) hradius bank dual eb ord.J_car stage ord.hJcar_pos par
-      ⟨2, by norm_num⟩ ⟨α, hα⟩ L_an R_row₂_st K_reader_st valueFee jointFee₂_nn
+      ⟨2 * 1, by norm_num⟩ ⟨α, hα⟩ L_an R_row₂_st K_reader_st valueFee jointFee₂_nn
       hValNN hJoint2NN hRrow₂NN hIrow0 C_cell_0 C_cell_1 hCcell0 hCcell1
   apply Exists.elim hW2Raw; intro A_w2 hW2_1
   have hAw2 := hW2_1.1
@@ -920,6 +920,8 @@ theorem exists_stage_twoBand_closure_pack
   have hLll := hCapLll state.amplitude state.positive hAmpLll
   have hLip := hCapLip state.amplitude state.positive hAmpLip
   -- 6A. Build `R_shrunk`, `trace₁`, `E₀`, `E₁`
+  let R₁ := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
+    (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
   have hPartRaw :=
     stage_twoBand_room_partitions hradius bank par R hTraceAll w₀ d₀ step₀ step₁ hw₀T rfl
       hRadR h256 (fun xm => (hRowGeomAll xm).1) (fun xm => (hRowGeomAll xm).2.1) hObsWin
@@ -927,6 +929,8 @@ theorem exists_stage_twoBand_closure_pack
   have trace₁ := hPartRaw.1
   apply Exists.elim hPartRaw.2; intro E₀ hPart1
   apply Exists.elim hPart1; intro E₁ hPart2
+  change ReachedGaussianPartition (H := HCore) (owner := own) (law := constRadialLaw HCore)
+    (body := constRadialBody HCore) R₁ at E₁
   have hW₀ := hPart2.1
   have hB₀ := hPart2.2.1
   have hCov₀ := hPart2.2.2.1
@@ -940,8 +944,6 @@ theorem exists_stage_twoBand_closure_pack
   have hLatWin₁ := hPart2.2.2.2.2.2.2.2.2.2.2.1
   have hAdm₀ := hPart2.2.2.2.2.2.2.2.2.2.2.2.1
   have hAdm₁ := hPart2.2.2.2.2.2.2.2.2.2.2.2.2
-  let R₁ := fun xm => originalSpatialSiteRoom_shrinkRadius (R xm) (32 * (d₀ : ℝ))
-    (mul_pos (by norm_num) d₀.property) (by linarith only [h256 xm, d₀.property])
   -- 6B. Extract per-room angular arities & `RadialMomentStrata`
   have hSt0Raw :=
     exists_radial_moment_strata_for_rooms (twoPartitionHalfRadius cbk hradius) bank E₀
@@ -1169,13 +1171,9 @@ theorem exists_stage_twoBand_closure_pack
             src₀' src₁' hSrc₁'
           have hCarAtLayout := hCarAtSources cover₀' cover₁' hLay₀' hLay₁' hBod₀' hBod₁'
           have hCar := hCarAtLayout hCtr₀' hCtr₁' origin o idx hLive hGeom.2.2.2.2.1
-          have hΔEq : state.amplitude ^ par.detLoss / ((⟨2, by norm_num⟩ : Pos) : ℝ) =
-              materialCenterReserve state.amplitude par.detLoss 1 := by
-            unfold materialCenterReserve; ring
+          -- Match the denominator of materialCenterReserve at fee one.
           intro m hm hMass hCard
-          have hC := hCar m hm hMass hCard
-          rw [hΔEq] at hC
-          exact hC
+          exact hCar m hm hMass hCard
         case germSupport =>
           -- Recover the SAME degree-zero packet and original slot layout as the
           -- carrier oracle (no repeated node selection).  Give the germ oracle
@@ -1474,7 +1472,7 @@ theorem exists_stage_twoBand_closure_pack
         rw [this]
         exact Real.rpow_le_rpow_of_exponent_ge state.positive hAmp1 (by linarith only [par.beta_pos])
       exact mul_le_mul (le_max_left _ _) hPow (Real.sqrt_nonneg _) hChit0
-    exact assemble_twoBand_physicalQuarticPacketSolve.{uM, uL, 0} (q := q)
+    refine assemble_twoBand_physicalQuarticPacketSolve.{uM, uL, 0} (q := q)
       j₀ dual eb atlas chosen centers eScale hsmallE g Fout hsmoothFout μ hμ hμ1 stage dv c_exp hc1
       (le_of_eq hGradeNext) state windows rim hpartCarry (twoBandStageA_hbook16 hobs.prices stage)
       rates_W2 budget_W2 C_prim C_cnt C_mean0 C_P C_M rawCost₀ fraction le_rfl
@@ -1507,16 +1505,16 @@ theorem exists_stage_twoBand_closure_pack
       (by dsimp only [stageNextGrade]; rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.horder₁, ← ord.L.hNin1]; exact ord.hJcar_1)
       (by dsimp only [stageNextGrade]; rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.horder₁, ← ord.L.hNR, ← ord.L.hNinR]; exact ord.hJcar_R)
       (by dsimp only [stageNextGrade]; rw [← ord.L.hm₀, ← ord.L.hdepth, ← ord.L.horder₂]; exact ord.hJcar_2)
-      (by rw [← hE_H0]; have := ord.L.hHrow0_le_root; have := ord.hLroot_le_J2; omega)
-      (by rw [← hE_H1]; have := ord.L.hHrow1_le_root; have := ord.hLroot_le_J2; omega)
-      (by rw [← hE_H2]; have := ord.L.hHrow2_le_root; have := ord.hLroot_le_J2; omega)
+      (by rw [← hE_H0]; exact ord.L.hHrow0_le_root.trans ord.hLroot_le_J2)
+      (by rw [← hE_H1]; exact ord.L.hHrow1_le_root.trans ord.hLroot_le_J2)
+      (by rw [← hE_H2]; exact ord.L.hHrow2_le_root.trans ord.hLroot_le_J2)
       R_hit hRhit0 hRhit1 hRhitCross
       φ_L φ_R tune_L tune_R keyOwner_L keyOwner_R keyCenter_L keyCenter_R keyScale_L keyScale_R
       hTuneLEq (fun _ => rfl) (fun _ => rfl) src₀ src₁
       (fun u => ⟨(hRegMeta₀ u).2.2.2.1, (hRegMeta₀ u).2.2.2.2.1⟩)
       (fun v => ⟨(hRegMeta₁ v).2.2.2.1, (hRegMeta₁ v).2.2.2.2.1⟩)
       (fun u => (hRegMeta₀ u).2.1) (fun v => (hRegMeta₁ v).2.1) hObsWin
-      hCarTransferRaw hKeyWit_L hKeyWit_both
+      ?carrierTransfer ?leftKeys ?bothKeys
       U coverU emb₀ hEmb₀Inj hUmean hUmeta hKeySuppU
       (by rw [hCovUcntEq]; exact le_max_left _ _) hCovUlossEq (le_max_right _ _)
       (fun a z hz => by rw [hGradeNext]; exact hUprice0 a z hz)
@@ -1526,7 +1524,7 @@ theorem exists_stage_twoBand_closure_pack
         rw [hOrd0Eq]
         exact hUattAll ord.L.order₀ ord.L.P_U (by
           have h1 := ord.hQord0_NU; have h2 : ord.L.order₀ ≤ ord.L.N_U := by rw [ord.L.hNU]; exact le_max_left _ _
-          omega) ((bookOf cost₁).2 0) (Real.le_coe_toNNReal _) hLossCovLe)
+          exact (Nat.add_le_add_right h2 1).trans h1) ((bookOf cost₁).2 0) (Real.le_coe_toNNReal _) hLossCovLe)
       (by
         have hNUeq : max (quarticFeedbackSourceOrder m₀ depthₛ 0) (max (ord.L.N_Y + 3 + depthₛ) (ord.L.L₂_stage2 + 3 + depthₛ)) = ord.L.N_U := by
           rw [ord.L.hNU, ord.L.horder₀, ord.L.hNin0, ord.L.hNinR, ord.L.hNR, ord.L.hm₀, ord.L.hdepth]; rfl
@@ -1539,8 +1537,18 @@ theorem exists_stage_twoBand_closure_pack
         (by rw [← hE_L21]; exact ((le_max_right _ _).trans (le_max_right _ _)).trans (Real.le_coe_toNNReal _)) hLossCovLe)
       ⟨by rw [← hE_L21]; exact ord.L.hL₁Y, hE_PY⟩
       ⟨le_of_eq hE_L22.symm, hE_PZ⟩
-      md₀ hMean0_hi hBand1Runner
-      ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
+      md₀ hMean0_hi ?runBandOne
+      ?correction
+    case correction =>
+      exact ⟨hStageC.1.1, hStageC.2.1, hStageC.2.2.1, hStageC.2.2.2⟩
+    case runBandOne =>
+      exact hBand1Runner
+    case leftKeys =>
+      exact hKeyWit_L
+    case bothKeys =>
+      exact hKeyWit_both
+    case carrierTransfer =>
+      exact hCarTransferRaw
 
 end StageClosurePack
 
