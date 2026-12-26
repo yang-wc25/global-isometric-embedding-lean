@@ -1,0 +1,9 @@
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarPriceCore
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarRatio
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarSpatialPrices
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarInventory
+import CriticalEmbedding.Coefficients.NativeMeasuredQuadraticInventory
+import CriticalEmbedding.Coefficients.NativeMeasuredHessianTransport
+import CriticalEmbedding.Coefficients.NativeMeasuredHaarOriginalPrices
+
+/-! Compatibility imports for all of the indexed Haar estimates. -/

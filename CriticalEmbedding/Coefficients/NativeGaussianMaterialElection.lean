@@ -13,6 +13,7 @@ set_option synthInstance.maxSize 4096
 set_option maxRecDepth 8192
 set_option maxHeartbeats 1800000
 set_option synthInstance.maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
 
 open Set Function Filter Bundle Manifold Matrix GlobalEmbedding.Paper CriticalEmbedding.Phase1
 open GlobalEmbedding.Paper.SymmetricSquareNorms
@@ -46,9 +47,10 @@ local notation "Model" => CriticalEmbedding.E n
 local notation "IM" => 𝓘(ℝ,Model)
 local notation "Amb" => ReferenceAmbient n
 
-open Endpoint
+open _root_.CriticalEmbedding.Endpoint
 open scoped Manifold
 open CriticalEmbedding.Reference Topology
+attribute [local instance 2000] _root_.CriticalEmbedding.Reference.h1RiemannianTangentNorm
 theorem elected_gaussian_graphs_for_original_metric (hn : max originalFourThreshold physicalSchurThreshold≤n) (g : Draft.Metric n M)
     (U : M → Set M) (hU : ∀ x,U x∈𝓝 x) (Nmin : Fin 2 → ℕ) :
     let h₇ : 7≤n := (show 7≤6400*(2048+1) by decide).trans ((le_max_right _ _).trans ((le_max_left _ _).trans hn))
@@ -77,7 +79,5 @@ theorem elected_gaussian_graphs_for_original_metric (hn : max originalFourThresh
   obtain ⟨P,a,positive,small,sP,imm,close,diff,program⟩ := elect lim exactGram contract
   exact ⟨P,a,positive,small,sP,imm,close,diff,RespondingMaterialData.gaussian_material (g := g) (g₀ := g₀)
     (h₇ := h₇) (height := _) (s := s) (dist := _) (cb := cb) (db := db) (lim := lim) schur sP program⟩
-
-#print axioms elected_gaussian_graphs_for_original_metric
 
 end CriticalEmbedding.Coefficients.FlagStarRows.SmallPaths

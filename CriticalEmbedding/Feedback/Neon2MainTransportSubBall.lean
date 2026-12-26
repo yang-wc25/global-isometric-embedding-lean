@@ -1,0 +1,12 @@
+import CriticalEmbedding.Feedback.Neon2MainRadialDimensions
+import CriticalEmbedding.Feedback.Neon2MainCbkTransportBounds
+import CriticalEmbedding.Feedback.Neon2MainCbkAggregate
+import CriticalEmbedding.Feedback.Neon2MainSlotConditioning
+import CriticalEmbedding.Feedback.Neon2MainDrivenStages
+import CriticalEmbedding.Feedback.Neon2MainRatioLipschitz
+import CriticalEmbedding.Feedback.Neon2MainTransportSubBallCore
+import CriticalEmbedding.Feedback.Neon2MainTransportSubBallStrata
+import CriticalEmbedding.Feedback.Neon2MainTransportSubBallMatrix
+import CriticalEmbedding.Feedback.Neon2MainTransportSubBallFailure
+
+/-! Compatibility imports for the decomposed proof. -/
